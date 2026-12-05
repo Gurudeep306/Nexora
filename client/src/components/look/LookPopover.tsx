@@ -8,6 +8,7 @@ import { ACCENTS } from '@/theme/palettes'
 import { cn } from '@/lib/utils'
 import { loadUiFont } from '@/theme/fontLoaders'
 import { ModeControl, RadioGroup } from './controls'
+import { QuickStrength } from './MaterialChoice'
 import { themeLook, themeMode } from './themeLook'
 import './look-popover.css'
 
@@ -111,11 +112,13 @@ export function LookPopover({ className }: { className?: string }) {
           />
         </div>
 
+        <QuickStrength mode={mode} />
+
         <PopoverClose asChild>
           <Link to="/theme" className="lp-more">
             <span>
               <span className="block">Make it yours</span>
-              <span className="lp-tag block">Fonts, text colour, corners and the Dock</span>
+              <span className="lp-tag block">Box material, fonts, text colour, corners and the Dock</span>
             </span>
             <ChevronRight className="size-4" aria-hidden="true" />
           </Link>

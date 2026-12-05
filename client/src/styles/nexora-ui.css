@@ -87,11 +87,14 @@
      floats, built on Radix Colors slate-a / black-a. Dark adds coss ui's
      (MIT) 1px light top edge. Corners follow Radix/Geist: 12px cards,
      16px large panels. Used by .ui-solid and scripts/ui/solid-boxes.mjs. */
-  --ui-edge: #0000330f; /* slate-a3 */
-  --ui-solid: 0 0 0 1px #0000330f, 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 1px 1px 0 #00005506, 0 2px 1px -1px rgb(0 0 0 / 0.05),
-    0 1px 3px 0 rgb(0 0 0 / 0.05);
-  --ui-solid-hover: 0 0 0 1px #0000330f, 0 1px 1px 1px rgb(0 0 0 / 0.05), 0 2px 1px -1px #0000330f, 0 2px 3px -2px rgb(0 0 0 / 0.05),
-    0 3px 12px -4px #0000330f, 0 4px 16px -8px rgb(0 0 0 / 0.05);
+  --ui-edge: rgb(15 23 42 / 0.07);
+  /* Light surface physics (owner's surface research, 2026-12): a crisp
+     low-opacity hairline, a bright white top rim, and a 3-layer diffuse
+     shadow (1px / 8px / 20px). */
+  --ui-solid: inset 0 1px 0 rgb(255 255 255 / 0.92), 0 0 0 1px rgb(15 23 42 / 0.07), 0 1px 2px rgb(15 23 42 / 0.04),
+    0 8px 20px -4px rgb(15 23 42 / 0.06), 0 20px 40px -12px rgb(15 23 42 / 0.04);
+  --ui-solid-hover: inset 0 1px 0 rgb(255 255 255 / 0.92), 0 0 0 1px rgb(15 23 42 / 0.1), 0 1px 2px rgb(15 23 42 / 0.05),
+    0 10px 24px -6px rgb(15 23 42 / 0.09), 0 24px 48px -14px rgb(15 23 42 / 0.06);
   --ui-elev-1: var(--ui-solid);
   --ui-elev-2: 0 0 0 1px #0000330f, 0 12px 60px rgb(0 0 0 / 0.15), 0 12px 32px -16px #0009321f;
   --ui-elev-btn: 0 1px 2px oklch(0.2 0.02 265 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.16);
@@ -99,12 +102,14 @@
 
 [data-mode='dark'] {
   --ui-popover: var(--oklch-bg-2);
-  --ui-edge: rgb(255 255 255 / 0.06); /* coss ui dark edge */
-  --ui-solid: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.15), 0 1px 1px 0 rgb(0 0 0 / 0.4),
-    0 2px 1px -1px rgb(0 0 0 / 0.4), 0 1px 3px 0 rgb(0 0 0 / 0.3);
-  --ui-solid-hover: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px #d9edff40, 0 0 1px 1px #d3edf81d, 0 0 12px -2px #d6ebfd30,
-    0 1px 3px 0 rgb(0 0 0 / 0.3);
-  --ui-elev-2: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px #d6ebfd30, 0 12px 60px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.5);
+  --ui-edge: rgb(255 255 255 / 0.08);
+  /* Dark surface physics: depth by luminance steps, a 1px specular top rim,
+     a faint top-lit edge and one deep soft shadow; never a light glow. */
+  --ui-solid: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.035), 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 1px 2px rgb(0 0 0 / 0.4), 0 18px 40px -16px rgb(0 0 0 / 0.65);
+  --ui-solid-hover: inset 0 1px 0 rgb(255 255 255 / 0.13), inset 0 0 0 1px rgb(255 255 255 / 0.045), 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.4), 0 22px 46px -16px rgb(0 0 0 / 0.7);
+  --ui-elev-2: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 60px -18px rgb(0 0 0 / 0.7);
   --ui-elev-btn: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.3);
 }
 
@@ -184,51 +189,13 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
 }
 @media (forced-colors: active) {
   .ui-grain, .ui-solid { background-image: none; }
 }
 
-/* Surface light (components/effects/surfaceLight.ts): a soft light follows
-   the pointer inside a solid box (Magic UI Magic Card's radial gradient),
-   and a clickable box gets one glass glare sweep on entry (React Bits Glare
-   Hover). --mx/--my are written on the box itself. */
-@property --ui-gx {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: -40%;
-}
-:root,
-[data-palette] {
-  --ui-spot: rgb(62 99 221 / 0.07); /* Radix indigo 9 */
-  --ui-glare: rgb(255 255 255 / 0.55);
-}
-[data-mode='dark'] {
-  --ui-spot: rgb(110 131 255 / 0.13);
-  --ui-glare: rgb(255 255 255 / 0.09);
-}
-[data-lit] {
-  background-image:
-    radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), var(--ui-spot), transparent 70%),
-    var(--ui-grain) !important;
-  background-position: 0 0, var(--ui-grain-pos) !important;
-  background-size: auto, var(--ui-grain-size) !important;
-  background-repeat: no-repeat, var(--ui-grain-repeat) !important;
-}
-[data-lit][data-glare] {
-  --ui-gx: 140%;
-  transition: --ui-gx 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  background-image:
-    linear-gradient(115deg, transparent calc(var(--ui-gx) - 14%), var(--ui-glare) var(--ui-gx), transparent calc(var(--ui-gx) + 14%)),
-    radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), var(--ui-spot), transparent 70%),
-    var(--ui-grain) !important;
-  background-position: 0 0, 0 0, var(--ui-grain-pos) !important;
-  background-size: auto, auto, var(--ui-grain-size) !important;
-  background-repeat: no-repeat, no-repeat, var(--ui-grain-repeat) !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-lit][data-glare] { transition: none; }
-}
+
 
 /* Message boxes: Magic UI Shine Border shows only while you type. */
 .ui-shine-on-focus > [data-shine] { opacity: 0; transition: opacity 240ms ease; }

@@ -74,7 +74,7 @@
     --ed-canvas: var(--color-bg-app);
     --ed-card: var(--color-bg-surface);
     --ed-feature: color-mix(in oklab, var(--color-accent-brand) 9%, var(--color-bg-surface));
-    --ed-oat: var(--color-bg-surface-3);
+    --ed-oat: var(--color-bg-surface-2); /* surface-3 is too light for muted text in the bluish dark */
     --ed-ink: var(--color-text-primary);
     --ed-ink-2: var(--color-text-secondary);
     --ed-muted: var(--color-text-muted);
@@ -175,9 +175,9 @@
   :is(.lp, .ed, [data-style]) .ed-link:hover { text-decoration-thickness: 2px; }
 
   /* ── Surfaces: elevation by tone and hairline, never shadow ──────── */
-  :is(.lp, .ed, [data-style]) .ed-card { background-color: var(--ed-card); border: 1px solid transparent; box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); border-radius: var(--kit-card-radius, 24px); }
-  :is(.lp, .ed, [data-style]) .ed-card-sm { background-color: var(--ed-card); border: 1px solid transparent; box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); border-radius: var(--kit-card-radius-sm, 16px); }
-  :is(.lp, .ed, [data-style]) .ed-feature { background-color: var(--ed-feature); box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); border-radius: var(--kit-card-radius, 24px); }
+  :is(.lp, .ed, [data-style]) .ed-card { background-color: var(--ed-card); border: 1px solid transparent; box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); background-blend-mode: var(--ui-grain-blend); border-radius: var(--kit-card-radius, 24px); }
+  :is(.lp, .ed, [data-style]) .ed-card-sm { background-color: var(--ed-card); border: 1px solid transparent; box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); background-blend-mode: var(--ui-grain-blend); border-radius: var(--kit-card-radius-sm, 16px); }
+  :is(.lp, .ed, [data-style]) .ed-feature { background-color: var(--ed-feature); box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); background-blend-mode: var(--ui-grain-blend); border-radius: var(--kit-card-radius, 24px); }
   :is(.lp, .ed, [data-style]) .ed-oat { background: var(--ed-oat); border-radius: var(--kit-card-radius, 24px); }
   :is(.lp, .ed, [data-style]) .ed-rule { border-color: var(--ed-line); }
   :is(.lp, .ed, [data-style]) .ed-hairline { border-top: 1px solid var(--ed-line); }
@@ -224,6 +224,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: var(--kit-btn-radius, 0 0 8px 8px);
   }
   :is(.lp, .ed, [data-style]) .ed-btn-ivory:hover { border-color: var(--ed-line-strong); }

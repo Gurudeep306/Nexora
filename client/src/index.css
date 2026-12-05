@@ -493,6 +493,7 @@ html[data-text-size='xl'] { font-size: 112.5%; }
   background-position: var(--card-images-pos, var(--ui-grain-pos));
   background-size: var(--card-images-size, var(--ui-grain-size));
   background-repeat: var(--card-images-repeat, var(--ui-grain-repeat));
+  background-blend-mode: var(--card-images-blend, var(--ui-grain-blend));
   transition:
     border-color var(--dur-base) var(--ease-standard),
     box-shadow var(--dur-base) var(--ease-standard),
@@ -512,6 +513,7 @@ html[data-text-size='xl'] { font-size: 112.5%; }
   background-position: var(--card-images-pos, var(--ui-grain-pos));
   background-size: var(--card-images-size, var(--ui-grain-size));
   background-repeat: var(--card-images-repeat, var(--ui-grain-repeat));
+  background-blend-mode: var(--card-images-blend, var(--ui-grain-blend));
   transition:
     border-color var(--dur-base) var(--ease-standard),
     box-shadow var(--dur-base) var(--ease-standard),
@@ -1053,7 +1055,7 @@ input[type='search']::-webkit-search-results-decoration {
 [data-card-style] {
   --card-bg: var(--color-bg-surface);
   --card-images: var(--ui-grain); --card-clip: border-box;
-  --card-images-pos: var(--ui-grain-pos); --card-images-size: var(--ui-grain-size); --card-images-repeat: var(--ui-grain-repeat);
+  --card-images-pos: var(--ui-grain-pos); --card-images-size: var(--ui-grain-size); --card-images-repeat: var(--ui-grain-repeat); --card-images-blend: var(--ui-grain-blend);
   --card-border: transparent;
   --card-shadow: var(--ui-solid);
   --card-hover-border: transparent;
@@ -1142,7 +1144,7 @@ input[type='search']::-webkit-search-results-decoration {
 :is(.card, .card-neon) :is(.card, .card-neon) {
   --card-bg: var(--color-bg-surface-2);
   --card-images: none; --card-clip: border-box;
-  --card-images-pos: 0 0; --card-images-size: auto; --card-images-repeat: repeat;
+  --card-images-pos: 0 0; --card-images-size: auto; --card-images-repeat: repeat; --card-images-blend: normal;
   --card-border: color-mix(in oklab, var(--color-border) 70%, transparent);
   --card-shadow: none;
   --card-hover-shadow: none;
@@ -1491,6 +1493,7 @@ input[type='search']::-webkit-search-results-decoration {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 14px;
   background-color: color-mix(in oklab, var(--color-bg-surface) 92%, transparent);
   max-width: 78ch;
@@ -1589,6 +1592,7 @@ input[type='search']::-webkit-search-results-decoration {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 14px;
   background-color: var(--color-bg-surface);
   transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;

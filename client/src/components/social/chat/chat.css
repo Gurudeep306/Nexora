@@ -14,6 +14,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface);
 }
@@ -231,6 +232,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 8px;
   background-color: var(--color-bg-surface-2);
   color: var(--color-text-secondary);
@@ -463,6 +465,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface-2);
   color: var(--color-text-primary);
@@ -513,6 +516,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 4px;
   background-color: var(--color-bg-surface);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
@@ -641,6 +645,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 8px;
   background-color: var(--color-bg-surface);
   font-size: 12.5px;
@@ -662,6 +667,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface);
 }
@@ -715,6 +721,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-field, var(--color-bg-app));
 }
@@ -830,6 +837,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-surface);
   font-size: 12.5px;
@@ -879,6 +887,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-surface);
   font-size: 12px;
@@ -1028,6 +1037,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface-2);
 }
@@ -1125,6 +1135,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 8px;
   background-color: var(--color-bg-field, var(--color-bg-app));
   font-size: 13.5px;
@@ -1279,6 +1290,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-surface-2);
   font-size: 12px;
@@ -1311,6 +1323,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
@@ -1329,6 +1342,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 8px;
   background-color: var(--color-bg-surface);
   font-size: 13px;

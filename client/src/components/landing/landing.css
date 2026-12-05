@@ -214,6 +214,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
   }
   :is(.lp, .ed-specimen) .lp-slice {
     grid-row: 1;
@@ -359,6 +360,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 6px;
     background-color: var(--color-bg-surface);
     font-family: var(--font-body);
@@ -432,6 +434,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     color: var(--color-text-primary);
     transition:
       background-color var(--dur-base) var(--ease-standard),
@@ -465,6 +468,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
   }
   :is(.lp, .ed-specimen) .lp-code-line {
     color: var(--color-text-muted);

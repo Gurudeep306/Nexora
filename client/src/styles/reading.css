@@ -124,6 +124,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 5px;
   background-color: var(--read-code-bg);
   color: var(--read-ink);
@@ -139,6 +140,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--read-code-bg);
   color: var(--read-ink);
@@ -188,6 +190,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-left: 3px solid var(--read-rule-strong);
   border-radius: 8px;
   background-color: color-mix(in oklab, var(--color-bg-surface) 75%, transparent);
@@ -262,6 +265,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono);

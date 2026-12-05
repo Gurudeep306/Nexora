@@ -4,7 +4,7 @@
   segmented control built on it, the mode control and the accent row.
 */
 import { useRef, type KeyboardEvent, type ReactNode } from 'react'
-import { Lock, Monitor, Moon, Sun } from 'lucide-react'
+import { Lock, Moon, Sun } from 'lucide-react'
 import { useTheme, type Appearance } from '@/context/ThemeContext'
 import { ACCENTS } from '@/theme/palettes'
 import { cn } from '@/lib/utils'
@@ -145,15 +145,14 @@ export function Segmented<T extends { id: string; label: string; icon?: ReactNod
 const MODES: { id: Appearance; label: string; icon: ReactNode }[] = [
   { id: 'light', label: 'Light', icon: <Sun aria-hidden="true" /> },
   { id: 'dark', label: 'Dark', icon: <Moon aria-hidden="true" /> },
-  { id: 'system', label: 'System', icon: <Monitor aria-hidden="true" /> },
 ]
 
-/** Light / Dark / System — and a note when the current theme has one mode only. */
+/** Light / Dark (owner's choice, 2026-12: two modes) — and a note when the current theme has one mode only. */
 export function ModeControl({ size = 'md', showNote = true }: { size?: 'sm' | 'md'; showNote?: boolean }) {
-  const { appearance, setAppearance, modeLocked, palette, mode } = useTheme()
+  const { setAppearance, modeLocked, palette, mode, preferredMode } = useTheme()
   return (
     <div className="flex flex-col items-start gap-1.5">
-      <Segmented label="Appearance" items={MODES} value={appearance} onChange={(id) => setAppearance(id as Appearance)} size={size} />
+      <Segmented label="Appearance" items={MODES} value={preferredMode} onChange={(id) => setAppearance(id as Appearance)} size={size} />
       {showNote && modeLocked && (
         <p className="flex items-center gap-1.5 text-[11.5px] text-text-muted" role="status">
           <Lock className="size-3" aria-hidden="true" />

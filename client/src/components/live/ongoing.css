@@ -79,6 +79,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 6px;
     background-color: transparent;
     color: var(--color-text-primary);

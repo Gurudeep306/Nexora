@@ -92,6 +92,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--jr-paper);
   font-family: var(--jr-mono);
   font-size: 10.5px;
@@ -161,6 +162,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--jr-paper);
   min-width: 0;
@@ -296,6 +298,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--jr-surface-2);
 }
@@ -426,6 +429,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--jr-surface-2);
   color: var(--jr-ink);
@@ -477,6 +481,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--jr-surface-2);
 }

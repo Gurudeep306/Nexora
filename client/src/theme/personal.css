@@ -48,6 +48,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--kit-control-radius, 0.625rem);
   padding: 3px;
 }

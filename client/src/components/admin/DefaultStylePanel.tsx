@@ -8,6 +8,8 @@ import { cn } from '@/lib/utils'
 import { ACCENTS, INKS } from '@/theme/palettes'
 import { CODE_FONTS, HEADING_FACES, TEXT_SIZES, UI_FONTS } from '@/theme/fonts'
 import { Panel } from './kit'
+import { MaterialPicker } from '@/components/look/MaterialPicker'
+import { DEFAULT_STRENGTH, type MaterialChoice } from '@/theme/material'
 
 type AdminThemeCfg = {
   style: string
@@ -22,6 +24,10 @@ type AdminThemeCfg = {
   corners: string
   tabStyle: string
   enforceForAll: boolean
+  matDark: string
+  matLight: string
+  matDarkStrength: number
+  matLightStrength: number
 }
 
 const DEFAULT_CFG: AdminThemeCfg = {
@@ -37,6 +43,10 @@ const DEFAULT_CFG: AdminThemeCfg = {
   corners: 'theme',
   tabStyle: 'theme',
   enforceForAll: false,
+  matDark: 'frost',
+  matLight: 'frost',
+  matDarkStrength: DEFAULT_STRENGTH,
+  matLightStrength: DEFAULT_STRENGTH,
 }
 
 export function DefaultStylePanel() {
@@ -116,6 +126,19 @@ export function DefaultStylePanel() {
               </button>
             )
           })}
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold text-[var(--color-text-primary)]">Box material</p>
+          <p className="mb-3 mt-0.5 text-xs text-[var(--color-text-secondary)]">
+            The surface every box wears and how strong its texture shows, for dark and light. Everyone gets this until they choose their own in Appearance (or always, when enforced).
+          </p>
+          <MaterialPicker
+            idPrefix="admin-mat"
+            disabled={busy}
+            value={{ dark: cfg.matDark, light: cfg.matLight, darkStrength: cfg.matDarkStrength, lightStrength: cfg.matLightStrength }}
+            onChange={(m: MaterialChoice) => setCfg((c) => ({ ...c, matDark: m.dark, matLight: m.light, matDarkStrength: m.darkStrength, matLightStrength: m.lightStrength }))}
+          />
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -41,6 +41,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono);
@@ -91,6 +92,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface);
 }
@@ -123,6 +125,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-left: 2px solid var(--color-state-warning);
   border-radius: 8px;
   background-color: var(--color-bg-surface-2);
@@ -203,6 +206,7 @@ a.hc-title:hover {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-field);
   font-family: var(--font-mono);
@@ -357,6 +361,7 @@ a.hc-title:hover {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 8px;
   background-color: var(--color-bg-surface);
   cursor: pointer;
@@ -413,6 +418,7 @@ a.hc-title:hover {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface-2);
 }
@@ -442,6 +448,7 @@ a.hc-title:hover {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-surface);
   overflow: hidden;
@@ -466,6 +473,7 @@ a.hc-title:hover {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface);
 }
@@ -487,6 +495,7 @@ a.hc-title:hover {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono);
@@ -539,6 +548,7 @@ a.hc-title:hover {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface);
 }
@@ -684,6 +694,7 @@ a.hc-title:hover {
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-left: 2px solid var(--color-border-strong);
   border-radius: 10px;
   background-color: var(--color-bg-surface);

@@ -30,6 +30,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface-2);
   font-size: 13px;
   color: var(--color-text-secondary);
@@ -54,6 +55,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13.5px;
@@ -116,6 +118,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface);
 }
 .author-code {
@@ -128,6 +131,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface);
 }
 .author-warn {
@@ -227,6 +231,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface);
   color: var(--color-text-secondary);
   font-size: 13px;

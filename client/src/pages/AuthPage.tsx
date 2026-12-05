@@ -4,9 +4,6 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/
 import { AlertTriangle, ArrowRight, AtSign, Check, CornerDownLeft, Eye, EyeOff, KeyRound, Loader2, Mail, Moon, ShieldCheck, Sun, X } from 'lucide-react'
 import { Avatar, useToast } from '@/components/ui'
 import { useTheme } from '@/context/ThemeContext'
-import { THEMES } from '@/theme/styles'
-import { PALETTE_BY_ID, resolveMode } from '@/theme/palettes'
-import { themeLook } from '@/components/look/themeLook'
 import '@fontsource-variable/newsreader/opsz.css'
 import '@/components/landing/landing.css'
 import '@/components/auth/auth.css'
@@ -166,34 +163,20 @@ function forgetAccount() {
 }
 
 /** Light / dark and the design styles, before anyone signs in. */
+/** Light or dark: the only two choices on the sign-in page (owner's choice, 2026-12). */
 function LookBar() {
-  const { look, setLook, mode, setAppearance, preferredMode } = useTheme()
-  const picks = THEMES.slice(0, 6)
+  const { preferredMode, setAppearance } = useTheme()
   return (
-    <div className="auth-look" role="group" aria-label="Appearance">
-      {picks.length > 1 && (<div className="auth-look-styles" role="radiogroup" aria-label="Design style">
-        {picks.map((st) => {
-          const l = themeLook(look, st)
-          const p = PALETTE_BY_ID.get(l.theme)!
-          const t = p[resolveMode(p, preferredMode)] ?? p.dark ?? p.light!
-          return (
-            <button
-              key={st.id}
-              type="button"
-              role="radio"
-              aria-checked={look.style === st.id}
-              title={st.name}
-              aria-label={st.name}
-              onClick={() => setLook(l)}
-              className={cn('auth-look-dot', look.style === st.id && 'is-on')}
-              style={{ background: `linear-gradient(135deg, oklch(${t.bg[1]}) 0 50%, oklch(${t.accent}) 50% 100%)` }}
-            />
-          )
-        })}
-      </div>)}
-      <button type="button" className="auth-look-mode" onClick={() => setAppearance(mode === 'dark' ? 'light' : 'dark')} aria-label={mode === 'dark' ? 'Switch to light' : 'Switch to dark'} title={mode === 'dark' ? 'Light' : 'Dark'}>
-        {mode === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
-      </button>
+    <div className="auth-look" role="radiogroup" aria-label="Appearance">
+      {(['light', 'dark'] as const).map((m) => {
+        const on = preferredMode === m
+        return (
+          <button key={m} type="button" role="radio" aria-checked={on} onClick={() => setAppearance(m)} className={cn('auth-look-opt', on && 'is-on')}>
+            {m === 'light' ? <Sun className="size-3.5" aria-hidden="true" /> : <Moon className="size-3.5" aria-hidden="true" />}
+            {m === 'light' ? 'Light' : 'Dark'}
+          </button>
+        )
+      })}
     </div>
   )
 }

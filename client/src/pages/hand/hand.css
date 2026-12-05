@@ -179,6 +179,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--kit-card-radius, 12px);
   background-color: var(--color-bg-app);
 }
@@ -456,6 +457,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--kit-card-radius-sm, 8px);
   background-color: var(--color-bg-surface);
 }
