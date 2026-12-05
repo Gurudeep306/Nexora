@@ -21,7 +21,7 @@ export function RankCard({ s }: { s: NonNullable<Showcase['stats']> }) {
   const solvesLeft = gated ? Math.max(0, (lv.probsForNext ?? 0) - (lv.probsInLevel ?? 0)) : 0
 
   return (
-    <section className="pf-rank-card" aria-label="Rank progress">
+    <section className="pf-rank-card ui-neon" aria-label="Rank progress">
       <div>
         <div className="pf-rank-top">
           <div className="pf-rank-glyph-wrap">

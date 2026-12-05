@@ -347,7 +347,7 @@ export default function HubPage() {
         <div className="hb-main">
           {/* Hero Active Focus Split Card */}
           <section className={cn('hb-hero has-sprinkles', activeFocus && 'has-figure')} aria-label="Continue learning">
-            <FeatureFx beam />
+            <FeatureFx />
             {activeFocus ? (
               <>
                 <div className="min-w-0">

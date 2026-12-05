@@ -157,9 +157,15 @@
   z-index: 1;
 }
 
-/* Magic UI Meteors keyframes (from its registry install). */
+/* Magic UI Meteors and Shine Border keyframes (from their registry install). */
 @theme inline {
   --animate-meteor: meteor 5s linear infinite;
+  --animate-shine: shine var(--duration) infinite linear;
+}
+@keyframes shine {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  to { background-position: 0% 0%; }
 }
 @keyframes meteor {
   0% { transform: rotate(var(--angle)) translateX(0); opacity: 1; }
@@ -167,7 +173,7 @@
   100% { transform: rotate(var(--angle)) translateX(-500px); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-meteor { animation: none !important; }
+  .animate-meteor, .animate-shine { animation: none !important; }
 }
 
 /* Grain finish on every solid box (owner's pick, 2026-12): a soft top light
@@ -187,4 +193,91 @@
 }
 @media (forced-colors: active) {
   .ui-grain, .ui-solid { background-image: none; }
+}
+
+/* Surface light (components/effects/surfaceLight.ts): a soft light follows
+   the pointer inside a solid box (Magic UI Magic Card's radial gradient),
+   and a clickable box gets one glass glare sweep on entry (React Bits Glare
+   Hover). --mx/--my are written on the box itself. */
+@property --ui-gx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -40%;
+}
+:root,
+[data-palette] {
+  --ui-spot: rgb(62 99 221 / 0.07); /* Radix indigo 9 */
+  --ui-glare: rgb(255 255 255 / 0.55);
+}
+[data-mode='dark'] {
+  --ui-spot: rgb(110 131 255 / 0.13);
+  --ui-glare: rgb(255 255 255 / 0.09);
+}
+[data-lit] {
+  background-image:
+    radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), var(--ui-spot), transparent 70%),
+    var(--ui-grain) !important;
+}
+[data-lit][data-glare] {
+  --ui-gx: 140%;
+  transition: --ui-gx 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  background-image:
+    linear-gradient(115deg, transparent calc(var(--ui-gx) - 14%), var(--ui-glare) var(--ui-gx), transparent calc(var(--ui-gx) + 14%)),
+    radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), var(--ui-spot), transparent 70%),
+    var(--ui-grain) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lit][data-glare] { transition: none; }
+}
+
+/* Message boxes: Magic UI Shine Border shows only while you type. */
+.ui-shine-on-focus > [data-shine] { opacity: 0; transition: opacity 240ms ease; }
+.ui-shine-on-focus:focus-within > [data-shine] { opacity: 1; }
+
+/* Neon edge for special status boxes (your rank, a live contest): Magic UI
+   Neon Gradient Card's moving two-colour edge and soft halo, toned down.
+   The edge is a masked ::before ring; the halo a blurred ::after. */
+:root,
+[data-palette] {
+  --ui-neon-a: #3e63dd; /* Radix indigo 9 */
+  --ui-neon-b: #0797b9; /* Radix cyan 10 */
+}
+[data-mode='dark'] {
+  --ui-neon-a: #6e83ff;
+  --ui-neon-b: #23afd0;
+}
+@keyframes ui-neon-spin {
+  0% { background-position: top center; }
+  100% { background-position: bottom center; }
+}
+.ui-neon {
+  position: relative;
+}
+.ui-neon::before,
+.ui-neon::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(0deg, var(--ui-neon-a), var(--ui-neon-b));
+  background-size: 100% 200%;
+  animation: ui-neon-spin 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.ui-neon::before {
+  padding: 1.5px;
+  z-index: 2;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.ui-neon::after {
+  /* No stacking context on the box, so the halo sits behind the box's own
+     fill and only shows around its edge. */
+  z-index: -1;
+  filter: blur(18px);
+  opacity: 0.18;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-neon::before, .ui-neon::after { animation: none; }
 }

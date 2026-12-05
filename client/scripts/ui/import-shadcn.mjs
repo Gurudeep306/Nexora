@@ -124,6 +124,11 @@ function transform(name, src) {
   for (const imp of [/import \* as React from "react"\n/, /import React from "react"\n/]) {
     if (imp.test(s) && !/\bReact\./.test(s.replace(imp, ''))) s = s.replace(imp, '')
   }
+  // Type-only names from motion must be imported as types (verbatimModuleSyntax).
+  s = s.replace(/import \{([^}]*)\} from ['"]motion\/react['"]/g, (m, names) =>
+    m.replace(names, names.replace(/(^|,|\s)(Transition|SpringOptions|MotionStyle|MotionValue|Variants)(?=\s*(,|$))/g, '$1type $2')))
+  // An unused default React import next to named ones.
+  if (/import React, \{/.test(s) && !/\bReact\./.test(s.replace(/import React, \{/, ''))) s = s.replace(/import React, \{/, 'import {')
   for (const [a, b] of SOLID) s = s.replace(a, b)
   for (const [a, b] of PER_FILE[name] || []) {
     const before = s

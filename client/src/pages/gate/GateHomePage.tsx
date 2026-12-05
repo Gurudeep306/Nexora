@@ -173,7 +173,7 @@ function ExamDesk({ summary, loading }: { summary: GateSummary | null; loading: 
 
       {/* Today's study plan and quick action bar */}
       <div className="gh-plan has-sprinkles overflow-hidden">
-        <FeatureFx beam />
+        <FeatureFx />
         <TodayPlan summary={summary} />
         <div className="gh-plan-actions">
           <LinkButton to={dueN > 0 ? GATE_ROUTES.review : practiceLink({ exam })} variant="primary" icon={dueN > 0 ? 'brain' : 'play'}>
