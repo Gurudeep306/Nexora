@@ -134,3 +134,14 @@
     animation: none !important;
   }
 }
+
+/* prompt-kit text loaders (sc/loader.tsx) use the site's `shimmer` keyframes
+   (index.css). Still text for anyone who asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[shimmer'],
+  [class*='animate-[pulse-dot'],
+  [class*='animate-[typing'],
+  [class*='animate-[wave'] {
+    animation: none !important;
+  }
+}
