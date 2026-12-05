@@ -10,7 +10,7 @@
 
   The selectors work on any element, so previews can scope a theme.
 */
-import { ACCENTS, DEFAULT_PALETTE, INKS, PALETTES, type ModeTokens } from './palettes.ts'
+import { ACCENTS, DEFAULT_PALETTE, INKS, PALETTES, TONES, type ModeTokens } from './palettes.ts'
 import { CODE_FONTS, HEADING_FACES, READ_FACES, SOLUTION_FONTS, UI_FONTS, codeFontStack, faceStack, solutionFontStack, uiFontStacks, type FallbackMetrics } from './fonts.ts'
 
 const ok = (s: string) => `oklch(${s})`
@@ -65,6 +65,14 @@ export function buildThemeCss(): string {
       const t = a[mode]
       out.push(`[data-accent="${a.id}"][data-mode="${mode}"]{--oklch-accent-0:${ok(t.accent)};--oklch-accent-1:${ok(t.accent2)};--on-accent:${ok(t.onAccent)}}`)
     }
+  }
+  // Tones: another set of neutrals for one mode (Appearance → Theme).
+  for (const t of TONES) {
+    const v: [string, string][] = [
+      ['--oklch-bg-0', t.bg[0]], ['--oklch-bg-1', t.bg[1]], ['--oklch-bg-2', t.bg[2]], ['--oklch-bg-3', t.bg[3]], ['--oklch-bg-4', t.bg[4]],
+      ['--oklch-fg-0', t.fg[0]], ['--oklch-fg-1', t.fg[1]], ['--oklch-fg-2', t.fg[2]], ['--oklch-border', t.border],
+    ]
+    out.push(`[data-tone-${t.mode}="${t.id}"][data-mode="${t.mode}"]{${v.map(([k, val]) => `${k}:${ok(val)}`).join(';')}}`)
   }
   // Personal choices on top of a theme (Appearance → Make it yours). Two
   // attributes each, so they win over a theme's own [data-style] rules.

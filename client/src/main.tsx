@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react'
 import { createRoot } from 'react-dom/client'
 import { startSurfaceLight } from './components/effects/surfaceLight'
 import { applyBoxTexture } from './theme/boxTexture'
+import { applyTone } from './theme/tone'
 // Self-hosted default typefaces (no third-party font requests). Any other
 // font the user picks is loaded on demand — see theme/fontLoaders.ts.
 import '@fontsource-variable/geist'
@@ -40,6 +41,7 @@ initFaviconFx()
 
 // Solid boxes answer the cursor (a soft light and a hover glare) and carry
 // the chosen moving texture.
+applyTone()
 applyBoxTexture()
 startSurfaceLight()
 

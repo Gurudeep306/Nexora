@@ -38,6 +38,17 @@ export interface ModeTokens {
   syntax: SyntaxTokens;
 }
 
+/** An alternative set of neutrals for one mode (Appearance → Theme). */
+export interface Tone {
+  id: string;
+  mode: ThemeMode;
+  label: string;
+  hint: string;
+  bg: ModeTokens["bg"];
+  fg: ModeTokens["fg"];
+  border: string;
+}
+
 export interface Palette {
   id: string;
   name: string;
@@ -127,6 +138,38 @@ const NEXORA_DARK: ModeTokens = {
     comment: "0.769 0.022 267.4",
   },
 };
+export const TONES: Tone[] = [
+  {
+    id: "graphite",
+    mode: "dark",
+    label: "Graphite",
+    hint: "Neutral near-black, Radix gray",
+    bg: [
+      "0.213 0.000 0.0",
+      "0.285 0.000 0.0",
+      "0.313 0.000 0.0",
+      "0.348 0.000 0.0",
+      "0.402 0.000 0.0",
+    ],
+    fg: ["0.949 0.000 0.0", "0.770 0.000 0.0", "0.715 0.000 0.0"],
+    border: "0.489 0.000 0.0",
+  },
+  {
+    id: "paper",
+    mode: "light",
+    label: "Paper",
+    hint: "Warm off-white, Radix sand",
+    bg: [
+      "0.982 0.001 106.4",
+      "0.994 0.001 106.4",
+      "0.956 0.002 67.8",
+      "0.931 0.003 84.6",
+      "0.910 0.004 91.4",
+    ],
+    fg: ["0.243 0.008 95.4", "0.498 0.008 106.7", "0.519 0.008 106.7"],
+    border: "0.851 0.006 95.1",
+  },
+];
 // </radix>
 
 export const PALETTES: Palette[] = [

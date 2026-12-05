@@ -5,6 +5,7 @@ import { useTheme } from '@/context/ThemeContext'
 import { DEFAULT_LOOK } from '@/theme/look'
 import { MakeItYours } from '@/components/look/MakeItYours'
 import { BoxTexture } from '@/components/look/BoxTexture'
+import { ToneChoice } from '@/components/look/ToneChoice'
 import { cn } from '@/lib/utils'
 import '@/components/look/theme-centre.css'
 
@@ -27,9 +28,9 @@ export default function ThemeCentrePage() {
       <header data-ui="page-header" className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
           <p data-ui="eyebrow" className="ed-label">Appearance</p>
-          <h1 data-ui="page-title" className="ed-title mt-2">Light &amp; Dark Interface</h1>
+          <h1 data-ui="page-title" className="ed-title mt-2">Light and dark</h1>
           <p className="ed-lead mt-2 max-w-2xl">
-            One cohesive design system crafted for focus across every page—switch between crisp pearl Light mode and deep obsidian Dark mode.
+            Pick light or dark, then a theme and a box texture for each mode.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -126,6 +127,8 @@ export default function ThemeCentrePage() {
           </button>
         </div>
       </section>
+
+      <ToneChoice />
 
       <BoxTexture />
 
