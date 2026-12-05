@@ -154,7 +154,7 @@ export function ZoneCard({
 
           {zoneNodes.length > 0 && (
             <div>
-              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+              <p className="mb-2 flex items-center gap-1.5 text-[12px] font-medium text-foreground-faint">
                 <Icon name="git-branch" className="size-3.5" aria-hidden="true" /> Skill nodes
               </p>
               <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
@@ -167,7 +167,7 @@ export function ZoneCard({
 
           {roadmapLevel && roadmapLevel.topics.length > 0 && (
             <div>
-              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+              <p className="mb-2 flex items-center gap-1.5 text-[12px] font-medium text-foreground-faint">
                 <Icon name="route" className="size-3.5" aria-hidden="true" /> Weekly practice
               </p>
               <div className="space-y-2">

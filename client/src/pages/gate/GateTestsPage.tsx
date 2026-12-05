@@ -83,7 +83,7 @@ function Chip({ on, onClick, children, title }: { on: boolean; onClick: () => vo
 function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: ReactNode }) {
   return (
     <fieldset className="space-y-2">
-      <legend className="flex w-full items-baseline justify-between text-[11.5px] font-semibold tracking-wide text-text-muted uppercase">
+      <legend className="flex w-full items-baseline justify-between text-[12px] font-medium text-text-muted">
         <span>{label}</span>
         {hint && <span className="font-normal tracking-normal normal-case">{hint}</span>}
       </legend>
@@ -188,7 +188,7 @@ export default function GateTestsPage() {
       <div className="space-y-8 pb-24">
         {/* ── Presets ── */}
         <section aria-labelledby="presets-h" className="space-y-3">
-          <h2 id="presets-h" className="text-[13px] font-semibold tracking-wide text-text-muted uppercase">
+          <h2 id="presets-h" className="text-[13px] font-medium text-text-muted">
             Start in one click
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -379,7 +379,7 @@ export default function GateTestsPage() {
 
         {/* ── History ── */}
         <section aria-labelledby="history-h" className="space-y-3">
-          <h2 id="history-h" className="text-[13px] font-semibold tracking-wide text-text-muted uppercase">
+          <h2 id="history-h" className="text-[13px] font-medium text-text-muted">
             Your tests
           </h2>
           {history.loading && !history.data ? (

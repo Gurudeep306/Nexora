@@ -308,7 +308,7 @@ export function GateFilterStudio({
       {more && (
         <div className="grid gap-4 border-t border-border pt-3 md:grid-cols-2">
           <fieldset className="space-y-2">
-            <legend className="mb-1.5 text-[11.5px] font-semibold tracking-wide text-text-muted uppercase">Year</legend>
+            <legend className="mb-1.5 text-[12px] font-medium text-text-muted">Year</legend>
             <div className="flex flex-wrap gap-1.5">
               {ERAS.map(([label, a, b]) => {
                 const ys = years.filter((y) => y >= a && y <= b).map(String)
@@ -340,7 +340,7 @@ export function GateFilterStudio({
 
           <div className="space-y-3">
             <fieldset>
-              <legend className="mb-1.5 text-[11.5px] font-semibold tracking-wide text-text-muted uppercase">Type</legend>
+              <legend className="mb-1.5 text-[12px] font-medium text-text-muted">Type</legend>
               <div className="flex flex-wrap gap-1.5">
                 {TYPES.map((t) => (
                   <Pill key={t} on={f.type.includes(t)} onClick={() => toggle('type', t)} title={TYPE_LABEL[t]}>
@@ -352,7 +352,7 @@ export function GateFilterStudio({
             </fieldset>
             <div className="flex flex-wrap gap-4">
               <fieldset>
-                <legend className="mb-1.5 text-[11.5px] font-semibold tracking-wide text-text-muted uppercase">Marks</legend>
+                <legend className="mb-1.5 text-[12px] font-medium text-text-muted">Marks</legend>
                 <div className="flex gap-1.5">
                   {['1', '2'].map((m) => (
                     <Pill key={m} on={f.marks.includes(m)} onClick={() => toggle('marks', m)}>
@@ -362,7 +362,7 @@ export function GateFilterStudio({
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="mb-1.5 text-[11.5px] font-semibold tracking-wide text-text-muted uppercase">Section</legend>
+                <legend className="mb-1.5 text-[12px] font-medium text-text-muted">Section</legend>
                 <div className="flex gap-1.5">
                   <Pill on={f.section.includes('ga')} onClick={() => toggle('section', 'ga')}>
                     Aptitude
@@ -373,7 +373,7 @@ export function GateFilterStudio({
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="mb-1.5 text-[11.5px] font-semibold tracking-wide text-text-muted uppercase">Figures</legend>
+                <legend className="mb-1.5 text-[12px] font-medium text-text-muted">Figures</legend>
                 <Pill on={f.hasFigure === 'yes'} onClick={() => setParam('hasFigure', f.hasFigure === 'yes' ? null : 'yes')}>
                   <ImageIcon className="size-3.5" /> With figures
                 </Pill>
@@ -383,7 +383,7 @@ export function GateFilterStudio({
 
           {topicOptions.length > 0 && (
             <fieldset className="md:col-span-2">
-              <legend className="mb-1.5 text-[11.5px] font-semibold tracking-wide text-text-muted uppercase">Topic</legend>
+              <legend className="mb-1.5 text-[12px] font-medium text-text-muted">Topic</legend>
               <div className="flex flex-wrap gap-1.5">
                 {topicOptions.map((t) => (
                   <Pill key={t.key} on={f.topic.includes(t.key)} onClick={() => toggle('topic', t.key)}>

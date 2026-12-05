@@ -50,12 +50,12 @@ export function PlatformContestCard({ contest, index = 0 }: { contest: PlatformC
             <span className="inline-flex items-center gap-1.5">
               {bucket === 'upcoming' ? (
                 <>
-                  <span className="text-[11px] tracking-wider text-foreground-faint uppercase">Starts in</span>
+                  <span className="text-[12px] text-foreground-faint">Starts in</span>
                   <CountdownTimer target={startMs} />
                 </>
               ) : endMs != null ? (
                 <>
-                  <span className="text-[11px] tracking-wider text-foreground-faint uppercase">Ends in</span>
+                  <span className="text-[12px] text-foreground-faint">Ends in</span>
                   <CountdownTimer target={endMs} countUpAfter={false} />
                 </>
               ) : null}

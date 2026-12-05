@@ -55,8 +55,6 @@
 .ai-md h5,
 .ai-md h6 {
   font-size: 0.78em;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-accent-brand);
 }
 
@@ -167,8 +165,6 @@
   margin-bottom: 0.2em;
   font-size: 0.72em;
   font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--c);
 }
 

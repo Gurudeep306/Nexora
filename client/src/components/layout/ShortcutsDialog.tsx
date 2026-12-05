@@ -65,7 +65,7 @@ export function ShortcutsDialog() {
     <Modal open={open} onClose={() => setOpen(false)} title="Keyboard shortcuts" description="Move around NexoraGuru without touching the mouse." size="md">
       <div className="grid gap-6 sm:grid-cols-2">
         <section>
-          <h3 className="mb-2 text-[11px] font-semibold tracking-[0.1em] text-text-secondary uppercase">General</h3>
+          <h3 className="mb-2 text-[12px] font-medium text-text-secondary">General</h3>
           <ul className="space-y-1.5 text-sm">
             {keyed.map((a) => (
               <Row key={a.id} label={a.id === 'shortcuts.open' ? 'This cheat-sheet' : a.title} keys={a.keys!} onClick={a.id === 'shortcuts.open' ? undefined : () => { setOpen(false); void a.run({}) }} />
@@ -75,7 +75,7 @@ export function ShortcutsDialog() {
           </ul>
         </section>
         <section>
-          <h3 className="mb-2 text-[11px] font-semibold tracking-[0.1em] text-text-secondary uppercase">Go to</h3>
+          <h3 className="mb-2 text-[12px] font-medium text-text-secondary">Go to</h3>
           <ul className="space-y-1.5 text-sm">
             {Object.entries(GO_SHORTCUTS).map(([k, to]) => (
               <Row key={k} label={LABELS[to] ?? to} keys={['G', k.toUpperCase()]} />

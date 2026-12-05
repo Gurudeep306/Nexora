@@ -388,7 +388,7 @@ export function CbtConsole({
                 ['Marks', String(totalMarks)],
               ].map(([k, v]) => (
                 <div key={k} className="card !p-3">
-                  <div className="text-[11.5px] tracking-wide text-text-muted uppercase">{k}</div>
+                  <div className="text-[12px] text-text-muted">{k}</div>
                   <div className="mt-0.5 font-mono text-lg font-semibold">{v}</div>
                 </div>
               ))}

@@ -44,7 +44,7 @@ export function SimilarStrip({ q, className }: { q: GateQuestion; className?: st
 
   return (
     <section className={cn('space-y-2', className)} aria-label="Similar questions">
-      <h3 className="flex items-center gap-1.5 px-1 text-[12px] font-semibold tracking-wide text-text-muted uppercase">
+      <h3 className="flex items-center gap-1.5 px-1 text-[12px] font-medium text-text-muted">
         <Sparkles className="size-3.5" /> Similar questions
         {list.length > 0 && (
           <Link to={`${GATE_ROUTES.practice}?ids=${ids}&i=1`} className="ml-auto text-[11.5px] font-medium tracking-normal text-accent-brand normal-case hover:underline">

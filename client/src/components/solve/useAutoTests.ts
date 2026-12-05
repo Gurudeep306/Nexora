@@ -37,6 +37,9 @@ export function useAutoTests({
     if (!ready || !key) return
     const { have: n, request: req } = latest.current
     if (!req || n >= MIN_TESTS || !autoTestsOn()) return
+    // The server needs a statement to write tests from (src/routes/coding.js
+    // refuses under 20 characters); without one, skip instead of a failed call.
+    if ((req.statement ?? '').trim().length < 20) return
     try {
       if (localStorage.getItem(doneKey(key))) return
     } catch {

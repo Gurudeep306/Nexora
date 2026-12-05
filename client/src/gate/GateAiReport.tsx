@@ -89,7 +89,7 @@ export function GateAiReport({
 
   const stat = (label: string, value: React.ReactNode, sub?: React.ReactNode) => (
     <div className="card !p-4">
-      <div className="text-[11.5px] font-medium tracking-wide text-text-muted uppercase">{label}</div>
+      <div className="text-[12px] font-medium text-text-muted">{label}</div>
       <div className="mt-1 font-mono text-2xl font-semibold text-text-primary tabular-nums">{value}</div>
       {sub && <div className="mt-1 text-[12px] text-text-muted">{sub}</div>}
     </div>
@@ -99,7 +99,7 @@ export function GateAiReport({
     <div className="mx-auto max-w-5xl space-y-6 pb-28">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[12px] font-medium tracking-wide text-text-muted uppercase">Mock result</p>
+          <p className="text-[12px] font-medium text-text-muted">Mock result</p>
           <h1 className="font-display text-2xl font-semibold tracking-tight text-text-primary sm:text-[28px]">{evalResult.paperTitle}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -115,7 +115,7 @@ export function GateAiReport({
       {/* Score */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card !p-4 sm:col-span-2 lg:col-span-1">
-          <div className="text-[11.5px] font-medium tracking-wide text-text-muted uppercase">Score</div>
+          <div className="text-[12px] font-medium text-text-muted">Score</div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span className="font-mono text-3xl font-semibold text-text-primary tabular-nums">{evalResult.totalScore}</span>
             <span className="text-[14px] text-text-muted">/ {evalResult.maxMarks}</span>

@@ -65,11 +65,11 @@ export function LevelRules({ currentLevel }: { currentLevel?: number }) {
           <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[18rem] text-left text-[12.5px]">
               <caption className="sr-only">Rank requirements</caption>
-              <thead className="bg-bg-app font-mono text-[10.5px] tracking-wider text-text-muted uppercase">
+              <thead className="bg-bg-app font-mono text-[12px] text-text-muted">
                 <tr>
                   <th scope="col" className="px-3.5 py-2.5 font-semibold">Rank</th>
                   <th scope="col" className="px-3.5 py-2.5 text-right font-semibold">XP Required</th>
-                  <th scope="col" className="px-3.5 py-2.5 text-right font-semibold">Problems Solved</th>
+                  <th scope="col" className="px-3.5 py-2.5 text-right font-semibold">Problems solved</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

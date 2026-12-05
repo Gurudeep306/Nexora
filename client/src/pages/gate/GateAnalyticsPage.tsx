@@ -344,7 +344,7 @@ function BreakdownTable({
       ) : (
         <div className="-mx-4 overflow-x-auto sm:-mx-5">
           <table className="w-full min-w-[640px] text-left text-[13px]">
-            <thead className="border-b border-border text-[11.5px] tracking-wide text-text-muted uppercase">
+            <thead className="border-b border-border text-[12px] text-text-muted">
               <tr>
                 {head('name', level === 'subject' ? 'Subject' : 'Topic', 'pl-4 sm:pl-5')}
                 {head('attempted', 'Attempted', 'text-right')}

@@ -174,7 +174,7 @@ export default function ProblemSetPage() {
           )}
           {sections.map((sec, si) => (
             <section key={`${sec.name}-${si}`} aria-label={sec.name || 'Problems'}>
-              {sec.name && <h2 className="mb-2 text-[13px] font-semibold tracking-wider text-text-muted uppercase">{sec.name}</h2>}
+              {sec.name && <h2 className="mb-2 text-[13px] font-medium text-text-muted">{sec.name}</h2>}
               <ol className="divide-y divide-border rounded-xl border border-border bg-bg-surface">
                 {sec.items.map((it) => (
                   <li key={it.position} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-2.5">

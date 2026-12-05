@@ -145,7 +145,7 @@ export function UsersSection({ onOpenUser, revision }: { onOpenUser: (username: 
               <col className="hidden w-[104px] lg:table-column" />
             </colgroup>
             <thead>
-              <tr className="text-[11px] font-semibold tracking-[0.08em] text-text-muted uppercase">
+              <tr className="text-[12px] font-medium text-text-muted">
                 {['User', 'Role', 'Status', 'Joined', 'Last seen'].map((h, i) => (
                   <th
                     key={h}

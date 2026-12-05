@@ -62,10 +62,8 @@
   min-width: 0;
 }
 .mr-label {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .mr-code {

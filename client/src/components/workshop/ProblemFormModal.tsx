@@ -176,7 +176,7 @@ export function ProblemFormModal({ open, me, editing, onClose, onSaved }: Props)
 
         {/* ── Samples ── */}
         <fieldset className="rounded-lg border border-border p-3">
-          <legend className="flex items-center gap-1.5 px-1 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+          <legend className="flex items-center gap-1.5 px-1 text-[12px] font-medium text-foreground-faint">
             <FileText className="size-3.5" /> Sample cases
           </legend>
           <div className="space-y-3">
@@ -221,7 +221,7 @@ export function ProblemFormModal({ open, me, editing, onClose, onSaved }: Props)
 
         {/* ── Hidden testcases ── */}
         <fieldset className="rounded-lg border border-border p-3">
-          <legend className="flex items-center gap-1.5 px-1 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+          <legend className="flex items-center gap-1.5 px-1 text-[12px] font-medium text-foreground-faint">
             <FlaskConical className="size-3.5" /> Judge testcases
           </legend>
           {errors.testcases && (

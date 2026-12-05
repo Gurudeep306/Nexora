@@ -529,7 +529,7 @@ function Overview({ show, isSelf, onAll }: { show: Showcase; isSelf: boolean; on
         {show.heatmap && (
           <Folio
             kicker="Consistency"
-            title="Practice Activity"
+            title="Practice activity"
             className={s ? 'pf-span-8' : 'col-span-full'}
             action={sentence ? <span className="hidden rounded-md border border-border bg-bg-app px-2.5 py-1 font-mono text-[11px] text-text-secondary sm:inline-block">{sentence}</span> : undefined}
           >
@@ -537,7 +537,7 @@ function Overview({ show, isSelf, onAll }: { show: Showcase; isSelf: boolean; on
           </Folio>
         )}
         {s && (
-          <Folio kicker="Breakdown" title="Solved by Difficulty" className={show.heatmap ? 'pf-span-4' : 'col-span-full'}>
+          <Folio kicker="Breakdown" title="Solved by difficulty" className={show.heatmap ? 'pf-span-4' : 'col-span-full'}>
             <DifficultyMultiples d={s.difficulty} />
           </Folio>
         )}
@@ -545,7 +545,7 @@ function Overview({ show, isSelf, onAll }: { show: Showcase; isSelf: boolean; on
 
       {/* Row 3: 5:4:3 Topic Radar/Bars + Language Stack + Connected Judges */}
       <div className="pf-bento-12">
-        <Folio kicker="Mastery" title="Top Topics" className={hasBridge ? 'pf-span-5' : 'pf-span-7'}>
+        <Folio kicker="Mastery" title="Top topics" className={hasBridge ? 'pf-span-5' : 'pf-span-7'}>
           <TopicBars topics={show.topics ?? []} />
         </Folio>
         <Folio kicker="Stack" title="Languages" className={hasBridge ? 'pf-span-4' : 'pf-span-5'}>
@@ -563,7 +563,7 @@ function Overview({ show, isSelf, onAll }: { show: Showcase; isSelf: boolean; on
         <Shelf achievements={show.achievements ?? []} onAll={onAll} />
         <Folio
           kicker="Activity Log"
-          title="Recent Activity"
+          title="Recent activity"
           className="pf-span-7"
           action={
             (show.timeline?.length ?? 0) > TIMELINE_SHOWN ? (

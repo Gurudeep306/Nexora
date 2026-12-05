@@ -34,10 +34,8 @@
     padding: 1rem 1.125rem;
   }
   .tk-kicker {
-    font-size: 9.5px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .tk-title {
@@ -182,10 +180,8 @@
     padding: 0 0.4rem;
     border-radius: 4px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
   .tk-inuse {
     background: var(--color-text-primary);

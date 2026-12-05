@@ -52,7 +52,7 @@ export interface NodeContentData {
   cards?: { front: string; back: string; kind?: string }[]
 }
 
-const H = 'mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase'
+const H = 'mb-2 flex items-center gap-1.5 text-[12px] font-medium text-foreground-faint'
 
 /** "Mark for review": a list kept on this device (shown as amber rings). */
 const REVIEW_KEY = 'nexus:review:v1'
@@ -188,7 +188,7 @@ export function NodeContent({
       <header className="flex items-start gap-3">
         <MasteryRing value={node.completed ? 100 : node.progress} color={zoneColor} state={state} icon={node.icon} due={due || marked} />
         <div className="min-w-0 flex-1">
-          <p className="mb-0 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+          <p className="mb-0 text-[12px] font-medium text-foreground-faint">
             Zone {zoneLevel} · {zoneName} · {kind}
           </p>
           <h2 className="mt-1 mb-0 font-display text-xl leading-snug tracking-wide text-foreground">{node.name}</h2>

@@ -164,8 +164,9 @@
     outline: 2px solid var(--color-focus);
     outline-offset: -2px;
   }
-  .sx-lesson.is-locked {
-    opacity: 0.62;
+  /* Locked lessons stay readable: muted text, no fade (contrast). */
+  .sx-lesson.is-locked .sx-lesson-no {
+    color: var(--color-text-muted);
   }
   .sx-lesson.is-locked .ed-ui {
     color: var(--color-text-muted);

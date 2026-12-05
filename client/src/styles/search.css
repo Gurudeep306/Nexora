@@ -198,9 +198,7 @@
 }
 .ui-search-panel .ui-search-group {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

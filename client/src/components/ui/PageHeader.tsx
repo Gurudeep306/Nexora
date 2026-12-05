@@ -44,7 +44,7 @@ export function PageHeader({
         )}
         <div className="min-w-0">
           {eyebrow && (
-            <p data-ui="eyebrow" className="mb-1.5 text-[11px] font-semibold tracking-[0.12em] text-accent-brand uppercase">{eyebrow}</p>
+            <p data-ui="eyebrow" className="mb-1.5 text-[12px] font-medium text-accent-brand">{eyebrow}</p>
           )}
           {/* Solid ink: gradient-clipped titles read as decoration. */}
           <h1 data-ui="page-title" className="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.022em] text-text-primary md:text-[30px]">

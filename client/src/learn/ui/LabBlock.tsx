@@ -200,7 +200,7 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
       {visual && (
         <div className="lab-visual border-t border-border bg-bg-app/50 p-3">
           <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-border pb-2">
-            <span className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-text-secondary">
+            <span className="flex items-center gap-1.5 text-[12px] font-medium text-text-secondary">
               <Footprints className="size-3.5 text-accent-brand" aria-hidden="true" />
               Step-by-step execution
             </span>

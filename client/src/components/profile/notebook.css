@@ -56,11 +56,10 @@
 
 .pf-kicker {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
@@ -145,7 +144,8 @@
   border: 1px solid var(--color-border);
   border-radius: 6px;
   background: var(--color-bg-app);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 500;
   color: var(--color-text-secondary);
@@ -177,7 +177,8 @@
   border: 1px solid color-mix(in oklab, var(--color-accent-brand) 30%, var(--color-border));
   border-radius: 6px;
   background: color-mix(in oklab, var(--color-accent-brand) 10%, transparent);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 600;
   color: var(--color-accent-brand);
@@ -390,7 +391,8 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 0.05rem 0.4rem;
   border-radius: 5px;
   background: var(--color-bg-app);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 10.5px;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
@@ -594,10 +596,9 @@ button.pf-strip-cell:hover:not(:disabled) {
 }
 .pf-donut-lbl {
   margin-top: 3px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--color-text-muted);
 }
 
@@ -644,7 +645,8 @@ button.pf-strip-cell:hover:not(:disabled) {
   flex: none;
 }
 .pf-bar-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -727,13 +729,15 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 0.1rem 0.4rem;
   border-radius: 5px;
   background: color-mix(in oklab, var(--color-state-success) 12%, transparent);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   font-weight: 600;
   color: var(--color-state-success);
 }
 .pf-judge-handle {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--color-accent-brand);
   text-decoration: none;
@@ -748,7 +752,8 @@ button.pf-strip-cell:hover:not(:disabled) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
@@ -818,7 +823,8 @@ button.pf-strip-cell:hover:not(:disabled) {
   overflow: hidden;
 }
 .pf-milestone-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
@@ -917,11 +923,10 @@ button.pf-strip-cell:hover:not(:disabled) {
 .pf-tl-badge {
   padding: 0.05rem 0.35rem;
   border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   background: var(--color-bg-surface-2);
   color: var(--color-text-secondary);
 }
@@ -939,7 +944,8 @@ button.pf-strip-cell:hover:not(:disabled) {
 }
 .pf-tl-time {
   flex: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);

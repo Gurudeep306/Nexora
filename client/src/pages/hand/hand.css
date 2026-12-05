@@ -180,9 +180,7 @@
 .hw-menu-k {
   margin: 0 0 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--color-text-muted);
 }
 .hw-menu-row {
@@ -418,9 +416,7 @@
 .hw-snap-k {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--color-text-muted);
 }
 .hw-snap-t {

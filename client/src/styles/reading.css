@@ -205,8 +205,6 @@
   font-family: var(--font-mono);
   font-size: 0.72em;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--read-muted);
 }
 .nx-aside[data-tone='accent'] .nx-aside-label {

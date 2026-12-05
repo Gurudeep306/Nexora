@@ -19,7 +19,7 @@ function DonutCenter({ value, label }: { value: string; label: string }) {
   return (
     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
       <span className="font-display text-2xl text-foreground tabular-nums">{value}</span>
-      <span className="text-[10px] font-semibold tracking-wider text-foreground-faint uppercase">{label}</span>
+      <span className="text-[12px] font-medium text-foreground-faint">{label}</span>
     </div>
   )
 }

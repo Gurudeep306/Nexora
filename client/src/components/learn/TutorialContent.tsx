@@ -16,7 +16,7 @@ const PROSE_CLASSES = [
   '[&_h1]:mt-5 [&_h1]:mb-2 [&_h1]:font-display [&_h1]:text-lg [&_h1]:tracking-wide [&_h1]:text-foreground',
   '[&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-base [&_h2]:tracking-wide [&_h2]:text-foreground',
   '[&_h3]:mt-4 [&_h3]:mb-1.5 [&_h3]:font-display [&_h3]:text-sm [&_h3]:tracking-wide [&_h3]:text-foreground',
-  '[&_h4]:mt-3 [&_h4]:mb-1 [&_h4]:text-xs [&_h4]:font-semibold [&_h4]:tracking-wider [&_h4]:uppercase [&_h4]:text-primary-bright',
+  '[&_h4]:mt-3 [&_h4]:mb-1 [&_h4]:text-xs [&_h4]:font-medium [&_h4]: [&_h4]: [&_h4]:text-primary-bright',
   '[&_p]:my-2',
   '[&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-primary-bright [&_li]:my-1',
   '[&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1',

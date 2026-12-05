@@ -175,8 +175,6 @@
   margin: 0 0 4px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 .notes-tree-n {
@@ -612,8 +610,6 @@ h4.notes-h {
   margin: 0 0 4px !important;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 .notes-outline ol {
@@ -660,11 +656,10 @@ h4.notes-h {
   line-height: 1.35;
 }
 .nb-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--notes-subject-ink);
 }
 .nb-title {
@@ -822,11 +817,10 @@ h4.notes-h {
   padding: 1px 6px;
   border: 1px solid currentColor;
   border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .nb-level-easy {
   color: var(--color-state-success);
@@ -958,11 +952,10 @@ h4.notes-h {
 .nb-ex-problem-label,
 .nb-ex-answer-label {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--notes-subject-ink);
 }
 .nb-ex-steps {
@@ -1315,11 +1308,10 @@ h4.notes-h {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .notes-pager-title {
@@ -1365,10 +1357,8 @@ h4.notes-h {
   margin: 0;
 }
 .notes-overview dt {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .notes-overview dd {
@@ -1450,10 +1440,8 @@ h4.notes-h {
 }
 .notes-chapter-n {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--notes-subject-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -1950,10 +1938,8 @@ h4.notes-h {
 }
 .lab-kicker {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--notes-subject-ink, var(--color-accent-brand));
 }
 .lab-title {

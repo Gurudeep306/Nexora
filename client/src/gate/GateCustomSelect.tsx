@@ -149,7 +149,7 @@ export function GateCustomSelect({
               const isSel = o.value === value
               return (
                 <div key={o.value}>
-                  {head && <div className="px-2.5 pt-2 pb-1 text-[10.5px] font-semibold tracking-wider text-text-muted uppercase">{head}</div>}
+                  {head && <div className="px-2.5 pt-2 pb-1 text-[12px] font-medium text-text-muted">{head}</div>}
                   <button
                     type="button"
                     role="option"

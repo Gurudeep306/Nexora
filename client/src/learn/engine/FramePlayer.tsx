@@ -421,7 +421,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
             <Sparkles className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="mb-0 text-[10.5px] font-semibold tracking-[0.14em] text-accent-brand uppercase">{kicker}</p>
+            <p className="mb-0 text-[12px] font-medium text-accent-brand">{kicker}</p>
             <p className="mb-0 font-display text-[15.5px] leading-snug font-semibold text-text-primary">{title}</p>
             {blurb && <div className="viz-blurb mt-0.5 mb-0 text-[12.5px] text-text-muted">{blurb}</div>}
           </div>

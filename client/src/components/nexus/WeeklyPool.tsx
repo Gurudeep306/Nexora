@@ -44,7 +44,7 @@ export function WeeklyPool({
       <CardContent className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="m-0 font-display text-sm tracking-wider text-foreground uppercase">
+            <h2 className="m-0 font-display text-sm text-foreground">
               Weekly Practice Pool — Zone {level.level}
             </h2>
             <p className="mt-0.5 text-xs text-foreground-dim">

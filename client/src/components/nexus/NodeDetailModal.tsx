@@ -65,7 +65,7 @@ export function NodeDetailModal({
         {/* Progress */}
         <div>
           <div className="mb-1.5 flex items-baseline justify-between text-xs">
-            <span className="font-semibold tracking-wider text-foreground-faint uppercase">Mastery</span>
+            <span className="font-medium text-foreground-faint">Mastery</span>
             <span className="font-mono text-foreground-dim tabular-nums">
               {node.solved} / {node.target} · {node.progress}%
             </span>
@@ -76,7 +76,7 @@ export function NodeDetailModal({
         {/* Prerequisites */}
         {node.requires.length > 0 && (
           <div>
-            <p className="mb-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">Prerequisites</p>
+            <p className="mb-1.5 text-[12px] font-medium text-foreground-faint">Prerequisites</p>
             <div className="flex flex-wrap gap-1.5">
               {node.requires.map((req) => {
                 const reqNode = allNodes.find((n) => n.id === req)
@@ -101,7 +101,7 @@ export function NodeDetailModal({
         {/* Resources */}
         {node.resources.length > 0 && (
           <div>
-            <p className="mb-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">Resources</p>
+            <p className="mb-1.5 text-[12px] font-medium text-foreground-faint">Resources</p>
             <div className="flex flex-wrap gap-1.5">
               {node.resources.map((r) => (
                 <a
@@ -121,7 +121,7 @@ export function NodeDetailModal({
 
         {/* Practice problems */}
         <div>
-          <p className="mb-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+          <p className="mb-1.5 text-[12px] font-medium text-foreground-faint">
             Practice problems
             {problemsApi.data && (
               <span className="ml-1 normal-case"> · {problemsApi.data.skill.totalAvailable} in pool</span>

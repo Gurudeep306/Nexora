@@ -22,7 +22,7 @@ export interface NodeInsight {
   peer: { learners: number; mastered: number; pct: number | null; medianDays: number | null } | null
 }
 
-const H = 'mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase'
+const H = 'mb-2 flex items-center gap-1.5 text-[12px] font-medium text-foreground-faint'
 
 /** Confidence as a thin meter; the breakdown shows on hover and focus. */
 /** The level of these sections' headings: h3 inside the Nexus panel (its title is an h2), h2 on a lesson page (its title is the h1). */
@@ -36,7 +36,7 @@ export function MasteryMeter({ score, breakdown, color }: { score: number; break
   return (
     <div className="group relative" tabIndex={0} aria-label={`Mastery confidence ${score}%: ${breakdown}`}>
       <div className="mb-1 flex items-baseline justify-between text-[11px]">
-        <span className="font-semibold tracking-wider text-foreground-faint uppercase">Confidence</span>
+        <span className="font-medium text-foreground-faint">Confidence</span>
         <span className="font-mono text-foreground tabular-nums">{score}%</span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-bg-surface-3">
@@ -308,7 +308,7 @@ export function Flashcards({ cards, onAddToReview, canReview }: { cards: { front
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={`${i}-${flip}`} initial={{ opacity: 0, rotateX: -12 }} animate={{ opacity: 1, rotateX: 0 }} exit={{ opacity: 0, rotateX: 12 }} transition={{ duration: 0.18 }}>
-            <p className="mb-1 text-[10.5px] font-semibold tracking-wider text-foreground-faint uppercase">{flip ? 'Answer' : 'Prompt'}</p>
+            <p className="mb-1 text-[12px] font-medium text-foreground-faint">{flip ? 'Answer' : 'Prompt'}</p>
             <div className={cn('text-[14px]', flip ? 'text-foreground-dim' : 'font-semibold text-foreground')}>
               <Markdown md={flip ? c.back : c.front} />
             </div>

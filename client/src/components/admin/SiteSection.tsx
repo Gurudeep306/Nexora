@@ -52,7 +52,7 @@ export function SiteSettingsPanel() {
 
   if (loading && !data) {
     return (
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Skeleton className="h-72" />
         <Skeleton className="h-72" />
         <Skeleton className="h-64" />
@@ -68,7 +68,7 @@ export function SiteSettingsPanel() {
   const on = data.privateActive
 
   return (
-    <div className="grid gap-4 xl:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
       {/* ── private mode ── */}
       <section className="nx-panel relative isolate overflow-hidden xl:col-span-2">
         <div className="nx-atmos opacity-70" aria-hidden="true" />
@@ -391,7 +391,7 @@ export function AnnouncementsPanel({ me }: { me: AdminMe }) {
           {/* live preview */}
           {body.trim() && (
             <div className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--nx-hair)]">
-              <p className="border-b border-[color:var(--nx-hair)] px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.12em] text-text-muted uppercase">Preview</p>
+              <p className="border-b border-[color:var(--nx-hair)] px-3 py-1.5 text-[12px] font-medium text-text-muted">Preview</p>
               {kind === 'banner' ? (
                 <div className="nx-bar" style={{ '--tone': tone } as CSSProperties}>
                   <div className="flex items-center gap-3 px-3 py-2 text-[13px]">

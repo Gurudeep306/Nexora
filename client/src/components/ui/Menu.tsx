@@ -57,7 +57,7 @@ export function MenuItem({
 export function MenuLabel({ className, ...props }: ComponentProps<typeof DM.Label>) {
   return (
     <DM.Label
-      className={cn('px-2.5 pt-1.5 pb-1 text-[10.5px] font-semibold tracking-[0.1em] text-text-secondary uppercase', className)}
+      className={cn('px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-text-secondary', className)}
       {...props}
     />
   )

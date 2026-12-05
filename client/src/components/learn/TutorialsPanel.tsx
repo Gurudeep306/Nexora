@@ -66,7 +66,7 @@ export function TutorialsPanel() {
         <StatCard icon="learn" label="Chapters" value={stats.data?.total ?? '—'} accent="primary" />
         <StatCard icon="check-circle" label="Completed" value={stats.data?.completed ?? '—'} accent="success" />
         <Card className="p-4">
-          <p className="text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">Track progress</p>
+          <p className="text-[12px] font-medium text-foreground-faint">Track progress</p>
           <p className="mt-1 font-display text-2xl text-cyan tabular-nums">
             {stats.data && stats.data.total > 0 ? Math.round((stats.data.completed / stats.data.total) * 100) : 0}%
           </p>
@@ -110,7 +110,7 @@ export function TutorialsPanel() {
                 if (!cats.length) return null
                 return (
                   <div key={g.group}>
-                    <p className="mb-1.5 text-[10px] font-semibold tracking-wider text-foreground-faint uppercase">{g.group}</p>
+                    <p className="mb-1.5 text-[12px] font-medium text-foreground-faint">{g.group}</p>
                     <ul className="space-y-0.5">
                       {cats.map((c) => {
                         const list = byCategory.get(c.id)!
@@ -142,7 +142,7 @@ export function TutorialsPanel() {
               })}
               {extraCategories.length > 0 && (
                 <div>
-                  <p className="mb-1.5 text-[10px] font-semibold tracking-wider text-foreground-faint uppercase">More</p>
+                  <p className="mb-1.5 text-[12px] font-medium text-foreground-faint">More</p>
                   <ul className="space-y-0.5">
                     {extraCategories.map((c) => (
                       <li key={c}>

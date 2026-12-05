@@ -10,7 +10,7 @@ export function Forecast({ upcoming, className }: { upcoming: Record<string, num
   return (
     <figure className={cn('space-y-2', className)}>
       <figcaption className="flex items-baseline justify-between text-[12px] text-text-muted">
-        <span className="font-semibold tracking-wide uppercase">Next 14 days</span>
+        <span className="font-medium">Next 14 days</span>
         <span className="font-mono tabular-nums">{total} due</span>
       </figcaption>
       <div className="flex h-20 items-end gap-1" role="img" aria-label={days.map((d) => `${d}: ${upcoming[d] ?? 0}`).join(', ')}>

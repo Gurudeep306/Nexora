@@ -502,7 +502,7 @@ function CellRow({ label, values, against }: { label: string; values: string[]; 
   const n = Math.max(values.length, against?.length ?? 0)
   return (
     <div className="flex items-center gap-2">
-      <span className="w-14 shrink-0 text-right text-[10.5px] font-semibold tracking-wide text-text-muted uppercase">{label}</span>
+      <span className="w-14 shrink-0 text-right text-[12px] font-medium text-text-muted">{label}</span>
       <div className="flex gap-1">
         {Array.from({ length: n }, (_, i) => {
           const v = values[i]

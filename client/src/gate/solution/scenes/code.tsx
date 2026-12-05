@@ -36,7 +36,7 @@ export function CodeScene({ f }: { f: CodeFrame }) {
         <div className="flex flex-col gap-2">
           {f.callStack && f.callStack.length > 0 && (
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-surface-2)] p-2">
-              <div className="mb-1 text-[10.5px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Call stack</div>
+              <div className="mb-1 text-[12px] font-medium text-[var(--color-text-muted)]">Call stack</div>
               <div className="flex flex-col-reverse gap-1">
                 {f.callStack.map((fr, i) => (
                   <motion.div
@@ -64,7 +64,7 @@ export function CodeScene({ f }: { f: CodeFrame }) {
           )}
           {f.output !== undefined && (
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-app)] p-2">
-              <div className="mb-1 text-[10.5px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Output</div>
+              <div className="mb-1 text-[12px] font-medium text-[var(--color-text-muted)]">Output</div>
               <pre className="whitespace-pre-wrap font-mono text-[12.5px] font-semibold text-[var(--color-text-primary)]">{f.output || ' '}</pre>
             </div>
           )}

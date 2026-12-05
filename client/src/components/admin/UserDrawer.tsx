@@ -230,7 +230,7 @@ function UserDetailBody({ username, me, onChanged, onDeleted }: { username: stri
                   ] as const
                 ).map(([label, v]) => (
                   <div key={label} className="bg-bg-surface px-3 py-2.5">
-                    <p className="text-[10.5px] font-medium tracking-wider text-text-muted uppercase">{label}</p>
+                    <p className="text-[12px] font-medium text-text-muted">{label}</p>
                     <p className="nx-num mt-0.5 text-[15px] font-semibold text-text-primary">{formatNumber(Number(v) || 0)}</p>
                   </div>
                 ))}
@@ -294,7 +294,7 @@ function UserDetailBody({ username, me, onChanged, onDeleted }: { username: stri
               <div className="space-y-4">
                 {groups.map((g) => (
                   <div key={g}>
-                    <p className="mb-1.5 text-[10.5px] font-semibold tracking-[0.12em] text-text-muted uppercase">{g}</p>
+                    <p className="mb-1.5 text-[12px] font-medium text-text-muted">{g}</p>
                     <div className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--nx-hair)]">
                       {me.catalog
                         .filter((p) => p.group === g)

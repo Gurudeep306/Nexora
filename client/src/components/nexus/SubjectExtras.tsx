@@ -235,7 +235,7 @@ export function StudyPlanView({
 
       {today && (
         <div className="rounded-xl border border-accent-brand/40 px-4 py-3">
-          <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-accent-brand uppercase">
+          <p className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-accent-brand">
             <Target className="size-3.5" aria-hidden="true" /> Today · {fmtMinutes(today.minutes)}
           </p>
           <ul className="mb-0 space-y-1">

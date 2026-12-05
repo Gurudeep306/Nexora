@@ -184,12 +184,12 @@ export default function SubmissionsPage() {
                   <TH className="w-9">
                     <span className="sr-only">Details</span>
                   </TH>
-                  <TH className="text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase">Verdict</TH>
-                  <TH className="text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase">Problem</TH>
-                  <TH className="hidden text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase md:table-cell">Platform</TH>
-                  <TH className="hidden text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase lg:table-cell">Language</TH>
-                  <TH className="text-right text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase">Runtime</TH>
-                  <TH className="hidden text-right text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase sm:table-cell">When</TH>
+                  <TH className="text-[12px] font-medium text-text-muted">Verdict</TH>
+                  <TH className="text-[12px] font-medium text-text-muted">Problem</TH>
+                  <TH className="hidden text-[12px] font-medium text-text-muted md:table-cell">Platform</TH>
+                  <TH className="hidden text-[12px] font-medium text-text-muted lg:table-cell">Language</TH>
+                  <TH className="text-right text-[12px] font-medium text-text-muted">Runtime</TH>
+                  <TH className="hidden text-right text-[12px] font-medium text-text-muted sm:table-cell">When</TH>
                 </TR>
               </THead>
               <TBody>

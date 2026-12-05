@@ -140,18 +140,18 @@ export default function AnalyticsPage() {
       </div>
 
       {/* main charts */}
-      <div className="mb-4 grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="mb-4 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <RatingClimbChart data={perf.ratingClimb} c={c} />
         <NextLevelCard perf={perf} />
       </div>
 
-      <div className="mb-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <WeeklyProgressChart data={perf.weeklyProgress} c={c} />
         <DifficultyDistChart data={perf.ratingDist} c={c} />
         <SolveSpeedChart data={perf.solveSpeed} c={c} />
       </div>
 
-      <div className="mb-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <PlatformDonut data={perf.platformDist} c={c} />
         <VerdictDonut data={perf.verdicts} c={c} />
         <LangUsageChart data={perf.langUsage} c={c} />
@@ -163,7 +163,7 @@ export default function AnalyticsPage() {
         </div>
       )}
 
-      <div className="mb-4 grid gap-4 xl:grid-cols-2">
+      <div className="mb-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <HourDistChart data={perf.hourDist} c={c} />
         <div className="flex flex-col">
           <div className="flex h-full flex-col rounded-[10px] border border-border bg-bg-surface">
@@ -180,19 +180,19 @@ export default function AnalyticsPage() {
                 <p className="an-today-num font-display text-3xl font-semibold tracking-[-0.025em] text-state-success tabular-nums">
                   {perf.todayStats.solved}
                 </p>
-                <p className="mt-1.5 text-[11px] font-medium tracking-[0.06em] text-text-muted uppercase">Solved</p>
+                <p className="mt-1.5 text-[12px] font-medium text-text-muted">Solved</p>
               </div>
               <div className="px-3">
                 <p className="an-today-num font-display text-3xl font-semibold tracking-[-0.025em] text-state-warning tabular-nums">
                   {perf.todayStats.attempted}
                 </p>
-                <p className="mt-1.5 text-[11px] font-medium tracking-[0.06em] text-text-muted uppercase">Attempted</p>
+                <p className="mt-1.5 text-[12px] font-medium text-text-muted">Attempted</p>
               </div>
               <div className="px-3">
                 <p className="an-today-num font-display text-3xl font-semibold tracking-[-0.025em] text-accent-brand tabular-nums">
                   {formatNumber(perf.todayStats.xp)}
                 </p>
-                <p className="mt-1.5 text-[11px] font-medium tracking-[0.06em] text-text-muted uppercase">XP Earned</p>
+                <p className="mt-1.5 text-[12px] font-medium text-text-muted">XP Earned</p>
               </div>
             </div>
             {/* last 7 days at a glance */}
@@ -226,7 +226,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* tag mastery + first-blood timeline */}
-      <div className="mb-6 grid gap-4 xl:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <TagRadar data={perf.tagAnalysis} />
         <FirstSolvesTimeline firstSolves={perf.firstSolves} />
       </div>

@@ -169,10 +169,8 @@
 .rq-kind {
   grid-row: span 2;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   padding-top: 0.15rem;
   font-variant-numeric: tabular-nums;

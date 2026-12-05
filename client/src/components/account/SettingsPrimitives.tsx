@@ -53,7 +53,7 @@ export function SettingsSection({
     <section className="space-y-4" aria-label={title}>
       <div className="flex items-center gap-2">
         {icon && <span className="text-primary-bright [&_svg]:size-4">{icon}</span>}
-        <h2 className="font-display text-sm tracking-wider text-foreground uppercase">{title}</h2>
+        <h2 className="font-display text-sm text-foreground">{title}</h2>
       </div>
       {description && <p className="-mt-2 text-xs text-foreground-dim">{description}</p>}
       {children}

@@ -63,7 +63,7 @@ export function BookmarkCard({
             {tags.map((t) => (
               <span
                 key={t}
-                className="rounded border border-border bg-surface-2 px-1.5 py-0.5 text-[10px] tracking-wide text-foreground-faint uppercase"
+                className="rounded border border-border bg-surface-2 px-1.5 py-0.5 text-[12px] text-foreground-faint"
               >
                 {t}
               </span>

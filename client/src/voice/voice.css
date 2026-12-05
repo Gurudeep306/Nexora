@@ -211,10 +211,8 @@
   }
   .vc-field legend {
     margin-bottom: 0.25rem;
-    font-size: 0.6875rem;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .vc-field label {

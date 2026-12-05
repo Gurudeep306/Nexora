@@ -18,7 +18,7 @@ function statusBadge(status: string) {
   return <Badge variant="default">unsolved</Badge>
 }
 
-const label = 'mb-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase'
+const label = 'mb-1.5 text-[12px] font-medium text-foreground-faint'
 
 /** "Needs · Trees (DSA)" / "Unlocks · B+ trees (DBMS)" chips; click jumps there. */
 export function CrossChips({ title, links, kind, onJump, hueOf }: { title: string; links: CrossLink[]; kind: 'needs' | 'unlocks'; onJump?: (l: CrossLink) => void; hueOf?: (subject: string) => string | undefined }) {
@@ -57,7 +57,7 @@ export function DsaProblems({ node }: { node: NexusNode }) {
   const problems = (data?.problems ?? []).slice(0, 12)
   return (
     <div>
-      <p className="mb-2 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+      <p className="mb-2 text-[12px] font-medium text-foreground-faint">
         Recommended Problems
         {data?.skill?.totalAvailable != null && <span className="ml-1 normal-case"> ({data.skill.totalAvailable} in pool)</span>}
       </p>
@@ -106,7 +106,7 @@ function SubjectPyqs({ node }: { node: NexusNode }) {
   return (
     <div>
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="mb-0 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+        <p className="mb-0 text-[12px] font-medium text-foreground-faint">
           GATE PYQs <span className="normal-case">({pool.pool} in pool)</span>
         </p>
         {qs.length > 0 && (
@@ -199,7 +199,7 @@ export function NodePanel({
           <div className="flex items-start gap-3">
             <MasteryRing value={node.completed ? 100 : node.progress} color={zoneColor} state={node.completed ? 'done' : node.unlocked ? 'open' : 'locked'} icon={node.icon} due={due} />
             <div className="min-w-0 flex-1">
-              <p className="mb-0 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+              <p className="mb-0 text-[12px] font-medium text-foreground-faint">
                 {zoneName} · {kind}
               </p>
               <h2 className="mt-1 mb-0 font-display text-lg leading-snug tracking-wide text-foreground">{node.name}</h2>
@@ -293,7 +293,7 @@ export function NodePanel({
           {/* progress */}
           <div>
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-semibold tracking-wider text-foreground-faint uppercase">Mastery</span>
+              <span className="font-medium text-foreground-faint">Mastery</span>
               <span className="font-mono text-foreground-dim tabular-nums">
                 {isDsa ? `${node.solved} / ${node.target} solved` : `${node.progress}%`}
               </span>
