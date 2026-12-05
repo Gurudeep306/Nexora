@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ArrowUp, ChevronDown, Square } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Sprinkles } from '@/components/effects/Sprinkles'
 import { SegmentedControl } from './SegmentedControl'
 
 /**
@@ -86,8 +87,9 @@ export function Composer({
         e.preventDefault()
         if (canSend) onSubmit()
       }}
-      className={cn('hv-composer rounded-2xl bg-[var(--hv-surface-1)] px-3 pb-2.5 pt-2 transition-shadow duration-[var(--hv-d-fast)]', className)}
+      className={cn('hv-composer has-sprinkles rounded-2xl bg-[var(--hv-surface-1)] px-3 pb-2.5 pt-2 transition-shadow duration-[var(--hv-d-fast)]', className)}
     >
+      <Sprinkles />
       {intent && onIntent && intents.length > 1 && (
         <div className="mb-1 flex flex-wrap items-center gap-2 border-b border-[var(--hv-border-subtle)] pb-1">
           <SegmentedControl size="sm" label="What should happen?" value={intent} onChange={onIntent} options={intents.map((i) => ({ value: i, label: INTENT_LABEL[i], hint: INTENT_HELP[i] }))} />

@@ -145,3 +145,14 @@
     animation: none !important;
   }
 }
+
+/* A box with Sprinkles (components/effects/Sprinkles.tsx): the specks sit
+   behind the box's own content. */
+.has-sprinkles {
+  position: relative;
+  isolation: isolate;
+}
+.has-sprinkles > :not([data-sprinkles]):not(.absolute):not(.fixed) {
+  position: relative;
+  z-index: 1;
+}

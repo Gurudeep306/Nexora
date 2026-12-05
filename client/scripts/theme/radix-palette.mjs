@@ -21,8 +21,8 @@ const require = createRequire(import.meta.url)
 const R = require('@radix-ui/colors')
 const here = path.dirname(fileURLToPath(import.meta.url))
 
-// sRGB hex -> OKLCH "L C H" (Björn Ottosson's OKLab).
-function oklch(hex) {
+// sRGB hex -> OKLab [L, a, b] (Björn Ottosson).
+function oklab(hex) {
   const n = hex.replace('#', '')
   const lin = [0, 2, 4].map((i) => {
     const c = parseInt(n.slice(i, i + 2), 16) / 255
@@ -35,6 +35,10 @@ function oklch(hex) {
   const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s
   const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s
   const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+  return [L, A, B]
+}
+// OKLab -> OKLCH "L C H".
+function lch([L, A, B]) {
   const C = Math.hypot(A, B)
   let H = (Math.atan2(B, A) * 180) / Math.PI
   if (H < 0) H += 360
@@ -66,23 +70,36 @@ const mixHex = (a, b, t) =>
 // 4.5:1 on every surface it sits on (Radix keeps step 10 for icons, not text).
 function mutedText(dark) {
   const g = R[dark ? 'slateDark' : 'slate']
-  const grounds = dark ? [g.slate1, g.slate3, g.slate4, g.slate5] : [g.slate2, '#ffffff', g.slate3, g.slate4]
+  const grounds = dark ? [g.slate2, g.slate4, g.slate5, g.slate6] : [g.slate2, '#ffffff', g.slate3, g.slate4]
   for (let t = 0; t <= 1.0001; t += 0.02) {
     const c = mixHex(g.slate10, g.slate11, t)
     if (grounds.every((bg) => ratio(c, bg) >= 4.5)) return oklch(c)
   }
   return oklch(g.slate11)
 }
+function oklch(hex) {
+  return lch(oklab(hex))
+}
+// The blue-tinted neutral (owner's choice, 2026-12: "dark, a little bluish",
+// light to match): Radix slate blended toward Radix indigo in OKLab, so each
+// step keeps slate's lightness ladder and takes some of indigo's hue.
+const TINT = { dark: 0.35, light: 0.2 }
+function tinted(dark, i) {
+  const a = oklab(R[dark ? 'slateDark' : 'slate'][`slate${i}`])
+  const b = oklab(R[dark ? 'indigoDark' : 'indigo'][`indigo${i}`])
+  const t = i >= 11 ? 0.12 : TINT[dark ? 'dark' : 'light']
+  return lch(a.map((v, k) => v * (1 - t) + b[k] * t))
+}
 const step = (name, dark, i) => oklch(R[`${name}${dark ? 'Dark' : ''}`][`${name}${i}`])
 
 function mode(dark) {
-  const s = (i) => step('slate', dark, i)
+  const s = (i) => tinted(dark, i)
   return {
     // Solid boxes: a card is a clear filled step above the page, not a line.
-    // Dark: slate-1 page, slate-3 cards. Light: slate-2 page, white cards.
-    bg: dark ? [s(1), s(3), s(4), s(5), s(6)] : [s(2), '1.000 0.000 0', s(3), s(4), s(5)],
+    // Dark: step 2 page (not black), step 4 cards. Light: step 2 page, white cards.
+    bg: dark ? [s(2), s(4), s(5), s(6), s(7)] : [s(2), '1.000 0.000 0', s(3), s(4), s(5)],
     fg: [s(12), s(11), mutedText(dark)],
-    border: s(7),
+    border: dark ? s(8) : s(7),
     // Indigo: step 9 is the solid fill, 10 its hover; dark uses 11 so the
     // same colour also reads as link text on the dark page.
     accent: dark ? step('indigo', true, 11) : step('indigo', false, 9),

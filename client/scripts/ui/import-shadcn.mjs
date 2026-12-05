@@ -81,6 +81,14 @@ const PER_FILE = {
     [/import \{ Markdown \} from "\.\/markdown"/, 'import { AiMarkdown } from "@/components/ai/AiMarkdown"'],
     [/<Markdown>\{children as string\}<\/Markdown>/, '<AiMarkdown text={children as string} size="compact" />'],
   ],
+  // Magic UI Particles: draw once and stay still for anyone who asks for
+  // less motion; stop when the tab is hidden.
+  'particles.tsx': [
+    [/useRef<NodeJS\.Timeout \| null>/, 'useRef<ReturnType<typeof setTimeout> | null>'],
+    [/    rafID\.current = window\.requestAnimationFrame\(animateRef\.current\)/,
+      `    if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    rafID.current = window.requestAnimationFrame(animateRef.current)`],
+  ],
   'sonner.tsx': [
     [/import \{ useTheme \} from "next-themes"\n/, 'import { useSyncExternalStore } from "react"\n'],
     [/const \{ theme = "system" \} = useTheme\(\)/,
