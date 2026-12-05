@@ -104,6 +104,19 @@ anything out:
   jump to the prerequisite. *Receded* (while another subject is open):
   35% opacity, no blur (blur costs frames).
 
+### 3.2a Every subject and chapter has its own small web (owner, 2026-12)
+
+- Each subject's chapter graph (and each chapter's lesson graph) has its own
+  shape, laid out from its real links, so no two subjects look alike.
+- In the big tree each subject box carries its **mini web**: a tiny,
+  precomputed SVG of its chapters and links (about 96 × 40, no text), drawn
+  as static paths (no React per mini node, so it costs nothing).
+- Opening the subject page shows **the same web** full size; opening a lesson
+  shows its chapter's web at the top.
+- The same states everywhere: a completed chapter or lesson is
+  **highlighted** (solid, bright in the subject's tone); an unfinished one
+  **fades**. Highlighted means bright, not a glow halo (site rule).
+
 ### 3.3 The arrows (spec's optical links, made calm and light)
 
 - **Four meanings, muted**: subject → subject (amber 9), subject → first
@@ -164,7 +177,9 @@ anything out:
   cache is invalidated, the tree lights up.
 - **Bottom**: "GATE questions on this lesson" (its `pyq_topics`), opens GATE
   practice filtered to exactly those; next lesson; back to the tree.
-- GATE notes and DSA pages use the same book.
+- GATE notes and DSA pages use the same book: one unified, premium notes
+  design for every subject (owner, 2026-12): same typography, figures,
+  tables, worked examples, definitions, "GATE radar" and summary blocks.
 
 ## 5. One animation player
 
