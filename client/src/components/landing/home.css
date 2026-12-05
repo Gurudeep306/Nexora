@@ -1,0 +1,571 @@
+/*
+  The public landing page (pages/LandingPage.tsx), after Tailark's "Dusk"
+  blocks (MIT): calm neutral surfaces, the site's solid boxes and material,
+  one ink button for the main action, and colour only for state. Light and
+  dark both; everything holds still under reduced motion.
+*/
+
+.lh {
+  --lh-hair: color-mix(in oklab, var(--color-text-primary) 9%, transparent);
+  --lh-hair-2: color-mix(in oklab, var(--color-text-primary) 14%, transparent);
+  font-family: var(--font-sans, 'Geist Variable', ui-sans-serif, system-ui, sans-serif);
+  overflow-x: clip;
+}
+
+/* ── Header ── */
+.lh-nav {
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+.lh-nav.is-scrolled {
+  background-color: color-mix(in oklab, var(--color-bg-app) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--lh-hair);
+}
+.lh-nav[data-state='open'] {
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-app);
+}
+.lh-menu {
+  flex: 1;
+}
+.lh-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.lh-link:hover {
+  color: var(--color-text-primary);
+}
+
+/* Buttons: one ink action (white on dark, black on light), one quiet ghost. */
+.lh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+.lh-btn:active {
+  transform: translateY(1px);
+}
+.lh-btn:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+.lh-btn-lg {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.lh-btn-ink {
+  background-color: var(--color-text-primary);
+  color: var(--color-bg-app);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-bg-app) 22%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 4px 14px -4px rgb(0 0 0 / 0.25);
+}
+.lh-btn-ink:hover {
+  background-color: color-mix(in oklab, var(--color-text-primary) 88%, var(--color-bg-app));
+}
+.lh-btn-ghost {
+  color: var(--color-text-primary);
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--lh-hair-2);
+}
+.lh-btn-ghost:hover {
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+}
+
+/* Light / dark: two quiet options. */
+.lh-mode {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+}
+.lh-mode-opt {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.lh-mode-opt:hover {
+  color: var(--color-text-primary);
+}
+.lh-mode-opt[aria-checked='true'] {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--ui-solid);
+}
+.lh-mode-opt:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 1px;
+}
+
+/* ── Hero ── */
+.lh-hero-grid {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 720px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--lh-hair) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lh-hair) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 30%, transparent 75%);
+  opacity: 0.7;
+}
+
+.lh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 999px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  text-decoration: none;
+  transition: box-shadow 0.2s ease;
+}
+.lh-pill:hover {
+  box-shadow: var(--ui-solid-hover, var(--ui-solid));
+}
+.lh-pill-rule {
+  width: 1px;
+  height: 14px;
+  background-color: var(--lh-hair-2);
+}
+.lh-pill-arrow {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklab, var(--color-text-primary) 7%, transparent);
+}
+@media (max-width: 480px) {
+  .lh-pill > span:nth-child(2),
+  .lh-pill > span:nth-child(3) {
+    display: none;
+  }
+  .lh-pill::after {
+    content: 'Made in India';
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    order: 1;
+  }
+  .lh-pill .lh-pill-arrow {
+    order: 2;
+  }
+}
+
+/* The product frame: a hairline that fades out downward around the window. */
+.lh-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--color-text-primary) 7%, transparent), transparent 70%);
+  box-shadow: inset 0 0 0 1px var(--lh-hair);
+  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 25%, transparent 92%);
+}
+.lh-window {
+  box-shadow:
+    var(--ui-solid),
+    0 30px 80px -30px rgb(0 0 0 / 0.45);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
+}
+.lh-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 14%, transparent);
+}
+
+.lh-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
+}
+.lh-tab {
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 9px;
+  text-align: left;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.lh-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lh-tab:hover {
+  color: var(--color-text-primary);
+}
+.lh-tab[aria-selected='true'] {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--ui-solid);
+}
+.lh-tab:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 1px;
+}
+@media (max-width: 560px) {
+  .lh-tab .text-text-muted {
+    display: none;
+  }
+}
+
+.lh-source {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+}
+.lh-source:hover {
+  color: var(--color-text-primary);
+}
+
+/* ── Feature cards ── */
+.lh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--color-bg-surface);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
+}
+.lh-card > :last-child {
+  margin-top: auto;
+}
+.lh-card-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 var(--lh-hair);
+  transition: color 0.15s ease;
+}
+.lh-card-link::after {
+  content: '→';
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+.lh-card-link:hover {
+  color: var(--color-text-primary);
+}
+.lh-card-link:hover::after {
+  transform: translateX(3px);
+}
+.lh-card-link:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: -2px;
+}
+
+/* Inner panels inside a card sit one step down. */
+.lh-art-lesson,
+.lh-code,
+.lh-art-gate {
+  border-radius: 14px;
+  background-color: var(--color-bg-app);
+  box-shadow: inset 0 0 0 1px var(--lh-hair);
+}
+
+.lh-art-lesson {
+  padding: 22px 14px 18px;
+}
+.lh-cell {
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 7vw, 36px);
+  height: clamp(28px, 7vw, 36px);
+  border-radius: 9px;
+  font: 500 13px/1 var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  transition: opacity 0.3s ease;
+}
+.lh-cell.is-out {
+  opacity: 0.35;
+}
+.lh-cell.is-mid {
+  box-shadow:
+    var(--ui-solid),
+    0 0 0 2px var(--color-accent-brand);
+}
+.lh-ptrs {
+  display: flex;
+  justify-content: space-between;
+  width: min(100%, 290px);
+  margin: 10px auto 0;
+  font: 500 11px/1 var(--font-mono, ui-monospace, monospace);
+  color: var(--color-text-muted);
+}
+.lh-ptrs .is-mid {
+  color: var(--color-accent-brand);
+}
+
+.lh-art-judge {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .lh-art-judge {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.lh-code {
+  overflow: hidden;
+}
+.lh-code-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  box-shadow: inset 0 -1px 0 var(--lh-hair);
+  overflow: hidden;
+}
+.lh-chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+.lh-chip.is-on {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.lh-pre {
+  margin: 0;
+  padding: 14px 16px 16px;
+  font: 12.5px/1.7 var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);
+  color: var(--color-text-secondary);
+  overflow-x: auto;
+}
+.lh-pre .t-k {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.lh-pre .t-n {
+  color: var(--color-accent-brand);
+}
+.lh-tests {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lh-tests li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-app);
+  box-shadow: inset 0 0 0 1px var(--lh-hair);
+}
+.lh-tests .lh-verdict {
+  justify-content: center;
+  font-weight: 600;
+  color: var(--color-state-success);
+  background-color: color-mix(in oklab, var(--color-state-success) 12%, var(--color-bg-app));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-state-success) 30%, transparent);
+}
+
+.lh-art-gate {
+  padding: 16px;
+}
+.lh-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  box-shadow: inset 0 0 0 1px var(--lh-hair);
+}
+.lh-opt-l {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+}
+.lh-opt.is-right {
+  color: var(--color-state-success);
+  background-color: color-mix(in oklab, var(--color-state-success) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-state-success) 35%, transparent);
+}
+.lh-opt.is-right .lh-opt-l {
+  color: var(--color-bg-app);
+  background-color: var(--color-state-success);
+}
+
+.lh-art-nexus {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.lh-edge {
+  stroke: var(--lh-hair-2);
+  stroke-width: 0.6;
+}
+.lh-edge.is-on {
+  stroke: color-mix(in oklab, var(--color-accent-brand) 60%, transparent);
+}
+.lh-node {
+  fill: var(--color-bg-app);
+  stroke: var(--lh-hair-2);
+  stroke-width: 0.6;
+}
+.lh-node.is-half {
+  fill: color-mix(in oklab, var(--color-accent-brand) 28%, var(--color-bg-app));
+  stroke: color-mix(in oklab, var(--color-accent-brand) 50%, transparent);
+}
+.lh-node.is-on {
+  fill: var(--color-accent-brand);
+  stroke: var(--color-accent-brand);
+}
+
+.lh-point-icon svg {
+  display: inline;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-1.5px);
+  color: var(--color-text-secondary);
+}
+
+.lh-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.lh-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.lh-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--color-bg-app);
+  box-shadow: inset 0 0 0 1px var(--lh-hair-2);
+}
+.lh-key.is-half {
+  background-color: color-mix(in oklab, var(--color-accent-brand) 28%, var(--color-bg-app));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-brand) 50%, transparent);
+}
+.lh-key.is-on {
+  background-color: var(--color-accent-brand);
+  box-shadow: none;
+}
+@media (max-width: 639px) {
+  .lh-btn-wide {
+    width: min(100%, 280px);
+  }
+}
+
+/* ── Stats ── */
+.lh-stat {
+  padding-top: 24px;
+  box-shadow: inset 0 1px 0 var(--lh-hair-2);
+}
+
+/* ── FAQ ── */
+.lh-faq .lh-faq-item {
+  border-bottom: 1px dashed var(--lh-hair-2);
+}
+.lh-faq .lh-faq-item:last-child {
+  border-bottom: 0;
+}
+
+/* ── Footer ── */
+.lh-footer {
+  box-shadow: inset 0 1px 0 var(--lh-hair);
+}
+.lh-footer-rule {
+  box-shadow: inset 0 1px 0 var(--lh-hair);
+}
+
+/* Motion: the judge's tests pass one by one, once, when the card appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .lh-tests li {
+    animation: lh-in 0.5s calc(0.6s + var(--k) * 0.18s) both cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes lh-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

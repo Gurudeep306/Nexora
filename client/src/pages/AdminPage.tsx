@@ -23,6 +23,7 @@ import { AiSection } from '@/components/admin/AiSection'
 import { LiveSection } from '@/components/admin/LiveSection'
 import { VoiceSttSection } from '@/components/admin/VoiceSttSection'
 import { RunnersSection } from '@/components/admin/RunnersSection'
+import { EmailPanel } from '@/components/admin/EmailPanel'
 import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
 import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
 import { SiteMapSection } from '@/components/admin/SiteMapSection'
@@ -221,6 +222,7 @@ export default function AdminPage() {
             {current?.id === 'site' && (
               <div className="space-y-6">
                 <SiteSettingsPanel />
+                <EmailPanel />
                 <DefaultStylePanel />
               </div>
             )}

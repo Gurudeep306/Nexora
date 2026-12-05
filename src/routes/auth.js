@@ -8,6 +8,16 @@ const { renameUserEverywhere } = require("../user-rename");
 const { isOwnerName, mayEnterPrivateSite } = require("../authz/permissions");
 const { getSettings, privateModeActive } = require("../authz/site-settings");
 const { banPayload, loadUserAccess, privatePayload } = require("../authz/access");
+const { createResetToken, findResetToken, consumeResetToken, SELF_TTL, MIN_PASSWORD } = require("../password-reset");
+const { emailConfigured, sendEmail, resetEmail } = require("../email");
+const { deployConfig } = require("../deploy-config");
+
+// Reset links always point at the site's own address (never the request's
+// Host header, which a caller could forge to steal a link).
+const siteBase = () => {
+  const c = deployConfig();
+  return c.publicUrl || c.appUrl;
+};
 
 // Columns that must never leave the server, whoever is asking.
 const SECRET_USER_FIELDS = ["password_hash", "provider_id"];
@@ -318,6 +328,75 @@ function createAuthRouter(deps) {
       await regenerateSession(req);
       persistSessionUser(req, user);
       res.json({ ok: true, user: sanitizeSessionUser(user) });
+    } catch (e) {
+      res.status(500).json({ ok: false, error: errMessage(e) });
+    }
+  });
+
+  /* ── Forgot password ──────────────────────────────────────────────
+     The answer never says whether an account exists. When email is set up
+     (Admin → Site → Email) a one-time link goes to the account's address;
+     otherwise the page says so, and staff can make a link in Admin. */
+  const forgotLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { ok: false, error: "Too many requests — try again in a few minutes." },
+  });
+  const resetLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { ok: false, error: "Too many attempts — try again in a few minutes." },
+  });
+
+  router.post("/api/user/forgot", forgotLimiter, async (req, res) => {
+    try {
+      const login = typeof req.body?.login === "string" ? req.body.login.trim() : "";
+      if (!login || login.length > 254) return res.status(400).json({ ok: false, error: "Enter your username or email" });
+      const email = await emailConfigured();
+      if (!email) return res.json({ ok: true, email: false });
+      const user = login.includes("@")
+        ? await get("SELECT username, email, password_hash FROM users WHERE email = ? COLLATE NOCASE", [login])
+        : await get("SELECT username, email, password_hash FROM users WHERE username = ? COLLATE NOCASE", [login.replace(/^@/, "")]);
+      // Only accounts with a password and an address get a link; the reply is the same either way.
+      if (user?.email && user.password_hash) {
+        const { token } = await createResetToken(user.username, { ttl: SELF_TTL, by: "self" });
+        const mail = resetEmail({ username: user.username, link: `${siteBase()}/reset/${token}`, minutes: Math.round(SELF_TTL / 60000) });
+        await sendEmail({ to: user.email, ...mail }).catch((e) => console.error("[forgot] email failed:", e.message));
+      }
+      res.json({ ok: true, email: true });
+    } catch (e) {
+      res.status(500).json({ ok: false, error: errMessage(e) });
+    }
+  });
+
+  router.get("/api/user/reset/:token", resetLimiter, async (req, res) => {
+    try {
+      const row = await findResetToken(req.params.token);
+      if (!row) return res.json({ ok: true, valid: false });
+      res.json({ ok: true, valid: true, username: row.username, expiresAt: row.expires_at });
+    } catch (e) {
+      res.status(500).json({ ok: false, error: errMessage(e) });
+    }
+  });
+
+  router.post("/api/user/reset", resetLimiter, async (req, res) => {
+    try {
+      const { token, password } = req.body || {};
+      if (typeof password !== "string" || password.length < MIN_PASSWORD || password.length > 200) {
+        return res.status(400).json({ ok: false, error: `Use a password of at least ${MIN_PASSWORD} characters` });
+      }
+      const row = await findResetToken(token);
+      if (!row || !(await consumeResetToken(token))) {
+        return res.status(400).json({ ok: false, error: "This link has expired or was already used. Ask for a new one." });
+      }
+      await run("UPDATE users SET password_hash=? WHERE username=?", [await hashPassword(password), row.username]);
+      // Every other device signs in again with the new password.
+      await run("DELETE FROM sessions WHERE json_extract(sess, '$.user.username') = ?", [row.username]).catch(() => {});
+      res.json({ ok: true, username: row.username });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }

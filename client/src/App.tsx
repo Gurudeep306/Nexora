@@ -22,6 +22,7 @@ const LiveRoomPage = lazy(() => import('@/pages/live/LiveRoomPage'))
 const LiveDevicePage = lazy(() => import('@/pages/live/LiveDevicePage'))
 const ExplainPadPage = lazy(() => import('@/pages/explain/ExplainPadPage'))
 const AuthPage = lazy(pageLoaders.AuthPage)
+const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'))
 const WelcomePage = lazy(pageLoaders.WelcomePage)
 const LandingPage = lazy(pageLoaders.LandingPage)
 const HubPage = lazy(pageLoaders.HubPage)
@@ -129,6 +130,7 @@ export default function App() {
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/reset/:token" element={<ResetPasswordPage />} />
           {/* Handwriting on a tablet or a phone: opened from a one-time link, no sign-in. */}
           <Route path="/pad/:token" element={<PadPage />} />
           <Route path="/snap/:token" element={<SnapPage />} />
