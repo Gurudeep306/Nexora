@@ -27,6 +27,9 @@ const { sharedCache } = require("../shared-cache");
 
 const announcementCache = sharedCache({ name: "announcements", ttlMs: 5 * 60 * 1000, tables: ["announcements"] });
 const { defaultAvatar } = require("../avatar-set");
+const { createResetToken, STAFF_TTL } = require("../password-reset");
+const email = require("../email");
+const { deployConfig } = require("../deploy-config");
 const {
   FEATURE_FLAGS,
   NOTES_SHORTCUT_RE,
@@ -940,6 +943,69 @@ function createAdminRouter(deps) {
       if (!guardTarget(req, res, t)) return;
       await signOutEverywhere(t.username);
       await audit(req, "user.signout", { targetType: "user", target: t.username });
+      res.json({ ok: true });
+    }),
+  );
+
+  // A one-time password reset link for this member (24 hours), to send them
+  // however staff like. Works whether or not email is set up.
+  router.post(
+    "/api/admin/users/:username/reset-link",
+    requirePerm("users.manage"),
+    h(async (req, res) => {
+      const t = await loadTarget(req, res);
+      if (!t) return;
+      if (!guardTarget(req, res, t)) return;
+      const { token, expiresAt } = await createResetToken(t.username, { ttl: STAFF_TTL, by: req.access?.username || null });
+      const c = deployConfig();
+      await audit(req, "user.reset_link", { targetType: "user", target: t.username });
+      res.json({ ok: true, link: `${c.publicUrl || c.appUrl}/reset/${token}`, expiresAt });
+    }),
+  );
+
+  /* ── Email (password reset links): Brevo or Resend, key sealed ── */
+  router.get(
+    "/api/admin/site/email",
+    requirePerm("site.settings"),
+    h(async (_req, res) => res.json({ ok: true, email: await email.emailSettings() })),
+  );
+  router.put(
+    "/api/admin/site/email",
+    requirePerm("site.settings"),
+    h(async (req, res) => {
+      const b = req.body && typeof req.body === "object" ? req.body : {};
+      const before = await email.emailSettings();
+      let after;
+      try {
+        after = await email.saveEmailSettings(
+          { provider: typeof b.provider === "string" ? b.provider : null, fromEmail: b.fromEmail, fromName: b.fromName, apiKey: b.apiKey },
+          req.access?.username || null,
+        );
+      } catch (e) {
+        if (e.status === 400) return res.status(400).json({ ok: false, error: e.message });
+        throw e;
+      }
+      const shown = (x) => ({ provider: x.provider, fromEmail: x.fromEmail, fromName: x.fromName, keyLast4: x.keyLast4 });
+      await audit(req, "site.email", { targetType: "site", target: "email", before: shown(before), after: shown(after) });
+      res.json({ ok: true, email: after });
+    }),
+  );
+  router.post(
+    "/api/admin/site/email/test",
+    requirePerm("site.settings"),
+    h(async (req, res) => {
+      const to = typeof req.body?.to === "string" ? req.body.to.trim() : "";
+      try {
+        await email.sendEmail({
+          to,
+          subject: "NexoraGuru email works",
+          text: "This is a test from Admin → Site → Email. Password reset links will arrive like this.",
+          html: "<p>This is a test from Admin → Site → Email. Password reset links will arrive like this.</p>",
+        });
+      } catch (e) {
+        return res.status(400).json({ ok: false, error: e.message });
+      }
+      await audit(req, "site.email_test", { targetType: "site", target: "email" });
       res.json({ ok: true });
     }),
   );

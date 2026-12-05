@@ -221,11 +221,28 @@ from a range, since test files run in parallel and a clash fails the run.
   (position, size, names, pins; `components/layout/dockStore.ts`, settings
   v5 moves an untouched old default to the short pin list). Build pages with
   the kit (`ed-*` classes, `data-ui` hooks, tokens, `components/sc`).
-- **Landing and sign-in** (`pages/LandingPage.tsx`, `pages/AuthPage.tsx`) use the
-  editorial "field journal" look (owner's choice, 2026-11): parchment and ivory
-  paper, Newsreader serif for prose, Geist for controls, hairlines instead of
-  shadows, one clay button (bottom-only radius) for the main action. Tokens are
-  `--ed-*` in `styles/journal.css` (scope `.lp` / `.ed`), light and dark.
+- **Landing and sign-in** (owner's brief, 2026-12: simple, premium, true;
+  `pages/LandingPage.tsx` + `components/landing/home.css`, `pages/AuthPage.tsx`,
+  `pages/ResetPasswordPage.tsx` + `components/auth/AuthShell.tsx` and `auth.css`)
+  are built from Tailark's MIT marketing blocks (github.com/tailark/blocks:
+  "Dusk" hero, features, stats, FAQ, call to action and footer for the landing;
+  "Veil" login for sign-in), on the site's tokens and solid boxes with the box
+  material. One ink button (white on dark, black on light) per screen; Light
+  and Dark are the only choices; nothing follows the pointer. The hero window
+  plays the real lesson animations (`components/landing/*Preview.tsx`). Every
+  number and line must stay true (3,987 GATE questions from 54 papers,
+  1991–2026; 69 subject maps; 30+ judge languages): check before changing.
+- **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in
+  `src/routes/auth.js` and `src/routes/admin.js`): a reset link carries a
+  random token (only its hash is stored), works once, expires (30 minutes by
+  email, 24 hours when staff make one in the user panel → Reset link), retires
+  older links and signs the member's other devices out. Email goes through
+  Brevo or Resend on their free tiers, set in Admin → Site → Email (key sealed;
+  only its last four characters come back). With email off, the page says so
+  plainly and staff make the link. The answer to a request never says whether
+  an account exists. Links use `PUBLIC_URL`/`APP_URL`, never the Host header.
+  `/reset/<token>` and the reset APIs pass private mode. Tests:
+  `tests/password-reset.test.js`.
 - **The Field Journal kit** carries the landing look into the app (the
   Field Journal *theme* itself was retired in 2026-11; Himalaya is now the
   default): the shared `ed-*` classes in `styles/journal.css`, kit

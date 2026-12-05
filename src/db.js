@@ -1381,6 +1381,17 @@ async function initAdminTables() {
       lifted_by TEXT
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_user_bans_user ON user_bans(username, lifted_at)"],
+    // Password reset links (src/password-reset.js): only a hash of the token
+    // is kept; a link works once and expires.
+    [`CREATE TABLE IF NOT EXISTS password_resets (
+      token_hash TEXT PRIMARY KEY,
+      username TEXT NOT NULL,
+      created_by TEXT,
+      created_at INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL,
+      used_at INTEGER
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(username)"],
     [`CREATE TABLE IF NOT EXISTS site_settings (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL,

@@ -39,6 +39,8 @@ const PUBLIC_API = new Set([
   "/api/user/login",
   "/api/user/register",
   "/api/user/check-username",
+  "/api/user/forgot",
+  "/api/user/reset",
   "/api/site/status",
 ]);
 // Express routes case-insensitively and ignores trailing slashes, so compare
@@ -56,11 +58,14 @@ const isHandDevice = (p) =>
 const isLiveDevice = (p) => /^\/api\/live\/device\/[A-Za-z0-9_-]{20,64}$/.test(canon(p));
 // A tablet recording an explanation by QR: its token is the key (src/routes/explain.js).
 const isExplainDevice = (p) => /^\/api\/explain\/device\/[A-Za-z0-9_-]{20,64}(\/videos(\/[A-Za-z0-9_-]{16,32}\/(data|finish))?)?$/.test(canon(p));
-const isPublicApi = (p) => isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase()) || (/^\/api\/hive-bridge\/(hello|poll|result|script|approve|setup\.sh)$/i.test(canon(p)) || /^\/api\/hive-mcp$/i.test(canon(p)));
+// Checking a password reset link (src/routes/auth.js): the token is the key.
+const isResetCheck = (p) => /^\/api\/user\/reset\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
+const isPublicApi = (p) => isResetCheck(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase()) || (/^\/api\/hive-bridge\/(hello|poll|result|script|approve|setup\.sh)$/i.test(canon(p)) || /^\/api\/hive-mcp$/i.test(canon(p)));
 function isPublicPath(p) {
   if (isApi(p)) return isPublicApi(p);
   if (p === "/auth" || p.startsWith("/auth/")) return true; // sign-in page + OAuth
   if (/^\/(pad|snap)\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // handwriting device pages
+  if (/^\/reset\/[A-Za-z0-9_-]{40,64}\/?$/.test(p)) return true; // a password reset link
   if (/^\/notes-setup\/?$/.test(p)) return true; // connecting the iPad Notes app (the key is in the #fragment)
   if (/^\/live\/d\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet joining a Live room
   if (/^\/explain\/pad\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet recording an explanation

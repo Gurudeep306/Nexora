@@ -62,6 +62,7 @@ function UserDetailBody({ username, me, onChanged, onDeleted }: { username: stri
   const [warnReason, setWarnReason] = useState('')
   const [pending, setPending] = useState<Pending | null>(null)
   const [now] = useState(() => Date.now())
+  const [resetLink, setResetLink] = useState<string | null>(null)
 
   const can = (p: string) => me.isOwner || me.permissions.includes(p)
 
@@ -175,12 +176,53 @@ function UserDetailBody({ username, me, onChanged, onDeleted }: { username: stri
               <Icon name="logout" /> Sign out
             </button>
           )}
+          {can('users.manage') && (
+            <button
+              type="button"
+              className="nx-btn"
+              data-size="sm"
+              disabled={!canAct || busy === 'reset-link'}
+              onClick={async () => {
+                setBusy('reset-link')
+                try {
+                  const r = await api.post<{ link: string }>(`${base}/reset-link`, {})
+                  setResetLink(r.link)
+                } catch (e) {
+                  toast.error('Could not make a link', e instanceof ApiError ? e.message : undefined)
+                } finally {
+                  setBusy(null)
+                }
+              }}
+            >
+              <Icon name="key" /> Reset link
+            </button>
+          )}
           {can('users.ban') && !activeBan && (
             <button type="button" className="nx-btn" data-size="sm" data-tone="danger" disabled={!canAct} onClick={() => setTab('moderation')}>
               <Icon name="lock" /> Ban or suspend
             </button>
           )}
         </div>
+        {resetLink && (
+          <div className="relative z-10 mt-4 rounded-xl bg-bg-app p-3 shadow-[inset_0_0_0_1px_var(--nx-hair)]">
+            <p className="text-[12.5px] text-text-secondary">
+              Send this to @{u.username} yourself (WhatsApp, email). It works once, for 24 hours, and older links stop working.
+            </p>
+            <div className="mt-2 flex items-center gap-2">
+              <input readOnly value={resetLink} aria-label="Password reset link" onFocus={(e) => e.currentTarget.select()} className="h-8 min-w-0 flex-1 rounded-lg bg-bg-surface px-2.5 font-mono text-[12px] text-text-primary shadow-[inset_0_0_0_1px_var(--nx-hair)] outline-none" />
+              <button
+                type="button"
+                className="nx-btn"
+                data-size="sm"
+                onClick={() => {
+                  void navigator.clipboard?.writeText(resetLink).then(() => toast.success('Link copied'))
+                }}
+              >
+                <Icon name="copy" /> Copy
+              </button>
+            </div>
+          </div>
+        )}
         {!canAct && !isSelfOwner && (
           <p className="relative z-10 mt-3 flex items-center gap-2 text-xs text-text-muted">
             <Icon name="lock" className="size-3.5" />
