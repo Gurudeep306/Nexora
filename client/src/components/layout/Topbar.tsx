@@ -270,7 +270,7 @@ export function Topbar() {
         )}
         <VoiceButton />
         {user && <FocusTimer />}
-        <LookPopover />
+        <span className="hidden sm:contents"><LookPopover /></span>
         {user && <MessagesButton me={user.username} />}
         <Notifications />
 

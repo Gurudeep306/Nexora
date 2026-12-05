@@ -532,8 +532,8 @@
 .hb-quest:hover {
   border-color: var(--color-accent-brand);
 }
-.hb-quest.is-done {
-  opacity: 0.72;
+.hb-quest.is-done .hb-quest-line {
+  color: var(--color-text-secondary);
 }
 .hb-quest-check {
   display: grid;

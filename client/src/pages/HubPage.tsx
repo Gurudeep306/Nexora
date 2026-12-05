@@ -352,7 +352,7 @@ export default function HubPage() {
                     {primaryStep?.line ?? 'Pick up right where you left off with synchronized visualizations and practice.'}
                   </p>
                   <div className="hb-bar-wrap">
-                    <div className="hb-bar" role="progressbar" aria-valuenow={focusPct} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="hb-bar" role="progressbar" aria-label={`${activeFocus.title} progress`} aria-valuenow={focusPct} aria-valuemin={0} aria-valuemax={100}>
                       <span style={{ width: `${Math.max(focusPct, 4)}%` }} />
                     </div>
                     <div className="hb-bar-meta">
@@ -619,7 +619,7 @@ export default function HubPage() {
                 Ladder →
               </Link>
             </div>
-            <div className="hb-bar" role="progressbar" aria-valuenow={xpPct} aria-valuemin={0} aria-valuemax={100}>
+            <div className="hb-bar" role="progressbar" aria-label={`XP towards the next level`} aria-valuenow={xpPct} aria-valuemin={0} aria-valuemax={100}>
               <span style={{ width: `${xpPct}%` }} />
             </div>
             <p className="mt-2.5 mb-0 font-mono text-[11.5px] text-text-secondary tabular-nums">
