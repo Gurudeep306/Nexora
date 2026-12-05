@@ -39,6 +39,10 @@ export interface SiteStatus {
     corners?: string
     tabStyle?: string
     enforceForAll?: boolean
+    matDark?: string
+    matLight?: string
+    matDarkStrength?: number
+    matLightStrength?: number
   } | null
   banners: Announcement[]
   broadcasts: Announcement[]

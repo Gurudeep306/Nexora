@@ -9,6 +9,8 @@ export type Appearance = 'light' | 'dark' | 'system'
 export type { Look }
 
 const APPEARANCE_KEY = 'nexora:appearance'
+/** The admin's default light or dark (Admin → Appearance Control), cached for first paint. */
+export const SITE_APPEARANCE_KEY = 'nexora:appearance-site'
 export const LOOK_KEY = 'nexora:look'
 const RECENT_KEY = 'nexora:recent-themes'
 const MAX_RECENT = 6
@@ -17,7 +19,9 @@ interface ThemeValue {
   /** The user's preference. */
   appearance: Appearance
   setAppearance: (a: Appearance) => void
-  /** Light → dark → system. */
+  /** Use the site's default mode without saving it as this person's choice. */
+  followSiteMode: (m: ThemeMode) => void
+  /** Light ↔ dark. */
   cycle: () => void
   /** The mode actually rendered (a single-mode theme overrides the preference). */
   mode: ThemeMode
@@ -48,10 +52,13 @@ function readAppearance(): Appearance {
   try {
     const v = localStorage.getItem(APPEARANCE_KEY)
     if (v === 'light' || v === 'dark' || v === 'system') return v
+    const site = localStorage.getItem(SITE_APPEARANCE_KEY)
+    if (site === 'light' || site === 'dark') return site
   } catch {
     /* private mode */
   }
-  return 'system'
+  // Owner's choice (2026-12): two modes, dark by default.
+  return 'dark'
 }
 
 function readLook(): Look {
@@ -138,9 +145,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  /** Follow the site's default mode without saving it as this person's own choice. */
+  const followSiteMode = useCallback((m: ThemeMode) => {
+    try {
+      localStorage.setItem(SITE_APPEARANCE_KEY, m)
+    } catch {
+      /* ignore */
+    }
+    setAppearanceState(m)
+  }, [])
+
+  // Two modes only: light and dark.
   const cycle = useCallback(() => {
-    setAppearance(appearance === 'light' ? 'dark' : appearance === 'dark' ? 'system' : 'light')
-  }, [appearance, setAppearance])
+    setAppearance(mode === 'dark' ? 'light' : 'dark')
+  }, [mode, setAppearance])
 
   const setLook = useCallback((patch: Partial<Look>) => {
     setLookState((prev) => {
@@ -172,6 +190,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     () => ({
       appearance,
       setAppearance,
+      followSiteMode,
       cycle,
       mode,
       resolved: mode,
@@ -186,7 +205,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       resetLook,
       recentThemes,
     }),
-    [appearance, setAppearance, cycle, mode, modeLocked, preferredMode, look, shown, palette, setLook, resetLook, recentThemes],
+    [appearance, setAppearance, followSiteMode, cycle, mode, modeLocked, preferredMode, look, shown, palette, setLook, resetLook, recentThemes],
   )
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

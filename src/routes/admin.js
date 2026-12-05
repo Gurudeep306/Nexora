@@ -1177,6 +1177,8 @@ function createAdminRouter(deps) {
     }),
   );
 
+  const MATS = new Set(["frost", "glass", "sand", "marble", "metal", "linen", "blueprint", "ceramic"]);
+  const strength = (v) => (typeof v === "number" && Number.isFinite(v) ? Math.max(0, Math.min(3, Math.round(v * 20) / 20)) : 1.5);
   router.put(
     "/api/admin/site/theme-config",
     requirePerm("site.settings"),
@@ -1197,6 +1199,11 @@ function createAdminRouter(deps) {
         corners: pick("corners") || "theme",
         tabStyle: pick("tabStyle") || "theme",
         enforceForAll: !!b.enforceForAll,
+        // Box material per mode and its texture strength (client theme/materialLayers.ts).
+        matDark: MATS.has(b.matDark) ? b.matDark : "frost",
+        matLight: MATS.has(b.matLight) ? b.matLight : "frost",
+        matDarkStrength: strength(b.matDarkStrength),
+        matLightStrength: strength(b.matLightStrength),
       };
       await setSetting("theme_config", after, req.access.username);
       await setSetting("default_style", "nexora", req.access.username);

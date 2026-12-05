@@ -35,7 +35,7 @@ export function LookSync() {
             const parsed = JSON.parse(raw) as Record<string, unknown>
             const next = sanitizeLook(parsed)
             const a = parsed.appearance
-            const nextAppearance: Appearance = a === 'light' || a === 'dark' || a === 'system' ? a : 'system'
+            const nextAppearance: Appearance = a === 'light' || a === 'dark' ? a : 'dark'
             applyLook(next)
             setAppearance(nextAppearance)
             setServer({ user: username, value: JSON.stringify({ ...next, appearance: nextAppearance }) })

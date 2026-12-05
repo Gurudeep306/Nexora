@@ -38,11 +38,12 @@
         var P = /*__PALETTE_MODES__*/{};
         var sanitize = /*__SANITIZE_LOOK__*/null;
         var raw = null;
-        var appearance = 'system';
+        /* Two modes, dark by default (owner's choice, 2026-12); the admin's default is cached in nexora:appearance-site. */
+        var appearance = 'dark';
         try {
           raw = JSON.parse(localStorage.getItem('nexora:look') || 'null');
-          var a = localStorage.getItem('nexora:appearance');
-          if (a === 'light' || a === 'dark') appearance = a;
+          var a = localStorage.getItem('nexora:appearance') || localStorage.getItem('nexora:appearance-site');
+          if (a === 'light' || a === 'dark' || a === 'system') appearance = a;
         } catch (e) { /* storage blocked or unreadable — defaults apply */ }
         var look = T.defaults;
         try { if (sanitize) look = sanitize(raw, T); } catch (e) {}
