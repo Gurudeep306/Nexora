@@ -1,4 +1,4 @@
-// Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
+// Generated from shadcn/ui or a shadcn-registry library (MIT) by scripts/ui/import-shadcn.mjs.
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768
