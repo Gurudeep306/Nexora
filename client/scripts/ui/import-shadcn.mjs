@@ -84,6 +84,14 @@ const PER_FILE = {
   // Magic UI Particles: draw once and stay still for anyone who asks for
   // less motion; stop when the tab is hidden.
   'particles.tsx': [
+    // No pointer tracking: the original keeps the mouse in React state, so
+    // every mouse move re-rendered every particle box (felt as lag). Specks
+    // drift on their own.
+    [/interface MousePosition \{\n  x: number\n  y: number\n\}\n\n/, ''],
+    [/  useState,\n/, ''],
+    [/function MousePosition\(\): MousePosition \{[\s\S]*?\n  return mousePosition\n\}\n/, ''],
+    [/  const mousePosition = MousePosition\(\)/, '  const mousePosition = { x: 0, y: 0 }'],
+    [/  useEffect\(\(\) => \{\n    onMouseMoveRef\.current\(\)\n  \}, \[mousePosition\.x, mousePosition\.y\]\)\n/, ''],
     [/useRef<NodeJS\.Timeout \| null>/, 'useRef<ReturnType<typeof setTimeout> | null>'],
     [/    rafID\.current = window\.requestAnimationFrame\(animateRef\.current\)/,
       `    if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return

@@ -21,6 +21,7 @@ import { featureForPath } from '@/lib/site'
 import { SiteBanners } from '@/components/site/SiteBanners'
 import { PartOff, SectionOff } from '@/components/site/SectionOff'
 import { DUR, EASE_EMPHASIZED } from '@/lib/motion'
+import { BoxSkin } from '@/components/effects/BoxSkin'
 
 export function AppLayout() {
   const location = useLocation()
@@ -58,6 +59,8 @@ export function AppLayout() {
       <RouteProgress />
       <CommandPalette />
       <ShortcutsDialog />
+
+      <BoxSkin />
 
       <div className="relative z-10 flex min-h-dvh flex-col">
         <SiteBanners />

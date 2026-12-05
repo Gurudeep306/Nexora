@@ -738,3 +738,26 @@ a.hive-chip:hover {
 /* Sidebar recents: plain titles, quieter than the page links. */
 .hv-recent { min-height: 28px; font-size: 13px; color: var(--hv-text-2); }
 .hv-recent[data-on="true"]::before { display: none; }
+
+/* The collapsed sidebar's rail of icons. */
+.hv-rail-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--hv-text-3);
+  transition: background-color 120ms var(--hive-ease), color 120ms var(--hive-ease);
+}
+.hv-rail-icon:hover { color: var(--hv-text-1); background: var(--hv-fill); }
+.hv-rail-icon[data-on="true"] { color: var(--hv-text-1); background: var(--hv-surface-2); }
+.hv-rail-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-state-warning);
+}
