@@ -140,18 +140,18 @@ export default function AnalyticsPage() {
       </div>
 
       {/* main charts */}
-      <div className="mb-4 grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="mb-4 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <RatingClimbChart data={perf.ratingClimb} c={c} />
         <NextLevelCard perf={perf} />
       </div>
 
-      <div className="mb-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <WeeklyProgressChart data={perf.weeklyProgress} c={c} />
         <DifficultyDistChart data={perf.ratingDist} c={c} />
         <SolveSpeedChart data={perf.solveSpeed} c={c} />
       </div>
 
-      <div className="mb-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <PlatformDonut data={perf.platformDist} c={c} />
         <VerdictDonut data={perf.verdicts} c={c} />
         <LangUsageChart data={perf.langUsage} c={c} />
@@ -163,7 +163,7 @@ export default function AnalyticsPage() {
         </div>
       )}
 
-      <div className="mb-4 grid gap-4 xl:grid-cols-2">
+      <div className="mb-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <HourDistChart data={perf.hourDist} c={c} />
         <div className="flex flex-col">
           <div className="flex h-full flex-col rounded-[10px] border border-border bg-bg-surface">
@@ -226,7 +226,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* tag mastery + first-blood timeline */}
-      <div className="mb-6 grid gap-4 xl:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <TagRadar data={perf.tagAnalysis} />
         <FirstSolvesTimeline firstSolves={perf.firstSolves} />
       </div>

@@ -441,7 +441,7 @@ function FreeTab({ cat }: { cat: CatalogInfo | null }) {
           </div>
         </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {list.map((s, i) => {
           const on = connected.has(s.vendor)
           return (

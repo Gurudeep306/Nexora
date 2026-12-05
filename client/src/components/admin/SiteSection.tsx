@@ -52,7 +52,7 @@ export function SiteSettingsPanel() {
 
   if (loading && !data) {
     return (
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Skeleton className="h-72" />
         <Skeleton className="h-72" />
         <Skeleton className="h-64" />
@@ -68,7 +68,7 @@ export function SiteSettingsPanel() {
   const on = data.privateActive
 
   return (
-    <div className="grid gap-4 xl:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
       {/* ── private mode ── */}
       <section className="nx-panel relative isolate overflow-hidden xl:col-span-2">
         <div className="nx-atmos opacity-70" aria-hidden="true" />

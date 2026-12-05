@@ -16,7 +16,7 @@ export function WeaknessPanel({ data }: { data: WeaknessResponse }) {
   const rows = data.analysis.slice(0, 12)
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
