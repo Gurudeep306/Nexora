@@ -18,7 +18,7 @@ import { useSite } from '@/context/SiteContext'
 import { openCommandPalette } from './CommandPalette'
 import { DockBadge } from './DockBadge'
 import { DockEditor } from './DockEditor'
-import { DOCK_BY_ID, DOCK_ITEMS, DOCK_SIZES, isDockFocusRoute, useDock, type DockItem, type DockPosition } from './dockStore'
+import { DOCK_BY_ID, DOCK_ITEMS, DOCK_SIZES, isDockFocusRoute, noteRecent, readRecent, useDock, type DockItem, type DockPosition } from './dockStore'
 
 /** How far the swell reaches. (Resting and peak sizes come from the Dock size.) */
 const REACH = 160
@@ -237,6 +237,16 @@ export function Deck() {
   const hive = DOCK_BY_ID.get('hive')
   const items = mayHive && hive && enabled(hive) && !pinnedItems.includes(hive) ? [...pinnedItems, hive] : pinnedItems
   const rest = DOCK_ITEMS.filter((i) => !items.includes(i) && enabled(i))
+  // Recents (like the recent apps on a Mac's Dock): the last two places you
+  // opened from the Dock's list that aren't already in it.
+  const [recent, setRecent] = useState<string[]>(readRecent)
+  const here = DOCK_ITEMS.find((i) => enabled(i) && isActive(i, pathname, search, DOCK_ITEMS))
+  useEffect(() => {
+    if (here) setRecent(noteRecent(here.id))
+  }, [here])
+  const recentItems = dock.recents
+    ? recent.map((id) => DOCK_BY_ID.get(id)).filter((i): i is DockItem => !!i && enabled(i) && !items.includes(i)).slice(0, 2)
+    : []
   const slot = (showLabel ? 24 : 0) + (showLabel ? 10 : 7)
   const fit = vertical ? Math.floor((vh - 120) / (items.length + 1) - slot) : chosen.base
   const base = Math.max(30, Math.min(chosen.base, fit))
@@ -357,6 +367,29 @@ export function Deck() {
             className={cn('dock-divider bg-border-strong', vertical ? 'my-1 h-px w-9 self-center' : 'mx-1 mb-1.5 h-9 w-px self-end', showLabel && !vertical && 'mb-6')}
             aria-hidden="true"
           />
+
+          {recentItems.length > 0 && (
+            <>
+              {recentItems.map((item) => (
+                <DockIcon
+                  key={`recent-${item.id}`}
+                  item={item}
+                  pointer={pointer}
+                  magnify={dock.magnify}
+                  mono={mono}
+                  active={isActive(item, pathname, search, DOCK_ITEMS)}
+                  base={base}
+                  peak={peak}
+                  position={position}
+                  showLabel={showLabel}
+                />
+              ))}
+              <span
+                className={cn('dock-divider bg-border-strong', vertical ? 'my-1 h-px w-9 self-center' : 'mx-1 mb-1.5 h-9 w-px self-end', showLabel && !vertical && 'mb-6')}
+                aria-hidden="true"
+              />
+            </>
+          )}
 
           {/* More: everything not in the Dock, plus Customize */}
           <div className={cn('relative', showLabel && !vertical && 'mb-5')}>

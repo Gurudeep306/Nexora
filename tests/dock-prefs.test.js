@@ -15,7 +15,7 @@ test('an untouched old default moves to the short default', async () => {
   const { sanitizeDock, DEFAULT_DOCK } = await store();
   const out = sanitizeDock({ v: 4, pinned: OLD });
   assert.deepEqual(out.pinned, DEFAULT_DOCK.pinned);
-  assert.equal(out.v, 5);
+  assert.equal(out.v, 6);
   // Order does not matter: the same set is still the untouched default.
   assert.deepEqual(sanitizeDock({ v: 4, pinned: [...OLD].reverse() }).pinned, DEFAULT_DOCK.pinned);
 });
@@ -32,4 +32,13 @@ test('the default is short and every pin exists', async () => {
   const { DEFAULT_DOCK, DOCK_BY_ID } = await store();
   assert.ok(DEFAULT_DOCK.pinned.length <= 8);
   for (const id of DEFAULT_DOCK.pinned) assert.ok(DOCK_BY_ID.has(id), id);
+});
+
+test('v6: magnification turns on once, then stays a choice; Recents defaults on', async () => {
+  const { sanitizeDock, DEFAULT_DOCK } = await store();
+  assert.equal(DEFAULT_DOCK.magnify, true);
+  assert.equal(DEFAULT_DOCK.recents, true);
+  assert.equal(sanitizeDock({ v: 5, pinned: ['hub'], magnify: false }).magnify, true);
+  assert.equal(sanitizeDock({ v: 6, pinned: ['hub'], magnify: false }).magnify, false);
+  assert.equal(sanitizeDock({ v: 6, pinned: ['hub'], recents: false }).recents, false);
 });

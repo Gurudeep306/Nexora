@@ -47,11 +47,14 @@ export const MAX_PINNED = 14
 export interface DockPrefs {
   /**
    * 2 = mono default; 3 = Messages folded into Social; 4 = GATE folded into Lessons;
-   * 5 = the shorter default pin list (an untouched old default moves to it).
+   * 5 = the shorter default pin list (an untouched old default moves to it);
+   * 6 = magnification on and Recents (the premium Dock, 2026-12).
    */
-  v?: 2 | 3 | 4 | 5
+  v?: 2 | 3 | 4 | 5 | 6
   pinned: string[]
   magnify: boolean
+  /** Show the last places you visited that aren't pinned, after the divider. */
+  recents: boolean
   iconStyle: 'colour' | 'mono'
   autoHide: boolean
   position: DockPosition
@@ -82,7 +85,9 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 export const DEFAULT_DOCK: DockPrefs = {
   // A short, calm default; everything else is one click away in the Dock's "…" menu.
   pinned: ['hub', 'learn', 'problems', 'nexus', 'contests', 'social', 'search'],
-  magnify: false,
+  // Magnification as in Magic UI / Motion Primitives docks (owner's pick, 2026-12).
+  magnify: true,
+  recents: true,
   iconStyle: 'mono',
   autoHide: false,
   position: 'bottom',
@@ -114,9 +119,11 @@ export function sanitizeDock(raw: unknown): DockPrefs {
   if (v < 4) pinned = pinned.filter((id) => id !== 'gate')
   if (v < 5 && sameSet(pinned, OLD_DEFAULT_PINS)) pinned = DEFAULT_DOCK.pinned
   return {
-    v: 5,
+    v: 6,
     pinned: pinned.length ? pinned : DEFAULT_DOCK.pinned,
-    magnify: typeof r.magnify === 'boolean' ? r.magnify : DEFAULT_DOCK.magnify,
+    // Before v6 magnification was off by default; the premium Dock turns it on once.
+    magnify: v < 6 ? true : typeof r.magnify === 'boolean' ? r.magnify : DEFAULT_DOCK.magnify,
+    recents: typeof r.recents === 'boolean' ? r.recents : DEFAULT_DOCK.recents,
     iconStyle: v >= 2 && r.iconStyle === 'colour' ? 'colour' : 'mono',
     autoHide: typeof r.autoHide === 'boolean' ? r.autoHide : DEFAULT_DOCK.autoHide,
     position: DOCK_POSITIONS.some((x) => x.id === r.position) ? (r.position as DockPosition) : DEFAULT_DOCK.position,
@@ -166,4 +173,24 @@ export function useDock(): DockPrefs {
 export function tileColor(item: DockItem): string {
   const l = item.hue >= 60 && item.hue <= 110 ? 'calc(var(--dock-l) + 0.05)' : 'var(--dock-l)'
   return `oklch(${l} ${item.chroma ?? 0.16} ${item.hue})`
+}
+
+/* Recents: the places from the Dock's list you opened lately, newest first. */
+const RECENT_KEY = 'nexora:dock-recent'
+export function readRecent(): string[] {
+  try {
+    const r = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')
+    return Array.isArray(r) ? r.filter((id): id is string => typeof id === 'string' && DOCK_BY_ID.has(id)).slice(0, 6) : []
+  } catch {
+    return []
+  }
+}
+export function noteRecent(id: string): string[] {
+  const next = [id, ...readRecent().filter((x) => x !== id)].slice(0, 6)
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(next))
+  } catch {
+    /* private mode */
+  }
+  return next
 }
