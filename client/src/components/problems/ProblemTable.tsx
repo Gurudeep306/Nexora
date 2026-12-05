@@ -118,7 +118,7 @@ export function ProblemTable({ problems, bookmarkedIds, onToggleBookmark, busyBo
                     <span className="min-w-0">
                       <span className="pt-title block truncate font-medium text-foreground">{p.title}</span>
                       <span className="pt-meta mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-foreground-faint">
-                        <span className="pt-id font-mono">{p.problem_id}</span>
+                        <span className="pt-id tabular-nums">{p.problem_id}</span>
                         {tags.map((t, ti) => (
                           <Badge
                             key={t}
@@ -147,7 +147,7 @@ export function ProblemTable({ problems, bookmarkedIds, onToggleBookmark, busyBo
                       <Badge variant="default">n/a</Badge>
                     )}
                     {p.rating > 0 && (
-                      <span className="font-mono text-xs text-foreground-dim tabular-nums">{p.rating}</span>
+                      <span className="text-[12.5px] text-foreground-dim tabular-nums">{p.rating}</span>
                     )}
                   </span>
                 </TD>
