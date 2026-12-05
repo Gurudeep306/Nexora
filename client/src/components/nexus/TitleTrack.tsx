@@ -65,8 +65,9 @@ export function TitleTrack({ stats }: { stats: NexusStatsResponse | null }) {
               <span className="tt-step-need ed-mono">
                 {i === 0 ? 'Start' : `${formatNumber(t.min_xp)} XP${t.min_problems != null ? ` · ${formatNumber(t.min_problems)} solves` : ''}`}
               </span>
-              <span className="tt-step-state" aria-label={isCurrent ? 'Your rank' : reached ? 'Reached' : 'Ahead'}>
+              <span className="tt-step-state">
                 {reached ? <Check className="size-4" aria-hidden="true" /> : <Lock className="size-3.5" aria-hidden="true" />}
+                <span className="sr-only">{isCurrent ? 'Your rank' : reached ? 'Reached' : 'Ahead'}</span>
               </span>
             </li>
           )

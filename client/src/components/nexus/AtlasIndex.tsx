@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, GitBranch } from 'lucide-react'
+import { ArrowRight, ChevronDown, GitBranch } from 'lucide-react'
 import { SearchInput } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import type { WebCluster, WebStream } from './types'
@@ -103,41 +103,38 @@ export function AtlasIndex({
   return (
     <div>
       <div className="nx-toolbar">
-        <div className="nx-toolbar-top">
-          <div className="w-full max-w-sm">
-            <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Search subjects or topics..." aria-label="Search subjects or topics" />
-          </div>
-          <div className="nx-domain-pills" role="group" aria-label="Filter by status">
-            {(
-              [
-                ['all', 'All'],
-                ['active', 'In Progress'],
-                ['done', 'Completed'],
-                ['idle', 'Not Started'],
-              ] as const
-            ).map(([id, label]) => (
-              <button key={id} type="button" className={cn('nx-pill', status === id && 'is-on')} onClick={() => setStatus(id)}>
-                {label}
-              </button>
-            ))}
-          </div>
+        <div className="nx-toolbar-search">
+          <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Search subjects or topics" aria-label="Search subjects or topics" />
         </div>
-        <div className="nx-domain-pills" role="group" aria-label="Filter by domain">
-          <button type="button" className={cn('nx-pill', domain === 'all' && 'is-on')} onClick={() => setDomain('all')}>
-            All Domains <span className="nx-pill-n">{clusters.length}</span>
-          </button>
-          {sortedStreams.map((st) => {
-            const count = clusters.filter((c) => c.stream === st.id).length
-            if (!count) return null
-            return (
-              <button key={st.id} type="button" className={cn('nx-pill', domain === st.id && 'is-on')} onClick={() => setDomain(st.id)}>
-                <span className="nx-pill-dot" style={{ background: st.hue }} aria-hidden="true" />
-                {st.name}
-                <span className="nx-pill-n">{count}</span>
-              </button>
-            )
-          })}
+        <div className="nx-seg" role="group" aria-label="Filter by status">
+          {(
+            [
+              ['all', 'All'],
+              ['active', 'In progress'],
+              ['done', 'Mastered'],
+              ['idle', 'Not started'],
+            ] as const
+          ).map(([id, label]) => (
+            <button key={id} type="button" className="nx-seg-item" aria-pressed={status === id} onClick={() => setStatus(id)}>
+              {label}
+            </button>
+          ))}
         </div>
+        <label className="nx-select">
+          <span className="sr-only">Domain</span>
+          <select value={domain} onChange={(e) => setDomain(e.target.value)}>
+            <option value="all">All domains ({clusters.length})</option>
+            {sortedStreams.map((st) => {
+              const count = clusters.filter((c) => c.stream === st.id).length
+              return count ? (
+                <option key={st.id} value={st.id}>
+                  {st.name} ({count})
+                </option>
+              ) : null
+            })}
+          </select>
+          <ChevronDown className="nx-select-icon" aria-hidden="true" />
+        </label>
       </div>
 
       <div className="nx-domains">
@@ -148,18 +145,15 @@ export function AtlasIndex({
           return (
             <section key={st.id} aria-labelledby={`nx-dom-${st.id}`}>
               <header className="nx-domain-head">
-                <div className="nx-domain-title-wrap">
-                  <span className="nx-pill-dot" style={{ background: st.hue }} aria-hidden="true" />
-                  <h2 id={`nx-dom-${st.id}`} className="nx-domain-title">
-                    {st.name}
-                  </h2>
-                </div>
+                <h2 id={`nx-dom-${st.id}`} className="nx-domain-title">
+                  {st.name}
+                </h2>
                 <div className="nx-domain-meta">
                   <span>
-                    {mastered}/{total} topics · {domainPct}%
+                    {mastered} of {total} topics · {domainPct}%
                   </span>
                   <div className="nx-domain-bar" aria-hidden="true">
-                    <span style={{ width: `${domainPct}%`, background: st.hue }} />
+                    <span style={{ width: `${domainPct}%` }} />
                   </div>
                 </div>
               </header>
@@ -168,12 +162,6 @@ export function AtlasIndex({
                 {list.map((c, i) => {
                   const t = tally(c)
                   const isDone = t.total > 0 && t.mastered === t.total
-                  const isActive = !isDone && (t.mastered > 0 || t.open > 0)
-                  const previewTopics = [
-                    ...c.nodes.filter((n) => n.s === 1),
-                    ...c.nodes.filter((n) => n.s === 0),
-                    ...c.nodes.filter((n) => n.s === 2),
-                  ].slice(0, 3)
 
                   return (
                     <motion.article
@@ -185,41 +173,23 @@ export function AtlasIndex({
                       className="nx-subj-card"
                     >
                       <div>
-                        <div className="nx-subj-top">
-                          <span className="nx-subj-code">
-                            <span className="nx-pill-dot" style={{ background: st.hue }} aria-hidden="true" />
-                            {c.short}
-                          </span>
-                          <span className={cn('nx-subj-status', isDone ? 'is-done' : isActive ? 'is-active' : 'is-idle')}>
-                            {isDone ? 'Mastered' : `${t.pct}%`}
-                          </span>
-                        </div>
                         <h3 className="nx-subj-name">{c.name}</h3>
                         <p className="nx-subj-stats">
-                          {t.mastered} / {t.total} topics mastered{t.open ? ` · ${t.open} ready` : ''}
+                          {isDone ? 'Mastered' : `${t.mastered} of ${t.total} topics · ${t.pct}%`}
+                          {!isDone && t.open ? ` · ${t.open} ready` : ''}
                         </p>
-                        <div className="nx-progress" aria-hidden="true">
+                        <div className="nx-progress" role="progressbar" aria-label={`${c.name} mastery`} aria-valuenow={t.pct} aria-valuemin={0} aria-valuemax={100}>
                           <span className={cn(isDone && 'is-done')} style={{ width: `${t.pct}%` }} />
                         </div>
-                        {previewTopics.length > 0 && (
-                          <div className="nx-topic-chips">
-                            {previewTopics.map((n) => (
-                              <span key={n.id} className={cn('nx-topic-chip', n.s === 1 && 'is-open')}>
-                                {n.n}
-                              </span>
-                            ))}
-                          </div>
-                        )}
                       </div>
 
                       <div className="nx-subj-foot">
                         <button type="button" className="nx-subj-open" onClick={() => onOpen(c.id)}>
-                          {t.mastered > 0 ? 'Continue' : 'Open curriculum'}
+                          {t.mastered > 0 ? 'Continue' : 'Open'}
                           <ArrowRight className="size-3.5" />
                         </button>
-                        <button type="button" className="nx-subj-tree" onClick={() => onShow(c.id)} title="Inspect in interactive skill tree">
-                          <GitBranch className="size-3.5" />
-                          Tree
+                        <button type="button" className="nx-subj-tree" onClick={() => onShow(c.id)} aria-label={`Show ${c.name} in the tree`}>
+                          <GitBranch className="size-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     </motion.article>
@@ -232,7 +202,7 @@ export function AtlasIndex({
         {!groups.length && (
           <div className="nx-stat-card py-10 text-center">
             <p className="m-0 font-display text-base font-semibold text-text-primary">No matching subjects</p>
-            <p className="nx-stat-sub mt-1">Try clearing your search or switching domain filters.</p>
+            <p className="mt-1 text-[13px] text-text-secondary">Try clearing your search or switching domain filters.</p>
           </div>
         )}
       </div>
