@@ -463,7 +463,7 @@ function AgentCard({ a, events, focused, dim, onFocus }: { a: AgentRow; events: 
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5">
             <span className="truncate text-[13.5px] font-semibold">{a.name}</span>
-            {a.role !== 'solo' && <span className="rounded bg-text-primary/[0.07] px-1 text-[12px] text-text-muted">{a.role}</span>}
+            {a.role !== 'solo' && <span className="rounded bg-text-primary/[0.07] px-1 text-[10px] text-text-muted">{a.role}</span>}
           </span>
           <span className="block truncate font-mono text-[11px] text-text-muted">{shortModel(a.model)}</span>
         </span>
