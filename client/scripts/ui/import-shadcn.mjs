@@ -74,6 +74,12 @@ const PER_FILE = {
     [/default: "bg-ui-primary text-ui-primary-foreground hover:bg-ui-primary\/80"/,
       'default: "bg-ui-primary text-ui-primary-foreground shadow-(--ui-elev-btn) hover:bg-ui-primary/90"'],
   ],
+  // prompt-kit Reasoning: render markdown with the site's own AiMarkdown
+  // (code, maths, tables) instead of pulling in shiki and marked.
+  'reasoning.tsx': [
+    [/import \{ Markdown \} from "\.\/markdown"/, 'import { AiMarkdown } from "@/components/ai/AiMarkdown"'],
+    [/<Markdown>\{children as string\}<\/Markdown>/, '<AiMarkdown text={children as string} size="compact" />'],
+  ],
   'sonner.tsx': [
     [/import \{ useTheme \} from "next-themes"\n/, 'import { useSyncExternalStore } from "react"\n'],
     [/const \{ theme = "system" \} = useTheme\(\)/,
@@ -100,14 +106,16 @@ function transform(name, src) {
   s = s.replace(CLASS_RE, (_, u, t) => `${u}-ui-${t}`)
   s = s.replace(VAR_RE, (_, t) => `var(--ui-${t})`)
   s = s.replace(COLOR_VAR_RE, (_, t) => `--color-ui-${t}`)
-  if (!/\bReact\./.test(s.replace(/import \* as React from "react"\n/, ''))) s = s.replace(/import \* as React from "react"\n/, '')
+  for (const imp of [/import \* as React from "react"\n/, /import React from "react"\n/]) {
+    if (imp.test(s) && !/\bReact\./.test(s.replace(imp, ''))) s = s.replace(imp, '')
+  }
   for (const [a, b] of SOLID) s = s.replace(a, b)
   for (const [a, b] of PER_FILE[name] || []) {
     const before = s
     s = s.replace(a, b)
     if (s === before) throw new Error(`${name}: solid rule did not apply: ${a}`)
   }
-  return `// Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.\n${s}`
+  return `// Generated from shadcn/ui or a shadcn-registry library (MIT) by scripts/ui/import-shadcn.mjs.\n${s}`
 }
 
 const [src, ...only] = process.argv.slice(2)
