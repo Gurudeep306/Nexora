@@ -51,7 +51,7 @@ export function LevelRules({ currentLevel }: { currentLevel?: number }) {
       >
         <div className="space-y-5 text-[13px] text-text-secondary">
           <div className="rounded-lg border border-border bg-bg-app p-3.5">
-            <h3 className="m-0 mb-2 font-mono text-[11px] font-semibold tracking-wider text-text-muted uppercase">XP by problem rating (first Accepted)</h3>
+            <h3 className="m-0 mb-2 font-mono text-[13px] font-medium text-text-muted">XP by problem rating (first Accepted)</h3>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {data.xpByRating.map((r, i) => (
                 <div key={i} className="flex items-center justify-between rounded-md border border-border bg-bg-surface px-2.5 py-1.5">

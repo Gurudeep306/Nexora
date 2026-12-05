@@ -419,7 +419,7 @@ function SharePicker({ onPick, active }: { onPick: (s: ShareRef) => void; active
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-[min(320px,calc(100vw-24px))] p-1.5">
-        <p className="px-2 pt-1.5 pb-1 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Share a milestone</p>
+        <p className="px-2 pt-1.5 pb-1 text-[13px] font-medium text-text-muted">Share a milestone</p>
         {!data ? (
           <div className="grid place-items-center py-6">
             <Loader2 className="size-4 animate-spin text-text-muted" />

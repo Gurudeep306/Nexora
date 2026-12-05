@@ -107,7 +107,7 @@ function InviteDialog({ problemId, title, onClose }: { problemId: number; title:
           <div className="max-h-72 space-y-3 overflow-y-auto overscroll-contain pr-1">
             {shownFriends.length > 0 && (
               <fieldset>
-                <legend className="mb-1.5 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Friends</legend>
+                <legend className="mb-1.5 text-[13px] font-medium text-text-muted">Friends</legend>
                 <ul className="space-y-1">
                   {shownFriends.map((f) => {
                     const on = people.includes(f.username)
@@ -131,7 +131,7 @@ function InviteDialog({ problemId, title, onClose }: { problemId: number; title:
             )}
             {shownGroups.length > 0 && (
               <fieldset>
-                <legend className="mb-1.5 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Groups</legend>
+                <legend className="mb-1.5 text-[13px] font-medium text-text-muted">Groups</legend>
                 <ul className="space-y-1">
                   {shownGroups.map((g) => {
                     const on = groups.includes(g.id)

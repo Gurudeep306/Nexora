@@ -101,7 +101,7 @@ export default function AiCoursesPage() {
         <section key={c.id} aria-labelledby={`c-${c.id}`} className="space-y-4 border-t border-border pt-5">
           {!course && (
             <div>
-              <p className="m-0 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Course {COURSE_NO.get(c.id)}</p>
+              <p className="m-0 text-[13px] font-medium text-text-muted">Course {COURSE_NO.get(c.id)}</p>
               <h2 id={`c-${c.id}`} className="m-0 text-xl font-semibold">
                 <Link to={`/learn/ai-courses/${c.id}`} className="text-text-primary">
                   {c.title}

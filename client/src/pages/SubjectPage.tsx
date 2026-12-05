@@ -65,6 +65,7 @@ export default function SubjectPage() {
   // ?view=tree opens the skill tree, ?view=contents the skills.
   const [tabPick, setTab] = useState<Tab>(() => (VIEWS.includes(new URLSearchParams(location.search).get('view') as Tab) ? (new URLSearchParams(location.search).get('view') as Tab) : 'lessons'))
   const [revision, setRevision] = useState(false)
+  const [descOpen, setDescOpen] = useState(false)
   const toast = useToast()
 
   // The structure (streams, colours, cross links, goal routes): device first.
@@ -396,12 +397,29 @@ export default function SubjectPage() {
         <div className="min-w-0">
           <p className="ed-label ed-muted m-0">{stream?.name ?? (isDsa ? 'The DSA course' : 'Subject')}</p>
           <h1 className="ed-title mt-3 mb-0">{nexus.subject?.name}</h1>
-          {nexus.subject?.description && <p className="ed-lead mt-3 mb-0 max-w-[68ch]">{nexus.subject.description}</p>}
+          {nexus.subject?.description && (
+            <div className="mt-3 max-w-[68ch]">
+              <p id="subject-desc" className={cn('ed-lead mb-0', !descOpen && 'line-clamp-2')}>
+                {nexus.subject.description}
+              </p>
+              {nexus.subject.description.length > 150 && (
+                <button
+                  type="button"
+                  className="ed-link ed-ui-sm mt-1.5 cursor-pointer border-0 bg-transparent p-0"
+                  aria-expanded={descOpen}
+                  aria-controls="subject-desc"
+                  onClick={() => setDescOpen((v) => !v)}
+                >
+                  {descOpen ? 'Less' : 'More'}
+                </button>
+              )}
+            </div>
+          )}
           <div className="mt-6">
             <span className={cn('sx-progress', pct >= 100 && 'is-done')} aria-hidden="true">
               <span style={{ width: `${pct}%` }} />
             </span>
-            <p className="ed-mono ed-muted mt-2 mb-0 text-[12px]">
+            <p className="ed-caption ed-muted mt-2 mb-0 tabular-nums">
               {done} of {nodes.length} skills mastered · {pct}%
               {ins ? ` · about ${fmtMinutes(ins.remainingMin)} left` : ''}
             </p>
@@ -614,7 +632,7 @@ export default function SubjectPage() {
           {/* Zones, and what it needs from other subjects */}
           <aside className="space-y-6 xl:sticky xl:top-4 xl:self-start" aria-label="Subject overview">
             <section>
-              <h2 className="mb-2.5 text-[11px] font-semibold tracking-wider text-text-muted uppercase">{isDsa ? 'Zones' : 'Chapters'}</h2>
+              <h2 className="mb-2.5 text-[13px] font-medium text-text-muted">{isDsa ? 'Zones' : 'Chapters'}</h2>
               <ol className="mb-0 space-y-1">
                 {zones.map((z) => (
                   <li key={z.level}>
@@ -648,7 +666,7 @@ export default function SubjectPage() {
             {structure && <SubjectMiniMap structure={structure} subject={subject} />}
             {needs.length > 0 && (
               <section>
-                <h2 className="mb-2.5 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Needs from other subjects</h2>
+                <h2 className="mb-2.5 text-[13px] font-medium text-text-muted">Needs from other subjects</h2>
                 <div className="flex flex-wrap gap-1.5">
                   {needs.map(({ c, n }) => (
                     <Link

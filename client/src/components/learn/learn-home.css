@@ -4,6 +4,7 @@
 @layer components {
   .lh {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.75rem;
   }
   @media (min-width: 768px) {
@@ -15,6 +16,7 @@
   /* ── Featured spread: the subject in progress ── */
   .lh-spread {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
     padding: 1.5rem;
     border: 1px solid var(--color-border);
