@@ -37,6 +37,14 @@ const wash = (t: VizTone | 'none' | undefined, strong?: boolean) =>
   !t || t === 'none' ? 'none' : `color-mix(in oklab, ${TONE[t]} ${strong ? 30 : 14}%, transparent)`
 const NO_ELEMENTS = new Map<string, VizElement>()
 const HIGHLIGHT_WASH = 'color-mix(in oklab, var(--viz-subject, var(--color-accent-brand)) 20%, transparent)'
+/* The calm, solid look for clean lines (owner, 2026-12): plain (ink) shapes are
+   softly filled tiles with a faint edge, never bright outlines; coloured shapes
+   keep their colour, which is what marks what changed. */
+const EDGE = 'color-mix(in oklab, var(--color-text-primary) 24%, transparent)'
+const TILE = 'color-mix(in oklab, var(--color-text-primary) 6%, transparent)'
+const RULE = 'color-mix(in oklab, var(--color-text-primary) 14%, transparent)'
+const LINE = 'color-mix(in oklab, var(--color-text-primary) 62%, transparent)'
+const TEXT = 'var(--color-text-primary)'
 
 interface Box {
   x: number
@@ -195,6 +203,16 @@ function arrowGeometry(a: VizArrow, byId: Map<string, VizElement>) {
   return { d, p1, p2, heads, label }
 }
 
+/** A filled dart from an open head's three points [wing, tip, wing]: a notch sits 35% back from the tip. */
+function dart(h: [number, number][]): string {
+  const [a, t, b] = h as [[number, number], [number, number], [number, number]]
+  const mx = (a[0] + b[0]) / 2
+  const my = (a[1] + b[1]) / 2
+  const nx = t[0] + (mx - t[0]) * 0.65
+  const ny = t[1] + (my - t[1]) * 0.65
+  return `M${t[0]} ${t[1]} L${a[0]} ${a[1]} L${nx} ${ny} L${b[0]} ${b[1]} Z`
+}
+
 function Stroke({ paths, fallback, stroke, dashed }: { paths: string[] | null; fallback: ReactNode; stroke: string; dashed?: boolean }) {
   if (!paths) return <>{fallback}</>
   return (
@@ -223,9 +241,30 @@ function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle' }
   )
 }
 
+/**
+ * How visible an element is in this frame. A text named after an arrow
+ * ("e-admit-l" for the arrow "e-admit") is that arrow's label: it shows and
+ * hides with its arrow, so a label never floats before its line is drawn.
+ */
+function shownOpacity(el: VizElement, byId: Map<string, VizElement>): number {
+  if (el.hidden) return 0
+  if (el.type === 'text') {
+    const m = /^(.*)-(?:l|lbl|label)$/.exec(el.id)
+    const owner = m ? byId.get(m[1]!) : undefined
+    if (owner && owner.type === 'arrow') return owner.hidden ? 0 : Math.min(el.opacity ?? 1, owner.opacity ?? 1)
+  }
+  return el.opacity ?? 1
+}
+
 const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; byId: Map<string, VizElement>; sketch: Sketcher | null }) {
   const stroke = tone(el.tone)
   const fill = wash(el.fill, el.emphasis === 'strong')
+  const ink = !el.tone || el.tone === 'ink'
+  const clean = !sketch
+  // Clean lines: ink shapes become filled tiles with a faint edge; their text stays full ink.
+  const edge = clean && ink ? EDGE : stroke
+  const tile = clean && ink && fill === 'none' ? TILE : fill
+  const text = ink ? TEXT : stroke
   const dashed = el.dashed
   const sk = (kind: Parameters<typeof strokePaths>[1], args: Parameters<typeof strokePaths>[2], key = el.id) =>
     sketch ? strokePaths(sketch, kind, args, key) : null
@@ -235,18 +274,18 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
     case 'box':
       return (
         <>
-          <rect x={el.x} y={el.y} width={el.w} height={el.h} rx={6} fill={fill} stroke={sketch ? 'none' : stroke} strokeWidth={1.6} strokeDasharray={dash} />
+          <rect x={el.x} y={el.y} width={el.w} height={el.h} rx={clean ? 8 : 6} fill={tile} stroke={sketch ? 'none' : edge} strokeWidth={clean && ink ? 1.2 : 1.6} strokeDasharray={dash} />
           <Stroke paths={sk('rect', [el.x, el.y, el.w, el.h])} fallback={null} stroke={stroke} dashed={dashed} />
-          {el.label && <Label x={el.x + el.w / 2} y={el.y + el.h / 2} text={el.label} mono={el.mono} size={el.size} color={stroke} />}
+          {el.label && <Label x={el.x + el.w / 2} y={el.y + el.h / 2} text={el.label} mono={el.mono} size={el.size} color={text} />}
         </>
       )
     case 'circle':
     case 'node':
       return (
         <>
-          <circle cx={el.cx} cy={el.cy} r={el.r} fill={fill} stroke={sketch ? 'none' : stroke} strokeWidth={1.6} strokeDasharray={dash} />
+          <circle cx={el.cx} cy={el.cy} r={el.r} fill={tile} stroke={sketch ? 'none' : edge} strokeWidth={clean && ink ? 1.2 : 1.6} strokeDasharray={dash} />
           <Stroke paths={sk('circle', [el.cx, el.cy, el.r])} fallback={null} stroke={stroke} dashed={dashed} />
-          {el.label && <Label x={el.cx} y={el.cy} text={el.label} mono={el.mono} size={el.size} color={stroke} />}
+          {el.label && <Label x={el.cx} y={el.cy} text={el.label} mono={el.mono} size={el.size} color={text} />}
         </>
       )
     case 'arc': {
@@ -306,16 +345,17 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
       const g = arrowGeometry(el, byId)
       return (
         <>
-          <Stroke paths={sk('path', g.d)} fallback={<path d={g.d} fill="none" stroke={stroke} strokeWidth={1.6} strokeDasharray={dash} />} stroke={stroke} dashed={dashed} />
+          <Stroke paths={sk('path', g.d)} fallback={<path d={g.d} fill="none" stroke={ink ? LINE : stroke} strokeWidth={1.6} strokeDasharray={dash} strokeLinecap="round" />} stroke={stroke} dashed={dashed} />
           {g.heads.map((h, i) => (
             <Stroke
               key={i}
               paths={sk('poly', h, `${el.id}-h${i}`)}
-              fallback={<polyline points={h.map((p) => p.join(',')).join(' ')} fill="none" stroke={stroke} strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" />}
+              // A solid dart: the two wings meet a notch a little behind the tip.
+              fallback={<path d={dart(h)} fill={ink ? LINE : stroke} stroke="none" />}
               stroke={stroke}
             />
           ))}
-          {el.label && <Label x={g.label[0]} y={g.label[1]} text={el.label} size={13} color={stroke} />}
+          {el.label && <Label x={g.label[0]} y={g.label[1]} text={el.label} size={13} color={ink ? 'var(--color-text-secondary)' : stroke} />}
         </>
       )
     }
@@ -344,9 +384,11 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
               const head = el.header && r === 0
               return (
                 <g key={`${r}-${c}`}>
-                  <rect x={x} y={y} width={el.cellW} height={el.cellH} fill={hi.has(`${r},${c}`) ? HIGHLIGHT_WASH : head ? 'color-mix(in oklab, var(--color-text-primary) 6%, transparent)' : fill} stroke={sketch ? 'none' : stroke} strokeWidth={1.2} />
+                  {/* Clean lines: no cell boxes, a soft header band and a thin rule under each row. */}
+                  <rect x={x} y={y} width={el.cellW} height={el.cellH} fill={hi.has(`${r},${c}`) ? HIGHLIGHT_WASH : head ? (clean ? TILE : 'color-mix(in oklab, var(--color-text-primary) 6%, transparent)') : fill} stroke={sketch || (clean && ink) ? 'none' : stroke} strokeWidth={1.2} />
+                  {clean && ink && c === 0 && r < el.rows.length - 1 && <line x1={el.x} x2={el.x + el.cellW * row.length} y1={y + el.cellH} y2={y + el.cellH} stroke={RULE} strokeWidth={1} />}
                   <Stroke paths={sk('rect', [x, y, el.cellW, el.cellH], `${el.id}-${r}-${c}`)} fallback={null} stroke={stroke} />
-                  <Label x={x + el.cellW / 2} y={y + el.cellH / 2} text={cell} mono={el.mono} size={14} color={stroke} weight={head ? 'bold' : 'normal'} />
+                  <Label x={x + el.cellW / 2} y={y + el.cellH / 2} text={cell} mono={el.mono} size={14} color={head && clean ? 'var(--color-text-secondary)' : text} weight={head ? 'bold' : 'normal'} />
                 </g>
               )
             }),
@@ -364,9 +406,9 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           const v = el.values?.[r]?.[c]
           cells.push(
             <g key={`${r}-${c}`}>
-              <rect x={x} y={y} width={el.cell} height={el.cell} fill={hi.has(`${r},${c}`) ? HIGHLIGHT_WASH : fill} stroke={sketch ? 'none' : stroke} strokeWidth={1.2} />
+              <rect x={x} y={y} width={el.cell} height={el.cell} fill={hi.has(`${r},${c}`) ? HIGHLIGHT_WASH : fill} stroke={sketch ? 'none' : edge} strokeWidth={1.2} />
               <Stroke paths={sk('rect', [x, y, el.cell, el.cell], `${el.id}-${r}-${c}`)} fallback={null} stroke={stroke} />
-              {v !== undefined && <Label x={x + el.cell / 2} y={y + el.cell / 2} text={String(v)} mono={el.mono} size={Math.min(16, el.cell * 0.45)} color={stroke} />}
+              {v !== undefined && <Label x={x + el.cell / 2} y={y + el.cell / 2} text={String(v)} mono={el.mono} size={Math.min(16, el.cell * 0.45)} color={text} />}
             </g>,
           )
         }
@@ -412,8 +454,8 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
             const bFill = idle ? 'none' : wash(b.fill ?? el.fill ?? 'subject', el.emphasis === 'strong')
             return (
               <g key={`${b.from}:${b.label}`} className="nxv-grow-x">
-                <rect x={x0} y={el.y} width={bw} height={el.h} rx={3} fill={bFill} stroke={bTone} strokeWidth={1.4} strokeDasharray={idle ? '4 4' : dash} />
-                {bw >= (idle ? 36 : 18) && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, bw / Math.max(2, b.label.length) * 1.4))} color={bTone} weight={idle ? 'normal' : 'bold'} />}
+                <rect x={x0} y={el.y} width={bw} height={el.h} rx={3} fill={bFill} stroke={clean && ink && !idle && !b.tone ? EDGE : bTone} strokeWidth={clean && ink && !b.tone ? 1.2 : 1.4} strokeDasharray={idle ? '4 4' : dash} />
+                {bw >= (idle ? 36 : 18) && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, bw / Math.max(2, b.label.length) * 1.4))} color={ink && !b.tone && !idle ? TEXT : bTone} weight={idle ? 'normal' : 'bold'} />}
               </g>
             )
           })}
@@ -464,8 +506,8 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
             return (
               <g key={it} className="nxv-move" style={{ transform: `translate(${ix}px, ${iy}px)` }}>
                 <g className={isQ ? 'nxv-enter-q' : 'nxv-enter-s'}>
-                  <rect x={2} y={2} width={cw - 4} height={ch - 4} rx={5} fill={on ? wash('accent', true) : wash(el.fill ?? 'subject')} stroke={c} strokeWidth={on ? 2.2 : 1.5} />
-                  <Label x={cw / 2} y={ch / 2} text={it} mono={el.mono} size={fsz} color={c} weight={on ? 'bold' : 'normal'} />
+                  <rect x={2} y={2} width={cw - 4} height={ch - 4} rx={6} fill={on ? wash('accent', true) : wash(el.fill ?? 'subject')} stroke={on ? c : clean && ink ? EDGE : c} strokeWidth={on ? 2 : clean && ink ? 1.2 : 1.5} />
+                  <Label x={cw / 2} y={ch / 2} text={it} mono={el.mono} size={fsz} color={on ? c : text} weight={on ? 'bold' : 'normal'} />
                 </g>
               </g>
             )
@@ -689,7 +731,7 @@ export function VizScene({
           key={el.id}
           className="nxv-el"
           data-changed={changed.has(el.id) || undefined}
-          style={{ opacity: el.hidden ? 0 : (el.opacity ?? 1) }}
+          style={{ opacity: shownOpacity(el, byId) }}
           aria-hidden="true"
         >
           <Element el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' ? byId : NO_ELEMENTS} sketch={sketch} />

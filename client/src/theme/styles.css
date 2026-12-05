@@ -647,6 +647,62 @@
 [data-kit='journal'] .nr-figure > .nr-figure-label .nr-fig-no::before {
   content: 'Fig. ' counter(nr-fig);
 }
+/* An animation's plate (notes or DSA) has no frame at rest: the title and the
+   drawing sit on the page. Hover or keyboard focus brings in the solid plate
+   and the controls (owner, 2026-12). Touch screens keep them shown. */
+[data-kit='journal'] .nr-figure:has(.nxv, .viz-player) {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  overflow: visible;
+  transition:
+    background-color 220ms var(--ease-standard, ease-out),
+    box-shadow 220ms var(--ease-standard, ease-out);
+}
+[data-kit='journal'] .nr-figure:has(.nxv, .viz-player):is(:hover, :focus-within, :has(.nxv--full, .viz-focus)) {
+  background-color: var(--color-bg-surface);
+  background-image: var(--ui-grain);
+  box-shadow: var(--ui-solid);
+}
+[data-kit='journal'] .nr-figure:has(.nxv, .viz-player) > .nr-figure-label {
+  border-bottom-color: transparent;
+  transition: border-color 220ms var(--ease-standard, ease-out);
+}
+[data-kit='journal'] .nr-figure:has(.nxv, .viz-player):is(:hover, :focus-within) > .nr-figure-label {
+  border-bottom-color: var(--color-border);
+}
+/* The plate is the frame: the notes player inside never draws a second one. */
+[data-kit='journal'] .nr-figure .nxv:is(:hover, :focus-within):not(.nxv--full) {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+/* DSA player at rest: its inner dividers go too, so nothing reads as a box
+   until the reader reaches for it. */
+[data-kit='journal'] .nr-figure:has(.viz-player):not(:hover, :focus-within) .viz-player:not(.viz-focus) :is(.viz-head, .viz-note, .viz-predict, .viz-footnote, .viz-controls, .viz-after, .lg\:border-r) {
+  border-color: transparent;
+}
+[data-kit='journal'] .nr-figure:has(.viz-player) .viz-player :is(.viz-head, .viz-note, .viz-predict, .viz-footnote, .viz-controls, .viz-after, .lg\:border-r) {
+  transition: border-color 220ms var(--ease-standard, ease-out);
+}
+/* DSA player: its transport appears with the plate. */
+[data-kit='journal'] .nr-figure .viz-player:not(.viz-focus) .viz-controls {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-standard, ease-out);
+}
+[data-kit='journal'] .nr-figure:is(:hover, :focus-within) .viz-player .viz-controls {
+  opacity: 1;
+}
+@media (hover: none) {
+  [data-kit='journal'] .nr-figure:has(.nxv, .viz-player) {
+    background-color: var(--color-bg-surface);
+    background-image: var(--ui-grain);
+    box-shadow: var(--ui-solid);
+  }
+  [data-kit='journal'] .nr-figure .viz-player .viz-controls {
+    opacity: 1;
+  }
+}
 [data-kit='journal'] .nr-figure > :not(.nr-figure-label, .nxv, .nxv-slot) {
   margin-inline: 1.25rem;
 }

@@ -4,16 +4,32 @@
   --viz-subject: var(--notes-subject-ink, var(--color-accent-brand));
   margin: 1.75rem 0;
   border: 1px solid transparent;
-  box-shadow: var(--ui-solid);
+  border-radius: var(--kit-card-radius, 12px);
+  padding: 20px 12px 10px;
+  break-inside: avoid;
+  /* At rest the drawing sits on the page with no frame (owner, 2026-12);
+     the solid frame and the controls come in on hover or keyboard focus. */
+  background-color: transparent;
+  box-shadow: none;
+  transition:
+    background-color 220ms var(--ease-standard, ease-out),
+    box-shadow 220ms var(--ease-standard, ease-out);
+}
+.nxv:is(:hover, :focus-within, .nxv--full) {
+  background-color: var(--color-bg-surface);
   background-image: var(--ui-grain);
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
   background-blend-mode: var(--ui-grain-blend);
-  border-radius: var(--kit-card-radius, 12px);
-  background-color: var(--color-bg-surface);
-  padding: 20px 12px 10px;
-  break-inside: avoid;
+  box-shadow: var(--ui-solid);
+}
+/* Touch screens have no hover: the frame and controls are always there. */
+@media (hover: none) {
+  .nxv {
+    background-color: var(--color-bg-surface);
+    box-shadow: var(--ui-solid);
+  }
 }
 .nxv-slot {
   display: block;
@@ -61,7 +77,11 @@
 .nxv-deck {
   margin: 0 -12px -10px;
   padding: 14px 18px 12px;
-  border-top: 1px solid var(--color-border);
+  box-shadow: inset 0 1px 0 transparent;
+  transition: box-shadow 220ms var(--ease-standard, ease-out);
+}
+.nxv:is(:hover, :focus-within, .nxv--full) .nxv-deck {
+  box-shadow: inset 0 1px 0 var(--color-border);
 }
 .nxv-caption {
   display: flex;
@@ -93,6 +113,53 @@
   gap: 4px;
   margin-top: 12px;
   font-family: var(--font-body);
+  /* Hidden until the reader reaches for it; space is kept so nothing jumps. */
+  opacity: 0;
+  transition: opacity 200ms var(--ease-standard, ease-out);
+}
+.nxv:is(:hover, :focus-within, .nxv--full) .nxv-transport {
+  opacity: 1;
+}
+@media (hover: none) {
+  .nxv-transport {
+    opacity: 1;
+  }
+}
+
+/* Speed: 0.5× … 3×, shared by every lesson animation (viz/speed.ts). */
+.nxv-speed {
+  display: inline-flex;
+  flex: none;
+  gap: 1px;
+  padding: 2px;
+  border-radius: var(--kit-control-radius, 8px);
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+}
+.nxv-speed-opt {
+  min-width: 34px;
+  padding: 5px 6px;
+  border-radius: calc(var(--kit-control-radius, 8px) - 2px);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-standard, ease-out),
+    color 160ms var(--ease-standard, ease-out);
+}
+.nxv-speed-opt:hover {
+  color: var(--color-text-primary);
+}
+.nxv-speed-opt[aria-pressed='true'] {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--ui-solid);
+}
+@media (max-width: 520px) {
+  .nxv-speed-opt:is(:first-child, :last-child) {
+    display: none;
+  }
 }
 .nxv-controls--static {
   display: flex;
@@ -186,7 +253,7 @@
   flex: none;
   margin-left: auto;
   padding: 2px;
-  border: 1px solid var(--color-border);
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
   border-radius: var(--kit-control-radius, 6px);
   cursor: pointer;
 }
