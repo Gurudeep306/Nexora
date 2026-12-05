@@ -135,7 +135,7 @@ function RoomList({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs tracking-wider text-foreground-faint uppercase">
+        <p className="text-xs text-foreground-faint">
           Open solve rooms · member counts are live (in-memory)
         </p>
         <Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}>
@@ -438,7 +438,7 @@ function RoomView({
         {/* Code panel */}
         <Card className="flex min-h-0 flex-col overflow-hidden">
           <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-            <span className="flex items-center gap-2 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+            <span className="flex items-center gap-2 text-[12px] font-medium text-foreground-faint">
               <Code2 className="size-3.5" /> Synced Code
             </span>
             {room?.problem_platform && <PlatformBadge platform={room.problem_platform} />}
@@ -457,7 +457,7 @@ function RoomView({
         <div className="flex min-h-0 flex-col gap-4">
           <Card>
             <div className="border-b border-border px-4 py-2.5">
-              <span className="text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+              <span className="text-[12px] font-medium text-foreground-faint">
                 Members · {members.length}/{room?.max_members ?? 5}
               </span>
             </div>
@@ -478,7 +478,7 @@ function RoomView({
 
           <Card className="flex min-h-[300px] flex-1 flex-col overflow-hidden">
             <div className="border-b border-border px-4 py-2.5">
-              <span className="text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+              <span className="text-[12px] font-medium text-foreground-faint">
                 Room Chat
               </span>
             </div>

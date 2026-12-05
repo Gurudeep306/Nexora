@@ -401,7 +401,7 @@ function MetricTile({ icon, label, value, sub, onClick }: { icon: React.ReactNod
   const inner = (
     <>
       <div className="flex items-center justify-between text-[var(--hv-text-3)]">
-        <span className="font-mono text-[10.5px] font-semibold tracking-wider uppercase">{label}</span>
+        <span className="font-mono text-[12px] font-medium">{label}</span>
         {icon}
       </div>
       <div className="hv-num mt-2 font-display text-xl font-semibold tracking-tight text-[var(--hv-text-1)]">{value}</div>

@@ -108,7 +108,7 @@ export function CodeBlock({ source, lang = 'text', className, maxLines = 18 }: {
   return (
     <div className={cn('group/code overflow-hidden rounded-xl border border-border bg-[var(--color-code-bg)]', className)} onClick={(e) => e.stopPropagation()}>
       <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
-        <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-wide text-text-muted uppercase">
+        <span className="flex items-center gap-1.5 font-mono text-[12px] font-medium text-text-muted">
           <span className="size-1.5 rounded-full bg-accent-brand/70" aria-hidden="true" />
           {label}
         </span>

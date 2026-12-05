@@ -124,7 +124,7 @@ function MarksTab({ data, openPerson }: { data: Analysis; openPerson: (u: string
           ] as const
         ).map(([k, v]) => (
           <div key={k}>
-            <dt className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">{k}</dt>
+            <dt className="text-[12px] font-medium text-text-secondary">{k}</dt>
             <dd className="m-0 font-mono text-lg font-semibold text-text-primary">
               {v} <span className="text-[12.5px] font-normal text-text-secondary">/ {data.totalMarks}</span>
             </dd>

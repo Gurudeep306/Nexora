@@ -244,12 +244,13 @@
   border-color: color-mix(in oklab, currentColor 40%, transparent);
 }
 
-/* ── Tables: a label-style head, hairline rows ── */
+/* ── Tables: a quiet sentence-case head, hairline rows ── */
 [data-kit='journal'] [data-ui='thead'] th {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--color-text-muted);
 }
 [data-kit='journal'] [data-ui='table'] :is(thead, tbody) tr {
@@ -524,8 +525,6 @@
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 [data-kit='journal'] .nr-title {
@@ -554,8 +553,6 @@
 [data-kit='journal'] .nr-tree-head .nr-tree-subject {
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 [data-kit='journal'] .nr-toc-tick,
@@ -599,10 +596,8 @@
 [data-kit='journal'] .nr-figure > .nr-figure-label .nr-fig-no {
   flex: none;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 [data-kit='journal'] .nr-figure > .nr-figure-label .nr-fig-no::before {
@@ -658,10 +653,8 @@
 [data-kit='journal'] .nx-aside-label,
 [data-kit='journal'] .nx-aside[data-tone] .nx-aside-label {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 [data-kit='journal'] .nr-check > h3 {
@@ -687,10 +680,8 @@
 [data-kit='journal'] .nr-main .nx-read th,
 [data-kit='journal'] .notes-root .nr-main .notes-prose th {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
   background: none;
   border-bottom: 1px solid var(--color-text-primary);
@@ -1133,10 +1124,8 @@
 }
 [data-kit='journal'] :is(.nx-statement :is(.section-title, h1, h2, h3, h4), .sp-label) {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 /* Examples: ivory mono blocks with a hairline */
@@ -1293,10 +1282,8 @@
 .cr-month {
   margin-top: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: 12px;
   color: var(--color-text-muted);
-  text-transform: uppercase;
 }
 .cr-main {
   display: flex;

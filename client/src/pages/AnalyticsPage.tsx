@@ -180,19 +180,19 @@ export default function AnalyticsPage() {
                 <p className="an-today-num font-display text-3xl font-semibold tracking-[-0.025em] text-state-success tabular-nums">
                   {perf.todayStats.solved}
                 </p>
-                <p className="mt-1.5 text-[11px] font-medium tracking-[0.06em] text-text-muted uppercase">Solved</p>
+                <p className="mt-1.5 text-[12px] font-medium text-text-muted">Solved</p>
               </div>
               <div className="px-3">
                 <p className="an-today-num font-display text-3xl font-semibold tracking-[-0.025em] text-state-warning tabular-nums">
                   {perf.todayStats.attempted}
                 </p>
-                <p className="mt-1.5 text-[11px] font-medium tracking-[0.06em] text-text-muted uppercase">Attempted</p>
+                <p className="mt-1.5 text-[12px] font-medium text-text-muted">Attempted</p>
               </div>
               <div className="px-3">
                 <p className="an-today-num font-display text-3xl font-semibold tracking-[-0.025em] text-accent-brand tabular-nums">
                   {formatNumber(perf.todayStats.xp)}
                 </p>
-                <p className="mt-1.5 text-[11px] font-medium tracking-[0.06em] text-text-muted uppercase">XP Earned</p>
+                <p className="mt-1.5 text-[12px] font-medium text-text-muted">XP Earned</p>
               </div>
             </div>
             {/* last 7 days at a glance */}

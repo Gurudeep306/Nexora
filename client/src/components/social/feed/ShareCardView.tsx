@@ -31,7 +31,7 @@ export function ShareCardView({ card, postId, className }: { card: ShareCard; po
         <Icon name={m.icon} className="size-5" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-semibold tracking-[0.12em] text-text-muted uppercase">{m.label}</p>
+        <p className="text-[12px] font-medium text-text-muted">{m.label}</p>
         <p className="truncate text-[15px] font-semibold text-text-primary">{card.title}</p>
         {card.subtitle && <p className="truncate text-xs text-text-secondary">{card.subtitle}</p>}
       </div>

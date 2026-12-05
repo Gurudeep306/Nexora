@@ -53,7 +53,7 @@ export function AchievementSummary({ achievements }: { achievements: Achievement
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.06 }}>
           <Card>
             <CardContent className="py-4">
-              <p className="mb-3 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+              <p className="mb-3 text-[12px] font-medium text-foreground-faint">
                 Closest to unlock
               </p>
               <div className="grid gap-3 md:grid-cols-3">

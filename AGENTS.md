@@ -129,6 +129,26 @@ from a range, since test files run in parallel and a clash fails the run.
 
 ## Design and UI conventions
 
+- **The calm look (owner's choice, 2026-12) is the bar for every page.**
+  Read `docs/ui/benchmark.md` (the quality bar and the gates) and
+  `docs/ui/libraries.md` (which library for which job) before UI work.
+  Premium, calm, solid, made to last: mostly neutral surfaces, colour only
+  for the main action, the current item and state; cards are a surface with
+  a faint edge (`--ui-edge`) and soft depth (`--ui-elev-1`, popovers
+  `--ui-elev-2`), not outline boxes; small items are quietly filled; labels
+  are sentence case in the interface face (no tracked capitals, no mono
+  except code); one primary button per screen. Never cartoonish or
+  "painted": no rainbow colour per item, glows, bouncy motion or emoji
+  icons. References (claude.ai, Antigravity) are inspiration only.
+- **New UI parts** come from `client/src/components/sc` (shadcn/ui on Base
+  UI, imported by `client/scripts/ui/import-shadcn.mjs`). Their colours use
+  `ui-*` names (`bg-ui-primary`, `text-ui-muted-foreground`; values in
+  `client/src/styles/nexora-ui.css`) because the older code already uses
+  `accent` and `secondary` with other meanings. What to fix next per page:
+  `docs/ui/audit-2026-12.md`.
+- Grids that hold one column on phones need `grid-template-columns:
+  minmax(0, 1fr)`; an auto column grows to its widest child and makes the
+  page scroll sideways.
 - Use the site's design tokens, not raw colours: `bg-bg-app`, `bg-bg-surface`,
   `text-text-primary`, `text-text-secondary`, `text-text-muted`,
   `accent-brand`, `state-success`, `state-warning`, `state-error` and
@@ -169,25 +189,17 @@ from a range, since test files run in parallel and a clash fails the run.
     on dark, black on light). Inside the app, primary buttons use the accent.
   - Back buttons use `BackButton` with no props. It goes to the page you came
     from in this tab, else one level up, and its label names the place.
-- **Twelve themes (Appearance page, `/theme`).** A look is one of twelve themes
-  (`client/src/theme/styles.ts`): Himalaya (default), Aurora, Sakura, Thar,
-  Warli, Reef, Bauhaus, Arcade, Blueprint, Kerala, Cosmos and Ghats (owner's
-  choice, 2026-11: no plain or basic themes). Each brings its own palette
-  (light and dark), type, shapes, icons and a drawn, gently animated scene
-  (`components/look/ThemeScene.tsx`, shapes in `sceneArt.ts`, colours in
-  `theme-scene.css`): a fixed sky behind the window and a landscape band
-  across the top of each page, kept calm on the left where titles sit, and
-  off on reading and solving pages. Retired themes migrate in `look.ts`. On top of any theme people can choose (Appearance → Make it
-  yours, look v6): an accent colour (`ACCENTS`) and a text ink (`INKS`) in
-  `theme/palettes.ts`, each checked for contrast on all twelve themes by
-  `tests/theme-contrast.test.js`; interface, heading and reading faces
-  (`theme/fonts.ts`); corners and drawings (`theme/personal.css`); text size,
-  code font and solution handwriting; and the Dock (position, size, names,
-  bar, `components/layout/dockStore.ts`). 'theme' means the theme's own. The
-  top-bar theme menu is `components/look/LookPopover.tsx`. All themes dress the same page kit, so build pages with
-  the kit (`ed-*` classes, `data-ui` hooks, tokens) and they work in every
-  theme. Theme rules live in `theme/themes.css`; see `docs/ui/premium.md`
-  ("Adding a theme"). Admins can set the default theme (Admin → Site).
+- **One look, two modes (Appearance page, `/theme`).** The site has one
+  theme, Nexora "calm" (`client/src/theme/palettes.ts`, style `nexora` in
+  `theme/styles.ts`), in light and dark (owner's choice, 2026-12: exactly two
+  themes). The legacy `midnight` palette id and hidden `studio` style resolve
+  to the same colours so saved looks and the Hive desk still work; retired
+  looks migrate in `look.ts`. People can still choose an accent (`ACCENTS`)
+  and a text ink (`INKS`), each checked for contrast by
+  `tests/theme-contrast.test.js`, plus faces, text size and the Dock
+  (position, size, names, pins; `components/layout/dockStore.ts`, settings
+  v5 moves an untouched old default to the short pin list). Build pages with
+  the kit (`ed-*` classes, `data-ui` hooks, tokens, `components/sc`).
 - **Landing and sign-in** (`pages/LandingPage.tsx`, `pages/AuthPage.tsx`) use the
   editorial "field journal" look (owner's choice, 2026-11): parchment and ivory
   paper, Newsreader serif for prose, Geist for controls, hairlines instead of

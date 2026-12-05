@@ -115,7 +115,7 @@ export function LeaderboardTab({ me }: { me: string }) {
                     )}
                     style={{ boxShadow: p.glow }}
                   >
-                    <span className={cn('flex items-center gap-1.5 font-display text-xs tracking-widest uppercase', p.cls)}>
+                    <span className={cn('flex items-center gap-1.5 font-display text-xs', p.cls)}>
                       {p.icon} #{p.place}
                     </span>
                     <div className="relative">
@@ -133,7 +133,7 @@ export function LeaderboardTab({ me }: { me: string }) {
                     </div>
                     <p className={cn('font-display text-xl tabular-nums', p.cls)}>
                       {formatNumber(meta.value(row))}
-                      <span className="ml-1 text-[10px] tracking-wider text-text-muted uppercase">
+                      <span className="ml-1 text-[12px] text-text-muted">
                         {meta.unit}
                       </span>
                     </p>

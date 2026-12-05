@@ -65,7 +65,7 @@ export default function GateLeaderboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[520px] text-left text-[13px]">
                 <caption className="sr-only">GATE leaderboard, {PERIODS.find((p) => p.id === period)!.label}</caption>
-                <thead className="border-b border-border text-[11.5px] tracking-wide text-text-muted uppercase">
+                <thead className="border-b border-border text-[12px] text-text-muted">
                   <tr>
                     <th scope="col" className="w-14 py-2.5 pl-4 font-medium sm:pl-5">#</th>
                     <th scope="col" className="py-2.5 font-medium">Student</th>

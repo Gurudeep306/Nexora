@@ -167,7 +167,7 @@ function SearchResults({ q }: { q: string }) {
       <SocialSearch key={q} initial={q} />
       {users.length > 0 && (
         <section className="card p-2" aria-label="People">
-          <h2 className="px-2 pt-1 pb-1 text-xs font-semibold tracking-wider text-text-muted uppercase">People</h2>
+          <h2 className="px-2 pt-1 pb-1 text-xs font-medium text-text-muted">People</h2>
           {users.map((u) => (
             <UserRow key={u.username} u={u} right={<FollowButton username={u.username} state={null} />} />
           ))}

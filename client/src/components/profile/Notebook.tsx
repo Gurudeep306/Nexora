@@ -95,7 +95,7 @@ export function Colophon({ s, days, today }: { s: Stats; days?: Day[]; today: Da
         spark={lastDays(days, 30, (d) => d.xp, today)}
       />
       <KpiCard
-        label="Problems Solved"
+        label="Problems solved"
         value={n(s.solved)}
         sub={`${s.attempted.toLocaleString()} attempted`}
         icon={<CheckCircle2 className="size-4" />}
@@ -103,7 +103,7 @@ export function Colophon({ s, days, today }: { s: Stats; days?: Day[]; today: Da
         spark={lastDays(days, 30, (d) => d.solved, today)}
       />
       <KpiCard
-        label="Current Streak"
+        label="Current streak"
         value={
           <>
             {n(s.streak.current)}
@@ -116,7 +116,7 @@ export function Colophon({ s, days, today }: { s: Stats; days?: Day[]; today: Da
         spark={lastDays(days, 30, (d) => (d.count > 0 ? 1 : 0), today)}
       />
       <KpiCard
-        label={s.gate.accuracy != null ? 'GATE Accuracy' : 'Contest Rating'}
+        label={s.gate.accuracy != null ? 'GATE accuracy' : 'Contest rating'}
         value={s.gate.accuracy != null ? `${s.gate.accuracy}%` : (s.contests.rating ?? '—')}
         sub={gateSub}
         icon={s.gate.accuracy != null ? <GraduationCap className="size-4" /> : <Trophy className="size-4" />}

@@ -162,7 +162,7 @@ function Review({ paper }: { paper: Paper }) {
             </div>
             {paper.review && q.solutionText?.trim() && (
               <div className="mt-3 border-t border-border pt-3">
-                <p className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-text-secondary">Solution</p>
+                <p className="mb-1 text-[12px] font-medium text-text-secondary">Solution</p>
                 <Markdown md={q.solutionText} />
               </div>
             )}

@@ -136,7 +136,7 @@ function PathRail({
         <div className="flex items-center gap-3">
           <MasteryRing value={ring} color={p.zoneColor} state={p.node.completed ? 'done' : p.node.unlocked ? 'open' : 'locked'} icon={p.node.icon} />
           <div className="min-w-0">
-            <p className="mb-0 text-[10.5px] font-semibold tracking-wider text-text-muted uppercase">{p.zoneName}</p>
+            <p className="mb-0 text-[12px] font-medium text-text-muted">{p.zoneName}</p>
             <p className="mb-0 font-display text-[14px] leading-snug font-semibold text-text-primary">{p.node.name}</p>
           </div>
         </div>
@@ -454,7 +454,7 @@ export function CourseLesson(p: LessonProps) {
           </div>
         )}
         <header className="nx-lesson-head">
-          <p className="mb-2 text-[11px] font-semibold tracking-[0.14em] text-text-muted uppercase">
+          <p className="mb-2 text-[12px] font-medium text-text-muted">
             {p.subjectName} · {p.zoneName}
           </p>
           <h1 className="mb-3 font-display text-[30px] leading-tight font-semibold tracking-tight text-text-primary sm:text-[36px]">{p.node.name}</h1>
@@ -494,7 +494,7 @@ export function CourseLesson(p: LessonProps) {
         {/* What you'll learn */}
         {data && data.topics.length > 0 && (
           <section className="nx-learn-list" aria-label="What you'll learn">
-            <h2 className="mb-3 flex items-center gap-2 text-[12px] font-semibold tracking-[0.14em] text-text-muted uppercase">
+            <h2 className="mb-3 flex items-center gap-2 text-[12px] font-medium text-text-muted">
               <ListChecks className="size-4" aria-hidden="true" /> What you'll learn
             </h2>
             <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
@@ -619,7 +619,7 @@ export function CourseLesson(p: LessonProps) {
 
         {/* The tools, below the lesson where there is no side column. */}
         <section className="nx-meta-inline" aria-label="Tools for this node">
-          <button type="button" className="flex w-full cursor-pointer items-center justify-between py-3 text-[12px] font-semibold tracking-[0.14em] text-text-muted uppercase" onClick={() => setMetaOpen((v) => !v)} aria-expanded={metaOpen}>
+          <button type="button" className="flex w-full cursor-pointer items-center justify-between py-3 text-[12px] font-medium text-text-muted" onClick={() => setMetaOpen((v) => !v)} aria-expanded={metaOpen}>
             Mastery, exam insight, flashcards and notes
             <ChevronDown className={cn('size-4 transition-transform', metaOpen && 'rotate-180')} aria-hidden="true" />
           </button>

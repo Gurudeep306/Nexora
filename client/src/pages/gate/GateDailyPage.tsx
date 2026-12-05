@@ -201,7 +201,7 @@ export default function GateDailyPage() {
             </div>
           </Card>
           <Card className="space-y-2 text-[13px] p-4 sm:p-5">
-            <div className="text-[12px] font-semibold tracking-wide text-text-muted uppercase">Keep going</div>
+            <div className="text-[12px] font-medium text-text-muted">Keep going</div>
             <Link to={GATE_ROUTES.review} className="flex items-center justify-between rounded-lg px-2 py-1.5 text-text-secondary hover:bg-bg-surface-2 hover:text-text-primary">
               Review due questions <Icon name="brain" className="size-4" />
             </Link>

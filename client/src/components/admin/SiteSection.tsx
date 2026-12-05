@@ -391,7 +391,7 @@ export function AnnouncementsPanel({ me }: { me: AdminMe }) {
           {/* live preview */}
           {body.trim() && (
             <div className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--nx-hair)]">
-              <p className="border-b border-[color:var(--nx-hair)] px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.12em] text-text-muted uppercase">Preview</p>
+              <p className="border-b border-[color:var(--nx-hair)] px-3 py-1.5 text-[12px] font-medium text-text-muted">Preview</p>
               {kind === 'banner' ? (
                 <div className="nx-bar" style={{ '--tone': tone } as CSSProperties}>
                   <div className="flex items-center gap-3 px-3 py-2 text-[13px]">

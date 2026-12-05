@@ -101,7 +101,7 @@ export function LearnSubjectsHub() {
         .filter((x) => x.list.length)
         .map(({ st, list }, si) => (
           <section key={st.id} aria-labelledby={`stream-${st.id}`}>
-            <h2 id={`stream-${st.id}`} className="mb-3 flex items-center gap-2 text-[12px] font-semibold tracking-[0.14em] text-text-secondary uppercase">
+            <h2 id={`stream-${st.id}`} className="mb-3 flex items-center gap-2 text-[12px] font-medium text-text-secondary">
               <span className="size-2 rounded-full" style={{ background: st.hue }} aria-hidden="true" />
               {st.name}
               <span className="font-mono text-[11px] font-normal tracking-normal text-text-muted">{list.length}</span>

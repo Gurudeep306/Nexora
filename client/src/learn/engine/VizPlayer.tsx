@@ -108,7 +108,7 @@ export function VizPlayer({
     >
       {algo.inputs.map((f) => (
         <label key={f.name} className={cn('flex min-w-0 flex-col gap-1', f.type === 'array' && 'flex-1 basis-48')}>
-          <span className="text-[10.5px] font-semibold tracking-wide text-text-muted uppercase">{f.label}</span>
+          <span className="text-[12px] font-medium text-text-muted">{f.label}</span>
           <input
             value={draft[f.name] ?? ''}
             onChange={(e) => setDraft((d) => ({ ...d, [f.name]: e.target.value }))}

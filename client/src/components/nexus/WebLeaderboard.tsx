@@ -24,7 +24,7 @@ export function WebLeaderboard({ subject, subjectName }: { subject?: string; sub
     <Card className="nx-board">
       <CardContent className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="mb-0 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+          <p className="mb-0 text-[12px] font-medium text-foreground-faint">
             {subject ? `${subjectName ?? subject} · subject rank` : 'Web rank · every subject together'}
           </p>
           {!subject && (

@@ -56,7 +56,7 @@ export function SubmissionDetails({ row }: { row: SubmissionRow }) {
       </dl>
 
       <div>
-        <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+        <p className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-foreground-faint">
           <FileCode2 className="size-3" aria-hidden="true" />
           Source (read-only replay)
         </p>

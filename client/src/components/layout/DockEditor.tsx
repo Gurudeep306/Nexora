@@ -67,7 +67,7 @@ export function DockEditor({ open, onClose }: { open: boolean; onClose: () => vo
         {/* The Dock, in edit mode */}
         <section>
           <div className="mb-2 flex items-baseline justify-between">
-            <h3 className="mb-0 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">In your Dock</h3>
+            <h3 className="mb-0 text-[12px] font-medium text-text-secondary">In your Dock</h3>
             <span className="font-mono text-[11px] text-text-muted tabular-nums">
               {dock.pinned.length} / {MAX_PINNED}
             </span>
@@ -117,7 +117,7 @@ export function DockEditor({ open, onClose }: { open: boolean; onClose: () => vo
 
         {/* Everything else */}
         <section>
-          <h3 className="mb-2 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+          <h3 className="mb-2 text-[12px] font-medium text-text-secondary">
             Add to Dock{full && <span className="ml-2 font-normal tracking-normal normal-case text-text-muted">— the Dock is full, remove one first</span>}
           </h3>
           {available.length === 0 ? (

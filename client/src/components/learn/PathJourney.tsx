@@ -136,7 +136,7 @@ export function PathJourney({
                 <Card className={cn(!unlocked && 'opacity-55')}>
                   <CardContent className="space-y-3 p-4 md:p-5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-sm tracking-wider text-foreground uppercase">
+                      <h3 className="font-display text-sm text-foreground">
                         Stage {i + 1} · {ms.title}
                       </h3>
                       {!unlocked && (

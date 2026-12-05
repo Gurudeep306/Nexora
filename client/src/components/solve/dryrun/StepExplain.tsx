@@ -84,7 +84,7 @@ export function StepExplain({ frames, code, language, stdout }: { frames: DryFra
       {error && <p className="m-0 text-[12.5px] text-state-error">{error}</p>}
       {answer && (
         <div className="rounded-lg border border-border px-3 py-2 text-[13.5px] leading-relaxed" aria-live="polite">
-          <p className="m-0 mb-1 text-[11.5px] font-semibold tracking-wide text-text-muted uppercase">Step {answer.step}</p>
+          <p className="m-0 mb-1 text-[12px] font-medium text-text-muted">Step {answer.step}</p>
           <Markdown md={answer.text} />
         </div>
       )}

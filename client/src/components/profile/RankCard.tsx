@@ -43,7 +43,7 @@ export function RankCard({ s }: { s: NonNullable<Showcase['stats']> }) {
         ) : (
           <div className="mt-4 space-y-3">
             <Meter
-              label="XP Progress"
+              label="XP progress"
               pct={xpPct}
               still={!!still}
               figure={xpLeft > 0 ? `${xpLeft.toLocaleString('en-IN')} XP left` : 'Complete'}
@@ -51,7 +51,7 @@ export function RankCard({ s }: { s: NonNullable<Showcase['stats']> }) {
             />
             {gated && (
               <Meter
-                label="Solve Gate"
+                label="Solves needed"
                 pct={solvesPct}
                 still={!!still}
                 figure={solvesLeft > 0 ? `${solvesLeft.toLocaleString('en-IN')} solves left` : 'Complete'}

@@ -177,7 +177,7 @@ export function Select({
               ))
               return group.label != null ? (
                 <RS.Group key={gi}>
-                  <RS.Label className="px-2.5 pt-1.5 pb-1 text-[10.5px] font-semibold tracking-[0.1em] text-foreground-faint uppercase">
+                  <RS.Label className="px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-foreground-faint">
                     {group.label}
                   </RS.Label>
                   {items}

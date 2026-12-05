@@ -141,10 +141,8 @@
   border-radius: 5px;
   background: color-mix(in oklab, var(--tier) 14%, transparent);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-text-primary);
 }
 .tt-step-motto {

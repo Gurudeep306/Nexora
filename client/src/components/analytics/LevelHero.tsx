@@ -22,10 +22,10 @@ export function LevelHero({ perf }: { perf: FullPerformanceResponse }) {
               aria-hidden="true"
             >
               <span className="font-display text-2xl text-gradient tabular-nums">{lvl.level}</span>
-              <span className="text-[9px] font-semibold tracking-wider text-foreground-faint uppercase">level</span>
+              <span className="text-[12px] font-medium text-foreground-faint">level</span>
             </div>
             <div>
-              <p className="text-[10px] font-semibold tracking-wider text-foreground-faint uppercase">Current rift</p>
+              <p className="text-[12px] font-medium text-foreground-faint">Current rift</p>
               <p className="font-display text-xl tracking-wide text-foreground">{lvl.name}</p>
               <p className="mt-0.5 font-mono text-xs text-foreground-dim tabular-nums">
                 <Icon name="bolt" className="mr-1 inline size-3 text-primary-bright" aria-hidden="true" />
@@ -48,7 +48,7 @@ export function LevelHero({ perf }: { perf: FullPerformanceResponse }) {
                 </p>
                 <div>
                   <div className="mb-1 flex items-center justify-between text-[11px]">
-                    <span className={cn('font-semibold tracking-wider uppercase', lvl.xpGated ? 'text-foreground-faint' : 'text-success')}>
+                    <span className={cn('font-medium', lvl.xpGated ? 'text-foreground-faint' : 'text-success')}>
                       {lvl.xpGated ? 'XP gate' : 'XP gate cleared'}
                     </span>
                     <span className="font-mono text-foreground-dim tabular-nums">
@@ -59,7 +59,7 @@ export function LevelHero({ perf }: { perf: FullPerformanceResponse }) {
                 </div>
                 <div>
                   <div className="mb-1 flex items-center justify-between text-[11px]">
-                    <span className={cn('font-semibold tracking-wider uppercase', lvl.probGated ? 'text-foreground-faint' : 'text-success')}>
+                    <span className={cn('font-medium', lvl.probGated ? 'text-foreground-faint' : 'text-success')}>
                       {lvl.probGated ? 'Solve gate' : 'Solve gate cleared'}
                     </span>
                     <span className="font-mono text-foreground-dim tabular-nums">
@@ -82,15 +82,15 @@ export function LevelHero({ perf }: { perf: FullPerformanceResponse }) {
           {/* Pace metrics */}
           <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-2">
             <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center lg:text-right">
-              <p className="text-[10px] font-semibold tracking-wider text-foreground-faint uppercase">Consistency</p>
+              <p className="text-[12px] font-medium text-foreground-faint">Consistency</p>
               <p className="font-display text-lg text-cyan tabular-nums">{perf.consistencyScore}%</p>
             </div>
             <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center lg:text-right">
-              <p className="text-[10px] font-semibold tracking-wider text-foreground-faint uppercase">Avg XP/day</p>
+              <p className="text-[12px] font-medium text-foreground-faint">Avg XP/day</p>
               <p className="font-display text-lg text-primary-bright tabular-nums">{formatNumber(perf.avgDailyXp)}</p>
             </div>
             <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center lg:text-right">
-              <p className="flex items-center justify-center gap-1 text-[10px] font-semibold tracking-wider text-foreground-faint uppercase lg:justify-end">
+              <p className="flex items-center justify-center gap-1 text-[12px] font-medium text-foreground-faint lg:justify-end">
                 <Icon name="flame" className="size-3 text-streak" aria-hidden="true" /> Streak
               </p>
               <p className="font-display text-lg text-warning tabular-nums">

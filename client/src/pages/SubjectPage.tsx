@@ -329,7 +329,7 @@ export default function SubjectPage() {
           Nexus
         </Link>
         <ChevronRight className="size-3" aria-hidden="true" />
-        <span className="font-semibold" style={stream ? { color: stream.hue } : undefined}>
+        <span className="font-medium text-text-secondary">
           {stream?.name ?? 'Stream'}
         </span>
         <ChevronRight className="size-3" aria-hidden="true" />

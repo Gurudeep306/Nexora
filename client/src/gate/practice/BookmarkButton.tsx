@@ -57,7 +57,7 @@ export function BookmarkButton({ questionId }: { questionId: string }) {
           </button>
         </PopoverTrigger>
         <PopoverContent className="w-64 p-2">
-          <div className="px-1.5 pt-0.5 pb-1.5 text-[11px] font-semibold tracking-wide text-text-muted uppercase">Save to collection</div>
+          <div className="px-1.5 pt-0.5 pb-1.5 text-[12px] font-medium text-text-muted">Save to collection</div>
           <div className="max-h-56 space-y-0.5 overflow-y-auto">
             {cols === null ? (
               <div className="h-8 animate-pulse rounded-md bg-bg-surface-2" />

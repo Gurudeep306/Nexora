@@ -29,7 +29,7 @@ const CONTENT_CLASSES = cn(
   '[&_pre_code]:bg-transparent [&_pre_code]:p-0',
   '[&_.tutorial-table]:w-full [&_.tutorial-table]:my-3 [&_.tutorial-table]:text-xs [&_.tutorial-table]:border-collapse [&_.tutorial-table]:block [&_.tutorial-table]:overflow-x-auto',
   '[&_table]:w-full [&_table]:my-3 [&_table]:text-xs [&_table]:border-collapse [&_table]:block [&_table]:overflow-x-auto',
-  '[&_th]:bg-surface-2 [&_th]:px-2.5 [&_th]:py-1.5 [&_th]:text-left [&_th]:text-[10px] [&_th]:font-semibold [&_th]:tracking-wider [&_th]:uppercase [&_th]:text-primary-bright [&_th]:border [&_th]:border-border',
+  '[&_th]:bg-surface-2 [&_th]:px-2.5 [&_th]:py-1.5 [&_th]:text-left [&_th]:text-[12px] [&_th]:font-medium [&_th]: [&_th]: [&_th]:text-primary-bright [&_th]:border [&_th]:border-border',
   '[&_td]:px-2.5 [&_td]:py-1.5 [&_td]:border [&_td]:border-border [&_td]:text-foreground-dim',
   '[&_.tutorial-info-grid]:grid [&_.tutorial-info-grid]:grid-cols-1 [&_.tutorial-info-grid]:gap-3 [&_.tutorial-info-grid]:my-3 md:[&_.tutorial-info-grid]:grid-cols-2',
   '[&_.tutorial-info-card]:rounded-lg [&_.tutorial-info-card]:border [&_.tutorial-info-card]:border-border [&_.tutorial-info-card]:bg-surface-2 [&_.tutorial-info-card]:p-3.5',
@@ -147,7 +147,7 @@ export function TutorialReader({
         <div className="min-w-0 space-y-4">
           <Card>
             <CardContent className="space-y-2.5">
-              <p className="flex items-center gap-2 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+              <p className="flex items-center gap-2 text-[12px] font-medium text-foreground-faint">
                 <ListTodo className="size-3.5" /> Practice problems
               </p>
               {practice.loading ? (
@@ -181,7 +181,7 @@ export function TutorialReader({
 
           <Card>
             <CardContent className="space-y-1.5">
-              <p className="text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+              <p className="text-[12px] font-medium text-foreground-faint">
                 {categoryLabel(tutorial.category)} chapters
               </p>
               <ul className="max-h-80 space-y-0.5 overflow-y-auto pr-1">

@@ -62,10 +62,8 @@
 }
 .cs-label {
   font-family: var(--cs-mono);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--cs-muted);
 }
 .cs-title {

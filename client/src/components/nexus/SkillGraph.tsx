@@ -373,7 +373,7 @@ export function SkillGraph({
                   <RankGlyph level={z.level} size={compact ? 32 : 36} animated={z.current} />
                   {!compact && (
                     <div className="min-w-0">
-                      <p className="mb-0 text-[10px] font-semibold tracking-[0.12em] text-text-muted uppercase">
+                      <p className="mb-0 text-[12px] font-medium text-text-muted">
                         {zoneWord} {z.level}
                       </p>
                       <p className="mb-0 truncate font-display text-[14px] font-semibold text-text-primary">{z.name}</p>
@@ -401,7 +401,7 @@ export function SkillGraph({
                           {z.nodesCompleted}/{z.nodeCount} nodes
                         </span>
                         {z.current ? (
-                          <span className="rounded-full bg-accent-brand/15 px-1.5 font-sans text-[9px] font-bold tracking-wider text-accent-brand uppercase">
+                          <span className="rounded-full bg-accent-brand/15 px-1.5 font-sans text-[12px] font-medium text-accent-brand">
                             you are here
                           </span>
                         ) : (

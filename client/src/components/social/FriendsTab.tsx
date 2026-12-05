@@ -158,7 +158,7 @@ export function FriendsTab({ me, socket }: Props) {
       <div className="min-w-0 space-y-5">
         <Card>
           <div className="border-b border-border px-5 py-4">
-            <h2 className="font-display text-sm tracking-wider text-foreground uppercase">
+            <h2 className="font-display text-sm text-foreground">
               Friends
             </h2>
             <p className="mt-0.5 text-xs text-foreground-dim">
@@ -231,7 +231,7 @@ export function FriendsTab({ me, socket }: Props) {
         {/* ── Search ── */}
         <Card>
           <div className="border-b border-border px-5 py-4">
-            <h2 className="font-display text-sm tracking-wider text-foreground uppercase">
+            <h2 className="font-display text-sm text-foreground">
               Find people
             </h2>
           </div>
@@ -303,7 +303,7 @@ export function FriendsTab({ me, socket }: Props) {
       <div className="space-y-5">
         <Card>
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
-            <h2 className="font-display text-sm tracking-wider text-foreground uppercase">
+            <h2 className="font-display text-sm text-foreground">
               Incoming
             </h2>
             {incoming.length > 0 && <Badge variant="accent">{incoming.length}</Badge>}
@@ -361,7 +361,7 @@ export function FriendsTab({ me, socket }: Props) {
 
         <Card>
           <div className="border-b border-border px-5 py-4">
-            <h2 className="font-display text-sm tracking-wider text-foreground uppercase">
+            <h2 className="font-display text-sm text-foreground">
               Sent requests
             </h2>
           </div>

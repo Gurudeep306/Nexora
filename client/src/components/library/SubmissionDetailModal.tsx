@@ -86,7 +86,7 @@ export function SubmissionDetailModal({
         </div>
 
         <div>
-          <p className="mb-2 text-[11px] font-semibold tracking-wider text-foreground-faint uppercase">
+          <p className="mb-2 text-[12px] font-medium text-foreground-faint">
             Source (reconstructed from code replay)
           </p>
           {replayApi.loading ? (

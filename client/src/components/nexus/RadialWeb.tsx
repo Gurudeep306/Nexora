@@ -1894,7 +1894,7 @@ export function RadialWeb({
               </span>
               {!compact && (
                 <span className="min-w-0">
-                  <span className="nx-ring-zone block text-[10px] font-semibold tracking-[0.12em] text-text-muted uppercase">Zone {z.level}</span>
+                  <span className="nx-ring-zone block text-[12px] font-medium text-text-muted">Zone {z.level}</span>
                   <span className="nx-ring-name">{tierFor(z.level).name}</span>
                   <span className="block font-mono text-[10px] text-text-muted tabular-nums">
                     {z.done}/{z.count} nodes · {z.pct}%

@@ -110,7 +110,7 @@ export function AuditSection({ me }: { me: AdminMe }) {
         </div>
       ) : (
         <div className="nx-panel">
-          <div className="sticky top-14 z-10 hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_88px_20px] gap-3 rounded-t-2xl border-b border-[color:var(--nx-hair)] bg-bg-surface/90 px-4 py-2.5 text-[11px] font-semibold tracking-[0.08em] text-text-muted uppercase backdrop-blur-md md:grid">
+          <div className="sticky top-14 z-10 hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_88px_20px] gap-3 rounded-t-2xl border-b border-[color:var(--nx-hair)] bg-bg-surface/90 px-4 py-2.5 text-[12px] font-medium text-text-muted backdrop-blur-md md:grid">
             <span>Action</span>
             <span>Target</span>
             <span>By</span>
