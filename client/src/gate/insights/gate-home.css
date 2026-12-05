@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    GATE Exam Desk (pages/gate/GateHomePage.tsx).
-   Unified Nexora Light & Dark OKLCH design system — Linear/Vercel Bento grid,
-   1px hairlines, stepped neutral surfaces, tight radii, tabular numerals.
+   Calm look (docs/ui/benchmark.md): a compact countdown strip, today's plan
+   in one card, your numbers in one card with dividers.
    ═══════════════════════════════════════════════════════════════════════════ */
 @layer components {
   .gh {
@@ -15,22 +15,35 @@
     gap: 1rem;
     align-items: stretch;
   }
-  @media (min-width: 1024px) {
-    .gh-desk {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 1rem;
+  /* The countdown is a compact header strip: who and when on the left,
+     today's numbers on the right. Today's plan sits under it. */
+  .gh-count {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 2rem;
+    padding: 0.25rem 0 0.5rem;
+  }
+  @media (min-width: 900px) {
+    .gh-count {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+    .gh-count > :is(p.ed-label, .gh-days, .gh-date) {
+      grid-column: 1;
+    }
+    .gh-count > .gh-readings {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: end;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .gh-count > .gh-goal {
+      grid-column: 2;
     }
   }
-  .gh-count {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 1.25rem 1.375rem;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--kit-card-radius, 0.75rem);
-    box-shadow: inset 0 1px 0 0 var(--specular);
-  }
+
   .gh-days {
     display: flex;
     flex-wrap: wrap;
@@ -77,10 +90,8 @@
     border-top: 1px solid var(--color-border);
   }
   .gh-readings dt {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 12.5px;
+    font-weight: 500;
     color: var(--color-text-muted);
   }
   .gh-readings dd {
@@ -118,11 +129,10 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.25rem 1.375rem;
+    padding: 1.375rem 1.5rem;
     background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--kit-card-radius, 0.75rem);
-    box-shadow: inset 0 1px 0 0 var(--specular);
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
   }
   .gh-plan-head {
     display: flex;
@@ -209,17 +219,70 @@
     border-top: 1px solid var(--color-border);
   }
 
-  /* ── KPI figures grid ── */
+  /* ── Your numbers: one quiet card with dividers, not four boxes ── */
   .gh-figures {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    border-radius: 16px;
+    background: var(--color-bg-surface);
+    box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+    overflow: hidden;
   }
   @media (min-width: 1024px) {
     .gh-figures {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
     }
+  }
+  .gh-figures > .gk {
+    padding: 1rem 1.25rem 1.125rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .gh-figures > .gk + .gk {
+    border-left: 1px solid var(--ui-edge);
+  }
+  @media (max-width: 1023px) {
+    .gh-figures > .gk:nth-child(3) {
+      border-left: 0;
+    }
+    .gh-figures > .gk:nth-child(n + 3) {
+      border-top: 1px solid var(--ui-edge);
+    }
+  }
+  .gh-figures .gk-head svg {
+    display: none;
+  }
+
+  /* The desk's own section switcher: the same quiet segmented control as Nexus. */
+  .gh-seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    justify-self: start;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--color-bg-surface-2);
+  }
+  .gh-seg > button {
+    padding: 0.3rem 0.8rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+  .gh-seg > button:hover {
+    color: var(--color-text-primary);
+  }
+  .gh-seg > button[aria-selected='true'] {
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.12), 0 0 0 1px var(--ui-edge);
   }
 
   /* ── two columns (Activity + Quick start) ── */

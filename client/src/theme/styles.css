@@ -383,10 +383,11 @@
   color: var(--color-text-primary);
 }
 [data-kit='journal'] [data-ui='crumb-section'] {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-muted);
 }
 
 /* ── The Dock: same behaviour, journal skin ── */

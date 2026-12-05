@@ -52,31 +52,16 @@ export default function GateHomePage() {
         <ExamDesk summary={s} loading={loading} />
         <KpiRow summary={s} loading={loading} />
 
-        <div
-          role="tablist"
-          aria-label="Exam desk sections"
-          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-border bg-bg-surface p-1"
-        >
+        <div role="tablist" aria-label="Exam desk sections" className="gh-seg">
           {(
             [
-              ['plan', 'Today & Sprints'],
-              ['syllabus', 'Syllabus Mastery'],
-              ['insights', 'Weak Spots & Activity'],
-              ['tests', 'Mock Tests'],
+              ['plan', 'Today'],
+              ['syllabus', 'Syllabus'],
+              ['insights', 'Weak spots'],
+              ['tests', 'Tests'],
             ] as const
           ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={deskTab === id}
-              onClick={() => setDeskTab(id)}
-              className={
-                deskTab === id
-                  ? 'rounded-md bg-bg-surface-2 px-3 py-1.5 text-[13px] font-semibold text-text-primary ring-1 ring-inset ring-border cursor-pointer'
-                  : 'rounded-md px-3 py-1.5 text-[13px] font-medium text-text-secondary hover:text-text-primary cursor-pointer'
-              }
-            >
+            <button key={id} type="button" role="tab" aria-selected={deskTab === id} onClick={() => setDeskTab(id)}>
               {label}
             </button>
           ))}
@@ -143,7 +128,7 @@ function ExamDesk({ summary, loading }: { summary: GateSummary | null; loading: 
       {/* Exam countdown, streak, and today's question goal */}
       <div className="gh-count">
         <p className="ed-label text-text-muted">
-          GATE {exam} Exam Desk · {greeting()}, {user?.username ?? 'there'}
+          {greeting()}, {user?.username ?? 'there'} · GATE {exam}
         </p>
         {days != null && days >= 0 ? (
           <>
