@@ -1644,6 +1644,12 @@ async function initGateTables() {
     )`],
     [`CREATE INDEX IF NOT EXISTS idx_gate_notes_highlights_user ON gate_notes_highlights(username, subject, lesson)`],
   ]);
+  // Courses (docs/courses/PLAN.md §4): a lesson is done when it has been read
+  // to the end (read_at) and its check questions answered (checked: a JSON
+  // list of question ids). The server sets completed from these.
+  const cols = await columnsOf("gate_notes_progress");
+  if (!cols.includes("read_at")) await run("ALTER TABLE gate_notes_progress ADD COLUMN read_at INTEGER").catch(() => {});
+  if (!cols.includes("checked")) await run("ALTER TABLE gate_notes_progress ADD COLUMN checked TEXT NOT NULL DEFAULT '[]'").catch(() => {});
 }
 
 

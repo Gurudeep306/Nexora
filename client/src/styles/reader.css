@@ -348,6 +348,33 @@
   color: var(--color-state-success);
   border-color: color-mix(in oklab, var(--color-state-success) 40%, var(--color-border));
 }
+/* What is left to finish a lesson: one step for reading, one per check
+   question; done steps fill in the accent (docs/courses/PLAN.md §4). */
+.nr-btn--status {
+  gap: 10px;
+  color: var(--color-text-secondary);
+  cursor: default;
+}
+.nr-btn--status:hover {
+  border-color: transparent;
+}
+.nr-finish {
+  display: inline-flex;
+  gap: 3px;
+}
+.nr-finish-step {
+  width: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 16%, transparent);
+  transition: background-color 300ms var(--ease-standard);
+}
+.nr-finish-step:first-child {
+  width: 16px;
+}
+.nr-finish-step.is-on {
+  background-color: var(--color-accent-brand);
+}
 .nr-btn--big {
   height: 42px;
   padding: 0 18px;

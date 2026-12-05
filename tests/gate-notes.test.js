@@ -385,12 +385,22 @@ test('API', async (t) => {
     assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, {})).status, 400);
 
     assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { scrollPct: 42.4 })).status, 200);
-    assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { completed: true, bookmarked: true })).status, 200);
+    // Done is earned, never just claimed: read to the end + five check questions.
+    assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { completed: true, bookmarked: true })).status, 409);
+    assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { checked: 'not-a-question' })).status, 400);
+    assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { reachedEnd: true, bookmarked: true })).status, 200);
+    for (let i = 1; i <= 4; i++) assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { checked: `nx-dl-01-01-q0${i}` })).body.progress.completed, false);
+    const fifth = await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { checked: 'nx-dl-01-01-q05' });
+    assert.equal(fifth.body.progress.completed, true, 'done by itself on the fifth answer');
     const mine = await call('GET', '/api/gate/me/notes-progress?subject=dl', ana);
     assert.deepEqual(
       { ...mine.body.progress['dl/place-value'], updatedAt: 0 },
-      { completed: true, scrollPct: 42, bookmarked: true, updatedAt: 0 },
+      { completed: true, scrollPct: 42, bookmarked: true, read: true, checked: ['nx-dl-01-01-q01', 'nx-dl-01-01-q02', 'nx-dl-01-01-q03', 'nx-dl-01-01-q04', 'nx-dl-01-01-q05'], updatedAt: 0 },
     );
+    // "Not done" stays the reader's choice.
+    assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { completed: false })).body.progress.completed, false);
+    assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { scrollPct: 90 })).body.progress.completed, false, 'a later scroll does not undo "not done"');
+    assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { completed: true })).body.progress.completed, true);
     assert.deepEqual((await call('GET', '/api/gate/me/notes-progress', ben)).body.progress, {});
   });
 

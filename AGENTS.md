@@ -275,6 +275,12 @@ from a range, since test files run in parallel and a clash fails the run.
   table `gate_notes_highlights`): painted with the CSS Custom Highlight API, so
   the lesson's markup is never touched, and found again by quote plus context
   (`components/reader/anchor.ts`). They are listed in GATE → Notebook → Highlights.
+  A lesson is **done only when earned** (owner's choice, 2026-12): read to
+  the end and answer `CHECKS_TO_FINISH` (5) of its check questions, right or
+  wrong (all of them when it has fewer). The server keeps `read_at` and
+  `checked` in `gate_notes_progress`, refuses an early `completed: true`
+  (409) and marks it done once, on the step that earns it; unmarking stays.
+  The reader's button shows the steps left (`.nr-finish`). There are no manual ticks.
 - **Handwritten working** (`src/routes/hand.js`, `components/hand/`, `pages/hand/`):
   under a GATE practice question, members add handwritten solutions from a
   tablet (one-time link/QR to the writing pad `/pad/<token>`), a phone camera

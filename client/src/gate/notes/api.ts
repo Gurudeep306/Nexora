@@ -53,8 +53,17 @@ export const notesApi = {
   search: (q: string) => api.get<{ ok: true; results: SearchResult[] }>('/api/gate/notes/search', { query: { q } }).then((r) => r.results),
   progress: (subject?: string) =>
     api.get<{ ok: true; progress: Record<string, LessonProgress> }>('/api/gate/me/notes-progress', { query: { subject } }).then((r) => r.progress),
-  saveProgress: (subject: string, lesson: string, patch: Partial<Pick<LessonProgress, 'completed' | 'scrollPct' | 'bookmarked'>>, keepalive = false) =>
-    api.put<{ ok: true }>(`/api/gate/me/notes-progress/${enc(subject)}/${enc(lesson)}`, patch, keepalive ? { keepalive: true } : undefined),
+  saveProgress: (
+    subject: string,
+    lesson: string,
+    patch: Partial<Pick<LessonProgress, 'completed' | 'scrollPct' | 'bookmarked'>> & { reachedEnd?: boolean; checked?: string },
+    keepalive = false,
+  ) =>
+    api.put<{ ok: true; progress?: LessonProgress; need?: number; answered?: number }>(
+      `/api/gate/me/notes-progress/${enc(subject)}/${enc(lesson)}`,
+      patch,
+      keepalive ? { keepalive: true } : undefined,
+    ),
 }
 
 export const useNotesSubjects = () => useApi(notesApi.subjects, [], { cacheKey: 'gate:notes:subjects' })

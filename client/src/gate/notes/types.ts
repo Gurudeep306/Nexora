@@ -224,5 +224,9 @@ export interface LessonProgress {
   completed: boolean
   scrollPct: number
   bookmarked: boolean
+  /** Read to the end (docs/courses/PLAN.md §4). */
+  read?: boolean
+  /** Check questions answered (right or wrong). */
+  checked?: string[]
   updatedAt: number
 }

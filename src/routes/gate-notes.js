@@ -2,7 +2,7 @@ const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-const { all, run } = require("../db");
+const { all, get, run } = require("../db");
 const { requireAuthenticatedUser } = require("../middleware/auth");
 const { hasAnyAdminPerm, mayUseHive } = require("../authz/permissions");
 const sitemap = require("../sitemap");
@@ -286,10 +286,22 @@ const hlShape = (r) => ({
 /** A string field, trimmed to `max`; undefined when absent, null when the wrong type. */
 const str = (v, max) => (v === undefined ? undefined : typeof v === "string" ? v.slice(0, max) : null);
 
+/** Check questions a reader answers (right or wrong) to finish a lesson. */
+const CHECKS_TO_FINISH = 5;
+const parseChecked = (v) => {
+  try {
+    const a = JSON.parse(v || "[]");
+    return Array.isArray(a) ? a.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
 const progressShape = (r) => ({
   completed: !!r.completed,
   scrollPct: Number(r.scroll_pct) || 0,
   bookmarked: !!r.bookmarked,
+  read: !!r.read_at,
+  checked: parseChecked(r.checked),
   updatedAt: Number(r.updated_at) || 0,
 });
 
@@ -423,7 +435,7 @@ function createGateNotesRouter() {
   router.get("/api/gate/me/notes-progress", auth, wrap(async (req, res) => {
     const subject = typeof req.query.subject === "string" && req.query.subject ? req.query.subject : null;
     const rows = await all(
-      `SELECT subject, lesson, completed, scroll_pct, bookmarked, updated_at FROM gate_notes_progress
+      `SELECT subject, lesson, completed, scroll_pct, bookmarked, read_at, checked, updated_at FROM gate_notes_progress
        WHERE username=?${subject ? " AND subject=?" : ""} LIMIT 5000`,
       subject ? [req.sessionUser.username, subject] : [req.sessionUser.username],
     );
@@ -432,42 +444,65 @@ function createGateNotesRouter() {
     res.json({ ok: true, progress });
   }));
 
+  // A lesson is done when it has been read to the end and its check questions
+  // answered (docs/courses/PLAN.md §4): at least CHECKS_TO_FINISH of them, or
+  // all when it has fewer (some lessons carry 60). The server decides and
+  // marks it done by itself the moment both are true. Answers count whether
+  // right or wrong; trying is what matters here.
   router.put("/api/gate/me/notes-progress/:subject/:lesson", auth, progressLimit, wrap(async (req, res) => {
     const s = subjectFor(req, req.params.subject);
-    if (!s || !s.lessons.has(req.params.lesson)) return fail(res, 404, "Unknown lesson");
+    const lesson = s && s.lessons.get(req.params.lesson);
+    if (!lesson) return fail(res, 404, "Unknown lesson");
     const b = req.body;
     if (!b || typeof b !== "object" || Array.isArray(b)) return fail(res, 400, "Body required");
-    const set = {};
-    if (b.completed !== undefined) {
-      if (typeof b.completed !== "boolean") return fail(res, 400, "completed must be a boolean");
-      set.completed = b.completed ? 1 : 0;
+    for (const k of ["completed", "bookmarked", "reachedEnd"]) {
+      if (b[k] !== undefined && typeof b[k] !== "boolean") return fail(res, 400, `${k} must be a boolean`);
     }
-    if (b.bookmarked !== undefined) {
-      if (typeof b.bookmarked !== "boolean") return fail(res, 400, "bookmarked must be a boolean");
-      set.bookmarked = b.bookmarked ? 1 : 0;
+    if (b.scrollPct !== undefined && (typeof b.scrollPct !== "number" || !Number.isFinite(b.scrollPct) || b.scrollPct < 0 || b.scrollPct > 100)) {
+      return fail(res, 400, "scrollPct must be 0–100");
     }
-    if (b.scrollPct !== undefined) {
-      if (typeof b.scrollPct !== "number" || !Number.isFinite(b.scrollPct) || b.scrollPct < 0 || b.scrollPct > 100) {
-        return fail(res, 400, "scrollPct must be 0–100");
-      }
-      set.scroll_pct = Math.round(b.scrollPct);
+    const checkIds = Object.keys(lesson.practice || {});
+    if (b.checked !== undefined && (typeof b.checked !== "string" || !checkIds.includes(b.checked))) {
+      return fail(res, 400, "checked must be one of this lesson's check questions");
     }
-    const cols = Object.keys(set);
-    if (!cols.length) return fail(res, 400, "Nothing to update");
+    if (b.completed === undefined && b.bookmarked === undefined && b.scrollPct === undefined && b.reachedEnd === undefined && b.checked === undefined) {
+      return fail(res, 400, "Nothing to update");
+    }
+    const user = req.sessionUser.username;
+    const prev = await get("SELECT * FROM gate_notes_progress WHERE username=? AND subject=? AND lesson=?", [user, s.card.id, req.params.lesson]);
     const now = Date.now();
-    const row = { completed: 0, scroll_pct: 0, bookmarked: 0, ...set };
-    if (set.completed === 1) row.completed_at = now;
+    const readAt = prev?.read_at || (b.reachedEnd ? now : null);
+    const checked = new Set(parseChecked(prev?.checked));
+    if (b.checked) checked.add(b.checked);
+    const need = Math.min(checkIds.length, CHECKS_TO_FINISH);
+    const answered = checkIds.filter((q) => checked.has(q)).length;
+    const earned = !!readAt && answered >= need;
+    const before = new Set(parseChecked(prev?.checked));
+    const earnedBefore = !!prev?.read_at && checkIds.filter((q) => before.has(q)).length >= need;
+    if (b.completed === true && !earned) {
+      return fail(res, 409, need ? `Read to the end and answer ${need} check questions first` : "Read to the end first");
+    }
+    // Done by itself at the moment it is earned; "not done" (false) is the
+    // reader's own choice and stays until they finish it again or say so.
+    const completed = b.completed === false ? 0 : prev?.completed || b.completed === true || (earned && !earnedBefore) ? 1 : 0;
+    const row = {
+      completed,
+      scroll_pct: b.scrollPct !== undefined ? Math.round(b.scrollPct) : Number(prev?.scroll_pct) || 0,
+      bookmarked: b.bookmarked !== undefined ? (b.bookmarked ? 1 : 0) : Number(prev?.bookmarked) || 0,
+      completed_at: completed ? prev?.completed_at || now : null,
+      read_at: readAt,
+      checked: JSON.stringify([...checked].filter((q) => checkIds.includes(q))),
+    };
     await run(
-      `INSERT INTO gate_notes_progress(username, subject, lesson, completed, scroll_pct, bookmarked, completed_at, updated_at)
-       VALUES(?,?,?,?,?,?,?,?)
+      `INSERT INTO gate_notes_progress(username, subject, lesson, completed, scroll_pct, bookmarked, completed_at, read_at, checked, updated_at)
+       VALUES(?,?,?,?,?,?,?,?,?,?)
        ON CONFLICT(username, subject, lesson) DO UPDATE SET
-         ${cols.map((c) => `${c}=excluded.${c}`).join(", ")},
-         ${set.completed === 1 ? "completed_at=COALESCE(gate_notes_progress.completed_at, excluded.completed_at)," : ""}
-         updated_at=excluded.updated_at`,
-      [req.sessionUser.username, s.card.id, req.params.lesson, row.completed, row.scroll_pct, row.bookmarked, row.completed_at || null, now],
+         completed=excluded.completed, scroll_pct=excluded.scroll_pct, bookmarked=excluded.bookmarked,
+         completed_at=excluded.completed_at, read_at=excluded.read_at, checked=excluded.checked, updated_at=excluded.updated_at`,
+      [user, s.card.id, req.params.lesson, row.completed, row.scroll_pct, row.bookmarked, row.completed_at, row.read_at, row.checked, now],
     );
-    if (set.completed !== undefined) invalidateNexusUser(req.sessionUser.username);
-    res.json({ ok: true });
+    if (!!prev?.completed !== !!row.completed) invalidateNexusUser(user);
+    res.json({ ok: true, progress: progressShape({ ...row, updated_at: now }), need, answered: Math.min(answered, need) });
   }));
 
   /* ── Highlights and margin notes ── */
