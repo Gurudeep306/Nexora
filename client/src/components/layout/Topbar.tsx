@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
-import { VoiceButton } from '@/voice/VoiceButton'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ChevronRight, MessageCircle, SearchX } from 'lucide-react'
 import { Icon } from '@/components/icon/Icon'
@@ -10,7 +9,7 @@ import { AnimatedNumber, Avatar, BackButton, Kbd, RotatingText, SearchCombobox, 
 import { navMeta } from '@/config/nav'
 import { Notifications } from './Notifications'
 import { LookPopover } from '@/components/look/LookPopover'
-import { openCommandPalette } from './CommandPalette'
+import { openCommandPalette } from './palette'
 import { openAssistantEvent } from '@/context/AgentContext'
 import { UserMenu } from './UserMenu'
 import { PlatformBadge } from '@/components/shared/PlatformBadge'
@@ -25,6 +24,9 @@ import { FocusTimer } from './FocusTimer'
 import { useSocket } from '@/lib/socket'
 import { cn } from '@/lib/utils'
 import { messagesHref, onMessagesScreen, quickChat, quickChatFits, useQuickChat } from '@/components/social/chat/quick'
+
+// The mic and the voice system load as their own chunk, not with every page.
+const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ default: m.VoiceButton })))
 import { useChatUnread } from '@/components/social/useChatUnread'
 
 const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
@@ -268,7 +270,9 @@ export function Topbar() {
             </button>
           </Tooltip>
         )}
-        <VoiceButton />
+        <Suspense fallback={user ? <span className="size-9 shrink-0" aria-hidden="true" /> : null}>
+          <VoiceButton />
+        </Suspense>
         {user && <FocusTimer />}
         <span className="hidden sm:contents"><LookPopover /></span>
         {user && <MessagesButton me={user.username} />}

@@ -1,9 +1,8 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Topbar } from './Topbar'
 import { PageErrorBoundary } from './PageErrorBoundary'
-import { CommandPalette } from './CommandPalette'
 import { ShortcutsDialog } from './ShortcutsDialog'
 import { MobileTabBar } from './MobileTabBar'
 import { Deck } from './Deck'
@@ -12,8 +11,6 @@ import { RouteProgress } from './RouteProgress'
 import { LookSync } from '../look/LookSync'
 import { DockSync } from './DockSync'
 import { GlobalActions } from '@/voice/actions/GlobalActions'
-import { TeacherHost } from '@/voice/teacher/TeacherHost'
-import { AgentPanel } from './AgentPanel'
 import { AgentProvider } from '@/context/AgentContext'
 import { cn } from '@/lib/utils'
 import { useSite } from '@/context/SiteContext'
@@ -21,6 +18,14 @@ import { featureForPath } from '@/lib/site'
 import { SiteBanners } from '@/components/site/SiteBanners'
 import { PartOff, SectionOff } from '@/components/site/SectionOff'
 import { DUR, EASE_EMPHASIZED } from '@/lib/motion'
+import { useIdleReady } from '@/lib/idle'
+import { paletteIsMounted, queuePalette } from './palette'
+
+// Not needed to draw a page: loaded as their own chunks once the browser is
+// idle (lib/idle.ts), so every page paints and answers sooner.
+const CommandPalette = lazy(() => import('./CommandPalette').then((m) => ({ default: m.CommandPalette })))
+const AgentPanel = lazy(() => import('./AgentPanel').then((m) => ({ default: m.AgentPanel })))
+const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) => ({ default: m.TeacherHost })))
 
 export function AppLayout() {
   const location = useLocation()
@@ -36,6 +41,29 @@ export function AppLayout() {
   const sectionOff = !partOff && flag && !featureOn(flag) ? flag : null
   // The theme's drawn scene sits behind every page except reading and solving,
   // which keep a calm, plain paper.
+
+  // The palette, the AI panel and the voice teacher mount once the page is idle;
+  // ⌘K, Ctrl+K, "/" or a request to open the palette before then mounts it at once.
+  const [idle, wake] = useIdleReady()
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (paletteIsMounted()) return
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement)?.tagName) || (e.target as HTMLElement)?.isContentEditable
+      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+        e.preventDefault()
+        queuePalette()
+        wake()
+      }
+    }
+    const onOpen = () => wake()
+    // Until the palette has mounted (its own listeners take over from then).
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('nexora:palette', onOpen)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('nexora:palette', onOpen)
+    }
+  }, [wake])
 
   // Start every page at the top.
   useEffect(() => {
@@ -56,7 +84,11 @@ export function AppLayout() {
       <GlobalActions />
 
       <RouteProgress />
-      <CommandPalette />
+      {idle && (
+        <Suspense fallback={null}>
+          <CommandPalette />
+        </Suspense>
+      )}
       <ShortcutsDialog />
 
       <div className="relative z-10 flex min-h-dvh flex-col">
@@ -92,8 +124,12 @@ export function AppLayout() {
       </div>
       <MobileTabBar />
       <Deck />
-      <TeacherHost />
-      {featureOn('ai_tutor') && <AgentPanel />}
+      {idle && (
+        <Suspense fallback={null}>
+          <TeacherHost />
+          {featureOn('ai_tutor') && <AgentPanel />}
+        </Suspense>
+      )}
     </div>
     </AgentProvider>
   )

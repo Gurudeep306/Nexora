@@ -172,6 +172,52 @@
   50% { background-position: 100% 100%; }
   to { background-position: 0% 0%; }
 }
+/* The light running round a featured box's edge (FeatureFx): after Motion
+   Primitives' Border Trail (MIT), as a CSS animation instead of a script. */
+.fx-trail-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+  mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+  -webkit-mask-clip: padding-box, border-box;
+  mask-clip: padding-box, border-box;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.fx-trail {
+  position: absolute;
+  width: 90px;
+  aspect-ratio: 1;
+  offset-path: rect(0 auto auto 0 round 90px);
+  background: linear-gradient(to left, var(--fx-ink), transparent);
+  animation: fx-trail 9s linear infinite;
+}
+@keyframes fx-trail {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+/* Moving effects get their own compositor layer, so they never make the
+   browser repaint the textured box under them. */
+[data-sprinkles] {
+  contain: strict;
+  isolation: isolate;
+  will-change: transform;
+}
+.fx-trail-wrap,
+.animate-meteor {
+  will-change: transform;
+}
+[data-fx-paused] *,
+[data-fx-paused] *::before,
+[data-fx-paused] *::after {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-trail { animation: none; opacity: 0; }
+}
 @keyframes meteor {
   0% { transform: rotate(var(--angle)) translateX(0); opacity: 1; }
   70% { opacity: 1; }

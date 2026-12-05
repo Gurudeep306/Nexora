@@ -9,7 +9,7 @@
   any other strength is redrawn here (materialLayers.ts) into one <style>.
   The choice stays on this device; <html data-mat-dark data-mat-light>.
 */
-import { DEFAULT_STRENGTH, MATERIAL_IDS, MAX_STRENGTH, MIN_STRENGTH, declsCss, materialLayers } from './materialLayers'
+import { DEFAULT_STRENGTH, MATERIAL_IDS, MAX_STRENGTH, MIN_STRENGTH, declsCss, materialLayers, type Layer } from './materialLayers'
 
 export { DEFAULT_STRENGTH, MAX_STRENGTH, MIN_STRENGTH }
 
@@ -86,27 +86,83 @@ export function applyMaterial(c: MaterialChoice = readMaterial()) {
   listeners.forEach((cb) => cb())
 }
 
-/** Redraws the chosen materials when a strength is not the first-paint one. */
-function writeStrengthCss(c: MaterialChoice) {
+/*
+  Speed (2026-12): the textures are SVG noise and lighting filters, and a
+  browser re-renders an SVG filter for every tile it paints, which made long
+  pages with many boxes stutter while scrolling (a measured 14x more raster
+  work). So each texture is drawn once into a bitmap at the screen's pixel
+  density, and the boxes use that: it looks the same and costs almost nothing.
+  The SVG stays as the first paint until the bitmaps are ready (a moment).
+*/
+const SVG_URL = /^url\("(data:image\/svg\+xml,[^"]+)"\)$/
+const bitmaps = new Map<string, Promise<string | null>>()
+
+function toBitmap(dataUri: string): Promise<string | null> {
+  let p = bitmaps.get(dataUri)
+  if (!p) {
+    p = (async () => {
+      try {
+        const svg = decodeURIComponent(dataUri.slice('data:image/svg+xml,'.length))
+        const w = Number(svg.match(/width='(\d+)'/)?.[1])
+        const h = Number(svg.match(/height='(\d+)'/)?.[1])
+        if (!w || !h) return null
+        const img = new Image()
+        img.src = dataUri
+        await img.decode()
+        const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2)
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(w * dpr)
+        canvas.height = Math.round(h * dpr)
+        const ctx = canvas.getContext('2d')
+        if (!ctx) return null
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'))
+        return blob ? URL.createObjectURL(blob) : null
+      } catch {
+        return null
+      }
+    })()
+    bitmaps.set(dataUri, p)
+  }
+  return p
+}
+
+/** The same layers with every SVG texture swapped for its bitmap (layers that can't be drawn stay SVG). */
+async function bitmapLayers(layers: Layer[]): Promise<Layer[]> {
+  return Promise.all(
+    layers.map(async (l) => {
+      const m = l[0].match(SVG_URL)
+      if (!m) return l
+      const url = await toBitmap(m[1])
+      return url ? ([`url("${url}")`, l[1], l[2], l[3], l[4]] as Layer) : l
+    }),
+  )
+}
+
+let writeSeq = 0
+function writeTag(css: string) {
   const id = 'nx-material-strength'
-  let css = ''
-  if (c.darkStrength !== DEFAULT_STRENGTH) {
-    css += `:root:root:root[data-mode='dark'] {\n${declsCss(materialLayers(c.dark, true, c.darkStrength))}\n}\n`
-  }
-  if (c.lightStrength !== DEFAULT_STRENGTH) {
-    css += `:root:root:root:not([data-mode='dark']) {\n${declsCss(materialLayers(c.light, false, c.lightStrength))}\n}\n`
-  }
   let tag = document.getElementById(id)
-  if (!css) {
-    tag?.remove()
-    return
-  }
   if (!tag) {
     tag = document.createElement('style')
     tag.id = id
     document.head.appendChild(tag)
   }
   if (tag.textContent !== css) tag.textContent = css
+}
+
+/** Writes the chosen materials for both modes: SVG at once when the strength differs from first paint, then bitmaps. */
+function writeStrengthCss(c: MaterialChoice) {
+  const seq = ++writeSeq
+  const dark = materialLayers(c.dark, true, c.darkStrength)
+  const light = materialLayers(c.light, false, c.lightStrength)
+  const rule = (d: Layer[], l: Layer[]) =>
+    `:root:root:root[data-mode='dark'] {\n${declsCss(d)}\n}\n:root:root:root:not([data-mode='dark']) {\n${declsCss(l)}\n}\n`
+  // Until the bitmaps are ready, a changed strength shows as SVG straight away.
+  if (c.darkStrength !== DEFAULT_STRENGTH || c.lightStrength !== DEFAULT_STRENGTH) writeTag(rule(dark, light))
+  void Promise.all([bitmapLayers(dark), bitmapLayers(light)]).then(([d, l]) => {
+    if (seq === writeSeq) writeTag(rule(d, l))
+  })
 }
 
 export function saveMaterial(c: MaterialChoice) {
