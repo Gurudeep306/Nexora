@@ -59,10 +59,9 @@ export function Discover({
         {leadFor(seed, picks.length)} <span className="ed-muted">New picks every {WINDOW_HOURS} hours.</span>
       </p>
       <ol className="today-path ed-rows mt-6 mb-0 list-none p-0" aria-live="polite">
-        {picks.map((p, i) => (
+        {picks.map((p) => (
           <li key={p.key}>
             <Link to={p.to} {...prefetchHandlers(p.to)} className="today-row">
-              <span className="ed-serif-numeral ed-muted w-8 shrink-0">{['i', 'ii', 'iii', 'iv', 'v'][i]}</span>
               <span className="min-w-0 flex-1">
                 <span className="ed-caption ed-muted block">
                   {KIND_LABEL[p.kind]} · {p.area}
