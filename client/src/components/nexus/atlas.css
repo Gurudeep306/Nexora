@@ -9,8 +9,12 @@
   grid-template-columns: minmax(0, 1fr);
   margin-bottom: 1.75rem;
   border-radius: 16px;
-  background: var(--color-bg-surface);
-  box-shadow: var(--ui-elev-1), 0 0 0 1px var(--ui-edge);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
 }
 @media (min-width: 1024px) {
   .nx-summary {
@@ -258,8 +262,12 @@
   gap: 1.125rem;
   padding: 1.125rem 1.25rem 1rem;
   border-radius: 14px;
-  background: var(--color-bg-surface);
-  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 .nx-subj-card:hover {

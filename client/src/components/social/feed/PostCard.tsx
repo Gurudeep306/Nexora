@@ -573,7 +573,7 @@ function QuotedPost({ quote }: { quote: NonNullable<Post['quote']> }) {
   }
   const q = quote as Post
   return (
-    <Link to={postPath(q.id)} onClick={(e) => e.stopPropagation()} className="block rounded-xl border border-border px-3.5 py-2.5 transition-colors hover:bg-bg-surface-2/60">
+    <Link to={postPath(q.id)} onClick={(e) => e.stopPropagation()} className="block rounded-xl ui-solid px-3.5 py-2.5 transition-colors hover:bg-bg-surface-2/60">
       <div className="flex items-center gap-1.5 text-[13px]">
         <Avatar seed={q.author.username} avatar={q.author.avatar} src={q.author.avatar_url} name={displayName(q.author)} size="xs" ring={false} />
         <span className="font-semibold text-text-primary">{displayName(q.author)}</span>

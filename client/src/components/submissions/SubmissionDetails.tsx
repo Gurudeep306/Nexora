@@ -63,7 +63,7 @@ export function SubmissionDetails({ row }: { row: SubmissionRow }) {
         {loading ? (
           <LoadingBlock rows={3} />
         ) : data?.code ? (
-          <div className="overflow-hidden rounded-lg border border-border bg-background">
+          <div className="overflow-hidden rounded-lg ui-solid bg-background">
             <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
               <Badge variant="primary">{data.language ?? row.language ?? 'code'}</Badge>
               {data.durationMs != null && (

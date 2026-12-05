@@ -95,7 +95,7 @@ export function LanguagePicker({
     >
       <PopoverTrigger asChild>
         <button
-          className="flex h-8 min-w-0 cursor-pointer sm:min-w-36 items-center gap-2 rounded-lg border border-border bg-surface-2 pr-2 pl-1.5 text-xs text-foreground transition-colors hover:border-border-strong data-[state=open]:border-primary/60"
+          className="flex h-8 min-w-0 cursor-pointer sm:min-w-36 items-center gap-2 rounded-lg ui-solid bg-surface-2 pr-2 pl-1.5 text-xs text-foreground transition-colors hover:border-border-strong data-[state=open]:border-primary/60"
         >
           <span aria-hidden="true" className="contents">
             <LangBadge id={value} />

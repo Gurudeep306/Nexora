@@ -102,11 +102,11 @@ export default function SubmissionsPage() {
       {loading ? (
         <LoadingBlock rows={8} />
       ) : error ? (
-        <div className="rounded-[10px] border border-border bg-bg-surface">
+        <div className="rounded-[10px] ui-solid bg-bg-surface">
           <ErrorState message={error} onRetry={refetch} />
         </div>
       ) : rows.length === 0 ? (
-        <div className="rounded-[10px] border border-border bg-bg-surface">
+        <div className="rounded-[10px] ui-solid bg-bg-surface">
           <EmptyState
             icon="submissions"
             title="No submissions yet"
@@ -116,7 +116,7 @@ export default function SubmissionsPage() {
       ) : (
         <>
           {/* filters */}
-          <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-border bg-bg-surface/75 p-2.5">
+          <div className="flex flex-wrap items-center gap-2 rounded-[10px] ui-solid bg-bg-surface/75 p-2.5">
             <div className="relative min-w-44 flex-1 sm:max-w-64">
               <Search
                 className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-text-muted"
@@ -177,7 +177,7 @@ export default function SubmissionsPage() {
             </span>
           </div>
 
-          <div className="overflow-hidden rounded-[10px] border border-border bg-bg-surface">
+          <div className="overflow-hidden rounded-[10px] ui-solid bg-bg-surface">
             <Table>
               <THead>
                 <TR className="border-b border-border bg-bg-surface-2/40 hover:bg-bg-surface-2/40">
@@ -233,7 +233,7 @@ export default function SubmissionsPage() {
                         </TD>
                         <TD className="hidden lg:table-cell">
                           {row.language ? (
-                            <span className="inline-flex items-center rounded-[6px] border border-border/70 bg-bg-surface-2/60 px-1.5 py-0.5 font-mono text-[11px] text-text-secondary">
+                            <span className="inline-flex items-center rounded-[6px] ui-solid/70 bg-bg-surface-2/60 px-1.5 py-0.5 font-mono text-[11px] text-text-secondary">
                               {row.language}
                             </span>
                           ) : (

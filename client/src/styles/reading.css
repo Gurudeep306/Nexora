@@ -118,9 +118,14 @@
   font-family: var(--font-mono);
   font-size: 0.85em;
   padding: 0.12em 0.38em;
-  border: 1px solid var(--read-rule);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 5px;
-  background: var(--read-code-bg);
+  background-color: var(--read-code-bg);
   color: var(--read-ink);
 }
 .nx-read pre {
@@ -128,12 +133,16 @@
   font-size: 13.5px;
   line-height: 1.65;
   padding: 1rem 1.2rem;
-  border: 1px solid var(--read-rule);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--read-code-bg);
+  background-color: var(--read-code-bg);
   color: var(--read-ink);
   overflow-x: auto;
-  box-shadow: var(--elev-1);
 }
 .nx-read pre code {
   padding: 0;
@@ -173,11 +182,15 @@
 .nx-aside {
   margin: 1.65em 0;
   padding: 0.875rem 1.125rem;
-  border: 1px solid var(--read-rule);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-left: 3px solid var(--read-rule-strong);
   border-radius: 8px;
-  background: color-mix(in oklab, var(--color-bg-surface) 75%, transparent);
-  box-shadow: none;
+  background-color: color-mix(in oklab, var(--color-bg-surface) 75%, transparent);
 }
 .nx-aside[data-tone='accent'] {
   border-color: color-mix(in oklab, var(--read-accent) 24%, var(--read-rule));
@@ -243,9 +256,14 @@
   place-items: center;
   width: 1.55em;
   height: 1.55em;
-  border: 1px solid var(--read-rule);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono);
   font-size: 0.78em;
   font-variant-numeric: tabular-nums;

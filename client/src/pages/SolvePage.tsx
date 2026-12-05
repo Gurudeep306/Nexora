@@ -977,7 +977,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
               ].map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between gap-3">
                   <span>{k}</span>
-                  <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10.5px] text-foreground">{v}</kbd>
+                  <kbd className="rounded ui-solid bg-background px-1.5 py-0.5 font-mono text-[10.5px] text-foreground">{v}</kbd>
                 </div>
               ))}
             </div>
@@ -1243,7 +1243,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
   ) : (
     <div
       className={cn(
-        'flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-background',
+        'flex min-h-0 flex-col overflow-hidden rounded-xl ui-solid bg-background',
         // On a phone's Results tab the panel is the whole screen; elsewhere it
         // keeps the height you chose.
         !bottomCollapsed && (mobilePane === 'results' ? 'h-[var(--bh)] max-lg:h-auto max-lg:flex-1' : 'h-[var(--bh)]'),
@@ -1403,7 +1403,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
           <section
             aria-label="Problem statement"
             className={cn(
-              'relative min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-background lg:flex lg:w-[var(--split)]',
+              'relative min-h-0 flex-col overflow-hidden rounded-xl ui-solid bg-background lg:flex lg:w-[var(--split)]',
               mobilePane === 'problem' ? 'flex flex-1' : 'hidden',
             )}
           >
@@ -1411,7 +1411,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
               onClick={toggleProblemCollapsed}
               aria-label="Minimize problem panel"
               title="Minimize panel"
-              className="absolute right-2.5 top-2.5 z-20 hidden size-7 items-center justify-center rounded-md border border-border bg-background/80 text-foreground-faint backdrop-blur transition-colors hover:border-primary hover:text-primary lg:flex"
+              className="absolute right-2.5 top-2.5 z-20 hidden size-7 items-center justify-center rounded-md ui-solid bg-background/80 text-foreground-faint backdrop-blur transition-colors hover:border-primary hover:text-primary lg:flex"
             >
               <ChevronsLeft className="size-4" />
             </button>
@@ -1455,7 +1455,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
             mobilePane === 'code' || mobilePane === 'results' ? 'flex' : 'hidden',
           )}
         >
-          <div className={cn('min-h-40 flex-1 overflow-hidden rounded-xl border border-border bg-background', mobilePane === 'results' && 'max-lg:hidden')}>
+          <div className={cn('min-h-40 flex-1 overflow-hidden rounded-xl ui-solid bg-background', mobilePane === 'results' && 'max-lg:hidden')}>
             {editorEl}
           </div>
           {bottomPanel}

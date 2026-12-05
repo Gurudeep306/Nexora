@@ -184,7 +184,7 @@ function RoomList({
                   </Badge>
                 </div>
                 {r.problem_title && (
-                  <div className="mt-3 flex items-center gap-2 rounded-lg border border-border bg-surface-2/50 px-2.5 py-1.5">
+                  <div className="mt-3 flex items-center gap-2 rounded-lg ui-solid bg-surface-2/50 px-2.5 py-1.5">
                     {r.problem_platform && <PlatformBadge platform={r.problem_platform} />}
                     <span className="min-w-0 flex-1 truncate text-xs text-foreground-dim">
                       {r.problem_title}

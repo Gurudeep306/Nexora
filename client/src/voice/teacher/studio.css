@@ -25,9 +25,14 @@
   .ts-stage {
     position: relative;
     padding: 1rem 0.75rem 0;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-card-radius, 1rem);
-    background: color-mix(in oklab, var(--color-text-primary) 3%, var(--color-bg-surface));
+    background-color: color-mix(in oklab, var(--color-text-primary) 3%, var(--color-bg-surface));
     overflow: hidden;
   }
   @media (max-width: 959px) {
@@ -132,8 +137,13 @@
     object-fit: cover;
     object-position: top;
     border-radius: var(--kit-card-radius-sm, 0.75rem);
-    border: 1px solid var(--color-border);
-    background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
   }
   span.tch-card-face { display: grid; place-items: center; color: var(--color-text-muted); }
 }

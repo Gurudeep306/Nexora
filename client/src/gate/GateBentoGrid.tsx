@@ -42,7 +42,7 @@ export function GateBentoGrid({
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px]">
                   <span className="font-mono font-semibold text-text-primary">{qLabel(q)}</span>
                   <span className="text-text-muted">{paperLabel(q)}</span>
-                  <span className="rounded border border-border bg-bg-surface-2 px-1 text-[10.5px] font-semibold text-text-secondary" title={TYPE_LABEL[q.type]}>
+                  <span className="rounded ui-solid bg-bg-surface-2 px-1 text-[10.5px] font-semibold text-text-secondary" title={TYPE_LABEL[q.type]}>
                     {TYPE_SHORT[q.type]}
                   </span>
                   {q.marks != null && <span className="text-[11.5px] text-text-muted">{q.marks}M</span>}

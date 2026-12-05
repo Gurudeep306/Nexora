@@ -128,7 +128,7 @@ function CommentBox({
   return (
     <div className="flex items-start gap-2.5">
       <Avatar seed={user?.username} avatar={user?.avatar} src={(user as { avatar_url?: string } | null)?.avatar_url} name={user?.username} size="sm" ring={false} className="mt-0.5" />
-      <div className="flex min-w-0 flex-1 items-end gap-2 rounded-xl border border-border bg-bg-surface-2/60 px-3 py-1.5 focus-within:border-accent-brand/50">
+      <div className="flex min-w-0 flex-1 items-end gap-2 rounded-xl ui-solid bg-bg-surface-2/60 px-3 py-1.5 focus-within:border-accent-brand/50">
         <textarea
           aria-label={placeholder}
           value={body}

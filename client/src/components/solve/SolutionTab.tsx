@@ -42,7 +42,7 @@ export function SolutionTab({ slug, editorial, solutions }: { slug: string; edit
               /* ignore */
             }
           }}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface-2 px-4 py-2 text-sm font-medium text-foreground hover:bg-surface"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg ui-solid bg-surface-2 px-4 py-2 text-sm font-medium text-foreground hover:bg-surface"
         >
           <Eye className="size-4" /> Show the solution
         </button>

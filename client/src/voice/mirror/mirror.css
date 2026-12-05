@@ -68,9 +68,14 @@
 }
 .mr-code {
   display: flex;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 0.5rem;
-  background: var(--color-bg-app);
+  background-color: var(--color-bg-app);
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 13px;
   line-height: 1.6;
@@ -114,10 +119,15 @@
 }
 .mr-result {
   min-width: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 0.5rem;
   padding: 0.75rem;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .mr-verdict {
   display: grid;

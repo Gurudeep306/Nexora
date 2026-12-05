@@ -1005,7 +1005,7 @@ export function CodeEditor({
             Everything else lives in "Editor settings". ── */}
       {!minimal && (
         <div className="flex shrink-0 items-center gap-1.5 border-b border-border bg-surface px-2 py-1.5">
-          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1 font-mono text-[11.5px] text-foreground-dim" title={saveState === 'saving' ? 'Saving…' : savedLabel}>
+          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-md ui-solid bg-background px-2 py-1 font-mono text-[11.5px] text-foreground-dim" title={saveState === 'saving' ? 'Saving…' : savedLabel}>
             <span className={cn('size-1.5 shrink-0 rounded-full', saveState === 'saving' ? 'bg-warning' : 'bg-state-success')} aria-hidden="true" />
             <span className="truncate">{language === 'java' ? 'Main.java' : `main.${LANG_EXT[language] ?? language}`}</span>
           </span>
@@ -1099,7 +1099,7 @@ export function CodeEditor({
                     setTheme(e.target.value)
                   }}
                   aria-label="Editor theme"
-                  className="h-7 max-w-40 cursor-pointer rounded-md border border-border bg-background pr-6 pl-2 text-[11.5px] text-foreground outline-none"
+                  className="h-7 max-w-40 cursor-pointer rounded-md ui-solid bg-background pr-6 pl-2 text-[11.5px] text-foreground outline-none"
                 >
                   <option value={APP_EDITOR_THEME}>Match app theme</option>
                   {Object.entries(THEMES).map(([id, t]) => (
@@ -1123,7 +1123,7 @@ export function CodeEditor({
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-foreground-dim">Indent</span>
-                <button type="button" onClick={cycleIndent} className="rounded-md border border-border px-2 py-1 font-mono text-[11.5px] text-foreground hover:bg-surface-2" title="4 → 2 → 8 spaces">
+                <button type="button" onClick={cycleIndent} className="rounded-md ui-solid px-2 py-1 font-mono text-[11.5px] text-foreground hover:bg-surface-2" title="4 → 2 → 8 spaces">
                   {indent} spaces
                 </button>
               </div>
@@ -1198,7 +1198,7 @@ export function CodeEditor({
               ].map(([label, keys]) => (
                 <div key={label} className="flex items-center justify-between gap-3 py-1.5">
                   <dt className="text-foreground-dim">{label}</dt>
-                  <dd className="whitespace-nowrap rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground">
+                  <dd className="whitespace-nowrap rounded ui-solid bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground">
                     {keys}
                   </dd>
                 </div>
@@ -1338,7 +1338,7 @@ function CheatCode({ code, label }: { code: string; label: string }) {
   const [copied, setCopied] = useState(false)
   return (
     <div className="relative">
-      <pre className="m-0 overflow-x-auto rounded-md border border-border bg-background px-2.5 py-2 pr-9 font-mono text-[11.5px] leading-[1.5] text-foreground" tabIndex={0}>
+      <pre className="m-0 overflow-x-auto rounded-md ui-solid bg-background px-2.5 py-2 pr-9 font-mono text-[11.5px] leading-[1.5] text-foreground" tabIndex={0}>
         {code}
       </pre>
       <button

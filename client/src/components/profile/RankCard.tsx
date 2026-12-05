@@ -21,7 +21,7 @@ export function RankCard({ s }: { s: NonNullable<Showcase['stats']> }) {
   const solvesLeft = gated ? Math.max(0, (lv.probsForNext ?? 0) - (lv.probsInLevel ?? 0)) : 0
 
   return (
-    <section className="pf-rank-card" aria-label="Rank progress">
+    <section className="pf-rank-card ui-neon" aria-label="Rank progress">
       <div>
         <div className="pf-rank-top">
           <div className="pf-rank-glyph-wrap">
@@ -36,7 +36,7 @@ export function RankCard({ s }: { s: NonNullable<Showcase['stats']> }) {
         </div>
 
         {top ? (
-          <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-border bg-bg-app p-3 text-xs leading-relaxed text-text-secondary">
+          <div className="mt-4 flex items-start gap-2.5 rounded-lg ui-solid bg-bg-app p-3 text-xs leading-relaxed text-text-secondary">
             <Crown className="mt-0.5 size-4 shrink-0 text-accent-brand" aria-hidden="true" />
             <span>Maximum rank achieved — top tier of the Nexora ladder.</span>
           </div>

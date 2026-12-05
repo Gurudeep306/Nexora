@@ -79,7 +79,7 @@ export default function LearnPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <header className="rounded-xl border border-border bg-bg-surface p-5 sm:p-6">
+      <header className="rounded-xl ui-solid bg-bg-surface p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="m-0 font-mono text-[13px] font-medium text-text-muted">
@@ -94,7 +94,7 @@ export default function LearnPage() {
           </div>
           <Link
             to="/learn/ai-courses"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-surface-2 px-3 py-1.5 text-xs font-semibold text-text-primary no-underline transition-colors hover:border-border-strong"
+            className="inline-flex items-center gap-1.5 rounded-md ui-solid bg-bg-surface-2 px-3 py-1.5 text-xs font-semibold text-text-primary no-underline transition-colors hover:border-border-strong"
           >
             <Sparkles className="size-3.5 text-accent-brand" />
             AI Courses
@@ -107,7 +107,7 @@ export default function LearnPage() {
         <div
           role="tablist"
           aria-label="Lesson sections"
-          className="mt-5 inline-flex flex-wrap items-center gap-1 rounded-lg border border-border bg-bg-app p-1"
+          className="mt-5 inline-flex flex-wrap items-center gap-1 rounded-lg ui-solid bg-bg-app p-1"
         >
           {TABS.map((t) => {
             const IconComp = t.icon
@@ -137,9 +137,9 @@ export default function LearnPage() {
       {active === 'subjects' && (
         <div className="space-y-6">
           {/* Compact GATE Integration Callout */}
-          <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-bg-surface p-4 sm:px-5">
+          <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl ui-solid bg-bg-surface p-4 sm:px-5">
             <div className="flex items-center gap-3.5">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-bg-surface-2 text-accent-brand">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg ui-solid bg-bg-surface-2 text-accent-brand">
                 <GraduationCap className="size-5" />
               </span>
               <div>
@@ -160,7 +160,7 @@ export default function LearnPage() {
               </button>
               <Link
                 to={GATE_ROUTES.notes}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-surface-2 px-3 py-1.5 text-xs font-medium text-text-primary no-underline transition-colors hover:border-border-strong"
+                className="inline-flex items-center gap-1.5 rounded-md ui-solid bg-bg-surface-2 px-3 py-1.5 text-xs font-medium text-text-primary no-underline transition-colors hover:border-border-strong"
               >
                 GATE Notes
               </Link>
@@ -180,10 +180,10 @@ export default function LearnPage() {
                 <Link
                   key={m.title}
                   to={m.to}
-                  className="group flex flex-col justify-between gap-4 rounded-xl border border-border bg-bg-surface p-5 no-underline transition-colors hover:border-accent-brand"
+                  className="group flex flex-col justify-between gap-4 rounded-xl ui-solid bg-bg-surface p-5 no-underline transition-colors hover:border-accent-brand"
                 >
                   <div>
-                    <span className="inline-grid size-9 place-items-center rounded-lg border border-border bg-bg-surface-2 text-text-primary group-hover:border-accent-brand/40 group-hover:text-accent-brand">
+                    <span className="inline-grid size-9 place-items-center rounded-lg ui-solid bg-bg-surface-2 text-text-primary group-hover:border-accent-brand/40 group-hover:text-accent-brand">
                       <IconComp className="size-4" />
                     </span>
                     <h2 className="mt-3.5 mb-0 font-display text-base font-semibold tracking-tight text-text-primary">

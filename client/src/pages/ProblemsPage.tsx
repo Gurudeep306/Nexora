@@ -322,7 +322,7 @@ export default function ProblemsPage() {
             ) : problemsApi.error ? (
               <ErrorState message={problemsApi.error} onRetry={problemsApi.refetch} />
             ) : problems.length === 0 ? (
-              <div className="rounded-xl border border-border bg-bg-surface p-8">
+              <div className="rounded-xl ui-solid bg-bg-surface p-8">
                 {/* With no filter set, an empty list means nothing has been imported yet. */}
                 {!qParam && platform === 'all' && band === DIFFICULTY_BANDS[0] && !tag && !topics.length && status === 'all' ? (
                   <EmptyState icon="problems" title="No problems yet" description="Problems appear here once they are imported from the judges. Try again in a little while." />

@@ -44,7 +44,7 @@ export function LookPopover({ className }: { className?: string }) {
           aria-label={`Theme: ${current.name}. Change theme or appearance`}
           title="Theme"
           className={cn(
-            'lp-trigger flex size-8 cursor-pointer items-center justify-center rounded-[0.7rem] border border-border bg-bg-surface-2 transition-colors hover:border-border-strong',
+            'lp-trigger flex size-8 cursor-pointer items-center justify-center rounded-[0.7rem] ui-solid bg-bg-surface-2 transition-colors hover:border-border-strong',
             className,
           )}
         >

@@ -53,7 +53,8 @@ const COLOR_VAR_RE = new RegExp(`--color-(${tokenAlt})(?![\\w-])`, 'g')
 // The solid look. Applied after the token rename, so names are already `ui-*`.
 const SOLID = [
   // Surfaces: depth instead of a hairline outline.
-  [/ring-1 ring-ui-foreground\/10/g, 'shadow-(--ui-elev-2) ring-1 ring-(--ui-edge)'],
+  // The material tokens carry their own faint edge (styles/nexora-ui.css).
+  [/ring-1 ring-ui-foreground\/10/g, 'shadow-(--ui-elev-2)'],
   // Fields: filled, borderless until focus.
   [/border border-ui-input bg-transparent/g, 'border border-transparent bg-ui-field'],
   [/dark:bg-ui-input\/30/g, ''],
@@ -63,7 +64,7 @@ const SOLID = [
 const PER_FILE = {
   'card.tsx': [
     // Cards sit a little lower than popovers.
-    [/shadow-\(--ui-elev-2\) ring-1 ring-\(--ui-edge\)/, 'shadow-(--ui-elev-1) ring-1 ring-(--ui-edge)'],
+    [/shadow-\(--ui-elev-2\)/, 'shadow-(--ui-solid)'],
     [/rounded-xl/g, 'rounded-2xl'],
   ],
   'button.tsx': [
@@ -79,6 +80,20 @@ const PER_FILE = {
   'reasoning.tsx': [
     [/import \{ Markdown \} from "\.\/markdown"/, 'import { AiMarkdown } from "@/components/ai/AiMarkdown"'],
     [/<Markdown>\{children as string\}<\/Markdown>/, '<AiMarkdown text={children as string} size="compact" />'],
+  ],
+  // Magic UI Particles: draw once and stay still for anyone who asks for
+  // less motion; stop when the tab is hidden.
+  'particles.tsx': [
+    [/useRef<NodeJS\.Timeout \| null>/, 'useRef<ReturnType<typeof setTimeout> | null>'],
+    [/    rafID\.current = window\.requestAnimationFrame\(animateRef\.current\)/,
+      `    if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    rafID.current = window.requestAnimationFrame(animateRef.current)`],
+  ],
+  // Magic UI Meteors: the theme's indigo instead of zinc (--fx-ink, set by
+  // components/effects/FeatureFx.tsx).
+  'meteors.tsx': [
+    [/bg-zinc-500 shadow-\[0_0_0_1px_#ffffff10\]/, 'bg-(--fx-ink,#9eb1ff) shadow-[0_0_0_1px_#ffffff10]'],
+    [/from-zinc-500 to-transparent/, 'from-(--fx-ink,#9eb1ff) to-transparent'],
   ],
   'sonner.tsx': [
     [/import \{ useTheme \} from "next-themes"\n/, 'import { useSyncExternalStore } from "react"\n'],
@@ -109,6 +124,11 @@ function transform(name, src) {
   for (const imp of [/import \* as React from "react"\n/, /import React from "react"\n/]) {
     if (imp.test(s) && !/\bReact\./.test(s.replace(imp, ''))) s = s.replace(imp, '')
   }
+  // Type-only names from motion must be imported as types (verbatimModuleSyntax).
+  s = s.replace(/import \{([^}]*)\} from ['"]motion\/react['"]/g, (m, names) =>
+    m.replace(names, names.replace(/(^|,|\s)(Transition|SpringOptions|MotionStyle|MotionValue|Variants)(?=\s*(,|$))/g, '$1type $2')))
+  // An unused default React import next to named ones.
+  if (/import React, \{/.test(s) && !/\bReact\./.test(s.replace(/import React, \{/, ''))) s = s.replace(/import React, \{/, 'import {')
   for (const [a, b] of SOLID) s = s.replace(a, b)
   for (const [a, b] of PER_FILE[name] || []) {
     const before = s

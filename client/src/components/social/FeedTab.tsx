@@ -91,7 +91,7 @@ export function FeedTab({ me }: { me: string }) {
         <SocialSearch className="mb-3 lg:hidden" />
 
         <div className="sticky top-[var(--topbar-h,56px)] z-20 -mx-1 mb-3 bg-bg-app/80 px-1 py-1.5 backdrop-blur-md">
-          <div role="tablist" aria-label="Feed" className="relative grid grid-cols-3 rounded-xl border border-border bg-bg-surface-2/70 p-1">
+          <div role="tablist" aria-label="Feed" className="relative grid grid-cols-3 rounded-xl ui-solid bg-bg-surface-2/70 p-1">
             {SEGMENTS.map((s) => {
               const on = kind === s.id
               const Icon = s.icon

@@ -252,7 +252,7 @@ export function GateCalculator({
 
       {!isMinimized && (
         <div className="mt-2 space-y-2">
-          <div className="rounded-lg border border-border bg-bg-field px-2.5 py-2 text-right font-mono" aria-live="polite">
+          <div className="rounded-lg ui-solid bg-bg-field px-2.5 py-2 text-right font-mono" aria-live="polite">
             <div className="h-4 truncate text-[11px] text-text-muted">{expr}</div>
             <div className="truncate text-[22px] font-semibold text-text-primary">{display}</div>
           </div>

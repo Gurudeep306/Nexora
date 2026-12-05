@@ -50,11 +50,11 @@ export function LevelRules({ currentLevel }: { currentLevel?: number }) {
         size="lg"
       >
         <div className="space-y-5 text-[13px] text-text-secondary">
-          <div className="rounded-lg border border-border bg-bg-app p-3.5">
+          <div className="rounded-lg ui-solid bg-bg-app p-3.5">
             <h3 className="m-0 mb-2 font-mono text-[13px] font-medium text-text-muted">XP by problem rating (first Accepted)</h3>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {data.xpByRating.map((r, i) => (
-                <div key={i} className="flex items-center justify-between rounded-md border border-border bg-bg-surface px-2.5 py-1.5">
+                <div key={i} className="flex items-center justify-between rounded-md ui-solid bg-bg-surface px-2.5 py-1.5">
                   <span className="text-xs text-text-secondary">{ratingText(data.xpByRating, i)}</span>
                   <span className="font-mono text-xs font-semibold text-text-primary tabular-nums">+{r.xp} XP</span>
                 </div>
@@ -93,7 +93,7 @@ export function LevelRules({ currentLevel }: { currentLevel?: number }) {
             </table>
           </div>
 
-          <p className="m-0 rounded-lg border border-border bg-bg-app px-3.5 py-2.5 text-xs leading-relaxed text-text-secondary">
+          <p className="m-0 rounded-lg ui-solid bg-bg-app px-3.5 py-2.5 text-xs leading-relaxed text-text-secondary">
             Your Nexus curriculum rank is tracked separately: mastered concepts, <strong className="text-text-primary">{data.web.lessonXp} XP</strong> per completed lesson,{' '}
             <strong className="text-text-primary">{data.web.pyqXp} XP</strong> per solved GATE PYQ, plus <strong className="text-text-primary">{share}%</strong> of your problem XP.
           </p>

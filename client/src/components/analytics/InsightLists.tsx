@@ -112,7 +112,7 @@ export function RecommendationsPanel({ recommendations }: { recommendations: Rec
       <CardContent className="space-y-3">
         {recommendations.length ? (
           recommendations.map((rec) => (
-            <div key={rec.tag} className="rounded-lg border border-border bg-surface/60 p-3">
+            <div key={rec.tag} className="rounded-lg ui-solid bg-surface/60 p-3">
               <div className="flex items-center justify-between gap-2">
                 <Badge variant="primary">{rec.tag}</Badge>
                 <span className="font-mono text-[11px] text-foreground-dim tabular-nums">{rec.solveRate}% solve rate</span>

@@ -46,7 +46,7 @@ export function SessionSummary({ events, onReset, className }: { events: Session
               ['Time', fmtDuration(s.timeMs)],
               ['Per question', fmtDuration(s.avgMs)],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-xl border border-border bg-bg-surface-2/60 px-3 py-2">
+              <div key={k} className="rounded-xl ui-solid bg-bg-surface-2/60 px-3 py-2">
                 <dt className="text-[11px] text-text-muted">{k}</dt>
                 <dd className="font-mono text-[17px] font-semibold text-text-primary tabular-nums">{v}</dd>
               </div>

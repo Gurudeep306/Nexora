@@ -27,7 +27,7 @@ export function ShareCardView({ card, postId, className }: { card: ShareCard; po
   const m = META[card.type] ?? META.solved
   const head = (
     <div className="flex items-center gap-3.5">
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-bg-surface-2 text-text-secondary" aria-hidden="true">
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl ui-solid bg-bg-surface-2 text-text-secondary" aria-hidden="true">
         <Icon name={m.icon} className="size-5" />
       </span>
       <div className="min-w-0 flex-1">
@@ -40,14 +40,14 @@ export function ShareCardView({ card, postId, className }: { card: ShareCard; po
   )
   if (card.type === 'submission') {
     return (
-      <div data-ui="card" className={cn('rounded-xl border border-border bg-bg-surface p-4', className)} onClick={(e) => e.stopPropagation()}>
+      <div data-ui="card" className={cn('rounded-xl ui-solid bg-bg-surface p-4', className)} onClick={(e) => e.stopPropagation()}>
         {head}
         <SolutionCode card={card} postId={postId} />
       </div>
     )
   }
   const inner = (
-    <div data-ui="card" className={cn('rounded-xl border border-border bg-bg-surface p-4', className)}>
+    <div data-ui="card" className={cn('rounded-xl ui-solid bg-bg-surface p-4', className)}>
       {head}
     </div>
   )

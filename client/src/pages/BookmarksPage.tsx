@@ -140,7 +140,7 @@ export default function BookmarksPage() {
         actions={
           problems.length > 0 ? (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border border-border bg-bg-surface px-2 text-[12px] font-medium text-text-secondary tabular-nums">
+              <span className="inline-flex h-7 items-center gap-1.5 rounded-[6px] ui-solid bg-bg-surface px-2 text-[12px] font-medium text-text-secondary tabular-nums">
                 <Star className="size-3 text-gold" aria-hidden="true" />
                 <span className="font-mono text-text-primary">{problems.length}</span>
                 <span>saved</span>
@@ -158,7 +158,7 @@ export default function BookmarksPage() {
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 rounded-[10px] border border-border bg-bg-surface/80 p-3"
+        className="relative z-20 rounded-[10px] ui-solid bg-bg-surface/80 p-3"
       >
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           <SearchCombobox
@@ -254,11 +254,11 @@ export default function BookmarksPage() {
       {bookmarksApi.loading ? (
         <LoadingBlock rows={6} />
       ) : bookmarksApi.error ? (
-        <div className="rounded-[10px] border border-border bg-bg-surface">
+        <div className="rounded-[10px] ui-solid bg-bg-surface">
           <ErrorState message={bookmarksApi.error} onRetry={bookmarksApi.refetch} />
         </div>
       ) : problems.length === 0 ? (
-        <div className="rounded-[10px] border border-border bg-bg-surface">
+        <div className="rounded-[10px] ui-solid bg-bg-surface">
           <EmptyState
             icon="star"
             title="No bookmarks yet"
@@ -273,7 +273,7 @@ export default function BookmarksPage() {
           />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-[10px] border border-border bg-bg-surface">
+        <div className="rounded-[10px] ui-solid bg-bg-surface">
           <EmptyState
             icon="bookmark"
             title="No bookmarks match"

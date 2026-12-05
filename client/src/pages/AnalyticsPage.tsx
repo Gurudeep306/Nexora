@@ -82,7 +82,7 @@ export default function AnalyticsPage() {
       />
 
       {!hasAnyData && (
-        <div className="an-empty mb-4 rounded-[10px] border border-border bg-bg-surface px-4 py-3 text-xs text-text-secondary">
+        <div className="an-empty mb-4 rounded-[10px] ui-solid bg-bg-surface px-4 py-3 text-xs text-text-secondary">
           Nothing judged yet. Solve a problem and these charts fill in.
         </div>
       )}
@@ -166,7 +166,7 @@ export default function AnalyticsPage() {
       <div className="mb-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <HourDistChart data={perf.hourDist} c={c} />
         <div className="flex flex-col">
-          <div className="flex h-full flex-col rounded-[10px] border border-border bg-bg-surface">
+          <div className="flex h-full flex-col rounded-[10px] ui-solid bg-bg-surface">
             <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
               <h3 data-ui="card-title" className="font-display text-[15px] font-semibold tracking-[-0.025em] text-text-primary">
                 Today
@@ -241,7 +241,7 @@ export default function AnalyticsPage() {
         {weakness ? (
           <WeaknessPanel data={weakness} />
         ) : (
-          <div className="rounded-[10px] border border-border bg-bg-surface px-5 py-4 text-xs text-text-secondary">
+          <div className="rounded-[10px] ui-solid bg-bg-surface px-5 py-4 text-xs text-text-secondary">
             Weakness analysis isn't available right now.
           </div>
         )}

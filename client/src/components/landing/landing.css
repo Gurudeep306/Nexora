@@ -207,8 +207,13 @@
     height: 2.75rem;
     padding: 3px;
     border-radius: 10px;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-surface);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
   }
   :is(.lp, .ed-specimen) .lp-slice {
     grid-row: 1;
@@ -348,9 +353,14 @@
   .lp .lp-marquee-item {
     white-space: nowrap;
     padding: 0.4375rem 0.875rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 6px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 500;
@@ -415,8 +425,13 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     border-radius: 6px;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-surface);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     color: var(--color-text-primary);
     transition:
       background-color var(--dur-base) var(--ease-standard),
@@ -443,8 +458,13 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     border-radius: 10px;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-surface);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
   }
   :is(.lp, .ed-specimen) .lp-code-line {
     color: var(--color-text-muted);

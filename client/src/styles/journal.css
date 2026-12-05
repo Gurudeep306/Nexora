@@ -175,9 +175,9 @@
   :is(.lp, .ed, [data-style]) .ed-link:hover { text-decoration-thickness: 2px; }
 
   /* ── Surfaces: elevation by tone and hairline, never shadow ──────── */
-  :is(.lp, .ed, [data-style]) .ed-card { background: var(--ed-card); border: 1px solid var(--ed-line); border-radius: var(--kit-card-radius, 24px); }
-  :is(.lp, .ed, [data-style]) .ed-card-sm { background: var(--ed-card); border: 1px solid var(--ed-line); border-radius: var(--kit-card-radius-sm, 16px); }
-  :is(.lp, .ed, [data-style]) .ed-feature { background: var(--ed-feature); border-radius: var(--kit-card-radius, 24px); }
+  :is(.lp, .ed, [data-style]) .ed-card { background-color: var(--ed-card); border: 1px solid transparent; box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); border-radius: var(--kit-card-radius, 24px); }
+  :is(.lp, .ed, [data-style]) .ed-card-sm { background-color: var(--ed-card); border: 1px solid transparent; box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); border-radius: var(--kit-card-radius-sm, 16px); }
+  :is(.lp, .ed, [data-style]) .ed-feature { background-color: var(--ed-feature); box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); border-radius: var(--kit-card-radius, 24px); }
   :is(.lp, .ed, [data-style]) .ed-oat { background: var(--ed-oat); border-radius: var(--kit-card-radius, 24px); }
   :is(.lp, .ed, [data-style]) .ed-rule { border-color: var(--ed-line); }
   :is(.lp, .ed, [data-style]) .ed-hairline { border-top: 1px solid var(--ed-line); }
@@ -215,10 +215,15 @@
   :is(.lp, .ed, [data-style]) .ed-btn-clay:hover { background: var(--ed-clay-deep); }
   /* Quiet primary on a page: ivory, tab-like, hairline so it reads on parchment. */
   :is(.lp, .ed, [data-style]) .ed-btn-ivory {
-    background: var(--ed-card);
+    background-color: var(--ed-card);
     color: var(--ed-ink) !important;
     padding: 8px 16px;
-    border: 1px solid var(--ed-line);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-btn-radius, 0 0 8px 8px);
   }
   :is(.lp, .ed, [data-style]) .ed-btn-ivory:hover { border-color: var(--ed-line-strong); }

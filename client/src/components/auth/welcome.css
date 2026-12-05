@@ -106,8 +106,13 @@
   align-items: flex-start;
   text-align: left;
   padding: 14px 16px;
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-card-radius-sm, 8px);
   color: var(--color-text-primary);
   cursor: pointer;

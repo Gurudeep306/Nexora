@@ -19,9 +19,13 @@
   gap: 0.875rem;
   padding: 1rem 1.25rem;
   border: 0;
-  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .hb-hello-meta {
   margin: 0;
@@ -126,9 +130,13 @@
   gap: 1.25rem;
   padding: 1.25rem;
   border: 0;
-  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   overflow: hidden;
 }
 @media (min-width: 768px) {
@@ -235,7 +243,7 @@
 
 .hb-stage {
   border: 0;
-  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+  box-shadow: var(--ui-solid);
   border-radius: 10px;
   background-color: var(--color-bg-app);
   background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-text-muted) 18%, transparent) 1px, transparent 0);
@@ -291,9 +299,13 @@
   gap: 0.4rem;
   padding: 0.9rem 1rem;
   border: 0;
-  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .hb-metric-lbl {
   font-family: var(--font-body);
@@ -320,9 +332,13 @@
 /* ── Tabbed Workspace Panel ── */
 .hb-panel {
   border: 0;
-  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   padding: 1.125rem 1.25rem;
   min-width: 0;
 }
@@ -493,9 +509,13 @@
 .hb-rail-card {
   padding: 1rem 1.125rem;
   border: 0;
-  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .hb-rail-head {
   display: flex;

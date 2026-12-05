@@ -91,7 +91,7 @@ export default function AchievementsPage() {
         <ErrorState message={error} onRetry={refetch} />
       ) : (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-bg-surface px-3 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] ui-solid bg-bg-surface px-3 py-2.5">
             <Tabs
               variant="pills"
               items={[

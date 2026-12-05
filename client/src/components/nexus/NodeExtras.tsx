@@ -303,7 +303,7 @@ export function Flashcards({ cards, onAddToReview, canReview }: { cards: { front
       <button
         type="button"
         onClick={() => setFlip((f) => !f)}
-        className="relative block min-h-[112px] w-full cursor-pointer rounded-xl border border-border bg-surface/60 px-4 py-4 text-left transition-colors hover:border-primary/50"
+        className="relative block min-h-[112px] w-full cursor-pointer rounded-xl ui-solid bg-surface/60 px-4 py-4 text-left transition-colors hover:border-primary/50"
         aria-label={flip ? 'Show the front' : 'Show the answer'}
       >
         <AnimatePresence mode="wait" initial={false}>

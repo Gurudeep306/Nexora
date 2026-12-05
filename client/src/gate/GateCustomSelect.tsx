@@ -108,7 +108,7 @@ export function GateCustomSelect({
         aria-expanded={open}
         aria-controls={id}
         className={cn(
-          'flex h-9 w-full min-w-0 items-center gap-2 rounded-xl border border-border bg-bg-surface px-3 text-[13px] text-text-primary transition-colors hover:border-border-hover focus-visible:border-accent-brand focus-visible:outline-none',
+          'flex h-9 w-full min-w-0 items-center gap-2 rounded-xl ui-solid bg-bg-surface px-3 text-[13px] text-text-primary transition-colors hover:border-border-hover focus-visible:border-accent-brand focus-visible:outline-none',
           open && 'border-accent-brand',
           buttonClassName,
         )}

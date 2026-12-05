@@ -24,6 +24,7 @@ import type { FeedPage, Post, ProfileResponse, Showcase, SocialUser } from '@/co
 import { postPath } from '@/components/social/feed/types'
 import '@/components/social/feed/social.css'
 import '@/components/profile/notebook.css'
+import { FeatureFx } from '@/components/effects/FeatureFx'
 
 const EditProfileSheet = lazy(() => import('@/components/profile/EditProfileSheet'))
 const ShareProfileDialog = lazy(() => import('@/components/profile/ShareProfileDialog'))
@@ -286,9 +287,10 @@ function ProfileHeroCard({
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       onPointerMove={onSpot}
       style={{ '--pf-accent': accent } as CSSProperties}
-      className="pf-hero-card pf-spotlight"
+      className="pf-hero-card pf-spotlight has-sprinkles overflow-hidden"
       aria-label={`${name}'s profile`}
     >
+      <FeatureFx meteors={3} />
       <div>
         <div
           className="pf-banner"
@@ -367,7 +369,7 @@ function ProfileHeroCard({
             <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-text-muted">
               <span>@{p.username}</span>
               {p.pronouns && <span className="font-sans">· {p.pronouns}</span>}
-              {relation.followsMe && <span className="rounded border border-border bg-bg-surface-2 px-1.5 py-0.5 font-sans text-[10.5px] font-medium text-text-secondary">Follows you</span>}
+              {relation.followsMe && <span className="rounded ui-solid bg-bg-surface-2 px-1.5 py-0.5 font-sans text-[10.5px] font-medium text-text-secondary">Follows you</span>}
               {p.visibility === 'followers' && (
                 <span className="inline-flex items-center gap-1 font-sans text-xs">
                   <Lock className="size-3" /> Private
@@ -531,7 +533,7 @@ function Overview({ show, isSelf, onAll }: { show: Showcase; isSelf: boolean; on
             kicker="Consistency"
             title="Practice activity"
             className={s ? 'pf-span-8' : 'col-span-full'}
-            action={sentence ? <span className="hidden rounded-md border border-border bg-bg-app px-2.5 py-1 font-mono text-[11px] text-text-secondary sm:inline-block">{sentence}</span> : undefined}
+            action={sentence ? <span className="hidden rounded-md ui-solid bg-bg-app px-2.5 py-1 font-mono text-[11px] text-text-secondary sm:inline-block">{sentence}</span> : undefined}
           >
             <ActivityHeatmap days={show.heatmap} />
           </Folio>

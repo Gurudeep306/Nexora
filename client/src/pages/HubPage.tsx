@@ -49,6 +49,9 @@ import { subjectHref } from '@/components/nexus/course'
 import { prefetchHandlers } from '@/routes'
 import { cn, timeAgo } from '@/lib/utils'
 import '@/components/hub/hub-dashboard.css'
+import { Sprinkles } from '@/components/effects/Sprinkles'
+import { BlurFade } from '@/components/sc/blur-fade'
+import { FeatureFx } from '@/components/effects/FeatureFx'
 
 type HubTab = 'for-you' | 'library' | 'activity' | 'workspaces'
 
@@ -299,7 +302,8 @@ export default function HubPage() {
   return (
     <div className="hb-page">
       {/* Compact Command Header Bar */}
-      <header className="hb-topbar">
+      <header className="hb-topbar has-sprinkles">
+        <Sprinkles quantity={50} />
         <div>
           <p className="hb-hello-meta">
             {dateLabel} · daily goal {Math.min(stats.todayStats.solved, dailyGoal)}/{dailyGoal}
@@ -342,7 +346,8 @@ export default function HubPage() {
       <div className="hb-grid">
         <div className="hb-main">
           {/* Hero Active Focus Split Card */}
-          <section className={cn('hb-hero', activeFocus && 'has-figure')} aria-label="Continue learning">
+          <section className={cn('hb-hero has-sprinkles', activeFocus && 'has-figure')} aria-label="Continue learning">
+            <FeatureFx />
             {activeFocus ? (
               <>
                 <div className="min-w-0">
@@ -407,6 +412,7 @@ export default function HubPage() {
           </section>
 
           {/* 4-Card Live Telemetry Strip */}
+          <BlurFade inView delay={0.05}>
           <section className="hb-metrics" aria-label="Performance metrics">
             <div className="hb-metric">
               <span className="hb-metric-lbl">Total XP</span>
@@ -444,6 +450,7 @@ export default function HubPage() {
               </span>
             </div>
           </section>
+          </BlurFade>
 
           {/* Tabbed Workspace Panel (Zero vertical clutter) */}
           <section className="hb-panel" aria-label="Workspace explorer">

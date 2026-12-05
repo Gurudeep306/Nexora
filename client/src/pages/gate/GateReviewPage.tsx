@@ -136,7 +136,7 @@ export default function GateReviewPage() {
                 ['Recalled', answeredCount ? `${Math.round((correct / answeredCount) * 100)}%` : '—'],
                 ['Time', fmtDuration(Object.values(results).reduce((a, r) => a + r.timeMs, 0))],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-xl border border-border bg-bg-surface-2/60 px-3 py-2">
+                <div key={k} className="rounded-xl ui-solid bg-bg-surface-2/60 px-3 py-2">
                   <dt className="text-[11px] text-text-muted">{k}</dt>
                   <dd className="font-mono text-[18px] font-semibold text-text-primary tabular-nums">{v}</dd>
                 </div>

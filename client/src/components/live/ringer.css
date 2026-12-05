@@ -63,8 +63,13 @@
     width: 34px;
     height: 34px;
     border-radius: 6px;
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-surface);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: var(--color-bg-surface);
     color: var(--color-text-primary);
     flex-shrink: 0;
     cursor: pointer;

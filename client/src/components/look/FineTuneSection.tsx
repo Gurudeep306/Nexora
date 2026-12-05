@@ -84,7 +84,7 @@ export function FineTuneSection() {
               <span className="block pr-7 text-[14px] font-semibold text-text-primary">{f.id === 'off' ? 'Off' : f.label}</span>
               <span className="block text-[11.5px] leading-snug text-text-muted">{f.note}</span>
               <span
-                className="mt-3 block rounded-[var(--radius-control)] border border-border/70 bg-bg-surface-2/60 px-3 py-2.5 text-text-primary"
+                className="mt-3 block rounded-[var(--radius-control)] ui-solid/70 bg-bg-surface-2/60 px-3 py-2.5 text-text-primary"
                 style={{
                   fontFamily: 'var(--font-solution)',
                   fontSize: 'calc(14px * var(--solution-scale, 1))',

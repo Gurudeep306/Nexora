@@ -120,7 +120,7 @@ export function Segmented<T extends { id: string; label: string; icon?: ReactNod
       onChange={onChange}
       orientation="horizontal"
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-[calc(var(--radius-control)+2px)] border border-border bg-bg-surface-2 p-[3px]',
+        'inline-flex items-center gap-0.5 rounded-[calc(var(--radius-control)+2px)] ui-solid bg-bg-surface-2 p-[3px]',
         className,
       )}
       itemClassName={(_, checked) =>

@@ -59,7 +59,7 @@ export function TutorialContent({ content, className }: { content: string | null
 
   if (isEmpty && !hasPyq) {
     return (
-      <p className="rounded-lg border border-border bg-background p-4 text-center text-xs text-foreground-faint">
+      <p className="rounded-lg ui-solid bg-background p-4 text-center text-xs text-foreground-faint">
         This tutorial has no written content yet — check back soon.
       </p>
     )
@@ -75,7 +75,7 @@ export function TutorialContent({ content, className }: { content: string | null
         />
       )}
       {hasPyq && (
-        <p className="flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2.5 text-xs text-foreground-dim">
+        <p className="flex items-center gap-2 rounded-lg ui-solid bg-surface-2 px-3 py-2.5 text-xs text-foreground-dim">
           <FileQuestion className="size-4 shrink-0 text-primary-bright" aria-hidden="true" />
           Previous-year question banks for this topic are being compiled — practice problems below.
         </p>

@@ -89,7 +89,7 @@ function Countdown() {
   return (
     <Link
       to={GATE_ROUTES.planner}
-      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-[12.5px] text-text-secondary transition-colors hover:bg-bg-surface-2"
+      className="inline-flex h-8 items-center gap-1.5 rounded-lg ui-solid px-2.5 text-[12.5px] text-text-secondary transition-colors hover:bg-bg-surface-2"
       title="Days left to your exam"
     >
       <Icon name="timer" className="size-3.5 text-text-muted" />

@@ -50,15 +50,25 @@
   gap: 12px;
   padding: 10px 14px;
   margin-bottom: 10px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .sa-rows {
   display: grid;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   overflow: hidden;
 }
 .sa-row {
@@ -94,9 +104,14 @@
   flex-wrap: wrap;
   gap: 2px;
   padding: 2px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
 }
 .sa-opt {
   padding: 4px 9px;
@@ -149,8 +164,13 @@
   align-items: center;
   padding: 1px 6px;
   border-radius: 6px;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg-surface-2);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -164,7 +184,12 @@
   gap: 8px 12px;
   padding: 10px 14px;
   margin-bottom: 10px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }

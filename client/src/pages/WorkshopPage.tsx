@@ -200,7 +200,7 @@ export default function WorkshopPage() {
                         {tags.slice(0, 4).map((t) => (
                           <span
                             key={t}
-                            className="rounded-[6px] border border-border bg-bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-text-muted"
+                            className="rounded-[6px] ui-solid bg-bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-text-muted"
                           >
                             {t}
                           </span>

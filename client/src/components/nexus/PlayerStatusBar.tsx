@@ -82,7 +82,7 @@ export function PlayerStatusBar({
             <XpBar xp={p.xpInLevel} nextLevelXp={p.xpForNext} level={p.level} levelName={p.name} />
           </div>
           {roadmap && (
-            <p className="flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-foreground-dim">
+            <p className="flex shrink-0 items-center gap-1.5 rounded-lg ui-solid bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-foreground-dim">
               <Icon name="calendar" className="size-3.5 text-cyan" aria-hidden="true" />
               {weekRefreshLabel(roadmap.weekSeed)}
             </p>

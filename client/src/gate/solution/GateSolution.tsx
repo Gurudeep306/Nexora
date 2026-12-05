@@ -341,7 +341,7 @@ function Controls(p: {
   onSpeed: () => void
   onSeek: (i: number) => void
 }) {
-  const btn = 'flex size-9 items-center justify-center rounded-xl border border-border bg-bg-surface-2 text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary disabled:opacity-40 disabled:hover:border-border cursor-pointer disabled:cursor-default'
+  const btn = 'flex size-9 items-center justify-center rounded-xl ui-solid bg-bg-surface-2 text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary disabled:opacity-40 disabled:hover:border-border cursor-pointer disabled:cursor-default'
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
       <button type="button" className={btn} onClick={p.onRestart} title="Restart" aria-label="Restart">

@@ -50,6 +50,21 @@ test('every theme meets the contrast rules in both of its modes', async () => {
   assert.deepEqual(failures, [], `\n${failures.join('\n')}`);
 });
 
+test('every tone (Graphite, Paper) meets the contrast rules with every accent', async () => {
+  const { TONES, ACCENTS, PALETTE_BY_ID } = await theme('palettes.ts');
+  const { auditMode } = await theme('audit.ts');
+  assert.ok(TONES.length >= 2, 'at least one alternative tone per mode');
+  for (const m of ['dark', 'light']) assert.ok(TONES.some((t) => t.mode === m), `a tone for ${m}`);
+  const base = PALETTE_BY_ID.get('nexora');
+  const failures = [];
+  for (const t of TONES) {
+    const tokens = { ...base[t.mode], bg: t.bg, fg: t.fg, border: t.border };
+    for (const r of auditMode(tokens)) if (!r.ok) failures.push(`${t.id}: ${r.rule} = ${r.ratio} (needs ${r.min})`);
+    for (const a of ACCENTS) for (const r of auditMode(tokens, a[t.mode])) if (!r.ok) failures.push(`${a.id} on ${t.id}: ${r.rule} = ${r.ratio}`);
+  }
+  assert.deepEqual(failures, [], `\n${failures.join('\n')}`);
+});
+
 test('every accent colour passes the accent rules on Nexora Light & Dark', async () => {
   const { ACCENTS, PALETTE_BY_ID } = await theme('palettes.ts');
   const { THEMES } = await theme('styles.ts');

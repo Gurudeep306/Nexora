@@ -28,7 +28,7 @@ const LANG_COLORS = [
 /** Crisp geometric rank badge (exported for compatibility). */
 export function RankSeal({ level, name }: { level: number; name: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-app px-2 py-0.5 text-xs font-semibold text-text-primary" title={`Level ${level} · ${name}`}>
+    <span className="inline-flex items-center gap-1.5 rounded-md ui-solid bg-bg-app px-2 py-0.5 text-xs font-semibold text-text-primary" title={`Level ${level} · ${name}`}>
       <span className="rounded bg-accent-brand px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-on-accent-brand tabular-nums">L{level}</span>
       <span>{name}</span>
     </span>
@@ -427,7 +427,7 @@ export function Bridge({ linked, isSelf }: { linked: NonNullable<Showcase['linke
           <p className="pf-note mb-2.5">Sync your Codeforces, AtCoder, or LeetCode rating and solves.</p>
           <Link
             to="/settings?tab=platform"
-            className="inline-flex items-center gap-1 rounded-md border border-border bg-bg-surface px-3 py-1.5 text-xs font-semibold text-accent-brand no-underline transition-colors hover:border-accent-brand"
+            className="inline-flex items-center gap-1 rounded-md ui-solid bg-bg-surface px-3 py-1.5 text-xs font-semibold text-accent-brand no-underline transition-colors hover:border-accent-brand"
           >
             Connect Judges →
           </Link>
