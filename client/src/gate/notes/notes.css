@@ -656,7 +656,8 @@ h4.notes-h {
   line-height: 1.35;
 }
 .nb-kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: var(--notes-subject-ink);
@@ -816,7 +817,8 @@ h4.notes-h {
   padding: 1px 6px;
   border: 1px solid currentColor;
   border-radius: 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
 }
@@ -950,7 +952,8 @@ h4.notes-h {
 .nb-ex-problem-label,
 .nb-ex-answer-label {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: var(--notes-subject-ink);
@@ -1305,7 +1308,8 @@ h4.notes-h {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: var(--color-text-muted);

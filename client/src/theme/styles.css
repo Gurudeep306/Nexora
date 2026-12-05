@@ -542,8 +542,9 @@
   color: var(--color-text-secondary);
 }
 [data-kit='journal'] .nr-meta {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 [data-kit='journal'] .nr-head {
@@ -551,8 +552,9 @@
 }
 [data-kit='journal'] .nr-toc-head,
 [data-kit='journal'] .nr-tree-head .nr-tree-subject {
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--color-text-muted);
 }
 [data-kit='journal'] .nr-toc-tick,

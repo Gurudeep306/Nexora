@@ -100,7 +100,8 @@
   color: var(--read-accent) !important;
 }
 .nr-tree .notes-tree-chapter {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: var(--color-text-muted);
@@ -120,7 +121,8 @@
 
 .nr-toc-head {
   margin: 0 0 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: var(--color-text-muted);
@@ -156,7 +158,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
@@ -253,7 +256,8 @@
 }
 .nr-kicker {
   margin: 0 0 0.5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: var(--color-text-muted);
@@ -846,7 +850,8 @@
 }
 .nr-end-kicker {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: var(--color-text-muted);
@@ -951,7 +956,8 @@
   transition: transform 200ms linear;
 }
 .nr-toc-meter-no {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--color-text-muted);
 }
