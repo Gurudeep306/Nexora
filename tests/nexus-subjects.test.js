@@ -200,8 +200,14 @@ test('GET /api/nexus?subject=… serves every subject; unknown → 404', async (
 test('study writes show up at once (the per-user cache is dropped)', async () => {
   const before = (await call('GET', '/api/nexus?subject=dl')).body.nodes.find((n) => n.id === 'place-value');
   assert.equal(before.progress, 0);
-  const put = await call('PUT', '/api/gate/me/notes-progress/dl/place-value', { completed: true });
+  // Done is earned (docs/courses/PLAN.md §4): read to the end, then five check questions.
+  const early = await call('PUT', '/api/gate/me/notes-progress/dl/place-value', { completed: true });
+  assert.equal(early.status, 409, 'cannot be marked done before it is earned');
+  await call('PUT', '/api/gate/me/notes-progress/dl/place-value', { reachedEnd: true });
+  let put
+  for (let i = 1; i <= 5; i++) put = await call('PUT', '/api/gate/me/notes-progress/dl/place-value', { checked: `nx-dl-01-01-q0${i}` });
   assert.equal(put.status, 200, JSON.stringify(put.body));
+  assert.equal(put.body.progress.completed, true, 'done by itself once earned');
   const after = (await call('GET', '/api/nexus?subject=dl')).body.nodes.find((n) => n.id === 'place-value');
   assert.equal(after.metric.lessons.done, 1);
   assert.equal(after.progress, 50);

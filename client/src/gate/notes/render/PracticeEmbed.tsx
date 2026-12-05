@@ -7,7 +7,8 @@
 import { useState } from 'react'
 import { AnswerField, CheckButton, Masthead, OptionList, OptionRow, QuestionActions, QuestionCard, QuestionHint, QuestionText, SolutionBlock, SolutionSteps, TextAction, Verdict, type OptionState } from '@/components/question/Question'
 import type { PracticeQuestion } from '../types'
-import { Nodes } from './NotesContent'
+import { Nodes, useNotesContext } from './NotesContent'
+import { markChecked } from '../progress'
 
 type Pick = string | string[] | null
 
@@ -51,9 +52,12 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
     if (q.type === 'MSQ') setPick((p) => (Array.isArray(p) && p.includes(l) ? p.filter((x) => x !== l) : [...((p as string[]) ?? []), l]))
     else setPick(l)
   }
+  const ctx = useNotesContext()
   const check = () => {
     if (!hasPick) return
     setChecked(true)
+    // An answer (right or wrong) counts towards finishing this lesson (docs/courses/PLAN.md §4).
+    if (ctx && !ctx.idPrefix && ctx.lessonId && ctx.practice[q.id]) markChecked(ctx.subject.id, ctx.lessonId, q.id)
     // The reasoning opens by itself on a wrong answer.
     if (!isCorrect(q, pick)) setShowSolution(true)
   }

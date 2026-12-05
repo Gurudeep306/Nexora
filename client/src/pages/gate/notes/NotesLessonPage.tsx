@@ -28,7 +28,7 @@ import { useNexusStructure } from '@/lib/lessonSearch'
 import { useReaderPanels } from '@/components/reader/panels'
 import { PanelLeftClose, PanelRightOpen } from 'lucide-react'
 import { DIFFICULTY_LABEL, NOTES_ROUTES, fmtMinutes, useLesson, useSubjectTree } from '@/gate/notes/api'
-import { flushScroll, progressOf, reportScroll, setBookmarked, setCompleted, useNotesProgress } from '@/gate/notes/progress'
+import { flushScroll, markRead, progressOf, reportScroll, setBookmarked, setCompleted, useNotesProgress } from '@/gate/notes/progress'
 import { useNotesPrefs } from '@/gate/notes/prefs'
 import { Crumbs, LessonTree, NotesRoot } from '@/gate/notes/ui'
 import { NotesContextProvider, Nodes, type NotesContext } from '@/gate/notes/render/NotesContent'
@@ -220,6 +220,8 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
       const v = span <= 0 ? 100 : Math.max(0, Math.min(100, (-rect.top / span) * 100))
       setPct(v)
       reportScroll(subject.id, lesson.id, v)
+      // Reaching the end is half of finishing a lesson (docs/courses/PLAN.md §4).
+      if (v >= 96) markRead(subject.id, lesson.id)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(measure)
@@ -258,17 +260,37 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
   }))
   const pyqCount = lesson.pyqLinks.length
 
-  const completeBtn = (big?: boolean) => (
-    <button
-      type="button"
-      className={cn('nr-btn', !p.completed && 'nr-btn--main', p.completed && 'is-done', big && 'nr-btn--big')}
-      aria-pressed={p.completed}
-      onClick={() => setCompleted(subject.id, lesson.id, !p.completed)}
-    >
-      <Icon name={p.completed ? 'check-circle' : 'check'} className="size-4" aria-hidden="true" />
-      {p.completed ? 'Completed' : big ? 'Mark this lesson complete' : 'Mark complete'}
-    </button>
-  )
+  // Done is earned: read to the end and answer the lesson's check questions
+  // (CHECKS_TO_FINISH on the server). The button shows what is left; once
+  // done it reads "Done" and can be set back to not done.
+  const checkIds = Object.keys(data.practice)
+  const need = Math.min(checkIds.length, 5)
+  const answered = Math.min(need, (p.checked ?? []).filter((q) => checkIds.includes(q)).length)
+  const earned = !!p.read && answered >= need
+  const left = [!p.read && 'read to the end', answered < need && `${need - answered} more check question${need - answered === 1 ? '' : 's'}`].filter(Boolean).join(' and ')
+  const completeBtn = (big?: boolean) =>
+    p.completed || earned ? (
+      <button
+        type="button"
+        className={cn('nr-btn', p.completed && 'is-done', !p.completed && 'nr-btn--main', big && 'nr-btn--big')}
+        aria-pressed={p.completed}
+        onClick={() => void setCompleted(subject.id, lesson.id, !p.completed)}
+        title={p.completed ? 'Mark as not done' : 'Mark as done'}
+      >
+        <Icon name={p.completed ? 'check-circle' : 'check'} className="size-4" aria-hidden="true" />
+        {p.completed ? 'Done' : 'Mark as done'}
+      </button>
+    ) : (
+      <span className={cn('nr-btn nr-btn--status', big && 'nr-btn--big')} role="status" title={`To finish: ${left}`}>
+        <span className="nr-finish" aria-hidden="true">
+          <span className={cn('nr-finish-step', p.read && 'is-on')} />
+          {Array.from({ length: need }, (_, i) => (
+            <span key={i} className={cn('nr-finish-step', i < answered && 'is-on')} />
+          ))}
+        </span>
+        {big ? `To finish: ${left}` : p.read ? `${answered} of ${need} checks` : 'Read to the end'}
+      </span>
+    )
 
   return (
     <div className="nr-page">

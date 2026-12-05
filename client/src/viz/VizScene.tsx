@@ -42,8 +42,11 @@ const HIGHLIGHT_WASH = 'color-mix(in oklab, var(--viz-subject, var(--color-accen
    keep their colour, which is what marks what changed. */
 const EDGE = 'color-mix(in oklab, var(--color-text-primary) 24%, transparent)'
 const TILE = 'color-mix(in oklab, var(--color-text-primary) 6%, transparent)'
+const EDGE_QUIET = 'color-mix(in oklab, var(--color-text-primary) 15%, transparent)'
+const TILE_QUIET = 'color-mix(in oklab, var(--color-text-primary) 4%, transparent)'
 const RULE = 'color-mix(in oklab, var(--color-text-primary) 14%, transparent)'
 const LINE = 'color-mix(in oklab, var(--color-text-primary) 62%, transparent)'
+const LINE_QUIET = 'color-mix(in oklab, var(--color-text-primary) 38%, transparent)'
 const TEXT = 'var(--color-text-primary)'
 
 interface Box {
@@ -259,12 +262,14 @@ function shownOpacity(el: VizElement, byId: Map<string, VizElement>): number {
 const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; byId: Map<string, VizElement>; sketch: Sketcher | null }) {
   const stroke = tone(el.tone)
   const fill = wash(el.fill, el.emphasis === 'strong')
-  const ink = !el.tone || el.tone === 'ink'
+  const muted = el.tone === 'muted'
+  // Muted ("not yet", "inactive") shapes get the same calm tile, only quieter.
+  const ink = !el.tone || el.tone === 'ink' || muted
   const clean = !sketch
   // Clean lines: ink shapes become filled tiles with a faint edge; their text stays full ink.
-  const edge = clean && ink ? EDGE : stroke
-  const tile = clean && ink && fill === 'none' ? TILE : fill
-  const text = ink ? TEXT : stroke
+  const edge = clean && ink ? (muted ? EDGE_QUIET : EDGE) : stroke
+  const tile = clean && ink && fill === 'none' ? (muted ? TILE_QUIET : TILE) : fill
+  const text = muted ? 'var(--color-text-secondary)' : ink ? TEXT : stroke
   const dashed = el.dashed
   const sk = (kind: Parameters<typeof strokePaths>[1], args: Parameters<typeof strokePaths>[2], key = el.id) =>
     sketch ? strokePaths(sketch, kind, args, key) : null
@@ -345,13 +350,13 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
       const g = arrowGeometry(el, byId)
       return (
         <>
-          <Stroke paths={sk('path', g.d)} fallback={<path d={g.d} fill="none" stroke={ink ? LINE : stroke} strokeWidth={1.6} strokeDasharray={dash} strokeLinecap="round" />} stroke={stroke} dashed={dashed} />
+          <Stroke paths={sk('path', g.d)} fallback={<path d={g.d} fill="none" stroke={ink ? (muted ? LINE_QUIET : LINE) : stroke} strokeWidth={1.6} strokeDasharray={dash} strokeLinecap="round" />} stroke={stroke} dashed={dashed} />
           {g.heads.map((h, i) => (
             <Stroke
               key={i}
               paths={sk('poly', h, `${el.id}-h${i}`)}
               // A solid dart: the two wings meet a notch a little behind the tip.
-              fallback={<path d={dart(h)} fill={ink ? LINE : stroke} stroke="none" />}
+              fallback={<path d={dart(h)} fill={ink ? (muted ? LINE_QUIET : LINE) : stroke} stroke="none" />}
               stroke={stroke}
             />
           ))}

@@ -13,7 +13,7 @@ import { NotesRoot } from '@/gate/notes/ui'
 import { NotesContextProvider, Nodes, type NotesContext } from '@/gate/notes/render/NotesContent'
 import { domId } from '@/gate/notes/render/ids'
 import { useLesson } from '@/gate/notes/api'
-import { flushScroll, progressOf, reportScroll, setCompleted, useNotesProgress } from '@/gate/notes/progress'
+import { flushScroll, markRead, progressOf, reportScroll, useNotesProgress } from '@/gate/notes/progress'
 import { useNotesPrefs } from '@/gate/notes/prefs'
 import type { LessonPayload } from '@/gate/notes/types'
 import { ReadAloud } from '@/components/reader/ReadAloud'
@@ -232,6 +232,7 @@ function NotesLessonEmbed({ subject, lessonId, onStops, onRead, onUnavailable }:
       const v = span <= 0 ? 100 : Math.max(0, Math.min(100, (-rect.top / span) * 100))
       onRead(v)
       reportScroll(subject, lessonId, v)
+      if (v >= 96) markRead(subject, lessonId)
     }
     const on = () => {
       if (!raf) raf = requestAnimationFrame(measure)
@@ -570,19 +571,18 @@ export function CourseLesson(p: LessonProps) {
             </p>
           ) : embedNotes ? (
             <div className="flex flex-wrap items-center gap-3">
-              <Button
-                variant={lessonDone ? 'outline' : 'primary'}
-                className="nx-press"
-                onClick={() => {
-                  for (const l of lessons.filter((x) => x.readable)) setCompleted(l.href.split('/')[3], l.id, true)
-                  toast.success('Lesson complete', canTest ? 'Now test out to master the node.' : 'Nice work.')
-                  if (canTest) setTesting(true, 'foot')
-                  window.setTimeout(p.onMastered, 600)
-                }}
-              >
-                <Check className="size-4" aria-hidden="true" /> {lessonDone ? 'Lesson read' : 'I’ve finished this lesson'}
-              </Button>
-              {canTest && <span className="text-[13px] text-text-secondary">Then pass the quick check to master it.</span>}
+              {lessonDone ? (
+                <p className="mb-0 flex items-center gap-2 text-[14px] font-semibold text-text-primary">
+                  <Check className="size-4" aria-hidden="true" /> Lesson done
+                </p>
+              ) : (
+                <p className="mb-0 text-[14px] text-text-secondary">Read to the end and answer the check questions to finish this lesson.</p>
+              )}
+              {canTest && (
+                <Button variant={lessonDone ? 'primary' : 'outline'} className="nx-press" onClick={() => setTesting(true, 'foot')}>
+                  <GraduationCap className="size-4" aria-hidden="true" /> Test out to master it
+                </Button>
+              )}
             </div>
           ) : canMarkLearned ? (
             <Button variant="primary" className="nx-press" onClick={markLearned}>

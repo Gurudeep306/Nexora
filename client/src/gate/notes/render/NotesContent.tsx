@@ -43,6 +43,8 @@ export interface NotesContext {
 const Ctx = createContext<NotesContext | null>(null)
 export const NotesContextProvider = Ctx.Provider
 const useNotes = () => useContext(Ctx)
+/** The lesson being read (subject, lesson id, its check questions), or null outside one. */
+export const useNotesContext = useNotes
 
 const useDomId = () => {
   const prefix = useNotes()?.idPrefix ?? ''

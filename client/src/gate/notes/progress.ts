@@ -84,16 +84,59 @@ function patch(subject: string, lesson: string, p: Partial<LessonProgress>) {
   emit()
 }
 
-function send(subject: string, lesson: string, body: Partial<LessonProgress>, keepalive = false) {
-  if (!user) return
-  notesApi.saveProgress(subject, lesson, body, keepalive).catch(() => {
-    /* kept locally; the next change or visit retries */
-  })
+type Body = Parameters<typeof notesApi.saveProgress>[2]
+
+/** What the server needs to finish a lesson, from its last answer (key "subject/lesson"). */
+const needs = new globalThis.Map<string, { need: number; answered: number }>()
+export const finishNeeds = (subject: string, lesson: string) => needs.get(`${subject}/${lesson}`)
+
+/** Send a change; the server's answer (it decides "done") replaces the local guess. */
+function send(subject: string, lesson: string, body: Body, keepalive = false): Promise<boolean> {
+  if (!user) return Promise.resolve(true)
+  return notesApi
+    .saveProgress(subject, lesson, body, keepalive)
+    .then((r) => {
+      const key = `${subject}/${lesson}`
+      if (typeof r.need === 'number') needs.set(key, { need: r.need, answered: r.answered ?? 0 })
+      if (r.progress) {
+        state = { ...state, [key]: { ...EMPTY, ...state[key], ...r.progress } }
+        writeLocal()
+        emit()
+      }
+      return true
+    })
+    .catch(() => false /* kept locally; the next change or visit retries */)
 }
 
-export function setCompleted(subject: string, lesson: string, completed: boolean) {
-  patch(subject, lesson, { completed })
-  send(subject, lesson, { completed })
+/**
+ * Done is earned (read to the end + check questions); the server marks it by
+ * itself. Marking "not done" is always allowed; asking for "done" early is
+ * refused, so this resolves false and the lesson stays as it was.
+ */
+export async function setCompleted(subject: string, lesson: string, completed: boolean): Promise<boolean> {
+  const key = `${subject}/${lesson}`
+  const before = state[key]?.completed ?? false
+  if (!completed) patch(subject, lesson, { completed })
+  const ok = await send(subject, lesson, { completed })
+  if (!ok && user) patch(subject, lesson, { completed: before })
+  else if (!user) patch(subject, lesson, { completed })
+  return ok || !user
+}
+
+/** The reader reached the end of the lesson (sent once). */
+export function markRead(subject: string, lesson: string) {
+  if (state[`${subject}/${lesson}`]?.read) return
+  patch(subject, lesson, { read: true })
+  void send(subject, lesson, { reachedEnd: true })
+}
+
+/** The reader answered one of the lesson's check questions (right or wrong). */
+export function markChecked(subject: string, lesson: string, question: string) {
+  const key = `${subject}/${lesson}`
+  const had = state[key]?.checked ?? []
+  if (had.includes(question)) return
+  patch(subject, lesson, { checked: [...had, question] })
+  void send(subject, lesson, { checked: question })
 }
 
 export function setBookmarked(subject: string, lesson: string, bookmarked: boolean) {

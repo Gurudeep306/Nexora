@@ -879,10 +879,25 @@
   background: var(--color-bg-app);
   background-image: none;
 }
+/* Every lesson animation shares one calm look (owner, 2026-12; the GATE notes
+   player draws the same way in viz/VizScene.tsx): plain cells and nodes are
+   softly filled tiles with a faint edge, never bright outlines; a role keeps
+   its colour, which is what marks the step. */
 [data-kit='journal'] .viz-cell {
-  background: var(--color-bg-surface);
-  border-color: var(--color-border);
+  background: color-mix(in oklab, var(--color-text-primary) 6%, var(--color-bg-surface));
+  border-color: color-mix(in oklab, var(--color-text-primary) 18%, transparent);
+  border-width: 1px;
   box-shadow: none;
+}
+[data-kit='journal'] :is(.viz-tnode, .viz-gnode):not([class*='viz-role-']) :is(circle, rect) {
+  fill: color-mix(in oklab, var(--color-text-primary) 6%, var(--color-bg-surface));
+  stroke: color-mix(in oklab, var(--color-text-primary) 22%, transparent);
+  stroke-width: 1.2;
+}
+[data-kit='journal'] :is(.viz-tedge, .viz-link):not([class*='viz-role-']),
+[data-kit='journal'] .viz-gedge:not([class*='viz-role-']) .viz-gedge-line {
+  stroke: color-mix(in oklab, var(--color-text-primary) 40%, transparent);
+  stroke-width: 1.6;
 }
 /* A cell with a role keeps its colour: a light tint and a ring in the role's
    colour (the plain rule above must not wipe it). */
