@@ -181,7 +181,7 @@ export default function HubPage() {
     challenge
       ? {
           key: 'challenge',
-          line: challenge.completed ? `Completed: ${challenge.title}` : `Daily Challenge: ${challenge.title}`,
+          line: challenge.completed ? `Completed: ${challenge.title}` : `Daily challenge: ${challenge.title}`,
           meta: challenge.completed ? `+${challenge.bonus_xp} XP earned` : <><ResetsIn /> · +{challenge.bonus_xp} XP</>,
           to: `/solve/${challenge.problem_rowid}`,
           done: !!challenge.completed,
@@ -189,7 +189,7 @@ export default function HubPage() {
       : { key: 'challenge', line: 'Solve a coding problem today', meta: 'Any difficulty', to: '/problems', done: false },
     {
       key: 'gate',
-      line: dailyApi.data?.solvedToday ? 'GATE Daily Question completed' : 'Answer GATE Question of the Day',
+      line: dailyApi.data?.solvedToday ? 'GATE question of the day done' : 'Answer the GATE question of the day',
       meta: dailyApi.data?.solvedToday ? 'Streak protected' : <ResetsIn />,
       to: '/gate/daily',
       done: !!dailyApi.data?.solvedToday,
@@ -302,7 +302,7 @@ export default function HubPage() {
       <header className="hb-topbar">
         <div>
           <p className="hb-hello-meta">
-            {dateLabel} · Daily Goal {Math.min(stats.todayStats.solved, dailyGoal)}/{dailyGoal}
+            {dateLabel} · daily goal {Math.min(stats.todayStats.solved, dailyGoal)}/{dailyGoal}
           </p>
           <h1 className="hb-hello">
             {greeting(nowDate)}, {name}
@@ -346,7 +346,7 @@ export default function HubPage() {
             {activeFocus ? (
               <>
                 <div className="min-w-0">
-                  <p className="hb-kicker">Resume Learning · {activeFocus.subject}</p>
+                  <p className="hb-kicker">Continue · {activeFocus.subject}</p>
                   <h2 className="hb-hero-title">{activeFocus.title}</h2>
                   <p className="hb-hero-sub">
                     {primaryStep?.line ?? 'Pick up right where you left off with synchronized visualizations and practice.'}
@@ -396,7 +396,7 @@ export default function HubPage() {
               </>
             ) : (
               <div>
-                <p className="hb-kicker">Start Your Journey</p>
+                <p className="hb-kicker">Start your journey</p>
                 <h2 className="hb-hero-title">Pick your first topic or challenge</h2>
                 <p className="hb-hero-sub">Every algorithm unfolds step by step. Start a lesson, explore the Nexus skill map, or solve a coding problem.</p>
                 <div className="mt-4">
@@ -417,7 +417,7 @@ export default function HubPage() {
               <span className="hb-metric-sub">{xpLeft > 0 ? `${xpLeft.toLocaleString('en-IN')} to ${nextRankName}` : 'Max rank reached'}</span>
             </div>
             <div className="hb-metric">
-              <span className="hb-metric-lbl">Problems Solved</span>
+              <span className="hb-metric-lbl">Problems solved</span>
               <span className="hb-metric-val">
                 <CountUp to={stats.solved} />
               </span>
@@ -425,7 +425,7 @@ export default function HubPage() {
               <span className="hb-metric-sub">{Math.round(stats.accuracy)}% acceptance</span>
             </div>
             <div className="hb-metric">
-              <span className="hb-metric-lbl">Curriculum Mastery</span>
+              <span className="hb-metric-lbl">Curriculum mastery</span>
               <span className="hb-metric-val">{mastery}%</span>
               <div className="hb-bar my-1.5">
                 <span style={{ width: `${mastery}%` }} />
@@ -433,7 +433,7 @@ export default function HubPage() {
               <span className="hb-metric-sub">{clusters?.length ?? 0} CS subjects</span>
             </div>
             <div className="hb-metric">
-              <span className="hb-metric-lbl">{daysToExam != null && daysToExam >= 0 ? 'GATE Countdown' : 'Best Streak'}</span>
+              <span className="hb-metric-lbl">{daysToExam != null && daysToExam >= 0 ? 'GATE countdown' : 'Best streak'}</span>
               <span className="hb-metric-val">
                 {daysToExam != null && daysToExam >= 0 ? `${daysToExam}d` : `${stats.streak.best}d`}
               </span>
@@ -450,9 +450,9 @@ export default function HubPage() {
             <div className="hb-tabs" role="tablist" aria-label="Home sections">
               {(
                 [
-                  { id: 'for-you', label: 'For You', icon: Sparkles },
-                  { id: 'library', label: 'Reading Shelf', icon: BookOpen },
-                  { id: 'activity', label: 'Recent Activity', icon: Activity },
+                  { id: 'for-you', label: 'For you', icon: Sparkles },
+                  { id: 'library', label: 'Reading shelf', icon: BookOpen },
+                  { id: 'activity', label: 'Recent activity', icon: Activity },
                   { id: 'workspaces', label: 'All Workspaces', icon: LayoutGrid },
                 ] as const
               ).map((t) => {
@@ -561,7 +561,7 @@ export default function HubPage() {
           {/* Today's Quests */}
           <section className="hb-rail-card" aria-label="Daily quests">
             <div className="hb-rail-head">
-              <h2 className="hb-rail-title">Today&apos;s Quests</h2>
+              <h2 className="hb-rail-title">Today&apos;s quests</h2>
               <span className="hb-rail-badge">
                 {questsDone}/{quests.length}
               </span>
@@ -586,7 +586,7 @@ export default function HubPage() {
           {/* 7-Day Habit & Streak Card */}
           <section className="hb-rail-card" aria-label="Weekly consistency">
             <div className="hb-rail-head">
-              <h2 className="hb-rail-title">This Week</h2>
+              <h2 className="hb-rail-title">This week</h2>
               <span className="hb-rail-badge">Best {stats.streak.best}d</span>
             </div>
             <div className="hb-week-row">
@@ -610,7 +610,7 @@ export default function HubPage() {
                 <RankGlyph level={lvl.level} size={32} />
                 <div>
                   <h2 className="hb-rail-title">{lvl.name}</h2>
-                  <p className="m-0 font-mono text-[11px] text-text-muted">
+                  <p className="m-0 text-[12.5px] text-text-muted">
                     Level {lvl.level} of {LEVELS.length}
                   </p>
                 </div>
@@ -622,7 +622,7 @@ export default function HubPage() {
             <div className="hb-bar" role="progressbar" aria-label={`XP towards the next level`} aria-valuenow={xpPct} aria-valuemin={0} aria-valuemax={100}>
               <span style={{ width: `${xpPct}%` }} />
             </div>
-            <p className="mt-2.5 mb-0 font-mono text-[11.5px] text-text-secondary tabular-nums">
+            <p className="mt-2.5 mb-0 text-[12.5px] text-text-secondary tabular-nums">
               {lvl.level < LEVELS.length
                 ? `${xpLeft > 0 ? `${xpLeft.toLocaleString('en-IN')} XP` : 'XP done'}${solvesLeft > 0 ? ` · ${solvesLeft} solves` : ''} to ${nextRankName}`
                 : 'Top rank achieved'}
@@ -632,7 +632,7 @@ export default function HubPage() {
           {/* Quick Jump Shortcuts */}
           <section className="hb-rail-card" aria-label="Quick launch">
             <div className="hb-rail-head">
-              <h2 className="hb-rail-title">Quick Launch</h2>
+              <h2 className="hb-rail-title">Quick launch</h2>
             </div>
             <div className="hb-quick-grid">
               <Link to="/problems" className="hb-quick-btn">
