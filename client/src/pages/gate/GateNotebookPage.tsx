@@ -273,7 +273,7 @@ function Bookmarks({
   return (
     <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
       <Card className="h-fit p-3">
-        <p className="px-1 pb-2 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Collections</p>
+        <p className="px-1 pb-2 text-[13px] font-medium text-text-muted">Collections</p>
         <ul className="space-y-0.5">
           {chip('all', 'All bookmarks', rows.length)}
           {chip('none', 'Unfiled', unfiled)}
@@ -458,7 +458,7 @@ function Mistakes({ rows, loading }: { rows: [string, QuestionProgress][]; loadi
   return (
     <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
       <Card className="h-fit p-3">
-        <p className="px-1 pb-2 text-[11px] font-semibold tracking-wider text-text-muted uppercase">By subject</p>
+        <p className="px-1 pb-2 text-[13px] font-medium text-text-muted">By subject</p>
         <ul className="space-y-0.5">
           {[['all', rows.length] as const, ...bySubject].map(([id, n]) => (
             <li key={id}>

@@ -82,7 +82,7 @@ export default function LearnPage() {
       <header className="rounded-xl border border-border bg-bg-surface p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="m-0 font-mono text-[11px] font-semibold tracking-wider text-text-muted uppercase">
+            <p className="m-0 font-mono text-[13px] font-medium text-text-muted">
               Learning Library
             </p>
             <h1 className="mt-1.5 mb-0 font-display text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">

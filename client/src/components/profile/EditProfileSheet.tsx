@@ -191,7 +191,7 @@ export default function EditProfileSheet({ open, onClose, profile, onSaved }: { 
 
         {/* Live preview */}
         <div className="order-1 lg:order-2">
-          <p className="mb-2 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Live preview</p>
+          <p className="mb-2 text-[13px] font-medium text-text-muted">Live preview</p>
           <div className="sticky top-0 overflow-hidden rounded-xl border border-border bg-bg-surface">
             <CoverArt cover={d.cover} seed={profile.username} accent={d.accent} className="h-24" />
             <div className="px-4 pb-4">

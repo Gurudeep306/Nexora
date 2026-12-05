@@ -49,7 +49,7 @@ export function SubjectMiniMap({ structure, subject }: { structure: NexusWebStru
   const top = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1]).slice(0, 6)
   return (
     <section aria-label="Where this subject sits in the Nexus">
-      <h2 className="mb-2.5 text-[11px] font-semibold tracking-wider text-text-muted uppercase">In the Nexus</h2>
+      <h2 className="mb-2.5 text-[13px] font-medium text-text-muted">In the Nexus</h2>
       <svg viewBox={`0 0 ${S} ${S}`} width="100%" style={{ maxWidth: 220 }} className="mx-auto block" role="img" aria-label="Mini-map of every subject">
         <defs>
           <marker id="nx-mm-in" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -190,7 +190,7 @@ export function StudyPlanView({
     <section aria-label="Study plan" className="space-y-5">
       <div className="flex flex-wrap items-end gap-4">
         <label className="text-[12px] text-text-secondary">
-          <span className="mb-1 block text-[11px] font-semibold tracking-wider text-text-muted uppercase">Time a day</span>
+          <span className="mb-1 block text-[13px] font-medium text-text-muted">Time a day</span>
           <Select
             value={perDay}
             onChange={(e) => {
@@ -207,7 +207,7 @@ export function StudyPlanView({
           </Select>
         </label>
         <label className="text-[12px] text-text-secondary">
-          <span className="mb-1 block text-[11px] font-semibold tracking-wider text-text-muted uppercase">{examDate ? 'GATE exam date' : 'Target date'}</span>
+          <span className="mb-1 block text-[13px] font-medium text-text-muted">{examDate ? 'GATE exam date' : 'Target date'}</span>
           {examDate ? (
             <span className="inline-flex items-center gap-1.5 py-1.5 text-[13px] text-text-primary">
               <CalendarDays className="size-3.5" aria-hidden="true" /> {examDate}{' '}

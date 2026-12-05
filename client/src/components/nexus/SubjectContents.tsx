@@ -7,8 +7,8 @@ import './subject-contents.css'
 
 /*
  * A subject as a book's table of contents: a sticky chapter index on the
- * left, then each chapter as a numbered serif heading (an italic roman
- * numeral) over its lessons as hairline rows — reading time in mono and a
+ * left, then each chapter as a numbered heading over its lessons as
+ * hairline rows — reading time in quiet tabular figures and a
  * moss check once done. Opening a row blooms the lesson in place, exactly as
  * selecting it in the skill tree does.
  */
@@ -87,9 +87,9 @@ export function SubjectContents({
                   document.getElementById(`toc-zone-${z.level}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }}
               >
-                <span className="ed-serif-numeral sx-toc-num">{roman(z.level)}</span>
+                <span className="sx-toc-num">{z.level}</span>
                 <span className="min-w-0 flex-1 truncate">{z.name}</span>
-                <span className="ed-mono text-[11px]">{z.zoneProgress}%</span>
+                <span className="sx-meta">{z.zoneProgress}%</span>
               </a>
             </li>
           ))}
@@ -103,15 +103,15 @@ export function SubjectContents({
           return (
             <section key={z.level} id={`toc-zone-${z.level}`} data-zone={z.level} className="sx-chapter" aria-labelledby={`toc-zone-h-${z.level}`}>
               <h2 id={`toc-zone-h-${z.level}`} className="sx-chapter-h">
-                <span className="ed-serif-numeral sx-chapter-num" aria-hidden="true">
-                  {roman(z.level)}
-                </span>
+                <span className="sx-chapter-num" aria-hidden="true">
+                {z.level}
+              </span>
                 <span className="sr-only">
                   {zoneWord} {z.level}:{' '}
                 </span>
                 <span className="ed-serif">{z.name}</span>
               </h2>
-              <p className="ed-mono ed-muted mt-2 mb-0 text-[12px]">
+              <p className="sx-meta mt-2 mb-0">
                 {done} of {list.length} done{z.locked ? ' · locked until the chapter before it' : ''}
               </p>
               <ol className="sx-lessons mt-5 mb-0 list-none p-0">
@@ -121,7 +121,7 @@ export function SubjectContents({
                   return (
                     <li key={n.id}>
                       <button type="button" className={cn('sx-lesson', locked && 'is-locked')} onClick={() => onOpen(n.id)}>
-                        <span className="ed-mono ed-muted sx-lesson-no">
+                        <span className="sx-lesson-no">
                           {z.level}.{i + 1}
                         </span>
                         <span className="min-w-0 flex-1">
@@ -129,7 +129,7 @@ export function SubjectContents({
                           {n.id === nextId && <span className="ed-caption sx-next mt-0.5 block">Next up</span>}
                           {beyond?.has(n.id) && <span className="ed-caption ed-muted mt-0.5 block">Beyond GATE</span>}
                         </span>
-                        {min ? <span className="ed-mono ed-muted text-[12px]">{fmtMinutes(min)}</span> : null}
+                        {min ? <span className="sx-meta">{fmtMinutes(min)}</span> : null}
                         <span className="sx-lesson-state">
                           {n.completed ? (
                             <span className="sx-done" title="Mastered">
@@ -139,7 +139,7 @@ export function SubjectContents({
                           ) : locked ? (
                             <Lock className="size-3.5 text-text-muted" aria-label="Locked" />
                           ) : n.progress > 0 ? (
-                            <span className="ed-mono text-[11px]">{n.progress}%</span>
+                            <span className="sx-meta">{n.progress}%</span>
                           ) : null}
                         </span>
                       </button>

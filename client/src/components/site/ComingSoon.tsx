@@ -86,7 +86,7 @@ export function BannedScreen({ ban, onDismiss }: { ban: { kind: string; reason: 
         )}
         {ban.reason && (
           <p className="mt-5 w-full rounded-xl bg-bg-surface-2 px-4 py-3 text-left text-sm text-text-secondary shadow-[inset_0_0_0_1px_var(--nx-hair)]">
-            <span className="mb-0.5 block text-[11px] font-semibold tracking-wider text-text-muted uppercase">Reason</span>
+            <span className="mb-0.5 block text-[13px] font-medium text-text-muted">Reason</span>
             {ban.reason}
           </p>
         )}

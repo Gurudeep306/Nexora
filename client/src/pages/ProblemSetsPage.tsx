@@ -152,7 +152,7 @@ function SetCardView({ s }: { s: SetCard }) {
     <Link to={setPath(s.id)} className="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2">
       <Card className="h-full transition-colors hover:border-border-strong">
         <CardContent className="flex h-full flex-col gap-2 py-4">
-          <p className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-text-muted uppercase">
+          <p className="m-0 flex items-center gap-1.5 text-[13px] font-medium text-text-muted">
             {s.kind === 'series' ? 'Series' : s.kind === 'company' ? 'Company' : s.visibility === 'private' ? 'Private' : `By @${s.owner}`}
             {s.visibility === 'private' && <Lock className="size-3" aria-hidden="true" />}
           </p>

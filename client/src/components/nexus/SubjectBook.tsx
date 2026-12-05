@@ -7,7 +7,6 @@ import { useSubjectTree, fmtMinutes } from '@/gate/notes/api'
 import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { DSA_TOPICS, DSA_UNITS } from '@/learn/content/dsa/syllabus'
 import { isDone, useProgress } from '@/learn/progress'
-import { roman } from './SubjectContents'
 import './subject-contents.css'
 
 /*
@@ -72,9 +71,9 @@ function Book({ chapters, kicker, aside }: { chapters: BookChapter[]; kicker: st
                     document.getElementById(`book-${c.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }}
                 >
-                  <span className="ed-serif-numeral sx-toc-num">{roman(c.n)}</span>
+                  <span className="sx-toc-num">{c.n}</span>
                   <span className="min-w-0 flex-1 truncate">{c.title}</span>
-                  <span className="ed-mono text-[11px]">{c.lessons.length ? `${done}/${c.lessons.length}` : 'soon'}</span>
+                  <span className="sx-meta">{c.lessons.length ? `${done}/${c.lessons.length}` : 'soon'}</span>
                 </a>
               </li>
             )
@@ -90,7 +89,7 @@ function Book({ chapters, kicker, aside }: { chapters: BookChapter[]; kicker: st
               <span className="ed-label ed-muted block">{read ? 'Continue reading' : 'Start reading'}</span>
               <span className="ed-serif sx-resume-title mt-1 block">{next.title}</span>
             </span>
-            <span className="ed-mono ed-muted shrink-0 text-[12px]">
+            <span className="sx-meta shrink-0">
               {read} of {all.length} read
             </span>
             <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
@@ -99,8 +98,8 @@ function Book({ chapters, kicker, aside }: { chapters: BookChapter[]; kicker: st
         {chapters.map((c) => (
           <section key={c.id} id={`book-${c.id}`} data-ch={c.id} className="sx-chapter" aria-labelledby={`book-h-${c.id}`}>
             <h2 id={`book-h-${c.id}`} className="sx-chapter-h">
-              <span className="ed-serif-numeral sx-chapter-num" aria-hidden="true">
-                {roman(c.n)}
+              <span className="sx-chapter-num" aria-hidden="true">
+                {c.n}
               </span>
               <span className="sr-only">Chapter {c.n}: </span>
               <span className="ed-serif">{c.title}</span>
@@ -110,14 +109,14 @@ function Book({ chapters, kicker, aside }: { chapters: BookChapter[]; kicker: st
               {c.lessons.map((l, i) => {
                 const body = (
                   <>
-                    <span className="ed-mono ed-muted sx-lesson-no">
+                    <span className="sx-lesson-no">
                       {c.n}.{i + 1}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="ed-ui block">{l.title}</span>
                       {l === next && <span className="ed-caption sx-next mt-0.5 block">Next up</span>}
                     </span>
-                    {l.note ? <span className="ed-mono ed-muted text-[12px]">{l.note}</span> : l.minutes ? <span className="ed-mono ed-muted text-[12px]">{fmtMinutes(l.minutes)}</span> : null}
+                    {l.note ? <span className="sx-meta">{l.note}</span> : l.minutes ? <span className="sx-meta">{fmtMinutes(l.minutes)}</span> : null}
                     <span className="sx-lesson-state">
                       {l.done ? (
                         <span className="sx-done" title="Read">

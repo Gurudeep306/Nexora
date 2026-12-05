@@ -72,13 +72,19 @@
     outline-offset: 2px;
   }
   .sx-toc-num {
-    width: 1.75rem;
+    width: 1.5rem;
     flex-shrink: 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-style: normal;
-    font-size: 0.75rem;
+    font-size: 12.5px;
     font-variant-numeric: tabular-nums;
-    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  /* Counts and reading times: quiet tabular figures in the interface face. */
+  .sx-meta {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
   }
 
@@ -112,12 +118,12 @@
     letter-spacing: -0.02em;
   }
   .sx-chapter-num {
-    min-width: 1.75rem;
-    font-family: var(--font-mono);
+    min-width: 1.5rem;
+    font-family: var(--font-body);
     font-style: normal;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
   }
 
@@ -167,8 +173,8 @@
   .sx-lesson-no {
     width: 2.5rem;
     flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
     font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
   }
@@ -178,7 +184,6 @@
     justify-content: flex-end;
     align-items: center;
     flex-shrink: 0;
-    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
   }
@@ -192,20 +197,24 @@
     color: var(--color-state-success);
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-state-success) 40%, transparent);
   }
+  /* "Next up": a small accent dot and quiet text, not a shouting badge. */
   .sx-next {
     display: inline-flex !important;
     align-items: center;
-    margin-top: 0.25rem;
-    padding: 0.0625rem 0.4375rem;
-    border-radius: 5px;
-    background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
-    color: var(--color-accent-brand);
-    font-family: var(--font-mono);
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+    font-family: var(--font-body);
     font-style: normal;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--color-accent-brand);
+  }
+  .sx-next::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
   }
 
   /* Subject header progress bar */

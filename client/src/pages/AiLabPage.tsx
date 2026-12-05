@@ -103,7 +103,7 @@ export default function AiLabPage() {
         ))}
       </nav>
       <section aria-labelledby="gen-h" className="space-y-3 border-t border-border pt-6">
-        <p className="m-0 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Generated from the computation</p>
+        <p className="m-0 text-[13px] font-medium text-text-muted">Generated from the computation</p>
         <h2 id="gen-h" className="m-0 text-xl font-semibold text-text-primary">
           Write the model once; the scene builds itself
         </h2>
@@ -121,7 +121,7 @@ export default function AiLabPage() {
         )
       })}
       <section aria-labelledby="kits-h" className="space-y-3 border-t border-border pt-6">
-        <p className="m-0 text-[11px] font-semibold tracking-wider text-text-muted uppercase">The library</p>
+        <p className="m-0 text-[13px] font-medium text-text-muted">The library</p>
         <h2 id="kits-h" className="m-0 text-xl font-semibold text-text-primary">
           What every course can use
         </h2>
@@ -141,7 +141,7 @@ export default function AiLabPage() {
         </dl>
       </section>
       <section aria-labelledby="demos-h" className="space-y-3 border-t border-border pt-6">
-        <p className="m-0 text-[11px] font-semibold tracking-wider text-text-muted uppercase">One scene per kit</p>
+        <p className="m-0 text-[13px] font-medium text-text-muted">One scene per kit</p>
         <h2 id="demos-h" className="m-0 text-xl font-semibold text-text-primary">
           Every kit at work
         </h2>
@@ -153,14 +153,14 @@ export default function AiLabPage() {
         const spec = make()
         return (
           <section key={spec.title} aria-label={spec.title} className="space-y-2">
-            <p className="m-0 text-[11px] font-semibold tracking-wider text-text-muted uppercase">{kit}</p>
+            <p className="m-0 text-[13px] font-medium text-text-muted">{kit}</p>
             <h3 className="m-0 text-[17px] font-semibold text-text-primary">{spec.title}</h3>
             <Stage spec={spec} />
           </section>
         )
       })}
       <section aria-labelledby="stage-h" className="space-y-3 border-t border-border pt-6">
-        <p className="m-0 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Nexora Stage · one engine for 2D and 3D</p>
+        <p className="m-0 text-[13px] font-medium text-text-muted">Nexora Stage · one engine for 2D and 3D</p>
         <h2 id="stage-h" className="m-0 text-xl font-semibold text-text-primary">
           From the page into depth
         </h2>
@@ -179,7 +179,7 @@ export default function AiLabPage() {
       })}
       {SECTIONS.map((s) => (
         <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="space-y-3 border-t border-border pt-6">
-          <p className="m-0 text-[11px] font-semibold tracking-wider text-text-muted uppercase">{s.topic}</p>
+          <p className="m-0 text-[13px] font-medium text-text-muted">{s.topic}</p>
           <h2 id={`${s.id}-h`} className="m-0 text-xl font-semibold text-text-primary">
             {s.title}
           </h2>
