@@ -8,6 +8,7 @@
   max-width: 1280px;
   margin: 0 auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -66,6 +67,7 @@
 /* ── Top 12-Col Hero Row (8:4 Split) ── */
 .pf-hero-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   align-items: stretch;
 }
@@ -78,6 +80,7 @@
 .pf-hero-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   justify-content: space-between;
   overflow: hidden;
 }
@@ -204,12 +207,14 @@
 /* Integrated Bottom Social Metric Footer Strip */
 .pf-hero-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--color-border);
   background: color-mix(in oklab, var(--color-bg-app) 55%, var(--color-bg-surface));
 }
 .pf-strip-cell {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
   align-items: baseline;
   justify-content: center;
   gap: 0.4rem;
@@ -221,6 +226,11 @@
 }
 .pf-strip-cell:last-child {
   border-right: 0;
+}
+@media (min-width: 640px) {
+  .pf-hero-strip {
+    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  }
 }
 button.pf-strip-cell {
   cursor: pointer;
@@ -765,8 +775,8 @@ button.pf-strip-cell:hover:not(:disabled) {
   border-color: color-mix(in oklab, var(--color-accent-brand) 32%, var(--color-border));
   background: color-mix(in oklab, var(--color-accent-brand) 4%, var(--color-bg-surface));
 }
-.pf-milestone.is-locked {
-  opacity: 0.78;
+.pf-milestone.is-locked .pf-milestone-icon {
+  opacity: 0.6;
 }
 .pf-milestone-icon {
   display: grid;

@@ -219,7 +219,7 @@ function RadialOverview() {
       }
       actions={
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => setPaletteOpen(true)} aria-label="Search curriculum">
+          <Button variant="outline" size="sm" onClick={() => setPaletteOpen(true)} aria-label="Jump: search the curriculum">
             <Search className="size-3.5" />
             Jump
           </Button>
