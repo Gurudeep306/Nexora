@@ -19,10 +19,13 @@
 .pf-panel {
   position: relative;
   border-radius: 14px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 [data-mode='light'] :is(.pf-hero-card, .pf-rank-card, .pf-kpi, .pf-panel) {
@@ -146,8 +149,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-app);
+  background-color: var(--color-bg-app);
   font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
@@ -310,7 +316,10 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-app);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-app);
   font-size: 12px;
   color: var(--color-text-secondary);
 }
@@ -327,8 +336,11 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 7px;
-  background: transparent;
+  background-color: transparent;
   font-size: 12px;
   font-weight: 500;
   color: var(--color-text-secondary);
@@ -366,8 +378,11 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -396,10 +411,13 @@ button.pf-strip-cell:hover:not(:disabled) {
   position: absolute;
   inset: 0;
   border-radius: 7px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   z-index: 0;
 }
 .pf-tab > *:not(.pf-tab-bg) {
@@ -556,8 +574,11 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-app);
+  background-color: var(--color-bg-app);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-text-secondary);
@@ -696,8 +717,11 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-app);
+  background-color: var(--color-bg-app);
 }
 .pf-seg button {
   padding: 0.18rem 0.5rem;
@@ -729,8 +753,11 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 9px;
-  background: var(--color-bg-app);
+  background-color: var(--color-bg-app);
   transition: border-color 140ms ease;
 }
 .pf-judge-card:hover {
@@ -799,8 +826,11 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-app);
+  background-color: var(--color-bg-app);
   transition: border-color 140ms ease;
 }
 .pf-milestone.is-earned {
@@ -820,7 +850,10 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface);
   color: var(--color-text-muted);
 }
 .pf-milestone.is-earned .pf-milestone-icon {
@@ -1001,8 +1034,11 @@ button.pf-strip-cell:hover:not(:disabled) {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-app);
+  background-color: var(--color-bg-app);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-text-secondary);

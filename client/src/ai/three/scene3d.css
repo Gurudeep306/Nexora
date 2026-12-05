@@ -7,8 +7,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 12px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   overflow: hidden;
 }
 .ai3d-view {
@@ -48,7 +51,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: color-mix(in oklab, var(--color-bg-surface) 84%, transparent);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: color-mix(in oklab, var(--color-bg-surface) 84%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 11px;
@@ -85,7 +91,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface-2);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 12px;
   font-weight: 600;
@@ -162,10 +171,13 @@
   line-height: 1.2;
   white-space: nowrap;
   color: var(--color-text-primary);
-  background: color-mix(in oklab, var(--color-bg-surface) 88%, transparent);
+  background-color: color-mix(in oklab, var(--color-bg-surface) 88%, transparent);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   padding: 2px 6px;
   border-radius: 5px;
   pointer-events: none;
@@ -181,8 +193,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   overflow: hidden;
 }
 .ai3d-speed button {
@@ -253,10 +268,13 @@
   line-height: 1.35;
   white-space: pre-line;
   color: var(--color-text-primary);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
   pointer-events: none;
   font-variant-numeric: tabular-nums;
@@ -299,10 +317,13 @@
   font-size: 12px;
   line-height: 1.45;
   color: var(--color-text-primary);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 8px;
   pointer-events: none;
   user-select: none;

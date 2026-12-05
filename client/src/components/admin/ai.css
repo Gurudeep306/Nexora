@@ -26,7 +26,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface-2);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface-2);
 }
 .ai-field {
   display: flex;
@@ -45,7 +48,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13.5px;
 }
@@ -69,7 +75,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13px;
   font-weight: 500;
@@ -125,7 +134,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 12.5px;
   line-height: 1.4;
@@ -287,8 +299,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--radius-card);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .vstt-item.is-off {
   opacity: 0.72;

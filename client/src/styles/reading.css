@@ -121,8 +121,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 5px;
-  background: var(--read-code-bg);
+  background-color: var(--read-code-bg);
   color: var(--read-ink);
 }
 .nx-read pre {
@@ -133,8 +136,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--read-code-bg);
+  background-color: var(--read-code-bg);
   color: var(--read-ink);
   overflow-x: auto;
 }
@@ -179,9 +185,12 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-left: 3px solid var(--read-rule-strong);
   border-radius: 8px;
-  background: color-mix(in oklab, var(--color-bg-surface) 75%, transparent);
+  background-color: color-mix(in oklab, var(--color-bg-surface) 75%, transparent);
 }
 .nx-aside[data-tone='accent'] {
   border-color: color-mix(in oklab, var(--read-accent) 24%, var(--read-rule));
@@ -250,8 +259,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono);
   font-size: 0.78em;
   font-variant-numeric: tabular-nums;

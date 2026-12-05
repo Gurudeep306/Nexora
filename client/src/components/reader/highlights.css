@@ -134,8 +134,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-field);
+  background-color: var(--color-bg-field);
   color: var(--color-text-primary);
   font-family: var(--font-body);
   font-size: 14px;

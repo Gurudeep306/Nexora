@@ -99,7 +99,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--cs-card);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--cs-card);
   font: 500 13px/1 var(--cs-mono);
   color: var(--cs-muted);
 }
@@ -135,8 +138,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-control-radius, 6px);
-  background: var(--cs-card);
+  background-color: var(--cs-card);
   color: var(--cs-ink);
   font: 500 13.5px/1 var(--cs-sans);
   text-decoration: none;
@@ -209,8 +215,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-control-radius, 6px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   font: 500 13.5px/1 var(--font-body);
   text-decoration: none;

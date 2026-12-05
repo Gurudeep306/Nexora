@@ -402,9 +402,12 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
 }
 @media (min-width: 640px) {
   .pf-stage {
@@ -423,11 +426,14 @@
 }
 .pf-stage-top .pf-actions {
   padding: 4px 6px !important;
-  background: color-mix(in oklab, var(--color-bg-surface) 88%, transparent);
+  background-color: color-mix(in oklab, var(--color-bg-surface) 88%, transparent);
   backdrop-filter: blur(10px);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 8px;
 }
 .pf-stage-row {
@@ -440,21 +446,27 @@
 .pf-stage-pic {
   flex-shrink: 0;
   border-radius: 14px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   padding: 3px;
 }
 .pf-stage-note {
   flex: 1 1 18rem;
   max-width: 30rem;
   padding: 14px 16px;
-  background: color-mix(in oklab, var(--color-bg-surface) 92%, transparent);
+  background-color: color-mix(in oklab, var(--color-bg-surface) 92%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
 }
 .pf-stage-note > :first-child {
@@ -502,8 +514,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   font-family: var(--font-body);
   font-size: 11.5px;
   font-weight: 500;

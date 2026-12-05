@@ -47,8 +47,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   font-size: 0.875rem;
   line-height: 1;
   color: var(--color-text-secondary);
@@ -86,8 +89,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--color-text-secondary);
@@ -147,8 +153,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .sm-label {
   margin: 0 0 6px;

@@ -39,8 +39,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 6px;
-    background: var(--color-bg-surface-2);
+    background-color: var(--color-bg-surface-2);
     color: var(--color-text-primary);
     font-family: var(--font-mono);
     font-size: 12px;
@@ -265,8 +268,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 6px;
-    background: var(--color-bg-surface-2);
+    background-color: var(--color-bg-surface-2);
     font-family: var(--font-body);
     font-size: 0.75rem;
     font-weight: 500;
@@ -288,8 +294,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     overflow: hidden;
   }
   @media (min-width: 1280px) {
@@ -371,8 +380,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
   }
   .desk-weather-word {
     margin-top: 0.375rem;
@@ -549,8 +561,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
   }
   .desk-story-head {
     display: flex;
@@ -587,8 +602,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
   }
   .desk-wire-cols {
     display: grid;

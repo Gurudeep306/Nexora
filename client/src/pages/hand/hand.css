@@ -176,8 +176,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-app);
+  background-color: var(--color-bg-app);
 }
 .hw-menu-k {
   margin: 0 0 8px;
@@ -450,8 +453,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--kit-card-radius-sm, 8px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .hw-shot-img {
   display: grid;

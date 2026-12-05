@@ -70,8 +70,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     transition:
       border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
       background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -119,8 +122,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     overflow: hidden;
   }
   @media (min-width: 1024px) {
@@ -181,8 +187,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     overflow: hidden;
   }
   .lh-more .lh-row {
@@ -202,8 +211,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 5px;
-    background: var(--color-bg-surface-2);
+    background-color: var(--color-bg-surface-2);
     font-family: var(--font-mono);
     font-size: 11px;
     font-style: normal;

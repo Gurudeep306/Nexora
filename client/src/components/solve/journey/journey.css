@@ -89,7 +89,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--jr-paper);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--jr-paper);
   font-family: var(--jr-mono);
   font-size: 10.5px;
   font-weight: 600;
@@ -155,8 +158,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--jr-paper);
+  background-color: var(--jr-paper);
   min-width: 0;
   overflow: hidden;
 }
@@ -287,8 +293,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--jr-surface-2);
+  background-color: var(--jr-surface-2);
 }
 
 .jr-token code {
@@ -414,8 +423,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--jr-surface-2);
+  background-color: var(--jr-surface-2);
   color: var(--jr-ink);
   font-size: 12.5px;
   font-weight: 500;
@@ -462,8 +474,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--jr-surface-2);
+  background-color: var(--jr-surface-2);
 }
 
 .jr-seg button {

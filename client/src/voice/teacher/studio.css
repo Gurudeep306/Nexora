@@ -28,8 +28,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-card-radius, 1rem);
-    background: color-mix(in oklab, var(--color-text-primary) 3%, var(--color-bg-surface));
+    background-color: color-mix(in oklab, var(--color-text-primary) 3%, var(--color-bg-surface));
     overflow: hidden;
   }
   @media (max-width: 959px) {
@@ -137,7 +140,10 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
-    background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
   }
   span.tch-card-face { display: grid; place-items: center; color: var(--color-text-muted); }
 }

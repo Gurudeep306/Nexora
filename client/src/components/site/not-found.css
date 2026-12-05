@@ -31,7 +31,10 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
-    background: var(--color-bg-surface);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: var(--color-bg-surface);
   }
   .nf-cells {
     display: grid;
@@ -49,8 +52,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 6px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;

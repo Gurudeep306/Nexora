@@ -4,6 +4,7 @@ import { Button } from '@/components/ui'
 import { useTheme } from '@/context/ThemeContext'
 import { DEFAULT_LOOK } from '@/theme/look'
 import { MakeItYours } from '@/components/look/MakeItYours'
+import { BoxTexture } from '@/components/look/BoxTexture'
 import { cn } from '@/lib/utils'
 import '@/components/look/theme-centre.css'
 
@@ -76,7 +77,7 @@ export default function ThemeCentrePage() {
                 <Sun className="size-4 text-[var(--color-accent-brand)]" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-semibold text-[var(--color-text-primary)]">Light Mode</p>
-                  <p className="text-xs text-[var(--color-text-secondary)]">Crisp pearl canvas, pure white cards, 1px hairlines</p>
+                  <p className="text-xs text-[var(--color-text-secondary)]">Cool blue-white page, white cards with soft depth</p>
                 </div>
               </div>
               {preferredMode === 'light' && <Check className="size-4 text-[var(--color-accent-brand)]" aria-hidden="true" />}
@@ -117,7 +118,7 @@ export default function ThemeCentrePage() {
                 <Moon className="size-4 text-[var(--color-accent-brand)]" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-semibold text-[var(--color-text-primary)]">Dark Mode</p>
-                  <p className="text-xs text-[var(--color-text-secondary)]">Deep obsidian surfaces, specular top-edge highlights</p>
+                  <p className="text-xs text-[var(--color-text-secondary)]">Deep blue-slate page, solid lit cards</p>
                 </div>
               </div>
               {preferredMode === 'dark' && <Check className="size-4 text-[var(--color-accent-brand)]" aria-hidden="true" />}
@@ -125,6 +126,8 @@ export default function ThemeCentrePage() {
           </button>
         </div>
       </section>
+
+      <BoxTexture />
 
       <MakeItYours />
     </div>

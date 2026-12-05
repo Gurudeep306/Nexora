@@ -131,8 +131,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     overflow: hidden;
   }
   .sx-lessons > li + li {
@@ -275,8 +278,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: 10px;
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     color: var(--color-text-primary);
     text-decoration: none;
     transition:

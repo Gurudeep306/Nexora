@@ -57,8 +57,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-field, var(--color-bg-surface-2));
+  background-color: var(--color-bg-field, var(--color-bg-surface-2));
   color: var(--color-text-primary);
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 12.5px;
@@ -74,8 +77,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 5px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   color: var(--color-text-primary);
 }
 
@@ -133,9 +139,12 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 8px;
   margin: 0.5em 0;
-  background: #fff;
+  background-color: #fff;
   cursor: zoom-in;
 }
 
@@ -180,7 +189,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface);
 }
 
 .stmt-away-icon {
@@ -191,8 +203,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   color: var(--color-text-secondary);
 }
 

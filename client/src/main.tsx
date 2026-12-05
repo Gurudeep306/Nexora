@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { MotionConfig } from 'motion/react'
 import { createRoot } from 'react-dom/client'
 import { startSurfaceLight } from './components/effects/surfaceLight'
+import { applyBoxTexture } from './theme/boxTexture'
 // Self-hosted default typefaces (no third-party font requests). Any other
 // font the user picks is loaded on demand — see theme/fontLoaders.ts.
 import '@fontsource-variable/geist'
@@ -37,7 +38,9 @@ void loadCodeFont(document.documentElement.dataset.codeFont ?? '')
 
 initFaviconFx()
 
-// Solid boxes answer the cursor: a soft light and a hover glare.
+// Solid boxes answer the cursor (a soft light and a hover glare) and carry
+// the chosen moving texture.
+applyBoxTexture()
 startSurfaceLight()
 
 createRoot(document.getElementById('root')!).render(

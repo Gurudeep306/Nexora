@@ -91,7 +91,10 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
-    background: var(--color-bg-app);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: var(--color-bg-app);
     color: var(--color-text-muted);
     flex-shrink: 0;
   }
@@ -110,8 +113,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-card-radius, 12px);
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     color: var(--color-text-primary);
     overflow: hidden;
     transition: border-color 0.15s;
@@ -513,8 +519,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-card-radius, 12px);
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     color: var(--color-text-primary);
     font-size: 13.5px;
     line-height: 1.45;
@@ -613,7 +622,10 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
-    background: var(--color-bg-surface);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: var(--color-bg-surface);
     flex-wrap: wrap;
     justify-content: center;
     max-width: calc(100% - 32px);
@@ -857,8 +869,11 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-card-radius, 12px);
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
   }
   .ex-tablet-qr {
     width: 100%;

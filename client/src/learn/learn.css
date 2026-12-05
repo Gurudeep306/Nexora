@@ -264,7 +264,7 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 .md li::marker { color: var(--color-accent-brand); }
 .md blockquote { border-left: 3px solid var(--color-accent-brand); padding: 0.2em 0 0.2em 1em; color: var(--color-text-primary); font-style: italic; }
 .md hr { border: 0; border-top: 1px solid var(--color-border); margin: 2em 0; }
-.md-pre { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--color-background); border: 1px solid transparent; box-shadow: var(--ui-solid); background-image: var(--ui-grain); font: 13px/1.65 var(--font-mono); color: var(--color-text-secondary); overflow-x: auto; white-space: pre; }
+.md-pre { margin: 0; padding: 12px 14px; border-radius: 12px; background-color: var(--color-background); border: 1px solid transparent; box-shadow: var(--ui-solid); background-image: var(--ui-grain); background-position: var(--ui-grain-pos); background-size: var(--ui-grain-size); background-repeat: var(--ui-grain-repeat); font: 13px/1.65 var(--font-mono); color: var(--color-text-secondary); overflow-x: auto; white-space: pre; }
 .md-display { overflow-x: auto; padding: 4px 0; color: var(--color-text-primary); }
 /* $$…$$ written inside a sentence: still shown as its own centred line. */
 .md-display-inline { display: block; }
@@ -511,7 +511,10 @@ html.dark .gate-figure img {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: color-mix(in oklab, var(--color-bg-surface-2) 60%, transparent);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: color-mix(in oklab, var(--color-bg-surface-2) 60%, transparent);
 }
 .gate-option-right { border-color: var(--color-state-success); background: color-mix(in oklab, var(--color-state-success) 12%, var(--color-bg-surface-2)); }
 .gate-option-label {
@@ -525,10 +528,13 @@ html.dark .gate-figure img {
 /* Gate Filter Panel Enhancements */
 .gate-filter-panel {
   border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
 }
 
 .gate-preset-chip {
@@ -536,10 +542,13 @@ html.dark .gate-figure img {
   padding: 5px 12px; border-radius: var(--kit-control-radius, 6px); cursor: pointer;
   font-size: 12px; font-weight: 600;
   color: var(--color-text-secondary);
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
 }
@@ -558,10 +567,13 @@ html.dark .gate-figure img {
 .gate-domain-box {
   border-radius: var(--kit-card-radius-sm, 8px);
   padding: 12px 14px;
-  background: color-mix(in oklab, var(--color-bg-surface-2) 65%, transparent);
+  background-color: color-mix(in oklab, var(--color-bg-surface-2) 65%, transparent);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   transition: border-color 150ms;
 }
 .gate-domain-box:hover {
@@ -692,10 +704,13 @@ html.dark .gate-figure img {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 13px;
   color: var(--color-text-primary);
-  background: transparent;
+  background-color: transparent;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
   padding: 0.3rem 0.5rem;
   resize: vertical;
@@ -746,8 +761,11 @@ html.dark .gate-figure img {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: var(--radius-lg, 12px);
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   transition: border-color 0.15s;
 }
 .pl-card:hover {

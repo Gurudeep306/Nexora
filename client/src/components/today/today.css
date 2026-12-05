@@ -37,7 +37,10 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
-    background: var(--color-bg-surface);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: var(--color-bg-surface);
   }
   @media (min-width: 768px) {
     .today-spread {
@@ -260,7 +263,10 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
-    background: var(--color-bg-surface);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: var(--color-bg-surface);
     transition: border-color var(--dur-fast) var(--ease-standard);
   }
   .today-room:hover {
@@ -420,7 +426,10 @@
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
-    background: var(--color-bg-surface);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
+    background-color: var(--color-bg-surface);
     overflow: hidden;
     transition: border-color var(--dur-fast) var(--ease-standard);
   }
@@ -519,8 +528,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   transition: border-color var(--dur-fast) var(--ease-standard);
 }
 .today-pick:hover {
@@ -649,8 +661,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
 }
 .today-live figcaption {
   margin-bottom: 0.5rem;

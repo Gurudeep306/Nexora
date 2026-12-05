@@ -290,10 +290,13 @@
   margin: 0.25em 0;
 }
 .statement-html pre {
-  background: var(--color-background);
+  background-color: var(--color-background);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 0.4rem;
   padding: 0.6rem 0.75rem;
   font-family: var(--font-mono);

@@ -65,7 +65,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface);
   color: var(--color-text-primary) !important;
   font-size: 13px;
   font-weight: 500;
@@ -350,7 +353,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface-2);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface-2);
   --viz-subject: var(--notes-subject-ink, var(--color-accent-brand));
 }
 .nh-thumb .nxv-svg {
@@ -432,7 +438,10 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
-  background: var(--color-bg-surface);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-color: var(--color-bg-surface);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-text-secondary) !important;

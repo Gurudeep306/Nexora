@@ -38,8 +38,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -85,8 +88,11 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .hc-box + .hc-box {
   margin-top: 12px;
@@ -114,9 +120,12 @@
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-left: 2px solid var(--color-state-warning);
   border-radius: 8px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   font-size: 13px;
   color: var(--color-text-primary);
 }
@@ -191,8 +200,11 @@ a.hc-title:hover {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-field);
+  background-color: var(--color-bg-field);
   font-family: var(--font-mono);
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
@@ -342,8 +354,11 @@ a.hc-title:hover {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 8px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   cursor: pointer;
   transition:
     border-color var(--dur-fast) var(--ease-standard),
@@ -395,8 +410,11 @@ a.hc-title:hover {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
 }
 .hc-opt {
   display: grid;
@@ -421,8 +439,11 @@ a.hc-title:hover {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
   overflow: hidden;
 }
 .hc-fig img {
@@ -442,8 +463,11 @@ a.hc-title:hover {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 
 /* ── Share ── */
@@ -460,8 +484,11 @@ a.hc-title:hover {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background-color: var(--color-bg-surface-2);
   font-family: var(--font-mono);
   font-size: 12.5px;
 }
@@ -509,8 +536,11 @@ a.hc-title:hover {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .hc-table-wrap:focus-visible {
   outline: 2px solid var(--color-focus);
@@ -651,9 +681,12 @@ a.hc-title:hover {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
   background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
   border-left: 2px solid var(--color-border-strong);
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background-color: var(--color-bg-surface);
 }
 .hc-review-q[data-tone='success'] {
   border-left-color: var(--color-state-success);

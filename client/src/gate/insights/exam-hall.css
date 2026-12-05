@@ -6,10 +6,13 @@
 @layer components {
   /* ── panels ── */
   .gp {
-    background: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-card-radius, 0.75rem);
   }
   .gp-title {
@@ -85,10 +88,13 @@
     align-items: center;
     gap: 2px;
     padding: 2px;
-    background: var(--color-bg-surface-2);
+    background-color: var(--color-bg-surface-2);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-control-radius, 0.375rem);
   }
   .gseg-btn {
@@ -124,10 +130,13 @@
 
   /* ── empty states: calm stepped surface card ── */
   .gempty {
-    background: var(--color-bg-surface-2);
+    background-color: var(--color-bg-surface-2);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
     background-image: var(--ui-grain);
+    background-position: var(--ui-grain-pos);
+    background-size: var(--ui-grain-size);
+    background-repeat: var(--ui-grain-repeat);
     border-radius: var(--kit-card-radius-sm, 0.5rem);
   }
 
