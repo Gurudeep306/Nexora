@@ -40,6 +40,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     background-color: var(--color-bg-surface);
   }
   @media (min-width: 768px) {
@@ -266,6 +267,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     background-color: var(--color-bg-surface);
     transition: border-color var(--dur-fast) var(--ease-standard);
   }
@@ -429,6 +431,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     background-color: var(--color-bg-surface);
     overflow: hidden;
     transition: border-color var(--dur-fast) var(--ease-standard);
@@ -531,6 +534,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface);
   transition: border-color var(--dur-fast) var(--ease-standard);
@@ -664,6 +668,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--color-bg-surface-2);
 }

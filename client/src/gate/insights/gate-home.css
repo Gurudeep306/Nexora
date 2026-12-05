@@ -137,6 +137,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
   }
   .gh-plan-head {
     display: flex;
@@ -186,6 +187,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     background-color: var(--color-bg-surface-2);
     font-family: var(--font-mono);
     font-size: 11px;
@@ -239,6 +241,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     overflow: hidden;
   }
   @media (min-width: 1024px) {
@@ -520,6 +523,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     background-color: var(--color-bg-surface);
     font-size: 12px;
     font-weight: 500;

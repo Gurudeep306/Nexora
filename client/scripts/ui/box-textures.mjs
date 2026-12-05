@@ -1,151 +1,137 @@
 #!/usr/bin/env node
 /*
-  The box texture pack (owner's choice, 2026-12): five textures, the same set
-  in dark and light, chosen separately for each mode in Appearance → Box
-  texture. Minimal and precise: faint, hand-placed marks inside every box.
+  Box materials (owner's spec, 2026-12: docs/ui/surface-materials.md, from the
+  owner's "Dual-theme website surface & box texture research").
 
-    snow      soft specks
-    sand      fine grains
-    crystals  small six-armed ice crystals
-    glass     fine cracks of broken glass round two impact points
-    still     grain only
+  Eight paired materials, each with a dark and a light variant tuned to its
+  own optics: dark surfaces take texture at 2-5% with soft-light, light
+  surfaces at about 0.45x that with multiply, so dark never looks flat and
+  light never looks dusty. Every texture is made in code with SVG filters
+  (fractal turbulence, and diffuse or specular lighting for relief); no
+  photographs, no hand-drawn marks.
 
-  All are static: a moving texture restyled the whole page several times a
-  second and was felt as lag. Motion lives only in each page's featured box
-  (FeatureFx). Every texture sits on fractal grain (the CSS-Tricks
-  "grainy gradients" technique) and, in dark, a soft top light.
+    frost     powdery frost grain + overhead skylight sheen          3.5% / 1.5%
+    glass     smoked / milky glass: refraction band + bright bevel   (fill feel)
+    sand      lit mineral micro-relief (baseFrequency 1.45)          4.0% / 1.8%
+    marble    honed stone, whisper veins (lit turbulence)            3.5% / 1.6%
+    metal     anodized hairline brush + specular sheen               4.0% / 1.8%
+    linen     4px cross-weave + micro grain                          3.0% / 1.4%
+    blueprint 16px engineering dots, fading from the top             5.0% / 2.8%
+    ceramic   smooth tonal lift + whisper grain                      1.5% / 0.8%
 
   Every solid box paints background-image: var(--ui-grain) with the matching
-  --ui-grain-pos / -size / -repeat. Writes src/styles/box-textures.css.
-  Run:  node scripts/ui/box-textures.mjs
+  --ui-grain-pos / -size / -repeat / -blend. The choice is per mode, in
+  Appearance → Box material (<html data-mat-dark data-mat-light>).
+  Writes src/styles/box-textures.css. Run: node scripts/ui/box-textures.mjs
 */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
+// The research's opacities (1-5%) are for full-page use; inside boxes they
+// read as plain, so every texture is drawn at VIS times that strength.
+const VIS = 3
 const OUT = path.resolve(here, '../../src/styles/box-textures.css')
 
 const uri = (svg) => `url("data:image/svg+xml,${encodeURIComponent(svg.replace(/\s+/g, ' ').trim()).replace(/'/g, '%27')}")`
 const svg = (w, h, body) => uri(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${body}</svg>`)
 
-// A seeded spread, so every build draws the same marks.
-function rng(seed) {
-  let s = seed
-  return () => (s = (s * 16807) % 2147483647) / 2147483647
-}
-const f = (n) => +n.toFixed(1)
+// Grey noise whose alpha is the given strength (the texture's opacity).
+const grain = (freq, octaves, a, seed = 3) =>
+  svg(200, 200, `<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='${octaves}' seed='${seed}' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0' intercept='${Math.min(1, a * VIS)}'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#n)'/>`)
 
-function snow(c) {
-  const r = rng(7)
-  return svg(240, 320, Array.from({ length: 11 }, () => {
-    const k = r()
-    return `<circle cx='${f(r() * 240)}' cy='${f(r() * 320)}' r='${(0.7 + k * 0.8).toFixed(2)}' fill='${c}' fill-opacity='${(0.2 + k * 0.38).toFixed(2)}'/>`
-  }).join(''))
-}
-function sand(c) {
-  const r = rng(13)
-  return svg(240, 320, Array.from({ length: 16 }, () => {
-    const k = r()
-    return `<rect x='${f(r() * 240)}' y='${f(r() * 320)}' width='0.9' height='${(1.4 + k * 1.4).toFixed(2)}' rx='0.45' fill='${c}' fill-opacity='${(0.16 + k * 0.3).toFixed(2)}' transform='rotate(${f(r() * 40 - 20)})'/>`
-  }).join(''))
-}
-// A six-armed crystal: three strokes through the centre with a pair of
-// small branches on each arm.
-function crystal(x, y, size, c, a) {
-  const arms = [0, 60, 120]
-  const b = size * 0.45
-  const branch = `<path d='M0 ${-size * 0.55} l${-b * 0.5} ${-b * 0.5} M0 ${-size * 0.55} l${b * 0.5} ${-b * 0.5} M0 ${size * 0.55} l${-b * 0.5} ${b * 0.5} M0 ${size * 0.55} l${b * 0.5} ${b * 0.5}'/>`
-  return `<g transform='translate(${f(x)} ${f(y)})' stroke='${c}' stroke-opacity='${a}' stroke-width='0.7' stroke-linecap='round' fill='none'>${arms
-    .map((d) => `<g transform='rotate(${d})'><path d='M0 ${-size} V${size}'/>${branch}</g>`)
-    .join('')}</g>`
-}
-function crystals(c) {
-  const r = rng(29)
-  return svg(280, 280, Array.from({ length: 5 }, () => crystal(16 + r() * 248, 16 + r() * 248, 3.5 + r() * 4.5, c, (0.22 + r() * 0.2).toFixed(2))).join(''))
-}
-// Broken glass: from two impact points, jagged radial cracks, and short
-// rings of crack joining them, with a faint light edge beside each crack.
-function glass(c, light) {
-  const r = rng(41)
-  const W = 420
-  const H = 420
-  const parts = []
-  for (const [cx, cy] of [
-    [120, 140],
-    [310, 300],
-  ]) {
-    const n = 7
-    const ends = []
-    for (let i = 0; i < n; i++) {
-      const ang = (i / n) * Math.PI * 2 + r() * 0.5
-      const len = 70 + r() * 110
-      let x = cx
-      let y = cy
-      let d = `M${cx} ${cy}`
-      const pts = []
-      for (let s = 1; s <= 4; s++) {
-        const t = (len / 4) * s
-        x = cx + Math.cos(ang + (r() - 0.5) * 0.25) * t
-        y = cy + Math.sin(ang + (r() - 0.5) * 0.25) * t
-        d += ` L${f(x)} ${f(y)}`
-        pts.push([x, y])
-      }
-      ends.push(pts)
-      parts.push(`<path d='${d}'/>`)
+// Mineral micro-relief: turbulence lit from the top left, so each grain has
+// a lit and a shaded side (feDiffuseLighting), kept at alpha a.
+const relief = (freq, octaves, scale, a, seed = 7) =>
+  svg(240, 240, `<filter id='r' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='${octaves}' seed='${seed}' stitchTiles='stitch' result='t'/><feDiffuseLighting in='t' surfaceScale='${scale}' lighting-color='#ffffff' diffuseConstant='1.1'><feDistantLight azimuth='225' elevation='52'/></feDiffuseLighting><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0' intercept='${Math.min(1, a * VIS)}'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#r)'/>`)
+
+// Honed stone: the classic SVG marble. Low-frequency turbulence becomes
+// thin contour bands (a table that keeps only narrow slices of its value),
+// which read as fine veins; a light blur softens them like honed stone.
+const marble = (a, ink, seed = 11) =>
+  svg(720, 720, `<filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='turbulence' baseFrequency='0.0035 0.007' numOctaves='5' seed='${seed}' stitchTiles='stitch' result='t'/><feColorMatrix in='t' type='luminanceToAlpha' result='l'/><feComponentTransfer in='l'><feFuncA type='table' tableValues='0 0.9 0 0 0 0.6 0 0 0 0.8 0 0 0 0.5 0 0 0 0.9 0 0 0 0.6 0 0 0 0.8 0'/></feComponentTransfer><feGaussianBlur stdDeviation='0.7' result='v'/><feFlood flood-color='${ink}'/><feComposite in2='v' operator='in'/><feComponentTransfer><feFuncA type='linear' slope='${Math.min(1, a * VIS)}'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#m)'/>`)
+
+// Anodized brush: anisotropic turbulence (long along x) with a specular pass.
+const brushed = (a, seed = 5) =>
+  svg(480, 240, `<filter id='b' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0018 0.9' numOctaves='2' seed='${seed}' stitchTiles='stitch' result='t'/><feSpecularLighting in='t' surfaceScale='1.6' specularConstant='0.9' specularExponent='22' lighting-color='#ffffff'><feDistantLight azimuth='270' elevation='60'/></feSpecularLighting><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0' intercept='${Math.min(1, a * VIS)}'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#b)'/>`)
+
+// Shared overhead light: a soft skylight down from the top edge.
+const sky = (a) => `linear-gradient(180deg, rgb(255 255 255 / ${a}), transparent 42%)`
+
+// [image, position, size, repeat, blend]
+function material(id, dark) {
+  const k = dark ? 1 : 0.45 // light surfaces take ~0.45x the dark opacity
+  const blend = dark ? 'soft-light' : 'multiply'
+  const fine = [grain(0.95, 3, (dark ? 0.04 : 0.018)), '0 0', '200px 200px', 'repeat', blend]
+  switch (id) {
+    case 'frost':
+      return [
+        [sky(dark ? 0.06 : 0.55), '0 0', 'auto', 'no-repeat', 'normal'],
+        [grain(0.82, 4, 0.035 * (dark ? 1 : 0.43)), '0 0', '200px 200px', 'repeat', dark ? 'screen' : blend],
+        fine,
+      ]
+    case 'glass':
+      return [
+        [sky(dark ? 0.08 : 0.7), '0 0', 'auto', 'no-repeat', 'normal'],
+        [`linear-gradient(118deg, transparent 30%, rgb(255 255 255 / ${dark ? 0.07 : 0.55}) 46%, transparent 58%)`, '0 0', 'auto', 'no-repeat', 'normal'],
+        [grain(0.9, 3, dark ? 0.025 : 0.012), '0 0', '200px 200px', 'repeat', blend],
+      ]
+    case 'sand':
+      return [[relief(1.45, 2, 2.6, dark ? 0.08 : 0.055), '0 0', '240px 240px', 'repeat', dark ? 'overlay' : 'multiply'], [sky(dark ? 0.03 : 0.4), '0 0', 'auto', 'no-repeat', 'normal']]
+    case 'marble':
+      return [[marble(dark ? 0.06 : 0.05, dark ? '#c9d2ea' : '#5b6478'), '0 0', '720px 720px', 'repeat', 'normal'], [relief(0.9, 3, 1.2, dark ? 0.02 : 0.01, 9), '0 0', '240px 240px', 'repeat', blend], [sky(dark ? 0.04 : 0.5), '0 0', 'auto', 'no-repeat', 'normal']]
+    case 'metal':
+      return [[brushed(0.04 * k), '0 0', '480px 240px', 'repeat', dark ? 'soft-light' : blend], [sky(dark ? 0.07 : 0.65), '0 0', 'auto', 'no-repeat', 'normal']]
+    case 'linen': {
+      const t = dark ? `rgb(255 255 255 / ${0.03 * VIS})` : `rgb(15 23 42 / ${0.014 * VIS})`
+      return [
+        [`repeating-linear-gradient(0deg, ${t} 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, ${t} 0 1px, transparent 1px 4px)`, '0 0', 'auto', 'repeat', 'normal'],
+        fine,
+      ]
     }
-    // A ring of crack between neighbouring arms, about a third of the way out.
-    for (let i = 0; i < n; i++) {
-      const a = ends[i][1]
-      const b = ends[(i + 1) % n][1]
-      if (r() < 0.75) parts.push(`<path d='M${f(a[0])} ${f(a[1])} L${f((a[0] + b[0]) / 2 + (r() - 0.5) * 8)} ${f((a[1] + b[1]) / 2 + (r() - 0.5) * 8)} L${f(b[0])} ${f(b[1])}'/>`)
+    case 'blueprint': {
+      const d = dark ? `rgb(255 255 255 / ${0.05 * VIS})` : `rgb(51 65 85 / ${0.028 * VIS})`
+      return [
+        // The dots fade out down the box (a wash of the box's own colour over them).
+        [`linear-gradient(180deg, transparent 0%, var(--color-bg-surface) 88%)`, '0 0', 'auto', 'no-repeat', 'normal'],
+        [`radial-gradient(circle at 1px 1px, ${d} 1px, transparent 1.4px)`, '0 0', '16px 16px', 'repeat', 'normal'],
+        fine,
+      ]
     }
+    case 'ceramic':
+      return [
+        [sky(dark ? 0.045 : 0.6), '0 0', 'auto', 'no-repeat', 'normal'],
+        [grain(0.95, 3, dark ? 0.015 : 0.008), '0 0', '200px 200px', 'repeat', blend],
+      ]
   }
-  const lines = parts.join('')
-  return svg(
-    W,
-    H,
-    `<g fill='none' stroke-linejoin='round' stroke-linecap='round'>` +
-      `<g stroke='${light}' stroke-opacity='0.16' stroke-width='0.8' transform='translate(0.6 0.6)'>${lines}</g>` +
-      `<g stroke='${c}' stroke-opacity='0.2' stroke-width='0.6'>${lines}</g></g>`,
-  )
+  throw new Error(id)
 }
-const noise = (rgb, a) =>
-  svg(160, 160, `<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${rgb[0]} 0 0 0 0 ${rgb[1]} 0 0 0 0 ${rgb[2]} 0 0 0 ${a} 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/>`)
 
-// Ink: Radix indigo 4/11 on dark, indigo 9 on light; sand uses Radix sand 11
-// (dark) / bronze 10 (light); glass has a light edge on dark, a white one on light.
-const MODE = {
-  dark: { top: 'linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 45%)', grain: noise([1, 1, 1], 0.05), ink: '#c7d2fe', sand: '#b5b3ad', edge: '#ffffff', glassInk: '#0b0d14' },
-  light: { top: null, grain: noise([0, 0, 0.2], 0.035), ink: '#3e63dd', sand: '#a18072', edge: '#ffffff', glassInk: '#1e2a4a' },
-}
-const TILE = { snow: [240, 320], sand: [240, 320], crystals: [280, 280], glass: [420, 420] }
-// The owner chose React Bits page backgrounds over these drawn marks
-// (components/effects/Backdrop.tsx); boxes keep only the grain.
-export const TEXTURES = ['still']
+export const MATERIALS = ['frost', 'glass', 'sand', 'marble', 'metal', 'linen', 'blueprint', 'ceramic']
 
-function layers(kind, m) {
-  const L = []
-  if (m.top) L.push([m.top, '0 0', 'auto', 'no-repeat'])
-  const img = { snow: () => snow(m.ink), sand: () => sand(m.sand), crystals: () => crystals(m.ink), glass: () => glass(m.glassInk, m.edge) }[kind]
-  if (img) L.push([img(), '0 0', `${TILE[kind][0]}px ${TILE[kind][1]}px`, 'repeat'])
-  L.push([m.grain, '0 0', '160px 160px', 'repeat'])
-  return L
-}
 const decls = (L) =>
   [
     `  --ui-grain: ${L.map((l) => l[0]).join(',\n    ')};`,
     `  --ui-grain-pos: ${L.map((l) => l[1]).join(', ')};`,
     `  --ui-grain-size: ${L.map((l) => l[2]).join(', ')};`,
     `  --ui-grain-repeat: ${L.map((l) => l[3]).join(', ')};`,
+    `  --ui-grain-blend: ${L.map((l) => l[4]).join(', ')};`,
   ].join('\n')
 
 let css = `/* Generated by scripts/ui/box-textures.mjs. Do not edit by hand. */\n`
-// Defaults: light sand, dark snow. Each mode chooses on its own.
-css += `\n:root {\n${decls(layers('still', MODE.light))}\n}\n`
-for (const k of TEXTURES.filter((t) => t !== 'still')) css += `:root[data-box-light='${k}'] {\n${decls(layers(k, MODE.light))}\n}\n`
-css += `:root[data-mode='dark'] {\n${decls(layers('still', MODE.dark))}\n}\n`
-for (const k of TEXTURES.filter((t) => t !== 'still')) css += `:root[data-mode='dark'][data-box-dark='${k}'] {\n${decls(layers(k, MODE.dark))}\n}\n`
-
+// Default: frost in both modes. Each mode chooses on its own.
+css += `\n:root {\n${decls(material('frost', false))}\n}\n`
+for (const m of MATERIALS.filter((x) => x !== 'frost')) css += `:root[data-mat-light='${m}']:not([data-mode='dark']) {\n${decls(material(m, false))}\n}\n`
+css += `:root[data-mode='dark'] {\n${decls(material('frost', true))}\n}\n`
+for (const m of MATERIALS.filter((x) => x !== 'frost')) css += `:root[data-mode='dark'][data-mat-dark='${m}'] {\n${decls(material(m, true))}\n}\n`
+// Samples for Appearance → Box material: each on its own mode's card colour.
+for (const mode of ['dark', 'light']) {
+  for (const m of MATERIALS) {
+    const L = material(m, mode === 'dark')
+    const surface = mode === 'dark' ? '#1b2030' : '#fbfbfd'
+    css += `.mat-swatch[data-mode-s='${mode}'][data-mat='${m}'] {\n  --color-bg-surface: ${surface};\n  background-color: ${surface};\n  background-image: ${L.map((l) => l[0]).join(', ')};\n  background-position: ${L.map((l) => l[1]).join(', ')};\n  background-size: ${L.map((l) => l[2]).join(', ')};\n  background-repeat: ${L.map((l) => l[3]).join(', ')};\n  background-blend-mode: ${L.map((l) => l[4]).join(', ')};\n}\n`
+  }
+}
 fs.writeFileSync(OUT, css)
-console.log(`wrote ${path.relative(process.cwd(), OUT)} (${TEXTURES.length} textures per mode)`)
+console.log(`wrote ${path.relative(process.cwd(), OUT)} (${MATERIALS.length} materials x 2 modes)`)

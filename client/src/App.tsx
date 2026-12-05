@@ -1,4 +1,3 @@
-import BoxLab from './pages/lab/BoxLab'
 import { lazy, Suspense, useEffect } from 'react'
 import { TEACHER_LIVE } from '@/voice/teacher/available'
 import { LegacyGateRedirect } from '@/gate/LegacyGateRedirect'
@@ -201,7 +200,6 @@ export default function App() {
             <Route path="/social" element={<SocialPage />} />
             <Route path="/messages" element={<MessagesPage />} />
             <Route path="/explore" element={<ExplorePage />} />
-            <Route path="/lab/boxes" element={<BoxLab />} />
             <Route path="/live" element={<LiveLobbyPage />} />
             <Route path="/social/post/:id" element={<SocialPostPage />} />
             <Route path="/social/tag/:tag" element={<SocialTagPage />} />

@@ -73,6 +73,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--nxt-node);
   border-radius: 6px;
   padding: 0 34px 0 32px;
@@ -107,6 +108,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--nxt-node-2);
   border-radius: 4px;
   padding: 1px 5px;
@@ -167,6 +169,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--nxt-node);
   border-radius: 6px;
   padding: 0 10px;
@@ -187,6 +190,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--nxt-node);
   border-radius: 7px;
 }
@@ -220,6 +224,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--nxt-node);
   border-radius: 6px;
   padding: 0 10px;
@@ -275,6 +280,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--nxt-node);
   border-radius: 6px;
   padding: 3px 9px 3px 4px;
@@ -488,6 +494,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 6px;
   background-color: var(--nxt-node);
   font: 600 10px/1 var(--nxt-mono);
@@ -691,6 +698,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 8px;
   background-color: var(--nxt-node);
 }
@@ -733,6 +741,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 10px;
   background-color: var(--nxt-node);
   color: var(--nxt-ink);
@@ -805,6 +814,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: none;
   border-radius: 6px;
   font-size: 16px;
@@ -867,6 +877,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--nxt-node);
   border-radius: 6px;
   padding: 6px 11px;
@@ -913,6 +924,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--nxt-node);
   border-radius: 6px;
   padding: 3px 8px 3px 7px;
@@ -1048,6 +1060,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: 4px;
   background-color: var(--color-bg-surface);
   font: 500 11px var(--font-mono, monospace);

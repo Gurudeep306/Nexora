@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { MotionConfig } from 'motion/react'
 import { createRoot } from 'react-dom/client'
-import { applyBackdrop } from './theme/backdrop'
 import { applyTone } from './theme/tone'
+import { applyMaterial } from './theme/material'
 // Self-hosted default typefaces (no third-party font requests). Any other
 // font the user picks is loaded on demand — see theme/fontLoaders.ts.
 import '@fontsource-variable/geist'
@@ -38,9 +38,9 @@ void loadCodeFont(document.documentElement.dataset.codeFont ?? '')
 
 initFaviconFx()
 
-// Boxes carry the chosen texture and theme tone (Appearance).
+// The chosen theme tone and box material for each mode (Appearance).
 applyTone()
-applyBackdrop()
+applyMaterial()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

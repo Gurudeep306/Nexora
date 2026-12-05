@@ -29,6 +29,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface-2);
 }
 .ai-field {
@@ -51,6 +52,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13.5px;
@@ -78,6 +80,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13px;
@@ -137,6 +140,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 12.5px;
@@ -302,6 +306,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--radius-card);
   background-color: var(--color-bg-surface);
 }

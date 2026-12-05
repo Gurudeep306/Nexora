@@ -42,6 +42,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 6px;
     background-color: var(--color-bg-surface-2);
     color: var(--color-text-primary);
@@ -271,6 +272,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 6px;
     background-color: var(--color-bg-surface-2);
     font-family: var(--font-body);
@@ -297,6 +299,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 10px;
     background-color: var(--color-bg-surface);
     overflow: hidden;
@@ -383,6 +386,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 10px;
     background-color: var(--color-bg-surface);
   }
@@ -419,7 +423,9 @@
     font-size: 11.5px;
     font-weight: 500;
     line-height: 1.3;
-    color: var(--color-text-muted);
+    /* Secondary, not muted: these sit on a raised tile where muted grey
+       falls under 4.5:1 in dark. */
+    color: var(--color-text-secondary);
   }
   .desk-readings dd {
     margin-top: 0.25rem;
@@ -564,6 +570,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 10px;
     background-color: var(--color-bg-surface);
   }
@@ -605,6 +612,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 10px;
     background-color: var(--color-bg-surface);
   }

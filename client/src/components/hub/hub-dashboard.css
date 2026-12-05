@@ -24,6 +24,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--kit-card-radius, 12px);
   background-color: var(--color-bg-surface);
 }
@@ -135,6 +136,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--kit-card-radius, 12px);
   background-color: var(--color-bg-surface);
   overflow: hidden;
@@ -304,6 +306,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--kit-card-radius, 12px);
   background-color: var(--color-bg-surface);
 }
@@ -337,6 +340,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--kit-card-radius, 12px);
   background-color: var(--color-bg-surface);
   padding: 1.125rem 1.25rem;
@@ -514,6 +518,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   border-radius: var(--kit-card-radius, 12px);
   background-color: var(--color-bg-surface);
 }

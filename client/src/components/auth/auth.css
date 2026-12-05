@@ -245,6 +245,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: color-mix(in oklab, var(--color-bg-app) 45%, transparent);
   color: var(--color-text-primary);
   font-size: 15px;
@@ -349,6 +350,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: color-mix(in oklab, var(--color-bg-surface) 50%, transparent);
   color: var(--color-text-primary);
   font-size: 14px;
@@ -468,6 +470,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: color-mix(in oklab, var(--color-bg-surface) 55%, transparent);
   cursor: pointer;
   transition:
@@ -544,6 +547,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: color-mix(in oklab, var(--color-bg-surface) 60%, transparent);
   vertical-align: -3px;
 }
@@ -671,6 +675,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   transform: none;
@@ -722,6 +727,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-app);
   color: var(--color-text-primary);
   font-family: var(--font-body);
@@ -744,6 +750,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
 }

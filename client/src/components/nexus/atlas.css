@@ -15,6 +15,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
 }
 @media (min-width: 1024px) {
   .nx-summary {
@@ -268,6 +269,7 @@
   background-position: var(--ui-grain-pos);
   background-size: var(--ui-grain-size);
   background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 .nx-subj-card:hover {

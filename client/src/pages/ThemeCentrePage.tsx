@@ -4,8 +4,8 @@ import { Button } from '@/components/ui'
 import { useTheme } from '@/context/ThemeContext'
 import { DEFAULT_LOOK } from '@/theme/look'
 import { MakeItYours } from '@/components/look/MakeItYours'
-import { BackdropChoice } from '@/components/look/BackdropChoice'
 import { ToneChoice } from '@/components/look/ToneChoice'
+import { MaterialChoice } from '@/components/look/MaterialChoice'
 import { cn } from '@/lib/utils'
 import '@/components/look/theme-centre.css'
 
@@ -30,7 +30,7 @@ export default function ThemeCentrePage() {
           <p data-ui="eyebrow" className="ed-label">Appearance</p>
           <h1 data-ui="page-title" className="ed-title mt-2">Light and dark</h1>
           <p className="ed-lead mt-2 max-w-2xl">
-            Pick light or dark, then a theme and a background for each mode.
+            Pick light or dark, then a theme and a box material for each mode.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -130,7 +130,7 @@ export default function ThemeCentrePage() {
 
       <ToneChoice />
 
-      <BackdropChoice />
+      <MaterialChoice />
 
       <MakeItYours />
     </div>

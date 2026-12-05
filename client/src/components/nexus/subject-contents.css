@@ -134,6 +134,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 10px;
     background-color: var(--color-bg-surface);
     overflow: hidden;
@@ -281,6 +282,7 @@
     background-position: var(--ui-grain-pos);
     background-size: var(--ui-grain-size);
     background-repeat: var(--ui-grain-repeat);
+    background-blend-mode: var(--ui-grain-blend);
     border-radius: 10px;
     background-color: var(--color-bg-surface);
     color: var(--color-text-primary);
