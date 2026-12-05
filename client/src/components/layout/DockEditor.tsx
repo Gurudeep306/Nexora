@@ -158,6 +158,13 @@ export function DockEditor({ open, onClose }: { open: boolean; onClose: () => vo
           </div>
           <div className="flex items-center justify-between gap-4 rounded-xl bg-bg-surface-2 px-4 py-3 ring-1 ring-border">
             <div>
+              <p className="mb-0 text-[13px] font-medium text-text-primary">Recents</p>
+              <p className="mb-0 text-[11.5px] text-text-muted">The last two places you opened, after the divider.</p>
+            </div>
+            <Toggle on={dock.recents} onChange={(recents) => setDock({ recents })} label="Recents" />
+          </div>
+          <div className="flex items-center justify-between gap-4 rounded-xl bg-bg-surface-2 px-4 py-3 ring-1 ring-border">
+            <div>
               <p className="mb-0 text-[13px] font-medium text-text-primary">Colour icons</p>
               <p className="mb-0 text-[11.5px] text-text-muted">Off for plain monochrome glyphs.</p>
             </div>
