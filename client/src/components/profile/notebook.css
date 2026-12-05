@@ -332,15 +332,21 @@ button.pf-strip-cell:hover:not(:disabled) {
   color: var(--color-text-primary);
 }
 
-/* ── Sticky Frosted Segmented Tabs ── */
+/* ── Sticky tabs: a solid band, so cards never show through while scrolling ── */
 .pf-tabs-wrap {
   position: sticky;
-  top: 3.625rem;
+  /* Exactly under the top bar (52px on phones, 56px from md up). The upward
+     solid lip covers any sub-pixel gap so cards never peek through. */
+  top: 52px;
   z-index: 20;
-  padding: 0.35rem 0;
-  background: color-mix(in oklab, var(--color-bg-app) 84%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  padding: 0.5rem 0;
+  background: var(--color-bg-app);
+  box-shadow: 0 -8px 0 var(--color-bg-app), 0 1px 0 var(--ui-edge, var(--color-border));
+}
+@media (min-width: 768px) {
+  .pf-tabs-wrap {
+    top: 56px;
+  }
 }
 .pf-tabs {
   display: inline-flex;
