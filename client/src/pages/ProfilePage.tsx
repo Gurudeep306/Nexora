@@ -6,10 +6,10 @@ import { Avatar, Button, Card, ConfirmDialog, EmptyState, ErrorState, Menu, Menu
 import { UserBadges } from '@/components/shared/UserBadges'
 import { useAuth } from '@/context/AuthContext'
 import { useAgentPageContext } from '@/context/AgentContext'
-import { api, assetUrl } from '@/lib/api'
+import { api } from '@/lib/api'
 import { cn, formatDate } from '@/lib/utils'
 import { ActivityHeatmap } from '@/components/profile/ActivityHeatmap'
-import { ACCENTS } from '@/components/profile/covers'
+import { ACCENTS, CoverArt, coverId } from '@/components/profile/covers'
 import { BadgeCard, Timeline } from '@/components/profile/Showcase'
 import { RankCard } from '@/components/profile/RankCard'
 import { Bridge, Colophon, DifficultyMultiples, Folio, LanguageList, Seal, Shelf, TopicBars } from '@/components/profile/Notebook'
@@ -259,7 +259,7 @@ function ProfileHeroCard({
   const [confirmBlock, setConfirmBlock] = useState(false)
   const name = p.display_name || p.username
   const accent = ACCENTS[p.accent]?.color ?? ACCENTS.brand.color
-  const uploadedCover = p.cover?.startsWith('/uploads/') ? assetUrl(p.cover) : null
+  const showCover = !!p.cover && (p.cover.startsWith('/uploads/') || coverId(p.cover) !== 'plain')
 
   const relate = async (kind: 'mute' | 'block', on: boolean) => {
     try {
@@ -292,14 +292,10 @@ function ProfileHeroCard({
     >
       <FeatureFx meteors={3} />
       <div>
-        <div
-          className="pf-banner"
-          style={
-            uploadedCover
-              ? { backgroundImage: `url(${uploadedCover})`, backgroundSize: 'cover', backgroundPosition: 'center' }
-              : undefined
-          }
-        >
+        <div className="pf-banner">
+          {/* The cover chosen in Edit profile: a drawn scene or an uploaded
+              image (CoverArt draws both, the same as the editor's preview). */}
+          {showCover && <CoverArt cover={p.cover!} seed={p.username} accent={p.accent} className="!absolute inset-0" />}
           <div className="pf-banner-scrim" />
         </div>
 
