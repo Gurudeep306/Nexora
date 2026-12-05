@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   motion,
@@ -239,11 +239,9 @@ export function Deck() {
   const rest = DOCK_ITEMS.filter((i) => !items.includes(i) && enabled(i))
   // Recents (like the recent apps on a Mac's Dock): the last two places you
   // opened from the Dock's list that aren't already in it.
-  const [recent, setRecent] = useState<string[]>(readRecent)
   const here = DOCK_ITEMS.find((i) => enabled(i) && isActive(i, pathname, search, DOCK_ITEMS))
-  useEffect(() => {
-    if (here) setRecent(noteRecent(here.id))
-  }, [here])
+  // Noting the place is idempotent (it moves to the front of a short list).
+  const recent = useMemo(() => (here ? noteRecent(here.id) : readRecent()), [here])
   const recentItems = dock.recents
     ? recent.map((id) => DOCK_BY_ID.get(id)).filter((i): i is DockItem => !!i && enabled(i) && !items.includes(i)).slice(0, 2)
     : []
