@@ -69,6 +69,7 @@
     padding: 1.25rem 1.375rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
     transition:
@@ -117,6 +118,7 @@
     display: grid;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
     overflow: hidden;
@@ -178,6 +180,7 @@
   .lh-more {
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
     overflow: hidden;
@@ -198,6 +201,7 @@
     padding: 0.125rem 0.45rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 5px;
     background: var(--color-bg-surface-2);
     font-family: var(--font-mono);

@@ -9,6 +9,7 @@
     background: var(--color-bg-surface);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 12px;
     color: var(--color-text-primary);
     scroll-margin-top: 6rem;
@@ -112,6 +113,7 @@
     background: var(--color-code-bg);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     padding: 0.875rem 1rem;
     overflow-x: auto;
@@ -122,6 +124,7 @@
     background: var(--color-code-bg);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 6px;
     padding: 0.05em 0.35em;
   }
@@ -162,6 +165,7 @@
     padding: 0.625rem 1rem 0.625rem 0.75rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
     color: var(--color-text-primary);
@@ -301,6 +305,7 @@
     max-width: 22rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 6px;
     background: var(--color-bg-field);
     transition: border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);

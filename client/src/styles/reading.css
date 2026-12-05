@@ -120,6 +120,7 @@
   padding: 0.12em 0.38em;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 5px;
   background: var(--read-code-bg);
   color: var(--read-ink);
@@ -131,6 +132,7 @@
   padding: 1rem 1.2rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--read-code-bg);
   color: var(--read-ink);
@@ -176,6 +178,7 @@
   padding: 0.875rem 1.125rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-left: 3px solid var(--read-rule-strong);
   border-radius: 8px;
   background: color-mix(in oklab, var(--color-bg-surface) 75%, transparent);
@@ -246,6 +249,7 @@
   height: 1.55em;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface-2);
   font-family: var(--font-mono);

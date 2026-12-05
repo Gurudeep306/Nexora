@@ -22,6 +22,7 @@
   background: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 [data-mode='light'] :is(.pf-hero-card, .pf-rank-card, .pf-kpi, .pf-panel) {
@@ -144,6 +145,7 @@
   padding: 0 0.65rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-app);
   font-family: var(--font-body);
@@ -307,6 +309,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   border-radius: 7px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-app);
   font-size: 12px;
   color: var(--color-text-secondary);
@@ -323,6 +326,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 0.45rem 0.65rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 7px;
   background: transparent;
   font-size: 12px;
@@ -361,6 +365,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 0.25rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
   overflow-x: auto;
@@ -394,6 +399,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   background: var(--color-bg-surface-2);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   z-index: 0;
 }
 .pf-tab > *:not(.pf-tab-bg) {
@@ -549,6 +555,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 0.25rem 0.65rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-app);
   font-size: 12px;
@@ -688,6 +695,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 2px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-app);
 }
@@ -720,6 +728,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 0.65rem 0.75rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 9px;
   background: var(--color-bg-app);
   transition: border-color 140ms ease;
@@ -789,6 +798,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 0.75rem 0.85rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-app);
   transition: border-color 140ms ease;
@@ -809,6 +819,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   border-radius: 8px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   color: var(--color-text-muted);
 }
@@ -989,6 +1000,7 @@ button.pf-strip-cell:hover:not(:disabled) {
   padding: 0.3rem 0.7rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-app);
   font-size: 12px;

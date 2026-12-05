@@ -9,6 +9,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13px;
@@ -45,6 +46,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 12.5px;
@@ -78,6 +80,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   color: var(--color-text-secondary);
   cursor: pointer;

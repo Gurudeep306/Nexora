@@ -89,6 +89,12 @@ const PER_FILE = {
       `    if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     rafID.current = window.requestAnimationFrame(animateRef.current)`],
   ],
+  // Magic UI Meteors: the theme's indigo instead of zinc (--fx-ink, set by
+  // components/effects/FeatureFx.tsx).
+  'meteors.tsx': [
+    [/bg-zinc-500 shadow-\[0_0_0_1px_#ffffff10\]/, 'bg-(--fx-ink,#9eb1ff) shadow-[0_0_0_1px_#ffffff10]'],
+    [/from-zinc-500 to-transparent/, 'from-(--fx-ink,#9eb1ff) to-transparent'],
+  ],
   'sonner.tsx': [
     [/import \{ useTheme \} from "next-themes"\n/, 'import { useSyncExternalStore } from "react"\n'],
     [/const \{ theme = "system" \} = useTheme\(\)/,

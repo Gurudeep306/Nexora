@@ -52,6 +52,7 @@
   margin-bottom: 10px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }
@@ -59,6 +60,7 @@
   display: grid;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
   overflow: hidden;
@@ -98,6 +100,7 @@
   padding: 2px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface-2);
 }
@@ -154,6 +157,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface-2);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -170,6 +174,7 @@
   margin-bottom: 10px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }

@@ -24,6 +24,7 @@ import type { FeedPage, Post, ProfileResponse, Showcase, SocialUser } from '@/co
 import { postPath } from '@/components/social/feed/types'
 import '@/components/social/feed/social.css'
 import '@/components/profile/notebook.css'
+import { FeatureFx } from '@/components/effects/FeatureFx'
 
 const EditProfileSheet = lazy(() => import('@/components/profile/EditProfileSheet'))
 const ShareProfileDialog = lazy(() => import('@/components/profile/ShareProfileDialog'))
@@ -286,9 +287,10 @@ function ProfileHeroCard({
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       onPointerMove={onSpot}
       style={{ '--pf-accent': accent } as CSSProperties}
-      className="pf-hero-card pf-spotlight"
+      className="pf-hero-card pf-spotlight has-sprinkles overflow-hidden"
       aria-label={`${name}'s profile`}
     >
+      <FeatureFx meteors={3} />
       <div>
         <div
           className="pf-banner"

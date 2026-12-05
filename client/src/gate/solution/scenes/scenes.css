@@ -57,6 +57,7 @@
   min-width: 0;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 8px;
   background-color: color-mix(in oklab, var(--color-bg-surface-2) 45%, var(--color-bg-surface));
   overflow: hidden;
@@ -97,6 +98,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   font: 600 10px/1.3 var(--font-mono);
   color: var(--color-text-muted);
@@ -327,6 +329,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface-2);
   font: 600 0.84rem/1.1 var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -385,6 +388,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   font: 600 0.76rem/1.4 var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -417,6 +421,7 @@
   padding: 8px 0;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 8px;
   background: var(--color-bg-app);
   font: 0.8rem/1.65 var(--font-mono);

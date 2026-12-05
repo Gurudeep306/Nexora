@@ -26,6 +26,7 @@
   border-radius: var(--radius-card);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface-2);
   font-size: 13px;
   color: var(--color-text-secondary);
@@ -46,6 +47,7 @@
   border-radius: var(--radius-control);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13.5px;
@@ -104,6 +106,7 @@
   border-radius: var(--radius-card);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
 }
 .author-code {
@@ -112,6 +115,7 @@
   border-radius: var(--radius-card);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
 }
 .author-warn {
@@ -207,6 +211,7 @@
   border-radius: var(--radius-control);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   color: var(--color-text-secondary);
   font-size: 13px;

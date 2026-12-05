@@ -20,6 +20,7 @@
   padding: 1rem 1.25rem;
   border: 0;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
 }
@@ -127,6 +128,7 @@
   padding: 1.25rem;
   border: 0;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
   overflow: hidden;
@@ -292,6 +294,7 @@
   padding: 0.9rem 1rem;
   border: 0;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
 }
@@ -321,6 +324,7 @@
 .hb-panel {
   border: 0;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
   padding: 1.125rem 1.25rem;
@@ -494,6 +498,7 @@
   padding: 1rem 1.125rem;
   border: 0;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
 }

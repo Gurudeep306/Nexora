@@ -46,6 +46,7 @@
   padding: 0;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface);
   font-size: 0.875rem;
@@ -84,6 +85,7 @@
   padding: 4px 9px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface);
   font-size: 0.75rem;
@@ -144,6 +146,7 @@
   padding: 12px 14px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }

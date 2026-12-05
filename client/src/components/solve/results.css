@@ -14,6 +14,7 @@
     padding: 24px 12px;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
   }
@@ -33,6 +34,7 @@
     padding: 0;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 6px;
     background: var(--color-bg-surface-2);
     color: var(--color-bg-app);

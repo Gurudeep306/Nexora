@@ -401,6 +401,7 @@
   padding: 16px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 12px;
   overflow: hidden;
   background: var(--color-bg-surface-2);
@@ -426,6 +427,7 @@
   backdrop-filter: blur(10px);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 8px;
 }
 .pf-stage-row {
@@ -441,6 +443,7 @@
   background: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   padding: 3px;
 }
 .pf-stage-note {
@@ -451,6 +454,7 @@
   backdrop-filter: blur(12px);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
 }
 .pf-stage-note > :first-child {
@@ -497,6 +501,7 @@
   padding: 2px 8px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface-2);
   font-family: var(--font-body);

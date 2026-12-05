@@ -44,6 +44,7 @@
   background: var(--color-bg-surface-2);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-control-radius, 0.625rem);
   padding: 3px;
 }

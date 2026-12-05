@@ -75,6 +75,7 @@
     flex: none;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 6px;
     background: transparent;
     color: var(--color-text-primary);

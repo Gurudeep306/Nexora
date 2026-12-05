@@ -98,6 +98,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--cs-card);
   font: 500 13px/1 var(--cs-mono);
   color: var(--cs-muted);
@@ -133,6 +134,7 @@
   padding: 0 1rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-control-radius, 6px);
   background: var(--cs-card);
   color: var(--cs-ink);
@@ -206,6 +208,7 @@
   padding: 0 1rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-control-radius, 6px);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);

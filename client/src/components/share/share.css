@@ -15,6 +15,7 @@
     padding: 0 12px;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: var(--kit-control-radius, 6px);
     background: var(--color-bg-app);
     color: var(--color-text-secondary);
@@ -56,6 +57,7 @@
     padding: 0 11px;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: var(--kit-control-radius, 6px);
     background: var(--color-bg-surface);
     color: var(--color-text-primary);

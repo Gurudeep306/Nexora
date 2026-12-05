@@ -293,6 +293,7 @@
   background: var(--color-background);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 0.4rem;
   padding: 0.6rem 0.75rem;
   font-family: var(--font-mono);

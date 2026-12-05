@@ -130,6 +130,7 @@
   .sx-lessons {
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
     overflow: hidden;
@@ -273,6 +274,7 @@
     padding: 1rem 1.25rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
     color: var(--color-text-primary);

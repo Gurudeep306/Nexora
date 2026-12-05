@@ -14,6 +14,7 @@ import { GraphPreview } from '@/components/landing/GraphPreview'
 import { figureFor, findContinue, lastStudied, nextNode } from '@/components/today/today-data'
 import { LiveFigure } from '@/components/today/LiveFigure'
 import type { WebCluster } from '@/components/nexus/types'
+import { FeatureFx } from '@/components/effects/FeatureFx'
 
 /*
  * /learn — "The Library".
@@ -97,7 +98,8 @@ export function LearnHome() {
         </h2>
 
         {spread && (
-          <div className="ed-feature lh-spread mt-6">
+          <div className="ed-feature lh-spread has-sprinkles mt-6 overflow-hidden">
+            <FeatureFx />
             <div className="min-w-0">
               <p className="ed-label m-0">{cont ? 'In progress' : 'Start here'}</p>
               <p className="ed-ui-sm ed-muted mt-4 mb-0">{spread.subject}</p>

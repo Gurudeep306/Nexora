@@ -101,6 +101,7 @@
   padding: 0 10px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface);
   color: var(--color-text-primary);

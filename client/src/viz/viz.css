@@ -5,6 +5,7 @@
   margin: 1.75rem 0;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
   padding: 20px 12px 10px;

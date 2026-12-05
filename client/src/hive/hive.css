@@ -49,6 +49,7 @@
   background: var(--hv-surface-1);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--hv-r-card);
 }
 .hive-card-hover {
@@ -68,6 +69,7 @@
   background: var(--hv-surface-1);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--hv-r-card);
   overflow: hidden;
 }
@@ -79,6 +81,7 @@
   background: var(--hv-surface-1);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--hv-r-card);
   transition: border-color 140ms var(--hive-ease);
 }
@@ -111,6 +114,7 @@
   background: var(--hv-fill);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   transition: color 120ms var(--hive-ease), background-color 120ms var(--hive-ease), border-color 120ms var(--hive-ease);
 }
 button.hive-chip:hover,
@@ -240,11 +244,13 @@ a.hive-chip:hover {
   background: var(--hv-surface-2);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
 }
 .hive-root .ai-md :not(pre) > code { border-radius: 4px; }
 .hive-root .ai-code {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--hv-r-card);
   background: var(--hive-sunken);
 }
@@ -297,6 +303,7 @@ a.hive-chip:hover {
   background: var(--hv-surface-1);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--hv-r-card);
   transition: border-color 120ms var(--hive-ease);
 }
@@ -436,6 +443,7 @@ a.hive-chip:hover {
   border-radius: var(--hv-r-btn);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--hv-bg-app);
   color: var(--hv-text-3);
   font-family: var(--hv-sans);

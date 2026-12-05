@@ -175,6 +175,7 @@
   padding: 14px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-app);
 }
@@ -448,6 +449,7 @@
   overflow: hidden;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius-sm, 8px);
   background: var(--color-bg-surface);
 }

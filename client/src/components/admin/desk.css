@@ -38,6 +38,7 @@
     padding: 0 0.5rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 6px;
     background: var(--color-bg-surface-2);
     color: var(--color-text-primary);
@@ -263,6 +264,7 @@
     padding: 0.3125rem 0.625rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 6px;
     background: var(--color-bg-surface-2);
     font-family: var(--font-body);
@@ -285,6 +287,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
     overflow: hidden;
@@ -367,6 +370,7 @@
     padding: 1.25rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
   }
@@ -544,6 +548,7 @@
     padding: 1.125rem 1.25rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
   }
@@ -581,6 +586,7 @@
     padding: 1.125rem 1.25rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 10px;
     background: var(--color-bg-surface);
   }

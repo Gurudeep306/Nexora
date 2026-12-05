@@ -318,6 +318,7 @@
   border-radius: var(--radius-control);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13px;
@@ -373,6 +374,7 @@
   border-radius: 10px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   text-decoration: none !important;
   transition:
@@ -547,6 +549,7 @@
   margin-bottom: 1rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 12px;
   background: var(--color-bg-surface);
   font-size: 14px;
@@ -839,6 +842,7 @@
   padding: 1.125rem 1.25rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
   text-decoration: none !important;
@@ -1124,6 +1128,7 @@
 .py-block {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
   overflow: hidden;
@@ -1334,6 +1339,7 @@
   transform: translateX(-50%);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--radius-card, 12px);
   /* The app colour is always solid; surface can be see-through in some themes. */
   background: var(--color-bg-app);

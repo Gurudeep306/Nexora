@@ -69,6 +69,7 @@
   height: 34px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--nxt-node);
   border-radius: 6px;
   padding: 0 34px 0 32px;
@@ -99,6 +100,7 @@
   color: var(--nxt-mute);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--nxt-node-2);
   border-radius: 4px;
   padding: 1px 5px;
@@ -155,6 +157,7 @@
   height: 34px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--nxt-node);
   border-radius: 6px;
   padding: 0 10px;
@@ -171,6 +174,7 @@
   padding: 2px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--nxt-node);
   border-radius: 7px;
 }
@@ -200,6 +204,7 @@
   height: 34px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--nxt-node);
   border-radius: 6px;
   padding: 0 10px;
@@ -251,6 +256,7 @@
   gap: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--nxt-node);
   border-radius: 6px;
   padding: 3px 9px 3px 4px;
@@ -460,6 +466,7 @@
   transform: translateY(-50%);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--nxt-node);
   font: 600 10px/1 var(--nxt-mono);
@@ -659,6 +666,7 @@
   padding: 2px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 8px;
   background: var(--nxt-node);
 }
@@ -697,6 +705,7 @@
   height: 108px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--nxt-node);
   color: var(--nxt-ink);
@@ -765,6 +774,7 @@
   height: 28px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: none;
   border-radius: 6px;
   font-size: 16px;
@@ -823,6 +833,7 @@
 .nxt-panel .pbtn {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--nxt-node);
   border-radius: 6px;
   padding: 6px 11px;
@@ -865,6 +876,7 @@
   gap: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--nxt-node);
   border-radius: 6px;
   padding: 3px 8px 3px 7px;
@@ -996,6 +1008,7 @@
   padding: 1px 5px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 4px;
   background: var(--color-bg-surface);
   font: 500 11px var(--font-mono, monospace);

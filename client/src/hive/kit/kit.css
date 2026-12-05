@@ -84,6 +84,7 @@
   background: var(--hv-surface-1);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--hv-r-card);
 }
 
@@ -166,7 +167,7 @@
 
 /* Composer: a calm card (faint edge, soft depth). Focus only firms the edge
    a little; the caret says where you are. */
-.hv-composer { box-shadow: var(--ui-solid); }
+.hv-composer { box-shadow: var(--ui-solid); background-image: var(--ui-grain); }
 .hv-composer:focus-within { box-shadow: 0 0 0 1px color-mix(in oklab, var(--hv-text-1) 18%, transparent), var(--ui-elev-2); }
 @media (forced-colors: active) { .hv-composer { border: 1px solid CanvasText; } }
 
@@ -258,6 +259,7 @@
   padding: 0 10px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--hv-r-btn);
   font: 500 12px/1 var(--hv-mono);
   color: var(--hv-text-2);
@@ -302,6 +304,7 @@
   background: var(--hv-surface-2);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--hv-r-card) var(--hv-r-card) 4px var(--hv-r-card);
   color: var(--hv-text-1);
 }

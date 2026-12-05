@@ -109,6 +109,7 @@
   background: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: var(--kit-card-radius-sm, 8px);
   color: var(--color-text-primary);
   cursor: pointer;

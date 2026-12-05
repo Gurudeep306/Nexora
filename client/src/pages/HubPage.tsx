@@ -50,8 +50,8 @@ import { prefetchHandlers } from '@/routes'
 import { cn, timeAgo } from '@/lib/utils'
 import '@/components/hub/hub-dashboard.css'
 import { Sprinkles } from '@/components/effects/Sprinkles'
-import { BorderBeam } from '@/components/sc/border-beam'
 import { BlurFade } from '@/components/sc/blur-fade'
+import { FeatureFx } from '@/components/effects/FeatureFx'
 
 type HubTab = 'for-you' | 'library' | 'activity' | 'workspaces'
 
@@ -346,10 +346,8 @@ export default function HubPage() {
       <div className="hb-grid">
         <div className="hb-main">
           {/* Hero Active Focus Split Card */}
-          <section className={cn('hb-hero relative', activeFocus && 'has-figure')} aria-label="Continue learning">
-            {/* Magic UI Border Beam: one slow light along the edge of the one
-                featured box. Radix indigo, still under reduced motion. */}
-            <BorderBeam size={120} duration={12} colorFrom="var(--color-accent-brand)" colorTo="transparent" className="motion-reduce:hidden" />
+          <section className={cn('hb-hero has-sprinkles', activeFocus && 'has-figure')} aria-label="Continue learning">
+            <FeatureFx beam />
             {activeFocus ? (
               <>
                 <div className="min-w-0">

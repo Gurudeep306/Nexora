@@ -11,6 +11,7 @@
   border-radius: 16px;
   background: var(--color-bg-surface);
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
 }
 @media (min-width: 1024px) {
   .nx-summary {
@@ -260,6 +261,7 @@
   border-radius: 14px;
   background: var(--color-bg-surface);
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 .nx-subj-card:hover {

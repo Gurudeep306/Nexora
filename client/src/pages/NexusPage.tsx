@@ -34,6 +34,7 @@ import type { TreeData } from '@/components/nexus/tree/engine'
 import { Icon } from '@/components/icon/Icon'
 import { AtlasIndex } from '@/components/nexus/AtlasIndex'
 import '@/components/nexus/atlas.css'
+import { FeatureFx } from '@/components/effects/FeatureFx'
 
 function webTitles(stats: NexusStatsResponse | null, player: RiftPlayer, levels: RiftLevel[]): NexusStatsResponse | null {
   if (!stats || stats.allTitles.length !== levels.length) return stats
@@ -260,7 +261,8 @@ function RadialOverview() {
       </div>
 
       {/* One calm summary: the next step on the left, where you stand on the right. */}
-      <section className="nx-hud nx-summary" style={hud(60)} aria-label="Your progress">
+      <section className="nx-hud nx-summary has-sprinkles overflow-hidden" style={hud(60)} aria-label="Your progress">
+        <FeatureFx />
         <div className="nx-summary-main">
           {(() => {
             const p = resume ? { kicker: 'Continue', title: resume.name, sub: resume.subjectName, go: () => openSubject(resume.subject, resume.key.split(':').slice(1).join(':')) } : nextTopicInfo ? { kicker: 'Next step', title: nextTopicInfo.topicName, sub: nextTopicInfo.subjectName, go: () => setSel(nextTopicInfo.key) } : null

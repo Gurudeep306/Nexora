@@ -241,6 +241,7 @@
   border-radius: 12px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: color-mix(in oklab, var(--color-bg-app) 45%, transparent);
   color: var(--color-text-primary);
   font-size: 15px;
@@ -341,6 +342,7 @@
   border-radius: 12px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: color-mix(in oklab, var(--color-bg-surface) 50%, transparent);
   color: var(--color-text-primary);
   font-size: 14px;
@@ -456,6 +458,7 @@
   border-radius: 16px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: color-mix(in oklab, var(--color-bg-surface) 55%, transparent);
   cursor: pointer;
   transition:
@@ -528,6 +531,7 @@
   border-radius: 5px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: color-mix(in oklab, var(--color-bg-surface) 60%, transparent);
   vertical-align: -3px;
 }
@@ -651,6 +655,7 @@
   background: var(--color-bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   transform: none;
@@ -698,6 +703,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-app);
   color: var(--color-text-primary);
   font-family: var(--font-body);
@@ -716,6 +722,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
 }

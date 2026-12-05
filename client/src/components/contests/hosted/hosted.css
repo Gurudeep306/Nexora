@@ -37,6 +37,7 @@
   padding: 2px 8px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface-2);
   font-family: var(--font-mono);
@@ -83,6 +84,7 @@
   padding: 16px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }
@@ -111,6 +113,7 @@
   padding: 10px 12px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-left: 2px solid var(--color-state-warning);
   border-radius: 8px;
   background: var(--color-bg-surface-2);
@@ -187,6 +190,7 @@ a.hc-title:hover {
   padding: 0 8px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-field);
   font-family: var(--font-mono);
@@ -337,6 +341,7 @@ a.hc-title:hover {
   padding: 10px 12px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 8px;
   background: var(--color-bg-surface);
   cursor: pointer;
@@ -389,6 +394,7 @@ a.hc-title:hover {
   padding: 14px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface-2);
 }
@@ -414,6 +420,7 @@ a.hc-title:hover {
   width: 7rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface);
   overflow: hidden;
@@ -434,6 +441,7 @@ a.hc-title:hover {
   padding: 12px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }
@@ -451,6 +459,7 @@ a.hc-title:hover {
   padding: 5px 10px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--color-bg-surface-2);
   font-family: var(--font-mono);
@@ -499,6 +508,7 @@ a.hc-title:hover {
   overflow-x: auto;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }
@@ -640,6 +650,7 @@ a.hc-title:hover {
   padding: 14px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-left: 2px solid var(--color-border-strong);
   border-radius: 10px;
   background: var(--color-bg-surface);

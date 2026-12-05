@@ -88,6 +88,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   background: var(--jr-paper);
   font-family: var(--jr-mono);
   font-size: 10.5px;
@@ -153,6 +154,7 @@
 .jr-card {
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 10px;
   background: var(--jr-paper);
   min-width: 0;
@@ -284,6 +286,7 @@
   padding: 5px 8px 4px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--jr-surface-2);
 }
@@ -410,6 +413,7 @@
   padding: 0 10px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--jr-surface-2);
   color: var(--jr-ink);
@@ -457,6 +461,7 @@
   gap: 2px;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 6px;
   background: var(--jr-surface-2);
 }

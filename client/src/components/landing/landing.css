@@ -210,6 +210,7 @@
     background: var(--color-bg-surface);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
   }
   :is(.lp, .ed-specimen) .lp-slice {
     grid-row: 1;
@@ -351,6 +352,7 @@
     padding: 0.4375rem 0.875rem;
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     border-radius: 6px;
     background: var(--color-bg-surface);
     font-family: var(--font-body);
@@ -420,6 +422,7 @@
     background: var(--color-bg-surface);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
     color: var(--color-text-primary);
     transition:
       background-color var(--dur-base) var(--ease-standard),
@@ -449,6 +452,7 @@
     background: var(--color-bg-surface);
     border: 1px solid transparent;
     box-shadow: var(--ui-solid);
+    background-image: var(--ui-grain);
   }
   :is(.lp, .ed-specimen) .lp-code-line {
     color: var(--color-text-muted);

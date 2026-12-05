@@ -484,11 +484,11 @@ html[data-text-size='xl'] { font-size: 112.5%; }
    the active [data-card-style] (see CARDS below). */
 @utility card {
   background-color: var(--card-bg, var(--color-bg-surface));
-  background-image: var(--card-images, none);
   background-clip: var(--card-clip, border-box);
   border: 1px solid var(--card-border, transparent);
   border-radius: var(--radius-card);
   box-shadow: var(--card-shadow, var(--ui-solid));
+  background-image: var(--card-images, var(--ui-grain));
   transition:
     border-color var(--dur-base) var(--ease-standard),
     box-shadow var(--dur-base) var(--ease-standard),
@@ -500,11 +500,11 @@ html[data-text-size='xl'] { font-size: 112.5%; }
 @utility card-neon {
   position: relative;
   background-color: var(--card-bg, var(--color-bg-surface));
-  background-image: var(--card-images, none);
   background-clip: var(--card-clip, border-box);
   border: 1px solid var(--card-border, transparent);
   border-radius: var(--radius-card);
   box-shadow: var(--card-shadow, var(--ui-solid));
+  background-image: var(--card-images, var(--ui-grain));
   transition:
     border-color var(--dur-base) var(--ease-standard),
     box-shadow var(--dur-base) var(--ease-standard),
@@ -1045,7 +1045,7 @@ input[type='search']::-webkit-search-results-decoration {
    every theme, light or dark. */
 [data-card-style] {
   --card-bg: var(--color-bg-surface);
-  --card-images: none; --card-clip: border-box;
+  --card-images: var(--ui-grain); --card-clip: border-box;
   --card-border: transparent;
   --card-shadow: var(--ui-solid);
   --card-hover-border: transparent;
@@ -1478,6 +1478,7 @@ input[type='search']::-webkit-search-results-decoration {
   padding: 1.1rem 1.25rem;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 14px;
   background: color-mix(in oklab, var(--color-bg-surface) 92%, transparent);
   max-width: 78ch;
@@ -1572,6 +1573,7 @@ input[type='search']::-webkit-search-results-decoration {
   overflow: hidden;
   border: 1px solid transparent;
   box-shadow: var(--ui-solid);
+  background-image: var(--ui-grain);
   border-radius: 14px;
   background: var(--color-bg-surface);
   transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
