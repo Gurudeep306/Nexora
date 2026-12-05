@@ -154,6 +154,17 @@ from a range, since test files run in parallel and a clash fails the run.
   except code); one primary button per screen. Never cartoonish or
   "painted": no rainbow colour per item, glows, bouncy motion or emoji
   icons. References (claude.ai, Antigravity) are inspiration only.
+- **Keep it lag free (owner's rule, 2026-12; measured).** Box textures are
+  SVG filters only as the first paint: `theme/material.ts` draws each into a
+  bitmap (SVG filters re-render per painted tile and made long pages stutter).
+  Moving effects (`effects/Specks.tsx` canvas at 30 fps, meteors, the edge
+  trail) pause while off screen and sit on their own layer; a CSS-animated
+  speck version measured slower. Don't animate long lists with Motion
+  `whileInView`/`y` (a script per card per frame); use a CSS animation
+  (`.nx-rise`). Parts of the frame not needed to draw a page (⌘K palette, AI
+  panel, voice teacher, mic, quick chat, call bar) load as their own chunks
+  (`lib/idle.ts`, `layout/palette.ts`); import `openCommandPalette` from
+  `layout/palette`, never the palette itself.
 - **Research first, use real published code (owner's strict rule).** Never
   design a part from your own taste or memory. For every part, look up the
   best current sources on the web (shadcn/ui blocks, prompt-kit, coss ui,

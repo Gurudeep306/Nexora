@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ChevronDown, GitBranch } from 'lucide-react'
 import { SearchInput } from '@/components/ui'
 import { cn } from '@/lib/utils'
@@ -7,7 +6,6 @@ import type { WebCluster, WebStream } from './types'
 import { keyOf, tally, type StarKey } from './atlas-data'
 import './atlas.css'
 
-const EASE = [0.16, 1, 0.3, 1] as const
 
 /** Preserved for SkyMap.tsx compatibility. */
 export function ConstellationGlyph({
@@ -73,7 +71,6 @@ export function AtlasIndex({
   const [q, setQ] = useState('')
   const [domain, setDomain] = useState<string>('all')
   const [status, setStatus] = useState<StatusFilter>('all')
-  const still = useReducedMotion()
 
   const sortedStreams = useMemo(() => [...streams].sort((a, b) => a.order - b.order), [streams])
 
@@ -164,14 +161,9 @@ export function AtlasIndex({
                   const isDone = t.total > 0 && t.mastered === t.total
 
                   return (
-                    <motion.article
-                      key={c.id}
-                      initial={still ? false : { opacity: 0, y: 6 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.28, ease: EASE, delay: Math.min(i * 0.025, 0.2) }}
-                      className="nx-subj-card"
-                    >
+                    // The cards rise in with a CSS animation (atlas.css), run by the compositor;
+                    // a scripted per-card animation made scrolling this page stutter.
+                    <article key={c.id} className="nx-subj-card nx-rise" style={{ ['--i' as string]: Math.min(i, 8) }}>
                       <div>
                         <h3 className="nx-subj-name">{c.name}</h3>
                         <p className="nx-subj-stats">
@@ -192,7 +184,7 @@ export function AtlasIndex({
                           <GitBranch className="size-3.5" aria-hidden="true" />
                         </button>
                       </div>
-                    </motion.article>
+                    </article>
                   )
                 })}
               </div>

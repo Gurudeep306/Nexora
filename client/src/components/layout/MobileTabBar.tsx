@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { useSite } from '@/context/SiteContext'
 import { Icon } from '@/components/icon/Icon'
 import { dockIconName } from './dockIcons'
-import { openCommandPalette } from './CommandPalette'
+import { openCommandPalette } from './palette'
 import { DOCK_BY_ID, isDockFocusRoute, useDock, type DockItem } from './dockStore'
 import { tStandard } from '@/lib/motion'
 

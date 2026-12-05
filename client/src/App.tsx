@@ -8,9 +8,9 @@ import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
 import { SiteGate } from '@/components/site/SiteGate'
 import { CallRinger } from '@/components/live/CallRinger'
-import { OngoingCall } from '@/components/live/OngoingCall'
+import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
-import { QuickChat } from '@/components/social/chat/QuickChat'
+import { useQuickChat } from '@/components/social/chat/quick'
 import { AdminRoute, AuthorRoute, HiveRoute } from '@/components/admin/AdminRoute'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
@@ -75,6 +75,28 @@ const ThemeCentrePage = lazy(pageLoaders.ThemeCentrePage)
 const TeacherStudio = lazy(pageLoaders.TeacherStudio)
 const AiLabPage = lazy(pageLoaders.AiLabPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
+// The call bar and the quick chat load only once there is a call or the chat is opened.
+const OngoingCall = lazy(() => import('@/components/live/OngoingCall').then((m) => ({ default: m.OngoingCall })))
+const QuickChat = lazy(() => import('@/components/social/chat/QuickChat').then((m) => ({ default: m.QuickChat })))
+function CallGate() {
+  const call = useActiveCall()
+  return call ? (
+    <Suspense fallback={null}>
+      <OngoingCall />
+    </Suspense>
+  ) : null
+}
+let quickChatUsed = false
+function QuickChatGate() {
+  const { open } = useQuickChat()
+  // Once opened it stays mounted, so it can animate closed and keep its place.
+  if (open) quickChatUsed = true
+  return quickChatUsed ? (
+    <Suspense fallback={null}>
+      <QuickChat />
+    </Suspense>
+  ) : null
+}
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
 
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under /learn. */
@@ -122,11 +144,11 @@ export default function App() {
       {/* Incoming Live calls ring on any page. */}
       <CallRinger />
       {/* A call still going while you look at another page. */}
-      <OngoingCall />
+      <CallGate />
       {/* New messages, like a phone's chat app, on any page. */}
       <MessageAlerts />
       {/* The quick chat panel from the top bar, beside any page. */}
-      <QuickChat />
+      <QuickChatGate />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/auth" element={<AuthPage />} />

@@ -19,6 +19,7 @@ import { LESSON_GROUP, LESSON_ICON, useLessonSearch } from '@/lib/lessonSearch'
 // Theme entries (Theme Centre)
 import { useTheme } from '@/context/ThemeContext'
 import { THEMES } from '@/theme/styles'
+import { paletteMounted, paletteQueued } from './palette'
 
 type Group = 'Recent' | 'Go to' | 'Lessons' | 'Subjects' | 'Skills' | 'Pages' | 'Problems' | 'Themes' | 'Actions' | 'Try instead'
 
@@ -36,15 +37,16 @@ type Item = {
   run: () => void | Promise<void>
 }
 
-/** Open the palette from anywhere: window.dispatchEvent(new Event('nexora:palette')) */
-export const openCommandPalette = () => window.dispatchEvent(new Event('nexora:palette'))
+export { openCommandPalette } from './palette'
 
 /**
  * ⌘K / Ctrl+K command palette — jump to any page, search the problem library,
  * pick a random problem, or run quick actions, all from the keyboard.
  */
 export function CommandPalette() {
-  const [open, setOpen] = useState(false)
+  // Loaded after the page is idle (AppLayout); a ⌘K pressed before that opens it now.
+  const [open, setOpen] = useState(paletteQueued)
+  useEffect(() => paletteMounted(), [])
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
