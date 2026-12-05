@@ -389,13 +389,15 @@
   text-transform: uppercase;
 }
 
-/* ── The Dock: same behaviour, journal skin ── */
+/* ── The Dock: a solid, calm bar (docs/ui/benchmark.md) ── */
 [data-kit='journal'] .dock-glass {
   background-color: var(--color-bg-surface);
-  border-color: var(--color-border);
-  border-radius: 24px;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-2);
+  backdrop-filter: none;
 }
-/* The current page: a short clay tick instead of a dot. */
+/* The current page: a short accent bar under the icon, no glow. */
 [data-kit='journal'] .dock-dot {
   width: 14px;
   height: 2px;
@@ -407,28 +409,29 @@
 [data-kit='journal'] .dock-dot:not([data-side='bottom']) { width: 2px; height: 14px; }
 [data-kit='journal'] .dock-dot[data-side='left'] { left: -6px; }
 [data-kit='journal'] .dock-dot[data-side='right'] { right: -6px; }
-/* An ink Dock: the current page's tick in the page colour. */
 [data-kit='journal'] .dock[data-surface='ink'] .dock-dot { background: var(--color-bg-app) !important; }
-/* Names float up as an ink slip. */
+/* Names: a small solid tooltip. */
 [data-kit='journal'] .dock-label {
   background-color: var(--color-text-primary);
   color: var(--color-bg-app);
   border-color: transparent;
-  border-radius: 0 0 6px 6px !important;
+  border-radius: 8px !important;
   font-family: var(--font-body);
+  box-shadow: var(--ui-elev-2);
 }
 [data-kit='journal'] .dock-divider {
-  background-color: var(--color-border);
+  background-color: var(--ui-edge);
 }
-/* Mono icons (the default): a quiet canvas tile with a hairline and an ink-2
-   glyph; the current page's glyph in ink. Coloured tiles stay as chosen. */
+/* Mono icons (the default): bare glyphs. A soft fill shows on hover and
+   under the current page; no outlined box around every icon. */
 [data-kit='journal'] .dock-plate {
-  border-radius: 12px;
-  background-color: var(--color-bg-app);
-  box-shadow: inset 0 0 0 1px var(--color-border);
+  border-radius: 11px;
+  background-color: transparent;
+  box-shadow: none;
 }
-[data-kit='journal'] .group:hover .dock-plate {
-  background-color: var(--color-bg-surface-3);
+[data-kit='journal'] .group:hover .dock-plate,
+[data-kit='journal'] .dock-plate[data-active] {
+  background-color: var(--color-bg-surface-2);
 }
 [data-kit='journal'] .dock-badge--mono.icon-badge.icon-badge {
   --ib-c: var(--color-text-secondary);

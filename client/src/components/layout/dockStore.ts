@@ -46,9 +46,10 @@ export const MAX_PINNED = 14
 
 export interface DockPrefs {
   /**
-   * 2 = mono default; 3 = Messages folded into Social; 4 = GATE folded into Lessons.
+   * 2 = mono default; 3 = Messages folded into Social; 4 = GATE folded into Lessons;
+   * 5 = the shorter default pin list (an untouched old default moves to it).
    */
-  v?: 2 | 3 | 4
+  v?: 2 | 3 | 4 | 5
   pinned: string[]
   magnify: boolean
   iconStyle: 'colour' | 'mono'
@@ -79,7 +80,8 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 ]
 
 export const DEFAULT_DOCK: DockPrefs = {
-  pinned: ['hub', 'problems', 'contests', 'nexus', 'learn', 'analytics', 'social', 'live', 'submissions', 'bookmarks', 'explore', 'search'],
+  // A short, calm default; everything else is one click away in the Dock's "…" menu.
+  pinned: ['hub', 'learn', 'problems', 'nexus', 'contests', 'social', 'search'],
   magnify: false,
   iconStyle: 'mono',
   autoHide: false,
@@ -98,6 +100,10 @@ export function isDockFocusRoute(pathname: string): boolean {
 
 const KEY = 'nexora:dock'
 
+/** The default pins before v5. A Dock still holding exactly these was never customised. */
+const OLD_DEFAULT_PINS = ['hub', 'problems', 'contests', 'nexus', 'learn', 'analytics', 'social', 'live', 'submissions', 'bookmarks', 'explore', 'search']
+const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x))
+
 export function sanitizeDock(raw: unknown): DockPrefs {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<DockPrefs>
   const v = typeof r.v === 'number' ? r.v : 1
@@ -106,8 +112,9 @@ export function sanitizeDock(raw: unknown): DockPrefs {
     : DEFAULT_DOCK.pinned
   if (v < 3) pinned = pinned.filter((id) => id !== 'messages')
   if (v < 4) pinned = pinned.filter((id) => id !== 'gate')
+  if (v < 5 && sameSet(pinned, OLD_DEFAULT_PINS)) pinned = DEFAULT_DOCK.pinned
   return {
-    v: 4,
+    v: 5,
     pinned: pinned.length ? pinned : DEFAULT_DOCK.pinned,
     magnify: typeof r.magnify === 'boolean' ? r.magnify : DEFAULT_DOCK.magnify,
     iconStyle: v >= 2 && r.iconStyle === 'colour' ? 'colour' : 'mono',
