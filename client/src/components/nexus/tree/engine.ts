@@ -140,9 +140,9 @@ export function mountNexusTree(host: HTMLElement, first: TreeData, cb: TreeCallb
     <select class="nxt-sel" data-filter aria-label="Show"><option value="all">Show: everything</option><option value="todo">Show: not finished</option><option value="due">Show: due for review</option></select>
     <div class="nxt-seg" role="group" aria-label="Layout"><button type="button" data-v="tree">Tree</button><button type="button" data-v="list">List</button></div>
     <span class="nxt-sp"></span>
-    <button type="button" class="nxt-tb" data-here>${ICON.here}<span>Where am I</span></button>
-    <button type="button" class="nxt-tb" data-today>${ICON.today}<span>Today's 3</span></button>
-    <button type="button" class="nxt-tb" data-collapse>${ICON.close}<span>Close all</span></button>
+    <button type="button" class="nxt-tb" data-here aria-label="Where am I">${ICON.here}<span>Where am I</span></button>
+    <button type="button" class="nxt-tb" data-today aria-label="Today's 3">${ICON.today}<span>Today's 3</span></button>
+    <button type="button" class="nxt-tb" data-collapse aria-label="Close all">${ICON.close}<span>Close all</span></button>
   </div>
   <div class="nxt-path" hidden></div>
   <div class="nxt-board" tabindex="-1">
@@ -374,12 +374,13 @@ export function mountNexusTree(host: HTMLElement, first: TreeData, cb: TreeCallb
       e.el.innerHTML = html
       e.html = html
     }
-    e.el.style.setProperty('--fc', n.col || 'var(--color-text-primary)')
+    // Fields are told apart by name and place, not by colour (calm look).
+    e.el.style.setProperty('--fc', 'var(--nxt-soft)')
     e.el.setAttribute('aria-level', String(n.depth + 1))
     e.el.setAttribute('aria-selected', String(sel === id))
     if (n.kind !== 'top' && n.kids.length) e.el.setAttribute('aria-expanded', String(open.has(id)))
     else e.el.removeAttribute('aria-expanded')
-    e.el.setAttribute('aria-label', n.kind === 'top' ? n.name : `${n.name}, ${Math.round(stat(id).f * 100)}% learned`)
+    // No aria-label: the node's visible text (name, counts, percent) is its name.
   }
   function render(instant = false) {
     refresh()
@@ -486,7 +487,8 @@ export function mountNexusTree(host: HTMLElement, first: TreeData, cb: TreeCallb
     const dx = Math.max(6, x2 - x1)
     return `M${x1} ${y1}C${x1} ${y1 + (y2 - y1) * 0.78} ${x1 + dx * 0.1} ${y2} ${x2} ${y2}`
   }
-  const WIDTH: Record<Kind, number> = { root: 0, field: 3.4, sub: 2.6, chap: 2, top: 1.5 }
+  // Thin, even branches: the tree reads as structure, not a bundle of rope.
+  const WIDTH: Record<Kind, number> = { root: 0, field: 1.75, sub: 1.5, chap: 1.25, top: 1 }
   function bands() {
     let s = ''
     if (view === 'tree' && rootId === 'cs')
@@ -498,7 +500,7 @@ export function mountNexusTree(host: HTMLElement, first: TreeData, cb: TreeCallb
           if (!o.gone && id.startsWith('s:') && N[id].parent === f) bot = Math.max(bot, o.y + o.h)
           else if (!o.gone && anc(id).includes(f)) bot = Math.max(bot, o.y + o.h)
         })
-        s += `<rect x="${fe.x - 14}" y="${fe.y - 14}" width="${fe.w + 28}" height="${bot - fe.y + 34}" rx="20" fill="${N[f].col}" fill-opacity=".055" stroke="${N[f].col}" stroke-opacity=".2"/>`
+        s += `<rect class="nxt-band" x="${fe.x - 14}" y="${fe.y - 14}" width="${fe.w + 28}" height="${bot - fe.y + 34}" rx="18"/>`
       }
     const g = q<SVGGElement>('[data-bands]')
     if (g.dataset.s !== String(s.length) || g.innerHTML !== s) {
