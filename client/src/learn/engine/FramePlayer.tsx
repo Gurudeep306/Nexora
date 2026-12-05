@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { SPEEDS, nudgeVizSpeed, useVizSpeed } from '@/viz/speed'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight, History, Maximize2, Minimize2, Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from 'lucide-react'
@@ -27,7 +28,6 @@ import { ALIASES } from '@/voice/scene/resolve'
  * on the timeline, keyboard keys and full screen.
  */
 
-const SPEEDS = [0.5, 1, 1.5, 2, 3]
 
 export function StructureView({ s }: { s: Structure }) {
   switch (s.kind) {
@@ -195,7 +195,8 @@ function guessScore(guess: string, frame: Frame): number {
 export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, className, onWhatIf }: FramePlayerProps) {
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [speed, setSpeed] = useState(1)
+  // One speed shared with every lesson animation (viz/speed.ts).
+  const [speed, setSpeed] = useVizSpeed()
   const [focus, setFocus] = useState(false)
   const [log, setLog] = useState(false)
   const [stageW, setStageW] = useState(760)
@@ -329,10 +330,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
       },
       speed: (to) => {
         flash()
-        setSpeed((s) => {
-          const k = SPEEDS.indexOf(s)
-          return to === 'normal' ? 1 : SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, k + (to === 'faster' ? 1 : -1)))]
-        })
+        nudgeVizSpeed(to)
       },
       whatIf: (input) => {
         const fn = live.current.onWhatIf

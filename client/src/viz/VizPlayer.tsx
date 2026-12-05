@@ -18,9 +18,13 @@ import { useVizLayout } from './useVizLayout'
 import { VizScene } from './VizScene'
 import { useSketcher } from './sketch'
 import { useLectureCue } from './lectureBus'
+import { SPEEDS, speedLabel, useVizSpeed } from './speed'
 import './viz.css'
 
 const STEP_MS = 2400
+
+/** Captions read as prose: a spaced " -> " becomes a real arrow ("node->next" stays code). */
+const prose = (t: string) => t.replace(/ -> /g, ' → ').replace(/ <- /g, ' ← ')
 
 function useMedia(query: string) {
   const [on, setOn] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
@@ -53,6 +57,9 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   const last = frames.length - 1
   const [i, setI] = useState(0)
   const [playing, setPlaying] = useState(false)
+  // The shared lesson-animation speed (viz/speed.ts): steps and their glide scale with it.
+  const [speed, setSpeed] = useVizSpeed()
+  const tweenMs = Math.round(Math.min(900, Math.max(160, TWEEN_MS / speed)))
   // Plays by itself whenever it comes into view (from the start again if it had
   // finished) and pauses off-screen; holds while focused by keyboard. Hovering
   // never holds it: the pointer usually rests over the figure as the page scrolls.
@@ -125,7 +132,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
     }
     const start = performance.now()
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / TWEEN_MS)
+      const t = Math.min(1, (now - start) / tweenMs)
       const f = interpolateFrames(from, frame, t)
       shownRef.current = f
       setShown(f)
@@ -137,6 +144,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
     }
     rafRef.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafRef.current)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new speed applies from the next step
   }, [frame, isStatic])
 
   // Playing stops by itself on the last frame.
@@ -157,9 +165,9 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   }, [isStatic, touched, last])
   useEffect(() => {
     if (!running) return
-    const t = window.setTimeout(() => setI((n) => Math.min(last, n + 1)), STEP_MS)
+    const t = window.setTimeout(() => setI((n) => Math.min(last, n + 1)), STEP_MS / speed)
     return () => window.clearTimeout(t)
-  }, [running, i, last])
+  }, [running, i, last, speed])
 
   const go = useCallback(
     (n: number) => {
@@ -214,7 +222,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
               {i === 0 ? 'Start' : `${String(i).padStart(2, '0')} / ${String(last).padStart(2, '0')}`}
             </span>
             <span className="sr-only">{i === 0 ? 'Start. ' : `Step ${i} of ${last}. `}</span>
-            <span className="nxv-caption-text">{frame.caption}</span>
+            <span className="nxv-caption-text">{prose(frame.caption)}</span>
           </p>
           <div className="nxv-transport" role="group" aria-label="Diagram controls">
             <button type="button" className="nxv-key" onClick={() => go(i - 1)} disabled={i === 0} aria-label="Previous step" title="Previous step (←)">
@@ -254,6 +262,13 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
                 aria-valuetext={i === 0 ? 'Start' : `Step ${i} of ${last}`}
               />
             )}
+            <div className="nxv-speed" role="group" aria-label="Speed">
+              {SPEEDS.map((sp) => (
+                <button key={sp} type="button" className="nxv-speed-opt" aria-pressed={speed === sp} onClick={() => setSpeed(sp)} title={`Play at ${speedLabel(sp)}`}>
+                  {speedLabel(sp)}
+                </button>
+              ))}
+            </div>
             <CleanToggle on={cleanLines} onChange={onCleanLines} />
             <button
               type="button"
@@ -274,7 +289,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
       {isStatic && (
         <ol className="nxv-captions" aria-label="What the diagram shows">
           {frames.map((f) => (
-            <li key={f.index}>{f.caption}</li>
+            <li key={f.index}>{prose(f.caption)}</li>
           ))}
         </ol>
       )}
@@ -287,7 +302,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
               <summary>Read it as text</summary>
               <ol>
                 {frames.map((f) => (
-                  <li key={f.index}>{f.caption}</li>
+                  <li key={f.index}>{prose(f.caption)}</li>
                 ))}
               </ol>
             </details>
