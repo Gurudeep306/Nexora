@@ -1,0 +1,35 @@
+/*
+  Dock settings: the v5 upgrade moves an untouched old default to the
+  shorter default pin list, and never touches a Dock someone customised.
+*/
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+
+const store = () => import(pathToFileURL(path.join(__dirname, '..', 'client', 'src', 'components', 'layout', 'dockStore.ts')).href);
+
+const OLD = ['hub', 'problems', 'contests', 'nexus', 'learn', 'analytics', 'social', 'live', 'submissions', 'bookmarks', 'explore', 'search'];
+
+test('an untouched old default moves to the short default', async () => {
+  const { sanitizeDock, DEFAULT_DOCK } = await store();
+  const out = sanitizeDock({ v: 4, pinned: OLD });
+  assert.deepEqual(out.pinned, DEFAULT_DOCK.pinned);
+  assert.equal(out.v, 5);
+  // Order does not matter: the same set is still the untouched default.
+  assert.deepEqual(sanitizeDock({ v: 4, pinned: [...OLD].reverse() }).pinned, DEFAULT_DOCK.pinned);
+});
+
+test('a customised Dock keeps its pins', async () => {
+  const { sanitizeDock } = await store();
+  assert.deepEqual(sanitizeDock({ v: 4, pinned: ['hub', 'live', 'search'] }).pinned, ['hub', 'live', 'search']);
+  assert.deepEqual(sanitizeDock({ v: 4, pinned: [...OLD, 'profile'] }).pinned, [...OLD, 'profile']);
+  // Once on v5, even the old list is a choice and stays.
+  assert.deepEqual(sanitizeDock({ v: 5, pinned: OLD }).pinned, OLD);
+});
+
+test('the default is short and every pin exists', async () => {
+  const { DEFAULT_DOCK, DOCK_BY_ID } = await store();
+  assert.ok(DEFAULT_DOCK.pinned.length <= 8);
+  for (const id of DEFAULT_DOCK.pinned) assert.ok(DOCK_BY_ID.has(id), id);
+});

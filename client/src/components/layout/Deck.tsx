@@ -93,11 +93,12 @@ function DockIcon({
   // The launch bounce leaps away from the Dock's edge.
   const launch = () => {
     if (reduce) return
-    const hop = [0, -16, 0, -5, 0]
+    // A small lift, not a bounce: calm feedback that the tap landed.
+    const hop = [0, -3, 0]
     void bounce.start(
       position === 'bottom'
-        ? { y: hop, transition: { duration: 0.55, ease: 'easeOut' } }
-        : { x: position === 'left' ? hop.map((v) => -v) : hop, transition: { duration: 0.55, ease: 'easeOut' } },
+        ? { y: hop, transition: { duration: 0.22, ease: 'easeOut' } }
+        : { x: position === 'left' ? hop.map((v) => -v) : hop, transition: { duration: 0.22, ease: 'easeOut' } },
     )
   }
 
@@ -113,13 +114,7 @@ function DockIcon({
           follows the chosen icon set, container and shape. Mono Docks show
           bare glyphs over a hover plate. */}
       {mono && (
-        <span
-          className={cn(
-            'dock-plate absolute inset-0 transition-colors duration-200 group-hover:bg-bg-surface-3',
-            active && 'bg-bg-surface-3',
-          )}
-          aria-hidden="true"
-        />
+        <span className="dock-plate absolute inset-0 transition-colors duration-200" data-active={active || undefined} aria-hidden="true" />
       )}
       <DockBadge
         item={item}
@@ -150,7 +145,6 @@ function DockIcon({
     <span
       data-side={position}
       className={cn('dock-dot absolute size-[5px] rounded-full transition-opacity duration-300', active ? 'opacity-100' : 'opacity-0')}
-      style={{ background: 'var(--color-text-primary)', boxShadow: '0 0 6px var(--color-text-primary)' }}
       aria-hidden="true"
     />
   )
