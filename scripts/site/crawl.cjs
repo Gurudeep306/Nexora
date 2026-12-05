@@ -59,7 +59,7 @@ const pattern = (p) => p.replace(/\/\d+(?=\/|$)/g, '/:n').split('/').map((s, i) 
       r.errors.push('load: ' + e.message.split('\n')[0])
     }
     await p.waitForTimeout(600)
-    r.notFound = await p.evaluate(() => /page not found|this page doesn.t exist|404/i.test(document.querySelector('main, [role=main], body')?.innerText?.slice(0, 600) || '')).catch(() => false)
+    r.notFound = await p.evaluate(() => /page not found|this page doesn.t exist|\b404\b(?!\s+\w)/i.test(document.querySelector('main, [role=main], body')?.innerText?.slice(0, 600) || '')).catch(() => false)
     r.sideways = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).catch(() => 0)
     if (axe) {
       await p.addScriptTag({ content: AXE }).catch(() => {})
