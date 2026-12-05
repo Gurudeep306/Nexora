@@ -10,7 +10,7 @@
   margin-bottom: 1.75rem;
   border-radius: 16px;
   background: var(--color-bg-surface);
-  box-shadow: var(--ui-elev-1), 0 0 0 1px var(--ui-edge);
+  box-shadow: var(--ui-solid);
 }
 @media (min-width: 1024px) {
   .nx-summary {
@@ -259,7 +259,7 @@
   padding: 1.125rem 1.25rem 1rem;
   border-radius: 14px;
   background: var(--color-bg-surface);
-  box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-elev-1);
+  box-shadow: var(--ui-solid);
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 .nx-subj-card:hover {

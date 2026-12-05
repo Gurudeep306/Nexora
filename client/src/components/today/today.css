@@ -34,7 +34,8 @@
     gap: 1.5rem;
     padding: 1.25rem;
     border-radius: 10px;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     background: var(--color-bg-surface);
   }
   @media (min-width: 768px) {
@@ -255,7 +256,8 @@
     flex-direction: column;
     padding: 1.125rem 1.25rem;
     border-radius: 10px;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     background: var(--color-bg-surface);
     transition: border-color var(--dur-fast) var(--ease-standard);
   }
@@ -413,7 +415,8 @@
     display: flex;
     flex-direction: column;
     border-radius: 10px;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     background: var(--color-bg-surface);
     overflow: hidden;
     transition: border-color var(--dur-fast) var(--ease-standard);
@@ -510,7 +513,8 @@
   }
 }
 .today-pick {
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 10px;
   background: var(--color-bg-surface);
   transition: border-color var(--dur-fast) var(--ease-standard);
@@ -638,7 +642,8 @@
 .today-live {
   margin: 1rem 0 0;
   padding: 0.875rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 10px;
   background: var(--color-bg-surface-2);
 }

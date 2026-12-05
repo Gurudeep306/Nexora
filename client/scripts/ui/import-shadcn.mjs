@@ -53,7 +53,8 @@ const COLOR_VAR_RE = new RegExp(`--color-(${tokenAlt})(?![\\w-])`, 'g')
 // The solid look. Applied after the token rename, so names are already `ui-*`.
 const SOLID = [
   // Surfaces: depth instead of a hairline outline.
-  [/ring-1 ring-ui-foreground\/10/g, 'shadow-(--ui-elev-2) ring-1 ring-(--ui-edge)'],
+  // The material tokens carry their own faint edge (styles/nexora-ui.css).
+  [/ring-1 ring-ui-foreground\/10/g, 'shadow-(--ui-elev-2)'],
   // Fields: filled, borderless until focus.
   [/border border-ui-input bg-transparent/g, 'border border-transparent bg-ui-field'],
   [/dark:bg-ui-input\/30/g, ''],
@@ -63,7 +64,7 @@ const SOLID = [
 const PER_FILE = {
   'card.tsx': [
     // Cards sit a little lower than popovers.
-    [/shadow-\(--ui-elev-2\) ring-1 ring-\(--ui-edge\)/, 'shadow-(--ui-elev-1) ring-1 ring-(--ui-edge)'],
+    [/shadow-\(--ui-elev-2\)/, 'shadow-(--ui-solid)'],
     [/rounded-xl/g, 'rounded-2xl'],
   ],
   'button.tsx': [

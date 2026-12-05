@@ -379,7 +379,7 @@ export function CommandPalette() {
             <div ref={listRef} id="palette-list" role="listbox" className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5">
               {noMatches && (
                 <div className="flex flex-col items-center px-6 pt-7 pb-5 text-center">
-                  <span className="flex size-10 items-center justify-center rounded-[10px] border border-border bg-bg-surface text-text-muted">
+                  <span className="flex size-10 items-center justify-center rounded-[10px] ui-solid bg-bg-surface text-text-muted">
                     <SearchX className="size-[18px]" aria-hidden="true" />
                   </span>
                   <p className="mt-3 mb-0 text-[13.5px] font-medium text-text-primary">No results for “{q}”</p>

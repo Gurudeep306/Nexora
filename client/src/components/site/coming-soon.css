@@ -96,7 +96,8 @@
   place-items: center;
   aspect-ratio: 1;
   border-radius: 6px;
-  border: 1px solid var(--cs-line);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   background: var(--cs-card);
   font: 500 13px/1 var(--cs-mono);
   color: var(--cs-muted);
@@ -130,7 +131,8 @@
   gap: 0.5rem;
   height: 2.375rem;
   padding: 0 1rem;
-  border: 1px solid var(--cs-line);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: var(--kit-control-radius, 6px);
   background: var(--cs-card);
   color: var(--cs-ink);
@@ -202,7 +204,8 @@
   gap: 0.5rem;
   height: 2.375rem;
   padding: 0 1rem;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: var(--kit-control-radius, 6px);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);

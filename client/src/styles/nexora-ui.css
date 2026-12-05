@@ -81,19 +81,47 @@
   --ui-sidebar-border: var(--ui-edge);
   --ui-sidebar-ring: var(--oklch-accent-0);
 
-  /* Depth (light). A faint edge carries the shape; the shadow only lifts it. */
-  --ui-edge: oklch(0.2 0.02 265 / 0.08);
-  --ui-elev-1: 0 1px 2px oklch(0.2 0.02 265 / 0.05), 0 8px 24px -14px oklch(0.2 0.02 265 / 0.14);
-  --ui-elev-2: 0 2px 4px oklch(0.2 0.02 265 / 0.06), 0 18px 40px -16px oklch(0.2 0.02 265 / 0.22);
-  --ui-elev-btn: 0 1px 2px oklch(0.2 0.02 265 / 0.16);
+  /* The solid material (owner's choice, 2026-12: boxes are filled
+     surfaces, not lines). Values are Radix Themes 3.2.1 (MIT): the
+     "classic" card shadow for resting boxes, shadow-5 for anything that
+     floats, built on Radix Colors slate-a / black-a. Dark adds coss ui's
+     (MIT) 1px light top edge. Corners follow Radix/Geist: 12px cards,
+     16px large panels. Used by .ui-solid and scripts/ui/solid-boxes.mjs. */
+  --ui-edge: #0000330f; /* slate-a3 */
+  --ui-solid: 0 0 0 1px #0000330f, 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 1px 1px 0 #00005506, 0 2px 1px -1px rgb(0 0 0 / 0.05),
+    0 1px 3px 0 rgb(0 0 0 / 0.05);
+  --ui-solid-hover: 0 0 0 1px #0000330f, 0 1px 1px 1px rgb(0 0 0 / 0.05), 0 2px 1px -1px #0000330f, 0 2px 3px -2px rgb(0 0 0 / 0.05),
+    0 3px 12px -4px #0000330f, 0 4px 16px -8px rgb(0 0 0 / 0.05);
+  --ui-elev-1: var(--ui-solid);
+  --ui-elev-2: 0 0 0 1px #0000330f, 0 12px 60px rgb(0 0 0 / 0.15), 0 12px 32px -16px #0009321f;
+  --ui-elev-btn: 0 1px 2px oklch(0.2 0.02 265 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.16);
 }
 
 [data-mode='dark'] {
   --ui-popover: var(--oklch-bg-2);
-  --ui-edge: oklch(1 0 0 / 0.07);
-  --ui-elev-1: inset 0 1px 0 oklch(1 0 0 / 0.045), 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -12px oklch(0 0 0 / 0.45);
-  --ui-elev-2: inset 0 1px 0 oklch(1 0 0 / 0.05), 0 2px 4px oklch(0 0 0 / 0.35), 0 18px 44px -14px oklch(0 0 0 / 0.6);
-  --ui-elev-btn: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 1px 2px oklch(0 0 0 / 0.3);
+  --ui-edge: rgb(255 255 255 / 0.06); /* coss ui dark edge */
+  --ui-solid: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.15), 0 1px 1px 0 rgb(0 0 0 / 0.4),
+    0 2px 1px -1px rgb(0 0 0 / 0.4), 0 1px 3px 0 rgb(0 0 0 / 0.3);
+  --ui-solid-hover: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px #d9edff40, 0 0 1px 1px #d3edf81d, 0 0 12px -2px #d6ebfd30,
+    0 1px 3px 0 rgb(0 0 0 / 0.3);
+  --ui-elev-2: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px #d6ebfd30, 0 12px 60px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.5);
+  --ui-elev-btn: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+/* A solid box: filled surface, no drawn line. Keeps a transparent 1px
+   border so swapping it in never shifts layout. Hover lifts links/buttons. */
+@layer components {
+  .ui-solid {
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
+    transition: box-shadow 120ms ease;
+  }
+  :is(a, button, [role='button'], label).ui-solid:hover {
+    box-shadow: var(--ui-solid-hover);
+  }
+}
+@media (forced-colors: active) {
+  .ui-solid { border-color: CanvasText; }
 }
 
 /* prompt-kit text loaders (sc/loader.tsx) use the site's `shimmer` keyframes

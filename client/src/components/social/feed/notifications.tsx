@@ -109,7 +109,7 @@ export function NotificationsTab({ onSeen }: { onSeen?: () => void }) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="mb-3 flex items-center gap-1 rounded-xl border border-border bg-bg-surface-2/70 p-1" role="tablist" aria-label="Notification filter">
+      <div className="mb-3 flex items-center gap-1 rounded-xl ui-solid bg-bg-surface-2/70 p-1" role="tablist" aria-label="Notification filter">
         {(['all', 'mentions'] as const).map((f) => (
           <button
             key={f}

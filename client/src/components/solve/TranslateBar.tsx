@@ -188,7 +188,7 @@ export function TranslateBar({
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <button
-              className="flex h-7 min-w-36 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface-2 px-2 text-[12px] text-foreground transition-colors hover:border-border-strong data-[state=open]:border-primary/60"
+              className="flex h-7 min-w-36 cursor-pointer items-center gap-1.5 rounded-md ui-solid bg-surface-2 px-2 text-[12px] text-foreground transition-colors hover:border-border-strong data-[state=open]:border-primary/60"
               aria-label="Translate to"
             >
               <span className="flex-1 truncate text-left">{targetInfo ? `${targetInfo.native} · ${targetInfo.name}` : 'Translate to…'}</span>

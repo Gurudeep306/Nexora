@@ -108,7 +108,7 @@ export default function GatePlannerPage() {
                       min={todayKey}
                       value={plan.examDate ?? ''}
                       onChange={(e) => update({ examDate: e.target.value || null })}
-                      className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-bg-surface-2 px-3 text-[13.5px] text-text-primary [color-scheme:light_dark] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary"
+                      className="h-9 min-w-0 flex-1 rounded-lg ui-solid bg-bg-surface-2 px-3 text-[13.5px] text-text-primary [color-scheme:light_dark] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary"
                     />
                     {plan.examDate && (
                       <Button variant="ghost" size="sm" onClick={() => update({ examDate: null })} aria-label="Clear exam date">
@@ -277,7 +277,7 @@ function TaskCard({ t }: { t: PlanTask }) {
   return (
     <Link
       to={taskHref(t)}
-      className="group flex h-full items-center gap-3 rounded-xl border border-border p-3 transition-colors hover:border-accent-brand/40 hover:bg-bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary"
+      className="group flex h-full items-center gap-3 rounded-xl ui-solid p-3 transition-colors hover:border-accent-brand/40 hover:bg-bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary"
     >
       <span
         className={cn(

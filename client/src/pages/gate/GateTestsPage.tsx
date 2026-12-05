@@ -45,7 +45,7 @@ const paceFor = (count: number) => Math.max(5, Math.round((count * 180) / 65 / 5
 
 function Seg<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: Array<{ id: T; label: string; hint?: string }>; label: string }) {
   return (
-    <div className="flex flex-wrap gap-1 rounded-xl border border-border bg-bg-surface p-0.5" role="radiogroup" aria-label={label}>
+    <div className="flex flex-wrap gap-1 rounded-xl ui-solid bg-bg-surface p-0.5" role="radiogroup" aria-label={label}>
       {options.map((o) => (
         <button
           key={o.id}
@@ -341,7 +341,7 @@ export default function GateTestsPage() {
                     />
                   </Field>
                 </div>
-                <label className="flex items-center justify-between gap-3 rounded-xl border border-border bg-bg-surface-2/50 px-3 py-2.5 text-[13px]">
+                <label className="flex items-center justify-between gap-3 rounded-xl ui-solid bg-bg-surface-2/50 px-3 py-2.5 text-[13px]">
                   <span>
                     <span className="font-medium text-text-primary">Negative marking</span>
                     <span className="block text-[12px] text-text-muted">−1/3 of the marks on a wrong MCQ, as in GATE</span>

@@ -87,7 +87,7 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
 
   return (
     <div
-      className="py-block lab-block overflow-hidden rounded-[12px] border border-border bg-bg-surface"
+      className="py-block lab-block overflow-hidden rounded-[12px] ui-solid bg-bg-surface"
       role="group"
       aria-label={`${info.label} example: ${title ?? 'code'}`}
     >
@@ -95,7 +95,7 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
         <span className="flex min-w-0 items-center gap-2">
           <span className="py-title truncate text-[13px] font-semibold text-text-primary">{title ?? info.label}</span>
           {title && (
-            <span className="rounded-[5px] border border-border bg-bg-surface px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-text-muted">
+            <span className="rounded-[5px] ui-solid bg-bg-surface px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-text-muted">
               {info.label}
             </span>
           )}
@@ -216,7 +216,7 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
           </div>
           <Suspense
             fallback={
-              <div className="flex min-h-[7rem] items-center justify-center gap-2 rounded-[8px] border border-border bg-bg-surface text-[13px] text-text-muted">
+              <div className="flex min-h-[7rem] items-center justify-center gap-2 rounded-[8px] ui-solid bg-bg-surface text-[13px] text-text-muted">
                 <Loader2 className="size-4 animate-spin text-accent-brand" aria-hidden="true" />
                 Preparing interactive trace…
               </div>

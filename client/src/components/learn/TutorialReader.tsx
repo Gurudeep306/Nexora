@@ -160,7 +160,7 @@ export function TutorialReader({
                     <li key={p.id}>
                       <Link
                         to={`/solve/${p.id}`}
-                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-2.5 py-2 transition-colors duration-200 hover:border-primary"
+                        className="flex cursor-pointer items-center gap-2 rounded-lg ui-solid bg-background px-2.5 py-2 transition-colors duration-200 hover:border-primary"
                       >
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs text-foreground">{p.title}</p>

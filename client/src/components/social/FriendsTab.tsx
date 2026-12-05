@@ -188,7 +188,7 @@ export function FriendsTab({ me, socket }: Props) {
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.2, delay: Math.min(i * 0.03, 0.3) }}
                     >
-                      <div className="flex items-center gap-3 rounded-lg border border-border bg-surface-2/50 px-3 py-2.5 transition-colors duration-200 hover:border-primary/60">
+                      <div className="flex items-center gap-3 rounded-lg ui-solid bg-surface-2/50 px-3 py-2.5 transition-colors duration-200 hover:border-primary/60">
                         <Avatar
                           seed={f.username}
                           avatar={f.avatar}
@@ -252,7 +252,7 @@ export function FriendsTab({ me, socket }: Props) {
                 {results.map((u) => (
                   <li
                     key={u.username}
-                    className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2"
+                    className="flex items-center gap-3 rounded-lg ui-solid bg-surface px-3 py-2"
                   >
                     <Avatar
                       seed={u.username}
@@ -375,7 +375,7 @@ export function FriendsTab({ me, socket }: Props) {
                 {outgoing.map((r) => (
                   <li
                     key={r.id}
-                    className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2"
+                    className="flex items-center gap-3 rounded-lg ui-solid bg-surface px-3 py-2"
                   >
                     <Avatar seed={r.username} avatar={r.avatar} src={avatarSrc(r)} name={r.display_name || r.username} size="sm" />
                     <div className="min-w-0 flex-1">

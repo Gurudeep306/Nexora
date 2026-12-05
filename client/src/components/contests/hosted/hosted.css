@@ -35,7 +35,8 @@
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 6px;
   background: var(--color-bg-surface-2);
   font-family: var(--font-mono);
@@ -80,7 +81,8 @@
 .hc-box {
   min-width: 0;
   padding: 16px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }
@@ -107,7 +109,8 @@
   gap: 8px;
   margin: 0 0 14px;
   padding: 10px 12px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-left: 2px solid var(--color-state-warning);
   border-radius: 8px;
   background: var(--color-bg-surface-2);
@@ -182,7 +185,8 @@ a.hc-title:hover {
   width: 4.25rem;
   height: 1.875rem;
   padding: 0 8px;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 6px;
   background: var(--color-bg-field);
   font-family: var(--font-mono);
@@ -331,7 +335,8 @@ a.hc-title:hover {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 8px;
   background: var(--color-bg-surface);
   cursor: pointer;
@@ -382,7 +387,8 @@ a.hc-title:hover {
   gap: 12px;
   margin-top: 10px;
   padding: 14px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 10px;
   background: var(--color-bg-surface-2);
 }
@@ -406,7 +412,8 @@ a.hc-title:hover {
 .hc-fig {
   position: relative;
   width: 7rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 6px;
   background: var(--color-bg-surface);
   overflow: hidden;
@@ -425,7 +432,8 @@ a.hc-title:hover {
 .hc-preview {
   min-width: 0;
   padding: 12px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }
@@ -441,7 +449,8 @@ a.hc-title:hover {
   min-width: 0;
   overflow-wrap: anywhere;
   padding: 5px 10px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 6px;
   background: var(--color-bg-surface-2);
   font-family: var(--font-mono);
@@ -488,7 +497,8 @@ a.hc-title:hover {
 .hc-table-wrap {
   max-width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 10px;
   background: var(--color-bg-surface);
 }
@@ -628,7 +638,8 @@ a.hc-title:hover {
 }
 .hc-review-q {
   padding: 14px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-left: 2px solid var(--color-border-strong);
   border-radius: 10px;
   background: var(--color-bg-surface);

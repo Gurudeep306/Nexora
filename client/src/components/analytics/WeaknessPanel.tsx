@@ -83,7 +83,7 @@ export function WeaknessPanel({ data }: { data: WeaknessResponse }) {
                     <li key={p.id}>
                       <Link
                         to={`/solve/${p.id}`}
-                        className="group flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-2 transition-all duration-200 hover:border-primary hover:glow-box"
+                        className="group flex cursor-pointer items-center gap-2 rounded-lg ui-solid bg-surface px-2.5 py-2 transition-all duration-200 hover:border-primary hover:glow-box"
                       >
                         <span className="min-w-0 flex-1 truncate text-xs text-foreground">{p.title}</span>
                         <PlatformBadge platform={p.platform} />

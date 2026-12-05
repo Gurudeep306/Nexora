@@ -229,7 +229,7 @@ export function Composer({
           </AnimatePresence>
 
           {code && (
-            <div className="mt-2 overflow-hidden rounded-xl border border-border bg-[var(--color-code-bg)]">
+            <div className="mt-2 overflow-hidden rounded-xl ui-solid bg-[var(--color-code-bg)]">
               <div className="flex items-center justify-between gap-2 border-b border-border px-2 py-1.5">
                 <Select value={code.lang} onValueChange={(lang) => setCode({ ...code, lang })} aria-label="Code language" className="h-7 w-36 text-xs">
                   {CODE_LANGS.map((l) => (

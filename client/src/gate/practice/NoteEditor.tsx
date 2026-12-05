@@ -86,7 +86,7 @@ export const NoteEditor = forwardRef<NoteEditorHandle, { questionId: string; cla
   }
 
   return (
-    <section className={cn('rounded-xl border border-border bg-bg-surface', className)} aria-label="Your note">
+    <section className={cn('rounded-xl ui-solid bg-bg-surface', className)} aria-label="Your note">
       <div className="flex items-center gap-1 border-b border-border px-2 py-1.5">
         <NotebookPen className="ml-1 size-3.5 text-text-muted" />
         <span className="mr-2 text-[12px] font-semibold text-text-secondary">My note</span>

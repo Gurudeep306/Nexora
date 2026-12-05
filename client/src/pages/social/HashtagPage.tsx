@@ -30,7 +30,7 @@ export default function HashtagPage() {
         >
           <div className="ng-cover-grid" />
           <div className="relative flex items-center gap-4">
-            <span className="grid size-14 place-items-center rounded-2xl border border-border bg-bg-surface/70 text-state-info backdrop-blur">
+            <span className="grid size-14 place-items-center rounded-2xl ui-solid bg-bg-surface/70 text-state-info backdrop-blur">
               <Hash className="size-7" />
             </span>
             <div>

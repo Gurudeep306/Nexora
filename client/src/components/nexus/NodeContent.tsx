@@ -358,7 +358,7 @@ export function NodeContent({
           </h3>
           <div className="space-y-4">
             {data.lessons.map((l) => (
-              <div key={l.id} className="rounded-xl border border-border bg-surface/60 p-3.5">
+              <div key={l.id} className="rounded-xl ui-solid bg-surface/60 p-3.5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="mb-0 text-[11px] text-foreground-faint">{l.chapter}</p>

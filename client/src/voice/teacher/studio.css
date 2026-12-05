@@ -25,7 +25,8 @@
   .ts-stage {
     position: relative;
     padding: 1rem 0.75rem 0;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     border-radius: var(--kit-card-radius, 1rem);
     background: color-mix(in oklab, var(--color-text-primary) 3%, var(--color-bg-surface));
     overflow: hidden;
@@ -132,7 +133,8 @@
     object-fit: cover;
     object-position: top;
     border-radius: var(--kit-card-radius-sm, 0.75rem);
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
   }
   span.tch-card-face { display: grid; place-items: center; color: var(--color-text-muted); }

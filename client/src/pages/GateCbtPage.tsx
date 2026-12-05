@@ -76,7 +76,7 @@ export default function GateCbtPage() {
             />
           </label>
           <div
-            className="flex h-10 items-center rounded-[6px] border border-border bg-bg-surface p-0.5"
+            className="flex h-10 items-center rounded-[6px] ui-solid bg-bg-surface p-0.5"
             role="radiogroup"
             aria-label="Exam"
           >
@@ -105,7 +105,7 @@ export default function GateCbtPage() {
         ) : meta.error ? (
           <ErrorState message={meta.error} onRetry={meta.refetch} />
         ) : byYear.length === 0 ? (
-          <div className="card rounded-[12px] border border-border bg-bg-surface">
+          <div className="card rounded-[12px] ui-solid bg-bg-surface">
             <EmptyState icon="search" title="No papers match" description="Try another year or exam." />
           </div>
         ) : (
@@ -125,7 +125,7 @@ export default function GateCbtPage() {
                       <Link
                         key={p.id}
                         to={`${GATE_ROUTES.cbt}/${p.id}`}
-                        className="card card-interactive group flex items-center gap-3 rounded-[10px] border border-border bg-bg-surface !p-3.5 transition-colors hover:border-border-hover"
+                        className="card card-interactive group flex items-center gap-3 rounded-[10px] ui-solid bg-bg-surface !p-3.5 transition-colors hover:border-border-hover"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="text-[14px] font-semibold tracking-tight text-text-primary tabular-nums">
@@ -145,7 +145,7 @@ export default function GateCbtPage() {
                             )}
                           </div>
                         </div>
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-border bg-bg-surface-2 text-text-secondary transition-colors group-hover:border-accent-brand group-hover:bg-accent-brand/10 group-hover:text-accent-brand">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-[6px] ui-solid bg-bg-surface-2 text-text-secondary transition-colors group-hover:border-accent-brand group-hover:bg-accent-brand/10 group-hover:text-accent-brand">
                           <Play className="size-3.5" />
                         </span>
                       </Link>

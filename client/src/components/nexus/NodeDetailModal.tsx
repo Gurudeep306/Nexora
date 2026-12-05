@@ -109,7 +109,7 @@ export function NodeDetailModal({
                   href={r.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-border bg-surface-2 px-2 py-1 text-[11px] font-semibold text-info transition-colors hover:border-info/50 hover:bg-info/10"
+                  className="inline-flex items-center gap-1 rounded-md ui-solid bg-surface-2 px-2 py-1 text-[11px] font-semibold text-info transition-colors hover:border-info/50 hover:bg-info/10"
                 >
                   <ExternalLink className="size-3" aria-hidden="true" />
                   {r.title}

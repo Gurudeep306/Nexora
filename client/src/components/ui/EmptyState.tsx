@@ -79,7 +79,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
       {onRetry && (
         <button
           onClick={onRetry}
-          className="cursor-pointer rounded-[var(--radius-control)] border border-border-strong px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-text-primary/5"
+          className="cursor-pointer rounded-[var(--radius-control)] ui-solid px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-text-primary/5"
         >
           Retry
         </button>

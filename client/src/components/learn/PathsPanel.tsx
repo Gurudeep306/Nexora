@@ -74,7 +74,7 @@ export function PathsPanel() {
                   <CardContent className="flex h-full flex-col gap-3 p-5">
                     <div className="flex items-start gap-3">
                       <span
-                        className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2"
+                        className="flex size-11 shrink-0 items-center justify-center rounded-xl ui-solid bg-surface-2"
                         style={{ color: p.color }}
                         aria-hidden="true"
                       >

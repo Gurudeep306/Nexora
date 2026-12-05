@@ -74,7 +74,7 @@ export function DsaProblems({ node }: { node: NexusNode }) {
               <Link
                 to={`/solve/${p.id}`}
                 className={cn(
-                  'group flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-2 transition-all duration-200',
+                  'group flex items-center gap-2 rounded-lg ui-solid bg-surface px-2.5 py-2 transition-all duration-200',
                   'cursor-pointer hover:border-primary hover:glow-box',
                 )}
               >
@@ -123,7 +123,7 @@ function SubjectPyqs({ node }: { node: NexusNode }) {
             <li key={q.id}>
               <Link
                 to={`/gate/practice?ids=${ids}&i=${i}`}
-                className="group flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-2 transition-colors duration-200 hover:border-primary"
+                className="group flex cursor-pointer items-center gap-2 rounded-lg ui-solid bg-surface px-2.5 py-2 transition-colors duration-200 hover:border-primary"
               >
                 <Play className="size-3 shrink-0 text-primary-bright opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-foreground">{q.id}</span>
@@ -330,7 +330,7 @@ export function NodePanel({
 
           {/* state */}
           {!node.unlocked ? (
-            <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs text-foreground-dim">
+            <div className="flex items-center gap-2 rounded-lg ui-solid bg-surface-2 px-3 py-2 text-xs text-foreground-dim">
               <Lock className="size-3.5 shrink-0 text-warning" aria-hidden="true" />
               Locked — complete the prerequisite skills below first.
             </div>

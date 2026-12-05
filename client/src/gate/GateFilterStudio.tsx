@@ -198,7 +198,7 @@ export function GateFilterStudio({
             </button>
           )}
         </label>
-        <div className="flex h-10 shrink-0 items-center rounded-xl border border-border bg-bg-surface p-0.5" role="tablist" aria-label="View">
+        <div className="flex h-10 shrink-0 items-center rounded-xl ui-solid bg-bg-surface p-0.5" role="tablist" aria-label="View">
           {(
             [
               ['practice', 'Practice', Square],
@@ -226,7 +226,7 @@ export function GateFilterStudio({
 
       {/* Row 2: primary navigation — exam, paper, subject, sort */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex h-9 items-center rounded-xl border border-border bg-bg-surface p-0.5" role="radiogroup" aria-label="Exam">
+        <div className="flex h-9 items-center rounded-xl ui-solid bg-bg-surface p-0.5" role="radiogroup" aria-label="Exam">
           {EXAMS.map((e) => {
             const on = e.id ? f.exam.length === 1 && f.exam[0] === e.id : f.exam.length === 0
             return (

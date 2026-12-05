@@ -48,6 +48,31 @@ const aa = (dark, lch) => {
   const [L, C, H] = lch.split(' ').map(Number)
   return `${(L - 0.045).toFixed(3)} ${C.toFixed(3)} ${H.toFixed(1)}`
 }
+// WCAG contrast of two hex colours.
+const lum = (hex) => {
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(hex.replace('#', '').slice(i, i + 2), 16) / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}
+const mixHex = (a, b, t) =>
+  '#' + [0, 2, 4].map((i) => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - t) + parseInt(b.slice(1 + i, 3 + i), 16) * t).toString(16).padStart(2, '0')).join('')
+// Muted text: the lightest point between slate 10 and 11 that still reads at
+// 4.5:1 on every surface it sits on (Radix keeps step 10 for icons, not text).
+function mutedText(dark) {
+  const g = R[dark ? 'slateDark' : 'slate']
+  const grounds = dark ? [g.slate1, g.slate3, g.slate4, g.slate5] : [g.slate2, '#ffffff', g.slate3, g.slate4]
+  for (let t = 0; t <= 1.0001; t += 0.02) {
+    const c = mixHex(g.slate10, g.slate11, t)
+    if (grounds.every((bg) => ratio(c, bg) >= 4.5)) return oklch(c)
+  }
+  return oklch(g.slate11)
+}
 const step = (name, dark, i) => oklch(R[`${name}${dark ? 'Dark' : ''}`][`${name}${i}`])
 
 function mode(dark) {
@@ -56,7 +81,7 @@ function mode(dark) {
     // Solid boxes: a card is a clear filled step above the page, not a line.
     // Dark: slate-1 page, slate-3 cards. Light: slate-2 page, white cards.
     bg: dark ? [s(1), s(3), s(4), s(5), s(6)] : [s(2), '1.000 0.000 0', s(3), s(4), s(5)],
-    fg: [s(12), s(11), s(10)],
+    fg: [s(12), s(11), mutedText(dark)],
     border: s(7),
     // Indigo: step 9 is the solid fill, 10 its hover; dark uses 11 so the
     // same colour also reads as link text on the dark page.

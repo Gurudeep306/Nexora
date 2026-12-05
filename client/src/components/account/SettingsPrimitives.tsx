@@ -17,7 +17,7 @@ export function ToggleRow({
   return (
     <label
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-border bg-surface px-3.5 py-2.5 transition-colors duration-200 hover:border-border-glow',
+        'flex cursor-pointer items-center justify-between gap-4 rounded-lg ui-solid bg-surface px-3.5 py-2.5 transition-colors duration-200 hover:border-border-glow',
         disabled && 'cursor-not-allowed opacity-50',
       )}
     >

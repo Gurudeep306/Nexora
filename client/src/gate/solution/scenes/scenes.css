@@ -38,7 +38,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 10px;
   background-color: var(--color-bg-surface);
   background-image: radial-gradient(
@@ -54,7 +55,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 8px;
   background-color: color-mix(in oklab, var(--color-bg-surface-2) 45%, var(--color-bg-surface));
   overflow: hidden;
@@ -93,7 +95,8 @@
   flex: none;
   padding: 2px 7px;
   border-radius: 6px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   background: var(--color-bg-surface);
   font: 600 10px/1.3 var(--font-mono);
   color: var(--color-text-muted);
@@ -322,7 +325,8 @@
   position: relative;
   min-height: 1.9rem;
   border-radius: 6px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   background: var(--color-bg-surface-2);
   font: 600 0.84rem/1.1 var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -379,7 +383,8 @@
   gap: 6px;
   padding: 3px 9px;
   border-radius: 6px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   background: var(--color-bg-surface);
   font: 600 0.76rem/1.4 var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -410,7 +415,8 @@
 /* Code traces */
 .sc .sc-code {
   padding: 8px 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 8px;
   background: var(--color-bg-app);
   font: 0.8rem/1.65 var(--font-mono);

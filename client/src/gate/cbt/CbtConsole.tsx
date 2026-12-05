@@ -395,7 +395,7 @@ export function CbtConsole({
             </div>
             {intro}
             <InstructionsBody durationMinutes={durationMinutes} totalQuestions={questions.length} totalMarks={totalMarks} sections={sections} negativeMarking={negativeMarking} />
-            <label className="flex items-start gap-2.5 rounded-xl border border-border bg-bg-surface p-3 text-[13.5px]">
+            <label className="flex items-start gap-2.5 rounded-xl ui-solid bg-bg-surface p-3 text-[13.5px]">
               <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-accent-brand)]" />
               <span>I have read and understood the instructions. I agree that the answer key and solutions are shown only after I submit.</span>
             </label>
@@ -479,7 +479,7 @@ export function CbtConsole({
     </div>
   )
 
-  const toolBtn = 'inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-bg-surface px-2.5 text-[12.5px] text-text-secondary hover:bg-bg-surface-2 hover:text-text-primary'
+  const toolBtn = 'inline-flex h-9 items-center gap-1.5 rounded-lg ui-solid bg-bg-surface px-2.5 text-[12.5px] text-text-secondary hover:bg-bg-surface-2 hover:text-text-primary'
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary">
@@ -757,7 +757,7 @@ export function CbtConsole({
       />
 
       {(isSubmitting || submitError) && (
-        <div className="fixed inset-x-0 bottom-4 z-[130] mx-auto w-fit max-w-[92vw] rounded-xl border border-border bg-bg-surface px-4 py-2.5 text-[13px]" role="status">
+        <div className="fixed inset-x-0 bottom-4 z-[130] mx-auto w-fit max-w-[92vw] rounded-xl ui-solid bg-bg-surface px-4 py-2.5 text-[13px]" role="status">
           {isSubmitting ? (
             'Evaluating your responses…'
           ) : (

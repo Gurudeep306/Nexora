@@ -36,7 +36,8 @@
     gap: 0.375rem;
     height: 1.375rem;
     padding: 0 0.5rem;
-    border: 1px solid var(--color-border-strong);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     border-radius: 6px;
     background: var(--color-bg-surface-2);
     color: var(--color-text-primary);
@@ -260,7 +261,8 @@
     gap: 0.45rem;
     margin-top: 0.625rem;
     padding: 0.3125rem 0.625rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     border-radius: 6px;
     background: var(--color-bg-surface-2);
     font-family: var(--font-body);
@@ -281,7 +283,8 @@
   .desk-figures {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     border-radius: 10px;
     background: var(--color-bg-surface);
     overflow: hidden;
@@ -362,7 +365,8 @@
   /* System health telemetry card */
   .desk-weather {
     padding: 1.25rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     border-radius: 10px;
     background: var(--color-bg-surface);
   }
@@ -538,7 +542,8 @@
   .desk-story {
     min-width: 0;
     padding: 1.125rem 1.25rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     border-radius: 10px;
     background: var(--color-bg-surface);
   }
@@ -574,7 +579,8 @@
   /* ── Live event stream ── */
   .desk-wire {
     padding: 1.125rem 1.25rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     border-radius: 10px;
     background: var(--color-bg-surface);
   }

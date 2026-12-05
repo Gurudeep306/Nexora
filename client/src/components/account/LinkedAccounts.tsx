@@ -214,7 +214,7 @@ function JudgeRow({ judge, account, onChange }: { judge: Judge; account: Account
       )}
 
       {account?.pending && !account.verified && (
-        <div className="space-y-3 rounded-lg border border-border bg-bg-surface-2/50 p-3.5">
+        <div className="space-y-3 rounded-lg ui-solid bg-bg-surface-2/50 p-3.5">
           <p className="mb-0 text-[13px] text-text-secondary">
             Prove <span className="font-medium text-text-primary">{account.handle}</span> is yours: {account.pending.howTo}
           </p>
@@ -318,7 +318,7 @@ function CopyCode({ code }: { code: string }) {
           setTimeout(() => setDone(false), 1500)
         })
       }}
-      className="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-bg-surface px-2.5 font-mono text-[12.5px] text-text-primary hover:bg-bg-surface-2"
+      className="inline-flex h-8 items-center gap-2 rounded-md ui-solid bg-bg-surface px-2.5 font-mono text-[12.5px] text-text-primary hover:bg-bg-surface-2"
       aria-label={`Copy ${code}`}
     >
       {code}

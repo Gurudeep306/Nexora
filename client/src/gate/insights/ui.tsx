@@ -280,7 +280,7 @@ export function LinkButton({
 /** "Backend not live yet" note shown instead of an error wall. */
 export function OfflineNote({ what }: { what: string }) {
   return (
-    <p className="flex items-center gap-2 rounded-md border border-border bg-bg-surface-2 px-3 py-2 text-[12.5px] text-text-muted" role="status">
+    <p className="flex items-center gap-2 rounded-md ui-solid bg-bg-surface-2 px-3 py-2 text-[12.5px] text-text-muted" role="status">
       <Icon name="info" className="size-3.5 shrink-0 text-text-muted" />
       {what} will appear here once you start practising.
     </p>

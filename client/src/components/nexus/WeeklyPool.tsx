@@ -60,7 +60,7 @@ export function WeeklyPool({
         {level.topics.map((topic) => {
           const open = openTopic === topic.name
           return (
-            <div key={topic.name} className="overflow-hidden rounded-lg border border-border bg-surface">
+            <div key={topic.name} className="overflow-hidden rounded-lg ui-solid bg-surface">
               <button
                 type="button"
                 aria-expanded={open}

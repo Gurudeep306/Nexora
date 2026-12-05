@@ -96,7 +96,7 @@ export function TestResultView({ test, questions, subjectName }: { test: GateTes
               ['Skipped', String(r.skipped), 'not answered'],
               ['Time used', fmtDuration(r.timeMs), `${fmtDuration(avg)} per question`],
             ].map(([k, v, sub]) => (
-              <div key={k} className="rounded-xl border border-border bg-bg-surface-2/50 px-3 py-2">
+              <div key={k} className="rounded-xl ui-solid bg-bg-surface-2/50 px-3 py-2">
                 <dt className="text-[11px] text-text-muted">{k}</dt>
                 <dd className="font-mono text-[18px] font-semibold text-text-primary tabular-nums">{v}</dd>
                 <dd className="truncate text-[11px] text-text-muted">{sub}</dd>
@@ -106,7 +106,7 @@ export function TestResultView({ test, questions, subjectName }: { test: GateTes
         </Card>
 
         {wrongIds.length > 0 && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border-strong bg-bg-surface px-4 py-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl ui-solid bg-bg-surface px-4 py-3">
             <Icon name="target" className="size-5 text-text-secondary" />
             <p className="min-w-0 flex-1 text-[13.5px] text-text-secondary">
               <strong className="font-semibold text-text-primary">{wrongIds.length}</strong> question{wrongIds.length === 1 ? '' : 's'} to revisit ({r.wrong} wrong, {r.skipped} skipped). Wrong answers are already queued for review tomorrow.
@@ -188,7 +188,7 @@ export function TestResultView({ test, questions, subjectName }: { test: GateTes
             <h2 id="pq-h" className="text-[14px] font-semibold text-text-primary">
               Question by question
             </h2>
-            <div className="flex gap-1 rounded-xl border border-border bg-bg-surface p-0.5" role="radiogroup" aria-label="Show">
+            <div className="flex gap-1 rounded-xl ui-solid bg-bg-surface p-0.5" role="radiogroup" aria-label="Show">
               {(['all', 'wrong', 'skipped', 'correct'] as const).map((k) => (
                 <button
                   key={k}

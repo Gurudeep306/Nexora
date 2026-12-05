@@ -58,8 +58,8 @@ export function AchievementSummary({ achievements }: { achievements: Achievement
               </p>
               <div className="grid gap-3 md:grid-cols-3">
                 {nextUp.map(({ a, pct: p }) => (
-                  <div key={a.id} className="flex items-center gap-3 rounded-lg border border-border bg-surface-2/60 p-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface">
+                  <div key={a.id} className="flex items-center gap-3 rounded-lg ui-solid bg-surface-2/60 p-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg ui-solid bg-surface">
                       <AchievementIcon icon={a.icon} locked className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">

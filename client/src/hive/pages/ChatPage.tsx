@@ -1042,7 +1042,7 @@ function InstructionsDialog({ open, convo, onClose, onSaved }: { open: boolean; 
   }, [open, convo])
   return (
     <Modal open={open} onClose={onClose} title="Instructions for this chat" description="A system prompt every reply in this chat follows — a persona, a format, a codebase’s conventions." size="lg">
-      <textarea value={v} onChange={(e) => setV(e.target.value)} rows={10} className="w-full rounded-xl border hive-line bg-text-primary/[0.03] p-3 text-[13.5px] outline-none focus:border-accent-brand/50" placeholder="e.g. You are a senior React + Node reviewer for the NexoraGuru codebase. Answer with code first." />
+      <textarea value={v} onChange={(e) => setV(e.target.value)} rows={10} className="w-full rounded-xl ui-solid bg-text-primary/[0.03] p-3 text-[13.5px] outline-none focus:border-accent-brand/50" placeholder="e.g. You are a senior React + Node reviewer for the NexoraGuru codebase. Answer with code first." />
       <div className="mt-4 flex justify-end gap-2">
         <button type="button" onClick={onClose} className="h-9 rounded-lg px-4 text-[13px] text-text-secondary hover:bg-text-primary/[0.06]">
           Cancel

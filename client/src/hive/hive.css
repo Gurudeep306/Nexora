@@ -47,7 +47,8 @@
 /* ── Surfaces ───────────────────────────────────────────────────────────── */
 .hive-card {
   background: var(--hv-surface-1);
-  border: 1px solid var(--hv-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: var(--hv-r-card);
 }
 .hive-card-hover {
@@ -65,7 +66,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   background: var(--hv-surface-1);
-  border: 1px solid var(--hv-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: var(--hv-r-card);
   overflow: hidden;
 }
@@ -75,7 +77,8 @@
 /* Composer: crisp bordered surface; sharpens cleanly on focus. */
 .hive-composer {
   background: var(--hv-surface-1);
-  border: 1px solid var(--hv-border-strong);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: var(--hv-r-card);
   transition: border-color 140ms var(--hive-ease);
 }
@@ -106,7 +109,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--hv-text-2);
   background: var(--hv-fill);
-  border: 1px solid var(--hv-border-subtle);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   transition: color 120ms var(--hive-ease), background-color 120ms var(--hive-ease), border-color 120ms var(--hive-ease);
 }
 button.hive-chip:hover,
@@ -234,14 +238,15 @@ a.hive-chip:hover {
   border-radius: 4px;
   font-size: 0.88em;
   background: var(--hv-surface-2);
-  border: 1px solid var(--hv-border-subtle);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
 }
 .hive-root .ai-md :not(pre) > code { border-radius: 4px; }
 .hive-root .ai-code {
-  border: 1px solid var(--hv-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: var(--hv-r-card);
   background: var(--hive-sunken);
-  box-shadow: none;
 }
 .hive-root .ai-code-head {
   padding: 6px 8px 6px 12px;
@@ -290,7 +295,8 @@ a.hive-chip:hover {
 .hive-station {
   position: relative;
   background: var(--hv-surface-1);
-  border: 1px solid var(--hv-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: var(--hv-r-card);
   transition: border-color 120ms var(--hive-ease);
 }
@@ -428,7 +434,8 @@ a.hive-chip:hover {
   height: 30px;
   padding: 0 7px 0 9px;
   border-radius: var(--hv-r-btn);
-  border: 1px solid var(--hv-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   background: var(--hv-bg-app);
   color: var(--hv-text-3);
   font-family: var(--hv-sans);

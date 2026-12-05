@@ -15,7 +15,7 @@ function TopicBlock({ topic, defaultOpen }: { topic: RoadmapLevel['topics'][numb
   const pct = total ? Math.round((solved / total) * 100) : 0
 
   return (
-    <div className="rounded-lg border border-border bg-surface/60">
+    <div className="rounded-lg ui-solid bg-surface/60">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

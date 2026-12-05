@@ -24,7 +24,7 @@ export function Section({ title, icon, action, children, className }: { title: s
 
 function Stat({ icon, label, value, sub, tone }: { icon: IconName; label: string; value: ReactNode; sub?: ReactNode; tone: string }) {
   return (
-    <div className="pf-fact relative overflow-hidden rounded-xl border border-border bg-bg-surface-2/50 p-3.5">
+    <div className="pf-fact relative overflow-hidden rounded-xl ui-solid bg-bg-surface-2/50 p-3.5">
       <div className="pf-fact-label flex items-center gap-2 text-xs font-medium text-text-secondary">
         <span style={{ color: tone }} className="pf-fact-icon inline-flex">
           <Icon name={icon} className="size-3.5" />

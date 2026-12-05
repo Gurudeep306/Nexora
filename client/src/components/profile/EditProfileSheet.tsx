@@ -92,7 +92,7 @@ export default function EditProfileSheet({ open, onClose, profile, onSaved }: { 
                   className={cn('relative h-14 cursor-pointer overflow-hidden rounded-lg border-2 transition-transform hover:scale-[1.03]', d.cover === id ? 'border-accent-brand' : 'border-transparent')}
                 >
                   <CoverArt cover={id} seed={profile.username} accent={d.accent} className="!absolute inset-0" still />
-                  <span className="absolute bottom-1 left-1 rounded-[3px] border border-border bg-bg-surface px-1 text-[10px] leading-4 font-semibold text-text-primary">{COVERS[id].label}</span>
+                  <span className="absolute bottom-1 left-1 rounded-[3px] ui-solid bg-bg-surface px-1 text-[10px] leading-4 font-semibold text-text-primary">{COVERS[id].label}</span>
                   {d.cover === id && <Check className="absolute top-1 right-1 size-4 rounded-full bg-bg-surface p-0.5 text-text-primary" />}
                 </button>
               ))}
@@ -192,7 +192,7 @@ export default function EditProfileSheet({ open, onClose, profile, onSaved }: { 
         {/* Live preview */}
         <div className="order-1 lg:order-2">
           <p className="mb-2 text-[13px] font-medium text-text-muted">Live preview</p>
-          <div className="sticky top-0 overflow-hidden rounded-xl border border-border bg-bg-surface">
+          <div className="sticky top-0 overflow-hidden rounded-xl ui-solid bg-bg-surface">
             <CoverArt cover={d.cover} seed={profile.username} accent={d.accent} className="h-24" />
             <div className="px-4 pb-4">
               <div className="-mt-8 inline-flex rounded-2xl border border-border-strong bg-bg-surface p-[3px] shadow-sm">

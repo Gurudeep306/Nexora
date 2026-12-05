@@ -4,7 +4,8 @@
   display: grid;
   gap: 0;
   min-width: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 12px;
   background: var(--color-bg-surface);
   overflow: hidden;
@@ -43,7 +44,8 @@
   margin: 0;
   padding: 3px 8px;
   border-radius: 6px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   background: color-mix(in oklab, var(--color-bg-surface) 84%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -78,7 +80,8 @@
   gap: 0.3rem;
   padding: 2px 8px;
   border-radius: 6px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   background: var(--color-bg-surface-2);
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 12px;
@@ -157,7 +160,8 @@
   white-space: nowrap;
   color: var(--color-text-primary);
   background: color-mix(in oklab, var(--color-bg-surface) 88%, transparent);
-  border: 1px solid color-mix(in oklab, var(--color-border) 75%, transparent);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   padding: 2px 6px;
   border-radius: 5px;
   pointer-events: none;
@@ -170,7 +174,8 @@
 .ai3d-speed {
   display: inline-flex;
   margin-left: 0.2rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 6px;
   background: var(--color-bg-surface);
   overflow: hidden;
@@ -244,7 +249,8 @@
   white-space: pre-line;
   color: var(--color-text-primary);
   background: var(--color-bg-surface);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 6px;
   pointer-events: none;
   font-variant-numeric: tabular-nums;
@@ -288,7 +294,8 @@
   line-height: 1.45;
   color: var(--color-text-primary);
   background: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 8px;
   pointer-events: none;
   user-select: none;

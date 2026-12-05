@@ -461,7 +461,7 @@ export function ProblemPanel({
                     <iframe
                       src={`/api/problem-pdf/${problem.id}`}
                       title={`${problem.title}: statement (PDF)`}
-                      className="h-[75vh] min-h-[420px] w-full rounded-[var(--radius-card)] border border-border bg-bg-surface"
+                      className="h-[75vh] min-h-[420px] w-full rounded-[var(--radius-card)] ui-solid bg-bg-surface"
                     />
                     <a href={extra.pdf} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-text-secondary hover:text-text-primary">
                       <FileText className="size-4" /> Open the PDF in a new tab

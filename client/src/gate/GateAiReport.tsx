@@ -149,7 +149,7 @@ export function GateAiReport({
           )}
           <ol className="grid gap-2 md:grid-cols-3">
             {aiAnalysis.recommendations.map((r, i) => (
-              <li key={i} className="rounded-xl border border-border bg-bg-surface-2 p-3 text-[13px] leading-snug text-text-secondary">
+              <li key={i} className="rounded-xl ui-solid bg-bg-surface-2 p-3 text-[13px] leading-snug text-text-secondary">
                 <span className="mb-1 block font-mono text-[11px] text-text-muted">{i + 1}</span>
                 {r}
               </li>
@@ -186,7 +186,7 @@ export function GateAiReport({
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-[17px] font-semibold text-text-primary">Review answers</h2>
-          <div className="flex rounded-xl border border-border bg-bg-surface p-0.5 text-[12.5px]" role="tablist">
+          <div className="flex rounded-xl ui-solid bg-bg-surface p-0.5 text-[12.5px]" role="tablist">
             {(
               [
                 ['all', `All ${details.length}`],

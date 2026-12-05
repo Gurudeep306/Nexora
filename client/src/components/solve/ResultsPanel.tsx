@@ -237,7 +237,7 @@ export function JudgeResults({ result, onExplain }: { result: JudgeResponse; /**
         </p>
       )}
       {examplesOnly && cov && (
-        <div className="rounded-lg border border-border bg-surface-2 p-3 text-[12.5px] text-foreground-dim" role="note">
+        <div className="rounded-lg ui-solid bg-surface-2 p-3 text-[12.5px] text-foreground-dim" role="note">
           <p className="m-0 font-semibold text-foreground">Passed the examples, not {judgeOf(cov.judge)} full tests</p>
           <p className="m-0 mt-1">
             {cov.pending

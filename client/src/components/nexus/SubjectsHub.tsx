@@ -94,7 +94,7 @@ export function LearnSubjectsHub() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Find a subject"
           aria-label="Find a subject"
-          className="h-9 w-56 rounded-lg border border-border bg-bg-surface px-3 text-[13px] text-text-primary outline-none placeholder:text-text-muted focus:border-accent-brand"
+          className="h-9 w-56 rounded-lg ui-solid bg-bg-surface px-3 text-[13px] text-text-primary outline-none placeholder:text-text-muted focus:border-accent-brand"
         />
       </div>
       {streams

@@ -81,15 +81,15 @@ export function LevelHero({ perf }: { perf: FullPerformanceResponse }) {
 
           {/* Pace metrics */}
           <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-2">
-            <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center lg:text-right">
+            <div className="rounded-lg ui-solid bg-surface-2 px-3 py-2 text-center lg:text-right">
               <p className="text-[12px] font-medium text-foreground-faint">Consistency</p>
               <p className="font-display text-lg text-cyan tabular-nums">{perf.consistencyScore}%</p>
             </div>
-            <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center lg:text-right">
+            <div className="rounded-lg ui-solid bg-surface-2 px-3 py-2 text-center lg:text-right">
               <p className="text-[12px] font-medium text-foreground-faint">Avg XP/day</p>
               <p className="font-display text-lg text-primary-bright tabular-nums">{formatNumber(perf.avgDailyXp)}</p>
             </div>
-            <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center lg:text-right">
+            <div className="rounded-lg ui-solid bg-surface-2 px-3 py-2 text-center lg:text-right">
               <p className="flex items-center justify-center gap-1 text-[12px] font-medium text-foreground-faint lg:justify-end">
                 <Icon name="flame" className="size-3 text-streak" aria-hidden="true" /> Streak
               </p>

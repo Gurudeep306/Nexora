@@ -235,7 +235,7 @@ export function Topbar() {
 
         {user?.streak != null && user.streak > 0 && (
           <Tooltip label={`${user.streak}-day streak — keep it alive`} side="bottom">
-            <span className="flex h-7 items-center gap-1 rounded-[6px] border border-border/80 bg-bg-surface/80 px-2 text-[12px] font-medium text-text-secondary tabular-nums transition-colors hover:border-border hover:text-text-primary">
+            <span className="flex h-7 items-center gap-1 rounded-[6px] ui-solid/80 bg-bg-surface/80 px-2 text-[12px] font-medium text-text-secondary tabular-nums transition-colors hover:border-border hover:text-text-primary">
               <Icon name="flame" className="size-3.5 text-state-gold" />
               {user.streak}
             </span>
@@ -246,7 +246,7 @@ export function Topbar() {
           <Tooltip label="Total XP" side="bottom">
             <Link
               to="/analytics"
-              className="hidden h-7 items-center gap-1 rounded-[6px] border border-border/80 bg-bg-surface/80 px-2 text-[12px] font-medium text-text-secondary tabular-nums transition-colors hover:border-border hover:text-text-primary sm:flex"
+              className="hidden h-7 items-center gap-1 rounded-[6px] ui-solid/80 bg-bg-surface/80 px-2 text-[12px] font-medium text-text-secondary tabular-nums transition-colors hover:border-border hover:text-text-primary sm:flex"
             >
               <Icon name="bolt" className="size-3.5 text-text-muted" />
               <AnimatedNumber value={user.xp} />

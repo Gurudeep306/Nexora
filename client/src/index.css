@@ -486,9 +486,9 @@ html[data-text-size='xl'] { font-size: 112.5%; }
   background-color: var(--card-bg, var(--color-bg-surface));
   background-image: var(--card-images, none);
   background-clip: var(--card-clip, border-box);
-  border: 1px solid var(--card-border, var(--color-border));
+  border: 1px solid var(--card-border, transparent);
   border-radius: var(--radius-card);
-  box-shadow: var(--card-shadow, var(--elev-1));
+  box-shadow: var(--card-shadow, var(--ui-solid));
   transition:
     border-color var(--dur-base) var(--ease-standard),
     box-shadow var(--dur-base) var(--ease-standard),
@@ -502,9 +502,9 @@ html[data-text-size='xl'] { font-size: 112.5%; }
   background-color: var(--card-bg, var(--color-bg-surface));
   background-image: var(--card-images, none);
   background-clip: var(--card-clip, border-box);
-  border: 1px solid var(--card-border, var(--color-border));
+  border: 1px solid var(--card-border, transparent);
   border-radius: var(--radius-card);
-  box-shadow: var(--card-shadow, var(--elev-1));
+  box-shadow: var(--card-shadow, var(--ui-solid));
   transition:
     border-color var(--dur-base) var(--ease-standard),
     box-shadow var(--dur-base) var(--ease-standard),
@@ -1046,10 +1046,10 @@ input[type='search']::-webkit-search-results-decoration {
 [data-card-style] {
   --card-bg: var(--color-bg-surface);
   --card-images: none; --card-clip: border-box;
-  --card-border: color-mix(in oklab, var(--color-border) 85%, transparent);
-  --card-shadow: inset 0 1px 0 0 var(--specular), var(--elev-1);
-  --card-hover-border: var(--color-border-strong);
-  --card-hover-shadow: inset 0 1px 0 0 var(--specular), var(--elev-2);
+  --card-border: transparent;
+  --card-shadow: var(--ui-solid);
+  --card-hover-border: transparent;
+  --card-hover-shadow: var(--ui-solid-hover);
 }
 
 /* Soft — the default — is the base above. */
@@ -1057,9 +1057,9 @@ input[type='search']::-webkit-search-results-decoration {
 /* Elevated — a raised sheet with a deep, layered shadow and no hard edge. */
 [data-card-style='elevated'] {
   --card-bg: var(--color-bg-surface);
-  --card-border: color-mix(in oklab, var(--color-border) 45%, transparent);
-  --card-shadow: inset 0 1px 0 0 var(--specular), var(--elev-2);
-  --card-hover-shadow: inset 0 1px 0 0 var(--specular), var(--elev-3);
+  --card-border: transparent;
+  --card-shadow: var(--ui-solid);
+  --card-hover-shadow: var(--ui-solid-hover);
 }
 
 /* Outline — no fill, just a clear border. */
@@ -1476,7 +1476,8 @@ input[type='search']::-webkit-search-results-decoration {
 .nx-learn-list {
   margin-top: 1.75rem;
   padding: 1.1rem 1.25rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 14px;
   background: color-mix(in oklab, var(--color-bg-surface) 92%, transparent);
   max-width: 78ch;
@@ -1569,7 +1570,8 @@ input[type='search']::-webkit-search-results-decoration {
 /* ── Hubs: subject cards on /learn, subject rows on the GATE home ── */
 .nx-hub-card {
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
+  box-shadow: var(--ui-solid);
   border-radius: 14px;
   background: var(--color-bg-surface);
   transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;

@@ -208,7 +208,8 @@
     padding: 3px;
     border-radius: 10px;
     background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
   }
   :is(.lp, .ed-specimen) .lp-slice {
     grid-row: 1;
@@ -348,7 +349,8 @@
   .lp .lp-marquee-item {
     white-space: nowrap;
     padding: 0.4375rem 0.875rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     border-radius: 6px;
     background: var(--color-bg-surface);
     font-family: var(--font-body);
@@ -416,7 +418,8 @@
     font-variant-numeric: tabular-nums;
     border-radius: 6px;
     background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
     color: var(--color-text-primary);
     transition:
       background-color var(--dur-base) var(--ease-standard),
@@ -444,7 +447,8 @@
     font-variant-numeric: tabular-nums;
     border-radius: 10px;
     background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
+    box-shadow: var(--ui-solid);
   }
   :is(.lp, .ed-specimen) .lp-code-line {
     color: var(--color-text-muted);
