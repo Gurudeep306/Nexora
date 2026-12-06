@@ -165,6 +165,11 @@ export default function AdminPage() {
                   </button>
                 </li>
               ))}
+              <li>
+                <button type="button" onClick={() => navigate('/studio')} className="desk-toc-tab">
+                  Motion studio
+                </button>
+              </li>
             </ul>
             {/* desktop: a table of contents */}
             <div className="desk-toc-book">
@@ -198,6 +203,19 @@ export default function AdminPage() {
                   </div>
                 )
               })}
+              <div className="desk-toc-group">
+                <p className="desk-toc-part">Tools</p>
+                <ol>
+                  <li>
+                    <button type="button" onClick={() => navigate('/studio')} className="desk-toc-item">
+                      <span className="desk-toc-num" aria-hidden="true">
+                        <Icon name="wand" />
+                      </span>
+                      <span className="desk-toc-name">Motion studio</span>
+                    </button>
+                  </li>
+                </ol>
+              </div>
               {me.isOwner && <p className="desk-toc-note">As the owner you can&rsquo;t be banned or demoted, you see every section, and only you make admins or grant the owner-only permissions.</p>}
             </div>
           </nav>

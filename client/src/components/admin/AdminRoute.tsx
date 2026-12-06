@@ -8,6 +8,7 @@ import { BootScreen } from '@/hive/HiveBoot'
 const AdminPage = lazy(pageLoaders.AdminPage)
 const AuthorProblemPage = lazy(pageLoaders.AuthorProblemPage)
 const HivePage = lazy(pageLoaders.HivePage)
+const MotionStudioPage = lazy(pageLoaders.MotionStudioPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
 
 /**
@@ -72,4 +73,23 @@ export function HiveRoute() {
       <HivePage />
     </Suspense>
   )
+}
+
+/**
+ * /studio — Nexora Motion, the staff-only animation studio. Same rule as
+ * /admin: anyone without a staff permission gets the ordinary 404 and never
+ * downloads the studio chunk. The work is local (no API), so the guard here is
+ * the whole boundary.
+ */
+export function StudioRoute() {
+  const { status, loading, isStaff, previewAsMember } = useSite()
+  if (loading && !status) {
+    return (
+      <div className="py-8" aria-busy="true">
+        <LoadingBlock rows={6} />
+      </div>
+    )
+  }
+  if (!isStaff || previewAsMember) return <NotFoundPage />
+  return <MotionStudioPage />
 }

@@ -65,6 +65,7 @@ export const pageLoaders = {
   AdminPage: () => import('@/pages/AdminPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
   HivePage: () => import('@/hive/HivePage'),
+  MotionStudioPage: () => import('@/viz/studio/StudioPage'),
 } satisfies Record<string, Loader>
 
 /** First path segment → the chunk(s) that route renders. */
@@ -91,6 +92,7 @@ const BY_SEGMENT: Record<string, Loader[]> = {
   auth: [pageLoaders.AuthPage],
   admin: [pageLoaders.AdminPage],
   hive: [pageLoaders.HivePage],
+  studio: [pageLoaders.MotionStudioPage],
 }
 
 const started = new Set<Loader>()
