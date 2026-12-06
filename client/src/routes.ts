@@ -27,6 +27,7 @@ export const pageLoaders = {
   HostedResultsPage: () => import('@/pages/contests/HostedResultsPage'),
   WorkshopPage: () => import('@/pages/WorkshopPage'),
   NexusPage: () => import('@/pages/NexusPage'),
+  CoursesPage: () => import('@/pages/CoursesPage'),
   AnalyticsPage: () => import('@/pages/AnalyticsPage'),
   AchievementsPage: () => import('@/pages/AchievementsPage'),
   LearnPage: () => import('@/pages/LearnPage'),

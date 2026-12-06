@@ -1,0 +1,376 @@
+/*
+  Courses map (PLAN §3.2–3.4): solid boxes with the box material, calm links,
+  one bounded plane. Finished work is lit in the subject's tone; work not
+  started is fainter (never locked). No glows, no gradients on boxes.
+*/
+.cm-frame {
+  position: relative;
+  height: clamp(520px, calc(100dvh - 14rem), 900px);
+  border-radius: 20px;
+  overflow: hidden;
+  --cm-line: color-mix(in oklab, var(--color-text-primary) 26%, transparent);
+  --cm-mini-done: color-mix(in oklab, var(--color-accent-brand) 85%, transparent);
+  --cm-mini-going: color-mix(in oklab, var(--color-accent-brand) 45%, transparent);
+  --cm-mini-new: color-mix(in oklab, var(--color-text-primary) 22%, transparent);
+  --cm-mini-mask: color-mix(in oklab, var(--color-bg-app) 70%, transparent);
+}
+
+.cm-flow {
+  --xy-background-color: transparent;
+  --xy-node-boxshadow-selected: none;
+  background: transparent;
+}
+.cm-dots {
+  --xy-background-pattern-color: color-mix(in oklab, var(--color-text-primary) 10%, transparent);
+}
+.cm-defs {
+  position: absolute;
+}
+
+/* ── the subject box ───────────────────────────────────────────────────── */
+.cm-subject {
+  --cm-tone-soft: color-mix(in oklab, var(--cm-tone) 72%, var(--color-text-secondary));
+  position: relative;
+  width: 248px;
+  height: 112px;
+  border-radius: 18px;
+  padding: 12px 14px 10px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2px;
+  background-color: var(--color-bg-surface);
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+.cm-subject:hover,
+.react-flow__node:focus-visible .cm-subject,
+.cm-subject[data-selected] {
+  box-shadow: var(--ui-solid-hover);
+}
+.react-flow__node:focus-visible {
+  outline: none;
+}
+.react-flow__node:focus-visible .cm-subject {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+.cm-subject[data-state='new'] {
+  opacity: 0.62;
+  filter: saturate(0.4);
+}
+.cm-subject[data-dim] {
+  opacity: 0.3;
+}
+.cm-subject-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cm-stream {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cm-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--cm-tone-soft);
+}
+.cm-subject[data-state='going'] .cm-pip {
+  background: linear-gradient(90deg, var(--cm-tone-soft) 50%, transparent 50%);
+}
+.cm-subject[data-state='done'] .cm-pip {
+  background: var(--cm-tone-soft);
+}
+.cm-subject-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.cm-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cm-web {
+  flex: none;
+}
+.cm-status {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cm-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+  overflow: hidden;
+}
+.cm-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--cm-tone-soft);
+}
+.cm-port {
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+}
+
+/* ── links ──────────────────────────────────────────────────────────────── */
+.cm-link-under {
+  fill: none;
+  stroke: var(--cm-line);
+  stroke-width: 7;
+  stroke-opacity: 0.07;
+}
+.cm-link .cm-link-core {
+  stroke: var(--cm-line);
+  stroke-width: 1.4;
+  transition: opacity 0.2s ease;
+}
+.cm-link.is-lit .cm-link-core {
+  stroke: color-mix(in oklab, var(--color-accent-brand) 70%, var(--color-text-secondary));
+}
+.cm-link.is-dim {
+  opacity: 0.15;
+}
+.cm-link-comet {
+  fill: none;
+  stroke: var(--color-accent-brand);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 10 190;
+  animation: cm-comet 3.2s linear infinite;
+}
+@keyframes cm-comet {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-link-comet {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-opacity: 0.6;
+  }
+}
+
+/* ── tools ─────────────────────────────────────────────────────────────── */
+.cm-tools {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.cm-find {
+  position: relative;
+}
+.cm-find input {
+  width: 15rem;
+  max-width: 52vw;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 0;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  color: var(--color-text-primary);
+  font-size: 13px;
+}
+.cm-find input:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 1px;
+}
+.cm-find-list {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 12px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-elev-2);
+}
+.cm-find-list button {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+.cm-find-list button:hover,
+.cm-find-list button:focus-visible {
+  background: color-mix(in oklab, var(--color-text-primary) 7%, transparent);
+  outline: none;
+}
+.cm-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  color: var(--color-text-primary);
+  font-size: 13px;
+}
+.cm-tool:hover {
+  box-shadow: var(--ui-solid-hover);
+}
+.cm-legend {
+  display: flex;
+  gap: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.cm-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cm-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--color-accent-brand);
+}
+.cm-legend i[data-k='done'] {
+  background: var(--color-accent-brand);
+}
+.cm-legend i[data-k='going'] {
+  background: linear-gradient(90deg, var(--color-accent-brand) 50%, transparent 50%);
+}
+.cm-legend i[data-k='new'] {
+  opacity: 0.5;
+}
+
+/* React Flow's own controls and minimap on the solid kit */
+.cm-flow .react-flow__controls {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--ui-solid);
+}
+.cm-flow .react-flow__controls-button {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: 0;
+  width: 32px;
+  height: 32px;
+}
+.cm-flow .react-flow__controls-button svg {
+  fill: currentColor;
+}
+.cm-flow .react-flow__controls-button:hover {
+  background: color-mix(in oklab, var(--color-text-primary) 8%, var(--color-bg-surface));
+}
+.cm-flow .react-flow__minimap {
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+@media (max-width: 640px) {
+  .cm-legend,
+  .cm-flow .react-flow__minimap {
+    display: none;
+  }
+}
+
+/* ── list view ─────────────────────────────────────────────────────────── */
+.cl-stream + .cl-stream {
+  margin-top: 28px;
+}
+.cl-stream h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin: 0 0 10px;
+}
+.cl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.cl-subject {
+  border-radius: 16px;
+  padding: 14px 16px;
+  background-color: var(--color-bg-surface);
+}
+.cl-subject[data-state='new'] {
+  opacity: 0.78;
+}
+.cl-subject-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cl-subject-head a {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.cl-subject-head > span {
+  flex: none;
+  white-space: nowrap;
+}
+.cl-chapters {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.cl-chapters li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.cl-chapters li[data-done] {
+  color: var(--color-text-primary);
+}
+.cl-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--cl-tone, var(--color-accent-brand));
+}
+.cl-chapters li[data-going] .cl-dot {
+  background: linear-gradient(90deg, var(--cl-tone, var(--color-accent-brand)) 50%, transparent 50%);
+}
+.cl-chapters li[data-done] .cl-dot {
+  background: var(--cl-tone, var(--color-accent-brand));
+}

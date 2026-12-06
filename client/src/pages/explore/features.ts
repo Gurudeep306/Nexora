@@ -36,6 +36,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { id: 'listen', name: 'Listen to a lesson', what: 'Lessons read aloud, the spoken word underlined as it goes.', where: 'Any notes or lesson page → Listen', to: '/learn', icon: 'monitor', tags: 'read aloud audio' },
       { id: 'highlights', name: 'Highlights and notes', what: 'Highlight lines in a lesson and write notes beside them.', where: 'Select text in a lesson', to: '/gate/notebook', icon: 'bookmark' },
       { id: 'videos', name: 'Video explanations', what: 'Record or watch short explanations beside each topic and question — camera, screen, whiteboard or iPad.', where: 'The “Explain” mark beside lesson headings', to: '/learn', icon: 'image', tags: 'record explain' },
+      { id: 'courses', name: 'Courses map', what: 'Every subject, chapter and lesson on one map, linked by what each needs first; finished chapters light up.', where: 'Courses', to: '/courses', icon: 'map' },
       { id: 'nexus', name: 'Nexus', what: 'A map of 60+ subjects; mastery grows as you finish lessons and solve.', where: 'Nexus', to: '/nexus', icon: 'nexus' },
     ],
   },
