@@ -3,6 +3,10 @@
  "title": "Repeated division: 2748 to hexadecimal",
  "width": 560,
  "height": 310,
+ "narrow": {
+  "width": 360,
+  "height": 330
+ },
  "intro": "We will divide by 16 again and again. Each remainder becomes one hex digit.",
  "elements": [
   {
@@ -12,7 +16,18 @@
    "y": 26,
    "text": "Convert 2748 to base 16: divide by 16, keep the remainder",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 14,
+   "y": 26,
+   "text": "Convert 2748 to base 16",
+   "size": 16,
+   "weight": "bold",
+   "only": "narrow"
   },
   {
    "id": "r0",
@@ -22,7 +37,12 @@
    "text": "2748 = 16 × 171 + 12",
    "size": 18,
    "mono": true,
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 70,
+    "size": 15
+   }
   },
   {
    "id": "d0",
@@ -35,7 +55,13 @@
    "size": 22,
    "hidden": true,
    "tone": "subject",
-   "label": "C"
+   "label": "C",
+   "narrow": {
+    "x": 214,
+    "y": 56,
+    "w": 48,
+    "h": 40
+   }
   },
   {
    "id": "n0",
@@ -45,7 +71,12 @@
    "text": "12 is the hex digit C",
    "size": 15,
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 94,
+    "size": 13
+   }
   },
   {
    "id": "r1",
@@ -55,7 +86,12 @@
    "text": "171 = 16 × 10 + 11",
    "size": 18,
    "mono": true,
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 134,
+    "size": 15
+   }
   },
   {
    "id": "d1",
@@ -68,7 +104,13 @@
    "size": 22,
    "hidden": true,
    "tone": "subject",
-   "label": "B"
+   "label": "B",
+   "narrow": {
+    "x": 214,
+    "y": 120,
+    "w": 48,
+    "h": 40
+   }
   },
   {
    "id": "n1",
@@ -78,7 +120,12 @@
    "text": "11 is the hex digit B",
    "size": 15,
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 158,
+    "size": 13
+   }
   },
   {
    "id": "r2",
@@ -88,7 +135,12 @@
    "text": "10 = 16 × 0 + 10",
    "size": 18,
    "mono": true,
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 198,
+    "size": 15
+   }
   },
   {
    "id": "d2",
@@ -101,7 +153,13 @@
    "size": 22,
    "hidden": true,
    "tone": "subject",
-   "label": "A"
+   "label": "A",
+   "narrow": {
+    "x": 214,
+    "y": 184,
+    "w": 48,
+    "h": 40
+   }
   },
   {
    "id": "n2",
@@ -111,7 +169,12 @@
    "text": "10 is the hex digit A",
    "size": 15,
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 222,
+    "size": 13
+   }
   },
   {
    "id": "up",
@@ -126,7 +189,17 @@
    ],
    "tone": "success",
    "hidden": true,
-   "label": "read up"
+   "label": "read up",
+   "narrow": {
+    "from": [
+     282,
+     228
+    ],
+    "to": [
+     282,
+     56
+    ]
+   }
   },
   {
    "id": "ans",
@@ -140,7 +213,14 @@
    "hidden": true,
    "tone": "success",
    "fill": "success",
-   "label": "2748 = (ABC)₁₆"
+   "label": "2748 = (ABC)₁₆",
+   "narrow": {
+    "x": 14,
+    "y": 266,
+    "w": 260,
+    "h": 42,
+    "size": 17
+   }
   }
  ],
  "steps": [

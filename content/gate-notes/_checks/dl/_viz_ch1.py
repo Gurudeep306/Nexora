@@ -33,9 +33,20 @@ def sub(n):
     return str(n).translate(SUB)
 
 
-def spec(title, width, height, intro, elements, steps):
-    return {"version": 1, "title": title, "width": width, "height": height, "intro": intro,
-            "elements": elements, "steps": steps}
+def spec(title, width, height, intro, elements, steps, narrow=None):
+    """`narrow` = (width, height) adds a phone canvas; elements then carry their
+    phone geometry in a `narrow` dict (see N), or `only` for phone/desktop twins."""
+    out = {"version": 1, "title": title, "width": width, "height": height}
+    if narrow:
+        out["narrow"] = {"width": narrow[0], "height": narrow[1]}
+    out.update({"intro": intro, "elements": elements, "steps": steps})
+    return out
+
+
+def N(el, **geom):
+    """The element's geometry on the phone canvas."""
+    el["narrow"] = geom
+    return el
 
 
 def step(caption, *patches):
@@ -151,14 +162,17 @@ def repeated_division_ladder():
     n, b = 2748, 16
     rows = nl.division_steps(n, b)
     assert [r[2] for r in rows] == [12, 11, 10] and nl.to_base(n, b) == "ABC"
-    els = [text("head", 24, 26, f"Convert {n} to base {b}: divide by {b}, keep the remainder", size=17, weight="bold")]
+    els = [text("head", 24, 26, f"Convert {n} to base {b}: divide by {b}, keep the remainder", size=17, weight="bold", only="wide"),
+           text("headn", 14, 26, f"Convert {n} to base {b}", size=16, weight="bold", only="narrow")]
     y = 76
+    ny, nstep = 70, 64  # phone: each remainder's note sits under its division
     for i, (dvd, q, r) in enumerate(rows):
-        els.append(text(f"r{i}", 30, y + 54 * i, f"{dvd} = {b} × {q} + {r}", size=18, mono=True, hidden=True))
-        els.append(box(f"d{i}", 300, y + 54 * i - 21, 56, 42, nl.DIGITS[r], mono=True, size=22, hidden=True, tone="subject"))
-        els.append(text(f"n{i}", 372, y + 54 * i, f"{r} is the hex digit {nl.DIGITS[r]}", size=15, tone="muted", hidden=True))
-    els.append(arrow("up", [272, y + 54 * 2 + 32], [272, y - 32], tone="success", hidden=True, label="read up"))
-    els.append(box("ans", 150, 250, 260, 44, f"{n} = (ABC)₁₆", mono=True, size=19, hidden=True, tone="success", fill="success"))
+        els.append(N(text(f"r{i}", 30, y + 54 * i, f"{dvd} = {b} × {q} + {r}", size=18, mono=True, hidden=True), x=14, y=ny + nstep * i, size=15))
+        els.append(N(box(f"d{i}", 300, y + 54 * i - 21, 56, 42, nl.DIGITS[r], mono=True, size=22, hidden=True, tone="subject"), x=214, y=ny + nstep * i - 14, w=48, h=40))
+        els.append(N(text(f"n{i}", 372, y + 54 * i, f"{r} is the hex digit {nl.DIGITS[r]}", size=15, tone="muted", hidden=True), x=14, y=ny + nstep * i + 24, size=13))
+    els.append(arrow("up", [272, y + 54 * 2 + 32], [272, y - 32], tone="success", hidden=True, label="read up",
+                     narrow={"from": [282, ny + nstep * 2 + 30], "to": [282, ny - 14]}))
+    els.append(N(box("ans", 150, 250, 260, 44, f"{n} = (ABC)₁₆", mono=True, size=19, hidden=True, tone="success", fill="success"), x=14, y=ny + nstep * 3 + 4, w=260, h=42, size=17))
     steps = []
     for i, (dvd, q, r) in enumerate(rows):
         tail = (" This first remainder is the units digit." if i == 0 else
@@ -174,7 +188,7 @@ def repeated_division_ladder():
     steps.append(step(f"So {n} = (ABC)₁₆. Check by expanding: 10·256 + 11·16 + 12 = 2560 + 176 + 12 = {check}.",
                       ("ans", {"hidden": False})))
     return spec("Repeated division: 2748 to hexadecimal", 560, 310,
-                "We will divide by 16 again and again. Each remainder becomes one hex digit.", els, steps)
+                "We will divide by 16 again and again. Each remainder becomes one hex digit.", els, steps, narrow=(360, 330))
 
 
 @scene
@@ -182,15 +196,19 @@ def horner_chain():
     num, b = "257", 8
     tr = nl.horner_trace(num, b)
     assert tr == [0, 2, 21, 175]
-    els = [text("head", 280, 24, "Horner's chain for (257)₈: multiply by 8, add the next digit", anchor="middle", size=16, weight="bold")]
+    els = [text("head", 280, 24, "Horner's chain for (257)₈: multiply by 8, add the next digit", anchor="middle", size=16, weight="bold", only="wide"),
+           text("headn", 180, 24, "Horner's chain for (257)₈", anchor="middle", size=16, weight="bold", only="narrow")]
     xs = [30, 160, 290, 420]
+    # Phone: the chain runs down the screen; each working sits left of its total.
+    nys = [52 + 74 * i for i in range(4)]
     for i, v in enumerate(tr):
-        els.append(box(f"t{i}", xs[i], 90, 110, 52, str(v) if i == 0 else "?", mono=True, size=22,
-                       tone="ink", hidden=i > 0))
+        els.append(N(box(f"t{i}", xs[i], 90, 110, 52, str(v) if i == 0 else "?", mono=True, size=22,
+                         tone="ink", hidden=i > 0), x=150, y=nys[i], w=100, h=44, size=20))
     for i in range(3):
         els.append(arrow(f"a{i}", f"t{i}", f"t{i + 1}", label=f"×8, +{num[i]}", hidden=True, tone="subject"))
-        els.append(text(f"w{i}", xs[i + 1] + 55, 172, f"{tr[i]}×8+{num[i]}", anchor="middle", size=15, mono=True, tone="muted", hidden=True))
-    els.append(text("note", 280, 220, "", anchor="middle", size=15))
+        els.append(N(text(f"w{i}", xs[i + 1] + 55, 172, f"{tr[i]}×8+{num[i]}", anchor="middle", size=15, mono=True, tone="muted", hidden=True),
+                     x=136, y=nys[i + 1] + 27, anchor="end", size=14))
+    els.append(N(text("note", 280, 220, "", anchor="middle", size=15), x=180, y=nys[3] + 74, size=14))
     steps = []
     for i in range(3):
         steps.append(step(
@@ -201,7 +219,7 @@ def horner_chain():
     steps.append(step("Every digit has been used, so the last total is the value: (257)₈ = 175. The same total comes from 2·64 + 5·8 + 7, but without writing any powers.",
                       ("note", {"text": "2·64 + 5·8 + 7 = 175 ✓"})))
     return spec("Horner's chain: (257)₈ to decimal", 560, 240,
-                "Start with a running total of 0. Each arrow will multiply the total by the base 8 and add one digit.", els, steps)
+                "Start with a running total of 0. Each arrow will multiply the total by the base 8 and add one digit.", els, steps, narrow=(360, 350))
 
 
 @scene
@@ -250,18 +268,27 @@ def power_brackets():
     assert 2 ** lo <= n < 2 ** (lo + 1) and nl.digit_count(n, 2) == lo + 1 == 10
     bars = 11  # powers 2^0 .. 2^10
     x0, y0, cw, ch = 60, 300, 44, 14
-    els = [text("head", 300, 24, f"How many bits does {n} need? Bracket it between two powers of 2.", anchor="middle", size=17, weight="bold")]
+    # Each power is a bar that doubles, its value written beside it (a label
+    # inside a short bar would spill out of it). Phone: the same, under a
+    # wrapped title, with the verdict below the bars.
+    nx0, ny0, nstep = 24, 316, 25
+    els = [text("head", 300, 24, f"How many bits does {n} need? Bracket it between two powers of 2.", anchor="middle", size=17, weight="bold", only="wide"),
+           text("headn", 180, 30, f"How many bits does {n} need?", anchor="middle", size=16, weight="bold", only="narrow")]
     for k in range(bars):
         v = 2 ** k
         w = 26 + 9 * k
-        els.append(box(f"p{k}", x0, y0 - k * (ch + 8), w, ch, f"2{sup(k)} = {v}", mono=True, size=15, tone="muted"))
-    els.append(box("mark", x0, y0 - lo * (ch + 8) - 8, 26 + 9 * lo + 60, ch + 16, "", tone="accent", fill="none", hidden=True))
-    els.append(text("verdict", 300, 70, "", anchor="middle", size=18, weight="bold"))
+        y, ny = y0 - k * (ch + 8), ny0 - k * nstep
+        els.append(N(box(f"p{k}", x0, y, w, ch, tone="muted"), x=nx0, y=ny, h=18))
+        els.append(N(text(f"pl{k}", x0 + w + 10, y + ch / 2 + 5, f"2{sup(k)} = {v}", mono=True, size=14, tone="muted"), x=nx0 + w + 10, y=ny + 14))
+    els.append(N(box("mark", x0 - 6, y0 - lo * (ch + 8) - 5, 26 + 9 * lo + 120, ch + 10, "", tone="accent", fill="none", hidden=True),
+                 x=nx0 - 6, y=ny0 - lo * nstep - 4, h=26))
+    els.append(N(text("verdict", 300, 70, "", anchor="middle", size=18, weight="bold"), x=180, y=ny0 + 50, size=16))
     steps = [
         step(f"Write down the powers of two: each bar is twice the one below it. The values are 1, 2, 4, … up to 2{sup(10)} = {2**10}.",
-             *[ (f"p{k}", {"tone": "ink"}) for k in range(bars) ]),
+             *[ (f"p{k}", {"tone": "ink"}) for k in range(bars) ], *[ (f"pl{k}", {"tone": "ink"}) for k in range(bars) ]),
         step(f"Find the largest power of two that fits in {n}: 2{sup(lo)} = {2**lo} fits, because {2**lo} ≤ {n}. The next power, 2{sup(lo+1)} = {2**(lo+1)}, is already bigger than {n}.",
-             (f"p{lo}", {"tone": "accent", "fill": "accent"}), (f"p{lo+1}", {"tone": "warning"}),
+             (f"p{lo}", {"tone": "accent", "fill": "accent"}), (f"p{lo+1}", {"tone": "warning", "fill": "warning"}),
+             (f"pl{lo}", {"tone": "accent", "weight": "bold"}), (f"pl{lo+1}", {"tone": "warning"}),
              ("mark", {"hidden": False})),
         step(f"So 2{sup(lo)} ≤ {n} < 2{sup(lo+1)}, which is exactly the bracket for having {lo+1} digits: a k-digit binary number runs from 2^(k−1) up to 2^k − 1. Here k = {lo+1}.",
              ("verdict", {"text": f"2^{lo} ≤ {n} < 2^{lo+1}   →   {lo+1} bits"}),
@@ -272,7 +299,7 @@ def power_brackets():
     assert nl.to_base(n, 2) == "1111101000"
     return spec("Bracketing a number between powers of two: the digit count", 600, 340,
                 "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
-                els, steps)
+                els, steps, narrow=(360, 400))
 
 
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
@@ -420,23 +447,27 @@ def fraction_group_pad():
     assert nl.value("0.110", 2) == v1 and nl.value("0.011", 2) == F(3, 8) and nl.value("0.B", 16) == v2
     cw, ch = 48, 48
     x0, y1, y2 = 200, 80, 230
-    els = [text("head", 280, 26, "Grouping fractions: pad on the right", anchor="middle", size=24, weight="bold")]
-    els.append(text("l1", 16, y1 + 32, "(0.11)₂", size=24, mono=True))
-    els.append(text("d1", 152, y1 + 34, "0.", size=26, mono=True, weight="bold"))
+    # Phone: the same two rows, narrower cells, each answer on its own line under its group.
+    nx0, ncw, ny1, ny2 = 138, 44, 56, 206
+    els = [N(text("head", 280, 26, "Grouping fractions: pad on the right", anchor="middle", size=24, weight="bold"), x=180, y=26, size=15)]
+    els.append(N(text("l1", 16, y1 + 32, "(0.11)₂", size=24, mono=True), x=10, y=ny1 + 30, size=15))
+    els.append(N(text("d1", 152, y1 + 34, "0.", size=26, mono=True, weight="bold"), x=112, y=ny1 + 31, size=18))
     for i, c in enumerate(b):
-        els.append(box(f"c{i}", x0 + i * cw, y1, cw - 4, ch, c, mono=True, size=26, hidden=True))
-    els.append(box("p2", x0 + 2 * cw, y1, cw - 4, ch, "0", mono=True, size=26, hidden=True, dashed=True, tone="muted"))
-    els.append({"id": "g1", "type": "line", "points": [[x0 + 4, y1 + ch + 10], [x0 + 4, y1 + ch + 20], [x0 + 3 * cw - 8, y1 + ch + 20], [x0 + 3 * cw - 8, y1 + ch + 10]], "tone": "subject", "hidden": True})
-    els.append(text("g1t", x0 + 1.5 * cw - 2, y1 + ch + 50, "110 → 6", anchor="middle", size=22, mono=True, weight="bold", tone="subject", hidden=True))
-    els.append(text("a1", 552, y1 + 34, "", anchor="end", size=22, mono=True, tone="success", weight="bold"))
-    els.append(text("l2", 16, y2 + 32, "(0.1011)₂", size=24, mono=True))
-    els.append(text("d2", 152, y2 + 34, "0.", size=26, mono=True, weight="bold"))
+        els.append(N(box(f"c{i}", x0 + i * cw, y1, cw - 4, ch, c, mono=True, size=26, hidden=True), x=nx0 + i * ncw, y=ny1, w=ncw - 4, h=44, size=22))
+    els.append(N(box("p2", x0 + 2 * cw, y1, cw - 4, ch, "0", mono=True, size=26, hidden=True, dashed=True, tone="muted"), x=nx0 + 2 * ncw, y=ny1, w=ncw - 4, h=44, size=22))
+    els.append(N({"id": "g1", "type": "line", "points": [[x0 + 4, y1 + ch + 10], [x0 + 4, y1 + ch + 20], [x0 + 3 * cw - 8, y1 + ch + 20], [x0 + 3 * cw - 8, y1 + ch + 10]], "tone": "subject", "hidden": True},
+                 points=[[nx0 + 4, ny1 + 52], [nx0 + 4, ny1 + 60], [nx0 + 3 * ncw - 8, ny1 + 60], [nx0 + 3 * ncw - 8, ny1 + 52]]))
+    els.append(N(text("g1t", x0 + 1.5 * cw - 2, y1 + ch + 50, "110 → 6", anchor="middle", size=22, mono=True, weight="bold", tone="subject", hidden=True), x=nx0 + 1.5 * ncw - 2, y=ny1 + 84, size=17))
+    els.append(N(text("a1", 552, y1 + 34, "", anchor="end", size=22, mono=True, tone="success", weight="bold"), x=nx0 + 1.5 * ncw - 2, y=ny1 + 112, anchor="middle", size=16))
+    els.append(N(text("l2", 16, y2 + 32, "(0.1011)₂", size=24, mono=True), x=10, y=ny2 + 30, size=15))
+    els.append(N(text("d2", 152, y2 + 34, "0.", size=26, mono=True, weight="bold"), x=112, y=ny2 + 31, size=18))
     for i, c in enumerate(hx):
-        els.append(box(f"h{i}", x0 + i * cw, y2, cw - 4, ch, c, mono=True, size=26, hidden=True))
-    els.append({"id": "g2", "type": "line", "points": [[x0 + 4, y2 + ch + 10], [x0 + 4, y2 + ch + 20], [x0 + 4 * cw - 8, y2 + ch + 20], [x0 + 4 * cw - 8, y2 + ch + 10]], "tone": "info", "hidden": True})
-    els.append(text("g2t", x0 + 2 * cw, y2 + ch + 50, "1011 → B", anchor="middle", size=22, mono=True, weight="bold", tone="info", hidden=True))
-    els.append(text("a2", 552, y2 + 34, "", anchor="end", size=22, mono=True, tone="success", weight="bold"))
-    els.append(text("trap", 280, 356, "", anchor="middle", size=20, tone="danger"))
+        els.append(N(box(f"h{i}", x0 + i * cw, y2, cw - 4, ch, c, mono=True, size=26, hidden=True), x=nx0 + i * ncw, y=ny2, w=ncw - 4, h=44, size=22))
+    els.append(N({"id": "g2", "type": "line", "points": [[x0 + 4, y2 + ch + 10], [x0 + 4, y2 + ch + 20], [x0 + 4 * cw - 8, y2 + ch + 20], [x0 + 4 * cw - 8, y2 + ch + 10]], "tone": "info", "hidden": True},
+                 points=[[nx0 + 4, ny2 + 52], [nx0 + 4, ny2 + 60], [nx0 + 4 * ncw - 8, ny2 + 60], [nx0 + 4 * ncw - 8, ny2 + 52]]))
+    els.append(N(text("g2t", x0 + 2 * cw, y2 + ch + 50, "1011 → B", anchor="middle", size=22, mono=True, weight="bold", tone="info", hidden=True), x=nx0 + 2 * ncw, y=ny2 + 84, size=17))
+    els.append(N(text("a2", 552, y2 + 34, "", anchor="end", size=22, mono=True, tone="success", weight="bold"), x=nx0 + 2 * ncw, y=ny2 + 112, anchor="middle", size=16))
+    els.append(N(text("trap", 280, 356, "", anchor="middle", size=20, tone="danger"), x=180, y=ny2 + 168, size=15))
     steps = [
         step("Fraction groups start at the radix point and run right. (0.11)₂ has two fraction bits — one short of an octal group of three.",
              ("c0", {"hidden": False}), ("c1", {"hidden": False})),
@@ -452,7 +483,7 @@ def fraction_group_pad():
              ("trap", {"text": "Left-padding .11 → .011 gives (0.3)₈ = 0.375, half the value. Pad away from the point."})),
     ]
     return spec("Grouping binary fractions: pad on the right", 560, 380,
-                "Two binary fractions, 0.11 and 0.1011, bits in cells just right of the point. A dashed cell is the padding zero.", els, steps)
+                "Two binary fractions, 0.11 and 0.1011, bits in cells just right of the point. A dashed cell is the padding zero.", els, steps, narrow=(360, 420))
 
 
 @scene
@@ -499,14 +530,17 @@ def popcount_hex():
     assert bits == "0101000011000111" and counts == [2, 0, 2, 3] and total == 7 and sum(counts) == total
     cw, gap = 30, 16
     x0, y0 = 56, 90
-    els = [text("head", 280, 22, "Counting the 1s of (50C7)₁₆ one hex digit at a time", anchor="middle", size=17, weight="bold")]
+    els = [text("head", 280, 22, "Counting the 1s of (50C7)₁₆ one hex digit at a time", anchor="middle", size=17, weight="bold", only="wide"),
+           text("headn", 180, 22, "Counting the 1s of (50C7)₁₆", anchor="middle", size=16, weight="bold", only="narrow")]
+    ncw = 36  # phone: two groups to a row
     for gi, c in enumerate(hx):
         gx = x0 + gi * (4 * cw + gap)
-        els.append(text(f"d{gi}", gx + 2 * cw, y0 - 28, c, anchor="middle", size=20, mono=True, weight="bold", tone="info", hidden=True))
+        ngx, ny = 24 + (gi % 2) * (4 * ncw + 24), 84 + (gi // 2) * 132
+        els.append(N(text(f"d{gi}", gx + 2 * cw, y0 - 28, c, anchor="middle", size=20, mono=True, weight="bold", tone="info", hidden=True), x=ngx + 2 * ncw, y=ny - 24, size=18))
         for i in range(4):
-            els.append(box(f"b{gi}_{i}", gx + i * cw, y0, cw - 4, 44, bits[gi * 4 + i], mono=True, size=20, hidden=True))
-        els.append(text(f"n{gi}", gx + 2 * cw, y0 + 76, "", anchor="middle", size=17, mono=True, tone="subject", weight="bold"))
-    els.append(text("tot", 280, y0 + 118, "", anchor="middle", size=18, weight="bold", tone="success"))
+            els.append(N(box(f"b{gi}_{i}", gx + i * cw, y0, cw - 4, 44, bits[gi * 4 + i], mono=True, size=20, hidden=True), x=ngx + i * ncw, y=ny, w=ncw - 4, h=42, size=18))
+        els.append(N(text(f"n{gi}", gx + 2 * cw, y0 + 76, "", anchor="middle", size=17, mono=True, tone="subject", weight="bold"), x=ngx + 2 * ncw, y=ny + 64, size=15))
+    els.append(N(text("tot", 280, y0 + 118, "", anchor="middle", size=18, weight="bold", tone="success"), x=180, y=346, size=15))
     steps = [
         step("Each hex digit is its own 4-bit group. First digit 5 = 0101, which has two 1s.",
              *[(f"b0_{i}", {"hidden": False}) for i in range(4)], ("d0", {"hidden": False}), ("n0", {"text": "5 → 2 ones"})),
@@ -517,10 +551,10 @@ def popcount_hex():
         step("Fourth digit 7 = 0111: three 1s.",
              *[(f"b3_{i}", {"hidden": False}) for i in range(4)], ("d3", {"hidden": False}), ("n3", {"text": "7 → 3 ones"})),
         step(f"Add the per-digit counts: 2 + 0 + 2 + 3 = {total}. So (50C7)₁₆ = {bits} in binary has {total} ones.",
-             ("tot", {"text": f"2 + 0 + 2 + 3 = {total} ones  ({bits})"})),
+             ("tot", {"text": f"2 + 0 + 2 + 3 = {total} ones ({bits})"})),
     ]
     return spec("Popcount: counting 1s hex digit by hex digit", 560, 250,
-                "The sixteen bits of (50C7)₁₆ in four groups of four cells; above each group its hex digit, below its count of 1s.", els, steps)
+                "The sixteen bits of (50C7)₁₆ in four groups of four cells; above each group its hex digit, below its count of 1s.", els, steps, narrow=(360, 380))
 
 
 # ── Lesson 3 ────────────────────────────────────────────────────────────────

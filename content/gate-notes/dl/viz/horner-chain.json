@@ -3,6 +3,10 @@
  "title": "Horner's chain: (257)₈ to decimal",
  "width": 560,
  "height": 240,
+ "narrow": {
+  "width": 360,
+  "height": 350
+ },
  "intro": "Start with a running total of 0. Each arrow will multiply the total by the base 8 and add one digit.",
  "elements": [
   {
@@ -13,7 +17,19 @@
    "text": "Horner's chain for (257)₈: multiply by 8, add the next digit",
    "anchor": "middle",
    "size": 16,
-   "weight": "bold"
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180,
+   "y": 24,
+   "text": "Horner's chain for (257)₈",
+   "anchor": "middle",
+   "size": 16,
+   "weight": "bold",
+   "only": "narrow"
   },
   {
    "id": "t0",
@@ -26,7 +42,14 @@
    "size": 22,
    "tone": "ink",
    "hidden": false,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 150,
+    "y": 52,
+    "w": 100,
+    "h": 44,
+    "size": 20
+   }
   },
   {
    "id": "t1",
@@ -39,7 +62,14 @@
    "size": 22,
    "tone": "ink",
    "hidden": true,
-   "label": "?"
+   "label": "?",
+   "narrow": {
+    "x": 150,
+    "y": 126,
+    "w": 100,
+    "h": 44,
+    "size": 20
+   }
   },
   {
    "id": "t2",
@@ -52,7 +82,14 @@
    "size": 22,
    "tone": "ink",
    "hidden": true,
-   "label": "?"
+   "label": "?",
+   "narrow": {
+    "x": 150,
+    "y": 200,
+    "w": 100,
+    "h": 44,
+    "size": 20
+   }
   },
   {
    "id": "t3",
@@ -65,7 +102,14 @@
    "size": 22,
    "tone": "ink",
    "hidden": true,
-   "label": "?"
+   "label": "?",
+   "narrow": {
+    "x": 150,
+    "y": 274,
+    "w": 100,
+    "h": 44,
+    "size": 20
+   }
   },
   {
    "id": "a0",
@@ -86,7 +130,13 @@
    "size": 15,
    "mono": true,
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 136,
+    "y": 153,
+    "anchor": "end",
+    "size": 14
+   }
   },
   {
    "id": "a1",
@@ -107,7 +157,13 @@
    "size": 15,
    "mono": true,
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 136,
+    "y": 227,
+    "anchor": "end",
+    "size": 14
+   }
   },
   {
    "id": "a2",
@@ -128,7 +184,13 @@
    "size": 15,
    "mono": true,
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 136,
+    "y": 301,
+    "anchor": "end",
+    "size": 14
+   }
   },
   {
    "id": "note",
@@ -137,7 +199,12 @@
    "y": 220,
    "text": "",
    "anchor": "middle",
-   "size": 15
+   "size": 15,
+   "narrow": {
+    "x": 180,
+    "y": 348,
+    "size": 14
+   }
   }
  ],
  "steps": [

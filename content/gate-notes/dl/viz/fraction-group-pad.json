@@ -3,6 +3,10 @@
  "title": "Grouping binary fractions: pad on the right",
  "width": 560,
  "height": 380,
+ "narrow": {
+  "width": 360,
+  "height": 420
+ },
  "intro": "Two binary fractions, 0.11 and 0.1011, bits in cells just right of the point. A dashed cell is the padding zero.",
  "elements": [
   {
@@ -13,7 +17,12 @@
    "text": "Grouping fractions: pad on the right",
    "anchor": "middle",
    "size": 24,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 26,
+    "size": 15
+   }
   },
   {
    "id": "l1",
@@ -22,7 +31,12 @@
    "y": 112,
    "text": "(0.11)₂",
    "size": 24,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 86,
+    "size": 15
+   }
   },
   {
    "id": "d1",
@@ -32,7 +46,12 @@
    "text": "0.",
    "size": 26,
    "mono": true,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 112,
+    "y": 87,
+    "size": 18
+   }
   },
   {
    "id": "c0",
@@ -44,7 +63,14 @@
    "mono": true,
    "size": 26,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 138,
+    "y": 56,
+    "w": 40,
+    "h": 44,
+    "size": 22
+   }
   },
   {
    "id": "c1",
@@ -56,7 +82,14 @@
    "mono": true,
    "size": 26,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 182,
+    "y": 56,
+    "w": 40,
+    "h": 44,
+    "size": 22
+   }
   },
   {
    "id": "p2",
@@ -70,7 +103,14 @@
    "hidden": true,
    "dashed": true,
    "tone": "muted",
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 226,
+    "y": 56,
+    "w": 40,
+    "h": 44,
+    "size": 22
+   }
   },
   {
    "id": "g1",
@@ -94,7 +134,27 @@
     ]
    ],
    "tone": "subject",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      142,
+      108
+     ],
+     [
+      142,
+      116
+     ],
+     [
+      262,
+      116
+     ],
+     [
+      262,
+      108
+     ]
+    ]
+   }
   },
   {
    "id": "g1t",
@@ -107,7 +167,12 @@
    "mono": true,
    "weight": "bold",
    "tone": "subject",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 202.0,
+    "y": 140,
+    "size": 17
+   }
   },
   {
    "id": "a1",
@@ -119,7 +184,13 @@
    "size": 22,
    "mono": true,
    "tone": "success",
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 202.0,
+    "y": 168,
+    "anchor": "middle",
+    "size": 16
+   }
   },
   {
    "id": "l2",
@@ -128,7 +199,12 @@
    "y": 262,
    "text": "(0.1011)₂",
    "size": 24,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 236,
+    "size": 15
+   }
   },
   {
    "id": "d2",
@@ -138,7 +214,12 @@
    "text": "0.",
    "size": 26,
    "mono": true,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 112,
+    "y": 237,
+    "size": 18
+   }
   },
   {
    "id": "h0",
@@ -150,7 +231,14 @@
    "mono": true,
    "size": 26,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 138,
+    "y": 206,
+    "w": 40,
+    "h": 44,
+    "size": 22
+   }
   },
   {
    "id": "h1",
@@ -162,7 +250,14 @@
    "mono": true,
    "size": 26,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 182,
+    "y": 206,
+    "w": 40,
+    "h": 44,
+    "size": 22
+   }
   },
   {
    "id": "h2",
@@ -174,7 +269,14 @@
    "mono": true,
    "size": 26,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 226,
+    "y": 206,
+    "w": 40,
+    "h": 44,
+    "size": 22
+   }
   },
   {
    "id": "h3",
@@ -186,7 +288,14 @@
    "mono": true,
    "size": 26,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 270,
+    "y": 206,
+    "w": 40,
+    "h": 44,
+    "size": 22
+   }
   },
   {
    "id": "g2",
@@ -210,7 +319,27 @@
     ]
    ],
    "tone": "info",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      142,
+      258
+     ],
+     [
+      142,
+      266
+     ],
+     [
+      306,
+      266
+     ],
+     [
+      306,
+      258
+     ]
+    ]
+   }
   },
   {
    "id": "g2t",
@@ -223,7 +352,12 @@
    "mono": true,
    "weight": "bold",
    "tone": "info",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 226,
+    "y": 290,
+    "size": 17
+   }
   },
   {
    "id": "a2",
@@ -235,7 +369,13 @@
    "size": 22,
    "mono": true,
    "tone": "success",
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 226,
+    "y": 318,
+    "anchor": "middle",
+    "size": 16
+   }
   },
   {
    "id": "trap",
@@ -245,7 +385,12 @@
    "text": "",
    "anchor": "middle",
    "size": 20,
-   "tone": "danger"
+   "tone": "danger",
+   "narrow": {
+    "x": 180,
+    "y": 374,
+    "size": 15
+   }
   }
  ],
  "steps": [

@@ -385,8 +385,12 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
   const ink = !el.tone || el.tone === 'ink' || muted
   const clean = !sketch
   // Clean lines: ink shapes become filled tiles with a faint edge; their text stays full ink.
-  const edge = clean && ink ? (muted ? EDGE_QUIET : EDGE) : stroke
-  const tile = clean && ink && fill === 'none' ? (muted ? TILE_QUIET : TILE) : fill
+  // Coloured shapes with no fill of their own get a soft wash of their colour and a
+  // calmer edge, so every shape in every lesson is the same kind of filled tile
+  // (bright outlines only where a scene asks for a dashed, "not yet" shape).
+  const soft = clean && !ink && fill === 'none' && !el.dashed
+  const edge = clean && ink ? (muted ? EDGE_QUIET : EDGE) : soft ? `color-mix(in oklab, ${stroke} 70%, transparent)` : stroke
+  const tile = clean && ink && fill === 'none' ? (muted ? TILE_QUIET : TILE) : soft ? wash(el.tone) : fill
   const text = muted ? 'var(--color-text-secondary)' : ink ? TEXT : stroke
   const dashed = el.dashed
   const sk = (kind: Parameters<typeof strokePaths>[1], args: Parameters<typeof strokePaths>[2], key = el.id) =>
@@ -516,7 +520,7 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           const v = el.values?.[r]?.[c]
           cells.push(
             <g key={`${r}-${c}`}>
-              <rect x={x} y={y} width={el.cell} height={el.cell} fill={hi.has(`${r},${c}`) ? HIGHLIGHT_WASH : fill} stroke={sketch ? 'none' : edge} strokeWidth={1.2} />
+              <rect x={x} y={y} width={el.cell} height={el.cell} fill={hi.has(`${r},${c}`) ? HIGHLIGHT_WASH : tile} stroke={sketch ? 'none' : edge} strokeWidth={1.2} />
               <Stroke paths={sk('rect', [x, y, el.cell, el.cell], `${el.id}-${r}-${c}`)} fallback={null} stroke={stroke} />
               {v !== undefined && <Label x={x + el.cell / 2} y={y + el.cell / 2} text={String(v)} mono={el.mono} size={Math.min(16, el.cell * 0.45)} color={text} />}
             </g>,
@@ -722,11 +726,23 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
             const x = el.x + i * c
             const on = hi.has(i)
             const s = on ? subject : stroke
+            // Clean lines: each bit is a small filled tile (like every other shape), the
+            // highlighted ones in the subject's colour; sketch mode keeps its pen lines.
+            const g = clean ? Math.min(3, c * 0.06) : 0
             return (
               <g key={i} className="nxv-cell">
-                <rect x={x} y={el.y} width={c} height={c} fill={on ? HIGHLIGHT_WASH : fill} stroke={sketch ? 'none' : s} strokeWidth={on ? 2.2 : 1.6} />
+                <rect
+                  x={x + g / 2}
+                  y={el.y + g / 2}
+                  width={c - g}
+                  height={c - g}
+                  rx={clean ? 5 : 0}
+                  fill={on ? HIGHLIGHT_WASH : clean ? tile : fill}
+                  stroke={sketch ? 'none' : on ? subject : clean ? edge : s}
+                  strokeWidth={on ? 2 : clean ? 1.2 : 1.6}
+                />
                 <Stroke paths={sk('rect', [x, el.y, c, c], `${el.id}-${i}`)} fallback={null} stroke={s} />
-                <Label x={x + c / 2} y={el.y + c / 2} text={bit} mono size={c * 0.42} color={s} weight={on ? 'bold' : 'normal'} />
+                <Label x={x + c / 2} y={el.y + c / 2} text={bit} mono size={c * 0.42} color={on ? subject : clean ? text : s} weight={on ? 'bold' : 'normal'} />
                 {el.labels?.[i] && <Label x={x + c / 2} y={el.y - 14} text={el.labels[i]!} size={14} color="var(--color-text-secondary)" />}
                 {el.below?.[i] && <Label x={x + c / 2} y={el.y + c + 16} text={el.below[i]!} mono size={14} color={on ? subject : 'var(--color-text-secondary)'} weight={on ? 'bold' : 'normal'} />}
               </g>
@@ -750,7 +766,19 @@ const MIN_SHARE = 0.6
 const PAD = 14
 const fitted = new WeakMap<VizSpec, Map<VizLayout, string>>()
 
-function fitBox(b: DOMRect, width: number, height: number): string {
+function fitBox(m: DOMRect, width: number, height: number, narrow = false): string {
+  // On a phone, free text wraps to the canvas after this is measured: a long
+  // line must not widen the view (it would shrink everything), and the lines
+  // it wraps into need a little room above and below.
+  const b = narrow
+    ? (() => {
+        const x0 = Math.max(m.x, 0)
+        const x1 = Math.min(m.x + m.width, width)
+        const y0 = Math.max(m.y - 18, Math.min(m.y, 0))
+        const y1 = Math.min(m.y + m.height + 18, Math.max(m.y + m.height, height))
+        return new DOMRect(x0, y0, Math.max(0, x1 - x0), Math.max(0, y1 - y0))
+      })()
+    : m
   let w = Math.max(b.width + PAD * 2, width * MIN_SHARE)
   let h = Math.max(b.height + PAD * 2, height * MIN_SHARE * 0.5)
   // Never wider or taller than needed to show everything, never smaller than the minimum share.
@@ -816,7 +844,7 @@ export function VizScene({
     try {
       const b = measure.current.getBBox()
       if (b.width > 0 && b.height > 0) {
-        const v = fitBox(b, width, height)
+        const v = fitBox(b, width, height, layout === 'narrow')
         if (!fitted.has(spec)) fitted.set(spec, new Map())
         fitted.get(spec)!.set(layout, v)
         setBox(v)

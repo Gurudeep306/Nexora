@@ -3,6 +3,10 @@
  "title": "Popcount: counting 1s hex digit by hex digit",
  "width": 560,
  "height": 250,
+ "narrow": {
+  "width": 360,
+  "height": 380
+ },
  "intro": "The sixteen bits of (50C7)₁₆ in four groups of four cells; above each group its hex digit, below its count of 1s.",
  "elements": [
   {
@@ -13,7 +17,19 @@
    "text": "Counting the 1s of (50C7)₁₆ one hex digit at a time",
    "anchor": "middle",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180,
+   "y": 22,
+   "text": "Counting the 1s of (50C7)₁₆",
+   "anchor": "middle",
+   "size": 16,
+   "weight": "bold",
+   "only": "narrow"
   },
   {
    "id": "d0",
@@ -26,7 +42,12 @@
    "mono": true,
    "weight": "bold",
    "tone": "info",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 96,
+    "y": 60,
+    "size": 18
+   }
   },
   {
    "id": "b0_0",
@@ -38,7 +59,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 24,
+    "y": 84,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b0_1",
@@ -50,7 +78,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 60,
+    "y": 84,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b0_2",
@@ -62,7 +97,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 96,
+    "y": 84,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b0_3",
@@ -74,7 +116,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 132,
+    "y": 84,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "n0",
@@ -86,7 +135,12 @@
    "size": 17,
    "mono": true,
    "tone": "subject",
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 96,
+    "y": 148,
+    "size": 15
+   }
   },
   {
    "id": "d1",
@@ -99,7 +153,12 @@
    "mono": true,
    "weight": "bold",
    "tone": "info",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 264,
+    "y": 60,
+    "size": 18
+   }
   },
   {
    "id": "b1_0",
@@ -111,7 +170,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 192,
+    "y": 84,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b1_1",
@@ -123,7 +189,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 228,
+    "y": 84,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b1_2",
@@ -135,7 +208,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 264,
+    "y": 84,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b1_3",
@@ -147,7 +227,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 300,
+    "y": 84,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "n1",
@@ -159,7 +246,12 @@
    "size": 17,
    "mono": true,
    "tone": "subject",
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 264,
+    "y": 148,
+    "size": 15
+   }
   },
   {
    "id": "d2",
@@ -172,7 +264,12 @@
    "mono": true,
    "weight": "bold",
    "tone": "info",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 96,
+    "y": 192,
+    "size": 18
+   }
   },
   {
    "id": "b2_0",
@@ -184,7 +281,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 24,
+    "y": 216,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b2_1",
@@ -196,7 +300,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 60,
+    "y": 216,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b2_2",
@@ -208,7 +319,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 96,
+    "y": 216,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b2_3",
@@ -220,7 +338,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 132,
+    "y": 216,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "n2",
@@ -232,7 +357,12 @@
    "size": 17,
    "mono": true,
    "tone": "subject",
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 96,
+    "y": 280,
+    "size": 15
+   }
   },
   {
    "id": "d3",
@@ -245,7 +375,12 @@
    "mono": true,
    "weight": "bold",
    "tone": "info",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 264,
+    "y": 192,
+    "size": 18
+   }
   },
   {
    "id": "b3_0",
@@ -257,7 +392,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 192,
+    "y": 216,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b3_1",
@@ -269,7 +411,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 228,
+    "y": 216,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b3_2",
@@ -281,7 +430,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 264,
+    "y": 216,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "b3_3",
@@ -293,7 +449,14 @@
    "mono": true,
    "size": 20,
    "hidden": true,
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 300,
+    "y": 216,
+    "w": 32,
+    "h": 42,
+    "size": 18
+   }
   },
   {
    "id": "n3",
@@ -305,7 +468,12 @@
    "size": 17,
    "mono": true,
    "tone": "subject",
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 264,
+    "y": 280,
+    "size": 15
+   }
   },
   {
    "id": "tot",
@@ -316,7 +484,12 @@
    "anchor": "middle",
    "size": 18,
    "weight": "bold",
-   "tone": "success"
+   "tone": "success",
+   "narrow": {
+    "x": 180,
+    "y": 346,
+    "size": 15
+   }
   }
  ],
  "steps": [
@@ -490,7 +663,7 @@
     {
      "id": "tot",
      "set": {
-      "text": "2 + 0 + 2 + 3 = 7 ones  (0101000011000111)"
+      "text": "2 + 0 + 2 + 3 = 7 ones (0101000011000111)"
      }
     }
    ]

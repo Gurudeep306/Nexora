@@ -3,6 +3,10 @@
  "title": "Bracketing a number between powers of two: the digit count",
  "width": 600,
  "height": 340,
+ "narrow": {
+  "width": 360,
+  "height": 400
+ },
  "intro": "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
  "elements": [
   {
@@ -13,7 +17,19 @@
    "text": "How many bits does 1000 need? Bracket it between two powers of 2.",
    "anchor": "middle",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180,
+   "y": 30,
+   "text": "How many bits does 1000 need?",
+   "anchor": "middle",
+   "size": 16,
+   "weight": "bold",
+   "only": "narrow"
   },
   {
    "id": "p0",
@@ -22,10 +38,26 @@
    "y": 300,
    "w": 26,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2⁰ = 1"
+   "narrow": {
+    "x": 24,
+    "y": 316,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl0",
+   "type": "text",
+   "x": 96,
+   "y": 312.0,
+   "text": "2⁰ = 1",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 60,
+    "y": 330
+   }
   },
   {
    "id": "p1",
@@ -34,10 +66,26 @@
    "y": 278,
    "w": 35,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2¹ = 2"
+   "narrow": {
+    "x": 24,
+    "y": 291,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl1",
+   "type": "text",
+   "x": 105,
+   "y": 290.0,
+   "text": "2¹ = 2",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 69,
+    "y": 305
+   }
   },
   {
    "id": "p2",
@@ -46,10 +94,26 @@
    "y": 256,
    "w": 44,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2² = 4"
+   "narrow": {
+    "x": 24,
+    "y": 266,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl2",
+   "type": "text",
+   "x": 114,
+   "y": 268.0,
+   "text": "2² = 4",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 78,
+    "y": 280
+   }
   },
   {
    "id": "p3",
@@ -58,10 +122,26 @@
    "y": 234,
    "w": 53,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2³ = 8"
+   "narrow": {
+    "x": 24,
+    "y": 241,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl3",
+   "type": "text",
+   "x": 123,
+   "y": 246.0,
+   "text": "2³ = 8",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 87,
+    "y": 255
+   }
   },
   {
    "id": "p4",
@@ -70,10 +150,26 @@
    "y": 212,
    "w": 62,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2⁴ = 16"
+   "narrow": {
+    "x": 24,
+    "y": 216,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl4",
+   "type": "text",
+   "x": 132,
+   "y": 224.0,
+   "text": "2⁴ = 16",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 96,
+    "y": 230
+   }
   },
   {
    "id": "p5",
@@ -82,10 +178,26 @@
    "y": 190,
    "w": 71,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2⁵ = 32"
+   "narrow": {
+    "x": 24,
+    "y": 191,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl5",
+   "type": "text",
+   "x": 141,
+   "y": 202.0,
+   "text": "2⁵ = 32",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 105,
+    "y": 205
+   }
   },
   {
    "id": "p6",
@@ -94,10 +206,26 @@
    "y": 168,
    "w": 80,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2⁶ = 64"
+   "narrow": {
+    "x": 24,
+    "y": 166,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl6",
+   "type": "text",
+   "x": 150,
+   "y": 180.0,
+   "text": "2⁶ = 64",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 114,
+    "y": 180
+   }
   },
   {
    "id": "p7",
@@ -106,10 +234,26 @@
    "y": 146,
    "w": 89,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2⁷ = 128"
+   "narrow": {
+    "x": 24,
+    "y": 141,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl7",
+   "type": "text",
+   "x": 159,
+   "y": 158.0,
+   "text": "2⁷ = 128",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 123,
+    "y": 155
+   }
   },
   {
    "id": "p8",
@@ -118,10 +262,26 @@
    "y": 124,
    "w": 98,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2⁸ = 256"
+   "narrow": {
+    "x": 24,
+    "y": 116,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl8",
+   "type": "text",
+   "x": 168,
+   "y": 136.0,
+   "text": "2⁸ = 256",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 132,
+    "y": 130
+   }
   },
   {
    "id": "p9",
@@ -130,10 +290,26 @@
    "y": 102,
    "w": 107,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2⁹ = 512"
+   "narrow": {
+    "x": 24,
+    "y": 91,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl9",
+   "type": "text",
+   "x": 177,
+   "y": 114.0,
+   "text": "2⁹ = 512",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 141,
+    "y": 105
+   }
   },
   {
    "id": "p10",
@@ -142,22 +318,43 @@
    "y": 80,
    "w": 116,
    "h": 14,
-   "mono": true,
-   "size": 15,
    "tone": "muted",
-   "label": "2¹⁰ = 1024"
+   "narrow": {
+    "x": 24,
+    "y": 66,
+    "h": 18
+   }
+  },
+  {
+   "id": "pl10",
+   "type": "text",
+   "x": 186,
+   "y": 92.0,
+   "text": "2¹⁰ = 1024",
+   "mono": true,
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 150,
+    "y": 80
+   }
   },
   {
    "id": "mark",
    "type": "box",
-   "x": 60,
-   "y": 94,
-   "w": 167,
-   "h": 30,
+   "x": 54,
+   "y": 97,
+   "w": 227,
+   "h": 24,
    "tone": "accent",
    "fill": "none",
    "hidden": true,
-   "label": ""
+   "label": "",
+   "narrow": {
+    "x": 18,
+    "y": 87,
+    "h": 26
+   }
   },
   {
    "id": "verdict",
@@ -167,7 +364,12 @@
    "text": "",
    "anchor": "middle",
    "size": 18,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 366,
+    "size": 16
+   }
   }
  ],
  "steps": [
@@ -239,6 +441,72 @@
      "set": {
       "tone": "ink"
      }
+    },
+    {
+     "id": "pl0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl9",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "pl10",
+     "set": {
+      "tone": "ink"
+     }
     }
    ]
   },
@@ -254,6 +522,20 @@
     },
     {
      "id": "p10",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "pl9",
+     "set": {
+      "tone": "accent",
+      "weight": "bold"
+     }
+    },
+    {
+     "id": "pl10",
      "set": {
       "tone": "warning"
      }
