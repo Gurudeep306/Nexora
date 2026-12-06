@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Check, Lock } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { fmtMinutes } from './insights'
 import type { NexusNode, NexusZone } from './types'
@@ -136,8 +136,6 @@ export function SubjectContents({
                               <Check className="size-3.5" aria-hidden="true" />
                               <span className="sr-only">Mastered</span>
                             </span>
-                          ) : locked ? (
-                            <Lock className="size-3.5 text-text-muted" aria-label="Locked" />
                           ) : n.progress > 0 ? (
                             <span className="sx-meta">{n.progress}%</span>
                           ) : null}

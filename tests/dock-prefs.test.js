@@ -15,7 +15,7 @@ test('an untouched old default moves to the short default', async () => {
   const { sanitizeDock, DEFAULT_DOCK } = await store();
   const out = sanitizeDock({ v: 4, pinned: OLD });
   assert.deepEqual(out.pinned, DEFAULT_DOCK.pinned);
-  assert.equal(out.v, 6);
+  assert.equal(out.v, 7);
   // Order does not matter: the same set is still the untouched default.
   assert.deepEqual(sanitizeDock({ v: 4, pinned: [...OLD].reverse() }).pinned, DEFAULT_DOCK.pinned);
 });
@@ -41,4 +41,13 @@ test('v6: magnification turns on once, then stays a choice; Recents defaults on'
   assert.equal(sanitizeDock({ v: 5, pinned: ['hub'], magnify: false }).magnify, true);
   assert.equal(sanitizeDock({ v: 6, pinned: ['hub'], magnify: false }).magnify, false);
   assert.equal(sanitizeDock({ v: 6, pinned: ['hub'], recents: false }).recents, false);
+});
+
+test('v7: an untouched v6 Dock gets GATE pinned; a customised one keeps its pins', async () => {
+  const { sanitizeDock, DEFAULT_DOCK } = await store();
+  const v6 = ['hub', 'learn', 'problems', 'nexus', 'contests', 'social', 'search'];
+  assert.ok(DEFAULT_DOCK.pinned.includes('gate'));
+  assert.deepEqual(sanitizeDock({ v: 6, pinned: v6 }).pinned, DEFAULT_DOCK.pinned);
+  assert.deepEqual(sanitizeDock({ v: 6, pinned: ['hub', 'nexus'] }).pinned, ['hub', 'nexus']);
+  assert.equal(sanitizeDock({ v: 6, pinned: v6 }).v, 7);
 });

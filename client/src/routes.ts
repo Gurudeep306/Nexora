@@ -26,7 +26,6 @@ export const pageLoaders = {
   HostedPaperPage: () => import('@/pages/contests/HostedPaperPage'),
   HostedResultsPage: () => import('@/pages/contests/HostedResultsPage'),
   WorkshopPage: () => import('@/pages/WorkshopPage'),
-  NexusPage: () => import('@/pages/NexusPage'),
   CoursesPage: () => import('@/pages/CoursesPage'),
   AnalyticsPage: () => import('@/pages/AnalyticsPage'),
   AchievementsPage: () => import('@/pages/AchievementsPage'),
@@ -76,7 +75,7 @@ const BY_SEGMENT: Record<string, Loader[]> = {
   contests: [pageLoaders.ContestsPage],
   workshop: [pageLoaders.WorkshopPage],
   // Subject pages open from the Nexus, Courses and the GATE home: their chunk comes along.
-  nexus: [pageLoaders.NexusPage, pageLoaders.SubjectPage],
+  nexus: [pageLoaders.CoursesPage, pageLoaders.SubjectPage],
   analytics: [pageLoaders.AnalyticsPage],
   achievements: [pageLoaders.AchievementsPage],
   learn: [pageLoaders.CoursesPage, pageLoaders.SubjectPage],

@@ -341,9 +341,12 @@ function shownOpacity(el: VizElement, byId: Map<string, VizElement>): number {
   return el.opacity ?? 1
 }
 
-/** A free line of text (the figure measures it at its real size, so it is never cut off). */
+/** A free line of text: it may wrap at word breaks, but never runs off the drawing. */
 function FreeText({ el, color }: { el: Extract<VizElement, { type: 'text' }>; color: string }) {
-  return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={el.anchor ?? 'start'} />
+  const { width } = useContext(FitCtx)
+  const a = el.anchor ?? 'start'
+  const room = !width ? undefined : a === 'start' ? width - el.x - 6 : a === 'end' ? el.x - 6 : 2 * Math.min(el.x, width - el.x) - 12
+  return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={a} maxW={room} />
 }
 
 const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; byId: Map<string, VizElement>; sketch: Sketcher | null }) {
@@ -782,9 +785,6 @@ export function VizScene({
   }, [view, readableText])
   useLayoutEffect(() => {
     if (!measuring || !measure.current) return
-    // Measure with text at its real size: wait for the readable floor first,
-    // or the drawing is fitted too tight and grown labels are cut off.
-    if (readableText && !minFs) return
     try {
       const b = measure.current.getBBox()
       if (b.width > 0 && b.height > 0) {
@@ -796,7 +796,7 @@ export function VizScene({
     } catch {
       /* not drawn (hidden tab, print): the canvas is used */
     }
-  }, [measuring, spec, layout, width, height, readableText, minFs])
+  }, [measuring, spec, layout, width, height])
   return (
     <svg ref={svgRef} viewBox={view} style={{ '--nxv-min': `${minFs}px` } as CSSProperties} className="nxv-svg" role="img" aria-labelledby={`${titleId} ${descId}`}>
       <title id={titleId}>{spec.title}</title>
