@@ -18,7 +18,7 @@
 */
 import type { Block, Field, Frame, Tone } from './model.ts'
 import { FONT, refWidth, textWidth, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
-import { HEAD_LEN, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
+import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
 
 export const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const easeOut = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3))
@@ -87,6 +87,21 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
   for (const w of wires) if (w.kind === 'ref') incoming.set(w.to, [...(incoming.get(w.to) ?? []), w])
   const pair = new Set(wires.filter((w) => w.kind === 'link' && w.directed).map((w) => `${w.from}>${w.to}`))
   const out: RoutedWire[] = []
+  // Circuit wires: each source gets its own vertical lane in the gap before the gates it feeds,
+  // spaced evenly (the schematic look), so no two vertical runs crowd each other.
+  const lanes = new Map<string, number>()
+  const pinWires = wires.filter((w) => w.toPin !== undefined && rects[w.from] && rects[w.to])
+  const gaps = new Map<number, Wire[]>()
+  for (const w of pinWires) {
+    const k = Math.round(rects[w.to].x)
+    gaps.set(k, [...(gaps.get(k) ?? []), w])
+  }
+  for (const [gx, ws] of gaps) {
+    const srcs = [...new Set(ws.map((w) => w.from))].sort((a, b) => rects[a].y - rects[b].y)
+    const left = Math.max(...srcs.map((s) => rects[s].x + rects[s].w))
+    const room = gx - left
+    srcs.forEach((s, k) => lanes.set(`${s}>${gx}`, left + (room * (k + 1)) / (srcs.length + 1)))
+  }
   // Short, simple references first; long ones then find their way around them.
   const order = [...wires].sort((a, b) => dist(rects, a) - dist(rects, b))
   for (const w of order) {
@@ -131,7 +146,14 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
       const py = bb.shape === 'gate' ? rb.y + (rb.h * (w.toPin + 1)) / (n + 1) : rb.y + rb.h / 2
       const inset = bb.shape === 'gate' ? gateInset(bb.gate, w.toPin, n) : 0
       // Wires from one source share their trunk (the router favours it) and branch at a junction dot.
-      const path = routeOrtho([{ p: [ra.x + ra.w, ra.y + ra.h / 2], out: 'right' }], [{ p: [rb.x + inset, py], side: 'left' }], obstacles, taken, w.from)
+      const s0: Pt = [ra.x + ra.w, ra.y + ra.h / 2]
+      const lx = lanes.get(`${w.from}>${Math.round(rb.x)}`)
+      let path: Path | null = null
+      if (lx !== undefined && lx > s0[0] + 8) {
+        const lane = orthoPath([s0, [lx, s0[1]], [lx, py], [rb.x + inset, py]])
+        if (!obstacles.some((r) => r !== ra && r !== rb && hits(lane.pts, r))) path = lane
+      }
+      path ??= routeOrtho([{ p: s0, out: 'right' }], [{ p: [rb.x + inset, py], side: 'left' }], obstacles, taken, w.from)
       taken.push(...tracksOf(path, w.from))
       out.push({ ...w, path })
     } else if (w.from === w.to) {

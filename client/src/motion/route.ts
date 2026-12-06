@@ -401,6 +401,11 @@ export function routeOrtho(exits: Exit[], ports: Port[], obstacles: Rect[], take
   return finish(roundCorners(simplify([...(from.via ?? []), from.p, ...cells, end.p])))
 }
 
+/** An orthogonal path through the given corners, rounded, with room for the head. */
+export function orthoPath(pts: Pt[]): Path {
+  return finish(roundCorners(simplify(pts)))
+}
+
 /** Drop repeated and collinear points. */
 export function simplify(pts: Pt[]): Pt[] {
   const out: Pt[] = []
