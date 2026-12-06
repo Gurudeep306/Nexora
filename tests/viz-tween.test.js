@@ -51,7 +51,11 @@ test('interpolateFrames: geometry tweens, other props come from the target, t=1 
   const eased = T.easeStandard(0.5);
   assert.ok(Math.abs(a.cx - (80 + (520 - 80) * eased)) < 1e-9, `cx is eased to ${a.cx}`);
   assert.ok(a.cx > 80 && a.cx < 520, 'between the endpoints');
-  assert.deepEqual(l.points, [[80 + 440 * eased, 40], [520, 40]], 'points tween pointwise at equal length');
+  assert.deepEqual(l.points.length, 2);
+  for (const [i, p] of l.points.entries()) {
+    const want = [[80 + 440 * eased, 40], [520, 40]][i];
+    assert.ok(Math.abs(p[0] - want[0]) < 1e-9 && Math.abs(p[1] - want[1]) < 1e-9, 'points tween pointwise at equal length');
+  }
   assert.equal(e, f1.elements.find((x) => x.id === 'e1'), 'an arrow with id ends is not geometry-tweened itself (the renderer re-snaps it per tick)');
   assert.equal(mid.caption, f1.caption);
   // Unchanged elements keep their identity so memoised renderers skip them.
@@ -121,4 +125,38 @@ test('existing DL scenes still validate and are unchanged at the final frame', a
       }
     }
   }
+});
+
+test('staged choreography: exits clear first, travellers arc, entrances arrive last', () => {
+  const from = {
+    index: 0, caption: 'Start', changed: [],
+    elements: [
+      { id: 'gone', type: 'box', x: 0, y: 0, w: 40, h: 40 },
+      { id: 'move', type: 'circle', cx: 40, cy: 200, r: 16 },
+      { id: 'new', type: 'box', x: 300, y: 0, w: 40, h: 40, hidden: true },
+    ],
+  };
+  const to = {
+    index: 1, caption: 'Next', changed: ['gone', 'move', 'new'],
+    elements: [
+      { id: 'gone', type: 'box', x: 0, y: 0, w: 40, h: 40, hidden: true },
+      { id: 'move', type: 'circle', cx: 340, cy: 200, r: 16 },
+      { id: 'new', type: 'box', x: 300, y: 0, w: 40, h: 40 },
+    ],
+  };
+  const early = T.interpolateFrames(from, to, 0.2);
+  const goneEarly = early.elements.find((e) => e.id === 'gone');
+  const newEarly = early.elements.find((e) => e.id === 'new');
+  assert.ok(goneEarly.opacity < 0.9 && !goneEarly.hidden, 'exit is fading during stage 1');
+  assert.equal(newEarly.opacity, 0, 'entrance has not arrived yet');
+  const mid = T.interpolateFrames(from, to, 0.5);
+  const mover = mid.elements.find((e) => e.id === 'move');
+  assert.ok(mover.cy < 200, 'traveller rides a slight arc above the straight line');
+  assert.ok(mover.cx > 40 && mover.cx < 340);
+  const late = T.interpolateFrames(from, to, 0.9);
+  const goneLate = late.elements.find((e) => e.id === 'gone');
+  const newLate = late.elements.find((e) => e.id === 'new');
+  assert.ok(goneLate.opacity < 0.05, 'exit has cleared before the entrance lands');
+  assert.ok(newLate.opacity > 0.5 && newLate.w > 36, 'entrance grows in during stage 3');
+  assert.equal(T.interpolateFrames(from, to, 1), to, 'the settled frame is exactly the target');
 });

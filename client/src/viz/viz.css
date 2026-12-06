@@ -2,6 +2,7 @@
 
 .nxv {
   --viz-subject: var(--notes-subject-ink, var(--color-accent-brand));
+  container-type: inline-size;
   margin: 1.75rem 0;
   border: 1px solid transparent;
   border-radius: var(--kit-card-radius, 12px);
@@ -96,9 +97,9 @@
   from { opacity: 0; transform: translateY(7px); }
   to { opacity: 1; transform: none; }
 }
-@media (min-width: 800px) {
-  .nxv--explained .nxv-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); gap: 22px; align-items: start; }
-  .nxv--explained .nxv-stage { max-width: none; }
+@container (min-width: 800px) {
+  .nxv-body:has(.nxv-explain) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); gap: 22px; align-items: start; }
+  .nxv-stage { max-width: none; }
   .nxv-explain { margin: 0; }
 }
 .nxv--full .nxv-body { width: min(100%, 1500px); margin: 0 auto; }
@@ -121,6 +122,21 @@
     opacity var(--viz-motion-ms, 360ms) var(--viz-motion-ease, var(--ease-standard)),
     fill var(--viz-motion-ms, 360ms) var(--viz-motion-ease, var(--ease-standard)),
     stroke var(--viz-motion-ms, 360ms) var(--viz-motion-ease, var(--ease-standard));
+}
+
+/* Depth and secondary action: tiles carry a soft contact shadow; whatever a
+   step changes gets one brief accent halo so the eye lands on the change. */
+.nxv-el:has(rect),
+.nxv-el:has(circle) {
+  filter: drop-shadow(0 1px 2px color-mix(in oklab, var(--shadow-ink, oklch(0 0 0)) 20%, transparent));
+}
+.nxv-el[data-changed] {
+  animation: nxv-pulse 760ms var(--viz-motion-ease, var(--ease-standard)) both;
+}
+@keyframes nxv-pulse {
+  0% { filter: drop-shadow(0 0 0 transparent); }
+  32% { filter: drop-shadow(0 0 8px color-mix(in oklab, var(--viz-subject, var(--color-accent-brand)) 52%, transparent)); }
+  100% { filter: drop-shadow(0 1px 2px color-mix(in oklab, var(--shadow-ink, oklch(0 0 0)) 20%, transparent)); }
 }
 
 /* ── The deck under the drawing: caption, then a slim transport ── */
@@ -421,7 +437,8 @@
   .nxv-grow-x,
   .nxv-enter-q,
   .nxv-enter-s,
-  .nxv-explain {
+  .nxv-explain,
+  .nxv-el[data-changed] {
     animation: none;
   }
   .nxv-move,

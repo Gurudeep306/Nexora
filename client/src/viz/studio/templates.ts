@@ -41,33 +41,17 @@ step "14 is the target: stop here."
 `
 
 const BINARY = `title "Binary search"
-canvas 640 320
-motion smooth duration=680 stagger=32
-intro "A sorted array, target 14. lo, hi and mid narrow the range."
-explain "Start with the whole array" "The search range contains all seven elements, and the middle pointer is on 21." why="Sorted order lets one comparison eliminate an entire half." key="Invariant: if 14 exists, it is always between lo and hi."
-array a x=48 y=140 cell=44 gap=8 values=3,7,9,14,21,26,32
+canvas 480 300
+motion smooth duration=580 stagger=24
+intro "Search for 14 in seven sorted values."
+explain "Begin with the full range" "lo is 0, hi is 6, and mid is 3: the middle value is 14." why="The middle index is floor((lo + hi) / 2)." key="Only values inside the inclusive range remain candidates."
+array a x=32 y=128 cell=48 gap=12 values=3,7,9,14,21,26,32
 pointer lo on=a0 label=lo side=bottom
 pointer hi on=a6 label=hi side=bottom
 pointer mid on=a3 label=mid
-step "The middle element is 21; 14 is smaller, so the right half is out."
-  explain "Discard the right half" "The cells 21, 26 and 32 fade away while hi glides to the current middle." why="Every value to the right of 21 is even larger, so none can be 14." key="One comparison removes three candidates."
-  highlight a3
-  dim a4 a5 a6
-  move hiText -208 0
-step "Now the middle is 9; 14 is larger, so the left half is out."
-  explain "Move the middle, then narrow again" "The mid pointer travels to 9, lo advances to 14, and the eliminated cells leave the active range." why="Because 14 is larger than 9, it can only appear to the right of 9." key="Pointers move together; arrows remain attached throughout the motion."
-  motion smooth duration=760 stagger=38
-  restore a3
-  highlight a1
-  move midText -104 0
-  dim a0
-  move loText 104 0
-step "The middle element is 14: found."
-  explain "The target is found" "The mid pointer settles on 14 and the cell changes to the success role." why="Equality ends the search immediately; there is no reason to inspect another cell." key="Binary search takes O(log n) time and O(1) extra space."
-  motion snappy duration=520 stagger=24
-  restore a1
-  highlight a2 tone=success
-  move midText 52 0
+step "Compare the target with the middle value: 14 equals 14."
+  highlight a3 tone=success fill=success
+  explain "Found in one comparison" "The target is already at index 3. Binary search stops immediately." why="Equality is the stopping condition; removing a half now would be incorrect." key="Best case O(1); worst case O(log n)."
 `
 
 const LINKED = `title "Reversing a linked list"

@@ -50,11 +50,20 @@ function tweenPoints(a: unknown, b: unknown, t: number): unknown {
   return b.map((p, i) => [lerp(a[i][0], p[0], t), lerp(a[i][1], p[1], t)])
 }
 
+/** Gentle follow-through for entrances: ~3% overshoot, then settle (never bouncy). */
+const easeSettle = (t: number) => {
+  const c = 0.9
+  const u = t - 1
+  return 1 + (c + 1) * u * u * u + c * u * u
+}
+const phase = (k: number, a: number, b: number) => Math.min(1, Math.max(0, (k - a) / (b - a)))
+
 /**
- * The frame shown at time t between `from` and `to` (0 ≤ t ≤ 1). Elements are
- * matched by id; only the TWEEN_KEYS (and equal-length `points`) interpolate.
- * Elements with nothing to tween keep their object identity, so memoised
- * renderers skip them. At t = 1 the result is exactly `to`.
+ * Staged choreography (Heer & Robertson 2007; Stanford CS448B animation notes):
+ * exits clear first, travellers move on a slight arc, entrances arrive last with
+ * a small scale settle — so the eye always knows what left, what moved, what came.
+ * Opacity is tweened here for staged elements; the renderer marks them live so
+ * the CSS opacity transition does not double-smooth the choreography.
  */
 export function interpolateFrames(from: VizFrame, to: VizFrame, t: number, motion?: VizMotion): VizFrame {
   if (t >= 1) return to
@@ -62,7 +71,7 @@ export function interpolateFrames(from: VizFrame, to: VizFrame, t: number, motio
   const prev = new Map(from.elements.map((e) => [e.id, e]))
   const k = Math.min(1, Math.max(0, t))
   const duration = motion?.duration ?? TWEEN_MS
-  const stagger = motion?.stagger ?? 0
+  const stagger = Math.min(motion?.stagger ?? 0, duration * 0.35 / Math.max(1, to.changed.length - 1))
   const lastDelay = Math.max(0, to.changed.length - 1) * stagger
   const tweenWindow = Math.max(1, duration - lastDelay)
   const order = new Map(to.changed.map((id, index) => [id, index]))
@@ -70,23 +79,77 @@ export function interpolateFrames(from: VizFrame, to: VizFrame, t: number, motio
   const elements = to.elements.map((el) => {
     const p = prev.get(el.id)
     if (!p || (p as VizElement).type !== el.type) return el
-    const delay = (order.get(el.id) ?? 0) * stagger
-    const local = Math.min(1, Math.max(0, (k * duration - delay) / tweenWindow))
-    const eased = ease(local)
     const a = p as unknown as Record<string, unknown>
     const b = el as unknown as Record<string, unknown>
+    const delay = (order.get(el.id) ?? 0) * stagger
+    const local = Math.min(1, Math.max(0, (k * duration - delay) / tweenWindow))
+
+    const wasHidden = !!a.hidden || (a.opacity as number ?? 1) === 0
+    const nowHidden = !!b.hidden || (b.opacity as number ?? 1) === 0
+    const exiting = !wasHidden && nowHidden
+    const entering = wasHidden && !nowHidden
+
     const tweened: Record<string, unknown> = {}
-    for (const key of TWEEN_KEYS) {
-      const va = a[key]
-      const vb = b[key]
-      if (typeof va === 'number' && typeof vb === 'number' && va !== vb) tweened[key] = lerp(va, vb, eased)
+    let live = false
+
+    if (exiting) {
+      // Stage 1 — leave: fade and shrink away before anything else travels.
+      const e = ease(phase(local, 0, 0.34))
+      tweened.hidden = false
+      tweened.opacity = (1 - e) * ((a.opacity as number) ?? 1)
+      live = true
+      for (const key of TWEEN_KEYS) {
+        const va = a[key], vb = b[key]
+        if (typeof va === 'number' && typeof vb === 'number' && va !== vb) tweened[key] = va
+      }
+      if ('points' in a) tweened.points = a.points
+    } else if (entering) {
+      // Stage 3 — arrive: grow in with a soft settle once travellers are underway.
+      const e = easeSettle(phase(local, 0.5, 1))
+      const o = ease(phase(local, 0.5, 0.86))
+      tweened.hidden = false
+      tweened.opacity = o * ((b.opacity as number) ?? 1)
+      live = true
+      const s = 0.82 + 0.18 * e
+      if (typeof b.w === 'number' && typeof b.h === 'number' && typeof b.x === 'number' && typeof b.y === 'number') {
+        tweened.w = b.w * s; tweened.h = b.h * s
+        tweened.x = b.x + (b.w * (1 - s)) / 2; tweened.y = b.y + (b.h * (1 - s)) / 2
+      } else if (typeof b.r === 'number') {
+        tweened.r = b.r * s
+      }
+    } else {
+      // Stage 2 — travel: eased glide with a slight arc for perceptible craft.
+      const eased = ease(phase(local, 0.06, 0.94))
+      let dx = 0, dy = 0
+      if (typeof a.x === 'number' && typeof b.x === 'number') dx = (b.x as number) - (a.x as number)
+      if (typeof a.y === 'number' && typeof b.y === 'number') dy = (b.y as number) - (a.y as number)
+      if (typeof a.cx === 'number' && typeof b.cx === 'number') dx = (b.cx as number) - (a.cx as number)
+      if (typeof a.cy === 'number' && typeof b.cy === 'number') dy = (b.cy as number) - (a.cy as number)
+      const dist = Math.hypot(dx, dy)
+      const arc = dist > 24 && (el.type === 'box' || el.type === 'circle' || el.type === 'node' || el.type === 'text')
+        ? -Math.sin(Math.PI * eased) * Math.min(16, dist * 0.1) : 0
+      for (const key of TWEEN_KEYS) {
+        const va = a[key], vb = b[key]
+        if (typeof va === 'number' && typeof vb === 'number' && va !== vb) {
+          tweened[key] = lerp(va as number, vb as number, eased)
+        }
+      }
+      // The arc lifts the traveller even when its resting height is unchanged.
+      if (arc !== 0) {
+        for (const key of ['y', 'cy'] as const) {
+          if (typeof b[key] === 'number') tweened[key] = ((tweened[key] as number) ?? (b[key] as number)) + arc
+        }
+      }
+      if ('points' in a || 'points' in b) {
+        const pts = tweenPoints(a.points, b.points, eased)
+        if (pts !== b.points) tweened.points = pts
+      }
     }
-    if ('points' in a || 'points' in b) {
-      const pts = tweenPoints(a.points, b.points, eased)
-      if (pts !== b.points) tweened.points = pts
-    }
+
     if (Object.keys(tweened).length === 0) return el
-    return { ...el, ...tweened } as VizElement
+    const out = { ...el, ...tweened } as VizElement
+    if (live) (out as unknown as Record<string, unknown>).__live = true
+    return out
   })
   return { ...to, elements }
 }
