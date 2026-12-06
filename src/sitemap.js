@@ -25,7 +25,7 @@ const PARTS = [
   { id: "learn", label: "Courses", pages: "^/(learn|courses)(/|$)", api: "^/api/(learn|learning|courses)(/|$)", flag: "learn", files: ["client/src/pages/CoursesPage.tsx", "client/src/components/courses/", "client/src/pages/SubjectPage.tsx", "client/src/learn/", "src/routes/learn.js", "src/routes/learning.js", "src/learn/"] },
   { id: "learn.dsa", parent: "learn", label: "DSA course", pages: "^/(learn/dsa|solve/learn)(/|$)", api: "^/api/learn/problems(/|$)", files: ["client/src/learn/content/", "client/src/learn/algorithms/", "client/src/learn/engine/", "src/learn/problems/", "scripts/learn/"] },
 
-  { id: "nexus", label: "Nexus", pages: "^/nexus(/|$)", api: "^/api/nexus(/|$)", flag: "nexus", files: ["client/src/pages/NexusPage.tsx", "client/src/components/nexus/", "src/nexus/", "content/nexus/"] },
+  { id: "nexus", label: "Nexus", pages: "^/nexus(/|$)", api: "^/api/nexus(/|$)", flag: "nexus", files: ["client/src/components/courses/RanksPanel.tsx", "client/src/components/nexus/", "src/nexus/", "content/nexus/"] },
 
   { id: "gate", label: "GATE CSE", pages: "^/gate(/|$)", api: "^/api/gate(/|$)", flag: "gate", files: ["client/src/pages/GatePage.tsx", "client/src/pages/gate/GateHomePage.tsx", "client/src/gate/", "src/routes/gate.js", "src/routes/gate-me.js", "src/gate/"] },
   { id: "gate.practice", parent: "gate", label: "Practice", pages: "^/gate/(practice|subjects)(/|$)", files: ["client/src/gate/practice/", "client/src/gate/QuestionView.tsx"] },

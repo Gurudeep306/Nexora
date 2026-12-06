@@ -1270,6 +1270,8 @@ input[type='search']::-webkit-search-results-decoration {
 .nx-ring-in { animation: nx-ring-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 /* Orbs settle in from a visible state: the tree is readable on its first frame. */
 @keyframes nx-rise { from { transform: translateY(3px) scale(0.985); } }
+.nx-rise { animation: nx-rise 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(min(var(--i, 0), 12) * 18ms); }
+@media (prefers-reduced-motion: reduce) { .nx-rise { animation: none; } }
 .nx-orb-wrap { animation: nx-rise 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(min(var(--i, 0), 20) * 5ms); }
 /* Goal steps and spaced-review hints. */
 .nx-step { color: #1a1300; background: linear-gradient(180deg, #ffd978, #f4b73f); box-shadow: 0 0 0 2px var(--color-bg-app), 0 2px 6px -1px rgb(0 0 0 / 0.35); }

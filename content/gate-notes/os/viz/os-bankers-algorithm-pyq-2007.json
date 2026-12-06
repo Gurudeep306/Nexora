@@ -5,7 +5,7 @@
  "height": 539.0,
  "narrow": {
   "width": 340,
-  "height": 894.0,
+  "height": 438.0,
   "below": 560
  },
  "intro": "Three resource types X, Y, Z with 5 units each. The table shows alloc and the request needed to complete; Max = alloc + request. Available = (5,5,5) − (5,4,3) = (0,1,2). Run the safety algorithm to see who can finish, and in what order.",
@@ -38,8 +38,9 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 158,
-    "size": 15
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -55,9 +56,10 @@
    "size": 16,
    "mono": true,
    "narrow": {
-    "x": 184,
-    "w": 158,
-    "size": 15
+    "x": 175.0,
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -69,7 +71,7 @@
    "size": 16,
    "narrow": {
     "x": 14,
-    "y": 768.0,
+    "y": 312.0,
     "size": 14
    }
   },
@@ -82,7 +84,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
+    "x": 14.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -122,8 +125,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "cell": 78.0
+    "x": 14.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -135,8 +139,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 434.0,
+    "x": 176.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -176,9 +180,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 442.0,
-    "cell": 78.0
+    "x": 176.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -193,7 +197,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 798.0,
+    "y": 342.0,
     "cell": 46
    }
   },
@@ -207,7 +211,7 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 854.0,
+    "y": 398.0,
     "size": 14
    }
   }

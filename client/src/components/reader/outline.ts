@@ -12,28 +12,34 @@ export function useScrollSpy(ids: string[]): string | null {
   const key = ids.join('|')
   useEffect(() => {
     if (!ids.length) return
-    let raf = 0
-    const measure = () => {
-      raf = 0
-      const line = window.innerHeight * 0.3
+    // The current section is the last heading at or above a line 30% down the
+    // window. An IntersectionObserver reports only when a heading crosses that
+    // line (no measuring on every scroll frame, which re-laid out long lessons).
+    const passed = new Map<string, boolean>()
+    const pick = () => {
       let cur: string | null = null
-      for (const id of ids) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        if (el.getBoundingClientRect().top <= line) cur = id
-        else break
-      }
-      setActive(cur ?? ids[0])
+      for (const id of ids) if (passed.get(id)) cur = id
+      setActive(cur ?? ids[0]!)
     }
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(measure)
+    if (typeof IntersectionObserver === 'undefined') {
+      setActive(ids[0]!)
+      return
     }
-    measure()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', on)
-      if (raf) cancelAnimationFrame(raf)
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const line = e.rootBounds ? e.rootBounds.bottom : window.innerHeight * 0.3
+          passed.set(e.target.id, e.boundingClientRect.top <= line)
+        }
+        pick()
+      },
+      { rootMargin: '0px 0px -70% 0px' },
+    )
+    for (const id of ids) {
+      const el = document.getElementById(id)
+      if (el) io.observe(el)
     }
+    return () => io.disconnect()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
   return active

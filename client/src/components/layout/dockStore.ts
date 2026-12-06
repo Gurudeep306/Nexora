@@ -17,13 +17,14 @@ export interface DockItem {
   hiveOnly?: boolean
 }
 
-// GATE is now integrated directly inside Learn (/learn?tab=gate) rather than a separate Dock icon.
+// GATE (past papers, mocks, review) has its own icon; lessons are in Courses.
 export const DOCK_ITEMS: DockItem[] = [
   { id: 'hub', label: 'Home', hue: 255, to: '/hub' },
   { id: 'problems', label: 'Problems', hue: 25, to: '/problems' },
   { id: 'contests', label: 'Contests', hue: 78, to: '/contests' },
-  { id: 'nexus', label: 'Nexus', hue: 295, to: '/nexus' },
+  { id: 'nexus', label: 'Ranks', hue: 295, to: '/courses?view=ranks' },
   { id: 'learn', label: 'Courses', hue: 150, to: '/courses' },
+  { id: 'gate', label: 'GATE', hue: 340, to: '/gate' },
   { id: 'analytics', label: 'Analytics', hue: 210, to: '/analytics' },
   { id: 'social', label: 'Social', hue: 185, to: '/social' },
   { id: 'live', label: 'Live', hue: 20, to: '/live' },
@@ -50,7 +51,7 @@ export interface DockPrefs {
    * 5 = the shorter default pin list (an untouched old default moves to it);
    * 6 = magnification on and Recents (the premium Dock, 2026-12).
    */
-  v?: 2 | 3 | 4 | 5 | 6
+  v?: 2 | 3 | 4 | 5 | 6 | 7
   pinned: string[]
   magnify: boolean
   /** Show the last places you visited that aren't pinned, after the divider. */
@@ -84,7 +85,7 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 
 export const DEFAULT_DOCK: DockPrefs = {
   // A short, calm default; everything else is one click away in the Dock's "…" menu.
-  pinned: ['hub', 'learn', 'problems', 'nexus', 'contests', 'social', 'search'],
+  pinned: ['hub', 'learn', 'gate', 'problems', 'contests', 'social', 'search'],
   // Magnification as in Magic UI / Motion Primitives docks (owner's pick, 2026-12).
   magnify: true,
   recents: true,
@@ -99,7 +100,8 @@ export const DEFAULT_DOCK: DockPrefs = {
 export const DOCK_FOCUS_PREFIXES = ['/solve', '/courses/dsa', '/gate/cbt']
 
 export function isDockFocusRoute(pathname: string): boolean {
-  if (/^\/gate\/notes\/[^/]+\/[^/_][^/]*\/?$/.test(pathname)) return true
+  // A written lesson (/courses/<subject>/<lesson>, not a skill) reads without the Dock.
+  if (/^\/courses\/(?!dsa\/)[^/]+\/(?!skill(\/|$))[^/_][^/]*\/?$/.test(pathname)) return true
   return DOCK_FOCUS_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
 }
 
@@ -107,6 +109,8 @@ const KEY = 'nexora:dock'
 
 /** The default pins before v5. A Dock still holding exactly these was never customised. */
 const OLD_DEFAULT_PINS = ['hub', 'problems', 'contests', 'nexus', 'learn', 'analytics', 'social', 'live', 'submissions', 'bookmarks', 'explore', 'search']
+/** The default pins of v5 and v6 (before GATE came back to the Dock). */
+const V6_DEFAULT_PINS = ['hub', 'learn', 'problems', 'nexus', 'contests', 'social', 'search']
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x))
 
 export function sanitizeDock(raw: unknown): DockPrefs {
@@ -118,8 +122,11 @@ export function sanitizeDock(raw: unknown): DockPrefs {
   if (v < 3) pinned = pinned.filter((id) => id !== 'messages')
   if (v < 4) pinned = pinned.filter((id) => id !== 'gate')
   if (v < 5 && sameSet(pinned, OLD_DEFAULT_PINS)) pinned = DEFAULT_DOCK.pinned
+  // v7: the Nexus tree became the Courses map; an untouched Dock gets the new
+  // default, with GATE (past papers, mocks) pinned. A customised Dock keeps its pins.
+  if (v < 7 && sameSet(pinned, V6_DEFAULT_PINS)) pinned = DEFAULT_DOCK.pinned
   return {
-    v: 6,
+    v: 7,
     pinned: pinned.length ? pinned : DEFAULT_DOCK.pinned,
     // Before v6 magnification was off by default; the premium Dock turns it on once.
     magnify: v < 6 ? true : typeof r.magnify === 'boolean' ? r.magnify : DEFAULT_DOCK.magnify,

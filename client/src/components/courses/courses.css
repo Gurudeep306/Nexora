@@ -58,7 +58,8 @@
   outline-offset: 2px;
 }
 .cm-subject[data-state='new'] {
-  opacity: 0.62;
+  /* Not started stays fully readable; only its colour is quieter. */
+  opacity: 0.88;
   filter: saturate(0.4);
 }
 .cm-subject[data-dim] {
@@ -383,6 +384,45 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   padding-bottom: 4px;
+}
+/* Phones: the web as steps, top to bottom (no sideways scroll). */
+.sw-steps {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 640px) {
+  .sw-scroll {
+    display: none;
+  }
+  .sw-steps {
+    display: grid;
+    gap: 18px;
+  }
+  .sw-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .sw-step[data-cols='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* a short line down to the next row: "then" */
+  .sw-step + .sw-step::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -16px;
+    height: 14px;
+    width: 1.4px;
+    background: color-mix(in oklab, var(--color-text-primary) 24%, transparent);
+  }
+  .sw-steps .sw-chapter {
+    position: relative;
+    min-height: 72px;
+  }
 }
 .sw-plane {
   position: relative;

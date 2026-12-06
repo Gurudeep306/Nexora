@@ -5,7 +5,7 @@
  "height": 666,
  "narrow": {
   "width": 340,
-  "height": 1310.0,
+  "height": 488,
   "below": 560
  },
  "intro": "4 processes, resources A and B with 7 and 6 instances. Available is (1,1). Two processes can run, but after them nobody's Need fits in Work — the state is unsafe: some future request sequence could deadlock.",
@@ -38,8 +38,9 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 158,
-    "size": 15
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -55,9 +56,10 @@
    "size": 16,
    "mono": true,
    "narrow": {
-    "x": 184,
-    "w": 158,
-    "size": 15
+    "x": 175.0,
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -69,7 +71,7 @@
    "size": 16,
    "narrow": {
     "x": 14,
-    "y": 1184.0,
+    "y": 362,
     "size": 14
    }
   },
@@ -82,7 +84,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
+    "x": 14.0,
+    "y": 132,
     "size": 15
    }
   },
@@ -123,8 +126,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "cell": 104.0
+    "x": 14.0,
+    "y": 140,
+    "cell": 40
    }
   },
   {
@@ -136,8 +140,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 642.0,
+    "x": 176.0,
+    "y": 132,
     "size": 15
    }
   },
@@ -178,9 +182,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 650.0,
-    "cell": 104.0
+    "x": 176.0,
+    "y": 140,
+    "cell": 40
    }
   },
   {
@@ -195,7 +199,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 1214.0,
+    "y": 392,
     "cell": 46
    }
   },
@@ -209,7 +213,7 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 1270.0,
+    "y": 448,
     "size": 14
    }
   }

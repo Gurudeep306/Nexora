@@ -1,130 +1,13 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { CalendarDays, Target } from 'lucide-react'
-import { cn } from '@/lib/utils'
 import { fmtMinutes, studyPlan, type PlanNode } from './insights'
-import { subjectHref } from './course'
-import { prefetchSubjectRoute } from '@/routes'
-import type { NexusWebStructure } from './types'
 import { Select } from '@/components/ui'
 
 /*
- * The subject page's advanced parts: where the subject sits in the whole
- * web (a radial mini-map with what it needs and unlocks), the progress
- * history sparkline, and the study plan to the exam date.
+ * The subject page's advanced parts: the progress history sparkline and
+ * the study plan to the exam date.
  */
-
-type Cluster = NexusWebStructure['clusters'][number]
-
-/** A compact radial of every subject: this one, what it needs (in) and unlocks (out). */
-export function SubjectMiniMap({ structure, subject }: { structure: NexusWebStructure; subject: string }) {
-  const navigate = useNavigate()
-  const { ring, needs, unlocks, hue } = useMemo(() => {
-    const order = new Map((structure.streams ?? []).map((s) => [s.id, s.order]))
-    const ring = [...structure.clusters].sort(
-      (a, b) => (order.get(a.stream ?? a.domain) ?? 99) - (order.get(b.stream ?? b.domain) ?? 99) || a.order - b.order || a.id.localeCompare(b.id),
-    )
-    const me = structure.clusters.find((c) => c.id === subject)
-    const needs = new Map<string, number>()
-    for (const n of me?.nodes ?? []) for (const x of n.cx ?? []) needs.set(x.split(':')[0], (needs.get(x.split(':')[0]) ?? 0) + 1)
-    const unlocks = new Map<string, number>()
-    for (const c of structure.clusters) {
-      if (c.id === subject) continue
-      for (const n of c.nodes) for (const x of n.cx ?? []) if (x.startsWith(`${subject}:`)) unlocks.set(c.id, (unlocks.get(c.id) ?? 0) + 1)
-    }
-    const hue = new Map((structure.streams ?? []).map((s) => [s.id, s.hue]))
-    return { ring, needs, unlocks, hue }
-  }, [structure, subject])
-  const S = 200
-  const cx = S / 2
-  const R = 78
-  const at = (i: number) => {
-    const a = -Math.PI / 2 + (i / ring.length) * Math.PI * 2
-    return { x: cx + Math.cos(a) * R, y: cx + Math.sin(a) * R }
-  }
-  const idx = new Map(ring.map((c, i) => [c.id, i]))
-  const me = at(idx.get(subject) ?? 0)
-  const curve = (from: { x: number; y: number }, to: { x: number; y: number }) => `M${from.x},${from.y} Q${cx},${cx} ${to.x},${to.y}`
-  const colorOf = (c: Cluster) => hue.get(c.stream ?? c.domain) ?? 'var(--color-primary)'
-  const top = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1]).slice(0, 6)
-  return (
-    <section aria-label="Where this subject sits in the Nexus">
-      <h2 className="mb-2.5 text-[13px] font-medium text-text-muted">In the Nexus</h2>
-      <svg viewBox={`0 0 ${S} ${S}`} width="100%" style={{ maxWidth: 220 }} className="mx-auto block" role="img" aria-label="Mini-map of every subject">
-        <defs>
-          <marker id="nx-mm-in" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M0,0 L6,3 L0,6 z" fill="var(--nx-b3, #0d9488)" />
-          </marker>
-          <marker id="nx-mm-out" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M0,0 L6,3 L0,6 z" fill="var(--nx-b2, #7c3aed)" />
-          </marker>
-        </defs>
-        <circle cx={cx} cy={cx} r={R} fill="none" stroke="var(--color-border)" strokeDasharray="2 3" />
-        {top(needs).map(([id]) => {
-          const i = idx.get(id)
-          return i === undefined ? null : <path key={`n-${id}`} d={curve(at(i), me)} fill="none" stroke="var(--nx-b3, #0d9488)" strokeWidth={1.4} opacity={0.85} markerEnd="url(#nx-mm-in)" />
-        })}
-        {top(unlocks).map(([id]) => {
-          const i = idx.get(id)
-          return i === undefined ? null : <path key={`u-${id}`} d={curve(me, at(i))} fill="none" stroke="var(--nx-b2, #7c3aed)" strokeWidth={1.4} opacity={0.85} markerEnd="url(#nx-mm-out)" />
-        })}
-        {ring.map((c, i) => {
-          const p = at(i)
-          const isMe = c.id === subject
-          const linked = needs.has(c.id) || unlocks.has(c.id)
-          return (
-            <g key={c.id} className={cn(!isMe && 'cursor-pointer')} onClick={() => !isMe && navigate(subjectHref(c))} onMouseEnter={() => !isMe && prefetchSubjectRoute(subjectHref(c))}>
-              <title>{c.name}</title>
-              <circle cx={p.x} cy={p.y} r={isMe ? 6.5 : linked ? 4 : 2.4} fill={colorOf(c)} opacity={isMe || linked ? 1 : 0.45} stroke={isMe ? 'var(--color-bg-app)' : 'none'} strokeWidth={2} />
-              {isMe && <circle cx={p.x} cy={p.y} r={10} fill="none" stroke={colorOf(c)} strokeWidth={1.2} />}
-            </g>
-          )
-        })}
-      </svg>
-      <div className="mt-2 space-y-1.5 text-[12px]">
-        {needs.size > 0 && (
-          <p className="mb-0 leading-relaxed text-text-secondary">
-            <span className="font-semibold" style={{ color: 'var(--nx-b3, #0d9488)' }}>
-              Needs
-            </span>{' '}
-            {top(needs).map(([id], i) => {
-              const c = structure.clusters.find((x) => x.id === id)
-              return c ? (
-                <span key={id}>
-                  {i ? ' · ' : ''}
-                  <Link to={subjectHref(c)} className="text-text-primary underline decoration-text-muted/50 underline-offset-[3px] hover:decoration-current">
-                    {c.name}
-                  </Link>
-                </span>
-              ) : null
-            })}
-          </p>
-        )}
-        {unlocks.size > 0 && (
-          <p className="mb-0 leading-relaxed text-text-secondary">
-            <span className="font-semibold" style={{ color: 'var(--nx-b2, #7c3aed)' }}>
-              Unlocks
-            </span>{' '}
-            {top(unlocks).map(([id], i) => {
-              const c = structure.clusters.find((x) => x.id === id)
-              return c ? (
-                <span key={id}>
-                  {i ? ' · ' : ''}
-                  <Link to={subjectHref(c)} className="text-text-primary underline decoration-text-muted/50 underline-offset-[3px] hover:decoration-current">
-                    {c.name}
-                  </Link>
-                </span>
-              ) : null
-            })}
-          </p>
-        )}
-        <Link to={`/nexus?focus=${encodeURIComponent(subject)}`} className="inline-block text-[12px] text-accent-brand hover:underline">
-          View in Nexus →
-        </Link>
-      </div>
-    </section>
-  )
-}
 
 /** Mastery over time (one point a day), as a small line. */
 export function HistorySpark({ points }: { points: { day: string; p: number }[] }) {

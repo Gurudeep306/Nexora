@@ -9,6 +9,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ErrorState, LoadingBlock, PageHeader, Tabs } from '@/components/ui'
 import { TutorialsPanel } from '@/components/learn/TutorialsPanel'
 import { PathsPanel } from '@/components/learn/PathsPanel'
+import { LessonFinder } from '@/components/learn/LessonFinder'
+import { RanksPanel } from '@/components/courses/RanksPanel'
 import { subjectPage, useCourseProgress, useCourseTree, type CourseTree, type SubjectProgress } from '@/components/courses/tree'
 import '@/components/courses/courses.css'
 
@@ -63,8 +65,8 @@ export default function CoursesPage() {
   const progress = useCourseProgress(tree.data ?? null)
   const [params, setParams] = useSearchParams()
   const narrow = typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
-  type View = 'map' | 'list' | 'tutorials' | 'paths'
-  const VIEWS: View[] = ['map', 'list', 'tutorials', 'paths']
+  type View = 'map' | 'list' | 'ranks' | 'tutorials' | 'paths'
+  const VIEWS: View[] = ['map', 'list', 'ranks', 'tutorials', 'paths']
   const asked = params.get('view') as View | null
   const [view, setViewState] = useState<View>(() => (asked && VIEWS.includes(asked) ? asked : narrow ? 'list' : 'map'))
   const setView = (v: string) => {
@@ -85,20 +87,28 @@ export default function CoursesPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6">
-      <PageHeader icon="map" title="Courses" subtitle={summary ?? 'Every subject, chapter and lesson on one map.'} />
+      <PageHeader
+        icon="map"
+        title="Courses"
+        subtitle={summary ?? 'Every subject, chapter and lesson on one map.'}
+        actions={<LessonFinder className="w-full sm:w-72" />}
+      />
       <Tabs
         className="mb-4"
         variant="pill"
         items={[
           { id: 'map', label: 'Map' },
           { id: 'list', label: 'List' },
+          { id: 'ranks', label: 'Ranks' },
           { id: 'tutorials', label: 'Tutorials' },
           { id: 'paths', label: 'Guided paths' },
         ]}
         active={view}
         onChange={setView}
       />
-      {view === 'tutorials' ? (
+      {view === 'ranks' ? (
+        <RanksPanel />
+      ) : view === 'tutorials' ? (
         <TutorialsPanel />
       ) : view === 'paths' ? (
         <PathsPanel />

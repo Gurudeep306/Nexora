@@ -32,7 +32,8 @@ export const NAV_SECTIONS: NavSection[] = [
     title: 'Grow',
     items: [
       { to: '/courses', label: 'Courses', icon: 'learn' },
-      { to: '/nexus', label: 'Ranks', icon: 'nexus' },
+      { to: '/gate', label: 'GATE', icon: 'gate' },
+      { to: '/courses?view=ranks', label: 'Ranks', icon: 'nexus' },
       { to: '/analytics', label: 'Analytics', icon: 'analytics' },
       { to: '/achievements', label: 'Achievements', icon: 'achievements' },
     ],
@@ -100,7 +101,7 @@ export const GO_SHORTCUTS: Record<string, string> = {
   h: '/hub',
   p: '/problems',
   c: '/contests',
-  n: '/nexus',
+  n: '/courses?view=ranks',
   a: '/analytics',
   l: '/courses',
   s: '/social',

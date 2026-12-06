@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { motion } from 'motion/react'
 import { Badge, Card, CardContent, EmptyState, ErrorState, LoadingBlock, Progress, SearchInput, Select, StatCard } from '@/components/ui'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
@@ -173,18 +172,16 @@ export function TutorialsPanel() {
             ) : (
               <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                 {current.map((t, i) => (
-                  <motion.div
+                  <div
                     key={t.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.2, delay: Math.min(i, 10) * 0.035 }}
+                    className="nx-rise"
+                    style={{ ['--i' as string]: i }}
                   >
                     <Card
                       interactive
                       className="h-full"
                       role="button"
                       tabIndex={0}
-                      aria-label={`Open chapter ${t.title}`}
                       onClick={() => setOpenId(t.id)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -197,16 +194,16 @@ export function TutorialsPanel() {
                         <div className="flex items-start gap-3">
                           <span
                             className={cn(
-                              'flex size-8 shrink-0 items-center justify-center rounded-lg border font-display text-xs tabular-nums',
+                              'flex size-8 shrink-0 items-center justify-center rounded-lg ui-solid font-display text-xs tabular-nums',
                               t.completed
-                                ? 'border-success/40 bg-success/10 text-success'
-                                : 'border-border bg-surface-2 text-primary-bright',
+                                ? 'bg-success/10 text-success'
+                                : 'bg-surface-2 text-primary-bright',
                             )}
                           >
                             {t.completed ? <Icon name="check-circle" className="size-4" aria-label="Completed" /> : t.order_index + 1}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <h2 className="m-0 font-display text-[13px] tracking-wide text-foreground">{t.title}</h2>
+                            <h2 className="m-0 font-display text-[13px] text-foreground">{t.title}</h2>
                             {t.description && (
                               <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-foreground-dim">{t.description}</p>
                             )}
@@ -228,7 +225,7 @@ export function TutorialsPanel() {
                         </div>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             )}

@@ -399,7 +399,10 @@ from a range, since test files run in parallel and a clash fails the run.
   index, `lib/lessonSearch.ts` (top bar, ⌘K palette).
 - **Subject pages** (`/courses/<subject>`) open on **Lessons** (`SubjectBook.tsx`:
   the written chapters or DSA chapters, each one click from the reader, never locked);
-  Skills, Skill tree, Plan and Leaderboard are tabs.
+  Questions (written subjects), Skills, Plan and Leaderboard are tabs. The
+  subject's own chapter web (`components/courses/SubjectWeb.tsx`) sits above
+  them and replaces the old skill tree (`?view=tree` lands on Lessons); the
+  hero links Search questions and Past GATE questions. Nothing shows a lock.
 - **Addresses** (Courses folds in Learn and the GATE notes, 2026-12): a
   subject `/courses/<id>`, a written lesson `/courses/<id>/<lesson>`, a skill
   `/courses/<id>/skill/<node>`, DSA lessons `/courses/dsa/<topic>/<page>`.
@@ -407,7 +410,11 @@ from a range, since test files run in parallel and a clash fails the run.
   and `topicBase`; never write `/learn/…` or `/gate/notes/…` again. Those old
   addresses only redirect (`Moved` in `App.tsx`, keeping `?query` and `#hash`);
   the AI and language courses stay under `/learn/ai-courses` and
-  `/learn/languages`. `/nexus` is the ranks page ("Ranks" in the nav).
+  `/learn/languages`. The Nexus folded into Courses (2026-12): its tree is the
+  Courses map, its ranks the Courses "Ranks" tab (`components/courses/RanksPanel.tsx`);
+  `/nexus` redirects there (`NexusMoved` in `App.tsx`). GATE (past papers,
+  mocks, review) is a Dock icon and a nav item again (Dock settings v7 gives
+  existing users the GATE pin in place of the old Nexus one).
 - **Courses** (`/courses`, plan in `docs/courses/PLAN.md`): one map of every
   subject → chapter → lesson. `scripts/courses/build-tree.mjs` (`npm run
   courses:tree`) builds `content/courses/_tree.json` from the subject maps, the

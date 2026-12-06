@@ -38,7 +38,6 @@ const HostedContestPage = lazy(pageLoaders.HostedContestPage)
 const HostedPaperPage = lazy(pageLoaders.HostedPaperPage)
 const HostedResultsPage = lazy(pageLoaders.HostedResultsPage)
 const WorkshopPage = lazy(pageLoaders.WorkshopPage)
-const NexusPage = lazy(pageLoaders.NexusPage)
 const CoursesPage = lazy(pageLoaders.CoursesPage)
 const AnalyticsPage = lazy(pageLoaders.AnalyticsPage)
 const AchievementsPage = lazy(pageLoaders.AchievementsPage)
@@ -114,6 +113,17 @@ function Moved({ to }: { to: (p: Readonly<Record<string, string | undefined>>) =
   const { search, hash } = useLocation()
   const target = to(params)
   return <Navigate to={`${target}${target.includes('?') ? search.replace(/^\?/, '&') : search}${hash}`} replace />
+}
+
+/** /nexus → Courses (?tab=ranks → the Ranks tab; ?subject= / ?node= → that subject or skill). */
+function NexusMoved() {
+  const { search } = useLocation()
+  const q = new URLSearchParams(search)
+  const node = q.get('node')
+  const subject = q.get('subject') ?? (node?.includes(':') ? node.split(':')[0] : null)
+  const nodeId = node?.includes(':') ? node.split(':').slice(1).join(':') : node
+  if (subject) return <Navigate to={`/courses/${encodeURIComponent(subject)}${nodeId ? `/skill/${encodeURIComponent(nodeId)}` : ''}`} replace />
+  return <Navigate to={q.get('tab') === 'ranks' ? '/courses?view=ranks' : '/courses'} replace />
 }
 
 /** /learn (and its old ?tab=) → Courses; the GATE tab → the GATE home. */
@@ -201,7 +211,8 @@ export default function App() {
             <Route path="/contests/:id/paper" element={<HostedPaperPage />} />
             <Route path="/contests/:id/results" element={<HostedResultsPage />} />
             <Route path="/workshop" element={<WorkshopPage />} />
-            <Route path="/nexus" element={<NexusPage />} />
+            {/* The Nexus folds into Courses: its tree is the Courses map, its ranks a Courses tab. */}
+            <Route path="/nexus" element={<NexusMoved />} />
             <Route path="/courses" element={<CoursesPage />} />
             {/* Courses: a subject's home, its written lessons, its skills, and the DSA course. */}
             <Route path="/courses/dsa/skill/:node" element={<SubjectPage />} />

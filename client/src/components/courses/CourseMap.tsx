@@ -234,8 +234,12 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
       // the whole map is one "fit" (F, or the controls) away.
       onInit={(inst) => {
         const start = tree.subjects.find((x) => x.id === (current ?? 'dsa')) ?? tree.subjects[0]
-        // The start sits in the upper left, with what it unlocks to the right and below.
-        void inst.setCenter(start.at[0] + 330, start.at[1] + 170, { zoom: 0.95 })
+        // The start sits in the upper left (clear of the search box), with what it
+        // unlocks to the right and below: as much of the map as stays readable.
+        const z = 0.8
+        const bw = tree.box.subject.w
+        const bh = tree.box.subject.h
+        void inst.setViewport({ x: 28 - (start.at[0] - bw / 2) * z, y: 76 - (start.at[1] - bh / 2) * z, zoom: z })
       }}
       nodesConnectable={false}
       elementsSelectable

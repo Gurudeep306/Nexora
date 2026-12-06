@@ -31,22 +31,22 @@
    "type": "box",
    "x": 16,
    "y": 96,
-   "w": 210,
+   "w": 290,
    "h": 44,
    "label": "disk (swap space): empty",
    "mono": true,
    "size": 12,
    "narrow": {
     "y": 208,
-    "w": 180
+    "w": 308
    }
   },
   {
    "id": "new",
    "type": "box",
-   "x": 246,
+   "x": 326,
    "y": 96,
-   "w": 180,
+   "w": 290,
    "h": 44,
    "label": "C arrives: 250 KB",
    "tone": "warning",
@@ -55,7 +55,8 @@
    "size": 12,
    "narrow": {
     "x": 16,
-    "y": 268
+    "y": 268,
+    "w": 308
    }
   },
   {

@@ -176,6 +176,28 @@
   .sx-lesson.is-locked .ed-ui {
     color: var(--color-text-muted);
   }
+  /* Phones: the time goes under the title, so titles keep the width. */
+  @media (max-width: 639px) {
+    .sx-lesson {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+      row-gap: 2px;
+    }
+    .sx-lesson > .sx-lesson-no {
+      width: 2rem;
+      grid-row: 1 / 3;
+    }
+    .sx-lesson > .sx-meta {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .sx-lesson > .sx-lesson-state {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      width: auto;
+    }
+  }
   .sx-lesson-no {
     width: 2.5rem;
     flex-shrink: 0;

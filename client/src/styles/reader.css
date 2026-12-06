@@ -354,6 +354,16 @@
   gap: 10px;
   color: var(--color-text-secondary);
   cursor: default;
+  /* The line of what is left wraps on a phone instead of pushing the page wider. */
+  max-width: 100%;
+  height: auto;
+  min-height: 32px;
+  padding-block: 6px;
+  white-space: normal;
+  text-align: left;
+}
+.nr-btn--status.nr-btn--big {
+  min-height: 42px;
 }
 .nr-btn--status:hover {
   border-color: transparent;
@@ -1481,7 +1491,7 @@
   }
 }
 /* In wide and full, the reading area loses its 120rem cap. */
-.nr-page:has(.nr-layout[data-width='full']) {
+.nr-page[data-width='full'] {
   max-width: none;
 }
 

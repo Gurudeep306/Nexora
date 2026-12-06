@@ -5,7 +5,7 @@
  "height": 612.25,
  "narrow": {
   "width": 340,
-  "height": 1050.0,
+  "height": 475.5,
   "below": 560
  },
  "intro": "Detection does not know Max — it uses each process's current outstanding request. 4 processes, resources A, B, C (4, 3, 3 total); Available is (0,1,1). A process can finish if its request fits in Work; finishing releases what it holds.",
@@ -38,8 +38,9 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 158,
-    "size": 15
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -55,9 +56,10 @@
    "size": 16,
    "mono": true,
    "narrow": {
-    "x": 184,
-    "w": 158,
-    "size": 15
+    "x": 175.0,
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -69,7 +71,7 @@
    "size": 16,
    "narrow": {
     "x": 14,
-    "y": 924.0,
+    "y": 349.5,
     "size": 14
    }
   },
@@ -82,7 +84,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
+    "x": 14.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -128,8 +131,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "cell": 78.0
+    "x": 14.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -141,8 +145,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 512.0,
+    "x": 176.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -188,9 +192,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 520.0,
-    "cell": 78.0
+    "x": 176.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -205,7 +209,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 954.0,
+    "y": 379.5,
     "cell": 46
    }
   },
@@ -219,7 +223,7 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 1010.0,
+    "y": 435.5,
     "size": 14
    }
   }

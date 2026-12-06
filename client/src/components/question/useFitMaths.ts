@@ -7,23 +7,43 @@ const MIN_SCALE = 0.6
 /**
  * Inline maths that cannot wrap (one long overlined group, say) and is wider
  * than its box is scaled down to fit, instead of pushing the card past a phone
- * screen. Runs again when the box changes size.
+ * screen. Runs when the box is drawn, changes size, or its content changes —
+ * never on every render (a lesson re-renders while it scrolls), and it reads
+ * every width before writing any, so the page is laid out once, not per formula.
  */
 export function useFitMaths(root: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const el = root.current
     if (!el || typeof ResizeObserver === 'undefined') return
+    let raf = 0
+    let lastBox = -1
     const fit = () => {
+      raf = 0
+      const maths = [...el.querySelectorAll<HTMLElement>(MATHS)]
+      if (!maths.length) return
+      for (const m of maths) m.style.fontSize = ''
       const box = el.getBoundingClientRect().width
-      el.querySelectorAll<HTMLElement>(MATHS).forEach((m) => {
-        m.style.fontSize = ''
-        const w = m.getBoundingClientRect().width
-        if (box > 0 && w > box) m.style.fontSize = `${Math.max(MIN_SCALE, Math.floor((box / w) * 100) / 100)}em`
+      lastBox = box
+      const widths = maths.map((m) => m.getBoundingClientRect().width)
+      maths.forEach((m, i) => {
+        if (box > 0 && widths[i]! > box) m.style.fontSize = `${Math.max(MIN_SCALE, Math.floor((box / widths[i]!) * 100) / 100)}em`
       })
     }
+    const later = () => {
+      if (!raf) raf = requestAnimationFrame(fit)
+    }
     fit()
-    const ro = new ResizeObserver(fit)
+    const ro = new ResizeObserver(([e]) => {
+      if (e && Math.abs(e.contentRect.width - lastBox) < 0.5) return
+      later()
+    })
     ro.observe(el)
-    return () => ro.disconnect()
-  })
+    const mo = new MutationObserver(later)
+    mo.observe(el, { childList: true, subtree: true, characterData: true })
+    return () => {
+      ro.disconnect()
+      mo.disconnect()
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [root])
 }
