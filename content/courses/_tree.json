@@ -832,6 +832,7 @@
     5487
    ],
    "lessons": 41,
+   "pyqs": 304,
    "written": 7,
    "size": {
     "w": 1348,
@@ -876,7 +877,8 @@
        "minutes": 55,
        "pyq": [
         "dl/number"
-       ]
+       ],
+       "pyqs": 11
       },
       {
        "id": "power-of-two-bases",
@@ -885,7 +887,8 @@
        "minutes": 45,
        "pyq": [
         "dl/number"
-       ]
+       ],
+       "pyqs": 6
       },
       {
        "id": "fractions-fixed-point",
@@ -894,7 +897,8 @@
        "minutes": 45,
        "pyq": [
         "dl/number"
-       ]
+       ],
+       "pyqs": 5
       },
       {
        "id": "signed-numbers",
@@ -903,7 +907,8 @@
        "minutes": 80,
        "pyq": [
         "dl/number"
-       ]
+       ],
+       "pyqs": 15
       },
       {
        "id": "floating-point-basics",
@@ -912,7 +917,8 @@
        "minutes": 55,
        "pyq": [
         "dl/floating"
-       ]
+       ],
+       "pyqs": 7
       },
       {
        "id": "ieee-754",
@@ -921,7 +927,8 @@
        "minutes": 55,
        "pyq": [
         "dl/floating"
-       ]
+       ],
+       "pyqs": 10
       },
       {
        "id": "floating-point-arithmetic",
@@ -930,7 +937,8 @@
        "minutes": 50,
        "pyq": [
         "dl/floating"
-       ]
+       ],
+       "pyqs": 8
       },
       {
        "id": "codes",
@@ -939,7 +947,8 @@
        "minutes": 60,
        "pyq": [
         "dl/number"
-       ]
+       ],
+       "pyqs": 1
       },
       {
        "id": "code-arithmetic",
@@ -949,7 +958,8 @@
        "pyq": [
         "dl/arithmetic",
         "dl/number"
-       ]
+       ],
+       "pyqs": 15
       },
       {
        "id": "multiplication-booth",
@@ -958,7 +968,8 @@
        "minutes": 60,
        "pyq": [
         "dl/arithmetic"
-       ]
+       ],
+       "pyqs": 8
       }
      ],
      "zone": 1,
@@ -979,7 +990,8 @@
        "minutes": 35,
        "pyq": [
         "dl/gates"
-       ]
+       ],
+       "pyqs": 1
       },
       {
        "id": "boolean-laws",
@@ -988,7 +1000,8 @@
        "minutes": 60,
        "pyq": [
         "dl/boolean"
-       ]
+       ],
+       "pyqs": 12
       },
       {
        "id": "xor-and-operators",
@@ -997,7 +1010,8 @@
        "minutes": 45,
        "pyq": [
         "dl/boolean"
-       ]
+       ],
+       "pyqs": 16
       },
       {
        "id": "canonical-forms",
@@ -1006,7 +1020,8 @@
        "minutes": 50,
        "pyq": [
         "dl/boolean"
-       ]
+       ],
+       "pyqs": 8
       },
       {
        "id": "universal-gates",
@@ -1015,7 +1030,8 @@
        "minutes": 55,
        "pyq": [
         "dl/gates"
-       ]
+       ],
+       "pyqs": 11
       },
       {
        "id": "gate-circuit-analysis",
@@ -1025,7 +1041,8 @@
        "pyq": [
         "dl/gates",
         "dl/combinational"
-       ]
+       ],
+       "pyqs": 16
       }
      ],
      "zone": 2,
@@ -1046,7 +1063,8 @@
        "minutes": 70,
        "pyq": [
         "dl/minimization"
-       ]
+       ],
+       "pyqs": 20
       },
       {
        "id": "prime-implicants",
@@ -1055,7 +1073,8 @@
        "minutes": 60,
        "pyq": [
         "dl/minimization"
-       ]
+       ],
+       "pyqs": 14
       },
       {
        "id": "tabular-method",
@@ -1064,7 +1083,8 @@
        "minutes": 60,
        "pyq": [
         "dl/minimization"
-       ]
+       ],
+       "pyqs": 1
       },
       {
        "id": "two-level-implementation",
@@ -1074,7 +1094,8 @@
        "pyq": [
         "dl/minimization",
         "dl/gates"
-       ]
+       ],
+       "pyqs": 4
       }
      ],
      "zone": 3,
@@ -1096,7 +1117,8 @@
        "pyq": [
         "dl/arithmetic",
         "dl/combinational"
-       ]
+       ],
+       "pyqs": 5
       },
       {
        "id": "carry-look-ahead",
@@ -1106,7 +1128,8 @@
        "pyq": [
         "dl/arithmetic",
         "dl/combinational"
-       ]
+       ],
+       "pyqs": 5
       },
       {
        "id": "adder-subtractor-overflow",
@@ -1116,7 +1139,8 @@
        "pyq": [
         "dl/arithmetic",
         "dl/combinational"
-       ]
+       ],
+       "pyqs": 2
       },
       {
        "id": "multipliers-booth",
@@ -1125,7 +1149,8 @@
        "minutes": 30,
        "pyq": [
         "dl/arithmetic"
-       ]
+       ],
+       "pyqs": 2
       }
      ],
      "zone": 4,
@@ -1147,7 +1172,8 @@
        "pyq": [
         "dl/combinational",
         "dl/minimization"
-       ]
+       ],
+       "pyqs": 5
       },
       {
        "id": "multiplexers",
@@ -1156,7 +1182,8 @@
        "minutes": 60,
        "pyq": [
         "dl/combinational"
-       ]
+       ],
+       "pyqs": 19
       },
       {
        "id": "decoders-encoders",
@@ -1165,7 +1192,8 @@
        "minutes": 50,
        "pyq": [
         "dl/combinational"
-       ]
+       ],
+       "pyqs": 7
       },
       {
        "id": "comparators-parity",
@@ -1183,7 +1211,8 @@
        "minutes": 55,
        "pyq": [
         "dl/combinational"
-       ]
+       ],
+       "pyqs": 4
       },
       {
        "id": "faults-testing",
@@ -1193,7 +1222,8 @@
        "pyq": [
         "dl/combinational",
         "dl/gates"
-       ]
+       ],
+       "pyqs": 3
       }
      ],
      "zone": 5,
@@ -1214,7 +1244,8 @@
        "minutes": 45,
        "pyq": [
         "dl/sequential"
-       ]
+       ],
+       "pyqs": 6
       },
       {
        "id": "flip-flops",
@@ -1223,7 +1254,8 @@
        "minutes": 65,
        "pyq": [
         "dl/sequential"
-       ]
+       ],
+       "pyqs": 5
       },
       {
        "id": "sequential-analysis",
@@ -1232,7 +1264,8 @@
        "minutes": 55,
        "pyq": [
         "dl/sequential"
-       ]
+       ],
+       "pyqs": 13
       },
       {
        "id": "ripple-counters",
@@ -1241,7 +1274,8 @@
        "minutes": 45,
        "pyq": [
         "dl/sequential"
-       ]
+       ],
+       "pyqs": 6
       },
       {
        "id": "synchronous-counter-design",
@@ -1250,7 +1284,8 @@
        "minutes": 65,
        "pyq": [
         "dl/sequential"
-       ]
+       ],
+       "pyqs": 10
       },
       {
        "id": "shift-registers",
@@ -1259,7 +1294,8 @@
        "minutes": 50,
        "pyq": [
         "dl/sequential"
-       ]
+       ],
+       "pyqs": 10
       },
       {
        "id": "finite-state-machines",
@@ -1268,7 +1304,8 @@
        "minutes": 75,
        "pyq": [
         "dl/sequential"
-       ]
+       ],
+       "pyqs": 6
       },
       {
        "id": "state-minimisation",
@@ -1277,7 +1314,8 @@
        "minutes": 60,
        "pyq": [
         "dl/sequential"
-       ]
+       ],
+       "pyqs": 3
       }
      ],
      "zone": 6,
@@ -1310,7 +1348,8 @@
        "minutes": 45,
        "pyq": [
         "dl/gates"
-       ]
+       ],
+       "pyqs": 4
       }
      ],
      "at": [
@@ -1539,6 +1578,7 @@
     5468
    ],
    "lessons": 36,
+   "pyqs": 376,
    "written": 7,
    "size": {
     "w": 800,
@@ -1583,7 +1623,8 @@
        "minutes": 75,
        "pyq": [
         "os/processes"
-       ]
+       ],
+       "pyqs": 8
       },
       {
        "id": "kernel-and-system-calls",
@@ -1592,7 +1633,8 @@
        "minutes": 85,
        "pyq": [
         "os/processes"
-       ]
+       ],
+       "pyqs": 11
       },
       {
        "id": "the-process",
@@ -1601,7 +1643,8 @@
        "minutes": 85,
        "pyq": [
         "os/processes"
-       ]
+       ],
+       "pyqs": 3
       },
       {
        "id": "process-states",
@@ -1610,7 +1653,8 @@
        "minutes": 90,
        "pyq": [
         "os/processes"
-       ]
+       ],
+       "pyqs": 9
       },
       {
        "id": "fork-exec-wait",
@@ -1619,7 +1663,8 @@
        "minutes": 90,
        "pyq": [
         "os/processes"
-       ]
+       ],
+       "pyqs": 7
       },
       {
        "id": "threads",
@@ -1628,7 +1673,8 @@
        "minutes": 90,
        "pyq": [
         "os/processes"
-       ]
+       ],
+       "pyqs": 9
       },
       {
        "id": "inter-process-communication",
@@ -1637,7 +1683,8 @@
        "minutes": 95,
        "pyq": [
         "os/processes"
-       ]
+       ],
+       "pyqs": 2
       }
      ],
      "zone": 1,
@@ -1658,7 +1705,8 @@
        "minutes": 70,
        "pyq": [
         "os/scheduling"
-       ]
+       ],
+       "pyqs": 4
       },
       {
        "id": "sjf-srtf",
@@ -1667,7 +1715,8 @@
        "minutes": 100,
        "pyq": [
         "os/scheduling"
-       ]
+       ],
+       "pyqs": 22
       },
       {
        "id": "round-robin",
@@ -1676,7 +1725,8 @@
        "minutes": 80,
        "pyq": [
         "os/scheduling"
-       ]
+       ],
+       "pyqs": 9
       },
       {
        "id": "priority-scheduling",
@@ -1685,7 +1735,8 @@
        "minutes": 85,
        "pyq": [
         "os/scheduling"
-       ]
+       ],
+       "pyqs": 6
       },
       {
        "id": "multiprocessor-scheduling",
@@ -1694,7 +1745,8 @@
        "minutes": 75,
        "pyq": [
         "os/scheduling"
-       ]
+       ],
+       "pyqs": 1
       },
       {
        "id": "real-time-scheduling",
@@ -1703,7 +1755,8 @@
        "minutes": 85,
        "pyq": [
         "os/scheduling"
-       ]
+       ],
+       "pyqs": 2
       }
      ],
      "zone": 2,
@@ -1724,7 +1777,8 @@
        "minutes": 90,
        "pyq": [
         "os/sync"
-       ]
+       ],
+       "pyqs": 12
       },
       {
        "id": "peterson-and-locks",
@@ -1733,7 +1787,8 @@
        "minutes": 90,
        "pyq": [
         "os/sync"
-       ]
+       ],
+       "pyqs": 20
       },
       {
        "id": "semaphores",
@@ -1742,7 +1797,8 @@
        "minutes": 90,
        "pyq": [
         "os/sync"
-       ]
+       ],
+       "pyqs": 22
       },
       {
        "id": "classic-problems-and-monitors",
@@ -1751,7 +1807,8 @@
        "minutes": 100,
        "pyq": [
         "os/sync"
-       ]
+       ],
+       "pyqs": 12
       },
       {
        "id": "precedence-graphs",
@@ -1760,7 +1817,8 @@
        "minutes": 90,
        "pyq": [
         "os/sync"
-       ]
+       ],
+       "pyqs": 8
       }
      ],
      "zone": 3,
@@ -1781,7 +1839,8 @@
        "minutes": 85,
        "pyq": [
         "os/deadlock"
-       ]
+       ],
+       "pyqs": 21
       },
       {
        "id": "bankers-algorithm",
@@ -1790,7 +1849,8 @@
        "minutes": 95,
        "pyq": [
         "os/deadlock"
-       ]
+       ],
+       "pyqs": 13
       },
       {
        "id": "deadlock-prevention",
@@ -1799,7 +1859,8 @@
        "minutes": 95,
        "pyq": [
         "os/deadlock"
-       ]
+       ],
+       "pyqs": 10
       }
      ],
      "zone": 4,
@@ -1821,7 +1882,8 @@
        "pyq": [
         "os/memory-mgmt",
         "os/virtual-memory"
-       ]
+       ],
+       "pyqs": 12
       },
       {
        "id": "segmentation",
@@ -1831,7 +1893,8 @@
        "pyq": [
         "os/memory-mgmt",
         "os/virtual-memory"
-       ]
+       ],
+       "pyqs": 10
       },
       {
        "id": "paging",
@@ -1841,7 +1904,8 @@
        "pyq": [
         "os/memory-mgmt",
         "os/virtual-memory"
-       ]
+       ],
+       "pyqs": 15
       },
       {
        "id": "tlb",
@@ -1851,7 +1915,8 @@
        "pyq": [
         "os/memory-mgmt",
         "os/virtual-memory"
-       ]
+       ],
+       "pyqs": 16
       },
       {
        "id": "multilevel-paging",
@@ -1861,7 +1926,8 @@
        "pyq": [
         "os/memory-mgmt",
         "os/virtual-memory"
-       ]
+       ],
+       "pyqs": 18
       }
      ],
      "zone": 5,
@@ -1882,7 +1948,8 @@
        "minutes": 90,
        "pyq": [
         "os/virtual-memory"
-       ]
+       ],
+       "pyqs": 14
       },
       {
        "id": "page-replacement",
@@ -1891,7 +1958,8 @@
        "minutes": 90,
        "pyq": [
         "os/virtual-memory"
-       ]
+       ],
+       "pyqs": 25
       },
       {
        "id": "working-sets-thrashing",
@@ -1900,7 +1968,8 @@
        "minutes": 85,
        "pyq": [
         "os/virtual-memory"
-       ]
+       ],
+       "pyqs": 5
       },
       {
        "id": "virtualization",
@@ -1930,7 +1999,8 @@
        "minutes": 90,
        "pyq": [
         "os/files"
-       ]
+       ],
+       "pyqs": 6
       },
       {
        "id": "file-allocation",
@@ -1939,7 +2009,8 @@
        "minutes": 90,
        "pyq": [
         "os/files"
-       ]
+       ],
+       "pyqs": 14
       },
       {
        "id": "disk-scheduling",
@@ -1948,7 +2019,8 @@
        "minutes": 90,
        "pyq": [
         "os/files"
-       ]
+       ],
+       "pyqs": 21
       },
       {
        "id": "io-systems",
@@ -1957,7 +2029,8 @@
        "minutes": 90,
        "pyq": [
         "os/files"
-       ]
+       ],
+       "pyqs": 8
       },
       {
        "id": "raid-journaling",
@@ -1966,7 +2039,8 @@
        "minutes": 90,
        "pyq": [
         "os/files"
-       ]
+       ],
+       "pyqs": 1
       },
       {
        "id": "protection-and-security",
@@ -3111,6 +3185,7 @@
     319
    ],
    "lessons": 26,
+   "pyqs": 78,
    "written": 2,
    "size": {
     "w": 1348,
@@ -3155,7 +3230,8 @@
        "minutes": 85,
        "pyq": [
         "dm/logic"
-       ]
+       ],
+       "pyqs": 12
       },
       {
        "id": "equivalence-normal-forms",
@@ -3164,7 +3240,8 @@
        "minutes": 75,
        "pyq": [
         "dm/logic"
-       ]
+       ],
+       "pyqs": 23
       },
       {
        "id": "inference-resolution",
@@ -3173,7 +3250,8 @@
        "minutes": 55,
        "pyq": [
         "dm/logic"
-       ]
+       ],
+       "pyqs": 8
       }
      ],
      "zone": 1,
@@ -3194,7 +3272,8 @@
        "minutes": 90,
        "pyq": [
         "dm/logic"
-       ]
+       ],
+       "pyqs": 19
       },
       {
        "id": "quantifier-laws-validity",
@@ -3203,7 +3282,8 @@
        "minutes": 90,
        "pyq": [
         "dm/logic"
-       ]
+       ],
+       "pyqs": 16
       }
      ],
      "zone": 1,

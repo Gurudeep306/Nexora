@@ -34,7 +34,7 @@ function CourseList({ tree, progress }: { tree: CourseTree; progress: Record<str
                   <article key={s.id} className="cl-subject ui-solid" data-state={d >= 1 ? 'done' : d > 0 ? 'going' : 'new'} style={{ ['--cl-tone' as string]: s.color }}>
                     <div className="cl-subject-head">
                       <Link to={subjectPage(s.id)}>{s.name}</Link>
-                      <span className="text-[12px] text-text-muted">{d > 0 ? pct(d) : `${s.lessons} lessons`}</span>
+                      <span className="text-[12px] text-text-muted">{d > 0 ? pct(d) : s.pyqs ? `${s.lessons} lessons · ${s.pyqs} GATE Qs` : `${s.lessons} lessons`}</span>
                     </div>
                     <ol className="cl-chapters" aria-label={`${s.name} chapters`}>
                       {s.chapters.map((c) => {

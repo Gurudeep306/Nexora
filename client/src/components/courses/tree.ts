@@ -14,7 +14,7 @@ import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { cachedState, loadWeb } from '@/components/nexus/data'
 import type { NexusWebState } from '@/components/nexus/types'
 
-export type TreeLesson = { id: string; title: string; href: string; minutes?: number; pages?: number; pyq?: string[] }
+export type TreeLesson = { id: string; title: string; href: string; minutes?: number; pages?: number; pyq?: string[]; pyqs?: number }
 export type TreeChapter = { id: string; title: string; written: boolean; zone?: number; lessons: TreeLesson[]; at: [number, number] }
 export type TreeSubject = {
   id: string
@@ -25,6 +25,8 @@ export type TreeSubject = {
   gate?: boolean
   at: [number, number]
   lessons: number
+  /** Past GATE questions its written lessons cover. */
+  pyqs?: number
   written: number
   size: { w: number; h: number }
   links: [string, string][]

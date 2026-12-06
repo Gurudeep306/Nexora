@@ -23,6 +23,7 @@ import { NoteEditor, type NoteEditorHandle } from './practice/NoteEditor'
 import { QuestionStatsPanel } from './practice/QuestionStatsPanel'
 import { SimilarStrip } from './practice/SimilarStrip'
 import { RelatedQuestions } from './notes/RelatedQuestions'
+import { LearnThis } from './notes/LearnThis'
 
 const GateSolution = lazy(() => import('./solution/GateSolution'))
 const HandSolutions = lazy(() => import('@/components/hand/HandSolutions').then((m) => ({ default: m.HandSolutions })))
@@ -497,6 +498,7 @@ export function QuestionView({
                   <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-bg-surface-2" />}>
                     <GateSolution q={q} state={solution} />
                   </Suspense>
+                  {mode !== 'test' && <LearnThis pyq={q.id} wrong={outcome === 'wrong'} />}
                   {mode !== 'test' && <RelatedQuestions pyq={q.id} />}
                   {insights && mode !== 'test' && (
                     <Suspense fallback={null}>
