@@ -2,7 +2,7 @@
  "version": 1,
  "title": "The seven-state model with suspend",
  "width": 640,
- "height": 450,
+ "height": 490,
  "narrow": {
   "width": 340,
   "height": 610,
@@ -13,8 +13,8 @@
   {
    "id": "new",
    "type": "node",
-   "cx": 80,
-   "cy": 80,
+   "cx": 70,
+   "cy": 75,
    "r": 30,
    "label": "new",
    "size": 13,
@@ -28,7 +28,7 @@
   {
    "id": "ready",
    "type": "node",
-   "cx": 265,
+   "cx": 255,
    "cy": 75,
    "r": 30,
    "label": "ready",
@@ -43,8 +43,8 @@
   {
    "id": "run",
    "type": "node",
-   "cx": 450,
-   "cy": 80,
+   "cx": 445,
+   "cy": 75,
    "r": 30,
    "label": "running",
    "size": 13,
@@ -58,8 +58,8 @@
   {
    "id": "wait",
    "type": "node",
-   "cx": 265,
-   "cy": 225,
+   "cx": 445,
+   "cy": 240,
    "r": 30,
    "label": "waiting",
    "size": 13,
@@ -73,8 +73,8 @@
   {
    "id": "term",
    "type": "node",
-   "cx": 480,
-   "cy": 225,
+   "cx": 585,
+   "cy": 75,
    "r": 40,
    "label": "terminated",
    "size": 13,
@@ -88,8 +88,8 @@
   {
    "id": "rsusp",
    "type": "node",
-   "cx": 80,
-   "cy": 225,
+   "cx": 110,
+   "cy": 255,
    "r": 48,
    "label": "ready suspend",
    "size": 13,
@@ -103,8 +103,8 @@
   {
    "id": "wsusp",
    "type": "node",
-   "cx": 80,
-   "cy": 370,
+   "cx": 300,
+   "cy": 395,
    "r": 56,
    "label": "waiting suspend",
    "size": 13,
@@ -126,8 +126,8 @@
   {
    "id": "e-admit-l",
    "type": "text",
-   "x": 173.01332606561039,
-   "y": 100.49306442758422,
+   "x": 162.5,
+   "y": 98.0,
    "text": "admit",
    "anchor": "middle",
    "size": 13,
@@ -147,14 +147,14 @@
    "hidden": true,
    "curve": 0.22,
    "narrow": {
-    "curve": -0.45
+    "curve": 0.45
    }
   },
   {
    "id": "e-disp-l",
    "type": "text",
-   "x": 356.71167393438964,
-   "y": 110.66806442758423,
+   "x": 350.0,
+   "y": 108.45,
    "text": "dispatch",
    "anchor": "middle",
    "size": 13,
@@ -162,7 +162,7 @@
    "narrow": {
     "x": 0,
     "y": -100,
-    "anchor": "start"
+    "anchor": "end"
    }
   },
   {
@@ -172,7 +172,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": -0.32,
+   "curve": 0.32,
    "narrow": {
     "curve": 0.45
    }
@@ -180,8 +180,8 @@
   {
    "id": "e-pre-l",
    "type": "text",
-   "x": 358.41332606561036,
-   "y": 47.70693557241578,
+   "x": 350.0,
+   "y": 44.8,
    "text": "preempt",
    "anchor": "middle",
    "size": 13,
@@ -189,7 +189,7 @@
    "narrow": {
     "x": 0,
     "y": -100,
-    "anchor": "end"
+    "anchor": "start"
    }
   },
   {
@@ -207,16 +207,15 @@
   {
    "id": "e-io-l",
    "type": "text",
-   "x": 340.3417483986927,
-   "y": 134.6084376121252,
+   "x": 470.1875,
+   "y": 161.5,
    "text": "I/O wait",
-   "anchor": "end",
+   "anchor": "start",
    "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "y": -100
    }
   },
   {
@@ -226,7 +225,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": 0.25,
+   "curve": 0.3,
    "narrow": {
     "curve": 0.45
    }
@@ -234,10 +233,10 @@
   {
    "id": "e-ev-l",
    "type": "text",
-   "x": 236.625,
-   "y": 154.0,
+   "x": 374.83304645347863,
+   "y": 132.90437075053978,
    "text": "event done",
-   "anchor": "end",
+   "anchor": "start",
    "size": 13,
    "tone": "muted",
    "narrow": {
@@ -259,15 +258,16 @@
   {
    "id": "e-exit-l",
    "type": "text",
-   "x": 446.39405202936507,
-   "y": 160.3495064766831,
+   "x": 515.0,
+   "y": 98.0,
    "text": "exit",
-   "anchor": "end",
+   "anchor": "middle",
    "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "end"
    }
   },
   {
@@ -285,16 +285,15 @@
   {
    "id": "e-s1-l",
    "type": "text",
-   "x": 195.71623721000316,
-   "y": 182.63335922567057,
+   "x": 154.20367572741762,
+   "y": 146.20573878041975,
    "text": "suspend",
-   "anchor": "start",
+   "anchor": "end",
    "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "y": -100
    }
   },
   {
@@ -304,24 +303,23 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": -0.3,
+   "curve": 0.3,
    "narrow": {
-    "curve": -0.45
+    "curve": 0.45
    }
   },
   {
    "id": "e-a1-l",
    "type": "text",
-   "x": 149.28376278999684,
-   "y": 125.36664077432943,
+   "x": 210.79632427258238,
+   "y": 191.79426121958025,
    "text": "activate",
-   "anchor": "end",
+   "anchor": "start",
    "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "y": -100
    }
   },
   {
@@ -339,16 +337,15 @@
   {
    "id": "e-s2-l",
    "type": "text",
-   "x": 196.90825160130728,
-   "y": 332.64156238787484,
+   "x": 345.062343143141,
+   "y": 295.8325145532609,
    "text": "suspend",
-   "anchor": "start",
+   "anchor": "end",
    "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "y": -100
    }
   },
   {
@@ -358,17 +355,43 @@
    "to": "wait",
    "head": "end",
    "hidden": true,
-   "curve": -0.35,
+   "curve": 0.35,
    "narrow": {
-    "curve": -0.45
+    "curve": 0.45
    }
   },
   {
    "id": "e-a2-l",
    "type": "text",
-   "x": 148.09174839869272,
-   "y": 270.35843761212516,
+   "x": 399.937656856859,
+   "y": 347.1674854467391,
    "text": "activate",
+   "anchor": "start",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-es",
+   "type": "arrow",
+   "from": "wsusp",
+   "to": "rsusp",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.4,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-es-l",
+   "type": "text",
+   "x": 179.72921827705284,
+   "y": 363.296060909714,
+   "text": "event done",
    "anchor": "end",
    "size": 13,
    "tone": "muted",
@@ -379,36 +402,10 @@
    }
   },
   {
-   "id": "e-es",
-   "type": "arrow",
-   "from": "wsusp",
-   "to": "rsusp",
-   "head": "end",
-   "hidden": true,
-   "curve": 0.5,
-   "narrow": {
-    "curve": 0.45
-   }
-  },
-  {
-   "id": "e-es-l",
-   "type": "text",
-   "x": 42.875,
-   "y": 301.5,
-   "text": "event done",
-   "anchor": "end",
-   "size": 13,
-   "tone": "muted",
-   "narrow": {
-    "x": 0,
-    "y": -100
-   }
-  },
-  {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 428,
+   "y": 468,
    "text": "",
    "size": 13,
    "tone": "accent",
@@ -484,7 +481,7 @@
     {
      "id": "note",
      "set": {
-      "text": "admit"
+      "text": "new → ready"
      }
     }
    ]
@@ -502,7 +499,7 @@
     {
      "id": "note",
      "set": {
-      "text": "disp"
+      "text": "ready → running"
      }
     }
    ]
@@ -520,7 +517,7 @@
     {
      "id": "note",
      "set": {
-      "text": "pre"
+      "text": "running → ready"
      }
     }
    ]
@@ -538,7 +535,7 @@
     {
      "id": "note",
      "set": {
-      "text": "io"
+      "text": "running → waiting"
      }
     }
    ]
@@ -556,7 +553,7 @@
     {
      "id": "note",
      "set": {
-      "text": "ev"
+      "text": "waiting → ready"
      }
     }
    ]
@@ -574,7 +571,7 @@
     {
      "id": "note",
      "set": {
-      "text": "exit"
+      "text": "running → terminated"
      }
     }
    ]
@@ -592,7 +589,7 @@
     {
      "id": "note",
      "set": {
-      "text": "s1"
+      "text": "ready → ready suspend"
      }
     }
    ]
@@ -610,7 +607,7 @@
     {
      "id": "note",
      "set": {
-      "text": "a1"
+      "text": "ready suspend → ready"
      }
     }
    ]
@@ -628,7 +625,7 @@
     {
      "id": "note",
      "set": {
-      "text": "s2"
+      "text": "waiting → waiting suspend"
      }
     }
    ]
@@ -646,7 +643,7 @@
     {
      "id": "note",
      "set": {
-      "text": "a2"
+      "text": "waiting suspend → waiting"
      }
     }
    ]
@@ -664,7 +661,7 @@
     {
      "id": "note",
      "set": {
-      "text": "es"
+      "text": "waiting suspend → ready suspend"
      }
     }
    ]

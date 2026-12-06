@@ -118,9 +118,11 @@ def overview():
         wide = W > 400
         m = 20 if wide else 10
         if wide:
-            bw, bh = 118, 40
-            cpu = (m, 56); mmu = (m + 150, 56); pt = (m + 300, 56); mem = (m + 450, 56)
-            pa = (m + 450, 150); osb = (m + 300, 150); disk = (m + 150, 150)
+            # A grid with room for every arrow's words: the request runs along the top,
+            # the valid path drops right to memory, the fault path drops down through the OS to disk.
+            bw, bh = 120, 40
+            cpu = (m, 56); mmu = (m + 160, 56); pt = (m + 320, 56)
+            mem = (m + 480, 176); pa = (m + 480, 290); osb = (m + 320, 176); disk = (m + 320, 290)
         else:
             bw, bh = 150, 38
             cpu = (m, 50); mmu = (m + 170, 50)
@@ -138,14 +140,14 @@ def overview():
             AR("a2", "mmu", "pt", "VPN"),
             AR("a3", "pt", "mem", "valid=1: frame", "muted"),
             AR("a4", "mem", "pa", None, "muted"),
-            AR("a5", "pt", "os", "V=0: trap", "muted", True),
+            AR("a5", "pt", "os", "V=0: trap", "muted", True, 0.3 if wide else None),  # its word on the left, clear of valid=1
             AR("a6", "os", "disk", "read page", "muted", True),
-            AR("a7", "disk", "mem", None, "muted", True, -0.25 if wide else None),
+            AR("a7", "disk", "mem", None, "muted", True),
             AR("a8", "os", "pt", None, "muted", True, 0.3 if wide else None),
-            T("note", W / 2, (250 if wide else 340), "", 13 if wide else 11, anchor="middle"),
+            T("note", W / 2, (366 if wide else 340), "", 13 if wide else 11, anchor="middle"),
         ]
         return {"title": "Demand paging: the whole path of one reference",
-                "height": 290 if wide else 390,
+                "height": 396 if wide else 390,
                 "intro": "One virtual address travels CPU -> MMU -> page table. If the entry's valid bit is 1, the frame number gives the physical address in one memory access. If it is 0, a page-fault trap starts the OS handler, which reads the page from disk, sets valid, and retries.",
                 "elements": els, "steps": [
                     {"caption": "The CPU issues a virtual address. The MMU splits it into VPN and offset (the offset is never translated). Every reference goes through the page table, which lives in main memory.",
@@ -284,6 +286,7 @@ def trace():
         frames_hist.append([str(v) if v is not None else "-" for v in pager.frames])
         rows.append([str(r), str(r), " ".join(frames_hist[-1]), "FAULT" if ev == "fault" else "hit"])
     n_faults = pager.faults
+    WINDOW = 11
 
     def build(W):
         wide = W > 400
@@ -292,13 +295,15 @@ def trace():
         els = [
             T("h", m, 40, f"refs {' '.join(map(str, refs))} — 3 empty frames", 12 if wide else 10, weight="bold"),
             TB("tb", m, 58, cw, 22, [rows[0]]),
-            T("fr", m, 500 if wide else 500, "", 12 if wide else 11, mono=True),
-            CH("ch", m, 530 if wide else 530, W - 2 * m, 110,
+            # The table shows the latest WINDOW references (a rolling window), so the
+            # figure stays short enough to be drawn full size.
+            T("fr", m, 58 + (WINDOW + 1) * 22 + 26, "", 12 if wide else 11, mono=True),
+            CH("ch", m, 58 + (WINDOW + 1) * 22 + 50, W - 2 * m, 100,
                [{"label": "faults", "value": 0}], len(refs), "", "page faults so far"),
-            T("note", W / 2, 680 if wide else 680, "", 13 if wide else 11, anchor="middle"),
+            T("note", W / 2, 58 + (WINDOW + 1) * 22 + 186, "", 13 if wide else 11, anchor="middle"),
         ]
         steps = []
-        tbl = [list(r) for r in rows]
+        tbl = [list(rows[0])]  # the header; each reference adds its own row
         for k in range(len(refs)):
             tbl.append(list(rows[k + 1]))
             fault = rows[k + 1][3] == "FAULT"
@@ -307,8 +312,8 @@ def trace():
                             + ("Not in any frame -> PAGE FAULT: the OS loads it into a free frame (or evicts a victim)."
                                if fault else "Already in a frame -> hit, no disk access.")),
                 "patches": [
-                    {"id": "tb", "set": {"rows": [list(r) for r in tbl],
-                                         "highlight": [[k + 1, 3]] if fault else [[k + 1, 3]]}},
+                    {"id": "tb", "set": {"rows": [list(tbl[0])] + [list(r) for r in tbl[1:][-WINDOW:]],
+                                         "highlight": [[min(k + 1, WINDOW), 3]]}},
                     {"id": "fr", "set": {"text": f"frames: [{' '.join(frames_hist[k])}]",
                                          "tone": "danger" if fault else "success"}},
                     {"id": "ch", "set": {"bars": [{"label": "faults", "value": sum(1 for r in rows[1:k + 2] if r[3] == "FAULT"),
@@ -319,7 +324,7 @@ def trace():
             "caption": f"Done: {n_faults} page faults out of {len(refs)} references (fault rate {fmt(n_faults / len(refs))}). With only 3 frames, every new page faults at least once — this is pure demand paging: pages are loaded only when first referenced, never in advance.",
             "patches": [{"id": "note", "set": {"text": f"{n_faults}/{len(refs)} faults (rate {fmt(n_faults/len(refs))}) — demand paging loads pages lazily", "weight": "bold", "tone": "success"}}]})
         return {"title": "A reference string through 3 frames: faults marked",
-                "height": 720 if wide else 720,
+                "height": 58 + (WINDOW + 1) * 22 + 210,
                 "intro": f"Reference string {' '.join(map(str, refs))} on a system with 3 initially empty frames. Each row shows the frames after the reference; faults are red.",
                 "elements": els, "steps": steps}
 
@@ -447,7 +452,7 @@ def dirty():
             T("note", W / 2, 420 if wide else 430, "", 13 if wide else 11, anchor="middle"),
         ]
         steps = []
-        tbl = [list(r) for r in rows]
+        tbl = [list(rows[0])]  # the header; each reference adds its own row
         for k, (vpn, w, ev, wb) in enumerate(events):
             tbl.append(list(rows[k + 1]))
             fr = " ".join(f"{v}({'D' if pager.pt[v].dirty else 'c'})" if v is not None else "-" for v in pager.frames)

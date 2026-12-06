@@ -30,7 +30,7 @@
    "type": "code",
    "x": 20,
    "y": 56,
-   "w": 230,
+   "w": 210,
    "lineH": 20,
    "lines": [
     "#include <unistd.h>",
@@ -52,9 +52,9 @@
   {
    "id": "cpu",
    "type": "node",
-   "cx": 350,
+   "cx": 315,
    "cy": 120,
-   "r": 34,
+   "r": 30,
    "label": "CPU",
    "tone": "ink",
    "fill": "none",
@@ -69,7 +69,7 @@
   {
    "id": "kl",
    "type": "text",
-   "x": 400,
+   "x": 420,
    "y": 40,
    "text": "kernel mode",
    "size": 12,
@@ -84,13 +84,13 @@
   {
    "id": "kcode",
    "type": "code",
-   "x": 400,
+   "x": 420,
    "y": 56,
-   "w": 220,
+   "w": 200,
    "lineH": 20,
    "lines": [
     "vector 128: sys_read",
-    "save PC, PSW -> kernel stack",
+    "save PC, PSW on kstack",
     "dispatch table[nr]",
     "sys_read() { ... }",
     "iret"
@@ -146,7 +146,7 @@
   {
    "id": "mb",
    "type": "bits",
-   "x": 335,
+   "x": 300,
    "y": 190,
    "bits": "1",
    "cell": 30,

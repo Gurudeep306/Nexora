@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Trap-and-emulate: what traps and what silently breaks",
  "width": 640,
- "height": 530,
+ "height": 380,
  "narrow": {
   "width": 340,
-  "height": 590,
+  "height": 610,
   "below": 560
  },
  "intro": "A 10-instruction guest with the guest OS at ring 1. Privileged instructions trap to the hypervisor; sensitive non-privileged ones (POPF, SGDT, PUSHF) fail silently.",
@@ -30,19 +30,19 @@
    "type": "code",
    "x": 20,
    "y": 56,
-   "w": 250,
+   "w": 230,
    "lineH": 20,
    "lines": [
-    " 1 ADD",
-    " 2 LGDT ;PRIV",
-    " 3 MOV",
-    " 4 POPF ;SENS-NP",
-    " 5 ADD",
-    " 6 HLT ;PRIV",
-    " 7 SGDT ;SENS-NP",
-    " 8 MOV",
-    " 9 PUSHF ;SENS-NP",
-    "10 ADD"
+    "ADD",
+    "LGDT ;PRIV",
+    "MOV",
+    "POPF ;SENS-NP",
+    "ADD",
+    "HLT ;PRIV",
+    "SGDT ;SENS-NP",
+    "MOV",
+    "PUSHF ;SENS-NP",
+    "ADD"
    ],
    "numbers": true,
    "narrow": {
@@ -53,25 +53,28 @@
   {
    "id": "hv",
    "type": "box",
-   "x": 550,
-   "y": 56,
-   "w": 70,
-   "h": 110,
+   "x": 20,
+   "y": 282,
+   "w": 230,
+   "h": 52,
    "label": "HYPER-\nVISOR",
    "tone": "muted",
    "fill": "none",
    "mono": false,
    "size": 11,
    "narrow": {
-    "x": 240
+    "x": 240,
+    "y": 56,
+    "w": 70,
+    "h": 110
    }
   },
   {
    "id": "tb",
    "type": "table",
-   "x": 20,
-   "y": 280,
-   "cellW": 150,
+   "x": 270,
+   "y": 56,
+   "cellW": 87.5,
    "cellH": 22,
    "rows": [
     [
@@ -93,7 +96,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 516,
+   "y": 366,
    "text": "",
    "size": 13,
    "anchor": "middle",
@@ -101,7 +104,7 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "y": 576,
+    "y": 596,
     "size": 11
    }
   }

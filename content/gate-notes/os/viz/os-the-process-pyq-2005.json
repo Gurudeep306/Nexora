@@ -2,7 +2,7 @@
  "version": 1,
  "title": "GATE 2005: fork() and the address of a",
  "width": 640,
- "height": 420,
+ "height": 440,
  "narrow": {
   "width": 340,
   "height": 470,
@@ -58,13 +58,13 @@
    "id": "note",
    "type": "text",
    "x": 380,
-   "y": 380,
+   "y": 412,
    "text": "",
    "size": 12,
    "tone": "accent",
    "narrow": {
     "x": 20,
-    "y": 420
+    "y": 430
    }
   }
  ],

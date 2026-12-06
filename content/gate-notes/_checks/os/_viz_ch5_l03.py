@@ -397,7 +397,7 @@ def shared_pages():
                     {"id": "l2", "type": "text", "x": x2, "y": y2 - 20, "text": "P2 page table", "weight": "bold", "size": T(wide, 13, 11)},
                     {"id": "fr", "type": "box", "x": (W / 2 - 70) if wide else (W / 2 - 62), "y": 170 if wide else 210, "w": 140 if wide else 124, "h": 44, "label": "frame 4: code", "tone": "success", "size": T(wide, 13, 11), "hidden": True},
                     {"id": "a1", "type": "arrow", "from": "t1", "to": "fr", "label": "P1 p0", "tone": "success", "hidden": True},
-                    {"id": "a2", "type": "arrow", "from": "t2", "to": "fr", "label": "P2 p0", "tone": "success", "hidden": True},
+                    {"id": "a2", "type": "arrow", "from": [x2 - 6, y2 + chh * 1.5], "to": "fr", "label": "P2 p0", "tone": "success", "hidden": True, "curve": -0.2},  # from row 0, clear of the title
                     {"id": "note", "type": "text", "x": W / 2, "y": 400 if wide else 445, "text": "", "anchor": "middle", "size": T(wide, 14, 12)},
                 ],
                 "steps": [

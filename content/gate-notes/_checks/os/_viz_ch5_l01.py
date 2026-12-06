@@ -136,8 +136,9 @@ def binding():
     def build(W):
         wide = W > 400
         if wide:
-            pos = {"src": (16, 56), "obj": (176, 56), "ldr": (356, 56), "mmu": (516, 56)}
-            bw = {"src": 130, "obj": 150, "ldr": 130, "mmu": 108}
+            # The loader box is wide enough for "base register = 40000".
+            pos = {"src": (14, 56), "obj": (140, 56), "ldr": (336, 56), "mmu": (540, 56)}
+            bw = {"src": 108, "obj": 176, "ldr": 182, "mmu": 86}
             code_y, phys_y = 170, 140
         else:
             pos = {"src": (14, 40), "obj": (14, 96), "ldr": (14, 152), "mmu": (14, 208)}
@@ -256,7 +257,7 @@ def swapping():
 
     def build(W):
         wide = W > 400
-        sy = 56 + strip.height() + 8
+        sy = 56 + strip.height() + 34  # clear of the strip's address ticks
         els = strip.layout(states, W) + [
             {"id": "disk", "type": "box", "x": 16, "y": sy, "w": 210 if wide else 180, "h": 44,
              "label": "disk (swap space): empty", "mono": True, "size": 12},
@@ -888,6 +889,10 @@ def _pyq_queue(title, intro, partitions, jobs, answer_job, answer_time):
 
     def build(W):
         pad = 14
+        wide = W > 400
+        # Wide: the completion table stands beside the timelines, so the figure stays short
+        # enough to be drawn full size (a tall figure is shrunk and its text collides).
+        gw = W - 2 * pad - (250 if wide else 0)
         els = []
         y = 64
         row_refs = []
@@ -909,18 +914,21 @@ def _pyq_queue(title, intro, partitions, jobs, answer_job, answer_time):
             els.append({"id": f"pl{pi}", "type": "text", "x": pad, "y": y - 16, "text": f"partition {p}K", "size": 12, "anchor": "start", "mono": True})
             for r, (b0, b1) in enumerate(zip(bounds, bounds[1:])):
                 rid = f"p{pi}r{r}"
-                els.append({"id": rid, "type": "gantt", "x": pad, "y": y + r * 46, "w": W - 2 * pad, "h": 26, "t0": num(b0), "t1": num(b1), "bars": [], "size": 11})
+                els.append({"id": rid, "type": "gantt", "x": pad, "y": y + r * 40, "w": gw, "h": 24, "t0": num(b0), "t1": num(b1), "bars": [], "size": 11})
                 row_refs.append((pi, rid, b0, b1))
-            y += len(bounds) * 46 + 10
+            y += len(bounds) * 40 + 10
         qy = y + 6
         els.append({"id": "q", "type": "queue", "x": pad + 90, "y": qy, "cell": 40 if W > 400 else 29, "cap": 8, "items": queue0,
                     "label": "waiting queue", "mono": True})
         els.append({"id": "ql", "type": "text", "x": pad, "y": qy + 26, "text": "queue", "size": 12, "anchor": "start"})
-        ty = qy + 66
         rows = [["job", "finishes at"]] + [[nm, "?"] for nm, _, _ in jobs]
-        els.append({"id": "tb", "type": "table", "x": pad + 90, "y": ty, "cellW": 64, "cellH": 22, "rows": rows, "header": True, "mono": True})
-        els.append({"id": "tl", "type": "text", "x": pad, "y": ty + 30, "text": "completion", "size": 12, "anchor": "start"})
-        note_y = ty + 22 * (len(jobs) + 1) + 22
+        if wide:
+            tx, ty = W - pad - 220, 64
+        else:
+            tx, ty = pad + 90, qy + 84  # below the queue's "front" mark
+        els.append({"id": "tb", "type": "table", "x": tx, "y": ty, "cellW": 110, "cellH": 24, "rows": rows, "header": True, "mono": True})
+        els.append({"id": "tl", "type": "text", "x": tx if wide else pad, "y": ty - 10 if wide else ty + 30, "text": "completion", "size": 12, "anchor": "start"})
+        note_y = max(qy + 84, ty + 24 * (len(jobs) + 1) + 22) if wide else ty + 24 * (len(jobs) + 1) + 22
         els.append({"id": "note", "type": "text", "x": pad, "y": note_y, "text": "", "size": 13, "anchor": "start"})
         els.append({"id": "note2", "type": "text", "x": pad, "y": note_y + 26, "text": "", "size": 13, "anchor": "start"})
         height = note_y + 66
@@ -1056,7 +1064,7 @@ def pyq_2020():
             {"id": "ch", "type": "chart", "x": pad, "y": 216, "w": W - 2 * pad, "h": 104, "max": 200, "unit": "K",
              "bars": [{"label": "first leftover", "value": 0}, {"label": "best leftover", "value": 0}], "label": "leftover after the 250 KB request (KB)"},
             {"id": "note", "type": "text", "x": pad, "y": 356, "text": "", "size": 13, "anchor": "start"},
-            {"id": "note2", "type": "text", "x": pad, "y": (340) + 26, "text": "", "size": 13, "anchor": "start"},
+            {"id": "note2", "type": "text", "x": pad, "y": 356 + 22, "text": "", "size": 13, "anchor": "start"},
         ]
         steps = [
             note_step(f"GATE 2020's heap: two holes, {h1} KB and {h2} KB, in address order. A request of {r} KB arrives. Both holes fit; the strategies differ only in WHICH one they take.",

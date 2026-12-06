@@ -156,8 +156,8 @@ def levels():
         wide = W > 400
         if wide:
             cx, cy = W / 2, 78
-            pos = {"0": (90, 200), "1": (320, 200), "4": (550, 200),
-                   "5": (90, 330), "6": (320, 330), "10": (550, 330)}
+            # One row: every arrow from RAID reaches its level without passing another.
+            pos = {lv: (70 + i * 100, 200) for i, lv in enumerate(["0", "1", "4", "5", "6", "10"])}
         else:
             cx, cy = W / 2, 66
             pos = {"0": (85, 160), "1": (255, 160), "4": (85, 268),
@@ -171,7 +171,7 @@ def levels():
             els.append(AR("a" + lv, "raid", "l" + lv, None, "muted"))
             els.append(T("c" + lv, x, y + (38 if wide else 34), cap, 12 if wide else 11,
                          anchor="middle", mono=True))
-        ny = (400 if wide else 448)
+        ny = (290 if wide else 448)
         els.append(T("note", W / 2, ny, "", 13 if wide else 11, anchor="middle"))
         caps = [
             "RAID = Redundant Array of Independent (Inexpensive) Disks: many disks act as one. The LEVEL decides how data and redundancy are laid out across them.",
@@ -474,10 +474,10 @@ def rebuild():
 
     def build(W):
         wide = W > 400
-        cell = min((W - 2 * (64 if wide else 40)) / n, 110)
+        cell = 40  # a row of 4 bits; each row is one cell high, so rows never overlap
         m = (W - n * cell) / 2
         y0 = 100
-        rh = 46
+        rh = cell + 8
         els = [T("hd", W / 2, 34, "disk 1 fails — rebuild D1 = D0 ⊕ D2 ⊕ P", 13 if wide else 11,
                  anchor="middle", weight="bold")]
         rows = [("D0", data[0], "ink"), ("D1", "XXXX", "danger"), ("D2", data[2], "ink"),
@@ -776,11 +776,12 @@ def fsck():
                  anchor="middle", weight="bold"),
                T("li", m, y0 - 12, "inode bitmap (8 inodes)", 12 if wide else 11, weight="bold"),
                BI("ib", m, y0, ib, num(cell), below=[str(i) for i in range(len(ib))]),
-               T("ld", m, y0 + 62, "data bitmap (16 blocks)", 12 if wide else 11, weight="bold"),
-               BI("db", m, y0 + 74, db, num(cell), below=[format(i, "X") for i in range(len(db))]),
-               T("ino", m, y0 + 128, "inode 0: size 1, blocks [5]", 12 if wide else 11, weight="bold"),
-               T("dir", m, y0 + 152, "directory: hello -> inode 0", 12 if wide else 11),
-               T("note", W / 2, y0 + 192, "", 13 if wide else 11, anchor="middle")]
+               # Each title and line sits below the numbers that hang under the bitmap above it.
+               T("ld", m, y0 + cell + 40, "data bitmap (16 blocks)", 12 if wide else 11, weight="bold"),
+               BI("db", m, y0 + cell + 52, db, num(cell), below=[format(i, "X") for i in range(len(db))]),
+               T("ino", m, y0 + 2 * cell + 88, "inode 0: size 1, blocks [5]", 12 if wide else 11, weight="bold"),
+               T("dir", m, y0 + 2 * cell + 112, "directory: hello -> inode 0", 12 if wide else 11),
+               T("note", W / 2, y0 + 2 * cell + 152, "", 13 if wide else 11, anchor="middle")]
         caps = [
             "After the crash the structures disagree: the inode bitmap says inode 0 is allocated, the inode says it owns block 5 — but the data bitmap still says block 5 is FREE.",
             "At boot, fsck scans EVERY structure — bitmaps, inodes, directory entries — because it cannot know which write was lost.",
@@ -814,7 +815,7 @@ def fsck():
                 patches[0]["set"].update({"weight": "bold", "tone": "success"})
             steps.append({"caption": cap, "patches": patches})
         return {"title": "fsck repairs the contradiction",
-                "height": int(y0 + 222),
+                "height": int(y0 + 2 * cell + 182),
                 "intro": "The crashed state: inode 0 claims block 5, the data bitmap says it is free. Watch fsck find the clash and repair it.",
                 "elements": els, "steps": steps}
 

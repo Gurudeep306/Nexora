@@ -13,7 +13,7 @@
   {
    "id": "nS1",
    "type": "node",
-   "cx": 24,
+   "cx": 265,
    "cy": 70,
    "r": 14,
    "label": "S1",
@@ -22,6 +22,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
+    "cx": 181,
     "cy": 240,
     "r": 13
    }
@@ -29,7 +30,7 @@
   {
    "id": "nS2",
    "type": "node",
-   "cx": 24,
+   "cx": 265,
    "cy": 124,
    "r": 14,
    "label": "S2",
@@ -38,6 +39,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
+    "cx": 181,
     "cy": 290,
     "r": 13
    }
@@ -45,7 +47,7 @@
   {
    "id": "nS3",
    "type": "node",
-   "cx": 400,
+   "cx": 355,
    "cy": 124,
    "r": 14,
    "label": "S3",
@@ -54,7 +56,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 316,
+    "cx": 271,
     "cy": 290,
     "r": 13
    }
@@ -62,7 +64,7 @@
   {
    "id": "nS4",
    "type": "node",
-   "cx": 24,
+   "cx": 130,
    "cy": 178,
    "r": 14,
    "label": "S4",
@@ -71,6 +73,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
+    "cx": 46,
     "cy": 340,
     "r": 13
    }
@@ -78,7 +81,7 @@
   {
    "id": "nS5",
    "type": "node",
-   "cx": 212,
+   "cx": 220,
    "cy": 178,
    "r": 14,
    "label": "S5",
@@ -87,7 +90,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 170,
+    "cx": 136,
     "cy": 340,
     "r": 13
    }
@@ -112,7 +115,7 @@
   {
    "id": "nS7",
    "type": "node",
-   "cx": 24,
+   "cx": 175,
    "cy": 232,
    "r": 14,
    "label": "S7",
@@ -121,6 +124,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
+    "cx": 91,
     "cy": 390,
     "r": 13
    }
@@ -128,7 +132,7 @@
   {
    "id": "nS8",
    "type": "node",
-   "cx": 400,
+   "cx": 355,
    "cy": 232,
    "r": 14,
    "label": "S8",
@@ -137,7 +141,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 316,
+    "cx": 271,
     "cy": 390,
     "r": 13
    }
@@ -145,7 +149,7 @@
   {
    "id": "nS9",
    "type": "node",
-   "cx": 24,
+   "cx": 265,
    "cy": 286,
    "r": 14,
    "label": "S9",
@@ -154,6 +158,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
+    "cx": 181,
     "cy": 440,
     "r": 13
    }
@@ -210,7 +215,8 @@
    "to": "nS8",
    "head": "end",
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "curve": 1.0
   },
   {
    "id": "eS4_S7",

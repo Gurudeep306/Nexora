@@ -13,14 +13,13 @@
   {
    "id": "src",
    "type": "box",
-   "x": 16,
+   "x": 14,
    "y": 56,
-   "w": 130,
+   "w": 108,
    "h": 44,
    "label": "source code",
    "size": 13,
    "narrow": {
-    "x": 14,
     "y": 40,
     "w": 150
    }
@@ -35,9 +34,9 @@
   {
    "id": "obj",
    "type": "box",
-   "x": 176,
+   "x": 140,
    "y": 56,
-   "w": 150,
+   "w": 176,
    "h": 44,
    "label": "load [100], R1",
    "mono": true,
@@ -58,9 +57,9 @@
   {
    "id": "ldr",
    "type": "box",
-   "x": 356,
+   "x": 336,
    "y": 56,
-   "w": 130,
+   "w": 182,
    "h": 44,
    "label": "loader: base = 5000",
    "mono": true,
@@ -81,9 +80,9 @@
   {
    "id": "mmu",
    "type": "box",
-   "x": 516,
+   "x": 540,
    "y": 56,
-   "w": 108,
+   "w": 86,
    "h": 44,
    "label": "MMU",
    "tone": "accent",

@@ -13,26 +13,32 @@
   {
    "id": "nS1",
    "type": "node",
-   "cx": 24,
+   "cx": 221,
    "cy": 64,
    "r": 15,
    "label": "S1",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 247
+   }
   },
   {
    "id": "nS2",
    "type": "node",
-   "cx": 24,
+   "cx": 176,
    "cy": 120,
    "r": 15,
    "label": "S2",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 202
+   }
   },
   {
    "id": "nS3",
@@ -52,14 +58,17 @@
   {
    "id": "nS4",
    "type": "node",
-   "cx": 24,
+   "cx": 221,
    "cy": 176,
    "r": 15,
    "label": "S4",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 247
+   }
   },
   {
    "id": "eS1_S2",
@@ -100,7 +109,7 @@
   {
    "id": "na",
    "type": "node",
-   "cx": 350,
+   "cx": 526,
    "cy": 64,
    "r": 15,
    "label": "a",
@@ -109,14 +118,14 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 24,
+    "cx": 215,
     "cy": 236
    }
   },
   {
    "id": "nb",
    "type": "node",
-   "cx": 350,
+   "cx": 526,
    "cy": 120,
    "r": 15,
    "label": "b",
@@ -125,7 +134,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 24,
+    "cx": 226,
     "cy": 292
    }
   },
@@ -141,7 +150,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 316,
+    "cx": 305,
     "cy": 236
    }
   },

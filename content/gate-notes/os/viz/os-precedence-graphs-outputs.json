@@ -13,19 +13,22 @@
   {
    "id": "nA",
    "type": "node",
-   "cx": 24,
+   "cx": 275,
    "cy": 64,
    "r": 18,
    "label": "A",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 125
+   }
   },
   {
    "id": "nB",
    "type": "node",
-   "cx": 616,
+   "cx": 365,
    "cy": 64,
    "r": 18,
    "label": "B",
@@ -34,20 +37,23 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 316
+    "cx": 215
    }
   },
   {
    "id": "nC",
    "type": "node",
-   "cx": 24,
+   "cx": 275,
    "cy": 124,
    "r": 18,
    "label": "C",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 125
+   }
   },
   {
    "id": "eA_C",

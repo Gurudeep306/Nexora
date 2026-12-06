@@ -13,7 +13,7 @@
   {
    "id": "nS1",
    "type": "node",
-   "cx": 266,
+   "cx": 510,
    "cy": 70,
    "r": 15,
    "label": "S1",
@@ -22,14 +22,14 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 24,
+    "cx": 196,
     "cy": 268
    }
   },
   {
    "id": "nS2",
    "type": "node",
-   "cx": 266,
+   "cx": 450,
    "cy": 126,
    "r": 15,
    "label": "S2",
@@ -38,14 +38,14 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 24,
+    "cx": 136,
     "cy": 324
    }
   },
   {
    "id": "nS4",
    "type": "node",
-   "cx": 266,
+   "cx": 360,
    "cy": 182,
    "r": 15,
    "label": "S4",
@@ -54,14 +54,14 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 24,
+    "cx": 46,
     "cy": 380
    }
   },
   {
    "id": "nS3",
    "type": "node",
-   "cx": 448,
+   "cx": 540,
    "cy": 126,
    "r": 15,
    "label": "S3",
@@ -70,14 +70,14 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 170,
+    "cx": 226,
     "cy": 324
    }
   },
   {
    "id": "nS5",
    "type": "node",
-   "cx": 448,
+   "cx": 450,
    "cy": 182,
    "r": 15,
    "label": "S5",
@@ -86,14 +86,14 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 170,
+    "cx": 136,
     "cy": 380
    }
   },
   {
    "id": "nS6",
    "type": "node",
-   "cx": 630,
+   "cx": 540,
    "cy": 182,
    "r": 15,
    "label": "S6",
@@ -102,14 +102,14 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 316,
+    "cx": 226,
     "cy": 380
    }
   },
   {
    "id": "nS8",
    "type": "node",
-   "cx": 266,
+   "cx": 540,
    "cy": 238,
    "r": 15,
    "label": "S8",
@@ -118,7 +118,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 24,
+    "cx": 226,
     "cy": 436
    }
   },
@@ -141,7 +141,7 @@
   {
    "id": "nS9",
    "type": "node",
-   "cx": 266,
+   "cx": 495,
    "cy": 294,
    "r": 15,
    "label": "S9",
@@ -150,7 +150,7 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "cx": 24,
+    "cx": 181,
     "cy": 492
    }
   },
@@ -215,7 +215,8 @@
    "to": "nS9",
    "head": "end",
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "curve": 0.98
   },
   {
    "id": "eS5_S9",
@@ -224,7 +225,8 @@
    "to": "nS9",
    "head": "end",
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "curve": 0.69
   },
   {
    "id": "eS6_S8",
@@ -242,7 +244,8 @@
    "to": "nS9",
    "head": "end",
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "curve": -0.98
   },
   {
    "id": "eS8_S9",

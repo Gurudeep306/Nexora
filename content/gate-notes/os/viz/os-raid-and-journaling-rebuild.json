@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Rebuilding a failed disk from parity",
  "width": 640,
- "height": 468,
+ "height": 478,
  "narrow": {
   "width": 340,
-  "height": 468,
+  "height": 478,
   "below": 560
  },
  "intro": "Disk 1 fails in a RAID 5 stripe. Watch the surviving blocks XOR back the lost D1, bit by bit.",
@@ -28,7 +28,7 @@
   {
    "id": "lb0",
    "type": "text",
-   "x": 90.0,
+   "x": 230.0,
    "y": 115,
    "text": "D0",
    "size": 12,
@@ -36,27 +36,26 @@
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 30.0,
+    "x": 80.0,
     "size": 11
    }
   },
   {
    "id": "b0",
    "type": "bits",
-   "x": 100.0,
+   "x": 240.0,
    "y": 100,
    "bits": "1101",
-   "cell": 110,
+   "cell": 40,
    "narrow": {
-    "x": 40.0,
-    "cell": 65
+    "x": 90.0
    }
   },
   {
    "id": "lb1",
    "type": "text",
-   "x": 90.0,
-   "y": 161,
+   "x": 230.0,
+   "y": 163,
    "text": "D1",
    "size": 12,
    "anchor": "end",
@@ -64,84 +63,81 @@
    "weight": "bold",
    "tone": "danger",
    "narrow": {
-    "x": 30.0,
+    "x": 80.0,
     "size": 11
    }
   },
   {
    "id": "b1",
    "type": "bits",
-   "x": 100.0,
-   "y": 146,
+   "x": 240.0,
+   "y": 148,
    "bits": "XXXX",
-   "cell": 110,
+   "cell": 40,
    "highlight": [
     1
    ],
    "narrow": {
-    "x": 40.0,
-    "cell": 65
+    "x": 90.0
    }
   },
   {
    "id": "lb2",
    "type": "text",
-   "x": 90.0,
-   "y": 207,
+   "x": 230.0,
+   "y": 211,
    "text": "D2",
    "size": 12,
    "anchor": "end",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 30.0,
+    "x": 80.0,
     "size": 11
    }
   },
   {
    "id": "b2",
    "type": "bits",
-   "x": 100.0,
-   "y": 192,
+   "x": 240.0,
+   "y": 196,
    "bits": "0110",
-   "cell": 110,
+   "cell": 40,
    "narrow": {
-    "x": 40.0,
-    "cell": 65
+    "x": 90.0
    }
   },
   {
    "id": "lb3",
    "type": "text",
-   "x": 90.0,
-   "y": 253,
+   "x": 230.0,
+   "y": 259,
    "text": "P",
    "size": 12,
    "anchor": "end",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 30.0,
+    "x": 80.0,
     "size": 11
    }
   },
   {
    "id": "b3",
    "type": "bits",
-   "x": 100.0,
-   "y": 238,
+   "x": 240.0,
+   "y": 244,
    "bits": "0000",
-   "cell": 110,
+   "cell": 40,
    "narrow": {
-    "x": 40.0,
-    "cell": 65
+    "x": 90.0
    }
   },
   {
    "id": "lb4",
    "type": "text",
-   "x": 90.0,
-   "y": 299,
+   "x": 230.0,
+   "y": 307,
    "text": "new",
    "size": 12,
    "anchor": "end",
@@ -149,27 +145,26 @@
    "weight": "bold",
    "tone": "accent",
    "narrow": {
-    "x": 30.0,
+    "x": 80.0,
     "size": 11
    }
   },
   {
    "id": "b4",
    "type": "bits",
-   "x": 100.0,
-   "y": 284,
+   "x": 240.0,
+   "y": 292,
    "bits": "0000",
-   "cell": 110,
+   "cell": 40,
    "narrow": {
-    "x": 40.0,
-    "cell": 65
+    "x": 90.0
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 442,
+   "y": 452,
    "text": "",
    "size": 13,
    "anchor": "middle",

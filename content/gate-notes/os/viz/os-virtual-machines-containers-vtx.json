@@ -2,7 +2,7 @@
  "version": 1,
  "title": "VT-x: VM exits instead of silent failures",
  "width": 640,
- "height": 560,
+ "height": 510,
  "narrow": {
   "width": 340,
   "height": 620,
@@ -33,16 +33,16 @@
    "w": 200,
    "lineH": 20,
    "lines": [
-    " 1 ADD",
-    " 2 LGDT",
-    " 3 MOV",
-    " 4 POPF",
-    " 5 ADD",
-    " 6 HLT",
-    " 7 SGDT",
-    " 8 MOV",
-    " 9 PUSHF",
-    "10 ADD"
+    "ADD",
+    "LGDT",
+    "MOV",
+    "POPF",
+    "ADD",
+    "HLT",
+    "SGDT",
+    "MOV",
+    "PUSHF",
+    "ADD"
    ],
    "numbers": true,
    "narrow": {
@@ -71,7 +71,7 @@
    "id": "nonroot",
    "type": "box",
    "x": 250,
-   "y": 118,
+   "y": 160,
    "w": 370,
    "h": 40,
    "label": "NON-ROOT: the guest",
@@ -105,9 +105,9 @@
   {
    "id": "tb",
    "type": "table",
-   "x": 20,
-   "y": 280,
-   "cellW": 150,
+   "x": 240,
+   "y": 222,
+   "cellW": 95,
    "cellH": 22,
    "rows": [
     [
@@ -129,7 +129,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 546,
+   "y": 496,
    "text": "",
    "size": 13,
    "anchor": "middle",

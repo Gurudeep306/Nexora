@@ -163,7 +163,7 @@
    "to": "nP9",
    "head": "end",
    "tone": "danger",
-   "curve": -0.2,
+   "curve": -0.4,
    "hidden": true
   },
   {
@@ -183,6 +183,7 @@
    "to": "nP2",
    "head": "end",
    "tone": "warning",
+   "curve": -0.75,
    "hidden": true
   },
   {

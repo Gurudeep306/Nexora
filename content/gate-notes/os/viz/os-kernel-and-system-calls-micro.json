@@ -5,7 +5,7 @@
  "height": 430,
  "narrow": {
   "width": 340,
-  "height": 396,
+  "height": 460,
   "below": 560
  },
  "intro": "Microkernel: only IPC/scheduling/VM/ISRs stay in the kernel; file system and drivers are user-space servers reached by messages. Then modules and the hybrid compromise.",
@@ -73,30 +73,29 @@
   {
    "id": "srv1",
    "type": "box",
-   "x": 280,
-   "y": 120,
-   "w": 170,
-   "h": 44,
+   "x": 400,
+   "y": 116,
+   "w": 180,
+   "h": 40,
    "label": "file-system server (user)",
    "tone": "info",
    "fill": "info",
    "mono": false,
    "size": 10,
    "narrow": {
-    "x": 180,
-    "y": 56,
+    "x": 10,
+    "y": 216,
     "w": 150,
-    "h": 40,
     "size": 9
    }
   },
   {
    "id": "srv2",
    "type": "box",
-   "x": 280,
-   "y": 176,
-   "w": 170,
-   "h": 44,
+   "x": 400,
+   "y": 180,
+   "w": 180,
+   "h": 40,
    "label": "device drivers (user)",
    "tone": "info",
    "fill": "info",
@@ -104,19 +103,18 @@
    "size": 10,
    "narrow": {
     "x": 180,
-    "y": 104,
+    "y": 216,
     "w": 150,
-    "h": 40,
     "size": 9
    }
   },
   {
    "id": "u",
    "type": "box",
-   "x": 500,
-   "y": 60,
+   "x": 420,
+   "y": 54,
    "w": 140,
-   "h": 44,
+   "h": 36,
    "label": "user app",
    "tone": "accent",
    "fill": "accent",
@@ -124,7 +122,7 @@
    "size": 10,
    "narrow": {
     "x": 180,
-    "y": 152,
+    "y": 56,
     "w": 150,
     "h": 34,
     "size": 9
@@ -167,16 +165,14 @@
    "to": "mk",
    "label": "reply",
    "tone": "warning",
-   "curve": -0.18
+   "curve": 0.18
   },
   {
    "id": "m4",
    "type": "arrow",
    "from": "mk",
    "to": "srv2",
-   "label": "message",
-   "tone": "warning",
-   "curve": -0.18
+   "tone": "warning"
   },
   {
    "id": "tb",
@@ -196,7 +192,7 @@
    "mono": true,
    "narrow": {
     "x": 10,
-    "y": 216,
+    "y": 280,
     "cellW": 106.6667,
     "cellH": 22
    }
@@ -213,7 +209,7 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "y": 366,
+    "y": 430,
     "size": 11
    }
   }

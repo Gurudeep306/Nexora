@@ -216,7 +216,7 @@ def trap():
     seq = syscall_sequence("read")
     ulines = ["#include <unistd.h>", "int main(void) {", "    char buf[10];",
               "    read(0, buf, 10);", "    ...", "}"]
-    klines = ["vector 128: sys_read", "save PC, PSW -> kernel stack", "dispatch table[nr]",
+    klines = ["vector 128: sys_read", "save PC, PSW on kstack", "dispatch table[nr]",
               "sys_read() { ... }", "iret"]
 
     def build(W):
@@ -224,15 +224,16 @@ def trap():
         if wide:
             els = [
                 T("ul", 20, 40, "user mode", 12, weight="bold"),
-                CODE("ucode", 20, 56, 230, 20, ulines, current=0, size=11),
-                N("cpu", 350, 120, 34, "CPU", "ink", "none", 12),
-                T("kl", 400, 40, "kernel mode", 12, weight="bold"),
-                CODE("kcode", 400, 56, 220, 20, klines, current=-1, size=11),
+                CODE("ucode", 20, 56, 210, 20, ulines, current=0, size=11),
+                # The CPU sits midway, with room on both sides for the trap and iret labels.
+                N("cpu", 315, 120, 30, "CPU", "ink", "none", 12),
+                T("kl", 420, 40, "kernel mode", 12, weight="bold"),
+                CODE("kcode", 420, 56, 200, 20, klines, current=-1, size=11),
                 AR("a1", "ucode", "cpu"),
                 AR("a2", "cpu", "kcode", "trap", "accent", curve=0.25),
                 AR("a3", "kcode", "cpu", "iret", "success", curve=-0.25),
                 ST("stk", 20, 220, 90, 22, [], cap=4, label="kernel stack"),
-                BITS("mb", 335, 190, "1", 30, labels=["mode bit"]),
+                BITS("mb", 300, 190, "1", 30, labels=["mode bit"]),
                 TB("seq", 250, 220, 123, 22, [["#", "step", "mode"]]),
                 T("note", W / 2, 470, "", 13, anchor="middle"),
             ]
@@ -443,11 +444,12 @@ def mono():
                 AR("t1", "u1", "mk", None, "accent", curve=0.2),
                 T("l2", m + lw + 30, 40, "layered", 13, weight="bold"),
                 B("u2", m + lw + 30, 56, lw, 34, "user app", "accent", "accent", False, 11),
-                B("l4", m + lw + 30, 100, lw, 30, "layer 4: user interface", "muted", "none", False, 10),
-                B("l3", m + lw + 30, 140, lw, 30, "layer 3: file system", "muted", "none", False, 10),
-                B("l2b", m + lw + 30, 180, lw, 30, "layer 2: memory mgmt", "muted", "none", False, 10),
+                # The layers leave a gutter on the right; the call runs down it, never through a name.
+                B("l4", m + lw + 30, 100, lw - 34, 30, "layer 4: user interface", "muted", "none", False, 10),
+                B("l3", m + lw + 30, 140, lw - 34, 30, "layer 3: file system", "muted", "none", False, 10),
+                B("l2b", m + lw + 30, 180, lw - 34, 30, "layer 2: memory mgmt", "muted", "none", False, 10),
                 B("l0", m + lw + 30, 220, lw, 30, "layer 0: hardware/kernel", "ink", "none", False, 10),
-                AR("t2", "u2", "l0", None, "info", curve=0.15),
+                AR("t2", [m + 2 * lw + 13, 92], [m + 2 * lw + 13, 218], None, "info"),
                 TB("cmp", m, 320, (W - 2 * m) / 3, 24, cmp_rows),
                 T("note", W / 2, 320 + 4 * 24 + 40, "", 13, anchor="middle"),
             ]
@@ -464,11 +466,11 @@ def mono():
                 AR("t1", "u1", "mk", None, "accent", curve=0.2),
                 T("l2", m, 224, "layered", 12, weight="bold"),
                 B("u2", m, 240, W - 2 * m, 26, "user app", "accent", "accent", False, 10),
-                B("l4", m, 274, W - 2 * m, 22, "layer 4: user interface", "muted", "none", False, 9),
-                B("l3", m, 302, W - 2 * m, 22, "layer 3: file system", "muted", "none", False, 9),
-                B("l2b", m, 330, W - 2 * m, 22, "layer 2: memory mgmt", "muted", "none", False, 9),
+                B("l4", m, 274, W - 2 * m - 30, 22, "layer 4: user interface", "muted", "none", False, 9),
+                B("l3", m, 302, W - 2 * m - 30, 22, "layer 3: file system", "muted", "none", False, 9),
+                B("l2b", m, 330, W - 2 * m - 30, 22, "layer 2: memory mgmt", "muted", "none", False, 9),
                 B("l0", m, 358, W - 2 * m, 22, "layer 0: hardware/kernel", "ink", "none", False, 9),
-                AR("t2", "u2", "l0", None, "info", curve=0.15),
+                AR("t2", [W - m - 14, 268], [W - m - 14, 356], None, "info"),
                 TB("cmp", m, 396, (W - 2 * m) / 3, 22, cmp_rows),
                 T("note", W / 2, 396 + 4 * 22 + 36, "", 11, anchor="middle"),
             ]
@@ -518,14 +520,15 @@ def micro():
                 B("mk", m, 60, 200, 160, "", "ink", "none", False, 12),
                 B("k1", m + 12, 104, 176, 30, "IPC + scheduling", "muted", "none", False, 10),
                 B("k2", m + 12, 142, 176, 30, "low-level VM + ISRs", "muted", "none", False, 10),
-                B("srv1", m + 260, 120, 170, 44, "file-system server (user)", "info", "info", False, 10),
-                B("srv2", m + 260, 176, 170, 44, "device drivers (user)", "info", "info", False, 10),
-                B("u", m + 480, 60, 140, 44, "user app", "accent", "accent", False, 10),
+                # Servers stand well clear of the kernel so the message and reply labels have room.
+                B("srv1", m + 380, 116, 180, 40, "file-system server (user)", "info", "info", False, 10),
+                B("srv2", m + 380, 180, 180, 40, "device drivers (user)", "info", "info", False, 10),
+                B("u", m + 400, 54, 140, 36, "user app", "accent", "accent", False, 10),
                 T("mkl", m, 40, "microkernel", 13, weight="bold"),
                 AR("m1", "u", "mk", None),
                 AR("m2", "mk", "srv1", "message", "warning", curve=0.18),
-                AR("m3", "srv1", "mk", "reply", "warning", curve=-0.18),
-                AR("m4", "mk", "srv2", "message", "warning", curve=-0.18),
+                AR("m3", "srv1", "mk", "reply", "warning", curve=0.18),
+                AR("m4", "mk", "srv2", None, "warning"),
                 TB("tb", m, 240, (W - 2 * m) / 3, 24, [rows[0]]),
                 T("note", W / 2, 240 + 5 * 24 + 40, "", 13, anchor="middle"),
             ]
@@ -535,18 +538,19 @@ def micro():
                 B("mk", m, 56, 150, 96, "", "ink", "none", False, 10),
                 B("k1", m + 8, 86, 134, 26, "IPC + scheduling", "muted", "none", False, 9),
                 B("k2", m + 8, 118, 134, 26, "low-level VM + ISRs", "muted", "none", False, 9),
-                B("srv1", 180, 56, 150, 40, "file-system server (user)", "info", "info", False, 9),
-                B("srv2", 180, 104, 150, 40, "device drivers (user)", "info", "info", False, 9),
-                B("u", 180, 152, 150, 34, "user app", "accent", "accent", False, 9),
+                # Servers below the kernel, the user app beside it.
+                B("srv1", m, 216, 150, 40, "file-system server (user)", "info", "info", False, 9),
+                B("srv2", 180, 216, 150, 40, "device drivers (user)", "info", "info", False, 9),
+                B("u", 180, 56, 150, 34, "user app", "accent", "accent", False, 9),
                 T("mkl", m, 40, "microkernel", 12, weight="bold"),
                 AR("m1", "u", "mk", None),
                 AR("m2", "mk", "srv1", "message", "warning", curve=0.18),
-                AR("m3", "srv1", "mk", "reply", "warning", curve=-0.18),
-                AR("m4", "mk", "srv2", "message", "warning", curve=-0.18),
-                TB("tb", m, 216, (W - 2 * m) / 3, 22, [rows[0]]),
-                T("note", W / 2, 216 + 5 * 22 + 40, "", 11, anchor="middle"),
+                AR("m3", "srv1", "mk", "reply", "warning", curve=0.18),
+                AR("m4", "mk", "srv2", None, "warning"),
+                TB("tb", m, 280, (W - 2 * m) / 3, 22, [rows[0]]),
+                T("note", W / 2, 280 + 5 * 22 + 40, "", 11, anchor="middle"),
             ]
-            h = 216 + 5 * 22 + 70
+            h = 280 + 5 * 22 + 70
         steps = [
             {"caption": "The opposite extreme of the monolithic kernel. Watch what stays inside the kernel (very little) and what moves out to user-space servers — and how they talk (messages, not calls).",
              "patches": [{"id": "note", "set": {"text": "watch what stays in the kernel"}}]},

@@ -120,7 +120,7 @@ export function FrameView({ frame, nested }: { frame: Frame; nested?: boolean })
     <div className={nested ? 'sc sc-stage-nested' : 'sc sc-stage'}>
       {showHeader && (
         <div className="sc-header">
-          <div className="sc-title">{frame.title || KIND_LABELS[frame.kind]}</div>
+          <div className="sc-title">{frame.title ? <Inline text={frame.title} /> : KIND_LABELS[frame.kind]}</div>
           {!nested && frame.title && <span className="sc-kind-tag">{KIND_LABELS[frame.kind]}</span>}
         </div>
       )}

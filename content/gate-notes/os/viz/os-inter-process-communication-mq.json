@@ -29,16 +29,18 @@
    "type": "queue",
    "x": 40,
    "y": 70,
-   "cell": 70,
+   "cell": 120,
    "items": [
-    "low (p1)",
-    "urgent (p9)"
+    "low p1",
+    "urgent p9"
    ],
    "mono": true,
    "cap": 4,
    "label": "queue",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "cell": 100,
+    "cap": 3
    }
   },
   {
@@ -92,7 +94,7 @@
      "id": "q",
      "set": {
       "items": [
-       "low (p1)"
+       "low p1"
       ],
       "highlight": []
      }
@@ -112,8 +114,8 @@
      "id": "q",
      "set": {
       "items": [
-       "low (p1)",
-       "urgent (p9)"
+       "low p1",
+       "urgent p9"
       ],
       "highlight": []
      }
@@ -133,7 +135,7 @@
      "id": "q",
      "set": {
       "items": [
-       "low (p1)"
+       "low p1"
       ],
       "highlight": []
      }
@@ -162,7 +164,7 @@
     {
      "id": "note",
      "set": {
-      "text": "receive → urgent (p9) first!"
+      "text": "receive → urgent p9 first!"
      }
     }
    ]
@@ -205,7 +207,7 @@
     {
      "id": "note",
      "set": {
-      "text": "receive → low (p1)"
+      "text": "receive → low p1"
      }
     }
    ]

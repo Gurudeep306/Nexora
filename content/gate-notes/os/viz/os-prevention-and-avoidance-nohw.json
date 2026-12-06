@@ -47,7 +47,7 @@
    "id": "free_R1",
    "type": "text",
    "x": 120.0,
-   "y": 132,
+   "y": 70,
    "text": "free 1",
    "size": 11,
    "anchor": "middle",
@@ -80,7 +80,7 @@
    "id": "free_R2",
    "type": "text",
    "x": 320.0,
-   "y": 132,
+   "y": 70,
    "text": "free 1",
    "size": 11,
    "anchor": "middle",
@@ -113,7 +113,7 @@
    "id": "free_R3",
    "type": "text",
    "x": 520.0,
-   "y": 132,
+   "y": 70,
    "text": "free 0",
    "size": 11,
    "anchor": "middle",
@@ -287,8 +287,8 @@
    "id": "chlab",
    "type": "text",
    "x": 334,
-   "y": 400,
-   "text": "only complete grants hold resources: 3 of 10 units (30%)",
+   "y": 392,
+   "text": "only complete grants hold resources:",
    "size": 11,
    "anchor": "start",
    "mono": false,
@@ -297,6 +297,22 @@
    "narrow": {
     "x": 12,
     "y": 492
+   }
+  },
+  {
+   "id": "chlab2",
+   "type": "text",
+   "x": 334,
+   "y": 408,
+   "text": "3 of 10 units (30%)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "y": 508
    }
   }
  ],

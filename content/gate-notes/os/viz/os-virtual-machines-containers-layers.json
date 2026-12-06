@@ -47,7 +47,7 @@
    "id": "gos",
    "type": "box",
    "x": 20,
-   "y": 108,
+   "y": 132,
    "w": 200,
    "h": 30,
    "label": "guest OS, ring 1",
@@ -97,7 +97,7 @@
    "id": "hos",
    "type": "box",
    "x": 340,
-   "y": 108,
+   "y": 132,
    "w": 200,
    "h": 30,
    "label": "host OS (type 2)",
@@ -114,7 +114,7 @@
    "id": "hw",
    "type": "box",
    "x": 220.0,
-   "y": 158,
+   "y": 206,
    "w": 200,
    "h": 30,
    "label": "physical hardware",
@@ -132,8 +132,7 @@
    "type": "arrow",
    "from": "app",
    "to": "gos",
-   "label": "syscall",
-   "curve": 0.25
+   "label": "syscall"
   },
   {
    "id": "a2",
@@ -148,10 +147,9 @@
   {
    "id": "a3",
    "type": "arrow",
-   "from": "vmm",
+   "from": "hos",
    "to": "hw",
-   "label": "real I/O",
-   "curve": -0.5
+   "label": "real I/O"
   },
   {
    "id": "a4",

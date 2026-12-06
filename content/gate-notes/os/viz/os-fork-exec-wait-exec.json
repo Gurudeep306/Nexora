@@ -36,9 +36,9 @@
    "type": "box",
    "x": 20,
    "y": 260,
-   "w": 285,
-   "h": 150,
-   "label": "child image BEFORE exec",
+   "w": 275,
+   "h": 110,
+   "label": "",
    "tone": "accent",
    "fill": "accent",
    "size": 12,
@@ -47,19 +47,47 @@
    }
   },
   {
+   "id": "bcap",
+   "type": "text",
+   "x": 20,
+   "y": 250,
+   "text": "child image BEFORE exec",
+   "size": 12,
+   "tone": "accent",
+   "weight": "bold",
+   "narrow": {
+    "y": 230
+   }
+  },
+  {
    "id": "after",
    "type": "box",
-   "x": 335,
+   "x": 345,
    "y": 260,
-   "w": 285,
-   "h": 150,
-   "label": "child image AFTER exec",
+   "w": 275,
+   "h": 110,
+   "label": "",
    "tone": "muted",
    "size": 12,
    "hidden": true,
    "narrow": {
     "x": 20,
     "y": 410
+   }
+  },
+  {
+   "id": "acap",
+   "type": "text",
+   "x": 345,
+   "y": 250,
+   "text": "child image AFTER exec",
+   "size": 12,
+   "tone": "accent",
+   "weight": "bold",
+   "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 400
    }
   },
   {
@@ -89,7 +117,7 @@
   {
    "id": "a1",
    "type": "text",
-   "x": 350,
+   "x": 360,
    "y": 300,
    "text": "pid 101 (UNCHANGED) · code: /bin/ls",
    "size": 11,
@@ -103,7 +131,7 @@
   {
    "id": "a2",
    "type": "text",
-   "x": 350,
+   "x": 360,
    "y": 322,
    "text": "fresh text/data/heap/stack · open fds KEPT",
    "size": 11,
@@ -199,6 +227,12 @@
      }
     },
     {
+     "id": "acap",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
      "id": "ar",
      "set": {
       "hidden": false
@@ -290,10 +324,22 @@
      }
     },
     {
+     "id": "bcap",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
      "id": "after",
      "set": {
       "tone": "success",
       "fill": "success"
+     }
+    },
+    {
+     "id": "acap",
+     "set": {
+      "tone": "success"
      }
     },
     {

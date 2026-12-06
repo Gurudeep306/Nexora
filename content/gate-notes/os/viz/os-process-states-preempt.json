@@ -231,10 +231,10 @@
   {
    "id": "l-wait-ready-l",
    "type": "text",
-   "x": 299.4484394279247,
-   "y": 207.40006516862974,
+   "x": 335.5515605720753,
+   "y": 155.59993483137026,
    "text": "event done",
-   "anchor": "end",
+   "anchor": "start",
    "size": 13,
    "tone": "muted",
    "narrow": {
@@ -318,9 +318,9 @@
    "to": "r-ready",
    "head": "end",
    "hidden": true,
-   "curve": -0.35,
+   "curve": 0.35,
    "narrow": {
-    "curve": -0.45
+    "curve": 0.45
    }
   },
   {

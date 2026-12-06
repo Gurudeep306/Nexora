@@ -98,7 +98,8 @@ def rag_row(rag_alloc, rag_claims, W, y_res=78, y_proc=236):
         x = pad + (W - 2 * pad) * (i + 0.5) / nr - rw / 2
         free = 1 if rag_alloc[r] is None else 0
         els.append(B(f"res_{r}", x, y_res, rw, 38, r, tone="subject", size=12 if wide else 11, mono=True))
-        els.append(T(f"free_{r}", x + rw / 2, y_res + 54, f"free {free}", size=11,
+        # The free count sits above its box: arrows leave from the bottom, so none cross it.
+        els.append(T(f"free_{r}", x + rw / 2, y_res - 8, f"free {free}", size=11,
                      anchor="middle", mono=True, tone="info"))
     pr = 19 if wide else 16
     for i, p in enumerate(procs):
@@ -185,9 +186,12 @@ def scene_nohw():
                     "bars": [{"label": "incremental", "value": 10, "tone": "warning"},
                              {"label": "all-or-nothing", "value": 3, "tone": "success"}]})
         if wide:
-            els.append(T("chlab", 20 + 300 + 14, 400, "only complete grants hold resources: 3 of 10 units (30%)", size=11, tone="muted"))
+            # Two lines beside the chart, so it fits the width.
+            els.append(T("chlab", 20 + 300 + 14, 392, "only complete grants hold resources:", size=11, tone="muted"))
+            els.append(T("chlab2", 20 + 300 + 14, 408, "3 of 10 units (30%)", size=11, tone="muted"))
         else:
-            els.append(T("chlab", 12, 364 + 110 + 18, "only complete grants hold resources: 3 of 10 units (30%)", size=11, tone="muted"))
+            els.append(T("chlab", 12, 364 + 110 + 18, "only complete grants hold resources:", size=11, tone="muted"))
+            els.append(T("chlab2", 12, 364 + 110 + 34, "3 of 10 units (30%)", size=11, tone="muted"))
         caps = [
             "P2 already holds R3 (solid arrow R3 to P2). R1 and R2 are free.",
             "Under the all-or-nothing rule, P1 must ask for ALL its resources at the start: dashed request arrows P1 to R1, R2, R3 appear.",
@@ -241,7 +245,8 @@ def scene_order():
         els.append(N("p", pad + (W - 2 * pad) * 0.3, 250, 19 if wide else 16, "P1"))
         els.append(N("q", pad + (W - 2 * pad) * 0.7, 250, 19 if wide else 16, "P2"))
         els.append(AR("hold", "r1", "p", tone="ink"))
-        els.append(T("holdlab", pad + (W - 2 * pad) * 0.3 + 26, 242, "holds R2 (#2)", size=11, tone="muted"))
+        # Under P1: its request arrows leave upward to both sides.
+        els.append(T("holdlab", pad + (W - 2 * pad) * 0.3, 250 + (19 if wide else 16) + 16, "holds R2 (#2)", size=11, tone="muted", anchor="middle"))
         for i, r in enumerate(["r2", "r3"]):
             els.append(AR(f"ok{i}", "p", r, tone="success", hidden=True))
         els.append(AR("bad0", "p", "r0", tone="danger", hidden=True))
@@ -390,8 +395,9 @@ def scene_waitdie():
             cx = pad + (W - 2 * pad) * f
             els.append(N(f"n{nm}", cx, 120, 20 if wide else 16, nm, size=12 if wide else 11))
             els.append(T(f"ts{nm}", cx, 92, f"TS={ts}", size=11, anchor="middle", mono=True, tone="info"))
-        els.append(T("axis", pad, 176, "older (smaller TS)", size=11, tone="muted"))
-        els.append(T("axis2", W - pad - 10, 176, "younger", size=11, tone="muted", anchor="end"))
+        # The age axis runs above the timestamps, clear of the arrows below the nodes.
+        els.append(T("axis", pad - 16 if wide else pad - 8, 66, "older (smaller TS)", size=11, tone="muted"))
+        els.append(T("axis2", W - pad + 10, 66, "younger", size=11, tone="muted", anchor="end"))
         els.append(B("R1", pad + (W - 2 * pad) * 0.12 - 30, 200, 60, 34, "R1", tone="subject", size=12, mono=True))
         els.append(B("R2", pad + (W - 2 * pad) * 0.5 - 30, 200, 60, 34, "R2", tone="subject", size=12, mono=True))
         els.append(AR("h1", "R1", "nP2"))
@@ -445,9 +451,9 @@ def scene_woundwait():
         els.append(B("R1", pad + (W - 2 * pad) * 0.88 - 30, 200, 60, 34, "R1", tone="subject", size=12, mono=True))
         els.append(AR("h1", "R1", "nP9"))
         els.append(AR("kill", "nP5", "nP9", tone="danger", hidden=True, label="wound", curve=0.25))
-        els.append(AR("kill2", "nP2", "nP9", tone="danger", hidden=True, curve=-0.2))
+        els.append(AR("kill2", "nP2", "nP9", tone="danger", hidden=True, curve=-0.4))
         els.append(AR("take", "R1", "nP2", tone="success", hidden=True, curve=-0.15))
-        els.append(AR("e1", "nP9", "nP2", tone="warning", hidden=True))
+        els.append(AR("e1", "nP9", "nP2", tone="warning", hidden=True, curve=-0.75))
         els.append(T("verdict", 20 if wide else 12, 268, "", size=13 if wide else 12, weight="bold"))
         els.append(T("note", 20 if wide else 12, 290, "", size=11, tone="muted"))
         caps = [

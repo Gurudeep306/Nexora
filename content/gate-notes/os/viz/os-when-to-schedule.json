@@ -116,7 +116,8 @@
    "from": "run",
    "to": "wait",
    "label": "① blocks",
-   "tone": "muted"
+   "tone": "muted",
+   "curve": -0.15
   },
   {
    "id": "a-iodone",
@@ -124,7 +125,8 @@
    "from": "wait",
    "to": "ready",
    "label": "③ I/O done",
-   "tone": "muted"
+   "tone": "muted",
+   "curve": -0.15
   },
   {
    "id": "a-exit",

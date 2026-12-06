@@ -114,12 +114,12 @@
   {
    "id": "addr",
    "type": "text",
-   "x": 420,
-   "y": 80,
+   "x": 390,
+   "y": 144,
    "text": "same virtual address 0x00005...",
    "size": 11,
    "tone": "info",
-   "mono": true,
+   "mono": false,
    "narrow": {
     "x": 20,
     "y": 250

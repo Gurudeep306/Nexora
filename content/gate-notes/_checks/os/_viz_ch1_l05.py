@@ -380,18 +380,23 @@ def exec_scene():
     def build(W):
         wide = W > 400
         els = [code_el(EXEC_CODE, W, y=50),
-               {"id": "before", "type": "box", "x": 20, "y": 260 if wide else 240, "w": 285, "h": 150,
-                "label": "child image BEFORE exec", "tone": "accent", "fill": "accent", "size": 12},
-               {"id": "after", "type": "box", "x": 335 if wide else 20, "y": 260 if wide else 410,
-                "w": 285, "h": 150, "label": "child image AFTER exec", "tone": "muted", "size": 12,
+               # Each box's name is a caption above it, so it never sits on the box's own lines.
+               {"id": "before", "type": "box", "x": 20, "y": 260 if wide else 240, "w": 275, "h": 110,
+                "label": "", "tone": "accent", "fill": "accent", "size": 12},
+               {"id": "bcap", "type": "text", "x": 20, "y": 250 if wide else 230, "text": "child image BEFORE exec",
+                "size": 12, "tone": "accent", "weight": "bold"},
+               {"id": "after", "type": "box", "x": 345 if wide else 20, "y": 260 if wide else 410,
+                "w": 275, "h": 110, "label": "", "tone": "muted", "size": 12,
                 "hidden": True},
+               {"id": "acap", "type": "text", "x": 345 if wide else 20, "y": 250 if wide else 400,
+                "text": "child image AFTER exec", "size": 12, "tone": "accent", "weight": "bold", "hidden": True},
                {"id": "b1", "type": "text", "x": 35, "y": 300 if wide else 280, "text": "pid 101 · code: parent program",
                 "size": 11, "tone": "ink"},
                {"id": "b2", "type": "text", "x": 35, "y": 322 if wide else 302, "text": "a = 0 · heap · stack · open fds",
                 "size": 11, "tone": "ink"},
-               {"id": "a1", "type": "text", "x": 350 if wide else 35, "y": 300 if wide else 450,
+               {"id": "a1", "type": "text", "x": 360 if wide else 35, "y": 300 if wide else 450,
                 "text": "pid 101 (UNCHANGED) · code: /bin/ls", "size": 11, "tone": "ink", "hidden": True},
-               {"id": "a2", "type": "text", "x": 350 if wide else 35, "y": 322 if wide else 472,
+               {"id": "a2", "type": "text", "x": 360 if wide else 35, "y": 322 if wide else 472,
                 "text": "fresh text/data/heap/stack · open fds KEPT", "size": 11, "tone": "ink", "hidden": True},
                {"id": "ar", "type": "arrow", "from": "before", "to": "after", "hidden": True,
                 "label": "exec"},
@@ -404,7 +409,7 @@ def exec_scene():
             step("execl(\"/bin/ls\", \"ls\", \"-l\", NULL) is a library wrapper over the execve system call. It takes the path and the argument list (NULL-terminated): argv = {\"ls\", \"-l\"}.",
                  [setp("code", current=2), setp("note", text="execl → execve syscall")]),
             step("The kernel loads /bin/ls over the child's address space: the old text, data, heap and stack are DISCARDED and replaced by the new program's image. The exec call itself never returns on success.",
-                 [setp("after", hidden=False, tone="accent", fill="accent"), setp("ar", hidden=False),
+                 [setp("after", hidden=False, tone="accent", fill="accent"), setp("acap", hidden=False), setp("ar", hidden=False),
                   setp("a1", hidden=False), setp("a2", hidden=False),
                   setp("note", text="image replaced")]),
             step("But the PROCESS is not replaced: the pid stays 101, the PCB stays, and the open file descriptors (stdin/stdout/stderr, sockets) survive — that is why the new program can still print to the same terminal.",
@@ -416,7 +421,7 @@ def exec_scene():
             step("Underneath them all is one system call: execve(path, argv, envp) — the only exec that is a syscall; the other five are C-library wrappers that build argv/envp and call it.",
                  [setp("code", current=2), setp("note", text="one syscall: execve")]),
             step("Summary: fork makes the copy, exec replaces the copy's image (same pid, same open files), and the parent's wait collects it. fork + exec + wait = every new program on Unix.",
-                 [setp("before", tone="muted"), setp("after", tone="success", fill="success"),
+                 [setp("before", tone="muted"), setp("bcap", tone="muted"), setp("after", tone="success", fill="success"), setp("acap", tone="success"),
                   setp("note", text="fork + exec + wait")]),
         ]
         return {"title": "exec replaces the program image, not the process",
@@ -434,7 +439,8 @@ def shell_cycle():
         if wide:
             pos = {"read": (110, 90), "fork": (330, 90), "exec": (520, 190), "wait": (330, 290), "child": (520, 90)}
         else:
-            pos = {"read": (170, 70), "fork": (170, 160), "exec": (170, 250), "wait": (170, 340), "child": (60, 160)}
+            # A loop: read → fork across the top, the child down the right, wait back up the left.
+            pos = {"read": (80, 80), "fork": (250, 80), "exec": (250, 300), "wait": (80, 300), "child": (250, 190)}
         labels = {"read": "read cmd", "fork": "fork()", "child": "child", "exec": "exec(cmd)",
                   "wait": "wait()"}
         els = []
@@ -442,8 +448,18 @@ def shell_cycle():
             els.append({"id": f"n-{k}", "type": "node", "cx": x, "cy": y, "r": 24 if wide else 20,
                         "label": k[:4] if k in ("read", "fork", "exec", "wait") else "C",
                         "size": 11, "tone": "muted"})
-            els.append({"id": f"t-{k}", "type": "text", "x": x + (0 if wide else 30), "y": y + 6,
-                        "text": labels[k], "anchor": "middle" if wide else "start", "size": 11, "tone": "muted"})
+            # The longer name sits beside its node, clear of the node's own label and the arrows.
+            r = 24 if wide else 20
+            if wide:
+                tx, ty, anchor = {"read": (x - r - 8, y + 4, "end"), "fork": (x, y - r - 10, "middle"),
+                                  "child": (x + r + 8, y + 4, "start"), "exec": (x + r + 8, y + 4, "start"),
+                                  "wait": (x, y + r + 18, "middle")}[k]
+            else:
+                tx, ty, anchor = {"read": (x, y - r - 10, "middle"), "fork": (x, y - r - 10, "middle"),
+                                  "child": (x + r + 8, y + 4, "start"), "exec": (x, y + r + 18, "middle"),
+                                  "wait": (x, y + r + 18, "middle")}[k]
+            els.append({"id": f"t-{k}", "type": "text", "x": tx, "y": ty,
+                        "text": labels[k], "anchor": anchor, "size": 11, "tone": "muted"})
         arrows = [("read", "fork", "a1", 0), ("fork", "child", "a2", 0), ("child", "exec", "a3", 0),
                   ("fork", "wait", "a4", 0.15), ("wait", "read", "a5", 0.2), ("exec", "read", "a6", -0.25)]
         for a, b, aid, cv in arrows:
@@ -708,7 +724,8 @@ def pyq_tree(n, year, options, answer, note):
         wide = W > 400
         els, _ = tree_elements(n, W)
         rows = [["option", "claims"]] + [[l, txt] for l, txt in options]
-        els.append({"id": "tb", "type": "table", "x": 380 if wide else 20, "y": 60 if wide else 430,
+        # Bottom right, under the right subtree: the tree's last level never reaches there.
+        els.append({"id": "tb", "type": "table", "x": 380 if wide else 20, "y": 300 if wide else 430,
                     "cellW": 120 if wide else 150, "cellH": 24, "rows": [rows[0]], "header": True})
         els.append(note_el(W, 460 if wide else 600))
         steps = tree_reveal_steps(t, None)

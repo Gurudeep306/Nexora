@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Swapping: roll A out, roll C in",
  "width": 640,
- "height": 260,
+ "height": 286,
  "narrow": {
   "width": 340,
-  "height": 397,
+  "height": 423,
   "below": 560
  },
  "intro": "Memory is 1000 KB: process A uses 300 KB, B uses 500 KB, and one hole of 200 KB is left. A new process C of 250 KB arrives. The largest hole (200 KB) is too small, so the OS swaps a victim out to disk first.",
@@ -30,14 +30,14 @@
    "id": "disk",
    "type": "box",
    "x": 16,
-   "y": 70,
+   "y": 96,
    "w": 210,
    "h": 44,
    "label": "disk (swap space): empty",
    "mono": true,
    "size": 12,
    "narrow": {
-    "y": 182,
+    "y": 208,
     "w": 180
    }
   },
@@ -45,7 +45,7 @@
    "id": "new",
    "type": "box",
    "x": 246,
-   "y": 70,
+   "y": 96,
    "w": 180,
    "h": 44,
    "label": "C arrives: 250 KB",
@@ -55,23 +55,11 @@
    "size": 12,
    "narrow": {
     "x": 16,
-    "y": 242
+    "y": 268
    }
   },
   {
    "id": "note",
-   "type": "text",
-   "x": 16,
-   "y": 200,
-   "text": "",
-   "size": 13,
-   "anchor": "start",
-   "narrow": {
-    "y": 332
-   }
-  },
-  {
-   "id": "note2",
    "type": "text",
    "x": 16,
    "y": 226,
@@ -80,6 +68,18 @@
    "anchor": "start",
    "narrow": {
     "y": 358
+   }
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 252,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "narrow": {
+    "y": 384
    }
   }
  ],

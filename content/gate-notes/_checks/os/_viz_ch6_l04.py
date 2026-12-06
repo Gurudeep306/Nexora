@@ -177,14 +177,16 @@ def layers():
         els = [
             T("gh", gx, 56, "GUEST (the VM)", 12 if wide else 11, weight="bold", tone="accent"),
             B("app", gx, 66, bw, 30, "guest applications", "ink", "none", False, 11),
-            B("gos", gx, 108, bw, 30, "guest OS, ring 1", "accent", "none", False, 11),
+            # Rows far enough apart for each arrow's word; the real I/O goes down
+            # through the host OS (type 2) to the hardware.
+            B("gos", gx, 132, bw, 30, "guest OS, ring 1", "accent", "none", False, 11),
             T("hh", hx, 56, "HOST", 12 if wide else 11, weight="bold", tone="info"),
             B("vmm", hx, 66, bw, 30, "hypervisor / VMM", "info", "none", False, 11),
-            B("hos", hx, 108, bw, 30, "host OS (type 2)", "muted", "none", False, 11),
-            B("hw", (W - bw) / 2, 158, bw, 30, "physical hardware", "muted", "none", False, 11),
-            AR("a1", "app", "gos", "syscall", None, False, 0.25),
+            B("hos", hx, 132, bw, 30, "host OS (type 2)", "muted", "none", False, 11),
+            B("hw", (W - bw) / 2, 206, bw, 30, "physical hardware", "muted", "none", False, 11),
+            AR("a1", "app", "gos", "syscall", None, False),
             AR("a2", "gos", "vmm", "TRAP", "danger", True, -0.3),
-            AR("a3", "vmm", "hw", "real I/O", None, False, -0.5),
+            AR("a3", "hos", "hw", "real I/O", None, False),
             AR("a4", "vmm", "gos", "resume", "success", True, 0.3),
             T("note", W / 2, h - 56, "", 13 if wide else 11, anchor="middle"),
             T("lbl", W / 2, h - 26, "the hypervisor mediates every sensitive operation", 11, anchor="middle", tone="muted"),
@@ -226,15 +228,17 @@ def trap_emulate():
         for i, n in enumerate(PROG):
             tag = "PRIV" if X86_LIKE_INSTRS[n][0] == "privileged" else (
                   "SENS-NP" if X86_LIKE_INSTRS[n][0] == "sensitive" else "")
-            code_lines.append(f"{i+1:2d} {n}" + (f" ;{tag}" if tag else ""))
-        h = 530 if wide else 590
+            code_lines.append(n + (f" ;{tag}" if tag else ""))  # the code box numbers its lines
+        # Wide: the results table beside the code, so the figure stays short enough to show full size.
+        h = 380 if wide else 610
         ncols = 4
-        cw = (W - 2 * m) / ncols
+        tx = 270 if wide else m
+        cw = (W - m - tx) / ncols if wide else (W - 2 * m) / ncols
         els = [
             T("h", m, 40, "guest program; guest OS at ring 1", 12 if wide else 11, weight="bold"),
-            CD("code", m, 56, 250 if wide else 240, 20, code_lines),
-            B("hv", (W - 90 if wide else W - 100), 56, 70, 110, "HYPER-\nVISOR", "muted", "none", False, 11),
-            TB("tb", m, 280 if wide else 320, cw, 22, [["#", "instr", "event", "cyc"]]),
+            CD("code", m, 56, 230 if wide else 240, 20, code_lines),
+            B("hv", (m if wide else W - 100), (282 if wide else 56), (230 if wide else 70), (52 if wide else 110), "HYPER-\nVISOR", "muted", "none", False, 11),
+            TB("tb", tx, 56 if wide else 320, cw, 22, [["#", "instr", "event", "cyc"]]),
             T("note", W / 2, h - 14, "", 13 if wide else 11, anchor="middle"),
         ]
         steps = [{"caption": f"The guest runs {res['n']} instructions. Innocuous ones (ADD, MOV) run natively; privileged (LGDT, HLT) trap; sensitive non-privileged (POPF, SGDT, PUSHF) fail silently.",
@@ -382,17 +386,18 @@ def vtx():
     def build(W):
         wide = W > 400
         m = 20 if wide else 10
-        code_lines = [f"{i+1:2d} {n}" for i, n in enumerate(PROG)]
-        h = 560 if wide else 620
+        code_lines = list(PROG)  # the code box numbers its lines
+        h = 510 if wide else 620
         cw = (W - 2 * m) / 4
         els = [
             T("h", m, 40, "VT-x: VMX root vs non-root", 12 if wide else 11, weight="bold"),
             CD("code", m, 56, 200 if wide else 180, 20, code_lines),
             B("root", (250 if wide else 200), 56, (W - 270 if wide else W - 220), 40, "VMX ROOT: hypervisor", "info", "none", False, 11),
-            B("nonroot", (250 if wide else 200), 118, (W - 270 if wide else W - 220), 40, "NON-ROOT: the guest", "accent", "none", False, 11),
+            B("nonroot", (250 if wide else 200), 160, (W - 270 if wide else W - 220), 40, "NON-ROOT: the guest", "accent", "none", False, 11),
             AR("a1", "nonroot", "root", "EXIT", "danger", False, 0.45),
             AR("a2", "root", "nonroot", "ENTRY", "success", False, -0.45),
-            TB("tb", m, 280 if wide else 320, cw, 22, [["#", "instr", "event", "cyc"]]),
+            # Wide: the table sits under the two mode boxes, beside the code.
+            TB("tb", 240 if wide else m, 222 if wide else 320, (W - m - 240) / 4 if wide else cw, 22, [["#", "instr", "event", "cyc"]]),
             T("note", W / 2, h - 14, "", 13 if wide else 11, anchor="middle"),
         ]
         steps = [{"caption": "VT-x (Intel) / AMD-V give the CPU two modes: VMX root (hypervisor, full privilege) and non-root (the whole guest). Guest state lives in a VMCS.",
@@ -650,8 +655,8 @@ def cgroup():
         cw = (W - 2 * m) / 4
         els = [
             T("h", m, 40, "cgroup cpu.max = 50000/100000 (50%)", 12 if wide else 11, weight="bold"),
-            GT("gt", m, 66, W - 2 * m, 46, 0, 400, bars(gantt, {"run": "success", "thr": "danger"}), label="4 periods x 100 ms"),
-            TB("tb", m, 150 if wide else 170, cw, 22, [["per", "want", "ran", "thr"]]),
+            GT("gt", m, 84, W - 2 * m, 46, 0, 400, bars(gantt, {"run": "success", "thr": "danger"}), label="4 periods x 100 ms"),
+            TB("tb", m, 168 if wide else 184, cw, 22, [["per", "want", "ran", "thr"]]),
             CH("ch", m, 260 if wide else 290, W - 2 * m, 100,
                [{"label": "got", "value": round(r["fraction"] * 100, 1), "tone": "success"},
                 {"label": "wanted", "value": 100, "tone": "muted"}],
