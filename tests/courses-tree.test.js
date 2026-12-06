@@ -1,0 +1,90 @@
+// The Courses tree (content/courses/_tree.json) is generated from the subject
+// maps, the written notes and the DSA syllabus by scripts/courses/build-tree.mjs.
+// These tests keep it current and check the shape the Courses page relies on.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const tree = JSON.parse(fs.readFileSync(path.join(root, "content/courses/_tree.json"), "utf8"));
+
+test("the courses tree is current with its sources", () => {
+  execFileSync(process.execPath, [path.join(root, "scripts/courses/build-tree.mjs"), "--check"], { stdio: "pipe" });
+});
+
+test("every subject map is in the tree, laid out, with chapters and lessons", () => {
+  const files = fs.readdirSync(path.join(root, "content/nexus")).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
+  assert.equal(tree.subjects.length, files.length);
+  for (const s of tree.subjects) {
+    assert.ok(Array.isArray(s.at) && s.at.length === 2, `${s.id} has a position`);
+    assert.ok(s.chapters.length > 0, `${s.id} has chapters`);
+    for (const c of s.chapters) {
+      assert.ok(Array.isArray(c.at), `${s.id}/${c.id} has a position`);
+      for (const l of c.lessons) assert.match(l.href, /^\/(learn|gate\/notes)\//, `${s.id}/${l.id} links somewhere real`);
+    }
+  }
+});
+
+test("links join real boxes, point forward and carry no shortcut", () => {
+  const ids = new Set(tree.subjects.map((s) => s.id));
+  const check = (nodes, edges, where) => {
+    const out = new Map([...nodes].map((n) => [n, []]));
+    for (const [a, b] of edges) {
+      assert.ok(nodes.has(a) && nodes.has(b), `${where}: ${a} → ${b} joins real boxes`);
+      out.get(a).push(b);
+    }
+    // No cycles, and no edge a→c when a→…→c exists another way (transitive reduction).
+    const reach = (from, to, skip) => {
+      const seen = new Set();
+      const stack = out.get(from).filter((x) => !(from === skip[0] && x === skip[1]));
+      while (stack.length) {
+        const n = stack.pop();
+        if (n === to) return true;
+        if (seen.has(n)) continue;
+        seen.add(n);
+        stack.push(...out.get(n));
+      }
+      return false;
+    };
+    for (const [a, b] of edges) {
+      assert.ok(!reach(b, a, [null, null]), `${where}: ${a} → ${b} is not part of a cycle`);
+      assert.ok(!reach(a, b, [a, b]), `${where}: ${a} → ${b} is not a shortcut`);
+    }
+  };
+  check(ids, tree.links, "subjects");
+  for (const s of tree.subjects) check(new Set(s.chapters.map((c) => c.id)), s.links, s.id);
+});
+
+test("written notes appear as written chapters in reading order", () => {
+  for (const id of ["os", "dl", "dm"]) {
+    const book = JSON.parse(fs.readFileSync(path.join(root, `src/gate/notes/${id}.json`), "utf8"));
+    const s = tree.subjects.find((x) => x.id === id);
+    const written = s.chapters.filter((c) => c.written).map((c) => c.id);
+    assert.deepEqual(written, book.chapters.map((c) => c.id), `${id} keeps the book's chapter order`);
+  }
+});
+
+test("GET /api/courses/tree serves the file with a cache tag", async () => {
+  const { createRequire } = await import("node:module");
+  const require = createRequire(import.meta.url);
+  const express = require("express");
+  const { createCoursesRouter } = require("../src/routes/courses.js");
+  const { freePort } = require("./helpers/free-port.js");
+  const app = express();
+  app.use(createCoursesRouter());
+  const port = await freePort();
+  const server = app.listen(port);
+  try {
+    const r = await fetch(`http://127.0.0.1:${port}/api/courses/tree`);
+    assert.equal(r.status, 200);
+    const body = await r.json();
+    assert.equal(body.subjects.length, tree.subjects.length);
+    const again = await fetch(`http://127.0.0.1:${port}/api/courses/tree`, { headers: { "If-None-Match": r.headers.get("etag") } });
+    assert.equal(again.status, 304);
+  } finally {
+    server.close();
+  }
+});

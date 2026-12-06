@@ -1,0 +1,95 @@
+/*
+  The Courses tree (docs/courses/PLAN.md §3): subjects → chapters → lessons with
+  their prerequisite links, laid out at build time (scripts/courses/build-tree.mjs)
+  and fetched from /api/courses/tree. Progress is merged in here, on the device:
+  a written chapter counts its finished lessons (done only when earned: read to
+  the end and the checks answered); any other chapter uses its zone's mastery
+  from the Nexus state. Nothing is ever locked: unfinished work is only fainter.
+*/
+import { useEffect, useMemo, useState } from 'react'
+import { useApi } from '@/hooks/useApi'
+import { api } from '@/lib/api'
+import { useAuth } from '@/context/AuthContext'
+import { progressOf, useNotesProgress } from '@/gate/notes/progress'
+import { cachedState, loadWeb } from '@/components/nexus/data'
+import type { NexusWebState } from '@/components/nexus/types'
+
+export type TreeLesson = { id: string; title: string; href: string; minutes?: number; pages?: number; pyq?: string[] }
+export type TreeChapter = { id: string; title: string; written: boolean; zone?: number; lessons: TreeLesson[]; at: [number, number] }
+export type TreeSubject = {
+  id: string
+  name: string
+  short?: string
+  stream: string
+  color?: string
+  gate?: boolean
+  at: [number, number]
+  lessons: number
+  written: number
+  size: { w: number; h: number }
+  links: [string, string][]
+  chapters: TreeChapter[]
+}
+export type CourseTree = {
+  version: number
+  box: { subject: { w: number; h: number }; chapter: { w: number; h: number } }
+  size: { w: number; h: number }
+  links: [string, string][]
+  streams: { id: string; name: string; hue: string }[]
+  subjects: TreeSubject[]
+}
+
+/** 0..1 for every chapter, and the subject's share of lessons finished. */
+export type SubjectProgress = { chapters: Record<string, number>; done: number; started: boolean }
+
+export function useCourseTree() {
+  return useApi<CourseTree>(() => api.get('/api/courses/tree'), [], { cacheKey: 'courses:tree' })
+}
+
+/** Is a notes lesson href (/gate/notes/<subject>/<lesson>)? → [subject, lesson]. */
+function notesKey(href: string): [string, string] | null {
+  const m = /^\/gate\/notes\/([^/]+)\/([^/?#]+)/.exec(href)
+  return m ? [m[1], m[2]] : null
+}
+
+export function useCourseProgress(tree: CourseTree | null): Record<string, SubjectProgress> {
+  const { user } = useAuth()
+  const notes = useNotesProgress('*')
+  const [state, setState] = useState<NexusWebState | null>(() => (user ? cachedState(user.username) : null))
+  useEffect(() => {
+    if (!user) return
+    let live = true
+    loadWeb(false)
+      .then(({ state: s }) => live && setState(s))
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [user])
+
+  return useMemo(() => {
+    const out: Record<string, SubjectProgress> = {}
+    if (!tree) return out
+    for (const s of tree.subjects) {
+      const zones = state?.state.subjects[s.id]?.zones ?? []
+      const chapters: Record<string, number> = {}
+      let weighted = 0
+      let total = 0
+      for (const c of s.chapters) {
+        let p = 0
+        const keys = c.lessons.map((l) => notesKey(l.href)).filter(Boolean) as [string, string][]
+        if (keys.length) p = keys.filter(([sub, les]) => progressOf(notes, sub, les).completed).length / keys.length
+        else if (c.zone) p = (zones[c.zone - 1]?.[2] ?? 0) / 100
+        chapters[c.id] = Math.max(0, Math.min(1, p))
+        weighted += chapters[c.id] * Math.max(1, c.lessons.length)
+        total += Math.max(1, c.lessons.length)
+      }
+      const done = total ? weighted / total : 0
+      out[s.id] = { chapters, done, started: done > 0 }
+    }
+    return out
+  }, [tree, notes, state])
+}
+
+/** Where a subject's page is (Courses folds Learn and Nexus in later phases). */
+export const subjectPage = (id: string) => (id === 'dsa' ? '/learn/dsa' : `/learn/${encodeURIComponent(id)}`)

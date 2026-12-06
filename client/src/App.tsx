@@ -39,6 +39,7 @@ const HostedPaperPage = lazy(pageLoaders.HostedPaperPage)
 const HostedResultsPage = lazy(pageLoaders.HostedResultsPage)
 const WorkshopPage = lazy(pageLoaders.WorkshopPage)
 const NexusPage = lazy(pageLoaders.NexusPage)
+const CoursesPage = lazy(pageLoaders.CoursesPage)
 const AnalyticsPage = lazy(pageLoaders.AnalyticsPage)
 const AchievementsPage = lazy(pageLoaders.AchievementsPage)
 const LearnPage = lazy(pageLoaders.LearnPage)
@@ -181,6 +182,7 @@ export default function App() {
             <Route path="/contests/:id/results" element={<HostedResultsPage />} />
             <Route path="/workshop" element={<WorkshopPage />} />
             <Route path="/nexus" element={<NexusPage />} />
+            <Route path="/courses" element={<CoursesPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/achievements" element={<AchievementsPage />} />
             {/* AI Lab was retired; AI courses live under Learn. Keep old links working. */}

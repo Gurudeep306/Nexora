@@ -44,6 +44,7 @@ const {
 const { createAuthRouter } = require("./routes/auth");
 const { createLearningRouter } = require("./routes/learning");
 const { createLearnRouter } = require("./routes/learn");
+const { createCoursesRouter } = require("./routes/courses");
 const { createGateRouter, loadGateBank } = require("./routes/gate");
 const { createGateMeRouter } = require("./routes/gate-me");
 const { createGateNotesRouter, loadGateNotes } = require("./routes/gate-notes");
@@ -3942,6 +3943,9 @@ app.get("/api/nexus/progress/:subject", async (req, res) => {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
 });
+
+// The Courses tree (/api/courses/tree) goes first, before the per-concept pages below.
+app.use(createCoursesRouter());
 
 app.get("/api/courses/:subject/:concept?", (req, res) => {
   const id = /^[a-z0-9][a-z0-9_-]{0,63}$/i;

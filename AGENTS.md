@@ -401,6 +401,17 @@ from a range, since test files run in parallel and a clash fails the run.
   the GATE notes or DSA chapters, each one click from the reader, never locked);
   Skills, Skill tree, Plan and Leaderboard are tabs. Link to a subject's home,
   not to `/gate/notes/<id>` or `/learn?tab=dsa` (that one redirects).
+- **Courses** (`/courses`, plan in `docs/courses/PLAN.md`): one map of every
+  subject → chapter → lesson. `scripts/courses/build-tree.mjs` (`npm run
+  courses:tree`) builds `content/courses/_tree.json` from the subject maps, the
+  written notes and the DSA syllabus; links come from real `requires` and
+  lesson prerequisites, cut by transitive reduction, laid out with dagre (MIT)
+  at build time; `tests/courses-tree.test.js` fails while it is stale. Served by
+  `GET /api/courses/tree`. The page (`pages/CoursesPage.tsx`,
+  `components/courses/`) draws it with React Flow on a bounded plane (boxes
+  drag but never leave it), each subject carrying its own small chapter web
+  (`MiniWeb`), lit as chapters are finished; never locked. The list view is the
+  same tree as an outline and the phone default.
 - **Voice and the Action Graph** (`client/src/voice/`, plan in
   `docs/voice/BLUEPRINT.md`): every site action lives in one registry. A page
   offers its own with `useVoiceAction({ id, title, say: { en, hi }, args, risk,
