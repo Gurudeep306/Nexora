@@ -6,7 +6,7 @@
 import { memo } from 'react'
 import { FONT, textWidth, type FrameLayout, type Rect } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
-import { refCell, type DrawBlock, type DrawTag, type DrawWire, type Picture } from './choreo.ts'
+import { dataCell, dotY, refCell, type DrawBlock, type DrawTag, type DrawWire, type Picture } from './choreo.ts'
 
 const show = (v: string | number | null) => (v === null ? '' : String(v))
 
@@ -51,26 +51,32 @@ function Record({ d }: { d: DrawBlock }) {
   const b = d.block
   const refs = b.fields.filter((f) => f.ref)
   const vals = b.fields.filter((f) => !f.ref)
-  const cell = refCell(b, { x: 0, y: 0, w: d.w, h: d.h }, refs[0]?.key ?? 'next')
-  const dataW = cell.x
+  const box = { x: 0, y: 0, w: d.w, h: d.h }
+  const data = dataCell(b, box)
+  const dataX = data.x + data.w / 2
+  const dataW = data.w
   const rx = 12
   return (
     <>
       <Face w={d.w} h={d.h} rx={rx} />
       {refs.map((f) => {
-        const c = refCell(b, { x: 0, y: 0, w: d.w, h: d.h }, f.key)
+        const c = refCell(b, box, f.key)
         const last = c.x + c.w >= d.w - 0.5
+        const first = c.x <= 0.5
         const path = last
           ? `M${c.x},1H${d.w - rx}Q${d.w - 1},1 ${d.w - 1},${rx}V${d.h - rx}Q${d.w - 1},${d.h - 1} ${d.w - rx},${d.h - 1}H${c.x}Z`
-          : `M${c.x},1H${c.x + c.w}V${d.h - 1}H${c.x}Z`
+          : first
+            ? `M${c.x + c.w},1H${rx}Q1,1 1,${rx}V${d.h - rx}Q1,${d.h - 1} ${rx},${d.h - 1}H${c.x + c.w}Z`
+            : `M${c.x},1H${c.x + c.w}V${d.h - 1}H${c.x}Z`
+        const oy = dotY(b, f.key, box)
         return (
           <g key={f.key}>
             <path className="nm-cell-field" d={path} />
             {f.label && <text className="nm-label" x={c.x + c.w / 2} y={16} textAnchor="middle">{f.label}</text>}
             {typeof f.value === 'string' ? (
-              <circle className="nm-origin" cx={c.x + c.w / 2} cy={c.h / 2 + 7} r={4} />
+              <circle className="nm-origin" cx={c.x + c.w / 2} cy={oy} r={4} />
             ) : (
-              <text className="nm-null" x={c.x + c.w / 2} y={c.h / 2 + 7} textAnchor="middle" dominantBaseline="central">NULL</text>
+              <text className="nm-null" x={c.x + c.w / 2} y={oy} textAnchor="middle" dominantBaseline="central">NULL</text>
             )}
           </g>
         )
@@ -79,8 +85,8 @@ function Record({ d }: { d: DrawBlock }) {
         const was = d.was?.fields.find((x) => x.key === f.key)
         return (
           <g key={f.key}>
-            {f.label && <text className="nm-label" x={dataW / 2} y={16} textAnchor="middle">{f.label}</text>}
-            <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={dataW / 2} y={d.h / 2 + 7} w={dataW - 14} />
+            {f.label && <text className="nm-label" x={dataX} y={16} textAnchor="middle">{f.label}</text>}
+            <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={dataX} y={d.h / 2 + 7} w={dataW - 14} />
           </g>
         )
       })}
@@ -251,7 +257,7 @@ function TagView({ t }: { t: DrawTag }) {
       <rect x={x} y={y} width={t.w} height={h} rx={7} />
       <path d={caret} />
       <text x={x + t.w / 2} y={y + h / 2 + 0.5} textAnchor="middle" dominantBaseline="central">
-        {t.name}
+        {t.label}
       </text>
     </g>
   )
@@ -293,11 +299,14 @@ export function Stage({ pic, view, label }: StageProps) {
           {t.text}
         </text>
       ))}
-      {pic.wires.map((w) => (
+      {pic.wires.filter((w) => !w.over).map((w) => (
         <WireView key={w.id + (w.drawn < 1 ? '~' : '')} w={w} />
       ))}
       {pic.blocks.map((d) => (
         <BlockView key={d.id} d={d} side={side(d.id)} capLeft={L.blocks[d.id]?.capLeft} />
+      ))}
+      {pic.wires.filter((w) => w.over).map((w) => (
+        <WireView key={w.id + (w.drawn < 1 ? '~' : '')} w={w} />
       ))}
       {pic.zones.map((z) => {
         // An open side (a group wrapping round the map's edge) runs past the edge without a line.
@@ -333,7 +342,9 @@ export function Stage({ pic, view, label }: StageProps) {
           </g>
         )
       })}
-      {pic.rules.map((r) => (
+      {pic.rules.map((r) => !r.label ? (
+        <line key={r.id} className="nm-tick" x1={r.x} x2={r.x} y1={r.y0} y2={r.y1} />
+      ) : (
         <g key={r.id} className="nm-rule">
           <line x1={r.x} x2={r.x} y1={r.y0} y2={r.y1} />
           <rect x={r.x - (textWidth(r.label, 11.5) + 12) / 2} y={r.y0 - 22} width={textWidth(r.label, 11.5) + 12} height={20} rx={6} />

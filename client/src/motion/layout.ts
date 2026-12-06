@@ -146,7 +146,7 @@ export function measureFrames(frames: Frame[]): Metrics {
   for (const f of lesson.frames)
     for (const s of f.structures) {
       cap[s.id] = Math.max(cap[s.id] ?? 0, (s.order ?? []).length)
-      if (s.spans) tmax[s.id] = Math.max(tmax[s.id] ?? 1, s.now ?? 0, ...Object.values(s.spans).map((x) => x.end))
+      if (s.spans) tmax[s.id] = Math.max(tmax[s.id] ?? 1, s.now ?? 0, ...Object.values(s.spans).map((x) => x.end), ...(s.ticks ?? []).map((k) => k.at))
     }
   for (const f of lesson.frames)
     for (const b of Object.values(f.blocks)) {
@@ -177,7 +177,7 @@ export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: 
   if (b.group === 'io') return { w: d, h: 44 }
   if (s?.kind === 'table') return { w: d, h: 40 }
   if (s?.kind === 'grid') return { w: d, h: Math.max(44, Math.min(d, 52)) }
-  if (b.shape === 'record') return { w: d + REF_W, h: RECORD_H }
+  if (b.shape === 'record') return { w: d + REF_W * Math.max(1, b.fields.filter((x) => x.ref).length), h: RECORD_H }
   if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
@@ -297,21 +297,44 @@ const array: Builder = (s, f, m, width) => {
   }
   const perRow = Math.max(1, Math.floor((width - 2 * pad + gap) / (w + gap)))
   const rows = Math.ceil(order.length / perRow)
-  const rowH = h + 22 + TAG_BAND + 8
+  // Bars: each cell grows upward by its value (heights read at a glance while sorting).
+  const bars = order.some((id) => id && f.blocks[id]?.level !== undefined)
+  const BAR = bars ? 96 : 0
+  const ranges = s.ranges ?? []
+  const labelled = ranges.some((g) => g.label)
+  const below = labelled ? 50 : ranges.length ? 6 : 0
+  const rowH = BAR + h + 22 + TAG_BAND + 8 + below
   const out: Placed[] = []
+  const cellX = (i: number) => pad + (i % perRow) * (w + gap)
+  const cellY = (i: number) => pad + Math.floor(i / perRow) * rowH + BAR
   order.forEach((id, i) => {
     if (!id || !f.blocks[id]) return
-    const r = Math.floor(i / perRow)
-    const c = i % perRow
-    out.push({ id, x: pad + c * (w + gap), y: pad + r * rowH, w, h, tagSide: 'bottom', enter: [0, -16] })
+    const lv = Math.max(0, Math.min(1, f.blocks[id].level ?? 0))
+    const extra = bars ? Math.round(lv * BAR) : 0
+    out.push({ id, x: cellX(i), y: cellY(i) - extra, w, h: h + extra, tagSide: 'bottom', enter: [0, -16] })
+  })
+  // Ranges: a bracket under the cells (on each row they cover), labelled once.
+  const zones: Zone[] = []
+  const marks: Mark[] = []
+  ranges.forEach((g, k) => {
+    const a = Math.max(0, Math.min(g.c0, g.c1))
+    const b = Math.min(order.length - 1, Math.max(g.c0, g.c1))
+    for (let i = a; i <= b; ) {
+      const end = Math.min(b, (Math.floor(i / perRow) + 1) * perRow - 1)
+      const inset = -4 - (k % 2) * 3
+      zones.push({ id: i === a ? g.id : `${g.id}~${i}`, tone: g.tone, x: cellX(i) + inset, y: cellY(i) - BAR + inset, w: cellX(end) - cellX(i) + w - 2 * inset, h: BAR + h - 2 * inset })
+      // Under the index numbers and pointer tags; two labels alternate lines so they never collide.
+      if (i === a && g.label) marks.push({ id: `${g.id}-l`, text: g.label, x: (cellX(i) + cellX(end) + w) / 2, y: cellY(i) + h + 70 + (k % 2) * 15, anchor: 'middle' })
+      i = end + 1
+    }
   })
   const cols = Math.min(order.length, perRow)
   const trays: Tray[] = []
   for (let r = 0; r < rows; r++) {
     const n = Math.min(perRow, order.length - r * perRow)
-    trays.push({ id: `${s.id}-tray${r}`, x: 0, y: r * rowH, w: 2 * pad + n * (w + gap) - gap, h: h + 2 * pad })
+    trays.push({ id: `${s.id}-tray${r}`, x: 0, y: r * rowH, w: 2 * pad + n * (w + gap) - gap, h: BAR + h + 2 * pad })
   }
-  return { blocks: out, trays, w: 2 * pad + cols * (w + gap) - gap, h: rows * rowH - 8 }
+  return { blocks: out, trays, w: 2 * pad + cols * (w + gap) - gap, h: rows * rowH - 8, zones, marks }
 }
 
 /** A stack: bottom up in an open tray; pushes drop in from above. */
@@ -352,9 +375,10 @@ const queue: Builder = (s, f, m, width) => {
 /** A tree: in-order columns for binary trees (sides kept), centred parents for others. */
 const tree: Builder = (s, f, m, width) => {
   const kids = s.children ?? {}
-  const root = s.root && f.blocks[s.root] ? s.root : null
+  const roots = (s.roots ?? (s.root ? [s.root] : [])).filter((r) => f.blocks[r])
+  const root = roots[0] ?? null
   if (!root) return { blocks: [], trays: [], w: 0, h: 0 }
-  const binary = Object.values(kids).every((k) => k.length <= 2)
+  const binary = s.binary ?? Object.values(kids).every((k) => k.length <= 2)
   const col = new Map<string, number>()
   const depth = new Map<string, number>()
   let next = 0
@@ -379,13 +403,17 @@ const tree: Builder = (s, f, m, width) => {
     col.set(id, (xs[0] + xs[xs.length - 1]) / 2)
     return col.get(id)!
   }
-  if (binary) walkBinary(root, 0)
-  else walkGeneral(root, 0)
+  roots.forEach((r, i) => {
+    if (i) next += 0.6
+    if (binary) walkBinary(r, 0)
+    else walkGeneral(r, 0)
+  })
   const { w, h } = size(f, m, s, root)
   const cols = Math.max(...col.values()) + 1
   const levels = Math.max(...depth.values()) + 1
   const sx = Math.max(w + 6, Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
-  const sy = h + 44
+  const notes = [...col.keys()].some((id) => f.blocks[id].under)
+  const sy = h + (notes ? 58 : 44)
   const out: Placed[] = [...col.keys()].map((id) => ({
     id,
     x: col.get(id)! * sx,
@@ -488,7 +516,9 @@ const grid: Builder = (s, f, m) => {
   const any = cells.flat().find((x) => x && f.blocks[x])
   if (!any) return { blocks: [], trays: [], w: 0, h: 0 }
   const { w, h } = size(f, m, s, any)
-  const gap = 4
+  // Arrows between cells (a DP table's dependencies) need room to show.
+  const arrows = Object.values(f.links).some((l) => f.blocks[l.from]?.of === s.id && f.blocks[l.to]?.of === s.id)
+  const gap = arrows || s.spaced ? 30 : 4
   const pad = 6
   const left = s.rows?.length ? Math.max(...s.rows.map((t) => textWidth(t, 12.5))) + 14 : 0
   const top = s.colHeads?.length ? 24 : 0
@@ -554,7 +584,12 @@ const timeline: Builder = (s, f, m, width) => {
   ].filter((x) => x.text !== '')
   const W = lw + 2 * pad + tmax * u
   const rules: Rule[] = s.now !== null && s.now !== undefined ? [{ id: `${s.id}-now`, x: lw + pad + s.now * u, y0: -6, y1: axisY - 12, label: `t = ${s.now}` }] : []
-  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: lw, y: 0, w: W - lw, h: lanes.length * laneH - 10 + 2 * pad }], w: W, h: axisY + 8, marks, rules }
+  // Reference marks: a thin rule with its name under the axis.
+  for (const tk of s.ticks ?? []) {
+    marks.push({ id: `${s.id}-k${tk.label}`, text: tk.label, x: lw + pad + tk.at * u, y: axisY + 16, anchor: 'middle' })
+    rules.push({ id: `${s.id}-r${tk.label}`, x: lw + pad + tk.at * u, y0: 2, y1: axisY - 12, label: '' })
+  }
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: lw, y: 0, w: W - lw, h: lanes.length * laneH - 10 + 2 * pad }], w: W, h: axisY + 8 + (s.ticks?.length ? 18 : 0), marks, rules }
 }
 
 /** A circuit: inputs, gates and outputs on a grid of columns (signal flows left to right). */

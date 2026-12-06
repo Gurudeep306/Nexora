@@ -48,6 +48,17 @@ export function wiresOf(f: Frame): Wire[] {
     for (const fl of b.fields)
       if (fl.ref && typeof fl.value === 'string' && f.blocks[fl.value])
         out.push({ id: `${b.id}.${fl.key}`, kind: 'ref', from: b.id, to: fl.value, directed: true, tone: fl.tone ?? (b.tone === 'active' || b.tone === 'focus' ? b.tone : 'base') })
+  // Tree edges come from the structure itself (parent → child), styled by `edgeStyle`.
+  const linked = new Set(Object.values(f.links).map((l) => `${l.from}>${l.to}`))
+  for (const s of f.structures) {
+    if (s.kind !== 'tree') continue
+    for (const [p, kids] of Object.entries(s.children ?? {}))
+      for (const c of kids) {
+        if (!c || !f.blocks[p] || !f.blocks[c] || linked.has(`${p}>${c}`)) continue
+        const st = s.edgeStyle?.[`${p}>${c}`]
+        out.push({ id: `${s.id}:${p}>${c}`, kind: 'link', from: p, to: c, directed: false, tone: st?.tone ?? 'base', label: st?.label })
+      }
+  }
   for (const l of Object.values(f.links))
     if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow })
   return out
@@ -56,12 +67,30 @@ export function wiresOf(f: Frame): Wire[] {
 /** Rectangle of a block's reference compartment (where its arrow starts). */
 export function refCell(b: Block, r: Rect, key: string): Rect {
   if (b.shape === 'record') {
-    const refs = b.fields.filter((f) => f.ref)
-    const k = refs.findIndex((f) => f.key === key)
     const w = refWidth
-    return { x: r.x + r.w - (refs.length - k) * w, y: r.y, w, h: r.h }
+    const lefts = b.fields.filter((f) => f.ref && f.left)
+    const rights = b.fields.filter((f) => f.ref && !f.left)
+    const l = lefts.findIndex((f) => f.key === key)
+    if (l >= 0) return { x: r.x + l * w, y: r.y, w, h: r.h }
+    const k = rights.findIndex((f) => f.key === key)
+    return { x: r.x + r.w - (rights.length - k) * w, y: r.y, w, h: r.h }
   }
   return r
+}
+
+/** The data compartment of a record (between its left and right reference compartments). */
+export function dataCell(b: Block, r: Rect): Rect {
+  const lefts = b.fields.filter((f) => f.ref && f.left).length
+  const rights = b.fields.filter((f) => f.ref && !f.left).length
+  return { x: r.x + lefts * refWidth, y: r.y, w: r.w - (lefts + rights) * refWidth, h: r.h }
+}
+
+/** Height of a reference's dot. With references on both sides, the two lines run apart (next above, prev below). */
+export function dotY(b: Block, key: string, r: Rect) {
+  if (b.shape !== 'record') return r.y + r.h / 2
+  const two = b.fields.some((f) => f.ref && f.left) && b.fields.some((f) => f.ref && !f.left)
+  if (!two) return r.y + r.h / 2 + 7
+  return r.y + r.h / 2 + (b.fields.find((f) => f.key === key)?.left ? 14 : 1)
 }
 
 export interface RoutedWire extends Wire {
@@ -69,6 +98,8 @@ export interface RoutedWire extends Wire {
   labelAt?: Pt
   /** Where this wire branches off a sibling from the same source (drawn as a dot). */
   junction?: Pt
+  /** Drawn over the blocks (a long move across a table: no clear path exists between touching cells). */
+  over?: boolean
 }
 
 /** Route every connector of a frame for the given block rectangles. */
@@ -102,6 +133,8 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
     const room = gx - left
     srcs.forEach((s, k) => lanes.set(`${s}>${gx}`, left + (room * (k + 1)) / (srcs.length + 1)))
   }
+  // Arcs over a row stack upward so two never share a height.
+  const arcs: { x0: number; x1: number; y: number }[] = []
   // Short, simple references first; long ones then find their way around them.
   const order = [...wires].sort((a, b) => dist(rects, a) - dist(rects, b))
   for (const w of order) {
@@ -113,14 +146,23 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
     if (w.kind === 'ref') {
       const key = w.id.slice(w.from.length + 1)
       const cell = refCell(ba, ra, key)
-      const dot: Pt = [cell.x + cell.w / 2, cell.y + cell.h / 2 + (ba.shape === 'record' ? 7 : 0)]
+      const dot: Pt = [cell.x + cell.w / 2, dotY(ba, key, ra)]
+      const leftRef = !!ba.fields.find((x) => x.key === key)?.left
       // A reference to the block straight ahead in its row is a plain line into the middle of its left side.
       const ahead = (x: Wire) => {
         const r0 = rects[x.from]
         const r1 = rects[x.to]
-        if (!r0 || !r1) return false
-        const yy = r0.y + r0.h / 2 + (f.blocks[x.from]?.shape === 'record' ? 7 : 0)
-        return r1.x > r0.x + r0.w + 2 * HEAD_LEN && yy > r1.y + 8 && yy < r1.y + r1.h - 8
+        const b0 = f.blocks[x.from]
+        if (!r0 || !r1 || !b0) return false
+        const k0 = x.id.slice(x.from.length + 1)
+        const yy = dotY(b0, k0, r0)
+        if (!(yy > r1.y + 8 && yy < r1.y + r1.h - 8)) return false
+        // A left compartment (prev) points straight back to the block just behind it.
+        if (b0.fields.find((q) => q.key === k0)?.left)
+          return r1.x + r1.w < r0.x - 2 * HEAD_LEN && !obstacles.some((o) => o !== r0 && o !== r1 && o.x + o.w > r1.x + r1.w && o.x < r0.x && yy > o.y && yy < o.y + o.h)
+        if (!(r1.x > r0.x + r0.w + 2 * HEAD_LEN)) return false
+        // Nothing may sit between them on that line.
+        return !obstacles.some((o) => o !== r0 && o !== r1 && o.x < r1.x && o.x + o.w > r0.x + r0.w && yy > o.y && yy < o.y + o.h)
       }
       const direct = ahead(w)
       // Others spread around the side's middle so heads never stack.
@@ -128,16 +170,23 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
       const taken0 = (incoming.get(w.to) ?? []).some((x) => x !== w && ahead(x))
       const k = same.indexOf(w)
       const shift = same.length > 1 || taken0 ? (k - (same.length - 1) / 2) * 14 + (taken0 ? 14 : 0) : 0
-      const ports = portsOf(rb, shift).filter((p) => p.side !== 'right')
+      const ports = portsOf(rb, shift).filter((p) => (leftRef ? p.side !== 'left' : p.side !== 'right'))
       // Leave through the right edge by default; through the top or bottom of the
       // reference compartment when the target is behind (a reversed link curls back).
       const vx = cell.x + cell.w - 13
-      const exits: Exit[] = [
-        { p: [ra.x + ra.w, dot[1]], out: 'right', via: [dot] },
-        { p: [vx, ra.y], out: 'top', cost: 40, via: [dot, [vx, dot[1]]] },
-        { p: [vx, ra.y + ra.h], out: 'bottom', cost: 40, via: [dot, [vx, dot[1]]] },
-      ]
-      const full = direct ? straightRef(dot, [rb.x - 1.5, dot[1]]) : routeOrtho(exits, ports, obstacles, taken)
+      const lx = cell.x + 13
+      const exits: Exit[] = leftRef
+        ? [
+            { p: [ra.x, dot[1]], out: 'left', via: [dot] },
+            { p: [lx, ra.y + ra.h], out: 'bottom', cost: 40, via: [dot, [lx, dot[1]]] },
+            { p: [lx, ra.y], out: 'top', cost: 40, via: [dot, [lx, dot[1]]] },
+          ]
+        : [
+            { p: [ra.x + ra.w, dot[1]], out: 'right', via: [dot] },
+            { p: [vx, ra.y], out: 'top', cost: 40, via: [dot, [vx, dot[1]]] },
+            { p: [vx, ra.y + ra.h], out: 'bottom', cost: 40, via: [dot, [vx, dot[1]]] },
+          ]
+      const full = direct ? straightRef(dot, [leftRef ? rb.x + rb.w + 1.5 : rb.x - 1.5, dot[1]]) : routeOrtho(exits, ports, obstacles, taken)
       taken.push(...tracksOf(full, w.from))
       out.push({ ...w, origin: dot, path: full })
     } else if (w.toPin !== undefined) {
@@ -156,6 +205,8 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
       path ??= routeOrtho([{ p: s0, out: 'right' }], [{ p: [rb.x + inset, py], side: 'left' }], obstacles, taken, w.from)
       taken.push(...tracksOf(path, w.from))
       out.push({ ...w, path })
+    } else if (cellKind(f, ba, bb)) {
+      out.push({ ...w, ...cellRoute(ra, rb, w, rects, obstacles, arcs) })
     } else if (w.from === w.to) {
       const path = selfLoop(ra, ba.shape === 'circle')
       out.push({ ...w, path, labelAt: [ra.x + ra.w / 2, ra.y - 40] })
@@ -186,7 +237,7 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
   for (const w of [...out].sort((a, b) => (a.from === a.to ? -1 : 0) - (b.from === b.to ? -1 : 0))) {
     if (!w.label || !w.labelAt) continue
     let best = w.labelAt
-    if (w.from !== w.to)
+    if (w.from !== w.to && clash(boxAt(best, w.label)))
       for (const k of [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8]) {
         const p = pointAt(w.path.pts, w.path.len * k).p
         if (!clash(boxAt(p, w.label))) {
@@ -210,6 +261,71 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
     }
   }
   return out
+}
+
+/** Both ends are cells of one array or grid (a move, a DP dependency). */
+function cellKind(f: Frame, a: Block, b: Block) {
+  if (a.of !== b.of) return null
+  const k = f.structures.find((s) => s.id === a.of)?.kind
+  return k === 'array' || k === 'grid' ? k : null
+}
+
+/**
+ * Arrows between cells of one array or table. Neighbours (a DP table's
+ * dependencies) get a short straight arrow through the gap; cells in one row
+ * get an arc over the row; anything else takes an orthogonal route, or, when
+ * the cells leave no path, an arc drawn over them.
+ */
+function cellRoute(ra: Rect, rb: Rect, w: Wire, rects: Record<string, Rect>, obstacles: Rect[], arcs: { x0: number; x1: number; y: number }[]): Omit<RoutedWire, keyof Wire> {
+  const others = Object.entries(rects)
+    .filter(([k]) => k !== w.from && k !== w.to)
+    .map(([, r]) => r)
+  const straight = routeStraight(ra, rb, false, false, 0, w.directed)
+  const label = (p: Path) => (w.label ? pointAt(p.pts, p.len / 2).p : undefined)
+  if (!others.some((r) => hits(straight.pts, r))) {
+    // A short arrow through the gap keeps its label beside it, in the gap, never on top of it.
+    const mid = pointAt(straight.pts, straight.len / 2).p
+    const lw = w.label ? textWidth(w.label, 12) + 12 : 0
+    const dx = straight.pts[straight.pts.length - 1][0] - straight.pts[0][0]
+    const side = Math.abs(dx) < 1 ? 1 : -Math.sign(dx)
+    return { path: straight, labelAt: w.label ? [mid[0] + side * (lw / 2 + 7), mid[1]] : undefined }
+  }
+  // Leave left of centre and land right of it, so a swap's two arcs never share a leg.
+  const sx = ra.x + ra.w / 2 - Math.min(8, ra.w / 6)
+  const tx = rb.x + rb.w / 2 + Math.min(8, rb.w / 6)
+  if (Math.abs(ra.y - rb.y) < 1) {
+    // One row: up from the source's top, across, down into the target's top.
+    const x0 = Math.min(sx, tx)
+    const x1 = Math.max(sx, tx)
+    const between = others.filter((r) => r.x + r.w > x0 && r.x < x1 && r.y < ra.y + ra.h && r.y + r.h > ra.y)
+    const top = Math.min(ra.y, rb.y, ...between.map((r) => r.y))
+    // Blocks above the row (a table's previous row): run in the gap under them.
+    const above = others.filter((r) => r.x + r.w > x0 - 4 && r.x < x1 + 4 && r.y + r.h <= top + 1)
+    const floor = above.length ? Math.max(...above.map((r) => r.y + r.h)) : -Infinity
+    let y = above.length && top - floor < 50 ? (top + floor) / 2 : top - 22
+    while (!above.length && arcs.some((a) => a.x0 < x1 + 6 && x0 < a.x1 + 6 && Math.abs(a.y - y) < 12)) y -= 12
+    arcs.push({ x0, x1, y })
+    const path = orthoPath([
+      [sx, ra.y - 1],
+      [sx, y],
+      [tx, y],
+      [tx, rb.y - 1.5],
+    ])
+    return { path, labelAt: w.label ? [(sx + tx) / 2, y] : undefined }
+  }
+  const ports = portsOf(rb)
+  const exits: Exit[] = [
+    { p: [sx, ra.y], out: 'top' },
+    { p: [sx, ra.y + ra.h], out: 'bottom' },
+    { p: [ra.x, ra.y + ra.h / 2], out: 'left' },
+    { p: [ra.x + ra.w, ra.y + ra.h / 2], out: 'right' },
+  ]
+  const ortho = routeOrtho(exits, ports, obstacles)
+  if (ortho.pts.length >= 2 && !others.some((r) => hits(ortho.pts, r))) return { path: ortho, labelAt: label(ortho) }
+  // No clear path between touching cells: a gentle arc over them, with a halo.
+  const bend = Math.min(60, Math.hypot(tx - sx, rb.y - ra.y) * 0.18)
+  const arc = routeStraight(ra, rb, false, false, ra.x <= rb.x ? -bend : bend, w.directed)
+  return { path: arc, labelAt: label(arc), over: true }
 }
 
 function onPath(p: Pt, pts: Pt[]) {
@@ -281,8 +397,9 @@ function selfLoop(r: Rect, round: boolean): Path {
 }
 
 function straightRef(a: Pt, b: Pt): Path {
-  const len = b[0] - a[0]
-  return { d: `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${(b[0] - HEAD_LEN + 1).toFixed(1)},${b[1].toFixed(1)}`, pts: [a, b], len }
+  const dir = Math.sign(b[0] - a[0]) || 1
+  const len = Math.abs(b[0] - a[0])
+  return { d: `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${(b[0] - dir * (HEAD_LEN - 1)).toFixed(1)},${b[1].toFixed(1)}`, pts: [a, b], len }
 }
 
 function dist(rects: Record<string, Rect>, w: Wire) {
@@ -305,7 +422,7 @@ export interface Beats {
 /** Same connector, same target (and, for a signal, same value). */
 const same = (a: Wire | undefined, b: Wire) => !!a && a.to === b.to && (!b.flow || a.tone === b.tone)
 
-const near = (a: Rect, b: Rect) => Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.w - b.w) < 0.5
+const near = (a: Rect, b: Rect) => Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.w - b.w) < 0.5 && Math.abs(a.h - b.h) < 0.5
 
 const sameValues = (a: Field[], b: Field[]) => a.length === b.length && a.every((f, i) => f.value === b[i].value && f.key === b[i].key)
 
@@ -395,6 +512,7 @@ export interface DrawWire extends RoutedWire {
 
 export interface DrawTag {
   name: string
+  label: string
   tone: Tone
   x: number
   y: number
@@ -425,11 +543,12 @@ export const tagWidth = (name: string) => Math.max(26, textWidth(name, FONT.tag,
 /** Tag anchors for every pointer of a frame, spread when several share a block. */
 export function tagSpots(f: Frame, rects: Record<string, Placed>) {
   const by = new Map<string, string[]>()
+  const text = new Map(f.pointers.map((p) => [p.name, p.label ?? p.name]))
   for (const p of f.pointers) if (p.to && rects[p.to]) by.set(p.to, [...(by.get(p.to) ?? []), p.name])
   const out = new Map<string, { x: number; y: number; side: Placed['tagSide']; w: number }>()
   for (const [id, names] of by) {
     const r = rects[id]
-    const ws = names.map(tagWidth)
+    const ws = names.map((n) => tagWidth(text.get(n) ?? n))
     const side = r.tagSide
     if (side === 'right') {
       let y = r.y + r.h / 2 - ((names.length - 1) * (TAG_H + 4)) / 2
@@ -472,14 +591,15 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       x = Number(x.toFixed(2))
       y = Number(y.toFixed(2))
       const w = lerp(ra.w, rb.w, mv)
+      const h = lerp(ra.h, rb.h, mv)
       const changed = new Set<string>()
       b.fields.forEach((f, i) => {
         const g = a.fields[i]
         if (!f.ref && (!g || g.value !== f.value)) changed.add(f.key)
       })
       const swap = changed.size ? easeOut(at) : 1
-      rects[id] = { ...rb, x, y, w }
-      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h: rb.h, opacity: 1, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
+      rects[id] = { ...rb, x, y, w, h }
+      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: 1, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
     } else if (a && ra && !b) {
       const k = easeOut(d)
       const [ex, ey] = ra.enter
@@ -546,9 +666,9 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     if (s0 && s1) {
       const same = q?.to === p?.to
       const k = same ? 1 : mv || (beats.move ? 0 : 1)
-      tags.push({ name, tone: p!.tone, x: lerp(s0.x, s1.x, k), y: lerp(s0.y, s1.y, k), side: k < 0.5 ? s0.side : s1.side, opacity: 1, w: s1.w })
-    } else if (s1) tags.push({ name, tone: p!.tone, ...s1, opacity: easeOut(at) })
-    else if (s0) tags.push({ name, tone: q!.tone, ...s0, opacity: 1 - easeOut(d || at) })
+      tags.push({ name, label: p!.label ?? name, tone: p!.tone, x: lerp(s0.x, s1.x, k), y: lerp(s0.y, s1.y, k), side: k < 0.5 ? s0.side : s1.side, opacity: 1, w: s1.w })
+    } else if (s1) tags.push({ name, label: p!.label ?? name, tone: p!.tone, ...s1, opacity: easeOut(at) })
+    else if (s0) tags.push({ name, label: q!.label ?? name, tone: q!.tone, ...s0, opacity: 1 - easeOut(d || at) })
   }
 
   // Shaded regions fade in (and out) with the attach and detach beats; one that changes shape morphs.

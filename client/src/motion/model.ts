@@ -22,6 +22,8 @@ export interface Field {
   value: string | number | null
   /** A reference draws an arrow from this compartment to the block it names. */
   ref?: boolean
+  /** Records: a reference compartment on the left of the data (a doubly linked list's `prev`). */
+  left?: boolean
   tone?: Tone
 }
 
@@ -49,6 +51,8 @@ export interface Block {
   gate?: GateKind
   /** Circuits: number of input pins. */
   pins?: number
+  /** Arrays drawn as bars: the value's height, 0–1 (sorting). */
+  level?: number
 }
 
 /** A drawn connection that is not a reference field: tree child, graph edge, chain link. */
@@ -67,7 +71,10 @@ export interface Link {
 
 /** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
 export interface Pointer {
+  /** Unique per frame (the identity a tag keeps as it glides). */
   name: string
+  /** Text on the tag when it differs from the name (two structures may each have an `i`). */
+  label?: string
   to: string | null
   tone: Tone
 }
@@ -110,6 +117,8 @@ export interface Structure {
   cells?: (string | null)[][]
   /** grid: column headers. */
   colHeads?: string[]
+  /** grid: keep room between cells for arrows in every frame (set by adapters when any frame has them). */
+  spaced?: boolean
   /** grid: shaded regions. */
   regions?: Region[]
   /** timeline: bar placement, in time units. */
@@ -122,6 +131,16 @@ export interface Structure {
   start?: string
   /** list: each placed record's fixed slot. Records keep their place (memory does not move); `tidy()` re-slots in chain order. */
   slots?: Record<string, number>
+  /** tree: several roots (a forest), drawn side by side. Overrides `root`. */
+  roots?: string[]
+  /** tree: force the binary layout (left/right kept) or the general one. */
+  binary?: boolean
+  /** tree: colour and label of the edge parent → child, keyed "parent>child". Edges are drawn from `children`. */
+  edgeStyle?: Record<string, { tone?: Tone; label?: string }>
+  /** array: shaded ranges over cells (a window, the part still to sort); uses r0 = r1 = 0 and c0..c1. */
+  ranges?: Region[]
+  /** timeline: labelled reference marks (a cost meter's n, n log n, n²). */
+  ticks?: { label: string; at: number }[]
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }

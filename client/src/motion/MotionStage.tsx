@@ -45,8 +45,8 @@ export interface MotionStageProps {
   speed?: number
   /** Spoken label for the picture. */
   label: string
-  /** Called once the change to `index` has finished playing. */
-  onSettled?: () => void
+  /** Called with the index once the change to it has finished playing (and when new frames arrive). */
+  onSettled?: (index: number) => void
   /** Largest width to use (the stage is centred). */
   maxWidth?: number
   className?: string
@@ -62,7 +62,9 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
   const [t, setT] = useState(1)
   const raf = useRef(0)
   const settled = useRef(onSettled)
-  settled.current = onSettled
+  useLayoutEffect(() => {
+    settled.current = onSettled
+  })
 
   const metrics = useMemo(() => measureFrames(frames), [frames])
   const W = Math.max(240, Math.min(maxWidth ?? Infinity, width) - 4)
@@ -98,7 +100,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
     if (!near || reduced || !layouts.length) {
       setFrom(step)
       setT(1)
-      settled.current?.()
+      settled.current?.(step)
       return
     }
     setFrom(prev)
@@ -109,12 +111,16 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
       const k = Math.min(1, (now - t0) / ms)
       setT(k)
       if (k < 1) raf.current = requestAnimationFrame(tick)
-      else settled.current?.()
+      else settled.current?.(step)
     }
     raf.current = requestAnimationFrame(tick)
   }, [step, shown, reduced, layouts, frames, speed])
 
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
+  // New frames (a new input) are at rest at once.
+  useEffect(() => {
+    settled.current?.(Math.max(0, Math.min(frames.length - 1, index)))
+  }, [frames]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const cache = useMemo(() => new Map<string, RoutedWire[]>(), [frames, W, from, shown]) // eslint-disable-line react-hooks/exhaustive-deps
   const pic = useMemo(() => {
@@ -124,7 +130,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
   }, [layouts, frames, from, shown, t, cache, n])
 
   return (
-    <div ref={wrapRef} className={className} style={{ display: 'flex', justifyContent: 'center', minWidth: 0 }}>
+    <div ref={wrapRef} className={`nm nm-embed${className ? ` ${className}` : ''}`} style={{ display: 'flex', justifyContent: 'center', minWidth: 0 }}>
       {pic && <Stage pic={pic} view={view} label={label} />}
     </div>
   )

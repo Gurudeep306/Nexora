@@ -6,12 +6,10 @@ import { ChevronLeft, ChevronRight, History, Maximize2, Minimize2, Pause, Play, 
 import { cn } from '@/lib/utils'
 import { tokenize } from './code'
 import type { Frame, Lang, Role, Structure } from './types'
-import { ArrayView } from './views/ArrayView'
-import { roleClass } from './views/format'
-import { GridView, MeterView, OutputView, QueueView, StackView, VarsView } from './views/Others'
-import { GraphView, HashView, ListView, TreeView } from './views/Linked'
-import { CallsView, MapView } from './views/MapCalls'
-import { ROLE_LABEL, StageContext, rolesIn, type StageInfo } from './views/stage'
+import { CallsView, OutputView, VarsView } from './views/Side'
+import { ROLE_LABEL, rolesIn } from './views/stage'
+import { MotionStage } from '@/motion/MotionStage'
+import { ROLE_TONE, SIDE_KINDS, traceFrames } from '@/motion/adapt/trace'
 import { registerScene, touchScene } from '@/voice/scene/active'
 import type { WhatIf } from '@/voice/scene/parse'
 import { normalize, sameWord } from '@/voice/actions/match'
@@ -19,7 +17,7 @@ import { EVENTS } from '@/voice/scene/parse'
 import { ALIASES } from '@/voice/scene/resolve'
 
 /*
- * The one animation player on the site. The DSA chapters (VizPlayer: an
+ * The trace player. The DSA chapters (VizPlayer: an
  * algorithm run on the learner's input) and the Solve page's dry run (the
  * student's own program run on a sample) both hand it recorded frames, so
  * every animation looks and behaves the same: the stage, the narrated step,
@@ -29,39 +27,13 @@ import { ALIASES } from '@/voice/scene/resolve'
  */
 
 
-export function StructureView({ s }: { s: Structure }) {
-  switch (s.kind) {
-    case 'array':
-      return <ArrayView s={s} />
-    case 'stack':
-      return <StackView s={s} />
-    case 'queue':
-      return <QueueView s={s} />
-    case 'grid':
-      return <GridView s={s} />
-    case 'vars':
-      return <VarsView s={s} />
-    case 'output':
-      return <OutputView s={s} />
-    case 'meter':
-      return <MeterView s={s} />
-    case 'list':
-      return <ListView s={s} />
-    case 'tree':
-      return <TreeView s={s} />
-    case 'graph':
-      return <GraphView s={s} />
-    case 'hash':
-      return <HashView s={s} />
-    case 'map':
-      return <MapView s={s} />
-    case 'calls':
-      return <CallsView s={s} />
-  }
+/** A panel beside the code: variables, output or the call stack (the stage is drawn by Nexora Motion). */
+export function SideView({ s }: { s: Structure }) {
+  if (s.kind === 'vars') return <VarsView s={s} />
+  if (s.kind === 'output') return <OutputView s={s} />
+  if (s.kind === 'calls') return <CallsView s={s} />
+  return null
 }
-
-/** Structures drawn beside the code rather than on the stage. */
-const SIDE = new Set<Structure['kind']>(['vars', 'output', 'calls'])
 
 /**
  * Code with its current lines lit. `hot` holds 0-based line indexes; the
@@ -199,7 +171,9 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
   const [speed, setSpeed] = useVizSpeed()
   const [focus, setFocus] = useState(false)
   const [log, setLog] = useState(false)
-  const [stageW, setStageW] = useState(760)
+  // The stage plays each change in beats; autoplay waits until it settles.
+  const [settledAt, setSettledAt] = useState(-1)
+  const motionFrames = useMemo(() => traceFrames(frames), [frames])
   // Scene Voice: predict mode stops before each step and asks for a guess.
   const [predict, setPredict] = useState(false)
   const [waiting, setWaiting] = useState(false)
@@ -247,24 +221,15 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
   }
 
   useEffect(() => {
-    if (!running || waiting) return
+    if (!running || waiting || settledAt !== at) return
     const t = window.setTimeout(() => {
       if (predict) {
         setPlaying(false)
         setWaiting(true)
       } else setIdx((i) => Math.min(i + 1, last))
-    }, 1000 / speed)
+    }, 700 / speed)
     return () => window.clearTimeout(t)
-  }, [running, at, last, speed, predict, waiting])
-
-  // Arrays size their cells to the stage, so a long array still fits a phone.
-  useLayoutEffect(() => {
-    const el = stageRef.current
-    if (!el) return
-    const ro = new ResizeObserver(([e]) => setStageW(Math.round(e.contentRect.width)))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [focus])
+  }, [running, at, last, speed, predict, waiting, settledAt])
 
   useEffect(() => {
     if (!focus) return
@@ -278,7 +243,6 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
     }
   }, [focus])
 
-  const stage: StageInfo = useMemo(() => ({ width: stageW, tick: at, prev: new Map((frames[at - 1]?.structures ?? []).map((s) => [s.id, s])) }), [stageW, at, frames])
 
   const go = (i: number) => {
     setTouched(true)
@@ -391,8 +355,8 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
     else if (e.key === 'f') setFocus((f) => !f)
   }
 
-  const onStage = frame?.structures.filter((s) => !SIDE.has(s.kind)) ?? []
-  const side = frame?.structures.filter((s) => SIDE.has(s.kind)) ?? []
+  const onStage = frame?.structures.filter((s) => !SIDE_KINDS.has(s.kind)) ?? []
+  const side = frame?.structures.filter((s) => SIDE_KINDS.has(s.kind)) ?? []
   // Call stack first, then variables, then output.
   side.sort((a, b) => ['calls', 'vars', 'output'].indexOf(a.kind) - ['calls', 'vars', 'output'].indexOf(b.kind))
   const roles = frame ? rolesIn(frame.structures) : []
@@ -432,18 +396,16 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
 
       <div className={cn('grid gap-0', focus ? 'xl:grid-cols-[minmax(0,1.55fr)_minmax(360px,1fr)]' : 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]')}>
         <div className="flex min-w-0 flex-col border-border lg:border-r">
-          <StageContext.Provider value={stage}>
-            {/* Wide animations scroll sideways, so the stage is a named group the keyboard can reach (a group, not a landmark: a lesson may show the same animation twice). */}
-            <div ref={stageRef} tabIndex={0} role="group" aria-label={`Animation: ${title}`} className={cn('viz-stage flex flex-1 flex-col justify-center gap-7 overflow-x-auto px-3 py-5 sm:px-4 sm:py-7', focus ? 'min-h-[48vh]' : 'min-h-[190px] sm:min-h-[250px]')}>
-              {error ? (
-                <p className="text-center text-[13px] text-state-error">{error}</p>
-              ) : onStage.length ? (
-                onStage.map((s) => <StructureView key={s.id} s={s} />)
-              ) : frame ? (
-                <p className="text-center text-[13px] text-text-muted">Nothing to draw on this step — see the variables beside it.</p>
-              ) : null}
-            </div>
-          </StageContext.Provider>
+          {/* Wide animations scale to fit, so the stage is a named group the keyboard can reach (a group, not a landmark: a lesson may show the same animation twice). */}
+          <div ref={stageRef} tabIndex={0} role="group" aria-label={`Animation: ${title}`} className={cn('viz-stage flex flex-1 flex-col justify-center px-3 py-5 sm:px-4 sm:py-7', focus ? 'min-h-[48vh]' : 'min-h-[190px] sm:min-h-[250px]')}>
+            {error ? (
+              <p className="text-center text-[13px] text-state-error">{error}</p>
+            ) : onStage.length ? (
+              <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} />
+            ) : frame ? (
+              <p className="text-center text-[13px] text-text-muted">Nothing to draw on this step — see the variables beside it.</p>
+            ) : null}
+          </div>
           {frame && (
             <div className="viz-note border-t border-border px-4 py-3">
               <div className="flex gap-3">
@@ -458,7 +420,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
                 <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 pl-10">
                   {roles.map((r) => (
                     <span key={r} className="inline-flex items-center gap-1.5 text-[11px] text-text-muted">
-                      <span className={cn('viz-legend-dot', roleClass(r))} /> {legend?.[r] ?? ROLE_LABEL[r]}
+                      <span className="nm-swatch" data-tone={ROLE_TONE[r]} /> {legend?.[r] ?? ROLE_LABEL[r]}
                     </span>
                   ))}
                 </div>
@@ -486,7 +448,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
           </div>
           {code(frame)}
           {side.map((s) => (
-            <StructureView key={s.id} s={s} />
+            <SideView key={s.id} s={s} />
           ))}
           {log && frames.length > 0 && (
             <div>
