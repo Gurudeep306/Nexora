@@ -60,7 +60,11 @@ export function YourPath({ focusTo, steps }: { focusTo?: string; steps: Step[] }
   const done = chapter ? chapter.lessons.filter((l) => lessonDone(l.href)).length : 0
   const next = chapter?.lessons.find((l) => !lessonDone(l.href)) ?? null
   const w = waiting.data
-  const plan = steps.slice(0, 3)
+  // When the first step is about this subject, it names the real next lesson
+  // (the older skill-based guess can point at a lesson already finished).
+  const plan = steps.slice(0, 3).map((st, i) =>
+    i === 0 && subject && next && subjectOf(st.to) === subject.id ? { line: `Next in ${subject.name}: ${next.title}.`, cta: 'Continue learning', to: next.href } : st,
+  )
 
   if (!subject && !plan.length && !w?.count) return null
   return (
