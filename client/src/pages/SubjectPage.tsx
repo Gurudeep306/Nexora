@@ -25,6 +25,7 @@ import { fmtMinutes, nextLesson, studyPlan } from '@/components/nexus/insights'
 import type { NodeInsight } from '@/components/nexus/NodeExtras'
 import { useToast } from '@/components/ui'
 import { subjectHref } from '@/components/nexus/course'
+import { SubjectWeb } from '@/components/courses/SubjectWeb'
 import { cachedState, cachedStructure, fetchNexusPath, fetchRoadmap, loadWeb, mergeWeb, nexusPathKey, ROADMAP_KEY } from '@/components/nexus/data'
 import type { CrossLink, NexusNode, NexusStatsResponse, NexusWebStructure } from '@/components/nexus/types'
 
@@ -487,6 +488,9 @@ export default function SubjectPage() {
           </div>
         </div>
       </header>
+
+      {/* The subject's own web of chapters (the same shape as on the Courses map), lit as you finish them. */}
+      <SubjectWeb subjectId={subject} />
 
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <Tabs
