@@ -95,6 +95,7 @@ function QuickChatGate() {
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
+const MotionLab = import.meta.env.DEV ? lazy(() => import('@/pages/motion/MotionLab')) : null
 
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
@@ -194,6 +195,7 @@ export default function App() {
           <Route path="/welcome" element={<RequireAuth><WelcomePage /></RequireAuth>} />
           <Route path="/" element={<LandingPage />} />
           {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
+          {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
           <Route path="/hive/*" element={<RequireAuth><HiveRoute /></RequireAuth>} />
           <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
             <Route path="/hub" element={<HubPage />} />

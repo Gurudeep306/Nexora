@@ -1,0 +1,143 @@
+/*
+  Nexora Motion: the scene model.
+
+  A lesson is a list of frames. A frame is a plain, serialisable picture of
+  the data at one moment: which blocks exist, what their fields hold, which
+  references point where, which named variables point at which block. Nothing
+  in a frame says where a block sits on screen: the layout engine places it
+  from the structure it belongs to (a list follows its `next` chain, a tree
+  its children, an array its slots), so the same lesson fits a phone and a
+  wide screen, and movement between frames is worked out, never authored.
+*/
+
+/** What a block's colour means. Colour is only ever state (docs/ui/premium.md). */
+export type Tone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted'
+
+/** One compartment of a block: a value, or a reference to another block. */
+export interface Field {
+  key: string
+  /** Small caption inside the compartment ("data", "next"). */
+  label?: string
+  /** Shown value. For a reference field, the id of the block it points at, or null. */
+  value: string | number | null
+  /** A reference draws an arrow from this compartment to the block it names. */
+  ref?: boolean
+  tone?: Tone
+}
+
+export type Shape = 'record' | 'cell' | 'circle'
+
+export interface Block {
+  id: string
+  /** The structure this block belongs to (layout and grouping). */
+  of: string
+  shape: Shape
+  fields: Field[]
+  /** Small mono caption above the block (an address or identifier). */
+  caption?: string
+  /** Caption under the block (array index, tree height…). */
+  under?: string
+  tone: Tone
+}
+
+/** A drawn connection that is not a reference field: tree child, graph edge, chain link. */
+export interface Link {
+  id: string
+  from: string
+  to: string
+  directed: boolean
+  label?: string
+  tone: Tone
+}
+
+/** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
+export interface Pointer {
+  name: string
+  to: string | null
+  tone: Tone
+}
+
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'free'
+
+export interface Structure {
+  id: string
+  kind: StructureKind
+  /** Shown above the structure ("Stack", "A[ ]"). */
+  title?: string
+  /** list: the first block. tree: the root. */
+  root?: string | null
+  /** array/stack/queue/hash: block ids in slot order (null = empty slot). */
+  order?: (string | null)[]
+  /** tree: children per block, [left, right] for a binary tree (null keeps the side). */
+  children?: Record<string, (string | null)[]>
+  /** graph: positions in grid units (columns, rows). */
+  at?: Record<string, [number, number]>
+  /** hash: chain head per bucket index. */
+  chains?: (string | null)[]
+  /** list: each placed record's fixed slot. Records keep their place (memory does not move); `tidy()` re-slots in chain order. */
+  slots?: Record<string, number>
+  /** list: records without a slot, shown floating under the row, beside the record they join. */
+  float?: Record<string, string | null>
+}
+
+export interface Note {
+  title: string
+  text?: string
+  /** 1-based line of the lesson's code to highlight. */
+  line?: number
+  /** Short status line, e.g. "found at index 3". */
+  result?: string
+}
+
+export interface Frame {
+  structures: Structure[]
+  blocks: Record<string, Block>
+  links: Record<string, Link>
+  pointers: Pointer[]
+  vars: Record<string, string>
+  note: Note
+}
+
+/** One adjustable input of a lesson (the inputs panel). */
+export interface InputSpec {
+  key: string
+  label: string
+  kind: 'numbers' | 'number' | 'text'
+  value: string
+  /** Plain-language limits shown under the field. */
+  hint?: string
+}
+
+export interface Lesson {
+  id: string
+  eyebrow: string
+  title: string
+  /** One line shown under the stage: how to read the picture. */
+  legend?: string
+  code?: { lang: string; lines: string[] }
+  frames: Frame[]
+  inputs?: InputSpec[]
+}
+
+/** A lesson that can be rebuilt from new inputs. */
+export interface LessonMaker {
+  id: string
+  eyebrow: string
+  title: string
+  /** One plain line for the gallery. */
+  blurb: string
+  inputs?: InputSpec[]
+  make: (inputs: Record<string, string>) => Lesson
+}
+
+export const TONES: Tone[] = ['base', 'active', 'focus', 'done', 'warn', 'error', 'muted']
+
+/** Parse "5, 2, 9" into numbers; throws a plain-language error. */
+export function parseNumbers(text: string, { min = 1, max = 10 } = {}): number[] {
+  const parts = text.split(/[\s,]+/).filter(Boolean)
+  const nums = parts.map(Number)
+  if (nums.some((n) => !Number.isFinite(n))) throw new Error('Use numbers separated by commas.')
+  if (nums.length < min) throw new Error(`Give at least ${min} number${min === 1 ? '' : 's'}.`)
+  if (nums.length > max) throw new Error(`Give at most ${max} numbers.`)
+  return nums
+}
