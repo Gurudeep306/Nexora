@@ -42,6 +42,7 @@ import { Bookshelf } from '@/components/today/Bookshelf'
 import { ForYou, type TodayPicks } from '@/components/today/ForYou'
 import { LiveFigure } from '@/components/today/LiveFigure'
 import { Discover } from '@/components/today/Discover'
+import { YourPath } from '@/components/today/YourPath'
 import { CountUp, LEVELS } from '@/components/landing/motifs'
 import { useNotesProgress } from '@/gate/notes/progress'
 import { discoverPool } from '@/lib/discover'
@@ -410,6 +411,9 @@ export default function HubPage() {
               </div>
             )}
           </section>
+
+          {/* Your path: the subject's own web, the chapter, today's plan, GATE questions waiting. */}
+          <YourPath focusTo={activeFocus?.to} steps={steps} />
 
           {/* 4-Card Live Telemetry Strip */}
           <BlurFade inView delay={0.05}>

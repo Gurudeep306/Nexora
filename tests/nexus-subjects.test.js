@@ -361,7 +361,7 @@ test('GET /api/nexus/content: DL lessons with their sections, examples, animatio
   assert.ok(dl.body.summary && dl.body.topics.length >= 3);
   const lesson = dl.body.lessons[0];
   assert.equal(lesson.id, 'place-value');
-  assert.match(lesson.href, /^\/gate\/notes\/dl\/place-value$/);
+  assert.match(lesson.href, /^\/courses\/dl\/place-value$/);
   assert.ok(lesson.sections.length >= 3 && lesson.sections.every((x) => x.href.startsWith(`${lesson.href}#n-`)));
   assert.ok(!lesson.sections.some((x) => /^where this fits/i.test(x.title)), 'generic headings left out');
   assert.ok(lesson.examples > 0 && lesson.animations > 0 && lesson.practice > 0);

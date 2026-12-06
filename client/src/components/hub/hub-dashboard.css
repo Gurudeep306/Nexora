@@ -688,3 +688,125 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ── Your path (Courses plan §7): the subject's own web, the chapter, today, GATE waiting ── */
+.yp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background-color: var(--color-bg-surface);
+}
+@media (min-width: 900px) {
+  .yp {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 28px;
+  }
+}
+.yp-web-figure {
+  display: block;
+  margin: 8px 0 10px;
+  border-radius: 14px;
+  padding: 6px;
+  background: color-mix(in oklab, var(--color-text-primary) 4%, transparent);
+}
+.yp-web-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.yp-chapter {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+}
+.yp-chapter-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yp-chapter-meta {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+.yp-bar {
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+  overflow: hidden;
+}
+.yp-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent-brand);
+}
+.yp-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.yp-side {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.yp-plan {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.yp-plan li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.yp-plan-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: color-mix(in oklab, var(--color-text-primary) 7%, transparent);
+}
+.yp-plan-go {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent-brand);
+}
+.yp-waiting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
+}
+.yp-waiting strong {
+  color: var(--color-text-primary);
+}
+.yp-waiting:hover {
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
+}

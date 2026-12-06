@@ -432,6 +432,42 @@ function createGateNotesRouter() {
 
   /* ── Per-user study state ── */
 
+  /*
+    Past GATE questions waiting for you (Courses plan §7): the questions linked to
+    the lessons you have finished that you have not tried yet. Two plain queries,
+    never a join (the stores may be separate databases).
+  */
+  router.get("/api/gate/me/waiting", auth, wrap(async (req, res) => {
+    const user = req.sessionUser.username;
+    const done = await all(
+      "SELECT subject, lesson, updated_at FROM gate_notes_progress WHERE username=? AND completed=1 ORDER BY updated_at DESC LIMIT 500",
+      [user],
+    );
+    const links = []; // { id, subject, lesson, lessonTitle }
+    const seen = new Set();
+    for (const r of done) {
+      const s = subjectFor(req, r.subject);
+      const l = s?.lessons.get(r.lesson)?.lesson;
+      if (!l) continue;
+      for (const q of l.pyqLinks || []) {
+        if (seen.has(q.id)) continue;
+        seen.add(q.id);
+        links.push({ id: q.id, year: q.year ?? null, subject: r.subject, lesson: r.lesson, lessonTitle: l.title });
+      }
+    }
+    const tried = new Set();
+    for (let i = 0; i < links.length; i += 200) {
+      const ids = links.slice(i, i + 200).map((x) => x.id);
+      const rows = await all(
+        `SELECT DISTINCT question_id FROM gate_attempts WHERE username=? AND question_id IN (${ids.map(() => "?").join(",")})`,
+        [user, ...ids],
+      );
+      for (const row of rows) tried.add(row.question_id);
+    }
+    const waiting = links.filter((x) => !tried.has(x.id));
+    res.json({ ok: true, lessons: done.length, total: links.length, count: waiting.length, items: waiting.slice(0, 8) });
+  }));
+
   router.get("/api/gate/me/notes-progress", auth, wrap(async (req, res) => {
     const subject = typeof req.query.subject === "string" && req.query.subject ? req.query.subject : null;
     const rows = await all(
