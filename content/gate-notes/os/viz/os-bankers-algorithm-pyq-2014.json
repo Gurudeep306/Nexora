@@ -5,7 +5,7 @@
  "height": 436.66666666666663,
  "narrow": {
   "width": 340,
-  "height": 1236.0,
+  "height": 618.0,
   "below": 560
  },
  "intro": "Allocation and Max are given; Available is (3,2,2) and the state is safe. REQ1: P0 asks (0,0,2). REQ2: P1 asks (2,0,0). Test each with the request algorithm.",
@@ -38,8 +38,9 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 158,
-    "size": 15
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -55,9 +56,10 @@
    "size": 16,
    "mono": true,
    "narrow": {
-    "x": 184,
-    "w": 158,
-    "size": 15
+    "x": 175.0,
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -69,7 +71,7 @@
    "size": 16,
    "narrow": {
     "x": 14,
-    "y": 1110.0,
+    "y": 492.0,
     "size": 14
    }
   },
@@ -82,7 +84,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
+    "x": 14.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -122,8 +125,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "cell": 78.0
+    "x": 14.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -135,8 +139,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 434.0,
+    "x": 176.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -176,9 +180,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 442.0,
-    "cell": 78.0
+    "x": 176.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -190,8 +194,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 776.0,
+    "x": 14.0,
+    "y": 312.0,
     "size": 15
    }
   },
@@ -231,9 +235,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 784.0,
-    "cell": 78.0
+    "x": 14.0,
+    "y": 320.0,
+    "cell": 37.5
    }
   },
   {
@@ -248,7 +252,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 1140.0,
+    "y": 522.0,
     "cell": 46
    }
   },
@@ -262,7 +266,7 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 1196.0,
+    "y": 578.0,
     "size": 14
    }
   }

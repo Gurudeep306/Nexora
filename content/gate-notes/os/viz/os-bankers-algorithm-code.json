@@ -5,7 +5,7 @@
  "height": 672,
  "narrow": {
   "width": 340,
-  "height": 672,
+  "height": 590,
   "below": 560
  },
  "intro": "The same algorithm as a small C program: compute Available and Need, then repeatedly pick an unfinished process whose Need fits in Work, add its Allocation back, until all finish (SAFE) or none can be picked (UNSAFE). The program is compiled and run for real; its output appears line by line.",
@@ -36,28 +36,31 @@
     "#include <stdbool.h>",
     "/* Banker's safety check */",
     "int main(void) {",
-    "    int alloc[3][2] = {{0,1},{2,0},{3,0}};",
-    "    int maxd[3][2] = {{7,5},{3,2},{6,4}};",
-    "    int total[2] = {7,5};",
-    "    int avail[2], need[3][2], work[2];",
-    "    bool finish[3] = {false};",
-    "    for j: avail[j] = total[j]-sum alloc;",
-    "    for i,j: need[i][j] = maxd-alloc;",
-    "    work = avail;",
-    "    for (k = 0; k < 3; k++) {",
-    "        pick i: !finish[i] && need[i]<=work;",
-    "        if none: print \"UNSAFE\"; return;",
-    "        work += alloc[pick]; finish[pick]=1;",
-    "    }",
-    "    printf(\"SAFE: all can finish\");",
+    "  int alloc[3][2]={{0,1},{2,0},{3,0}};",
+    "  int maxd[3][2]={{7,5},{3,2},{6,4}};",
+    "  int total[2] = {7,5};",
+    "  int avail[2], need[3][2], work[2];",
+    "  bool finish[3] = {false};",
+    "  for j: avail[j]=total[j]-sum alloc;",
+    "  for i,j: need[i][j] = maxd-alloc;",
+    "  work = avail;",
+    "  for (k = 0; k < 3; k++) {",
+    "    pick i: !finish[i]&&need[i]<=work;",
+    "    if none: print \"UNSAFE\"; return;",
+    "    work+=alloc[pick]; finish[pick]=1;",
+    "  }",
+    "  printf(\"SAFE: all can finish\");",
     "}"
    ],
    "current": 0,
-   "numbers": true,
+   "numbers": false,
    "size": 19,
    "narrow": {
-    "x": 14,
-    "w": 312
+    "x": 10,
+    "y": 60,
+    "w": 320,
+    "lineH": 21,
+    "size": 13
    }
   },
   {
@@ -72,7 +75,8 @@
    "hidden": true,
    "narrow": {
     "x": 14,
-    "size": 15
+    "y": 481,
+    "size": 13
    }
   },
   {
@@ -87,7 +91,8 @@
    "hidden": true,
    "narrow": {
     "x": 14,
-    "size": 15
+    "y": 500,
+    "size": 13
    }
   },
   {
@@ -102,7 +107,8 @@
    "hidden": true,
    "narrow": {
     "x": 14,
-    "size": 15
+    "y": 519,
+    "size": 13
    }
   },
   {
@@ -117,7 +123,8 @@
    "hidden": true,
    "narrow": {
     "x": 14,
-    "size": 15
+    "y": 538,
+    "size": 13
    }
   },
   {
@@ -132,7 +139,8 @@
    "hidden": true,
    "narrow": {
     "x": 14,
-    "size": 15
+    "y": 557,
+    "size": 13
    }
   }
  ],

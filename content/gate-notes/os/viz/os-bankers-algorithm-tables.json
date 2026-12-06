@@ -5,7 +5,7 @@
  "height": 486.0,
  "narrow": {
   "width": 340,
-  "height": 1662.0,
+  "height": 718.0,
   "below": 560
  },
  "intro": "A system with 5 processes P0–P4 and 3 resource types A, B, C (10, 6 and 8 instances in total). The kernel keeps Allocation (what each process holds) and Max (what each declared it may ever need); Available = Total − all allocations, and Need = Max − Allocation is computed on the fly, never stored.",
@@ -37,8 +37,9 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 158,
-    "size": 15
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -54,9 +55,10 @@
    "size": 16,
    "mono": true,
    "narrow": {
-    "x": 184,
-    "w": 158,
-    "size": 15
+    "x": 175.0,
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -68,7 +70,7 @@
    "size": 16,
    "narrow": {
     "x": 14,
-    "y": 1586.0,
+    "y": 642.0,
     "size": 14
    }
   },
@@ -81,7 +83,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
+    "x": 14.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -133,8 +136,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "cell": 78.0
+    "x": 14.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -146,8 +150,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 598.0,
+    "x": 176.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -199,9 +203,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 606.0,
-    "cell": 78.0
+    "x": 176.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -213,8 +217,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 1096.0,
+    "x": 14.0,
+    "y": 387.0,
     "size": 15
    }
   },
@@ -266,9 +270,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 1104.0,
-    "cell": 78.0
+    "x": 14.0,
+    "y": 395.0,
+    "cell": 37.5
    }
   },
   {
@@ -281,7 +285,7 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 1618.0,
+    "y": 674.0,
     "size": 14
    }
   }

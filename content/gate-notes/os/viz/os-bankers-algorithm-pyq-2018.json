@@ -5,7 +5,7 @@
  "height": 484.3333333333333,
  "narrow": {
   "width": 340,
-  "height": 1470.0,
+  "height": 693.0,
   "below": 560
  },
  "intro": "Four processes, resources E, F, G; 3 instances of E and 3 of F are the only ones available (Available = (3,3,0)). Run the safety algorithm on Need.",
@@ -38,8 +38,9 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 158,
-    "size": 15
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -55,9 +56,10 @@
    "size": 16,
    "mono": true,
    "narrow": {
-    "x": 184,
-    "w": 158,
-    "size": 15
+    "x": 175.0,
+    "y": 70,
+    "w": 151.0,
+    "size": 13
    }
   },
   {
@@ -69,7 +71,7 @@
    "size": 16,
    "narrow": {
     "x": 14,
-    "y": 1344.0,
+    "y": 567.0,
     "size": 14
    }
   },
@@ -82,7 +84,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
+    "x": 14.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -128,8 +131,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "cell": 78.0
+    "x": 14.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -141,8 +145,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 512.0,
+    "x": 176.0,
+    "y": 132.0,
     "size": 15
    }
   },
@@ -188,9 +192,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 520.0,
-    "cell": 78.0
+    "x": 176.0,
+    "y": 140.0,
+    "cell": 37.5
    }
   },
   {
@@ -202,8 +206,8 @@
    "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14,
-    "y": 932.0,
+    "x": 14.0,
+    "y": 349.5,
     "size": 15
    }
   },
@@ -249,9 +253,9 @@
    ],
    "mono": true,
    "narrow": {
-    "x": 14,
-    "y": 940.0,
-    "cell": 78.0
+    "x": 14.0,
+    "y": 357.5,
+    "cell": 37.5
    }
   },
   {
@@ -266,7 +270,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 1374.0,
+    "y": 597.0,
     "cell": 46
    }
   },
@@ -280,7 +284,7 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 1430.0,
+    "y": 653.0,
     "size": 14
    }
   }

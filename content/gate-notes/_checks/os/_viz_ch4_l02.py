@@ -70,14 +70,17 @@ def std_frame(W, st, title, intro, with_max=False):
         tys = [100] * n_tab
         status_y = 100 + rowsn * cell + 12
     else:
-        cell = (W - 2 * pad) / ncols
-        xs = [pad] * n_tab
-        tys = [100 + k * (rowsn * cell + 30) for k in range(n_tab)]
-        status_y = tys[-1] + rowsn * cell + 14
+        # Phones: two tables per row (a third goes under the first), so the
+        # figure stays short enough to be drawn at full size.
+        tw = (W - 2 * pad - 12) / 2
+        cell = min(tw / ncols, 40)
+        xs = [pad + (k % 2) * (tw + 12) for k in range(n_tab)]
+        tys = [140 + (k // 2) * (rowsn * cell + 30) for k in range(n_tab)]  # under the two-line title and the boxes
+        status_y = tys[-1] + rowsn * cell + 22
     els = [
         {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": title, "size": TS, "weight": "bold"},
-        {"id": "avail", "type": "box", "x": pad, "y": 46, "w": 180 if wide else 158, "h": 40, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS, "mono": True},
-        {"id": "work", "type": "box", "x": pad + (192 if wide else 170), "y": 46, "w": 180 if wide else 158, "h": 40, "label": "Work " + vec(st["available"]), "tone": "muted", "fill": "none", "size": LS, "mono": True},
+        {"id": "avail", "type": "box", "x": pad, "y": 46 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS if wide else 13, "mono": True},
+        {"id": "work", "type": "box", "x": pad + (192 if wide else (W - 2 * pad - 10) / 2 + 10), "y": 46 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Work " + vec(st["available"]), "tone": "muted", "fill": "none", "size": LS if wide else 13, "mono": True},
         {"id": "status", "type": "text", "x": pad, "y": status_y, "text": "", "size": SS},
     ]
     tabs = [("t_alloc", st["alloc"], "Allocation"), ("t_need", need(st), "Need")]
@@ -168,14 +171,15 @@ def scene_tables():
             tys = [108] * 3
             status_y = 108 + rowsn * cell + 16
         else:
-            cell = (W - 2 * pad) / ncols
-            xs = [pad] * 3
-            tys = [108 + k * (rowsn * cell + 30) for k in range(3)]
-            status_y = tys[-1] + rowsn * cell + 14
+            tw = (W - 2 * pad - 12) / 2
+            cell = min(tw / ncols, 40)
+            xs = [pad + (k % 2) * (tw + 12) for k in range(3)]
+            tys = [140 + (k // 2) * (rowsn * cell + 30) for k in range(3)]  # two tables per row on phones
+            status_y = tys[-1] + rowsn * cell + 22
         els = [
             {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "The Banker's tables: Allocation, Max, Available, Need", "size": TS, "weight": "bold"},
-            {"id": "avail", "type": "box", "x": pad, "y": 46, "w": 180 if wide else 158, "h": 40, "label": "Total " + vec(RE_TOTAL), "tone": "muted", "size": LS, "mono": True},
-            {"id": "avail2", "type": "box", "x": pad + (192 if wide else 170), "y": 46, "w": 180 if wide else 158, "h": 40, "label": "Available " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS, "mono": True},
+            {"id": "avail", "type": "box", "x": pad, "y": 46 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Total " + vec(RE_TOTAL), "tone": "muted", "size": LS if wide else 13, "mono": True},
+            {"id": "avail2", "type": "box", "x": pad + (192 if wide else (W - 2 * pad - 10) / 2 + 10), "y": 46 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Available " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS if wide else 13, "mono": True},
             {"id": "status", "type": "text", "x": pad, "y": status_y, "text": "", "size": SS},
         ]
         tabs = [("t_alloc", st["alloc"], "Allocation"), ("t_max", st["maxd"], "Max"),
@@ -401,10 +405,10 @@ def scene_rag():
         gap = (W - 2 * pad - 3 * rw) / 2
         els = [
             {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "GATE 1994: the resource-allocation graph, reduced", "size": TS, "weight": "bold"},
-            {"id": "status", "type": "text", "x": pad, "y": 56, "text": "", "size": SS},
+            {"id": "status", "type": "text", "x": pad, "y": 56 if wide else 72, "text": "", "size": SS},
         ]
         for i, r in enumerate(res):
-            els.append({"id": "r_" + r, "type": "box", "x": pad + i * (rw + gap), "y": 80, "w": rw, "h": 46,
+            els.append({"id": "r_" + r, "type": "box", "x": pad + i * (rw + gap), "y": 80 if wide else 96, "w": rw, "h": 46,
                         "label": r + " (" + str(rag["res"][r]) + ")", "tone": "muted", "size": LS, "mono": True})
         py = 280 if wide else 300
         step = (W - 2 * pad - 60) / 3
@@ -470,7 +474,7 @@ def scene_recovery():
         for i, p in enumerate(["P0", "P1", "P2"]):
             els.append({"id": "cost_" + p, "type": "box", "x": pad + i * (bw + gap), "y": 96, "w": bw, "h": 46,
                         "label": p + ": cost " + str(costs[p]), "tone": "muted", "size": LS, "mono": True})
-        els.append({"id": "avail", "type": "box", "x": pad, "y": 176, "w": 200 if wide else 176, "h": 40, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS, "mono": True})
+        els.append({"id": "avail", "type": "box", "x": pad, "y": 176, "w": 200 if wide else 176, "h": 40, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS if wide else 13, "mono": True})
         els.append({"id": "note", "type": "text", "x": pad, "y": 236 if wide else 232, "text": "", "size": SS, "tone": "muted"})
         return {"title": "Recovery from deadlock on the detection example",
                 "height": 300 if wide else 320,
@@ -636,18 +640,18 @@ def pyq2017():
         TS, LS, SS = (18, 16, 16) if wide else (16, 15, 14)
         els = [
             {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "GATE 2017-2: 9 tape drives, three processes", "size": TS, "weight": "bold"},
-            {"id": "status", "type": "text", "x": pad, "y": 56, "text": "", "size": SS},
-            {"id": "lab1", "type": "text", "x": pad, "y": 84, "text": "Allocation", "size": LS, "tone": "muted"},
-            {"id": "t_alloc", "type": "grid", "x": pad, "y": 92, "rows": 4, "cols": 2, "cell": 52 if wide else 46, "values": [["Proc", "alloc"], ["P1", "3"], ["P2", "1"], ["P3", "3"]], "mono": True},
-            {"id": "lab2", "type": "text", "x": pad + (250 if wide else 0), "y": 84 if wide else 300, "text": "Max and Need", "size": LS, "tone": "muted"},
-            {"id": "t_need", "type": "grid", "x": pad + (250 if wide else 0), "y": 92 if wide else 308, "rows": 4, "cols": 3, "cell": 52 if wide else 46, "values": [["Proc", "max", "need"], ["P1", "7", "4"], ["P2", "6", "5"], ["P3", "5", "2"]], "mono": True},
-            {"id": "avail", "type": "box", "x": pad, "y": 330 if wide else 540, "w": 180 if wide else 160, "h": 40, "label": "Available 2", "tone": "info", "fill": "info", "size": LS, "mono": True},
-            {"id": "lab3", "type": "text", "x": pad + (200 if wide else 0), "y": 330 if wide else 596, "text": "need vs available", "size": LS, "tone": "muted"},
-            {"id": "cmp", "type": "grid", "x": pad + (200 if wide else 0), "y": 338 if wide else 604, "rows": 1, "cols": 4, "cell": 66 if wide else 56, "values": [["P1 4", "P2 5", "P3 2", "avail 2"]], "mono": True},
-            {"id": "seq", "type": "grid", "x": pad, "y": 396 if wide else 700, "rows": 1, "cols": 3, "cell": 56 if wide else 48, "values": [], "mono": True},
-            {"id": "note", "type": "text", "x": pad, "y": 470 if wide else 770, "text": "", "size": SS, "tone": "muted"},
+            {"id": "status", "type": "text", "x": pad, "y": 56 if wide else 72, "text": "", "size": SS},
+            {"id": "lab1", "type": "text", "x": pad, "y": 84 if wide else 106, "text": "Allocation", "size": LS, "tone": "muted"},
+            {"id": "t_alloc", "type": "grid", "x": pad, "y": 92 if wide else 114, "rows": 4, "cols": 2, "cell": 52 if wide else 44, "values": [["Proc", "alloc"], ["P1", "3"], ["P2", "1"], ["P3", "3"]], "mono": True},
+            {"id": "lab2", "type": "text", "x": pad + (250 if wide else 116), "y": 84 if wide else 106, "text": "Max and Need", "size": LS, "tone": "muted"},
+            {"id": "t_need", "type": "grid", "x": pad + (250 if wide else 116), "y": 92 if wide else 114, "rows": 4, "cols": 3, "cell": 52 if wide else 44, "values": [["Proc", "max", "need"], ["P1", "7", "4"], ["P2", "6", "5"], ["P3", "5", "2"]], "mono": True},
+            {"id": "avail", "type": "box", "x": pad, "y": 330 if wide else 308, "w": 180 if wide else 160, "h": 40, "label": "Available 2", "tone": "info", "fill": "info", "size": LS, "mono": True},
+            {"id": "lab3", "type": "text", "x": pad + (200 if wide else 0), "y": 330 if wide else 376, "text": "need vs available", "size": LS, "tone": "muted"},
+            {"id": "cmp", "type": "grid", "x": pad + (200 if wide else 0), "y": 338 if wide else 384, "rows": 1, "cols": 4, "cell": 66 if wide else 64, "values": [["P1 4", "P2 5", "P3 2", "avail 2"]], "mono": True},
+            {"id": "seq", "type": "grid", "x": pad, "y": 396 if wide else 466, "rows": 1, "cols": 3, "cell": 56 if wide else 48, "values": [], "mono": True},
+            {"id": "note", "type": "text", "x": pad, "y": 470 if wide else 536, "text": "", "size": SS, "tone": "muted"},
         ]
-        return {"title": "GATE 2017-2: safe, not deadlocked", "height": 510 if wide else 820,
+        return {"title": "GATE 2017-2: safe, not deadlocked", "height": 510 if wide else 576,
                 "intro": "9 tape drives shared by P1, P2, P3 with current allocation 3, 1, 3 and maximum requirements 7, 6, 5. Available = 9 − 7 = 2. Is the state safe, and is the system deadlocked?",
                 "elements": els, "steps": []}
 
@@ -763,20 +767,20 @@ C_LINES = [
     '#include <stdbool.h>',
     "/* Banker's safety check */",
     'int main(void) {',
-    '    int alloc[3][2] = {{0,1},{2,0},{3,0}};',
-    '    int maxd[3][2] = {{7,5},{3,2},{6,4}};',
-    '    int total[2] = {7,5};',
-    '    int avail[2], need[3][2], work[2];',
-    '    bool finish[3] = {false};',
-    '    for j: avail[j] = total[j]-sum alloc;',
-    '    for i,j: need[i][j] = maxd-alloc;',
-    '    work = avail;',
-    '    for (k = 0; k < 3; k++) {',
-    '        pick i: !finish[i] && need[i]<=work;',
-    '        if none: print "UNSAFE"; return;',
-    '        work += alloc[pick]; finish[pick]=1;',
-    '    }',
-    '    printf("SAFE: all can finish");',
+    '  int alloc[3][2]={{0,1},{2,0},{3,0}};',
+    '  int maxd[3][2]={{7,5},{3,2},{6,4}};',
+    '  int total[2] = {7,5};',
+    '  int avail[2], need[3][2], work[2];',
+    '  bool finish[3] = {false};',
+    '  for j: avail[j]=total[j]-sum alloc;',
+    '  for i,j: need[i][j] = maxd-alloc;',
+    '  work = avail;',
+    '  for (k = 0; k < 3; k++) {',
+    '    pick i: !finish[i]&&need[i]<=work;',
+    '    if none: print "UNSAFE"; return;',
+    '    work+=alloc[pick]; finish[pick]=1;',
+    '  }',
+    '  printf("SAFE: all can finish");',
     '}',
 ]
 C_OUT = ["available = (2, 4)", "P1 runs, releases (2, 0)", "P2 runs, releases (3, 0)", "P0 runs, releases (0, 1)", "SAFE: all 3 processes can finish"]
@@ -789,13 +793,14 @@ def scene_code():
         TS, SS = (18, 16) if wide else (16, 14)
         els = [
             {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "The kernel's safety check in C", "size": TS, "weight": "bold"},
-            {"id": "code", "type": "code", "x": pad, "y": 48, "w": W - 2 * pad, "lineH": 25, "lines": C_LINES, "current": 0, "numbers": True, "size": 19},
+            {"id": "code", "type": "code", "x": pad if wide else 10, "y": 48 if wide else 60, "w": W - 2 * pad if wide else W - 20, "lineH": 25 if wide else 21,
+             "lines": C_LINES, "current": 0, "numbers": False, "size": 19 if wide else 13},
         ]
-        oy = 48 + 19 * 25 + 20
+        oy = (48 + 19 * 25 + 20) if wide else (60 + 19 * 21 + 22)
         for i, line in enumerate(C_OUT):
-            els.append({"id": "out%d" % i, "type": "text", "x": pad, "y": oy + i * 23, "text": line, "size": 18 if wide else 15, "mono": True, "tone": "success", "hidden": True})
+            els.append({"id": "out%d" % i, "type": "text", "x": pad, "y": oy + i * (23 if wide else 19), "text": line, "size": 18 if wide else 13, "mono": True, "tone": "success", "hidden": True})
         return {"title": "The safety algorithm as the kernel runs it",
-                "height": oy + 5 * 23 + 14,
+                "height": oy + 5 * (23 if wide else 19) + 14,
                 "intro": "The same algorithm as a small C program: compute Available and Need, then repeatedly pick an unfinished process whose Need fits in Work, add its Allocation back, until all finish (SAFE) or none can be picked (UNSAFE). The program is compiled and run for real; its output appears line by line.",
                 "elements": els, "steps": []}
 
