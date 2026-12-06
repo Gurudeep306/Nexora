@@ -260,7 +260,7 @@ function Stroke({ paths, fallback, stroke, dashed }: { paths: string[] | null; f
   (maxW, in canvas units) measures itself at the size it is really shown and,
   when too wide, wraps at word breaks (up to three lines) instead.
 */
-const FitCtx = createContext<{ minFs: number; width: number }>({ minFs: 0, width: 0 })
+const FitCtx = createContext<{ minFs: number; width: number; narrow: boolean }>({ minFs: 0, width: 0, narrow: false })
 let measureCtx: CanvasRenderingContext2D | null | undefined
 function textWidth(t: SVGTextElement, s: string): number | null {
   if (measureCtx === undefined) measureCtx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d')
@@ -341,11 +341,12 @@ function shownOpacity(el: VizElement, byId: Map<string, VizElement>): number {
   return el.opacity ?? 1
 }
 
-/** A free line of text: it may wrap at word breaks, but never runs off the drawing. */
+/** A free line of text: on a phone it may wrap at word breaks, never running off the drawing. */
 function FreeText({ el, color }: { el: Extract<VizElement, { type: 'text' }>; color: string }) {
-  const { width } = useContext(FitCtx)
+  // Only the phone layout wraps free text: on a wide screen the figure already fits its text.
+  const { width, narrow } = useContext(FitCtx)
   const a = el.anchor ?? 'start'
-  const room = !width ? undefined : a === 'start' ? width - el.x - 6 : a === 'end' ? el.x - 6 : 2 * Math.min(el.x, width - el.x) - 12
+  const room = !width || !narrow ? undefined : a === 'start' ? width - el.x - 6 : a === 'end' ? el.x - 6 : 2 * Math.min(el.x, width - el.x) - 12
   return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={a} maxW={room} />
 }
 
@@ -765,7 +766,7 @@ export function VizScene({
   // The text floor in canvas units for the size this figure is drawn at (fz above).
   const svgRef = useRef<SVGSVGElement>(null)
   const [minFs, setMinFs] = useState(0)
-  const fitValue = useMemo(() => ({ minFs, width }), [minFs, width])
+  const fitValue = useMemo(() => ({ minFs, width, narrow: layout === 'narrow' }), [minFs, width, layout])
   useLayoutEffect(() => {
     const svg = svgRef.current
     if (!svg || !readableText) return

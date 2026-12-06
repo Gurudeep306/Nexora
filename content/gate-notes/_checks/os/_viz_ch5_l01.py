@@ -259,10 +259,11 @@ def swapping():
         wide = W > 400
         sy = 56 + strip.height() + 34  # clear of the strip's address ticks
         els = strip.layout(states, W) + [
-            {"id": "disk", "type": "box", "x": 16, "y": sy, "w": 210 if wide else 180, "h": 44,
+            # Wide enough for the longest label each box takes ("disk: empty (C in memory)").
+            {"id": "disk", "type": "box", "x": 16, "y": sy, "w": 290 if wide else W - 32, "h": 44,
              "label": "disk (swap space): empty", "mono": True, "size": 12},
-            {"id": "new", "type": "box", "x": 16 + (230 if wide else 0), "y": sy if wide else sy + 60,
-             "w": 180, "h": 44, "label": "C arrives: 250 KB", "tone": "warning", "fill": "warning", "mono": True, "size": 12},
+            {"id": "new", "type": "box", "x": 16 + (310 if wide else 0), "y": sy if wide else sy + 60,
+             "w": 290 if wide else W - 32, "h": 44, "label": "C arrives: 250 KB", "tone": "warning", "fill": "warning", "mono": True, "size": 12},
             {"id": "note", "type": "text", "x": 16, "y": sy + (130 if wide else 150), "text": "", "size": 13, "anchor": "start"},
             {"id": "note2", "type": "text", "x": 16, "y": (sy + (130 if wide else 150)) + 26, "text": "", "size": 13, "anchor": "start"},
         ]
