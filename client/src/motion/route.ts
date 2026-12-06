@@ -184,6 +184,8 @@ export interface Track {
   /** Horizontal or vertical run already taken by another connector. */
   a: Pt
   b: Pt
+  /** The connector's source: runs from the same source may share a track (a wire that branches). */
+  src?: string
 }
 
 /**
@@ -200,7 +202,7 @@ export interface Exit {
   via?: Pt[]
 }
 
-export function routeOrtho(exits: Exit[], ports: Port[], obstacles: Rect[], taken: Track[] = []): Path {
+export function routeOrtho(exits: Exit[], ports: Port[], obstacles: Rect[], taken: Track[] = [], src?: string): Path {
   const m = MARGIN
   const xs = new Set<number>()
   const ys = new Set<number>()
@@ -308,6 +310,19 @@ export function routeOrtho(exits: Exit[], ports: Port[], obstacles: Rect[], take
   const sharedCost = (a: Pt, b: Pt) => {
     let c = 0
     for (const t of taken) {
+      if (src && t.src === src) {
+        // Running along a wire from the same source is cheaper: branches share a trunk.
+        if (a[1] === b[1] && t.a[1] === t.b[1] && Math.abs(a[1] - t.a[1]) < 0.5) {
+          const lo = Math.max(Math.min(a[0], b[0]), Math.min(t.a[0], t.b[0]))
+          const hi = Math.min(Math.max(a[0], b[0]), Math.max(t.a[0], t.b[0]))
+          if (hi > lo) c -= (hi - lo) * 0.5
+        } else if (a[0] === b[0] && t.a[0] === t.b[0] && Math.abs(a[0] - t.a[0]) < 0.5) {
+          const lo = Math.max(Math.min(a[1], b[1]), Math.min(t.a[1], t.b[1]))
+          const hi = Math.min(Math.max(a[1], b[1]), Math.max(t.a[1], t.b[1]))
+          if (hi > lo) c -= (hi - lo) * 0.5
+        }
+        continue
+      }
       if (a[1] === b[1] && t.a[1] === t.b[1] && Math.abs(a[1] - t.a[1]) < 3) {
         const lo = Math.max(Math.min(a[0], b[0]), Math.min(t.a[0], t.b[0]))
         const hi = Math.min(Math.max(a[0], b[0]), Math.max(t.a[0], t.b[0]))
@@ -404,12 +419,12 @@ export function simplify(pts: Pt[]): Pt[] {
 }
 
 /** The orthogonal runs of a path, for later connectors to avoid. */
-export function tracksOf(p: Path): Track[] {
+export function tracksOf(p: Path, src?: string): Track[] {
   const out: Track[] = []
   for (let i = 1; i < p.pts.length; i++) {
     const a = p.pts[i - 1]
     const b = p.pts[i]
-    if (Math.abs(a[0] - b[0]) < 0.01 || Math.abs(a[1] - b[1]) < 0.01) if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 4) out.push({ a, b })
+    if (Math.abs(a[0] - b[0]) < 0.01 || Math.abs(a[1] - b[1]) < 0.01) if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 4) out.push({ a, b, src })
   }
   return out
 }

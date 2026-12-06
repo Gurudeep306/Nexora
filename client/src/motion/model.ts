@@ -25,7 +25,10 @@ export interface Field {
   tone?: Tone
 }
 
-export type Shape = 'record' | 'cell' | 'circle'
+export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate'
+
+/** Logic gate drawn by a 'gate' block. */
+export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
 
 export interface Block {
   id: string
@@ -38,6 +41,14 @@ export interface Block {
   /** Caption under the block (array index, tree height…). */
   under?: string
   tone: Tone
+  /** Blocks of a structure share a size per group (a table column, a gate kind). */
+  group?: string
+  /** State machines: an accepting state (double ring). */
+  ring?: boolean
+  /** Circuits: which gate this block draws. */
+  gate?: GateKind
+  /** Circuits: number of input pins. */
+  pins?: number
 }
 
 /** A drawn connection that is not a reference field: tree child, graph edge, chain link. */
@@ -48,6 +59,10 @@ export interface Link {
   directed: boolean
   label?: string
   tone: Tone
+  /** Circuits: input pin of the target (0-based); the wire runs pin to pin. */
+  toPin?: number
+  /** A signal: when its tone changes, the wire is redrawn from its source (the change flows). */
+  flow?: boolean
 }
 
 /** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
@@ -57,7 +72,18 @@ export interface Pointer {
   tone: Tone
 }
 
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'free'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'free'
+
+/** A shaded region over cells of a grid (a K-map group, a DP range). */
+export interface Region {
+  id: string
+  r0: number
+  c0: number
+  r1: number
+  c1: number
+  tone: Tone
+  label?: string
+}
 
 export interface Structure {
   id: string
@@ -74,6 +100,26 @@ export interface Structure {
   at?: Record<string, [number, number]>
   /** hash: chain head per bucket index. */
   chains?: (string | null)[]
+  /** array: lay the cells top to bottom (memory, registers). */
+  vertical?: boolean
+  /** table: column names (headers). */
+  columns?: string[]
+  /** table: row ids in order; grid: row headers. */
+  rows?: string[]
+  /** grid: cell block ids per row (null = blank). */
+  cells?: (string | null)[][]
+  /** grid: column headers. */
+  colHeads?: string[]
+  /** grid: shaded regions. */
+  regions?: Region[]
+  /** timeline: bar placement, in time units. */
+  spans?: Record<string, { lane: number; start: number; end: number }>
+  /** timeline: lane names (one lane for a CPU Gantt chart). */
+  lanes?: string[]
+  /** timeline: the clock, drawn as a marker. */
+  now?: number | null
+  /** graph/state machine: the start state (an arrow comes in from nowhere). */
+  start?: string
   /** list: each placed record's fixed slot. Records keep their place (memory does not move); `tidy()` re-slots in chain order. */
   slots?: Record<string, number>
   /** list: records without a slot, shown floating under the row, beside the record they join. */

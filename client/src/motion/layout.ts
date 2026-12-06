@@ -5,7 +5,7 @@
   whole lesson per structure, so blocks never resize between steps).
   Units are CSS pixels at scale 1.
 */
-import type { Block, Frame, Lesson, Structure } from './model.ts'
+import type { Block, Frame, Lesson, Structure, Tone } from './model.ts'
 
 export interface Rect {
   x: number
@@ -22,6 +22,8 @@ export interface Placed extends Rect {
   enter: [number, number]
   /** The block's `under` caption sits to its left (hash buckets) instead of under it. */
   capLeft?: boolean
+  /** Enters by growing from its left edge (timeline bars). */
+  grow?: boolean
 }
 
 export interface Caption {
@@ -38,10 +40,40 @@ export interface Tray extends Rect {
   open?: 'top'
 }
 
+/** Small mono text placed by a structure (table and grid headers, time ticks). */
+export interface Mark extends Caption {
+  anchor: 'start' | 'middle' | 'end'
+}
+
+/** A shaded region over cells (a K-map group). */
+export interface Zone extends Rect {
+  id: string
+  tone: Tone
+  label?: string
+  /** Where the zone's legend chip sits (under the grid), when it has a label. */
+  legend?: [number, number]
+  /** An open side: a group that wraps round the map's edge is drawn as two open-ended halves. */
+  open?: 'left' | 'right'
+}
+
+/** A vertical marker (a timeline's clock). */
+export interface Rule {
+  id: string
+  x: number
+  y0: number
+  y1: number
+  label: string
+}
+
 export interface FrameLayout {
   blocks: Record<string, Placed>
   titles: Caption[]
   trays: Tray[]
+  marks: Mark[]
+  zones: Zone[]
+  rules: Rule[]
+  /** Start arrows (state machines): from a point to the start state's edge. */
+  starts: { id: string; from: [number, number]; to: [number, number] }[]
   /** Everything drawn, for the camera. */
   bounds: Rect
   /** Which layout was chosen. */
@@ -92,6 +124,8 @@ export interface Metrics {
   data: Record<string, number>
   /** Most slots a stack or queue ever holds in the lesson (its tray keeps that size). */
   cap: Record<string, number>
+  /** Latest time any timeline reaches in the lesson (its scale keeps that size). */
+  tmax: Record<string, number>
 }
 
 const REF_W = 54
@@ -102,26 +136,41 @@ const CIRCLE = 48
 export function measureLesson(lesson: Lesson): Metrics {
   const data: Record<string, number> = {}
   const cap: Record<string, number> = {}
+  const tmax: Record<string, number> = {}
   for (const f of lesson.frames)
-    for (const s of f.structures) cap[s.id] = Math.max(cap[s.id] ?? 0, (s.order ?? []).length)
+    for (const s of f.structures) {
+      cap[s.id] = Math.max(cap[s.id] ?? 0, (s.order ?? []).length)
+      if (s.spans) tmax[s.id] = Math.max(tmax[s.id] ?? 1, s.now ?? 0, ...Object.values(s.spans).map((x) => x.end))
+    }
   for (const f of lesson.frames)
     for (const b of Object.values(f.blocks)) {
       const s = f.structures.find((x) => x.id === b.of)
-      const key = `${b.of}:${b.shape}`
+      const key = `${b.of}:${b.group ?? b.shape}`
       const v = b.fields.find((x) => !x.ref)
       const text = v ? show(v.value) : ''
-      const tw = textWidth(text, FONT.valueSize)
+      const small = s?.kind === 'table' || s?.kind === 'grid'
+      const tw = textWidth(text, small ? 15 : FONT.valueSize)
       let need: number
       if (b.shape === 'record') need = Math.max(58, tw + 30)
       else if (b.shape === 'circle') need = Math.max(CIRCLE, tw + 20)
-      else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : CELL, tw + 24)
+      else if (b.shape === 'gate') need = 64
+      else if (b.shape === 'bar') need = 0
+      else if (s?.kind === 'table') {
+        const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
+        need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
+      } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
+      else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
-  return { data, cap }
+  return { data, cap, tmax }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
-  const d = m.data[`${b.of}:${b.shape}`] ?? CELL
+  const d = m.data[`${b.of}:${b.group ?? b.shape}`] ?? CELL
+  if (b.shape === 'gate') return { w: 64, h: 52 }
+  if (b.group === 'io') return { w: d, h: 44 }
+  if (s?.kind === 'table') return { w: d, h: 40 }
+  if (s?.kind === 'grid') return { w: d, h: Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + REF_W, h: RECORD_H }
   if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
@@ -142,6 +191,10 @@ interface Built {
   trays: Tray[]
   w: number
   h: number
+  marks?: Mark[]
+  zones?: Zone[]
+  rules?: Rule[]
+  starts?: FrameLayout['starts']
 }
 
 type Builder = (s: Structure, f: Frame, m: Metrics, width: number) => Built
@@ -160,21 +213,33 @@ const list: Builder = (s, f, m, width) => {
   const any = chain[0] ?? Object.keys(s.float ?? {})[0]
   if (!any) return { blocks: [], trays: [], w: 0, h: 0 }
   const { w, h } = size(f, m, s, any)
-  const gap = 56
+  // Arrows need room for a visible line and head; a phone gets the shortest gap that still reads.
+  const gap = width < 520 ? 40 : 56
   const perRow = Math.max(1, Math.floor((width + gap) / (w + gap)))
-  const rows = Math.max(1, Math.ceil((Math.max(-1, ...chain.map((id) => slots[id])) + 1) / perRow))
+  const nSlots = Math.max(-1, ...chain.map((id) => slots[id])) + 1
+  const rows = Math.max(1, Math.ceil(nSlots / perRow))
   const floats = Object.entries(s.float ?? {}).filter(([id]) => f.blocks[id])
-  const rowH = TAG_BAND + h + (floats.length ? 0 : 0)
+  const rowOf = (id: string | null | undefined) => (id && slots[id] !== undefined ? Math.floor(slots[id] / perRow) : -1)
+  // Only rows with a record floating under them get the extra band.
+  const floatRows = new Set<number>()
+  for (const [id, near] of floats) {
+    const r = rowOf(near) >= 0 ? rowOf(near) : rowOf(refOf(f, id))
+    floatRows.add(r >= 0 ? r : rows - 1)
+  }
   const floatBand = h + 64
-  const rowStride = rowH + 40
+  const rowGap = 40
+  const top: number[] = []
+  let y = TAG_BAND
+  for (let r = 0; r < rows; r++) {
+    top.push(y)
+    y += h + rowGap + TAG_BAND + (floatRows.has(r) ? floatBand : 0)
+  }
   const out: Placed[] = []
   chain.forEach((id) => {
     const i = slots[id]
-    const r = Math.floor(i / perRow)
-    const c = i % perRow
-    out.push({ id, x: c * (w + gap), y: TAG_BAND + r * (rowStride + (floats.length ? floatBand : 0)), w, h, tagSide: 'top', enter: [0, 14] })
+    out.push({ id, x: (i % perRow) * (w + gap), y: top[Math.floor(i / perRow)], w, h, tagSide: 'top', enter: [0, 14] })
   })
-  // Floating records: under the gap after the block they will follow.
+  // Floating records: under the gap after the record they will follow.
   const used = new Map<number, number>()
   floats.forEach(([id, near]) => {
     const n = near ? out.find((p) => p.id === near) : undefined
@@ -184,23 +249,22 @@ const list: Builder = (s, f, m, width) => {
     let row: number
     if (n) {
       x = n.x + (w + gap) / 2
-      row = Math.round((n.y - TAG_BAND) / (rowStride + floatBand))
+      row = rowOf(near)
     } else if (into) {
       x = into.x - (w + gap) / 2
-      row = Math.round((into.y - TAG_BAND) / (rowStride + floatBand))
+      row = rowOf(ref)
     } else {
       x = out.length ? out[out.length - 1].x + w + gap : 0
-      row = 0
+      row = rows - 1
     }
     x = Math.max(0, Math.min(x, Math.max(0, width - w)))
     const k = used.get(Math.round(x)) ?? 0
     used.set(Math.round(x), k + 1)
-    const y = TAG_BAND + row * (rowStride + floatBand) + h + 64 + k * (h + 20)
-    out.push({ id, x: x + k * 12, y, w, h, tagSide: 'bottom', enter: [0, 16] })
+    out.push({ id, x: x + k * 12, y: top[Math.max(0, row)] + h + 64 + k * (h + 20), w, h, tagSide: 'bottom', enter: [0, 16] })
   })
   const maxX = Math.max(...out.map((p) => p.x + p.w))
   const maxY = Math.max(...out.map((p) => p.y + p.h + (p.tagSide === 'bottom' ? TAG_BAND : 0)))
-  return { blocks: out, trays: [], w: maxX, h: Math.max(maxY, rows * rowStride) }
+  return { blocks: out, trays: [], w: maxX, h: Math.max(maxY, y - rowGap - TAG_BAND) }
 }
 
 /** An array: slots in a row (wrapping on a phone), index under each. Pointers sit below. */
@@ -215,6 +279,15 @@ const array: Builder = (s, f, m, width) => {
   while (order.length * (w + gap) + 2 * pad > width && w > 40) {
     w -= 2
     h = Math.max(40, h - 1)
+  }
+  if (s.vertical) {
+    // Memory-style column: index (address) on the left, pointers on the right.
+    const out: Placed[] = []
+    order.forEach((id, i) => {
+      if (id && f.blocks[id]) out.push({ id, x: pad + 44, y: pad + i * (h + 6), w, h, tagSide: 'right', enter: [-16, 0], capLeft: true })
+    })
+    const th = 2 * pad + order.length * (h + 6) - 6
+    return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 44, y: 0, w: w + 2 * pad, h: th }], w: 44 + w + 2 * pad + 80, h: th }
   }
   const perRow = Math.max(1, Math.floor((width - 2 * pad + gap) / (w + gap)))
   const rows = Math.ceil(order.length / perRow)
@@ -327,10 +400,16 @@ const graph: Builder = (s, f, m, width) => {
   const { w, h } = size(f, m, s, ids[0])
   const maxC = Math.max(...ids.map((id) => at[id][0]))
   const maxR = Math.max(...ids.map((id) => at[id][1]))
-  const sx = maxC ? Math.max(w + 34, Math.min(132, (width - w) / maxC)) : 0
+  const sx = maxC ? Math.max(w + 34, Math.min(132, (width - w - (s.start ? 44 : 0)) / maxC)) : 0
   const sy = Math.max(h + 44, Math.min(108, sx * 0.85))
-  const out: Placed[] = ids.map((id) => ({ id, x: at[id][0] * sx, y: TAG_BAND + at[id][1] * sy, w, h, tagSide: 'top', enter: [0, 0] }))
-  return { blocks: out, trays: [], w: maxC * sx + w, h: TAG_BAND + maxR * sy + h + 18 }
+  const lead = s.start && f.blocks[s.start] ? 44 : 0
+  // A state with a loop over it carries its tags underneath.
+  const looped = new Set(Object.values(f.links).filter((l) => l.from === l.to).map((l) => l.from))
+  const top = looped.size ? 56 : TAG_BAND
+  const out: Placed[] = ids.map((id) => ({ id, x: lead + at[id][0] * sx, y: top + at[id][1] * sy, w, h, tagSide: looped.has(id) ? 'bottom' : 'top', enter: [0, 0] }))
+  const st = s.start ? out.find((p) => p.id === s.start) : undefined
+  const starts = st ? [{ id: `${s.id}-start`, from: [st.x - 40, st.y + st.h / 2] as [number, number], to: [st.x - 1.5, st.y + st.h / 2] as [number, number] }] : []
+  return { blocks: out, trays: [], w: lead + maxC * sx + w, h: top + maxR * sy + h + (looped.size ? TAG_BAND + 24 : 18), starts }
 }
 
 /** A hash table: buckets down the left, each bucket's chain to its right. */
@@ -368,7 +447,126 @@ const hash: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 22, y: 0, w: b.w + 2 * pad, h: y - 16 + pad }], w: maxX + pad, h: y }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, free: graph }
+
+/** A table: header row, then rows that keep their ids (so they can glide when reordered). */
+const table: Builder = (s, f, m) => {
+  const cols = s.columns ?? []
+  const rows = (s.rows ?? []).filter((r) => f.blocks[`${s.id}:${r}:${cols[0]}`])
+  const ws = cols.map((_, k) => m.data[`${s.id}:col${k}`] ?? 52)
+  const h = 40
+  const gap = 4
+  const pad = 6
+  const headH = 26
+  const xs: number[] = []
+  let x = pad
+  ws.forEach((w) => {
+    xs.push(x)
+    x += w + gap
+  })
+  const W = x - gap + pad
+  const out: Placed[] = []
+  rows.forEach((r, i) =>
+    cols.forEach((c, k) => out.push({ id: `${s.id}:${r}:${c}`, x: xs[k], y: headH + pad + i * (h + gap), w: ws[k], h, tagSide: 'right', enter: [-18, 0] })),
+  )
+  const marks: Mark[] = cols.map((c, k) => ({ id: `${s.id}-h${k}`, text: c, x: xs[k] + ws[k] / 2, y: 16, anchor: 'middle' }))
+  const H = headH + pad * 2 + Math.max(1, rows.length) * (h + gap) - gap
+  // Row pointers sit to the right of the last column.
+  for (const p of out) if (!p.id.endsWith(`:${cols[cols.length - 1]}`)) p.tagSide = 'top'
+  for (const p of out) if (p.tagSide === 'top') p.tagSide = 'right'
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: headH, w: W, h: H - headH }], w: W + 70, h: H, marks }
+}
+
+/** A grid: optional row and column headers, shaded regions on top. */
+const grid: Builder = (s, f, m) => {
+  const cells = s.cells ?? []
+  const any = cells.flat().find((x) => x && f.blocks[x])
+  if (!any) return { blocks: [], trays: [], w: 0, h: 0 }
+  const { w, h } = size(f, m, s, any)
+  const gap = 4
+  const pad = 6
+  const left = s.rows?.length ? Math.max(...s.rows.map((t) => textWidth(t, 12.5))) + 14 : 0
+  const top = s.colHeads?.length ? 24 : 0
+  const out: Placed[] = []
+  cells.forEach((row, r) =>
+    row.forEach((id, c) => {
+      if (id && f.blocks[id]) out.push({ id, x: left + pad + c * (w + gap), y: top + pad + r * (h + gap), w, h, tagSide: 'bottom', enter: [0, 8] })
+    }),
+  )
+  const nc = Math.max(...cells.map((r) => r.length))
+  const W = left + 2 * pad + nc * (w + gap) - gap
+  const H = top + 2 * pad + cells.length * (h + gap) - gap
+  const marks: Mark[] = [
+    ...(s.colHeads ?? []).map((t, c) => ({ id: `${s.id}-c${c}`, text: t, x: left + pad + c * (w + gap) + w / 2, y: 14, anchor: 'middle' as const })),
+    ...(s.rows ?? []).map((t, r) => ({ id: `${s.id}-r${r}`, text: t, x: left - 8, y: top + pad + r * (h + gap) + h / 2 + 4, anchor: 'end' as const })),
+  ]
+  const zones: Zone[] = []
+  let lx = left
+  const box = (g: NonNullable<Structure['regions']>[number], k: number, c0: number, c1: number, id: string, open?: Zone['open']): Zone => {
+    const inset = -3 - (k % 3) * 3
+    const x0 = left + pad + c0 * (w + gap)
+    const y0 = top + pad + g.r0 * (h + gap)
+    return { id, tone: g.tone, open, x: x0 + inset, y: y0 + inset, w: (c1 - c0 + 1) * (w + gap) - gap - 2 * inset, h: (g.r1 - g.r0 + 1) * (h + gap) - gap - 2 * inset }
+  }
+  ;(s.regions ?? []).forEach((g, k) => {
+    let first: Zone
+    if (g.c0 <= g.c1) zones.push((first = box(g, k, g.c0, g.c1, g.id)))
+    else {
+      // Wraps round the edge: the right part opens to the right, the left part to the left.
+      zones.push((first = box(g, k, g.c0, nc - 1, g.id, 'right')))
+      zones.push(box(g, k, 0, g.c1, `${g.id}~`, 'left'))
+    }
+    if (g.label) {
+      first.label = g.label
+      first.legend = [lx, H + 22]
+      lx += textWidth(g.label, 12.5) + 40
+    }
+  })
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: left, y: top, w: W - left, h: H - top }], w: Math.max(W, lx), h: H + (s.regions?.some((g) => g.label) ? 40 : 6), marks, zones }
+}
+
+/** A timeline: bars on lanes against time; ticks at every bar edge; the clock as a rule. */
+const timeline: Builder = (s, f, m, width) => {
+  const lanes = s.lanes ?? ['']
+  const lw = lanes.some(Boolean) ? Math.max(...lanes.map((t) => textWidth(t, 12.5))) + 16 : 0
+  const tmax = Math.max(1, m.tmax[s.id] ?? 1)
+  const u = Math.max(16, Math.min(56, (width - lw - 24) / tmax))
+  const h = 40
+  const laneH = h + 10
+  const pad = 6
+  const out: Placed[] = []
+  const edges = new Set<number>([0])
+  for (const [id, sp] of Object.entries(s.spans ?? {})) {
+    if (!f.blocks[id]) continue
+    out.push({ id, x: lw + pad + sp.start * u, y: pad + sp.lane * laneH, w: Math.max(2, (sp.end - sp.start) * u), h, tagSide: 'top', enter: [0, 0], grow: true })
+    edges.add(sp.start)
+    edges.add(sp.end)
+  }
+  const axisY = pad + lanes.length * laneH - 10 + pad + 16
+  const marks: Mark[] = [
+    ...[...edges].sort((a, b) => a - b).map((t) => ({ id: `${s.id}-t${t}`, text: String(t), x: lw + pad + t * u, y: axisY, anchor: 'middle' as const })),
+    ...lanes.map((t, k) => ({ id: `${s.id}-l${k}`, text: t, x: lw - 8, y: pad + k * laneH + h / 2 + 4, anchor: 'end' as const })),
+  ].filter((x) => x.text !== '')
+  const W = lw + 2 * pad + tmax * u
+  const rules: Rule[] = s.now !== null && s.now !== undefined ? [{ id: `${s.id}-now`, x: lw + pad + s.now * u, y0: -6, y1: axisY - 12, label: `t = ${s.now}` }] : []
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: lw, y: 0, w: W - lw, h: lanes.length * laneH - 10 + 2 * pad }], w: W, h: axisY + 8, marks, rules }
+}
+
+/** A circuit: inputs, gates and outputs on a grid of columns (signal flows left to right). */
+const circuit: Builder = (s, f, m) => {
+  const at = s.at ?? {}
+  const ids = Object.keys(at).filter((id) => f.blocks[id])
+  const sx = 150
+  const sy = 86
+  const out: Placed[] = ids.map((id) => {
+    const { w, h } = size(f, m, s, id)
+    return { id, x: 40 + at[id][0] * sx - w / 2, y: 30 + at[id][1] * sy - h / 2, w, h, tagSide: 'bottom', enter: [0, 0] }
+  })
+  const W = Math.max(...out.map((p) => p.x + p.w)) + 20
+  const H = Math.max(...out.map((p) => p.y + p.h)) + 24
+  return { blocks: out, trays: [], w: W, h: H }
+}
+
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, free: graph }
 
 /** Lay out a frame for a stage `width` px wide. Structures stack top to bottom, side by side when they fit. */
 export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
@@ -376,6 +574,10 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
   const blocks: Record<string, Placed> = {}
   const titles: Caption[] = []
   const trays: Tray[] = []
+  const marks: Mark[] = []
+  const zones: Zone[] = []
+  const rules: Rule[] = []
+  const starts: FrameLayout['starts'] = []
   let x = 0
   let y = 0
   let rowH = 0
@@ -393,6 +595,11 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
     if (s.title) titles.push({ id: s.id, text: s.title, x, y: y + 14 })
     for (const b of built.blocks) blocks[b.id] = { ...b, x: b.x + x, y: b.y + y + head }
     for (const t of built.trays) trays.push({ ...t, x: t.x + x, y: t.y + y + head })
+    const dy = y + head
+    for (const k of built.marks ?? []) marks.push({ ...k, x: k.x + x, y: k.y + dy })
+    for (const z of built.zones ?? []) zones.push({ ...z, x: z.x + x, y: z.y + dy, legend: z.legend ? [z.legend[0] + x, z.legend[1] + dy] : undefined })
+    for (const r of built.rules ?? []) rules.push({ ...r, x: r.x + x, y0: r.y0 + dy, y1: r.y1 + dy })
+    for (const st of built.starts ?? []) starts.push({ id: st.id, from: [st.from[0] + x, st.from[1] + dy], to: [st.to[0] + x, st.to[1] + dy] })
     rowH = Math.max(rowH, built.h + head)
     x += built.w + gapX
   }
@@ -403,7 +610,13 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
     if (p.tagSide === 'right') rects.push({ x: p.x + p.w, y: p.y, w: 70, h: p.h })
   }
   for (const t of titles) rects.push({ x: t.x, y: t.y - 12, w: textWidth(t.text, 12, false, 600), h: 16 })
-  return { blocks, titles, trays, bounds: union(rects), narrow }
+  for (const k of marks) {
+    const tw = textWidth(k.text, 12)
+    rects.push({ x: k.anchor === 'middle' ? k.x - tw / 2 : k.anchor === 'end' ? k.x - tw : k.x, y: k.y - 12, w: tw, h: 16 })
+  }
+  for (const r of rules) rects.push({ x: r.x - 30, y: r.y0 - 24, w: 60, h: r.y1 - r.y0 + 24 })
+  for (const st of starts) rects.push({ x: st.from[0], y: st.from[1] - 6, w: 4, h: 12 })
+  return { blocks, titles, trays, marks, zones, rules, starts, bounds: union(rects), narrow }
 }
 
 export function union(rects: Rect[]): Rect {

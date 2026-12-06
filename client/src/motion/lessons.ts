@@ -411,4 +411,6 @@ export const hashChain: LessonMaker = {
   },
 }
 
-export const LESSONS: LessonMaker[] = [listInsert, listReverse, bubbleSort, binarySearch, bstInsert, bfs, brackets, hashChain]
+import { SUBJECT_LESSONS } from './lessons-subjects.ts'
+
+export const LESSONS: LessonMaker[] = [listInsert, listReverse, bubbleSort, binarySearch, bstInsert, bfs, brackets, hashChain, ...SUBJECT_LESSONS]

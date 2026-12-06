@@ -17,8 +17,8 @@
   two frames and a time t in [0, 1], so a scrubber can stop anywhere.
 */
 import type { Block, Field, Frame, Tone } from './model.ts'
-import { FONT, refWidth, textWidth, type FrameLayout, type Placed, type Rect } from './layout.ts'
-import { HEAD_LEN, portsOf, routeOrtho, routeStraight, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
+import { FONT, refWidth, textWidth, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
+import { HEAD_LEN, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
 
 export const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const easeOut = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3))
@@ -37,6 +37,8 @@ export interface Wire {
   label?: string
   /** Where a reference starts (the dot in its compartment). */
   origin?: Pt
+  toPin?: number
+  flow?: boolean
 }
 
 /** Every connector a frame draws: reference fields and links. */
@@ -47,7 +49,7 @@ export function wiresOf(f: Frame): Wire[] {
       if (fl.ref && typeof fl.value === 'string' && f.blocks[fl.value])
         out.push({ id: `${b.id}.${fl.key}`, kind: 'ref', from: b.id, to: fl.value, directed: true, tone: fl.tone ?? (b.tone === 'active' || b.tone === 'focus' ? b.tone : 'base') })
   for (const l of Object.values(f.links))
-    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label })
+    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow })
   return out
 }
 
@@ -65,11 +67,21 @@ export function refCell(b: Block, r: Rect, key: string): Rect {
 export interface RoutedWire extends Wire {
   path: Path
   labelAt?: Pt
+  /** Where this wire branches off a sibling from the same source (drawn as a dot). */
+  junction?: Pt
 }
 
 /** Route every connector of a frame for the given block rectangles. */
 export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>): RoutedWire[] {
-  const obstacles = Object.values(rects)
+  const obstacles: Rect[] = Object.values(rects)
+  // Pointer tags are in the way too: arrows go round them, never under them.
+  const placed = rects as Record<string, Placed>
+  if (Object.values(placed).every((r) => 'tagSide' in r))
+    for (const t of tagSpots(f, placed).values()) {
+      if (t.side === 'top') obstacles.push({ x: t.x - t.w / 2, y: t.y - 36, w: t.w, h: 28 })
+      else if (t.side === 'bottom') obstacles.push({ x: t.x - t.w / 2, y: t.y + 28, w: t.w, h: 28 })
+      else obstacles.push({ x: t.x + 4, y: t.y - 11, w: t.w + 2, h: 22 })
+    }
   const taken: Track[] = []
   const incoming = new Map<string, Wire[]>()
   for (const w of wires) if (w.kind === 'ref') incoming.set(w.to, [...(incoming.get(w.to) ?? []), w])
@@ -111,19 +123,139 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
         { p: [vx, ra.y + ra.h], out: 'bottom', cost: 40, via: [dot, [vx, dot[1]]] },
       ]
       const full = direct ? straightRef(dot, [rb.x - 1.5, dot[1]]) : routeOrtho(exits, ports, obstacles, taken)
-      taken.push(...tracksOf(full))
+      taken.push(...tracksOf(full, w.from))
       out.push({ ...w, origin: dot, path: full })
+    } else if (w.toPin !== undefined) {
+      // A circuit wire: from the source's output (right middle) to the target's input pin.
+      const n = bb.pins ?? 1
+      const py = bb.shape === 'gate' ? rb.y + (rb.h * (w.toPin + 1)) / (n + 1) : rb.y + rb.h / 2
+      const inset = bb.shape === 'gate' ? gateInset(bb.gate, w.toPin, n) : 0
+      // Wires from one source share their trunk (the router favours it) and branch at a junction dot.
+      const path = routeOrtho([{ p: [ra.x + ra.w, ra.y + ra.h / 2], out: 'right' }], [{ p: [rb.x + inset, py], side: 'left' }], obstacles, taken, w.from)
+      taken.push(...tracksOf(path, w.from))
+      out.push({ ...w, path })
+    } else if (w.from === w.to) {
+      const path = selfLoop(ra, ba.shape === 'circle')
+      out.push({ ...w, path, labelAt: [ra.x + ra.w / 2, ra.y - 40] })
     } else {
       const two = w.directed && pair.has(`${w.to}>${w.from}`)
-      const path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', two ? 14 : 0, w.directed)
-      const mid = path.pts[Math.floor(path.pts.length / 2)]
-      const a = path.pts[0]
-      const z = path.pts[path.pts.length - 1]
-      const labelAt: Pt = path.pts.length > 2 ? mid : [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2]
-      out.push({ ...w, path, labelAt })
+      // Straight when clear; otherwise the gentlest bow that clears every other block.
+      const others = Object.entries(rects).filter(([k]) => k !== w.from && k !== w.to).map(([, r]) => r)
+      // The space a self-loop takes above its state is not for other arrows.
+      for (const l of wires) if (l.kind === 'link' && l.from === l.to && rects[l.from]) others.push({ x: rects[l.from].x - 8, y: rects[l.from].y - 44, w: rects[l.from].w + 16, h: 40 })
+      const base = two ? 14 : 0
+      let path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base, w.directed)
+      // Touching neighbours (a DP table): arc out so the arrow has room for its head.
+      if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)
+      for (const extra of [24, -24, 44, -44, 66, -66, 90, -90]) {
+        if (!others.some((r) => hits(path.pts, r))) break
+        path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+      }
+      out.push({ ...w, path, labelAt: w.label ? pointAt(path.pts, path.len / 2).p : undefined })
+    }
+  }
+  // Labels never sit on one another or on a block: slide each along its own line until clear.
+  const boxes: Rect[] = []
+  const boxAt = (p: Pt, text: string): Rect => {
+    const w = textWidth(text, 12) + 12
+    return { x: p[0] - w / 2, y: p[1] - 10, w, h: 20 }
+  }
+  const clash = (r: Rect) => boxes.some((b) => r.x < b.x + b.w + 2 && b.x < r.x + r.w + 2 && r.y < b.y + b.h + 2 && b.y < r.y + r.h + 2) || obstacles.some((b) => r.x < b.x + b.w && b.x < r.x + r.w && r.y < b.y + b.h && b.y < r.y + r.h)
+  for (const w of [...out].sort((a, b) => (a.from === a.to ? -1 : 0) - (b.from === b.to ? -1 : 0))) {
+    if (!w.label || !w.labelAt) continue
+    let best = w.labelAt
+    if (w.from !== w.to)
+      for (const k of [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8]) {
+        const p = pointAt(w.path.pts, w.path.len * k).p
+        if (!clash(boxAt(p, w.label))) {
+          best = p
+          break
+        }
+      }
+    w.labelAt = best
+    boxes.push(boxAt(best, w.label))
+  }
+
+  // Junctions: where a wire leaves a sibling from the same source.
+  for (const w of out) {
+    if (w.toPin === undefined) continue
+    for (const o of out) {
+      if (o === w || o.from !== w.from || o.toPin === undefined) continue
+      let last = -1
+      for (let i = 0; i < w.path.pts.length; i++) if (onPath(w.path.pts[i], o.path.pts)) last = i
+        else break
+      if (last > 0 && last < w.path.pts.length - 1) w.junction = w.path.pts[last]
     }
   }
   return out
+}
+
+function onPath(p: Pt, pts: Pt[]) {
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1]
+    const [bx, by] = pts[i]
+    const dx = bx - ax
+    const dy = by - ay
+    const L = dx * dx + dy * dy
+    const t = L ? Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / L)) : 0
+    if (Math.hypot(ax + dx * t - p[0], ay + dy * t - p[1]) < 0.8) return true
+  }
+  return false
+}
+
+/** Does a polyline pass through a rectangle (shrunk a little so grazing is fine)? */
+function hits(pts: Pt[], r: Rect, k = 3) {
+  const x0 = r.x - k
+  const x1 = r.x + r.w + k
+  const y0 = r.y - k
+  const y1 = r.y + r.h + k
+  for (let i = 1; i < pts.length; i++)
+    for (let s = 0; s <= 12; s++) {
+      const t = s / 12
+      const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t
+      const y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t
+      if (x > x0 && x < x1 && y > y0 && y < y1) return true
+    }
+  return false
+}
+
+/** Where an OR-family gate's curved back meets an input pin (wires stop at the body). */
+export function gateInset(kind: string | undefined, pin: number, n: number) {
+  if (!kind || !/or/.test(kind)) return 0
+  const t = (pin + 1) / (n + 1)
+  // The back is a quadratic from (0,0) through control (16, h/2) to (0,h): inset 32 t (1 - t).
+  return 32 * t * (1 - t)
+}
+
+/** A loop above a state, leaving at 10 o'clock and landing at 2 o'clock. */
+function selfLoop(r: Rect, round: boolean): Path {
+  const cx = r.x + r.w / 2
+  const cy = r.y + r.h / 2
+  const rx = r.w / 2
+  const ry = r.h / 2
+  const at = (deg: number): Pt => {
+    const a = (deg * Math.PI) / 180
+    return round ? [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] : [cx + rx * 0.6 * Math.cos(a), r.y]
+  }
+  const s0 = at(-125)
+  const e0 = at(-55)
+  const c1: Pt = [s0[0] - 18, r.y - 46]
+  const c2: Pt = [e0[0] + 18, r.y - 46]
+  const pts: Pt[] = []
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24
+    const u = 1 - t
+    pts.push([u ** 3 * s0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t ** 3 * e0[0], u ** 3 * s0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t ** 3 * e0[1]])
+  }
+  // Stop just short of the edge so the tip touches it.
+  const last = pts[pts.length - 1]
+  const prev = pts[pts.length - 2]
+  const d = Math.hypot(last[0] - prev[0], last[1] - prev[1]) || 1
+  pts[pts.length - 1] = [last[0] - ((last[0] - prev[0]) / d) * 1.5, last[1] - ((last[1] - prev[1]) / d) * 1.5]
+  let len = 0
+  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
+  const body = slice(pts, Math.max(0, len - HEAD_LEN + 1))
+  return { d: toD(body), pts, len }
 }
 
 function straightRef(a: Pt, b: Pt): Path {
@@ -148,6 +280,9 @@ export interface Beats {
   ms: number
 }
 
+/** Same connector, same target (and, for a signal, same value). */
+const same = (a: Wire | undefined, b: Wire) => !!a && a.to === b.to && (!b.flow || a.tone === b.tone)
+
 const near = (a: Rect, b: Rect) => Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.w - b.w) < 0.5
 
 const sameValues = (a: Field[], b: Field[]) => a.length === b.length && a.every((f, i) => f.value === b[i].value && f.key === b[i].key)
@@ -163,12 +298,15 @@ export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout):
   for (const id of Object.keys(A.blocks)) if (!B.blocks[id]) detach = true
   for (const [id, w] of wa) {
     const v = wb.get(id)
-    if (!v || v.to !== w.to) detach = true
+    if (!v || !same(w, v)) {
+      if (w.flow && v) attach = true
+      else detach = true
+    }
   }
-  for (const [id, w] of wb) {
-    const v = wa.get(id)
-    if (!v || v.to !== w.to) attach = true
-  }
+  for (const [id, w] of wb) if (!same(wa.get(id), w)) attach = true
+  for (const z of LB.zones) if (!LA.zones.some((y) => y.id === z.id && near(y, z) && y.tone === z.tone)) attach = true
+  for (const z of LA.zones) if (!LB.zones.some((y) => y.id === z.id)) detach = true
+  if (LA.rules.map((r) => r.x).join() !== LB.rules.map((r) => r.x).join()) move = true
   for (const [id, b] of Object.entries(B.blocks)) {
     const a = A.blocks[id]
     if (!a) {
@@ -243,10 +381,19 @@ export interface DrawTag {
   w: number
 }
 
+export interface DrawZone extends Zone {
+  opacity: number
+}
+
 export interface Picture {
   blocks: DrawBlock[]
   wires: DrawWire[]
   tags: DrawTag[]
+  zones: DrawZone[]
+  /** Clock rules at their current x. */
+  rules: FrameLayout['rules']
+  /** Dots travelling along a connector (a state machine's current state moving). */
+  tokens: { id: string; p: Pt }[]
   layout: FrameLayout
 }
 
@@ -302,14 +449,15 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       if (Math.abs(dx) > 1 && Math.abs(dy) < 1 && sameRow(B, b.of)) y += -Math.sign(dx) * Math.min(34, 10 + Math.abs(dx) * 0.22) * Math.sin(Math.PI * mv)
       x = Number(x.toFixed(2))
       y = Number(y.toFixed(2))
+      const w = lerp(ra.w, rb.w, mv)
       const changed = new Set<string>()
       b.fields.forEach((f, i) => {
         const g = a.fields[i]
         if (!f.ref && (!g || g.value !== f.value)) changed.add(f.key)
       })
       const swap = changed.size ? easeOut(at) : 1
-      rects[id] = { ...rb, x, y }
-      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w: rb.w, h: rb.h, opacity: 1, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
+      rects[id] = { ...rb, x, y, w }
+      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h: rb.h, opacity: 1, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
     } else if (a && ra && !b) {
       const k = easeOut(d)
       const [ex, ey] = ra.enter
@@ -318,7 +466,8 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       const k = easeOut(at)
       const [ex, ey] = rb.enter
       rects[id] = rb
-      blocks.push({ id, block: b, x: rb.x + ex * (1 - k), y: rb.y + ey * (1 - k), w: rb.w, h: rb.h, opacity: k, scale: 0.92 + 0.08 * k, swap: 1, glow: 0, changed: new Set() })
+      if (rb.grow) blocks.push({ id, block: b, x: rb.x, y: rb.y, w: Math.max(0.01, rb.w * ease(at)), h: rb.h, opacity: Math.min(1, at * 4), scale: 1, swap: 1, glow: 0, changed: new Set() })
+      else blocks.push({ id, block: b, x: rb.x + ex * (1 - k), y: rb.y + ey * (1 - k), w: rb.w, h: rb.h, opacity: k, scale: 0.92 + 0.08 * k, swap: 1, glow: 0, changed: new Set() })
     }
   }
 
@@ -327,9 +476,10 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
   const wb = wiresOf(B)
   const mapB = new Map(wb.map((w) => [w.id, w]))
   const mapA = new Map(wa.map((w) => [w.id, w]))
-  const keep = wb.filter((w) => mapA.get(w.id)?.to === w.to)
-  const gone = wa.filter((w) => mapB.get(w.id)?.to !== w.to)
-  const grow = wb.filter((w) => mapA.get(w.id)?.to !== w.to)
+  const keep = wb.filter((w) => same(mapA.get(w.id), w))
+  // A signal that changes value is not let go: the new value flows over the old.
+  const gone = wa.filter((w) => mapB.get(w.id)?.to !== w.to || (!w.flow && !same(w, mapB.get(w.id)!)))
+  const grow = wb.filter((w) => !same(mapA.get(w.id), w))
   const wires: DrawWire[] = []
   // Blocks at rest: route once (kept and new together, so they share space
   // politely). While blocks travel, the kept connectors follow them live.
@@ -343,6 +493,8 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
   for (const w of routedB) {
     if (grow.some((g) => g.id === w.id)) {
       const k = ease(at)
+      const old = w.flow ? mapA.get(w.id) : undefined
+      if (old && k < 1) wires.push({ ...w, id: `${w.id}~was`, tone: old.tone, drawn: 1, opacity: 1 })
       if (k > 0) wires.push({ ...w, drawn: k, opacity: 1 })
     } else {
       const fadeIn = A.blocks[w.from] && A.blocks[w.to] ? 1 : easeOut(at)
@@ -377,7 +529,34 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     else if (s0) tags.push({ name, tone: q!.tone, ...s0, opacity: 1 - easeOut(d || at) })
   }
 
-  return { blocks, wires, tags, layout: LB }
+  // Shaded regions fade in (and out) with the attach and detach beats; one that changes shape morphs.
+  const zones: DrawZone[] = []
+  for (const z of LB.zones) {
+    const old = LA.zones.find((y) => y.id === z.id)
+    if (old) zones.push({ ...z, x: lerp(old.x, z.x, ease(at)), y: lerp(old.y, z.y, ease(at)), w: lerp(old.w, z.w, ease(at)), h: lerp(old.h, z.h, ease(at)), opacity: 1 })
+    else zones.push({ ...z, opacity: easeOut(at) })
+  }
+  for (const z of LA.zones) if (!LB.zones.some((y) => y.id === z.id)) zones.push({ ...z, opacity: 1 - easeOut(d) })
+
+  const rules = LB.rules.map((r) => {
+    const old = LA.rules.find((x) => x.id === r.id)
+    return old ? { ...r, x: lerp(old.x, r.x, mv || (beats.move ? 0 : 1)) } : r
+  })
+
+  // A pointer moving between two connected blocks sends a dot along the connection.
+  const tokens: Picture['tokens'] = []
+  if (beats.move && mv > 0 && mv < 1)
+    for (const p of B.pointers) {
+      const q = A.pointers.find((x) => x.name === p.name)
+      if (!q?.to || !p.to || q.to === p.to) continue
+      const w = routedB.find((x) => (x.from === q.to && x.to === p.to) || (!x.directed && x.from === p.to && x.to === q.to))
+      if (!w) continue
+      const fwd = w.from === q.to
+      const at2 = pointAt(w.path.pts, w.path.len * (fwd ? mv : 1 - mv))
+      tokens.push({ id: p.name, p: at2.p })
+    }
+
+  return { blocks, wires, tags, zones, rules, tokens, layout: LB }
 }
 
 function sameRow(f: Frame, of: string) {

@@ -14,7 +14,7 @@
   pointer moving from one block to another glides, and a value changing in a
   field cross-fades. Nothing here knows about pixels.
 */
-import type { Block, Field, Frame, InputSpec, Lesson, Link, Note, Pointer, Structure, Tone } from './model.ts'
+import type { Block, Field, Frame, GateKind, InputSpec, Lesson, Link, Note, Pointer, Region, Structure, Tone } from './model.ts'
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T
 const str = (v: unknown) => (v === null || v === undefined ? null : typeof v === 'number' ? v : String(v))
@@ -159,8 +159,8 @@ export class Motion {
     return L
   }
 
-  array(id: string, values: (string | number | null)[], o: { title?: string; index?: boolean } = {}) {
-    const s: Structure = { id, kind: 'array', title: o.title, order: [] }
+  array(id: string, values: (string | number | null)[], o: { title?: string; index?: boolean | string[]; vertical?: boolean } = {}) {
+    const s: Structure = { id, kind: 'array', title: o.title, order: [], vertical: o.vertical }
     this.structures.push(s)
     const A = new ArrayApi(this, s, o.index ?? true)
     values.forEach((v) => s.order!.push(v === null ? null : A.make(v)))
@@ -204,8 +204,40 @@ export class Motion {
     return Q
   }
 
+  /** A table (a relation, a process table, a page table). Rows are ids so they can move, enter and leave. */
+  table(id: string, columns: string[], rows: (string | number)[][], o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'table', title: o.title, columns, rows: [] }
+    this.structures.push(s)
+    const T = new TableApi(this, s)
+    rows.forEach((r) => T.add(r))
+    return T
+  }
+
+  /** A grid of cells with optional headers (a K-map, a DP table, a matrix, memory frames). */
+  grid(id: string, values: (string | number | null)[][], o: { title?: string; rowHeads?: string[]; colHeads?: string[] } = {}) {
+    const s: Structure = { id, kind: 'grid', title: o.title, rows: o.rowHeads, colHeads: o.colHeads, cells: [], regions: [] }
+    this.structures.push(s)
+    const G = new GridApi(this, s)
+    values.forEach((row, r) => (s.cells![r] = row.map((v, c) => G.make(r, c, v))))
+    return G
+  }
+
+  /** A timeline (a CPU Gantt chart, a disk schedule). */
+  timeline(id: string, o: { title?: string; lanes?: string[] } = {}) {
+    const s: Structure = { id, kind: 'timeline', title: o.title, lanes: o.lanes ?? [''], spans: {}, now: null }
+    this.structures.push(s)
+    return new TimelineApi(this, s)
+  }
+
+  /** A logic circuit: inputs, gates and outputs on a grid, wired pin to pin. */
+  circuit(id: string, o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'circuit', title: o.title, at: {} }
+    this.structures.push(s)
+    return new CircuitApi(this, s)
+  }
+
   hash(id: string, buckets: number, o: { title?: string } = {}) {
-    const s: Structure = { id, kind: 'hash', title: o.title, order: [], chains: [] }
+    const s: Structure = { id, kind: 'hash', title: o.title, order: [] }
     this.structures.push(s)
     return new HashApi(this, s, buckets)
   }
@@ -327,8 +359,8 @@ export class ListApi {
 export class ArrayApi {
   readonly m: Motion
   readonly s: Structure
-  private index: boolean
-  constructor(m: Motion, s: Structure, index: boolean) {
+  private index: boolean | string[]
+  constructor(m: Motion, s: Structure, index: boolean | string[]) {
     this.m = m
     this.s = s
     this.index = index
@@ -342,7 +374,7 @@ export class ArrayApi {
 
   relabel() {
     this.s.order!.forEach((id, i) => {
-      if (id) this.m.block(id).under = this.index ? String(i) : undefined
+      if (id) this.m.block(id).under = Array.isArray(this.index) ? this.index[i] : this.index ? String(i) : undefined
     })
   }
 
@@ -540,6 +572,18 @@ export class GraphApi {
     this.m.block(id).under = under
     return this
   }
+
+  /** State machines: mark accepting states (double ring). */
+  accept(...ids: string[]) {
+    for (const id of ids) this.m.block(id).ring = true
+    return this
+  }
+
+  /** State machines: the start state gets an arrow from nowhere. */
+  startAt(id: string) {
+    this.s.start = id
+    return this
+  }
 }
 
 /* ---------------------------------------------------------- stack and queue */
@@ -653,6 +697,252 @@ export class HashApi {
       out.push(at)
       at = this.m.block(at).fields[1].value as string | null
     }
+    return out
+  }
+}
+
+/* ------------------------------------------------------------------- table */
+
+export class TableApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  cell(row: string, col: string | number) {
+    const c = typeof col === 'number' ? this.s.columns![col] : col
+    return `${this.s.id}:${row}:${c}`
+  }
+
+  /** Add a row at the end (or at `at`). Returns its row id. */
+  add(values: (string | number)[], at?: number, id?: string) {
+    const row = id ?? this.m.uid('r')
+    this.s.columns!.forEach((c, k) =>
+      this.m.addBlock({ id: this.cell(row, c), of: this.s.id, shape: 'cell', group: `col${k}`, fields: [{ key: 'v', value: str(values[k] ?? '') }] }),
+    )
+    if (at === undefined) this.s.rows!.push(row)
+    else this.s.rows!.splice(at, 0, row)
+    return row
+  }
+
+  remove(row: string) {
+    for (const c of this.s.columns!) this.m.removeBlock(this.cell(row, c))
+    this.s.rows = this.s.rows!.filter((r) => r !== row)
+    return this
+  }
+
+  get(row: string, col: string | number) {
+    return this.m.block(this.cell(row, col)).fields[0].value
+  }
+
+  set(row: string, col: string | number, v: string | number) {
+    this.m.block(this.cell(row, col)).fields[0].value = str(v)
+    return this
+  }
+
+  /** Colour a whole row (or one cell when `col` is given). */
+  mark(row: string, tone: Tone | null, col?: string | number) {
+    const cols = col === undefined ? this.s.columns! : [typeof col === 'number' ? this.s.columns![col] : col]
+    for (const c of cols) this.m.mark(this.cell(row, c), tone)
+    return this
+  }
+
+  /** Reorder rows (the rows glide to their new places). */
+  order(rows: string[]) {
+    this.s.rows = rows.slice()
+    return this
+  }
+
+  ids() {
+    return this.s.rows!.slice()
+  }
+
+  row(row: string) {
+    return this.s.columns!.map((c) => this.get(row, c))
+  }
+}
+
+/* -------------------------------------------------------------------- grid */
+
+export class GridApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  make(r: number, c: number, v: string | number | null) {
+    const id = `${this.s.id}:${r}:${c}`
+    this.m.addBlock({ id, of: this.s.id, shape: 'cell', fields: [{ key: 'v', value: str(v) }] })
+    return id
+  }
+
+  at(r: number, c: number) {
+    return `${this.s.id}:${r}:${c}`
+  }
+
+  get(r: number, c: number) {
+    return this.m.block(this.at(r, c)).fields[0].value
+  }
+
+  set(r: number, c: number, v: string | number | null) {
+    this.m.block(this.at(r, c)).fields[0].value = str(v)
+    return this
+  }
+
+  mark(r: number, c: number, tone: Tone | null) {
+    this.m.mark(this.at(r, c), tone)
+    return this
+  }
+
+  /** A small mark in the cell's corner (a DP direction ↖ ↑ ←, a K-map minterm number). */
+  corner(r: number, c: number, text: string | null) {
+    const b = this.m.block(this.at(r, c))
+    b.fields = b.fields.filter((f) => f.key !== 'corner')
+    if (text !== null) b.fields.push({ key: 'corner', value: text })
+    return this
+  }
+
+  /** Shade a rectangle of cells (inclusive). */
+  region(id: string, r0: number, c0: number, r1: number, c1: number, tone: Tone = 'active', label?: string) {
+    this.unregion(id)
+    this.s.regions!.push({ id, r0, c0, r1, c1, tone, label } as Region)
+    return this
+  }
+
+  unregion(id: string) {
+    this.s.regions = this.s.regions!.filter((g) => g.id !== id)
+    return this
+  }
+
+  /** An arrow from one cell to another (a DP dependency). */
+  arrow(id: string, from: [number, number], to: [number, number], tone: Tone = 'active') {
+    this.m.link(id, this.at(...from), this.at(...to), { tone })
+    return this
+  }
+
+  get rows() {
+    return this.s.cells!.length
+  }
+
+  get cols() {
+    return this.s.cells![0]?.length ?? 0
+  }
+}
+
+/* ---------------------------------------------------------------- timeline */
+
+export class TimelineApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** A bar from `start` to `end` on a lane. Returns its id. */
+  bar(label: string, start: number, end: number, o: { lane?: number; id?: string; tone?: Tone } = {}) {
+    const id = o.id ?? this.m.uid(`${this.s.id}_`)
+    this.m.addBlock({ id, of: this.s.id, shape: 'bar', tone: o.tone, fields: [{ key: 'v', value: label }] })
+    this.s.spans![id] = { lane: o.lane ?? 0, start, end }
+    return id
+  }
+
+  /** Stretch a bar (a running slice that grows). */
+  extend(id: string, end: number) {
+    this.s.spans![id].end = end
+    return this
+  }
+
+  clock(t: number | null) {
+    this.s.now = t
+    return this
+  }
+}
+
+/* ----------------------------------------------------------------- circuit */
+
+export class CircuitApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** An input switch (shows 0 or 1). */
+  input(name: string, at: [number, number], v: 0 | 1 = 0) {
+    this.m.addBlock({ id: name, of: this.s.id, shape: 'cell', group: 'io', caption: name, fields: [{ key: 'v', value: v }], tone: v ? 'active' : 'base' })
+    this.s.at![name] = at
+    return name
+  }
+
+  /** An output lamp. */
+  output(name: string, at: [number, number]) {
+    this.m.addBlock({ id: name, of: this.s.id, shape: 'cell', group: 'io', caption: name, fields: [{ key: 'v', value: '?' }] })
+    this.s.at![name] = at
+    return name
+  }
+
+  gate(id: string, kind: GateKind, at: [number, number], pins = kind === 'not' || kind === 'buf' ? 1 : 2) {
+    this.m.addBlock({ id, of: this.s.id, shape: 'gate', gate: kind, pins, group: 'gate', fields: [{ key: 'v', value: kind.toUpperCase() }] })
+    this.s.at![id] = at
+    return id
+  }
+
+  /** A wire from a block's output to a gate's input pin (or an output lamp). */
+  wire(from: string, to: string, pin = 0) {
+    const id = `${this.s.id}:${from}>${to}:${pin}`
+    this.m.links[id] = { id, from, to, directed: false, tone: 'base', toPin: pin, flow: true }
+    return id
+  }
+
+  set(name: string, v: 0 | 1) {
+    const b = this.m.block(name)
+    b.fields[0].value = v
+    b.tone = v ? 'active' : 'base'
+    return this
+  }
+
+  /** Work out every gate and output from the inputs, colour the wires that carry 1. Returns output values. */
+  evaluate(): Record<string, number> {
+    const val: Record<string, number> = {}
+    const links = Object.values(this.m.links).filter((l) => l.id.startsWith(`${this.s.id}:`))
+    const ins = (id: string) => links.filter((l) => l.to === id).sort((a, b) => (a.toPin ?? 0) - (b.toPin ?? 0))
+    const get = (id: string, seen = new Set<string>()): number => {
+      if (val[id] !== undefined) return val[id]
+      if (seen.has(id)) return 0
+      seen.add(id)
+      const b = this.m.block(id)
+      let v: number
+      if (b.shape === 'gate') {
+        const xs = ins(id).map((l) => get(l.from, seen))
+        const and = xs.every(Boolean)
+        const or = xs.some(Boolean)
+        const xor = xs.filter(Boolean).length % 2 === 1
+        v = { and, or, xor, nand: !and, nor: !or, xnor: !xor, not: !xs[0], buf: !!xs[0] }[b.gate ?? 'buf'] ? 1 : 0
+      } else {
+        const src = ins(id)[0]
+        v = src ? get(src.from, seen) : Number(b.fields[0].value) ? 1 : 0
+      }
+      val[id] = v
+      return v
+    }
+    const out: Record<string, number> = {}
+    for (const id of Object.keys(this.s.at!)) {
+      const b = this.m.block(id)
+      const v = get(id)
+      if (b.shape === 'gate') b.tone = v ? 'active' : 'base'
+      else if (ins(id).length) {
+        b.fields[0].value = v
+        b.tone = v ? 'done' : 'base'
+        out[id] = v
+      }
+    }
+    for (const l of links) l.tone = val[l.from] ? 'active' : 'base'
     return out
   }
 }
