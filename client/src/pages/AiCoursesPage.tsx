@@ -86,7 +86,7 @@ export default function AiCoursesPage() {
       {course?.story && <p className="m-0 max-w-3xl font-serif text-[17px] leading-relaxed text-text-primary italic">{course.story}</p>}
       {course?.nexus && (
         <p className="m-0 text-[14px] text-text-secondary">
-          The same subject as a skill tree: <Link to={`/learn/${course.nexus.id}`} className="underline underline-offset-2">{course.nexus.name}</Link>.
+          The same subject as a skill tree: <Link to={`/courses/${course.nexus.id}`} className="underline underline-offset-2">{course.nexus.name}</Link>.
         </p>
       )}
       <div className="space-y-1">

@@ -1695,7 +1695,7 @@ export function RadialWeb({
           dirty.current = true
           // About to open it: warm its page and tree.
           const sid = sec ?? (key ? key.split(':')[0] : null)
-          if (sid) prefetchSubjectRoute(`/learn/${sid}`)
+          if (sid) prefetchSubjectRoute(`/courses/${sid}`)
         }
         if (key !== hovered.current) {
           const it = key ? items.get(key) : null

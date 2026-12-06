@@ -469,7 +469,7 @@ export function FieldNotes({ stats, items }: { stats: StatsResponse; items: Reco
       const t = DSA_TOPICS.find((x) => x.id === topic)
       out.push({
         at: Date.parse(v.doneAt),
-        to: `/learn/dsa/${topic}/${page}`,
+        to: `/courses/dsa/${topic}/${page}`,
         text: (
           <>
             Read <em>{humanize(page ?? '')}</em>

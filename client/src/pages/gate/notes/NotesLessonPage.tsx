@@ -186,7 +186,7 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
   const cluster = structure?.clusters.find((c) => c.id === nexusId) ?? null
   const skill = useMemo(() => cluster?.nodes.find((n) => n.ls?.includes(lesson.id)) ?? null, [cluster, lesson.id])
   // Subjects with no Nexus home (or before the map loads) go to their notes page.
-  const homeHref = cluster ? `/learn/${nexusId}` : NOTES_ROUTES.subject(subject.id)
+  const homeHref = cluster ? `/courses/${nexusId}` : NOTES_ROUTES.subject(subject.id)
   const [prefs, setPrefs] = useNotesPrefs()
   const [treeOpen, setTreeOpen] = useState(false)
   const article = useRef<HTMLElement>(null)
@@ -323,14 +323,14 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
             <div className="nr-bar">
               <Crumbs
                 items={[
-                  { label: 'Learn', to: '/learn' },
+                  { label: 'Learn', to: '/courses' },
                   { label: subject.title, to: homeHref },
                   { label: `Chapter ${chapter.n}` },
                 ]}
               />
               <span className="nr-bar-links">
                 {cluster && (
-                  <Link to={skill ? `/learn/${nexusId}/${skill.id}?card=1` : `/learn/${nexusId}?view=tree`} className="nr-bar-link" title={skill ? `The skill this lesson teaches: ${skill.n}` : undefined}>
+                  <Link to={skill ? `/courses/${nexusId}/skill/${skill.id}?card=1` : `/courses/${nexusId}?view=tree`} className="nr-bar-link" title={skill ? `The skill this lesson teaches: ${skill.n}` : undefined}>
                     <Icon name="nexus" className="size-3.5" aria-hidden="true" /> {skill ? 'Skill' : 'Skill tree'}
                   </Link>
                 )}

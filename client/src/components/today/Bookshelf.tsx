@@ -71,7 +71,7 @@ function NotesBookCard({ s, home }: { s: NotesSubject; home: string }) {
       read,
       total: lessons.length || s.lessonCount,
       unit: 'lessons',
-      next: nx ? { title: nx.title, to: `/gate/notes/${s.id}/${nx.id}` } : null,
+      next: nx ? { title: nx.title, to: `/courses/${s.id}/${nx.id}` } : null,
       home,
     }
   }, [tree.data, progress, s, home])
@@ -94,8 +94,8 @@ export function Bookshelf({ items, homeOf }: { items: Record<string, ItemState>;
       read,
       total,
       unit: 'pages',
-      next: nx ? { title: nx.title, to: `/learn/dsa/${nx.id}` } : null,
-      home: '/learn/dsa',
+      next: nx ? { title: nx.title, to: `/courses/dsa/${nx.id}` } : null,
+      home: '/courses/dsa',
     }
   }, [items])
   // Hidden only means not on the GATE notes index; written lessons belong on the shelf.
@@ -110,7 +110,7 @@ export function Bookshelf({ items, homeOf }: { items: Record<string, ItemState>;
             Lessons ready to read
           </h2>
         </div>
-        <Link to="/learn" className="ed-link ed-ui">
+        <Link to="/courses" className="ed-link ed-ui">
           Every subject
         </Link>
       </div>

@@ -42,7 +42,6 @@ const NexusPage = lazy(pageLoaders.NexusPage)
 const CoursesPage = lazy(pageLoaders.CoursesPage)
 const AnalyticsPage = lazy(pageLoaders.AnalyticsPage)
 const AchievementsPage = lazy(pageLoaders.AchievementsPage)
-const LearnPage = lazy(pageLoaders.LearnPage)
 const LearnTopicPage = lazy(pageLoaders.LearnTopicPage)
 const AiCoursesPage = lazy(pageLoaders.AiCoursesPage)
 const LanguagesCoursePage = lazy(pageLoaders.LanguagesCoursePage)
@@ -59,8 +58,6 @@ const GateReviewPage = lazy(pageLoaders.GateReviewPage)
 const GateDailyPage = lazy(pageLoaders.GateDailyPage)
 const GateTestsPage = lazy(pageLoaders.GateTestsPage)
 const GateTestPage = lazy(pageLoaders.GateTestPage)
-const NotesIndexPage = lazy(pageLoaders.NotesIndexPage)
-const NotesSubjectPage = lazy(pageLoaders.NotesSubjectPage)
 const NotesLessonPage = lazy(pageLoaders.NotesLessonPage)
 const NotesFontsPage = lazy(pageLoaders.NotesFontsPage)
 const SocialPage = lazy(pageLoaders.SocialPage)
@@ -100,13 +97,36 @@ function QuickChatGate() {
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
 
-/** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under /learn. */
+/** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
   const { subject = '', node } = useParams()
   const { hash } = useLocation()
   const n = node ?? (decodeURIComponent(hash.replace(/^#/, '')) || null)
-  return <Navigate to={`/learn/${encodeURIComponent(subject)}${n ? `/${encodeURIComponent(n)}` : ''}`} replace />
+  return <Navigate to={`/courses/${encodeURIComponent(subject)}${n ? `/skill/${encodeURIComponent(n)}` : ''}`} replace />
 }
+
+/**
+ * Courses folds in Learn, the GATE notes and the subject pages (docs/courses/PLAN.md §2):
+ * every older address lands on its new one, keeping ?query and #hash.
+ */
+function Moved({ to }: { to: (p: Readonly<Record<string, string | undefined>>) => string }) {
+  const params = useParams()
+  const { search, hash } = useLocation()
+  const target = to(params)
+  return <Navigate to={`${target}${target.includes('?') ? search.replace(/^\?/, '&') : search}${hash}`} replace />
+}
+
+/** /learn (and its old ?tab=) → Courses; the GATE tab → the GATE home. */
+function LearnMoved() {
+  const { search, hash } = useLocation()
+  const q = new URLSearchParams(search)
+  const tab = q.get('tab')
+  if (tab === 'gate') return <Navigate to="/gate" replace />
+  const view = tab === 'tutorials' || tab === 'paths' ? `?view=${tab}` : ''
+  return <Navigate to={`/courses${view}${hash}`} replace />
+}
+
+const enc = encodeURIComponent
 
 function PageLoader() {
   // The mark writing itself, on a loop, while the page arrives.
@@ -183,16 +203,22 @@ export default function App() {
             <Route path="/workshop" element={<WorkshopPage />} />
             <Route path="/nexus" element={<NexusPage />} />
             <Route path="/courses" element={<CoursesPage />} />
+            {/* Courses: a subject's home, its written lessons, its skills, and the DSA course. */}
+            <Route path="/courses/dsa/skill/:node" element={<SubjectPage />} />
+            <Route path="/courses/dsa/:topic/practice" element={<LearnPracticePage />} />
+            <Route path="/courses/dsa/:topic/:page?" element={<LearnTopicPage />} />
+            <Route path="/courses/:subject" element={<SubjectPage />} />
+            <Route path="/courses/:subject/skill/:node" element={<SubjectPage />} />
+            <Route path="/courses/:subject/:lesson" element={<NotesLessonPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/achievements" element={<AchievementsPage />} />
             {/* AI Lab was retired; AI courses live under Learn. Keep old links working. */}
-            <Route path="/ailab/*" element={<Navigate to="/learn" replace />} />
-            <Route path="/learn" element={<LearnPage />} />
-            {/* System Design was removed (2026-11): old links land on Learn. */}
-            <Route path="/learn/system-design/*" element={<Navigate to="/learn" replace />} />
-            <Route path="/learn/dsa/:topic/practice" element={<LearnPracticePage />} />
-            <Route path="/learn/dsa/:topic/:page?" element={<LearnTopicPage />} />
-            {/* Every Nexus subject's one page: its course tree; a node opens its lesson in place. */}
+            <Route path="/ailab/*" element={<Navigate to="/courses" replace />} />
+            <Route path="/learn" element={<LearnMoved />} />
+            {/* System Design was removed (2026-11): old links land on Courses. */}
+            <Route path="/learn/system-design/*" element={<Navigate to="/courses" replace />} />
+            <Route path="/learn/dsa/:topic/practice" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}/practice`} />} />
+            <Route path="/learn/dsa/:topic/:page?" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}${p.page ? `/${enc(p.page)}` : ''}`} />} />
             <Route path="/learn/ai-courses" element={<AiCoursesPage />} />
             <Route path="/learn/ai-courses/:course" element={<AiCoursesPage />} />
             <Route path="/learn/ai-courses/:course/:topic/practice" element={<LearnPracticePage />} />
@@ -200,18 +226,19 @@ export default function App() {
             <Route path="/learn/languages" element={<LanguagesCoursePage />} />
             <Route path="/learn/languages/:topic/practice" element={<LearnPracticePage />} />
             <Route path="/learn/languages/:topic/:page?" element={<LearnTopicPage />} />
-            <Route path="/learn/dsa" element={<SubjectPage />} />
-            <Route path="/learn/dsa/skill/:node" element={<SubjectPage />} />
-            <Route path="/learn/:subject" element={<SubjectPage />} />
-            <Route path="/learn/:subject/:node" element={<SubjectPage />} />
+            <Route path="/learn/dsa" element={<Navigate to="/courses/dsa" replace />} />
+            <Route path="/learn/dsa/skill/:node" element={<Moved to={(p) => `/courses/dsa/skill/${enc(p.node!)}`} />} />
+            <Route path="/learn/:subject" element={<Moved to={(p) => `/courses/${enc(p.subject!)}`} />} />
+            <Route path="/learn/:subject/:node" element={<Moved to={(p) => `/courses/${enc(p.subject!)}/skill/${enc(p.node!)}`} />} />
             <Route path="/gate" element={<LegacyGateRedirect><GateHomePage /></LegacyGateRedirect>} />
             <Route path="/gate/practice" element={<GatePage />} />
             <Route path="/gate/subjects/:subject" element={<GateSubjectAlias />} />
             <Route path="/gate/subjects/:subject/:node" element={<GateSubjectAlias />} />
-            <Route path="/gate/notes" element={<NotesIndexPage />} />
+            {/* The GATE notes are Courses lessons now (their subject id is the course id). */}
+            <Route path="/gate/notes" element={<Navigate to="/courses" replace />} />
             <Route path="/gate/notes/_fonts" element={<NotesFontsPage />} />
-            <Route path="/gate/notes/:subject" element={<NotesSubjectPage />} />
-            <Route path="/gate/notes/:subject/:lesson" element={<NotesLessonPage />} />
+            <Route path="/gate/notes/:subject" element={<Moved to={(p) => `/courses/${enc(p.subject!)}`} />} />
+            <Route path="/gate/notes/:subject/:lesson" element={<Moved to={(p) => `/courses/${enc(p.subject!)}/${enc(p.lesson!)}`} />} />
             <Route path="/gate/review" element={<GateReviewPage />} />
             <Route path="/gate/daily" element={<GateDailyPage />} />
             <Route path="/gate/tests" element={<GateTestsPage />} />

@@ -23,7 +23,7 @@ test("every subject map is in the tree, laid out, with chapters and lessons", ()
     assert.ok(s.chapters.length > 0, `${s.id} has chapters`);
     for (const c of s.chapters) {
       assert.ok(Array.isArray(c.at), `${s.id}/${c.id} has a position`);
-      for (const l of c.lessons) assert.match(l.href, /^\/(learn|gate\/notes)\//, `${s.id}/${l.id} links somewhere real`);
+      for (const l of c.lessons) assert.match(l.href, /^\/courses\/[^/]+\/./, `${s.id}/${l.id} links to its Courses address`);
     }
   }
 });

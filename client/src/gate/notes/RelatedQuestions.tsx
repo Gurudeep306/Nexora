@@ -31,7 +31,7 @@ const KIND = { example: 'Worked example', practice: 'Practice', pyq: 'Past GATE'
 function hrefOf(subject: string, r: Related): string {
   if (r.kind === 'pyq') return `/gate/practice?ids=${encodeURIComponent(r.id)}`
   if (r.kind === 'example') return `${NOTES_ROUTES.lesson(subject, r.lesson)}#${domId(r.id.split('#')[1] ?? '')}`
-  return `/learn/${encodeURIComponent(subject)}?view=questions&q=${encodeURIComponent(r.id)}`
+  return `/courses/${encodeURIComponent(subject)}?view=questions&q=${encodeURIComponent(r.id)}`
 }
 
 /** `pyq`: a past GATE question (any subject's notes). Else `subject` + `kind` + `id` of a bank item. */

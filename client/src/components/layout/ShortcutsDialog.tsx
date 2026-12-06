@@ -12,7 +12,7 @@ const LABELS: Record<string, string> = {
   '/contests': 'Contests',
   '/nexus': 'Nexus',
   '/analytics': 'Analytics',
-  '/learn': 'Learn',
+  '/courses': 'Courses',
   '/social': 'Social',
   '/bookmarks': 'Bookmarks',
   '/submissions': 'Submissions',

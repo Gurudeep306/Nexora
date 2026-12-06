@@ -46,9 +46,10 @@ export function useCourseTree() {
   return useApi<CourseTree>(() => api.get('/api/courses/tree'), [], { cacheKey: 'courses:tree' })
 }
 
-/** Is a notes lesson href (/gate/notes/<subject>/<lesson>)? → [subject, lesson]. */
+/** Is a written lesson's href (/courses/<subject>/<lesson>, or the older /gate/notes/…)? → [subject, lesson]. */
 function notesKey(href: string): [string, string] | null {
-  const m = /^\/gate\/notes\/([^/]+)\/([^/?#]+)/.exec(href)
+  // Not a skill (/courses/<id>/skill/…) and not a DSA lesson (/courses/dsa/…).
+  const m = /^\/(?:gate\/notes|courses)\/(?!dsa\/)([^/]+)\/(?!skill(?:\/|$))([^/?#]+)/.exec(href)
   return m ? [m[1], m[2]] : null
 }
 
@@ -91,5 +92,5 @@ export function useCourseProgress(tree: CourseTree | null): Record<string, Subje
   }, [tree, notes, state])
 }
 
-/** Where a subject's page is (Courses folds Learn and Nexus in later phases). */
-export const subjectPage = (id: string) => (id === 'dsa' ? '/learn/dsa' : `/learn/${encodeURIComponent(id)}`)
+/** Where a subject's page is. */
+export const subjectPage = (id: string) => `/courses/${encodeURIComponent(id)}`

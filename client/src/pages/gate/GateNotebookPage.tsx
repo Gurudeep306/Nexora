@@ -145,7 +145,7 @@ function Highlights({ list, loading }: { list: Highlight[]; loading: boolean }) 
       {loading ? (
         <Skeleton className="h-48 w-full rounded-lg" />
       ) : !list.length ? (
-        <EmptyHint icon="book" title="No highlights yet" action={<LinkButton to="/gate/notes" icon="book">Open the notes</LinkButton>}>
+        <EmptyHint icon="book" title="No highlights yet" action={<LinkButton to="/courses" icon="book">Open the notes</LinkButton>}>
           Select any sentence in a notes lesson to highlight it or add a note in your own words. Everything you mark shows up here.
         </EmptyHint>
       ) : !shown.length ? (
@@ -160,7 +160,7 @@ function Highlights({ list, loading }: { list: Highlight[]; loading: boolean }) 
                 {g.map((h) => (
                   <li key={h.id}>
                     <Link
-                      to={`/gate/notes/${encodeURIComponent(h.subject)}/${encodeURIComponent(h.lesson)}#hl=${h.id}`}
+                      to={`/courses/${encodeURIComponent(h.subject)}/${encodeURIComponent(h.lesson)}#hl=${h.id}`}
                       className="flex gap-3 rounded-xl border border-border px-3 py-2.5 transition-colors hover:border-border-strong"
                     >
                       <span aria-hidden="true" className="w-1 shrink-0 self-stretch rounded-full" style={{ background: HL_TINT[h.color] ?? HL_TINT.yellow }} />

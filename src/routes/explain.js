@@ -198,7 +198,7 @@ function targetInfo(kind, target, about) {
     if (!LEARN_RE.test(base)) return null;
     const [topic, page] = base.split("/");
     const name = cleanAbout(about) || `${topic.replace(/-/g, " ")} · ${page.replace(/-/g, " ")}`;
-    return { title: name, link: `/learn/dsa/${topic}/${page}${section ? `#${section}` : ""}` };
+    return { title: name, link: `/courses/dsa/${topic}/${page}${section ? `#${section}` : ""}` };
   }
   const [subject, lesson] = base.split("/");
   const s = require("./gate-notes").loadGateNotes().subjects.get(subject || "");
@@ -210,7 +210,7 @@ function targetInfo(kind, target, about) {
     if (!h) return null;
     title += ` · ${h.text}`;
   }
-  return { title, link: `/gate/notes/${subject}/${lesson}${section ? `#n-${section}` : ""}` };
+  return { title, link: `/courses/${subject}/${lesson}${section ? `#n-${section}` : ""}` };
 }
 
 const fileOf = (v) => path.join(DIR, `${v.id}.${MIMES[v.mime]}`);

@@ -11,7 +11,7 @@ import type { ActionSpec } from './types'
 /** Places people say they want to go, beyond the nav labels ("label|alias|…"). */
 export const EXTRA_PLACES: { to: string; label: string }[] = [
   { to: '/gate', label: 'GATE|gate prep|gate section' },
-  { to: '/gate/notes', label: 'Notes|gate notes|notes section|नोट्स' },
+  { to: '/courses', label: 'Notes|gate notes|notes section|नोट्स' },
   { to: '/gate/practice', label: 'Practice|gate practice|practice questions' },
   { to: '/gate/tests', label: 'Tests|mock tests|mock test|test series' },
   { to: '/gate/review', label: 'Review|revision|review queue' },
@@ -23,7 +23,7 @@ export const EXTRA_PLACES: { to: string; label: string }[] = [
 export const PAGE_ALIASES: Record<string, string[]> = {
   '/hub': ['home page', 'hub', 'ghar', 'dashboard'],
   '/problems': ['problem list', 'questions list', 'coding problems'],
-  '/learn': ['learning', 'courses', 'lessons'],
+  '/courses': ['learning', 'courses', 'lessons', 'learn', 'course map'],
   '/theme': ['themes', 'appearance', 'theme'],
   '/submissions': ['my submissions'],
   '/settings': ['setting'],

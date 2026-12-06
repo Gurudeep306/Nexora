@@ -48,7 +48,7 @@ const bloom: { subject: string | null; node: string | null; origin: string } = {
 function useSubjectRoute() {
   const { subject, node } = useParams()
   const { pathname } = useLocation()
-  return { subject: subject ?? (pathname.startsWith('/learn/dsa') ? 'dsa' : ''), node: node ?? null }
+  return { subject: subject ?? (pathname.startsWith('/courses/dsa') ? 'dsa' : ''), node: node ?? null }
 }
 
 type Tab = 'lessons' | 'questions' | 'contents' | 'tree' | 'plan' | 'ranks' | 'board'
@@ -258,7 +258,7 @@ export default function SubjectPage() {
       if (l.subject === subject) setSelectedId(l.id)
       else {
         const c = structure?.clusters.find((x) => x.id === l.subject)
-        navigate(c ? subjectHref(c, l.id) : `/learn/${l.subject}#${l.id}`)
+        navigate(c ? subjectHref(c, l.id) : `/courses/${l.subject}#${l.id}`)
       }
     },
     [subject, setSelectedId, structure, navigate],
@@ -302,7 +302,7 @@ export default function SubjectPage() {
   const done = nodes.filter((n) => n.completed).length
   const pct = isDsa ? Math.round((done / Math.max(1, nodes.length)) * 100) : (rank?.progress ?? 0)
   const selZone = selectedNode ? zones.find((z) => z.level === selectedNode.zone) : null
-  const notesHref = cluster?.gate?.notes && notesOpen.data?.some((x) => x.id === cluster.gate!.notes) ? `/gate/notes/${cluster.gate.notes}` : null
+  const notesHref = cluster?.gate?.notes && notesOpen.data?.some((x) => x.id === cluster.gate!.notes) ? `/courses/${cluster.gate.notes}` : null
   const notesId = notesHref ? cluster!.gate!.notes! : null
   const hasBook = isDsa || !!notesId
   const tab: Tab = (tabPick === 'lessons' && !hasBook) || (tabPick === 'questions' && !notesId) ? 'contents' : tabPick

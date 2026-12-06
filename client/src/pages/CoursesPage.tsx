@@ -7,6 +7,8 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ErrorState, LoadingBlock, PageHeader, Tabs } from '@/components/ui'
+import { TutorialsPanel } from '@/components/learn/TutorialsPanel'
+import { PathsPanel } from '@/components/learn/PathsPanel'
 import { subjectPage, useCourseProgress, useCourseTree, type CourseTree, type SubjectProgress } from '@/components/courses/tree'
 import '@/components/courses/courses.css'
 
@@ -61,9 +63,12 @@ export default function CoursesPage() {
   const progress = useCourseProgress(tree.data ?? null)
   const [params, setParams] = useSearchParams()
   const narrow = typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
-  const [view, setViewState] = useState<'map' | 'list'>(() => (params.get('view') === 'list' || (narrow && params.get('view') !== 'map') ? 'list' : 'map'))
+  type View = 'map' | 'list' | 'tutorials' | 'paths'
+  const VIEWS: View[] = ['map', 'list', 'tutorials', 'paths']
+  const asked = params.get('view') as View | null
+  const [view, setViewState] = useState<View>(() => (asked && VIEWS.includes(asked) ? asked : narrow ? 'list' : 'map'))
   const setView = (v: string) => {
-    const next = v === 'list' ? 'list' : 'map'
+    const next = (VIEWS as string[]).includes(v) ? (v as View) : 'map'
     setViewState(next)
     setParams((p) => {
       p.set('view', next)
@@ -87,11 +92,17 @@ export default function CoursesPage() {
         items={[
           { id: 'map', label: 'Map' },
           { id: 'list', label: 'List' },
+          { id: 'tutorials', label: 'Tutorials' },
+          { id: 'paths', label: 'Guided paths' },
         ]}
         active={view}
         onChange={setView}
       />
-      {tree.error ? (
+      {view === 'tutorials' ? (
+        <TutorialsPanel />
+      ) : view === 'paths' ? (
+        <PathsPanel />
+      ) : tree.error ? (
         <ErrorState message="Could not load the courses. Check your connection and try again." onRetry={tree.refetch} />
       ) : !tree.data ? (
         <LoadingBlock rows={8} />
