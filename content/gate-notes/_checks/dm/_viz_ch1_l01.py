@@ -109,7 +109,11 @@ def implication_square():
         x, y = pos[k]
         nx, ny = npos[k]
         els.append(box(k, x, y, 200, 56, lab[k], {"x": nx, "y": ny, "w": 160, "h": 56, "size": 12}, size=14))
-        els.append(text(f"{k}t", x + 100, y + 80, "", {"x": nx + 80, "y": ny + 78, "size": 13}, anchor="middle", size=14, mono=True))
+        if k == "orig":
+            # Left of the down arrow (original → inverse), never on it.
+            els.append(text(f"{k}t", x + 90, y + 80, "", {"x": nx + 74, "y": ny + 78, "size": 13}, anchor="end", size=14, mono=True))
+        else:
+            els.append(text(f"{k}t", x + 100, y + 80, "", {"x": nx + 80, "y": ny + 78, "size": 13}, anchor="middle", size=14, mono=True))
     els += [arrow("a1", "orig", "conv", None, label="swap", head="both"),
             arrow("a2", "orig", "inv", None, label="negate", head="both"),
             arrow("a3", "orig", "contra", None, label="swap + negate", head="both", hidden=True)]
