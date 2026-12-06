@@ -168,7 +168,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": 0.25,
+   "curve": -0.25,
    "narrow": {
     "curve": 0.45
    }
@@ -184,7 +184,8 @@
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "start"
    }
   },
   {

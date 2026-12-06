@@ -512,7 +512,7 @@ def mq():
         wide = W > 400
         els = [
             text_el("t", W / 2, 28, "POSIX mq: highest priority first", "middle", 13, "ink", weight="bold"),
-            queue_el("q", 40 if wide else 14, 70, 70, ["low (p1)", "urgent (p9)"], cap=4, label="queue"),
+            queue_el("q", 40 if wide else 14, 70, 120 if wide else 100, ["low p1", "urgent p9"], cap=4 if wide else 3, label="queue"),
             table_el("tab", 40 if wide else 14, 150, 150, 26,
                      [["received", "priority"], ["…", "…"]]),
             text_el("note", W / 2, 250 if wide else 240, "", "middle", 12, "info", mono=True),
@@ -520,10 +520,10 @@ def mq():
         rows = [["received", "priority"]]
         steps = [
             step("mq_open() creates the queue with mq_maxmsg = 4 messages and mq_msgsize = 32 bytes each — a BOUNDED buffer of whole messages."),
-            step("mq_send(mq, \"low\", 4, 1): message 'low' enters with priority 1.", ("q", {"items": ["low (p1)"], "highlight": []}), ("note", {"text": "sent: low, prio 1"})),
-            step("mq_send(mq, \"urgent\", 7, 9): 'urgent' enters with priority 9. The queue is ordered by priority, not arrival.", ("q", {"items": ["low (p1)", "urgent (p9)"], "highlight": []}), ("note", {"text": "sent: urgent, prio 9"})),
-            step("First mq_receive: the numerically highest priority wins — 'urgent' (p9) comes out before 'low', even though 'low' arrived first.", ("q", {"items": ["low (p1)"], "highlight": []}), ("tab", {"rows": rows + [["urgent", "9"]], "highlight": [[1, 0]]}), ("note", {"text": "receive → urgent (p9) first!"})),
-            step("Second mq_receive: only 'low' remains, so it is delivered with priority 1.", ("q", {"items": [], "highlight": []}), ("tab", {"rows": rows + [["urgent", "9"], ["low", "1"]], "highlight": [[2, 0]]}), ("note", {"text": "receive → low (p1)"})),
+            step("mq_send(mq, \"low\", 4, 1): message 'low' enters with priority 1.", ("q", {"items": ["low p1"], "highlight": []}), ("note", {"text": "sent: low, prio 1"})),
+            step("mq_send(mq, \"urgent\", 7, 9): 'urgent' enters with priority 9. The queue is ordered by priority, not arrival.", ("q", {"items": ["low p1", "urgent p9"], "highlight": []}), ("note", {"text": "sent: urgent, prio 9"})),
+            step("First mq_receive: the numerically highest priority wins — 'urgent' (p9) comes out before 'low', even though 'low' arrived first.", ("q", {"items": ["low p1"], "highlight": []}), ("tab", {"rows": rows + [["urgent", "9"]], "highlight": [[1, 0]]}), ("note", {"text": "receive → urgent p9 first!"})),
+            step("Second mq_receive: only 'low' remains, so it is delivered with priority 1.", ("q", {"items": [], "highlight": []}), ("tab", {"rows": rows + [["urgent", "9"], ["low", "1"]], "highlight": [[2, 0]]}), ("note", {"text": "receive → low p1"})),
             step("Unlike a pipe, each message arrives WHOLE — mq_receive returns one complete message of up to mq_msgsize bytes.", ("note", {"text": "messages stay whole"})),
             step("A send blocks when mq_maxmsg messages are queued; O_NONBLOCK makes it fail with EAGAIN instead.", ("note", {"text": "blocks when full (4)"})),
             step("The lesson's C program prints 'priority 9: urgent' then 'priority 1: low' — asserted with gcc in the check.", ("note", {"text": "[gcc verified output]"})),
@@ -571,9 +571,10 @@ def socket_scene():
             text_el("t", W / 2, 28, "socketpair: a pipe-like channel", "middle", 12, "ink", weight="bold"),
             box_el("c", 30 if wide else 10, 60, 120, 40, "child", "ink", 12),
             box_el("p", 30 if wide else 10, 150, 120, 40, "parent", "ink", 12),
-            box_el("sk", 210 if wide else 150, 105, 130, 44, "socket buffer", "muted", 12),
-            arrow_el("a1", "c", "sk", 'write "ab","cde"', tone="muted", curve=0.35),
-            arrow_el("a2", "sk", "p", "read(4) twice", tone="muted", curve=0.35),
+            box_el("sk", 260 if wide else 150, 105, 130, 44, "socket buffer", "muted", 12),
+            # Each label sits on the outer side of its bend, away from the other.
+            arrow_el("a1", "c", "sk", 'write "ab","cde"', tone="muted", curve=-0.35),
+            arrow_el("a2", "sk", "p", "read(4) twice", tone="muted", curve=-0.35),
             queue_el("q", 30 if wide else 10, 230 if wide else 220, 36, [], cap=6, label="stream bytes"),
             text_el("out", W / 2, 300 if wide else 280, "", "middle", 12, "success", mono=True),
         ]

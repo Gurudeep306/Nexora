@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ 1999: tag bits in a direct-mapped TLB",
  "width": 640,
- "height": 580,
+ "height": 613,
  "narrow": {
   "width": 340,
-  "height": 580,
+  "height": 596,
   "below": 560
  },
  "intro": "GATE 1999: 16-bit virtual and physical addresses, byte addressable, 512-byte pages. A TLB holds PTEs for 16 recently referenced pages in a DIRECT-MAPPED cache. How many tag bits per entry?",
@@ -77,7 +77,7 @@
    "id": "wl",
    "type": "text",
    "x": 20,
-   "y": 282,
+   "y": 315.5,
    "text": "working",
    "size": 12,
    "anchor": "start",
@@ -85,6 +85,7 @@
    "weight": "bold",
    "narrow": {
     "x": 10,
+    "y": 298.0,
     "size": 11
    }
   },
@@ -92,7 +93,7 @@
    "id": "wt",
    "type": "table",
    "x": 20,
-   "y": 302,
+   "y": 335.5,
    "cellW": 200,
    "cellH": 26,
    "rows": [
@@ -106,6 +107,7 @@
    "mono": true,
    "narrow": {
     "x": 10,
+    "y": 318.0,
     "cellW": 106.6667
    }
   },
@@ -113,7 +115,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 550,
+   "y": 583.5,
    "text": "",
    "size": 13,
    "anchor": "middle",
@@ -121,6 +123,7 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
+    "y": 566.0,
     "size": 11
    }
   }

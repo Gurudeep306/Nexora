@@ -487,8 +487,9 @@ def virtual():
             {"id": "arB", "type": "arrow", "from": "vB", "to": "pB", "label": "B's page table", "hidden": True},
             {"id": "tA", "type": "text", "x": 20, "y": yA - 60, "text": "process A", "size": 12, "tone": "ink", "weight": "bold"},
             {"id": "tB", "type": "text", "x": 20, "y": yB - 60, "text": "process B", "size": 12, "tone": "ink", "weight": "bold"},
-            {"id": "addr", "type": "text", "x": xP + 90 if wide else 20, "y": (yA if wide else yB + 60),
-             "text": "same virtual address 0x00005...", "size": 11, "tone": "info", "mono": True},
+            # Between the two rows, right of the frames: fits the width and touches nothing.
+            {"id": "addr", "type": "text", "x": xP + 60 if wide else 20, "y": ((yA + yB) // 2 + 4 if wide else yB + 60),
+             "text": "same virtual address 0x00005...", "size": 11, "tone": "info", "mono": False},
             {"id": "note", "type": "text", "x": 20, "y": 300 if wide else 300, "text": "", "size": 12, "tone": "accent"},
         ]
         return {"title": "Each process has its own address space", "height": 330,
@@ -611,10 +612,10 @@ def pyq2005():
              "lines": FORK_CODE, "current": 0, "numbers": True, "size": 11},
             {"id": "tb", "type": "table", "x": 380 if wide else 20, "y": 240 if wide else 250, "cellW": 200 if wide else 160,
              "cellH": 28, "rows": [rows[0]], "header": True},
-            {"id": "note", "type": "text", "x": 380 if wide else 20, "y": 380 if wide else 420, "text": "",
+            {"id": "note", "type": "text", "x": 380 if wide else 20, "y": 412 if wide else 430, "text": "",
              "size": 12, "tone": "accent"},
         ]
-        return {"title": "GATE 2005: fork() and the address of a", "height": 420 if wide else 470,
+        return {"title": "GATE 2005: fork() and the address of a", "height": 440 if wide else 470,
                 "intro": "The 2005 code fragment: parent and child print a and &a after fork(). Derive u, x, v, y.",
                 "elements": els, "steps": steps_fn(rows)}
 

@@ -198,8 +198,9 @@ def two_level_walk():
             box("e2", x2, 214, bw, 54, f"L2[{l2v}] -> frame", tone="muted", size=12),
             {"id": "pa", "type": "bits", "x": pad, "y": 322, "bits": bits_str(pa, 32),
              "cell": num((W - 2 * pad) / 32.0), "highlight": []},
-            txt("pat", W / 2, 306, f"physical address 0x{pa:08X}: frame bits | offset", size=12 if wide else 11),
-            txt("acc", W / 2, 396, "memory accesses: 0", size=14, weight="bold"),
+            # The caption sits under the address bits: the arrow comes in from above.
+            txt("pat", W / 2, 362, f"physical address 0x{pa:08X}: frame bits | offset", size=12 if wide else 11),
+            txt("acc", W / 2, 404, "memory accesses: 0", size=14, weight="bold"),
             arrow("a1", "va", "l1", "index L1", "info"),
             arrow("a2", "l1", "e1", None, "muted"),
             arrow("a3", "e1", "l2", "base + L2 index", "info"),
@@ -207,7 +208,7 @@ def two_level_walk():
             arrow("a5", "e2", "pa", None, "info"),
         ]
         return {"title": "A two-level page table walk: two table reads plus the data read",
-                "height": 420,
+                "height": 430,
                 "intro": f"Translating 0x{WALK_VA:08X}: the MMU reads the outer entry, then the inner entry, then the data - three memory accesses when the TLB misses.",
                 "elements": els,
                 "steps": [

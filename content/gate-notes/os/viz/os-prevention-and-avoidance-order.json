@@ -196,16 +196,17 @@
   {
    "id": "holdlab",
    "type": "text",
-   "x": 230.0,
-   "y": 242,
+   "x": 204.0,
+   "y": 285,
    "text": "holds R2 (#2)",
    "size": 11,
-   "anchor": "start",
+   "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "tone": "muted",
    "narrow": {
-    "x": 134.39999999999998
+    "x": 108.39999999999999,
+    "y": 282
    }
   },
   {

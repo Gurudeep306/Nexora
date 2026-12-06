@@ -74,7 +74,12 @@ DIAMOND = (["S1", "S2", "S3", "S4"],
 
 
 # ── Layout helper: layered DAG positions for a canvas of width W ────────────
-def dag_layout(nodes, edges, W, y0=64, rowH=62, x0=None, x1=None):
+def dag_layout(nodes, edges, W, y0=64, rowH=62, x0=None, x1=None, lanes=None):
+    """Layered layout (Sugiyama style). Levels by longest path; an edge that skips
+    levels gets an invisible placeholder on each level it passes, so it keeps a
+    lane of its own; nodes sit under the mean of their parents, at least g apart,
+    then parents move over their children. `lanes` (if given) receives each long
+    edge's placeholder points."""
     preds, succs = L.preds_succs(nodes, edges)
     depth = {}
     def d(n):
@@ -84,32 +89,133 @@ def dag_layout(nodes, edges, W, y0=64, rowH=62, x0=None, x1=None):
         return depth[n]
     for n in nodes:
         d(n)
+    up = {n: list(preds[n]) for n in nodes}
+    down = {n: list(succs[n]) for n in nodes}
+    lv_of = dict(depth)
+    chains = {}
+    for (u, v) in edges:
+        if depth[v] - depth[u] > 1:
+            prev, chain = u, []
+            for k in range(depth[u] + 1, depth[v]):
+                dn = ("~", u, v, k)
+                lv_of[dn] = k
+                up[dn], down[dn] = [prev], []
+                down[prev] = [x for x in down[prev] if x != v] + [dn] if prev == u else down[prev] + [dn]
+                chain.append(dn)
+                prev = dn
+            down[prev].append(v)
+            up[v] = [x for x in up[v] if x != u] + [prev]
+            chains[(u, v)] = chain
     layers = {}
-    for n in nodes:
-        layers.setdefault(depth[n], []).append(n)
-    pos = {}
+    for n in lv_of:
+        layers.setdefault(lv_of[n], []).append(n)
     x0 = x0 if x0 is not None else 24
     x1 = x1 if x1 is not None else W - 24
-    for lv, ns in layers.items():
-        ns = sorted(ns)
-        for k, n in enumerate(ns):
-            x = x0 if len(ns) == 1 else x0 + (x1 - x0) * k / (len(ns) - 1)
-            pos[n] = (num(x), y0 + lv * rowH)
+    span = x1 - x0
+    widest = max(len(v) for v in layers.values())
+    g = min(90, span / max(1, widest - 1)) if widest > 1 else 90
+    xs = {}
+    key = lambda n: str(n)
+
+    def fit(ns, want):
+        """Place a level at the wanted x's (in that order), at least g apart, inside [x0, x1]."""
+        ns = sorted(ns, key=lambda n: (want[n], key(n)))
+        out = [want[n] for n in ns]
+        for i in range(1, len(out)):
+            out[i] = max(out[i], out[i - 1] + g)
+        over = out[-1] - x1
+        if over > 0:
+            out = [x - over for x in out]
+        for i in range(len(out) - 2, -1, -1):
+            out[i] = min(out[i], out[i + 1] - g)
+        under = x0 - out[0]
+        if under > 0:
+            out = [x + under for x in out]
+        for n, x in zip(ns, out):
+            xs[n] = x
+
+    mean = lambda ps: sum(xs[p] for p in ps) / len(ps)
+    order = sorted(layers)
+    first = sorted(layers[order[0]], key=key)
+    w0 = g * (len(first) - 1)
+    fit(first, {n: x0 + (span - w0) / 2 + g * k for k, n in enumerate(first)})
+    for _ in range(2):
+        for lv in order[1:]:
+            fit(layers[lv], {n: mean(up[n]) for n in layers[lv]})
+        for lv in reversed(order[:-1]):
+            fit(layers[lv], {n: mean(down[n]) if down[n] else xs[n] for n in layers[lv]})
+    for lv in order[1:]:
+        fit(layers[lv], {n: mean(up[n]) for n in layers[lv]})
+    pos = {n: (num(xs[n]), y0 + depth[n] * rowH) for n in nodes}
+    if lanes is not None:
+        for e, chain in chains.items():
+            lanes[e] = [(xs[dn], y0 + lv_of[dn] * rowH) for dn in chain]
     return pos, max(layers)
+
+
+def _lane_curve(a, b, pts):
+    """The curve that bends the edge a→b through its lane (the mean placeholder point)."""
+    if not pts:
+        return 0
+    mx = sum(p[0] for p in pts) / len(pts)
+    my = sum(p[1] for p in pts) / len(pts)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    length = (dx * dx + dy * dy) ** 0.5 or 1
+    # Signed distance of the lane point from the straight line (the renderer's normal is (-dy, dx)).
+    off = ((mx - a[0]) * -dy + (my - a[1]) * dx) / length
+    return round(max(-1.0, min(1.0, 4 * off / length)), 2)  # the schema allows -1..1
+
+
+def _bend(pos, u, v, r):
+    """A curve for the edge u→v that clears every node its straight line would pass through, else 0."""
+    (ax, ay), (bx, by) = pos[u], pos[v]
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy or 1
+    length = L2 ** 0.5
+    need, sign = 0.0, 0
+    for n, (cx, cy) in pos.items():
+        if n in (u, v):
+            continue
+        t = ((cx - ax) * dx + (cy - ay) * dy) / L2
+        if 0.05 < t < 0.95:
+            px, py = ax + t * dx, ay + t * dy
+            dist = ((px - cx) ** 2 + (py - cy) ** 2) ** 0.5
+            if dist < r + 10:
+                # A quadratic bend moves the point at t by t(1-t)·curve·length.
+                c = (r + 14 + dist) / (t * (1 - t) * length)
+                if c > need:
+                    side = dx * (cy - ay) - dy * (cx - ax)
+                    need, sign = c, (1 if side >= 0 else -1)
+    return round(sign * min(max(need, 0.3), 1.0), 2) if need else 0  # the schema allows -1..1
 
 
 def graph_elements(nodes, edges, W, y0=64, rowH=62, r=17, extra_top=0, x0=None, x1=None):
     """Node + arrow elements for a DAG. Returns (elements, pos)."""
-    pos, maxlv = dag_layout(nodes, edges, W, y0 + extra_top, rowH, x0, x1)
+    lanes = {}
+    pos, maxlv = dag_layout(nodes, edges, W, y0 + extra_top, rowH, x0, x1, lanes)
     els = []
     for n in nodes:
         x, y = pos[n]
         els.append({"id": f"n{n}", "type": "node", "cx": x, "cy": y, "r": r,
                     "label": n, "tone": "ink", "fill": "none", "size": 12, "mono": True})
     for k, (u, v) in enumerate(sorted(edges)):
-        els.append({"id": f"e{u}_{v}", "type": "arrow", "from": f"n{u}", "to": f"n{v}",
-                    "head": "end", "tone": "muted", "hidden": True})
+        e = {"id": f"e{u}_{v}", "type": "arrow", "from": f"n{u}", "to": f"n{v}",
+             "head": "end", "tone": "muted", "hidden": True}
+        c = _lane_curve(pos[u], pos[v], lanes.get((u, v))) or _bend(pos, u, v, r)
+        if c:
+            e["curve"] = c
+        els.append(e)
     return els, pos, maxlv
+
+
+def dashed_copy(els, u, v):
+    """A dashed copy of the edge u→v that follows the same path (same bend)."""
+    e = {"id": f"t{u}_{v}", "type": "arrow", "from": f"n{u}", "to": f"n{v}",
+         "head": "end", "tone": "muted", "dashed": True}
+    src = next((x for x in els if x["id"] == f"e{u}_{v}"), None)
+    if src and src.get("curve"):
+        e["curve"] = src["curve"]
+    return e
 
 
 def edge_show(edge):
@@ -352,8 +458,7 @@ def pyq_1998():
                                          x0=24, x1=(W - 234 if wide else W - 24))
         # transitive edges dashed
         for (u, v) in sorted(EDGES_1998 - TR_1998):
-            els.append({"id": f"t{u}_{v}", "type": "arrow", "from": f"n{u}", "to": f"n{v}",
-                        "head": "end", "tone": "muted", "dashed": True})
+            els.append(dashed_copy(els, u, v))
         if wide:
             els.append({"id": "code", "type": "code", "x": W - 202, "y": 60, "w": 190, "lineH": 20,
                         "lines": [""] * len(out_lines), "current": 0, "size": 11})
@@ -398,7 +503,7 @@ def pyq_1994():
         wide = W > 400
         cw = 210 if wide else 0
         if wide:
-            els, pos, maxlv = graph_elements(NODES_1994, acyclic, W, y0=70, rowH=58, r=15, x0=24, x1=W - cw - 28)
+            els, pos, maxlv = graph_elements(NODES_1994, acyclic, W, y0=70, rowH=58, r=15, x0=24, x1=W - cw - 52)
             els.append({"id": "code", "type": "code", "x": W - cw - 12, "y": 50, "w": cw, "lineH": 20,
                         "lines": code_lines, "current": 0, "size": 11})
         else:
@@ -536,8 +641,7 @@ def sem_min():
         wide = W > 400
         els, pos, maxlv = graph_elements(NODES_1998, edges, W, y0=70, rowH=58, r=16)
         for (u, v) in sorted(edges - tr):
-            els.append({"id": f"t{u}_{v}", "type": "arrow", "from": f"n{u}", "to": f"n{v}",
-                        "head": "end", "tone": "muted", "dashed": True})
+            els.append(dashed_copy(els, u, v))
         gy = 70 + maxlv * 58 + 44
         els.append({"id": "note", "type": "text", "x": 24, "y": gy, "text": "", "size": 13 if wide else 12, "weight": "bold"})
         h = gy + 40

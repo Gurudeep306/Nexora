@@ -150,7 +150,8 @@
    "from": "cache",
    "to": "mem",
    "label": "cache miss",
-   "tone": "muted"
+   "tone": "muted",
+   "curve": -0.3
   },
   {
    "id": "note",

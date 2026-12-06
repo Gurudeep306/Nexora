@@ -162,6 +162,27 @@ function snap(b: NonNullable<ReturnType<typeof bounds>>, toward: [number, number
   return [cx + dx * s, cy + dy * s]
 }
 
+/*
+  Two arrows between the same pair, one each way (a request and its reply),
+  must never draw on top of each other. Reversing an arrow already flips which
+  side its bend goes, so "curve 0.2" one way and "curve -0.2" back land on the
+  same path (15 scenes did this), and two straight ones overlap too. Such a
+  pair is bent apart here: both straight become a gentle pair, and the later
+  of a mirrored pair takes the other's bend.
+*/
+function apartCurve(a: VizArrow, byId: Map<string, VizElement>): number {
+  const c = a.curve ?? 0
+  if (typeof a.from !== 'string' || typeof a.to !== 'string') return c
+  for (const e of byId.values()) {
+    if (e === a || e.type !== 'arrow' || e.from !== a.to || e.to !== a.from) continue
+    const rc = e.curve ?? 0
+    if (c !== -rc) return c
+    if (c === 0) return 0.18
+    return a.id > e.id ? -c : c
+  }
+  return c
+}
+
 function arrowGeometry(a: VizArrow, byId: Map<string, VizElement>) {
   const endPoint = (end: VizArrow['from']): { p: [number, number]; b: ReturnType<typeof bounds> } => {
     if (Array.isArray(end)) return { p: end, b: null }
@@ -173,7 +194,7 @@ function arrowGeometry(a: VizArrow, byId: Map<string, VizElement>) {
   const t = endPoint(a.to)
   const p1 = f.b ? snap(f.b, t.p) : f.p
   const p2 = t.b ? snap(t.b, p1) : t.p
-  const curve = a.curve ?? 0
+  const curve = apartCurve(a, byId)
   const mx = (p1[0] + p2[0]) / 2
   const my = (p1[1] + p2[1]) / 2
   const len = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) || 1
@@ -203,7 +224,12 @@ function arrowGeometry(a: VizArrow, byId: Map<string, VizElement>) {
   const side = curve !== 0 ? Math.sign(curve) : 1
   const bm: [number, number] = curve ? [(p1[0] + 2 * cx + p2[0]) / 4, (p1[1] + 2 * cy + p2[1]) / 4] : [mx, my]
   const label: [number, number] = [bm[0] + n[0] * 14 * side, bm[1] + n[1] * 14 * side]
-  return { d, p1, p2, heads, label }
+  // On an upright arrow the words run away from the line (left or right of it),
+  // instead of being centred on a point only a few units off it.
+  const out = n[0] * side
+  const labelAnchor: 'start' | 'middle' | 'end' = Math.abs(n[0]) > 0.7 ? (out > 0 ? 'start' : 'end') : 'middle'
+  if (labelAnchor !== 'middle') label[0] += out > 0 ? -6 : 6
+  return { d, p1, p2, heads, label, labelAnchor }
 }
 
 /** A filled dart from an open head's three points [wing, tip, wing]: a notch sits 35% back from the tip. */
@@ -239,7 +265,14 @@ function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle' }
       fontWeight={weight === 'bold' ? 700 : undefined}
       fill={color}
     >
-      {text}
+      {text.includes('\n')
+        ? // A label written on two (or more) lines: stacked, the block centred where one line would sit.
+          text.split('\n').map((line, i, all) => (
+            <tspan key={i} x={x} dy={i === 0 ? `${-(all.length - 1) * 0.6}em` : '1.2em'}>
+              {line}
+            </tspan>
+          ))
+        : text}
     </text>
   )
 }
@@ -360,7 +393,7 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
               stroke={stroke}
             />
           ))}
-          {el.label && <Label x={g.label[0]} y={g.label[1]} text={el.label} size={13} color={ink ? 'var(--color-text-secondary)' : stroke} />}
+          {el.label && <Label x={g.label[0]} y={g.label[1]} text={el.label} size={13} anchor={g.labelAnchor} color={ink ? 'var(--color-text-secondary)' : stroke} />}
         </>
       )
     }

@@ -132,11 +132,21 @@
   {
    "id": "a2",
    "type": "arrow",
-   "from": "t2",
+   "from": [
+    344.0,
+    293.0
+   ],
    "to": "fr",
    "label": "P2 p0",
    "tone": "success",
-   "hidden": true
+   "hidden": true,
+   "curve": -0.2,
+   "narrow": {
+    "from": [
+     6,
+     363.0
+    ]
+   }
   },
   {
    "id": "note",

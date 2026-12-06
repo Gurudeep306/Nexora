@@ -50,8 +50,8 @@
    "id": "pt",
    "type": "box",
    "x": 170,
-   "y": 116,
-   "w": 120,
+   "y": 132,
+   "w": 150,
    "h": 40,
    "label": "page table (memory)",
    "tone": "muted",
@@ -60,6 +60,7 @@
    "size": 11,
    "narrow": {
     "x": 160,
+    "y": 128,
     "w": 170,
     "size": 10
    }
@@ -120,7 +121,6 @@
    "type": "arrow",
    "from": "tlb",
    "to": "pt",
-   "label": "miss",
    "tone": "danger"
   },
   {
@@ -128,8 +128,39 @@
    "type": "arrow",
    "from": "pt",
    "to": "tlb",
-   "label": "fill TLB",
    "tone": "muted"
+  },
+  {
+   "id": "a3-l",
+   "type": "text",
+   "x": 162,
+   "y": 112,
+   "text": "miss",
+   "size": 11,
+   "anchor": "end",
+   "mono": false,
+   "weight": "normal",
+   "tone": "danger",
+   "narrow": {
+    "x": 150,
+    "y": 108
+   }
+  },
+  {
+   "id": "a4-l",
+   "type": "text",
+   "x": 312,
+   "y": 112,
+   "text": "",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 236,
+    "y": 108
+   }
   },
   {
    "id": "a5",
@@ -236,8 +267,13 @@
     {
      "id": "a3",
      "set": {
-      "tone": "danger",
-      "label": "miss"
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a3-l",
+     "set": {
+      "text": "miss"
      }
     }
    ]
@@ -254,9 +290,9 @@
      }
     },
     {
-     "id": "a3",
+     "id": "a3-l",
      "set": {
-      "label": "read PTE"
+      "text": "read PTE"
      }
     },
     {
@@ -281,8 +317,14 @@
     {
      "id": "a4",
      "set": {
-      "tone": "warning",
-      "label": "fill TLB"
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "a4-l",
+     "set": {
+      "text": "fill TLB",
+      "tone": "warning"
      }
     }
    ]

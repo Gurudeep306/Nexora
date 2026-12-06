@@ -13,31 +13,37 @@
   {
    "id": "nS1",
    "type": "node",
-   "cx": 24,
+   "cx": 500,
    "cy": 70,
    "r": 17,
    "label": "S1",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 271
+   }
   },
   {
    "id": "nS2",
    "type": "node",
-   "cx": 24,
+   "cx": 500,
    "cy": 130,
    "r": 17,
    "label": "S2",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 226
+   }
   },
   {
    "id": "nS3",
    "type": "node",
-   "cx": 616,
+   "cx": 590,
    "cy": 130,
    "r": 17,
    "label": "S3",
@@ -52,26 +58,32 @@
   {
    "id": "nS4",
    "type": "node",
-   "cx": 24,
+   "cx": 545,
    "cy": 190,
    "r": 17,
    "label": "S4",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 271
+   }
   },
   {
    "id": "nS5",
    "type": "node",
-   "cx": 24,
+   "cx": 545,
    "cy": 250,
    "r": 17,
    "label": "S5",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 271
+   }
   },
   {
    "id": "eS1_S2",

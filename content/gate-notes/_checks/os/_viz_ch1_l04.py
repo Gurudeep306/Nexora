@@ -50,15 +50,22 @@ def state_edges(edges, pos, hide_labels=False):
     formula: bezier midpoint pushed past the max bulge), anchored to grow away
     from the line. Parked offscreen when hide_labels (narrow canvas)."""
     els = []
+    # The player bends each arrow to the left of its own direction for a positive
+    # curve, so a reversed pair written as (c, -c) would draw on one path; it is
+    # drawn apart by giving both the same curve (each then bends to its own side).
+    eff = {}
     for eid, frm, to, label, curve in edges:
+        has_rev = any(f2 == to and t2 == frm for _e, f2, t2, _l, _c in edges)
+        # A pair (there and back) bends apart: both positive, so each goes to its own left.
+        eff[eid] = (abs(curve or 0) or 0.25) if has_rev else (curve or 0)
+    for eid, frm, to, label, _c in edges:
+        curve = eff[eid]
         e = {"id": eid, "type": "arrow", "from": frm, "to": to, "head": "end", "hidden": True}
         if curve:
             e["curve"] = curve
         els.append(e)
         if label:
             (x1, y1), (x2, y2) = pos[frm], pos[to]
-            if (x2, y2) < (x1, y1):  # canonical direction so antiparallel edges share a perpendicular
-                x1, y1, x2, y2 = x2, y2, x1, y1
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2
             dx, dy = x2 - x1, y2 - y1
             ln = max((dx * dx + dy * dy) ** 0.5, 1)
@@ -95,7 +102,7 @@ EDGES5 = [
     ("e-disp", "ready", "run", "dispatch", 0.22),
     ("e-pre", "run", "ready", "preempt", -0.32),
     ("e-io", "run", "wait", "I/O wait", -0.15),
-    ("e-ev", "wait", "ready", "event done", 0.25),
+    ("e-ev", "wait", "ready", "event done", -0.25),  # bends to the open side, away from I/O wait
     ("e-exit", "run", "term", "exit", 0),
 ]
 EDGES5_N = [
@@ -305,19 +312,21 @@ def preempt_steps():
 
 
 # ── 5. The seven-state (suspended) model ─────────────────────────────────────
-POS7_W = {"new": (80, 80), "ready": (265, 75), "run": (450, 80), "wait": (265, 225),
-          "term": (480, 225), "rsusp": (80, 225), "wsusp": (80, 370)}
+# Three rows: the basic path across the top, waiting under running, the two
+# suspend states below-left, so each there-and-back pair has open space for its words.
+POS7_W = {"new": (70, 75), "ready": (255, 75), "run": (445, 75), "wait": (445, 240),
+          "term": (585, 75), "rsusp": (110, 255), "wsusp": (300, 395)}
 POS7_N = {"new": (170, 45), "ready": (170, 125), "run": (170, 205), "wait": (170, 285),
           "term": (170, 365), "rsusp": (170, 445), "wsusp": (170, 525)}
 FULL7 = {"new": "new", "ready": "ready", "run": "running", "wait": "waiting", "term": "terminated",
          "rsusp": "ready suspend", "wsusp": "waiting suspend"}
 R7 = {"term": 40, "rsusp": 48, "wsusp": 56}
-EDGES7_W = EDGES5 + [
+EDGES7_W = [e if e[0] != "e-ev" else ("e-ev", "wait", "ready", "event done", 0.3) for e in EDGES5] + [
     ("e-s1", "ready", "rsusp", "suspend", 0.3),
     ("e-a1", "rsusp", "ready", "activate", -0.3),
     ("e-s2", "wait", "wsusp", "suspend", 0.35),
     ("e-a2", "wsusp", "wait", "activate", -0.35),
-    ("e-es", "wsusp", "rsusp", "event done", 0.5),
+    ("e-es", "wsusp", "rsusp", "event done", -0.4),
 ]
 EDGES7_N = EDGES5_N + [
     ("e-s1", "ready", "rsusp", "suspend", 0.45),
@@ -333,7 +342,7 @@ def seven_state():
         wide = W > 400
         pos = POS7_W if wide else POS7_N
         edges = EDGES7_W if wide else EDGES7_N
-        H = 450 if wide else 610
+        H = 490 if wide else 610
         els = state_nodes(pos, FULL7, r=30 if wide else 24, rmap=R7 if wide else None)
         els += state_edges(edges, pos, hide_labels=not wide)
         els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
@@ -354,7 +363,8 @@ def seven_steps():
     out = [step("Seven states: the five basic ones plus ready-suspend and waiting-suspend. A suspended process is swapped out of memory; its PCB remains in the kernel.",
                 reveal_nodes(POS7_W) + [setp("note", text="7 states")])]
     for eid, cap in caps:
-        out.append(step(cap, reveal_edge(eid) + [setp("note", text=eid[2:] if eid[0] == 'e' else eid)]))
+        frm, to = next((f, t) for e, f, t, _l, _c in EDGES7_W if e == eid)
+        out.append(step(cap, reveal_edge(eid) + [setp("note", text=f"{FULL7[frm]} → {FULL7[to]}")]))
     out.append(step("Eleven transitions. The suspend/activate pair exists because of memory pressure: swapping frees RAM for the processes that are actually running. GATE rarely asks the full seven-state model, but it DOES ask 'a suspended blocked process whose I/O finishes goes to ready-suspend'.",
                    done_edges([c[0] for c in caps]) + [setp("note", text="11 transitions")]))
     return out

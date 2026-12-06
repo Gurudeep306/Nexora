@@ -124,8 +124,8 @@
   {
    "id": "axis",
    "type": "text",
-   "x": 40,
-   "y": 176,
+   "x": 24,
+   "y": 66,
    "text": "older (smaller TS)",
    "size": 11,
    "anchor": "start",
@@ -133,14 +133,14 @@
    "weight": "normal",
    "tone": "muted",
    "narrow": {
-    "x": 20
+    "x": 12
    }
   },
   {
    "id": "axis2",
    "type": "text",
-   "x": 590,
-   "y": 176,
+   "x": 610,
+   "y": 66,
    "text": "younger",
    "size": 11,
    "anchor": "end",
@@ -148,7 +148,7 @@
    "weight": "normal",
    "tone": "muted",
    "narrow": {
-    "x": 310
+    "x": 330
    }
   },
   {

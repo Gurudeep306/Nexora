@@ -12,7 +12,7 @@
  *   sparse       the drawing fills less than 45% of the figure's width
  *
  *   node scripts/gate-notes/viz-audit.mjs os                 # every OS scene
- *   node scripts/gate-notes/viz-audit.mjs os os-mem-split    # one scene
+ *   node scripts/gate-notes/viz-audit.mjs os os-mem-split    # one scene (or a,b,c, or os-mem-*)
  *   node scripts/gate-notes/viz-audit.mjs dl --json out.json # full report
  *   node scripts/gate-notes/viz-audit.mjs os --width 328     # as on a 360 px phone
  *
@@ -50,7 +50,9 @@ const report = {}
 try {
   // In batches: a few hundred scenes at once is too much for one page.
   const dir = path.join(root, 'content/gate-notes', subject, 'viz')
-  const names = only ? [only] : fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort()
+  // A scene name, a comma list of names, or a prefix ending in "*" (os-mem-*).
+const all = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort()
+const names = !only ? all : only.split(',').flatMap((n) => (n.endsWith('*') ? all.filter((a) => a.startsWith(n.slice(0, -1))) : [n]))
   const found = {}
   for (let b = 0; b < names.length; b += 20) {
     const batch = names.slice(b, b + 20)

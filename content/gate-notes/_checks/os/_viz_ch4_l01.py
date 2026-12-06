@@ -94,7 +94,8 @@ def rag_elements(rag, W, y_res=64, y_proc=216, pad=None):
         x = pad + (W - 2 * pad) * (i + 0.5) / nr - rw / 2
         els.append(B(f"res_{r}", num(x), y_res, num(rw), 40, f"{r} ×{rag.resources[r]}",
                      tone="subject", size=12 if wide else 11, mono=True))
-        els.append(T(f"free_{r}", num(x + rw / 2), y_res + 58, f"free {rag.free(r)}",
+        # The free count sits above its box: arrows leave from the bottom, so none cross it.
+        els.append(T(f"free_{r}", num(x + rw / 2), y_res - 8, f"free {rag.free(r)}",
                      size=12 if wide else 10, anchor="middle", mono=True, tone="info"))
     pr = 20 if wide else 17
     for i, p in enumerate(procs):
@@ -190,7 +191,19 @@ def four_conditions():
             y = 52 + (i // 2) * (ch + 12) if wide else 48 + i * (ch + 10)
             els.append(B(f"c{i}", num(x), y, num(cw), ch, "", tone="muted", size=12))
             els.append(T(f"ct{i}", num(x + 10), y + 22, t, size=13 if wide else 11, weight="bold"))
-            els.append(T(f"cd{i}", num(x + 10), y + (48 if wide else 40), d, size=11 if wide else 9))
+            # The description wraps inside its card.
+            per = 36  # the same break in both layouts (they must carry the same text)
+            lines, cur = [], ""
+            for word in d.split():
+                if cur and len(cur) + 1 + len(word) > per:
+                    lines.append(cur)
+                    cur = word
+                else:
+                    cur = f"{cur} {word}".strip()
+            lines.append(cur)
+            lines = (lines + [""])[:2]  # always two lines, so both layouts have the same elements
+            for j, ln in enumerate(lines):
+                els.append(T(f"cd{i}" + ("" if j == 0 else "b"), num(x + 10), y + (44 if wide else 38) + j * (16 if wide else 12), ln, size=11 if wide else 9))
         els.append(T("know", W / 2, (52 + 2 * (ch + 12) + 24) if wide else (48 + 4 * (ch + 10) + 18), "", anchor="middle", size=13 if wide else 11, weight="bold"))
         return {"title": "The four Coffman conditions", "height": 310 if wide else 360,
                 "intro": "A deadlock needs four specific conditions at the same time (Coffman, Elphick, Levy 1971). Light them up one by one, then see what happens when all four are present.",
@@ -894,7 +907,7 @@ def minres_pyq(title, intro, m, procs, formula, opt_rows, final):
         n = len(procs)
         els = [
             T("t1", pad, 32, f"pool: m = {m} identical resources", size=12 if wide else 10, weight="bold"),
-            {"id": "pool", "type": "grid", "x": pad, "y": 42, "rows": 1, "cols": m, "cell": num((W - 2 * pad) / m - 3), "values": [["·"] * m], "mono": True},
+            {"id": "pool", "type": "grid", "x": pad, "y": 42, "rows": 1, "cols": m, "cell": num(min(44, (W - 2 * pad) / m - 3)), "values": [["·"] * m], "mono": True},
         ]
         pw = (W - 2 * pad) / max(n, 1)
         for i, (lab, need) in enumerate(procs):

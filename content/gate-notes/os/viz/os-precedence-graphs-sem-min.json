@@ -13,26 +13,32 @@
   {
    "id": "nS1",
    "type": "node",
-   "cx": 24,
+   "cx": 481,
    "cy": 70,
    "r": 16,
    "label": "S1",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 181
+   }
   },
   {
    "id": "nS2",
    "type": "node",
-   "cx": 24,
+   "cx": 526,
    "cy": 128,
    "r": 16,
    "label": "S2",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 226
+   }
   },
   {
    "id": "nS3",
@@ -52,26 +58,32 @@
   {
    "id": "nS4",
    "type": "node",
-   "cx": 24,
+   "cx": 526,
    "cy": 186,
    "r": 16,
    "label": "S4",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 226
+   }
   },
   {
    "id": "nS5",
    "type": "node",
-   "cx": 24,
+   "cx": 526,
    "cy": 244,
    "r": 16,
    "label": "S5",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 226
+   }
   },
   {
    "id": "eS1_S2",
@@ -98,7 +110,8 @@
    "to": "nS4",
    "head": "end",
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "curve": 1.0
   },
   {
    "id": "eS1_S5",
@@ -107,7 +120,8 @@
    "to": "nS5",
    "head": "end",
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "curve": 1.0
   },
   {
    "id": "eS2_S4",
@@ -125,7 +139,8 @@
    "to": "nS5",
    "head": "end",
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "curve": -0.97
   },
   {
    "id": "eS4_S5",
@@ -143,7 +158,8 @@
    "to": "nS4",
    "head": "end",
    "tone": "muted",
-   "dashed": true
+   "dashed": true,
+   "curve": 1.0
   },
   {
    "id": "tS1_S5",
@@ -152,7 +168,8 @@
    "to": "nS5",
    "head": "end",
    "tone": "muted",
-   "dashed": true
+   "dashed": true,
+   "curve": 1.0
   },
   {
    "id": "note",

@@ -13,49 +13,25 @@
   {
    "id": "nS1",
    "type": "node",
-   "cx": 24,
+   "cx": 500,
    "cy": 64,
    "r": 17,
    "label": "S1",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 226
+   }
   },
   {
    "id": "nS2",
    "type": "node",
-   "cx": 320,
+   "cx": 590,
    "cy": 64,
    "r": 17,
    "label": "S2",
-   "tone": "ink",
-   "fill": "none",
-   "size": 12,
-   "mono": true,
-   "narrow": {
-    "cx": 170
-   }
-  },
-  {
-   "id": "nS3",
-   "type": "node",
-   "cx": 24,
-   "cy": 120,
-   "r": 17,
-   "label": "S3",
-   "tone": "ink",
-   "fill": "none",
-   "size": 12,
-   "mono": true
-  },
-  {
-   "id": "nS4",
-   "type": "node",
-   "cx": 616,
-   "cy": 64,
-   "r": 17,
-   "label": "S4",
    "tone": "ink",
    "fill": "none",
    "size": 12,
@@ -65,16 +41,49 @@
    }
   },
   {
+   "id": "nS3",
+   "type": "node",
+   "cx": 545,
+   "cy": 120,
+   "r": 17,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 271
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 410,
+   "cy": 64,
+   "r": 17,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 136
+   }
+  },
+  {
    "id": "nS5",
    "type": "node",
-   "cx": 24,
+   "cx": 477.5,
    "cy": 176,
    "r": 17,
    "label": "S5",
    "tone": "ink",
    "fill": "none",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "cx": 203.5
+   }
   },
   {
    "id": "xS1_S3",

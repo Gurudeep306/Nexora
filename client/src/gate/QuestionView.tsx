@@ -8,7 +8,7 @@ import { useAuth } from '@/context/AuthContext'
 import { AddToContest } from '@/components/contests/hosted/Pickers'
 import { cn } from '@/lib/utils'
 import { useAgentPageContext } from '@/context/AgentContext'
-import { Markdown } from '@/learn/md'
+import { Inline, Markdown } from '@/learn/md'
 import { AnswerField, CheckButton, Masthead, NextQuestion, OptionList, OptionRow, QuestionActions, QuestionCard, QuestionHint, QuestionText, SolutionBlock, TextAction, Verdict, type OptionState } from '@/components/question/Question'
 import { ReconstructedDiagram } from './ReconstructedDiagram'
 import { TYPE_LABEL, TYPE_SHORT, paperLabel, qLabel, type GateQuestion } from './types'
@@ -506,7 +506,7 @@ export function QuestionView({
                   {q.reviewNote && (
                     <p className="ed-ui-sm ed-ink-2 mt-4 mb-0 flex items-start gap-2 border-l-2 border-state-warning pl-3">
                       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-state-warning" aria-hidden="true" />
-                      <span>{q.reviewNote}</span>
+                      <span><Inline text={q.reviewNote} /></span>
                     </p>
                   )}
                 </motion.div>

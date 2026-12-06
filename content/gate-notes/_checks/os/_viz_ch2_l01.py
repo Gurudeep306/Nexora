@@ -248,8 +248,8 @@ def when_to_schedule():
             ("a-admit", "new", "ready", "admitted", 0),
             ("a-disp", "ready", "run", "dispatch", 0.35),
             ("a-int", "run", "ready", "② interrupt", 0.35),
-            ("a-io", "run", "wait", "① blocks", 0),
-            ("a-iodone", "wait", "ready", "③ I/O done", 0),
+            ("a-io", "run", "wait", "① blocks", -0.15),  # labels outside the triangle
+            ("a-iodone", "wait", "ready", "③ I/O done", -0.15),
             ("a-exit", "run", "done", "④ exit", 0),
         ]
         for i, f, t, l, c in arrows:

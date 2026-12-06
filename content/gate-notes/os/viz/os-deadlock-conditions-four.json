@@ -49,15 +49,31 @@
    "id": "cd0",
    "type": "text",
    "x": 30,
-   "y": 100,
-   "text": "one process per resource at a time (a lock, a printer)",
+   "y": 96,
+   "text": "one process per resource at a time",
    "size": 11,
    "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 22,
-    "y": 88,
+    "y": 86,
+    "size": 9
+   }
+  },
+  {
+   "id": "cd0b",
+   "type": "text",
+   "x": 30,
+   "y": 112,
+   "text": "(a lock, a printer)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "y": 98,
     "size": 9
    }
   },
@@ -100,15 +116,31 @@
    "id": "cd1",
    "type": "text",
    "x": 337,
-   "y": 100,
-   "text": "hold what you have while asking for more",
+   "y": 96,
+   "text": "hold what you have while asking for",
    "size": 11,
    "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 22,
-    "y": 160,
+    "y": 158,
+    "size": 9
+   }
+  },
+  {
+   "id": "cd1b",
+   "type": "text",
+   "x": 337,
+   "y": 112,
+   "text": "more",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "y": 170,
     "size": 9
    }
   },
@@ -151,15 +183,31 @@
    "id": "cd2",
    "type": "text",
    "x": 30,
-   "y": 190,
-   "text": "resources are released only voluntarily",
+   "y": 186,
+   "text": "resources are released only",
    "size": 11,
    "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 22,
-    "y": 232,
+    "y": 230,
+    "size": 9
+   }
+  },
+  {
+   "id": "cd2b",
+   "type": "text",
+   "x": 30,
+   "y": 202,
+   "text": "voluntarily",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "y": 242,
     "size": 9
    }
   },
@@ -202,15 +250,31 @@
    "id": "cd3",
    "type": "text",
    "x": 337,
-   "y": 190,
-   "text": "a closed chain, each waiting for the next's resource",
+   "y": 186,
+   "text": "a closed chain, each waiting for the",
    "size": 11,
    "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 22,
-    "y": 304,
+    "y": 302,
+    "size": 9
+   }
+  },
+  {
+   "id": "cd3b",
+   "type": "text",
+   "x": 337,
+   "y": 202,
+   "text": "next's resource",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "y": 314,
     "size": 9
    }
   },

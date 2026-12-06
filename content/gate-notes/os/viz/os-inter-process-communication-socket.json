@@ -57,7 +57,7 @@
   {
    "id": "sk",
    "type": "box",
-   "x": 210,
+   "x": 260,
    "y": 105,
    "w": 130,
    "h": 44,
@@ -76,7 +76,7 @@
    "to": "sk",
    "label": "write \"ab\",\"cde\"",
    "tone": "muted",
-   "curve": 0.35
+   "curve": -0.35
   },
   {
    "id": "a2",
@@ -85,7 +85,7 @@
    "to": "p",
    "label": "read(4) twice",
    "tone": "muted",
-   "curve": 0.35
+   "curve": -0.35
   },
   {
    "id": "q",

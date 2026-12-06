@@ -2,7 +2,7 @@
  "version": 1,
  "title": "The RAID level map",
  "width": 640,
- "height": 426,
+ "height": 316,
  "narrow": {
   "width": 340,
   "height": 474,
@@ -45,7 +45,7 @@
   {
    "id": "l0",
    "type": "node",
-   "cx": 90,
+   "cx": 70,
    "cy": 200,
    "r": 24,
    "label": "R0",
@@ -70,7 +70,7 @@
   {
    "id": "c0",
    "type": "text",
-   "x": 90,
+   "x": 70,
    "y": 238,
    "text": "n×d",
    "size": 12,
@@ -86,7 +86,7 @@
   {
    "id": "l1",
    "type": "node",
-   "cx": 320,
+   "cx": 170,
    "cy": 200,
    "r": 24,
    "label": "R1",
@@ -111,7 +111,7 @@
   {
    "id": "c1",
    "type": "text",
-   "x": 320,
+   "x": 170,
    "y": 238,
    "text": "d",
    "size": 12,
@@ -127,7 +127,7 @@
   {
    "id": "l4",
    "type": "node",
-   "cx": 550,
+   "cx": 270,
    "cy": 200,
    "r": 24,
    "label": "R4",
@@ -152,7 +152,7 @@
   {
    "id": "c4",
    "type": "text",
-   "x": 550,
+   "x": 270,
    "y": 238,
    "text": "(n−1)×d",
    "size": 12,
@@ -168,8 +168,8 @@
   {
    "id": "l5",
    "type": "node",
-   "cx": 90,
-   "cy": 330,
+   "cx": 370,
+   "cy": 200,
    "r": 24,
    "label": "R5",
    "tone": "ink",
@@ -193,8 +193,8 @@
   {
    "id": "c5",
    "type": "text",
-   "x": 90,
-   "y": 368,
+   "x": 370,
+   "y": 238,
    "text": "(n−1)×d",
    "size": 12,
    "anchor": "middle",
@@ -209,8 +209,8 @@
   {
    "id": "l6",
    "type": "node",
-   "cx": 320,
-   "cy": 330,
+   "cx": 470,
+   "cy": 200,
    "r": 24,
    "label": "R6",
    "tone": "ink",
@@ -234,8 +234,8 @@
   {
    "id": "c6",
    "type": "text",
-   "x": 320,
-   "y": 368,
+   "x": 470,
+   "y": 238,
    "text": "(n−2)×d",
    "size": 12,
    "anchor": "middle",
@@ -250,8 +250,8 @@
   {
    "id": "l10",
    "type": "node",
-   "cx": 550,
-   "cy": 330,
+   "cx": 570,
+   "cy": 200,
    "r": 24,
    "label": "R10",
    "tone": "ink",
@@ -275,8 +275,8 @@
   {
    "id": "c10",
    "type": "text",
-   "x": 550,
-   "y": 368,
+   "x": 570,
+   "y": 238,
    "text": "(n/2)×d",
    "size": 12,
    "anchor": "middle",
@@ -292,7 +292,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 400,
+   "y": 290,
    "text": "",
    "size": 13,
    "anchor": "middle",

@@ -51,14 +51,14 @@
   {
    "id": "origt",
    "type": "text",
-   "x": 140,
+   "x": 130,
    "y": 140,
    "text": "",
-   "anchor": "middle",
+   "anchor": "end",
    "size": 14,
    "mono": true,
    "narrow": {
-    "x": 90,
+    "x": 84,
     "y": 138,
     "size": 13
    }

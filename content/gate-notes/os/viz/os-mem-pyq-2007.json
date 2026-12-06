@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ 2007-IT walkthrough: same pattern, different job list — J7 finishes at t=19",
  "width": 640,
- "height": 876,
+ "height": 620,
  "narrow": {
   "width": 340,
-  "height": 876,
+  "height": 858,
   "below": 560
  },
  "intro": "GATE 2007-IT: fixed partitions of 4, 8, 20 and 2 K with a different job list. Best-fit placement in queue order; the 20K job J7 again completes at t=19 — the pattern to recognise in the exam.",
@@ -25,8 +25,8 @@
    "type": "gantt",
    "x": 14,
    "y": 64,
-   "w": 612,
-   "h": 26,
+   "w": 362,
+   "h": 24,
    "t0": 0,
    "t1": 2,
    "bars": [],
@@ -39,7 +39,7 @@
    "id": "pl1",
    "type": "text",
    "x": 14,
-   "y": 150,
+   "y": 138,
    "text": "partition 8K",
    "size": 12,
    "anchor": "start",
@@ -49,9 +49,9 @@
    "id": "p1r0",
    "type": "gantt",
    "x": 14,
-   "y": 166,
-   "w": 612,
-   "h": 26,
+   "y": 154,
+   "w": 362,
+   "h": 24,
    "t0": 0,
    "t1": 12,
    "bars": [],
@@ -64,7 +64,7 @@
    "id": "pl2",
    "type": "text",
    "x": 14,
-   "y": 252,
+   "y": 228,
    "text": "partition 20K",
    "size": 12,
    "anchor": "start",
@@ -74,9 +74,9 @@
    "id": "p2r0",
    "type": "gantt",
    "x": 14,
-   "y": 268,
-   "w": 612,
-   "h": 26,
+   "y": 244,
+   "w": 362,
+   "h": 24,
    "t0": 0,
    "t1": 11,
    "bars": [],
@@ -89,9 +89,9 @@
    "id": "p2r1",
    "type": "gantt",
    "x": 14,
-   "y": 314,
-   "w": 612,
-   "h": 26,
+   "y": 284,
+   "w": 362,
+   "h": 24,
    "t0": 11,
    "t1": 25,
    "bars": [],
@@ -104,7 +104,7 @@
    "id": "pl3",
    "type": "text",
    "x": 14,
-   "y": 400,
+   "y": 358,
    "text": "partition 2K",
    "size": 12,
    "anchor": "start",
@@ -114,9 +114,9 @@
    "id": "p3r0",
    "type": "gantt",
    "x": 14,
-   "y": 416,
-   "w": 612,
-   "h": 26,
+   "y": 374,
+   "w": 362,
+   "h": 24,
    "t0": 0,
    "t1": 4,
    "bars": [],
@@ -129,7 +129,7 @@
    "id": "q",
    "type": "queue",
    "x": 104,
-   "y": 524,
+   "y": 470,
    "cell": 40,
    "cap": 8,
    "items": [
@@ -152,7 +152,7 @@
    "id": "ql",
    "type": "text",
    "x": 14,
-   "y": 550,
+   "y": 496,
    "text": "queue",
    "size": 12,
    "anchor": "start"
@@ -160,10 +160,10 @@
   {
    "id": "tb",
    "type": "table",
-   "x": 104,
-   "y": 590,
-   "cellW": 64,
-   "cellH": 22,
+   "x": 406,
+   "y": 64,
+   "cellW": 110,
+   "cellH": 24,
    "rows": [
     [
      "job",
@@ -203,34 +203,48 @@
     ]
    ],
    "header": true,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 104,
+    "y": 554
+   }
   },
   {
    "id": "tl",
    "type": "text",
-   "x": 14,
-   "y": 620,
+   "x": 406,
+   "y": 54,
    "text": "completion",
    "size": 12,
-   "anchor": "start"
+   "anchor": "start",
+   "narrow": {
+    "x": 14,
+    "y": 584
+   }
   },
   {
    "id": "note",
    "type": "text",
    "x": 14,
-   "y": 810,
+   "y": 554,
    "text": "",
    "size": 13,
-   "anchor": "start"
+   "anchor": "start",
+   "narrow": {
+    "y": 792
+   }
   },
   {
    "id": "note2",
    "type": "text",
    "x": 14,
-   "y": 836,
+   "y": 580,
    "text": "",
    "size": 13,
-   "anchor": "start"
+   "anchor": "start",
+   "narrow": {
+    "y": 818
+   }
   }
  ],
  "steps": [

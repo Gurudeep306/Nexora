@@ -234,13 +234,17 @@ def tlb_miss():
         els = [
             B("va", 20 if wide else 10, 46, 110 if wide else 95, 40, "VA: VPN 7", "accent", "accent", True, 12 if wide else 11),
             B("tlb", 170 if wide else 115, 46, 120 if wide else 110, 40, "TLB: empty", "ink", "none", True, 12 if wide else 11),
-            B("pt", 170 if wide else 160, 116, 120 if wide else 170, 40, "page table (memory)", "muted", "none", False, 11 if wide else 10),
+            B("pt", 170 if wide else 160, 132 if wide else 128, 150 if wide else 170, 40, "page table (memory)", "muted", "none", False, 11 if wide else 10),
             B("mem", 330 if wide else 10, 46 if wide else 132, 130 if wide else 140, 40, "main memory", "muted", "none", False, 11),
             B("pa", 500 if wide else 235, 46, 120 if wide else 95, 40, "PA", "muted", "none", True, 12 if wide else 11),
             AR("a1", "va", "tlb", "VPN"),
             AR("a2", "tlb", "mem", "frame + offset", "muted"),
-            AR("a3", "tlb", "pt", "miss", "danger"),
-            AR("a4", "pt", "tlb", "fill TLB", "muted"),
+            # The two arrows between the TLB and the page table carry their words beside
+            # them, one each side, instead of on the short gap between the boxes.
+            AR("a3", "tlb", "pt", None, "danger"),
+            AR("a4", "pt", "tlb", None, "muted"),
+            T("a3-l", 162 if wide else 150, 112 if wide else 108, "miss", 11, anchor="end", tone="danger"),
+            T("a4-l", 312 if wide else 236, 112 if wide else 108, "", 11, tone="muted"),
             dict(AR("a5", "mem", "pa"), only="wide"),
             {"id": "g", "type": "gantt", "x": 20 if wide else 10, "y": 190 if wide else 180,
              "w": gw, "h": 34, "t0": 0, "t1": miss_total, "label": "one reference, ns",
@@ -259,11 +263,11 @@ def tlb_miss():
                 "intro": f"A reference to VPN 7 when the TLB is empty. TLB lookup {TLB_TIME} ns, memory access {MEM_TIME} ns. The timeline shows the miss path; then the same page is referenced again and hits.",
                 "elements": els, "steps": [
                     {"caption": "The CPU issues a virtual address with VPN 7. The TLB is searched in parallel on all entries: no match — a MISS (red). The translation must be fetched the slow way; nothing is lost, it just costs more.",
-                     "patches": [{"id": "tlb", "set": {"label": "TLB: MISS", "tone": "danger", "fill": "danger"}}, {"id": "a3", "set": {"tone": "danger", "label": "miss"}}]},
+                     "patches": [{"id": "tlb", "set": {"label": "TLB: MISS", "tone": "danger", "fill": "danger"}}, {"id": "a3", "set": {"tone": "danger"}}, {"id": "a3-l", "set": {"text": "miss"}}]},
                     {"caption": f"Miss path, part 1: read the page-table entry from main memory — memory access 1 ({MEM_TIME} ns), the PTE bar on the timeline. The page table always lives in memory; only the TLB is fast.",
-                     "patches": [{"id": "pt", "set": {"tone": "warning", "fill": "warning", "label": "page table: access 1"}}, {"id": "a3", "set": {"label": "read PTE"}}, {"id": "g", "set": {"cursor": TLB_TIME + MEM_TIME}}]},
+                     "patches": [{"id": "pt", "set": {"tone": "warning", "fill": "warning", "label": "page table: access 1"}}, {"id": "a3-l", "set": {"text": "read PTE"}}, {"id": "g", "set": {"cursor": TLB_TIME + MEM_TIME}}]},
                     {"caption": "The hardware copies VPN 7 -> frame 107 into the TLB (the fill). From now on this page translates without touching the page table — misses are an investment, not just a cost.",
-                     "patches": [{"id": "tlb", "set": {"label": "TLB: fill 7->107", "tone": "warning", "fill": "warning"}}, {"id": "a4", "set": {"tone": "warning", "label": "fill TLB"}}]},
+                     "patches": [{"id": "tlb", "set": {"label": "TLB: fill 7->107", "tone": "warning", "fill": "warning"}}, {"id": "a4", "set": {"tone": "warning"}}, {"id": "a4-l", "set": {"text": "fill TLB", "tone": "warning"}}]},
                     {"caption": "GATE convention: the TLB fill itself is free — only the memory accesses are counted. (Some real hardware charges a little; questions that care say so explicitly.)",
                      "patches": [{"id": "note", "set": {"text": "TLB fill is free in GATE models"}}]},
                     {"caption": f"Miss path, part 2: the actual word is read from memory — access 2 ({MEM_TIME} ns). Total for the miss: {TLB_TIME} (TLB) + {MEM_TIME} (PTE) + {MEM_TIME} (word) = {miss_total} ns, frame 107 + the same offset.",
@@ -444,12 +448,13 @@ def multilevel_walk():
         els = [
             B("va", 20 if wide else 10, 46, 130 if wide else 120, 40, "VA 0x00403ABC", "accent", "accent", True, 11),
             T("split", 20 if wide else 10, 102, "", 11 if wide else 10, mono=True),
-            B("tlb", 180 if wide else 150, 46, 110 if wide else 100, 40, "TLB", "ink", "none", True, 12),
-            B("l1t", 180 if wide else 150, 120 if wide else 116, 110 if wide else 100, 40, "level-1 table", "muted", "none", False, 11),
-            B("l2t", 180 if wide else 150, 194 if wide else 186, 110 if wide else 100, 40, "level-2 table", "muted", "none", False, 11),
-            B("mem", 320 if wide else 10, 46 if wide else 116, 120, 40, "main memory", "muted", "none", False, 11),
-            B("cache", 320 if wide else 10, 120 if wide else 186, 120, 40, "cache (phys.)", "muted", "none", False, 11),
-            dict(B("pa", 470, 46, 150, 40, "PA / word", "muted", "none", True, 11), only="wide"),
+            # Wide: three columns (address | translation | memory), each arrow with room for its word.
+            B("tlb", 190 if wide else 150, 46, 100, 40, "TLB", "ink", "none", True, 12),
+            B("l1t", 190 if wide else 150, 130 if wide else 116, 100, 40, "level-1 table", "muted", "none", False, 11),
+            B("l2t", 190 if wide else 150, 214 if wide else 186, 100, 40, "level-2 table", "muted", "none", False, 11),
+            B("mem", 400 if wide else 10, 214 if wide else 116, 120, 40, "main memory", "muted", "none", False, 11),
+            B("cache", 400 if wide else 10, 120 if wide else 186, 120, 40, "cache (phys.)", "muted", "none", False, 11),
+            dict(B("pa", 546, 214, 80, 40, "PA / word", "muted", "none", True, 11), only="wide"),
             AR("a1", "va", "tlb"),
             AR("a2", "tlb", "l1t", "miss", "danger"),
             AR("a3", "l1t", "l2t", "access 1"),
@@ -627,7 +632,7 @@ def tag_scene(title, intro, qname, va_bits, page_bits, entries, ways):
         cell = (W - 2 * m) / va_bits
         gy = 66
         by = gy + len(givens) * 26 + 40
-        wy = by + 66
+        wy = by + cell + 62  # under the bit labels (off, VPN, idx, tag) that hang below the bits
         els = [
             T("gl", m, gy - 20, "given in the question", 12 if wide else 11, weight="bold"),
             TB("gt", m, gy, (W - 2 * m) / 2, 26, givens),
@@ -1041,7 +1046,7 @@ def cache_order():
             AR("a3", "tlb", "pt", "miss", "warning"),
             AR("a4", "pt", "cache", "present", "success"),
             AR("a5", "pt", "disk", "fault", "danger"),
-            AR("a6", "cache", "mem", "cache miss", "muted"),
+            AR("a6", "cache", "mem", "cache miss", "muted", False, -0.3),  # its word on the open right side
             T("note", W / 2, 330 if wide else 320, "", 13 if wide else 11, anchor="middle"),
             T("imp", 460 if wide else 10, 160 if wide else 352, "", 12 if wide else 11, tone="danger"),
         ]

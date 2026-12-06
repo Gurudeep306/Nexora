@@ -2,7 +2,7 @@
  "version": 1,
  "title": "Demand paging: the whole path of one reference",
  "width": 640,
- "height": 290,
+ "height": 396,
  "narrow": {
   "width": 340,
   "height": 390,
@@ -15,7 +15,7 @@
    "type": "box",
    "x": 20,
    "y": 56,
-   "w": 118,
+   "w": 120,
    "h": 40,
    "label": "CPU: issues VA",
    "tone": "ink",
@@ -33,9 +33,9 @@
   {
    "id": "mmu",
    "type": "box",
-   "x": 170,
+   "x": 180,
    "y": 56,
-   "w": 118,
+   "w": 120,
    "h": 40,
    "label": "MMU: VPN + off",
    "tone": "ink",
@@ -43,7 +43,6 @@
    "mono": false,
    "size": 11,
    "narrow": {
-    "x": 180,
     "y": 50,
     "w": 150,
     "h": 38,
@@ -53,9 +52,9 @@
   {
    "id": "pt",
    "type": "box",
-   "x": 320,
+   "x": 340,
    "y": 56,
-   "w": 118,
+   "w": 120,
    "h": 40,
    "label": "page table (mem)",
    "tone": "ink",
@@ -73,9 +72,9 @@
   {
    "id": "mem",
    "type": "box",
-   "x": 470,
-   "y": 56,
-   "w": 118,
+   "x": 500,
+   "y": 176,
+   "w": 120,
    "h": 40,
    "label": "main memory",
    "tone": "ink",
@@ -93,9 +92,9 @@
   {
    "id": "pa",
    "type": "box",
-   "x": 470,
-   "y": 150,
-   "w": 118,
+   "x": 500,
+   "y": 290,
+   "w": 120,
    "h": 40,
    "label": "physical addr",
    "tone": "muted",
@@ -113,9 +112,9 @@
   {
    "id": "os",
    "type": "box",
-   "x": 320,
-   "y": 150,
-   "w": 118,
+   "x": 340,
+   "y": 176,
+   "w": 120,
    "h": 40,
    "label": "OS fault handler",
    "tone": "muted",
@@ -133,9 +132,9 @@
   {
    "id": "disk",
    "type": "box",
-   "x": 170,
-   "y": 150,
-   "w": 118,
+   "x": 340,
+   "y": 290,
+   "w": 120,
    "h": 40,
    "label": "disk (swap space)",
    "tone": "muted",
@@ -185,7 +184,8 @@
    "to": "os",
    "label": "V=0: trap",
    "tone": "muted",
-   "dashed": true
+   "dashed": true,
+   "curve": 0.3
   },
   {
    "id": "a6",
@@ -202,8 +202,7 @@
    "from": "disk",
    "to": "mem",
    "tone": "muted",
-   "dashed": true,
-   "curve": -0.25
+   "dashed": true
   },
   {
    "id": "a8",
@@ -218,7 +217,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 250,
+   "y": 366,
    "text": "",
    "size": 13,
    "anchor": "middle",

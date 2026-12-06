@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ 2015: tag bits, 40-bit address, no ASID in tag",
  "width": 640,
- "height": 580,
+ "height": 591,
  "narrow": {
   "width": 340,
-  "height": 580,
+  "height": 584,
   "below": 560
  },
  "intro": "GATE 2015: 40-bit virtual address, 8 KB pages, TLB of 128 entries as 32 sets x 4 ways, and the tag does NOT store any process id. Minimum tag length?",
@@ -77,7 +77,7 @@
    "id": "wl",
    "type": "text",
    "x": 20,
-   "y": 282,
+   "y": 293.0,
    "text": "working",
    "size": 12,
    "anchor": "start",
@@ -85,6 +85,7 @@
    "weight": "bold",
    "narrow": {
     "x": 10,
+    "y": 286.0,
     "size": 11
    }
   },
@@ -92,7 +93,7 @@
    "id": "wt",
    "type": "table",
    "x": 20,
-   "y": 302,
+   "y": 313.0,
    "cellW": 200,
    "cellH": 26,
    "rows": [
@@ -106,6 +107,7 @@
    "mono": true,
    "narrow": {
     "x": 10,
+    "y": 306.0,
     "cellW": 106.6667
    }
   },
@@ -113,7 +115,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 550,
+   "y": 561.0,
    "text": "",
    "size": 13,
    "anchor": "middle",
@@ -121,6 +123,7 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
+    "y": 554.0,
     "size": 11
    }
   }

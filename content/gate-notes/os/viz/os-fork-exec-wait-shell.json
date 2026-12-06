@@ -20,24 +20,24 @@
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 70,
+    "cx": 80,
+    "cy": 80,
     "r": 20
    }
   },
   {
    "id": "t-read",
    "type": "text",
-   "x": 110,
-   "y": 96,
+   "x": 78,
+   "y": 94,
    "text": "read cmd",
-   "anchor": "middle",
+   "anchor": "end",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 200,
-    "y": 76,
-    "anchor": "start"
+    "x": 80,
+    "y": 50,
+    "anchor": "middle"
    }
   },
   {
@@ -50,8 +50,8 @@
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 160,
+    "cx": 250,
+    "cy": 80,
     "r": 20
    }
   },
@@ -59,15 +59,14 @@
    "id": "t-fork",
    "type": "text",
    "x": 330,
-   "y": 96,
+   "y": 56,
    "text": "fork()",
    "anchor": "middle",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 200,
-    "y": 166,
-    "anchor": "start"
+    "x": 250,
+    "y": 50
    }
   },
   {
@@ -80,24 +79,24 @@
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 250,
+    "cx": 250,
+    "cy": 300,
     "r": 20
    }
   },
   {
    "id": "t-exec",
    "type": "text",
-   "x": 520,
-   "y": 196,
+   "x": 552,
+   "y": 194,
    "text": "exec(cmd)",
-   "anchor": "middle",
+   "anchor": "start",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 200,
-    "y": 256,
-    "anchor": "start"
+    "x": 250,
+    "y": 338,
+    "anchor": "middle"
    }
   },
   {
@@ -110,8 +109,8 @@
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 340,
+    "cx": 80,
+    "cy": 300,
     "r": 20
    }
   },
@@ -119,15 +118,14 @@
    "id": "t-wait",
    "type": "text",
    "x": 330,
-   "y": 296,
+   "y": 332,
    "text": "wait()",
    "anchor": "middle",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 200,
-    "y": 346,
-    "anchor": "start"
+    "x": 80,
+    "y": 338
    }
   },
   {
@@ -140,24 +138,23 @@
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "cx": 60,
-    "cy": 160,
+    "cx": 250,
+    "cy": 190,
     "r": 20
    }
   },
   {
    "id": "t-child",
    "type": "text",
-   "x": 520,
-   "y": 96,
+   "x": 552,
+   "y": 94,
    "text": "child",
-   "anchor": "middle",
+   "anchor": "start",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 90,
-    "y": 166,
-    "anchor": "start"
+    "x": 278,
+    "y": 194
    }
   },
   {
