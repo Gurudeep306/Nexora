@@ -269,9 +269,14 @@ function textWidth(t: SVGTextElement, s: string): number | null {
   measureCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
   return measureCtx.measureText(s).width
 }
-function wrapLines(t: SVGTextElement, text: string, maxW: number): string | null {
+function wrapLines(t: SVGTextElement, text: string, maxW: number, maxH?: number): string | null {
+  // Text lined up with runs of spaces (a little table) is never re-flowed.
+  if (/ {2,}/.test(text)) return null
   const full = textWidth(t, text)
   if (full === null || full <= maxW) return null
+  const fs = parseFloat(getComputedStyle(t).fontSize) || 0
+  const room = maxH && fs ? Math.floor(maxH / (fs * 1.2)) : 3
+  if (room < 2) return null
   const words = text.split(' ')
   if (words.length < 2) return null
   const lines: string[] = []
@@ -284,18 +289,18 @@ function wrapLines(t: SVGTextElement, text: string, maxW: number): string | null
     } else cur = next
   }
   lines.push(cur)
-  return lines.length > 1 && lines.length <= 3 ? lines.join('\n') : null
+  return lines.length > 1 && lines.length <= Math.min(3, room) ? lines.join('\n') : null
 }
 
-function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', maxW }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal'; anchor?: 'start' | 'middle' | 'end'; maxW?: number }) {
+function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', maxW, maxH }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal'; anchor?: 'start' | 'middle' | 'end'; maxW?: number; maxH?: number }) {
   const { minFs } = useContext(FitCtx)
   const ref = useRef<SVGTextElement>(null)
   const [wrapped, setWrapped] = useState<string | null>(null)
   useLayoutEffect(() => {
     const t = ref.current
     if (!t || !maxW || maxW <= 0 || text.includes('\n')) return setWrapped(null)
-    setWrapped(wrapLines(t, text, maxW))
-  }, [text, maxW, minFs, size, mono, weight])
+    setWrapped(wrapLines(t, text, maxW, maxH))
+  }, [text, maxW, maxH, minFs, size, mono, weight])
   const shown = wrapped ?? text
   return (
     <text
@@ -336,12 +341,9 @@ function shownOpacity(el: VizElement, byId: Map<string, VizElement>): number {
   return el.opacity ?? 1
 }
 
-/** A free line of text: it may wrap, but never runs off the drawing. */
+/** A free line of text (the figure measures it at its real size, so it is never cut off). */
 function FreeText({ el, color }: { el: Extract<VizElement, { type: 'text' }>; color: string }) {
-  const { width } = useContext(FitCtx)
-  const a = el.anchor ?? 'start'
-  const room = !width ? undefined : a === 'start' ? width - el.x - 6 : a === 'end' ? el.x - 6 : 2 * Math.min(el.x, width - el.x) - 12
-  return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={a} maxW={room} />
+  return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={el.anchor ?? 'start'} />
 }
 
 const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; byId: Map<string, VizElement>; sketch: Sketcher | null }) {
@@ -366,7 +368,7 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
         <>
           <rect x={el.x} y={el.y} width={el.w} height={el.h} rx={clean ? 8 : 6} fill={tile} stroke={sketch ? 'none' : edge} strokeWidth={clean && ink ? 1.2 : 1.6} strokeDasharray={dash} />
           <Stroke paths={sk('rect', [el.x, el.y, el.w, el.h])} fallback={null} stroke={stroke} dashed={dashed} />
-          {el.label && <Label x={el.x + el.w / 2} y={el.y + el.h / 2} text={el.label} mono={el.mono} size={el.size} color={text} maxW={el.w - 12} />}
+          {el.label && <Label x={el.x + el.w / 2} y={el.y + el.h / 2} text={el.label} mono={el.mono} size={el.size} color={text} maxW={el.w - 12} maxH={el.h - 6} />}
         </>
       )
     case 'circle':
@@ -375,7 +377,7 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
         <>
           <circle cx={el.cx} cy={el.cy} r={el.r} fill={tile} stroke={sketch ? 'none' : edge} strokeWidth={clean && ink ? 1.2 : 1.6} strokeDasharray={dash} />
           <Stroke paths={sk('circle', [el.cx, el.cy, el.r])} fallback={null} stroke={stroke} dashed={dashed} />
-          {el.label && <Label x={el.cx} y={el.cy} text={el.label} mono={el.mono} size={el.size} color={text} maxW={el.r * 2 - 6} />}
+          {el.label && <Label x={el.cx} y={el.cy} text={el.label} mono={el.mono} size={el.size} color={text} maxW={el.r * 2 - 6} maxH={el.r * 1.5} />}
         </>
       )
     case 'arc': {
@@ -780,6 +782,9 @@ export function VizScene({
   }, [view, readableText])
   useLayoutEffect(() => {
     if (!measuring || !measure.current) return
+    // Measure with text at its real size: wait for the readable floor first,
+    // or the drawing is fitted too tight and grown labels are cut off.
+    if (readableText && !minFs) return
     try {
       const b = measure.current.getBBox()
       if (b.width > 0 && b.height > 0) {
@@ -791,7 +796,7 @@ export function VizScene({
     } catch {
       /* not drawn (hidden tab, print): the canvas is used */
     }
-  }, [measuring, spec, layout, width, height])
+  }, [measuring, spec, layout, width, height, readableText, minFs])
   return (
     <svg ref={svgRef} viewBox={view} style={{ '--nxv-min': `${minFs}px` } as CSSProperties} className="nxv-svg" role="img" aria-labelledby={`${titleId} ${descId}`}>
       <title id={titleId}>{spec.title}</title>
