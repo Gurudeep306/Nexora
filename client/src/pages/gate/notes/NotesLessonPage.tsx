@@ -191,6 +191,7 @@ export default function NotesLessonPage() {
     return (
       // A lesson lives in Courses: no GATE frame around it, a way back to its subject.
       <div className="mx-auto w-full max-w-3xl px-4 py-16 md:px-6">
+        <h1 className="sr-only">{missing ? 'Lesson not found' : "Couldn't load this lesson"}</h1>
         <EmptyState
           icon={<Icon name="book" className="size-6" />}
           title={missing ? 'Lesson not found' : "Couldn't load this lesson"}

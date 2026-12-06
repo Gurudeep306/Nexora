@@ -58,7 +58,8 @@
   outline-offset: 2px;
 }
 .cm-subject[data-state='new'] {
-  opacity: 0.62;
+  /* Not started stays fully readable; only its colour is quieter. */
+  opacity: 0.88;
   filter: saturate(0.4);
 }
 .cm-subject[data-dim] {
