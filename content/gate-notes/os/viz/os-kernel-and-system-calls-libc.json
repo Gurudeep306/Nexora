@@ -180,7 +180,7 @@
     {
      "id": "note",
      "set": {
-      "text": "printf: syscall=write, always=False"
+      "text": "printf: calls write only sometimes"
      }
     }
    ]
@@ -227,7 +227,7 @@
     {
      "id": "note",
      "set": {
-      "text": "malloc: syscall=brk/mmap, always=False"
+      "text": "malloc: calls brk/mmap only sometimes"
      }
     }
    ]
@@ -256,7 +256,7 @@
        ],
        [
         "strlen",
-        "None",
+        "none",
         "no"
        ]
       ],
@@ -279,7 +279,7 @@
     {
      "id": "note",
      "set": {
-      "text": "strlen: syscall=None, always=False"
+      "text": "strlen: no system call"
      }
     }
    ]
@@ -308,7 +308,7 @@
        ],
        [
         "strlen",
-        "None",
+        "none",
         "no"
        ],
        [
@@ -336,7 +336,7 @@
     {
      "id": "note",
      "set": {
-      "text": "exit: syscall=exit_group, always=True"
+      "text": "exit: calls exit_group every time"
      }
     }
    ]
@@ -365,7 +365,7 @@
        ],
        [
         "strlen",
-        "None",
+        "none",
         "no"
        ],
        [
@@ -398,7 +398,7 @@
     {
      "id": "note",
      "set": {
-      "text": "sleep: syscall=nanosleep, always=True"
+      "text": "sleep: calls nanosleep every time"
      }
     }
    ]
@@ -427,7 +427,7 @@
        ],
        [
         "strlen",
-        "None",
+        "none",
         "no"
        ],
        [
@@ -465,7 +465,7 @@
     {
      "id": "note",
      "set": {
-      "text": "getpid: syscall=getpid, always=True"
+      "text": "getpid: calls getpid every time"
      }
     }
    ]
@@ -511,7 +511,7 @@
        ],
        [
         "strlen",
-        "None",
+        "none",
         "no"
        ],
        [

@@ -926,7 +926,7 @@ def journal2():
             if i == len(caps) - 1:
                 patches[0]["set"].update({"weight": "bold", "tone": "success"})
             steps.append({"caption": cap, "patches": patches})
-        return {"title": "None vs ordered vs data journaling",
+        return {"title": "No journal vs ordered vs data journaling",
                 "height": int(ny + 26),
                 "intro": "Writes needed to append one block under each mode: no journal (3), ordered (7), full data journaling (8).",
                 "elements": els, "steps": steps}

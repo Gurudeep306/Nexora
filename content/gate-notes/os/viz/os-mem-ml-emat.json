@@ -8,7 +8,7 @@
   "height": 470,
   "below": 560
  },
- "intro": "Two-level paging, TLB hit ratio 0.9, TLB access 10 ns, memory access 100 ns. Hit: 110 ns. Miss: 310 ns (TLB + 2 table reads + data). EMAT = 0.9 x 110 + 0.09999999999999998 x 310 = 130.0 ns.",
+ "intro": "Two-level paging, TLB hit ratio 0.9, TLB access 10 ns, memory access 100 ns. Hit: 110 ns. Miss: 310 ns (TLB + 2 table reads + data). EMAT = 0.9 x 110 + 0.1 x 310 = 130.0 ns.",
  "elements": [
   {
    "id": "cap1",
@@ -166,7 +166,7 @@
    ]
   },
   {
-   "caption": "EMAT = 0.9 x 110 + 0.09999999999999998 x 310 = 99.0 + 31.0 = 130.0 ns. The hit path contributes 99.0 ns, the miss path 31.0 ns.",
+   "caption": "EMAT = 0.9 x 110 + 0.1 x 310 = 99.0 + 31.0 = 130.0 ns. The hit path contributes 99.0 ns, the miss path 31.0 ns.",
    "patches": [
     {
      "id": "ch",
@@ -227,7 +227,7 @@
    ]
   },
   {
-   "caption": "Summary: hit 110 ns, miss 310 ns, EMAT = 0.9 x 110 + 0.09999999999999998 x 310 = 130.0 ns. GATE-style questions give h, k and the two times - compute both paths and mix.",
+   "caption": "Summary: hit 110 ns, miss 310 ns, EMAT = 0.9 x 110 + 0.1 x 310 = 130.0 ns. GATE-style questions give h, k and the two times - compute both paths and mix.",
    "patches": [
     {
      "id": "note",

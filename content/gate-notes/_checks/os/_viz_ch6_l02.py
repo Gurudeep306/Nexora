@@ -414,7 +414,7 @@ def stack_scene():
                 {"id": "rt", "set": {"highlight": [[0, i + 1], [1, i + 1]]}},
                 {"id": "s3", "set": {"items": a, "highlight": [len(a) - 1]}},
                 {"id": "s4", "set": {"items": b, "highlight": [len(b) - 1]}},
-                {"id": "note", "set": {"text": f"ref {i+1}: subset {sub}"}}]})
+                {"id": "note", "set": {"text": f"ref {i+1}: " + ("3-frame set ⊆ 4-frame set ✓" if sub else "not a subset ✗")}}]})
         ok, _ = L.has_inclusion_property(R, 5)
         summary = (f"At every step the 3-frame resident set is contained in the 4-frame set (inclusion property: {ok}). "
                    f"Faults: 3 frames {L.faults(L.lru(R,3))}, 4 frames {L.faults(L.lru(R,4))} — LRU never gets worse with more frames.")
@@ -576,7 +576,7 @@ def pyq_1996():
                 cap = (f"Page {pg}: FAULT. The LRU (bottom) entry {s['victim']} is replaced: list top-first becomes {s['stack']}.")
             steps.append({"caption": cap, "patches": [
                 {"id": "sk", "set": {"items": stack, "highlight": [len(stack) - 1]}},
-                {"id": "note", "set": {"text": ('HIT' if s['hit'] else f'FAULT, evict {s["victim"]}') + f' · MRU-first {s["stack"]}'}}]})
+                {"id": "note", "set": {"text": ('HIT' if s['hit'] else ('FAULT, free frame' if s["victim"] is None else f'FAULT, evict {s["victim"]}')) + ' · MRU-first ' + ', '.join(map(str, s["stack"]))}}]})
         summary = ("GATE 1996: page 0 faults (list [17,1,63,0] bottom-first); page 1 hits; page 16 faults, evicts 17; page 17 faults, evicts 63 — 3 faults (page 1 hits), 2 replacements.")
         summary = summary if len(summary) <= 195 else summary[:192].rsplit(" ", 1)[0] + "…"
         steps.append({"caption": summary, "patches": [
@@ -644,7 +644,7 @@ def pyq_2012():
         parts = []
         for name, st, nf in runs:
             s = st[i]
-            parts.append(f"{name.split(' ')[0]} {'hit' if s['hit'] else f'fault (evict {s["victim"]})'}")
+            parts.append(f"{name.split(' ')[0]} {'hit' if s['hit'] else ('fault (free frame)' if s["victim"] is None else f'fault (evict {s["victim"]})')}")
         notes.append(f"Ref {i+1} = page {R12[i]}: " + "; ".join(parts) + ".")
     o, f_, l_ = (L.faults(r[1]) for r in runs)
     summary = (f"GATE 2012: OPT {o} < FIFO {f_} < LRU {l_} — answer 'OPTIMAL < FIFO < LRU' (option B). "
@@ -727,7 +727,7 @@ def pyq_2015():
         parts = []
         for name, st, nf in runs:
             s = st[i]
-            parts.append(f"{name.split(' ')[0]} {'hit' if s['hit'] else f'fault (evict {s["victim"]})'}")
+            parts.append(f"{name.split(' ')[0]} {'hit' if s['hit'] else ('fault (free frame)' if s["victim"] is None else f'fault (evict {s["victim"]})')}")
         notes.append(f"Ref {i+1} = page {R15[i]}: " + "; ".join(parts) + ".")
     f_, l_ = (L.faults(r[1]) for r in runs)
     summary = f"GATE 2015-1: FIFO {f_} faults, LRU {l_} faults with 5 frames — both incur the SAME number (answer A)."

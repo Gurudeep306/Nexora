@@ -120,7 +120,7 @@
    ]
   },
   {
-   "caption": "TLB miss: TLB lookup (10 ns), then walk the page table in memory (100 ns), then fetch the data (100 ns): 10 + 2*100 = 210 ns, with probability 1 - h = 0.19999999999999996.",
+   "caption": "TLB miss: TLB lookup (10 ns), then walk the page table in memory (100 ns), then fetch the data (100 ns): 10 + 2*100 = 210 ns, with probability 1 - h = 0.2.",
    "patches": [
     {
      "id": "tb",
@@ -150,12 +150,12 @@
    ]
   },
   {
-   "caption": "Weighted: hit contributes 0.8 * 110 = 88.0 ns; miss contributes 0.19999999999999996 * 210 = 42.0 ns.",
+   "caption": "Weighted: hit contributes 0.8 * 110 = 88.0 ns; miss contributes 0.2 * 210 = 42.0 ns.",
    "patches": [
     {
      "id": "note",
      "set": {
-      "text": "0.8*110 + 0.19999999999999996*210"
+      "text": "0.8*110 + 0.2*210"
      }
     }
    ]
