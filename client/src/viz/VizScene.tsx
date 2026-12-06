@@ -262,19 +262,46 @@ function Stroke({ paths, fallback, stroke, dashed }: { paths: string[] | null; f
 */
 const FitCtx = createContext<{ minFs: number; width: number; narrow: boolean }>({ minFs: 0, width: 0, narrow: false })
 let measureCtx: CanvasRenderingContext2D | null | undefined
-function textWidth(t: SVGTextElement, s: string): number | null {
+/* Measuring is cheap only without a style recalculation per label: the font
+   family is read once per face (again when the page's fonts change), the
+   size is known (the label's own size, never below the floor) and widths
+   are remembered. */
+const families = new Map<string, string>()
+let fontsWatched = false
+function familyOf(t: SVGTextElement): string {
+  // Read once per face; a change on <html> (Appearance sets the faces there)
+  // forgets them. Reading the cache never forces a style recalculation.
+  if (!fontsWatched && typeof MutationObserver !== 'undefined') {
+    fontsWatched = true
+    new MutationObserver(() => families.clear()).observe(document.documentElement, { attributes: true })
+  }
+  const key = t.getAttribute('class') ?? ''
+  let f = families.get(key)
+  if (f === undefined) {
+    f = getComputedStyle(t).fontFamily
+    families.set(key, f)
+  }
+  return f
+}
+const widths = new Map<string, number>()
+function textWidth(font: string, s: string): number | null {
   if (measureCtx === undefined) measureCtx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d')
   if (!measureCtx) return null
-  const cs = getComputedStyle(t)
-  measureCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
-  return measureCtx.measureText(s).width
+  const k = `${font}|${s}`
+  const hit = widths.get(k)
+  if (hit !== undefined) return hit
+  measureCtx.font = font
+  const w = measureCtx.measureText(s).width
+  if (widths.size > 4000) widths.clear()
+  widths.set(k, w)
+  return w
 }
-function wrapLines(t: SVGTextElement, text: string, maxW: number, maxH?: number): string | null {
+function wrapLines(t: SVGTextElement, text: string, fs: number, bold: boolean, maxW: number, maxH?: number): string | null {
   // Text lined up with runs of spaces (a little table) is never re-flowed.
   if (/ {2,}/.test(text)) return null
-  const full = textWidth(t, text)
+  const font = `${bold ? 700 : 400} ${fs}px ${familyOf(t)}`
+  const full = textWidth(font, text)
   if (full === null || full <= maxW) return null
-  const fs = parseFloat(getComputedStyle(t).fontSize) || 0
   const room = maxH && fs ? Math.floor(maxH / (fs * 1.2)) : 3
   if (room < 2) return null
   const words = text.split(' ')
@@ -283,7 +310,7 @@ function wrapLines(t: SVGTextElement, text: string, maxW: number, maxH?: number)
   let cur = ''
   for (const w of words) {
     const next = cur ? `${cur} ${w}` : w
-    if (cur && (textWidth(t, next) ?? 0) > maxW) {
+    if (cur && (textWidth(font, next) ?? 0) > maxW) {
       lines.push(cur)
       cur = w
     } else cur = next
@@ -299,7 +326,7 @@ function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', 
   useLayoutEffect(() => {
     const t = ref.current
     if (!t || !maxW || maxW <= 0 || text.includes('\n')) return setWrapped(null)
-    setWrapped(wrapLines(t, text, maxW, maxH))
+    setWrapped(wrapLines(t, text, Math.max(size, minFs), weight === 'bold', maxW, maxH))
   }, [text, maxW, maxH, minFs, size, mono, weight])
   const shown = wrapped ?? text
   return (
@@ -771,16 +798,16 @@ export function VizScene({
     const svg = svgRef.current
     if (!svg || !readableText) return
     const [, , vw, vh] = view.split(/\s+/).map(Number)
-    const update = () => {
-      const r = svg.getBoundingClientRect()
+    const update = (r: { width: number; height: number }) => {
       if (!(r.width > 0) || !(vw > 0)) return
       // preserveAspectRatio "meet": the smaller of the two scales is the one drawn.
       const scale = Math.min(r.width / vw, r.height > 0 && vh > 0 ? r.height / vh : Infinity)
       setMinFs(Math.round((VIZ_MIN_TEXT_PX / scale) * 100) / 100)
     }
-    update()
-    if (typeof ResizeObserver === 'undefined') return
-    const ro = new ResizeObserver(update)
+    // The observer reports the drawn size before the first paint, without forcing
+    // a layout of the whole page as each figure scrolls into view.
+    if (typeof ResizeObserver === 'undefined') return update(svg.getBoundingClientRect())
+    const ro = new ResizeObserver(([e]) => e && update(e.contentRect))
     ro.observe(svg)
     return () => ro.disconnect()
   }, [view, readableText])

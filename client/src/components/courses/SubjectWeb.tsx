@@ -4,9 +4,11 @@
   box (number, title, lessons done) on its real prerequisite links. Finished
   chapters are lit in the subject's tone, one under way half lit, the rest
   fainter; never locked. Positions come from the build (no layout here); the
-  drawing scales to the width and, on a phone, scrolls sideways inside itself.
+  drawing scales to the width. On a phone the same web is drawn as steps
+  from top to bottom (chapters that can be read side by side share a row),
+  so nothing scrolls sideways or hides off screen.
 */
-import { useMemo } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { useCourseProgress, useCourseTree, type TreeChapter, type TreeSubject } from './tree'
@@ -56,8 +58,43 @@ export function SubjectWeb({ subjectId }: { subjectId: string }) {
       return k ? progressOf(notes, k[0], k[1]).completed : false
     }).length
 
+  // A plain function (not a component), so the boxes keep their identity across renders.
+  const chapter = (c: TreeChapter, i: number, style?: CSSProperties) => {
+    const cp = p[c.id] ?? 0
+    const done = lessonsDone(c)
+    const state = cp >= 1 ? 'done' : cp > 0 ? 'going' : 'new'
+    return (
+      <Link key={c.id} to={openAt(c)} className="sw-chapter ui-solid" data-state={state} style={style}>
+        <span className="sr-only">Chapter </span>
+        <span className="sw-n">{i + 1}</span>
+        <span className="sr-only">: </span>
+        <span className="sw-title">{c.title}</span>
+        <span className="sr-only">, </span>
+        <span className="sw-meta">{c.written && c.lessons.length ? `${done} of ${c.lessons.length} lessons` : `${c.lessons.length} topics`}</span>
+        <span className="sr-only">{state === 'done' ? ', finished' : state === 'going' ? `, ${pct(cp)} done` : ', not started'}</span>
+        <span className="sw-bar" aria-hidden="true">
+          <span style={{ width: pct(cp) }} />
+        </span>
+      </Link>
+    )
+  }
+  // Phone: rows by the web's columns (what can be read once the row above is done).
+  const index = new Map(s.chapters.map((c, i) => [c.id, i]))
+  const rows: TreeChapter[][] = []
+  for (const x of [...new Set(s.chapters.map((c) => Math.round(c.at[0])))].sort((a, b) => a - b))
+    rows.push(s.chapters.filter((c) => Math.round(c.at[0]) === x).sort((a, b) => a.at[1] - b.at[1]))
+
   return (
     <section className="sw" aria-label={`${s.name}: chapters and what each needs first`} style={{ ['--cm-tone' as string]: tone }}>
+      <ol className="sw-steps">
+        {rows.map((row, r) => (
+          <li key={r} className="sw-step" data-cols={Math.min(row.length, 2)}>
+            {row.map((c) => (
+              chapter(c, index.get(c.id)!)
+            ))}
+          </li>
+        ))}
+      </ol>
       <div className="sw-scroll">
         <div className="sw-plane" style={{ aspectRatio: `${layout.w} / ${layout.h}`, minWidth: `${Math.min(layout.w, 720)}px`, maxWidth: `${layout.w}px` }}>
           <svg className="sw-links" viewBox={`${layout.minX} ${layout.minY} ${layout.w} ${layout.h}`} preserveAspectRatio="none" aria-hidden="true">
@@ -84,33 +121,14 @@ export function SubjectWeb({ subjectId }: { subjectId: string }) {
               )
             })}
           </svg>
-          {s.chapters.map((c, i) => {
-            const cp = p[c.id] ?? 0
-            const done = lessonsDone(c)
-            const state = cp >= 1 ? 'done' : cp > 0 ? 'going' : 'new'
-            return (
-              <Link
-                key={c.id}
-                to={openAt(c)}
-                className="sw-chapter ui-solid"
-                data-state={state}
-                style={{
-                  left: `${((c.at[0] - box.w / 2 - layout.minX) / layout.w) * 100}%`,
-                  top: `${((c.at[1] - box.h / 2 - layout.minY) / layout.h) * 100}%`,
-                  width: `${(box.w / layout.w) * 100}%`,
-                  height: `${(box.h / layout.h) * 100}%`,
-                }}
-                aria-label={`Chapter ${i + 1}: ${c.title}. ${state === 'done' ? 'Finished' : state === 'going' ? `${pct(cp)} done` : 'Not started'}`}
-              >
-                <span className="sw-n">{i + 1}</span>
-                <span className="sw-title">{c.title}</span>
-                <span className="sw-meta">{c.written && c.lessons.length ? `${done} of ${c.lessons.length} lessons` : `${c.lessons.length} topics`}</span>
-                <span className="sw-bar" aria-hidden="true">
-                  <span style={{ width: pct(cp) }} />
-                </span>
-              </Link>
-            )
-          })}
+          {s.chapters.map((c, i) => (
+            chapter(c, i, {
+              left: `${((c.at[0] - box.w / 2 - layout.minX) / layout.w) * 100}%`,
+              top: `${((c.at[1] - box.h / 2 - layout.minY) / layout.h) * 100}%`,
+              width: `${(box.w / layout.w) * 100}%`,
+              height: `${(box.h / layout.h) * 100}%`,
+            })
+          ))}
         </div>
       </div>
     </section>

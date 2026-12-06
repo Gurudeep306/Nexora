@@ -1481,7 +1481,7 @@
   }
 }
 /* In wide and full, the reading area loses its 120rem cap. */
-.nr-page:has(.nr-layout[data-width='full']) {
+.nr-page[data-width='full'] {
   max-width: none;
 }
 

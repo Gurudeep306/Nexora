@@ -24,11 +24,11 @@
   background: var(--color-bg-surface-2);
 }
 
-body:has(.lec) {
+body.has-lec {
   padding-bottom: calc(var(--lec-h, 3.5rem) + 2.5rem);
 }
 /* The floating assistant waits above the player while a lecture plays (it is placed by inline left/top). */
-body:has(.lec) .ai-fab:not([data-dragging]) {
+body.has-lec .ai-fab:not([data-dragging]) {
   top: auto !important;
   left: auto !important;
   right: 1rem !important;
@@ -412,7 +412,7 @@ body:has(.lec) .ai-fab:not([data-dragging]) {
     bottom: max(0.6rem, env(safe-area-inset-bottom));
   }
   /* The assistant's button would sit on the lesson's last lines: it waits while a lecture plays. */
-  body:has(.lec) .ai-fab:not([data-dragging]) {
+  body.has-lec .ai-fab:not([data-dragging]) {
     display: none !important;
   }
   .lec-captions p {

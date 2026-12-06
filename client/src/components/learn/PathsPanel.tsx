@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion } from 'motion/react'
 import { Map } from 'lucide-react'
 import { Card, CardContent, EmptyState, ErrorState, LoadingBlock, Progress, StatCard } from '@/components/ui'
 import { useApi } from '@/hooks/useApi'
@@ -50,11 +49,10 @@ export function PathsPanel() {
           {paths.data.map((p, i) => {
             const Icon = PATH_ICONS[p.icon] ?? Map
             return (
-              <motion.div
+              <div
                 key={p.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.22, delay: Math.min(i, 8) * 0.04 }}
+                className="nx-rise"
+                style={{ ['--i' as string]: i }}
               >
                 <Card
                   interactive
@@ -62,7 +60,6 @@ export function PathsPanel() {
                   className="h-full"
                   role="button"
                   tabIndex={0}
-                  aria-label={`Open path ${p.title}`}
                   onClick={() => setOpenPathId(p.id)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -81,7 +78,7 @@ export function PathsPanel() {
                         <Icon className="size-5" />
                       </span>
                       <div className="min-w-0">
-                        <h2 className="m-0 font-display text-sm tracking-wide text-foreground">{p.title}</h2>
+                        <h2 className="m-0 font-display text-sm text-foreground">{p.title}</h2>
                         <p className="mt-0.5 text-[11px] text-foreground-faint tabular-nums">
                           {p.milestones.length} stages · {p.totalTopics} topics
                         </p>
@@ -101,7 +98,7 @@ export function PathsPanel() {
                     </p>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             )
           })}
         </div>

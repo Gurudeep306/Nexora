@@ -109,6 +109,13 @@ function LecturePlayer({ subject, lesson, title, available, article, onClose }: 
   useEffect(() => {
     followRef.current = follow
   }, [follow])
+  // While the player is on screen the page makes room for it (lecture.css,
+  // body.has-lec). A class, not body:has(.lec): that selector made every change
+  // on the page restyle the whole document, and long lessons stuttered.
+  useEffect(() => {
+    document.body.classList.add('has-lec')
+    return () => document.body.classList.remove('has-lec')
+  }, [])
 
   // The script; it starts where you stopped last time, else at the part you are reading.
   useEffect(() => {

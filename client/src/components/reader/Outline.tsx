@@ -9,14 +9,23 @@ import type { OutlineItem } from './outline'
  */
 export function Outline({ items, active, onFold }: { items: OutlineItem[]; active: string | null; onFold?: () => void }) {
   const list = useRef<HTMLOListElement>(null)
-  const [tick, setTick] = useState<{ top: number; height: number } | null>(null)
 
+  // Where each link sits, read when the list is laid out (a ResizeObserver
+  // reports after layout), so moving the tick never forces the long lesson
+  // beside it to be laid out again.
+  const [spots, setSpots] = useState<Map<string, { top: number; height: number }>>(() => new Map())
   useLayoutEffect(() => {
     const ol = list.current
-    if (!ol || !active) return
-    const a = ol.querySelector<HTMLElement>(`a[href="#${CSS.escape(active)}"]`)
-    if (a) setTick({ top: a.offsetTop, height: a.offsetHeight })
-  }, [active, items])
+    if (!ol || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => {
+      const m = new Map<string, { top: number; height: number }>()
+      ol.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => m.set(decodeURIComponent(a.hash.slice(1)), { top: a.offsetTop, height: a.offsetHeight }))
+      setSpots(m)
+    })
+    ro.observe(ol)
+    return () => ro.disconnect()
+  }, [items])
+  const tick = active ? (spots.get(active) ?? null) : null
 
   if (items.length < 2) return null
   return (

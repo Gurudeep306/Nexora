@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { QuestionBank } from '@/gate/notes/QuestionBank'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, ChevronRight, RefreshCw } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import { ErrorState, LoadingBlock, RankGlyph, SubjectRankGlyph, Tabs } from '@/components/ui'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
@@ -22,6 +22,8 @@ import { fmtMinutes, nextLesson, studyPlan } from '@/components/nexus/insights'
 import type { NodeInsight } from '@/components/nexus/NodeExtras'
 import { subjectHref } from '@/components/nexus/course'
 import { SubjectWeb } from '@/components/courses/SubjectWeb'
+import { useCourseTree } from '@/components/courses/tree'
+import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { cachedState, cachedStructure, fetchNexusPath, loadWeb, mergeWeb, nexusPathKey } from '@/components/nexus/data'
 import type { CrossLink, NexusNode, NexusStatsResponse, NexusWebStructure } from '@/components/nexus/types'
 
@@ -107,6 +109,21 @@ export default function SubjectPage() {
   const prog = progApi.data ?? (subject ? progressNow(subject, username) : null)
   const quick = useMemo(() => (tree && tree.subject.id === subject ? quickNexus(tree, prog) : null), [tree, prog, subject])
   const { data: raw, loading, error, refetch } = useApi(() => fetchNexusPath(subject), [subject], { cacheKey: nexusPathKey(subject), skip: !subject })
+  // The next written lesson to read (Courses tree + reading progress): "Continue" opens it.
+  const courseTree = useCourseTree()
+  const notesProgress = useNotesProgress()
+  const nextRead = useMemo(() => {
+    const s = courseTree.data?.subjects.find((x) => x.id === subject)
+    if (!s) return null
+    const all = s.chapters.flatMap((c) => c.lessons)
+    const written = all.filter((l) => /^\/courses\/(?!dsa\/)[^/]+\/(?!skill(?:\/|$))[^/?#]+/.test(l.href))
+    if (!written.length) return null
+    const at = (l: (typeof all)[number]) => {
+      const m = /^\/courses\/([^/]+)\/([^/?#]+)/.exec(l.href)!
+      return progressOf(notesProgress, m[1], m[2]).completed
+    }
+    return written.find((l) => !at(l)) ?? null
+  }, [courseTree.data, notesProgress, subject])
   // Only this subject's own skills and links: other subjects are "Needs · X".
   const full = useMemo(() => {
     if (!raw || raw.subject?.id !== subject) return null
@@ -243,10 +260,10 @@ export default function SubjectPage() {
       : undefined,
   })
 
-  if (!subject) return <Navigate to="/nexus" replace />
+  if (!subject) return <Navigate to="/courses" replace />
   const legacy = !nodeParam && location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : null
   if (legacy && !legacy.startsWith('n-')) return <Navigate to={subjectHref(subjRef, legacy)} replace />
-  if (structure && !cluster && !loading) return <Navigate to="/nexus" replace />
+  if (structure && !cluster && !loading) return <Navigate to="/courses" replace />
 
   const loadingView = (
     <div aria-busy="true">
@@ -389,7 +406,11 @@ export default function SubjectPage() {
             </p>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            {nextNode ? (
+            {nextRead ? (
+              <Link to={nextRead.href} className="ed-btn ed-btn-clay nx-press">
+                Continue · {nextRead.title} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            ) : nextNode ? (
               <button type="button" className="ed-btn ed-btn-clay nx-press" onClick={() => setSelectedId(nextNode.id)}>
                 Continue · {nextNode.name} <ArrowRight className="size-4" aria-hidden="true" />
               </button>
@@ -416,9 +437,6 @@ export default function SubjectPage() {
                 Today’s plan
               </button>
             )}
-            <button type="button" className="ed-icon-btn" onClick={() => refetch()} aria-label="Refresh">
-              <RefreshCw className={cn('size-4', loading && 'animate-spin')} aria-hidden="true" />
-            </button>
           </div>
         </div>
         {/* The subject rank: an ink seal and one line */}

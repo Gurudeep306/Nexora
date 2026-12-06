@@ -15,7 +15,7 @@
   mode, Depth dial), block anchors (data-block-id) for highlights and margin
   notes, and NotesContext for per-lesson features.
 */
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChapterTrail } from '@/components/courses/ChapterTrail'
 // Members' video explanations of this lesson (client/src/explain).
@@ -24,7 +24,6 @@ const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) =>
 import { Icon } from '@/components/icon/Icon'
 import { EmptyState, LoadingBlock } from '@/components/ui'
 import { cn } from '@/lib/utils'
-import { GateShell } from '@/gate/shell/GateShell'
 import { useNexusStructure } from '@/lib/lessonSearch'
 import { useReaderPanels } from '@/components/reader/panels'
 import { PanelLeftClose, PanelRightOpen } from 'lucide-react'
@@ -137,6 +136,49 @@ function LessonPyqs({ links, concepts }: { links: PyqLink[]; concepts: Record<st
   )
 }
 
+type ReadStore = { get: () => number; set: (v: number) => void; sub: (f: () => void) => () => void }
+function makeReadStore(): ReadStore {
+  let v = 0
+  const subs = new Set<() => void>()
+  return {
+    get: () => v,
+    set: (n) => {
+      if (n === v) return
+      v = n
+      subs.forEach((f) => f())
+    },
+    sub: (f) => {
+      subs.add(f)
+      return () => subs.delete(f)
+    },
+  }
+}
+const useRead = (s: ReadStore) => useSyncExternalStore(s.sub, s.get, s.get)
+function ReadFill({ store, axis }: { store: ReadStore; axis: 'x' | 'y' }) {
+  const v = useRead(store)
+  return <span style={{ transform: axis === 'x' ? `scaleX(${v / 100})` : `scaleY(${v / 100})` }} />
+}
+function ReadMeter({ store }: { store: ReadStore }) {
+  const v = Math.round(useRead(store))
+  return (
+    <>
+      <span className="nr-toc-meter" aria-label={`${v}% read`} role="img">
+        <ReadFill store={store} axis="y" />
+      </span>
+      <span className="nr-toc-meter-no">{v}%</span>
+    </>
+  )
+}
+function ReadLine({ store, minutes }: { store: ReadStore; minutes: number }) {
+  const pct = useRead(store)
+  return (
+    <span>
+      {Math.round(pct)}% read
+      {pct > 0 && pct < 98 && minutes > 0 && <> · {fmtMinutes(Math.max(1, Math.round(minutes * (1 - pct / 100))))} left</>}
+    </span>
+  )
+}
+
 export default function NotesLessonPage() {
   const { subject = '', lesson = '' } = useParams()
   const lang = useNotesLang()
@@ -144,30 +186,33 @@ export default function NotesLessonPage() {
   const tree = useSubjectTree(subject)
   const data = r.data && r.data.lesson.id === lesson ? r.data : null
 
-  if (r.error && !data)
+  if (r.error && !data) {
+    const missing = /404|unknown/i.test(r.error)
     return (
-      // The reader uses the whole window (no page padding), so the shell gets its own.
-      <div className="px-4 md:px-6 lg:px-8">
-      <GateShell title="Notes">
+      // A lesson lives in Courses: no GATE frame around it, a way back to its subject.
+      <div className="mx-auto w-full max-w-3xl px-4 py-16 md:px-6">
         <EmptyState
           icon={<Icon name="book" className="size-6" />}
-          title={/404|unknown/i.test(r.error) ? 'Lesson not found' : "Couldn't load this lesson"}
-          description={/404|unknown/i.test(r.error) ? 'It may have moved. Pick it from the subject page.' : r.error}
+          title={missing ? 'Lesson not found' : "Couldn't load this lesson"}
+          description={missing ? 'It may have moved or been renamed. Its subject lists every lesson.' : r.error}
           action={
-            <Link to={NOTES_ROUTES.all} className="btn-secondary">
-              All subjects
-            </Link>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Link to={`/courses/${encodeURIComponent(subject)}`} className="btn-primary">
+                Open the subject
+              </Link>
+              <Link to="/courses" className="btn-secondary">
+                All courses
+              </Link>
+            </div>
           }
         />
-      </GateShell>
       </div>
     )
+  }
   if (!data)
     return (
-      <div className="px-4 md:px-6 lg:px-8">
-      <GateShell title="Loading lesson…">
+      <div className="mx-auto w-full max-w-3xl px-4 py-10 md:px-6" aria-busy="true" aria-label="Loading lesson">
         <LoadingBlock rows={8} />
-      </GateShell>
       </div>
     )
   return <Reader data={data} chapters={tree.data?.chapters ?? null} />
@@ -191,7 +236,8 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
   const [prefs, setPrefs] = useNotesPrefs()
   const [treeOpen, setTreeOpen] = useState(false)
   const article = useRef<HTMLElement>(null)
-  const [pct, setPct] = useState(0)
+  // Reading position: a tiny store, so only the progress meters re-draw while scrolling (not the lesson).
+  const [readPct] = useState(makeReadStore)
   const { hash } = useLocation()
   const [resumeFrom] = useState(() => (p.completed ? 0 : p.scrollPct))
 
@@ -219,7 +265,7 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
       const rect = el.getBoundingClientRect()
       const span = rect.height - window.innerHeight
       const v = span <= 0 ? 100 : Math.max(0, Math.min(100, (-rect.top / span) * 100))
-      setPct(v)
+      readPct.set(Math.round(v * 10) / 10)
       reportScroll(subject.id, lesson.id, v)
       // Reaching the end is half of finishing a lesson (docs/courses/PLAN.md §4).
       if (v >= 96) markRead(subject.id, lesson.id)
@@ -294,10 +340,10 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
     )
 
   return (
-    <div className="nr-page">
+    <div className="nr-page" data-width={panels.width}>
       <NotesRoot color={subject.color}>
         <div className="notes-progress" aria-hidden="true">
-          <span style={{ transform: `scaleX(${pct / 100})` }} />
+          <ReadFill store={readPct} axis="x" />
         </div>
         <div className={cn('nr-layout', panels.left && 'is-tree-hidden', panels.right && 'is-toc-hidden')} data-width={panels.width}>
           {/* Left: the subject's lessons */}
@@ -462,22 +508,16 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
                 <button type="button" className="nr-icon" onClick={panels.toggleRight} aria-label="Show On this page" title="Show On this page  ]">
                   <PanelRightOpen className="size-4" aria-hidden="true" />
                 </button>
-                <span className="nr-toc-meter" aria-label={`${Math.round(pct)}% read`} role="img">
-                  <span style={{ transform: `scaleY(${pct / 100})` }} />
-                </span>
-                <span className="nr-toc-meter-no">{Math.round(pct)}%</span>
+                <ReadMeter store={readPct} />
               </div>
             ) : (
             <>
             <Outline items={outlineItems} active={active} onFold={panels.toggleRight} />
             <div className="nr-toc-progress">
               <span className="nr-toc-bar" aria-hidden="true">
-                <span style={{ transform: `scaleX(${pct / 100})` }} />
+                <ReadFill store={readPct} axis="x" />
               </span>
-              <span>
-                {Math.round(pct)}% read
-                {pct > 0 && pct < 98 && lesson.est_minutes > 0 && <> · {fmtMinutes(Math.max(1, Math.round(lesson.est_minutes * (1 - pct / 100))))} left</>}
-              </span>
+              <ReadLine store={readPct} minutes={lesson.est_minutes} />
             </div>
             {pyqCount > 0 && (
               <a href="#lesson-pyqs" className="nr-toc-link" onClick={(e) => {

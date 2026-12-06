@@ -47,7 +47,7 @@ export function Tabs({
         pill
           ? 'flex flex-wrap items-center gap-1'
           : // Scroll sideways on narrow screens instead of pushing the page wider.
-            'flex items-center gap-1 overflow-x-auto overscroll-x-contain border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+            'flex items-center gap-1 overflow-x-auto overscroll-x-contain border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)]',
         className,
       )}
       role="tablist"
