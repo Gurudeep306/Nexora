@@ -5,39 +5,12 @@
   motion every change is instant. Lessons built by a maker get an inputs
   row: change the numbers, press Run, and the lesson is rebuilt.
 */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Lesson, LessonMaker } from './model.ts'
-import { layoutFrame, measureLesson, union, type FrameLayout } from './layout.ts'
-import { picture, planBeats, routeWires, wiresOf, type RoutedWire } from './choreo.ts'
-import { Stage } from './Stage.tsx'
+import { MotionStage } from './MotionStage.tsx'
 import './motion.css'
 
 const SPEEDS = [0.5, 1, 1.5, 2]
-
-function usePrefersReduced() {
-  const [r, setR] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches)
-  useEffect(() => {
-    const q = matchMedia('(prefers-reduced-motion: reduce)')
-    const on = () => setR(q.matches)
-    q.addEventListener('change', on)
-    return () => q.removeEventListener('change', on)
-  }, [])
-  return r
-}
-
-function useWidth<T extends HTMLElement>() {
-  const ref = useRef<T>(null)
-  const [w, setW] = useState(0)
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setW(Math.round(el.clientWidth)))
-    ro.observe(el)
-    setW(Math.round(el.clientWidth))
-    return () => ro.disconnect()
-  }, [])
-  return [ref, w] as const
-}
 
 const Icon = {
   prev: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3 5 8l5 5" /></svg>,
@@ -71,12 +44,9 @@ export function MotionPlayer({ lesson: given, maker, start = 0, compact }: Playe
   const n = lesson.frames.length
   const [step, setStep] = useState(Math.min(start, n - 1))
   const [from, setFrom] = useState(Math.min(start, n - 1))
-  const [t, setT] = useState(1)
+  const [settled, setSettled] = useState(true)
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
-  const reduced = usePrefersReduced()
-  const [wrapRef, width] = useWidth<HTMLDivElement>()
-  const raf = useRef(0)
 
   // A rebuilt lesson (new inputs) starts again from its first step.
   const [seen, setSeen] = useState(lesson)
@@ -84,64 +54,27 @@ export function MotionPlayer({ lesson: given, maker, start = 0, compact }: Playe
     setSeen(lesson)
     setStep(0)
     setFrom(0)
-    setT(1)
+    setSettled(true)
     setPlaying(false)
   }
-
-  const metrics = useMemo(() => measureLesson(lesson), [lesson])
-  const W = Math.max(260, width - 4)
-  const layouts = useMemo<FrameLayout[]>(() => (width ? lesson.frames.map((f) => layoutFrame(f, metrics, W)) : []), [lesson, metrics, W, width])
-  // The camera holds every block, tag and arrow of every step, so nothing jumps or clips.
-  const view = useMemo(() => {
-    const rects = layouts.map((l) => l.bounds)
-    lesson.frames.forEach((f, i) => {
-      if (!layouts[i]) return
-      for (const w of routeWires(f, wiresOf(f), layouts[i].blocks)) {
-        const xs = w.path.pts.map((p) => p[0])
-        const ys = w.path.pts.map((p) => p[1])
-        rects.push({ x: Math.min(...xs) - 4, y: Math.min(...ys) - 4, w: Math.max(...xs) - Math.min(...xs) + 8, h: Math.max(...ys) - Math.min(...ys) + 8 })
-      }
-    })
-    return union(rects)
-  }, [layouts, lesson])
-  const cache = useMemo(() => new Map<string, RoutedWire[]>(), [lesson, W, step, from]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = useCallback(
     (target: number) => {
       const to = Math.max(0, Math.min(n - 1, target))
-      cancelAnimationFrame(raf.current)
-      if (to === step && t >= 1) return
-      // Jumps of more than one step (dots, reset, back) cut; one step forward or back animates.
-      const near = Math.abs(to - step) === 1
-      setFrom(near ? step : to)
+      if (to === step) return
+      setFrom(step)
       setStep(to)
-      if (!near || reduced || !layouts.length) {
-        setT(1)
-        return
-      }
-      const A = lesson.frames[step]
-      const B = lesson.frames[to]
-      const ms = planBeats(A, layouts[step], B, layouts[to]).ms / speed
-      const t0 = performance.now()
-      setT(0)
-      const tick = (now: number) => {
-        const k = Math.min(1, (now - t0) / ms)
-        setT(k)
-        if (k < 1) raf.current = requestAnimationFrame(tick)
-      }
-      raf.current = requestAnimationFrame(tick)
+      setSettled(false)
     },
-    [n, step, t, reduced, layouts, lesson, speed],
+    [n, step],
   )
-
-  useEffect(() => () => cancelAnimationFrame(raf.current), [])
 
   // Play: advance after each change settles and a reading pause.
   useEffect(() => {
-    if (!playing || t < 1) return
+    if (!playing || !settled) return
     const id = window.setTimeout(() => (step >= n - 1 ? setPlaying(false) : go(step + 1)), step >= n - 1 ? 0 : 1100 / speed)
     return () => window.clearTimeout(id)
-  }, [playing, t, step, n, go, speed])
+  }, [playing, settled, step, n, go, speed])
 
   const onKey = (e: React.KeyboardEvent) => {
     if ((e.target as HTMLElement).closest('input, select, textarea')) return
@@ -151,13 +84,6 @@ export function MotionPlayer({ lesson: given, maker, start = 0, compact }: Playe
     else return
     e.preventDefault()
   }
-
-  const pic = useMemo(() => {
-    if (!layouts.length) return null
-    const A = lesson.frames[from]
-    const B = lesson.frames[step]
-    return picture(A, layouts[from], B, layouts[step], from === step ? 1 : t, undefined, cache)
-  }, [layouts, lesson, from, step, t, cache])
 
   const frame = lesson.frames[step]
   const hasVars = lesson.frames.some((f) => Object.keys(f.vars).length > 0)
@@ -211,9 +137,7 @@ export function MotionPlayer({ lesson: given, maker, start = 0, compact }: Playe
               </span>
             ))}
           </div>}
-          <div ref={wrapRef} style={{ display: 'flex', justifyContent: 'center' }}>
-            {pic && <Stage pic={pic} view={view} label={label} />}
-          </div>
+          <MotionStage frames={lesson.frames} index={step} speed={speed} label={label} onSettled={() => setSettled(true)} />
           {lesson.legend && <p className="nm-legend">{lesson.legend}</p>}
         </div>
         {!compact && (

@@ -134,6 +134,12 @@ const CELL = 52
 const CIRCLE = 48
 
 export function measureLesson(lesson: Lesson): Metrics {
+  return measureFrames(lesson.frames)
+}
+
+/** Sizes shared by every frame (a block keeps its width through the lesson). */
+export function measureFrames(frames: Frame[]): Metrics {
+  const lesson = { frames }
   const data: Record<string, number> = {}
   const cap: Record<string, number> = {}
   const tmax: Record<string, number> = {}
