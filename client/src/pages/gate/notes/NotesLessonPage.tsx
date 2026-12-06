@@ -17,6 +17,7 @@
 */
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { ChapterTrail } from '@/components/courses/ChapterTrail'
 // Members' video explanations of this lesson (client/src/explain).
 const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => ({ default: m.ExplainVideos })))
 const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) => ({ default: m.SectionExplain })))
@@ -350,6 +351,8 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
               <p className="nr-kicker">
                 Chapter {chapter.n} · {chapter.title}
               </p>
+              {/* This lesson's place in its chapter: every lesson, finished ones lit. */}
+              <ChapterTrail subject={subject.id} lesson={lesson.id} dotsOnly />
               <h1 className="nr-title">{lesson.title}</h1>
               <div className="nr-meta">
                 <span>{fmtMinutes(lesson.est_minutes)}</span>
