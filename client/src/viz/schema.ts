@@ -305,6 +305,22 @@ export interface VizChart extends Common {
 }
 export type VizElement = VizBox | VizCircle | VizText | VizArrow | VizLine | VizTable | VizGrid | VizBits | VizArc | VizGate | VizLoop | VizGantt | VizQueue | VizStack | VizCode | VizChart
 
+export interface VizMotion {
+  /** Total transition time, including stagger, in milliseconds (160–1200). */
+  duration?: number
+  ease?: 'standard' | 'smooth' | 'snappy'
+  /** Delay between changed elements in milliseconds (0–120). */
+  stagger?: number
+}
+export interface VizExplanation {
+  heading: string
+  /** What just changed on the canvas. */
+  what: string
+  /** Why the algorithm or system does it. */
+  why?: string
+  /** The rule, invariant, complexity or result to remember. */
+  key?: string
+}
 export interface VizPatch {
   id: string
   set: Record<string, unknown>
@@ -312,6 +328,8 @@ export interface VizPatch {
 export interface VizStep {
   caption: string
   patches: VizPatch[]
+  explain?: VizExplanation
+  motion?: VizMotion
 }
 export interface VizNarrowCanvas {
   width: number
@@ -328,6 +346,8 @@ export interface VizSpec {
   narrow?: VizNarrowCanvas
   /** Caption for the first frame (before any step). */
   intro?: string
+  explain?: VizExplanation
+  motion?: VizMotion
   elements: VizElement[]
   steps: VizStep[]
 }
@@ -609,11 +629,45 @@ function checkElement(el: unknown, where: string): string[] {
   return errs
 }
 
+function checkExplanation(value: unknown, where: string): string[] {
+  if (!isObj(value)) return [`${where}: must be { heading, what, why?, key? }`]
+  const errs: string[] = []
+  for (const k of Object.keys(value)) if (!['heading', 'what', 'why', 'key'].includes(k)) errs.push(`${where}.${k}: unknown property`)
+  for (const k of ['heading', 'what'] as const) {
+    const e = str(k === 'heading' ? 80 : 400)(value[k])
+    if (e || !String(value[k] ?? '').trim()) errs.push(`${where}.${k}: ${e ?? 'is required'}`)
+  }
+  for (const k of ['why', 'key'] as const) if (value[k] !== undefined) {
+    const e = str(400)(value[k])
+    if (e) errs.push(`${where}.${k}: ${e}`)
+  }
+  return errs
+}
+
+function checkMotion(value: unknown, where: string): string[] {
+  if (!isObj(value)) return [`${where}: must be { duration?, ease?, stagger? }`]
+  const errs: string[] = []
+  for (const k of Object.keys(value)) if (!['duration', 'ease', 'stagger'].includes(k)) errs.push(`${where}.${k}: unknown property`)
+  if (value.duration !== undefined) {
+    const e = int(160, 1200)(value.duration)
+    if (e) errs.push(`${where}.duration: ${e}`)
+  }
+  if (value.stagger !== undefined) {
+    const e = int(0, 120)(value.stagger)
+    if (e) errs.push(`${where}.stagger: ${e}`)
+  }
+  if (value.ease !== undefined) {
+    const e = oneOf(['standard', 'smooth', 'snappy'])(value.ease)
+    if (e) errs.push(`${where}.ease: ${e}`)
+  }
+  return errs
+}
+
 /** Every problem with a scene spec; [] when it is valid. Paths are JSON-ish ("steps[2].patches[0].set.tone"). */
 export function validateVizSpec(spec: unknown): string[] {
   if (!isObj(spec)) return ['spec: must be an object']
   const errs: string[] = []
-  const allowed = new Set(['$schema', 'version', 'title', 'width', 'height', 'narrow', 'intro', 'elements', 'steps'])
+  const allowed = new Set(['$schema', 'version', 'title', 'width', 'height', 'narrow', 'intro', 'explain', 'motion', 'elements', 'steps'])
   for (const k of Object.keys(spec)) if (!allowed.has(k)) errs.push(`${k}: unknown top-level property`)
   if (spec.version !== 1) errs.push('version: must be 1')
   const t = str(120)(spec.title)
@@ -640,6 +694,8 @@ export function validateVizSpec(spec: unknown): string[] {
     const e = str(400)(spec.intro)
     if (e) errs.push(`intro: ${e}`)
   }
+  if (spec.explain !== undefined) errs.push(...checkExplanation(spec.explain, 'explain'))
+  if (spec.motion !== undefined) errs.push(...checkMotion(spec.motion, 'motion'))
   if (!Array.isArray(spec.elements) || spec.elements.length === 0 || spec.elements.length > MAX_ELEMENTS) {
     errs.push(`elements: must be a list of 1–${MAX_ELEMENTS} elements`)
     return errs
@@ -698,7 +754,9 @@ export function validateVizSpec(spec: unknown): string[] {
   spec.steps.forEach((step, si) => {
     const w = `steps[${si}]`
     if (!isObj(step)) return errs.push(`${w}: must be an object`)
-    for (const k of Object.keys(step)) if (k !== 'caption' && k !== 'patches') errs.push(`${w}.${k}: unknown property`)
+    for (const k of Object.keys(step)) if (!['caption', 'patches', 'explain', 'motion'].includes(k)) errs.push(`${w}.${k}: unknown property`)
+    if (step.explain !== undefined) errs.push(...checkExplanation(step.explain, `${w}.explain`))
+    if (step.motion !== undefined) errs.push(...checkMotion(step.motion, `${w}.motion`))
     const c = str(400)(step.caption)
     if (c || !String(step.caption ?? '').trim()) errs.push(`${w}.caption: ${c ?? 'is required (it is the text alternative)'}`)
     if (!Array.isArray(step.patches)) return errs.push(`${w}.patches: must be a list`)

@@ -786,7 +786,10 @@ export function VizScene({
   const changed = useMemo(() => new Set(frame.changed), [frame.changed])
   const { width, height } = canvasSize(spec, layout)
   const known = fitted.get(spec)?.get(layout) ?? null
-  const [box, setBox] = useState<string | null>(known)
+  // The fit belongs to one document and layout: a player that swaps specs must
+  // re-measure, never draw the new scene through the old scene's fitted box.
+  const [fit, setFit] = useState<{ spec: VizSpec; layout: VizLayout; v: string } | null>(known ? { spec, layout, v: known } : null)
+  const box = known ?? (fit && fit.spec === spec && fit.layout === layout ? fit.v : null)
   const measure = useRef<SVGGElement>(null)
   const measuring = !!frames?.length && !box
   const view = box ?? `0 0 ${width} ${height}`
@@ -819,7 +822,7 @@ export function VizScene({
         const v = fitBox(b, width, height)
         if (!fitted.has(spec)) fitted.set(spec, new Map())
         fitted.get(spec)!.set(layout, v)
-        setBox(v)
+        setFit({ spec, layout, v })
       }
     } catch {
       /* not drawn (hidden tab, print): the canvas is used */
@@ -843,7 +846,12 @@ export function VizScene({
           key={el.id}
           className="nxv-el"
           data-changed={changed.has(el.id) || undefined}
-          style={{ opacity: shownOpacity(el, byId) }}
+          style={{
+            opacity: shownOpacity(el, byId),
+            // Staged choreography drives opacity per tick; the CSS transition
+            // would double-smooth it and blur the exit/enter staging.
+            transition: (el as unknown as { __live?: boolean }).__live ? 'none' : undefined,
+          }}
           aria-hidden="true"
         >
           <Element el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' ? byId : NO_ELEMENTS} sketch={sketch} />

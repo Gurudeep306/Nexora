@@ -11,7 +11,7 @@ import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
 import { useQuickChat } from '@/components/social/chat/quick'
-import { AdminRoute, AuthorRoute, HiveRoute } from '@/components/admin/AdminRoute'
+import { AdminRoute, AuthorRoute, HiveRoute, StudioRoute } from '@/components/admin/AdminRoute'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -277,6 +277,8 @@ export default function App() {
             {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
             <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
             <Route path="/ai-lab" element={<AiLabPage />} />
+            <Route path="/studio" element={<StudioRoute />} />
+            <Route path="/studio/animations" element={<Navigate to="/studio" replace />} />
             <Route path="/admin" element={<AdminRoute />} />
             <Route path="/admin/problems/:id" element={<AuthorRoute />} />
             <Route path="*" element={<NotFoundPage />} />

@@ -1,0 +1,35 @@
+.nx-solid-player { container-type: inline-size; color: var(--color-text-primary); font-family: var(--font-body); background-color: var(--color-bg-surface); border-radius: 20px; box-shadow: var(--ui-solid); overflow: hidden; }
+.nx-solid-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.nx-solid-stage { min-width: 0; background-color: var(--color-bg-app); margin: 10px; border-radius: 13px; }
+.nx-solid-stage svg { display: block; width: 100%; overflow: visible; }
+.nx-solid-stage-label { display: flex; justify-content: space-between; padding: 20px 22px 0; font-size: 12px; color: var(--color-text-secondary); }
+.nx-solid-stage-label span:last-child { color: var(--color-accent-brand); }
+.nx-solid-object { margin: 8px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; position: relative; border-radius: 14px; background-color: var(--color-bg-elevated, var(--color-bg-surface)); background-image: var(--ui-grain); background-blend-mode: var(--ui-grain-blend); box-shadow: var(--ui-solid); color: var(--color-text-primary); overflow: hidden; }
+.nx-solid-object[data-tone=accent], .nx-solid-object[data-tone=success], .nx-solid-object[data-tone=warning] { background-color: color-mix(in oklab, var(--object-state) 15%, var(--color-bg-surface)); }
+.nx-solid-object[data-tone=accent]::after, .nx-solid-object[data-tone=success]::after, .nx-solid-object[data-tone=warning]::after { content: ''; position: absolute; bottom: 0; left: 22%; right: 22%; height: 4px; border-radius: 4px 4px 0 0; background-color: var(--object-state); }
+.nx-solid-node { border-radius: 50%; }
+.nx-solid-service { padding: 20px; align-items: flex-start; justify-content: flex-start; flex-direction: column; }
+.nx-solid-eyebrow { color: var(--color-text-secondary); font-size: 12px; }
+.nx-solid-service strong { font-size: 20px; line-height: 1.25; letter-spacing: -.5px; margin-top: 15px; }
+.nx-solid-detail { font-size: 11px; margin-top: 9px; color: var(--color-text-secondary); }
+.nx-solid-status { position: absolute; right: 16px; top: 22px; width: 5px; height: 5px; border-radius: 50%; background-color: var(--object-state); }
+.nx-solid-explanation { padding: 28px; }
+.nx-solid-kicker { font-size: 12px; color: var(--color-accent-brand); font-weight: 600; }
+.nx-solid-explanation h3 { font-size: 25px; line-height: 1.18; letter-spacing: -.8px; font-weight: 580; margin: 18px 0; }
+.nx-solid-explanation p { font-size: 14px; line-height: 1.65; margin: 0; color: var(--color-text-secondary); }
+.nx-solid-explanation h4 { font-size: 12px; font-weight: 600; margin: 26px 0 8px; }
+.nx-solid-rule { margin-top: 28px; padding: 17px; border-radius: 10px; background-color: var(--color-bg-app); }
+.nx-solid-rule > span { display: block; font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+.nx-solid-rule p { font-size: 12px; }
+.nx-solid-controls { display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--color-border); }
+.nx-solid-controls button { border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; min-width: 40px; border-radius: 9px; background-color: var(--color-bg-app); color: var(--color-text-primary); cursor: pointer; }
+.nx-solid-controls .nx-solid-primary { padding: 0 16px; background-color: var(--color-accent-brand); color: var(--color-bg-app); font-weight: 650; }
+.nx-solid-controls input { flex: 1; min-width: 40px; accent-color: var(--color-accent-brand); cursor: pointer; }
+.nx-solid-speed { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
+.nx-solid-speed select { background-color: var(--color-bg-app); color: var(--color-text-primary); border: 0; border-radius: 8px; padding: 10px 6px; }
+.nx-solid-controls button:disabled { opacity: .4; cursor: default; }
+.nx-solid-controls button:not(:disabled):hover { filter: brightness(1.12); }
+.nx-solid-player :focus-visible { outline: 2px solid var(--color-accent-brand); outline-offset: 3px; }
+.nx-solid-motion-note { padding: 0 20px 20px; font-size: 12px; }
+@container (min-width: 900px) { .nx-solid-body { grid-template-columns: minmax(0, 1fr) 300px; } .nx-solid-explanation { padding: 36px 26px 24px 16px; } }
+@container (max-width: 480px) { .nx-solid-stage { margin: 6px; } .nx-solid-controls { padding: 14px 12px; flex-wrap: wrap; gap: 6px; } .nx-solid-controls input { flex-basis: calc(100% - 165px); } .nx-solid-speed { margin-left: auto; } .nx-solid-explanation { padding: 24px; } }

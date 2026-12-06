@@ -1,0 +1,781 @@
+/*
+  Nexora Motion studio. Theme roles only (light, dark and every reader theme),
+  solid surfaces, one primary action per row, and no layout that can scroll
+  sideways on a phone.
+*/
+.nms {
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 18px clamp(12px, 2.5vw, 28px) 32px;
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+.nms-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.nms-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.nms-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface);
+  color: var(--color-accent-brand);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--ui-solid);
+}
+.nms-brand h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+.nms-brand p {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+}
+.nms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── Buttons and inputs ─────────────────────────────────────────────── */
+.nms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-standard),
+    color 160ms var(--ease-standard),
+    border-color 160ms var(--ease-standard);
+}
+.nms-btn:hover:not(:disabled) {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+  background: var(--color-bg-surface-2);
+}
+.nms-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.nms-btn.is-on {
+  color: var(--color-text-primary);
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, var(--color-bg-surface));
+  border-color: color-mix(in oklab, var(--color-accent-brand) 40%, var(--color-border));
+}
+.nms-btn--primary {
+  background: var(--color-accent-brand);
+  border-color: var(--color-accent-brand);
+  color: var(--color-bg-app);
+  font-weight: 600;
+}
+.nms-btn--primary:hover:not(:disabled) {
+  background: var(--color-accent-brand-hover);
+  border-color: var(--color-accent-brand-hover);
+  color: var(--color-bg-app);
+}
+.nms-btn--flip svg {
+  transform: scaleX(-1);
+}
+.nms input[type='text'],
+.nms input:not([type]),
+.nms select,
+.nms textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 0.86rem;
+}
+.nms textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.nms select {
+  appearance: auto;
+}
+.nms :is(input, select, textarea, button, summary):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.nms input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-accent-brand);
+}
+.nms [aria-invalid='true'] {
+  border-color: var(--color-state-error);
+}
+
+/* ── The three work areas ───────────────────────────────────────────── */
+.nms-grid {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 336px;
+  gap: 16px;
+  align-items: start;
+}
+.nms-rail,
+.nms-stage,
+.nms-panel {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.nms-rail,
+.nms-panel {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.nms-rail h2,
+.nms-panel h2,
+.nms-step h2 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.nms-count {
+  float: right;
+  font-family: var(--font-mono);
+}
+
+/* Templates and palette */
+.nms-template-search,
+.nms-template-group {
+  width: 100%;
+  margin-bottom: 6px;
+}
+.nms-template-search { grid-column: 1 / -1; }
+.nms-templates {
+  display: grid;
+  gap: 6px;
+  max-height: 430px;
+  padding-right: 3px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.nms-templates button {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-standard), background-color 160ms var(--ease-standard);
+}
+.nms-templates button:hover {
+  border-color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 6%, var(--color-bg-app));
+}
+.nms-templates strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.nms-templates small {
+  color: var(--color-accent-brand);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nms-templates span {
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+.nms-palette {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.nms-palette button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-app);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.nms-palette button:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+}
+
+/* Element list */
+.nms-elements {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.nms-elements > li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-control);
+  padding: 1px 2px;
+}
+.nms-elements > li.is-selected {
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
+}
+.nms-el {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.nms-el-id {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  flex: none;
+}
+.nms-el-summary {
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nms-el-tools {
+  display: inline-flex;
+  gap: 1px;
+  flex: none;
+}
+.nms-el-tools button {
+  width: 20px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.nms-el-tools button:hover:not(:disabled) {
+  color: var(--color-text-primary);
+  background: color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+}
+.nms-el-tools button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ── Canvas ─────────────────────────────────────────────────────────── */
+.nms-stage {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nms-canvas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.nms-title {
+  flex: 1 1 220px;
+  font-weight: 600;
+  font-size: 1rem !important;
+}
+.nms-canvas-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nms-valid {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: var(--radius-control);
+  font-size: 0.76rem;
+  color: var(--color-state-success);
+  background: color-mix(in oklab, var(--color-state-success) 10%, transparent);
+}
+.nms-valid.is-bad {
+  color: var(--color-state-error);
+  background: color-mix(in oklab, var(--color-state-error) 10%, transparent);
+}
+.nms-canvas {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 18px 10px;
+  background-color: var(--color-bg-app);
+  /* A draughting grid, in the theme's own ink. */
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-text-primary) 12%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+.nms-caption {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 0;
+  min-height: 2.6em;
+  line-height: 1.5;
+}
+.nms-caption > span {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+.nms-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.nms-scrub {
+  flex: 1 1 120px;
+  min-width: 90px;
+  accent-color: var(--color-accent-brand);
+}
+.nms-step {
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+}
+.nms-explain-editor {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 9px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-app);
+}
+.nms-explain-editor summary {
+  margin: -2px 0 3px;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.nms-explain-editor summary span {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+.nms-explain-editor[open] summary { margin-bottom: 8px; }
+.nms-explain-editor input,
+.nms-explain-editor textarea { background: var(--color-bg-surface); }
+.nms-step-tools,
+.nms-quick,
+.nms-nudge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.nms-nudge > span {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  margin-right: 4px;
+}
+.nms-patches {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.nms-patches li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-app);
+  border: 1px solid var(--color-border);
+}
+.nms-patches code {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.nms-patch-id {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-accent-brand);
+  cursor: pointer;
+}
+.nms-patches li > button:last-child {
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.nms-empty {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  border-style: dashed !important;
+}
+.nms-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nms-timeline button {
+  min-width: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-app);
+  color: var(--color-text-muted);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.nms-timeline button.is-now {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, var(--color-bg-app));
+}
+
+/* ── Inspector and commands ─────────────────────────────────────────── */
+.nms-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-app);
+  border: 1px solid var(--color-border);
+}
+.nms-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: calc(var(--radius-control) - 2px);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.nms-tabs button.is-on {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--ui-solid);
+}
+.nms-inspector,
+.nms-script {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nms-selected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-accent-brand);
+}
+.nms-selected strong {
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+.nms-selected span {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+.nms-where {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.nms-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nms-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+.nms-field.is-patched > .nms-field-head {
+  color: var(--color-accent-brand);
+}
+.nms-field.is-patched > .nms-field-head::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-brand);
+  flex: none;
+}
+.nms-reset {
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.nms-field-hint,
+.nms-field-error {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+.nms-field-error {
+  color: var(--color-state-error);
+}
+.nms-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.nms-code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem !important;
+  line-height: 1.6 !important;
+  tab-size: 2;
+  min-height: 300px;
+  white-space: pre;
+  overflow-x: auto;
+}
+.nms-issues,
+.nms-problems {
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  display: grid;
+  gap: 5px;
+  border-radius: var(--radius-control);
+  border: 1px solid color-mix(in oklab, var(--color-state-error) 40%, transparent);
+  background: color-mix(in oklab, var(--color-state-error) 8%, transparent);
+  color: var(--color-state-error);
+  font-size: 0.78rem;
+}
+.nms-issues span {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.nms-problems {
+  margin-top: 12px;
+}
+.nms-reference summary {
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: 0.84rem;
+  padding: 6px 0;
+}
+.nms-reference h3 {
+  margin: 12px 0 6px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nms-reference p {
+  margin: 0 0 8px;
+  display: grid;
+  gap: 2px;
+}
+.nms-reference code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-accent-brand);
+  overflow-wrap: anywhere;
+}
+.nms-reference span {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+/* ── Status, preview and library ────────────────────────────────────── */
+.nms-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+}
+.nms-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-app);
+  padding: 16px clamp(12px, 4vw, 40px) 24px;
+  overflow-y: auto;
+}
+.nms-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+.nms-modal-head strong {
+  font-size: 1.05rem;
+}
+.nms-modal-head span {
+  flex: 1;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+.nms-modal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.nms-modal-body .nxv {
+  margin: 0;
+  background: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.nms-modal-body .nxv-transport {
+  opacity: 1;
+}
+.nms-library {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-width: 860px;
+}
+.nms-library li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+}
+.nms-library li > div {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.nms-library li span {
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+}
+
+/* ── Smaller screens: canvas first, panels below, never sideways ────── */
+@media (max-width: 1240px) {
+  .nms-grid {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+  .nms-panel {
+    grid-column: 1 / -1;
+    max-height: none;
+  }
+}
+@media (max-width: 780px) {
+  .nms-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nms-rail {
+    max-height: none;
+    order: 2;
+  }
+  .nms-stage {
+    order: 1;
+  }
+  .nms-panel {
+    order: 3;
+  }
+  .nms-palette {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  }
+  .nms-templates {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nms *,
+  .nms *::before,
+  .nms *::after {
+    transition: none !important;
+  }
+}

@@ -83,7 +83,7 @@ The owner is the founder. These preferences come from many sessions. Follow them
 | `src/hive/` | Hive: agents, router, keys, Copilot, Dispatcher, Drive, health, providers |
 | `client/src/pages/` | Site pages; `client/src/hive/` is the Hive app |
 | `client/src/learn/` | Learn engine and course content (`AUTHORING.md` explains it) |
-| `client/src/viz/` | Animation player and scene schema |
+| `client/src/viz/` | Animation player, scene schema and Nexora Motion Studio (`studio/`; MotionScript + visual authoring) |
 | `content/nexus/` | One JSON file per subject, plus streams, routes and hubs |
 | `content/gate-notes/`, `public/gate-fig/` | GATE notes and figures. The past-paper PDFs and third-party reference notes are in the private repo `Gurudeep306/Materials` (clone it next to this one; the GATE scripts find it there or via `GATE_PYQ_DIR`) |
 | `scripts/learn/` | Problem and solution build/verify pipeline |
