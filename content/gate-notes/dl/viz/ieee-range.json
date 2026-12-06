@@ -98,7 +98,9 @@
    "tone": "muted",
    "hidden": true,
    "narrow": {
-    "x": 20.0,
+    "x": 14,
+    "y": 154,
+    "anchor": "start",
     "size": 13
    }
   },
@@ -142,7 +144,9 @@
    "tone": "muted",
    "hidden": true,
    "narrow": {
-    "x": 46.57039711191335,
+    "x": 14,
+    "y": 176,
+    "anchor": "start",
     "size": 13
    }
   },
@@ -187,6 +191,7 @@
    "hidden": true,
    "narrow": {
     "x": 192.12996389891697,
+    "y": 96,
     "size": 13
    }
   },
@@ -230,7 +235,9 @@
    "tone": "muted",
    "hidden": true,
    "narrow": {
-    "x": 338.84476534296033,
+    "x": 346,
+    "y": 154,
+    "anchor": "end",
     "size": 13
    }
   },
@@ -261,7 +268,12 @@
    "anchor": "middle",
    "size": 20,
    "weight": "bold",
-   "tone": "success"
+   "tone": "success",
+   "narrow": {
+    "x": 180,
+    "y": 224,
+    "size": 15
+   }
   }
  ],
  "steps": [

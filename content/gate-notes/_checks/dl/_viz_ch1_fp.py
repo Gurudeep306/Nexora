@@ -206,14 +206,14 @@ def encode_walk():
     assert fp.bias(k) == 3 and int(e, 2) - 3 == E == -2 and M == F(3, 2)
     els = [
         *heads("Encoding −0.375 in an 8-bit toy format (1+3+4, hidden bit)", "Encoding −0.375, toy 8-bit format", 640),
-        text("v0", 60, 66, "value: −0.375 = −3/8", {"x": 30, "y": 64, "size": 16}, size=18, mono=True),
-        bits("bin", 60, 104, "0.011", 44, {"x": 30, "y": 108, "cell": 40}, labels=[""] * 5),
-        text("v1", 60, 146, "binary: 0.011 × 2⁰", {"x": 30, "y": 152, "size": 16}, size=18, mono=True),
-        bits("norm", 60, 184, "1.100", 44, {"x": 30, "y": 196, "cell": 40}, labels=[""] * 5, hidden=True),
-        text("v2", 60, 226, "normalised: 1.100 × 2⁻²", {"x": 30, "y": 240, "size": 16}, size=18, mono=True, hidden=True),
-        bits("word", 60, 280, s + e + fr, 40, {"x": 30, "y": 300, "cell": 34}, labels=["31", "", "", "", "", "", "", "0"], hidden=True),
-        text("fields", 60, 330, "s=1   e=001 (E=−2, bias 3)   f=1000", {"x": 30, "y": 344, "size": 14}, size=16, mono=True, hidden=True),
-        box("hex", 470, 268, 130, 52, "0x98", {"x": 220, "y": 300, "w": 110, "h": 52, "size": 20}, mono=True, size=22, tone="success", hidden=True),
+        text("v0", 60, 66, "value: −0.375 = −3/8", {"x": 24, "y": 56, "size": 15}, size=18, mono=True),
+        bits("bin", 60, 104, "0.011", 44, {"x": 24, "y": 76, "cell": 38}, labels=[""] * 5),
+        text("v1", 60, 146, "binary: 0.011 × 2⁰", {"x": 24, "y": 134, "size": 15}, size=18, mono=True),
+        bits("norm", 60, 184, "1.100", 44, {"x": 24, "y": 154, "cell": 38}, labels=[""] * 5, hidden=True),
+        text("v2", 60, 226, "normalised: 1.100 × 2⁻²", {"x": 24, "y": 212, "size": 15}, size=18, mono=True, hidden=True),
+        bits("word", 60, 280, s + e + fr, 40, {"x": 24, "y": 256, "cell": 36}, labels=["31", "", "", "", "", "", "", "0"], hidden=True),
+        text("fields", 60, 330, "s=1   e=001 (E=−2, bias 3)   f=1000", {"x": 24, "y": 310, "size": 13}, size=16, mono=True, hidden=True),
+        box("hex", 470, 268, 130, 52, "0x98", {"x": 24, "y": 330, "w": 110, "h": 44, "size": 20}, mono=True, size=22, tone="success", hidden=True),
     ]
     steps = [
         step("Write the value in binary: −3/8 = −0.011₂. The sign bit is 1 because the value is negative.",
@@ -227,7 +227,7 @@ def encode_walk():
         step("Decode to check: 0x98 → s=1, e=001 → E=1−3=−2, f=1000 → 1.100₂ × 2⁻² = 1.5/4 = 3/8, with the sign: −3/8 = −0.375 ✓.",
              ("word", {"tone": "success", "fill": "success"}), ("hex", {"fill": "success"})),
     ]
-    return spec("Encoding a value field by field: −0.375 → 0x98", (640, 360), (360, 400),
+    return spec("Encoding a value field by field: −0.375 → 0x98", (640, 360), (360, 390),
                 "The value −0.375 is converted to binary, normalised, and packed into the 8-bit toy format: 1 sign bit, 3 exponent bits (bias 3), 4 fraction bits with a hidden leading 1.",
                 els, steps)
 
@@ -275,11 +275,11 @@ def base16_normalise():
     els = [
         *heads("Normalising in base 16: 0.00AB₁₆ × 16²", "Base-16 normalise: 0.00AB × 16²", 640),
         bits("sig", 92, 90, raw, 52, {"x": 30, "y": 90, "cell": 40}, labels=[""] * 6),
-        text("exp", 420, 113, "× 16²", {"x": 240, "y": 113, "size": 20}, size=22, mono=True),
+        text("exp", 420, 113, "× 16²", {"x": 278, "y": 113, "size": 18}, size=22, mono=True),
         text("val", 320, 170, "value = 171/65536 × 256 = 171/256 ≈ 0.668", {"x": 180, "y": 170, "size": 15}, anchor="middle", size=17, tone="muted"),
         box("form", 150, 210, 340, 44, "not normalised: first hex digit is 0", {"x": 20, "y": 210, "w": 320, "h": 44, "size": 15}, size=16),
         bits("sig2", 92, 260, "0.AB00", 52, {"x": 30, "y": 260, "cell": 40}, labels=[""] * 6, hidden=True),
-        text("exp2", 420, 283, "× 16⁰", {"x": 240, "y": 283, "size": 20}, size=22, mono=True, hidden=True),
+        text("exp2", 420, 283, "× 16⁰", {"x": 278, "y": 283, "size": 18}, size=22, mono=True, hidden=True),
     ]
     steps = [
         step("In base 16 normalisation is about the first hex digit, not the first bit: 0.00AB starts with two zero hex digits, which waste 8 bit positions.",
@@ -371,16 +371,17 @@ def ieee_encode():
     ]
     els = [*heads("Encoding 13.625 in single precision", "Encode 13.625 (single)", 560)]
     for i, (id, t) in enumerate(lines):
-        els.append(text(id, 20, 56 + 30 * i, t, {"x": 12, "y": 52 + 28 * i, "size": 14}, size=20, mono=True, hidden=True))
+        els.append(text(id, 20, 56 + 30 * i, t, {"x": 12, "y": 50 + 25 * i, "size": 13}, size=20, mono=True, hidden=True))
     allbits = s + e + f
     c, x0 = 50, 20
-    els.append(text("framet", x0, 258, "the 32-bit word:  sign | exponent | fraction", size=20, tone="muted"))
+    nc = 40  # phone: smaller cells, everything on one screen
+    els.append(text("framet", x0, 258, "the 32-bit word:  sign | exponent | fraction", {"x": 20, "y": 210, "size": 13}, size=20, tone="muted"))
     for r in range(4):
         row = allbits[r * 8:(r + 1) * 8]
         for i, b in enumerate(row):
-            els.append(box(f"w{r}_{i}", x0 + i * c, 276 + r * 62, c - 4, 50, b, mono=True, size=24, hidden=True))
-    els += [text("hex", 280, 540, "0100 0001 0101 1010 0000 … 0000 = 0x415A0000", {"x": 180, "y": 536, "size": 14}, anchor="middle", size=20, mono=True, hidden=True, tone="success"),
-            text("chk", 280, 572, "check: +1.703125 × 2³ = 13.625", {"x": 180, "y": 566, "size": 14}, anchor="middle", size=20, tone="muted", hidden=True)]
+            els.append(box(f"w{r}_{i}", x0 + i * c, 276 + r * 62, c - 4, 50, b, {"x": 20 + i * nc, "y": 224 + r * 46, "w": nc - 4, "h": 40, "size": 20}, mono=True, size=24, hidden=True))
+    els += [text("hex", 280, 540, "0100 0001 0101 1010 0000 … 0000 = 0x415A0000", {"x": 180, "y": 430, "size": 13}, anchor="middle", size=20, mono=True, hidden=True, tone="success"),
+            text("chk", 280, 572, "check: +1.703125 × 2³ = 13.625", {"x": 180, "y": 476, "size": 13}, anchor="middle", size=20, tone="muted", hidden=True)]
     steps = [
         step("Step 1, the sign: 13.625 is positive, so the sign bit is 0.", ("l1", {"hidden": False})),
         step("Step 2, the integer part in binary: 13 = 8 + 4 + 1 = 1101₂.", ("l2", {"hidden": False})),
@@ -394,7 +395,7 @@ def ieee_encode():
         step("Step 8, regroup the 32 bits in fours to get hex: 0x415A0000. Decoding it gives 1.703125 × 8 = 13.625 exactly, because 13.625 = 109/8 has a power-of-two denominator.",
              ("hex", {"hidden": False}), ("chk", {"hidden": False})),
     ]
-    return spec("Decimal to IEEE-754: encoding 13.625", (560, 590), (360, 600),
+    return spec("Decimal to IEEE-754: encoding 13.625", (560, 590), (360, 500),
                 "We will turn 13.625 into a 32-bit single-precision word, one decision at a time.", els, steps)
 
 
@@ -437,13 +438,21 @@ def ieee_hex_fields():
     assert hx == "3F800000" and s == "0" and int(e, 2) == 127 and val == 1
     cw, x0, y0 = 60, 30, 96
     els = [*heads("Reading a hex word field by field: 0x3F800000", "Read 0x3F800000", 560)]
+    # Phone: the eight hex digits in two rows of four, each with its four bits under it.
+    ncw, nbw = 84, 21
+
+    def nxy(i):
+        return 12 + (i % 4) * ncw, 52 + (i // 4) * 112
     for i, ch in enumerate(hx):
-        els.append(box(f"h{i}", x0 + i * cw, y0, cw - 8, 48, ch, mono=True, size=26, tone="subject"))
+        nx, ny = nxy(i)
+        els.append(box(f"h{i}", x0 + i * cw, y0, cw - 8, 48, ch, {"x": nx, "y": ny, "w": ncw - 8, "h": 40, "size": 22}, mono=True, size=26, tone="subject"))
     for i in range(8):
+        nx, ny = nxy(i)
         for j in range(4):
-            els.append(box(f"b{i}_{j}", x0 + i * cw + j * (cw / 4), y0 + 76, cw / 4 - 2, 44, b[i * 4 + j], mono=True, size=18, hidden=True))
-    els.append(text("cap", 280, y0 + 152, "", anchor="middle", size=21, mono=True, tone="success", weight="bold"))
-    els.append(text("note", 280, y0 + 186, "", anchor="middle", size=20, tone="muted"))
+            els.append(box(f"b{i}_{j}", x0 + i * cw + j * (cw / 4), y0 + 76, cw / 4 - 2, 44, b[i * 4 + j],
+                           {"x": nx + j * nbw, "y": ny + 48, "w": nbw - 2, "h": 36, "size": 16}, mono=True, size=18, hidden=True))
+    els.append(text("cap", 280, y0 + 152, "", {"x": 180, "y": 290, "size": 15}, anchor="middle", size=21, mono=True, tone="success", weight="bold"))
+    els.append(text("note", 280, y0 + 186, "", {"x": 180, "y": 322, "size": 14}, anchor="middle", size=20, tone="muted"))
     steps = [
         step("Write the 8 hex digits of 0x3F800000. Each hex digit is exactly 4 bits, so the 32 bits appear by lookup: 3 = 0011, F = 1111, 8 = 1000, 0 = 0000.",
              *[(f"b{i}_{j}", {"hidden": False}) for i in range(8) for j in range(4)]),
@@ -458,7 +467,7 @@ def ieee_hex_fields():
         step("The same word with the top bit set, 0xBF800000, is −1.0: only the sign bit changed.", ("note", {"text": "0xBF800000 = −1.0 (only bit 31 flipped)"})),
     ]
     assert fp.decode(0xBF800000) == -1
-    return spec("Hex word to value: 0x3F800000 is 1.0", (560, 320), (360, 330),
+    return spec("Hex word to value: 0x3F800000 is 1.0", (560, 320), (360, 350),
                 "The eight hex digits of 0x3F800000; under them their 32 bits will appear, then the three fields.", els, steps)
 
 
@@ -478,9 +487,13 @@ def ieee_range():
            line("axis", [[x0 - 6, Y], [x0 + S + 6, Y]], {"points": [[20, Y], [340, Y]]}, tone="muted")]
     for k, (v, lab) in enumerate(marks):
         els.append(line(f"t{k}", [[px(v), Y - 14], [px(v), Y + 14]], {"points": [[20 + (px(v) - x0) * 0.64, Y - 12], [20 + (px(v) - x0) * 0.64, Y + 12]]}, tone="info", hidden=True))
-        els.append(text(f"l{k}", px(v), Y + 36 + (k % 2) * 30, lab, {"x": 20 + (px(v) - x0) * 0.64, "size": 13}, anchor="middle", size=20, mono=True, tone="muted", hidden=True))
+        # Phone: the two tiny values sit close on the axis, so their labels stack
+        # on the left; 1 goes above the axis and the maximum at the right end.
+        nlab = [{"x": 14, "y": Y + 34, "anchor": "start", "size": 13}, {"x": 14, "y": Y + 56, "anchor": "start", "size": 13},
+                {"x": 20 + (px(v) - x0) * 0.64, "y": Y - 24, "size": 13}, {"x": 346, "y": Y + 34, "anchor": "end", "size": 13}][k]
+        els.append(text(f"l{k}", px(v), Y + 36 + (k % 2) * 30, lab, nlab, anchor="middle", size=20, mono=True, tone="muted", hidden=True))
     els.append(box("den", px(lo_d) + 4, Y - 34, max(px(lo_n) - px(lo_d) - 8, 20), 68, None, {"x": 22, "y": Y - 30, "w": 24, "h": 60}, fill="warning", tone="warning", dashed=True, hidden=True))
-    els.append(text("cap", 280, Y + 110, "", anchor="middle", size=20, weight="bold", tone="success"))
+    els.append(text("cap", 280, Y + 110, "", {"x": 180, "y": Y + 104, "size": 15}, anchor="middle", size=20, weight="bold", tone="success"))
     steps = [
         step("Smallest positive denormal: e = 0, f = 00…01, value 2⁻¹⁴⁹ ≈ 1.4 × 10⁻⁴⁵.", ("t0", {"hidden": False}), ("l0", {"hidden": False}), ("den", {"hidden": False})),
         step("Smallest normal: e = 1, f = 0, value 2⁻¹²⁶ ≈ 1.2 × 10⁻³⁸. Denormals fill the band between 0 and here.", ("t1", {"hidden": False}), ("l1", {"hidden": False})),
@@ -651,13 +664,13 @@ def absorption():
     assert fp.ulp(32, 4, f) == 2
     c, x0 = 40, 150
     els = [*heads("Absorption: a small number added to a large one (4 fraction bits)", "Absorption (4 fraction bits)", 640),
-           text("xl", x0 - 14, 80, "x = 32", {"x": 70, "y": 80, "size": 13}, anchor="end", size=15),
-           bits("x", x0, 60, "1.0000", c, {"x": 80, "y": 60, "cell": 30}),
-           text("xe", x0 + 6 * c + 70, 80, "× 2⁵", {"x": 80 + 6 * 30 + 50, "y": 80, "size": 13}, size=16, mono=True, tone="info"),
-           text("yl", x0 - 14, 140, "y = 1", {"x": 70, "y": 140, "size": 13}, anchor="end", size=15),
-           bits("y", x0, 120, "1.0000", c, {"x": 80, "y": 120, "cell": 30}),
-           bits("yg", x0 + 6 * c + 6, 120, "  ", c, {"x": 80 + 6 * 30 + 4, "y": 120, "cell": 30}, fill="warning", hidden=True, labels=["G", "R"]),
-           text("ye", x0 + 6 * c + 70, 140, "× 2⁰", {"x": 80 + 6 * 30 + 50, "y": 140, "size": 13}, size=16, mono=True, tone="info"),
+           text("xl", x0 - 14, 80, "x = 32", {"x": 52, "y": 80, "size": 13}, anchor="end", size=15),
+           bits("x", x0, 60, "1.0000", c, {"x": 60, "y": 60, "cell": 30}),
+           text("xe", x0 + 6 * c + 70, 80, "× 2⁵", {"x": 312, "y": 80, "size": 13}, size=16, mono=True, tone="info"),
+           text("yl", x0 - 14, 140, "y = 1", {"x": 52, "y": 140, "size": 13}, anchor="end", size=15),
+           bits("y", x0, 120, "1.0000", c, {"x": 60, "y": 120, "cell": 30}),
+           bits("yg", x0 + 6 * c + 6, 120, "  ", c, {"x": 60 + 6 * 30 + 4, "y": 120, "cell": 30}, fill="warning", hidden=True, labels=["G", "R"]),
+           text("ye", x0 + 6 * c + 70, 140, "× 2⁰", {"x": 312, "y": 140, "size": 13}, size=16, mono=True, tone="info"),
            box("res", 120, 190, 400, 46, "", {"x": 10, "y": 190, "w": 340, "h": 46, "size": 13}, size=15),
            text("note", 320, 262, "ulp(32) = 2 here, so half an ulp is 1", {"x": 180, "y": 262, "size": 13}, anchor="middle", size=14, tone="muted")]
     steps = [
@@ -701,7 +714,7 @@ def fp_mul_fields():
                 text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
 
     els = [*heads("Multiplying 0x40400000 by 0xC0E00000: sign, exponent, significand", "Multiply two IEEE words", 640, NW=360),
-           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
+           text("fields", 44, 54, "s | exponent (8) | fraction (23)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
            *word_row("A", 82, fp.binstr(A), "A = 0x40400000 = 3 = 1.1 × 2¹"),
            *word_row("B", 168, fp.binstr(B), "B = 0xC0E00000 = −7 = −1.11 × 2²"),
            *word_row("S", 254, f"{sa ^ sb}" + "0" * 31, "sign 0 ⊕ 1 = 1", hidden=True),
@@ -747,7 +760,7 @@ def fp_div_fields():
                 text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
 
     els = [*heads("Dividing 0x42C80000 by 0x41200000: the bias is added back", "Divide two IEEE words", 640, NW=360),
-           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
+           text("fields", 44, 54, "s | exponent (8) | fraction (23)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
            *word_row("A", 82, fp.binstr(A), "A = 0x42C80000 = 100 = 1.1001 × 2⁶"),
            *word_row("B", 168, fp.binstr(B), "B = 0x41200000 = 10 = 1.01 × 2³"),
            *word_row("E", 254, f"{e_fin:08b}" + "0" * 24, "e = 133 − 130 + 127 = 130", hidden=True),
@@ -831,7 +844,7 @@ def pow2_hex_add():
                 text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
 
     els = [*heads("Multiplying a float by 2ᵏ: add k to the exponent field", "×2ᵏ on the hex word", 640, NW=360),
-           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
+           text("fields", 44, 54, "s | exponent (8) | fraction (23)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
            *word_row("w", 82, fp.binstr(w), "1.0  (e = 127)"),
            *word_row("k", 168, fp.binstr(4 * 0x00800000), "+ 4 × 0x00800000", hidden=True),
            *word_row("r", 254, fp.binstr(w16), "16.0  (e = 131)", hidden=True),

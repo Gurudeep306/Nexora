@@ -5,7 +5,7 @@
  "height": 320,
  "narrow": {
   "width": 360,
-  "height": 330
+  "height": 350
  },
  "intro": "The eight hex digits of 0x3F800000; under them their 32 bits will appear, then the three fields.",
  "elements": [
@@ -41,6 +41,13 @@
    "mono": true,
    "size": 26,
    "tone": "subject",
+   "narrow": {
+    "x": 12,
+    "y": 52,
+    "w": 76,
+    "h": 40,
+    "size": 22
+   },
    "label": "3"
   },
   {
@@ -53,6 +60,13 @@
    "mono": true,
    "size": 26,
    "tone": "subject",
+   "narrow": {
+    "x": 96,
+    "y": 52,
+    "w": 76,
+    "h": 40,
+    "size": 22
+   },
    "label": "F"
   },
   {
@@ -65,6 +79,13 @@
    "mono": true,
    "size": 26,
    "tone": "subject",
+   "narrow": {
+    "x": 180,
+    "y": 52,
+    "w": 76,
+    "h": 40,
+    "size": 22
+   },
    "label": "8"
   },
   {
@@ -77,6 +98,13 @@
    "mono": true,
    "size": 26,
    "tone": "subject",
+   "narrow": {
+    "x": 264,
+    "y": 52,
+    "w": 76,
+    "h": 40,
+    "size": 22
+   },
    "label": "0"
   },
   {
@@ -89,6 +117,13 @@
    "mono": true,
    "size": 26,
    "tone": "subject",
+   "narrow": {
+    "x": 12,
+    "y": 164,
+    "w": 76,
+    "h": 40,
+    "size": 22
+   },
    "label": "0"
   },
   {
@@ -101,6 +136,13 @@
    "mono": true,
    "size": 26,
    "tone": "subject",
+   "narrow": {
+    "x": 96,
+    "y": 164,
+    "w": 76,
+    "h": 40,
+    "size": 22
+   },
    "label": "0"
   },
   {
@@ -113,6 +155,13 @@
    "mono": true,
    "size": 26,
    "tone": "subject",
+   "narrow": {
+    "x": 180,
+    "y": 164,
+    "w": 76,
+    "h": 40,
+    "size": 22
+   },
    "label": "0"
   },
   {
@@ -125,6 +174,13 @@
    "mono": true,
    "size": 26,
    "tone": "subject",
+   "narrow": {
+    "x": 264,
+    "y": 164,
+    "w": 76,
+    "h": 40,
+    "size": 22
+   },
    "label": "0"
   },
   {
@@ -137,6 +193,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 12,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -149,6 +212,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 33,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -161,6 +231,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 54,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "1"
   },
   {
@@ -173,6 +250,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 75,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "1"
   },
   {
@@ -185,6 +269,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 96,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "1"
   },
   {
@@ -197,6 +288,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 117,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "1"
   },
   {
@@ -209,6 +307,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 138,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "1"
   },
   {
@@ -221,6 +326,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 159,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "1"
   },
   {
@@ -233,6 +345,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 180,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "1"
   },
   {
@@ -245,6 +364,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 201,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -257,6 +383,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 222,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -269,6 +402,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 243,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -281,6 +421,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 264,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -293,6 +440,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 285,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -305,6 +459,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 306,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -317,6 +478,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 327,
+    "y": 100,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -329,6 +497,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 12,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -341,6 +516,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 33,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -353,6 +535,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 54,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -365,6 +554,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 75,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -377,6 +573,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 96,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -389,6 +592,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 117,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -401,6 +611,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 138,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -413,6 +630,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 159,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -425,6 +649,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 180,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -437,6 +668,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 201,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -449,6 +687,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 222,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -461,6 +706,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 243,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -473,6 +725,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 264,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -485,6 +744,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 285,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -497,6 +763,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 306,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -509,6 +782,13 @@
    "mono": true,
    "size": 18,
    "hidden": true,
+   "narrow": {
+    "x": 327,
+    "y": 212,
+    "w": 19,
+    "h": 36,
+    "size": 16
+   },
    "label": "0"
   },
   {
@@ -521,7 +801,12 @@
    "size": 21,
    "mono": true,
    "tone": "success",
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 290,
+    "size": 15
+   }
   },
   {
    "id": "note",
@@ -531,7 +816,12 @@
    "text": "",
    "anchor": "middle",
    "size": 20,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 322,
+    "size": 14
+   }
   }
  ],
  "steps": [

@@ -5,7 +5,7 @@
  "height": 590,
  "narrow": {
   "width": 360,
-  "height": 600
+  "height": 500
  },
  "intro": "We will turn 13.625 into a 32-bit single-precision word, one decision at a time.",
  "elements": [
@@ -42,8 +42,8 @@
    "hidden": true,
    "narrow": {
     "x": 12,
-    "y": 52,
-    "size": 14
+    "y": 50,
+    "size": 13
    }
   },
   {
@@ -57,8 +57,8 @@
    "hidden": true,
    "narrow": {
     "x": 12,
-    "y": 80,
-    "size": 14
+    "y": 75,
+    "size": 13
    }
   },
   {
@@ -72,8 +72,8 @@
    "hidden": true,
    "narrow": {
     "x": 12,
-    "y": 108,
-    "size": 14
+    "y": 100,
+    "size": 13
    }
   },
   {
@@ -87,8 +87,8 @@
    "hidden": true,
    "narrow": {
     "x": 12,
-    "y": 136,
-    "size": 14
+    "y": 125,
+    "size": 13
    }
   },
   {
@@ -102,8 +102,8 @@
    "hidden": true,
    "narrow": {
     "x": 12,
-    "y": 164,
-    "size": 14
+    "y": 150,
+    "size": 13
    }
   },
   {
@@ -117,8 +117,8 @@
    "hidden": true,
    "narrow": {
     "x": 12,
-    "y": 192,
-    "size": 14
+    "y": 175,
+    "size": 13
    }
   },
   {
@@ -128,7 +128,12 @@
    "y": 258,
    "text": "the 32-bit word:  sign | exponent | fraction",
    "size": 20,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 210,
+    "size": 13
+   }
   },
   {
    "id": "w0_0",
@@ -140,6 +145,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 224,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -152,6 +164,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 60,
+    "y": 224,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -164,6 +183,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 100,
+    "y": 224,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -176,6 +202,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 140,
+    "y": 224,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -188,6 +221,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 180,
+    "y": 224,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -200,6 +240,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 220,
+    "y": 224,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -212,6 +259,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 260,
+    "y": 224,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -224,6 +278,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 300,
+    "y": 224,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -236,6 +297,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 270,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -248,6 +316,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 60,
+    "y": 270,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -260,6 +335,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 100,
+    "y": 270,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -272,6 +354,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 140,
+    "y": 270,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -284,6 +373,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 180,
+    "y": 270,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -296,6 +392,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 220,
+    "y": 270,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -308,6 +411,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 260,
+    "y": 270,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -320,6 +430,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 300,
+    "y": 270,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -332,6 +449,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 316,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -344,6 +468,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 60,
+    "y": 316,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -356,6 +487,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 100,
+    "y": 316,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -368,6 +506,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 140,
+    "y": 316,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -380,6 +525,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 180,
+    "y": 316,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -392,6 +544,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 220,
+    "y": 316,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -404,6 +563,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 260,
+    "y": 316,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -416,6 +582,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 300,
+    "y": 316,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -428,6 +601,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 362,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -440,6 +620,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 60,
+    "y": 362,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -452,6 +639,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 100,
+    "y": 362,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -464,6 +658,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 140,
+    "y": 362,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -476,6 +677,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 180,
+    "y": 362,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -488,6 +696,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 220,
+    "y": 362,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -500,6 +715,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 260,
+    "y": 362,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -512,6 +734,13 @@
    "mono": true,
    "size": 24,
    "hidden": true,
+   "narrow": {
+    "x": 300,
+    "y": 362,
+    "w": 36,
+    "h": 40,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -527,8 +756,8 @@
    "tone": "success",
    "narrow": {
     "x": 180,
-    "y": 536,
-    "size": 14
+    "y": 430,
+    "size": 13
    }
   },
   {
@@ -543,8 +772,8 @@
    "hidden": true,
    "narrow": {
     "x": 180,
-    "y": 566,
-    "size": 14
+    "y": 476,
+    "size": 13
    }
   }
  ],

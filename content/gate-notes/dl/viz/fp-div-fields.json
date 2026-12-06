@@ -36,7 +36,7 @@
    "type": "text",
    "x": 44,
    "y": 54,
-   "text": "s | exponent (8 bits) | fraction (23 bits)",
+   "text": "s | exponent (8) | fraction (23)",
    "size": 16,
    "mono": true,
    "tone": "muted",

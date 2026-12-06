@@ -122,12 +122,13 @@ class S:
         self.box(pid, x, y, w, h, **kw)
         P = {}
         hs = h - (16 if bottom else 0)  # side pins stay clear of the select labels along the bottom
+        top_room = 14 if top else 0       # ... and of the input labels along the top
         for k, lab in enumerate(left):
-            py = round(y + hs * (k + 0.5) / len(left), 2)
+            py = round(y + top_room + (hs - top_room) * (k + 0.5) / len(left), 2)
             P[lab] = (x, py)
             self.text(f"{pid}-l{k}", x + 5, py, lab, sz, anchor="start")
         for k, lab in enumerate(right):
-            py = round(y + hs * (k + 0.5) / len(right), 2)
+            py = round(y + top_room + (hs - top_room) * (k + 0.5) / len(right), 2)
             P[lab] = (x + w, py)
             self.text(f"{pid}-r{k}", x + w - 5, py, lab, sz, anchor="end")
         for k, lab in enumerate(bottom):

@@ -5,7 +5,7 @@
  "height": 360,
  "narrow": {
   "width": 360,
-  "height": 400
+  "height": 390
  },
  "intro": "The value −0.375 is converted to binary, normalised, and packed into the 8-bit toy format: 1 sign bit, 3 exponent bits (bias 3), 4 fraction bits with a hidden leading 1.",
  "elements": [
@@ -40,9 +40,9 @@
    "size": 18,
    "mono": true,
    "narrow": {
-    "x": 30,
-    "y": 64,
-    "size": 16
+    "x": 24,
+    "y": 56,
+    "size": 15
    }
   },
   {
@@ -60,9 +60,9 @@
     ""
    ],
    "narrow": {
-    "x": 30,
-    "y": 108,
-    "cell": 40
+    "x": 24,
+    "y": 76,
+    "cell": 38
    }
   },
   {
@@ -74,9 +74,9 @@
    "size": 18,
    "mono": true,
    "narrow": {
-    "x": 30,
-    "y": 152,
-    "size": 16
+    "x": 24,
+    "y": 134,
+    "size": 15
    }
   },
   {
@@ -95,9 +95,9 @@
    ],
    "hidden": true,
    "narrow": {
-    "x": 30,
-    "y": 196,
-    "cell": 40
+    "x": 24,
+    "y": 154,
+    "cell": 38
    }
   },
   {
@@ -110,9 +110,9 @@
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 30,
-    "y": 240,
-    "size": 16
+    "x": 24,
+    "y": 212,
+    "size": 15
    }
   },
   {
@@ -134,9 +134,9 @@
    ],
    "hidden": true,
    "narrow": {
-    "x": 30,
-    "y": 300,
-    "cell": 34
+    "x": 24,
+    "y": 256,
+    "cell": 36
    }
   },
   {
@@ -149,9 +149,9 @@
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 30,
-    "y": 344,
-    "size": 14
+    "x": 24,
+    "y": 310,
+    "size": 13
    }
   },
   {
@@ -166,10 +166,10 @@
    "tone": "success",
    "hidden": true,
    "narrow": {
-    "x": 220,
-    "y": 300,
+    "x": 24,
+    "y": 330,
     "w": 110,
-    "h": 52,
+    "h": 44,
     "size": 20
    },
    "label": "0x98"
