@@ -7,12 +7,15 @@
   and round-trips it through specToScript.
 */
 import { compileScript } from './script.ts'
+import { EXTRA_TEMPLATES } from './catalog.ts'
 import type { VizSpec } from '../schema.ts'
 
 export interface Template {
   id: string
   title: string
   blurb: string
+  category: string
+  tags: string[]
   script: string
 }
 
@@ -39,22 +42,29 @@ step "14 is the target: stop here."
 
 const BINARY = `title "Binary search"
 canvas 640 320
+motion smooth duration=680 stagger=32
 intro "A sorted array, target 14. lo, hi and mid narrow the range."
+explain "Start with the whole array" "The search range contains all seven elements, and the middle pointer is on 21." why="Sorted order lets one comparison eliminate an entire half." key="Invariant: if 14 exists, it is always between lo and hi."
 array a x=48 y=140 cell=44 gap=8 values=3,7,9,14,21,26,32
 pointer lo on=a0 label=lo side=bottom
 pointer hi on=a6 label=hi side=bottom
 pointer mid on=a3 label=mid
 step "The middle element is 21; 14 is smaller, so the right half is out."
+  explain "Discard the right half" "The cells 21, 26 and 32 fade away while hi glides to the current middle." why="Every value to the right of 21 is even larger, so none can be 14." key="One comparison removes three candidates."
   highlight a3
   dim a4 a5 a6
   move hiText -208 0
 step "Now the middle is 9; 14 is larger, so the left half is out."
+  explain "Move the middle, then narrow again" "The mid pointer travels to 9, lo advances to 14, and the eliminated cells leave the active range." why="Because 14 is larger than 9, it can only appear to the right of 9." key="Pointers move together; arrows remain attached throughout the motion."
+  motion smooth duration=760 stagger=38
   restore a3
   highlight a1
   move midText -104 0
   dim a0
   move loText 104 0
 step "The middle element is 14: found."
+  explain "The target is found" "The mid pointer settles on 14 and the cell changes to the success role." why="Equality ends the search immediately; there is no reason to inspect another cell." key="Binary search takes O(log n) time and O(1) extra space."
+  motion snappy duration=520 stagger=24
   restore a1
   highlight a2 tone=success
   move midText 52 0
@@ -199,15 +209,16 @@ step "The loop ends; print the total."
 `
 
 export const TEMPLATES: Template[] = [
-  { id: 'linear-search', title: 'Linear search', blurb: 'An array, a moving pointer, and a found element.', script: LINEAR },
-  { id: 'binary-search', title: 'Binary search', blurb: 'Three pointers narrow a sorted range.', script: BINARY },
-  { id: 'linked-list', title: 'Linked-list reversal', blurb: 'Arrows re-attach to new nodes; a label is revealed.', script: LINKED },
-  { id: 'stack-queue', title: 'Stack and queue', blurb: 'Items drop in, slide along and leave.', script: STACK_QUEUE },
-  { id: 'tree-bfs', title: 'Breadth-first search', blurb: 'A tree, its edges, and the frontier queue.', script: TREE },
-  { id: 'half-adder', title: 'Half adder', blurb: 'Logic gates, wires and changing labels.', script: GATES },
-  { id: 'round-robin', title: 'Round-robin timeline', blurb: 'A Gantt chart with a gliding now cursor.', script: SCHEDULE },
-  { id: 'metrics', title: 'Bar-chart story', blurb: 'Bars and scale change together.', script: CHART },
-  { id: 'code-trace', title: 'Code trace', blurb: 'A gliding current line beside changing variables.', script: TRACE },
+  { id: 'linear-search', title: 'Linear search', blurb: 'An array, a moving pointer, and a found element.', category: 'Algorithms', tags: ['array', 'search'], script: LINEAR },
+  { id: 'binary-search', title: 'Binary search', blurb: 'Three pointers narrow a sorted range.', category: 'Algorithms', tags: ['array', 'search', 'explained'], script: BINARY },
+  { id: 'linked-list', title: 'Linked-list reversal', blurb: 'Arrows re-attach to new nodes; a label is revealed.', category: 'Data structures', tags: ['list', 'pointers'], script: LINKED },
+  { id: 'stack-queue', title: 'Stack and queue', blurb: 'Items drop in, slide along and leave.', category: 'Data structures', tags: ['stack', 'queue'], script: STACK_QUEUE },
+  { id: 'tree-bfs', title: 'Breadth-first search', blurb: 'A tree, its edges, and the frontier queue.', category: 'Trees & graphs', tags: ['tree', 'bfs', 'queue'], script: TREE },
+  { id: 'half-adder', title: 'Half adder', blurb: 'Logic gates, wires and changing labels.', category: 'Digital logic', tags: ['gates', 'bits'], script: GATES },
+  { id: 'round-robin', title: 'Round-robin timeline', blurb: 'A Gantt chart with a gliding now cursor.', category: 'Operating systems', tags: ['scheduling', 'gantt'], script: SCHEDULE },
+  { id: 'metrics', title: 'Bar-chart story', blurb: 'Bars and scale change together.', category: 'Data & analytics', tags: ['chart', 'metrics'], script: CHART },
+  { id: 'code-trace', title: 'Code trace', blurb: 'A gliding current line beside changing variables.', category: 'Programming', tags: ['code', 'variables'], script: TRACE },
+  ...EXTRA_TEMPLATES,
 ]
 
 /** Compile a template. Templates are tested, so a failure here is a bug. */

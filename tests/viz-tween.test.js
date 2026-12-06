@@ -69,6 +69,40 @@ test('interpolateFrames: geometry tweens, other props come from the target, t=1 
   assert.equal(gLast.elements.find((e) => e.id === 'v0_0').tone, 'accent', 'non-geometry patch present in the target');
 });
 
+test('authored easing and stagger create ordered motion without changing the final frame', () => {
+  const from = {
+    index: 0,
+    caption: 'Start',
+    changed: [],
+    elements: [
+      { id: 'a', type: 'box', x: 0, y: 0, w: 40, h: 40 },
+      { id: 'b', type: 'box', x: 0, y: 60, w: 40, h: 40 },
+    ],
+  };
+  const to = {
+    ...from,
+    index: 1,
+    changed: ['a', 'b'],
+    elements: [
+      { ...from.elements[0], x: 100 },
+      { ...from.elements[1], x: 100 },
+    ],
+  };
+  const motion = { ease: 'smooth', duration: 1000, stagger: 300 };
+  const early = T.interpolateFrames(from, to, 0.25, motion);
+  assert.ok(early.elements[0].x > 0 && early.elements[0].x < 100, 'the first element is moving');
+  assert.equal(early.elements[1].x, 0, 'the second element waits for its stagger window');
+  const late = T.interpolateFrames(from, to, 0.75, motion);
+  assert.ok(late.elements[1].x > 0 && late.elements[1].x < 100, 'the second element follows');
+  assert.equal(T.interpolateFrames(from, to, 1, motion), to);
+  assert.equal(T.easeSmooth(0), 0);
+  assert.equal(T.easeSmooth(0.5), 0.5);
+  assert.equal(T.easeSmooth(1), 1);
+  assert.equal(T.motionEase({ ease: 'smooth' }), T.easeSmooth);
+  assert.equal(T.motionEase({ ease: 'snappy' }), T.easeSnappy);
+  assert.ok(T.easeSnappy(0.5) > T.easeSmooth(0.5));
+});
+
 test('existing DL scenes still validate and are unchanged at the final frame', async () => {
   const dir = path.join(ROOT, 'content', 'gate-notes', 'dl', 'viz');
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).slice(0, 25);

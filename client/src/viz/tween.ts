@@ -10,7 +10,7 @@
   transition (viz.css). This module is shared with Node tests — keep it
   dependency-free and erasable-syntax only.
 */
-import type { VizElement } from './schema.ts'
+import type { VizElement, VizMotion } from './schema.ts'
 import type { VizFrame } from './frames.ts'
 
 export const TWEEN_MS = 450
@@ -19,6 +19,11 @@ export const TWEEN_MS = 450
 export const TWEEN_KEYS = ['x', 'y', 'w', 'h', 'cx', 'cy', 'r', 'r0', 'start', 'end', 'cell', 'cellW', 'cellH', 'size', 'curve', 'angle', 'cursor', 't0', 't1', 'lineH', 'current', 'max'] as const
 
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+
+/** Calm, symmetrical deceleration for authored scenes; never bouncy. */
+export const easeSmooth = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+export const easeSnappy = (t: number) => 1 - Math.pow(1 - t, 3)
+export const motionEase = (motion?: VizMotion) => motion?.ease === 'smooth' ? easeSmooth : motion?.ease === 'snappy' ? easeSnappy : easeStandard
 
 /** cubic-bezier(0.2, 0, 0, 1) — the theme's --ease-standard (index.css). */
 export function easeStandard(t: number): number {
@@ -51,24 +56,33 @@ function tweenPoints(a: unknown, b: unknown, t: number): unknown {
  * Elements with nothing to tween keep their object identity, so memoised
  * renderers skip them. At t = 1 the result is exactly `to`.
  */
-export function interpolateFrames(from: VizFrame, to: VizFrame, t: number): VizFrame {
+export function interpolateFrames(from: VizFrame, to: VizFrame, t: number, motion?: VizMotion): VizFrame {
   if (t >= 1) return to
   if (t <= 0) return from
   const prev = new Map(from.elements.map((e) => [e.id, e]))
   const k = Math.min(1, Math.max(0, t))
+  const duration = motion?.duration ?? TWEEN_MS
+  const stagger = motion?.stagger ?? 0
+  const lastDelay = Math.max(0, to.changed.length - 1) * stagger
+  const tweenWindow = Math.max(1, duration - lastDelay)
+  const order = new Map(to.changed.map((id, index) => [id, index]))
+  const ease = motionEase(motion)
   const elements = to.elements.map((el) => {
     const p = prev.get(el.id)
     if (!p || (p as VizElement).type !== el.type) return el
+    const delay = (order.get(el.id) ?? 0) * stagger
+    const local = Math.min(1, Math.max(0, (k * duration - delay) / tweenWindow))
+    const eased = ease(local)
     const a = p as unknown as Record<string, unknown>
     const b = el as unknown as Record<string, unknown>
     const tweened: Record<string, unknown> = {}
     for (const key of TWEEN_KEYS) {
       const va = a[key]
       const vb = b[key]
-      if (typeof va === 'number' && typeof vb === 'number' && va !== vb) tweened[key] = lerp(va, vb, easeStandard(k))
+      if (typeof va === 'number' && typeof vb === 'number' && va !== vb) tweened[key] = lerp(va, vb, eased)
     }
     if ('points' in a || 'points' in b) {
-      const pts = tweenPoints(a.points, b.points, easeStandard(k))
+      const pts = tweenPoints(a.points, b.points, eased)
       if (pts !== b.points) tweened.points = pts
     }
     if (Object.keys(tweened).length === 0) return el

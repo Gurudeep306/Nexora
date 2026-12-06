@@ -347,6 +347,23 @@ export default function StudioPage() {
     edit((s) => updateElementAt(s, selectedId, frame, set))
   }
   const sceneEdit = (set: Partial<VizSpec>) => edit((s) => ({ ...s, ...set }))
+  const explanation = frame === 0 ? spec.explain : spec.steps[frame - 1]?.explain
+  const explainEdit = (key: 'heading' | 'what' | 'why' | 'key', value: string) => edit((s) => {
+    const previous = (frame === 0 ? s.explain : s.steps[frame - 1]?.explain) ?? { heading: '', what: '' }
+    const draft = { ...previous, [key]: value }
+    const next = Object.values(draft).some((text) => text?.trim())
+      ? { heading: draft.heading, what: draft.what, ...(draft.why?.trim() ? { why: draft.why } : {}), ...(draft.key?.trim() ? { key: draft.key } : {}) }
+      : undefined
+    if (frame === 0) return { ...s, explain: next }
+    const steps = [...s.steps]
+    steps[frame - 1] = { ...steps[frame - 1], explain: next }
+    return { ...s, steps }
+  })
+
+  const [templateQuery, setTemplateQuery] = useState('')
+  const [templateGroup, setTemplateGroup] = useState('All')
+  const templateGroups = ['All', ...new Set(TEMPLATES.map((t) => t.category))]
+  const visibleTemplates = TEMPLATES.filter((t) => (templateGroup === 'All' || t.category === templateGroup) && `${t.title} ${t.blurb} ${t.tags.join(' ')}`.toLowerCase().includes(templateQuery.toLowerCase()))
 
   return (
     <div className="nms">
@@ -387,14 +404,20 @@ export default function StudioPage() {
         {/* ── Left: templates, the element palette, and the scene's elements ── */}
         <aside className="nms-rail">
           <section>
-            <h2>Start from a template</h2>
+            <h2>Animation library <span className="nms-count">{TEMPLATES.length}</span></h2>
+            <input className="nms-template-search" type="search" value={templateQuery} onChange={(e) => setTemplateQuery(e.target.value)} placeholder="Search animations…" aria-label="Search animation templates" />
+            <select className="nms-template-group" value={templateGroup} onChange={(e) => setTemplateGroup(e.target.value)} aria-label="Template category">
+              {templateGroups.map((group) => <option key={group}>{group}</option>)}
+            </select>
             <div className="nms-templates">
-              {TEMPLATES.map((t) => (
+              {visibleTemplates.map((t) => (
                 <button key={t.id} type="button" onClick={() => openDoc({ spec: templateSpec(t), script: t.script }, `Opened ${t.title}. Its commands are in the Script tab.`)}>
+                  <small>{t.category}</small>
                   <strong>{t.title}</strong>
                   <span>{t.blurb}</span>
                 </button>
               ))}
+              {!visibleTemplates.length && <p className="nms-empty">No templates match this search.</p>}
             </div>
           </section>
           <section>
@@ -520,6 +543,13 @@ export default function StudioPage() {
           <section className="nms-step">
             <h2>{frame === 0 ? 'Opening caption (frame 0)' : `Step ${frame}`}</h2>
             <textarea rows={2} value={current.caption} onChange={(e) => edit((s) => setCaption(s, frame, e.target.value))} aria-label="Step caption" />
+            <details className="nms-explain-editor" open={!!explanation}>
+              <summary>Explanation panel <span>what, why and the key idea</span></summary>
+              <input value={explanation?.heading ?? ''} onChange={(e) => explainEdit('heading', e.target.value)} placeholder="Heading — for example, Narrow the range" aria-label="Explanation heading" />
+              <textarea rows={2} value={explanation?.what ?? ''} onChange={(e) => explainEdit('what', e.target.value)} placeholder="What changed on the canvas?" aria-label="What changed" />
+              <textarea rows={2} value={explanation?.why ?? ''} onChange={(e) => explainEdit('why', e.target.value)} placeholder="Why does the algorithm or system do this?" aria-label="Why it happens" />
+              <input value={explanation?.key ?? ''} onChange={(e) => explainEdit('key', e.target.value)} placeholder="Key idea, invariant or complexity" aria-label="Key idea" />
+            </details>
             {frame > 0 && (
               <>
                 <div className="nms-step-tools">

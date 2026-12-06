@@ -29,7 +29,7 @@
 
   Shared with Node tests — dependency-free, erasable-syntax only.
 */
-import { VIZ_TONES, validateVizSpec, type VizElement, type VizElementType, type VizNarrowCanvas, type VizSpec, type VizStep } from '../schema.ts'
+import { VIZ_TONES, validateVizSpec, type VizElement, type VizElementType, type VizExplanation, type VizMotion, type VizNarrowCanvas, type VizSpec, type VizStep } from '../schema.ts'
 
 export interface ScriptIssue {
   line: number
@@ -209,7 +209,7 @@ const EXTRA_KEYS: Partial<Record<VizElementType, string[]>> = {
 const PAIR_RE = /^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/
 const numbers = (v: unknown): unknown =>
   typeof v === 'number' ? [v] : typeof v === 'string' ? v.split(/[,\s]+/).filter(Boolean).map(Number) : v
-const strings = (v: unknown): unknown => (typeof v === 'string' ? v.split(',').map((s) => s.trim()).filter(Boolean) : v)
+const strings = (v: unknown): unknown => (typeof v === 'string' ? v.split(',').map((s) => s.trim()).filter(Boolean) : typeof v === 'number' || typeof v === 'boolean' ? [String(v)] : v)
 const cellsOf = (v: unknown): unknown => {
   if (typeof v !== 'string') return v
   return v.split(';').map((pair) => {
@@ -242,6 +242,13 @@ function coerce(type: VizElementType, key: string, value: unknown): unknown {
     const m = PAIR_RE.exec(value)
     if (m) return [Number(m[1]), Number(m[2])]
   }
+  if (key === 'points' && Array.isArray(value)) {
+    return value.map((point) => {
+      if (Array.isArray(point)) return point.map(Number)
+      const match = typeof point === 'string' ? PAIR_RE.exec(point) : null
+      return match ? [Number(match[1]), Number(match[2])] : point
+    })
+  }
   if (key === 'rows') return rowsOf(value)
   if (key === 'values') return rowsOf(value)
   if (key === 'items' || key === 'labels' || key === 'below') return strings(value)
@@ -262,6 +269,8 @@ export function compileScript(source: string): CompileResult {
   let height = 360
   let narrow: VizNarrowCanvas | undefined
   let intro: string | undefined
+  let openingExplain: VizExplanation | undefined
+  let sceneMotion: VizMotion | undefined
   const elements: VizElement[] = []
   const elLines: number[] = []
   const steps: VizStep[] = []
@@ -335,6 +344,24 @@ export function compileScript(source: string): CompileResult {
       if (!text.trim()) return err(line, `${verb} needs some text.`)
       if (verb === 'title') title = text
       else intro = text
+      return
+    }
+    if (verb === 'explain') {
+      const heading = String(positional[0]?.value ?? opt('heading') ?? '')
+      const what = String(positional[1]?.value ?? opt('what') ?? '')
+      if (!heading.trim() || !what.trim()) return err(line, 'explain needs a heading and a sentence: explain "Narrow the range" "Half the candidates are removed."')
+      const explanation: VizExplanation = { heading, what, ...(opt('why') !== undefined ? { why: String(opt('why')) } : {}), ...(opt('key') !== undefined ? { key: String(opt('key')) } : {}) }
+      if (current < 0) openingExplain = explanation
+      else steps[current].explain = explanation
+      return
+    }
+    if (verb === 'motion') {
+      const ease = String(positional[0]?.value ?? opt('ease') ?? 'standard') as VizMotion['ease']
+      const duration = Number(opt('duration') ?? positional[1]?.value ?? 450)
+      const stagger = Number(opt('stagger') ?? 0)
+      const next: VizMotion = { duration, ease, stagger }
+      if (current < 0) sceneMotion = next
+      else steps[current].motion = next
       return
     }
     if (verb === 'canvas' || verb === 'narrow-canvas') {
@@ -424,6 +451,46 @@ export function compileScript(source: string): CompileResult {
       } else {
         push({ id: unique(`${id}Arrow`), type: 'arrow', from: [cx, tipY], to: on, head: 'end', tone } as VizElement, line)
       }
+      return
+    }
+
+    if (verb === 'tree' || verb === 'linked' || verb === 'flow') {
+      if (current >= 0) return err(line, 'Elements are declared before the first step.')
+      if (!id) return err(line, `${verb} needs a name and values=…`)
+      const values = strings(opt('values') ?? positional.slice(1).map((a) => a.value))
+      if (!Array.isArray(values) || !values.length) return err(line, `${verb} needs values=A,B,C`)
+      const x = Number(opt('x') ?? 320)
+      const y = Number(opt('y') ?? 70)
+      const tone = (opt('tone') as string | undefined) ?? 'ink'
+      const edges: [string, string][] = []
+      if (verb === 'tree') {
+        const gapX = Number(opt('gapX') ?? 120)
+        const gapY = Number(opt('gapY') ?? 90)
+        const r = Number(opt('r') ?? 24)
+        values.forEach((v, i) => {
+          const depth = Math.floor(Math.log2(i + 1))
+          const count = 2 ** depth
+          const column = i + 1 - count
+          push({ id: `${id}${i}`, type: 'node', cx: x + (column - (count - 1) / 2) * gapX, cy: y + depth * gapY, r, label: String(v), tone } as VizElement, line)
+          if (i > 0) edges.push([`${id}${Math.floor((i - 1) / 2)}`, `${id}${i}`])
+        })
+      } else if (verb === 'linked') {
+        const r = Number(opt('r') ?? 25)
+        const gap = Number(opt('gap') ?? 70)
+        values.forEach((v, i) => {
+          push({ id: `${id}${i}`, type: 'node', cx: x + i * (2 * r + gap), cy: y, r, label: String(v), tone } as VizElement, line)
+          if (i > 0) edges.push([`${id}${i - 1}`, `${id}${i}`])
+        })
+      } else {
+        const w = Number(opt('w') ?? 110)
+        const h = Number(opt('h') ?? 50)
+        const gap = Number(opt('gap') ?? 48)
+        values.forEach((v, i) => {
+          push({ id: `${id}${i}`, type: 'box', x: x + i * (w + gap), y, w, h, label: String(v), tone } as VizElement, line)
+          if (i > 0) edges.push([`${id}${i - 1}`, `${id}${i}`])
+        })
+      }
+      for (const [index, [from, to]] of edges.entries()) push({ id: unique(`${id}Edge${index}`), type: 'arrow', from, to, tone: 'muted', head: 'end' } as VizElement, line)
       return
     }
 
@@ -557,7 +624,7 @@ export function compileScript(source: string): CompileResult {
   })
 
   if (errors.length) return { spec: null, errors }
-  const spec: VizSpec = { version: 1, title, width, height, ...(narrow ? { narrow } : {}), ...(intro ? { intro } : {}), elements, steps }
+  const spec: VizSpec = { version: 1, title, width, height, ...(narrow ? { narrow } : {}), ...(intro ? { intro } : {}), ...(openingExplain ? { explain: openingExplain } : {}), ...(sceneMotion ? { motion: sceneMotion } : {}), elements, steps }
   const problems = validateVizSpec(spec)
   if (!problems.length) return { spec, errors: [] }
   return {
@@ -589,10 +656,14 @@ export function specToScript(spec: VizSpec): string {
   const out: string[] = [`title ${JSON.stringify(spec.title)}`, `canvas ${spec.width} ${spec.height}`]
   if (spec.narrow) out.push(`narrow-canvas ${spec.narrow.width} ${spec.narrow.height}${spec.narrow.below ? ` ${spec.narrow.below}` : ''}`)
   if (spec.intro) out.push(`intro ${JSON.stringify(spec.intro)}`)
+  if (spec.motion) out.push(`motion ${spec.motion.ease ?? 'standard'} duration=${spec.motion.duration ?? 450} stagger=${spec.motion.stagger ?? 0}`)
+  if (spec.explain) out.push(`explain ${JSON.stringify(spec.explain.heading)} ${JSON.stringify(spec.explain.what)}${spec.explain.why ? ` why=${JSON.stringify(spec.explain.why)}` : ''}${spec.explain.key ? ` key=${JSON.stringify(spec.explain.key)}` : ''}`)
   out.push('')
   for (const el of spec.elements) out.push(`${el.type} ${el.id} ${encodeProps(el as unknown as Record<string, unknown>)}`.trim())
   for (const step of spec.steps) {
     out.push('', `step ${JSON.stringify(step.caption)}`)
+    if (step.motion) out.push(`  motion ${step.motion.ease ?? 'standard'} duration=${step.motion.duration ?? 450} stagger=${step.motion.stagger ?? 0}`)
+    if (step.explain) out.push(`  explain ${JSON.stringify(step.explain.heading)} ${JSON.stringify(step.explain.what)}${step.explain.why ? ` why=${JSON.stringify(step.explain.why)}` : ''}${step.explain.key ? ` key=${JSON.stringify(step.explain.key)}` : ''}`)
     for (const p of step.patches) out.push(`  set ${p.id} ${encodeProps(p.set)}`)
   }
   return `${out.join('\n')}\n`
@@ -608,6 +679,8 @@ export const SCRIPT_REFERENCE: { group: string; items: { syntax: string; blurb: 
       { syntax: 'canvas 640 360', blurb: 'Drawing size in viewBox units.' },
       { syntax: 'narrow-canvas 360 640', blurb: 'Optional second canvas for phones.' },
       { syntax: 'intro "What the first frame shows"', blurb: 'Caption of frame 0.' },
+      { syntax: 'motion smooth duration=640 stagger=28', blurb: 'Shared choreography; override it inside any step.' },
+      { syntax: 'explain "Narrow the range" "Half is removed" why="…" key="O(log n)"', blurb: 'Structured teaching notes beside or below the canvas.' },
     ],
   },
   {
@@ -620,6 +693,9 @@ export const SCRIPT_REFERENCE: { group: string; items: { syntax: string; blurb: 
       { syntax: 'line w1 40,200 160,200 160,120', blurb: 'A polyline through x,y points.' },
       { syntax: 'array a x=48 y=120 cell=48 gap=10 values=3,9,14,21', blurb: 'Macro: a whole row (dir=col for a column) of boxes.' },
       { syntax: 'pointer lo on=a0 label=lo side=top', blurb: 'Macro: a label and an arrow aimed at an element.' },
+      { syntax: 'tree t x=320 y=60 values=A,B,C,D,E,F,G', blurb: 'Macro: a complete binary tree with connected nodes.' },
+      { syntax: 'linked n x=80 y=130 values=A,B,C', blurb: 'Macro: a linked list; reverse edges with set nEdge0 from=n1 to=n0.' },
+      { syntax: 'flow f x=48 y=100 values=Input,Process,Output', blurb: 'Macro: a connected process or request pipeline.' },
       { syntax: 'queue q 48 120 44 items=a,b,c cap=6', blurb: 'FIFO cells; stack, bits, grid, table, code, chart, gantt, gate, arc, loop work the same way.' },
       { syntax: 'chart c x=80 y=60 w=420 h=200 bars="Loops: 4 | accent, Recursion: 9"', blurb: 'Bars grow and shrink between steps.' },
     ],

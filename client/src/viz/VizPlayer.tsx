@@ -8,7 +8,7 @@
 
   The text alternative (every caption, in order) is always available.
 */
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { Icon } from '@/components/icon/Icon'
 import { cn } from '@/lib/utils'
 import type { VizSpec } from './schema'
@@ -59,7 +59,6 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   const [playing, setPlaying] = useState(false)
   // The shared lesson-animation speed (viz/speed.ts): steps and their glide scale with it.
   const [speed, setSpeed] = useVizSpeed()
-  const tweenMs = Math.round(Math.min(900, Math.max(160, TWEEN_MS / speed)))
   // Plays by itself whenever it comes into view (from the start again if it had
   // finished) and pauses off-screen; holds while focused by keyboard. Hovering
   // never holds it: the pointer usually rests over the figure as the page scrolls.
@@ -110,6 +109,13 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
     setI(cuedStep)
   }, [cuedStep])
   const frame = frames[cuedStep ?? (isStatic ? last : i)]!
+  const motion = (frame.index > 0 ? spec.steps[frame.index - 1]?.motion : undefined) ?? spec.motion
+  const tweenMs = Math.round(Math.min(1200, Math.max(160, (motion?.duration ?? TWEEN_MS) / speed)))
+  const explanation = (frame.index > 0 ? spec.steps[frame.index - 1]?.explain : spec.explain) ?? spec.explain
+  const motionStyle = {
+    '--viz-motion-ms': `${tweenMs}ms`,
+    '--viz-motion-ease': motion?.ease === 'smooth' ? 'cubic-bezier(0.65, 0, 0.35, 1)' : motion?.ease === 'snappy' ? 'cubic-bezier(0.16, 1, 0.3, 1)' : 'var(--ease-standard)',
+  } as CSSProperties
 
   // The frame actually drawn. When the step changes (and motion is allowed),
   // it glides from the previous frame to the target over TWEEN_MS via rAF;
@@ -133,7 +139,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
     const start = performance.now()
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / tweenMs)
-      const f = interpolateFrames(from, frame, t)
+      const f = interpolateFrames(from, frame, t, motion)
       shownRef.current = f
       setShown(f)
       if (t < 1) rafRef.current = requestAnimationFrame(tick)
@@ -203,7 +209,8 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   return (
     <figure
       ref={figRef}
-      className={cn('nxv', isStatic && 'nxv--static', (expanded || cover) && 'nxv--full', cover && 'nxv--cover')}
+      className={cn('nxv', isStatic && 'nxv--static', explanation && 'nxv--explained', (expanded || cover) && 'nxv--full', cover && 'nxv--cover')}
+      style={motionStyle}
       data-layout={layout}
       aria-roledescription={isStatic ? undefined : 'step-by-step diagram'}
       aria-label={spec.title}
@@ -211,8 +218,29 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
       onFocus={(e) => e.currentTarget.matches(':focus-visible, :has(:focus-visible)') && setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
-      <div className="nxv-stage">
-        <VizScene spec={spec} layout={layout} frames={frames} frame={cued?.spot?.length ? { ...shown, changed: cued.spot } : shown} sketch={sketch} titleId={`${uid}-t`} descId={`${uid}-d`} />
+      <div className="nxv-body">
+        <div className="nxv-stage">
+          <VizScene spec={spec} layout={layout} frames={frames} frame={cued?.spot?.length ? { ...shown, changed: cued.spot } : shown} sketch={sketch} titleId={`${uid}-t`} descId={`${uid}-d`} />
+        </div>
+        {explanation && (
+          <aside className="nxv-explain" aria-label="Explanation of this frame" key={frame.index}>
+            <span className="nxv-explain-kicker">Understand this frame</span>
+            <h3>{explanation.heading}</h3>
+            <p>{prose(explanation.what)}</p>
+            {explanation.why && (
+              <div className="nxv-explain-block">
+                <strong>Why this happens</strong>
+                <p>{prose(explanation.why)}</p>
+              </div>
+            )}
+            {explanation.key && (
+              <div className="nxv-explain-key">
+                <span>Key idea</span>
+                <p>{prose(explanation.key)}</p>
+              </div>
+            )}
+          </aside>
+        )}
       </div>
 
       {!isStatic && (

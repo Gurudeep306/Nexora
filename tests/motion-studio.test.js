@@ -153,6 +153,52 @@ step "Restore and retune the chart."
   valid(spec);
 });
 
+test('MotionScript: tree, linked-list and flow macros produce connected, valid geometry', () => {
+  const { spec, errors } = C.compileScript(`title "Structures"
+tree t x=320 y=50 values=A,B,C,D
+linked n x=70 y=250 values=X,Y,Z
+flow f x=30 y=310 w=90 h=40 gap=25 values=In,Out
+step "Follow the first tree edge."
+  highlight tEdge0 t1
+`);
+  assert.deepEqual(errors, []);
+  const t1 = spec.elements.find((e) => e.id === 't1');
+  assert.equal(t1.cy, 140, 'tree depth changes cy, not an unrelated y property');
+  assert.deepEqual(spec.elements.filter((e) => e.id.startsWith('tEdge')).map((e) => e.id), ['tEdge0', 'tEdge1', 'tEdge2']);
+  assert.deepEqual(spec.elements.find((e) => e.id === 'tEdge0').from, 't0');
+  assert.deepEqual(spec.elements.find((e) => e.id === 'nEdge0').to, 'n1');
+  assert.equal(spec.elements.find((e) => e.id === 'f0').label, 'In');
+  valid(spec);
+});
+
+test('MotionScript: scene and step motion/explanations survive the exact round-trip', () => {
+  const { spec, errors } = C.compileScript(`title "Explained"
+motion smooth duration=680 stagger=32
+explain "Opening" "The initial range is active." why="Sorted order matters." key="O(log n)"
+box a 20 20 40 40 label=A
+step "Move it."
+  motion snappy duration=520 stagger=24
+  explain "Glide" "The box moves right."
+  at a 120 20
+`);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(spec.motion, { duration: 680, ease: 'smooth', stagger: 32 });
+  assert.equal(spec.explain.heading, 'Opening');
+  assert.deepEqual(spec.steps[0].motion, { duration: 520, ease: 'snappy', stagger: 24 });
+  assert.equal(spec.steps[0].explain.what, 'The box moves right.');
+  const again = C.compileScript(C.specToScript(spec));
+  assert.deepEqual(again.errors, []);
+  assert.deepEqual(again.spec, spec);
+  const invalid = { ...spec, motion: { ...spec.motion, duration: 10 } };
+  assert.ok(S.validateVizSpec(invalid).some((message) => message.includes('motion')));
+});
+
+test('MotionScript: positional lines coerce to numeric point pairs', () => {
+  const { spec, errors } = C.compileScript('line route 10,20 80.5,30 120,90');
+  assert.deepEqual(errors, []);
+  assert.deepEqual(spec.elements[0].points, [[10, 20], [80.5, 30], [120, 90]]);
+});
+
 test('MotionScript: friendly errors carry the offending line', () => {
   const cases = [
     ['nope a 1', 'Unknown command'],
@@ -177,7 +223,8 @@ test('MotionScript: friendly errors carry the offending line', () => {
 });
 
 test('every template compiles, validates, and survives a script round-trip unchanged', () => {
-  assert.ok(T.TEMPLATES.length >= 8);
+  assert.equal(T.TEMPLATES.length, 49);
+  assert.equal(new Set(T.TEMPLATES.map((t) => t.id)).size, T.TEMPLATES.length, 'template ids are unique');
   for (const t of T.TEMPLATES) {
     const spec = T.templateSpec(t);
     valid(spec, t.id);

@@ -10,8 +10,9 @@ already ship and for everything made from now on.
 ```
  MotionScript (a few commands)          visual editing
  ─────────────────────────────          ──────────────────────────────
- title, canvas, array, pointer,         palette of 17 element types,
- box, node, arrow, step, set, …         inspector, nudge, highlight/dim
+ title, canvas, motion, explain,        palette of 17 element types,
+ array, tree, linked, flow, pointer,    inspector, nudge, highlight/dim,
+ box, node, arrow, step, set, …         per-frame teaching notes
                 │                                  │
                 ▼                                  ▼
         compileScript()  ────────►  studio/model.ts  (pure VizSpec transforms)
@@ -38,7 +39,7 @@ already ship and for everything made from now on.
 | --- | --- | --- |
 | Document model | `client/src/viz/studio/model.ts` | Pure spec transforms: defaults for all 17 types, add/duplicate/reorder/delete (deleting a node also deletes its arrows, loops and patches), step editing, and `updateElementAt` — the rule that a base edit changes the element while a step edit writes only the keys that differ from the previous frame. Also the inspector's field descriptors and their text ⇄ value parsers. |
 | Language | `client/src/viz/studio/script.ts` | `compileScript`: MotionScript → validated VizSpec, with errors reported against the offending line. `specToScript`: any scene (including every existing lesson scene) back into commands, so the language covers the whole library and a visually built scene teaches its own source. |
-| Studio | `client/src/viz/studio/StudioPage.tsx`, `studio.css`, `templates.ts` | Three panes (templates + palette + elements / canvas + transport + step / inspector + commands), undo/redo, debounced localStorage draft, a named local library, JSON and script import/export, live validation, and the real player as preview. |
+| Studio | `client/src/viz/studio/StudioPage.tsx`, `studio.css`, `templates.ts`, `catalog.ts` | Three panes (templates + palette + elements / canvas + transport + step / inspector + commands), undo/redo, debounced localStorage draft, a named local library, JSON and script import/export, live validation, and the real player as preview. The searchable, category-filtered library contains 49 editable starting points spanning algorithms, trees, graphs, data structures, operating systems, compilers, programming, networks, databases, math/AI, product flows, analytics and digital logic. |
 
 Everything in the model and the language is pure and dependency-free, and
 `tests/motion-studio.test.js` runs those exact modules in Node (type-stripped,
@@ -52,10 +53,13 @@ real lesson scene.
 ```
 title "Linear search"                       # scene: title, canvas, narrow-canvas, intro
 canvas 640 280
+motion smooth duration=680 stagger=32
 intro "Looking for 14."
+explain "Start with the full array" "Every element is still a candidate." key="A linear scan takes O(n) time."
 array a x=48 y=110 cell=52 gap=12 values=9,3,21,14,7     # macro: five boxes
 pointer i on=a0 label=i                   # macro: a label plus an arrow that follows it
 step "9 is not 14."                       # everything after a step belongs to it
+  explain "Check one candidate" "The first cell is highlighted." why="Search proceeds from left to right."
   highlight a0
 step "Move to 3."
   restore a0
@@ -69,6 +73,17 @@ step "Move to 3."
   Values may be numbers, quoted strings, booleans, JSON arrays/objects, or
   shorthand lists (`items=a,b,c`, `bars="A: 3, B: 7"`, `highlight=0,2`,
   `rows="h1|h2;a|b"`, `labels=8,4,2,1`, `from=10,20` or `from=nodeId`).
+- **Macros**: `array`, `pointer`, `tree`, `linked` and `flow` expand into ordinary
+  editable elements. Trees generate deterministic node/edge ids (`t0`, `tEdge0`,
+  …), linked lists generate connected nodes, and flows generate connected boxes.
+- **Choreography**: `motion smooth duration=680 stagger=32` sets the scene default;
+  the same command inside a step overrides it. `standard`, `smooth` and `snappy`
+  are calm easing presets (160–1200 ms, stagger 0–120 ms). There is deliberately
+  no bounce or spring overshoot in educational geometry.
+- **Explanations**: `explain "Heading" "What changed" why="…" key="…"` before the
+  first step describes the opening; inside a step it describes that transition.
+  The player places the notes beside the canvas on wide screens and below it on
+  smaller screens. Captions remain the concise text alternative.
 - **Steps**: `step "caption"` then `set id key=value …`, `tone/fill ids value`,
   `highlight ids [tone=…]`, `dim ids`, `restore ids`, `at id x y`,
   `move id dx dy`, `swap a b`, `show/hide ids`, `label id "text"` (on a `text`
