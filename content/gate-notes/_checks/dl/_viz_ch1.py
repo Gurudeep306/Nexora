@@ -728,12 +728,12 @@ def format_design():
     assert (i, f) == (7, 7)
     mn, mx, res, cnt = nl.fixed_range(i, f)
     assert mx == F(16383, 128) and res == F(1, 128)
-    els = [text("head", 280, 22, "Design: store 0…100 with steps of at most 0.01", anchor="middle", size=17, weight="bold"),
-           text("req1", 40, 70, "", size=17, mono=True),
-           text("req2", 40, 104, "", size=17, mono=True),
-           text("res1", 40, 150, "", size=16),
-           text("res2", 40, 182, "", size=16),
-           text("ans", 280, 232, "", anchor="middle", size=18, mono=True, weight="bold", tone="success")]
+    els = [N(text("head", 280, 22, "Design: store 0…100 with steps of at most 0.01", anchor="middle", size=17, weight="bold"), x=180, y=36, size=16),
+           N(text("req1", 40, 70, "", size=17, mono=True), x=12, y=88, size=14),
+           N(text("req2", 40, 104, "", size=17, mono=True), x=12, y=118, size=14),
+           N(text("res1", 40, 150, "", size=16), x=12, y=160, size=15),
+           N(text("res2", 40, 182, "", size=16), x=12, y=196, size=15),
+           N(text("ans", 280, 232, "", anchor="middle", size=18, mono=True, weight="bold", tone="success"), x=180, y=262, size=15)]
     steps = [
         step(f"Resolution first: the step is 2⁻ᶠ, so we need 2⁻ᶠ ≤ 0.01. 2⁻⁶ = 0.015625 is too coarse; 2⁻⁷ = 0.0078125 works. So f = 7 fraction bits.",
              ("req1", {"text": "need 2⁻ᶠ ≤ 0.01:  2⁻⁶ = 0.015625 ✗"}),
@@ -742,12 +742,12 @@ def format_design():
              ("req2", {"text": "need 2ⁱ − 2⁻⁷ ≥ 100:  2⁶ − 2⁻⁷ ✗"}),
              ("res2", {"text": "→ i = 7, max 2⁷ − 2⁻⁷ = 127.9921875", "tone": "subject"})),
         step("The word is i + f = 14 bits, format 7.7: it holds 0 to 127.9921875 in steps of 0.0078125, with 2¹⁴ = 16384 values. Nothing smaller meets both requirements.",
-             ("ans", {"text": "14-bit unsigned 7.7 fixed point  (2¹⁴ = 16384 values)"})),
+             ("ans", {"text": "14-bit unsigned 7.7 fixed point (2¹⁴ = 16384 values)"})),
     ]
     assert i + f == 14 and cnt == 16384
     return spec("Choosing i and f for a sensor spec", 560, 260,
                 "A design worksheet: given a required maximum of 100 and a required resolution of 0.01, pick the fraction bits first, then the integer bits, then the word length.",
-                els, steps)
+                els, steps, narrow=(360, 310))
 
 
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
@@ -935,19 +935,22 @@ def arithmetic_shift():
     assert (x, a, l, sl, over) == ("11111001", "11111100", "01111100", "11110010", False)
     assert nl.from_twos(a) == -4 and int(l, 2) == 124 and nl.from_twos(sl) == -14
     cell, x0 = 50, 110
-    els = [text("head", 280, 22, "Shifting −7 (8 bits): arithmetic vs logical", anchor="middle", size=17, weight="bold"),
-           {"id": "x", "type": "bits", "x": x0, "y": 52, "bits": x, "cell": cell},
-           text("xl", x0 - 10, 77, "x", anchor="end", size=16, mono=True),
-           text("xv", x0 + 8 * cell + 10, 77, "−7", size=16, mono=True),
-           {"id": "a", "type": "bits", "x": x0, "y": 122, "bits": a, "cell": cell, "hidden": True, "highlight": [0]},
-           text("al", x0 - 10, 147, "asr", anchor="end", size=15, mono=True, hidden=True),
-           text("av", x0 + 8 * cell + 10, 147, "−4", size=16, mono=True, hidden=True, tone="success"),
-           {"id": "l", "type": "bits", "x": x0, "y": 192, "bits": l, "cell": cell, "hidden": True, "highlight": [0]},
-           text("ll", x0 - 10, 217, "lsr", anchor="end", size=15, mono=True, hidden=True),
-           text("lv", x0 + 8 * cell + 10, 217, "124", size=16, mono=True, hidden=True, tone="danger"),
-           {"id": "s", "type": "bits", "x": x0, "y": 262, "bits": sl, "cell": cell, "hidden": True, "highlight": [7]},
-           text("sl", x0 - 10, 287, "asl", anchor="end", size=15, mono=True, hidden=True),
-           text("sv", x0 + 8 * cell + 10, 287, "−14", size=16, mono=True, hidden=True, tone="success")]
+    # Phone: narrower cells; each row's name and value sit just above it.
+    nc, nx0 = 34, 44
+    ny = [70 + 70 * k for k in range(4)]
+    def row(id_, bits_, y, ky, name, value, hidden, hl, vtone=None):
+        out = [N({"id": id_, "type": "bits", "x": x0, "y": y, "bits": bits_, "cell": cell, **({"hidden": True} if hidden else {}), **({"highlight": hl} if hl else {})},
+                 x=nx0, y=ny[ky], cell=nc),
+               N(text(id_ + "l" if id_ != "x" else "xl", x0 - 10, y + 25, name, anchor="end", size=16 if id_ == "x" else 15, mono=True, **({"hidden": True} if hidden else {})),
+                 x=nx0, y=ny[ky] - 12, anchor="start", size=14),
+               N(text(id_ + "v", x0 + 8 * cell + 10, y + 25, value, size=16, mono=True, **({"hidden": True} if hidden else {}), **({"tone": vtone} if vtone else {})),
+                 x=nx0 + 8 * nc, y=ny[ky] - 12, anchor="end", size=14)]
+        return out
+    els = [N(text("head", 280, 22, "Shifting −7 (8 bits): arithmetic vs logical", anchor="middle", size=17, weight="bold"), x=180, y=26, size=16),
+           *row("x", x, 52, 0, "x", "−7", False, None),
+           *row("a", a, 122, 1, "asr", "−4", True, [0], "success"),
+           *row("l", l, 192, 2, "lsr", "124", True, [0], "danger"),
+           *row("s", sl, 262, 3, "asl", "−14", True, [7], "success")]
     steps = [
         step("Arithmetic shift right: every bit moves one place right, the last bit falls off, and the sign bit is copied into the empty top place. 11111001 → 11111100 = −4.",
              ("a", {"hidden": False}), ("al", {"hidden": False}), ("av", {"hidden": False})),
@@ -959,7 +962,7 @@ def arithmetic_shift():
              ("s", {"hidden": False}), ("sl", {"hidden": False}), ("sv", {"hidden": False})),
     ]
     return spec("Arithmetic and logical shifts", 560, 330,
-                "The 8-bit pattern of −7, 11111001. Shifted copies will appear underneath.", els, steps)
+                "The 8-bit pattern of −7, 11111001. Shifted copies will appear underneath.", els, steps, narrow=(360, 340))
 
 
 # ── Lesson 5 ────────────────────────────────────────────────────────────────
@@ -1059,17 +1062,25 @@ def hamming_74_venn():
     assert w == "0110011" and syn == 6 and (s4, s2, s1) == (1, 1, 0)
     C = {"p1": (210, 150), "p2": (330, 150), "p4": (270, 250)}
     R = 100
-    els = [text("head", 270, 22, "Hamming (7,4): three parity circles", anchor="middle", size=17, weight="bold")]
+    K = 0.66  # phone: the same picture, scaled about its centre
+
+    def tx(x):
+        return round(180 + (x - 270) * K, 1)
+
+    def ty(y):
+        return round(46 + (y - 50) * K, 1)
+    els = [N(text("head", 270, 22, "Hamming (7,4): three parity circles", anchor="middle", size=17, weight="bold"), x=180, y=22, size=16)]
     for name, (x, y) in C.items():
-        els.append({"id": name, "type": "circle", "cx": x, "cy": y, "r": R, "tone": "info"})
-    els += [text("lp1", 120, 70, "circle 1", size=15, tone="info"), text("lp2", 380, 70, "circle 2", size=15, tone="info"),
-            text("lp4", 300, 368, "circle 4", size=15, tone="info")]
+        els.append(N({"id": name, "type": "circle", "cx": x, "cy": y, "r": R, "tone": "info"}, cx=tx(x), cy=ty(y), r=round(R * K, 1)))
+    els += [N(text("lp1", 120, 70, "circle 1", size=15, tone="info"), x=14, y=ty(70), size=13),
+            N(text("lp2", 380, 70, "circle 2", size=15, tone="info"), x=346, y=ty(70), anchor="end", size=13),
+            N(text("lp4", 300, 368, "circle 4", size=15, tone="info"), x=tx(300) + 30, y=ty(368) + 4, size=13)]
     pos = {7: (270, 192), 3: (270, 110), 5: (220, 228), 6: (320, 228), 1: (160, 130), 2: (380, 130), 4: (270, 302)}
     for p, (x, y) in pos.items():
-        els.append(box(f"b{p}", x - 22, y - 16, 44, 32, "?" if p in (1, 2, 4) else w[p - 1], mono=True, size=17,
-                       tone="ink" if p in (3, 5, 6, 7) else "muted"))
-        els.append(text(f"n{p}", x, y + 26, f"pos {p}", anchor="middle", size=12, tone="muted"))
-    els.append(text("info", 270, 400, "data 1011 in positions 3, 5, 6, 7", anchor="middle", size=16, mono=True))
+        els.append(N(box(f"b{p}", x - 22, y - 16, 44, 32, "?" if p in (1, 2, 4) else w[p - 1], mono=True, size=17,
+                         tone="ink" if p in (3, 5, 6, 7) else "muted"), x=tx(x) - 16, y=ty(y) - 13, w=32, h=26, size=15))
+        els.append(N(text(f"n{p}", x, y + 26, f"pos {p}", anchor="middle", size=12, tone="muted"), x=tx(x), y=ty(y) + 21, size=11))
+    els.append(N(text("info", 270, 400, "data 1011 in positions 3, 5, 6, 7", anchor="middle", size=16, mono=True), x=180, y=ty(400) + 12, size=14))
     steps = [
         step("Each parity bit makes its circle hold an even number of 1s. Circle 1 holds positions 3, 5, 7 = 1, 0, 1: two 1s already, so p1 = 0.",
              ("b1", {"label": w[0], "tone": "success"}), ("p1", {"fill": "info"})),
@@ -1086,7 +1097,7 @@ def hamming_74_venn():
     ]
     return spec("Hamming (7,4) as three overlapping parity circles", 540, 420,
                 "Three overlapping circles named 1, 2 and 4. The seven regions hold bit positions 1 to 7: position 7 is in all three circles, 3 in circles 1 and 2, 5 in circles 1 and 4, 6 in circles 2 and 4, and 1, 2, 4 each in one circle only. The data bits 1, 0, 1, 1 sit in positions 3, 5, 6, 7.",
-                els, steps)
+                els, steps, narrow=(360, 340))
 
 
 @scene
@@ -1095,17 +1106,19 @@ def bcd_vs_binary():
     bcd = nl.bcd(n).replace(" ", "")
     bn = nl.to_base(n, 2)
     assert bcd == "01011001" and bn == "111011" and int(bcd, 2) == 89
-    els = [text("head", 280, 22, "59 in BCD and in pure binary", anchor="middle", size=17, weight="bold"),
-           text("t1", 30, 66, "BCD (8 bits)", size=15, tone="muted"),
-           {"id": "bcd", "type": "bits", "x": 150, "y": 46, "bits": bcd, "cell": 44, "below": ["8", "4", "2", "1", "8", "4", "2", "1"]},
-           text("d5", 150 + 88, 126, "digit 5", anchor="middle", size=15, tone="subject"),
-           text("d9", 150 + 264, 126, "digit 9", anchor="middle", size=15, tone="subject"),
-           text("t2", 30, 176, "binary (6 bits)", size=15, tone="muted"),
-           {"id": "bin", "type": "bits", "x": 238, "y": 156, "bits": bn, "cell": 44, "below": ["32", "16", "8", "4", "2", "1"]},
-           text("note", 280, 250, "read as binary, the BCD pattern 0101 1001 would be 89, not 59", anchor="middle", size=15, tone="danger")]
+    # Phone: each row's name above it, narrower cells, the binary row right-aligned under the BCD one.
+    nc, nx = 36, 36
+    els = [N(text("head", 280, 22, "59 in BCD and in pure binary", anchor="middle", size=17, weight="bold"), x=180, y=22, size=16),
+           N(text("t1", 30, 66, "BCD (8 bits)", size=15, tone="muted"), x=nx, y=56, size=14),
+           N({"id": "bcd", "type": "bits", "x": 150, "y": 46, "bits": bcd, "cell": 44, "below": ["8", "4", "2", "1", "8", "4", "2", "1"]}, x=nx, y=70, cell=nc),
+           N(text("d5", 150 + 88, 126, "digit 5", anchor="middle", size=15, tone="subject"), x=nx + 2 * nc, y=144, size=14),
+           N(text("d9", 150 + 264, 126, "digit 9", anchor="middle", size=15, tone="subject"), x=nx + 6 * nc, y=144, size=14),
+           N(text("t2", 30, 176, "binary (6 bits)", size=15, tone="muted"), x=nx, y=184, size=14),
+           N({"id": "bin", "type": "bits", "x": 238, "y": 156, "bits": bn, "cell": 44, "below": ["32", "16", "8", "4", "2", "1"]}, x=nx + 2 * nc, y=198, cell=nc),
+           N(text("note", 280, 250, "read as binary, the BCD pattern 0101 1001 would be 89, not 59", anchor="middle", size=15, tone="danger"), x=180, y=282, size=14)]
     return spec("BCD versus binary", 560, 270,
                 "Top: 59 in BCD, two 4-bit groups 0101 (5) and 1001 (9), each with weights 8 4 2 1. Bottom: 59 in pure binary, 111011, six bits with weights 32 to 1. BCD spends 8 bits where binary needs 6, and reading the BCD pattern as plain binary gives 89.",
-                els, [])
+                els, [], narrow=(360, 310))
 
 
 @scene
@@ -1128,23 +1141,28 @@ def bcd_pack():
     packed = "".join(nibbles)
     assert packed == "01011001" and nl.bcd(n).replace(" ", "") == packed
     cell, x0 = 44, 150
-    els = [text("head", 280, 22, "Packing 59 into BCD, one digit per 4-bit box", anchor="middle", size=17, weight="bold")]
+    # Phone: narrower cells, the 16 patterns in four rows of four, each line of text on its own.
+    nc, nx0 = 34, 82
+    els = [N(text("head", 280, 22, "Packing 59 into BCD, one digit per 4-bit box", anchor="middle", size=17, weight="bold"), x=180, y=30, size=15)]
     for i, d in enumerate(digits):
-        els.append(box(f"d{i}", x0 + i * 4 * cell + 30, 52, 60, 40, str(d), size=24, hidden=True))
+        els.append(N(box(f"d{i}", x0 + i * 4 * cell + 30, 52, 60, 40, str(d), size=24, hidden=True), x=nx0 + i * 4 * nc + 40, y=60, w=56, h=38, size=22))
         els.append(arrow(f"da{i}", f"d{i}", f"n{i}", tone="subject", hidden=True))
     for i in range(2):
-        els.append({"id": f"n{i}", "type": "bits", "x": x0 + i * 4 * cell, "y": 140, "bits": "????", "cell": cell, "below": ["8", "4", "2", "1"]})
-    els.append(text("dec", x0 - 12, 78, "decimal", anchor="end", size=15, tone="muted", hidden=True))
-    els.append(text("bcdl", x0 - 12, 168, "BCD", anchor="end", size=15, tone="muted", hidden=True))
-    els.append(text("note", 280, 226, "", anchor="middle", size=16, mono=True))
+        els.append(N({"id": f"n{i}", "type": "bits", "x": x0 + i * 4 * cell, "y": 140, "bits": "????", "cell": cell, "below": ["8", "4", "2", "1"]}, x=nx0 + i * 4 * nc, y=136, cell=nc))
+    els.append(N(text("dec", x0 - 12, 78, "decimal", anchor="end", size=15, tone="muted", hidden=True), x=nx0 + 32, y=79, size=13))
+    els.append(N(text("bcdl", x0 - 12, 168, "BCD", anchor="end", size=15, tone="muted", hidden=True), x=nx0 - 8, y=153, size=13))
+    els.append(N(text("note", 280, 226, "", anchor="middle", size=16, mono=True), x=180, y=214, size=13))
     # validity strip: all 16 nibbles in two rows of 8, 0-9 valid, 10-15 invalid
     vx, vw, vgap = 14, 52, 8
-    els.append(text("vt", 255, 244, "All 16 four-bit patterns: which are valid BCD digits?", anchor="middle", size=16, tone="muted"))
+    nvw, nvgap = 76, 8
+    els.append(N(text("vt", 255, 244, "All 16 four-bit patterns: which are valid BCD digits?", anchor="middle", size=16, tone="muted"), x=180, y=248, size=14))
     for p in range(16):
         valid = p <= 9
         row, col = divmod(p, 8)
-        els.append(box(f"v{p}", vx + col * (vw + vgap), 258 + row * 40, vw, 32, nl.to_base(p, 2, 4), mono=True, size=22,
-                       tone="ink" if valid else "muted", fill="none" if valid else "danger", hidden=True))
+        nrow, ncol = divmod(p, 4)
+        els.append(N(box(f"v{p}", vx + col * (vw + vgap), 258 + row * 40, vw, 32, nl.to_base(p, 2, 4), mono=True, size=22,
+                         tone="ink" if valid else "muted", fill="none" if valid else "danger", hidden=True),
+                     x=14 + ncol * (nvw + nvgap), y=280 + nrow * 38, w=nvw, h=30, size=17))
     steps = [
         step("The decimal number 59 has two digits: 5 and 9.", ("d0", {"hidden": False}), ("d1", {"hidden": False}), ("dec", {"hidden": False})),
         step("Digit 5 goes into its own 4-bit box as 0101 (5 = 4 + 1), with weights 8 4 2 1 shown above each bit.",
@@ -1158,7 +1176,7 @@ def bcd_pack():
     ]
     return spec("Packing a decimal number into BCD nibbles", 560, 360,
                 "The decimal number 59 will be packed into two 4-bit BCD boxes, one per digit. Below, all sixteen 4-bit patterns will be revealed and marked valid or invalid.",
-                els, steps)
+                els, steps, narrow=(360, 440))
 
 
 @scene
@@ -1200,12 +1218,14 @@ def parity_detect():
     assert w == "11010010" and w.count("1") % 2 == 0
     assert one.count("1") % 2 == 1 and two.count("1") % 2 == 0
     cell, x0 = 46, 120
-    els = [text("head", 280, 22, "One parity bit: odd errors caught, even errors missed", anchor="middle", size=16, weight="bold"),
-           {"id": "w", "type": "bits", "x": x0, "y": 60, "bits": w, "cell": cell},
-           text("wl", x0 - 12, 88, "sent", anchor="end", size=15, tone="muted"),
-           {"id": "r", "type": "bits", "x": x0, "y": 150, "bits": "????????", "cell": cell},
-           text("rl", x0 - 12, 178, "received", anchor="end", size=15, tone="muted"),
-           text("verdict", 280, 232, "", anchor="middle", size=17, weight="bold")]
+    nc, nx0 = 38, 28  # phone: narrower cells, each row's name above it
+    els = [text("head", 280, 22, "One parity bit: odd errors caught, even errors missed", anchor="middle", size=16, weight="bold", only="wide"),
+           text("headn", 180, 22, "Odd errors caught, even missed", anchor="middle", size=16, weight="bold", only="narrow"),
+           N({"id": "w", "type": "bits", "x": x0, "y": 60, "bits": w, "cell": cell}, x=nx0, y=70, cell=nc),
+           N(text("wl", x0 - 12, 88, "sent", anchor="end", size=15, tone="muted"), x=nx0, y=58, anchor="start", size=14),
+           N({"id": "r", "type": "bits", "x": x0, "y": 150, "bits": "????????", "cell": cell}, x=nx0, y=152, cell=nc),
+           N(text("rl", x0 - 12, 178, "received", anchor="end", size=15, tone="muted"), x=nx0, y=140, anchor="start", size=14),
+           N(text("verdict", 280, 232, "", anchor="middle", size=17, weight="bold"), x=180, y=232, size=15)]
     steps = [
         step(f"Data {data} has four 1s — already even — so the even-parity bit is {p}. The sent word is {w}: an even number of 1s overall.",
              ("w", {"highlight": [0, 1, 2, 3, 4, 5, 6, 7]}),),
@@ -1220,7 +1240,7 @@ def parity_detect():
     ]
     return spec("Parity detects odd errors, misses even ones", 560, 270,
                 "A sent 8-bit word with even parity, 11010010. One flipped bit will be shown to be caught, then two flipped bits to be missed.",
-                els, steps)
+                els, steps, narrow=(360, 260))
 
 
 # ── Writer ──────────────────────────────────────────────────────────────────

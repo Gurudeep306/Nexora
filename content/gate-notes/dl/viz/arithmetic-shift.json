@@ -3,6 +3,10 @@
  "title": "Arithmetic and logical shifts",
  "width": 560,
  "height": 330,
+ "narrow": {
+  "width": 360,
+  "height": 340
+ },
  "intro": "The 8-bit pattern of −7, 11111001. Shifted copies will appear underneath.",
  "elements": [
   {
@@ -13,7 +17,12 @@
    "text": "Shifting −7 (8 bits): arithmetic vs logical",
    "anchor": "middle",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 26,
+    "size": 16
+   }
   },
   {
    "id": "x",
@@ -21,7 +30,12 @@
    "x": 110,
    "y": 52,
    "bits": "11111001",
-   "cell": 50
+   "cell": 50,
+   "narrow": {
+    "x": 44,
+    "y": 70,
+    "cell": 34
+   }
   },
   {
    "id": "xl",
@@ -31,7 +45,13 @@
    "text": "x",
    "anchor": "end",
    "size": 16,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 44,
+    "y": 58,
+    "anchor": "start",
+    "size": 14
+   }
   },
   {
    "id": "xv",
@@ -40,7 +60,13 @@
    "y": 77,
    "text": "−7",
    "size": 16,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 316,
+    "y": 58,
+    "anchor": "end",
+    "size": 14
+   }
   },
   {
    "id": "a",
@@ -52,7 +78,12 @@
    "hidden": true,
    "highlight": [
     0
-   ]
+   ],
+   "narrow": {
+    "x": 44,
+    "y": 140,
+    "cell": 34
+   }
   },
   {
    "id": "al",
@@ -63,7 +94,13 @@
    "anchor": "end",
    "size": 15,
    "mono": true,
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 44,
+    "y": 128,
+    "anchor": "start",
+    "size": 14
+   }
   },
   {
    "id": "av",
@@ -74,7 +111,13 @@
    "size": 16,
    "mono": true,
    "hidden": true,
-   "tone": "success"
+   "tone": "success",
+   "narrow": {
+    "x": 316,
+    "y": 128,
+    "anchor": "end",
+    "size": 14
+   }
   },
   {
    "id": "l",
@@ -86,7 +129,12 @@
    "hidden": true,
    "highlight": [
     0
-   ]
+   ],
+   "narrow": {
+    "x": 44,
+    "y": 210,
+    "cell": 34
+   }
   },
   {
    "id": "ll",
@@ -97,7 +145,13 @@
    "anchor": "end",
    "size": 15,
    "mono": true,
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 44,
+    "y": 198,
+    "anchor": "start",
+    "size": 14
+   }
   },
   {
    "id": "lv",
@@ -108,7 +162,13 @@
    "size": 16,
    "mono": true,
    "hidden": true,
-   "tone": "danger"
+   "tone": "danger",
+   "narrow": {
+    "x": 316,
+    "y": 198,
+    "anchor": "end",
+    "size": 14
+   }
   },
   {
    "id": "s",
@@ -120,7 +180,12 @@
    "hidden": true,
    "highlight": [
     7
-   ]
+   ],
+   "narrow": {
+    "x": 44,
+    "y": 280,
+    "cell": 34
+   }
   },
   {
    "id": "sl",
@@ -131,7 +196,13 @@
    "anchor": "end",
    "size": 15,
    "mono": true,
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 44,
+    "y": 268,
+    "anchor": "start",
+    "size": 14
+   }
   },
   {
    "id": "sv",
@@ -142,7 +213,13 @@
    "size": 16,
    "mono": true,
    "hidden": true,
-   "tone": "success"
+   "tone": "success",
+   "narrow": {
+    "x": 316,
+    "y": 268,
+    "anchor": "end",
+    "size": 14
+   }
   }
  ],
  "steps": [

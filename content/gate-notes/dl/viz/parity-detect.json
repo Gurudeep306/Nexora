@@ -3,6 +3,10 @@
  "title": "Parity detects odd errors, misses even ones",
  "width": 560,
  "height": 270,
+ "narrow": {
+  "width": 360,
+  "height": 260
+ },
  "intro": "A sent 8-bit word with even parity, 11010010. One flipped bit will be shown to be caught, then two flipped bits to be missed.",
  "elements": [
   {
@@ -13,7 +17,19 @@
    "text": "One parity bit: odd errors caught, even errors missed",
    "anchor": "middle",
    "size": 16,
-   "weight": "bold"
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180,
+   "y": 22,
+   "text": "Odd errors caught, even missed",
+   "anchor": "middle",
+   "size": 16,
+   "weight": "bold",
+   "only": "narrow"
   },
   {
    "id": "w",
@@ -21,7 +37,12 @@
    "x": 120,
    "y": 60,
    "bits": "11010010",
-   "cell": 46
+   "cell": 46,
+   "narrow": {
+    "x": 28,
+    "y": 70,
+    "cell": 38
+   }
   },
   {
    "id": "wl",
@@ -31,7 +52,13 @@
    "text": "sent",
    "anchor": "end",
    "size": 15,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 28,
+    "y": 58,
+    "anchor": "start",
+    "size": 14
+   }
   },
   {
    "id": "r",
@@ -39,7 +66,12 @@
    "x": 120,
    "y": 150,
    "bits": "????????",
-   "cell": 46
+   "cell": 46,
+   "narrow": {
+    "x": 28,
+    "y": 152,
+    "cell": 38
+   }
   },
   {
    "id": "rl",
@@ -49,7 +81,13 @@
    "text": "received",
    "anchor": "end",
    "size": 15,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 28,
+    "y": 140,
+    "anchor": "start",
+    "size": 14
+   }
   },
   {
    "id": "verdict",
@@ -59,7 +97,12 @@
    "text": "",
    "anchor": "middle",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 232,
+    "size": 15
+   }
   }
  ],
  "steps": [

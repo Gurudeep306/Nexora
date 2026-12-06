@@ -3,6 +3,10 @@
  "title": "Hamming (7,4) as three overlapping parity circles",
  "width": 540,
  "height": 420,
+ "narrow": {
+  "width": 360,
+  "height": 340
+ },
  "intro": "Three overlapping circles named 1, 2 and 4. The seven regions hold bit positions 1 to 7: position 7 is in all three circles, 3 in circles 1 and 2, 5 in circles 1 and 4, 6 in circles 2 and 4, and 1, 2, 4 each in one circle only. The data bits 1, 0, 1, 1 sit in positions 3, 5, 6, 7.",
  "elements": [
   {
@@ -13,7 +17,12 @@
    "text": "Hamming (7,4): three parity circles",
    "anchor": "middle",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 22,
+    "size": 16
+   }
   },
   {
    "id": "p1",
@@ -21,7 +30,12 @@
    "cx": 210,
    "cy": 150,
    "r": 100,
-   "tone": "info"
+   "tone": "info",
+   "narrow": {
+    "cx": 140.4,
+    "cy": 112.0,
+    "r": 66.0
+   }
   },
   {
    "id": "p2",
@@ -29,7 +43,12 @@
    "cx": 330,
    "cy": 150,
    "r": 100,
-   "tone": "info"
+   "tone": "info",
+   "narrow": {
+    "cx": 219.6,
+    "cy": 112.0,
+    "r": 66.0
+   }
   },
   {
    "id": "p4",
@@ -37,7 +56,12 @@
    "cx": 270,
    "cy": 250,
    "r": 100,
-   "tone": "info"
+   "tone": "info",
+   "narrow": {
+    "cx": 180.0,
+    "cy": 178.0,
+    "r": 66.0
+   }
   },
   {
    "id": "lp1",
@@ -46,7 +70,12 @@
    "y": 70,
    "text": "circle 1",
    "size": 15,
-   "tone": "info"
+   "tone": "info",
+   "narrow": {
+    "x": 14,
+    "y": 59.2,
+    "size": 13
+   }
   },
   {
    "id": "lp2",
@@ -55,7 +84,13 @@
    "y": 70,
    "text": "circle 2",
    "size": 15,
-   "tone": "info"
+   "tone": "info",
+   "narrow": {
+    "x": 346,
+    "y": 59.2,
+    "anchor": "end",
+    "size": 13
+   }
   },
   {
    "id": "lp4",
@@ -64,7 +99,12 @@
    "y": 368,
    "text": "circle 4",
    "size": 15,
-   "tone": "info"
+   "tone": "info",
+   "narrow": {
+    "x": 229.8,
+    "y": 259.9,
+    "size": 13
+   }
   },
   {
    "id": "b7",
@@ -76,7 +116,14 @@
    "mono": true,
    "size": 17,
    "tone": "ink",
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 164.0,
+    "y": 126.69999999999999,
+    "w": 32,
+    "h": 26,
+    "size": 15
+   }
   },
   {
    "id": "n7",
@@ -86,7 +133,12 @@
    "text": "pos 7",
    "anchor": "middle",
    "size": 12,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 180.0,
+    "y": 160.7,
+    "size": 11
+   }
   },
   {
    "id": "b3",
@@ -98,7 +150,14 @@
    "mono": true,
    "size": 17,
    "tone": "ink",
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 164.0,
+    "y": 72.6,
+    "w": 32,
+    "h": 26,
+    "size": 15
+   }
   },
   {
    "id": "n3",
@@ -108,7 +167,12 @@
    "text": "pos 3",
    "anchor": "middle",
    "size": 12,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 180.0,
+    "y": 106.6,
+    "size": 11
+   }
   },
   {
    "id": "b5",
@@ -120,7 +184,14 @@
    "mono": true,
    "size": 17,
    "tone": "ink",
-   "label": "0"
+   "label": "0",
+   "narrow": {
+    "x": 131.0,
+    "y": 150.5,
+    "w": 32,
+    "h": 26,
+    "size": 15
+   }
   },
   {
    "id": "n5",
@@ -130,7 +201,12 @@
    "text": "pos 5",
    "anchor": "middle",
    "size": 12,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 147.0,
+    "y": 184.5,
+    "size": 11
+   }
   },
   {
    "id": "b6",
@@ -142,7 +218,14 @@
    "mono": true,
    "size": 17,
    "tone": "ink",
-   "label": "1"
+   "label": "1",
+   "narrow": {
+    "x": 197.0,
+    "y": 150.5,
+    "w": 32,
+    "h": 26,
+    "size": 15
+   }
   },
   {
    "id": "n6",
@@ -152,7 +235,12 @@
    "text": "pos 6",
    "anchor": "middle",
    "size": 12,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 213.0,
+    "y": 184.5,
+    "size": 11
+   }
   },
   {
    "id": "b1",
@@ -164,7 +252,14 @@
    "mono": true,
    "size": 17,
    "tone": "muted",
-   "label": "?"
+   "label": "?",
+   "narrow": {
+    "x": 91.4,
+    "y": 85.8,
+    "w": 32,
+    "h": 26,
+    "size": 15
+   }
   },
   {
    "id": "n1",
@@ -174,7 +269,12 @@
    "text": "pos 1",
    "anchor": "middle",
    "size": 12,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 107.4,
+    "y": 119.8,
+    "size": 11
+   }
   },
   {
    "id": "b2",
@@ -186,7 +286,14 @@
    "mono": true,
    "size": 17,
    "tone": "muted",
-   "label": "?"
+   "label": "?",
+   "narrow": {
+    "x": 236.6,
+    "y": 85.8,
+    "w": 32,
+    "h": 26,
+    "size": 15
+   }
   },
   {
    "id": "n2",
@@ -196,7 +303,12 @@
    "text": "pos 2",
    "anchor": "middle",
    "size": 12,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 252.6,
+    "y": 119.8,
+    "size": 11
+   }
   },
   {
    "id": "b4",
@@ -208,7 +320,14 @@
    "mono": true,
    "size": 17,
    "tone": "muted",
-   "label": "?"
+   "label": "?",
+   "narrow": {
+    "x": 164.0,
+    "y": 199.3,
+    "w": 32,
+    "h": 26,
+    "size": 15
+   }
   },
   {
    "id": "n4",
@@ -218,7 +337,12 @@
    "text": "pos 4",
    "anchor": "middle",
    "size": 12,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 180.0,
+    "y": 233.3,
+    "size": 11
+   }
   },
   {
    "id": "info",
@@ -228,7 +352,12 @@
    "text": "data 1011 in positions 3, 5, 6, 7",
    "anchor": "middle",
    "size": 16,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 289.0,
+    "size": 14
+   }
   }
  ],
  "steps": [

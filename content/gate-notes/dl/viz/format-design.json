@@ -3,6 +3,10 @@
  "title": "Choosing i and f for a sensor spec",
  "width": 560,
  "height": 260,
+ "narrow": {
+  "width": 360,
+  "height": 310
+ },
  "intro": "A design worksheet: given a required maximum of 100 and a required resolution of 0.01, pick the fraction bits first, then the integer bits, then the word length.",
  "elements": [
   {
@@ -13,7 +17,12 @@
    "text": "Design: store 0…100 with steps of at most 0.01",
    "anchor": "middle",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 36,
+    "size": 16
+   }
   },
   {
    "id": "req1",
@@ -22,7 +31,12 @@
    "y": 70,
    "text": "",
    "size": 17,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 88,
+    "size": 14
+   }
   },
   {
    "id": "req2",
@@ -31,7 +45,12 @@
    "y": 104,
    "text": "",
    "size": 17,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 118,
+    "size": 14
+   }
   },
   {
    "id": "res1",
@@ -39,7 +58,12 @@
    "x": 40,
    "y": 150,
    "text": "",
-   "size": 16
+   "size": 16,
+   "narrow": {
+    "x": 12,
+    "y": 160,
+    "size": 15
+   }
   },
   {
    "id": "res2",
@@ -47,7 +71,12 @@
    "x": 40,
    "y": 182,
    "text": "",
-   "size": 16
+   "size": 16,
+   "narrow": {
+    "x": 12,
+    "y": 196,
+    "size": 15
+   }
   },
   {
    "id": "ans",
@@ -59,7 +88,12 @@
    "size": 18,
    "mono": true,
    "weight": "bold",
-   "tone": "success"
+   "tone": "success",
+   "narrow": {
+    "x": 180,
+    "y": 262,
+    "size": 15
+   }
   }
  ],
  "steps": [
@@ -105,7 +139,7 @@
     {
      "id": "ans",
      "set": {
-      "text": "14-bit unsigned 7.7 fixed point  (2¹⁴ = 16384 values)"
+      "text": "14-bit unsigned 7.7 fixed point (2¹⁴ = 16384 values)"
      }
     }
    ]

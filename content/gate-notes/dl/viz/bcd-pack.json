@@ -3,6 +3,10 @@
  "title": "Packing a decimal number into BCD nibbles",
  "width": 560,
  "height": 360,
+ "narrow": {
+  "width": 360,
+  "height": 440
+ },
  "intro": "The decimal number 59 will be packed into two 4-bit BCD boxes, one per digit. Below, all sixteen 4-bit patterns will be revealed and marked valid or invalid.",
  "elements": [
   {
@@ -13,7 +17,12 @@
    "text": "Packing 59 into BCD, one digit per 4-bit box",
    "anchor": "middle",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 30,
+    "size": 15
+   }
   },
   {
    "id": "d0",
@@ -24,7 +33,14 @@
    "h": 40,
    "size": 24,
    "hidden": true,
-   "label": "5"
+   "label": "5",
+   "narrow": {
+    "x": 122,
+    "y": 60,
+    "w": 56,
+    "h": 38,
+    "size": 22
+   }
   },
   {
    "id": "da0",
@@ -43,7 +59,14 @@
    "h": 40,
    "size": 24,
    "hidden": true,
-   "label": "9"
+   "label": "9",
+   "narrow": {
+    "x": 258,
+    "y": 60,
+    "w": 56,
+    "h": 38,
+    "size": 22
+   }
   },
   {
    "id": "da1",
@@ -65,7 +88,12 @@
     "4",
     "2",
     "1"
-   ]
+   ],
+   "narrow": {
+    "x": 82,
+    "y": 136,
+    "cell": 34
+   }
   },
   {
    "id": "n1",
@@ -79,7 +107,12 @@
     "4",
     "2",
     "1"
-   ]
+   ],
+   "narrow": {
+    "x": 218,
+    "y": 136,
+    "cell": 34
+   }
   },
   {
    "id": "dec",
@@ -90,7 +123,12 @@
    "anchor": "end",
    "size": 15,
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 114,
+    "y": 79,
+    "size": 13
+   }
   },
   {
    "id": "bcdl",
@@ -101,7 +139,12 @@
    "anchor": "end",
    "size": 15,
    "tone": "muted",
-   "hidden": true
+   "hidden": true,
+   "narrow": {
+    "x": 74,
+    "y": 153,
+    "size": 13
+   }
   },
   {
    "id": "note",
@@ -111,7 +154,12 @@
    "text": "",
    "anchor": "middle",
    "size": 16,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 214,
+    "size": 13
+   }
   },
   {
    "id": "vt",
@@ -121,7 +169,12 @@
    "text": "All 16 four-bit patterns: which are valid BCD digits?",
    "anchor": "middle",
    "size": 16,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 248,
+    "size": 14
+   }
   },
   {
    "id": "v0",
@@ -135,7 +188,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "0000"
+   "label": "0000",
+   "narrow": {
+    "x": 14,
+    "y": 280,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v1",
@@ -149,7 +209,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "0001"
+   "label": "0001",
+   "narrow": {
+    "x": 98,
+    "y": 280,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v2",
@@ -163,7 +230,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "0010"
+   "label": "0010",
+   "narrow": {
+    "x": 182,
+    "y": 280,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v3",
@@ -177,7 +251,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "0011"
+   "label": "0011",
+   "narrow": {
+    "x": 266,
+    "y": 280,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v4",
@@ -191,7 +272,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "0100"
+   "label": "0100",
+   "narrow": {
+    "x": 14,
+    "y": 318,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v5",
@@ -205,7 +293,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "0101"
+   "label": "0101",
+   "narrow": {
+    "x": 98,
+    "y": 318,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v6",
@@ -219,7 +314,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "0110"
+   "label": "0110",
+   "narrow": {
+    "x": 182,
+    "y": 318,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v7",
@@ -233,7 +335,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "0111"
+   "label": "0111",
+   "narrow": {
+    "x": 266,
+    "y": 318,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v8",
@@ -247,7 +356,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "1000"
+   "label": "1000",
+   "narrow": {
+    "x": 14,
+    "y": 356,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v9",
@@ -261,7 +377,14 @@
    "tone": "ink",
    "fill": "none",
    "hidden": true,
-   "label": "1001"
+   "label": "1001",
+   "narrow": {
+    "x": 98,
+    "y": 356,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v10",
@@ -275,7 +398,14 @@
    "tone": "muted",
    "fill": "danger",
    "hidden": true,
-   "label": "1010"
+   "label": "1010",
+   "narrow": {
+    "x": 182,
+    "y": 356,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v11",
@@ -289,7 +419,14 @@
    "tone": "muted",
    "fill": "danger",
    "hidden": true,
-   "label": "1011"
+   "label": "1011",
+   "narrow": {
+    "x": 266,
+    "y": 356,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v12",
@@ -303,7 +440,14 @@
    "tone": "muted",
    "fill": "danger",
    "hidden": true,
-   "label": "1100"
+   "label": "1100",
+   "narrow": {
+    "x": 14,
+    "y": 394,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v13",
@@ -317,7 +461,14 @@
    "tone": "muted",
    "fill": "danger",
    "hidden": true,
-   "label": "1101"
+   "label": "1101",
+   "narrow": {
+    "x": 98,
+    "y": 394,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v14",
@@ -331,7 +482,14 @@
    "tone": "muted",
    "fill": "danger",
    "hidden": true,
-   "label": "1110"
+   "label": "1110",
+   "narrow": {
+    "x": 182,
+    "y": 394,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   },
   {
    "id": "v15",
@@ -345,7 +503,14 @@
    "tone": "muted",
    "fill": "danger",
    "hidden": true,
-   "label": "1111"
+   "label": "1111",
+   "narrow": {
+    "x": 266,
+    "y": 394,
+    "w": 76,
+    "h": 30,
+    "size": 17
+   }
   }
  ],
  "steps": [
