@@ -122,14 +122,14 @@ function RadialOverview() {
       if (!key) return
       const [sid, ...rest] = key.split(':')
       const c = structure?.clusters.find((x) => x.id === sid)
-      navigate(c ? subjectHref(c, rest.join(':')) : `/learn/${sid}/${rest.join(':')}`)
+      navigate(c ? subjectHref(c, rest.join(':')) : `/courses/${sid}/skill/${rest.join(':')}`)
     },
     [navigate, structure],
   )
   const openSubject = useCallback(
     (id: string, nodeId?: string) => {
       const c = structure?.clusters.find((x) => x.id === id)
-      navigate(c ? subjectHref(c, nodeId) : `/learn/${id}${nodeId ? `/${nodeId}` : ''}`, { state: { fromNexus: true } })
+      navigate(c ? subjectHref(c, nodeId) : `/courses/${id}${nodeId ? `/skill/${nodeId}` : ''}`, { state: { fromNexus: true } })
     },
     [navigate, structure],
   )

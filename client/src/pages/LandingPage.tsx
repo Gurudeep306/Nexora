@@ -436,7 +436,7 @@ function Features() {
             <div className="px-7 pb-8 md:px-8">
               <LessonArt />
             </div>
-            <Link to="/learn" className="lh-card-link">
+            <Link to="/courses" className="lh-card-link">
               <BookOpenText className="size-4" aria-hidden="true" /> Courses
             </Link>
           </BlurFade>
@@ -589,8 +589,8 @@ function CallToAction() {
 
 function Footer() {
   const cols: { title: string; links: [string, string][] }[] = [
-    { title: 'Learn', links: [['Courses', '/learn'], ['Nexus', '/nexus'], ['Practice', '/problems']] },
-    { title: 'GATE CSE', links: [['Past papers', '/gate'], ['Notes', '/gate/notes'], ['Tests', '/gate']] },
+    { title: 'Learn', links: [['Courses', '/courses'], ['Nexus', '/nexus'], ['Practice', '/problems']] },
+    { title: 'GATE CSE', links: [['Past papers', '/gate'], ['Notes', '/courses'], ['Tests', '/gate']] },
     { title: 'Account', links: [['Sign in', '/auth'], ['Create an account', SIGNUP]] },
   ]
   return (

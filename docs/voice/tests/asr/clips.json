@@ -217,7 +217,7 @@
    "text": "Notes kholo",
    "command": "nav.open",
    "args": {
-    "page": "/gate/notes"
+    "page": "/courses"
    }
   },
   {
@@ -391,7 +391,7 @@
    "text": "नोट्स खोलो",
    "command": "nav.open",
    "args": {
-    "page": "/gate/notes"
+    "page": "/courses"
    }
   },
   {

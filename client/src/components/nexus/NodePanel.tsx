@@ -380,7 +380,7 @@ export function NodePanel({
                 {m.lessons.ids.map((l) => (
                   <li key={l}>
                     <Link
-                      to={`/gate/notes/${m.lessons!.subject}/${l}`}
+                      to={`/courses/${m.lessons!.subject}/${l}`}
                       className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-info transition-colors hover:text-cyan hover:underline"
                     >
                       <BookOpen className="size-3" aria-hidden="true" />

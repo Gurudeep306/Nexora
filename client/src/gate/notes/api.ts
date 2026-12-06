@@ -7,10 +7,10 @@ import { useApi } from '@/hooks/useApi'
 import type { DirectiveNode, LectureScript, LessonPayload, PracticeQuestion, LessonProgress, NotesColor, NotesLang, NotesSubject, SearchResult, SubjectTree } from './types'
 
 export const NOTES_ROUTES = {
-  all: '/gate/notes',
+  all: '/courses',
   fonts: '/gate/notes/_fonts',
-  subject: (s: string) => `/gate/notes/${encodeURIComponent(s)}`,
-  lesson: (s: string, l: string) => `/gate/notes/${encodeURIComponent(s)}/${encodeURIComponent(l)}`,
+  subject: (s: string) => `/courses/${encodeURIComponent(s)}`,
+  lesson: (s: string, l: string) => `/courses/${encodeURIComponent(s)}/${encodeURIComponent(l)}`,
 } as const
 
 const enc = encodeURIComponent

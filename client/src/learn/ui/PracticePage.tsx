@@ -52,7 +52,7 @@ export default function PracticePage() {
     [topic, kind, diff, page, status, items],
   )
 
-  if (!entry?.load) return <Navigate to="/learn" replace />
+  if (!entry?.load) return <Navigate to="/courses" replace />
   if (error) return <ErrorState message={error} />
   if (!topic) return <LoadingBlock rows={8} />
 

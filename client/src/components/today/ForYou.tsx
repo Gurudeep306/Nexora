@@ -108,7 +108,7 @@ export function ForYou({
         title: n.title,
         line: `From ${n.chapter}.`,
         meta: n.minutes ? `${n.minutes} min read` : undefined,
-        to: `/gate/notes/${n.subject}/${n.id}`,
+        to: `/courses/${n.subject}/${n.id}`,
       })
     }
     // A DSA chapter not finished yet, in today's order.
@@ -125,7 +125,7 @@ export function ForYou({
         title: t.title,
         line: t.blurb ?? 'Every idea animated, step by step.',
         meta: read ? `${read} of ${t.pages} pages read` : `${t.pages} pages`,
-        to: `/learn/dsa/${t.id}`,
+        to: `/courses/dsa/${t.id}`,
       })
     }
     // The next open skill in a subject you have not touched lately.
@@ -136,7 +136,7 @@ export function ForYou({
       .sort((a, b) => b.days - a.days)
       .slice(0, 12)
     const s = skills.length ? skills[(seed >>> 3) % skills.length] : null
-    const skillTo = s?.nx ? (s.c.gate?.notes && s.nx.ls?.length ? `/gate/notes/${s.c.gate.notes}/${s.nx.ls[0]}` : subjectHref(s.c, s.nx.id)) : null
+    const skillTo = s?.nx ? (s.c.gate?.notes && s.nx.ls?.length ? `/courses/${s.c.gate.notes}/${s.nx.ls[0]}` : subjectHref(s.c, s.nx.id)) : null
     if (s?.nx && skillTo && !out.some((x) => x.to === skillTo)) {
       out.push({
         key: 'skill',

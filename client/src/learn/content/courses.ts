@@ -16,17 +16,17 @@ export function findAnyTopic(id: string): SyllabusEntry | undefined {
 }
 export const isAiTopic = (id: string) => id in AI_TOPIC_INFO
 
-/** The topic's address: /learn/dsa/<id>, /learn/ai-courses/<course>/<id> or /learn/languages/<id>. */
+/** The topic's address: /courses/dsa/<id>, /learn/ai-courses/<course>/<id> or /learn/languages/<id>. */
 export function topicBase(id: string): string {
   if (isPlTopic(id)) return `/learn/languages/${id}`
   const c = isAiTopic(id) ? aiCourseOf(id) : null
-  return c ? `/learn/ai-courses/${c.id}/${id}` : `/learn/dsa/${id}`
+  return c ? `/learn/ai-courses/${c.id}/${id}` : `/courses/dsa/${id}`
 }
 /** The course a topic belongs to: its name and its home page. */
 export function courseOfTopic(id: string): { label: string; home: string; tree?: string } {
   if (isPlTopic(id)) return { label: 'Programming languages', home: '/learn/languages' }
   const c = isAiTopic(id) ? aiCourseOf(id) : null
-  return c ? { label: c.title, home: `/learn/ai-courses/${c.id}` } : { label: 'DSA course', home: '/learn/dsa', tree: '/learn/dsa?view=tree' }
+  return c ? { label: c.title, home: `/learn/ai-courses/${c.id}` } : { label: 'DSA course', home: '/courses/dsa', tree: '/courses/dsa?view=tree' }
 }
 /** "Chapter n": the topic's place in its course (1-based). */
 export function chapterNumber(id: string): number {

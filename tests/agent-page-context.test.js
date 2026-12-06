@@ -36,6 +36,8 @@ test.before(async () => {
 test('page kind comes from the path, not from the client', () => {
   assert.equal(P.pageKind('/solve/42'), 'solve');
   assert.equal(P.pageKind('/learn/dsa/graphs/bfs'), 'learn');
+  assert.equal(P.pageKind('/courses/dsa/graphs/bfs'), 'learn', 'a Courses lesson gets the course tutor');
+  assert.equal(P.pageKind('/courses/os/process-states'), 'learn');
   // System Design was removed; an old link is just a Learn page now.
   assert.equal(P.pageKind('/learn/system-design/tinyurl/3'), 'learn');
   assert.equal(P.pageKind('/gate'), 'gate');

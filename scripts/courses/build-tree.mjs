@@ -135,14 +135,14 @@ function buildSubject(s, dsa) {
     for (const u of dsa.units) {
       const lessons = dsa.topics
         .filter((t) => t.unit === u.id)
-        .map((t) => ({ id: t.id, title: t.title, href: `/learn/dsa/${t.id}`, pages: dsa.pages[t.id] || undefined }))
+        .map((t) => ({ id: t.id, title: t.title, href: `/courses/dsa/${t.id}`, pages: dsa.pages[t.id] || undefined }))
       chapters.push({ id: u.id, title: u.title, written: true, lessons })
     }
   } else {
     const notes = notesOf(s)
     const zones = [...(s.zones ?? [])].sort((a, b) => a.level - b.level)
     const nodesByZone = (lv) => (s.nodes ?? []).filter((n) => n.zone === lv)
-    const conceptLessons = (lv) => nodesByZone(lv).map((n) => ({ id: n.id, title: n.name, href: `/learn/${s.id}/${n.id}` }))
+    const conceptLessons = (lv) => nodesByZone(lv).map((n) => ({ id: n.id, title: n.name, href: `/courses/${s.id}/skill/${n.id}` }))
     const zoneChapters = new Map() // zone level → chapter ids (in order)
     const items = []
     if (notes) {
@@ -161,9 +161,11 @@ function buildSubject(s, dsa) {
               .map((l) => ({
                 id: l.id,
                 title: l.title,
-                href: `/gate/notes/${notes.id}/${l.id}`,
+                href: `/courses/${notes.id}/${l.id}`,
                 minutes: l.est_minutes || undefined,
                 pyq: l.pyq_topics?.length ? l.pyq_topics : undefined,
+                // Past GATE questions this lesson covers (its "Past questions" section).
+                pyqs: (l.pyqLinks || l.pyqs || []).length || undefined,
               })),
           },
         })
@@ -273,6 +275,7 @@ function build() {
       gate: s.gate?.syllabus ? true : undefined,
       at: big.pos[s.id],
       lessons: chapters.reduce((n, c) => n + c.lessons.length, 0),
+      pyqs: chapters.reduce((n, c) => n + c.lessons.reduce((m, l) => m + (l.pyqs || 0), 0), 0) || undefined,
       written: chapters.filter((c) => c.written).length,
       size: { w: web.w, h: web.h },
       links: edges,

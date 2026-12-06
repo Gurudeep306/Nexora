@@ -242,3 +242,54 @@
     transition: none;
   }
 }
+
+/* "Learn this" / "Revise": from a past question back to the lesson sections that teach it. */
+.lt {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+}
+.lt-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.lt-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.lt-lesson {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.lt-subject {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.lt-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.lt-block {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  background: color-mix(in oklab, var(--color-text-primary) 7%, transparent);
+  text-decoration: none;
+}
+.lt-block:hover,
+.lt-block:focus-visible {
+  color: var(--color-text-primary);
+  background: color-mix(in oklab, var(--color-accent-brand) 16%, transparent);
+}

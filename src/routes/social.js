@@ -454,7 +454,7 @@ function createSocialRouter(deps) {
         [u, intParam(s.id)],
       );
       if (!row) bad("Finish that lesson first");
-      return { type, title: row.title, subtitle: row.category || "Lesson", stat: "Completed", link: "/learn", at: row.completed_at };
+      return { type, title: row.title, subtitle: row.category || "Lesson", stat: "Completed", link: "/courses", at: row.completed_at };
     }
     if (type === "achievement") {
       const row = await get(

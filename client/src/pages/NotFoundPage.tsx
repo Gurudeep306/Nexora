@@ -6,7 +6,7 @@ import '@/components/site/not-found.css'
 
 /* The pages a binary search could look through, in sorted order (what the
    cells show). Real addresses on the site. */
-const SHELF = ['/achievements', '/analytics', '/bookmarks', '/contests', '/gate', '/hub', '/learn', '/nexus', '/problems', '/profile', '/settings', '/social', '/submissions', '/theme', '/workshop', '/u']
+const SHELF = ['/achievements', '/analytics', '/bookmarks', '/contests', '/gate', '/hub', '/courses', '/nexus', '/problems', '/profile', '/settings', '/social', '/submissions', '/theme', '/workshop', '/u']
 
 interface Step {
   lo: number
@@ -80,7 +80,7 @@ export default function NotFoundPage() {
         <Link to="/hub" className="ed-btn ed-btn-clay">
           Back to Today
         </Link>
-        <Link to="/learn" className="ed-link">
+        <Link to="/courses" className="ed-link">
           Browse the Library
         </Link>
       </div>

@@ -140,7 +140,7 @@ export function LearnSubjectsHub() {
                           </Link>
                         )}
                         {c.gate?.notes && notes.has(c.gate.notes) && (
-                          <Link to={`/gate/notes/${c.gate.notes}`} className="nx-hub-chip">
+                          <Link to={`/courses/${c.gate.notes}`} className="nx-hub-chip">
                             <BookOpen className="size-3" aria-hidden="true" /> GATE notes
                           </Link>
                         )}
@@ -186,7 +186,7 @@ export function GateSubjectsPanel({ exam }: { exam: 'CSE' | 'DA' | string }) {
                 <Telescope className="size-3" aria-hidden="true" /> Tree
               </Link>
               {notes ? (
-                <Link to={`/gate/notes/${notes}`} className="nx-hub-chip">
+                <Link to={`/courses/${notes}`} className="nx-hub-chip">
                   <BookOpen className="size-3" aria-hidden="true" /> Notes
                 </Link>
               ) : (

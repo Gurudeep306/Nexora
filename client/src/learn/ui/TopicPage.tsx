@@ -76,8 +76,8 @@ export default function TopicPage() {
   const outline = useDomOutline(article, `${topic?.id ?? ''}/${page?.id ?? ''}`)
   const active = useScrollSpy(outline.map((h) => h.id))
 
-  if (!entry) return <Navigate to="/learn" replace />
-  if (!entry.load) return <Navigate to="/learn" replace />
+  if (!entry) return <Navigate to="/courses" replace />
+  if (!entry.load) return <Navigate to="/courses" replace />
   if (error) return <ErrorState message={error} />
   if (!topic || !page) return <LoadingBlock rows={8} />
 

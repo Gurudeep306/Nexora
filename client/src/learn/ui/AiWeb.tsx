@@ -49,7 +49,7 @@ export function WhatYouNeed({ topicId }: { topicId: string }) {
       )}
       {course?.nexus && (
         <p className="m-0 mt-2 text-[14px] text-text-secondary">
-          The same ideas, as a skill tree: <Link to={`/learn/${course.nexus.id}`} className="underline underline-offset-2">{course.nexus.name}</Link>.
+          The same ideas, as a skill tree: <Link to={`/courses/${course.nexus.id}`} className="underline underline-offset-2">{course.nexus.name}</Link>.
         </p>
       )}
     </section>

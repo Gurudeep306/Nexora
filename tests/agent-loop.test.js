@@ -90,6 +90,9 @@ test('a failing or unknown tool is returned to the model as data, not thrown', a
 test('suggest_navigation only accepts real Nexora pages', async () => {
   assert.equal(validNavPath('/solve/42'), '/solve/42');
   assert.equal(validNavPath('/learn/dsa/arrays'), '/learn/dsa/arrays');
+  assert.equal(validNavPath('/courses/os/process-states'), '/courses/os/process-states');
+  assert.equal(validNavPath('/courses/dsa/arrays/2'), '/courses/dsa/arrays/2');
+  assert.equal(validNavPath('/courses/os/skill/os-structure'), '/courses/os/skill/os-structure');
   assert.equal(validNavPath('/admin/secret'), null);
   assert.equal(validNavPath('https://evil.example/solve/1'), null);
   assert.equal(validNavPath('//evil.example'), null);

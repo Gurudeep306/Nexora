@@ -396,11 +396,18 @@ from a range, since test files run in parallel and a clash fails the run.
   `SearchInput`, `SearchCombobox`; `variant="bar"` is the top bar's pill): a
   hairline, an italic serif hint, an ink line drawn on focus. Keep text around
   search bars to a minimum. Lessons, subjects and skills are found through one
-  index, `lib/lessonSearch.ts` (top bar, ⌘K palette, `LessonFinder` on Learn).
-- **Subject pages** (`/learn/<subject>`) open on **Lessons** (`SubjectBook.tsx`:
-  the GATE notes or DSA chapters, each one click from the reader, never locked);
-  Skills, Skill tree, Plan and Leaderboard are tabs. Link to a subject's home,
-  not to `/gate/notes/<id>` or `/learn?tab=dsa` (that one redirects).
+  index, `lib/lessonSearch.ts` (top bar, ⌘K palette).
+- **Subject pages** (`/courses/<subject>`) open on **Lessons** (`SubjectBook.tsx`:
+  the written chapters or DSA chapters, each one click from the reader, never locked);
+  Skills, Skill tree, Plan and Leaderboard are tabs.
+- **Addresses** (Courses folds in Learn and the GATE notes, 2026-12): a
+  subject `/courses/<id>`, a written lesson `/courses/<id>/<lesson>`, a skill
+  `/courses/<id>/skill/<node>`, DSA lessons `/courses/dsa/<topic>/<page>`.
+  Build them with `subjectHref` (`components/nexus/course.ts`), `NOTES_ROUTES`
+  and `topicBase`; never write `/learn/…` or `/gate/notes/…` again. Those old
+  addresses only redirect (`Moved` in `App.tsx`, keeping `?query` and `#hash`);
+  the AI and language courses stay under `/learn/ai-courses` and
+  `/learn/languages`. `/nexus` is the ranks page ("Ranks" in the nav).
 - **Courses** (`/courses`, plan in `docs/courses/PLAN.md`): one map of every
   subject → chapter → lesson. `scripts/courses/build-tree.mjs` (`npm run
   courses:tree`) builds `content/courses/_tree.json` from the subject maps, the
@@ -411,7 +418,8 @@ from a range, since test files run in parallel and a clash fails the run.
   `components/courses/`) draws it with React Flow on a bounded plane (boxes
   drag but never leave it), each subject carrying its own small chapter web
   (`MiniWeb`), lit as chapters are finished; never locked. The list view is the
-  same tree as an outline and the phone default.
+  same tree as an outline and the phone default; Tutorials and Guided paths
+  (from the old Learn page) are its other tabs.
 - **Voice and the Action Graph** (`client/src/voice/`, plan in
   `docs/voice/BLUEPRINT.md`): every site action lives in one registry. A page
   offers its own with `useVoiceAction({ id, title, say: { en, hi }, args, risk,

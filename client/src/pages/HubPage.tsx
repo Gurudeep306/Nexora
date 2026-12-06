@@ -42,6 +42,7 @@ import { Bookshelf } from '@/components/today/Bookshelf'
 import { ForYou, type TodayPicks } from '@/components/today/ForYou'
 import { LiveFigure } from '@/components/today/LiveFigure'
 import { Discover } from '@/components/today/Discover'
+import { YourPath } from '@/components/today/YourPath'
 import { CountUp, LEVELS } from '@/components/landing/motifs'
 import { useNotesProgress } from '@/gate/notes/progress'
 import { discoverPool } from '@/lib/discover'
@@ -148,7 +149,7 @@ export default function HubPage() {
       const t = DSA_TOPICS.find((x) => x.id === topic)
       out.push({
         at: Date.parse(v.doneAt),
-        to: `/learn/dsa/${topic}/${page}`,
+        to: `/courses/dsa/${topic}/${page}`,
         text: (
           <>
             Read <strong>{humanize(page ?? '')}</strong>
@@ -226,13 +227,13 @@ export default function HubPage() {
   const workspaces = [
     {
       title: 'Lessons & GATE Prep',
-      to: '/learn',
+      to: '/courses',
       icon: BookOpen,
       live: activeFocus ? `Active: ${activeFocus.title}` : `${readyChapters} DSA chapters & GATE prep ready.`,
       links: [
-        { label: 'DSA Course', to: '/learn/dsa' },
-        { label: 'GATE Prep', to: '/learn?tab=gate' },
-        { label: 'GATE Notes', to: '/gate/notes' },
+        { label: 'DSA Course', to: '/courses/dsa' },
+        { label: 'GATE Prep', to: '/gate' },
+        { label: 'GATE Notes', to: '/courses' },
       ],
     },
     {
@@ -411,6 +412,9 @@ export default function HubPage() {
             )}
           </section>
 
+          {/* Your path: the subject's own web, the chapter, today's plan, GATE questions waiting. */}
+          <YourPath focusTo={activeFocus?.to} steps={steps} />
+
           {/* 4-Card Live Telemetry Strip */}
           <BlurFade inView delay={0.05}>
           <section className="hb-metrics" aria-label="Performance metrics">
@@ -497,7 +501,7 @@ export default function HubPage() {
                 items={items}
                 homeOf={(id) => {
                   const c = clusters?.find((x) => x.gate?.notes === id)
-                  return c ? `/learn/${c.id}` : `/gate/notes/${id}`
+                  return `/courses/${c ? c.id : id}`
                 }}
               />
             )}
@@ -646,7 +650,7 @@ export default function HubPage() {
                 <span className="hb-quick-name">Coding Judge</span>
                 <span className="hb-quick-sub">Practice problems</span>
               </Link>
-              <Link to="/learn?tab=gate" className="hb-quick-btn">
+              <Link to="/gate" className="hb-quick-btn">
                 <span className="hb-quick-name">GATE Prep</span>
                 <span className="hb-quick-sub">{reviewDue > 0 ? `${reviewDue} due` : 'Notes & PYQs'}</span>
               </Link>

@@ -176,28 +176,28 @@ test('goal routes on the real data reach every route subject, in learning order'
   }
 });
 
-test('one canonical page per subject (/learn/<id>); a node opens its lesson at /learn/<id>/<node>', async (t) => {
+test('one canonical page per subject (/courses/<id>); a skill opens at /courses/<id>/skill/<node>', async (t) => {
   let C;
   try {
     C = await import(path.join(__dirname, '..', 'client', 'src', 'components', 'nexus', 'course.ts'));
   } catch {
     return t.skip('no TS loader');
   }
-  assert.equal(C.subjectHref({ id: 'dsa', engine: 'dsa' }), '/learn/dsa');
-  assert.equal(C.subjectHref({ id: 'dsa', engine: 'dsa' }, 'arrays'), '/learn/dsa/skill/arrays');
-  assert.equal(C.subjectHref({ id: 'dl', engine: null, gate: { pyq: 'dl', notes: 'dl' } }, 'place-value'), '/learn/dl/place-value');
-  assert.equal(C.subjectHref({ id: 'os', engine: null, gate: { pyq: 'os', notes: null } }), '/learn/os');
-  assert.equal(C.subjectHref({ id: 'rust', engine: null }, 'ownership'), '/learn/rust/ownership');
+  assert.equal(C.subjectHref({ id: 'dsa', engine: 'dsa' }), '/courses/dsa');
+  assert.equal(C.subjectHref({ id: 'dsa', engine: 'dsa' }, 'arrays'), '/courses/dsa/skill/arrays');
+  assert.equal(C.subjectHref({ id: 'dl', engine: null, gate: { pyq: 'dl', notes: 'dl' } }, 'place-value'), '/courses/dl/skill/place-value');
+  assert.equal(C.subjectHref({ id: 'os', engine: null, gate: { pyq: 'os', notes: null } }), '/courses/os');
+  assert.equal(C.subjectHref({ id: 'rust', engine: null }, 'ownership'), '/courses/rust/skill/ownership');
   assert.equal(C.courseHref, C.subjectHref);
   const st = structure();
   const seen = new Set();
   for (const c of st.clusters) {
     const href = C.subjectHref(c);
-    assert.ok(c.engine === 'dsa' ? href === '/learn/dsa' : href === `/learn/${c.id}`, c.id);
+    assert.equal(href, `/courses/${c.id}`, c.id);
     assert.ok(!seen.has(href), `one page per subject: ${href}`);
     seen.add(href);
     const n = c.nodes[0].id;
-    assert.equal(C.subjectHref(c, n), c.engine === 'dsa' ? `/learn/dsa/skill/${n}` : `/learn/${c.id}/${n}`);
+    assert.equal(C.subjectHref(c, n), `/courses/${c.id}/skill/${n}`);
   }
 });
 

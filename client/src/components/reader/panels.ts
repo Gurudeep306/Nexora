@@ -98,5 +98,8 @@ export function useReaderPanels() {
 
 /** Reading pages (a lesson open in the reader) use the whole window. */
 export function isReaderRoute(pathname: string): boolean {
-  return /^\/gate\/notes\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || (/^\/learn\/dsa\/[^/]+(\/[^/]+)?\/?$/.test(pathname) && !/\/(practice|skill)(\/|$)/.test(pathname))
+  // A written lesson (/courses/<subject>/<lesson>) or a DSA lesson (/courses/dsa/<topic>[/<page>]);
+  // a skill (/courses/<id>/skill/…) and practice are not reading pages.
+  if (/\/(practice|skill)(\/|$)/.test(pathname)) return false
+  return /^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)
 }

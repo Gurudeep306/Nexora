@@ -116,7 +116,7 @@ export function discoverPool(src: DiscoverSources): DiscoverPick[] {
       kind: 'chapter',
       title: t.title,
       line: firstSentence(t.blurb) || 'A chapter of the DSA course, animated step by step.',
-      to: `/learn/dsa/${t.id}`,
+      to: `/courses/dsa/${t.id}`,
       area: 'DSA course',
     })
   }

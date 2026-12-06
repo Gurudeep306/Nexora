@@ -22,14 +22,14 @@ const STRICT = { visible: 0, soon: 1, staff: 2, hidden: 3 };
 const PARTS = [
   { id: "hub", label: "Home", pages: "^/hub(/|$)", core: true, files: ["client/src/pages/HubPage.tsx", "client/src/components/hub/"] },
 
-  { id: "learn", label: "Learn", pages: "^/learn(/|$)", api: "^/api/(learn|learning)(/|$)", flag: "learn", files: ["client/src/pages/LearnPage.tsx", "client/src/pages/SubjectPage.tsx", "client/src/learn/", "src/routes/learn.js", "src/routes/learning.js", "src/learn/"] },
+  { id: "learn", label: "Courses", pages: "^/(learn|courses)(/|$)", api: "^/api/(learn|learning|courses)(/|$)", flag: "learn", files: ["client/src/pages/CoursesPage.tsx", "client/src/components/courses/", "client/src/pages/SubjectPage.tsx", "client/src/learn/", "src/routes/learn.js", "src/routes/learning.js", "src/learn/"] },
   { id: "learn.dsa", parent: "learn", label: "DSA course", pages: "^/(learn/dsa|solve/learn)(/|$)", api: "^/api/learn/problems(/|$)", files: ["client/src/learn/content/", "client/src/learn/algorithms/", "client/src/learn/engine/", "src/learn/problems/", "scripts/learn/"] },
 
   { id: "nexus", label: "Nexus", pages: "^/nexus(/|$)", api: "^/api/nexus(/|$)", flag: "nexus", files: ["client/src/pages/NexusPage.tsx", "client/src/components/nexus/", "src/nexus/", "content/nexus/"] },
 
   { id: "gate", label: "GATE CSE", pages: "^/gate(/|$)", api: "^/api/gate(/|$)", flag: "gate", files: ["client/src/pages/GatePage.tsx", "client/src/pages/gate/GateHomePage.tsx", "client/src/gate/", "src/routes/gate.js", "src/routes/gate-me.js", "src/gate/"] },
   { id: "gate.practice", parent: "gate", label: "Practice", pages: "^/gate/(practice|subjects)(/|$)", files: ["client/src/gate/practice/", "client/src/gate/QuestionView.tsx"] },
-  { id: "gate.notes", parent: "gate", label: "Notes", pages: "^/gate/notes(/|$)", api: "^/api/gate/notes(/|$)", flag: "notes", files: ["client/src/pages/gate/notes/", "src/routes/gate-notes.js", "content/gate-notes/"] },
+  { id: "gate.notes", parent: "gate", label: "Notes", pages: "^/(gate/notes(/|$)|courses/(?!dsa/)[^/]+/(?!skill(/|$))[^/?#]+/?$)", api: "^/api/gate/notes(/|$)", flag: "notes", files: ["client/src/pages/gate/notes/", "src/routes/gate-notes.js", "content/gate-notes/"] },
   { id: "gate.tests", parent: "gate", label: "Mock tests", pages: "^/gate/(tests|cbt)(/|$)", api: "^/api/gate/tests(/|$)", files: ["client/src/pages/gate/GateTestsPage.tsx", "client/src/pages/gate/GateTestPage.tsx", "client/src/pages/GateCbtPage.tsx", "client/src/gate/cbt/"] },
   { id: "gate.review", parent: "gate", label: "Review queue", pages: "^/gate/review(/|$)", files: ["client/src/pages/gate/GateReviewPage.tsx"] },
   { id: "gate.daily", parent: "gate", label: "Daily question", pages: "^/gate/daily(/|$)", api: "^/api/gate/daily(/|$)", files: ["client/src/pages/gate/GateDailyPage.tsx"] },
@@ -106,7 +106,7 @@ function subjectParts() {
     for (const id of fs.readdirSync(path.join(ROOT, "content/gate-notes")).sort()) {
       const meta = SLUG.test(id) && readJson(`content/gate-notes/${id}/_meta.json`);
       if (!meta) continue;
-      out.push({ id: `gate.notes.${id}`, parent: "gate.notes", label: meta.title || id, order: meta.order ?? 99, pages: `^/gate/notes/${id}(/|$)`, api: `^/api/gate/notes/${id}(/|$)`, files: [`content/gate-notes/${id}/`] });
+      out.push({ id: `gate.notes.${id}`, parent: "gate.notes", label: meta.title || id, order: meta.order ?? 99, pages: `^/(gate/notes/${id}(/|$)|courses/${id}/(?!skill(/|$))[^/?#]+/?$)`, api: `^/api/gate/notes/${id}(/|$)`, files: [`content/gate-notes/${id}/`] });
     }
   } catch {
     /* no notes folder */

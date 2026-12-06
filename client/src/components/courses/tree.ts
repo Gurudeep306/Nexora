@@ -14,7 +14,7 @@ import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { cachedState, loadWeb } from '@/components/nexus/data'
 import type { NexusWebState } from '@/components/nexus/types'
 
-export type TreeLesson = { id: string; title: string; href: string; minutes?: number; pages?: number; pyq?: string[] }
+export type TreeLesson = { id: string; title: string; href: string; minutes?: number; pages?: number; pyq?: string[]; pyqs?: number }
 export type TreeChapter = { id: string; title: string; written: boolean; zone?: number; lessons: TreeLesson[]; at: [number, number] }
 export type TreeSubject = {
   id: string
@@ -25,6 +25,8 @@ export type TreeSubject = {
   gate?: boolean
   at: [number, number]
   lessons: number
+  /** Past GATE questions its written lessons cover. */
+  pyqs?: number
   written: number
   size: { w: number; h: number }
   links: [string, string][]
@@ -46,9 +48,10 @@ export function useCourseTree() {
   return useApi<CourseTree>(() => api.get('/api/courses/tree'), [], { cacheKey: 'courses:tree' })
 }
 
-/** Is a notes lesson href (/gate/notes/<subject>/<lesson>)? → [subject, lesson]. */
+/** Is a written lesson's href (/courses/<subject>/<lesson>, or the older /gate/notes/…)? → [subject, lesson]. */
 function notesKey(href: string): [string, string] | null {
-  const m = /^\/gate\/notes\/([^/]+)\/([^/?#]+)/.exec(href)
+  // Not a skill (/courses/<id>/skill/…) and not a DSA lesson (/courses/dsa/…).
+  const m = /^\/(?:gate\/notes|courses)\/(?!dsa\/)([^/]+)\/(?!skill(?:\/|$))([^/?#]+)/.exec(href)
   return m ? [m[1], m[2]] : null
 }
 
@@ -91,5 +94,5 @@ export function useCourseProgress(tree: CourseTree | null): Record<string, Subje
   }, [tree, notes, state])
 }
 
-/** Where a subject's page is (Courses folds Learn and Nexus in later phases). */
-export const subjectPage = (id: string) => (id === 'dsa' ? '/learn/dsa' : `/learn/${encodeURIComponent(id)}`)
+/** Where a subject's page is. */
+export const subjectPage = (id: string) => `/courses/${encodeURIComponent(id)}`

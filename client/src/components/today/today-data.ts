@@ -77,12 +77,12 @@ export function findContinue(items: Record<string, ItemState>, clusters: WebClus
     const of = t?.pages ?? 0
     const read = Object.keys(items).filter((k) => k.startsWith(`page:${dsa!.topic}/`) && isDone(items[k])).length
     if (t && of > 0 && read < of) {
-      dsaPick = { subject: 'Data Structures & Algorithms', title: t.title, to: `/learn/dsa/${t.id}`, figure: 'search', page: { read, of }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
+      dsaPick = { subject: 'Data Structures & Algorithms', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read, of }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
     } else if (t) {
       // Chapter finished: the next ready chapter in course order.
       const i = DSA_TOPICS.findIndex((x) => x.id === t.id)
       const nx = DSA_TOPICS.slice(i + 1).find((x) => x.load && x.pages)
-      if (nx) dsaPick = { subject: 'Data Structures & Algorithms', title: nx.title, to: `/learn/dsa/${nx.id}`, figure: 'search', page: { read: 0, of: nx.pages ?? 0 }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
+      if (nx) dsaPick = { subject: 'Data Structures & Algorithms', title: nx.title, to: `/courses/dsa/${nx.id}`, figure: 'search', page: { read: 0, of: nx.pages ?? 0 }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
     }
   }
   // Nexus: the subject studied most recently that still has a next skill.
@@ -95,7 +95,7 @@ export function findContinue(items: Record<string, ItemState>, clusters: WebClus
     if (!nx) continue
     if (!nexusPick || days < nexusPick.days) {
       // A skill with written notes opens them in the full reader.
-      const lesson = c.gate?.notes && nx.ls?.length ? `/gate/notes/${c.gate.notes}/${nx.ls[0]}` : null
+      const lesson = c.gate?.notes && nx.ls?.length ? `/courses/${c.gate.notes}/${nx.ls[0]}` : null
       nexusPick = { subject: c.name, title: nx.n, to: lesson ?? subjectHref(c, nx.id), figure: figureFor(c), pct: progressOf(c), days }
     }
   }
@@ -118,13 +118,13 @@ export function alsoInProgress(items: Record<string, ItemState>, clusters: WebCl
     const keys = Object.keys(items).filter((k) => k.startsWith(`page:${t.id}/`) && isDone(items[k]))
     if (!keys.length || keys.length >= t.pages) continue
     const at = Math.max(...keys.map((k) => Date.parse(items[k].doneAt ?? items[k].updatedAt ?? '') || 0))
-    out.push({ subject: 'Data Structures & Algorithms', title: t.title, to: `/learn/dsa/${t.id}`, figure: 'search', page: { read: keys.length, of: t.pages }, days: at ? (now - at) / DAY : Infinity })
+    out.push({ subject: 'Data Structures & Algorithms', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read: keys.length, of: t.pages }, days: at ? (now - at) / DAY : Infinity })
   }
   for (const c of clusters ?? []) {
     if (c.engine === 'dsa' || progressOf(c) === 0) continue
     const nx = nextNode(c)
     if (!nx) continue
-    const lesson = c.gate?.notes && nx.ls?.length ? `/gate/notes/${c.gate.notes}/${nx.ls[0]}` : null
+    const lesson = c.gate?.notes && nx.ls?.length ? `/courses/${c.gate.notes}/${nx.ls[0]}` : null
     out.push({ subject: c.name, title: nx.n, to: lesson ?? subjectHref(c, nx.id), figure: figureFor(c), pct: progressOf(c), days: lastStudied(c) })
   }
   return out.filter((x) => x.to !== cont?.to && !(cont && x.subject === cont.subject && x.subject !== 'Data Structures & Algorithms')).sort((a, b) => a.days - b.days)
@@ -132,7 +132,7 @@ export function alsoInProgress(items: Record<string, ItemState>, clusters: WebCl
 
 /** The first three ready DSA chapters: the "Start here" path. */
 export function startHere() {
-  return DSA_TOPICS.filter((t) => t.load).slice(0, 3).map((t) => ({ title: t.title, blurb: t.blurb, to: `/learn/dsa/${t.id}`, pages: t.pages ?? 0 }))
+  return DSA_TOPICS.filter((t) => t.load).slice(0, 3).map((t) => ({ title: t.title, blurb: t.blurb, to: `/courses/dsa/${t.id}`, pages: t.pages ?? 0 }))
 }
 
 export interface Step {

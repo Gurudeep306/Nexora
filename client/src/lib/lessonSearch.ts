@@ -135,7 +135,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
     for (const t of DSA_TOPICS) {
       if (!t.load) continue
       const r = matchRank(t.title, q)
-      if (r >= 0) lessons.push({ r, h: { id: `dsa:${t.id}`, kind: 'lesson', label: t.title, hint: 'DSA course', to: `/learn/dsa/${t.id}` } })
+      if (r >= 0) lessons.push({ r, h: { id: `dsa:${t.id}`, kind: 'lesson', label: t.title, hint: 'DSA course', to: `/courses/dsa/${t.id}` } })
     }
     // AI courses: every topic by name (written or not), and every page and section of the written ones.
     for (const [id, t] of Object.entries(ai?.topics ?? {})) {
@@ -162,7 +162,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
             kind: 'lesson',
             label: n.title,
             hint: `${home ? nameOf(home) : n.subjectTitle} · ${n.chapter}`,
-            to: `/gate/notes/${n.subject}/${n.lesson}`,
+            to: `/courses/${n.subject}/${n.lesson}`,
             snippet: r >= 0 ? undefined : n.snippet,
           },
         })

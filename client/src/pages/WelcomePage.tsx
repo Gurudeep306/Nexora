@@ -24,7 +24,7 @@ type Focus = 'gate' | 'dsa' | 'cp' | 'explore'
 
 const FOCUS: { id: Focus; title: string; text: string; to: string | null; Icon: typeof GraduationCap }[] = [
   { id: 'gate', title: 'GATE CSE', text: 'Past papers, notes, timed tests.', to: '/gate', Icon: GraduationCap },
-  { id: 'dsa', title: 'Data structures and algorithms', text: 'The animated course, chapter by chapter.', to: '/learn/dsa', Icon: BookOpen },
+  { id: 'dsa', title: 'Data structures and algorithms', text: 'The animated course, chapter by chapter.', to: '/courses/dsa', Icon: BookOpen },
   { id: 'cp', title: 'Competitive programming', text: 'Codeforces, AtCoder, LeetCode and more, judged here.', to: '/problems', Icon: Code2 },
   { id: 'explore', title: 'Just looking around', text: 'Start at the hub.', to: null, Icon: Compass },
 ]

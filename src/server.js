@@ -3987,7 +3987,7 @@ app.get("/api/nexus/content/:subject/:node", (req, res) => {
         const hit = notesSubj?.lessons.get(id);
         if (!hit) return null;
         const l = hit.lesson;
-        const href = `/gate/notes/${notesId}/${id}`;
+        const href = `/courses/${notesId}/${id}`;
         return {
           id,
           title: l.title,

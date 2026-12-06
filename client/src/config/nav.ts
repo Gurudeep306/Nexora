@@ -31,10 +31,10 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Grow',
     items: [
-      { to: '/nexus', label: 'Nexus', icon: 'nexus' },
+      { to: '/courses', label: 'Courses', icon: 'learn' },
+      { to: '/nexus', label: 'Ranks', icon: 'nexus' },
       { to: '/analytics', label: 'Analytics', icon: 'analytics' },
       { to: '/achievements', label: 'Achievements', icon: 'achievements' },
-      { to: '/learn', label: 'Learn', icon: 'learn' },
     ],
   },
   {
@@ -82,8 +82,8 @@ export const ACCOUNT_ITEMS: NavItem[] = [
 /** Section + label for the current path — used by the topbar breadcrumbs. */
 export function navMeta(pathname: string): { section?: string; label: string } {
   if (pathname.startsWith('/solve')) return { section: 'Play', label: 'Solve' }
-  // GATE is reached from the dock and Learn rather than the nav sections.
-  if (pathname.startsWith('/gate/notes')) return { section: 'Grow', label: 'Notes' }
+  // GATE is reached from the dock and Courses rather than the nav sections.
+  if (pathname.startsWith('/courses')) return { section: 'Grow', label: 'Courses' }
   if (pathname === '/gate' || pathname.startsWith('/gate/')) return { section: 'Grow', label: 'GATE' }
   // Reached from Settings, the teacher's menu and Explore (not a spoken place: "teacher dikhao" must still show her).
   if (pathname === '/teacher') return { section: 'Account', label: 'Teacher studio' }
@@ -102,7 +102,7 @@ export const GO_SHORTCUTS: Record<string, string> = {
   c: '/contests',
   n: '/nexus',
   a: '/analytics',
-  l: '/learn',
+  l: '/courses',
   s: '/social',
   b: '/bookmarks',
   u: '/submissions',

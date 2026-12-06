@@ -44,7 +44,8 @@ function pageKind(path) {
   const p = String(path || "");
   if (/^\/solve\//.test(p)) return "solve";
   if (/^\/problems(\/|$)/.test(p)) return "problems";
-  if (/^\/learn(\/|$)/.test(p)) return "learn";
+  if (/^\/courses\/[^/]+\/[^/]/.test(p) && !/^\/courses\/[^/]+\/skill\//.test(p)) return "learn";
+  if (/^\/(learn|courses)(\/|$)/.test(p)) return "learn";
   if (/^\/gate\/cbt\/[^/]+/.test(p)) return "gate-exam";
   if (/^\/gate(\/|$)/.test(p)) return "gate";
   if (/^\/nexus(\/|$)/.test(p)) return "nexus";

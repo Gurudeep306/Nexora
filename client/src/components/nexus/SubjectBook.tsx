@@ -167,7 +167,7 @@ export function NotesBook({ notesId, aside }: { notesId: string; aside?: ReactNo
           return {
             id: l.id,
             title: l.title,
-            href: `/gate/notes/${notesId}/${l.id}`,
+            href: `/courses/${notesId}/${l.id}`,
             minutes: l.est_minutes || undefined,
             done: p.completed,
             started: p.scrollPct > 0,
@@ -195,7 +195,7 @@ export function DsaBook({ aside }: { aside?: ReactNode }) {
           return {
             id: t.id,
             title: t.title,
-            href: t.load ? `/learn/dsa/${t.id}` : null,
+            href: t.load ? `/courses/dsa/${t.id}` : null,
             note: t.load ? (read ? `${read} of ${pages} pages` : `${pages} pages`) : 'Being written',
             done: !!t.load && pages > 0 && read >= pages,
             started: read > 0,

@@ -397,6 +397,15 @@ test('API', async (t) => {
       { ...mine.body.progress['dl/place-value'], updatedAt: 0 },
       { completed: true, scrollPct: 42, bookmarked: true, read: true, checked: ['nx-dl-01-01-q01', 'nx-dl-01-01-q02', 'nx-dl-01-01-q03', 'nx-dl-01-01-q04', 'nx-dl-01-01-q05'], updatedAt: 0 },
     );
+    // Finished lessons leave their past GATE questions waiting, until each is tried.
+    const links = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/gate/notes/dl.json'), 'utf8')).lessons['place-value'].pyqLinks.map((q) => q.id);
+    const waiting = await call('GET', '/api/gate/me/waiting', ana);
+    assert.equal(waiting.status, 200);
+    assert.equal(waiting.body.count, links.length, 'every linked question waits');
+    assert.equal(waiting.body.items[0].lesson, 'place-value');
+    assert.equal((await call('POST', '/api/gate/attempts', ana, { questionId: links[0], response: null, revealed: true })).status, 200);
+    assert.equal((await call('GET', '/api/gate/me/waiting', ana)).body.count, links.length - 1, 'a tried question no longer waits');
+    assert.equal((await call('GET', '/api/gate/me/waiting', null)).status, 401);
     // "Not done" stays the reader's choice.
     assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { completed: false })).body.progress.completed, false);
     assert.equal((await call('PUT', '/api/gate/me/notes-progress/dl/place-value', ana, { scrollPct: 90 })).body.progress.completed, false, 'a later scroll does not undo "not done"');

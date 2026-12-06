@@ -182,7 +182,7 @@ test('video explanations', async (t) => {
     assert.equal((await start(ana, { kind: 'learn', target: 'Arrays/Intro' })).status, 404);
     const d = await upload(ana, { kind: 'learn', target: 'arrays/prefix-sums#s-why-it-works', about: 'Arrays · Prefix sums · Why it works' });
     const one = await call('GET', `/api/explain/videos/${d.id}`, cal);
-    assert.deepEqual(one.body.video.about, { title: 'Arrays · Prefix sums · Why it works', link: '/learn/dsa/arrays/prefix-sums#s-why-it-works' });
+    assert.deepEqual(one.body.video.about, { title: 'Arrays · Prefix sums · Why it works', link: '/courses/dsa/arrays/prefix-sums#s-why-it-works' });
   });
 
   await t.test('a tablet link records for its owner without signing in, and only for its lesson', async () => {

@@ -23,7 +23,7 @@ export const DOCK_ITEMS: DockItem[] = [
   { id: 'problems', label: 'Problems', hue: 25, to: '/problems' },
   { id: 'contests', label: 'Contests', hue: 78, to: '/contests' },
   { id: 'nexus', label: 'Nexus', hue: 295, to: '/nexus' },
-  { id: 'learn', label: 'Lessons', hue: 150, to: '/learn' },
+  { id: 'learn', label: 'Courses', hue: 150, to: '/courses' },
   { id: 'analytics', label: 'Analytics', hue: 210, to: '/analytics' },
   { id: 'social', label: 'Social', hue: 185, to: '/social' },
   { id: 'live', label: 'Live', hue: 20, to: '/live' },
@@ -96,7 +96,7 @@ export const DEFAULT_DOCK: DockPrefs = {
   surface: 'paper',
 }
 
-export const DOCK_FOCUS_PREFIXES = ['/solve', '/learn/dsa', '/gate/cbt']
+export const DOCK_FOCUS_PREFIXES = ['/solve', '/courses/dsa', '/gate/cbt']
 
 export function isDockFocusRoute(pathname: string): boolean {
   if (/^\/gate\/notes\/[^/]+\/[^/_][^/]*\/?$/.test(pathname)) return true
