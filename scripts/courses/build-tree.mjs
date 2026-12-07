@@ -311,6 +311,11 @@ function build() {
     links: sEdges,
     streams: streams.map((s) => ({ id: s.id, name: s.name, hue: s.hue, line: s.line ?? '' })),
     clusters: big.clusters,
+    // Course tracks (content/courses/tracks.json): the GATE papers' subjects.
+    tracks: readJson('content/courses/tracks.json').tracks.map((t) => {
+      for (const id of t.subjects) if (!ids.has(id)) throw new Error(`tracks.json: unknown subject ${id} in ${t.id}`)
+      return { id: t.id, name: t.name, line: t.line, subjects: t.subjects }
+    }),
     subjects: [],
   }
   for (const s of [...subjects].sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.id.localeCompare(b.id))) {

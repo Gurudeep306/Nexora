@@ -3,7 +3,7 @@
   "streams": [
     {
       "id": "core-cs",
-      "name": "GATE Core CS",
+      "name": "Core Computer Science",
       "hue": "#5b8cff",
       "order": 1,
       "line": "How computers and programs work, from logic gates to compilers: the GATE CSE core."

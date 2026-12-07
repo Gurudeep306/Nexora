@@ -7,6 +7,7 @@ import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { GATE_NAV, activeNavId } from './nav'
 import { useSite } from '@/context/SiteContext'
+import { useGateExam } from './examStore'
 
 function Badge({ n }: { n: number }) {
   if (!n) return null
@@ -24,7 +25,11 @@ export function GateNav({ reviewDue = 0 }: { reviewDue?: number }) {
   const active = activeNavId(pathname)
   const scroller = useRef<HTMLUListElement>(null)
 
-  const items = GATE_NAV.filter((item) => pathOn(item.to))
+  // Lessons opens Courses on this exam's own subjects (content/courses/tracks.json).
+  const [exam] = useGateExam()
+  const items = GATE_NAV.filter((item) => pathOn(item.to)).map((item) =>
+    item.id === 'notes' ? { ...item, to: `/courses?view=list&track=${exam === 'DA' ? 'gate-da' : 'gate-cse'}` } : item,
+  )
 
   // Keep the active link visible on narrow screens.
   useEffect(() => {

@@ -139,6 +139,19 @@ export default function SubjectPage() {
     }
     return written.find((l) => !at(l)) ?? null
   }, [courseTree.data, notesProgress, subject])
+  // A subject taught as written lessons measures progress in lessons (owner, 2026-12:
+  // one structure per subject); skills stay in their own tab.
+  const lessonCount = useMemo(() => {
+    const s = courseTree.data?.subjects.find((x) => x.id === subject)
+    if (!s) return null
+    const written = s.chapters.flatMap((c) => c.lessons).filter((l) => /^\/courses\/(?!dsa\/)[^/]+\/(?!skill(?:\/|$))[^/?#]+/.test(l.href))
+    if (!written.length) return null
+    const done = written.filter((l) => {
+      const m = /^\/courses\/([^/]+)\/([^/?#]+)/.exec(l.href)!
+      return progressOf(notesProgress, m[1], m[2]).completed
+    }).length
+    return { done, total: written.length }
+  }, [courseTree.data, notesProgress, subject])
   // Only this subject's own skills and links: other subjects are "Needs · X".
   const full = useMemo(() => {
     if (!raw || raw.subject?.id !== subject) return null
@@ -412,13 +425,27 @@ export default function SubjectPage() {
             </div>
           )}
           <div className="mt-6">
-            <span className={cn('sx-progress', pct >= 100 && 'is-done')} aria-hidden="true">
-              <span style={{ width: `${pct}%` }} />
-            </span>
-            <p className="ed-caption ed-muted mt-2 mb-0 tabular-nums">
-              {done} of {nodes.length} skills mastered · {pct}%
-              {ins ? ` · about ${fmtMinutes(ins.remainingMin)} left` : ''}
-            </p>
+            {lessonCount ? (
+              <>
+                <span className={cn('sx-progress', lessonCount.done >= lessonCount.total && 'is-done')} aria-hidden="true">
+                  <span style={{ width: `${Math.round((lessonCount.done / lessonCount.total) * 100)}%` }} />
+                </span>
+                <p className="ed-caption ed-muted mt-2 mb-0 tabular-nums">
+                  {lessonCount.done} of {lessonCount.total} lessons done · {Math.round((lessonCount.done / lessonCount.total) * 100)}%
+                  {` · ${done} of ${nodes.length} skills mastered`}
+                </p>
+              </>
+            ) : (
+              <>
+                <span className={cn('sx-progress', pct >= 100 && 'is-done')} aria-hidden="true">
+                  <span style={{ width: `${pct}%` }} />
+                </span>
+                <p className="ed-caption ed-muted mt-2 mb-0 tabular-nums">
+                  {done} of {nodes.length} skills mastered · {pct}%
+                  {ins ? ` · about ${fmtMinutes(ins.remainingMin)} left` : ''}
+                </p>
+              </>
+            )}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             {nextRead ? (

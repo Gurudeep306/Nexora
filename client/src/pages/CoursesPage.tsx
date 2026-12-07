@@ -19,15 +19,16 @@ const CourseMap = lazy(() => import('@/components/courses/CourseMap'))
 
 const pct = (n: number) => `${Math.round(n * 100)}%`
 
-function CourseList({ tree, progress }: { tree: CourseTree; progress: Record<string, SubjectProgress> }) {
-  const streams = tree.streams.filter((st) => tree.subjects.some((s) => s.stream === st.id))
+function CourseList({ tree, progress, only }: { tree: CourseTree; progress: Record<string, SubjectProgress>; only: Set<string> | null }) {
+  const subjects = only ? tree.subjects.filter((s) => only.has(s.id)) : tree.subjects
+  const streams = tree.streams.filter((st) => subjects.some((s) => s.stream === st.id))
   return (
     <div>
       {streams.map((st) => (
         <section key={st.id} className="cl-stream" aria-labelledby={`cl-${st.id}`}>
           <h2 id={`cl-${st.id}`}>{st.name}</h2>
           <div className="cl-grid">
-            {tree.subjects
+            {subjects
               .filter((s) => s.stream === st.id)
               .map((s) => {
                 const p = progress[s.id]
@@ -78,6 +79,17 @@ export default function CoursesPage() {
       return p
     })
   }
+  // Track (owner, 2026-12: one clear structure): all courses, or only the subjects
+  // one GATE paper draws on. GATE's Lessons tab opens its paper's track.
+  const trackId = params.get('track')
+  const track = tree.data?.tracks?.find((t) => t.id === trackId) ?? null
+  const only = useMemo(() => (track ? new Set(track.subjects) : null), [track])
+  const setTrack = (id: string | null) =>
+    setParams((p) => {
+      if (id) p.set('track', id)
+      else p.delete('track')
+      return p
+    })
   const summary = useMemo(() => {
     const t = tree.data
     if (!t) return null
@@ -107,6 +119,19 @@ export default function CoursesPage() {
         active={view}
         onChange={setView}
       />
+      {(view === 'map' || view === 'list') && !!tree.data?.tracks?.length && (
+        <div className="cl-tracks" role="group" aria-label="Which courses">
+          <button type="button" className="cl-track" aria-pressed={!track} onClick={() => setTrack(null)}>
+            All courses
+          </button>
+          {tree.data.tracks.map((t) => (
+            <button key={t.id} type="button" className="cl-track" aria-pressed={track?.id === t.id} onClick={() => setTrack(t.id)}>
+              {t.name} <span className="cl-track-n">{t.subjects.length}</span>
+            </button>
+          ))}
+          {track && <p className="cl-track-line">{track.line} The rest of each subject is still there to read.</p>}
+        </div>
+      )}
       {view === 'ranks' ? (
         <RanksPanel />
       ) : view === 'tutorials' ? (
@@ -119,10 +144,10 @@ export default function CoursesPage() {
         <LoadingBlock rows={8} />
       ) : view === 'map' ? (
         <Suspense fallback={<LoadingBlock rows={8} />}>
-          <CourseMap tree={tree.data} progress={progress} />
+          <CourseMap tree={tree.data} progress={progress} only={only} />
         </Suspense>
       ) : (
-        <CourseList tree={tree.data} progress={progress} />
+        <CourseList tree={tree.data} progress={progress} only={only} />
       )}
     </div>
   )

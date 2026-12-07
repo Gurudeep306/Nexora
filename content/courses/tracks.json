@@ -1,0 +1,17 @@
+{
+  "note": "Course tracks: the subjects each GATE paper's syllabus draws on (official syllabi: content/syllabus/gate-cs.json and the GATE DA brochure). Courses shows them with the track switch; GATE's Lessons tab opens its own paper's track. Reviewed by hand; tests/courses-tree.test.js checks every id.",
+  "tracks": [
+    {
+      "id": "gate-cse",
+      "name": "GATE CSE",
+      "line": "Every subject on the GATE CS & IT syllabus, from engineering maths to networks.",
+      "subjects": ["dm", "la", "calc", "prob", "dl", "coa", "c", "dsa", "algo", "toc", "cd", "os", "dbms", "cn", "ga"]
+    },
+    {
+      "id": "gate-da",
+      "name": "GATE DA",
+      "line": "The GATE Data Science & AI syllabus: maths, programming, databases, machine learning and AI.",
+      "subjects": ["prob", "la", "calc", "python", "dsa", "algo", "dbms", "ml", "ai", "ga"]
+    }
+  ]
+}
