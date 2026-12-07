@@ -62,7 +62,12 @@ icon, menu and sign-in.
 - **The window opens where and how big it was last time**, on the site's dark
   colour (no white flash).
 - **Links to other sites** open in the default browser; YouTube and Vimeo
-  embeds play in the page. **Downloads** go to Downloads.
+  embeds play in the page. Links to nexoraguru.in open inside the app.
+- **Sign in with GitHub** happens inside the window: GitHub's sign-in,
+  two-step and Authorize pages stay in it, and GitHub's return to
+  nexoraguru.in/auth/github/callback is opened in the app, so the sign-in lands
+  in the app's own session (`where_to` in `src/lib.rs`, with tests). Google
+  refuses sign-in inside apps, so Google sign-in opens in the browser. **Downloads** go to Downloads.
 - **Camera and microphone** (Live, calls, video explanations, voice) ask for
   permission once, like any Mac app.
 
