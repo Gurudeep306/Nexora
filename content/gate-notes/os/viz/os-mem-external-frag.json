@@ -139,7 +139,13 @@
     {
      "id": "note",
      "set": {
-      "text": "holes: 100 + 250 + 200 = 550 KB free in total"
+      "text": "holes: 100 + 250 + 200 = 550 KB free"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "in total"
      }
     }
    ]
@@ -320,14 +326,14 @@
     {
      "id": "note",
      "set": {
-      "text": "compaction would create one 550 KB hole: the 300",
+      "text": "compaction would create one 550 KB",
       "tone": "info"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "KB request would fit"
+      "text": "hole: the 300 KB request would fit"
      }
     }
    ]
@@ -387,14 +393,14 @@
     {
      "id": "note",
      "set": {
-      "text": "550 KB free, largest hole 250 KB, request 300",
+      "text": "550 KB free, largest hole 250 KB,",
       "tone": "danger"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "KB: denied"
+      "text": "request 300 KB: denied"
      }
     }
    ]

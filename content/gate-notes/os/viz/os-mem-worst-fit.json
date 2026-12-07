@@ -221,13 +221,13 @@
     {
      "id": "note",
      "set": {
-      "text": "worst fit: R1 at 100, leftover 150 KB (large on"
+      "text": "worst fit: R1 at 100, leftover 150"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "purpose)"
+      "text": "KB (large on purpose)"
      }
     }
    ]
@@ -382,13 +382,13 @@
     {
      "id": "note",
      "set": {
-      "text": "worst fit: R2 at 700, leftover 250 KB (large on"
+      "text": "worst fit: R2 at 700, leftover 250"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "purpose)"
+      "text": "KB (large on purpose)"
      }
     }
    ]
@@ -557,13 +557,13 @@
     {
      "id": "note",
      "set": {
-      "text": "worst fit: R3 at 1200, leftover 240 KB (large on"
+      "text": "worst fit: R3 at 1200, leftover 240"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "purpose)"
+      "text": "KB (large on purpose)"
      }
     }
    ]
@@ -750,8 +750,14 @@
     {
      "id": "note",
      "set": {
-      "text": "worst fit leftovers: 150, 250, 240 KB",
+      "text": "worst fit leftovers: 150, 250, 240",
       "tone": "info"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "KB"
      }
     }
    ]

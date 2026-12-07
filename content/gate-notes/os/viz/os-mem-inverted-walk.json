@@ -5,7 +5,7 @@
  "height": 380,
  "narrow": {
   "width": 340,
-  "height": 400,
+  "height": 416,
   "below": 560
  },
  "intro": "An inverted page table has exactly one entry per physical frame; entry f stores which (pid, vpn) lives in frame f. Translating (pid 7, vpn 43) means scanning until the match: frame 6, after 7 reads.",
@@ -95,7 +95,7 @@
    "anchor": "middle",
    "narrow": {
     "x": 170.0,
-    "y": 336,
+    "y": 326,
     "size": 11
    }
   },
@@ -110,7 +110,7 @@
    "weight": "bold",
    "narrow": {
     "x": 170.0,
-    "y": 368
+    "y": 380
    }
   }
  ],

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ 1995 walkthrough: first fit places J4, J5, J6 — best fit fails J6",
  "width": 640,
- "height": 622,
+ "height": 652,
  "narrow": {
   "width": 340,
-  "height": 622,
+  "height": 652,
   "below": 560
  },
  "intro": "GATE 1995: a 1000 KB memory runs J1 (200), J2 (350), J3 (300); J1 then frees 200 KB at address 0, leaving holes of 200 KB at 0 and 150 KB at 850. Requests J4 120, J5 150, J6 80 arrive. First fit places all three; best fit fails J6.",
@@ -238,6 +238,12 @@
      "set": {
       "text": "top: first fit | bottom: best fit"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -345,7 +351,7 @@
     {
      "id": "req",
      "set": {
-      "text": "J4: 120 KB — scanning both strategies",
+      "text": "J4: 120 KB, scanning both",
       "tone": "accent"
      }
     }
@@ -471,6 +477,12 @@
      "set": {
       "text": "J4: first -> at 0, best -> at 850"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -592,7 +604,7 @@
     {
      "id": "req",
      "set": {
-      "text": "J5: 150 KB — scanning both strategies",
+      "text": "J5: 150 KB, scanning both",
       "tone": "accent"
      }
     }
@@ -725,6 +737,12 @@
      "set": {
       "text": "J5: first -> at 850, best -> at 0"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -853,7 +871,7 @@
     {
      "id": "req",
      "set": {
-      "text": "J6: 80 KB — scanning both strategies",
+      "text": "J6: 80 KB, scanning both",
       "tone": "accent"
      }
     }
@@ -987,6 +1005,12 @@
       "text": "J6: first -> at 120, best -> FAILS",
       "tone": "danger"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -1115,14 +1139,14 @@
     {
      "id": "note",
      "set": {
-      "text": "Verdict, GATE 1995's answer: first fit places J4",
+      "text": "Verdict, GATE 1995's answer: first",
       "tone": "success"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "(120 at 0), J5 (150 at 850) and J6 (80 at 120) —"
+      "text": "fit places J4 (120 at 0), J5 (150 at 850) and J6 (80 at 120) — 3/3"
      }
     }
    ]

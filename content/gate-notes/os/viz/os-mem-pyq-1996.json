@@ -122,7 +122,13 @@
     {
      "id": "note",
      "set": {
-      "text": "used 200 + 260 = 460 KB; free = 540 KB"
+      "text": "used 200 + 260 = 460 KB; free = 540"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "KB"
      }
     }
    ]
@@ -175,13 +181,13 @@
     {
      "id": "note",
      "set": {
-      "text": "worst case: 3 holes of 180 KB each (180 + 180 +"
+      "text": "worst case: 3 holes of 180 KB each"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "180 = 540)"
+      "text": "(180 + 180 + 180 = 540)"
      }
     }
    ]
@@ -313,14 +319,14 @@
     {
      "id": "note",
      "set": {
-      "text": "free 540, k=3 holes, largest >= 180, smallest",
+      "text": "free 540, k=3 holes, largest >= 180,",
       "tone": "info"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "denied = 181 KB"
+      "text": "smallest denied = 181 KB"
      }
     }
    ]

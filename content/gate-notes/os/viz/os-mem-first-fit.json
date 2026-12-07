@@ -254,6 +254,12 @@
      "set": {
       "text": "R1 placed at 500, leftover 50 KB"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -423,6 +429,12 @@
      "id": "note",
      "set": {
       "text": "R2 placed at 50, leftover 125 KB"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -602,6 +614,12 @@
       "text": "R3 placed at 75, exact fit",
       "tone": "success"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -780,6 +798,12 @@
       "text": "R4 placed at 800, exact fit",
       "tone": "success"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -868,6 +892,12 @@
      "set": {
       "text": "first fit: 4/4 requests placed",
       "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]

@@ -144,7 +144,7 @@ def r2r_ladder_currents(L):
     s.box("amp", xa, yout - 20, aw, 40, label="Σ, R_f = R" if s.wd else "R_f = R", size=sz, mono=True)
     s.text("iout", xs[0] + 8, yout + 16, "I_out = 0", sz, anchor="start", mono=True)
     s.text("vo", s.v(W / 2, NW / 2), yout + s.v(48, 44), "", s.v(14, 12), anchor="middle", weight="bold")
-    s.text("rr", s.v(W / 2, NW / 2), yr - 46, "", sz, anchor="middle", tone="accent")
+    s.text("rr", s.v(W / 2, NW / 2), yr - s.v(46, 54), "", sz, anchor="middle", tone="accent")
 
     def code_patches(code):
         Lc = cv.ladder(n, code, vref, R, Rf)

@@ -362,7 +362,7 @@ def isr():
 def libc():
     calls = ["printf", "malloc", "strlen", "exit", "sleep", "getpid"]
     rows = [["libc call", "system call?", "always?"]] + [
-        [c, str(LIBC_CALLS[c][0]), "yes" if LIBC_CALLS[c][1] else "no"] for c in calls]
+        [c, LIBC_CALLS[c][0] or "none", "yes" if LIBC_CALLS[c][1] else "no"] for c in calls]
 
     def build(W):
         wide = W > 400
@@ -403,7 +403,7 @@ def libc():
                           (f"usually NO system call — it is pure user-mode code ({sc or 'none'}), so it does not always trap." if sc is None else
                            f"a system call only when needed ({sc}); on a warm heap/buffer no trap happens, so not always.")),
                           "patches": [{"id": "tb", "set": {"rows": [list(r) for r in rows[:i + 2]], "highlight": [[i + 1, c2] for c2 in range(3)]}},
-                                      {"id": "note", "set": {"text": f"{c}: syscall={sc}, always={always}"}}]})
+                                      {"id": "note", "set": {"text": f"{c}: " + (f"calls {sc} " + ("every time" if always else "only sometimes") if sc else "no system call")}}]})
         steps += [
             {"caption": "The layers: user program -> C library -> kernel. The library (libc) runs in USER mode; only when it must cross into the kernel does it execute the trap instruction. That is why 'printf' is not itself a system call — it formats in a user-mode buffer and calls write() only when the buffer flushes.",
              "patches": [{"id": "code", "set": {"current": 0}}, {"id": "note", "set": {"text": "libc runs in user mode; only the trap enters the kernel"}}]},

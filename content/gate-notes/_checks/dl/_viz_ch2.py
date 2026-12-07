@@ -1402,13 +1402,13 @@ def truth_fill():
     lhs, rhs = "(x + y)'", "x'y'"
     assert bl.tt(lhs, XY) == bl.tt(rhs, XY) == bl.complement_tt(bl.tt("x + y", XY))
     W, NW = 640, 360
-    heads_ = ["x", "y", "x + y", "(x + y)′", "x′", "y′", "x′y′"]
+    heads_ = ["x", "y", "x+y", "(x+y)′", "x′", "y′", "x′y′"]
     body = []
     for r in bl.rows(XY):
         s = bl.ev(bl.parse("x + y"), r)
         body.append([str(r["x"]), str(r["y"]), str(s), str(1 - s), str(1 - r["x"]), str(1 - r["y"]), str((1 - r["x"]) & (1 - r["y"]))])
     ncol = len(heads_)
-    cw, ncw, ch, nch = 82, 44, 30, 26
+    cw, ncw, ch, nch = 82, 48, 30, 26
     x0, nx0 = (W - ncol * cw) / 2, (NW - ncol * ncw) / 2
     y0, ny0 = 90, 84
     els = [*heads("Proving De Morgan by perfect induction: (x + y)′ = x′y′", "Prove (x+y)′ = x′y′", W)]

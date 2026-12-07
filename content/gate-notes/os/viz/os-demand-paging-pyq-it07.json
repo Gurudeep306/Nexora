@@ -66,7 +66,7 @@
  ],
  "steps": [
   {
-   "caption": "Address 0100: page = floor(100/100) = 1. Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded).",
+   "caption": "Address 0100: page = floor(100/100) = 1. Different page than the one loaded -> PAGE FAULT (bytes 100..199 are loaded).",
    "patches": [
     {
      "id": "tb",
@@ -102,7 +102,7 @@
    ]
   },
   {
-   "caption": "Address 0200: page = floor(200/100) = 2. Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded).",
+   "caption": "Address 0200: page = floor(200/100) = 2. Different page than the one loaded -> PAGE FAULT (bytes 200..299 are loaded).",
    "patches": [
     {
      "id": "tb",
@@ -144,7 +144,7 @@
    ]
   },
   {
-   "caption": "Address 0430: page = floor(430/100) = 4. Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded).",
+   "caption": "Address 0430: page = floor(430/100) = 4. Different page than the one loaded -> PAGE FAULT (bytes 400..499 are loaded).",
    "patches": [
     {
      "id": "tb",
@@ -246,7 +246,7 @@
    ]
   },
   {
-   "caption": "Address 0510: page = floor(510/100) = 5. Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded).",
+   "caption": "Address 0510: page = floor(510/100) = 5. Different page than the one loaded -> PAGE FAULT (bytes 500..599 are loaded).",
    "patches": [
     {
      "id": "tb",
@@ -444,7 +444,7 @@
    ]
   },
   {
-   "caption": "Address 0120: page = floor(120/100) = 1. Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded).",
+   "caption": "Address 0120: page = floor(120/100) = 1. Different page than the one loaded -> PAGE FAULT (bytes 100..199 are loaded).",
    "patches": [
     {
      "id": "tb",
@@ -522,7 +522,7 @@
    ]
   },
   {
-   "caption": "Address 0220: page = floor(220/100) = 2. Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded).",
+   "caption": "Address 0220: page = floor(220/100) = 2. Different page than the one loaded -> PAGE FAULT (bytes 200..299 are loaded).",
    "patches": [
     {
      "id": "tb",
@@ -792,7 +792,7 @@
    ]
   },
   {
-   "caption": "Address 0320: page = floor(320/100) = 3. Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded).",
+   "caption": "Address 0320: page = floor(320/100) = 3. Different page than the one loaded -> PAGE FAULT (bytes 300..399 are loaded).",
    "patches": [
     {
      "id": "tb",
@@ -894,7 +894,7 @@
    ]
   },
   {
-   "caption": "Address 0410: page = floor(410/100) = 4. Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded).",
+   "caption": "Address 0410: page = floor(410/100) = 4. Different page than the one loaded -> PAGE FAULT (bytes 400..499 are loaded).",
    "patches": [
     {
      "id": "tb",

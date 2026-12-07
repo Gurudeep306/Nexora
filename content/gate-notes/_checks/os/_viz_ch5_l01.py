@@ -97,18 +97,18 @@ class Strip:
         return len(self.bounds) * self.pitch + 6
 
 
-def _wrap48(text, max_lines=2):
-    """Word-wrap a status line to <= 48 chars so it fits the 340 px canvas."""
-    lines, cur = [], ""
-    for w in text.split():
-        if cur and len(cur) + 1 + len(w) > 48:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = (cur + " " + w) if cur else w
-    if cur:
-        lines.append(cur)
-    return lines[:max_lines]
+def _wrap48(text, max_lines=2, width=36):
+    """Split a status line in two for the 340 px canvas: the first line up to
+    `width` characters, everything else on the second (never dropped; a phone
+    wraps a long second line by itself)."""
+    words = text.split()
+    first = ""
+    while words and len(first) + (1 if first else 0) + len(words[0]) <= width:
+        first = (first + " " + words.pop(0)) if first else words.pop(0)
+    if not first and words:
+        first = words.pop(0)
+    rest = " ".join(words)
+    return [first, rest] if rest and max_lines > 1 else ([first + (" " + rest if rest else "")] if first or rest else [])
 
 
 def note_step(caption, patches, note_id="note", text="", tone=None):
@@ -117,8 +117,9 @@ def note_step(caption, patches, note_id="note", text="", tone=None):
     ps = list(patches) + [{"id": note_id, "set": {"text": lines[0] if lines else ""}}]
     if tone:
         ps[-1]["set"]["tone"] = tone
-    if len(lines) > 1:
-        ps.append({"id": "note2", "set": {"text": lines[1]}})
+    # The second line is always set (empty when the note fits on one), so a
+    # longer note's second line never lingers under a shorter one.
+    ps.append({"id": "note2", "set": {"text": lines[1] if len(lines) > 1 else ""}})
     return {"caption": caption, "patches": ps}
 
 
@@ -750,7 +751,7 @@ def _dual_fit(name, title, intro, heap_spec, total, setup, reqs, verdict, verdic
                            + " Best fit (bottom) takes the SMALLEST fitting hole"
                            + (f": the {b_sz[rb[0]]} KB hole at {rb[0]}." if rb else ": no hole fits!"),
                 "patches": dual(snaps_f[i], snaps_b[i], hl_f=f_holes, hl_b=b_holes) +
-                           [{"id": "req", "set": {"text": f"{label}: {r} KB — scanning both strategies", "tone": "accent"}}]})
+                           [{"id": "req", "set": {"text": f"{label}: {r} KB, scanning both", "tone": "accent"}}]})
             cap_f = (f"first fit places {label} at {rf[0]}, leftover {rf[1]} KB." if rf else f"first fit CANNOT place {label}.")
             cap_b = (f"best fit places {label} at {rb[0]}, leftover {rb[1]} KB." if rb else f"best fit CANNOT place {label} ({r} KB) — only slivers remain.")
             steps.append(note_step(
@@ -758,14 +759,14 @@ def _dual_fit(name, title, intro, heap_spec, total, setup, reqs, verdict, verdic
                 dual(snaps_f[i + 1], snaps_b[i + 1], hl_f={label} if rf else set(), hl_b={label} if rb else set()),
                 text=f"{label}: first -> {'at ' + str(rf[0]) if rf else 'FAILS'}, best -> {'at ' + str(rb[0]) if rb else 'FAILS'}",
                 tone="danger" if (rf is None or rb is None) else None))
-        verdict_short = verdict.split(". ")[0]
+        verdict_short = verdict.split(". ")[0].split("; ")[0]
         if len(verdict_short) > 200:
             verdict_short = verdict_short[:197] + "..."
         steps.append(note_step(verdict, dual(snaps_f[-1], snaps_b[-1],
                                            hl_f={l for l, _, rf, _ in trace if rf},
                                            hl_b={l for l, _, _, rb in trace if rb}),
                                text=verdict_short, tone=verdict_tone))
-        return {"title": title, "height": y_note + 70, "intro": intro, "elements": els, "steps": steps}
+        return {"title": title, "height": y_note + 100, "intro": intro, "elements": els, "steps": steps}
 
     return responsive(build)
 

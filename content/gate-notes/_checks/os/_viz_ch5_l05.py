@@ -517,13 +517,13 @@ def inverted_walk():
         rows[4] = ["3", "7", "42"]
         rows[7] = ["6", "7", "43"]
         return {"title": "Inverted page table: search by (pid, vpn) over the frames",
-                "height": 380 if wide else 400,
+                "height": 380 if wide else 416,
                 "intro": "An inverted page table has exactly one entry per physical frame; entry f stores which (pid, vpn) lives in frame f. Translating (pid 7, vpn 43) means scanning until the match: frame 6, after 7 reads.",
                 "elements": [
                     txt("cap", W / 2, 34, "one entry per physical frame", size=14 if wide else 12, weight="bold"),
                     table_el("tb", pad, 56, (W - 2 * pad) / 3, 27, rows),
-                    txt("note", W / 2, 316 if wide else 336, "", size=13 if wide else 11),
-                    txt("acc", W / 2, 348 if wide else 368, "reads: 0", size=14, weight="bold"),
+                    txt("note", W / 2, 316 if wide else 326, "", size=13 if wide else 11),
+                    txt("acc", W / 2, 348 if wide else 380, "reads: 0", size=14, weight="bold"),
                 ],
                 "steps": [
                     {"caption": "Eight frames, so the table has exactly 8 entries - no matter how large the virtual address space is or how many processes run. Entry 3 holds (pid 7, vpn 42), entry 6 holds (pid 7, vpn 43).",
@@ -902,7 +902,7 @@ def emat_scene():
         gw = W - 2 * pad
         return {"title": "EMAT: TLB hit vs miss on a two-level table - 130 ns",
                 "height": 430 if wide else 470,
-                "intro": f"Two-level paging, TLB hit ratio {h}, TLB access {ttlb} ns, memory access {tm} ns. Hit: {hit_total} ns. Miss: {miss_total} ns (TLB + 2 table reads + data). EMAT = {h} x {hit_total} + {1 - h} x {miss_total} = {e2} ns.",
+                "intro": f"Two-level paging, TLB hit ratio {h}, TLB access {ttlb} ns, memory access {tm} ns. Hit: {hit_total} ns. Miss: {miss_total} ns (TLB + 2 table reads + data). EMAT = {h} x {hit_total} + {round(1 - h, 6):g} x {miss_total} = {e2} ns.",
                 "elements": [
                     txt("cap1", pad, 40, "TLB hit (90%):", size=13 if wide else 11, anchor="start", weight="bold"),
                     {"id": "g1", "type": "gantt", "x": pad, "y": 50, "w": gw, "h": 34, "t0": 0, "t1": hit_total,
@@ -924,7 +924,7 @@ def emat_scene():
                                                                   {"from": ttlb, "to": ttlb + tm, "label": "L1", "tone": "warning"},
                                                                   {"from": ttlb + tm, "to": ttlb + 2 * tm, "label": "L2", "tone": "warning"},
                                                                   {"from": ttlb + 2 * tm, "to": miss_total, "label": "data", "tone": "success"}]}}]},
-                    {"caption": f"EMAT = {h} x {hit_total} + {1 - h} x {miss_total} = {h * hit_total} + {round((1 - h) * miss_total, 1)} = {e2} ns. The hit path contributes {h * hit_total} ns, the miss path {round((1 - h) * miss_total, 1)} ns.",
+                    {"caption": f"EMAT = {h} x {hit_total} + {round(1 - h, 6):g} x {miss_total} = {h * hit_total} + {round((1 - h) * miss_total, 1)} = {e2} ns. The hit path contributes {h * hit_total} ns, the miss path {round((1 - h) * miss_total, 1)} ns.",
                      "patches": [{"id": "ch", "set": {"bars": [{"label": "hit part", "value": round(h * hit_total, 1), "tone": "success"},
                                                                   {"label": "miss part", "value": round((1 - h) * miss_total, 1), "tone": "warning"}]}},
                                  {"id": "note", "set": {"text": f"EMAT = {e2} ns"}}]},
@@ -934,7 +934,7 @@ def emat_scene():
                      "patches": [{"id": "note", "set": {"text": f"h=0: EMAT = {e0} ns = k+1 accesses"}}]},
                     {"caption": "General formula: EMAT = h(t_tlb + t_m) + (1-h)(t_tlb + (k+1) t_m). Plug in h, k, t_tlb, t_m - nothing else.",
                      "patches": [{"id": "note", "set": {"text": "EMAT = h(ttlb+tm) + (1-h)(ttlb+(k+1)tm)"}}]},
-                    {"caption": f"Summary: hit {hit_total} ns, miss {miss_total} ns, EMAT = {h} x {hit_total} + {1 - h} x {miss_total} = {e2} ns. GATE-style questions give h, k and the two times - compute both paths and mix.",
+                    {"caption": f"Summary: hit {hit_total} ns, miss {miss_total} ns, EMAT = {h} x {hit_total} + {round(1 - h, 6):g} x {miss_total} = {e2} ns. GATE-style questions give h, k and the two times - compute both paths and mix.",
                      "patches": [{"id": "note", "set": {"text": f"answer: EMAT = {e2} ns"}},
                                  {"id": "ch", "set": {"bars": [{"label": "EMAT", "value": e2, "tone": "accent"}]}}]},
                 ]}

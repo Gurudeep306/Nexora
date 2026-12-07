@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ 1994 walkthrough: first fit places all four requests, best fit fails the 50 KB one",
  "width": 640,
- "height": 734,
+ "height": 764,
  "narrow": {
   "width": 340,
-  "height": 734,
+  "height": 764,
   "below": 560
  },
  "intro": "GATE 1994's heap: used blocks 50, 300, 600 KB and free holes of 150 and 350 KB; requests 300, 25, 125, 50 KB arrive in order. Top strip = first fit, bottom strip = best fit. Answer: first fit places all four, best fit denies the 50 KB request.",
@@ -296,6 +296,12 @@
      "set": {
       "text": "top: first fit | bottom: best fit"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -431,7 +437,7 @@
     {
      "id": "req",
      "set": {
-      "text": "R1: 300 KB — scanning both strategies",
+      "text": "R1: 300 KB, scanning both",
       "tone": "accent"
      }
     }
@@ -585,6 +591,12 @@
      "set": {
       "text": "R1: first -> at 500, best -> at 500"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -734,7 +746,7 @@
     {
      "id": "req",
      "set": {
-      "text": "R2: 25 KB — scanning both strategies",
+      "text": "R2: 25 KB, scanning both",
       "tone": "accent"
      }
     }
@@ -902,6 +914,12 @@
      "set": {
       "text": "R2: first -> at 50, best -> at 800"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -1065,7 +1083,7 @@
     {
      "id": "req",
      "set": {
-      "text": "R3: 125 KB — scanning both strategies",
+      "text": "R3: 125 KB, scanning both",
       "tone": "accent"
      }
     }
@@ -1240,6 +1258,12 @@
      "set": {
       "text": "R3: first -> at 75, best -> at 50"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -1410,7 +1434,7 @@
     {
      "id": "req",
      "set": {
-      "text": "R4: 50 KB — scanning both strategies",
+      "text": "R4: 50 KB, scanning both",
       "tone": "accent"
      }
     }
@@ -1586,6 +1610,12 @@
       "text": "R4: first -> at 800, best -> FAILS",
       "tone": "danger"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -1756,14 +1786,14 @@
     {
      "id": "note",
      "set": {
-      "text": "Verdict, exactly GATE 1994's answer: first fit",
+      "text": "Verdict, exactly GATE 1994's answer:",
       "tone": "success"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "places ALL FOUR requests (300 at 500, 25 at 50,"
+      "text": "first fit places ALL FOUR requests (300 at 500, 25 at 50, 125 at 75, 50 at 800)"
      }
     }
    ]

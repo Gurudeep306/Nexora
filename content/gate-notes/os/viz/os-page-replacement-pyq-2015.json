@@ -350,7 +350,7 @@
  ],
  "steps": [
   {
-   "caption": "Ref 1 = page 3: FIFO fault (evict None); LRU fault (evict None).",
+   "caption": "Ref 1 = page 3: FIFO fault (free frame); LRU fault (free frame).",
    "patches": [
     {
      "id": "rt",
@@ -506,7 +506,7 @@
    ]
   },
   {
-   "caption": "Ref 2 = page 8: FIFO fault (evict None); LRU fault (evict None).",
+   "caption": "Ref 2 = page 8: FIFO fault (free frame); LRU fault (free frame).",
    "patches": [
     {
      "id": "rt",
@@ -662,7 +662,7 @@
    ]
   },
   {
-   "caption": "Ref 3 = page 2: FIFO fault (evict None); LRU fault (evict None).",
+   "caption": "Ref 3 = page 2: FIFO fault (free frame); LRU fault (free frame).",
    "patches": [
     {
      "id": "rt",
@@ -974,7 +974,7 @@
    ]
   },
   {
-   "caption": "Ref 5 = page 9: FIFO fault (evict None); LRU fault (evict None).",
+   "caption": "Ref 5 = page 9: FIFO fault (free frame); LRU fault (free frame).",
    "patches": [
     {
      "id": "rt",
@@ -1130,7 +1130,7 @@
    ]
   },
   {
-   "caption": "Ref 6 = page 1: FIFO fault (evict None); LRU fault (evict None).",
+   "caption": "Ref 6 = page 1: FIFO fault (free frame); LRU fault (free frame).",
    "patches": [
     {
      "id": "rt",
