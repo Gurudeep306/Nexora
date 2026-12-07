@@ -1,0 +1,89 @@
+# After each desktop release: on an Apple-chip Mac (like the owner's), install
+# exactly what students download (the published NexoraGuru.dmg), run the deep
+# check, then let the app update itself from the real release on GitHub
+# (latest.json, signature check, swap, restart).
+#
+# It is separate from "Desktop apps" on purpose: GitHub's Apple-chip Macs are
+# sometimes all busy, and a wait here must never turn a pull request red or
+# hold up a release. If it fails, the release needs a look.
+name: Desktop apps · after release
+
+on:
+  workflow_run:
+    workflows: [Desktop apps]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-after-release
+  cancel-in-progress: true
+
+jobs:
+  apple-chip:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: desktop/scripts
+
+      - name: Install the published .dmg and open the app
+        run: |
+          echo "This Mac: $(uname -m)"
+          base=https://github.com/${{ github.repository }}/releases/download/desktop
+          curl -fsSL -o NexoraGuru.dmg "$base/NexoraGuru.dmg"
+          curl -fsSL "$base/latest.json"
+          hdiutil attach NexoraGuru.dmg -nobrowse -mountpoint /Volumes/NexoraGuru
+          cp -R /Volumes/NexoraGuru/NexoraGuru.app /Applications/
+          hdiutil detach /Volumes/NexoraGuru
+          APP=/Applications/NexoraGuru.app
+          echo "Installed $(defaults read "$APP/Contents/Info" CFBundleShortVersionString)"
+          codesign --verify --deep "$APP" && echo "signature: ok (ad-hoc)"
+          open "$APP"
+          ok=""
+          for i in $(seq 1 60); do
+            if curl -s http://127.0.0.1:47821/ | grep -q "NexoraGuru"; then ok=1; break; fi
+            sleep 1
+          done
+          sleep 10
+          ps -axo pid,arch,comm | grep -i "[n]exoraguru" || true
+          screencapture -x shot-mac.png || true
+          deep=0
+          [ -n "$ok" ] && { node desktop/scripts/smoke.mjs "$APP/Contents/Resources/site" || deep=1; }
+          osascript -e 'quit app "NexoraGuru"' || pkill -f NexoraGuru.app || true
+          test -n "$ok" || { echo "::error::The app did not answer on 127.0.0.1:47821"; exit 1; }
+          test "$deep" = 0 || { echo "::error::The installed app failed the deep check"; exit 1; }
+
+      - name: Update from the real release
+        run: |
+          APP=/Applications/NexoraGuru.app
+          pkill -f NexoraGuru.app || true
+          sleep 2
+          before=$(stat -f %i "$APP")
+          DONE="${TMPDIR:-/tmp/}"
+          DONE="${DONE%/}/nexoraguru-update-selftest.done"
+          rm -f "$DONE"
+          NEXORA_UPDATE_SELFTEST=https://github.com/${{ github.repository }}/releases/download/desktop/latest.json \
+            nohup "$APP/Contents/MacOS/nexoraguru" > app.log 2>&1 &
+          for i in $(seq 1 240); do grep -qsE "installed|failed" "$DONE" && break; sleep 1; done
+          echo "Result: $(cat "$DONE" 2>/dev/null || echo none)"
+          grep -q installed "$DONE" || { echo "::error::The app did not update itself from the release"; cat app.log; exit 1; }
+          [ "$before" != "$(stat -f %i "$APP")" ] || { echo "::error::The app was not replaced by the update"; exit 1; }
+          ok=""
+          for i in $(seq 1 60); do curl -s http://127.0.0.1:47821/ | grep -q NexoraGuru && { ok=1; break; }; sleep 1; done
+          test -n "$ok" || { echo "::error::The updated app did not reopen"; cat app.log; exit 1; }
+          codesign --verify --deep "$APP" && echo "updated app signature: ok"
+          echo "Updated to $(defaults read "$APP/Contents/Info" CFBundleShortVersionString)"
+          pkill -f NexoraGuru.app || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshot-mac-apple-chip
+          path: shot-mac.png
+          retention-days: 30

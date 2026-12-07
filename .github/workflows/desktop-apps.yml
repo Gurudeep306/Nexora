@@ -5,17 +5,20 @@
 #   mac-test         on an Intel Mac (macos-15-intel, a short queue):
 #                    installs that .dmg the way a person would, opens the
 #                    app, checks it answers. Publishing waits for this one.
-#   mac-test-apple   the same on an Apple-chip Mac (macos-15). GitHub's
-#                    Apple-chip Macs are often all busy, so publishing does
-#                    not wait for it; the build already checks the app holds
-#                    its Apple-chip half (lipo).
+#                    Then the update test: the installed app updates itself
+#                    to this build (download, signature check, swap, restart).
 #   windows          on Windows (windows-latest): builds NexoraGuru-setup.exe,
-#                    installs it silently, opens the app, checks it answers.
+#                    installs it silently, opens the app, checks it answers,
+#                    then the same update test.
 #   publish          only on main, after all of them passed: puts the files
 #                    and latest.json (what installed apps read to update
 #                    themselves) on the "desktop" release:
 #     https://github.com/Gurudeep306/Nexora/releases/download/desktop/NexoraGuru.dmg
 #     https://github.com/Gurudeep306/Nexora/releases/download/desktop/NexoraGuru-setup.exe
+#
+# After a release, desktop-after-release.yml installs what was published on an
+# Apple-chip Mac (like the owner's) and updates it from the real release. It is
+# a separate workflow so a busy Apple-chip queue never turns a pull request red.
 #
 # Runs when desktop/ or this file changes (pull requests and main), or by hand.
 # Changes to the website itself need no new app: the apps load the site's
@@ -170,59 +173,46 @@ jobs:
           test -n "$ok" || { echo "::error::The app did not answer on 127.0.0.1:47821"; exit 1; }
           test "$deep" = 0 || { echo "::error::The installed app failed the deep check"; exit 1; }
 
+      # The real update path, end to end: the installed app downloads this
+      # build from a release-like HTTPS server, checks its signature against the
+      # key built into the app, swaps itself and restarts into the new copy.
+      - name: Update test (the installed app updates itself to this build)
+        run: |
+          if [ ! -f out/NexoraGuru.app.tar.gz.sig ]; then echo "::notice::No signing key: update test skipped."; exit 0; fi
+          APP=/Applications/NexoraGuru.app
+          pkill -f NexoraGuru.app || true
+          sleep 2
+          T="$PWD/upd-test"
+          bash desktop/scripts/test-certs.sh "$T/certs"
+          sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain "$T/certs/ca.pem"
+          mkdir -p "$T/files"
+          cp out/NexoraGuru.app.tar.gz out/NexoraGuru.app.tar.gz.sig "$T/files/"
+          node desktop/scripts/latest-json.cjs "$APP_VERSION" https://127.0.0.1:8443 "$T/files" > "$T/files/latest.json"
+          node desktop/scripts/update-server.mjs "$T/files" "$T/certs/cert.pem" "$T/certs/key.pem" 8443 > "$T/server.log" 2>&1 &
+          sleep 2
+          curl -sf --cacert "$T/certs/ca.pem" https://127.0.0.1:8443/latest.json
+          before=$(stat -f %i "$APP")
+          DONE="${TMPDIR:-/tmp/}"
+          DONE="${DONE%/}/nexoraguru-update-selftest.done"
+          rm -f "$DONE"
+          NEXORA_UPDATE_SELFTEST=https://127.0.0.1:8443/latest.json nohup "$APP/Contents/MacOS/nexoraguru" > "$T/app.log" 2>&1 &
+          for i in $(seq 1 180); do grep -qsE "installed|failed" "$DONE" && break; sleep 1; done
+          echo "Result: $(cat "$DONE" 2>/dev/null || echo none)"
+          cat "$T/server.log"
+          grep -q installed "$DONE" || { echo "::error::The installed app did not update itself"; cat "$T/app.log"; exit 1; }
+          after=$(stat -f %i "$APP")
+          [ "$before" != "$after" ] || { echo "::error::The app was not replaced by the update"; exit 1; }
+          # It reopens by itself, on the same port (so saved settings stay).
+          ok=""
+          for i in $(seq 1 60); do curl -s http://127.0.0.1:47821/ | grep -q NexoraGuru && { ok=1; break; }; sleep 1; done
+          test -n "$ok" || { echo "::error::The updated app did not reopen on 127.0.0.1:47821"; cat "$T/app.log"; exit 1; }
+          codesign --verify --deep "$APP" && echo "updated app signature: ok"
+          echo "Updated to $(defaults read "$APP/Contents/Info" CFBundleShortVersionString)"
+          pkill -f NexoraGuru.app || true
+
       - uses: actions/upload-artifact@v7
         with:
           name: screenshot-mac-intel
-          path: shot-mac.png
-          retention-days: 30
-
-  # The same on an Apple-chip Mac. GitHub's Apple-chip Macs are often all busy:
-  # this job may wait or never get a machine, so publishing does not wait for it.
-  mac-test-apple:
-    needs: mac-build
-    runs-on: macos-15
-    timeout-minutes: 30
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          sparse-checkout: desktop/scripts
-
-      - uses: actions/download-artifact@v7
-        with:
-          name: NexoraGuru-mac
-          path: out
-
-      - name: Install from the .dmg and open the app
-        run: |
-          echo "This Mac: $(uname -m)"
-          hdiutil attach out/NexoraGuru.dmg -nobrowse -mountpoint /Volumes/NexoraGuru
-          ls /Volumes/NexoraGuru
-          cp -R /Volumes/NexoraGuru/NexoraGuru.app /Applications/
-          hdiutil detach /Volumes/NexoraGuru
-          APP=/Applications/NexoraGuru.app
-          codesign --verify --deep "$APP" && echo "signature: ok (ad-hoc)"
-          open "$APP"
-          ok=""
-          for i in $(seq 1 60); do
-            if curl -s http://127.0.0.1:47821/ | grep -q "NexoraGuru"; then ok=1; break; fi
-            sleep 1
-          done
-          sleep 10
-          # Which half of the app is running (arm64 on an Apple chip, x86_64 on Intel).
-          ps -axo pid,arch,comm | grep -i "[n]exoraguru" || true
-          screencapture -x shot-mac.png || true
-          # The deep check: pages, built-in files, the update helper, the real
-          # server, the live connection and the guard (desktop/scripts/smoke.mjs).
-          deep=0
-          [ -n "$ok" ] && { node desktop/scripts/smoke.mjs "$APP/Contents/Resources/site" || deep=1; }
-          osascript -e 'quit app "NexoraGuru"' || pkill -f NexoraGuru.app || true
-          test -n "$ok" || { echo "::error::The app did not answer on 127.0.0.1:47821"; exit 1; }
-          test "$deep" = 0 || { echo "::error::The installed app failed the deep check"; exit 1; }
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: screenshot-mac-apple-chip
           path: shot-mac.png
           retention-days: 30
 
@@ -338,6 +328,62 @@ jobs:
           if (-not $ok) { throw "The app did not answer on 127.0.0.1:47821" }
           if ($deep -ne 0) { throw "The installed app failed the deep check" }
 
+      - name: Update test files
+        shell: bash
+        env:
+          MSYS_NO_PATHCONV: '1'
+        run: |
+          if [ ! -f out/NexoraGuru-setup.exe.sig ]; then echo "::notice::No signing key: update test skipped."; exit 0; fi
+          T=upd-test
+          bash desktop/scripts/test-certs.sh "$T/certs"
+          mkdir -p "$T/files"
+          cp out/NexoraGuru-setup.exe out/NexoraGuru-setup.exe.sig "$T/files/"
+          node desktop/scripts/latest-json.cjs "$APP_VERSION" https://127.0.0.1:8443 "$T/files" > "$T/files/latest.json"
+
+      # The real update path, end to end: the installed app downloads this
+      # build from a release-like HTTPS server, checks its signature, runs the
+      # installer, and the installer reopens the app.
+      - name: Update test (the installed app updates itself to this build)
+        shell: pwsh
+        run: |
+          $T = Join-Path $PWD 'upd-test'
+          if (-not (Test-Path "$T\files\latest.json")) { Write-Host "No signing key: update test skipped."; exit 0 }
+          certutil -addstore -f Root "$T\certs\ca.pem" | Out-Null
+          $exe = Get-ChildItem -Path "$env:LOCALAPPDATA" -Recurse -Filter nexoraguru.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          Get-Process nexoraguru -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 2
+          Start-Process -FilePath node -ArgumentList 'desktop/scripts/update-server.mjs', "$T\files", "$T\certs\cert.pem", "$T\certs\key.pem", '8443' -NoNewWindow -RedirectStandardOutput "$T\server.log" -RedirectStandardError "$T\server.err"
+          Start-Sleep -Seconds 2
+          $done = Join-Path ([IO.Path]::GetTempPath()) 'nexoraguru-update-selftest.done'
+          Remove-Item $done -ErrorAction SilentlyContinue
+          $env:NEXORA_UPDATE_SELFTEST = 'https://127.0.0.1:8443/latest.json'
+          $first = Start-Process -FilePath $exe.FullName -PassThru
+          Remove-Item env:NEXORA_UPDATE_SELFTEST
+          $state = ''
+          for ($i = 0; $i -lt 180; $i++) {
+            $state = Get-Content $done -Raw -ErrorAction SilentlyContinue
+            if ($state -match 'verified|failed') { break }
+            Start-Sleep -Seconds 1
+          }
+          Write-Host "Result: $state"
+          Get-Content "$T\server.log" -ErrorAction SilentlyContinue
+          if ($state -notmatch 'verified') { throw "The installed app did not download and verify the update" }
+          # The app closes, the installer runs and reopens it: a new copy answers.
+          $ok = $false
+          for ($i = 0; $i -lt 180; $i++) {
+            $now = Get-Process nexoraguru -ErrorAction SilentlyContinue | Where-Object { $_.Id -ne $first.Id }
+            if ($now -and $first.HasExited) {
+              try {
+                $r = Invoke-WebRequest -Uri http://127.0.0.1:47821/ -UseBasicParsing -TimeoutSec 5 -SkipHttpErrorCheck
+                if ($r.Content -match 'NexoraGuru') { $ok = $true; break }
+              } catch {}
+            }
+            Start-Sleep -Seconds 1
+          }
+          Get-Process nexoraguru -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (-not $ok) { throw "The app did not reopen after the update installed" }
+          Write-Host "Updated and reopened."
+
       - uses: actions/upload-artifact@v7
         with:
           name: NexoraGuru-windows
@@ -352,8 +398,7 @@ jobs:
 
   publish:
     needs: [mac-build, mac-test, windows]
-    # The Mac test (Intel) and Windows must pass; the Apple-chip run is extra,
-    # so a busy Apple-chip queue never blocks a release.
+    # The Mac test (Intel, with the update test) and Windows must pass.
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

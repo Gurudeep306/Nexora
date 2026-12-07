@@ -143,10 +143,23 @@ pub async fn start(cfg: Config) -> std::io::Result<SocketAddr> {
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(std::io::Error::other)?;
-    let listener = match tokio::net::TcpListener::bind(("127.0.0.1", cfg.port)).await {
-        Ok(l) => l,
-        // The usual port is taken (another copy, or another program): use any free one.
-        Err(_) => tokio::net::TcpListener::bind(("127.0.0.1", 0)).await?,
+    // The usual port keeps the window's saved settings (they belong to its
+    // address). Right after an update the old copy may still be closing, so
+    // wait a few seconds for it before taking any free port.
+    let mut listener = None;
+    for _ in 0..20 {
+        match tokio::net::TcpListener::bind(("127.0.0.1", cfg.port)).await {
+            Ok(l) => {
+                listener = Some(l);
+                break;
+            }
+            Err(_) => tokio::time::sleep(std::time::Duration::from_millis(250)).await,
+        }
+    }
+    let listener = match listener {
+        Some(l) => l,
+        // Still taken (another program): use any free one.
+        None => tokio::net::TcpListener::bind(("127.0.0.1", 0)).await?,
     };
     let addr = listener.local_addr()?;
     let bridge = Arc::new(Bridge {

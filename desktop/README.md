@@ -48,9 +48,16 @@ icon, menu and sign-in.
   itself when the connection is back. On a slow connection the app opens from
   its saved copy.
 - **The app updates itself** for changes to the app's own frame (this
-  folder): it checks GitHub a few seconds after it opens, every six hours
-  while open, and from *Check for Updates*. Updates are signed; the app refuses any
-  update not signed with the project's key.
+  folder): it checks GitHub a few seconds after it opens, every hour while
+  open, and from *Check for Updates*. A new version downloads in the
+  background; on a Mac it is installed in place straight away, then one
+  question offers **Restart now** (or it opens next time). On Windows the
+  installer runs when you choose Restart now and reopens the app. Updates are
+  signed; the app refuses any update not signed with the project's key.
+- **Opened from the download?** macOS runs an app opened from the `.dmg` or
+  Downloads from a read-only copy, where it can't update. The app notices and
+  offers **Move to Applications**: it copies itself there, reopens from there
+  and keeps you signed in.
 - **A Mac menu:** Check for Updates, Open at Login; File → Open This Page in
   the Browser (⇧⌘O), Print (⌘P); Edit (copy, paste, undo); View → Reload
   (⌘R), Zoom In/Out/Actual Size (⌘=, ⌘−, ⌘0, remembered), full screen;
@@ -89,6 +96,10 @@ icon, menu and sign-in.
    check the app (it is not paid-signed with Apple). Open **System Settings →
    Privacy & Security**, scroll down and click **Open Anyway**, then
    **Open**. This is needed only once.
+4. Always open it from **Applications**, not from the `.dmg` window or
+   Downloads: macOS keeps those copies read-only, so the app can't update
+   itself there. If you open it from there anyway, the app offers **Move to
+   Applications** and reopens from there by itself, still signed in.
 
 **Windows:**
 
@@ -110,12 +121,13 @@ The GitHub workflow `.github/workflows/desktop-apps.yml` builds and tests both
 
 - **mac-build** on an Intel Mac: one `.dmg` with the Apple-chip and Intel app;
 - **mac-test** on an Intel Mac: installs that `.dmg`, opens the app,
-  checks it answers, keeps a screenshot (required);
-- **mac-test-apple**: the same on an Apple-chip Mac. GitHub's Apple-chip Macs
-  are often all busy, so this one is extra and never blocks publishing (the
-  build checks the app holds its Apple-chip half with `lipo`);
+  checks it answers, keeps a screenshot, then **the update test**: the
+  installed app updates itself to this build from a release-like HTTPS server
+  on the test Mac (`scripts/update-server.mjs`, `scripts/test-certs.sh`):
+  download, signature check, swap, and the restart on the same port;
 - **windows**: builds `NexoraGuru-setup.exe`, installs it silently, opens the
-  app, checks it answers, keeps a screenshot;
+  app, checks it answers, keeps a screenshot, then the same update test (the
+  installer runs and reopens the app);
 - every install test also runs **the deep check** (`scripts/smoke.mjs`) on the
   installed, running app: the page opens, the built-in site and GATE figures
   are inside and served unchanged, the update helper and the new-version check
@@ -126,6 +138,16 @@ The GitHub workflow `.github/workflows/desktop-apps.yml` builds and tests both
 
 It runs when `desktop/` changes, on pull requests and on `main`, or by hand
 (*Run workflow*). Website changes need no new build.
+
+After each release, **Desktop apps · after release**
+(`.github/workflows/desktop-after-release.yml`) installs the published `.dmg`
+on an Apple-chip Mac, runs the deep check and updates the app from the real
+release. It is separate so a busy Apple-chip queue never turns a pull request
+red.
+
+The update test uses `NEXORA_UPDATE_SELFTEST=<latest.json address>`: the app
+then updates from there at once without asking. The signature is still checked
+against the key built into the app, so it can't install anything else.
 
 On a Mac you can build it yourself:
 
