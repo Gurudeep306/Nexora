@@ -10,8 +10,9 @@
 //! - links to other sites in the default browser, downloads to Downloads;
 //! - one window at a time, opening where and how big it was last time;
 //! - open at login (optional), "Reset NexoraGuru" for when something is stuck;
-//! - updates of the app itself, checked at launch and every six hours. The
-//!   pages update by themselves (see `app.js`).
+//! - updates of the app itself, checked at launch and every hour, downloaded
+//!   in the background, then one "Restart now" question. The pages update by
+//!   themselves within a minute or two (see `app.js`).
 
 mod bridge;
 
@@ -38,7 +39,7 @@ pub use bridge::{start as start_bridge, Config as BridgeConfig, Notify, OpenUrl}
 const PORT: u16 = 47821;
 const SITE: &str = "https://nexoraguru.in";
 /// How often an open app looks for a new version of itself.
-const UPDATE_EVERY: Duration = Duration::from_secs(6 * 60 * 60);
+const UPDATE_EVERY: Duration = Duration::from_secs(60 * 60);
 /// Zoom steps, as in browsers; index 4 is normal size.
 const ZOOMS: [f64; 9] = [0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75];
 
@@ -193,12 +194,15 @@ pub fn run() {
             // The "Open at login" ticks show the real setting.
             set_login_ticks(handle.autolaunch().is_enabled().unwrap_or(false));
 
-            // Look for a new version of the app a little after it opens, then every six hours.
+            // Look for a new version of the app a little after it opens, then every hour.
             // An app macOS runs from a read-only copy (opened from the .dmg or
             // Downloads) can't update itself, so first offer to move it to Applications.
             let h = handle.clone();
             tauri::async_runtime::spawn(async move {
                 tokio::time::sleep(Duration::from_secs(3)).await;
+                if update_selftest(&h).await {
+                    return;
+                }
                 if offer_move_to_applications(&h, false).await {
                     return;
                 }
@@ -562,45 +566,175 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
 
 /* ── updates of the app itself ────────────────────────────────────────── */
 
-/// Look for a newer version of the app on GitHub. When found, ask before
-/// installing; `asked` says the person chose "Check for Updates…" themselves,
-/// so they also hear when there is nothing new or the check failed.
+/// A new version that is downloaded and waiting for a restart. On a Mac it is
+/// already installed in place (the running app keeps working until it
+/// restarts); on Windows the installer runs when the person says so.
+static READY: Mutex<Option<Ready>> = Mutex::new(None);
+/// One check at a time (the timer and "Check for Updates…" can meet).
+static CHECKING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// A failed install is reported once per launch, not every hour.
+static TOLD_FAILURE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+enum Ready {
+    /// Mac: the new version is already in place.
+    Installed(String),
+    /// Windows: the installer, waiting to run.
+    Downloaded(String, Box<tauri_plugin_updater::Update>, Vec<u8>),
+}
+
+impl Ready {
+    fn version(&self) -> &str {
+        match self {
+            Ready::Installed(v) | Ready::Downloaded(v, _, _) => v,
+        }
+    }
+}
+
+/// Look for a newer version of the app on GitHub and get it ready quietly:
+/// it downloads in the background (and, on a Mac, installs in place), then
+/// one small question offers to restart now. `asked` says the person chose
+/// "Check for Updates…" themselves, so they also hear when there is nothing
+/// new or the check failed.
 async fn check_for_updates(app: AppHandle, asked: bool) {
+    use std::sync::atomic::Ordering;
+    if CHECKING.swap(true, Ordering::SeqCst) {
+        if asked {
+            tell(&app, "Checking for updates", "NexoraGuru is already looking for a new version. It will tell you when it's ready.".into());
+        }
+        return;
+    }
+    check_once(&app, asked).await;
+    CHECKING.store(false, Ordering::SeqCst);
+}
+
+async fn check_once(app: &AppHandle, asked: bool) {
+    let waiting = READY.lock().unwrap().as_ref().map(|r| r.version().to_owned());
+    if let Some(version) = waiting {
+        // Already downloaded: the hourly check doesn't ask again; the menu does.
+        if asked {
+            offer_restart(app, &version).await;
+        }
+        return;
+    }
     let found = match app.updater() {
         Ok(u) => u.check().await,
         Err(e) => Err(e),
     };
-    match found {
-        Ok(Some(update)) => {
-            let question = format!(
-                "NexoraGuru {} is ready. It takes a minute to download, then the app restarts.\n\nYou have {}.",
-                update.version,
-                app.package_info().version
-            );
-            if read_only_copy().is_some() {
-                offer_move_to_applications(&app, true).await;
-                return;
-            }
-            let yes = ask(&app, "A new version of NexoraGuru", question, "Update and restart", "Later").await;
-            if !yes {
-                return;
-            }
-            match update.download_and_install(|_, _| {}, || {}).await {
-                Ok(()) => app.restart(),
-                Err(e) => tell(&app, "The update didn't install", format!("Please try again later with Check for Updates.\n\n({e})")),
-            }
-        }
+    let update = match found {
+        Ok(Some(update)) => update,
         Ok(None) => {
             if asked {
-                tell(&app, "You're up to date", format!("NexoraGuru {} is the newest version.", app.package_info().version));
+                tell(app, "You're up to date", format!("NexoraGuru {} is the newest version.", app.package_info().version));
             }
+            return;
         }
         Err(e) => {
             if asked {
-                tell(&app, "Couldn't check for updates", format!("Check your internet connection and try again.\n\n({e})"));
+                tell(app, "Couldn't check for updates", format!("Check your internet connection and try again.\n\n({e})"));
+            }
+            return;
+        }
+    };
+    // A copy macOS runs from the download is read-only: it has to move first.
+    if read_only_copy().is_some() {
+        offer_move_to_applications(app, true).await;
+        return;
+    }
+    let version = update.version.clone();
+    let bytes = match update.download(|_, _| {}, || {}).await {
+        Ok(b) => b,
+        Err(e) => {
+            if asked {
+                tell(app, "The update didn't download", format!("Check your internet connection and try again with Check for Updates.\n\n({e})"));
+            }
+            return;
+        }
+    };
+    let ready = if cfg!(target_os = "macos") {
+        if let Err(e) = update.install(&bytes) {
+            if asked || !TOLD_FAILURE.swap(true, std::sync::atomic::Ordering::SeqCst) {
+                tell(
+                    app,
+                    "The update didn't install",
+                    format!("Make sure NexoraGuru is in your Applications folder, then choose Check for Updates again.\n\n({e})"),
+                );
+            }
+            return;
+        }
+        Ready::Installed(version.clone())
+    } else {
+        Ready::Downloaded(version.clone(), Box::new(update), bytes)
+    };
+    *READY.lock().unwrap() = Some(ready);
+    offer_restart(app, &version).await;
+}
+
+/// The one question an update asks: restart now, or later.
+async fn offer_restart(app: &AppHandle, version: &str) {
+    let text = if cfg!(target_os = "macos") {
+        format!("NexoraGuru {version} is installed. Restart now to use it, or it opens the next time you open NexoraGuru.")
+    } else {
+        format!("NexoraGuru {version} is downloaded. Restart now to update; it takes a few seconds.")
+    };
+    if ask(app, "A new version of NexoraGuru", text, "Restart now", "Later").await {
+        restart_into_update(app);
+    }
+}
+
+fn restart_into_update(app: &AppHandle) {
+    let ready = READY.lock().unwrap().take();
+    match ready {
+        Some(Ready::Downloaded(_, update, bytes)) => {
+            // Runs the installer and closes the app; the installer opens the new version.
+            if let Err(e) = update.install(&bytes) {
+                tell(app, "The update didn't install", format!("Please try again with Check for Updates.\n\n({e})"));
             }
         }
+        _ => app.restart(),
     }
+}
+
+/// For the release pipeline only: with NEXORA_UPDATE_SELFTEST set to the address
+/// of a latest.json, the app updates itself from there at once, without asking,
+/// and restarts, so CI can prove the whole update path (download, signature
+/// check, swap, restart) on a real installed app. The signature is still checked
+/// against the key built into the app, so this can't install anything else. A
+/// marker file stops the restarted app from doing it again.
+async fn update_selftest(app: &AppHandle) -> bool {
+    let Ok(url) = std::env::var("NEXORA_UPDATE_SELFTEST") else { return false };
+    let done = std::env::temp_dir().join("nexoraguru-update-selftest.done");
+    if done.exists() {
+        return true;
+    }
+    let _ = std::fs::write(&done, b"started");
+    let result = async {
+        let url: Url = url.parse().map_err(|e| format!("{e}"))?;
+        let updater = app
+            .updater_builder()
+            .endpoints(vec![url])
+            .map_err(|e| e.to_string())?
+            // Update to whatever the file names, even the same version.
+            .version_comparator(|_, _| true)
+            .build()
+            .map_err(|e| e.to_string())?;
+        let update = updater.check().await.map_err(|e| e.to_string())?.ok_or("no update offered")?;
+        // download() also checks the signature against the app's own key.
+        let bytes = update.download(|_, _| {}, || {}).await.map_err(|e| e.to_string())?;
+        let _ = std::fs::write(&done, b"verified");
+        // On Windows this runs the installer and closes the app; the installer reopens it.
+        update.install(&bytes).map_err(|e| e.to_string())
+    }
+    .await;
+    match result {
+        Ok(()) => {
+            let _ = std::fs::write(&done, b"verified installed");
+            app.restart();
+        }
+        Err(e) => {
+            let _ = std::fs::write(&done, format!("failed: {e}"));
+        }
+    }
+    true
 }
 
 /* ── a Mac app opened from a read-only place ───────────────────────────── */
