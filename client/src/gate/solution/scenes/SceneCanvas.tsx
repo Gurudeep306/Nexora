@@ -2,12 +2,7 @@ import { useId, useMemo, useState } from 'react'
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react'
 import { Inline } from '@/learn/md'
 import type { Frame } from '../types'
-import { ArrayScene, QueueScene, StackScene } from './sequences'
-import { BitsScene, CacheScene, KmapScene, MatrixScene, PagingScene, PipelineScene, TableScene } from './grids'
-import { AutomatonScene, GraphScene, TreeScene } from './graphs'
-import { GanttScene, SequenceScene } from './timelines'
-import { BarsScene, EquationScene, NumberLineScene, VennScene } from './math'
-import { CircuitScene, CodeScene } from './code'
+import { CodeScene, EquationScene } from './text'
 import { Pop } from './common'
 import './scenes.css'
 import { MotionStage } from '@/motion/MotionStage'
@@ -38,59 +33,19 @@ const KIND_LABELS: Record<Frame['kind'], string> = {
   panels: 'Panels',
 }
 
+/** The text scenes; every picture is drawn by Nexora Motion (see FrameView). */
 function Body({ f }: { f: Frame }) {
-  switch (f.kind) {
-    case 'array':
-      return <ArrayScene f={f} />
-    case 'stack':
-      return <StackScene f={f} />
-    case 'queue':
-      return <QueueScene f={f} />
-    case 'table':
-      return <TableScene f={f} />
-    case 'matrix':
-      return <MatrixScene f={f} />
-    case 'graph':
-      return <GraphScene f={f} />
-    case 'tree':
-      return <TreeScene f={f} />
-    case 'automaton':
-      return <AutomatonScene f={f} />
-    case 'gantt':
-      return <GanttScene f={f} />
-    case 'pipeline':
-      return <PipelineScene f={f} />
-    case 'paging':
-      return <PagingScene f={f} />
-    case 'cache':
-      return <CacheScene f={f} />
-    case 'bits':
-      return <BitsScene f={f} />
-    case 'numberline':
-      return <NumberLineScene f={f} />
-    case 'venn':
-      return <VennScene f={f} />
-    case 'bars':
-      return <BarsScene f={f} />
-    case 'equation':
-      return <EquationScene f={f} />
-    case 'code':
-      return <CodeScene f={f} />
-    case 'sequence':
-      return <SequenceScene f={f} />
-    case 'circuit':
-      return <CircuitScene f={f} />
-    case 'kmap':
-      return <KmapScene f={f} />
-    case 'panels':
-      return (
-        <div className={f.dir === 'col' ? 'flex flex-col gap-3' : 'grid gap-3 @2xl:grid-flow-col @2xl:auto-cols-fr'}>
-          {f.panels.map((p, i) => (
-            <FrameView key={i} frame={p} nested />
-          ))}
-        </div>
-      )
-  }
+  if (f.kind === 'equation') return <EquationScene f={f} />
+  if (f.kind === 'code') return <CodeScene f={f} />
+  if (f.kind === 'panels')
+    return (
+      <div className={f.dir === 'col' ? 'flex flex-col gap-3' : 'grid gap-3 @2xl:grid-flow-col @2xl:auto-cols-fr'}>
+        {f.panels.map((p, i) => (
+          <FrameView key={i} frame={p} nested />
+        ))}
+      </div>
+    )
+  return <p className="text-[13px] text-text-muted">This figure could not be drawn.</p>
 }
 
 /** Value chips; a chip whose value changed since the previous frame glows. */
