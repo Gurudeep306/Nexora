@@ -9,7 +9,7 @@ import { EmptyState, LoadingBlock } from '@/components/ui'
 import { useSite } from '@/context/SiteContext'
 import { GateShell } from '@/gate/shell/GateShell'
 import { useLesson } from '@/gate/notes/api'
-import { NOTES_BODY_FONT, NOTES_FONTS, useNotesPrefs } from '@/gate/notes/prefs'
+import { NOTES_BODY_FONT, NOTES_FONTS } from '@/gate/notes/prefs'
 import { NotesRoot } from '@/gate/notes/ui'
 import { NotesContextProvider, Nodes, type NotesContext } from '@/gate/notes/render/NotesContent'
 import type { LessonPayload, Node } from '@/gate/notes/types'
@@ -32,7 +32,6 @@ function sampleNodes(body: Node[]): Node[] {
 
 function Samples() {
   const r = useLesson('dl', 'place-value')
-  const [prefs, setPrefs] = useNotesPrefs()
   const nodes = useMemo(() => (r.data ? sampleNodes(r.data.lesson.body) : []), [r.data])
   if (r.error && !r.data) return <EmptyState title="Couldn't load the sample lesson" description={r.error} />
   if (!r.data)
@@ -48,8 +47,6 @@ function Samples() {
     practice: data.practice,
     viz: data.viz,
     pyqTopics: data.lesson.pyq_topics,
-    cleanLines: prefs.cleanLines,
-    setCleanLines: (on) => setPrefs({ cleanLines: on }),
   }
   return (
     <GateShell title="Notes fonts" subtitle="The same section in each handwriting candidate. Staff only.">

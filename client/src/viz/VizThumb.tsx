@@ -15,7 +15,7 @@ export function VizThumb({ spec, className }: { spec: VizSpec; className?: strin
   if (!frame) return null
   return (
     <span className={className} aria-hidden="true">
-      <VizScene spec={spec} layout="wide" frame={frame} sketch={null} readableText={false} titleId={`${uid}-t`} descId={`${uid}-d`} />
+      <VizScene spec={spec} layout="wide" frame={frame} readableText={false} titleId={`${uid}-t`} descId={`${uid}-d`} />
     </span>
   )
 }

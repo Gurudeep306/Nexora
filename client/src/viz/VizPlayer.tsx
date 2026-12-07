@@ -16,7 +16,6 @@ import { buildFrames } from './frames'
 import { TWEEN_MS, interpolateFrames } from './tween'
 import { useVizLayout } from './useVizLayout'
 import { VizScene } from './VizScene'
-import { useSketcher } from './sketch'
 import { useLectureCue } from './lectureBus'
 import { SPEEDS, speedLabel, useVizSpeed } from './speed'
 import './viz.css'
@@ -43,11 +42,9 @@ export interface VizPlayerProps {
   mode?: 'animate' | 'static'
   /** Optional caption from the lesson (shown under the figure). */
   caption?: string
-  cleanLines: boolean
-  onCleanLines: (on: boolean) => void
 }
 
-export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onCleanLines }: VizPlayerProps) {
+export function VizPlayer({ spec, mode = 'animate', caption }: VizPlayerProps) {
   const figRef = useRef<HTMLElement>(null)
   const layout = useVizLayout(spec, figRef)
   const frames = useMemo(() => buildFrames(spec, layout), [spec, layout])
@@ -94,7 +91,6 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
     else if (document.fullscreenEnabled && el.requestFullscreen) void el.requestFullscreen().catch(() => setCover(true))
     else setCover(true)
   }, [cover])
-  const sketch = useSketcher(!cleanLines)
   const uid = useId()
   // A lecture playing on the page may hold this animation on a frame (lectureBus).
   const cue = useLectureCue()
@@ -212,7 +208,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <div className="nxv-stage">
-        <VizScene spec={spec} layout={layout} frames={frames} frame={cued?.spot?.length ? { ...shown, changed: cued.spot } : shown} sketch={sketch} titleId={`${uid}-t`} descId={`${uid}-d`} />
+        <VizScene spec={spec} layout={layout} frames={frames} frame={cued?.spot?.length ? { ...shown, changed: cued.spot } : shown} titleId={`${uid}-t`} descId={`${uid}-d`} />
       </div>
 
       {!isStatic && (
@@ -269,7 +265,6 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
                 </button>
               ))}
             </div>
-            <CleanToggle on={cleanLines} onChange={onCleanLines} />
             <button
               type="button"
               className="nxv-key nxv-key--full"
@@ -309,23 +304,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
           )}
         </figcaption>
       )}
-      {isStatic && !printing && (
-        <div className="nxv-controls nxv-controls--static">
-          <CleanToggle on={cleanLines} onChange={onCleanLines} />
-        </div>
-      )}
     </figure>
-  )
-}
-
-function CleanToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
-  // Hand-drawn strokes or clean ones: a quiet two-way switch.
-  return (
-    <button type="button" className="nxv-style" aria-pressed={on} onClick={() => onChange(!on)} title={on ? 'Show hand-drawn lines' : 'Show clean lines'}>
-      <span className={cn('nxv-style-opt', !on && 'is-on')}>Sketch</span>
-      <span className={cn('nxv-style-opt', on && 'is-on')}>Clean</span>
-      <span className="sr-only">{on ? 'Clean lines on' : 'Clean lines off'}</span>
-    </button>
   )
 }
 
