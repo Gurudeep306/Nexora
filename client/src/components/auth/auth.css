@@ -448,6 +448,78 @@
 .au-show-points svg {
   margin-top: 2px;
 }
+/* "Get the app": a small capsule of two downloads, the visitor's computer
+   first. Quiet surfaces only; the one ink button on the page is Sign in. */
+.au-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 24px;
+}
+.au-app-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+.au-app-pill {
+  display: inline-flex;
+  align-items: stretch;
+  height: 30px;
+  padding: 2px;
+  border-radius: 999px;
+  background-color: var(--color-bg-surface);
+}
+.au-app-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.au-app-seg + .au-app-seg {
+  position: relative;
+}
+.au-app-seg + .au-app-seg::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background-color: var(--color-border);
+}
+.au-app-seg[data-mine] {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.au-app-seg:hover {
+  background-color: var(--color-bg-surface-2);
+  color: var(--color-text-primary);
+}
+.au-app-seg:hover::before,
+.au-app-seg:hover + .au-app-seg::before {
+  opacity: 0;
+}
+.au-app-seg:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.au-app-note {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-app-seg {
+    transition: none;
+  }
+}
+
 /* A real screen of the site, cut off at the panel's foot. */
 .au-show-shot {
   position: relative;

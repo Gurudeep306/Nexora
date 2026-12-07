@@ -1,0 +1,49 @@
+[package]
+name = "nexoraguru"
+version = "0.1.0"
+description = "NexoraGuru for Mac and Windows"
+edition = "2021"
+publish = false
+
+[lib]
+name = "nexoraguru_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "nexoraguru"
+path = "src/main.rs"
+
+# The bridge on its own, with no window, is an example (never part of the app):
+#   cargo run --example bridge -- <dist dir> [server] [port]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-autostart = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "fs", "time", "signal"] }
+axum = { version = "0.8", features = ["ws"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream", "http2"] }
+tokio-tungstenite = { version = "0.28", features = ["rustls-tls-native-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+cookie_store = { version = "0.22", features = ["serde_json"] }
+futures-util = { version = "0.3", features = ["sink"] }
+url = "2"
+http = "1"
+bytes = "1"
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

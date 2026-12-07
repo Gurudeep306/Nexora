@@ -1,0 +1,13 @@
+{
+  "name": "nexoraguru-desktop",
+  "private": true,
+  "description": "NexoraGuru for Mac (Tauri). See README.md.",
+  "scripts": {
+    "icon": "tauri icon icons/app-icon.png -o src-tauri/icons",
+    "build": "tauri build",
+    "build:mac": "tauri build --target universal-apple-darwin"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

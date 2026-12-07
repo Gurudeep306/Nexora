@@ -17,7 +17,7 @@ import { PlLangMenu } from './PlLangPicker'
 import { Stuck, WhatYouNeed, WhereNext } from './AiWeb'
 import type { Block } from '../types'
 import { useTopic } from './useTopic'
-import { useDomOutline, useScrollSpy } from '@/components/reader/outline'
+import { useDomOutline, useScrollSpy } from '@/components/reader/outlineSpy'
 import { useAuth } from '@/context/AuthContext'
 
 const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => ({ default: m.ExplainVideos })))

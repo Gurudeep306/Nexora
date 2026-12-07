@@ -1,0 +1,385 @@
+# NexoraGuru for Mac and Windows (desktop/): builds and tests both apps.
+#
+#   mac-build        on an Intel Mac (macos-15-intel: a shorter queue): one
+#                    NexoraGuru.dmg holding both the Apple-chip and Intel app.
+#   mac-test         on an Intel Mac (macos-15-intel, a short queue):
+#                    installs that .dmg the way a person would, opens the
+#                    app, checks it answers. Publishing waits for this one.
+#   mac-test-apple   the same on an Apple-chip Mac (macos-15). GitHub's
+#                    Apple-chip Macs are often all busy, so publishing does
+#                    not wait for it; the build already checks the app holds
+#                    its Apple-chip half (lipo).
+#   windows          on Windows (windows-latest): builds NexoraGuru-setup.exe,
+#                    installs it silently, opens the app, checks it answers.
+#   publish          only on main, after all of them passed: puts the files
+#                    and latest.json (what installed apps read to update
+#                    themselves) on the "desktop" release:
+#     https://github.com/Gurudeep306/Nexora/releases/download/desktop/NexoraGuru.dmg
+#     https://github.com/Gurudeep306/Nexora/releases/download/desktop/NexoraGuru-setup.exe
+#
+# Runs when desktop/ or this file changes (pull requests and main), or by hand.
+# Changes to the website itself need no new app: the apps load the site's
+# current pages on every launch (desktop/src-tauri/src/bridge.rs).
+# Runner labels from https://github.com/actions/runner-images (free for public repos).
+# Signed self-updates need the TAURI_SIGNING_PRIVATE_KEY secret (see
+# desktop/README.md); without it the apps are still built and tested.
+name: Desktop apps
+
+on:
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/desktop-apps.yml']
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop-apps.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-apps-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # One version for both apps; it only ever goes up.
+  APP_VERSION: 1.0.${{ github.run_number }}
+
+jobs:
+  mac-build:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    env:
+      HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            desktop/package-lock.json
+
+      - name: Rust for Apple chips and Intel
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Cache the Rust build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            desktop/src-tauri/target
+          key: desktop-mac-${{ hashFiles('desktop/src-tauri/Cargo.lock') }}
+          restore-keys: desktop-mac-
+
+      # The copy of the site built into the app (its first launch and offline).
+      - name: Build the site's pages
+        run: |
+          npm ci --prefix client --include=dev --no-audit --no-fund
+          (cd client && npx vite build)
+          test -f client/dist/index.html
+          test "$(find client/dist/gate-fig -type f | wc -l)" -gt 0
+
+      - name: Set the version
+        run: node desktop/scripts/set-version.cjs "$APP_VERSION"
+
+      - name: Build NexoraGuru.app and the .dmg
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          npm ci --prefix desktop --no-audit --no-fund
+          # The Rust cache also brings back earlier builds' installers: remove them,
+          # so only this build's files can be picked up below.
+          rm -rf desktop/src-tauri/target/universal-apple-darwin/release/bundle
+          cd desktop
+          if [ "$HAS_KEY" = "true" ]; then
+            npx tauri build --target universal-apple-darwin --bundles app,dmg
+          else
+            echo "::notice::No TAURI_SIGNING_PRIVATE_KEY secret yet: building without the self-update files."
+            npx tauri build --target universal-apple-darwin --bundles app,dmg --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          fi
+
+      - name: Collect the files
+        run: |
+          B=desktop/src-tauri/target/universal-apple-darwin/release/bundle
+          mkdir -p out
+          # This build's .dmg by its exact name (never an older one).
+          dmgs=$(ls "$B"/dmg/NexoraGuru_"${APP_VERSION}"_*.dmg)
+          test "$(echo "$dmgs" | wc -l | tr -d ' ')" = 1
+          cp "$dmgs" out/NexoraGuru.dmg
+          if [ -f "$B/macos/NexoraGuru.app.tar.gz" ]; then
+            cp "$B/macos/NexoraGuru.app.tar.gz" "$B/macos/NexoraGuru.app.tar.gz.sig" out/
+          fi
+          APP="$B/macos/NexoraGuru.app"
+          test -f "$APP/Contents/Resources/site/index.html"
+          # Both kinds of Mac in one app.
+          lipo -archs "$APP/Contents/MacOS/nexoraguru"
+          lipo -archs "$APP/Contents/MacOS/nexoraguru" | grep -q arm64
+          lipo -archs "$APP/Contents/MacOS/nexoraguru" | grep -q x86_64
+          ls -la out
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NexoraGuru-mac
+          path: out/
+          retention-days: 30
+
+  mac-test:
+    needs: mac-build
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: desktop/scripts
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: NexoraGuru-mac
+          path: out
+
+      - name: Install from the .dmg and open the app
+        run: |
+          echo "This Mac: $(uname -m)"
+          hdiutil attach out/NexoraGuru.dmg -nobrowse -mountpoint /Volumes/NexoraGuru
+          ls /Volumes/NexoraGuru
+          cp -R /Volumes/NexoraGuru/NexoraGuru.app /Applications/
+          hdiutil detach /Volumes/NexoraGuru
+          APP=/Applications/NexoraGuru.app
+          codesign --verify --deep "$APP" && echo "signature: ok (ad-hoc)"
+          open "$APP"
+          ok=""
+          for i in $(seq 1 60); do
+            if curl -s http://127.0.0.1:47821/ | grep -q "NexoraGuru"; then ok=1; break; fi
+            sleep 1
+          done
+          sleep 10
+          # Which half of the app is running (arm64 on an Apple chip, x86_64 on Intel).
+          ps -axo pid,arch,comm | grep -i "[n]exoraguru" || true
+          screencapture -x shot-mac.png || true
+          # The deep check: pages, built-in files, the update helper, the real
+          # server, the live connection and the guard (desktop/scripts/smoke.mjs).
+          deep=0
+          [ -n "$ok" ] && { node desktop/scripts/smoke.mjs "$APP/Contents/Resources/site" || deep=1; }
+          osascript -e 'quit app "NexoraGuru"' || pkill -f NexoraGuru.app || true
+          test -n "$ok" || { echo "::error::The app did not answer on 127.0.0.1:47821"; exit 1; }
+          test "$deep" = 0 || { echo "::error::The installed app failed the deep check"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-mac-intel
+          path: shot-mac.png
+          retention-days: 30
+
+  # The same on an Apple-chip Mac. GitHub's Apple-chip Macs are often all busy:
+  # this job may wait or never get a machine, so publishing does not wait for it.
+  mac-test-apple:
+    needs: mac-build
+    runs-on: macos-15
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: desktop/scripts
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: NexoraGuru-mac
+          path: out
+
+      - name: Install from the .dmg and open the app
+        run: |
+          echo "This Mac: $(uname -m)"
+          hdiutil attach out/NexoraGuru.dmg -nobrowse -mountpoint /Volumes/NexoraGuru
+          ls /Volumes/NexoraGuru
+          cp -R /Volumes/NexoraGuru/NexoraGuru.app /Applications/
+          hdiutil detach /Volumes/NexoraGuru
+          APP=/Applications/NexoraGuru.app
+          codesign --verify --deep "$APP" && echo "signature: ok (ad-hoc)"
+          open "$APP"
+          ok=""
+          for i in $(seq 1 60); do
+            if curl -s http://127.0.0.1:47821/ | grep -q "NexoraGuru"; then ok=1; break; fi
+            sleep 1
+          done
+          sleep 10
+          # Which half of the app is running (arm64 on an Apple chip, x86_64 on Intel).
+          ps -axo pid,arch,comm | grep -i "[n]exoraguru" || true
+          screencapture -x shot-mac.png || true
+          # The deep check: pages, built-in files, the update helper, the real
+          # server, the live connection and the guard (desktop/scripts/smoke.mjs).
+          deep=0
+          [ -n "$ok" ] && { node desktop/scripts/smoke.mjs "$APP/Contents/Resources/site" || deep=1; }
+          osascript -e 'quit app "NexoraGuru"' || pkill -f NexoraGuru.app || true
+          test -n "$ok" || { echo "::error::The app did not answer on 127.0.0.1:47821"; exit 1; }
+          test "$deep" = 0 || { echo "::error::The installed app failed the deep check"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-mac-apple-chip
+          path: shot-mac.png
+          retention-days: 30
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            desktop/package-lock.json
+
+      - name: Cache the Rust build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            desktop/src-tauri/target
+          key: desktop-win-${{ hashFiles('desktop/src-tauri/Cargo.lock') }}
+          restore-keys: desktop-win-
+
+      # Git on Windows checks out the one symlink in the repo
+      # (client/public/gate-fig → public/gate-fig) as a small text file: put the
+      # real folder there so the GATE figures are in the app.
+      - name: Build the site's pages
+        shell: bash
+        run: |
+          rm -rf client/public/gate-fig
+          cp -r public/gate-fig client/public/gate-fig
+          npm ci --prefix client --include=dev --no-audit --no-fund
+          (cd client && npx vite build)
+          test -f client/dist/index.html
+          test "$(find client/dist/gate-fig -type f | wc -l)" -gt 0
+
+      - name: Set the version
+        shell: bash
+        run: node desktop/scripts/set-version.cjs "$APP_VERSION"
+
+      - name: Build NexoraGuru-setup.exe
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          npm ci --prefix desktop --no-audit --no-fund
+          # The Rust cache also brings back earlier builds' installers: remove them.
+          rm -rf desktop/src-tauri/target/release/bundle
+          cd desktop
+          if [ "$HAS_KEY" = "true" ]; then
+            npx tauri build --bundles nsis
+          else
+            echo "::notice::No TAURI_SIGNING_PRIVATE_KEY secret yet: building without the self-update files."
+            npx tauri build --bundles nsis --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          fi
+
+      - name: Collect the files
+        shell: bash
+        run: |
+          B=desktop/src-tauri/target/release/bundle/nsis
+          ls -la $B
+          mkdir -p out
+          # This build's installer by its exact name (never an older one).
+          exe="$B/NexoraGuru_${APP_VERSION}_x64-setup.exe"
+          test -f "$exe"
+          cp "$exe" out/NexoraGuru-setup.exe
+          if [ -f "$exe.sig" ]; then cp "$exe.sig" out/NexoraGuru-setup.exe.sig; fi
+          ls -la out
+
+      - name: Install silently and open the app
+        shell: pwsh
+        run: |
+          Start-Process -FilePath out\NexoraGuru-setup.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem -Path "$env:LOCALAPPDATA" -Recurse -Filter nexoraguru.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw "The installer did not install nexoraguru.exe" }
+          Write-Host "Installed at $($exe.FullName)"
+          Start-Process -FilePath $exe.FullName
+          $ok = $false
+          for ($i = 0; $i -lt 60; $i++) {
+            try {
+              $r = Invoke-WebRequest -Uri http://127.0.0.1:47821/ -UseBasicParsing -TimeoutSec 5 -SkipHttpErrorCheck
+              if ($r.Content -match 'NexoraGuru') { $ok = $true; break }
+            } catch {}
+            Start-Sleep -Seconds 1
+          }
+          Start-Sleep -Seconds 10
+          # The deep check (desktop/scripts/smoke.mjs) on the installed app.
+          $deep = 0
+          if ($ok) {
+            node desktop/scripts/smoke.mjs (Join-Path $exe.DirectoryName 'site')
+            $deep = $LASTEXITCODE
+          }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("shot-windows.png")
+          Get-Process nexoraguru -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (-not $ok) { throw "The app did not answer on 127.0.0.1:47821" }
+          if ($deep -ne 0) { throw "The installed app failed the deep check" }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NexoraGuru-windows
+          path: out/
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-windows
+          path: shot-windows.png
+          retention-days: 30
+
+  publish:
+    needs: [mac-build, mac-test, windows]
+    # The Mac test (Intel) and Windows must pass; the Apple-chip run is extra,
+    # so a busy Apple-chip queue never blocks a release.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: desktop/scripts
+
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: NexoraGuru-*
+          path: out
+          merge-multiple: true
+
+      - name: Publish on the "desktop" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          base="https://github.com/${{ github.repository }}/releases/download/desktop"
+          if ! gh release view desktop >/dev/null 2>&1; then
+            gh release create desktop --title "NexoraGuru for Mac and Windows" --latest=false \
+              --notes-file desktop/scripts/release-notes.md
+          fi
+          files="out/NexoraGuru.dmg out/NexoraGuru-setup.exe"
+          if [ -f out/NexoraGuru.app.tar.gz.sig ] && [ -f out/NexoraGuru-setup.exe.sig ]; then
+            node desktop/scripts/latest-json.cjs "$APP_VERSION" "$base" out > out/latest.json
+            cat out/latest.json
+            files="$files out/NexoraGuru.app.tar.gz out/NexoraGuru.app.tar.gz.sig out/NexoraGuru-setup.exe.sig out/latest.json"
+          else
+            echo "::notice::No signing key yet: the installers are published, but installed apps won't see them as updates."
+          fi
+          gh release upload desktop $files --clobber
+          echo "Published $APP_VERSION:"
+          echo "  Mac:     $base/NexoraGuru.dmg"
+          echo "  Windows: $base/NexoraGuru-setup.exe"

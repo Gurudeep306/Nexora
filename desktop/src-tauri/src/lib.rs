@@ -1,0 +1,540 @@
+//! NexoraGuru for Mac and Windows.
+//!
+//! One window, drawn by the system's own web engine (WebKit on macOS, WebView2
+//! on Windows), that shows NexoraGuru from the app's own small server on
+//! 127.0.0.1 (see `bridge.rs`). The app adds what a desktop app needs:
+//!
+//! - a real Mac menu (copy and paste, reload, zoom, back and forward, print,
+//!   full screen) and, on Windows, a tray icon with the app's own options;
+//! - the site's alerts as system notifications;
+//! - links to other sites in the default browser, downloads to Downloads;
+//! - one window at a time, opening where and how big it was last time;
+//! - open at login (optional), "Reset NexoraGuru" for when something is stuck;
+//! - updates of the app itself, checked at launch and every six hours. The
+//!   pages update by themselves (see `app.js`).
+
+mod bridge;
+
+use std::{
+    path::PathBuf,
+    sync::{Arc, Mutex},
+    time::Duration,
+};
+
+use tauri::{
+    menu::{AboutMetadata, CheckMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu},
+    AppHandle, Manager, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
+};
+use tauri_plugin_autostart::{MacosLauncher, ManagerExt as _};
+use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
+use tauri_plugin_notification::NotificationExt;
+use tauri_plugin_opener::OpenerExt;
+use tauri_plugin_updater::UpdaterExt;
+
+pub use bridge::{start as start_bridge, Config as BridgeConfig, Notify};
+
+/// The usual port. Keeping it the same keeps the window's own saved settings
+/// (theme, Dock, exam choice) from one launch to the next.
+const PORT: u16 = 47821;
+const SITE: &str = "https://nexoraguru.in";
+/// How often an open app looks for a new version of itself.
+const UPDATE_EVERY: Duration = Duration::from_secs(6 * 60 * 60);
+/// Zoom steps, as in browsers; index 4 is normal size.
+const ZOOMS: [f64; 9] = [0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75];
+
+/// What the app keeps while it runs.
+struct AppState {
+    zoom: Mutex<f64>,
+    zoom_file: PathBuf,
+    cache_dir: PathBuf,
+    jar_file: PathBuf,
+}
+
+/// The "Open at login" ticks (Mac menu, Windows tray), kept in step.
+static LOGIN_ITEMS: Mutex<Vec<CheckMenuItem<tauri::Wry>>> = Mutex::new(Vec::new());
+
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            // Opening the app again brings the open window forward.
+            show_window(app);
+        }))
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_autostart::init(MacosLauncher::LaunchAgent, None))
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        // The window opens where and how big it was last time.
+        .plugin(tauri_plugin_window_state::Builder::default().build())
+        // macOS shows a menu bar at the top of the screen; Windows gets a tray
+        // icon instead (a bar inside the window would look out of place, and
+        // copy, paste, zoom, print and reload work there with the usual keys).
+        .menu(|app| {
+            if cfg!(target_os = "macos") {
+                build_menu(app)
+            } else {
+                Menu::new(app)
+            }
+        })
+        .on_menu_event(|app, event| on_command(app, event.id().as_ref()))
+        .setup(|app| {
+            let handle = app.handle().clone();
+            let site_dir = app.path().resource_dir()?.join("site");
+            let data_dir = app.path().app_data_dir()?;
+            let cache_dir = app.path().app_cache_dir()?.join("pages");
+            std::fs::create_dir_all(&data_dir)?;
+            std::fs::create_dir_all(&cache_dir)?;
+            let jar_file = data_dir.join("signin.json");
+            let zoom_file = data_dir.join("zoom.txt");
+            let upstream: Url = std::env::var("NEXORA_SERVER")
+                .ok()
+                .and_then(|s| s.parse().ok())
+                .unwrap_or_else(|| SITE.parse().expect("a valid address"));
+
+            // The site's alerts (new messages) as system notifications.
+            let notifier = handle.clone();
+            let notify: Notify = Arc::new(move |title: String, body: String| {
+                let _ = notifier.notification().builder().title(title).body(body).show();
+            });
+
+            let addr = tauri::async_runtime::block_on(bridge::start(bridge::Config {
+                upstream,
+                site_dir,
+                cache_dir: cache_dir.clone(),
+                jar_file: Some(jar_file.clone()),
+                port: PORT,
+                notify: Some(notify),
+            }))?;
+            let port = addr.port();
+            let zoom = std::fs::read_to_string(&zoom_file)
+                .ok()
+                .and_then(|s| s.trim().parse::<f64>().ok())
+                .filter(|z| (0.5..=2.0).contains(z))
+                .unwrap_or(1.0);
+            app.manage(AppState { zoom: Mutex::new(zoom), zoom_file, cache_dir, jar_file });
+
+            let start: Url = format!("http://127.0.0.1:{port}/").parse()?;
+            let opener = handle.clone();
+            let opener2 = handle.clone();
+            let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(start))
+                .title("NexoraGuru")
+                .inner_size(1280.0, 840.0)
+                .min_inner_size(900.0, 600.0)
+                .center()
+                // The site's dark page colour, so opening never flashes white.
+                .background_color(tauri::window::Color(17, 17, 19, 255))
+                .on_navigation(move |url| {
+                    if is_local(url, port) || is_embed(url) || matches!(url.scheme(), "about" | "blob" | "data") {
+                        return true;
+                    }
+                    // Another site: open it in the default browser, keep the app where it is.
+                    open_outside(&opener, url);
+                    false
+                })
+                .on_new_window(move |url, _features| {
+                    // Links that open a new tab: in the app when they are its own pages,
+                    // otherwise in the default browser.
+                    if is_local(&url, port) {
+                        if let Some(w) = opener2.get_webview_window("main") {
+                            let _ = w.eval(format!("location.assign({})", serde_json::Value::String(url.to_string())));
+                        }
+                    } else {
+                        open_outside(&opener2, &url);
+                    }
+                    tauri::webview::NewWindowResponse::Deny
+                })
+                .on_download(|webview, event| {
+                    if let tauri::webview::DownloadEvent::Requested { url, destination } = event {
+                        // Save to Downloads under the file's own name, never over an existing file.
+                        if let Ok(dir) = webview.path().download_dir() {
+                            let name = destination
+                                .file_name()
+                                .map(|n| n.to_string_lossy().into_owned())
+                                .filter(|n| !n.is_empty())
+                                .or_else(|| url.path_segments().and_then(|mut s| s.next_back().map(str::to_owned)))
+                                .unwrap_or_else(|| "download".into());
+                            *destination = free_name(&dir, &name);
+                        }
+                    }
+                    true
+                })
+                .build()?;
+            if (zoom - 1.0).abs() > 0.001 {
+                let _ = window.set_zoom(zoom);
+            }
+
+            #[cfg(not(target_os = "macos"))]
+            build_tray(&handle)?;
+            // The "Open at login" ticks show the real setting.
+            set_login_ticks(handle.autolaunch().is_enabled().unwrap_or(false));
+
+            // Look for a new version of the app a little after it opens, then every six hours.
+            let h = handle.clone();
+            tauri::async_runtime::spawn(async move {
+                tokio::time::sleep(Duration::from_secs(8)).await;
+                loop {
+                    check_for_updates(h.clone(), false).await;
+                    tokio::time::sleep(UPDATE_EVERY).await;
+                }
+            });
+            Ok(())
+        })
+        .run(tauri::generate_context!())
+        .expect("NexoraGuru could not start");
+}
+
+/* ── commands (Mac menu and Windows tray) ─────────────────────────────── */
+
+fn on_command(app: &AppHandle, id: &str) {
+    let window = app.get_webview_window("main");
+    match id {
+        "check-updates" => {
+            let app = app.clone();
+            tauri::async_runtime::spawn(async move { check_for_updates(app, true).await });
+        }
+        "open-at-login" => toggle_login(app),
+        "show" => show_window(app),
+        "quit" => app.exit(0),
+        "reload" => eval(&window, "location.reload()"),
+        "back" => eval(&window, "history.back()"),
+        "forward" => eval(&window, "history.forward()"),
+        "home" => eval(&window, "location.assign('/')"),
+        "print" => {
+            if let Some(w) = &window {
+                let _ = w.print();
+            }
+        }
+        "zoom-in" => zoom(app, 1),
+        "zoom-out" => zoom(app, -1),
+        "zoom-reset" => zoom(app, 0),
+        "open-page" => open_page_in_browser(app),
+        "open-site" => {
+            let _ = app.opener().open_url(SITE, None::<&str>);
+        }
+        "reset" => reset_app(app),
+        _ => {}
+    }
+}
+
+fn eval(window: &Option<WebviewWindow>, js: &str) {
+    if let Some(w) = window {
+        let _ = w.eval(js);
+    }
+}
+
+fn show_window(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.unminimize();
+        let _ = w.show();
+        let _ = w.set_focus();
+    }
+}
+
+/// One step bigger (1), smaller (-1) or back to normal (0); remembered.
+fn zoom(app: &AppHandle, step: i32) {
+    let Some(state) = app.try_state::<AppState>() else { return };
+    let Ok(mut z) = state.zoom.lock() else { return };
+    let i = ZOOMS.iter().position(|x| (x - *z).abs() < 0.01).unwrap_or(4) as i32;
+    let next = if step == 0 { 4 } else { (i + step).clamp(0, ZOOMS.len() as i32 - 1) };
+    *z = ZOOMS[next as usize];
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.set_zoom(*z);
+    }
+    let _ = std::fs::write(&state.zoom_file, z.to_string());
+}
+
+fn toggle_login(app: &AppHandle) {
+    let auto = app.autolaunch();
+    let want = !auto.is_enabled().unwrap_or(false);
+    let _ = if want { auto.enable() } else { auto.disable() };
+    set_login_ticks(auto.is_enabled().unwrap_or(want));
+}
+
+fn set_login_ticks(on: bool) {
+    if let Ok(items) = LOGIN_ITEMS.lock() {
+        for item in items.iter() {
+            let _ = item.set_checked(on);
+        }
+    }
+}
+
+fn login_item(app: &AppHandle, text: &str) -> tauri::Result<CheckMenuItem<tauri::Wry>> {
+    let item = CheckMenuItem::with_id(app, "open-at-login", text, true, false, None::<&str>)?;
+    if let Ok(mut items) = LOGIN_ITEMS.lock() {
+        items.push(item.clone());
+    }
+    Ok(item)
+}
+
+/// The page on screen, on nexoraguru.in in the default browser (to share it).
+fn open_page_in_browser(app: &AppHandle) {
+    let mut target = SITE.to_owned();
+    if let Some(Ok(url)) = app.get_webview_window("main").map(|w| w.url()) {
+        target.push_str(url.path());
+        if let Some(q) = url.query() {
+            target.push('?');
+            target.push_str(q);
+        }
+    }
+    let _ = app.opener().open_url(target, None::<&str>);
+}
+
+/// For when something is stuck: forget the saved pages and the sign-in, restart.
+fn reset_app(app: &AppHandle) {
+    let app = app.clone();
+    // A question box waits for an answer: keep it off the menu's own thread.
+    std::thread::spawn(move || {
+        let yes = app
+            .dialog()
+            .message("NexoraGuru will forget its saved pages and sign you out, then restart. Your progress and messages are safe on the server.")
+            .title("Reset NexoraGuru?")
+            .kind(MessageDialogKind::Warning)
+            .buttons(MessageDialogButtons::OkCancelCustom("Reset and restart".into(), "Cancel".into()))
+            .blocking_show();
+        if !yes {
+            return;
+        }
+        if let Some(state) = app.try_state::<AppState>() {
+            let _ = std::fs::remove_dir_all(&state.cache_dir);
+            let _ = std::fs::remove_file(&state.jar_file);
+        }
+        app.restart();
+    });
+}
+
+/* ── window helpers ───────────────────────────────────────────────────── */
+
+fn is_local(url: &Url, port: u16) -> bool {
+    url.scheme() == "http" && url.host_str() == Some("127.0.0.1") && url.port() == Some(port)
+}
+
+/// Videos the site embeds in its pages (the same list the site allows).
+fn is_embed(url: &Url) -> bool {
+    let host = url.host_str().unwrap_or("");
+    let path = url.path();
+    url.scheme() == "https"
+        && (((host == "www.youtube.com" || host == "www.youtube-nocookie.com") && path.starts_with("/embed/"))
+            || host == "player.vimeo.com")
+}
+
+fn open_outside(app: &AppHandle, url: &Url) {
+    if matches!(url.scheme(), "http" | "https" | "mailto" | "tel") {
+        let _ = app.opener().open_url(url.as_str(), None::<&str>);
+    }
+}
+
+fn free_name(dir: &std::path::Path, name: &str) -> PathBuf {
+    let first = dir.join(name);
+    if !first.exists() {
+        return first;
+    }
+    let (stem, ext) = match name.rsplit_once('.') {
+        Some((s, e)) if !s.is_empty() => (s.to_owned(), format!(".{e}")),
+        _ => (name.to_owned(), String::new()),
+    };
+    (2..1000)
+        .map(|i| dir.join(format!("{stem} ({i}){ext}")))
+        .find(|p| !p.exists())
+        .unwrap_or(first)
+}
+
+/* ── the Mac menu bar ─────────────────────────────────────────────────── */
+
+/// The Edit menu matters: without it ⌘C and ⌘V do nothing on a Mac.
+fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
+    let about = AboutMetadata {
+        name: Some("NexoraGuru".into()),
+        version: Some(app.package_info().version.to_string()),
+        website: Some(SITE.into()),
+        website_label: Some("nexoraguru.in".into()),
+        ..Default::default()
+    };
+    let item = |id: &str, text: &str, keys: Option<&str>| MenuItem::with_id(app, id, text, true, keys);
+
+    let app_menu = Submenu::with_items(
+        app,
+        "NexoraGuru",
+        true,
+        &[
+            &PredefinedMenuItem::about(app, Some("About NexoraGuru"), Some(about))?,
+            &item("check-updates", "Check for Updates…", None)?,
+            &PredefinedMenuItem::separator(app)?,
+            &login_item(app, "Open at Login")?,
+            &PredefinedMenuItem::separator(app)?,
+            &PredefinedMenuItem::services(app, None)?,
+            &PredefinedMenuItem::separator(app)?,
+            &PredefinedMenuItem::hide(app, None)?,
+            &PredefinedMenuItem::hide_others(app, None)?,
+            &PredefinedMenuItem::show_all(app, None)?,
+            &PredefinedMenuItem::separator(app)?,
+            &PredefinedMenuItem::quit(app, None)?,
+        ],
+    )?;
+    let file = Submenu::with_items(
+        app,
+        "File",
+        true,
+        &[
+            &item("open-page", "Open This Page in the Browser", Some("CmdOrCtrl+Shift+O"))?,
+            &PredefinedMenuItem::separator(app)?,
+            &item("print", "Print…", Some("CmdOrCtrl+P"))?,
+        ],
+    )?;
+    let edit = Submenu::with_items(
+        app,
+        "Edit",
+        true,
+        &[
+            &PredefinedMenuItem::undo(app, None)?,
+            &PredefinedMenuItem::redo(app, None)?,
+            &PredefinedMenuItem::separator(app)?,
+            &PredefinedMenuItem::cut(app, None)?,
+            &PredefinedMenuItem::copy(app, None)?,
+            &PredefinedMenuItem::paste(app, None)?,
+            &PredefinedMenuItem::select_all(app, None)?,
+        ],
+    )?;
+    let view = Submenu::with_items(
+        app,
+        "View",
+        true,
+        &[
+            &item("reload", "Reload", Some("CmdOrCtrl+R"))?,
+            &PredefinedMenuItem::separator(app)?,
+            &item("zoom-reset", "Actual Size", Some("CmdOrCtrl+0"))?,
+            &item("zoom-in", "Zoom In", Some("CmdOrCtrl+="))?,
+            &item("zoom-out", "Zoom Out", Some("CmdOrCtrl+-"))?,
+            &PredefinedMenuItem::separator(app)?,
+            &PredefinedMenuItem::fullscreen(app, None)?,
+        ],
+    )?;
+    let go = Submenu::with_items(
+        app,
+        "Go",
+        true,
+        &[
+            &item("back", "Back", Some("CmdOrCtrl+["))?,
+            &item("forward", "Forward", Some("CmdOrCtrl+]"))?,
+            &PredefinedMenuItem::separator(app)?,
+            &item("home", "Home", Some("CmdOrCtrl+Shift+H"))?,
+        ],
+    )?;
+    let window = Submenu::with_items(
+        app,
+        "Window",
+        true,
+        &[
+            &PredefinedMenuItem::minimize(app, None)?,
+            &PredefinedMenuItem::maximize(app, Some("Zoom"))?,
+            &PredefinedMenuItem::separator(app)?,
+            &PredefinedMenuItem::close_window(app, None)?,
+        ],
+    )?;
+    let help = Submenu::with_items(
+        app,
+        "Help",
+        true,
+        &[
+            &item("open-site", "Open nexoraguru.in in the Browser", None)?,
+            &PredefinedMenuItem::separator(app)?,
+            &item("reset", "Reset NexoraGuru…", None)?,
+        ],
+    )?;
+    Menu::with_items(app, &[&app_menu, &file, &edit, &view, &go, &window, &help])
+}
+
+/* ── the Windows tray icon ────────────────────────────────────────────── */
+
+#[cfg(not(target_os = "macos"))]
+fn build_tray(app: &AppHandle) -> tauri::Result<()> {
+    use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+    let menu = Menu::with_items(
+        app,
+        &[
+            &MenuItem::with_id(app, "show", "Open NexoraGuru", true, None::<&str>)?,
+            &MenuItem::with_id(app, "open-page", "Open this page in the browser", true, None::<&str>)?,
+            &PredefinedMenuItem::separator(app)?,
+            &MenuItem::with_id(app, "check-updates", "Check for updates", true, None::<&str>)?,
+            &login_item(app, "Open at login")?,
+            &MenuItem::with_id(app, "reset", "Reset NexoraGuru…", true, None::<&str>)?,
+            &PredefinedMenuItem::separator(app)?,
+            &MenuItem::with_id(app, "quit", "Quit NexoraGuru", true, None::<&str>)?,
+        ],
+    )?;
+    let mut tray = TrayIconBuilder::with_id("main")
+        .tooltip("NexoraGuru")
+        .menu(&menu)
+        .show_menu_on_left_click(false)
+        .on_menu_event(|app, event| on_command(app, event.id().as_ref()))
+        .on_tray_icon_event(|tray, event| {
+            if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = event {
+                show_window(tray.app_handle());
+            }
+        });
+    if let Some(icon) = app.default_window_icon() {
+        tray = tray.icon(icon.clone());
+    }
+    tray.build(app)?;
+    Ok(())
+}
+
+/* ── updates of the app itself ────────────────────────────────────────── */
+
+/// Look for a newer version of the app on GitHub. When found, ask before
+/// installing; `asked` says the person chose "Check for Updates…" themselves,
+/// so they also hear when there is nothing new or the check failed.
+async fn check_for_updates(app: AppHandle, asked: bool) {
+    let found = match app.updater() {
+        Ok(u) => u.check().await,
+        Err(e) => Err(e),
+    };
+    match found {
+        Ok(Some(update)) => {
+            let question = format!(
+                "NexoraGuru {} is ready. It takes a minute to download, then the app restarts.\n\nYou have {}.",
+                update.version,
+                app.package_info().version
+            );
+            let yes = ask(&app, "A new version of NexoraGuru", question, "Update and restart", "Later").await;
+            if !yes {
+                return;
+            }
+            match update.download_and_install(|_, _| {}, || {}).await {
+                Ok(()) => app.restart(),
+                Err(e) => tell(&app, "The update didn't install", format!("Please try again later with Check for Updates.\n\n({e})")),
+            }
+        }
+        Ok(None) => {
+            if asked {
+                tell(&app, "You're up to date", format!("NexoraGuru {} is the newest version.", app.package_info().version));
+            }
+        }
+        Err(e) => {
+            if asked {
+                tell(&app, "Couldn't check for updates", format!("Check your internet connection and try again.\n\n({e})"));
+            }
+        }
+    }
+}
+
+/// A question with two answers, without holding up the app while it waits.
+async fn ask(app: &AppHandle, title: &str, text: String, yes: &str, no: &str) -> bool {
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    app.dialog()
+        .message(text)
+        .title(title)
+        .buttons(MessageDialogButtons::OkCancelCustom(yes.into(), no.into()))
+        .show(move |answer| {
+            let _ = tx.send(answer);
+        });
+    rx.await.unwrap_or(false)
+}
+
+fn tell(app: &AppHandle, title: &str, text: String) {
+    app.dialog()
+        .message(text)
+        .title(title)
+        .kind(MessageDialogKind::Info)
+        .buttons(MessageDialogButtons::Ok)
+        .show(|_| {});
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NexoraGuru",
+  "version": "1.0.0",
+  "identifier": "in.nexoraguru.desktop",
+  "build": {
+    "frontendDist": "../boot"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    },
+    "macOSPrivateApi": false
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "shortDescription": "NexoraGuru",
+    "longDescription": "Learn computer science and prepare for GATE, with every idea animated step by step.",
+    "copyright": "© NexoraGuru",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../../client/dist/": "site/"
+    },
+    "createUpdaterArtifacts": true,
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": true,
+      "entitlements": "Entitlements.plist",
+      "dmg": {
+        "windowSize": {
+          "width": 600,
+          "height": 380
+        },
+        "appPosition": {
+          "x": 160,
+          "y": 190
+        },
+        "applicationFolderPosition": {
+          "x": 440,
+          "y": 190
+        }
+      }
+    },
+    "publisher": "NexoraGuru",
+    "homepage": "https://nexoraguru.in",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "displayLanguageSelector": false,
+        "startMenuFolder": "NexoraGuru"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgyODhDNTBDMkYwQzk3MTcKUldRWGx3d3ZETVdJZ2loVHFrNFk0bGg0cGYvaFYramQzM29veENnelAyM1Y1Z21RclJlYU1RcC8K",
+      "endpoints": [
+        "https://github.com/Gurudeep306/Nexora/releases/download/desktop/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
