@@ -194,9 +194,15 @@ pub fn run() {
             set_login_ticks(handle.autolaunch().is_enabled().unwrap_or(false));
 
             // Look for a new version of the app a little after it opens, then every six hours.
+            // An app macOS runs from a read-only copy (opened from the .dmg or
+            // Downloads) can't update itself, so first offer to move it to Applications.
             let h = handle.clone();
             tauri::async_runtime::spawn(async move {
-                tokio::time::sleep(Duration::from_secs(8)).await;
+                tokio::time::sleep(Duration::from_secs(3)).await;
+                if offer_move_to_applications(&h, false).await {
+                    return;
+                }
+                tokio::time::sleep(Duration::from_secs(5)).await;
                 loop {
                     check_for_updates(h.clone(), false).await;
                     tokio::time::sleep(UPDATE_EVERY).await;
@@ -571,6 +577,10 @@ async fn check_for_updates(app: AppHandle, asked: bool) {
                 update.version,
                 app.package_info().version
             );
+            if read_only_copy().is_some() {
+                offer_move_to_applications(&app, true).await;
+                return;
+            }
             let yes = ask(&app, "A new version of NexoraGuru", question, "Update and restart", "Later").await;
             if !yes {
                 return;
@@ -591,6 +601,102 @@ async fn check_for_updates(app: AppHandle, asked: bool) {
             }
         }
     }
+}
+
+/* ── a Mac app opened from a read-only place ───────────────────────────── */
+
+/// The app's bundle when macOS runs it from a read-only place: straight from
+/// the .dmg (/Volumes/…), or a downloaded app it "translocated" because it was
+/// never moved with Finder (…/AppTranslocation/…). There it can't update itself.
+fn read_only_copy() -> Option<PathBuf> {
+    if !cfg!(target_os = "macos") {
+        return None;
+    }
+    let exe = std::env::current_exe().ok()?;
+    let bundle = exe.ancestors().find(|p| p.extension().is_some_and(|e| e == "app"))?.to_path_buf();
+    is_read_only_place(&bundle).then_some(bundle)
+}
+
+fn is_read_only_place(bundle: &std::path::Path) -> bool {
+    let s = bundle.to_string_lossy();
+    s.contains("/AppTranslocation/") || s.starts_with("/Volumes/")
+}
+
+/// Offer to copy the app into Applications and open it from there. Returns
+/// true when the app is moving (this copy is about to quit). `for_update`
+/// words it for the update the person just chose; at launch it asks once per
+/// copy so "Not now" is respected.
+async fn offer_move_to_applications(app: &AppHandle, for_update: bool) -> bool {
+    let Some(bundle) = read_only_copy() else { return false };
+    let text = if for_update {
+        "A new version is ready, but NexoraGuru is running from the download (the .dmg or Downloads), where macOS doesn't let it update.\n\nMove it to Applications? It reopens from there in a moment, still signed in, and then updates normally."
+    } else {
+        "NexoraGuru is running from the download (the .dmg or Downloads). macOS keeps apps there read-only, so it can't update itself.\n\nMove it to Applications? It reopens from there in a moment, still signed in."
+    };
+    if !ask(app, "Move NexoraGuru to Applications", text.into(), "Move to Applications", "Not now").await {
+        return false;
+    }
+    match move_to_applications(&bundle) {
+        Ok(target) => {
+            // Open the new copy once this one has quit (one copy runs at a time).
+            let started = std::process::Command::new("/bin/sh")
+                .args(["-c", "sleep 1; /usr/bin/open \"$0\"", &target.to_string_lossy()])
+                .spawn();
+            match started {
+                Ok(_) => {
+                    app.exit(0);
+                    true
+                }
+                Err(e) => {
+                    tell(app, "Moved to Applications", format!("Quit NexoraGuru and open it from Applications.\n\n({e})"));
+                    false
+                }
+            }
+        }
+        Err(e) => {
+            tell(
+                app,
+                "Couldn't move NexoraGuru",
+                format!("Quit NexoraGuru, drag it from the .dmg window onto Applications in Finder, then open it from Applications.\n\n({e})"),
+            );
+            false
+        }
+    }
+}
+
+/// Copy the bundle into /Applications (or ~/Applications when that isn't
+/// writable), replacing an older copy, and clear the download mark so macOS
+/// runs it in place. The person already allowed this app with "Open Anyway".
+fn move_to_applications(bundle: &std::path::Path) -> Result<PathBuf, String> {
+    let name = bundle.file_name().ok_or("no app name")?;
+    let mut places = vec![PathBuf::from("/Applications")];
+    if let Some(home) = std::env::var_os("HOME") {
+        places.push(PathBuf::from(home).join("Applications"));
+    }
+    let mut last = String::from("no place to copy to");
+    for dir in places {
+        let target = dir.join(name);
+        let _ = std::fs::create_dir_all(&dir);
+        if target.exists() {
+            if let Err(e) = std::fs::remove_dir_all(&target) {
+                last = format!("{}: {e}", target.display());
+                continue;
+            }
+        }
+        let copied = std::process::Command::new("/usr/bin/ditto").arg(bundle).arg(&target).status();
+        match copied {
+            Ok(s) if s.success() => {
+                let _ = std::process::Command::new("/usr/bin/xattr")
+                    .args(["-dr", "com.apple.quarantine"])
+                    .arg(&target)
+                    .status();
+                return Ok(target);
+            }
+            Ok(s) => last = format!("copy to {} failed ({s})", dir.display()),
+            Err(e) => last = format!("copy to {} failed: {e}", dir.display()),
+        }
+    }
+    Err(last)
 }
 
 /// A question with two answers, without holding up the app while it waits.
@@ -621,6 +727,15 @@ mod tests {
 
     fn go(u: &str) -> Go {
         where_to(&u.parse().unwrap(), 47821, "nexoraguru.in")
+    }
+
+    #[test]
+    fn a_copy_run_from_the_download_is_seen() {
+        let p = |s: &str| is_read_only_place(std::path::Path::new(s));
+        assert!(p("/private/var/folders/g8/x/T/AppTranslocation/3A83/d/NexoraGuru.app"));
+        assert!(p("/Volumes/NexoraGuru/NexoraGuru.app"));
+        assert!(!p("/Applications/NexoraGuru.app"));
+        assert!(!p("/Users/asha/Applications/NexoraGuru.app"));
     }
 
     #[test]

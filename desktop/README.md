@@ -89,6 +89,10 @@ icon, menu and sign-in.
    check the app (it is not paid-signed with Apple). Open **System Settings →
    Privacy & Security**, scroll down and click **Open Anyway**, then
    **Open**. This is needed only once.
+4. Always open it from **Applications**, not from the `.dmg` window or
+   Downloads: macOS keeps those copies read-only, so the app can't update
+   itself there. If you open it from there anyway, the app offers **Move to
+   Applications** and reopens from there by itself, still signed in.
 
 **Windows:**
 
