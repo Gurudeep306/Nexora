@@ -2123,6 +2123,80 @@ function createAdminRouter(deps) {
     }),
   );
 
+  /* ── System (Admin → System): the server's health, and owner-only upkeep ── */
+  router.get(
+    "/api/admin/system",
+    requirePerm("analytics.view"),
+    h(async (_req, res) => {
+      const os = require("os");
+      const mem = process.memoryUsage();
+      const mb = (n) => Math.round(n / 1048576);
+      const count = async (sql) => {
+        try {
+          return (await get(sql))?.n ?? null;
+        } catch {
+          return null;
+        }
+      };
+      const online = realtime?.online?.() || null;
+      res.json({
+        ok: true,
+        system: {
+          node: process.version,
+          platform: `${os.platform()} ${os.arch()}`,
+          env: process.env.NODE_ENV || "development",
+          commit: (process.env.RENDER_GIT_COMMIT || process.env.GIT_COMMIT || "").slice(0, 7) || null,
+          uptimeSec: Math.round(process.uptime()),
+          startedAt: new Date(Date.now() - process.uptime() * 1000).toISOString(),
+          cpus: os.cpus().length,
+          load: os.loadavg().map((x) => Math.round(x * 100) / 100),
+          memory: { rssMb: mb(mem.rss), heapUsedMb: mb(mem.heapUsed), heapTotalMb: mb(mem.heapTotal), freeMb: mb(os.freemem()), totalMb: mb(os.totalmem()) },
+          sessions: await count("SELECT COUNT(*) AS n FROM sessions"),
+          users: await count("SELECT COUNT(*) AS n FROM users"),
+          online: online ? online.length : null,
+        },
+      });
+    }),
+  );
+
+  // Sign every account out on every device (after a leak, say). The owner stays signed in here.
+  router.post(
+    "/api/admin/system/signout-all",
+    requireOwner,
+    h(async (req, res) => {
+      if (req.body?.confirm !== "SIGN OUT EVERYONE") bad("Type SIGN OUT EVERYONE to confirm");
+      const before = (await get("SELECT COUNT(*) AS n FROM sessions"))?.n ?? 0;
+      await run("DELETE FROM sessions WHERE COALESCE(json_extract(sess, '$.user.username'), '') <> ?", [req.access.username]);
+      const after = (await get("SELECT COUNT(*) AS n FROM sessions"))?.n ?? 0;
+      await audit(req, "system.signout_all", { targetType: "site", target: "sessions", after: { removed: before - after } });
+      res.json({ ok: true, removed: before - after });
+    }),
+  );
+
+  // Every account as a CSV file (username, name, email, role, verified, joined, last seen).
+  router.get(
+    "/api/admin/export/users",
+    requirePerm("users.view"),
+    h(async (req, res) => {
+      const rows = await all(
+        "SELECT username, display_name, email, role, verified, created_at, last_seen FROM users ORDER BY created_at DESC LIMIT 50000",
+      );
+      const cell = (v) => {
+        const t = v == null ? "" : String(v);
+        // Quote every cell, double inner quotes, and defuse spreadsheet formulas.
+        return `"${(/^[=+\-@]/.test(t) ? `'${t}` : t).replace(/"/g, '""')}"`;
+      };
+      const head = ["username", "display_name", "email", "role", "verified", "joined", "last_seen"];
+      const lines = [head.join(",")].concat(
+        rows.map((r) => [r.username, r.display_name, r.email, r.role || "member", r.verified ? "yes" : "no", r.created_at, r.last_seen].map(cell).join(",")),
+      );
+      await audit(req, "users.export", { targetType: "site", target: "users", after: { rows: rows.length } });
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      res.setHeader("Content-Disposition", `attachment; filename="nexoraguru-users-${new Date().toISOString().slice(0, 10)}.csv"`);
+      res.send(lines.join("\r\n") + "\r\n");
+    }),
+  );
+
   return { router, invalidateBadges };
 }
 
