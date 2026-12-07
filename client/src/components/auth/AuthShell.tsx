@@ -2,25 +2,21 @@
   The frame of the sign-in and password pages, after Tailark's "Veil" login
   block (github.com/tailark/blocks, MIT): the site's mark and the light/dark
   choice on top, one solid card in the middle, a quiet line at the foot. On a
-  wide screen, real lessons from the animation library play beside the card
-  (on a phone the form stands alone). It wears the same faint grid as the
-  landing page, and nothing moves with the pointer.
+  wide screen a still panel sits beside the card: three true lines about the
+  site and a real screen of it (on a phone the form stands alone). It wears
+  the same faint grid as the landing page, and nothing on it moves (owner's
+  call, 2026-12).
 */
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
-import { Moon, ShieldCheck, Sun } from 'lucide-react'
+import { Check, Moon, ShieldCheck, Sun } from 'lucide-react'
 import { LogoMark } from '@/components/brand/Logo'
-import { FeatureFx } from '@/components/effects/FeatureFx'
 import { useTheme } from '@/context/ThemeContext'
-import { LessonLoop } from '@/motion/LessonLoop'
-import { binarySearch, bfs, listInsert } from '@/motion/lessons'
-import { halfAdder, roundRobin } from '@/motion/lessons-subjects'
 import './auth.css'
 
-const SHOW = [roundRobin, binarySearch, listInsert, bfs, halfAdder]
+/** True of the site today (the same numbers as the landing page). */
+const POINTS = ['3,987 past GATE questions with checked solutions', '1,394 lessons across 65 subjects', 'A judge that runs more than 30 languages']
 
-const EASE = [0.16, 1, 0.3, 1] as const
 const YEAR = new Date().getFullYear()
 
 /** Light or dark: the only two choices (owner's choice, 2026-12). */
@@ -39,7 +35,6 @@ export function ModeChoice() {
 }
 
 export function AuthShell({ children, below }: { children: ReactNode; below?: ReactNode }) {
-  const still = useReducedMotion()
   return (
     <div className="au-root">
       <div className="au-grid" aria-hidden="true" />
@@ -53,28 +48,27 @@ export function AuthShell({ children, below }: { children: ReactNode; below?: Re
 
       <main className="au-main">
         <div className="au-split">
-        <motion.div
-          className="w-full max-w-[408px]"
-          initial={still ? { opacity: 0 } : { opacity: 0, y: 14, filter: 'blur(6px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 0.7, ease: EASE }}
-        >
+        <div className="w-full max-w-[408px]">
           <div className="au-card ui-solid">
-            <FeatureFx meteors={0} specks={22} />
             <div className="relative">{children}</div>
           </div>
           {below && <div className="mt-6 text-center text-[13.5px] text-text-secondary">{below}</div>}
-        </motion.div>
-        <motion.aside
-          className="au-show ui-solid"
-          aria-label="A lesson playing"
-          initial={still ? { opacity: 0 } : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
-        >
-          <p className="au-show-kicker">Every idea in computer science, set in motion</p>
-          <LessonLoop makers={SHOW} maxWidth={560} />
-        </motion.aside>
+        </div>
+        <aside className="au-show" aria-label="About NexoraGuru">
+          <p className="au-show-title">Computer science, taught the way it should be</p>
+          <ul className="au-show-points">
+            {POINTS.map((p) => (
+              <li key={p}>
+                <Check className="size-4 shrink-0 text-state-success" aria-hidden="true" />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <div className="au-show-shot ui-solid" aria-hidden="true">
+            <img src="/landing/gate-light.webp" alt="" width={2400} height={1500} loading="lazy" decoding="async" data-only="light" />
+            <img src="/landing/gate-dark.webp" alt="" width={2400} height={1500} loading="lazy" decoding="async" data-only="dark" />
+          </div>
+        </aside>
         </div>
       </main>
 

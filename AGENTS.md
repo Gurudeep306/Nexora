@@ -240,9 +240,11 @@ from a range, since test files run in parallel and a clash fails the run.
   "Dusk" hero, features, stats, FAQ, call to action and footer for the landing;
   "Veil" login for sign-in), on the site's tokens and solid boxes with the box
   material. One ink button (white on dark, black on light) per screen; Light
-  and Dark are the only choices; nothing follows the pointer. The hero window
-  plays real lessons from the animation library, one after another
-  (`components/landing/Showcase.tsx`). Every
+  and Dark are the only choices; nothing follows the pointer. **Nothing moves
+  on the landing, sign-in or private-mode pages** (owner's call, 2026-12): the
+  hero and tour show still pictures of the real product in light and dark
+  (`client/public/landing/*.webp`, made by `node scripts/landing/capture.cjs`;
+  retake them when those screens change). Every
   number and line must stay true (3,987 GATE questions from 54 papers,
   1991–2026; 69 subject maps; 30+ judge languages): check before changing.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in

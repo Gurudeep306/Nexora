@@ -1,12 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, BookOpenText, CalendarCheck, Check, Code2, Layers, Moon, Network, RotateCcw, Sun, Timer, TrendingUp, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowRight, CalendarCheck, Check, Moon, RotateCcw, Sun, Timer, TrendingUp, X } from 'lucide-react'
 import { LogoMark } from '@/components/brand/Logo'
-import { Showcase } from '@/components/landing/Showcase'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/sc/accordion'
-import { BlurFade } from '@/components/sc/blur-fade'
-import { FeatureFx } from '@/components/effects/FeatureFx'
 import { OAUTH_KEY, useAuth } from '@/context/AuthContext'
 import { useTheme } from '@/context/ThemeContext'
 import { cn } from '@/lib/utils'
@@ -22,8 +19,13 @@ import '@/components/landing/home.css'
  * headline, two actions and the product in a framed window), features one
  * (bento cards with a lead phrase), stats one, FAQs one, call-to-action one
  * and footer one, adapted to the site's tokens and solid boxes. The FAQ is
- * shadcn/ui's Accordion and the reveal is Magic UI's BlurFade (both MIT,
- * components/sc). The window plays the site's own lesson animations.
+ * shadcn/ui's Accordion (MIT, components/sc).
+ *
+ * Owner's call (2026-12): no animation on the first page. The hero frames a
+ * still picture of the real product, as Tailark's hero does, and the tour
+ * below shows three real screens (public/landing/*.webp, light and dark,
+ * captured from the running site with scripts/landing/capture.cjs). Nothing
+ * moves on this page.
  *
  * Every word and number is true to the site: 3,987 GATE questions from 54
  * papers (1991-2026, src/gate/questions.json), 69 subject maps
@@ -36,8 +38,8 @@ const YEAR = new Date().getFullYear()
 const SIGNUP = '/auth?mode=register'
 
 const NAV = [
-  { href: '#see', label: 'See it move' },
-  { href: '#features', label: 'Features' },
+  { href: '#tour', label: 'Inside' },
+  { href: '#more', label: 'Features' },
   { href: '#gate', label: 'GATE CSE' },
   { href: '#faq', label: 'FAQ' },
 ]
@@ -60,7 +62,6 @@ const FAQ: { q: string; a: string }[] = [
   { q: 'Does it work on a phone?', a: 'Yes. Nothing to install; everything runs in the browser. Lessons, practice and GATE work on a phone. Longer code is kinder on a laptop.' },
 ]
 
-const EASE = [0.16, 1, 0.3, 1] as const
 
 /* ───────────────────────── header (Tailark hero header) ───────────────────────── */
 
@@ -175,66 +176,74 @@ function Header() {
 
 /* ───────────────────────── hero (Tailark hero section one) ───────────────────────── */
 
+/** A real screen of the site, in the mode the visitor is looking at (both are loaded lazily but the hero). */
+function Shot({ name, alt, eager }: { name: 'reader' | 'gate' | 'map'; alt: string; eager?: boolean }) {
+  const common = { width: 2400, height: 1500, decoding: 'async' as const, loading: eager ? ('eager' as const) : ('lazy' as const), className: 'lh-shot-img' }
+  return (
+    <>
+      <img {...common} src={`/landing/${name}-light.webp`} alt={alt} data-only="light" fetchPriority={eager ? 'high' : undefined} />
+      <img {...common} src={`/landing/${name}-dark.webp`} alt="" aria-hidden="true" data-only="dark" />
+    </>
+  )
+}
+
+/** The picture in a browser frame: three dots and the address it was taken at. */
+function Frame({ url, children, className }: { url: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={cn('lh-window ui-solid relative overflow-hidden rounded-2xl bg-bg-surface', className)}>
+      <div className="lh-window-bar" aria-hidden="true">
+        <span className="lh-dot" />
+        <span className="lh-dot" />
+        <span className="lh-dot" />
+        <span className="lh-url">{url}</span>
+      </div>
+      <div className="lh-shot">{children}</div>
+    </div>
+  )
+}
+
 function Hero() {
-  const still = useReducedMotion()
-  const rise = (delay: number) => (still ? {} : { initial: { opacity: 0, y: 14, filter: 'blur(6px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, transition: { duration: 0.7, delay, ease: EASE } })
   return (
     <section className="relative pt-28 md:pt-40">
       <div aria-hidden="true" className="lh-hero-grid" />
       <div className="relative mx-auto max-w-6xl px-6 text-center">
-        <motion.div {...rise(0)}>
-          <a href="#see" className="lh-pill group">
-            <span className="text-[13px] font-medium text-text-primary">Free</span>
-            <span className="lh-pill-rule" aria-hidden="true" />
-            <span className="text-[13px] text-text-secondary">Made in India, for every CS student</span>
-            <span className="lh-pill-arrow" aria-hidden="true">
-              <span className="flex w-12 -translate-x-1/2 transition-transform duration-500 ease-out group-hover:translate-x-0">
-                <span className="flex size-6"><ArrowRight className="m-auto size-3" /></span>
-                <span className="flex size-6"><ArrowRight className="m-auto size-3" /></span>
-              </span>
-            </span>
-          </a>
-        </motion.div>
+        <a href="#tour" className="lh-pill group">
+          <span className="text-[13px] font-medium text-text-primary">Free</span>
+          <span className="lh-pill-rule" aria-hidden="true" />
+          <span className="text-[13px] text-text-secondary">Made in India, for every CS student</span>
+          <span className="lh-pill-arrow" aria-hidden="true">
+            <span className="flex size-6"><ArrowRight className="m-auto size-3" /></span>
+          </span>
+        </a>
 
-        <motion.h1 {...rise(0.08)} className="mx-auto mt-8 max-w-4xl text-[2.6rem] leading-[1.04] font-medium tracking-[-0.035em] text-balance text-text-primary sm:text-6xl lg:mt-10 xl:text-7xl">
-          Every idea in computer science, set in motion
-        </motion.h1>
-        <motion.p {...rise(0.16)} className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-balance text-text-secondary md:text-lg">
-          Watch each idea unfold step by step until it clicks. Then build it, test it against a real judge, and carry it into GATE, interviews and contests.
-        </motion.p>
+        <h1 className="mx-auto mt-8 max-w-4xl text-[2.6rem] leading-[1.04] font-medium tracking-[-0.035em] text-balance text-text-primary sm:text-6xl lg:mt-10 xl:text-7xl">
+          Computer science, taught the way it should be
+        </h1>
+        <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-balance text-text-secondary md:text-lg">
+          Lessons that explain every step, past GATE papers with checked solutions, and a real judge for your code. One calm place from your first lesson to the exam hall.
+        </p>
 
-        <motion.div {...rise(0.24)} className="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
           <Link to={SIGNUP} className="lh-btn lh-btn-ink lh-btn-lg lh-btn-wide">
             {CTA}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-          <a href="#see" className="lh-btn lh-btn-ghost lh-btn-lg lh-btn-wide">
-            See it move
+          <a href="#tour" className="lh-btn lh-btn-ghost lh-btn-lg lh-btn-wide">
+            Look inside
           </a>
-        </motion.div>
-        <motion.p {...rise(0.3)} className="mt-4 text-[12.5px] text-text-muted">
-          No card. No install. Works on a phone.
-        </motion.p>
+        </div>
+        <p className="mt-4 text-[12.5px] text-text-muted">No card. No install. Works on a phone.</p>
       </div>
 
-      {/* The product, framed (Tailark's masked frame and inner ring). */}
-      <motion.div {...(still ? {} : { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1, delay: 0.36, ease: EASE } })} id="see" className="relative mx-auto mt-14 max-w-6xl scroll-mt-24 px-3 sm:mt-20 sm:px-6">
+      {/* The product, framed (Tailark's masked frame and inner ring), as a still picture. */}
+      <div className="relative mx-auto mt-14 max-w-6xl px-3 sm:mt-20 sm:px-6">
         <div className="relative p-2 sm:p-4">
           <div aria-hidden="true" className="lh-frame" />
-          <div className="lh-window ed-specimen ui-solid relative overflow-hidden rounded-2xl bg-bg-surface">
-            <FeatureFx meteors={3} specks={36} />
-            <div className="relative flex items-center gap-1.5 px-4 py-3 sm:px-5" aria-hidden="true">
-              <span className="lh-dot" />
-              <span className="lh-dot" />
-              <span className="lh-dot" />
-              <span className="ml-3 truncate text-[12px] text-text-muted">nexoraguru.in/learn</span>
-            </div>
-            <div className="relative px-4 pt-2 pb-6 sm:px-8 sm:pb-8 md:px-12 md:pb-10">
-              <Showcase />
-            </div>
-          </div>
+          <Frame url="nexoraguru.in/courses/os/process-states">
+            <Shot name="reader" eager alt="A lesson on process states in the NexoraGuru reader: the chapter list on the left, the lesson in the middle, and its outline on the right." />
+          </Frame>
         </div>
-      </motion.div>
+      </div>
 
       {/* Logo cloud, as words: where the practice problems come from. */}
       <div className="mx-auto mt-16 max-w-5xl px-6 pb-8 md:mt-20">
@@ -251,210 +260,71 @@ function Hero() {
   )
 }
 
-/* ───────────────────────── features (Tailark features one) ───────────────────────── */
+/* ───────────────────────── tour (Tailark content sections, image beside text) ───────────────────────── */
 
-function Lead({ lead, children }: { lead: string; children: ReactNode }) {
-  return (
-    <p className="max-w-sm text-[17px] leading-snug font-medium text-text-secondary">
-      <span className="text-text-primary">{lead}</span> {children}
-    </p>
-  )
-}
+const TOUR: { id: string; kicker: string; title: string; text: string; points: string[]; shot: 'reader' | 'gate' | 'map'; url: string; alt: string; link: [string, string] }[] = [
+  {
+    id: 'gate',
+    kicker: 'GATE CSE',
+    title: 'Every past paper, every answer checked',
+    text: 'Practise real questions by subject and topic, see the official key, and read a solution that shows the working.',
+    points: ['3,987 questions from 54 papers, 1991 to 2026', 'Timed tests in an exam-style console', 'Missed questions come back for review'],
+    shot: 'gate',
+    url: 'nexoraguru.in/gate/practice',
+    alt: 'GATE practice: a 2023 question on CPU scheduling and starvation, with the three correct options marked and the solution below.',
+    link: ['Open GATE practice', '/gate'],
+  },
+  {
+    id: 'map',
+    kicker: 'Courses',
+    title: 'One map of the whole subject',
+    text: 'Every subject, chapter and lesson on one map, linked by what each needs first. Nothing is locked; your progress lights it up.',
+    points: ['1,394 lessons in 331 chapters', 'Written lessons with checks you answer as you read', 'Pick up where you stopped, on any device'],
+    shot: 'map',
+    url: 'nexoraguru.in/courses',
+    alt: 'The Courses map: subjects such as Data Structures, Discrete Mathematics and Linear Algebra, joined by arrows to what they need first.',
+    link: ['See all courses', '/courses'],
+  },
+]
 
-/** A sorted row with the pointer walking to the middle: what a lesson looks like. */
-function LessonArt() {
-  const cells = [3, 8, 12, 19, 23, 31, 40]
+function Tour() {
   return (
-    <div aria-hidden="true" className="lh-art-lesson">
-      <div className="flex justify-center gap-1.5">
-        {cells.map((n, k) => (
-          <span key={n} className={cn('lh-cell', k === 3 && 'is-mid', k > 3 && 'is-out')}>
-            {n}
-          </span>
-        ))}
-      </div>
-      <div className="lh-ptrs">
-        <span>lo</span>
-        <span className="is-mid">mid</span>
-        <span>hi</span>
-      </div>
-      <p className="mt-5 text-center text-[13px] text-text-secondary">19 is too small. Everything left of it goes too.</p>
-    </div>
-  )
-}
-
-/** The judge: a real kind of run, tests passing one by one. */
-function JudgeArt() {
-  const tests = [
-    ['Sample 1', '3 ms'],
-    ['Sample 2', '4 ms'],
-    ['Hidden 1', '11 ms'],
-    ['Hidden 2', '18 ms'],
-  ]
-  return (
-    <div aria-hidden="true" className="lh-art-judge">
-      <div className="lh-code">
-        <div className="lh-code-bar">
-          <span className="lh-chip is-on">C++</span>
-          <span className="lh-chip">Python</span>
-          <span className="lh-chip">Java</span>
-          <span className="lh-chip">Rust</span>
-          <span className="lh-chip">Go</span>
-          <span className="ml-auto text-[11px] text-text-muted">30+ languages</span>
-        </div>
-        <pre className="lh-pre">
-          <code>
-            <span className="t-k">int</span> lo = <span className="t-n">0</span>, hi = n - <span className="t-n">1</span>;{'\n'}
-            <span className="t-k">while</span> (lo &lt;= hi) {'{'}
-            {'\n'}
-            {'  '}
-            <span className="t-k">int</span> mid = lo + (hi - lo) / <span className="t-n">2</span>;{'\n'}
-            {'  '}
-            <span className="t-k">if</span> (a[mid] == x) <span className="t-k">return</span> mid;{'\n'}
-            {'  '}a[mid] &lt; x ? lo = mid + <span className="t-n">1</span> : hi = mid - <span className="t-n">1</span>;{'\n'}
-            {'}'}
-          </code>
-        </pre>
-      </div>
-      <ul className="lh-tests">
-        {tests.map(([name, ms], k) => (
-          <li key={name} style={{ ['--k' as string]: k }}>
-            <Check className="size-3.5 text-state-success" />
-            <span className="flex-1">{name}</span>
-            <span className="tabular-nums text-text-muted">{ms}</span>
-          </li>
-        ))}
-        <li className="lh-verdict" style={{ ['--k' as string]: 4 }}>
-          Accepted
-        </li>
-      </ul>
-    </div>
-  )
-}
-
-/** A real GATE question (GATE CSE 2016, set 1, Q22), answered. */
-function GateArt() {
-  const opts = [
-    ['A', 'Atomicity'],
-    ['B', 'Consistency'],
-    ['C', 'Isolation'],
-    ['D', 'Deadlock-freedom'],
-  ]
-  return (
-    <div aria-hidden="true" className="lh-art-gate">
-      <p className="text-[11.5px] text-text-muted">GATE CSE 2016 · Set 1 · Q22 · 1 mark</p>
-      <p className="mt-2 text-[13.5px] leading-snug text-text-primary">Which one of the following is NOT a part of the ACID properties of database transactions?</p>
-      <ul className="mt-3 grid gap-1.5">
-        {opts.map(([l, t]) => (
-          <li key={l} className={cn('lh-opt', l === 'D' && 'is-right')}>
-            <span className="lh-opt-l">{l}</span>
-            {t}
-            {l === 'D' && <Check className="ml-auto size-3.5" />}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-/** A subject as a radial tree: mastery lights the branches you finished. */
-function NexusArt() {
-  const R = [
-    { x: 50, y: 50, r: 7, on: 2 },
-    { x: 22, y: 30, r: 4.5, on: 2 },
-    { x: 78, y: 28, r: 4.5, on: 1 },
-    { x: 80, y: 72, r: 4.5, on: 0 },
-    { x: 24, y: 74, r: 4.5, on: 2 },
-    { x: 8, y: 16, r: 2.6, on: 2 },
-    { x: 30, y: 10, r: 2.6, on: 1 },
-    { x: 94, y: 14, r: 2.6, on: 0 },
-    { x: 96, y: 44, r: 2.6, on: 1 },
-    { x: 95, y: 88, r: 2.6, on: 0 },
-    { x: 64, y: 94, r: 2.6, on: 0 },
-    { x: 8, y: 90, r: 2.6, on: 2 },
-    { x: 6, y: 56, r: 2.6, on: 1 },
-  ]
-  const E = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [1, 6], [2, 7], [2, 8], [3, 9], [3, 10], [4, 11], [4, 12]]
-  return (
-    <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" className="lh-art-nexus">
-      {E.map(([a, b]) => (
-        <line key={`${a}-${b}`} x1={R[a].x} y1={R[a].y} x2={R[b].x} y2={R[b].y} className={cn('lh-edge', R[b].on === 2 && 'is-on')} />
-      ))}
-      {R.map((n, k) => (
-        <circle key={k} cx={n.x} cy={n.y} r={n.r} className={cn('lh-node', n.on === 2 && 'is-on', n.on === 1 && 'is-half')} />
-      ))}
-    </svg>
-  )
-}
-
-function Features() {
-  return (
-    <section id="features" className="scroll-mt-20 py-20 md:py-28">
+    <section id="tour" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <BlurFade inView>
-          <h2 className="max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.03em] text-balance text-text-secondary lg:text-5xl">
-            <span className="text-text-primary">Watch it, then build it.</span> One place from the first lesson to the exam hall.
-          </h2>
-        </BlurFade>
+        <h2 className="max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.03em] text-balance text-text-secondary lg:text-5xl">
+          <span className="text-text-primary">Built for how you actually study.</span> Read, practise, test yourself, and come back to what you missed.
+        </h2>
 
-        <div className="mt-10 grid grid-cols-1 gap-3 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
-          <BlurFade inView delay={0.05} className="lh-card ui-solid">
-            <div className="p-7 md:p-8">
-              <Lead lead="Lessons that move.">Every step animated, with the derivation, the proof and code in five languages.</Lead>
-            </div>
-            <div className="px-7 pb-8 md:px-8">
-              <LessonArt />
-            </div>
-            <Link to="/courses" className="lh-card-link">
-              <BookOpenText className="size-4" aria-hidden="true" /> Courses
-            </Link>
-          </BlurFade>
-
-          <BlurFade inView delay={0.1} className="lh-card ui-solid lg:col-span-2">
-            <div className="p-7 md:p-8">
-              <Lead lead="A real judge.">Problems from six sites, run on real tests in more than thirty languages.</Lead>
-            </div>
-            <div className="px-4 pb-8 sm:px-7 md:px-8">
-              <JudgeArt />
-            </div>
-            <Link to="/problems" className="lh-card-link">
-              <Code2 className="size-4" aria-hidden="true" /> Practice
-            </Link>
-          </BlurFade>
-
-          <BlurFade inView delay={0.05} className="lh-card ui-solid lg:col-span-2">
-            <div className="grid h-full gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-              <div className="p-7 md:p-8">
-                <Lead lead="Sixty-nine subjects, one map.">Each subject is a tree of ideas. Mastery is worked out from the lessons you finish and the questions you solve.</Lead>
-                <ul className="lh-legend" aria-label="Map key">
-                  <li><span className="lh-key is-on" aria-hidden="true" /> Mastered</li>
-                  <li><span className="lh-key is-half" aria-hidden="true" /> Learning</li>
-                  <li><span className="lh-key" aria-hidden="true" /> Not yet</li>
+        <div className="mt-16 grid gap-20 md:mt-24 md:gap-28">
+          {TOUR.map((t, k) => (
+            <article key={t.id} id={t.id} className={cn('lh-row scroll-mt-24', k % 2 === 1 && 'is-flip')}>
+              <div className="lh-row-text">
+                <p className="text-[13px] font-medium text-accent-brand">{t.kicker}</p>
+                <h3 className="mt-2 text-[28px] leading-tight font-medium tracking-[-0.025em] text-balance text-text-primary md:text-[32px]">{t.title}</h3>
+                <p className="mt-4 text-[16px] leading-relaxed text-text-secondary">{t.text}</p>
+                <ul className="mt-6 grid gap-2.5">
+                  {t.points.map((p) => (
+                    <li key={p} className="flex gap-2.5 text-[15px] text-text-secondary">
+                      <Check className="mt-1 size-4 shrink-0 text-state-success" aria-hidden="true" />
+                      {p}
+                    </li>
+                  ))}
                 </ul>
+                <Link to={t.link[1]} className="lh-more">
+                  {t.link[0]}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
               </div>
-              <div className="flex items-center justify-center px-7 pb-8 md:py-8 md:pr-10">
-                <NexusArt />
+              <div className="lh-row-shot">
+                <Frame url={t.url}>
+                  <Shot name={t.shot} alt={t.alt} />
+                </Frame>
               </div>
-            </div>
-            <Link to="/nexus" className="lh-card-link">
-              <Network className="size-4" aria-hidden="true" /> Nexus
-            </Link>
-          </BlurFade>
-
-          <BlurFade inView delay={0.1} className="lh-card ui-solid">
-            <div className="p-7 md:p-8">
-              <Lead lead="GATE, paper by paper.">Real questions with checked solutions.</Lead>
-            </div>
-            <div className="px-7 pb-8 md:px-8">
-              <GateArt />
-            </div>
-            <Link to="/gate" className="lh-card-link">
-              <Layers className="size-4" aria-hidden="true" /> GATE CSE
-            </Link>
-          </BlurFade>
+            </article>
+          ))}
         </div>
 
-        <ul className="mt-12 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 md:mt-16 lg:mt-20 lg:grid-cols-4">
+        <ul id="more" className="mt-24 grid scroll-mt-24 grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 md:mt-32 lg:grid-cols-4">
           {POINTS.map((p) => (
             <li key={p.lead} className="max-w-xs text-[15px] leading-relaxed text-balance text-text-secondary">
               <span className="font-medium text-text-primary">
@@ -477,26 +347,24 @@ function Features() {
 function Stats() {
   const items = [
     ['3,987', 'past GATE questions, each with a checked solution'],
-    ['54', 'papers, from 1991 to 2026'],
+    ['1,394', 'lessons across 65 subjects'],
     ['30+', 'languages on the judge'],
   ]
   return (
-    <section id="gate" className="scroll-mt-20 py-20 md:py-28">
+    <section className="py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <BlurFade inView>
-          <h2 className="max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.03em] text-balance text-text-secondary lg:text-5xl">
-            <span className="text-text-primary">GATE CSE, complete.</span> Thirty-five years of papers, every answer checked against the official key.
-          </h2>
-        </BlurFade>
+        <h2 className="max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.03em] text-balance text-text-secondary lg:text-5xl">
+          <span className="text-text-primary">Honest numbers.</span> Everything here is on the site today.
+        </h2>
         <dl className="mt-16 grid grid-cols-1 gap-10 md:mt-24 md:grid-cols-3 md:gap-12">
-          {items.map(([n, t], k) => (
-            <BlurFade key={n} inView delay={0.06 * k} className="lh-stat">
+          {items.map(([n, t]) => (
+            <div key={n} className="lh-stat">
               <dt className="sr-only">{t}</dt>
               <dd className="m-0">
                 <span className="block text-5xl font-semibold tracking-[-0.04em] text-text-primary tabular-nums md:text-6xl">{n}</span>
                 <span className="mt-3 block text-[15px] text-text-secondary">{t}</span>
               </dd>
-            </BlurFade>
+            </div>
           ))}
         </dl>
       </div>
@@ -510,10 +378,8 @@ function Faq() {
   return (
     <section id="faq" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-2 md:gap-6">
-        <BlurFade inView>
-          <h2 className="max-w-sm text-4xl leading-[1.08] font-medium tracking-[-0.03em] text-balance text-text-primary">Questions, answered plainly</h2>
-        </BlurFade>
-        <BlurFade inView delay={0.06}>
+        <h2 className="max-w-sm text-4xl leading-[1.08] font-medium tracking-[-0.03em] text-balance text-text-primary">Questions, answered plainly</h2>
+        <div>
           <Accordion className="lh-faq">
             {FAQ.map((f, k) => (
               <AccordionItem key={f.q} value={`q${k}`} className="lh-faq-item">
@@ -524,7 +390,7 @@ function Faq() {
               </AccordionItem>
             ))}
           </Accordion>
-        </BlurFade>
+        </div>
       </div>
     </section>
   )
@@ -535,10 +401,10 @@ function Faq() {
 function CallToAction() {
   return (
     <section className="py-20 md:py-28">
-      <BlurFade inView className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-balance text-text-primary lg:text-5xl xl:text-6xl">The first idea takes ten minutes</h2>
-          <p className="mx-auto mt-5 max-w-xl text-[17px] text-balance text-text-secondary">Pick any subject. Watch one thing move. Solve one problem. By then you will know whether this is for you.</p>
+          <p className="mx-auto mt-5 max-w-xl text-[17px] text-balance text-text-secondary">Pick any subject. Read one lesson. Solve one problem. By then you will know whether this is for you.</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
             <Link to={SIGNUP} className="lh-btn lh-btn-ink lh-btn-lg">
               {CTA}
@@ -549,7 +415,7 @@ function CallToAction() {
             </Link>
           </div>
         </div>
-      </BlurFade>
+      </div>
     </section>
   )
 }
@@ -558,7 +424,7 @@ function CallToAction() {
 
 function Footer() {
   const cols: { title: string; links: [string, string][] }[] = [
-    { title: 'Learn', links: [['Courses', '/courses'], ['Nexus', '/nexus'], ['Practice', '/problems']] },
+    { title: 'Learn', links: [['Courses', '/courses'], ['Practice', '/problems'], ['Explore', '/explore']] },
     { title: 'GATE CSE', links: [['Past papers', '/gate'], ['Notes', '/courses'], ['Tests', '/gate']] },
     { title: 'Account', links: [['Sign in', '/auth'], ['Create an account', SIGNUP]] },
   ]
@@ -570,7 +436,7 @@ function Footer() {
             <LogoMark size={20} />
             <span className="text-[15px] font-semibold tracking-tight text-text-primary">NexoraGuru</span>
           </Link>
-          <p className="mt-4 max-w-[30ch] text-[14px] leading-relaxed text-text-secondary">Computer science, set in motion. Made in India, for students everywhere.</p>
+          <p className="mt-4 max-w-[30ch] text-[14px] leading-relaxed text-text-secondary">Computer science, taught properly. Made in India, for students everywhere.</p>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>
@@ -619,7 +485,7 @@ export default function LandingPage() {
       <Header />
       <main id="main">
         <Hero />
-        <Features />
+        <Tour />
         <Stats />
         <Faq />
         <CallToAction />
