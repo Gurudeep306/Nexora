@@ -1,0 +1,28 @@
+//! The app's bridge on its own, with no window, for testing from a normal
+//! browser:
+//!
+//!   cargo run --bin bridge -- <site dir> [server] [port]
+//!
+//! e.g. `cargo run --bin bridge -- ../../client/dist http://localhost:3100 47900`
+//! then open http://127.0.0.1:47900/.
+
+#[tokio::main]
+async fn main() -> std::io::Result<()> {
+    let mut args = std::env::args().skip(1);
+    let site_dir = args.next().unwrap_or_else(|| "../../client/dist".into());
+    let upstream = args.next().unwrap_or_else(|| "https://nexoraguru.in".into());
+    let port: u16 = args.next().and_then(|p| p.parse().ok()).unwrap_or(47900);
+    let tmp = std::env::temp_dir().join(format!("nexora-bridge-{port}"));
+    std::fs::create_dir_all(&tmp)?;
+    let addr = nexoraguru_lib::start_bridge(nexoraguru_lib::BridgeConfig {
+        upstream: upstream.parse().map_err(std::io::Error::other)?,
+        site_dir: site_dir.into(),
+        cache_dir: tmp.join("pages"),
+        jar_file: Some(tmp.join("signin.json")),
+        port,
+    })
+    .await?;
+    println!("bridge on http://{addr}/ → {upstream}");
+    tokio::signal::ctrl_c().await?;
+    Ok(())
+}

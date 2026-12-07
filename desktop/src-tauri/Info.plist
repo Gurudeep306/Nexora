@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>NexoraGuru uses the camera for Live rooms, calls and video explanations.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>NexoraGuru uses the microphone for Live rooms, calls, voice commands and the voice tutor.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>NexoraGuru turns what you say into voice commands and questions for the tutor.</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <!-- The window's pages come from the app's own server on 127.0.0.1. -->
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+</dict>
+</plist>

@@ -89,6 +89,7 @@ The owner is the founder. These preferences come from many sessions. Follow them
 | `scripts/learn/` | Problem and solution build/verify pipeline |
 | `bridge/` | Hive bridge (runs Claude Code / Codex / Vibe on a worker machine) |
 | `deploy/` | Deploy configs; `deploy/model-farm/` serves open models on a GPU; `deploy/coder-model/` runs NexoraGuru's own small coding model on a free Oracle server (the Solve page's AI tests); `deploy/voice-server/` runs its own free Indian voices there (HeadTTS + Kokoro, exact lip shapes for the virtual teacher) |
+| `desktop/` | NexoraGuru for Mac (Tauri 2): a built-in bridge serves the site's current pages (built-in copy offline) and passes data to the server with the sign-in kept in the app; self-updates from the `mac-app` GitHub release. See `desktop/README.md` |
 | `docs/` | `docs/hive/GUIDE.md`, `docs/gate/*`, `docs/ui/*`, `docs/ops/*` |
 | `tests/` | Server tests (`node --test`) |
 
