@@ -5,7 +5,7 @@
  "height": 350,
  "narrow": {
   "width": 340,
-  "height": 510,
+  "height": 450,
   "below": 560
  },
  "intro": "The figure shows NEW, READY, RUNNING, BLOCKED, TERMINATED with six arrows. Identify the running -> ready arrow: it decides the answer.",
@@ -20,9 +20,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 50,
-    "r": 26
+    "cx": 60,
+    "cy": 60,
+    "r": 30
    }
   },
   {
@@ -35,9 +35,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 140,
-    "r": 26
+    "cx": 60,
+    "cy": 200,
+    "r": 32
    }
   },
   {
@@ -50,9 +50,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 230,
-    "r": 26
+    "cx": 280,
+    "cy": 200,
+    "r": 32
    }
   },
   {
@@ -66,8 +66,8 @@
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 320,
-    "r": 26
+    "cy": 330,
+    "r": 32
    }
   },
   {
@@ -80,9 +80,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 410,
-    "r": 26
+    "cx": 276,
+    "cy": 62,
+    "r": 46
    }
   },
   {
@@ -103,9 +103,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 70,
+    "y": 132,
+    "anchor": "start"
    }
   },
   {
@@ -115,10 +115,7 @@
    "to": "run",
    "head": "end",
    "hidden": true,
-   "curve": 0.22,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.22
   },
   {
    "id": "e-disp-l",
@@ -130,9 +127,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 170,
+    "y": 240,
+    "anchor": "middle"
    }
   },
   {
@@ -142,10 +139,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": 0.32,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.32
   },
   {
    "id": "e-pre-l",
@@ -157,9 +151,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "x": 170,
+    "y": 170,
+    "anchor": "middle"
    }
   },
   {
@@ -169,10 +163,7 @@
    "to": "wait",
    "head": "end",
    "hidden": true,
-   "curve": -0.15,
-   "narrow": {
-    "curve": -0.45
-   }
+   "curve": -0.15
   },
   {
    "id": "e-io-l",
@@ -184,8 +175,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 240,
+    "y": 272,
+    "anchor": "start"
    }
   },
   {
@@ -195,10 +187,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": -0.25,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": -0.25
   },
   {
    "id": "e-ev-l",
@@ -210,9 +199,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "x": 100,
+    "y": 272,
+    "anchor": "end"
    }
   },
   {
@@ -221,10 +210,7 @@
    "from": "run",
    "to": "term",
    "head": "end",
-   "hidden": true,
-   "narrow": {
-    "curve": 0.45
-   }
+   "hidden": true
   },
   {
    "id": "e-exit-l",
@@ -236,9 +222,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 290,
+    "y": 132,
+    "anchor": "start"
    }
   },
   {
@@ -250,7 +236,7 @@
    "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 488
+    "y": 428
    }
   }
  ],

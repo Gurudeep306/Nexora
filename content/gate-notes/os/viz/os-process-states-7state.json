@@ -5,7 +5,7 @@
  "height": 490,
  "narrow": {
   "width": 340,
-  "height": 610,
+  "height": 594,
   "below": 560
  },
  "intro": "Under memory pressure the medium-term scheduler swaps a process out entirely. Two more states appear: ready-suspend and waiting-suspend. Watch all eleven transitions.",
@@ -20,9 +20,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 45,
-    "r": 24
+    "cx": 60,
+    "cy": 60,
+    "r": 30
    }
   },
   {
@@ -35,9 +35,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 125,
-    "r": 24
+    "cx": 60,
+    "cy": 200,
+    "r": 32
    }
   },
   {
@@ -50,9 +50,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 205,
-    "r": 24
+    "cx": 280,
+    "cy": 200,
+    "r": 32
    }
   },
   {
@@ -65,9 +65,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 285,
-    "r": 24
+    "cx": 280,
+    "cy": 350,
+    "r": 32
    }
   },
   {
@@ -80,9 +80,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 365,
-    "r": 24
+    "cx": 276,
+    "cy": 62,
+    "r": 46
    }
   },
   {
@@ -95,9 +95,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 445,
-    "r": 24
+    "cx": 60,
+    "cy": 350,
+    "r": 46
    }
   },
   {
@@ -111,8 +111,8 @@
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 525,
-    "r": 24
+    "cy": 490,
+    "r": 50
    }
   },
   {
@@ -133,9 +133,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 70,
+    "y": 132,
+    "anchor": "start"
    }
   },
   {
@@ -145,10 +145,7 @@
    "to": "run",
    "head": "end",
    "hidden": true,
-   "curve": 0.22,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.22
   },
   {
    "id": "e-disp-l",
@@ -160,9 +157,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 170,
+    "y": 236,
+    "anchor": "middle"
    }
   },
   {
@@ -172,10 +169,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": 0.32,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.32
   },
   {
    "id": "e-pre-l",
@@ -187,9 +181,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "x": 170,
+    "y": 170,
+    "anchor": "middle"
    }
   },
   {
@@ -199,10 +193,7 @@
    "to": "wait",
    "head": "end",
    "hidden": true,
-   "curve": -0.15,
-   "narrow": {
-    "curve": -0.45
-   }
+   "curve": -0.15
   },
   {
    "id": "e-io-l",
@@ -214,8 +205,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 292,
+    "y": 278,
+    "anchor": "start"
    }
   },
   {
@@ -227,7 +219,7 @@
    "hidden": true,
    "curve": 0.3,
    "narrow": {
-    "curve": 0.45
+    "curve": 0
    }
   },
   {
@@ -240,8 +232,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 178,
+    "y": 300,
+    "anchor": "start"
    }
   },
   {
@@ -250,10 +243,7 @@
    "from": "run",
    "to": "term",
    "head": "end",
-   "hidden": true,
-   "narrow": {
-    "curve": 0.45
-   }
+   "hidden": true
   },
   {
    "id": "e-exit-l",
@@ -265,9 +255,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 290,
+    "y": 132,
+    "anchor": "start"
    }
   },
   {
@@ -277,10 +267,7 @@
    "to": "rsusp",
    "head": "end",
    "hidden": true,
-   "curve": 0.3,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.3
   },
   {
    "id": "e-s1-l",
@@ -292,8 +279,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 48,
+    "y": 278,
+    "anchor": "end"
    }
   },
   {
@@ -303,10 +291,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": 0.3,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.3
   },
   {
    "id": "e-a1-l",
@@ -318,8 +303,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 76,
+    "y": 278,
+    "anchor": "start"
    }
   },
   {
@@ -329,10 +315,7 @@
    "to": "wsusp",
    "head": "end",
    "hidden": true,
-   "curve": 0.35,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.35
   },
   {
    "id": "e-s2-l",
@@ -344,8 +327,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 262,
+    "y": 436,
+    "anchor": "start"
    }
   },
   {
@@ -355,10 +339,7 @@
    "to": "wait",
    "head": "end",
    "hidden": true,
-   "curve": 0.35,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.35
   },
   {
    "id": "e-a2-l",
@@ -370,8 +351,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 196,
+    "y": 410,
+    "anchor": "end"
    }
   },
   {
@@ -381,10 +363,7 @@
    "to": "rsusp",
    "head": "end",
    "hidden": true,
-   "curve": -0.4,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": -0.4
   },
   {
    "id": "e-es-l",
@@ -396,9 +375,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "x": 90,
+    "y": 450,
+    "anchor": "end"
    }
   },
   {
@@ -410,7 +389,7 @@
    "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 588
+    "y": 572
    }
   }
  ],

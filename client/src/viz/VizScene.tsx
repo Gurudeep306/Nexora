@@ -48,6 +48,12 @@ interface Box {
   h: number
 }
 
+/** Placed wholly outside the canvas (a layout's way to leave something out): not drawn or measured. */
+function offCanvas(el: VizElement, width: number, height: number): boolean {
+  if (el.type !== 'text') return false
+  return el.x < -2 || el.y < -2 || el.x > width + 2 || el.y > height + 2
+}
+
 /** Where a table's column c starts, from its left edge (columns may differ in width). */
 const colLeft = (el: { cellW: number; colW?: number[] }, c: number) => {
   let x = 0
@@ -305,7 +311,7 @@ function wrapLines(t: SVGTextElement, text: string, fs: number, bold: boolean, m
   height for it; else shrink, never below the readable floor nor 70% of its
   size; else cut it with an ellipsis (the whole text stays as a tooltip).
 */
-function fitLabel(t: SVGTextElement, text: string, fs: number, floor: number, bold: boolean, maxW: number, maxH?: number): { text: string; fs?: number; full?: string } | null {
+function fitLabel(t: SVGTextElement, text: string, fs: number, floor: number, bold: boolean, maxW: number, maxH?: number, cut = true): { text: string; fs?: number; full?: string } | null {
   const wrapped = wrapLines(t, text, fs, bold, maxW, maxH)
   if (wrapped) return { text: wrapped }
   const font = (f: number) => `${bold ? 700 : 400} ${f}px ${familyOf(t)}`
@@ -314,20 +320,21 @@ function fitLabel(t: SVGTextElement, text: string, fs: number, floor: number, bo
   const least = Math.max(floor, fs * 0.7)
   const shrink = Math.floor(((fs * maxW) / w) * 10) / 10
   if (shrink >= least) return { text, fs: shrink }
-  let cut = text
-  while (cut.length > 1 && (textWidth(font(least), `${cut}…`) ?? 0) > maxW) cut = cut.slice(0, -1)
-  return { text: `${cut.trimEnd()}…`, fs: least, full: text }
+  if (!cut) return { text, fs: least }
+  let cut2 = text
+  while (cut2.length > 1 && (textWidth(font(least), `${cut2}…`) ?? 0) > maxW) cut2 = cut2.slice(0, -1)
+  return { text: `${cut2.trimEnd()}…`, fs: least, full: text }
 }
 
-function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', maxW, maxH }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal'; anchor?: 'start' | 'middle' | 'end'; maxW?: number; maxH?: number }) {
+function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', maxW, maxH, cut = true }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal'; anchor?: 'start' | 'middle' | 'end'; maxW?: number; maxH?: number; /** End with an ellipsis when nothing else fits (labels inside shapes); free text only wraps or shrinks. */ cut?: boolean }) {
   const { minFs } = useContext(FitCtx)
   const ref = useRef<SVGTextElement>(null)
   const [fit, setFit] = useState<{ text: string; fs?: number; full?: string } | null>(null)
   useLayoutEffect(() => {
     const t = ref.current
     if (!t || !maxW || maxW <= 0 || text.includes('\n')) return setFit(null)
-    setFit(fitLabel(t, text, Math.max(size, minFs), minFs, weight === 'bold', maxW, maxH))
-  }, [text, maxW, maxH, minFs, size, mono, weight])
+    setFit(fitLabel(t, text, Math.max(size, minFs), minFs, weight === 'bold', maxW, maxH, cut))
+  }, [text, maxW, maxH, minFs, size, mono, weight, cut])
   const shown = fit?.text ?? text
   return (
     <text
@@ -380,7 +387,7 @@ function FreeText({ el, color }: { el: Extract<VizElement, { type: 'text' }>; co
   const L = vw > 0 ? vx : 0
   const R = vw > 0 ? vx + vw : width
   const room = !width || !(narrow || grown) ? undefined : a === 'start' ? R - el.x - 6 : a === 'end' ? el.x - L - 6 : 2 * Math.min(el.x - L, R - el.x) - 12
-  return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={a} maxW={room} />
+  return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={a} maxW={room} cut={false} />
 }
 
 /** A scene tone as a Nexora Motion tone (the library's solid faces and wires carry the colour). */
@@ -957,11 +964,11 @@ export function VizScene({
         <g ref={measure} visibility="hidden" aria-hidden="true">
           {frames!.map((f, k) => {
             const all = new Map(f.elements.map((e) => [e.id, e]))
-            return f.elements.map((el) => <Element key={`${k}-${el.id}`} el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' || (el.type === 'box' && !el.label) ? all : NO_ELEMENTS} />)
+            return f.elements.filter((el) => !offCanvas(el, width, height)).map((el) => <Element key={`${k}-${el.id}`} el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' || (el.type === 'box' && !el.label) ? all : NO_ELEMENTS} />)
           })}
         </g>
       )}
-      {frame.elements.map((el) => (
+      {frame.elements.filter((el) => !offCanvas(el, width, height)).map((el) => (
         <g
           key={el.id}
           className="nxv-el"

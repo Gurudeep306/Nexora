@@ -5,7 +5,7 @@
  "height": 480,
  "narrow": {
   "width": 340,
-  "height": 990,
+  "height": 650,
   "below": 560
  },
  "intro": "Both diagrams have the same five states. The only difference is the single running -> ready arrow: with it the OS is preemptive, without it non-preemptive.",
@@ -20,8 +20,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 60
+    "cx": 60,
+    "cy": 70,
+    "r": 32
    }
   },
   {
@@ -34,8 +35,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 150
+    "cx": 60,
+    "cy": 175,
+    "r": 32
    }
   },
   {
@@ -48,8 +50,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 240
+    "cx": 280,
+    "cy": 175,
+    "r": 32
    }
   },
   {
@@ -63,7 +66,8 @@
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 330
+    "cy": 270,
+    "r": 32
    }
   },
   {
@@ -76,8 +80,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 420
+    "cx": 276,
+    "cy": 70,
+    "r": 46
    }
   },
   {
@@ -90,8 +95,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 560
+    "cx": 60,
+    "cy": 370,
+    "r": 32
    }
   },
   {
@@ -104,8 +110,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 650
+    "cx": 60,
+    "cy": 475,
+    "r": 32
    }
   },
   {
@@ -118,8 +125,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 740
+    "cx": 280,
+    "cy": 475,
+    "r": 32
    }
   },
   {
@@ -133,7 +141,8 @@
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 830
+    "cy": 570,
+    "r": 32
    }
   },
   {
@@ -146,8 +155,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 920
+    "cx": 276,
+    "cy": 370,
+    "r": 46
    }
   },
   {
@@ -168,9 +178,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 70,
+    "y": 122,
+    "anchor": "start"
    }
   },
   {
@@ -191,9 +201,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 170,
+    "y": 163,
+    "anchor": "middle"
    }
   },
   {
@@ -215,8 +225,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 238,
+    "y": 232,
+    "anchor": "start"
    }
   },
   {
@@ -238,8 +249,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 102,
+    "y": 232,
+    "anchor": "end"
    }
   },
   {
@@ -260,9 +272,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 290,
+    "y": 122,
+    "anchor": "start"
    }
   },
   {
@@ -280,10 +292,7 @@
    "to": "r-run",
    "head": "end",
    "hidden": true,
-   "curve": 0.25,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.25
   },
   {
    "id": "r-run-wait",
@@ -318,10 +327,7 @@
    "to": "r-ready",
    "head": "end",
    "hidden": true,
-   "curve": 0.35,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.35
   },
   {
    "id": "r-pre-l",
@@ -333,9 +339,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "x": 170,
+    "y": 446,
+    "anchor": "middle"
    }
   },
   {
@@ -348,7 +354,7 @@
    "size": 14,
    "tone": "muted",
    "narrow": {
-    "y": 30
+    "y": 22
    }
   },
   {
@@ -361,7 +367,7 @@
    "size": 14,
    "tone": "muted",
    "narrow": {
-    "y": 530
+    "y": 322
    }
   },
   {
@@ -373,7 +379,7 @@
    "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 968
+    "y": 630
    }
   }
  ],
