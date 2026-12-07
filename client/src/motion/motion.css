@@ -373,3 +373,13 @@ path.nm-zone-line { fill: none; }
 .nm-swatch[data-tone='warn'] { background: color-mix(in oklab, var(--color-state-warning) 30%, var(--color-bg-surface)); box-shadow: inset 0 0 0 1px var(--color-state-warning); }
 .nm-swatch[data-tone='error'] { background: color-mix(in oklab, var(--color-state-error) 28%, var(--color-bg-surface)); box-shadow: inset 0 0 0 1px var(--color-state-error); }
 .nm-swatch[data-tone='muted'] { opacity: 0.45; }
+
+/* An embedded stage (lesson players, GATE solutions, notes) carries its own
+   surface, one step darker than the panel, so arrow halos match what is
+   behind them exactly, whatever the host's background. */
+.nm-embed {
+  background-color: var(--nm-stage);
+  border-radius: 14px;
+  padding: 14px 10px;
+  width: 100%;
+}
