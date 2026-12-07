@@ -31,7 +31,7 @@ use tauri_plugin_notification::NotificationExt;
 use tauri_plugin_opener::OpenerExt;
 use tauri_plugin_updater::UpdaterExt;
 
-pub use bridge::{start as start_bridge, Config as BridgeConfig, Notify};
+pub use bridge::{start as start_bridge, Config as BridgeConfig, Notify, OpenUrl};
 
 /// The usual port. Keeping it the same keeps the window's own saved settings
 /// (theme, Dock, exam choice) from one launch to the next.
@@ -97,6 +97,23 @@ pub fn run() {
                 let _ = notifier.notification().builder().title(title).body(body).show();
             });
 
+            let site_host = upstream.host_str().unwrap_or("nexoraguru.in").to_owned();
+
+            // "Sign in with Google" happens in the browser (Google refuses app
+            // windows); when it comes back, the app shows the result and comes forward.
+            let browser = handle.clone();
+            let open_external: OpenUrl = Arc::new(move |url: String| {
+                let _ = browser.opener().open_url(url, None::<&str>);
+            });
+            let shower = handle.clone();
+            let on_signed_in: OpenUrl = Arc::new(move |next: String| {
+                if let Some(w) = shower.get_webview_window("main") {
+                    if let Some(url) = w.url().ok().and_then(|u| u.join(&next).ok()) {
+                        let _ = w.navigate(url);
+                    }
+                }
+                show_window(&shower);
+            });
             let addr = tauri::async_runtime::block_on(bridge::start(bridge::Config {
                 upstream,
                 site_dir,
@@ -104,6 +121,8 @@ pub fn run() {
                 jar_file: Some(jar_file.clone()),
                 port: PORT,
                 notify: Some(notify),
+                open_external: Some(open_external),
+                on_signed_in: Some(on_signed_in),
             }))?;
             let port = addr.port();
             let zoom = std::fs::read_to_string(&zoom_file)
@@ -116,6 +135,7 @@ pub fn run() {
             let start: Url = format!("http://127.0.0.1:{port}/").parse()?;
             let opener = handle.clone();
             let opener2 = handle.clone();
+            let site_host2 = site_host.clone();
             let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(start))
                 .title("NexoraGuru")
                 .inner_size(1280.0, 840.0)
@@ -123,23 +143,28 @@ pub fn run() {
                 .center()
                 // The site's dark page colour, so opening never flashes white.
                 .background_color(tauri::window::Color(17, 17, 19, 255))
-                .on_navigation(move |url| {
-                    if is_local(url, port) || is_embed(url) || matches!(url.scheme(), "about" | "blob" | "data") {
-                        return true;
+                .on_navigation(move |url| match where_to(url, port, &site_host) {
+                    Go::Stay => true,
+                    Go::Inside(local) => {
+                        // nexoraguru.in itself (GitHub's sign-in sends people back
+                        // there): the same page inside the app, so the sign-in
+                        // finishes in the app's own session.
+                        open_inside(&opener, local);
+                        false
                     }
-                    // Another site: open it in the default browser, keep the app where it is.
-                    open_outside(&opener, url);
-                    false
+                    Go::Outside => {
+                        // Another site: open it in the default browser, keep the app where it is.
+                        open_outside(&opener, url);
+                        false
+                    }
                 })
                 .on_new_window(move |url, _features| {
-                    // Links that open a new tab: in the app when they are its own pages,
-                    // otherwise in the default browser.
-                    if is_local(&url, port) {
-                        if let Some(w) = opener2.get_webview_window("main") {
-                            let _ = w.eval(format!("location.assign({})", serde_json::Value::String(url.to_string())));
-                        }
-                    } else {
-                        open_outside(&opener2, &url);
+                    // Links that open a new tab: in the app when they are its own pages
+                    // (or nexoraguru.in), otherwise in the default browser.
+                    match where_to(&url, port, &site_host2) {
+                        Go::Stay if is_local(&url, port) => open_inside(&opener2, url),
+                        Go::Inside(local) => open_inside(&opener2, local),
+                        _ => open_outside(&opener2, &url),
                     }
                     tauri::webview::NewWindowResponse::Deny
                 })
@@ -303,6 +328,57 @@ fn reset_app(app: &AppHandle) {
 }
 
 /* ── window helpers ───────────────────────────────────────────────────── */
+
+/// Where a page the window is about to open belongs.
+#[derive(Debug, PartialEq)]
+enum Go {
+    /// Open it in the window as it is.
+    Stay,
+    /// A nexoraguru.in address: open the same page in the app instead.
+    Inside(Url),
+    /// Another site: the default browser.
+    Outside,
+}
+
+fn where_to(url: &Url, port: u16, site_host: &str) -> Go {
+    if is_local(url, port) || is_embed(url) || is_github_signin(url) || matches!(url.scheme(), "about" | "blob" | "data") {
+        return Go::Stay;
+    }
+    let host = url.host_str().unwrap_or("");
+    let ours = host == site_host || host.strip_prefix("www.") == Some(site_host);
+    if ours && matches!(url.scheme(), "https" | "http") {
+        let mut local = format!("http://127.0.0.1:{port}{}", url.path());
+        if let Some(q) = url.query() {
+            local.push('?');
+            local.push_str(q);
+        }
+        if let Some(f) = url.fragment() {
+            local.push('#');
+            local.push_str(f);
+        }
+        if let Ok(local) = local.parse() {
+            return Go::Inside(local);
+        }
+    }
+    Go::Outside
+}
+
+/// GitHub's own sign-in pages (password, two-step, the "Authorize" page),
+/// which "Sign in with GitHub" goes through. They stay in the window so the
+/// answer comes back to the app; any other GitHub page opens in the browser.
+fn is_github_signin(url: &Url) -> bool {
+    url.scheme() == "https"
+        && url.host_str() == Some("github.com")
+        && ["/login", "/session", "/sessions", "/password_reset"]
+            .iter()
+            .any(|p| url.path() == *p || url.path().strip_prefix(p).is_some_and(|rest| rest.starts_with('/')))
+}
+
+fn open_inside(app: &AppHandle, url: Url) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.navigate(url);
+    }
+}
 
 fn is_local(url: &Url, port: u16) -> bool {
     url.scheme() == "http" && url.host_str() == Some("127.0.0.1") && url.port() == Some(port)
@@ -537,4 +613,50 @@ fn tell(app: &AppHandle, title: &str, text: String) {
         .kind(MessageDialogKind::Info)
         .buttons(MessageDialogButtons::Ok)
         .show(|_| {});
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn go(u: &str) -> Go {
+        where_to(&u.parse().unwrap(), 47821, "nexoraguru.in")
+    }
+
+    #[test]
+    fn the_apps_own_pages_stay() {
+        assert_eq!(go("http://127.0.0.1:47821/gate/pyqs"), Go::Stay);
+        assert_eq!(go("about:blank"), Go::Stay);
+    }
+
+    #[test]
+    fn github_sign_in_stays_in_the_window() {
+        assert_eq!(go("https://github.com/login/oauth/authorize?client_id=x&redirect_uri=y"), Go::Stay);
+        assert_eq!(go("https://github.com/login"), Go::Stay);
+        assert_eq!(go("https://github.com/session"), Go::Stay);
+        assert_eq!(go("https://github.com/sessions/two-factor/app"), Go::Stay);
+        assert_eq!(go("https://github.com/password_reset"), Go::Stay);
+    }
+
+    #[test]
+    fn the_return_from_github_finishes_in_the_app() {
+        assert_eq!(
+            go("https://nexoraguru.in/auth/github/callback?code=abc&state=s"),
+            Go::Inside("http://127.0.0.1:47821/auth/github/callback?code=abc&state=s".parse().unwrap())
+        );
+        assert_eq!(
+            go("https://www.nexoraguru.in/courses/dsa#top"),
+            Go::Inside("http://127.0.0.1:47821/courses/dsa#top".parse().unwrap())
+        );
+    }
+
+    #[test]
+    fn other_sites_open_in_the_browser() {
+        assert_eq!(go("https://github.com/Gurudeep306/Nexora"), Go::Outside);
+        assert_eq!(go("https://github.com/sessionsx"), Go::Outside);
+        assert_eq!(go("https://accounts.google.com/o/oauth2/v2/auth"), Go::Outside);
+        assert_eq!(go("https://nexoraguru.in.evil.example/x"), Go::Outside);
+        assert_eq!(go("https://evilnexoraguru.in/x"), Go::Outside);
+        assert_eq!(go("http://127.0.0.1:9999/"), Go::Outside);
+    }
 }

@@ -269,6 +269,12 @@ jobs:
         shell: bash
         run: node desktop/scripts/set-version.cjs "$APP_VERSION"
 
+      # The app's own rules (which links stay in the window, how GitHub
+      # sign-in comes back), checked before building.
+      - name: Test the app's rules
+        shell: bash
+        run: cargo test --manifest-path desktop/src-tauri/Cargo.toml --lib
+
       - name: Build NexoraGuru-setup.exe
         shell: bash
         env:

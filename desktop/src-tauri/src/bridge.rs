@@ -82,6 +82,12 @@ const VERSION_EVERY: Duration = Duration::from_secs(60);
 /// Shows a system notification: (title, text).
 pub type Notify = Arc<dyn Fn(String, String) + Send + Sync>;
 
+/// Something the app does with an address (open it in the browser, or in its window).
+pub type OpenUrl = Arc<dyn Fn(String) + Send + Sync>;
+
+/// How long the app waits for a "Sign in with Google" to come back from the browser.
+const HANDOFF_WAIT: Duration = Duration::from_secs(15 * 60);
+
 pub struct Config {
     /// The NexoraGuru server, e.g. https://nexoraguru.in
     pub upstream: Url,
@@ -96,6 +102,10 @@ pub struct Config {
     pub port: u16,
     /// Turns the site's alerts into system notifications (the app sets it).
     pub notify: Option<Notify>,
+    /// Opens an address in the default browser ("Sign in with Google").
+    pub open_external: Option<OpenUrl>,
+    /// Shows a page of the app in its window, and brings it forward (after sign-in).
+    pub on_signed_in: Option<OpenUrl>,
 }
 
 struct Bridge {
@@ -112,6 +122,10 @@ struct Bridge {
     notify: Option<Notify>,
     /// The site's newest version seen, and when it was checked.
     latest: Mutex<Option<(String, Instant)>>,
+    open_external: Option<OpenUrl>,
+    on_signed_in: Option<OpenUrl>,
+    /// The "Sign in with Google" the app started: its random state and when.
+    handoff: Mutex<Option<(String, Instant)>>,
 }
 
 /// Start the server; returns the address it listens on.
@@ -146,6 +160,9 @@ pub async fn start(cfg: Config) -> std::io::Result<SocketAddr> {
         port: addr.port(),
         notify: cfg.notify,
         latest: Mutex::new(None),
+        open_external: cfg.open_external,
+        on_signed_in: cfg.on_signed_in,
+        handoff: Mutex::new(None),
     });
     let app = Router::new().fallback(handle).with_state(bridge);
     tokio::spawn(async move {
@@ -155,12 +172,21 @@ pub async fn start(cfg: Config) -> std::io::Result<SocketAddr> {
 }
 
 async fn handle(State(b): State<Arc<Bridge>>, req: Request) -> Response {
+    // The browser coming back from "Sign in with Google". It is not the app's
+    // window, so it is checked by the state only the app knows instead.
+    if req.uri().path() == "/__nexora-app/signin" && req.method() == Method::GET {
+        return signin_from_browser(b, req).await;
+    }
     if !from_the_window(b.port, req.headers()) {
         return (StatusCode::FORBIDDEN, "Only the NexoraGuru app can use this.").into_response();
     }
     let path = req.uri().path().to_owned();
     if let Some(what) = path.strip_prefix("/__nexora-app/") {
         return app_route(b, what.to_owned(), req).await;
+    }
+    // Google refuses its sign-in inside apps: do it in the browser and bring it back.
+    if path == "/auth/google" && req.method() == Method::GET && b.open_external.is_some() {
+        return begin_google(&b);
     }
     if is_server_path(&path) {
         return if is_websocket(req.headers()) {
@@ -192,6 +218,109 @@ fn from_the_window(port: u16, h: &HeaderMap) -> bool {
     };
     let not_cross_site = h.get("sec-fetch-site").and_then(|v| v.to_str().ok()) != Some("cross-site");
     host_ok && origin_ok && not_cross_site
+}
+
+/* ── "Sign in with Google": in the browser, then back to the app ─────────── */
+//
+// Google shows its sign-in only in a real browser. The app opens
+// /auth/google in the browser with its port and a random state; the server
+// (src/app-handoff.js) answers by sending the browser to
+// /__nexora-app/signin with a one-time pass. The app checks the state, swaps
+// the pass for a session of its own (POST /auth/app-pass) and opens the result
+// in its window.
+
+fn random_state() -> String {
+    let mut buf = [0u8; 32];
+    let _ = getrandom::fill(&mut buf);
+    buf.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+fn begin_google(b: &Bridge) -> Response {
+    let state = random_state();
+    if let Ok(mut h) = b.handoff.lock() {
+        *h = Some((state.clone(), Instant::now()));
+    }
+    let Ok(mut url) = b.upstream.join("/auth/google") else {
+        return offline();
+    };
+    url.query_pairs_mut()
+        .append_pair("app_port", &b.port.to_string())
+        .append_pair("app_state", &state);
+    if let Some(open) = &b.open_external {
+        open(url.to_string());
+    }
+    handoff_page(
+        "Continue in your browser",
+        "Google sign-in opened in your browser. Sign in there and this window signs you in by itself.",
+        r#"<a href="/auth/google">Open the browser again</a><a href="/auth">Back to sign-in</a>"#,
+    )
+}
+
+async fn signin_from_browser(b: Arc<Bridge>, req: Request) -> Response {
+    let mut pass = None;
+    let mut state = None;
+    for (k, v) in url::form_urlencoded::parse(req.uri().query().unwrap_or("").as_bytes()) {
+        match k.as_ref() {
+            "pass" => pass = Some(v.into_owned()),
+            "state" => state = Some(v.into_owned()),
+            _ => {}
+        }
+    }
+    // Only the sign-in this app started, once, and not long ago.
+    let expected = b.handoff.lock().ok().and_then(|mut h| h.take());
+    let ok_state = match (&expected, &state) {
+        (Some((want, at)), Some(got)) => want == got && at.elapsed() < HANDOFF_WAIT,
+        _ => false,
+    };
+    let (Some(pass), true) = (pass, ok_state) else {
+        return handoff_page(
+            "This sign-in has expired",
+            "Go back to the NexoraGuru app and choose Sign in with Google again.",
+            "",
+        );
+    };
+    let Ok(url) = b.upstream.join("/auth/app-pass") else { return offline() };
+    let mut headers = HeaderMap::new();
+    headers.insert(header::ORIGIN, HeaderValue::from_static("http://127.0.0.1"));
+    headers.insert(header::CONTENT_TYPE, HeaderValue::from_static("application/json"));
+    headers.insert(header::ACCEPT, HeaderValue::from_static("application/json"));
+    let body = Bytes::from(serde_json::json!({ "pass": pass }).to_string());
+    let rb = build_request(&b, Method::POST, &url, &headers, Some(body));
+    let answer = match rb.send().await {
+        Ok(res) => {
+            keep_cookies(&b, &url, res.headers());
+            res.json::<serde_json::Value>().await.ok()
+        }
+        Err(_) => None,
+    };
+    let next = answer
+        .as_ref()
+        .filter(|v| v.get("ok").and_then(|x| x.as_bool()) == Some(true))
+        .and_then(|v| v.get("next").and_then(|x| x.as_str()))
+        .filter(|n| n.starts_with('/') && !n.starts_with("//"))
+        .map(str::to_owned);
+    match next {
+        Some(next) => {
+            if let Some(show) = &b.on_signed_in {
+                show(next);
+            }
+            handoff_page("You're signed in to the app", "NexoraGuru is open and signed in. You can close this tab.", "")
+        }
+        None => handoff_page(
+            "Sign-in didn't finish",
+            "Go back to the NexoraGuru app and choose Sign in with Google again.",
+            "",
+        ),
+    }
+}
+
+/// The small page used during the hand-off (fixed texts only).
+fn handoff_page(title: &str, text: &str, actions: &str) -> Response {
+    let html = include_str!("handoff.html")
+        .replace("{{TITLE}}", title)
+        .replace("{{TEXT}}", text)
+        .replace("{{ACTIONS}}", actions);
+    html_response(Bytes::from(html))
 }
 
 /* ── the app's own helpers: version check, notifications, script ─────────── */
