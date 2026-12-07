@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { PanelRightClose } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import type { OutlineItem } from './outline'
+import type { OutlineItem } from './outlineSpy'
 
 /**
  * "On this page": the lesson's headings, with a clay tick that slides to the
