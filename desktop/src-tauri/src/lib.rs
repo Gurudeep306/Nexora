@@ -1,8 +1,9 @@
-//! NexoraGuru for Mac.
+//! NexoraGuru for Mac and Windows.
 //!
-//! One window, drawn by macOS's own web engine, that shows NexoraGuru from the
+//! One window, drawn by the system's own web engine (WebKit on macOS, WebView2
+//! on Windows), that shows NexoraGuru from the
 //! app's own small server on 127.0.0.1 (see `bridge.rs`). The app adds what a
-//! Mac app needs: a real menu (copy and paste, reload, full screen), links to
+//! desktop app needs: a real menu (copy and paste, reload, full screen), links to
 //! other sites opening in the default browser, downloads saved to Downloads,
 //! one window at a time, and updates of the app itself.
 
@@ -38,7 +39,18 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
-        .menu(build_menu)
+        // The window opens where and how big it was last time.
+        .plugin(tauri_plugin_window_state::Builder::default().build())
+        // macOS shows a menu bar at the top of the screen; on Windows a bar inside
+        // the window would look out of place (copy, paste and reload work there
+        // with the usual keys anyway).
+        .menu(|app| {
+            if cfg!(target_os = "macos") {
+                build_menu(app)
+            } else {
+                Menu::new(app)
+            }
+        })
         .on_menu_event(|app, event| match event.id().as_ref() {
             "check-updates" => {
                 let app = app.clone();
@@ -83,6 +95,8 @@ pub fn run() {
                 .inner_size(1280.0, 840.0)
                 .min_inner_size(900.0, 600.0)
                 .center()
+                // The site's dark page colour, so opening never flashes white.
+                .background_color(tauri::window::Color(17, 17, 19, 255))
                 .on_navigation(move |url| {
                     if is_local(url, port) || is_embed(url) || matches!(url.scheme(), "about" | "blob" | "data") {
                         return true;

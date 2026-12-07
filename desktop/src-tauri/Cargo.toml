@@ -1,7 +1,7 @@
 [package]
 name = "nexoraguru"
 version = "0.1.0"
-description = "NexoraGuru for Mac"
+description = "NexoraGuru for Mac and Windows"
 edition = "2021"
 publish = false
 
@@ -28,6 +28,7 @@ tauri-plugin-opener = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-updater = "2"
 tauri-plugin-dialog = "2"
+tauri-plugin-window-state = "2"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "fs", "time", "signal"] }
 axum = { version = "0.8", features = ["ws"] }
 tower = { version = "0.5", features = ["util"] }

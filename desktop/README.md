@@ -1,15 +1,16 @@
-# NexoraGuru for Mac
+# NexoraGuru for Mac and Windows
 
-A real Mac app (`NexoraGuru.app`, shipped as `NexoraGuru.dmg`) built with
-[Tauri 2](https://tauri.app) (MIT/Apache-2.0). Same accounts, same database,
+Real desktop apps built with [Tauri 2](https://tauri.app) (MIT/Apache-2.0)
+from one codebase: `NexoraGuru.dmg` for Mac (Apple chip and Intel in one app)
+and `NexoraGuru-setup.exe` for Windows 10 and 11. Same accounts, same database,
 same pages and animations as nexoraguru.in, in its own window with its own
 icon, menu and sign-in.
 
 ## How it works
 
 ```
-┌──────────── NexoraGuru.app ────────────┐
-│  window (macOS's own web engine)       │
+┌──────────── NexoraGuru app ────────────┐
+│  window (WebKit on Mac, WebView2 on Win)│
 │     │ http://127.0.0.1:47821           │
 │  bridge (src-tauri/src/bridge.rs)      │──── /api, /socket.io, uploads ──→ nexoraguru.in
 │     ├─ pages: latest from the server,  │      (same server, same database)
@@ -37,7 +38,10 @@ icon, menu and sign-in.
   *NexoraGuru → Check for Updates…*. Updates are signed; the app refuses any
   update not signed with the project's key.
 - **A Mac menu:** Edit (copy, paste, undo), View → Reload (⌘R) and full
-  screen, Window, Help → Open nexoraguru.in in the browser.
+  screen, Window, Help → Open nexoraguru.in in the browser. On Windows there
+  is no menu bar inside the window; Ctrl+C, Ctrl+V, Ctrl+R and F5 work.
+- **The window opens where and how big it was last time**, on the site's dark
+  colour (no white flash).
 - **Links to other sites** open in the default browser; YouTube and Vimeo
   embeds play in the page. **Downloads** go to Downloads.
 - **Camera and microphone** (Live, calls, video explanations, voice) ask for
@@ -45,34 +49,53 @@ icon, menu and sign-in.
 
 ## Installing (for students)
 
+**Mac:**
+
 1. Download **NexoraGuru.dmg** from
-   https://github.com/Gurudeep306/Nexora/releases/download/mac-app/NexoraGuru.dmg
+   https://github.com/Gurudeep306/Nexora/releases/download/desktop/NexoraGuru.dmg
 2. Open it and drag **NexoraGuru** onto **Applications**.
 3. Open NexoraGuru from Applications. The first time, macOS says it can't
    check the app (it is not paid-signed with Apple). Open **System Settings →
    Privacy & Security**, scroll down and click **Open Anyway**, then
    **Open**. This is needed only once.
 
-Removing the warning needs Apple's Developer Program ($99 a year) to sign and
-notarise the app; the build is ready for that (`signingIdentity` in
-`tauri.conf.json`).
+**Windows:**
+
+1. Download **NexoraGuru-setup.exe** from
+   https://github.com/Gurudeep306/Nexora/releases/download/desktop/NexoraGuru-setup.exe
+2. Open it. If Windows shows "Windows protected your PC", click **More info →
+   Run anyway** (once). It installs for your account only, with no
+   administrator password, and adds NexoraGuru to the Start menu.
+
+Removing these one-time warnings means paid signing: Apple's Developer
+Program ($99 a year) on Mac; on Windows a code-signing certificate, or
+[SignPath Foundation](https://signpath.org), which signs open-source projects
+for free after an application. The builds are ready for either.
 
 ## Building
 
-The GitHub workflow `.github/workflows/mac-app.yml` builds it on a Mac
-(Apple silicon and Intel in one app):
+The GitHub workflow `.github/workflows/desktop-apps.yml` builds and tests both
+(runner labels from github.com/actions/runner-images, free for public repos):
 
-- a pull request that changes `desktop/` builds it and starts it once; the
-  `.dmg` and a screenshot of the first launch are on the run's page;
-- a push to `main` that changes `desktop/` (or *Run workflow*) also
-  publishes it on the `mac-app` release, with `latest.json` for updates.
+- **mac-build** on an Intel Mac: one `.dmg` with the Apple-chip and Intel app;
+- **mac-test** on an Apple-chip Mac: installs that `.dmg`, opens the app,
+  checks it answers and runs natively, keeps a screenshot;
+- **windows**: builds `NexoraGuru-setup.exe`, installs it silently, opens the
+  app, checks it answers, keeps a screenshot;
+- **publish** (only on `main`, after all three passed): the files and
+  `latest.json` go on the `desktop` release.
+
+It runs when `desktop/` changes, on pull requests and on `main`, or by hand
+(*Run workflow*). Website changes need no new build.
 
 On a Mac you can build it yourself:
 
 ```bash
 npm ci --prefix client && (cd client && npx vite build)
-cd desktop && npm ci && npx tauri build --target universal-apple-darwin
+cd desktop && npm ci && npx tauri build --target universal-apple-darwin --bundles app,dmg
 ```
+
+On Windows: the same, with `npx tauri build --bundles nsis`.
 
 Test the bridge on any computer, with a normal browser:
 
@@ -102,9 +125,9 @@ once.
 
 ## What differs from a browser
 
-- **Alerts with the app closed** (Web Push) don't exist in a Mac app's web
+- **Alerts with the app closed** (Web Push) don't exist in an app's web
   view. Alerts work while the app is open.
-- **Sharing the whole screen in Live** may be refused by macOS's web view;
+- **Sharing the whole screen in Live** may be refused by the Mac web view;
   camera, microphone and the teaching board work.
 - **Voice commands** use the site's own speech service when the web view has
   no built-in recognition (the site already falls back to it).
