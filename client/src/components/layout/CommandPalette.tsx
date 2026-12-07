@@ -160,13 +160,13 @@ export function CommandPalette() {
       {
         id: 'act:jump-nexus-map',
         group: 'Actions' as Group,
-        label: 'Jump to Nexus Skill Map',
-        hint: 'Nexus',
+        label: 'Open the Courses map',
+        hint: 'Courses',
         keywords: 'nexus skill map graph tree roadmap mastery',
         icon: Network,
         run: () => {
-          pushRecentSearch({ kind: 'page', label: 'Nexus Skill Map', to: '/nexus' })
-          go('/nexus')
+          pushRecentSearch({ kind: 'page', label: 'Courses map', to: '/courses' })
+          go('/courses')
         },
       },
       {

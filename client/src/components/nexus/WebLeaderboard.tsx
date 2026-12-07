@@ -48,7 +48,7 @@ export function WebLeaderboard({ subject, subjectName }: { subject?: string; sub
           <EmptyState
             icon="trophy"
             title="No one ranked yet"
-            description={subject ? 'Master a concept in this subject to appear here.' : 'Open the Nexus to put your web rank on the board.'}
+            description={subject ? 'Master a concept in this subject to appear here.' : 'Finish a lesson or solve a problem to put your rank on the board.'}
             className="py-6"
           />
         ) : (

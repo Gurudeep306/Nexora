@@ -83,8 +83,8 @@ export function LearnSubjectsHub() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="mb-0 max-w-[70ch] text-[14px] text-text-secondary">
           {total} subjects, each a course tree you climb lesson by lesson — all of them one web in the{' '}
-          <Link to="/nexus" className="text-accent-brand underline decoration-accent-brand/40 underline-offset-2 hover:decoration-accent-brand">
-            Nexus
+          <Link to="/courses" className="text-accent-brand underline decoration-accent-brand/40 underline-offset-2 hover:decoration-accent-brand">
+            Courses map
           </Link>
           .
         </p>

@@ -76,7 +76,7 @@ export function Masthead({ name, streak, goal, steps, onSync, syncing, updatedAt
           {greeting(now)}, {name}.
         </h1>
         {level != null && (
-          <Link to="/nexus?tab=ranks" className="today-rank">
+          <Link to="/courses?view=ranks" className="today-rank">
             <RankBadge level={level} size="lg" sub={`Level ${level} of 11 · see the ladder`} />
           </Link>
         )}

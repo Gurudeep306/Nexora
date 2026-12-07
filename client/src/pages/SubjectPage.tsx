@@ -62,7 +62,22 @@ export default function SubjectPage() {
   const username = user?.username ?? ''
   // The written lessons by default (the skill list where a subject has none);
   // ?view=contents opens the skills (?view=tree, the old skill tree, lands on the lessons).
-  const [tabPick, setTab] = useState<Tab>(() => (VIEWS.includes(new URLSearchParams(location.search).get('view') as Tab) ? (new URLSearchParams(location.search).get('view') as Tab) : 'lessons'))
+  // The tab follows the address (?view=…), so the Dock, Back and links that change
+  // the address always change the tab, and opening another subject starts on its lessons.
+  const urlTab = (() => {
+    const v = new URLSearchParams(location.search).get('view') as Tab
+    return VIEWS.includes(v) ? v : 'lessons'
+  })()
+  const [tabPick, setTabState] = useState<Tab>(urlTab)
+  useEffect(() => setTabState(urlTab), [urlTab, subject])
+  const setTab = (t: Tab) => {
+    setTabState(t)
+    const q = new URLSearchParams(location.search)
+    if (t === 'lessons') q.delete('view')
+    else q.set('view', t)
+    const next = q.toString()
+    navigate({ search: next ? `?${next}` : '' }, { replace: true })
+  }
   const [descOpen, setDescOpen] = useState(false)
 
   // The structure (streams, colours, cross links, goal routes): device first.

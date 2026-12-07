@@ -4,7 +4,7 @@
   default on wide screens; the list (the same tree as an accessible outline)
   is the default on phones and one tap away everywhere.
 */
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ErrorState, LoadingBlock, PageHeader, Tabs } from '@/components/ui'
 import { TutorialsPanel } from '@/components/learn/TutorialsPanel'
@@ -67,15 +67,16 @@ export default function CoursesPage() {
   const narrow = typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
   type View = 'map' | 'list' | 'ranks' | 'tutorials' | 'paths'
   const VIEWS: View[] = ['map', 'list', 'ranks', 'tutorials', 'paths']
+  // The view comes from the address every time (not only on first open), so the
+  // Dock's Courses, Back and ?view= links always show the view they name.
   const asked = params.get('view') as View | null
-  const [view, setViewState] = useState<View>(() => (asked && VIEWS.includes(asked) ? asked : narrow ? 'list' : 'map'))
+  const view: View = asked && VIEWS.includes(asked) ? asked : narrow ? 'list' : 'map'
   const setView = (v: string) => {
     const next = (VIEWS as string[]).includes(v) ? (v as View) : 'map'
-    setViewState(next)
     setParams((p) => {
       p.set('view', next)
       return p
-    }, { replace: true })
+    })
   }
   const summary = useMemo(() => {
     const t = tree.data

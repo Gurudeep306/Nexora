@@ -109,7 +109,7 @@ export function prefetchRoute(to: string): void {
 }
 
 /** Pages most people open first — fetched in the background once idle. */
-const COMMON_ROUTES = ['/hub', '/problems', '/nexus', '/learn', '/gate', '/analytics', '/profile', '/achievements']
+const COMMON_ROUTES = ['/hub', '/problems', '/courses', '/gate', '/analytics', '/profile', '/achievements']
 
 let idleScheduled = false
 
