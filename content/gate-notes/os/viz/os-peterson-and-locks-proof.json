@@ -1,11 +1,11 @@
 {
  "version": 1,
  "title": "Why Peterson's algorithm guarantees mutual exclusion",
- "width": 430,
+ "width": 560,
  "height": 578,
  "narrow": {
   "width": 340,
-  "height": 662,
+  "height": 712,
   "below": 560
  },
  "intro": "Assume, for contradiction, that both processes are inside the critical section at once. Each line derives one fact; lines 5–6 contradict each other. The claim is also machine-checked in oslib_c3_02.py by enumerating every reachable state of the algorithm.",
@@ -13,7 +13,7 @@
   {
    "id": "tag",
    "type": "text",
-   "x": 215.0,
+   "x": 280.0,
    "y": 38,
    "text": "",
    "anchor": "middle",
@@ -248,20 +248,20 @@
   {
    "id": "vh",
    "type": "text",
-   "x": 240,
+   "x": 370,
    "y": 60,
    "text": "what the proof knows",
    "size": 12,
    "weight": "bold",
    "narrow": {
     "x": 10.0,
-    "y": 540
+    "y": 548
    }
   },
   {
    "id": "v0",
    "type": "box",
-   "x": 240,
+   "x": 370,
    "y": 72,
    "w": 170,
    "h": 40,
@@ -270,14 +270,14 @@
    "mono": true,
    "narrow": {
     "x": 10.0,
-    "y": 552,
-    "w": 104.0
+    "y": 560,
+    "w": 158.0
    }
   },
   {
    "id": "v1",
    "type": "box",
-   "x": 240,
+   "x": 370,
    "y": 128,
    "w": 170,
    "h": 40,
@@ -285,15 +285,15 @@
    "size": 13,
    "mono": true,
    "narrow": {
-    "x": 118.0,
-    "y": 552,
-    "w": 104.0
+    "x": 172.0,
+    "y": 560,
+    "w": 158.0
    }
   },
   {
    "id": "v2",
    "type": "box",
-   "x": 240,
+   "x": 370,
    "y": 184,
    "w": 170,
    "h": 40,
@@ -301,15 +301,15 @@
    "size": 13,
    "mono": true,
    "narrow": {
-    "x": 226.0,
-    "y": 552,
-    "w": 104.0
+    "x": 10.0,
+    "y": 608,
+    "w": 158.0
    }
   },
   {
    "id": "v3",
    "type": "box",
-   "x": 240,
+   "x": 370,
    "y": 240,
    "w": 170,
    "h": 40,
@@ -317,15 +317,15 @@
    "size": 13,
    "mono": true,
    "narrow": {
-    "x": 10.0,
-    "y": 600,
-    "w": 104.0
+    "x": 172.0,
+    "y": 608,
+    "w": 158.0
    }
   },
   {
    "id": "v4",
    "type": "box",
-   "x": 240,
+   "x": 370,
    "y": 296,
    "w": 170,
    "h": 40,
@@ -333,9 +333,9 @@
    "size": 13,
    "mono": true,
    "narrow": {
-    "x": 118.0,
-    "y": 600,
-    "w": 104.0
+    "x": 10.0,
+    "y": 656,
+    "w": 158.0
    }
   }
  ],
