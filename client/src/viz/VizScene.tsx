@@ -699,7 +699,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
             return (
               <g key={`${b.from}:${b.label}`} className="nxv-grow-x">
                 <Face x={x0 + 1} y={el.y} w={Math.max(0, bw - 2)} h={el.h} t={bt} rx={7} dashed={idle} />
-                {bw >= (idle ? 36 : 18) && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, (bw / Math.max(2, b.label.length)) * 1.4))} color={idle ? 'var(--color-text-muted)' : TEXT} weight={idle ? 'normal' : 'bold'} />}
+                {bw >= (idle ? 36 : 18) && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, (bw / Math.max(2, b.label.length)) * 1.4))} color={idle ? 'var(--color-text-muted)' : TEXT} weight={idle ? 'normal' : 'bold'} maxW={bw - 6} maxH={el.h - 4} />}
               </g>
             )
           })}

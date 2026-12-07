@@ -5,7 +5,7 @@
  "height": 420,
  "narrow": {
   "width": 340,
-  "height": 430,
+  "height": 520,
   "below": 560
  },
  "intro": "Memory of 1000 KB is divided once into four fixed partitions of 100, 200, 300 and 400 KB. Jobs P1 (90 KB), P2 (150 KB) and P3 (250 KB) go to the first partition big enough (first fit). A partition is never split.",
@@ -13,19 +13,25 @@
   {
    "id": "l0",
    "type": "text",
-   "x": 16,
+   "x": 74,
    "y": 64,
    "text": "part 100K",
-   "anchor": "start",
+   "anchor": "end",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 52,
+    "anchor": "start",
+    "size": 11
+   }
   },
   {
    "id": "g0",
    "type": "gantt",
    "x": 80,
    "y": 46,
-   "w": 544,
+   "w": 136,
    "h": 30,
    "t0": 0,
    "t1": 100,
@@ -40,25 +46,33 @@
    ],
    "size": 11,
    "narrow": {
-    "w": 244
+    "x": 10,
+    "y": 60,
+    "w": 80
    }
   },
   {
    "id": "l1",
    "type": "text",
-   "x": 16,
+   "x": 74,
    "y": 116,
    "text": "part 200K",
-   "anchor": "start",
+   "anchor": "end",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 126,
+    "anchor": "start",
+    "size": 11
+   }
   },
   {
    "id": "g1",
    "type": "gantt",
    "x": 80,
    "y": 98,
-   "w": 544,
+   "w": 272,
    "h": 30,
    "t0": 0,
    "t1": 200,
@@ -73,25 +87,33 @@
    ],
    "size": 11,
    "narrow": {
-    "w": 244
+    "x": 10,
+    "y": 134,
+    "w": 160
    }
   },
   {
    "id": "l2",
    "type": "text",
-   "x": 16,
+   "x": 74,
    "y": 168,
    "text": "part 300K",
-   "anchor": "start",
+   "anchor": "end",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 200,
+    "anchor": "start",
+    "size": 11
+   }
   },
   {
    "id": "g2",
    "type": "gantt",
    "x": 80,
    "y": 150,
-   "w": 544,
+   "w": 408,
    "h": 30,
    "t0": 0,
    "t1": 300,
@@ -106,18 +128,26 @@
    ],
    "size": 11,
    "narrow": {
-    "w": 244
+    "x": 10,
+    "y": 208,
+    "w": 240
    }
   },
   {
    "id": "l3",
    "type": "text",
-   "x": 16,
+   "x": 74,
    "y": 220,
    "text": "part 400K",
-   "anchor": "start",
+   "anchor": "end",
    "size": 12,
-   "mono": true
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 274,
+    "anchor": "start",
+    "size": 11
+   }
   },
   {
    "id": "g3",
@@ -139,7 +169,9 @@
    ],
    "size": 11,
    "narrow": {
-    "w": 244
+    "x": 10,
+    "y": 282,
+    "w": 320
    }
   },
   {
@@ -167,8 +199,9 @@
    "unit": "K",
    "label": "internal fragmentation (KB)",
    "narrow": {
-    "x": 26,
-    "w": 288
+    "x": 10,
+    "w": 320,
+    "y": 356
    }
   },
   {
@@ -178,7 +211,12 @@
    "y": 386,
    "text": "",
    "size": 13,
-   "anchor": "start"
+   "anchor": "start",
+   "narrow": {
+    "x": 10,
+    "y": 478,
+    "size": 12
+   }
   },
   {
    "id": "note2",
@@ -187,7 +225,12 @@
    "y": 412,
    "text": "",
    "size": 13,
-   "anchor": "start"
+   "anchor": "start",
+   "narrow": {
+    "x": 10,
+    "y": 500,
+    "size": 12
+   }
   }
  ],
  "steps": [
