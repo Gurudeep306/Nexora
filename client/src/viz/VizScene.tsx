@@ -536,6 +536,7 @@ function LoopBox({ el, host, cut, t }: { el: Extract<VizElement, { type: 'box' }
 }
 
 const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<string, VizElement> }) {
+  const { minFs } = useContext(FitCtx)
   const stroke = tone(el.tone)
   const t = faceTone(el)
   const text = faceText(el)
@@ -696,8 +697,18 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
       const span = el.t1 - el.t0 || 1
       const X = (tm: number) => el.x + ((tm - el.t0) / span) * el.w
       const base = el.y + el.h
-      const ticks = ganttTicks(el)
       const fs = el.size ?? 13
+      // Time labels that would run into each other are left out (the last one always stays).
+      const tickW = (tm: number) => fmtTime(tm).length * 0.62 * Math.max(fs - 1, minFs) + 4
+      const ticks: number[] = []
+      for (const tm of ganttTicks(el)) {
+        while (ticks.length && X(tm) - X(ticks[ticks.length - 1]!) < (tickW(tm) + tickW(ticks[ticks.length - 1]!)) / 2) {
+          if (tm !== el.t1 || ticks.length === 1) break
+          ticks.pop()
+        }
+        const last = ticks[ticks.length - 1]
+        if (last === undefined || X(tm) - X(last) >= (tickW(tm) + tickW(last)) / 2) ticks.push(tm)
+      }
       return (
         <>
           {el.label && <Label x={el.x} y={el.y - 14} text={el.label} size={13} color="var(--color-text-secondary)" anchor="start" />}
