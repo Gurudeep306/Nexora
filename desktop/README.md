@@ -104,6 +104,11 @@ The GitHub workflow `.github/workflows/desktop-apps.yml` builds and tests both
   build checks the app holds its Apple-chip half with `lipo`);
 - **windows**: builds `NexoraGuru-setup.exe`, installs it silently, opens the
   app, checks it answers, keeps a screenshot;
+- every install test also runs **the deep check** (`scripts/smoke.mjs`) on the
+  installed, running app: the page opens, the built-in site and GATE figures
+  are inside and served unchanged, the update helper and the new-version check
+  answer, the sign-in check and the live connection reach the real server, and
+  requests from another website or marked cross-site are refused;
 - **publish** (only on `main`, after the build, the Mac test and Windows passed): the files and
   `latest.json` go on the `desktop` release.
 

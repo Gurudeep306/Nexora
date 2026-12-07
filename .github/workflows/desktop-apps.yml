@@ -128,6 +128,10 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: desktop/scripts
+
       - uses: actions/download-artifact@v7
         with:
           name: NexoraGuru-mac
@@ -152,9 +156,13 @@ jobs:
           # Which half of the app is running (arm64 on an Apple chip, x86_64 on Intel).
           ps -axo pid,arch,comm | grep -i "[n]exoraguru" || true
           screencapture -x shot-mac.png || true
-          curl -s http://127.0.0.1:47821/ | head -c 300; echo
+          # The deep check: pages, built-in files, the update helper, the real
+          # server, the live connection and the guard (desktop/scripts/smoke.mjs).
+          deep=0
+          [ -n "$ok" ] && { node desktop/scripts/smoke.mjs "$APP/Contents/Resources/site" || deep=1; }
           osascript -e 'quit app "NexoraGuru"' || pkill -f NexoraGuru.app || true
           test -n "$ok" || { echo "::error::The app did not answer on 127.0.0.1:47821"; exit 1; }
+          test "$deep" = 0 || { echo "::error::The installed app failed the deep check"; exit 1; }
 
       - uses: actions/upload-artifact@v7
         with:
@@ -170,6 +178,10 @@ jobs:
     timeout-minutes: 30
     continue-on-error: true
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: desktop/scripts
+
       - uses: actions/download-artifact@v7
         with:
           name: NexoraGuru-mac
@@ -194,9 +206,13 @@ jobs:
           # Which half of the app is running (arm64 on an Apple chip, x86_64 on Intel).
           ps -axo pid,arch,comm | grep -i "[n]exoraguru" || true
           screencapture -x shot-mac.png || true
-          curl -s http://127.0.0.1:47821/ | head -c 300; echo
+          # The deep check: pages, built-in files, the update helper, the real
+          # server, the live connection and the guard (desktop/scripts/smoke.mjs).
+          deep=0
+          [ -n "$ok" ] && { node desktop/scripts/smoke.mjs "$APP/Contents/Resources/site" || deep=1; }
           osascript -e 'quit app "NexoraGuru"' || pkill -f NexoraGuru.app || true
           test -n "$ok" || { echo "::error::The app did not answer on 127.0.0.1:47821"; exit 1; }
+          test "$deep" = 0 || { echo "::error::The installed app failed the deep check"; exit 1; }
 
       - uses: actions/upload-artifact@v7
         with:
@@ -290,6 +306,12 @@ jobs:
             Start-Sleep -Seconds 1
           }
           Start-Sleep -Seconds 10
+          # The deep check (desktop/scripts/smoke.mjs) on the installed app.
+          $deep = 0
+          if ($ok) {
+            node desktop/scripts/smoke.mjs (Join-Path $exe.DirectoryName 'site')
+            $deep = $LASTEXITCODE
+          }
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
@@ -298,6 +320,7 @@ jobs:
           $bmp.Save("shot-windows.png")
           Get-Process nexoraguru -ErrorAction SilentlyContinue | Stop-Process -Force
           if (-not $ok) { throw "The app did not answer on 127.0.0.1:47821" }
+          if ($deep -ne 0) { throw "The installed app failed the deep check" }
 
       - uses: actions/upload-artifact@v7
         with:
