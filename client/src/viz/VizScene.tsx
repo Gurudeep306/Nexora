@@ -241,7 +241,7 @@ function arrowGeometry(a: VizArrow, byId: Map<string, VizElement>) {
   (maxW, in canvas units) measures itself at the size it is really shown and,
   when too wide, wraps at word breaks (up to three lines) instead.
 */
-const FitCtx = createContext<{ minFs: number; width: number; narrow: boolean }>({ minFs: 0, width: 0, narrow: false })
+const FitCtx = createContext<{ minFs: number; width: number; narrow: boolean; vx: number; vw: number }>({ minFs: 0, width: 0, narrow: false, vx: 0, vw: 0 })
 let measureCtx: CanvasRenderingContext2D | null | undefined
 /* Measuring is cheap only without a style recalculation per label: the font
    family is read once per face (again when the page's fonts change), the
@@ -371,10 +371,15 @@ function shownOpacity(el: VizElement, byId: Map<string, VizElement>): number {
 
 /** A free line of text: on a phone it may wrap at word breaks, never running off the drawing. */
 function FreeText({ el, color }: { el: Extract<VizElement, { type: 'text' }>; color: string }) {
-  // Only the phone layout wraps free text: on a wide screen the figure already fits its text.
-  const { width, narrow } = useContext(FitCtx)
+  // Free text wraps in the phone layout, or wherever the text floor has made it
+  // larger than written (a wide figure shown small); otherwise the figure already fits it.
+  const { width, narrow, minFs, vx, vw } = useContext(FitCtx)
   const a = el.anchor ?? 'start'
-  const room = !width || !narrow ? undefined : a === 'start' ? width - el.x - 6 : a === 'end' ? el.x - 6 : 2 * Math.min(el.x, width - el.x) - 12
+  const grown = minFs > (el.size ?? 15) + 0.5
+  // Room inside the part of the canvas on show (the view is fitted to the drawing).
+  const L = vw > 0 ? vx : 0
+  const R = vw > 0 ? vx + vw : width
+  const room = !width || !(narrow || grown) ? undefined : a === 'start' ? R - el.x - 6 : a === 'end' ? el.x - L - 6 : 2 * Math.min(el.x - L, R - el.x) - 12
   return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={a} maxW={room} />
 }
 
@@ -884,7 +889,8 @@ export function VizScene({
   // The text floor in canvas units for the size this figure is drawn at (fz above).
   const svgRef = useRef<SVGSVGElement>(null)
   const [minFs, setMinFs] = useState(0)
-  const fitValue = useMemo(() => ({ minFs, width, narrow: layout === 'narrow' }), [minFs, width, layout])
+  const [vx, , vw] = view.split(/\s+/).map(Number)
+  const fitValue = useMemo(() => ({ minFs, width, narrow: layout === 'narrow', vx: vx ?? 0, vw: vw ?? 0 }), [minFs, width, layout, vx, vw])
   useLayoutEffect(() => {
     const svg = svgRef.current
     if (!svg || !readableText) return
@@ -902,8 +908,12 @@ export function VizScene({
     ro.observe(svg)
     return () => ro.disconnect()
   }, [view, readableText])
+  // Measure on the second pass: labels wrap in their own layout effect, so
+  // their lines are drawn only after the first (both passes come before paint).
+  const [pass, setPass] = useState(0)
   useLayoutEffect(() => {
     if (!measuring || !measure.current) return
+    if (pass === 0) return setPass(1)
     try {
       const b = measure.current.getBBox()
       if (b.width > 0 && b.height > 0) {
@@ -915,22 +925,22 @@ export function VizScene({
     } catch {
       /* not drawn (hidden tab, print): the canvas is used */
     }
-  }, [measuring, spec, layout, width, height])
+  }, [measuring, spec, layout, width, height, pass])
   // Text grows to the readable floor on small screens and may wrap onto more
-  // lines than were measured: if the drawing now runs past the view, widen it
-  // (never shrink, so nothing jumps between steps).
+  // lines than were measured: if the drawing now runs above or below the view,
+  // make it taller (never shrink, so nothing jumps between steps). Only the
+  // height changes: the width sets the scale, and so the text floor, so
+  // widening would grow the text again and again.
   useLayoutEffect(() => {
     const svg = svgRef.current
     if (!box || measuring || !svg || !readableText) return
     try {
       const b = svg.getBBox()
       const [vx, vy, vw, vh] = box.split(/\s+/).map(Number)
-      const x0 = Math.min(vx, b.x - PAD / 2)
-      const y0 = Math.min(vy, b.y - PAD / 2)
-      const x1 = Math.max(vx + vw, b.x + b.width + PAD / 2)
-      const y1 = Math.max(vy + vh, b.y + b.height + PAD / 2)
-      if (x0 < vx - 1 || y0 < vy - 1 || x1 > vx + vw + 1 || y1 > vy + vh + 1) {
-        const v = `${Math.round(x0)} ${Math.round(y0)} ${Math.round(x1 - x0)} ${Math.round(y1 - y0)}`
+      const y0 = Math.max(vy - vh * 0.5, Math.min(vy, b.y - PAD / 2))
+      const y1 = Math.min(vy + vh * 1.5, Math.max(vy + vh, b.y + b.height + PAD / 2))
+      if (y0 < vy - 1 || y1 > vy + vh + 1) {
+        const v = `${vx} ${Math.round(y0)} ${vw} ${Math.round(y1 - y0)}`
         fitted.get(spec)?.set(layout, v)
         setBox(v)
       }
@@ -942,6 +952,7 @@ export function VizScene({
     <svg ref={svgRef} viewBox={view} style={{ '--nxv-min': `${minFs}px` } as CSSProperties} className="nxv-svg nm" role="img" aria-labelledby={`${titleId} ${descId}`}>
       <title id={titleId}>{spec.title}</title>
       <desc id={descId}>{frame.caption}</desc>
+      <FitCtx.Provider value={fitValue}>
       {measuring && (
         <g ref={measure} visibility="hidden" aria-hidden="true">
           {frames!.map((f, k) => {
@@ -950,7 +961,6 @@ export function VizScene({
           })}
         </g>
       )}
-      <FitCtx.Provider value={fitValue}>
       {frame.elements.map((el) => (
         <g
           key={el.id}
