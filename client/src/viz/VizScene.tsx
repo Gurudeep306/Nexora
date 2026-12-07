@@ -7,7 +7,7 @@
   animation on the site.
   generator is passed in).
 */
-import { createContext, memo, useContext, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, memo, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { VizArrow, VizCode, VizElement, VizGantt, VizLayout, VizSpec, VizTone } from './schema'
 import { canvasSize, type VizFrame } from './frames'
 import { arcLabelPoint, arcPath, gateShape, loopGeom } from './geometry'
@@ -387,6 +387,49 @@ const back = (p: [number, number], from: [number, number], by: number): [number,
   return [p[0] - (dx / L) * by, p[1] - (dy / L) * by]
 }
 
+/**
+  A box with no label laid over a grid, table, bit row or labelled box is a
+  loop around them (a K-map group, a field bracket): drawn see-through, like
+  a large circle, so what it surrounds stays readable.
+*/
+function loopHost(el: VizElement, byId: Map<string, VizElement>): { box: Box; grid: boolean } | null {
+  if (el.type !== 'box' || el.label) return null
+  const a = el.w * el.h
+  if (!(a > 0)) return null
+  for (const o of byId.values()) {
+    if (o === el || o.hidden) continue
+    if (!(o.type === 'grid' || o.type === 'table' || o.type === 'bits' || (o.type === 'box' && o.label))) continue
+    const r = bounds(o)
+    if (!r || !('w' in r)) continue
+    const ix = Math.min(el.x + el.w, r.x + r.w) - Math.max(el.x, r.x)
+    const iy = Math.min(el.y + el.h, r.y + r.h) - Math.max(el.y, r.y)
+    if (ix > 0 && iy > 0 && ix * iy > 0.3 * Math.min(a, r.w * r.h)) return { box: r, grid: o.type === 'grid' }
+  }
+  return null
+}
+
+/**
+  The loop's outline. On a grid (a K-map) a loop that runs past the map's
+  edge is a wrap-around group: it is cut at the edge and left open there,
+  as textbooks draw it, instead of covering the row and column headings.
+*/
+function LoopBox({ el, host, cut, t }: { el: Extract<VizElement, { type: 'box' }>; host: Box; cut: boolean; t: string }) {
+  const id = useId()
+  const r = Math.min(12, el.w / 2, el.h / 2)
+  const rect = <rect className="nm-set" data-tone={t} x={el.x + 1} y={el.y + 1} width={Math.max(0, el.w - 2)} height={Math.max(0, el.h - 2)} rx={r} strokeDasharray={el.dashed ? '6 5' : undefined} />
+  const out = cut && (el.x < host.x - 1 || el.y < host.y - 1 || el.x + el.w > host.x + host.w + 1 || el.y + el.h > host.y + host.h + 1)
+  if (!out) return rect
+  const clip = `nxv-cut${id.replace(/:/g, '')}`
+  return (
+    <>
+      <clipPath id={clip}>
+        <rect x={host.x - 1} y={host.y - 1} width={host.w + 2} height={host.h + 2} />
+      </clipPath>
+      <g clipPath={`url(#${clip})`}>{rect}</g>
+    </>
+  )
+}
+
 const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<string, VizElement> }) {
   const stroke = tone(el.tone)
   const t = faceTone(el)
@@ -396,6 +439,10 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
 
   switch (el.type) {
     case 'box':
+      {
+        const host = loopHost(el, byId)
+        if (host) return <LoopBox el={el} host={host.box} cut={host.grid} t={t} />
+      }
       return (
         <>
           <Face x={el.x} y={el.y} w={el.w} h={el.h} t={t} dashed={dashed} />
@@ -810,6 +857,28 @@ export function VizScene({
       /* not drawn (hidden tab, print): the canvas is used */
     }
   }, [measuring, spec, layout, width, height])
+  // Text grows to the readable floor on small screens and may wrap onto more
+  // lines than were measured: if the drawing now runs past the view, widen it
+  // (never shrink, so nothing jumps between steps).
+  useLayoutEffect(() => {
+    const svg = svgRef.current
+    if (!box || measuring || !svg || !readableText) return
+    try {
+      const b = svg.getBBox()
+      const [vx, vy, vw, vh] = box.split(/\s+/).map(Number)
+      const x0 = Math.min(vx, b.x - PAD / 2)
+      const y0 = Math.min(vy, b.y - PAD / 2)
+      const x1 = Math.max(vx + vw, b.x + b.width + PAD / 2)
+      const y1 = Math.max(vy + vh, b.y + b.height + PAD / 2)
+      if (x0 < vx - 1 || y0 < vy - 1 || x1 > vx + vw + 1 || y1 > vy + vh + 1) {
+        const v = `${Math.round(x0)} ${Math.round(y0)} ${Math.round(x1 - x0)} ${Math.round(y1 - y0)}`
+        fitted.get(spec)?.set(layout, v)
+        setBox(v)
+      }
+    } catch {
+      /* not drawn */
+    }
+  }, [box, measuring, minFs, frame, spec, layout, readableText])
   return (
     <svg ref={svgRef} viewBox={view} style={{ '--nxv-min': `${minFs}px` } as CSSProperties} className="nxv-svg nm" role="img" aria-labelledby={`${titleId} ${descId}`}>
       <title id={titleId}>{spec.title}</title>
@@ -818,7 +887,7 @@ export function VizScene({
         <g ref={measure} visibility="hidden" aria-hidden="true">
           {frames!.map((f, k) => {
             const all = new Map(f.elements.map((e) => [e.id, e]))
-            return f.elements.map((el) => <Element key={`${k}-${el.id}`} el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' ? all : NO_ELEMENTS} />)
+            return f.elements.map((el) => <Element key={`${k}-${el.id}`} el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' || (el.type === 'box' && !el.label) ? all : NO_ELEMENTS} />)
           })}
         </g>
       )}
@@ -831,7 +900,7 @@ export function VizScene({
           style={{ opacity: shownOpacity(el, byId) }}
           aria-hidden="true"
         >
-          <Element el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' ? byId : NO_ELEMENTS} />
+          <Element el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' || (el.type === 'box' && !el.label) ? byId : NO_ELEMENTS} />
         </g>
       ))}
       </FitCtx.Provider>
