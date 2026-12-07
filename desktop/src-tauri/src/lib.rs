@@ -31,7 +31,7 @@ use tauri_plugin_notification::NotificationExt;
 use tauri_plugin_opener::OpenerExt;
 use tauri_plugin_updater::UpdaterExt;
 
-pub use bridge::{start as start_bridge, Config as BridgeConfig, Notify};
+pub use bridge::{start as start_bridge, Config as BridgeConfig, Notify, OpenUrl};
 
 /// The usual port. Keeping it the same keeps the window's own saved settings
 /// (theme, Dock, exam choice) from one launch to the next.
@@ -98,6 +98,22 @@ pub fn run() {
             });
 
             let site_host = upstream.host_str().unwrap_or("nexoraguru.in").to_owned();
+
+            // "Sign in with Google" happens in the browser (Google refuses app
+            // windows); when it comes back, the app shows the result and comes forward.
+            let browser = handle.clone();
+            let open_external: OpenUrl = Arc::new(move |url: String| {
+                let _ = browser.opener().open_url(url, None::<&str>);
+            });
+            let shower = handle.clone();
+            let on_signed_in: OpenUrl = Arc::new(move |next: String| {
+                if let Some(w) = shower.get_webview_window("main") {
+                    if let Some(url) = w.url().ok().and_then(|u| u.join(&next).ok()) {
+                        let _ = w.navigate(url);
+                    }
+                }
+                show_window(&shower);
+            });
             let addr = tauri::async_runtime::block_on(bridge::start(bridge::Config {
                 upstream,
                 site_dir,
@@ -105,6 +121,8 @@ pub fn run() {
                 jar_file: Some(jar_file.clone()),
                 port: PORT,
                 notify: Some(notify),
+                open_external: Some(open_external),
+                on_signed_in: Some(on_signed_in),
             }))?;
             let port = addr.port();
             let zoom = std::fs::read_to_string(&zoom_file)

@@ -66,8 +66,15 @@ icon, menu and sign-in.
 - **Sign in with GitHub** happens inside the window: GitHub's sign-in,
   two-step and Authorize pages stay in it, and GitHub's return to
   nexoraguru.in/auth/github/callback is opened in the app, so the sign-in lands
-  in the app's own session (`where_to` in `src/lib.rs`, with tests). Google
-  refuses sign-in inside apps, so Google sign-in opens in the browser. **Downloads** go to Downloads.
+  in the app's own session (`where_to` in `src/lib.rs`, with tests).
+- **Sign in with Google** goes through the browser, because Google refuses its
+  sign-in inside apps. The app opens `/auth/google?app_port=…&app_state=…` in
+  the browser and shows "Continue in your browser". After Google, the server
+  (`src/app-handoff.js`) sends the browser to the app on this computer with a
+  one-time pass (2 minutes, single use, only its hash is kept). The app checks
+  the state it made, swaps the pass for its own session (`POST
+  /auth/app-pass`) and signs its window in; the browser tab says it can be
+  closed. A new Google user finishes sign-up (choosing a username) in the app. **Downloads** go to Downloads.
 - **Camera and microphone** (Live, calls, video explanations, voice) ask for
   permission once, like any Mac app.
 

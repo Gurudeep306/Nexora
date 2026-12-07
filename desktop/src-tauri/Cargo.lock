@@ -2548,6 +2548,7 @@ dependencies = [
  "bytes",
  "cookie_store",
  "futures-util",
+ "getrandom 0.3.4",
  "http",
  "reqwest",
  "rustls",

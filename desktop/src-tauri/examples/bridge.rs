@@ -21,6 +21,8 @@ async fn main() -> std::io::Result<()> {
         jar_file: Some(tmp.join("signin.json")),
         port,
         notify: Some(std::sync::Arc::new(|title: String, body: String| println!("notification: {title} — {body}"))),
+        open_external: Some(std::sync::Arc::new(|url: String| println!("open in the browser: {url}"))),
+        on_signed_in: Some(std::sync::Arc::new(|next: String| println!("signed in, show: {next}"))),
     })
     .await?;
     println!("bridge on http://{addr}/ → {upstream}");

@@ -42,6 +42,7 @@ const {
   requireSelfOrAdmin,
 } = require("./middleware/auth");
 const { createAuthRouter } = require("./routes/auth");
+const { appTarget, makePass, takePass, appSigninUrl } = require("./app-handoff");
 const { createLearningRouter } = require("./routes/learning");
 const { createLearnRouter } = require("./routes/learn");
 const { createCoursesRouter } = require("./routes/courses");
@@ -556,6 +557,9 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
 async function finishOAuth(req, res, next, provider) {
   try {
     const o = req.user;
+    // Started from the desktop app (src/app-handoff.js): the sign-in goes to the
+    // app on this computer, not to this browser.
+    const handoff = req.session?.appHandoff || null;
     const linked = await get(
       "SELECT * FROM users WHERE auth_provider=? AND provider_id=?",
       [provider, String(o.providerId)],
@@ -565,6 +569,10 @@ async function finishOAuth(req, res, next, provider) {
     await new Promise((resolve, reject) =>
       req.session.regenerate((err) => (err ? reject(err) : resolve())),
     );
+    if (handoff) {
+      const pass = makePass(linked ? { kind: "user", provider, username: linked.username } : { kind: "pending", provider, oauthUser: o });
+      return req.session.save(() => res.redirect(appSigninUrl(handoff, pass)));
+    }
     if (linked) {
       // Lazy avatar migration (see /api/user/login).
       if (!isSetAvatar(linked.avatar)) {
@@ -583,6 +591,9 @@ async function finishOAuth(req, res, next, provider) {
 app.get("/auth/github", authLimiter, (req, res, next) => {
   if (!process.env.GITHUB_CLIENT_ID)
     return res.redirect(publicRedirect(DEPLOY, "/?auth_error=github_not_configured"));
+  // GitHub sign-in runs inside the app's window; a hand-off left from an
+  // abandoned Google sign-in in this browser must not apply to it.
+  if (req.session) delete req.session.appHandoff;
   passport.authenticate("github", { scope: ["user:email"] })(req, res, next);
 });
 app.get(
@@ -638,6 +649,10 @@ app.get("/auth/github/callback/link", authLimiter, async (req, res) => {
 app.get("/auth/google", authLimiter, (req, res, next) => {
   if (!process.env.GOOGLE_CLIENT_ID)
     return res.redirect(publicRedirect(DEPLOY, "/?auth_error=google_not_configured"));
+  // From the desktop app: remember where it waits (cleared otherwise).
+  const target = appTarget(req.query);
+  if (target) req.session.appHandoff = target;
+  else if (req.session) delete req.session.appHandoff;
   passport.authenticate("google", { scope: ["profile", "email"] })(
     req,
     res,
@@ -656,6 +671,32 @@ app.get(
   },
   (req, res, next) => finishOAuth(req, res, next, "google"),
 );
+
+/* ── The desktop app swaps a one-time pass for its own session ──
+   (src/app-handoff.js). Under /auth/ so it works while the site is private. */
+app.post("/auth/app-pass", authLimiter, async (req, res) => {
+  const p = takePass(req.body?.pass);
+  if (!p) return res.status(401).json({ ok: false, error: "This sign-in has expired. Please try again from the app." });
+  try {
+    await new Promise((resolve, reject) => req.session.regenerate((err) => (err ? reject(err) : resolve())));
+    if (p.kind === "user") {
+      const user = await get("SELECT * FROM users WHERE username=?", [p.username]);
+      if (!user) return res.status(401).json({ ok: false, error: "That account was not found." });
+      if (!isSetAvatar(user.avatar)) {
+        user.avatar = normalizeAvatar(user.avatar, user.username);
+        await run("UPDATE users SET avatar=? WHERE username=?", [user.avatar, user.username]).catch(() => {});
+      }
+      persistSessionUser(req, user);
+      return req.session.save(() => res.json({ ok: true, next: `/?auth=${p.provider}&linked=1` }));
+    }
+    // A new person: the app finishes sign-up (choose a username) like the site does.
+    req.session.oauthUser = p.oauthUser;
+    return req.session.save(() => res.json({ ok: true, next: `/?auth=${p.provider}` }));
+  } catch (e) {
+    console.error("[app-pass]", e.message);
+    return res.status(500).json({ ok: false, error: "Sign-in failed. Please try again." });
+  }
+});
 
 /* ── Health Check — for load balancers and uptime monitors ── */
 const _startTime = Date.now();
