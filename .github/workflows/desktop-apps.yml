@@ -93,6 +93,9 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
           npm ci --prefix desktop --no-audit --no-fund
+          # The Rust cache also brings back earlier builds' installers: remove them,
+          # so only this build's files can be picked up below.
+          rm -rf desktop/src-tauri/target/universal-apple-darwin/release/bundle
           cd desktop
           if [ "$HAS_KEY" = "true" ]; then
             npx tauri build --target universal-apple-darwin --bundles app,dmg
@@ -105,7 +108,10 @@ jobs:
         run: |
           B=desktop/src-tauri/target/universal-apple-darwin/release/bundle
           mkdir -p out
-          cp "$(ls $B/dmg/*.dmg | head -1)" out/NexoraGuru.dmg
+          # This build's .dmg by its exact name (never an older one).
+          dmgs=$(ls "$B"/dmg/NexoraGuru_"${APP_VERSION}"_*.dmg)
+          test "$(echo "$dmgs" | wc -l | tr -d ' ')" = 1
+          cp "$dmgs" out/NexoraGuru.dmg
           if [ -f "$B/macos/NexoraGuru.app.tar.gz" ]; then
             cp "$B/macos/NexoraGuru.app.tar.gz" "$B/macos/NexoraGuru.app.tar.gz.sig" out/
           fi
@@ -270,6 +276,8 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
           npm ci --prefix desktop --no-audit --no-fund
+          # The Rust cache also brings back earlier builds' installers: remove them.
+          rm -rf desktop/src-tauri/target/release/bundle
           cd desktop
           if [ "$HAS_KEY" = "true" ]; then
             npx tauri build --bundles nsis
@@ -284,7 +292,9 @@ jobs:
           B=desktop/src-tauri/target/release/bundle/nsis
           ls -la $B
           mkdir -p out
-          exe="$(ls $B/*-setup.exe | head -1)"
+          # This build's installer by its exact name (never an older one).
+          exe="$B/NexoraGuru_${APP_VERSION}_x64-setup.exe"
+          test -f "$exe"
           cp "$exe" out/NexoraGuru-setup.exe
           if [ -f "$exe.sig" ]; then cp "$exe.sig" out/NexoraGuru-setup.exe.sig; fi
           ls -la out
