@@ -134,7 +134,7 @@ def fork_copy():
                 "text": "p = ?", "mono": True, "size": 12, "tone": "info"},
                {"id": "ret-c", "type": "text", "x": 490 if wide else 175, "y": 405 if wide else 530,
                 "text": "p = ?", "mono": True, "size": 12, "tone": "info", "hidden": True},
-               {"id": "ad-p", "type": "text", "x": 45, "y": 435 if wide else 425,
+               {"id": "ad-p", "type": "text", "x": 45, "y": 435 if wide else 417,
                 "text": "&a = same VA", "mono": True, "size": 11, "tone": "info"},
                {"id": "ad-c", "type": "text", "x": 360 if wide else 45, "y": 435 if wide else 560,
                 "text": "&a = same VA", "mono": True, "size": 11, "tone": "info", "hidden": True},

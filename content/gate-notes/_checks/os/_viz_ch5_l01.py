@@ -304,16 +304,27 @@ def fixed_partitions():
         wide = W > 400
         pad = 16
         els = []
+        # Each partition is drawn to its own size against the largest, so the
+        # waste inside each one reads true. Wide: the name ends where its bar
+        # starts; a phone puts the name above a full-width row.
+        biggest = max(FPARTS)
         for i, p in enumerate(FPARTS):
-            y = 46 + i * 52
-            els.append({"id": f"l{i}", "type": "text", "x": pad, "y": y + 18, "text": f"part {p}K", "anchor": "start", "size": 12, "mono": True})
-            els.append({"id": f"g{i}", "type": "gantt", "x": pad + 64, "y": y, "w": W - pad - 80, "h": 30, "t0": 0, "t1": p,
-                        "bars": [{"from": 0, "to": p, "label": "free", "tone": "muted", "fill": "none"}], "size": 11})
+            if wide:
+                y = 46 + i * 52
+                els.append({"id": f"l{i}", "type": "text", "x": 74, "y": y + 18, "text": f"part {p}K", "anchor": "end", "size": 12, "mono": True})
+                els.append({"id": f"g{i}", "type": "gantt", "x": pad + 64, "y": y, "w": round(544 * p / biggest), "h": 30, "t0": 0, "t1": p,
+                            "bars": [{"from": 0, "to": p, "label": "free", "tone": "muted", "fill": "none"}], "size": 11})
+            else:
+                y = 60 + i * 74
+                els.append({"id": f"l{i}", "type": "text", "x": 10, "y": y - 8, "text": f"part {p}K", "anchor": "start", "size": 11, "mono": True})
+                els.append({"id": f"g{i}", "type": "gantt", "x": 10, "y": y, "w": round(320 * p / biggest), "h": 30, "t0": 0, "t1": p,
+                            "bars": [{"from": 0, "to": p, "label": "free", "tone": "muted", "fill": "none"}], "size": 11})
+        ny = 386 if wide else 478
         els += [
-            {"id": "ch", "type": "chart", "x": pad + (110 if wide else 10), "y": 268, "w": W - 2 * pad - (220 if wide else 20), "h": 100,
+            {"id": "ch", "type": "chart", "x": pad + 110 if wide else 10, "y": 268 if wide else 356, "w": W - 2 * pad - 220 if wide else 320, "h": 100,
              "bars": [{"label": "P1", "value": 0}, {"label": "P2", "value": 0}, {"label": "P3", "value": 0}], "max": 60, "unit": "K", "label": "internal fragmentation (KB)"},
-            {"id": "note", "type": "text", "x": pad, "y": 386, "text": "", "size": 13, "anchor": "start"},
-            {"id": "note2", "type": "text", "x": pad, "y": (386) + 26, "text": "", "size": 13, "anchor": "start"},
+            {"id": "note", "type": "text", "x": pad if wide else 10, "y": ny, "text": "", "size": 13 if wide else 12, "anchor": "start"},
+            {"id": "note2", "type": "text", "x": pad if wide else 10, "y": ny + (26 if wide else 22), "text": "", "size": 13 if wide else 12, "anchor": "start"},
         ]
 
         def gpatch(i, bars):
@@ -346,7 +357,7 @@ def fixed_partitions():
             {"caption": f"Summary: partitions 100/200/300/400 KB took P1 90, P2 150, P3 250 first-fit; internal fragmentation 10 + 50 + 50 = {total_frag} KB ({fmt(100 * total_frag / 1000)}% of 1000 KB), and any job bigger than 400 KB is denied outright.",
              "patches": [{"id": "note", "set": {"text": f"total internal fragmentation = {total_frag} KB of 1000 KB", "tone": "success"}}]},
         ]
-        return {"title": "Fixed partitions: every partition wastes its leftover", "height": 420 if wide else 430,
+        return {"title": "Fixed partitions: every partition wastes its leftover", "height": 420 if wide else 520,
                 "intro": "Memory of 1000 KB is divided once into four fixed partitions of 100, 200, 300 and 400 KB. Jobs P1 (90 KB), P2 (150 KB) and P3 (250 KB) go to the first partition big enough (first fit). A partition is never split.",
                 "elements": els, "steps": steps}
 

@@ -201,6 +201,7 @@ from a range, since test files run in parallel and a clash fails the run.
   `docs/ui-changes.md` has the full rules, the old-URL redirects and how the
   redesign was checked (axe with 0 violations, keyboard, responsiveness).
 - Animations explain an idea. They are never decoration only.
+- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab` in dev). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry and that every content kind has a drawing.
 - **Premium look, site-wide (2026).** See `docs/ui/premium.md`:
   - The NexoraGuru mark is "One line": the N and G written by hand in one
     line of ink with a shared stem, and a clay full stop where the pen stops
@@ -239,8 +240,11 @@ from a range, since test files run in parallel and a clash fails the run.
   "Dusk" hero, features, stats, FAQ, call to action and footer for the landing;
   "Veil" login for sign-in), on the site's tokens and solid boxes with the box
   material. One ink button (white on dark, black on light) per screen; Light
-  and Dark are the only choices; nothing follows the pointer. The hero window
-  plays the real lesson animations (`components/landing/*Preview.tsx`). Every
+  and Dark are the only choices; nothing follows the pointer. **Nothing moves
+  on the landing, sign-in or private-mode pages** (owner's call, 2026-12): the
+  hero and tour show still pictures of the real product in light and dark
+  (`client/public/landing/*.webp`, made by `node scripts/landing/capture.cjs`;
+  retake them when those screens change). Every
   number and line must stay true (3,987 GATE questions from 54 papers,
   1991–2026; 69 subject maps; 30+ judge languages): check before changing.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in
@@ -382,6 +386,17 @@ from a range, since test files run in parallel and a clash fails the run.
   the database; quotas `EXPLAIN_MAX_MB` (300), `EXPLAIN_USER_MB` (2048),
   `EXPLAIN_TOTAL_GB` (8). Trim and chapters are numbers the player honours:
   nothing is re-encoded. On a question, videos wait until it has been tried.
+- **GATE past questions and report** (owner's ask, 2026-12): `/gate/pyqs`
+  (`pages/gate/GatePyqsPage.tsx`) is the one way in to past questions: a
+  search, four shortcuts (not tried, got wrong, saved, due), and three ways to
+  browse (by subject → topic, by paper with Practise or Mock, by kind). It has
+  its own Dock item, "GATE PYQs" (Dock settings v8 adds it beside GATE once).
+  `/gate/report` (`pages/gate/GateReportPage.tsx`) says what is strong, what
+  needs work and where the next marks are; its rules are in
+  `gate/insights/report.ts` (tested in `tests/gate-report.test.js`): a
+  subject needs 5 answers and a topic 3 before it is judged; the API's
+  accuracy is a percentage, so use `rightShare`. The GATE bar is Home, Past
+  questions, Tests, Review, Report; the rest sit under More.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
   `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
   page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with

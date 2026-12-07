@@ -7,7 +7,7 @@
   "width": 360,
   "height": 610
  },
- "intro": "The 32 bits of −6.75 in single precision in four rows of eight cells, coloured by field.",
+ "intro": "The 32 bits of −6.75 in single precision, bit 31 to bit 0 in four rows of eight cells, coloured by field.",
  "elements": [
   {
    "id": "head",
@@ -55,6 +55,11 @@
    "mono": true,
    "size": 24,
    "tone": "danger",
+   "narrow": {
+    "x": 10,
+    "w": 34,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -67,6 +72,11 @@
    "mono": true,
    "size": 24,
    "tone": "info",
+   "narrow": {
+    "x": 47,
+    "w": 34,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -79,6 +89,11 @@
    "mono": true,
    "size": 24,
    "tone": "info",
+   "narrow": {
+    "x": 84,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -91,6 +106,11 @@
    "mono": true,
    "size": 24,
    "tone": "info",
+   "narrow": {
+    "x": 121,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -103,6 +123,11 @@
    "mono": true,
    "size": 24,
    "tone": "info",
+   "narrow": {
+    "x": 158,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -115,6 +140,11 @@
    "mono": true,
    "size": 24,
    "tone": "info",
+   "narrow": {
+    "x": 195,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -127,6 +157,11 @@
    "mono": true,
    "size": 24,
    "tone": "info",
+   "narrow": {
+    "x": 232,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -139,7 +174,26 @@
    "mono": true,
    "size": 24,
    "tone": "info",
+   "narrow": {
+    "x": 269,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
+  },
+  {
+   "id": "rb0",
+   "type": "text",
+   "x": 430,
+   "y": 116,
+   "text": "31–24",
+   "size": 18,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 310,
+    "size": 13
+   }
   },
   {
    "id": "c1_0",
@@ -150,7 +204,12 @@
    "h": 50,
    "mono": true,
    "size": 24,
-   "tone": "success",
+   "tone": "info",
+   "narrow": {
+    "x": 10,
+    "w": 34,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -163,6 +222,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 47,
+    "w": 34,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -175,6 +239,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 84,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -187,6 +256,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 121,
+    "w": 34,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -199,6 +273,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 158,
+    "w": 34,
+    "size": 20
+   },
    "label": "1"
   },
   {
@@ -211,6 +290,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 195,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -223,6 +307,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 232,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -235,7 +324,26 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 269,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
+  },
+  {
+   "id": "rb1",
+   "type": "text",
+   "x": 430,
+   "y": 178,
+   "text": "23–16",
+   "size": 18,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 310,
+    "size": 13
+   }
   },
   {
    "id": "c2_0",
@@ -247,6 +355,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 10,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -259,6 +372,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 47,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -271,6 +389,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 84,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -283,6 +406,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 121,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -295,6 +423,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 158,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -307,6 +440,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 195,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -319,6 +457,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 232,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -331,7 +474,26 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 269,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
+  },
+  {
+   "id": "rb2",
+   "type": "text",
+   "x": 430,
+   "y": 240,
+   "text": "15–8",
+   "size": 18,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 310,
+    "size": 13
+   }
   },
   {
    "id": "c3_0",
@@ -343,6 +505,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 10,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -355,6 +522,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 47,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -367,6 +539,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 84,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -379,6 +556,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 121,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -391,6 +573,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 158,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -403,6 +590,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 195,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -415,6 +607,11 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 232,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
@@ -427,62 +624,26 @@
    "mono": true,
    "size": 24,
    "tone": "success",
+   "narrow": {
+    "x": 269,
+    "w": 34,
+    "size": 20
+   },
    "label": "0"
   },
   {
-   "id": "i31",
+   "id": "rb3",
    "type": "text",
-   "x": 45.0,
-   "y": 74,
-   "text": "31",
-   "anchor": "middle",
-   "size": 22,
+   "x": 430,
+   "y": 302,
+   "text": "7–0",
+   "size": 18,
    "mono": true,
-   "tone": "muted"
-  },
-  {
-   "id": "i30",
-   "type": "text",
-   "x": 95.0,
-   "y": 74,
-   "text": "30",
-   "anchor": "middle",
-   "size": 22,
-   "mono": true,
-   "tone": "muted"
-  },
-  {
-   "id": "i23",
-   "type": "text",
-   "x": 420.0,
-   "y": 74,
-   "text": "23",
-   "anchor": "middle",
-   "size": 22,
-   "mono": true,
-   "tone": "muted"
-  },
-  {
-   "id": "i22",
-   "type": "text",
-   "x": 445,
-   "y": 136,
-   "text": "22",
-   "anchor": "middle",
-   "size": 22,
-   "mono": true,
-   "tone": "muted"
-  },
-  {
-   "id": "i0",
-   "type": "text",
-   "x": 395,
-   "y": 260,
-   "text": "0",
-   "anchor": "middle",
-   "size": 22,
-   "mono": true,
-   "tone": "muted"
+   "tone": "muted",
+   "narrow": {
+    "x": 310,
+    "size": 13
+   }
   },
   {
    "id": "tsg",
@@ -492,7 +653,11 @@
    "text": "s",
    "anchor": "middle",
    "size": 20,
-   "tone": "danger"
+   "tone": "danger",
+   "narrow": {
+    "x": 27,
+    "size": 15
+   }
   },
   {
    "id": "tex",
@@ -502,7 +667,11 @@
    "text": "e: 8 bits, bias 127",
    "anchor": "middle",
    "size": 20,
-   "tone": "info"
+   "tone": "info",
+   "narrow": {
+    "x": 176,
+    "size": 14
+   }
   },
   {
    "id": "tfr",
@@ -700,6 +869,12 @@
      "set": {
       "fill": "info"
      }
+    },
+    {
+     "id": "c1_0",
+     "set": {
+      "fill": "info"
+     }
     }
    ]
   },
@@ -751,7 +926,7 @@
     {
      "id": "c1_0",
      "set": {
-      "fill": "success"
+      "fill": "none"
      }
     },
     {
@@ -768,6 +943,12 @@
     },
     {
      "id": "c1_3",
+     "set": {
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1_4",
      "set": {
       "fill": "success"
      }

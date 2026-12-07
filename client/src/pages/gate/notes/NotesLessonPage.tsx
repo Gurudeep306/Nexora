@@ -29,7 +29,6 @@ import { useReaderPanels } from '@/components/reader/panels'
 import { PanelLeftClose, PanelRightOpen } from 'lucide-react'
 import { DIFFICULTY_LABEL, NOTES_ROUTES, fmtMinutes, useLesson, useSubjectTree } from '@/gate/notes/api'
 import { flushScroll, markRead, progressOf, reportScroll, setBookmarked, setCompleted, useNotesProgress } from '@/gate/notes/progress'
-import { useNotesPrefs } from '@/gate/notes/prefs'
 import { Crumbs, LessonTree, NotesRoot } from '@/gate/notes/ui'
 import { NotesContextProvider, Nodes, type NotesContext } from '@/gate/notes/render/NotesContent'
 import { domId } from '@/gate/notes/render/ids'
@@ -234,7 +233,6 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
   const skill = useMemo(() => cluster?.nodes.find((n) => n.ls?.includes(lesson.id)) ?? null, [cluster, lesson.id])
   // Subjects with no Nexus home (or before the map loads) go to their notes page.
   const homeHref = cluster ? `/courses/${nexusId}` : NOTES_ROUTES.subject(subject.id)
-  const [prefs, setPrefs] = useNotesPrefs()
   const [treeOpen, setTreeOpen] = useState(false)
   const article = useRef<HTMLElement>(null)
   // Reading position: a tiny store, so only the progress meters re-draw while scrolling (not the lesson).
@@ -249,11 +247,9 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
       practice: data.practice,
       viz: data.viz,
       pyqTopics: lesson.pyq_topics,
-      cleanLines: prefs.cleanLines,
-      setCleanLines: (on) => setPrefs({ cleanLines: on }),
       concepts: conceptTitles(lesson),
     }),
-    [subject, lesson, data.practice, data.viz, prefs.cleanLines, setPrefs],
+    [subject, lesson, data.practice, data.viz],
   )
 
   // Reading position → progress bar + saved position.

@@ -40,7 +40,6 @@ export default function VizLab() {
 
 function SceneLab({ scene }: { scene: string }) {
   const [specs, setSpecs] = useState<[string, VizSpec][] | null>(null)
-  const [clean, setClean] = useState(false)
   useEffect(() => {
     const [subject, name] = scene.split('/')
     const keys = Object.keys(SCENES).filter((k) => k.includes(`/gate-notes/${subject}/viz/`) && (!name || k.endsWith(`/${name}.json`)))
@@ -54,7 +53,7 @@ function SceneLab({ scene }: { scene: string }) {
       {specs?.map(([name, spec]) => (
         <section key={name} data-scene={name}>
           <p className="mb-2 font-mono text-xs">{name}</p>
-          <SceneViz spec={spec} cleanLines={clean} onCleanLines={setClean} />
+          <SceneViz spec={spec} />
         </section>
       ))}
     </div>
@@ -81,7 +80,7 @@ function SceneFrames({ scene, width }: { scene: string; width: number }) {
             <div className="flex flex-wrap gap-3">
               {frames.map((f, k) => (
                 <div key={k} data-frame={k} style={{ width }}>
-                  <VizScene spec={spec} layout={layout} frame={f} frames={frames} sketch={null} titleId={`${name}-${k}-t`} descId={`${name}-${k}-d`} />
+                  <VizScene spec={spec} layout={layout} frame={f} frames={frames} titleId={`${name}-${k}-t`} descId={`${name}-${k}-d`} />
                 </div>
               ))}
             </div>

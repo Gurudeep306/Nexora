@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useTopic } from '@/learn/ui/useTopic'
 import { getAlgorithm } from '@/learn/engine/registry'
 import { VizPlayer } from '@/learn/engine/VizPlayer'
@@ -46,7 +46,6 @@ function DsaFigure({ id, page, fallback }: { id: string; page: number; fallback:
 function NotesFigure({ subject, lesson, fallback }: { subject: string; lesson: string; fallback: Continue['figure'] }) {
   const r = useLesson(subject, lesson)
   const subjects = useNotesSubjects()
-  const [clean, setClean] = useState(false)
   const own = r.data ? Object.values(r.data.viz ?? {})[0] : undefined
   // A lesson without an animation shows its subject's signature one.
   const signature = subjects.data?.find((x) => x.id === subject)?.signature?.spec
@@ -58,7 +57,7 @@ function NotesFigure({ subject, lesson, fallback }: { subject: string; lesson: s
       <figcaption className="ed-label ed-muted">
         {own ? 'From this lesson' : 'From this subject'} · {spec.title}
       </figcaption>
-      <VizBlock spec={spec} mode="animate" cleanLines={clean} onCleanLines={setClean} />
+      <VizBlock spec={spec} mode="animate" />
     </figure>
   )
 }

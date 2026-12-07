@@ -452,7 +452,7 @@
        },
        {
         "label": "fault",
-        "value": 31.100000000000005,
+        "value": 31.1,
         "tone": "danger"
        },
        {
@@ -546,7 +546,7 @@
        },
        {
         "label": "EMAT",
-        "value": 155.00000000000006,
+        "value": 155,
         "tone": "accent"
        }
       ]
@@ -640,7 +640,7 @@
        },
        {
         "label": "EMAT",
-        "value": 155.00000000000006,
+        "value": 155,
         "tone": "accent"
        }
       ]
@@ -739,7 +739,7 @@
        },
        {
         "label": "EMAT",
-        "value": 155.00000000000006,
+        "value": 155,
         "tone": "accent"
        }
       ]
@@ -838,7 +838,7 @@
        },
        {
         "label": "EMAT",
-        "value": 155.00000000000006,
+        "value": 155,
         "tone": "accent"
        }
       ]

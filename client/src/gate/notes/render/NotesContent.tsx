@@ -31,8 +31,6 @@ export interface NotesContext {
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
   pyqTopics: string[]
-  cleanLines: boolean
-  setCleanLines: (on: boolean) => void
   /** Prefix for DOM ids when one page shows a lesson more than once (the font samples). */
   idPrefix?: string
   /** Start worked examples with every step shown (the font samples). */
@@ -638,8 +636,6 @@ function VizSlot({ node }: { node: DirectiveNode }) {
         spec={spec}
         mode={node.attrs.mode === 'static' ? 'static' : 'animate'}
         caption={node.attrs.caption}
-        cleanLines={ctx?.cleanLines ?? false}
-        onCleanLines={(on) => ctx?.setCleanLines(on)}
       />
     </div>
   )

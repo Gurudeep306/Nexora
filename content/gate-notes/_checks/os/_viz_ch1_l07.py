@@ -18,11 +18,14 @@ from oslib_c1_07 import (  # noqa: E402
     shared_cost, stream_reads,
 )
 from _vizkit import responsive, num  # noqa: E402
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 
 def save_viz(name, spec):
     path = VIZ / f"{name}.json"
-    text = json.dumps(spec, indent=1, ensure_ascii=False) + "\n"
+    text = tidy(json.dumps(spec, indent=1, ensure_ascii=False)) + "\n"
     if path.exists() and path.read_text() == text:
         return path
     assert "--write" in sys.argv, f"{path.name} is stale or missing: re-run with --write"
@@ -421,12 +424,14 @@ def dup2_scene():
         wide = W > 400
         els = [
             text_el("t", W / 2, 28, "dup2(fd[1], 1): the child's stdout becomes the pipe", "middle", 13, "ink", weight="bold"),
-            box_el("chi", 30 if wide else 10, 60, 120, 44, "child", "ink", 12),
-            box_el("pp", 210 if wide else 130, 60, 120, 44, "pipe write end", "muted", 12),
-            box_el("par", 30 if wide else 10, 160, 120, 44, "parent", "ink", 12),
-            box_el("rd", 210 if wide else 130, 160, 120, 44, "pipe read end", "muted", 12),
+            # Phone: the pipe boxes are wider so "pipe read end" fits, and the
+            # write arrow runs straight down so its label stays on the canvas.
+            box_el("chi", 30 if wide else 8, 60, 120 if wide else 104, 44, "child", "ink", 12),
+            box_el("pp", 210 if wide else 176, 60, 120 if wide else 156, 44, "pipe write end", "muted", 12),
+            box_el("par", 30 if wide else 8, 160, 120 if wide else 104, 44, "parent", "ink", 12),
+            box_el("rd", 210 if wide else 176, 160, 120 if wide else 156, 44, "pipe read end", "muted", 12),
             arrow_el("a1", "chi", "pp", "dup2", tone="accent", curve=0.3),
-            arrow_el("a2", "pp", "rd", "echo writes → pipe", tone="muted", curve=-0.3),
+            arrow_el("a2", "pp", "rd", "echo writes → pipe", tone="muted", curve=-0.3 if wide else 0),
             queue_el("bytes", 30 if wide else 10, 250 if wide else 240, 44, [], cap=6, label="bytes"),
             text_el("out", W / 2, 320 if wide else 332, "", "middle", 12, "success", mono=True),
         ]

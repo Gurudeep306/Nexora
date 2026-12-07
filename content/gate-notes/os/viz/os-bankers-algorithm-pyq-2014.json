@@ -28,7 +28,7 @@
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 46,
+   "y": 40,
    "w": 180,
    "h": 40,
    "label": "Avail (3, 2, 2)",
@@ -47,7 +47,7 @@
    "id": "work",
    "type": "box",
    "x": 212,
-   "y": 46,
+   "y": 40,
    "w": 180,
    "h": 40,
    "label": "Work (3, 2, 2)",
@@ -79,13 +79,13 @@
    "id": "lab_t_alloc",
    "type": "text",
    "x": 20.0,
-   "y": 92,
+   "y": 91,
    "text": "Allocation",
-   "size": 16,
+   "size": 14,
    "tone": "muted",
    "narrow": {
     "x": 14.0,
-    "y": 132.0,
+    "y": 131.0,
     "size": 15
    }
   },
@@ -134,13 +134,13 @@
    "id": "lab_t_max",
    "type": "text",
    "x": 224.66666666666666,
-   "y": 92,
+   "y": 91,
    "text": "Max",
-   "size": 16,
+   "size": 14,
    "tone": "muted",
    "narrow": {
     "x": 176.0,
-    "y": 132.0,
+    "y": 131.0,
     "size": 15
    }
   },
@@ -189,13 +189,13 @@
    "id": "lab_t_need",
    "type": "text",
    "x": 429.3333333333333,
-   "y": 92,
+   "y": 91,
    "text": "Need",
-   "size": 16,
+   "size": 14,
    "tone": "muted",
    "narrow": {
     "x": 14.0,
-    "y": 312.0,
+    "y": 311.0,
     "size": 15
    }
   },

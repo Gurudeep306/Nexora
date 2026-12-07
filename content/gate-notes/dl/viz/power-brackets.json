@@ -2,7 +2,7 @@
  "version": 1,
  "title": "Bracketing a number between powers of two: the digit count",
  "width": 600,
- "height": 340,
+ "height": 380,
  "intro": "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
  "elements": [
   {
@@ -13,161 +13,233 @@
    "text": "How many bits does 1000 need? Bracket it between two powers of 2.",
    "anchor": "middle",
    "size": 17,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 56,
+    "size": 15,
+    "anchor": "start"
+   }
   },
   {
    "id": "p0",
    "type": "box",
    "x": 60,
-   "y": 300,
-   "w": 26,
-   "h": 14,
+   "y": 344,
+   "w": 130,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 410,
+    "w": 150
+   },
    "label": "2⁰ = 1"
   },
   {
    "id": "p1",
    "type": "box",
    "x": 60,
-   "y": 278,
-   "w": 35,
-   "h": 14,
+   "y": 318,
+   "w": 144,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 384,
+    "w": 163
+   },
    "label": "2¹ = 2"
   },
   {
    "id": "p2",
    "type": "box",
    "x": 60,
-   "y": 256,
-   "w": 44,
-   "h": 14,
+   "y": 292,
+   "w": 158,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 358,
+    "w": 176
+   },
    "label": "2² = 4"
   },
   {
    "id": "p3",
    "type": "box",
    "x": 60,
-   "y": 234,
-   "w": 53,
-   "h": 14,
+   "y": 266,
+   "w": 172,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 332,
+    "w": 189
+   },
    "label": "2³ = 8"
   },
   {
    "id": "p4",
    "type": "box",
    "x": 60,
-   "y": 212,
-   "w": 62,
-   "h": 14,
+   "y": 240,
+   "w": 186,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 306,
+    "w": 202
+   },
    "label": "2⁴ = 16"
   },
   {
    "id": "p5",
    "type": "box",
    "x": 60,
-   "y": 190,
-   "w": 71,
-   "h": 14,
+   "y": 214,
+   "w": 200,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 280,
+    "w": 215
+   },
    "label": "2⁵ = 32"
   },
   {
    "id": "p6",
    "type": "box",
    "x": 60,
-   "y": 168,
-   "w": 80,
-   "h": 14,
+   "y": 188,
+   "w": 214,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 254,
+    "w": 228
+   },
    "label": "2⁶ = 64"
   },
   {
    "id": "p7",
    "type": "box",
    "x": 60,
-   "y": 146,
-   "w": 89,
-   "h": 14,
+   "y": 162,
+   "w": 228,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 228,
+    "w": 241
+   },
    "label": "2⁷ = 128"
   },
   {
    "id": "p8",
    "type": "box",
    "x": 60,
-   "y": 124,
-   "w": 98,
-   "h": 14,
+   "y": 136,
+   "w": 242,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 202,
+    "w": 254
+   },
    "label": "2⁸ = 256"
   },
   {
    "id": "p9",
    "type": "box",
    "x": 60,
-   "y": 102,
-   "w": 107,
-   "h": 14,
+   "y": 110,
+   "w": 256,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 176,
+    "w": 267
+   },
    "label": "2⁹ = 512"
   },
   {
    "id": "p10",
    "type": "box",
    "x": 60,
-   "y": 80,
-   "w": 116,
-   "h": 14,
+   "y": 84,
+   "w": 270,
+   "h": 22,
    "mono": true,
-   "size": 15,
+   "size": 14,
    "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 150,
+    "w": 280
+   },
    "label": "2¹⁰ = 1024"
   },
   {
    "id": "mark",
    "type": "box",
-   "x": 60,
-   "y": 94,
-   "w": 167,
-   "h": 30,
+   "x": 52,
+   "y": 80,
+   "w": 286,
+   "h": 56,
    "tone": "accent",
    "fill": "none",
    "hidden": true,
+   "narrow": {
+    "x": 12,
+    "y": 146,
+    "w": 296,
+    "h": 56
+   },
    "label": ""
   },
   {
    "id": "verdict",
    "type": "text",
    "x": 300,
-   "y": 70,
+   "y": 64,
    "text": "",
    "anchor": "middle",
    "size": 18,
-   "weight": "bold"
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 130,
+    "size": 14
+   }
   }
  ],
  "steps": [
@@ -289,5 +361,9 @@
     }
    ]
   }
- ]
+ ],
+ "narrow": {
+  "width": 360,
+  "height": 448
+ }
 }

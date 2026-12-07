@@ -267,6 +267,8 @@ export const gateApi = {
 export const GATE_ROUTES = {
   home: '/gate',
   practice: '/gate/practice',
+  pyqs: '/gate/pyqs',
+  report: '/gate/report',
   notes: '/courses',
   review: '/gate/review',
   daily: '/gate/daily',

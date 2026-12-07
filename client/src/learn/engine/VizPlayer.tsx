@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { Play, Shuffle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { parsed } from './code'
-import { CodeLines, FramePlayer, StructureView } from './FramePlayer'
+import { CodeLines, FramePlayer } from './FramePlayer'
 import { LANGS, type Algorithm, type Frame, type Inputs, type Lang } from './types'
 import { whatIfInputs } from '@/voice/scene/resolve'
 import type { WhatIf } from '@/voice/scene/parse'
@@ -192,4 +192,3 @@ export function VizPlayer({
 }
 
 /** Re-exported for the pages that draw a single structure. */
-export { StructureView }

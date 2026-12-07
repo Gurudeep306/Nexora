@@ -17,6 +17,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import minlib as ml  # noqa: E402
 import boollib as bl  # noqa: E402
 from _viz_ch1_fp import spec, step, el, text, box, line, heads, VIZ_DIR  # noqa: E402,F401
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 SPECS = {}
 LOOP_TONES = ["accent", "success", "info", "warning", "danger", "subject"]
@@ -870,7 +873,7 @@ def build_all():
 
 
 def dump(s):
-    return json.dumps(s, ensure_ascii=False, indent=1) + "\n"
+    return tidy(json.dumps(s, ensure_ascii=False, indent=1)) + "\n"
 
 
 if __name__ == "__main__":

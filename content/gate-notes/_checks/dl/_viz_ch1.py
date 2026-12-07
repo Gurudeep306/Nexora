@@ -19,6 +19,9 @@ from fractions import Fraction  # noqa: E402
 from fractions import Fraction as F  # noqa: E402
 
 import numlib as nl  # noqa: E402
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 VIZ_DIR = nl.CONTENT / "viz"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -183,13 +186,15 @@ def horner_chain():
     tr = nl.horner_trace(num, b)
     assert tr == [0, 2, 21, 175]
     els = [text("head", 280, 24, "Horner's chain for (257)₈: multiply by 8, add the next digit", anchor="middle", size=16, weight="bold")]
-    xs = [30, 160, 290, 420]
+    # Boxes 100 wide, 40 apart: the arrows stay unlabelled, the working under
+    # each box says what the step did (a label squeezed into the gap collides).
+    xs = [20, 160, 300, 440]
     for i, v in enumerate(tr):
-        els.append(box(f"t{i}", xs[i], 90, 110, 52, str(v) if i == 0 else "?", mono=True, size=22,
+        els.append(box(f"t{i}", xs[i], 90, 100, 52, str(v) if i == 0 else "?", mono=True, size=22,
                        tone="ink", hidden=i > 0))
     for i in range(3):
-        els.append(arrow(f"a{i}", f"t{i}", f"t{i + 1}", label=f"×8, +{num[i]}", hidden=True, tone="subject"))
-        els.append(text(f"w{i}", xs[i + 1] + 55, 172, f"{tr[i]}×8+{num[i]}", anchor="middle", size=15, mono=True, tone="muted", hidden=True))
+        els.append(arrow(f"a{i}", f"t{i}", f"t{i + 1}", hidden=True, tone="subject"))
+        els.append(text(f"w{i}", xs[i + 1] + 50, 172, f"{tr[i]}×8+{num[i]}", anchor="middle", size=15, mono=True, tone="muted", hidden=True))
     els.append(text("note", 280, 220, "", anchor="middle", size=15))
     steps = []
     for i in range(3):
@@ -249,14 +254,19 @@ def power_brackets():
     lo = 9  # floor(log2 n)
     assert 2 ** lo <= n < 2 ** (lo + 1) and nl.digit_count(n, 2) == lo + 1 == 10
     bars = 11  # powers 2^0 .. 2^10
-    x0, y0, cw, ch = 60, 300, 44, 14
-    els = [text("head", 300, 24, f"How many bits does {n} need? Bracket it between two powers of 2.", anchor="middle", size=17, weight="bold")]
+    # Bars 22 high, 26 apart, so each "2ᵏ = v" label sits inside its bar; on a phone the
+    # heading wraps above them and the whole ladder moves down.
+    top, pitch = 84, 26
+    els = [text("head", 300, 24, f"How many bits does {n} need? Bracket it between two powers of 2.", anchor="middle", size=17, weight="bold",
+                narrow={"x": 12, "y": 56, "size": 15, "anchor": "start"})]
     for k in range(bars):
         v = 2 ** k
-        w = 26 + 9 * k
-        els.append(box(f"p{k}", x0, y0 - k * (ch + 8), w, ch, f"2{sup(k)} = {v}", mono=True, size=15, tone="muted"))
-    els.append(box("mark", x0, y0 - lo * (ch + 8) - 8, 26 + 9 * lo + 60, ch + 16, "", tone="accent", fill="none", hidden=True))
-    els.append(text("verdict", 300, 70, "", anchor="middle", size=18, weight="bold"))
+        y = top + (bars - 1 - k) * pitch
+        els.append(box(f"p{k}", 60, y, 130 + 14 * k, 22, f"2{sup(k)} = {v}", mono=True, size=14, tone="muted",
+                       narrow={"x": 20, "y": y + 66, "w": 150 + 13 * k}))
+    # the frame holds the bracket: 2^lo below n, 2^(lo+1) above it
+    els.append(box("mark", 52, top - 4, 286, 56, "", tone="accent", fill="none", hidden=True, narrow={"x": 12, "y": top + 62, "w": 296, "h": 56}))
+    els.append(text("verdict", 300, 64, "", anchor="middle", size=18, weight="bold", narrow={"x": 180, "y": 130, "size": 14}))
     steps = [
         step(f"Write down the powers of two: each bar is twice the one below it. The values are 1, 2, 4, … up to 2{sup(10)} = {2**10}.",
              *[ (f"p{k}", {"tone": "ink"}) for k in range(bars) ]),
@@ -270,9 +280,11 @@ def power_brackets():
              ("verdict", {"text": f"{n} = ({nl.to_base(n, 2)})₂  →  {nl.digit_count(n, 2)} bits ✓", "tone": "success"})),
     ]
     assert nl.to_base(n, 2) == "1111101000"
-    return spec("Bracketing a number between powers of two: the digit count", 600, 340,
-                "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
-                els, steps)
+    out = spec("Bracketing a number between powers of two: the digit count", 600, 380,
+               "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
+               els, steps)
+    out["narrow"] = {"width": 360, "height": 448}
+    return out
 
 
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
@@ -1196,7 +1208,7 @@ def build_all():
 
 
 def dump(s):
-    return json.dumps(s, ensure_ascii=False, indent=1) + "\n"
+    return tidy(json.dumps(s, ensure_ascii=False, indent=1)) + "\n"
 
 
 if __name__ == "__main__":

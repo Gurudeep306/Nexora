@@ -1,21 +1,6 @@
-import { createContext, useContext } from 'react'
 import type { Role, Structure } from '../types'
 
-/**
- * What every view needs from the player besides its own state: how wide the
- * stage is (arrays shrink their cells to fit a phone), the structure as it
- * was one frame earlier (so a moved value can hop instead of slide through
- * its neighbours) and the frame number (to retrigger one-shot animations).
- */
-export interface StageInfo {
-  width: number
-  prev: Map<string, Structure>
-  tick: number
-}
-
-export const StageContext = createContext<StageInfo>({ width: 900, prev: new Map(), tick: 0 })
-export const useStage = () => useContext(StageContext)
-
+/** What each role is called in a player's legend. */
 export const ROLE_LABEL: Record<Role, string> = {
   active: 'current',
   compare: 'comparing',
@@ -29,17 +14,6 @@ export const ROLE_LABEL: Record<Role, string> = {
   removed: 'removed',
   new: 'new',
   dim: 'out of play',
-}
-
-/** Pointer colours: the same name always gets the same colour. */
-const PTR_HUES = [255, 340, 150, 40, 200, 290]
-const FIXED: Record<string, number> = { i: 0, lo: 0, l: 0, slow: 0, w: 0, write: 0, left: 0, j: 1, hi: 1, r: 1, fast: 1, read: 1, right: 1, rd: 1, k: 2, mid: 2, m: 2, best: 3, end: 3 }
-export function ptrHue(name: string) {
-  const base = name.replace(/[^a-z]/gi, '').toLowerCase()
-  if (base in FIXED) return PTR_HUES[FIXED[base]]
-  let h = 0
-  for (const ch of base) h = (h * 31 + ch.charCodeAt(0)) >>> 0
-  return PTR_HUES[h % PTR_HUES.length]
 }
 
 /** Roles present anywhere in a frame, for the legend. */

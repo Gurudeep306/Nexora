@@ -2,8 +2,9 @@
 // the site is private (direct page loads; the React app draws the same screen
 // itself: client/src/components/site/ComingSoon.tsx). The NG mark writing
 // itself over a faint copy (so it never disappears), "Coming soon", and the
-// owner & staff sign-in. Light and dark follow prefers-color-scheme (the
+// owner & staff sign-in. Nothing else moves (owner's call, 2026-12). Light and dark follow prefers-color-scheme (the
 // server cannot know the visitor's theme).
+
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 

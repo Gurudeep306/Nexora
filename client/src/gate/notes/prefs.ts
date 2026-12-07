@@ -1,7 +1,6 @@
 /*
   Reader preferences, remembered per user on this device:
     cleanFont   body in Atkinson Hyperlegible instead of the handwriting face
-    cleanLines  viz drawn with straight lines instead of the sketched look
     treeHidden  the reader's lesson tree collapsed, giving the lesson the width
 */
 import { useCallback, useEffect, useSyncExternalStore } from 'react'
@@ -9,12 +8,11 @@ import { useAuth } from '@/context/AuthContext'
 
 export interface NotesPrefs {
   cleanFont: boolean
-  cleanLines: boolean
   treeHidden: boolean
 }
-// Clean type and straight lines by default (2026): the handwriting face and the
-// sketched viz stay one switch away for readers who like the notebook feel.
-const DEFAULTS: NotesPrefs = { cleanFont: true, cleanLines: true, treeHidden: false }
+// Clean type by default (2026): the handwriting face stays one switch away for
+// readers who like the notebook feel. Figures have one look (Nexora Motion).
+const DEFAULTS: NotesPrefs = { cleanFont: true, treeHidden: false }
 
 /*
   The handwriting face for notes. One of 'shantell' | 'kalam' | 'patrick'

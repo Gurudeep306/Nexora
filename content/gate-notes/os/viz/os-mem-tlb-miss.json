@@ -5,7 +5,7 @@
  "height": 470,
  "narrow": {
   "width": 340,
-  "height": 470,
+  "height": 500,
   "below": 560
  },
  "intro": "A reference to VPN 7 when the TLB is empty. TLB lookup 10 ns, memory access 50 ns. The timeline shows the miss path; then the same page is referenced again and hits.",
@@ -24,7 +24,7 @@
    "size": 12,
    "narrow": {
     "x": 10,
-    "w": 95,
+    "w": 100,
     "size": 11
    }
   },
@@ -41,8 +41,8 @@
    "mono": true,
    "size": 12,
    "narrow": {
-    "x": 115,
-    "w": 110,
+    "x": 120,
+    "w": 100,
     "size": 11
    }
   },
@@ -59,9 +59,8 @@
    "mono": false,
    "size": 11,
    "narrow": {
-    "x": 160,
-    "y": 128,
-    "w": 170,
+    "x": 180,
+    "y": 160,
     "size": 10
    }
   },
@@ -79,7 +78,7 @@
    "size": 11,
    "narrow": {
     "x": 10,
-    "y": 132,
+    "y": 160,
     "w": 140
    }
   },
@@ -96,8 +95,8 @@
    "mono": true,
    "size": 12,
    "narrow": {
-    "x": 235,
-    "w": 95,
+    "x": 230,
+    "w": 100,
     "size": 11
    }
   },
@@ -142,8 +141,9 @@
    "weight": "normal",
    "tone": "danger",
    "narrow": {
-    "x": 150,
-    "y": 108
+    "x": 222,
+    "y": 120,
+    "anchor": "start"
    }
   },
   {
@@ -158,8 +158,8 @@
    "weight": "normal",
    "tone": "muted",
    "narrow": {
-    "x": 236,
-    "y": 108
+    "x": 300,
+    "y": 120
    }
   },
   {
@@ -198,7 +198,7 @@
    ],
    "narrow": {
     "x": 10,
-    "y": 180,
+    "y": 262,
     "w": 320
    }
   },
@@ -214,7 +214,7 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "y": 280,
+    "y": 336,
     "size": 11
    }
   },
@@ -247,7 +247,7 @@
    "label": "EMAT per access",
    "narrow": {
     "x": 10,
-    "y": 310,
+    "y": 360,
     "w": 320
    }
   }

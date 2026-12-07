@@ -61,9 +61,9 @@
    "size": 22,
    "mono": true,
    "narrow": {
-    "x": 240,
+    "x": 280,
     "y": 113,
-    "size": 20
+    "size": 18
    }
   },
   {
@@ -130,9 +130,9 @@
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 240,
+    "x": 280,
     "y": 283,
-    "size": 20
+    "size": 18
    }
   }
  ],

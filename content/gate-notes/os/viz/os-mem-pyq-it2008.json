@@ -272,7 +272,7 @@
    ]
   },
   {
-   "caption": "Miss path (probability 0.09999999999999998): TLB 10 + read the PTE from memory 50 + read the word 50 = 110 ns. The miss costs 50 ns more than the hit.",
+   "caption": "Miss path (probability 0.1): TLB 10 + read the PTE from memory 50 + read the word 50 = 110 ns. The miss costs 50 ns more than the hit.",
    "patches": [
     {
      "id": "wt",
@@ -372,7 +372,7 @@
        ],
        [
         "miss contrib",
-        "0.09999999999999998 x 110",
+        "0.1 x 110",
         "11 ns"
        ]
       ],
@@ -422,7 +422,7 @@
    ]
   },
   {
-   "caption": "Miss contributes 0.09999999999999998 x 110 = 11 ns. Small probability, big cost — the two effects balance here.",
+   "caption": "Miss contributes 0.1 x 110 = 11 ns. Small probability, big cost — the two effects balance here.",
    "patches": [
     {
      "id": "wt",
@@ -450,7 +450,7 @@
        ],
        [
         "miss contrib",
-        "0.09999999999999998 x 110",
+        "0.1 x 110",
         "11 ns"
        ],
        [
@@ -478,7 +478,7 @@
     {
      "id": "note",
      "set": {
-      "text": "miss part: 0.09999999999999998*110 = 11"
+      "text": "miss part: 0.1*110 = 11"
      }
     },
     {
@@ -533,7 +533,7 @@
        ],
        [
         "miss contrib",
-        "0.09999999999999998 x 110",
+        "0.1 x 110",
         "11 ns"
        ],
        [
@@ -543,7 +543,7 @@
        ],
        [
         "shortcut",
-        "10+50+0.09999999999999998*50",
+        "10+50+0.1*50",
         "65 ns"
        ]
       ],
@@ -580,7 +580,7 @@
        },
        {
         "label": "miss part",
-        "value": 10.999999999999998,
+        "value": 11,
         "tone": "danger"
        },
        {
@@ -594,7 +594,7 @@
    ]
   },
   {
-   "caption": "Shortcut: EMAT = t_tlb + t_m + (1-h) t_m = 10 + 50 + 0.09999999999999998 x 50 = 65 ns. One line instead of two branches — same number.",
+   "caption": "Shortcut: EMAT = t_tlb + t_m + (1-h) t_m = 10 + 50 + 0.1 x 50 = 65 ns. One line instead of two branches — same number.",
    "patches": [
     {
      "id": "wt",
@@ -622,7 +622,7 @@
        ],
        [
         "miss contrib",
-        "0.09999999999999998 x 110",
+        "0.1 x 110",
         "11 ns"
        ],
        [
@@ -632,7 +632,7 @@
        ],
        [
         "shortcut",
-        "10+50+0.09999999999999998*50",
+        "10+50+0.1*50",
         "65 ns"
        ],
        [
@@ -674,7 +674,7 @@
        },
        {
         "label": "miss part",
-        "value": 10.999999999999998,
+        "value": 11,
         "tone": "danger"
        },
        {
@@ -716,7 +716,7 @@
        ],
        [
         "miss contrib",
-        "0.09999999999999998 x 110",
+        "0.1 x 110",
         "11 ns"
        ],
        [
@@ -726,7 +726,7 @@
        ],
        [
         "shortcut",
-        "10+50+0.09999999999999998*50",
+        "10+50+0.1*50",
         "65 ns"
        ],
        [
@@ -768,7 +768,7 @@
        },
        {
         "label": "miss part",
-        "value": 10.999999999999998,
+        "value": 11,
         "tone": "danger"
        },
        {

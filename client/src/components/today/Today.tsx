@@ -4,9 +4,9 @@ import { motion, useInView, useReducedMotion } from 'motion/react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { RankBadge, RankGlyph, Sparkline } from '@/components/ui'
 import { CountUp, LEVELS } from '@/components/landing/motifs'
-import { LessonPreview } from '@/components/landing/LessonPreview'
-import { SchedulerPreview } from '@/components/landing/SchedulerPreview'
-import { GraphPreview } from '@/components/landing/GraphPreview'
+import { LessonLoop } from '@/motion/LessonLoop'
+import { binarySearch, bfs } from '@/motion/lessons'
+import { roundRobin } from '@/motion/lessons-subjects'
 import type { StatsResponse } from '@/components/hub/types'
 import { cn, timeAgo } from '@/lib/utils'
 import { prefetchHandlers } from '@/routes'
@@ -106,9 +106,17 @@ export function Masthead({ name, streak, goal, steps, onSync, syncing, updatedAt
 }
 
 /* ── 2. The spread: Continue and Today's three ── */
+const SCHEDULE = [roundRobin]
+const GRAPH = [bfs]
+const SEARCH = [binarySearch]
+
 export function FigureFor({ figure }: { figure: Figure }) {
   if (figure === 'none') return null
-  return <div className="ed-specimen today-figure">{figure === 'schedule' ? <SchedulerPreview /> : figure === 'graph' ? <GraphPreview /> : <LessonPreview />}</div>
+  return (
+    <div className="ed-specimen today-figure">
+      <LessonLoop makers={figure === 'schedule' ? SCHEDULE : figure === 'graph' ? GRAPH : SEARCH} maxWidth={520} />
+    </div>
+  )
 }
 
 export interface TodayRow {

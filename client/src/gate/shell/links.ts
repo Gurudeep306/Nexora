@@ -16,7 +16,9 @@ function qs(params: Record<string, string | number | undefined | null>) {
   return s ? `?${s}` : ''
 }
 
-export function practiceLink(o: { exam?: GateExam; subject?: string; topic?: string; year?: number; type?: string } = {}) {
+export function practiceLink(
+  o: { exam?: GateExam; subject?: string; topic?: string; year?: number; type?: string; marks?: number; paper?: string; status?: 'unseen' | 'wrong' | 'bookmarked' | 'due' | 'correct'; q?: string } = {},
+) {
   return (
     GATE_ROUTES.practice +
     qs({
@@ -25,6 +27,10 @@ export function practiceLink(o: { exam?: GateExam; subject?: string; topic?: str
       topic: o.subject && o.topic ? `${o.subject}/${o.topic}` : o.topic,
       year: o.year,
       type: o.type,
+      marks: o.marks,
+      paper: o.paper,
+      status: o.status,
+      q: o.q,
     })
   )
 }

@@ -239,7 +239,7 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
         <div className="min-w-0 @3xl:order-2">
           <div className="@3xl:sticky @3xl:top-4">
             <div className="rounded-2xl border border-[var(--ed-line)] bg-[var(--ed-card)] p-3 sm:p-4">
-              <div className="min-h-[9rem]">{frame && <SceneCanvas frame={frame} />}</div>
+              <div className="min-h-[9rem]">{frame && <SceneCanvas frame={frame} frames={frames} index={frames[active] ? active : frames.findIndex(Boolean)} />}</div>
             </div>
             <Controls
               n={n}

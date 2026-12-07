@@ -5,7 +5,7 @@
  "height": 330,
  "narrow": {
   "width": 340,
-  "height": 470,
+  "height": 410,
   "below": 560
  },
  "intro": "Every process is always in exactly one of five states. Watch the six valid transitions appear one by one, each with its cause.",
@@ -20,9 +20,8 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 50,
-    "r": 26
+    "cx": 60,
+    "cy": 60
    }
   },
   {
@@ -35,9 +34,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 140,
-    "r": 26
+    "cx": 60,
+    "cy": 200,
+    "r": 32
    }
   },
   {
@@ -50,9 +49,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 230,
-    "r": 26
+    "cx": 280,
+    "cy": 200,
+    "r": 32
    }
   },
   {
@@ -66,8 +65,8 @@
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 320,
-    "r": 26
+    "cy": 330,
+    "r": 32
    }
   },
   {
@@ -80,9 +79,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 170,
-    "cy": 410,
-    "r": 26
+    "cx": 276,
+    "cy": 62,
+    "r": 46
    }
   },
   {
@@ -103,9 +102,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 70,
+    "y": 132,
+    "anchor": "start"
    }
   },
   {
@@ -115,10 +114,7 @@
    "to": "run",
    "head": "end",
    "hidden": true,
-   "curve": 0.22,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.22
   },
   {
    "id": "e-disp-l",
@@ -130,9 +126,8 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 170,
+    "y": 240
    }
   },
   {
@@ -142,10 +137,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": 0.32,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": 0.32
   },
   {
    "id": "e-pre-l",
@@ -157,9 +149,8 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "x": 170,
+    "y": 170
    }
   },
   {
@@ -169,10 +160,7 @@
    "to": "wait",
    "head": "end",
    "hidden": true,
-   "curve": -0.15,
-   "narrow": {
-    "curve": -0.45
-   }
+   "curve": -0.15
   },
   {
    "id": "e-io-l",
@@ -184,8 +172,8 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100
+    "x": 240,
+    "y": 272
    }
   },
   {
@@ -195,10 +183,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": -0.25,
-   "narrow": {
-    "curve": 0.45
-   }
+   "curve": -0.25
   },
   {
    "id": "e-ev-l",
@@ -210,9 +195,8 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "start"
+    "x": 100,
+    "y": 272
    }
   },
   {
@@ -221,10 +205,7 @@
    "from": "run",
    "to": "term",
    "head": "end",
-   "hidden": true,
-   "narrow": {
-    "curve": 0.45
-   }
+   "hidden": true
   },
   {
    "id": "e-exit-l",
@@ -236,9 +217,9 @@
    "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 0,
-    "y": -100,
-    "anchor": "end"
+    "x": 290,
+    "y": 132,
+    "anchor": "start"
    }
   },
   {
@@ -250,7 +231,7 @@
    "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 448
+    "y": 388
    }
   }
  ],

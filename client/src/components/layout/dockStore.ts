@@ -25,6 +25,7 @@ export const DOCK_ITEMS: DockItem[] = [
   { id: 'nexus', label: 'Ranks', hue: 295, to: '/courses?view=ranks' },
   { id: 'learn', label: 'Courses', hue: 150, to: '/courses' },
   { id: 'gate', label: 'GATE', hue: 340, to: '/gate' },
+  { id: 'pyqs', label: 'GATE PYQs', hue: 355, to: '/gate/pyqs' },
   { id: 'analytics', label: 'Analytics', hue: 210, to: '/analytics' },
   { id: 'social', label: 'Social', hue: 185, to: '/social' },
   { id: 'live', label: 'Live', hue: 20, to: '/live' },
@@ -49,9 +50,10 @@ export interface DockPrefs {
   /**
    * 2 = mono default; 3 = Messages folded into Social; 4 = GATE folded into Lessons;
    * 5 = the shorter default pin list (an untouched old default moves to it);
-   * 6 = magnification on and Recents (the premium Dock, 2026-12).
+   * 6 = magnification on and Recents (the premium Dock, 2026-12);
+   * 7 = GATE back in the default; 8 = GATE PYQs beside GATE.
    */
-  v?: 2 | 3 | 4 | 5 | 6 | 7
+  v?: 2 | 3 | 4 | 5 | 6 | 7 | 8
   pinned: string[]
   magnify: boolean
   /** Show the last places you visited that aren't pinned, after the divider. */
@@ -85,7 +87,7 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 
 export const DEFAULT_DOCK: DockPrefs = {
   // A short, calm default; everything else is one click away in the Dock's "…" menu.
-  pinned: ['hub', 'learn', 'gate', 'problems', 'contests', 'social', 'search'],
+  pinned: ['hub', 'learn', 'gate', 'pyqs', 'problems', 'contests', 'social', 'search'],
   // Magnification as in Magic UI / Motion Primitives docks (owner's pick, 2026-12).
   magnify: true,
   recents: true,
@@ -125,8 +127,14 @@ export function sanitizeDock(raw: unknown): DockPrefs {
   // v7: the Nexus tree became the Courses map; an untouched Dock gets the new
   // default, with GATE (past papers, mocks) pinned. A customised Dock keeps its pins.
   if (v < 7 && sameSet(pinned, V6_DEFAULT_PINS)) pinned = DEFAULT_DOCK.pinned
+  // v8: GATE past questions got their own place (owner's ask, 2026-12). A Dock
+  // that pins GATE gets it beside GATE once; a removal after that is kept.
+  if (v < 8 && pinned.includes('gate') && !pinned.includes('pyqs') && pinned.length < MAX_PINNED) {
+    const i = pinned.indexOf('gate')
+    pinned = [...pinned.slice(0, i + 1), 'pyqs', ...pinned.slice(i + 1)]
+  }
   return {
-    v: 7,
+    v: 8,
     pinned: pinned.length ? pinned : DEFAULT_DOCK.pinned,
     // Before v6 magnification was off by default; the premium Dock turns it on once.
     magnify: v < 6 ? true : typeof r.magnify === 'boolean' ? r.magnify : DEFAULT_DOCK.magnify,

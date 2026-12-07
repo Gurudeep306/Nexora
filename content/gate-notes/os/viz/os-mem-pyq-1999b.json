@@ -110,7 +110,7 @@
    "id": "t3",
    "type": "text",
    "x": 20,
-   "y": 168,
+   "y": 174,
    "text": "direct-mapped TLB, 16 entries: VPN = tag + index",
    "size": 13,
    "narrow": {

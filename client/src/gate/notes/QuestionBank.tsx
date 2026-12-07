@@ -167,8 +167,6 @@ function BankBody({ item, subject }: { item: BankItem; subject: NotesSubject }) 
       practice: item.question ? { [item.id]: item.question } : {},
       viz: {},
       pyqTopics: [],
-      cleanLines: false,
-      setCleanLines: () => {},
       idPrefix: `qb-${item.kind}-`,
     }),
     [item, subject],

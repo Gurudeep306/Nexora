@@ -27,6 +27,9 @@ import arithlib as al  # noqa: E402
 import comblib as cl  # noqa: E402
 from _viz_ch1_fp import VIZ_DIR  # noqa: E402
 from _viz_ch5 import S, check_layout, merge, tv, wire_pts  # noqa: E402
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 SPECS = {}
 
@@ -1426,7 +1429,7 @@ def build_all():
 
 
 def dump(s):
-    return json.dumps(s, ensure_ascii=False, indent=1) + "\n"
+    return tidy(json.dumps(s, ensure_ascii=False, indent=1)) + "\n"
 
 
 if __name__ == "__main__":

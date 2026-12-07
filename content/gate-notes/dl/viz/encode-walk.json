@@ -69,13 +69,13 @@
    "id": "v1",
    "type": "text",
    "x": 60,
-   "y": 146,
+   "y": 160,
    "text": "binary: 0.011 × 2⁰",
    "size": 18,
    "mono": true,
    "narrow": {
     "x": 30,
-    "y": 152,
+    "y": 159,
     "size": 16
    }
   },
@@ -104,14 +104,14 @@
    "id": "v2",
    "type": "text",
    "x": 60,
-   "y": 226,
+   "y": 240,
    "text": "normalised: 1.100 × 2⁻²",
    "size": 18,
    "mono": true,
    "hidden": true,
    "narrow": {
     "x": 30,
-    "y": 240,
+    "y": 247,
     "size": 16
    }
   },

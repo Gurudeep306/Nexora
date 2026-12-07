@@ -49,6 +49,8 @@ const GatePage = lazy(pageLoaders.GatePage)
 const GateCbtPage = lazy(pageLoaders.GateCbtPage)
 const GateHomePage = lazy(pageLoaders.GateHomePage)
 const GateAnalyticsPage = lazy(pageLoaders.GateAnalyticsPage)
+const GatePyqsPage = lazy(pageLoaders.GatePyqsPage)
+const GateReportPage = lazy(pageLoaders.GateReportPage)
 const GateSyllabusPage = lazy(pageLoaders.GateSyllabusPage)
 const GatePlannerPage = lazy(pageLoaders.GatePlannerPage)
 const GateNotebookPage = lazy(pageLoaders.GateNotebookPage)
@@ -95,6 +97,7 @@ function QuickChatGate() {
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
+const MotionLab = import.meta.env.DEV ? lazy(() => import('@/pages/motion/MotionLab')) : null
 
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
@@ -194,6 +197,7 @@ export default function App() {
           <Route path="/welcome" element={<RequireAuth><WelcomePage /></RequireAuth>} />
           <Route path="/" element={<LandingPage />} />
           {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
+          {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
           <Route path="/hive/*" element={<RequireAuth><HiveRoute /></RequireAuth>} />
           <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
             <Route path="/hub" element={<HubPage />} />
@@ -243,6 +247,8 @@ export default function App() {
             <Route path="/learn/:subject/:node" element={<Moved to={(p) => `/courses/${enc(p.subject!)}/skill/${enc(p.node!)}`} />} />
             <Route path="/gate" element={<LegacyGateRedirect><GateHomePage /></LegacyGateRedirect>} />
             <Route path="/gate/practice" element={<GatePage />} />
+            <Route path="/gate/pyqs" element={<GatePyqsPage />} />
+            <Route path="/gate/report" element={<GateReportPage />} />
             <Route path="/gate/subjects/:subject" element={<GateSubjectAlias />} />
             <Route path="/gate/subjects/:subject/:node" element={<GateSubjectAlias />} />
             {/* The GATE notes are Courses lessons now (their subject id is the course id). */}

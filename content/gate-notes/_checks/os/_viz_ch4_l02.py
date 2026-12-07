@@ -79,15 +79,15 @@ def std_frame(W, st, title, intro, with_max=False):
         status_y = tys[-1] + rowsn * cell + 22
     els = [
         {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": title, "size": TS, "weight": "bold"},
-        {"id": "avail", "type": "box", "x": pad, "y": 46 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS if wide else 13, "mono": True},
-        {"id": "work", "type": "box", "x": pad + (192 if wide else (W - 2 * pad - 10) / 2 + 10), "y": 46 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Work " + vec(st["available"]), "tone": "muted", "fill": "none", "size": LS if wide else 13, "mono": True},
+        {"id": "avail", "type": "box", "x": pad, "y": 40 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS if wide else 13, "mono": True},
+        {"id": "work", "type": "box", "x": pad + (192 if wide else (W - 2 * pad - 10) / 2 + 10), "y": 40 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Work " + vec(st["available"]), "tone": "muted", "fill": "none", "size": LS if wide else 13, "mono": True},
         {"id": "status", "type": "text", "x": pad, "y": status_y, "text": "", "size": SS},
     ]
     tabs = [("t_alloc", st["alloc"], "Allocation"), ("t_need", need(st), "Need")]
     if with_max:
         tabs = [("t_alloc", st["alloc"], "Allocation"), ("t_max", st["maxd"], "Max"), ("t_need", need(st), "Need")]
     for k, (eid, mat, lab) in enumerate(tabs):
-        els.append({"id": "lab_" + eid, "type": "text", "x": xs[k], "y": tys[k] - 8, "text": lab, "size": LS, "tone": "muted"})
+        els.append({"id": "lab_" + eid, "type": "text", "x": xs[k], "y": tys[k] - 9, "text": lab, "size": 14 if wide else LS, "tone": "muted"})
         els.append({"id": eid, "type": "grid", "x": xs[k], "y": tys[k], "rows": rowsn, "cols": ncols,
                     "cell": cell, "values": matrix_rows(st, mat), "mono": True})
     qy = status_y + 30
@@ -178,14 +178,14 @@ def scene_tables():
             status_y = tys[-1] + rowsn * cell + 22
         els = [
             {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "The Banker's tables: Allocation, Max, Available, Need", "size": TS, "weight": "bold"},
-            {"id": "avail", "type": "box", "x": pad, "y": 46 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Total " + vec(RE_TOTAL), "tone": "muted", "size": LS if wide else 13, "mono": True},
-            {"id": "avail2", "type": "box", "x": pad + (192 if wide else (W - 2 * pad - 10) / 2 + 10), "y": 46 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Available " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS if wide else 13, "mono": True},
+            {"id": "avail", "type": "box", "x": pad, "y": 40 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Total " + vec(RE_TOTAL), "tone": "muted", "size": LS if wide else 13, "mono": True},
+            {"id": "avail2", "type": "box", "x": pad + (192 if wide else (W - 2 * pad - 10) / 2 + 10), "y": 40 if wide else 70, "w": 180 if wide else (W - 2 * pad - 10) / 2, "h": 40, "label": "Available " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS if wide else 13, "mono": True},
             {"id": "status", "type": "text", "x": pad, "y": status_y, "text": "", "size": SS},
         ]
         tabs = [("t_alloc", st["alloc"], "Allocation"), ("t_max", st["maxd"], "Max"),
                 ("t_need", {p: ["?"] * 3 for p in st["procs"]}, "Need")]
         for k, (eid, mat, lab) in enumerate(tabs):
-            els.append({"id": "lab_" + eid, "type": "text", "x": xs[k], "y": tys[k] - 8, "text": lab, "size": LS, "tone": "muted"})
+            els.append({"id": "lab_" + eid, "type": "text", "x": xs[k], "y": tys[k] - 9, "text": lab, "size": 14 if wide else LS, "tone": "muted"})
             els.append({"id": eid, "type": "grid", "x": xs[k], "y": tys[k], "rows": rowsn, "cols": ncols,
                         "cell": cell, "values": matrix_rows(st, mat), "mono": True})
         els.append({"id": "note", "type": "text", "x": pad, "y": status_y + 32, "text": "", "size": SS, "tone": "muted"})

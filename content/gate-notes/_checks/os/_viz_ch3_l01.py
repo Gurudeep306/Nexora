@@ -15,11 +15,14 @@ from oslib_c3_01 import (  # noqa: E402
 )
 from _vizkit import responsive, num  # noqa: E402
 import json  # noqa: E402
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 
 def save_viz(name, spec):
     path = VIZ / f"{name}.json"
-    text = json.dumps(spec, indent=1, ensure_ascii=False) + "\n"
+    text = tidy(json.dumps(spec, indent=1, ensure_ascii=False)) + "\n"
     if path.exists() and path.read_text() == text:
         return path
     assert "--write" in sys.argv, f"{path.name} is stale or missing: re-run with --write"

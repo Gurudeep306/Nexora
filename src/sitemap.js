@@ -28,6 +28,8 @@ const PARTS = [
   { id: "nexus", label: "Nexus", pages: "^/nexus(/|$)", api: "^/api/nexus(/|$)", flag: "nexus", files: ["client/src/components/courses/RanksPanel.tsx", "client/src/components/nexus/", "src/nexus/", "content/nexus/"] },
 
   { id: "gate", label: "GATE CSE", pages: "^/gate(/|$)", api: "^/api/gate(/|$)", flag: "gate", files: ["client/src/pages/GatePage.tsx", "client/src/pages/gate/GateHomePage.tsx", "client/src/gate/", "src/routes/gate.js", "src/routes/gate-me.js", "src/gate/"] },
+  { id: "gate.pyqs", parent: "gate", label: "Past questions", pages: "^/gate/pyqs(/|$)", files: ["client/src/pages/gate/GatePyqsPage.tsx", "client/src/gate/insights/pyqs.css"] },
+  { id: "gate.report", parent: "gate", label: "Your report", pages: "^/gate/report(/|$)", files: ["client/src/pages/gate/GateReportPage.tsx", "client/src/gate/insights/report.ts", "client/src/gate/insights/report.css"] },
   { id: "gate.practice", parent: "gate", label: "Practice", pages: "^/gate/(practice|subjects)(/|$)", files: ["client/src/gate/practice/", "client/src/gate/QuestionView.tsx"] },
   { id: "gate.notes", parent: "gate", label: "Notes", pages: "^/(gate/notes(/|$)|courses/(?!dsa/)[^/]+/(?!skill(/|$))[^/?#]+/?$)", api: "^/api/gate/notes(/|$)", flag: "notes", files: ["client/src/pages/gate/notes/", "src/routes/gate-notes.js", "content/gate-notes/"] },
   { id: "gate.tests", parent: "gate", label: "Mock tests", pages: "^/gate/(tests|cbt)(/|$)", api: "^/api/gate/tests(/|$)", files: ["client/src/pages/gate/GateTestsPage.tsx", "client/src/pages/gate/GateTestPage.tsx", "client/src/pages/GateCbtPage.tsx", "client/src/gate/cbt/"] },

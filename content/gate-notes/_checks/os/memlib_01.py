@@ -25,6 +25,9 @@ import json
 import pathlib
 import sys
 from fractions import Fraction
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 CONTENT = ROOT / "content" / "gate-notes" / "os"
@@ -282,7 +285,7 @@ def fifty_percent_rule(n):
 def save_viz(name, spec):
     """Write a generated scene. Without --write, only check the file is current."""
     path = VIZ / f"{name}.json"
-    text = json.dumps(spec, indent=1, ensure_ascii=False) + "\n"
+    text = tidy(json.dumps(spec, indent=1, ensure_ascii=False)) + "\n"
     if path.exists() and path.read_text() == text:
         return path
     assert "--write" in sys.argv, f"{path.name} is stale or missing: re-run this generator with --write"

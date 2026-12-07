@@ -13,13 +13,15 @@ export interface GateNavItem {
 
 export const GATE_NAV: GateNavItem[] = [
   { id: 'home', label: 'Home', to: GATE_ROUTES.home, icon: 'home', hint: 'Your plan and progress' },
-  { id: 'practice', label: 'Practice', to: GATE_ROUTES.practice, icon: 'practice', hint: 'The full PYQ bank' },
+  { id: 'pyqs', label: 'Past questions', to: GATE_ROUTES.pyqs, icon: 'practice', hint: 'By subject, by paper or by kind' },
+  { id: 'practice', label: 'Practice', to: GATE_ROUTES.practice, icon: 'play', hint: 'Answer questions one by one' },
   { id: 'notes', label: 'Lessons', to: GATE_ROUTES.notes, icon: 'learn', hint: 'Every subject\'s lessons, in Courses' },
   { id: 'review', label: 'Review', to: GATE_ROUTES.review, icon: 'brain', hint: 'Spaced repetition queue' },
   { id: 'daily', label: 'Daily', to: GATE_ROUTES.daily, icon: 'sunrise', hint: "Today's challenge" },
   { id: 'tests', label: 'Tests', to: GATE_ROUTES.tests, icon: 'timer', hint: 'Custom & sectional tests', prefix: true },
   { id: 'cbt', label: 'Mock', to: GATE_ROUTES.cbt, icon: 'monitor', hint: 'Full CBT mock exam', prefix: true },
-  { id: 'analytics', label: 'Analytics', to: GATE_ROUTES.analytics, icon: 'chart', hint: 'How you are doing, by subject' },
+  { id: 'report', label: 'Report', to: GATE_ROUTES.report, icon: 'target', hint: 'Strengths, weak spots, the next marks' },
+  { id: 'analytics', label: 'Analytics', to: GATE_ROUTES.analytics, icon: 'chart', hint: 'Every chart, by day, year and topic' },
   { id: 'syllabus', label: 'Syllabus', to: GATE_ROUTES.syllabus, icon: 'map', hint: 'Topics, mastery & PYQ trends' },
   { id: 'planner', label: 'Planner', to: GATE_ROUTES.planner, icon: 'calendar', hint: 'Week-by-week study plan' },
   { id: 'notebook', label: 'Notebook', to: GATE_ROUTES.notebook, icon: 'book', hint: 'Bookmarks, notes, mistakes' },
@@ -27,7 +29,7 @@ export const GATE_NAV: GateNavItem[] = [
 ]
 
 /** Shown in the GATE bar; the rest sit under "More". */
-export const GATE_PRIMARY = ['home', 'practice', 'tests', 'review', 'notes']
+export const GATE_PRIMARY = ['home', 'pyqs', 'tests', 'review', 'report']
 
 export function activeNavId(pathname: string): string {
   const path = pathname.replace(/\/+$/, '') || '/'

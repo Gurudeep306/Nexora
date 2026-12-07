@@ -18,6 +18,9 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from _viz_ch6_base import SPECS, VIZ_DIR  # noqa: E402
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 LESSON_SCENES = {
     1: ["feedback-stability", "sr-latch-feedback", "nand-latch", "mux-latch"],
@@ -43,7 +46,7 @@ def build_all():
 
 
 def dump(s):
-    return json.dumps(s, ensure_ascii=False, indent=1) + "\n"
+    return tidy(json.dumps(s, ensure_ascii=False, indent=1)) + "\n"
 
 
 if __name__ == "__main__":

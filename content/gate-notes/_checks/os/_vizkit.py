@@ -5,7 +5,7 @@ for the phone canvas (≤ 360 px). Content (labels, items, steps) must be the
 same; only geometry differs, and it becomes each element's `narrow` override.
 """
 LAYOUT_KEYS = {"x", "y", "w", "h", "cx", "cy", "r", "r0", "start", "end", "cell", "cellW", "cellH",
-               "size", "points", "from", "to", "curve", "anchor", "angle", "lineH", "cap"}
+               "size", "points", "from", "to", "curve", "anchor", "angle", "lineH", "cap", "colW"}
 
 
 def responsive(build, wide=640, narrow=340, below=560):

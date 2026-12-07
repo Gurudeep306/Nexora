@@ -1,0 +1,235 @@
+/*
+  Nexora Motion: the scene model.
+
+  A lesson is a list of frames. A frame is a plain, serialisable picture of
+  the data at one moment: which blocks exist, what their fields hold, which
+  references point where, which named variables point at which block. Nothing
+  in a frame says where a block sits on screen: the layout engine places it
+  from the structure it belongs to (a list follows its `next` chain, a tree
+  its children, an array its slots), so the same lesson fits a phone and a
+  wide screen, and movement between frames is worked out, never authored.
+*/
+
+/** What a block's colour means. Colour is only ever state (docs/ui/premium.md). */
+export type Tone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted' | 'cat1' | 'cat2' | 'cat3'
+
+/** A side of a box. */
+export type Side = 'left' | 'right' | 'top' | 'bottom'
+
+/** One compartment of a block: a value, or a reference to another block. */
+export interface Field {
+  key: string
+  /** Small caption inside the compartment ("data", "next"). */
+  label?: string
+  /** Shown value. For a reference field, the id of the block it points at, or null. */
+  value: string | number | null
+  /** A reference draws an arrow from this compartment to the block it names. */
+  ref?: boolean
+  /** Records: a reference compartment on the left of the data (a doubly linked list's `prev`). */
+  left?: boolean
+  tone?: Tone
+}
+
+/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis. */
+export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot'
+
+/** Logic gate drawn by a 'gate' block. */
+export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
+
+export interface Block {
+  id: string
+  /** The structure this block belongs to (layout and grouping). */
+  of: string
+  shape: Shape
+  fields: Field[]
+  /** Small mono caption above the block (an address or identifier). */
+  caption?: string
+  /** Caption under the block (array index, tree height…). */
+  under?: string
+  tone: Tone
+  /** Blocks of a structure share a size per group (a table column, a gate kind). */
+  group?: string
+  /** State machines: an accepting state (double ring). */
+  ring?: boolean
+  /** Circuits: which gate this block draws. */
+  gate?: GateKind
+  /** Circuits: number of input pins. */
+  pins?: number
+  /** Arrays drawn as bars: the value's height, 0–1 (sorting). */
+  level?: number
+}
+
+/** A drawn connection that is not a reference field: tree child, graph edge, chain link. */
+export interface Link {
+  id: string
+  from: string
+  to: string
+  directed: boolean
+  label?: string
+  tone: Tone
+  /** Circuits: input pin of the target (0-based); the wire runs pin to pin. */
+  toPin?: number
+  /** A signal: when its tone changes, the wire is redrawn from its source (the change flows). */
+  flow?: boolean
+  /** Drawn dashed (an optional or implied relation). */
+  dashed?: boolean
+}
+
+/** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
+export interface Pointer {
+  /** Unique per frame (the identity a tag keeps as it glides). */
+  name: string
+  /** Text on the tag when it differs from the name (two structures may each have an `i`). */
+  label?: string
+  to: string | null
+  tone: Tone
+}
+
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free'
+
+/** A shaded region over cells of a grid (a K-map group, a DP range). */
+export interface Region {
+  id: string
+  r0: number
+  c0: number
+  r1: number
+  c1: number
+  tone: Tone
+  label?: string
+  /** Sides left open (a piece of a group that wraps round the map's edge). */
+  open?: Side[]
+}
+
+export interface Structure {
+  id: string
+  kind: StructureKind
+  /** Shown above the structure ("Stack", "A[ ]"). */
+  title?: string
+  /** list: the first block. tree: the root. */
+  root?: string | null
+  /** array/stack/queue/hash: block ids in slot order (null = empty slot). */
+  order?: (string | null)[]
+  /** tree: children per block, [left, right] for a binary tree (null keeps the side). */
+  children?: Record<string, (string | null)[]>
+  /** graph: positions in grid units (columns, rows). */
+  at?: Record<string, [number, number]>
+  /** hash: chain head per bucket index. */
+  chains?: (string | null)[]
+  /** array: small cells close together (bit strings, an input tape). */
+  dense?: boolean
+  /** array: lay the cells top to bottom (memory, registers). */
+  vertical?: boolean
+  /** table: column names (headers). */
+  columns?: string[]
+  /** table: row ids in order; grid: row headers. */
+  rows?: string[]
+  /** grid: cell block ids per row (null = blank). */
+  cells?: (string | null)[][]
+  /** grid: column headers. */
+  colHeads?: string[]
+  /** grid: keep room between cells for arrows in every frame (set by adapters when any frame has them). */
+  spaced?: boolean
+  /** grid: shaded regions. */
+  regions?: Region[]
+  /** timeline: bar placement, in time units. */
+  spans?: Record<string, { lane: number; start: number; end: number }>
+  /** timeline: lane names (one lane for a CPU Gantt chart). */
+  lanes?: string[]
+  /** timeline: the clock, drawn as a marker. */
+  now?: number | null
+  /** graph/state machine: the start state (an arrow comes in from nowhere). */
+  start?: string
+  /** list: each placed record's fixed slot. Records keep their place (memory does not move); `tidy()` re-slots in chain order. */
+  slots?: Record<string, number>
+  /** tree: several roots (a forest), drawn side by side. Overrides `root`. */
+  roots?: string[]
+  /** tree: force the binary layout (left/right kept) or the general one. */
+  binary?: boolean
+  /** tree: colour and label of the edge parent → child, keyed "parent>child". Edges are drawn from `children`. */
+  edgeStyle?: Record<string, { tone?: Tone; label?: string }>
+  /** array: shaded ranges over cells (a window, the part still to sort); uses r0 = r1 = 0 and c0..c1. */
+  ranges?: Region[]
+  /** timeline: labelled reference marks (a cost meter's n, n log n, n²). */
+  ticks?: { label: string; at: number }[]
+  /** axis: the number line's range and tick step. Points are 'dot' blocks placed by `at`. */
+  axis?: { min: number; max: number; step?: number }
+  /** axis: the x of each dot block. */
+  pos?: Record<string, number>
+  /** axis: shaded intervals over the line ([open, open] ends drawn hollow). */
+  intervals?: { id: string; from: number; to: number; label?: string; tone: Tone; open?: [boolean, boolean] }[]
+  /** venn: 2 or 3 sets in drawing order, the count or label shown in each region, and shaded regions ("AB" = in A and B only, "-" = outside all). */
+  sets?: { id: string; label: string }[]
+  regionText?: Record<string, string>
+  shade?: { region: string; tone: Tone }[]
+  /** sequence: actors (lifelines) and the messages between them, in time units. */
+  actors?: string[]
+  messages?: { id: string; from: string; to: string; t0: number; t1: number; label?: string; tone: Tone; lost?: boolean }[]
+  unit?: string
+  /** note: text set between structures (an operator between matrices: ×, =, ⇄). */
+  text?: string
+  /** list: records without a slot, shown floating under the row, beside the record they join. */
+  float?: Record<string, string | null>
+}
+
+export interface Note {
+  title: string
+  text?: string
+  /** 1-based line of the lesson's code to highlight. */
+  line?: number
+  /** Short status line, e.g. "found at index 3". */
+  result?: string
+}
+
+export interface Frame {
+  structures: Structure[]
+  blocks: Record<string, Block>
+  links: Record<string, Link>
+  pointers: Pointer[]
+  vars: Record<string, string>
+  note: Note
+}
+
+/** One adjustable input of a lesson (the inputs panel). */
+export interface InputSpec {
+  key: string
+  label: string
+  kind: 'numbers' | 'number' | 'text'
+  value: string
+  /** Plain-language limits shown under the field. */
+  hint?: string
+}
+
+export interface Lesson {
+  id: string
+  eyebrow: string
+  title: string
+  /** One line shown under the stage: how to read the picture. */
+  legend?: string
+  code?: { lang: string; lines: string[] }
+  frames: Frame[]
+  inputs?: InputSpec[]
+}
+
+/** A lesson that can be rebuilt from new inputs. */
+export interface LessonMaker {
+  id: string
+  eyebrow: string
+  title: string
+  /** One plain line for the gallery. */
+  blurb: string
+  inputs?: InputSpec[]
+  make: (inputs: Record<string, string>) => Lesson
+}
+
+/** Tones; cat1–cat3 tell groups apart (K-map groups, sets) where no state applies. */
+export const TONES: Tone[] = ['base', 'active', 'focus', 'done', 'warn', 'error', 'muted', 'cat1', 'cat2', 'cat3']
+
+/** Parse "5, 2, 9" into numbers; throws a plain-language error. */
+export function parseNumbers(text: string, { min = 1, max = 10 } = {}): number[] {
+  const parts = text.split(/[\s,]+/).filter(Boolean)
+  const nums = parts.map(Number)
+  if (nums.some((n) => !Number.isFinite(n))) throw new Error('Use numbers separated by commas.')
+  if (nums.length < min) throw new Error(`Give at least ${min} number${min === 1 ? '' : 's'}.`)
+  if (nums.length > max) throw new Error(`Give at most ${max} numbers.`)
+  return nums
+}

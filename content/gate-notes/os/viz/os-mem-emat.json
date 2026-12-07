@@ -150,12 +150,12 @@
    ]
   },
   {
-   "caption": "Weighted: hit contributes 0.8 * 110 = 88.0 ns; miss contributes 0.19999999999999996 * 210 = 42.0 ns.",
+   "caption": "Weighted: hit contributes 0.8 * 110 = 88.0 ns; miss contributes 0.2 * 210 = 42.0 ns.",
    "patches": [
     {
      "id": "note",
      "set": {
-      "text": "0.8*110 + 0.19999999999999996*210"
+      "text": "0.8*110 + 0.2*210"
      }
     }
    ]

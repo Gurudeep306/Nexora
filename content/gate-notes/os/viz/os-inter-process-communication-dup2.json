@@ -36,7 +36,8 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "x": 10
+    "x": 8,
+    "w": 104
    }
   },
   {
@@ -51,7 +52,8 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "x": 130
+    "x": 176,
+    "w": 156
    }
   },
   {
@@ -66,7 +68,8 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "x": 10
+    "x": 8,
+    "w": 104
    }
   },
   {
@@ -81,7 +84,8 @@
    "size": 12,
    "mono": true,
    "narrow": {
-    "x": 130
+    "x": 176,
+    "w": 156
    }
   },
   {
@@ -100,7 +104,10 @@
    "to": "rd",
    "label": "echo writes → pipe",
    "tone": "muted",
-   "curve": -0.3
+   "curve": -0.3,
+   "narrow": {
+    "curve": 0
+   }
   },
   {
    "id": "bytes",

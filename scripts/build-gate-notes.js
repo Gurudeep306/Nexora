@@ -753,8 +753,9 @@ async function build(opts = {}) {
         }
         let dest = l;
         if (target.startsWith("lesson:")) dest = resolveLesson(target.slice(7), s.id);
-        else if (target.startsWith("/gate/notes/")) {
-          const parts = target.slice("/gate/notes/".length).split("/").filter(Boolean);
+        else if (target.startsWith("/gate/notes/") || target.startsWith("/courses/")) {
+          // A lesson's address: /courses/<subject>/<lesson> (the old /gate/notes/ form still works).
+          const parts = target.slice(target.indexOf("/", 1) + 1).split("/").filter(Boolean);
           if (parts.length === 1) {
             if (!subjects.some((x) => x.id === parts[0])) report.error(file, link.line, `link to unknown subject "${parts[0]}"`);
             continue;
@@ -766,7 +767,7 @@ async function build(opts = {}) {
           continue;
         }
         if (anchor && !dest.c.ids.has(anchor)) report.error(file, link.line, `link "${link.href}": no heading or block "${anchor}" in ${dest.subject}/${dest.fm.id}`);
-        link.node.href = `/gate/notes/${dest.subject}/${dest.fm.id}${anchor ? `#${anchor}` : ""}`;
+        link.node.href = `/courses/${dest.subject}/${dest.fm.id}${anchor ? `#${anchor}` : ""}`;
       }
       // Prerequisites.
       l.prereqs = [];

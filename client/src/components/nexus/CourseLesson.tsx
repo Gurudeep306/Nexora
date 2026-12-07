@@ -14,7 +14,6 @@ import { NotesContextProvider, Nodes, type NotesContext } from '@/gate/notes/ren
 import { domId } from '@/gate/notes/render/ids'
 import { useLesson } from '@/gate/notes/api'
 import { flushScroll, markRead, progressOf, reportScroll, useNotesProgress } from '@/gate/notes/progress'
-import { useNotesPrefs } from '@/gate/notes/prefs'
 import type { LessonPayload } from '@/gate/notes/types'
 import { ReadAloud } from '@/components/reader/ReadAloud'
 import { MasteryRing, CrossChips } from './NodePanel'
@@ -192,7 +191,6 @@ function PathRail({
 function NotesLessonEmbed({ subject, lessonId, onStops, onRead, onUnavailable }: { subject: string; lessonId: string; onStops: (s: Stop[]) => void; onRead: (pct: number) => void; onUnavailable: () => void }) {
   const r = useLesson(subject, lessonId)
   const data: LessonPayload | null = r.data && r.data.lesson.id === lessonId ? r.data : null
-  const [prefs, setPrefs] = useNotesPrefs()
   const article = useRef<HTMLElement>(null)
   useEffect(() => {
     if (r.error && !data) onUnavailable()
@@ -209,11 +207,9 @@ function NotesLessonEmbed({ subject, lessonId, onStops, onRead, onUnavailable }:
       practice: data.practice,
       viz: data.viz,
       pyqTopics: data.lesson.pyq_topics,
-      cleanLines: prefs.cleanLines,
-      setCleanLines: (on) => setPrefs({ cleanLines: on }),
       concepts,
     }
-  }, [data, prefs.cleanLines, setPrefs])
+  }, [data])
   useEffect(() => {
     if (!data) return
     onStops(data.lesson.outline.filter((h) => h.level === 2).map((h) => ({ id: domId(h.id), title: h.text })))

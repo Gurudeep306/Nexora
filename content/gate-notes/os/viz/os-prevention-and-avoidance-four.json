@@ -5,7 +5,7 @@
  "height": 230,
  "narrow": {
   "width": 340,
-  "height": 332,
+  "height": 342,
   "below": 560
  },
  "intro": "Four boxes: prevention, avoidance, detection and the ostrich algorithm. Each step lights one up and says what it costs.",
@@ -109,7 +109,7 @@
    "size": 13,
    "narrow": {
     "x": 12,
-    "y": 158,
+    "y": 168,
     "w": 152,
     "h": 92
    }
@@ -126,7 +126,7 @@
    "weight": "bold",
    "narrow": {
     "x": 88.0,
-    "y": 150,
+    "y": 160,
     "size": 12
    }
   },
@@ -144,7 +144,7 @@
    "size": 13,
    "narrow": {
     "x": 182,
-    "y": 158,
+    "y": 168,
     "w": 152,
     "h": 92
    }
@@ -161,7 +161,7 @@
    "weight": "bold",
    "narrow": {
     "x": 258.0,
-    "y": 150,
+    "y": 160,
     "size": 12
    }
   },
@@ -202,7 +202,7 @@
    "type": "text",
    "x": 180,
    "y": 86,
-   "text": "grant only requests that",
+   "text": "grant only requests",
    "size": 11,
    "anchor": "start",
    "mono": false,
@@ -218,7 +218,7 @@
    "type": "text",
    "x": 180,
    "y": 101,
-   "text": "keep the state safe",
+   "text": "that keep it safe",
    "size": 11,
    "anchor": "start",
    "mono": false,
@@ -242,7 +242,7 @@
    "tone": "muted",
    "narrow": {
     "x": 20,
-    "y": 180
+    "y": 190
    }
   },
   {
@@ -258,7 +258,7 @@
    "tone": "muted",
    "narrow": {
     "x": 20,
-    "y": 195
+    "y": 205
    }
   },
   {
@@ -266,7 +266,7 @@
    "type": "text",
    "x": 484,
    "y": 86,
-   "text": "ignore it; restart if it",
+   "text": "ignore it; restart",
    "size": 11,
    "anchor": "start",
    "mono": false,
@@ -274,7 +274,7 @@
    "tone": "muted",
    "narrow": {
     "x": 190,
-    "y": 180
+    "y": 190
    }
   },
   {
@@ -282,7 +282,7 @@
    "type": "text",
    "x": 484,
    "y": 101,
-   "text": "ever happens",
+   "text": "if it ever happens",
    "size": 11,
    "anchor": "start",
    "mono": false,
@@ -290,7 +290,7 @@
    "tone": "muted",
    "narrow": {
     "x": 190,
-    "y": 195
+    "y": 205
    }
   },
   {
@@ -305,7 +305,7 @@
    "weight": "bold",
    "narrow": {
     "x": 12,
-    "y": 272,
+    "y": 282,
     "size": 12
    }
   },
@@ -322,7 +322,7 @@
    "tone": "muted",
    "narrow": {
     "x": 12,
-    "y": 296
+    "y": 306
    }
   }
  ],
