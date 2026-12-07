@@ -944,6 +944,39 @@ export function VizScene({
       /* not drawn (hidden tab, print): the canvas is used */
     }
   }, [measuring, spec, layout, width, height, pass])
+  // A line of free text that wraps on a small screen grows into the line below
+  // it: text under a wrapped line moves down just enough to clear it (the view
+  // then grows taller to fit, below).
+  const [push, setPush] = useState<Record<string, number>>({})
+  useLayoutEffect(() => {
+    const svg = svgRef.current
+    if (!svg || measuring) return
+    try {
+      const items = [...svg.querySelectorAll<SVGGElement>('g.nxv-el[data-free]')]
+        .map((g) => {
+          const t = g.firstElementChild?.tagName === 'text' ? (g.firstElementChild as SVGTextElement) : null
+          const b = g.getBBox()
+          return { id: g.dataset.id!, x0: b.x, x1: b.x + b.width, y0: b.y, y1: b.y + b.height, lines: t ? t.querySelectorAll('tspan').length : 0 }
+        })
+        .filter((it) => it.x1 > it.x0 && it.y1 > it.y0)
+        .sort((a, b) => a.y0 - b.y0)
+      const next: Record<string, number> = {}
+      const placed: { x0: number; x1: number; y1: number; wrapped: boolean }[] = []
+      for (const it of items) {
+        let dy = 0
+        for (const p of placed) {
+          if (!p.wrapped || p.x1 <= it.x0 + 2 || it.x1 <= p.x0 + 2) continue
+          if (p.y1 > it.y0 + dy + 1) dy = p.y1 + 2 - it.y0
+        }
+        if (dy > 0.5) next[it.id] = Math.round(dy)
+        placed.push({ x0: it.x0, x1: it.x1, y1: it.y1 + dy, wrapped: it.lines > 1 || dy > 0 })
+      }
+      setPush((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next))
+    } catch {
+      /* not drawn */
+    }
+  }, [frame, minFs, box, measuring])
+
   // Text grows to the readable floor on small screens and may wrap onto more
   // lines than were measured: if the drawing now runs above or below the view,
   // make it taller (never shrink, so nothing jumps between steps). Only the
@@ -965,7 +998,7 @@ export function VizScene({
     } catch {
       /* not drawn */
     }
-  }, [box, measuring, minFs, frame, spec, layout, readableText])
+  }, [box, measuring, minFs, frame, spec, layout, readableText, push])
   return (
     <svg ref={svgRef} viewBox={view} style={{ '--nxv-min': `${minFs}px` } as CSSProperties} className="nxv-svg nm" role="img" aria-labelledby={`${titleId} ${descId}`}>
       <title id={titleId}>{spec.title}</title>
@@ -983,8 +1016,10 @@ export function VizScene({
         <g
           key={el.id}
           className="nxv-el"
+          data-id={el.id}
+          data-free={el.type === 'text' || el.type === 'gantt' || el.type === 'chart' || el.type === 'table' || undefined}
           data-changed={changed.has(el.id) || undefined}
-          style={{ opacity: shownOpacity(el, byId) }}
+          style={{ opacity: shownOpacity(el, byId), transform: push[el.id] ? `translateY(${push[el.id]}px)` : undefined }}
           aria-hidden="true"
         >
           <Element el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' || (el.type === 'box' && !el.label) ? byId : NO_ELEMENTS} />
