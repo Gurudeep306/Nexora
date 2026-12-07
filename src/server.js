@@ -591,9 +591,11 @@ async function finishOAuth(req, res, next, provider) {
 app.get("/auth/github", authLimiter, (req, res, next) => {
   if (!process.env.GITHUB_CLIENT_ID)
     return res.redirect(publicRedirect(DEPLOY, "/?auth_error=github_not_configured"));
-  // GitHub sign-in runs inside the app's window; a hand-off left from an
-  // abandoned Google sign-in in this browser must not apply to it.
-  if (req.session) delete req.session.appHandoff;
+  // From the desktop app (it signs in through the browser): remember where it
+  // waits; any other sign-in clears a hand-off left from an abandoned one.
+  const target = appTarget(req.query);
+  if (target) req.session.appHandoff = target;
+  else if (req.session) delete req.session.appHandoff;
   passport.authenticate("github", { scope: ["user:email"] })(req, res, next);
 });
 app.get(

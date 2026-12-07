@@ -85,7 +85,7 @@ pub type Notify = Arc<dyn Fn(String, String) + Send + Sync>;
 /// Something the app does with an address (open it in the browser, or in its window).
 pub type OpenUrl = Arc<dyn Fn(String) + Send + Sync>;
 
-/// How long the app waits for a "Sign in with Google" to come back from the browser.
+/// How long the app waits for a sign-in in the browser (Google or GitHub) to come back.
 const HANDOFF_WAIT: Duration = Duration::from_secs(15 * 60);
 
 pub struct Config {
@@ -102,7 +102,7 @@ pub struct Config {
     pub port: u16,
     /// Turns the site's alerts into system notifications (the app sets it).
     pub notify: Option<Notify>,
-    /// Opens an address in the default browser ("Sign in with Google").
+    /// Opens an address in the default browser (sign-in with Google or GitHub).
     pub open_external: Option<OpenUrl>,
     /// Shows a page of the app in its window, and brings it forward (after sign-in).
     pub on_signed_in: Option<OpenUrl>,
@@ -124,7 +124,7 @@ struct Bridge {
     latest: Mutex<Option<(String, Instant)>>,
     open_external: Option<OpenUrl>,
     on_signed_in: Option<OpenUrl>,
-    /// The "Sign in with Google" the app started: its random state and when.
+    /// The browser sign-in the app started: its random state and when.
     handoff: Mutex<Option<(String, Instant)>>,
 }
 
@@ -185,7 +185,7 @@ pub async fn start(cfg: Config) -> std::io::Result<SocketAddr> {
 }
 
 async fn handle(State(b): State<Arc<Bridge>>, req: Request) -> Response {
-    // The browser coming back from "Sign in with Google". It is not the app's
+    // The browser coming back from a sign-in (Google or GitHub). It is not the app's
     // window, so it is checked by the state only the app knows instead.
     if req.uri().path() == "/__nexora-app/signin" && req.method() == Method::GET {
         return signin_from_browser(b, req).await;
@@ -197,9 +197,11 @@ async fn handle(State(b): State<Arc<Bridge>>, req: Request) -> Response {
     if let Some(what) = path.strip_prefix("/__nexora-app/") {
         return app_route(b, what.to_owned(), req).await;
     }
-    // Google refuses its sign-in inside apps: do it in the browser and bring it back.
-    if path == "/auth/google" && req.method() == Method::GET && b.open_external.is_some() {
-        return begin_google(&b);
+    // Sign-in with Google or GitHub happens in the browser and comes back here.
+    if req.method() == Method::GET && b.open_external.is_some() {
+        if let Some(provider) = browser_signin(&path) {
+            return begin_browser_signin(&b, provider);
+        }
     }
     if is_server_path(&path) {
         return if is_websocket(req.headers()) {
@@ -233,10 +235,12 @@ fn from_the_window(port: u16, h: &HeaderMap) -> bool {
     host_ok && origin_ok && not_cross_site
 }
 
-/* ── "Sign in with Google": in the browser, then back to the app ─────────── */
+/* ── sign-in with Google or GitHub: in the browser, then back to the app ── */
 //
-// Google shows its sign-in only in a real browser. The app opens
-// /auth/google in the browser with its port and a random state; the server
+// Google shows its sign-in only in a real browser, and GitHub's own sign-in
+// offers "Continue with Google", passkeys and saved sign-ins that only work
+// there too (the way OAuth for apps is meant to be done, RFC 8252). The app
+// opens /auth/<provider> in the browser with its port and a random state; the server
 // (src/app-handoff.js) answers by sending the browser to
 // /__nexora-app/signin with a one-time pass. The app checks the state, swaps
 // the pass for a session of its own (POST /auth/app-pass) and opens the result
@@ -248,12 +252,21 @@ fn random_state() -> String {
     buf.iter().map(|b| format!("{b:02x}")).collect()
 }
 
-fn begin_google(b: &Bridge) -> Response {
+/// The providers whose sign-in goes through the browser, by their start address.
+fn browser_signin(path: &str) -> Option<&'static str> {
+    match path {
+        "/auth/google" => Some("google"),
+        "/auth/github" => Some("github"),
+        _ => None,
+    }
+}
+
+fn begin_browser_signin(b: &Bridge, provider: &'static str) -> Response {
     let state = random_state();
     if let Ok(mut h) = b.handoff.lock() {
         *h = Some((state.clone(), Instant::now()));
     }
-    let Ok(mut url) = b.upstream.join("/auth/google") else {
+    let Ok(mut url) = b.upstream.join(&format!("/auth/{provider}")) else {
         return offline();
     };
     url.query_pairs_mut()
@@ -262,11 +275,17 @@ fn begin_google(b: &Bridge) -> Response {
     if let Some(open) = &b.open_external {
         open(url.to_string());
     }
-    handoff_page(
-        "Continue in your browser",
-        "Google sign-in opened in your browser. Sign in there and this window signs you in by itself.",
-        r#"<a href="/auth/google">Open the browser again</a><a href="/auth">Back to sign-in</a>"#,
-    )
+    let (text, again) = match provider {
+        "github" => (
+            "GitHub sign-in opened in your browser. Sign in there and this window signs you in by itself.",
+            r#"<a href="/auth/github">Open the browser again</a><a href="/auth">Back to sign-in</a>"#,
+        ),
+        _ => (
+            "Google sign-in opened in your browser. Sign in there and this window signs you in by itself.",
+            r#"<a href="/auth/google">Open the browser again</a><a href="/auth">Back to sign-in</a>"#,
+        ),
+    };
+    handoff_page("Continue in your browser", text, again)
 }
 
 async fn signin_from_browser(b: Arc<Bridge>, req: Request) -> Response {
@@ -288,7 +307,7 @@ async fn signin_from_browser(b: Arc<Bridge>, req: Request) -> Response {
     let (Some(pass), true) = (pass, ok_state) else {
         return handoff_page(
             "This sign-in has expired",
-            "Go back to the NexoraGuru app and choose Sign in with Google again.",
+            "Go back to the NexoraGuru app and sign in again.",
             "",
         );
     };
@@ -321,7 +340,7 @@ async fn signin_from_browser(b: Arc<Bridge>, req: Request) -> Response {
         }
         None => handoff_page(
             "Sign-in didn't finish",
-            "Go back to the NexoraGuru app and choose Sign in with Google again.",
+            "Go back to the NexoraGuru app and sign in again.",
             "",
         ),
     }
@@ -966,5 +985,21 @@ async fn pipe(
     tokio::select! {
         _ = to_server => {},
         _ = to_window => {},
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn google_and_github_sign_in_go_through_the_browser() {
+        assert_eq!(browser_signin("/auth/google"), Some("google"));
+        assert_eq!(browser_signin("/auth/github"), Some("github"));
+        // Their returns, and linking GitHub to an account, stay in the window.
+        assert_eq!(browser_signin("/auth/github/callback"), None);
+        assert_eq!(browser_signin("/auth/github/link"), None);
+        assert_eq!(browser_signin("/auth/google/callback"), None);
+        assert_eq!(browser_signin("/auth"), None);
     }
 }

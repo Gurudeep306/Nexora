@@ -100,8 +100,10 @@ pub fn run() {
 
             let site_host = upstream.host_str().unwrap_or("nexoraguru.in").to_owned();
 
-            // "Sign in with Google" happens in the browser (Google refuses app
-            // windows); when it comes back, the app shows the result and comes forward.
+            // Sign-in with Google or GitHub happens in the browser (Google refuses
+            // app windows, and GitHub's own sign-in offers Google, passkeys and
+            // saved sign-ins that only work there); when it comes back, the app
+            // shows the result and comes forward.
             let browser = handle.clone();
             let open_external: OpenUrl = Arc::new(move |url: String| {
                 let _ = browser.opener().open_url(url, None::<&str>);
@@ -373,9 +375,11 @@ fn where_to(url: &Url, port: u16, site_host: &str) -> Go {
     Go::Outside
 }
 
-/// GitHub's own sign-in pages (password, two-step, the "Authorize" page),
-/// which "Sign in with GitHub" goes through. They stay in the window so the
-/// answer comes back to the app; any other GitHub page opens in the browser.
+/// GitHub's own sign-in pages (password, two-step, the "Authorize" page).
+/// "Sign in with GitHub" now runs in the browser (see `bridge.rs`); these stay
+/// in the window for "Connect GitHub" in Settings, which needs the app's own
+/// session, and for an app from before that change. Any other GitHub page
+/// opens in the browser.
 fn is_github_signin(url: &Url) -> bool {
     url.scheme() == "https"
         && url.host_str() == Some("github.com")
