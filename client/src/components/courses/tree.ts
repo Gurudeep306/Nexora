@@ -37,7 +37,9 @@ export type CourseTree = {
   box: { subject: { w: number; h: number }; chapter: { w: number; h: number } }
   size: { w: number; h: number }
   links: [string, string][]
-  streams: { id: string; name: string; hue: string }[]
+  streams: { id: string; name: string; hue: string; line?: string }[]
+  /** Clusters of related subjects (streams), as boxes on the map's plane. */
+  clusters?: { id: string; name: string; line: string; hue: string; x: number; y: number; w: number; h: number; members: number }[]
   subjects: TreeSubject[]
 }
 

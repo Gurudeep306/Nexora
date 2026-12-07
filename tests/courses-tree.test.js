@@ -88,3 +88,28 @@ test("GET /api/courses/tree serves the file with a cache tag", async () => {
     server.close();
   }
 });
+
+test("the map's subject links are only the reviewed prerequisites, and they form no cycle", () => {
+  const pre = JSON.parse(fs.readFileSync(path.join(root, "content/courses/prereqs.json"), "utf8")).links;
+  const ids = new Set(tree.subjects.map((s) => s.id));
+  const allowed = new Set(pre.map(([a, b]) => `${a}>${b}`));
+  for (const [a, b, why] of pre) {
+    assert.ok(ids.has(a) && ids.has(b), `unknown subject in ${a} → ${b}`);
+    assert.ok(typeof why === "string" && why.length > 10, `${a} → ${b} needs a reason`);
+  }
+  // Every drawn link is a reviewed prerequisite (transitive reduction may drop some, never add).
+  for (const [a, b] of tree.links) assert.ok(allowed.has(`${a}>${b}`), `${a} → ${b} is not a reviewed prerequisite`);
+  // No cycle.
+  const next = new Map();
+  for (const [a, b] of pre) next.set(a, [...(next.get(a) ?? []), b]);
+  const state = new Map();
+  const visit = (u) => {
+    state.set(u, 1);
+    for (const v of next.get(u) ?? []) {
+      assert.notEqual(state.get(v), 1, `cycle through ${u} → ${v}`);
+      if (!state.get(v)) visit(v);
+    }
+    state.set(u, 2);
+  };
+  for (const u of next.keys()) if (!state.get(u)) visit(u);
+});

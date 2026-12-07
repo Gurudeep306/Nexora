@@ -9,7 +9,7 @@
               has one, then the subject's remaining zones; else its zones; DSA uses
               its course units (client/src/learn/content/dsa/syllabus.ts)
     lessons   written lessons; DSA topics; else the zone's concepts
-    links     subject → subject from cross-subject `requires` ("coa:io-interrupts");
+    links     subject → subject from content/courses/prereqs.json (reviewed, with reasons);
               chapter → chapter from concept `requires` across zones and lesson
               prerequisites; both cut down by transitive reduction (A→B→C drops A→C).
               A chapter nothing leads to (other than the first) follows the one before.
@@ -36,6 +36,8 @@ const CHAPTER = { w: 204, h: 82 }
 
 const streams = readJson('content/nexus/_streams.json').streams
 const streamOf = Object.fromEntries(streams.map((s) => [s.id, s]))
+/** Room above a cluster's subjects for its name and line. */
+const CLUSTER_HEAD = 104
 const subjectFiles = fs
   .readdirSync(path.join(root, 'content/nexus'))
   .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
@@ -89,7 +91,7 @@ const uniqEdges = (edges) => [...new Map(edges.map((e) => [e.join('→'), e])).v
 /** Left-to-right layout; returns centre points and the drawing's size. */
 function layout(ids, edges, box, sep) {
   const g = new dagre.graphlib.Graph()
-  g.setGraph({ rankdir: 'LR', nodesep: sep.node, ranksep: sep.rank, marginx: 24, marginy: 24 })
+  g.setGraph({ rankdir: sep.dir ?? 'LR', nodesep: sep.node, ranksep: sep.rank, marginx: 24, marginy: 24 })
   g.setDefaultEdgeLabel(() => ({}))
   for (const id of ids) g.setNode(id, { width: box.w, height: box.h })
   for (const [a, b] of edges) g.setEdge(a, b)
@@ -97,6 +99,66 @@ function layout(ids, edges, box, sep) {
   const pos = Object.fromEntries(ids.map((id) => [id, [r1(g.node(id).x), r1(g.node(id).y)]]))
   const { width, height } = g.graph()
   return { pos, w: r1(width), h: r1(height) }
+}
+
+/**
+ * Subjects grouped by stream into clusters (owner, 2026-12): each cluster lays
+ * out its own subjects left to right by their links inside it, then the
+ * clusters are packed in rows, foundations first (a cluster others depend on
+ * comes before them). Returns subject centres and cluster boxes.
+ */
+function clusteredLayout(ids, edges, box) {
+  const byId = Object.fromEntries(subjects.map((s) => [s.id, s]))
+  const streamIdOf = (id) => (streamOf[byId[id]?.stream] ? byId[id].stream : streams[0].id)
+  const PAD = 24
+  const GAP = 56
+  const ROW_W = 3000
+  // 1. Each cluster's own layout.
+  const inner = []
+  for (const st of streams) {
+    const members = ids.filter((id) => streamIdOf(id) === st.id)
+    if (!members.length) continue
+    const own = edges.filter(([a, b]) => members.includes(a) && members.includes(b))
+    const l = layout(members, own, box, { node: 22, rank: 56 })
+    inner.push({ st, members, l, w: l.w + 2 * PAD - 48, h: l.h + CLUSTER_HEAD + PAD - 48 })
+  }
+  // 2. Foundations first: rank clusters by the longest chain of cluster-to-cluster links.
+  const cEdges = new Set(edges.map(([a, b]) => [streamIdOf(a), streamIdOf(b)]).filter(([a, b]) => a !== b).map(([a, b]) => `${a}>${b}`))
+  const rank = {}
+  const rankOf = (c, seen = new Set()) => {
+    if (rank[c] !== undefined) return rank[c]
+    if (seen.has(c)) return 0
+    seen.add(c)
+    let r = 0
+    for (const k of cEdges) {
+      const [a, b] = k.split('>')
+      if (b === c) r = Math.max(r, rankOf(a, seen) + 1)
+    }
+    return (rank[c] = r)
+  }
+  inner.sort((a, b) => rankOf(a.st.id) - rankOf(b.st.id) || (a.st.order ?? 99) - (b.st.order ?? 99))
+  // 3. Shelf packing into rows.
+  const pos = {}
+  const clusters = []
+  let x = 40
+  let y = 40
+  let rowH = 0
+  let width = 0
+  for (const c of inner) {
+    if (x > 40 && x + c.w > ROW_W) {
+      x = 40
+      y += rowH + GAP
+      rowH = 0
+    }
+    const ox = x + PAD - 24
+    const oy = y + CLUSTER_HEAD - 24
+    for (const id of c.members) pos[id] = [r1(c.l.pos[id][0] + ox), r1(c.l.pos[id][1] + oy)]
+    clusters.push({ id: c.st.id, name: c.st.name, line: c.st.line ?? '', hue: c.st.hue, x: r1(x), y: r1(y), w: r1(c.w), h: r1(c.h), members: c.members.length })
+    x += c.w + GAP
+    rowH = Math.max(rowH, c.h)
+    width = Math.max(width, x)
+  }
+  return { pos, w: r1(width), h: r1(y + rowH + 40), clusters }
 }
 
 /* ── chapters per subject ────────────────────────────────────────────────── */
@@ -226,36 +288,29 @@ function build() {
   const dsa = dsaCourse()
   const ids = new Set(subjects.map((s) => s.id))
 
-  // Subject links from cross-subject requires; a pair linked both ways keeps its stronger side.
-  const count = new Map()
-  for (const s of subjects)
-    for (const n of s.nodes ?? [])
-      for (const req of n.requires ?? []) {
-        const [other] = req.split(':')
-        if (!req.includes(':') || other === s.id || !ids.has(other)) continue
-        const k = `${other}→${s.id}`
-        count.set(k, (count.get(k) ?? 0) + 1)
-      }
-  const order = Object.fromEntries(subjects.map((s) => [s.id, s.order ?? 999]))
+  // Subject links: the reviewed prerequisites (content/courses/prereqs.json),
+  // each with its reason. Concept-level cross references are too loose for the
+  // map (they linked e.g. DSA to Discrete Maths); owner's rule, 2026-12.
+  const prereqs = JSON.parse(fs.readFileSync(path.join(root, 'content/courses/prereqs.json'), 'utf8')).links
   let sEdges = []
-  for (const [k, n] of count) {
-    const [a, b] = k.split('→')
-    const back = count.get(`${b}→${a}`) ?? 0
-    if (back > n || (back === n && order[a] > order[b])) continue
+  for (const [a, b] of prereqs) {
+    if (!ids.has(a) || !ids.has(b)) throw new Error(`prereqs.json: unknown subject in ${a} → ${b}`)
     sEdges.push([a, b])
   }
-  // Break any remaining cycle by dropping links that point back in course order.
-  sEdges = sEdges.filter(([a, b]) => order[a] < order[b] || (order[a] === order[b] && a < b))
   sEdges = uniqEdges(transitiveReduction([...ids], uniqEdges(sEdges)))
 
-  const big = layout([...ids], sEdges, SUBJECT, { node: 40, rank: 90 })
+  // Subjects sit in clusters of related subjects (their streams), each drawn as
+  // an outlined area with its name and a line (owner, 2026-12). dagre lays the
+  // clusters out as compound nodes, so related subjects really sit together.
+  const big = clusteredLayout([...ids], sEdges, SUBJECT)
   const out = {
     version: 1,
     note: 'Generated by scripts/courses/build-tree.mjs — do not edit by hand.',
     box: { subject: SUBJECT, chapter: CHAPTER },
     size: { w: big.w, h: big.h },
     links: sEdges,
-    streams: streams.map((s) => ({ id: s.id, name: s.name, hue: s.hue })),
+    streams: streams.map((s) => ({ id: s.id, name: s.name, hue: s.hue, line: s.line ?? '' })),
+    clusters: big.clusters,
     subjects: [],
   }
   for (const s of [...subjects].sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.id.localeCompare(b.id))) {

@@ -5,55 +5,64 @@
       "id": "core-cs",
       "name": "GATE Core CS",
       "hue": "#5b8cff",
-      "order": 1
+      "order": 1,
+      "line": "How computers and programs work, from logic gates to compilers: the GATE CSE core."
     },
     {
       "id": "math",
       "name": "Mathematics",
       "hue": "#8b5cf6",
-      "order": 2
+      "order": 2,
+      "line": "The mathematics under computing: logic and proof, counting, matrices, calculus and chance."
     },
     {
       "id": "ai-data",
       "name": "AI & Data",
       "hue": "#ec4899",
-      "order": 3
+      "order": 3,
+      "line": "Learning from data: machine learning, deep learning, language, vision and the pipelines around them."
     },
     {
       "id": "languages",
       "name": "Programming Languages",
       "hue": "#f59e0b",
-      "order": 4
+      "order": 4,
+      "line": "The languages you write in, from C to Rust, each taught on its own terms."
     },
     {
       "id": "web-app",
       "name": "Web & App",
       "hue": "#10b981",
-      "order": 5
+      "order": 5,
+      "line": "Building for people: web pages, servers, frameworks and mobile apps."
     },
     {
       "id": "software-engineering",
       "name": "Software Engineering",
       "hue": "#14b8a6",
-      "order": 6
+      "order": 6,
+      "line": "Building software that lasts: design patterns, testing, APIs and services."
     },
     {
       "id": "systems-cloud",
       "name": "Systems & Cloud",
       "hue": "#06b6d4",
-      "order": 7
+      "order": 7,
+      "line": "Running software at scale: Linux, concurrency, distributed systems, containers, cloud and DevOps."
     },
     {
       "id": "security",
       "name": "Security",
       "hue": "#ef4444",
-      "order": 8
+      "order": 8,
+      "line": "Keeping systems and data safe: cryptography, attacks, defences and blockchains."
     },
     {
       "id": "theory-frontier",
       "name": "Theory & Frontier",
       "hue": "#a78bfa",
-      "order": 9
+      "order": 9,
+      "line": "Beyond the core: complexity, contests, graphics, games and quantum computing."
     }
   ]
 }
