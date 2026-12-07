@@ -113,3 +113,14 @@ test("the map's subject links are only the reviewed prerequisites, and they form
   };
   for (const u of next.keys()) if (!state.get(u)) visit(u);
 });
+
+test("course tracks name real subjects, and GATE CSE covers the written GATE subjects", () => {
+  const ids = new Set(tree.subjects.map((s) => s.id));
+  assert.ok(Array.isArray(tree.tracks) && tree.tracks.length >= 2);
+  for (const t of tree.tracks) {
+    assert.ok(t.name && t.line, `${t.id} needs a name and a line`);
+    for (const id of t.subjects) assert.ok(ids.has(id), `${t.id}: unknown subject ${id}`);
+  }
+  const cse = new Set(tree.tracks.find((t) => t.id === "gate-cse").subjects);
+  for (const id of ["dl", "os", "dm", "dsa", "coa", "toc", "cd", "dbms", "cn", "algo"]) assert.ok(cse.has(id), `GATE CSE misses ${id}`);
+});

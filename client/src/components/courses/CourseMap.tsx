@@ -141,7 +141,7 @@ function lineage(id: string, links: [string, string][]): Set<string> {
   return out
 }
 
-function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<string, SubjectProgress> }) {
+function CourseCanvas({ tree, progress, only }: { tree: CourseTree; progress: Record<string, SubjectProgress>; only: Set<string> | null }) {
   const navigate = useNavigate()
   const { mode } = useTheme()
   const rf = useReactFlow()
@@ -199,13 +199,13 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
           position: moved.get(s.id) ?? { x: s.at[0] - box.w / 2, y: s.at[1] - box.h / 2 },
           width: box.w,
           height: box.h,
-          data: { subject: s, progress: progress[s.id], stream: streamName[s.stream] ?? s.stream, state: d >= 1 ? 'done' : d > 0 ? 'going' : 'new', dim: !!focus && !focus.has(s.id) },
+          data: { subject: s, progress: progress[s.id], stream: streamName[s.stream] ?? s.stream, state: d >= 1 ? 'done' : d > 0 ? 'going' : 'new', dim: (!!focus && !focus.has(s.id)) || (!!only && !only.has(s.id)) },
           ariaLabel: `${s.name}: ${pct(d)} done. Open`,
         })
       }
       return out
     },
-    [tree, progress, focus, streamName, box.w, box.h],
+    [tree, progress, focus, streamName, box.w, box.h, only],
   )
   const [nodes, setNodes, onNodesChange] = useNodesState<MapNode>([])
   useEffect(() => {
@@ -406,11 +406,11 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
   )
 }
 
-export default function CourseMap(props: { tree: CourseTree; progress: Record<string, SubjectProgress> }) {
+export default function CourseMap(props: { tree: CourseTree; progress: Record<string, SubjectProgress>; only?: Set<string> | null }) {
   return (
     <div className="cm-frame ui-solid">
       <ReactFlowProvider>
-        <CourseCanvas {...props} />
+        <CourseCanvas {...props} only={props.only ?? null} />
       </ReactFlowProvider>
     </div>
   )

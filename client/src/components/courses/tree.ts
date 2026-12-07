@@ -38,6 +38,8 @@ export type CourseTree = {
   size: { w: number; h: number }
   links: [string, string][]
   streams: { id: string; name: string; hue: string; line?: string }[]
+  /** Course tracks: the subjects each GATE paper draws on (content/courses/tracks.json). */
+  tracks?: { id: string; name: string; line: string; subjects: string[] }[]
   /** Clusters of related subjects (streams), as boxes on the map's plane. */
   clusters?: { id: string; name: string; line: string; hue: string; x: number; y: number; w: number; h: number; members: number }[]
   subjects: TreeSubject[]

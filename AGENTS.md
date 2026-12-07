@@ -446,7 +446,10 @@ from a range, since test files run in parallel and a clash fails the run.
   loose concept references. Subjects are grouped into clusters (their streams,
   with a line each in `content/nexus/_streams.json`), each laid out on its own
   and packed foundations-first; a cluster's outline shows only while all its
-  subjects are in place, and Reset restores every box and the view. Served by
+  subjects are in place, and Reset restores every box and the view. Course
+  tracks (`content/courses/tracks.json`: GATE CSE, GATE DA) filter the list and
+  dim the rest of the map (`?track=`); GATE's Lessons tab opens its own exam's
+  track. A subject with written lessons counts progress in lessons. Served by
   `GET /api/courses/tree`. The page (`pages/CoursesPage.tsx`,
   `components/courses/`) draws it with React Flow on a bounded plane (boxes
   drag but never leave it), each subject carrying its own small chapter web
