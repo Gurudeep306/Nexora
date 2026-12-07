@@ -532,6 +532,15 @@ from a range, since test files run in parallel and a clash fails the run.
   share per student.
   The only voice file allowed to reach paid-capable hosts, behind free caps
   (`tests/voice-zero-spend.test.js`). Design: `docs/voice/STEP1_EARS_DESIGN.md`.
+- **Admin console** (`/admin`, `pages/AdminPage.tsx`, `components/admin/console/`):
+  laid out after Shadcn Admin (MIT): a grouped sidebar that folds to icons
+  (`[`), a top bar with breadcrumbs and a ⌘K jump to any section, a Dashboard
+  of stat cards and charts, Users as a table with row selection and bulk
+  actions (each calls the same per-user endpoint, so guards and the audit log
+  still apply) and CSV export (`GET /api/admin/export/users`, formulas
+  defused, audited), and Server health (`GET /api/admin/system`; the owner
+  can sign everyone out with a typed confirmation). Sections are listed once
+  in `SECTIONS` in `AdminPage.tsx`.
 - **AI models** are chosen in Admin → AI models (`src/ai/settings.js`): any
   OpenAI-compatible provider, keys sealed at rest, a model per slot and per
   feature. The GROQ_* environment applies when nothing is chosen.
