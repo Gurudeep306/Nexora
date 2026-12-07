@@ -1,0 +1,43 @@
+/* Colour tokens for the library on the server's private-mode page, matched to its sand palette. */
+:root {
+  --color-bg-app: #f0eee6;
+  --color-bg-surface: #faf9f5;
+  --color-bg-surface-2: #f4f2ea;
+  --color-bg-surface-3: #ebe8de;
+  --color-text-primary: #141413;
+  --color-text-secondary: #3d3d3a;
+  --color-text-muted: #6b6a64;
+  --color-accent-brand: #c2643f;
+  --color-on-accent-brand: #ffffff;
+  --color-state-success: #2f7d5b;
+  --color-state-warning: #a8701a;
+  --color-state-error: #b4443a;
+  --color-state-info: #3a6ea5;
+  --color-syntax-keyword: #7a5bd6;
+  --color-syntax-type: #2f7d8f;
+  --color-syntax-string: #8a6a1f;
+  --font-mono: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+  --font-display: 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+}
+:root[data-mode='dark'] {
+  --color-bg-app: #1a1917;
+  --color-bg-surface: #22211e;
+  --color-bg-surface-2: #2a2926;
+  --color-bg-surface-3: #33322e;
+  --color-text-primary: #f0eee6;
+  --color-text-secondary: #d4d1c7;
+  --color-text-muted: #9a988f;
+  --color-accent-brand: #e08a68;
+  --color-on-accent-brand: #1a1917;
+  --color-state-success: #6cc4a0;
+  --color-state-warning: #e0b15c;
+  --color-state-error: #e57f72;
+  --color-state-info: #7fb0e6;
+  --color-syntax-keyword: #b39cf0;
+  --color-syntax-type: #6cc2d4;
+  --color-syntax-string: #d9b86a;
+}
+/* The page sizes #nx-lesson; the lesson fills it. */
+#nx-lesson {
+  text-align: left;
+}

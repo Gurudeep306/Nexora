@@ -4,11 +4,16 @@ import { motion } from 'motion/react'
 import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import { LogoMark } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
+import { LessonLoop } from '@/motion/LessonLoop'
+import { binarySearch, bfs, listInsert } from '@/motion/lessons'
+import { halfAdder, roundRobin } from '@/motion/lessons-subjects'
 import './brand.css'
 import './coming-soon.css'
 import '@fontsource-variable/newsreader/opsz.css'
 
 const EASE = [0.16, 1, 0.3, 1] as const
+/** What's coming, shown rather than told: real lessons playing in turn. */
+const PREVIEW = [binarySearch, roundRobin, listInsert, bfs, halfAdder]
 
 function Stage({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null)
@@ -36,7 +41,8 @@ function Stage({ children }: { children: React.ReactNode }) {
 /**
  * What everyone but the owner, admins and early-access users sees while the
  * site is private: the NG mark writing itself, "Coming soon", and the way in
- * for the owner and staff (or, when signed in, who you are and sign out).
+ * for the owner and staff (or, when signed in, who you are and sign out),
+ * then real lessons from the animation library playing in turn.
  * In the chosen theme. (The server draws the same screen for direct page
  * loads: src/authz/coming-soon.js.)
  */
@@ -64,6 +70,7 @@ export function ComingSoon({ message }: { message?: string }) {
             </Link>
           )}
         </div>
+        <LessonLoop makers={PREVIEW} maxWidth={560} className="cs-lesson" />
       </motion.div>
     </main>
   )

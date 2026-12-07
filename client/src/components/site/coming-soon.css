@@ -235,3 +235,10 @@
   outline: 2px solid var(--color-accent-brand);
   outline-offset: 2px;
 }
+
+/* Lessons playing under "Coming soon" (the animation library). */
+.cs .cs-lesson {
+  width: min(560px, calc(100vw - 2rem));
+  margin-top: 1.75rem;
+  text-align: left;
+}

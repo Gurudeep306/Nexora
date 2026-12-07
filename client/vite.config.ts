@@ -83,5 +83,10 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    // The manifest lets the server find the private-mode page's lesson script (src/authz/coming-soon.js).
+    manifest: true,
+    rollupOptions: {
+      input: { main: path.resolve(__dirname, 'index.html'), 'lesson-loop': path.resolve(__dirname, 'src/entries/lesson-loop.tsx') },
+    },
   },
 }))

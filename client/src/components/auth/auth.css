@@ -405,3 +405,39 @@
   outline: 2px solid var(--color-accent-brand);
   outline-offset: 2px;
 }
+
+/* Wide screens: the card and, beside it, lessons playing (the animation library). */
+.au-split {
+  display: flex;
+  width: 100%;
+  max-width: 1120px;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.au-show {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  max-width: 600px;
+  padding: 22px 22px 18px;
+  border-radius: 20px;
+  background-color: var(--color-bg-surface);
+  background-image: var(--ui-grain);
+  background-position: var(--ui-grain-pos);
+  background-size: var(--ui-grain-size);
+  background-repeat: var(--ui-grain-repeat);
+  background-blend-mode: var(--ui-grain-blend);
+}
+.au-show-kicker {
+  margin: 0 2px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+@media (min-width: 1024px) {
+  .au-show {
+    display: block;
+  }
+}
