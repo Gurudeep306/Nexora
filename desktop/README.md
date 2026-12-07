@@ -30,16 +30,35 @@ icon, menu and sign-in.
   jar (`~/Library/Application Support/in.nexoraguru.desktop/signin.json`). The
   window only ever talks to 127.0.0.1, so macOS never blocks it as a
   third-party cookie, and you stay signed in between launches.
+- **New versions show up while the app is open.** Every 90 seconds, and
+  whenever the window comes back to the front, the page asks the bridge
+  whether the site has a newer version (`/__nexora-app/version`; the bridge
+  asks the server at most once a minute). If you're away from the window the
+  app reloads quietly; if you're using it, a small "A new version of
+  NexoraGuru is ready · Reload" bar appears. It never reloads by itself during
+  a test, the exam console, Live, or while something you typed is on the page
+  (`src/app.js`, which the bridge adds to the top of every page).
+- **Notifications:** the site's alerts (new messages while the window is in
+  the background) become Mac or Windows notifications.
+- **Only the app's own window can use the bridge.** It carries your sign-in,
+  so it refuses any request for another address (DNS rebinding), from another
+  origin, or marked cross-site by the browser: a web page open in your browser
+  can't reach your account through it.
 - **No internet:** a calm "You're offline" screen that reopens the app by
   itself when the connection is back. On a slow connection the app opens from
   its saved copy.
 - **The app updates itself** for changes to the app's own frame (this
-  folder): it checks GitHub a few seconds after it opens, and from
-  *NexoraGuru → Check for Updates…*. Updates are signed; the app refuses any
+  folder): it checks GitHub a few seconds after it opens, every six hours
+  while open, and from *Check for Updates*. Updates are signed; the app refuses any
   update not signed with the project's key.
-- **A Mac menu:** Edit (copy, paste, undo), View → Reload (⌘R) and full
-  screen, Window, Help → Open nexoraguru.in in the browser. On Windows there
-  is no menu bar inside the window; Ctrl+C, Ctrl+V, Ctrl+R and F5 work.
+- **A Mac menu:** Check for Updates, Open at Login; File → Open This Page in
+  the Browser (⇧⌘O), Print (⌘P); Edit (copy, paste, undo); View → Reload
+  (⌘R), Zoom In/Out/Actual Size (⌘=, ⌘−, ⌘0, remembered), full screen;
+  Go → Back (⌘[), Forward (⌘]), Home (⇧⌘H); Help → Reset NexoraGuru (forgets
+  saved pages and the sign-in, then restarts).
+- **On Windows** a tray icon has the same options (Open, Open this page in the
+  browser, Check for updates, Open at login, Reset, Quit); inside the window
+  the usual keys work (Ctrl+C/V, Ctrl+R, F5, Ctrl +/−, Ctrl+P, Alt+←).
 - **The window opens where and how big it was last time**, on the site's dark
   colour (no white flash).
 - **Links to other sites** open in the default browser; YouTube and Vimeo

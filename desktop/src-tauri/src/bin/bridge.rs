@@ -20,6 +20,7 @@ async fn main() -> std::io::Result<()> {
         cache_dir: tmp.join("pages"),
         jar_file: Some(tmp.join("signin.json")),
         port,
+        notify: Some(std::sync::Arc::new(|title: String, body: String| println!("notification: {title} — {body}"))),
     })
     .await?;
     println!("bridge on http://{addr}/ → {upstream}");

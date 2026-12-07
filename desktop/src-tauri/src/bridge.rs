@@ -20,7 +20,7 @@ use std::{
     net::SocketAddr,
     path::{Component, Path, PathBuf},
     sync::{Arc, Mutex},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use axum::{
@@ -76,6 +76,12 @@ const MAX_BODY: usize = 512 * 1024 * 1024;
 /// How long a page waits for the server before showing the saved copy.
 const PAGE_WAIT: Duration = Duration::from_secs(5);
 
+/// How often the app may ask the server whether the site has a new version.
+const VERSION_EVERY: Duration = Duration::from_secs(60);
+
+/// Shows a system notification: (title, text).
+pub type Notify = Arc<dyn Fn(String, String) + Send + Sync>;
+
 pub struct Config {
     /// The NexoraGuru server, e.g. https://nexoraguru.in
     pub upstream: Url,
@@ -88,6 +94,8 @@ pub struct Config {
     /// The port to listen on. A fixed port keeps the window's own storage
     /// (theme, Dock, exam choice) the same from one launch to the next.
     pub port: u16,
+    /// Turns the site's alerts into system notifications (the app sets it).
+    pub notify: Option<Notify>,
 }
 
 struct Bridge {
@@ -99,6 +107,11 @@ struct Bridge {
     jar_file: Option<PathBuf>,
     /// Files already checked against the server in this launch.
     checked: Mutex<HashSet<String>>,
+    /// The port the window uses; requests for any other address are refused.
+    port: u16,
+    notify: Option<Notify>,
+    /// The site's newest version seen, and when it was checked.
+    latest: Mutex<Option<(String, Instant)>>,
 }
 
 /// Start the server; returns the address it listens on.
@@ -116,6 +129,12 @@ pub async fn start(cfg: Config) -> std::io::Result<SocketAddr> {
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(std::io::Error::other)?;
+    let listener = match tokio::net::TcpListener::bind(("127.0.0.1", cfg.port)).await {
+        Ok(l) => l,
+        // The usual port is taken (another copy, or another program): use any free one.
+        Err(_) => tokio::net::TcpListener::bind(("127.0.0.1", 0)).await?,
+    };
+    let addr = listener.local_addr()?;
     let bridge = Arc::new(Bridge {
         upstream: cfg.upstream,
         site_dir: cfg.site_dir,
@@ -124,15 +143,11 @@ pub async fn start(cfg: Config) -> std::io::Result<SocketAddr> {
         jar: Mutex::new(jar),
         jar_file: cfg.jar_file,
         checked: Mutex::new(HashSet::new()),
+        port: addr.port(),
+        notify: cfg.notify,
+        latest: Mutex::new(None),
     });
-
     let app = Router::new().fallback(handle).with_state(bridge);
-    let listener = match tokio::net::TcpListener::bind(("127.0.0.1", cfg.port)).await {
-        Ok(l) => l,
-        // The usual port is taken (another copy, or another program): use any free one.
-        Err(_) => tokio::net::TcpListener::bind(("127.0.0.1", 0)).await?,
-    };
-    let addr = listener.local_addr()?;
     tokio::spawn(async move {
         let _ = axum::serve(listener, app).await;
     });
@@ -140,7 +155,13 @@ pub async fn start(cfg: Config) -> std::io::Result<SocketAddr> {
 }
 
 async fn handle(State(b): State<Arc<Bridge>>, req: Request) -> Response {
+    if !from_the_window(b.port, req.headers()) {
+        return (StatusCode::FORBIDDEN, "Only the NexoraGuru app can use this.").into_response();
+    }
     let path = req.uri().path().to_owned();
+    if let Some(what) = path.strip_prefix("/__nexora-app/") {
+        return app_route(b, what.to_owned(), req).await;
+    }
     if is_server_path(&path) {
         return if is_websocket(req.headers()) {
             ws_proxy(b, req).await
@@ -152,6 +173,124 @@ async fn handle(State(b): State<Arc<Bridge>>, req: Request) -> Response {
         return if is_page(&path) { page(b, req).await } else { file(b, req, &path).await };
     }
     proxy(b, req).await
+}
+
+/* ── who may use the bridge ───────────────────────────────────────────── */
+
+/// The bridge carries the person's NexoraGuru sign-in, so only the app's own
+/// window may use it. Any other web page open on this computer (in a browser)
+/// could otherwise send requests to 127.0.0.1 and ride on that sign-in:
+/// - the address must be this bridge's own (stops DNS rebinding),
+/// - a request that names where it comes from must come from the window,
+/// - browsers mark requests one site sends to another; those are refused.
+fn from_the_window(port: u16, h: &HeaderMap) -> bool {
+    let ours = |v: &str| v == format!("127.0.0.1:{port}") || v == format!("localhost:{port}");
+    let host_ok = h.get(header::HOST).and_then(|v| v.to_str().ok()).is_some_and(ours);
+    let origin_ok = match h.get(header::ORIGIN).and_then(|v| v.to_str().ok()) {
+        None => true,
+        Some(o) => o.strip_prefix("http://").is_some_and(ours),
+    };
+    let not_cross_site = h.get("sec-fetch-site").and_then(|v| v.to_str().ok()) != Some("cross-site");
+    host_ok && origin_ok && not_cross_site
+}
+
+/* ── the app's own helpers: version check, notifications, script ─────────── */
+
+async fn app_route(b: Arc<Bridge>, what: String, req: Request) -> Response {
+    match (req.method().clone(), what.as_str()) {
+        (Method::GET, "app.js") => {
+            let mut res = Response::new(Body::from(include_str!("app.js")));
+            res.headers_mut()
+                .insert(header::CONTENT_TYPE, HeaderValue::from_static("text/javascript; charset=utf-8"));
+            no_cache(res.headers_mut());
+            res
+        }
+        (Method::GET, "version") => {
+            let build = latest_build(&b).await;
+            let mut res = axum::Json(serde_json::json!({ "build": build })).into_response();
+            no_cache(res.headers_mut());
+            res
+        }
+        (Method::POST, "notify") => {
+            let Ok(body) = axum::body::to_bytes(req.into_body(), 16 * 1024).await else {
+                return StatusCode::PAYLOAD_TOO_LARGE.into_response();
+            };
+            let Ok(v) = serde_json::from_slice::<serde_json::Value>(&body) else {
+                return StatusCode::BAD_REQUEST.into_response();
+            };
+            let field = |k: &str, max: usize| v.get(k).and_then(|x| x.as_str()).unwrap_or("").chars().take(max).collect::<String>();
+            let title = field("title", 120);
+            if let (Some(notify), false) = (&b.notify, title.is_empty()) {
+                notify(title, field("body", 300));
+            }
+            StatusCode::NO_CONTENT.into_response()
+        }
+        _ => StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
+/// The site's newest version: asks the server at most once a minute.
+async fn latest_build(b: &Arc<Bridge>) -> Option<String> {
+    if let Ok(guard) = b.latest.lock() {
+        if let Some((build, at)) = guard.as_ref() {
+            if at.elapsed() < VERSION_EVERY {
+                return Some(build.clone());
+            }
+        }
+    }
+    let url = b.upstream.join("/").ok()?;
+    let rb = build_request(b, Method::GET, &url, &HeaderMap::new(), None);
+    let res = tokio::time::timeout(PAGE_WAIT, rb.send()).await.ok()?.ok()?;
+    keep_cookies(b, &url, res.headers());
+    let body = tokio::time::timeout(PAGE_WAIT, res.bytes()).await.ok()?.ok()?;
+    if !contains(&body, b"/assets/") {
+        // Not the app page (private-mode screen, an error): no version to compare.
+        return None;
+    }
+    let build = build_id(&body);
+    seen_build(b, &build);
+    Some(build)
+}
+
+fn seen_build(b: &Bridge, build: &str) {
+    if let Ok(mut guard) = b.latest.lock() {
+        *guard = Some((build.to_owned(), Instant::now()));
+    }
+}
+
+/// A short name for one version of the site: its page's script and style
+/// files, whose names change whenever their content does.
+fn build_id(index: &[u8]) -> String {
+    use std::hash::{Hash, Hasher};
+    let mut names = asset_names(index);
+    names.sort();
+    names.dedup();
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    names.hash(&mut h);
+    format!("{:016x}", h.finish())
+}
+
+/// The app's helper script and the page's version, put at the top of <head>
+/// so the script runs before the site's own code.
+fn inject(index: &[u8]) -> Bytes {
+    if !contains(index, b"/assets/") {
+        return Bytes::copy_from_slice(index);
+    }
+    let tag = format!(
+        "<meta name=\"nexora-build\" content=\"{}\"><script src=\"/__nexora-app/app.js\" defer></script>",
+        build_id(index)
+    );
+    let lower = index.to_ascii_lowercase();
+    match lower.windows(5).position(|w| w == b"<head").and_then(|i| lower[i..].iter().position(|&c| c == b'>').map(|j| i + j + 1)) {
+        Some(at) => {
+            let mut out = Vec::with_capacity(index.len() + tag.len());
+            out.extend_from_slice(&index[..at]);
+            out.extend_from_slice(tag.as_bytes());
+            out.extend_from_slice(&index[at..]);
+            Bytes::from(out)
+        }
+        None => Bytes::copy_from_slice(index),
+    }
 }
 
 /* ── pages and files ──────────────────────────────────────────────────── */
@@ -194,6 +333,7 @@ async fn page(b: Arc<Bridge>, req: Request) -> Response {
     // and when it is a new version of the site, fetch all of that version's
     // files in the background so every screen also works offline.
     if contains(&body, b"/assets/") {
+        seen_build(&b, &build_id(&body));
         let saved = b.cache_dir.join("index.html");
         let changed = tokio::fs::read(&saved).await.map_or(true, |old| old != body);
         if changed {
@@ -201,7 +341,7 @@ async fn page(b: Arc<Bridge>, req: Request) -> Response {
             tokio::spawn(fetch_whole_build(b.clone(), body.clone()));
         }
     }
-    let mut out = html_response(body);
+    let mut out = html_response(inject(&body));
     if let Some(v) = csp.and_then(|v| clean_csp(&v)) {
         out.headers_mut().insert(header::CONTENT_SECURITY_POLICY, v);
     }
@@ -281,7 +421,7 @@ fn contains(hay: &[u8], needle: &[u8]) -> bool {
 async fn saved_page(b: &Bridge) -> Response {
     for dir in [&b.cache_dir, &b.site_dir] {
         if let Ok(bytes) = tokio::fs::read(dir.join("index.html")).await {
-            return html_response(Bytes::from(bytes));
+            return html_response(inject(&bytes));
         }
     }
     (StatusCode::INTERNAL_SERVER_ERROR, "The app's pages are missing. Please reinstall NexoraGuru.").into_response()
