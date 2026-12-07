@@ -233,9 +233,17 @@
     color: var(--color-text-primary);
     background: var(--color-bg-surface-2);
   }
-  .gnav-tab[aria-current='page'],
-  .gnav-more.is-within,
-  .gnav-more[data-popup-open] {
+  /* a soft fade on an edge that has more tabs past it */
+  .gnav-row[data-fade='right'] {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  .gnav-row[data-fade='left'] {
+    mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+  }
+  .gnav-row[data-fade='both'] {
+    mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  }
+  .gnav-tab[aria-current='page'] {
     color: var(--color-text-primary);
     background: var(--color-bg-surface-2);
   }

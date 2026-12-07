@@ -20,13 +20,13 @@ import { Icon } from '@/components/icon/Icon'
 import { SearchInput } from '@/components/ui'
 import { GATE_ROUTES } from '@/gate/api'
 import { GateShell } from '@/gate/shell/GateShell'
-import { bankExams, useGateExam } from '@/gate/shell/examStore'
+import { GATE_EXAMS, bankExams, useGateExam } from '@/gate/shell/examStore'
 import { useGateMeta, useGateSummary, useTopicCounts } from '@/gate/shell/useGateData'
 import { practiceLink, testLink } from '@/gate/shell/links'
 import { useSubjects } from '@/gate/insights/subjects'
 import { Segmented } from '@/gate/insights/ui'
 import { fmtTime } from '@/gate/insights/format'
-import { MIN_SUBJECT, MIN_TOPIC, STANDING_LABEL, progressByPaper, reasonOf, rightShare, standingOf, type Standing } from '@/gate/insights/report'
+import { MIN_SUBJECT, MIN_TOPIC, STANDING_LABEL, paperOf, progressByPaper, reasonOf, rightShare, standingOf, type Standing } from '@/gate/insights/report'
 import { useGateProgress } from '@/gate/progress'
 import type { GatePaper } from '@/gate/types'
 import '@/gate/insights/pyqs.css'
@@ -63,20 +63,25 @@ function AccuracyBar({ value, label }: { value: number | null; label: string }) 
 function Shortcuts() {
   const progress = useGateProgress()
   const [exam] = useGateExam()
+  const meta = useGateMeta()
   const counts = useMemo(() => {
+    // Count only this exam's questions (CSE and IT, or DA), like the lists the links open.
+    const exams = bankExams(exam)
+    const paperIds = (meta.data?.papers ?? []).filter((p) => exams.includes(p.exam)).map((p) => p.id)
     let wrong = 0
     let saved = 0
     let due = 0
     let tried = 0
     const today = new Date().toISOString().slice(0, 10)
-    for (const p of Object.values(progress)) {
+    for (const [id, p] of Object.entries(progress)) {
+      if (!paperOf(id, paperIds)) continue
       if (p.attempts) tried++
       if (p.outcome === 'wrong' || p.outcome === 'revealed' || p.outcome === 'partial') wrong++
       if (p.bookmarked) saved++
       if (p.review?.due && p.review.due <= today) due++
     }
     return { wrong, saved, due, tried }
-  }, [progress])
+  }, [progress, meta.data, exam])
   const items: { label: string; hint: string; to: string; count?: number; icon: 'sparkles' | 'x' | 'bookmark' | 'brain' }[] = [
     { label: 'Not tried yet', hint: 'Fresh questions only', to: practiceLink({ exam, status: 'unseen' }), icon: 'sparkles' },
     { label: 'Got wrong', hint: 'Fix your mistakes', to: practiceLink({ exam, status: 'wrong' }), count: counts.wrong, icon: 'x' },
@@ -192,7 +197,7 @@ function decadeOf(y: number) {
 }
 
 function ByPaper() {
-  const [exam] = useGateExam()
+  const [exam, setExam] = useGateExam()
   const meta = useGateMeta()
   const progress = useGateProgress()
   const papers = useMemo(() => {
@@ -210,8 +215,22 @@ function ByPaper() {
   }, [papers])
 
   if (!papers.length) return <p className="pq-empty">Loading papers…</p>
+  const years = papers.map((p) => p.year)
+  const other = GATE_EXAMS.find((x) => x.id !== exam)!
+  const otherYears = (meta.data?.papers ?? []).filter((p) => bankExams(other.id).includes(p.exam)).map((p) => p.year)
+  const otherSpan = otherYears.length ? ` (${Math.min(...otherYears)}–${Math.max(...otherYears)})` : ''
   return (
     <div className="grid gap-8">
+      {/* Which exam's papers these are, and the way to the other exam's. */}
+      <p className="pq-exam-line">
+        <span>
+          {papers.length} GATE {exam === 'DA' ? 'DA' : 'CSE and IT'} papers, {Math.min(...years)}–{Math.max(...years)}
+          {exam === 'DA' ? ' (the DA paper began in 2024).' : '.'}
+        </span>
+        <button type="button" className="gp-link font-medium" onClick={() => setExam(other.id)}>
+          Show {other.id === 'CSE' ? 'CSE and IT' : 'DA'} papers{otherSpan} →
+        </button>
+      </p>
       {groups.map(([decade, list]) => (
         <section key={decade} aria-labelledby={`pq-${decade}`}>
           <h2 id={`pq-${decade}`} className="pq-decade">
@@ -324,7 +343,7 @@ export default function GatePyqsPage() {
   const total = facets.data?.total
   const subtitle =
     total && years.length
-      ? `${n(total)} questions from ${papers.length} papers, ${Math.min(...years)}–${Math.max(...years)}. Pick a way in.`
+      ? `${n(total)} questions from ${papers.length} GATE ${exam === 'DA' ? 'DA' : 'CSE and IT'} papers, ${Math.min(...years)}–${Math.max(...years)}. Pick a way in.`
       : 'Every past GATE question, with checked solutions. Pick a way in.'
 
   const search = (e: FormEvent) => {
