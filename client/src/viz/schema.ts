@@ -43,7 +43,7 @@ export type VizLayout = (typeof VIZ_LAYOUTS)[number]
 /** Default width (CSS px) below which a scene with a `narrow` canvas switches to it. */
 export const VIZ_NARROW_BELOW = 560
 /** Properties an element's `narrow` override may change: geometry and text size only, never content. */
-export const VIZ_LAYOUT_KEYS = ['x', 'y', 'w', 'h', 'cx', 'cy', 'r', 'r0', 'start', 'end', 'cell', 'cellW', 'cellH', 'size', 'points', 'from', 'to', 'curve', 'anchor', 'angle', 'lineH', 'cap'] as const
+export const VIZ_LAYOUT_KEYS = ['x', 'y', 'w', 'h', 'cx', 'cy', 'r', 'r0', 'start', 'end', 'cell', 'cellW', 'cellH', 'size', 'points', 'from', 'to', 'curve', 'anchor', 'angle', 'lineH', 'cap', 'colW'] as const
 
 export type VizPoint = [number, number]
 /** An arrow end: a point, or the id of an element (snaps to its outline). */
@@ -119,6 +119,8 @@ export interface VizTable extends Common {
   cellW: number
   cellH: number
   rows: string[][]
+  /** One width per column, when they differ (else every column is cellW). */
+  colW?: number[]
   /** First row is a header. */
   header?: boolean
   highlight?: VizCell[]
@@ -395,6 +397,7 @@ const FIELDS: Record<VizElementType, { required: string[]; props: Record<string,
       y: num(),
       cellW: num(4),
       cellH: num(4),
+      colW: (v) => (Array.isArray(v) && v.length >= 1 && v.length <= 20 && v.every((w) => typeof w === 'number' && w >= 4 && w <= 2000) ? null : 'must be 1–20 column widths'),
       rows: (v) =>
         Array.isArray(v) && v.length >= 1 && v.length <= 40 && v.every((r) => Array.isArray(r) && r.length <= 20 && r.every((c) => typeof c === 'string' && c.length <= 40))
           ? null

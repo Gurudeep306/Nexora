@@ -48,6 +48,13 @@ interface Box {
   h: number
 }
 
+/** Where a table's column c starts, from its left edge (columns may differ in width). */
+const colLeft = (el: { cellW: number; colW?: number[] }, c: number) => {
+  let x = 0
+  for (let i = 0; i < c; i++) x += el.colW?.[i] ?? el.cellW
+  return x
+}
+
 /** Outline box of an element (for arrow snapping). A `loop` resolves through its target. */
 function bounds(el: VizElement, byId?: Map<string, VizElement>): Box | { cx: number; cy: number; r: number } | null {
   if (el.type === 'loop' && byId) {
@@ -71,7 +78,10 @@ function bounds(el: VizElement, byId?: Map<string, VizElement>): Box | { cx: num
       return { x: el.x, y: el.y, w: c * el.bits.length, h: c }
     }
     case 'table':
-      return { x: el.x, y: el.y, w: el.cellW * Math.max(...el.rows.map((r) => r.length)), h: el.cellH * el.rows.length }
+    {
+      const n = Math.max(...el.rows.map((r) => r.length))
+      return { x: el.x, y: el.y, w: colLeft(el, n), h: el.cellH * el.rows.length }
+    }
     case 'grid':
       return { x: el.x, y: el.y, w: el.cell * el.cols, h: el.cell * el.rows }
     case 'text':
@@ -290,16 +300,35 @@ function wrapLines(t: SVGTextElement, text: string, fs: number, bold: boolean, m
   return lines.length > 1 && lines.length <= Math.min(3, room) ? lines.join('\n') : null
 }
 
+/**
+  When a label given room (maxW) is too wide: wrap at word breaks if there is
+  height for it; else shrink, never below the readable floor nor 70% of its
+  size; else cut it with an ellipsis (the whole text stays as a tooltip).
+*/
+function fitLabel(t: SVGTextElement, text: string, fs: number, floor: number, bold: boolean, maxW: number, maxH?: number): { text: string; fs?: number; full?: string } | null {
+  const wrapped = wrapLines(t, text, fs, bold, maxW, maxH)
+  if (wrapped) return { text: wrapped }
+  const font = (f: number) => `${bold ? 700 : 400} ${f}px ${familyOf(t)}`
+  const w = textWidth(font(fs), text)
+  if (w === null || w <= maxW) return null
+  const least = Math.max(floor, fs * 0.7)
+  const shrink = Math.floor(((fs * maxW) / w) * 10) / 10
+  if (shrink >= least) return { text, fs: shrink }
+  let cut = text
+  while (cut.length > 1 && (textWidth(font(least), `${cut}…`) ?? 0) > maxW) cut = cut.slice(0, -1)
+  return { text: `${cut.trimEnd()}…`, fs: least, full: text }
+}
+
 function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', maxW, maxH }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal'; anchor?: 'start' | 'middle' | 'end'; maxW?: number; maxH?: number }) {
   const { minFs } = useContext(FitCtx)
   const ref = useRef<SVGTextElement>(null)
-  const [wrapped, setWrapped] = useState<string | null>(null)
+  const [fit, setFit] = useState<{ text: string; fs?: number; full?: string } | null>(null)
   useLayoutEffect(() => {
     const t = ref.current
-    if (!t || !maxW || maxW <= 0 || text.includes('\n')) return setWrapped(null)
-    setWrapped(wrapLines(t, text, Math.max(size, minFs), weight === 'bold', maxW, maxH))
+    if (!t || !maxW || maxW <= 0 || text.includes('\n')) return setFit(null)
+    setFit(fitLabel(t, text, Math.max(size, minFs), minFs, weight === 'bold', maxW, maxH))
   }, [text, maxW, maxH, minFs, size, mono, weight])
-  const shown = wrapped ?? text
+  const shown = fit?.text ?? text
   return (
     <text
       ref={ref}
@@ -308,10 +337,11 @@ function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', 
       textAnchor={anchor}
       dominantBaseline="central"
       className={mono ? 'nxv-mono' : 'nxv-hand'}
-      style={fz(size)}
+      style={fit?.fs ? { fontSize: `${fit.fs}px` } : fz(size)}
       fontWeight={weight === 'bold' ? 700 : undefined}
       fill={color}
     >
+      {fit?.full && <title>{fit.full}</title>}
       {shown.includes('\n')
         ? // A label written on two (or more) lines: stacked, the block centred where one line would sit.
           shown.split('\n').map((line, i, all) => (
@@ -385,6 +415,69 @@ const back = (p: [number, number], from: [number, number], by: number): [number,
   const dy = p[1] - from[1]
   const L = Math.hypot(dx, dy) || 1
   return [p[0] - (dx / L) * by, p[1] - (dy / L) * by]
+}
+
+/**
+  A code listing. Long lines shrink to fit the panel (never below the readable
+  floor nor 70% of the size); anything still too long is clipped at the
+  panel's edge instead of running under the shapes beside it.
+*/
+function CodeBlock({ el, stroke }: { el: VizCode; stroke: string }) {
+  const { minFs } = useContext(FitCtx)
+  const id = useId()
+  const lines = useRef<SVGGElement>(null)
+  const [fit, setFit] = useState<number | null>(null)
+  const H = codeHeight(el)
+  const fs = el.size ?? Math.min(14, el.lineH * 0.6)
+  const gutter = el.numbers === false ? 10 : fs * 2.4
+  const room = el.w - gutter - 10
+  useLayoutEffect(() => {
+    const g = lines.current
+    if (!g) return
+    const shown = Math.max(fs, minFs)
+    let widest = 0
+    for (const t of g.querySelectorAll<SVGTextElement>('text[data-code]')) widest = Math.max(widest, t.getComputedTextLength() * (shown / (fit ?? shown)))
+    if (widest <= room) return setFit(null)
+    setFit(Math.max(minFs, fs * 0.7, Math.floor(((shown * room) / widest) * 10) / 10))
+  }, [el.lines, room, fs, minFs]) // eslint-disable-line react-hooks/exhaustive-deps
+  const marks = new Set(el.marks ?? [])
+  const cur = el.current
+  const clip = `nxv-code${id.replace(/:/g, '')}`
+  return (
+    <>
+      <rect className="nm-tray" x={el.x} y={el.y} width={el.w} height={H} rx={10} />
+      <clipPath id={clip}>
+        <rect x={el.x} y={el.y} width={el.w - 6} height={H} />
+      </clipPath>
+      {[...marks].map((m) => (
+        <rect key={`m${m}`} x={el.x + 2} y={el.y + CODE_PAD + m * el.lineH} width={el.w - 4} height={el.lineH} rx={4} fill={wash('info')} />
+      ))}
+      {cur !== undefined && (
+        <g className="nxv-move" style={{ transform: `translate(0px, ${cur * el.lineH}px)` }}>
+          <rect x={el.x + 2} y={el.y + CODE_PAD} width={el.w - 4} height={el.lineH} rx={4} fill={wash('accent', true)} />
+          <rect x={el.x + 2} y={el.y + CODE_PAD} width={3} height={el.lineH} rx={1.5} fill={TONE.accent} />
+        </g>
+      )}
+      <g ref={lines} clipPath={`url(#${clip})`}>
+        {el.lines.map((ln, i) => {
+          const y = el.y + CODE_PAD + i * el.lineH + el.lineH / 2
+          const now = cur !== undefined && Math.round(cur) === i
+          return (
+            <g key={i}>
+              {el.numbers !== false && (
+                <text x={el.x + gutter - 8} y={y} textAnchor="end" dominantBaseline="central" className="nxv-mono" style={fz(Math.max(13, fs - 2))} fill="var(--color-text-muted)">
+                  {i + 1}
+                </text>
+              )}
+              <text data-code="" x={el.x + gutter} y={y} dominantBaseline="central" className="nxv-mono" fill={now || !el.tone || el.tone === 'ink' ? TEXT : stroke} fontWeight={now ? 700 : undefined} style={{ ...(fit ? { fontSize: `${fit}px` } : fz(fs)), whiteSpace: 'pre' }} xmlSpace="preserve">
+                {ln}
+              </text>
+            </g>
+          )
+        })}
+      </g>
+    </>
+  )
 }
 
 /**
@@ -537,15 +630,16 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
         <>
           {el.rows.map((row, r) =>
             row.map((cell, c) => {
-              const x = el.x + c * el.cellW
+              const x = el.x + colLeft(el, c)
+              const cw = el.colW?.[c] ?? el.cellW
               const y = el.y + r * el.cellH
               const head = el.header && r === 0
               const on = hi.has(`${r},${c}`)
               return (
                 <g key={`${r}-${c}`}>
                   {/* Solid tiles with a small gap; the header row is words only. */}
-                  {!head && <Face x={x + g / 2} y={y + g / 2} w={el.cellW - g} h={el.cellH - g} t={on ? 'active' : t} rx={6} />}
-                  <Label x={x + el.cellW / 2} y={y + el.cellH / 2} text={cell} mono={el.mono} size={14} color={head ? 'var(--color-text-secondary)' : text} weight={head ? 'bold' : 'normal'} />
+                  {!head && <Face x={x + g / 2} y={y + g / 2} w={cw - g} h={el.cellH - g} t={on ? 'active' : t} rx={6} />}
+                  <Label x={x + cw / 2} y={y + el.cellH / 2} text={cell} mono={el.mono} size={14} color={head ? 'var(--color-text-secondary)' : text} weight={head ? 'bold' : 'normal'} maxW={cw - 10} maxH={el.cellH - 4} />
                 </g>
               )
             }),
@@ -677,43 +771,8 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
         </>
       )
     }
-    case 'code': {
-      const H = codeHeight(el)
-      const fs = el.size ?? Math.min(14, el.lineH * 0.6)
-      const gutter = el.numbers === false ? 10 : fs * 2.4
-      const marks = new Set(el.marks ?? [])
-      const cur = el.current
-      return (
-        <>
-          <rect className="nm-tray" x={el.x} y={el.y} width={el.w} height={H} rx={10} />
-          {[...marks].map((m) => (
-            <rect key={`m${m}`} x={el.x + 2} y={el.y + CODE_PAD + m * el.lineH} width={el.w - 4} height={el.lineH} rx={4} fill={wash('info')} />
-          ))}
-          {cur !== undefined && (
-            <g className="nxv-move" style={{ transform: `translate(0px, ${cur * el.lineH}px)` }}>
-              <rect x={el.x + 2} y={el.y + CODE_PAD} width={el.w - 4} height={el.lineH} rx={4} fill={wash('accent', true)} />
-              <rect x={el.x + 2} y={el.y + CODE_PAD} width={3} height={el.lineH} rx={1.5} fill={TONE.accent} />
-            </g>
-          )}
-          {el.lines.map((ln, i) => {
-            const y = el.y + CODE_PAD + i * el.lineH + el.lineH / 2
-            const now = cur !== undefined && Math.round(cur) === i
-            return (
-              <g key={i}>
-                {el.numbers !== false && (
-                  <text x={el.x + gutter - 8} y={y} textAnchor="end" dominantBaseline="central" className="nxv-mono" style={fz(Math.max(13, fs - 2))} fill="var(--color-text-muted)">
-                    {i + 1}
-                  </text>
-                )}
-                <text x={el.x + gutter} y={y} dominantBaseline="central" className="nxv-mono" fill={now || !el.tone || el.tone === 'ink' ? TEXT : stroke} fontWeight={now ? 700 : undefined} style={{ ...fz(fs), whiteSpace: 'pre' }} xmlSpace="preserve">
-                  {ln}
-                </text>
-              </g>
-            )
-          })}
-        </>
-      )
-    }
+    case 'code':
+      return <CodeBlock el={el} stroke={stroke} />
     case 'chart': {
       const n = el.bars.length
       const max = el.max !== undefined && el.max > 0 ? el.max : Math.max(1e-9, ...el.bars.map((b) => b.value))

@@ -5,7 +5,7 @@
  "height": 274,
  "narrow": {
   "width": 340,
-  "height": 274,
+  "height": 340,
   "below": 560
  },
  "intro": "GATE 2001: the one fundamental reason user-mode code needs the software-interrupt (trap) mechanism.",
@@ -28,8 +28,19 @@
    "mono": true,
    "narrow": {
     "x": 10,
-    "cellW": 106.6667
-   }
+    "cellW": 106.6667,
+    "colW": [
+     42,
+     198,
+     80
+    ],
+    "cellH": 46
+   },
+   "colW": [
+    70,
+    380,
+    150
+   ]
   },
   {
    "id": "note",
@@ -43,7 +54,8 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 11,
+    "y": 316
    }
   }
  ],
