@@ -4,9 +4,9 @@
   from the layout and router; this file only paints.
 */
 import { memo } from 'react'
-import { FONT, textWidth, type FrameLayout, type Rect } from './layout.ts'
+import { FONT, textWidth, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
-import { dataCell, dotY, refCell, type DrawBlock, type DrawTag, type DrawWire, type Picture } from './choreo.ts'
+import { dataCell, dotY, refCell, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
 
 const show = (v: string | number | null) => (v === null ? '' : String(v))
 
@@ -167,6 +167,30 @@ function Gate({ d }: { d: DrawBlock }) {
   )
 }
 
+/** Several keys side by side in one node (a B-tree node). */
+function Keys({ d }: { d: DrawBlock }) {
+  const keys = d.block.fields.filter((f) => !f.ref)
+  const was = d.was?.fields.filter((f) => !f.ref)
+  const kw = d.w / Math.max(1, keys.length)
+  return (
+    <>
+      <Face w={d.w} h={d.h} rx={10} />
+      {keys.map((f, i) => (
+        <g key={f.key}>
+          {i > 0 && <path className="nm-divider" d={`M${i * kw},6V${d.h - 6}`} />}
+          <Value now={show(f.value)} was={was?.[i] ? show(was[i].value) : undefined} k={d.swap} x={i * kw + kw / 2} y={d.h / 2} w={kw - 8} />
+        </g>
+      ))}
+      {d.glow > 0.01 && <rect className="nm-glow" x={-2} y={-2} width={d.w + 4} height={d.h + 4} rx={12} style={{ opacity: d.glow }} />}
+    </>
+  )
+}
+
+/** A point on a number line. */
+function Dot({ d }: { d: DrawBlock }) {
+  return <circle className="nm-face nm-dot" cx={d.w / 2} cy={d.h / 2} r={d.w / 2 - 1} />
+}
+
 function Bar({ d }: { d: DrawBlock }) {
   const f = d.block.fields[0]
   return (
@@ -192,7 +216,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: { d: DrawBlock; 
   return (
     <g transform={tf} opacity={d.opacity} data-id={b.id}>
       <g className="nm-block" data-tone={b.tone}>
-        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : <Cell d={d} />}
+        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : <Cell d={d} />}
       </g>
       {cap && (
         <text className="nm-caption" x={cap.x} y={cap.y} textAnchor="middle">
@@ -218,7 +242,7 @@ function WireView({ w }: { w: DrawWire }) {
   return (
     <g opacity={w.opacity} data-wire={w.id}>
       <path className="nm-wire-halo" d={toD(pts)} />
-      <path className="nm-wire" data-tone={w.tone} d={toD(pts)} />
+      <path className="nm-wire" data-tone={w.tone} data-dashed={w.dashed || undefined} d={toD(pts)} />
       {w.directed && <path className="nm-head" data-tone={w.tone} d={headPath(tip.p, tip.a)} />}
       {w.junction && w.drawn >= 1 && <circle className="nm-head" data-tone={w.tone} cx={w.junction[0]} cy={w.junction[1]} r={3.6} />}
       {showLabel && (
@@ -263,6 +287,73 @@ function TagView({ t }: { t: DrawTag }) {
   )
 }
 
+/** Outline of a zone with some sides left open: closed sides only, rounded where two closed sides meet. */
+function openEdge(z: { x: number; y: number; w: number; h: number }, open: Set<string>, r: number) {
+  const x0 = z.x - (open.has('left') ? 10 : 0)
+  const x1 = z.x + z.w + (open.has('right') ? 10 : 0)
+  const y0 = z.y - (open.has('top') ? 10 : 0)
+  const y1 = z.y + z.h + (open.has('bottom') ? 10 : 0)
+  const T = !open.has('top')
+  const R = !open.has('right')
+  const B = !open.has('bottom')
+  const Lf = !open.has('left')
+  const d: string[] = []
+  if (T) d.push(`M${Lf ? x0 + r : x0},${y0}H${R ? x1 - r : x1}`)
+  if (T && R) d.push(`Q${x1},${y0} ${x1},${y0 + r}`)
+  if (R) d.push(`${T ? '' : `M${x1},${y0}`}V${B ? y1 - r : y1}`)
+  if (R && B) d.push(`Q${x1},${y1} ${x1 - r},${y1}`)
+  if (B) d.push(`${R ? '' : `M${x1},${y1}`}H${Lf ? x0 + r : x0}`)
+  if (B && Lf) d.push(`Q${x0},${y1} ${x0},${y1 - r}`)
+  if (Lf) d.push(`${B ? '' : `M${x0},${y1}`}V${T ? y0 + r : y0}`)
+  if (Lf && T) d.push(`Q${x0},${y0} ${x0 + r},${y0}`)
+  return d.join('')
+}
+
+/** A Venn region shaded exactly: inside its sets, outside the others. */
+function VennShade({ z, shapes }: { z: DrawZone; shapes: LayoutShape[] }) {
+  const sets = shapes.filter((c) => c.kind === 'set' && c.id.startsWith(z.id.slice(0, z.id.lastIndexOf('-z'))))
+  const key = z.id.replace(/[^\w-]/g, '_')
+  const ids = sets.map((c) => c.id.slice(c.id.lastIndexOf('-') + 1))
+  const inside = sets.filter((_, i) => z.venn!.includes(ids[i]))
+  const outside = sets.filter((_, i) => !z.venn!.includes(ids[i]))
+  const outsideAll = z.venn === '-'
+  return (
+    <>
+      <defs>
+        <mask id={`m-${key}`}>
+          <rect x={z.x} y={z.y} width={z.w} height={z.h} fill={outsideAll || !inside.length ? 'white' : 'black'} />
+          {!outsideAll && inside.length > 0 && <rect x={z.x} y={z.y} width={z.w} height={z.h} fill="white" clipPath={`url(#c-${key}-0)`} />}
+          {(outsideAll ? sets : outside).map((c) => (
+            <circle key={c.id} cx={c.cx} cy={c.cy} r={c.r} fill="black" />
+          ))}
+        </mask>
+        {inside.map((c, i) => (
+          <clipPath key={c.id} id={`c-${key}-${i}`} clipPath={i + 1 < inside.length ? `url(#c-${key}-${i + 1})` : undefined}>
+            <circle cx={c.cx} cy={c.cy} r={c.r} />
+          </clipPath>
+        ))}
+      </defs>
+      <rect className="nm-zone-fill" x={z.x} y={z.y} width={z.w} height={z.h} mask={`url(#m-${key})`} />
+    </>
+  )
+}
+
+function LineView({ l, opacity }: { l: LayoutLine; opacity: number }) {
+  const a = Math.atan2(l.y2 - l.y1, l.x2 - l.x1)
+  const len = Math.hypot(l.x2 - l.x1, l.y2 - l.y1)
+  const cut = l.head ? Math.min(len, HEAD_LEN - 1) : 0
+  const ex = l.x2 - Math.cos(a) * cut
+  const ey = l.y2 - Math.sin(a) * cut
+  return (
+    <g className={`nm-line nm-line-${l.kind}`} data-tone={l.tone} opacity={opacity}>
+      {l.kind === 'msg' && <path className="nm-wire-halo" d={`M${l.x1},${l.y1}L${ex},${ey}`} />}
+      <path className="nm-line-path" d={`M${l.x1},${l.y1}L${ex},${ey}`} />
+      {l.head && <path className="nm-head" data-tone={l.tone} d={headPath([l.x2, l.y2], a)} />}
+      {l.lost && <path className="nm-lost" d={`M${l.x2 - 6},${l.y2 - 6}L${l.x2 + 6},${l.y2 + 6}M${l.x2 + 6},${l.y2 - 6}L${l.x2 - 6},${l.y2 + 6}`} />}
+    </g>
+  )
+}
+
 export interface StageProps {
   pic: Picture
   /** The camera: the union of every frame's bounds, so nothing jumps. */
@@ -280,8 +371,17 @@ export function Stage({ pic, view, label }: StageProps) {
       {L.trays.map((t) => (
         <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={12} />
       ))}
+      {L.shapes.filter((c) => c.kind === 'set').map((c) => (
+        <circle key={c.id} className="nm-set" cx={c.cx} cy={c.cy} r={c.r} opacity={pic.fresh.has(c.id) ? pic.fade : 1} />
+      ))}
+      {L.lines.map((l) => (
+        <LineView key={l.id} l={l} opacity={pic.fresh.has(l.id) ? pic.fade : 1} />
+      ))}
+      {L.shapes.filter((c) => c.kind === 'end').map((c) => (
+        <circle key={c.id} className="nm-end" data-tone={c.tone} data-hollow={c.hollow || undefined} cx={c.cx} cy={c.cy} r={c.r} opacity={pic.fresh.has(c.id) ? pic.fade : 1} />
+      ))}
       {L.marks.map((k) => (
-        <text key={k.id} className="nm-mark" x={k.x} y={k.y} textAnchor={k.anchor}>
+        <text key={k.id} className={k.big ? 'nm-mark nm-mark-big' : k.sans ? 'nm-mark nm-mark-sans' : 'nm-mark'} data-tone={k.tone} x={k.x} y={k.y} textAnchor={k.anchor} opacity={pic.fresh.has(k.id) ? pic.fade : 1}>
           {k.text}
         </text>
       ))}
@@ -309,27 +409,19 @@ export function Stage({ pic, view, label }: StageProps) {
         <WireView key={w.id + (w.drawn < 1 ? '~' : '')} w={w} />
       ))}
       {pic.zones.map((z) => {
-        // An open side (a group wrapping round the map's edge) runs past the edge without a line.
         const r = 12
-        const x0 = z.open === 'left' ? z.x - 10 : z.x
-        const x1 = z.open === 'right' ? z.x + z.w + 10 : z.x + z.w
-        const y0 = z.y
-        const y1 = z.y + z.h
-        const edge =
-          z.open === 'right'
-            ? `M${x1},${y0}H${x0 + r}Q${x0},${y0} ${x0},${y0 + r}V${y1 - r}Q${x0},${y1} ${x0 + r},${y1}H${x1}`
-            : z.open === 'left'
-              ? `M${x0},${y0}H${x1 - r}Q${x1},${y0} ${x1},${y0 + r}V${y1 - r}Q${x1},${y1} ${x1 - r},${y1}H${x0}`
-              : ''
+        const open = new Set(z.open ?? [])
         return (
           <g key={z.id} className="nm-zone" data-tone={z.tone} opacity={z.opacity}>
-            {edge ? (
+            {z.venn ? (
+              <VennShade z={z} shapes={L.shapes} />
+            ) : open.size ? (
               <>
-                <rect className="nm-zone-fill" x={x0} y={y0} width={x1 - x0} height={y1 - y0} rx={z.open ? 0 : r} />
-                <path className="nm-zone-line" d={edge} />
+                <rect className="nm-zone-fill" x={z.x - (open.has('left') ? 10 : 0)} y={z.y - (open.has('top') ? 10 : 0)} width={z.w + (open.has('left') ? 10 : 0) + (open.has('right') ? 10 : 0)} height={z.h + (open.has('top') ? 10 : 0) + (open.has('bottom') ? 10 : 0)} />
+                <path className="nm-zone-line" d={openEdge(z, open, r)} />
               </>
             ) : (
-              <rect className="nm-zone-fill nm-zone-line" x={z.x} y={z.y} width={z.w} height={z.h} rx={r} />
+              <rect className="nm-zone-fill nm-zone-line" x={z.x} y={z.y} width={z.w} height={z.h} rx={Math.min(r, z.h / 2)} />
             )}
             {z.label && z.legend && (
               <g transform={`translate(${z.legend[0]} ${z.legend[1]})`}>

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react'
 import { Inline } from '@/learn/md'
 import type { Frame } from '../types'
@@ -10,6 +10,8 @@ import { BarsScene, EquationScene, NumberLineScene, VennScene } from './math'
 import { CircuitScene, CodeScene } from './code'
 import { Pop } from './common'
 import './scenes.css'
+import { MotionStage } from '@/motion/MotionStage'
+import { gateDrawable, gateFrame } from '@/motion/adapt/gate'
 
 const KIND_LABELS: Record<Frame['kind'], string> = {
   array: 'Array',
@@ -111,8 +113,30 @@ function Vars({ vars }: { vars: Record<string, string | number> }) {
   )
 }
 
-export function FrameView({ frame, nested }: { frame: Frame; nested?: boolean }) {
-  const hasVars = Boolean(frame.vars && Object.keys(frame.vars).length > 0)
+/**
+ * The steps around `index` that the same picture runs through (consecutive
+ * frames of one kind), converted for Nexora Motion. They share one camera, so
+ * nothing jumps while the solution steps through them.
+ */
+function useMotionRun(frames: (Frame | null)[], index: number) {
+  return useMemo(() => {
+    const at = frames[index]
+    if (!at || !gateDrawable(at)) return null
+    let a = index
+    let b = index
+    const same = (f: Frame | null) => !!f && f.kind === at.kind && gateDrawable(f)
+    while (a > 0 && (same(frames[a - 1]) || frames[a - 1] === at)) a--
+    while (b < frames.length - 1 && (same(frames[b + 1]) || frames[b + 1] === at)) b++
+    const list = frames.slice(a, b + 1).map((f) => gateFrame(f!)!)
+    return { list, i: index - a }
+  }, [frames, index])
+}
+
+export function FrameView({ frame, nested, frames, index = 0 }: { frame: Frame; nested?: boolean; frames?: (Frame | null)[]; index?: number }) {
+  const run = useMotionRun(frames ?? [frame], frames ? index : 0)
+  const extra = run?.list[run.i]?.vars ?? {}
+  const vars = { ...(frame.vars ?? {}), ...extra }
+  const hasVars = Object.keys(vars).length > 0
   const hasFooter = hasVars || Boolean(frame.caption)
   const showHeader = Boolean(frame.title) || (!nested && frame.kind !== 'panels')
 
@@ -125,11 +149,11 @@ export function FrameView({ frame, nested }: { frame: Frame; nested?: boolean })
         </div>
       )}
       <div className="sc-body">
-        <Body f={frame} />
+        {run ? <MotionStage frames={run.list} index={run.i} label={`${frame.title ?? KIND_LABELS[frame.kind]}: step ${index + 1}`} /> : <Body f={frame} />}
       </div>
       {hasFooter && (
         <div className="sc-footer">
-          {hasVars && frame.vars && <Vars vars={frame.vars} />}
+          {hasVars && <Vars vars={vars} />}
           {frame.caption && (
             <div className="sc-caption">
               <Inline text={frame.caption} />
@@ -146,7 +170,7 @@ export function FrameView({ frame, nested }: { frame: Frame; nested?: boolean })
  * other (stable ids glide, colours cross-fade), a change of kind cross-fades
  * the whole canvas. Honours prefers-reduced-motion.
  */
-export function SceneCanvas({ frame }: { frame: Frame }) {
+export function SceneCanvas({ frame, frames, index }: { frame: Frame; frames?: (Frame | null)[]; index?: number }) {
   const id = useId()
   return (
     <MotionConfig reducedMotion="user">
@@ -160,7 +184,7 @@ export function SceneCanvas({ frame }: { frame: Frame }) {
             transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
             className="@container min-w-0"
           >
-            <FrameView frame={frame} />
+            <FrameView frame={frame} frames={frames} index={index} />
           </motion.div>
         </AnimatePresence>
       </LayoutGroup>

@@ -11,7 +11,10 @@
 */
 
 /** What a block's colour means. Colour is only ever state (docs/ui/premium.md). */
-export type Tone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted'
+export type Tone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted' | 'cat1' | 'cat2' | 'cat3'
+
+/** A side of a box. */
+export type Side = 'left' | 'right' | 'top' | 'bottom'
 
 /** One compartment of a block: a value, or a reference to another block. */
 export interface Field {
@@ -27,7 +30,8 @@ export interface Field {
   tone?: Tone
 }
 
-export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate'
+/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis. */
+export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot'
 
 /** Logic gate drawn by a 'gate' block. */
 export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
@@ -67,6 +71,8 @@ export interface Link {
   toPin?: number
   /** A signal: when its tone changes, the wire is redrawn from its source (the change flows). */
   flow?: boolean
+  /** Drawn dashed (an optional or implied relation). */
+  dashed?: boolean
 }
 
 /** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
@@ -79,7 +85,7 @@ export interface Pointer {
   tone: Tone
 }
 
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'free'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -90,6 +96,8 @@ export interface Region {
   c1: number
   tone: Tone
   label?: string
+  /** Sides left open (a piece of a group that wraps round the map's edge). */
+  open?: Side[]
 }
 
 export interface Structure {
@@ -107,6 +115,8 @@ export interface Structure {
   at?: Record<string, [number, number]>
   /** hash: chain head per bucket index. */
   chains?: (string | null)[]
+  /** array: small cells close together (bit strings, an input tape). */
+  dense?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
   /** table: column names (headers). */
@@ -141,6 +151,22 @@ export interface Structure {
   ranges?: Region[]
   /** timeline: labelled reference marks (a cost meter's n, n log n, n²). */
   ticks?: { label: string; at: number }[]
+  /** axis: the number line's range and tick step. Points are 'dot' blocks placed by `at`. */
+  axis?: { min: number; max: number; step?: number }
+  /** axis: the x of each dot block. */
+  pos?: Record<string, number>
+  /** axis: shaded intervals over the line ([open, open] ends drawn hollow). */
+  intervals?: { id: string; from: number; to: number; label?: string; tone: Tone; open?: [boolean, boolean] }[]
+  /** venn: 2 or 3 sets in drawing order, the count or label shown in each region, and shaded regions ("AB" = in A and B only, "-" = outside all). */
+  sets?: { id: string; label: string }[]
+  regionText?: Record<string, string>
+  shade?: { region: string; tone: Tone }[]
+  /** sequence: actors (lifelines) and the messages between them, in time units. */
+  actors?: string[]
+  messages?: { id: string; from: string; to: string; t0: number; t1: number; label?: string; tone: Tone; lost?: boolean }[]
+  unit?: string
+  /** note: text set between structures (an operator between matrices: ×, =, ⇄). */
+  text?: string
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }
@@ -195,7 +221,8 @@ export interface LessonMaker {
   make: (inputs: Record<string, string>) => Lesson
 }
 
-export const TONES: Tone[] = ['base', 'active', 'focus', 'done', 'warn', 'error', 'muted']
+/** Tones; cat1–cat3 tell groups apart (K-map groups, sets) where no state applies. */
+export const TONES: Tone[] = ['base', 'active', 'focus', 'done', 'warn', 'error', 'muted', 'cat1', 'cat2', 'cat3']
 
 /** Parse "5, 2, 9" into numbers; throws a plain-language error. */
 export function parseNumbers(text: string, { min = 1, max = 10 } = {}): number[] {

@@ -5,7 +5,7 @@
   whole lesson per structure, so blocks never resize between steps).
   Units are CSS pixels at scale 1.
 */
-import type { Block, Frame, Lesson, Structure, Tone } from './model.ts'
+import type { Block, Frame, Lesson, Side, Structure, Tone } from './model.ts'
 
 export interface Rect {
   x: number
@@ -43,6 +43,38 @@ export interface Tray extends Rect {
 /** Small mono text placed by a structure (table and grid headers, time ticks). */
 export interface Mark extends Caption {
   anchor: 'start' | 'middle' | 'end'
+  /** Large text set between structures (an operator). */
+  big?: boolean
+  /** Ordinary reading text rather than mono (a message label, a set name). */
+  sans?: boolean
+  tone?: Tone
+}
+
+/** A drawn line that is not a connector between blocks: an axis, a tick, a lifeline, a message. */
+export interface Line {
+  id: string
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+  kind: 'axis' | 'tick' | 'life' | 'msg'
+  tone?: Tone
+  /** An arrowhead at (x2, y2). */
+  head?: boolean
+  /** A lost message: a cross where it ends. */
+  lost?: boolean
+}
+
+/** A drawn circle that is not a block: a Venn set, an interval's end. */
+export interface Shape {
+  id: string
+  cx: number
+  cy: number
+  r: number
+  kind: 'set' | 'end'
+  tone?: Tone
+  /** An interval end that is open (hollow). */
+  hollow?: boolean
 }
 
 /** A shaded region over cells (a K-map group). */
@@ -52,8 +84,10 @@ export interface Zone extends Rect {
   label?: string
   /** Where the zone's legend chip sits (under the grid), when it has a label. */
   legend?: [number, number]
-  /** An open side: a group that wraps round the map's edge is drawn as two open-ended halves. */
-  open?: 'left' | 'right'
+  /** Open sides: a group that wraps round the map's edge is drawn as open-ended pieces. */
+  open?: Side[]
+  /** Venn: the region to shade (set ids that are in, e.g. "AB"), drawn with the sets' circles. */
+  venn?: string
 }
 
 /** A vertical marker (a timeline's clock). */
@@ -74,6 +108,8 @@ export interface FrameLayout {
   rules: Rule[]
   /** Start arrows (state machines): from a point to the start state's edge. */
   starts: { id: string; from: [number, number]; to: [number, number] }[]
+  lines: Line[]
+  shapes: Shape[]
   /** Everything drawn, for the camera. */
   bounds: Rect
   /** Which layout was chosen. */
@@ -146,6 +182,7 @@ export function measureFrames(frames: Frame[]): Metrics {
   for (const f of lesson.frames)
     for (const s of f.structures) {
       cap[s.id] = Math.max(cap[s.id] ?? 0, (s.order ?? []).length)
+      if (s.messages) tmax[s.id] = Math.max(tmax[s.id] ?? 1, ...s.messages.map((x) => x.t1))
       if (s.spans) tmax[s.id] = Math.max(tmax[s.id] ?? 1, s.now ?? 0, ...Object.values(s.spans).map((x) => x.end), ...(s.ticks ?? []).map((k) => k.at))
     }
   for (const f of lesson.frames)
@@ -157,7 +194,11 @@ export function measureFrames(frames: Frame[]): Metrics {
       const small = s?.kind === 'table' || s?.kind === 'grid'
       const tw = textWidth(text, small ? 15 : FONT.valueSize)
       let need: number
-      if (b.shape === 'record') need = Math.max(58, tw + 30)
+      if (b.shape === 'keys') {
+        const keys = b.fields.filter((x) => !x.ref).map((x) => show(x.value))
+        need = Math.max(30, ...keys.map((k) => textWidth(k, 16) + 18))
+      } else if (b.shape === 'dot') need = 16
+      else if (b.shape === 'record') need = Math.max(58, tw + 30)
       else if (b.shape === 'circle') need = Math.max(CIRCLE, tw + 20)
       else if (b.shape === 'gate') need = 64
       else if (b.shape === 'bar') need = 0
@@ -165,6 +206,7 @@ export function measureFrames(frames: Frame[]): Metrics {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
         need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
       } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
+      else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
@@ -174,6 +216,8 @@ export function measureFrames(frames: Frame[]): Metrics {
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const d = m.data[`${b.of}:${b.group ?? b.shape}`] ?? CELL
   if (b.shape === 'gate') return { w: 64, h: 52 }
+  if (b.shape === 'keys') return { w: d * Math.max(1, b.fields.filter((x) => !x.ref).length), h: 42 }
+  if (b.shape === 'dot') return { w: 16, h: 16 }
   if (b.group === 'io') return { w: d, h: 44 }
   if (s?.kind === 'table') return { w: d, h: 40 }
   if (s?.kind === 'grid') return { w: d, h: Math.max(44, Math.min(d, 52)) }
@@ -181,6 +225,7 @@ export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: 
   if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
+  if (s?.dense) return { w: d, h: 34 }
   return { w: d, h: CELL }
 }
 
@@ -201,6 +246,10 @@ interface Built {
   zones?: Zone[]
   rules?: Rule[]
   starts?: FrameLayout['starts']
+  lines?: Line[]
+  shapes?: Shape[]
+  /** Sit centred on the row's height (an operator between two matrices). */
+  centre?: boolean
 }
 
 type Builder = (s: Structure, f: Frame, m: Metrics, width: number) => Built
@@ -279,12 +328,12 @@ const array: Builder = (s, f, m, width) => {
   const first = order.find((x) => x && f.blocks[x])
   if (!first && !order.length) return { blocks: [], trays: [], w: 0, h: 0 }
   let { w, h } = first ? size(f, m, s, first) : { w: CELL, h: CELL }
-  const gap = 8
-  const pad = 8
+  const gap = s.dense ? 3 : 8
+  const pad = s.dense ? 5 : 8
   // Shrink cells a little before wrapping.
-  while (order.length * (w + gap) + 2 * pad > width && w > 40) {
+  while (order.length * (w + gap) + 2 * pad > width && w > (s.dense ? 22 : 40)) {
     w -= 2
-    h = Math.max(40, h - 1)
+    h = Math.max(s.dense ? 30 : 40, h - 1)
   }
   if (s.vertical) {
     // Memory-style column: index (address) on the left, pointers on the right.
@@ -408,7 +457,10 @@ const tree: Builder = (s, f, m, width) => {
     if (binary) walkBinary(r, 0)
     else walkGeneral(r, 0)
   })
-  const { w, h } = size(f, m, s, root)
+  // Nodes may differ in width (B-tree nodes hold several keys): columns fit the widest.
+  const sizes = new Map([...col.keys()].map((id) => [id, size(f, m, s, id)]))
+  const w = Math.max(...[...sizes.values()].map((z) => z.w))
+  const h = Math.max(...[...sizes.values()].map((z) => z.h))
   const cols = Math.max(...col.values()) + 1
   const levels = Math.max(...depth.values()) + 1
   const sx = Math.max(w + 6, Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
@@ -416,10 +468,10 @@ const tree: Builder = (s, f, m, width) => {
   const sy = h + (notes ? 58 : 44)
   const out: Placed[] = [...col.keys()].map((id) => ({
     id,
-    x: col.get(id)! * sx,
-    y: TAG_BAND + depth.get(id)! * sy,
-    w,
-    h,
+    x: col.get(id)! * sx + (w - sizes.get(id)!.w) / 2,
+    y: TAG_BAND + depth.get(id)! * sy + (h - sizes.get(id)!.h) / 2,
+    w: sizes.get(id)!.w,
+    h: sizes.get(id)!.h,
     tagSide: 'top',
     enter: [0, -14],
   }))
@@ -537,7 +589,7 @@ const grid: Builder = (s, f, m) => {
   ]
   const zones: Zone[] = []
   let lx = left
-  const box = (g: NonNullable<Structure['regions']>[number], k: number, c0: number, c1: number, id: string, open?: Zone['open']): Zone => {
+  const box = (g: NonNullable<Structure['regions']>[number], k: number, c0: number, c1: number, id: string, open?: Side[]): Zone => {
     const inset = -3 - (k % 3) * 3
     const x0 = left + pad + c0 * (w + gap)
     const y0 = top + pad + g.r0 * (h + gap)
@@ -545,11 +597,12 @@ const grid: Builder = (s, f, m) => {
   }
   ;(s.regions ?? []).forEach((g, k) => {
     let first: Zone
-    if (g.c0 <= g.c1) zones.push((first = box(g, k, g.c0, g.c1, g.id)))
+    if (g.open?.length) zones.push((first = box(g, k, g.c0, g.c1, g.id, g.open)))
+    else if (g.c0 <= g.c1) zones.push((first = box(g, k, g.c0, g.c1, g.id)))
     else {
       // Wraps round the edge: the right part opens to the right, the left part to the left.
-      zones.push((first = box(g, k, g.c0, nc - 1, g.id, 'right')))
-      zones.push(box(g, k, 0, g.c1, `${g.id}~`, 'left'))
+      zones.push((first = box(g, k, g.c0, nc - 1, g.id, ['right'])))
+      zones.push(box(g, k, 0, g.c1, `${g.id}~`, ['left']))
     }
     if (g.label) {
       first.label = g.label
@@ -607,7 +660,157 @@ const circuit: Builder = (s, f, m) => {
   return { blocks: out, trays: [], w: W, h: H }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, free: graph }
+
+/** Ticks at a round step, about ten across. */
+function niceStep(span: number) {
+  const raw = span / 10
+  const p = Math.pow(10, Math.floor(Math.log10(raw || 1)))
+  return [1, 2, 5, 10].map((k) => k * p).find((k) => k >= raw) ?? p * 10
+}
+
+/** A number line: ticks, labelled points that glide, shaded intervals. */
+const axis: Builder = (s, f, _m, width) => {
+  const a = s.axis ?? { min: 0, max: 10 }
+  const span = a.max - a.min || 1
+  const pad = 24
+  const L = Math.max(200, Math.min(width - 2 * pad, 680))
+  const y0 = 56
+  const X = (v: number) => pad + ((v - a.min) / span) * L
+  const step = a.step ?? niceStep(span)
+  const lines: Line[] = [{ id: `${s.id}-line`, x1: pad - 10, y1: y0, x2: pad + L + 10, y2: y0, kind: 'axis' }]
+  const marks: Mark[] = []
+  const first = Math.ceil(a.min / step) * step
+  for (let v = first, k = 0; v <= a.max + 1e-9 && k < 60; v += step, k++) {
+    const t = Number(v.toFixed(6))
+    lines.push({ id: `${s.id}-t${t}`, x1: X(t), y1: y0 - 5, x2: X(t), y2: y0 + 5, kind: 'tick' })
+    marks.push({ id: `${s.id}-m${t}`, text: String(t), x: X(t), y: y0 + 22, anchor: 'middle' })
+  }
+  const zones: Zone[] = []
+  const shapes: Shape[] = []
+  ;(s.intervals ?? []).forEach((iv, k) => {
+    const x1 = X(Math.min(iv.from, iv.to))
+    const x2 = X(Math.max(iv.from, iv.to))
+    const yy = y0 - 22 - (k % 2) * 16
+    zones.push({ id: iv.id, tone: iv.tone, x: x1, y: yy - 5, w: Math.max(2, x2 - x1), h: 10 })
+    shapes.push({ id: `${iv.id}-a`, cx: x1, cy: yy, r: 5, kind: 'end', tone: iv.tone, hollow: iv.open?.[0] })
+    shapes.push({ id: `${iv.id}-b`, cx: x2, cy: yy, r: 5, kind: 'end', tone: iv.tone, hollow: iv.open?.[1] })
+    if (iv.label) marks.push({ id: `${iv.id}-l`, text: iv.label, x: (x1 + x2) / 2, y: yy - 12, anchor: 'middle', sans: true, tone: iv.tone })
+  })
+  // Points close together stack upward so neither hides the other.
+  const pts = Object.entries(s.pos ?? {})
+    .filter(([id]) => f.blocks[id])
+    .sort((p, q) => p[1] - q[1])
+  const levels: number[] = []
+  const out: Placed[] = pts.map(([id, v]) => {
+    const x = X(v) - 8
+    let lv = 0
+    while (levels[lv] !== undefined && x - levels[lv] < 30) lv++
+    levels[lv] = x
+    return { id, x, y: y0 - 8 - lv * 30, w: 16, h: 16, tagSide: 'bottom' as const, enter: [0, -12] as [number, number] }
+  })
+  return { blocks: out, trays: [], w: L + 2 * pad, h: y0 + 34, marks, zones, lines, shapes }
+}
+
+/** A Venn diagram of two or three sets inside the universe. */
+const venn: Builder = (s) => {
+  const sets = s.sets ?? []
+  const R = 74
+  const pad = 26
+  const top = 22
+  const c: [number, number][] =
+    sets.length >= 3
+      ? [
+          [pad + R, top + R],
+          [pad + R * 2.05, top + R],
+          [pad + R * 1.525, top + R * 1.9],
+        ]
+      : [
+          [pad + R, top + R],
+          [pad + R * 2.1, top + R],
+        ]
+  const W = Math.max(...c.map((p) => p[0])) + R + pad
+  const H = Math.max(...c.map((p) => p[1])) + R + pad
+  const ids = sets.slice(0, 3).map((x) => x.id)
+  const shapes: Shape[] = ids.map((id, i) => ({ id: `${s.id}-${id}`, cx: c[i][0], cy: c[i][1], r: R, kind: 'set', tone: 'base' }))
+  const G: [number, number] = [c.reduce((a, p) => a + p[0], 0) / ids.length, c.reduce((a, p) => a + p[1], 0) / ids.length]
+  const away = (p: [number, number], d: number): [number, number] => {
+    const dx = p[0] - G[0]
+    const dy = p[1] - G[1]
+    const L = Math.hypot(dx, dy) || 1
+    return [p[0] + (dx / L) * d, p[1] + (dy / L) * d]
+  }
+  const spot = (region: string): [number, number] => {
+    if (region === '-') return [W - pad, H - 8]
+    const idx = region.split('').map((r) => ids.indexOf(r)).filter((i) => i >= 0)
+    if (idx.length === 1) return away(c[idx[0]], R * 0.42)
+    if (idx.length === ids.length) return G
+    const mid: [number, number] = [(c[idx[0]][0] + c[idx[1]][0]) / 2, (c[idx[0]][1] + c[idx[1]][1]) / 2]
+    return ids.length === 2 ? mid : away(mid, R * 0.22)
+  }
+  const marks: Mark[] = []
+  sets.slice(0, 3).forEach((x, i) => {
+    const [px, py] = i === 2 ? [c[i][0], c[i][1] + R + 16] : [c[i][0] + (i ? R * 0.55 : -R * 0.55), c[i][1] - R * 0.82 - 6]
+    marks.push({ id: `${s.id}-n${x.id}`, text: x.label, x: px, y: py, anchor: 'middle', sans: true })
+  })
+  for (const [region, text] of Object.entries(s.regionText ?? {})) {
+    const [x, y] = spot(region)
+    marks.push({ id: `${s.id}-r${region}`, text, x, y: y + 4, anchor: region === '-' ? 'end' : 'middle' })
+  }
+  const zones: Zone[] = (s.shade ?? []).map((g) => ({ id: `${s.id}-z${g.region}`, tone: g.tone, x: 0, y: 0, w: W, h: H, venn: g.region }))
+  return { blocks: [], trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w: W, h: H }], w: W, h: H + (sets.length >= 3 ? 20 : 0), marks, shapes, zones }
+}
+
+/** A message sequence chart: lifelines down, messages across in time. */
+const sequence: Builder = (s, f, m, width) => {
+  const actors = (s.actors ?? []).filter((a) => f.blocks[`${s.id}:${a}`])
+  if (!actors.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const left = 52
+  const widest = Math.max(...actors.map((a) => size(f, m, s, `${s.id}:${a}`).w))
+  const colW = actors.length > 1 ? Math.max(140, widest + 24, Math.min(300, (width - left - 80) / (actors.length - 1))) : 0
+  const tmax = Math.max(1, m.tmax[s.id] ?? 1)
+  const u = Math.max(10, Math.min(44, 300 / tmax))
+  const top = 58
+  const out: Placed[] = []
+  const X: Record<string, number> = {}
+  actors.forEach((a, i) => {
+    const id = `${s.id}:${a}`
+    const { w, h } = size(f, m, s, id)
+    X[a] = left + i * colW + Math.max(50, widest / 2)
+    out.push({ id, x: X[a] - w / 2, y: 0, w, h, tagSide: 'top', enter: [0, -10] })
+  })
+  const Y = (t: number) => top + t * u
+  const end = Y(tmax) + 14
+  const lines: Line[] = actors.map((a) => ({ id: `${s.id}-life-${a}`, x1: X[a], y1: 44, x2: X[a], y2: end, kind: 'life' }))
+  const marks: Mark[] = []
+  const ticks = new Set<number>([0])
+  for (const msg of s.messages ?? []) {
+    if (X[msg.from] === undefined || X[msg.to] === undefined) continue
+    const x1 = X[msg.from]
+    const x2 = X[msg.to]
+    const t1 = msg.lost ? msg.t0 + (msg.t1 - msg.t0) / 2 : msg.t1
+    const ex = msg.lost ? (x1 + x2) / 2 : x2 + (x2 > x1 ? -2 : 2)
+    lines.push({ id: msg.id, x1, y1: Y(msg.t0), x2: ex, y2: Y(t1), kind: 'msg', tone: msg.tone, head: !msg.lost, lost: msg.lost })
+    if (msg.label) marks.push({ id: `${msg.id}-l`, text: msg.label, x: (x1 + ex) / 2, y: (Y(msg.t0) + Y(t1)) / 2 - 8, anchor: 'middle', sans: true, tone: msg.tone })
+    ticks.add(msg.t0)
+    if (!msg.lost) ticks.add(msg.t1)
+  }
+  let last = -Infinity
+  for (const t of [...ticks].sort((a, b) => a - b)) {
+    if (Y(t) - last < 14) continue
+    last = Y(t)
+    marks.push({ id: `${s.id}-t${t}`, text: `${Number(t.toFixed(2))}${s.unit && t === 0 ? ` ${s.unit}` : ''}`, x: left - 8, y: Y(t) + 4, anchor: 'end' })
+  }
+  return { blocks: out, trays: [], w: left + (actors.length - 1) * colW + Math.max(100, widest), h: end + 8, marks, lines }
+}
+
+/** Text between structures: an operator between matrices. */
+const note: Builder = (s) => {
+  const t = s.text ?? ''
+  const w = textWidth(t, 26, false, 500) + 8
+  return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
+}
+
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph }
 
 /** Lay out a frame for a stage `width` px wide. Structures stack top to bottom, side by side when they fit. */
 export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
@@ -619,6 +822,14 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
   const zones: Zone[] = []
   const rules: Rule[] = []
   const starts: FrameLayout['starts'] = []
+  const lines: Line[] = []
+  const shapes: Shape[] = []
+  // Centred items of the current row (operators): moved to the row's middle once it is done.
+  let centred: { marks: Mark[]; h: number; y: number }[] = []
+  const settle = () => {
+    for (const c of centred) for (const k of c.marks) k.y += (rowH - c.h) / 2
+    centred = []
+  }
   let x = 0
   let y = 0
   let rowH = 0
@@ -626,9 +837,10 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
   const gapY = 36
   for (const s of f.structures) {
     const built = BUILDERS[s.kind](s, f, m, width)
-    if (!built.blocks.length && !built.trays.length) continue
+    if (!built.blocks.length && !built.trays.length && !built.marks?.length && !built.lines?.length) continue
     const head = s.title ? TITLE_H : 0
     if (x > 0 && x + built.w > width) {
+      settle()
       x = 0
       y += rowH + gapY
       rowH = 0
@@ -637,14 +849,21 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
     for (const b of built.blocks) blocks[b.id] = { ...b, x: b.x + x, y: b.y + y + head }
     for (const t of built.trays) trays.push({ ...t, x: t.x + x, y: t.y + y + head })
     const dy = y + head
-    for (const k of built.marks ?? []) marks.push({ ...k, x: k.x + x, y: k.y + dy })
+    const placedMarks = (built.marks ?? []).map((k) => ({ ...k, x: k.x + x, y: k.y + dy }))
+    marks.push(...placedMarks)
+    if (built.centre) centred.push({ marks: placedMarks, h: built.h + head, y })
+    for (const l of built.lines ?? []) lines.push({ ...l, x1: l.x1 + x, x2: l.x2 + x, y1: l.y1 + dy, y2: l.y2 + dy })
+    for (const c of built.shapes ?? []) shapes.push({ ...c, cx: c.cx + x, cy: c.cy + dy })
     for (const z of built.zones ?? []) zones.push({ ...z, x: z.x + x, y: z.y + dy, legend: z.legend ? [z.legend[0] + x, z.legend[1] + dy] : undefined })
     for (const r of built.rules ?? []) rules.push({ ...r, x: r.x + x, y0: r.y0 + dy, y1: r.y1 + dy })
     for (const st of built.starts ?? []) starts.push({ id: st.id, from: [st.from[0] + x, st.from[1] + dy], to: [st.to[0] + x, st.to[1] + dy] })
     rowH = Math.max(rowH, built.h + head)
     x += built.w + gapX
   }
+  settle()
   const rects: Rect[] = [...Object.values(blocks), ...trays]
+  for (const l of lines) rects.push({ x: Math.min(l.x1, l.x2) - 6, y: Math.min(l.y1, l.y2) - 6, w: Math.abs(l.x2 - l.x1) + 12, h: Math.abs(l.y2 - l.y1) + 12 })
+  for (const c of shapes) rects.push({ x: c.cx - c.r, y: c.cy - c.r, w: 2 * c.r, h: 2 * c.r })
   for (const p of Object.values(blocks)) {
     if (p.tagSide === 'top') rects.push({ x: p.x, y: p.y - TAG_BAND, w: p.w, h: TAG_BAND })
     if (p.tagSide === 'bottom') rects.push({ x: p.x, y: p.y + p.h, w: p.w, h: TAG_BAND + 18 })
@@ -652,12 +871,12 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
   }
   for (const t of titles) rects.push({ x: t.x, y: t.y - 12, w: textWidth(t.text, 12, false, 600), h: 16 })
   for (const k of marks) {
-    const tw = textWidth(k.text, 12)
+    const tw = textWidth(k.text, k.big ? 26 : 12, !k.big && !k.sans)
     rects.push({ x: k.anchor === 'middle' ? k.x - tw / 2 : k.anchor === 'end' ? k.x - tw : k.x, y: k.y - 12, w: tw, h: 16 })
   }
   for (const r of rules) rects.push({ x: r.x - 30, y: r.y0 - 24, w: 60, h: r.y1 - r.y0 + 24 })
   for (const st of starts) rects.push({ x: st.from[0], y: st.from[1] - 6, w: 4, h: 12 })
-  return { blocks, titles, trays, marks, zones, rules, starts, bounds: union(rects), narrow }
+  return { blocks, titles, trays, marks, zones, rules, starts, lines, shapes, bounds: union(rects), narrow }
 }
 
 export function union(rects: Rect[]): Rect {

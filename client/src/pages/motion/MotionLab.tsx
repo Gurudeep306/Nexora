@@ -15,6 +15,24 @@ import { useTopic } from '@/learn/ui/useTopic'
 import { getAlgorithm, allAlgorithms } from '@/learn/engine/registry'
 import { VizPlayer } from '@/learn/engine/VizPlayer'
 import '@/learn/algorithms'
+import { useEffect as useEff, useState } from 'react'
+import { GateSolution } from '@/gate/solution/GateSolution'
+import type { GateQuestion } from '@/gate/types'
+
+/** A GATE solution from src/gate/solutions (screenshots serve /lab-gate/<paper>.json from disk). */
+function GateLab({ qid }: { qid: string }) {
+  const paper = qid.replace(/-(cs|b|a|ii|i)-.*$/, '').replace(/-(a|b|ii-b|i-b|ii-a|i-a)$/, '')
+  const [sol, setSol] = useState<unknown>(null)
+  useEff(() => {
+    void fetch(`/lab-gate/${paper}.json`)
+      .then((r) => r.json())
+      .then((j) => setSol(j.solutions?.[qid] ?? null))
+  }, [paper, qid])
+  if (!sol) return <p>Loading {qid}…</p>
+  const q = { id: qid, type: 'NAT', answer: '', options: [], marks: 1 } as unknown as GateQuestion
+  const state = { data: { format: 'v2', solution: sol }, loading: false, error: null, refetch: () => {} } as never
+  return <GateSolution q={q} state={state} />
+}
 
 function TraceLab({ topic, algo }: { topic: string; algo: string }) {
   const { topic: t } = useTopic(topic)
@@ -45,6 +63,15 @@ export default function MotionLab() {
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.mode = theme
   }, [theme])
   const list = LESSONS.filter((l) => !only || only.split(',').includes(l.id))
+  const gate = q.get('gate')
+  if (gate)
+    return (
+      <main style={{ minHeight: '100vh', background: 'var(--color-bg-app)', padding: 'clamp(12px, 3vw, 32px)' }}>
+        <div style={{ maxWidth: 1180, margin: '0 auto' }} data-ready="yes">
+          <GateLab qid={gate} />
+        </div>
+      </main>
+    )
   const algo = q.get('algo')
   if (algo)
     return (

@@ -292,6 +292,55 @@ path.nm-zone-line { fill: none; }
 .nm-tag[data-tone='done'] rect, .nm-tag[data-tone='done'] path { fill: color-mix(in oklab, var(--color-state-success) 30%, var(--nm-tag)); }
 .nm-tag[data-tone='warn'] rect, .nm-tag[data-tone='warn'] path { fill: color-mix(in oklab, var(--color-state-warning) 32%, var(--nm-tag)); }
 
+/* Group colours (K-map groups, categories): no state, just "these belong together". */
+.nm { --nm-cat1: var(--color-syntax-keyword); --nm-cat2: var(--color-syntax-type); --nm-cat3: var(--color-syntax-string); }
+.nm-block[data-tone='cat1'] .nm-face { fill: color-mix(in oklab, var(--nm-cat1) 18%, var(--nm-block)); stroke: color-mix(in oklab, var(--nm-cat1) 55%, transparent); }
+.nm-block[data-tone='cat2'] .nm-face { fill: color-mix(in oklab, var(--nm-cat2) 18%, var(--nm-block)); stroke: color-mix(in oklab, var(--nm-cat2) 55%, transparent); }
+.nm-block[data-tone='cat3'] .nm-face { fill: color-mix(in oklab, var(--nm-cat3) 18%, var(--nm-block)); stroke: color-mix(in oklab, var(--nm-cat3) 55%, transparent); }
+.nm-zone[data-tone='cat1'] { --nm-z: var(--nm-cat1); }
+.nm-zone[data-tone='cat2'] { --nm-z: var(--nm-cat2); }
+.nm-zone[data-tone='cat3'] { --nm-z: var(--nm-cat3); }
+.nm-zone[data-tone='muted'] { --nm-z: var(--nm-faint); }
+.nm-wire[data-tone='error'] { stroke: var(--color-state-error); }
+.nm-head[data-tone='error'] { fill: var(--color-state-error); }
+.nm-wire[data-tone='cat1'] { stroke: var(--nm-cat1); }
+.nm-head[data-tone='cat1'] { fill: var(--nm-cat1); }
+.nm-wire[data-tone='cat2'] { stroke: var(--nm-cat2); }
+.nm-head[data-tone='cat2'] { fill: var(--nm-cat2); }
+.nm-wire[data-tone='cat3'] { stroke: var(--nm-cat3); }
+.nm-head[data-tone='cat3'] { fill: var(--nm-cat3); }
+.nm-wire[data-dashed] { stroke-dasharray: 6 5; }
+.nm-swatch[data-tone='cat1'] { background: color-mix(in oklab, var(--color-syntax-keyword) 30%, var(--color-bg-surface)); box-shadow: inset 0 0 0 1px var(--color-syntax-keyword); }
+.nm-swatch[data-tone='cat2'] { background: color-mix(in oklab, var(--color-syntax-type) 30%, var(--color-bg-surface)); box-shadow: inset 0 0 0 1px var(--color-syntax-type); }
+.nm-swatch[data-tone='cat3'] { background: color-mix(in oklab, var(--color-syntax-string) 30%, var(--color-bg-surface)); box-shadow: inset 0 0 0 1px var(--color-syntax-string); }
+
+/* Marks: large operators, reading text, and their state colours. */
+.nm-mark-big { fill: var(--nm-sub); font: 500 26px var(--nm-sans); }
+.nm-mark-sans { fill: var(--nm-ink); font: 500 12.5px var(--nm-sans); paint-order: stroke; stroke: var(--nm-stage); stroke-width: 4px; stroke-linejoin: round; }
+.nm-mark[data-tone='active'], .nm-mark[data-tone='focus'] { fill: var(--nm-accent); }
+.nm-mark[data-tone='done'] { fill: var(--color-state-success); }
+.nm-mark[data-tone='warn'] { fill: var(--color-state-warning); }
+.nm-mark[data-tone='error'] { fill: var(--color-state-error); }
+
+/* Number lines, lifelines, messages, Venn sets. */
+.nm-line-path { fill: none; stroke: var(--nm-wire); stroke-width: 2; stroke-linecap: round; }
+.nm-line-axis .nm-line-path { stroke: var(--nm-sub); }
+.nm-line-tick .nm-line-path { stroke: var(--nm-sub); stroke-width: 1.5; }
+.nm-line-life .nm-line-path { stroke: var(--nm-faint); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.nm-line[data-tone='active'] .nm-line-path, .nm-line[data-tone='focus'] .nm-line-path { stroke: var(--nm-accent); }
+.nm-line[data-tone='done'] .nm-line-path { stroke: var(--color-state-success); }
+.nm-line[data-tone='warn'] .nm-line-path { stroke: var(--color-state-warning); }
+.nm-line[data-tone='error'] .nm-line-path { stroke: var(--color-state-error); }
+.nm-lost { stroke: var(--color-state-error); stroke-width: 2.5; stroke-linecap: round; }
+.nm-set { fill: color-mix(in oklab, var(--nm-block) 55%, transparent); stroke: var(--nm-sub); stroke-width: 1.75; }
+.nm-end { fill: var(--nm-accent); stroke: var(--nm-accent); stroke-width: 2; }
+.nm-end[data-hollow] { fill: var(--nm-stage); }
+.nm-end[data-tone='done'] { fill: var(--color-state-success); stroke: var(--color-state-success); }
+.nm-end[data-tone='warn'] { fill: var(--color-state-warning); stroke: var(--color-state-warning); }
+.nm-end[data-tone='error'] { fill: var(--color-state-error); stroke: var(--color-state-error); }
+.nm-dot { stroke-width: 2; }
+.nm-divider { stroke: color-mix(in oklab, var(--nm-sub) 35%, transparent); stroke-width: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   .nm-face, .nm-cell-field, .nm-code div { transition: none; }
   .nm-var[data-changed='true'] span { animation: none; }

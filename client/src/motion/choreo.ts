@@ -39,6 +39,7 @@ export interface Wire {
   origin?: Pt
   toPin?: number
   flow?: boolean
+  dashed?: boolean
 }
 
 /** Every connector a frame draws: reference fields and links. */
@@ -60,7 +61,7 @@ export function wiresOf(f: Frame): Wire[] {
       }
   }
   for (const l of Object.values(f.links))
-    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow })
+    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed })
   return out
 }
 
@@ -220,9 +221,22 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
       let path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base, w.directed)
       // Touching neighbours (a DP table): arc out so the arrow has room for its head.
       if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)
-      for (const extra of [24, -24, 44, -44, 66, -66, 90, -90]) {
+      for (const extra of [24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150]) {
         if (!others.some((r) => hits(path.pts, r))) break
         path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+      }
+      // No curve clears them (a crowded phone layout): go round at right angles.
+      if (others.some((r) => hits(path.pts, r))) {
+        const cx = ra.x + ra.w / 2
+        const cy = ra.y + ra.h / 2
+        const exits: Exit[] = [
+          { p: [cx, ra.y], out: 'top' },
+          { p: [cx, ra.y + ra.h], out: 'bottom' },
+          { p: [ra.x, cy], out: 'left' },
+          { p: [ra.x + ra.w, cy], out: 'right' },
+        ]
+        const ortho = routeOrtho(exits, portsOf(rb), obstacles, taken)
+        if (ortho.pts.length >= 2 && !others.some((r) => hits(ortho.pts, r))) path = ortho
       }
       out.push({ ...w, path, labelAt: w.label ? pointAt(path.pts, path.len / 2).p : undefined })
     }
@@ -445,6 +459,7 @@ export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout):
   for (const [id, w] of wb) if (!same(wa.get(id), w)) attach = true
   for (const z of LB.zones) if (!LA.zones.some((y) => y.id === z.id && near(y, z) && y.tone === z.tone)) attach = true
   for (const z of LA.zones) if (!LB.zones.some((y) => y.id === z.id)) detach = true
+  if (freshIds(LA, LB).size) attach = true
   if (LA.rules.map((r) => r.x).join() !== LB.rules.map((r) => r.x).join()) move = true
   for (const [id, b] of Object.entries(B.blocks)) {
     const a = A.blocks[id]
@@ -535,6 +550,9 @@ export interface Picture {
   /** Dots travelling along a connector (a state machine's current state moving). */
   tokens: { id: string; p: Pt }[]
   layout: FrameLayout
+  /** Decorations (marks, lines, shapes) new in this step, and how far they have faded in. */
+  fresh: Set<string>
+  fade: number
 }
 
 const TAG_H = 22
@@ -565,6 +583,16 @@ export function tagSpots(f: Frame, rects: Record<string, Placed>) {
       x += ws[i] + 6
     })
   }
+  return out
+}
+
+/** Marks, lines and shapes that appear in B (they fade in with the attach beat). */
+export function freshIds(LA: FrameLayout, LB: FrameLayout) {
+  const had = new Set([...LA.marks.map((k) => `${k.id}|${k.text}`), ...LA.lines.map((l) => l.id), ...LA.shapes.map((c) => c.id)])
+  const out = new Set<string>()
+  for (const k of LB.marks) if (!had.has(`${k.id}|${k.text}`)) out.add(k.id)
+  for (const l of LB.lines) if (!had.has(l.id)) out.add(l.id)
+  for (const c of LB.shapes) if (!had.has(c.id)) out.add(c.id)
   return out
 }
 
@@ -698,7 +726,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       tokens.push({ id: p.name, p: at2.p })
     }
 
-  return { blocks, wires, tags, zones, rules, tokens, layout: LB }
+  return { blocks, wires, tags, zones, rules, tokens, layout: LB, fresh: t >= 1 ? new Set() : freshIds(LA, LB), fade: easeOut(at) }
 }
 
 function sameRow(f: Frame, of: string) {
