@@ -13,11 +13,8 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 name = "nexoraguru"
 path = "src/main.rs"
 
-# The bridge on its own, with no window: `cargo run --bin bridge -- <dist dir>`.
-# Used to test it against a local server from a normal browser.
-[[bin]]
-name = "bridge"
-path = "src/bin/bridge.rs"
+# The bridge on its own, with no window, is an example (never part of the app):
+#   cargo run --example bridge -- <dist dir> [server] [port]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

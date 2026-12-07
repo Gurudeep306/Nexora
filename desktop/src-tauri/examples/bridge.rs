@@ -1,9 +1,9 @@
 //! The app's bridge on its own, with no window, for testing from a normal
 //! browser:
 //!
-//!   cargo run --bin bridge -- <site dir> [server] [port]
+//!   cargo run --example bridge -- <site dir> [server] [port]
 //!
-//! e.g. `cargo run --bin bridge -- ../../client/dist http://localhost:3100 47900`
+//! e.g. `cargo run --example bridge -- ../../client/dist http://localhost:3100 47900`
 //! then open http://127.0.0.1:47900/.
 
 #[tokio::main]

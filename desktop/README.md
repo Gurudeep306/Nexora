@@ -120,7 +120,7 @@ Test the bridge on any computer, with a normal browser:
 
 ```bash
 cd desktop/src-tauri
-cargo run --bin bridge -- ../../client/dist http://localhost:3000 47900
+cargo run --example bridge -- ../../client/dist http://localhost:3000 47900
 # open http://127.0.0.1:47900/
 ```
 
