@@ -50,7 +50,7 @@ time slices from the round-robin lesson. The next lesson, on real-time schedulin
 rate-monotonic and earliest-deadline-first scheduling, which the PYQ below also mentions. Later chapters
 use the same ideas: spin locks and why spinning is wasteful (Chapter 3, synchronisation), and caches, the
 TLB and memory placement (Chapters 5 and 6, memory). The hardware side (caches, cache misses, multicore
-chips) is taught in Computer Organisation: see /gate/notes/coa.
+chips) is taught in [Computer Organisation](/courses/coa).
 
 :::table{#radar title="GATE radar: multiprocessor scheduling" depth="quick"}
 | What | Detail |

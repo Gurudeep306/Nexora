@@ -36,8 +36,8 @@ This lesson builds directly on [Lesson 1](lesson:propositions-connectives): you 
 of the five connectives, and especially the fact that $p \to q$ is false only on the row $p$ = T,
 $q$ = F. Lesson 3 uses the classification vocabulary from here (valid, satisfiable) to define valid
 arguments, and its resolution method works on the CNF we build here. Chapter 2 extends the laws to
-quantifiers. In Digital Logic the same algebra appears as [Boolean laws](/gate/notes/dl/boolean-laws),
-[canonical forms](/gate/notes/dl/canonical-forms) and [universal gates](/gate/notes/dl/universal-gates);
+quantifiers. In Digital Logic the same algebra appears as [Boolean laws](/courses/dl/boolean-laws),
+[canonical forms](/courses/dl/canonical-forms) and [universal gates](/courses/dl/universal-gates);
 there the emphasis is on circuits and K-maps, here it is on proofs, tautologies and the logic
 vocabulary GATE uses in the Discrete Mathematics section.
 
