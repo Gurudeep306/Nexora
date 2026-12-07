@@ -390,7 +390,7 @@ def segpage_fit():
              "rows": [list(r) for r in rows], "header": True, "mono": True},
             {"id": "ch", "type": "chart", "x": pad, "y": 230 if wide else 240, "w": W - 2 * pad, "h": 150,
              "bars": [{"label": "-", "value": 0}], "max": 600, "unit": " B", "label": "page-table bytes per candidate page size"},
-            note_el(pad, 212 if wide else 222, wide),
+            note_el(pad, 218 if wide else 222, wide),
         ]
         return {"title": "Smallest page size whose page table fits in one page",
                 "height": 400 if wide else 410,
@@ -518,7 +518,7 @@ def pyq_1999b():
             {"id": "t2", "type": "text", "x": pad, "y": 96 if wide else 92, "text": "VPN (page number) = high 7 bits", "size": 13 if wide else 11},
             {"id": "vpn", "type": "bits", "x": pad, "y": 130 if wide else 122, "bits": vpn_bits, "cell": 34 if wide else 28,
              "labels": vpn_labels, "highlight": list(range(7))},
-            {"id": "t3", "type": "text", "x": pad, "y": 168 if wide else 164, "text": "direct-mapped TLB, 16 entries: VPN = tag + index", "size": 13 if wide else 11},
+            {"id": "t3", "type": "text", "x": pad, "y": 174 if wide else 164, "text": "direct-mapped TLB, 16 entries: VPN = tag + index", "size": 13 if wide else 11},
             {"id": "sp", "type": "bits", "x": pad, "y": 202 if wide else 194, "bits": vpn_bits, "cell": 34 if wide else 28,
              "labels": split_labels, "highlight": [3, 4, 5, 6]},
             note_el(pad, 262 if wide else 254, wide),

@@ -232,34 +232,36 @@ def tlb_miss():
         wide = W > 400
         gw = W - 40 if wide else W - 20
         els = [
-            B("va", 20 if wide else 10, 46, 110 if wide else 95, 40, "VA: VPN 7", "accent", "accent", True, 12 if wide else 11),
-            B("tlb", 170 if wide else 115, 46, 120 if wide else 110, 40, "TLB: empty", "ink", "none", True, 12 if wide else 11),
-            B("pt", 170 if wide else 160, 132 if wide else 128, 150 if wide else 170, 40, "page table (memory)", "muted", "none", False, 11 if wide else 10),
-            B("mem", 330 if wide else 10, 46 if wide else 132, 130 if wide else 140, 40, "main memory", "muted", "none", False, 11),
-            B("pa", 500 if wide else 235, 46, 120 if wide else 95, 40, "PA", "muted", "none", True, 12 if wide else 11),
+            # Phone: VA, TLB and PA in a row; memory and the page table below,
+            # with room between the rows for the arrows' words.
+            B("va", 20 if wide else 10, 46, 110 if wide else 100, 40, "VA: VPN 7", "accent", "accent", True, 12 if wide else 11),
+            B("tlb", 170 if wide else 120, 46, 120 if wide else 100, 40, "TLB: empty", "ink", "none", True, 12 if wide else 11),
+            B("pt", 170 if wide else 180, 132 if wide else 160, 150, 40, "page table (memory)", "muted", "none", False, 11 if wide else 10),
+            B("mem", 330 if wide else 10, 46 if wide else 160, 130 if wide else 140, 40, "main memory", "muted", "none", False, 11),
+            B("pa", 500 if wide else 230, 46, 120 if wide else 100, 40, "PA", "muted", "none", True, 12 if wide else 11),
             AR("a1", "va", "tlb", "VPN"),
             AR("a2", "tlb", "mem", "frame + offset", "muted"),
             # The two arrows between the TLB and the page table carry their words beside
             # them, one each side, instead of on the short gap between the boxes.
             AR("a3", "tlb", "pt", None, "danger"),
             AR("a4", "pt", "tlb", None, "muted"),
-            T("a3-l", 162 if wide else 150, 112 if wide else 108, "miss", 11, anchor="end", tone="danger"),
-            T("a4-l", 312 if wide else 236, 112 if wide else 108, "", 11, tone="muted"),
+            T("a3-l", 162 if wide else 222, 112 if wide else 120, "miss", 11, anchor="end" if wide else "start", tone="danger"),
+            T("a4-l", 312 if wide else 300, 112 if wide else 120, "", 11, tone="muted"),
             dict(AR("a5", "mem", "pa"), only="wide"),
-            {"id": "g", "type": "gantt", "x": 20 if wide else 10, "y": 190 if wide else 180,
+            {"id": "g", "type": "gantt", "x": 20 if wide else 10, "y": 190 if wide else 262,
              "w": gw, "h": 34, "t0": 0, "t1": miss_total, "label": "one reference, ns",
              "bars": [{"from": 0, "to": TLB_TIME, "label": "TLB"},
                       {"from": TLB_TIME, "to": TLB_TIME + MEM_TIME, "label": "PTE"},
                       {"from": TLB_TIME + MEM_TIME, "to": miss_total, "label": "word"}]},
-            T("note", W / 2, 290 if wide else 280, "", 13 if wide else 11, anchor="middle"),
-            CH("ch", 20 if wide else 10, 320 if wide else 310, gw, 130,
+            T("note", W / 2, 290 if wide else 336, "", 13 if wide else 11, anchor="middle"),
+            CH("ch", 20 if wide else 10, 320 if wide else 360, gw, 130,
                [{"label": "no TLB", "value": no_tlb, "tone": "danger"},
                 {"label": "all hit", "value": emat_hit, "tone": "success"},
                 {"label": f"h={HIT}", "value": emat_mix, "tone": "accent"}],
                no_tlb, " ns", "EMAT per access"),
         ]
         return {"title": "A TLB miss costs one extra memory access — and fills the TLB",
-                "height": 470,
+                "height": 470 if wide else 500,
                 "intro": f"A reference to VPN 7 when the TLB is empty. TLB lookup {TLB_TIME} ns, memory access {MEM_TIME} ns. The timeline shows the miss path; then the same page is referenced again and hits.",
                 "elements": els, "steps": [
                     {"caption": "The CPU issues a virtual address with VPN 7. The TLB is searched in parallel on all entries: no match — a MISS (red). The translation must be fetched the slow way; nothing is lost, it just costs more.",

@@ -194,10 +194,11 @@ def peterson_proof():
             pos = [(bx, 72 + k * 56) for k in range(len(names))]
             base_h = 72 + len(lines) * 28 + 30
         else:
-            bw, bh = (W - 20 - 8) / 3, 40
-            top = 72 + len(lines) * 28 + 4
-            pos = [(10 + (k % 3) * (bw + 4), top + (k // 3) * (bh + 8)) for k in range(len(names))]
-            base_h = top + 2 * (bh + 8) + 14
+            # Two columns on a phone, so "flag[0]: true" fits its box.
+            bw, bh = (W - 20 - 4) / 2, 40
+            top = 72 + len(lines) * 28 + 12
+            pos = [(10 + (k % 2) * (bw + 4), top + (k // 2) * (bh + 8)) for k in range(len(names))]
+            base_h = top + 3 * (bh + 8) + 8
         els.append({"id": "vh", "type": "text", "x": pos[0][0], "y": pos[0][1] - 12, "text": "what the proof knows", "size": 12, "weight": "bold"})
         for k, (n, (x, y)) in enumerate(zip(names, pos)):
             els.append({"id": f"v{k}", "type": "box", "x": x, "y": y, "w": bw, "h": bh, "label": f"{n}: ?", "size": 13, "mono": True})
@@ -224,7 +225,9 @@ def peterson_proof():
         return {"title": "Why Peterson's algorithm guarantees mutual exclusion",
                 "height": base_h, "intro": "", "elements": els, "steps": steps}
 
-    spec = R(build)
+    # Wider than the lesson's other scenes: the proof text and its value boxes
+    # sit side by side without overlapping.
+    spec = responsive(build, wide=560, narrow=NARROW)
     spec["intro"] = ("Assume, for contradiction, that both processes are inside the critical section at once. "
                      "Each line derives one fact; lines 5–6 contradict each other. The claim is also machine-checked "
                      "in oslib_c3_02.py by enumerating every reachable state of the algorithm.")

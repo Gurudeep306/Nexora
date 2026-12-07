@@ -21,8 +21,7 @@
    "tone": "muted",
    "narrow": {
     "cx": 60,
-    "cy": 60,
-    "r": 30
+    "cy": 60
    }
   },
   {
@@ -158,8 +157,7 @@
    "tone": "muted",
    "narrow": {
     "x": 170,
-    "y": 236,
-    "anchor": "middle"
+    "y": 236
    }
   },
   {
@@ -182,8 +180,7 @@
    "tone": "muted",
    "narrow": {
     "x": 170,
-    "y": 170,
-    "anchor": "middle"
+    "y": 170
    }
   },
   {
@@ -206,8 +203,7 @@
    "tone": "muted",
    "narrow": {
     "x": 292,
-    "y": 278,
-    "anchor": "start"
+    "y": 278
    }
   },
   {
@@ -217,10 +213,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": 0.3,
-   "narrow": {
-    "curve": 0
-   }
+   "curve": 0.3
   },
   {
    "id": "e-ev-l",
@@ -233,8 +226,7 @@
    "tone": "muted",
    "narrow": {
     "x": 178,
-    "y": 300,
-    "anchor": "start"
+    "y": 300
    }
   },
   {
@@ -280,8 +272,7 @@
    "tone": "muted",
    "narrow": {
     "x": 48,
-    "y": 278,
-    "anchor": "end"
+    "y": 278
    }
   },
   {
@@ -304,8 +295,7 @@
    "tone": "muted",
    "narrow": {
     "x": 76,
-    "y": 278,
-    "anchor": "start"
+    "y": 278
    }
   },
   {
@@ -376,8 +366,7 @@
    "tone": "muted",
    "narrow": {
     "x": 90,
-    "y": 450,
-    "anchor": "end"
+    "y": 450
    }
   },
   {

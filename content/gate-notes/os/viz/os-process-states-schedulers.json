@@ -144,8 +144,7 @@
    "tone": "muted",
    "narrow": {
     "x": 186,
-    "y": 240,
-    "anchor": "start"
+    "y": 240
    }
   },
   {

@@ -126,7 +126,10 @@ def sim_scene(name, title, intro, refs, runs, notes, summary, cap=None, fh=True,
     def build(W):
         wide = W > 400
         m = 20 if wide else 10
-        ll = 66 if wide else 0      # wide: label column left of boxes; narrow: label above
+        # wide: a label column left of the boxes, as wide as the longest row
+        # label (bold 12px, about 7.2px a character) so no box covers it;
+        # narrow: the label sits above its row.
+        ll = max(66, round(max(len(r[0]) for r in runs) * 7.2 + 12)) if wide else 0
         avail = W - 2 * m - ll - 8
         maxf = max(r[2] for r in runs)
         bw = min(88 if wide else 56, avail / maxf - 6)

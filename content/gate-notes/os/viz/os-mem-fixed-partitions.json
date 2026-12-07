@@ -200,8 +200,8 @@
    "label": "internal fragmentation (KB)",
    "narrow": {
     "x": 10,
-    "w": 320,
-    "y": 356
+    "y": 356,
+    "w": 320
    }
   },
   {

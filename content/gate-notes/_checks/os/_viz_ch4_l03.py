@@ -114,21 +114,22 @@ def scene_four():
         wide = W > 400
         els = [T("title", 20 if wide else 12, 26, "Four ways an OS can handle deadlock", size=15 if wide else 13, weight="bold")]
         names = [("Prevention", "break one Coffman condition by rule"),
-                 ("Avoidance", "grant only requests that keep the state safe"),
+                 ("Avoidance", "grant only requests that keep it safe"),
                  ("Detection", "let it happen; run a check; recover"),
                  ("Ostrich", "ignore it; restart if it ever happens")]
         boxes, subs = [], []
         if wide:
             xs, ys, bw, bh = [20 + i * 152 for i in range(4)], [64] * 4, 140, 96
         else:
-            xs, ys, bw, bh = [12, 182, 12, 182], [56, 56, 158, 158], 152, 92
+            xs, ys, bw, bh = [12, 182, 12, 182], [56, 56, 168, 168], 152, 92
         for i, (nm, sub) in enumerate(names):
             boxes.append(B(f"bx{i}", xs[i], ys[i], bw, bh, "", tone="muted"))
             boxes.append(T(f"nm{i}", xs[i] + bw / 2, ys[i] - 8, nm, size=13 if wide else 12, anchor="middle", weight="bold"))
             words = sub.split(" ")
             lines, cur = [], ""
             for w in words:
-                if len(cur) + len(w) + 1 > (24 if wide else 26):
+                # 20 characters a line: each card's words fit its box on a phone too.
+                if len(cur) + len(w) + 1 > 20:
                     lines.append(cur)
                     cur = w
                 else:

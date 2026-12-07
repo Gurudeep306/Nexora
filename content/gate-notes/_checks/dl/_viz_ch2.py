@@ -15,6 +15,9 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import boollib as bl  # noqa: E402
 from _viz_ch1_fp import spec, step, el, text, box, bits, line, heads, VIZ_DIR  # noqa: E402,F401
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 SPECS = {}
 
@@ -665,7 +668,7 @@ def xnor_chain():
     W, NW = 640, 360
     els = [*heads("Chains of XNOR vs XOR, three variables", "XNOR chain vs XOR", W),
            tbl("t", 80, 56, 72, 28, blank, {"x": 6, "y": 50, "cellW": 52, "cellH": 26}),
-           text("n1", W / 2, 312, "Odd n: the ⊙ chain equals the ⊕ chain.", "wide", anchor="middle", size=14),
+           text("n1", W / 2, 318, "Odd n: the ⊙ chain equals the ⊕ chain.", "wide", anchor="middle", size=14),
            text("n2", W / 2, 334, "A 3-input XNOR gate is their complement.", "wide", anchor="middle", size=14),
            text("nn", NW / 2, 296, "Odd n: chain ⊙ = chain ⊕.", "narrow", anchor="middle", size=14),
            text("nn2", NW / 2, 318, "XNOR₃ gate = complement.", "narrow", anchor="middle", size=14)]
@@ -737,7 +740,7 @@ def xor_flatten():
            text("e0", W / 2, 56, "G = (P⊕Q⊕1)⊕(Q⊕R)⊕(R⊕P⊕0)⊕Q", {"x": NW / 2, "y": 52, "size": 13}, anchor="middle", size=15, mono=True),
            text("e1", W / 2, 84, "", {"x": NW / 2, "y": 80, "size": 13}, anchor="middle", size=15, mono=True),
            tbl("t", 8, 116, 84, 30, blank, {"x": 30, "y": 108, "cellW": 76, "cellH": 26}),
-           text("r", W / 2, 272, "", {"x": NW / 2, "y": 252, "size": 14}, anchor="middle", size=16, weight="bold")]
+           text("r", W / 2, 277, "", {"x": NW / 2, "y": 252, "size": 14}, anchor="middle", size=16, weight="bold")]
     st = [step("XOR is associative and commutative, so drop every bracket and write the terms in a row.",
                ("e1", {"text": "P ⊕ Q ⊕ 1 ⊕ Q ⊕ R ⊕ R ⊕ P ⊕ 0 ⊕ Q"}))]
     cur = [r[:] for r in blank]
@@ -1430,7 +1433,7 @@ def build_all():
 
 
 def dump(s):
-    return json.dumps(s, ensure_ascii=False, indent=1) + "\n"
+    return tidy(json.dumps(s, ensure_ascii=False, indent=1)) + "\n"
 
 
 if __name__ == "__main__":

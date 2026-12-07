@@ -12,6 +12,9 @@ from hashlib import pbkdf2_hmac
 from math import log2
 from pathlib import Path
 import json
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 PREFIX = "os-protection-and-security-"
 SCENE_NAMES = [
@@ -351,5 +354,5 @@ def save_viz(name: str, scene: dict, root: Path | None = None) -> Path:
         root = Path(__file__).resolve().parents[2] / "os" / "viz"
     root.mkdir(parents=True, exist_ok=True)
     path = root / f"{name}.json"
-    path.write_text(json.dumps(scene, indent=2) + "\n", encoding="utf-8")
+    path.write_text(tidy(json.dumps(scene, indent=2)) + "\n", encoding="utf-8")
     return path

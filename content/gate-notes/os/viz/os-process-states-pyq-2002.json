@@ -21,8 +21,7 @@
    "tone": "muted",
    "narrow": {
     "cx": 60,
-    "cy": 60,
-    "r": 30
+    "cy": 60
    }
   },
   {
@@ -128,8 +127,7 @@
    "tone": "muted",
    "narrow": {
     "x": 170,
-    "y": 240,
-    "anchor": "middle"
+    "y": 240
    }
   },
   {
@@ -152,8 +150,7 @@
    "tone": "muted",
    "narrow": {
     "x": 240,
-    "y": 272,
-    "anchor": "start"
+    "y": 272
    }
   },
   {
@@ -176,8 +173,7 @@
    "tone": "muted",
    "narrow": {
     "x": 100,
-    "y": 272,
-    "anchor": "end"
+    "y": 272
    }
   },
   {

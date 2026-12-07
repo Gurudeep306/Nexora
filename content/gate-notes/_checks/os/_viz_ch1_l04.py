@@ -44,11 +44,12 @@ def state_nodes(pos, labels, r=32, rmap=None):
     return els
 
 
-def state_edges(edges, pos, hide_labels=False):
+def state_edges(edges, pos, hide_labels=False, label_at=None):
     """edges: [(eid, from, to, label, curve)] — arrows start hidden; labels are text
     elements placed beside each edge on the bulge side, clear of the arc (engine
     formula: bezier midpoint pushed past the max bulge), anchored to grow away
-    from the line. Parked offscreen when hide_labels (narrow canvas)."""
+    from the line. On the phone canvas label_at gives each label's place
+    {eid: (x, y, anchor)}; hide_labels parks the rest off the canvas."""
     els = []
     # The player bends each arrow to the left of its own direction for a positive
     # curve, so a reversed pair written as (c, -c) would draw on one path; it is
@@ -73,9 +74,12 @@ def state_edges(edges, pos, hide_labels=False):
             s = 1 if curve >= 0 else -1
             off = abs(curve) * ln * 0.25 + 19
             anchor = "start" if nx * s > 0.3 else ("end" if nx * s < -0.3 else "middle")
-            els.append({"id": eid + "-l", "type": "text",
-                        "x": 0 if hide_labels else mx + nx * off * s,
-                        "y": -100 if hide_labels else my + ny * off * s + 4,
+            x, y = mx + nx * off * s, my + ny * off * s + 4
+            if label_at and eid in label_at:
+                x, y, anchor = label_at[eid]
+            elif hide_labels:
+                x, y = 0, -100
+            els.append({"id": eid + "-l", "type": "text", "x": x, "y": y,
                         "text": label, "anchor": anchor, "size": 13, "tone": "muted"})
     return els
 
@@ -94,7 +98,12 @@ def done_edges(eids):
 
 # Five-state diagram geometry, wide and narrow.
 POS5_W = {"new": (70, 115), "ready": (235, 115), "run": (400, 115), "wait": (400, 270), "term": (565, 115)}
-POS5_N = {"new": (170, 50), "ready": (170, 140), "run": (170, 230), "wait": (170, 320), "term": (170, 410)}
+# Phone: the same shape as on paper (new and terminated on top, ready and
+# running, waiting below), so every arrow keeps its label beside it.
+POS5_N = {"new": (60, 60), "ready": (60, 200), "run": (280, 200), "wait": (170, 330), "term": (276, 62)}
+R5_N = {"new": 30, "ready": 32, "run": 32, "wait": 32, "term": 46}
+LABEL5_N = {"e-admit": (70, 132, "start"), "e-disp": (170, 240, "middle"), "e-pre": (170, 170, "middle"),
+            "e-io": (240, 272, "start"), "e-ev": (100, 272, "end"), "e-exit": (290, 132, "start")}
 FULL5 = {"new": "new", "ready": "ready", "run": "running", "wait": "waiting", "term": "terminated"}
 R5 = {"term": 40}
 EDGES5 = [
@@ -105,14 +114,7 @@ EDGES5 = [
     ("e-ev", "wait", "ready", "event done", -0.25),  # bends to the open side, away from I/O wait
     ("e-exit", "run", "term", "exit", 0),
 ]
-EDGES5_N = [
-    ("e-admit", "new", "ready", "admit", 0),
-    ("e-disp", "ready", "run", "dispatch", -0.45),
-    ("e-pre", "run", "ready", "preempt", 0.45),
-    ("e-io", "run", "wait", "I/O wait", -0.45),
-    ("e-ev", "wait", "ready", "event done", 0.45),
-    ("e-exit", "run", "term", "exit", 0.45),
-]
+EDGES5_N = EDGES5  # the same bends on a phone
 EDGE_CAPS = {
     "e-admit": "admit: the long-term scheduler loads a new job into memory; state new -> ready. It now waits in the ready queue.",
     "e-disp": "dispatch: the short-term scheduler picks this process and the dispatcher loads its PCB; state ready -> running. It is the only process on the CPU.",
@@ -128,9 +130,9 @@ def five_state():
         wide = W > 400
         pos = POS5_W if wide else POS5_N
         edges = EDGES5 if wide else EDGES5_N
-        H = 330 if wide else 470
-        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
-        els += state_edges(edges, pos, hide_labels=not wide)
+        H = 330 if wide else 410
+        els = state_nodes(pos, FULL5, r=30, rmap=R5 if wide else R5_N)
+        els += state_edges(edges, pos, hide_labels=not wide, label_at=None if wide else LABEL5_N)
         els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "The five-state process model", "height": H,
                 "intro": "Every process is always in exactly one of five states. Watch the six valid transitions appear one by one, each with its cause.",
@@ -256,12 +258,17 @@ def preempt():
             R = {("r-" + k): (v[0], v[1] + 190) for k, v in L.items()}
             H = 480
         else:
-            L = {"new": (170, 60), "ready": (170, 150), "run": (170, 240), "wait": (170, 330), "term": (170, 420)}
-            R = {("r-" + k): (v[0], v[1] + 500) for k, v in L.items()}
-            H = 990
+            # Phone: two compact copies of the paper shape, one above the other.
+            L = {"new": (60, 70), "ready": (60, 175), "run": (280, 175), "wait": (170, 270), "term": (276, 70)}
+            R = {("r-" + k): (v[0], v[1] + 300) for k, v in L.items()}
+            H = 650
         fullR = {("r-" + k): v for k, v in FULL5.items()}
-        els = (state_nodes(L, FULL5, r=30, rmap=R5)
-               + state_nodes(R, fullR, r=26, rmap={"r-term": 36}))
+        if wide:
+            els = (state_nodes(L, FULL5, r=30, rmap=R5)
+                   + state_nodes(R, fullR, r=26, rmap={"r-term": 36}))
+        else:
+            els = (state_nodes(L, FULL5, r=32, rmap={"term": 46})
+                   + state_nodes(R, fullR, r=32, rmap={"r-term": 46}))
         def ed(prefix, frm, to, label, curve=0):
             # the right diagram is the same drawing, so only its extra edge is labelled
             if prefix == "r-":
@@ -275,15 +282,19 @@ def preempt():
                 [("r-pre", "r-run", "r-ready", "preempt", -0.35)]
         for e in edges:
             if e[0] == "r-ready-run":
-                edges[edges.index(e)] = ("r-ready-run", "r-ready", "r-run", None, 0.45 if not wide else 0.25)
+                edges[edges.index(e)] = ("r-ready-run", "r-ready", "r-run", None, 0.25)
             if e[0] == "r-pre":
-                edges[edges.index(e)] = ("r-pre", "r-run", "r-ready", "preempt", -0.45 if not wide else -0.35)
-        els += state_edges(edges, {**L, **R}, hide_labels=not wide)
-        els.append({"id": "t1", "type": "text", "x": 170 if wide else 170, "y": 60 if wide else 30,
+                edges[edges.index(e)] = ("r-pre", "r-run", "r-ready", "preempt", -0.35)
+        label_at = None if wide else {
+            "l-new-ready": (70, 122, "start"), "l-ready-run": (170, 163, "middle"),
+            "l-run-wait": (238, 232, "start"), "l-wait-ready": (102, 232, "end"),
+            "l-run-term": (290, 122, "start"), "r-pre": (170, 446, "middle")}
+        els += state_edges(edges, {**L, **R}, hide_labels=not wide, label_at=label_at)
+        els.append({"id": "t1", "type": "text", "x": 170, "y": 60 if wide else 22,
                     "text": "non-preemptive", "anchor": "middle", "size": 14, "tone": "muted"})
-        els.append({"id": "t2", "type": "text", "x": 170, "y": 250 if wide else 530,
+        els.append({"id": "t2", "type": "text", "x": 170, "y": 250 if wide else 322,
                     "text": "preemptive", "anchor": "middle", "size": 14, "tone": "muted"})
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22 if wide else H - 20, "text": "", "size": 13, "tone": "accent"})
         return {"title": "Preemptive vs non-preemptive: one arrow", "height": H,
                 "intro": "Both diagrams have the same five states. The only difference is the single running -> ready arrow: with it the OS is preemptive, without it non-preemptive.",
                 "elements": els, "steps": preempt_steps()}
@@ -316,8 +327,12 @@ def preempt_steps():
 # suspend states below-left, so each there-and-back pair has open space for its words.
 POS7_W = {"new": (70, 75), "ready": (255, 75), "run": (445, 75), "wait": (445, 240),
           "term": (585, 75), "rsusp": (110, 255), "wsusp": (300, 395)}
-POS7_N = {"new": (170, 45), "ready": (170, 125), "run": (170, 205), "wait": (170, 285),
-          "term": (170, 365), "rsusp": (170, 445), "wsusp": (170, 525)}
+POS7_N = {"new": (60, 60), "ready": (60, 200), "run": (280, 200), "wait": (280, 350),
+          "term": (276, 62), "rsusp": (60, 350), "wsusp": (170, 490)}
+R7_N = {"new": 30, "ready": 32, "run": 32, "wait": 32, "term": 46, "rsusp": 46, "wsusp": 50}
+LABEL7_N = {**LABEL5_N, "e-disp": (170, 236, "middle"), "e-io": (292, 278, "start"), "e-ev": (178, 300, "start"),
+            "e-s1": (48, 278, "end"), "e-a1": (76, 278, "start"), "e-s2": (262, 436, "start"),
+            "e-a2": (196, 410, "end"), "e-es": (90, 450, "end")}
 FULL7 = {"new": "new", "ready": "ready", "run": "running", "wait": "waiting", "term": "terminated",
          "rsusp": "ready suspend", "wsusp": "waiting suspend"}
 R7 = {"term": 40, "rsusp": 48, "wsusp": 56}
@@ -328,13 +343,8 @@ EDGES7_W = [e if e[0] != "e-ev" else ("e-ev", "wait", "ready", "event done", 0.3
     ("e-a2", "wsusp", "wait", "activate", -0.35),
     ("e-es", "wsusp", "rsusp", "event done", -0.4),
 ]
-EDGES7_N = EDGES5_N + [
-    ("e-s1", "ready", "rsusp", "suspend", 0.45),
-    ("e-a1", "rsusp", "ready", "activate", -0.45),
-    ("e-s2", "wait", "wsusp", "suspend", 0.45),
-    ("e-a2", "wsusp", "wait", "activate", -0.45),
-    ("e-es", "wsusp", "rsusp", "event done", 0.45),
-]
+# Phone: the same bends, but "event done" runs straight (waiting sits under running).
+EDGES7_N = [e if e[0] != "e-ev" else ("e-ev", "wait", "ready", "event done", 0) for e in EDGES7_W]
 
 
 def seven_state():
@@ -342,9 +352,9 @@ def seven_state():
         wide = W > 400
         pos = POS7_W if wide else POS7_N
         edges = EDGES7_W if wide else EDGES7_N
-        H = 490 if wide else 610
-        els = state_nodes(pos, FULL7, r=30 if wide else 24, rmap=R7 if wide else None)
-        els += state_edges(edges, pos, hide_labels=not wide)
+        H = 490 if wide else 594
+        els = state_nodes(pos, FULL7, r=30, rmap=R7 if wide else R7_N)
+        els += state_edges(edges, pos, hide_labels=not wide, label_at=None if wide else LABEL7_N)
         els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "The seven-state model with suspend", "height": H,
                 "intro": "Under memory pressure the medium-term scheduler swaps a process out entirely. Two more states appear: ready-suspend and waiting-suspend. Watch all eleven transitions.",
@@ -503,8 +513,8 @@ def schedulers():
                 {"id": "a-short", "type": "arrow", "from": "readyq", "to": "cpu", "label": "short-term", "head": "end", "hidden": True, "curve": 0.2},
                 {"id": "a-swapout", "type": "arrow", "from": "cpu", "to": "susp", "head": "end", "hidden": True, "curve": 0.3},
                 {"id": "a-swapin", "type": "arrow", "from": "susp", "to": "readyq", "head": "end", "hidden": True, "curve": -0.3},
-                {"id": "so-t", "type": "text", "x": 0, "y": -100, "text": "swap out", "anchor": "start", "size": 13, "tone": "muted"},
-                {"id": "si-t", "type": "text", "x": 0, "y": -100, "text": "swap in", "anchor": "start", "size": 13, "tone": "muted"},
+                {"id": "so-t", "type": "text", "x": 140, "y": 212, "text": "swap out", "anchor": "end", "size": 13, "tone": "muted"},
+                {"id": "si-t", "type": "text", "x": 186, "y": 240, "text": "swap in", "anchor": "start", "size": 13, "tone": "muted"},
                 {"id": "note", "type": "text", "x": 20, "y": 380, "text": "", "size": 13, "tone": "accent"},
             ]
             H = 420
@@ -686,9 +696,9 @@ def pyq_1996_scene():
         wide = W > 400
         pos = POS5_W if wide else POS5_N
         edges = EDGES5 if wide else EDGES5_N
-        H = 350 if wide else 510
-        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
-        els += state_edges(edges, pos, hide_labels=not wide)
+        H = 350 if wide else 450
+        els = state_nodes(pos, FULL5, r=30, rmap=R5 if wide else R5_N)
+        els += state_edges(edges, pos, hide_labels=not wide, label_at=None if wide else LABEL5_N)
         els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "GATE 1996: reading the diagram", "height": H,
                 "intro": "The figure shows NEW, READY, RUNNING, BLOCKED, TERMINATED with six arrows. Identify the running -> ready arrow: it decides the answer.",
@@ -714,12 +724,12 @@ def pyq_2002_scene():
         wide = W > 400
         pos = POS5_W if wide else POS5_N
         edges = [e for e in (EDGES5 if wide else EDGES5_N) if e[0] != "e-pre"]
-        H = 350 if wide else 510
-        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
-        els += state_edges(edges, pos, hide_labels=not wide)
+        H = 350 if wide else 450
+        els = state_nodes(pos, FULL5, r=30, rmap=R5 if wide else R5_N)
+        els += state_edges(edges, pos, hide_labels=not wide, label_at=None if wide else LABEL5_N)
         els.append({"id": "ghost", "type": "arrow", "from": "run", "to": "ready", "label": "no such edge",
                      "head": "end", "hidden": True, "dashed": True, "tone": "danger",
-                     "curve": -0.3 if wide else 0.3})
+                     "curve": -0.3})
         els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "GATE 2002: the non-preemptive five-state diagram", "height": H,
                 "intro": "Draw the five states of a NON-preemptive OS: created, ready, running, blocked, terminated — with no running -> ready transition.",
@@ -750,9 +760,9 @@ def pyq_2009_scene():
         pos = POS5_W if wide else POS5_N
         lab = {"e-admit": "A", "e-disp": "B", "e-pre": "C", "e-io": "F", "e-ev": "E", "e-exit": "D"}
         edges = [(eid, f, t, lab[eid], c) for eid, f, t, _l, c in (EDGES5 if wide else EDGES5_N)]
-        H = 350 if wide else 510
-        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
-        els += state_edges(edges, pos, hide_labels=not wide)
+        H = 350 if wide else 450
+        els = state_nodes(pos, FULL5, r=30, rmap=R5 if wide else R5_N)
+        els += state_edges(edges, pos, hide_labels=not wide, label_at=None if wide else LABEL5_N)
         st = statements_2009()
         rows = [["statement", "verdict"],
                 ["I: D then A?", "FALSE"],
@@ -791,9 +801,9 @@ def pyq_2020_scene():
         wide = W > 400
         pos = POS5_W if wide else POS5_N
         edges = EDGES5 if wide else EDGES5_N
-        H = 350 if wide else 510
-        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
-        els += state_edges(edges, pos, hide_labels=not wide)
+        H = 350 if wide else 450
+        els = state_nodes(pos, FULL5, r=30, rmap=R5 if wide else R5_N)
+        els += state_edges(edges, pos, hide_labels=not wide, label_at=None if wide else LABEL5_N)
         rows = [["statement", "transition", "true?"],
                 ["I: run->ready", "preempt", "yes"],
                 ["II: ready->run", "dispatch", "yes"],

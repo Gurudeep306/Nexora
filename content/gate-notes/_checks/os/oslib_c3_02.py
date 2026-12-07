@@ -25,6 +25,9 @@ Everything the lesson claims about lock algorithms is re-derived here:
 import itertools
 import pathlib
 import sys
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 VIZ = pathlib.Path(__file__).resolve().parents[2] / "os" / "viz"
 
@@ -33,7 +36,7 @@ def save_viz(name, spec):
     """Write a generated scene. Without --write, only check the file is current."""
     import json
     path = VIZ / f"{name}.json"
-    text = json.dumps(spec, indent=1, ensure_ascii=False) + "\n"
+    text = tidy(json.dumps(spec, indent=1, ensure_ascii=False)) + "\n"
     if path.exists() and path.read_text() == text:
         return path
     assert "--write" in sys.argv, f"{path.name} is stale or missing: re-run this generator with --write"

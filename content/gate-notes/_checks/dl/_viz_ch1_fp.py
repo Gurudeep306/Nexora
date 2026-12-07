@@ -15,6 +15,9 @@ from fractions import Fraction as F
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import fplib as fp  # noqa: E402
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from _tidy import tidy  # noqa: E402  (float noise out of figure JSON)
 
 VIZ_DIR = pathlib.Path(__file__).resolve().parents[2] / "dl" / "viz"
 SPECS = {}
@@ -160,7 +163,8 @@ def ulp_precision():
     for k in (0, 1, 2, 4, 8):
         els.append(text(f"l{k}", x0 + k * sc, y + 32, str(k), "wide", anchor="middle", size=18, mono=True, tone="muted"))
     els.append(text("l0half", x0 + 0.5 * sc, y + 32, "½", "wide", anchor="middle", size=18, mono=True, tone="muted"))
-    gap_y = [y - 30, y - 30, y - 30, y - 30]
+    # The 1/2…1 binade is narrow: its label sits a row higher, clear of the next one's.
+    gap_y = [y - 54, y - 30, y - 30, y - 30]
     for j, (lo, g) in enumerate(binades):
         cx = x0 + float(lo) * 1.5 * sc
         els.append(text(f"g{j}", cx, gap_y[j] - 6, f"gap {g}", "wide", anchor="middle", size=17, weight="bold", tone="subject", hidden=True))
@@ -208,9 +212,9 @@ def encode_walk():
         *heads("Encoding −0.375 in an 8-bit toy format (1+3+4, hidden bit)", "Encoding −0.375, toy 8-bit format", 640),
         text("v0", 60, 66, "value: −0.375 = −3/8", {"x": 30, "y": 64, "size": 16}, size=18, mono=True),
         bits("bin", 60, 104, "0.011", 44, {"x": 30, "y": 108, "cell": 40}, labels=[""] * 5),
-        text("v1", 60, 146, "binary: 0.011 × 2⁰", {"x": 30, "y": 152, "size": 16}, size=18, mono=True),
+        text("v1", 60, 160, "binary: 0.011 × 2⁰", {"x": 30, "y": 159, "size": 16}, size=18, mono=True),
         bits("norm", 60, 184, "1.100", 44, {"x": 30, "y": 196, "cell": 40}, labels=[""] * 5, hidden=True),
-        text("v2", 60, 226, "normalised: 1.100 × 2⁻²", {"x": 30, "y": 240, "size": 16}, size=18, mono=True, hidden=True),
+        text("v2", 60, 240, "normalised: 1.100 × 2⁻²", {"x": 30, "y": 247, "size": 16}, size=18, mono=True, hidden=True),
         bits("word", 60, 280, s + e + fr, 40, {"x": 30, "y": 300, "cell": 34}, labels=["31", "", "", "", "", "", "", "0"], hidden=True),
         text("fields", 60, 330, "s=1   e=001 (E=−2, bias 3)   f=1000", {"x": 30, "y": 344, "size": 14}, size=16, mono=True, hidden=True),
         box("hex", 470, 268, 130, 52, "0x98", {"x": 220, "y": 300, "w": 110, "h": 52, "size": 20}, mono=True, size=22, tone="success", hidden=True),
@@ -247,8 +251,9 @@ def range_ladder():
         y = y0 + i * 64
         w = 40 + 24 * float(v)
         els.append(text(f"nm{i}", 30, y + 24, name, {"x": 24, "y": y + 24, "size": 14}, size=16, tone="muted"))
-        els.append(box(f"bar{i}", 170, y, w, 34, "", {"x": 130, "y": y, "w": min(300, 40 + 60 * float(v)), "h": 34}, fill="subject" if i == 2 else "info", tone="ink"))
-        els.append(text(f"vl{i}", 180 + w, y + 24, frac_str(v), {"x": 140 + min(300, 40 + 60 * float(v)), "y": y + 24, "size": 15}, size=17, mono=True))
+        nw = min(170, 40 + 60 * float(v))  # the phone bar leaves room for its value label
+        els.append(box(f"bar{i}", 170, y, w, 34, "", {"x": 130, "y": y, "w": nw, "h": 34}, fill="subject" if i == 2 else "info", tone="ink"))
+        els.append(text(f"vl{i}", 180 + w, y + 24, frac_str(v), {"x": min(140 + nw, 308), "y": y + 24, "size": 15}, size=17, mono=True))
         els.append(text(f"gp{i}", 30, y + 56, f"gap here = {frac_str(g)}", {"x": 24, "y": y + 56, "size": 14}, size=15, tone="subject", hidden=(i == 0)))
     els.append(box("sum", 150, y0 + 3 * 64 + 10, 340, 44, "", {"x": 20, "y": y0 + 3 * 64 + 10, "w": 320, "h": 44, "size": 15}, size=16, hidden=True))
     steps = [
@@ -275,11 +280,11 @@ def base16_normalise():
     els = [
         *heads("Normalising in base 16: 0.00AB₁₆ × 16²", "Base-16 normalise: 0.00AB × 16²", 640),
         bits("sig", 92, 90, raw, 52, {"x": 30, "y": 90, "cell": 40}, labels=[""] * 6),
-        text("exp", 420, 113, "× 16²", {"x": 240, "y": 113, "size": 20}, size=22, mono=True),
+        text("exp", 420, 113, "× 16²", {"x": 280, "y": 113, "size": 18}, size=22, mono=True),
         text("val", 320, 170, "value = 171/65536 × 256 = 171/256 ≈ 0.668", {"x": 180, "y": 170, "size": 15}, anchor="middle", size=17, tone="muted"),
         box("form", 150, 210, 340, 44, "not normalised: first hex digit is 0", {"x": 20, "y": 210, "w": 320, "h": 44, "size": 15}, size=16),
         bits("sig2", 92, 260, "0.AB00", 52, {"x": 30, "y": 260, "cell": 40}, labels=[""] * 6, hidden=True),
-        text("exp2", 420, 283, "× 16⁰", {"x": 240, "y": 283, "size": 20}, size=22, mono=True, hidden=True),
+        text("exp2", 420, 283, "× 16⁰", {"x": 280, "y": 283, "size": 18}, size=22, mono=True, hidden=True),
     ]
     steps = [
         step("In base 16 normalisation is about the first hex digit, not the first bit: 0.00AB starts with two zero hex digits, which waste 8 bit positions.",
@@ -317,15 +322,13 @@ def ieee_layout():
     for r in range(4):
         row = allbits[r * 8:(r + 1) * 8]
         for i, b in enumerate(row):
-            tone = "danger" if r == 0 and i == 0 else ("info" if r == 0 else "success")
-            els.append(box(f"c{r}_{i}", x0 + i * c, 84 + r * 62, c - 4, 50, b, mono=True, size=24, tone=tone))
-    els += [text("i31", x0 + c / 2, 74, "31", anchor="middle", size=22, mono=True, tone="muted"),
-            text("i30", x0 + c + c / 2, 74, "30", anchor="middle", size=22, mono=True, tone="muted"),
-            text("i23", x0 + 8 * c + c / 2 - 25, 74, "23", anchor="middle", size=22, mono=True, tone="muted"),
-            text("i22", x0 + 9 * c - 25, 136, "22", anchor="middle", size=22, mono=True, tone="muted"),
-            text("i0", x0 + 8 * c - 25, 74 + 3 * 62, "0", anchor="middle", size=22, mono=True, tone="muted"),
-            text("tsg", x0 + c / 2, 352, "s", anchor="middle", size=20, tone="danger"),
-            text("tex", x0 + 6 * c, 352, "e: 8 bits, bias 127", anchor="middle", size=20, tone="info"),
+            # bit 31 is the sign, bits 30–23 the exponent (the first cell of row 2 is bit 23)
+            tone = "danger" if r == 0 and i == 0 else ("info" if r == 0 or (r == 1 and i == 0) else "success")
+            els.append(box(f"c{r}_{i}", x0 + i * c, 84 + r * 62, c - 4, 50, b, {"x": 10 + 37 * i, "w": 34, "size": 20}, mono=True, size=24, tone=tone))
+        # which bits each row holds, beside the row
+        els.append(text(f"rb{r}", 430, 84 + r * 62 + 32, f"{31 - 8 * r}–{24 - 8 * r}", {"x": 310, "size": 13}, size=18, mono=True, tone="muted"))
+    els += [text("tsg", x0 + c / 2, 352, "s", {"x": 27, "size": 15}, anchor="middle", size=20, tone="danger"),
+            text("tex", x0 + 6 * c, 352, "e: 8 bits, bias 127", {"x": 176, "size": 14}, anchor="middle", size=20, tone="info"),
             text("tfr", 280, 384, "fraction f: 23 bits (hidden 1 not stored)", {"x": 180, "y": 380, "size": 14}, anchor="middle", size=20, tone="success"),
             text("val", 280, 420, "value = −1.1011₂ × 2^(129 − 127) = −6.75", {"x": 180, "y": 416, "size": 14}, anchor="middle", size=21, mono=True, hidden=True),
             text("dbl", x0, 456, "double precision: 64 bits", {"x": 12, "y": 452, "size": 15}, size=20, tone="muted", hidden=True),
@@ -339,9 +342,9 @@ def ieee_layout():
         step("The sign bit (bit 31) comes first. It is 1, so the number is negative. The significand is stored as a magnitude: sign-magnitude, not 2's complement.",
              ("c0_0", {"fill": "danger"})),
         step(f"Bits 30–23 hold the biased exponent e = {e} = {int(e, 2)}. Subtracting the bias 127 gives the true exponent E = 2.",
-             ("c0_0", {"fill": "none"}), *[(f"c0_{i}", {"fill": "info"}) for i in range(1, 8)]),
+             ("c0_0", {"fill": "none"}), *[(f"c0_{i}", {"fill": "info"}) for i in range(1, 8)], ("c1_0", {"fill": "info"})),
         step("Bits 22–0 hold the fraction f = 1011 followed by zeros. The leading 1 of the significand is hidden, so the significand is 1.1011₂ = 1.6875.",
-             *[(f"c0_{i}", {"fill": "none"}) for i in range(1, 8)], ("c1_0", {"fill": "success"}), ("c1_1", {"fill": "success"}), ("c1_2", {"fill": "success"}), ("c1_3", {"fill": "success"})),
+             *[(f"c0_{i}", {"fill": "none"}) for i in range(1, 8)], ("c1_0", {"fill": "none"}), *[(f"c1_{i}", {"fill": "success"}) for i in range(1, 5)]),
         step("Put it together: (−1)¹ × 1.1011₂ × 2² = −110.11₂ = −6.75. In hex the word is 0xC0D80000.",
              ("val", {"hidden": False})),
         step("Double precision keeps the same three fields, only wider: 1 sign bit, an 11-bit exponent with bias 1023, and a 52-bit fraction.",
@@ -350,7 +353,7 @@ def ieee_layout():
              ("dv1", {"hidden": False}), ("dv2", {"hidden": False})),
     ]
     return spec("IEEE-754 single and double layouts", (560, 600), (360, 610),
-                "The 32 bits of −6.75 in single precision in four rows of eight cells, coloured by field.",
+                "The 32 bits of −6.75 in single precision, bit 31 to bit 0 in four rows of eight cells, coloured by field.",
                 els, steps)
 
 
@@ -478,7 +481,8 @@ def ieee_range():
            line("axis", [[x0 - 6, Y], [x0 + S + 6, Y]], {"points": [[20, Y], [340, Y]]}, tone="muted")]
     for k, (v, lab) in enumerate(marks):
         els.append(line(f"t{k}", [[px(v), Y - 14], [px(v), Y + 14]], {"points": [[20 + (px(v) - x0) * 0.64, Y - 12], [20 + (px(v) - x0) * 0.64, Y + 12]]}, tone="info", hidden=True))
-        els.append(text(f"l{k}", px(v), Y + 36 + (k % 2) * 30, lab, {"x": 20 + (px(v) - x0) * 0.64, "size": 13}, anchor="middle", size=20, mono=True, tone="muted", hidden=True))
+        # the first label is nudged down so it clears the denormal band
+        els.append(text(f"l{k}", px(v), Y + 36 + (k % 2) * 30 + (11 if k == 0 else 0), lab, {"x": 20 + (px(v) - x0) * 0.64, "size": 13}, anchor="middle", size=20, mono=True, tone="muted", hidden=True))
     els.append(box("den", px(lo_d) + 4, Y - 34, max(px(lo_n) - px(lo_d) - 8, 20), 68, None, {"x": 22, "y": Y - 30, "w": 24, "h": 60}, fill="warning", tone="warning", dashed=True, hidden=True))
     els.append(text("cap", 280, Y + 110, "", anchor="middle", size=20, weight="bold", tone="success"))
     steps = [
@@ -651,13 +655,13 @@ def absorption():
     assert fp.ulp(32, 4, f) == 2
     c, x0 = 40, 150
     els = [*heads("Absorption: a small number added to a large one (4 fraction bits)", "Absorption (4 fraction bits)", 640),
-           text("xl", x0 - 14, 80, "x = 32", {"x": 70, "y": 80, "size": 13}, anchor="end", size=15),
-           bits("x", x0, 60, "1.0000", c, {"x": 80, "y": 60, "cell": 30}),
-           text("xe", x0 + 6 * c + 70, 80, "× 2⁵", {"x": 80 + 6 * 30 + 50, "y": 80, "size": 13}, size=16, mono=True, tone="info"),
-           text("yl", x0 - 14, 140, "y = 1", {"x": 70, "y": 140, "size": 13}, anchor="end", size=15),
-           bits("y", x0, 120, "1.0000", c, {"x": 80, "y": 120, "cell": 30}),
-           bits("yg", x0 + 6 * c + 6, 120, "  ", c, {"x": 80 + 6 * 30 + 4, "y": 120, "cell": 30}, fill="warning", hidden=True, labels=["G", "R"]),
-           text("ye", x0 + 6 * c + 70, 140, "× 2⁰", {"x": 80 + 6 * 30 + 50, "y": 140, "size": 13}, size=16, mono=True, tone="info"),
+           text("xl", x0 - 14, 80, "x = 32", {"x": 52, "y": 80, "size": 13}, anchor="end", size=15),
+           bits("x", x0, 60, "1.0000", c, {"x": 58, "y": 60, "cell": 30}),
+           text("xe", x0 + 6 * c + 100, 80, "× 2⁵", {"x": 58 + 6 * 30 + 70, "y": 80, "size": 13}, size=16, mono=True, tone="info"),
+           text("yl", x0 - 14, 140, "y = 1", {"x": 52, "y": 140, "size": 13}, anchor="end", size=15),
+           bits("y", x0, 120, "1.0000", c, {"x": 58, "y": 120, "cell": 30}),
+           bits("yg", x0 + 6 * c + 6, 120, "  ", c, {"x": 58 + 6 * 30 + 4, "y": 120, "cell": 30}, fill="warning", hidden=True, labels=["G", "R"]),
+           text("ye", x0 + 6 * c + 100, 140, "× 2⁰", {"x": 58 + 6 * 30 + 70, "y": 140, "size": 13}, size=16, mono=True, tone="info"),
            box("res", 120, 190, 400, 46, "", {"x": 10, "y": 190, "w": 340, "h": 46, "size": 13}, size=15),
            text("note", 320, 262, "ulp(32) = 2 here, so half an ulp is 1", {"x": 180, "y": 262, "size": 13}, anchor="middle", size=14, tone="muted")]
     steps = [
@@ -693,21 +697,24 @@ def fp_mul_fields():
     prod = fp.f32_bits(fp.mul(3.0, -7.0))
     assert prod == 0xC1A80000 and fp.decode(prod) == -21
 
-    def word_row(id, y, b, lab, hidden=False, **kw):
-        return [bits(id + "a", 44, y, b[:16], 36, only="wide", hidden=hidden, **kw),
-                bits(id + "b", 44, y + 40, b[16:], 36, only="wide", hidden=hidden),
+    def word_row(id, y, b, lab, hidden=False, wy=None, ly=None, **kw):
+        # wy: the wide rows' top (they need more room than the phone's hex line at y);
+        # ly: the label's phone y when it differs from y - 10.
+        wy = y if wy is None else wy
+        return [bits(id + "a", 44, wy, b[:16], 36, only="wide", hidden=hidden, **kw),
+                bits(id + "b", 44, wy + 40, b[16:], 36, only="wide", hidden=hidden),
                 text(id + "h", 180, y + 22, f"0x{b:08X}" if isinstance(b, int) else "0x" + "".join(f"{int(c,2):X}" for c in [b[i:i+4] for i in range(0,32,4)]),
                      {"x": 180, "y": y + 22, "size": 15}, only="narrow", anchor="middle", size=17, mono=True, hidden=hidden, tone="subject"),
-                text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
+                text(id + "l", 44, wy - 14, lab, {"x": 20, "y": y - 10 if ly is None else ly, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
 
     els = [*heads("Multiplying 0x40400000 by 0xC0E00000: sign, exponent, significand", "Multiply two IEEE words", 640, NW=360),
-           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
-           *word_row("A", 82, fp.binstr(A), "A = 0x40400000 = 3 = 1.1 × 2¹"),
-           *word_row("B", 168, fp.binstr(B), "B = 0xC0E00000 = −7 = −1.11 × 2²"),
-           *word_row("S", 254, f"{sa ^ sb}" + "0" * 31, "sign 0 ⊕ 1 = 1", hidden=True),
-           *word_row("E", 340, f"{e_fin:08b}" + "0" * 24, "e = 128 + 129 − 127 + 1 = 131", hidden=True),
-           *word_row("R", 426, fp.binstr(prod), "result 0xC1A80000 = −21", hidden=True),
-           text("res", 320, 522, "", {"x": 180, "y": 526, "size": 14}, anchor="middle", size=16, tone="success", weight="bold")]
+           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 46, "size": 12}, size=16, mono=True, tone="muted"),
+           *word_row("A", 82, fp.binstr(A), "A = 0x40400000 = 3 = 1.1 × 2¹", wy=86, ly=80),
+           *word_row("B", 168, fp.binstr(B), "B = 0xC0E00000 = −7 = −1.11 × 2²", wy=190),
+           *word_row("S", 254, f"{sa ^ sb}" + "0" * 31, "sign 0 ⊕ 1 = 1", hidden=True, wy=294),
+           *word_row("E", 340, f"{e_fin:08b}" + "0" * 24, "e = 128 + 129 − 127 + 1 = 131", hidden=True, wy=398),
+           *word_row("R", 426, fp.binstr(prod), "result 0xC1A80000 = −21", hidden=True, wy=502),
+           text("res", 320, 608, "", {"x": 180, "y": 526, "size": 14}, anchor="middle", size=16, tone="success", weight="bold")]
     steps = [
         step("Decode the words: A = 0x40400000 is 0 | 10000000 | 1000… = 1.1 × 2¹ = 3; B = 0xC0E00000 is 1 | 10000001 | 1100… = −1.11 × 2² = −7.",
              ("Aa", {"highlight": [1, 9]}), ("Ba", {"highlight": [0, 10]})),
@@ -722,7 +729,7 @@ def fp_mul_fields():
              ("Ra", {"hidden": False, "fill": "success"}), ("Rb", {"hidden": False}), ("Rh", {"hidden": False, "text": "0xC1A80000"}), ("Rl", {"hidden": False}),
              ("res", {"text": "0xC1A80000 = −21 exactly"})),
     ]
-    return spec("Multiplication: XOR signs, e_x + e_y − bias, one shift at most", (640, 555), (360, 555),
+    return spec("Multiplication: XOR signs, e_x + e_y − bias, one shift at most", (640, 634), (360, 555),
                 "The 32-bit words of 3.0 (0x40400000) and −7.0 (0xC0E00000), then the sign, exponent and result rows of their product.",
                 els, steps)
 
@@ -739,20 +746,22 @@ def fp_div_fields():
     q = fp.f32_bits(fp.div(100.0, 10.0))
     assert q == 0x41200000 and fp.decode(q) == 10
 
-    def word_row(id, y, b, lab, hidden=False, **kw):
+    def word_row(id, y, b, lab, hidden=False, wy=None, loff=14, **kw):
+        # wy: the wide rows' top (more room between rows than the phone's hex lines need).
+        wy = y if wy is None else wy
         hx = "0x" + "".join(f"{int(b[i:i+4], 2):X}" for i in range(0, 32, 4))
-        return [bits(id + "a", 44, y, b[:16], 36, only="wide", hidden=hidden, **kw),
-                bits(id + "b", 44, y + 40, b[16:], 36, only="wide", hidden=hidden),
+        return [bits(id + "a", 44, wy, b[:16], 36, only="wide", hidden=hidden, **kw),
+                bits(id + "b", 44, wy + 40, b[16:], 36, only="wide", hidden=hidden),
                 text(id + "h", 180, y + 22, hx, {"x": 180, "y": y + 22, "size": 15}, only="narrow", anchor="middle", size=17, mono=True, hidden=hidden, tone="subject"),
-                text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
+                text(id + "l", 44, wy - loff, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
 
     els = [*heads("Dividing 0x42C80000 by 0x41200000: the bias is added back", "Divide two IEEE words", 640, NW=360),
-           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
-           *word_row("A", 82, fp.binstr(A), "A = 0x42C80000 = 100 = 1.1001 × 2⁶"),
-           *word_row("B", 168, fp.binstr(B), "B = 0x41200000 = 10 = 1.01 × 2³"),
-           *word_row("E", 254, f"{e_fin:08b}" + "0" * 24, "e = 133 − 130 + 127 = 130", hidden=True),
-           *word_row("R", 340, fp.binstr(q), "result 0x41200000 = 10", hidden=True),
-           text("res", 320, 428, "", {"x": 180, "y": 432, "size": 14}, anchor="middle", size=16, tone="success", weight="bold")]
+           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 50, "size": 12}, size=16, mono=True, tone="muted"),
+           *word_row("A", 82, fp.binstr(A), "A = 0x42C80000 = 100 = 1.1001 × 2⁶", wy=86),
+           *word_row("B", 168, fp.binstr(B), "B = 0x41200000 = 10 = 1.01 × 2³", wy=190),
+           *word_row("E", 254, f"{e_fin:08b}" + "0" * 24, "e = 133 − 130 + 127 = 130", hidden=True, wy=294),
+           *word_row("R", 340, fp.binstr(q), "result 0x41200000 = 10", hidden=True, wy=398),
+           text("res", 320, 504, "", {"x": 180, "y": 432, "size": 14}, anchor="middle", size=16, tone="success", weight="bold")]
     steps = [
         step("Decode: A = 0 10000101 1001… = 1.1001 × 2⁶ = 100; B = 0 10000010 0100… = 1.01 × 2³ = 10.",
              ("Aa", {"highlight": [1, 10]}), ("Ba", {"highlight": [1, 10]})),
@@ -764,7 +773,7 @@ def fp_div_fields():
              ("Ra", {"hidden": False, "fill": "success"}), ("Rb", {"hidden": False}), ("Rh", {"hidden": False}), ("Rl", {"hidden": False}),
              ("res", {"text": "0x41200000 = 10 exactly"})),
     ]
-    return spec("Division: e_x − e_y + bias, at most one left shift", (640, 470), (360, 470),
+    return spec("Division: e_x − e_y + bias, at most one left shift", (640, 530), (360, 470),
                 "The words of 100.0 (0x42C80000) and 10.0 (0x41200000), the exponent row and the result of their quotient.",
                 els, steps)
 
@@ -823,20 +832,22 @@ def pow2_hex_add():
     w16 = w + 4 * 0x00800000
     assert w16 == 0x41800000 and fp.decode(w16) == 16.0
 
-    def word_row(id, y, b, lab, hidden=False, **kw):
+    def word_row(id, y, b, lab, hidden=False, wy=None, loff=14, **kw):
+        # wy: the wide rows' top (more room between rows than the phone's hex lines need).
+        wy = y if wy is None else wy
         hx = "0x" + "".join(f"{int(b[i:i+4], 2):X}" for i in range(0, 32, 4))
-        return [bits(id + "a", 44, y, b[:16], 36, only="wide", hidden=hidden, **kw),
-                bits(id + "b", 44, y + 40, b[16:], 36, only="wide", hidden=hidden),
+        return [bits(id + "a", 44, wy, b[:16], 36, only="wide", hidden=hidden, **kw),
+                bits(id + "b", 44, wy + 40, b[16:], 36, only="wide", hidden=hidden),
                 text(id + "h", 180, y + 22, hx, {"x": 180, "y": y + 22, "size": 15}, only="narrow", anchor="middle", size=17, mono=True, hidden=hidden, tone="subject"),
-                text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
+                text(id + "l", 44, wy - loff, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
 
     els = [*heads("Multiplying a float by 2ᵏ: add k to the exponent field", "×2ᵏ on the hex word", 640, NW=360),
            text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
-           *word_row("w", 82, fp.binstr(w), "1.0  (e = 127)"),
-           *word_row("k", 168, fp.binstr(4 * 0x00800000), "+ 4 × 0x00800000", hidden=True),
-           *word_row("r", 254, fp.binstr(w16), "16.0  (e = 131)", hidden=True),
-           text("res", 320, 342, "", {"x": 180, "y": 346, "size": 14}, anchor="middle", size=16, tone="success", weight="bold"),
-           text("lim", 320, 376, "", {"x": 180, "y": 380, "size": 13}, anchor="middle", size=15, tone="warning")]
+           *word_row("w", 82, fp.binstr(w), "1.0  (e = 127)", wy=86, loff=10),
+           *word_row("k", 168, fp.binstr(4 * 0x00800000), "+ 4 × 0x00800000", hidden=True, wy=204, loff=10),
+           *word_row("r", 254, fp.binstr(w16), "16.0  (e = 131)", hidden=True, wy=322, loff=10),
+           text("res", 320, 422, "", {"x": 180, "y": 346, "size": 14}, anchor="middle", size=16, tone="success", weight="bold"),
+           text("lim", 320, 454, "", {"x": 180, "y": 380, "size": 13}, anchor="middle", size=15, tone="warning")]
     steps = [
         step("1.0 is 0x3F800000: sign 0, exponent field 127, fraction all zeros. The significand of 2ᵏ is 1.0, so multiplying by 2ᵏ changes only the exponent.",
              ("wa", {"highlight": list(range(1, 9))})),
@@ -848,7 +859,7 @@ def pow2_hex_add():
         step("The trick works only while the exponent field stays in 1…254. ∞ stays ∞; a denormal × 2 shifts the fraction left instead, because there is no hidden 1.",
              ("lim", {"text": "only while 1 ≤ e ≤ 254; denormals shift the fraction instead"})),
     ]
-    return spec("Multiplying by a power of two on the hex word", (640, 410), (360, 410),
+    return spec("Multiplying by a power of two on the hex word", (640, 476), (360, 410),
                 "The 32-bit word of 1.0, the constant 4 × 0x00800000, and their sum 0x41800000 = 16.0.",
                 els, steps)
 
@@ -858,7 +869,7 @@ def build_all():
 
 
 def dump(s):
-    return json.dumps(s, ensure_ascii=False, indent=1) + "\n"
+    return tidy(json.dumps(s, ensure_ascii=False, indent=1)) + "\n"
 
 
 if __name__ == "__main__":

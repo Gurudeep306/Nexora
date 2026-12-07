@@ -3,10 +3,6 @@
  "title": "Bracketing a number between powers of two: the digit count",
  "width": 600,
  "height": 380,
- "narrow": {
-  "width": 360,
-  "height": 448
- },
  "intro": "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
  "elements": [
   {
@@ -35,12 +31,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2⁰ = 1",
    "narrow": {
     "x": 20,
     "y": 410,
     "w": 150
-   }
+   },
+   "label": "2⁰ = 1"
   },
   {
    "id": "p1",
@@ -52,12 +48,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2¹ = 2",
    "narrow": {
     "x": 20,
     "y": 384,
     "w": 163
-   }
+   },
+   "label": "2¹ = 2"
   },
   {
    "id": "p2",
@@ -69,12 +65,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2² = 4",
    "narrow": {
     "x": 20,
     "y": 358,
     "w": 176
-   }
+   },
+   "label": "2² = 4"
   },
   {
    "id": "p3",
@@ -86,12 +82,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2³ = 8",
    "narrow": {
     "x": 20,
     "y": 332,
     "w": 189
-   }
+   },
+   "label": "2³ = 8"
   },
   {
    "id": "p4",
@@ -103,12 +99,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2⁴ = 16",
    "narrow": {
     "x": 20,
     "y": 306,
     "w": 202
-   }
+   },
+   "label": "2⁴ = 16"
   },
   {
    "id": "p5",
@@ -120,12 +116,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2⁵ = 32",
    "narrow": {
     "x": 20,
     "y": 280,
     "w": 215
-   }
+   },
+   "label": "2⁵ = 32"
   },
   {
    "id": "p6",
@@ -137,12 +133,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2⁶ = 64",
    "narrow": {
     "x": 20,
     "y": 254,
     "w": 228
-   }
+   },
+   "label": "2⁶ = 64"
   },
   {
    "id": "p7",
@@ -154,12 +150,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2⁷ = 128",
    "narrow": {
     "x": 20,
     "y": 228,
     "w": 241
-   }
+   },
+   "label": "2⁷ = 128"
   },
   {
    "id": "p8",
@@ -171,12 +167,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2⁸ = 256",
    "narrow": {
     "x": 20,
     "y": 202,
     "w": 254
-   }
+   },
+   "label": "2⁸ = 256"
   },
   {
    "id": "p9",
@@ -188,12 +184,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2⁹ = 512",
    "narrow": {
     "x": 20,
     "y": 176,
     "w": 267
-   }
+   },
+   "label": "2⁹ = 512"
   },
   {
    "id": "p10",
@@ -205,12 +201,12 @@
    "mono": true,
    "size": 14,
    "tone": "muted",
-   "label": "2¹⁰ = 1024",
    "narrow": {
     "x": 20,
     "y": 150,
     "w": 280
-   }
+   },
+   "label": "2¹⁰ = 1024"
   },
   {
    "id": "mark",
@@ -222,13 +218,13 @@
    "tone": "accent",
    "fill": "none",
    "hidden": true,
-   "label": "",
    "narrow": {
     "x": 12,
     "y": 146,
     "w": 296,
     "h": 56
-   }
+   },
+   "label": ""
   },
   {
    "id": "verdict",
@@ -365,5 +361,9 @@
     }
    ]
   }
- ]
+ ],
+ "narrow": {
+  "width": 360,
+  "height": 448
+ }
 }

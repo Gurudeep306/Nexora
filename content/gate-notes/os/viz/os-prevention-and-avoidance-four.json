@@ -5,7 +5,7 @@
  "height": 230,
  "narrow": {
   "width": 340,
-  "height": 344,
+  "height": 342,
   "below": 560
  },
  "intro": "Four boxes: prevention, avoidance, detection and the ostrich algorithm. Each step lights one up and says what it costs.",
@@ -126,7 +126,7 @@
    "weight": "bold",
    "narrow": {
     "x": 88.0,
-    "y": 162,
+    "y": 160,
     "size": 12
    }
   },
@@ -161,7 +161,7 @@
    "weight": "bold",
    "narrow": {
     "x": 258.0,
-    "y": 162,
+    "y": 160,
     "size": 12
    }
   },
@@ -266,7 +266,7 @@
    "type": "text",
    "x": 484,
    "y": 86,
-   "text": "ignore it; restart if it",
+   "text": "ignore it; restart",
    "size": 11,
    "anchor": "start",
    "mono": false,
@@ -282,7 +282,7 @@
    "type": "text",
    "x": 484,
    "y": 101,
-   "text": "ever happens",
+   "text": "if it ever happens",
    "size": 11,
    "anchor": "start",
    "mono": false,
@@ -305,7 +305,7 @@
    "weight": "bold",
    "narrow": {
     "x": 12,
-    "y": 284,
+    "y": 282,
     "size": 12
    }
   },
@@ -322,7 +322,7 @@
    "tone": "muted",
    "narrow": {
     "x": 12,
-    "y": 308
+    "y": 306
    }
   }
  ],

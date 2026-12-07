@@ -5,7 +5,7 @@
  "height": 274,
  "narrow": {
   "width": 340,
-  "height": 340,
+  "height": 406,
   "below": 560
  },
  "intro": "GATE 2001: how does the CPU go from privileged mode back to non-privileged? Note the asymmetry: entering kernel mode needs a trap; leaving it does not.",
@@ -26,21 +26,21 @@
    ],
    "header": true,
    "mono": true,
-   "narrow": {
-    "x": 10,
-    "cellW": 106.6667,
-    "colW": [
-     42,
-     198,
-     80
-    ],
-    "cellH": 46
-   },
    "colW": [
     70,
     380,
     150
-   ]
+   ],
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667,
+    "cellH": 46,
+    "colW": [
+     42,
+     198,
+     80
+    ]
+   }
   },
   {
    "id": "note",
@@ -54,8 +54,8 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11,
-    "y": 316
+    "y": 376,
+    "size": 11
    }
   }
  ],

@@ -119,23 +119,25 @@ def hv_types():
             xs = [m, m + cw + gap, m + 2 * (cw + gap)]
             tops = [100, 100, 100]
         else:
+            # Phone: one full stack per type, one under the other.
             cw = 320
             xs = [m, m, m]
-            tops = [96, 182, 268]
-        h = 360 if wide else 430
+            tops = [82, 228, 374]
+        h = 360 if wide else 534
         runs = ["in the firmware", "on bare silicon", "on a host OS"]
         exs = ["IBM LPARs, SPARC LDoms", "ESXi, Xen, Hyper-V, KVM", "VirtualBox, QEMU"]
         els = []
         cols = ["info", "accent", "subject"]
         for i, (t, x, top) in enumerate(zip(HYPERVISOR_TYPES, xs, tops)):
-            bh = 26 if wide else 24
+            bh = 26 if wide else 22
+            step = 34 if wide else 26
             els += [
-                T(f"h{i}", x, top - 22, f"Type {t['type']}", 12 if wide else 11, weight="bold", tone=cols[i]),
+                T(f"h{i}", x, top - 22 if wide else top - 8, f"Type {t['type']}", 12 if wide else 11, weight="bold", tone=cols[i]),
                 B(f"a{i}", x, top, cw, bh, "VM 1  VM 2  VM 3", "ink", "none", False, 11),
-                B(f"b{i}", x, top + 34, cw, bh, runs[i], cols[i], "none", False, 11),
-                B(f"c{i}", x, top + 68, cw, bh, "host OS" if t["type"] == 2 else "no host OS", "muted", "none", False, 11),
-                B(f"d{i}", x, top + 102, cw, bh, "bare silicon", "muted", "none", False, 11),
-                T(f"ex{i}", x, top + 140, exs[i], 11, tone="muted"),
+                B(f"b{i}", x, top + step, cw, bh, runs[i], cols[i], "none", False, 11),
+                B(f"c{i}", x, top + 2 * step, cw, bh, "host OS" if t["type"] == 2 else "no host OS", "muted", "none", False, 11),
+                B(f"d{i}", x, top + 3 * step, cw, bh, "bare silicon", "muted", "none", False, 11),
+                T(f"ex{i}", x, top + 140 if wide else top + 118, exs[i], 11, tone="muted"),
             ]
         els.append(T("note", W / 2, h - 14, "", 13 if wide else 11, anchor="middle"))
         steps = [

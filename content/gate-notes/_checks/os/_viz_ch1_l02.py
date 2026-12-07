@@ -640,14 +640,21 @@ def pyq_walk(title, intro, options, caps, notes, final_cap, final_note, extra_el
     elements placed above the table (e.g. a small flow)."""
     rows = [["opt", "statement", "verdict"]] + [[l, t, ""] for l, t, _v in options]
 
+    # A phone fits a long statement on two lines in taller rows.
+    long_text = max(len(t) for _l, t, _v in options) > 24
+
     def build(W):
         wide = W > 400
         m = 20 if wide else 10
         ty = 60 + (180 if extra_els else 0)  # table y when extras exist
+        ch = 46 if (long_text and not wide) else 24
         els = list(extra_els(W, wide)) if extra_els else []
+        tb = TB("tb", m, ty, (W - 2 * m) / 3, ch, [rows[0]])
+        # A narrow option column, a wide statement column (the table fills W - 2m).
+        tb["colW"] = [70, 380, 150] if wide else [42, 198, 80]
         els += [
-            TB("tb", m, ty, (W - 2 * m) / 3, 24, [rows[0]]),
-            T("note", W / 2, ty + (len(rows) + 1) * 24 + 40, "", 13 if wide else 11, anchor="middle"),
+            tb,
+            T("note", W / 2, ty + (len(rows) + 1) * ch + 40, "", 13 if wide else 11, anchor="middle"),
         ]
         steps = [{"caption": "Read the question carefully, then watch each option get a verdict one by one. The trap in most of these is an absolute word ('always', 'never', 'only') — check it against the mechanism.",
                   "patches": [{"id": "tb", "set": {"highlight": [[0, c] for c in range(3)]}},
@@ -671,7 +678,7 @@ def pyq_walk(title, intro, options, caps, notes, final_cap, final_note, extra_el
                       "patches": [{"id": "note", "set": {"text": "trap vs context switch — keep them apart"}}]})
         if extra_steps:
             steps += extra_steps
-        h = ty + (len(rows) + 1) * 24 + 70
+        h = ty + (len(rows) + 1) * ch + 70
         return {"title": title, "height": h, "intro": intro, "elements": els, "steps": steps}
     return responsive(build)
 
