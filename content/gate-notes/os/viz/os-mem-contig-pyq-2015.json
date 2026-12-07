@@ -177,7 +177,13 @@
     {
      "id": "note",
      "set": {
-      "text": "partitions: 200, 400, 600, 500, 300, 250 KB"
+      "text": "partitions: 200, 400, 600, 500, 300,"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "250 KB"
      }
     }
    ]
@@ -276,6 +282,12 @@
      "set": {
       "text": "P1 -> 400K partition (waste 43 KB)"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -372,6 +384,12 @@
      "id": "note",
      "set": {
       "text": "P2 -> 250K partition (waste 40 KB)"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -470,6 +488,12 @@
      "set": {
       "text": "P3 -> 500K partition (waste 32 KB)"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -567,6 +591,12 @@
      "set": {
       "text": "P4 -> 600K partition (waste 109 KB)"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -593,6 +623,12 @@
       "text": "never allotted: 200K, 300K",
       "tone": "danger"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -602,14 +638,14 @@
     {
      "id": "note",
      "set": {
-      "text": "unallotted 200K & 300K; internal fragmentation",
+      "text": "unallotted 200K & 300K; internal",
       "tone": "success"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "224 KB"
+      "text": "fragmentation 224 KB"
      }
     }
    ]

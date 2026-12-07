@@ -517,13 +517,13 @@ def inverted_walk():
         rows[4] = ["3", "7", "42"]
         rows[7] = ["6", "7", "43"]
         return {"title": "Inverted page table: search by (pid, vpn) over the frames",
-                "height": 380 if wide else 400,
+                "height": 380 if wide else 416,
                 "intro": "An inverted page table has exactly one entry per physical frame; entry f stores which (pid, vpn) lives in frame f. Translating (pid 7, vpn 43) means scanning until the match: frame 6, after 7 reads.",
                 "elements": [
                     txt("cap", W / 2, 34, "one entry per physical frame", size=14 if wide else 12, weight="bold"),
                     table_el("tb", pad, 56, (W - 2 * pad) / 3, 27, rows),
-                    txt("note", W / 2, 316 if wide else 336, "", size=13 if wide else 11),
-                    txt("acc", W / 2, 348 if wide else 368, "reads: 0", size=14, weight="bold"),
+                    txt("note", W / 2, 316 if wide else 326, "", size=13 if wide else 11),
+                    txt("acc", W / 2, 348 if wide else 380, "reads: 0", size=14, weight="bold"),
                 ],
                 "steps": [
                     {"caption": "Eight frames, so the table has exactly 8 entries - no matter how large the virtual address space is or how many processes run. Entry 3 holds (pid 7, vpn 42), entry 6 holds (pid 7, vpn 43).",

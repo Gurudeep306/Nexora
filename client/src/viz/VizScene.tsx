@@ -319,7 +319,7 @@ function wrapLines(t: SVGTextElement, text: string, fs: number, bold: boolean, m
   return lines.length > 1 && lines.length <= Math.min(3, room) ? lines.join('\n') : null
 }
 
-function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', maxW, maxH }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal'; anchor?: 'start' | 'middle' | 'end'; maxW?: number; maxH?: number }) {
+function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', maxW, maxH, down }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal'; anchor?: 'start' | 'middle' | 'end'; maxW?: number; maxH?: number; down?: boolean }) {
   const { minFs } = useContext(FitCtx)
   const ref = useRef<SVGTextElement>(null)
   const [wrapped, setWrapped] = useState<string | null>(null)
@@ -342,9 +342,10 @@ function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle', 
       fill={color}
     >
       {shown.includes('\n')
-        ? // A label written on two (or more) lines: stacked, the block centred where one line would sit.
+        ? // A label written on two (or more) lines: stacked, the block centred where one line would sit
+          // (inside a shape); free text that wrapped keeps its first line in place and grows down.
           shown.split('\n').map((line, i, all) => (
-            <tspan key={i} x={x} dy={i === 0 ? `${-(all.length - 1) * 0.6}em` : '1.2em'}>
+            <tspan key={i} x={x} dy={i === 0 ? (down && wrapped ? '0' : `${-(all.length - 1) * 0.6}em`) : '1.2em'}>
               {line}
             </tspan>
           ))
@@ -370,14 +371,16 @@ function shownOpacity(el: VizElement, byId: Map<string, VizElement>): number {
 
 /** A free line of text: on a phone it may wrap at word breaks, never running off the drawing. */
 function FreeText({ el, color }: { el: Extract<VizElement, { type: 'text' }>; color: string }) {
-  // Only the phone layout wraps free text: on a wide screen the figure already fits its text.
-  const { width, narrow } = useContext(FitCtx)
+  // Free text wraps at word breaks when it would run past the canvas edge (on a
+  // phone that is often; on a wide screen only a long line does).
+  const { width } = useContext(FitCtx)
   const a = el.anchor ?? 'start'
-  const room = !width || !narrow ? undefined : a === 'start' ? width - el.x - 6 : a === 'end' ? el.x - 6 : 2 * Math.min(el.x, width - el.x) - 12
-  return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={a} maxW={room} />
+  const room = !width ? undefined : a === 'start' ? width - el.x - 6 : a === 'end' ? el.x - 6 : 2 * Math.min(el.x, width - el.x) - 12
+  return <Label x={el.x} y={el.y} text={el.text} mono={el.mono} size={el.size ?? 15} color={color} weight={el.weight === 'bold' ? 'bold' : 'normal'} anchor={a} maxW={room} down />
 }
 
 const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; byId: Map<string, VizElement>; sketch: Sketcher | null }) {
+  const fit = useContext(FitCtx)
   const stroke = tone(el.tone)
   const fill = wash(el.fill, el.emphasis === 'strong')
   const muted = el.tone === 'muted'
@@ -553,8 +556,22 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
       const span = el.t1 - el.t0 || 1
       const X = (t: number) => el.x + ((t - el.t0) / span) * el.w
       const base = el.y + el.h
-      const ticks = ganttTicks(el)
       const fs = el.size ?? 13
+      // Tick numbers need room to be read at the size they are really drawn (never
+      // below the floor): a number too close to the last one shown is skipped,
+      // and the axis end is always kept.
+      const tickFs = Math.max(fs - 1, fit.minFs)
+      const ticks = (() => {
+        const all = ganttTicks(el)
+        const out: number[] = []
+        const wOf = (t: number) => fmtTime(t).length * tickFs * 0.62
+        for (const t of all) {
+          const prev = out[out.length - 1]
+          if (prev === undefined || X(t) - X(prev) >= (wOf(prev) + wOf(t)) / 2 + 4) out.push(t)
+          else if (t === el.t1 && out.length > 1) out[out.length - 1] = t
+        }
+        return out
+      })()
       return (
         <>
           {el.label && <Label x={el.x} y={el.y - 14} text={el.label} size={13} color="var(--color-text-secondary)" anchor="start" />}
@@ -770,15 +787,11 @@ function fitBox(m: DOMRect, width: number, height: number, narrow = false): stri
   // On a phone, free text wraps to the canvas after this is measured: a long
   // line must not widen the view (it would shrink everything), and the lines
   // it wraps into need a little room above and below.
-  const b = narrow
-    ? (() => {
-        const x0 = Math.max(m.x, 0)
-        const x1 = Math.min(m.x + m.width, width)
-        const y0 = Math.max(m.y - 18, Math.min(m.y, 0))
-        const y1 = Math.min(m.y + m.height + 18, Math.max(m.y + m.height, height))
-        return new DOMRect(x0, y0, Math.max(0, x1 - x0), Math.max(0, y1 - y0))
-      })()
-    : m
+  // (Text that wraps grows downward, so a little room is kept under the drawing in both layouts.)
+  const x0 = narrow ? Math.max(m.x, 0) : m.x
+  const x1 = narrow ? Math.min(m.x + m.width, width) : m.x + m.width
+  const y1 = Math.min(m.y + m.height + 20, Math.max(m.y + m.height, height + 20))
+  const b = new DOMRect(x0, m.y, Math.max(0, x1 - x0), Math.max(0, y1 - m.y))
   let w = Math.max(b.width + PAD * 2, width * MIN_SHARE)
   let h = Math.max(b.height + PAD * 2, height * MIN_SHARE * 0.5)
   // Never wider or taller than needed to show everything, never smaller than the minimum share.
