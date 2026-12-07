@@ -12,6 +12,7 @@ import { ActivityHeatmap } from '@/components/profile/ActivityHeatmap'
 import { ACCENTS, CoverArt, coverId } from '@/components/profile/covers'
 import { BadgeCard, Timeline } from '@/components/profile/Showcase'
 import { RankCard } from '@/components/profile/RankCard'
+import { LearningCard } from '@/components/profile/LearningCard'
 import { Bridge, Colophon, DifficultyMultiples, Folio, LanguageList, Seal, Shelf, TopicBars } from '@/components/profile/Notebook'
 import { calendarSentence, usePersonJsonLd } from '@/components/profile/notebook-data'
 import { PostCard } from '@/components/social/feed/PostCard'
@@ -540,6 +541,13 @@ function Overview({ show, isSelf, onAll }: { show: Showcase; isSelf: boolean; on
           </Folio>
         )}
       </div>
+
+      {/* Your own learning: courses under way and lessons finished (from Courses). */}
+      {isSelf && (
+        <div className="pf-bento-12">
+          <LearningCard className="col-span-full" />
+        </div>
+      )}
 
       {/* Row 3: 5:4:3 Topic Radar/Bars + Language Stack + Connected Judges */}
       <div className="pf-bento-12">

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { io, type Socket } from 'socket.io-client'
+import type { Socket } from 'socket.io-client'
 import { useAuth } from '@/context/AuthContext'
 import { API_BASE } from '@/lib/api'
 
@@ -16,12 +16,20 @@ export function SocketProvider({ children, enabled = true }: { children: React.R
     // deploy VITE_API_URL points at the API host. Either way the session cookie
     // rides along on the handshake (withCredentials); the server derives who we
     // are from it and registers presence on connect — no username is sent.
+    // The client library loads on its own (not in the first page's script): the
+    // page draws first, the live connection follows a moment later.
     const opts = { transports: ['websocket', 'polling'], withCredentials: true }
-    const connection = API_BASE ? io(API_BASE, opts) : io(opts)
-    connection.on('connect', () => setSocket(connection))
-    connection.on('disconnect', () => setSocket(null))
+    let connection: Socket | null = null
+    let gone = false
+    void import('socket.io-client').then(({ io }) => {
+      if (gone) return
+      connection = API_BASE ? io(API_BASE, opts) : io(opts)
+      connection.on('connect', () => setSocket(connection))
+      connection.on('disconnect', () => setSocket(null))
+    })
     return () => {
-      connection.disconnect()
+      gone = true
+      connection?.disconnect()
     }
   }, [enabled, username])
 

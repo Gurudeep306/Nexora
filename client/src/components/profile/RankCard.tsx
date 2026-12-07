@@ -62,6 +62,19 @@ export function RankCard({ s }: { s: NonNullable<Showcase['stats']> }) {
         )}
       </div>
 
+      {/* The whole ladder, Bit to ∞ Overflow: where you are among the 11 ranks. */}
+      <div className="pf-ladder" aria-label={`Rank ${lv.level} of ${LEVELS.length}: ${lv.name}`} role="img">
+        <ol>
+          {LEVELS.map((name, i) => (
+            <li key={name} data-on={i < lv.level || undefined} data-here={i === lv.level - 1 || undefined} title={name} />
+          ))}
+        </ol>
+        <p>
+          <span>{LEVELS[0]}</span>
+          <span>{LEVELS[LEVELS.length - 1]}</span>
+        </p>
+      </div>
+
       <div className="pf-rank-foot">
         {!top && next && (
           <div className="pf-rank-next">
