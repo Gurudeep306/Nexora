@@ -404,6 +404,14 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
       )
     case 'circle':
     case 'node':
+      // A large circle is a region (a Venn set, a parity circle): see-through, so overlaps stay visible.
+      if (el.r > 46)
+        return (
+          <>
+            <circle className="nm-set" data-tone={t} cx={el.cx} cy={el.cy} r={el.r} strokeDasharray={dashed ? '6 5' : undefined} />
+            {el.label && <Label x={el.cx} y={el.cy} text={el.label} mono={el.mono} size={el.size} color={text} maxW={el.r * 2 - 6} maxH={el.r * 1.5} />}
+          </>
+        )
       return (
         <>
           <g className="nm-block" data-tone={t}>

@@ -332,7 +332,7 @@ path.nm-zone-line { fill: none; }
 .nm-line[data-tone='warn'] .nm-line-path { stroke: var(--color-state-warning); }
 .nm-line[data-tone='error'] .nm-line-path { stroke: var(--color-state-error); }
 .nm-lost { stroke: var(--color-state-error); stroke-width: 2.5; stroke-linecap: round; }
-.nm-set { fill: color-mix(in oklab, var(--nm-block) 55%, transparent); stroke: var(--nm-sub); stroke-width: 1.75; }
+.nm-set { fill: color-mix(in oklab, var(--nm-block) 28%, transparent); stroke: var(--nm-sub); stroke-width: 1.75; }
 .nm-end { fill: var(--nm-accent); stroke: var(--nm-accent); stroke-width: 2; }
 .nm-end[data-hollow] { fill: var(--nm-stage); }
 .nm-end[data-tone='done'] { fill: var(--color-state-success); stroke: var(--color-state-success); }
@@ -395,3 +395,8 @@ path.nm-zone-line { fill: none; }
   font-weight: 600;
   color: var(--color-text-primary);
 }
+.nm-set[data-tone='active'], .nm-set[data-tone='focus'] { stroke: var(--nm-accent); fill: color-mix(in oklab, var(--nm-accent) 10%, transparent); }
+.nm-set[data-tone='done'] { stroke: var(--color-state-success); fill: color-mix(in oklab, var(--color-state-success) 10%, transparent); }
+.nm-set[data-tone='warn'] { stroke: var(--color-state-warning); fill: color-mix(in oklab, var(--color-state-warning) 10%, transparent); }
+.nm-set[data-tone='error'] { stroke: var(--color-state-error); fill: color-mix(in oklab, var(--color-state-error) 10%, transparent); }
+.nm-set[data-tone='muted'] { opacity: 0.5; }
