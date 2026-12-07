@@ -318,7 +318,7 @@ from a range, since test files run in parallel and a clash fails the run.
   grouped, one plain line each, where it lives and a link straight there,
   with a search box. The list is `pages/explore/features.ts`: when you add a
   feature people should find, add it there too (true names and addresses
-  only). It is in the Dock (a default pin; Messages is not pinned, it is a section of Community), at the
+  only). It is in the Dock's "…" menu header (Dock v9 has no repeated icons: Search, Messages and GATE PYQs left the Dock because the top bar and GATE already have them), at the
   top of the Dock's "…" menu, and in the nav ("Discover").
 - **Live lectures** (Live → Start a room or lecture → Live lecture; rooms
   with `kind = 'lecture'`): the host and co-hosts teach; everyone else joins
@@ -440,7 +440,13 @@ from a range, since test files run in parallel and a clash fails the run.
   courses:tree`) builds `content/courses/_tree.json` from the subject maps, the
   written notes and the DSA syllabus; links come from real `requires` and
   lesson prerequisites, cut by transitive reduction, laid out with dagre (MIT)
-  at build time; `tests/courses-tree.test.js` fails while it is stale. Served by
+  at build time; `tests/courses-tree.test.js` fails while it is stale. Subject
+  links are only the reviewed prerequisites in `content/courses/prereqs.json`
+  (each with its reason; no cycles, checked by the test), never derived from
+  loose concept references. Subjects are grouped into clusters (their streams,
+  with a line each in `content/nexus/_streams.json`), each laid out on its own
+  and packed foundations-first; a cluster's outline shows only while all its
+  subjects are in place, and Reset restores every box and the view. Served by
   `GET /api/courses/tree`. The page (`pages/CoursesPage.tsx`,
   `components/courses/`) draws it with React Flow on a bounded plane (boxes
   drag but never leave it), each subject carrying its own small chapter web

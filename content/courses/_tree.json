@@ -12,8 +12,8 @@
   }
  },
  "size": {
-  "w": 2662,
-  "h": 5719
+  "w": 2968,
+  "h": 2788
  },
  "links": [
   [
@@ -29,22 +29,6 @@
    "cp"
   ],
   [
-   "algo",
-   "distributed-systems"
-  ],
-  [
-   "algo",
-   "number-theory"
-  ],
-  [
-   "algo",
-   "parallel-programming"
-  ],
-  [
-   "algo",
-   "reinforcement-learning"
-  ],
-  [
    "app",
    "android"
   ],
@@ -53,20 +37,16 @@
    "ios"
   ],
   [
+   "backend-frameworks",
+   "apis-microservices"
+  ],
+  [
    "c",
    "cpp"
   ],
   [
    "c",
-   "cybersecurity"
-  ],
-  [
-   "c",
-   "embedded-iot"
-  ],
-  [
-   "c",
-   "java"
+   "os"
   ],
   [
    "c",
@@ -74,11 +54,11 @@
   ],
   [
    "calc",
-   "ml"
+   "numerical-methods"
   ],
   [
    "calc",
-   "numerical-methods"
+   "prob"
   ],
   [
    "cloud",
@@ -90,27 +70,15 @@
   ],
   [
    "cn",
+   "cybersecurity"
+  ],
+  [
+   "cn",
    "distributed-systems"
   ],
   [
    "cn",
    "embedded-iot"
-  ],
-  [
-   "cn",
-   "game-dev"
-  ],
-  [
-   "cn",
-   "linux-shell"
-  ],
-  [
-   "cn",
-   "quantum-computing"
-  ],
-  [
-   "cn",
-   "web"
   ],
   [
    "coa",
@@ -121,16 +89,8 @@
    "os"
   ],
   [
-   "complexity",
-   "cryptography"
-  ],
-  [
    "computer-graphics",
    "game-dev"
-  ],
-  [
-   "computer-vision",
-   "genai-llms"
   ],
   [
    "computer-vision",
@@ -138,7 +98,11 @@
   ],
   [
    "containers",
-   "backend-frameworks"
+   "apis-microservices"
+  ],
+  [
+   "containers",
+   "devops"
   ],
   [
    "cpp",
@@ -153,16 +117,8 @@
    "blockchain"
   ],
   [
-   "dbms",
-   "distributed-systems"
-  ],
-  [
-   "dbms",
-   "sql"
-  ],
-  [
-   "dbms",
-   "web"
+   "cryptography",
+   "cybersecurity"
   ],
   [
    "deep",
@@ -173,40 +129,40 @@
    "nlp"
   ],
   [
-   "deep",
-   "reinforcement-learning"
+   "devops",
+   "mlops"
   ],
   [
    "distributed-systems",
    "blockchain"
   ],
   [
-   "dl",
-   "cn"
+   "distributed-systems",
+   "data-engineering"
   ],
   [
    "dl",
    "coa"
   ],
   [
-   "dl",
-   "dm"
-  ],
-  [
-   "dl",
-   "toc"
+   "dm",
+   "algo"
   ],
   [
    "dm",
-   "c"
+   "dbms"
   ],
   [
    "dm",
-   "la"
+   "graph-theory"
   ],
   [
    "dm",
    "number-theory"
+  ],
+  [
+   "dm",
+   "toc"
   ],
   [
    "dsa",
@@ -214,7 +170,7 @@
   ],
   [
    "dsa",
-   "cn"
+   "cd"
   ],
   [
    "dsa",
@@ -222,11 +178,7 @@
   ],
   [
    "dsa",
-   "dm"
-  ],
-  [
-   "git",
-   "data-science"
+   "information-retrieval"
   ],
   [
    "git",
@@ -234,15 +186,7 @@
   ],
   [
    "git",
-   "mlops"
-  ],
-  [
-   "git",
    "software-engineering"
-  ],
-  [
-   "graph-theory",
-   "information-retrieval"
   ],
   [
    "java",
@@ -250,19 +194,11 @@
   ],
   [
    "java",
-   "backend-frameworks"
-  ],
-  [
-   "java",
    "oop-patterns"
   ],
   [
    "javascript",
-   "backend-frameworks"
-  ],
-  [
-   "javascript",
-   "blockchain"
+   "frontend-frameworks"
   ],
   [
    "javascript",
@@ -270,39 +206,27 @@
   ],
   [
    "la",
-   "calc"
+   "computer-graphics"
   ],
   [
    "la",
-   "cpp"
+   "ml"
   ],
   [
    "la",
-   "prob"
+   "numerical-methods"
   ],
   [
    "la",
-   "python"
+   "quantum-computing"
+  ],
+  [
+   "linux-shell",
+   "cloud"
   ],
   [
    "linux-shell",
    "containers"
-  ],
-  [
-   "linux-shell",
-   "cybersecurity"
-  ],
-  [
-   "linux-shell",
-   "devops"
-  ],
-  [
-   "linux-shell",
-   "robotics"
-  ],
-  [
-   "ml",
-   "data-science"
   ],
   [
    "ml",
@@ -313,20 +237,16 @@
    "mlops"
   ],
   [
+   "ml",
+   "reinforcement-learning"
+  ],
+  [
    "nlp",
-   "information-retrieval"
+   "genai-llms"
   ],
   [
    "number-theory",
    "cryptography"
-  ],
-  [
-   "number-theory",
-   "quantum-computing"
-  ],
-  [
-   "numerical-methods",
-   "computer-graphics"
   ],
   [
    "oop-patterns",
@@ -334,31 +254,11 @@
   ],
   [
    "os",
-   "dbms"
-  ],
-  [
-   "os",
-   "embedded-iot"
-  ],
-  [
-   "os",
-   "linux-shell"
+   "cn"
   ],
   [
    "os",
    "parallel-programming"
-  ],
-  [
-   "os",
-   "python"
-  ],
-  [
-   "parallel-programming",
-   "computer-graphics"
-  ],
-  [
-   "parallel-programming",
-   "ios"
   ],
   [
    "prob",
@@ -366,19 +266,11 @@
   ],
   [
    "prob",
-   "complexity"
-  ],
-  [
-   "prob",
-   "graph-theory"
+   "information-retrieval"
   ],
   [
    "prob",
    "ml"
-  ],
-  [
-   "prob",
-   "numerical-methods"
   ],
   [
    "prob",
@@ -390,10 +282,6 @@
   ],
   [
    "python",
-   "backend-frameworks"
-  ],
-  [
-   "python",
    "data-engineering"
   ],
   [
@@ -402,19 +290,7 @@
   ],
   [
    "python",
-   "genai-llms"
-  ],
-  [
-   "python",
-   "nlp"
-  ],
-  [
-   "python",
-   "quantum-computing"
-  ],
-  [
-   "reinforcement-learning",
-   "genai-llms"
+   "ml"
   ],
   [
    "reinforcement-learning",
@@ -422,15 +298,7 @@
   ],
   [
    "sql",
-   "android"
-  ],
-  [
-   "sql",
    "backend-frameworks"
-  ],
-  [
-   "sql",
-   "cloud"
   ],
   [
    "sql",
@@ -442,11 +310,7 @@
   ],
   [
    "statistics",
-   "mlops"
-  ],
-  [
-   "statistics",
-   "ui-ux"
+   "data-science"
   ],
   [
    "toc",
@@ -457,91 +321,173 @@
    "complexity"
   ],
   [
-   "toc",
-   "linux-shell"
-  ],
-  [
-   "typescript",
-   "frontend-frameworks"
-  ],
-  [
-   "web",
-   "apis-microservices"
-  ],
-  [
    "web",
    "app"
   ],
   [
    "web",
-   "cybersecurity"
+   "backend-frameworks"
   ],
   [
    "web",
-   "go"
-  ],
-  [
-   "web",
-   "java"
-  ],
-  [
-   "web",
-   "javascript"
-  ],
-  [
-   "web",
-   "rust"
-  ],
-  [
-   "web",
-   "ui-ux"
+   "frontend-frameworks"
   ]
  ],
  "streams": [
   {
    "id": "core-cs",
    "name": "GATE Core CS",
-   "hue": "#5b8cff"
+   "hue": "#5b8cff",
+   "line": "How computers and programs work, from logic gates to compilers: the GATE CSE core."
   },
   {
    "id": "math",
    "name": "Mathematics",
-   "hue": "#8b5cf6"
+   "hue": "#8b5cf6",
+   "line": "The mathematics under computing: logic and proof, counting, matrices, calculus and chance."
   },
   {
    "id": "ai-data",
    "name": "AI & Data",
-   "hue": "#ec4899"
+   "hue": "#ec4899",
+   "line": "Learning from data: machine learning, deep learning, language, vision and the pipelines around them."
   },
   {
    "id": "languages",
    "name": "Programming Languages",
-   "hue": "#f59e0b"
+   "hue": "#f59e0b",
+   "line": "The languages you write in, from C to Rust, each taught on its own terms."
   },
   {
    "id": "web-app",
    "name": "Web & App",
-   "hue": "#10b981"
+   "hue": "#10b981",
+   "line": "Building for people: web pages, servers, frameworks and mobile apps."
   },
   {
    "id": "software-engineering",
    "name": "Software Engineering",
-   "hue": "#14b8a6"
+   "hue": "#14b8a6",
+   "line": "Building software that lasts: design patterns, testing, APIs and services."
   },
   {
    "id": "systems-cloud",
    "name": "Systems & Cloud",
-   "hue": "#06b6d4"
+   "hue": "#06b6d4",
+   "line": "Running software at scale: Linux, concurrency, distributed systems, containers, cloud and DevOps."
   },
   {
    "id": "security",
    "name": "Security",
-   "hue": "#ef4444"
+   "hue": "#ef4444",
+   "line": "Keeping systems and data safe: cryptography, attacks, defences and blockchains."
   },
   {
    "id": "theory-frontier",
    "name": "Theory & Frontier",
-   "hue": "#a78bfa"
+   "hue": "#a78bfa",
+   "line": "Beyond the core: complexity, contests, graphics, games and quantum computing."
+  }
+ ],
+ "clusters": [
+  {
+   "id": "math",
+   "name": "Mathematics",
+   "line": "The mathematics under computing: logic and proof, counting, matrices, calculus and chance.",
+   "hue": "#8b5cf6",
+   "x": 40,
+   "y": 40,
+   "w": 904,
+   "h": 786,
+   "members": 9
+  },
+  {
+   "id": "core-cs",
+   "name": "GATE Core CS",
+   "line": "How computers and programs work, from logic gates to compilers: the GATE CSE core.",
+   "hue": "#5b8cff",
+   "x": 1000,
+   "y": 40,
+   "w": 1208,
+   "h": 729,
+   "members": 10
+  },
+  {
+   "id": "languages",
+   "name": "Programming Languages",
+   "line": "The languages you write in, from C to Rust, each taught on its own terms.",
+   "hue": "#f59e0b",
+   "x": 2264,
+   "y": 40,
+   "w": 600,
+   "h": 1044,
+   "members": 8
+  },
+  {
+   "id": "systems-cloud",
+   "name": "Systems & Cloud",
+   "line": "Running software at scale: Linux, concurrency, distributed systems, containers, cloud and DevOps.",
+   "hue": "#06b6d4",
+   "x": 40,
+   "y": 1140,
+   "w": 904,
+   "h": 709,
+   "members": 8
+  },
+  {
+   "id": "ai-data",
+   "name": "AI & Data",
+   "line": "Learning from data: machine learning, deep learning, language, vision and the pipelines around them.",
+   "hue": "#ec4899",
+   "x": 1000,
+   "y": 1140,
+   "w": 1208,
+   "h": 910,
+   "members": 12
+  },
+  {
+   "id": "web-app",
+   "name": "Web & App",
+   "line": "Building for people: web pages, servers, frameworks and mobile apps.",
+   "hue": "#10b981",
+   "x": 40,
+   "y": 2106,
+   "w": 904,
+   "h": 575,
+   "members": 7
+  },
+  {
+   "id": "security",
+   "name": "Security",
+   "line": "Keeping systems and data safe: cryptography, attacks, defences and blockchains.",
+   "hue": "#ef4444",
+   "x": 1000,
+   "y": 2106,
+   "w": 600,
+   "h": 374,
+   "members": 3
+  },
+  {
+   "id": "theory-frontier",
+   "name": "Theory & Frontier",
+   "line": "Beyond the core: complexity, contests, graphics, games and quantum computing.",
+   "hue": "#a78bfa",
+   "x": 1656,
+   "y": 2106,
+   "w": 600,
+   "h": 642,
+   "members": 5
+  },
+  {
+   "id": "software-engineering",
+   "name": "Software Engineering",
+   "line": "Building software that lasts: design patterns, testing, APIs and services.",
+   "hue": "#14b8a6",
+   "x": 2312,
+   "y": 2106,
+   "w": 600,
+   "h": 374,
+   "members": 3
   }
  ],
  "subjects": [
@@ -552,8 +498,8 @@
    "stream": "core-cs",
    "color": "#5b8cff",
    "at": [
-    148,
-    80
+    1452,
+    535
    ],
    "lessons": 30,
    "written": 7,
@@ -828,8 +774,8 @@
    "stream": "core-cs",
    "color": "#3b82f6",
    "at": [
-    148,
-    5487
+    1148,
+    334
    ],
    "lessons": 41,
    "pyqs": 304,
@@ -1366,8 +1312,8 @@
    "stream": "core-cs",
    "color": "#0ea5e9",
    "at": [
-    486,
-    5544
+    1452,
+    334
    ],
    "lessons": 22,
    "written": 0,
@@ -1574,8 +1520,8 @@
    "color": "#14b8a6",
    "gate": true,
    "at": [
-    824,
-    5468
+    1756,
+    210
    ],
    "lessons": 36,
    "pyqs": 376,
@@ -2064,8 +2010,8 @@
    "stream": "core-cs",
    "color": "#22c55e",
    "at": [
-    1162,
-    1436
+    1756,
+    344
    ],
    "lessons": 23,
    "written": 0,
@@ -2276,8 +2222,8 @@
    "stream": "core-cs",
    "color": "#84cc16",
    "at": [
-    1162,
-    4990
+    2060,
+    210
    ],
    "lessons": 24,
    "written": 0,
@@ -2493,8 +2439,8 @@
    "stream": "core-cs",
    "color": "#eab308",
    "at": [
-    1162,
-    5279
+    1452,
+    689
    ],
    "lessons": 23,
    "written": 0,
@@ -2721,8 +2667,8 @@
    "stream": "core-cs",
    "color": "#f59e0b",
    "at": [
-    1500,
-    5514
+    1756,
+    535
    ],
    "lessons": 25,
    "written": 0,
@@ -2959,8 +2905,8 @@
    "stream": "core-cs",
    "color": "#f97316",
    "at": [
-    1162,
-    4299
+    1756,
+    679
    ],
    "lessons": 25,
    "written": 0,
@@ -3181,8 +3127,8 @@
    "stream": "math",
    "color": "#ef4444",
    "at": [
-    486,
-    319
+    188,
+    267
    ],
    "lessons": 26,
    "pyqs": 78,
@@ -3466,8 +3412,8 @@
    "stream": "math",
    "color": "#ec4899",
    "at": [
-    824,
-    319
+    188,
+    468
    ],
    "lessons": 20,
    "written": 0,
@@ -3683,8 +3629,8 @@
    "stream": "math",
    "color": "#d946ef",
    "at": [
-    1162,
-    276
+    492,
+    746
    ],
    "lessons": 18,
    "written": 0,
@@ -3870,8 +3816,8 @@
    "stream": "math",
    "color": "#a855f7",
    "at": [
-    1162,
-    973
+    188,
+    736
    ],
    "lessons": 20,
    "written": 0,
@@ -4071,8 +4017,8 @@
    "stream": "core-cs",
    "color": "#8b5cf6",
    "at": [
-    1162,
-    1681
+    1452,
+    200
    ],
    "lessons": 26,
    "written": 0,
@@ -4298,8 +4244,8 @@
    "stream": "ai-data",
    "color": "#6366f1",
    "at": [
-    1500,
-    554
+    1148,
+    1836
    ],
    "lessons": 22,
    "written": 0,
@@ -4505,8 +4451,8 @@
    "stream": "ai-data",
    "color": "#7c3aed",
    "at": [
-    1838,
-    554
+    1452,
+    1903
    ],
    "lessons": 23,
    "written": 0,
@@ -4737,8 +4683,8 @@
    "stream": "web-app",
    "color": "#06b6d4",
    "at": [
-    1500,
-    3595
+    188,
+    2400
    ],
    "lessons": 24,
    "written": 0,
@@ -4958,8 +4904,8 @@
    "stream": "web-app",
    "color": "#10b981",
    "at": [
-    1838,
-    3879
+    492,
+    2534
    ],
    "lessons": 22,
    "written": 0,
@@ -5165,8 +5111,8 @@
    "stream": "languages",
    "color": "#3776ab",
    "at": [
-    1500,
-    2340
+    2412,
+    736
    ],
    "lessons": 20,
    "written": 0,
@@ -5362,8 +5308,8 @@
    "stream": "languages",
    "color": "#e76f00",
    "at": [
-    1838,
-    2838
+    2412,
+    468
    ],
    "lessons": 17,
    "written": 0,
@@ -5544,8 +5490,8 @@
    "stream": "languages",
    "color": "#00599c",
    "at": [
-    1500,
-    1308
+    2412,
+    200
    ],
    "lessons": 19,
    "written": 0,
@@ -5736,8 +5682,8 @@
    "stream": "languages",
    "color": "#d4b106",
    "at": [
-    1838,
-    3423
+    2412,
+    602
    ],
    "lessons": 19,
    "written": 0,
@@ -5928,8 +5874,8 @@
    "stream": "languages",
    "color": "#3178c6",
    "at": [
-    2176,
-    4418
+    2716,
+    602
    ],
    "lessons": 18,
    "written": 0,
@@ -6099,8 +6045,8 @@
    "stream": "languages",
    "color": "#00add8",
    "at": [
-    1838,
-    3575
+    2412,
+    334
    ],
    "lessons": 19,
    "written": 0,
@@ -6295,8 +6241,8 @@
    "stream": "languages",
    "color": "#ce422b",
    "at": [
-    1838,
-    2534
+    2412,
+    870
    ],
    "lessons": 20,
    "written": 0,
@@ -6492,8 +6438,8 @@
    "stream": "languages",
    "color": "#336791",
    "at": [
-    1500,
-    1156
+    2412,
+    1004
    ],
    "lessons": 19,
    "written": 0,
@@ -6684,8 +6630,8 @@
    "stream": "systems-cloud",
    "color": "#f05032",
    "at": [
-    1500,
-    858
+    492,
+    1769
    ],
    "lessons": 17,
    "written": 0,
@@ -6850,8 +6796,8 @@
    "stream": "systems-cloud",
    "color": "#4b5563",
    "at": [
-    1500,
-    5362
+    188,
+    1568
    ],
    "lessons": 21,
    "written": 0,
@@ -7056,8 +7002,8 @@
    "stream": "theory-frontier",
    "color": "#f59e0b",
    "at": [
-    1838,
-    3119
+    1804,
+    2534
    ],
    "lessons": 21,
    "written": 0,
@@ -7258,8 +7204,8 @@
    "stream": "ai-data",
    "color": "#0891b2",
    "at": [
-    1838,
-    1106
+    1148,
+    1568
    ],
    "lessons": 21,
    "written": 0,
@@ -7460,8 +7406,8 @@
    "stream": "software-engineering",
    "color": "#8b5cf6",
    "at": [
-    2176,
-    3229
+    2460,
+    2400
    ],
    "lessons": 22,
    "written": 0,
@@ -7667,8 +7613,8 @@
    "stream": "software-engineering",
    "color": "#0ea5e9",
    "at": [
-    2514,
-    2210
+    2764,
+    2400
    ],
    "lessons": 21,
    "written": 0,
@@ -7869,8 +7815,8 @@
    "stream": "math",
    "color": "#c026d3",
    "at": [
-    1500,
-    150
+    796,
+    746
    ],
    "lessons": 23,
    "written": 0,
@@ -8081,8 +8027,8 @@
    "stream": "software-engineering",
    "color": "#14b8a6",
    "at": [
-    1838,
-    4031
+    2460,
+    2266
    ],
    "lessons": 20,
    "written": 0,
@@ -8278,8 +8224,8 @@
    "stream": "ai-data",
    "color": "#0d9488",
    "at": [
-    1838,
-    1906
+    1148,
+    1434
    ],
    "lessons": 21,
    "written": 0,
@@ -8484,8 +8430,8 @@
    "stream": "ai-data",
    "color": "#7c3aed",
    "at": [
-    2176,
-    2296
+    1756,
+    1970
    ],
    "lessons": 21,
    "written": 0,
@@ -8686,8 +8632,8 @@
    "stream": "ai-data",
    "color": "#2563eb",
    "at": [
-    2176,
-    663
+    1756,
+    1836
    ],
    "lessons": 20,
    "written": 0,
@@ -8887,8 +8833,8 @@
    "stream": "ai-data",
    "color": "#9333ea",
    "at": [
-    2176,
-    3077
+    1756,
+    1663.5
    ],
    "lessons": 20,
    "written": 0,
@@ -9084,8 +9030,8 @@
    "stream": "ai-data",
    "color": "#db2777",
    "at": [
-    2514,
-    1532
+    2060,
+    1970
    ],
    "lessons": 21,
    "written": 0,
@@ -9290,8 +9236,8 @@
    "stream": "ai-data",
    "color": "#4f46e5",
    "at": [
-    1838,
-    402
+    1452,
+    1769
    ],
    "lessons": 20,
    "written": 0,
@@ -9487,8 +9433,8 @@
    "stream": "ai-data",
    "color": "#ea580c",
    "at": [
-    2514,
-    3618
+    2060,
+    1730.5
    ],
    "lessons": 21,
    "written": 0,
@@ -9689,8 +9635,8 @@
    "stream": "math",
    "color": "#16a34a",
    "at": [
-    2176,
-    296
+    492,
+    200
    ],
    "lessons": 21,
    "written": 0,
@@ -9891,8 +9837,8 @@
    "stream": "systems-cloud",
    "color": "#6366f1",
    "at": [
-    1500,
-    4593
+    188,
+    1300
    ],
    "lessons": 20,
    "written": 0,
@@ -10088,8 +10034,8 @@
    "stream": "math",
    "color": "#e11d48",
    "at": [
-    1500,
-    706
+    492,
+    334
    ],
    "lessons": 23,
    "written": 0,
@@ -10300,8 +10246,8 @@
    "stream": "math",
    "color": "#0284c7",
    "at": [
-    1500,
-    382
+    492,
+    478
    ],
    "lessons": 21,
    "written": 0,
@@ -10502,8 +10448,8 @@
    "stream": "systems-cloud",
    "color": "#f97316",
    "at": [
-    1500,
-    4997
+    188,
+    1702
    ],
    "lessons": 20,
    "written": 0,
@@ -10699,8 +10645,8 @@
    "stream": "systems-cloud",
    "color": "#0284c7",
    "at": [
-    1838,
-    3271
+    492,
+    1635
    ],
    "lessons": 20,
    "written": 0,
@@ -10900,8 +10846,8 @@
    "stream": "theory-frontier",
    "color": "#ca8a04",
    "at": [
-    1500,
-    4441
+    1804,
+    2266
    ],
    "lessons": 21,
    "written": 0,
@@ -11102,8 +11048,8 @@
    "stream": "systems-cloud",
    "color": "#16a34a",
    "at": [
-    2176,
-    3886
+    796,
+    1635
    ],
    "lessons": 19,
    "written": 0,
@@ -11298,8 +11244,8 @@
    "stream": "ai-data",
    "color": "#0f766e",
    "at": [
-    2514,
-    414
+    1148,
+    1702
    ],
    "lessons": 21,
    "written": 0,
@@ -11500,8 +11446,8 @@
    "stream": "systems-cloud",
    "color": "#2496ed",
    "at": [
-    1838,
-    5438
+    492,
+    1501
    ],
    "lessons": 18,
    "written": 0,
@@ -11671,8 +11617,8 @@
    "stream": "theory-frontier",
    "color": "#6d28d9",
    "at": [
-    1838,
-    1754
+    1804,
+    2668
    ],
    "lessons": 21,
    "written": 0,
@@ -11877,8 +11823,8 @@
    "stream": "theory-frontier",
    "color": "#f43f5e",
    "at": [
-    1838,
-    2210
+    1804,
+    2400
    ],
    "lessons": 23,
    "written": 0,
@@ -12089,8 +12035,8 @@
    "stream": "systems-cloud",
    "color": "#65a30d",
    "at": [
-    1500,
-    4845
+    188,
+    1434
    ],
    "lessons": 19,
    "written": 0,
@@ -12281,8 +12227,8 @@
    "stream": "theory-frontier",
    "color": "#f97316",
    "at": [
-    2176,
-    3582
+    2108,
+    2400
    ],
    "lessons": 24,
    "written": 0,
@@ -12498,8 +12444,8 @@
    "stream": "web-app",
    "color": "#ec4899",
    "at": [
-    1838,
-    954
+    188,
+    2266
    ],
    "lessons": 22,
    "written": 0,
@@ -12709,8 +12655,8 @@
    "stream": "web-app",
    "color": "#06b6d4",
    "at": [
-    2514,
-    4418
+    492,
+    2266
    ],
    "lessons": 20,
    "written": 0,
@@ -12906,8 +12852,8 @@
    "stream": "web-app",
    "color": "#059669",
    "at": [
-    2176,
-    4038
+    492,
+    2400
    ],
    "lessons": 20,
    "written": 0,
@@ -13107,8 +13053,8 @@
    "stream": "web-app",
    "color": "#22c55e",
    "at": [
-    2176,
-    3734
+    796,
+    2467
    ],
    "lessons": 22,
    "written": 0,
@@ -13314,8 +13260,8 @@
    "stream": "security",
    "color": "#dc2626",
    "at": [
-    1838,
-    3727
+    1452,
+    2266
    ],
    "lessons": 19,
    "written": 0,
@@ -13514,8 +13460,8 @@
    "stream": "security",
    "color": "#7c3aed",
    "at": [
-    1838,
-    2058
+    1148,
+    2333
    ],
    "lessons": 22,
    "written": 0,
@@ -13721,8 +13667,8 @@
    "stream": "web-app",
    "color": "#3b82f6",
    "at": [
-    2176,
-    4937
+    796,
+    2601
    ],
    "lessons": 23,
    "written": 0,
@@ -13933,8 +13879,8 @@
    "stream": "security",
    "color": "#ca8a04",
    "at": [
-    2176,
-    4266
+    1452,
+    2400
    ],
    "lessons": 19,
    "written": 0,
@@ -14109,8 +14055,8 @@
    "stream": "math",
    "color": "#14b8a6",
    "at": [
-    148,
-    5639
+    188,
+    602
    ],
    "lessons": 13,
    "written": 0,
@@ -14255,8 +14201,8 @@
    "stream": "ai-data",
    "color": "#a855f7",
    "at": [
-    1500,
-    1648
+    1148,
+    1300
    ],
    "lessons": 12,
    "written": 0,

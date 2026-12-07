@@ -137,7 +137,7 @@ function PaletteBody({
             }
           }}
           placeholder="Search concepts and subjects, or run a command…"
-          aria-label="Search the Nexus"
+          aria-label="Search skills"
           role="combobox"
           aria-expanded="true"
           aria-controls="nx-palette-list"

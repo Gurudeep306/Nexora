@@ -205,7 +205,7 @@ export function ContinueChip({ name, subjectName, onClick }: { name: string; sub
 /** The radial card's skeleton: the same size, so nothing shifts when it lands. */
 export function RadialSkeleton() {
   return (
-    <Card className="overflow-hidden p-0" aria-busy="true" aria-label="Loading the Nexus">
+    <Card className="overflow-hidden p-0" aria-busy="true" aria-label="Loading">
       <CardContent className="flex items-center justify-center p-0" style={{ height: typeof window !== 'undefined' && window.innerWidth < 640 ? 'min(560px, calc(100vw + 120px))' : 'min(720px, max(440px, calc(100vh - 220px)))' }}>
         <div className="relative aspect-square h-[80%] max-w-[90%]">
           <div className="nx-skel absolute inset-0 rounded-full opacity-40" />

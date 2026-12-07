@@ -29,7 +29,9 @@
 }
 
 [data-mode='dark'] .nm {
-  --nm-stage: color-mix(in oklab, var(--color-bg-app) 88%, black);
+  /* One step below the panel, like the light theme: mixed with black it read as
+     a black strip inside cards (owner, 2026-12). */
+  --nm-stage: color-mix(in oklab, var(--color-bg-app) 72%, var(--color-bg-surface));
   --nm-block: var(--color-bg-surface-2);
   --nm-field: color-mix(in oklab, var(--color-bg-surface-2) 72%, var(--color-bg-app));
   --nm-ring: rgb(255 255 255 / 0.06);

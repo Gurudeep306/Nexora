@@ -10,13 +10,18 @@
     sharp and fades the rest (lineage focus);
   - links are calm: a faint underlay, the line, a solid dart head; only the
     path out of the subject you are on moves (CSS, still under reduced motion);
-  - no layout in the browser: positions come from the build.
+  - no layout in the browser: positions come from the build;
+  - related subjects sit in clusters (their streams): an outlined area with the
+    cluster's name and one line on what it covers. The outline shows only
+    while all of its subjects are in their places (owner, 2026-12): drag one
+    away and that cluster's outline fades; Reset brings everything back;
+  - Reset puts every box and the view back where they started; zoom buttons
+    sit at the top right, clear of the Dock.
 */
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Background,
   BaseEdge,
-  Controls,
   Handle,
   MiniMap,
   Panel,
@@ -33,7 +38,7 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/base.css'
 import { useNavigate } from 'react-router-dom'
-import { Crosshair } from 'lucide-react'
+import { Crosshair, Maximize, Minus, Plus, RotateCcw } from 'lucide-react'
 import { useTheme } from '@/context/ThemeContext'
 import { MiniWeb } from './MiniWeb'
 import { subjectPage, type CourseTree, type SubjectProgress, type TreeSubject } from './tree'
@@ -41,6 +46,9 @@ import './courses.css'
 
 type SubjectData = { subject: TreeSubject; progress?: SubjectProgress; stream: string; state: 'done' | 'going' | 'new'; dim: boolean }
 type SubjectNodeT = Node<SubjectData, 'subject'>
+type ClusterData = { name: string; line: string; hue: string; count: number; dim: boolean; away?: boolean }
+type ClusterNodeT = Node<ClusterData, 'cluster'>
+type MapNode = SubjectNodeT | ClusterNodeT
 type LinkData = { dim: boolean; next: boolean; lit: boolean }
 type LinkEdgeT = Edge<LinkData, 'link'>
 
@@ -99,7 +107,23 @@ const LinkLine = memo(function LinkLine(p: EdgeProps<LinkEdgeT>) {
   )
 })
 
-const nodeTypes = { subject: SubjectBox }
+/** A cluster of related subjects: an outlined area, its name and one line. */
+const ClusterBox = memo(function ClusterBox({ data }: NodeProps<ClusterNodeT>) {
+  return (
+    <section className="cm-cluster" data-dim={data.dim || undefined} data-away={data.away || undefined} aria-hidden={data.away || undefined} style={{ ['--cm-hue' as string]: data.hue }} aria-label={`${data.name}: ${data.line}`}>
+      <header className="cm-cluster-head">
+        <span className="cm-cluster-name">
+          <i className="cm-cluster-dot" aria-hidden="true" />
+          {data.name}
+          <span className="cm-cluster-count">{data.count} subjects</span>
+        </span>
+        <span className="cm-cluster-line">{data.line}</span>
+      </header>
+    </section>
+  )
+})
+
+const nodeTypes = { subject: SubjectBox, cluster: ClusterBox }
 const edgeTypes = { link: LinkLine }
 
 /** Everything a subject needs (before it) and unlocks (after it). */
@@ -142,13 +166,34 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
 
   const focus = useMemo(() => (hover ? lineage(hover, tree.links) : null), [hover, tree.links])
 
-  const [nodes, setNodes, onNodesChange] = useNodesState<SubjectNodeT>([])
-  useEffect(() => {
-    setNodes((prev) => {
-      const moved = new Map(prev.map((n) => [n.id, n.position]))
-      return tree.subjects.map((s) => {
+  // Clusters first (React Flow needs a parent before its children); a subject's
+  // position is relative to its cluster. Boxes keep where you dragged them until Reset.
+  const clusterOf = useMemo(() => {
+    const m = new Map<string, NonNullable<CourseTree['clusters']>[number]>()
+    for (const c of tree.clusters ?? []) m.set(c.id, c)
+    return m
+  }, [tree.clusters])
+  const build = useCallback(
+    (moved: Map<string, { x: number; y: number }>): MapNode[] => {
+      const out: MapNode[] = []
+      for (const c of tree.clusters ?? []) {
+        const members = tree.subjects.filter((s) => s.stream === c.id)
+        out.push({
+          id: `cluster:${c.id}`,
+          type: 'cluster',
+          position: { x: c.x, y: c.y },
+          width: c.w,
+          height: c.h,
+          draggable: false,
+          selectable: false,
+          focusable: false,
+          zIndex: -1,
+          data: { name: c.name, line: c.line, hue: c.hue, count: c.members, dim: !!focus && !members.some((m) => focus.has(m.id)) },
+        })
+      }
+      for (const s of tree.subjects) {
         const d = progress[s.id]?.done ?? 0
-        return {
+        out.push({
           id: s.id,
           type: 'subject',
           position: moved.get(s.id) ?? { x: s.at[0] - box.w / 2, y: s.at[1] - box.h / 2 },
@@ -156,10 +201,32 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
           height: box.h,
           data: { subject: s, progress: progress[s.id], stream: streamName[s.stream] ?? s.stream, state: d >= 1 ? 'done' : d > 0 ? 'going' : 'new', dim: !!focus && !focus.has(s.id) },
           ariaLabel: `${s.name}: ${pct(d)} done. Open`,
-        }
-      })
+        })
+      }
+      return out
+    },
+    [tree, progress, focus, streamName, box.w, box.h],
+  )
+  const [nodes, setNodes, onNodesChange] = useNodesState<MapNode>([])
+  useEffect(() => {
+    setNodes((prev) => build(new Map(prev.map((n) => [n.id, n.position]))))
+  }, [build, setNodes])
+  // A cluster's outline is drawn only while every subject of it is still inside it.
+  const shown = useMemo<MapNode[]>(() => {
+    const at = new Map(nodes.filter((n) => n.type === 'subject').map((n) => [n.id, n.position]))
+    return nodes.map((n) => {
+      if (n.type !== 'cluster') return n
+      const c = clusterOf.get(n.id.slice('cluster:'.length))
+      if (!c) return n
+      const inside = tree.subjects
+        .filter((s) => s.stream === c.id)
+        .every((s) => {
+          const p = at.get(s.id)
+          return !!p && p.x >= c.x - 2 && p.y >= c.y - 2 && p.x + box.w <= c.x + c.w + 2 && p.y + box.h <= c.y + c.h + 2
+        })
+      return inside === !n.data.away ? n : { ...n, data: { ...n.data, away: !inside } }
     })
-  }, [tree, progress, focus, streamName, box.w, box.h, setNodes])
+  }, [nodes, clusterOf, tree.subjects, box.w, box.h])
 
   const edges = useMemo<LinkEdgeT[]>(
     () =>
@@ -195,6 +262,25 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
     [rf, tree.subjects],
   )
 
+  // Where the map opens (owner, 2026-12: wide, from the top-left cluster): as
+  // much of the board as stays readable. Reset comes back here too.
+  const home = useCallback(
+    (duration: number) => {
+      const paneW = (document.querySelector('.cm-flow') as HTMLElement | null)?.clientWidth ?? 1200
+      const z = Math.max(0.55, Math.min(0.85, (paneW - 48) / (tree.size.w + 40)))
+      const fits = tree.size.w * z <= paneW - 48
+      const x = fits ? (paneW - tree.size.w * z) / 2 : 16
+      // Below the search and view tools, so the first cluster's heading is clear.
+      void rf.setViewport({ x, y: 64, zoom: z }, { duration })
+    },
+    [rf, tree.size.w],
+  )
+  const reset = useCallback(() => {
+    setHover(null)
+    setNodes(build(new Map()))
+    home(400)
+  }, [build, setNodes, home])
+
   // Keys (PLAN §3.4): F fits the whole map, Esc clears the focus.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -217,30 +303,20 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
 
   return (
     <ReactFlow
-      nodes={nodes}
+      nodes={shown}
       edges={edges}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       onNodesChange={onNodesChange}
-      onNodeClick={(_, n) => navigate(subjectPage(n.id))}
-      onNodeMouseEnter={(_, n) => setHover(n.id)}
+      onNodeClick={(_, n) => n.type === 'subject' && navigate(subjectPage(n.id))}
+      onNodeMouseEnter={(_, n) => n.type === 'subject' && setHover(n.id)}
       onNodeMouseLeave={() => setHover(null)}
       forceColorMode={mode === 'dark' ? 'dark' : 'light'}
       translateExtent={extent}
       nodeExtent={extent}
       minZoom={0.3}
       maxZoom={1.4}
-      // Open at a readable size on where you are (else on DSA), not the whole plane at once:
-      // the whole map is one "fit" (F, or the controls) away.
-      onInit={(inst) => {
-        const start = tree.subjects.find((x) => x.id === (current ?? 'dsa')) ?? tree.subjects[0]
-        // The start sits in the upper left (clear of the search box), with what it
-        // unlocks to the right and below: as much of the map as stays readable.
-        const z = 0.8
-        const bw = tree.box.subject.w
-        const bh = tree.box.subject.h
-        void inst.setViewport({ x: 28 - (start.at[0] - bw / 2) * z, y: 76 - (start.at[1] - bh / 2) * z, zoom: z })
-      }}
+      onInit={() => home(0)}
       nodesConnectable={false}
       elementsSelectable
       proOptions={{ hideAttribution: true }}
@@ -256,13 +332,26 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
         </defs>
       </svg>
       <Background gap={28} size={1} className="cm-dots" />
-      <Controls showInteractive={false} position="bottom-left" />
+      <Panel position="top-right" className="cm-zoom" aria-label="View">
+        <button type="button" className="cm-tool cm-tool--icon" onClick={() => void rf.zoomIn({ duration: 200 })} aria-label="Zoom in" title="Zoom in">
+          <Plus className="size-4" aria-hidden="true" />
+        </button>
+        <button type="button" className="cm-tool cm-tool--icon" onClick={() => void rf.zoomOut({ duration: 200 })} aria-label="Zoom out" title="Zoom out">
+          <Minus className="size-4" aria-hidden="true" />
+        </button>
+        <button type="button" className="cm-tool cm-tool--icon" onClick={() => void rf.fitView({ padding: 0.04, duration: 400 })} aria-label="Fit the whole map" title="Fit the whole map (F)">
+          <Maximize className="size-4" aria-hidden="true" />
+        </button>
+        <button type="button" className="cm-tool" onClick={reset} title="Put every box and the view back">
+          <RotateCcw className="size-4" aria-hidden="true" /> Reset
+        </button>
+      </Panel>
       <MiniMap
         pannable
         zoomable
         position="bottom-right"
         nodeBorderRadius={8}
-        nodeColor={(n) => ((n.data as SubjectData).state === 'done' ? 'var(--cm-mini-done)' : (n.data as SubjectData).state === 'going' ? 'var(--cm-mini-going)' : 'var(--cm-mini-new)')}
+        nodeColor={(n) => (n.type === 'cluster' ? 'var(--cm-mini-cluster)' : (n.data as SubjectData).state === 'done' ? 'var(--cm-mini-done)' : (n.data as SubjectData).state === 'going' ? 'var(--cm-mini-going)' : 'var(--cm-mini-new)')}
         maskColor="var(--cm-mini-mask)"
         ariaLabel="Overview of the map"
       />
@@ -302,7 +391,7 @@ function CourseCanvas({ tree, progress }: { tree: CourseTree; progress: Record<s
           </button>
         )}
       </Panel>
-      <Panel position="top-right" className="cm-legend" aria-label="Legend">
+      <Panel position="bottom-left" className="cm-legend" aria-label="Legend">
         <span>
           <i data-k="done" /> Finished
         </span>

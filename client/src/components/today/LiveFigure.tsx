@@ -14,8 +14,10 @@ import { FigureFor } from './Today'
  * back to the landing specimen only when the chapter has no animation.
  */
 export function LiveFigure({ item }: { item: Continue }) {
-  const dsa = /^\/learn\/dsa\/([^/?#]+)/.exec(item.to)?.[1]
-  const notes = /^\/gate\/notes\/([^/?#]+)\/([^/?#]+)/.exec(item.to)
+  // Courses addresses (2026-12): DSA chapters are /courses/dsa/<topic>[/<page>],
+  // written lessons /courses/<subject>/<lesson> (a skill page is not a lesson).
+  const dsa = /^\/courses\/dsa\/([^/?#]+)/.exec(item.to)?.[1]
+  const notes = dsa ? null : /^\/courses\/([^/?#]+)\/(?!skill(?:[/?#]|$))([^/?#]+)/.exec(item.to)
   if (dsa) return <DsaFigure id={dsa} page={item.page?.read ?? 0} fallback={item.figure} />
   if (notes) return <NotesFigure subject={notes[1]} lesson={notes[2]} fallback={item.figure} />
   return <FigureFor figure={item.figure} />

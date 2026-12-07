@@ -6,7 +6,7 @@ import '@/components/site/not-found.css'
 
 /* The pages a binary search could look through, in sorted order (what the
    cells show). Real addresses on the site. */
-const SHELF = ['/achievements', '/analytics', '/bookmarks', '/contests', '/gate', '/hub', '/courses', '/nexus', '/problems', '/profile', '/settings', '/social', '/submissions', '/theme', '/workshop', '/u']
+const SHELF = ['/achievements', '/analytics', '/bookmarks', '/contests', '/gate', '/hub', '/courses', '/problems', '/profile', '/settings', '/social', '/submissions', '/theme', '/workshop', '/u']
 
 interface Step {
   lo: number

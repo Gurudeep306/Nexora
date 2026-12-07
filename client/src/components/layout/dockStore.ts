@@ -18,7 +18,12 @@ export interface DockItem {
 }
 
 // GATE (past papers, mocks, review) has its own icon; lessons are in Courses.
-export const DOCK_ITEMS: DockItem[] = [
+// Retired (v9, owner's ask "no repeated icons", 2026-12): Search (the top bar's
+// search and ⌘K), Messages (a section of Community, and the top bar's quick chat)
+// and GATE PYQs (the first section of GATE). They stay known only so old Docks
+// can be read; they are never shown or offered.
+export const RETIRED_DOCK_IDS = new Set(['search', 'messages', 'pyqs'])
+const ALL_DOCK_ITEMS: DockItem[] = [
   { id: 'hub', label: 'Home', hue: 255, to: '/hub' },
   { id: 'problems', label: 'Problems', hue: 25, to: '/problems' },
   { id: 'contests', label: 'Contests', hue: 78, to: '/contests' },
@@ -42,7 +47,11 @@ export const DOCK_ITEMS: DockItem[] = [
   { id: 'hive', label: 'Hive', hue: 285, to: '/hive', staffOnly: true, hiveOnly: true },
 ]
 
+export const DOCK_ITEMS: DockItem[] = ALL_DOCK_ITEMS.filter((i) => !RETIRED_DOCK_IDS.has(i.id))
+
 export const DOCK_BY_ID = new Map(DOCK_ITEMS.map((i) => [i.id, i]))
+/** Every id an old Dock may hold, retired ones included (for reading saved settings only). */
+const KNOWN_IDS = new Set(ALL_DOCK_ITEMS.map((i) => i.id))
 
 export const MAX_PINNED = 14
 
@@ -53,7 +62,7 @@ export interface DockPrefs {
    * 6 = magnification on and Recents (the premium Dock, 2026-12);
    * 7 = GATE back in the default; 8 = GATE PYQs beside GATE.
    */
-  v?: 2 | 3 | 4 | 5 | 6 | 7 | 8
+  v?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
   pinned: string[]
   magnify: boolean
   /** Show the last places you visited that aren't pinned, after the divider. */
@@ -87,7 +96,7 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 
 export const DEFAULT_DOCK: DockPrefs = {
   // A short, calm default; everything else is one click away in the Dock's "…" menu.
-  pinned: ['hub', 'learn', 'gate', 'pyqs', 'problems', 'contests', 'social', 'search'],
+  pinned: ['hub', 'learn', 'gate', 'problems', 'contests', 'social'],
   // Magnification as in Magic UI / Motion Primitives docks (owner's pick, 2026-12).
   magnify: true,
   recents: true,
@@ -119,7 +128,7 @@ export function sanitizeDock(raw: unknown): DockPrefs {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<DockPrefs>
   const v = typeof r.v === 'number' ? r.v : 1
   let pinned = Array.isArray(r.pinned)
-    ? [...new Set(r.pinned.filter((id): id is string => typeof id === 'string' && DOCK_BY_ID.has(id)))].slice(0, MAX_PINNED)
+    ? [...new Set(r.pinned.filter((id): id is string => typeof id === 'string' && KNOWN_IDS.has(id)))].slice(0, MAX_PINNED)
     : DEFAULT_DOCK.pinned
   if (v < 3) pinned = pinned.filter((id) => id !== 'messages')
   if (v < 4) pinned = pinned.filter((id) => id !== 'gate')
@@ -133,8 +142,12 @@ export function sanitizeDock(raw: unknown): DockPrefs {
     const i = pinned.indexOf('gate')
     pinned = [...pinned.slice(0, i + 1), 'pyqs', ...pinned.slice(i + 1)]
   }
+  // v9: no repeated icons (owner's ask, 2026-12). GATE PYQs fold into GATE (its
+  // first section), and Search and Messages leave the Dock (the top bar has both).
+  if (pinned.includes('pyqs')) pinned = pinned.includes('gate') ? pinned.filter((id) => id !== 'pyqs') : pinned.map((id) => (id === 'pyqs' ? 'gate' : id))
+  pinned = pinned.filter((id) => !RETIRED_DOCK_IDS.has(id))
   return {
-    v: 8,
+    v: 9,
     pinned: pinned.length ? pinned : DEFAULT_DOCK.pinned,
     // Before v6 magnification was off by default; the premium Dock turns it on once.
     magnify: v < 6 ? true : typeof r.magnify === 'boolean' ? r.magnify : DEFAULT_DOCK.magnify,

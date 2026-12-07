@@ -45,7 +45,7 @@ const SECTION_NAMES: Record<string, string> = {
   contests: 'Contests',
   social: 'Social',
   settings: 'Settings',
-  nexus: 'Nexus',
+  nexus: 'Ranks',
   problems: 'Problems',
   learn: 'Learn',
   gate: 'GATE',

@@ -37,7 +37,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { id: 'highlights', name: 'Highlights and notes', what: 'Highlight lines in a lesson and write notes beside them.', where: 'Select text in a lesson', to: '/gate/notebook', icon: 'bookmark' },
       { id: 'videos', name: 'Video explanations', what: 'Record or watch short explanations beside each topic and question — camera, screen, whiteboard or iPad.', where: 'The “Explain” mark beside lesson headings', to: '/courses', icon: 'image', tags: 'record explain' },
       { id: 'courses', name: 'Courses map', what: 'Every subject, chapter and lesson on one map, linked by what each needs first; finished chapters light up.', where: 'Courses', to: '/courses', icon: 'map' },
-      { id: 'nexus', name: 'Nexus', what: 'A map of 60+ subjects; mastery grows as you finish lessons and solve.', where: 'Nexus', to: '/nexus', icon: 'nexus' },
+      { id: 'nexus', name: 'Ranks', what: 'Your title track and the leaderboard: mastery grows as you finish lessons and solve.', where: 'Courses → Ranks', to: '/courses?view=ranks', icon: 'nexus' },
     ],
   },
   {

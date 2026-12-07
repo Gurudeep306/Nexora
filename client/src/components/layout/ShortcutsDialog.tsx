@@ -10,7 +10,7 @@ const LABELS: Record<string, string> = {
   '/hub': 'Home',
   '/problems': 'Problems',
   '/contests': 'Contests',
-  '/nexus': 'Nexus',
+  '/courses?view=ranks': 'Ranks',
   '/analytics': 'Analytics',
   '/courses': 'Courses',
   '/social': 'Social',

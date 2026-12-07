@@ -236,7 +236,8 @@ export function Deck() {
   // they never pinned it. Nobody else ever sees it.
   const hive = DOCK_BY_ID.get('hive')
   const items = mayHive && hive && enabled(hive) && !pinnedItems.includes(hive) ? [...pinnedItems, hive] : pinnedItems
-  const rest = DOCK_ITEMS.filter((i) => !items.includes(i) && enabled(i))
+  // Explore already heads this menu ("See everything…"), so it is not repeated as a tile.
+  const rest = DOCK_ITEMS.filter((i) => !items.includes(i) && enabled(i) && i.id !== 'explore')
   // Recents (like the recent apps on a Mac's Dock): the last two places you
   // opened from the Dock's list that aren't already in it.
   const here = DOCK_ITEMS.find((i) => enabled(i) && isActive(i, pathname, search, DOCK_ITEMS))
@@ -416,7 +417,7 @@ export function Deck() {
                   animate={{ y: 0, scale: 1, opacity: 1 }}
                   transition={tEnter}
                   className={cn(
-                    'dock-more pop-surface absolute z-10 w-64 p-2',
+                    'dock-more pop-surface absolute z-10 w-72 p-2',
                     position === 'bottom' && 'right-0 bottom-full mb-4 origin-bottom-right',
                     position === 'left' && 'bottom-0 left-full ml-4 origin-bottom-left',
                     position === 'right' && 'right-full bottom-0 mr-4 origin-bottom-right',

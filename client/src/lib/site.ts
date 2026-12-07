@@ -94,7 +94,7 @@ export const FEATURE_LABELS: Record<FeatureFlag, string> = {
   ai_tutor: 'AI tutor',
   practice: 'Practice',
   learn: 'Learn',
-  nexus: 'Nexus',
+  nexus: 'Ranks',
   notes: 'GATE notes',
   workshop: 'Workshop',
 }
