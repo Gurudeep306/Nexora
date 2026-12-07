@@ -5,7 +5,7 @@
  "height": 259.6667,
  "narrow": {
   "width": 340,
-  "height": 284.11109999999996,
+  "height": 284.1111,
   "below": 560
  },
  "intro": "n = 4 processes, each may need at most k = 3 tape drives of the single type in the pool. What is the smallest pool size m that makes deadlock IMPOSSIBLE no matter what the processes do?",
@@ -56,7 +56,7 @@
    "id": "t2",
    "type": "text",
    "x": 20,
-   "y": 119.66669999999999,
+   "y": 119.6667,
    "text": "processes, each may need up to k = 3",
    "size": 12,
    "anchor": "start",

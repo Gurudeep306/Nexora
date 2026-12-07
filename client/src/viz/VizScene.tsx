@@ -792,7 +792,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
             const vText = `${fmtTime(b.value)}${el.unit ?? ''}`
             return (
               <g key={b.label}>
-                <g className="nxv-bar" style={{ transform: `scaleY(${frac})`, transformOrigin: `0 ${base}px` }}>
+                <g className="nxv-bar" style={{ transform: `scaleY(${frac})` }}>
                   <Face x={cx - bw / 2} y={base - plotH} w={bw} h={plotH} t={bt} rx={6} />
                 </g>
                 <g className="nxv-move" style={{ transform: `translate(${cx}px, ${base - plotH * frac - 10}px)` }}>

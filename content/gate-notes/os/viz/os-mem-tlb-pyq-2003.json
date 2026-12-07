@@ -123,7 +123,7 @@
      "value": 0
     }
    ],
-   "max": 4.700000000000001,
+   "max": 4.7,
    "unit": " ns",
    "label": "translation + data",
    "narrow": {
@@ -333,7 +333,7 @@
       "bars": [
        {
         "label": "trans",
-        "value": 1.8000000000000007,
+        "value": 1.8,
         "tone": "success"
        },
        {
@@ -410,7 +410,7 @@
       "bars": [
        {
         "label": "trans",
-        "value": 1.8000000000000007,
+        "value": 1.8,
         "tone": "success"
        },
        {
@@ -492,7 +492,7 @@
       "bars": [
        {
         "label": "trans",
-        "value": 1.8000000000000007,
+        "value": 1.8,
         "tone": "success"
        },
        {
@@ -502,7 +502,7 @@
        },
        {
         "label": "EMAT",
-        "value": 3.7000000000000006,
+        "value": 3.7,
         "tone": "accent"
        }
       ]
@@ -581,7 +581,7 @@
       "bars": [
        {
         "label": "trans",
-        "value": 1.8000000000000007,
+        "value": 1.8,
         "tone": "success"
        },
        {
@@ -591,7 +591,7 @@
        },
        {
         "label": "EMAT",
-        "value": 3.7000000000000006,
+        "value": 3.7,
         "tone": "accent"
        }
       ]
@@ -670,7 +670,7 @@
       "bars": [
        {
         "label": "trans",
-        "value": 1.8000000000000007,
+        "value": 1.8,
         "tone": "success"
        },
        {
@@ -680,7 +680,7 @@
        },
        {
         "label": "EMAT",
-        "value": 3.7000000000000006,
+        "value": 3.7,
         "tone": "accent"
        }
       ]
@@ -759,7 +759,7 @@
       "bars": [
        {
         "label": "trans",
-        "value": 1.8000000000000007,
+        "value": 1.8,
         "tone": "success"
        },
        {
@@ -769,7 +769,7 @@
        },
        {
         "label": "EMAT",
-        "value": 3.7000000000000006,
+        "value": 3.7,
         "tone": "accent"
        }
       ]
