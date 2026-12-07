@@ -70,18 +70,19 @@ icon, menu and sign-in.
   colour (no white flash).
 - **Links to other sites** open in the default browser; YouTube and Vimeo
   embeds play in the page. Links to nexoraguru.in open inside the app.
-- **Sign in with GitHub** happens inside the window: GitHub's sign-in,
-  two-step and Authorize pages stay in it, and GitHub's return to
-  nexoraguru.in/auth/github/callback is opened in the app, so the sign-in lands
-  in the app's own session (`where_to` in `src/lib.rs`, with tests).
-- **Sign in with Google** goes through the browser, because Google refuses its
-  sign-in inside apps. The app opens `/auth/google?app_port=…&app_state=…` in
+- **Sign in with Google or GitHub** goes through the browser, the way OAuth
+  for apps is meant to work (RFC 8252): Google refuses its sign-in inside
+  apps, and GitHub's own sign-in offers "Continue with Google", passkeys and
+  saved sign-ins that only work in a real browser (inside the window they
+  ended in "We could not validate the response from your social login
+  provider"). The app opens `/auth/<provider>?app_port=…&app_state=…` in
   the browser and shows "Continue in your browser". After Google, the server
   (`src/app-handoff.js`) sends the browser to the app on this computer with a
   one-time pass (2 minutes, single use, only its hash is kept). The app checks
   the state it made, swaps the pass for its own session (`POST
   /auth/app-pass`) and signs its window in; the browser tab says it can be
-  closed. A new Google user finishes sign-up (choosing a username) in the app. **Downloads** go to Downloads.
+  closed. A new user finishes sign-up (choosing a username) in the app. *Connect
+  GitHub* in Settings still runs in the window, because it needs the app's session. **Downloads** go to Downloads.
 - **Camera and microphone** (Live, calls, video explanations, voice) ask for
   permission once, like any Mac app.
 
