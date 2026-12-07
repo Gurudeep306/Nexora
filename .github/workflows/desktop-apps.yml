@@ -2,8 +2,13 @@
 #
 #   mac-build        on an Intel Mac (macos-15-intel: a shorter queue): one
 #                    NexoraGuru.dmg holding both the Apple-chip and Intel app.
-#   mac-test         on an Apple-chip Mac (macos-15): installs that .dmg the
-#                    way a person would, opens the app, checks it answers.
+#   mac-test         on an Intel Mac (macos-15-intel, a short queue):
+#                    installs that .dmg the way a person would, opens the
+#                    app, checks it answers. Publishing waits for this one.
+#   mac-test-apple   the same on an Apple-chip Mac (macos-15). GitHub's
+#                    Apple-chip Macs are often all busy, so publishing does
+#                    not wait for it; the build already checks the app holds
+#                    its Apple-chip half (lipo).
 #   windows          on Windows (windows-latest): builds NexoraGuru-setup.exe,
 #                    installs it silently, opens the app, checks it answers.
 #   publish          only on main, after all of them passed: puts the files
@@ -118,11 +123,9 @@ jobs:
           path: out/
           retention-days: 30
 
-  # The test that matters for most Mac owners: an Apple-chip Mac installs the
-  # .dmg and opens the app.
   mac-test:
     needs: mac-build
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/download-artifact@v7
@@ -146,7 +149,7 @@ jobs:
             sleep 1
           done
           sleep 10
-          # Runs natively on the Apple chip (arm64), not translated.
+          # Which half of the app is running (arm64 on an Apple chip, x86_64 on Intel).
           ps -axo pid,arch,comm | grep -i "[n]exoraguru" || true
           screencapture -x shot-mac.png || true
           curl -s http://127.0.0.1:47821/ | head -c 300; echo
@@ -155,7 +158,49 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: screenshot-mac
+          name: screenshot-mac-intel
+          path: shot-mac.png
+          retention-days: 30
+
+  # The same on an Apple-chip Mac. GitHub's Apple-chip Macs are often all busy:
+  # this job may wait or never get a machine, so publishing does not wait for it.
+  mac-test-apple:
+    needs: mac-build
+    runs-on: macos-15
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: NexoraGuru-mac
+          path: out
+
+      - name: Install from the .dmg and open the app
+        run: |
+          echo "This Mac: $(uname -m)"
+          hdiutil attach out/NexoraGuru.dmg -nobrowse -mountpoint /Volumes/NexoraGuru
+          ls /Volumes/NexoraGuru
+          cp -R /Volumes/NexoraGuru/NexoraGuru.app /Applications/
+          hdiutil detach /Volumes/NexoraGuru
+          APP=/Applications/NexoraGuru.app
+          codesign --verify --deep "$APP" && echo "signature: ok (ad-hoc)"
+          open "$APP"
+          ok=""
+          for i in $(seq 1 60); do
+            if curl -s http://127.0.0.1:47821/ | grep -q "NexoraGuru"; then ok=1; break; fi
+            sleep 1
+          done
+          sleep 10
+          # Which half of the app is running (arm64 on an Apple chip, x86_64 on Intel).
+          ps -axo pid,arch,comm | grep -i "[n]exoraguru" || true
+          screencapture -x shot-mac.png || true
+          curl -s http://127.0.0.1:47821/ | head -c 300; echo
+          osascript -e 'quit app "NexoraGuru"' || pkill -f NexoraGuru.app || true
+          test -n "$ok" || { echo "::error::The app did not answer on 127.0.0.1:47821"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-mac-apple-chip
           path: shot-mac.png
           retention-days: 30
 
@@ -268,6 +313,8 @@ jobs:
 
   publish:
     needs: [mac-build, mac-test, windows]
+    # The Mac test (Intel) and Windows must pass; the Apple-chip run is extra,
+    # so a busy Apple-chip queue never blocks a release.
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

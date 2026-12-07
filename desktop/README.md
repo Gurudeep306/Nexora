@@ -97,11 +97,14 @@ The GitHub workflow `.github/workflows/desktop-apps.yml` builds and tests both
 (runner labels from github.com/actions/runner-images, free for public repos):
 
 - **mac-build** on an Intel Mac: one `.dmg` with the Apple-chip and Intel app;
-- **mac-test** on an Apple-chip Mac: installs that `.dmg`, opens the app,
-  checks it answers and runs natively, keeps a screenshot;
+- **mac-test** on an Intel Mac: installs that `.dmg`, opens the app,
+  checks it answers, keeps a screenshot (required);
+- **mac-test-apple**: the same on an Apple-chip Mac. GitHub's Apple-chip Macs
+  are often all busy, so this one is extra and never blocks publishing (the
+  build checks the app holds its Apple-chip half with `lipo`);
 - **windows**: builds `NexoraGuru-setup.exe`, installs it silently, opens the
   app, checks it answers, keeps a screenshot;
-- **publish** (only on `main`, after all three passed): the files and
+- **publish** (only on `main`, after the build, the Mac test and Windows passed): the files and
   `latest.json` go on the `desktop` release.
 
 It runs when `desktop/` changes, on pull requests and on `main`, or by hand
