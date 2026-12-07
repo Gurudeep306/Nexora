@@ -41,6 +41,8 @@ import {
 import { Bookshelf } from '@/components/today/Bookshelf'
 import { ForYou, type TodayPicks } from '@/components/today/ForYou'
 import { LiveFigure } from '@/components/today/LiveFigure'
+import { Spotlight } from '@/components/today/Spotlight'
+import { bumpVisit } from '@/lib/visit'
 import { Discover } from '@/components/today/Discover'
 import { YourPath } from '@/components/today/YourPath'
 import { CountUp, LEVELS } from '@/components/landing/motifs'
@@ -102,7 +104,9 @@ export default function HubPage() {
   const contestsApi = useApi<{ contests: PlatformContest[] }>(() => api.get('/api/contests', { timeoutMs: 60000 }), [], { cacheKey: 'contests' })
   const { clusters } = useNexusWeb()
   const { items } = useProgress()
-  const [shuffle, setShuffle] = useState(0)
+  // Each visit to Home starts the suggestions somewhere new (owner, 2026-12).
+  const [visit] = useState(() => bumpVisit('home'))
+  const [shuffle, setShuffle] = useState(() => visit % 997)
   const picksApi = useApi<TodayPicks & { ok: boolean }>(() => api.get(`/api/today/picks?shuffle=${shuffle}`), [shuffle], { cacheKey: `today-picks:${shuffle}` })
   const notesProgress = useNotesProgress('*')
 
@@ -347,7 +351,7 @@ export default function HubPage() {
       <div className="hb-grid">
         <div className="hb-main">
           {/* Hero Active Focus Split Card */}
-          <section className={cn('hb-hero has-sprinkles', activeFocus && 'has-figure')} aria-label="Continue learning">
+          <section className={cn('hb-hero has-sprinkles has-figure')} aria-label={activeFocus ? 'Continue learning' : 'Start learning'}>
             <FeatureFx />
             {activeFocus ? (
               <>
@@ -401,14 +405,19 @@ export default function HubPage() {
                 </div>
               </>
             ) : (
-              <div>
-                <p className="hb-kicker">Start your journey</p>
-                <h2 className="hb-hero-title">Pick your first topic or challenge</h2>
-                <p className="hb-hero-sub">Every algorithm unfolds step by step. Start a lesson, explore the Courses map, or solve a coding problem.</p>
-                <div className="mt-4">
-                  <Discover pool={pool} scope="home" />
+              <>
+                <div>
+                  <p className="hb-kicker">Start your journey</p>
+                  <h2 className="hb-hero-title">Pick your first topic or challenge</h2>
+                  <p className="hb-hero-sub">Every algorithm unfolds step by step. Start a lesson, explore the Courses map, or solve a coding problem.</p>
+                  <div className="mt-4">
+                    <Discover pool={pool} scope="home" visit={visit} />
+                  </div>
                 </div>
-              </div>
+                <div className="hb-stage">
+                  <Spotlight visit={visit} />
+                </div>
+              </>
             )}
           </section>
 

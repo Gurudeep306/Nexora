@@ -19,10 +19,13 @@ export function Discover({
   skip,
   headingId,
   className,
+  visit,
 }: {
   pool: DiscoverPick[]
   n?: number
   label?: string
+  /** This visit's number (lib/visit.ts): new picks each time the page is opened. */
+  visit?: number
   /** Keeps Home's and GATE's picks apart. */
   scope: string
   skip?: Set<string>
@@ -37,7 +40,8 @@ export function Discover({
     const t = setInterval(() => setNow(Date.now()), 5 * 60_000)
     return () => clearInterval(t)
   }, [])
-  const seed = `${scope}:${user?.username ?? 'guest'}:${windowOf(now)}:${shuffle}`
+  // New picks each visit (when the page passes one) and every few hours while it stays open.
+  const seed = `${scope}:${user?.username ?? 'guest'}:${windowOf(now)}:${visit ?? 0}:${shuffle}`
   const picks = useMemo(() => choose(pool, n, seed, skip), [pool, n, seed, skip])
   if (!picks.length) return null
 
@@ -56,7 +60,7 @@ export function Discover({
         </button>
       </div>
       <p className="ed-body-sm ed-ink-2 mt-4 mb-0">
-        {leadFor(seed, picks.length)} <span className="ed-muted">New picks every {WINDOW_HOURS} hours.</span>
+        {leadFor(seed, picks.length)} <span className="ed-muted">{visit !== undefined ? 'New picks each visit.' : `New picks every ${WINDOW_HOURS} hours.`}</span>
       </p>
       <ol className="today-path ed-rows mt-6 mb-0 list-none p-0" aria-live="polite">
         {picks.map((p) => (

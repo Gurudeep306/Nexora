@@ -691,9 +691,15 @@
 }
 .today-live .viz-stage {
   min-height: 0;
-  max-height: 200px;
   padding-block: 0.875rem;
-  overflow: hidden;
+}
+/* Inside Home's card the stage is one quiet step, not a black panel. */
+[data-kit='journal'] .today-live .viz-stage {
+  background: color-mix(in oklab, var(--color-bg-app) 45%, var(--color-bg-surface-2));
+}
+/* Home previews the animation only; Mirror Run and other tools live in the lesson. */
+.today-live :is(.mr, .viz-after, .viz-predict, .viz-footnote) {
+  display: none !important;
 }
 /* One column: the hidden code panel leaves no empty half. */
 .today-live .viz-player > .grid {
@@ -710,7 +716,6 @@
   .today-live {
     padding: 0.625rem;
   }
-  .today-live .viz-stage,
   .today-live .nxv-svg {
     max-height: 170px;
   }
