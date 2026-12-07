@@ -386,6 +386,17 @@ from a range, since test files run in parallel and a clash fails the run.
   the database; quotas `EXPLAIN_MAX_MB` (300), `EXPLAIN_USER_MB` (2048),
   `EXPLAIN_TOTAL_GB` (8). Trim and chapters are numbers the player honours:
   nothing is re-encoded. On a question, videos wait until it has been tried.
+- **GATE past questions and report** (owner's ask, 2026-12): `/gate/pyqs`
+  (`pages/gate/GatePyqsPage.tsx`) is the one way in to past questions: a
+  search, four shortcuts (not tried, got wrong, saved, due), and three ways to
+  browse (by subject → topic, by paper with Practise or Mock, by kind). It has
+  its own Dock item, "GATE PYQs" (Dock settings v8 adds it beside GATE once).
+  `/gate/report` (`pages/gate/GateReportPage.tsx`) says what is strong, what
+  needs work and where the next marks are; its rules are in
+  `gate/insights/report.ts` (tested in `tests/gate-report.test.js`): a
+  subject needs 5 answers and a topic 3 before it is judged; the API's
+  accuracy is a percentage, so use `rightShare`. The GATE bar is Home, Past
+  questions, Tests, Review, Report; the rest sit under More.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
   `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
   page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with

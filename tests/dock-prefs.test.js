@@ -15,7 +15,7 @@ test('an untouched old default moves to the short default', async () => {
   const { sanitizeDock, DEFAULT_DOCK } = await store();
   const out = sanitizeDock({ v: 4, pinned: OLD });
   assert.deepEqual(out.pinned, DEFAULT_DOCK.pinned);
-  assert.equal(out.v, 7);
+  assert.equal(out.v, 8);
   // Order does not matter: the same set is still the untouched default.
   assert.deepEqual(sanitizeDock({ v: 4, pinned: [...OLD].reverse() }).pinned, DEFAULT_DOCK.pinned);
 });
@@ -49,5 +49,16 @@ test('v7: an untouched v6 Dock gets GATE pinned; a customised one keeps its pins
   assert.ok(DEFAULT_DOCK.pinned.includes('gate'));
   assert.deepEqual(sanitizeDock({ v: 6, pinned: v6 }).pinned, DEFAULT_DOCK.pinned);
   assert.deepEqual(sanitizeDock({ v: 6, pinned: ['hub', 'nexus'] }).pinned, ['hub', 'nexus']);
-  assert.equal(sanitizeDock({ v: 6, pinned: v6 }).v, 7);
+  assert.equal(sanitizeDock({ v: 6, pinned: v6 }).v, 8);
+});
+
+test('v8: GATE PYQs join GATE once; removing them afterwards is kept', async () => {
+  const { sanitizeDock, DEFAULT_DOCK } = await store();
+  const v7 = ['hub', 'learn', 'gate', 'problems', 'contests', 'social', 'search'];
+  assert.deepEqual(DEFAULT_DOCK.pinned.slice(2, 4), ['gate', 'pyqs']);
+  assert.deepEqual(sanitizeDock({ v: 7, pinned: v7 }).pinned, ['hub', 'learn', 'gate', 'pyqs', 'problems', 'contests', 'social', 'search']);
+  // No GATE pinned: nothing is added.
+  assert.deepEqual(sanitizeDock({ v: 7, pinned: ['hub', 'live'] }).pinned, ['hub', 'live']);
+  // On v8 a Dock without PYQs stays that way.
+  assert.deepEqual(sanitizeDock({ v: 8, pinned: v7 }).pinned, v7);
 });

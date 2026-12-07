@@ -1,0 +1,253 @@
+/*
+  GATE past questions (pages/gate/GatePyqsPage.tsx): solid rows and cards on
+  the site's tokens, colour only for state.
+*/
+.pq-empty {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+/* Shortcuts */
+.pq-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+.pq-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--color-bg-surface);
+  text-decoration: none;
+  transition: box-shadow 140ms ease;
+}
+.pq-shortcut:hover {
+  box-shadow: var(--ui-solid-hover, var(--ui-solid));
+}
+.pq-shortcut:focus-visible,
+.pq-toggle:focus-visible,
+.pq-topic-name:focus-visible,
+.pq-topic-test:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+.pq-count {
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+}
+
+/* Subject rows */
+.pq-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.pq-row {
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+}
+.pq-row-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+}
+@media (min-width: 760px) {
+  .pq-row-main {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    gap: 20px;
+  }
+}
+.pq-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pq-chev {
+  transition: transform 160ms ease;
+}
+.pq-row[data-open] .pq-chev {
+  transform: rotate(90deg);
+}
+.pq-standing {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.pq-standing-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.pq-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Accuracy and coverage bar */
+.pq-bar {
+  position: relative;
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+}
+.pq-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-accent-brand);
+}
+.pq-bar > span[data-empty] {
+  width: 0 !important;
+}
+
+/* Standing word: neutral until there is something to say */
+.pq-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+}
+.pq-tag[data-standing='strong'] {
+  color: var(--color-state-success);
+  background-color: color-mix(in oklab, var(--color-state-success) 14%, transparent);
+}
+.pq-tag[data-standing='steady'] {
+  color: var(--color-state-info);
+  background-color: color-mix(in oklab, var(--color-state-info) 14%, transparent);
+}
+.pq-tag[data-standing='weak'] {
+  color: var(--color-state-warning);
+  background-color: color-mix(in oklab, var(--color-state-warning) 16%, transparent);
+}
+
+/* Topics inside a subject */
+.pq-topics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 14px;
+  padding: 4px 0 10px;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+}
+.pq-topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 4px 8px 26px;
+}
+.pq-topic + .pq-topic {
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-text-primary) 5%, transparent);
+}
+.pq-topic-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.pq-topic-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pq-topic-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pq-topic-test {
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.pq-topic-test:hover {
+  color: var(--color-text-primary);
+}
+@media (max-width: 520px) {
+  .pq-topic {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-left: 8px;
+  }
+  .pq-topic-test {
+    display: none;
+  }
+}
+
+/* Papers by year */
+.pq-decade {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.pq-decade span {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.pq-papers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+.pq-paper {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+}
+
+/* Kinds */
+.pq-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+.pq-kind {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-chev,
+  .pq-shortcut {
+    transition: none;
+  }
+}

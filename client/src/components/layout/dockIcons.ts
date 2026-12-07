@@ -12,6 +12,7 @@ export const DOCK_ICONS: Record<string, IconOrBrand> = {
   nexus: 'nexus',
   learn: 'learn',
   gate: 'gate',
+  pyqs: 'practice',
   analytics: 'analytics',
   social: 'social',
   live: 'live',

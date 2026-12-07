@@ -1,0 +1,184 @@
+/* GATE report (pages/gate/GateReportPage.tsx): solid boxes, colour for state only. */
+.rp-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+.rp-figure {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+}
+.rp-figure-n {
+  margin-top: 4px;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+.rp-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .rp-two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.rp-none {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+.rp-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rp-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+.rp-list > li + li {
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-text-primary) 7%, transparent);
+}
+.rp-pct {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rp-pct[data-standing='strong'] {
+  color: var(--color-state-success);
+}
+.rp-pct[data-standing='weak'] {
+  color: var(--color-state-warning);
+}
+.rp-act {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.rp-act:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rp-act:focus-visible,
+.rp-chip:focus-visible,
+.rp-subject:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+
+/* Where the next marks are */
+.rp-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rp-next > li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+.rp-next > li + li {
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-text-primary) 7%, transparent);
+}
+.rp-rank {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+}
+.rp-weight {
+  display: none;
+  flex: none;
+  width: 90px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+}
+.rp-weight > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-state-warning);
+}
+@media (min-width: 640px) {
+  .rp-weight {
+    display: block;
+  }
+}
+.rp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.rp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  background-color: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+}
+.rp-chip:hover {
+  background-color: color-mix(in oklab, var(--color-text-primary) 10%, transparent);
+}
+
+/* Every subject */
+.rp-table-wrap {
+  overflow-x: auto;
+  margin: 0 -4px;
+}
+.rp-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.rp-table th,
+.rp-table td {
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: middle;
+  color: var(--color-text-secondary);
+}
+.rp-table thead th {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+.rp-table tbody tr {
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-text-primary) 7%, transparent);
+}
+.rp-table tbody th {
+  font-weight: 500;
+}
+.rp-subject {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-radius: 4px;
+}
+.rp-subject:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
