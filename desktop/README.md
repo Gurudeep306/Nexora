@@ -27,7 +27,7 @@ icon, menu and sign-in.
 - **Data is shared.** Every `/api`, `/socket.io` (live updates, calls,
   messages), `/uploads` and `/auth` request goes to the NexoraGuru server.
 - **Sign-in stays in the app.** The bridge keeps the sign-in cookie in its own
-  jar (`~/Library/Application Support/in.nexoraguru.app/signin.json`). The
+  jar (`~/Library/Application Support/in.nexoraguru.desktop/signin.json`). The
   window only ever talks to 127.0.0.1, so macOS never blocks it as a
   third-party cookie, and you stay signed in between launches.
 - **No internet:** a calm "You're offline" screen that reopens the app by
