@@ -5,7 +5,12 @@
   found", axe violations and sideways scroll. Then one page of each kind
   (route pattern) again in dark and at 360 px.
 
-    node scripts/site/crawl.cjs [--base http://localhost:3100] [--max 900] [--out <dir>]
+    node scripts/site/crawl.cjs [--base http://localhost:3100] [--max 900] [--out <dir>] [--workers 4] [--resume] [--urls <file>]
+
+  It opens --workers pages at once (default 4) and saves its progress to
+  <out>/crawl-state.json after every page, so a run that is stopped part way
+  carries on with --resume instead of starting again. --urls checks only the
+  pages listed in a file (one path per line) and follows no links.
 
   Run against a local server (see AGENTS.md) signed in as the owner:
   CRAWL_USER / CRAWL_PASS (default vowner / secret123). Read-only: it only
@@ -24,6 +29,10 @@ const arg = (k, d) => {
 const BASE = arg('base', 'http://localhost:3100')
 const MAX = Number(arg('max', 900))
 const OUT = arg('out', require('os').tmpdir())
+const WORKERS = Math.max(1, Number(arg('workers', 4)))
+const STATE = path.join(OUT, 'crawl-state.json')
+const RESUME = process.argv.includes('--resume') && fs.existsSync(STATE)
+const URLS = arg('urls', '') ? fs.readFileSync(arg('urls'), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean) : null
 const START = ['/hub', '/courses', '/courses?view=list', '/gate', '/gate/practice', '/gate/tests', '/gate/review', '/gate/daily', '/gate/syllabus', '/gate/planner', '/gate/notebook',
   '/gate/leaderboard', '/gate/analytics', '/gate/cbt', '/nexus', '/problems', '/problems/sets', '/contests', '/workshop', '/analytics', '/achievements', '/social', '/explore',
   '/live', '/submissions', '/bookmarks', '/profile', '/settings', '/theme', '/teacher', '/courses/dsa', '/courses/os', '/courses/os/process-states', '/learn/ai-courses', '/admin', '/welcome']
@@ -58,6 +67,8 @@ const pattern = (p) => p.replace(/\/\d+(?=\/|$)/g, '/:n').split('/').map((s, i) 
     } catch (e) {
       r.errors.push('load: ' + e.message.split('\n')[0])
     }
+    // A page drawn in a lazy chunk may still show the loader: wait for its heading.
+    await p.waitForSelector('h1', { timeout: 10000 }).catch(() => {})
     await p.waitForTimeout(600)
     r.notFound = await p.evaluate(() => /page not found|this page doesn.t exist|\b404\b(?!\s+\w)/i.test(document.querySelector('main, [role=main], body')?.innerText?.slice(0, 600) || '')).catch(() => false)
     r.sideways = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).catch(() => 0)
@@ -74,26 +85,48 @@ const pattern = (p) => p.replace(/\/\d+(?=\/|$)/g, '/:n').split('/').map((s, i) 
     return r
   }
 
-  const results = []
-  const seen = new Set()
-  const queue = [...START]
+  const saved = RESUME ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : null
+  const results = saved ? saved.results : []
+  const seen = new Set(saved ? saved.seen : [])
+  const queue = saved ? saved.queue : [...(URLS ?? START)]
+  // Pages that were open when a run stopped go back to the front of the queue.
+  if (saved) for (const u of saved.open || []) if (!results.some((r) => r.url === u)) seen.delete(u), queue.unshift(u)
+  const open = new Set()
+  const save = () => fs.writeFileSync(STATE, JSON.stringify({ results, seen: [...seen], queue, open: [...open] }))
   const ctx = await ctxFor('light', 1280)
-  while (queue.length && seen.size < MAX) {
-    const url = queue.shift()
-    if (seen.has(url)) continue
-    seen.add(url)
-    const r = await check(ctx, url, { links: true })
-    results.push(r)
-    for (const href of r.links) {
-      if (!href || /^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) continue
-      const u = new URL(href, BASE + url)
-      if (u.origin !== new URL(BASE).origin) continue
-      const p = u.pathname.replace(/\/+$/, '') || '/'
-      if (!SKIP.test(p) && !seen.has(p) && !queue.includes(p)) queue.push(p)
+  async function worker() {
+    while ((queue.length || open.size) && seen.size < MAX) {
+      // Another page still loading may add links: wait for it.
+      if (!queue.length) {
+        await new Promise((r) => setTimeout(r, 200))
+        continue
+      }
+      const url = queue.shift()
+      if (seen.has(url)) continue
+      seen.add(url)
+      open.add(url)
+      const r = await check(ctx, url, { links: true })
+      if (r.errors.some((e) => /ERR_CONNECTION_REFUSED/.test(e))) {
+        // The server is down: stop with this page still open, so --resume retries it.
+        console.error(`The server at ${BASE} stopped answering. Start it again, then run with --resume.`)
+        process.exit(2)
+      }
+      open.delete(url)
+      for (const href of URLS ? [] : r.links) {
+        if (!href || /^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) continue
+        const u = new URL(href, BASE + url)
+        if (u.origin !== new URL(BASE).origin) continue
+        const p = u.pathname.replace(/\/+$/, '') || '/'
+        if (!SKIP.test(p) && !seen.has(p) && !queue.includes(p)) queue.push(p)
+      }
+      r.links = undefined
+      results.push(r)
+      save()
+      const bad = r.errors.length + r.api.length + r.axe.length + (r.notFound ? 1 : 0) + (r.sideways > 0 ? 1 : 0)
+      process.stdout.write(`${bad ? 'BAD ' : 'ok  '} ${results.length}/${results.length + queue.length} ${url}${bad ? '  ' + JSON.stringify({ e: r.errors.slice(0, 2), api: r.api.slice(0, 2), axe: r.axe.slice(0, 2), nf: r.notFound || undefined, sw: r.sideways || undefined }) : ''}\n`)
     }
-    const bad = r.errors.length + r.api.length + r.axe.length + (r.notFound ? 1 : 0) + (r.sideways > 0 ? 1 : 0)
-    process.stdout.write(`${bad ? 'BAD ' : 'ok  '} ${seen.size}/${seen.size + queue.length} ${url}${bad ? '  ' + JSON.stringify({ e: r.errors.slice(0, 2), api: r.api.slice(0, 2), axe: r.axe.slice(0, 2), nf: r.notFound || undefined, sw: r.sideways || undefined }) : ''}\n`)
   }
+  await Promise.all(Array.from({ length: WORKERS }, worker))
   await ctx.close()
 
   // One page of each kind again: dark at 1280, light and dark at 360.
@@ -113,7 +146,7 @@ const pattern = (p) => p.replace(/\/\d+(?=\/|$)/g, '/:n').split('/').map((s, i) 
   }
   await b.close()
 
-  const all = [...results.map((r) => ({ ...r, mode: 'light 1280', links: undefined })), ...extra]
+  const all = [...results.map((r) => ({ ...r, mode: 'light 1280' })), ...extra]
   const bad = all.filter((r) => r.errors.length || r.api.length || r.axe.length || r.notFound || r.sideways > 0)
   fs.writeFileSync(path.join(OUT, 'crawl-report.json'), JSON.stringify({ pages: results.length, kinds: kinds.size, checks: all.length, bad }, null, 1))
   console.log(`\n${results.length} pages crawled, ${kinds.size} kinds, ${all.length} page checks; ${bad.length} with problems. Report: ${path.join(OUT, 'crawl-report.json')}`)
