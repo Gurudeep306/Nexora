@@ -2,6 +2,15 @@
   GATE past questions (pages/gate/GatePyqsPage.tsx): solid rows and cards on
   the site's tokens, colour only for state.
 */
+.pq-exam-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+}
 .pq-empty {
   font-size: 13.5px;
   color: var(--color-text-muted);

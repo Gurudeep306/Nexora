@@ -395,8 +395,12 @@ from a range, since test files run in parallel and a clash fails the run.
   needs work and where the next marks are; its rules are in
   `gate/insights/report.ts` (tested in `tests/gate-report.test.js`): a
   subject needs 5 answers and a topic 3 before it is judged; the API's
-  accuracy is a percentage, so use `rightShare`. The GATE bar is Home, Past
-  questions, Tests, Review, Report; the rest sit under More.
+  accuracy is a percentage, so use `rightShare`. The GATE bar shows every
+  section in one row, never a "More" menu (owner's choice, 2026-12): Home,
+  Past questions, Tests, Review, Report, Syllabus, Planner, Notebook,
+  Lessons, Leaderboard. Pages inside a section light its tab instead of
+  having one (`also` in `gate/shell/nav.ts`): practice → Past questions, the
+  full mock → Tests, analytics → Report, the daily question → Home.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
   `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
   page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with
