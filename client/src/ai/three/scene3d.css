@@ -288,8 +288,10 @@
   font-variant-numeric: tabular-nums;
 }
 .ai3d-cam button[aria-pressed='true'] {
-  color: var(--color-accent-brand);
-  background: color-mix(in oklab, var(--color-accent-brand) 12%, var(--color-bg-surface));
+  /* Ink on the accent wash with an accent ring, like the view switch: accent text on its own wash is below 4.5:1. */
+  color: var(--color-text-primary);
+  background: color-mix(in oklab, var(--color-accent-brand) 14%, var(--color-bg-surface));
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-accent-brand) 70%, transparent);
 }
 .ai3d-cam button[aria-pressed='false'] {
   color: var(--color-text-muted);
