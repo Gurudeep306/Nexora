@@ -217,7 +217,7 @@
 
 .lh-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   border-radius: 12px;
@@ -251,10 +251,69 @@
   outline: 2px solid var(--color-accent-brand);
   outline-offset: 1px;
 }
+@media (max-width: 860px) {
+  .lh-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 560px) {
   .lh-tab .text-text-muted {
     display: none;
   }
+}
+.lh-tab {
+  position: relative;
+}
+/* How far the playing lesson has got: a hairline that fills under its tab. */
+.lh-tab-meter {
+  position: absolute;
+  inset: auto 12px 4px;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+}
+.lh-tab-meter span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent-brand);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-tab-meter span {
+    transition: none;
+  }
+}
+
+/* The playing lesson: the stage, and beside it (under it on a phone) what is happening. */
+.lh-show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .lh-show {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+.lh-show .nm-embed {
+  min-height: 260px;
+  align-items: center;
+}
+.lh-show-text {
+  min-height: 7.5lh;
+}
+.lh-show-result {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font: 600 12.5px var(--font-mono);
+  color: var(--color-state-success);
+  background: color-mix(in oklab, var(--color-state-success) 12%, transparent);
 }
 
 .lh-source {

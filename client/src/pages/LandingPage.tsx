@@ -3,9 +3,7 @@ import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, BookOpenText, CalendarCheck, Check, Code2, Layers, Moon, Network, RotateCcw, Sun, Timer, TrendingUp, X } from 'lucide-react'
 import { LogoMark } from '@/components/brand/Logo'
-import { LessonPreview } from '@/components/landing/LessonPreview'
-import { SchedulerPreview } from '@/components/landing/SchedulerPreview'
-import { GraphPreview } from '@/components/landing/GraphPreview'
+import { Showcase } from '@/components/landing/Showcase'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/sc/accordion'
 import { BlurFade } from '@/components/sc/blur-fade'
 import { FeatureFx } from '@/components/effects/FeatureFx'
@@ -44,11 +42,6 @@ const NAV = [
   { href: '#faq', label: 'FAQ' },
 ]
 
-const SPECIMENS = [
-  { id: 'search', title: 'Binary search', subject: 'Algorithms', Comp: LessonPreview },
-  { id: 'sched', title: 'Round-robin', subject: 'Operating systems', Comp: SchedulerPreview },
-  { id: 'bfs', title: 'Breadth-first search', subject: 'Graph theory', Comp: GraphPreview },
-]
 
 const SOURCES = ['Codeforces', 'CodeChef', 'AtCoder', 'LeetCode', 'SPOJ', 'Project Euler']
 
@@ -182,30 +175,6 @@ function Header() {
 
 /* ───────────────────────── hero (Tailark hero section one) ───────────────────────── */
 
-function Specimens() {
-  const [tab, setTab] = useState(0)
-  const { Comp } = SPECIMENS[tab]
-  return (
-    <div>
-      <div className="lh-tabs" role="tablist" aria-label="Choose a lesson">
-        {SPECIMENS.map((sp, k) => (
-          <button key={sp.id} type="button" role="tab" id={`lh-tab-${sp.id}`} aria-selected={tab === k} aria-controls="lh-panel" className="lh-tab" onClick={() => setTab(k)}>
-            <span className="block text-[13.5px] font-medium">{sp.title}</span>
-            <span className="block text-[12px] text-text-muted">{sp.subject}</span>
-          </button>
-        ))}
-      </div>
-      <div id="lh-panel" role="tabpanel" aria-labelledby={`lh-tab-${SPECIMENS[tab].id}`} className="mt-6 md:mt-8">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3, ease: EASE }}>
-            <Comp />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </div>
-  )
-}
-
 function Hero() {
   const still = useReducedMotion()
   const rise = (delay: number) => (still ? {} : { initial: { opacity: 0, y: 14, filter: 'blur(6px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, transition: { duration: 0.7, delay, ease: EASE } })
@@ -261,7 +230,7 @@ function Hero() {
               <span className="ml-3 truncate text-[12px] text-text-muted">nexoraguru.in/learn</span>
             </div>
             <div className="relative px-4 pt-2 pb-6 sm:px-8 sm:pb-8 md:px-12 md:pb-10">
-              <Specimens />
+              <Showcase />
             </div>
           </div>
         </div>

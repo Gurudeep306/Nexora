@@ -383,3 +383,15 @@ path.nm-zone-line { fill: none; }
   padding: 14px 10px;
   width: 100%;
 }
+
+/* A lesson playing by itself (LessonLoop): its title and the step under the stage. */
+.nm-loop-caption {
+  margin: 10px 2px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+.nm-loop-caption span {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}

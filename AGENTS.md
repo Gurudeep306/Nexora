@@ -241,7 +241,8 @@ from a range, since test files run in parallel and a clash fails the run.
   "Veil" login for sign-in), on the site's tokens and solid boxes with the box
   material. One ink button (white on dark, black on light) per screen; Light
   and Dark are the only choices; nothing follows the pointer. The hero window
-  plays the real lesson animations (`components/landing/*Preview.tsx`). Every
+  plays real lessons from the animation library, one after another
+  (`components/landing/Showcase.tsx`). Every
   number and line must stay true (3,987 GATE questions from 54 papers,
   1991–2026; 69 subject maps; 30+ judge languages): check before changing.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in
