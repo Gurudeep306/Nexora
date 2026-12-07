@@ -129,6 +129,34 @@ Add it once, in the library, never in a page:
 When a content format gains a new kind (a GATE scene kind, a trace structure),
 handle it in its adapter. `tests/nexora-motion-pipeline.test.js` fails until you do.
 
+## Notes figures: rules the drawing follows
+
+Notes figures (`content/gate-notes/<subject>/viz/*.json`) are placed by hand, so
+`viz/VizScene.tsx` follows a few rules that authors can rely on:
+
+- **Loops.** A `box` with no label laid over a grid, table, bit row or labelled
+  box is a loop around them (a K-map group, a field bracket): it is drawn
+  see-through, so what it surrounds stays readable. On a grid, a loop that runs
+  past the map's edge is a wrap-around group: it is cut at the edge and left open.
+- **Text that fits.** A label inside a shape (box, node, table cell, Gantt bar)
+  wraps at word breaks if there is height, else shrinks (never below the readable
+  floor nor 70%), else ends with "…" and keeps the whole text as a tooltip. Free
+  text never ends in "…": it wraps (on phones, or wherever the floor has made it
+  larger than written) or shrinks. Code listings shrink long lines and clip the
+  rest at the panel's edge.
+- **Tables** take `colW`, one width per column (also per layout), when columns
+  need different widths.
+- **The view** is fitted to everything any step draws, measured after labels
+  wrap; text that later grows on a phone makes it taller, never wider.
+- **Leaving something out of a layout:** use `"only": "wide"` or `"only":
+  "narrow"`. Text placed wholly outside the canvas is not drawn either, but
+  prefer `only`.
+- **Charts** grow each bar from its own base.
+
+Check figures with the gallery (`/motion-lab?viz=<subject>/<name>`) in light,
+dark and at 360 px. Keep numbers in figure text tidy: write `0.1`, never the
+float noise a script can print (`0.09999999999999998`).
+
 ## Quality: what the tests check
 
 - `nexora-motion.test.js`: every library lesson, every frame, at 880 and 330 px:
