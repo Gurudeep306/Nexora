@@ -79,7 +79,7 @@ should work, but it adds a moving part to the core of every lesson.
 needs a Service Worker. The site's existing worker (push alerts) is not
 touched by this course.
 
-## R4. Recording HTTP/3 (QUIC) with full decryption — open
+## R4. Recording HTTP/3 (QUIC) with full decryption — settled, measured in S4
 
 **Finding.** Wireshark can decrypt QUIC from Chromium when key logging is on
 (Chrome 89 and later), but users report cases where the handshake decrypts
@@ -90,6 +90,20 @@ recording in CI, using Chromium driven by Playwright with `SSLKEYLOGFILE`
 set. If it can't be done reliably, the HTTP/3 parts of 01-05 use a Model
 view (labelled), built from the QUIC standard (RFC 9000 and RFC 9114), and
 TLS and HTTP/2 stay Recorded.
+
+**Measured (S4, 2026-12-08): passed; HTTP/3 stays Recorded.**
+- Setup: Chromium 153 (Playwright 1.63.0) with `SSLKEYLOGFILE`, forced
+  onto QUIC, captured by dumpcap and read by tshark 4.2.2 on GitHub's Ubuntu
+  runner.
+- Six page loads (`cloudflare-quic.com` three times, `www.google.com` three
+  times), all over HTTP/3 (`nextHopProtocol: "h3"`).
+- Every QUIC packet decrypted, in every capture: 42–45 and 1,161–1,164
+  packets, 0 decryption failures, 0 undecrypted payloads, frames read in
+  every packet, and HTTP/3 HEADERS frames read (2 and 56–59).
+- Without the key log, only 5–16 packets per capture show frames (the
+  handshake's first packets).
+- The capture must run as the runner user (dumpcap with capture rights):
+  tshark run as root could not write the file.
 
 ## R5. The JavaScript engine's speed and async code — settled, measured in S1
 
@@ -718,7 +732,7 @@ request. It is laid out with ELK, which keeps lines out of boxes.
 | S1 | QuickJS (plain build) with our batched instrumentation: speed on a mid-range phone profile | 10,000 steps recorded in under 1 s | Passed: 10,897 steps in 10.2 ms on the phone profile (R5) |
 | S2 | CodeMirror 6 on a real phone and in the desktop app's web views (WebKit, WebView2) | Typing, selection and the on-screen keyboard work | Waiting on the owner: real phones (`evidence/p00/OWNER-STEPS.md` §1–2); the desktop web views only once P08 puts a course page in the app |
 | S3 | PGlite in Node (the reference for NexoraDB's tests) and in the browser for real-SQL lessons: download size, start time | Recorded in `TECH.md`; loads only when a data lesson opens | Recorded in `TECH.md` §6 item 4: 3.9 MB with brotli; ready 7.6–8.5 s on the phone profile, 26.1–26.5 s with throttled 4G; loads only after a tap |
-| S4 | One fully decrypted HTTP/3 recording from Chromium with key logging, in CI | Every packet decrypted, or the fallback in R4 is chosen | In progress in CI (spike branch): Chromium loaded both test sites over HTTP/3 (`h3`) with key logging on; the capture itself is being fixed (a file-permission error), so R4 stays open |
+| S4 | One fully decrypted HTTP/3 recording from Chromium with key logging, in CI | Every packet decrypted, or the fallback in R4 is chosen | Passed: six HTTP/3 loads captured in CI, every QUIC packet decrypted (R4) |
 | S5 | Motion (SVG) vs a canvas layer on a mid-range phone profile | The real element limit recorded | Limit recorded (R6): SVG keeps 59–60 fps to 200 moving items and falls below 30 fps by 500; canvas leads beyond. A real-phone run waits on the owner |
 | S6 | The real refresh-after-POST behaviour in current Chrome, Firefox and Safari, top-level and in a frame | Recorded with screenshots; the pilot's wording matches | Engines recorded under automation (R2); the dialogs people see and their wording wait on the owner's screenshots (`evidence/p00/OWNER-STEPS.md` §3) |
 | S7 | dagre vs ELK on the Module 11 diagrams and the Project map | The clearer one chosen, with screenshots | ELK chosen, with model-order cycle breaking (`TECH.md` §6 item 1; screenshots in `evidence/p00/`); Project map finding R42 |
@@ -761,7 +775,7 @@ our test server compressing files for the first time are dropped.
     (showing "Index Scan using t_pkey") take 12 ms.
   - Browser: the files served with brotli, timed from navigation to
     `waitReady` and `select 1 + 1`. Results are in `TECH.md` §6 item 4.
-- **S4 (HTTP/3).** Chromium (Playwright 1.63.0) with `SSLKEYLOGFILE`, forced onto QUIC for `cloudflare-quic.com` and `www.google.com`, three loads each, captured by tshark 4.2.2 on GitHub's Ubuntu runner. So far: every load used HTTP/3 (`nextHopProtocol: "h3"`) and wrote 25–50 key lines; the first captures failed on file permissions and are being rerun.
+- **S4 (HTTP/3).** Chromium with `SSLKEYLOGFILE`, forced onto QUIC; dumpcap captures UDP port 443 for 30 s per load; tshark counts QUIC packets, decryption failures, packets with frames and HTTP/3 frames, with and without the key log. Results in R4.
 - **S5 (SVG vs canvas).**
   - Setup: the same page in Chromium on this workstation and on GitHub's
     `windows-2022` runner. macOS runners are not offered to this
