@@ -457,7 +457,10 @@ from a range, since test files run in parallel and a clash fails the run.
   tracks (`content/courses/tracks.json`: GATE CSE, GATE DA) belong to GATE:
   GATE → Lessons (`/gate/lessons`, `pages/gate/GateLessonsPage.tsx`) lists the
   chosen paper's subjects with progress, chapters, the next lesson and each
-  subject's past questions; Courses has no GATE filter (owner, 2026-12), and an
+  subject's past questions, and its Map view (`?view=map`) is the Courses map
+  cut down to that paper (`components/courses/subsetTree.ts`: the paper's
+  subjects and the reviewed links between them, laid out again with dagre;
+  a map without clusters opens fitted to the frame); Courses has no GATE filter (owner, 2026-12), and an
   old `/courses?track=gate-…` link opens GATE → Lessons on that paper. A subject with written lessons counts progress in lessons. Served by
   `GET /api/courses/tree`. The page (`pages/CoursesPage.tsx`,
   `components/courses/`) draws it with React Flow on a bounded plane (boxes

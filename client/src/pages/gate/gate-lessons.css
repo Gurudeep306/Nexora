@@ -232,3 +232,8 @@
     transition: none;
   }
 }
+.gl-map-line {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}

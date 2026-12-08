@@ -29,6 +29,7 @@ import {
   ReactFlow,
   ReactFlowProvider,
   getBezierPath,
+  useNodesInitialized,
   useNodesState,
   useReactFlow,
   type Edge,
@@ -278,6 +279,11 @@ function CourseCanvas({
   // much of the board as stays readable. Reset comes back here too.
   const home = useCallback(
     (duration: number) => {
+      // A part of the map on its own (GATE's syllabus, no clusters) opens showing all of it.
+      if (!tree.clusters?.length) {
+        void rf.fitView({ padding: { top: '72px', bottom: '56px', left: '24px', right: '24px' }, duration, maxZoom: 1 })
+        return
+      }
       const paneW = (document.querySelector('.cm-flow') as HTMLElement | null)?.clientWidth ?? 1200
       const z = Math.max(0.55, Math.min(0.85, (paneW - 48) / (tree.size.w + 40)))
       const fits = tree.size.w * z <= paneW - 48
@@ -285,13 +291,20 @@ function CourseCanvas({
       // Below the search and view tools, so the first cluster's heading is clear.
       void rf.setViewport({ x, y: paneW < 620 ? 108 : 64, zoom: z }, { duration })
     },
-    [rf, tree.size.w],
+    [rf, tree.size.w, tree.clusters],
   )
   const reset = useCallback(() => {
     setHover(null)
     setNodes(build(new Map()))
     home(400)
   }, [build, setNodes, home])
+
+  // A part of the map on its own fits once React Flow has measured every box
+  // (fitting before that leaves the edges cut off).
+  const measured = useNodesInitialized()
+  useEffect(() => {
+    if (measured && !tree.clusters?.length) home(0)
+  }, [measured, tree.clusters, home])
 
   // Entering or leaving full screen resizes the pane: open the wide view again
   // for the new size (after the browser has laid it out).
@@ -338,7 +351,7 @@ function CourseCanvas({
       forceColorMode={mode === 'dark' ? 'dark' : 'light'}
       translateExtent={extent}
       nodeExtent={extent}
-      minZoom={0.3}
+      minZoom={tree.clusters?.length ? 0.3 : 0.15}
       maxZoom={1.4}
       onInit={() => home(0)}
       nodesConnectable={false}
