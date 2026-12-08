@@ -386,7 +386,8 @@
   overscroll-behavior-x: contain;
   padding-bottom: 4px;
 }
-/* Phones: the web as steps, top to bottom (no sideways scroll). */
+/* Phones: the web as steps, top to bottom (no sideways scroll). Wider screens draw the web;
+   a chapter box never shrinks below 132px, so a long chain scrolls sideways instead. */
 .sw-steps {
   display: none;
   list-style: none;
@@ -764,4 +765,37 @@
     justify-content: center;
     padding: 0;
   }
+}
+
+/*
+  A chapter box shrinks with the web when a subject has many chapters side by
+  side (DSA has seven), so its type and spacing follow the box's drawn width
+  (--sw-box is the box's share of the plane) instead of overflowing it.
+*/
+.sw-plane {
+  container-type: inline-size;
+  --sw-bw: calc(var(--sw-box, 0.2) * 100cqi);
+}
+.sw-plane .sw-chapter {
+  grid-template-rows: auto auto;
+  align-content: center;
+  row-gap: 1px;
+  column-gap: clamp(6px, calc(var(--sw-bw) * 0.05), 10px);
+  padding: clamp(5px, calc(var(--sw-bw) * 0.05), 10px) clamp(8px, calc(var(--sw-bw) * 0.06), 12px);
+}
+.sw-plane .sw-title {
+  font-size: clamp(11px, calc(var(--sw-bw) * 0.068), 14px);
+  line-height: 1.18;
+}
+.sw-plane .sw-meta {
+  font-size: clamp(10px, calc(var(--sw-bw) * 0.058), 12px);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sw-plane .sw-n {
+  width: clamp(20px, calc(var(--sw-bw) * 0.13), 26px);
+  height: clamp(20px, calc(var(--sw-bw) * 0.13), 26px);
+  font-size: clamp(10px, calc(var(--sw-bw) * 0.058), 12px);
 }

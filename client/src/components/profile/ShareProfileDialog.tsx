@@ -47,7 +47,7 @@ export default function ShareProfileDialog({ open, onClose, profile, stats, days
     <Modal open={open} onClose={onClose} title="Share profile" description="Anyone with the link or QR code can view this profile." size="lg">
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="min-w-0 space-y-4">
-          <div className="overflow-hidden rounded-xl border border-border">
+          <div className="overflow-hidden rounded-xl ui-solid bg-bg-surface">
             <ShareCard ref={card} profile={profile} stats={stats} days={days} paper={paper} today={today} />
           </div>
 
@@ -71,7 +71,7 @@ export default function ShareProfileDialog({ open, onClose, profile, stats, days
         </div>
 
         <figure className="m-0 flex flex-col items-center gap-3">
-          <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(tag.svg)}`} width={tag.w} height={tag.h} alt={`QR code that opens ${url}`} className="h-auto w-full max-w-[15rem] rounded-xl border border-border" />
+          <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(tag.svg)}`} width={tag.w} height={tag.h} alt={`QR code that opens ${url}`} className="h-auto w-full max-w-[15rem] rounded-xl ui-solid bg-bg-surface" />
           <figcaption className="text-center text-xs text-text-muted">Scan to open profile directly.</figcaption>
           <div className="flex flex-wrap justify-center gap-2">
             <Button size="sm" variant="subtle" onClick={() => downloadSvgAsPng(tag.svg, tag.w, tag.h, `nexoraguru-${profile.username}-qr.png`)}>

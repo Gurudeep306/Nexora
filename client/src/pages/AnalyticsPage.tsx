@@ -30,7 +30,8 @@ import type { PerformanceResponse, WeaknessResponse } from '@/components/analyti
 import { Icon } from '@/components/icon/Icon'
 import { weekSentence } from '@/components/analytics/sentences'
 
-const KPI_CARD_CLS = 'rounded-[10px] border border-border bg-bg-surface shadow-none'
+// Solid boxes, never outlined (owner's choice, 2026-12).
+const KPI_CARD_CLS = 'rounded-[10px]'
 
 export default function AnalyticsPage() {
   const c = useChartColors()
@@ -67,7 +68,7 @@ export default function AnalyticsPage() {
   const sevenDaySolves = perf.streak.lastWeek.reduce((s, d) => s + d.solved, 0)
 
   return (
-    <div className="an-page [&_.card]:rounded-[10px] [&_.card]:border-border [&_.card]:shadow-none [&_.glow-box]:rounded-lg [&_.glow-box]:border-border [&_.glow-box]:bg-bg-surface [&_.glow-box]:shadow-none [&_.recharts-cartesian-grid_line]:stroke-[var(--hairline)]">
+    <div className="an-page [&_.card]:rounded-[10px] [&_.recharts-cartesian-grid_line]:stroke-[var(--hairline)]">
       <PageHeader
         icon="analytics"
         eyebrow="The Ledger"

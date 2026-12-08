@@ -53,7 +53,7 @@ export default function ContestsPage() {
     <div>
       <PageHeader
         icon="contests"
-        eyebrow="The Workshop"
+        eyebrow="Compete"
         title="Contests"
         subtitle="Upcoming rounds on Codeforces and CodeChef, and contests made on NexoraGuru."
         actions={

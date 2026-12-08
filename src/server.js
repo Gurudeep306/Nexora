@@ -3418,7 +3418,12 @@ app.get("/api/performance", async (req, res) => {
             Math.max(heatmap.length, 1)
           ).toFixed(1)
         : 0;
-      const daysToNextLevel = nextLevel
+      // No pace yet (nothing earned or solved in the window): no estimate,
+      // rather than a made-up one from a floor rate.
+      const noPace =
+        (level.xpGated && avgDailyXp <= 0) ||
+        (level.probGated && avgDailySolves <= 0);
+      const daysToNextLevel = nextLevel && !noPace
         ? Math.max(
             level.xpGated
               ? Math.ceil((nextLevel.xp - totalXp) / Math.max(avgDailyXp, 1))

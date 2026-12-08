@@ -26,7 +26,7 @@ import { difficultyLabel, parseJson } from '@/components/workshop/types'
 
 type Tab = 'problems' | 'contests'
 
-const STUDIO_KPI_CLS = 'rounded-[10px] border border-border bg-bg-surface shadow-none'
+const STUDIO_KPI_CLS = 'rounded-[10px] ui-solid bg-bg-surface'
 
 export default function WorkshopPage() {
   const { user } = useAuth()
@@ -142,11 +142,11 @@ export default function WorkshopPage() {
         problemsApi.loading ? (
           <LoadingBlock rows={5} />
         ) : problemsApi.error ? (
-          <Card className="rounded-[10px] border border-border bg-bg-surface p-6 shadow-none">
+          <Card className="rounded-[10px] ui-solid bg-bg-surface p-6">
             <ErrorState message={problemsApi.error} onRetry={problemsApi.refetch} />
           </Card>
         ) : allProblems.length === 0 ? (
-          <Card className="rounded-[10px] border border-border bg-bg-surface px-6 py-10 shadow-none">
+          <Card className="rounded-[10px] ui-solid bg-bg-surface px-6 py-10">
             <EmptyState
               icon="workshop"
               title="No problems written yet"
@@ -178,7 +178,7 @@ export default function WorkshopPage() {
                 >
                   <Card
                     interactive
-                    className="flex h-full flex-col rounded-[10px] border border-border bg-bg-surface p-4 shadow-none transition-colors hover:border-border-strong"
+                    className="flex h-full flex-col rounded-[10px] ui-solid bg-bg-surface p-4 transition-colors hover:shadow-[var(--ui-solid-hover)]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <Badge

@@ -1311,7 +1311,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
 
       {arena ? (
         <>
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-border text-sm text-foreground-dim">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-xl ui-solid text-sm text-foreground-dim bg-bg-surface">
             <Expand className="size-6 text-primary-bright" />
             You're in the full-screen arena.
             <Button variant="subtle" size="sm" onClick={() => workspace.setArena(false)}>
@@ -1391,7 +1391,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
             onClick={toggleProblemCollapsed}
             aria-label="Expand problem panel"
             title={problem?.title ?? 'Expand problem panel'}
-            className="group hidden w-12 shrink-0 flex-col items-center gap-3 overflow-hidden rounded-xl border border-border py-4 lg:flex"
+            className="group hidden w-12 shrink-0 flex-col items-center gap-3 overflow-hidden rounded-xl ui-solid py-4 lg:flex bg-bg-surface"
           >
             <ChevronsRight className="size-4 shrink-0 text-foreground-faint transition-colors group-hover:text-primary" />
             <span className="min-h-0 flex-1 truncate text-xs text-foreground-faint [writing-mode:vertical-rl] rotate-180">

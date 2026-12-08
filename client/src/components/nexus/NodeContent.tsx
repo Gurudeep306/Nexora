@@ -440,7 +440,7 @@ export function NodeContent({
             <PenLine className="size-3.5" aria-hidden="true" /> Practice
           </h3>
           {pyq && (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-border px-3.5 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-xl ui-solid px-3.5 py-3 bg-bg-surface">
               <div>
                 <p className="mb-0 text-[13.5px] text-foreground">GATE PYQs</p>
                 <p className="mb-0 font-mono text-[11.5px] text-foreground-dim tabular-nums">

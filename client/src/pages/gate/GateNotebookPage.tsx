@@ -92,7 +92,7 @@ function Handwritten({ list, loading }: { list: HandSolution[]; loading: boolean
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {list.map((h) => (
             <li key={h.id}>
-              <Link to={questionLink(h.target)} className="group block overflow-hidden rounded-xl border border-border transition-colors hover:border-border-strong">
+              <Link to={questionLink(h.target)} className="group block overflow-hidden rounded-xl ui-solid transition-colors hover:shadow-[var(--ui-solid-hover)] bg-bg-surface">
                 <span className="block aspect-[3/4] overflow-hidden bg-bg-surface-2">
                   <img src={h.images[0]} alt="" loading="lazy" className="size-full object-cover object-top" />
                 </span>
@@ -161,7 +161,7 @@ function Highlights({ list, loading }: { list: Highlight[]; loading: boolean }) 
                   <li key={h.id}>
                     <Link
                       to={`/courses/${encodeURIComponent(h.subject)}/${encodeURIComponent(h.lesson)}#hl=${h.id}`}
-                      className="flex gap-3 rounded-xl border border-border px-3 py-2.5 transition-colors hover:border-border-strong"
+                      className="flex gap-3 rounded-xl ui-solid px-3 py-2.5 transition-colors hover:shadow-[var(--ui-solid-hover)] bg-bg-surface"
                     >
                       <span aria-hidden="true" className="w-1 shrink-0 self-stretch rounded-full" style={{ background: HL_TINT[h.color] ?? HL_TINT.yellow }} />
                       <span className="min-w-0 flex-1">
@@ -406,7 +406,7 @@ function Notes({ notes, loading }: { notes: NoteEntry[]; loading: boolean }) {
             const isOpen = open === n.questionId
             const long = n.text.length > 280
             return (
-              <li key={n.questionId} className="flex flex-col rounded-xl border border-border">
+              <li key={n.questionId} className="flex flex-col rounded-xl ui-solid bg-bg-surface">
                 <ul className="border-b border-border px-3">
                   <QuestionRow id={n.questionId} q={qs.data?.[n.questionId]} loading={qs.loading} subjectName={(s) => shortSubject(subjects.subjectName(s))} className="py-2.5" />
                 </ul>
