@@ -49,6 +49,7 @@ How the completeness stays easy to read:
 | **Explain** (several sections) | Understand it | The complete explanation, section by section, each tied to the view; the code walked line by line |
 | **In depth** (folded sections) | The expert's detail | As in §1 |
 | **Break it** | See the failure | One real mistake made on purpose, its result watched, then fixed |
+| **Be the system** (at least one lesson per module) | Learn by playing a part | The learner takes the place of one component (server, resolver, balancer, database) while the rest runs; their choices drive the real engines (`FEATURES.md` B15) |
 | **AI check** | Trust, but verify | An AI-written answer or code on this topic with a real, typical mistake; the learner finds it; the engine proves it by running it; the corrected version and the prompt that would have avoided it (`FEATURES.md`, Part C) |
 | **Mistakes** | Unlearn the wrong ideas | The common misconceptions, each stated and corrected |
 | **Check** | Prove it | 5–8 questions about what was seen and explained, each with the reason for every option; written with parameters so each learner gets a seeded variant, every variant checked automatically (`VALUE.md` V2) |

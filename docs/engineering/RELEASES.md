@@ -58,6 +58,7 @@ report; every "Report a mistake".
   together?".
 - Seeded variants and the daily incident (P33).
 - **X-ray any website** (P38).
+- **Be the system** (P40): play the server in Module 2's lessons.
 - Embeds and public concept pages (P37), if the owner allowed them.
 - The owner decides about open-sourcing the engines (`PRESENTATION.md` §7).
 
@@ -66,6 +67,7 @@ report; every "Report a mistake".
 - Modules 3, 4 and 5 (P15) and the misconception map with spaced review.
 - The interview simulator's fundamentals mode (P34, first part).
 - Teach it back and the Proof page (P27).
+- **Your next best step** (P41), now that three modules give enough data.
 
 ## Release 4 — "Data"
 

@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **40 phases** (P00–P39). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
+The build is split into **42 phases** (P00–P41). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -70,6 +70,8 @@ Beside the modules, after the pilot:
   P37 Discovery and mistakes (needs P08, P30)
   P38 X-ray any website (needs P29, P37)
   P39 Launch readiness (needs P29, P30), before Release 1 is announced
+  P40 Be the system (needs P04, P05, P06)
+  P41 Your next best step (needs P15, P33)
 ```
 
 At the very start three sessions can work at once (P00, P01, P28). After P02,
@@ -147,3 +149,5 @@ For each module, in curriculum order:
 | [P37](P37-discovery-and-errata.md) | Discovery and mistakes: share pages, embeds, public concept pages, "Report a mistake" | P08, P30 | not started | — |
 | [P38](P38-xray-website.md) | X-ray any website | P29, P37 | not started | — |
 | [P39](P39-launch-readiness.md) | Launch readiness: hosting, capacity, rehearsal | P29, P30 | not started | — |
+| [P40](P40-be-the-system.md) | Be the system: the learner plays a part | P04, P05, P06 | not started | — |
+| [P41](P41-next-best-step.md) | Your next best step: the adaptive path | P15, P33 | not started | — |

@@ -17,7 +17,11 @@ Lesson ids are `<module>-<number>` (`02-01`). Addresses are
 
 The order is the order of study. Every module also has a **placement
 check** at its start, and ends with a **module check** and a **detective
-case** (the module procedure in `phases/README.md`). Each module's first lesson links back to the
+case** (the module procedure in `phases/README.md`). Modules 6, 7 and 9 add a
+**famous incident, recreated** (`FEATURES.md` B16): a database and backup
+incident (Module 6), runaway pattern matching taking a network's CPUs to 100%
+(Module 7), and a maintenance command that removed far more servers than
+intended (Module 9), each checked against the company's own public report. Each module's first lesson links back to the
 spine (Module 0), so the learner always knows where on the path they are.
 
 ---

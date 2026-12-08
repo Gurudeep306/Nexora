@@ -216,6 +216,26 @@ missing and why that matters), and the timings from our server. A shareable
 something the learner can point at any site they use every day. Limits in
 `RISKS.md` R35.
 
+### 15. Be the system
+
+The learner plays one part of the system while the rest runs for real: the
+server (choose the status, headers and body; the Nexora Browser reacts as a
+real browser would), the DNS resolver, the load balancer, the database
+deciding which transaction waits. Role-play has strong evidence for
+protocols (`IDEAS.md` N1). Built in phase P40.
+
+### 16. Famous incidents, recreated
+
+Publicly documented outages rebuilt as runnable detective cases, in our own
+words and simulation, facts cited from the companies' own reports, told
+blamelessly (`IDEAS.md` N2, `RISKS.md` R40).
+
+### 17. Your next best step
+
+After each lesson, one suggested next step (a misconception to review, a gap
+to fill, or the next lesson), from an interpretable model of what the
+learner knows, always saying why (`IDEAS.md` N3). Built in phase P41.
+
 ## Part C — Building with AI, correctly
 
 Most code is now written with AI, and most people hand the whole job to it.

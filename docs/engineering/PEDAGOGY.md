@@ -21,7 +21,7 @@ group on visualisation (Naps et al.) turned this into an engagement taxonomy:
 | Viewing | Watching a view play | Never on its own |
 | Responding | Predictions, checks, "which line caused this?" | Every lesson, at least 2 predictions |
 | Changing | What-if knobs, editing the lesson's code, Break it | Every lesson |
-| Constructing | Writing your own handler, query or design and watching it run (X-ray your own code, the chaos lab, the workbench) | Every module, at least once |
+| Constructing | Writing your own handler, query or design and watching it run (X-ray your own code, the chaos lab, the workbench); playing a part of the system (`FEATURES.md` B15) | Every module, at least once |
 | Presenting | Interview drill (Explain-back), Teach it back | Every lesson |
 
 A view never plays more than one step without the learner choosing to go on

@@ -558,6 +558,17 @@ JSON; we found no support for a custom Markdown block format like ours.
 interface words (`LESSON-SPEC.md` §5), checked for lost blocks and
 placeholders.
 
+## R40. Retelling real companies' outages — settled
+
+**Risk.** Recreating famous incidents (`FEATURES.md` B16) could misstate
+facts or be unfair to the companies and engineers involved.
+
+**Decision.** Only incidents with a detailed public report by the company
+itself; every fact cited to that report and checked in the correctness
+review; our own words and simulation (no copied text or diagrams);
+blameless tone (systems and decisions, never individuals); the case states
+that it is a teaching reconstruction, simplified where noted.
+
 ---
 
 ## The spikes of phase P00 (each answers a risk with numbers)
