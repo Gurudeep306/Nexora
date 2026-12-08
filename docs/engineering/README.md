@@ -19,6 +19,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 
 | File | What it decides |
 |---|---|
+| `START.md` | **How to start**: getting the plan onto `main`, the first three phases, the exact words to give a session, and when the owner will be asked for something |
 | `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
 | `IDEAS.md` | Every new idea, scored on value, novelty, fit, cost and risk; which were promoted into the plan and why the rest were not |
 | `VALUE.md` | Why it is worth building: the problem in numbers, the ideas that make it valuable and hard to copy (replayable proof, seeded variants, the grounded interview simulator, readiness by role, the classroom, the growing library), how outcomes are measured, honest options for sustaining it |
@@ -30,9 +31,9 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `CURRICULUM.md` | Every module and every lesson: its question, what is seen, the interview questions |
 | `CONTRACTS.md` | The exact shared interfaces (events, runs, HTTP messages, the server module, views, lesson content, the server API) that let phases be built independently |
 | `TECH.md` | Every technology: what we use, what we rejected and why, licences, the dependency rules |
-| `ENGINES.md` | The eight engines we build ourselves: what each does, its interface, the events it emits, its tests |
+| `ENGINES.md` | The nine engines and tools we build ourselves: what each does, its interface, the events it emits, its tests |
 | `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
-| `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the Phase 0 spikes that measure the open ones |
+| `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the spikes of phase P00 that measure the open ones |
 | `RELEASES.md` | **What ships when**: Release 1 (the smallest slice that shows what makes this course different) and every release after, each complete and shareable, with its launch and what it measures |
 | `PREMORTEM.md` | "It failed. Why?": eight ways the project could fail, and what the plan does about each |
 | `REVIEW-PERSPECTIVES.md` | The plan inspected from every side (beginner, expert, cheap phone, screen reader, Hindi speaker, teacher, employer, attacker, lawyer, owner paying, builders, search engine, failures, twenty years, wellbeing), what each found and what changed |
@@ -75,7 +76,8 @@ goes into `RISKS.md` first, then the plan changes.
 
 ## Where things stand
 
-- **The plan: waiting for the owner's approval.**
+- **The plan: waiting for the owner's approval.** How to start, in one
+  page: `START.md`.
 - Nothing is built yet. After approval, the first phases are P00 (Evidence),
   P01 (Motion readiness) and P28 (Design prototype), which can run at the
   same time. See

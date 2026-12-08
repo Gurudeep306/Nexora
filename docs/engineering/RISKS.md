@@ -440,7 +440,8 @@ so.
 
 ## R31. Trying to build everything before anyone sees anything — settled
 
-**Risk.** 37 phases and 123 lessons could take a very long time; a project
+**Risk.** Dozens of phases and over a hundred lessons could take a very
+long time; a project
 that only ships at the end risks never shipping, and learns nothing from real
 learners on the way.
 
