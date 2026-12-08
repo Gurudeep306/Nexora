@@ -47,4 +47,6 @@ jobs:
       - run: cd spikes/p00 && mkdir -p out && node s5.cjs
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: s5-${{ matrix.os }}, path: spikes/p00/out }
+        with:
+          name: s5-${{ matrix.os }}
+          path: spikes/p00/out
