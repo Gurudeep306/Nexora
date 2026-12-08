@@ -236,19 +236,30 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
     } else {
       const two = w.directed && pair.has(`${w.to}>${w.from}`)
       // Straight when clear; otherwise the gentlest bow that clears every other block.
-      const others = Object.entries(rects).filter(([k]) => k !== w.from && k !== w.to).map(([, r]) => r)
+      const blocksInWay = Object.entries(rects).filter(([k]) => k !== w.from && k !== w.to).map(([, r]) => r)
       // The space a self-loop takes above its state is not for other arrows.
-      for (const l of wires) if (l.kind === 'link' && l.from === l.to && rects[l.from]) others.push({ x: rects[l.from].x - 8, y: rects[l.from].y - 44, w: rects[l.from].w + 16, h: 40 })
+      const loopSpace: Rect[] = []
+      for (const l of wires) if (l.kind === 'link' && l.from === l.to && rects[l.from]) loopSpace.push({ x: rects[l.from].x - 8, y: rects[l.from].y - 44, w: rects[l.from].w + 16, h: 40 })
+      // Through a state is far worse than through the room kept for a loop.
+      const cost = (pts: Pt[]) => blocksInWay.filter((r) => hits(pts, r)).length * 10 + loopSpace.filter((r) => hits(pts, r)).length
       const base = two ? 14 : 0
       let path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base, w.directed)
       // Touching neighbours (a DP table): arc out so the arrow has room for its head.
       if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)
+      let best = path
+      let bestCost = cost(path.pts)
       for (const extra of [24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150]) {
-        if (!others.some((r) => hits(path.pts, r))) break
-        path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+        if (!bestCost) break
+        const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+        const c = cost(alt.pts)
+        if (c < bestCost) {
+          best = alt
+          bestCost = c
+        }
       }
+      path = best
       // No curve clears them (a crowded phone layout): go round at right angles.
-      if (others.some((r) => hits(path.pts, r))) {
+      if (bestCost) {
         const cx = ra.x + ra.w / 2
         const cy = ra.y + ra.h / 2
         const exits: Exit[] = [
@@ -258,8 +269,23 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
           { p: [ra.x + ra.w, cy], out: 'right' },
         ]
         const ortho = routeOrtho(exits, portsOf(rb), obstacles, taken)
-        if (ortho.pts.length >= 2 && !others.some((r) => hits(ortho.pts, r))) path = ortho
+        if (ortho.pts.length >= 2 && cost(ortho.pts) < bestCost) {
+          path = ortho
+          bestCost = cost(ortho.pts)
+        }
       }
+      // A two-way pair keeps to its own side; if nothing there is clear, the
+      // other side is better than running through a state.
+      if (two && bestCost)
+        for (const extra of [-24, -44, -66, -90, -120, -150]) {
+          const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', extra - base, w.directed)
+          const c = cost(alt.pts)
+          if (c < bestCost) {
+            path = alt
+            bestCost = c
+          }
+          if (!bestCost) break
+        }
       out.push({ ...w, path, labelAt: w.label ? pointAt(path.pts, path.len / 2).p : undefined })
     }
   }
@@ -463,17 +489,8 @@ function onPath(p: Pt, pts: Pt[]) {
 
 /** Does a polyline pass through a rectangle (shrunk a little so grazing is fine)? */
 function hits(pts: Pt[], r: Rect, k = 3) {
-  const x0 = r.x - k
-  const x1 = r.x + r.w + k
-  const y0 = r.y - k
-  const y1 = r.y + r.h + k
-  for (let i = 1; i < pts.length; i++)
-    for (let s = 0; s <= 12; s++) {
-      const t = s / 12
-      const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t
-      const y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t
-      if (x > x0 && x < x1 && y > y0 && y < y1) return true
-    }
+  const around = { x: r.x - k, y: r.y - k, w: r.w + 2 * k, h: r.h + 2 * k }
+  for (let i = 1; i < pts.length; i++) if (segmentHits(pts[i - 1], pts[i], around)) return true
   return false
 }
 
@@ -609,6 +626,8 @@ const phase = (span: [number, number] | null, t: number) => (span ? clamp01((t -
 
 export interface DrawBlock {
   id: string
+  /** Wrap text mode: draw the value in whole lines at this size (px). */
+  wrap?: number
   block: Block
   /** Values before the change (cross-fade), when they differ. */
   was?: Block
@@ -964,6 +983,11 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       if (rb.grow) blocks.push({ id, block: b, x: rb.x, y: rb.y, w: Math.max(0.01, rb.w * ease(at)), h: rb.h, opacity: Math.min(1, at * 4), scale: 1, swap: 1, glow: 0, changed: new Set() })
       else blocks.push({ id, block: b, x: rb.x + ex * (1 - k), y: rb.y + ey * (1 - k), w: rb.w, h: rb.h, opacity: k, scale: 0.92 + 0.08 * k, swap: 1, glow: 0, changed: new Set() })
     }
+  }
+
+  for (const d of blocks) {
+    const at = LB.blocks[d.id] ?? LA.blocks[d.id]
+    if (at?.wrap) d.wrap = at.wrap
   }
 
   // Connectors. Unchanged ones follow their blocks; changed ones let go, then grow anew.

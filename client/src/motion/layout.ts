@@ -16,6 +16,8 @@ export interface Rect {
 
 export interface Placed extends Rect {
   id: string
+  /** Wrap text mode: the value is drawn in whole lines at this size (px), never shrunk or trimmed. */
+  wrap?: number
   /** Where pointer tags sit for this block. */
   tagSide: 'top' | 'bottom' | 'right'
   /** How this block arrives and leaves (stack drops in, queue slides in). */
@@ -154,6 +156,54 @@ export function textWidth(text: string, size: number, mono = true, weight = 600)
 
 const show = (v: string | number | null) => (v === null ? '' : String(v))
 
+/** The longest a wrapped line may be inside a box (the widest box is 220 px). */
+export const WRAP_MAX = 196
+/** Line height for wrapped text at a size. */
+export const lineHeight = (size: number) => Math.round(size * 1.25)
+
+let words: Intl.Segmenter | null | undefined
+/**
+ * Break text into lines no wider than `max` px, at word boundaries
+ * (Intl.Segmenter), so a long label is shown whole. A single word longer than
+ * a line is broken between its characters (graphemes), never cut off.
+ */
+export function wrapLines(text: string, size: number, max: number, mono = true, weight = 600): string[] {
+  if (!text) return ['']
+  if (words === undefined) {
+    try {
+      words = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'word' }) : null
+    } catch {
+      words = null
+    }
+  }
+  const parts = words ? [...words.segment(text)].map((x) => x.segment) : text.split(/(\s+)/)
+  const lines: string[] = []
+  let line = ''
+  const fits = (t: string) => textWidth(t, size, mono, weight) <= max
+  for (const part of parts) {
+    if (fits(line + part)) {
+      line += part
+      continue
+    }
+    if (line.trim()) lines.push(line.trimEnd())
+    line = /^\s+$/.test(part) ? '' : part
+    // A word longer than a whole line: break it between characters.
+    while (line && !fits(line)) {
+      let k = line.length - 1
+      while (k > 1 && !fits(line.slice(0, k))) k--
+      lines.push(line.slice(0, k))
+      line = line.slice(k)
+    }
+  }
+  if (line.trim() || !lines.length) lines.push(line.trimEnd())
+  return lines
+}
+
+/** Is this structure's text in wrap mode (its own setting, or the whole run's)? */
+const wraps = (s: Structure | undefined, m: { wrapAll?: boolean }) => !!s && (s.textMode === 'wrap' || (!!m.wrapAll && s.textMode !== 'fit'))
+/** The size a structure's values are drawn at in wrap mode. */
+const wrapSize = (s: Structure | undefined) => (s?.kind === 'table' || s?.kind === 'grid' ? 15 : FONT.valueSize)
+
 /** How far a value moving along its row leaves it (choreo.ts): past a neighbour, half a box each way; further, a whole box. */
 export function rowLift(dx: number, w: number, h: number) {
   return Math.abs(dx) > w * 1.5 ? h + 6 : h / 2 + 4
@@ -177,6 +227,10 @@ export interface Metrics {
   notes?: Record<string, boolean>
   /** Grids: the widest gap between cells any frame of the run needs (for its arrows and their labels). */
   gaps?: Record<string, number>
+  /** Wrap mode for every structure of the run (tests; a structure's own `textMode` still wins). */
+  wrapAll?: boolean
+  /** Wrap mode: the most lines a kind of block needs anywhere in the run (its height). */
+  lines?: Record<string, number>
 }
 
 const REF_W = 54
@@ -189,9 +243,10 @@ export function measureLesson(lesson: Lesson): Metrics {
 }
 
 /** Sizes shared by every frame (a block keeps its width through the lesson). */
-export function measureFrames(frames: Frame[]): Metrics {
+export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): Metrics {
   const lesson = { frames }
   const data: Record<string, number> = {}
+  const lines: Record<string, number> = {}
   const cap: Record<string, number> = {}
   const tmax: Record<string, number> = {}
   // Foresight: rows whose values move along them get room to pass (reserved in every frame).
@@ -243,7 +298,9 @@ export function measureFrames(frames: Frame[]): Metrics {
       const v = b.fields.find((x) => !x.ref)
       const text = v ? show(v.value) : ''
       const small = s?.kind === 'table' || s?.kind === 'grid'
-      const tw = textWidth(text, small ? 15 : FONT.valueSize)
+      const wrapped = wraps(s, { wrapAll: opts.wrap }) && b.shape !== 'keys' && b.shape !== 'gate' && b.shape !== 'dot' && b.shape !== 'bar' ? wrapLines(text, wrapSize(s), WRAP_MAX) : null
+      const tw = wrapped ? Math.max(...wrapped.map((t) => textWidth(t, wrapSize(s)))) : textWidth(text, small ? 15 : FONT.valueSize)
+      if (wrapped) lines[key] = Math.max(lines[key] ?? 1, wrapped.length)
       let need: number
       if (b.shape === 'keys') {
         const keys = b.fields.filter((x) => !x.ref).map((x) => show(x.value))
@@ -263,10 +320,22 @@ export function measureFrames(frames: Frame[]): Metrics {
       if (s?.kind === 'scope' && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
-  return { data, cap, tmax, reach, tall, heads, notes, gaps }
+  return { data, cap, tmax, reach, tall, heads, notes, gaps, wrapAll: !!opts.wrap, lines }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
+  const base = baseSize(b, m, s)
+  // Wrap mode: the box grows by the extra lines its kind needs anywhere in the run.
+  const n = m.lines?.[`${b.of}:${b.group ?? b.shape}`] ?? 1
+  if (n > 1 && wraps(s, m) && b.shape !== 'keys' && b.shape !== 'gate' && b.shape !== 'dot') {
+    const extra = (n - 1) * lineHeight(wrapSize(s))
+    // A round node grows into a wider ellipse so its lines still fit inside.
+    return b.shape === 'circle' ? { w: base.w + extra * 0.6, h: base.h + extra } : { w: base.w, h: base.h + extra }
+  }
+  return base
+}
+
+function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const d = m.data[`${b.of}:${b.group ?? b.shape}`] ?? CELL
   if (b.shape === 'gate') return { w: 64, h: 52 }
   if (b.shape === 'keys') return { w: d * Math.max(1, b.fields.filter((x) => !x.ref).length), h: 42 }
@@ -541,8 +610,20 @@ const graph: Builder = (s, f, m, width) => {
   const { w, h } = size(f, m, s, ids[0])
   const maxC = Math.max(...ids.map((id) => at[id][0]))
   const maxR = Math.max(...ids.map((id) => at[id][1]))
-  const sx = maxC ? Math.max(w + 34, Math.min(132, (width - w - (s.start ? 44 : 0)) / maxC)) : 0
-  const sy = Math.max(h + 44, Math.min(108, sx * 0.85))
+  let sx = maxC ? Math.max(w + 34, Math.min(132, (width - w - (s.start ? 44 : 0)) / maxC)) : 0
+  let sy = Math.max(h + 44, Math.min(108, sx * 0.85))
+  // Nodes placed between columns or rows (half steps) must still clear each
+  // other: spread the whole graph just enough that no two touch.
+  let grow = 1
+  for (let i = 0; i < ids.length; i++)
+    for (let j = i + 1; j < ids.length; j++) {
+      const dc = Math.abs(at[ids[i]][0] - at[ids[j]][0])
+      const dr = Math.abs(at[ids[i]][1] - at[ids[j]][1])
+      const clear = Math.max(dc ? (dc * sx) / (w + 16) : 0, dr ? (dr * sy) / (h + 16) : 0)
+      if (clear > 0 && clear < 1) grow = Math.max(grow, 1 / clear)
+    }
+  sx *= grow
+  sy *= grow
   const lead = s.start && f.blocks[s.start] ? 44 : 0
   // A state with a loop over it carries its tags underneath.
   const looped = new Set(Object.values(f.links).filter((l) => l.from === l.to).map((l) => l.from))
@@ -977,8 +1058,10 @@ export function planSlots(frames: Frame[], m: Metrics, width: number): Slots {
 /** The gap between a grid's cells: room for arrows between them, and for their labels. */
 function gridGap(s: Structure, f: Frame) {
   const inside = Object.values(f.links).filter((l) => f.blocks[l.from]?.of === s.id && f.blocks[l.to]?.of === s.id)
-  // Labelled arrows need room for their words between the cells, not only the line.
-  return inside.some((l) => l.label) ? 44 : inside.length || s.spaced ? 30 : 4
+  // Labelled arrows need room for their words between the cells, not only the
+  // line: two labels can share one gap, so it grows with the widest of them.
+  const widest = Math.max(0, ...inside.map((l) => (l.label ? textWidth(l.label, 12) + 12 : 0)))
+  return widest ? Math.max(44, Math.ceil(widest)) : inside.length || s.spaced ? 30 : 4
 }
 
 /** Lay out every frame of a run. With `foresight`, structures keep fixed slots for the whole run (planSlots). */
@@ -1031,7 +1114,8 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
       rowH = 0
     }
     if (s.title) titles.push({ id: s.id, text: s.title, x, y: y + 14 })
-    for (const b of built.blocks) blocks[b.id] = { ...b, x: b.x + x, y: b.y + y + head }
+    const wrapAt = wraps(s, m) ? wrapSize(s) : undefined
+    for (const b of built.blocks) blocks[b.id] = { ...b, x: b.x + x, y: b.y + y + head, ...(wrapAt ? { wrap: wrapAt } : {}) }
     for (const t of built.trays) trays.push({ ...t, x: t.x + x, y: t.y + y + head })
     const dy = y + head
     const placedMarks = (built.marks ?? []).map((k) => ({ ...k, x: k.x + x, y: k.y + dy }))
