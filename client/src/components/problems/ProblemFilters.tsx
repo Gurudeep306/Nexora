@@ -121,7 +121,7 @@ export function ProblemFilters({ filters, tags, resultCount, onSearchInput, onCh
     chips.push({ label: topicLabel(id), remove: () => onChange({ topics: filters.topics.filter((x) => x !== id) }) })
 
   return (
-    <div className="pf-bar relative z-20">
+    <div className="pf-bar pp-toolbar ui-solid relative z-20">
       <div className="flex gap-2">
         <SearchCombobox
           ref={searchRef}
@@ -149,7 +149,7 @@ export function ProblemFilters({ filters, tags, resultCount, onSearchInput, onCh
         )}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="pf-row mt-3 flex flex-wrap items-center gap-2">
         <PillSelect label="Platform" value={filters.platform} onChange={(v) => onChange({ platform: v })}>
           <option value="all">All platforms</option>
           {sources.map((p) => (
