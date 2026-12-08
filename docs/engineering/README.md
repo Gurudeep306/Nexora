@@ -34,7 +34,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the Phase 0 spikes that measure the open ones |
 | `RELEASES.md` | **What ships when**: Release 1 (the smallest slice that shows what makes this course different) and every release after, each complete and shareable, with its launch and what it measures |
 | `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
-| `phases/README.md` | **The 38 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P37-…`), each complete on its own |
+| `phases/README.md` | **The 39 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P38-…`), each complete on its own |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
 
 ## Size of the course

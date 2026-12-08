@@ -143,6 +143,10 @@ on NexoraGuru; it does not certify who did it.
      separate sites, which a subdomain of ours can never be. Free; the owner
      turns GitHub Pages on for one repository.
    Exact steps for both are written in phase P13's first pull request.
+   The live probes also need, once: a Cloudflare API token limited to DNS
+   edits for nexoraguru.in (for the wildcard certificate of the fresh
+   connection probes) and a rebuilt Caddy with its layer-4 add-on, both free,
+   with exact steps in phase P29.
 6. **Children's data under India's DPDP law** (`RISKS.md` R15): before
    13 May 2027, a site-wide check with a lawyer on age, parental consent and
    the education exemptions. Until then the course follows the privacy rules

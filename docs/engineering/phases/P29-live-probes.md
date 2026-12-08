@@ -14,8 +14,9 @@ Build the lab's live probes (`ENGINES.md` §4, `FEATURES.md` B13): the iterative
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `ENGINES.md` §4
   - `FEATURES.md` B13
-  - `RISKS.md` R13, R25
+  - `RISKS.md` R13, R25, R34
   - spike S11's result
+  - `docs/deploy/SERVER.md`
 
 ## Contracts
 
@@ -41,8 +42,10 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 1. DNS message parser and builder, tested against captured real messages.
 2. Iterative resolver from a root server, with validation, private-range refusal, rate limits and timeouts.
 3. ClientHello parser, tested against real hellos from Chromium, Firefox and WebKit (Playwright).
-4. The lab address that passes TLS connections to our code by server name; the owner's server step written click by click.
-5. Timing headers; the hub's live panel data endpoint.
+4. Rebuild Caddy with its layer-4 add-on (caddy-l4, via xcaddy) so `hello.lab.nexoraguru.in` reaches our code unread on port 443 while every other name is served as today; the owner's server steps written click by click, with a rollback to the current Caddy.
+5. The fresh-connection probe: wildcard DNS and a wildcard certificate for `*.probe.nexoraguru.in` through a Cloudflare API token limited to DNS edits (the owner creates it; stored sealed on the server).
+6. Timing headers (`Timing-Allow-Origin`, CORS for the site and the desktop app's origin); the hub's live panel data endpoint; "What if…" scenarios built from the learner's own timings.
+7. The desktop app path: direct requests from the app window, labelled (`RISKS.md` R34).
 
 ## Tests and checks
 

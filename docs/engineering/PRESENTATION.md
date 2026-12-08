@@ -64,7 +64,11 @@ The first thing a visitor sees is **their own request, right now**:
   page's request from the browser's Resource Timing API, the TLS version and
   HTTP version actually negotiated, and their browser's real TLS hello as the
   lab received it (`FEATURES.md` B13). It is personal, true, and different for
-  every visitor, so it can never feel like a demo video.
+  every visitor, so it can never feel like a demo video. When the browser
+  reused a connection (0 ms for DNS and connecting), the panel says why and
+  offers "Make a fresh connection"; "What if…" shows the same request with
+  one thing changed, side by side (`FEATURES.md` B13). In the desktop app it
+  measures the app's own direct request (`RISKS.md` R34).
 - **"Follow your request"** (the one primary button) starts lesson 00-01 with
   that same request.
 - **The path** is the course's map drawn as the journey of one request

@@ -28,6 +28,8 @@ What learners get:
   so Module 2 has a real start.
 - **Interview practice** for these four lessons.
 - **"My connection report"**, a share link that opens live.
+- **"What if…" on the learner's own request**, and the fresh-connection
+  probe.
 - Try before signing up, if the owner allowed it.
 
 Phases needed: P00, P01, P28, P02, P03, P04, P05, P06, P07, P08, P09, P10,
@@ -52,6 +54,7 @@ report; every "Report a mistake".
 - The Project map (P11) and lesson 00-05, "How do a project's files work
   together?".
 - Seeded variants and the daily incident (P33).
+- **X-ray any website** (P38).
 - Embeds and public concept pages (P37), if the owner allowed them.
 - The owner decides about open-sourcing the engines (`PRESENTATION.md` §7).
 

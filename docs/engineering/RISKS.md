@@ -182,7 +182,11 @@ could be abused, fill the server, or touch real accounts.
 - The lab's paths pass the site's private mode (like `/reset/<token>` and
   `/pad/<token>` do), and only those paths.
 - The cross-site page on GitHub Pages only ever targets the lab, and says on
-  the page that it is a teaching demonstration.
+  the page that it is a teaching demonstration. GitHub's acceptable use
+  policy allows dual-use educational security content and forbids using it as
+  attack infrastructure; ours attacks nothing but our own lab. If that ever
+  changes, Cloudflare Pages (`*.pages.dev`, also a separate site) is the
+  fallback.
 
 ## R14. Lessons that become wrong when the world changes — watch
 
@@ -351,10 +355,23 @@ our own code before the usual web server does. Cloud networks sometimes block
 outgoing UDP to port 53, and putting our own code in front of TLS needs a
 separate address or port. Done carelessly, a resolver can also be abused.
 
+**Facts about our server** (`docs/deploy/SERVER.md`): one Azure VM; Caddy
+answers every HTTPS connection with Let's Encrypt certificates; DNS is at
+Cloudflare in "DNS only" mode (no proxy in front), so the server really does
+receive each browser's own TLS hello. But Caddy terminates TLS itself, so our
+code can't read the hello unless Caddy passes that connection through.
+
 **Decision.** Spike S11 checks, on the real server, that outgoing DNS
-queries work and that a separate lab address can route TLS connections to
-our code (the web server passing the connection through unread, by its
-server name). The resolver only answers names the learner types, validates
+queries work, and that Caddy built with its free layer-4 add-on (caddy-l4,
+built with xcaddy) can pass connections for `hello.lab.nexoraguru.in` to our
+code **unread, on port 443** (college and office firewalls often block other
+ports), while every other name is served by Caddy as today. The fresh
+connection probes (`FEATURES.md` B13) need a wildcard certificate for
+`*.probe.nexoraguru.in`, which Let's Encrypt issues only through a DNS
+challenge; Cloudflare's free API does it with a scoped token the owner
+creates once (stored sealed on the server, never in the repository). If
+pass-through fails, the panel shows what Caddy can report (the negotiated
+TLS version, cipher and ALPN) instead of the full hello, labelled. The resolver only answers names the learner types, validates
 them, limits rate per learner, never follows into private address ranges,
 and sends nothing but ordinary queries. If either check fails, that part uses
 the Model view built from the standards, labelled, and the rest stays live.
@@ -449,6 +466,30 @@ tracking, rate-limited, cached, with a visible link back and the Live,
 Recorded or Model label; share pages show only what the learner chose, and
 the learner can revoke a share at any time.
 
+## R34. Measuring "your" request in the desktop app — settled
+
+**Risk.** In the desktop app, pages come from the app's local bridge on
+127.0.0.1, so the page's own timings measure the bridge, not the internet;
+showing them as "your connection" would be wrong.
+
+**Decision.** In the app, the live panel measures direct requests from the
+app's window to the lab (allowed by the lab's CORS and timing headers for
+the app's origin) and labels them "measured from the NexoraGuru app".
+
+## R35. X-ray any website — settled
+
+**Risk.** A server that fetches any address on request can be abused: to
+reach private networks (server-side request forgery), to attack a site
+through us, or to download huge files.
+
+**Decision.** Only `http`/`https` addresses whose every resolved address is
+public (private, loopback, link-local and cloud metadata ranges refused,
+checked again after each redirect); one GET per request, at most 5
+redirects, 10 s, 2 MB read and then dropped; no cookies or credentials
+sent; an honest user agent naming NexoraGuru's X-ray and its purpose; a
+per-learner and per-target rate limit; nothing stored except a share
+snapshot the learner chooses to make.
+
 ---
 
 ## The spikes of phase P00 (each answers a risk with numbers)
@@ -465,7 +506,7 @@ the learner can revoke a share at any time.
 | S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile |
 | S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers |
 | S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` |
-| S11 | On the real server: outgoing DNS queries to a root server, and a lab address whose TLS connections reach our own code (`RISKS.md` R25) | Both work, or the Model fallback is chosen |
+| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded |
 
 ## Sources for these findings
 
@@ -502,6 +543,10 @@ the learner can revoke a share at any time.
   https://www.flagsmith.com/podcast/roadmap-sh
 - Embeddable explainers: https://ncase.me/nutshell/
 - Vertical slices: https://en.wikipedia.org/wiki/Vertical_slice
+- Resource Timing zeros on reused connections: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/domainLookupStart
+- Let's Encrypt challenge types (wildcards need DNS-01): https://letsencrypt.org/docs/challenge-types/
+- GitHub acceptable use, active malware or exploits: https://docs.github.com/en/site-policy/acceptable-use-policies/github-active-malware-or-exploits
+- TLS fingerprint pages: https://browserleaks.com/tls
 - SVG vs canvas reports: https://www.yworks.com/blog/svg-canvas-webgl,
   https://apexcharts.com/blog/svg-vs-canvas-charts
 - PGlite's single-transaction design: https://github.com/electric-sql/pglite/issues/323

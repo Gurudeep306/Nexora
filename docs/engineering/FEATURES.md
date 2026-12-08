@@ -158,7 +158,9 @@ value of a design, not just hears it.
 ### 12. Honest about what others already do
 
 Interactive system-design simulators already exist (for example Vetora,
-systemdesignsimulator.org, SyDe, and open-source projects on GitHub). We do
+systemdesignsimulator.org, SyDe, and open-source projects on GitHub), and
+pages that show a browser's TLS fingerprint exist too (BrowserLeaks,
+tls.peet.ws). We do
 not claim the chaos lab is new in itself. What is ours: the same code runs
 from the lesson to the simulation; every event has its Why chain; every run
 replays exactly and can be compared with another (two worlds); and what the
@@ -184,10 +186,35 @@ learner **their own**, as it happens:
   field by field, with what each means. Shown only to that learner, never
   stored.
 - **What was negotiated:** the TLS and HTTP versions actually used.
+- **A fresh connection on request.** Browsers reuse connections and
+  remember DNS answers, so a returning visitor's timings often show 0 ms for
+  DNS and connecting. The panel explains that (it is a lesson in itself), and
+  offers "Make a fresh connection": a request to a never-used address
+  (`<random>.probe.nexoraguru.in`, served by a wildcard certificate), which
+  forces a real new DNS lookup, TCP connection and TLS handshake every time.
+- **What if, on your own request:** the learner's real request is world A;
+  the model shows world B with one change (an empty DNS cache, the server in
+  another continent, HTTP/1.1 instead of HTTP/2, 2% packet loss), side by
+  side (B2). Personal, real, and impossible to fake with a video.
+- **In the desktop app** the page comes from the app's own local bridge, so
+  the panel measures a direct request from the app's window to the lab
+  instead, and says so.
 
 Recorded traffic is kept only for what a browser and our server can't see
 (the raw bytes of a full packet capture), labelled as such (`ENGINES.md` §4;
 `RISKS.md` R25).
+
+### 14. X-ray any website
+
+The learner types any public web address. Our lab makes one ordinary request
+to it, the way a browser would, and shows what came back, live: every
+redirect and why, the certificate chain and who signed it, the TLS and HTTP
+versions, every response header explained (caching, cookies and their
+flags, security headers such as HSTS and Content-Security-Policy, what is
+missing and why that matters), and the timings from our server. A shareable
+"X-ray of example.com" link opens live. It turns the course's ideas into
+something the learner can point at any site they use every day. Limits in
+`RISKS.md` R35.
 
 ## Part C — Building with AI, correctly
 
