@@ -12,7 +12,9 @@ const count = (pcap, keys, filter) => { try { return sh(['-r', pcap, '-o', `tls.
   const results = []
   for (const host of TARGETS) for (let rep = 1; rep <= REPS; rep++) {
     const tag = `${host}-${rep}`, pcap = `${process.cwd()}/out/${tag}.pcapng`, keys = `${process.cwd()}/out/${tag}.keys`
-    const cap = spawn('sudo', ['tshark', '-q', '-i', 'any', '-f', 'udp port 443', '-w', pcap], { stdio: 'ignore' })
+    const log = fs.openSync(`out/${tag}.tshark.log`, 'w')
+    const cap = spawn('sudo', ['tshark', '-q', '-i', 'any', '-f', 'udp port 443', '-a', 'duration:30', '-w', pcap], { stdio: ['ignore', log, log] })
+    const exited = new Promise((r) => cap.once('exit', (code) => r(code)))
     await new Promise((r) => setTimeout(r, 3000))
     const b = await chromium.launch({ env: { ...process.env, SSLKEYLOGFILE: keys }, args: ['--enable-quic', `--origin-to-force-quic-on=${host}:443`] })
     const p = await b.newPage()
@@ -20,8 +22,9 @@ const count = (pcap, keys, filter) => { try { return sh(['-r', pcap, '-o', `tls.
     try { await p.goto(`https://${host}/`, { waitUntil: 'load', timeout: 30000 }); proto = await p.evaluate(() => performance.getEntriesByType('navigation')[0].nextHopProtocol) } catch (e) { err = e.message.split('\n')[0] }
     await p.waitForTimeout(2000); await b.close()
     await new Promise((r) => setTimeout(r, 2000))
-    const exited = new Promise((r) => cap.once('exit', r)); process.kill(cap.pid, 'SIGINT'); await Promise.race([exited, new Promise((r) => setTimeout(r, 10000))])
-    execFileSync('sudo', ['chmod', 'a+r', pcap])
+    const tsharkExit = await exited // the capture ends by itself after 30 s
+    console.log(tag, 'tshark exit', tsharkExit, fs.readFileSync(`out/${tag}.tshark.log`, 'utf8').trim().slice(0, 400))
+    if (fs.existsSync(pcap)) execFileSync('sudo', ['chmod', 'a+r', pcap])
     const r = { host, rep, nextHopProtocol: proto, err, keylogLines: fs.existsSync(keys) ? fs.readFileSync(keys, 'utf8').split('\n').filter(Boolean).length : 0 }
     if (fs.existsSync(pcap)) Object.assign(r, {
       quicPackets: count(pcap, keys, 'quic'),
