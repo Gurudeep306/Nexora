@@ -176,7 +176,7 @@ export function replay(events: TraceEvent[]): Snapshot[] {
     return changed
   }
 
-  for (const ev of events) {
+  for (const [at, ev] of events.entries()) {
     if (typeof ev.o === 'number') out = ev.o
     mergeHeap(ev.h)
     if (ev.e === 'call') {
@@ -194,9 +194,14 @@ export function replay(events: TraceEvent[]): Snapshot[] {
       const f = frameOf(ev.k)
       if (!f) continue
       running = f
-      const changed = apply(f, ev.v, ev.x)
+      // A function's last line still has its variables while it runs: names
+      // leaving at the very end (the next event is this call returning) go
+      // after the step. A loop's own variable leaving mid-function goes now.
+      const ending = events[at + 1]?.e === 'ret' && (events[at + 1].k ?? f.k) === f.k
+      const changed = apply(f, ev.v, ending ? undefined : ev.x)
       f.line = ev.l ?? f.line
       snap('line', f.line, changed)
+      if (ending && ev.x?.length) apply(f, undefined, ev.x)
     } else if (ev.e === 'ret') {
       const f = frameOf(ev.k)
       if (!f) continue

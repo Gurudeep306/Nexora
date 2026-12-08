@@ -79,7 +79,7 @@ export function DryRunPanel({ code, language, cases, initialCase = 0, onJumpToLi
     if (!done?.res.ok) return []
     try {
       setLanguage(language)
-      return toFrames(replay(done.res.events), done.code, done.res.stdout)
+      return toFrames(replay(done.res.events), done.code, done.res.stdout, language)
     } catch {
       return []
     }

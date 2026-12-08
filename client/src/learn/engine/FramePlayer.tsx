@@ -9,7 +9,7 @@ import type { Frame, Lang, Role, Structure } from './types'
 import { CallsView, OutputView, VarsView } from './views/Side'
 import { ROLE_LABEL, rolesIn } from './views/stage'
 import { MotionStage } from '@/motion/MotionStage'
-import { ROLE_TONE, SIDE_KINDS, traceFrames } from '@/motion/adapt/trace'
+import { ROLE_TONE, onStageOf, traceFrames } from '@/motion/adapt/trace'
 import { registerScene, touchScene } from '@/voice/scene/active'
 import type { WhatIf } from '@/voice/scene/parse'
 import { normalize, sameWord } from '@/voice/actions/match'
@@ -26,6 +26,33 @@ import { ALIASES } from '@/voice/scene/resolve'
  * on the timeline, keyboard keys and full screen.
  */
 
+
+/**
+ * The step's line worked out (the expression lens, after Thonny): the code,
+ * the same with values filled in, then the result. A condition's result is
+ * coloured by what it decides.
+ */
+function LensRow({ lens }: { lens: NonNullable<Frame['lens']> }) {
+  const last = lens.parts[lens.parts.length - 1]
+  const verdict = lens.kind === 'cond' ? (/^(true|True)$/.test(last) ? 'yes' : /^(false|False)$/.test(last) ? 'no' : null) : null
+  return (
+    <div className="viz-lens" role="group" aria-label={`Worked out: ${lens.parts.join(', then ')}`}>
+      <span className="viz-lens-kind">{lens.kind === 'cond' ? 'Test' : lens.kind === 'return' ? 'Returns' : 'Works out'}</span>
+      {lens.parts.map((p, i) => (
+        <span key={i} className="contents">
+          {i > 0 && (
+            <span className="viz-lens-arrow" aria-hidden="true">
+              →
+            </span>
+          )}
+          <code className="viz-lens-part" data-last={i === lens.parts.length - 1 || undefined} data-verdict={i === lens.parts.length - 1 && verdict ? verdict : undefined}>
+            {p}
+          </code>
+        </span>
+      ))}
+    </div>
+  )
+}
 
 /** A panel beside the code: variables, output or the call stack (the stage is drawn by Nexora Motion). */
 export function SideView({ s }: { s: Structure }) {
@@ -355,8 +382,8 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
     else if (e.key === 'f') setFocus((f) => !f)
   }
 
-  const onStage = frame?.structures.filter((s) => !SIDE_KINDS.has(s.kind)) ?? []
-  const side = frame?.structures.filter((s) => SIDE_KINDS.has(s.kind)) ?? []
+  const onStage = frame?.structures.filter(onStageOf) ?? []
+  const side = frame?.structures.filter((s) => !onStageOf(s) && !(s.kind === 'vars' && s.onStage)) ?? []
   // Call stack first, then variables, then output.
   side.sort((a, b) => ['calls', 'vars', 'output'].indexOf(a.kind) - ['calls', 'vars', 'output'].indexOf(b.kind))
   const roles = frame ? rolesIn(frame.structures) : []
@@ -403,11 +430,12 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
             ) : onStage.length ? (
               <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} />
             ) : frame ? (
-              <p className="text-center text-[13px] text-text-muted">Nothing to draw on this step — see the variables beside it.</p>
+              <p className="text-center text-[13px] text-text-muted">Nothing made yet on this step.</p>
             ) : null}
           </div>
           {frame && (
             <div className="viz-note border-t border-border px-4 py-3">
+              {frame.lens && <LensRow lens={frame.lens} key={`lens-${at}`} />}
               <div className="flex gap-3">
                 <span className="viz-step-chip mt-0.5 shrink-0 font-mono">{at + 1}</span>
                 <AnimatePresence mode="wait" initial={false}>

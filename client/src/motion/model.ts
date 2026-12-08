@@ -85,7 +85,13 @@ export interface Pointer {
   tone: Tone
 }
 
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free'
+/**
+ * scope: the variables of one running function, a box per name with the
+ * name above it (Python Tutor's frames; docs/ui/dry-run.md). Blocks are
+ * `cell`s whose `caption` is the name and whose `under` says what the value
+ * was before this step.
+ */
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {

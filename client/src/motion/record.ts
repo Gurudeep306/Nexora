@@ -159,6 +159,20 @@ export class Motion {
     return L
   }
 
+  /**
+   * The variables of a running function: a named box each. `S.set('i', 3)`
+   * makes the box the first time and changes its value after that (the old
+   * value shows under it as "was 2" for one step).
+   */
+  scope(id: string, vars: Record<string, string | number> = {}, o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'scope', title: o.title, order: [] }
+    this.structures.push(s)
+    const S = new ScopeApi(this, s)
+    for (const [k, v] of Object.entries(vars)) S.set(k, v)
+    S.settle()
+    return S
+  }
+
   array(id: string, values: (string | number | null)[], o: { title?: string; index?: boolean | string[]; vertical?: boolean } = {}) {
     const s: Structure = { id, kind: 'array', title: o.title, order: [], vertical: o.vertical }
     this.structures.push(s)
@@ -431,6 +445,69 @@ export class ArrayApi {
 
   values() {
     return this.s.order!.map((id) => (id ? this.m.block(id).fields[0].value : null))
+  }
+}
+
+/* ------------------------------------------------------------------- scope */
+
+export class ScopeApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** Block id of a variable's box. */
+  id(name: string) {
+    return `${this.s.id}/${name}`
+  }
+
+  /** Make or change a variable; a change keeps its old value under the box until `settle()`. */
+  set(name: string, v: string | number) {
+    const id = this.id(name)
+    const next = str(v)
+    if (!this.s.order!.includes(id)) {
+      this.s.order!.push(id)
+      this.m.addBlock({ id, of: this.s.id, shape: 'cell', caption: name, fields: [{ key: 'v', value: next }], tone: 'active' })
+      return this
+    }
+    const b = this.m.block(id)
+    if (b.fields[0].value !== next) {
+      b.under = `was ${b.fields[0].value}`
+      b.fields[0].value = next
+      b.tone = 'active'
+    }
+    return this
+  }
+
+  /** A variable read on this step (lit, not changed). */
+  read(name: string) {
+    if (this.s.order!.includes(this.id(name))) this.m.mark(this.id(name), 'focus')
+    return this
+  }
+
+  /** Drop a variable (it went out of scope). */
+  drop(name: string) {
+    const id = this.id(name)
+    this.s.order = this.s.order!.filter((x) => x !== id)
+    this.m.removeBlock(id)
+    return this
+  }
+
+  /** After a step: old values fade and every box goes back to rest. */
+  settle() {
+    for (const id of this.s.order!) {
+      if (!id) continue
+      const b = this.m.block(id)
+      b.under = undefined
+      b.tone = 'base'
+    }
+    return this
+  }
+
+  value(name: string) {
+    return this.m.block(this.id(name)).fields[0].value
   }
 }
 

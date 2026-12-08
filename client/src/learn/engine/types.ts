@@ -72,6 +72,10 @@ export interface VarsState {
   changed?: string[]
   /** The value each changed name had before this frame. */
   prev?: Record<string, Scalar>
+  /** Names the step's line read without changing (lit, not flashed). */
+  read?: string[]
+  /** Draw the variables on the stage as a box per name (the dry run), not beside the code. */
+  onStage?: boolean
 }
 
 export interface StackState {
@@ -276,7 +280,15 @@ export interface Frame {
   /** One sentence, plain language: what is happening and why. */
   note: string
   structures: Structure[]
+  /**
+   * The step's line with its values filled in and worked out, first the
+   * code, last the result (x = 8 + 12 → x = 20; a[j] > a[j+1] → 5 > 1 → true).
+   */
+  lens?: { kind: LensKind; parts: string[] }
 }
+
+/** What a lens works out: an assignment, a condition or a return (not a structure kind). */
+export type LensKind = 'assign' | 'cond' | 'return'
 
 export type Lang = 'pseudo' | 'cpp' | 'java' | 'python' | 'js' | 'c'
 

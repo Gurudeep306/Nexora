@@ -12,6 +12,7 @@
 */
 import type { Block, Field, Frame as MFrame, Link, Pointer, Region, Structure as MStructure, Tone } from '../model.ts'
 import type { Frame as TFrame, Role, Scalar, Structure as TStructure } from '../../learn/engine/types.ts'
+import { layeredLayout, type GraphPositions } from '../graphLayout.ts'
 
 /** What each role means as a Motion tone (colour is only ever state). */
 export const ROLE_TONE: Record<Role, Tone> = {
@@ -42,6 +43,9 @@ export function fmt(v: Scalar | undefined): string {
 /** Structures drawn beside the code rather than on the stage. */
 export const SIDE_KINDS = new Set<TStructure['kind']>(['vars', 'output', 'calls'])
 
+/** Is this structure drawn on the stage (data, or variables marked for the stage)? */
+export const onStageOf = (s: TStructure) => !SIDE_KINDS.has(s.kind) || (s.kind === 'vars' && !!s.onStage && Object.keys(s.vars).length > 0)
+
 interface Ctx {
   blocks: Record<string, Block>
   links: Record<string, Link>
@@ -50,6 +54,8 @@ interface Ctx {
   maxOf: Map<string, number>
   /** Grids that show arrows in some frame keep room between cells in all of them. */
   spaced: Set<string>
+  /** Graphs without given positions: one layered layout per graph for the whole run. */
+  layouts: Map<string, GraphPositions>
 }
 
 const bid = (s: string, id: string) => `${s}/${id}`
@@ -177,14 +183,18 @@ function tree(c: Ctx, s: Extract<TStructure, { kind: 'tree' }>): MStructure {
   return { id: s.id, kind: 'tree', title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
 }
 
-/** Positions in grid units: the trace's 0–100 box, or a circle when none are given. */
-function graphAt(s: Extract<TStructure, { kind: 'graph' }>): Record<string, [number, number]> {
+/** Positions in grid units: the trace's 0–100 box, the run's layered layout, or a circle. */
+function graphAt(s: Extract<TStructure, { kind: 'graph' }>, laid?: GraphPositions): Record<string, [number, number]> {
   const at: Record<string, [number, number]> = {}
   const placed = s.nodes.every((n) => typeof n.x === 'number' && typeof n.y === 'number')
   if (placed) {
     const x0 = Math.min(...s.nodes.map((n) => n.x!))
     const y0 = Math.min(...s.nodes.map((n) => n.y!))
     for (const n of s.nodes) at[n.id] = [(n.x! - x0) / 22, (n.y! - y0) / 22]
+    return at
+  }
+  if (laid && s.nodes.every((n) => laid[n.id])) {
+    for (const n of s.nodes) at[n.id] = laid[n.id]
     return at
   }
   const k = s.nodes.length
@@ -197,7 +207,7 @@ function graphAt(s: Extract<TStructure, { kind: 'graph' }>): Record<string, [num
 }
 
 function graph(c: Ctx, s: Extract<TStructure, { kind: 'graph' }>): MStructure {
-  const raw = graphAt(s)
+  const raw = graphAt(s, c.layouts.get(s.id))
   const at: Record<string, [number, number]> = {}
   const has = new Set(s.nodes.map((n) => n.id))
   for (const n of s.nodes) {
@@ -264,10 +274,40 @@ function map(c: Ctx, s: Extract<TStructure, { kind: 'map' }>): MStructure {
   return { id: s.id, kind: 'table', title: `${s.label ?? 'Map'}${more}`, columns, rows }
 }
 
+/**
+ * The running function's variables as a Motion scope: a box per name, in
+ * the order they were made. A box made or changed on this step is lit (with
+ * what it was before under it), one the line only read is outlined.
+ */
+function scope(c: Ctx, s: Extract<TStructure, { kind: 'vars' }>): MStructure {
+  const changed = new Set(s.changed ?? [])
+  const read = new Set(s.read ?? [])
+  const order = Object.entries(s.vars).map(([name, v]) => {
+    const id = `${s.id}/${name}`
+    const was = s.prev && name in s.prev ? s.prev[name] : undefined
+    const t: Tone = changed.has(name) ? 'active' : read.has(name) ? 'focus' : 'base'
+    c.blocks[id] = {
+      id,
+      of: s.id,
+      shape: 'cell',
+      caption: name,
+      // Each name keeps its own width for the whole run (a long string does not widen the rest).
+      group: `v:${name}`,
+      fields: [{ key: 'v', value: fmt(v) }],
+      tone: t,
+      under: changed.has(name) ? (was === undefined ? 'new' : `was ${fmt(was)}`) : undefined,
+    }
+    return id
+  })
+  return { id: s.id, kind: 'scope', title: s.label ?? 'Variables', order }
+}
+
 /** One trace frame as a Motion frame (stage structures only). */
-export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new Set<string>()): MFrame {
-  const c: Ctx = { blocks: {}, links: {}, pointers: [], maxOf, spaced }
+export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new Set<string>(), layouts = new Map<string, GraphPositions>()): MFrame {
+  const c: Ctx = { blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
   const structures: MStructure[] = []
+  // The variables come first on the stage (where the line's effect shows), then the data.
+  for (const s of f.structures) if (s.kind === 'vars' && s.onStage && Object.keys(s.vars).length) structures.push(scope(c, s))
   for (const s of f.structures) {
     if (SIDE_KINDS.has(s.kind)) continue
     switch (s.kind) {
@@ -312,5 +352,18 @@ export function traceFrames(frames: TFrame[]): MFrame[] {
     for (const s of f.structures)
       if (s.kind === 'grid' && s.arrows?.length) spaced.add(s.id)
       else if (s.kind === 'array' && s.bars) for (const x of s.cells) if (typeof x.v === 'number') maxOf.set(s.id, Math.max(maxOf.get(s.id) ?? 1, Math.abs(x.v)))
-  return frames.map((f) => traceFrame(f, maxOf, spaced))
+  // Every graph drawn without positions: lay it out once over all the nodes and
+  // edges it has anywhere in the run (a node keeps its place as edges appear).
+  const union = new Map<string, { nodes: string[]; edges: [string, string][]; directed: boolean }>()
+  for (const f of frames)
+    for (const s of f.structures) {
+      if (s.kind !== 'graph' || s.nodes.every((n) => typeof n.x === 'number' && typeof n.y === 'number')) continue
+      const u = union.get(s.id) ?? { nodes: [], edges: [], directed: !!s.directed }
+      for (const n of s.nodes) if (!u.nodes.includes(n.id)) u.nodes.push(n.id)
+      for (const e of s.edges) u.edges.push([e.from, e.to])
+      union.set(s.id, u)
+    }
+  const layouts = new Map<string, GraphPositions>()
+  for (const [id, u] of union) layouts.set(id, layeredLayout(u.nodes, u.edges, u.directed))
+  return frames.map((f) => traceFrame(f, maxOf, spaced, layouts))
 }
