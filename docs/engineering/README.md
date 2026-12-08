@@ -20,9 +20,10 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | File | What it decides |
 |---|---|
 | `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
+| `FEATURES.md` | The signature features (the Why chain, time travel, two worlds, what-if knobs, the misconception map, detective cases), how the course stays alive for decades, and building with AI correctly |
 | `CURRICULUM.md` | Every module and every lesson: its question, what is seen, the interview questions |
 | `TECH.md` | Every technology: what we use, what we rejected and why, licences, the dependency rules |
-| `ENGINES.md` | The six engines we build ourselves: what each does, its interface, the events it emits, its tests |
+| `ENGINES.md` | The seven engines we build ourselves: what each does, its interface, the events it emits, its tests |
 | `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
 | `BUILD-PLAN.md` | The phases and the numbered steps, each with how it is checked and what "done" means |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |

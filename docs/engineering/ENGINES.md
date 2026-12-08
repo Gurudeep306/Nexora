@@ -1,0 +1,339 @@
+# Nexora Engineering — the engines we build
+
+Seven engines, each built once and used by many lessons. For each: what it is
+for, its interface, what it reports to the views, its limits, how it is
+tested, and its honesty label (`BLUEPRINT.md`, rule 3).
+
+**Rules common to all engines:**
+
+- **Deterministic.** Given the same input and seed, an engine produces the
+  same events. This makes lessons reproducible and tests exact.
+- **Events, not drawings.** An engine never draws. It emits a list of typed
+  events (`EngineEvent`); the views turn events into Nexora Motion scenes.
+  This keeps engines testable without a browser.
+- **No text inside an engine.** Events carry codes and values
+  (`{ kind: 'mw.enter', name: 'auth' }`), never sentences. Words come from
+  the lesson's language files (`LESSON-SPEC.md`, §5), so everything can be
+  translated.
+- **Typed** in TypeScript with strict mode, using only syntax Node can strip
+  (no `enum`, no `namespace`), because the server tests import `.ts` files
+  directly (as `tests/gate-report.test.js` does). Written in `client/src/engineering/engines/<name>/`,
+  with unit tests in `tests/engineering-<name>*.test.js` (run by `npm test`
+  through the site's existing TypeScript test loader).
+- **Causes recorded.** Every event says what caused it (`cause`), so the Why
+  chain can explain any event from the engine's own record, never a guess.
+- **Replayable.** A run can be saved as its seed, inputs and knob settings,
+  and replayed exactly (time travel, two worlds and what-if knobs depend on
+  this).
+- **Stoppable.** Every run has a step limit and a time limit, and reports
+  cleanly when it hits one (never freezes the page).
+
+The common event envelope:
+
+```ts
+interface EngineEvent {
+  seq: number          // 0, 1, 2… in order
+  t: number            // simulated time in microseconds (engines with time) or step number
+  kind: string         // e.g. 'http.request', 'mw.enter', 'db.page.read'
+  at?: CodeRef         // { file, line, col } when code caused it
+  data: Record<string, unknown>  // values only, never prose
+  cause?: { event?: number, line?: CodeRef, rule?: string }  // why it happened: an earlier event, a code line, or a rule id (with its source). Feeds the Why chain (FEATURES.md, B1)
+}
+```
+
+---
+
+## 1. Nexora Sandbox: the in-browser server
+
+**For:** Modules 0, 2, 3, 4, 5, and the shop.
+
+**What it is:** a small server framework of our own, with routing,
+middleware, request and response objects modelled on how real Node frameworks
+work. Its handler code runs in **jsrun** (§4), inside a Web Worker. The site's
+Service Worker catches the page's real `fetch()` calls to `/sandbox/<app>/…`
+and passes them to the Worker. So the browser really sends the request, with
+its real headers, cookies and cache behaviour, and the learner watches the
+server handle it.
+
+**Interface:**
+
+```ts
+const app = await Sandbox.start({ appId: 'shop', files: { 'server.js': src }, seed: 1 })
+app.on('event', (e: EngineEvent) => …)        // live events for the views
+await app.reset()                              // back to the starting state
+await app.setFile('server.js', newSrc)         // the learner's edit
+app.stop()
+```
+
+**Lesson server code** uses our framework, written like ordinary server code:
+
+```js
+const app = server()
+app.use(logRequests)
+app.post('/orders', requireLogin, (req, res) => {
+  const order = db.orders.insert({ item: req.body.item })
+  res.status(303).header('Location', `/orders/${order.id}`).send()
+})
+```
+
+**Events:** `http.request` (the full request as received), `route.match`,
+`mw.enter` / `mw.exit` (each middleware, with time), `handler.enter`,
+`code.line` (from jsrun), `db.*` (from the shop's store or NexoraDB),
+`http.response`, `error.thrown`, `error.handled`.
+
+**Compatible with everyday code.** The framework's surface follows the
+widely used Express style (`app.get/post/use`, `req.params/query/body/headers`,
+`res.status/header/json/send/redirect`), written by us from its public
+documentation, so code learners or AI write in that style runs unchanged.
+Anything outside that surface fails with a clear message naming what is not
+supported.
+
+**First visit:** a Service Worker controls a page only after it is active, so
+the lesson waits (with a short "Starting the server…" state) until it is in
+control, and never sends a Sandbox request before. It works on nexoraguru.in
+and inside the desktop app (127.0.0.1 is a secure origin).
+
+**Limits (stated in the lesson where they matter):** it is a teaching
+framework, not Node. Code in the Sandbox has **no internet access**: it can
+reach only the Sandbox's own apps and stores, so learner or AI code can never
+call other sites. Handler speed is measured in **steps**, not milliseconds,
+because QuickJS is far slower than a real server; lessons never present
+Sandbox timings as real-world speed. Things that need a real second origin (CORS, cross-site
+cookies) use the **lab server** instead (`TECH.md`, §2).
+
+**Tests:** routing and middleware order; every event sequence for the shop's
+routes; the Service Worker hand-off in a real browser (Playwright); a runaway
+handler stopped by the step limit; two tabs using the sandbox at once.
+
+**Label:** Live.
+
+---
+
+## 2. NexoraDB: the teaching database
+
+**For:** Module 6, and the shop's data in Modules 2–5.
+
+**What it is:** a database engine in TypeScript, built to show its insides,
+following how PostgreSQL works:
+
+- **Storage:** fixed-size pages (4 kB in the model), a heap of rows per table,
+  a buffer pool with hits and misses counted.
+- **Indexes:** B+tree indexes with node splits and merges.
+- **Row versions (MVCC):** each row version carries the transaction ids that
+  created and ended it, as Postgres does, so readers see a snapshot.
+- **Transactions:** a write-ahead log, commit, rollback, crash and recovery.
+- **Isolation levels:** Read Committed, Repeatable Read and Serializable, with
+  row locks and waits; two or more sessions really overlap, step by step.
+- **SQL subset:** CREATE TABLE and INDEX, INSERT, SELECT (WHERE, ORDER BY,
+  LIMIT, JOIN, GROUP BY with common aggregates), UPDATE, DELETE, BEGIN,
+  COMMIT, ROLLBACK, SET TRANSACTION ISOLATION LEVEL, EXPLAIN.
+- **Planner:** sequential scan, index scan, nested loop, hash and merge
+  joins, chosen by a simple cost model, shown by EXPLAIN.
+
+**Interface:**
+
+```ts
+const db = NexoraDB.create({ seed: 1 })
+const s1 = db.session(), s2 = db.session()
+await s1.exec('BEGIN ISOLATION LEVEL REPEATABLE READ')
+await s2.exec("UPDATE accounts SET balance = balance - 100 WHERE id = 1")
+db.on('event', …)
+```
+
+**Events:** `db.parse`, `db.plan` (the plan tree), `db.page.read` /
+`db.page.write` (with hit or miss), `db.btree.visit` / `db.btree.split`,
+`db.row.version` (created or ended, by which transaction), `db.lock.wait` /
+`db.lock.grant`, `db.wal.append`, `db.commit`, `db.rollback`,
+`db.crash`, `db.recover`.
+
+**How we know it is right (the most important part):** a **differential test
+suite** runs hundreds of SQL scripts (every lesson's scripts plus generated
+ones) on both NexoraDB and real Postgres (PGlite, in Node, in CI), and
+requires the same results. Two exceptions are compared differently: query
+plans, where the plan *shape* must match for each lesson's queries; and
+concurrency, which is compared with PostgreSQL's documented behaviour for each
+isolation level (the "Transaction Isolation" chapter of its documentation),
+written as tests, because PGlite cannot overlap transactions.
+
+**Label:** Model ("how a real database works inside, tested against
+PostgreSQL"). Lessons that need real Postgres output show PGlite's own
+result, labelled Live.
+
+---
+
+## 3. The wire recorder and player
+
+**For:** Modules 0 and 1, and parts of 2 and 5.
+
+**What it is:**
+
+- **Recorder** (`scripts/engineering/record-wire.mjs`, run in a GitHub
+  Actions job on Linux): it makes real connections (DNS lookups, a TCP
+  connection, a TLS 1.3 handshake, HTTP/1.1, HTTP/2 and HTTP/3 requests to
+  nexoraguru.in and to public test hosts). It captures them with `tshark`,
+  writes TLS session keys with `SSLKEYLOGFILE` so the handshake can be
+  decrypted, and turns the dissection (`tshark -T json`) into our recording
+  format.
+- **Annotator**: our script attaches stable ids to each message and field
+  (`tls.client_hello.key_share`), so lessons can point at them and explain
+  them in any language.
+- **Player**: the Wire view replays a recording step by step: who sent what,
+  when, the bytes, the fields, and what each proves.
+
+**Recording format** (`content/engineering/recordings/<name>.json`): the
+messages, their timing, their fields (with byte ranges), and the field ids.
+No prose. Personal or secret data is never recorded: the recordings use
+connections made only for the recording, and session keys are discarded after
+decryption.
+
+**Tests:** each recording validates against its schema; each field id that a
+lesson uses exists; the recorder runs monthly to catch protocol changes (and
+opens a pull request when a recording changes).
+
+**Label:** Recorded ("a real connection, recorded on <date>").
+
+---
+
+## 4. jsrun: JavaScript with every step recorded
+
+**For:** the Sandbox's handlers, Module 8's event loop and async lessons, and
+learners' own code.
+
+**What it is:** we parse the code with **acorn**, add a recording call before
+each statement and around each function call, await and promise callback
+(our own instrumentation pass), print it back with **astring**, and run it in
+**QuickJS** (WebAssembly) inside a Worker. Our own small host provides the
+event loop (task queue, microtask queue, timers) **inside** the engine, so
+every scheduling step is visible and deterministic.
+
+**Interface:**
+
+```ts
+const run = await JsRun.start({ code, entry: 'main', maxSteps: 50_000, maxMs: 2_000 })
+for await (const e of run.events()) …
+```
+
+**Events:** `code.line` (with the changed variables), `call.enter` /
+`call.exit`, `stack` (the call stack), `task.queue` / `microtask.queue` /
+`timer.set` / `task.run`, `promise.state`, `console`, `error`, `limit.hit`.
+
+**Tests:** a library of programs whose exact event order is known from the
+ECMAScript and HTML standards (promise jobs before timers, and so on), each
+also run in Node to compare printed output; the step and time limits; code
+that tries to reach the page is refused.
+
+**Label:** Live.
+
+---
+
+## 5. sim: the scale and failure simulator
+
+**For:** Modules 7 and 11 (the chaos lab), and models in Modules 1, 4 and 10.
+
+**What it is:** a deterministic discrete-event simulator. Parts: clients
+(load patterns), DNS, CDN, load balancers (round robin, least connections,
+hashing), servers (workers, queues, CPU time), caches (TTL, eviction),
+message queues, databases (primary and replicas with lag), network links
+(latency, loss), and failure injection (kill, slow, partition). A Raft
+module for leader election and log replication.
+
+**Interface:**
+
+```ts
+const s = Sim.create({ seed: 7, design })      // design = parts + links, from the learner's diagram
+s.inject({ at: 30_000_000, kind: 'kill', part: 'db-primary' })
+const report = s.run({ until: 120_000_000, sampleEveryUs: 100_000 })
+```
+
+**Events and samples:** per-request spans (for tracing views), per-part
+samples (queue length, CPU, hit rate), and failures. The report gives the
+latency percentiles (p50, p95, p99), errors, and what broke first.
+
+**Tests:** queueing results compared with textbook formulas (an M/M/1 queue's
+average wait); Raft safety properties checked over many seeded runs (never two
+leaders in one term; committed entries never lost); the same seed always
+gives the same report.
+
+**Label:** Model.
+
+---
+
+## 6. The Git model
+
+**For:** Module 9.
+
+**What it is:** Git's object model in TypeScript: blobs, trees and commits
+addressed by their real SHA-1 hashes (computed exactly as Git does, so the ids
+match real Git), refs, HEAD, commit, branch, checkout, merge (with conflicts),
+rebase.
+
+**Tests:** object ids compared with real `git hash-object` and `git
+commit-tree` output for the same content; merge results compared with real
+Git for a set of histories.
+
+**Label:** Model ("exactly how Git stores your work; ids match real Git").
+
+---
+
+## 7. The Project map: how files talk to each other
+
+**For:** every module with code (first in 00-05, then in every Sandbox
+lesson), and learners' own projects.
+
+**What it is:** a map of a project's files and how they depend on and call
+each other, at two levels:
+
+- **Static map**, read from the code with web-tree-sitter: each file, what
+  it exports, what it imports and from where, the functions inside it, and
+  which function calls which across files. Files are grouped into layers
+  (pages, routes, services, data, shared), so the shape of the project is
+  visible at a glance.
+- **Live flow**, from the running engines: when a request runs, the files
+  and functions it passes through light up in order on the same map, with
+  the data that crossed each boundary (what was passed in, what came back).
+
+**Interface:**
+
+```ts
+const map = await ProjectMap.read({ files })   // static: files, exports, imports, calls, layers
+map.flow(events)                                // live: engine events placed on files and functions
+map.impact('server/orders.js')                  // what depends on this file, directly and indirectly
+```
+
+**Events:** `map.file.enter` / `map.file.exit` (a call crossing into a file),
+`map.call` (caller, callee, arguments and result, as values), linked by
+`cause` to the engine event that produced them.
+
+**Limits:** calls decided only at runtime (a function chosen from a variable)
+are not in the static map; the live flow shows them when they run, marked as
+"found while running".
+
+**Tests:** the static map of fixture projects compared with hand-checked
+answers (every import, export and cross-file call); impact results on
+fixtures; the live flow for the shop matched against the Sandbox's events.
+
+**Label:** Live (read from the real files; the flow from the real run).
+
+## 8. The views (not engines, but built the same way)
+
+Each view takes engine events and produces a Nexora Motion scene. Every view
+also provides:
+
+- **A readable step list:** the same events as text (translated), for screen
+  readers and for anyone who prefers reading, kept in step with the picture.
+- **A phone layout:** defined per view (lanes stacked, one panel at a time,
+  swipe between them), checked at 360 px. A view without one is not done.
+
+ New Motion
+kinds are added to the library (`client/src/motion/`) with geometry tests, as
+`AGENTS.md` requires. Every label is a message id, never literal text.
+
+| View | Motion kinds added | Draws |
+|---|---|---|
+| Wire | `m.wire` | Lanes for client, proxies and servers; messages as arrows with their fields; timing ruler |
+| Server | `m.pipeline` | The request travelling through the middleware chain to the handler and back |
+| Data | `m.pages`, `m.btree`, `m.plan`, `m.txlanes` | Pages and rows, the index walk, the plan tree, transactions on parallel lanes |
+| Browser | `m.eventloop`, `m.render` | Stack and queues; the rendering steps |
+| System | `m.system` | Parts and links with live traffic and samples |
+| Project map | `m.filemap` | Files as boxes grouped by layer, import arrows, cross-file calls lighting up in order with their values |
+| Code pane | (React, not Motion) | The code with lines linked to events, both ways |

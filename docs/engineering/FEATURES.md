@@ -1,0 +1,221 @@
+# Nexora Engineering — the signature features
+
+What makes this course different from videos, articles and other platforms,
+and what keeps it useful for decades. Every feature here is specified enough
+to build; each names the engine or part it needs.
+
+## Part A — Built to last 20–30 years
+
+Tools and frameworks change every few years. What lasts is how things work
+and why. So:
+
+1. **Principles first, products second.** Lessons teach mechanisms defined by
+   standards that change slowly (HTTP, TCP, TLS, SQL, the event loop, Git's
+   model, consensus). A framework or product appears only as a case study, in
+   an "In depth" section, never as the lesson's subject.
+2. **Every fact carries its source and a "last verified" date.** When a
+   standard is replaced (as RFC 7231 was by RFC 9110), the checker finds every
+   lesson that cites the old one.
+3. **The course checks itself.** Scheduled jobs:
+   - re-record the network recordings monthly and open a pull request when a
+     protocol's behaviour changes;
+   - re-run NexoraDB's tests against the newest Postgres (PGlite) release;
+   - check every source link;
+   - re-run every lesson end to end in current browsers.
+4. **Our own engines, open formats.** Lessons are Markdown and JSON;
+   recordings are JSON; engines are ours. No lesson depends on a third-party
+   service still existing.
+5. **The course learns where it confuses people.** Anonymous, aggregate
+   numbers per step (where learners stop, which predictions most people get
+   wrong, which questions they ask most in "Ask about this") go to a staff
+   page. The steps that confuse most people are rewritten first. No personal
+   data leaves the site; numbers are only shown for steps with at least 20
+   learners.
+6. **"How it evolved" timelines.** For the big topics (HTTP/1.0 → 1.1 → 2 →
+   3, passwords → OAuth → passkeys), a timeline shows each version, the
+   problem it fixed, and what it left unsolved, so the learner can reason
+   about whatever comes next.
+
+## Part B — Features that make understanding smooth
+
+### 1. The Why chain (the signature)
+
+Select **any** event in any view and ask "why did this happen?". The answer
+is the chain of causes, from the engine itself, not from an AI:
+
+> The browser asked before resending **because** the request was a POST
+> **because** the form's method is POST (line 8) **and** POST is not safe
+> (RFC 9110, §9.2.1).
+
+Engines record a `cause` for every event (the earlier event, code line or
+rule that produced it). The view walks the chain backwards and shows each link
+on screen. Rules are message ids with their source, so the chain is
+translated like everything else. **It is always correct, because it is the
+engine's own record.**
+
+### 2. Time travel and two worlds
+
+- Every run is recorded. A scrubber moves backwards and forwards through it,
+  and every view follows.
+- **Two worlds:** run the same thing twice with one difference (before and
+  after a fix, two isolation levels, with and without a cache) and see them
+  side by side, lined up, with the first point where they differ marked. The
+  difference *is* the lesson.
+
+Built on: every engine is deterministic and event-based (`ENGINES.md`).
+
+### 3. What-if knobs
+
+Each lesson exposes the few conditions that matter (network delay, a dropped
+response, the isolation level, cache on or off, number of users). Turning a
+knob re-runs the same scenario with the same seed, so the only change on
+screen is the one the knob caused.
+
+### 4. One event at every altitude
+
+Zoom smoothly between levels: the **system** (services), the **service**
+(the request through middleware), the **files** (the Project map, B10), the
+**code** (the line), and the **bytes** (the request on the wire). The same event stays selected at every level, so
+the learner sees how "Pay" becomes a line of code becomes bytes on a cable.
+
+### 5. Your misconception map
+
+Every prediction records what the learner expected. Wrong predictions map to
+named misconceptions (`"idempotent-means-same-response"`). The learner's map
+shows which ones they still hold. Review brings back exactly those, as new
+scenarios, on the site's spaced-repetition schedule (the same idea as GATE
+review).
+
+### 6. X-ray your own code
+
+The learner pastes or writes their own server handler, SQL or async code
+into the Sandbox, NexoraDB or jsrun, and every view, the Why chain and the
+knobs work on it just as on the lesson's code. This turns the course into a
+tool they keep using at work.
+
+### 7. Teach it back
+
+After the drill, the learner explains the topic as if to a junior. Guru plays
+a curious student and asks follow-up questions where the explanation has a
+gap, using the lesson's completeness list (`LESSON-SPEC.md`, §1). It never
+gives the answer; it asks the question that exposes the gap.
+
+### 8. Detective cases (incidents)
+
+A system is broken. The learner gets only what an engineer gets: symptoms,
+graphs, logs, traces. They form a hypothesis, test it with the views and the
+knobs, find the cause, fix it, and write the test that would have caught it.
+Built from real incidents, including NexoraGuru's own. Each module ends with
+one.
+
+### 9. Living labels
+
+Every view is labelled Live, Recorded or Model (`BLUEPRINT.md`, rule 3), and a
+Model view links to the tests that prove it matches the real thing. The
+learner always knows what they are looking at.
+
+### 10. The Project map: how files talk to each other
+
+Most learners can read one file but not a project. The Project map
+(`ENGINES.md` §7) shows the whole project as a map and lets them watch it
+work:
+
+- **The shape:** every file as a box, grouped into layers (pages, routes,
+  services, data, shared), with arrows for what imports what. Select a file:
+  its job in one line, what it offers to others, and who relies on it.
+- **Follow one request across files:** press Pay and watch the request enter
+  the route file, call the orders service, which calls the data layer, then
+  come back, each hop lit in order with the values that crossed it. Pause on
+  any hop and the Code pane opens that file at that line.
+- **What breaks if I change this?** Select a file and the map lights every
+  file and test that depends on it, directly or indirectly. This is the
+  question every code review and every AI change should start with.
+- **Two shapes of one project:** the same shop organised two ways (all in one
+  file, and split into layers). The same request runs on both; the learner
+  sees why the split version is easier to change and test, and what it costs.
+- **Your own project:** upload a project folder (or a public repository
+  address, fetched by our server within a size limit) and get its map, its
+  layers and its impact answers. The files are read **in the learner's own
+  browser** and never stored on our server; a repository fetched by address
+  is passed through, not kept. Nothing from it is sent to an AI unless the
+  learner chooses to ask about it, and the page reminds them not to share
+  secrets. With AI writing more code, seeing how a
+  project fits together is how a person stays in charge of it.
+
+## Part C — Building with AI, correctly
+
+Most code is now written with AI, and most people hand the whole job to it.
+AI is fast and often right, and also confidently wrong in ways that look
+right. The skill that matters is **directing AI and verifying its work**.
+This course teaches that skill everywhere, not in one corner.
+
+### The principle taught throughout
+
+**You own the result. AI drafts; you specify, check and decide.** The loop:
+
+1. **Understand** the problem yourself first (this course).
+2. **Specify** precisely: inputs, outputs, edge cases, constraints, what
+   must never happen.
+3. **Generate** with AI.
+4. **Verify** with evidence: run it, test it, read it, watch it in the views.
+5. **Fix and decide.** Never ship what you can't explain.
+
+### 1. The AI check, in every lesson
+
+A step in every lesson (`LESSON-SPEC.md`, §2): an AI-written answer or piece
+of code about the lesson's topic, containing a real, typical mistake (a POST
+handler without an idempotency key, a CORS setting that allows every site,
+an index on the wrong column). The learner finds the mistake, and the
+lesson's engine **proves** it by running the AI's version in the views.
+
+- Examples are generated with free models, kept only when the mistake is
+  real and typical, and verified by a person. They are labelled "written by
+  an AI model".
+- The lesson then shows the corrected version and the prompt that would have
+  avoided the mistake.
+
+### 2. The AI workbench
+
+The learner asks a free AI model (through the site, Admin → AI models, free
+providers only) to build or change something in the Sandbox. The workbench
+then:
+
+- uses a **fair daily share** of the free AI providers per learner (as voice
+  recognition does), and says plainly when today's share or the providers'
+  free limits are used up, rather than switching to anything paid;
+- runs **hidden checks** written for that task (behaviour, edge cases,
+  security, speed);
+- shows, in the views, what the AI's code actually does;
+- scores **the learner's process**, not the AI's output: how precise the
+  specification was, what they checked, which faults they caught before
+  running the hidden checks.
+
+The learner improves the specification and the review, and sees the result
+improve. This teaches the real skill: spec, generate, verify, fix.
+
+### 3. Module 12 — Building with AI
+
+A full module (in `CURRICULUM.md`), with the same standard as every other:
+
+| Id | Question | You see |
+|---|---|---|
+| 12-01 | What is a language model actually doing when it writes code? | Text becoming tokens, the next token chosen from probabilities, why the same prompt can give different answers (Model) |
+| 12-02 | Why does AI sound sure when it is wrong? | Confident answers with invented functions and outdated facts, and how to catch each kind (Live, workbench) |
+| 12-03 | What does the model know about your project? | The context window filling: what fits, what is cut, what it never saw (Model) |
+| 12-04 | How do you write a specification AI can't misread? | The same task with a vague and a precise spec, outputs compared by the hidden checks (Live, workbench) |
+| 12-05 | How do you split a big job for AI? | A feature broken into steps, each specified and verified before the next (Live, workbench) |
+| 12-06 | How do you review code you didn't write? | A review checklist applied to AI code: behaviour, edge cases, security, speed, readability (Live) |
+| 12-07 | Tests first: how do you make AI prove its work? | Writing the tests before asking for the code; the AI's code failing, then passing (Live) |
+| 12-08 | What new security risks does AI bring? | Prompt injection through a web page or file, leaked secrets in prompts, invented packages that attackers register (Model) |
+| 12-09 | AI agents: what happens when AI runs commands itself? | An agent's steps and tool calls shown; where to put limits and approvals (Model, using Hive as a real case) |
+| 12-10 | When should you not use AI? | Cases where it costs more than it saves: security-critical code, unfamiliar systems you can't verify, licensing questions (Model) |
+
+### 4. Rules for AI inside this course
+
+- AI never replaces a lesson's text, view or check. The lesson is complete
+  without it.
+- AI answers about the state on screen ("Ask about this") and never gives a
+  check's answer (the Leak Guard).
+- Only free providers. AI-written material is labelled.
+- AI output is never used as training data for our own models
+  (`docs/voice/TRAINING.md`).

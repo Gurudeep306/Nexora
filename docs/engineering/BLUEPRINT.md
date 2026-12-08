@@ -89,7 +89,9 @@ A learner's record of these becomes a **Proof page** they can share
 ## 5. Where it lives
 
 - A subject in **Courses**: "Software engineering", address
-  `/courses/engineering`. A lesson is `/courses/engineering/<lesson-id>`.
+  `/courses/engineering`. A lesson is
+  `/courses/engineering/<id>-<slug>` (for example
+  `/courses/engineering/02-01-refresh-warning`).
 - Lessons open in the site's one **reader** (lesson list left, "On this page"
   right) with the lesson's views in the reading column, breaking out to the
   wide width (`--nr-wide`).
@@ -108,6 +110,13 @@ A learner's record of these becomes a **Proof page** they can share
    browser. Key snippets also get a Python version later.
 4. **Language of explanations:** lesson text in English. "Ask about this"
    answers in English, Hindi or Hinglish, as Guru does today.
-5. **A second web address for the lab server** (`lab.nexoraguru.in`), needed
-   only for the cross-origin lessons (CORS, cookies across sites). It is free,
-   but the owner adds one DNS record (exact steps in `BUILD-PLAN.md`, 5.1).
+5. **Two extra free addresses for the lessons that need a second origin or a
+   second site:**
+   - `lab.nexoraguru.in`, our own lab server under a new name, for
+     cross-origin lessons (CORS). Browsers treat it as a different *origin*
+     but the *same site* as nexoraguru.in. The owner adds one DNS record.
+   - A page on GitHub Pages (`<name>.github.io`), for cross-*site* lessons
+     (CSRF, SameSite cookies). Browsers treat `github.io` addresses as
+     separate sites, which a subdomain of ours can never be. Free; the owner
+     turns GitHub Pages on for one repository.
+   Exact steps for both are in `BUILD-PLAN.md`, step 3.3.
