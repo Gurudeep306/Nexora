@@ -119,9 +119,10 @@ better than any comparable product. That is checked, not hoped for:
    from researched, published sources (shadcn/ui blocks, coss ui, Radix, Magic
    UI, React Flow) adapted to the site's tokens, solid boxes and box material;
    each pull request names its sources.
-2. **A design prototype before code** (phase P28): high-fidelity, clickable
-   prototypes of the hub, a module page, a lesson with its stage and panels,
-   and the phone versions, in light and dark, built with the site's own kit
+2. **A design prototype before code** (phase P28), **phone first** (most of
+   the site's Indian traffic is on phones; `PREMORTEM.md` F4): high-fidelity,
+   clickable prototypes of the hub, a module page, a lesson with its stage and
+   panels, designed for the phone first and then the laptop, in light and dark, built with the site's own kit
    and fake data. **The owner approves them** before P06 and P08 build the
    real thing.
 3. **Measured against the site's bar**: `docs/ui/benchmark.md` and its gates,

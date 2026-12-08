@@ -1,6 +1,6 @@
 # P09 — "Ask about this" and voice
 
-**Status:** not started. **Branch:** `claude/eng-p09-ask-voice-<timestamp>`.
+**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p09-ask-voice-<timestamp>`.
 **Pull request title:** `Engineering P09: "Ask about this" and voice`.
 
 ## Goal

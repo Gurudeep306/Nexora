@@ -34,6 +34,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
 | `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the Phase 0 spikes that measure the open ones |
 | `RELEASES.md` | **What ships when**: Release 1 (the smallest slice that shows what makes this course different) and every release after, each complete and shareable, with its launch and what it measures |
+| `PREMORTEM.md` | "It failed. Why?": eight ways the project could fail, and what the plan does about each |
 | `REVIEW-PERSPECTIVES.md` | The plan inspected from every side (beginner, expert, cheap phone, screen reader, Hindi speaker, teacher, employer, attacker, lawyer, owner paying, builders, search engine, failures, twenty years, wellbeing), what each found and what changed |
 | `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
 | `phases/README.md` | **The 42 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P41-…`), each complete on its own |

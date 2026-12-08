@@ -86,6 +86,18 @@ for (const [f, s] of Object.entries(text)) {
   }
 }
 
+// A phase marked done must have the files its phase file lists (PREMORTEM.md F5).
+const status = text['phases/README.md'] || ''
+for (const m of status.matchAll(/^\| \[(P\d\d)\]\(([^)]+)\) \|[^|]*\|[^|]*\| *done *\|/gm)) {
+  const phaseFile = text['phases/' + m[2]] || ''
+  const files = phaseFile.split('## Files')[1]?.split('\n## ')[0] || ''
+  for (const f of files.matchAll(/`([^`<>*…]+\/[^`<>*…]+)`/g)) {
+    const path = f[1].replace(/^\//, '')
+    if (!existsSync(join(ROOT, path)) && !existsSync(join(ROOT, 'client/src/engineering', path)))
+      problems.push(`phases/README.md: ${m[1]} is marked done, but its file ${f[1]} doesn't exist`)
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n'))
   console.error(`\n${problems.length} broken reference(s).`)

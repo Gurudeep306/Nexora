@@ -1,6 +1,6 @@
 # P01 — Motion readiness
 
-**Status:** not started. **Branch:** `claude/eng-p01-motion-readiness-<timestamp>`.
+**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p01-motion-readiness-<timestamp>`.
 **Pull request title:** `Engineering P01: Motion readiness`.
 
 ## Goal

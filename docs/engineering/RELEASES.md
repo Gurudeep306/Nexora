@@ -41,6 +41,13 @@ P12, P29, P30, P39 (launch readiness), and from P37 the share link and
 Not in Release 1: NexoraDB, the simulator, the Git model, the Project map,
 seeded variants, the classroom, the interview simulator, the Build track.
 
+**Must, should, could** (`PREMORTEM.md` F1). If time runs short, "could" is
+cut first, then "should"; the quality bar is never cut.
+
+| Must | Should | Could |
+|---|---|---|
+| The hub's live panel (timings, TLS hello, DNS lookup); lessons 00-01 and 02-01 to the full bar; the Why chain; launch readiness (P39) | Lessons 00-00, 02-02, 02-03; time travel and two worlds; interview practice for these lessons; "What if…" on your own request | The fresh-connection probe; "My connection report" share link; try before signing up; Ask about this by voice |
+
 **Launch:** one post showing the live panel with real numbers ("this page
 shows your own connection, live"), in places where developers and students
 gather; the owner decides where.

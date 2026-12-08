@@ -49,5 +49,7 @@ file is the brief. Following the project's rules (`CLAUDE.md`):
   `check-plan.mjs` passing.
 - It never adds a library that `TECH.md` doesn't list.
 - It never touches another phase's files except through `CONTRACTS.md`.
+- A pull request that changes how something behaves updates the plan file
+  that describes it, in the same pull request (`PREMORTEM.md` F5).
 - It never merges without the owner's own instruction.
 - It follows every rule in `AGENTS.md`.

@@ -1,6 +1,6 @@
 # P28 — Design prototype: the look, approved before it is built
 
-**Status:** not started. **Branch:** `claude/eng-p28-design-prototype-<timestamp>`.
+**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p28-design-prototype-<timestamp>`.
 **Pull request title:** `Engineering P28: Design prototype: the look, approved before it is built`.
 
 ## Goal
@@ -34,11 +34,13 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 ## Steps
 
-1. Research sources for each part (shadcn/ui blocks, coss ui, Radix, Magic UI, React Flow) and record which piece comes from where.
-2. Build the prototypes on the site's tokens, solid boxes and box material, with fake data, including the hub's live panel and the path.
-3. Check against `docs/ui/benchmark.md` gates and `VISUALS.md`.
-4. Usability check: five people new to it try the hub and a lesson while thinking aloud; fix every hesitation (`PRESENTATION.md` §6).
-5. The owner reviews on a computer, a phone and the desktop app, and approves or lists changes.
+1. Talk to at least 15 students (final year, freshers, working juniors) about what they struggle with in interviews and jobs; write the findings into `IDEAS.md` and propose plan changes if they point elsewhere (`PREMORTEM.md` F3).
+2. Research sources for each part (shadcn/ui blocks, coss ui, Radix, Magic UI, React Flow) and record which piece comes from where.
+3. Design every screen for the phone first, then the laptop (`PREMORTEM.md` F4).
+4. Build the prototypes on the site's tokens, solid boxes and box material, with fake data, including the hub's live panel and the path.
+5. Check against `docs/ui/benchmark.md` gates and `VISUALS.md`.
+6. Usability check: five people new to it try the hub and a lesson while thinking aloud; fix every hesitation (`PRESENTATION.md` §6).
+7. The owner reviews on a computer, a phone and the desktop app, and approves or lists changes.
 
 ## Tests and checks
 

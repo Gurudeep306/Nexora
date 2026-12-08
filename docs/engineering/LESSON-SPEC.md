@@ -244,7 +244,11 @@ Fails the build when any of these is false:
    run. Nothing goes to people until these pass.
 4. **Completeness and correctness review**: a reviewer from a different model
    family, against §1 and the sources, listing every gap; the draft is fixed
-   until the list is empty.
+   until the list is empty. **Reviewers are calibrated** (`PREMORTEM.md`
+   F2): before reviewing, each reviews a copy of the approved pilot with
+   planted defects (a wrong fact, a missing step, a misleading option, an
+   unexplained line) and must find them all, again every ten reviews with
+   new plants. A reviewer who misses a plant doesn't review until they pass.
 5. **Owner spot-check**: the owner tries any lesson they choose; their notes
    change this file when they change the bar.
 6. **Publish**, with `verified` set to the day the facts were checked.

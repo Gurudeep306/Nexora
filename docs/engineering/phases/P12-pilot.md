@@ -1,6 +1,6 @@
 # P12 — The pilot lesson (owner approval required)
 
-**Status:** not started. **Branch:** `claude/eng-p12-pilot-<timestamp>`.
+**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
 **Pull request title:** `Engineering P12: The pilot lesson (owner approval required)`.
 
 ## Goal
