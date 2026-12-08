@@ -1,0 +1,50 @@
+# Engineering P00 spikes (throwaway; this branch is never merged). Results are copied into
+# docs/engineering/RISKS.md by hand.
+name: P00 spikes
+on:
+  push:
+    branches: ['claude/eng-p00-spike-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  s4-http3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tshark
+      - run: cd spikes/p00 && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install chromium
+      - run: cd spikes/p00 && mkdir -p out && node s4.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: s4, path: spikes/p00/out }
+  s6-refresh-after-post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd spikes/p00 && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium firefox webkit
+      - run: cd spikes/p00 && mkdir -p out && node s6.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: s6, path: spikes/p00/out }
+  s5-gpu:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-14, windows-2022] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd spikes/p00 && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install chromium
+      - run: cd spikes/p00 && mkdir -p out && node s5.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: s5-${{ matrix.os }}, path: spikes/p00/out }
