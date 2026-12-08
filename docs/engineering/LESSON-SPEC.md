@@ -243,6 +243,8 @@ Fails the build when any of these is false:
       start to finish: every step, every prediction, the check, the drill,
       in light, dark, at 360 px and with reduced motion; 0 console errors;
       0 axe violations.
+- [ ] Every view passes `VISUALS.md` §6: geometry, mid-transition and
+      stability tests, approved screenshots, smoothness on the phone profile.
 - [ ] Every view's step list reads the whole lesson's events in order, and
       the phone layout works at 360 px without sideways scrolling.
 - [ ] Speed: views pause off screen; the lesson's first view is interactive

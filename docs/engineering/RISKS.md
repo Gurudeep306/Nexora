@@ -315,6 +315,19 @@ it was verified with; the lesson's end-to-end run compares its key events
 an engine change is never published without the lessons it affects being
 re-verified.
 
+## R23. The animation library is not yet ready for this course — settled
+
+**Finding.** Nexora Motion is a strong base (staged three-beat changes,
+measured text, geometry tests), but: it trims long labels with an ellipsis
+(teaching labels must never be cut, and translations are longer); its tests
+check where each transition starts and lands, not the frames in between; and
+the site's own animation audit still lists open arrow, text and label issues.
+
+**Decision.** Phase 1 begins with step 1.0, Motion readiness: wrapping labels,
+mid-transition tests, stability tests, a pseudo-language long-label test, and
+the open audit issues fixed for every primitive this course reuses
+(`VISUALS.md` §4 and §6). No engineering view is built until it passes.
+
 ---
 
 ## Phase 0 spikes (each answers a risk with numbers)

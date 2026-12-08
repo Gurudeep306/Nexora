@@ -21,6 +21,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 |---|---|
 | `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
 | `PEDAGOGY.md` | The learning research behind the lesson design, and what each finding requires of every lesson |
+| `VISUALS.md` | The visual standard: research-based principles, one visual grammar for every view, motion, text, craft, and the seven ways we prove every frame is right |
 | `UX.md` | The screens on a computer and a phone, the Why chain and Project map panels, accessibility, scripts and speed budgets |
 | `FEATURES.md` | The signature features (the Why chain, time travel, two worlds, what-if knobs, the misconception map, detective cases), how the course stays alive for decades, and building with AI correctly |
 | `CURRICULUM.md` | Every module and every lesson: its question, what is seen, the interview questions |
@@ -52,5 +53,8 @@ system design capstones.
 - Free only. Open-source libraries with permissive licences, pinned, served
   from our own server, each behind our own interface so it can be replaced.
 - Every lesson passes every gate in `LESSON-SPEC.md` before it is published.
+- After changing any file here, run `node scripts/engineering/check-plan.mjs`.
+  It fails on any reference to a file, section, risk, spike, build step or
+  lesson that doesn't exist.
 - The site-wide rules in `AGENTS.md` (look, speed, light/dark/360 px, tests)
   apply to everything here.

@@ -382,7 +382,7 @@ fixtures; the live flow for the shop matched against the Sandbox's events.
 
 ## 9. The views (not engines, but built the same way)
 
-Each view takes engine events and produces a Nexora Motion scene. **Drawing
+Each view follows the visual standard (`VISUALS.md`). Each view takes engine events and produces a Nexora Motion scene. **Drawing
 budget:** Motion (SVG) draws scenes with up to about 200 moving items; busier
 scenes (the chaos lab's traffic) draw flows on a canvas layer with counts and
 rates, never one element per request. The exact limit is measured in Phase 0

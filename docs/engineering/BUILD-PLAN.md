@@ -18,6 +18,7 @@ crawl) and its own checks below. Record progress in §8.
 
 | Step | What | Where | Checked by | Done when |
 |---|---|---|---|---|
+| 1.0 | **Motion readiness** (`RISKS.md` R23): wrapping labels (no ellipsis for teaching labels), mid-transition and stability tests, the pseudo-language long-label test, the open animation-audit issues fixed for every primitive this course reuses, foresighted layout over a whole run (`VISUALS.md` §1.3), the visual grammar file `views/grammar.ts` | `client/src/motion/`, `views/grammar.ts` | The new tests, plus every existing Motion test still passing (DSA, GATE, notes) | Pass, and the site's existing animations look the same or better in `/motion-lab` |
 | 1.1 | Folder layout, adapters, translation function `t()`, `languages.json`, glossary format | `client/src/engineering/`, `content/engineering/` | Unit tests for `t()` (plurals, values, fallback to English) | Tests pass |
 | 1.2 | The common engine types (`EngineEvent`, `cause`, run recording and replay) | `engines/core/` | Unit tests: replay gives identical events | Tests pass |
 | 1.3 | **jsrun**: instrumentation (acorn, astring), QuickJS host with the event loop, limits | `engines/jsrun/` | The event-order library (`ENGINES.md` §5) compared with Node's output; limits; refusing page access | Every program matches; 10,000 steps record in under 1 s on the phone profile |
@@ -32,6 +33,7 @@ crawl) and its own checks below. Record progress in §8.
 | 1.11 | **"Ask about this"**: the state snapshot (step, selected event, its Why chain, visible code) sent to Guru with the Leak Guard | `ask/`, route `POST /api/engineering/ask` | Tests: answers mention the snapshot; never contain a check's answer; code in the snapshot is treated as data (a planted "ignore your instructions" comment in learner code changes nothing); free providers only (`tests/voice-zero-spend.test.js` style); a fair daily share per learner | Pass |
 | 1.13 | **The Project map**: static reading with web-tree-sitter, live flow from Sandbox events, impact, `m.filemap` | `engines/map/`, `views/map/` | Fixture projects with hand-checked answers; the shop's flow matched to its events | Pass |
 | 1.13b | **Placement check and expert form** (`PEDAGOGY.md` §4); **privacy controls**: see, export and delete my learning data; on-device storage for learners known to be under 18 (`RISKS.md` R15) | `lesson/`, `src/routes/engineering.js` | Tests: expert form hides worked steps only; delete removes every row; under-18 data stays local | Pass |
+| 1.13e | **Visual regression and smoothness checks** (`VISUALS.md` §6): settled-frame screenshots in light, dark and 360 px in a pinned browser and font image; frame-time measurement on the phone profile; the view gallery in the lesson studio | `scripts/engineering/e2e/`, CI | Baselines approved for the pilot; a deliberately broken view fails | Pass |
 | 1.13c | **Lesson studio** (`/engineering-studio`, staff only, like `/motion-lab`): open any lesson with its engines, step through it, see the checker's findings and the stored key events, and edit `en.md` with a live preview | `pages/engineering/Studio.tsx` | It opens the pilot and shows its checker result | Works |
 | 1.13d | **Voice actions** for the lesson controls (`useVoiceAction`) and spoken questions answered from the engine record | `lesson/voice.ts` | Voice command tests in the site's style | Pass |
 | 1.14 | **Scheduled health job**: weekly, every published lesson played end to end in current browsers, every source link checked; results to a staff page and an issue when something fails | `.github/workflows/engineering-health.yml` | It runs green on the pilot | Green |
@@ -99,7 +101,8 @@ is built in this phase, once three modules of predictions exist.
 - It names the step numbers it completes and ticks their "done when".
 - It runs `npm test`, the client typecheck, the build, `engineering:check`
   and the site crawl, and says so with results.
-- It changes these plan files first when it changes the plan.
+- It changes these plan files first when it changes the plan, and runs
+  `node scripts/engineering/check-plan.mjs`.
 - It never adds a library not in `TECH.md`.
 - It never merges without the owner's own instruction.
 
