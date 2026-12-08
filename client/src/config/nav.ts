@@ -93,6 +93,21 @@ export function navMeta(pathname: string): { section?: string; label: string } {
     const hit = sec.items.find((i) => pathname === i.to || pathname.startsWith(`${i.to}/`))
     if (hit) return { section: sec.title, label: hit.label }
   }
+  // Places off the menus still name themselves in the top bar.
+  const OFF_MENU: [string, { section?: string; label: string }][] = [
+    ['/admin', { section: 'Account', label: 'Admin' }],
+    ['/hive', { section: 'Staff', label: 'Hive' }],
+    ['/learn/ai-courses', { section: 'Grow', label: 'AI courses' }],
+    ['/learn/languages', { section: 'Grow', label: 'Languages' }],
+    ['/notifications', { section: 'Connect', label: 'Notifications' }],
+    ['/welcome', { label: 'Welcome' }],
+    ['/notes-setup', { section: 'Grow', label: 'Notes setup' }],
+    ['/ai-lab', { section: 'Staff', label: 'AI lab' }],
+    ['/motion-lab', { section: 'Staff', label: 'Motion lab' }],
+    ['/viz-lab', { section: 'Staff', label: 'Viz lab' }],
+  ]
+  const off = OFF_MENU.find(([to]) => pathname === to || pathname.startsWith(`${to}/`))
+  if (off) return off[1]
   return { label: 'NexoraGuru' }
 }
 
