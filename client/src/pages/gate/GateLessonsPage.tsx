@@ -6,17 +6,21 @@
   The lessons themselves open in the reader; the numbers come from the same
   course tree and progress the Courses map uses, so they always agree.
 */
-import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { lazy, Suspense, useMemo } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react'
-import { Skeleton } from '@/components/ui'
+import { LoadingBlock, Skeleton, Tabs } from '@/components/ui'
 import { GateShell } from '@/gate/shell/GateShell'
 import { useGateExam } from '@/gate/shell/examStore'
 import { useTopicCounts } from '@/gate/shell/useGateData'
 import { practiceLink } from '@/gate/shell/links'
 import { useCourseProgress, useCourseTree, subjectPage, type TreeSubject } from '@/components/courses/tree'
 import { progressOf, useNotesProgress } from '@/gate/notes/progress'
+import { subsetTree } from '@/components/courses/subsetTree'
 import './gate-lessons.css'
+
+// The map (React Flow) loads only when its view is opened.
+const CourseMap = lazy(() => import('@/components/courses/CourseMap'))
 
 /** A course subject's past questions in the GATE bank: its lessons' own PYQ topics first, then the paper's naming. */
 const GATE_ID: Record<'CSE' | 'DA', Record<string, string>> = {
@@ -37,6 +41,18 @@ export default function GateLessonsPage() {
   const notes = useNotesProgress('*')
   const facets = useTopicCounts(exam)
   const bankData = facets.data?.subject
+  // Two ways to see the paper: its subjects as cards, or the Courses map cut
+  // down to just them and the links between them (?view=map).
+  const [params, setParams] = useSearchParams()
+  const mapView = params.get('view') === 'map'
+  const setMapView = (on: boolean) =>
+    setParams((p) => {
+      if (on) p.set('view', 'map')
+      else p.delete('view')
+      return p
+    })
+  const trackIds = useMemo(() => tree.data?.tracks?.find((x) => x.id === (exam === 'DA' ? 'gate-da' : 'gate-cse'))?.subjects ?? [], [tree.data, exam])
+  const gateTree = useMemo(() => (tree.data && trackIds.length ? subsetTree(tree.data, trackIds) : null), [tree.data, trackIds])
 
   const view = useMemo(() => {
     const t = tree.data
@@ -100,7 +116,10 @@ export default function GateLessonsPage() {
               <p className="gl-kicker">Subjects</p>
               <p className="gl-n">
                 {view.complete}
-                <span> finished · {view.started} under way · {view.rows.length} in all</span>
+                <span>
+                  {' '}
+                  finished · {view.started} under way · {view.rows.length} in all
+                </span>
               </p>
             </div>
             <div className="gl-figure gl-resume ui-solid">
@@ -120,62 +139,81 @@ export default function GateLessonsPage() {
             </div>
           </section>
 
-          <ul className="gl-grid" aria-label={`${view.track?.name ?? 'GATE'} subjects`}>
-            {view.rows.map((r) => (
-              <li key={r.s.id} className="gl-card ui-solid" style={{ ['--gl-tone' as string]: r.s.color || 'var(--color-accent-brand)' }}>
-                <div className="gl-head">
-                  <span className="gl-dot" aria-hidden="true" />
-                  <Link to={subjectPage(r.s.id)} className="gl-name">
-                    {r.s.name}
-                  </Link>
-                  {r.done >= 1 ? (
-                    <CheckCircle2 className="gl-done size-4.5" aria-label="Finished" />
-                  ) : (
-                    <span className="gl-pct">{pct(r.done)}</span>
-                  )}
-                </div>
-                <span className="gl-bar" aria-hidden="true">
-                  <span style={{ width: pct(r.done) }} />
-                </span>
-                <p className="gl-meta">
-                  {r.s.written ? `${r.finished} of ${r.total} lessons` : `${r.total} skills`} · {r.chapters.length} chapters
-                </p>
-                <ol className="gl-chapters">
-                  {r.chapters.slice(0, 5).map((c, i) => (
-                    <li key={c.id} data-state={c.share >= 1 ? 'done' : c.share > 0 ? 'going' : 'new'}>
-                      <span className="gl-ch-n">{i + 1}</span>
-                      <span className="gl-ch-title">{c.title}</span>
-                      <span className="gl-ch-bar" aria-hidden="true">
-                        <span style={{ width: pct(c.share) }} />
-                      </span>
-                    </li>
-                  ))}
-                  {r.chapters.length > 5 && (
-                    <li className="gl-more">
-                      <Link to={subjectPage(r.s.id)}>All {r.chapters.length} chapters</Link>
-                    </li>
-                  )}
-                </ol>
-                <div className="gl-foot">
-                  {r.next ? (
-                    <Link to={r.next.href} className="gl-go" title={r.next.title}>
-                      <BookOpen className="size-4 shrink-0" aria-hidden="true" />
-                      <span className="truncate">{r.done > 0 ? 'Continue' : 'Start'}: {r.next.title}</span>
+          <Tabs
+            className="mb-4"
+            variant="pill"
+            items={[
+              { id: 'cards', label: 'Subjects' },
+              { id: 'map', label: 'Map' },
+            ]}
+            active={mapView ? 'map' : 'cards'}
+            onChange={(id) => setMapView(id === 'map')}
+          />
+          {mapView ? (
+            gateTree && (
+              <>
+                <p className="gl-map-line">Your paper's subjects and what each needs first. Drag a box, zoom in, or open a subject.</p>
+                <Suspense fallback={<LoadingBlock rows={8} />}>
+                  <CourseMap key={exam} tree={gateTree} progress={progress} />
+                </Suspense>
+              </>
+            )
+          ) : (
+            <ul className="gl-grid" aria-label={`${view.track?.name ?? 'GATE'} subjects`}>
+              {view.rows.map((r) => (
+                <li key={r.s.id} className="gl-card ui-solid" style={{ ['--gl-tone' as string]: r.s.color || 'var(--color-accent-brand)' }}>
+                  <div className="gl-head">
+                    <span className="gl-dot" aria-hidden="true" />
+                    <Link to={subjectPage(r.s.id)} className="gl-name">
+                      {r.s.name}
                     </Link>
-                  ) : (
-                    <Link to={subjectPage(r.s.id)} className="gl-go">
-                      Review the subject
-                    </Link>
-                  )}
-                  {r.pyqs > 0 && (
-                    <Link to={practiceLink({ exam, subject: r.gid })} className="gl-pyq">
-                      {r.pyqs.toLocaleString('en-IN')} past questions
-                    </Link>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+                    {r.done >= 1 ? <CheckCircle2 className="gl-done size-4.5" aria-label="Finished" /> : <span className="gl-pct">{pct(r.done)}</span>}
+                  </div>
+                  <span className="gl-bar" aria-hidden="true">
+                    <span style={{ width: pct(r.done) }} />
+                  </span>
+                  <p className="gl-meta">
+                    {r.s.written ? `${r.finished} of ${r.total} lessons` : `${r.total} skills`} · {r.chapters.length} chapters
+                  </p>
+                  <ol className="gl-chapters">
+                    {r.chapters.slice(0, 5).map((c, i) => (
+                      <li key={c.id} data-state={c.share >= 1 ? 'done' : c.share > 0 ? 'going' : 'new'}>
+                        <span className="gl-ch-n">{i + 1}</span>
+                        <span className="gl-ch-title">{c.title}</span>
+                        <span className="gl-ch-bar" aria-hidden="true">
+                          <span style={{ width: pct(c.share) }} />
+                        </span>
+                      </li>
+                    ))}
+                    {r.chapters.length > 5 && (
+                      <li className="gl-more">
+                        <Link to={subjectPage(r.s.id)}>All {r.chapters.length} chapters</Link>
+                      </li>
+                    )}
+                  </ol>
+                  <div className="gl-foot">
+                    {r.next ? (
+                      <Link to={r.next.href} className="gl-go" title={r.next.title}>
+                        <BookOpen className="size-4 shrink-0" aria-hidden="true" />
+                        <span className="truncate">
+                          {r.done > 0 ? 'Continue' : 'Start'}: {r.next.title}
+                        </span>
+                      </Link>
+                    ) : (
+                      <Link to={subjectPage(r.s.id)} className="gl-go">
+                        Review the subject
+                      </Link>
+                    )}
+                    {r.pyqs > 0 && (
+                      <Link to={practiceLink({ exam, subject: r.gid })} className="gl-pyq">
+                        {r.pyqs.toLocaleString('en-IN')} past questions
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </>
       )}
     </GateShell>
