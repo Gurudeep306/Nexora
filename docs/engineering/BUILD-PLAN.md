@@ -11,7 +11,7 @@ crawl) and its own checks below. Record progress in §8.
 | Step | What | Done when |
 |---|---|---|
 | 0.1 | The owner approves the plan files (`README.md` lists them) | Approved in chat; the open decisions in `BLUEPRINT.md` §6 answered or defaults accepted |
-| 0.2 | **Spikes** (throwaway code on a branch, never merged), each answering one question in `TECH.md` §6 with numbers: QuickJS step-recording speed on a mid-range phone profile; CodeMirror 6 on a phone and in the desktop app's web views; PGlite download and start time; dagre vs ELK on the Module 11 diagrams; the Service Worker hand-off in Chrome, Safari, Firefox and both desktop web views | The results and decisions are written into `TECH.md` §6, and any choice that failed is replaced in `TECH.md` before Phase 1 |
+| 0.2 | **Spikes S1–S8** (throwaway code on a branch, never merged), each answering one risk with numbers, as listed in `RISKS.md` | Every result recorded in `RISKS.md` and `TECH.md`; any choice that failed is replaced in `TECH.md` before Phase 1 |
 | 0.3 | Read the licence files of every chosen library at the pinned version and record them in `TECH.md` | Licences recorded |
 
 ## Phase 1 — Foundations
@@ -20,8 +20,9 @@ crawl) and its own checks below. Record progress in §8.
 |---|---|---|---|---|
 | 1.1 | Folder layout, adapters, translation function `t()`, `languages.json`, glossary format | `client/src/engineering/`, `content/engineering/` | Unit tests for `t()` (plurals, values, fallback to English) | Tests pass |
 | 1.2 | The common engine types (`EngineEvent`, `cause`, run recording and replay) | `engines/core/` | Unit tests: replay gives identical events | Tests pass |
-| 1.3 | **jsrun**: instrumentation (acorn, astring), QuickJS host with the event loop, limits | `engines/jsrun/` | The event-order library (`ENGINES.md` §4) compared with Node's output; limits; refusing page access | Every program matches; 10,000 steps record in under 1 s on the phone profile |
-| 1.4 | **Sandbox**: the framework, the Worker, the Service Worker hand-off (added to the existing `client/public/sw.js`), no internet access from Sandbox code | `engines/sandbox/`, `client/public/sw.js` | Unit tests for routing and middleware; Playwright in Chrome, Firefox and WebKit: a real `fetch` reaches the Sandbox and the events arrive | All pass; the site's existing Service Worker features (push, offline) still pass their tests |
+| 1.3 | **jsrun**: instrumentation (acorn, astring), QuickJS host with the event loop, limits | `engines/jsrun/` | The event-order library (`ENGINES.md` §5) compared with Node's output; limits; refusing page access | Every program matches; 10,000 steps record in under 1 s on the phone profile |
+| 1.4 | **Sandbox**: the framework in a Worker on jsrun, no internet access from Sandbox code | `engines/sandbox/` | Unit tests for routing and middleware; the shop's responses compared with the same code under real Node on the lab server | All pass |
+| 1.4b | **Nexora Browser model** (history, reload, forms, redirects, cookies, cache, CORS) and the **lab server** base (`src/engineering/lab.js`, at `/lab` on our own address until step 3.3) | `engines/browser/`, `src/engineering/lab.js` | The differential suite against real Chromium, Firefox and WebKit (Playwright) for the pilot's scenarios | Every difference is documented or fixed |
 | 1.5 | New Motion kinds `m.wire` and `m.pipeline`, with geometry tests | `client/src/motion/` | `tests/nexora-motion*.test.js` style geometry tests (no overlaps, labels inside boxes, at 360 px and with long translated labels) | Tests pass |
 | 1.6 | **Wire view**, **Server view**, **Code pane** (CodeMirror 6, line↔event links both ways) | `views/` | Component tests; axe; light, dark, 360 px | Pass |
 | 1.7 | **The Why chain** UI on any event, from `cause` | `views/why/` | Tests: every Sandbox event's chain ends at a code line or a rule with a source | Pass |

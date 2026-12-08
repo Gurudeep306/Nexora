@@ -1,6 +1,6 @@
 # Nexora Engineering — the engines we build
 
-Seven engines, each built once and used by many lessons. For each: what it is
+Eight engines, each built once and used by many lessons. For each: what it is
 for, its interface, what it reports to the views, its limits, how it is
 tested, and its honesty label (`BLUEPRINT.md`, rule 3).
 
@@ -49,11 +49,11 @@ interface EngineEvent {
 
 **What it is:** a small server framework of our own, with routing,
 middleware, request and response objects modelled on how real Node frameworks
-work. Its handler code runs in **jsrun** (§4), inside a Web Worker. The site's
-Service Worker catches the page's real `fetch()` calls to `/sandbox/<app>/…`
-and passes them to the Worker. So the browser really sends the request, with
-its real headers, cookies and cache behaviour, and the learner watches the
-server handle it.
+work. Its handler code runs in **jsrun** (§5), inside a Web Worker. Requests
+reach it from the **Nexora Browser model** (§2), as real HTTP messages (the
+exact bytes a browser would send), so both sides of every exchange are
+visible: what the browser decided to send, and what the server did with it.
+No Service Worker is involved (`RISKS.md`, R1 and R3).
 
 **Interface:**
 
@@ -88,28 +88,80 @@ documentation, so code learners or AI write in that style runs unchanged.
 Anything outside that surface fails with a clear message naming what is not
 supported.
 
-**First visit:** a Service Worker controls a page only after it is active, so
-the lesson waits (with a short "Starting the server…" state) until it is in
-control, and never sends a Sandbox request before. It works on nexoraguru.in
-and inside the desktop app (127.0.0.1 is a secure origin).
-
 **Limits (stated in the lesson where they matter):** it is a teaching
 framework, not Node. Code in the Sandbox has **no internet access**: it can
 reach only the Sandbox's own apps and stores, so learner or AI code can never
 call other sites. Handler speed is measured in **steps**, not milliseconds,
 because QuickJS is far slower than a real server; lessons never present
-Sandbox timings as real-world speed. Things that need a real second origin (CORS, cross-site
-cookies) use the **lab server** instead (`TECH.md`, §2).
+Sandbox timings as real-world speed. Where a lesson must show what **your
+real browser** does (its own refresh dialog, its own cookie storage), it uses
+the lab server's real shop in a new tab instead (`TECH.md`, §2).
 
 **Tests:** routing and middleware order; every event sequence for the shop's
-routes; the Service Worker hand-off in a real browser (Playwright); a runaway
-handler stopped by the step limit; two tabs using the sandbox at once.
+routes; the same shop code giving the same responses when run on the lab
+server under real Node (so the Sandbox never teaches something Node wouldn't
+do); a runaway handler stopped by the step limit.
 
 **Label:** Live.
 
+## 2. Nexora Browser: the browser, made visible
+
+**For:** Modules 0, 2, 3, 4, 5 and 8 (with the Sandbox), and the Wire view.
+
+**What it is:** a browser model of our own, shown in the lesson as a small
+browser window (address bar, back, forward, refresh, page area), with its
+insides open beside it. It does what the standards say a browser does, and
+shows each decision:
+
+- **Navigation and history:** each history entry keeps its method and body;
+  reload repeats the entry's request; back and forward; forms (GET and POST,
+  URL-encoded and multipart bodies).
+- **Asking before repeating an unsafe request**, as RFC 9110 §9.2.1 asks of
+  user agents.
+- **Redirects:** following 301, 302, 303, 307 and 308, changing the method
+  exactly as RFC 9110 §15.4 describes.
+- **Cookies:** a visible cookie jar following RFC 6265 and its update
+  (Domain, Path, Expires and Max-Age, Secure, HttpOnly, SameSite), showing
+  which cookies are attached to each request and why.
+- **The HTTP cache:** a visible cache following RFC 9111 (Cache-Control,
+  freshness, ETag and Last-Modified validation, 304).
+- **Origins and CORS:** several simulated sites in one lesson; the Fetch
+  standard's CORS checks, including the preflight, with the reason for every
+  block.
+
+**Where real browsers differ** from each other or from the standard (as with
+reload inside a frame, `RISKS.md` R2), the model follows the standard, and
+the lesson shows the real browsers' behaviour as recorded facts.
+
+**Interface:**
+
+```ts
+const browser = NexoraBrowser.create({ sites: { 'shop.example': sandboxApp }, seed: 1 })
+await browser.navigate('https://shop.example/cart')
+await browser.submit('#pay')          // a form, by its selector in the page
+await browser.reload()                // asks first when the entry was a POST
+browser.on('event', …)
+```
+
+**Events:** `nav.start`, `history.push`, `reload.confirm` (with the rule that
+required it), `request.build` (the headers chosen and why, including each
+cookie attached), `redirect.follow` (with the method change), `cookie.set` /
+`cookie.reject` (with the reason), `cache.hit` / `cache.miss` /
+`cache.revalidate`, `cors.preflight`, `cors.block` (with the reason).
+
+**How we know it is right:** a **differential suite** runs every scenario
+both in the model and in real Chromium, Firefox and WebKit (Playwright),
+against the same server code on the lab server, and compares what was sent,
+stored and shown. Each difference is either a documented browser difference
+(shown to learners) or a bug. It runs in CI and in the weekly health job
+(`RISKS.md`, R11).
+
+**Label:** Model ("how a browser works, following the standards; checked
+against Chrome, Firefox and Safari").
+
 ---
 
-## 2. NexoraDB: the teaching database
+## 3. NexoraDB: the teaching database
 
 **For:** Module 6, and the shop's data in Modules 2–5.
 
@@ -161,7 +213,7 @@ result, labelled Live.
 
 ---
 
-## 3. The wire recorder and player
+## 4. The wire recorder and player
 
 **For:** Modules 0 and 1, and parts of 2 and 5.
 
@@ -194,7 +246,7 @@ opens a pull request when a recording changes).
 
 ---
 
-## 4. jsrun: JavaScript with every step recorded
+## 5. jsrun: JavaScript with every step recorded
 
 **For:** the Sandbox's handlers, Module 8's event loop and async lessons, and
 learners' own code.
@@ -202,7 +254,11 @@ learners' own code.
 **What it is:** we parse the code with **acorn**, add a recording call before
 each statement and around each function call, await and promise callback
 (our own instrumentation pass), print it back with **astring**, and run it in
-**QuickJS** (WebAssembly) inside a Worker. Our own small host provides the
+**QuickJS** (WebAssembly, the plain build, not the slower "asyncify" one)
+inside a Worker. Recorded events collect in an array inside the engine and are
+read out in batches, because each crossing between the engine and the page is
+costly. `Date`, `Math.random` and timers are replaced by seeded versions, so
+every run replays exactly (`RISKS.md`, R5). Our own small host provides the
 event loop (task queue, microtask queue, timers) **inside** the engine, so
 every scheduling step is visible and deterministic.
 
@@ -226,7 +282,7 @@ that tries to reach the page is refused.
 
 ---
 
-## 5. sim: the scale and failure simulator
+## 6. sim: the scale and failure simulator
 
 **For:** Modules 7 and 11 (the chaos lab), and models in Modules 1, 4 and 10.
 
@@ -258,7 +314,7 @@ gives the same report.
 
 ---
 
-## 6. The Git model
+## 7. The Git model
 
 **For:** Module 9.
 
@@ -275,7 +331,7 @@ Git for a set of histories.
 
 ---
 
-## 7. The Project map: how files talk to each other
+## 8. The Project map: how files talk to each other
 
 **For:** every module with code (first in 00-05, then in every Sandbox
 lesson), and learners' own projects.
@@ -314,9 +370,13 @@ fixtures; the live flow for the shop matched against the Sandbox's events.
 
 **Label:** Live (read from the real files; the flow from the real run).
 
-## 8. The views (not engines, but built the same way)
+## 9. The views (not engines, but built the same way)
 
-Each view takes engine events and produces a Nexora Motion scene. Every view
+Each view takes engine events and produces a Nexora Motion scene. **Drawing
+budget:** Motion (SVG) draws scenes with up to about 200 moving items; busier
+scenes (the chaos lab's traffic) draw flows on a canvas layer with counts and
+rates, never one element per request. The exact limit is measured in Phase 0
+(`RISKS.md`, R6). Every view
 also provides:
 
 - **A readable step list:** the same events as text (translated), for screen

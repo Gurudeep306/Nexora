@@ -6,9 +6,12 @@ becomes `content/engineering/02-http/01-refresh-warning/` (`lesson.json`,
 `en.md`, `code/server.js`, `scenes.ts`) exactly as `LESSON-SPEC.md` describes.
 The `@@` markers below are the block ids of `en.md`.
 
-- **Module:** 2, HTTP in depth. **Label:** Live (the Sandbox).
+- **Module:** 2, HTTP in depth. **Labels:** Live (the shop's server, in the
+  Sandbox), Model (the Nexora Browser), and Live in your real browser (the
+  lab server's shop, in a new tab).
 - **Time:** about 25 minutes including Explore.
-- **Engines:** Sandbox, with the shop's in-memory store.
+- **Engines:** Sandbox (with the shop's in-memory store) and the Nexora
+  Browser; the lab server's copy of the shop for the real-browser step.
 - **Learner can do at the end:** explain safe and idempotent methods, why
   the browser warns before resending a POST, and two ways to stop duplicate
   actions (Post/Redirect/Get and idempotency keys); answer the interview
@@ -66,9 +69,10 @@ and the two techniques real shops and payment systems use so that one click
 never becomes two orders.
 
 @@ explore-1
-On the left is a small shop running inside your browser. On the right, the
-Wire view shows every request your browser sends to it and every response it
-gets back.
+On the left is a small browser with a shop open in it. Its insides are
+open: you can see its history and every decision it makes. The shop's server
+runs beside it, and the Wire view between them shows every request the
+browser sends and every response it gets back.
 
 1. Open **Cart**. Watch the request appear.
 2. Press **Pay ₹499**. Watch the second request.
@@ -145,8 +149,8 @@ warning belongs to the page that came from a POST.
 @@ predict-1.d
 Neither: browsers don't warn.
 @@ predict-1.d.why
-They do. Every major browser asks before resending a form that was sent
-with POST, because the request might not be safe to repeat.
+They do. When you refresh a page that came from a POST, browsers ask before
+sending it again, because the request might not be safe to repeat.
 
 @@ explain-safe
 ### What the browser knows: safe methods
@@ -170,6 +174,23 @@ must ask you, because only you know whether sending it twice is what you
 want. The standard says user agents should make users aware of an unsafe
 action before it is requested (RFC 9110, §9.2.1). The warning is that rule in
 practice.
+
+@@ real-browser
+### Now in your real browser
+
+Press **Open in a new tab**. The same shop opens in your own browser, served
+by our lab server. Pay, then press your browser's own refresh button.
+
+Your browser shows its own version of the warning (each browser words it
+differently). This is the rule you just read, carried out by the real thing.
+
+@@ indepth browsers-differ
+**Where browsers don't agree.** The rule says browsers should make you aware
+before repeating an unsafe request; it doesn't say exactly how. Most
+differences are in wording, but one is in behaviour: when a script reloads a
+page inside an embedded frame, some browsers resend the POST without asking.
+That is one more reason the server must not rely on the browser's warning,
+which is what the rest of this lesson is about.
 
 @@ indepth safe-means
 **What "safe" does not mean.** A safe request can still have effects the
@@ -584,8 +605,10 @@ Internet-Draft (draft-ietf-httpapi-idempotency-key-header), work in progress.
 
 ## Review notes (for the builder, not shown to learners)
 
-- Verify the browser warning's exact wording per browser before writing the
-  scene's label; the text above paraphrases Chrome.
+- Spike S6 (`RISKS.md`) records each browser's real wording and behaviour,
+  top level and in a frame; the `browsers-differ` section and the scene's
+  label must match it exactly. The opening quotes Chrome's wording and must
+  say so, or be replaced by a description.
 - Verify each RFC section number against the RFC text before publishing
   (`LESSON-SPEC.md`, correctness review).
 - Check the Idempotency-Key draft's current status and version number.

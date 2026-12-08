@@ -117,7 +117,7 @@ learner always knows what they are looking at.
 ### 10. The Project map: how files talk to each other
 
 Most learners can read one file but not a project. The Project map
-(`ENGINES.md` §7) shows the whole project as a map and lets them watch it
+(`ENGINES.md` §8) shows the whole project as a map and lets them watch it
 work:
 
 - **The shape:** every file as a box, grouped into layers (pages, routes,

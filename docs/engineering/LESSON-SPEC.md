@@ -1,7 +1,7 @@
 # Nexora Engineering — how a lesson is written
 
-The exact format, the writing standard, translation, and the gates every
-lesson passes before it is published. `lessons/02-http/01-refresh-warning.md`
+The exact format, the writing standard, translation, the authoring workflow,
+and the gates every lesson passes before it is published. `lessons/02-http/01-refresh-warning.md`
 is the worked example; when this file and the example disagree, this file
 wins and the example is fixed.
 
@@ -211,7 +211,23 @@ Fails the build when any of these is false:
    `content/engineering/misconceptions/en.json` (each with a one-line
    statement of the wrong idea, translated like the glossary).
 
-## 7. The quality gates (a lesson is published only when all pass)
+## 7. The authoring workflow (how each lesson is made)
+
+1. **Outline**: the module's outline file (`docs/engineering/modules/<n>.md`)
+   fixes the lesson's sections, predictions, break-it step, AI check and drill
+   questions. Approved before writing.
+2. **Draft**: an agent writes `lesson.json`, `en.md`, the code and the scenes
+   from the outline, this file and the pilot.
+3. **Machine gates**: `engineering:check`, the engine tests, the Playwright
+   run. Nothing goes to people until these pass.
+4. **Completeness and correctness review**: a reviewer from a different model
+   family, against §1 and the sources, listing every gap; the draft is fixed
+   until the list is empty.
+5. **Owner spot-check**: the owner tries any lesson they choose; their notes
+   change this file when they change the bar.
+6. **Publish**, with `verified` set to the day the facts were checked.
+
+## 8. The quality gates (a lesson is published only when all pass)
 
 - [ ] `engineering:check` passes.
 - [ ] Every engine test for its engines passes.

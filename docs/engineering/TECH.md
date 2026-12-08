@@ -41,6 +41,7 @@ bump.
 client/src/engineering/
   engines/
     sandbox/     Nexora Sandbox: the in-browser server runtime        (ours)
+    browser/     Nexora Browser: the visible browser model            (ours)
     db/          NexoraDB: the teaching database engine               (ours)
     wire/        the wire recorder and the network recordings player  (ours)
     jsrun/       the JavaScript runner with step recording            (ours, on QuickJS)
@@ -68,7 +69,8 @@ Each is specified in `ENGINES.md`.
 
 | Engine | Why we build it | What was considered and rejected |
 |---|---|---|
-| **Nexora Sandbox**: a small HTTP server framework running in a Web Worker, reached through a Service Worker that catches the page's real `fetch` calls to `/sandbox/…` | The learner must see every step inside the server (parsing, routing, each middleware, the handler, the response) with the code line lit. Only a runtime made for teaching exposes that | **vivari / OpenContainer** (MIT, real Node in the browser): heavy, young, and they need the page to be cross-origin isolated (COOP/COEP headers), which breaks YouTube embeds and other parts of the site; their internals are not observable. **MSW** (MIT): built to fake answers in tests, not to run and show a server. Kept on the watch list for a later "real Node" lesson |
+| **Nexora Sandbox**: a small HTTP server framework running in a Web Worker on jsrun | The learner must see every step inside the server (parsing, routing, each middleware, the handler, the response) with the code line lit. Only a runtime made for teaching exposes that |
+| **Nexora Browser**: a browser model (history, reload, forms, redirects, cookies, cache, CORS), shown as a small browser with its insides open | Real browsers hide these decisions, a page's own scripts can't set cookies on made-up responses (R1), and real browsers differ in places (R2). A visible model following the standards, tested against real browsers, teaches exactly; the lab server shows the learner's own browser for real | Routing lessons through a Service Worker (the original plan; dropped for R1–R3); browser devtools screenshots (not interactive, not ours) | **vivari / OpenContainer** (MIT, real Node in the browser): heavy, young, and they need the page to be cross-origin isolated (COOP/COEP headers), which breaks YouTube embeds and other parts of the site; their internals are not observable. **MSW** (MIT): built to fake answers in tests, not to run and show a server. Kept on the watch list for a later "real Node" lesson |
 | **NexoraDB**: a teaching database engine in TypeScript (pages, B+tree, row versions, write-ahead log, a SQL subset, a planner with EXPLAIN, locks, isolation levels) | No database that runs in a browser can run two overlapping transactions, so none can show isolation anomalies live. Production databases also hide their pages and versions. Ours shows everything, and is tested against real Postgres | **PGlite** (Apache-2.0): real Postgres, but one transaction at a time (its own design). We still use it, for real SQL and as the reference in tests (§4). **sql.js** (SQLite): same limit, different dialect |
 | **Wire recorder and player**: a script that records real DNS, TCP, TLS and HTTP/2/3 exchanges with `tshark`, decrypts TLS with our own session keys, and turns them into annotated JSON; and a player view | Browsers cannot show these layers, and no open tool explains a real handshake for teaching | Hand-drawn diagrams (not real); third-party illustrated handshakes (their content is not ours to copy) |
 | **jsrun**: our step recorder (instrumenting code with acorn and astring) on top of the QuickJS engine | Handler code, event-loop lessons and learners' own code must run safely (stoppable, no access to the page) and report every step | Running in the page's own JavaScript (unsafe, not stoppable); existing visualizers (toys, unclear licences); the site's server dry-run tracer (needs a server round trip per run; still used for other languages) |
@@ -81,7 +83,7 @@ Each is specified in `ENGINES.md`.
 
 | Need | Library | Version | Licence | Why this one | Rejected |
 |---|---|---|---|---|---|
-| A safe JavaScript engine for jsrun | **quickjs-emscripten** with `@jitl/quickjs-wasmfile-release-sync` | 0.32.0 | MIT | Runs JavaScript inside WebAssembly: isolated from the page, can be stopped (interrupt handler), deterministic. Supports modern JavaScript (ES2023) | The page's own engine (unsafe, unstoppable); a Worker alone (no step control) |
+| A safe JavaScript engine for jsrun | **quickjs-emscripten** with `@jitl/quickjs-wasmfile-release-sync` (the plain build; never the asyncify build, `RISKS.md` R5) | 0.32.0 | MIT | Runs JavaScript inside WebAssembly: isolated from the page, can be stopped (interrupt handler), deterministic. Supports modern JavaScript (ES2023) | The page's own engine (unsafe, unstoppable); a Worker alone (no step control) |
 | Parsing and rewriting code for step recording | **acorn** and **astring** | 8.19.0, 1.9.0 | MIT | Small, standard ESTree output, fast; we write the instrumentation pass ourselves | Babel (much larger; we need one small pass) |
 | Code editor (exercises) | **CodeMirror 6** (`codemirror` plus `@codemirror/*`) | 6.0.2 (view 6.44.2) | MIT | Modular and small (tens of kB vs Monaco's megabytes), works with touch and screen readers, easy to add our line↔effect marks | **Monaco** (MIT; used elsewhere on the site): about 5 MB and weak on phones. The site keeps Monaco where it is; this course uses CodeMirror |
 | Code reading pane highlighting | **Shiki** (fine-grained bundle, highlighting at build time) | 4.6.1 | MIT | Exact VS Code-quality colours, done at build time, so no runtime cost | Highlighting at runtime (slower) |
@@ -100,9 +102,8 @@ Each is specified in `ENGINES.md`.
 Each one is checked on the current Chrome, Safari, Firefox and the desktop
 app's web views (WebKit on Mac, WebView2 on Windows) in Phase 1:
 
-- **Service Workers** (Sandbox): the site already registers `client/public/sw.js`.
-  The Sandbox adds its handler to that same worker. It does **not** register
-  a second one.
+- **No Service Worker is used by this course** (`RISKS.md`, R1–R3). The
+  site's own worker (`client/public/sw.js`, push alerts) is not touched.
 - **Web Workers and WebAssembly** (jsrun, PGlite, Pyodide).
 - **IndexedDB** (saving a learner's lab state).
 - **No cross-origin isolation is needed.** None of the chosen libraries
