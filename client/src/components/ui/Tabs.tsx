@@ -45,7 +45,8 @@ export function Tabs({
     <div
       className={cn(
         pill
-          ? 'flex flex-wrap items-center gap-1'
+          ? // One row that scrolls sideways on a phone, never a ragged second line.
+            'flex items-center gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)]'
           : // Scroll sideways on narrow screens instead of pushing the page wider.
             'flex items-center gap-1 overflow-x-auto overscroll-x-contain border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)]',
         className,
@@ -69,7 +70,7 @@ export function Tabs({
             className={cn(
               pill
                 ? cn(
-                    'flex cursor-pointer items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors',
+                    'flex shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
                     on ? 'bg-accent-brand/15 text-accent-brand' : 'text-text-secondary hover:bg-white/[0.04] hover:text-text-primary',
                   )
                 : cn(

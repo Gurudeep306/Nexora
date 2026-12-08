@@ -175,7 +175,7 @@ export function ProblemFormModal({ open, me, editing, onClose, onSaved }: Props)
         </div>
 
         {/* ── Samples ── */}
-        <fieldset className="rounded-lg border border-border p-3">
+        <fieldset className="rounded-lg ui-solid p-3 bg-bg-surface">
           <legend className="flex items-center gap-1.5 px-1 text-[12px] font-medium text-foreground-faint">
             <FileText className="size-3.5" /> Sample cases
           </legend>
@@ -220,7 +220,7 @@ export function ProblemFormModal({ open, me, editing, onClose, onSaved }: Props)
         </fieldset>
 
         {/* ── Hidden testcases ── */}
-        <fieldset className="rounded-lg border border-border p-3">
+        <fieldset className="rounded-lg ui-solid p-3 bg-bg-surface">
           <legend className="flex items-center gap-1.5 px-1 text-[12px] font-medium text-foreground-faint">
             <FlaskConical className="size-3.5" /> Judge testcases
           </legend>

@@ -32,7 +32,7 @@ interface TipRow {
 
 function Tip({ title, rows }: { title?: ReactNode; rows: TipRow[] }) {
   return (
-    <div className="rounded-lg border border-border bg-bg-surface-1 px-3 py-2 text-[12px] shadow-lg">
+    <div className="rounded-lg bg-bg-surface-1 px-3 py-2 text-[12px] shadow-[var(--ui-elev-2)]">
       {title != null && <p className="mb-1 font-semibold text-text-primary">{title}</p>}
       {rows.map((r) => (
         <p key={r.label} className="flex items-center gap-1.5 tabular-nums">

@@ -150,11 +150,11 @@ export function AdminShell({
             {folded ? <ChevronsRight className="size-4" aria-hidden="true" /> : <ChevronsLeft className="size-4" aria-hidden="true" />}
           </button>
         </div>
-        <button type="button" className="ac-search" onClick={() => setJump(true)} aria-label="Jump to a section" title="Jump to a section (⌘K)">
+        <button type="button" className="ac-search" onClick={() => setJump(true)} aria-label={folded ? 'Jump to a section' : undefined} title="Jump to a section (⌘K)">
           <Search className="size-4 shrink-0" aria-hidden="true" />
           {!folded && (
             <>
-              <span className="flex-1 text-left">Jump to…</span>
+              <span className="flex-1 text-left">Jump to a section</span>
               <kbd className="ac-kbd">⌘K</kbd>
             </>
           )}

@@ -124,6 +124,8 @@
 .viz-var { background: var(--color-bg-surface-2); border: 1px solid var(--color-border); transition: background-color 300ms, border-color 300ms; }
 .viz-var-changed { background: color-mix(in oklab, var(--color-accent-brand) 16%, var(--color-bg-surface-2)); border-color: color-mix(in oklab, var(--color-accent-brand) 60%, transparent); }
 .viz-var-name { display: block; font: 500 10.5px var(--font-mono); color: var(--color-text-muted); }
+/* On the tinted "just changed" tile the muted grey falls under 4.5:1; use the secondary ink there. */
+.viz-var-changed .viz-var-name { color: var(--color-text-secondary); }
 .viz-var-value { font: 600 14px var(--font-mono); color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
 .viz-console { margin: 0; background: var(--color-background); border: 1px solid var(--color-border); font: 12.5px/1.6 var(--font-mono); color: var(--color-text-primary); min-height: 36px; }
 

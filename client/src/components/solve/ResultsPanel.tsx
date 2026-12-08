@@ -159,7 +159,7 @@ export function RunOutput({ result, expected, caseLabel }: { result: RunResult; 
 export function XpGain({ x }: { x: XpReport }) {
   if (!x.gainedXp) {
     return (
-      <p className="m-0 rounded-lg border border-border px-3 py-2 text-xs text-foreground-dim" role="status">
+      <p className="m-0 rounded-lg ui-solid px-3 py-2 text-xs text-foreground-dim bg-bg-surface" role="status">
         {x.firstSolve
           ? 'Solved: a full check passed. Its XP was already counted when it passed the examples.'
           : x.examplesOnly
@@ -179,7 +179,7 @@ export function XpGain({ x }: { x: XpReport }) {
   const probLeft = Math.max(0, a.probsForNext - a.probsInLevel)
   const needs = [a.xpGated && `${xpLeft} XP`, a.probGated && `${probLeft} more ${probLeft === 1 ? 'problem' : 'problems'}`].filter(Boolean).join(' and ')
   return (
-    <section className="rounded-lg border border-border px-3 py-2.5" role="status" aria-label="XP earned">
+    <section className="rounded-lg ui-solid px-3 py-2.5 bg-bg-surface" role="status" aria-label="XP earned">
       <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm text-foreground">
         <span className="font-mono font-semibold tabular-nums">+{x.gainedXp} XP</span>
         <span className="text-xs text-foreground-dim">
@@ -231,7 +231,7 @@ export function JudgeResults({ result, onExplain }: { result: JudgeResponse; /**
   return (
     <div className="space-y-3 p-3">
       {cov?.benchmark && (
-        <p className="m-0 rounded-lg border border-border px-3 py-2 text-[12.5px] text-foreground-dim" role="note">
+        <p className="m-0 rounded-lg ui-solid px-3 py-2 text-[12.5px] text-foreground-dim bg-bg-surface" role="note">
           <span className="font-medium text-foreground">Checked on the NexoraGuru benchmark:</span> {cov.benchmark} tests — the examples, corner cases and AI tests that two separate solutions agreed on.{' '}
           {result.verdict === 'AC' ? 'All passed: solved.' : 'Pass them all to count it as solved; until then you earn the share you pass.'}
         </p>
@@ -255,7 +255,7 @@ export function JudgeResults({ result, onExplain }: { result: JudgeResponse; /**
       )}
       {result.xp && <XpGain x={result.xp} />}
       {result.verdict === 'AC' && onExplain && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border px-3 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg ui-solid px-3 py-2.5 bg-bg-surface">
           <p className="m-0 text-[12.5px] text-foreground-dim">
             <span className="font-medium text-foreground">Can you explain it?</span> Explain it back in your own words — a pass counts towards your Nexus mastery.
           </p>

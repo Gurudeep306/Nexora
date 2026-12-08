@@ -34,7 +34,7 @@ export function NextLevelCard({ perf }: { perf: PerformanceResponse }) {
               <li className="flex justify-between gap-2">
                 <span>Estimated time</span>
                 <span className="font-mono text-foreground tabular-nums">
-                  {nl.daysEstimate > 0 ? `~${nl.daysEstimate} days` : 'ready now'}
+                  {nl.daysEstimate == null ? 'after a few solves' : nl.daysEstimate > 0 ? `~${nl.daysEstimate} days` : 'ready now'}
                 </span>
               </li>
             </ul>

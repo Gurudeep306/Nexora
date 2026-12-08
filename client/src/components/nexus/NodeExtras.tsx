@@ -138,7 +138,7 @@ export function UnlockPath({ steps, names, minutes, onStart, onPick }: { steps: 
   if (!steps.length) return null
   const total = steps.reduce((a, id) => a + (minutes[id] ?? 0), 0)
   return (
-    <section aria-label="Shortest path to unlock" className="rounded-xl border border-border px-3.5 py-3">
+    <section aria-label="Shortest path to unlock" className="rounded-xl ui-solid px-3.5 py-3 bg-bg-surface">
       <div className="mb-2 flex items-center justify-between gap-2">
         <ExtrasHeading className={cn(H, 'mb-0')}>
           <Route className="size-3.5" aria-hidden="true" /> Shortest path to unlock
@@ -378,7 +378,7 @@ export function NodeNotes({ subject, node, initial, onSaved }: { subject: string
         maxLength={4000}
         placeholder="Write what clicked, a formula, a trap to remember…"
         aria-label="Your note on this node"
-        className="w-full resize-y rounded-xl border border-border bg-transparent px-3 py-2 text-[13.5px] outline-none placeholder:text-foreground-faint focus:border-accent-brand"
+        className="w-full resize-y rounded-xl ui-solid bg-transparent px-3 py-2 text-[13.5px] outline-none placeholder:text-foreground-faint focus:border-accent-brand"
       />
       {dirty && (
         <div className="mt-1.5 flex justify-end gap-2">
