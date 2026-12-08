@@ -9,7 +9,7 @@ Build the lesson page and its server side, and place the course in Courses, Expl
 
 ## Before you start
 
-- **Depends on:** P02 (Foundations: contracts, content format, checker), P06 (The views kit: stage, step bar, Code pane, Wire, Server, Browser window). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P02 (Foundations: contracts, content format, checker), P06 (The views kit: stage, step bar, Code pane, Wire, Server, Browser window), P28 (Design prototype: the look, approved before it is built). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P07, P11.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `LESSON-SPEC.md` §2, §3

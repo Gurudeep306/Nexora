@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **28 phases**. Each phase is a self-contained package
+The build is split into **33 phases** (P00–P32). Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -31,34 +31,42 @@ site working.
 ## What can run at the same time
 
 ```
-P00 Evidence ─────────┐
-P01 Motion readiness ─┼──────────────────────────────┐
-                      ▼                              │
-                P02 Foundations                      │
-   ┌─────────┬───────┼─────────┬─────────┬────────┐ │
-   ▼         ▼       ▼         ▼         ▼        ▼ ▼
-P03 jsrun  P05     P16       P19      P22       P06 Views
-   │       Browser NexoraDB-1 sim      Git        │
-   ▼         │       ▼         │         │   ┌────┼─────────┬────────┐
-P04 Sandbox  │     P17         │         │   ▼    ▼         ▼        ▼
-   │         │     NexoraDB-2  │         │  P07  P08       P11      (P10
-   │         │       │         │         │  Why  Player    Project   needs
-   │         │       │         │         │  │    │         map       P06+P08)
-   └────┬────┴───────┼─────────┼─────────┼──┴────┤
-        │            │         │         │       ▼
-        │            │         │         │      P09 Ask & voice, P10 Quality rig
-        ▼            │         │         │       │
-      P12 Pilot ◄────┴─────────┴─────────┴───────┘  (needs P03–P10)
-        │
-        ▼
-      P13 Module 2 ─► P14 Modules 0–1 ─► P15 Modules 3–5 ─► P18 Module 6 (+P17)
-        ─► P20 Modules 7, 11 (+P19) ─► P21 Module 8 ─► P23 Module 9 (+P22)
-        ─► P24 Module 10 ─► P25 Module 12 ─► P26 Module 13 (+P11)
-      P27 Proof and Study together (after P12, beside the module phases)
+Start at once, in parallel:
+  P00 Evidence      P01 Motion readiness      P28 Design prototype (owner approves)
+
+After P00:
+  P02 Foundations
+
+After P02 (all in parallel):
+  P03 jsrun ─► P04 Sandbox ─┐
+  P05 Browser + lab base ───┼─► P29 Live probes
+                            └─► P31 App preview (needs P04 and P05)
+  P16 NexoraDB 1 ─► P17 NexoraDB 2
+  P19 sim
+  P22 Git model
+  P06 Views (also needs P01, P28) ─► P07 Why and time
+                                 ─► P08 Player and site (also needs P28)
+                                       ─► P09 Ask and voice
+                                       ─► P10 Quality rig (needs P06, P08)
+                                 ─► P11 Project map
+  P30 Hub and presentation (needs P08, P28, P29)
+
+The pilot:
+  P12 Pilot (needs P03–P10), approved by the owner
+
+Then the modules, one after another (curriculum order):
+  P13 Module 2 ─► P14 Modules 0–1 (+P29) ─► P15 Modules 3–5
+  ─► P18 Module 6 (+P17) ─► P20 Modules 7, 11 (+P19) ─► P21 Module 8
+  ─► P23 Module 9 (+P22) ─► P24 Module 10 ─► P25 Module 12
+  ─► P26 Module 13 (+P11) ─► P32 Module 14 (+P31)
+
+Beside the modules, after the pilot:
+  P27 Teach it back, Proof page, Study together
 ```
 
-After P02, up to seven sessions can work at once: P03, P05, P06, P16, P19 and
-P22, then P04, P07, P08, P11 as their inputs land. **Lesson content is
+At the very start three sessions can work at once (P00, P01, P28). After P02,
+six more can (P03, P05, P06, P16, P19, P22), then P04, P07, P08, P11, P29,
+P30 and P31 as their inputs land. **Lesson content is
 written in curriculum order, one module after another** (the owner's rule),
 and only after the pilot's bar is approved.
 
@@ -97,15 +105,15 @@ For each module, in curriculum order:
 | [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | not started | — |
 | [P04](P04-sandbox.md) | Sandbox: the server framework, in the browser and in Node | P02, P03 | not started | — |
 | [P05](P05-browser-model.md) | Nexora Browser and the lab server base | P02 | not started | — |
-| [P06](P06-views.md) | The views kit: stage, step bar, Code pane, Wire, Server, Browser window | P01, P02 | not started | — |
+| [P06](P06-views.md) | The views kit: stage, step bar, Code pane, Wire, Server, Browser window | P01, P02, P28 | not started | — |
 | [P07](P07-why-time.md) | The Why chain, time travel, two worlds and knobs | P06 | not started | — |
-| [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06 | not started | — |
+| [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06, P28 | not started | — |
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | not started | — |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | not started | — |
 | [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |
 | [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10 | not started | — |
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12 | not started | — |
-| [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13 | not started | — |
+| [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29 | not started | — |
 | [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |
 | [P16](P16-nexoradb-1.md) | NexoraDB, stage 1: storage, B+tree, SQL, planner | P02 | not started | — |
 | [P17](P17-nexoradb-2.md) | NexoraDB, stage 2: transactions, row versions, isolation | P16 | not started | — |
@@ -118,4 +126,9 @@ For each module, in curriculum order:
 | [P24](P24-module-10.md) | Module 10: apps on devices | P23 | not started | — |
 | [P25](P25-module-12.md) | Module 12: building with AI, and the AI workbench | P24 | not started | — |
 | [P26](P26-module-13.md) | Module 13: designing and testing code | P25, P11 | not started | — |
+| [P32](P32-module-14.md) | Module 14: build anything, from an idea to a running product | P26, P31 | not started | — |
 | [P27](P27-proof-together.md) | Teach it back, the Proof page, and Study together | P12 | not started | — |
+| [P28](P28-design-prototype.md) | Design prototype: the look, approved before it is built | — | not started | — |
+| [P29](P29-live-probes.md) | Live probes: your own connection | P05 | not started | — |
+| [P30](P30-hub-and-presentation.md) | The hub, module pages, interview practice and the course on the site | P08, P28, P29 | not started | — |
+| [P31](P31-app-preview.md) | App preview and export | P04, P05 | not started | — |

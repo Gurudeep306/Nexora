@@ -1,0 +1,63 @@
+# P29 — Live probes: your own connection
+
+**Status:** not started. **Branch:** `claude/eng-p29-live-probes-<timestamp>`.
+**Pull request title:** `Engineering P29: Live probes: your own connection`.
+
+## Goal
+
+Build the lab's live probes (`ENGINES.md` §4, `FEATURES.md` B13): the iterative DNS resolver, the TLS hello reader and the timing endpoints, so learners see their own connection live.
+
+## Before you start
+
+- **Depends on:** P05 (Nexora Browser and the lab server base). Check their status in `phases/README.md`; do not start until each is done.
+- **Can run at the same time as:** P06, P07, P08, P11, P16, P19, P22.
+- **Read first:** `README.md`, `phases/README.md`, and:
+  - `ENGINES.md` §4
+  - `FEATURES.md` B13
+  - `RISKS.md` R13, R25
+  - spike S11's result
+
+## Contracts
+
+- **Provides:**
+  - `/lab/net/dns?name=` (a stream of real queries and answers)
+  - the TLS hello reader on its lab address
+  - `Timing-Allow-Origin` on lab endpoints
+  - events for the Wire view
+- **Uses:**
+  - C2
+  - the lab base (P05)
+
+Where a provider is not built yet, build against a fake that follows `CONTRACTS.md`.
+
+## Files
+
+- `src/engineering/lab-net.js`, `src/engineering/dns-message.js` (our DNS message parser and builder), `src/engineering/tls-hello.js` (our ClientHello parser)
+- deployment notes for the lab address (`docs/deploy/SERVER.md`)
+- `tests/engineering-lab-net*.test.js`
+
+## Steps
+
+1. DNS message parser and builder, tested against captured real messages.
+2. Iterative resolver from a root server, with validation, private-range refusal, rate limits and timeouts.
+3. ClientHello parser, tested against real hellos from Chromium, Firefox and WebKit (Playwright).
+4. The lab address that passes TLS connections to our code by server name; the owner's server step written click by click.
+5. Timing headers; the hub's live panel data endpoint.
+
+## Tests and checks
+
+- Parsers against real captured messages; resolver limits; a hello from each browser parsed field by field.
+- Always: `npm test`, `cd client && npx tsc -b`, `cd client && npx vite build`, `npm run engineering:check` (from P02 on), `node scripts/engineering/check-plan.mjs`, and the site crawl when pages changed.
+
+## Done when
+
+- All tests pass; on the real server the probes work, or the Model fallback of R25 is chosen and recorded.
+
+## Out of scope
+
+- The views (P06) and the hub (P30).
+
+## Hand-off
+
+- Set this phase to done in the status table in `phases/README.md`, with the pull request link.
+- Write any new risk or finding into `RISKS.md`; change the plan files first if the plan must change.

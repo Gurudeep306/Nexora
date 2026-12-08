@@ -48,6 +48,7 @@ client/src/engineering/
     sim/         the discrete-event simulator for scale and failure   (ours)
     git/         the Git object model                                 (ours)
     map/         the Project map: how a project's files connect       (ours, on web-tree-sitter)
+    preview/     the App preview frame and the project export         (ours)
   views/         Wire, Server, Data, Browser, System views and the Code pane (ours, drawn by Nexora Motion)
   lesson/        the lesson player: steps, predictions, checks, drill (ours)
   ask/           "Ask about this": the state snapshot sent to Guru     (ours)
@@ -57,7 +58,9 @@ client/src/engineering/
 
 Server side: `src/routes/engineering.js` (progress, checks, drill scoring,
 "Ask about this") and `src/engineering/lab.js` (the lab endpoints for cookies,
-caching and cross-origin lessons, also answering at `lab.nexoraguru.in`).
+caching and cross-origin lessons, also answering at `lab.nexoraguru.in`), and
+`src/engineering/lab-net.js`, `dns-message.js`, `tls-hello.js` (the live
+probes: our own iterative DNS resolver and TLS hello reader).
 The cross-site "other website" for CSRF and SameSite lessons is a static
 page on GitHub Pages, because only a different registrable domain counts as
 another site to a browser. Content: `content/engineering/`. Scripts:

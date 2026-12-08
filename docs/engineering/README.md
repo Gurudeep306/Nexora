@@ -22,6 +22,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
 | `PEDAGOGY.md` | The learning research behind the lesson design, and what each finding requires of every lesson |
 | `VISUALS.md` | The visual standard: research-based principles, one visual grammar for every view, motion, text, craft, and the seven ways we prove every frame is right |
+| `PRESENTATION.md` | How the course appears on the site: everything alive, the hub and its live panel, try before signing up, every page's purpose, and how the interface is proved outstanding |
 | `UX.md` | The screens on a computer and a phone, the Why chain and Project map panels, accessibility, scripts and speed budgets |
 | `FEATURES.md` | The signature features (the Why chain, time travel, two worlds, what-if knobs, the misconception map, detective cases), how the course stays alive for decades, and building with AI correctly |
 | `CURRICULUM.md` | Every module and every lesson: its question, what is seen, the interview questions |
@@ -31,20 +32,48 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
 | `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the Phase 0 spikes that measure the open ones |
 | `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
-| `phases/README.md` | **The 28 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P27-…`), each complete on its own |
+| `phases/README.md` | **The 33 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P32-…`), each complete on its own |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
 
 ## Size of the course
 
-14 modules (0–13), 111 lessons, about 25 minutes each with their views and
-practice: roughly 46 hours of study, plus the module detective cases and the
+15 modules (0–14), 123 lessons, about 25 minutes each with their views and
+practice: roughly 51 hours of study, plus the module detective cases and the
 system design capstones.
+
+## What this plan can and cannot promise
+
+No plan can promise that nothing will ever go wrong, and this one doesn't
+pretend to. What it does instead:
+
+- **Every risky assumption is measured before anything relies on it**
+  (phase P00: ten spikes, licences read at the source).
+- **Every engine is tested against the real thing** it imitates: real
+  browsers, real Postgres, real Git, real Node, the official test suites
+  (`RISKS.md` R18).
+- **Every part has a contract** (`CONTRACTS.md`), so parts built separately
+  fit together, and fakes let each be tested alone.
+- **Nothing reaches a learner without passing every gate**: the checker,
+  engine tests, screenshots, smoothness, accessibility, completeness and
+  correctness reviews, and the owner's approval of the pilot and the
+  designs (`LESSON-SPEC.md` §8, `PRESENTATION.md` §6).
+- **The course keeps checking itself** after launch (the weekly health job,
+  monthly re-checks, the differential suites), so a change in the world is
+  caught, not discovered by a learner.
+
+What can still go wrong, and how each is caught: a free AI provider changes
+its limits (the course works without AI, `RISKS.md` R9); a browser changes
+behaviour (the differential suite fails); the work takes longer than hoped
+(phases are independent, so it slows down rather than breaking); legal rules
+for minors (the owner's check before 13 May 2027, R15). Every new problem
+goes into `RISKS.md` first, then the plan changes.
 
 ## Where things stand
 
 - **The plan: waiting for the owner's approval.**
-- Nothing is built yet. After approval, the first phases are P00 (Evidence)
-  and P01 (Motion readiness), which can run at the same time. See
+- Nothing is built yet. After approval, the first phases are P00 (Evidence),
+  P01 (Motion readiness) and P28 (Design prototype), which can run at the
+  same time. See
   `phases/README.md` for the status of every phase.
 
 ## Rules that are never broken here

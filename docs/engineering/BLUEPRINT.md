@@ -50,6 +50,7 @@ Each is measured, never assumed:
 | **Design** a system and defend its trade-offs | Module 11 capstones in the chaos lab |
 | **Design code** that survives a change, and test it | Module 13: the change request and the machine-coding run |
 | **Direct AI and verify its work** | The AI check in every lesson, Module 12, the codebase challenge |
+| **Build a real product from an idea, by hand or with AI**, and run it on the internet | Module 14, the Build track: the same hidden checks judge either path |
 
 A learner's record of these becomes a **Proof page** they can share (phase
 P27): what they explained, predicted, fixed and designed. It records work done
@@ -62,13 +63,17 @@ on NexoraGuru; it does not certify who did it.
 1. **A real question first.** Every lesson opens with something the learner
    has seen and can't yet explain. ("Why does refreshing a payment page warn
    you before sending again?") Never "Today we learn POST".
-2. **Visible.** Every idea has a live view of the thing happening: the real
-   request with its real headers, the real rows, the real query plan, the real
-   order of events. Animations explain; they never decorate (site rule).
+2. **Visible and alive.** Every idea has a live view of the thing happening:
+   the real request with its real headers, the real rows, the real query plan,
+   the real order of events, computed at that moment from something running.
+   No video, no recorded animation, no fixed picture (`PRESENTATION.md` §1).
+   Animations explain; they never decorate (site rule).
 3. **Real, and honest about what is real.** Each view is labelled with one of:
    - **Live:** really running in your browser or on our lab server.
-   - **Recorded:** a real connection, recorded and replayed (for layers a
-     browser cannot show, such as DNS, TCP and TLS).
+   - **Recorded:** real traffic, recorded and replayed by our engine, used
+     only where nothing can be shown live (the raw bytes of a packet
+     capture). The learner's own DNS lookup, TLS hello and timings are shown
+     live instead (`FEATURES.md` B13).
    - **Model:** our teaching engine, built to show the inside of real systems
      faithfully, and tested against the real thing.
 4. **Predict → see → explain.** At key moments the learner predicts first,
@@ -132,3 +137,8 @@ on NexoraGuru; it does not certify who did it.
    13 May 2027, a site-wide check with a lawyer on age, parental consent and
    the education exemptions. Until then the course follows the privacy rules
    in R15.
+7. **Try before signing up** (`PRESENTATION.md` §4): may the hub, lesson
+   00-01 and the live connection lab be used without an account (passing
+   private mode, progress kept in the browser until sign-up)? Default: yes.
+8. **An "Engineering" item in the main navigation, and a default Dock pin for
+   new members.** Default: yes.

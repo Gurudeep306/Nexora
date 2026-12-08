@@ -343,6 +343,45 @@ learner's browser, never stored. Everything else is refused with a plain
 message. Uploading a folder from the learner's own computer needs no server
 at all.
 
+## R25. Live network probes on our own server — open (spike S11)
+
+**Risk.** The live DNS resolver and the TLS hello reader (`FEATURES.md` B13)
+need our server to send DNS queries over UDP and to read TLS connections in
+our own code before the usual web server does. Cloud networks sometimes block
+outgoing UDP to port 53, and putting our own code in front of TLS needs a
+separate address or port. Done carelessly, a resolver can also be abused.
+
+**Decision.** Spike S11 checks, on the real server, that outgoing DNS
+queries work and that a separate lab address can route TLS connections to
+our code (the web server passing the connection through unread, by its
+server name). The resolver only answers names the learner types, validates
+them, limits rate per learner, never follows into private address ranges,
+and sends nothing but ordinary queries. If either check fails, that part uses
+the Model view built from the standards, labelled, and the rest stays live.
+
+## R26. First-run experience and sign-up — open (owner's decision)
+
+**Finding.** Letting people learn before signing up raised Duolingo's daily
+active users by about 20% (a figure its executives reported); asking for
+sign-up first is cited as a common reason people leave.
+
+**Decision.** `PRESENTATION.md` §4: the hub and the first lesson work without
+an account, if the owner allows those paths through private mode
+(`BLUEPRINT.md` §6, decision 7).
+
+## R27. AI-written code is often unsafe — settled
+
+**Finding.** Veracode's 2025 study of over 100 models on 80 tasks found that
+models chose an insecure way to write the code in about 45% of tasks, and
+failed against cross-site scripting in 86% of the relevant ones, with newer
+and larger models no better (vendor research on curated tasks, not real
+codebases).
+
+**Decision.** Every "with AI" step in the course runs the security checklist
+and the hidden security checks before the learner may accept AI code; the
+AI check in every lesson often uses exactly these failures (`FEATURES.md`,
+Parts C and E).
+
 ---
 
 ## The spikes of phase P00 (each answers a risk with numbers)
@@ -359,6 +398,7 @@ at all.
 | S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile |
 | S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers |
 | S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` |
+| S11 | On the real server: outgoing DNS queries to a root server, and a lab address whose TLS connections reach our own code (`RISKS.md` R25) | Both work, or the Model fallback is chosen |
 
 ## Sources for these findings
 
@@ -386,6 +426,10 @@ at all.
   https://sqlite.org/sqllogictest/doc/tip/COPYRIGHT.md
 - RFC 8721 (quoting IETF documents): https://rfc-editor.org/rfc/rfc8721
 - Mobile performance: https://engineering.linkedin.com/blog/2018/03/linkedin-lite--a-lightweight-mobile-web-experience
+- Duolingo delayed sign-up: https://taplytics.com/blog/duolingo-ab-test-onboarding
+- Veracode 2025 GenAI Code Security Report:
+  https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/
+- Resource Timing: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/domainLookupStart
 - SVG vs canvas reports: https://www.yworks.com/blog/svg-canvas-webgl,
   https://apexcharts.com/blog/svg-vs-canvas-charts
 - PGlite's single-transaction design: https://github.com/electric-sql/pglite/issues/323

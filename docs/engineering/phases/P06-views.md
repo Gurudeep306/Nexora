@@ -5,11 +5,11 @@
 
 ## Goal
 
-Build the stage and the first views to the visual standard, driven by fixture event logs, so they don't wait for the engines.
+Build the stage and the first views to the visual standard and the approved design prototype (P28), driven by fixture event logs, so they don't wait for the engines.
 
 ## Before you start
 
-- **Depends on:** P01 (Motion readiness), P02 (Foundations: contracts, content format, checker). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P01 (Motion readiness), P02 (Foundations: contracts, content format, checker), P28 (Design prototype: the look, approved before it is built). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P03, P04, P05, P11, P16, P19, P22.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `VISUALS.md` (all)

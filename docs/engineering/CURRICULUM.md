@@ -29,9 +29,9 @@ every later module zooms into.
 
 | Id | Question | You see | Interview |
 |---|---|---|---|
-| 00-01 | What happens between pressing Enter and seeing a page? | The whole path for a real visit to nexoraguru.in, with each hop timed (Recorded and Live) | "What happens when you type a URL" |
+| 00-01 | What happens between pressing Enter and seeing a page? | Your own visit to this page, followed hop by hop with your real timings (Live) | "What happens when you type a URL" |
 | 00-02 | Why is one page made of 60 requests? | The page's real request waterfall, what each file is for (Live) | Critical path, render-blocking |
-| 00-03 | Where does the time go? | The same visit on a fast and a slow connection; a bar of where each millisecond went (Recorded) | Latency vs bandwidth, the latency numbers |
+| 00-03 | Where does the time go? | Your own requests' timings, then the same request on a simulated slow connection beside it; where each millisecond went (Live and Model) | Latency vs bandwidth, the latency numbers |
 | 00-04 | What happens when you press a button that saves something? | A save followed from tap to database row and back (Live, sandbox) | Request lifecycle overview |
 | 00-05 | How do a project's files work together? | The shop's Project map: its layers, what imports what, and one request lighting up the files and functions it passes through; the same shop as one file vs split into layers (Live) | Project structure, separation of concerns, layered architecture, "walk me through your project" |
 
@@ -42,10 +42,10 @@ what it costs.
 
 | Id | Question | You see | Interview |
 |---|---|---|---|
-| 01-01 | How does your computer find nexoraguru.in? | A DNS lookup: the resolver, root, TLD and authoritative servers, caching and TTL (Recorded) | How DNS works, TTL, A vs CNAME |
+| 01-01 | How does your computer find nexoraguru.in? | Your own DNS lookup, done live by our lab step by step: root, top-level-domain and authoritative servers, caching and TTL (Live) | How DNS works, TTL, A vs CNAME |
 | 01-02 | What is an IP address and a port, really? | Packets with their addresses, NAT at home, ports on one server (Model) | IP, ports, NAT, public vs private |
 | 01-03 | Why does a connection start with a handshake? | The TCP three-way handshake, sequence numbers, a lost packet and its retransmission (Recorded and Model) | TCP handshake, reliability, TCP vs UDP |
-| 01-04 | Why can't the café Wi-Fi read your password? | The TLS 1.3 handshake step by step, what each message proves, the certificate chain (Recorded, decrypted with our own keys) | HTTPS, TLS handshake, certificates |
+| 01-04 | Why can't the café Wi-Fi read your password? | Your own browser's TLS hello, read live by our lab, then the whole TLS 1.3 handshake step by step with what each message proves and the certificate chain (Live; the encrypted packets themselves Recorded) | HTTPS, TLS handshake, certificates |
 | 01-05 | Why did HTTP need versions 2 and 3? | The same page over HTTP/1.1, 2 and 3: connections, multiplexing, head-of-line blocking (Recorded and Model) | HTTP/1.1 vs 2 vs 3, QUIC |
 | 01-06 | Why is a server in Mumbai faster for us? | Round trips across the world with real distances and the speed of light (Model) | Latency, CDNs, regions |
 
@@ -251,6 +251,29 @@ shows how many files and lines the change touches.
 | 13-09 | What is a mock, and when does it lie to you? | A test passing with a mock while the real service fails (Live) | Mocks, stubs, fakes |
 | 13-10 | Why does a test pass on your laptop and fail in CI? | Flaky tests from time, order and shared state, each made visible and fixed (Live) | Flaky tests, test isolation |
 | 13-11 | You're given someone else's codebase and one hour. Where do you start? | The codebase challenge (`FEATURES.md`, C4): read the map, find the bug, add the feature, with an AI assistant available (Live) | The 2026 "existing codebase with AI" round |
+
+## Module 14 — Build anything: from an idea to a running product
+
+**Purpose:** build a real product end to end, by hand or with AI, judged by
+the same checks either way (`FEATURES.md`, Part E). The learner's own
+product grows through the module and ends on the internet.
+
+| Id | Question | You see | Interview |
+|---|---|---|---|
+| 14-01 | How do you turn an idea into something buildable? | An idea becoming a spec: users, what they can do, what must never happen, acceptance tests (Live) | Requirements, user stories |
+| 14-02 | What data and API does the spec need? | The spec becoming tables and endpoints, checked against each requirement (Live, NexoraDB and the Sandbox) | Data modelling, API design |
+| 14-03 | Which tools should you build with? | The same feature in two stacks; what changes and what doesn't (Live) | Choosing a stack |
+| 14-04 | Build the server, by hand or with AI | The server built step by step either way, the hidden checks running (Live) | Backend structure |
+| 14-05 | Build the pages, by hand or with AI | Screens from the spec in the App preview, talking to the server; state, forms, errors (Live) | Frontend structure, state |
+| 14-06 | Is it safe? | The security checklist run on the product; a planted AI-style flaw found and fixed (Live) | OWASP basics in practice |
+| 14-07 | Will it still work tomorrow? | Tests guarding the spec; a change that breaks one (Live) | Testing strategy |
+| 14-08 | How do you put it on the internet for free? | Export, then deploy to a free host; what each free plan allows and forbids (Live, the learner's own deployment) | Deployment, hosting choices |
+| 14-09 | It's live. How do you know it works? | Logs, errors and uptime for the learner's product; a real bug found from them (Live) | Monitoring, debugging in production |
+| 14-10 | Users want a change. Now what? | A change request on the learner's own product, planned with the Project map (Live) | Maintaining software |
+| 14-11 | Can it be an app too? | The same product as an installable web app and a desktop app; NexoraGuru's desktop app as the case (Model) | PWA, packaging |
+| 14-12 | Capstone: your product | The learner's product, complete, with its spec, tests and Proof page entry (Live) | "Walk me through something you built" |
+
+---
 
 ## Foundations already on NexoraGuru
 

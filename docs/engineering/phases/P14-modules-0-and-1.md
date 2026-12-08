@@ -9,7 +9,7 @@ Write and publish Modules 0 and 1 to the approved bar, following the module proc
 
 ## Before you start
 
-- **Depends on:** P13 (Module 2: HTTP in depth (the rest)). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P13 (Module 2: HTTP in depth (the rest)), P29 (Live probes: your own connection). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P27, any engine phase whose dependencies are done.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `CURRICULUM.md`: the rows of Modules 0 and 1

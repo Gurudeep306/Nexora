@@ -165,6 +165,30 @@ replays exactly and can be compared with another (two worlds); and what the
 learner predicted, explained and fixed becomes their record. Our own
 features are checked against the field once a year (`RISKS.md`, R20).
 
+### 13. Your own connection, live
+
+Instead of showing someone else's recorded connection, the course shows the
+learner **their own**, as it happens:
+
+- **Timings:** the browser's Resource Timing API gives the real DNS, TCP,
+  TLS, waiting and download times of the learner's own requests to our lab
+  (which sends `Timing-Allow-Origin`, so the browser exposes them).
+- **DNS, step by step:** when the learner asks to look up a name, our lab
+  server resolves it **live, iteratively**: it asks a root server, then the
+  top-level-domain server, then the domain's own server, and streams every
+  real question and answer back, with timings. The learner's address is never
+  sent to anyone else; our server does the asking.
+- **Their browser's TLS hello:** a lab address terminates TLS in our own
+  code, reads the first message the learner's browser sent (its TLS versions,
+  cipher suites, key-share groups, ALPN protocols, server name) and shows it,
+  field by field, with what each means. Shown only to that learner, never
+  stored.
+- **What was negotiated:** the TLS and HTTP versions actually used.
+
+Recorded traffic is kept only for what a browser and our server can't see
+(the raw bytes of a full packet capture), labelled as such (`ENGINES.md` §4;
+`RISKS.md` R25).
+
 ## Part C — Building with AI, correctly
 
 Most code is now written with AI, and most people hand the whole job to it.
@@ -258,6 +282,47 @@ model session, step by step.
 - Only free providers. AI-written material is labelled.
 - AI output is never used as training data for our own models
   (`docs/voice/TRAINING.md`).
+
+## Part E — Build anything, from scratch, with or without AI
+
+Building a website or an app is now "one chat away", and many people do it
+with prompts alone. That gets a demo; it doesn't get a product that is
+correct, safe and maintainable, and it leaves the builder unable to fix what
+breaks. Studies of AI-written code back this up: in Veracode's 2025 tests of
+over 100 models, the model chose an insecure way of writing the code in about
+45% of tasks, and failed to prevent cross-site scripting in 86% of the
+relevant ones. The Build track teaches the learner to build a real product
+end to end **either way**, and to own the result.
+
+**Two paths, one standard.** Every step of the build can be done:
+
+- **By hand:** guided steps, starter files, the views showing what the code
+  does.
+- **With AI:** the learner writes the spec and the prompt, the AI drafts,
+  and the learner verifies with the Project map, the views, the tests and the
+  security checklist before accepting anything.
+
+**The same hidden checks judge both paths**, so neither is a shortcut. A
+learner can switch path at any step.
+
+**The method taught** (current practice, often called spec-driven
+development): a written spec per feature; tests as its acceptance criteria;
+generate or write the code; run the deterministic checks (tests, types,
+lint, security scan) as the final safety net; review the diff; only then
+accept. The security checklist names the failures AI makes most (escaping
+output, parameterised queries, secrets, authorisation on every route).
+
+**What the learner builds:** their own product, from an idea to a running
+site with a server, a database, sign-in, tests and monitoring, inside the
+course's tools (the Sandbox for the server, NexoraDB or real Postgres for
+data, the App preview for the pages, `ENGINES.md` §9), then **exported** as a
+normal project and **put on the internet for free** (Module 14, 14-08), with
+the free hosts' real limits and terms explained honestly (for example, some
+free plans forbid commercial use).
+
+**AI tools, honestly:** the course teaches the workflow, which works with any
+assistant; inside the course it uses the site's free providers. Paid tools
+are named only as facts about the field, never as requirements.
 
 ## Part D — Working with the rest of NexoraGuru
 

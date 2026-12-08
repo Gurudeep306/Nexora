@@ -219,6 +219,8 @@ Fails the build when any of these is false:
    misconception map), and every misconception id exists in
    `content/engineering/misconceptions/en.json` (each with a one-line
    statement of the wrong idea, translated like the glossary).
+11. No pre-rendered media in `content/engineering/` (video, GIF, Lottie,
+   animated SVG): every picture is computed live (`PRESENTATION.md` §1).
 
 ## 7. The authoring workflow (how each lesson is made)
 

@@ -1,6 +1,6 @@
 # Nexora Engineering — the engines we build
 
-Eight engines, each built once and used by many lessons. For each: what it is
+Nine engines and tools, each built once and used by many lessons. For each: what it is
 for, its interface, what it reports to the views, its limits, how it is
 tested, and its honesty label (`BLUEPRINT.md`, rule 3).
 
@@ -226,12 +226,25 @@ result, labelled Live.
 
 ---
 
-## 4. The wire recorder and player
+## 4. Wire: live probes, the recorder and the player
 
 **For:** Modules 0 and 1, and parts of 2 and 5.
 
 **What it is:**
 
+- **Live probes** (on the lab server, `src/engineering/lab-net.js`), so
+  learners see their own connection (`FEATURES.md` B13):
+  - an **iterative DNS resolver** of our own: it sends real queries over UDP
+    to a root server, follows the referrals to the top-level-domain and
+    authoritative servers, and streams each question and answer (parsed by
+    our own DNS message parser) with its timing; names are validated, queries
+    rate-limited, and nothing is cached across learners;
+  - a **TLS hello reader**: a lab address whose connections reach our own
+    code first; it reads the browser's first TLS message (the ClientHello)
+    and parses it with our own parser (versions, cipher suites, groups,
+    ALPN, server name), then completes the handshake normally;
+  - **timings** from the learner's browser (Resource Timing), allowed by the
+    lab's `Timing-Allow-Origin` header.
 - **Recorder** (`scripts/engineering/record-wire.mjs`, run in a GitHub
   Actions job on Linux): it makes real connections (DNS lookups, a TCP
   connection, a TLS 1.3 handshake, HTTP/1.1, HTTP/2 and HTTP/3 requests to
@@ -256,7 +269,8 @@ decryption.
 lesson uses exists; the recorder runs monthly to catch protocol changes (and
 opens a pull request when a recording changes).
 
-**Label:** Recorded ("a real connection, recorded on <date>").
+**Label:** Live for the probes; Recorded ("a real connection, recorded on
+<date>") for packet captures.
 
 ---
 
@@ -389,7 +403,26 @@ fixtures; the live flow for the shop matched against the Sandbox's events.
 
 **Label:** Live (read from the real files; the flow from the real run).
 
-## 9. The views (not engines, but built the same way)
+## 9. App preview and export
+
+**For:** Module 14 and the labs, where learners build pages.
+
+**What it is:** the learner's pages (HTML, CSS, JavaScript) run in a
+sandboxed frame with scripts allowed but **no shared origin** (`sandbox`
+without `allow-same-origin`), so they can't touch the site. Their `fetch`
+calls to their own API are passed by message to the Nexora Browser model,
+which sends them to the learner's Sandbox server, so the Wire, Server and
+Data views show the whole product working together. **Export** downloads the
+project as a normal folder (pages, server, a copy of `nexora:server` as a
+plain Node file, a database schema, tests, a README with run and deploy
+steps) that runs with Node on the learner's own computer.
+
+**Tests:** a fixture product runs identically in the preview and exported
+under Node; the frame cannot read the site's storage or cookies.
+
+**Label:** Live.
+
+## 10. The views (not engines, but built the same way)
 
 Each view follows the visual standard (`VISUALS.md`). Each view takes engine events and produces a Nexora Motion scene. **Drawing
 budget:** Motion (SVG) draws scenes with up to about 200 moving items; busier
