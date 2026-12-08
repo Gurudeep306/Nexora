@@ -188,7 +188,7 @@ export function AdminShell({
           <button type="button" className="ac-icon-btn ac-only-phone" onClick={() => setMobile(true)} aria-label="Open admin sections">
             <Menu className="size-4" aria-hidden="true" />
           </button>
-          <nav aria-label="Breadcrumb" className="ac-crumbs">
+          <nav aria-label="Admin breadcrumb" className="ac-crumbs">
             <ol>
               <li>Admin</li>
               {group && <li>{group.label}</li>}
