@@ -5,7 +5,7 @@ was decided. When a new risk is found, add it here first, then change the
 plan. Nothing here is deleted; a risk that is settled stays, marked settled,
 so later sessions know why the plan is the way it is.
 
-Status: **open** (needs a Phase 0 spike or more evidence), **settled**
+Status: **open** (needs a spike in phase P00 or more evidence), **settled**
 (decided, and the plan changed), **watch** (accepted, with a check that
 catches it if it gets worse).
 
@@ -39,7 +39,7 @@ repeating an unsafe request; RFC 9110, §9.2.1) and is the same for everyone.
 "**Try it in your real browser**" opens the shop on the lab server in a new
 tab (top level, not a frame), where the learner sees their own browser's
 real dialog. The lesson says plainly that browsers differ in some cases and
-shows how. Phase 0 records each major browser's real behaviour (spike S6) so
+shows how. Phase P00 records each major browser's real behaviour (spike S6) so
 the lesson's statements are exact.
 
 ## R3. Service Workers in the desktop app — settled
@@ -144,7 +144,7 @@ that code could try to give the AI instructions.
 
 **Decision.** The snapshot is sent as data, clearly fenced, and Guru's
 instructions say code is never an instruction. A test plants such a comment
-and checks nothing changes (`BUILD-PLAN.md`, 1.11).
+and checks nothing changes (phase P09).
 
 ## R11. The model browser drifting from real browsers — watch
 
@@ -323,14 +323,29 @@ measured text, geometry tests), but: it trims long labels with an ellipsis
 check where each transition starts and lands, not the frames in between; and
 the site's own animation audit still lists open arrow, text and label issues.
 
-**Decision.** Phase 1 begins with step 1.0, Motion readiness: wrapping labels,
+**Decision.** Phase P01, Motion readiness, comes before any engineering
+view: wrapping labels,
 mid-transition tests, stability tests, a pseudo-language long-label test, and
 the open audit issues fixed for every primitive this course reuses
 (`VISUALS.md` §4 and §6). No engineering view is built until it passes.
 
+## R24. Fetching a learner's public repository from our server — settled
+
+**Risk.** "Your own project" can fetch a public repository by address. A
+server that fetches any address it is given can be abused to reach internal
+services or to download huge files (server-side request forgery).
+
+**Decision.** Only `https://github.com/<owner>/<repo>` addresses are
+accepted, fetched only from GitHub's own archive host, with no redirects
+followed to anywhere else; a size limit (20 MB compressed), a time limit
+(20 s), a per-learner daily limit, and the archive streamed straight to the
+learner's browser, never stored. Everything else is refused with a plain
+message. Uploading a folder from the learner's own computer needs no server
+at all.
+
 ---
 
-## Phase 0 spikes (each answers a risk with numbers)
+## The spikes of phase P00 (each answers a risk with numbers)
 
 | Spike | Question | Pass |
 |---|---|---|

@@ -15,11 +15,12 @@ tested, and its honesty label (`BLUEPRINT.md`, rule 3).
   (`{ kind: 'mw.enter', name: 'auth' }`), never sentences. Words come from
   the lesson's language files (`LESSON-SPEC.md`, §5), so everything can be
   translated.
-- **Typed** in TypeScript with strict mode, using only syntax Node can strip
-  (no `enum`, no `namespace`), because the server tests import `.ts` files
-  directly (as `tests/gate-report.test.js` does). Written in `client/src/engineering/engines/<name>/`,
-  with unit tests in `tests/engineering-<name>*.test.js` (run by `npm test`
-  through the site's existing TypeScript test loader).
+- **Written to the code rules of `CONTRACTS.md` C1** (strict TypeScript with
+  erasable syntax only, explicit `.ts` import extensions, no DOM or clock in
+  engine cores), in `client/src/engineering/engines/<name>/`, with unit tests
+  in `tests/engineering-<name>*.test.js`. Node runs these TypeScript files
+  directly (its built-in type stripping), as `tests/gate-report.test.js`
+  already does with `report.ts`.
 - **Causes recorded.** Every event says what caused it (`cause`), so the Why
   chain can explain any event from the engine's own record, never a guess.
 - **Replayable.** A run can be saved as its seed, inputs and knob settings,
@@ -28,18 +29,8 @@ tested, and its honesty label (`BLUEPRINT.md`, rule 3).
 - **Stoppable.** Every run has a step limit and a time limit, and reports
   cleanly when it hits one (never freezes the page).
 
-The common event envelope:
-
-```ts
-interface EngineEvent {
-  seq: number          // 0, 1, 2… in order
-  t: number            // simulated time in microseconds (engines with time) or step number
-  kind: string         // e.g. 'http.request', 'mw.enter', 'db.page.read'
-  at?: CodeRef         // { file, line, col } when code caused it
-  data: Record<string, unknown>  // values only, never prose
-  cause?: { event?: number, line?: CodeRef, rule?: string }  // why it happened: an earlier event, a code line, or a rule id (with its source). Feeds the Why chain (FEATURES.md, B1)
-}
-```
+The event, cause, run record and engine interfaces are defined once, in
+`CONTRACTS.md` C2. Every engine implements `Engine` from there.
 
 ---
 
@@ -58,23 +49,28 @@ No Service Worker is involved (`RISKS.md`, R1 and R3).
 **Interface:**
 
 ```ts
-const app = await Sandbox.start({ appId: 'shop', files: { 'server.js': src }, seed: 1 })
-app.on('event', (e: EngineEvent) => …)        // live events for the views
-await app.reset()                              // back to the starting state
-await app.setFile('server.js', newSrc)         // the learner's edit
+const app = await Sandbox.app({ files: { 'server.js': src, 'pages.js': …, 'catalog.js': … }, entry: 'server.js', seed: 1 })
+app.handler            // a SiteHandler (CONTRACTS.md C3) the Browser model sends requests to
+app.events()           // the server-side events (an Engine, C2)
+await app.setFile('server.js', newSrc)   // the learner's edit
 app.stop()
 ```
 
 **Lesson server code** uses our framework, written like ordinary server code:
 
 ```js
+import { server, store } from 'nexora:server'
 const app = server()
+const orders = store('orders')
 app.use(logRequests)
 app.post('/orders', requireLogin, (req, res) => {
-  const order = db.orders.insert({ item: req.body.item })
+  const order = orders.insert({ item: req.body.item })
   res.status(303).header('Location', `/orders/${order.id}`).send()
 })
+export default app
 ```
+
+The full API is `CONTRACTS.md` C4.
 
 **Events:** `http.request` (the full request as received), `route.match`,
 `mw.enter` / `mw.exit` (each middleware, with time), `handler.enter`,
@@ -133,6 +129,11 @@ shows each decision:
 - **Origins and CORS:** several simulated sites in one lesson; the Fetch
   standard's CORS checks, including the preflight, with the reason for every
   block.
+- **The page:** the model keeps the HTML each response produced and finds
+  its links and forms, which become the learner's possible actions. The
+  Browser window view shows the page in a sandboxed `<iframe srcdoc>` with
+  scripts turned off, so no page can run code; the model, not the frame,
+  follows links and submits forms.
 
 **Where real browsers differ** from each other or from the standard (as with
 reload inside a frame, `RISKS.md` R2), the model follows the standard, and
@@ -183,6 +184,10 @@ following how PostgreSQL works:
 - **Transactions:** a write-ahead log, commit, rollback, crash and recovery.
 - **Isolation levels:** Read Committed, Repeatable Read and Serializable, with
   row locks and waits; two or more sessions really overlap, step by step.
+  Serializable follows PostgreSQL's serializable snapshot isolation (it
+  detects dangerous read-write patterns and aborts one transaction); any
+  simplification is written in the engine's notes and shown to learners in
+  an "In depth" section.
 - **SQL subset:** CREATE TABLE and INDEX, INSERT, SELECT (WHERE, ORDER BY,
   LIMIT, JOIN, GROUP BY with common aggregates), UPDATE, DELETE, BEGIN,
   COMMIT, ROLLBACK, SET TRANSACTION ISOLATION LEVEL, EXPLAIN.
@@ -230,7 +235,8 @@ result, labelled Live.
 - **Recorder** (`scripts/engineering/record-wire.mjs`, run in a GitHub
   Actions job on Linux): it makes real connections (DNS lookups, a TCP
   connection, a TLS 1.3 handshake, HTTP/1.1, HTTP/2 and HTTP/3 requests to
-  nexoraguru.in and to public test hosts). It captures them with `tshark`,
+  nexoraguru.in for what our server supports, and to public test hosts for
+  the rest). It captures them with `tshark`,
   writes TLS session keys with `SSLKEYLOGFILE` so the handshake can be
   decrypted, and turns the dissection (`tshark -T json`) into our recording
   format.
@@ -268,7 +274,10 @@ read out in batches, because each crossing between the engine and the page is
 costly. `Date`, `Math.random` and timers are replaced by seeded versions, so
 every run replays exactly (`RISKS.md`, R5). Our own small host provides the
 event loop (task queue, microtask queue, timers) **inside** the engine, so
-every scheduling step is visible and deterministic.
+every scheduling step is visible and deterministic. A module loader serves
+the lesson's own files by name (`import { pages } from './pages.js'`) and the
+host modules other engines register (`nexora:server`), so multi-file projects
+run unchanged.
 
 **Interface:**
 
@@ -385,8 +394,8 @@ fixtures; the live flow for the shop matched against the Sandbox's events.
 Each view follows the visual standard (`VISUALS.md`). Each view takes engine events and produces a Nexora Motion scene. **Drawing
 budget:** Motion (SVG) draws scenes with up to about 200 moving items; busier
 scenes (the chaos lab's traffic) draw flows on a canvas layer with counts and
-rates, never one element per request. The exact limit is measured in Phase 0
-(`RISKS.md`, R6). Every view
+rates, never one element per request. The exact limit is measured in
+spike S5 (`RISKS.md`, R6). Every view
 also provides:
 
 - **A readable step list:** the same events as text (translated), for screen
@@ -394,16 +403,17 @@ also provides:
 - **A phone layout:** defined per view (lanes stacked, one panel at a time,
   swipe between them), checked at 360 px. A view without one is not done.
 
- New Motion
-kinds are added to the library (`client/src/motion/`) with geometry tests, as
-`AGENTS.md` requires. Every label is a message id, never literal text.
+New Motion kinds are added to the library (`client/src/motion/`) with
+geometry tests, as `AGENTS.md` requires. Every label is a message id, never
+literal text. Views follow `CONTRACTS.md` C5.
 
 | View | Motion kinds added | Draws |
 |---|---|---|
 | Wire | `m.wire` | Lanes for client, proxies and servers; messages as arrows with their fields; timing ruler |
 | Server | `m.pipeline` | The request travelling through the middleware chain to the handler and back |
 | Data | `m.pages`, `m.btree`, `m.plan`, `m.txlanes` | Pages and rows, the index walk, the plan tree, transactions on parallel lanes |
-| Browser | `m.eventloop`, `m.render` | Stack and queues; the rendering steps |
+| Browser window | (React, with Motion for the panels' changes) | The Nexora Browser: address bar, page (sandboxed frame), history, cookie jar and cache panels, and the decision behind each request |
+| Runtime | `m.eventloop`, `m.render` | Module 8: the call stack and queues; the rendering steps |
 | System | `m.system` | Parts and links with live traffic and samples |
 | Project map | `m.filemap` | Files as boxes grouped by layer, import arrows, cross-file calls lighting up in order with their values |
 | Code pane | (React, not Motion) | The code with lines linked to events, both ways |

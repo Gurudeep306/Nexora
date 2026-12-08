@@ -20,9 +20,10 @@ Why this purpose:
   - How does an index make a query fast?
   - What does a JWT protect, and what doesn't it?
 - Today this knowledge is scattered across specifications, blog posts,
-  videos and interview lists, mostly as text and still pictures. No platform
-  lets you **watch it happen on real software, change it, break it, and prove
-  you understood it.**
+  videos and interview lists, mostly as text and still pictures. Some tools
+  simulate parts of it (`FEATURES.md` B12), but we found none that lets you
+  **watch it happen on real software end to end, change it, break it, and
+  prove you understood it.**
 
 What it is not: a syntax course, an HTML/CSS course, a video library, or a
 list of questions to memorise.
@@ -47,9 +48,12 @@ Each is measured, never assumed:
 | **Find the cause** of a failure from its symptoms | Incident cases (Module 9 and inside modules) |
 | **Answer** the standard interview questions with reasons | The interview drill at the end of every lesson |
 | **Design** a system and defend its trade-offs | Module 11 capstones in the chaos lab |
+| **Design code** that survives a change, and test it | Module 13: the change request and the machine-coding run |
+| **Direct AI and verify its work** | The AI check in every lesson, Module 12, the codebase challenge |
 
-A learner's record of these becomes a **Proof page** they can share
-(Phase 7): what they explained, predicted, fixed and designed.
+A learner's record of these becomes a **Proof page** they can share (phase
+P27): what they explained, predicted, fixed and designed. It records work done
+on NexoraGuru; it does not certify who did it.
 
 ## 4. The ten rules every lesson follows
 
@@ -81,7 +85,8 @@ A learner's record of these becomes a **Proof page** they can share
    official documentation), cited at the point of use. No other course's text,
    diagrams or structure.
 8. **Earned, not ticked.** A lesson is done only after its predictions, its
-   check and its interview drill (the site's rule for notes lessons).
+   AI check, its check and its interview drill (the site's rule for notes
+   lessons).
 9. **Interview-ready.** Every lesson ends with the real interview questions on
    its topic, answered by pointing at what the learner just saw.
 10. **The site's look and speed rules apply** (`AGENTS.md`): the calm look,
@@ -95,14 +100,15 @@ A learner's record of these becomes a **Proof page** they can share
   `/courses/engineering/<id>-<slug>` (for example
   `/courses/engineering/02-01-refresh-warning`).
 - Lessons open in the site's one **reader** (lesson list left, "On this page"
-  right) with the lesson's views in the reading column, breaking out to the
-  wide width (`--nr-wide`).
+  right) with the lesson's stage in the reading column, breaking out to the
+  wide width (`--nr-wide`). Their routes are added to `isReaderRoute`, so
+  they use the whole window with no Dock, like other reading pages.
 - The interview drills are also gathered on one practice page,
   `/courses/engineering/interview`.
 - It appears in Explore (`pages/explore/features.ts`) and the lesson search
   index (`lib/lessonSearch.ts`).
 
-(The owner may change the name and place before Phase 1; see §6.)
+(The owner may change the name and place before phase P02; see §6.)
 
 ## 6. Decisions for the owner (defaults used until answered)
 
@@ -121,4 +127,8 @@ A learner's record of these becomes a **Proof page** they can share
      (CSRF, SameSite cookies). Browsers treat `github.io` addresses as
      separate sites, which a subdomain of ours can never be. Free; the owner
      turns GitHub Pages on for one repository.
-   Exact steps for both are in `BUILD-PLAN.md`, step 3.3.
+   Exact steps for both are written in phase P13's first pull request.
+6. **Children's data under India's DPDP law** (`RISKS.md` R15): before
+   13 May 2027, a site-wide check with a lawyer on age, parental consent and
+   the education exemptions. Until then the course follows the privacy rules
+   in R15.

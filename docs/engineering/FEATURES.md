@@ -14,8 +14,9 @@ and why. So:
    model, consensus). A framework or product appears only as a case study, in
    an "In depth" section, never as the lesson's subject.
 2. **Every fact carries its source and a "last verified" date.** When a
-   standard is replaced (as RFC 7231 was by RFC 9110), the checker finds every
-   lesson that cites the old one.
+   standard is replaced (as RFC 7231 was by RFC 9110), it is added to
+   `content/engineering/superseded.json`, and the checker lists every lesson
+   that still cites the old one.
 3. **The course checks itself.** Scheduled jobs:
    - re-record the network recordings monthly and open a pull request when a
      protocol's behaviour changes;
@@ -90,7 +91,9 @@ review).
 
 The learner pastes or writes their own server handler, SQL or async code
 into the Sandbox, NexoraDB or jsrun, and every view, the Why chain and the
-knobs work on it just as on the lesson's code. This turns the course into a
+knobs work on it just as on the lesson's code. SQL outside NexoraDB's subset
+is named clearly and can still be run on real Postgres (PGlite), without the
+inside views. This turns the course into a
 tool they keep using at work.
 
 ### 7. Teach it back
@@ -134,7 +137,8 @@ work:
   file, and split into layers). The same request runs on both; the learner
   sees why the split version is easier to change and test, and what it costs.
 - **Your own project:** upload a project folder (or a public repository
-  address, fetched by our server within a size limit) and get its map, its
+  address on GitHub, fetched by our server within the limits of `RISKS.md`
+  R24) and get its map, its
   layers and its impact answers. The files are read **in the learner's own
   browser** and never stored on our server; a repository fetched by address
   is passed through, not kept. Nothing from it is sent to an AI unless the
@@ -229,7 +233,7 @@ A full module (in `CURRICULUM.md`), with the same standard as every other:
 | 12-09 | AI agents: what happens when AI runs commands itself? | An agent's steps and tool calls shown; where to put limits and approvals (Model, using Hive as a real case) |
 | 12-10 | When should you not use AI? | Cases where it costs more than it saves: security-critical code, unfamiliar systems you can't verify, licensing questions (Model) |
 
-### 5. The codebase challenge
+### 4. The codebase challenge
 
 A 2026 interview format hands the candidate an unfamiliar multi-file
 codebase and an AI assistant, and asks them to read it, fix a bug, add a
@@ -245,7 +249,7 @@ feature and speed something up. The codebase challenge is that, as practice:
 Each challenge ends with a replay of the learner's own session next to a
 model session, step by step.
 
-### 4. Rules for AI inside this course
+### 5. Rules for AI inside this course
 
 - AI never replaces a lesson's text, view or check. The lesson is complete
   without it.

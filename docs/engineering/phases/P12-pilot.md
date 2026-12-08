@@ -1,0 +1,59 @@
+# P12 — The pilot lesson (owner approval required)
+
+**Status:** not started. **Branch:** `claude/eng-p12-pilot-<timestamp>`.
+**Pull request title:** `Engineering P12: The pilot lesson (owner approval required)`.
+
+## Goal
+
+Build lesson 02-01 to the full standard and have the owner approve the bar for every later lesson.
+
+## Before you start
+
+- **Depends on:** P03 (jsrun: JavaScript with every step recorded), P04 (Sandbox: the server framework, in the browser and in Node), P05 (Nexora Browser and the lab server base), P06 (The views kit: stage, step bar, Code pane, Wire, Server, Browser window), P07 (The Why chain, time travel, two worlds and knobs), P08 (The lesson player, progress API and the course on the site), P09 ("Ask about this" and voice), P10 (The quality rig and the lesson studio). Check their status in `phases/README.md`; do not start until each is done.
+- **Can run at the same time as:** P11, P16, P19, P22.
+- **Read first:** `README.md`, `phases/README.md`, and:
+  - `lessons/02-http/01-refresh-warning.md` (all)
+  - `LESSON-SPEC.md` (all)
+  - `PEDAGOGY.md`, `VISUALS.md`
+
+## Contracts
+
+- **Provides:**
+  - The shop app (used by later lessons)
+  - Lesson 02-01, published
+- **Uses:**
+  - every engine and view it needs
+
+Where a provider is not built yet, build against a fake that follows `CONTRACTS.md`.
+
+## Files
+
+- `content/engineering/apps/shop/` (server files, `pages.js`, `catalog.js`, tests)
+- `content/engineering/02-http/01-refresh-warning/`
+- the lab copy of the shop for the real-browser step
+
+## Steps
+
+1. Build the shop: cart, orders, pay, the PRG and idempotency-key versions, the network-drop knob.
+2. Build the lesson from the pilot document; resolve its review notes (S6 wording, RFC sections, draft status, the real AI check generated with a free model).
+3. Pass every gate in `LESSON-SPEC.md` §8.
+4. The owner tries it on the website, on a phone and in the desktop app.
+
+## Tests and checks
+
+- All of `LESSON-SPEC.md` §8.
+- Always: `npm test`, `cd client && npx tsc -b`, `cd client && npx vite build`, `npm run engineering:check` (from P02 on), `node scripts/engineering/check-plan.mjs`, and the site crawl when pages changed.
+
+## Done when
+
+- The owner approves the bar, or their changes are written into `LESSON-SPEC.md` and applied before anything else.
+
+## Out of scope
+
+- Other lessons.
+
+## Hand-off
+
+- Record any change to the bar in `LESSON-SPEC.md`.
+- Set this phase to done in the status table in `phases/README.md`, with the pull request link.
+- Write any new risk or finding into `RISKS.md`; change the plan files first if the plan must change.

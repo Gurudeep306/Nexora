@@ -52,9 +52,13 @@ How the completeness stays easy to read:
 | **AI check** | Trust, but verify | An AI-written answer or code on this topic with a real, typical mistake; the learner finds it; the engine proves it by running it; the corrected version and the prompt that would have avoided it (`FEATURES.md`, Part C) |
 | **Mistakes** | Unlearn the wrong ideas | The common misconceptions, each stated and corrected |
 | **Check** | Prove it | 5–8 questions about what was seen and explained, each with the reason for every option |
-| **Expert form** | Respect what they know | The same lesson with the worked steps folded, for learners who passed the module's placement check (`PEDAGOGY.md` §4); predictions, Break it, AI check, check and drill stay |
 | **Interview drill** | Say it | The real interview questions; the learner answers in their own words (Explain-back), then sees a complete model answer |
 | **Sources** | Trust it | The standards and documents used, with section numbers |
+
+**Expert form.** Learners who passed the module's placement check get each
+lesson with the worked steps folded (`PEDAGOGY.md` §4); predictions, Break
+it, AI check, check and drill stay. No extra writing is needed: the player
+folds the Explain sections marked `worked` in `lesson.json`.
 
 A lesson is done (`BLUEPRINT.md`, rule 8) when the learner has made every
 prediction, answered the AI check and the check, and given an Explain-back
@@ -86,7 +90,8 @@ has none, and its schema is `scripts/engineering/lesson.schema.json`).
   "minutes": 25,                       // honest estimate including Explore
   "labels": ["live"],                  // live | recorded | model
   "engines": { "sandbox": "1.0", "browser": "1.0" },   // engine versions this lesson was verified with (RISKS.md R22)
-  "code": ["code/server.js", "code/server-fixed.js"],
+  "code": ["code/server.js", "code/server-prg.js", "code/server-key.js"],   // walked line by line
+  "support": ["code/pages.js", "code/catalog.js"],   // part of the app, shown in the Project map, one line of purpose each
   "steps": [
     { "id": "question", "kind": "question" },
     { "id": "explore-1", "kind": "explore", "scene": "sendBoth" },
@@ -141,6 +146,7 @@ Block kinds:
   question or prediction `<id>.<option>` and `<id>.<option>.why`;
 - `ai-check.answer` and `ai-check.prompt`;
 - `line <file>:<n>`: one line of a code file;
+- `file <name>`: the purpose of a support file, in one line;
 - `label <key>`: words shown inside a view;
 - `indepth <id>`: a folded "In depth" section;
 - `drill <id>` and `drill <id>.model`;
@@ -194,9 +200,10 @@ Fails the build when any of these is false:
    known; every `scene` exists in `scenes.ts`.
 2. Every language file has exactly the block markers of `lesson.json` (and
    English has all of them).
-3. Every non-blank line of every code file has a `line` block in English,
+3. Every non-blank line of every `code` file has a `line` block in English,
    unless the same line appears in an earlier code file of the lesson and is
-   already explained there (the checker matches the text).
+   already explained there (the checker matches the text). Every `support`
+   file has a `file <name>` block: one line saying what it is for.
 4. Every prediction and check option has a `.why` block.
 5. Every drill question has a model answer.
 6. Every source id is cited at least once and has a URL; every citation in

@@ -69,8 +69,8 @@ Each is specified in `ENGINES.md`.
 
 | Engine | Why we build it | What was considered and rejected |
 |---|---|---|
-| **Nexora Sandbox**: a small HTTP server framework running in a Web Worker on jsrun | The learner must see every step inside the server (parsing, routing, each middleware, the handler, the response) with the code line lit. Only a runtime made for teaching exposes that |
-| **Nexora Browser**: a browser model (history, reload, forms, redirects, cookies, cache, CORS), shown as a small browser with its insides open | Real browsers hide these decisions, a page's own scripts can't set cookies on made-up responses (R1), and real browsers differ in places (R2). A visible model following the standards, tested against real browsers, teaches exactly; the lab server shows the learner's own browser for real | Routing lessons through a Service Worker (the original plan; dropped for R1–R3); browser devtools screenshots (not interactive, not ours) | **vivari / OpenContainer** (MIT, real Node in the browser): heavy, young, and they need the page to be cross-origin isolated (COOP/COEP headers), which breaks YouTube embeds and other parts of the site; their internals are not observable. **MSW** (MIT): built to fake answers in tests, not to run and show a server. Kept on the watch list for a later "real Node" lesson |
+| **Nexora Sandbox**: a small HTTP server framework (`nexora:server`, `CONTRACTS.md` C4) running in a Web Worker on jsrun, and the same framework in Node on the lab server | The learner must see every step inside the server (parsing, routing, each middleware, the handler, the response) with the code line lit. Only a runtime made for teaching exposes that | **vivari / OpenContainer** (MIT, real Node in the browser): heavy, young, and they need the page to be cross-origin isolated (COOP/COEP headers), which breaks YouTube embeds and other parts of the site; their internals are not observable. **MSW** (MIT): built to fake answers in tests, not to run and show a server. Kept on the watch list for a later "real Node" lesson |
+| **Nexora Browser**: a browser model (history, reload, forms, redirects, cookies, cache, CORS), shown as a small browser with its insides open | Real browsers hide these decisions, a page's own scripts can't set cookies on made-up responses (R1), and real browsers differ in places (R2). A visible model following the standards, tested against real browsers, teaches exactly; the lab server shows the learner's own browser for real | Routing lessons through a Service Worker (the original plan; dropped for R1–R3); browser devtools screenshots (not interactive, not ours) |
 | **NexoraDB**: a teaching database engine in TypeScript (pages, B+tree, row versions, write-ahead log, a SQL subset, a planner with EXPLAIN, locks, isolation levels) | No database that runs in a browser can run two overlapping transactions, so none can show isolation anomalies live. Production databases also hide their pages and versions. Ours shows everything, and is tested against real Postgres | **PGlite** (Apache-2.0): real Postgres, but one transaction at a time (its own design). We still use it, for real SQL and as the reference in tests (§4). **sql.js** (SQLite): same limit, different dialect |
 | **Wire recorder and player**: a script that records real DNS, TCP, TLS and HTTP/2/3 exchanges with `tshark`, decrypts TLS with our own session keys, and turns them into annotated JSON; and a player view | Browsers cannot show these layers, and no open tool explains a real handshake for teaching | Hand-drawn diagrams (not real); third-party illustrated handshakes (their content is not ours to copy) |
 | **jsrun**: our step recorder (instrumenting code with acorn and astring) on top of the QuickJS engine | Handler code, event-loop lessons and learners' own code must run safely (stoppable, no access to the page) and report every step | Running in the page's own JavaScript (unsafe, not stoppable); existing visualizers (toys, unclear licences); the site's server dry-run tracer (needs a server round trip per run; still used for other languages) |
@@ -85,13 +85,12 @@ Each is specified in `ENGINES.md`.
 |---|---|---|---|---|---|
 | A safe JavaScript engine for jsrun | **quickjs-emscripten** with `@jitl/quickjs-wasmfile-release-sync` (the plain build; never the asyncify build, `RISKS.md` R5) | 0.32.0 | MIT | Runs JavaScript inside WebAssembly: isolated from the page, can be stopped (interrupt handler), deterministic. Supports modern JavaScript (ES2023) | The page's own engine (unsafe, unstoppable); a Worker alone (no step control) |
 | Parsing and rewriting code for step recording | **acorn** and **astring** | 8.19.0, 1.9.0 | MIT | Small, standard ESTree output, fast; we write the instrumentation pass ourselves | Babel (much larger; we need one small pass) |
-| Code editor (exercises) | **CodeMirror 6** (`codemirror` plus `@codemirror/*`) | 6.0.2 (view 6.44.2) | MIT | Modular and small (tens of kB vs Monaco's megabytes), works with touch and screen readers, easy to add our line↔effect marks | **Monaco** (MIT; used elsewhere on the site): about 5 MB and weak on phones. The site keeps Monaco where it is; this course uses CodeMirror |
-| Code reading pane highlighting | **Shiki** (fine-grained bundle, highlighting at build time) | 4.6.1 | MIT | Exact VS Code-quality colours, done at build time, so no runtime cost | Highlighting at runtime (slower) |
+| The Code pane, for reading lesson code and editing your own | **CodeMirror 6** (`codemirror` plus `@codemirror/*`), read-only for lesson code and editable for exercises | 6.0.2 (view 6.44.2) | MIT | One component for reading and editing; modular and small (tens of kB vs Monaco's megabytes), works with touch and screen readers, its own highlighting, easy to add our line↔effect marks. (Shiki was considered for read-only highlighting and dropped: one component is simpler and covers both) | **Monaco** (MIT; used elsewhere on the site): about 5 MB and weak on phones. The site keeps Monaco where it is; this course uses CodeMirror |
 | Real Postgres for real-SQL lessons and as the test reference for NexoraDB | **@electric-sql/pglite** | 0.6.2 | Apache-2.0 | Real Postgres compiled to WebAssembly; real `EXPLAIN`; a few MB, loaded only in data lessons | sql.js (SQLite, a different dialect from what interviews assume) |
 | Python versions of snippets | **Pyodide** (already on the site, `learn/python`) | the site's version | MPL-2.0 | The standard Python in the browser; already integrated. The site loads it from jsDelivr today; the course serves its own copy (rule 5), and the site can switch to it too | — |
 | Reading a project's files for the Project map (imports, exports, functions, calls) in many languages | **web-tree-sitter** with the grammars `tree-sitter-javascript`, `tree-sitter-typescript`, `tree-sitter-python` (more languages later, one grammar each) | 0.27.2; 0.25.0, 0.23.2, 0.25.0 | MIT | One parser design for every language, made for editors, fast and error-tolerant (it still reads a file with a mistake in it) | A separate parser per language (many tools to maintain); the TypeScript compiler (large, one language) |
-| System view canvas | **@xyflow/react** (React Flow, already on the site) | 13.0.3 | MIT | Already used by Courses; pan, zoom and touch work | — |
-| Graph layout | **@dagrejs/dagre** (already on the site); **elkjs** to be evaluated for system diagrams | 3.1.4; 0.12.2 | MIT; EPL-2.0 | dagre is in use; ELK handles ports and layered system diagrams better. Phase 1 compares both on our real diagrams and keeps one | — |
+| System view canvas | **@xyflow/react** (React Flow, already on the site) | the site's version (13.0.x) | MIT | Already used by Courses; pan, zoom and touch work | — |
+| Graph layout | **@dagrejs/dagre** (already on the site); **elkjs** to be evaluated for system diagrams | the site's version (3.1.x); 0.12.2 | MIT; EPL-2.0 | dagre is in use; ELK handles ports and layered system diagrams better. Spike S7 compares both on our real diagrams and keeps one | — |
 | Animations | **Nexora Motion** (ours) and **motion** (already on the site) | the site's | ours; MIT | The site's one animation system | — |
 | Recording network traffic (a tool, not shipped) | **tshark** (Wireshark) in a GitHub Actions job | the runner's package | GPL-2.0 (run only) | The standard dissector; outputs JSON | — |
 | Translation of every learner-facing word | **intl-messageformat** (FormatJS) behind our `t(id, values)` | 12.2.1 | BSD-3-Clause | ICU MessageFormat, the standard professional translation tools read; plurals and genders handled correctly per language | Hand-made string joining (breaks plurals and word order in other languages) |
@@ -111,7 +110,7 @@ Each is specified in `ENGINES.md`.
 ## 5. Browser features we rely on
 
 Each one is checked on the current Chrome, Safari, Firefox and the desktop
-app's web views (WebKit on Mac, WebView2 on Windows) in Phase 1:
+app's web views (WebKit on Mac, WebView2 on Windows) in phase P00 (spikes S2 and S9):
 
 - **No Service Worker is used by this course** (`RISKS.md`, R1–R3). The
   site's own worker (`client/public/sw.js`, push alerts) is not touched.
@@ -120,13 +119,13 @@ app's web views (WebKit on Mac, WebView2 on Windows) in Phase 1:
 - **No cross-origin isolation is needed.** None of the chosen libraries
   requires `SharedArrayBuffer`, so the site keeps its current headers.
 
-## 6. Open items to settle in Phase 1 (with evidence, then recorded here)
+## 6. Open items, settled by phase P00's spikes (results recorded here)
 
-1. dagre or ELK for the system view: lay out the six Module 11 diagrams with
-   both and keep the clearer one.
-2. CodeMirror 6 on a real phone and in the desktop app's web views: typing,
-   selection, the on-screen keyboard.
-3. QuickJS's step-recording cost: a 10,000-step program must record in under
-   one second on a mid-range phone.
-4. PGlite's real download size and start time on a mid-range phone; it must
-   load only after the learner opens a data lesson.
+1. dagre or ELK for the system view (S7): lay out the six Module 11 diagrams
+   with both and keep the clearer one.
+2. CodeMirror 6 on a real phone and in the desktop app's web views (S2):
+   typing, selection, the on-screen keyboard.
+3. QuickJS's step-recording cost (S1): a 10,000-step program must record in
+   under one second on a mid-range phone.
+4. PGlite's real download size and start time on a mid-range phone (S3); it
+   must load only after the learner opens a data lesson.

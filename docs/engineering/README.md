@@ -25,11 +25,13 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `UX.md` | The screens on a computer and a phone, the Why chain and Project map panels, accessibility, scripts and speed budgets |
 | `FEATURES.md` | The signature features (the Why chain, time travel, two worlds, what-if knobs, the misconception map, detective cases), how the course stays alive for decades, and building with AI correctly |
 | `CURRICULUM.md` | Every module and every lesson: its question, what is seen, the interview questions |
+| `CONTRACTS.md` | The exact shared interfaces (events, runs, HTTP messages, the server module, views, lesson content, the server API) that let phases be built independently |
 | `TECH.md` | Every technology: what we use, what we rejected and why, licences, the dependency rules |
 | `ENGINES.md` | The eight engines we build ourselves: what each does, its interface, the events it emits, its tests |
 | `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
 | `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the Phase 0 spikes that measure the open ones |
-| `BUILD-PLAN.md` | The phases and the numbered steps, each with how it is checked and what "done" means |
+| `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
+| `phases/README.md` | **The 28 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P27-…`), each complete on its own |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
 
 ## Size of the course
@@ -40,18 +42,22 @@ system design capstones.
 
 ## Where things stand
 
-- **Phase 0, the plan: waiting for the owner's approval.**
-- Nothing is built yet. The next step after approval is `BUILD-PLAN.md`,
-  Phase 1, step 1.1.
+- **The plan: waiting for the owner's approval.**
+- Nothing is built yet. After approval, the first phases are P00 (Evidence)
+  and P01 (Motion readiness), which can run at the same time. See
+  `phases/README.md` for the status of every phase.
 
 ## Rules that are never broken here
 
-- Quality over speed. One module is finished completely before the next one
-  starts. The pilot lesson is approved by the owner before Module 2 continues.
+- Quality over speed. Lesson content is written one module at a time, in
+  curriculum order, after the owner approves the pilot lesson's bar. Engine
+  and tool phases may run in parallel once their dependencies are done
+  (`phases/README.md`).
 - Nothing copied: no other course's text, diagrams, examples or structure.
   Facts come from the standards and official documentation, cited.
-- Free only. Open-source libraries with permissive licences, pinned, served
-  from our own server, each behind our own interface so it can be replaced.
+- Free only. Open-source libraries with the licences `TECH.md` §1 allows,
+  pinned, served from our own server, each behind our own interface so it can
+  be replaced.
 - Every lesson passes every gate in `LESSON-SPEC.md` before it is published.
 - After changing any file here, run `node scripts/engineering/check-plan.mjs`.
   It fails on any reference to a file, section, risk, spike, build step or

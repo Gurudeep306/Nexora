@@ -43,8 +43,8 @@ wrong. Never a prediction whose answer is withheld.
 ## 3. Spacing beats cramming
 
 **Evidence.** Spaced practice reliably beats massed practice across many
-studies (meta-analytic effects around g = 0.7 in the literature reviewed by
-the PMC article on spacing), with weaker but positive evidence in introductory
+studies (one meta-analysis reviewed in the PMC article on spacing reports
+Hedges' g ≈ 0.74), with weaker but positive evidence in introductory
 STEM courses (International Journal of STEM Education, 2024).
 
 **What it requires:** the misconception map's review (`FEATURES.md`, B5)
@@ -100,7 +100,8 @@ misconception it reveals (`LESSON-SPEC.md`, checker rule 10).
 ## 7. How we check that lessons teach (not only that they work)
 
 - **Before and after:** the module placement check (§4) doubles as a
-  pre-test; the module's final check is the post-test. Aggregate gains per
+  pre-test; the module check (the module procedure in `phases/README.md`) is
+  the post-test. Aggregate gains per
   lesson appear on the staff page (`FEATURES.md`, A5).
 - **Prediction accuracy over time:** if most learners still get a prediction
   wrong *after* the explanation, the explanation is rewritten.

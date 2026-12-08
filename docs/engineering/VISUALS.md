@@ -86,8 +86,7 @@ fixed in `views/grammar.ts`, and a test fails if a view uses another.
 - **Teaching labels never truncate.** Nexora Motion today shrinks text to
   12 px and then trims it with an ellipsis; for this course, labels **wrap**
   (word boundaries from `Intl.Segmenter`) and the box grows, so a translated
-  label is always whole. This is a Motion extension done in Phase 1 (step
-  1.0).
+  label is always whole. This is a Motion extension done in phase P01.
 - Minimum 12 px for labels and 14 px for anything the learner must read to
   answer a question; contrast at least 4.5:1 against the box it sits on, in
   light and dark.
@@ -131,7 +130,7 @@ fixed in `views/grammar.ts`, and a test fails if a view uses another.
    dark, phone). Visual changes are reviewed there before any lesson uses
    them.
 7. **Design review:** each new view is checked against this file by a
-   reviewer and approved by the owner with the pilot (`BUILD-PLAN.md`, 2.4).
+   reviewer and approved by the owner with the pilot (phase P12).
 
 ## Sources
 

@@ -15,7 +15,8 @@ the site's kit (`AGENTS.md`: the calm look, solid boxes, tokens,
 │               │                                              │ Progress:    │
 │               │  ┌──── the stage (breaks out to --nr-wide) ──┐│ predictions  │
 │               │  │ [View tabs: Browser · Wire · Server ·    ││ ●●○          │
-│               │  │  Code · Map]          [Live] label       ││ check ○      │
+│               │  │  Code · Map]          [Live] label       ││ AI check ○   │
+│               │  │                                          ││ check ○      │
 │               │  │                                          ││ drill ○      │
 │               │  │   the view                               ││              │
 │               │  │                                          ││              │
@@ -93,7 +94,9 @@ files, with the live path shown as a numbered list of hops.
   meaningful is lost; the site's `prefers-reduced-motion` rule.
 - **Keyboard:** every event in every view can be reached and selected with
   the keyboard (arrow keys move between events, Enter selects, "W" opens
-  Why); focus is always visible.
+  Why); focus is always visible. Single-key shortcuts work only while the
+  stage has focus, so they never fire while typing or for screen-reader users
+  elsewhere on the page (WCAG 2.1.4, Character Key Shortcuts).
 - **Screen readers:** each view's step list (`ENGINES.md`, views) is the
   accessible version, kept in step with the picture and announced politely
   when the step changes.
@@ -120,8 +123,8 @@ data, where JavaScript costs more to start than on a laptop. Budgets (checked
 in CI with a mid-range phone profile and throttled 4G; the exact numbers are
 set from spike S9's measurements):
 
-- The lesson page (player, text, first view) loads within the site's existing
-  budget for reader pages, and is interactive within 2 seconds.
+- The lesson page (player, text, first view) stays within the budget set from
+  S9, and is interactive within 2 seconds.
 - Engines load only when the lesson needs them, and each lesson shows its
   one-time download size before a large engine loads ("This lesson downloads
   3.5 MB once"), then keeps it for next time.

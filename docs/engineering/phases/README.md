@@ -1,0 +1,121 @@
+# Nexora Engineering — the phases
+
+The build is split into **28 phases**. Each phase is a self-contained package
+of work: one file says its goal, what it depends on, what it may run beside,
+what to read, the contracts it provides and uses, the exact files, the steps,
+the tests and when it is done. **Any session or agent can pick up any phase
+whose dependencies are done, read only the files that phase lists, and finish
+it without asking what the project is.**
+
+## How to work on a phase
+
+1. Read `docs/engineering/README.md`, this file, and the phase's own file.
+2. Check the status table below: every phase in its **Depends on** list must
+   be done. If one isn't, pick another phase.
+3. Mark the phase **in progress** in the table (in your first pull request),
+   with your branch name, so two sessions never take the same phase.
+4. Work on a branch named as the phase file says. Never commit to `main`.
+5. Build against `CONTRACTS.md`. Where a provider phase isn't done yet, use a
+   fake that follows the contract; never reach into another phase's files.
+6. Run every check the phase lists. A pull request reports each with its
+   result.
+7. When the phase's **Done when** list is complete, set it to **done** with
+   the pull request link. The owner merges; never merge yourself.
+8. If you find that the plan is wrong or incomplete, stop, write the finding
+   into `RISKS.md` and change the plan files first (with
+   `node scripts/engineering/check-plan.mjs` passing), then continue.
+
+A phase may take several pull requests. Each one must leave CI green and the
+site working.
+
+## What can run at the same time
+
+```
+P00 Evidence ─────────┐
+P01 Motion readiness ─┼──────────────────────────────┐
+                      ▼                              │
+                P02 Foundations                      │
+   ┌─────────┬───────┼─────────┬─────────┬────────┐ │
+   ▼         ▼       ▼         ▼         ▼        ▼ ▼
+P03 jsrun  P05     P16       P19      P22       P06 Views
+   │       Browser NexoraDB-1 sim      Git        │
+   ▼         │       ▼         │         │   ┌────┼─────────┬────────┐
+P04 Sandbox  │     P17         │         │   ▼    ▼         ▼        ▼
+   │         │     NexoraDB-2  │         │  P07  P08       P11      (P10
+   │         │       │         │         │  Why  Player    Project   needs
+   │         │       │         │         │  │    │         map       P06+P08)
+   └────┬────┴───────┼─────────┼─────────┼──┴────┤
+        │            │         │         │       ▼
+        │            │         │         │      P09 Ask & voice, P10 Quality rig
+        ▼            │         │         │       │
+      P12 Pilot ◄────┴─────────┴─────────┴───────┘  (needs P03–P10)
+        │
+        ▼
+      P13 Module 2 ─► P14 Modules 0–1 ─► P15 Modules 3–5 ─► P18 Module 6 (+P17)
+        ─► P20 Modules 7, 11 (+P19) ─► P21 Module 8 ─► P23 Module 9 (+P22)
+        ─► P24 Module 10 ─► P25 Module 12 ─► P26 Module 13 (+P11)
+      P27 Proof and Study together (after P12, beside the module phases)
+```
+
+After P02, up to seven sessions can work at once: P03, P05, P06, P16, P19 and
+P22, then P04, P07, P08, P11 as their inputs land. **Lesson content is
+written in curriculum order, one module after another** (the owner's rule),
+and only after the pilot's bar is approved.
+
+## The module procedure (used by every module phase)
+
+For each module, in curriculum order:
+
+1. **Outline** `docs/engineering/modules/<nn>.md`:
+   - the module's purpose and its line from `CURRICULUM.md`;
+   - the **placement check** (`PEDAGOGY.md` §4): 6–10 questions covering the
+     module's essentials;
+   - per lesson: its sections, its predictions (with the misconception each
+     wrong option reveals), its Break it, its AI check, its drill questions,
+     its sources, the engines and views it uses, its knobs;
+   - the **module check** (the post-test): 10–15 questions across the module;
+   - the **detective case**: the broken system, its symptoms, logs and
+     graphs, the cause, the fix, and the test that catches it;
+   - the **Constructing** task (`PEDAGOGY.md` §1): what the learner builds
+     themselves in this module.
+   The owner or a reviewer from a different model family approves the
+   outline before any lesson is written.
+2. **Any new view or engine feature** the outline needs is built first, to
+   `VISUALS.md`, with its own tests.
+3. **Lessons**, one pull request each, through the authoring workflow
+   (`LESSON-SPEC.md` §7) and every gate (`LESSON-SPEC.md` §8).
+4. **The module check and the detective case**, through the same gates.
+5. **Publish the module** in Courses; update the status table.
+
+## Status
+
+| Phase | Title | Depends on | Status | Pull request |
+|---|---|---|---|---|
+| [P00](P00-evidence.md) | Evidence: measure before building | — | not started | — |
+| [P01](P01-motion-readiness.md) | Motion readiness | — | not started | — |
+| [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 | not started | — |
+| [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | not started | — |
+| [P04](P04-sandbox.md) | Sandbox: the server framework, in the browser and in Node | P02, P03 | not started | — |
+| [P05](P05-browser-model.md) | Nexora Browser and the lab server base | P02 | not started | — |
+| [P06](P06-views.md) | The views kit: stage, step bar, Code pane, Wire, Server, Browser window | P01, P02 | not started | — |
+| [P07](P07-why-time.md) | The Why chain, time travel, two worlds and knobs | P06 | not started | — |
+| [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06 | not started | — |
+| [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | not started | — |
+| [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | not started | — |
+| [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |
+| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10 | not started | — |
+| [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12 | not started | — |
+| [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13 | not started | — |
+| [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |
+| [P16](P16-nexoradb-1.md) | NexoraDB, stage 1: storage, B+tree, SQL, planner | P02 | not started | — |
+| [P17](P17-nexoradb-2.md) | NexoraDB, stage 2: transactions, row versions, isolation | P16 | not started | — |
+| [P18](P18-module-6.md) | Module 6: data | P15, P17 | not started | — |
+| [P19](P19-sim.md) | sim: the scale and failure simulator, with Raft | P02 | not started | — |
+| [P20](P20-modules-7-and-11.md) | Modules 7 and 11: speed and scale, system design | P18, P19 | not started | — |
+| [P21](P21-module-8.md) | Module 8: inside the browser | P20 | not started | — |
+| [P22](P22-git-model.md) | The Git model | P02 | not started | — |
+| [P23](P23-module-9.md) | Module 9: shipping software | P21, P22 | not started | — |
+| [P24](P24-module-10.md) | Module 10: apps on devices | P23 | not started | — |
+| [P25](P25-module-12.md) | Module 12: building with AI, and the AI workbench | P24 | not started | — |
+| [P26](P26-module-13.md) | Module 13: designing and testing code | P25, P11 | not started | — |
+| [P27](P27-proof-together.md) | Teach it back, the Proof page, and Study together | P12 | not started | — |

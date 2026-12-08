@@ -3,7 +3,8 @@
 This is the **bar for every lesson**: its completeness, its order, its tone.
 It is written here as one document so it can be reviewed. When built, it
 becomes `content/engineering/02-http/01-refresh-warning/` (`lesson.json`,
-`en.md`, `code/server.js`, `scenes.ts`) exactly as `LESSON-SPEC.md` describes.
+`en.md`, `code/server.js`, `code/server-prg.js`, `code/server-key.js`, the
+support files `code/pages.js` and `code/catalog.js`, `scenes.ts`) exactly as `LESSON-SPEC.md` describes.
 The `@@` markers below are the block ids of `en.md`.
 
 - **Module:** 2, HTTP in depth. **Labels:** Live (the shop's server, in the
@@ -21,38 +22,76 @@ The `@@` markers below are the block ids of `en.md`.
 
 ## The code
 
-`code/server.js`, the shop's server (our Sandbox framework). Each line has
-its explanation in the `line` blocks further down.
+Three versions of the shop's server, each a complete file in our Sandbox
+framework (`ENGINES.md` §1). `pages.js` (the HTML of each page) and
+`catalog.js` (the items and their prices) are the shop's own small modules;
+they appear in the Project map but are not walked line by line here.
+
+`code/server.js`, as the shop starts:
 
 ```js
-1  const app = server()
-2  const orders = store('orders')
-3
-4  app.get('/cart', (req, res) => {
-5    res.html(page.cart({ items: cart.items(req) }))
-6  })
+1  import { server, store } from 'nexora:server'
+2  import { pages } from './pages.js'
+3  import { catalog } from './catalog.js'
+4
+5  const app = server()
+6  const orders = store('orders')
 7
-8  app.post('/orders', (req, res) => {
-9    const order = orders.insert({ item: req.body.item, paid: req.body.amount })
-10   res.html(page.thanks({ order }))
-11 })
+8  app.get('/cart', (req, res) => {
+9    res.send(pages.cart({ items: catalog.all() }))
+10 })
+11
+12 app.post('/orders', (req, res) => {
+13   const item = req.body.item
+14   const order = orders.insert({ item, price: catalog.price(item) })
+15   res.send(pages.thanks({ order }))
+16 })
+17
+18 export default app
 ```
 
-`code/server-fixed.js`, the fixed version, used from the "Fix 1" section on
-(lines 1–9 are the same as in `server.js`):
+`code/server-prg.js`, Fix 1 (lines 1–14 are the same as in `server.js`):
 
 ```js
-8  app.post('/orders', (req, res) => {
-9    const order = orders.insert({ item: req.body.item, paid: req.body.amount })
-10   res.status(303).header('Location', `/orders/${order.id}`).send()
-11 })
-12
-13 app.get('/orders/:id', (req, res) => {
-14   res.html(page.thanks({ order: orders.get(req.params.id) }))
-15 })
+15   res.status(303).header('Location', `/orders/${order.id}`).send()
+16 })
+17
+18 app.get('/orders/:id', (req, res) => {
+19   res.send(pages.order({ order: orders.get(req.params.id) }))
+20 })
+21
+22 export default app
 ```
+
+`code/server-key.js`, Fix 2 (lines 1–6 are the same; line 7 adds a second
+store):
+
+```js
+7  const keys = store('idempotency-keys')
+8
+9  app.post('/orders', (req, res) => {
+10   const key = req.header('Idempotency-Key')
+11   if (!key) return res.status(400).send('Idempotency-Key header required')
+12   const seen = keys.get(key)
+13   if (seen) return res.status(303).header('Location', seen.location).send()
+14   const item = req.body.item
+15   const order = orders.insert({ item, price: catalog.price(item) })
+16   keys.set(key, { location: `/orders/${order.id}` })
+17   res.status(303).header('Location', `/orders/${order.id}`).send()
+18 })
+19
+20 export default app
+```
+
+The `GET /cart` and `GET /orders/:id` handlers are unchanged in
+`server-key.js` and are left out above for space; the real file has them.
 
 ---
+
+@@ file pages.js
+The shop's pages: small functions that turn data into the HTML you see.
+@@ file catalog.js
+The items the shop sells and their prices.
 
 @@ question
 You pay for something online. The "Thank you" page loads. You press refresh,
@@ -93,7 +132,7 @@ action the request is. Your two requests used different ones:
 - Opening the cart sent **GET /cart**. GET means "send me this resource". It
   asks for something and changes nothing.
 - Paying sent **POST /orders**, with a **body** carrying the form's data
-  (`item=book&amount=499`). POST means "here is some data; process it". What
+  (`item=book`). POST means "here is some data; process it". What
   processing means is up to the server. Here, it creates an order.
 
 The method is not decoration. It is a promise the client makes about what
@@ -101,30 +140,46 @@ the request does, and the rest of the web (your browser, caches, proxies,
 crawlers) relies on that promise. HTTP's specification, RFC 9110, defines
 what each method promises (RFC 9110, §9).
 
-Now look at the server code. Line 4 runs for the GET; line 8 runs for the
+Now look at the server code. Line 8 runs for the GET; line 12 runs for the
 POST. Select a line to see which request it handled.
 
 @@ line server.js:1
+Brings in two parts of the Sandbox framework: `server`, which makes a web
+server, and `store`, which keeps a list of records in memory.
+@@ line server.js:2
+Brings in the shop's pages: small functions that turn data into HTML.
+@@ line server.js:3
+Brings in the catalogue: the items the shop sells and their prices.
+@@ line server.js:5
 Creates the server: an object that receives requests and decides which code
 handles each one.
-@@ line server.js:2
+@@ line server.js:6
 Opens the shop's list of orders. Every order the server creates is stored
 here, so you can see exactly how many exist.
-@@ line server.js:4
-Registers a handler for **GET** requests to `/cart`. The server will run the
-code inside whenever a request with exactly that method and path arrives.
-@@ line server.js:5
-Builds the cart page from the items in your cart and sends it back. Nothing
-is stored or changed: running this a hundred times leaves the shop exactly as
-it was.
 @@ line server.js:8
+Registers a handler for **GET** requests to `/cart`. The server runs the code
+inside whenever a request with exactly that method and path arrives.
+@@ line server.js:9
+Builds the cart page and sends it back. Nothing is stored or changed:
+running this a hundred times leaves the shop exactly as it was.
+@@ line server.js:10
+Ends the GET handler.
+@@ line server.js:12
 Registers a handler for **POST** requests to `/orders`. A GET to the same
 path would not run this code.
-@@ line server.js:9
-Creates a new order from the form data in the request's body and stores it.
-**This line changes the shop.** Every time it runs, there is one more order.
-@@ line server.js:10
+@@ line server.js:13
+Reads which item was bought from the form data in the request's body.
+@@ line server.js:14
+Creates a new order and stores it. **This line changes the shop:** every
+time it runs, there is one more order. The price comes from the shop's own
+catalogue, never from the request, because anything in a request can be
+changed by whoever sends it.
+@@ line server.js:15
 Sends back the "Thank you" page directly, as the answer to the POST.
+@@ line server.js:16
+Ends the POST handler.
+@@ line server.js:18
+Makes the app available to the Sandbox, which runs it.
 
 @@ predict-1
 Now refresh both pages, one at a time. Before you do: which refresh will make
@@ -211,7 +266,7 @@ server side.
 @@ explain-duplicates
 ### Three orders, three charges
 
-Each resend ran line 9 again. The shop now holds four orders for one book,
+Each resend ran line 14 again. The shop now holds four orders for one book,
 and a real shop would have charged you four times. Nothing went wrong in the
 network. Every request was delivered and handled correctly. The problem is
 that **the same action was requested four times**, and the server had no way
@@ -297,16 +352,18 @@ answer to a GET, so the refresh repeats only that read.
 This pattern is called **Post/Redirect/Get (PRG)**. It is the standard way
 to end any form that changes data.
 
-@@ line server-fixed.js:10
+@@ line server-prg.js:15
 Answers the POST with status **303 See Other** and a `Location` header,
 instead of a page. 303 tells the browser: "the result is over there; fetch
 it with GET" (RFC 9110, §15.4.4).
-@@ line server-fixed.js:13
-A new handler: **GET** /orders/:id shows one existing order. `:id` matches
+@@ line server-prg.js:18
+A new handler: **GET** `/orders/:id` shows one existing order. `:id` matches
 any value in that part of the path, such as `17`.
-@@ line server-fixed.js:14
+@@ line server-prg.js:19
 Reads the order and shows it. It only reads, so it is safe to refresh,
 bookmark, share or open again from history.
+@@ line server-prg.js:20
+Ends the new handler.
 
 @@ indepth redirect-codes
 **Why 303 and not 302 or 307?** All three are redirects, but they differ in
@@ -350,6 +407,34 @@ order. One intention, one order, however many times it is sent.
 This is how payment APIs make charging safe to retry. An IETF working group
 is standardising this header as `Idempotency-Key`; it is still a draft, but
 the technique is in wide use (draft-ietf-httpapi-idempotency-key-header).
+
+@@ line server-key.js:7
+A second store: every idempotency key the shop has seen, with the answer it
+gave.
+@@ line server-key.js:9
+The same POST handler, now protected.
+@@ line server-key.js:10
+Reads the key the client sent in the `Idempotency-Key` header.
+@@ line server-key.js:11
+Refuses a payment without a key (400 Bad Request), so no client can skip the
+protection by accident.
+@@ line server-key.js:12
+Looks the key up.
+@@ line server-key.js:13
+Seen before: this is a repeat. Answer exactly as the first time and **do not
+create another order**.
+@@ line server-key.js:14
+New key: read the item, as before.
+@@ line server-key.js:15
+Create the order, once.
+@@ line server-key.js:16
+Remember the key with the answer, so any repeat gets the same answer.
+@@ line server-key.js:17
+Answer with 303 to the new order, as in Fix 1.
+@@ line server-key.js:18
+Ends the handler.
+@@ line server-key.js:20
+Makes the app available to the Sandbox.
 
 @@ indepth idempotency-key-details
 **Getting the details right.**

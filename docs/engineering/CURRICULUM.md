@@ -15,7 +15,9 @@ How to read a row:
 Lesson ids are `<module>-<number>` (`02-01`). Addresses are
 `/courses/engineering/<id>-<slug>`.
 
-The order is the order of study. Each module's first lesson links back to the
+The order is the order of study. Every module also has a **placement
+check** at its start, and ends with a **module check** and a **detective
+case** (the module procedure in `phases/README.md`). Each module's first lesson links back to the
 spine (Module 0), so the learner always knows where on the path they are.
 
 ---
@@ -248,7 +250,7 @@ shows how many files and lines the change touches.
 | 13-08 | What should you test, and how? | Unit, integration and end-to-end tests on the shop; what each catches and misses; the test pyramid (Live) | Testing levels, test pyramid |
 | 13-09 | What is a mock, and when does it lie to you? | A test passing with a mock while the real service fails (Live) | Mocks, stubs, fakes |
 | 13-10 | Why does a test pass on your laptop and fail in CI? | Flaky tests from time, order and shared state, each made visible and fixed (Live) | Flaky tests, test isolation |
-| 13-11 | You're given someone else's codebase and one hour. Where do you start? | The codebase challenge (`FEATURES.md`, C5): read the map, find the bug, add the feature, with an AI assistant available (Live) | The 2026 "existing codebase with AI" round |
+| 13-11 | You're given someone else's codebase and one hour. Where do you start? | The codebase challenge (`FEATURES.md`, C4): read the map, find the bug, add the feature, with an AI assistant available (Live) | The 2026 "existing codebase with AI" round |
 
 ## Foundations already on NexoraGuru
 

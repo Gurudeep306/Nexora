@@ -1,0 +1,68 @@
+# P02 — Foundations: contracts, content format, checker
+
+**Status:** not started. **Branch:** `claude/eng-p02-foundations-<timestamp>`.
+**Pull request title:** `Engineering P02: Foundations: contracts, content format, checker`.
+
+## Goal
+
+Create the skeleton every other phase builds into: the contracts as code, the content format and its checker, translation, and the shared registries. After P02, engines, views and the player can be built in parallel by different sessions.
+
+## Before you start
+
+- **Depends on:** P00 (Evidence: measure before building). Check their status in `phases/README.md`; do not start until each is done.
+- **Can run at the same time as:** P01.
+- **Read first:** `README.md`, `phases/README.md`, and:
+  - `CONTRACTS.md` (all)
+  - `LESSON-SPEC.md` §3, §5, §6
+  - `TECH.md` §1, §2
+
+## Contracts
+
+- **Provides:**
+  - C1–C8 as code: `client/src/engineering/contracts.ts`
+  - `engines/core/` (seeded helpers, event log, replay)
+  - `engines/kinds.ts`
+  - the lesson schema, the block parser, `npm run engineering:check`
+  - `t(id, values)` and the language files
+- **Uses:**
+  - None.
+
+Where a provider is not built yet, build against a fake that follows `CONTRACTS.md`.
+
+## Files
+
+- `client/src/engineering/contracts.ts`, `engines/core/seed.ts`, `engines/core/log.ts`, `engines/kinds.ts`
+- `client/src/engineering/i18n/t.ts`, `i18n/en.json`, `i18n/pseudo.json` (generated)
+- `client/src/engineering/lesson/blocks.ts`
+- `scripts/engineering/lesson.schema.json`, `scripts/engineering/check.mjs`, `package.json` script `engineering:check`
+- `content/engineering/languages.json`, `rules.json`, `glossary/en.json`, `misconceptions/en.json`, `superseded.json` (replaced standards, `FEATURES.md` A2)
+- `client/src/engineering/adapters/` (empty folder with its README rule)
+
+## Steps
+
+1. Write `contracts.ts` exactly as `CONTRACTS.md`.
+2. Write the seeded random, clock and id helpers; the event log with `seq` and `step`; `replay(record)` utilities.
+3. Write `kinds.ts` and its test (an emitted kind must be registered).
+4. Write `t()` on intl-messageformat (adapter) with English fallback and the pseudo-language generator.
+5. Write the block parser and the lesson schema; write `check.mjs` with every rule in `LESSON-SPEC.md` §6, and a fixture lesson that breaks each rule.
+6. Add `engineering:check` and `check-plan.mjs` to CI.
+
+## Tests and checks
+
+- Unit tests for seed, log, replay, `t()` (plurals, values, fallback), the parser.
+- Each checker rule fails its fixture and passes the good fixture.
+- Always: `npm test`, `cd client && npx tsc -b`, `cd client && npx vite build`, `npm run engineering:check` (from P02 on), `node scripts/engineering/check-plan.mjs`, and the site crawl when pages changed.
+
+## Done when
+
+- `npm test`, client typecheck, build, `engineering:check` and `check-plan.mjs` pass in CI.
+
+## Out of scope
+
+- Any engine logic, view or page.
+
+## Hand-off
+
+- List the new files in `TECH.md` §2 if the layout changed.
+- Set this phase to done in the status table in `phases/README.md`, with the pull request link.
+- Write any new risk or finding into `RISKS.md`; change the plan files first if the plan must change.
