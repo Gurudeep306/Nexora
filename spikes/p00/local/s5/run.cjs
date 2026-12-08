@@ -1,0 +1,10 @@
+const { chromium } = require('playwright')
+;(async () => {
+  const b = await chromium.launch({ args: ['--enable-gpu-rasterization'] })
+  const c = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+  const p = await c.newPage(); const cdp = await c.newCDPSession(p)
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.argv[2] || 4 })
+  await p.goto('file://' + __dirname + '/index.html'); await p.waitForFunction(() => window.__ready)
+  for (const n of [50, 200, 500, 2000]) for (const k of ['svg', 'canvas']) console.log(JSON.stringify(await p.evaluate(([k, n]) => window.__run(k, n), [k, n])))
+  await b.close()
+})()
