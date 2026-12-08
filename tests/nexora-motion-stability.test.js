@@ -4,20 +4,21 @@
   with foresighted layout (every structure keeps one place for the run), the
   landmarks of every animation on the site never move, and a box moves only
   on a step where something in its own structure changed. Every frame at rest
-  is also clean in that layout. The checks live in helpers/motion-check.js.
+  is also clean in that layout: no overlaps, no arrow through a box, and
+  pointer tags and arrow labels never on each other, on a box or under an arrow. The checks live in helpers/motion-check.js.
 */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const H = require('./helpers/motion-check.js');
 
 for (const set of ['library', 'dsa', 'gate']) {
-  test(`stability: ${set} animations keep their landmarks and only move what changed`, async () => {
+  test(`stability: ${set} animations keep their landmarks, only move what changed, and keep labels clear`, async () => {
     const { mods, runs } = await H.loadRuns([set]);
     const problems = [];
     for (const r of runs)
       for (const w of [760, 330]) {
         const lays = H.layOut(mods, r.frames, w, { foresight: true });
-        problems.push(...H.stability(mods, r.frames, w, r.id, { lays }), ...H.rest(mods, r.frames, w, r.id, { lays }));
+        problems.push(...H.stability(mods, r.frames, w, r.id, { lays }), ...H.rest(mods, r.frames, w, r.id, { lays }), ...H.labels(mods, r.frames, w, r.id, { lays }));
       }
     assert.equal(problems.length, 0, `${problems.length} problems, first:\n${problems.slice(0, 15).join('\n')}`);
   });

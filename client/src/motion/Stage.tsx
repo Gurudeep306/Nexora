@@ -263,14 +263,16 @@ function TagView({ t }: { t: DrawTag }) {
   let x: number
   let y: number
   let caret: string
+  // The caret points at the tag's own block, even when the label moved aside for a neighbour.
+  const cx = Math.max(t.x - t.w / 2 + c + 2, Math.min(t.x + t.w / 2 - c - 2, t.at ?? t.x))
   if (t.side === 'top') {
     x = t.x - t.w / 2
     y = t.y - 8 - h - c + 2
-    caret = `M${t.x - c},${y + h - 0.5}L${t.x},${y + h + c}L${t.x + c},${y + h - 0.5}Z`
+    caret = `M${cx - c},${y + h - 0.5}L${cx},${y + h + c}L${cx + c},${y + h - 0.5}Z`
   } else if (t.side === 'bottom') {
     x = t.x - t.w / 2
     y = t.y + 26 + c
-    caret = `M${t.x - c},${y + 0.5}L${t.x},${y - c}L${t.x + c},${y + 0.5}Z`
+    caret = `M${cx - c},${y + 0.5}L${cx},${y - c}L${cx + c},${y + 0.5}Z`
   } else {
     x = t.x + c
     y = t.y - h / 2

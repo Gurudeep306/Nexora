@@ -101,6 +101,28 @@ export interface RoutedWire extends Wire {
   junction?: Pt
   /** Drawn over the blocks (a long move across a table: no clear path exists between touching cells). */
   over?: boolean
+  /** Other wires this label also names (same text, same place: one label serves them all). */
+  also?: string[]
+}
+
+/** Does the segment a→b enter the inside of r? (Liang–Barsky clipping, exact.) */
+export function segmentHits(a: Pt, b: Pt, r: Rect): boolean {
+  if (r.w <= 0 || r.h <= 0) return false
+  const dx = b[0] - a[0]
+  const dy = b[1] - a[1]
+  let t0 = 0
+  let t1 = 1
+  for (const [p, q] of [[-dx, a[0] - r.x], [dx, r.x + r.w - a[0]], [-dy, a[1] - r.y], [dy, r.y + r.h - a[1]]] as [number, number][]) {
+    if (p === 0) {
+      if (q <= 0) return false
+      continue
+    }
+    const t = q / p
+    if (p < 0) t0 = Math.max(t0, t)
+    else t1 = Math.min(t1, t)
+    if (t0 >= t1) return false
+  }
+  return t1 - t0 > 1e-9
 }
 
 /** Route every connector of a frame for the given block rectangles. */
@@ -241,26 +263,110 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
       out.push({ ...w, path, labelAt: w.label ? pointAt(path.pts, path.len / 2).p : undefined })
     }
   }
-  // Labels never sit on one another or on a block: slide each along its own line until clear.
-  const boxes: Rect[] = []
+  // Labels never sit on one another, on a block or on another arrow: each
+  // tries places along its own line and just beside it, and takes the first
+  // clear one (else the one with the fewest conflicts).
   const boxAt = (p: Pt, text: string): Rect => {
     const w = textWidth(text, 12) + 12
     return { x: p[0] - w / 2, y: p[1] - 10, w, h: 20 }
   }
-  const clash = (r: Rect) => boxes.some((b) => r.x < b.x + b.w + 2 && b.x < r.x + r.w + 2 && r.y < b.y + b.h + 2 && b.y < r.y + r.h + 2) || obstacles.some((b) => r.x < b.x + b.w && b.x < r.x + r.w && r.y < b.y + b.h && b.y < r.y + r.h)
-  for (const w of [...out].sort((a, b) => (a.from === a.to ? -1 : 0) - (b.from === b.to ? -1 : 0))) {
-    if (!w.label || !w.labelAt) continue
-    let best = w.labelAt
-    if (w.from !== w.to && clash(boxAt(best, w.label)))
-      for (const k of [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8]) {
-        const p = pointAt(w.path.pts, w.path.len * k).p
-        if (!clash(boxAt(p, w.label))) {
+  const meets = (r: Rect, b: Rect, m: number) => r.x < b.x + b.w + m && b.x < r.x + r.w + m && r.y < b.y + b.h + m && b.y < r.y + r.h + m
+  const through = (pts: Pt[], r: Rect) => {
+    const inner = { x: r.x + 2, y: r.y + 2, w: r.w - 4, h: r.h - 4 }
+    for (let j = 1; j < pts.length; j++) if (segmentHits(pts[j - 1], pts[j], inner)) return true
+    return false
+  }
+  const labelBox = new Map<RoutedWire, Rect>()
+  const conflicts = (r: Rect, own: RoutedWire) =>
+    [...labelBox].filter(([o, b]) => o !== own && meets(r, b, 2)).length +
+    obstacles.filter((b) => meets(r, b, 0)).length +
+    out.filter((o) => o !== own && !o.over && through(o.path.pts, r)).length
+  const place = (w: RoutedWire) => {
+    const home = w.labelAt!
+    let best = labelBox.has(w) ? w.labelAt! : home
+    let score = conflicts(boxAt(best, w.label!), w)
+    if (score > 0) {
+      const lw = textWidth(w.label!, 12) + 12
+      const cands: Pt[] = []
+      for (const k of w.from === w.to ? [] : [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8, 0.44, 0.56, 0.33, 0.67, 0.24, 0.76, 0.15, 0.85]) {
+        const { p, a } = pointAt(w.path.pts, w.path.len * k)
+        cands.push(p)
+        // Beside the line: far enough that the label clears it.
+        const off = Math.abs(Math.cos(a)) * 14 + Math.abs(Math.sin(a)) * (lw / 2 + 6)
+        for (const d of [off, off + 18, off + 36])
+          cands.push([p[0] + Math.sin(a) * d, p[1] - Math.cos(a) * d], [p[0] - Math.sin(a) * d, p[1] + Math.cos(a) * d])
+      }
+      const at0 = labelHome.get(w)!
+      if (w.from === w.to) for (const dy of [-14, 14, -28]) for (const dx of [0, -lw / 2 - 8, lw / 2 + 8]) cands.push([at0[0] + dx, at0[1] + dy])
+      // Small nudges around where it would sit (dense tables leave only slivers of room).
+      for (const c of [best, at0]) for (const d of [4, 8, 12, 18, 24, 32]) for (const [dx, dy] of [[d, 0], [-d, 0], [0, d], [0, -d]]) cands.push([c[0] + dx, c[1] + dy])
+      for (const p of cands) {
+        const c = conflicts(boxAt(p, w.label!), w)
+        if (c < score) {
           best = p
-          break
+          score = c
+          if (!c) break
         }
       }
+      // Last resort: a fine scan near the line for any clear spot, nearest its middle
+      // (never more than 40 px from the line, so the label still reads as its own).
+      if (score > 0 && w.from !== w.to) {
+        const mid = pointAt(w.path.pts, w.path.len / 2).p
+        const near = (q: Pt) => {
+          let d = Infinity
+          for (let j = 1; j < w.path.pts.length; j++) {
+            const [a, b] = [w.path.pts[j - 1], w.path.pts[j]]
+            const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1
+            const t = clamp01(((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / L2)
+            d = Math.min(d, Math.hypot(a[0] + t * (b[0] - a[0]) - q[0], a[1] + t * (b[1] - a[1]) - q[1]))
+          }
+          return d
+        }
+        let pick: Pt | null = null
+        let pd = Infinity
+        const xs = w.path.pts.map((p) => p[0])
+        const ys = w.path.pts.map((p) => p[1])
+        for (let x = Math.min(...xs) - 40; x <= Math.max(...xs) + 40; x += 6)
+          for (let y = Math.min(...ys) - 40; y <= Math.max(...ys) + 40; y += 6) {
+            const q: Pt = [x, y]
+            if (near(q) > 40) continue
+            const d = Math.hypot(x - mid[0], y - mid[1])
+            if (d >= pd || conflicts(boxAt(q, w.label!), w)) continue
+            pick = q
+            pd = d
+          }
+        if (pick) {
+          best = pick
+          score = 0
+        }
+      }
+    }
     w.labelAt = best
-    boxes.push(boxAt(best, w.label))
+    labelBox.set(w, boxAt(best, w.label!))
+    return score
+  }
+  const labelled = [...out].filter((w) => w.label && w.labelAt).sort((a, b) => (a.from === a.to ? -1 : 0) - (b.from === b.to ? -1 : 0))
+  const labelHome = new Map(labelled.map((w) => [w, w.labelAt!] as [RoutedWire, Pt]))
+  for (const w of labelled) place(w)
+  // Later labels may have taken the only room an earlier one had: those still in conflict look again.
+  for (let round = 0; round < 3; round++) {
+    const stuck = labelled.filter((w) => conflicts(labelBox.get(w)!, w) > 0)
+    if (!stuck.length) break
+    for (const w of stuck) place(w)
+  }
+  // Arrows with the same words that still meet (an X of two "×2" arrows in a
+  // narrow gap) share one label, placed where the first one sits.
+  for (const w of labelled) {
+    if (!w.labelAt) continue
+    for (const o of labelled) {
+      if (o === w || !o.labelAt || o.label !== w.label) continue
+      const a = labelBox.get(w)!
+      const b = labelBox.get(o)!
+      if (!meets(a, b, 2) && !through(o.path.pts, a) && !through(w.path.pts, b)) continue
+      w.also = [...(w.also ?? []), o.id]
+      o.labelAt = undefined
+      labelBox.delete(o)
+    }
   }
 
   // Junctions: where a wire leaves a sibling from the same source.
@@ -534,6 +640,8 @@ export interface DrawTag {
   side: 'top' | 'bottom' | 'right'
   opacity: number
   w: number
+  /** Where the caret points (on its own block) when the label had to move aside; else x. */
+  at?: number
 }
 
 export interface DrawZone extends Zone {
@@ -563,7 +671,7 @@ export function tagSpots(f: Frame, rects: Record<string, Placed>) {
   const by = new Map<string, string[]>()
   const text = new Map(f.pointers.map((p) => [p.name, p.label ?? p.name]))
   for (const p of f.pointers) if (p.to && rects[p.to]) by.set(p.to, [...(by.get(p.to) ?? []), p.name])
-  const out = new Map<string, { x: number; y: number; side: Placed['tagSide']; w: number }>()
+  const out = new Map<string, { x: number; y: number; side: Placed['tagSide']; w: number; at?: number; on?: Rect }>()
   for (const [id, names] of by) {
     const r = rects[id]
     const ws = names.map((n) => tagWidth(text.get(n) ?? n))
@@ -579,10 +687,37 @@ export function tagSpots(f: Frame, rects: Record<string, Placed>) {
     const total = ws.reduce((s, w) => s + w, 0) + (names.length - 1) * 6
     let x = r.x + r.w / 2 - total / 2
     names.forEach((n, i) => {
-      out.set(n, { x: x + ws[i] / 2, y: side === 'top' ? r.y : r.y + r.h, side, w: ws[i] })
+      out.set(n, { x: x + ws[i] / 2, y: side === 'top' ? r.y : r.y + r.h, side, w: ws[i], on: r })
       x += ws[i] + 6
     })
   }
+  // Tags of neighbouring blocks in one row push apart until none overlap; each
+  // caret stays on its own block, so a tag that moved still points at its block.
+  const rows = new Map<string, string[]>()
+  for (const [n, t] of out) if (t.side !== 'right') rows.set(`${t.side}|${Math.round(t.y)}`, [...(rows.get(`${t.side}|${Math.round(t.y)}`) ?? []), n])
+  for (const names of rows.values()) {
+    if (names.length < 2) continue
+    const ts = names.map((n) => out.get(n)!).sort((a, b) => a.x - b.x)
+    const at = ts.map((t) => t.x)
+    for (let round = 0; round < 30; round++) {
+      let moved = false
+      for (let i = 1; i < ts.length; i++) {
+        const need = (ts[i - 1].w + ts[i].w) / 2 + 6 - (ts[i].x - ts[i - 1].x)
+        if (need > 0.01) {
+          ts[i - 1].x -= need / 2
+          ts[i].x += need / 2
+          moved = true
+        }
+      }
+      if (!moved) break
+    }
+    ts.forEach((t, i) => {
+      if (Math.abs(t.x - at[i]) < 0.01) return
+      const r = t.on!
+      t.at = Math.max(r.x + 8, Math.min(r.x + r.w - 8, at[i]))
+    })
+  }
+  for (const t of out.values()) delete t.on
   return out
 }
 
@@ -884,7 +1019,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     if (s0 && s1) {
       const same = q?.to === p?.to
       const k = same ? 1 : mv || (beats.move ? 0 : 1)
-      tags.push({ name, label: p!.label ?? name, tone: p!.tone, x: lerp(s0.x, s1.x, k), y: lerp(s0.y, s1.y, k), side: k < 0.5 ? s0.side : s1.side, opacity: 1, w: s1.w })
+      tags.push({ name, label: p!.label ?? name, tone: p!.tone, x: lerp(s0.x, s1.x, k), y: lerp(s0.y, s1.y, k), side: k < 0.5 ? s0.side : s1.side, opacity: 1, w: s1.w, at: s0.at !== undefined || s1.at !== undefined ? lerp(s0.at ?? s0.x, s1.at ?? s1.x, k) : undefined })
     } else if (s1) tags.push({ name, label: p!.label ?? name, tone: p!.tone, ...s1, opacity: easeOut(at) })
     else if (s0) tags.push({ name, label: q!.label ?? name, tone: q!.tone, ...s0, opacity: 1 - easeOut(d || at) })
   }

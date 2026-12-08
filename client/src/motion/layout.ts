@@ -175,6 +175,8 @@ export interface Metrics {
   heads?: Record<string, number>
   /** Trees with a caption under some node somewhere in the run (their levels keep that spacing). */
   notes?: Record<string, boolean>
+  /** Grids: the widest gap between cells any frame of the run needs (for its arrows and their labels). */
+  gaps?: Record<string, number>
 }
 
 const REF_W = 54
@@ -215,6 +217,8 @@ export function measureFrames(frames: Frame[]): Metrics {
   const tall: NonNullable<Metrics['tall']> = {}
   const heads: Record<string, number> = {}
   const notes: Record<string, boolean> = {}
+  const gaps: Record<string, number> = {}
+  for (const f of lesson.frames) for (const s of f.structures) if (s.kind === 'grid') gaps[s.id] = Math.max(gaps[s.id] ?? 0, gridGap(s, f))
   for (const f of lesson.frames) for (const b of Object.values(f.blocks)) if (b.under) notes[b.of] = true
   for (const f of lesson.frames)
     for (const s of f.structures) {
@@ -259,7 +263,7 @@ export function measureFrames(frames: Frame[]): Metrics {
       if (s?.kind === 'scope' && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
-  return { data, cap, tmax, reach, tall, heads, notes }
+  return { data, cap, tmax, reach, tall, heads, notes, gaps }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
@@ -620,8 +624,7 @@ const grid: Builder = (s, f, m) => {
   if (!any) return { blocks: [], trays: [], w: 0, h: 0 }
   const { w, h } = size(f, m, s, any)
   // Arrows between cells (a DP table's dependencies) need room to show.
-  const arrows = Object.values(f.links).some((l) => f.blocks[l.from]?.of === s.id && f.blocks[l.to]?.of === s.id)
-  const gap = arrows || s.spaced ? 30 : 4
+  const gap = Math.max(gridGap(s, f), m.gaps?.[s.id] ?? 0)
   const pad = 6
   const left = s.rows?.length ? Math.max(m.heads?.[s.id] ?? 0, ...s.rows.map((t) => textWidth(t, 12.5))) + 14 : 0
   const top = s.colHeads?.length ? 24 : 0
@@ -969,6 +972,13 @@ export function planSlots(frames: Frame[], m: Metrics, width: number): Slots {
   }
   close()
   return slots
+}
+
+/** The gap between a grid's cells: room for arrows between them, and for their labels. */
+function gridGap(s: Structure, f: Frame) {
+  const inside = Object.values(f.links).filter((l) => f.blocks[l.from]?.of === s.id && f.blocks[l.to]?.of === s.id)
+  // Labelled arrows need room for their words between the cells, not only the line.
+  return inside.some((l) => l.label) ? 44 : inside.length || s.spaced ? 30 : 4
 }
 
 /** Lay out every frame of a run. With `foresight`, structures keep fixed slots for the whole run (planSlots). */

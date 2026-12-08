@@ -25,13 +25,17 @@ function crosses(pts, r, k = 2, round = false) {
   const x0 = r.x + k, x1 = r.x + r.w - k, y0 = r.y + k, y1 = r.y + r.h - k;
   if (x1 <= x0 || y1 <= y0) return false;
   const cx = r.x + r.w / 2, cy = r.y + r.h / 2, rx = r.w / 2 - k, ry = r.h / 2 - k;
-  for (let j = 1; j < pts.length; j++)
-    for (let s = 0; s <= 20; s++) {
-      const t = s / 20;
-      const x = pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * t;
-      const y = pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * t;
+  for (let j = 1; j < pts.length; j++) {
+    const [ax, ay] = pts[j - 1], [bx, by] = pts[j];
+    // Fine steps (at most 1 px apart) so a corner clip is never stepped over.
+    const n = Math.max(20, Math.ceil(Math.hypot(bx - ax, by - ay)));
+    for (let s = 0; s <= n; s++) {
+      const t = s / n;
+      const x = ax + (bx - ax) * t;
+      const y = ay + (by - ay) * t;
       if (round ? ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1 : x > x0 && x < x1 && y > y0 && y < y1) return true;
     }
+  }
   return false;
 }
 
@@ -164,6 +168,47 @@ function rest(mods, frames, width, name, opts = {}) {
   return problems;
 }
 
+/** A pointer tag's box, as Stage.tsx's TagView draws it. */
+function tagRect(t) {
+  const h = 22, c = 5;
+  if (t.side === 'top') return { x: t.x - t.w / 2, y: t.y - 8 - h - c + 2, w: t.w, h };
+  if (t.side === 'bottom') return { x: t.x - t.w / 2, y: t.y + 26 + c, w: t.w, h };
+  return { x: t.x + c, y: t.y - h / 2, w: t.w, h };
+}
+
+/**
+ * Labels at rest: pointer tags and arrow labels never sit on each other or on
+ * a box, and no arrow runs through a label it does not belong to.
+ */
+function labels(mods, frames, width, name, opts = {}) {
+  const { C, L } = mods;
+  const problems = [];
+  const lays = opts.lays ?? layOut(mods, frames, width, opts);
+  frames.forEach((f, i) => {
+    const where = `${name} frame ${i} at rest (${width}px)`;
+    const lay = lays[i];
+    const items = [];
+    for (const [n, t] of C.tagSpots(f, lay.blocks)) items.push({ id: `tag ${n}`, r: tagRect(t), on: f.pointers.find((p) => p.name === n)?.to });
+    const wires = C.routeWires(f, C.wiresOf(f), lay.blocks);
+    for (const w of wires) if (w.label && w.labelAt) {
+      const lw = L.textWidth(w.label, 12) + 12;
+      items.push({ id: `label of ${w.id}`, r: { x: w.labelAt[0] - lw / 2, y: w.labelAt[1] - 10, w: lw, h: 20 }, wire: w.id, also: w.also ?? [] });
+    }
+    for (let a = 0; a < items.length; a++)
+      for (let b = a + 1; b < items.length; b++) if (overlap(items[a].r, items[b].r, 1)) problems.push(`${where}: ${items[a].id} overlaps ${items[b].id}`);
+    for (const it of items)
+      for (const bl of Object.values(lay.blocks)) if (overlap(it.r, bl, 1)) problems.push(`${where}: ${it.id} sits on ${bl.id}`);
+    for (const w of wires) {
+      if (w.over) continue;
+      for (const it of items) {
+        if (it.wire === w.id || it.also?.includes(w.id) || it.on === w.from || it.on === w.to) continue;
+        if (crosses(w.path.pts, it.r, 3)) problems.push(`${where}: arrow ${w.id} runs through ${it.id}`);
+      }
+    }
+  });
+  return problems;
+}
+
 /**
  * Every Motion run on the site, with the modules to check them: the library's
  * lessons, every DSA lesson animation (adapt/trace.ts) and every GATE solution
@@ -197,4 +242,4 @@ async function loadRuns(which = ['library', 'dsa', 'gate']) {
   return { mods: { L, C, R }, runs };
 }
 
-module.exports = { midframes, stability, rest, layOut, camera, crosses, overlap, loadRuns, T_SAMPLES };
+module.exports = { midframes, stability, rest, labels, layOut, camera, crosses, overlap, loadRuns, T_SAMPLES };
