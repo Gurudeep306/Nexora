@@ -33,8 +33,8 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 
 ## Size of the course
 
-13 modules (0–12), 98 lessons, about 25 minutes each with their views and
-practice: roughly 40 hours of study, plus the module detective cases and the
+14 modules (0–13), 111 lessons, about 25 minutes each with their views and
+practice: roughly 46 hours of study, plus the module detective cases and the
 system design capstones.
 
 ## Where things stand

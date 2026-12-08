@@ -85,7 +85,7 @@ has none, and its schema is `scripts/engineering/lesson.schema.json`).
   "verified": "2026-12-20",             // the last date every fact was checked against its source
   "minutes": 25,                       // honest estimate including Explore
   "labels": ["live"],                  // live | recorded | model
-  "engines": ["sandbox"],
+  "engines": { "sandbox": "1.0", "browser": "1.0" },   // engine versions this lesson was verified with (RISKS.md R22)
   "code": ["code/server.js", "code/server-fixed.js"],
   "steps": [
     { "id": "question", "kind": "question" },

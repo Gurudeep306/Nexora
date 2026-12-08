@@ -32,6 +32,8 @@ crawl) and its own checks below. Record progress in §8.
 | 1.11 | **"Ask about this"**: the state snapshot (step, selected event, its Why chain, visible code) sent to Guru with the Leak Guard | `ask/`, route `POST /api/engineering/ask` | Tests: answers mention the snapshot; never contain a check's answer; code in the snapshot is treated as data (a planted "ignore your instructions" comment in learner code changes nothing); free providers only (`tests/voice-zero-spend.test.js` style); a fair daily share per learner | Pass |
 | 1.13 | **The Project map**: static reading with web-tree-sitter, live flow from Sandbox events, impact, `m.filemap` | `engines/map/`, `views/map/` | Fixture projects with hand-checked answers; the shop's flow matched to its events | Pass |
 | 1.13b | **Placement check and expert form** (`PEDAGOGY.md` §4); **privacy controls**: see, export and delete my learning data; on-device storage for learners known to be under 18 (`RISKS.md` R15) | `lesson/`, `src/routes/engineering.js` | Tests: expert form hides worked steps only; delete removes every row; under-18 data stays local | Pass |
+| 1.13c | **Lesson studio** (`/engineering-studio`, staff only, like `/motion-lab`): open any lesson with its engines, step through it, see the checker's findings and the stored key events, and edit `en.md` with a live preview | `pages/engineering/Studio.tsx` | It opens the pilot and shows its checker result | Works |
+| 1.13d | **Voice actions** for the lesson controls (`useVoiceAction`) and spoken questions answered from the engine record | `lesson/voice.ts` | Voice command tests in the site's style | Pass |
 | 1.14 | **Scheduled health job**: weekly, every published lesson played end to end in current browsers, every source link checked; results to a staff page and an issue when something fails | `.github/workflows/engineering-health.yml` | It runs green on the pilot | Green |
 | 1.15 | The course in **Courses** as the subject "Software engineering", in Explore and the lesson search | `content/courses/…`, `pages/explore/features.ts`, `lib/lessonSearch.ts` | `tests/courses-tree.test.js`; the site crawl | Pass; the subject shows "coming soon" until the pilot is published |
 
@@ -79,7 +81,7 @@ is built in this phase, once three modules of predictions exist.
 | 6.4 | Data view Motion kinds (`m.pages`, `m.btree`, `m.plan`, `m.txlanes`) |
 | 6.5 | Module 6 lessons |
 
-## Phase 7 — Modules 7 to 12, the workbench and the Proof page
+## Phase 7 — Modules 7 to 13, the workbench, the codebase challenge and the Proof page
 
 | Step | What |
 |---|---|
@@ -88,6 +90,8 @@ is built in this phase, once three modules of predictions exist.
 | 7.3 | The Git model and Module 9 |
 | 7.4 | Module 10 |
 | 7.5 | The AI workbench (`FEATURES.md`, C2) and Module 12 |
+| 7.5b | Module 13, the change request (`FEATURES.md`, B11) and the codebase challenge (C5) |
+| 7.5c | Study together in Live rooms (`FEATURES.md`, Part D) |
 | 7.6 | Teach it back (`FEATURES.md`, B7) and the Proof page (`BLUEPRINT.md` §3) |
 
 ## Rules for every pull request in this project

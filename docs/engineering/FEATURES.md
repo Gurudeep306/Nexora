@@ -142,6 +142,25 @@ work:
   secrets. With AI writing more code, seeing how a
   project fits together is how a person stays in charge of it.
 
+### 11. The change request
+
+Good design shows its worth when requirements change. In design lessons and
+capstones, after the learner's solution works, the lab adds a realistic new
+requirement ("orders can now be split across two payments"). The Project map
+then shows exactly which files, functions and tests the change touches, and a
+**change cost** (files and lines touched, tests broken). The learner sees the
+value of a design, not just hears it.
+
+### 12. Honest about what others already do
+
+Interactive system-design simulators already exist (for example Vetora,
+systemdesignsimulator.org, SyDe, and open-source projects on GitHub). We do
+not claim the chaos lab is new in itself. What is ours: the same code runs
+from the lesson to the simulation; every event has its Why chain; every run
+replays exactly and can be compared with another (two worlds); and what the
+learner predicted, explained and fixed becomes their record. Our own
+features are checked against the field once a year (`RISKS.md`, R20).
+
 ## Part C — Building with AI, correctly
 
 Most code is now written with AI, and most people hand the whole job to it.
@@ -210,6 +229,22 @@ A full module (in `CURRICULUM.md`), with the same standard as every other:
 | 12-09 | AI agents: what happens when AI runs commands itself? | An agent's steps and tool calls shown; where to put limits and approvals (Model, using Hive as a real case) |
 | 12-10 | When should you not use AI? | Cases where it costs more than it saves: security-critical code, unfamiliar systems you can't verify, licensing questions (Model) |
 
+### 5. The codebase challenge
+
+A 2026 interview format hands the candidate an unfamiliar multi-file
+codebase and an AI assistant, and asks them to read it, fix a bug, add a
+feature and speed something up. The codebase challenge is that, as practice:
+
+- a realistic project (several layers, tests, a known bug, a slow path) opens
+  with its Project map;
+- the learner may use the AI workbench; every action is recorded;
+- scoring rewards **understanding first** (did they find the right files from
+  the map before asking AI to change them?), **verification** (did they run
+  the tests and read the diff?), and the result (hidden checks).
+
+Each challenge ends with a replay of the learner's own session next to a
+model session, step by step.
+
 ### 4. Rules for AI inside this course
 
 - AI never replaces a lesson's text, view or check. The lesson is complete
@@ -219,3 +254,25 @@ A full module (in `CURRICULUM.md`), with the same standard as every other:
 - Only free providers. AI-written material is labelled.
 - AI output is never used as training data for our own models
   (`docs/voice/TRAINING.md`).
+
+## Part D — Working with the rest of NexoraGuru
+
+The course uses what the site already has, so it feels like one product:
+
+- **Voice** (`AGENTS.md`, Voice and the Action Graph): every lesson control is
+  a voice action through `useVoiceAction` ("next step", "why", "show the
+  server", "go to the redirect", "turn the network drop on"). Spoken questions
+  about the stage are answered from the engine's record, like Scene Voice,
+  before any AI is used.
+- **The virtual teacher** can narrate a lesson's steps on request, using the
+  lesson's own text (never inventing).
+- **Live rooms**: "Study together" shares one lesson stage in a Live room;
+  everyone sees the same step and knobs, and the host drives (later phase;
+  the stage state is small and replayable, so this is a state sync, not a
+  video).
+- **The desktop app**: engines are cached after first use, so lessons work
+  offline in the app, except the real-browser steps and AI.
+- **Explore and search**: every lesson is listed in Explore and found by the
+  site's lesson search.
+- **Review**: the misconception review uses the same spaced scheduler as GATE
+  review, and shows in the site's review queue.

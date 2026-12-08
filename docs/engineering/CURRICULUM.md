@@ -173,6 +173,8 @@ how failures are found.
 | 09-05 | How do you deploy without downtime? | Rolling, blue-green and canary releases, a bad version rolled back (Model) | Deployment strategies |
 | 09-06 | How do you know what a running system is doing? | Logs, metrics and traces for one slow request (Live) | Observability |
 | 09-07 | Something is broken at 2 a.m. Where do you start? | An incident case: symptoms, graphs, logs, the cause, the fix, the test that guards it (Model, built from NexoraGuru's real incidents) | Debugging, incident response |
+| 09-08 | What is "the cloud" actually renting you? | VMs, managed databases, object storage and serverless functions; what each costs and when it scales (Model) | IaaS vs PaaS vs serverless, cold starts |
+| 09-09 | Who restarts your server when it crashes at night? | An orchestrator scheduling containers, health checks, restarts and scaling (Model) | Kubernetes basics, health checks, autoscaling |
 
 ## Module 10 — Apps on devices
 
@@ -223,6 +225,47 @@ has its own **AI check** step (`LESSON-SPEC.md`, §2).
 | 12-08 | What new security risks does AI bring? |
 | 12-09 | AI agents: what happens when AI runs commands itself? |
 | 12-10 | When should you not use AI? |
+
+## Module 13 — Designing and testing code
+
+**Purpose:** design code that is easy to change and prove it works: the
+low-level design and machine-coding rounds that many Indian product companies
+use to filter candidates, and the testing every job needs.
+
+Every lesson uses the **change request** (`FEATURES.md`, B11): after the
+learner's design works, the lab adds a new requirement, and the Project map
+shows how many files and lines the change touches.
+
+| Id | Question | You see | Interview |
+|---|---|---|---|
+| 13-01 | What makes code easy or hard to change? | The same feature built two ways, then a change request; the Project map counts what each must touch (Live) | Coupling and cohesion, separation of concerns |
+| 13-02 | What do classes and objects really buy you? | Data and behaviour together vs apart; objects in memory and their links (Live, jsrun) | OOP pillars: encapsulation, abstraction, inheritance, polymorphism |
+| 13-03 | Why do people keep saying SOLID? | Each principle broken, the change request that hurts because of it, then fixed (Live) | SOLID with real reasons |
+| 13-04 | When is a design pattern the answer, and when is it noise? | Strategy, Observer, Factory, Builder, Singleton on real cases; the same problem with and without each (Live) | Common patterns, overuse |
+| 13-05 | How do you turn a problem statement into classes and tables? | A requirements list becoming entities, relations, a class diagram and a schema, step by step (Live) | Class diagrams, schema design, entities |
+| 13-06 | How do you finish a working app in 90 minutes? | A machine-coding problem (a parking lot) built in stages: core model, commands, edge cases, a change request, all running in the Sandbox (Live) | The machine-coding round |
+| 13-07 | What can go wrong when two threads share an object? | A race on a shared counter, then locks, atomic operations and their costs (Live, jsrun with simulated threads) | Thread safety, locks, deadlock |
+| 13-08 | What should you test, and how? | Unit, integration and end-to-end tests on the shop; what each catches and misses; the test pyramid (Live) | Testing levels, test pyramid |
+| 13-09 | What is a mock, and when does it lie to you? | A test passing with a mock while the real service fails (Live) | Mocks, stubs, fakes |
+| 13-10 | Why does a test pass on your laptop and fail in CI? | Flaky tests from time, order and shared state, each made visible and fixed (Live) | Flaky tests, test isolation |
+| 13-11 | You're given someone else's codebase and one hour. Where do you start? | The codebase challenge (`FEATURES.md`, C5): read the map, find the bug, add the feature, with an AI assistant available (Live) | The 2026 "existing codebase with AI" round |
+
+## Foundations already on NexoraGuru
+
+This course does not repeat theory the site already teaches. Lessons link
+to it at the point of need:
+
+- **Operating systems** (processes, threads, scheduling, memory): the OS
+  subject in Courses, linked from 04-03, 04-04 and 13-07.
+- **Computer networks** (layers, IP, TCP, routing): the CN subject, linked
+  from Module 1.
+- **Databases** (relational model, normal forms, SQL): the DBMS subject,
+  linked from Module 6.
+- **Data structures and algorithms**: the DSA course, linked wherever a
+  structure appears (B+trees in 06-02, queues in 07-04).
+
+Links use `subjectHref` and the course addresses (`AGENTS.md`), never
+hand-written paths.
 
 ---
 

@@ -278,6 +278,43 @@ governing text.
 and section number. We still explain in our own words; quotes are kept for
 definitions where the exact wording matters.
 
+## R20. Others build similar tools — watch
+
+**Finding.** Interactive system-design simulators with traffic and failure
+injection exist (Vetora, systemdesignsimulator.org, SyDe, several open-source
+projects), and AI interview tools are multiplying.
+
+**Decision.** Never claim a feature is unique unless it is checked. Our
+difference is the whole chain (real code, Why chain, exact replay, two
+worlds, the misconception map, proof of understanding) and the standard of
+explanation. A yearly review compares our features with the field and
+updates `FEATURES.md` §12 honestly.
+
+## R21. Missing what Indian interviews actually test — settled
+
+**Finding.** Many Indian product companies (Flipkart, Swiggy, Meesho, Ola
+and others, per 2026 preparation guides and candidate reports) run a 90-minute
+machine-coding or low-level-design round judged on class design, SOLID,
+patterns and working code; a newer format gives candidates an existing
+codebase and an AI assistant. The first curriculum had neither, nor testing.
+
+**Decision.** Module 13 (design and testing, including the machine-coding
+round and the codebase challenge), lessons 09-08 and 09-09 (cloud and
+orchestration), and links to the site's OS, CN, DBMS and DSA subjects instead
+of repeating them. The curriculum is reviewed against fresh interview reports
+once a year.
+
+## R22. Engines change under lessons — settled
+
+**Risk.** An engine improvement could silently change what a published
+lesson shows.
+
+**Decision.** Engines carry versions; each lesson records the engine versions
+it was verified with; the lesson's end-to-end run compares its key events
+(the ones its text describes) with a stored copy and fails on any change, so
+an engine change is never published without the lessons it affects being
+re-verified.
+
 ---
 
 ## Phase 0 spikes (each answers a risk with numbers)
