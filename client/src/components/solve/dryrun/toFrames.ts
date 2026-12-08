@@ -850,6 +850,15 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string, lang = 
      */
     const drawOne = (name: string, v: TV, key: string, label: string, global: boolean, cardName = name, depth = 0): void => {
         if (isList(v)) {
+          // Rows of text read cell by cell (g[r][c]): a maze or a board is a grid of characters.
+          const w0 = typeof v.i[0] === 'string' ? (v.i[0] as string).length : 0
+          if (v.i.length > 1 && w0 > 1 && w0 <= MAX_CELLS && v.i.every((x) => typeof x === 'string' && x.length === w0) && new RegExp(String.raw`\b${esc(name)}\s*\[[^\]]+\]\s*\[`).test(facts.src)) {
+            const rows: ListTV = { t: 'list', n: v.n, i: v.i.map((x) => ({ t: 'list', n: w0, i: [...(x as string)] }) as TV) }
+            const g = gridOf(key, label, rows, ctx, lastGrid.get(key))
+            lastGrid.set(key, g)
+            stage.push(g)
+            return
+          }
           const allScalar = v.i.every(isScalarTV)
           const allLists = v.i.length > 0 && v.i.every((x) => isList(x))
           // Items small enough to sit in a box: values, pairs like (node, dist), objects.
@@ -964,6 +973,13 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string, lang = 
     const graphObj = tree || nary ? null : objGraphOf(refVars, s.heap, 'heap:graphobj')
     const list = tree || nary || graphObj ? null : linkedOf(refVars, s.heap, 'heap:list')
     for (const st of [list, tree, nary, graphObj]) if (st) stage.push(st)
+    // An object no picture shows yet (a lone node before it has links): a box
+    // with the object written out, so the step that made it shows it.
+    {
+      const drawn = new Set<string>()
+      for (const st of [list, tree, nary, graphObj]) if (st) for (const nd of st.nodes) drawn.add(nd.id)
+      for (const [n, v] of top.vars) if (isRef(v) && !drawn.has(`o${v.id}`) && !(n in cards) && !stage.some((x) => x.id === `${top.k}:${n}`)) cards[n] = show(v, s.heap)
+    }
 
     // A variable holding part of a nested dict (node = node[ch]) rides on
     // that node of the tree instead of being drawn on its own.

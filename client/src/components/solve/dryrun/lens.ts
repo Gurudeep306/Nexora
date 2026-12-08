@@ -147,7 +147,7 @@ function isDict(v: LensValueOrList | undefined): v is LensDict {
 
 /** A target with its indexes worked out: freq[c] → freq['a'], g[r][c] → g[1][2]. */
 function targetLabel(target: string, look: Lookup, lang: string): string {
-  return target.replace(/\[([^\[\]]+)\]/g, (whole, inner: string) => {
+  return target.replace(/\[([^[\]]+)\]/g, (whole, inner: string) => {
     const v = evaluate(substitute(inner, look, lang), lang)
     return v === undefined ? whole : `[${typeof v === 'string' && v.length === 1 && !PY.has(lang) ? `'${v}'` : fmtValue(v, lang)}]`
   })

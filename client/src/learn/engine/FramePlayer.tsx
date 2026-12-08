@@ -148,7 +148,8 @@ export interface FramePlayerProps {
   title: string
   blurb?: ReactNode
   frames: Frame[]
-  error?: string | null
+  /** A plain sentence, or a full error view (the dry run's compiler message). */
+  error?: React.ReactNode
   /** Shown under the title: an input form, a sample picker… */
   header?: ReactNode
   /** The code panel for the current frame. */
@@ -426,7 +427,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
           {/* Wide animations scale to fit, so the stage is a named group the keyboard can reach (a group, not a landmark: a lesson may show the same animation twice). */}
           <div ref={stageRef} tabIndex={0} role="group" aria-label={`Animation: ${title}`} className={cn('viz-stage flex flex-1 flex-col justify-center px-3 py-5 sm:px-4 sm:py-7', focus ? 'min-h-[48vh]' : 'min-h-[190px] sm:min-h-[250px]')}>
             {error ? (
-              <p className="text-center text-[13px] text-state-error">{error}</p>
+              typeof error === 'string' ? <p className="text-center text-[13px] text-state-error">{error}</p> : error
             ) : onStage.length ? (
               <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} />
             ) : frame ? (

@@ -40,6 +40,18 @@ const EXPECT = {
   rec: { picture: (s) => s.kind === 'tree' && s.id === 'recursion', out: /^3$/ },
   str: { picture: (s) => s.kind === 'array' && /text/.test(s.label ?? ''), out: /^(1|True)$/ },
   pair: { picture: (s) => s.kind === 'grid' || s.kind === 'array', out: /^1$/ },
+  // Harder structures students build themselves.
+  trie: { picture: (s) => s.kind === 'tree' && /ends a word/.test(s.label ?? ''), out: /^2$/ },
+  dsu: { picture: (s) => s.kind === 'tree' && /sets/.test(s.label ?? ''), out: /^0 3$/ },
+  gridbfs: { picture: (s) => s.kind === 'grid' && /^g\b/.test(s.label ?? ''), also: (s) => s.kind === 'queue', out: /^(6|4)$/ },
+  dijkstra: { picture: (s) => s.kind === 'graph', also: (s) => s.kind === 'tree' && /heap/.test(s.label ?? ''), out: /^4$/ },
+  topo: { picture: (s) => s.kind === 'graph', also: (s) => s.kind === 'queue', out: /^\[0, 1, 2, 3\]$/ },
+  stackclass: { picture: (s) => s.kind === 'stack', out: /^3$/ },
+  dll: { picture: (s) => s.kind === 'list' && s.doubly, out: /^2$/ },
+  nary: { picture: (s) => s.kind === 'tree' && s.id !== 'recursion', out: /^5$/ },
+  bsearch: { picture: (s) => s.kind === 'array' && s.pointers && 'mid' in s.pointers, out: /^3$/ },
+  window: { picture: (s) => s.kind === 'array', out: /^9$/ },
+  dp1: { picture: (s) => s.kind === 'array' && /^dp/.test(s.label ?? s.id.split(':').pop()), out: /^8$/ },
 };
 
 const cases = fs
@@ -48,7 +60,7 @@ const cases = fs
   .filter((c) => LANGS[c.ext] && EXPECT[c.name]);
 
 test('the fixture set covers every structure in every language it is written for', () => {
-  assert.ok(cases.length >= 40, `${cases.length} programs`);
+  assert.ok(cases.length >= 55, `${cases.length} programs`);
   for (const lang of ['cpp', 'py', 'java', 'js'])
     for (const name of ['stack', 'queue', 'grid', 'list', 'tree', 'graph', 'rec'])
       assert.ok(cases.some((c) => c.ext === lang && c.name === name), `${name}.${lang} is missing`);

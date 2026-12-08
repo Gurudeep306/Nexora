@@ -39,6 +39,7 @@ import { CodeEditor } from '@/components/solve/CodeEditor'
 import { ProblemPanel } from '@/components/solve/ProblemPanel'
 import { TestcaseDeck } from '@/components/solve/TestcaseDeck'
 import { JudgeResults, JudgingCard, RunOutput } from '@/components/solve/ResultsPanel'
+import { mismatchNote } from '@/components/solve/codeLang'
 import { VerdictBanner } from '@/components/solve/VerdictBanner'
 import { teacherReact } from '@/voice/teacher/store'
 import { resultFromVerdict } from '@/voice/teacher/reactions'
@@ -1083,6 +1084,14 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
   />
   )
 
+  // Code written in another language than the one picked (Python pasted under C++): say so plainly.
+  const langHint = allDiagnostics.length > 0 || judgeResult?.verdict === 'CE' || runResult?.verdict === 'CE' ? mismatchNote(code, language) : null
+  const langHintView = langHint && (
+    <p role="note" className="m-0 mb-2 rounded-lg bg-[color-mix(in_oklab,var(--color-state-warning)_14%,transparent)] px-3 py-2 text-[12.5px] text-text-primary">
+      {langHint}
+    </p>
+  )
+
   const issuesList = allDiagnostics.length > 0 && (
     <ul className="m-0 list-none space-y-1.5 p-0" aria-label="Issues in your code">
       {allDiagnostics.map((d, i) => (
@@ -1221,6 +1230,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
             <p className="mb-1.5 text-[12px] font-semibold text-foreground-faint">
               {allDiagnostics.length} issue{allDiagnostics.length === 1 ? '' : 's'} in your code — click one to jump to its line
             </p>
+            {langHintView}
             {issuesList}
           </div>
         )}
