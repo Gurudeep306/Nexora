@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tshark
+      - run: sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/dumpcap && getcap /usr/bin/dumpcap
       - run: cd spikes/p00 && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install chromium
       - run: cd spikes/p00 && mkdir -p out && node s4.cjs
       - uses: actions/upload-artifact@v4
