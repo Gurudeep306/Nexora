@@ -17,7 +17,7 @@
   two frames and a time t in [0, 1], so a scrubber can stop anywhere.
 */
 import type { Block, Field, Frame, Tone } from './model.ts'
-import { FONT, refWidth, textWidth, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
+import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
 import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
 
 export const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -596,10 +596,192 @@ export function freshIds(LA: FrameLayout, LB: FrameLayout) {
   return out
 }
 
+const clash = (a: Rect, b: Rect) => a.x + 2 < b.x + b.w && b.x + 2 < a.x + a.w && a.y + 2 < b.y + b.h && b.y + 2 < a.y + a.h
+
+/** Blocks that move in this step, apart from values trading places along a row (those lift past each other). */
+function movers(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout) {
+  const lanes = rowLanes(A, LA, B, LB)
+  const out: string[] = []
+  for (const id of Object.keys(B.blocks)) {
+    const ra = LA.blocks[id]
+    const rb = LB.blocks[id]
+    if (!A.blocks[id] || !ra || !rb) continue
+    const dx = rb.x - ra.x
+    const dy = rb.y - ra.y
+    if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) continue
+    if (lanes.has(id)) continue
+    out.push(id)
+  }
+  return out
+}
+
+/** A value trading places along its row at eased time k: it leaves the row, slides, then settles. */
+export function traderAt(ra: Rect, rb: Rect, lift: number, k: number): Rect {
+  const off = ease(clamp01(Math.min(k, 1 - k) / 0.3))
+  return { x: lerp(ra.x, rb.x, ease(clamp01((k - 0.3) / 0.4))), y: lerp(ra.y, rb.y, k) - Math.sign(rb.x - ra.x) * lift * off, w: rb.w, h: rb.h }
+}
+
+/** How one block travels in the move beat: its share of the beat, and how far its path bows sideways. */
+export interface Travel {
+  win: [number, number]
+  bow: number
+  /** No clear path exists: fade out where it was, fade in where it lands (as reduced motion does). */
+  fade?: boolean
+}
+
+/** Where a travelling block is at fraction s of the move beat. */
+export function travelAt(ra: Rect, rb: Rect, s: number, tr?: Travel): Rect {
+  if (tr?.fade) return s < 0.5 ? { ...ra } : { ...rb }
+  const k = tr ? ease(clamp01((s - tr.win[0]) / (tr.win[1] - tr.win[0]))) : ease(s)
+  let x = lerp(ra.x, rb.x, k)
+  let y = lerp(ra.y, rb.y, k)
+  if (tr?.bow) {
+    const dx = rb.x - ra.x
+    const dy = rb.y - ra.y
+    const len = Math.hypot(dx, dy) || 1
+    const b = tr.bow * Math.sin(Math.PI * k)
+    x += (-dy / len) * b
+    y += (dx / len) * b
+  }
+  return { x, y, w: lerp(ra.w, rb.w, k), h: lerp(ra.h, rb.h, k) }
+}
+
+/** Does any mover pass through another block, or leave the space the two frames use? */
+function collides(ids: string[], plan: Map<string, Travel> | null, A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout) {
+  const lanes = rowLanes(A, LA, B, LB)
+  const still = Object.keys(B.blocks).filter((id) => A.blocks[id] && LA.blocks[id] && LB.blocks[id] && !ids.includes(id) && !lanes.has(id))
+  const traders = [...lanes.keys()]
+  const room = union([LA.bounds, LB.bounds])
+  for (let n = 1; n < 24; n++) {
+    const s = n / 24
+    const boxes = ids.map((id) => travelAt(LA.blocks[id], LB.blocks[id], s, plan?.get(id)))
+    const passing = traders.map((id) => traderAt(LA.blocks[id], LB.blocks[id], lanes.get(id)!, ease(s)))
+    for (let i = 0; i < boxes.length; i++) {
+      if (plan?.get(ids[i])?.fade) continue
+      const r = boxes[i]
+      if (r.x < room.x - 1 || r.y < room.y - 1 || r.x + r.w > room.x + room.w + 1 || r.y + r.h > room.y + room.h + 1) return true
+      for (let j = i + 1; j < boxes.length; j++) if (clash(r, boxes[j])) return true
+      for (const id of still) if (clash(r, LB.blocks[id])) return true
+      for (const q of passing) if (clash(r, q)) return true
+    }
+  }
+  return false
+}
+
+function* orders<T>(xs: T[]): Generator<T[]> {
+  if (xs.length <= 1) {
+    yield xs
+    return
+  }
+  for (let i = 0; i < xs.length; i++) for (const rest of orders([...xs.slice(0, i), ...xs.slice(i + 1)])) yield [xs[i], ...rest]
+}
+
+function* bows(n: number, size: number): Generator<number[]> {
+  if (n === 0) {
+    yield []
+    return
+  }
+  for (const rest of bows(n - 1, size)) for (const b of [0, size / 2, -size / 2, size, -size]) yield [...rest, b]
+}
+
+const laned = new WeakMap<FrameLayout, WeakMap<FrameLayout, Map<string, number>>>()
+
+/**
+ * Values moving along the same row in the same direction share one lane (the
+ * largest lift any of them needs), so movers keep their spacing; rightward
+ * ones pass over, leftward ones under.
+ */
+export function rowLanes(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout): Map<string, number> {
+  let inner = laned.get(LA)
+  if (!inner) laned.set(LA, (inner = new WeakMap()))
+  const hit = inner.get(LB)
+  if (hit) return hit
+  const lane = new Map<string, number>()
+  const most = new Map<string, number>()
+  const key = (of: string, y: number, dx: number) => `${of}|${Math.round(y)}|${Math.sign(dx)}`
+  // A row moved as a whole (something new placed beside it) glides flat: nothing trades places.
+  const shift = new Map<string, Set<number>>()
+  for (const id of Object.keys(B.blocks)) {
+    const ra = LA.blocks[id]
+    const rb = LB.blocks[id]
+    if (!A.blocks[id] || !ra || !rb) continue
+    const of = B.blocks[id].of
+    if (!shift.has(of)) shift.set(of, new Set())
+    shift.get(of)!.add(Math.round(rb.x - ra.x) * 10000 + Math.round(rb.y - ra.y))
+  }
+  for (const id of Object.keys(B.blocks)) {
+    if (shift.get(B.blocks[id].of)?.size === 1) continue
+    const ra = LA.blocks[id]
+    const rb = LB.blocks[id]
+    if (!A.blocks[id] || !ra || !rb) continue
+    const dx = rb.x - ra.x
+    if (Math.abs(dx) <= 1 || Math.abs(rb.y - ra.y) >= 1 || !sameRow(B, B.blocks[id].of)) continue
+    const k = key(B.blocks[id].of, rb.y, dx)
+    most.set(k, Math.max(most.get(k) ?? 0, rowLift(dx, rb.w, rb.h)))
+    lane.set(id, 0)
+  }
+  for (const id of lane.keys()) lane.set(id, most.get(key(B.blocks[id].of, LB.blocks[id].y, LB.blocks[id].x - LA.blocks[id].x))!)
+  // Rows stacked close (a list wrapped on a phone) can need the same gap for
+  // two lanes: then no lanes this step, and the planner stages these moves.
+  const ids = [...lane.keys()]
+  for (let n = 1; n < 24 && ids.length > 1; n++) {
+    const k = ease(n / 24)
+    const at = ids.map((id) => traderAt(LA.blocks[id], LB.blocks[id], lane.get(id)!, k))
+    for (let i = 0; i < at.length; i++)
+      for (let j = i + 1; j < at.length; j++)
+        if (clash(at[i], at[j])) {
+          inner.set(LB, new Map())
+          return inner.get(LB)!
+        }
+  }
+  inner.set(LB, lane)
+  return lane
+}
+
+const planned = new WeakMap<FrameLayout, WeakMap<FrameLayout, Map<string, Travel> | null>>()
+
+/**
+ * When blocks moving together would pass through each other (a wrapped list
+ * re-slotting on a phone), the move is staged (VISUALS.md §1): paths bow
+ * aside, or blocks go one after another, in the first plan that keeps every
+ * box clear and on the stage. When none is, they cross-fade to their new
+ * places instead. Null when moving together is already clear.
+ */
+export function movePlan(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout): Map<string, Travel> | null {
+  let inner = planned.get(LA)
+  if (!inner) planned.set(LA, (inner = new WeakMap()))
+  if (inner.has(LB)) return inner.get(LB)!
+  const ids = movers(A, LA, B, LB)
+  let out: Map<string, Travel> | null = null
+  if (ids.length >= 1 && collides(ids, null, A, LA, B, LB)) {
+    const size = Math.max(...ids.map((id) => LB.blocks[id].h)) + 8
+    const together: [number, number] = [0, 1]
+    let tries = 0
+    search: for (const order of ids.length <= 5 ? [ids, ...orders(ids)] : []) {
+      const first = order === ids
+      for (const bw of bows(ids.length, size)) {
+        if (++tries > 2000) break search
+        const plan = new Map(order.map((id, i) => [id, { win: first ? together : ([i / order.length, (i + 1) / order.length] as [number, number]), bow: bw[i] }]))
+        if (!collides(ids, plan, A, LA, B, LB)) {
+          out = plan
+          break search
+        }
+      }
+    }
+    // No clear path on this stage: the movers cross-fade to their new places.
+    if (!out) out = new Map(ids.map((id) => [id, { win: [0, 1] as [number, number], bow: 0, fade: true }]))
+  }
+  inner.set(LB, out)
+  return out
+}
+
 /** Everything to draw at time t of the change A → B (t = 1 is frame B at rest). */
 export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t: number, beats = planBeats(A, LA, B, LB), cache?: Map<string, RoutedWire[]>): Picture {
   const d = phase(beats.detach, t)
-  const mv = ease(phase(beats.move, t))
+  const mvRaw = phase(beats.move, t)
+  const mv = ease(mvRaw)
+  const plan = beats.move ? movePlan(A, LA, B, LB) : null
+  const lanes = beats.move ? rowLanes(A, LA, B, LB) : new Map<string, number>()
   const at = phase(beats.attach, t)
   const rects: Record<string, Placed> = {}
   const blocks: DrawBlock[] = []
@@ -610,16 +792,23 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     const ra = LA.blocks[id]
     const rb = LB.blocks[id]
     if (a && b && ra && rb) {
-      let x = lerp(ra.x, rb.x, mv)
-      let y = lerp(ra.y, rb.y, mv)
-      const dx = rb.x - ra.x
-      const dy = rb.y - ra.y
-      // Traders in a row arc past each other: rightward over, leftward under.
-      if (Math.abs(dx) > 1 && Math.abs(dy) < 1 && sameRow(B, b.of)) y += -Math.sign(dx) * Math.min(34, 10 + Math.abs(dx) * 0.22) * Math.sin(Math.PI * mv)
+      const tr = plan?.get(id)
+      const k = tr ? ease(clamp01((mvRaw - tr.win[0]) / (tr.win[1] - tr.win[0]))) : mv
+      const pos = tr ? travelAt(ra, rb, mvRaw, tr) : null
+      let x = pos ? pos.x : lerp(ra.x, rb.x, k)
+      let y = pos ? pos.y : lerp(ra.y, rb.y, k)
+      // Traders in a row pass in stages (VISUALS.md §1): rightward lifts over,
+      // leftward drops under, they slide, then settle. The lift clears the
+      // other trader (half a box each) or, on a longer trip, the whole row.
+      if (lanes.has(id)) {
+        const r = traderAt(ra, rb, lanes.get(id)!, mv)
+        x = r.x
+        y = r.y
+      }
       x = Number(x.toFixed(2))
       y = Number(y.toFixed(2))
-      const w = lerp(ra.w, rb.w, mv)
-      const h = lerp(ra.h, rb.h, mv)
+      const w = lerp(ra.w, rb.w, k)
+      const h = lerp(ra.h, rb.h, k)
       const changed = new Set<string>()
       b.fields.forEach((f, i) => {
         const g = a.fields[i]
@@ -627,7 +816,8 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       })
       const swap = changed.size ? easeOut(at) : 1
       rects[id] = { ...rb, x, y, w, h }
-      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: 1, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
+      const seen = tr?.fade && beats.move ? (mvRaw < 0.5 ? 1 - 2 * mvRaw : 2 * mvRaw - 1) : 1
+      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: seen, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
     } else if (a && ra && !b) {
       const k = easeOut(d)
       const [ex, ey] = ra.enter
@@ -731,5 +921,5 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
 
 function sameRow(f: Frame, of: string) {
   const k = f.structures.find((s) => s.id === of)?.kind
-  return k === 'array' || k === 'queue'
+  return k === 'array' || k === 'queue' || k === 'list'
 }

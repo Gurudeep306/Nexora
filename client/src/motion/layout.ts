@@ -154,6 +154,11 @@ export function textWidth(text: string, size: number, mono = true, weight = 600)
 
 const show = (v: string | number | null) => (v === null ? '' : String(v))
 
+/** How far a value moving along its row leaves it (choreo.ts): past a neighbour, half a box each way; further, a whole box. */
+export function rowLift(dx: number, w: number, h: number) {
+  return Math.abs(dx) > w * 1.5 ? h + 6 : h / 2 + 4
+}
+
 /** Sizes per structure, the widest any frame of the lesson needs. */
 export interface Metrics {
   /** record: width of the data compartment; cell/circle: the block's width. */
@@ -162,6 +167,8 @@ export interface Metrics {
   cap: Record<string, number>
   /** Latest time any timeline reaches in the lesson (its scale keeps that size). */
   tmax: Record<string, number>
+  /** Rows (arrays, queues, lists) whose values trade places in the run: the most places one moves in a step. */
+  reach?: Record<string, number>
 }
 
 const REF_W = 54
@@ -179,6 +186,26 @@ export function measureFrames(frames: Frame[]): Metrics {
   const data: Record<string, number> = {}
   const cap: Record<string, number> = {}
   const tmax: Record<string, number> = {}
+  // Foresight: rows whose values move along them get room to pass (reserved in every frame).
+  const reach: Record<string, number> = {}
+  for (let i = 1; i < frames.length; i++)
+    for (const s of frames[i].structures) {
+      const prev = frames[i - 1].structures.find((x) => x.id === s.id)
+      if (s.kind === 'list') {
+        // Records re-slotted by tidy(): how many slots one moves.
+        for (const [id, k] of Object.entries(s.slots ?? {})) {
+          const j = prev?.slots?.[id]
+          if (j !== undefined && j !== k) reach[s.id] = Math.max(reach[s.id] ?? 0, Math.abs(j - k))
+        }
+        continue
+      }
+      if (s.kind !== 'array' && s.kind !== 'queue') continue
+      const before = prev?.order ?? []
+      ;(s.order ?? []).forEach((id, k) => {
+        const j = before.indexOf(id)
+        if (j >= 0 && j !== k) reach[s.id] = Math.max(reach[s.id] ?? 0, Math.abs(j - k))
+      })
+    }
   for (const f of lesson.frames)
     for (const s of f.structures) {
       cap[s.id] = Math.max(cap[s.id] ?? 0, (s.order ?? []).length)
@@ -212,7 +239,7 @@ export function measureFrames(frames: Frame[]): Metrics {
       if (s?.kind === 'scope' && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
-  return { data, cap, tmax }
+  return { data, cap, tmax, reach }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
@@ -904,6 +931,13 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
     if (p.tagSide === 'right') rects.push({ x: p.x + p.w, y: p.y, w: 70, h: p.h })
   }
   for (const t of titles) rects.push({ x: t.x, y: t.y - 12, w: textWidth(t.text, 12, false, 600), h: 16 })
+  // Room for values passing each other along a row (one over, one under).
+  for (const p of Object.values(blocks)) {
+    const n = m.reach?.[f.blocks[p.id]?.of ?? '']
+    if (!n) continue
+    const lift = rowLift(n * p.w, p.w, p.h)
+    rects.push({ x: p.x, y: p.y - lift, w: p.w, h: p.h + 2 * lift })
+  }
   for (const k of marks) {
     const tw = textWidth(k.text, k.big ? 26 : 12, !k.big && !k.sans)
     rects.push({ x: k.anchor === 'middle' ? k.x - tw / 2 : k.anchor === 'end' ? k.x - tw : k.x, y: k.y - 12, w: tw, h: 16 })
