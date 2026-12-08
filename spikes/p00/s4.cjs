@@ -6,7 +6,7 @@ const fs = require('fs')
 const TARGETS = ['cloudflare-quic.com', 'www.google.com']
 const REPS = 3
 const sh = (args) => execFileSync('tshark', args, { encoding: 'utf8', maxBuffer: 1 << 28 })
-const count = (pcap, keys, filter) => sh(['-r', pcap, '-o', `tls.keylog_file:${keys}`, '-Y', filter, '-T', 'fields', '-e', 'frame.number']).split('\n').filter(Boolean).length
+const count = (pcap, keys, filter) => { try { return sh(['-r', pcap, '-o', `tls.keylog_file:${keys}`, '-Y', filter, '-T', 'fields', '-e', 'frame.number']).split('\n').filter(Boolean).length } catch (e) { return 'filter failed: ' + String(e.stderr || e.message).split('\n')[0] } }
 ;(async () => {
   console.log(execFileSync('tshark', ['-v'], { encoding: 'utf8' }).split('\n')[0])
   const results = []
@@ -20,7 +20,7 @@ const count = (pcap, keys, filter) => sh(['-r', pcap, '-o', `tls.keylog_file:${k
     try { await p.goto(`https://${host}/`, { waitUntil: 'load', timeout: 30000 }); proto = await p.evaluate(() => performance.getEntriesByType('navigation')[0].nextHopProtocol) } catch (e) { err = e.message.split('\n')[0] }
     await p.waitForTimeout(2000); await b.close()
     await new Promise((r) => setTimeout(r, 2000))
-    execFileSync('sudo', ['pkill', '-INT', '-f', `-w ${pcap}`]); await new Promise((r) => setTimeout(r, 2000))
+    const exited = new Promise((r) => cap.once('exit', r)); process.kill(cap.pid, 'SIGINT'); await Promise.race([exited, new Promise((r) => setTimeout(r, 10000))])
     execFileSync('sudo', ['chmod', 'a+r', pcap])
     const r = { host, rep, nextHopProtocol: proto, err, keylogLines: fs.existsSync(keys) ? fs.readFileSync(keys, 'utf8').split('\n').filter(Boolean).length : 0 }
     if (fs.existsSync(pcap)) Object.assign(r, {
