@@ -265,7 +265,7 @@ export function Composer({
           )}
 
           {poll && (
-            <div className="mt-2 space-y-2 rounded-xl border border-border p-3">
+            <div className="mt-2 space-y-2 rounded-xl ui-solid p-3 bg-bg-surface">
               {poll.options.map((o, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <input
@@ -317,7 +317,7 @@ export function Composer({
           )}
 
           {quote && (
-            <div className="mt-2 rounded-xl border border-border px-3 py-2.5">
+            <div className="mt-2 rounded-xl ui-solid px-3 py-2.5 bg-bg-surface">
               <div className="flex items-center gap-2 text-[13px]">
                 <Avatar seed={quote.author.username} avatar={quote.author.avatar} src={quote.author.avatar_url} name={displayName(quote.author)} size="xs" ring={false} />
                 <span className="font-medium text-text-primary">{displayName(quote.author)}</span>

@@ -487,7 +487,7 @@ function Burst() {
 function ImageGrid({ images, onOpen }: { images: string[]; onOpen: (i: number) => void }) {
   const n = images.length
   return (
-    <div className={cn('grid gap-1 overflow-hidden rounded-xl border border-border', n === 1 ? 'grid-cols-1' : 'grid-cols-2', n > 2 && 'aspect-[16/10]')}>
+    <div className={cn('grid gap-1 overflow-hidden rounded-xl ui-solid bg-bg-surface', n === 1 ? 'grid-cols-1' : 'grid-cols-2', n > 2 && 'aspect-[16/10]')}>
       {images.map((src, i) => (
         <button
           key={src}
@@ -540,7 +540,7 @@ function PollView({ poll, onVote }: { poll: NonNullable<Post['poll']>; onVote: (
       {poll.options.map((o, i) => {
         const pct = poll.total ? Math.round((o.votes / poll.total) * 100) : 0
         return showResults ? (
-          <div key={i} className="relative overflow-hidden rounded-lg border border-border px-3 py-2 text-sm">
+          <div key={i} className="relative overflow-hidden rounded-lg ui-solid px-3 py-2 text-sm bg-bg-surface">
             <motion.span
               className={cn('absolute inset-y-0 left-0', o.votes === max && max > 0 ? 'bg-accent-brand/20' : 'bg-bg-surface-3')}
               initial={{ width: 0 }}
@@ -569,7 +569,7 @@ function PollView({ poll, onVote }: { poll: NonNullable<Post['poll']>; onVote: (
 
 function QuotedPost({ quote }: { quote: NonNullable<Post['quote']> }) {
   if ('unavailable' in quote && quote.unavailable) {
-    return <div className="rounded-xl border border-border px-3 py-3 text-sm text-text-muted">This post is unavailable.</div>
+    return <div className="rounded-xl ui-solid px-3 py-3 text-sm text-text-muted bg-bg-surface">This post is unavailable.</div>
   }
   const q = quote as Post
   return (

@@ -29,9 +29,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     title: 'Learn',
     line: 'Courses where every idea is animated step by step.',
     items: [
-      { id: 'dsa', name: 'DSA course', what: 'Chapters with animations, proofs and problems with editorials in five languages.', where: 'Learn → Data Structures & Algorithms', to: '/courses/dsa', icon: 'learn', tags: 'arrays graphs trees dp' },
-      { id: 'subjects', name: 'CS subjects', what: 'Lessons for every subject, with a skill tree, a plan and a leaderboard.', where: 'Learn → pick a subject', to: '/courses', icon: 'book' },
-      { id: 'ai-courses', name: 'AI courses', what: 'From school maths to how big models are built.', where: 'Learn → AI courses', to: '/learn/ai-courses', icon: 'brain' },
+      { id: 'dsa', name: 'DSA course', what: 'Chapters with animations, proofs and problems with editorials in five languages.', where: 'Courses → Data Structures & Algorithms', to: '/courses/dsa', icon: 'learn', tags: 'arrays graphs trees dp' },
+      { id: 'subjects', name: 'CS subjects', what: 'Lessons for every subject, with a map of its chapters, a plan and a leaderboard.', where: 'Courses → pick a subject', to: '/courses', icon: 'book' },
+      { id: 'ai-courses', name: 'AI courses', what: 'From school maths to how big models are built.', where: 'Courses → AI courses', to: '/learn/ai-courses', icon: 'brain' },
       { id: 'mirror', name: 'Mirror Run', what: 'Say your approach; it runs beside the lesson’s animation and shows the first step that differs.', where: 'Under any lesson animation', to: '/courses/dsa', icon: 'route', tags: 'voice pseudocode approach' },
       { id: 'listen', name: 'Listen to a lesson', what: 'Lessons read aloud, the spoken word underlined as it goes.', where: 'Any notes or lesson page → Listen', to: '/courses', icon: 'monitor', tags: 'read aloud audio' },
       { id: 'highlights', name: 'Highlights and notes', what: 'Highlight lines in a lesson and write notes beside them.', where: 'Select text in a lesson', to: '/gate/notebook', icon: 'bookmark' },

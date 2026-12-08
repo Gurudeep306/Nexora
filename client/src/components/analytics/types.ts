@@ -54,7 +54,7 @@ export interface PerformanceResponse {
   weeklyProgress: { week: string; solved: number; xp: number; activeDays: number }[]
   tagAnalysis: { tag: string; solved: number; attempted: number; total: number; solveRate: number; maxRating: number; avgRating: number }[]
   recommendations: { tag: string; solveRate: number; problems: { id: number; title: string; problem_id: string; platform: string; rating: number; solve_status: string }[] }[]
-  nextLevel: { level: number; name: string; color: string; xpNeeded: number; probsNeeded: number; daysEstimate: number } | null
+  nextLevel: { level: number; name: string; color: string; xpNeeded: number; probsNeeded: number; daysEstimate: number | null } | null
   avgDailyXp: number
   avgDailySolves: number
   consistencyScore: number

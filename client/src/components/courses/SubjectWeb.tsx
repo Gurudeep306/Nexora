@@ -96,7 +96,7 @@ export function SubjectWeb({ subjectId }: { subjectId: string }) {
         ))}
       </ol>
       <div className="sw-scroll">
-        <div className="sw-plane" style={{ aspectRatio: `${layout.w} / ${layout.h}`, minWidth: `${Math.min(layout.w, 720)}px`, maxWidth: `${layout.w}px` }}>
+        <div className="sw-plane" style={{ aspectRatio: `${layout.w} / ${layout.h}`, minWidth: `${Math.min(layout.w, Math.max(720, Math.round((132 * layout.w) / box.w)))}px`, maxWidth: `${layout.w}px`, ['--sw-box' as string]: box.w / layout.w }}>
           <svg className="sw-links" viewBox={`${layout.minX} ${layout.minY} ${layout.w} ${layout.h}`} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <marker id={`sw-dart-${s.id}`} viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">

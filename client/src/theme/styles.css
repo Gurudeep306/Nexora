@@ -1600,17 +1600,6 @@
   font-size: 1.5rem;
   letter-spacing: -0.01em;
 }
-[data-kit='journal'] .an-empty {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  border-radius: 0;
-  border-width: 0 0 0 2px;
-  border-color: var(--color-text-primary);
-  background: transparent;
-}
-[data-kit='journal'] .an-page .glow-box {
-  border-color: var(--color-border);
-}
 
 /* ── Field Journal — phase 7: Social ───────────────────────────────────── */
 /* One reading column: posts on ivory with the body in serif, reactions as
@@ -1630,13 +1619,6 @@
 }
 [data-kit='journal'] .so-fresh {
   box-shadow: 0 0 #0000;
-}
-[data-kit='journal'] .so-aside .card {
-  border: 0;
-  border-top: 1px solid var(--color-text-primary);
-  border-radius: 0;
-  background: transparent;
-  padding-inline: 0;
 }
 [data-kit='journal'] .so-aside .card h2 {
   font-family: var(--font-display);

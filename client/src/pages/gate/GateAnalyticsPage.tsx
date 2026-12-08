@@ -416,7 +416,7 @@ function TypeBreakdown({ rows }: { rows: GateSummary['byType'] }) {
       {rows.map((t) => {
         const a = pct(t.accuracy)
         return (
-          <li key={t.type} className="rounded-xl border border-border p-3">
+          <li key={t.type} className="rounded-xl ui-solid p-3 bg-bg-surface">
             <p className="flex items-baseline justify-between">
               <span className="text-[13px] font-semibold text-text-primary">{t.type}</span>
               <span className="text-[11.5px] text-text-muted tabular-nums">{t.attempted} Qs</span>

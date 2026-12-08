@@ -116,7 +116,7 @@ function ProblemRecord({ a }: { a: ProblemAnalysis }) {
     ['Fastest', a.bestMs !== null ? `${a.bestMs} ms` : '—'],
   ]
   return (
-    <section aria-label="Your record on this problem" className="mb-3 rounded-lg border border-border px-3 py-2.5">
+    <section aria-label="Your record on this problem" className="mb-3 rounded-lg ui-solid px-3 py-2.5 bg-bg-surface">
       <p className="m-0 text-[13px] text-foreground">{solvedLine}</p>
       <dl className="m-0 mt-2 grid grid-cols-4 gap-2">
         {cells.map(([k, v]) => (

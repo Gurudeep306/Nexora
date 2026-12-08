@@ -126,7 +126,7 @@ function FigureFrame({
 
   return (
     <figure className="gate-fig m-0" data-ink={isDraft ? 'original' : ink}>
-      <div className="gate-fig-surface group relative overflow-hidden rounded-xl border border-border">
+      <div className="gate-fig-surface group relative overflow-hidden rounded-xl ui-solid bg-bg-surface">
         <button
           type="button"
           onClick={onOpen}
