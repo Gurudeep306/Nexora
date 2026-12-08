@@ -406,7 +406,7 @@ from a range, since test files run in parallel and a clash fails the run.
   accuracy is a percentage, so use `rightShare`. The GATE bar shows every
   section in one row, never a "More" menu (owner's choice, 2026-12): Home,
   Past questions, Tests, Review, Report, Syllabus, Planner, Notebook,
-  Lessons, Leaderboard. Pages inside a section light its tab instead of
+  Lessons (`/gate/lessons`), Leaderboard. Pages inside a section light its tab instead of
   having one (`also` in `gate/shell/nav.ts`): practice → Past questions, the
   full mock → Tests, analytics → Report, the daily question → Home.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
@@ -454,9 +454,11 @@ from a range, since test files run in parallel and a clash fails the run.
   with a line each in `content/nexus/_streams.json`), each laid out on its own
   and packed foundations-first; a cluster's outline shows only while all its
   subjects are in place, and Reset restores every box and the view. Course
-  tracks (`content/courses/tracks.json`: GATE CSE, GATE DA) filter the list and
-  dim the rest of the map (`?track=`); GATE's Lessons tab opens its own exam's
-  track. A subject with written lessons counts progress in lessons. Served by
+  tracks (`content/courses/tracks.json`: GATE CSE, GATE DA) belong to GATE:
+  GATE → Lessons (`/gate/lessons`, `pages/gate/GateLessonsPage.tsx`) lists the
+  chosen paper's subjects with progress, chapters, the next lesson and each
+  subject's past questions; Courses has no GATE filter (owner, 2026-12), and an
+  old `/courses?track=gate-…` link opens GATE → Lessons on that paper. A subject with written lessons counts progress in lessons. Served by
   `GET /api/courses/tree`. The page (`pages/CoursesPage.tsx`,
   `components/courses/`) draws it with React Flow on a bounded plane (boxes
   drag but never leave it), each subject carrying its own small chapter web

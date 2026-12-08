@@ -1,5 +1,5 @@
 {
-  "note": "Course tracks: the subjects each GATE paper's syllabus draws on (official syllabi: content/syllabus/gate-cs.json and the GATE DA brochure). Courses shows them with the track switch; GATE's Lessons tab opens its own paper's track. Reviewed by hand; tests/courses-tree.test.js checks every id.",
+  "note": "Course tracks: the subjects each GATE paper's syllabus draws on (official syllabi: content/syllabus/gate-cs.json and the GATE DA brochure). GATE → Lessons (/gate/lessons) lists the chosen paper's subjects from here. Reviewed by hand; tests/courses-tree.test.js checks every id.",
   "tracks": [
     {
       "id": "gate-cse",

@@ -51,6 +51,7 @@ const GateHomePage = lazy(pageLoaders.GateHomePage)
 const GateAnalyticsPage = lazy(pageLoaders.GateAnalyticsPage)
 const GatePyqsPage = lazy(pageLoaders.GatePyqsPage)
 const GateReportPage = lazy(pageLoaders.GateReportPage)
+const GateLessonsPage = lazy(pageLoaders.GateLessonsPage)
 const GateSyllabusPage = lazy(pageLoaders.GateSyllabusPage)
 const GatePlannerPage = lazy(pageLoaders.GatePlannerPage)
 const GateNotebookPage = lazy(pageLoaders.GateNotebookPage)
@@ -249,6 +250,7 @@ export default function App() {
             <Route path="/gate/practice" element={<GatePage />} />
             <Route path="/gate/pyqs" element={<GatePyqsPage />} />
             <Route path="/gate/report" element={<GateReportPage />} />
+            <Route path="/gate/lessons" element={<GateLessonsPage />} />
             <Route path="/gate/subjects/:subject" element={<GateSubjectAlias />} />
             <Route path="/gate/subjects/:subject/:node" element={<GateSubjectAlias />} />
             {/* The GATE notes are Courses lessons now (their subject id is the course id). */}
