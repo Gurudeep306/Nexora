@@ -6,7 +6,7 @@
 import { memo } from 'react'
 import { FONT, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
-import { dataCell, dotY, refCell, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
+import { dataCell, dotY, refCell, tagRect, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
 
 const show = (v: string | number | null) => (v === null ? '' : String(v))
 
@@ -283,17 +283,19 @@ function TagView({ t }: { t: DrawTag }) {
   let caret: string
   // The caret points at the tag's own block, even when the label moved aside for a neighbour.
   const cx = Math.max(t.x - t.w / 2 + c + 2, Math.min(t.x + t.w / 2 - c - 2, t.at ?? t.x))
+  // One geometry for drawing and for the camera (choreo.ts tagRect).
+  const box = tagRect(t)
   if (t.side === 'top') {
-    x = t.x - t.w / 2
-    y = t.y - 8 - h - c + 2
+    x = box.x
+    y = box.y
     caret = `M${cx - c},${y + h - 0.5}L${cx},${y + h + c}L${cx + c},${y + h - 0.5}Z`
   } else if (t.side === 'bottom') {
-    x = t.x - t.w / 2
-    y = t.y + 26 + c
+    x = box.x
+    y = box.y
     caret = `M${cx - c},${y + 0.5}L${cx},${y - c}L${cx + c},${y + 0.5}Z`
   } else {
-    x = t.x + c
-    y = t.y - h / 2
+    x = box.x
+    y = box.y
     caret = `M${x + 0.5},${t.y - c}L${x - c},${t.y}L${x + 0.5},${t.y + c}Z`
   }
   return (

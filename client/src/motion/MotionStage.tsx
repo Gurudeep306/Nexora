@@ -8,7 +8,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Frame } from './model.ts'
 import { layoutRun, measureFrames, union, type FrameLayout } from './layout.ts'
-import { picture, planBeats, routeWires, wiresOf, type RoutedWire } from './choreo.ts'
+import { picture, planBeats, routeWires, tagRect, tagSpots, wiresOf, type RoutedWire } from './choreo.ts'
 import { Stage } from './Stage.tsx'
 import './motion.css'
 
@@ -79,6 +79,8 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
         const ys = w.path.pts.map((p) => p[1])
         rects.push({ x: Math.min(...xs) - 4, y: Math.min(...ys) - 4, w: Math.max(...xs) - Math.min(...xs) + 8, h: Math.max(...ys) - Math.min(...ys) + 8 })
       }
+      // Pointer tags can be wider than their block (a long name): the stage holds them whole.
+      for (const t of tagSpots(f, layouts[i].blocks).values()) rects.push(tagRect(t))
     })
     return union(rects)
   }, [layouts, frames])

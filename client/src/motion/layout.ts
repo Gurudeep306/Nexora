@@ -1144,7 +1144,10 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
     const n = m.reach?.[f.blocks[p.id]?.of ?? '']
     if (!n) continue
     const lift = rowLift(n * p.w, p.w, p.h)
-    rects.push({ x: p.x, y: p.y - lift, w: p.w, h: p.h + 2 * lift })
+    // The pointer tags ride with their value, so their band moves with it too.
+    const above = p.tagSide === 'top' ? TAG_BAND : 0
+    const below = p.tagSide === 'bottom' ? TAG_BAND + 18 : 0
+    rects.push({ x: p.x, y: p.y - lift - above, w: p.w, h: p.h + 2 * lift + above + below })
   }
   for (const k of marks) {
     const tw = textWidth(k.text, k.big ? 26 : 12, !k.big && !k.sans)

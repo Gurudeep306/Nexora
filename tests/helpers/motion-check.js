@@ -49,6 +49,7 @@ function camera(mods, frames, lays) {
       const ys = w.path.pts.map((p) => p[1]);
       rects.push({ x: Math.min(...xs) - 4, y: Math.min(...ys) - 4, w: Math.max(...xs) - Math.min(...xs) + 8, h: Math.max(...ys) - Math.min(...ys) + 8 });
     }
+    for (const t of C.tagSpots(f, lays[i].blocks).values()) rects.push(C.tagRect(t));
   });
   const u = L.union(rects);
   return { x: u.x - PAD, y: u.y - PAD, w: u.w + 2 * PAD, h: u.h + 2 * PAD };
@@ -94,6 +95,7 @@ function midframes(mods, frames, width, name, opts = {}) {
         }
       }
       for (const d of seen) if (!inside(d, view)) problems.push(`${where}: ${d.id} leaves the stage`);
+      for (const t of p.tags) if (t.opacity > 0.5 && !inside(C.tagRect(t), view)) problems.push(`${where}: tag ${t.name} leaves the stage`);
     }
   }
   return problems;
@@ -168,13 +170,6 @@ function rest(mods, frames, width, name, opts = {}) {
   return problems;
 }
 
-/** A pointer tag's box, as Stage.tsx's TagView draws it. */
-function tagRect(t) {
-  const h = 22, c = 5;
-  if (t.side === 'top') return { x: t.x - t.w / 2, y: t.y - 8 - h - c + 2, w: t.w, h };
-  if (t.side === 'bottom') return { x: t.x - t.w / 2, y: t.y + 26 + c, w: t.w, h };
-  return { x: t.x + c, y: t.y - h / 2, w: t.w, h };
-}
 
 /**
  * Labels at rest: pointer tags and arrow labels never sit on each other or on
@@ -188,7 +183,7 @@ function labels(mods, frames, width, name, opts = {}) {
     const where = `${name} frame ${i} at rest (${width}px)`;
     const lay = lays[i];
     const items = [];
-    for (const [n, t] of C.tagSpots(f, lay.blocks)) items.push({ id: `tag ${n}`, r: tagRect(t), on: f.pointers.find((p) => p.name === n)?.to });
+    for (const [n, t] of C.tagSpots(f, lay.blocks)) items.push({ id: `tag ${n}`, r: C.tagRect(t), on: f.pointers.find((p) => p.name === n)?.to });
     const wires = C.routeWires(f, C.wiresOf(f), lay.blocks);
     for (const w of wires) if (w.label && w.labelAt) {
       const lw = L.textWidth(w.label, 12) + 12;
