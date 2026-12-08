@@ -38,6 +38,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 3. Live class: teacher drives the stage; students predict; spread shown before reveal.
 4. Aggregate misconception map; readiness reports shared per student's choice.
 5. Class tests with seeded variants.
+6. Optional, after the classroom works: LTI 1.3 so colleges can add the course to Moodle or another learning system, with single sign-on and grades returned.
 
 ## Tests and checks
 

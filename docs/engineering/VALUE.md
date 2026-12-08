@@ -45,6 +45,9 @@ hypotheses, the knobs they turned, the tests they ran, the AI prompts they
 wrote and what they checked before accepting the output.
 
 - On the Proof page (phase P27), the learner can share chosen replays.
+- Replays are **signed by our server** when the work is finished (a
+  signature over the run record and the action log), so any later change is
+  detectable by anyone who opens it.
   An employer watches the reasoning, not a score.
 - This is a **work sample**, the kind of evidence selection research
   supports, made watchable.
@@ -105,6 +108,10 @@ from public interview reports and reviewed every year (`RISKS.md` R21).
 - **Placement-readiness reports** per student, shared only with each
   student's consent (and, for under-18s, as `RISKS.md` R15 requires).
 - **Drives and tests** with seeded variants (V2).
+- **Inside the college's own learning system:** colleges using Moodle (whose
+  use is growing fast in India) or another system can add the course through
+  the LTI 1.3 standard, so students sign in once and grades flow back
+  (optional, after the classroom itself works).
 
 ### V6. A growing library, written with the engines
 

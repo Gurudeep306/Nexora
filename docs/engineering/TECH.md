@@ -21,10 +21,13 @@ bump.
    lesson.
 4. **Exact versions, pinned** in `client/package.json` (no `^` or `~`), with
    the lock file committed.
-5. **Served from our own server.** WebAssembly and other large files are
-   copied into the build (`client/public/engineering/vendor/`), never loaded
-   from a CDN at runtime. If a library's site disappears, the course still
-   works.
+5. **Served from our own hosts.** WebAssembly, engines and other large
+   static files are our own copies, never loaded from a third party's CDN at
+   runtime. They are published to **our own static host on Cloudflare Pages**
+   (`static.nexoraguru.in`, our account; static requests are free and
+   unlimited), so they don't use the VM's bandwidth or memory; the VM keeps a
+   copy as the fallback. If a library's site disappears, the course still
+   works (`RISKS.md` R36).
 6. **Loaded only where needed.** Each heavy piece is its own chunk, loaded by
    the lessons that use it (the site's lag-free rule).
 7. **Licences:** MIT, Apache-2.0, BSD, ISC, MPL-2.0, the PostgreSQL licence
@@ -109,6 +112,7 @@ Each is specified in `ENGINES.md`.
 | test262 | jsrun instrumentation | to verify in spike S10 (published under a BSD licence by Ecma, per its repository; confirm) |
 | PGlite in Node | NexoraDB differential tests | Apache-2.0 |
 | Playwright with Chromium, Firefox, WebKit (already in the site's tooling) | Browser differential tests, lesson runs | Apache-2.0 |
+| autocannon (load testing the lab and pages before a launch) | Launch readiness (phase P39) | MIT (to confirm in spike S10) |
 
 ## 5. Browser features we rely on
 

@@ -19,6 +19,8 @@ What learners get:
 - **The hub** with the live panel: their own visit to the page, hop by hop,
   with their real timings, their browser's real TLS hello, and a live DNS
   lookup they can run on any name (`PRESENTATION.md` §3).
+- **Lesson 00-00**, "The words you need", for anyone new to client, server
+  and request.
 - **Lesson 00-01**, "What happens between pressing Enter and seeing a page?",
   on their own request.
 - **The pilot, lesson 02-01**, "Why does refreshing a payment page warn you?",
@@ -33,7 +35,8 @@ What learners get:
 - Try before signing up, if the owner allowed it.
 
 Phases needed: P00, P01, P28, P02, P03, P04, P05, P06, P07, P08, P09, P10,
-P12, P29, P30, and from P37 the share link and "Report a mistake".
+P12, P29, P30, P39 (launch readiness), and from P37 the share link and
+"Report a mistake".
 
 Not in Release 1: NexoraDB, the simulator, the Git model, the Project map,
 seeded variants, the classroom, the interview simulator, the Build track.

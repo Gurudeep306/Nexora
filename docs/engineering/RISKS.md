@@ -196,7 +196,8 @@ quietly becomes wrong.
 **Decision.** The `verified` date on every lesson, the citation checker,
 the browser differential suite, the monthly recordings and the weekly health
 job (`FEATURES.md`, Part A). A lesson not verified for 12 months is flagged
-on the staff page for review.
+on the staff page for review; Module 12 (AI), which changes fastest, is
+flagged after 6 months.
 
 ## R15. Learners under 18, and India's data protection law — open (owner and legal check)
 
@@ -302,7 +303,9 @@ machine-coding or low-level-design round judged on class design, SOLID,
 patterns and working code; a newer format gives candidates an existing
 codebase and an AI assistant. The first curriculum had neither, nor testing.
 
-**Decision.** Module 13 (design and testing, including the machine-coding
+**Decision.** Company names appear only to describe public interview
+formats, with no logos and a note that NexoraGuru is not affiliated with
+them. Module 13 (design and testing, including the machine-coding
 round and the codebase challenge), lessons 09-08 and 09-09 (cloud and
 orchestration), and links to the site's OS, CN, DBMS and DSA subjects instead
 of repeating them. The curriculum is reviewed against fresh interview reports
@@ -464,7 +467,11 @@ pad pages do, carry no personal data, and are covered by the site crawl.
 **Decision.** Embeds are read-only scenarios with no learner data and no
 tracking, rate-limited, cached, with a visible link back and the Live,
 Recorded or Model label; share pages show only what the learner chose, and
-the learner can revoke a share at any time.
+the learner can revoke a share at any time. **Shared projects** (whose pages
+run in the App preview) carry a fixed banner naming their author ("code
+written by @name, running in a sandbox"), run under a policy that forbids
+sending forms or requests anywhere outside the sandbox, and can be reported;
+three reports hide one until staff review it, as video explanations do.
 
 ## R34. Measuring "your" request in the desktop app — settled
 
@@ -489,6 +496,39 @@ redirects, 10 s, 2 MB read and then dropped; no cookies or credentials
 sent; an honest user agent naming NexoraGuru's X-ray and its purpose; a
 per-learner and per-target rate limit; nothing stored except a share
 snapshot the learner chooses to make.
+
+## R36. Capacity and cost on a small server — settled
+
+**Finding.** The site runs on one Azure VM (2 vCPU, 1 GB RAM, 2 GB swap)
+paid from student credit (`docs/deploy/SERVER.md`). Azure includes the first
+100 GB a month of outgoing data free, then charges per GB. A successful launch
+post can bring thousands of visitors in hours; serving multi-megabyte engines
+from the VM would use the free allowance and the memory quickly.
+
+**Decision.**
+
+- Large static files are served from our own Cloudflare Pages host
+  (`TECH.md` §1, rule 5), not the VM.
+- The lab (probes, X-ray, the lab shop) runs as its own process with a
+  memory cap and per-endpoint concurrency limits, so it can never take the
+  site down; when it is busy, the course degrades as
+  `REVIEW-PERSPECTIVES.md` §13 says.
+- Phase P39 load-tests the hub and the lab, rehearses a launch, and writes
+  a launch-day checklist (what to watch, how to switch heavy features to
+  their fallbacks).
+- The owner keeps an eye on the student credit and the VM's size; moving to
+  a bigger or another free host is a site-wide decision, outside this plan.
+
+## R37. A compromised library update — settled
+
+**Risk.** A third-party package update could carry malicious code to every
+learner (a supply-chain attack).
+
+**Decision.** Exact versions and a committed lock file; `npm audit` in CI;
+every dependency update reviewed with its changelog and licence in its own
+pull request; no new packages with install scripts unless reviewed; all
+third-party code behind our adapters (`TECH.md` §1), so a bad package can
+be replaced quickly.
 
 ---
 
@@ -539,6 +579,7 @@ snapshot the learner chooses to make.
   https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/
 - Resource Timing: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/domainLookupStart
 - Evidence for VALUE.md: see that file's sources.
+- Evidence for the perspectives review: see `REVIEW-PERSPECTIVES.md`.
 - roadmap.sh's growth: https://www.starterstory.com/roadmap-sh-breakdown and
   https://www.flagsmith.com/podcast/roadmap-sh
 - Embeddable explainers: https://ncase.me/nutshell/

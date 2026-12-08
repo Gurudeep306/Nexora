@@ -48,5 +48,6 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 ## Hand-off
 
+- Write `engines/<name>/README.md` for future maintainers: how it works, how to debug it, how to extend it.
 - Set this phase to done in the status table in `phases/README.md`, with the pull request link.
 - Write any new risk or finding into `RISKS.md`; change the plan files first if the plan must change.

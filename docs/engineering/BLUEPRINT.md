@@ -159,3 +159,7 @@ on NexoraGuru; it does not certify who did it.
 9. **Public concept pages for search** (`PRESENTATION.md` §7): may one public
    page per concept and interview question (with a live mini-view) pass
    private mode? Default: yes.
+10. **The licence of our lessons.** Default: all rights reserved for lesson
+    text and code, with embeds and share links allowed by the terms of use.
+11. **When Hindi lesson text comes.** Default: Modules 0–2 in Hindi after
+    Release 2 ("Ask about this" already answers in Hindi and Hinglish).

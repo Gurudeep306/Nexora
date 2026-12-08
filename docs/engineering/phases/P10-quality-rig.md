@@ -41,6 +41,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 3. Frame-time measurement on the phone profile.
 4. Weekly health job with a staff page and an issue on failure.
 5. Studio: open any lesson, step through, see checker findings and key events, edit `en.md` with preview.
+6. Error reporting from learners' devices: when an engine or view fails, the error, the engine version and the lesson step are reported anonymously (never the learner's code or answers), and the view shows "This step couldn't run" with retry (`REVIEW-PERSPECTIVES.md` §13).
 
 ## Tests and checks
 

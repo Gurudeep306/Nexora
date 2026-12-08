@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **39 phases** (P00–P38). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
+The build is split into **40 phases** (P00–P39). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -69,6 +69,7 @@ Beside the modules, after the pilot:
   P36 Replayable proof and readiness by role (needs P27, P33)
   P37 Discovery and mistakes (needs P08, P30)
   P38 X-ray any website (needs P29, P37)
+  P39 Launch readiness (needs P29, P30), before Release 1 is announced
 ```
 
 At the very start three sessions can work at once (P00, P01, P28). After P02,
@@ -145,3 +146,4 @@ For each module, in curriculum order:
 | [P36](P36-replay-proof.md) | Replayable proof and readiness by role | P27, P33 | not started | — |
 | [P37](P37-discovery-and-errata.md) | Discovery and mistakes: share pages, embeds, public concept pages, "Report a mistake" | P08, P30 | not started | — |
 | [P38](P38-xray-website.md) | X-ray any website | P29, P37 | not started | — |
+| [P39](P39-launch-readiness.md) | Launch readiness: hosting, capacity, rehearsal | P29, P30 | not started | — |

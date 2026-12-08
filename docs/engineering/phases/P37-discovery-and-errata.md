@@ -41,8 +41,9 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 1. Share links built from saved data, opened live, revocable; ShareSheet integration.
 2. Embeds: read-only scenarios, no learner data or tracking, rate-limited, cached, labelled, linked back.
-3. Public concept pages with a live mini-view, if the owner allowed them; added to the site crawl and sitemap.
-4. Report a mistake: block id, version, note; staff queue; credit on fix; changelog per lesson.
+3. Public concept pages with a live mini-view, if the owner allowed them, pre-built as plain HTML at build time for search engines; added to the site crawl and sitemap.
+4. Shared projects: the author banner, the no-outside-requests policy, and reporting (`RISKS.md` R33).
+5. Report a mistake: block id, version, note; staff queue; credit on fix; changelog per lesson.
 
 ## Tests and checks
 

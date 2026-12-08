@@ -156,8 +156,10 @@ following its open-source code (`RISKS.md` R31 sources). Lessons for us:
 3. **A public page for every concept and interview question** (for example
    "What is a CORS preflight?"), with a live mini-view and the first part of
    the explanation, linking to the lesson. These are what people search for.
-   This needs those pages to be public (passing private mode): **the owner's
-   decision** (`BLUEPRINT.md` §6, decision 9).
+   They are **pre-built as plain HTML** at build time, because search
+   engines often index client-rendered React pages late or blank
+   (`REVIEW-PERSPECTIVES.md` §12). This needs those pages to be public
+   (passing private mode): **the owner's decision** (`BLUEPRINT.md` §6, decision 9).
 4. **Open-sourcing the engines (an option for the owner).** Publishing the
    engines (the Browser model, NexoraDB, the simulator) as separate open
    repositories could bring stars, links and contributors, as it did for
@@ -183,6 +185,9 @@ following its open-source code (`RISKS.md` R31 sources). Lessons for us:
 
 - Lessons and labs earn the site's XP and keep streaks, like other learning
   on NexoraGuru; no separate point system.
+- **No dark patterns:** no guilt-trip notifications, no fake urgency or
+  scarcity, streaks with a free pause day, and notifications only when the
+  learner turns them on.
 - Misconception review appears in the site's review queue.
 - Interview practice links to GATE and DSA where a question touches them.
 - Messages and Live: share a lesson's exact state as a link ("look at this

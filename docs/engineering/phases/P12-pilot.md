@@ -5,7 +5,7 @@
 
 ## Goal
 
-Build lesson 02-01 to the full standard and have the owner approve the bar for every later lesson; then, to complete Release 1 (`RELEASES.md`), build lessons 00-01, 02-02 and 02-03 to that bar.
+Build lesson 02-01 to the full standard and have the owner approve the bar for every later lesson; then, to complete Release 1 (`RELEASES.md`), build lessons 00-00, 00-01, 02-02 and 02-03 to that bar.
 
 ## Before you start
 
@@ -38,7 +38,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 2. Build the lesson from the pilot document; resolve its review notes (S6 wording, RFC sections, draft status, the real AI check generated with a free model).
 3. Pass every gate in `LESSON-SPEC.md` §8.
 4. The owner tries it on the website, on a phone and in the desktop app.
-5. After approval: write the outlines of 00-01, 02-02 and 02-03 into `docs/engineering/modules/00.md` and `02.md` (the module procedure, for these lessons only), then build them through every gate.
+5. After approval: write the outlines of 00-00, 00-01, 02-02 and 02-03 into `docs/engineering/modules/00.md` and `02.md` (the module procedure, for these lessons only), then build them through every gate.
 
 ## Tests and checks
 
@@ -48,7 +48,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Done when
 
 - The owner approves the bar, or their changes are written into `LESSON-SPEC.md` and applied before anything else.
-- Lessons 00-01, 02-01, 02-02 and 02-03 are published (Release 1).
+- Lessons 00-00, 00-01, 02-01, 02-02 and 02-03 are published (Release 1).
 
 ## Out of scope
 

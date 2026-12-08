@@ -29,6 +29,7 @@ every later module zooms into.
 
 | Id | Question | You see | Interview |
 |---|---|---|---|
+| 00-00 | What are a client, a server, a request and a database, in plain words? | "The words you need": a short interactive primer where the learner sends one request to the shop and names each part as it lights up (Live) | — |
 | 00-01 | What happens between pressing Enter and seeing a page? | Your own visit to this page, followed hop by hop with your real timings (Live) | "What happens when you type a URL" |
 | 00-02 | Why is one page made of 60 requests? | The page's real request waterfall, what each file is for (Live) | Critical path, render-blocking |
 | 00-03 | Where does the time go? | Your own requests' timings, then the same request on a simulated slow connection beside it; where each millisecond went (Live and Model) | Latency vs bandwidth, the latency numbers |
