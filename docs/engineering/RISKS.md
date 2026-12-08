@@ -114,7 +114,7 @@ The rest of the course doesn't depend on it.
 **Risk.** The standard is high and the count is large. Rushing would lower
 quality; going slowly could stall the course.
 
-**Decision.** The authoring workflow in `LESSON-SPEC.md` §8: each lesson is
+**Decision.** The authoring workflow in `LESSON-SPEC.md` §7: each lesson is
 drafted from its outline by an agent, reviewed for completeness and
 correctness by a reviewer from a different model family, checked by the
 machine gates, and spot-checked by the owner. The owner's approval of the
@@ -194,6 +194,90 @@ the browser differential suite, the monthly recordings and the weekly health
 job (`FEATURES.md`, Part A). A lesson not verified for 12 months is flagged
 on the staff page for review.
 
+## R15. Learners under 18, and India's data protection law — open (owner and legal check)
+
+**Finding.** Under India's Digital Personal Data Protection Act, 2023, a
+child is anyone under 18. Processing a child's personal data needs
+verifiable consent from a parent (Section 9(1); Rule 10 of the DPDP Rules,
+2025), and tracking, behavioural monitoring and targeted advertising directed
+at children are barred, with exemptions in the Rules (Section 9(3); Rule 12).
+According to commentary on the notified Rules, the children's-data rules
+apply from 13 May 2027. Some of our learners (school students preparing
+early) may be under 18. This is a site-wide matter, not only this course's;
+this plan is not legal advice.
+
+**Decision for this course (privacy by design, whatever the outcome):**
+
+- Collect only what learning needs: progress, predictions, drill answers. No
+  advertising, no third-party trackers, no selling or sharing.
+- The misconception map and review serve the learner's own learning and are
+  visible to them; they can see, export and delete them (one button).
+- Staff analytics are aggregate and anonymous (`FEATURES.md`, A5).
+- For a learner the site knows to be under 18, personal learning features
+  that remember behaviour (the misconception map, review) are kept **on their
+  device** (IndexedDB), not on our server, until the site has a verified
+  parental consent flow.
+- **Owner action, before 13 May 2027:** a site-wide check with a lawyer on
+  age, consent and the Rule 12 exemptions for education. Flagged on the
+  owner's list.
+
+## R16. Accessibility of moving, interactive views — settled
+
+**Finding.** WCAG 2.2 requires a way to pause, stop or hide moving content
+that starts by itself and lasts more than five seconds (2.2.2, Level A), and
+recommends that motion caused by interaction can be turned off (2.3.3, Level
+AAA; technique C39, `prefers-reduced-motion`). Interactive pictures are also
+easy to make unusable by keyboard.
+
+**Decision.** `UX.md` §5: learner-paced stories (no autoplay), reduced motion
+honoured, every event reachable by keyboard, a step list for screen readers,
+colour never the only signal, axe and a keyboard-only pass in every lesson's
+gates.
+
+## R17. Speed on low-end phones and mobile data — open (spike S9)
+
+**Finding.** Most of the site's traffic in India is on mobile; JavaScript
+costs more to start on Android phones than on laptops (LinkedIn Lite's
+measurements; HTTP Archive's 2025 Web Almanac on page weight); no
+authoritative India-specific budget exists.
+
+**Decision.** `UX.md` §7: budgets set from our own measurements (S9) on a
+mid-range phone profile with throttled 4G, heavy engines only on demand with
+their size shown first, and data-saver respected. CI fails a lesson that
+breaks its budget.
+
+## R18. Proving our engines right with the same tests the real products use — settled
+
+**Finding.** Official, openly licensed test suites exist for what our
+engines imitate:
+
+- **web-platform-tests** (the browsers' shared tests; dual licence, of which
+  we take the W3C 3-clause BSD option) for cookies, Fetch, CORS and
+  navigation;
+- **sqllogictest** (SQLite's database-neutral SQL tests; the author offers
+  GPL, BSD, MIT or CC0, and asks for no attribution) for NexoraDB's query
+  results (it does not cover transactions or concurrency, which keep their
+  own tests);
+- **test262** (the ECMAScript conformance suite) to prove our instrumentation
+  never changes what JavaScript does;
+- HTTP caching tests (Mark Nottingham's cache-tests, licence to verify in
+  S10) for the Browser model's cache.
+
+**Decision.** Each engine runs the relevant subset in CI, alongside its own
+tests (`ENGINES.md`). These suites are used only for testing and are never
+shipped to learners. Licences are re-checked in spike S10.
+
+## R19. Quoting the standards — settled
+
+**Finding.** The IETF's guidance (RFC 8721, advice to the IETF Trust) is
+that excerpts of RFCs may be quoted unmodified, at any length and in any
+context, with translations allowed; the Trust Legal Provisions (TLP 5) are the
+governing text.
+
+**Decision.** Lessons may quote a standard's exact words with attribution
+and section number. We still explain in our own words; quotes are kept for
+definitions where the exact wording matters.
+
 ---
 
 ## Phase 0 spikes (each answers a risk with numbers)
@@ -208,6 +292,8 @@ on the staff page for review.
 | S6 | The real refresh-after-POST behaviour in current Chrome, Firefox and Safari, top-level and in a frame | Recorded with screenshots; the pilot's wording matches |
 | S7 | dagre vs ELK on the Module 11 diagrams and the Project map | The clearer one chosen, with screenshots |
 | S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile |
+| S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers |
+| S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` |
 
 ## Sources for these findings
 
@@ -225,6 +311,16 @@ on the staff page for review.
   https://ask.wireshark.org/question/27348/quic-decrypt-problem
 - quickjs-emscripten build variants (asyncify size and speed):
   https://github.com/justjake/quickjs-emscripten
+- DPDP children's data (commentary on the Act and Rules):
+  https://www.livelaw.in/articles/dpdp-child-data-rules-demand-edtech-platforms-555317,
+  https://ksandk.com/data-protection-and-data-privacy/childrens-data-protection-under-indias-dpdp-rules/
+- WCAG 2.2, Pause, Stop, Hide: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide
+  and Animation from Interactions: https://w3c.github.io/wcag/understanding/animation-from-interactions
+- web-platform-tests licence: https://github.com/web-platform-tests/wpt/blob/master/LICENSE.md
+- sqllogictest: https://www.sqlite.org/sqllogictest/doc/trunk/about.wiki and
+  https://sqlite.org/sqllogictest/doc/tip/COPYRIGHT.md
+- RFC 8721 (quoting IETF documents): https://rfc-editor.org/rfc/rfc8721
+- Mobile performance: https://engineering.linkedin.com/blog/2018/03/linkedin-lite--a-lightweight-mobile-web-experience
 - SVG vs canvas reports: https://www.yworks.com/blog/svg-canvas-webgl,
   https://apexcharts.com/blog/svg-vs-canvas-charts
 - PGlite's single-transaction design: https://github.com/electric-sql/pglite/issues/323

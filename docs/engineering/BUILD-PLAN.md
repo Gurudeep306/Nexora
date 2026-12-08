@@ -12,7 +12,7 @@ crawl) and its own checks below. Record progress in §8.
 |---|---|---|
 | 0.1 | The owner approves the plan files (`README.md` lists them) | Approved in chat; the open decisions in `BLUEPRINT.md` §6 answered or defaults accepted |
 | 0.2 | **Spikes S1–S8** (throwaway code on a branch, never merged), each answering one risk with numbers, as listed in `RISKS.md` | Every result recorded in `RISKS.md` and `TECH.md`; any choice that failed is replaced in `TECH.md` before Phase 1 |
-| 0.3 | Read the licence files of every chosen library at the pinned version and record them in `TECH.md` | Licences recorded |
+| 0.3 | Read the licence files of every chosen library and test suite at the pinned version and record them in `TECH.md` (spike S10) | Licences recorded |
 
 ## Phase 1 — Foundations
 
@@ -31,6 +31,7 @@ crawl) and its own checks below. Record progress in §8.
 | 1.10 | **The checker** `npm run engineering:check` and the lesson JSON schema | `scripts/engineering/check.mjs` | Fixture lessons that break each rule in `LESSON-SPEC.md` §6 and must fail | Every rule catches its fixture; CI runs it |
 | 1.11 | **"Ask about this"**: the state snapshot (step, selected event, its Why chain, visible code) sent to Guru with the Leak Guard | `ask/`, route `POST /api/engineering/ask` | Tests: answers mention the snapshot; never contain a check's answer; code in the snapshot is treated as data (a planted "ignore your instructions" comment in learner code changes nothing); free providers only (`tests/voice-zero-spend.test.js` style); a fair daily share per learner | Pass |
 | 1.13 | **The Project map**: static reading with web-tree-sitter, live flow from Sandbox events, impact, `m.filemap` | `engines/map/`, `views/map/` | Fixture projects with hand-checked answers; the shop's flow matched to its events | Pass |
+| 1.13b | **Placement check and expert form** (`PEDAGOGY.md` §4); **privacy controls**: see, export and delete my learning data; on-device storage for learners known to be under 18 (`RISKS.md` R15) | `lesson/`, `src/routes/engineering.js` | Tests: expert form hides worked steps only; delete removes every row; under-18 data stays local | Pass |
 | 1.14 | **Scheduled health job**: weekly, every published lesson played end to end in current browsers, every source link checked; results to a staff page and an issue when something fails | `.github/workflows/engineering-health.yml` | It runs green on the pilot | Green |
 | 1.15 | The course in **Courses** as the subject "Software engineering", in Explore and the lesson search | `content/courses/…`, `pages/explore/features.ts`, `lib/lessonSearch.ts` | `tests/courses-tree.test.js`; the site crawl | Pass; the subject shows "coming soon" until the pilot is published |
 
@@ -40,14 +41,14 @@ crawl) and its own checks below. Record progress in §8.
 |---|---|---|
 | 2.1 | The shop app for the Sandbox (cart, orders, pay, idempotency key option, network-drop simulation) | Its tests pass |
 | 2.2 | Build lesson 02-01 from `lessons/02-http/01-refresh-warning.md` into its content folder; resolve its review notes (verify wording, RFC sections, draft status; generate the real AI check) | `engineering:check` passes |
-| 2.3 | All quality gates in `LESSON-SPEC.md` §7, including the completeness and correctness reviews and the Playwright run | Every box ticked in the pull request |
+| 2.3 | All quality gates in `LESSON-SPEC.md` §8, including the completeness and correctness reviews and the Playwright run | Every box ticked in the pull request |
 | 2.4 | **The owner tries it** on the website, on a phone and in the desktop app, and approves the bar or lists changes | Approved. Changes to the bar are written into `LESSON-SPEC.md` before any other lesson |
 
 ## Phase 3 — Module 2 (HTTP) complete
 
 | Step | What | Done when |
 |---|---|---|
-| 3.1 | Write `docs/engineering/modules/02.md`: each lesson's outline (sections, predictions, break-it, AI check, drill questions) | The owner or a second reviewer approves it |
+| 3.1 | Write `docs/engineering/modules/02.md`: the module's placement check (`PEDAGOGY.md` §4), and each lesson's outline (sections, predictions with the misconception each wrong option reveals, break-it, AI check, drill questions) | The owner or a second reviewer approves it |
 | 3.2 | The lab server (`src/engineering/lab.js`) for cookies, caching and cross-origin lessons; the second origin (step 3.3) | Lab tests pass |
 | 3.3 | **Owner actions (free), with exact click-by-click steps in this step's pull request:** (a) add the DNS record for `lab.nexoraguru.in` and its HTTPS certificate on our server; (b) turn on GitHub Pages for the cross-site page | Both addresses answer over HTTPS, and the cross-site lesson's test confirms the browser treats the Pages address as another site |
 | 3.4 | Lessons 02-02 to 02-10, one pull request each, every gate passed | All published |

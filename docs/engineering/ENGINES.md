@@ -81,6 +81,11 @@ app.post('/orders', requireLogin, (req, res) => {
 `code.line` (from jsrun), `db.*` (from the shop's store or NexoraDB),
 `http.response`, `error.thrown`, `error.handled`.
 
+**One framework, two places.** The framework is plain JavaScript with no
+browser-only or engine-only parts, so the same file runs inside jsrun (for
+lessons, every step recorded) and in real Node on the lab server (for the
+real-browser step, and as a test that the two always answer the same).
+
 **Compatible with everyday code.** The framework's surface follows the
 widely used Express style (`app.get/post/use`, `req.params/query/body/headers`,
 `res.status/header/json/send/redirect`), written by us from its public
@@ -154,7 +159,9 @@ both in the model and in real Chromium, Firefox and WebKit (Playwright),
 against the same server code on the lab server, and compares what was sent,
 stored and shown. Each difference is either a documented browser difference
 (shown to learners) or a bug. It runs in CI and in the weekly health job
-(`RISKS.md`, R11).
+(`RISKS.md`, R11). The model also runs the relevant **web-platform-tests**
+(cookies, Fetch, CORS, navigation) and the HTTP **cache tests** through an
+adapter, and must pass every test it claims to cover (`RISKS.md`, R18).
 
 **Label:** Model ("how a browser works, following the standards; checked
 against Chrome, Firefox and Safari").
@@ -198,8 +205,9 @@ db.on('event', …)
 `db.lock.grant`, `db.wal.append`, `db.commit`, `db.rollback`,
 `db.crash`, `db.recover`.
 
-**How we know it is right (the most important part):** a **differential test
-suite** runs hundreds of SQL scripts (every lesson's scripts plus generated
+**How we know it is right (the most important part):** SQLite's
+**sqllogictest** scripts (for query results, in the subset of SQL we support)
+and a **differential test suite** runs hundreds of SQL scripts (every lesson's scripts plus generated
 ones) on both NexoraDB and real Postgres (PGlite, in Node, in CI), and
 requires the same results. Two exceptions are compared differently: query
 plans, where the plan *shape* must match for each lesson's queries; and
@@ -273,8 +281,10 @@ for await (const e of run.events()) …
 `call.exit`, `stack` (the call stack), `task.queue` / `microtask.queue` /
 `timer.set` / `task.run`, `promise.state`, `console`, `error`, `limit.hit`.
 
-**Tests:** a library of programs whose exact event order is known from the
-ECMAScript and HTML standards (promise jobs before timers, and so on), each
+**Tests:** a subset of **test262** (the ECMAScript conformance suite) run
+both plain and instrumented, which must give identical results, proving the
+instrumentation never changes what the code does; and a library of programs
+whose exact event order is known from the ECMAScript and HTML standards (promise jobs before timers, and so on), each
 also run in Node to compare printed output; the step and time limits; code
 that tries to reach the page is refused.
 

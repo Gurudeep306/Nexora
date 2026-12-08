@@ -97,6 +97,17 @@ Each is specified in `ENGINES.md`.
 | Translation of every learner-facing word | **intl-messageformat** (FormatJS) behind our `t(id, values)` | 12.2.1 | BSD-3-Clause | ICU MessageFormat, the standard professional translation tools read; plurals and genders handled correctly per language | Hand-made string joining (breaks plurals and word order in other languages) |
 | AI: "Ask about this" and the drill | **Guru** and **Explain-back** (ours, free providers only) | — | ours | Already built, free-only, with the Leak Guard | Paid AI APIs |
 
+## 4b. Used only in tests (never shipped)
+
+| Suite | For | Licence |
+|---|---|---|
+| web-platform-tests (cookies, Fetch, CORS, navigation subsets) | Nexora Browser | W3C 3-clause BSD (chosen from its dual licence) |
+| HTTP cache tests (Mark Nottingham) | Nexora Browser's cache | to verify in spike S10 |
+| sqllogictest | NexoraDB query results | CC0 / MIT / BSD / GPL, our choice (we take MIT) |
+| test262 | jsrun instrumentation | to verify in spike S10 (published under a BSD licence by Ecma, per its repository; confirm) |
+| PGlite in Node | NexoraDB differential tests | Apache-2.0 |
+| Playwright with Chromium, Firefox, WebKit (already in the site's tooling) | Browser differential tests, lesson runs | Apache-2.0 |
+
 ## 5. Browser features we rely on
 
 Each one is checked on the current Chrome, Safari, Firefox and the desktop

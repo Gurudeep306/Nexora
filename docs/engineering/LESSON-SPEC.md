@@ -52,6 +52,7 @@ How the completeness stays easy to read:
 | **AI check** | Trust, but verify | An AI-written answer or code on this topic with a real, typical mistake; the learner finds it; the engine proves it by running it; the corrected version and the prompt that would have avoided it (`FEATURES.md`, Part C) |
 | **Mistakes** | Unlearn the wrong ideas | The common misconceptions, each stated and corrected |
 | **Check** | Prove it | 5–8 questions about what was seen and explained, each with the reason for every option |
+| **Expert form** | Respect what they know | The same lesson with the worked steps folded, for learners who passed the module's placement check (`PEDAGOGY.md` §4); predictions, Break it, AI check, check and drill stay |
 | **Interview drill** | Say it | The real interview questions; the learner answers in their own words (Explain-back), then sees a complete model answer |
 | **Sources** | Trust it | The standards and documents used, with section numbers |
 
@@ -152,8 +153,9 @@ Block kinds:
 - Numbers come from the views or the sources, never invented. Timings shown
   as examples say they are examples.
 - Cite at the point of use: "(RFC 9110, §9.2.2)".
-- Quote a standard only in short phrases, in quotation marks, with its
-  section; explain the rest in our own words.
+- Quote a standard's exact words where the wording matters (a definition),
+  in quotation marks, with its section (allowed with attribution, `RISKS.md`
+  R19); explain everything else in our own words.
 - Code in lessons is ours and short; every line has a `line` block. The one
   exception is the AI check, which shows an AI model's code unchanged and
   labelled.

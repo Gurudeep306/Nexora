@@ -53,6 +53,8 @@ A learner's record of these becomes a **Proof page** they can share
 
 ## 4. The ten rules every lesson follows
 
+(Why these rules: `PEDAGOGY.md`, the learning research they come from.)
+
 1. **A real question first.** Every lesson opens with something the learner
    has seen and can't yet explain. ("Why does refreshing a payment page warn
    you before sending again?") Never "Today we learn POST".
