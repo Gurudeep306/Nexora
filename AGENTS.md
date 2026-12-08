@@ -90,7 +90,7 @@ The owner is the founder. These preferences come from many sessions. Follow them
 | `bridge/` | Hive bridge (runs Claude Code / Codex / Vibe on a worker machine) |
 | `deploy/` | Deploy configs; `deploy/model-farm/` serves open models on a GPU; `deploy/coder-model/` runs NexoraGuru's own small coding model on a free Oracle server (the Solve page's AI tests); `deploy/voice-server/` runs its own free Indian voices there (HeadTTS + Kokoro, exact lip shapes for the virtual teacher) |
 | `desktop/` | NexoraGuru for Mac and Windows (Tauri 2, one codebase): a built-in bridge serves the site's current pages (built-in copy offline) and passes data to the server with the sign-in kept in the app; self-updates from the `desktop` GitHub release. Built and install-tested on real Macs and Windows by `.github/workflows/desktop-apps.yml`. The sign-in page's side panel offers the installers in one small "Get the app" capsule (`AuthShell.tsx`, links in `lib/desktopApp.ts`; the visitor's computer first, hidden on phones and inside the app). Sign-in: Google and GitHub run in the browser (Google refuses app windows; GitHub's own "Continue with Google" and passkeys fail in them) and hand back a one-time pass (`src/app-handoff.js`, `POST /auth/app-pass`, `tests/app-handoff.test.js`). See `desktop/README.md` |
-| `docs/` | `docs/hive/GUIDE.md`, `docs/gate/*`, `docs/ui/*`, `docs/ops/*` |
+| `docs/` | `docs/hive/GUIDE.md`, `docs/gate/*`, `docs/ui/*`, `docs/ops/*`; `docs/engineering/` is the Nexora Engineering plan (not built yet) |
 | `tests/` | Server tests (`node --test`) |
 
 ## Commands
@@ -627,6 +627,24 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
   `docs/ai-courses/AGENT_RULES.md`.
+- **Nexora Engineering (planned, nothing built yet):** a course on how
+  software works end to end (a request through browser, network, server and
+  database; systems, debugging, using AI well), taught with live,
+  deterministic engines instead of videos. The whole plan is in
+  `docs/engineering/`. Any agent working on it:
+  1. Reads `docs/engineering/README.md`, `START.md` and
+     `phases/README.md` first, then only its own phase file in
+     `docs/engineering/phases/` (P00–P41). Work is done one phase per pull
+     request, exactly as the phase file says; mark it in the status table in
+     `phases/README.md`.
+  2. Builds only against the shared shapes in `docs/engineering/CONTRACTS.md`
+     (C1–C8). Changing a contract is its own pull request, first.
+  3. Follows `LESSON-SPEC.md` for lessons, `VISUALS.md` and `UX.md` for
+     screens, `RISKS.md` for the known risks, and `BUILD-PLAN.md` for pull
+     request rules.
+  4. Keeps the plan true: a change in behaviour updates the plan file that
+     describes it, new ideas go to `IDEAS.md` first, and
+     `node scripts/engineering/check-plan.mjs` must pass.
 - Ideas not built yet:
   - Fine-tuned Nexora models trained on our own data (GATE solutions,
     animation scenes).

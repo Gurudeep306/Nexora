@@ -5,11 +5,11 @@ exact words to give a session or Hive.
 
 ## 1. Before anything is built
 
-1. **Get the plan onto `main`.** Today it lives on the branch
-   `claude/engineering-blueprint-1796704550`. Other sessions and Hive read
-   files from `main`, so open a pull request for the plan (it changes only
-   `docs/engineering/` and `scripts/engineering/check-plan.mjs`) and merge it
-   when CI is green. Say "open the plan PR" to have it opened.
+1. **Get the plan onto `main`.** The plan's pull request (from the branch
+   `claude/engineering-blueprint-1796704550`) changes only documents:
+   `docs/engineering/`, `scripts/engineering/check-plan.mjs` and the
+   pointer in `AGENTS.md`. Other sessions and Hive read files from `main`,
+   so merge it when CI is green. Nothing is built until a phase starts.
 2. **Answer the decisions you care about** (`BLUEPRINT.md` §6). You don't
    have to: every decision has a default, and work never waits for an
    answer.
