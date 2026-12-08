@@ -32,6 +32,8 @@ import { ProblemTable } from '@/components/problems/ProblemTable'
 import { parseTopicParam, topicLabel } from '@/lib/topics'
 import { useSources } from '@/lib/sources'
 import { Pagination } from '@/components/problems/Pagination'
+import { ProblemsOverview, type ProblemsSummary } from '@/components/problems/ProblemsOverview'
+import '@/components/problems/problems.css'
 
 const PAGE_SIZE = 50
 
@@ -145,6 +147,8 @@ export default function ProblemsPage() {
   )
 
   const tagsApi = useApi<TagsResponse>(() => api.get<TagsResponse>('/api/tags'), [], { cacheKey: 'tags' })
+  // The overview (your progress, the problem of the day, the judges, the topics).
+  const summaryApi = useApi<ProblemsSummary>(() => api.get<ProblemsSummary>('/api/problems/summary'), [username], { cacheKey: `problems:summary:${username}` })
 
   const bookmarkedIds = useMemo(
     () => new Set(bookmarksApi.data?.problemIds ?? []),
@@ -277,12 +281,12 @@ export default function ProblemsPage() {
   }
 
   return (
-    <div>
+    <div className="pp-page">
       <PageHeader
         icon="problems"
         eyebrow="Coding Judge"
         title="Problems"
-        subtitle="Problems from Codeforces, CodeChef, AtCoder, LeetCode, CSES and more, in one place. Filter, bookmark and solve them here."
+        subtitle="Every judge in one list: pick by difficulty, topic or platform, then solve here in any language."
         actions={
           <span className="flex items-center gap-1">
             <Link to="/problems/sets" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
@@ -294,6 +298,18 @@ export default function ProblemsPage() {
           </span>
         }
       />
+
+      {!aiResults && (
+        <ProblemsOverview
+          summary={summaryApi.data ?? null}
+          platform={platform}
+          difficulty={difficulty}
+          topics={topics}
+          onPlatform={(id) => handleFilterChange({ platform: id })}
+          onDifficulty={(id) => handleFilterChange({ difficulty: id as ProblemFilterState['difficulty'] })}
+          onTopic={(id) => handleFilterChange({ topics: topics.includes(id) ? topics.filter((x) => x !== id) : [...topics, id] })}
+        />
+      )}
 
       <div className="space-y-4">
         {aiResults ? (

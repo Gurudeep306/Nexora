@@ -924,6 +924,75 @@ async function userProgressMap(ids) {
   return new Map(rows.map((r) => [r.problem_rowid, r]));
 }
 
+/**
+ * The Problems page's overview: how many problems each platform has, how many
+ * sit in each difficulty band (the same bands as the difficulty badge:
+ * easy < 1200, medium < 1600, hard 1600+) and how many of those the signed-in
+ * member has solved, the most common topics, and one problem of the day (the
+ * same for everyone on a given date in India, picked from the rated 800–1600
+ * problems). Counts come from the in-memory catalog; only this member's
+ * progress rows are read.
+ */
+app.get("/api/problems/summary", async (req, res) => {
+  try {
+    const catalog = await getCatalog();
+    const exclude = await require("./sources").disabledPlatforms();
+    const open = filterIndices(catalog, { exclude });
+    const band = (r) => (!(r > 0) ? "unrated" : r < 1200 ? "easy" : r < 1600 ? "medium" : "hard");
+    const platforms = new Map();
+    const bands = { easy: { total: 0, solved: 0 }, medium: { total: 0, solved: 0 }, hard: { total: 0, solved: 0 }, unrated: { total: 0, solved: 0 } };
+    const topicCount = new Map();
+    const pool = [];
+    for (const i of open) {
+      const r = catalog.rows[i];
+      platforms.set(r.platform, (platforms.get(r.platform) || 0) + 1);
+      bands[band(r.rating)].total++;
+      for (const t of topicList(r.topics)) topicCount.set(t, (topicCount.get(t) || 0) + 1);
+      if (r.rating >= 800 && r.rating <= 1600) pool.push(i);
+    }
+    const progress = await userProgressMap();
+    let solved = 0;
+    let attempted = 0;
+    for (const [rowid, pr] of progress) {
+      const i = catalog.byId.get(Number(rowid));
+      if (i == null) continue;
+      if (pr.status === "solved") {
+        solved++;
+        bands[band(catalog.rows[i].rating)].solved++;
+      } else if (pr.status === "attempted" || pr.status === "examples") attempted++;
+    }
+    // Problem of the day: a fixed hash of the date (Asia/Kolkata) into the pool.
+    const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+    let h = 2166136261;
+    for (const ch of day) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const pickRow = pool.length ? catalog.rows[pool[h % pool.length]] : null;
+    const daily = pickRow
+      ? {
+          id: pickRow.id,
+          title: pickRow.title,
+          platform: pickRow.platform,
+          problem_id: pickRow.problem_id,
+          rating: pickRow.rating,
+          topics: topicList(pickRow.topics),
+          solve_status: progress.get(pickRow.id)?.status ?? "unsolved",
+          day,
+        }
+      : null;
+    res.json({
+      ok: true,
+      total: open.length,
+      solved,
+      attempted,
+      platforms: [...platforms].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count),
+      bands,
+      topics: [...topicCount].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count).slice(0, 16),
+      daily,
+    });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: errMessage(e) });
+  }
+});
+
 app.get("/api/problems/:id", async (req, res) => {
   try {
     const problem = await get(
