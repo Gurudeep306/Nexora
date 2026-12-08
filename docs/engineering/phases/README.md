@@ -109,7 +109,7 @@ For each module, in curriculum order:
 
 | Phase | Title | Depends on | Status | Pull request |
 |---|---|---|---|---|
-| [P00](P00-evidence.md) | Evidence: measure before building | — | not started | — |
+| [P00](P00-evidence.md) | Evidence: measure before building | — | in progress (`claude/eng-p00-evidence-1796713660`) | — |
 | [P01](P01-motion-readiness.md) | Motion readiness | — | not started | — |
 | [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 | not started | — |
 | [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | not started | — |
