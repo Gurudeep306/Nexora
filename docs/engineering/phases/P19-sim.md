@@ -31,13 +31,13 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 ## Steps
 
-1. Event queue and clock; parts; links; load patterns; failure injection.
+1. Event queue and integer-microsecond clock; parts; links; load patterns (random arrivals drawn with `engines/core/math.ts`, never `Math.exp`); failure injection.
 2. Spans, samples, reports with percentiles.
 3. Raft: election and log replication.
 
 ## Tests and checks
 
-- M/M/1 waiting time against the formula; Raft safety over many seeds; same seed, same report.
+- M/M/1 waiting time against the formula; Raft safety over many seeds; same seed, same report, byte-identical in Chromium, Firefox and WebKit.
 - Always: `npm test`, `cd client && npx tsc -b`, `cd client && npx vite build`, `npm run engineering:check` (from P02 on), `node scripts/engineering/check-plan.mjs`, and the site crawl when pages changed.
 
 ## Done when

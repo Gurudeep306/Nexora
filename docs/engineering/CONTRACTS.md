@@ -22,6 +22,19 @@ All TypeScript below is the real source of `client/src/engineering/contracts.ts`
   React, no `window`, no network, no `Date.now()` or `Math.random()`: only
   their inputs and the seeded helpers in `engines/core/seed.ts`. This keeps
   them deterministic and testable in Node.
+- **Identical results in every browser.** The ECMAScript standard leaves
+  functions like `Math.exp`, `Math.log`, `Math.pow` and `Math.sin`
+  approximate, and V8, SpiderMonkey and JavaScriptCore return different last
+  bits (`RISKS.md` R38). Engine cores therefore never call them. They use
+  only `+ - * /`, `Math.sqrt`, `Math.floor`, `Math.round`, `Math.abs`,
+  `Math.min`/`Math.max` and integer operations (all exactly specified), and
+  the deterministic functions in `engines/core/math.ts` (our own `exp`,
+  `ln`, and fixed-point helpers built only from those). Simulated time is an
+  integer number of microseconds. The random generator is our own
+  (xoshiro128**, 32-bit integer operations). A lint rule and the
+  cross-browser determinism test (P02) enforce this. Code run inside jsrun is
+  unaffected: QuickJS carries its own maths library inside WebAssembly, so
+  it is identical everywhere.
 - Third-party imports only inside `client/src/engineering/adapters/`.
 
 ## C2. Events and runs
@@ -40,7 +53,7 @@ export interface Cause {
 /** One thing an engine did. Values only; never prose. */
 export interface EngineEvent {
   seq: number               // 0, 1, 2… in the order they happened
-  step: number              // the story step this event belongs to (what the step bar counts)
+  action: number            // index of the learner action (RunRecord.actions) that caused it; 0 = the run's start
   t: number                 // simulated time in microseconds; 0 for engines without time
   kind: string              // registered in engines/kinds.ts, e.g. 'http.request'
   at?: CodeRef              // the code that caused it, when code did
@@ -67,6 +80,15 @@ export interface Engine {
   stop(): void
 }
 ```
+
+**Story steps are not an engine's business.** An engine reports what
+happened (events) and which action caused it; the lesson's `scenes.ts`
+groups events into the story steps the step bar counts (each step is a range
+of `seq`), so the same run can be told as different stories.
+
+**Canonical form.** When a run is stored, compared or signed, its record and
+events are serialised with the JSON Canonicalization Scheme (RFC 8785), so the
+same run always produces the same bytes.
 
 **Event kinds** are registered once in `client/src/engineering/engines/kinds.ts`:
 for each kind, the engine that emits it, the shape of its `data`, and the
@@ -148,7 +170,8 @@ supported (`ENGINES.md` §1).
 ```ts
 export interface ViewProps {
   events: readonly EngineEvent[]   // the whole run
-  step: number                     // the current story step
+  steps: readonly { from: number; to: number }[]   // story steps as seq ranges, from the lesson's scenes
+  step: number                     // the current story step (an index into steps)
   selected?: number                // seq of the selected event
   onSelect(seq: number): void      // selection is shared by every view on the stage
   lang: string                     // 'en', 'hi', …
@@ -156,7 +179,7 @@ export interface ViewProps {
 }
 ```
 
-Every view also exports `stepList(events, step, t)`: the same information as
+Every view also exports `stepList(events, steps, step, t)`: the same information as
 translated lines, for screen readers (`UX.md` §5). Views never call engines;
 the stage passes events in. This is why views can be built from fixture event
 logs before any engine exists.

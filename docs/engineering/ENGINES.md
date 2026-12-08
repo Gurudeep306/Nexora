@@ -433,6 +433,9 @@ also provides:
 
 - **A readable step list:** the same events as text (translated), for screen
   readers and for anyone who prefers reading, kept in step with the picture.
+  Long runs can have tens of thousands of events, so the list is virtualised
+  (only visible rows are drawn) with `@tanstack/react-virtual`, which the
+  site already uses.
 - **A phone layout:** defined per view (lanes stacked, one panel at a time,
   swipe between them), checked at 360 px. A view without one is not done.
 

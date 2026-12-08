@@ -195,6 +195,12 @@ written in code, scenes or engines.**
 - **"Ask about this"** answers in the learner's chosen language (Guru already
   does English, Hindi and Hinglish).
 - The language list: `content/engineering/languages.json` (English to start).
+- **Working with translators:** `scripts/engineering/i18n-xliff.mjs` exports
+  every block of a lesson (and the interface words) to XLIFF 2.0 with the
+  English source, its block id and a note on where it appears, and imports
+  the translated file back into `<lang>.md`, checking that every block and
+  every message placeholder survived. Professional translation tools,
+  including Weblate, read XLIFF 2.0.
 
 ## 6. The checker: `npm run engineering:check`
 

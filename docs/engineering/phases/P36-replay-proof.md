@@ -33,7 +33,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Steps
 
 1. Replay viewer from a RunRecord plus the learner's action log.
-2. Server signature over the run record and action log when the work is finished; the viewer verifies it and shows whether the replay is unchanged.
+2. Server signature over the canonical form (RFC 8785) of the run record and action log when the work is finished; the viewer verifies it, re-runs the replay and shows whether it is unchanged.
 3. Sharing per item, revocable, with the honest statement of R28.
 4. Readiness map: roles and company types to lessons and drills, from public interview reports, dated.
 

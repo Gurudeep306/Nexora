@@ -46,8 +46,10 @@ wrote and what they checked before accepting the output.
 
 - On the Proof page (phase P27), the learner can share chosen replays.
 - Replays are **signed by our server** when the work is finished (a
-  signature over the run record and the action log), so any later change is
-  detectable by anyone who opens it.
+  signature over the canonical form of the run record and the action log,
+  `CONTRACTS.md` C2), so any later change is detectable by anyone who opens
+  it, and the replay re-runs to exactly the same events in any browser
+  (`RISKS.md` R38).
   An employer watches the reasoning, not a score.
 - This is a **work sample**, the kind of evidence selection research
   supports, made watchable.
@@ -66,7 +68,8 @@ solvable. Results:
   honest;
 - practice never runs out;
 - the **daily incident**: one short, seeded case a day, the same for
-  everyone that day, with a streak (like the site's daily GATE question).
+  everyone that day (the day changes at midnight India time, Asia/Kolkata),
+  with a streak (like the site's daily GATE question).
 
 ### V3. The interview simulator, grounded in a running system
 

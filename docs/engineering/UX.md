@@ -100,6 +100,11 @@ files, with the live path shown as a numbered list of hops.
 - **Screen readers:** each view's step list (`ENGINES.md`, views) is the
   accessible version, kept in step with the picture and announced politely
   when the step changes.
+- **Time limits are adjustable (WCAG 2.2.1):** practice interviews and
+  timed modes let the learner extend the time or turn the timer off; in class
+  tests, the teacher can grant individual students extra time. Only a test
+  the teacher marks as timed keeps its limit, and the page says so before it
+  starts.
 - **Colour is never the only signal:** state uses an icon and a word as
   well as colour (blocked, cached, sent).
 - Checked by axe in the Playwright lesson run (0 violations) and by a

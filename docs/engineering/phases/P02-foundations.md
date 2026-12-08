@@ -41,15 +41,18 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Steps
 
 1. Write `contracts.ts` exactly as `CONTRACTS.md`.
-2. Write the seeded random, clock and id helpers; the event log with `seq` and `step`; `replay(record)` utilities.
-3. Write `kinds.ts` and its test (an emitted kind must be registered).
-4. Write `t()` on intl-messageformat (adapter) with English fallback and the pseudo-language generator.
-5. Write the block parser and the lesson schema; write `check.mjs` with every rule in `LESSON-SPEC.md` §6, and a fixture lesson that breaks each rule.
-6. Add `engineering:check` and `check-plan.mjs` to CI.
+2. Write the seeded random (xoshiro128**), clock and id helpers, `engines/core/math.ts` (deterministic `exp`, `ln` and fixed-point helpers from exactly-specified operations only), the event log with `seq` and `action`, canonical serialisation (RFC 8785) and `replay(record)` utilities.
+3. A lint rule forbidding approximate `Math` functions, `Date` and `Math.random` in `engines/*/core/`, and the cross-browser determinism harness: fixed seeds run in Chromium, Firefox and WebKit must give byte-identical canonical event logs (`RISKS.md` R38).
+4. `scripts/engineering/i18n-xliff.mjs`: export lessons and interface words to XLIFF 2.0 and import them back, checking blocks and placeholders (`RISKS.md` R39).
+5. Write `kinds.ts` and its test (an emitted kind must be registered).
+6. Write `t()` on intl-messageformat (adapter) with English fallback and the pseudo-language generator.
+7. Write the block parser and the lesson schema; write `check.mjs` with every rule in `LESSON-SPEC.md` §6, and a fixture lesson that breaks each rule.
+8. Add `engineering:check` and `check-plan.mjs` to CI.
 
 ## Tests and checks
 
-- Unit tests for seed, log, replay, `t()` (plurals, values, fallback), the parser.
+- Unit tests for seed, math (against reference values), log, canonical form, replay, `t()` (plurals, values, fallback), the parser, the XLIFF round trip.
+- The determinism harness passes on a fixture engine in all three browsers.
 - Each checker rule fails its fixture and passes the good fixture.
 - Always: `npm test`, `cd client && npx tsc -b`, `cd client && npx vite build`, `npm run engineering:check` (from P02 on), `node scripts/engineering/check-plan.mjs`, and the site crawl when pages changed.
 

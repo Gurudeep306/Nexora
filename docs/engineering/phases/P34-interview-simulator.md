@@ -38,6 +38,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 2. System design mode: follow-ups triggered by simulation results.
 3. Machine coding mode: timed, with a change request halfway.
 4. Rubric-only fallback when no free provider is available.
+5. Timers can be extended or turned off in practice (WCAG 2.2.1); the page says so before a timed mode starts.
 
 ## Tests and checks
 

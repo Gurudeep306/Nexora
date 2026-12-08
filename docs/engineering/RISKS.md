@@ -530,6 +530,34 @@ pull request; no new packages with install scripts unless reviewed; all
 third-party code behind our adapters (`TECH.md` §1), so a bad package can
 be replaced quickly.
 
+## R38. The same run giving different results in different browsers — settled
+
+**Finding.** ECMAScript leaves functions such as `Math.exp`, `Math.sin` and
+`Math.pow` approximate. V8 and SpiderMonkey use different ports of fdlibm,
+JavaScriptCore mostly uses the system maths library, and documented bugs show
+last-bit differences between browsers and even between an engine's
+interpreter and its JIT. Seeded variants, replays, signed proofs and the
+simulator all assume the same inputs give the same events everywhere; with
+these functions they wouldn't.
+
+**Decision.** Engine cores use only exactly-specified operations and our own
+deterministic maths (`CONTRACTS.md` C1), integer microseconds for time and our
+own integer random generator; a lint rule forbids the approximate `Math`
+functions in `engines/*/core/`; and a cross-browser determinism test runs
+fixed seeds of every engine in Chromium, Firefox and WebKit (Playwright) and
+requires byte-identical canonical event logs. Learner code inside jsrun is
+safe already: QuickJS brings its own maths library in WebAssembly.
+
+## R39. Translators can't work in our file format — settled
+
+**Finding.** Weblate (free to self-host, and free hosted for libre projects)
+and other professional tools read standard formats such as XLIFF 2.0 and
+JSON; we found no support for a custom Markdown block format like ours.
+
+**Decision.** An XLIFF 2.0 export and import for every lesson and the
+interface words (`LESSON-SPEC.md` §5), checked for lost blocks and
+placeholders.
+
 ---
 
 ## The spikes of phase P00 (each answers a risk with numbers)
@@ -580,6 +608,12 @@ be replaced quickly.
 - Resource Timing: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/domainLookupStart
 - Evidence for VALUE.md: see that file's sources.
 - Evidence for the perspectives review: see `REVIEW-PERSPECTIVES.md`.
+- Maths differences between JavaScript engines: https://macwright.com/2020/02/14/math-keeps-changing,
+  https://bugs.webkit.org/show_bug.cgi?id=62629, https://bugzilla.mozilla.org/show_bug.cgi?id=1380031
+- Weblate formats and hosting: https://weblate.org/features
+- WCAG 2.2.1 Timing Adjustable: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+- quickjs-emscripten module loader: https://github.com/justjake/quickjs-emscripten
+- JSON Canonicalization Scheme: https://www.rfc-editor.org/rfc/rfc8785
 - roadmap.sh's growth: https://www.starterstory.com/roadmap-sh-breakdown and
   https://www.flagsmith.com/podcast/roadmap-sh
 - Embeddable explainers: https://ncase.me/nutshell/

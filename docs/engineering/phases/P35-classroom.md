@@ -37,7 +37,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 2. Assignments and progress.
 3. Live class: teacher drives the stage; students predict; spread shown before reveal.
 4. Aggregate misconception map; readiness reports shared per student's choice.
-5. Class tests with seeded variants.
+5. Class tests with seeded variants; teachers can grant individual students extra time (WCAG 2.2.1).
 6. Optional, after the classroom works: LTI 1.3 so colleges can add the course to Moodle or another learning system, with single sign-on and grades returned.
 
 ## Tests and checks
