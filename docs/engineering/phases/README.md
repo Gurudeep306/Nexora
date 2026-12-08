@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **37 phases** (P00–P36). Each phase is a self-contained package
+The build is split into **38 phases** (P00–P37). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -52,7 +52,8 @@ After P02 (all in parallel):
   P30 Hub and presentation (needs P08, P28, P29)
 
 The pilot:
-  P12 Pilot (needs P03–P10), approved by the owner
+  P12 Pilot (needs P03–P10 and P29), approved by the owner; then 00-01,
+  02-02 and 02-03 for Release 1
 
 Then the modules, one after another (curriculum order):
   P13 Module 2 ─► P14 Modules 0–1 (+P29) ─► P15 Modules 3–5
@@ -66,6 +67,7 @@ Beside the modules, after the pilot:
   P34 Interview simulator (needs P09, P20, P33)
   P35 Classroom (needs P27, P33)
   P36 Replayable proof and readiness by role (needs P27, P33)
+  P37 Discovery and mistakes (needs P08, P30)
 ```
 
 At the very start three sessions can work at once (P00, P01, P28). After P02,
@@ -115,9 +117,9 @@ For each module, in curriculum order:
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | not started | — |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | not started | — |
 | [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |
-| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10 | not started | — |
+| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29 | not started | — |
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12 | not started | — |
-| [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29 | not started | — |
+| [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29, P11 | not started | — |
 | [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |
 | [P16](P16-nexoradb-1.md) | NexoraDB, stage 1: storage, B+tree, SQL, planner | P02 | not started | — |
 | [P17](P17-nexoradb-2.md) | NexoraDB, stage 2: transactions, row versions, isolation | P16 | not started | — |
@@ -140,3 +142,4 @@ For each module, in curriculum order:
 | [P34](P34-interview-simulator.md) | The interview simulator | P09, P20, P33 | not started | — |
 | [P35](P35-classroom.md) | The classroom: colleges and teachers | P27, P33 | not started | — |
 | [P36](P36-replay-proof.md) | Replayable proof and readiness by role | P27, P33 | not started | — |
+| [P37](P37-discovery-and-errata.md) | Discovery and mistakes: share pages, embeds, public concept pages, "Report a mistake" | P08, P30 | not started | — |

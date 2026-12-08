@@ -418,6 +418,37 @@ rubric points with the learner's quoted words (as Explain-back does). If no
 free provider is available, the simulator runs in rubric-only mode and says
 so.
 
+## R31. Trying to build everything before anyone sees anything — settled
+
+**Risk.** 37 phases and 123 lessons could take a very long time; a project
+that only ships at the end risks never shipping, and learns nothing from real
+learners on the way.
+
+**Decision.** `RELEASES.md`: the work ships in releases, each a complete,
+excellent slice that people can use and share. Release 1 is the smallest
+slice that shows what makes this course different. Every later release adds
+modules and features in the order of the phases.
+
+## R32. Private mode and being found — open (owner's decision)
+
+**Risk.** The site has a private mode. Try-before-signing-up, share pages,
+embeds and public concept pages all need some pages to be public; without
+them, the course is much harder to find.
+
+**Decision.** The owner decides (`BLUEPRINT.md` §6, decisions 7 and 9). The
+public paths are listed exactly, pass private mode the same way the reset and
+pad pages do, carry no personal data, and are covered by the site crawl.
+
+## R33. Embeds and share pages — settled
+
+**Risk.** Embedded views run on other people's sites and could be abused
+(heavy traffic, misleading framing) or leak data.
+
+**Decision.** Embeds are read-only scenarios with no learner data and no
+tracking, rate-limited, cached, with a visible link back and the Live,
+Recorded or Model label; share pages show only what the learner chose, and
+the learner can revoke a share at any time.
+
 ---
 
 ## The spikes of phase P00 (each answers a risk with numbers)
@@ -467,6 +498,10 @@ so.
   https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/
 - Resource Timing: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/domainLookupStart
 - Evidence for VALUE.md: see that file's sources.
+- roadmap.sh's growth: https://www.starterstory.com/roadmap-sh-breakdown and
+  https://www.flagsmith.com/podcast/roadmap-sh
+- Embeddable explainers: https://ncase.me/nutshell/
+- Vertical slices: https://en.wikipedia.org/wiki/Vertical_slice
 - SVG vs canvas reports: https://www.yworks.com/blog/svg-canvas-webgl,
   https://apexcharts.com/blog/svg-vs-canvas-charts
 - PGlite's single-transaction design: https://github.com/electric-sql/pglite/issues/323

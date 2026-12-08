@@ -22,7 +22,7 @@ Build the lesson page and its server side, and place the course in Courses, Expl
 ## Contracts
 
 - **Provides:**
-  - The lesson page at `/courses/engineering/<id>-<slug>` in the reader (`isReaderRoute`)
+  - The lesson page at `/engineering/<id>-<slug>` in the reader (`isReaderRoute`), with `engineeringHref()` and the `/courses/engineering` redirects (`BLUEPRINT.md` §5)
   - The API and tables of C7
   - Placement check and expert form
   - Privacy: export and delete; on-device storage for learners known to be under 18
@@ -47,7 +47,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 2. API and tables; 409 on early completion; recorded once per step.
 3. Placement check and expert form.
 4. Export and delete; under-18 local mode.
-5. Courses subject "Software engineering" ("coming soon" until P12 publishes), Explore entry, search index.
+5. Courses subject "Software engineering" redirecting to `/engineering` ("coming soon" until P12 publishes), Explore entry, search index.
 
 ## Tests and checks
 

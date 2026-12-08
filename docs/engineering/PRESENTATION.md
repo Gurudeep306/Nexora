@@ -29,7 +29,7 @@ their own code. If the learner changes something, the picture changes.
 | Place | What the visitor finds |
 |---|---|
 | **`/engineering`**, the hub (its own top-level destination) | The front door: section 3 |
-| **Courses** | "Software engineering" as a subject, opening the same hub, so it is also found where every subject is |
+| **Courses** | "Software engineering" as a subject; its addresses redirect to `/engineering` (`BLUEPRINT.md` §5), so it is found where every subject is without a second address |
 | **The main navigation and the Dock** | An "Engineering" item; for new members a default Dock pin (owner's decision, `BLUEPRINT.md` §6) |
 | **Explore** | Every lesson, lab and tool, one line each |
 | **Search and the ⌘K palette** | Every lesson by its question ("why does refresh warn") |
@@ -99,8 +99,8 @@ sign-up to after the first lesson (`RISKS.md` R26 sources). So:
 | Page | Purpose | One primary action |
 |---|---|---|
 | Hub `/engineering` | Show what this is, with the learner's own request; the path; continue | Follow your request (new) or Continue (returning) |
-| Module `/engineering/m/<nn>` (also `/courses/engineering/...`) | The module's purpose, placement check, lessons with their state, module check, detective case, build task | Start (or "Check what I know") |
-| Lesson `/courses/engineering/<id>-<slug>` | The lesson (`UX.md` §1–2) | Next step |
+| Module `/engineering/<nn>-<slug>` | The module's purpose, placement check, lessons with their state, module check, detective case, build task | Start (or "Check what I know") |
+| Lesson `/engineering/<id>-<slug>` | The lesson (`UX.md` §1–2) | Next step |
 | Interview practice `/engineering/interview` | Every drill by topic and by company style, with spaced repeats of the ones answered weakly | Practise |
 | Labs `/engineering/labs/<lab>` | The tools on their own, for the learner's own code and designs | Run |
 | Build `/engineering/build` | Module 14: the learner's own product, step by step (`FEATURES.md` Part E) | Continue building |
@@ -133,7 +133,49 @@ better than any comparable product. That is checked, not hoped for:
    meaning, solid boxes, no glow, no gradient text, nothing that moves without
    a reason.
 
-## 7. Being part of the site
+## 7. How people find it (discovery)
+
+roadmap.sh, a free developer-learning site, reported almost 10,000 GitHub
+stars in its first week after posts on Hacker News and Reddit, then grew
+mostly by word of mouth, with search traffic and links from other sites
+following its open-source code (`RISKS.md` R31 sources). Lessons for us:
+
+1. **Something worth sharing, made by the learner.** "My connection report"
+   (their own request, hop by hop), a solved daily incident, a replay of their
+   reasoning: each is a link that opens **live** (rebuilt from its data, not a
+   picture), shared through the site's `ShareSheet` (WhatsApp, Telegram, email,
+   QR). Share pages show only what the learner chose to share.
+2. **Embeds.** Any view can be embedded in a blog, a college page or a
+   learning platform (`/embed/<view>?scenario=…`): a small, live, interactive
+   view with a link back to the full lesson. Embeds carry no learner data and
+   no tracking, and are rate-limited (`RISKS.md` R33).
+3. **A public page for every concept and interview question** (for example
+   "What is a CORS preflight?"), with a live mini-view and the first part of
+   the explanation, linking to the lesson. These are what people search for.
+   This needs those pages to be public (passing private mode): **the owner's
+   decision** (`BLUEPRINT.md` §6, decision 9).
+4. **Open-sourcing the engines (an option for the owner).** Publishing the
+   engines (the Browser model, NexoraDB, the simulator) as separate open
+   repositories could bring stars, links and contributors, as it did for
+   roadmap.sh, while lessons stay ours. The trade-off is that others could
+   build on them. Decision deferred until Release 2 (`RELEASES.md`).
+5. **A launch moment for every release** (`RELEASES.md`): a post where
+   developers and students gather (Hacker News, Reddit, LinkedIn, college
+   groups), each showing one live thing, never a video.
+
+## 8. Every mistake gets fixed, publicly
+
+- **"Report a mistake"** on every block of every lesson: the report carries
+  the block id, the lesson version and the learner's note, and lands in a
+  staff queue.
+- Confirmed mistakes are fixed in a pull request through the normal gates,
+  the reporter is credited on their Proof page, and the lesson's public
+  **changelog** lists the fix. Target: a confirmed factual error fixed within
+  seven days.
+- **Expert reviewers:** working engineers who volunteer to review module
+  outlines and lessons, credited on the lesson page.
+
+## 9. Being part of the site
 
 - Lessons and labs earn the site's XP and keep streaks, like other learning
   on NexoraGuru; no separate point system.

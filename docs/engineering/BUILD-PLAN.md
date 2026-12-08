@@ -1,6 +1,6 @@
 # Nexora Engineering — how the build is organised
 
-The work is split into **37 independent phases**, listed with their
+Releases (`RELEASES.md`) decide what ships when; the work itself is split into **38 independent phases**, listed with their
 dependencies, the parallel map and their status in `phases/README.md`. Each
 phase has its own file in `phases/` that is complete on its own: goal,
 dependencies, what to read, the contracts it provides and uses
@@ -22,6 +22,20 @@ dependencies, what to read, the contracts it provides and uses
 6. **Proof, Study together and the value features** (P27, P33–P36), beside
    the module phases: seeded variants and the daily incident, the interview
    simulator, the classroom, replayable proof and readiness by role.
+
+## Building it with Hive
+
+Each phase can be given to Hive as a task (`docs/hive/GUIDE.md`): the phase
+file is the brief. Following the project's rules (`CLAUDE.md`):
+
+- **Claude only:** the design prototype (P28), Motion readiness (P01), the
+  views kit (P06), the foundations and contracts (P02), and the final review
+  of every phase. These are signature UI and architecture.
+- **Any capable model, reviewed by a different model family:** engines with
+  strong test suites (P03, P05, P16, P17, P19, P22), and lesson drafts in the
+  module phases, which then pass every gate in `LESSON-SPEC.md` §8.
+- The owner approves the pilot, the design prototype, and each release
+  before it is announced.
 
 ## Rules for every pull request in this project
 

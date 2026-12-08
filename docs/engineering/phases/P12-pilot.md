@@ -5,12 +5,12 @@
 
 ## Goal
 
-Build lesson 02-01 to the full standard and have the owner approve the bar for every later lesson.
+Build lesson 02-01 to the full standard and have the owner approve the bar for every later lesson; then, to complete Release 1 (`RELEASES.md`), build lessons 00-01, 02-02 and 02-03 to that bar.
 
 ## Before you start
 
-- **Depends on:** P03 (jsrun: JavaScript with every step recorded), P04 (Sandbox: the server framework, in the browser and in Node), P05 (Nexora Browser and the lab server base), P06 (The views kit: stage, step bar, Code pane, Wire, Server, Browser window), P07 (The Why chain, time travel, two worlds and knobs), P08 (The lesson player, progress API and the course on the site), P09 ("Ask about this" and voice), P10 (The quality rig and the lesson studio). Check their status in `phases/README.md`; do not start until each is done.
-- **Can run at the same time as:** P11, P16, P19, P22.
+- **Depends on:** P03 (jsrun: JavaScript with every step recorded), P04 (Sandbox: the server framework, in the browser and in Node), P05 (Nexora Browser and the lab server base), P06 (The views kit: stage, step bar, Code pane, Wire, Server, Browser window), P07 (The Why chain, time travel, two worlds and knobs), P08 (The lesson player, progress API and the course on the site), P09 ("Ask about this" and voice), P10 (The quality rig and the lesson studio), P29 (Live probes: your own connection). Check their status in `phases/README.md`; do not start until each is done.
+- **Can run at the same time as:** P11, P16, P19, P22, P30.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `lessons/02-http/01-refresh-warning.md` (all)
   - `LESSON-SPEC.md` (all)
@@ -38,15 +38,17 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 2. Build the lesson from the pilot document; resolve its review notes (S6 wording, RFC sections, draft status, the real AI check generated with a free model).
 3. Pass every gate in `LESSON-SPEC.md` §8.
 4. The owner tries it on the website, on a phone and in the desktop app.
+5. After approval: write the outlines of 00-01, 02-02 and 02-03 into `docs/engineering/modules/00.md` and `02.md` (the module procedure, for these lessons only), then build them through every gate.
 
 ## Tests and checks
 
-- All of `LESSON-SPEC.md` §8.
+- All of `LESSON-SPEC.md` §8, for each of the four lessons.
 - Always: `npm test`, `cd client && npx tsc -b`, `cd client && npx vite build`, `npm run engineering:check` (from P02 on), `node scripts/engineering/check-plan.mjs`, and the site crawl when pages changed.
 
 ## Done when
 
 - The owner approves the bar, or their changes are written into `LESSON-SPEC.md` and applied before anything else.
+- Lessons 00-01, 02-01, 02-02 and 02-03 are published (Release 1).
 
 ## Out of scope
 

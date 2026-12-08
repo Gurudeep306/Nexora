@@ -13,7 +13,7 @@ How to read a row:
 - **Interview**: the questions its drill covers.
 
 Lesson ids are `<module>-<number>` (`02-01`). Addresses are
-`/courses/engineering/<id>-<slug>`.
+`/engineering/<id>-<slug>` (`BLUEPRINT.md` §5).
 
 The order is the order of study. Every module also has a **placement
 check** at its start, and ends with a **module check** and a **detective

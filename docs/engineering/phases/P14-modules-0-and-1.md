@@ -5,14 +5,14 @@
 
 ## Goal
 
-Write and publish Modules 0 and 1 to the approved bar, following the module procedure in `phases/README.md`.
+Write and publish Modules 0 (lessons 00-02 to 00-05) and 1 to the approved bar, following the module procedure in `phases/README.md`.
 
 ## Before you start
 
-- **Depends on:** P13 (Module 2: HTTP in depth (the rest)), P29 (Live probes: your own connection). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P13 (Module 2: HTTP in depth (the rest)), P29 (Live probes: your own connection), P11 (The Project map). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P27, any engine phase whose dependencies are done.
 - **Read first:** `README.md`, `phases/README.md`, and:
-  - `CURRICULUM.md`: the rows of Modules 0 and 1
+  - `CURRICULUM.md`: the rows of Modules 0 (lessons 00-02 to 00-05) and 1
   - `LESSON-SPEC.md` (all)
   - the module procedure in `phases/README.md`
   - the approved pilot, `content/engineering/02-http/01-refresh-warning/`

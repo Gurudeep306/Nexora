@@ -5,14 +5,14 @@
 
 ## Goal
 
-Write and publish Module 2 (lessons 02-02 to 02-10) to the approved bar, following the module procedure in `phases/README.md`.
+Write and publish Module 2 (lessons 02-04 to 02-10, completing the outline P12 started) to the approved bar, following the module procedure in `phases/README.md`.
 
 ## Before you start
 
 - **Depends on:** P12 (The pilot lesson (owner approval required)). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P27, any engine phase whose dependencies are done.
 - **Read first:** `README.md`, `phases/README.md`, and:
-  - `CURRICULUM.md`: the rows of Module 2 (lessons 02-02 to 02-10)
+  - `CURRICULUM.md`: the rows of Module 2 (lessons 02-04 to 02-10, completing the outline P12 started)
   - `LESSON-SPEC.md` (all)
   - the module procedure in `phases/README.md`
   - the approved pilot, `content/engineering/02-http/01-refresh-warning/`

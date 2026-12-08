@@ -102,16 +102,24 @@ on NexoraGuru; it does not certify who did it.
 
 ## 5. Where it lives
 
-- A subject in **Courses**: "Software engineering", address
-  `/courses/engineering`. A lesson is
-  `/courses/engineering/<id>-<slug>` (for example
-  `/courses/engineering/02-01-refresh-warning`).
+- **One set of addresses, all under `/engineering`** (the flagship
+  destination, `PRESENTATION.md` §2):
+  - the hub: `/engineering`;
+  - a module: `/engineering/<nn>-<slug>` (for example `/engineering/02-http`);
+  - a lesson: `/engineering/<id>-<slug>` (for example
+    `/engineering/02-01-refresh-warning`);
+  - interview practice `/engineering/interview`, labs `/engineering/labs/<lab>`,
+    build `/engineering/build`, the daily incident `/engineering/daily`.
+- It is also the subject "Software engineering" in **Courses**:
+  `/courses/engineering` and anything under it **redirect** to the same
+  address under `/engineering`, keeping `?query` and `#hash` (the site's
+  `Moved` pattern in `App.tsx`), so there is only ever one address for a
+  page. Links are built with one helper, `engineeringHref()`, never written by
+  hand.
 - Lessons open in the site's one **reader** (lesson list left, "On this page"
   right) with the lesson's stage in the reading column, breaking out to the
   wide width (`--nr-wide`). Their routes are added to `isReaderRoute`, so
   they use the whole window with no Dock, like other reading pages.
-- The interview drills are also gathered on one practice page,
-  `/courses/engineering/interview`.
 - It appears in Explore (`pages/explore/features.ts`) and the lesson search
   index (`lib/lessonSearch.ts`).
 
@@ -144,3 +152,6 @@ on NexoraGuru; it does not certify who did it.
    private mode, progress kept in the browser until sign-up)? Default: yes.
 8. **An "Engineering" item in the main navigation, and a default Dock pin for
    new members.** Default: yes.
+9. **Public concept pages for search** (`PRESENTATION.md` §7): may one public
+   page per concept and interview question (with a live mini-view) pass
+   private mode? Default: yes.
