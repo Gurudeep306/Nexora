@@ -36,6 +36,7 @@ import type {
   VarsState,
 } from '@/learn/engine/types'
 import { isObj, show, type CallFrame, type HeapObj, type Snapshot, type TV } from './replay.ts'
+import { lensFor, type LensValueOrList } from './lens.ts'
 
 /** How many boxes / rows / nodes are drawn at most, so the stage stays readable. */
 export const MAX_CELLS = 40
@@ -156,7 +157,7 @@ const queueish = (f: CodeFacts, name: string, v: ListTV) =>
   goPopFront(f, name) ||
   /^(queue|q|dq|bfs)$/i.test(name)
 const graphish = (f: CodeFacts, name: string) =>
-  /^(adj|adjacency|graph|g|edges|nbrs?|neighbou?rs|children|tree)$/i.test(name) || new RegExp(String.raw`for\s*\(?.*\b(in|of|:)\s*${esc(name)}\s*\[`).test(f.src) || new RegExp(String.raw`\b${esc(name)}\s*\[[^\]]+\]\s*\.\s*forEach\s*\(`).test(f.src)
+  /^(adj|adjacency|graph|g|edges|nbrs?|neighbou?rs|children|tree)$/i.test(name) || new RegExp(String.raw`for[ \t]*\(?[^\n]*\b(in|of|:)[ \t]*${esc(name)}[ \t]*\[`).test(f.src) || new RegExp(String.raw`\b${esc(name)}\s*\[[^\]]+\]\s*\.\s*forEach\s*\(`).test(f.src)
 
 /** Evaluate "i", "j+1", "mid-1" against the integer variables in scope. */
 function evalIndex(expr: string, ints: Map<string, number>): number | null {
@@ -490,7 +491,10 @@ function linkedOf(vars: [string, TV][], heap: Map<number, HeapObj>, key: string)
   })
   const pointers: Record<string, string | null> = {}
   for (const [n, v] of starts) pointers[n] = `o${refId(v)}`
-  return { kind: 'list', id: key, label: `${starts[0][0]}${doubly ? ' (doubly linked)' : ''}${circular ? ' (circular: the last node points back to the first)' : ''}${nodesNote}`, nodes, doubly, pointers }
+  // Named after the list's own head variable when it has one, so the title stays put while
+  // other pointers (cur, prev, nxt) walk along it or a reversal moves the front.
+  const named = ['head', 'first', 'start', 'list', 'root'].find((n) => n in pointers) ?? starts[0][0]
+  return { kind: 'list', id: key, label: `${named}${doubly ? ' (doubly linked)' : ''}${circular ? ' (circular: the last node points back to the first)' : ''}${nodesNote}`, nodes, doubly, pointers }
 }
 
 function treeOf(vars: [string, TV][], heap: Map<number, HeapObj>, key: string): TreeState | null {
@@ -788,7 +792,28 @@ export interface DryFrame extends Frame {
   out: number
 }
 
-export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFrame[] {
+/** A traced value as the lens reads it: a number, text, a flag, or a list of them (two levels). */
+function lensValue(v: TV | undefined, depth = 0): LensValueOrList | undefined {
+  if (v === undefined) return undefined
+  if (v === null || typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') return v
+  if (!isObj(v)) return undefined
+  if (v.t === 'big' || v.t === 'num') {
+    const n = Number(v.s)
+    return Number.isFinite(n) && Math.abs(n) <= Number.MAX_SAFE_INTEGER ? n : undefined
+  }
+  if (v.t === 'str') return v.s
+  if (v.t === 'dict' && depth < 2 && v.n === v.k.length) {
+    const by = new Map<string, TV>(v.k.map(([k, x]) => [JSON.stringify(lensValue(k, 2) ?? null), x]))
+    return { dict: true, get: (key) => (by.has(JSON.stringify(key)) ? lensValue(by.get(JSON.stringify(key)), depth + 1) : undefined) }
+  }
+  if ((v.t === 'list' || v.t === 'tuple' || v.t === 'deque') && depth < 2 && v.n === v.i.length) {
+    const out = v.i.map((x) => lensValue(x, depth + 1))
+    return out.every((x) => x !== undefined) ? (out as LensValueOrList) : undefined
+  }
+  return undefined
+}
+
+export function toFrames(snaps: Snapshot[], src: string, stdout: string, lang = 'python'): DryFrame[] {
   const facts = codeFacts(src)
   infinityInCode = INF_CODE.test(src)
   const ids = new Ids()
@@ -800,6 +825,9 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
   const unset = new Map<string, Unset>()
   const calls = callTree(snaps)
   const frames: DryFrame[] = []
+  // C and C++ variables declared without a value hold whatever was in memory
+  // until the program sets them: shown as "?" (per call, by name), never as junk.
+  const uninit = new Map<number, Set<string>>()
 
   for (const [idx, s] of snaps.entries()) {
     const top = s.stack[s.stack.length - 1]
@@ -812,6 +840,8 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
     const ctx: Ctx = { facts, unset, ids, heap: s.heap, line: lineText, ints, at }
     const stage: Structure[] = []
     const cards: Record<string, Scalar> = {}
+    // Edge lists drawn as graphs this step (replaced by a table when an adjacency graph shows the same).
+    const edgeLists = new Map<string, { key: string; label: string; v: ListTV }>()
 
     /**
      * Draw one variable. `name` drives the picture (pointers, stack or queue,
@@ -820,13 +850,24 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
      */
     const drawOne = (name: string, v: TV, key: string, label: string, global: boolean, cardName = name, depth = 0): void => {
         if (isList(v)) {
+          // Rows of text read cell by cell (g[r][c]): a maze or a board is a grid of characters.
+          const w0 = typeof v.i[0] === 'string' ? (v.i[0] as string).length : 0
+          if (v.i.length > 1 && w0 > 1 && w0 <= MAX_CELLS && v.i.every((x) => typeof x === 'string' && x.length === w0) && new RegExp(String.raw`\b${esc(name)}\s*\[[^\]]+\]\s*\[`).test(facts.src)) {
+            const rows: ListTV = { t: 'list', n: v.n, i: v.i.map((x) => ({ t: 'list', n: w0, i: [...(x as string)] }) as TV) }
+            const g = gridOf(key, label, rows, ctx, lastGrid.get(key))
+            lastGrid.set(key, g)
+            stage.push(g)
+            return
+          }
           const allScalar = v.i.every(isScalarTV)
           const allLists = v.i.length > 0 && v.i.every((x) => isList(x))
           // Items small enough to sit in a box: values, pairs like (node, dist), objects.
           const smallItems = v.i.every((x) => isScalarTV(x) || isRef(x) || (isList(x) && x.i.length <= 3 && x.i.every(isScalarTV)))
           if (allLists && graphish(facts, name)) {
             // A list of (u, v) or (u, v, w) pairs is an edge list, not an adjacency list.
-            const g = (edgeListish(name, v) ? edgeListGraphOf(key, label, v, ctx) : null) ?? matrixGraphOf(key, label, v) ?? graphOf(key, label, v, ctx)
+            const asEdges = edgeListish(name, v) ? edgeListGraphOf(key, label, v, ctx) : null
+            const g = asEdges ?? matrixGraphOf(key, label, v) ?? graphOf(key, label, v, ctx)
+            if (asEdges) edgeLists.set(asEdges.id, { key, label, v })
             if (g) {
               if (g.id.endsWith(':graph')) {
                 const grid = gridOf(key, label, v, ctx, lastGrid.get(key))
@@ -858,7 +899,7 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
             }
           } else if (!global) cards[cardName] = show(v, s.heap)
         } else if (isDict(v)) {
-          const g = graphish(facts, name) && v.k.every(([, b]) => isList(b)) ? graphOf(key, label, v, ctx) : null
+          const g = graphish(facts, name) && v.k.length > 0 && v.k.every(([, b]) => isList(b)) ? graphOf(key, label, v, ctx) : null
           if (g) stage.push(g)
           else if (isNested(v)) {
             const t = dictTreeOf(key, label, v, s.heap, lastTree.get(key))
@@ -872,7 +913,7 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
         } else if (typeof v === 'string' && facts.index.has(name) && v.length <= MAX_CELLS) {
           stage.push(arrayOf(key, name, { t: 'list', n: v.length, i: [...v] }, ctx, `${label} · text`))
         } else if (!global && typeof v === 'number' && Number.isInteger(v) && v >= 0 && maskish(name)) cards[cardName] = `${v} = 0b${v.toString(2)}`
-        else if (!global && !isRef(v)) cards[cardName] = scalar(v, s.heap)
+        else if (!global && !isRef(v)) cards[cardName] = v === null ? show(null, s.heap) : scalar(v, s.heap)
         else if (isRec(v)) record(cardName, v.c, v.f, key, label, global, depth)
         else if (isRef(v)) {
           const o = s.heap.get(v.id)
@@ -917,12 +958,28 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
     // Objects: named after the variable that holds them (head, root, node…).
     // Inside a function, the main body's objects stay visible too.
     const refVars: [string, TV][] = [...top.vars.entries()].filter(([, v]) => isRef(v))
-    if (s.stack.length > 1) for (const [n, v] of s.stack[0].vars) if (isRef(v) && !top.vars.has(n)) refVars.push([n, v])
-    const tree = treeOf(refVars, s.heap, `${top.k}:tree`)
-    const nary = tree ? null : naryOf(refVars, s.heap, `${top.k}:nary`)
-    const graphObj = tree || nary ? null : objGraphOf(refVars, s.heap, `${top.k}:graphobj`)
-    const list = tree || nary || graphObj ? null : linkedOf(refVars, s.heap, `${top.k}:list`)
+    // The main program's objects stay in view while a function runs, even when a
+    // parameter has the same name (insert(root, v) inside main's root tree).
+    if (s.stack.length > 1)
+      for (const [n, v] of s.stack[0].vars) {
+        if (!isRef(v)) continue
+        if (!top.vars.has(n)) refVars.push([n, v])
+        else if (refId(top.vars.get(n)) !== v.id) refVars.push([`${n} (main)`, v])
+      }
+    // Objects live on the heap, not in a call: one id for the whole run, so a
+    // tree or list built across calls grows and moves instead of being redrawn.
+    const tree = treeOf(refVars, s.heap, 'heap:tree')
+    const nary = tree ? null : naryOf(refVars, s.heap, 'heap:nary')
+    const graphObj = tree || nary ? null : objGraphOf(refVars, s.heap, 'heap:graphobj')
+    const list = tree || nary || graphObj ? null : linkedOf(refVars, s.heap, 'heap:list')
     for (const st of [list, tree, nary, graphObj]) if (st) stage.push(st)
+    // An object no picture shows yet (a lone node before it has links): a box
+    // with the object written out, so the step that made it shows it.
+    {
+      const drawn = new Set<string>()
+      for (const st of [list, tree, nary, graphObj]) if (st) for (const nd of st.nodes) drawn.add(nd.id)
+      for (const [n, v] of top.vars) if (isRef(v) && !drawn.has(`o${v.id}`) && !(n in cards) && !stage.some((x) => x.id === `${top.k}:${n}`)) cards[n] = show(v, s.heap)
+    }
 
     // A variable holding part of a nested dict (node = node[ch]) rides on
     // that node of the tree instead of being drawn on its own.
@@ -949,6 +1006,17 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
       for (const t of dictTrees) delete (t as Partial<typeof t>)._paths
     }
 
+    // One graph per graph: when the program also built an adjacency list from
+    // its edge list, the edge list is the input, drawn as a table of pairs.
+    if (edgeLists.size && stage.some((x) => x.kind === 'graph' && !edgeLists.has(x.id)))
+      for (const [id, e] of edgeLists) {
+        const at = stage.findIndex((x) => x.id === id)
+        if (at < 0) continue
+        const g = gridOf(e.key, e.label, e.v, ctx, lastGrid.get(e.key))
+        lastGrid.set(e.key, g)
+        stage.splice(at, 1, g)
+      }
+
     // Recursion: the tree of calls so far, with the running one lit.
     const rec = calls ? recursionTreeOf(calls, idx, s.stack, s.kind === 'ret') : null
     if (rec) stage.push(rec)
@@ -962,6 +1030,21 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
       if (b !== undefined) prev[n] = isList(b) || isDict(b) ? show(b, s.heap) : scalar(b, s.heap)
     }
     lastVars.set(top.k, new Map(top.vars))
+    const blank = uninit.get(top.k) ?? new Set<string>()
+    uninit.set(top.k, blank)
+    for (const n of Object.keys(cards)) {
+      if (!before?.has(n) && declaredBare(lineText, n)) blank.add(n)
+      else if (blank.has(n) && changed.includes(n) && before?.has(n)) {
+        // Set for the first time: it was "?" (not the leftover memory the tracer saw).
+        blank.delete(n)
+        prev[n] = '?'
+      }
+    }
+    for (const n of blank) if (n in cards) cards[n] = '?'
+    const shownChanged = changed.filter((n) => !blank.has(n) || !before?.has(n))
+    for (const n of Object.keys(prev)) if (blank.has(n)) delete prev[n]
+    // What the line read without changing (lit on the stage): its names that are variables.
+    const read = [...new Set(lineText.match(/[A-Za-z_]\w*/g) ?? [])].filter((n) => n in cards && !changed.includes(n))
     const side: Structure[] = []
     if (s.stack.length > 1 || s.kind === 'ret') {
       const calls: CallsState = {
@@ -978,7 +1061,7 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
       side.push(calls)
     }
     if (Object.keys(cards).length) {
-      const vars: VarsState = { kind: 'vars', id: `vars:${top.k}`, label: top.fn === 'main' ? 'Variables' : `Variables in ${top.fn}`, vars: cards, changed, prev }
+      const vars: VarsState = { kind: 'vars', id: `vars:${top.k}`, label: top.fn === 'main' ? 'Variables' : `Variables in ${top.fn}`, vars: cards, changed: shownChanged, prev, read, onStage: true }
       side.push(vars)
     }
     const printed = stdout.slice(0, s.out)
@@ -987,9 +1070,38 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string): DryFra
       side.push(out)
     }
 
-    frames.push({ step: `L${s.line}`, line: s.line, kind: s.kind, out: s.out, note: noteFor(s, lineText, top, changed, prev, cards, stage, before), structures: [...stage, ...side] })
+    // The line with its values filled in (never the leftover memory of an unset variable).
+    const lens =
+      s.kind === 'line'
+        ? lensFor({
+            line: lineText,
+            lang,
+            before: (n) => (blank.has(n) && !changed.includes(n) ? undefined : lensValue(before?.get(n))),
+            after: (n) => (blank.has(n) ? undefined : lensValue(top.vars.get(n))),
+          })
+        : null
+    frames.push({
+      step: `L${s.line}`,
+      line: s.line,
+      kind: s.kind,
+      out: s.out,
+      note: noteFor(s, lineText, top, changed, prev, cards, stage, before),
+      structures: [...stage, ...side],
+      ...(lens ? { lens } : {}),
+    })
   }
   return frames
+}
+
+/**
+ * Is `name` declared on this line with no starting value (C, C++: `int n;`,
+ * `long long a, b;`)? Such a variable holds leftover memory until set.
+ */
+export function declaredBare(line: string, name: string): boolean {
+  const code = line.replace(/\/\/.*$/, '')
+  const m = new RegExp(String.raw`\b(?:unsigned\s+|signed\s+|const\s+)?(?:int|long(?:\s+long)?|short|char|double|float|bool|size_t|ll|ull|ld|int64_t|int32_t|uint64_t|uint32_t)\b([^;=()]*?)\b${esc(name)}\b(\s*)([;,=\[({]|$)`).exec(code)
+  if (!m) return false
+  return m[3] === ';' || m[3] === ',' || m[3] === ''
 }
 
 /** One plain sentence for the step. */
@@ -1035,6 +1147,13 @@ function whatChanged(n: string, b: TV | undefined, c: TV | undefined, heap: Map<
   return null
 }
 
+/** A structure the step made: "a is made: 5 items", "seen is made (empty)". */
+function madeNote(n: string, v: TV | undefined): string | null {
+  if (isList(v)) return v.n ? `${n} is made: ${v.n} item${v.n === 1 ? '' : 's'}` : `${n} is made (empty)`
+  if (isDict(v)) return v.n ? `${n} is made: ${v.n} entr${v.n === 1 ? 'y' : 'ies'}` : `${n} is made (empty)`
+  return null
+}
+
 function noteFor(s: Snapshot, lineText: string, top: CallFrame, changed: string[], prev: Record<string, Scalar>, cards: Record<string, Scalar>, stage: Structure[], before?: Map<string, TV>): string {
   const code = lineText.trim().replace(/\s+/g, ' ')
   const short = code.length > 60 ? `${code.slice(0, 57)}…` : code
@@ -1048,7 +1167,11 @@ function noteFor(s: Snapshot, lineText: string, top: CallFrame, changed: string[
     const st = stage.find((x) => x.id === `${top.k}:${n}`)
     const r = st && 'roles' in st && st.roles ? Object.values(st.roles) : []
     const exact = whatChanged(n, before?.get(n), top.vars.get(n), s.heap)
-    parts.push(exact ?? (r.includes('swap') ? `${n}: two values swap` : r.includes('new') ? `${n} grows` : `${n} changes`))
+    const made = !before?.has(n) ? madeNote(n, top.vars.get(n)) : null
+    const b0 = before?.get(n)
+    const c0 = top.vars.get(n)
+    const size = isList(b0) && isList(c0) && b0.n !== c0.n ? `${n} ${c0.n > b0.n ? 'grows' : 'shrinks'}: ${b0.n} → ${c0.n} item${c0.n === 1 ? '' : 's'}` : null
+    parts.push(made ?? exact ?? size ?? (r.includes('swap') ? `${n}: two values swap` : `${n} changes`))
   }
   const text = `Line ${s.line}: ${short || '(end)'}${parts.length ? ` — ${parts.join(', ')}` : ''}`
   // No full stop after code that already ends in punctuation ("for …:", "x = 1;").

@@ -208,6 +208,8 @@ export function measureFrames(frames: Frame[]): Metrics {
       } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
+      // A variable's box is at least as wide as its name (the caption above it).
+      if (s?.kind === 'scope' && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
   return { data, cap, tmax }
@@ -803,6 +805,38 @@ const sequence: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [], w: left + (actors.length - 1) * colW + Math.max(100, widest), h: end + 8, marks, lines }
 }
 
+/**
+ * The variables of a scope (a function's frame): a box per name, the name
+ * above it and what it was before this step under it, flowing left to right
+ * and wrapping. Every box keeps its width for the whole run (sized per name
+ * from its widest value), so nothing jumps between steps.
+ */
+const scope: Builder = (s, f, m, width) => {
+  const order = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
+  if (!order.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const pad = 10
+  const gap = 14
+  const NAME = 20
+  const UNDER = 18
+  const out: Placed[] = []
+  let x = pad
+  let row = 0
+  let widest = 0
+  const rowH = NAME + CELL + UNDER
+  for (const id of order) {
+    const { w, h } = size(f, m, s, id)
+    if (x > pad && x + w + pad > width) {
+      x = pad
+      row++
+    }
+    out.push({ id, x, y: pad + NAME + row * rowH, w, h, tagSide: 'bottom', enter: [0, 12] })
+    x += w + gap
+    widest = Math.max(widest, x - gap + pad)
+  }
+  const h = 2 * pad + (row + 1) * rowH - 4
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w: widest, h }], w: widest, h }
+}
+
 /** Text between structures: an operator between matrices. */
 const note: Builder = (s) => {
   const t = s.text ?? ''
@@ -810,7 +844,7 @@ const note: Builder = (s) => {
   return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph }
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope }
 
 /** Lay out a frame for a stage `width` px wide. Structures stack top to bottom, side by side when they fit. */
 export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {

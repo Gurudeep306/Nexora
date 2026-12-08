@@ -202,6 +202,13 @@ from a range, since test files run in parallel and a clash fails the run.
   `docs/ui-changes.md` has the full rules, the old-URL redirects and how the
   redesign was checked (axe with 0 violations, keyboard, responsiveness).
 - Animations explain an idea. They are never decoration only.
+- **The dry run** (Solve → Dry run; `docs/ui/dry-run.md`) draws the student's
+  own program step by step. Variables are boxes on the stage (Nexora Motion's
+  `scope` kind), each step's line is worked out by the expression lens
+  (`dryrun/lens.ts`: `x = 8 + 12 → x = 20`, no eval), and every structure gets
+  its own picture in every language. A new structure needs a fixture in
+  `tests/fixtures/dryrun-structures/` and its expectation in
+  `tests/dryrun-structures.test.js`. No step may have an empty stage.
 - **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab` in dev). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry and that every content kind has a drawing.
 - **Premium look, site-wide (2026).** See `docs/ui/premium.md`:
   - The NexoraGuru mark is "One line": the N and G written by hand in one

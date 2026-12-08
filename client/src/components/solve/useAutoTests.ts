@@ -59,7 +59,14 @@ export function useAutoTests({
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return
-        setState({ kind: 'error', message: e instanceof Error && e.message ? e.message : 'The AI could not make tests just now.' })
+        const message = e instanceof Error && e.message ? e.message : 'The AI could not make tests just now.'
+        // Nobody asked for this run: when no AI is set up (or it is resting),
+        // stay quiet. The AI tests panel explains it when someone asks there.
+        if (/not configured|no (ai|model)|unavailable|limit|rate|\b(401|403|429|503)\b/i.test(message)) {
+          setState({ kind: 'idle' })
+          return
+        }
+        setState({ kind: 'error', message })
       })
     return () => ctrl.abort()
   }, [ready, key])

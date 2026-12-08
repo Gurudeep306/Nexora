@@ -413,4 +413,41 @@ export const hashChain: LessonMaker = {
 
 import { SUBJECT_LESSONS } from './lessons-subjects.ts'
 
-export const LESSONS: LessonMaker[] = [listInsert, listReverse, bubbleSort, binarySearch, bstInsert, bfs, brackets, hashChain, ...SUBJECT_LESSONS]
+export const variables: LessonMaker = {
+  id: 'variables',
+  eyebrow: 'Variables',
+  title: 'A box per name, one value at a time',
+  blurb: 'Each assignment works out its right side first, then puts the value in the box.',
+  inputs: [
+    { key: 'a', label: 'a', kind: 'number', value: '8' },
+    { key: 'b', label: 'b', kind: 'number', value: '12' },
+  ],
+  make(i) {
+    const a = Number(i.a)
+    const b = Number(i.b)
+    if (!Number.isInteger(a) || !Number.isInteger(b)) throw new Error('Use whole numbers.')
+    const m = motion({
+      id: 'variables',
+      eyebrow: 'Variables',
+      title: 'A box per name, one value at a time',
+      legend: 'A box holds exactly one value. Assigning again replaces it; the old value is gone (shown faintly for one step).',
+      code: { lang: 'C++', lines: [`int a = ${a};`, `int b = ${b};`, 'int x = a + b;', 'x = x * 2;', 'b = x - a;'] },
+    })
+    const S = m.scope('main', {}, { title: 'main' })
+    S.set('a', a)
+    m.step('A box named a', `int a = ${a} makes a box called a and puts ${a} in it.`, { line: 1 })
+    S.settle().set('b', b)
+    m.step('Another box', `b holds ${b}.`, { line: 2 })
+    S.settle().read('a').read('b').set('x', a + b)
+    m.step('Right side first', `a + b reads both boxes: ${a} + ${b} = ${a + b}. Only then is x made.`, { line: 3 })
+    S.settle().read('x').set('x', (a + b) * 2)
+    m.step('x is replaced', `x * 2 uses the old x (${a + b}) and the result ${(a + b) * 2} replaces it.`, { line: 4 })
+    S.settle().read('x').read('a').set('b', (a + b) * 2 - a)
+    m.step('b changes, a does not', `x - a = ${(a + b) * 2} - ${a} = ${(a + b) * 2 - a}. Reading a box never changes it.`, { line: 5 })
+    S.settle()
+    m.step('Done', `a = ${a}, b = ${(a + b) * 2 - a}, x = ${(a + b) * 2}.`)
+    return m.done()
+  },
+}
+
+export const LESSONS: LessonMaker[] = [variables, listInsert, listReverse, bubbleSort, binarySearch, bstInsert, bfs, brackets, hashChain, ...SUBJECT_LESSONS]

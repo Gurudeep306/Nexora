@@ -70,16 +70,20 @@ async function instrumentJava(code) {
   }
 
   /** A loop or branch body: for a loop, a step on entry sends the loop line. */
-  function body(node, scope, loop, ownerLine, unassigned = new Set()) {
+  function body(node, scope, loop, ownerLine, unassigned = new Set(), tailLine = null) {
     if (!node) return;
     const head = loop ? ` __nx_f.head(${vars(scope)});` : '';
+    // A for-each has no update or test to hang the end of a pass on: it ends here,
+    // so a body on the loop's own line still makes one step per pass.
+    const tail = tailLine ? ` __nx_f.at(${tailLine}, ${vars(scope)});` : '';
     if (node.type === 'block') {
       if (head) add(node.startIndex + 1, head);
       block(node, scope, unassigned);
+      if (tail) add(node.endIndex - 1, `${tail} `);
     } else {
       add(node.startIndex, `{${head} `);
       stmt(node, scope, unassigned, lineOf(node) === ownerLine);
-      add(node.endIndex, ' }');
+      add(node.endIndex, `${tail} }`);
     }
   }
 
@@ -191,7 +195,7 @@ async function instrumentJava(code) {
       case 'enhanced_for_statement': {
         step();
         const n = field(node, 'name');
-        body(field(node, 'body'), n ? [...scope, n.text] : scope, true, lineOf(node));
+        body(field(node, 'body'), n ? [...scope, n.text] : scope, true, lineOf(node), new Set(), lineOf(node));
         return [scope, unassigned];
       }
       case 'while_statement':

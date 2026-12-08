@@ -8,6 +8,7 @@ import { engineLabel } from '../types'
 import { replay, setLanguage, type TraceEvent } from './replay'
 import { toFrames, type DryFrame } from './toFrames'
 import { StepExplain } from './StepExplain'
+import { compilerText, mismatchNote } from '../codeLang'
 
 /*
  * Dry run: the student's own program, run once on a sample, drawn step by
@@ -79,7 +80,7 @@ export function DryRunPanel({ code, language, cases, initialCase = 0, onJumpToLi
     if (!done?.res.ok) return []
     try {
       setLanguage(language)
-      return toFrames(replay(done.res.events), done.code, done.res.stdout)
+      return toFrames(replay(done.res.events), done.code, done.res.stdout, language)
     } catch {
       return []
     }
@@ -146,14 +147,25 @@ export function DryRunPanel({ code, language, cases, initialCase = 0, onJumpToLi
       </>
     ) : null
 
-  const failure =
+  const headline =
     status.state === 'failed'
       ? status.message
       : res && !res.ok
-        ? `${res.error ?? 'The program could not run.'}${res.stderr && res.stderr !== res.error ? `\n${res.stderr}` : ''}`
+        ? (res.error ?? 'The program could not run.')
         : res && frames.length === 0
           ? 'The run finished, but there were no steps to draw.'
           : null
+  const detail = res && !res.ok && res.stderr && res.stderr !== res.error ? compilerText(res.stderr) : ''
+  const mismatch = headline ? mismatchNote(done?.code ?? code, language) : null
+  // A plain error view: what went wrong in a sentence, the language hint when
+  // the code is written in another one, then the compiler's own words.
+  const failure = headline ? (
+    <div className="dr-fail" role="alert">
+      <p className="dr-fail-title">{headline}</p>
+      {mismatch && <p className="dr-fail-hint">{mismatch}</p>}
+      {detail && <pre className="dr-fail-pre">{detail.slice(0, 2400)}</pre>}
+    </div>
+  ) : null
 
   const footnote = res ? (
     <>
