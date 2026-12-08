@@ -40,6 +40,7 @@ export const pageLoaders = {
   GateAnalyticsPage: () => import('@/pages/gate/GateAnalyticsPage'),
   GatePyqsPage: () => import('@/pages/gate/GatePyqsPage'),
   GateReportPage: () => import('@/pages/gate/GateReportPage'),
+  GateLessonsPage: () => import('@/pages/gate/GateLessonsPage'),
   GateSyllabusPage: () => import('@/pages/gate/GateSyllabusPage'),
   GatePlannerPage: () => import('@/pages/gate/GatePlannerPage'),
   GateNotebookPage: () => import('@/pages/gate/GateNotebookPage'),

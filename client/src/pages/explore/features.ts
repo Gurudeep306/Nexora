@@ -63,7 +63,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     line: 'Past papers with verified solutions, notes and a real exam console.',
     items: [
       { id: 'gate-practice', name: 'Practice past papers', what: 'Every PYQ with a verified solution and figures.', where: 'GATE → Practice', to: '/gate/practice', icon: 'gate' },
-      { id: 'gate-notes', name: 'GATE notes', what: 'Subject notes with animations and live labs.', where: 'GATE → Notes', to: '/courses', icon: 'book' },
+      { id: 'gate-notes', name: 'GATE lessons', what: 'Every subject on your paper, chapter by chapter, with the next lesson and its past questions.', where: 'GATE → Lessons', to: '/gate/lessons', icon: 'book', tags: 'notes chapters syllabus' },
       { id: 'question-bank', name: 'Question bank', what: 'Every worked example, practice question and past GATE question of a subject, searchable in one place.', where: 'A subject page → Questions (Operating Systems, Digital Logic…)', to: '/courses/os?view=questions', icon: 'search', tags: 'examples pyq search database' },
       { id: 'related-questions', name: 'Related questions', what: 'Under every question: worked examples, practice and past GATE questions on the same idea.', where: 'Under any question → Related questions', to: '/gate/practice', icon: 'route', tags: 'similar linked pyq examples' },
       { id: 'gate-tests', name: 'Timed tests', what: 'Mock papers in an exam console like the real one — even answer by voice.', where: 'GATE → Tests', to: '/gate/tests', icon: 'timer', tags: 'cbt mock exam' },

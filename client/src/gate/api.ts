@@ -269,7 +269,7 @@ export const GATE_ROUTES = {
   practice: '/gate/practice',
   pyqs: '/gate/pyqs',
   report: '/gate/report',
-  notes: '/courses',
+  notes: '/gate/lessons',
   review: '/gate/review',
   daily: '/gate/daily',
   tests: '/gate/tests',

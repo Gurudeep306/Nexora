@@ -681,50 +681,6 @@
   }
 }
 
-/* Track switch: all courses, or one GATE paper's subjects. */
-.cl-tracks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: -4px 0 16px;
-}
-.cl-track {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 13px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  background: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
-  cursor: pointer;
-}
-.cl-track:hover {
-  color: var(--color-text-primary);
-}
-.cl-track[aria-pressed='true'] {
-  color: var(--color-text-primary);
-  background: color-mix(in oklab, var(--color-accent-brand) 18%, var(--color-bg-surface-2));
-}
-.cl-track:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-.cl-track-n {
-  font-size: 12px;
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-.cl-track-line {
-  flex-basis: 100%;
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--color-text-secondary);
-}
-
 /* Full screen (the browser's own, or covering the window where there is none). */
 .cm-frame[data-full] {
   height: 100dvh;

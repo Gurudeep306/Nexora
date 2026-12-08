@@ -4,8 +4,8 @@
   default on wide screens; the list (the same tree as an accessible outline)
   is the default on phones and one tap away everywhere.
 */
-import { lazy, Suspense, useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useMemo } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ErrorState, LoadingBlock, PageHeader, Tabs } from '@/components/ui'
 import { TutorialsPanel } from '@/components/learn/TutorialsPanel'
 import { PathsPanel } from '@/components/learn/PathsPanel'
@@ -13,6 +13,7 @@ import { LessonFinder } from '@/components/learn/LessonFinder'
 import { RanksPanel } from '@/components/courses/RanksPanel'
 import { subjectPage, useCourseProgress, useCourseTree, type CourseTree, type SubjectProgress } from '@/components/courses/tree'
 import '@/components/courses/courses.css'
+import { useGateExam } from '@/gate/shell/examStore'
 
 // React Flow and the map load as their own chunk, only when the map is shown.
 const CourseMap = lazy(() => import('@/components/courses/CourseMap'))
@@ -79,17 +80,16 @@ export default function CoursesPage() {
       return p
     })
   }
-  // Track (owner, 2026-12: one clear structure): all courses, or only the subjects
-  // one GATE paper draws on. GATE's Lessons tab opens its paper's track.
+  // A GATE paper's lessons live in GATE now (owner, 2026-12: /gate/lessons);
+  // an old Courses link filtered to a paper goes there, on that paper.
   const trackId = params.get('track')
-  const track = tree.data?.tracks?.find((t) => t.id === trackId) ?? null
-  const only = useMemo(() => (track ? new Set(track.subjects) : null), [track])
-  const setTrack = (id: string | null) =>
-    setParams((p) => {
-      if (id) p.set('track', id)
-      else p.delete('track')
-      return p
-    })
+  const [, setExam] = useGateExam()
+  const navigate = useNavigate()
+  useEffect(() => {
+    if (trackId !== 'gate-cse' && trackId !== 'gate-da') return
+    setExam(trackId === 'gate-da' ? 'DA' : 'CSE')
+    navigate('/gate/lessons', { replace: true })
+  }, [trackId, setExam, navigate])
   const summary = useMemo(() => {
     const t = tree.data
     if (!t) return null
@@ -119,19 +119,6 @@ export default function CoursesPage() {
         active={view}
         onChange={setView}
       />
-      {(view === 'map' || view === 'list') && !!tree.data?.tracks?.length && (
-        <div className="cl-tracks" role="group" aria-label="Which courses">
-          <button type="button" className="cl-track" aria-pressed={!track} onClick={() => setTrack(null)}>
-            All courses
-          </button>
-          {tree.data.tracks.map((t) => (
-            <button key={t.id} type="button" className="cl-track" aria-pressed={track?.id === t.id} onClick={() => setTrack(t.id)}>
-              {t.name} <span className="cl-track-n">{t.subjects.length}</span>
-            </button>
-          ))}
-          {track && <p className="cl-track-line">{track.line} The rest of each subject is still there to read.</p>}
-        </div>
-      )}
       {view === 'ranks' ? (
         <RanksPanel />
       ) : view === 'tutorials' ? (
@@ -144,10 +131,10 @@ export default function CoursesPage() {
         <LoadingBlock rows={8} />
       ) : view === 'map' ? (
         <Suspense fallback={<LoadingBlock rows={8} />}>
-          <CourseMap tree={tree.data} progress={progress} only={only} />
+          <CourseMap tree={tree.data} progress={progress} />
         </Suspense>
       ) : (
-        <CourseList tree={tree.data} progress={progress} only={only} />
+        <CourseList tree={tree.data} progress={progress} only={null} />
       )}
     </div>
   )

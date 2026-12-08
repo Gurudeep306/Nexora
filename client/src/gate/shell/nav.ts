@@ -28,7 +28,7 @@ export const GATE_NAV: GateNavItem[] = [
   { id: 'syllabus', label: 'Syllabus', to: GATE_ROUTES.syllabus, icon: 'map', hint: 'Topics, mastery & PYQ trends' },
   { id: 'planner', label: 'Planner', to: GATE_ROUTES.planner, icon: 'calendar', hint: 'Week-by-week study plan' },
   { id: 'notebook', label: 'Notebook', to: GATE_ROUTES.notebook, icon: 'book', hint: 'Bookmarks, notes, mistakes' },
-  { id: 'notes', label: 'Lessons', to: GATE_ROUTES.notes, icon: 'learn', hint: 'Your paper\'s subjects, in Courses' },
+  { id: 'notes', label: 'Lessons', to: GATE_ROUTES.notes, icon: 'learn', hint: 'Your paper\'s subjects, chapter by chapter' },
   { id: 'leaderboard', label: 'Leaderboard', to: GATE_ROUTES.leaderboard, icon: 'trophy', hint: 'Weekly rankings' },
 ]
 
