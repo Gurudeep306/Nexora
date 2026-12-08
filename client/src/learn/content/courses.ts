@@ -26,7 +26,7 @@ export function topicBase(id: string): string {
 export function courseOfTopic(id: string): { label: string; home: string; tree?: string } {
   if (isPlTopic(id)) return { label: 'Programming languages', home: '/learn/languages' }
   const c = isAiTopic(id) ? aiCourseOf(id) : null
-  return c ? { label: c.title, home: `/learn/ai-courses/${c.id}` } : { label: 'DSA course', home: '/courses/dsa', tree: '/courses/dsa?view=tree' }
+  return c ? { label: c.title, home: `/learn/ai-courses/${c.id}` } : { label: 'DSA course', home: '/courses/dsa', tree: '/courses/dsa?view=contents' }
 }
 /** "Chapter n": the topic's place in its course (1-based). */
 export function chapterNumber(id: string): number {

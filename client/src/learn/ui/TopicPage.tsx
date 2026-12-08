@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { CheckCircle2, ChevronDown, ListChecks, Network, PanelLeftClose, PanelLeftOpen, PanelRightOpen } from 'lucide-react'
-import { ErrorState, LoadingBlock } from '@/components/ui'
+import { ErrorState, LoadingBlock, buttonVariants } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { useAgentPageContext } from '@/context/AgentContext'
 import { isDone, mark, pageKey, useProgress } from '../progress'
@@ -77,7 +77,7 @@ export default function TopicPage() {
   const active = useScrollSpy(outline.map((h) => h.id))
 
   if (!entry) return <Navigate to="/courses" replace />
-  if (!entry.load) return <Navigate to="/courses" replace />
+  if (!entry.load) return <BeingWritten title={entry.title} blurb={entry.blurb} back={base} />
   if (error) return <ErrorState message={error} />
   if (!topic || !page) return <LoadingBlock rows={8} />
 
@@ -183,7 +183,7 @@ export default function TopicPage() {
           <span className="nr-bar-links">
             {course.tree && (
               <Link to={course.tree} className="nr-bar-link">
-                <Network className="size-3.5" aria-hidden="true" /> Skill tree
+                <Network className="size-3.5" aria-hidden="true" /> Skills
               </Link>
             )}
             <Link to={`${base}/practice`} className="nr-bar-link">
@@ -315,6 +315,28 @@ export default function TopicPage() {
 
 const ROMAN: [number, string][] = [[50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]
 /** 3 → "III": chapter numbers as in a printed book. */
+/** A chapter on the syllabus that is not written yet: say so plainly, rather
+ *  than sending the reader somewhere else without a word. */
+function BeingWritten({ title, blurb, back }: { title: string; blurb?: string; back: string }) {
+  const course = back.replace(/\/[^/]*$/, '') || '/courses'
+  return (
+    <div className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6">
+      <p className="text-sm text-text-muted">Being written</p>
+      <h1 className="mt-1 font-display text-3xl font-semibold text-text-primary">{title}</h1>
+      {blurb && <p className="mt-3 text-text-secondary">{blurb}</p>}
+      <p className="mt-6 text-sm text-text-secondary">This chapter is on the syllabus but its lessons are not out yet. The written chapters are ready to read now.</p>
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <Link to={course} className={buttonVariants({ variant: 'primary' })}>
+          See the chapters that are ready
+        </Link>
+        <Link to="/problems" className="text-sm text-text-secondary underline underline-offset-4 hover:text-text-primary">
+          Practise problems
+        </Link>
+      </div>
+    </div>
+  )
+}
+
 function roman(n: number): string {
   let out = ''
   for (const [v, r] of ROMAN)

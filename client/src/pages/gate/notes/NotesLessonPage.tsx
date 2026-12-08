@@ -367,15 +367,15 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
             <div className="nr-bar">
               <Crumbs
                 items={[
-                  { label: 'Learn', to: '/courses' },
+                  { label: 'Courses', to: '/courses' },
                   { label: subject.title, to: homeHref },
                   { label: `Chapter ${chapter.n}` },
                 ]}
               />
               <span className="nr-bar-links">
                 {cluster && (
-                  <Link to={skill ? `/courses/${nexusId}/skill/${skill.id}?card=1` : `/courses/${nexusId}?view=tree`} className="nr-bar-link" title={skill ? `The skill this lesson teaches: ${skill.n}` : undefined}>
-                    <Icon name="nexus" className="size-3.5" aria-hidden="true" /> {skill ? 'Skill' : 'Skill tree'}
+                  <Link to={skill ? `/courses/${nexusId}/skill/${skill.id}?card=1` : `/courses/${nexusId}?view=contents`} className="nr-bar-link" title={skill ? `The skill this lesson teaches: ${skill.n}` : undefined}>
+                    <Icon name="nexus" className="size-3.5" aria-hidden="true" /> {skill ? 'Skill' : 'Skills'}
                   </Link>
                 )}
                 <Link to={`/gate/practice?subject=${encodeURIComponent(subject.id)}`} className="nr-bar-link">
