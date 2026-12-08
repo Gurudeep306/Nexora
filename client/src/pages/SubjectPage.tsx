@@ -3,13 +3,12 @@ import { QuestionBank } from '@/gate/notes/QuestionBank'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ChevronRight } from 'lucide-react'
-import { ErrorState, LoadingBlock, RankGlyph, SubjectRankGlyph, Tabs } from '@/components/ui'
+import { ErrorState, RankGlyph, SubjectRankGlyph, Tabs } from '@/components/ui'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import { useAgentPageContext } from '@/context/AgentContext'
 import { cn, formatNumber } from '@/lib/utils'
-import { TitleTrack } from '@/components/nexus/TitleTrack'
 import { WebLeaderboard } from '@/components/nexus/WebLeaderboard'
 import { useNotesSubjects } from '@/gate/notes/api'
 import { loadProgress, loadTree, progressNow, quickNexus, treeNow } from '@/components/nexus/subjectTree'
@@ -25,7 +24,7 @@ import { SubjectWeb } from '@/components/courses/SubjectWeb'
 import { useCourseTree } from '@/components/courses/tree'
 import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { cachedState, cachedStructure, fetchNexusPath, loadWeb, mergeWeb, nexusPathKey } from '@/components/nexus/data'
-import type { CrossLink, NexusNode, NexusStatsResponse, NexusWebStructure } from '@/components/nexus/types'
+import type { CrossLink, NexusNode, NexusWebStructure } from '@/components/nexus/types'
 
 /*
  * A subject's one page — its course tree: /learn/<id> (/learn/dsa for DSA).
@@ -50,8 +49,8 @@ function useSubjectRoute() {
   return { subject: subject ?? (pathname.startsWith('/courses/dsa') ? 'dsa' : ''), node: node ?? null }
 }
 
-type Tab = 'lessons' | 'questions' | 'contents' | 'tree' | 'plan' | 'ranks' | 'board'
-const VIEWS: Tab[] = ['lessons', 'questions', 'contents', 'tree', 'plan', 'ranks', 'board']
+type Tab = 'lessons' | 'questions' | 'contents' | 'tree' | 'plan' | 'board'
+const VIEWS: Tab[] = ['lessons', 'questions', 'contents', 'tree', 'plan', 'board']
 
 export default function SubjectPage() {
   const { subject, node: nodeParam } = useSubjectRoute()
@@ -65,7 +64,9 @@ export default function SubjectPage() {
   // The tab follows the address (?view=…), so the Dock, Back and links that change
   // the address always change the tab, and opening another subject starts on its lessons.
   const urlTab = (() => {
-    const v = new URLSearchParams(location.search).get('view') as Tab
+    // Your rank lives once, in Courses → Ranks; an old ?view=ranks here opens the subject's leaderboard.
+    const raw = new URLSearchParams(location.search).get('view')
+    const v = (raw === 'ranks' ? 'board' : raw) as Tab
     return VIEWS.includes(v) ? v : 'lessons'
   })()
   const [tabPick, setTabState] = useState<Tab>(urlTab)
@@ -177,9 +178,6 @@ export default function SubjectPage() {
   const examDate = planApi.data?.plan?.examDate ?? null
   const notesOpen = useNotesSubjects()
   const [notesLocal, setNotesLocal] = useState<Record<string, { note: string; bookmarked: boolean }>>({})
-  const statsApi = useApi<NexusStatsResponse>(() => api.get<NexusStatsResponse>('/api/stats', { query: { username: username || undefined } }), [username], {
-    cacheKey: `stats:${username}`,
-  })
 
   // The open node lives in the path (/learn/<id>/<node>).
   const selectedId = nodeParam
@@ -524,7 +522,6 @@ export default function SubjectPage() {
             ...(notesId ? [{ id: 'questions', label: 'Questions' }] : []),
             { id: 'contents', label: hasBook ? 'Skills' : 'Contents' },
             { id: 'plan', label: 'Plan' },
-            ...(isDsa ? [{ id: 'ranks', label: 'Ranks' }] : []),
             { id: 'board', label: 'Leaderboard' },
           ]}
           active={tab}
@@ -569,8 +566,6 @@ export default function SubjectPage() {
         />
       ) : tab === 'plan' ? (
         <StudyPlanView subject={subject} nodes={planNodes} names={names} minutes={minutes} weight={weight} examDate={examDate} onPick={(id) => setSelectedId(id)} />
-      ) : tab === 'ranks' ? (
-        statsApi.data ? <TitleTrack stats={statsApi.data} /> : <LoadingBlock rows={5} />
       ) : (
         <WebLeaderboard subject={subject} subjectName={nexus.subject?.name} />
       )}

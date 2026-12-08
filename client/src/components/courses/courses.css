@@ -723,3 +723,45 @@
   font-size: 13px;
   color: var(--color-text-secondary);
 }
+
+/* Full screen (the browser's own, or covering the window where there is none). */
+.cm-frame[data-full] {
+  height: 100dvh;
+  border-radius: 0;
+  background-color: var(--color-bg-app);
+}
+.cm-frame[data-cover] {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  width: 100vw;
+}
+.cm-frame:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Phones: the view tools keep the top row; search takes the row under it at full width. */
+@media (max-width: 640px) {
+  .react-flow__panel.cm-tools {
+    top: 50px;
+    right: 15px;
+  }
+  .cm-find {
+    flex: 1;
+    min-width: 0;
+  }
+  .cm-find input {
+    width: 100%;
+    max-width: none;
+  }
+  .cm-tool-label {
+    display: none;
+  }
+  .cm-tools .cm-tool,
+  .cm-zoom .cm-tool {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+}

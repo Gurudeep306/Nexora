@@ -18,7 +18,7 @@
   - Reset puts every box and the view back where they started; zoom buttons
     sit at the top right, clear of the Dock.
 */
-import { memo, useCallback, useEffect, useMemo, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import {
   Background,
   BaseEdge,
@@ -38,7 +38,7 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/base.css'
 import { useNavigate } from 'react-router-dom'
-import { Crosshair, Maximize, Minus, Plus, RotateCcw } from 'lucide-react'
+import { Crosshair, Maximize, Minimize, Minus, Plus, RotateCcw, Scan } from 'lucide-react'
 import { useTheme } from '@/context/ThemeContext'
 import { MiniWeb } from './MiniWeb'
 import { subjectPage, type CourseTree, type SubjectProgress, type TreeSubject } from './tree'
@@ -141,7 +141,19 @@ function lineage(id: string, links: [string, string][]): Set<string> {
   return out
 }
 
-function CourseCanvas({ tree, progress, only }: { tree: CourseTree; progress: Record<string, SubjectProgress>; only: Set<string> | null }) {
+function CourseCanvas({
+  tree,
+  progress,
+  only,
+  full,
+  onFull,
+}: {
+  tree: CourseTree
+  progress: Record<string, SubjectProgress>
+  only: Set<string> | null
+  full: boolean
+  onFull: () => void
+}) {
   const navigate = useNavigate()
   const { mode } = useTheme()
   const rf = useReactFlow()
@@ -271,7 +283,7 @@ function CourseCanvas({ tree, progress, only }: { tree: CourseTree; progress: Re
       const fits = tree.size.w * z <= paneW - 48
       const x = fits ? (paneW - tree.size.w * z) / 2 : 16
       // Below the search and view tools, so the first cluster's heading is clear.
-      void rf.setViewport({ x, y: 64, zoom: z }, { duration })
+      void rf.setViewport({ x, y: paneW < 620 ? 108 : 64, zoom: z }, { duration })
     },
     [rf, tree.size.w],
   )
@@ -280,6 +292,18 @@ function CourseCanvas({ tree, progress, only }: { tree: CourseTree; progress: Re
     setNodes(build(new Map()))
     home(400)
   }, [build, setNodes, home])
+
+  // Entering or leaving full screen resizes the pane: open the wide view again
+  // for the new size (after the browser has laid it out).
+  const firstFull = useRef(true)
+  useEffect(() => {
+    if (firstFull.current) {
+      firstFull.current = false
+      return
+    }
+    const t = window.setTimeout(() => home(300), 120)
+    return () => window.clearTimeout(t)
+  }, [full, home])
 
   // Keys (PLAN §3.4): F fits the whole map, Esc clears the focus.
   useEffect(() => {
@@ -340,10 +364,21 @@ function CourseCanvas({ tree, progress, only }: { tree: CourseTree; progress: Re
           <Minus className="size-4" aria-hidden="true" />
         </button>
         <button type="button" className="cm-tool cm-tool--icon" onClick={() => void rf.fitView({ padding: 0.04, duration: 400 })} aria-label="Fit the whole map" title="Fit the whole map (F)">
-          <Maximize className="size-4" aria-hidden="true" />
+          <Scan className="size-4" aria-hidden="true" />
         </button>
-        <button type="button" className="cm-tool" onClick={reset} title="Put every box and the view back">
-          <RotateCcw className="size-4" aria-hidden="true" /> Reset
+        <button
+          type="button"
+          className="cm-tool cm-tool--icon"
+          onClick={onFull}
+          aria-label={full ? 'Leave full screen' : 'Full screen'}
+          aria-pressed={full}
+          title={full ? 'Leave full screen (Esc)' : 'Full screen'}
+        >
+          {full ? <Minimize className="size-4" aria-hidden="true" /> : <Maximize className="size-4" aria-hidden="true" />}
+        </button>
+        <button type="button" className="cm-tool" onClick={reset} aria-label="Reset" title="Put every box and the view back">
+          <RotateCcw className="size-4" aria-hidden="true" />
+          <span className="cm-tool-label">Reset</span>
         </button>
       </Panel>
       <MiniMap
@@ -386,8 +421,9 @@ function CourseCanvas({ tree, progress, only }: { tree: CourseTree; progress: Re
           )}
         </div>
         {current && (
-          <button type="button" className="cm-tool" onClick={() => goTo(current)}>
-            <Crosshair className="size-4" aria-hidden="true" /> Where am I
+          <button type="button" className="cm-tool" onClick={() => goTo(current)} aria-label="Where am I" title="Where am I">
+            <Crosshair className="size-4" aria-hidden="true" />
+            <span className="cm-tool-label">Where am I</span>
           </button>
         )}
       </Panel>
@@ -406,11 +442,57 @@ function CourseCanvas({ tree, progress, only }: { tree: CourseTree; progress: Re
   )
 }
 
+/*
+  Full screen: the browser's own full screen where it exists (Fullscreen API on
+  the map's frame), else the frame covers the window (iPhone Safari has no
+  element full screen). Esc leaves either way.
+*/
+function useFullScreen(ref: RefObject<HTMLDivElement | null>) {
+  const [full, setFull] = useState(false)
+  useEffect(() => {
+    const onChange = () => setFull(document.fullscreenElement === ref.current && !!ref.current)
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [ref])
+  // The window-covering fallback: Esc leaves, and the page behind does not scroll.
+  const covering = full && !document.fullscreenElement
+  useEffect(() => {
+    if (!covering) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFull(false)
+    window.addEventListener('keydown', onKey)
+    const html = document.documentElement
+    const was = html.style.overflow
+    html.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      html.style.overflow = was
+    }
+  }, [covering])
+  const toggle = useCallback(() => {
+    const el = ref.current
+    if (!el) return
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => setFull(false))
+      return
+    }
+    if (full) {
+      setFull(false)
+      return
+    }
+    if (typeof el.requestFullscreen === 'function' && document.fullscreenEnabled) {
+      el.requestFullscreen({ navigationUI: 'hide' }).catch(() => setFull(true))
+    } else setFull(true)
+  }, [ref, full])
+  return { full, covering, toggle }
+}
+
 export default function CourseMap(props: { tree: CourseTree; progress: Record<string, SubjectProgress>; only?: Set<string> | null }) {
+  const frame = useRef<HTMLDivElement>(null)
+  const { full, covering, toggle } = useFullScreen(frame)
   return (
-    <div className="cm-frame ui-solid">
+    <div ref={frame} className="cm-frame ui-solid" data-full={full ? '' : undefined} data-cover={covering ? '' : undefined}>
       <ReactFlowProvider>
-        <CourseCanvas {...props} only={props.only ?? null} />
+        <CourseCanvas {...props} only={props.only ?? null} full={full} onFull={toggle} />
       </ReactFlowProvider>
     </div>
   )
