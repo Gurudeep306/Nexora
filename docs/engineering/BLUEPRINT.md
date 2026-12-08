@@ -52,6 +52,8 @@ Each is measured, never assumed:
 | **Direct AI and verify its work** | The AI check in every lesson, Module 12, the codebase challenge |
 | **Build a real product from an idea, by hand or with AI**, and run it on the internet | Module 14, the Build track: the same hidden checks judge either path |
 
+The learner's work also becomes **evidence an employer can trust**: replays
+of how they reasoned, seeded so answers can't be copied (`VALUE.md` V1, V2).
 A learner's record of these becomes a **Proof page** they can share (phase
 P27): what they explained, predicted, fixed and designed. It records work done
 on NexoraGuru; it does not certify who did it.

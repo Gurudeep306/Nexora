@@ -382,6 +382,42 @@ and the hidden security checks before the learner may accept AI code; the
 AI check in every lesson often uses exactly these failures (`FEATURES.md`,
 Parts C and E).
 
+## R28. Proof can't show that no one helped — settled
+
+**Risk.** A replay (`VALUE.md` V1) shows exactly what happened inside the
+course, but nothing can prove that nobody helped outside it (another
+person, an AI on another device). Overclaiming would mislead employers.
+
+**Decision.** The Proof page and every shared replay say plainly that they
+record work done on NexoraGuru and do not certify identity or independence.
+Seeded variants (V2) make copied answers useless; consistency across many
+replays is the real signal. Employer-run challenges (VALUE §4) state their
+own conditions.
+
+## R29. Sharing learners' work with colleges and employers — settled
+
+**Risk.** Replays and readiness reports are personal data; sharing them
+needs consent, and for under-18s parental consent (R15).
+
+**Decision.** Nothing is shared without the learner choosing to share it,
+item by item, revocably; teachers see a student's details only after the
+student joins their class and agrees; employers only see what a candidate
+sends them. Aggregate class views never single out a student. Under-18
+learners can't share outside their class until the site has verified
+parental consent.
+
+## R30. A free-model interviewer may judge badly — watch
+
+**Risk.** The interview simulator (`VALUE.md` V3) runs on free AI providers,
+whose quality varies.
+
+**Decision.** Scoring never depends on the model's judgement alone: system
+design follow-ups are triggered by the simulation's real results, fundamentals
+use fixed structured questions and written rubrics, and every score shows the
+rubric points with the learner's quoted words (as Explain-back does). If no
+free provider is available, the simulator runs in rubric-only mode and says
+so.
+
 ---
 
 ## The spikes of phase P00 (each answers a risk with numbers)
@@ -430,6 +466,7 @@ Parts C and E).
 - Veracode 2025 GenAI Code Security Report:
   https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/
 - Resource Timing: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/domainLookupStart
+- Evidence for VALUE.md: see that file's sources.
 - SVG vs canvas reports: https://www.yworks.com/blog/svg-canvas-webgl,
   https://apexcharts.com/blog/svg-vs-canvas-charts
 - PGlite's single-transaction design: https://github.com/electric-sql/pglite/issues/323

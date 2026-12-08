@@ -20,6 +20,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | File | What it decides |
 |---|---|
 | `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
+| `VALUE.md` | Why it is worth building: the problem in numbers, the ideas that make it valuable and hard to copy (replayable proof, seeded variants, the grounded interview simulator, readiness by role, the classroom, the growing library), how outcomes are measured, honest options for sustaining it |
 | `PEDAGOGY.md` | The learning research behind the lesson design, and what each finding requires of every lesson |
 | `VISUALS.md` | The visual standard: research-based principles, one visual grammar for every view, motion, text, craft, and the seven ways we prove every frame is right |
 | `PRESENTATION.md` | How the course appears on the site: everything alive, the hub and its live panel, try before signing up, every page's purpose, and how the interface is proved outstanding |
@@ -32,7 +33,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
 | `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the Phase 0 spikes that measure the open ones |
 | `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
-| `phases/README.md` | **The 33 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P32-…`), each complete on its own |
+| `phases/README.md` | **The 37 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P36-…`), each complete on its own |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
 
 ## Size of the course

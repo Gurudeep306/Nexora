@@ -51,7 +51,7 @@ How the completeness stays easy to read:
 | **Break it** | See the failure | One real mistake made on purpose, its result watched, then fixed |
 | **AI check** | Trust, but verify | An AI-written answer or code on this topic with a real, typical mistake; the learner finds it; the engine proves it by running it; the corrected version and the prompt that would have avoided it (`FEATURES.md`, Part C) |
 | **Mistakes** | Unlearn the wrong ideas | The common misconceptions, each stated and corrected |
-| **Check** | Prove it | 5–8 questions about what was seen and explained, each with the reason for every option |
+| **Check** | Prove it | 5–8 questions about what was seen and explained, each with the reason for every option; written with parameters so each learner gets a seeded variant, every variant checked automatically (`VALUE.md` V2) |
 | **Interview drill** | Say it | The real interview questions; the learner answers in their own words (Explain-back), then sees a complete model answer |
 | **Sources** | Trust it | The standards and documents used, with section numbers |
 
@@ -106,6 +106,10 @@ has none, and its schema is `scripts/engineering/lesson.schema.json`).
   "misconceptions": {                // wrong option → what it reveals (FEATURES.md, B5)
     "predict-1.a": "refresh-repeats-get-with-warning",
     "predict-2.a": "get-may-change-data"
+  },
+  "params": {                         // seeded variants (VALUE.md V2): each learner gets values from these ranges
+    "price": { "int": [99, 999] },
+    "item": { "oneOf": ["book", "pen", "lamp"] }
   },
   "knobs": [                          // what-if knobs (FEATURES.md, B3)
     { "id": "networkDrop", "type": "toggle" },

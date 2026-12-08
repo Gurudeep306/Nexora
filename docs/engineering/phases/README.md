@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **33 phases** (P00–P32). Each phase is a self-contained package
+The build is split into **37 phases** (P00–P36). Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -62,6 +62,10 @@ Then the modules, one after another (curriculum order):
 
 Beside the modules, after the pilot:
   P27 Teach it back, Proof page, Study together
+  P33 Seeded variants and the daily incident (needs P08, P12)
+  P34 Interview simulator (needs P09, P20, P33)
+  P35 Classroom (needs P27, P33)
+  P36 Replayable proof and readiness by role (needs P27, P33)
 ```
 
 At the very start three sessions can work at once (P00, P01, P28). After P02,
@@ -132,3 +136,7 @@ For each module, in curriculum order:
 | [P29](P29-live-probes.md) | Live probes: your own connection | P05 | not started | — |
 | [P30](P30-hub-and-presentation.md) | The hub, module pages, interview practice and the course on the site | P08, P28, P29 | not started | — |
 | [P31](P31-app-preview.md) | App preview and export | P04, P05 | not started | — |
+| [P33](P33-seeded-variants.md) | Seeded variants and the daily incident | P08, P12 | not started | — |
+| [P34](P34-interview-simulator.md) | The interview simulator | P09, P20, P33 | not started | — |
+| [P35](P35-classroom.md) | The classroom: colleges and teachers | P27, P33 | not started | — |
+| [P36](P36-replay-proof.md) | Replayable proof and readiness by role | P27, P33 | not started | — |

@@ -1,6 +1,6 @@
 # Nexora Engineering — how the build is organised
 
-The work is split into **33 independent phases**, listed with their
+The work is split into **37 independent phases**, listed with their
 dependencies, the parallel map and their status in `phases/README.md`. Each
 phase has its own file in `phases/` that is complete on its own: goal,
 dependencies, what to read, the contracts it provides and uses
@@ -19,7 +19,9 @@ dependencies, what to read, the contracts it provides and uses
 4. **The pilot lesson** (P12): the bar, approved by the owner.
 5. **Modules, one at a time, in curriculum order** (P13–P15, P18, P20, P21,
    P23–P26, P32), each through the module procedure in `phases/README.md`.
-6. **Proof and Study together** (P27), beside the module phases.
+6. **Proof, Study together and the value features** (P27, P33–P36), beside
+   the module phases: seeded variants and the daily incident, the interview
+   simulator, the classroom, replayable proof and readiness by role.
 
 ## Rules for every pull request in this project
 
