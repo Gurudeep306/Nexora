@@ -192,7 +192,7 @@
    ]
   },
   {
-   "caption": "Address 0499: page = floor(499/100) = 4. Page {p} is the one in memory -> hit.",
+   "caption": "Address 0499: page = floor(499/100) = 4. Page 4 is the one in memory -> hit.",
    "patches": [
     {
      "id": "tb",
@@ -306,7 +306,7 @@
    ]
   },
   {
-   "caption": "Address 0530: page = floor(530/100) = 5. Page {p} is the one in memory -> hit.",
+   "caption": "Address 0530: page = floor(530/100) = 5. Page 5 is the one in memory -> hit.",
    "patches": [
     {
      "id": "tb",
@@ -372,7 +372,7 @@
    ]
   },
   {
-   "caption": "Address 0560: page = floor(560/100) = 5. Page {p} is the one in memory -> hit.",
+   "caption": "Address 0560: page = floor(560/100) = 5. Page 5 is the one in memory -> hit.",
    "patches": [
     {
      "id": "tb",
@@ -606,7 +606,7 @@
    ]
   },
   {
-   "caption": "Address 0240: page = floor(240/100) = 2. Page {p} is the one in memory -> hit.",
+   "caption": "Address 0240: page = floor(240/100) = 2. Page 2 is the one in memory -> hit.",
    "patches": [
     {
      "id": "tb",
@@ -696,7 +696,7 @@
    ]
   },
   {
-   "caption": "Address 0260: page = floor(260/100) = 2. Page {p} is the one in memory -> hit.",
+   "caption": "Address 0260: page = floor(260/100) = 2. Page 2 is the one in memory -> hit.",
    "patches": [
     {
      "id": "tb",
@@ -894,7 +894,7 @@
    ]
   },
   {
-   "caption": "Address 0370: page = floor(370/100) = 3. Page {p} is the one in memory -> hit.",
+   "caption": "Address 0370: page = floor(370/100) = 3. Page 3 is the one in memory -> hit.",
    "patches": [
     {
      "id": "tb",

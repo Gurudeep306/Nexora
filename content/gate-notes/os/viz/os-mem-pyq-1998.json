@@ -345,7 +345,13 @@
     {
      "id": "note",
      "set": {
-      "text": "t=0: 8 jobs queued; partitions [4, 8, 20, 2]K"
+      "text": "t=0: 8 jobs queued; partitions [4,"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "8, 20, 2]K"
      }
     }
    ]
@@ -455,6 +461,12 @@
      "id": "note",
      "set": {
       "text": "t=0: J1 -> 2K partition, runs 0..4"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -571,6 +583,12 @@
      "id": "note",
      "set": {
       "text": "t=0: J2 -> 20K partition, runs 0..10"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -694,6 +712,12 @@
      "id": "note",
      "set": {
       "text": "t=0: J3 -> 4K partition, runs 0..2"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -825,6 +849,12 @@
      "set": {
       "text": "t=0: J4 -> 8K partition, runs 0..1"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -954,6 +984,12 @@
      "id": "note",
      "set": {
       "text": "t=1: J4 done, 8K partition free"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -1091,6 +1127,12 @@
      "set": {
       "text": "t=1: J5 -> 8K partition, runs 1..5"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -1226,6 +1268,12 @@
      "id": "note",
      "set": {
       "text": "t=2: J3 done, 4K partition free"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -1369,6 +1417,12 @@
      "set": {
       "text": "t=2: J8 -> 4K partition, runs 2..8"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -1510,6 +1564,12 @@
      "id": "note",
      "set": {
       "text": "t=4: J1 done, 2K partition free"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -1653,6 +1713,12 @@
      "set": {
       "text": "t=5: J5 done, 8K partition free"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -1795,6 +1861,12 @@
      "set": {
       "text": "t=8: J8 done, 4K partition free"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -1936,6 +2008,12 @@
      "id": "note",
      "set": {
       "text": "t=10: J2 done, 20K partition free"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -2084,7 +2162,13 @@
     {
      "id": "note",
      "set": {
-      "text": "t=10: J6 -> 20K partition, runs 10..11"
+      "text": "t=10: J6 -> 20K partition, runs"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "10..11"
      }
     }
    ]
@@ -2234,6 +2318,12 @@
      "id": "note",
      "set": {
       "text": "t=11: J6 done, 20K partition free"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -2385,7 +2475,13 @@
     {
      "id": "note",
      "set": {
-      "text": "t=11: J7 -> 20K partition, runs 11..19"
+      "text": "t=11: J7 -> 20K partition, runs"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "11..19"
      }
     }
    ]
@@ -2538,6 +2634,12 @@
      "id": "note",
      "set": {
       "text": "t=19: J7 done, 20K partition free"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -2740,6 +2842,12 @@
      "set": {
       "text": "J7 completes at t=19",
       "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]

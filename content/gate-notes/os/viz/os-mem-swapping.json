@@ -127,14 +127,14 @@
     {
      "id": "note",
      "set": {
-      "text": "largest hole = 200 KB < 250 KB: C cannot be",
+      "text": "largest hole = 200 KB < 250 KB: C",
       "tone": "danger"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "loaded yet"
+      "text": "cannot be loaded yet"
      }
     }
    ]
@@ -181,7 +181,13 @@
     {
      "id": "note",
      "set": {
-      "text": "rolling A out: 300 KB at 100 KB/ms = 3 ms"
+      "text": "rolling A out: 300 KB at 100 KB/ms ="
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "3 ms"
      }
     }
    ]
@@ -221,7 +227,13 @@
     {
      "id": "note",
      "set": {
-      "text": "A freed: 300 + 200 = one 500 KB hole at 0"
+      "text": "A freed: 300 + 200 = one 500 KB hole"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "at 0"
      }
     }
    ]
@@ -270,6 +282,12 @@
      "set": {
       "text": "C swapped in: 2.5 ms; total 5.5 ms"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -313,13 +331,13 @@
     {
      "id": "note",
      "set": {
-      "text": "swap space lives on disk; the OS maps free disk"
+      "text": "swap space lives on disk; the OS"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "regions"
+      "text": "maps free disk regions"
      }
     }
    ]
@@ -358,13 +376,13 @@
     {
      "id": "note",
      "set": {
-      "text": "swap time = size / rate = 5.5 ms here, twice if"
+      "text": "swap time = size / rate = 5.5 ms"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "A returns"
+      "text": "here, twice if A returns"
      }
     }
    ]
@@ -403,13 +421,13 @@
     {
      "id": "note",
      "set": {
-      "text": "run-time binding: only the base register changes"
+      "text": "run-time binding: only the base"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "when a process moves"
+      "text": "register changes when a process moves"
      }
     }
    ]
@@ -448,14 +466,14 @@
     {
      "id": "note",
      "set": {
-      "text": "final: C at 0..250, hole 250..500, B 500..1000;",
+      "text": "final: C at 0..250, hole 250..500, B",
       "tone": "success"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "overhead 5.5 ms"
+      "text": "500..1000; overhead 5.5 ms"
      }
     }
    ]

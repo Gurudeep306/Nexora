@@ -161,7 +161,7 @@
     {
      "id": "note",
      "set": {
-      "text": "FAULT, evict None · MRU-first [0, 63, 1, 17]"
+      "text": "FAULT, free frame · MRU-first 0, 63, 1, 17"
      }
     }
    ]
@@ -237,7 +237,7 @@
     {
      "id": "note",
      "set": {
-      "text": "HIT · MRU-first [1, 0, 63, 17]"
+      "text": "HIT · MRU-first 1, 0, 63, 17"
      }
     }
    ]
@@ -313,7 +313,7 @@
     {
      "id": "note",
      "set": {
-      "text": "FAULT, evict 17 · MRU-first [16, 1, 0, 63]"
+      "text": "FAULT, evict 17 · MRU-first 16, 1, 0, 63"
      }
     }
    ]
@@ -389,7 +389,7 @@
     {
      "id": "note",
      "set": {
-      "text": "FAULT, evict 63 · MRU-first [17, 16, 1, 0]"
+      "text": "FAULT, evict 63 · MRU-first 17, 16, 1, 0"
      }
     }
    ]

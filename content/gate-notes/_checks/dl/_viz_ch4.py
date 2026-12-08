@@ -1385,7 +1385,7 @@ def ripple_vs_csa(L):
     assert (d_rr, d_cs) == (18, 13)
     s.head("Ripple-row vs carry-save array: where the carries go", "Ripple rows vs carry-save", W, NW)
     cw, ch, g = s.v(46, 40), s.v(34, 30), s.v(12, 8)
-    panels = [("r", s.v(10, 40), s.v(80, 72)), ("c", s.v(352, 40), s.v(80, 280))]
+    panels = [("r", s.v(10, 40), s.v(80, 72)), ("c", s.v(352, 40), s.v(80, 292))]
     s.text("tr", panels[0][1], panels[0][2] - 18, "ripple rows: carry ← along the row", s.v(14, 12), anchor="start", weight="bold")
     s.text("tc", panels[1][1], panels[1][2] - 18, "carry-save: carry ↙ to the next row", s.v(14, 12), anchor="start", weight="bold")
     for p, x0, y0 in panels:
@@ -1405,8 +1405,8 @@ def ripple_vs_csa(L):
                     s.line(f"{p}d{i}{j}", [[x + cw / 2, y + ch], [x + cw / 2, y + ch + 11], [x - g / 2, y + ch + 11], [x - g / 2, y + ch + 22]], hidden=True, tone="accent")
     fx, fy = panels[1][1], panels[1][2] + 3 * (s.v(30, 30) + 22) + s.v(14, 6)
     s.box("final", fx, fy, s.v(6 * 58 - 12, 6 * 54 - 8), s.v(30, 28), label="final ripple adder", size=s.v(13, 12), hidden=True)
-    s.text("dr", panels[0][1], s.v(304, 250), "", s.v(14, 12), anchor="start", mono=True)
-    s.text("dc", panels[1][1], s.v(304, 492), "", s.v(14, 12), anchor="start", mono=True)
+    s.text("dr", panels[0][1], s.v(304, 240), "", s.v(14, 12), anchor="start", mono=True)
+    s.text("dc", panels[1][1], s.v(304, 504), "", s.v(14, 12), anchor="start", mono=True)
     s.step("Ripple-row array: inside each row the carries run left, cell after cell, before the row's top bits are final.",
            *[(f"rh{i}{j}", {"hidden": False}) for i in range(3) for j in range(3)])
     s.step("Carry-save array: each cell's carry goes down to the next row instead (one weight up), so a row costs one cell delay.",
@@ -1414,7 +1414,7 @@ def ripple_vs_csa(L):
     s.step("The carries left over at the bottom are merged once by an ordinary fast or ripple adder.", ("final", {"hidden": False, "tone": "accent"}))
     s.step(f"Measured for 4 × 4 (unit gates): ripple rows {d_rr}, carry-save {d_cs}. Both grow linearly with n: the rows are still in series.",
            ("dr", {"text": f"4 × 4: {d_rr} gate delays", "tone": "accent"}), ("dc", {"text": f"4 × 4: {d_cs} gate delays", "tone": "success"}))
-    return s.done("Carry directions in a ripple-row and a carry-save array multiplier", (W, 322), (NW, 510),
+    return s.done("Carry directions in a ripple-row and a carry-save array multiplier", (W, 322), (NW, 524),
                   "Two 4 × 4 arrays of full-adder cells (3 rows of 4). On the left the carries move along each row; on the right they move down to the next row, and a final adder merges them.")
 
 

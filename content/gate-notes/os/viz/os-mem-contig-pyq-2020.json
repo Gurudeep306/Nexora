@@ -108,7 +108,13 @@
     {
      "id": "note",
      "set": {
-      "text": "holes: 400 KB and 300 KB; request 250 KB"
+      "text": "holes: 400 KB and 300 KB; request"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "250 KB"
      }
     }
    ]
@@ -255,14 +261,14 @@
     {
      "id": "note",
      "set": {
-      "text": "best fit minimises THIS leftover, not future",
+      "text": "best fit minimises THIS leftover,",
       "tone": "warning"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "failures"
+      "text": "not future failures"
      }
     }
    ]
@@ -275,6 +281,12 @@
      "set": {
       "text": "leftovers: first 150 KB, best 50 KB",
       "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]

@@ -318,7 +318,13 @@
     {
      "id": "note",
      "set": {
-      "text": "R1 at 100, leftover 20 KB, pointer -> 280"
+      "text": "R1 at 100, leftover 20 KB, pointer"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "-> 280"
      }
     }
    ]
@@ -518,7 +524,13 @@
     {
      "id": "note",
      "set": {
-      "text": "R2 at 600, leftover 50 KB, pointer -> 700"
+      "text": "R2 at 600, leftover 50 KB, pointer"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "-> 700"
      }
     }
    ]
@@ -741,7 +753,13 @@
     {
      "id": "note",
      "set": {
-      "text": "R3 at 700, leftover 10 KB, pointer -> 740"
+      "text": "R3 at 700, leftover 10 KB, pointer"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "-> 740"
      }
     }
    ]
@@ -986,7 +1004,13 @@
     {
      "id": "note",
      "set": {
-      "text": "R4 at 280, leftover 5 KB, pointer -> 295"
+      "text": "R4 at 280, leftover 5 KB, pointer ->"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "295"
      }
     }
    ]
@@ -1109,8 +1133,14 @@
     {
      "id": "note",
      "set": {
-      "text": "next fit: 4/4 placed, pointer wrapped once",
+      "text": "next fit: 4/4 placed, pointer",
       "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "wrapped once"
      }
     }
    ]

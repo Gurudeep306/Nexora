@@ -118,11 +118,23 @@ def falsify_tree():
              ("n6", (20, 300, 600, 36), "b = T and b → c = T force c = T", None),
              ("n7", (120, 356, 400, 36), "clash: c = T and c = F", None)]
     els = [*heads("Trying to falsify the hypothetical syllogism", "Try to make it false", W)]
+    # Phones: the two branches stay side by side (as on wide screens), so no
+    # arrow has to pass through another box; the chain then runs full width.
+    NARROW_FALSIFY = {
+        "n0": {"x": 10, "y": 44, "w": 340, "h": 38, "size": 12},
+        "n1": {"x": 10, "y": 106, "w": 165, "h": 48, "size": 12},
+        "n2": {"x": 185, "y": 106, "w": 165, "h": 48, "size": 12},
+        "n4": {"x": 10, "y": 178, "w": 165, "h": 48, "size": 12},
+        "n3": {"x": 185, "y": 178, "w": 165, "h": 48, "size": 12},
+        "n5": {"x": 10, "y": 250, "w": 340, "h": 38, "size": 12},
+        "n6": {"x": 10, "y": 312, "w": 340, "h": 38, "size": 12},
+        "n7": {"x": 10, "y": 374, "w": 340, "h": 38, "size": 12},
+    }
     for k, (i, (x, y, w, h), lab, tone) in enumerate(nodes):
         kw = {"size": 14, "mono": True, "hidden": k > 0}
         if tone:
             kw["tone"] = tone
-        els.append(box(i, x, y, w, h, lab, {"x": 10, "y": 44 + k * 52, "w": 340, "h": 38, "size": 12}, **kw))
+        els.append(box(i, x, y, w, h, lab, NARROW_FALSIFY[i], **kw))
     els += [arrow("e1", "n0", "n1", None, hidden=True), arrow("e2", "n0", "n2", None, hidden=True),
             arrow("e3", "n2", "n3", None, hidden=True), arrow("e4", "n1", "n4", None, hidden=True),
             arrow("e5", "n4", "n5", None, hidden=True), arrow("e6", "n5", "n6", None, hidden=True),
@@ -141,7 +153,7 @@ def falsify_tree():
         step("A clash: no row can make the formula false, so it is a tautology. No branching was needed; every value was forced.",
              ("n7", {"hidden": False, "tone": "danger", "fill": "danger"}), ("e7", {"hidden": False}), ("n0", {"tone": "success"})),
     ]
-    return spec("The falsification test", (640, 404), (360, 464),
+    return spec("The falsification test", (640, 404), (360, 430),
                 "To test ((a → b) ∧ (b → c)) → (a → c), assume it is false and follow the forced values until they clash or settle.",
                 els, steps)
 

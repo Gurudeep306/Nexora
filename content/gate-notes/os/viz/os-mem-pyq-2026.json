@@ -166,6 +166,12 @@
      "set": {
       "text": "holes: [20, 4, 25, 18, 7, 9, 15, 12]"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -222,7 +228,13 @@
     {
      "id": "note",
      "set": {
-      "text": "fitting holes for P1 (>= 16 KB): 20, 25, 18"
+      "text": "fitting holes for P1 (>= 16 KB): 20,"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "25, 18"
      }
     }
    ]
@@ -386,6 +398,12 @@
      "set": {
       "text": "P1 16 -> 18K hole, leftover 2K"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -543,6 +561,12 @@
      "set": {
       "text": "P2 9 -> 9K hole exactly; it is gone"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -671,6 +695,12 @@
      "set": {
       "text": "holes < 8 KB: [2, 4, 7] -> answer 3",
       "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]

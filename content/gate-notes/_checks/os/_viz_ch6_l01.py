@@ -759,7 +759,7 @@ def pyq_1995():
             tbl.append([f"{a:04d}", str(p), "no" if f else "yes", "FAULT" if f else "hit"])
             steps.append({
                 "caption": f"Address {a:04d}: page = floor({a}/100) = {p}. " +
-                           ("Memory holds a different page -> PAGE FAULT; the new page replaces it (only 1 frame)." if f else "Page {p} is the one in memory -> hit."),
+                           ("Memory holds a different page -> PAGE FAULT; the new page replaces it (only 1 frame)." if f else f"Page {p} is the one in memory -> hit."),
                 "patches": [
                     {"id": "tb", "set": {"rows": [list(r) for r in tbl], "highlight": [[k + 1, 3]]}},
                     {"id": "note", "set": {"text": f"{a:04d} -> page {p}: {'FAULT' if f else 'hit'} ({pager.faults if k == len(rows)-1 else sum(1 for r in rows[:k+1] if r[2])} faults so far)"}},
@@ -797,7 +797,7 @@ def pyq_it07():
             tbl.append([f"{a:04d}", str(p), "no" if f else "yes", "FAULT" if f else "hit"])
             steps.append({
                 "caption": f"Address {a:04d}: page = floor({a}/100) = {p}. " +
-                           ("Different page than the one loaded -> PAGE FAULT (bytes {a}..{a+99} are loaded)." if f else f"Page {p} is already in memory -> hit."),
+                           (f"Different page than the one loaded -> PAGE FAULT (bytes {p * 100}..{p * 100 + 99} are loaded)." if f else f"Page {p} is already in memory -> hit."),
                 "patches": [
                     {"id": "tb", "set": {"rows": [list(r) for r in tbl], "highlight": [[k + 1, 3]]}},
                     {"id": "note", "set": {"text": f"{a:04d} -> page {p}: {'FAULT' if f else 'hit'} ({sum(1 for r in rows[:k+1] if r[2])} faults so far)"}},

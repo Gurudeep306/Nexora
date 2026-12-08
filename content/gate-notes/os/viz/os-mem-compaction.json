@@ -136,7 +136,13 @@
     {
      "id": "note",
      "set": {
-      "text": "before: used blocks scattered among holes"
+      "text": "before: used blocks scattered among"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "holes"
      }
     }
    ]
@@ -196,13 +202,13 @@
     {
      "id": "note",
      "set": {
-      "text": "needs run-time binding: only base registers"
+      "text": "needs run-time binding: only base"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "change"
+      "text": "registers change"
      }
     }
    ]
@@ -264,6 +270,12 @@
      "set": {
       "text": "A: base 0 -> 0"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -323,6 +335,12 @@
      "id": "note",
      "set": {
       "text": "B: base 300 -> 200"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
      }
     }
    ]
@@ -384,6 +402,12 @@
      "set": {
       "text": "C: base 700 -> 350"
      }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": ""
+     }
     }
    ]
   },
@@ -428,14 +452,14 @@
     {
      "id": "note",
      "set": {
-      "text": "after compaction: one 550 KB hole at 450 — the",
+      "text": "after compaction: one 550 KB hole at",
       "tone": "success"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "300 KB request fits"
+      "text": "450 — the 300 KB request fits"
      }
     }
    ]
@@ -481,13 +505,13 @@
     {
      "id": "note",
      "set": {
-      "text": "cost: copy time proportional to used memory +"
+      "text": "cost: copy time proportional to used"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "base register updates"
+      "text": "memory + base register updates"
      }
     }
    ]
@@ -533,14 +557,14 @@
     {
      "id": "note",
      "set": {
-      "text": "relocations: A: 0->0, B: 300->200, C: 700->350;",
+      "text": "relocations: A: 0->0, B: 300->200,",
       "tone": "success"
      }
     },
     {
      "id": "note2",
      "set": {
-      "text": "one hole of 550 KB"
+      "text": "C: 700->350; one hole of 550 KB"
      }
     }
    ]

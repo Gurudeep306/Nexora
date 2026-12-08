@@ -42,8 +42,8 @@ def split_address():
         return {"title": "A virtual address splits into page number and offset", "height": 260,
                 "intro": f"A 16-bit virtual address {VA_EX} ({bits}) with 1 KB pages: the low {obits} bits are the offset inside the page, the high {pbits} bits are the page number.",
                 "elements": [
-                    {"id": "lab", "type": "text", "x": x, "y": 44, "text": f"virtual address {VA_EX} = {bits}", "mono": True, "size": T(wide, 14, 11)},
-                    {"id": "va", "type": "bits", "x": x, "y": 62, "bits": bits, "cell": cell,
+                    {"id": "lab", "type": "text", "x": x if wide else 10, "y": 44 if wide else 38, "text": f"virtual address {VA_EX} = {bits}", "mono": True, "size": T(wide, 14, 11)},
+                    {"id": "va", "type": "bits", "x": x, "y": 62 if wide else 70, "bits": bits, "cell": cell,
                      "below": ["page"] + [""] * (pbits - 1) + [""] * (obits - 1) + ["off"]},
                     {"id": "pn", "type": "text", "x": x + pbits * cell / 2, "y": 148, "text": "", "anchor": "middle", "weight": "bold", "size": T(wide, 14, 12)},
                     {"id": "of", "type": "text", "x": x + (pbits + obits / 2) * cell, "y": 148, "text": "", "anchor": "middle", "weight": "bold", "size": T(wide, 14, 12)},
