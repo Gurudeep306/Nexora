@@ -169,6 +169,12 @@ export interface Metrics {
   tmax: Record<string, number>
   /** Rows (arrays, queues, lists) whose values trade places in the run: the most places one moves in a step. */
   reach?: Record<string, number>
+  /** Arrays that ever show bars, or labelled ranges, somewhere in the run (their rows keep that height throughout). */
+  tall?: Record<string, { bars: boolean; labelled: boolean; ranged: boolean }>
+  /** Grids and timelines: the widest row heading or lane name in the run (that column keeps its width). */
+  heads?: Record<string, number>
+  /** Trees with a caption under some node somewhere in the run (their levels keep that spacing). */
+  notes?: Record<string, boolean>
 }
 
 const REF_W = 54
@@ -206,6 +212,20 @@ export function measureFrames(frames: Frame[]): Metrics {
         if (j >= 0 && j !== k) reach[s.id] = Math.max(reach[s.id] ?? 0, Math.abs(j - k))
       })
     }
+  const tall: NonNullable<Metrics['tall']> = {}
+  const heads: Record<string, number> = {}
+  const notes: Record<string, boolean> = {}
+  for (const f of lesson.frames) for (const b of Object.values(f.blocks)) if (b.under) notes[b.of] = true
+  for (const f of lesson.frames)
+    for (const s of f.structures) {
+      if (s.kind === 'grid' && s.rows?.length) heads[s.id] = Math.max(heads[s.id] ?? 0, ...s.rows.map((t) => textWidth(t, 12.5)))
+      if (s.kind === 'timeline' && s.lanes?.some(Boolean)) heads[s.id] = Math.max(heads[s.id] ?? 0, ...s.lanes.map((t) => textWidth(t, 12.5)))
+      if (s.kind !== 'array') continue
+      const t = (tall[s.id] ??= { bars: false, labelled: false, ranged: false })
+      t.bars ||= (s.order ?? []).some((id) => id && f.blocks[id]?.level !== undefined)
+      t.labelled ||= (s.ranges ?? []).some((g) => g.label)
+      t.ranged ||= !!s.ranges?.length
+    }
   for (const f of lesson.frames)
     for (const s of f.structures) {
       cap[s.id] = Math.max(cap[s.id] ?? 0, (s.order ?? []).length)
@@ -239,7 +259,7 @@ export function measureFrames(frames: Frame[]): Metrics {
       if (s?.kind === 'scope' && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
-  return { data, cap, tmax, reach }
+  return { data, cap, tmax, reach, tall, heads, notes }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
@@ -379,9 +399,11 @@ const array: Builder = (s, f, m, width) => {
   const bars = order.some((id) => id && f.blocks[id]?.level !== undefined)
   const BAR = bars ? 96 : 0
   const ranges = s.ranges ?? []
-  const labelled = ranges.some((g) => g.label)
-  const below = labelled ? 50 : ranges.length ? 6 : 0
-  const rowH = BAR + h + 22 + TAG_BAND + 8 + below
+  // Rows keep the height they need anywhere in the run, so a wrapped row never jumps.
+  const run = m.tall?.[s.id]
+  const labelled = ranges.some((g) => g.label) || !!run?.labelled
+  const below = labelled ? 50 : ranges.length || run?.ranged ? 6 : 0
+  const rowH = (bars || run?.bars ? 96 : 0) + h + 22 + TAG_BAND + 8 + below
   const out: Placed[] = []
   const cellX = (i: number) => pad + (i % perRow) * (w + gap)
   const cellY = (i: number) => pad + Math.floor(i / perRow) * rowH + BAR
@@ -493,7 +515,7 @@ const tree: Builder = (s, f, m, width) => {
   const cols = Math.max(...col.values()) + 1
   const levels = Math.max(...depth.values()) + 1
   const sx = Math.max(w + 6, Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
-  const notes = [...col.keys()].some((id) => f.blocks[id].under)
+  const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
   const sy = h + (notes ? 58 : 44)
   const out: Placed[] = [...col.keys()].map((id) => ({
     id,
@@ -601,7 +623,7 @@ const grid: Builder = (s, f, m) => {
   const arrows = Object.values(f.links).some((l) => f.blocks[l.from]?.of === s.id && f.blocks[l.to]?.of === s.id)
   const gap = arrows || s.spaced ? 30 : 4
   const pad = 6
-  const left = s.rows?.length ? Math.max(...s.rows.map((t) => textWidth(t, 12.5))) + 14 : 0
+  const left = s.rows?.length ? Math.max(m.heads?.[s.id] ?? 0, ...s.rows.map((t) => textWidth(t, 12.5))) + 14 : 0
   const top = s.colHeads?.length ? 24 : 0
   const out: Placed[] = []
   cells.forEach((row, r) =>
@@ -645,7 +667,7 @@ const grid: Builder = (s, f, m) => {
 /** A timeline: bars on lanes against time; ticks at every bar edge; the clock as a rule. */
 const timeline: Builder = (s, f, m, width) => {
   const lanes = s.lanes ?? ['']
-  const lw = lanes.some(Boolean) ? Math.max(...lanes.map((t) => textWidth(t, 12.5))) + 16 : 0
+  const lw = lanes.some(Boolean) ? Math.max(m.heads?.[s.id] ?? 0, ...lanes.map((t) => textWidth(t, 12.5))) + 16 : 0
   const tmax = Math.max(1, m.tmax[s.id] ?? 1)
   const u = Math.max(16, Math.min(56, (width - lw - 24) / tmax))
   const h = 40
@@ -873,8 +895,93 @@ const note: Builder = (s) => {
 
 const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope }
 
-/** Lay out a frame for a stage `width` px wide. Structures stack top to bottom, side by side when they fit. */
-export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
+/** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
+export type Slots = Map<string, { x: number; y: number; rowH: number }>
+
+/**
+ * Foresighted layout (VISUALS.md §1.3, after Diehl and Görg): read every frame
+ * first, give each structure one slot as large as it ever gets, in the order
+ * structures first appear, then lay every frame out in those slots. A structure
+ * that grows, or one that appears later, never pushes another one.
+ */
+export function planSlots(frames: Frame[], m: Metrics, width: number): Slots {
+  const order: string[] = []
+  const size = new Map<string, { w: number; h: number }>()
+  const present: Set<string>[] = []
+  for (const f of frames) {
+    let prev = -1
+    const here = new Set<string>()
+    for (const s of f.structures) {
+      const built = BUILDERS[s.kind](s, f, m, width)
+      if (!built.blocks.length && !built.trays.length && !built.marks?.length && !built.lines?.length) continue
+      here.add(s.id)
+      const head = s.title ? TITLE_H : 0
+      const had = size.get(s.id)
+      size.set(s.id, { w: Math.max(had?.w ?? 0, built.w), h: Math.max(had?.h ?? 0, built.h + head) })
+      let at = order.indexOf(s.id)
+      if (at < 0) {
+        order.splice(prev + 1, 0, s.id)
+        at = prev + 1
+      }
+      prev = at
+    }
+    present.push(here)
+  }
+  // Structures never on the stage together (one picture replacing another)
+  // share a slot, as large as the largest of them.
+  const together = (a: string, b: string) => present.some((p) => p.has(a) && p.has(b))
+  const groups: string[][] = []
+  const groupOf = new Map<string, number>()
+  for (const id of order) {
+    const g = groups.findIndex((ids) => ids.every((x) => !together(x, id)))
+    if (g >= 0) {
+      groups[g].push(id)
+      groupOf.set(id, g)
+    } else {
+      groupOf.set(id, groups.length)
+      groups.push([id])
+    }
+  }
+  const slots: Slots = new Map()
+  let x = 0
+  let y = 0
+  let rowH = 0
+  let row: string[] = []
+  const close = () => {
+    for (const id of row) slots.get(id)!.rowH = rowH
+    row = []
+  }
+  for (const ids of groups) {
+    const w = Math.max(...ids.map((id) => size.get(id)!.w))
+    const h = Math.max(...ids.map((id) => size.get(id)!.h))
+    if (x > 0 && x + w > width) {
+      close()
+      x = 0
+      y += rowH + GAP_Y
+      rowH = 0
+    }
+    for (const id of ids) {
+      slots.set(id, { x, y, rowH: 0 })
+      row.push(id)
+    }
+    rowH = Math.max(rowH, h)
+    x += w + GAP_X
+  }
+  close()
+  return slots
+}
+
+/** Lay out every frame of a run. With `foresight`, structures keep fixed slots for the whole run (planSlots). */
+export function layoutRun(frames: Frame[], m: Metrics, width: number, opts: { foresight?: boolean } = {}): FrameLayout[] {
+  const slots = opts.foresight ? planSlots(frames, m, width) : undefined
+  return frames.map((f) => layoutFrame(f, m, width, slots))
+}
+
+const GAP_X = 48
+const GAP_Y = 36
+
+/** Lay out a frame for a stage `width` px wide. Structures stack top to bottom, side by side when they fit; with `slots`, each sits in its slot for the run. */
+export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots): FrameLayout {
   const narrow = width < 520
   const blocks: Record<string, Placed> = {}
   const titles: Caption[] = []
@@ -894,13 +1001,20 @@ export function layoutFrame(f: Frame, m: Metrics, width: number): FrameLayout {
   let x = 0
   let y = 0
   let rowH = 0
-  const gapX = 48
-  const gapY = 36
+  const gapX = GAP_X
+  const gapY = GAP_Y
   for (const s of f.structures) {
     const built = BUILDERS[s.kind](s, f, m, width)
     if (!built.blocks.length && !built.trays.length && !built.marks?.length && !built.lines?.length) continue
     const head = s.title ? TITLE_H : 0
-    if (x > 0 && x + built.w > width) {
+    const slot = slots?.get(s.id)
+    if (slot) {
+      // Fixed for the run: the slot's corner, and its row's height for centring.
+      settle()
+      x = slot.x
+      y = slot.y
+      rowH = slot.rowH
+    } else if (x > 0 && x + built.w > width) {
       settle()
       x = 0
       y += rowH + gapY

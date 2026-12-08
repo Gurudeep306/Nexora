@@ -20,16 +20,17 @@ const PAD = 14; // Stage.tsx's padding around the camera
 
 const overlap = (a, b, k = 1) => a.x + k < b.x + b.w && b.x + k < a.x + a.w && a.y + k < b.y + b.h && b.y + k < a.y + a.h;
 
-/** Does any segment of pts pass through the inside of r (shrunk by k)? */
-function crosses(pts, r, k = 2) {
+/** Does any segment of pts pass through the inside of r (shrunk by k)? Round blocks are tested as ellipses. */
+function crosses(pts, r, k = 2, round = false) {
   const x0 = r.x + k, x1 = r.x + r.w - k, y0 = r.y + k, y1 = r.y + r.h - k;
   if (x1 <= x0 || y1 <= y0) return false;
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2, rx = r.w / 2 - k, ry = r.h / 2 - k;
   for (let j = 1; j < pts.length; j++)
     for (let s = 0; s <= 20; s++) {
       const t = s / 20;
       const x = pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * t;
       const y = pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * t;
-      if (x > x0 && x < x1 && y > y0 && y < y1) return true;
+      if (round ? ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1 : x > x0 && x < x1 && y > y0 && y < y1) return true;
     }
   return false;
 }
@@ -52,12 +53,13 @@ function camera(mods, frames, lays) {
 const inside = (r, v, k = 0.5) => r.x >= v.x - k && r.y >= v.y - k && r.x + r.w <= v.x + v.w + k && r.y + r.h <= v.y + v.h + k;
 
 /**
- * Lay out every frame once. `opts.wrap` turns on the wrap text mode.
+ * Lay out every frame once. `opts.wrap` turns on the wrap text mode;
+ * `opts.foresight` gives every structure a fixed slot for the run.
  */
 function layOut(mods, frames, width, opts = {}) {
   const { L } = mods;
   const met = L.measureFrames(frames, opts);
-  return frames.map((f) => L.layoutFrame(f, met, width));
+  return L.layoutRun(frames, met, width, { foresight: !!opts.foresight });
 }
 
 function midframes(mods, frames, width, name, opts = {}) {
@@ -84,7 +86,7 @@ function midframes(mods, frames, width, name, opts = {}) {
         const pts = w.drawn >= 1 ? w.path.pts : R.slice(w.path.pts, w.path.len * w.drawn);
         for (const o of seen) {
           if (o.id === w.from || o.id === w.to) continue;
-          if (crosses(pts, o)) problems.push(`${where}: arrow ${w.id} passes through ${o.id}`);
+          if (crosses(pts, o, 2, o.block?.shape === 'circle')) problems.push(`${where}: arrow ${w.id} passes through ${o.id}`);
         }
       }
       for (const d of seen) if (!inside(d, view)) problems.push(`${where}: ${d.id} leaves the stage`);
@@ -112,12 +114,19 @@ function stability(mods, frames, width, name, opts = {}) {
     const A = frames[i - 1], B = frames[i];
     const LA = lays[i - 1], LB = lays[i];
     const where = `${name} step ${i} (${width}px)`;
+    // A structure that changes kind or title (a GATE step drawing a new picture
+    // under the same id) is a new picture, not a landmark that moved.
+    const kind = (f, id) => struct(f, id)?.kind;
+    const same = (id) => kind(A, id) !== undefined && kind(A, id) === kind(B, id) && struct(A, id).title === struct(B, id).title;
+    const ofTray = (id) => id.replace(/-tray\d*$/, '');
     // Landmarks: trays and titles that exist on both sides stay where they were.
     for (const t of LB.trays) {
+      if (!same(ofTray(t.id))) continue;
       const o = LA.trays.find((x) => x.id === t.id);
       if (o && (Math.abs(o.x - t.x) > 1 || Math.abs(o.y - t.y) > 1)) problems.push(`${where}: landmark tray ${t.id} moved`);
     }
     for (const t of LB.titles) {
+      if (!same(t.id)) continue;
       const o = LA.titles.find((x) => x.id === t.id);
       if (o && (Math.abs(o.x - t.x) > 1 || Math.abs(o.y - t.y) > 1)) problems.push(`${where}: landmark title ${t.id} moved`);
     }
@@ -126,7 +135,7 @@ function stability(mods, frames, width, name, opts = {}) {
     for (const s of B.structures) if (sig(A, s.id) !== sig(B, s.id)) changed.add(s.id);
     for (const [id, rb] of Object.entries(LB.blocks)) {
       const ra = LA.blocks[id];
-      if (!ra || !A.blocks[id]) continue;
+      if (!ra || !A.blocks[id] || !same(B.blocks[id].of)) continue;
       if (Math.abs(ra.x - rb.x) > 1 || Math.abs(ra.y - rb.y) > 1)
         if (!changed.has(B.blocks[id].of)) problems.push(`${where}: ${id} moved though nothing in ${B.blocks[id].of} changed`);
     }
@@ -134,4 +143,58 @@ function stability(mods, frames, width, name, opts = {}) {
   return problems;
 }
 
-module.exports = { midframes, stability, layOut, camera, crosses, overlap, T_SAMPLES };
+/** Every frame at rest: no two blocks overlap, no arrow passes through a block it does not connect. */
+function rest(mods, frames, width, name, opts = {}) {
+  const { C } = mods;
+  const problems = [];
+  const lays = opts.lays ?? layOut(mods, frames, width, opts);
+  frames.forEach((f, i) => {
+    const where = `${name} frame ${i} at rest (${width}px)`;
+    const bl = Object.values(lays[i].blocks);
+    for (let a = 0; a < bl.length; a++)
+      for (let b = a + 1; b < bl.length; b++) if (overlap(bl[a], bl[b], 0.5)) problems.push(`${where}: ${bl[a].id} overlaps ${bl[b].id}`);
+    for (const w of C.routeWires(f, C.wiresOf(f), lays[i].blocks)) {
+      if (w.over) continue;
+      for (const r of bl) {
+        if (r.id === w.from || r.id === w.to) continue;
+        if (crosses(w.path.pts, r, 2, f.blocks[r.id]?.shape === 'circle')) problems.push(`${where}: arrow ${w.id} passes through ${r.id}`);
+      }
+    }
+  });
+  return problems;
+}
+
+/**
+ * Every Motion run on the site, with the modules to check them: the library's
+ * lessons, every DSA lesson animation (adapt/trace.ts) and every GATE solution
+ * (adapt/gate.ts). `which` picks sets ('library', 'dsa', 'gate').
+ */
+async function loadRuns(which = ['library', 'dsa', 'gate']) {
+  const path = require('node:path');
+  const fs = require('node:fs');
+  const { pathToFileURL } = require('node:url');
+  const src = (rel) => import(pathToFileURL(path.join(__dirname, '..', '..', 'client', 'src', rel)).href);
+  const [L, C, R] = await Promise.all([src('motion/layout.ts'), src('motion/choreo.ts'), src('motion/route.ts')]);
+  const runs = [];
+  if (which.includes('library')) {
+    const X = await src('motion/lessons.ts');
+    for (const m of X.LESSONS) runs.push({ set: 'library', id: m.id, frames: m.make(Object.fromEntries((m.inputs ?? []).map((i) => [i.key, i.value]))).frames });
+  }
+  if (which.includes('dsa')) {
+    const T = await src('motion/adapt/trace.ts');
+    const { loadAlgorithms, defaults } = require('./dsa-algorithms.js');
+    for (const a of await loadAlgorithms()) runs.push({ set: 'dsa', id: a.id ?? a.name, frames: T.traceFrames(a.run(defaults(a))) });
+  }
+  if (which.includes('gate')) {
+    const [G, E] = await Promise.all([src('motion/adapt/gate.ts'), src('gate/solution/engine.ts')]);
+    const DIR = path.join(__dirname, '..', '..', 'src', 'gate', 'solutions');
+    for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith('.json')))
+      for (const [qid, sol] of Object.entries(JSON.parse(fs.readFileSync(path.join(DIR, file), 'utf8')).solutions ?? {})) {
+        const fr = E.stepFrames(sol).filter((f) => f && G.gateDrawable(f));
+        if (fr.length) runs.push({ set: 'gate', id: qid, frames: fr.map((f) => G.gateFrame(f)) });
+      }
+  }
+  return { mods: { L, C, R }, runs };
+}
+
+module.exports = { midframes, stability, rest, layOut, camera, crosses, overlap, loadRuns, T_SAMPLES };

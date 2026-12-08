@@ -7,7 +7,7 @@
 */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Frame } from './model.ts'
-import { layoutFrame, measureFrames, union, type FrameLayout } from './layout.ts'
+import { layoutRun, measureFrames, union, type FrameLayout } from './layout.ts'
 import { picture, planBeats, routeWires, wiresOf, type RoutedWire } from './choreo.ts'
 import { Stage } from './Stage.tsx'
 import './motion.css'
@@ -68,7 +68,8 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
 
   const metrics = useMemo(() => measureFrames(frames), [frames])
   const W = Math.max(240, Math.min(maxWidth ?? Infinity, width) - 4)
-  const layouts = useMemo<FrameLayout[]>(() => (width ? frames.map((f) => layoutFrame(f, metrics, W)) : []), [frames, metrics, W, width])
+  // Foresighted layout: every structure keeps one place for the whole run (VISUALS.md §1.3).
+  const layouts = useMemo<FrameLayout[]>(() => (width ? layoutRun(frames, metrics, W, { foresight: true }) : []), [frames, metrics, W, width])
   const view = useMemo(() => {
     const rects = layouts.map((l) => l.bounds)
     frames.forEach((f, i) => {
