@@ -1,0 +1,46 @@
+# Nexora Engineering — start here
+
+**Every session that works on Nexora Engineering reads this file first, then
+follows the files below exactly. If something needs to change, change these
+files first (in a pull request the owner approves), then build.** Do not
+invent a different design, add a library that isn't listed in `TECH.md`, or
+skip a quality gate.
+
+## What we are building, in one paragraph
+
+A course inside NexoraGuru that makes anyone understand how real software
+works, end to end: what each part does, why it was designed that way, and
+what actually happens when it runs. The learner watches it happen on real,
+running software, predicts before it runs, breaks it, fixes it, and answers
+the interview questions on it in their own words. An AI helper explains
+whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
+
+## The files, in reading order
+
+| File | What it decides |
+|---|---|
+| `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
+| `CURRICULUM.md` | Every module and every lesson: its question, what is seen, the interview questions |
+| `TECH.md` | Every technology: what we use, what we rejected and why, licences, the dependency rules |
+| `ENGINES.md` | The six engines we build ourselves: what each does, its interface, the events it emits, its tests |
+| `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
+| `BUILD-PLAN.md` | The phases and the numbered steps, each with how it is checked and what "done" means |
+| `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
+
+## Where things stand
+
+- **Phase 0, the plan: waiting for the owner's approval.**
+- Nothing is built yet. The next step after approval is `BUILD-PLAN.md`,
+  Phase 1, step 1.1.
+
+## Rules that are never broken here
+
+- Quality over speed. One module is finished completely before the next one
+  starts. The pilot lesson is approved by the owner before Module 2 continues.
+- Nothing copied: no other course's text, diagrams, examples or structure.
+  Facts come from the standards and official documentation, cited.
+- Free only. Open-source libraries with permissive licences, pinned, served
+  from our own server, each behind our own interface so it can be replaced.
+- Every lesson passes every gate in `LESSON-SPEC.md` before it is published.
+- The site-wide rules in `AGENTS.md` (look, speed, light/dark/360 px, tests)
+  apply to everything here.
