@@ -86,6 +86,7 @@ safe to repeat").
 | **The web's history, runnable**: the same request through HTTP/0.9, 1.0, 1.1, 2 and 3 in the Browser model | 4·4·5·3·5 | Merged into the "How it evolved" timelines (`FEATURES.md` A6), which become runnable when the Browser model supports the older versions |
 | **3D or augmented-reality views** | 2·3·1·1·3 | Rejected: decoration, not explanation (`BLUEPRINT.md` rule 2) |
 | **Sonification** (hearing traffic) | 1·4·2·3·4 | Rejected: no evidence it helps understanding here |
+| **The exported project in the learner's language** (from P31, 2026-12-09): the README, test and comments that export writes (`scripts/engineering/export-template/files/`) are English; they could come from the message catalogue like the lessons | 3·2·4·4·5 | Small, but only worth it once lessons exist in a second language (`LESSON-SPEC.md` §5); until then every learner reads the course in English |
 
 ## Sources
 
