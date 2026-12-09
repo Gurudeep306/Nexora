@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexoraguru.in/schemas/engineering/lesson.schema.json",
+  "title": "Nexora Engineering lesson (lesson.json)",
+  "description": "The structure of one lesson: no prose, the same in every language. Fields are described in docs/engineering/LESSON-SPEC.md §3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slug",
+    "module",
+    "version",
+    "verified",
+    "minutes",
+    "labels",
+    "engines",
+    "code",
+    "steps",
+    "check",
+    "drill",
+    "sources",
+    "glossary"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{2}-[0-9]{2}$",
+      "description": "<module>-<number>, e.g. 02-01"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "module": {
+      "type": "string",
+      "pattern": "^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "the module folder, e.g. 02-http"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "raised when the lesson changes meaningfully"
+    },
+    "verified": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "the last date every fact was checked against its source"
+    },
+    "minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 240
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "live",
+          "recorded",
+          "model"
+        ]
+      }
+    },
+    "engines": {
+      "type": "object",
+      "description": "engine versions this lesson was verified with (RISKS.md R22)",
+      "propertyNames": {
+        "enum": [
+          "sandbox",
+          "browser",
+          "db",
+          "jsrun",
+          "sim",
+          "git",
+          "map",
+          "wire"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+      }
+    },
+    "code": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/codePath"
+      },
+      "description": "walked line by line"
+    },
+    "support": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/codePath"
+      },
+      "description": "part of the app, shown in the Project map, one line of purpose each"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "check": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "drill": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9]+)*$",
+            "description": "may carry a section number, e.g. rfc9110-9.2.1"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          }
+        }
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "misconceptions": {
+      "type": "object",
+      "description": "wrong option (<step>.<option>) → the misconception it reveals (FEATURES.md B5)",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*\\.[a-z0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "params": {
+      "type": "object",
+      "description": "seeded variants (VALUE.md V2)",
+      "propertyNames": {
+        "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "int"
+            ],
+            "properties": {
+              "int": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "oneOf"
+            ],
+            "properties": {
+              "oneOf": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "knobs": {
+      "type": "array",
+      "description": "what-if knobs (FEATURES.md B3)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+          },
+          "type": {
+            "enum": [
+              "toggle",
+              "range",
+              "choice"
+            ]
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "codePath": {
+      "type": "string",
+      "pattern": "^code/[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"
+    },
+    "option": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+$"
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "options",
+        "answer"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "answer": {
+          "$ref": "#/$defs/option"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "question",
+            "explore",
+            "predict",
+            "explain",
+            "indepth",
+            "break",
+            "be-the-system",
+            "ai-check",
+            "mistakes",
+            "check",
+            "drill",
+            "sources"
+          ]
+        },
+        "scene": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+          "description": "an export of scenes.ts"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "answer": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "the right option, or the right value for a prediction without options"
+        },
+        "worked": {
+          "type": "boolean",
+          "description": "an Explain section folded in the expert form (LESSON-SPEC.md §2)"
+        },
+        "slice": {
+          "type": "object",
+          "description": "the code this step highlights: at most 12 lines (6 in Module 15), every non-blank line linked to the part of the picture it changes (VISUALS.md §7.1)",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "from",
+            "to",
+            "links"
+          ],
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/codePath"
+            },
+            "from": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "links": {
+              "type": "object",
+              "description": "line number → a part of the step's scene (a name in its parts list)",
+              "propertyNames": {
+                "pattern": "^[1-9][0-9]*$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9-]*$"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "predict"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scene",
+              "answer"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -18,14 +18,23 @@ const LOOK: Record<string, string> = {
 }
 const PAD = ['ļö', 'ŕéɱ', 'îþšûɱ', 'đöļ', 'šîţ', 'åɱéţ']
 
+/** Every Latin letter replaced by its accented look-alike; nothing added. */
+export function accent(text: string): string {
+  return [...text].map((ch) => LOOK[ch] ?? ch).join('')
+}
+
+/** Short pseudo-words to append so text of `length` characters grows to at least 40% longer. */
+export function padding(length: number, have = length): string {
+  const want = Math.ceil(length * 1.4)
+  let out = ''
+  for (let i = 0; have + out.length < want; i++) out += ' ' + PAD[i % PAD.length]
+  return out
+}
+
 /** A label in the pseudo-language: accented, and at least 40% longer (in characters). */
 export function pseudo(text: string): string {
   if (!/[A-Za-z]/.test(text)) return text
-  const out = [...text].map((ch) => LOOK[ch] ?? ch).join('')
-  const want = Math.ceil(text.length * 1.4)
-  let padded = out
-  for (let i = 0; padded.length < want; i++) padded += ' ' + PAD[i % PAD.length]
-  return padded
+  return accent(text) + padding(text.length)
 }
 
 const tr = (v: string | undefined) => (v === undefined ? v : pseudo(v))

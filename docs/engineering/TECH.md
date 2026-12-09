@@ -42,7 +42,11 @@ bump.
 
 ```
 client/src/engineering/
+  contracts.ts   C1–C8 as code (CONTRACTS.md)                         (ours)
   engines/
+    core/        seeded random, clock and ids, deterministic maths, the event log,
+                 canonical JSON (RFC 8785), replay                    (ours)
+    kinds.ts     the registry of event kinds                          (ours)
     sandbox/     Nexora Sandbox: the in-browser server runtime        (ours)
     browser/     Nexora Browser: the visible browser model            (ours)
     db/          NexoraDB: the teaching database engine               (ours)
@@ -53,10 +57,10 @@ client/src/engineering/
     map/         the Project map: how a project's files connect       (ours, on web-tree-sitter)
     preview/     the App preview frame and the project export         (ours)
   views/         Wire, Server, Data, Browser, System views and the Code pane (ours, drawn by Nexora Motion)
-  lesson/        the lesson player: steps, predictions, checks, drill (ours)
+  lesson/        the lesson player: steps, predictions, checks, drill; blocks.ts reads language files (ours)
   ask/           "Ask about this": the state snapshot sent to Guru     (ours)
   i18n/          interface words per language, read through t(id, values) (ours, on intl-messageformat)
-  adapters/      the only files that import third-party libraries
+  adapters/      the only files that import third-party libraries (intl-messageformat, lucide icons so far)
 ```
 
 Server side: `src/routes/engineering.js` (progress, checks, drill scoring,
@@ -66,8 +70,11 @@ caching and cross-origin lessons, also answering at `lab.nexoraguru.in`), and
 probes: our own iterative DNS resolver and TLS hello reader).
 The cross-site "other website" for CSRF and SameSite lessons is a static
 page on GitHub Pages, because only a different registrable domain counts as
-another site to a browser. Content: `content/engineering/`. Scripts:
-`scripts/engineering/`.
+another site to a browser. Content: `content/engineering/` (lessons, plus `languages.json`, `rules.json`,
+`glossary/`, `misconceptions/` and `superseded.json`, shared by every lesson).
+Scripts: `scripts/engineering/` (`check.mjs` behind `npm run
+engineering:check`, `lint.mjs`, `lesson.schema.json`, `i18n-xliff.mjs`,
+`i18n-pseudo.mjs`, `determinism.mjs`, `check-plan.mjs`).
 
 ## 3. What we build ourselves, and why
 
@@ -125,6 +132,8 @@ site's @tanstack/react-virtual 3.14.26, @xyflow/react 13.0.2, @dagrejs/dagre
 | PGlite in Node | NexoraDB differential tests | Apache-2.0 |
 | Playwright with Chromium, Firefox, WebKit (already in the site's tooling) | Browser differential tests, lesson runs | Apache-2.0 |
 | autocannon (load testing the lab and pages before a launch) | Launch readiness (phase P39) | MIT (autocannon 9.0.0's LICENSE); confirmed |
+| Ajv 8.20.0 (a root dev dependency, pinned) | Validating `lesson.json` against its JSON Schema (2020-12) in `npm run engineering:check` | MIT |
+| Playwright 1.65.1 (pinned in CI's determinism job only) | The cross-browser determinism test (`RISKS.md` R38) | Apache-2.0 |
 
 ## 5. Browser features we rely on
 

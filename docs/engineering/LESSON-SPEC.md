@@ -94,10 +94,14 @@ has none, and its schema is `scripts/engineering/lesson.schema.json`).
   "code": ["code/server.js", "code/server-prg.js", "code/server-key.js"],   // walked line by line
   "support": ["code/pages.js", "code/catalog.js"],   // part of the app, shown in the Project map, one line of purpose each
   "steps": [
-    { "id": "question", "kind": "question" },
-    { "id": "explore-1", "kind": "explore", "scene": "sendBoth" },
+    { "id": "question", "kind": "question", "scene": "shopOpen" },
+    { "id": "explore-1", "kind": "explore", "scene": "sendBoth",
+      "slice": { "file": "code/server.js", "from": 12, "to": 16,   // the code this step highlights
+                 "links": { "12": "postArrow", "13": "body", "14": "ordersStore",
+                            "15": "thanksReply", "16": "thanksReply" } } },   // each shown line → the part of the picture it changes
     { "id": "predict-1", "kind": "predict", "scene": "refreshBoth",
       "options": ["a", "b", "c", "d"], "answer": "b" },
+    { "id": "explain-requests", "kind": "explain", "scene": "sendBoth", "worked": true },   // worked: folded in the expert form (§2)
     …
   ],
   "check": [ { "id": "c1", "options": ["a","b","c","d"], "answer": "c" }, … ],
@@ -118,6 +122,25 @@ has none, and its schema is `scripts/engineering/lesson.schema.json`).
   ]
 }
 ```
+
+The schema (`scripts/engineering/lesson.schema.json`) allows exactly these
+fields. Step kinds: `question`, `explore`, `predict`, `explain`, `indepth`,
+`break`, `be-the-system`, `ai-check`, `mistakes`, `check`, `drill`,
+`sources`. A prediction needs its `scene` and its `answer` (an option, or a
+value when it has no options).
+
+### `scenes.ts`
+
+Each scene is an export whose object (or the first argument of the call that
+makes it) lists, as plain strings, the **views** it shows and the **parts**
+of its picture that code lines can be linked to:
+
+```ts
+export const sendBoth = scene({ views: ['browser', 'wire', 'server'], parts: ['postArrow', 'body', 'ordersStore', 'thanksReply'], … })
+```
+
+The checker reads these two lists without running the file; everything else
+in a scene belongs to the player (P08).
 
 ### The language file (`en.md`)
 
@@ -149,11 +172,13 @@ Block kinds:
 - every id in `lesson.json`: its steps (including `ai-check`, `mistakes`,
   `check`, `drill`, `sources`), its check questions (`c1`…), and for each
   question or prediction `<id>.<option>` and `<id>.<option>.why`;
-- `ai-check.answer` and `ai-check.prompt`;
+- `ai-check.answer` and `ai-check.prompt` (for the step with kind
+  `ai-check`, named by its id);
 - `line <file>:<n>`: one line of a code file;
 - `file <name>`: the purpose of a support file, in one line;
 - `label <key>`: words shown inside a view;
-- `indepth <id>`: a folded "In depth" section;
+- `indepth <id>`: a folded "In depth" section (the marker of a step with
+  kind `indepth`; more may be added freely);
 - `drill <id>` and `drill <id>.model`;
 - `source <id>`: the citation text.
 
@@ -163,7 +188,11 @@ Block kinds:
 - Define a term before using it; link it to the glossary the first time.
 - Numbers come from the views or the sources, never invented. Timings shown
   as examples say they are examples.
-- Cite at the point of use: "(RFC 9110, §9.2.2)".
+- Cite at the point of use: "(RFC 9110, §9.2.2)". The checker (§6 rule 6)
+  reads two forms: a document and a section in parentheses, "(RFC 9110,
+  §9.2.2)", which must match a `source` block naming that document and
+  section; or, for a source without sections, an identifier its `source`
+  block contains, in parentheses ("(draft-ietf-httpapi-idempotency-key-header)").
 - Quote a standard's exact words where the wording matters (a definition),
   in quotation marks, with its section (allowed with attribution, `RISKS.md`
   R19); explain everything else in our own words.
@@ -235,7 +264,10 @@ Fails the build when any of these is false:
 12. Picture first (`VISUALS.md` §7): every step names a scene with at least
    one view; no step's highlighted code slice is longer than 12 lines (6 in
    Module 15), though the whole file stays in the Code pane;
-   every code line shown is linked to the part of the picture it changes.
+   every code line shown is linked to the part of the picture it changes
+   (the step's `slice.links`, each naming one of its scene's `parts`). The
+   check, drill and sources steps are assessment and reference, not taught on
+   the stage, so they are the only kinds without a scene.
 13. University bar (`UNIVERSITY.md` §2): every lesson has a `deeper` part
    with its formal model, at least one primary source and two to four
    problems, each with an automatic check or a model answer; every module
@@ -243,6 +275,18 @@ Fails the build when any of these is false:
 14. Coverage (`UNIVERSITY.md` §3): every unit in
    `content/engineering/coverage.json` names the lessons that teach it or a
    reason it is out of scope, and every lesson it names exists.
+
+Rules 1–12 are enforced from P02 on; rules 13 and 14 join the checker in
+P46, which adds the `deeper` part, the module `lab` and `coverage.json` to the
+format first.
+
+Problems in the shared files (`languages.json`, `rules.json`, the glossary,
+misconceptions, `superseded.json`) and in the interface words (every message
+valid ICU, every rule and event kind with its message, `pseudo.json` up to
+date) are reported too, with the source rules of `CONTRACTS.md` C1
+(`scripts/engineering/lint.mjs`). Rule 9 fetches each source once into
+`.cache/engineering-sources/` (git-ignored); a source that cannot be read
+fails the check rather than passing silently.
 
 ## 7. The authoring workflow (how each lesson is made)
 

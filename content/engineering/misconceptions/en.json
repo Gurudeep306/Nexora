@@ -1,0 +1,4 @@
+{
+  "refresh-repeats-get-with-warning": "Refreshing any page makes the browser ask before loading it again.",
+  "get-may-change-data": "A GET request may change data on the server as part of its normal job."
+}

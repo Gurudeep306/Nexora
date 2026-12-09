@@ -16,6 +16,8 @@
     "notes:checks": "python3 scripts/gate-notes/run_checks.py",
     "courses:tree": "node scripts/courses/build-tree.mjs",
     "nexus:check": "node scripts/validate-nexus.js",
+    "engineering:check": "node scripts/engineering/check.mjs",
+    "engineering:determinism": "node scripts/engineering/determinism.mjs",
     "scrape": "node src/scraper.js",
     "scrape:100": "node src/scraper.js --limit 100",
     "scrape:500": "node src/scraper.js --limit 500",
@@ -61,6 +63,7 @@
   },
   "devDependencies": {
     "@dagrejs/dagre": "3.1.3",
+    "ajv": "8.20.0",
     "sqlite3": "^6.0.1"
   }
 }

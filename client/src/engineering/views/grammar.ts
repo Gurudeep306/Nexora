@@ -10,7 +10,7 @@
   colours for outcomes); tones are Nexora Motion's, so a view hands them
   straight to the animation library.
 */
-import { AppWindow, Ban, Boxes, Database, FileCode, ListOrdered, MemoryStick, Server, type LucideIcon } from 'lucide-react'
+import { AppWindow, Ban, Boxes, Database, FileCode, ListOrdered, MemoryStick, Server, type IconComponent } from '../adapters/icons.ts'
 import type { Tone } from '@/motion/model'
 
 /** Every kind of actor a view can draw (VISUALS.md §2: browser, server, cache, database, queue, file, service). */
@@ -18,7 +18,7 @@ export type ActorKind = 'browser' | 'server' | 'cache' | 'database' | 'queue' | 
 
 export interface ActorStyle {
   /** The one icon this kind has in the whole course (lucide, drawn in the quiet style). */
-  icon: LucideIcon
+  icon: IconComponent
   /** The icon's name, for tests and for screen readers' descriptions. */
   iconName: string
   /** What a screen reader says the actor is ("the server"). */
@@ -85,7 +85,7 @@ export interface StateStyle {
   /** A slow pulse (off under reduced motion; never a dashed outline). */
   pulse?: boolean
   /** Blocked or refused: an icon and a word as well as the colour (colour is never the only signal). */
-  icon?: LucideIcon
+  icon?: IconComponent
   word?: string
 }
 

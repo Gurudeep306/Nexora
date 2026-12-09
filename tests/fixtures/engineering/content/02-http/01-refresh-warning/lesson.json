@@ -1,0 +1,31 @@
+{
+  "id": "02-01",
+  "slug": "refresh-warning",
+  "module": "02-http",
+  "version": 1,
+  "verified": "2026-12-09",
+  "minutes": 10,
+  "labels": ["live", "model"],
+  "engines": { "sandbox": "1.0", "browser": "1.0" },
+  "code": ["code/server.js"],
+  "support": ["code/pages.js"],
+  "steps": [
+    { "id": "question", "kind": "question", "scene": "order" },
+    {
+      "id": "explore-1",
+      "kind": "explore",
+      "scene": "order",
+      "slice": { "file": "code/server.js", "from": 3, "to": 5, "links": { "3": "postArrow", "4": "reply", "5": "handler" } }
+    },
+    { "id": "predict-1", "kind": "predict", "scene": "refresh", "options": ["a", "b"], "answer": "b" },
+    { "id": "explain-1", "kind": "explain", "scene": "order" },
+    { "id": "check", "kind": "check" },
+    { "id": "drill", "kind": "drill" },
+    { "id": "sources", "kind": "sources" }
+  ],
+  "check": [{ "id": "c1", "options": ["a", "b"], "answer": "a" }],
+  "drill": ["d1"],
+  "sources": [{ "id": "rfc9110-9.2.1", "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1" }],
+  "glossary": ["safe-method"],
+  "misconceptions": { "predict-1.a": "fixture-refresh-is-silent" }
+}

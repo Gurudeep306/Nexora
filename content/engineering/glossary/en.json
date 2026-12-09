@@ -1,0 +1,14 @@
+{
+  "safe-method": {
+    "term": "safe method",
+    "definition": "A request method that asks for no change on the server, such as GET or HEAD. Sending one should only read."
+  },
+  "idempotent": {
+    "term": "idempotent",
+    "definition": "A request is idempotent when sending it twice has the same intended effect on the server as sending it once."
+  },
+  "prg": {
+    "term": "Post/Redirect/Get",
+    "definition": "A pattern where the server answers a form's POST with a redirect to a page fetched by GET, so refreshing that page repeats only the GET."
+  }
+}
