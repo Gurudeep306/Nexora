@@ -1,0 +1,384 @@
+/*
+  jsrun's host (ENGINES.md §5): runs a lesson's JavaScript in QuickJS with
+  every step recorded, and follows the Engine contract (CONTRACTS.md C2).
+
+  A run's record:
+    inputs: { files: { 'main.js': '…', 'pages.js': '…' }, entry: 'main.js',
+              module?: true, hostModules?: { 'nexora:server': '…' } }
+    knobs:  { maxSteps?: 50000, maxMs?: 2000, instrument?: true }
+            (instrument: false runs the same code unrecorded: the plain half of
+            the test262 comparison)
+    seed:   Math.random's seed (Date reads a virtual clock from 2026-01-01 UTC)
+    actions: [{ type: 'call', module: './main.js', export: 'handle', args: [...] }, …]
+
+  start() runs the entry file and then the event loop until nothing is left
+  (every microtask, then each timer in time order). Each action runs one more
+  task (an exported function called with JSON-able arguments) and the loop
+  again. Events come out in batches through `onEvents`, and all of them
+  through `events()`.
+
+  The loop, one turn at a time: run the script or a task; then every
+  microtask, one job at a time (each is a `microtask.run`); then the next
+  timer task. Timers live on a virtual clock in microseconds, so a run takes
+  the same steps and the same simulated time on every device.
+
+  Limits: steps (counted inside the engine, so deterministic), a wall-clock
+  time limit as a safety net, memory and stack size. A limit stops the code
+  with an error it cannot catch and records `limit.hit`.
+*/
+import type { Engine, EngineEvent, RunRecord } from '../../contracts.ts'
+import { createVm, type JsVm } from '../../adapters/quickjs.ts'
+import { eventLog, type EventLog } from '../core/log.ts'
+import { runRecord } from '../core/replay.ts'
+import { KINDS, type KindRegistry } from '../kinds.ts'
+import { instrument, InstrumentError, type StepInfo } from './core/instrument.ts'
+import { DEFAULT_START_MS, preludeSource } from './prelude.ts'
+
+export const JSRUN_VERSION = '1.0.0'
+
+export interface JsRunInputs {
+  files: Record<string, string>
+  entry: string
+  /** run the files as ES modules (default) or the entry as a classic script */
+  module?: boolean
+  /** modules other engines provide (nexora:server …), as source code; not recorded */
+  hostModules?: Record<string, string>
+  /** a classic script run after the prelude and before the entry, not recorded (a test harness, shared helpers) */
+  setup?: string
+}
+
+export interface JsRunOptions {
+  /** receives events in batches as the run goes */
+  onEvents?: (events: EngineEvent[]) => void
+  /** the kinds registry (tests may pass their own) */
+  registry?: KindRegistry
+  /** wall clock for the time limit (the page's performance.now; injectable for tests) */
+  clock?: () => number
+}
+
+export const DEFAULTS = { maxSteps: 50_000, maxMs: 2_000, memoryBytes: 64 * 1024 * 1024, stackBytes: 256 * 1024 }
+
+interface Frame {
+  fn: string
+  call: number
+  enter: number
+}
+
+type Rec = [string, ...unknown[]]
+
+/** Normalises an import against the importing file: './pages.js' from 'lib/main.js' → 'lib/pages.js'. */
+export function resolveSpecifier(base: string, name: string): string {
+  if (!name.startsWith('./') && !name.startsWith('../')) return name
+  const parts = base.split('/').slice(0, -1)
+  for (const seg of name.split('/')) {
+    if (seg === '.' || seg === '') continue
+    if (seg === '..') parts.pop()
+    else parts.push(seg)
+  }
+  return parts.join('/')
+}
+
+export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): string | null } {
+  const registry = options.registry ?? KINDS
+  const wall = options.clock ?? (() => performance.now())
+  let log: EventLog = eventLog(registry)
+  let vm: JsVm | null = null
+  let table: StepInfo[] = []
+  let stop: string | null = null
+  let started = 0
+  let maxMs: number = DEFAULTS.maxMs
+  let now = 0
+  let action = 0
+  let flushed = 0
+  const stack: Frame[] = []
+  const suspended = new Map<number, Frame>()
+  const lastEnter = new Map<number, number>()
+  const timerSet = new Map<number, number>()
+  const taskQueued = new Map<number, number>()
+  const awaitSeq = new Map<number, number>()
+  let lastStep: StepInfo | null = null
+
+  const at = (s: StepInfo) => ({ file: s.file, line: s.line, col: s.col })
+  const emit = (kind: string, data: Record<string, unknown>, extra: Parameters<EventLog['emit']>[2] = {}) => log.emit(kind, data, { t: now, ...extra })
+
+  const newValue = (s: StepInfo, r: unknown): unknown => {
+    // x++ / x-- give the old value (as a number or BigInt); ++x / --x the new one.
+    if (s.prefix) return r
+    const d = s.op === '--' ? -1 : 1
+    if (typeof r === 'number') return r + d
+    if (r && typeof r === 'object' && (r as { t?: string }).t === 'bigint') return { t: 'bigint', v: String(BigInt((r as { v: string }).v) + BigInt(d)) }
+    return r
+  }
+
+  /** Turns the prelude's compact records into registered events. */
+  const ingest = (recs: Rec[]) => {
+    for (const r of recs) {
+      const [tag] = r
+      switch (tag) {
+        case 's': {
+          const s = table[r[1] as number]
+          lastStep = s
+          emit('code.line', { step: r[1], node: s.node ?? 'Statement' }, { at: at(s) })
+          break
+        }
+        case 'v':
+        case 'u': {
+          const s = table[r[1] as number]
+          emit('var.set', { name: s.name ?? '', value: tag === 'u' ? newValue(s, r[2]) : r[2] }, { at: at(s) })
+          break
+        }
+        case 'd': {
+          const s = table[r[1] as number]
+          ;(s.names ?? []).forEach((name, i) => emit('var.set', { name, value: (r[2] as unknown[])[i] }, { at: at(s) }))
+          break
+        }
+        case 'e': {
+          const s = table[r[1] as number]
+          const ev = emit('call.enter', { fn: s.name ?? '(anonymous)', call: r[2], depth: stack.length }, { at: at(s) })
+          stack.push({ fn: s.name ?? '(anonymous)', call: r[2] as number, enter: ev.seq })
+          lastEnter.set(r[2] as number, ev.seq)
+          break
+        }
+        case 'x': {
+          const s = table[r[1] as number]
+          const call = r[2] as number
+          suspended.delete(call)
+          let i = stack.length - 1
+          while (i >= 0 && stack[i].call !== call) i--
+          if (i >= 0) stack.length = i
+          emit('call.exit', { fn: s.name ?? '(anonymous)', call, depth: Math.max(0, i) }, { at: at(s), cause: { event: lastEnter.get(call) } })
+          break
+        }
+        case 'r': {
+          const s = table[r[1] as number]
+          emit('var.set', { name: 'return', value: r[2] }, { at: at(s) })
+          break
+        }
+        case 'a': {
+          const s = table[r[1] as number]
+          const call = r[2] as number
+          const top = stack[stack.length - 1]
+          if (call && top && top.call === call) suspended.set(call, stack.pop() as Frame)
+          const ev = emit('await.suspend', { fn: s.name ?? '(top level)', call, kind: s.kind }, { at: at(s) })
+          awaitSeq.set(r[1] as number, ev.seq)
+          break
+        }
+        case 'w': {
+          const s = table[r[1] as number]
+          const call = r[2] as number
+          const frame = suspended.get(call)
+          if (frame) {
+            suspended.delete(call)
+            stack.push(frame)
+          }
+          emit('await.resume', { fn: s.name ?? '(top level)', call, value: r[3] }, { at: at(s), cause: { event: awaitSeq.get(r[1] as number) } })
+          break
+        }
+        case 'pc':
+          emit('promise.state', { promise: r[2], state: 'pending' }, { at: at(table[r[1] as number]) })
+          break
+        case 'ps':
+          emit('promise.state', { promise: r[1], state: r[2], value: r[3] })
+          break
+        case 'pt':
+          emit('promise.then', { promise: r[1], state: r[2] }, lastStep ? { at: at(lastStep) } : {})
+          break
+        case 'mq':
+          emit('microtask.queue', { source: r[1], promise: r[2] })
+          break
+        case 'mr':
+          emit('microtask.run', {})
+          break
+        case 'ts': {
+          const ev = emit('timer.set', { timer: r[1], delay: r[2], due: r[3], repeat: r[4] === 1 }, lastStep ? { at: at(lastStep) } : {})
+          timerSet.set(r[1] as number, ev.seq)
+          break
+        }
+        case 'tc':
+          emit('timer.clear', { timer: r[1] }, lastStep ? { at: at(lastStep) } : {})
+          break
+        case 'tq': {
+          now = Math.max(now, r[3] as number)
+          const cause = timerSet.get(r[2] as number)
+          const ev = emit('task.queue', { task: r[1], timer: r[2], source: r[2] ? 'timer' : 'host' }, cause !== undefined ? { cause: { event: cause } } : {})
+          taskQueued.set(r[1] as number, ev.seq)
+          break
+        }
+        case 'tr':
+          now = Math.max(now, r[3] as number)
+          emit('task.run', { task: r[1], timer: r[2], source: r[2] ? 'timer' : 'host' }, { cause: { event: taskQueued.get(r[1] as number) } })
+          break
+        case 'c':
+          emit('console', { method: r[1], text: r[2] }, lastStep ? { at: at(lastStep) } : {})
+          break
+        case 'er':
+          emit('error', { name: r[1], message: r[2], uncaught: true }, lastStep ? { at: at(lastStep) } : {})
+          emit('stack', { frames: stack.map((f) => ({ fn: f.fn, call: f.call })) })
+          stack.length = 0
+          break
+      }
+    }
+  }
+
+  const deliver = () => {
+    const fresh = log.events().slice(flushed) as EngineEvent[]
+    flushed = log.events().length
+    if (fresh.length && options.onEvents) options.onEvents(fresh)
+  }
+
+  const take = () => {
+    if (!vm) return
+    const r = vm.callGlobal('__nxtake')
+    if (r.ok && typeof r.value === 'string' && r.value !== '[]') ingest(JSON.parse(r.value) as Rec[])
+    deliver()
+  }
+
+  const hostError = (error: { name: string; message: string }) => {
+    take()
+    if (stop) return
+    emit('error', { name: error.name, message: error.message, uncaught: true }, lastStep ? { at: at(lastStep) } : {})
+    emit('stack', { frames: stack.map((f) => ({ fn: f.fn, call: f.call })) })
+    stack.length = 0
+    deliver()
+  }
+
+  const limitHit = () => {
+    take()
+    emit('limit.hit', { limit: stop ?? 'steps' }, lastStep ? { at: at(lastStep) } : {})
+    emit('stack', { frames: stack.map((f) => ({ fn: f.fn, call: f.call })) })
+    deliver()
+  }
+
+  /** Every microtask, one job at a time. */
+  const drain = () => {
+    while (vm && !stop && vm.hasPendingJob()) {
+      vm.callGlobal('__nxmark')
+      const r = vm.runJob()
+      if (!r.ok) {
+        if (stop) return
+        hostError(r.error)
+      }
+    }
+  }
+
+  /** The event loop: microtasks, then one task, until nothing is left or a limit stops it. */
+  const loop = () => {
+    drain()
+    while (vm && !stop) {
+      const r = vm.callGlobal('__nxtick')
+      if (!r.ok) {
+        if (stop) break
+        hostError(r.error)
+      } else if (r.value === 0) break
+      drain()
+    }
+    if (stop) limitHit()
+    else take()
+  }
+
+  const engine = {
+    async start(record: RunRecord) {
+      engine.stop()
+      log = eventLog(registry)
+      flushed = 0
+      stop = null
+      now = 0
+      action = 0
+      stack.length = 0
+      suspended.clear()
+      lastStep = null
+      const inputs = record.inputs as JsRunInputs
+      const module = inputs.module !== false
+      const maxSteps = Number(record.knobs.maxSteps ?? DEFAULTS.maxSteps)
+      const recorded = record.knobs.instrument !== false
+      maxMs = Number(record.knobs.maxMs ?? DEFAULTS.maxMs)
+
+      // Instrument every lesson file up front (one table for all of them).
+      table = []
+      const code: Record<string, string> = {}
+      for (const [name, src] of Object.entries(inputs.files)) {
+        if (!recorded) {
+          code[name] = src
+          continue
+        }
+        try {
+          const out = instrument(src, { file: name, module, base: table.length })
+          table.push(...out.table)
+          code[name] = out.code
+        } catch (e) {
+          const err = e as InstrumentError
+          emit('error', { name: 'SyntaxError', message: err.message, uncaught: true }, { at: { file: name, line: err.line ?? 1, col: err.col ?? 1 } })
+          deliver()
+          return
+        }
+      }
+
+      vm = await createVm({ memoryBytes: DEFAULTS.memoryBytes, stackBytes: DEFAULTS.stackBytes })
+      vm.defineFunction('__nxflush', (json) => {
+        ingest(JSON.parse(String(json)) as Rec[])
+        deliver()
+      })
+      vm.defineFunction('__nxlimit', (which) => {
+        stop = String(which)
+      })
+      vm.definePromiseState('__nxpstate')
+      const hostModules = inputs.hostModules ?? {}
+      vm.setModules(
+        (name) => (name in code ? code[name] : name in hostModules ? hostModules[name] : null),
+        (base, name) => resolveSpecifier(base, name),
+      )
+      started = wall()
+      vm.setInterrupt(() => {
+        if (stop) return true
+        if (wall() - started > maxMs) {
+          stop = 'time'
+          return true
+        }
+        return false
+      })
+      const pre = vm.evaluate(preludeSource({ seed: record.seed, maxSteps, startMs: DEFAULT_START_MS }), 'nexora:prelude', false)
+      if (!pre.ok) throw new Error(`jsrun prelude failed: ${pre.error.name}: ${pre.error.message}`)
+
+      if (inputs.setup) {
+        const s = vm.evaluate(inputs.setup, 'nexora:setup', false)
+        if (!s.ok) throw new Error(`jsrun setup failed: ${s.error.name}: ${s.error.message}`)
+      }
+      if (!(inputs.entry in code)) throw new Error(`jsrun: entry "${inputs.entry}" is not one of the files`)
+      const r = vm.evaluate(code[inputs.entry], inputs.entry, module)
+      if (!r.ok && !stop) hostError(r.error)
+      loop()
+    },
+
+    async act(a: unknown) {
+      const from = log.nextSeq()
+      action += 1
+      log.beginAction(action)
+      const act = a as { type?: string; module?: string; export?: string; args?: unknown[] }
+      if (!vm || stop) return log.since(from)
+      if (act.type !== 'call' || !act.module || !act.export) throw new Error('jsrun: an action is { type: "call", module, export, args }')
+      started = wall()
+      const r = vm.callGlobal('__nxcall', act.module, act.export, JSON.stringify(act.args ?? []))
+      if (!r.ok && !stop) hostError(r.error)
+      loop()
+      return log.since(from)
+    },
+
+    events: () => log.events(),
+
+    async replay(record: RunRecord) {
+      return runRecord(jsrun({ ...options, onEvents: undefined }), record)
+    },
+
+    stop() {
+      if (vm) {
+        vm.dispose()
+        vm = null
+      }
+    },
+
+    stopReason: () => stop,
+  }
+  return engine
+}
+
+export { JSRUN_VERSION as version }

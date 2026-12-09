@@ -1,6 +1,6 @@
 # P03 — jsrun: JavaScript with every step recorded
 
-**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p03-jsrun-<timestamp>`.
+**Status:** done (instrumentation, QuickJS host, Worker, event-order library, test262 subset with 0 differences, all in CI; `engines/jsrun/README.md`). **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p03-jsrun-<timestamp>`.
 **Pull request title:** `Engineering P03: jsrun: JavaScript with every step recorded`.
 
 ## Goal

@@ -18,6 +18,8 @@
     "nexus:check": "node scripts/validate-nexus.js",
     "engineering:check": "node scripts/engineering/check.mjs",
     "engineering:determinism": "node scripts/engineering/determinism.mjs",
+    "engineering:jsrun-browser": "node scripts/engineering/jsrun-browser.mjs",
+    "engineering:test262": "node scripts/engineering/test262.mjs",
     "scrape": "node src/scraper.js",
     "scrape:100": "node src/scraper.js --limit 100",
     "scrape:500": "node src/scraper.js --limit 500",
