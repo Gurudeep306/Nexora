@@ -39,6 +39,8 @@ export interface JsRunHandle {
   done: Promise<EngineEvent[]>
   /** runs an action (an exported function called as a new task); resolves when its events are in */
   act(action: unknown): Promise<EngineEvent[]>
+  /** every event received so far */
+  events(): readonly EngineEvent[]
   /** ends the Worker immediately */
   stop(): void
   record: RunRecord
@@ -61,7 +63,11 @@ function defaultWorker(): WorkerLike {
 
 export const JsRun = {
   start(options: JsRunStart, makeWorker: () => WorkerLike = defaultWorker): JsRunHandle {
-    const record = recordFor(options)
+    return JsRun.startRecord(recordFor(options), makeWorker)
+  },
+
+  /** Runs a full record (other engines, such as the Sandbox, build their own). */
+  startRecord(record: RunRecord, makeWorker: () => WorkerLike = defaultWorker): JsRunHandle {
     const worker = makeWorker()
     const all: EngineEvent[] = []
     const queue: EngineEvent[][] = []
@@ -98,6 +104,7 @@ export const JsRun = {
     return {
       record,
       done,
+      events: () => all,
       async *batches() {
         for (;;) {
           while (queue.length) yield queue.shift() as EngineEvent[]

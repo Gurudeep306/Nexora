@@ -75,7 +75,13 @@ The full API is `CONTRACTS.md` C4.
 **Events:** `http.request` (the full request as received), `route.match`,
 `mw.enter` / `mw.exit` (each middleware, with time), `handler.enter`,
 `code.line` (from jsrun), `db.*` (from the shop's store or NexoraDB),
-`http.response`, `error.thrown`, `error.handled`.
+`http.response`, `error.thrown`, `error.handled`. Each points at its cause
+(the request, the route match, the middleware's entry). The store's are
+`db.insert`, `db.get`, `db.list`, `db.update`, `db.remove` and `db.set`, and
+`http.response` carries the exact bytes. Each request is one jsrun action
+with its own step budget. A handler that runs past it is stopped: the
+request gets a 503 with no body, and `limit.hit` says why. `setFile`
+restarts the server, with empty stores, as a real restart does.
 
 **One framework, two places.** The framework is plain JavaScript with no
 browser-only or engine-only parts, so the same file runs inside jsrun (for
@@ -102,6 +108,12 @@ the lab server's real shop in a new tab instead (`TECH.md`, §2).
 routes; the same shop code giving the same responses when run on the lab
 server under real Node (so the Sandbox never teaches something Node wouldn't
 do); a runaway handler stopped by the step limit.
+
+Built in P04 (`client/src/engineering/engines/sandbox/`, with its README).
+Every fixture app answers the same, byte for byte, in the Sandbox, in plain
+Node, and in Chromium, Firefox and WebKit through jsrun's Worker. The
+framework does its own UTF-8, decoding exactly as the WHATWG Encoding
+Standard does, because QuickJS has no `TextEncoder` or `URL`.
 
 **Label:** Live.
 

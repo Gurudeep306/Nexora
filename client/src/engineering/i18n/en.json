@@ -48,5 +48,19 @@
   "eng.event.task.run": "The next task runs",
   "eng.event.console": "Prints: {text}",
   "eng.event.error": "{name}: {message}",
-  "eng.event.limit.hit": "Stopped: the {limit} limit was reached"
+  "eng.event.limit.hit": "Stopped: the {limit} limit was reached",
+  "eng.event.http.request": "The server receives {method} {path}",
+  "eng.event.route.match": "The request matches the route {route}",
+  "eng.event.mw.enter": "Middleware {name} runs",
+  "eng.event.mw.exit": "Middleware {name} passes the request on",
+  "eng.event.handler.enter": "The handler for {route} runs",
+  "eng.event.http.response": "The server answers {status, number} {reason}",
+  "eng.event.error.thrown": "{name} thrown: {message}",
+  "eng.event.error.handled": "The error handler {name} takes the error",
+  "eng.event.db.insert": "A row is added to {store} with id {id}",
+  "eng.event.db.get": "The server looks up {id} in {store}",
+  "eng.event.db.list": "The server reads all {count, number} rows of {store}",
+  "eng.event.db.update": "Row {id} of {store} is changed",
+  "eng.event.db.remove": "Row {id} of {store} is removed",
+  "eng.event.db.set": "{store} keeps a row under the key {key}"
 }

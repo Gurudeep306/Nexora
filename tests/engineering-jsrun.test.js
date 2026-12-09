@@ -134,8 +134,11 @@ test('limits stop runaway code: steps, an endless interval, time, and deep recur
   const hit = loop.find((x) => x.kind === 'limit.hit');
   assert.equal(hit.data.limit, 'steps');
   assert.ok(loop.filter((x) => x.kind === 'code.line').length <= 5001);
-  // a learner's try/catch cannot swallow the stop
-  const caught = await run("try { for (;;) {} } catch (e) { console.log('caught') }\n", { knobs: { maxMs: 200 } });
+  // an empty endless loop still counts steps, so the step limit stops it deterministically
+  const empty = await run('for (;;) {}\n', { knobs: { maxSteps: 3000 } });
+  assert.equal(empty.find((x) => x.kind === 'limit.hit').data.limit, 'steps');
+  // with no step limit to speak of, the time limit stops it; a learner's try/catch cannot swallow the stop
+  const caught = await run("try { for (;;) {} } catch (e) { console.log('caught') }\n", { knobs: { maxMs: 200, maxSteps: 1e12 } });
   assert.equal(caught.find((x) => x.kind === 'limit.hit').data.limit, 'time');
   assert.deepEqual(printed(caught), []);
   const forever = await run('setInterval(() => { let x = 1 }, 1)\n', { knobs: { maxSteps: 2000 } });

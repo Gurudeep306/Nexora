@@ -176,6 +176,18 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
     return out
   }
 
+  /**
+   * A loop body that has no statement of its own (`for (;;) {}`, `while (x);`) still counts a step
+   * each time round, so an endless empty loop meets the step limit. It is written as a block-scoped
+   * declaration, whose completion value is empty: a loop's completion value stays what it was.
+   */
+  const loopTick = (loop: EsNode, body: EsNode | null): EsNode | null => {
+    const empty = !body || body.type === 'EmptyStatement' || (body.type === 'BlockStatement' && body.body.length === 0)
+    if (!empty) return body
+    const tick: EsNode = { ...P, type: 'VariableDeclaration', kind: 'let', declarations: [{ ...P, type: 'VariableDeclarator', id: ident('__nxt'), init: call('__nxs', [num(add({ kind: 'stmt', node: loop.type }, loop))]) }] }
+    return block([tick])
+  }
+
   /** A single-statement body (if, loops, with): wrapped in a block with its step. */
   const single = (s: EsNode | null, ctx: Ctx, wrapFunctions: boolean): EsNode | null => {
     if (!s) return s
@@ -230,10 +242,10 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
         // Never wrap the labelled statement itself: `continue label` must still name a loop.
         return { ...n, body: LOOPS.has(n.body.type) ? visit(n.body, ctx) : single(n.body, ctx, false) }
       case 'ForStatement':
-        return { ...n, init: n.init && visit(n.init, ctx), test: n.test && visit(n.test, ctx), update: n.update && visit(n.update, ctx), body: single(n.body, ctx, true) }
+        return { ...n, init: n.init && visit(n.init, ctx), test: n.test && visit(n.test, ctx), update: n.update && visit(n.update, ctx), body: loopTick(n, single(n.body, ctx, true)) }
       case 'ForInStatement':
       case 'ForOfStatement': {
-        const body = single(n.body, ctx, true)
+        const body = loopTick(n, single(n.body, ctx, true))
         // A fresh binding per iteration (for (const x of xs)) is read safely at the top of the body.
         if (n.left.type === 'VariableDeclaration' && !(ctx.inWith && n.left.kind === 'var') && body?.type === 'BlockStatement') {
           const names = n.left.declarations.flatMap((d: EsNode) => boundNames(d.id))
@@ -242,9 +254,9 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
         return { ...n, left: n.left.type === 'VariableDeclaration' ? n.left : visit(n.left, ctx), right: visit(n.right, ctx), body }
       }
       case 'WhileStatement':
-        return { ...n, test: visit(n.test, ctx), body: single(n.body, ctx, true) }
+        return { ...n, test: visit(n.test, ctx), body: loopTick(n, single(n.body, ctx, true)) }
       case 'DoWhileStatement':
-        return { ...n, body: single(n.body, ctx, true), test: visit(n.test, ctx) }
+        return { ...n, body: loopTick(n, single(n.body, ctx, true)), test: visit(n.test, ctx) }
       case 'VariableDeclaration':
         return {
           ...n,

@@ -159,6 +159,11 @@ def('__nxtick', function () {
   return 1;
 });
 def('__nxmark', function () { push(['mr']); });
+// Host modules (nexora:server…) report their own registered events: kind, data as JSON, and the
+// kind of the earlier event that caused it ('' for none).
+def('__nxk', function (kind, json, cause) { push(['k', String(kind), String(json), String(cause || '')]); });
+// Each action may get the full step budget again (a server answering many requests).
+def('__nxbudget', function () { steps = 0; });
 def('__nxtake', function () { var s = JSON.stringify(buf); buf = []; return s; });
 def('__nxnow', function () { return now; });
 def('__nxcall', function (spec, name, argsJson) {

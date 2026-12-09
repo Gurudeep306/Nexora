@@ -31,6 +31,10 @@ source ──► core/instrument.ts ──► QuickJS (WebAssembly, plain build)
      recorder's names would go through the object. `with` is legacy and
      sloppy-mode only.
    - **Names starting with `__nx` are reserved**, and refused in learner code.
+   - **A loop body with no statement of its own** (`for (;;) {}`) still
+     counts a step each time round, so an endless empty loop meets the step
+     limit. It is a block-scoped declaration, so the loop's completion value
+     doesn't change.
 2. **The prelude** (`prelude.ts`) runs inside QuickJS before the learner's
    code. It holds the recorder and an array of compact records, handed to the
    host every 2,048 records and at the end of each turn. It also provides:
@@ -123,7 +127,13 @@ WebAssembly module is reloaded for the next run.
   (P44 adds `obj.create`, `obj.field` and `thread.switch` this way.)
 - **A host module** (`nexora:server`, P04): pass its source in
   `inputs.hostModules`. It runs unrecorded, and learner code imports it by
-  name.
+  name. It reports its own registered events with
+  `globalThis.__nxk(kind, JSON.stringify(data), causeKind)`. The host checks
+  the kind and the data's shape, and points the event's cause at the latest
+  event of `causeKind`.
+- **One budget per action**: the knob `budgetPerAction: true` gives each
+  action the full step budget again (the Sandbox uses it: one request, one
+  budget).
 - **A new instrumentation rule**: add it in `core/instrument.ts`. The whole
   test262 subset (`tests/engineering-jsrun-test262.test.js`) must still show
   0 differences.
