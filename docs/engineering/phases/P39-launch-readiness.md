@@ -39,6 +39,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 1. Publish large static files to our Cloudflare Pages project on each release; the site loads them from there with the VM copy as fallback; owner's one-time Cloudflare steps written click by click.
 2. Run the lab as a separate service with a memory cap and per-endpoint concurrency limits.
+2b. The lab judge (`RISKS.md` R46) runs in that same limited service; the load tests include a burst of lab submissions (the queue stays fair and the site stays fast).
 3. Load-test the hub, the live probes and X-ray with autocannon at launch-like traffic on a copy of the server; fix what breaks.
 4. Rehearse each failure in `REVIEW-PERSPECTIVES.md` §13 and check the learner sees what the table says.
 5. Write the launch-day checklist: what to watch, how to switch heavy features to fallbacks, who to tell.

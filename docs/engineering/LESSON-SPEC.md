@@ -236,6 +236,13 @@ Fails the build when any of these is false:
    one view; no step's highlighted code slice is longer than 12 lines (6 in
    Module 15), though the whole file stays in the Code pane;
    every code line shown is linked to the part of the picture it changes.
+13. University bar (`UNIVERSITY.md` §2): every lesson has a `deeper` part
+   with its formal model, at least one primary source and two to four
+   problems, each with an automatic check or a model answer; every module
+   has a lab with hidden tests.
+14. Coverage (`UNIVERSITY.md` §3): every unit in
+   `content/engineering/coverage.json` names the lessons that teach it or a
+   reason it is out of scope, and every lesson it names exists.
 
 ## 7. The authoring workflow (how each lesson is made)
 
@@ -281,6 +288,13 @@ Fails the build when any of these is false:
       0 axe violations.
 - [ ] Every view passes `VISUALS.md` §6: geometry, mid-transition and
       stability tests, approved screenshots, smoothness on the phone profile.
+- [ ] **University bar** (`UNIVERSITY.md`): the "Go deeper" layer is as
+      deep as the module's benchmark course takes the topic (the reviewer
+      checks it against that course's topic list), and its problems pass
+      their checks.
+- [ ] **Diagram review** (`VISUALS.md` §7.5): every new diagram scored 4 or
+      more on correct, clear, beautiful, accessible and alive; the lesson
+      opens with its showcase (§7.6).
 - [ ] **Picture first** (`VISUALS.md` §7): the lesson can be followed from
       its pictures alone with the Code pane closed; every part is drawn
       with its designed illustration, never a plain box.

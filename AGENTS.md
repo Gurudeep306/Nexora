@@ -639,12 +639,14 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   `docs/engineering/`. Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in
-     `docs/engineering/phases/` (P00–P43). Before starting a phase, check the open pull requests so two sessions never build the same phase. Work is done one phase per pull
+     `docs/engineering/phases/` (P00–P46). Before starting a phase, check the open pull requests so two sessions never build the same phase. Work is done one phase per pull
      request, exactly as the phase file says; mark it in the status table in
      `phases/README.md`.
   2. Builds only against the shared shapes in `docs/engineering/CONTRACTS.md`
      (C1–C8). Changing a contract is its own pull request, first.
-  3. Follows `LESSON-SPEC.md` for lessons, `VISUALS.md` and `UX.md` for
+  3. Holds every module to `UNIVERSITY.md` (a benchmark university course
+     per module, a "Go deeper" layer in every lesson, a lab per module).
+     Follows `LESSON-SPEC.md` for lessons, `VISUALS.md` and `UX.md` for
      screens, `RISKS.md` for the known risks, and `BUILD-PLAN.md` for pull
      request rules.
   4. Keeps the plan true: a change in behaviour updates the plan file that

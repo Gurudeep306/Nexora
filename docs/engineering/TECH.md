@@ -199,3 +199,12 @@ app's web views (WebKit on Mac, WebView2 on Windows) in phase P00 (spikes S2 and
      language the project uses.
 6. Licences at the pinned versions (S10): **settled 2026-12-08**, read from
    each package's own licence file; see §4 and §4b.
+7. Stripping TypeScript types for Module 13 (S12, `RISKS.md` R45): **open**;
+   candidates are TypeScript's own `transpileModule`, sucrase and
+   esbuild-wasm; the chosen one keeps line numbers unchanged and is added to
+   §4 with its licence. Also add the tree-sitter Java grammar (and C++ when
+   needed) to §4 at its pinned version and licence.
+8. Accessibility checks for lesson 08-08: **open, decided in P21** with
+   their licences read at the source (candidates: axe-core, MPL-2.0, used
+   unmodified; dom-accessibility-api, MIT, for the names and roles a screen
+   reader hears).

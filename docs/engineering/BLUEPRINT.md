@@ -76,7 +76,8 @@ on NexoraGuru; it does not certify who did it.
    code second** (`VISUALS.md` §7): every idea is seen working before any
    code appears; code comes in short slices tied to the picture, and the
    pictures are designed illustrations of each part's insides, never just
-   boxes and lines.
+   boxes and lines. **As deep as a top university course** (`UNIVERSITY.md`):
+   every lesson has a "Go deeper" layer and every module a lab.
 3. **Real, and honest about what is real.** Each view is labelled with one of:
    - **Live:** really running in your browser or on our lab server.
    - **Recorded:** real traffic, recorded and replayed by our engine, used
