@@ -182,5 +182,17 @@
   "eng.event.db.checkpoint": "Checkpoint: every changed page is written to disk (log up to {lsn})",
   "eng.event.db.vacuum": "VACUUM frees {removed} old row version(s) in {rel}",
   "eng.event.db.crash": "The server crashes: everything in memory is lost",
-  "eng.event.db.recover": "Recovery replays {replayed} log record(s) from the last checkpoint"
+  "eng.event.db.recover": "Recovery replays {replayed} log record(s) from the last checkpoint",
+  "eng.event.sim.span": "Request {id} from {client}: {status} after {attempts} attempt(s)",
+  "eng.event.sim.sample": "{part}: {queue} waiting, {busy} busy",
+  "eng.event.sim.failure": "Failure injected: {kind}",
+  "eng.event.sim.report": "The run ends: {ok} of {requests} requests succeeded",
+  "eng.event.raft.role": "Node {node} becomes {role} in term {term}",
+  "eng.event.raft.vote": "Node {from} {granted, select, true {votes for} other {refuses to vote for}} node {to} in term {term}",
+  "eng.event.raft.commit": "Leader {node} commits up to entry {index} (term {term})",
+  "eng.event.raft.submit": "A client's command goes to leader {node} as entry {index}",
+  "eng.event.raft.dropped": "No leader is reachable: the command is not accepted",
+  "eng.event.raft.down": "Node {node} crashes",
+  "eng.event.raft.up": "Node {node} restarts with its term, vote and log from disk",
+  "eng.event.raft.report": "The run ends: {committed} entries committed"
 }

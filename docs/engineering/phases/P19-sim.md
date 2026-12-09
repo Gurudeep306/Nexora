@@ -1,6 +1,6 @@
 # P19 — sim: the scale and failure simulator, with Raft
 
-**Status:** in progress. **Branch:** `claude/eng-p19-sim-<timestamp>`.
+**Status:** done ([Gurudeep306/Nexora#355](https://github.com/Gurudeep306/Nexora/pull/355)). **Branch:** `claude/eng-p19-sim-<timestamp>`.
 **Pull request title:** `Engineering P19: sim: the scale and failure simulator, with Raft`.
 
 ## Goal
