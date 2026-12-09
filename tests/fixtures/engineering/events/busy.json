@@ -1,6 +1,39 @@
 {
  "about": "Three requests at the same time on the fixture shop (the cart, the stylesheet and the failing route), after opening the cart. Recorded from the real Browser model and Sandbox by scripts/engineering/views-fixtures.mjs.",
  "label": "Recorded",
+ "record": {
+  "engine": "browser",
+  "engineVersion": "1.0.0",
+  "seed": 1,
+  "inputs": {
+   "files": [
+    "server.js"
+   ],
+   "entry": "server.js",
+   "host": "shop.example"
+  },
+  "knobs": {},
+  "actions": [
+   {
+    "type": "navigate",
+    "url": "https://shop.example/cart"
+   },
+   [
+    {
+     "type": "fetch",
+     "url": "https://shop.example/cart"
+    },
+    {
+     "type": "fetch",
+     "url": "https://shop.example/style.css"
+    },
+    {
+     "type": "fetch",
+     "url": "https://shop.example/broken"
+    }
+   ]
+  ]
+ },
  "files": {
   "server.js": "// The views' fixture shop (P06): the pilot lesson's story (pay, refresh, the\n// browser asks first, resend: two orders), with middleware, a session\n// cookie, a cached stylesheet and a route that fails.\nimport { server, store } from 'nexora:server'\n\nconst app = server()\nconst orders = store('orders')\n\nfunction logRequest(req, res, next) {\n  next()\n}\n\nfunction session(req, res, next) {\n  if (!req.cookies.sid) res.cookie('sid', 'a1', { httpOnly: true, sameSite: 'Lax', path: '/' })\n  next()\n}\n\napp.use(logRequest)\napp.use(session)\n\napp.get('/cart', (req, res) => {\n  res.send('<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>')\n})\n\napp.post('/orders', function placeOrder(req, res) {\n  const order = orders.insert({ item: req.body.item, price: Number(req.body.price) })\n  res.send(`<title>Thank you</title><h1>Thank you</h1><p>Order ${order.id}: ${order.item}</p>`)\n})\n\napp.get('/style.css', (req, res) => {\n  res.header('Content-Type', 'text/css')\n  res.header('Cache-Control', 'max-age=60')\n  res.send('h1 { font-size: 2rem }')\n})\n\napp.get('/broken', function report(req, res) {\n  throw new Error('the report is not ready')\n})\n\nexport default app\n"
  },
@@ -412,7 +445,10 @@
     ],
     "body": ""
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 2
+   }
   },
   {
    "seq": 21,
@@ -787,7 +823,10 @@
     "body": "<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 35
+   }
   },
   {
    "seq": 44,
@@ -1180,7 +1219,10 @@
     ],
     "body": ""
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 51
+   }
   },
   {
    "seq": 65,
@@ -1602,7 +1644,10 @@
     ],
     "body": ""
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 54
+   }
   },
   {
    "seq": 93,
@@ -2060,7 +2105,10 @@
     ],
     "body": ""
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 57
+   }
   },
   {
    "seq": 123,
@@ -2425,7 +2473,10 @@
     "body": "<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 78
+   }
   },
   {
    "seq": 146,
@@ -2452,7 +2503,10 @@
     "body": "h1 { font-size: 2rem }",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 108
+   }
   },
   {
    "seq": 147,
@@ -2475,7 +2529,10 @@
     "body": "Internal Server Error",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 138
+   }
   },
   {
    "seq": 148,

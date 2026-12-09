@@ -7,7 +7,11 @@
   phone width and in the pseudo-language. The owner approves the parts and
   the first diagram of each kind here (VISUALS.md §7.2, §7.5).
 
-  Each section has its own address (?section=stage|states|parts|diagrams) so
+  P07 adds the Why chain, time travel, two worlds and the what-if knobs
+  (docs/engineering/phases/P07-why-time.md); the knobs play the story again
+  with the real engines in this page.
+
+  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs) so
   it can be reviewed and photographed on its own; ?mode=light|dark shows one
   mode only (the axe pass uses it).
 */
@@ -23,19 +27,42 @@ import { Stage, type ViewId } from '@/engineering/views/Stage'
 import { DiagramStage } from '@/engineering/views/diagrams/DiagramStage'
 import { SAMPLES, DIAGRAM_KINDS } from '@/engineering/views/diagrams/diagrams'
 import { PartIcon, PART_KINDS, PART_LOADS } from '@/motion/parts'
+import { TwoWorlds } from '@/engineering/views/time/TwoWorlds'
+import { KnobLab } from '@/engineering/views/knobs/KnobLab'
+import { STORY_KNOBS } from '@/engineering/views/knobs/knobs'
+import { playStory, type StoryRecord, type StoryRun } from '@/engineering/views/time/story'
+import { Sandbox } from '@/engineering/engines/sandbox/engine'
 import pilotRun from '../../../../../tests/fixtures/engineering/events/pilot.json'
 import busyRun from '../../../../../tests/fixtures/engineering/events/busy.json'
+import noResendRun from '../../../../../tests/fixtures/engineering/events/pilot-no-resend.json'
+import slowRun from '../../../../../tests/fixtures/engineering/events/pilot-slow.json'
 import './gallery.css'
 
 interface Run {
   files: Record<string, string>
   steps: { from: number; to: number }[]
   events: EngineEvent[]
+  /** the record that plays it again (its files by name; the contents are in `files`) */
+  record: Omit<StoryRecord, 'inputs'> & { inputs: { files: string[]; entry: string; host: string } }
 }
 const pilot = pilotRun as unknown as Run
 const busy = busyRun as unknown as Run
+const noResend = noResendRun as unknown as Run
+const slow = slowRun as unknown as Run
+
+/** A stored run's record with its files filled in, ready to play again. */
+function recordOf(r: Run): StoryRecord {
+  return { ...r.record, inputs: { ...r.record.inputs, files: r.files } } as StoryRecord
+}
+/** The fixture's second site: answers with no CORS headers, so the page's fetch to it is blocked. */
+const api = async () => ({ status: 200, headers: [['Content-Type', 'application/json']] as [string, string][], body: new TextEncoder().encode('{"price":499}') })
+/** Play a story here, with the real Browser model and the Sandbox (its code runs in a worker). */
+const playHere = (record: StoryRecord): Promise<StoryRun> => playStory(record, { sandbox: (o) => Sandbox.app(o), sites: { 'api.example': api } })
+/** The reload question and the error, by what they are (the fixture can be recorded again). */
+const seqOf = (r: Run, kind: string) => r.events.find((e) => e.kind === kind)?.seq ?? 0
+const stepOfSeq = (r: Run, seq: number) => Math.max(0, r.steps.findIndex((s) => seq >= s.from && seq <= s.to))
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams'] as const
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs'] as const
 /** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
 const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
@@ -181,13 +208,117 @@ function DiagramsSection({ only }: { only: 'light' | 'dark' | null }) {
   )
 }
 
+function WhySection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const ask = seqOf(pilot, 'reload.confirm')
+  const thrown = seqOf(pilot, 'error.thrown')
+  const common = { events: pilot.events, steps: pilot.steps, provenance: 'Recorded' as const, files: pilot.files, file: 'server.js', views: VIEWS }
+  return (
+    <>
+      <p className="eg-note">{t('eng.ui.gallery.why-intro')}</p>
+      <Case title={t('eng.ui.gallery.why')}>
+        <Modes only={only} label={t('eng.ui.gallery.why')}>
+          {(label) => <Stage label={label} {...common} lang="en" layout={WIDE} initialStep={stepOfSeq(pilot, ask)} initialSelected={ask} initialWhy />}
+        </Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.why')} · ${t('eng.ui.gallery.error')}`}>
+        <Modes only={only} label={`${t('eng.ui.gallery.why')} · ${t('eng.ui.gallery.error')}`}>
+          {(label) => <Stage label={label} {...common} lang="en" layout={WIDE} initialStep={stepOfSeq(pilot, thrown)} initialSelected={thrown} initialWhy />}
+        </Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.why')} · ${t('eng.ui.gallery.pseudo')}`}>
+        <Modes only={only} label={`${t('eng.ui.gallery.why')} · ${t('eng.ui.gallery.pseudo')}`}>
+          {(label) => <Stage label={label} {...common} lang="pseudo" layout={WIDE} initialStep={stepOfSeq(pilot, thrown)} initialSelected={thrown} initialWhy />}
+        </Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.why')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.why')} · ${t('eng.ui.gallery.phone')}`}>
+          {(label) => <Stage label={label} {...common} lang="en" layout="phone" initialStep={stepOfSeq(pilot, ask)} initialSelected={ask} />}
+        </Modes>
+      </Case>
+    </>
+  )
+}
+
+function TimeSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  return (
+    <>
+      <Case title={t('eng.ui.gallery.time')}>
+        <Modes only={only} label={t('eng.ui.gallery.time')}>
+          {(label) => <Stage label={label} events={slow.events} steps={slow.steps} views={['wire', 'browser']} provenance="Recorded" lang="en" layout={WIDE} initialStep={4} />}
+        </Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.time')} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.time')} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>
+          {(label) => <Stage label={label} events={pilot.events} steps={pilot.steps} views={['wire', 'browser']} provenance="Recorded" lang="pseudo" layout="phone" initialStep={4} />}
+        </Modes>
+      </Case>
+    </>
+  )
+}
+
+function WorldsSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const pt = translator('pseudo')
+  const resend = t('eng.ui.gallery.worlds-resend')
+  const slower = t('eng.ui.gallery.worlds-slow')
+  return (
+    <>
+      <Case title={resend}>
+        <Modes only={only} label={resend}>
+          {(label) => <TwoWorlds label={label} a={pilot} b={noResend} labelA={t('eng.ui.browser.resend')} labelB={t('eng.ui.browser.cancel')} view="wire" lang="en" />}
+        </Modes>
+      </Case>
+      <Case title={slower}>
+        <Modes only={only} label={slower}>
+          {(label) => <TwoWorlds label={label} a={pilot} b={slow} labelA={t('eng.ui.time.at', { ms: 20 })} labelB={t('eng.ui.time.at', { ms: 300 })} view="browser" lang="en" />}
+        </Modes>
+      </Case>
+      <Case title={`${resend} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${resend} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>
+          {(label) => <TwoWorlds label={label} a={pilot} b={noResend} labelA={pt('eng.ui.browser.resend')} labelB={pt('eng.ui.browser.cancel')} view="wire" lang="pseudo" />}
+        </Modes>
+      </Case>
+    </>
+  )
+}
+
+function KnobsSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const record = useMemo(() => recordOf(pilot), [])
+  return (
+    <>
+      <Case title={t('eng.ui.gallery.knobs')}>
+        <Modes only={only} label={t('eng.ui.gallery.knobs')}>
+          {(label) => <KnobLab label={label} record={record} first={pilot} knobs={STORY_KNOBS} run={playHere} views={['wire', 'browser']} compareView="wire" lang="en" layout={WIDE} initialStep={1} />}
+        </Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.knobs')} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.knobs')} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>
+          {(label) => <KnobLab label={label} record={record} first={pilot} knobs={STORY_KNOBS} run={playHere} views={['wire', 'browser']} compareView="wire" lang="pseudo" layout="phone" initialStep={1} />}
+        </Modes>
+      </Case>
+    </>
+  )
+}
+
 export default function EngineeringGalleryPage() {
   const [params] = useSearchParams()
   const t = translator('en')
   const section = (SECTIONS as readonly string[]).includes(params.get('section') ?? '') ? (params.get('section') as Section) : 'stage'
   const m = params.get('mode')
   const only = m === 'light' || m === 'dark' ? m : null
-  const names: Record<Section, string> = { stage: t('eng.ui.gallery.stage'), states: t('eng.ui.gallery.states'), parts: t('eng.ui.gallery.parts'), diagrams: t('eng.ui.gallery.diagrams') }
+  const names: Record<Section, string> = {
+    stage: t('eng.ui.gallery.stage'),
+    states: t('eng.ui.gallery.states'),
+    parts: t('eng.ui.gallery.parts'),
+    diagrams: t('eng.ui.gallery.diagrams'),
+    why: t('eng.ui.gallery.why'),
+    time: t('eng.ui.gallery.time'),
+    worlds: t('eng.ui.gallery.worlds'),
+    knobs: t('eng.ui.gallery.knobs'),
+  }
   return (
     <div className="eg">
       <PageHeader title={t('eng.ui.gallery.title')} subtitle={t('eng.ui.gallery.intro')} />
@@ -204,6 +335,10 @@ export default function EngineeringGalleryPage() {
         {section === 'states' && <StatesSection only={only} />}
         {section === 'parts' && <PartsSection only={only} />}
         {section === 'diagrams' && <DiagramsSection only={only} />}
+        {section === 'why' && <WhySection only={only} />}
+        {section === 'time' && <TimeSection only={only} />}
+        {section === 'worlds' && <WorldsSection only={only} />}
+        {section === 'knobs' && <KnobsSection only={only} />}
       </section>
     </div>
   )

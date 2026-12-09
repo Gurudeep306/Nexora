@@ -1,6 +1,56 @@
 {
  "about": "The pilot story on the fixture shop: open the cart, pay, refresh (the browser asks first), resend (a second order), a cached stylesheet, a fetch blocked by CORS, a route that fails. Recorded from the real Browser model and Sandbox by scripts/engineering/views-fixtures.mjs.",
  "label": "Recorded",
+ "record": {
+  "engine": "browser",
+  "engineVersion": "1.0.0",
+  "seed": 1,
+  "inputs": {
+   "files": [
+    "server.js"
+   ],
+   "entry": "server.js",
+   "host": "shop.example"
+  },
+  "knobs": {},
+  "actions": [
+   {
+    "type": "navigate",
+    "url": "https://shop.example/cart"
+   },
+   {
+    "type": "submit",
+    "selector": "#pay"
+   },
+   {
+    "type": "reload"
+   },
+   {
+    "type": "answer",
+    "resend": true
+   },
+   {
+    "type": "navigate",
+    "url": "https://shop.example/style.css"
+   },
+   {
+    "type": "navigate",
+    "url": "https://shop.example/style.css"
+   },
+   {
+    "type": "navigate",
+    "url": "https://shop.example/cart"
+   },
+   {
+    "type": "fetch",
+    "url": "https://api.example/price"
+   },
+   {
+    "type": "navigate",
+    "url": "https://shop.example/broken"
+   }
+  ]
+ },
  "files": {
   "server.js": "// The views' fixture shop (P06): the pilot lesson's story (pay, refresh, the\n// browser asks first, resend: two orders), with middleware, a session\n// cookie, a cached stylesheet and a route that fails.\nimport { server, store } from 'nexora:server'\n\nconst app = server()\nconst orders = store('orders')\n\nfunction logRequest(req, res, next) {\n  next()\n}\n\nfunction session(req, res, next) {\n  if (!req.cookies.sid) res.cookie('sid', 'a1', { httpOnly: true, sameSite: 'Lax', path: '/' })\n  next()\n}\n\napp.use(logRequest)\napp.use(session)\n\napp.get('/cart', (req, res) => {\n  res.send('<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>')\n})\n\napp.post('/orders', function placeOrder(req, res) {\n  const order = orders.insert({ item: req.body.item, price: Number(req.body.price) })\n  res.send(`<title>Thank you</title><h1>Thank you</h1><p>Order ${order.id}: ${order.item}</p>`)\n})\n\napp.get('/style.css', (req, res) => {\n  res.header('Content-Type', 'text/css')\n  res.header('Cache-Control', 'max-age=60')\n  res.send('h1 { font-size: 2rem }')\n})\n\napp.get('/broken', function report(req, res) {\n  throw new Error('the report is not ready')\n})\n\nexport default app\n"
  },
@@ -440,7 +490,10 @@
     ],
     "body": ""
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 2
+   }
   },
   {
    "seq": 21,
@@ -815,7 +868,10 @@
     "body": "<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 35
+   }
   },
   {
    "seq": 44,
@@ -1128,7 +1184,10 @@
     ],
     "body": "item=book&price=499"
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 52
+   }
   },
   {
    "seq": 60,
@@ -1538,7 +1597,10 @@
     "body": "<title>Thank you</title><h1>Thank you</h1><p>Order 1: book</p>",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 76
+   }
   },
   {
    "seq": 85,
@@ -1797,7 +1859,10 @@
     ],
     "body": "item=book&price=499"
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 92
+   }
   },
   {
    "seq": 100,
@@ -2207,7 +2272,10 @@
     "body": "<title>Thank you</title><h1>Thank you</h1><p>Order 2: book</p>",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 116
+   }
   },
   {
    "seq": 125,
@@ -2422,7 +2490,10 @@
     ],
     "body": ""
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 130
+   }
   },
   {
    "seq": 138,
@@ -2813,7 +2884,10 @@
     "body": "h1 { font-size: 2rem }",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 153
+   }
   },
   {
    "seq": 162,
@@ -3130,7 +3204,10 @@
     ],
     "body": ""
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 173
+   }
   },
   {
    "seq": 181,
@@ -3481,7 +3558,10 @@
     "body": "<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 194
+   }
   },
   {
    "seq": 203,
@@ -3638,7 +3718,10 @@
     "body": "{\"price\":499}",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 209
+   }
   },
   {
    "seq": 211,
@@ -3868,7 +3951,10 @@
     ],
     "body": ""
    },
-   "engine": "sandbox"
+   "engine": "sandbox",
+   "cause": {
+    "event": 217
+   }
   },
   {
    "seq": 225,
@@ -4233,7 +4319,10 @@
     "body": "Internal Server Error",
     "site": true
    },
-   "engine": "browser"
+   "engine": "browser",
+   "cause": {
+    "event": 240
+   }
   },
   {
    "seq": 248,

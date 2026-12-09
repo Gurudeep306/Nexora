@@ -895,6 +895,34 @@ site keeps its labels clear in both languages.
 - The Sandbox may later put a place (`at`) on `error.thrown`; the Code pane
   already prefers it when present.
 
+## R48. Why chains are only as deep as the engines' causes (P07 findings) — watch
+
+**Findings (P07, 2026-12-09).** On the pilot run, every event's Why chain
+ends at a code line, a sourced rule or the learner's action (tested), but
+the chains are shorter than they could be:
+- **The browser's own steps are not linked to each other.** `request.build`,
+  `http.send`, `history.push` and `page.load` carry no `cause`, so their
+  chain goes straight to "You did this (action n)". True, but it skips the
+  middle (the form's method, the address typed).
+- **The server's response has no place.** `http.response` points to the
+  request, not to the handler line that sent it (`res.send`).
+- **Most event-loop events have no cause** (`microtask.run`,
+  `task.queue`), so they also end at the action.
+- The ending at the learner's action replaces UX.md §3's "ends at a line
+  or a rule": an event a person started has no line of code, and saying so
+  is the honest answer.
+
+**Decision.**
+- The Why chain never invents a link; it shows what the engines recorded
+  and ends at the action otherwise.
+- Engine phases that touch these events add the causes as they go: the
+  Browser model links each step of a navigation to the one before and the
+  form or address behind it; the Sandbox puts `at` on `http.response` and
+  `error.thrown`; jsrun links `microtask.run` to its `microtask.queue`. Each
+  is checked by `tests/engineering-why.test.js` (the chains only grow).
+- The pilot lesson (P12) checks that every event its story steps point at
+  has a chain with at least one link before the action.
+
 ---
 
 <!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->

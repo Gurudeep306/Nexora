@@ -76,6 +76,12 @@ Why did the browser ask before resending?
 
 Each link has "show", which moves the stage to that event or line.
 
+A chain ends at a line of code, a rule with its source, or, when the engines
+recorded nothing earlier, the learner's own action ("You did this", with
+"show"); it never invents a link (`RISKS.md` R48). "Show" moves the stage but
+keeps the question open. With no event selected, "Why?" asks about the last
+event of the step on screen.
+
 ## 4. The Project map
 
 Files as solid boxes grouped into layer bands, imports as quiet lines, the

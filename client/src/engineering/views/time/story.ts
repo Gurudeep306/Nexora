@@ -1,0 +1,105 @@
+/*
+  A lesson's story as a record that can be played again (FEATURES.md B2–B3,
+  CONTRACTS.md C2): the Browser model drives a site served by the Sandbox,
+  and both engines' events are merged into one run (merge.ts). The same
+  record always gives the same run, so:
+
+  - the time scrubber can trust that the run up to step n is exactly what
+    playing the first n actions gives (tests/engineering-why.test.js checks
+    it on every fixture);
+  - a knob (FEATURES.md B3) is a change to `knobs` and a new play of the same
+    record, same seed, so the only change on screen is the knob's;
+  - two worlds (B2) are two records that differ in one thing.
+
+  Pure of React. The Sandbox is passed in (`deps.sandbox`) because the
+  browser loads its framework with Vite and node reads it from disk.
+*/
+import type { EngineEvent, RunRecord, SiteHandler } from '../../contracts.ts'
+import type { SandboxApp, SandboxOptions } from '../../engines/sandbox/engine.ts'
+import { nexoraBrowser, BROWSER_VERSION, type BrowserAction } from '../../engines/browser/core/browser.ts'
+import { merger, stepsByAction } from '../merge.ts'
+import type { StepRange } from '../run.ts'
+
+/** One step of a story: a browser action, or several started together. */
+export type StoryAction = BrowserAction | BrowserAction[]
+
+/** What a story plays on: the lesson's server files and which host they answer. */
+export interface StoryInputs {
+  /** the app's files and entry, run by the Sandbox */
+  files: Record<string, string>
+  entry: string
+  /** the host the app answers on, e.g. "shop.example" */
+  host: string
+}
+
+/**
+ * A story's record. `engine` is the lead engine (the Browser model), and the
+ * knobs go to it: `latencyMs` (each round trip) and `laxByDefault` (cookies
+ * without SameSite count as Lax), see ENGINES.md §3.
+ */
+export interface StoryRecord extends RunRecord {
+  engine: 'browser'
+  inputs: StoryInputs
+  actions: StoryAction[]
+}
+
+export interface StoryDeps {
+  sandbox(options: SandboxOptions): Promise<SandboxApp>
+  /** other sites the story reaches (a test fake, another origin) */
+  sites?: Record<string, SiteHandler>
+}
+
+export interface StoryRun {
+  files: Record<string, string>
+  steps: StepRange[]
+  events: EngineEvent[]
+}
+
+/** A story record with its version filled in. */
+export function storyRecord(inputs: StoryInputs, actions: StoryAction[], options: { seed?: number; knobs?: RunRecord['knobs'] } = {}): StoryRecord {
+  return { engine: 'browser', engineVersion: BROWSER_VERSION, seed: options.seed ?? 1, inputs, knobs: options.knobs ?? {}, actions }
+}
+
+/** The same record with other knob values (a knob turned: same seed, same actions). */
+export function withKnobs(record: StoryRecord, knobs: RunRecord['knobs']): StoryRecord {
+  return { ...record, knobs: { ...record.knobs, ...knobs } }
+}
+
+/** The same record cut after its first `n` actions (what the scrubber's "run to n" means). */
+export function firstActions(record: StoryRecord, n: number): StoryRecord {
+  return { ...record, actions: record.actions.slice(0, Math.max(0, n)) }
+}
+
+/** Play a story: start both engines from the record and play its actions in order. */
+export async function playStory(record: StoryRecord, deps: StoryDeps): Promise<StoryRun> {
+  const { files, entry, host } = record.inputs
+  const app = await deps.sandbox({ files, entry, seed: record.seed })
+  const run = merger()
+  let action = 0
+  // The browser's engine is built before its site handler can be called, so the handler reads it late.
+  const box: { browser: ReturnType<typeof nexoraBrowser> | null } = { browser: null }
+  // The app is reached through this handler, so the server's events land between the browser's send and receive.
+  const served: SiteHandler = async (req) => {
+    if (box.browser) run.take('browser', box.browser.events(), action)
+    const res = await app.handler(req)
+    run.take('sandbox', app.events(), action)
+    return res
+  }
+  const browser = nexoraBrowser({ sites: { ...(deps.sites ?? {}), [host]: served } })
+  box.browser = browser
+  await browser.start({ ...record, actions: [] })
+  for (const step of record.actions) {
+    action += 1
+    await (Array.isArray(step) ? Promise.all(step.map((a) => browser.act(a))) : browser.act(step))
+    run.take('browser', browser.events(), action)
+  }
+  browser.stop()
+  app.stop()
+  const events = run.events()
+  return { files: { ...files }, steps: stepsByAction(events), events }
+}
+
+/** The events of a run that belong to its first `n` actions (the scrubber's "state at step n"). */
+export function throughAction(events: readonly EngineEvent[], n: number): EngineEvent[] {
+  return events.filter((e) => e.action <= n)
+}

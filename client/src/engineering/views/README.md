@@ -1,4 +1,4 @@
-# The views kit (P06)
+# The views kit (P06, P07)
 
 The pictures of Nexora Engineering: the stage that holds them, and the views
 inside it. Plan: `docs/engineering/phases/P06-views.md`, `VISUALS.md`, `UX.md`
@@ -33,6 +33,9 @@ engines ──events──► merge.ts (one numbered list, per-action steps)
 | `browser/` | The browser window: address bar, page, dialog, history, cookies, cache, page requests (`state.ts` is pure) |
 | `code/` | The Code pane (CodeMirror through `adapters/codemirror.ts`) and `lines.ts`: lines run per step, the line of an event, the event at a line |
 | `diagrams/` | The diagram kinds of VISUALS.md §7.3 recorded with Motion, their gallery samples, and `DiagramStage` |
+| `why/` | P07. `chain.ts`: an event's causes walked back to a line, a sourced rule or the learner's action; `WhyPanel.tsx`: the panel beside the stage (a sheet on phones) |
+| `time/` | P07. `story.ts`: a story as a `RunRecord` played on the real Browser model and Sandbox; `Scrubber.tsx`: the time scrubber; `worlds.ts` + `TwoWorlds.tsx`: two runs lined up, first difference marked |
+| `knobs/` | P07. `knobs.ts`: knob definitions (the Browser model's `latencyMs`, `laxByDefault`); `KnobLab.tsx`: turn a knob, the story plays again, compare with the first run |
 
 The parts (server, cache, database…) are drawn by Nexora Motion itself:
 `client/src/motion/parts.tsx`, used as the `part` block shape and by
@@ -42,13 +45,14 @@ The parts (server, cache, database…) are drawn by Nexora Motion itself:
 
 `/engineering-gallery` (staff only): every view, part and diagram in every
 state, light and dark side by side, at phone width and in the
-pseudo-language. `?section=stage|states|parts|diagrams`, `&mode=light|dark`.
+pseudo-language. `?section=stage|states|parts|diagrams|why|time|worlds|knobs`, `&mode=light|dark`.
 It draws the recorded runs in `tests/fixtures/engineering/events/`.
 
 ## Check it
 
 ```bash
 node --test tests/nexora-motion-engineering.test.js     # geometry, labels, unit tests
+node --test tests/engineering-why.test.js               # Why chains, scrub = run, two worlds, knobs
 node scripts/engineering/views-fixtures.mjs --check     # fixture runs up to date
 node scripts/engineering/gallery-check.cjs              # axe light/dark, 1280/360 px, keyboard
 ```
@@ -68,6 +72,12 @@ The last one needs a local server with the client built and a staff account
 - **The fixture test fails:** an engine changed what it records. Run
   `node scripts/engineering/views-fixtures.mjs`, look at the diff, and keep it
   only if the new events are right.
+- **A Why chain stops early:** the chain shows only what the engines
+  recorded (`RISKS.md` R48). Look at the event's `cause` in the fixture; if
+  it is missing, the engine should record it, never the panel.
+- **Two worlds differ everywhere:** a value that changes on every run (a
+  time inside `data`) makes every event "changed". Keep times in `t`, not in
+  `data`.
 - **Keys do nothing:** the stage must have focus, and focus must not be in
   the editor, a field, the tabs or the step list (on purpose, WCAG 2.1.4).
 
@@ -85,6 +95,13 @@ The last one needs a local server with the client built and a staff account
   `diagrams.ts` and it appears in the gallery and the tests.
 - Every word on screen is an `eng.ui.*` message id. Third-party packages
   only through `../adapters/`.
+
+- **A new knob:** the engine reads it from `record.knobs` (C2); add a
+  `KnobDef` with its allowed values and a message id for its name. The lab
+  checks values against the list, never trusting a record.
+- **A new two-worlds pair:** add a record in `views-fixtures.mjs`'s
+  `buildRuns` (one change from its partner) and a test of where they first
+  differ.
 
 ## Known limits
 

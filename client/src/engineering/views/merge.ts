@@ -6,6 +6,13 @@
   order, every `cause.event` is moved to the new number of the event it named
   in its own engine, and each event keeps the name of its engine and the
   learner action it belongs to.
+
+  Only the merge sees both sides of a request, so it records the two causes
+  that cross engines (the Why chain follows them, FEATURES.md B1): the
+  server's `http.request` was caused by the browser's `http.send` of the same
+  method and URL, and the browser's `http.receive` by the server's
+  `http.response` to it (or by the send itself when no server of ours
+  answered). Requests are paired first come, first served, as they happened.
 */
 import type { EngineEvent, EngineName } from '../contracts.ts'
 
@@ -27,6 +34,38 @@ export function merger(): Merger {
   const renumber = new Map<EngineName, Map<number, number>>()
   /** per engine: the next own seq not yet taken */
   const next = new Map<EngineName, number>()
+  /** sends not yet seen by a server or answered, in order: [merged seq, method + url, engine] */
+  const sends: { seq: number; key: string; engine: EngineName; response?: number; served: boolean }[] = []
+  /** merged seq of a server's request → the send it came from */
+  const fromSend = new Map<number, (typeof sends)[number]>()
+  const keyOf = (data: Readonly<Record<string, unknown>>) => `${String(data.method ?? '')} ${String(data.url ?? '')}`
+  /** The cause only the merge can see, for an event that has none of its own. */
+  const crossCause = (engine: EngineName, kind: string, data: Readonly<Record<string, unknown>>, cause: { event?: number } | undefined, seq: number): number | undefined => {
+    if (kind === 'http.send') {
+      sends.push({ seq, key: keyOf(data), engine, served: false })
+      return undefined
+    }
+    if (kind === 'http.request' && cause?.event === undefined) {
+      const s = sends.find((x) => !x.served && x.engine !== engine && x.key === keyOf(data))
+      if (!s) return undefined
+      s.served = true
+      fromSend.set(seq, s)
+      return s.seq
+    }
+    if (kind === 'http.response' && cause?.event !== undefined) {
+      const s = fromSend.get(cause.event)
+      if (s && s.response === undefined) s.response = seq
+      return undefined
+    }
+    if (kind === 'http.receive' && cause?.event === undefined) {
+      const url = String(data.url ?? '')
+      const i = sends.findIndex((x) => x.engine === engine && x.key.endsWith(` ${url}`))
+      if (i < 0) return undefined
+      const [s] = sends.splice(i, 1)
+      return s.response ?? s.seq
+    }
+    return undefined
+  }
   return {
     take(engine, events, action) {
       const map = renumber.get(engine) ?? new Map<number, number>()
@@ -38,7 +77,9 @@ export function merger(): Merger {
         map.set(e.seq, seq)
         const cause = e.cause ? { ...e.cause, ...(e.cause.event !== undefined ? { event: map.get(e.cause.event) } : {}) } : undefined
         if (cause && cause.event === undefined) delete cause.event
-        out.push({ ...e, seq, action, engine, ...(cause ? { cause } : {}) })
+        const cross = crossCause(engine, e.kind, e.data, cause, seq)
+        const full = cross === undefined ? cause : { ...(cause ?? {}), event: cross }
+        out.push({ ...e, seq, action, engine, ...(full ? { cause: full } : {}) })
         next.set(engine, e.seq + 1)
       }
     },
