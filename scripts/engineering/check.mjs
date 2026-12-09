@@ -230,6 +230,7 @@ export function checkLesson(dir, shared, { sources } = {}) {
     required.add(key)
     if (!has(key)) add(rule, enFile, `block "@@ ${key}" is missing`)
   }
+  need('title')
   for (const s of lesson.steps) {
     need(s.kind === 'indepth' ? `indepth ${s.id}` : s.id)
     if ((s.kind === 'predict' || s.kind === 'ai-check') && s.options) for (const o of s.options) need(`${s.id}.${o}`)
