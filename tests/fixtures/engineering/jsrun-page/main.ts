@@ -5,12 +5,17 @@
 import { JsRun } from '../../../../client/src/engineering/engines/jsrun/client.ts'
 import { jsrun } from '../../../../client/src/engineering/engines/jsrun/host.ts'
 import { canonical } from '../../../../client/src/engineering/engines/core/canonical.ts'
+import { Sandbox } from '../../../../client/src/engineering/engines/sandbox/engine.ts'
+
+type AppCase = { files: Record<string, string>; requests: { method: string; url: string; headers: [string, string][]; body: string }[] }
+type Answer = { status: number; headers: [string, string][]; body: number[] }
 
 declare global {
   interface Window {
     __ready: boolean
     __run: (programs: Record<string, string>) => Promise<Record<string, { printed: string[]; log: string }>>
     __bench: (src: string) => Promise<{ steps: number; ms: number }>
+    __sandbox: (apps: Record<string, AppCase>) => Promise<Record<string, Answer[]>>
   }
 }
 
@@ -39,4 +44,19 @@ window.__bench = async (src) => {
   e.stop()
   return { steps, ms }
 }
+// The Sandbox through jsrun's real Worker (the page's default runner).
+window.__sandbox = async (apps) => {
+  const out: Record<string, Answer[]> = {}
+  for (const [name, c] of Object.entries(apps)) {
+    const app = await Sandbox.app({ files: c.files, entry: 'server.js' })
+    out[name] = []
+    for (const r of c.requests) {
+      const res = await app.handler({ method: r.method, url: r.url, headers: r.headers, body: new TextEncoder().encode(r.body) })
+      out[name].push({ status: res.status, headers: res.headers, body: Array.from(res.body) })
+    }
+    app.stop()
+  }
+  return out
+}
+
 window.__ready = true

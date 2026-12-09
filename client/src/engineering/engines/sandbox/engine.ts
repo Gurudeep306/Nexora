@@ -18,6 +18,7 @@
 import type { EngineEvent, HttpRequest, HttpResponse, RunRecord, SiteHandler } from '../../contracts.ts'
 import { base64 } from '../core/canonical.ts'
 import { jsrun, JSRUN_VERSION } from '../jsrun/host.ts'
+import { JsRun, type JsRunHandle, type WorkerLike } from '../jsrun/client.ts'
 
 export const SANDBOX_VERSION = '1.0.0'
 
@@ -47,6 +48,29 @@ export interface SandboxApp {
   record(): RunRecord
 }
 
+/** jsrun in its Web Worker, as a Runner: the page never runs the app's code on its own thread. */
+export function workerRunner(makeWorker?: () => WorkerLike): Runner {
+  let handle: JsRunHandle | null = null
+  return {
+    async start(record) {
+      handle = JsRun.startRecord(record, makeWorker)
+      await handle.done
+    },
+    async act(action) {
+      if (!handle) throw new Error('sandbox: the runner has not started')
+      return handle.act(action)
+    },
+    events: () => (handle ? handle.events() : []),
+    stop() {
+      handle?.stop()
+      handle = null
+    },
+  }
+}
+
+/** The page uses the Worker; Node (tests, the lab server) runs jsrun directly. */
+const defaultRunner = (): Runner => (typeof Worker === 'function' ? workerRunner() : jsrun())
+
 function b64decode(s: string): Uint8Array {
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
   const clean = s.replace(/=+$/, '')
@@ -73,7 +97,7 @@ async function frameworkSource(): Promise<string> {
 export const Sandbox = {
   async app(options: SandboxOptions, extra: { serverSource?: string; runner?: () => Runner } = {}): Promise<SandboxApp> {
     const serverSource = extra.serverSource ?? (await frameworkSource())
-    const makeRunner = extra.runner ?? (() => jsrun())
+    const makeRunner = extra.runner ?? defaultRunner
     const files = { ...options.files }
     let runner: Runner = makeRunner()
     const record = (): RunRecord => ({

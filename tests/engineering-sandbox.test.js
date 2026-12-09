@@ -193,3 +193,26 @@ test('a Sandbox run replays to identical events', async () => {
   assert.equal(canonical(again), canonical(sb.events()));
   sb.stop();
 });
+
+test('through the Worker runner the Sandbox gives the same responses and events as run directly', async () => {
+  const { Sandbox, workerRunner } = await engine();
+  const { serveJsRun } = await import(pathToFileURL(path.join(ROOT, 'client', 'src', 'engineering', 'engines', 'jsrun', 'worker-main.ts')).href);
+  const { canonical } = await import(pathToFileURL(path.join(ROOT, 'client', 'src', 'engineering', 'engines', 'core', 'canonical.ts')).href);
+  const fakeWorker = () => {
+    const w = { onmessage: null, terminated: false, terminate() { this.terminated = true; } };
+    const handle = serveJsRun({ post: (m) => setImmediate(() => !w.terminated && w.onmessage?.({ data: structuredClone(m) })) });
+    let chain = Promise.resolve();
+    w.postMessage = (m) => { chain = chain.then(() => handle(structuredClone(m))); };
+    return w;
+  };
+  const viaWorker = await Sandbox.app({ files: appFiles('api'), entry: 'server.js' }, { serverSource, runner: () => workerRunner(fakeWorker) });
+  const direct = await sandboxApp(appFiles('api'));
+  for (const r of requests('api')) {
+    const a = await viaWorker.handler(toHttp(r));
+    const b = await direct.handler(toHttp(r));
+    assert.deepEqual([a.status, a.headers, [...a.body]], [b.status, b.headers, [...b.body]], `${r.method} ${r.url}`);
+  }
+  assert.equal(canonical(viaWorker.events()), canonical(direct.events()));
+  viaWorker.stop();
+  direct.stop();
+});

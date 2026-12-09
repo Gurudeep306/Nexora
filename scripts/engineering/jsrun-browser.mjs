@@ -5,14 +5,16 @@
 //   1. runs every event-order program through jsrun's real Web Worker: the
 //      printed lines must equal Node's own output, and the whole event log
 //      must be byte-identical to jsrun's log in Node;
-//   2. in Chromium, on the mid-range phone profile (CPU 4× slower, as spike
+//   2. runs every Sandbox fixture app (tests/fixtures/engineering/apps)
+//      through the Worker: every response must equal Node's, byte for byte;
+//   3. in Chromium, on the mid-range phone profile (CPU 4× slower, as spike
 //      S1 measured), records the S1 bubble sort (10,897 steps) and requires
 //      10,000 steps in under 1 s.
 //
 //   node scripts/engineering/jsrun-browser.mjs                 the browsers installed here
 //   node scripts/engineering/jsrun-browser.mjs --require-all   fail unless all three ran (CI)
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -66,6 +68,29 @@ export async function runBrowserCheck({ requireAll = false, log = console.log } 
     e.stop()
   }
 
+  // The Sandbox's fixture apps, answered by the framework in plain Node: the reference.
+  const APPS = join(ROOT, 'tests/fixtures/engineering/apps')
+  const serverSource = readFileSync(join(ROOT, 'client/src/engineering/engines/sandbox/server.js'), 'utf8')
+  const apps = {}
+  const appRef = {}
+  for (const name of readdirSync(APPS).filter((d) => existsSync(join(APPS, d, 'requests.json')))) {
+    const files = Object.fromEntries(readdirSync(join(APPS, name)).filter((f) => f.endsWith('.js')).map((f) => [f, readFileSync(join(APPS, name, f), 'utf8')]))
+    const reqs = JSON.parse(readFileSync(join(APPS, name, 'requests.json'), 'utf8'))
+    apps[name] = { files, requests: reqs }
+    const dir = mkdtempSync(join(tmpdir(), 'nexora-node-app-'))
+    writeFileSync(join(dir, 'package.json'), '{ "type": "module" }')
+    writeFileSync(join(dir, 'nexora-server.js'), serverSource)
+    for (const [f, src] of Object.entries(files)) writeFileSync(join(dir, f), src.replace(/(['"])nexora:server\1/g, "'./nexora-server.js'"))
+    await import(pathToFileURL(join(dir, 'server.js')).href)
+    const fw = await import(pathToFileURL(join(dir, 'nexora-server.js')).href)
+    appRef[name] = []
+    for (const r of reqs) {
+      const o = await fw.__dispatch({ method: r.method, url: r.url, headers: r.headers, body: Buffer.from(r.body).toString('base64') })
+      appRef[name].push({ status: o.status, headers: o.headers, body: [...Buffer.from(o.body, 'base64')] })
+    }
+    rmSync(dir, { recursive: true, force: true })
+  }
+
   const pw = await loadPlaywright()
   if (!pw) {
     if (requireAll) throw new Error('Playwright is not installed: set PLAYWRIGHT_MODULE')
@@ -112,6 +137,13 @@ export async function runBrowserCheck({ requireAll = false, log = console.log } 
           else if (r.log !== ref[prog].log) problems.push(`${name} ${prog}: the event log differs from jsrun's in Node`)
           else same++
         }
+        const browserName = name
+        const answers = await page.evaluate((a) => window.__sandbox(a), apps)
+        let sameApps = 0
+        for (const [name, list] of Object.entries(answers)) {
+          if (JSON.stringify(list) === JSON.stringify(appRef[name])) sameApps++
+          else problems.push(`${browserName}: the ${name} app's Sandbox responses differ from Node's`)
+        }
         let bench = ''
         if (name === 'chromium') {
           const cdp = await page.context().newCDPSession(page)
@@ -123,7 +155,7 @@ export async function runBrowserCheck({ requireAll = false, log = console.log } 
           if (per10k >= 1000) problems.push(`chromium: 10,000 steps took ${per10k.toFixed(0)} ms on the phone profile (limit 1,000)`)
         }
         if (errors.length) problems.push(`${name}: page errors: ${errors.join('; ')}`)
-        log(`${name.padEnd(9)} ${same}/${Object.keys(programs).length} programs identical to Node${bench}`)
+        log(`${name.padEnd(9)} ${same}/${Object.keys(programs).length} programs and ${sameApps}/${Object.keys(apps).length} Sandbox apps identical to Node${bench}`)
         ran.push(name)
       } finally {
         await browser.close()
