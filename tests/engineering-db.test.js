@@ -24,8 +24,8 @@ test('rows fill 4 kB pages as PostgreSQL lays them out; the buffer pool hits, mi
   assert.equal(tupleSize(['integer', 'integer'], [1, null]), 32, 'a null takes no data bytes, only a bit in the null bitmap');
   const events = [];
   const pool = bufferPool(2, (e) => events.push(`${e.rel}:${e.page}:${e.hit ? 'hit' : 'miss'}${e.evicted ? ':evicts ' + e.evicted.rel + ':' + e.evicted.page : ''}`));
-  const h = heap('t', ['integer', 'integer'], pool);
-  for (let i = 0; i < 300; i++) h.insert([i, i]);
+  const h = heap('t', ['integer', 'integer'], pool, { visible: () => true, live: () => true });
+  for (let i = 0; i < 300; i++) h.insert([i, i], 3, 0);
   // (4096 - 24) / (32 + 4) = 113 rows per page
   assert.equal(h.pages()[0].rows.length, Math.floor((PAGE_SIZE - 24) / 36));
   assert.equal(h.pageCount(), 3);
@@ -117,6 +117,8 @@ test('the engine: every event is registered, page reads report hit or miss, and 
       { type: 'exec', sql: 'INSERT INTO t VALUES (5, 50), (1, 10), (3, 30), (2, 20), (4, 40)' },
       { type: 'exec', sql: 'SELECT v FROM t WHERE id = 3' },
       { type: 'exec', sql: 'DELETE FROM t WHERE id < 5' },
+      // the deleted versions stay until VACUUM removes them (and their index entries, so the B+tree merges)
+      { type: 'exec', sql: 'VACUUM t' },
       { type: 'exec', sql: 'SELECT nope FROM t' },
       { type: 'exec', sql: 'SELECT count(*) FROM t' },
     ],

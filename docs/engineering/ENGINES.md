@@ -255,6 +255,15 @@ which needed bitmap heap scans and index-only scans as well as the plan
 nodes listed above. Where the model is simpler than PostgreSQL is listed in
 `engines/db/README.md`.
 
+**As built, stage 2 (P17):** row versions with PostgreSQL's visibility rule,
+sessions whose statements pause while they wait and go on inside a later
+action, Read Committed's re-check of a changed row, 40001 in Repeatable Read
+and Serializable, SSI's read/write dependencies checked at COMMIT,
+deadlocks, the write-ahead log with CHECKPOINT, crash and recovery, and
+VACUUM. The tests follow the "Transaction Isolation" chapter's Table 13.1
+and examples. The model refuses CREATE and DROP inside a transaction block
+(PostgreSQL's DDL is transactional), as `engines/db/README.md` lists.
+
 **Label:** Model ("how a real database works inside, tested against
 PostgreSQL"). Lessons that need real Postgres output show PGlite's own
 result, labelled Live.

@@ -6,7 +6,7 @@
   physical order of the rows (PostgreSQL's "correlation").
 */
 import { btree, defaultMaxKeys, type Btree, type BtreeEvents } from './btree.ts'
-import { heap, type BufferPool, type Heap, type SqlType, type Value } from './storage.ts'
+import { heap, type BufferPool, type Heap, type HeapHooks, type SqlType, type Value } from './storage.ts'
 import { compareForSort, hashKey } from './values.ts'
 import type { Expr } from './parser.ts'
 
@@ -53,13 +53,13 @@ export interface TableStats {
   cols: ColumnStats[]
 }
 
-export function catalog(pool: BufferPool, btreeEvents: BtreeEvents, options: { maxKeys?: number }) {
+export function catalog(pool: BufferPool, btreeEvents: BtreeEvents, options: { maxKeys?: number }, hooks: HeapHooks) {
   const tables = new Map<string, Table>()
   const indexes = new Map<string, Index>()
   const statsCache = new Map<string, { version: number; stats: TableStats }>()
 
   function createTable(name: string, cols: TableColumn[]): Table {
-    const t: Table = { name, cols, heap: heap(name, cols.map((c) => c.type), pool), indexes: [], version: 0 }
+    const t: Table = { name, cols, heap: heap(name, cols.map((c) => c.type), pool, hooks), indexes: [], version: 0 }
     tables.set(name, t)
     return t
   }
@@ -68,8 +68,8 @@ export function catalog(pool: BufferPool, btreeEvents: BtreeEvents, options: { m
     const types = cols.map((c) => table.cols[c].type)
     const tree = btree(name, { maxKeys: options.maxKeys ?? defaultMaxKeys(types), unique, pool, events: btreeEvents })
     const idx: Index = { name, table: table.name, cols, unique, primary, tree }
-    // build from the rows already there
-    for (const { tid, values } of table.heap.scan()) tree.insert(cols.map((c) => values[c]), tid)
+    // build from every version already there (each version has its own index entry, as in PostgreSQL)
+    for (const { tid, tuple } of table.heap.all()) tree.insert(cols.map((c) => tuple.values[c]), tid)
     table.indexes.push(idx)
     indexes.set(name, idx)
     table.version++

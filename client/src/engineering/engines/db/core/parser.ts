@@ -76,7 +76,10 @@ export type Statement =
   | { k: 'delete'; table: string; alias: string | null; where: Expr | null; returning: { e: Expr; alias: string | null }[] | null }
   | { k: 'explain'; stmt: Statement; analyze: boolean }
   | { k: 'analyze'; table: string | null }
-  | { k: 'txn'; what: 'begin' | 'commit' | 'rollback' }
+  | { k: 'txn'; what: 'begin' | 'commit' | 'rollback'; isolation: 'read committed' | 'repeatable read' | 'serializable' | null; readOnly: boolean | null }
+  | { k: 'set_txn'; isolation: 'read committed' | 'repeatable read' | 'serializable' | null; readOnly: boolean | null }
+  | { k: 'vacuum'; table: string | null }
+  | { k: 'checkpoint' }
 
 // ---------------------------------------------------------------- tokens
 
@@ -566,12 +569,54 @@ export function parse(sql: string): Statement[] {
       return { k: 'explain', stmt: statement(), analyze }
     }
     if (word('analyze')) return { k: 'analyze', table: peek().t === 'id' ? ident() : null }
-    if (word('begin') || (isWord('start') && (i++, needWord('transaction'), true))) {
-      word('transaction') || word('work')
-      return { k: 'txn', what: 'begin' }
+    // transaction modes (BEGIN and SET TRANSACTION): ISOLATION LEVEL …, READ ONLY | READ WRITE, [NOT] DEFERRABLE; commas optional
+    const modes = () => {
+      let isolation: 'read committed' | 'repeatable read' | 'serializable' | null = null
+      let readOnly: boolean | null = null
+      for (;;) {
+        if (word('isolation')) {
+          needWord('level')
+          if (word('serializable')) isolation = 'serializable'
+          else if (word('repeatable')) {
+            needWord('read')
+            isolation = 'repeatable read'
+          } else if (word('read')) {
+            // READ UNCOMMITTED is treated as READ COMMITTED (PostgreSQL docs, SET TRANSACTION)
+            if (word('committed') || word('uncommitted')) isolation = 'read committed'
+            else fail()
+          } else fail()
+        } else if (isWord('read') && (isWord('only', 1) || isWord('write', 1))) {
+          i++
+          readOnly = word('only') ? true : (needWord('write'), false)
+        } else if (word('not')) needWord('deferrable')
+        else if (word('deferrable')) {
+          // DEFERRABLE only matters to SERIALIZABLE READ ONLY transactions, which the model does not delay
+        }
+        else break
+        op(',')
+      }
+      return { isolation, readOnly }
     }
-    if (word('commit') || word('end')) return { k: 'txn', what: 'commit' }
-    if (word('rollback') || word('abort')) return { k: 'txn', what: 'rollback' }
+    if (word('begin') || (isWord('start') && (i++, needWord('transaction'), true))) {
+      if (!word('transaction')) word('work')
+      return { k: 'txn', what: 'begin', ...modes() }
+    }
+    if (word('commit') || word('end')) {
+      if (!word('transaction')) word('work')
+      return { k: 'txn', what: 'commit', isolation: null, readOnly: null }
+    }
+    if (word('rollback') || word('abort')) {
+      if (!word('transaction')) word('work')
+      return { k: 'txn', what: 'rollback', isolation: null, readOnly: null }
+    }
+    if (isWord('set') && isWord('transaction', 1)) {
+      i += 2
+      const m = modes()
+      if (m.isolation === null && m.readOnly === null) fail()
+      return { k: 'set_txn', ...m }
+    }
+    if (word('vacuum')) return { k: 'vacuum', table: peek().t === 'id' ? ident() : null }
+    if (word('checkpoint')) return { k: 'checkpoint' }
     if (word('create')) {
       const unique = word('unique')
       if (word('index')) {

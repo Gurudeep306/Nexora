@@ -20,7 +20,7 @@
   to 8, plus a 4-byte line pointer). Lessons may set a small `maxKeys` to
   make splits visible.
 */
-import { compareKeys, SqlError } from './values.ts'
+import { compareKeys } from './values.ts'
 import { PAGE_HEADER, PAGE_SIZE, LINE_POINTER, tupleSize, type BufferPool, type SqlType, type Tid, type Value } from './storage.ts'
 
 /** a key with its row's TID as the last part */
@@ -46,6 +46,8 @@ export interface BtreeEvents {
   split(index: string, node: number, newNode: number, level: number, separator: Value[]): void
   merge(index: string, kept: number, removed: number, level: number): void
   newRoot(index: string, root: number, level: number): void
+  /** a range of keys is read (SSI takes an SIRead lock on it) */
+  range?(index: string, lo: Value[] | null, hi: Value[] | null): void
 }
 
 const cmpTid = (a: Tid, b: Tid) => a.page - b.page || a.slot - b.slot
@@ -60,7 +62,7 @@ export function defaultMaxKeys(types: SqlType[]): number {
 }
 
 export function btree(name: string, options: { maxKeys: number; unique: boolean; pool: BufferPool; events: BtreeEvents }) {
-  const { maxKeys, unique, pool, events } = options
+  const { maxKeys, pool, events } = options
   if (maxKeys < 3) throw new RangeError('a B+tree node needs room for at least 3 keys')
   const minKeys = Math.ceil(maxKeys / 2) - 1
   const nodes = new Map<number, Node>()
@@ -102,9 +104,7 @@ export function btree(name: string, options: { maxKeys: number; unique: boolean;
 
   function insert(key: Value[], tid: Tid) {
     const e: Entry = { key, tid }
-    if (unique && !key.some((v) => v === null) && lookup(key).length) {
-      throw new SqlError('23505', `duplicate key value violates unique constraint "${name}"`)
-    }
+    // uniqueness is checked by the database, which knows which versions are visible and which transactions are still running
     const { path, leaf } = descend(e)
     let pos = leaf.entries.findIndex((x) => cmpEntry(e, x) < 0)
     if (pos < 0) pos = leaf.entries.length
@@ -164,6 +164,7 @@ export function btree(name: string, options: { maxKeys: number; unique: boolean;
 
   /** the entries (key and TID) between two bounds, in key order: what an index-only scan reads */
   function rangeEntries(r: { lo?: Value[]; loInclusive?: boolean; hi?: Value[]; hiInclusive?: boolean }): Entry[] {
+    events.range?.(name, r.lo ?? null, r.hi ?? null)
     const out: Entry[] = []
     // descend with the smallest possible entry for lo: the key prefix with the lowest TID
     let n = read(root, 0)

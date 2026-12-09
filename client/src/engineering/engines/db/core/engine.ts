@@ -5,10 +5,14 @@
 
     inputs:  { setup?: string }          SQL run before the first action (its events are recorded too)
     knobs:   { frames?: number, btreeMaxKeys?: number }
-    actions: { type: 'exec', sql: string }
+    actions: { type: 'exec', sql: string, session?: number }   SQL in a session (default 1)
+             { type: 'crash' }                                 the server crashes and recovers
 
   A script stops at its first error, which is recorded as db.error and does
-  not stop the run: the next action goes on, as a SQL console would.
+  not stop the run: the next action goes on, as a SQL console would. A
+  statement that has to wait (db.lock.wait) goes on by itself, inside a later
+  action, when the transaction it waits for ends (db.lock.grant). Sending SQL
+  to a session that is still waiting is refused with db.error 55000.
 */
 import type { Engine, EngineEvent, RunRecord } from '../../../contracts.ts'
 import { eventLog, type EventLog } from '../../core/log.ts'
@@ -17,7 +21,7 @@ import { SqlError } from './values.ts'
 
 export const DB_VERSION = '1.0.0'
 
-export type DbAction = { type: 'exec'; sql: string }
+export type DbAction = { type: 'exec'; sql: string; session?: number } | { type: 'crash' }
 
 export function nexoraDB(): Engine & { db(): Database | null } {
   let log: EventLog = eventLog()
@@ -25,12 +29,14 @@ export function nexoraDB(): Engine & { db(): Database | null } {
   let record: RunRecord | null = null
   let action = 0
 
-  const exec = (sql: string) => {
+  const run = (a: DbAction) => {
+    if (a.type === 'crash') return db!.crash()
     try {
-      db!.query(sql)
+      db!.exec(a.session ?? 1, a.sql)
     } catch (e) {
-      // the database already recorded db.error for a SQL error; anything else is a bug in the engine
+      // a SQL error is recorded as db.error by the database; anything else is a bug in the engine
       if (!(e instanceof SqlError)) throw e
+      log.emit('db.error', { session: a.session ?? 1, code: e.code, message: e.message })
     }
   }
 
@@ -51,11 +57,11 @@ export function nexoraDB(): Engine & { db(): Database | null } {
       if (r.engine !== 'db') throw new Error(`nexoraDB: a "${r.engine}" record`)
       reset(r)
       const inputs = (r.inputs ?? {}) as { setup?: string }
-      if (inputs.setup) exec(inputs.setup)
+      if (inputs.setup) run({ type: 'exec', sql: inputs.setup })
       for (const a of r.actions) {
         action += 1
         log.beginAction(action)
-        exec((a as DbAction).sql)
+        run(a as DbAction)
       }
     },
     async act(a: unknown): Promise<EngineEvent[]> {
@@ -64,7 +70,7 @@ export function nexoraDB(): Engine & { db(): Database | null } {
       action += 1
       log.beginAction(action)
       record.actions.push(a)
-      exec((a as DbAction).sql)
+      run(a as DbAction)
       return log.since(from)
     },
     events: () => log.events(),
@@ -80,7 +86,7 @@ export function nexoraDB(): Engine & { db(): Database | null } {
   return engine
 }
 
-/** The interface ENGINES.md §3 shows (stage 1: one session; sessions that overlap arrive with transactions in P17). */
+/** The interface ENGINES.md §3 shows: sessions are numbers; each runs its own transaction. */
 export const NexoraDB = {
   create(options: { seed?: number; knobs?: Record<string, string | number | boolean>; setup?: string } = {}) {
     const engine = nexoraDB()
@@ -90,9 +96,13 @@ export const NexoraDB = {
     return {
       engine,
       record: () => record,
-      async exec(sql: string) {
+      async exec(sql: string, session = 1) {
         await ready()
-        return engine.act({ type: 'exec', sql })
+        return engine.act({ type: 'exec', sql, session })
+      },
+      async crash() {
+        await ready()
+        return engine.act({ type: 'crash' })
       },
       events: () => engine.events(),
     }
