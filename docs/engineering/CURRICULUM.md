@@ -16,7 +16,7 @@ Lesson ids are `<module>-<number>` (`02-01`). Addresses are
 `/engineering/<id>-<slug>` (`BLUEPRINT.md` §5).
 
 **The order of study is Module 15 (Start from zero) first, then Modules 0 to
-14.** Module 15 is numbered last only so that every existing lesson id stays
+11, then Module 16 (distributed systems), then Modules 12 to 14.** Module 15 is numbered last only so that every existing lesson id stays
 the same. A learner who already knows its ideas passes its placement check
 and starts at Module 0.
 
@@ -124,6 +124,7 @@ standard defines it (RFC 9110, 9111, 6265 and the Fetch standard).
 | 04-05 | Where does a logged-in user's data live between requests? | Sessions in memory vs a store vs tokens, a server restart (Live) | Sessions, stateless servers |
 | 04-06 | What happens when your code throws? | Errors travelling up the chain, a crash vs a handled error, logs (Live) | Error handling, graceful failure |
 | 04-07 | How do you check what comes in? | Validation at the edge, a malformed body stopped (Live) | Input validation |
+| 04-08 | Where is my server spending its time? | A slow endpoint profiled while it runs: a flame graph built from the real call stacks (from the call events of `ENGINES.md` §8), with time counted in executed steps because jsrun's clock is deterministic, said on screen; the hot function found and fixed, the graph redrawn; then the same idea on the real site with the browser's own profiler (Live) | Profiling, finding bottlenecks |
 
 ## Module 5 — Identity and security
 
@@ -141,6 +142,7 @@ attacks every developer must stop.
 | 05-07 | How can a comment steal your account? | Stored XSS on a practice board, then escaping and CSP stopping it (Live) | XSS, CSP |
 | 05-08 | How can a search box delete a table? | SQL injection on a practice shop, then parameters stopping it (Live) | SQL injection |
 | 05-09 | Where do secrets go? | Keys in code vs environment vs a vault, a key leaked in a repository (Model) | Secret management |
+| 05-10 | What does the law ask of your app's data? | One sign-up followed through: what is collected, why, where it is kept, who can see it, how a user deletes it; India's Digital Personal Data Protection Act and its rules on consent and children, cited (Model) | Privacy by design, data minimisation |
 
 ## Module 6 — Data
 
@@ -159,6 +161,8 @@ many people change it at once.
 | 06-08 | Why is my page making 101 queries? | The N+1 problem in an API, then a join and batching (Live) | N+1, ORMs |
 | 06-09 | How do you change a table without downtime? | A migration, a lock, and a safe multi-step change (Model) | Migrations, schema changes |
 | 06-10 | When is SQL the wrong choice? | The same data as rows, documents and key-value, with the queries each makes easy or hard (Model) | SQL vs NoSQL, CAP basics |
+| 06-11 | How does search find a word in a billion documents? | An inverted index built from a handful of documents, a query walked through it, ranking by how rare and how frequent each word is (Model, NexoraDB) | Inverted index, full-text search |
+| 06-12 | Why are analytics databases built differently? | The same table stored by rows and by columns; one report reading every row vs only the columns it needs, and compression on a column (Model, NexoraDB) | OLTP vs OLAP, columnar storage |
 
 ## Module 7 — Speed and scale
 
@@ -188,6 +192,7 @@ behind every fix.
 | 08-05 | Server or browser: who should build the page? | Client rendering vs server rendering vs static, timelines compared (Model) | CSR vs SSR vs SSG, hydration |
 | 08-06 | Where can a website keep data on your device? | Cookies, localStorage, IndexedDB, Cache Storage, limits and eviction (Live) | Web storage |
 | 08-07 | How do hundreds of source files become a few files the browser loads? | The Project map of a small app, then bundling: following imports, splitting into chunks, loading a chunk only when it is needed (Model, checked against a real build) | Bundlers, code splitting, tree shaking |
+| 08-08 | Who can't use your page, and how do you fix it? | A real page in a sandboxed frame: read aloud from the names and roles the browser computes for it, used with the keyboard only, at large text and with low vision; each barrier found by its WCAG rule and fixed (Live; tools chosen in P21, `TECH.md` §6) | Accessibility, WCAG, semantic HTML |
 
 ## Module 9 — Shipping software
 
@@ -205,6 +210,8 @@ how failures are found.
 | 09-07 | Something is broken at 2 a.m. Where do you start? | An incident case: symptoms, graphs, logs, the cause, the fix, the test that guards it (Model, built from NexoraGuru's real incidents) | Debugging, incident response |
 | 09-08 | What is "the cloud" actually renting you? | VMs, managed databases, object storage and serverless functions; what each costs and when it scales (Model) | IaaS vs PaaS vs serverless, cold starts |
 | 09-09 | Who restarts your server when it crashes at night? | An orchestrator scheduling containers, health checks, restarts and scaling (Model) | Kubernetes basics, health checks, autoscaling |
+| 09-10 | How reliable is reliable enough? | A service's real success rate over a month against its target; the error budget spent by an outage; what the team does when it runs out (Model, sim) | SLIs, SLOs, error budgets |
+| 09-11 | How do teams change software safely together? | One change through code review, a feature flag that turns it on for 1% of users, then everyone, then off again when it misbehaves (Live, the Git model and the Sandbox) | Code review, feature flags, trunk-based development |
 
 ## Module 10 — Apps on devices
 
@@ -238,6 +245,25 @@ sends real load patterns and failures and reports what broke.
 | 11-06 | A video platform | Uploads, processing pipelines, CDN delivery |
 | 11-07 | Your own design: anything you choose, through the whole method, run, reviewed and defended; then taken to Module 14 if you want to build it | The whole method without help; defending trade-offs |
 
+## Module 16 — Distributed systems (studied after Module 11)
+
+**Purpose:** why many machines working together fail in ways one machine
+never does, and the ideas that tame it. Every lesson runs on the simulator
+(`ENGINES.md` §6) and feeds the Design Studio (`FEATURES.md` B18). Studied
+right after Module 11; numbered 16 so that no existing id changes.
+
+| Id | Question | You see | Interview |
+|---|---|---|---|
+| 16-01 | Why is "it worked on one machine" not enough? | One request across three machines: a slow reply that looks exactly like a dead machine, and a retry that does the work twice (Model, sim) | Partial failure, timeouts |
+| 16-02 | How do copies of data stay in step? | A leader and two followers, writes flowing to each, a follower falling behind and catching up (Model, sim) | Replication, leader-follower, lag |
+| 16-03 | What does "consistent" actually promise? | The same reads under strong, read-your-writes and eventual consistency, side by side, with the moment each one shows old data (Model, sim) | Consistency models |
+| 16-04 | What does CAP really say, and what does it leave out? | A network split: one side refuses writes, the other accepts them and must reconcile later; then the latency cost when there is no split (Model, sim) | CAP, PACELC |
+| 16-05 | How do machines agree on one leader? | Raft electing a leader, a leader crashing, a new term, the log copied and committed (Model, sim's Raft) | Consensus, Raft, quorums |
+| 16-06 | Why can't you trust a machine's clock? | Clocks drifting apart, two events in the wrong order by timestamp, then ordered correctly with logical clocks (Model, sim) | Clock skew, Lamport and vector clocks |
+| 16-07 | How do you keep a payment consistent across services? | One order across three services with two-phase commit, then as a saga with undo steps; what each does when one service fails halfway (Model, sim) | Two-phase commit, sagas |
+| 16-08 | Why is "exactly once" so hard? | A message delivered twice, lost once, then made safe with an idempotency key and de-duplication (Model, sim) | Delivery guarantees, idempotent consumers |
+| 16-09 | What is an event log, and why does everyone use one? | Every change written to one ordered log; several services reading it at their own pace; a new service rebuilt by replaying it (Model, sim) | Event logs, streaming, event sourcing |
+
 ## Module 12 — Building with AI
 
 **Purpose:** use AI to build software well: specify precisely, verify with
@@ -266,10 +292,14 @@ use to filter candidates, and the testing every job needs.
 
 Every lesson uses the **change request** (`FEATURES.md`, B11): after the
 learner's design works, the lab adds a new requirement, and the Project map
-shows how many files and lines the change touches.
+shows how many files and lines the change touches. Every lesson is taught in
+the **code design view** (`FEATURES.md` B19): the classes drawn from the
+code, then alive while it runs. Lesson code is TypeScript, run live; the same
+design in Java is shown beside it, because many Indian interviews use Java.
 
 | Id | Question | You see | Interview |
 |---|---|---|---|
+| 13-00 | How do you approach any low-level design problem? | One small problem taken through the method in the code design view: the things and their jobs, how they relate, the interfaces between them, the states they can be in, what may run at the same time, what will change later, and the tests that prove it (Live) | The LLD answering method, explaining a class diagram |
 | 13-01 | What makes code easy or hard to change? | The same feature built two ways, then a change request; the Project map counts what each must touch (Live) | Coupling and cohesion, separation of concerns |
 | 13-02 | What do classes and objects really buy you? | Data and behaviour together vs apart; objects in memory and their links (Live, jsrun) | OOP pillars: encapsulation, abstraction, inheritance, polymorphism |
 | 13-03 | Why do people keep saying SOLID? | Each principle broken, the change request that hurts because of it, then fixed (Live) | SOLID with real reasons |
@@ -328,8 +358,13 @@ hand-written paths.
 
 So the learner meets the same systems again and again, each grows with them:
 
-- **The shop** (Modules 2–6): a small online shop whose server, API and
-  database the learner inspects, attacks and fixes.
+- **The shop, from first file to large system** (every module from 0 on;
+  `FEATURES.md` B20): one small online shop that grows with the course. It
+  starts as one file on one machine; each module adds what a real problem
+  forced (caching when it got slow, sign-in when it got users, a queue when
+  emails slowed checkout, replicas and sharding when it outgrew one database,
+  a phone app, monitoring after its first outage). The learner inspects,
+  attacks and fixes each version, and can step through its whole history.
 - **NexoraGuru itself** (Modules 0, 5, 9, 10): real cases from this site, such
   as its sign-in hand-off, its desktop updater and its CI pipeline.
 - **The chat** (Modules 3, 7, 11): from polling to a scaled real-time system.
