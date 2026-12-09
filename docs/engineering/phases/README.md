@@ -109,7 +109,7 @@ For each module, in curriculum order:
 
 | Phase | Title | Depends on | Status | Pull request |
 |---|---|---|---|---|
-| [P00](P00-evidence.md) | Evidence: measure before building | — | in progress (S2, S6, S11 wait for real devices or the server; S4 needs a CI job) | branch `claude/blissful-hawking-9djkzg` |
+| [P00](P00-evidence.md) | Evidence: measure before building | — | in progress (S2, S6, S11 wait for real devices or the server; S4 needs a CI job) | [#345](https://github.com/Gurudeep306/Nexora/pull/345) |
 | [P01](P01-motion-readiness.md) | Motion readiness | — | not started | — |
 | [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 | not started | — |
 | [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | not started | — |
