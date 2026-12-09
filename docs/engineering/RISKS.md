@@ -163,6 +163,27 @@ Two engine settings were also needed:
 - Freeing a runtime whose program left reference cycles aborted (a QuickJS
   teardown assertion), so teardown must be guarded or runtimes reused.
 
+**Built (P03, 2026-12-09).** jsrun keeps every rule above. It also found,
+and now keeps, three more:
+- **An anonymous function assigned to a name** (`const f = () => {}`) must
+  stay the direct right-hand side, or it loses its name.
+- **Nothing inside `with` is recorded**: there, even looking up the
+  recorder's names goes through the object, and a Proxy sees it.
+- **QuickJS's stack limit must be below what the WebAssembly host can bear**:
+  256 KiB. At 1 MiB, test262's deep-recursion tests crashed Node.
+
+Results:
+- **test262**: 1,628 tests (statements for, while, do-while, async-function;
+  expressions assignment, compound-assignment, prefix and postfix
+  increment, await; directive-prologue), every one with the same result plain
+  and instrumented. 19 fail both ways: QuickJS's own gaps, 6 proper tail calls
+  and 13 old assignment-order cases.
+- **Event order**: 14 event-order programs print exactly what Node prints.
+- **Browsers**: in Chromium (and in CI, Firefox and WebKit), the Worker's
+  event logs are byte-identical to Node's.
+- **Speed**: 10,000 steps record in 164 ms on the phone profile (CPU 4×
+  slower), well inside S1's 1-second target.
+
 ## R6. Drawing busy scenes smoothly — settled, measured in S5
 
 **Finding.** No rigorous recent benchmark exists, but reports agree that SVG

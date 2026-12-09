@@ -300,13 +300,27 @@ run unchanged.
 **Interface:**
 
 ```ts
-const run = await JsRun.start({ code, entry: 'main', maxSteps: 50_000, maxMs: 2_000 })
-for await (const e of run.events()) …
+const run = JsRun.start({ files: { 'main.js': code }, entry: 'main.js', maxSteps: 50_000, maxMs: 2_000 })
+for await (const batch of run.batches()) …      // events in batches, as recorded
+const all = await run.done                       // every event once the run has finished
+await run.act({ type: 'call', module: 'main.js', export: 'handle', args: [] })   // one more task
+run.stop()                                       // ends the Worker at once
 ```
 
-**Events:** `code.line` (with the changed variables), `call.enter` /
-`call.exit`, `stack` (the call stack), `task.queue` / `microtask.queue` /
-`timer.set` / `task.run`, `promise.state`, `console`, `error`, `limit.hit`.
+As an engine (`CONTRACTS.md` C2) its record holds `inputs: { files, entry,
+module?, hostModules?, setup? }`, `knobs: { maxSteps?, maxMs? }` and the seed.
+
+**Events** (registered in `engines/kinds.ts`): `code.line` (each statement,
+at its line) and `var.set` (each value a statement stores, captured on its
+way in, never read back); `call.enter` / `call.exit`; `stack` (the call stack,
+with an error or a limit); `await.suspend` / `await.resume` (an await or yield
+leaving the stack and coming back); `task.queue` / `task.run` /
+`timer.set` / `timer.clear`; `microtask.queue` / `microtask.run`;
+`promise.state` (a learner `new Promise` created and settled) and
+`promise.then`; `console`, `error`, `limit.hit`. The engine's README lists
+each kind's data and what is not recorded (the settling of promises made by
+async functions and built-ins, unhandled rejections, and anything inside
+`with`).
 
 **Tests:** a subset of **test262** (the ECMAScript conformance suite) run
 both plain and instrumented, which must give identical results, proving the
@@ -314,6 +328,14 @@ instrumentation never changes what the code does; and a library of programs
 whose exact event order is known from the ECMAScript and HTML standards (promise jobs before timers, and so on), each
 also run in Node to compare printed output; the step and time limits; code
 that tries to reach the page is refused.
+
+Built in P03 (`client/src/engineering/engines/jsrun/`, with its README):
+- all 1,628 tests of the test262 subset give identical results plain and
+  instrumented;
+- the 14 event-order programs print what Node prints;
+- in Chromium, Firefox and WebKit, the Worker's event logs are byte-identical
+  to Node's;
+- 10,000 steps record in 164 ms on the phone profile.
 
 **Label:** Live.
 

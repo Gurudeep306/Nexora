@@ -218,10 +218,15 @@ test('the real interface words parse, and pseudo.json keeps every argument', asy
   const t = createT({ lang: 'pseudo', catalogs: { en, pseudo } });
   const te = createT({ lang: 'en', catalogs: { en } });
   for (const id of Object.keys(en)) {
-    const p = t(id, values);
-    const e = te(id, values);
-    assert.ok(p.length >= Math.ceil(e.length * 1.3), `${id}: pseudo is about 40% longer`);
-    for (const [k, v] of Object.entries(values)) if (en[id].includes(`{${k}}`)) assert.ok(p.includes(String(v)), `${id} keeps the value of {${k}}`);
+    // every placeholder the message names gets a value (3 when not one of the samples above)
+    const vals = { ...values };
+    for (const m of en[id].matchAll(/\{\s*([A-Za-z_]\w*)/g)) if (!(m[1] in vals)) vals[m[1]] = 3;
+    const p = t(id, vals);
+    const e = te(id, vals);
+    // only words are lengthened; a message made of placeholders alone ("{name}: {message}") has none
+    const words = /[A-Za-z]/.test(en[id].replace(/\{[^{}]*(\{[^{}]*\}[^{}]*)*\}/g, ''));
+    if (words) assert.ok(p.length >= Math.ceil(e.length * 1.3), `${id}: pseudo is about 40% longer`);
+    for (const [k, v] of Object.entries(vals)) if (en[id].includes(`{${k}}`)) assert.ok(p.includes(String(v)), `${id} keeps the value of {${k}}`);
   }
 });
 

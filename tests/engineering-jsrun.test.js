@@ -203,3 +203,39 @@ test('instrumentation keeps directives first, function names and strictness', as
   const strict = await run('undeclared = 1\n');
   assert.equal(strict.find((x) => x.kind === 'error').data.name, 'ReferenceError');
 });
+
+test('JsRun.start runs through the Worker protocol: batches in order, the same events, actions, and stop', async () => {
+  const { JsRun } = await import(pathToFileURL(path.join(ENG, 'engines', 'jsrun', 'client.ts')).href);
+  const { serveJsRun } = await import(pathToFileURL(path.join(ENG, 'engines', 'jsrun', 'worker-main.ts')).href);
+  // An in-process stand-in for a Worker: messages cross asynchronously, as they do between threads.
+  const fakeWorker = () => {
+    const w = { onmessage: null, terminated: false, terminate() { this.terminated = true; } };
+    const handle = serveJsRun({ post: (m) => setImmediate(() => !w.terminated && w.onmessage?.({ data: structuredClone(m) })) });
+    let chain = Promise.resolve();
+    w.postMessage = (m) => { chain = chain.then(() => handle(structuredClone(m))); };
+    return w;
+  };
+  const src = "export let n = 0\nexport function bump() { n++; console.log('n', n) }\nfor (let i = 0; i < 3000; i++) { n = i }\nconsole.log('ready')\n";
+  const run = JsRun.start({ files: { 'main.js': src }, entry: 'main.js' }, fakeWorker);
+  const batches = [];
+  for await (const b of run.batches()) batches.push(b);
+  const all = await run.done;
+  assert.ok(batches.length > 1, 'a long run arrives in several batches');
+  assert.deepEqual(batches.flat().map((e) => e.seq), all.map((e) => e.seq));
+  all.forEach((e, i) => assert.equal(e.seq, i));
+  // the Worker gives exactly the events the engine gives directly
+  const direct = await run.record && (await host()).jsrun();
+  await direct.start(run.record);
+  const { canonical } = await import(pathToFileURL(path.join(ENG, 'engines', 'core', 'canonical.ts')).href);
+  assert.equal(canonical(all), canonical(direct.events()));
+  direct.stop();
+  const acted = await run.act({ type: 'call', module: 'main.js', export: 'bump', args: [] });
+  assert.deepEqual(printed(acted), ['n 3000']);
+  run.stop();
+  // stop works even while code would run forever
+  const endless = JsRun.start({ files: { 'main.js': 'for (;;) {}\n' }, entry: 'main.js', maxSteps: 1e9, maxMs: 60000 }, fakeWorker);
+  endless.stop();
+  const left = [];
+  for await (const b of endless.batches()) left.push(b);
+  assert.ok(true, 'batches() ends after stop()');
+});
