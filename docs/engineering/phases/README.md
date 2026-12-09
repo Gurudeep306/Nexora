@@ -148,7 +148,7 @@ For each module, in curriculum order:
 | [P16](P16-nexoradb-1.md) | NexoraDB, stage 1: storage, B+tree, SQL, planner | P02 | done | [Gurudeep306/Nexora#353](https://github.com/Gurudeep306/Nexora/pull/353) |
 | [P17](P17-nexoradb-2.md) | NexoraDB, stage 2: transactions, row versions, isolation | P16 | done | [Gurudeep306/Nexora#354](https://github.com/Gurudeep306/Nexora/pull/354) |
 | [P18](P18-module-6.md) | Module 6: data | P15, P17 | not started | — |
-| [P19](P19-sim.md) | sim: the scale and failure simulator, with Raft | P02 | not started | — |
+| [P19](P19-sim.md) | sim: the scale and failure simulator, with Raft | P02 | in progress (`claude/eng-p19-sim-1796824628`) | — |
 | [P20](P20-modules-7-and-11.md) | Modules 7 and 11: speed and scale, system design | P18, P19, P43 | not started | — |
 | [P21](P21-module-8.md) | Module 8: inside the browser | P20, P45 | not started | — |
 | [P22](P22-git-model.md) | The Git model | P02 | not started | — |

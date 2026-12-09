@@ -1,6 +1,6 @@
 # P19 — sim: the scale and failure simulator, with Raft
 
-**Status:** not started. **Branch:** `claude/eng-p19-sim-<timestamp>`.
+**Status:** in progress. **Branch:** `claude/eng-p19-sim-<timestamp>`.
 **Pull request title:** `Engineering P19: sim: the scale and failure simulator, with Raft`.
 
 ## Goal
