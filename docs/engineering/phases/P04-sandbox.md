@@ -1,6 +1,6 @@
 # P04 — Sandbox: the server framework, in the browser and in Node
 
-**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p04-sandbox-<timestamp>`.
+**Status:** in progress. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p04-sandbox-<timestamp>`.
 **Pull request title:** `Engineering P04: Sandbox: the server framework, in the browser and in Node`.
 
 ## Goal
