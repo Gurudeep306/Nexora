@@ -86,6 +86,11 @@ jobs:
       # server: every difference must be listed in
       # content/engineering/browser-differences.json (ENGINES.md §2, RISKS.md R11).
       - run: npm ci --no-audit --no-fund
+      # The app preview frame (P31): isolated from the site in every browser, its fetch through the bridge.
+      - name: App preview isolation
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/preview-browser.mjs --require-all
       - name: Browser model vs real browsers
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright

@@ -519,6 +519,16 @@ steps) that runs with Node on the learner's own computer.
 **Tests:** a fixture product runs identically in the preview and exported
 under Node; the frame cannot read the site's storage or cookies.
 
+**As built (P31):** `engines/preview/` (the frame's document, the bridge and
+the host) and `export/` (the folder and its ZIP). The frame also carries a
+content security policy with no network of its own, so the bridge is its
+only way out; links and forms go through the bridge too. In
+`tests/engineering-preview.test.js` the fixture product answers a script of
+requests identically in the preview and exported under Node, the exported
+folder's own tests pass, and a standard tool reads the ZIP back byte for
+byte; `scripts/engineering/preview-browser.mjs` proves the isolation in
+Chromium, Firefox and WebKit in CI.
+
 **Label:** Live.
 
 ## 10. The views (not engines, but built the same way)
