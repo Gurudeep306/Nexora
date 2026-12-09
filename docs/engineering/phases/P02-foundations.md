@@ -35,7 +35,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 - `client/src/engineering/i18n/t.ts`, `i18n/en.json`, `i18n/pseudo.json` (generated)
 - `client/src/engineering/lesson/blocks.ts`
 - `scripts/engineering/lesson.schema.json`, `scripts/engineering/check.mjs`, `package.json` script `engineering:check`
-- `content/engineering/languages.json`, `rules.json`, `glossary/en.json`, `misconceptions/en.json`, `superseded.json` (replaced standards, `FEATURES.md` A2)
+- `content/engineering/languages.json`, `rules.json`, `content/engineering/glossary/en.json`, `content/engineering/misconceptions/en.json`, `superseded.json` (replaced standards, `FEATURES.md` A2)
 - `client/src/engineering/adapters/` (empty folder with its README rule)
 
 ## Steps
