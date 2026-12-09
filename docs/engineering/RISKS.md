@@ -817,6 +817,28 @@ C++ and Python projects are drawn from their code but not run in the
 browser; the view says so. Running them live would need a different engine
 per language, which is out of scope until the course is complete.
 
+## R46. Labs judged in the learner's browser can be faked — settled
+
+**Risk.** Labs (`UNIVERSITY.md` §4) and checked problems run the learner's
+code in our engines in the browser. Anything sent to the browser can be
+read or changed: hidden tests could be copied and a pass faked, and passes
+feed the Proof page and readiness reports (`VALUE.md` V1, V4). Running every
+submission on our server is limited by its size (2 vCPU, 1 GB,
+`docs/deploy/SERVER.md`).
+
+**Decision.**
+- In the browser: the visible tests, for fast feedback while working.
+- **The pass that counts is decided on the server**: the learner submits;
+  the server runs the same engines in Node (`CONTRACTS.md` C1 keeps engine
+  cores runnable there) against **seeded hidden variants** that never reach
+  the browser (`VALUE.md` V2); one submission at a time per learner, a short
+  queue, a step and memory limit per run, and runs only for signed-in
+  learners. If the queue is long, the result arrives later, never a guess.
+- Practice problems in "Go deeper" are checked in the browser and say so;
+  they never count towards proof.
+- Phase P46 adds the contract (`CONTRACTS.md` C7) in its own first pull
+  request, then the judge; P39 includes the lab queue in its load tests.
+
 ## The spikes of phase P00 (each answers a risk with numbers)
 
 | Spike | Question | Pass | Result (2026-12-08) |

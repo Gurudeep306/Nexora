@@ -343,6 +343,8 @@ learner watches happen.
 - **Why each change happened:** every version opens with the incident that
   forced it (a slow sale, a leaked password, a lost order), shown running in
   the previous version, so the learner sees the problem before the fix.
+- **Accessible like every view:** the timeline reads as a list of versions
+  with what changed and why, by keyboard and screen reader (`UX.md` §5).
 - **The timeline view:** step through the versions; the Design Studio
   (B18) shows the architecture changing, the code design view (B19) the
   classes, the Project map (B10) the files, and the diff between any two

@@ -48,6 +48,8 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 6. The change request (`FEATURES.md` B11): a new requirement highlights every class, method and line it touches, before and after the learner's change, so a good design visibly touches less.
 7. The zoom from the Design Studio: a service block in P43 opens its own code design view when the learner has written that service (Module 14).
 
+8. Accessibility (`UX.md` §5): the code design view and the sequence view each have their `stepList` (objects created, each call and return, in order); every class, object and call is reachable by keyboard; races and design checks are announced in words, not colour alone.
+
 ## Tests and checks
 
 - Static extraction compared with hand-checked answers on fixture projects in every supported language (every class, member and relationship, with its line).
