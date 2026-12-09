@@ -1,6 +1,6 @@
 # P16 — NexoraDB, stage 1: storage, B+tree, SQL, planner
 
-**Status:** not started. **Branch:** `claude/eng-p16-nexoradb-1-<timestamp>`.
+**Status:** done ([Gurudeep306/Nexora#353](https://github.com/Gurudeep306/Nexora/pull/353)). **Branch:** `claude/eng-p16-nexoradb-1-<timestamp>`.
 **Pull request title:** `Engineering P16: NexoraDB, stage 1: storage, B+tree, SQL, planner`.
 
 ## Goal

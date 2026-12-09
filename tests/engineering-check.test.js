@@ -121,6 +121,11 @@ test('rule 8: no learner-facing literal text in scenes.ts', async () => {
   // Message ids, classes and developer errors are not learner-facing.
   assert.deepEqual(lintShownText('a.ts', "const a = 'eng.ui.next-step'; const b = 'ep-row ep-touch'; throw new Error('Bad input, stop.')\n"), []);
   assert.deepEqual(lintShownText('a.ts', "// not-shown: a test id\nconst a = 'Sample run, seed 1'\n"), []);
+  // A real system's own output (PostgreSQL's messages) is allowed in an engine core that says so, and only there.
+  const pg = "// verbatim-output: PostgreSQL\nconst m = 'Seq Scan on t1'\n";
+  assert.deepEqual(lintShownText('client/src/engineering/engines/db/core/x.ts', pg), []);
+  assert.equal(lintShownText('client/src/engineering/views/x.ts', pg).length, 1);
+  assert.equal(lintShownText('client/src/engineering/engines/db/core/x.ts', "// verbatim-output:\nconst m = 'Seq Scan on t1'\n").length, 1, 'the system must be named');
 });
 
 test('rule 9: no run of 12 words copied from a source outside quotation marks', async () => {

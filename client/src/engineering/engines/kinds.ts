@@ -86,6 +86,18 @@ export const KINDS: Record<string, KindSpec> = {
   'cors.preflight': { engine: 'browser', data: { url: 'string', method: 'string', headers: 'array', cached: 'boolean', ok: 'boolean' } },
   'cors.allow': { engine: 'browser', data: { url: 'string' } },
   'cors.block': { engine: 'browser', data: { url: 'string', stage: 'string' } },
+
+  // db (P16, ENGINES.md §3): NexoraDB, a teaching database following PostgreSQL
+  'db.parse': { engine: 'db', data: { statements: 'integer', kinds: 'array' } },
+  'db.plan': { engine: 'db', data: { shape: 'unknown', text: 'array' } },
+  'db.page.read': { engine: 'db', data: { rel: 'string', page: 'integer', hit: 'boolean', evicted: 'unknown' } },
+  'db.page.write': { engine: 'db', data: { rel: 'string', page: 'integer', hit: 'boolean', evicted: 'unknown' } },
+  'db.btree.visit': { engine: 'db', data: { index: 'string', node: 'integer', level: 'integer', leaf: 'boolean' } },
+  'db.btree.split': { engine: 'db', data: { index: 'string', node: 'integer', newNode: 'integer', level: 'integer', separator: 'array' } },
+  'db.btree.merge': { engine: 'db', data: { index: 'string', kept: 'integer', removed: 'integer', level: 'integer' } },
+  'db.btree.root': { engine: 'db', data: { index: 'string', root: 'integer', level: 'integer' } },
+  'db.result': { engine: 'db', data: { command: 'string', columns: 'array', rows: 'array' } },
+  'db.error': { engine: 'db', data: { code: 'string', message: 'string' } },
 }
 
 /** The message id of a kind's step-list line. */

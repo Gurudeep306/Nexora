@@ -420,6 +420,11 @@ engines imitate:
 tests (`ENGINES.md`). These suites are used only for testing and are never
 shipped to learners. Licences are re-checked in spike S10.
 
+**As built for NexoraDB stage 1 (P16, 2026-12-09).** sqllogictest
+`select1.test` and `select2.test` pass in full (2,062 records), as they do
+on PGlite through the same runner; an engine that is deliberately wrong
+passes 59 of 1,031, so the runner is checked too.
+
 **As built for the Browser model (P05, 2026-12-09).**
 
 - The WPT cookie files that set cookies over HTTP run against the cookie jar

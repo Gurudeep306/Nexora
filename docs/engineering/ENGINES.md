@@ -247,6 +247,14 @@ concurrency, which is compared with PostgreSQL's documented behaviour for each
 isolation level (the "Transaction Isolation" chapter of its documentation),
 written as tests, because PGlite cannot overlap transactions.
 
+**As built, stage 1 (P16):** both sqllogictest files pass in full (2,062
+records); the differential scripts and generated scripts agree with PGlite
+statement by statement, errors by SQLSTATE; all 10 lesson queries in
+`tests/fixtures/engineering/db/plans.json` get PostgreSQL's plan shape,
+which needed bitmap heap scans and index-only scans as well as the plan
+nodes listed above. Where the model is simpler than PostgreSQL is listed in
+`engines/db/README.md`.
+
 **Label:** Model ("how a real database works inside, tested against
 PostgreSQL"). Lessons that need real Postgres output show PGlite's own
 result, labelled Live.

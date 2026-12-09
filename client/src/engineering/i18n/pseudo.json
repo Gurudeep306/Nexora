@@ -154,5 +154,15 @@
   "eng.event.fetch.done": "ƒéţçĥ() îš đöñé: šţåţûš {status} ļö ŕéɱ îþšûɱ",
   "eng.event.cors.preflight": "Þŕéƒļîĝĥţ ƒöŕ {url}: {cached,select,other{ţĥé ƀŕöŵšéŕ åšķš ƒîŕšţ ŵîţĥ ÖÞŢÎÖÑŠ ļö ŕéɱ îþšûɱ đöļ} true{åļŕéåđý åļļöŵéđ ƀý å ŕéɱéɱƀéŕéđ öñé ļö ŕéɱ îþšûɱ đöļ}} ļö ŕéɱ",
   "eng.event.cors.allow": "ÇÖŔŠ ļéţš ţĥé þåĝé ŕéåđ ţĥé åñšŵéŕ ļö ŕéɱ îþšûɱ đöļ",
-  "eng.event.cors.block": "ÇÖŔŠ ƀļöçķš ţĥé þåĝé ƒŕöɱ ŕéåđîñĝ ţĥé åñšŵéŕ ļö ŕéɱ îþšûɱ đöļ šîţ"
+  "eng.event.cors.block": "ÇÖŔŠ ƀļöçķš ţĥé þåĝé ƒŕöɱ ŕéåđîñĝ ţĥé åñšŵéŕ ļö ŕéɱ îþšûɱ đöļ šîţ",
+  "eng.event.db.parse": "Ţĥé đåţåƀåšé ŕéåđš {statements} šţåţéɱéñţ(š) ļö ŕéɱ îþšûɱ",
+  "eng.event.db.plan": "Ţĥé þļåññéŕ çĥööšéš å þļåñ ļö ŕéɱ îþšûɱ",
+  "eng.event.db.page.read": "Þåĝé {page} öƒ {rel} îš ŕéåđ: {hit,select,other{ƒŕöɱ đîšķ ļö ŕéɱ} true{åļŕéåđý îñ ɱéɱöŕý ļö ŕéɱ}} ļö ŕéɱ îþšûɱ",
+  "eng.event.db.page.write": "Þåĝé {page} öƒ {rel} îš çĥåñĝéđ îñ ɱéɱöŕý ļö ŕéɱ îþšûɱ",
+  "eng.event.db.btree.visit": "Ţĥé îñđéẋ {index} ṽîšîţš ñöđé {node} öñ ļéṽéļ {level} ļö ŕéɱ îþšûɱ đöļ",
+  "eng.event.db.btree.split": "Ñöđé {node} öƒ {index} îš ƒûļļ åñđ šþļîţš; ñöđé {newNode} ţåķéš ţĥé ûþþéŕ ĥåļƒ ļö ŕéɱ îþšûɱ đöļ šîţ åɱéţ",
+  "eng.event.db.btree.merge": "Ñöđé {removed} öƒ {index} îš ûñđéŕ ĥåļƒ ƒûļļ åñđ ɱéŕĝéš îñţö ñöđé {kept} ļö ŕéɱ îþšûɱ đöļ šîţ",
+  "eng.event.db.btree.root": "{index} ĥåš å ñéŵ ŕööţ, ñöđé {root} ļö ŕéɱ îþšûɱ",
+  "eng.event.db.result": "{command}",
+  "eng.event.db.error": "Éŕŕöŕ {code}: {message} ļö ŕéɱ"
 }
