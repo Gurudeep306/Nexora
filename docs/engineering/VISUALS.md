@@ -52,7 +52,7 @@ learners read new scenes at once.
 
 | Thing | How it is drawn |
 |---|---|
-| **Actors** (browser, server, cache, database, queue, file, service) | A solid box (`ui-solid`) with one quiet icon and its name; each kind has one fixed icon in the whole course |
+| **Actors** (browser, server, cache, database, queue, file, service) | Zoomed out (many parts at once): a compact solid card (`ui-solid`) with its fixed icon, its name and its live state drawn on it (fill, queue, hit rate). Zoomed in on one part: its designed illustration with its insides (§7.2). The same object morphs between the two, never swapped |
 | **A request** | An arrow from sender to receiver with a filled chip for its method and path (`POST /orders`) |
 | **A response** | A return arrow with a chip for its status (`303 See Other`); the chip uses the state colours only for outcome (success, warning, error) |
 | **Data passing a boundary** | A small value chip riding the arrow, readable when paused |
@@ -203,7 +203,73 @@ boxes and links.
    before any lesson uses it. A view that draws a part as a plain box fails
    the design review (§6).
 
-### 7.3 Where this applies
+### 7.3 The right picture for each kind of idea
+
+Each kind of idea has one best way to be drawn, used everywhere so learners
+learn to read it once (built in P06, extended by the phase that first needs
+a kind):
+
+| Idea | Picture |
+|---|---|
+| A conversation between parts (a protocol, a request) | A sequence diagram, time flowing down, messages as arrows with chips |
+| Something that changes state (TCP, a transaction, an order) | A state machine with the current state lit and the event that moved it |
+| Where time goes | A timeline or waterfall, to scale, with the slow part named |
+| Where work goes (profiling) | A flame graph, widths to scale |
+| Things in parallel (threads, async, replicas) | Lanes side by side on one time axis |
+| Structure on disk or in memory (B+tree, pages, heap) | The structure itself, with the item being searched travelling through it |
+| Many machines | The system map (§7.2 illustrations) with traffic as flows |
+| Layers (the network stack, an app's layers) | A stack, the current layer lit, data wrapped and unwrapped as it moves |
+| Geography (latency, CDNs, cables) | A map of India and the world, distances to scale |
+| Comparisons (consistency models, isolation levels) | A small grid: rows are guarantees, columns are anomalies, each cell runnable |
+| Hashing and partitioning | A ring or a table of buckets, keys moving as nodes join or leave |
+| Change over time (the shop's versions, Git) | A timeline of versions with the diff between any two |
+
+### 7.4 Craft rules for every diagram
+
+1. **A grid and a type scale**: positions on an 8-px grid; three text sizes
+   only (label, detail, number), in the interface face; numbers in tabular
+   figures.
+2. **Lines**: orthogonal with rounded corners for system diagrams (ELK,
+   `TECH.md` §4); never crossing a box; crossings kept to the fewest the
+   layout allows; one arrowhead style; a label sits beside its line, never on
+   top of it.
+3. **Density**: at most about seven things competing for attention at once;
+   more is grouped and opened on demand (progressive disclosure).
+4. **Annotation**: the one thing that matters now gets a callout in plain
+   words, pointing at it; everything else is quieter.
+5. **Legends only when needed**, inside the picture, never a separate key to
+   decode.
+6. **Same object, same place**: an object keeps its position and look across
+   steps and zooms (object constancy, §1).
+7. **Both modes and every size**: tuned separately for light and dark; at
+   360 px the diagram reflows (vertical sequence, stacked lanes) instead of
+   shrinking until unreadable.
+
+### 7.5 The diagram review (scored, before any lesson ships)
+
+Every new diagram is scored 1 to 5 by a reviewer on five things: **correct**
+(matches the engine and the source), **clear** (the point is seen in five
+seconds), **beautiful** (meets §7.2 and §7.4), **accessible** (step list,
+keyboard, not colour alone) and **alive** (it moves only to explain). Any
+score below 4 sends it back. The owner approves the first diagram of each
+kind in §7.3 in the gallery (§6); later ones of that kind follow it.
+
+### 7.6 The showcase, everywhere
+
+- **Every lesson opens with its showcase**: the live picture of the whole
+  idea working, guided, in under a minute, before any explanation. It is
+  the lesson's first view and its share preview.
+- **Showcase mode**: any view full screen with large type and slower steps,
+  for a classroom projector or a live class (`VALUE.md` V5), driven by
+  keyboard, clicker or the teacher's phone.
+- **The gallery of everything** (`/engineering/gallery`, built in P37): every
+  showcase in the course on one page, grouped by module and by kind of
+  picture (§7.3), each runnable in place, searchable, linkable and
+  embeddable (`PRESENTATION.md` §7). It is the course's front window.
+- **The shop's life story** (`FEATURES.md` B20) is the showcase of the whole
+  course: one system's growth, playable from start to end.
+
+### 7.7 Where this applies
 
 - **Lessons**: every view.
 - **The Design Studio** (`FEATURES.md` B18): no code at all to design or run;

@@ -292,6 +292,9 @@ Fails the build when any of these is false:
       deep as the module's benchmark course takes the topic (the reviewer
       checks it against that course's topic list), and its problems pass
       their checks.
+- [ ] **Diagram review** (`VISUALS.md` §7.5): every new diagram scored 4 or
+      more on correct, clear, beautiful, accessible and alive; the lesson
+      opens with its showcase (§7.6).
 - [ ] **Picture first** (`VISUALS.md` §7): the lesson can be followed from
       its pictures alone with the Code pane closed; every part is drawn
       with its designed illustration, never a plain box.
