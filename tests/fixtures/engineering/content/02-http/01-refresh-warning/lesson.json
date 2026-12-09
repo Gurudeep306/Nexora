@@ -56,6 +56,16 @@
       "scene": "order"
     },
     {
+      "id": "ai-check",
+      "scene": "order",
+      "kind": "ai-check",
+      "options": [
+        "a",
+        "b"
+      ],
+      "answer": "b"
+    },
+    {
       "id": "check",
       "kind": "check"
     },

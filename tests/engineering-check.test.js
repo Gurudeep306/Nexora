@@ -69,6 +69,10 @@ test('rule 1: schema, unique ids, known step kinds, scenes that exist', async ()
   });
   await failsOnly(1, ({ json }) => json('lesson.json', (l) => void (l.steps[3].scene = 'missingScene')));
   await failsOnly(1, ({ json }) => json('lesson.json', (l) => void (l.check[0].answer = 'z')));
+  // An AI check names where the mistake could be (options) and where it is (answer).
+  await failsOnly(1, ({ json }) => json('lesson.json', (l) => void delete l.steps.find((s) => s.kind === 'ai-check').options));
+  await failsOnly(1, ({ json }) => json('lesson.json', (l) => void (l.steps.find((s) => s.kind === 'ai-check').answer = 'z')));
+  await failsOnly(1, ({ json }) => json('lesson.json', (l) => void Object.assign(l.steps.find((s) => s.id === 'explain-1'), { options: ['a', 'b'] })));
 });
 
 test('rule 2: every language file has exactly the markers lesson.json asks for', async () => {
@@ -101,6 +105,7 @@ test('rule 3: a line already explained in an earlier code file needs no second b
 test('rule 4: every prediction and check option has a why', async () => {
   await failsOnly(4, ({ text }) => text('en.md', (s) => s.replace(/@@ predict-1\.a\.why\n[^@]*/, '')));
   await failsOnly(4, ({ text }) => text('en.md', (s) => s.replace(/@@ c1\.b\.why\n[^@]*/, '')));
+  await failsOnly(4, ({ text }) => text('en.md', (s) => s.replace(/@@ ai-check\.a\.why\n[^@]*/, '')));
 });
 
 test('rule 5: every drill question has a model answer', async () => {

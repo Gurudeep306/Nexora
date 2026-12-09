@@ -187,7 +187,7 @@ export function checkLesson(dir, shared, { sources } = {}) {
   }
   for (const s of lesson.steps) {
     if (s.options && s.answer !== undefined && !s.options.includes(String(s.answer))) add(1, lessonFile, `step ${s.id}: the answer "${s.answer}" is not one of its options`)
-    if (s.options && s.kind !== 'predict') add(1, lessonFile, `step ${s.id}: only predictions have options`)
+    if (s.options && s.kind !== 'predict' && s.kind !== 'ai-check') add(1, lessonFile, `step ${s.id}: only predictions and AI checks have options`)
   }
   for (const c of lesson.check) if (!c.options.includes(c.answer)) add(1, lessonFile, `check ${c.id}: the answer "${c.answer}" is not one of its options`)
 
@@ -232,7 +232,7 @@ export function checkLesson(dir, shared, { sources } = {}) {
   }
   for (const s of lesson.steps) {
     need(s.kind === 'indepth' ? `indepth ${s.id}` : s.id)
-    if (s.kind === 'predict' && s.options) for (const o of s.options) need(`${s.id}.${o}`)
+    if ((s.kind === 'predict' || s.kind === 'ai-check') && s.options) for (const o of s.options) need(`${s.id}.${o}`)
     if (s.kind === 'ai-check') {
       need(`${s.id}.answer`)
       need(`${s.id}.prompt`)
@@ -245,7 +245,7 @@ export function checkLesson(dir, shared, { sources } = {}) {
   for (const d of lesson.drill) need(`drill ${d}`)
   for (const s of lesson.sources) need(`source ${s.id}`)
   // Rule 4 and 5 add their own required blocks (so they are not "unknown" below).
-  for (const s of lesson.steps) if (s.kind === 'predict' && s.options) for (const o of s.options) need(`${s.id}.${o}.why`, 4)
+  for (const s of lesson.steps) if ((s.kind === 'predict' || s.kind === 'ai-check') && s.options) for (const o of s.options) need(`${s.id}.${o}.why`, 4)
   for (const c of lesson.check) for (const o of c.options) need(`${c.id}.${o}.why`, 4)
   for (const d of lesson.drill) need(`drill ${d}.model`, 5)
   // Rule 13 asks for the Go deeper blocks: the formal model, each problem, a

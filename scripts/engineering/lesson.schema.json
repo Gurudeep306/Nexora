@@ -393,6 +393,21 @@
               "answer"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ai-check"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "answer"
+            ]
+          }
         }
       ]
     },
@@ -664,6 +679,41 @@
               "maximum": 1000000,
               "description": "all submitted files together"
             }
+          }
+        }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "description": "A module's placement check, content/engineering/<module>/placement/placement.json (CONTRACTS.md C6, PEDAGOGY.md §4)",
+      "additionalProperties": false,
+      "required": [
+        "module",
+        "version",
+        "pass",
+        "questions"
+      ],
+      "properties": {
+        "module": {
+          "type": "string",
+          "pattern": "^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pass": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "the share of questions to get right to pass"
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/question"
           }
         }
       }

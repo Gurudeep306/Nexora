@@ -197,6 +197,13 @@ logs before any engine exists.
   follow the same schema (`$defs/deeper` and `$defs/lab`). A lab's hidden
   tests are server code (`src/engineering/labs/<module>.js`), never content
   the browser can load.
+- A module's **placement check** ("I already know this", `PEDAGOGY.md` §4)
+  is `content/engineering/<module>/placement/placement.json`, following
+  `$defs/placement` of the same schema: `{ module, version, pass, questions }`,
+  where `pass` is the share of questions to get right (0–1) and each question
+  is `{ id, options, answer }` like a lesson's check. Its `en.md` has the
+  blocks `placement` (one line on what passing does), each question id, and
+  `<id>.<option>` and `<id>.<option>.why`.
 - Message ids: `eng.ui.<key>` (interface words), `eng.event.<kind>` (step-list
   lines), `eng.rule.<id>` (Why-chain rules), `eng.label.<scene>.<key>`
   (words in a lesson's views).
@@ -207,17 +214,27 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 
 | Method and path | Body | Answer |
 |---|---|---|
-| `GET /api/engineering/progress` | — | every lesson's state for me |
+| `GET /api/engineering/progress` | — | `{ lessons, placement }`: for each lesson I started, `{ version, state, predictions, ai, check, drills, doneAt }` (`state` is `started` or `done`; `predictions`, `ai` and `drills` list the step or drill ids answered; `check` is my best score 0–1 or null); for each module, `{ passed, at }` |
 | `POST /api/engineering/lessons/:id/predictions` | `{ step, option }` | `{ ok }` (recorded once per step) |
 | `POST /api/engineering/lessons/:id/check` | `{ answers }` | `{ correct, reasons }` |
-| `POST /api/engineering/lessons/:id/ai-check` | `{ answer }` | `{ ok }` |
-| `POST /api/engineering/lessons/:id/complete` | — | `{ ok }`, or 409 until earned |
+| `POST /api/engineering/lessons/:id/ai-check` | `{ step, answer }` (the option the learner picked as the mistake: an `ai-check` step has `options` and an `answer`, C6) | `{ ok, correct }` (recorded once per step) |
+| `POST /api/engineering/lessons/:id/drill` | `{ drill, answer }` (an Explain-back answer in the learner's own words, typed or spoken; at most 4,000 characters) | `{ ok }`; the model answer is shown after |
+| `POST /api/engineering/lessons/:id/complete` | — | `{ ok }`, or 409 `{ missing }` until earned: a prediction for every `predict` step, an answer for every `ai-check` step, the check answered (any score) and at least one drill answer (`LESSON-SPEC.md` §2). Marked once, at the current lesson version |
+| `POST /api/engineering/placement/:module` | `{ answers }` | `{ passed, correct, total, reasons }`; passing gives the module's lessons their expert form (`LESSON-SPEC.md` §2). Recorded every time; the best stands |
 | `POST /api/engineering/ask` | the snapshot (C8) | `{ answer }` |
 | `GET /api/engineering/me/export` | — | all my learning data as JSON |
 | `DELETE /api/engineering/me` | — | deletes all my learning data |
 | `POST /api/engineering/labs/:module/submit` | `{ files }` (path → text, the learner's lab work) | `{ state: "queued" }` (202); 409 while one of mine is queued or running; 400 for an unknown module or files over the lab's limits |
 | `GET /api/engineering/labs/:module/result` | — | `{ state, score?, report? }`, my latest submission: `state` is `none`, `queued`, `running`, `done` or `error`; `score` is passed variants ÷ all; `report` is `{ passed, total, failures: [{ test, message, values? }] }` |
 | `POST /api/engineering/lessons/:id/deeper` | `{ problem, answer }` | `{ correct }`: true or false for a problem with an automatic check, null for one with a model answer only; recorded, never counted as proof |
+
+**Lesson checks are learning, not proof.** The player has the lesson's
+content, answer keys included (a prediction must run the stage at once), so
+the server grades checks and decides completion, but a determined learner
+could read a key. Proof comes from labs judged on the server, below
+(`RISKS.md` R46). A learner who keeps their learning on their device
+(`RISKS.md` R15) uses the same rules in the browser and the server holds
+nothing for them.
 
 **Labs are judged on the server** (`RISKS.md` R46): the server runs the
 lab's engines in Node against seeded hidden variants. A variant's seed,
@@ -231,7 +248,9 @@ neither the Proof page nor readiness reads them.
 Tables (core store, `docs/ops/DATA_SPLIT.md`): `eng_progress (user_id,
 lesson_id, version, state, read_at, done_at)`, `eng_predictions (user_id,
 lesson_id, step, option, correct, at)`, `eng_checks (user_id, lesson_id,
-answers, score, at)`, `eng_labs (user_id, module, version, seed, state,
+answers, score, at)`, `eng_ai_checks (user_id, lesson_id, step, answer,
+correct, at)`, `eng_drills (user_id, lesson_id, drill, answer, at)`,
+`eng_placement (user_id, module, answers, score, passed, at)`, `eng_labs (user_id, module, version, seed, state,
 score, report, at)`, `eng_deeper (user_id, lesson_id, problem, answer,
 correct, at)`.
 
