@@ -119,7 +119,7 @@ For each module, in curriculum order:
 |---|---|---|---|---|
 | [P00](P00-evidence.md) | Evidence: measure before building | — | done (S2, S6's dialogs and S11 still wait for the owner's phone and server; they gate P06, P12 and P29) | [#343](https://github.com/Gurudeep306/Nexora/pull/343) |
 | [P01](P01-motion-readiness.md) | Motion readiness | — | done | [#344](https://github.com/Gurudeep306/Nexora/pull/344) |
-| [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 (merged; S2, S6, S11 may still wait) | in progress (`claude/eng-p02-foundations-1796783759`) | [Gurudeep306/Nexora#347](https://github.com/Gurudeep306/Nexora/pull/347) |
+| [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 (merged; S2, S6, S11 may still wait) | done | [Gurudeep306/Nexora#347](https://github.com/Gurudeep306/Nexora/pull/347) |
 | [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | not started | — |
 | [P04](P04-sandbox.md) | Sandbox: the server framework, in the browser and in Node | P02, P03 | not started | — |
 | [P05](P05-browser-model.md) | Nexora Browser and the lab server base | P02 | not started | — |
