@@ -1,6 +1,6 @@
 # P46 — The university bar: coverage map, deeper layer and labs
 
-**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p46-university-bar-<timestamp>`.
+**Status:** done ([Gurudeep306/Nexora#360](https://github.com/Gurudeep306/Nexora/pull/360)). **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p46-university-bar-<timestamp>`.
 **Pull request title:** `Engineering P46: The university bar`.
 
 ## Goal

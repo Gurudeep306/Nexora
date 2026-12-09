@@ -167,6 +167,29 @@ replays exactly and can be compared with another (two worlds); and what the
 learner predicted, explained and fixed becomes their record. Our own
 features are checked against the field once a year (`RISKS.md`, R20).
 
+**Searched again for B20 (phase P46, 2026-12-09).** One system growing
+across a course is not new:
+- the open-source System Design Interactive lab has a "System Evolution"
+  mode (one system across eight stages, each component appearing because
+  the last stage failed) and a "Compare Mode" (four side-by-side designs);
+- Box by Box grows one Instagram-like app from one server to millions of
+  users across its lessons;
+- learn-system-design has an "Evolutions" track (one system, one bottleneck
+  at a time).
+
+Deterministic replay of a simulated design exists too: Breakscale runs the
+same seed and topology identically, every fault can be undone, and a pinned
+run can be compared with the current one.
+
+What we did not find anywhere: one system whose real code runs in every
+version (the same code the lessons walk through), where the learner can
+rewind to a turning point, take another path and watch both paths run side
+by side. Sources: https://github.com/mariusciurea/system-design-learning-platform,
+https://github.com/sujalsoni26/box-by-box-system-design,
+https://github.com/vibhu-0511/learn-system-design,
+https://github.com/xevrion/breakscale (each project's README, read
+2026-12-09).
+
 ### 13. Your own connection, live
 
 Instead of showing someone else's recorded connection, the course shows the
@@ -354,10 +377,12 @@ learner watches happen.
   consequences in the chaos lab, beside the path the course took.
 
 Every version is a set of lesson files built with the module that introduces
-it, and checked by the same gates. We have not yet found a course or simulator
-where one system's whole evolution can be run, rewound and compared; before
-the course says so publicly, phase P46 searches again and records what it
-finds (`FEATURES.md` B12).
+it, and checked by the same gates. One system growing through a course, and
+simulated designs that replay and compare, already exist elsewhere (P46's
+search, `FEATURES.md` B12), so the course never claims either is new. What
+is ours is the combination: the real code of every version runs, and the
+learner can rewind to any turning point, take another path and compare both
+running.
 
 ## Part C — Building with AI, correctly
 

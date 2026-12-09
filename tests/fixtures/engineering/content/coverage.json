@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-09",
+  "sources": {
+    "cs2023": { "title": "CS2023 Body of Knowledge", "url": "https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf", "checked": "2026-12-09" }
+  },
+  "units": [
+    { "id": "NC-Applications", "source": "cs2023", "title": "Networked applications", "lessons": ["02-01"] },
+    { "id": "NC-Emerging", "source": "cs2023", "title": "Emerging topics", "out": "research topics beyond what an engineer meets" }
+  ]
+}

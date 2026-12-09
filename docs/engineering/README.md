@@ -45,7 +45,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 ## Size of the course
 
 17 modules (Module 15, "Start from zero", is studied first; Module 16,
-distributed systems, comes after Module 11), 151 lessons, about 25 minutes
+distributed systems, comes after Module 11), 151 lessons (and four more proposed by the coverage map, P46), about 25 minutes
 each with their views and practice: roughly 63 hours of study, plus the Design Studio and the code design view, open to every learner for good, plus the module detective cases and the
 system design capstones.
 

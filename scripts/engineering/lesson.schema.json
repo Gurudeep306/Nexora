@@ -248,6 +248,9 @@
           }
         }
       }
+    },
+    "deeper": {
+      "$ref": "#/$defs/deeper"
     }
   },
   "$defs": {
@@ -392,6 +395,278 @@
           }
         }
       ]
+    },
+    "deeper": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "\"Go deeper\" (UNIVERSITY.md §2): the formal model (block \"deeper model\"), its primary sources and two to four problems. Optional to the learner, required of every lesson (LESSON-SPEC.md §6 rule 13).",
+      "required": [
+        "sources",
+        "problems"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "ids from the lesson's sources: the standard or original paper to read, named with its part in the \"deeper model\" block"
+        },
+        "scene": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+          "description": "a scene of scenes.ts that shows the formal model running (UNIVERSITY.md §5)"
+        },
+        "problems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/deeperProblem"
+          }
+        }
+      }
+    },
+    "deeperProblem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "level"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "level": {
+          "enum": [
+            "routine",
+            "harder",
+            "hard"
+          ]
+        },
+        "check": {
+          "$ref": "#/$defs/autoCheck"
+        },
+        "examples": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pass",
+            "fail"
+          ],
+          "description": "answers the checker runs the check on: every pass must pass and every fail must fail",
+          "properties": {
+            "pass": {
+              "type": "array",
+              "minItems": 1
+            },
+            "fail": {
+              "type": "array",
+              "minItems": 1
+            }
+          }
+        }
+      },
+      "if": {
+        "required": [
+          "check"
+        ]
+      },
+      "then": {
+        "required": [
+          "examples"
+        ]
+      }
+    },
+    "autoCheck": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "answer"
+          ],
+          "properties": {
+            "type": {
+              "const": "value"
+            },
+            "answer": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "options",
+            "answer"
+          ],
+          "properties": {
+            "type": {
+              "const": "choice"
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/option"
+              }
+            },
+            "answer": {
+              "$ref": "#/$defs/option"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "engine",
+            "export"
+          ],
+          "properties": {
+            "type": {
+              "const": "run"
+            },
+            "engine": {
+              "enum": [
+                "sandbox",
+                "browser",
+                "db",
+                "jsrun",
+                "sim",
+                "git",
+                "map",
+                "wire"
+              ]
+            },
+            "export": {
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$",
+              "description": "a function exported by the lesson's deeper.ts: (answer) => boolean, run in the browser for feedback and on the server to record"
+            }
+          }
+        }
+      ]
+    },
+    "lab": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A module's lab (content/engineering/<module>/lab/lab.json, UNIVERSITY.md §4). Its text is lab/en.md (blocks \"task\" and \"test <id>\"); its hidden tests are server code (src/engineering/labs/<module>.js), judged on seeded variants (RISKS.md R46).",
+      "required": [
+        "module",
+        "version",
+        "engines",
+        "starter",
+        "visible",
+        "hidden",
+        "limits"
+      ],
+      "properties": {
+        "module": {
+          "type": "string",
+          "pattern": "^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "engines": {
+          "$ref": "#/properties/engines"
+        },
+        "starter": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^starter/[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"
+          },
+          "description": "the files the learner starts from; their paths (without starter/) are the files they submit"
+        },
+        "visible": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "tests exported by lab/visible.ts, run in the browser while working"
+        },
+        "hidden": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tests",
+            "variants"
+          ],
+          "properties": {
+            "tests": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "variants": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "description": "seeded variants per submission; the score is passed variants ÷ all"
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "steps",
+            "ms",
+            "files",
+            "bytes"
+          ],
+          "properties": {
+            "steps": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 5000000
+            },
+            "ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 20000,
+              "description": "wall-clock limit for one variant"
+            },
+            "files": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 1000000,
+              "description": "all submitted files together"
+            }
+          }
+        }
+      }
     }
   }
 }

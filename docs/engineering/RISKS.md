@@ -899,6 +899,30 @@ submission on our server is limited by its size (2 vCPU, 1 GB,
 - Phase P46 adds the contract (`CONTRACTS.md` C7) in its own first pull
   request, then the judge; P39 includes the lab queue in its load tests.
 
+**As built (P46, 2026-12-09).** `src/engineering/judge.js` runs the
+learner's files inside jsrun (QuickJS, every step counted), never as Node
+code: a step limit per call and a time limit per variant. One queue for the
+server, one submission queued or running per learner (409 otherwise), a
+fresh random seed per submission kept only in `eng_labs`. A failure names
+the hidden test, a message id and the values the learner's own code
+returned; the tests check that no answer contains the seed or any number of
+a hidden variant, and that the hidden tests are never served. A small
+harness file beside the learner's files calls each export inside try/catch,
+so a thrown error is told apart from a missing return. Known limits: a lab's
+exports must be synchronous (jsrun records a returned promise, not its
+value); after a restart, unfinished submissions end as errors and are sent
+again.
+
+**Finding (P46): the server must run Node 22.18 or later.** The judge and
+the Go deeper run checks import the engines' TypeScript directly, which Node
+does without flags only from 22.18 (type stripping). The server's setup
+script installs "Node 22" without a minor version (`deploy/oracle/setup.sh`).
+If an older 22 is installed, judging answers "the judge can't run right
+now" instead of guessing; nothing else on the site changes. P39 checks the
+version before any lab goes live, and the engine packages (QuickJS, acorn,
+astring) are now in the server's own dependencies at the client's pinned
+versions.
+
 ## The spikes of phase P00 (each answers a risk with numbers)
 
 | Spike | Question | Pass | Result (2026-12-08) |
