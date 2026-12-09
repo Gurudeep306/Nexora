@@ -268,6 +268,17 @@ Fails the build when any of these is false:
    (the step's `slice.links`, each naming one of its scene's `parts`). The
    check, drill and sources steps are assessment and reference, not taught on
    the stage, so they are the only kinds without a scene.
+13. University bar (`UNIVERSITY.md` §2): every lesson has a `deeper` part
+   with its formal model, at least one primary source and two to four
+   problems, each with an automatic check or a model answer; every module
+   has a lab with hidden tests.
+14. Coverage (`UNIVERSITY.md` §3): every unit in
+   `content/engineering/coverage.json` names the lessons that teach it or a
+   reason it is out of scope, and every lesson it names exists.
+
+Rules 1–12 are enforced from P02 on; rules 13 and 14 join the checker in
+P46, which adds the `deeper` part, the module `lab` and `coverage.json` to the
+format first.
 
 Problems in the shared files (`languages.json`, `rules.json`, the glossary,
 misconceptions, `superseded.json`) and in the interface words (every message
@@ -321,6 +332,13 @@ fails the check rather than passing silently.
       0 axe violations.
 - [ ] Every view passes `VISUALS.md` §6: geometry, mid-transition and
       stability tests, approved screenshots, smoothness on the phone profile.
+- [ ] **University bar** (`UNIVERSITY.md`): the "Go deeper" layer is as
+      deep as the module's benchmark course takes the topic (the reviewer
+      checks it against that course's topic list), and its problems pass
+      their checks.
+- [ ] **Diagram review** (`VISUALS.md` §7.5): every new diagram scored 4 or
+      more on correct, clear, beautiful, accessible and alive; the lesson
+      opens with its showcase (§7.6).
 - [ ] **Picture first** (`VISUALS.md` §7): the lesson can be followed from
       its pictures alone with the Code pane closed; every part is drawn
       with its designed illustration, never a plain box.

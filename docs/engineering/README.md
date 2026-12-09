@@ -23,6 +23,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
 | `IDEAS.md` | Every new idea, scored on value, novelty, fit, cost and risk; which were promoted into the plan and why the rest were not |
 | `VALUE.md` | Why it is worth building: the problem in numbers, the ideas that make it valuable and hard to copy (replayable proof, seeded variants, the grounded interview simulator, readiness by role, the classroom, the growing library), how outcomes are measured, honest options for sustaining it |
+| `UNIVERSITY.md` | **The university bar**: the curriculum standard (CS2023) and a benchmark university course for every module, three layers in every lesson (see it, understand it, go deeper), the coverage map and a lab in every module |
 | `PEDAGOGY.md` | The learning research behind the lesson design, and what each finding requires of every lesson |
 | `VISUALS.md` | The visual standard: research-based principles, one visual grammar for every view, motion, text, craft, and the seven ways we prove every frame is right |
 | `PRESENTATION.md` | How the course appears on the site: everything alive, the hub and its live panel, try before signing up, every page's purpose, and how the interface is proved outstanding |
@@ -31,21 +32,21 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `CURRICULUM.md` | Every module and every lesson: its question, what is seen, the interview questions |
 | `CONTRACTS.md` | The exact shared interfaces (events, runs, HTTP messages, the server module, views, lesson content, the server API) that let phases be built independently |
 | `TECH.md` | Every technology: what we use, what we rejected and why, licences, the dependency rules |
-| `ENGINES.md` | The nine engines and tools we build ourselves, plus the toy machine of Module 15: what each does, its interface, the events it emits, its tests |
+| `ENGINES.md` | The nine engines and tools we build ourselves, plus the toy machine of Module 15 and the Project map's design level: what each does, its interface, the events it emits, its tests |
 | `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
 | `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the spikes of phase P00 that measure the open ones |
 | `RELEASES.md` | **What ships when**: Release 1 (the smallest slice that shows what makes this course different) and every release after, each complete and shareable, with its launch and what it measures |
 | `PREMORTEM.md` | "It failed. Why?": eight ways the project could fail, and what the plan does about each |
 | `REVIEW-PERSPECTIVES.md` | The plan inspected from every side (beginner, expert, cheap phone, screen reader, Hindi speaker, teacher, employer, attacker, lawyer, owner paying, builders, search engine, failures, twenty years, wellbeing), what each found and what changed |
 | `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
-| `phases/README.md` | **The 44 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P43-…`), each complete on its own |
+| `phases/README.md` | **The 47 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P46-…`), each complete on its own |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
 
 ## Size of the course
 
-16 modules (Module 15, "Start from zero", is studied first, then 0–14), 134
-lessons, about 25 minutes each with their views and practice: roughly 56
-hours of study, plus the Design Studio, open to every learner for good, plus the module detective cases and the
+17 modules (Module 15, "Start from zero", is studied first; Module 16,
+distributed systems, comes after Module 11), 151 lessons, about 25 minutes
+each with their views and practice: roughly 63 hours of study, plus the Design Studio and the code design view, open to every learner for good, plus the module detective cases and the
 system design capstones.
 
 ## What this plan can and cannot promise

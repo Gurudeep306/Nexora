@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // npm run engineering:check: the course's content and source checker.
-// Fails when any rule of docs/engineering/LESSON-SPEC.md §6 is broken in any
-// lesson under content/engineering/, and checks what every lesson shares
+// Fails when any of rules 1–12 of docs/engineering/LESSON-SPEC.md §6 is
+// broken in any lesson under content/engineering/ (rules 13 and 14, the
+// university bar and coverage, join in phase P46), and checks what every lesson shares
 // (languages, rules, glossary, misconceptions, superseded standards, the
 // interface words and their pseudo-language) and the source rules of
 // CONTRACTS.md C1 (scripts/engineering/lint.mjs).

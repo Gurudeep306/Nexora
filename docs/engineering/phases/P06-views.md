@@ -51,7 +51,8 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
    states (idle, busy, overloaded, failed), light and dark, crisp at every
    zoom; the owner approves it in the gallery. Do not redo P28: extend its
    style.
-8. Code and picture linked both ways (`VISUALS.md` §7.1), and the Code pane
+8. The diagram kinds of `VISUALS.md` §7.3 needed by the first modules (sequence, state machine, timeline, lanes, stack, system map), each following the craft rules (§7.4) and passing the scored review (§7.5), with the owner approving the first of each kind; and showcase mode (§7.6).
+9. Code and picture linked both ways (`VISUALS.md` §7.1), and the Code pane
    closed by default on phones.
 
 ## Tests and checks

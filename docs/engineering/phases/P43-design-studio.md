@@ -48,6 +48,8 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 7. Export: a design document in our own outline (the method's eight answers, the diagram, each decision with its reason and the alternatives rejected, the run's results); and a hand-off to Module 14 that becomes the starting spec of the learner's product.
 8. Save and share: designs are runs (`RunRecord`), so they replay exactly and can go on the Proof page (P27, P36).
 
+9. Accessibility (`UX.md` §5): every Studio view has its `stepList` for screen readers; the whole Studio can be built and run with the keyboard alone (add a block, link, set a value, run, read the review); results are readable without colour.
+
 ## Tests and checks
 
 - Simulator fidelity (`ENGINES.md` §6, `RISKS.md` R43): every Studio run checks Little's law within its tolerance; the reference designs reproduce the closed-form results for M/M/1 and M/M/c (Erlang C waiting probability and mean wait, and the exponential tail of the wait) within stated tolerances over many seeds.

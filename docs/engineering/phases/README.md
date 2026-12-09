@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **44 phases** (P00–P43). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
+The build is split into **47 phases** (P00–P46). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -51,6 +51,7 @@ After P02 (all in parallel):
                             └─► P31 App preview (needs P04 and P05)
   P16 NexoraDB 1 ─► P17 NexoraDB 2
   P19 sim ─► P43 Design Studio (also needs P06, P07, P28)
+  P44 Code design view (needs P03, P06, P11, P28 and spike S12)
   P22 Git model
   P06 Views (also needs P01, P28) ─► P07 Why and time
                                  ─► P08 Player and site (also needs P28)
@@ -59,13 +60,16 @@ After P02 (all in parallel):
                                  ─► P11 Project map
   P30 Hub and presentation (needs P08, P28, P29)
 
+After P02, also:
+  P46 The university bar (coverage map, "Go deeper", labs)
+
 The pilot:
-  P12 Pilot (needs P03–P10 and P29), approved by the owner; then 00-01,
+  P12 Pilot (needs P03–P10, P29 and P46), approved by the owner; then 00-01,
   02-02 and 02-03 for Release 1
 
 Then the modules, one after another (curriculum order):
   P42 Module 15, start from zero (needs P12, P03, P06, P28) ─► P13 Module 2 ─► P14 Modules 0–1 (+P29) ─► P15 Modules 3–5
-  ─► P18 Module 6 (+P17) ─► P20 Modules 7, 11 (+P19) ─► P21 Module 8
+  ─► P18 Module 6 (+P17) ─► P20 Modules 7, 11 (+P19, P43) ─► P45 Module 16 ─► P21 Module 8
   ─► P23 Module 9 (+P22) ─► P24 Module 10 ─► P25 Module 12
   ─► P26 Module 13 (+P11) ─► P32 Module 14 (+P31)
 
@@ -103,7 +107,15 @@ For each module, in curriculum order:
    - the **detective case**: the broken system, its symptoms, logs and
      graphs, the cause, the fix, and the test that catches it;
    - the **Constructing** task (`PEDAGOGY.md` §1): what the learner builds
-     themselves in this module.
+     themselves in this module, and the module's **lab** (`UNIVERSITY.md`
+     §4) with its hidden tests;
+   - **the shop's version for this module** (`FEATURES.md` B20): built
+     from the previous module's version, opening with the incident that
+     forced the change, with its timeline entry;
+   - per lesson, its **Go deeper** layer (`UNIVERSITY.md` §2): the formal
+     model, the primary source and the problems;
+   - which units of `content/engineering/coverage.json` the module covers,
+     checked against its benchmark course (`UNIVERSITY.md` §1).
    The owner or a reviewer from a different model family approves the
    outline before any lesson is written.
 2. **Any new view or engine feature** the outline needs is built first, to
@@ -129,7 +141,7 @@ For each module, in curriculum order:
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | not started | — |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | not started | — |
 | [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |
-| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29 | not started | — |
+| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | not started | — |
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12, P42 | not started | — |
 | [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29, P11 | not started | — |
 | [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |
@@ -138,12 +150,12 @@ For each module, in curriculum order:
 | [P18](P18-module-6.md) | Module 6: data | P15, P17 | not started | — |
 | [P19](P19-sim.md) | sim: the scale and failure simulator, with Raft | P02 | not started | — |
 | [P20](P20-modules-7-and-11.md) | Modules 7 and 11: speed and scale, system design | P18, P19, P43 | not started | — |
-| [P21](P21-module-8.md) | Module 8: inside the browser | P20 | not started | — |
+| [P21](P21-module-8.md) | Module 8: inside the browser | P20, P45 | not started | — |
 | [P22](P22-git-model.md) | The Git model | P02 | not started | — |
 | [P23](P23-module-9.md) | Module 9: shipping software | P21, P22 | not started | — |
 | [P24](P24-module-10.md) | Module 10: apps on devices | P23 | not started | — |
 | [P25](P25-module-12.md) | Module 12: building with AI, and the AI workbench | P24 | not started | — |
-| [P26](P26-module-13.md) | Module 13: designing and testing code | P25, P11 | not started | — |
+| [P26](P26-module-13.md) | Module 13: designing and testing code | P25, P11, P44 | not started | — |
 | [P32](P32-module-14.md) | Module 14: build anything, from an idea to a running product | P26, P31 | not started | — |
 | [P27](P27-proof-together.md) | Teach it back, the Proof page, and Study together | P12 | not started | — |
 | [P28](P28-design-prototype.md) | Design prototype: the look, approved before it is built | — | done (approved 2026-12-09; student interviews and usability check wait for the owner) | [Gurudeep306/Nexora#346](https://github.com/Gurudeep306/Nexora/pull/346) |
@@ -161,3 +173,6 @@ For each module, in curriculum order:
 | [P41](P41-next-best-step.md) | Your next best step: the adaptive path | P15, P33 | not started | — |
 | [P42](P42-module-15-from-zero.md) | Module 15: start from zero (studied first) | P12, P03, P06, P28 | not started | — |
 | [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | not started | — |
+| [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | not started | — |
+| [P45](P45-module-16.md) | Module 16: distributed systems | P20, P19, P43 | not started | — |
+| [P46](P46-university-bar.md) | The university bar: coverage map, deeper layer and labs | P02 | not started | — |
