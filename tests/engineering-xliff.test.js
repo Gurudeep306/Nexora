@@ -54,7 +54,7 @@ test('a translation that lost a block or a placeholder is refused, and nothing i
   const tmp = tempContent();
   const dir = path.join(tmp, LESSON);
   const xml = translate(x.exportLesson(dir, 'hi'));
-  const lost = xml.replace(/<unit id="u3"[\s\S]*?<\/unit>\n/, '');
+  const lost = xml.replace(/<unit id="u[0-9]+" name="label scene\.order\.pay">[\s\S]*?<\/unit>\n/, '');
   assert.match(x.importLesson(lost, dir).problems.join('\n'), /"label scene\.order\.pay" is missing/);
   const changed = xml.replace('[hi] A POST asks the server to act, so it is not a safe method (RFC 9110, §9.2.1).', '[hi] A POST asks the server to act (RFC 9110, §9.2.2).');
   assert.match(x.importLesson(changed, dir).problems.join('\n'), /"explain-1": placeholders changed/);
