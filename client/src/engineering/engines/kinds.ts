@@ -117,6 +117,19 @@ export const KINDS: Record<string, KindSpec> = {
   'db.vacuum': { engine: 'db', data: { rel: 'string', removed: 'integer' } },
   'db.crash': { engine: 'db', data: { lostRecords: 'integer', running: 'array' } },
   'db.recover': { engine: 'db', data: { fromLsn: 'integer', replayed: 'integer', aborted: 'array' } },
+  // sim (P19, ENGINES.md §6): the scale and failure simulator, and Raft
+  'sim.span': { engine: 'sim', data: { id: 'integer', client: 'string', op: 'string', key: 'integer', start: 'integer', end: 'integer', status: 'string', attempts: 'integer', hops: 'array' } },
+  'sim.sample': { engine: 'sim', data: { part: 'string', queue: 'integer', busy: 'integer', utilization: 'number', hits: 'integer', misses: 'integer', done: 'integer', errors: 'integer' } },
+  'sim.failure': { engine: 'sim', data: { at: 'integer', kind: 'string', part: 'string?', a: 'string?', b: 'string?', factor: 'number?' } },
+  'sim.report': { engine: 'sim', data: { until: 'integer', requests: 'integer', ok: 'integer', errors: 'integer', timeouts: 'integer', goodput: 'number', latencyUs: 'object', little: 'object', firstFailure: 'unknown', parts: 'object' } },
+  'raft.role': { engine: 'sim', data: { node: 'integer', term: 'integer', role: 'string' } },
+  'raft.vote': { engine: 'sim', data: { from: 'integer', to: 'integer', term: 'integer', granted: 'boolean' } },
+  'raft.commit': { engine: 'sim', data: { node: 'integer', index: 'integer', term: 'integer' } },
+  'raft.submit': { engine: 'sim', data: { node: 'integer', term: 'integer', index: 'integer', command: 'string' } },
+  'raft.dropped': { engine: 'sim', data: { command: 'string' } },
+  'raft.down': { engine: 'sim', data: { node: 'integer' } },
+  'raft.up': { engine: 'sim', data: { node: 'integer' } },
+  'raft.report': { engine: 'sim', data: { violations: 'array', leaders: 'array', committed: 'integer', submitted: 'integer', nodes: 'array' } },
 }
 
 /** The message id of a kind's step-list line. */

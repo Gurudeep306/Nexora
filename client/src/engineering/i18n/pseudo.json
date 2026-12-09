@@ -182,5 +182,17 @@
   "eng.event.db.checkpoint": "Çĥéçķþöîñţ: éṽéŕý çĥåñĝéđ þåĝé îš ŵŕîţţéñ ţö đîšķ (ļöĝ ûþ ţö {lsn}) ļö ŕéɱ îþšûɱ đöļ šîţ åɱéţ",
   "eng.event.db.vacuum": "ṼÅÇÛÛṀ ƒŕééš {removed} öļđ ŕöŵ ṽéŕšîöñ(š) îñ {rel} ļö ŕéɱ îþšûɱ đöļ",
   "eng.event.db.crash": "Ţĥé šéŕṽéŕ çŕåšĥéš: éṽéŕýţĥîñĝ îñ ɱéɱöŕý îš ļöšţ ļö ŕéɱ îþšûɱ đöļ šîţ",
-  "eng.event.db.recover": "Ŕéçöṽéŕý ŕéþļåýš {replayed} ļöĝ ŕéçöŕđ(š) ƒŕöɱ ţĥé ļåšţ çĥéçķþöîñţ ļö ŕéɱ îþšûɱ đöļ šîţ åɱéţ"
+  "eng.event.db.recover": "Ŕéçöṽéŕý ŕéþļåýš {replayed} ļöĝ ŕéçöŕđ(š) ƒŕöɱ ţĥé ļåšţ çĥéçķþöîñţ ļö ŕéɱ îþšûɱ đöļ šîţ åɱéţ",
+  "eng.event.sim.span": "Ŕéǫûéšţ {id} ƒŕöɱ {client}: {status} åƒţéŕ {attempts} åţţéɱþţ(š) ļö ŕéɱ îþšûɱ đöļ",
+  "eng.event.sim.sample": "{part}: {queue} ŵåîţîñĝ, {busy} ƀûšý ļö ŕéɱ",
+  "eng.event.sim.failure": "Ƒåîļûŕé îñĵéçţéđ: {kind} ļö ŕéɱ îþšûɱ",
+  "eng.event.sim.report": "Ţĥé ŕûñ éñđš: {ok} öƒ {requests} ŕéǫûéšţš šûççééđéđ ļö ŕéɱ îþšûɱ đöļ",
+  "eng.event.raft.role": "Ñöđé {node} ƀéçöɱéš {role} îñ ţéŕɱ {term} ļö ŕéɱ îþšûɱ",
+  "eng.event.raft.vote": "Ñöđé {from} {granted,select,other{ŕéƒûšéš ţö ṽöţé ƒöŕ ļö ŕéɱ îþšûɱ} true{ṽöţéš ƒöŕ ļö ŕéɱ}} ñöđé {to} îñ ţéŕɱ {term} ļö ŕéɱ îþšûɱ",
+  "eng.event.raft.commit": "Ļéåđéŕ {node} çöɱɱîţš ûþ ţö éñţŕý {index} (ţéŕɱ {term}) ļö ŕéɱ îþšûɱ đöļ",
+  "eng.event.raft.submit": "Å çļîéñţ''š çöɱɱåñđ ĝöéš ţö ļéåđéŕ {node} åš éñţŕý {index} ļö ŕéɱ îþšûɱ đöļ šîţ",
+  "eng.event.raft.dropped": "Ñö ļéåđéŕ îš ŕéåçĥåƀļé: ţĥé çöɱɱåñđ îš ñöţ åççéþţéđ ļö ŕéɱ îþšûɱ đöļ šîţ",
+  "eng.event.raft.down": "Ñöđé {node} çŕåšĥéš ļö ŕéɱ",
+  "eng.event.raft.up": "Ñöđé {node} ŕéšţåŕţš ŵîţĥ îţš ţéŕɱ, ṽöţé åñđ ļöĝ ƒŕöɱ đîšķ ļö ŕéɱ îþšûɱ đöļ šîţ",
+  "eng.event.raft.report": "Ţĥé ŕûñ éñđš: {committed} éñţŕîéš çöɱɱîţţéđ ļö ŕéɱ îþšûɱ"
 }

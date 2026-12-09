@@ -28,6 +28,9 @@ function buildBundle(outDir) {
     'client/src/engineering/contracts.ts',
     'client/src/engineering/engines/kinds.ts',
     ...readdirSync(join(ROOT, 'client/src/engineering/engines/core')).map((f) => `client/src/engineering/engines/core/${f}`),
+    // the simulator (P19): same seed, same report in every browser
+    'tests/fixtures/engineering/sim-records.ts',
+    ...readdirSync(join(ROOT, 'client/src/engineering/engines/sim/core')).map((f) => `client/src/engineering/engines/sim/core/${f}`),
   ]
   for (const f of files) {
     const src = readFileSync(join(ROOT, f), 'utf8')
@@ -45,8 +48,11 @@ const PAGE = `<!doctype html><meta charset="utf-8"><script type="module">
 import { fixtureEngine, FIXTURE_RECORDS } from './tests/fixtures/engineering/fixture-engine.js'
 import { runRecord } from './client/src/engineering/engines/core/replay.js'
 import { canonical } from './client/src/engineering/engines/core/canonical.js'
+import { simEngine } from './client/src/engineering/engines/sim/core/engine.js'
+import { SIM_RECORDS } from './tests/fixtures/engineering/sim-records.js'
 const out = []
 for (const record of FIXTURE_RECORDS) out.push(canonical(await runRecord(fixtureEngine(), record)))
+for (const record of SIM_RECORDS) out.push(canonical(await runRecord(simEngine(), record)))
 window.__result = out
 </script>`
 
@@ -54,8 +60,11 @@ async function nodeRuns() {
   const { fixtureEngine, FIXTURE_RECORDS } = await import(pathToFileURL(join(ROOT, 'tests/fixtures/engineering/fixture-engine.ts')).href)
   const { runRecord } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/core/replay.ts')).href)
   const { canonical } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/core/canonical.ts')).href)
+  const { simEngine } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/sim/core/engine.ts')).href)
+  const { SIM_RECORDS } = await import(pathToFileURL(join(ROOT, 'tests/fixtures/engineering/sim-records.ts')).href)
   const out = []
   for (const record of FIXTURE_RECORDS) out.push(canonical(await runRecord(fixtureEngine(), record)))
+  for (const record of SIM_RECORDS) out.push(canonical(await runRecord(simEngine(), record)))
   return out
 }
 

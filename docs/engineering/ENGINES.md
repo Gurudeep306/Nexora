@@ -416,6 +416,15 @@ committed entries never lost); the same seed always gives the same report.
 Every default number a part uses is a range with a cited source
 (`content/engineering/studio/blocks.json`, `RISKS.md` R43).
 
+**As built (P19):** the parts above, failures, spans, samples and the
+report, with Little's law checked on every run; M/M/1, M/M/c (Erlang C, the
+mean and the tail of the wait), a retry storm and Raft safety are in
+`tests/engineering-sim.test.js`, and the simulator runs in the cross-browser
+determinism check. Parts carry no default numbers: every number comes from
+the design (the Design Studio's blocks, P43, carry the cited ranges). Raft
+can leave out a rule on purpose to show what it protects. What the model
+leaves out is listed in `engines/sim/README.md`.
+
 **Label:** Model.
 
 ---
