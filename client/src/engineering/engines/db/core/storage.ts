@@ -227,6 +227,8 @@ export function heap(rel: string, types: SqlType[], pool: BufferPool) {
     get,
     remove,
     scan,
+    /** live rows without touching the buffer pool (for statistics, which stand for what ANALYZE stored) */
+    rawRows: () => pages.flatMap((p) => p.rows.filter((r): r is Value[] => r !== null)),
     pageCount: () => pages.length,
     rowCount: () => pages.reduce((n, p) => n + p.rows.filter(Boolean).length, 0),
     pages: () => pages.map((p) => ({ no: p.no, used: p.used, rows: p.rows.map((r, i) => ({ slot: i + 1, live: r !== null, size: p.sizes[i] })) })),
