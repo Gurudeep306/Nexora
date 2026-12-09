@@ -1,0 +1,2271 @@
+{
+  "$schema": "../../scripts/engineering/coverage.schema.json",
+  "version": 1,
+  "reviewed": "2026-12-09",
+  "about": "Every knowledge unit of the in-scope CS2023 areas and every topic of the benchmark courses (docs/engineering/UNIVERSITY.md), each with the lessons that teach it or the reason it is out of scope. notTaught names the part of a unit the lessons leave out, and why.",
+  "sources": {
+    "cs2023": {
+      "title": "CS2023, ACM/IEEE-CS/AAAI Computer Science Curricula: Body of Knowledge (section 3.1)",
+      "url": "https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf",
+      "checked": "2026-12-09"
+    },
+    "nand2tetris": {
+      "title": "From Nand to Tetris: projects",
+      "url": "https://www.nand2tetris.org/course",
+      "checked": "2026-12-09"
+    },
+    "mit-6.1800": {
+      "title": "MIT 6.1800 Computer System Engineering, Spring 2026 calendar",
+      "url": "https://web.mit.edu/6.1800/www/",
+      "checked": "2026-12-09"
+    },
+    "stanford-cs144": {
+      "title": "Stanford CS 144 Introduction to Computer Networking (bulletin)",
+      "url": "https://bulletin.stanford.edu/courses/cs-144",
+      "checked": "2026-12-09"
+    },
+    "berkeley-cs162": {
+      "title": "Berkeley CS 162 Operating Systems and System Programming, Fall 2026 schedule",
+      "url": "https://cs162.org/",
+      "checked": "2026-12-09"
+    },
+    "stanford-cs155": {
+      "title": "Stanford CS155 Computer and Network Security, Spring 2026 syllabus",
+      "url": "https://cs155.stanford.edu/syllabus.html",
+      "checked": "2026-12-09"
+    },
+    "cmu-15-445": {
+      "title": "CMU 15-445/645 Database Systems, Fall 2025 schedule",
+      "url": "https://15445.courses.cs.cmu.edu/fall2025/schedule.html",
+      "checked": "2026-12-09"
+    },
+    "mit-6.5840": {
+      "title": "MIT 6.5840 Distributed Systems, Spring 2026 schedule",
+      "url": "https://pdos.csail.mit.edu/6.824/schedule.html",
+      "checked": "2026-12-09"
+    },
+    "stanford-cs142": {
+      "title": "Stanford CS 142 Web Applications (bulletin; lectures of Spring 2023, the latest public site)",
+      "url": "https://bulletin.stanford.edu/courses/cs-142",
+      "checked": "2026-12-09"
+    },
+    "berkeley-cs169": {
+      "title": "Berkeley CS 169 Software Engineering (EECS course page)",
+      "url": "https://www2.eecs.berkeley.edu/Courses/CS169/",
+      "checked": "2026-12-09"
+    },
+    "cmu-17-313": {
+      "title": "CMU 17-313 Foundations of Software Engineering",
+      "url": "https://cmu-313.github.io/",
+      "checked": "2026-12-09"
+    },
+    "stanford-cs193p": {
+      "title": "Stanford CS193p Developing Apps for iOS, Spring 2025",
+      "url": "https://cs193p.stanford.edu/",
+      "checked": "2026-12-09"
+    },
+    "mit-6.102": {
+      "title": "MIT 6.102 Software Construction (formerly 6.031), Spring 2026",
+      "url": "https://web.mit.edu/6.102/www/",
+      "checked": "2026-12-09"
+    },
+    "cmu-17-214": {
+      "title": "CMU 17-214/514, Fall 2026: Agentic Software Development",
+      "url": "https://cmu-17-214.github.io/f2026/",
+      "checked": "2026-12-09"
+    },
+    "stanford-cs146s": {
+      "title": "Stanford CS146S The Modern Software Developer",
+      "url": "https://themodernsoftware.dev/",
+      "checked": "2026-12-09"
+    }
+  },
+  "units": [
+    {
+      "id": "NC-Fundamentals",
+      "source": "cs2023",
+      "title": "Networking fundamentals",
+      "lessons": [
+        "15-06",
+        "00-01",
+        "00-03",
+        "01-02",
+        "01-03"
+      ]
+    },
+    {
+      "id": "NC-Applications",
+      "source": "cs2023",
+      "title": "Networked applications",
+      "lessons": [
+        "01-01",
+        "01-05",
+        "02-01",
+        "02-02",
+        "03-09"
+      ]
+    },
+    {
+      "id": "NC-Reliability",
+      "source": "cs2023",
+      "title": "Reliability support",
+      "lessons": [
+        "01-03",
+        "01-05",
+        "03-05"
+      ],
+      "notTaught": "the TCP variants (Tahoe, Reno, Vegas, Cubic) are named in Go deeper only"
+    },
+    {
+      "id": "NC-Routing",
+      "source": "cs2023",
+      "title": "Routing and forwarding",
+      "lessons": [
+        "15-06",
+        "01-02",
+        "01-06"
+      ],
+      "notTaught": "routing algorithms and BGP are in Go deeper of 01-02, not a lesson of their own"
+    },
+    {
+      "id": "NC-SingleHop",
+      "source": "cs2023",
+      "title": "Single-hop communication",
+      "lessons": [
+        "15-06"
+      ],
+      "notTaught": "modulation, encoding and framing, medium access and switching algorithms: physical and link-layer design, not something a software engineer builds"
+    },
+    {
+      "id": "NC-Security",
+      "source": "cs2023",
+      "title": "Network security",
+      "lessons": [
+        "01-04",
+        "03-04",
+        "05-06",
+        "05-07"
+      ]
+    },
+    {
+      "id": "NC-Mobility",
+      "source": "cs2023",
+      "title": "Mobility",
+      "lessons": [
+        "01-05",
+        "10-02"
+      ],
+      "notTaught": "cellular and mobile IP handover: radio-network design; the app-level effect (changing networks, going offline) is taught"
+    },
+    {
+      "id": "NC-Emerging",
+      "source": "cs2023",
+      "title": "Emerging topics",
+      "out": "research topics (SDN, quantum and satellite networking) beyond what an engineer meets; reviewed each year"
+    },
+    {
+      "id": "OS-Purpose",
+      "source": "cs2023",
+      "title": "Role and purpose of operating systems",
+      "lessons": [
+        "15-05",
+        "04-04"
+      ]
+    },
+    {
+      "id": "OS-Principles",
+      "source": "cs2023",
+      "title": "Principles of operating systems",
+      "lessons": [
+        "15-05",
+        "04-10"
+      ]
+    },
+    {
+      "id": "OS-Concurrency",
+      "source": "cs2023",
+      "title": "Concurrency",
+      "lessons": [
+        "04-03",
+        "04-04",
+        "13-07",
+        "06-06"
+      ]
+    },
+    {
+      "id": "OS-Protection",
+      "source": "cs2023",
+      "title": "Protection and safety",
+      "lessons": [
+        "15-05",
+        "05-05",
+        "09-04"
+      ]
+    },
+    {
+      "id": "OS-Scheduling",
+      "source": "cs2023",
+      "title": "Scheduling",
+      "lessons": [
+        "15-05",
+        "04-04"
+      ],
+      "notTaught": "scheduling policies are shown in 15-05 and named in Go deeper of 04-04; real-time and multiprocessor scheduling are not taught"
+    },
+    {
+      "id": "OS-Process",
+      "source": "cs2023",
+      "title": "Process model",
+      "lessons": [
+        "15-04",
+        "15-05",
+        "04-04",
+        "04-09"
+      ]
+    },
+    {
+      "id": "OS-Memory",
+      "source": "cs2023",
+      "title": "Memory management",
+      "lessons": [
+        "15-04",
+        "04-09"
+      ],
+      "notTaught": "page replacement algorithms and cache coherence are in Go deeper of 04-09 only"
+    },
+    {
+      "id": "OS-Devices",
+      "source": "cs2023",
+      "title": "Device management",
+      "lessons": [
+        "04-10"
+      ],
+      "notTaught": "device drivers, DMA and hardware abstraction layers: driver work, not an app engineer's job"
+    },
+    {
+      "id": "OS-Files",
+      "source": "cs2023",
+      "title": "File systems API and implementation",
+      "lessons": [
+        "15-05",
+        "04-10",
+        "06-05"
+      ],
+      "notTaught": "allocation methods and free-space management inside a file system are not taught"
+    },
+    {
+      "id": "OS-Advanced-Files",
+      "source": "cs2023",
+      "title": "Advanced file systems",
+      "lessons": [
+        "06-05",
+        "04-10"
+      ],
+      "notTaught": "journaling is taught through the database's log (06-05); distributed and encrypted file systems are not"
+    },
+    {
+      "id": "OS-Virtualization",
+      "source": "cs2023",
+      "title": "Virtualization",
+      "lessons": [
+        "09-04",
+        "09-08"
+      ]
+    },
+    {
+      "id": "OS-Real-time",
+      "source": "cs2023",
+      "title": "Real-time and embedded systems",
+      "out": "real-time and embedded scheduling is outside web, app and backend engineering"
+    },
+    {
+      "id": "OS-Faults",
+      "source": "cs2023",
+      "title": "Fault tolerance",
+      "lessons": [
+        "06-05",
+        "09-09",
+        "16-01",
+        "16-02"
+      ]
+    },
+    {
+      "id": "OS-SEP",
+      "source": "cs2023",
+      "title": "Society, ethics and the profession (operating systems)",
+      "lessons": [
+        "09-12"
+      ]
+    },
+    {
+      "id": "DM-Data",
+      "source": "cs2023",
+      "title": "The role of data and the data life cycle",
+      "lessons": [
+        "05-10",
+        "06-12"
+      ]
+    },
+    {
+      "id": "DM-Core",
+      "source": "cs2023",
+      "title": "Core database system concepts",
+      "lessons": [
+        "06-01",
+        "06-05",
+        "06-10"
+      ]
+    },
+    {
+      "id": "DM-Modeling",
+      "source": "cs2023",
+      "title": "Data modeling",
+      "lessons": [
+        "13-05",
+        "14-02",
+        "06-13"
+      ]
+    },
+    {
+      "id": "DM-Relational",
+      "source": "cs2023",
+      "title": "Relational databases",
+      "lessons": [
+        "06-13",
+        "13-05"
+      ]
+    },
+    {
+      "id": "DM-Querying",
+      "source": "cs2023",
+      "title": "Query construction",
+      "lessons": [
+        "06-01",
+        "06-04"
+      ],
+      "notTaught": "relational calculus and query-by-example are not taught; relational algebra appears in Go deeper of 06-04"
+    },
+    {
+      "id": "DM-Processing",
+      "source": "cs2023",
+      "title": "Query processing",
+      "lessons": [
+        "06-01",
+        "06-02",
+        "06-03",
+        "06-04"
+      ]
+    },
+    {
+      "id": "DM-Internals",
+      "source": "cs2023",
+      "title": "DBMS internals",
+      "lessons": [
+        "06-02",
+        "06-05",
+        "06-07"
+      ]
+    },
+    {
+      "id": "DM-NoSQL",
+      "source": "cs2023",
+      "title": "NoSQL systems",
+      "lessons": [
+        "06-10",
+        "07-06",
+        "16-03"
+      ]
+    },
+    {
+      "id": "DM-Security",
+      "source": "cs2023",
+      "title": "Data security and privacy",
+      "lessons": [
+        "05-08",
+        "05-09",
+        "05-10"
+      ]
+    },
+    {
+      "id": "DM-Analytics",
+      "source": "cs2023",
+      "title": "Data analytics",
+      "lessons": [
+        "06-12"
+      ]
+    },
+    {
+      "id": "DM-Distributed",
+      "source": "cs2023",
+      "title": "Distributed databases and cloud computing",
+      "lessons": [
+        "07-05",
+        "07-06",
+        "16-02",
+        "16-07"
+      ]
+    },
+    {
+      "id": "DM-Unstructured",
+      "source": "cs2023",
+      "title": "Semi-structured and unstructured databases",
+      "lessons": [
+        "06-10",
+        "06-11",
+        "12-03"
+      ]
+    },
+    {
+      "id": "DM-SEP",
+      "source": "cs2023",
+      "title": "Society, ethics and the profession (data)",
+      "lessons": [
+        "05-10",
+        "09-12"
+      ]
+    },
+    {
+      "id": "PDC-Programs",
+      "source": "cs2023",
+      "title": "Parallel and distributed programs",
+      "lessons": [
+        "04-03",
+        "04-04",
+        "16-01"
+      ]
+    },
+    {
+      "id": "PDC-Communication",
+      "source": "cs2023",
+      "title": "Communication",
+      "lessons": [
+        "03-07",
+        "07-04",
+        "16-08"
+      ]
+    },
+    {
+      "id": "PDC-Coordination",
+      "source": "cs2023",
+      "title": "Coordination",
+      "lessons": [
+        "13-07",
+        "16-05",
+        "16-06",
+        "16-07"
+      ]
+    },
+    {
+      "id": "PDC-Evaluation",
+      "source": "cs2023",
+      "title": "Evaluation",
+      "lessons": [
+        "04-08",
+        "07-07",
+        "16-03"
+      ]
+    },
+    {
+      "id": "PDC-Algorithms",
+      "source": "cs2023",
+      "title": "Parallel and distributed algorithms",
+      "lessons": [
+        "07-06",
+        "16-05",
+        "16-09"
+      ],
+      "notTaught": "parallel numeric and graph algorithms: taught in NexoraGuru's own data structures and algorithms course (Learn), not repeated here"
+    },
+    {
+      "id": "SEC-Foundations",
+      "source": "cs2023",
+      "title": "Foundational security",
+      "lessons": [
+        "05-01",
+        "05-05",
+        "03-04"
+      ]
+    },
+    {
+      "id": "SEC-SEP",
+      "source": "cs2023",
+      "title": "Society, ethics and the profession (security)",
+      "lessons": [
+        "05-10",
+        "12-08"
+      ]
+    },
+    {
+      "id": "SEC-Coding",
+      "source": "cs2023",
+      "title": "Secure coding",
+      "lessons": [
+        "05-07",
+        "05-08",
+        "04-07",
+        "14-06"
+      ],
+      "notTaught": "buffer overflows and stack smashing are named in Go deeper of 05-08; the course's languages are memory-safe"
+    },
+    {
+      "id": "SEC-Crypto",
+      "source": "cs2023",
+      "title": "Cryptography",
+      "lessons": [
+        "01-04",
+        "05-01",
+        "05-03"
+      ],
+      "notTaught": "the mathematics of cryptosystems (modular arithmetic, classical ciphers) is not taught: engineers use vetted libraries (Kerckhoffs's principle is taught)"
+    },
+    {
+      "id": "SEC-Engineering",
+      "source": "cs2023",
+      "title": "Security analysis, design and engineering",
+      "lessons": [
+        "05-05",
+        "05-09",
+        "14-06"
+      ]
+    },
+    {
+      "id": "SEC-Forensics",
+      "source": "cs2023",
+      "title": "Digital forensics",
+      "lessons": [
+        "09-06",
+        "09-07"
+      ],
+      "notTaught": "the legal rules of evidence and forensic tooling are not taught; logs, audit trails and incident handling are"
+    },
+    {
+      "id": "SEC-Governance",
+      "source": "cs2023",
+      "title": "Security governance",
+      "lessons": [
+        "05-09",
+        "05-10"
+      ],
+      "notTaught": "organisational security policy and governance frameworks are not taught"
+    },
+    {
+      "id": "SDF-Fundamentals",
+      "source": "cs2023",
+      "title": "Fundamental programming concepts and practices",
+      "lessons": [
+        "15-03",
+        "15-04"
+      ],
+      "notTaught": "programming itself is learned in NexoraGuru's language courses; Module 15 shows what a program is"
+    },
+    {
+      "id": "SDF-Data-Structures",
+      "source": "cs2023",
+      "title": "Fundamental data structures",
+      "lessons": [
+        "15-04"
+      ],
+      "notTaught": "taught in NexoraGuru's own data structures and algorithms course (Learn), not repeated here"
+    },
+    {
+      "id": "SDF-Algorithms",
+      "source": "cs2023",
+      "title": "Algorithms",
+      "out": "taught in NexoraGuru's own data structures and algorithms course (Learn), not repeated here"
+    },
+    {
+      "id": "SDF-Practices",
+      "source": "cs2023",
+      "title": "Software development practices",
+      "lessons": [
+        "13-08",
+        "09-07",
+        "12-04"
+      ]
+    },
+    {
+      "id": "SDF-SEP",
+      "source": "cs2023",
+      "title": "Society, ethics and the profession (programming)",
+      "lessons": [
+        "09-12"
+      ]
+    },
+    {
+      "id": "SE-Teamwork",
+      "source": "cs2023",
+      "title": "Teamwork",
+      "lessons": [
+        "15-08",
+        "09-11",
+        "14-01"
+      ],
+      "notTaught": "team conflict and effort estimation are in Go deeper of 09-11 only"
+    },
+    {
+      "id": "SE-Tools",
+      "source": "cs2023",
+      "title": "Tools and environments",
+      "lessons": [
+        "09-01",
+        "09-03",
+        "15-08"
+      ]
+    },
+    {
+      "id": "SE-Requirements",
+      "source": "cs2023",
+      "title": "Product requirements",
+      "lessons": [
+        "14-01",
+        "12-04"
+      ]
+    },
+    {
+      "id": "SE-Design",
+      "source": "cs2023",
+      "title": "Software design",
+      "lessons": [
+        "13-01",
+        "13-03",
+        "13-04",
+        "00-05",
+        "03-01"
+      ]
+    },
+    {
+      "id": "SE-Construction",
+      "source": "cs2023",
+      "title": "Software construction",
+      "lessons": [
+        "13-06",
+        "14-04",
+        "14-05",
+        "09-07"
+      ]
+    },
+    {
+      "id": "SE-Validation",
+      "source": "cs2023",
+      "title": "Software verification and validation",
+      "lessons": [
+        "13-08",
+        "13-09",
+        "13-10",
+        "12-07"
+      ]
+    },
+    {
+      "id": "SE-Refactoring",
+      "source": "cs2023",
+      "title": "Refactoring and code evolution",
+      "lessons": [
+        "03-06",
+        "14-10",
+        "13-11"
+      ]
+    },
+    {
+      "id": "SE-Reliability",
+      "source": "cs2023",
+      "title": "Software reliability",
+      "lessons": [
+        "09-10",
+        "16-01"
+      ]
+    },
+    {
+      "id": "SE-Formal",
+      "source": "cs2023",
+      "title": "Formal methods",
+      "lessons": [
+        "16-05",
+        "12-04"
+      ],
+      "notTaught": "model checkers and proof assistants are named in Go deeper of 16-05; the course teaches invariants and specifications, not a formal-methods tool"
+    },
+    {
+      "id": "HCI-User",
+      "source": "cs2023",
+      "title": "Understanding the user",
+      "out": "the course covers HCI's accessibility units only (UNIVERSITY.md §1); user research is a separate discipline"
+    },
+    {
+      "id": "HCI-Accountability",
+      "source": "cs2023",
+      "title": "Accountability and responsibility in design",
+      "lessons": [
+        "08-08",
+        "09-12"
+      ]
+    },
+    {
+      "id": "HCI-Accessibility",
+      "source": "cs2023",
+      "title": "Accessibility and inclusive design",
+      "lessons": [
+        "08-08"
+      ]
+    },
+    {
+      "id": "HCI-Evaluation",
+      "source": "cs2023",
+      "title": "Evaluating the design",
+      "out": "the course covers HCI's accessibility units only (UNIVERSITY.md §1); usability studies are a separate discipline"
+    },
+    {
+      "id": "HCI-Design",
+      "source": "cs2023",
+      "title": "System design (interaction)",
+      "out": "the course covers HCI's accessibility units only (UNIVERSITY.md §1); interaction design is a separate discipline"
+    },
+    {
+      "id": "HCI-SEP",
+      "source": "cs2023",
+      "title": "Society, ethics and the profession (HCI)",
+      "lessons": [
+        "08-08"
+      ]
+    },
+    {
+      "id": "SEP-Context",
+      "source": "cs2023",
+      "title": "Social context",
+      "lessons": [
+        "12-10",
+        "08-08",
+        "09-12"
+      ]
+    },
+    {
+      "id": "SEP-Ethical-Analysis",
+      "source": "cs2023",
+      "title": "Methods for ethical analysis",
+      "lessons": [
+        "09-12"
+      ]
+    },
+    {
+      "id": "SEP-Professional-Ethics",
+      "source": "cs2023",
+      "title": "Professional ethics",
+      "lessons": [
+        "09-12"
+      ]
+    },
+    {
+      "id": "SEP-IP",
+      "source": "cs2023",
+      "title": "Intellectual property",
+      "lessons": [
+        "09-12",
+        "14-03"
+      ]
+    },
+    {
+      "id": "SEP-Privacy",
+      "source": "cs2023",
+      "title": "Privacy and civil liberties",
+      "lessons": [
+        "05-10"
+      ]
+    },
+    {
+      "id": "SEP-Communication",
+      "source": "cs2023",
+      "title": "Communication",
+      "lessons": [
+        "00-05",
+        "13-00",
+        "14-12"
+      ]
+    },
+    {
+      "id": "SEP-Sustainability",
+      "source": "cs2023",
+      "title": "Sustainability",
+      "lessons": [
+        "09-12",
+        "09-08"
+      ]
+    },
+    {
+      "id": "SEP-History",
+      "source": "cs2023",
+      "title": "Computing history",
+      "out": "history is told inside the lessons where it explains a design (why HTTP/2 came, why Raft was made); computing history as its own subject is not taught"
+    },
+    {
+      "id": "SEP-Economies",
+      "source": "cs2023",
+      "title": "Economies of computing",
+      "lessons": [
+        "09-08",
+        "12-10"
+      ],
+      "notTaught": "economic models and markets of computing are not taught; what the cloud costs and AI's effect on the work are"
+    },
+    {
+      "id": "SEP-Security",
+      "source": "cs2023",
+      "title": "Security policies, laws and computer crimes",
+      "lessons": [
+        "05-10"
+      ]
+    },
+    {
+      "id": "SEP-DEIA",
+      "source": "cs2023",
+      "title": "Diversity, equity, inclusion and accessibility",
+      "lessons": [
+        "08-08"
+      ]
+    },
+    {
+      "id": "SF-Overview",
+      "source": "cs2023",
+      "title": "Overview of computer systems",
+      "lessons": [
+        "15-01",
+        "15-07",
+        "00-01"
+      ]
+    },
+    {
+      "id": "SF-Foundations",
+      "source": "cs2023",
+      "title": "Basic concepts of systems",
+      "lessons": [
+        "15-01",
+        "15-02"
+      ],
+      "notTaught": "logic gates and sequential circuits are drawn in Go deeper of 15-01 only"
+    },
+    {
+      "id": "SF-Resource",
+      "source": "cs2023",
+      "title": "Resource management",
+      "lessons": [
+        "15-05",
+        "07-03",
+        "04-04"
+      ]
+    },
+    {
+      "id": "SF-Performance",
+      "source": "cs2023",
+      "title": "System performance",
+      "lessons": [
+        "00-03",
+        "07-01",
+        "04-09"
+      ]
+    },
+    {
+      "id": "SF-Evaluation",
+      "source": "cs2023",
+      "title": "Performance evaluation",
+      "lessons": [
+        "04-08",
+        "00-03",
+        "07-07"
+      ]
+    },
+    {
+      "id": "SF-Reliability",
+      "source": "cs2023",
+      "title": "System reliability",
+      "lessons": [
+        "09-10",
+        "16-01",
+        "06-05"
+      ]
+    },
+    {
+      "id": "SF-Security",
+      "source": "cs2023",
+      "title": "System security",
+      "lessons": [
+        "05-05",
+        "09-04"
+      ]
+    },
+    {
+      "id": "SF-Design",
+      "source": "cs2023",
+      "title": "System design",
+      "lessons": [
+        "11-00",
+        "00-05"
+      ]
+    },
+    {
+      "id": "SF-SEP",
+      "source": "cs2023",
+      "title": "Society, ethics and the profession (systems)",
+      "lessons": [
+        "09-12"
+      ]
+    },
+    {
+      "id": "nand2tetris:boolean-logic",
+      "source": "nand2tetris",
+      "title": "Boolean logic",
+      "out": "hardware design (gates, ALU, chips) is not an engineer's job here; the toy machine of 15-01 starts at instructions"
+    },
+    {
+      "id": "nand2tetris:boolean-arithmetic",
+      "source": "nand2tetris",
+      "title": "Boolean arithmetic",
+      "lessons": [
+        "15-02"
+      ],
+      "notTaught": "hardware design (gates, ALU, chips) is not an engineer's job here; the toy machine of 15-01 starts at instructions"
+    },
+    {
+      "id": "nand2tetris:memory",
+      "source": "nand2tetris",
+      "title": "Memory",
+      "lessons": [
+        "15-01"
+      ],
+      "notTaught": "hardware design (gates, ALU, chips) is not an engineer's job here; the toy machine of 15-01 starts at instructions"
+    },
+    {
+      "id": "nand2tetris:machine-language",
+      "source": "nand2tetris",
+      "title": "Machine language",
+      "lessons": [
+        "15-01"
+      ]
+    },
+    {
+      "id": "nand2tetris:computer-architecture",
+      "source": "nand2tetris",
+      "title": "Computer architecture",
+      "lessons": [
+        "15-01"
+      ]
+    },
+    {
+      "id": "nand2tetris:assembler",
+      "source": "nand2tetris",
+      "title": "Assembler",
+      "lessons": [
+        "15-03"
+      ]
+    },
+    {
+      "id": "nand2tetris:vm",
+      "source": "nand2tetris",
+      "title": "Virtual machine: stack arithmetic and program control",
+      "lessons": [
+        "15-03",
+        "15-04"
+      ]
+    },
+    {
+      "id": "nand2tetris:high-level-language",
+      "source": "nand2tetris",
+      "title": "High-level language",
+      "lessons": [
+        "15-03"
+      ]
+    },
+    {
+      "id": "nand2tetris:compiler",
+      "source": "nand2tetris",
+      "title": "Compiler: parsing and code generation",
+      "lessons": [
+        "15-03"
+      ],
+      "notTaught": "writing a compiler is not taught; how code becomes something running is"
+    },
+    {
+      "id": "nand2tetris:operating-system",
+      "source": "nand2tetris",
+      "title": "Operating system",
+      "lessons": [
+        "15-05"
+      ]
+    },
+    {
+      "id": "mit-6.1800:modularity",
+      "source": "mit-6.1800",
+      "title": "Modularity, abstraction and the impact of systems",
+      "lessons": [
+        "00-05",
+        "13-01"
+      ]
+    },
+    {
+      "id": "mit-6.1800:naming",
+      "source": "mit-6.1800",
+      "title": "Naming",
+      "lessons": [
+        "01-01",
+        "01-02"
+      ]
+    },
+    {
+      "id": "mit-6.1800:virtual-memory",
+      "source": "mit-6.1800",
+      "title": "Virtual memory",
+      "lessons": [
+        "04-09"
+      ]
+    },
+    {
+      "id": "mit-6.1800:bounded-buffers-locks",
+      "source": "mit-6.1800",
+      "title": "Bounded buffers and locks",
+      "lessons": [
+        "13-07",
+        "07-04"
+      ]
+    },
+    {
+      "id": "mit-6.1800:threads",
+      "source": "mit-6.1800",
+      "title": "Threads",
+      "lessons": [
+        "04-04"
+      ]
+    },
+    {
+      "id": "mit-6.1800:os-structure-vms",
+      "source": "mit-6.1800",
+      "title": "OS structure, virtual machines",
+      "lessons": [
+        "09-04",
+        "15-05"
+      ]
+    },
+    {
+      "id": "mit-6.1800:layering",
+      "source": "mit-6.1800",
+      "title": "Networking and layering",
+      "lessons": [
+        "15-06",
+        "01-03"
+      ]
+    },
+    {
+      "id": "mit-6.1800:routing",
+      "source": "mit-6.1800",
+      "title": "Network layer: routing, BGP",
+      "lessons": [
+        "01-02",
+        "15-06"
+      ]
+    },
+    {
+      "id": "mit-6.1800:tcp",
+      "source": "mit-6.1800",
+      "title": "Transport layer: TCP",
+      "lessons": [
+        "01-03"
+      ]
+    },
+    {
+      "id": "mit-6.1800:resource-management",
+      "source": "mit-6.1800",
+      "title": "In-network resource management",
+      "lessons": [
+        "01-03",
+        "07-03"
+      ]
+    },
+    {
+      "id": "mit-6.1800:application-layer",
+      "source": "mit-6.1800",
+      "title": "Application layer",
+      "lessons": [
+        "01-05",
+        "02-02"
+      ]
+    },
+    {
+      "id": "mit-6.1800:datacenters-clouds",
+      "source": "mit-6.1800",
+      "title": "Datacenters and clouds",
+      "lessons": [
+        "09-08",
+        "07-03"
+      ]
+    },
+    {
+      "id": "mit-6.1800:reliability",
+      "source": "mit-6.1800",
+      "title": "Reliability",
+      "lessons": [
+        "16-01",
+        "09-10"
+      ]
+    },
+    {
+      "id": "mit-6.1800:transactions",
+      "source": "mit-6.1800",
+      "title": "Transactions",
+      "lessons": [
+        "06-05"
+      ]
+    },
+    {
+      "id": "mit-6.1800:logging",
+      "source": "mit-6.1800",
+      "title": "Logging",
+      "lessons": [
+        "06-05"
+      ]
+    },
+    {
+      "id": "mit-6.1800:isolation",
+      "source": "mit-6.1800",
+      "title": "Isolation",
+      "lessons": [
+        "06-06",
+        "06-07"
+      ]
+    },
+    {
+      "id": "mit-6.1800:distributed-transactions",
+      "source": "mit-6.1800",
+      "title": "Distributed transactions",
+      "lessons": [
+        "16-07"
+      ]
+    },
+    {
+      "id": "mit-6.1800:replication",
+      "source": "mit-6.1800",
+      "title": "Replication",
+      "lessons": [
+        "07-05",
+        "16-02"
+      ]
+    },
+    {
+      "id": "mit-6.1800:authentication",
+      "source": "mit-6.1800",
+      "title": "Security and authentication",
+      "lessons": [
+        "05-01",
+        "05-02",
+        "05-04"
+      ]
+    },
+    {
+      "id": "mit-6.1800:low-level-attacks",
+      "source": "mit-6.1800",
+      "title": "Low-level attacks",
+      "lessons": [
+        "05-08"
+      ]
+    },
+    {
+      "id": "mit-6.1800:secure-channels",
+      "source": "mit-6.1800",
+      "title": "Secure channels",
+      "lessons": [
+        "01-04"
+      ]
+    },
+    {
+      "id": "mit-6.1800:network-attacks",
+      "source": "mit-6.1800",
+      "title": "Network attacks",
+      "lessons": [
+        "03-04",
+        "01-04"
+      ]
+    },
+    {
+      "id": "mit-6.1800:tor-bitcoin",
+      "source": "mit-6.1800",
+      "title": "Tor and Bitcoin",
+      "out": "anonymity networks and cryptocurrencies are case studies outside the engineer's path; Bitcoin's consensus is contrasted with Raft in Go deeper of 16-05"
+    },
+    {
+      "id": "stanford-cs144:structure",
+      "source": "stanford-cs144",
+      "title": "Structure and components of the Internet",
+      "lessons": [
+        "15-06",
+        "00-01"
+      ]
+    },
+    {
+      "id": "stanford-cs144:packet-switching-layering",
+      "source": "stanford-cs144",
+      "title": "Packet switching and layering",
+      "lessons": [
+        "15-06",
+        "01-03"
+      ]
+    },
+    {
+      "id": "stanford-cs144:routing",
+      "source": "stanford-cs144",
+      "title": "Routing",
+      "lessons": [
+        "01-02"
+      ]
+    },
+    {
+      "id": "stanford-cs144:reliable-delivery",
+      "source": "stanford-cs144",
+      "title": "Reliable delivery over an unreliable network",
+      "lessons": [
+        "01-03"
+      ]
+    },
+    {
+      "id": "stanford-cs144:flow-congestion",
+      "source": "stanford-cs144",
+      "title": "Flow control and congestion control",
+      "lessons": [
+        "01-03",
+        "01-05"
+      ]
+    },
+    {
+      "id": "stanford-cs144:names-addresses",
+      "source": "stanford-cs144",
+      "title": "Network names and addresses",
+      "lessons": [
+        "01-01",
+        "01-02"
+      ]
+    },
+    {
+      "id": "stanford-cs144:ethernet-switching",
+      "source": "stanford-cs144",
+      "title": "Ethernet switching",
+      "lessons": [
+        "15-06"
+      ],
+      "notTaught": "switching inside a local network is shown, not built"
+    },
+    {
+      "id": "berkeley-cs162:os-concepts",
+      "source": "berkeley-cs162",
+      "title": "What an operating system is; four fundamental OS concepts",
+      "lessons": [
+        "15-05"
+      ]
+    },
+    {
+      "id": "berkeley-cs162:threads-processes",
+      "source": "berkeley-cs162",
+      "title": "Threads and processes",
+      "lessons": [
+        "04-04",
+        "15-05"
+      ]
+    },
+    {
+      "id": "berkeley-cs162:files-io",
+      "source": "berkeley-cs162",
+      "title": "Files, I/O, sockets and IPC",
+      "lessons": [
+        "04-10",
+        "01-03"
+      ]
+    },
+    {
+      "id": "berkeley-cs162:synchronization",
+      "source": "berkeley-cs162",
+      "title": "Synchronization: locks, semaphores, monitors",
+      "lessons": [
+        "13-07"
+      ]
+    },
+    {
+      "id": "berkeley-cs162:scheduling",
+      "source": "berkeley-cs162",
+      "title": "Scheduling, starvation and deadlock",
+      "lessons": [
+        "15-05",
+        "13-07"
+      ],
+      "notTaught": "scheduling policies are in Go deeper of 04-04"
+    },
+    {
+      "id": "berkeley-cs162:memory",
+      "source": "berkeley-cs162",
+      "title": "Virtual memory, page tables, TLBs and demand paging",
+      "lessons": [
+        "04-09"
+      ],
+      "notTaught": "TLBs and paging policies are in Go deeper of 04-09"
+    },
+    {
+      "id": "berkeley-cs162:io-devices",
+      "source": "berkeley-cs162",
+      "title": "I/O, device drivers and storage devices",
+      "lessons": [
+        "04-10"
+      ],
+      "notTaught": "device drivers are not taught"
+    },
+    {
+      "id": "berkeley-cs162:file-systems",
+      "source": "berkeley-cs162",
+      "title": "File systems, buffer cache, reliability and transactions",
+      "lessons": [
+        "04-10",
+        "06-05"
+      ]
+    },
+    {
+      "id": "berkeley-cs162:distributed",
+      "source": "berkeley-cs162",
+      "title": "Distributed decision making, 2PC and RPC",
+      "lessons": [
+        "16-07",
+        "03-08"
+      ]
+    },
+    {
+      "id": "berkeley-cs162:raft",
+      "source": "berkeley-cs162",
+      "title": "Raft",
+      "lessons": [
+        "16-05"
+      ]
+    },
+    {
+      "id": "berkeley-cs162:networking",
+      "source": "berkeley-cs162",
+      "title": "TCP/IP",
+      "lessons": [
+        "01-03"
+      ]
+    },
+    {
+      "id": "stanford-cs155:principles",
+      "source": "stanford-cs155",
+      "title": "Security principles and OS security",
+      "lessons": [
+        "05-05",
+        "15-05"
+      ]
+    },
+    {
+      "id": "stanford-cs155:isolation",
+      "source": "stanford-cs155",
+      "title": "Isolation and sandboxing",
+      "lessons": [
+        "09-04"
+      ]
+    },
+    {
+      "id": "stanford-cs155:control-hijacking",
+      "source": "stanford-cs155",
+      "title": "Control hijacking attacks and defences",
+      "lessons": [
+        "05-08"
+      ],
+      "notTaught": "memory-corruption exploits are named in Go deeper of 05-08; the course's languages are memory-safe"
+    },
+    {
+      "id": "stanford-cs155:hardware",
+      "source": "stanford-cs155",
+      "title": "Hardware and microarchitecture security",
+      "out": "processor-level attacks are outside an app engineer's control"
+    },
+    {
+      "id": "stanford-cs155:web-model",
+      "source": "stanford-cs155",
+      "title": "The web security model",
+      "lessons": [
+        "02-07",
+        "05-07"
+      ]
+    },
+    {
+      "id": "stanford-cs155:web-attacks",
+      "source": "stanford-cs155",
+      "title": "Web attacks and defences",
+      "lessons": [
+        "05-06",
+        "05-07",
+        "05-08"
+      ]
+    },
+    {
+      "id": "stanford-cs155:crypto",
+      "source": "stanford-cs155",
+      "title": "Cryptography overview",
+      "lessons": [
+        "01-04",
+        "05-03"
+      ]
+    },
+    {
+      "id": "stanford-cs155:https",
+      "source": "stanford-cs155",
+      "title": "HTTPS: goals and pitfalls",
+      "lessons": [
+        "01-04"
+      ]
+    },
+    {
+      "id": "stanford-cs155:supply-chain",
+      "source": "stanford-cs155",
+      "title": "Supply chain risk",
+      "lessons": [
+        "09-03",
+        "12-08"
+      ]
+    },
+    {
+      "id": "stanford-cs155:network-security",
+      "source": "stanford-cs155",
+      "title": "Internet protocols, internet security, DoS and network defences",
+      "lessons": [
+        "03-04",
+        "01-04"
+      ]
+    },
+    {
+      "id": "stanford-cs155:privacy",
+      "source": "stanford-cs155",
+      "title": "Privacy, anonymity and censorship",
+      "lessons": [
+        "05-10"
+      ]
+    },
+    {
+      "id": "stanford-cs155:ai-security",
+      "source": "stanford-cs155",
+      "title": "Security of AI systems",
+      "lessons": [
+        "12-08"
+      ]
+    },
+    {
+      "id": "cmu-15-445:relational-model",
+      "source": "cmu-15-445",
+      "title": "Relational model and algebra",
+      "lessons": [
+        "06-01",
+        "06-13"
+      ]
+    },
+    {
+      "id": "cmu-15-445:sql",
+      "source": "cmu-15-445",
+      "title": "Modern SQL",
+      "lessons": [
+        "06-01"
+      ]
+    },
+    {
+      "id": "cmu-15-445:storage",
+      "source": "cmu-15-445",
+      "title": "Database storage, storage models and compression",
+      "lessons": [
+        "06-02",
+        "06-12"
+      ]
+    },
+    {
+      "id": "cmu-15-445:buffer-pool",
+      "source": "cmu-15-445",
+      "title": "Memory management (the buffer pool)",
+      "lessons": [
+        "06-01"
+      ]
+    },
+    {
+      "id": "cmu-15-445:hash-tables",
+      "source": "cmu-15-445",
+      "title": "Hash tables",
+      "lessons": [
+        "06-04"
+      ]
+    },
+    {
+      "id": "cmu-15-445:indexes",
+      "source": "cmu-15-445",
+      "title": "Indexes and filters, index concurrency control",
+      "lessons": [
+        "06-02",
+        "06-03"
+      ]
+    },
+    {
+      "id": "cmu-15-445:sorting-aggregation",
+      "source": "cmu-15-445",
+      "title": "Sorting and aggregation algorithms",
+      "lessons": [
+        "06-04"
+      ]
+    },
+    {
+      "id": "cmu-15-445:joins",
+      "source": "cmu-15-445",
+      "title": "Join algorithms",
+      "lessons": [
+        "06-04"
+      ]
+    },
+    {
+      "id": "cmu-15-445:execution",
+      "source": "cmu-15-445",
+      "title": "Query execution",
+      "lessons": [
+        "06-01",
+        "06-04"
+      ]
+    },
+    {
+      "id": "cmu-15-445:planning",
+      "source": "cmu-15-445",
+      "title": "Query planning and optimization",
+      "lessons": [
+        "06-03",
+        "06-04"
+      ]
+    },
+    {
+      "id": "cmu-15-445:concurrency-control",
+      "source": "cmu-15-445",
+      "title": "Concurrency control: theory, two-phase locking, timestamp ordering",
+      "lessons": [
+        "06-06"
+      ]
+    },
+    {
+      "id": "cmu-15-445:mvcc",
+      "source": "cmu-15-445",
+      "title": "Multi-version concurrency control",
+      "lessons": [
+        "06-07"
+      ]
+    },
+    {
+      "id": "cmu-15-445:logging-recovery",
+      "source": "cmu-15-445",
+      "title": "Logging and recovery",
+      "lessons": [
+        "06-05"
+      ]
+    },
+    {
+      "id": "cmu-15-445:distributed",
+      "source": "cmu-15-445",
+      "title": "Distributed database systems",
+      "lessons": [
+        "07-06",
+        "16-07"
+      ]
+    },
+    {
+      "id": "mit-6.5840:mapreduce",
+      "source": "mit-6.5840",
+      "title": "MapReduce",
+      "lessons": [
+        "16-09"
+      ]
+    },
+    {
+      "id": "mit-6.5840:rpc-threads",
+      "source": "mit-6.5840",
+      "title": "RPC and threads",
+      "lessons": [
+        "03-08",
+        "04-04"
+      ]
+    },
+    {
+      "id": "mit-6.5840:gfs",
+      "source": "mit-6.5840",
+      "title": "GFS",
+      "lessons": [
+        "16-02"
+      ]
+    },
+    {
+      "id": "mit-6.5840:paxos",
+      "source": "mit-6.5840",
+      "title": "Paxos",
+      "lessons": [
+        "16-05"
+      ]
+    },
+    {
+      "id": "mit-6.5840:raft",
+      "source": "mit-6.5840",
+      "title": "Fault tolerance: Raft",
+      "lessons": [
+        "16-05"
+      ]
+    },
+    {
+      "id": "mit-6.5840:linearizability",
+      "source": "mit-6.5840",
+      "title": "Consistency and linearizability",
+      "lessons": [
+        "16-03"
+      ]
+    },
+    {
+      "id": "mit-6.5840:zookeeper",
+      "source": "mit-6.5840",
+      "title": "ZooKeeper",
+      "lessons": [
+        "16-05"
+      ]
+    },
+    {
+      "id": "mit-6.5840:distributed-transactions",
+      "source": "mit-6.5840",
+      "title": "Distributed transactions",
+      "lessons": [
+        "16-07"
+      ]
+    },
+    {
+      "id": "mit-6.5840:spanner",
+      "source": "mit-6.5840",
+      "title": "Spanner",
+      "lessons": [
+        "16-06",
+        "16-07"
+      ]
+    },
+    {
+      "id": "mit-6.5840:chain-replication",
+      "source": "mit-6.5840",
+      "title": "Chain replication",
+      "lessons": [
+        "16-02"
+      ]
+    },
+    {
+      "id": "mit-6.5840:occ",
+      "source": "mit-6.5840",
+      "title": "Optimistic concurrency control",
+      "lessons": [
+        "06-06"
+      ]
+    },
+    {
+      "id": "mit-6.5840:cache-consistency",
+      "source": "mit-6.5840",
+      "title": "Cache consistency: Memcached at Facebook",
+      "lessons": [
+        "07-02"
+      ]
+    },
+    {
+      "id": "mit-6.5840:serverless",
+      "source": "mit-6.5840",
+      "title": "AWS Lambda",
+      "lessons": [
+        "09-08"
+      ]
+    },
+    {
+      "id": "mit-6.5840:verification",
+      "source": "mit-6.5840",
+      "title": "Verification of distributed systems",
+      "lessons": [
+        "16-05"
+      ]
+    },
+    {
+      "id": "mit-6.5840:ray",
+      "source": "mit-6.5840",
+      "title": "Ray",
+      "out": "a distributed computing framework for machine learning, outside the course's systems"
+    },
+    {
+      "id": "mit-6.5840:fork-consistency",
+      "source": "mit-6.5840",
+      "title": "Fork consistency (SUNDR)",
+      "out": "untrusted-storage research; named in Go deeper of 16-03"
+    },
+    {
+      "id": "mit-6.5840:bitcoin",
+      "source": "mit-6.5840",
+      "title": "Peer-to-peer: Bitcoin",
+      "out": "cryptocurrency is a case study outside the engineer's path; contrasted with Raft in Go deeper of 16-05"
+    },
+    {
+      "id": "mit-6.5840:bft",
+      "source": "mit-6.5840",
+      "title": "Byzantine fault tolerance",
+      "lessons": [
+        "16-05"
+      ],
+      "notTaught": "Byzantine agreement is in Go deeper of 16-05 only"
+    },
+    {
+      "id": "stanford-cs142:html-css",
+      "source": "stanford-cs142",
+      "title": "HTML and CSS",
+      "lessons": [
+        "08-01"
+      ]
+    },
+    {
+      "id": "stanford-cs142:urls",
+      "source": "stanford-cs142",
+      "title": "URLs and links",
+      "lessons": [
+        "01-01",
+        "02-02"
+      ]
+    },
+    {
+      "id": "stanford-cs142:javascript",
+      "source": "stanford-cs142",
+      "title": "JavaScript",
+      "lessons": [
+        "08-02",
+        "08-03"
+      ]
+    },
+    {
+      "id": "stanford-cs142:dom-events",
+      "source": "stanford-cs142",
+      "title": "The DOM and events",
+      "lessons": [
+        "08-01",
+        "08-02"
+      ]
+    },
+    {
+      "id": "stanford-cs142:frameworks",
+      "source": "stanford-cs142",
+      "title": "Front-end frameworks, single-page applications",
+      "lessons": [
+        "08-04",
+        "08-05"
+      ]
+    },
+    {
+      "id": "stanford-cs142:responsive",
+      "source": "stanford-cs142",
+      "title": "Responsive web design",
+      "lessons": [
+        "08-01"
+      ]
+    },
+    {
+      "id": "stanford-cs142:http",
+      "source": "stanford-cs142",
+      "title": "HTTP",
+      "lessons": [
+        "02-02"
+      ]
+    },
+    {
+      "id": "stanford-cs142:server-side",
+      "source": "stanford-cs142",
+      "title": "Server-side JavaScript",
+      "lessons": [
+        "04-01",
+        "04-03"
+      ]
+    },
+    {
+      "id": "stanford-cs142:sessions",
+      "source": "stanford-cs142",
+      "title": "Sessions and state",
+      "lessons": [
+        "02-05",
+        "04-05"
+      ]
+    },
+    {
+      "id": "stanford-cs142:databases",
+      "source": "stanford-cs142",
+      "title": "Databases",
+      "lessons": [
+        "06-01"
+      ]
+    },
+    {
+      "id": "stanford-cs142:web-security",
+      "source": "stanford-cs142",
+      "title": "Web security",
+      "lessons": [
+        "05-06",
+        "05-07",
+        "02-07"
+      ]
+    },
+    {
+      "id": "stanford-cs142:scalability",
+      "source": "stanford-cs142",
+      "title": "Application scalability and deployment",
+      "lessons": [
+        "07-03",
+        "09-05"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:process",
+      "source": "berkeley-cs169",
+      "title": "Software engineering processes, agile",
+      "lessons": [
+        "09-11",
+        "14-01"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:requirements",
+      "source": "berkeley-cs169",
+      "title": "Gathering requirements and specifications",
+      "lessons": [
+        "14-01",
+        "12-04"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:design",
+      "source": "berkeley-cs169",
+      "title": "Design, modelling and design patterns",
+      "lessons": [
+        "13-04",
+        "13-05"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:version-control",
+      "source": "berkeley-cs169",
+      "title": "Version control",
+      "lessons": [
+        "09-01",
+        "09-02"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:testing",
+      "source": "berkeley-cs169",
+      "title": "Testing: regression, integration, generation",
+      "lessons": [
+        "13-08",
+        "09-03"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:debugging",
+      "source": "berkeley-cs169",
+      "title": "Debugging",
+      "lessons": [
+        "09-07"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:security",
+      "source": "berkeley-cs169",
+      "title": "Software security",
+      "lessons": [
+        "14-06"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:refactoring",
+      "source": "berkeley-cs169",
+      "title": "Refactoring",
+      "lessons": [
+        "14-10",
+        "13-01"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:team-project",
+      "source": "berkeley-cs169",
+      "title": "A team product built end to end",
+      "lessons": [
+        "14-12"
+      ]
+    },
+    {
+      "id": "berkeley-cs169:verification",
+      "source": "berkeley-cs169",
+      "title": "Verification",
+      "lessons": [
+        "13-08"
+      ],
+      "notTaught": "formal verification is in Go deeper only"
+    },
+    {
+      "id": "cmu-17-313:tooling",
+      "source": "cmu-17-313",
+      "title": "Development tools, containers and CI/CD",
+      "lessons": [
+        "09-03",
+        "09-04",
+        "15-08"
+      ]
+    },
+    {
+      "id": "cmu-17-313:team-process",
+      "source": "cmu-17-313",
+      "title": "Team process, planning and estimation",
+      "lessons": [
+        "09-11"
+      ]
+    },
+    {
+      "id": "cmu-17-313:requirements",
+      "source": "cmu-17-313",
+      "title": "Eliciting requirements by interview",
+      "lessons": [
+        "14-01"
+      ]
+    },
+    {
+      "id": "cmu-17-313:specify-fix",
+      "source": "cmu-17-313",
+      "title": "Specifications and property-based testing",
+      "lessons": [
+        "13-08",
+        "12-04"
+      ]
+    },
+    {
+      "id": "cmu-17-313:mutation-testing",
+      "source": "cmu-17-313",
+      "title": "Mutation testing and red-teaming",
+      "lessons": [
+        "13-08"
+      ]
+    },
+    {
+      "id": "cmu-17-313:open-source",
+      "source": "cmu-17-313",
+      "title": "Contributing to an existing open-source project",
+      "lessons": [
+        "13-11"
+      ]
+    },
+    {
+      "id": "stanford-cs193p:lifecycle",
+      "source": "stanford-cs193p",
+      "title": "Views, data flow and the app lifecycle",
+      "lessons": [
+        "10-01"
+      ]
+    },
+    {
+      "id": "stanford-cs193p:model-ui",
+      "source": "stanford-cs193p",
+      "title": "Separating model and UI (MVVM)",
+      "lessons": [
+        "14-05"
+      ]
+    },
+    {
+      "id": "stanford-cs193p:persistence",
+      "source": "stanford-cs193p",
+      "title": "Local persistence (SwiftData)",
+      "lessons": [
+        "10-02",
+        "08-06"
+      ]
+    },
+    {
+      "id": "stanford-cs193p:multithreading",
+      "source": "stanford-cs193p",
+      "title": "Multithreading",
+      "lessons": [
+        "04-04"
+      ]
+    },
+    {
+      "id": "stanford-cs193p:navigation",
+      "source": "stanford-cs193p",
+      "title": "Lists, navigation and sheets",
+      "lessons": [
+        "10-04"
+      ]
+    },
+    {
+      "id": "stanford-cs193p:swift",
+      "source": "stanford-cs193p",
+      "title": "The Swift language and SwiftUI",
+      "out": "one platform's language and toolkit; the course teaches what every platform shares and compares them in 10-04"
+    },
+    {
+      "id": "mit-6.102:static-checking",
+      "source": "mit-6.102",
+      "title": "Static checking",
+      "lessons": [
+        "13-10"
+      ]
+    },
+    {
+      "id": "mit-6.102:testing",
+      "source": "mit-6.102",
+      "title": "Testing",
+      "lessons": [
+        "13-08"
+      ]
+    },
+    {
+      "id": "mit-6.102:code-review",
+      "source": "mit-6.102",
+      "title": "Code review",
+      "lessons": [
+        "09-11",
+        "12-06"
+      ]
+    },
+    {
+      "id": "mit-6.102:specifications",
+      "source": "mit-6.102",
+      "title": "Specifications and designing specifications",
+      "lessons": [
+        "12-04",
+        "13-03"
+      ]
+    },
+    {
+      "id": "mit-6.102:adts",
+      "source": "mit-6.102",
+      "title": "Abstract data types, rep invariants and abstraction functions",
+      "lessons": [
+        "13-02"
+      ]
+    },
+    {
+      "id": "mit-6.102:interfaces",
+      "source": "mit-6.102",
+      "title": "Interfaces, subtyping and equality",
+      "lessons": [
+        "13-02",
+        "13-03"
+      ]
+    },
+    {
+      "id": "mit-6.102:functional",
+      "source": "mit-6.102",
+      "title": "Functional programming and recursive data types",
+      "lessons": [
+        "13-04"
+      ]
+    },
+    {
+      "id": "mit-6.102:debugging",
+      "source": "mit-6.102",
+      "title": "Debugging",
+      "lessons": [
+        "09-07"
+      ]
+    },
+    {
+      "id": "mit-6.102:concurrency",
+      "source": "mit-6.102",
+      "title": "Concurrency, promises and mutual exclusion",
+      "lessons": [
+        "08-03",
+        "13-07"
+      ]
+    },
+    {
+      "id": "mit-6.102:gui-callbacks",
+      "source": "mit-6.102",
+      "title": "Callbacks and graphical user interfaces",
+      "lessons": [
+        "08-02"
+      ]
+    },
+    {
+      "id": "mit-6.102:message-passing",
+      "source": "mit-6.102",
+      "title": "Message passing and networking",
+      "lessons": [
+        "07-04",
+        "03-07"
+      ]
+    },
+    {
+      "id": "mit-6.102:grammars",
+      "source": "mit-6.102",
+      "title": "Grammars, parsing and little languages",
+      "lessons": [
+        "15-03"
+      ],
+      "notTaught": "writing parsers is not taught"
+    },
+    {
+      "id": "cmu-17-214:agentic-verification",
+      "source": "cmu-17-214",
+      "title": "Agentic development and design for verification",
+      "lessons": [
+        "12-07",
+        "12-09"
+      ]
+    },
+    {
+      "id": "cmu-17-214:testing",
+      "source": "cmu-17-214",
+      "title": "Testing, testability and coverage",
+      "lessons": [
+        "13-08",
+        "13-10"
+      ]
+    },
+    {
+      "id": "cmu-17-214:design",
+      "source": "cmu-17-214",
+      "title": "Design, design for change, modularity and anti-patterns",
+      "lessons": [
+        "13-01",
+        "13-03"
+      ]
+    },
+    {
+      "id": "cmu-17-214:communicating-design",
+      "source": "cmu-17-214",
+      "title": "Communicating and recording designs",
+      "lessons": [
+        "13-00",
+        "00-05"
+      ]
+    },
+    {
+      "id": "cmu-17-214:refactoring-patterns",
+      "source": "cmu-17-214",
+      "title": "Refactoring, design patterns and trade-offs",
+      "lessons": [
+        "13-04",
+        "14-10"
+      ]
+    },
+    {
+      "id": "cmu-17-214:apis",
+      "source": "cmu-17-214",
+      "title": "APIs, libraries and frameworks",
+      "lessons": [
+        "03-01",
+        "03-06"
+      ]
+    },
+    {
+      "id": "cmu-17-214:evolution",
+      "source": "cmu-17-214",
+      "title": "Evolution, drift and decision archaeology",
+      "lessons": [
+        "13-11"
+      ]
+    },
+    {
+      "id": "cmu-17-214:agent-architectures",
+      "source": "cmu-17-214",
+      "title": "Agent architectures, supervision and safety",
+      "lessons": [
+        "12-09",
+        "12-08"
+      ]
+    },
+    {
+      "id": "cmu-17-214:architecture",
+      "source": "cmu-17-214",
+      "title": "Software architecture and subsystem design",
+      "lessons": [
+        "11-00",
+        "00-05"
+      ]
+    },
+    {
+      "id": "cmu-17-214:data-models",
+      "source": "cmu-17-214",
+      "title": "Data models at scale",
+      "lessons": [
+        "06-10",
+        "07-06"
+      ]
+    },
+    {
+      "id": "cmu-17-214:concurrency",
+      "source": "cmu-17-214",
+      "title": "Concurrency and asynchrony",
+      "lessons": [
+        "04-03",
+        "13-07"
+      ]
+    },
+    {
+      "id": "cmu-17-214:coordination",
+      "source": "cmu-17-214",
+      "title": "Coordinating and communicating systems",
+      "lessons": [
+        "07-04",
+        "03-07"
+      ]
+    },
+    {
+      "id": "cmu-17-214:cloud-devops",
+      "source": "cmu-17-214",
+      "title": "Containers, the cloud and DevOps",
+      "lessons": [
+        "09-04",
+        "09-08",
+        "09-03"
+      ]
+    },
+    {
+      "id": "cmu-17-214:secure-software",
+      "source": "cmu-17-214",
+      "title": "Development of secure software",
+      "lessons": [
+        "14-06",
+        "12-08"
+      ]
+    },
+    {
+      "id": "cmu-17-214:observability",
+      "source": "cmu-17-214",
+      "title": "Observability and monitoring",
+      "lessons": [
+        "09-06",
+        "14-09"
+      ]
+    },
+    {
+      "id": "stanford-cs146s:context",
+      "source": "stanford-cs146s",
+      "title": "Giving agents the right context and capabilities (MCP, skills)",
+      "lessons": [
+        "12-03",
+        "12-09"
+      ]
+    },
+    {
+      "id": "stanford-cs146s:specs",
+      "source": "stanford-cs146s",
+      "title": "Spec-driven development: requirements as executable specifications",
+      "lessons": [
+        "12-04",
+        "12-07"
+      ]
+    },
+    {
+      "id": "stanford-cs146s:workflows",
+      "source": "stanford-cs146s",
+      "title": "Iterative human–agent workflows: plan, build, evaluate",
+      "lessons": [
+        "12-05",
+        "12-06"
+      ]
+    },
+    {
+      "id": "stanford-cs146s:limits",
+      "source": "stanford-cs146s",
+      "title": "Capabilities and limits of coding agents",
+      "lessons": [
+        "12-02",
+        "12-10"
+      ]
+    }
+  ]
+}

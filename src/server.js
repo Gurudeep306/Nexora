@@ -6301,6 +6301,9 @@ app.use(createGateRouter());
 app.use(createGateMeRouter());
 // GATE Notes: the course reader (compiled lessons) + per-user study state
 app.use(createGateNotesRouter());
+// Nexora Engineering: labs judged on the server and Go deeper answers
+// (docs/engineering/CONTRACTS.md C7; P08 adds the rest of the API).
+app.use(require("./routes/engineering").createEngineeringRouter());
 // Handwritten solutions: tablet pad, phone photos, uploads
 app.use(require("./routes/hand").createHandRouter());
 // Live: study rooms and calls (video, voice, screens, tablets). The socket side

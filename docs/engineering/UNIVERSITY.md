@@ -18,26 +18,26 @@ wants to go there.
   society, ethics and the profession. Phase P46 fetches the official list of
   knowledge units and records each one in the coverage map (§3).
 - **Benchmark courses for every module** (topics and depth only; we copy
-  nothing: no text, slides, labs or examples). Rows marked **confirmed**
-  were checked against the course's own page (Sources); rows marked **to
-  confirm** are checked by phase P46 against the official course page, and
-  replaced if the course no longer exists or no longer covers the topic.
+  nothing: no text, slides, labs or examples). Every row was checked
+  against the course's own official page (Sources) on the date given there;
+  phase P46 confirmed the last ones on 2026-12-09 and replaced one (MIT
+  6.031 is now 6.102). Each course's topics are in the coverage map (§3).
 
 | Our module | Benchmark | Status | What it sets for us |
 |---|---|---|---|
 | 15 Start from zero | Nand to Tetris (*The Elements of Computing Systems*, taught at 400+ institutions) | confirmed | A computer understood from first principles: how instructions, memory and programs work |
 | 0 The whole path | MIT 6.1800 (formerly 6.033), Computer System Engineering | confirmed | Systems seen whole: modularity, client–server, naming, performance |
 | 1 Networks, 2 HTTP | Stanford CS144, Introduction to Computer Networking | confirmed | Packet switching, layering, routing, TCP's reliable delivery, flow and congestion control |
-| 3 APIs, 4 Inside the server | MIT 6.1800; Berkeley CS162, Operating Systems and System Programming | 6.1800 confirmed; CS162 to confirm | Client–server design, processes, threads, concurrency, I/O |
-| 5 Identity and security | MIT 6.1800 (security and privacy); Stanford CS155, Computer and Network Security | 6.1800 confirmed; CS155 to confirm | Authentication, authorisation, web attacks and defences, secure design |
+| 3 APIs, 4 Inside the server | MIT 6.1800; Berkeley CS162, Operating Systems and System Programming | confirmed (CS162: Fall 2026 schedule) | Client–server design, processes, threads, concurrency, I/O |
+| 5 Identity and security | MIT 6.1800 (security and privacy); Stanford CS155, Computer and Network Security | confirmed (CS155: Spring 2026 syllabus) | Authentication, authorisation, web attacks and defences, secure design |
 | 6 Data | CMU 15-445/645, Database Systems | confirmed | Storage, buffer pools, indexes, joins, planning, concurrency control, recovery |
 | 7 Speed and scale, 11 System design, 16 Distributed systems | MIT 6.5840, Distributed Systems; MIT 6.1800 | confirmed | Fault tolerance, replication, consistency, atomicity, case studies, a long design project |
-| 8 Inside the browser | Stanford CS142, Web Applications | to confirm | How the browser, the DOM, JavaScript and frameworks work; web security |
-| 9 Shipping software | Berkeley CS169, Software Engineering; CMU 17-313 | to confirm | Version control, CI, testing in teams, deployment, operations |
-| 10 Apps on devices | Stanford CS193p (application development) | to confirm | The app lifecycle, offline data, updates, platform constraints |
-| 12 Building with AI | No stable university standard yet | — | Our own, built from peer-reviewed research and the providers' published guidance, cited lesson by lesson; P46 records any university course that has appeared |
-| 13 Designing and testing code | MIT 6.031, Software Construction; CMU 17-214, Principles of Software Construction | to confirm | Specifications, abstraction, design for change, patterns, concurrency, testing |
-| 14 Build anything | Berkeley CS169 (a team product built end to end) | to confirm | From requirements to a deployed, maintained product |
+| 8 Inside the browser | Stanford CS142, Web Applications | confirmed (in the bulletin with this description; its latest public course site is Spring 2023) | How the browser, the DOM, JavaScript and frameworks work; web security |
+| 9 Shipping software | Berkeley CS169, Software Engineering; CMU 17-313, Foundations of Software Engineering | confirmed (CS169: the EECS course page; 17-313: the current site) | Version control, CI, testing in teams, deployment, operations |
+| 10 Apps on devices | Stanford CS193p, Developing Apps for iOS | confirmed (Spring 2025, the latest offering; one platform, so its topics are generalised) | The app lifecycle, offline data, updates, platform constraints |
+| 12 Building with AI | Stanford CS146S, The Modern Software Developer; CMU 17-214, Agentic Software Development (Fall 2026) | confirmed (both appeared since the plan was written; still young, so lessons also cite peer-reviewed research and the providers' published guidance) | Giving agents context and tools, specifications they can't misread, verifying work you didn't write, agent supervision and safety |
+| 13 Designing and testing code | MIT 6.102, Software Construction (formerly 6.031); CMU 17-214 (Fall 2026, now taught as Agentic Software Development) | confirmed; 6.031 replaced by 6.102 | Specifications, abstraction, design for change, patterns, concurrency, testing |
+| 14 Build anything | Berkeley CS169 (a team product built end to end) | confirmed (the EECS course page) | From requirements to a deployed, maintained product |
 
 ## 2. Three layers in every lesson
 
@@ -64,10 +64,22 @@ wants to go there.
 `content/engineering/coverage.json` lists every knowledge unit of the
 in-scope CS2023 areas and every topic of the benchmark courses above, each
 with the lessons that teach it, or `"out": "<reason>"` (for example,
-hardware design is not an engineer's job here). The checker fails while any
-unit has neither (built in phase P46, like the GATE syllabus check in
-`AGENTS.md`). The map is reviewed every year against the newest version of
-each source.
+hardware design is not an engineer's job here). Where lessons teach a unit
+but leave part of it out, `notTaught` says which part and why. The checker
+fails while any unit has neither lessons nor a reason, or names a lesson
+that doesn't exist (rule 14, built in phase P46, like the GATE syllabus
+check in `AGENTS.md`). The map is reviewed every year against the newest
+version of each source.
+
+As built (2026-12-09): the 87 knowledge units of the ten in-scope CS2023
+areas (networking, systems fundamentals, operating systems, data
+management, parallel and distributed computing, security, software
+engineering, software development fundamentals, human-computer interaction
+and society, ethics and the profession) and 160 topics of the 14 benchmark
+courses. 14 units or topics are out of scope, each with its reason. Four gaps
+needed new lessons, proposed in `CURRICULUM.md` for the owner's approval:
+04-09 (memory), 04-10 (system calls and files), 06-13 (normalisation) and
+09-12 (licences and professional ethics).
 
 ## 4. A lab in every module
 
@@ -95,6 +107,10 @@ engines, judged by hidden tests:
 | 13 | A machine-coding problem in 90 minutes, then a change request |
 | 14 | The learner's own product, live on the internet |
 
+Labs are judged on the server against hidden, seeded variants (`RISKS.md`
+R46); the format, the judge and the checker's rule are built (phase P46),
+and each module's phase writes its own lab.
+
 ## 5. How this stays practical
 
 - The deeper layer never blocks the path: a learner can finish a lesson with
@@ -113,3 +129,28 @@ engines, judged by hidden tests:
 - CMU 15-445/645: https://15445.courses.cs.cmu.edu/fall2025/syllabus.html
 - MIT 6.5840: https://pdos.csail.mit.edu/6.824/
 - MIT 6.033 / 6.1800: https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/syllabus
+  and the current calendar https://web.mit.edu/6.1800/www/ (Spring 2026)
+
+Checked by phase P46 on 2026-12-09, each on its official page:
+
+- CS2023 Body of Knowledge (the knowledge units):
+  https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf
+- Berkeley CS162: https://cs162.org/ (Fall 2026) and
+  https://www2.eecs.berkeley.edu/Courses/CS162/
+- Stanford CS155: https://cs155.stanford.edu/syllabus.html (Spring 2026) and
+  https://bulletin.stanford.edu/courses/cs-155
+- Stanford CS142: https://bulletin.stanford.edu/courses/cs-142 and
+  https://web.stanford.edu/class/cs142/lectures.html (Spring 2023)
+- Berkeley CS169: https://www2.eecs.berkeley.edu/Courses/CS169/
+- CMU 17-313: https://cmu-313.github.io/
+- Stanford CS193p: https://cs193p.stanford.edu/ (Spring 2025) and
+  https://bulletin.stanford.edu/courses/cs-193p
+- MIT 6.102 (formerly 6.031): https://web.mit.edu/6.102/www/ (Spring 2026);
+  the old https://web.mit.edu/6.031/www/ now ends at Spring 2022
+- CMU 17-214: https://cmu-17-214.github.io/f2026/ (Fall 2026)
+- Stanford CS146S: https://themodernsoftware.dev/ and
+  https://bulletin.stanford.edu/courses/cs-146s
+- Stanford CS144: https://cs144.github.io/ (Fall 2026)
+- CMU 15-445/645: https://15445.courses.cs.cmu.edu/fall2025/schedule.html
+- MIT 6.5840: https://pdos.csail.mit.edu/6.824/schedule.html (Spring 2026)
+- Nand to Tetris: https://www.nand2tetris.org/course

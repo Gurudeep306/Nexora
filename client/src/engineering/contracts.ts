@@ -212,13 +212,17 @@ export const ENGINEERING_API = [
   { method: 'POST', path: '/api/engineering/ask' },
   { method: 'GET', path: '/api/engineering/me/export' },
   { method: 'DELETE', path: '/api/engineering/me' },
+  { method: 'POST', path: '/api/engineering/labs/:module/submit' },
+  { method: 'GET', path: '/api/engineering/labs/:module/result' },
+  { method: 'POST', path: '/api/engineering/lessons/:id/deeper' },
 ] as const
 
 /*
   Request and answer bodies as C7 names them. Field types C7 leaves open stay
   `unknown` here until CONTRACTS.md fixes them (the phase that builds the
   route changes the contract first). The tables (eng_progress,
-  eng_predictions, eng_checks) belong to the server and are not typed here.
+  eng_predictions, eng_checks, eng_labs, eng_deeper) belong to the server
+  and are not typed here.
 */
 export interface PredictionBody {
   step: unknown
@@ -239,6 +243,39 @@ export interface OkAnswer {
 }
 export interface AskAnswer {
   answer: string
+}
+
+/** POST /api/engineering/labs/:module/submit: the learner's lab work, path → text. */
+export interface LabSubmitBody {
+  files: Record<string, string>
+}
+export type LabState = 'none' | 'queued' | 'running' | 'done' | 'error'
+/** One hidden test that failed: its id, a message id (eng.ui.lab.*) and values from the learner's own work. Never a variant's seed, inputs or expected result. */
+export interface LabFailure {
+  test: string
+  message: string
+  values?: Record<string, string | number>
+}
+export interface LabReport {
+  passed: number
+  total: number
+  failures: LabFailure[]
+}
+/** GET /api/engineering/labs/:module/result: my latest submission. */
+export interface LabResult {
+  state: LabState
+  /** passed variants ÷ all, 0–1 */
+  score?: number
+  report?: LabReport
+}
+/** POST /api/engineering/lessons/:id/deeper: a practice answer, recorded, never proof. */
+export interface DeeperBody {
+  problem: string
+  answer: unknown
+}
+/** true or false for a problem with an automatic check; null for one with a model answer only. */
+export interface DeeperAnswer {
+  correct: boolean | null
 }
 
 // ---- C8. The "Ask about this" snapshot ----

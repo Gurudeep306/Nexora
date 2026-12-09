@@ -670,6 +670,87 @@ with a different body is rejected. Optionally, a unique constraint in the
 database on the order's id as a last safety net. Disabling the button helps,
 but isn't enough on its own, because retries happen below the interface.
 
+@@ deeper model
+### Go deeper
+
+*Optional. What a strong university course adds to this lesson
+(`UNIVERSITY.md` §2). Nothing below is needed to finish the lesson.*
+
+**The formal model.** Think of the server's data as a state `s`, and of a
+request `r` as a function that turns one state into the next, `s' = r(s)`.
+Then the two properties of RFC 9110 are equations:
+
+- **Safe:** `r(s) = s` for every state: the client asks for no change at all.
+  RFC 9110 defines it as "essentially read-only" (RFC 9110, §9.2.1).
+- **Idempotent:** `r(r(s)) = r(s)` for every state: doing it twice leaves
+  what doing it once leaves. RFC 9110: "the intended effect on the server of
+  multiple identical requests with that method is the same as the effect for
+  a single such request" (RFC 9110, §9.2.2).
+
+Every safe method is idempotent: if `r(s) = s`, then `r(r(s)) = r(s) = s`.
+The opposite is false: `DELETE /orders/7` changes the state once and then
+changes nothing more, so it is idempotent but not safe.
+
+"Intended effect" matters. A server that logs every request still has
+idempotent GETs, because the client never asked for the log line (RFC 9110,
+§9.2.2). The property is about what the client requested, not about every
+byte the server writes.
+
+**An idempotency key turns any request into an idempotent one.** The server
+keeps a table `K` from keys to answers. A request with key `k` becomes:
+
+```
+if k in K:  return K[k]                 # a repeat: no new effect
+else:       a = process(r); K[k] = a; return a
+```
+
+Apply it twice with the same `k` and the second run only reads `K`: the
+state after two is the state after one, which is exactly the equation above.
+The draft standard adds two cases this simple table gets wrong: the same key
+sent with a different body (the server should store a fingerprint of the
+body with the key and refuse a mismatch with 422), and a repeat that
+arrives while the first is still running (answer 409, never start a second
+one) (draft-ietf-httpapi-idempotency-key-header).
+
+**Read the source.** RFC 9110, §9.2.1 and §9.2.2 (about two pages), then the
+Idempotency-Key draft's §2.4 to §2.7 (fingerprints, enforcement and errors).
+
+@@ deeper p1
+*Routine.* Which of these requests is idempotent but not safe?
+@@ deeper p1.a
+`GET /orders/7`
+@@ deeper p1.b
+`DELETE /orders/7`
+@@ deeper p1.c
+`POST /orders` with the item in its body
+@@ deeper p1.d
+`PATCH /account` with "add ₹100 to the balance"
+
+@@ deeper p2
+*Routine.* A client with no idempotency key sends `POST /orders`. The
+connection drops, so it retries; that one times out too, so it retries
+again. All three requests reached the server. How many orders exist?
+
+@@ deeper p3
+*Harder.* Write the shop's `POST /orders` handler so that requests with the
+same `Idempotency-Key` header create one order and get the same answer,
+while a new key creates a new order. (It is run in the Sandbox: the same key
+twice, then a second key.)
+
+@@ deeper p4
+*Hard.* The key table `K` is stored in memory, and the server restarts
+between a request and its retry. Using the equation for idempotent, explain
+what goes wrong, and what the table must be stored in for the guarantee to
+hold.
+@@ deeper p4.model
+After the restart `K` is empty, so the retry looks new: the server runs
+`process` again and the state becomes `r(r(s))` with two orders, not `r(s)`.
+The equation only holds if `K[k] = a` survives everything the request's own
+effect survives. So the key and its answer must be written to the same
+durable store as the order, in the same transaction: either both are saved or
+neither is. Then a retry after any crash finds the key exactly when the
+order exists.
+
 @@ sources
 ### Sources
 
@@ -697,6 +778,9 @@ Internet-Draft (draft-ietf-httpapi-idempotency-key-header), work in progress.
 - Verify each RFC section number against the RFC text before publishing
   (`LESSON-SPEC.md`, correctness review).
 - Check the Idempotency-Key draft's current status and version number.
+  (Checked 2026-12-09 for Go deeper: draft -09, November 2026, still an
+  Internet-Draft; §2.4 fingerprints, 422 for a key reused with another body,
+  409 for a request still being processed.)
 - **The AI check's code above is a placeholder written by us to show the
   shape.** Before publishing, generate the real one with a free model using
   the prompt shown, keep it only if it really contains this mistake, and show
@@ -704,3 +788,29 @@ Internet-Draft (draft-ietf-httpapi-idempotency-key-header), work in progress.
   correct, use a weaker prompt the way a beginner would write it, and say so.
 - The "crawler wiping data via GET links" claim needs a citable source, or it
   is rewritten as a general warning without claiming an incident.
+
+
+**Go deeper in `lesson.json`** (the schema's `deeper` part, `LESSON-SPEC.md`
+§3; added by phase P46 as the example for every lesson):
+
+```json
+"deeper": {
+  "sources": ["rfc9110-9.2.1", "rfc9110-9.2.2", "idem-draft"],
+  "problems": [
+    { "id": "p1", "level": "routine", "check": { "type": "choice", "options": ["a", "b", "c", "d"], "answer": "b" },
+      "examples": { "pass": ["b"], "fail": ["a", "c", "d"] } },
+    { "id": "p2", "level": "routine", "check": { "type": "value", "answer": 3 },
+      "examples": { "pass": [3], "fail": [1, 2] } },
+    { "id": "p3", "level": "harder", "check": { "type": "run", "engine": "sandbox", "export": "oneOrderPerKey" },
+      "examples": { "pass": ["<the key handler of code/server-key.js>"], "fail": ["<the plain handler of code/server.js>"] } },
+    { "id": "p4", "level": "hard" }
+  ]
+}
+```
+
+`deeper.ts` exports `oneOrderPerKey(answer, engines)`: it starts the
+learner's handler in the Sandbox, sends two requests with one key and one
+with another, and passes when the store holds exactly two orders and the
+two answers to the repeated key are identical. A working copy of this check
+runs on every build in the checker's fixture lesson
+(`tests/fixtures/engineering/content/02-http/01-refresh-warning/deeper.ts`).
