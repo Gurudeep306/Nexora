@@ -135,7 +135,7 @@ For each module, in curriculum order:
 | [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | done | [Gurudeep306/Nexora#348](https://github.com/Gurudeep306/Nexora/pull/348) |
 | [P04](P04-sandbox.md) | Sandbox: the server framework, in the browser and in Node | P02, P03 | done | [Gurudeep306/Nexora#351](https://github.com/Gurudeep306/Nexora/pull/351) |
 | [P05](P05-browser-model.md) | Nexora Browser and the lab server base | P02 | done | [Gurudeep306/Nexora#352](https://github.com/Gurudeep306/Nexora/pull/352) |
-| [P06](P06-views.md) | The views kit: stage, step bar, Code pane, Wire, Server, Browser window | P01, P02, P28 | in progress | — |
+| [P06](P06-views.md) | The views kit: stage, step bar, Code pane, Wire, Server, Browser window | P01, P02, P28 | done (the illustrations and the first diagram of each kind wait for the owner's approval in the gallery; spike S2 still waits for the owner's phone) | [Gurudeep306/Nexora#358](https://github.com/Gurudeep306/Nexora/pull/358) |
 | [P07](P07-why-time.md) | The Why chain, time travel, two worlds and knobs | P06 | not started | — |
 | [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06, P28 | not started | — |
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | not started | — |

@@ -203,6 +203,17 @@ boxes and links.
    before any lesson uses it. A view that draws a part as a plain box fails
    the design review (§6).
 
+**As built (P06, 2026-12).** The eleven parts are drawn in
+`client/src/motion/parts.tsx` (server, load balancer, cache, database,
+queue, network link, DNS, CDN, storage, browser, phone), each with its
+insides and four states. A state is shape as well as colour: the insides
+fill as the part gets busier, an overloaded part spills past its edge with
+a warning triangle, a failed part greys out with a dashed edge and a cross.
+They use only the stage's tokens, so light, dark and every accent follow.
+Motion draws them as the `part` shape (a system map's machines); `PartIcon`
+shows one on its own. All of them are in the staff gallery
+(`/engineering-gallery?section=parts`), waiting for the owner's approval.
+
 ### 7.3 The right picture for each kind of idea
 
 Each kind of idea has one best way to be drawn, used everywhere so learners
@@ -223,6 +234,14 @@ a kind):
 | Comparisons (consistency models, isolation levels) | A small grid: rows are guarantees, columns are anomalies, each cell runnable |
 | Hashing and partitioning | A ring or a table of buckets, keys moving as nodes join or leave |
 | Change over time (the shop's versions, Git) | A timeline of versions with the diff between any two |
+
+**As built (P06, 2026-12).** Sequence (the Wire), state machine, timeline,
+lanes, layers and the system map are built (`views/diagrams/diagrams.ts`,
+recorded with Motion), each with a sample from the first modules in the
+gallery (`?section=diagrams`), in English and the pseudo-language, wide and
+at phone width. The first of each kind waits for the owner's approval.
+Known gaps are in `RISKS.md` R47 (the system map's links are straight, not
+yet orthogonal; at 360 px it is turned and drawn about 0.8× size).
 
 ### 7.4 Craft rules for every diagram
 

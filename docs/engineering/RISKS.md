@@ -860,6 +860,37 @@ site keeps its labels clear in both languages.
 
 ---
 
+## R47. The views at their limits (P06 findings) — watch
+
+**Findings (P06, 2026-12-09).**
+- **Three or more requests at once shrink the Server picture at phone
+  width.** Each request in flight takes its own lane (so tokens never
+  overlap); with three lanes the pipeline is taller than wide and Motion
+  scales it to fit 330 px. It stays clean (the geometry tests pass on the
+  `busy` run) but small.
+- **A long Wire run is tall.** Every message keeps its row for the whole
+  run (object constancy), so the pilot's nine steps are taller than a
+  screen. The Wire scrolls inside its own box and follows the newest
+  message; the page never scrolls sideways.
+- **The system map's links are straight lines,** not yet the orthogonal,
+  rounded lines of VISUALS.md §7.4 rule 2 (ELK). They never cross a part
+  (tested), but they cross each other where the layout must.
+- **At 360 px the system map turns on its side** (columns become rows) and
+  is still drawn at about 0.8× size; its names wrap and stay whole.
+- **A thrown error carries no line of code** in the Sandbox's events; the
+  Code pane finds it as the last line run before it.
+
+**Decision.**
+- Lessons keep phone scenes to at most two requests in flight at a time;
+  a scene with more says so in words beside the picture.
+- Orthogonal routing for the system map is added to Motion when the first
+  module with a system map (P19's lessons) is built, with its own geometry
+  tests.
+- The Sandbox may later put a place (`at`) on `error.thrown`; the Code pane
+  already prefers it when present.
+
+---
+
 <!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
 
 ## R45. Low-level design is usually asked in Java, but our live engine runs JavaScript — settled
