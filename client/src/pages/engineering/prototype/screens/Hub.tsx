@@ -89,7 +89,7 @@ export function Hub() {
                     <span className="min-w-0">
                       <span className="block text-[14px] font-medium">{s.title}</span>
                       <span className="ep-station-meta block">
-                        {state === 'done' ? 'Done' : state === 'going' ? `${Math.round(s.done * 100)}% done` : `Module ${s.module}`}
+                        {state === 'done' ? 'Done' : state === 'going' ? `${Math.round(s.done * 100)}% done` : (s.note ?? `Module ${s.module}`)}
                       </span>
                     </span>
                   </a>

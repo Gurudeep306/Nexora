@@ -34,7 +34,7 @@ export default function EngineeringPrototypePage() {
   const screen = SCREENS.find((s) => s.id === id) ?? SCREENS[0]
   return (
     <div className="ep">
-      <PageHeader title="Engineering: design prototype" subtitle="Staff only. Sample data, no engines yet. For the owner to approve before the real pages are built." />
+      <PageHeader title="Engineering: design prototype" subtitle="Staff only. Sample data, no engines yet. Approved by the owner; the real pages are built to it." />
       <nav className="ep-bar" aria-label="Prototype screens">
         <div className="ep-screens">
           {SCREENS.map((s) => (

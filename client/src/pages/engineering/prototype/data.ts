@@ -16,9 +16,13 @@ export interface Station {
   title: string
   /** sample progress, 0–1 */
   done: number
+  /** a line shown instead of the module number */
+  note?: string
 }
 
 export const PATH: Station[] = [
+  // Studied first (CURRICULUM.md); a placement check skips it.
+  { module: 15, slug: '15-start-from-zero', title: 'Start from zero', done: 0, note: 'Start here, or skip with a check' },
   { module: 8, slug: '08-browser', title: 'Inside the browser', done: 0 },
   { module: 1, slug: '01-networks', title: 'Networks', done: 1 },
   { module: 2, slug: '02-http', title: 'HTTP in depth', done: 0.34 },

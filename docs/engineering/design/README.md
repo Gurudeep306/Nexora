@@ -1,8 +1,8 @@
 # Nexora Engineering — the design spec (P28)
 
-**Status:** prototypes built, **waiting for the owner's approval**. The
-student interviews and the five-person usability check are planned and
-**waiting for the owner** (`design/STUDENT-INTERVIEWS.md`, `design/USABILITY.md`).
+**Status:** **approved by the owner on 2026-12-09.** The student interviews
+and the five-person usability check are planned and still **waiting for the
+owner**; their findings may change these designs (`design/STUDENT-INTERVIEWS.md`, `design/USABILITY.md`).
 
 This is the look that P06 (the views kit), P08 (the lesson player) and P30
 (the hub and module pages) build to. The prototypes live at the staff-only
@@ -17,7 +17,7 @@ Open `/engineering-prototype?screen=<name>` while signed in as staff.
 
 | Screen | What it is for | Its one primary action |
 |---|---|---|
-| `hub` | `/engineering`: your own request hop by hop, the path of modules, Continue, and the ways in to Interview practice, Build and Labs (`PRESENTATION.md` §3) | Follow your request |
+| `hub` | `/engineering`: your own request hop by hop, the path of modules (starting at Module 15, "Start from zero", with a check to skip it, `CURRICULUM.md`), Continue, and the ways in to Interview practice, Build and Labs (`PRESENTATION.md` §3) | Follow your request |
 | `module` | A module page: purpose, lessons with their state and interview topics, the module check and the detective case (`PRESENTATION.md` §5) | Continue (Start on a new module) |
 | `lesson` | Lesson 02-01 with its stage, step bar, prediction box, Why chain and Code pane (`UX.md` §1–3) | Next step |
 | `interview` | Interview practice: repeats due today, then drills by topic, each tied to its lesson; the timer is a choice (`UX.md` §5) | Practise |
@@ -51,7 +51,7 @@ Phone first; the laptop layout is added at two widths.
 |---|---|---|---|
 | under 640 px | one column; hops as a vertical list; the path as a vertical line of stations | one column | slim bar "← Lessons · 02-01 · ⋯"; question, stage (one view at a time), text; Code and Why open as bottom sheets |
 | 640 px and up | title 32 px; states in two columns | — | — |
-| 1024 px and up | hops in five columns; path in seven columns; path 2/3, Continue and the ways in 1/3 | content 2/3, side 1/3 | lessons 220 px · reading column · "On this page" and progress 220 px, both sides sticky; Wire and Browser side by side in the stage; Why opens as a side panel |
+| 1024 px and up | hops in five columns; path in five columns (15 stations, three rows); path 2/3, Continue and the ways in 1/3 | content 2/3, side 1/3 | lessons 220 px · reading column · "On this page" and progress 220 px, both sides sticky; Wire and Browser side by side in the stage; Why opens as a side panel |
 
 - Every grid that is one column on a phone uses `minmax(0, 1fr)`, so no
   child can widen the page (checked: no sideways scroll at 360 px).
@@ -136,12 +136,11 @@ Drawn once on the `states` screen and reused by every page:
   screen edge on inner pages for staff (the breadcrumb could not shrink); it
   now truncates instead (`components/layout/Topbar.tsx`).
 
-## 9. Still to do before P28 is done
+## 9. Still to do
 
 1. **Student interviews** (15 or more): `design/STUDENT-INTERVIEWS.md`. Waiting
    for the owner.
 2. **Usability check** (5 people, thinking aloud): `design/USABILITY.md`. Waiting
    for the owner.
-3. **The owner's review** on a computer, a phone and the desktop app; then
-   the approved screenshots are linked from `PRESENTATION.md` §6 and P28 is
-   marked done.
+3. ~~The owner's review~~: approved on 2026-12-09; the screenshots are
+   linked from `PRESENTATION.md` §6.
