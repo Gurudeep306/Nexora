@@ -269,6 +269,11 @@ what one database can take, payments without idempotency and more. Each rule
 names the lesson that explains it and how to fix it. Fix, run again, compare
 the two runs side by side (two worlds, `FEATURES.md` B2).
 
+**Everything visible, no code** (`VISUALS.md` §7): blocks are designed
+illustrations that show their insides and live state; traffic flows along
+the links; what broke first lights up on the canvas; zoom from the whole
+system into any block's insides.
+
 **Out of the Studio**: a design document in our own outline, and a hand-off
 that becomes the starting spec of the learner's own product in Module 14.
 Designs replay exactly, so they can go on the Proof page.

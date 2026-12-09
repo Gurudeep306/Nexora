@@ -232,6 +232,10 @@ Fails the build when any of these is false:
    statement of the wrong idea, translated like the glossary).
 11. No pre-rendered media in `content/engineering/` (video, GIF, Lottie,
    animated SVG): every picture is computed live (`PRESENTATION.md` §1).
+12. Picture first (`VISUALS.md` §7): every step names a scene with at least
+   one view; no step's highlighted code slice is longer than 12 lines (6 in
+   Module 15), though the whole file stays in the Code pane;
+   every code line shown is linked to the part of the picture it changes.
 
 ## 7. The authoring workflow (how each lesson is made)
 
@@ -277,6 +281,9 @@ Fails the build when any of these is false:
       0 axe violations.
 - [ ] Every view passes `VISUALS.md` §6: geometry, mid-transition and
       stability tests, approved screenshots, smoothness on the phone profile.
+- [ ] **Picture first** (`VISUALS.md` §7): the lesson can be followed from
+      its pictures alone with the Code pane closed; every part is drawn
+      with its designed illustration, never a plain box.
 - [ ] Every view's step list reads the whole lesson's events in order, and
       the phone layout works at 360 px without sideways scrolling.
 - [ ] Speed: views pause off screen; the lesson's first view is interactive

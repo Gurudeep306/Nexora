@@ -72,7 +72,11 @@ on NexoraGuru; it does not certify who did it.
    the real request with its real headers, the real rows, the real query plan,
    the real order of events, computed at that moment from something running.
    No video, no recorded animation, no fixed picture (`PRESENTATION.md` §1).
-   Animations explain; they never decorate (site rule).
+   Animations explain; they never decorate (site rule). **Picture first,
+   code second** (`VISUALS.md` §7): every idea is seen working before any
+   code appears; code comes in short slices tied to the picture, and the
+   pictures are designed illustrations of each part's insides, never just
+   boxes and lines.
 3. **Real, and honest about what is real.** Each view is labelled with one of:
    - **Live:** really running in your browser or on our lab server.
    - **Recorded:** real traffic, recorded and replayed by our engine, used

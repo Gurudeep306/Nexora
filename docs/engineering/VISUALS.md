@@ -132,8 +132,103 @@ fixed in `views/grammar.ts`, and a test fails if a view uses another.
 7. **Design review:** each new view is checked against this file by a
    reviewer and approved by the owner with the pilot (phase P12).
 
+## 7. Picture first, and pictures worth looking at
+
+The owner's rule (2026-12): most of what a learner understands must be in
+front of their eyes, everywhere (lessons, the Studio, the Project map, the
+Build track), and the pictures must be of the highest quality, never a few
+boxes and links.
+
+### 7.1 Picture first, code second
+
+1. **Every step has a picture on the stage.** No step is text only or code
+   only (the checker, `LESSON-SPEC.md` §6 rule 12).
+2. **The picture comes first.** A step shows the thing happening before the
+   code that does it. The code is a second way in, never the only one.
+3. **Code in short slices, linked both ways.** A step points at a slice of
+   at most 12 lines (6 in Module 15, where code is optional); the whole file
+   stays in the Code pane for anyone who wants it. Tapping a line lights the
+   part of the picture it changes; tapping a part of the picture lights the
+   line that caused it (the Why chain, `FEATURES.md` B1). Research on
+   multiple coordinated views in introductory programming supports this
+   linking (Sources).
+4. **The Code pane is closed until asked for** on phones and in Module 15;
+   elsewhere it sits beside the picture, never in front of it.
+5. **Data as things, not dumps.** Requests are envelopes with their headers
+   on a tag, rows are rows, bytes are cells; the raw form (JSON, hex, the
+   real header text) is one tap away, labelled "the raw form".
+6. **Numbers drawn on the thing they describe**: a server's load as how
+   full it is, a queue as its visible line, a cache's hit rate on the cache,
+   latency as distance and time on a strip. The exact number is on the label
+   or one tap away. Never a table of numbers as the main picture.
+7. **Failures visible where they happen**: the broken link, the full queue,
+   the request turned away, each with its cause chain one tap away and one
+   plain sentence.
+8. **Guided, not dumped in a sandbox.** Every view opens with the narration
+   pointing at one thing (the rest dimmed), as explorable explanations do;
+   free play comes after (Sources: Victor's explorable explanations, Red
+   Blob Games, Nicky Case).
+
+### 7.2 Pictures worth looking at
+
+1. **A designed illustration for every part**, in one style that matches the
+   site's calm look (solid surfaces, the box material, Radix colours), drawn
+   for us in SVG, crisp at any zoom, tuned for light and dark. Each shows its
+   insides and its states, not a labelled rectangle:
+   - a **server**: its workers, the request each is on, and the line of
+     requests waiting;
+   - a **load balancer**: the rule it uses, the choice it is making;
+   - a **cache**: slots that light on a hit, an entry sliding out on
+     eviction, the TTL running down;
+   - a **database**: pages and rows, the index tree, locks held, the write
+     log growing, a replica a little behind;
+   - a **queue**: its messages in order, consumers taking them;
+   - a **network link**: length that matches its delay, packets travelling
+     along it, loss as a packet that never arrives;
+   - **DNS**, the **CDN**, **storage**, the **browser** (the real page
+     inside its window) and the **phone**, each with its own drawing.
+   Every part has at least four drawn states: idle, busy, overloaded and
+   failed.
+2. **Zoom through the levels** (`FEATURES.md` B4): the whole system, then one
+   part, then its insides, then the bytes, with the same objects carried
+   across each zoom (object constancy, §1).
+3. **Motion that explains cause**: a packet's arrival starts the next action;
+   staged transitions (§3); traffic as particle flows whose density is the
+   rate; slow motion and replay for any moment.
+4. **Craft**: real typography, our own drawn icons (no clip-art, no emoji),
+   colour only with meaning and never as the only signal (shape and label
+   too), smooth at 60 fps within the measured limits (`RISKS.md` R6).
+5. **The illustration set is designed once and reused everywhere** (P06,
+   in P28's approved style), reviewed by the owner in the view gallery
+   before any lesson uses it. A view that draws a part as a plain box fails
+   the design review (§6).
+
+### 7.3 Where this applies
+
+- **Lessons**: every view.
+- **The Design Studio** (`FEATURES.md` B18): no code at all to design or run;
+  everything by dragging, sliders and switches; each block drawn with its
+  illustration and live state; what broke first highlighted on the canvas;
+  two runs side by side.
+- **The Project map**: files as the layers they belong to, a request drawn
+  travelling through them, the code slice beside it.
+- **The Build track and Module 14**: the learner's code always beside its
+  picture (the App preview, the request flow, the Project map); AI output
+  shown as a diff and as its effect on the picture.
+
 ## Sources
 
+- J. Sorva, V. Karavirta, L. Malmi, "A Review of Generic Program
+  Visualization Systems for Introductory Programming Education", ACM
+  Transactions on Computing Education 13(4), 2013 (evaluations largely
+  support program visualisation; more research needed on which designs
+  work best): https://www.doi.org/10.1145/2490822
+- "From Code to Concept: Evaluating Multiple Coordinated Views in
+  Introductory Programming", 2025: https://arxiv.org/pdf/2509.26466
+- Explorable explanations (Bret Victor; guided attention, not isolated
+  widgets): https://en.wikipedia.org/wiki/Explorable_explanation; Nicky
+  Case, https://blog.ncase.me/explorable-explanations; Red Blob Games on
+  sandboxes vs explanations: https://redblobgames.com/x/2306-educ432
 - J. Heer and G. Robertson, "Animated Transitions in Statistical Data
   Graphics", IEEE InfoVis 2007:
   https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf
