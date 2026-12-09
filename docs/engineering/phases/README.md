@@ -151,7 +151,7 @@ For each module, in curriculum order:
 | [P19](P19-sim.md) | sim: the scale and failure simulator, with Raft | P02 | done | [Gurudeep306/Nexora#355](https://github.com/Gurudeep306/Nexora/pull/355) |
 | [P20](P20-modules-7-and-11.md) | Modules 7 and 11: speed and scale, system design | P18, P19, P43 | not started | — |
 | [P21](P21-module-8.md) | Module 8: inside the browser | P20, P45 | not started | — |
-| [P22](P22-git-model.md) | The Git model | P02 | not started | — |
+| [P22](P22-git-model.md) | The Git model | P02 | in progress (`claude/eng-p22-git-model-1796826261`) | — |
 | [P23](P23-module-9.md) | Module 9: shipping software | P21, P22 | not started | — |
 | [P24](P24-module-10.md) | Module 10: apps on devices | P23 | not started | — |
 | [P25](P25-module-12.md) | Module 12: building with AI, and the AI workbench | P24 | not started | — |

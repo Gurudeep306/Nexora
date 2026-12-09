@@ -1,6 +1,6 @@
 # P22 — The Git model
 
-**Status:** not started. **Branch:** `claude/eng-p22-git-model-<timestamp>`.
+**Status:** in progress. **Branch:** `claude/eng-p22-git-model-<timestamp>`.
 **Pull request title:** `Engineering P22: The Git model`.
 
 ## Goal
