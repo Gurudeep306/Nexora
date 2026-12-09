@@ -1,6 +1,6 @@
 # P22 — The Git model
 
-**Status:** not started. **Branch:** `claude/eng-p22-git-model-<timestamp>`.
+**Status:** done ([Gurudeep306/Nexora#356](https://github.com/Gurudeep306/Nexora/pull/356)). **Branch:** `claude/eng-p22-git-model-<timestamp>`.
 **Pull request title:** `Engineering P22: The Git model`.
 
 ## Goal

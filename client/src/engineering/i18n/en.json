@@ -194,5 +194,18 @@
   "eng.event.raft.dropped": "No leader is reachable: the command is not accepted",
   "eng.event.raft.down": "Node {node} crashes",
   "eng.event.raft.up": "Node {node} restarts with its term, vote and log from disk",
-  "eng.event.raft.report": "The run ends: {committed} entries committed"
+  "eng.event.raft.report": "The run ends: {committed} entries committed",
+  "eng.event.git.object": "A {type} object is stored as {id}",
+  "eng.event.git.ref": "{ref} now points to {to}",
+  "eng.event.git.head": "HEAD now points to {to}",
+  "eng.event.git.write": "{path} is changed in the working tree",
+  "eng.event.git.remove": "{path} is deleted from the working tree",
+  "eng.event.git.add": "The changes are added to the index",
+  "eng.event.git.commit": "Commit {id} is made",
+  "eng.event.git.checkout": "The working tree now shows {target}",
+  "eng.event.git.merge": "Merging {theirs}: {kind, select, upToDate {already up to date} fastForward {a fast-forward} merge {a merge commit} other {stopped on conflicts}}",
+  "eng.event.git.conflict": "{path} has a conflict",
+  "eng.event.git.rebase": "{done, select, true {The rebase has finished} other {The rebase stopped on a conflict}}",
+  "eng.event.git.abort": "The {operation} is abandoned; everything is as it was before",
+  "eng.event.git.error": "Git refuses: {code}"
 }

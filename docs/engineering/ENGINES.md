@@ -442,6 +442,17 @@ rebase.
 commit-tree` output for the same content; merge results compared with real
 Git for a set of histories.
 
+**As built (P22):** blobs, trees and commits with SHA-1 written in plain
+TypeScript; add, status, commit, branch, checkout, merge (fast-forward,
+three-way with Git's markers, criss-cross histories through a virtual base,
+abort) and rebase (continue, abort, already-applied commits dropped).
+`tests/engineering-git.test.js` compares ids with `git hash-object`, `git
+mktree` and `git commit-tree`, and merges, conflicts and rebases with real
+Git on fixture histories and 60 seeded random edits. The line diff is a
+longest common subsequence, not Git's histogram diff, so the exact conflict
+markers are only promised for files with distinct lines; there is no rename
+detection. The full list is in `engines/git/README.md`.
+
 **Label:** Model ("exactly how Git stores your work; ids match real Git").
 
 ---

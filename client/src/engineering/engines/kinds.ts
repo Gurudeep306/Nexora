@@ -130,6 +130,20 @@ export const KINDS: Record<string, KindSpec> = {
   'raft.down': { engine: 'sim', data: { node: 'integer' } },
   'raft.up': { engine: 'sim', data: { node: 'integer' } },
   'raft.report': { engine: 'sim', data: { violations: 'array', leaders: 'array', committed: 'integer', submitted: 'integer', nodes: 'array' } },
+  // git (P22, ENGINES.md §7): Git's object model with real ids
+  'git.object': { engine: 'git', data: { id: 'string', type: 'string' } },
+  'git.ref': { engine: 'git', data: { ref: 'string', from: 'unknown', to: 'unknown' } },
+  'git.head': { engine: 'git', data: { to: 'string', detached: 'boolean' } },
+  'git.write': { engine: 'git', data: { path: 'string' } },
+  'git.remove': { engine: 'git', data: { path: 'string' } },
+  'git.add': { engine: 'git', data: { paths: 'array' } },
+  'git.commit': { engine: 'git', data: { id: 'string', tree: 'string', parents: 'array', message: 'string' } },
+  'git.checkout': { engine: 'git', data: { target: 'string', detached: 'boolean' } },
+  'git.merge': { engine: 'git', data: { kind: 'string', id: 'unknown', base: 'unknown', theirs: 'string', conflicts: 'integer' } },
+  'git.conflict': { engine: 'git', data: { path: 'string', kind: 'string' } },
+  'git.rebase': { engine: 'git', data: { onto: 'unknown', picked: 'array', done: 'boolean' } },
+  'git.abort': { engine: 'git', data: { operation: 'string' } },
+  'git.error': { engine: 'git', data: { code: 'string', data: 'object' } },
 }
 
 /** The message id of a kind's step-list line. */
