@@ -7,8 +7,8 @@
   and says so.
 */
 import { useMemo } from 'react'
-import { GoDeeper } from '@/engineering/player/GoDeeper'
-import { LabPanel } from '@/engineering/player/LabPanel'
+import { GoDeeper } from '../../player/GoDeeper'
+import { LabPanel } from '../../player/LabPanel'
 import { translator } from '@/engineering/i18n'
 import { Sandbox } from '@/engineering/engines/sandbox/engine'
 import type { DeeperEngines } from '@/engineering/lesson/deeper'

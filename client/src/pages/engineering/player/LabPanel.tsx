@@ -13,9 +13,9 @@ import { useEffect, useRef, useState } from 'react'
 import { CircleCheck, CircleX } from 'lucide-react'
 import { Button } from '@/components/sc/button'
 import { Textarea } from '@/components/sc/textarea'
-import type { LabResult } from '../contracts.ts'
-import type { Translator } from '../i18n/t.ts'
-import { runVisible, type VisibleResult, type VisibleTest } from '../lesson/labRun.ts'
+import type { LabResult } from '@/engineering/contracts'
+import type { Translator } from '@/engineering/i18n/t'
+import { runVisible, type VisibleResult, type VisibleTest } from '@/engineering/lesson/labRun'
 
 export interface LabPanelProps {
   module: string
@@ -65,7 +65,6 @@ export function LabPanel(props: LabPanelProps) {
   const [running, setRunning] = useState(false)
   const [result, setResult] = useState<(LabResult & { error?: string }) | null>(null)
   const [message, setMessage] = useState<string | null>(null)
-  const entry = Object.keys(starter)[0]
   const poll = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
@@ -89,7 +88,7 @@ export function LabPanel(props: LabPanelProps) {
   async function runTests() {
     setRunning(true)
     try {
-      setVisible(await runVisible(files, entry, props.visible, props.limits))
+      setVisible(await runVisible(files, props.visible, props.limits))
     } finally {
       setRunning(false)
     }

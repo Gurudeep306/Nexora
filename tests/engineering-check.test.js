@@ -17,6 +17,7 @@ const ROOT = path.join(__dirname, '..');
 const FIXTURE = path.join(ROOT, 'tests', 'fixtures', 'engineering', 'content');
 const LESSON = path.join('02-http', '01-refresh-warning');
 const SOURCE_TEXT = 'Of the request methods defined by this specification, the GET, HEAD, OPTIONS, and TRACE methods are defined to be safe.';
+const LABS = path.join(ROOT, 'tests', 'fixtures', 'engineering-labs');
 
 const load = () => import(pathToFileURL(path.join(ROOT, 'scripts', 'engineering', 'check.mjs')).href);
 
@@ -28,10 +29,18 @@ async function run(mutate, { sources = () => SOURCE_TEXT } = {}) {
   const dir = path.join(tmp, LESSON);
   if (mutate) mutate({ dir, content: tmp, json: (f, fn) => editJson(path.join(dir, f), fn), text: (f, fn) => editText(path.join(dir, f), fn) });
   const shared = m.loadShared(tmp);
-  const problems = [...shared.problems, ...m.checkLesson(dir, shared, { sources }), ...m.checkMedia(tmp)];
+  const problems = [
+    ...shared.problems,
+    ...m.checkLesson(dir, shared, { sources }),
+    ...(await m.checkDeeperExamples(dir)),
+    ...m.checkLabs(tmp, { labsDir: labsDir ?? LABS, languages: shared.languages }),
+    ...m.checkCoverage(tmp),
+    ...m.checkMedia(tmp),
+  ];
   fs.rmSync(tmp, { recursive: true, force: true });
   return problems;
 }
+let labsDir = null;
 function editJson(file, fn) {
   const v = JSON.parse(fs.readFileSync(file, 'utf8'));
   fs.writeFileSync(file, JSON.stringify(fn(v) ?? v, null, 2));
@@ -163,6 +172,79 @@ test('rule 12: picture first: scenes with views, short slices, every shown line 
       l.steps[1].slice = { file: 'code/server.js', from: 1, to: 13, links: Object.fromEntries(Array.from({ length: 13 }, (_, i) => [String(i + 1), 'handler'])) };
     });
   });
+});
+
+test('rule 13: every lesson has Go deeper (model, a primary source, 2-4 problems, each checked or with a model answer)', async () => {
+  // no deeper part at all
+  await failsOnly(13, ({ json, text }) => {
+    json('lesson.json', (l) => void delete l.deeper);
+    text('en.md', (s) => s.replace(/\n@@ deeper[\s\S]*$/, '\n'));
+  });
+  // the formal model's block is missing
+  await failsOnly(13, ({ text }) => text('en.md', (s) => s.replace(/@@ deeper model\n[^@]*/, '')));
+  // a problem with no automatic check and no model answer
+  await failsOnly(13, ({ text }) => text('en.md', (s) => s.replace(/@@ deeper p4\.model\n[^@]*/, '')));
+  // the primary source must be one of the lesson's sources
+  await failsOnly(13, ({ json }) => json('lesson.json', (l) => void (l.deeper.sources = ['rfc0000'])));
+  // fewer than two problems: the schema (rule 1) refuses it
+  const one = await run(({ json }) => json('lesson.json', (l) => void (l.deeper.problems = l.deeper.problems.slice(0, 1))));
+  assert.ok(one.some((p) => p.rule === 1 && /deeper\/problems/.test(p.message)), JSON.stringify(one));
+});
+
+test('rule 13: each automatic check passes its pass examples and fails its fail examples, run checks included', async () => {
+  // a value check whose "pass" example is wrong
+  await failsOnly(13, ({ json }) => json('lesson.json', (l) => void (l.deeper.problems[1].examples.pass = [4])));
+  // a choice check whose "fail" example is the right answer
+  await failsOnly(13, ({ json }) => json('lesson.json', (l) => void l.deeper.problems[0].examples.fail.push('a')));
+  // a run check: the handler without a key table creates two orders for one key, so as a "pass" example it fails
+  await failsOnly(13, ({ json }) => json('lesson.json', (l) => void (l.deeper.problems[2].examples.pass = l.deeper.problems[2].examples.fail)));
+  // a run check names an export deeper.ts doesn't have
+  await failsOnly(13, ({ json }) => json('lesson.json', (l) => void (l.deeper.problems[2].check.export = 'nothingHere')));
+  // a check without examples: the schema asks for them
+  const bare = await run(({ json }) => json('lesson.json', (l) => void delete l.deeper.problems[0].examples));
+  assert.ok(bare.some((p) => p.rule === 1), JSON.stringify(bare));
+});
+
+test('rule 13: every module has a lab with its text, visible tests and hidden tests in server code', async () => {
+  await failsOnly(13, ({ content }) => fs.rmSync(path.join(content, '02-http', 'lab'), { recursive: true }));
+  await failsOnly(13, ({ content }) => editText(path.join(content, '02-http', 'lab', 'en.md'), (s) => s.replace(/@@ test no-store\n[^@]*/, '')));
+  await failsOnly(13, ({ content }) => editText(path.join(content, '02-http', 'lab', 'visible.ts'), (s) => s.replace('freshExample', 'somethingElse')));
+  await failsOnly(13, ({ content }) => editJson(path.join(content, '02-http', 'lab', 'lab.json'), (l) => void l.hidden.tests.push('not-written')));
+  await failsOnly(13, ({ content }) => editJson(path.join(content, '02-http', 'lab', 'lab.json'), (l) => void (l.limits.bytes = 1000) || (l.limits.files = 1) || void fs.writeFileSync(path.join(content, '02-http', 'lab', 'starter', 'cache.js'), 'x'.repeat(2000))));
+  // hidden tests missing from the server's folder
+  labsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eng-labs-'));
+  try {
+    await failsOnly(13, () => {});
+  } finally {
+    fs.rmSync(labsDir, { recursive: true, force: true });
+    labsDir = null;
+  }
+  // hidden tests may never live where the browser can load them
+  const m = await load();
+  const where = m.checkLabs(path.join(ROOT, 'tests', 'fixtures', 'engineering', 'content'), { labsDir: path.join(ROOT, 'client', 'src') });
+  assert.ok(where.some((p) => /never where the browser can load them/.test(p.message)));
+});
+
+test('rule 14: every coverage unit names lessons that exist or a reason it is out of scope', async () => {
+  const cov = (content, fn) => editJson(path.join(content, 'coverage.json'), fn);
+  // a unit with neither lessons nor a reason
+  await failsOnly(14, ({ content }) => cov(content, (c) => void c.units.push({ id: 'NC-Mobility', source: 'cs2023', title: 'Mobility' })));
+  // a lesson that does not exist in the curriculum
+  await failsOnly(14, ({ content }) => cov(content, (c) => void (c.units[0].lessons = ['99-99'])));
+  // a unit listed twice, and one whose source is not listed
+  await failsOnly(14, ({ content }) => cov(content, (c) => void c.units.push({ ...c.units[0] })));
+  await failsOnly(14, ({ content }) => cov(content, (c) => void (c.units[0].source = 'nowhere')));
+  // the map itself missing
+  await failsOnly(14, ({ content }) => fs.rmSync(path.join(content, 'coverage.json')));
+});
+
+test('the real coverage map covers all 87 CS2023 units of the in-scope areas', () => {
+  const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'engineering', 'coverage.json'), 'utf8'));
+  const cs = c.units.filter((u) => u.source === 'cs2023');
+  assert.equal(cs.length, 87);
+  const areas = new Set(cs.map((u) => u.id.split('-')[0]));
+  assert.deepEqual([...areas].sort(), ['DM', 'HCI', 'NC', 'OS', 'PDC', 'SDF', 'SE', 'SEC', 'SEP', 'SF']);
+  for (const u of c.units) assert.ok(u.lessons?.length || u.out, `${u.id} needs lessons or a reason`);
 });
 
 test('the real content and sources pass (npm run engineering:check)', async () => {

@@ -65,7 +65,7 @@ Sources.
 RFC 9110, §9.2.1 "Safe Methods".
 
 @@ deeper model
-A method is safe when the server's state after it is the state before it, and idempotent when doing it twice leaves the same state as doing it once (RFC 9110, §9.2.1).
+A method is safe when the server's state after it is the state before it, and idempotent when doing it twice leaves the same state as doing it once.
 
 @@ deeper p1
 Which method is safe?

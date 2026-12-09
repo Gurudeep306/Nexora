@@ -61,6 +61,24 @@ function returnValue(events) {
   return undefined;
 }
 
+/**
+ * The harness the judge adds beside the learner's files: it imports them,
+ * calls one export inside try/catch and returns the outcome as JSON text, so
+ * a thrown error is told apart from a function that returns nothing.
+ * (A learner's export runs synchronously; a lab with async exports needs
+ * the harness to await, which jsrun's recorded return cannot carry.)
+ */
+const HARNESS = 'nexora-lab-harness.js';
+function harnessSource(names) {
+  const lines = names.map((n, i) => `import * as m${i} from './${n}'`);
+  lines.push(`const mods = { ${names.map((n, i) => `'./${n}': m${i}`).join(', ')} }`);
+  lines.push('export function run(mod, exp, argsJson) {');
+  lines.push('  try { const v = mods[mod][exp](...JSON.parse(argsJson)); return JSON.stringify({ ok: true, v: v }) }');
+  lines.push("  catch (e) { return JSON.stringify({ ok: false, e: e && e.name ? String(e.name) : 'Error' }) }");
+  lines.push('}');
+  return lines.join('\n') + '\n';
+}
+
 /** Only short strings and numbers go back to the learner. */
 function cleanValues(values) {
   if (!values || typeof values !== 'object') return undefined;
@@ -131,13 +149,13 @@ function createJudge({
   let running = null;
   let idleWaiters = [];
 
-  async function runVariant(entry, files, limits, variant, tests, jsrunMod) {
+  async function runVariant(files, limits, variant, tests, jsrunMod) {
     const engine = jsrunMod.jsrun();
     const record = {
       engine: 'jsrun',
       engineVersion: jsrunMod.JSRUN_VERSION,
       seed: 1,
-      inputs: { files, entry },
+      inputs: { files: { ...files, [HARNESS]: harnessSource(Object.keys(files)) }, entry: HARNESS },
       knobs: { maxSteps: limits.steps, maxMs: limits.ms, budgetPerAction: true },
       actions: [],
     };
@@ -151,11 +169,18 @@ function createJudge({
         if (startFail) throw new LabCodeError(startFail.kind === 'limit.hit' ? 'limit' : 'error');
         // once a limit has stopped the code, it stays stopped for this variant
         if (Date.now() > deadline || (engine.stopReason && engine.stopReason())) throw new LabCodeError('limit');
-        const events = await engine.act({ type: 'call', module, export: exportName, args });
+        const events = await engine.act({ type: 'call', module: `./${HARNESS}`, export: 'run', args: [module, exportName, JSON.stringify(args)] });
         if (events.some((e) => e.kind === 'limit.hit')) throw new LabCodeError('limit');
         const err = events.find((e) => e.kind === 'error');
         if (err) throw new LabCodeError('error', String(err.data?.name || 'Error'));
-        return returnValue(events);
+        let out;
+        try {
+          out = JSON.parse(String(returnValue(events)));
+        } catch {
+          throw new LabCodeError('error', 'Error');
+        }
+        if (!out.ok) throw new LabCodeError('error', out.e);
+        return out.v;
       };
       for (const t of tests) {
         let r;
@@ -182,13 +207,12 @@ function createJudge({
       log('cannot load the engines', e.message);
       return { state: 'error', report: { passed: 0, total: 0, failures: [{ test: 'judge', message: 'eng.ui.lab.unavailable' }] } };
     }
-    const entry = [...lab(job.module).starterNames][0];
     const total = l.hidden.variants;
     const failures = new Map();
     let passed = 0;
     for (let k = 0; k < total; k++) {
       const variant = hidden.variant(rngOf((job.seed + k) >>> 0));
-      const results = await runVariant(entry, job.files, l.limits, variant, hidden.tests, jsrunMod);
+      const results = await runVariant(job.files, l.limits, variant, hidden.tests, jsrunMod);
       if (results.every((r) => r.pass)) passed++;
       for (const r of results)
         if (!r.pass && !failures.has(r.test)) failures.set(r.test, { test: r.test, message: typeof r.message === 'string' && /^eng\.ui\.lab\.fail\./.test(r.message) ? r.message : 'eng.ui.lab.fail.other', ...(cleanValues(r.values) ? { values: cleanValues(r.values) } : {}) });

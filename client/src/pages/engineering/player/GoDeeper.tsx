@@ -14,8 +14,8 @@ import { Button } from '@/components/sc/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/sc/collapsible'
 import { Input } from '@/components/sc/input'
 import { Textarea } from '@/components/sc/textarea'
-import type { Translator } from '../i18n/t.ts'
-import { checkDeeper, type DeeperEngines, type DeeperProblem, type RunChecks } from '../lesson/deeper.ts'
+import type { Translator } from '@/engineering/i18n/t'
+import { checkDeeper, type DeeperEngines, type DeeperProblem, type RunChecks } from '@/engineering/lesson/deeper'
 
 export interface DeeperPart {
   sources: string[]
