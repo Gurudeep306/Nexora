@@ -1,0 +1,3 @@
+{
+  "safe-method": { "term": "safe method", "definition": "A request method that asks for no change on the server." }
+}

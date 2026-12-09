@@ -1,0 +1,65 @@
+@@ question
+You pay, the thank-you page loads, and refreshing it makes the browser stop and ask.
+
+@@ explore-1
+Press Pay and watch the request travel to the server.
+
+@@ label scene.order.pay
+Pay
+
+@@ predict-1
+You refresh the thank-you page. What does the browser do?
+
+@@ predict-1.a
+Loads it again without asking.
+@@ predict-1.a.why
+That page answered a POST, so loading it again means sending the POST again.
+@@ predict-1.b
+Asks before sending the form again.
+@@ predict-1.b.why
+Right: repeating a POST could repeat the order.
+
+@@ explain-1
+A POST asks the server to act, so it is not a safe method (RFC 9110, §9.2.1).
+
+@@ line server.js:1
+Brings in the course's small server framework.
+@@ line server.js:2
+Makes the shop's app.
+@@ line server.js:3
+Runs this function for each POST to /orders.
+@@ line server.js:4
+Answers the browser.
+@@ line server.js:5
+Ends the handler.
+
+@@ file pages.js
+The shop's pages.
+
+@@ check
+Check what you saw.
+
+@@ c1
+Which method asks the server to change something?
+@@ c1.a
+POST
+@@ c1.a.why
+POST submits data for the server to act on.
+@@ c1.b
+GET
+@@ c1.b.why
+GET only asks for a page.
+
+@@ drill
+Say it aloud.
+
+@@ drill d1
+Why does a browser ask before resending a POST?
+@@ drill d1.model
+Because a POST may change something on the server, and sending it twice could do it twice.
+
+@@ sources
+Sources.
+
+@@ source rfc9110-9.2.1
+RFC 9110, §9.2.1 "Safe Methods".
