@@ -1,6 +1,6 @@
 # P05 — Nexora Browser and the lab server base
 
-**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p05-browser-model-<timestamp>`.
+**Status:** in progress. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p05-browser-model-<timestamp>`.
 **Pull request title:** `Engineering P05: Nexora Browser and the lab server base`.
 
 ## Goal

@@ -134,7 +134,7 @@ For each module, in curriculum order:
 | [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 (merged; S2, S6, S11 may still wait) | done | [Gurudeep306/Nexora#347](https://github.com/Gurudeep306/Nexora/pull/347) |
 | [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | done | [Gurudeep306/Nexora#348](https://github.com/Gurudeep306/Nexora/pull/348) |
 | [P04](P04-sandbox.md) | Sandbox: the server framework, in the browser and in Node | P02, P03 | done | [Gurudeep306/Nexora#351](https://github.com/Gurudeep306/Nexora/pull/351) |
-| [P05](P05-browser-model.md) | Nexora Browser and the lab server base | P02 | not started | — |
+| [P05](P05-browser-model.md) | Nexora Browser and the lab server base | P02 | in progress (`claude/eng-p05-browser-model-1796804333`) | — |
 | [P06](P06-views.md) | The views kit: stage, step bar, Code pane, Wire, Server, Browser window | P01, P02, P28 | not started | — |
 | [P07](P07-why-time.md) | The Why chain, time travel, two worlds and knobs | P06 | not started | — |
 | [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06, P28 | not started | — |
