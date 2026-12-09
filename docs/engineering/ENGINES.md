@@ -165,7 +165,12 @@ browser.on('event', …)
 required it), `request.build` (the headers chosen and why, including each
 cookie attached), `redirect.follow` (with the method change), `cookie.set` /
 `cookie.reject` (with the reason), `cache.hit` / `cache.miss` /
-`cache.revalidate`, `cors.preflight`, `cors.block` (with the reason).
+`cache.revalidate`, `cors.preflight`, `cors.block` (with the reason). Built
+in P05 with these and the rest of what a view needs: `form.submit`,
+`http.send` / `http.receive`, `cache.bypass` / `cache.store`,
+`history.replace` / `history.traverse`, `page.load`, `reload.answer`,
+`fetch.start` / `fetch.done`, `cors.allow`, `nav.error`, `time.advance`
+(the full table is in `engines/browser/README.md`).
 
 **How we know it is right:** a **differential suite** runs every scenario
 both in the model and in real Chromium, Firefox and WebKit (Playwright),
@@ -173,8 +178,14 @@ against the same server code on the lab server, and compares what was sent,
 stored and shown. Each difference is either a documented browser difference
 (shown to learners) or a bug. It runs in CI and in the weekly health job
 (`RISKS.md`, R11). The model also runs the relevant **web-platform-tests**
-(cookies, Fetch, CORS, navigation) and the HTTP **cache tests** through an
-adapter, and must pass every test it claims to cover (`RISKS.md`, R18).
+and the HTTP **cache tests** through an adapter, and must pass every test it
+claims to cover (`RISKS.md`, R18). As built in P05: the WPT cookie tests
+that set cookies over HTTP (228 cases; the `document.cookie` ones are not
+claimed, as pages run no scripts) and the whole cache-tests suite (no
+required test fails). The WPT Fetch, CORS and navigation tests need
+wptserve's Python handlers and a page that runs scripts, so CORS and
+navigation are checked by unit tests and by the differential suite in the
+three real browsers instead.
 
 **Label:** Model ("how a browser works, following the standards; checked
 against Chrome, Firefox and Safari").

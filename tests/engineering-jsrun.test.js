@@ -215,7 +215,8 @@ test('JsRun.start runs through the Worker protocol: batches in order, the same e
     const w = { onmessage: null, terminated: false, terminate() { this.terminated = true; } };
     const handle = serveJsRun({ post: (m) => setImmediate(() => !w.terminated && w.onmessage?.({ data: structuredClone(m) })) });
     let chain = Promise.resolve();
-    w.postMessage = (m) => { chain = chain.then(() => handle(structuredClone(m))); };
+    // a terminated Worker runs nothing more, as a real one is killed at once
+    w.postMessage = (m) => { chain = chain.then(() => (w.terminated ? undefined : handle(structuredClone(m)))); };
     return w;
   };
   const src = "export let n = 0\nexport function bump() { n++; console.log('n', n) }\nfor (let i = 0; i < 3000; i++) { n = i }\nconsole.log('ready')\n";

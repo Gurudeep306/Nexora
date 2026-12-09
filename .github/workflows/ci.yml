@@ -82,6 +82,14 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/jsrun-browser.mjs --require-all
+      # The Browser model against real Chromium, Firefox and WebKit on the lab
+      # server: every difference must be listed in
+      # content/engineering/browser-differences.json (ENGINES.md §2, RISKS.md R11).
+      - run: npm ci --no-audit --no-fund
+      - name: Browser model vs real browsers
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/differential/run.mjs --require-all
 
   notes-checks:
     name: GATE notes verification scripts

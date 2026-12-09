@@ -59,6 +59,13 @@ engine does without a person. The dialogs people see, and their exact
 wording (the pilot quotes Chrome's "Confirm form resubmission"), wait on
 screenshots from real Chrome, Firefox and Safari by the owner.
 
+**The differential suite (P05, 2026-12-09)** now checks this on every pull
+request, at top level against the lab's shop, with Playwright 1.65.1:
+Chromium 159 and WebKit 27.2 resend the POST on reload without asking;
+Firefox 159 asks first, as the model does, and matches the model in all
+eight pilot scenarios. The entries, with what each side sent, are in
+`content/engineering/browser-differences.json`.
+
 **Decision.** The lesson's main path uses the Browser model, which follows
 what the standard asks for (user agents should make the user aware before
 repeating an unsafe request; RFC 9110, §9.2.1) and is the same for everyone.
@@ -412,6 +419,21 @@ engines imitate:
 **Decision.** Each engine runs the relevant subset in CI, alongside its own
 tests (`ENGINES.md`). These suites are used only for testing and are never
 shipped to learners. Licences are re-checked in spike S10.
+
+**As built for the Browser model (P05, 2026-12-09).**
+
+- The WPT cookie files that set cookies over HTTP run against the cookie jar
+  (`scripts/engineering/wpt/cookies.mjs`): 228 cases pass; one case where
+  RFC 9110 §5.5 allows two answers is listed with its reason; the 78
+  `document.cookie` cases are not claimed (pages run no scripts).
+- cache-tests (3-clause BSD, from its `LICENSE`) runs whole, with its own
+  client and origin server, against the cache
+  (`scripts/engineering/wpt/cache-tests.mjs`): 247 pass and no required test
+  fails. In the published results Chrome, Firefox and Safari each fail 15
+  to 18 of the 153 required tests.
+- The WPT Fetch, CORS and navigation tests need wptserve's Python handlers
+  and a page that runs scripts, so those areas are checked by unit tests and
+  by the differential suite in the three real browsers.
 
 ## R19. Quoting the standards — settled
 

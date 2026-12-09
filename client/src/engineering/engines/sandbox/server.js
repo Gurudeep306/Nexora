@@ -274,59 +274,87 @@ export function server() {
 
 // ---------------------------------------------------------------- stores
 
-var stores = {}
+// A store's rows live in the current scope. The Sandbox keeps one scope for the
+// app's life. The lab server (src/engineering/lab.js) gives each visitor their
+// own scope with __useScope, so one copy of an app serves many visitors apart.
+var handles = {}
+var scope = {}
+var rowLimit = 0
+
+/** For the lab server only: make `s` the current scope (and cap each store at `limit` rows, oldest dropped). Returns the previous scope. */
+export function __useScope(s, limit) {
+  var prev = scope
+  scope = s
+  rowLimit = limit || 0
+  return prev
+}
+
+function data(name) {
+  if (!Object.prototype.hasOwnProperty.call(scope, name)) scope[name] = { rows: {}, order: [], next: 0 }
+  return scope[name]
+}
+
+function trim(d) {
+  while (rowLimit && d.order.length > rowLimit) delete d.rows[d.order.shift()]
+}
 
 export function store(name) {
   if (typeof name !== 'string' || !name) throw new TypeError("store(name): give the store a name, e.g. store('orders')")
-  if (stores[name]) return stores[name]
-  var rows = {}
-  var order = []
-  var next = 0
+  if (handles[name]) return handles[name]
   var copy = function (v) { return v === undefined ? undefined : JSON.parse(JSON.stringify(v)) }
+  var has = function (d, id) { return Object.prototype.hasOwnProperty.call(d.rows, id) }
   var s = {
     insert: function (value) {
-      next++
+      var d = data(name)
+      d.next++
       var row = copy(value)
-      row.id = String(next)
-      rows[row.id] = row
-      order.push(row.id)
+      row.id = String(d.next)
+      d.rows[row.id] = row
+      d.order.push(row.id)
+      trim(d)
       emit('db.insert', { store: name, id: row.id, row: row }, 'http.request')
       return copy(row)
     },
     get: function (id) {
-      var row = Object.prototype.hasOwnProperty.call(rows, String(id)) ? rows[String(id)] : undefined
+      var d = data(name)
+      var row = has(d, String(id)) ? d.rows[String(id)] : undefined
       emit('db.get', { store: name, id: String(id), found: row !== undefined }, 'http.request')
       return copy(row)
     },
     list: function () {
-      emit('db.list', { store: name, count: order.length }, 'http.request')
-      return order.map(function (id) { return copy(rows[id]) })
+      var d = data(name)
+      emit('db.list', { store: name, count: d.order.length }, 'http.request')
+      return d.order.map(function (id) { return copy(d.rows[id]) })
     },
     update: function (id, patch) {
+      var d = data(name)
       var key = String(id)
-      if (!Object.prototype.hasOwnProperty.call(rows, key)) throw new Error("store('" + name + "').update: no row with id " + key)
+      if (!has(d, key)) throw new Error("store('" + name + "').update: no row with id " + key)
       var p = copy(patch) || {}
-      for (var k in p) if (k !== 'id') rows[key][k] = p[k]
-      emit('db.update', { store: name, id: key, row: copy(rows[key]) }, 'http.request')
+      for (var k in p) if (k !== 'id') d.rows[key][k] = p[k]
+      emit('db.update', { store: name, id: key, row: copy(d.rows[key]) }, 'http.request')
     },
     remove: function (id) {
+      var d = data(name)
       var key = String(id)
-      var had = Object.prototype.hasOwnProperty.call(rows, key)
+      var had = has(d, key)
       if (had) {
-        delete rows[key]
-        order.splice(order.indexOf(key), 1)
+        delete d.rows[key]
+        d.order.splice(d.order.indexOf(key), 1)
       }
       emit('db.remove', { store: name, id: key, found: had }, 'http.request')
     },
     set: function (key, value) {
+      var d = data(name)
       var k = String(key)
-      if (!Object.prototype.hasOwnProperty.call(rows, k)) order.push(k)
+      if (!has(d, k)) d.order.push(k)
       var row = copy(value)
-      rows[k] = row
+      d.rows[k] = row
+      trim(d)
       emit('db.set', { store: name, key: k, row: row }, 'http.request')
     },
   }
-  stores[name] = s
+  handles[name] = s
   return s
 }
 
