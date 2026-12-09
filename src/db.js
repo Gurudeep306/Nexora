@@ -1506,6 +1506,9 @@ async function initAdminTables() {
 // eng_labs: one row per lab submission, judged on the server (RISKS.md R46);
 // seed is the hidden variants' seed and never leaves the server. eng_deeper:
 // "Go deeper" practice answers, recorded, never counted as proof.
+// P08's lesson tables: eng_progress (one row per lesson I started, marked done
+// once), eng_predictions and eng_ai_checks (recorded once per step: the first
+// answer stands), eng_checks, eng_drills and eng_placement (every try kept).
 async function initEngineeringTables() {
   await runBatch([
     [`CREATE TABLE IF NOT EXISTS eng_labs (
@@ -1530,6 +1533,61 @@ async function initEngineeringTables() {
       at INTEGER NOT NULL
     )`],
     [`CREATE INDEX IF NOT EXISTS idx_eng_deeper_user ON eng_deeper(user_id, lesson_id)`],
+    [`CREATE TABLE IF NOT EXISTS eng_progress (
+      user_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      version INTEGER NOT NULL,
+      state TEXT NOT NULL,
+      read_at INTEGER,
+      done_at INTEGER,
+      PRIMARY KEY (user_id, lesson_id)
+    )`],
+    [`CREATE TABLE IF NOT EXISTS eng_predictions (
+      user_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      step TEXT NOT NULL,
+      option TEXT NOT NULL,
+      correct INTEGER NOT NULL,
+      at INTEGER NOT NULL,
+      PRIMARY KEY (user_id, lesson_id, step)
+    )`],
+    [`CREATE TABLE IF NOT EXISTS eng_checks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      answers TEXT NOT NULL,
+      score REAL NOT NULL,
+      at INTEGER NOT NULL
+    )`],
+    [`CREATE INDEX IF NOT EXISTS idx_eng_checks_user ON eng_checks(user_id, lesson_id)`],
+    [`CREATE TABLE IF NOT EXISTS eng_ai_checks (
+      user_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      step TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      correct INTEGER NOT NULL,
+      at INTEGER NOT NULL,
+      PRIMARY KEY (user_id, lesson_id, step)
+    )`],
+    [`CREATE TABLE IF NOT EXISTS eng_drills (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      drill TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      at INTEGER NOT NULL
+    )`],
+    [`CREATE INDEX IF NOT EXISTS idx_eng_drills_user ON eng_drills(user_id, lesson_id)`],
+    [`CREATE TABLE IF NOT EXISTS eng_placement (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      module TEXT NOT NULL,
+      answers TEXT NOT NULL,
+      score REAL NOT NULL,
+      passed INTEGER NOT NULL,
+      at INTEGER NOT NULL
+    )`],
+    [`CREATE INDEX IF NOT EXISTS idx_eng_placement_user ON eng_placement(user_id, module)`],
   ]);
 }
 

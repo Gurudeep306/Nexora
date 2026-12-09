@@ -10,6 +10,7 @@ const express = require("express");
 const rateLimit = require("express-rate-limit");
 const { errMessage } = require("../http-error");
 const { getSessionUser } = require("../middleware/auth");
+const { MY_TABLES: ENG_TABLES } = require("./engineering");
 const P = require("../authz/permissions");
 /** Drop live Hive connections of people who may no longer use Hive. */
 function recheckHive(req) {
@@ -1121,6 +1122,8 @@ function createAdminRouter(deps) {
           "user_achievements",
         ].map((table) => [`DELETE FROM ${table} WHERE username = ?`, [u]]),
       ).catch(() => {});
+      // Nexora Engineering keys its rows by user_id (the username).
+      await runBatch(ENG_TABLES.map((table) => [`DELETE FROM ${table} WHERE user_id = ?`, [u]])).catch(() => {});
       await run("DELETE FROM friendships WHERE from_user = ? OR to_user = ?", [u, u]).catch(() => {});
       await run("DELETE FROM users WHERE username = ?", [u]);
       await audit(req, "user.delete", { targetType: "user", target: u, before: { role: t.role, display_name: t.display_name } });

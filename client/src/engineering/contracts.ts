@@ -208,7 +208,9 @@ export const ENGINEERING_API = [
   { method: 'POST', path: '/api/engineering/lessons/:id/predictions' },
   { method: 'POST', path: '/api/engineering/lessons/:id/check' },
   { method: 'POST', path: '/api/engineering/lessons/:id/ai-check' },
+  { method: 'POST', path: '/api/engineering/lessons/:id/drill' },
   { method: 'POST', path: '/api/engineering/lessons/:id/complete' },
+  { method: 'POST', path: '/api/engineering/placement/:module' },
   { method: 'POST', path: '/api/engineering/ask' },
   { method: 'GET', path: '/api/engineering/me/export' },
   { method: 'DELETE', path: '/api/engineering/me' },
@@ -218,28 +220,84 @@ export const ENGINEERING_API = [
 ] as const
 
 /*
-  Request and answer bodies as C7 names them. Field types C7 leaves open stay
-  `unknown` here until CONTRACTS.md fixes them (the phase that builds the
-  route changes the contract first). The tables (eng_progress,
-  eng_predictions, eng_checks, eng_labs, eng_deeper) belong to the server
-  and are not typed here.
+  Request and answer bodies as C7 names them. The tables (eng_progress,
+  eng_predictions, eng_checks, eng_ai_checks, eng_drills, eng_placement,
+  eng_labs, eng_deeper) belong to the server and are not typed here.
 */
+
+/** One lesson I started, in GET /api/engineering/progress. */
+export interface LessonProgress {
+  version: number
+  state: 'started' | 'done'
+  /** predict step ids answered */
+  predictions: string[]
+  /** ai-check step ids answered */
+  ai: string[]
+  /** my best check score, 0–1, or null before the first try */
+  check: number | null
+  /** drill ids answered */
+  drills: string[]
+  /** when it was marked done (ms), or null */
+  doneAt: number | null
+}
+export interface PlacementProgress {
+  passed: boolean
+  at: number
+}
+export interface ProgressAnswer {
+  lessons: Record<string, LessonProgress>
+  placement: Record<string, PlacementProgress>
+}
 export interface PredictionBody {
-  step: unknown
-  option: unknown
+  step: string
+  /** an option id, or a value for a prediction without options */
+  option: string | number
 }
 export interface CheckBody {
-  answers: unknown
+  /** question id → the option picked */
+  answers: Record<string, string>
+}
+/** Why each answer is right or wrong: the option picked, the right one, and the block id of the picked option's reason. */
+export interface Reason {
+  picked: string | null
+  answer: string
+  correct: boolean
+  why: string | null
 }
 export interface CheckAnswer {
-  correct: unknown
-  reasons: unknown
+  /** how many were right */
+  correct: number
+  reasons: Record<string, Reason>
 }
 export interface AiCheckBody {
-  answer: unknown
+  step: string
+  /** the option the learner picked as the mistake */
+  answer: string
+}
+export interface AiCheckAnswer {
+  ok: boolean
+  correct: boolean
+}
+export interface DrillBody {
+  drill: string
+  /** the learner's own words, typed or spoken (at most 4,000 characters) */
+  answer: string
 }
 export interface OkAnswer {
   ok: boolean
+}
+/** 409 from POST /lessons/:id/complete: what is still to do (step ids, "check", "drill"). */
+export interface MissingAnswer {
+  missing: string[]
+}
+export interface PlacementBody {
+  answers: Record<string, string>
+}
+export interface PlacementAnswer {
+  passed: boolean
+  correct: number
+  total: number
+  reasons: Record<string, Reason>
 }
 export interface AskAnswer {
   answer: string

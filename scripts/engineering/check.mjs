@@ -28,6 +28,7 @@ const SCHEMA = JSON.parse(readFileSync(join(ROOT, 'scripts/engineering/lesson.sc
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true })
 const validateSchema = ajv.compile(SCHEMA)
 const validateLab = ajv.getSchema(`${SCHEMA.$id}#/$defs/lab`)
+const validatePlacement = ajv.getSchema(`${SCHEMA.$id}#/$defs/placement`)
 const validateCoverage = ajv.compile(JSON.parse(readFileSync(join(ROOT, 'scripts/engineering/coverage.schema.json'), 'utf8')))
 const schemaErrors = (errors) => errors.map((e) => `${e.instancePath || '(root)'} ${e.message}${e.params?.allowedValues ? `: ${e.params.allowedValues.join(', ')}` : ''}${e.params?.additionalProperty ? ` ("${e.params.additionalProperty}")` : ''}`)
 
@@ -566,6 +567,58 @@ export function checkLabs(contentDir, { labsDir = join(ROOT, 'src/engineering/la
 // ---------------------------------------------------------------- rule 14: coverage
 
 /** The lesson ids the plan fixes (docs/engineering/CURRICULUM.md), as check-plan.mjs reads them. */
+/** Rule 15: every module with lessons has a placement check, complete in every language. */
+export function checkPlacements(contentDir, { languages = ['en'] } = {}) {
+  const problems = []
+  const add = (file, message, line) => problems.push({ rule: 15, file: relative(ROOT, file), ...(line ? { line } : {}), message })
+  const modules = existsSync(contentDir) ? readdirSync(contentDir).filter((m) => /^[0-9]{2}-/.test(m) && statSync(join(contentDir, m)).isDirectory()) : []
+  for (const mod of modules) {
+    if (!lessonDirs(contentDir).some((d) => basename(dirname(d)) === mod)) continue
+    const dir = join(contentDir, mod, 'placement')
+    const file = join(dir, 'placement.json')
+    if (!existsSync(file)) {
+      add(file, `module ${mod} has no placement check ("I already know this", PEDAGOGY.md §4)`)
+      continue
+    }
+    let placement
+    try {
+      placement = readJson(file)
+    } catch (e) {
+      add(file, `cannot be read as JSON (${e.message})`)
+      continue
+    }
+    if (!validatePlacement(placement)) {
+      for (const e of validatePlacement.errors) add(file, `${e.instancePath || '(root)'} ${e.message}${e.params?.additionalProperty ? ` ("${e.params.additionalProperty}")` : ''}`)
+      continue
+    }
+    if (placement.module !== mod) add(file, `module is "${placement.module}" but the check sits in ${mod}/`)
+    const ids = new Set()
+    for (const q of placement.questions) {
+      if (ids.has(q.id)) add(file, `question id "${q.id}" is used twice`)
+      ids.add(q.id)
+      if (!q.options.includes(q.answer)) add(file, `question ${q.id}: the answer "${q.answer}" is not one of its options`)
+    }
+    const required = ['placement', ...placement.questions.flatMap((q) => [q.id, ...q.options.flatMap((o) => [`${q.id}.${o}`, `${q.id}.${o}.why`])])]
+    const en = join(dir, 'en.md')
+    if (!existsSync(en)) {
+      add(en, 'the English text is missing')
+      continue
+    }
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.md'))) {
+      const code = f.slice(0, -3)
+      if (!languages.includes(code)) {
+        add(join(dir, f), `"${code}" is not a language in content/engineering/languages.json`)
+        continue
+      }
+      const parsed = parseBlocksDetailed(readFileSync(join(dir, f), 'utf8'))
+      for (const pr of parsed.problems) add(join(dir, f), pr.message, pr.at)
+      for (const k of required) if (!(k in parsed.blocks)) add(join(dir, f), `block "@@ ${k}" is missing`)
+      for (const m of parsed.markers) if (!required.includes(m.key)) add(join(dir, f), `"@@ ${m.key}" is not a part of the placement check`, m.at)
+    }
+  }
+  return problems
+}
+
 export function curriculumLessons(file = join(ROOT, 'docs/engineering/CURRICULUM.md')) {
   return new Set([...readFileSync(file, 'utf8').matchAll(/^\| (\d{2}-\d{2}) \|/gm)].map((m) => m[1]))
 }
@@ -713,6 +766,7 @@ export async function checkAll({ contentDir = join(ROOT, 'content/engineering'),
   for (const d of dirs) problems.push(...checkLesson(d, shared, { sources: reader }))
   for (const d of dirs) problems.push(...(await checkDeeperExamples(d)))
   problems.push(...checkLabs(contentDir, { ...(labsDir ? { labsDir } : {}), languages: shared.languages }))
+  problems.push(...checkPlacements(contentDir, { languages: shared.languages }))
   problems.push(...checkCoverage(contentDir))
   problems.push(...checkMedia(contentDir))
   if (sourcesAndLint) {
@@ -736,5 +790,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.error(`\n${problems.length} problem(s).`)
     process.exit(1)
   }
-  console.log(`Engineering check OK: ${lessons} lesson(s), their labs, the coverage map, shared content, interface words and sources.`)
+  console.log(`Engineering check OK: ${lessons} lesson(s), their labs and placement checks, the coverage map, shared content, interface words and sources.`)
 }
