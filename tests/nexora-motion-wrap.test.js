@@ -78,7 +78,7 @@ for (const set of ['library', 'dsa', 'gate']) {
         problems.push(...H.rest(mods, fr, w, r.id, { lays }), ...H.stability(mods, fr, w, r.id, { lays }), ...H.midframes(mods, fr, w, r.id, { lays }));
         // Labels too, for every figure but one: math-pascal-table (two labelled
         // arrows into every cell of a dense table) cannot fit labels 40% longer
-        // without overlapping; in English it passes (stability test). RISKS.md R43.
+        // without overlapping; in English it passes (stability test). RISKS.md R44.
         if (r.id !== 'math-pascal-table') problems.push(...H.labels(mods, fr, w, r.id, { lays }));
       }
     }

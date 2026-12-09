@@ -33,6 +33,32 @@ behaves differently by browser: Chrome resends without asking, Safari asks
 (WHATWG HTML issue #6600). The pilot lesson relied on the real dialog
 appearing.
 
+**Measured under automation (S6, 2026-12-08).** Playwright 1.63.0 on
+GitHub's Ubuntu runner. A form POSTs to a page that answers 200 with no
+redirect; we count the POSTs the server receives when that page is reloaded.
+
+- **Chromium 153 (headless):**
+  - Resends the POST with no prompt, at top level (`page.reload()` and
+    `location.reload()`) and inside a frame (`location.reload()`).
+  - Reloading the top page reloads the frame back to its form (a GET).
+- **Firefox 155:**
+  - Every reload of a POST result raises a prompt, at top level and in a
+    frame. Playwright sees it as a dialog with the text "To display this
+    page, Nightly must send information that will repeat any action (such
+    as a search or order confirmation) that was performed earlier."
+  - Playwright's build is branded "Nightly"; the release build says
+    "Firefox".
+  - Dismissed, nothing is resent.
+- **WebKit 26.6 (Playwright's Linux build, not Safari):**
+  - `page.reload()` at top level resends with no prompt.
+  - `location.reload()`, at top level or in a frame, sends nothing and
+    leaves an empty page.
+
+A headless browser has no window to ask in, so these numbers say what an
+engine does without a person. The dialogs people see, and their exact
+wording (the pilot quotes Chrome's "Confirm form resubmission"), wait on
+screenshots from real Chrome, Firefox and Safari by the owner.
+
 **Decision.** The lesson's main path uses the Browser model, which follows
 what the standard asks for (user agents should make the user aware before
 repeating an unsafe request; RFC 9110, §9.2.1) and is the same for everyone.
@@ -53,7 +79,7 @@ should work, but it adds a moving part to the core of every lesson.
 needs a Service Worker. The site's existing worker (push alerts) is not
 touched by this course.
 
-## R4. Recording HTTP/3 (QUIC) with full decryption — open
+## R4. Recording HTTP/3 (QUIC) with full decryption — settled, measured in S4
 
 **Finding.** Wireshark can decrypt QUIC from Chromium when key logging is on
 (Chrome 89 and later), but users report cases where the handshake decrypts
@@ -64,6 +90,20 @@ recording in CI, using Chromium driven by Playwright with `SSLKEYLOGFILE`
 set. If it can't be done reliably, the HTTP/3 parts of 01-05 use a Model
 view (labelled), built from the QUIC standard (RFC 9000 and RFC 9114), and
 TLS and HTTP/2 stay Recorded.
+
+**Measured (S4, 2026-12-08): passed; HTTP/3 stays Recorded.**
+- Setup: Chromium 153 (Playwright 1.63.0) with `SSLKEYLOGFILE`, forced
+  onto QUIC, captured by dumpcap and read by tshark 4.2.2 on GitHub's Ubuntu
+  runner.
+- Six page loads (`cloudflare-quic.com` three times, `www.google.com` three
+  times), all over HTTP/3 (`nextHopProtocol: "h3"`).
+- Every QUIC packet decrypted, in every capture: 42–45 and 1,161–1,164
+  packets, 0 decryption failures, 0 undecrypted payloads, frames read in
+  every packet, and HTTP/3 HEADERS frames read (2 and 56–59).
+- Without the key log, only 5–16 packets per capture show frames (the
+  handshake's first packets).
+- The capture must run as the runner user (dumpcap with capture rights):
+  tshark run as root could not write the file.
 
 ## R5. The JavaScript engine's speed and async code — settled, measured in S1
 
@@ -84,6 +124,45 @@ the expensive part.
 - Spike S1 measures the 10,000-steps-in-under-a-second target on a phone
   profile.
 
+**Measured (S1, 2026-12-08): passed.** A bubble sort of 86 numbers
+(10,897 recorded steps) records in 10.2 ms (median of 7; worst 11.2 ms) in
+Chromium on the mid-range phone profile (CPU 4× slower), 3.5 ms at full
+speed; the engine starts in 64 ms on the phone profile. Batching matters:
+one crossing per step takes 119.3 ms on the same profile, eleven times as
+long. Keeping three values per step (what a recording needs) takes 35.7 ms
+(worst 134.4 ms). Download: the QuickJS WebAssembly file is 503,134 bytes
+(231,409 gzip), the instrumentation code (acorn, astring and ours)
+321,708 bytes (68,670 gzip). Method and numbers: "Spike results" below.
+
+**Found by test262 (S10).** Our instrumentation must never put a step call
+inside a directive prologue: placing `__r()` before `"use strict"` turns the
+directive into a plain string, so strict mode silently switches off. The
+first version did this and failed 24 of the 57 runnable test262
+`directive-prologue` tests that pass without instrumentation; skipping
+directives fixed all 24 (57 of 57, and 372 of 372 `statements/for`). The
+jsrun phase keeps this rule and these test262 folders in its tests.
+
+**Found by a second test262 run with step recording (S10).** A separate P00
+run (Gurudeep306/Nexora#345, closed as a duplicate) recorded steps on 910
+test262 tests (`for`, `while` and assignment). Plain QuickJS passed 901; a
+naive recorder changed the result of 45 of them, for three reasons the real
+recorder (P03) must avoid:
+
+- **Re-reading a value to record it changes behaviour.** Recording `x`
+  after `x = …` by reading `x` again runs getters, `with` scopes and proxies
+  a second time. The recorder captures the expression's own value instead
+  (it wraps the expression).
+- **Parse with the program's own strictness** (`"use strict"`, modules), or
+  the recorder accepts code the engine rejects.
+- **Generated nodes need source positions**, or the Code pane lights the
+  wrong line.
+
+Two engine settings were also needed:
+
+- Without `setMaxStackSize`, a deeply recursive test crashed the host.
+- Freeing a runtime whose program left reference cycles aborted (a QuickJS
+  teardown assertion), so teardown must be guarded or runtimes reused.
+
 ## R6. Drawing busy scenes smoothly — settled, measured in S5
 
 **Finding.** No rigorous recent benchmark exists, but reports agree that SVG
@@ -99,6 +178,30 @@ up much longer.
   counts and rates as numbers, never one element per request.
 - Spike S5 measures both on a mid-range phone profile and records the real
   limit in `TECH.md`.
+
+**Measured (S5, 2026-12-08).** Each item is a Motion-style block (`<g>`
+with a rounded `rect` and a label) plus its connecting line. N items move
+every frame for 4 s in Chromium on a 412×915 phone viewport at 2× pixel
+density, with the CPU 4× slower. Frames per second:
+
+| Moving items | SVG, Windows | Canvas, Windows | SVG, no GPU (Linux) | Canvas, no GPU (Linux) |
+|---|---|---|---|---|
+| 50 | 60 | 60 | 60 | 58 |
+| 200 | 59 | 60 | 54.9 | 17 |
+| 500 | 24.6 | 41.2 | 28.2 | 7.3 |
+| 2,000 | 5.6 | 19.1 | 7.6 | 3.6 |
+
+- On Windows (GitHub's `windows-2022`) Chromium composites and draws the
+  canvas through Direct3D, on Microsoft's basic render driver.
+- The Linux column is a container with no graphics at all (SwiftShader
+  software): canvas is slowest there, so that column only bounds SVG from
+  below.
+- **The limit: SVG keeps 59–60 fps up to 200 moving items on the phone
+  profile and falls below 30 fps by 500.** Canvas is ahead from 500 items
+  wherever it is accelerated.
+- The decision above stands: lesson scenes under 200 moving items in
+  Motion, busier traffic as canvas flows.
+- A run on a real phone is waiting on the owner (the phone check page).
 
 ## R7. Building our own database is large — watch
 
@@ -239,17 +342,34 @@ honoured, every event reachable by keyboard, a step list for screen readers,
 colour never the only signal, axe and a keyboard-only pass in every lesson's
 gates.
 
-## R17. Speed on low-end phones and mobile data — open (spike S9)
+## R17. Speed on low-end phones and mobile data — settled, measured in S9 (the site's frame is R41)
 
 **Finding.** Most of the site's traffic in India is on mobile; JavaScript
 costs more to start on Android phones than on laptops (LinkedIn Lite's
 measurements; HTTP Archive's 2025 Web Almanac on page weight); no
 authoritative India-specific budget exists.
 
-**Decision.** `UX.md` §7: budgets set from our own measurements (S9) on a
-mid-range phone profile with throttled 4G, heavy engines only on demand with
-their size shown first, and data-saver respected. CI fails a lesson that
-breaks its budget.
+**Measured (S9, 2026-12-08).** Lighthouse 13.7.0, mobile preset, throttling
+applied for real (devtools: CPU 4× slower, 150 ms round trip, 1.6 Mbit/s,
+which Lighthouse turns into 562.5 ms per request):
+
+- A stub lesson page (React 19, one real 25,740-character lesson, a first
+  view of 24 boxes, a Run button): 68,901 bytes over 4 requests, three of
+  them one after another; interactive at 2.39–2.47 s, no blocking time.
+- The same page with its script inside the HTML (2 requests):
+  68,388 bytes, interactive at 1.24–1.33 s.
+- So on this profile each request in the chain costs about half a second
+  before its bytes arrive: interactive within 2 s is possible only when the
+  first view needs at most two requests one after another.
+- The step engine (S1), loaded when Run is pressed: 248,045 bytes, ready
+  and the 10,897-step program recorded 3.7–4.5 s after the tap.
+- PGlite (S3): 3,939,476 bytes (brotli); ready 26.1–26.5 s after opening on
+  the phone profile with throttled 4G, 7.6–8.5 s on a fast network.
+
+**Decision.** `UX.md` §7 holds the budgets set from these numbers. Heavy
+engines load only on demand with their size shown first, and data-saver is
+respected. CI fails a lesson that breaks its budget. A lesson page inside
+today's site frame cannot meet them (R41).
 
 ## R18. Proving our engines right with the same tests the real products use — settled
 
@@ -588,7 +708,79 @@ review; our own words and simulation (no copied text or diagrams);
 blameless tone (systems and decisions, never individuals); the case states
 that it is a teaching reconstruction, simplified where noted.
 
-## R43. Dense labelled figures in a longer language — watch
+## R41. The site's frame is too heavy for a lesson page on a phone — open (owner's decision)
+
+**Finding (S9, 2026-12-08).** Today's DSA lesson page
+(`/courses/dsa/binary-search`, production build, signed in), on the same
+profile as R17:
+
+- With the site's background download of other pages on (as every visitor
+  on 4G gets it): 199 requests, 1,644,610 bytes, interactive at
+  23.2–23.4 s.
+- The background download is `idlePrefetchCommonRoutes` in
+  `client/src/routes.ts`: about 1.7 s after load it fetches the Hub,
+  Problems, Courses, GATE, Analytics, Profile and Achievements pages. It
+  stops only for data-saver or 2G.
+- With data-saver reported, so it is skipped: 103 requests (68 scripts),
+  1,052,715 bytes, first paint 2.4 s, largest paint 11.2–11.4 s,
+  interactive 11.4–12.4 s.
+- The largest paint is a line of text that waits on a chain: the main
+  script (309,561 bytes) finishes at 3.8 s, then `/api/auth/status`, then
+  `/api/stats` (4.9 → 11.1 s while chunks share the link), then render.
+- `/api/settings` and `/api/chat/unread` are each requested three times.
+
+The budget in `UX.md` §7 (interactive within 2 s) cannot be met by any page
+inside this frame.
+
+**Decision.** For the owner, before the lesson player is put on the site
+(P08):
+
+- (a) Course lesson pages open in a light frame of their own (the reader's
+  full-window mode already drops the GATE frame and the Dock), loading the
+  rest of the site after the lesson is interactive.
+- (b) Make the whole frame lighter: no background download on cellular,
+  one settings call, the stats call off the first paint.
+- (c) Both.
+
+Until then, `UX.md` §7 measures the lesson's own critical path, and CI
+reports the frame's cost separately.
+
+## R42. The Project map at real project sizes — settled, measured in S7
+
+**Finding (S7, 2026-12-08).** 40 real files of this repository (from
+`src/routes/hive.js` outwards) with their 176 imports, laid out whole as one
+graph:
+
+- dagre: 1,855 crossings, 80 lines through a box that is not their end.
+- ELK: 1,468 crossings, none through a box.
+
+Neither picture is readable as a whole (screenshot:
+`evidence/p00/s7-project-map-40-files.png`).
+
+**Decision.** The Project map (P11) never draws a whole project as one flat
+graph. Files sit inside their layer groups (`ENGINES.md` §8), and the
+default view is one file with its direct imports and dependents, widening on
+request. It is laid out with ELK, which keeps lines out of boxes.
+
+## R43. A design simulator's numbers mistaken for real ones — settled
+
+**Risk.** In the Design Studio (`FEATURES.md` B18), learners may read the
+simulator's latencies and costs as what a real system would do, or the
+simulator may be subtly wrong (queueing mistakes are easy to make and hard
+to see). Several free simulators already exist; ours must be clearly better,
+not just another one.
+
+**Decision.** Every result is labelled Model; every block's numbers are
+ranges with cited sources, shown in its panel; the simulator is verified
+against closed-form queueing results and Little's law (`ENGINES.md` §6),
+and Little's law is checked on every learner run (a run that breaks it is
+reported as a bug, never shown as a result); results are shown as
+comparisons (before and after a change) more than as absolute numbers. The
+method's steps are the ones common to published system design guides,
+written in our own words; no other tool's text, diagrams or examples are
+copied.
+
+## R44. Dense labelled figures in a longer language — watch
 
 **Finding (P01, 2026-12-08).** One existing figure, the DSA lesson
 `math-pascal-table`, draws two labelled arrows into every cell of a dense
@@ -610,39 +802,115 @@ site keeps its labels clear in both languages.
 
 <!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
 
-## R43. A design simulator's numbers mistaken for real ones — settled
-
-**Risk.** In the Design Studio (`FEATURES.md` B18), learners may read the
-simulator's latencies and costs as what a real system would do, or the
-simulator may be subtly wrong (queueing mistakes are easy to make and hard
-to see). Several free simulators already exist; ours must be clearly better,
-not just another one.
-
-**Decision.** Every result is labelled Model; every block's numbers are
-ranges with cited sources, shown in its panel; the simulator is verified
-against closed-form queueing results and Little's law (`ENGINES.md` §6),
-and Little's law is checked on every learner run (a run that breaks it is
-reported as a bug, never shown as a result); results are shown as
-comparisons (before and after a change) more than as absolute numbers. The
-method's steps are the ones common to published system design guides,
-written in our own words; no other tool's text, diagrams or examples are
-copied.
-
 ## The spikes of phase P00 (each answers a risk with numbers)
 
-| Spike | Question | Pass |
-|---|---|---|
-| S1 | QuickJS (plain build) with our batched instrumentation: speed on a mid-range phone profile | 10,000 steps recorded in under 1 s |
-| S2 | CodeMirror 6 on a real phone and in the desktop app's web views (WebKit, WebView2) | Typing, selection and the on-screen keyboard work |
-| S3 | PGlite in Node (the reference for NexoraDB's tests) and in the browser for real-SQL lessons: download size, start time | Recorded in `TECH.md`; loads only when a data lesson opens |
-| S4 | One fully decrypted HTTP/3 recording from Chromium with key logging, in CI | Every packet decrypted, or the fallback in R4 is chosen |
-| S5 | Motion (SVG) vs a canvas layer on a mid-range phone profile | The real element limit recorded |
-| S6 | The real refresh-after-POST behaviour in current Chrome, Firefox and Safari, top-level and in a frame | Recorded with screenshots; the pilot's wording matches |
-| S7 | dagre vs ELK on the Module 11 diagrams and the Project map | The clearer one chosen, with screenshots |
-| S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile |
-| S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers |
-| S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` |
-| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded |
+| Spike | Question | Pass | Result (2026-12-08) |
+|---|---|---|---|
+| S1 | QuickJS (plain build) with our batched instrumentation: speed on a mid-range phone profile | 10,000 steps recorded in under 1 s | Passed: 10,897 steps in 10.2 ms on the phone profile (R5) |
+| S2 | CodeMirror 6 on a real phone and in the desktop app's web views (WebKit, WebView2) | Typing, selection and the on-screen keyboard work | Waiting on the owner: real phones (`evidence/p00/OWNER-STEPS.md` §1–2); the desktop web views only once P08 puts a course page in the app |
+| S3 | PGlite in Node (the reference for NexoraDB's tests) and in the browser for real-SQL lessons: download size, start time | Recorded in `TECH.md`; loads only when a data lesson opens | Recorded in `TECH.md` §6 item 4: 3.9 MB with brotli; ready 7.6–8.5 s on the phone profile, 26.1–26.5 s with throttled 4G; loads only after a tap |
+| S4 | One fully decrypted HTTP/3 recording from Chromium with key logging, in CI | Every packet decrypted, or the fallback in R4 is chosen | Passed: six HTTP/3 loads captured in CI, every QUIC packet decrypted (R4) |
+| S5 | Motion (SVG) vs a canvas layer on a mid-range phone profile | The real element limit recorded | Limit recorded (R6): SVG keeps 59–60 fps to 200 moving items and falls below 30 fps by 500; canvas leads beyond. A real-phone run waits on the owner |
+| S6 | The real refresh-after-POST behaviour in current Chrome, Firefox and Safari, top-level and in a frame | Recorded with screenshots; the pilot's wording matches | Engines recorded under automation (R2); the dialogs people see and their wording wait on the owner's screenshots (`evidence/p00/OWNER-STEPS.md` §3) |
+| S7 | dagre vs ELK on the Module 11 diagrams and the Project map | The clearer one chosen, with screenshots | ELK chosen, with model-order cycle breaking (`TECH.md` §6 item 1; screenshots in `evidence/p00/`); Project map finding R42 |
+| S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile | Passed: 200 real files read in 2.0–2.6 s on the laptop profile (`TECH.md` §6 item 5) |
+| S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers | Budgets set in `UX.md` §7 (R17); today's site frame misses them (R41) |
+| S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` | Recorded in `TECH.md` §4 and §4b; first subsets run (results below); test262 found an instrumentation bug, fixed (R5) |
+| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded | Part a (outgoing DNS) and part b (Caddy layer 4, wildcard certificate, probes from phones) wait on the owner and the server (`evidence/p00/OWNER-STEPS.md` §4) |
+
+## Spike results (phase P00, 2026-12-08)
+
+The throwaway scripts are on the branch `claude/eng-p00-spike-1796715552`:
+`spikes/p00/` holds the CI jobs and `spikes/p00/local/` the workstation
+spikes. Repeat any spike from there.
+
+**Workstation:** a cloud container with an Intel Xeon at 2.10 GHz, 4 CPUs,
+no graphics chip (Chromium draws in software, SwiftShader), Chromium
+153.0.8010.12 (Playwright 1.63.0), Node 22.23.4.
+
+**Profiles:**
+- Phone: Chrome DevTools' CPU slowdown 4×.
+- Phone with throttled 4G: Lighthouse 13.7.0's mobile preset with devtools
+  throttling (150 ms round trip, 1,638.4 kbit/s down, 750 up; Lighthouse
+  applies 562.5 ms per request and 1,474.6 kbit/s).
+- Laptop: CPU 2×.
+
+Every browser number is from three or more runs. First runs that included
+our test server compressing files for the first time are dropped.
+
+- **S1 (QuickJS).**
+  - Setup: `quickjs-emscripten-core` 0.32.0 with the plain release build;
+    acorn 8.19.0 and astring 1.9.0 insert a step call before every
+    statement. The program is a bubble sort of 86 numbers.
+  - Modes compared: steps pushed into an array inside the engine and taken
+    in one batch, one crossing to the page per step, and steps that keep
+    three values each.
+  - Each mode ran 7 times per profile, at 1×, 4× and 6×.
+  - Results are in R5. In Node: 2.9 ms batched, 46.5 ms crossing.
+- **S3 (PGlite 0.6.2).**
+  - Node: ready in 1,558–1,738 ms; 1,000 inserts and an `EXPLAIN`
+    (showing "Index Scan using t_pkey") take 12 ms.
+  - Browser: the files served with brotli, timed from navigation to
+    `waitReady` and `select 1 + 1`. Results are in `TECH.md` §6 item 4.
+- **S4 (HTTP/3).** Chromium with `SSLKEYLOGFILE`, forced onto QUIC; dumpcap captures UDP port 443 for 30 s per load; tshark counts QUIC packets, decryption failures, packets with frames and HTTP/3 frames, with and without the key log. Results in R4.
+- **S5 (SVG vs canvas).**
+  - Setup: the same page in Chromium on this workstation and on GitHub's
+    `windows-2022` runner. macOS runners are not offered to this
+    repository (the job was cancelled twice).
+  - N moving items for 4 s each; frame times from `requestAnimationFrame`.
+  - Results are in R6.
+- **S6 (refresh after POST).**
+  - Setup: Playwright 1.63.0's Chromium 153, Firefox 155 and WebKit 26.6 on
+    GitHub's Ubuntu runner, against a local form whose POST answers 200.
+  - We count the POSTs received on `page.reload()` and `location.reload()`,
+    at top level and in a frame. Results are in R2.
+- **S7 (dagre 3.1.3 vs elkjs 0.12.2).**
+  - Six Module 11 designs, each drawn as its standard parts and arrows
+    (10–13 parts, 11–15 arrows), and the 40-file Project map (R42).
+  - Both laid out left to right with the same spacing.
+  - Scored by the same code: crossings between line segments, lines passing
+    through a box that is not their end, size and time.
+  - The arrows are only for laying out; lessons draw their own designs.
+  - Results are in `TECH.md` §6 item 1.
+- **S8 (web-tree-sitter 0.27.2).**
+  - The page loads the runtime and the JavaScript, TypeScript, TSX and
+    Python grammars, fetches the 200 files, parses each, and runs one
+    import query per language.
+  - The browser's count (884 imports) matches the same queries run in Node.
+  - Results are in `TECH.md` §6 item 5.
+- **S9 (lesson page).**
+  - Lighthouse through its Node API on a puppeteer page, against this
+    repository's production build of `/courses/dsa/binary-search`, signed
+    in. Runs were made with and without data-saver reported, to show the
+    background download's share.
+  - The stub lesson page (React 19.3.1, built with esbuild) was served with
+    brotli. Its Run button times the step engine's download and first run.
+  - Results are in R17 and R41.
+- **S10 (test suites).** Each suite's own format is read by a small harness:
+  - **test262** (commit 169bb160): `language/statements/for` has 385 files.
+    372 run (13 need harness files outside the subset), and all 372 pass in
+    QuickJS both plain and instrumented.
+    `language/directive-prologue` has 62 files, 57 runnable (5 are module or
+    raw tests); it found the directive bug in R5. After the fix, 57 of 57
+    pass both ways.
+  - **sqllogictest** `select1.test` (1,031 records: 31 statements, 1,000
+    queries): a stub engine passes 0. PGlite passes all 1,031 in 0.7 s, so
+    the harness reads results, sorting and hashes correctly. NexoraDB will
+    run the same file.
+    A second run (Gurudeep306/Nexora#345) compared PGlite's answers with
+    the file's expected results using sqllogictest's own result format and
+    md5 hashing: all 1,000 of 1,000 queries matched exactly. That makes
+    PGlite a sound reference for NexoraDB.
+  - **test262 with step recording** (second run, 910 tests: `for`, `while`,
+    assignment): plain QuickJS passes 901; a naive recorder changed 45
+    results. The causes and the engine settings it needed are in R5.
+  - **HTTP cache tests** (commit 7e1c8d5c): all 26 groups (480 tests:
+    182 required, 145 checks, 153 "optimal") load. A stub cache that never
+    stores meets 165 of them, the ones that only ask a cache not to reuse.
+  - **web-platform-tests** (commit 57e37456): the cookie name (27 cases)
+    and value (28 cases) tables are read. An empty cookie jar passes 3 and 1
+    of them.
+  - Licences are in `TECH.md` §4 and §4b.
 
 ## Sources for these findings
 

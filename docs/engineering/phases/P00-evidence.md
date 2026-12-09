@@ -1,6 +1,6 @@
 # P00 — Evidence: measure before building
 
-**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p00-evidence-<timestamp>`.
+**Status:** done (merged; S2, S6's dialogs and S11 still wait for the owner's phone and server, and gate P06, P12 and P29). **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p00-evidence-<timestamp>`.
 **Pull request title:** `Engineering P00: Evidence: measure before building`.
 
 ## Goal
