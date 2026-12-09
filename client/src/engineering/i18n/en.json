@@ -151,8 +151,8 @@
   "eng.event.reload.answer": "{resend, select, true {The learner chose to send it again} other {The learner chose not to send it again}}",
   "eng.event.time.advance": "{ms} ms pass",
   "eng.event.fetch.start": "Page code calls fetch({url}) with {method}",
-  "eng.event.fetch.done": "{ok, select, true {fetch() gets the answer: {status}} other {fetch() fails}}",
-  "eng.event.cors.preflight": "{cached, select, true {A remembered preflight already allows this request} other {The browser asks first: OPTIONS {url}}}",
+  "eng.event.fetch.done": "fetch() is done: status {status}",
+  "eng.event.cors.preflight": "Preflight for {url}: {cached, select, true {already allowed by a remembered one} other {the browser asks first with OPTIONS}}",
   "eng.event.cors.allow": "CORS lets the page read the answer",
   "eng.event.cors.block": "CORS blocks the page from reading the answer"
 }

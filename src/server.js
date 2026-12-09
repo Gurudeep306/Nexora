@@ -375,6 +375,12 @@ app.use(
   }),
 );
 
+/* ── The Nexora Engineering lab (/lab) ── */
+// Before CORS, the body parsers, the session and access control: the lab's apps
+// answer CORS and read bodies themselves, and the lab never touches the site's
+// cookies (src/engineering/lab.js, docs/engineering/RISKS.md R13).
+app.use("/lab", require("./engineering/lab").createLab({ secure: IS_PROD }));
+
 /* ── CORS ── */
 // CLIENT_ORIGINS (comma-separated) lists the sites allowed to call the API with
 // cookies, e.g. https://nexoraguru.in,https://www.nexoraguru.in. Unset keeps
