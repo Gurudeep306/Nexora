@@ -125,6 +125,8 @@ standard defines it (RFC 9110, 9111, 6265 and the Fetch standard).
 | 04-06 | What happens when your code throws? | Errors travelling up the chain, a crash vs a handled error, logs (Live) | Error handling, graceful failure |
 | 04-07 | How do you check what comes in? | Validation at the edge, a malformed body stopped (Live) | Input validation |
 | 04-08 | Where is my server spending its time? | A slow endpoint profiled while it runs: a flame graph built from the real call stacks (from the call events of `ENGINES.md` §8), with time counted in executed steps because jsrun's clock is deterministic, said on screen; the hot function found and fixed, the graph redrawn; then the same idea on the real site with the browser's own profiler (Live) | Profiling, finding bottlenecks |
+| 04-09 | **Proposed (P46, waiting for the owner):** why does my server run out of memory? | The server's process drawn as its memory: code, stack and heap; objects created per request and collected afterwards, then a cache that only grows until the process is stopped; virtual memory and the operating system's limit shown beside it (Model, jsrun's objects) | Memory leaks, garbage collection, virtual memory, out-of-memory kills |
+| 04-10 | **Proposed (P46, waiting for the owner):** what does the operating system do when your code reads a file or a socket? | One `readFile` and one socket read followed down through the system calls: user mode to kernel mode, file descriptors, the page cache, `fsync` and why a write is not on disk until it is flushed (Model) | System calls, file descriptors, buffering, durability |
 
 ## Module 5 — Identity and security
 
@@ -163,6 +165,7 @@ many people change it at once.
 | 06-10 | When is SQL the wrong choice? | The same data as rows, documents and key-value, with the queries each makes easy or hard (Model) | SQL vs NoSQL, CAP basics |
 | 06-11 | How does search find a word in a billion documents? | An inverted index built from a handful of documents, a query walked through it, ranking by how rare and how frequent each word is (Model, NexoraDB) | Inverted index, full-text search |
 | 06-12 | Why are analytics databases built differently? | The same table stored by rows and by columns; one report reading every row vs only the columns it needs, and compression on a column (Model, NexoraDB) | OLTP vs OLAP, columnar storage |
+| 06-13 | **Proposed (P46, waiting for the owner):** how should data be split into tables? | One wide table with repeated data; an update that changes one copy and not the other; keys and functional dependencies drawn as arrows; the table split into normal forms and the same update made safe; then when to denormalise on purpose (Model, NexoraDB) | Keys, normalisation, update anomalies, denormalisation |
 
 ## Module 7 — Speed and scale
 
@@ -212,6 +215,7 @@ how failures are found.
 | 09-09 | Who restarts your server when it crashes at night? | An orchestrator scheduling containers, health checks, restarts and scaling (Model) | Kubernetes basics, health checks, autoscaling |
 | 09-10 | How reliable is reliable enough? | A service's real success rate over a month against its target; the error budget spent by an outage; what the team does when it runs out (Model, sim) | SLIs, SLOs, error budgets |
 | 09-11 | How do teams change software safely together? | One change through code review, a feature flag that turns it on for 1% of users, then everyone, then off again when it misbehaves (Live, the Git model and the Sandbox) | Code review, feature flags, trunk-based development |
+| 09-12 | **Proposed (P46, waiting for the owner):** who answers for what your software does? | A project's dependencies checked for their licences (MIT, GPL and others) and what each lets you do; three short real cases (a data leak, an inaccessible form, a costly always-on server) weighed with a professional code of ethics (Live, the Sandbox) | Licences, professional ethics, responsibility, sustainability |
 
 ## Module 10 — Apps on devices
 
