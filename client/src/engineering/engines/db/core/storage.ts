@@ -82,18 +82,6 @@ export function tupleSize(types: SqlType[], values: Value[]): number {
   return align(off, 8)
 }
 
-export interface HeapPage {
-  /** this page's number in its relation */
-  no: number
-  /** line pointers: index slot-1; a dead row keeps its pointer (null) until the page is compacted, as in PostgreSQL */
-  rows: (Value[] | null)[]
-  sizes: number[]
-  /** bytes used: header, line pointers and tuples */
-  used: number
-}
-
-export const freeSpace = (p: HeapPage) => PAGE_SIZE - p.used
-
 // ---------------------------------------------------------------- the buffer pool
 
 export interface PageRef {
@@ -163,6 +151,11 @@ export function bufferPool(frames: number, onAccess: (e: BufferEvent) => void) {
     drop(rel: string) {
       for (const s of slots) if (s.ref?.rel === rel) Object.assign(s, { ref: null, usage: 0, dirty: false })
     },
+    /** empty every frame (after a crash) */
+    reset() {
+      for (const s of slots) Object.assign(s, { ref: null, usage: 0, dirty: false })
+      hand = 0
+    },
     stats: () => ({ hits, misses, frames, resident: slots.filter((s) => s.ref).map((s) => ({ ...s.ref!, usage: s.usage, dirty: s.dirty })) }),
   }
 }
@@ -172,66 +165,165 @@ export type BufferPool = ReturnType<typeof bufferPool>
 // ---------------------------------------------------------------- the heap
 
 /**
+  One row version, as PostgreSQL keeps it: the values, the transaction that
+  created it (xmin) and the one that ended it by updating or deleting it
+  (xmax, 0 while none has), the command ids within those transactions, and
+  for an updated row the TID of its newer version (PostgreSQL's t_ctid chain).
+*/
+export interface HeapTuple {
+  values: Value[]
+  xmin: number
+  xmax: number
+  cmin: number
+  cmax: number
+  next: Tid | null
+}
+
+export interface HeapHooks {
+  /** is this version visible to the statement running now? */
+  visible(tup: HeapTuple, rel: string, tid: Tid): boolean
+  /** does it count as a live row for statistics? */
+  live(tup: HeapTuple): boolean
+  /** a sequential scan of the whole relation begins (SSI takes a relation-level SIRead lock) */
+  onScan?(rel: string): void
+}
+
+/**
   A table's heap. Inserts go to the last page if the row fits (PostgreSQL
   uses its free space map; for a table that only grows this picks the same
-  page), else to a new page. Deleting marks the line pointer dead; the space
-  comes back only when the page is compacted (VACUUM, not modelled in stage 1).
+  page), else to a new page. An update writes a new version and marks the
+  old one ended; nothing is removed until VACUUM finds a version no
+  transaction can see any more and frees its space.
 */
-export function heap(rel: string, types: SqlType[], pool: BufferPool) {
-  const pages: HeapPage[] = []
+export function heap(rel: string, types: SqlType[], pool: BufferPool, hooks: HeapHooks) {
+  const pages: { no: number; tuples: (HeapTuple | null)[]; sizes: number[]; used: number }[] = []
 
-  function insert(values: Value[]): Tid {
+  function insert(values: Value[], xmin: number, cmin: number): Tid {
     const size = tupleSize(types, values)
     if (size + LINE_POINTER > PAGE_SIZE - PAGE_HEADER) throw new RangeError(`row is too big for a ${PAGE_SIZE}-byte page (${size} bytes)`)
-    let p = pages[pages.length - 1]
-    if (!p || freeSpace(p) < size + LINE_POINTER) {
-      p = { no: pages.length, rows: [], sizes: [], used: PAGE_HEADER }
+    // the first page with room (after VACUUM a page can take rows again)
+    let p = pages.find((x) => PAGE_SIZE - x.used >= size + LINE_POINTER)
+    if (!p) {
+      p = { no: pages.length, tuples: [], sizes: [], used: PAGE_HEADER }
       pages.push(p)
     }
     pool.write(rel, p.no)
-    p.rows.push(values)
-    p.sizes.push(size)
-    p.used += size + LINE_POINTER
-    return { page: p.no, slot: p.rows.length }
+    // reuse a free line pointer if there is one (as PostgreSQL does after pruning)
+    let slot = p.tuples.findIndex((x, i) => x === null && p!.sizes[i] === 0)
+    const tup: HeapTuple = { values, xmin, xmax: 0, cmin, cmax: 0, next: null }
+    if (slot < 0) {
+      p.tuples.push(tup)
+      p.sizes.push(size)
+      p.used += size + LINE_POINTER
+      slot = p.tuples.length - 1
+    } else {
+      p.tuples[slot] = tup
+      p.sizes[slot] = size
+      p.used += size
+    }
+    return { page: p.no, slot: slot + 1 }
   }
 
-  function get(tid: Tid): Value[] | null {
+  /** the version at a TID, whatever its visibility (reading its page) */
+  function tuple(tid: Tid): HeapTuple | null {
     const p = pages[tid.page]
     if (!p) return null
     pool.read(rel, p.no)
-    return p.rows[tid.slot - 1] ?? null
+    return p.tuples[tid.slot - 1] ?? null
   }
 
+  /** the values at a TID if that version is visible to the statement running now */
+  function get(tid: Tid): Value[] | null {
+    const t = tuple(tid)
+    return t && hooks.visible(t, rel, tid) ? t.values : null
+  }
+
+  /** end a version: the transaction that updates or deletes it becomes its xmax */
+  function end(tid: Tid, xmax: number, cmax: number, next: Tid | null = null) {
+    const p = pages[tid.page]
+    pool.write(rel, p.no)
+    const t = p.tuples[tid.slot - 1]!
+    t.xmax = xmax
+    t.cmax = cmax
+    t.next = next
+  }
+
+  /** undo an end that its transaction took back (a failed statement) */
+  function unend(tid: Tid) {
+    const t = pages[tid.page]?.tuples[tid.slot - 1]
+    if (t) {
+      t.xmax = 0
+      t.cmax = 0
+      t.next = null
+    }
+  }
+
+  /** remove a version outright (VACUUM, or undoing a failed statement's insert) */
   function remove(tid: Tid): boolean {
     const p = pages[tid.page]
-    if (!p || !p.rows[tid.slot - 1]) return false
+    if (!p || !p.tuples[tid.slot - 1]) return false
     pool.write(rel, p.no)
-    p.rows[tid.slot - 1] = null
+    p.used -= p.sizes[tid.slot - 1]
+    p.tuples[tid.slot - 1] = null
+    p.sizes[tid.slot - 1] = 0
     return true
   }
 
-  /** every live row in page order, reading each page through the pool once */
-  function* scan(): Generator<{ tid: Tid; values: Value[] }> {
+  /** put a version back at its exact TID (redo during crash recovery) */
+  function place(tid: Tid, tup: HeapTuple) {
+    while (pages.length <= tid.page) pages.push({ no: pages.length, tuples: [], sizes: [], used: PAGE_HEADER })
+    const p = pages[tid.page]
+    const size = tupleSize(types, tup.values)
+    while (p.tuples.length < tid.slot) {
+      p.tuples.push(null)
+      p.sizes.push(0)
+      p.used += LINE_POINTER
+    }
+    p.used += size - p.sizes[tid.slot - 1]
+    p.tuples[tid.slot - 1] = { ...tup, values: [...tup.values] }
+    p.sizes[tid.slot - 1] = size
+  }
+
+  /** every version visible to the statement running now, in page order, each page read once */
+  function* scan(): Generator<{ tid: Tid; values: Value[]; tuple: HeapTuple }> {
+    hooks.onScan?.(rel)
     for (const p of pages) {
       pool.read(rel, p.no)
-      for (let i = 0; i < p.rows.length; i++) {
-        const r = p.rows[i]
-        if (r) yield { tid: { page: p.no, slot: i + 1 }, values: r }
+      for (let i = 0; i < p.tuples.length; i++) {
+        const t = p.tuples[i]
+        const tid = { page: p.no, slot: i + 1 }
+        if (t && hooks.visible(t, rel, tid)) yield { tid, values: t.values, tuple: t }
       }
     }
+  }
+
+  /** every version there is, visible or not, without the buffer pool (VACUUM, checkpoints, statistics) */
+  function* all(): Generator<{ tid: Tid; tuple: HeapTuple }> {
+    for (const p of pages) for (let i = 0; i < p.tuples.length; i++) if (p.tuples[i]) yield { tid: { page: p.no, slot: i + 1 }, tuple: p.tuples[i]! }
   }
 
   return {
     rel,
     insert,
+    tuple,
     get,
+    end,
+    unend,
     remove,
+    place,
     scan,
+    all,
     /** live rows without touching the buffer pool (for statistics, which stand for what ANALYZE stored) */
-    rawRows: () => pages.flatMap((p) => p.rows.filter((r): r is Value[] => r !== null)),
+    rawRows: () => [...all()].filter((x) => hooks.live(x.tuple)).map((x) => x.tuple.values),
     pageCount: () => pages.length,
-    rowCount: () => pages.reduce((n, p) => n + p.rows.filter(Boolean).length, 0),
-    pages: () => pages.map((p) => ({ no: p.no, used: p.used, rows: p.rows.map((r, i) => ({ slot: i + 1, live: r !== null, size: p.sizes[i] })) })),
+    rowCount: () => [...all()].filter((x) => hooks.live(x.tuple)).length,
+    pages: () => pages.map((p) => ({ no: p.no, used: p.used, rows: p.tuples.map((t, i) => ({ slot: i + 1, live: t !== null && hooks.live(t), size: p.sizes[i], xmin: t?.xmin ?? 0, xmax: t?.xmax ?? 0 })) })),
+    /** a deep copy of the pages, for checkpoints */
+    copy: () => pages.map((p) => ({ no: p.no, used: p.used, sizes: [...p.sizes], tuples: p.tuples.map((t) => (t ? { ...t, values: [...t.values], next: t.next ? { ...t.next } : null } : null)) })),
+    restore(image: { no: number; used: number; sizes: number[]; tuples: (HeapTuple | null)[] }[]) {
+      pages.length = 0
+      for (const p of image) pages.push({ no: p.no, used: p.used, sizes: [...p.sizes], tuples: p.tuples.map((t) => (t ? { ...t, values: [...t.values], next: t.next ? { ...t.next } : null } : null)) })
+    },
   }
 }
 
