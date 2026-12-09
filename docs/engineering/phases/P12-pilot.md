@@ -1,0 +1,61 @@
+# P12 — The pilot lesson (owner approval required)
+
+**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
+**Pull request title:** `Engineering P12: The pilot lesson (owner approval required)`.
+
+## Goal
+
+Build lesson 02-01 to the full standard and have the owner approve the bar for every later lesson; then, to complete Release 1 (`RELEASES.md`), build lessons 00-00, 00-01, 02-02 and 02-03 to that bar.
+
+## Before you start
+
+- **Depends on:** spike S6 done (the pilot's wording matches each browser), P03 (jsrun: JavaScript with every step recorded), P04 (Sandbox: the server framework, in the browser and in Node), P05 (Nexora Browser and the lab server base), P06 (The views kit: stage, step bar, Code pane, Wire, Server, Browser window), P07 (The Why chain, time travel, two worlds and knobs), P08 (The lesson player, progress API and the course on the site), P09 ("Ask about this" and voice), P10 (The quality rig and the lesson studio), P29 (Live probes: your own connection). Check their status in `phases/README.md`; do not start until each is done.
+- **Can run at the same time as:** P11, P16, P19, P22, P30.
+- **Read first:** `README.md`, `phases/README.md`, and:
+  - `lessons/02-http/01-refresh-warning.md` (all)
+  - `LESSON-SPEC.md` (all)
+  - `PEDAGOGY.md`, `VISUALS.md`
+
+## Contracts
+
+- **Provides:**
+  - The shop app (used by later lessons)
+  - Lesson 02-01, published
+- **Uses:**
+  - every engine and view it needs
+
+Where a provider is not built yet, build against a fake that follows `CONTRACTS.md`.
+
+## Files
+
+- `content/engineering/apps/shop/` (server files, `pages.js`, `catalog.js`, tests)
+- `content/engineering/02-http/01-refresh-warning/`
+- the lab copy of the shop for the real-browser step
+
+## Steps
+
+1. Build the shop: cart, orders, pay, the PRG and idempotency-key versions, the network-drop knob.
+2. Build the lesson from the pilot document; resolve its review notes (S6 wording, RFC sections, draft status, the real AI check generated with a free model).
+3. Pass every gate in `LESSON-SPEC.md` §8.
+4. The owner tries it on the website, on a phone and in the desktop app.
+5. After approval: write the outlines of 00-00, 00-01, 02-02 and 02-03 into `docs/engineering/modules/00.md` and `02.md` (the module procedure, for these lessons only), then build them through every gate.
+
+## Tests and checks
+
+- All of `LESSON-SPEC.md` §8, for each of the four lessons.
+- Always: `npm test`, `cd client && npx tsc -b`, `cd client && npx vite build`, `npm run engineering:check` (from P02 on), `node scripts/engineering/check-plan.mjs`, and the site crawl when pages changed.
+
+## Done when
+
+- The owner approves the bar, or their changes are written into `LESSON-SPEC.md` and applied before anything else.
+- Lessons 00-00, 00-01, 02-01, 02-02 and 02-03 are published (Release 1).
+
+## Out of scope
+
+- Other lessons.
+
+## Hand-off
+
+- Record any change to the bar in `LESSON-SPEC.md`.
+- Set this phase to done in the status table in `phases/README.md`, with the pull request link.
+- Write any new risk or finding into `RISKS.md`; change the plan files first if the plan must change.

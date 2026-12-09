@@ -1,0 +1,294 @@
+# Nexora Engineering — how a lesson is written
+
+The exact format, the writing standard, translation, the authoring workflow,
+and the gates every lesson passes before it is published. `lessons/02-http/01-refresh-warning.md`
+is the worked example; when this file and the example disagree, this file
+wins and the example is fixed.
+
+## 1. The standard of explanation
+
+**Complete, never cut short. Clear, never cluttered.**
+
+A lesson explains its topic fully. By its end, the learner knows:
+
+- **what happens**: every step of the mechanism, in order, with nothing
+  skipped;
+- **why it was designed that way**: the problem it solves, and what would go
+  wrong without it;
+- **every term**, defined the first time it appears (and in the shared
+  glossary);
+- **the edge cases and the limits**: where the rule stops applying;
+- **the common mistakes and misconceptions**, named and corrected;
+- **the trade-offs**: what each choice costs;
+- **the source**: the standard or official documentation, cited at the point
+  of use;
+- **how it is asked in interviews**, with a complete model answer.
+
+How the completeness stays easy to read:
+
+- **One idea per section**, each with its own heading, its picture next to
+  it, and short paragraphs.
+- **Plain words first, the exact term second**: "the browser asks again
+  before resending (this is called a *non-idempotent* request)".
+- **The view does the showing; the text does the explaining.** Text never
+  describes in words what the learner can see; it explains why.
+- **"In depth" sections** carry the extra detail an expert would add (rare
+  cases, history, exact wording of the standard). They are part of the lesson
+  and are written fully, but folded, so the main line stays easy to follow.
+  The checks may draw on them; the interview drill may too.
+- **No filler**: no "In this lesson we will…", no repeated summaries, no
+  jokes, no emoji.
+
+## 2. The parts of a lesson
+
+| Part | Purpose | Contents |
+|---|---|---|
+| **Question** | Why this matters | The real situation, in one or two sentences, and what the learner will be able to explain by the end |
+| **Explore** | See it | The live view; the learner drives it (send, change, run); short guidance on what to try |
+| **Predict** (2–4, placed inside Explore and Explain) | Commit before seeing | A question with options or a value; the view then shows the truth; a short "why" for every option, right or wrong |
+| **Explain** (several sections) | Understand it | The complete explanation, section by section, each tied to the view; the code walked line by line |
+| **In depth** (folded sections) | The expert's detail | As in §1 |
+| **Break it** | See the failure | One real mistake made on purpose, its result watched, then fixed |
+| **Be the system** (at least one lesson per module) | Learn by playing a part | The learner takes the place of one component (server, resolver, balancer, database) while the rest runs; their choices drive the real engines (`FEATURES.md` B15) |
+| **AI check** | Trust, but verify | An AI-written answer or code on this topic with a real, typical mistake; the learner finds it; the engine proves it by running it; the corrected version and the prompt that would have avoided it (`FEATURES.md`, Part C) |
+| **Mistakes** | Unlearn the wrong ideas | The common misconceptions, each stated and corrected |
+| **Check** | Prove it | 5–8 questions about what was seen and explained, each with the reason for every option; written with parameters so each learner gets a seeded variant, every variant checked automatically (`VALUE.md` V2) |
+| **Interview drill** | Say it | The real interview questions; the learner answers in their own words (Explain-back), then sees a complete model answer |
+| **Sources** | Trust it | The standards and documents used, with section numbers |
+
+**Expert form.** Learners who passed the module's placement check get each
+lesson with the worked steps folded (`PEDAGOGY.md` §4); predictions, Break
+it, AI check, check and drill stay. No extra writing is needed: the player
+folds the Explain sections marked `worked` in `lesson.json`.
+
+A lesson is done (`BLUEPRINT.md`, rule 8) when the learner has made every
+prediction, answered the AI check and the check, and given an Explain-back
+answer to at least one drill question.
+
+## 3. Files
+
+```
+content/engineering/<module>/<lesson>/
+  lesson.json        the structure: no prose, the same in every language
+  en.md              the English text
+  hi.md, …           other languages, added later (same block ids)
+  code/<file>.js     the lesson's code (comments in it are message ids, see §5)
+  scenes.ts          scripts that drive the views (no prose)
+```
+
+### `lesson.json`
+
+Plain JSON (the comments below explain the fields here only; the real file
+has none, and its schema is `scripts/engineering/lesson.schema.json`).
+
+```jsonc
+{
+  "id": "02-01",
+  "slug": "refresh-warning",
+  "module": "02-http",
+  "version": 1,                         // raised when the lesson changes meaningfully
+  "verified": "2026-12-20",             // the last date every fact was checked against its source
+  "minutes": 25,                       // honest estimate including Explore
+  "labels": ["live"],                  // live | recorded | model
+  "engines": { "sandbox": "1.0", "browser": "1.0" },   // engine versions this lesson was verified with (RISKS.md R22)
+  "code": ["code/server.js", "code/server-prg.js", "code/server-key.js"],   // walked line by line
+  "support": ["code/pages.js", "code/catalog.js"],   // part of the app, shown in the Project map, one line of purpose each
+  "steps": [
+    { "id": "question", "kind": "question" },
+    { "id": "explore-1", "kind": "explore", "scene": "sendBoth" },
+    { "id": "predict-1", "kind": "predict", "scene": "refreshBoth",
+      "options": ["a", "b", "c", "d"], "answer": "b" },
+    …
+  ],
+  "check": [ { "id": "c1", "options": ["a","b","c","d"], "answer": "c" }, … ],
+  "drill": ["d1", "d2", "d3"],
+  "sources": [ { "id": "rfc9110-9.2.1", "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1" } ],
+  "glossary": ["safe-method", "idempotent", "prg"],
+  "misconceptions": {                // wrong option → what it reveals (FEATURES.md, B5)
+    "predict-1.a": "refresh-repeats-get-with-warning",
+    "predict-2.a": "get-may-change-data"
+  },
+  "params": {                         // seeded variants (VALUE.md V2): each learner gets values from these ranges
+    "price": { "int": [99, 999] },
+    "item": { "oneOf": ["book", "pen", "lamp"] }
+  },
+  "knobs": [                          // what-if knobs (FEATURES.md, B3)
+    { "id": "networkDrop", "type": "toggle" },
+    { "id": "idempotencyKey", "type": "toggle" }
+  ]
+}
+```
+
+### The language file (`en.md`)
+
+Plain Markdown, split into blocks by **block markers**. Every marker's id
+must exist in `lesson.json` (or the shared glossary), and every language file
+has exactly the same markers:
+
+```md
+@@ question
+Text…
+
+@@ predict-1
+Which refresh makes the browser ask first?
+
+@@ predict-1.a
+Both of them.
+@@ predict-1.a.why
+Why this is wrong…
+
+@@ line server.js:4
+What line 4 does, and why.
+
+@@ label scene.refreshBoth.warning
+Resend?
+```
+
+Block kinds:
+
+- every id in `lesson.json`: its steps (including `ai-check`, `mistakes`,
+  `check`, `drill`, `sources`), its check questions (`c1`…), and for each
+  question or prediction `<id>.<option>` and `<id>.<option>.why`;
+- `ai-check.answer` and `ai-check.prompt`;
+- `line <file>:<n>`: one line of a code file;
+- `file <name>`: the purpose of a support file, in one line;
+- `label <key>`: words shown inside a view;
+- `indepth <id>`: a folded "In depth" section;
+- `drill <id>` and `drill <id>.model`;
+- `source <id>`: the citation text.
+
+## 4. Writing rules (all languages)
+
+- Address the learner as "you". Present tense. Active voice.
+- Define a term before using it; link it to the glossary the first time.
+- Numbers come from the views or the sources, never invented. Timings shown
+  as examples say they are examples.
+- Cite at the point of use: "(RFC 9110, §9.2.2)".
+- Quote a standard's exact words where the wording matters (a definition),
+  in quotation marks, with its section (allowed with attribution, `RISKS.md`
+  R19); explain everything else in our own words.
+- Code in lessons is ours and short; every line has a `line` block. The one
+  exception is the AI check, which shows an AI model's code unchanged and
+  labelled.
+- The site's interface style applies: sentence case, no tracked capitals.
+
+## 5. Translation (built in from the first lesson)
+
+Everything a learner reads is in language files. **Nothing a learner reads is
+written in code, scenes or engines.**
+
+- **Lesson text:** one file per language per lesson (`en.md`, later `hi.md`,
+  `ta.md` and so on), with the same block markers. A block missing in a
+  language falls back to English, block by block, and the page says so.
+- **Interface words** (buttons, view labels shared by many lessons, the lesson
+  player): `client/src/engineering/i18n/<lang>.json`, as ICU messages, read
+  through one function, `t(id, values)`, backed by **intl-messageformat**
+  (FormatJS; BSD-3-Clause; pinned). ICU is the format professional
+  translation tools read.
+- **Numbers, times and sizes** use the browser's `Intl` formatters (no
+  hand-made formatting).
+- **Code comments** in lesson code are written as `// @msg comment.order-id`
+  and shown in the learner's language; the code itself stays as written.
+- **Layout** uses CSS logical properties (`margin-inline-start`, not
+  `margin-left`), so right-to-left scripts work later without changes.
+- **Views** take label ids, and size boxes from the translated text (Motion
+  measures text), so longer words in other languages don't overflow.
+- **"Ask about this"** answers in the learner's chosen language (Guru already
+  does English, Hindi and Hinglish).
+- The language list: `content/engineering/languages.json` (English to start).
+- **Working with translators:** `scripts/engineering/i18n-xliff.mjs` exports
+  every block of a lesson (and the interface words) to XLIFF 2.0 with the
+  English source, its block id and a note on where it appears, and imports
+  the translated file back into `<lang>.md`, checking that every block and
+  every message placeholder survived. Professional translation tools,
+  including Weblate, read XLIFF 2.0.
+
+## 6. The checker: `npm run engineering:check`
+
+Fails the build when any of these is false:
+
+1. `lesson.json` matches its schema; ids are unique; every step kind is
+   known; every `scene` exists in `scenes.ts`.
+2. Every language file has exactly the block markers of `lesson.json` (and
+   English has all of them).
+3. Every non-blank line of every `code` file has a `line` block in English,
+   unless the same line appears in an earlier code file of the lesson and is
+   already explained there (the checker matches the text). Every `support`
+   file has a `file <name>` block: one line saying what it is for.
+4. Every prediction and check option has a `.why` block.
+5. Every drill question has a model answer.
+6. Every source id is cited at least once and has a URL; every citation in
+   the text points at a listed source.
+7. Every glossary term used exists in `content/engineering/glossary/<lang>.json`.
+8. No view, scene or engine file contains learner-facing literal text (a lint
+   rule: string literals in `views/`, `engines/` and `scenes.ts` that reach
+   the screen must be message ids).
+9. Originality: the English text shares no run of 12 or more words with the
+   cited sources' text, which the checker fetches into a local, git-ignored
+   cache (`.cache/engineering-sources/`) for this check only.
+10. Every wrong prediction option names the misconception it reveals (for the
+   misconception map), and every misconception id exists in
+   `content/engineering/misconceptions/en.json` (each with a one-line
+   statement of the wrong idea, translated like the glossary).
+11. No pre-rendered media in `content/engineering/` (video, GIF, Lottie,
+   animated SVG): every picture is computed live (`PRESENTATION.md` §1).
+12. Picture first (`VISUALS.md` §7): every step names a scene with at least
+   one view; no step's highlighted code slice is longer than 12 lines (6 in
+   Module 15), though the whole file stays in the Code pane;
+   every code line shown is linked to the part of the picture it changes.
+
+## 7. The authoring workflow (how each lesson is made)
+
+1. **Outline**: the module's outline file (`docs/engineering/modules/<n>.md`)
+   fixes the lesson's sections, predictions, break-it step, AI check and drill
+   questions. Approved before writing.
+2. **Draft**: an agent writes `lesson.json`, `en.md`, the code and the scenes
+   from the outline, this file and the pilot.
+3. **Machine gates**: `engineering:check`, the engine tests, the Playwright
+   run. Nothing goes to people until these pass.
+4. **Completeness and correctness review**: a reviewer from a different model
+   family, against §1 and the sources, listing every gap; the draft is fixed
+   until the list is empty. **Reviewers are calibrated** (`PREMORTEM.md`
+   F2): before reviewing, each reviews a copy of the approved pilot with
+   planted defects (a wrong fact, a missing step, a misleading option, an
+   unexplained line) and must find them all, again every ten reviews with
+   new plants. A reviewer who misses a plant doesn't review until they pass.
+5. **Human expert review, per module**: before a module is published, a
+   working engineer or teacher the owner trusts reads the whole module (its
+   outline, lessons, checks and detective case) against §1 and the sources,
+   and lists anything wrong or unclear; everything on the list is fixed or
+   answered. AI drafts and AI reviewers are never the last word on facts.
+   If no expert is available yet, the module may be published, marked
+   "expert review pending" on its page, and reviewed before the next
+   release.
+6. **Owner spot-check**: the owner tries any lesson they choose; their notes
+   change this file when they change the bar.
+7. **Publish**, with `verified` set to the day the facts were checked.
+
+## 8. The quality gates (a lesson is published only when all pass)
+
+- [ ] `engineering:check` passes.
+- [ ] Every engine test for its engines passes.
+- [ ] **Completeness review**: a second reviewer (a different model family,
+      as Hive's rule says, or the owner) ticks the list in §1 against the
+      text: every step of the mechanism, every term, the why, edge cases,
+      mistakes, trade-offs, sources, drill.
+- [ ] **Correctness review**: every technical claim checked against its
+      source.
+- [ ] The Playwright lesson test (`scripts/engineering/e2e/`) plays the lesson
+      start to finish: every step, every prediction, the check, the drill,
+      in light, dark, at 360 px and with reduced motion; 0 console errors;
+      0 axe violations.
+- [ ] Every view passes `VISUALS.md` §6: geometry, mid-transition and
+      stability tests, approved screenshots, smoothness on the phone profile.
+- [ ] **Picture first** (`VISUALS.md` §7): the lesson can be followed from
+      its pictures alone with the Code pane closed; every part is drawn
+      with its designed illustration, never a plain box.
+- [ ] Every view's step list reads the whole lesson's events in order, and
+      the phone layout works at 360 px without sideways scrolling.
+- [ ] Speed: views pause off screen; the lesson's first view is interactive
+      within 2 seconds on a mid-range phone profile; heavy engines load only
+      when the lesson opens.
+- [ ] "Ask about this" tests: questions about each step get answers that
+      mention what is on screen and never reveal a check answer.
+- [ ] The owner has tried the pilot lesson and approved the bar (once).
