@@ -1,6 +1,6 @@
 # P28 — Design prototype: the look, approved before it is built
 
-**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p28-design-prototype-<timestamp>`.
+**Status:** done (the owner approved the prototypes on 2026-12-09; the spec is `../design/README.md`; the student interviews and usability check still wait for the owner). **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p28-design-prototype-<timestamp>`.
 **Pull request title:** `Engineering P28: Design prototype: the look, approved before it is built`.
 
 ## Goal
