@@ -42,7 +42,7 @@ export function serverStages(events: readonly EngineEvent[], t: Translator): { k
   const order = (k: string) => (k === 'in' ? 0 : k.startsWith('mw:') ? 1 : k === 'route' ? 2 : k === 'handler' ? 3 : 4)
   keys.sort((a, b) => order(a) - order(b) || keys.indexOf(a) - keys.indexOf(b))
   const names = keys.map((k) =>
-    k === 'in' ? t('eng.view.server.in') : k === 'route' ? t('eng.view.server.route') : k === 'handler' ? t('eng.view.server.handler') : k.startsWith('db:') ? t('eng.view.server.store', { store: k.slice(3) }) : k.slice(3),
+    k === 'in' ? t('eng.ui.server.in') : k === 'route' ? t('eng.ui.server.route') : k === 'handler' ? t('eng.ui.server.handler') : k.startsWith('db:') ? t('eng.ui.server.store', { store: k.slice(3) }) : k.slice(3),
   )
   return { keys, names }
 }
@@ -56,11 +56,11 @@ export function serverFrames(events: readonly EngineEvent[], steps: readonly Ste
   const m = motion({ id: 'eng-server', eyebrow: '', title: '' })
   if (!keys.length) {
     // A run with no server work: an empty server, still drawn (the empty state).
-    m.pipeline('server', [t('eng.view.server.in')], { ends: [t('eng.view.server.waiting'), t('eng.view.server.answered')], ids: [stageId('in')] })
+    m.pipeline('server', [t('eng.ui.server.in')], { ends: [t('eng.ui.server.waiting'), t('eng.ui.server.answered')], ids: [stageId('in')] })
     steps.forEach((_, k) => m.step(String(k)))
     return m.done().frames
   }
-  const p: PipelineApi = m.pipeline('server', names, { ends: [t('eng.view.server.waiting'), t('eng.view.server.answered')], ids: keys.map(stageId) })
+  const p: PipelineApi = m.pipeline('server', names, { ends: [t('eng.ui.server.waiting'), t('eng.ui.server.answered')], ids: keys.map(stageId) })
   const answered: string[] = []
   const failed = new Set<string>()
   let current: string | null = null

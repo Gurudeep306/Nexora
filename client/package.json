@@ -59,6 +59,7 @@
     "@gsap/react": "^2.1.2",
     "@heroicons/react": "^2.2.0",
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "@lezer/highlight": "1.2.5",
     "@met4citizen/talkinghead": "1.8.2",
     "@monaco-editor/react": "^4.7.0",
     "@number-flow/react": "0.6.2",

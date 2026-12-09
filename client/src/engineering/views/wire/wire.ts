@@ -39,7 +39,7 @@ export function wireMessages(events: readonly EngineEvent[], t: Translator): { a
   const hasBrowser = events.some((e) => e.kind === 'http.send' || e.kind === 'cache.hit')
   const msgs: Msg[] = []
   const actors: string[] = [BROWSER]
-  const names: Record<string, string> = { [BROWSER]: t('eng.ui.view.browser'), [CACHE]: t('eng.view.wire.cache') }
+  const names: Record<string, string> = { [BROWSER]: t('eng.ui.view.browser'), [CACHE]: t('eng.ui.wire.cache') }
   const site = (url: string) => {
     const h = hostOf(url) || t('eng.ui.view.server')
     if (!actors.includes(h)) actors.push(h)
@@ -72,7 +72,7 @@ export function wireMessages(events: readonly EngineEvent[], t: Translator): { a
           blocked,
         })
       } else if (e.kind === 'cache.hit') {
-        msgs.push({ seq: e.seq, from: CACHE, to: BROWSER, text: t('eng.view.wire.from-cache'), rest: 'done', request: false })
+        msgs.push({ seq: e.seq, from: CACHE, to: BROWSER, text: t('eng.ui.wire.from-cache'), rest: 'done', request: false })
       }
     } else if (e.kind === 'http.request') {
       msgs.push({ seq: e.seq, from: BROWSER, to: site(String(d.url ?? '')), text: `${d.method} ${d.path}`, rest: 'base', request: true })
