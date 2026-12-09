@@ -273,7 +273,7 @@
   min-height: 150px;
   align-content: start;
 }
-.ev-win-page h4 {
+.ev-win-title {
   font-size: 16px;
   font-weight: 600;
   color: var(--color-text-primary);
@@ -348,7 +348,7 @@
   align-content: start;
   min-width: 0;
 }
-.ev-panel h5 {
+.ev-panel-title {
   font-size: 13px;
   font-weight: 600;
   color: var(--color-text-secondary);
@@ -376,6 +376,10 @@
 .ev-item small {
   font-size: 12px;
   color: var(--color-text-muted);
+}
+/* On the lit (accent-tinted) row the quiet caption steps up one ink, to keep 4.5:1. */
+.ev-stage [data-now='true'] small {
+  color: var(--color-text-secondary);
 }
 .ev-item[data-now='true'] {
   background-color: color-mix(in oklch, var(--color-accent-brand) 12%, transparent);
@@ -527,6 +531,10 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: 12px;
+}
+.ev-scroll:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
 }
 .ev-stage[data-showcase='true'] .ev-scroll {
   max-height: none;

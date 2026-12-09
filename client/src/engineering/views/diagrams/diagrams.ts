@@ -20,6 +20,11 @@ import type { Frame, Tone } from '../../../motion/model.ts'
 import { motion } from '../../../motion/record.ts'
 import type { PartKind, PartLoad } from '../../../motion/parts.tsx'
 import type { Translator } from '../../i18n/t.ts'
+import { STATES } from '../grammar.ts'
+
+/** The one visual grammar's tones (grammar.ts): the current item, a finished one, a resting one. */
+const NOW = STATES.current.tone
+const DONE = STATES.done.tone
 
 export interface Diagram {
   frames: Frame[]
@@ -58,7 +63,7 @@ export function stateMachine(spec: StateSpec): Diagram {
   spec.moves.forEach((mv, i) => m.link(edge(i), mv.from, mv.to, { directed: true, label: mv.event }))
   g.startAt(spec.start)
   const titles: string[] = []
-  m.mark(spec.start, 'active')
+  m.mark(spec.start, NOW)
   m.step(spec.startTitle)
   titles.push(spec.startTitle)
   let last: number | null = null
@@ -66,8 +71,8 @@ export function stateMachine(spec: StateSpec): Diagram {
     const mv = spec.moves[r.move]
     if (last !== null) m.links[edge(last)].tone = 'muted'
     m.mark(mv.from, null)
-    m.mark(mv.to, 'active')
-    m.links[edge(r.move)].tone = 'active'
+    m.mark(mv.to, NOW)
+    m.links[edge(r.move)].tone = NOW
     last = r.move
     m.step(r.title)
     titles.push(r.title)
@@ -94,8 +99,8 @@ export function timeline(spec: TimelineSpec): Diagram {
   const titles: string[] = []
   const ids: string[] = []
   for (const b of spec.bars) {
-    for (const id of ids) m.mark(id, 'done')
-    const id = tl.bar(b.label, b.start, b.end, { lane: b.lane, tone: 'active' })
+    for (const id of ids) m.mark(id, DONE)
+    const id = tl.bar(b.label, b.start, b.end, { lane: b.lane, tone: NOW })
     ids.push(id)
     tl.clock(b.end)
     m.step(b.title)
@@ -133,13 +138,13 @@ export function layers(spec: StackSpec): Diagram {
   packet.s.textMode = 'wrap'
   const titles: string[] = []
   spec.layers.forEach((l, i) => {
-    if (i) m.mark(ids[i - 1], 'done')
-    m.mark(ids[i], 'active')
+    if (i) m.mark(ids[i - 1], DONE)
+    m.mark(ids[i], NOW)
     packet.push(l.wrap)
     m.step(l.title)
     titles.push(l.title)
   })
-  m.mark(ids[spec.layers.length - 1], 'done')
+  m.mark(ids[spec.layers.length - 1], DONE)
   m.step(spec.wireTitle)
   titles.push(spec.wireTitle)
   return { frames: m.done().frames, titles }
@@ -165,7 +170,7 @@ export function systemMap(spec: SystemSpec): Diagram {
   for (const st of spec.steps) {
     for (const p of spec.parts) sys.load(p.id, st.loads?.[p.id] ?? 'idle')
     for (const [a, b] of spec.links) sys.flow(a, b, null)
-    for (const [a, b, tone] of st.flows ?? []) sys.flow(a, b, tone ?? 'active')
+    for (const [a, b, tone] of st.flows ?? []) sys.flow(a, b, tone ?? NOW)
     m.step(st.title)
     titles.push(st.title)
   }

@@ -60,7 +60,7 @@ export function BrowserWindow({ events, steps, step, selected, onSelect, lang }:
             </p>
           ) : page ? (
             <>
-              <h4>{page.title || t('eng.ui.browser.untitled')}</h4>
+              <p className="ev-win-title">{page.title || t('eng.ui.browser.untitled')}</p>
               <span className="ev-chip" data-tone={TONE[outcomeOf(page.status)]}>
                 {outcomeOf(page.status) === 'error' ? <TriangleAlert aria-hidden="true" /> : <Check aria-hidden="true" />}
                 {statusText(page.status)}
@@ -88,11 +88,11 @@ export function BrowserWindow({ events, steps, step, selected, onSelect, lang }:
         </div>
       </div>
       <div className="ev-panels">
-        <section className="ev-panel" aria-label={t('eng.ui.browser.history')}>
-          <h5 className="flex items-center gap-1.5">
+        <div className="ev-panel" role="group" aria-label={t('eng.ui.browser.history')}>
+          <p className="ev-panel-title flex items-center gap-1.5">
             <History className="size-3.5" aria-hidden="true" />
             {t('eng.ui.browser.history')}
-          </h5>
+          </p>
           {st.history.length ? (
             <ol className="grid gap-1">
               {st.history.map((h, i) => (
@@ -107,12 +107,12 @@ export function BrowserWindow({ events, steps, step, selected, onSelect, lang }:
           ) : (
             <p className="ev-empty">{t('eng.ui.browser.history-empty')}</p>
           )}
-        </section>
-        <section className="ev-panel" aria-label={t('eng.ui.browser.cookies')}>
-          <h5 className="flex items-center gap-1.5">
+        </div>
+        <div className="ev-panel" role="group" aria-label={t('eng.ui.browser.cookies')}>
+          <p className="ev-panel-title flex items-center gap-1.5">
             <Cookie className="size-3.5" aria-hidden="true" />
             {t('eng.ui.browser.cookies')}
-          </h5>
+          </p>
           {st.cookies.length || st.refused.length ? (
             <ul>
               {st.cookies.map((c) =>
@@ -141,12 +141,12 @@ export function BrowserWindow({ events, steps, step, selected, onSelect, lang }:
           ) : (
             <p className="ev-empty">{t('eng.ui.browser.cookies-empty')}</p>
           )}
-        </section>
-        <section className="ev-panel" aria-label={t('eng.ui.browser.cache')}>
-          <h5 className="flex items-center gap-1.5">
+        </div>
+        <div className="ev-panel" role="group" aria-label={t('eng.ui.browser.cache')}>
+          <p className="ev-panel-title flex items-center gap-1.5">
             <Database className="size-3.5" aria-hidden="true" />
             {t('eng.ui.browser.cache')}
-          </h5>
+          </p>
           {st.cache.length ? (
             <ul>
               {st.cache.map((c) =>
@@ -165,12 +165,12 @@ export function BrowserWindow({ events, steps, step, selected, onSelect, lang }:
           ) : (
             <p className="ev-empty">{t('eng.ui.browser.cache-empty')}</p>
           )}
-        </section>
-        <section className="ev-panel" aria-label={t('eng.ui.browser.requests')}>
-          <h5 className="flex items-center gap-1.5">
+        </div>
+        <div className="ev-panel" role="group" aria-label={t('eng.ui.browser.requests')}>
+          <p className="ev-panel-title flex items-center gap-1.5">
             <Send className="size-3.5" aria-hidden="true" />
             {t('eng.ui.browser.requests')}
-          </h5>
+          </p>
           {st.fetches.length ? (
             <ul>
               {st.fetches.map((f) =>
@@ -203,7 +203,7 @@ export function BrowserWindow({ events, steps, step, selected, onSelect, lang }:
           ) : (
             <p className="ev-empty">{t('eng.ui.browser.requests-empty')}</p>
           )}
-        </section>
+        </div>
       </div>
     </div>
   )

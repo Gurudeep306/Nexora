@@ -36,10 +36,13 @@ const pilot = pilotRun as unknown as Run
 const busy = busyRun as unknown as Run
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
 const SECTIONS = ['stage', 'states', 'parts', 'diagrams'] as const
+/** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
+const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
 
 /** Light and dark side by side (or one, with ?mode=): the theme's attributes scoped to each panel. */
-function Modes({ children, only }: { children: (mode: 'light' | 'dark') => ReactNode; only: 'light' | 'dark' | null }) {
+/** Light and dark side by side; each panel gets `label · mode` so every stage on the page has its own name. */
+function Modes({ children, only, label }: { children: (label: string) => ReactNode; only: 'light' | 'dark' | null; label: string }) {
   const { look } = useTheme()
   const t = translator('en')
   const modes = only ? [only] : (['light', 'dark'] as const)
@@ -48,7 +51,7 @@ function Modes({ children, only }: { children: (mode: 'light' | 'dark') => React
       {modes.map((mode) => (
         <div key={mode} className="eg-mode" {...lookAttributes(look, mode)}>
           <p className="eg-mode-name">{t(`eng.ui.gallery.${mode}`)}</p>
-          {children(mode)}
+          {children(`${label} · ${t(`eng.ui.gallery.${mode}`)}`)}
         </div>
       ))}
     </div>
@@ -70,16 +73,16 @@ function StageSection({ only }: { only: 'light' | 'dark' | null }) {
   return (
     <>
       <Case title={t('eng.ui.gallery.wide')}>
-        <Modes only={only}>{() => <Stage {...common} views={VIEWS} lang="en" layout="wide" initialStep={1} />}</Modes>
+        <Modes only={only} label={t('eng.ui.gallery.wide')}>{(label) => <Stage label={label} {...common} views={VIEWS} lang="en" layout={WIDE} initialStep={1} />}</Modes>
       </Case>
       <Case title={t('eng.ui.gallery.phone')} phone>
-        <Modes only={only}>{() => <Stage {...common} views={VIEWS} lang="en" layout="phone" initialStep={1} />}</Modes>
+        <Modes only={only} label={t('eng.ui.gallery.phone')}>{(label) => <Stage label={label} {...common} views={VIEWS} lang="en" layout="phone" initialStep={1} />}</Modes>
       </Case>
       <Case title={t('eng.ui.gallery.pseudo')}>
-        <Modes only={only}>{() => <Stage {...common} views={VIEWS} lang="pseudo" layout="wide" initialStep={4} />}</Modes>
+        <Modes only={only} label={t('eng.ui.gallery.pseudo')}>{(label) => <Stage label={label} {...common} views={VIEWS} lang="pseudo" layout={WIDE} initialStep={4} />}</Modes>
       </Case>
       <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
-        <Modes only={only}>{() => <Stage {...common} views={VIEWS} lang="pseudo" layout="phone" initialStep={4} />}</Modes>
+        <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} {...common} views={VIEWS} lang="pseudo" layout="phone" initialStep={4} />}</Modes>
       </Case>
     </>
   )
@@ -87,23 +90,23 @@ function StageSection({ only }: { only: 'light' | 'dark' | null }) {
 
 function StatesSection({ only }: { only: 'light' | 'dark' | null }) {
   const t = translator('en')
-  const common = { provenance: 'Recorded' as const, files: pilot.files, file: 'server.js', lang: 'en', layout: 'wide' as const }
+  const common = { provenance: 'Recorded' as const, files: pilot.files, file: 'server.js', lang: 'en', layout: WIDE }
   return (
     <>
       <Case title={t('eng.ui.gallery.empty')}>
-        <Modes only={only}>{() => <Stage {...common} events={[]} steps={[]} views={['wire', 'server']} />}</Modes>
+        <Modes only={only} label={t('eng.ui.gallery.empty')}>{(label) => <Stage label={label} {...common} events={[]} steps={[]} views={['wire', 'server']} />}</Modes>
       </Case>
       <Case title={t('eng.ui.gallery.busy')}>
-        <Modes only={only}>{() => <Stage {...common} events={busy.events} steps={busy.steps} views={['wire', 'server']} initialStep={1} />}</Modes>
+        <Modes only={only} label={t('eng.ui.gallery.busy')}>{(label) => <Stage label={label} {...common} events={busy.events} steps={busy.steps} views={['wire', 'server']} initialStep={1} />}</Modes>
       </Case>
       <Case title={t('eng.ui.gallery.blocked')}>
-        <Modes only={only}>{() => <Stage {...common} events={pilot.events} steps={pilot.steps} views={['wire', 'browser']} initialStep={7} />}</Modes>
+        <Modes only={only} label={t('eng.ui.gallery.blocked')}>{(label) => <Stage label={label} {...common} events={pilot.events} steps={pilot.steps} views={['wire', 'browser']} initialStep={7} />}</Modes>
       </Case>
       <Case title={t('eng.ui.gallery.error')}>
-        <Modes only={only}>{() => <Stage {...common} events={pilot.events} steps={pilot.steps} views={['server', 'code']} initialStep={8} />}</Modes>
+        <Modes only={only} label={t('eng.ui.gallery.error')}>{(label) => <Stage label={label} {...common} events={pilot.events} steps={pilot.steps} views={['server', 'code']} initialStep={8} />}</Modes>
       </Case>
       <Case title={`${t('eng.ui.gallery.busy')} · ${t('eng.ui.gallery.phone')}`} phone>
-        <Modes only={only}>{() => <Stage {...common} layout="phone" events={busy.events} steps={busy.steps} views={['server', 'wire']} initialStep={1} />}</Modes>
+        <Modes only={only} label={`${t('eng.ui.gallery.busy')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} {...common} layout="phone" events={busy.events} steps={busy.steps} views={['server', 'wire']} initialStep={1} />}</Modes>
       </Case>
     </>
   )
@@ -112,8 +115,10 @@ function StatesSection({ only }: { only: 'light' | 'dark' | null }) {
 function PartsSection({ only }: { only: 'light' | 'dark' | null }) {
   const t = translator('en')
   return (
-    <Modes only={only}>
-      {() => (
+    <Modes only={only} label={t('eng.ui.gallery.parts')}>
+      {(label) => (
+        // The table can scroll sideways on a phone, so its box takes focus and has a name.
+        <div className="eg-parts-box" tabIndex={0} role="region" aria-label={label}>
         <table className="eg-parts">
           <thead>
             <tr>
@@ -138,6 +143,7 @@ function PartsSection({ only }: { only: 'light' | 'dark' | null }) {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </Modes>
   )
@@ -156,17 +162,17 @@ function DiagramsSection({ only }: { only: 'light' | 'dark' | null }) {
         if (kind === 'sequence')
           return (
             <Case key={kind} title={name}>
-              <Modes only={only}>{() => <Stage events={pilot.events} steps={pilot.steps} views={['wire']} provenance="Recorded" lang="en" layout="wide" initialStep={4} label={name} />}</Modes>
+              <Modes only={only} label={name}>{(label) => <Stage label={label} events={pilot.events} steps={pilot.steps} views={['wire']} provenance="Recorded" lang="en" layout={WIDE} initialStep={4} />}</Modes>
             </Case>
           )
         const last = built.en[kind].frames.length - 1
         return (
           <div key={kind} className="eg-section">
             <Case title={name}>
-              <Modes only={only}>{() => <DiagramStage diagram={built.en[kind]} narrow={built.enNarrow[kind]} lang="en" label={name} initialStep={last} />}</Modes>
+              <Modes only={only} label={name}>{(label) => <DiagramStage label={label} diagram={built.en[kind]} narrow={built.enNarrow[kind]} lang="en" initialStep={last} />}</Modes>
             </Case>
             <Case title={`${name} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
-              <Modes only={only}>{() => <DiagramStage diagram={built.pseudo[kind]} narrow={built.pseudoNarrow[kind]} lang="pseudo" label={`${name} · ${t('eng.ui.gallery.pseudo')}`} initialStep={last} />}</Modes>
+              <Modes only={only} label={`${name} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <DiagramStage label={label} diagram={built.pseudo[kind]} narrow={built.pseudoNarrow[kind]} lang="pseudo" initialStep={last} />}</Modes>
             </Case>
           </div>
         )

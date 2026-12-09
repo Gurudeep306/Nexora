@@ -65,7 +65,7 @@ export function codeEditor(parent: HTMLElement, o: CodeEditorOptions): CodeEdito
         syntaxHighlighting(classHighlighter),
         marks,
         ro.of([EditorState.readOnly.of(o.readOnly), EditorView.editable.of(true)]),
-        EditorView.contentAttributes.of({ 'aria-label': o.label }),
+        EditorView.contentAttributes.of({ 'aria-label': o.label, tabindex: '0' }),
         keymap.of([
           {
             key: 'Enter',

@@ -230,6 +230,8 @@ export interface Metrics {
   notes?: Record<string, boolean>
   /** Grids: the widest gap between cells any frame of the run needs (for its arrows and their labels). */
   gaps?: Record<string, number>
+  /** graph: the widest label on an arrow between two nodes of one row, over the whole run (the columns keep room for it). */
+  edgeLabels?: Record<string, number>
   /** Wrap mode for every structure of the run (tests; a structure's own `textMode` still wins). */
   wrapAll?: boolean
   /** Wrap mode: the most lines a kind of block needs anywhere in the run (its height). */
@@ -287,6 +289,13 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
   const notes: Record<string, boolean> = {}
   const gaps: Record<string, number> = {}
   for (const f of lesson.frames) for (const s of f.structures) if (s.kind === 'grid') gaps[s.id] = Math.max(gaps[s.id] ?? 0, gridGap(s, f))
+  const edgeLabels: Record<string, number> = {}
+  for (const f of lesson.frames)
+    for (const s of f.structures) {
+      if (s.kind !== 'graph' || !s.at) continue
+      const at = s.at
+      for (const l of Object.values(f.links)) if (l.label && at[l.from] && at[l.to] && l.from !== l.to && at[l.from][1] === at[l.to][1]) edgeLabels[s.id] = Math.max(edgeLabels[s.id] ?? 0, textWidth(l.label, 12) + 20)
+    }
   for (const f of lesson.frames) for (const b of Object.values(f.blocks)) if (b.under) notes[b.of] = true
   for (const f of lesson.frames)
     for (const s of f.structures) {
@@ -353,7 +362,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       }
       laneCount[s.id] = Math.max(laneCount[s.id] ?? 1, ...here.map((id) => L[id] + 1))
     }
-  return { data, cap, tmax, reach, tall, heads, notes, gaps, wrapAll: !!opts.wrap, lines, lanes, laneCount }
+  return { data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
@@ -646,7 +655,9 @@ const graph: Builder = (s, f, m, width) => {
   const { w, h } = size(f, m, s, ids[0])
   const maxC = Math.max(...ids.map((id) => at[id][0]))
   const maxR = Math.max(...ids.map((id) => at[id][1]))
-  let sx = maxC ? Math.max(w + 34, Math.min(132, (width - w - (s.start ? 44 : 0)) / maxC)) : 0
+  // An arrow's label sits beside it between two nodes: leave it room (long, translated labels too).
+  const labelW = m.edgeLabels?.[s.id] ?? 0
+  let sx = maxC ? Math.max(w + 34, w + labelW, Math.min(132, (width - w - (s.start ? 44 : 0)) / maxC)) : 0
   let sy = Math.max(h + 44, Math.min(108, sx * 0.85))
   // Nodes placed between columns or rows (half steps) must still clear each
   // other: spread the whole graph just enough that no two touch.

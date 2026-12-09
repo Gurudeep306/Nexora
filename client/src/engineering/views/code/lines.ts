@@ -26,6 +26,15 @@ export function lineOf(events: readonly EngineEvent[], seq: number | undefined, 
   if (seq === undefined) return null
   const e = events[seq]
   if (e?.at && e.at.file === file) return e.at.line
+  // An error without a place: the line it was thrown from, the last one run before it.
+  if (e?.kind.startsWith('error.')) {
+    for (let q = seq - 1; q >= 0 && q > seq - 400; q--) {
+      const k = events[q].kind
+      if (k === 'http.request' || k === 'http.send') break
+      const at = events[q].at
+      if (at && at.file === file && k === 'code.line') return at.line
+    }
+  }
   // An event without code (a browser event, an http.request): the first line run after it.
   for (let q = seq + 1; q < events.length && q < seq + 400; q++) {
     const k = events[q].kind

@@ -101,6 +101,11 @@
   box-shadow: none;
   text-align: center;
 }
-.eg-mode:has(.eg-parts) {
+.eg-parts-box {
   overflow-x: auto;
+  border-radius: 10px;
+}
+.eg-parts-box:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
 }

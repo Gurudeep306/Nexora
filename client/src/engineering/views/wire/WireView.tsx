@@ -33,7 +33,8 @@ export function WireView({ events, steps, step, selected, onSelect, lang, speed 
     return () => cancelAnimationFrame(id)
   }, [step, frames])
   return (
-    <div ref={box} className="ev-scroll">
+    // The box can scroll, so it takes focus (Page Up/Down, Space) and says what it holds.
+    <div ref={box} className="ev-scroll" tabIndex={0} role="group" aria-label={t('eng.ui.view.wire')}>
       <MotionStage
         frames={frames}
         index={step}

@@ -267,7 +267,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         ) : (
           shown.map((v) => (
             <section key={v} className="ev-pane" role="tabpanel" aria-labelledby={tabIds[v]}>
-              {shown.length > 1 && <h3 className="ev-pane-title">{nameOf(v)}</h3>}
+              {shown.length > 1 && <p className="ev-pane-title">{nameOf(v)}</p>}
               {viewOf(v)}
             </section>
           ))
@@ -294,7 +294,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         <summary>{t('eng.ui.stage.steps-heading')}</summary>
         {shown.map((v) => (
           <div key={v} className="grid gap-1">
-            {shown.length > 1 && <h3 className="ev-pane-title">{nameOf(v)}</h3>}
+            {shown.length > 1 && <p className="ev-pane-title">{nameOf(v)}</p>}
             <StepList lines={LINES[v](events, steps, step, t)} selected={selected} onSelect={select} t={t} />
           </div>
         ))}
