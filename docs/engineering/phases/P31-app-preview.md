@@ -1,6 +1,6 @@
 # P31 — App preview and export
 
-**Status:** not started. **Branch:** `claude/eng-p31-app-preview-<timestamp>`.
+**Status:** in progress. **Branch:** `claude/eng-p31-app-preview-<timestamp>`.
 **Pull request title:** `Engineering P31: App preview and export`.
 
 ## Goal

@@ -161,7 +161,7 @@ For each module, in curriculum order:
 | [P28](P28-design-prototype.md) | Design prototype: the look, approved before it is built | — | done (approved 2026-12-09; student interviews and usability check wait for the owner) | [Gurudeep306/Nexora#346](https://github.com/Gurudeep306/Nexora/pull/346) |
 | [P29](P29-live-probes.md) | Live probes: your own connection | P05 | not started | — |
 | [P30](P30-hub-and-presentation.md) | The hub, module pages, interview practice and the course on the site | P08, P28, P29 | not started | — |
-| [P31](P31-app-preview.md) | App preview and export | P04, P05 | not started | — |
+| [P31](P31-app-preview.md) | App preview and export | P04, P05 | in progress (`claude/eng-p31-app-preview-1796826266`) | — |
 | [P33](P33-seeded-variants.md) | Seeded variants and the daily incident | P08, P12 | not started | — |
 | [P34](P34-interview-simulator.md) | The interview simulator | P09, P20, P33 | not started | — |
 | [P35](P35-classroom.md) | The classroom: colleges and teachers | P27, P33 | not started | — |
