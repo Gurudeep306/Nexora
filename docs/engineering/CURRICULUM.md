@@ -15,6 +15,11 @@ How to read a row:
 Lesson ids are `<module>-<number>` (`02-01`). Addresses are
 `/engineering/<id>-<slug>` (`BLUEPRINT.md` §5).
 
+**The order of study is Module 15 (Start from zero) first, then Modules 0 to
+14.** Module 15 is numbered last only so that every existing lesson id stays
+the same. A learner who already knows its ideas passes its placement check
+and starts at Module 0.
+
 The order is the order of study. Every module also has a **placement
 check** at its start, and ends with a **module check** and a **detective
 case** (the module procedure in `phases/README.md`). Modules 6, 7 and 9 add a
@@ -25,6 +30,24 @@ intended (Module 9), each checked against the company's own public report. Each 
 spine (Module 0), so the learner always knows where on the path they are.
 
 ---
+
+## Module 15 — Start from zero (studied first)
+
+**Purpose:** for someone who has never programmed: what a computer, a
+program, data, the operating system, the internet and an app really are,
+each shown running. No syntax and no HTML or CSS: every idea is introduced by
+what it does before its name. It ends exactly where Module 0 begins.
+
+| Id | Question | You see | Interview |
+|---|---|---|---|
+| 15-01 | What does a computer actually do? | A toy machine (`ENGINES.md` §11) running a five-instruction program step by step: memory cells, the instruction it is on, one value changing at a time; the learner steps it, predicts, and changes one instruction (Model) | What a CPU and memory do |
+| 15-02 | How is everything stored as numbers? | Type your name and watch it become bytes (UTF-8, with a Hindi name too), then a colour and a tiny image as numbers; what happens when a number is too big for its bytes (Live) | Bits and bytes, ASCII vs Unicode and UTF-8, overflow |
+| 15-03 | What is a program, and how does code become something running? | One short program read by the computer: words, then its tree, then steps run one by one in jsrun; an interpreter and a compiler doing the same job differently (Live) | Compiled vs interpreted |
+| 15-04 | What happens inside a program while it runs? | The same program's variables as boxes, a function call stacking up and returning, an object living on after its function ends (Live, jsrun) | Stack vs heap, what a variable is |
+| 15-05 | What is the operating system for? | Several programs sharing one computer: processes taking turns, files in folders, a program refused a file it has no permission for (Model) | Process vs program, what an OS does, permissions |
+| 15-06 | What is the internet, physically? | Your message cut into packets, through Wi-Fi, a router, your provider and undersea cables to another country and back, with real distances (Model) | What the internet is, packets, routers |
+| 15-07 | What is an app, really? | NexoraGuru itself taken apart: the program in your browser or phone, the files it downloads, the server it talks to and the database behind it; the same shape for a website, a phone app and a desktop app (Live) | Client and server, frontend and backend |
+| 15-08 | How do people build software together? | The map of a developer's tools, each shown doing its one job: the editor, the terminal, version history, tests, and putting a change live; where Module 0 picks up (Model) | The development workflow |
 
 ## Module 0 — The whole path (the spine)
 
@@ -206,12 +229,14 @@ sends real load patterns and failures and reports what broke.
 
 | Id | Design | What is tested |
 |---|---|---|
+| 11-00 | How do you design any system? The method, step by step, on one small example, in the Design Studio (`FEATURES.md` B18) | The eight steps, the numbers, writing decisions down, running and reviewing a design |
 | 11-01 | A URL shortener | IDs, storage, caching, redirects at scale |
 | 11-02 | A chat app | Real-time delivery, ordering, offline users |
 | 11-03 | A news feed | Fan-out on write vs read, ranking, caches |
 | 11-04 | An online judge (NexoraGuru's own) | Queues, isolation of untrusted code, fairness |
 | 11-05 | A payment flow | Idempotency, consistency, failure recovery |
 | 11-06 | A video platform | Uploads, processing pipelines, CDN delivery |
+| 11-07 | Your own design: anything you choose, through the whole method, run, reviewed and defended; then taken to Module 14 if you want to build it | The whole method without help; defending trade-offs |
 
 ## Module 12 — Building with AI
 

@@ -60,6 +60,8 @@ report; every "Report a mistake".
 
 - Module 2 complete (P13), with its placement check, module check and
   detective case.
+- Module 15, "Start from zero" (P42): the course's first module, for learners
+  who have never programmed.
 - Modules 0 and 1 complete (P14): the whole path and networks, live.
 - The Project map (P11) and lesson 00-05, "How do a project's files work
   together?".
@@ -83,6 +85,7 @@ report; every "Report a mistake".
 
 ## Release 5 — "Scale and design"
 
+- The Design Studio (P43): design anything, run it, review it.
 - The simulator (P19), Modules 7 and 11 (P20): the chaos lab and system
   design capstones.
 - The interview simulator's system-design mode (P34).

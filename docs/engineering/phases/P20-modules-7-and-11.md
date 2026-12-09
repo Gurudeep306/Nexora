@@ -9,7 +9,7 @@ Write and publish Modules 7 and 11 to the approved bar, following the module pro
 
 ## Before you start
 
-- **Depends on:** P18 (Module 6: data), P19 (sim: the scale and failure simulator, with Raft). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P18 (Module 6: data), P19 (sim: the scale and failure simulator, with Raft), P43 (the Design Studio; Module 11 is taught in it, including lessons 11-00 and 11-07). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P27, any engine phase whose dependencies are done.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `CURRICULUM.md`: the rows of Modules 7 and 11

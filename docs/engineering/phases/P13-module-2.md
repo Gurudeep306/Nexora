@@ -9,7 +9,7 @@ Write and publish Module 2 (lessons 02-04 to 02-10, completing the outline P12 s
 
 ## Before you start
 
-- **Depends on:** P12 (The pilot lesson (owner approval required)). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P42 (Module 15: start from zero; modules are written one after another), P12 (The pilot lesson (owner approval required)). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P27, any engine phase whose dependencies are done.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `CURRICULUM.md`: the rows of Module 2 (lessons 02-04 to 02-10, completing the outline P12 started)

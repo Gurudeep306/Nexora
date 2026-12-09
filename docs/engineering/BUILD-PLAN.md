@@ -1,6 +1,6 @@
 # Nexora Engineering — how the build is organised
 
-Releases (`RELEASES.md`) decide what ships when; the work itself is split into **42 independent phases**, listed with their
+Releases (`RELEASES.md`) decide what ships when; the work itself is split into **44 independent phases**, listed with their
 dependencies, the parallel map and their status in `phases/README.md`. Each
 phase has its own file in `phases/` that is complete on its own: goal,
 dependencies, what to read, the contracts it provides and uses
