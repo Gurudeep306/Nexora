@@ -94,5 +94,209 @@
       "title": "RFC 6265bis (draft), \"Cookie Name Prefixes\"",
       "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
     }
+  },
+  "cache-store": {
+    "source": {
+      "title": "RFC 9111, §3 \"Storing Responses in Caches\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-3"
+    }
+  },
+  "cache-store-method": {
+    "source": {
+      "title": "RFC 9111, §3 \"Storing Responses in Caches\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-3"
+    }
+  },
+  "cache-store-status": {
+    "source": {
+      "title": "RFC 9111, §3 \"Storing Responses in Caches\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-3"
+    }
+  },
+  "cache-store-no-freshness": {
+    "source": {
+      "title": "RFC 9111, §3 \"Storing Responses in Caches\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-3"
+    }
+  },
+  "cache-must-understand": {
+    "source": {
+      "title": "RFC 9111, §5.2.2.3 \"must-understand\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.3"
+    }
+  },
+  "cache-no-store": {
+    "source": {
+      "title": "RFC 9111, §5.2.2.5 \"no-store\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.5"
+    }
+  },
+  "cache-fresh-max-age": {
+    "source": {
+      "title": "RFC 9111, §4.2.1 \"Calculating Freshness Lifetime\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4.2.1"
+    }
+  },
+  "cache-fresh-expires": {
+    "source": {
+      "title": "RFC 9111, §4.2.1 \"Calculating Freshness Lifetime\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4.2.1"
+    }
+  },
+  "cache-fresh-heuristic": {
+    "source": {
+      "title": "RFC 9111, §4.2.2 \"Calculating Heuristic Freshness\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4.2.2"
+    }
+  },
+  "cache-fresh-invalid": {
+    "source": {
+      "title": "RFC 9111, §4.2.1 \"Calculating Freshness Lifetime\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4.2.1"
+    }
+  },
+  "cache-fresh-expires-invalid": {
+    "source": {
+      "title": "RFC 9111, §5.3 \"Expires\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.3"
+    }
+  },
+  "cache-fresh-none": {
+    "source": {
+      "title": "RFC 9111, §4.2.1 \"Calculating Freshness Lifetime\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4.2.1"
+    }
+  },
+  "cache-stale": {
+    "source": {
+      "title": "RFC 9111, §4.2 \"Freshness\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4.2"
+    }
+  },
+  "cache-stale-while-revalidate": {
+    "source": {
+      "title": "RFC 5861, §3 \"The stale-while-revalidate Cache-Control Extension\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc5861#section-3"
+    }
+  },
+  "cache-response-no-cache": {
+    "source": {
+      "title": "RFC 9111, §5.2.2.4 \"no-cache\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.4"
+    }
+  },
+  "cache-response-no-cache-fields": {
+    "source": {
+      "title": "RFC 9111, §5.2.2.4 \"no-cache\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.4"
+    }
+  },
+  "cache-request-no-cache": {
+    "source": {
+      "title": "RFC 9111, §5.2.1.4 \"no-cache\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.1.4"
+    }
+  },
+  "cache-request-max-age": {
+    "source": {
+      "title": "RFC 9111, §5.2.1.1 \"max-age\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.1.1"
+    }
+  },
+  "cache-request-min-fresh": {
+    "source": {
+      "title": "RFC 9111, §5.2.1.3 \"min-fresh\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.1.3"
+    }
+  },
+  "cache-request-max-stale": {
+    "source": {
+      "title": "RFC 9111, §5.2.1.2 \"max-stale\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.1.2"
+    }
+  },
+  "cache-only-if-cached": {
+    "source": {
+      "title": "RFC 9111, §5.2.1.7 \"only-if-cached\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.1.7"
+    }
+  },
+  "cache-miss-nothing-stored": {
+    "source": {
+      "title": "RFC 9111, §4 \"Constructing Responses from Caches\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4"
+    }
+  },
+  "cache-unsafe-method": {
+    "source": {
+      "title": "RFC 9111, §4.4 \"Invalidating Stored Responses\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4.4"
+    }
+  },
+  "cache-mode-no-store": {
+    "source": {
+      "title": "Fetch standard, request cache mode \"no-store\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-request-cache-mode"
+    }
+  },
+  "cache-mode-reload": {
+    "source": {
+      "title": "Fetch standard, request cache mode \"reload\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-request-cache-mode"
+    }
+  },
+  "cache-mode-force-cache": {
+    "source": {
+      "title": "Fetch standard, request cache mode \"force-cache\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-request-cache-mode"
+    }
+  },
+  "cache-mode-only-if-cached": {
+    "source": {
+      "title": "Fetch standard, request cache mode \"only-if-cached\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-request-cache-mode"
+    }
+  },
+  "redirect-301": {
+    "source": {
+      "title": "RFC 9110, §15.4.2 \"301 Moved Permanently\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.2"
+    }
+  },
+  "redirect-302": {
+    "source": {
+      "title": "RFC 9110, §15.4.3 \"302 Found\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.3"
+    }
+  },
+  "redirect-303": {
+    "source": {
+      "title": "RFC 9110, §15.4.4 \"303 See Other\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.4"
+    }
+  },
+  "redirect-307": {
+    "source": {
+      "title": "RFC 9110, §15.4.8 \"307 Temporary Redirect\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.8"
+    }
+  },
+  "redirect-308": {
+    "source": {
+      "title": "RFC 9110, §15.4.9 \"308 Permanent Redirect\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.9"
+    }
+  },
+  "redirect-post-becomes-get": {
+    "source": {
+      "title": "RFC 9110, §15.4.2 and §15.4.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.3"
+    }
+  },
+  "redirect-303-see-other": {
+    "source": {
+      "title": "RFC 9110, §15.4.4 \"303 See Other\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.4"
+    }
   }
 }

@@ -14,6 +14,7 @@
   differential suite records what each real browser does.
 */
 import { isSecureScheme, registrableDomain, type Url } from './url.ts'
+import { daysFromCivil } from './time.ts'
 
 export type SameSite = 'Strict' | 'Lax' | 'None' | 'Default'
 
@@ -106,15 +107,6 @@ export function parseCookieDate(s: string): number | null {
 }
 
 /** Days from 1970-01-01 to a civil date (proleptic Gregorian), by Howard Hinnant's days_from_civil; integer only. */
-function daysFromCivil(y: number, m: number, d: number): number {
-  const yy = m <= 2 ? y - 1 : y
-  const era = Math.floor(yy / 400)
-  const yoe = yy - era * 400
-  const mp = (m + 9) % 12
-  const doy = Math.floor((153 * mp + 2) / 5) + d - 1
-  const doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy
-  return era * 146097 + doe - 719468
-}
 
 function utcMs(year: number, month0: number, day: number, h: number, mi: number, s: number): number {
   return (daysFromCivil(year, month0 + 1, day) * 86400 + h * 3600 + mi * 60 + s) * 1000

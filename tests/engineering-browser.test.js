@@ -92,3 +92,60 @@ test('web-platform-tests: every cookie case the model claims passes', async () =
   assert.deepEqual(failed, []);
   for (const r of results.filter((x) => x.reason)) assert.ok(r.reason.length > 40, 'a case the model does not claim says why');
 });
+
+test('HTTP cache tests: no required test fails against the model', { timeout: 600_000 }, async () => {
+  const { runCacheTests, NOT_CLAIMED } = await import(pathToFileURL(path.join(ROOT, 'scripts', 'engineering', 'wpt', 'cache-tests.mjs')).href);
+  const results = await runCacheTests();
+  const failed = results.filter((r) => r.result === 'conformance test failed' && !NOT_CLAIMED[r.id]).map((r) => `${r.id}: ${JSON.stringify(r.detail)}`);
+  assert.deepEqual(failed, []);
+  assert.ok(results.filter((r) => r.result === 'passed').length >= 240, 'the cache passes the suite it claims');
+});
+
+test('calendar arithmetic matches Date for every day from 1600 to 2600, without using Date', async () => {
+  const { daysFromCivil, civilFromDays, utcParts } = await load('time.ts');
+  for (let day = daysFromCivil(1600, 1, 1); day <= daysFromCivil(2600, 12, 31); day += 1) {
+    const d = new Date(day * 86400000);
+    const c = civilFromDays(day);
+    if (c.y !== d.getUTCFullYear() || c.m !== d.getUTCMonth() + 1 || c.d !== d.getUTCDate()) assert.fail(`day ${day}`);
+  }
+  const t = Date.UTC(2038, 0, 19, 3, 14, 8);
+  assert.deepEqual(utcParts(t), { y: 2038, m: 1, d: 19, h: 3, mi: 14, s: 8, weekday: new Date(t).getUTCDay() });
+});
+
+test('HTTP dates: the three forms RFC 9110 accepts, and nothing else', async () => {
+  const { parseHttpDate, httpDate } = await load('cache.ts');
+  const t = Date.UTC(1994, 10, 6, 8, 49, 37);
+  assert.equal(parseHttpDate('Sun, 06 Nov 1994 08:49:37 GMT'), t);
+  assert.equal(parseHttpDate('Sunday, 06-Nov-94 08:49:37 GMT', Date.UTC(2026, 0, 1)), t);
+  assert.equal(parseHttpDate('Sun Nov  6 08:49:37 1994'), t);
+  assert.equal(httpDate(t), 'Sun, 06 Nov 1994 08:49:37 GMT');
+  assert.equal(parseHttpDate('SUN, 06 Nov 1994 08:49:37 GMT'), null, 'HTTP-date is case-sensitive');
+  assert.equal(parseHttpDate('Sun, 31 Feb 1994 08:49:37 GMT'), null);
+});
+
+test('redirects: method changes follow RFC 9110 §15.4; too many is an error', async () => {
+  const { followRedirects } = await load('redirects.ts');
+  const enc = new TextEncoder();
+  const site = async (req) => {
+    const u = new URL(req.url);
+    if (u.pathname.startsWith('/r/')) {
+      const [, , code, ...rest] = u.pathname.split('/');
+      return { status: Number(code), headers: [['Location', '/' + rest.join('/')]], body: new Uint8Array() };
+    }
+    if (u.pathname === '/loop') return { status: 302, headers: [['Location', '/loop']], body: new Uint8Array() };
+    return { status: 200, headers: [], body: enc.encode(`${req.method} ${u.pathname} ${req.body.length}`) };
+  };
+  const post = (path) => ({ method: 'POST', url: `https://shop.example${path}`, headers: [['Content-Type', 'application/x-www-form-urlencoded']], body: enc.encode('a=1') });
+  const text = (r) => new TextDecoder().decode(r.response.body);
+  assert.equal(text(await followRedirects(post('/r/303/done'), site)), 'GET /done 0');
+  assert.equal(text(await followRedirects(post('/r/302/done'), site)), 'GET /done 0');
+  assert.equal(text(await followRedirects(post('/r/301/done'), site)), 'GET /done 0');
+  assert.equal(text(await followRedirects(post('/r/307/done'), site)), 'POST /done 3');
+  assert.equal(text(await followRedirects(post('/r/308/done'), site)), 'POST /done 3');
+  const r = await followRedirects(post('/r/303/done'), site);
+  assert.deepEqual(r.hops.map((h) => [h.status, h.method, h.nextMethod, h.rule]), [[303, 'POST', 'GET', 'redirect-303-see-other']]);
+  const loop = await followRedirects({ method: 'GET', url: 'https://shop.example/loop', headers: [], body: new Uint8Array() }, site);
+  assert.equal(loop.ok, false);
+  assert.equal(loop.error, 'too-many-redirects');
+  assert.equal(loop.hops.length, 20);
+});
