@@ -40,7 +40,8 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 2. Fetch the official CS2023 knowledge units of the in-scope areas, and the topic lists of the benchmark courses; write them into `coverage.json`, each mapped to the lessons of `CURRICULUM.md` that teach it, or marked out of scope with a reason.
 3. Any unit nobody teaches and that is in scope: propose the lesson (in `CURRICULUM.md`, in the right module) in this pull request for the owner's approval; never leave a gap unrecorded.
 4. Add the `deeper` part (formal model, primary source, two to four problems with automatic checks or model answers) and the module `lab` (task, starter, hidden tests) to the schema, the player and the checker.
-5. Retrofit the pilot (`lessons/02-http/01-refresh-warning.md`) with its "Go deeper" layer as the example for every later lesson.
+5. Search again for any course or simulator that lets one system's whole evolution be run, rewound and compared (`FEATURES.md` B20); record the result in `FEATURES.md` B12, and change B20's claim if one exists.
+6. Retrofit the pilot (`lessons/02-http/01-refresh-warning.md`) with its "Go deeper" layer as the example for every later lesson.
 
 ## Tests and checks
 

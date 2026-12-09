@@ -109,6 +109,9 @@ For each module, in curriculum order:
    - the **Constructing** task (`PEDAGOGY.md` §1): what the learner builds
      themselves in this module, and the module's **lab** (`UNIVERSITY.md`
      §4) with its hidden tests;
+   - **the shop's version for this module** (`FEATURES.md` B20): built
+     from the previous module's version, opening with the incident that
+     forced the change, with its timeline entry;
    - per lesson, its **Go deeper** layer (`UNIVERSITY.md` §2): the formal
      model, the primary source and the problems;
    - which units of `content/engineering/coverage.json` the module covers,

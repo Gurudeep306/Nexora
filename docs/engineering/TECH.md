@@ -204,3 +204,7 @@ app's web views (WebKit on Mac, WebView2 on Windows) in phase P00 (spikes S2 and
    esbuild-wasm; the chosen one keeps line numbers unchanged and is added to
    §4 with its licence. Also add the tree-sitter Java grammar (and C++ when
    needed) to §4 at its pinned version and licence.
+8. Accessibility checks for lesson 08-08: **open, decided in P21** with
+   their licences read at the source (candidates: axe-core, MPL-2.0, used
+   unmodified; dom-accessibility-api, MIT, for the names and roles a screen
+   reader hears).

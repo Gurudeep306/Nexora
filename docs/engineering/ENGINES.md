@@ -171,7 +171,11 @@ against Chrome, Firefox and Safari").
 
 ## 3. NexoraDB: the teaching database
 
-**For:** Module 6, and the shop's data in Modules 2–5.
+**For:** Module 6, and the shop's data in Modules 2–5. Lessons 06-11 and
+06-12 add two small, labelled models to it in phase P18, built first by the
+module procedure: an **inverted index** with ranking (search), and **column
+storage** with simple compression (analytics), each tested against
+hand-checked results and, for ranking, against the formula it implements.
 
 **What it is:** a database engine in TypeScript, built to show its insides,
 following how PostgreSQL works:

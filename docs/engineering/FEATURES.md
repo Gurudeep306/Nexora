@@ -324,6 +324,39 @@ inside one part of them. Built in phase P44; Module 13 is taught in it.
   shown beside it, and learners' Java, C++ and Python projects are drawn
   from their code (not run).
 
+### 20. The shop's life story: one system, the whole course
+
+Most courses teach each idea on a new toy example, so learners never see why
+real systems end up shaped the way they are. Here one shop grows from the
+first module to the last, and every change is forced by a problem the
+learner watches happen.
+
+- **A version per module**, each a complete, running system: v0 one file
+  (Module 0), then HTTPS and a domain (1), correct HTTP and caching headers
+  (2), a real API with idempotent payments (3), many users at once (4),
+  sign-in and the attacks it must survive (5), a real database with indexes
+  and transactions (6), a cache, a load balancer and a queue (7), a fast
+  front end (8), CI, containers and monitoring (9), a phone app (10), the
+  full design defended under failure (11), replicas, consensus and an event
+  log (16), features built with AI (12), its code redesigned for change
+  (13); and in Module 14 the learner builds their own product the same way.
+- **Why each change happened:** every version opens with the incident that
+  forced it (a slow sale, a leaked password, a lost order), shown running in
+  the previous version, so the learner sees the problem before the fix.
+- **The timeline view:** step through the versions; the Design Studio
+  (B18) shows the architecture changing, the code design view (B19) the
+  classes, the Project map (B10) the files, and the diff between any two
+  versions in each.
+- **Rewind and choose differently:** at each turning point the learner can
+  take another path (a bigger server instead of a cache, say) and watch the
+  consequences in the chaos lab, beside the path the course took.
+
+Every version is a set of lesson files built with the module that introduces
+it, and checked by the same gates. We have not yet found a course or simulator
+where one system's whole evolution can be run, rewound and compared; before
+the course says so publicly, phase P46 searches again and records what it
+finds (`FEATURES.md` B12).
+
 ## Part C — Building with AI, correctly
 
 Most code is now written with AI, and most people hand the whole job to it.

@@ -124,7 +124,7 @@ standard defines it (RFC 9110, 9111, 6265 and the Fetch standard).
 | 04-05 | Where does a logged-in user's data live between requests? | Sessions in memory vs a store vs tokens, a server restart (Live) | Sessions, stateless servers |
 | 04-06 | What happens when your code throws? | Errors travelling up the chain, a crash vs a handled error, logs (Live) | Error handling, graceful failure |
 | 04-07 | How do you check what comes in? | Validation at the edge, a malformed body stopped (Live) | Input validation |
-| 04-08 | Where is my server spending its time? | A slow endpoint profiled while it runs: a flame graph built from the real call stacks, the hot function found and fixed, the graph redrawn (Live, jsrun) | Profiling, finding bottlenecks |
+| 04-08 | Where is my server spending its time? | A slow endpoint profiled while it runs: a flame graph built from the real call stacks (from the call events of `ENGINES.md` §8), with time counted in executed steps because jsrun's clock is deterministic, said on screen; the hot function found and fixed, the graph redrawn; then the same idea on the real site with the browser's own profiler (Live) | Profiling, finding bottlenecks |
 
 ## Module 5 — Identity and security
 
@@ -192,7 +192,7 @@ behind every fix.
 | 08-05 | Server or browser: who should build the page? | Client rendering vs server rendering vs static, timelines compared (Model) | CSR vs SSR vs SSG, hydration |
 | 08-06 | Where can a website keep data on your device? | Cookies, localStorage, IndexedDB, Cache Storage, limits and eviction (Live) | Web storage |
 | 08-07 | How do hundreds of source files become a few files the browser loads? | The Project map of a small app, then bundling: following imports, splitting into chunks, loading a chunk only when it is needed (Model, checked against a real build) | Bundlers, code splitting, tree shaking |
-| 08-08 | Who can't use your page, and how do you fix it? | The same page through a screen reader's ears, with a keyboard only, at large text and with low vision; each barrier found by its WCAG rule and fixed (Live, the Browser model) | Accessibility, WCAG, semantic HTML |
+| 08-08 | Who can't use your page, and how do you fix it? | A real page in a sandboxed frame: read aloud from the names and roles the browser computes for it, used with the keyboard only, at large text and with low vision; each barrier found by its WCAG rule and fixed (Live; tools chosen in P21, `TECH.md` §6) | Accessibility, WCAG, semantic HTML |
 
 ## Module 9 — Shipping software
 
@@ -358,8 +358,13 @@ hand-written paths.
 
 So the learner meets the same systems again and again, each grows with them:
 
-- **The shop** (Modules 2–6): a small online shop whose server, API and
-  database the learner inspects, attacks and fixes.
+- **The shop, from first file to large system** (every module from 0 on;
+  `FEATURES.md` B20): one small online shop that grows with the course. It
+  starts as one file on one machine; each module adds what a real problem
+  forced (caching when it got slow, sign-in when it got users, a queue when
+  emails slowed checkout, replicas and sharding when it outgrew one database,
+  a phone app, monitoring after its first outage). The learner inspects,
+  attacks and fixes each version, and can step through its whole history.
 - **NexoraGuru itself** (Modules 0, 5, 9, 10): real cases from this site, such
   as its sign-in hand-off, its desktop updater and its CI pipeline.
 - **The chat** (Modules 3, 7, 11): from polling to a scaled real-time system.
