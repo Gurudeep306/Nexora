@@ -171,7 +171,7 @@ export function Topbar() {
       {back.target && <BackButton onClick={back.go} size="sm" label={back.label} />}
 
       {/* Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="flex min-w-0 shrink-0 items-center gap-1.5 text-[13px]">
+      <nav aria-label="Breadcrumb" className="flex min-w-0 shrink items-center gap-1.5 text-[13px]">
         {meta.section && (
           <>
             <span data-ui="crumb-section" className="hidden text-text-muted xl:inline">
@@ -180,7 +180,7 @@ export function Topbar() {
             <ChevronRight data-ui="crumb-sep" className="hidden size-3 text-text-muted/60 xl:inline" aria-hidden="true" />
           </>
         )}
-        <span className="max-w-[14rem] truncate font-medium tracking-[-0.01em] whitespace-nowrap text-text-primary" aria-current="page">
+        <span className="min-w-0 max-w-[14rem] truncate font-medium tracking-[-0.01em] whitespace-nowrap text-text-primary" aria-current="page">
           {meta.label}
         </span>
       </nav>

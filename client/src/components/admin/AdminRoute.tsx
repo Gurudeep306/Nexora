@@ -8,6 +8,7 @@ import { BootScreen } from '@/hive/HiveBoot'
 const AdminPage = lazy(pageLoaders.AdminPage)
 const AuthorProblemPage = lazy(pageLoaders.AuthorProblemPage)
 const HivePage = lazy(pageLoaders.HivePage)
+const EngineeringPrototypePage = lazy(pageLoaders.EngineeringPrototypePage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
 
 /**
@@ -72,4 +73,23 @@ export function HiveRoute() {
       <HivePage />
     </Suspense>
   )
+}
+
+/**
+ * /engineering-prototype — Nexora Engineering's design prototype (phase P28),
+ * staff only until the owner approves it; removed after P30 builds the real
+ * pages. Same rule as /admin: everyone else sees the 404 page and never
+ * downloads the chunk.
+ */
+export function EngineeringPrototypeRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (loading && !status) {
+    return (
+      <div className="py-8" aria-busy="true">
+        <LoadingBlock rows={6} />
+      </div>
+    )
+  }
+  if (!isStaff) return <NotFoundPage />
+  return <EngineeringPrototypePage />
 }

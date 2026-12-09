@@ -1,0 +1,600 @@
+/*
+  Nexora Engineering design prototype (phase P28). Phone first: the base rules
+  are the 360 px layout; wider screens add columns (min-width queries only).
+  Boxes are solid surfaces (`ui-solid`), never outlined; colours are the
+  site's tokens; nothing moves without a reason, and nothing at all under
+  reduced motion.
+*/
+
+.ep {
+  --ep-gap: 16px;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 48px;
+}
+
+/* ---- the prototype's own bar: which screen, which state ---- */
+.ep-bar {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ep-note {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.ep-screens {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.ep-screens a {
+  flex: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.ep-screens a[aria-current='page'] {
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  font-weight: 600;
+}
+
+/* ---- shared pieces ---- */
+.ep-kicker {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.ep-title {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+.ep-lead {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  max-width: 62ch;
+}
+.ep-box {
+  background: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  border-radius: 14px;
+  padding: var(--ep-gap);
+  min-width: 0;
+}
+.ep-h2 {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--color-text-primary);
+}
+.ep-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.ep-label {
+  /* Live / Recorded / Model: one small label on the stage's top edge (VISUALS.md §2). */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-state-success) 14%, transparent);
+  color: var(--color-text-primary);
+}
+.ep-label i {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-state-success);
+}
+.ep-label[data-kind='model'] {
+  background: color-mix(in oklch, var(--color-state-info) 14%, transparent);
+}
+.ep-label[data-kind='model'] i {
+  background: var(--color-state-info);
+}
+.ep-touch {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ---- hub: the live panel ---- */
+.ep-hops {
+  display: grid;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 12px;
+}
+.ep-hop {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  text-align: left;
+  width: 100%;
+}
+.ep-hop:hover,
+.ep-hop[aria-pressed='true'] {
+  background: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+}
+.ep-hop + .ep-hop {
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ep-hop-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+  color: var(--color-text-secondary);
+}
+.ep-hop-ms {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.ep-hop-detail {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ---- hub: the path ---- */
+.ep-path {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  position: relative;
+}
+.ep-path::before {
+  /* the request's line, down the left on a phone */
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: color-mix(in oklch, var(--color-text-primary) 12%, transparent);
+}
+.ep-station {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px;
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  width: 100%;
+  text-align: left;
+}
+.ep-station:hover {
+  background: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+}
+.ep-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  color: var(--color-text-secondary);
+  position: relative;
+}
+.ep-station[data-state='done'] .ep-dot {
+  background: var(--color-state-success);
+  color: var(--color-bg-surface);
+}
+.ep-station[data-state='going'] .ep-dot {
+  background: var(--color-accent-brand);
+  color: var(--color-bg-surface);
+}
+.ep-station-meta {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ---- lists of lessons, steps and drills ---- */
+.ep-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ep-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 4px;
+}
+.ep-rows > li + li {
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ep-row-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.ep-row-q {
+  font-size: 15px;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+.ep-row-sub {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+.ep-state {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  color: var(--color-text-muted);
+}
+.ep-state[data-state='done'] {
+  color: var(--color-state-success);
+}
+.ep-state[data-state='going'] {
+  color: var(--color-accent-brand);
+}
+
+/* ---- the lesson ---- */
+.ep-lesson {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ep-side {
+  display: none;
+}
+.ep-phonebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ep-stage {
+  background: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  border-radius: 16px;
+  overflow: hidden;
+  min-width: 0;
+}
+.ep-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 0;
+}
+.ep-views {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ep-views button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.ep-views button[aria-selected='true'] {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  background: color-mix(in oklch, var(--color-text-primary) 7%, transparent);
+}
+.ep-view {
+  min-height: 300px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+}
+.ep-steps {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ep-steps-count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.ep-steps-title {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: none;
+}
+
+/* the small browser inside the Browser view */
+.ep-browser {
+  border-radius: 12px;
+  background: var(--color-bg-app);
+  box-shadow: var(--ui-solid);
+  overflow: hidden;
+}
+.ep-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ep-browser-body {
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  min-height: 170px;
+  align-content: start;
+}
+
+/* the code pane */
+.ep-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-x: auto;
+  margin: 0;
+  padding: 8px 0;
+}
+.ep-code span {
+  display: block;
+  padding: 0 12px;
+  white-space: pre;
+}
+.ep-code span[data-on='true'] {
+  background: color-mix(in oklch, var(--color-accent-brand) 14%, transparent);
+  box-shadow: inset 3px 0 0 var(--color-accent-brand);
+}
+.ep-code b {
+  display: inline-block;
+  width: 2.2em;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  user-select: none;
+}
+
+/* prediction */
+.ep-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ep-option {
+  text-align: left;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-text-primary) 4%, transparent);
+  color: var(--color-text-primary);
+  font-size: 15px;
+}
+.ep-option:hover {
+  background: color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ep-option[data-picked='right'] {
+  box-shadow: inset 0 0 0 2px var(--color-state-success);
+}
+.ep-option[data-picked='wrong'] {
+  box-shadow: inset 0 0 0 2px var(--color-state-warning);
+}
+.ep-why {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* the Why chain */
+.ep-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  counter-reset: why;
+}
+.ep-chain li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  counter-increment: why;
+}
+.ep-chain li::before {
+  content: counter(why);
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 650;
+  background: color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+  color: var(--color-text-secondary);
+}
+
+/* progress dots on the right rail */
+.ep-progress {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.ep-progress div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* states */
+.ep-states {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ep-blocked {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  background: color-mix(in oklch, var(--color-state-error) 12%, transparent);
+  color: var(--color-text-primary);
+}
+.ep-blocked svg {
+  color: var(--color-state-error);
+}
+.ep-waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+  color: var(--color-text-secondary);
+  animation: ep-pulse 2.4s ease-in-out infinite;
+}
+@keyframes ep-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ep-waiting {
+    animation: none;
+  }
+}
+
+/* ---- wider than a phone ---- */
+@media (min-width: 640px) {
+  .ep-title {
+    font-size: 32px;
+  }
+  .ep-states {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ep-steps-title {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ep {
+    --ep-gap: 20px;
+  }
+  .ep-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  /* The live panel's hops run left to right, as the request does. */
+  .ep-hops {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ep-hop {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-height: 120px;
+    padding: 12px;
+    background: color-mix(in oklch, var(--color-text-primary) 3%, transparent);
+  }
+  .ep-hop + .ep-hop {
+    border-top: 0;
+  }
+  /* The path runs across, wrapping, with stations along one line. */
+  .ep-path {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+  .ep-path::before {
+    display: none;
+  }
+  .ep-station {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    align-content: start;
+    padding: 8px 4px;
+  }
+  .ep-hub-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .ep-lesson {
+    grid-template-columns: 220px minmax(0, 1fr) 220px;
+    align-items: start;
+  }
+  .ep-side {
+    display: block;
+    position: sticky;
+    top: 88px;
+  }
+  .ep-phonebar {
+    display: none;
+  }
+  .ep-view[data-split='true'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ep-module-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .ep-states {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
