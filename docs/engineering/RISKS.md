@@ -572,6 +572,8 @@ that it is a teaching reconstruction, simplified where noted.
 
 ---
 
+<!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
+
 ## R43. A design simulator's numbers mistaken for real ones — settled
 
 **Risk.** In the Design Studio (`FEATURES.md` B18), learners may read the
