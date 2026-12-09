@@ -84,6 +84,11 @@ the expensive part.
 - Spike S1 measures the 10,000-steps-in-under-a-second target on a phone
   profile.
 
+**Measured (S1, 2026-12-09):** 10,674 recorded steps took 35 ms (warm) and
+241 ms on a fresh page (including compiling the engine) with Chromium's CPU
+slowed 4×; 88,974 steps took 167 ms. Target met with a wide margin. The
+engine's own download is 231 KB compressed (`.wasm`) plus 54 KB of script.
+
 ## R6. Drawing busy scenes smoothly — settled, measured in S5
 
 **Finding.** No rigorous recent benchmark exists, but reports agree that SVG
@@ -99,6 +104,24 @@ up much longer.
   counts and rates as numbers, never one element per request.
 - Spike S5 measures both on a mid-range phone profile and records the real
   limit in `TECH.md`.
+
+**Measured (S5, 2026-12-09)**, Chromium, CPU slowed 4×, 390×700 at 2× pixels,
+software rendering (no GPU in the test machine), 3 s per run:
+
+| Items moving | SVG, each a box with a label | Canvas, each a box with a label | Canvas, plain dots (flows) |
+|---|---|---|---|
+| 50 | 60 fps | 60 fps | — |
+| 200 | 60 fps | 60 fps | — |
+| 500 | 58 fps | 27 fps | 60 fps |
+| 2,000 | 21 fps | 10 fps | 59 fps |
+| 10,000 | — | — | 23 fps |
+
+So: labelled items stay smooth up to about **500 in SVG** (lesson scenes stay
+well under the 200 the plan assumed); drawing labels on a canvas is *not*
+faster; busy traffic is drawn as **unlabelled flow dots on a canvas** (smooth
+to about 2,000 at once), with counts and rates as numbers. Real phones have a
+GPU, so these are the cautious numbers; P06 measures Nexora Motion itself on a
+real phone.
 
 ## R7. Building our own database is large — watch
 
@@ -250,6 +273,20 @@ authoritative India-specific budget exists.
 mid-range phone profile with throttled 4G, heavy engines only on demand with
 their size shown first, and data-saver respected. CI fails a lesson that
 breaks its budget.
+
+**Measured (S9, 2026-12-09)**, a stub lesson page (text plus the jsrun engine;
+no player interface yet), Chromium with CPU slowed 4×:
+
+| Network (DevTools presets) | Page with jsrun: download, ready | Real Postgres on demand: download, ready | Memory (JS heap) |
+|---|---|---|---|
+| Slow 4G (1.6 Mbps, 150 ms) | 285 KB, 2.4 s | about 5.7 MB, 36 s | 2 MB, then 11 MB |
+| Fast 4G (9 Mbps, 60 ms) | 285 KB, 0.8 s | about 5.7 MB, 12.6 s | 5 MB, then 11 MB |
+
+PGlite also needs about 8 s to start at 4× CPU after it has downloaded (2 s
+on a fast computer). So real Postgres can never be part of opening a lesson:
+it is offered with its size, downloads once, and is kept; NexoraDB (ours,
+small) draws the data views. **Open until** the same page is measured on a
+real mid-range Android phone (P06, with the player).
 
 ## R18. Proving our engines right with the same tests the real products use — settled
 
@@ -572,21 +609,61 @@ that it is a teaching reconstruction, simplified where noted.
 
 ---
 
+## R41. Step recording must never change what a program does — settled
+
+**Finding (S10, 2026-12-09).** We ran 910 tests from the official JavaScript
+test suite (test262: `for`, `while` and assignment) in QuickJS, once as
+written and once through a deliberately naive step-recording prototype. Plain
+QuickJS passed 901 (99%). The prototype changed the result of 45 tests, for
+three reasons a real recorder must avoid:
+
+1. **Reading a value again changes behaviour.** Recording `x` after `x = …`
+   by reading `x` again runs getters, `with` scopes and proxies a second
+   time. The recorder must capture the value the expression produced (wrap
+   the expression), never re-read it.
+2. **Strict-mode rules.** The recorder's parser must parse with the same
+   strictness as the program (`"use strict"`, modules), or it accepts code
+   the engine rejects.
+3. **Generated nodes need source positions.** Inserted statements must carry
+   the original location, or the Code pane can't light the right line.
+
+Two engine settings were also required: without a **stack limit**
+(`setMaxStackSize`) a deeply recursive program crashed the host page, and
+freeing an engine whose program left reference cycles aborted (QuickJS
+asserts at teardown), so the host must free runtimes in a guarded way or
+reuse them.
+
+**Decision.** P03's done-when includes: the same test262 subset passes
+identically with and without recording (plus `async`, generators, classes,
+destructuring and modules), a stack and memory limit on every runtime, and a
+teardown test with cyclic objects.
+
+## R42. A real project's file map is too dense to draw flat — settled
+
+**Finding (S7, 2026-12-09).** The 40 most connected files of this site's own
+`src/` folder have 304 import links between them. Laid out flat, dagre gave
+2,158 crossings and ELK 2,886: unreadable either way.
+
+**Decision.** The Project map (P11) never draws a whole project flat: files
+are grouped by folder (collapsed groups with counts), links are bundled
+between groups, and a file opened shows only its own neighbours. P11 measures
+grouped layouts with both libraries on this same project before choosing.
+
 ## The spikes of phase P00 (each answers a risk with numbers)
 
-| Spike | Question | Pass |
-|---|---|---|
-| S1 | QuickJS (plain build) with our batched instrumentation: speed on a mid-range phone profile | 10,000 steps recorded in under 1 s |
-| S2 | CodeMirror 6 on a real phone and in the desktop app's web views (WebKit, WebView2) | Typing, selection and the on-screen keyboard work |
-| S3 | PGlite in Node (the reference for NexoraDB's tests) and in the browser for real-SQL lessons: download size, start time | Recorded in `TECH.md`; loads only when a data lesson opens |
-| S4 | One fully decrypted HTTP/3 recording from Chromium with key logging, in CI | Every packet decrypted, or the fallback in R4 is chosen |
-| S5 | Motion (SVG) vs a canvas layer on a mid-range phone profile | The real element limit recorded |
-| S6 | The real refresh-after-POST behaviour in current Chrome, Firefox and Safari, top-level and in a frame | Recorded with screenshots; the pilot's wording matches |
-| S7 | dagre vs ELK on the Module 11 diagrams and the Project map | The clearer one chosen, with screenshots |
-| S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile |
-| S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers |
-| S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` |
-| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded |
+| Spike | Question | Pass | Result |
+|---|---|---|---|
+| S1 | QuickJS (plain build) with our batched instrumentation: speed on a mid-range phone profile | 10,000 steps recorded in under 1 s | Pass, 2026-12-09: 10,674 steps in 35 ms warm, 241 ms cold at 4× CPU (R5) |
+| S2 | CodeMirror 6 on a real phone and in the desktop app's web views (WebKit, WebView2) | Typing, selection and the on-screen keyboard work | Waiting for the owner (real phone, Mac and Windows app); steps in `phases/P00-evidence.md` |
+| S3 | PGlite in Node (the reference for NexoraDB's tests) and in the browser for real-SQL lessons: download size, start time | Recorded in `TECH.md`; loads only when a data lesson opens | Measured, 2026-12-09: about 5.7 MB compressed; starts in 2 s (fast computer) and 8 s at 4× CPU; Node start 1.4–2.4 s; on demand only (R17) |
+| S4 | One fully decrypted HTTP/3 recording from Chromium with key logging, in CI | Every packet decrypted, or the fallback in R4 is chosen | Not yet run: needs a GitHub Actions job (no owner step); next session of P00 |
+| S5 | Motion (SVG) vs a canvas layer on a mid-range phone profile | The real element limit recorded | Measured, 2026-12-09: SVG smooth to about 500 labelled items; canvas flow dots to about 2,000 (R6) |
+| S6 | The real refresh-after-POST behaviour in current Chrome, Firefox and Safari, top-level and in a frame | Recorded with screenshots; the pilot's wording matches | Not yet run: needs real desktop browsers (the resubmit prompt is browser interface, not page); steps in `phases/P00-evidence.md` |
+| S7 | dagre vs ELK on the Module 11 diagrams and the Project map | The clearer one chosen, with screenshots | ELK chosen, 2026-12-09: fewer or equal crossings on all six designs (0 vs 5 on the news feed, 1 vs 6 on payments); flat project maps unreadable with both (R42) |
+| S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile | Pass, 2026-12-09: 200 files (2.4 MB of code) parsed and walked in 0.64 s, 1.5 s at 2× CPU, 4.9 s at 4× |
+| S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers | Measured, 2026-12-09: lesson with jsrun 285 KB, ready in 0.8 s (fast 4G) and 2.4 s (slow 4G) at 4× CPU; budgets set in `UX.md` §7 |
+| S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` | Done, 2026-12-09: licences in `TECH.md` §4b; test262 subset 910 tests (R41); sqllogictest `select1` 1,000 of 1,000 queries match on PGlite; HTTP cache tests 480 tests load; web-platform-tests cookies and CORS: 153 test files found |
+| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded | Waiting for the owner (server and Cloudflare); steps in `phases/P00-evidence.md` |
 
 ## Sources for these findings
 

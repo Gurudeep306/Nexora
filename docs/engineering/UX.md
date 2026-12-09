@@ -129,7 +129,16 @@ in CI with a mid-range phone profile and throttled 4G; the exact numbers are
 set from spike S9's measurements):
 
 - The lesson page (player, text, first view) stays within the budget set from
-  S9, and is interactive within 2 seconds.
+  S9, and is interactive within 2 seconds. **Budgets from S9 (2026-12-09),
+  CPU slowed 4×:** the lesson's text is readable before any engine loads;
+  the page with jsrun stays **under 450 KB compressed** (jsrun and a stub page
+  measured 285 KB, leaving about 165 KB for the player and the first view) and
+  is **interactive within 2 s on fast 4G** (stub: 0.8 s) **and within 4 s on
+  slow 4G** (stub: 2.4 s). P06 re-measures with the real player on a real
+  phone and tightens these if it can.
+- Real Postgres (PGlite, about 5.7 MB once, then kept) is never loaded to
+  open a lesson: the learner taps to load it, sees the size first, and the
+  data views work without it (NexoraDB).
 - Engines load only when the lesson needs them, and each lesson shows its
   one-time download size before a large engine loads ("This lesson downloads
   3.5 MB once"), then keeps it for next time.
