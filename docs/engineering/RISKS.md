@@ -142,6 +142,27 @@ first version did this and failed 24 of the 57 runnable test262
 directives fixed all 24 (57 of 57, and 372 of 372 `statements/for`). The
 jsrun phase keeps this rule and these test262 folders in its tests.
 
+**Found by a second test262 run with step recording (S10).** A separate P00
+run (Gurudeep306/Nexora#345, closed as a duplicate) recorded steps on 910
+test262 tests (`for`, `while` and assignment). Plain QuickJS passed 901; a
+naive recorder changed the result of 45 of them, for three reasons the real
+recorder (P03) must avoid:
+
+- **Re-reading a value to record it changes behaviour.** Recording `x`
+  after `x = …` by reading `x` again runs getters, `with` scopes and proxies
+  a second time. The recorder captures the expression's own value instead
+  (it wraps the expression).
+- **Parse with the program's own strictness** (`"use strict"`, modules), or
+  the recorder accepts code the engine rejects.
+- **Generated nodes need source positions**, or the Code pane lights the
+  wrong line.
+
+Two engine settings were also needed:
+
+- Without `setMaxStackSize`, a deeply recursive test crashed the host.
+- Freeing a runtime whose program left reference cycles aborted (a QuickJS
+  teardown assertion), so teardown must be guarded or runtimes reused.
+
 ## R6. Drawing busy scenes smoothly — settled, measured in S5
 
 **Finding.** No rigorous recent benchmark exists, but reports agree that SVG
@@ -820,6 +841,13 @@ our test server compressing files for the first time are dropped.
     queries): a stub engine passes 0. PGlite passes all 1,031 in 0.7 s, so
     the harness reads results, sorting and hashes correctly. NexoraDB will
     run the same file.
+    A second run (Gurudeep306/Nexora#345) compared PGlite's answers with
+    the file's expected results using sqllogictest's own result format and
+    md5 hashing: all 1,000 of 1,000 queries matched exactly. That makes
+    PGlite a sound reference for NexoraDB.
+  - **test262 with step recording** (second run, 910 tests: `for`, `while`,
+    assignment): plain QuickJS passes 901; a naive recorder changed 45
+    results. The causes and the engine settings it needed are in R5.
   - **HTTP cache tests** (commit 7e1c8d5c): all 26 groups (480 tests:
     182 required, 145 checks, 153 "optimal") load. A stub cache that never
     stores meets 165 of them, the ones that only ask a cache not to reuse.
