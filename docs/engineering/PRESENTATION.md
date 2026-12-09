@@ -125,6 +125,8 @@ better than any comparable product. That is checked, not hoped for:
    panels, designed for the phone first and then the laptop, in light and dark, built with the site's own kit
    and fake data. **The owner approves them** before P06 and P08 build the
    real thing.
+   **Approved by the owner on 2026-12-09**: the spec and every screenshot
+   (phone and laptop, light and dark) are in `design/README.md`.
 3. **Measured against the site's bar**: `docs/ui/benchmark.md` and its gates,
    plus `VISUALS.md` §6 for every view.
 4. **Usability check with real students**: five people who have never seen it

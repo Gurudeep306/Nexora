@@ -96,6 +96,7 @@ export function navMeta(pathname: string): { section?: string; label: string } {
   // Places off the menus still name themselves in the top bar.
   const OFF_MENU: [string, { section?: string; label: string }][] = [
     ['/admin', { section: 'Account', label: 'Admin' }],
+    ['/engineering-prototype', { section: 'Staff', label: 'Engineering prototype' }],
     ['/hive', { section: 'Staff', label: 'Hive' }],
     ['/learn/ai-courses', { section: 'Grow', label: 'AI courses' }],
     ['/learn/languages', { section: 'Grow', label: 'Languages' }],
