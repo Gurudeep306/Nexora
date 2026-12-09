@@ -1,8 +1,98 @@
 {
   "http-safe-methods": {
-    "source": { "title": "RFC 9110, §9.2.1 \"Safe Methods\"", "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1" }
+    "source": {
+      "title": "RFC 9110, §9.2.1 \"Safe Methods\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1"
+    }
   },
   "http-idempotent-methods": {
-    "source": { "title": "RFC 9110, §9.2.2 \"Idempotent Methods\"", "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2" }
+    "source": {
+      "title": "RFC 9110, §9.2.2 \"Idempotent Methods\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2"
+    }
+  },
+  "cookie-line-invalid": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"The Set-Cookie Header Field\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-domain-public-suffix": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Storage Model\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-domain-mismatch": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Storage Model\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-secure-needs-https": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Storage Model\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-leave-secure-alone": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Storage Model\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-samesite-set-cross-site": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Storage Model\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-samesite-none-needs-secure": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Storage Model\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-prefix-secure": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Cookie Name Prefixes\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-prefix-host": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Cookie Name Prefixes\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-send-secure-https-only": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Retrieval Algorithm\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-send-samesite-strict": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"\"Strict\" and \"Lax\" enforcement\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-send-samesite-lax": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"\"Strict\" and \"Lax\" enforcement\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-send-samesite-lax-default": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Lax-allowing-unsafe enforcement\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-prefix-nameless": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Cookie Name Prefixes\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
   }
 }
