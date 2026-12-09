@@ -85,7 +85,7 @@ Phone first; the laptop layout is added at two widths.
 | Buttons, Tabs styling, Sheet (side and bottom), Progress, Switch, Empty, Skeleton | shadcn/ui on Base UI ("nova"), already in the site's `components/sc`, imported by `client/scripts/ui/import-shadcn.mjs` | MIT |
 | Why chain (numbered steps, each with Show) | the pattern of prompt-kit's Steps and Chain of Thought, already in `components/sc` | MIT |
 | The stage drawing (Wire sequence, the orders table) | Nexora Motion (`client/src/motion/`, `m.table`, the `sequence` structure), played by `MotionStage` | ours |
-| Actor icons (browser, server, cache, database, queue, file, service) | lucide, through the visual grammar of `VISUALS.md` §2 (`prototype/actors.ts`; P01's `views/grammar.ts` replaces it once merged) | ISC |
+| Actor icons (browser, server, cache, database, queue, file, service) | lucide, through the visual grammar of `VISUALS.md` §2 (P01's `client/src/engineering/views/grammar.ts`) | ISC |
 | Page header | the site's `PageHeader` (`components/ui`) | ours |
 | Boxes | the site's solid box with the box material (`--ui-solid`, `--ui-grain`); never outlined | ours |
 

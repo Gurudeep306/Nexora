@@ -7,7 +7,7 @@
   engines exist (timings, progress); they are marked `sample` and the screens
   say so ("Sample: …"), so nothing here can be mistaken for a fact.
 */
-import type { ActorKind } from './actors'
+import type { ActorKind } from '@/engineering/views/grammar'
 
 /** The course's path: one request's journey, each module a station (PRESENTATION.md §3). */
 export interface Station {

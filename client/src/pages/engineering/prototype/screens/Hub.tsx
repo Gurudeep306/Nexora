@@ -6,7 +6,7 @@
 import { useState } from 'react'
 import { ArrowRight, CircleCheck, FlaskConical, Hammer, MessagesSquare, RefreshCw, User } from 'lucide-react'
 import { Button } from '@/components/sc/button'
-import { ACTORS } from '../actors'
+import { ACTORS } from '@/engineering/views/grammar'
 import { HOPS, PATH } from '../data'
 
 export function Hub() {
