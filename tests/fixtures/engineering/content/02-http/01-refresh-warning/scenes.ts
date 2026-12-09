@@ -1,3 +1,9 @@
-// Scenes of the checker's fixture lesson (tests/engineering-check.test.js).
-export const order = { views: ['browser', 'wire'], parts: ['postArrow', 'handler', 'reply'] }
-export const refresh = { views: ['browser'], parts: [] }
+// Scenes of the fixture lesson (tests/engineering-check.test.js, the P08 player).
+// Each scene plays a story on the lesson's app (code/server.js on shop.example):
+// `actions` are the Browser model's steps; `at` is the step a prediction asks
+// about (the stage waits before it until the learner has answered).
+const cart = { type: 'navigate', url: 'https://shop.example/cart' } as const
+const pay = { type: 'submit', selector: '#pay' } as const
+
+export const order = { views: ['browser', 'wire'], parts: ['postArrow', 'handler', 'reply'], actions: [cart, pay] }
+export const refresh = { views: ['browser', 'wire'], parts: [], actions: [cart, pay, { type: 'reload' } as const], at: 3 }

@@ -167,7 +167,7 @@ test('rule 11: no pre-rendered media in content', async () => {
 
 test('rule 12: picture first: scenes with views, short slices, every shown line linked', async () => {
   await failsOnly(12, ({ json }) => json('lesson.json', (l) => void delete l.steps[3].scene));
-  await failsOnly(12, ({ text }) => text('scenes.ts', (s) => s.replace("{ views: ['browser'], parts: [] }", '{ views: [], parts: [] }')));
+  await failsOnly(12, ({ text }) => text('scenes.ts', (s) => s.replace("refresh = { views: ['browser', 'wire'], parts: []", 'refresh = { views: [], parts: []')));
   await failsOnly(12, ({ json }) => json('lesson.json', (l) => void delete l.steps[1].slice.links['4']));
   await failsOnly(12, ({ json }) => json('lesson.json', (l) => void (l.steps[1].slice.links['4'] = 'notAPart')));
   // A 13-line slice is too long (12 is the limit outside Module 15).

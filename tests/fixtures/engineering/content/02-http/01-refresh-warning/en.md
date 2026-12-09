@@ -32,6 +32,10 @@ Runs this function for each POST to /orders.
 Answers the browser.
 @@ line server.js:5
 Ends the handler.
+@@ line server.js:6
+Runs this function for each GET of /cart.
+@@ line server.js:7
+Sends the cart page: a form that POSTs to /orders.
 
 @@ file pages.js
 The shop's pages.
