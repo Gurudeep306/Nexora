@@ -143,7 +143,7 @@ test('the real kinds registry: every kind has an engine and a step-list message'
   const { KINDS, messageIdOf } = await imp(ENG, 'engines', 'kinds.ts');
   const en = require(path.join(ENG, 'i18n', 'en.json'));
   for (const [kind, spec] of Object.entries(KINDS)) {
-    assert.match(kind, /^[a-z]+\.[a-z0-9.-]+$/);
+    assert.match(kind, /^[a-z]+(\.[a-z0-9-]+)*$/);
     assert.ok(spec.engine);
     assert.ok(en[messageIdOf(kind)], `${kind} needs ${messageIdOf(kind)} in i18n/en.json`);
   }

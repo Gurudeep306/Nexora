@@ -6,7 +6,8 @@
   test fails if any engine emits one.
 
   Each engine's phase adds its own kinds here (P03 jsrun, P04 sandbox, P05
-  browser, …). No engine exists yet, so the list starts empty.
+  browser, …). A step-list message gets the event's data as its values, plus
+  `file` and `line` from the event's `at` when it has one.
 */
 import type { EngineName } from '../contracts.ts'
 
@@ -21,7 +22,27 @@ export interface KindSpec {
 }
 
 /** Every registered kind. Keys are the kind ('http.request'); the message id is `eng.event.<kind>`. */
-export const KINDS: Record<string, KindSpec> = {}
+export const KINDS: Record<string, KindSpec> = {
+  // jsrun (P03, ENGINES.md §5): JavaScript with every step recorded
+  'code.line': { engine: 'jsrun', data: { step: 'integer', node: 'string' } },
+  'var.set': { engine: 'jsrun', data: { name: 'string', value: 'unknown' } },
+  'call.enter': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer' } },
+  'call.exit': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer' } },
+  'stack': { engine: 'jsrun', data: { frames: 'array' } },
+  'await.suspend': { engine: 'jsrun', data: { fn: 'string', call: 'integer', kind: 'string' } },
+  'await.resume': { engine: 'jsrun', data: { fn: 'string', call: 'integer', value: 'unknown' } },
+  'promise.state': { engine: 'jsrun', data: { promise: 'integer', state: 'string', value: 'unknown?' } },
+  'promise.then': { engine: 'jsrun', data: { promise: 'integer', state: 'string' } },
+  'microtask.queue': { engine: 'jsrun', data: { source: 'string', promise: 'integer' } },
+  'microtask.run': { engine: 'jsrun', data: {} },
+  'timer.set': { engine: 'jsrun', data: { timer: 'integer', delay: 'number', due: 'integer', repeat: 'boolean' } },
+  'timer.clear': { engine: 'jsrun', data: { timer: 'integer' } },
+  'task.queue': { engine: 'jsrun', data: { task: 'integer', timer: 'integer', source: 'string' } },
+  'task.run': { engine: 'jsrun', data: { task: 'integer', timer: 'integer', source: 'string' } },
+  'console': { engine: 'jsrun', data: { method: 'string', text: 'string' } },
+  'error': { engine: 'jsrun', data: { name: 'string', message: 'string', uncaught: 'boolean' } },
+  'limit.hit': { engine: 'jsrun', data: { limit: 'string' } },
+}
 
 /** The message id of a kind's step-list line. */
 export const messageIdOf = (kind: string): string => `eng.event.${kind}`
