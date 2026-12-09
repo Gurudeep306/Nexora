@@ -687,6 +687,18 @@ fixed seeds of every engine in Chromium, Firefox and WebKit (Playwright) and
 requires byte-identical canonical event logs. Learner code inside jsrun is
 safe already: QuickJS brings its own maths library in WebAssembly.
 
+**Built (P02, 2026-12-09).** `engines/core/math.ts` gives `exp`, `ln`,
+`pow` and fixed-point helpers from exactly specified operations only; tested
+against reference values, they are within 2 units in the last place for the
+constants and within 4 across the whole range. `scripts/engineering/lint.mjs`
+refuses approximate `Math` functions, `**`, `Date`, `Math.random`, timers,
+locale formatting, the page and the network in every engine core, and
+`scripts/engineering/determinism.mjs` runs four fixed seeds of a fixture
+engine (seeded draws, `exp`, `ln`, `pow`, a clock and a cause chain) in Node,
+Chromium, Firefox and WebKit, in CI on every pull request. Every engine's
+phase adds its own records to it. Here, Node and Chromium gave identical
+bytes; Firefox and WebKit run in CI.
+
 ## R39. Translators can't work in our file format — settled
 
 **Finding.** Weblate (free to self-host, and free hosted for libre projects)

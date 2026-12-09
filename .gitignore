@@ -78,3 +78,6 @@ GATE_PYQ/
 docs/voice/tests/asr/*/*.wav
 docs/voice/tests/asr/*/*.flac
 docs/voice/tests/asr/results/
+
+# Nexora Engineering: sources fetched once for the originality check (LESSON-SPEC.md §6 rule 9)
+.cache/

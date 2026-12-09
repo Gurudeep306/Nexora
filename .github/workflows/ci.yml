@@ -46,6 +46,35 @@ jobs:
         run: npm run notes:check
       - name: Tests (incl. cloud-database end-to-end)
         run: npm test
+      # Nexora Engineering: the plan's cross-references, then every lesson,
+      # shared content file, interface word and source rule (LESSON-SPEC.md §6).
+      - name: Engineering plan
+        run: node scripts/engineering/check-plan.mjs
+      - name: Engineering content (npm run engineering:check)
+        run: npm run engineering:check
+
+  # The same seeds must give byte-identical event logs in Chromium, Firefox and
+  # WebKit (docs/engineering/RISKS.md R38). Playwright is pinned here only.
+  engineering-determinism:
+    name: Engineering determinism (Chromium, Firefox, WebKit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci --prefix client --no-audit --no-fund
+      - name: Playwright and its three browsers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+      - name: Same seeds, same bytes in every browser
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/determinism.mjs --require-all
 
   notes-checks:
     name: GATE notes verification scripts
