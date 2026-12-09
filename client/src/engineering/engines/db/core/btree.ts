@@ -159,7 +159,12 @@ export function btree(name: string, options: { maxKeys: number; unique: boolean;
     the leaves.
   */
   function range(r: { lo?: Value[]; loInclusive?: boolean; hi?: Value[]; hiInclusive?: boolean }): Tid[] {
-    const out: Tid[] = []
+    return rangeEntries(r).map((e) => e.tid)
+  }
+
+  /** the entries (key and TID) between two bounds, in key order: what an index-only scan reads */
+  function rangeEntries(r: { lo?: Value[]; loInclusive?: boolean; hi?: Value[]; hiInclusive?: boolean }): Entry[] {
+    const out: Entry[] = []
     // descend with the smallest possible entry for lo: the key prefix with the lowest TID
     let n = read(root, 0)
     let level = 0
@@ -179,7 +184,7 @@ export function btree(name: string, options: { maxKeys: number; unique: boolean;
           const c = prefixCmp(e.key, r.hi)
           if (c > 0 || (c === 0 && !r.hiInclusive)) return out
         }
-        out.push(e.tid)
+        out.push(e)
       }
       if (leaf.next === null) return out
       leaf = read(leaf.next, level) as Leaf
@@ -315,7 +320,7 @@ export function btree(name: string, options: { maxKeys: number; unique: boolean;
     return problems
   }
 
-  return { name, insert, remove, lookup, range, shape, check, height: () => height, pageCount: () => nodes.size, root: () => root }
+  return { name, insert, remove, lookup, range, rangeEntries, shape, check, height: () => height, pageCount: () => nodes.size, root: () => root }
 }
 
 export type Btree = ReturnType<typeof btree>

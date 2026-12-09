@@ -16,7 +16,7 @@
 import type { Expr, FromItem, Select } from './parser.ts'
 import { compile, deparse, aggregateValues, type AggState, type Column, type Compiled, type Ctx, type Env, type SubPlan, commonType, typeName } from './expr.ts'
 import type { Catalog, Index, Table, TableStats } from './catalog.ts'
-import type { SqlType, Tid, Value } from './storage.ts'
+import type { SqlType, Value } from './storage.ts'
 import { compareForSort, compareNonNull, hashKey, SqlError } from './values.ts'
 import { ln, LN_2 } from '../../core/math.ts'
 
@@ -77,6 +77,8 @@ interface RelInfo {
   stats: TableStats | null
   /** where this relation's columns start in a joined row */
   offset: number
+  /** the columns the query reads from this relation (null: all of them); an index holding them all allows an index-only scan */
+  needed?: Set<number> | null
 }
 
 const DEFAULT_EQ_SEL = 0.005
@@ -333,7 +335,7 @@ interface IndexBound {
 }
 
 /** an index scan if one fits a condition on the index's first column; null otherwise */
-function indexScan(rel: RelInfo, idx: Index, filters: Expr[], ctx: Ctx): PlanNode | null {
+function indexScans(rel: RelInfo, idx: Index, filters: Expr[], ctx: Ctx): PlanNode[] {
   const t = rel.table!
   const st = rel.stats!
   const scope: Ctx = { ...ctx, columns: rel.columns, agg: null }
@@ -372,7 +374,7 @@ function indexScan(rel: RelInfo, idx: Index, filters: Expr[], ctx: Ctx): PlanNod
       break
     }
   }
-  if (!bounds.length) return null
+  if (!bounds.length) return []
   const rest = filters.filter((f) => !used.includes(f))
   const restC = rest.map((f) => compile(f, scope))
   const condSel = used.reduce((s, f) => s * selectivity(f, [rel]), 1)
@@ -383,58 +385,216 @@ function indexScan(rel: RelInfo, idx: Index, filters: Expr[], ctx: Ctx): PlanNod
   const leafPages = Math.max(1, idx.tree.pageCount())
   const indexPages = Math.max(1, Math.ceil(condSel * leafPages))
   const descent = Math.ceil(ln(Math.max(2, n)) / LN_2) * COST.cpuOperator + (idx.tree.height() + 1) * 50 * COST.cpuOperator
-  const pagesFetched = Math.min(st.pages, (2 * st.pages * tuples) / (2 * st.pages + tuples))
+  // PostgreSQL's index_pages_fetched (Mackert and Lohman), rounded up to whole pages as costsize.c does
+  const pagesFetched = Math.ceil(Math.min(st.pages, (2 * st.pages * tuples) / (2 * st.pages + tuples)))
   const maxIO = pagesFetched * COST.randomPage
   const minIO = COST.randomPage + (Math.ceil(condSel * st.pages) - 1) * COST.seqPage
   const corr = st.cols[first].correlation
   const heapIO = maxIO + corr * corr * (Math.max(minIO, 0) - maxIO)
-  const startup = descent
-  const total = startup + indexPages * COST.randomPage + tuples * (COST.cpuIndexTuple + COST.cpuOperator) + heapIO + tuples * COST.cpuTuple + tuples * rest.length * COST.cpuOperator
+  const indexCost = descent + indexPages * COST.randomPage + tuples * (COST.cpuIndexTuple + COST.cpuOperator)
+  const restCost = tuples * rest.length * COST.cpuOperator
   const colName = rel.columns[first].name
   const condText = bounds.map((b) => `(${colName} ${b.op} ${b.value.text})`).join(' AND ')
-  const node: PlanNode = {
+  const cond = bounds.length === 1 ? condText : `(${condText})`
+  const filterProps: [string, string][] = restC.length ? [['Filter', andText(restC)]] : []
+  const on = `${t.name}${rel.alias !== t.name ? ' ' + rel.alias : ''}`
+  const rows = clampRows(n * sel)
+
+  /** the index entries the bounds select, in key order */
+  const entries = (outer: Env | null) => {
+    const env0 = { row: [] as Value[], outer }
+    let lo: Value[] | undefined
+    let hi: Value[] | undefined
+    let loIn = true
+    let hiIn = true
+    for (const b of bounds) {
+      const v = b.value.eval(env0)
+      if (v === null) return []
+      if (b.op === '=' || b.op === '>=' || b.op === '>') {
+        if (!lo || compareNonNull(v, lo[0]) > 0 || (compareNonNull(v, lo[0]) === 0 && b.op === '>')) {
+          lo = [v]
+          loIn = b.op !== '>'
+        }
+      }
+      if (b.op === '=' || b.op === '<=' || b.op === '<') {
+        if (!hi || compareNonNull(v, hi[0]) < 0 || (compareNonNull(v, hi[0]) === 0 && b.op === '<')) {
+          hi = [v]
+          hiIn = b.op !== '<'
+        }
+      }
+    }
+    // NULLs sort last in the index: rows whose key is NULL never match a comparison
+    return idx.tree.rangeEntries({ lo, loInclusive: loIn, hi, hiInclusive: hiIn }).filter((e) => e.key[0] !== null)
+  }
+  const keep = (values: Value[], outer: Env | null) => restC.every((c) => c.eval({ row: values, outer }) === true)
+
+  const paths: PlanNode[] = []
+  // 1. Index Scan: each match in key order, its heap page read for it (random reads unless the table is in key order)
+  paths.push(counted({
     type: 'Index Scan',
-    label: `using ${idx.name} on ${t.name}${rel.alias !== t.name ? ' ' + rel.alias : ''}`,
-    startup,
-    total,
-    rows: clampRows(n * sel),
+    label: `using ${idx.name} on ${on}`,
+    startup: descent,
+    total: indexCost + heapIO + tuples * COST.cpuTuple + restCost,
+    rows,
     width: st.width,
-    props: [['Index Cond', bounds.length === 1 ? condText : `(${condText})`], ...(restC.length ? ([['Filter', andText(restC)]] as [string, string][]) : [])],
+    props: [['Index Cond', cond], ...filterProps],
     children: [],
     columns: rel.columns,
     run: function* (outer) {
-      const env0 = { row: [] as Value[], outer }
-      let lo: Value[] | undefined
-      let hi: Value[] | undefined
-      let loIn = true
-      let hiIn = true
-      for (const b of bounds) {
-        const v = b.value.eval(env0)
-        if (v === null) return
-        if (b.op === '=' || b.op === '>=' || b.op === '>') {
-          if (!lo || compareNonNull(v, lo[0]) > 0 || (compareNonNull(v, lo[0]) === 0 && b.op === '>')) {
-            lo = [v]
-            loIn = b.op !== '>'
-          }
-        }
-        if (b.op === '=' || b.op === '<=' || b.op === '<') {
-          if (!hi || compareNonNull(v, hi[0]) < 0 || (compareNonNull(v, hi[0]) === 0 && b.op === '<')) {
-            hi = [v]
-            hiIn = b.op !== '<'
-          }
-        }
-      }
-      // NULLs sort last in the index: an open upper bound must stop before them
-      const tids: Tid[] = idx.tree.range({ lo, loInclusive: loIn, hi, hiInclusive: hiIn })
-      for (const tid of tids) {
-        const values = t.heap.get(tid)
-        if (!values || values[first] === null) continue
-        const env = { row: values, outer }
-        if (restC.every((c) => c.eval(env) === true)) yield values
+      for (const e of entries(outer)) {
+        const values = t.heap.get(e.tid)
+        if (values && keep(values, outer)) yield values
       }
     },
+  }))
+
+  // 2. Bitmap Heap Scan over a Bitmap Index Scan: the matches' TIDs first, then each heap page once, in page order
+  //    (PostgreSQL's cost_bitmap_heap_scan: the cost per page falls from random_page_cost toward seq_page_cost as more of the table is read)
+  const T = Math.max(1, st.pages)
+  const costPerPage = pagesFetched >= 2 ? COST.randomPage - (COST.randomPage - COST.seqPage) * Math.sqrt(pagesFetched / T) : COST.randomPage
+  const bitmapIndex: PlanNode = counted({
+    type: 'Bitmap Index Scan',
+    label: `on ${idx.name}`,
+    startup: 0,
+    total: indexCost,
+    rows: clampRows(tuples),
+    width: 0,
+    props: [['Index Cond', cond]],
+    children: [],
+    columns: [],
+    run: () => [],
+  })
+  paths.push(counted({
+    type: 'Bitmap Heap Scan',
+    label: `on ${on}`,
+    startup: indexCost + 0.1 * COST.cpuOperator * tuples,
+    total: indexCost + 0.1 * COST.cpuOperator * tuples + pagesFetched * costPerPage + tuples * (COST.cpuTuple + COST.cpuOperator) + restCost,
+    rows,
+    width: st.width,
+    props: [['Recheck Cond', cond], ...filterProps],
+    children: [bitmapIndex],
+    columns: rel.columns,
+    run: function* (outer) {
+      bitmapIndex.actual!.loops++
+      const tids = entries(outer).map((e) => e.tid)
+      bitmapIndex.actual!.rows += tids.length
+      tids.sort((a, b) => a.page - b.page || a.slot - b.slot)
+      for (const tid of tids) {
+        const values = t.heap.get(tid)
+        if (values && keep(values, outer)) yield values
+      }
+    },
+  }))
+
+  // 3. Index Only Scan: when every column the query reads is in the index, the heap is never read
+  //    (stage 1 has no row versions, so every row is visible and no heap check is needed)
+  const needed = rel.needed
+  if (needed && [...needed].every((c) => idx.cols.includes(c)) && rest.every((f) => [...(relCols(f, rel) ?? [-1])].every((c) => idx.cols.includes(c)))) {
+    paths.push(counted({
+      type: 'Index Only Scan',
+      label: `using ${idx.name} on ${on}`,
+      startup: descent,
+      total: indexCost + tuples * COST.cpuTuple + restCost,
+      rows,
+      width: st.width,
+      props: [['Index Cond', cond], ...filterProps],
+      children: [],
+      columns: rel.columns,
+      run: function* (outer) {
+        for (const e of entries(outer)) {
+          const values: Value[] = rel.columns.map(() => null)
+          idx.cols.forEach((c, k) => (values[c] = e.key[k]))
+          if (keep(values, outer)) yield values
+        }
+      },
+    }))
   }
-  return counted(node)
+  return paths
+}
+
+/** the columns of one relation an expression reads (null when it cannot tell) */
+function relCols(e: Expr, rel: RelInfo): Set<number> | null {
+  const out = new Set<number>()
+  let ok = true
+  walkExpr(e, (x) => {
+    if (x.k === 'star') ok = false
+    if (x.k !== 'col') return
+    if (x.table && x.table !== rel.alias) return
+    const c = rel.columns.findIndex((col) => col.name === x.name)
+    if (c >= 0) out.add(c)
+  })
+  return ok ? out : null
+}
+
+/** every expression inside an expression, subqueries included */
+function walkExpr(e: Expr | null, f: (x: Expr) => void) {
+  if (!e) return
+  f(e)
+  switch (e.k) {
+    case 'un':
+    case 'isnull':
+    case 'isbool':
+    case 'cast':
+      return walkExpr(e.e, f)
+    case 'bin':
+      walkExpr(e.l, f)
+      return walkExpr(e.r, f)
+    case 'between':
+      walkExpr(e.e, f)
+      walkExpr(e.lo, f)
+      return walkExpr(e.hi, f)
+    case 'in':
+      walkExpr(e.e, f)
+      e.list?.forEach((x) => walkExpr(x, f))
+      if (e.sub) walkSelect(e.sub, f)
+      return
+    case 'like':
+      walkExpr(e.e, f)
+      return walkExpr(e.pattern, f)
+    case 'case':
+      walkExpr(e.operand, f)
+      e.whens.forEach(([a, b]) => (walkExpr(a, f), walkExpr(b, f)))
+      return walkExpr(e.else, f)
+    case 'fn':
+      return e.args.forEach((x) => walkExpr(x, f))
+    case 'exists':
+    case 'sub':
+      return walkSelect(e.sub, f)
+  }
+}
+
+function walkFrom(item: FromItem, f: (x: Expr) => void) {
+  if (item.k === 'join') {
+    walkFrom(item.l, f)
+    walkFrom(item.r, f)
+    walkExpr(item.on, f)
+  } else if (item.k === 'subquery') walkSelect(item.sub, f)
+}
+
+function walkSelect(s: Select, f: (x: Expr) => void) {
+  s.items.forEach((i) => walkExpr(i.e, f))
+  s.from.forEach((x) => walkFrom(x, f))
+  walkExpr(s.where, f)
+  s.groupBy.forEach((x) => walkExpr(x, f))
+  walkExpr(s.having, f)
+  s.orderBy.forEach((o) => walkExpr(o.e, f))
+}
+
+/** the columns a whole query reads from a relation: every reference by its alias, or by a name only it has; * means all */
+function neededColumns(sel: Select, rel: RelInfo, rels: RelInfo[]): Set<number> | null {
+  const out = new Set<number>()
+  let all = false
+  walkSelect(sel, (x) => {
+    if (x.k === 'star' && (!x.table || x.table === rel.alias)) all = true
+    if (x.k !== 'col') return
+    if (x.table && x.table !== rel.alias) return
+    const c = rel.columns.findIndex((col) => col.name === x.name)
+    if (c < 0) return
+    // an unqualified name another relation also has is counted here too (the query itself decides; this only keeps the scan safe)
+    void rels
+    out.add(c)
+  })
+  return all ? null : out
 }
 
 // ---------------------------------------------------------------- joins
@@ -699,19 +859,48 @@ function indexNestedLoop(type: JoinType, l: Side, r: Side, conds: Expr[], ctx: C
     const joinScope: Ctx = { ...ctx, columns: joinedColumns(l, r), agg: null }
     const restC = rest.map((x) => compile(x, joinScope))
     const perLookup = Math.max(1, st.rows / Math.max(1, st.cols[c.col].nDistinct))
-    const innerCost = (idx.tree.height() + 1) * 50 * COST.cpuOperator + COST.randomPage + perLookup * (COST.cpuIndexTuple + COST.cpuTuple + COST.randomPage / Math.max(1, perLookup))
-    const inner: PlanNode = counted({
-      type: 'Index Scan',
-      label: `using ${idx.name} on ${rel.table!.name}${rel.alias !== rel.table!.name ? ' ' + rel.alias : ''}`,
-      startup: 0,
-      total: innerCost,
-      rows: clampRows(perLookup * innerFilters.reduce((s, f) => s * selectivity(f, [rel]), 1)),
-      width: st.width,
-      props: [['Index Cond', `(${rel.columns[c.col].name} = ${lkey.text})`], ...(innerC.length ? ([['Filter', andText(innerC)]] as [string, string][]) : [])],
-      children: [],
-      columns: rel.columns,
-      run: () => [],
-    })
+    // one lookup's cost, as indexScans() costs a scan: the index part, then the heap as an index scan or as a bitmap scan
+    const T = Math.max(1, st.pages)
+    const descent = Math.ceil(ln(Math.max(2, st.rows)) / LN_2) * COST.cpuOperator + (idx.tree.height() + 1) * 50 * COST.cpuOperator
+    const indexCost = descent + COST.randomPage + perLookup * (COST.cpuIndexTuple + COST.cpuOperator)
+    const pagesFetched = Math.ceil(Math.min(T, (2 * T * perLookup) / (2 * T + perLookup)))
+    const corr = st.cols[c.col].correlation
+    const maxIO = pagesFetched * COST.randomPage
+    const minIO = COST.randomPage + (Math.ceil((perLookup / Math.max(1, st.rows)) * T) - 1) * COST.seqPage
+    const plainCost = indexCost + maxIO + corr * corr * (Math.max(minIO, 0) - maxIO) + perLookup * COST.cpuTuple
+    const perPage = pagesFetched >= 2 ? COST.randomPage - (COST.randomPage - COST.seqPage) * Math.sqrt(pagesFetched / T) : COST.randomPage
+    const bitmapCost = indexCost + 0.1 * COST.cpuOperator * perLookup + pagesFetched * perPage + perLookup * (COST.cpuTuple + COST.cpuOperator)
+    const bitmap = bitmapCost < plainCost
+    const innerCost = Math.min(plainCost, bitmapCost)
+    const innerRows = clampRows(perLookup * innerFilters.reduce((s, f) => s * selectivity(f, [rel]), 1))
+    const condText = `(${rel.columns[c.col].name} = ${lkey.text})`
+    const filterProps: [string, string][] = innerC.length ? [['Filter', andText(innerC)]] : []
+    const on = `${rel.table!.name}${rel.alias !== rel.table!.name ? ' ' + rel.alias : ''}`
+    const inner: PlanNode = bitmap
+      ? counted({
+          type: 'Bitmap Heap Scan',
+          label: `on ${on}`,
+          startup: indexCost,
+          total: innerCost,
+          rows: innerRows,
+          width: st.width,
+          props: [['Recheck Cond', condText], ...filterProps],
+          children: [counted({ type: 'Bitmap Index Scan', label: `on ${idx.name}`, startup: 0, total: indexCost, rows: clampRows(perLookup), width: 0, props: [['Index Cond', condText]], children: [], columns: [], run: () => [] })],
+          columns: rel.columns,
+          run: () => [],
+        })
+      : counted({
+          type: 'Index Scan',
+          label: `using ${idx.name} on ${on}`,
+          startup: 0,
+          total: innerCost,
+          rows: innerRows,
+          width: st.width,
+          props: [['Index Cond', condText], ...filterProps],
+          children: [],
+          columns: rel.columns,
+          run: () => [],
+        })
     const sel = conds.reduce((s, x) => s * selectivity(x, rels), 1)
     const rows = joinRows(type, l.node.rows, rel.stats!.rows * innerFilters.reduce((s, f) => s * selectivity(f, [rel]), 1), sel)
     const rw = rel.columns.length
@@ -731,7 +920,10 @@ function indexNestedLoop(type: JoinType, l: Side, r: Side, conds: Expr[], ctx: C
           let matched = false
           if (v !== null) {
             inner.actual!.loops++
-            for (const tid of idx.tree.lookup([v])) {
+            const tids = idx.tree.lookup([v])
+            // a bitmap scan reads the heap in page order
+            if (bitmap) tids.sort((x, y) => x.page - y.page || x.slot - y.slot)
+            for (const tid of tids) {
               const rv = rel.table!.heap.get(tid)
               if (!rv) continue
               if (!innerC.every((x) => x.eval({ row: rv, outer }) === true)) continue
@@ -763,10 +955,7 @@ interface Built {
 /** the cheapest scan of one base relation */
 function accessPath(rel: RelInfo, filters: Expr[], ctx: Ctx): PlanNode {
   let best = seqScan(rel, filters, ctx)
-  for (const idx of rel.table!.indexes) {
-    const p = indexScan(rel, idx, filters, ctx)
-    if (p && p.total < best.total) best = p
-  }
+  for (const idx of rel.table!.indexes) for (const p of indexScans(rel, idx, filters, ctx)) if (p.total < best.total) best = p
   return best
 }
 
@@ -888,6 +1077,7 @@ export function planSelect(sel: Select, outerCtx: Ctx | null, pc: PlanContext): 
   const base: Ctx = { columns: [], outer: outerCtx, plan: subplan, agg: null }
   // FROM: every relation, then the joins
   const rels: RelInfo[] = sel.from.flatMap((f) => relationsOf(f, pc, base))
+  for (const r of rels) r.needed = r.table ? neededColumns(sel, r, rels) : null
   const seen = new Set<string>()
   for (const r of rels) {
     if (seen.has(r.alias)) err('42712', `table name "${r.alias}" specified more than once`)
