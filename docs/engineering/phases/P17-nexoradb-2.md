@@ -1,6 +1,6 @@
 # P17 — NexoraDB, stage 2: transactions, row versions, isolation
 
-**Status:** not started. **Branch:** `claude/eng-p17-nexoradb-2-<timestamp>`.
+**Status:** in progress. **Branch:** `claude/eng-p17-nexoradb-2-<timestamp>`.
 **Pull request title:** `Engineering P17: NexoraDB, stage 2: transactions, row versions, isolation`.
 
 ## Goal
