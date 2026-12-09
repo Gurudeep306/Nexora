@@ -11,7 +11,7 @@ import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
 import { useQuickChat } from '@/components/social/chat/quick'
-import { AdminRoute, AuthorRoute, EngineeringPrototypeRoute, HiveRoute } from '@/components/admin/AdminRoute'
+import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPrototypeRoute, HiveRoute } from '@/components/admin/AdminRoute'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -288,6 +288,7 @@ export default function App() {
             <Route path="/admin" element={<AdminRoute />} />
             <Route path="/admin/problems/:id" element={<AuthorRoute />} />
             <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
+            <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

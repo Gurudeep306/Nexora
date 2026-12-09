@@ -245,6 +245,10 @@ const REF_W = 54
 const PILL_H = 34
 const RECORD_H = 60
 const CELL = 52
+/** A part (parts.tsx): its drawing on top, its name under it. */
+export const PART_W = 104
+export const PART_H = 84
+export const PART_ART = 60
 const CIRCLE = 48
 
 export function measureLesson(lesson: Lesson): Metrics {
@@ -318,6 +322,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else if (b.shape === 'record') need = Math.max(58, tw + 30)
       else if (b.shape === 'circle') need = Math.max(CIRCLE, tw + 20)
       else if (b.shape === 'gate') need = 64
+      else if (b.shape === 'part') need = Math.max(PART_W, tw + 20)
       else if (b.shape === 'bar') need = 0
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
@@ -366,6 +371,7 @@ export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: 
 function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const d = m.data[`${b.of}:${b.group ?? b.shape}`] ?? CELL
   if (b.shape === 'gate') return { w: 64, h: 52 }
+  if (b.shape === 'part') return { w: d, h: PART_H }
   if (b.shape === 'keys') return { w: d * Math.max(1, b.fields.filter((x) => !x.ref).length), h: 42 }
   if (b.shape === 'dot') return { w: 16, h: 16 }
   if (b.group === 'io') return { w: d, h: 44 }
@@ -797,11 +803,11 @@ const timeline: Builder = (s, f, m, width) => {
   }
   const axisY = pad + lanes.length * laneH - 10 + pad + 16
   const marks: Mark[] = [
-    ...[...edges].sort((a, b) => a - b).map((t) => ({ id: `${s.id}-t${t}`, text: String(t), x: lw + pad + t * u, y: axisY, anchor: 'middle' as const })),
+    ...[...edges].sort((a, b) => a - b).map((t) => ({ id: `${s.id}-t${t}`, text: String(Math.round(t * (s.scale ?? 1) * 1000) / 1000), x: lw + pad + t * u, y: axisY, anchor: 'middle' as const })),
     ...lanes.map((t, k) => ({ id: `${s.id}-l${k}`, text: t, x: lw - 8, y: pad + k * laneH + h / 2 + 4, anchor: 'end' as const })),
   ].filter((x) => x.text !== '')
   const W = lw + 2 * pad + tmax * u
-  const rules: Rule[] = s.now !== null && s.now !== undefined ? [{ id: `${s.id}-now`, x: lw + pad + s.now * u, y0: -6, y1: axisY - 12, label: `t = ${s.now}` }] : []
+  const rules: Rule[] = s.now !== null && s.now !== undefined ? [{ id: `${s.id}-now`, x: lw + pad + s.now * u, y0: -6, y1: axisY - 12, label: `t = ${Math.round(s.now * (s.scale ?? 1) * 1000) / 1000}` }] : []
   // Reference marks: a thin rule with its name under the axis.
   for (const tk of s.ticks ?? []) {
     marks.push({ id: `${s.id}-k${tk.label}`, text: tk.label, x: lw + pad + tk.at * u, y: axisY + 16, anchor: 'middle' })

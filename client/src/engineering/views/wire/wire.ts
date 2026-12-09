@@ -13,6 +13,9 @@ import type { Frame, Tone } from '../../../motion/model.ts'
 import { motion } from '../../../motion/record.ts'
 import { responseChip } from '../grammar.ts'
 import { hostOf, pathOf, statusText } from '../http.ts'
+
+/** The reason words alone ("OK"): the chip puts the code in front itself. */
+const reasonOf = (status: number, reason?: string) => statusText(status, reason).slice(String(status).length).trim()
 import { inStep, stepLines, type StepRange } from '../run.ts'
 
 /** The kinds the Wire draws (and lists for screen readers). */
@@ -61,7 +64,7 @@ export function wireMessages(events: readonly EngineEvent[], t: Translator): { a
           if (k === 'cors.block' && (events[j].data as Record<string, unknown>).url === d.url) blocked = true
           if (k === 'http.send' || k === 'fetch.done' || k === 'page.load') break
         }
-        const chip = responseChip(Number(d.status), statusText(Number(d.status)))
+        const chip = responseChip(Number(d.status), reasonOf(Number(d.status)))
         msgs.push({
           seq: e.seq,
           from: site(String(d.url)),
@@ -78,7 +81,7 @@ export function wireMessages(events: readonly EngineEvent[], t: Translator): { a
       msgs.push({ seq: e.seq, from: BROWSER, to: site(String(d.url ?? '')), text: `${d.method} ${d.path}`, rest: 'base', request: true })
     } else if (e.kind === 'http.response') {
       const to = msgs.length ? msgs[msgs.length - 1].to : site('')
-      const chip = responseChip(Number(d.status), statusText(Number(d.status), String(d.reason ?? '')))
+      const chip = responseChip(Number(d.status), reasonOf(Number(d.status), String(d.reason ?? '')))
       msgs.push({ seq: e.seq, from: to, to: BROWSER, text: chip.text, rest: chip.tone, request: false })
     }
   }

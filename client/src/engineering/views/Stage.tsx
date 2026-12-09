@@ -15,7 +15,7 @@
 
   Views never call engines (C5): the stage passes them the run's events.
 */
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from '../adapters/react.ts'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from '../adapters/react.ts'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/sc/sheet'
 import type { EngineEvent } from '../contracts.ts'
 import { translator } from '../i18n/index.ts'
@@ -213,7 +213,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
   }
   const nameOf = (v: ViewId) => t(`eng.ui.view.${v}`)
   const shown: ViewId[] = partner ? [current, partner].sort((a, b) => tabs.indexOf(a) - tabs.indexOf(b)) : [current]
-  const keysId = useMemo(() => `ev-keys-${Math.random().toString(36).slice(2, 8)}`, [])
+  const keysId = useId()
   const tabIds = useMemo(() => Object.fromEntries(views.map((v) => [v, `${keysId}-${v}`])), [views, keysId])
 
   return (

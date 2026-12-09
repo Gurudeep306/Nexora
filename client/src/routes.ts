@@ -67,6 +67,7 @@ export const pageLoaders = {
   NotFoundPage: () => import('@/pages/NotFoundPage'),
   AdminPage: () => import('@/pages/AdminPage'),
   EngineeringPrototypePage: () => import('@/pages/engineering/prototype/EngineeringPrototypePage'),
+  EngineeringGalleryPage: () => import('@/pages/engineering/gallery/EngineeringGalleryPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
   HivePage: () => import('@/hive/HivePage'),
 } satisfies Record<string, Loader>

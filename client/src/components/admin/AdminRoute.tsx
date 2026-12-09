@@ -9,6 +9,7 @@ const AdminPage = lazy(pageLoaders.AdminPage)
 const AuthorProblemPage = lazy(pageLoaders.AuthorProblemPage)
 const HivePage = lazy(pageLoaders.HivePage)
 const EngineeringPrototypePage = lazy(pageLoaders.EngineeringPrototypePage)
+const EngineeringGalleryPage = lazy(pageLoaders.EngineeringGalleryPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
 
 /**
@@ -92,4 +93,18 @@ export function EngineeringPrototypeRoute() {
   }
   if (!isStaff) return <NotFoundPage />
   return <EngineeringPrototypePage />
+}
+
+/** /engineering-gallery: the engineering course's view gallery (P06). Staff only; to anyone else the ordinary 404 page. */
+export function EngineeringGalleryRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (loading && !status) {
+    return (
+      <div className="py-8" aria-busy="true">
+        <LoadingBlock rows={6} />
+      </div>
+    )
+  }
+  if (!isStaff) return <NotFoundPage />
+  return <EngineeringGalleryPage />
 }

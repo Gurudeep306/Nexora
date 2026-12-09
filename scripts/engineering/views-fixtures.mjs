@@ -16,7 +16,8 @@ const DIR = join(ROOT, 'tests/fixtures/engineering/events')
 const ENG = join(ROOT, 'client/src/engineering')
 const load = (p) => import(pathToFileURL(join(ENG, p)).href)
 
-export async function buildRuns() {
+/** Play a story: each item is one browser action (a list of actions runs them at the same time). */
+async function record(story) {
   const [{ Sandbox }, { NexoraBrowser }, { merger, stepsByAction }] = await Promise.all([load('engines/sandbox/engine.ts'), load('engines/browser/core/browser.ts'), load('views/merge.ts')])
   const serverSource = readFileSync(join(ENG, 'engines/sandbox/server.js'), 'utf8')
   const files = { 'server.js': readFileSync(join(DIR, 'app/server.js'), 'utf8') }
@@ -35,7 +36,17 @@ export async function buildRuns() {
   // Another site with no CORS headers: the page's fetch to it is blocked.
   const api = async () => ({ status: 200, headers: [['Content-Type', 'application/json']], body: new TextEncoder().encode('{"price":499}') })
   browser = NexoraBrowser.create({ sites: { 'shop.example': shop, 'api.example': api }, seed: 1 })
-  const story = [
+  for (const step of story(browser)) {
+    action += 1
+    await (Array.isArray(step) ? Promise.all(step.map((f) => f())) : step())
+    run.take('browser', browser.events(), action)
+  }
+  const events = run.events()
+  return { files, steps: stepsByAction(events), events }
+}
+
+export async function buildRuns() {
+  const pilot = await record((browser) => [
     () => browser.navigate('https://shop.example/cart'),
     () => browser.submit('#pay'),
     () => browser.reload(),
@@ -45,20 +56,26 @@ export async function buildRuns() {
     () => browser.navigate('https://shop.example/cart'),
     () => browser.fetch('https://api.example/price'),
     () => browser.navigate('https://shop.example/broken'),
-  ]
-  for (const step of story) {
-    action += 1
-    await step()
-    run.take('browser', browser.events(), action)
-  }
-  const events = run.events()
+  ])
+  // Three requests at the same time (the Server view's lanes, the gallery's busy state).
+  const busy = await record((browser) => [
+    () => browser.navigate('https://shop.example/cart'),
+    [() => browser.fetch('https://shop.example/cart'), () => browser.fetch('https://shop.example/style.css'), () => browser.fetch('https://shop.example/broken')],
+  ])
   return {
     pilot: {
       about: 'The pilot story on the fixture shop: open the cart, pay, refresh (the browser asks first), resend (a second order), a cached stylesheet, a fetch blocked by CORS, a route that fails. Recorded from the real Browser model and Sandbox by scripts/engineering/views-fixtures.mjs.',
       label: 'Recorded',
-      files,
-      steps: stepsByAction(events),
-      events,
+      files: pilot.files,
+      steps: pilot.steps,
+      events: pilot.events,
+    },
+    busy: {
+      about: 'Three requests at the same time on the fixture shop (the cart, the stylesheet and the failing route), after opening the cart. Recorded from the real Browser model and Sandbox by scripts/engineering/views-fixtures.mjs.',
+      label: 'Recorded',
+      files: busy.files,
+      steps: busy.steps,
+      events: busy.events,
     },
   }
 }

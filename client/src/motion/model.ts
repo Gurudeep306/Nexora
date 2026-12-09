@@ -10,6 +10,8 @@
   wide screen, and movement between frames is worked out, never authored.
 */
 
+import type { PartKind, PartLoad } from './parts.tsx'
+
 /** What a block's colour means. Colour is only ever state (docs/ui/premium.md). */
 export type Tone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted' | 'cat1' | 'cat2' | 'cat3'
 
@@ -30,8 +32,8 @@ export interface Field {
   tone?: Tone
 }
 
-/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis. */
-export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot'
+/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis · part: a machine drawn with its insides (parts.tsx). */
+export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot' | 'part'
 
 /** Logic gate drawn by a 'gate' block. */
 export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
@@ -57,6 +59,10 @@ export interface Block {
   pins?: number
   /** Arrays drawn as bars: the value's height, 0–1 (sorting). */
   level?: number
+  /** Parts: which machine this block draws (server, cache, database…; parts.tsx). */
+  part?: PartKind
+  /** Parts: its state, drawn as shape and colour (idle, busy, overloaded, failed). */
+  load?: PartLoad
 }
 
 /** A drawn connection that is not a reference field: tree child, graph edge, chain link. */
@@ -157,6 +163,8 @@ export interface Structure {
   edgeStyle?: Record<string, { tone?: Tone; label?: string }>
   /** array: shaded ranges over cells (a window, the part still to sort); uses r0 = r1 = 0 and c0..c1. */
   ranges?: Region[]
+  /** timeline: what one unit of time stands for on the axis (10 = the axis reads 0, 10, 20… for units 0, 1, 2), so a long run stays to scale and readable. */
+  scale?: number
   /** timeline: labelled reference marks (a cost meter's n, n log n, n²). */
   ticks?: { label: string; at: number }[]
   /** axis: the number line's range and tick step. Points are 'dot' blocks placed by `at`. */

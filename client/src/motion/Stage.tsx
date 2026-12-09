@@ -4,7 +4,8 @@
   from the layout and router; this file only paints.
 */
 import { memo } from 'react'
-import { FONT, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
+import { PartArt, ART_H, ART_W } from './parts.tsx'
+import { FONT, PART_ART, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
 import { dataCell, dotY, refCell, tagRect, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
 
@@ -142,6 +143,23 @@ function Cell({ d }: { d: DrawBlock }) {
   )
 }
 
+/** A machine drawn with its insides (parts.tsx), its name under the drawing. */
+function Part({ d }: { d: DrawBlock }) {
+  const b = d.block
+  const f = b.fields[0]
+  const was = d.was?.fields[0]
+  const artH = (PART_ART * ART_H) / ART_W
+  const top = 8
+  return (
+    <>
+      <Face w={d.w} h={d.h} rx={12} />
+      <g transform={`translate(${(d.w - PART_ART) / 2} ${top})`}>{b.part && <PartArt kind={b.part} load={b.load ?? 'idle'} w={PART_ART} />}</g>
+      {f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={d.w / 2} y={top + artH + (d.h - top - artH) / 2} w={d.w - 12} wrap={d.wrap} />}
+      {d.glow > 0.01 && <rect className="nm-glow" x={-2} y={-2} width={d.w + 4} height={d.h + 4} rx={14} style={{ opacity: d.glow }} />}
+    </>
+  )
+}
+
 function Circle({ d }: { d: DrawBlock }) {
   const f = d.block.fields[0]
   const was = d.was?.fields[0]
@@ -235,7 +253,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: { d: DrawBlock; 
   return (
     <g transform={tf} opacity={d.opacity} data-id={b.id}>
       <g className="nm-block" data-tone={b.tone}>
-        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : <Cell d={d} />}
+        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : <Cell d={d} />}
       </g>
       {cap && (
         <text className="nm-caption" x={cap.x} y={cap.y} textAnchor="middle">

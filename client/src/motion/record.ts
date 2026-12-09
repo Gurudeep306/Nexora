@@ -14,6 +14,7 @@
   pointer moving from one block to another glides, and a value changing in a
   field cross-fades. Nothing here knows about pixels.
 */
+import type { PartKind, PartLoad } from './parts.tsx'
 import type { Block, Field, Frame, GateKind, InputSpec, Lesson, Link, Note, Pointer, Region, Structure, Tone } from './model.ts'
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T
@@ -237,8 +238,8 @@ export class Motion {
   }
 
   /** A timeline (a CPU Gantt chart, a disk schedule). */
-  timeline(id: string, o: { title?: string; lanes?: string[] } = {}) {
-    const s: Structure = { id, kind: 'timeline', title: o.title, lanes: o.lanes ?? [''], spans: {}, now: null }
+  timeline(id: string, o: { title?: string; lanes?: string[]; scale?: number } = {}) {
+    const s: Structure = { id, kind: 'timeline', title: o.title, lanes: o.lanes ?? [''], spans: {}, now: null, scale: o.scale }
     this.structures.push(s)
     return new TimelineApi(this, s)
   }
@@ -266,6 +267,18 @@ export class Motion {
     this.structures.push(s)
     for (const a of actors) this.addBlock({ id: `${id}:${a}`, of: id, shape: 'cell', group: 'actor', fields: [{ key: 'v', value: a }] })
     return new WireApi(this, s)
+  }
+
+  /**
+   * A system map (VISUALS.md §7.3): machines drawn with their insides
+   * (parts.tsx) on the author's grid, joined by the links between them.
+   * Each part has a state (idle, busy, overloaded, failed) drawn as shape and
+   * colour. Names wrap, never cut.
+   */
+  system(id: string, o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'graph', title: o.title, textMode: 'wrap', at: {} }
+    this.structures.push(s)
+    return new SystemApi(this, s)
   }
 
   /**
@@ -1167,5 +1180,43 @@ export class PipelineApi {
       if (b.tone === 'warn' || b.tone === 'error') continue
       b.tone = at.has(id) ? 'active' : 'base'
     }
+  }
+}
+
+/* ------------------------------------------------------------------ system */
+
+export class SystemApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** A machine at grid position `at` (columns, rows). Returns its id. */
+  part(id: string, kind: PartKind, name: string, at: [number, number], load: PartLoad = 'idle') {
+    this.m.addBlock({ id, of: this.s.id, shape: 'part', group: 'part', part: kind, load, fields: [{ key: 'v', value: name }] })
+    this.s.at![id] = at
+    return id
+  }
+
+  /** Change a part's state. */
+  load(id: string, load: PartLoad) {
+    this.m.block(id).load = load
+    return this
+  }
+
+  /** A connection between two parts (a cable, a call). */
+  connect(a: string, b: string, o: { label?: string; directed?: boolean; dashed?: boolean } = {}) {
+    this.m.link(`${this.s.id}:${a}>${b}`, a, b, { directed: o.directed ?? true, label: o.label })
+    if (o.dashed) this.m.links[`${this.s.id}:${a}>${b}`].dashed = true
+    return this
+  }
+
+  /** Light a connection while traffic flows on it (null puts it back). */
+  flow(a: string, b: string, tone: Tone | null = 'active') {
+    const l = this.m.links[`${this.s.id}:${a}>${b}`]
+    if (l) l.tone = tone ?? 'base'
+    return this
   }
 }
