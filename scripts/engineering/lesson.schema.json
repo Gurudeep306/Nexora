@@ -393,6 +393,21 @@
               "answer"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ai-check"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "answer"
+            ]
+          }
         }
       ]
     },

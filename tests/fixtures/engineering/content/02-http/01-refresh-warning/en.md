@@ -36,6 +36,24 @@ Ends the handler.
 @@ file pages.js
 The shop's pages.
 
+@@ ai-check
+An assistant wrote this handler and said it is safe to call twice. Where is the mistake?
+
+@@ ai-check.a
+The handler answers with res.send.
+@@ ai-check.a.why
+Answering is fine; the reply is not what repeats the order.
+@@ ai-check.b
+The claim that a second POST does no harm.
+@@ ai-check.b.why
+Right: each POST runs the handler again, so a second one could place a second order.
+
+@@ ai-check.answer
+A POST is not idempotent unless the server makes it so, for example with an idempotency key.
+
+@@ ai-check.prompt
+Ask: "What happens if this request is sent twice? Show me with a test."
+
 @@ check
 Check what you saw.
 

@@ -217,7 +217,7 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 | `GET /api/engineering/progress` | — | `{ lessons, placement }`: for each lesson I started, `{ version, state, predictions, ai, check, drills, doneAt }` (`state` is `started` or `done`; `predictions`, `ai` and `drills` list the step or drill ids answered; `check` is my best score 0–1 or null); for each module, `{ passed, at }` |
 | `POST /api/engineering/lessons/:id/predictions` | `{ step, option }` | `{ ok }` (recorded once per step) |
 | `POST /api/engineering/lessons/:id/check` | `{ answers }` | `{ correct, reasons }` |
-| `POST /api/engineering/lessons/:id/ai-check` | `{ step, answer }` (the option the learner picked as the mistake) | `{ ok, correct }` (recorded once per step) |
+| `POST /api/engineering/lessons/:id/ai-check` | `{ step, answer }` (the option the learner picked as the mistake: an `ai-check` step has `options` and an `answer`, C6) | `{ ok, correct }` (recorded once per step) |
 | `POST /api/engineering/lessons/:id/drill` | `{ drill, answer }` (an Explain-back answer in the learner's own words, typed or spoken; at most 4,000 characters) | `{ ok }`; the model answer is shown after |
 | `POST /api/engineering/lessons/:id/complete` | — | `{ ok }`, or 409 `{ missing }` until earned: a prediction for every `predict` step, an answer for every `ai-check` step, the check answered (any score) and at least one drill answer (`LESSON-SPEC.md` §2). Marked once, at the current lesson version |
 | `POST /api/engineering/placement/:module` | `{ answers }` | `{ passed, correct, total, reasons }`; passing gives the module's lessons their expert form (`LESSON-SPEC.md` §2). Recorded every time; the best stands |

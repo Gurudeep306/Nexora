@@ -152,7 +152,10 @@ The schema (`scripts/engineering/lesson.schema.json`) allows exactly these
 fields. Step kinds: `question`, `explore`, `predict`, `explain`, `indepth`,
 `break`, `be-the-system`, `ai-check`, `mistakes`, `check`, `drill`,
 `sources`. A prediction needs its `scene` and its `answer` (an option, or a
-value when it has no options).
+value when it has no options). An AI check needs `options` (the places in the
+AI's answer where the mistake could be, each named in the text) and the
+`answer` (the place that holds the real mistake); its `scene`, when given,
+runs the AI's code so the engine proves the mistake.
 
 ### `scenes.ts`
 
@@ -196,7 +199,7 @@ Block kinds:
 
 - every id in `lesson.json`: its steps (including `ai-check`, `mistakes`,
   `check`, `drill`, `sources`), its check questions (`c1`…), and for each
-  question or prediction `<id>.<option>` and `<id>.<option>.why`;
+  question, prediction or AI check `<id>.<option>` and `<id>.<option>.why`;
 - `ai-check.answer` and `ai-check.prompt` (for the step with kind
   `ai-check`, named by its id);
 - `line <file>:<n>`: one line of a code file;
