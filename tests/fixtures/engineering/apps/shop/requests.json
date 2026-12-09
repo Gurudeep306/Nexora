@@ -1,0 +1,7 @@
+[
+  { "method": "GET", "url": "https://shop.example/cart", "headers": [["Host", "shop.example"]], "body": "" },
+  { "method": "POST", "url": "https://shop.example/orders", "headers": [["Host", "shop.example"], ["Content-Type", "application/x-www-form-urlencoded"]], "body": "item=book&price=499" },
+  { "method": "GET", "url": "https://shop.example/orders/1", "headers": [["Host", "shop.example"]], "body": "" },
+  { "method": "GET", "url": "https://shop.example/orders/7", "headers": [], "body": "" },
+  { "method": "DELETE", "url": "https://shop.example/cart", "headers": [], "body": "" }
+]

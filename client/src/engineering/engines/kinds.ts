@@ -42,6 +42,22 @@ export const KINDS: Record<string, KindSpec> = {
   'console': { engine: 'jsrun', data: { method: 'string', text: 'string' } },
   'error': { engine: 'jsrun', data: { name: 'string', message: 'string', uncaught: 'boolean' } },
   'limit.hit': { engine: 'jsrun', data: { limit: 'string' } },
+
+  // sandbox (P04, ENGINES.md §1): the course's server framework, nexora:server
+  'http.request': { engine: 'sandbox', data: { method: 'string', url: 'string', path: 'string', headers: 'array', body: 'string' } },
+  'route.match': { engine: 'sandbox', data: { route: 'string', params: 'object' } },
+  'mw.enter': { engine: 'sandbox', data: { name: 'string', index: 'integer' } },
+  'mw.exit': { engine: 'sandbox', data: { name: 'string', index: 'integer' } },
+  'handler.enter': { engine: 'sandbox', data: { name: 'string', route: 'string' } },
+  'http.response': { engine: 'sandbox', data: { status: 'integer', reason: 'string', headers: 'array', body: 'string', raw: 'string' } },
+  'error.thrown': { engine: 'sandbox', data: { name: 'string', message: 'string' } },
+  'error.handled': { engine: 'sandbox', data: { name: 'string', message: 'string' } },
+  'db.insert': { engine: 'sandbox', data: { store: 'string', id: 'string', row: 'unknown' } },
+  'db.get': { engine: 'sandbox', data: { store: 'string', id: 'string', found: 'boolean' } },
+  'db.list': { engine: 'sandbox', data: { store: 'string', count: 'integer' } },
+  'db.update': { engine: 'sandbox', data: { store: 'string', id: 'string', row: 'unknown' } },
+  'db.remove': { engine: 'sandbox', data: { store: 'string', id: 'string', found: 'boolean' } },
+  'db.set': { engine: 'sandbox', data: { store: 'string', key: 'string', row: 'unknown' } },
 }
 
 /** The message id of a kind's step-list line. */

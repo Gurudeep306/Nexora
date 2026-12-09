@@ -5,7 +5,9 @@
   A run's record:
     inputs: { files: { 'main.js': '…', 'pages.js': '…' }, entry: 'main.js',
               module?: true, hostModules?: { 'nexora:server': '…' } }
-    knobs:  { maxSteps?: 50000, maxMs?: 2000, instrument?: true }
+    knobs:  { maxSteps?: 50000, maxMs?: 2000, instrument?: true, budgetPerAction?: false }
+            (budgetPerAction: each action gets the full step budget again, as a
+            server answering many requests needs)
             (instrument: false runs the same code unrecorded: the plain half of
             the test262 comparison)
     seed:   Math.random's seed (Date reads a virtual clock from 2026-01-01 UTC)
@@ -87,6 +89,7 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
   let stop: string | null = null
   let started = 0
   let maxMs: number = DEFAULTS.maxMs
+  let budgetPerAction = false
   let now = 0
   let action = 0
   let flushed = 0
@@ -99,7 +102,12 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
   let lastStep: StepInfo | null = null
 
   const at = (s: StepInfo) => ({ file: s.file, line: s.line, col: s.col })
-  const emit = (kind: string, data: Record<string, unknown>, extra: Parameters<EventLog['emit']>[2] = {}) => log.emit(kind, data, { t: now, ...extra })
+  const lastByKind = new Map<string, number>()
+  const emit = (kind: string, data: Record<string, unknown>, extra: Parameters<EventLog['emit']>[2] = {}) => {
+    const ev = log.emit(kind, data, { t: now, ...extra })
+    lastByKind.set(kind, ev.seq)
+    return ev
+  }
 
   const newValue = (s: StepInfo, r: unknown): unknown => {
     // x++ / x-- give the old value (as a number or BigInt); ++x / --x the new one.
@@ -208,6 +216,22 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
           now = Math.max(now, r[3] as number)
           emit('task.run', { task: r[1], timer: r[2], source: r[2] ? 'timer' : 'host' }, { cause: { event: taskQueued.get(r[1] as number) } })
           break
+        case 'k': {
+          // An event from a host module: its kind must be registered and its data must match.
+          let data: Record<string, unknown>
+          try {
+            data = JSON.parse(r[2] as string) as Record<string, unknown>
+          } catch {
+            break
+          }
+          const cause = r[3] ? lastByKind.get(r[3] as string) : undefined
+          try {
+            emit(r[1] as string, data, cause !== undefined ? { cause: { event: cause } } : {})
+          } catch (e) {
+            emit('error', { name: 'HostEventError', message: String((e as Error).message).slice(0, 200), uncaught: false })
+          }
+          break
+        }
         case 'c':
           emit('console', { method: r[1], text: r[2] }, lastStep ? { at: at(lastStep) } : {})
           break
@@ -287,10 +311,12 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
       stack.length = 0
       suspended.clear()
       lastStep = null
+      lastByKind.clear()
       const inputs = record.inputs as JsRunInputs
       const module = inputs.module !== false
       const maxSteps = Number(record.knobs.maxSteps ?? DEFAULTS.maxSteps)
       const recorded = record.knobs.instrument !== false
+      budgetPerAction = record.knobs.budgetPerAction === true
       maxMs = Number(record.knobs.maxMs ?? DEFAULTS.maxMs)
 
       // Instrument every lesson file up front (one table for all of them).
@@ -357,6 +383,7 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
       if (!vm || stop) return log.since(from)
       if (act.type !== 'call' || !act.module || !act.export) throw new Error('jsrun: an action is { type: "call", module, export, args }')
       started = wall()
+      if (budgetPerAction) vm.callGlobal('__nxbudget')
       const r = vm.callGlobal('__nxcall', act.module, act.export, JSON.stringify(act.args ?? []))
       if (!r.ok && !stop) hostError(r.error)
       loop()

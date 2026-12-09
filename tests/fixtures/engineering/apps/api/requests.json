@@ -1,0 +1,13 @@
+[
+  { "method": "POST", "url": "/notes", "headers": [["Content-Type", "application/json"]], "body": "{\"text\":\"buy milk\"}" },
+  { "method": "POST", "url": "/notes", "headers": [["Content-Type", "application/json"]], "body": "{}" },
+  { "method": "POST", "url": "/notes", "headers": [["Content-Type", "application/json"]], "body": "{not json" },
+  { "method": "GET", "url": "/notes", "headers": [], "body": "" },
+  { "method": "PATCH", "url": "/notes/1", "headers": [["Content-Type", "application/json; charset=utf-8"]], "body": "{\"done\":true}" },
+  { "method": "PUT", "url": "/notes/1", "headers": [["Content-Type", "application/json"]], "body": "{\"text\":\"buy bread\"}" },
+  { "method": "PUT", "url": "/notes/9", "headers": [["Content-Type", "application/json"]], "body": "{\"text\":\"x\"}" },
+  { "method": "GET", "url": "/notes/1", "headers": [], "body": "" },
+  { "method": "DELETE", "url": "/notes/1", "headers": [], "body": "" },
+  { "method": "GET", "url": "/notes/1", "headers": [], "body": "" },
+  { "method": "GET", "url": "/search?q=a+b%26c&page=2&q=second", "headers": [], "body": "" }
+]

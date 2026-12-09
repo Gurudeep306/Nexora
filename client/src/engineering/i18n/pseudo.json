@@ -48,5 +48,19 @@
   "eng.event.task.run": "Ţĥé ñéẋţ ţåšķ ŕûñš ļö ŕéɱ îþšûɱ",
   "eng.event.console": "Þŕîñţš: {text} ļö ŕéɱ",
   "eng.event.error": "{name}: {message}",
-  "eng.event.limit.hit": "Šţöþþéđ: ţĥé {limit} ļîɱîţ ŵåš ŕéåçĥéđ ļö ŕéɱ îþšûɱ"
+  "eng.event.limit.hit": "Šţöþþéđ: ţĥé {limit} ļîɱîţ ŵåš ŕéåçĥéđ ļö ŕéɱ îþšûɱ",
+  "eng.event.http.request": "Ţĥé šéŕṽéŕ ŕéçéîṽéš {method} {path} ļö ŕéɱ îþšûɱ",
+  "eng.event.route.match": "Ţĥé ŕéǫûéšţ ɱåţçĥéš ţĥé ŕöûţé {route} ļö ŕéɱ îþšûɱ",
+  "eng.event.mw.enter": "Ṁîđđļéŵåŕé {name} ŕûñš ļö ŕéɱ",
+  "eng.event.mw.exit": "Ṁîđđļéŵåŕé {name} þåššéš ţĥé ŕéǫûéšţ öñ ļö ŕéɱ îþšûɱ đöļ",
+  "eng.event.handler.enter": "Ţĥé ĥåñđļéŕ ƒöŕ {route} ŕûñš ļö ŕéɱ îþšûɱ",
+  "eng.event.http.response": "Ţĥé šéŕṽéŕ åñšŵéŕš {status, number} {reason} ļö ŕéɱ îþšûɱ",
+  "eng.event.error.thrown": "{name} ţĥŕöŵñ: {message} ļö ŕéɱ",
+  "eng.event.error.handled": "Ţĥé éŕŕöŕ ĥåñđļéŕ {name} ţåķéš ţĥé éŕŕöŕ ļö ŕéɱ îþšûɱ đöļ",
+  "eng.event.db.insert": "Å ŕöŵ îš åđđéđ ţö {store} ŵîţĥ îđ {id} ļö ŕéɱ îþšûɱ",
+  "eng.event.db.get": "Ţĥé šéŕṽéŕ ļööķš ûþ {id} îñ {store} ļö ŕéɱ îþšûɱ",
+  "eng.event.db.list": "Ţĥé šéŕṽéŕ ŕéåđš åļļ {count, number} ŕöŵš öƒ {store} ļö ŕéɱ îþšûɱ",
+  "eng.event.db.update": "Ŕöŵ {id} öƒ {store} îš çĥåñĝéđ ļö ŕéɱ îþšûɱ",
+  "eng.event.db.remove": "Ŕöŵ {id} öƒ {store} îš ŕéɱöṽéđ ļö ŕéɱ îþšûɱ",
+  "eng.event.db.set": "{store} ķééþš å ŕöŵ ûñđéŕ ţĥé ķéý {key} ļö ŕéɱ îþšûɱ"
 }

@@ -1,0 +1,8 @@
+[
+  { "method": "GET", "url": "/account", "headers": [], "body": "" },
+  { "method": "POST", "url": "/login", "headers": [], "body": "" },
+  { "method": "GET", "url": "/account", "headers": [["Cookie", "theme=dark; session=abc%20123"], ["X-Name", "Asha"]], "body": "" },
+  { "method": "GET", "url": "/boom", "headers": [], "body": "" },
+  { "method": "GET", "url": "/async", "headers": [], "body": "" },
+  { "method": "GET", "url": "/unsupported", "headers": [], "body": "" }
+]
