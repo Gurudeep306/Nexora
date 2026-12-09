@@ -35,7 +35,7 @@ export interface CacheEntry {
 export type CacheDecision =
   | { kind: 'hit'; rule: string; age: number }
   | { kind: 'miss'; rule: string }
-  | { kind: 'revalidate'; rule: string; validators: Headers; outcome: 'not-modified' | 'replaced' }
+  | { kind: 'revalidate'; rule: string; validators: Headers; outcome: 'unchanged' | 'replaced' }
   | { kind: 'bypass'; rule: string }
   | { kind: 'error'; rule: string }
 
@@ -499,7 +499,7 @@ export function httpCache(options: Partial<CacheOptions> = {}) {
       const out = served(entry, now2, method)
       // the stored response is served again; if the 304 made it unstorable, it is forgotten after this use
       if (parseCacheControl(getField(entry.headers, 'cache-control')).map.has('no-store')) entries = entries.filter((e) => e !== entry)
-      return { response: out, decision: { kind: 'revalidate', rule, validators, outcome: 'not-modified' }, sent: conditional, store: null }
+      return { response: out, decision: { kind: 'revalidate', rule, validators, outcome: 'unchanged' }, sent: conditional, store: null }
     }
     const s = storeIfAllowed(conditional, res, requestTime, responseTime)
     return { response: method === 'HEAD' ? { ...res, body: new Uint8Array() } : res, decision: { kind: 'revalidate', rule, validators, outcome: 'replaced' }, sent: conditional, store: s }

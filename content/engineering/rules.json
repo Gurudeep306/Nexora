@@ -298,5 +298,113 @@
       "title": "RFC 9110, §15.4.4 \"303 See Other\"",
       "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.4"
     }
+  },
+  "cookie-store": {
+    "source": {
+      "title": "RFC 6265bis (draft), \"Storage Model\"",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis"
+    }
+  },
+  "cookie-credentials-omit": {
+    "source": {
+      "title": "Fetch standard, \"credentials mode\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-request-credentials-mode"
+    }
+  },
+  "redirect-limit": {
+    "source": {
+      "title": "Fetch standard, \"HTTP-redirect fetch\"",
+      "url": "https://fetch.spec.whatwg.org/#http-redirect-fetch"
+    }
+  },
+  "cors-simple-request": {
+    "source": {
+      "title": "Fetch standard, \"CORS-preflight fetch\"",
+      "url": "https://fetch.spec.whatwg.org/#cors-preflight-fetch"
+    }
+  },
+  "cors-preflight-method": {
+    "source": {
+      "title": "Fetch standard, \"CORS-safelisted method\"",
+      "url": "https://fetch.spec.whatwg.org/#cors-safelisted-method"
+    }
+  },
+  "cors-preflight-headers": {
+    "source": {
+      "title": "Fetch standard, \"CORS-safelisted request-header\"",
+      "url": "https://fetch.spec.whatwg.org/#cors-safelisted-request-header"
+    }
+  },
+  "cors-preflight-ok": {
+    "source": {
+      "title": "Fetch standard, \"CORS-preflight fetch\"",
+      "url": "https://fetch.spec.whatwg.org/#cors-preflight-fetch"
+    }
+  },
+  "cors-preflight-status": {
+    "source": {
+      "title": "Fetch standard, \"CORS-preflight fetch\"",
+      "url": "https://fetch.spec.whatwg.org/#cors-preflight-fetch"
+    }
+  },
+  "cors-preflight-malformed": {
+    "source": {
+      "title": "Fetch standard, \"CORS-preflight fetch\"",
+      "url": "https://fetch.spec.whatwg.org/#cors-preflight-fetch"
+    }
+  },
+  "cors-preflight-method-not-allowed": {
+    "source": {
+      "title": "Fetch standard, \"CORS-preflight fetch\"",
+      "url": "https://fetch.spec.whatwg.org/#cors-preflight-fetch"
+    }
+  },
+  "cors-preflight-header-not-allowed": {
+    "source": {
+      "title": "Fetch standard, \"CORS-preflight fetch\"",
+      "url": "https://fetch.spec.whatwg.org/#cors-preflight-fetch"
+    }
+  },
+  "cors-no-allow-origin": {
+    "source": {
+      "title": "Fetch standard, \"CORS check\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-cors-check"
+    }
+  },
+  "cors-origin-mismatch": {
+    "source": {
+      "title": "Fetch standard, \"CORS check\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-cors-check"
+    }
+  },
+  "cors-wildcard-with-credentials": {
+    "source": {
+      "title": "Fetch standard, \"CORS check\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-cors-check"
+    }
+  },
+  "cors-credentials-not-allowed": {
+    "source": {
+      "title": "Fetch standard, \"CORS check\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-cors-check"
+    }
+  },
+  "cors-allow-any-origin": {
+    "source": {
+      "title": "Fetch standard, \"CORS check\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-cors-check"
+    }
+  },
+  "cors-allow-origin": {
+    "source": {
+      "title": "Fetch standard, \"CORS check\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-cors-check"
+    }
+  },
+  "cors-allow-credentials": {
+    "source": {
+      "title": "Fetch standard, \"CORS check\"",
+      "url": "https://fetch.spec.whatwg.org/#concept-cors-check"
+    }
   }
 }

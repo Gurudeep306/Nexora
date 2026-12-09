@@ -149,3 +149,171 @@ test('redirects: method changes follow RFC 9110 §15.4; too many is an error', a
   assert.equal(loop.error, 'too-many-redirects');
   assert.equal(loop.hops.length, 20);
 });
+
+// ---------------------------------------------------------------- the engine
+
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+/** a small shop: a cart page with a pay form, an orders list, a PRG variant, and an API on another origin */
+function shopSites() {
+  const orders = [];
+  const html = (body, title = 'Shop') => `<!doctype html><title>${title}</title>${body}`;
+  const reply = (status, headers, body) => ({ status, headers: [['Content-Type', 'text/html; charset=utf-8'], ...headers], body: enc.encode(body) });
+  const shop = async (req) => {
+    const u = new URL(req.url);
+    const cookie = (req.headers.find(([n]) => n.toLowerCase() === 'cookie') || [])[1] || '';
+    if (u.pathname === '/login') return reply(302, [['Location', '/cart'], ['Set-Cookie', 'sid=s1; Path=/; HttpOnly; Secure; SameSite=Lax']], '');
+    if (u.pathname === '/cart')
+      return reply(200, [['Cache-Control', 'no-store']], html(`<p>${cookie}</p><form id="pay" method="post" action="/pay"><input name="item" value="pen"><input type="number" name="qty" value="1"><button id="go">Pay</button></form><form id="pay-prg" method="post" action="/pay-prg"><input name="item" value="pen"><button>Pay</button></form><a id="orders" href="/orders">Orders</a>`, 'Cart'));
+    if (u.pathname === '/pay' && req.method === 'POST') {
+      orders.push(dec.decode(req.body));
+      return reply(200, [], html(`<p>Paid. Orders: ${orders.length}</p>`, 'Paid'));
+    }
+    if (u.pathname === '/pay-prg' && req.method === 'POST') {
+      orders.push(dec.decode(req.body));
+      return reply(303, [['Location', '/orders']], '');
+    }
+    if (u.pathname === '/orders') return reply(200, [['Cache-Control', 'max-age=60']], html(`<ul>${orders.map((o) => `<li>${o}</li>`).join('')}</ul>`, 'Orders'));
+    return reply(404, [], html('Not found'));
+  };
+  const api = async (req) => {
+    const u = new URL(req.url);
+    const origin = (req.headers.find(([n]) => n.toLowerCase() === 'origin') || [])[1];
+    if (req.method === 'OPTIONS') return { status: 204, headers: [['Access-Control-Allow-Origin', 'https://shop.example'], ['Access-Control-Allow-Methods', 'PUT'], ['Access-Control-Allow-Headers', 'content-type'], ['Access-Control-Max-Age', '600']], body: new Uint8Array() };
+    if (u.pathname === '/open') return { status: 200, headers: [['Content-Type', 'application/json'], ['Access-Control-Allow-Origin', '*'], ['X-Secret', '1']], body: enc.encode('{"ok":true}') };
+    if (u.pathname === '/closed') return { status: 200, headers: [['Content-Type', 'application/json']], body: enc.encode('{"ok":true}') };
+    return { status: 200, headers: [['Content-Type', 'application/json'], ['Access-Control-Allow-Origin', origin || '']], body: enc.encode(`{"method":"${req.method}"}`) };
+  };
+  return { sites: { 'shop.example': shop, 'api.example': api }, orders };
+}
+const kinds = (events) => events.map((e) => e.kind);
+
+test('the browser model: a POST, then reload asks before sending it again (RFC 9110 §9.2.1)', async () => {
+  const { NexoraBrowser } = await load('browser.ts');
+  const { sites, orders } = shopSites();
+  const b = NexoraBrowser.create({ sites, seed: 1 });
+  await b.navigate('https://shop.example/login');
+  assert.equal(b.state().url, 'https://shop.example/cart');
+  assert.equal(b.state().cookies[0].name, 'sid');
+  const paid = await b.submit('#pay', { qty: '2' });
+  const sent = paid.find((e) => e.kind === 'request.build');
+  assert.equal(sent.data.method, 'POST');
+  assert.equal(sent.data.body, 'item=pen&qty=2');
+  assert.deepEqual(sent.data.cookies, ['sid']);
+  assert.equal(orders.length, 1);
+  const asked = await b.reload();
+  assert.deepEqual(kinds(asked), ['reload.confirm']);
+  assert.equal(asked[0].cause.rule, 'http-safe-methods');
+  assert.equal(orders.length, 1, 'nothing is sent until the learner answers');
+  await b.answer(true);
+  assert.equal(orders.length, 2, 'resending repeats the order');
+  await b.reload({ resend: false });
+  assert.equal(orders.length, 2);
+});
+
+test('the browser model: Post/Redirect/Get leaves a GET entry, so reload is safe', async () => {
+  const { NexoraBrowser } = await load('browser.ts');
+  const { sites, orders } = shopSites();
+  const b = NexoraBrowser.create({ sites, seed: 1 });
+  await b.navigate('https://shop.example/login');
+  const ev = await b.submit('#pay-prg');
+  const hop = ev.find((e) => e.kind === 'redirect.follow');
+  assert.deepEqual([hop.data.status, hop.data.method, hop.data.nextMethod, hop.cause.rule], [303, 'POST', 'GET', 'redirect-303-see-other']);
+  assert.equal(b.state().history.at(-1).method, 'GET');
+  const again = await b.reload();
+  assert.ok(!kinds(again).includes('reload.confirm'));
+  assert.equal(orders.length, 1);
+  // a reload revalidates even a fresh cached page (Fetch cache mode "no-cache")
+  assert.ok(kinds(again).includes('cache.revalidate') || kinds(again).includes('cache.miss'));
+});
+
+test('the browser model: history, the cache and time', async () => {
+  const { NexoraBrowser } = await load('browser.ts');
+  const { sites } = shopSites();
+  const b = NexoraBrowser.create({ sites, seed: 1 });
+  await b.navigate('https://shop.example/login');
+  await b.click('#orders');
+  const second = await b.navigate('https://shop.example/orders');
+  assert.ok(kinds(second).includes('cache.hit'), 'fresh for 60 s: no request');
+  assert.ok(!kinds(second).includes('http.send'));
+  await b.wait(61_000);
+  const stale = await b.navigate('https://shop.example/orders');
+  assert.ok(kinds(stale).includes('http.send'));
+  const back = await b.back();
+  assert.deepEqual(kinds(back), ['history.traverse']);
+  assert.equal(b.state().index, 2);
+});
+
+test('the browser model: CORS allows, blocks and preflights with the reason', async () => {
+  const { NexoraBrowser } = await load('browser.ts');
+  const { sites } = shopSites();
+  const b = NexoraBrowser.create({ sites, seed: 1 });
+  await b.navigate('https://shop.example/cart');
+  const open = await b.fetch('https://api.example/open');
+  const done = open.find((e) => e.kind === 'fetch.done');
+  assert.equal(done.data.ok, true);
+  assert.ok(!done.data.headers.some(([n]) => n.toLowerCase() === 'x-secret'), 'unexposed headers stay hidden');
+  const closed = await b.fetch('https://api.example/closed');
+  assert.equal(closed.find((e) => e.kind === 'cors.block').cause.rule, 'cors-no-allow-origin');
+  const put = await b.fetch('https://api.example/item', { method: 'PUT', headers: [['Content-Type', 'application/json']], body: '{}' });
+  const pre = put.find((e) => e.kind === 'cors.preflight');
+  assert.equal(pre.data.ok, true);
+  assert.equal(pre.data.cached, false);
+  assert.equal(put.find((e) => e.kind === 'fetch.done').data.body, '{"method":"PUT"}');
+  const again = await b.fetch('https://api.example/item', { method: 'PUT', headers: [['Content-Type', 'application/json']], body: '{}' });
+  assert.equal(again.find((e) => e.kind === 'cors.preflight').data.cached, true, 'max-age 600 remembers the preflight');
+  const del = await b.fetch('https://api.example/item', { method: 'DELETE' });
+  assert.equal(del.find((e) => e.kind === 'cors.block').cause.rule, 'cors-preflight-method-not-allowed');
+});
+
+test('the browser model: every event is registered, and the same record replays to identical events', async () => {
+  const { nexoraBrowser, BROWSER_VERSION } = await load('browser.ts');
+  const { canonical } = await import(pathToFileURL(path.join(ROOT, 'client/src/engineering/engines/core/canonical.ts')).href);
+  const record = {
+    engine: 'browser', engineVersion: BROWSER_VERSION, seed: 7, inputs: {}, knobs: {},
+    actions: [
+      { type: 'navigate', url: 'https://shop.example/login' },
+      { type: 'submit', selector: '#pay', values: { qty: '3' } },
+      { type: 'reload' }, { type: 'answer', resend: true },
+      { type: 'click', selector: '#orders' }, { type: 'back' }, { type: 'wait', ms: 5000 },
+      { type: 'fetch', url: 'https://api.example/item', method: 'PUT', headers: [['Content-Type', 'application/json']] },
+    ],
+  };
+  const a = nexoraBrowser({ sites: shopSites().sites });
+  await a.start(record);
+  const b = nexoraBrowser({ sites: shopSites().sites });
+  const replayed = await b.replay(record);
+  assert.equal(canonical(replayed), canonical(a.events()));
+  assert.ok(a.events().length > 30);
+});
+
+test('the page: links and forms are found, and the three form encodings follow the HTML and URL standards', async () => {
+  const { readPage, entryList, urlencoded, textPlain, multipart } = await load('html.ts');
+  const page = readPage(`<title>T &amp; C</title><!-- <a href="/hidden">x</a> -->
+    <a id="home" href="/">Home</a><a href='/b?x=1&amp;y=2'>B</a>
+    <form id="f" method="POST" action="/send" enctype="multipart/form-data">
+      <input name="q" value="a b&c~*">
+      <input type="checkbox" name="c" checked><input type="checkbox" name="d">
+      <input type="radio" name="r" value="1"><input type="radio" name="r" value="2" checked>
+      <select name="s"><option>one</option><option value="2" selected>two</option></select>
+      <textarea name="t">
+line1
+line2</textarea>
+      <input name="off" value="x" disabled>
+      <button name="go" value="yes">Send</button><button type="reset" name="no">No</button>
+    </form>
+    <form><input name="outside2"></form>`);
+  assert.equal(page.title, 'T & C');
+  assert.deepEqual(page.links.map((l) => l.href), ['/', '/b?x=1&y=2']);
+  assert.equal(page.forms.length, 2);
+  const f = page.forms[0];
+  assert.deepEqual([f.method, f.enctype, f.action], ['POST', 'multipart/form-data', '/send']);
+  const go = f.controls.find((c) => c.name === 'go');
+  const entries = entryList(f, {}, go);
+  assert.deepEqual(entries.map((e) => [e.name, e.value]), [['q', 'a b&c~*'], ['c', 'on'], ['r', '2'], ['s', '2'], ['t', 'line1\nline2'], ['go', 'yes']]);
+  assert.equal(urlencoded(entries), 'q=a+b%26c%7E*&c=on&r=2&s=2&t=line1%0D%0Aline2&go=yes');
+  assert.equal(textPlain([{ name: 'a', value: 'x\ny' }]), 'a=x\r\ny\r\n');
+  const body = new TextDecoder().decode(multipart([{ name: 'n"m', value: 'v' }], 'B'));
+  assert.equal(body, '--B\r\nContent-Disposition: form-data; name="n%22m"\r\n\r\nv\r\n--B--\r\n');
+  assert.deepEqual(entryList(f, { q: 'new', c: false, r: '1' }).map((e) => [e.name, e.value]).slice(0, 2), [['q', 'new'], ['r', '1']]);
+});
