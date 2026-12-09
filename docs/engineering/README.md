@@ -31,20 +31,21 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `CURRICULUM.md` | Every module and every lesson: its question, what is seen, the interview questions |
 | `CONTRACTS.md` | The exact shared interfaces (events, runs, HTTP messages, the server module, views, lesson content, the server API) that let phases be built independently |
 | `TECH.md` | Every technology: what we use, what we rejected and why, licences, the dependency rules |
-| `ENGINES.md` | The nine engines and tools we build ourselves: what each does, its interface, the events it emits, its tests |
+| `ENGINES.md` | The nine engines and tools we build ourselves, plus the toy machine of Module 15: what each does, its interface, the events it emits, its tests |
 | `LESSON-SPEC.md` | The exact lesson file format, the writing style, the quality gates and the checker |
 | `RISKS.md` | Every serious risk found, the research behind it, and the decision taken; the spikes of phase P00 that measure the open ones |
 | `RELEASES.md` | **What ships when**: Release 1 (the smallest slice that shows what makes this course different) and every release after, each complete and shareable, with its launch and what it measures |
 | `PREMORTEM.md` | "It failed. Why?": eight ways the project could fail, and what the plan does about each |
 | `REVIEW-PERSPECTIVES.md` | The plan inspected from every side (beginner, expert, cheap phone, screen reader, Hindi speaker, teacher, employer, attacker, lawyer, owner paying, builders, search engine, failures, twenty years, wellbeing), what each found and what changed |
 | `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
-| `phases/README.md` | **The 42 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P41-…`), each complete on its own |
+| `phases/README.md` | **The 44 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P43-…`), each complete on its own |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
 
 ## Size of the course
 
-15 modules (0–14), 124 lessons, about 25 minutes each with their views and
-practice: roughly 52 hours of study, plus the module detective cases and the
+16 modules (Module 15, "Start from zero", is studied first, then 0–14), 134
+lessons, about 25 minutes each with their views and practice: roughly 56
+hours of study, plus the Design Studio, open to every learner for good, plus the module detective cases and the
 system design capstones.
 
 ## What this plan can and cannot promise

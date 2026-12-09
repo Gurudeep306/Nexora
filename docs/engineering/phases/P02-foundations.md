@@ -9,7 +9,7 @@ Create the skeleton every other phase builds into: the contracts as code, the co
 
 ## Before you start
 
-- **Depends on:** P00 (Evidence: measure before building). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P00 (Evidence: measure before building), **merged with every spike measured except those waiting for the owner's devices or the server (S2, S6, S11)**. Those three gate later phases instead: S2 gates the Code pane in P06, S6 gates the pilot's wording in P12, S11 gates P29. Check their status in `phases/README.md`; do not start until P00 is merged.
 - **Can run at the same time as:** P01.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `CONTRACTS.md` (all)

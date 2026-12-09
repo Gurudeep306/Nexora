@@ -9,7 +9,7 @@ Build the lab's live probes (`ENGINES.md` §4, `FEATURES.md` B13): the iterative
 
 ## Before you start
 
-- **Depends on:** P05 (Nexora Browser and the lab server base). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** spike S11 done (`RISKS.md`), P05 (Nexora Browser and the lab server base). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P06, P07, P08, P11, P16, P19, P22.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `ENGINES.md` §4

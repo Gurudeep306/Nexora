@@ -34,6 +34,8 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 ## Steps
 
+0. The course path on the hub and the module pages starts at Module 15 ("Start from zero", studied first, `CURRICULUM.md`) and offers its placement check to skip to Module 0; until P42 is done, Module 15 shows as "coming".
+
 1. Hub: live panel, path, continue, entries.
 2. Module pages and interview practice.
 3. Navigation, Dock pin (as decided), Explore, search.
