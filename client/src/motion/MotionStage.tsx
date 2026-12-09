@@ -7,8 +7,8 @@
 */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Frame } from './model.ts'
-import { layoutFrame, measureFrames, union, type FrameLayout } from './layout.ts'
-import { picture, planBeats, routeWires, wiresOf, type RoutedWire } from './choreo.ts'
+import { layoutRun, measureFrames, union, type FrameLayout } from './layout.ts'
+import { picture, planBeats, routeWires, tagRect, tagSpots, wiresOf, type RoutedWire } from './choreo.ts'
 import { Stage } from './Stage.tsx'
 import './motion.css'
 
@@ -68,7 +68,8 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
 
   const metrics = useMemo(() => measureFrames(frames), [frames])
   const W = Math.max(240, Math.min(maxWidth ?? Infinity, width) - 4)
-  const layouts = useMemo<FrameLayout[]>(() => (width ? frames.map((f) => layoutFrame(f, metrics, W)) : []), [frames, metrics, W, width])
+  // Foresighted layout: every structure keeps one place for the whole run (VISUALS.md §1.3).
+  const layouts = useMemo<FrameLayout[]>(() => (width ? layoutRun(frames, metrics, W, { foresight: true }) : []), [frames, metrics, W, width])
   const view = useMemo(() => {
     const rects = layouts.map((l) => l.bounds)
     frames.forEach((f, i) => {
@@ -78,6 +79,8 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
         const ys = w.path.pts.map((p) => p[1])
         rects.push({ x: Math.min(...xs) - 4, y: Math.min(...ys) - 4, w: Math.max(...xs) - Math.min(...xs) + 8, h: Math.max(...ys) - Math.min(...ys) + 8 })
       }
+      // Pointer tags can be wider than their block (a long name): the stage holds them whole.
+      for (const t of tagSpots(f, layouts[i].blocks).values()) rects.push(tagRect(t))
     })
     return union(rects)
   }, [layouts, frames])

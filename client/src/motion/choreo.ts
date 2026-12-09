@@ -17,7 +17,7 @@
   two frames and a time t in [0, 1], so a scrubber can stop anywhere.
 */
 import type { Block, Field, Frame, Tone } from './model.ts'
-import { FONT, refWidth, textWidth, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
+import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
 import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
 
 export const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -101,6 +101,28 @@ export interface RoutedWire extends Wire {
   junction?: Pt
   /** Drawn over the blocks (a long move across a table: no clear path exists between touching cells). */
   over?: boolean
+  /** Other wires this label also names (same text, same place: one label serves them all). */
+  also?: string[]
+}
+
+/** Does the segment a→b enter the inside of r? (Liang–Barsky clipping, exact.) */
+export function segmentHits(a: Pt, b: Pt, r: Rect): boolean {
+  if (r.w <= 0 || r.h <= 0) return false
+  const dx = b[0] - a[0]
+  const dy = b[1] - a[1]
+  let t0 = 0
+  let t1 = 1
+  for (const [p, q] of [[-dx, a[0] - r.x], [dx, r.x + r.w - a[0]], [-dy, a[1] - r.y], [dy, r.y + r.h - a[1]]] as [number, number][]) {
+    if (p === 0) {
+      if (q <= 0) return false
+      continue
+    }
+    const t = q / p
+    if (p < 0) t0 = Math.max(t0, t)
+    else t1 = Math.min(t1, t)
+    if (t0 >= t1) return false
+  }
+  return t1 - t0 > 1e-9
 }
 
 /** Route every connector of a frame for the given block rectangles. */
@@ -214,19 +236,30 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
     } else {
       const two = w.directed && pair.has(`${w.to}>${w.from}`)
       // Straight when clear; otherwise the gentlest bow that clears every other block.
-      const others = Object.entries(rects).filter(([k]) => k !== w.from && k !== w.to).map(([, r]) => r)
+      const blocksInWay = Object.entries(rects).filter(([k]) => k !== w.from && k !== w.to).map(([, r]) => r)
       // The space a self-loop takes above its state is not for other arrows.
-      for (const l of wires) if (l.kind === 'link' && l.from === l.to && rects[l.from]) others.push({ x: rects[l.from].x - 8, y: rects[l.from].y - 44, w: rects[l.from].w + 16, h: 40 })
+      const loopSpace: Rect[] = []
+      for (const l of wires) if (l.kind === 'link' && l.from === l.to && rects[l.from]) loopSpace.push({ x: rects[l.from].x - 8, y: rects[l.from].y - 44, w: rects[l.from].w + 16, h: 40 })
+      // Through a state is far worse than through the room kept for a loop.
+      const cost = (pts: Pt[]) => blocksInWay.filter((r) => hits(pts, r)).length * 10 + loopSpace.filter((r) => hits(pts, r)).length
       const base = two ? 14 : 0
       let path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base, w.directed)
       // Touching neighbours (a DP table): arc out so the arrow has room for its head.
       if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)
+      let best = path
+      let bestCost = cost(path.pts)
       for (const extra of [24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150]) {
-        if (!others.some((r) => hits(path.pts, r))) break
-        path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+        if (!bestCost) break
+        const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+        const c = cost(alt.pts)
+        if (c < bestCost) {
+          best = alt
+          bestCost = c
+        }
       }
+      path = best
       // No curve clears them (a crowded phone layout): go round at right angles.
-      if (others.some((r) => hits(path.pts, r))) {
+      if (bestCost) {
         const cx = ra.x + ra.w / 2
         const cy = ra.y + ra.h / 2
         const exits: Exit[] = [
@@ -236,31 +269,146 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
           { p: [ra.x + ra.w, cy], out: 'right' },
         ]
         const ortho = routeOrtho(exits, portsOf(rb), obstacles, taken)
-        if (ortho.pts.length >= 2 && !others.some((r) => hits(ortho.pts, r))) path = ortho
+        if (ortho.pts.length >= 2 && cost(ortho.pts) < bestCost) {
+          path = ortho
+          bestCost = cost(ortho.pts)
+        }
       }
+      // A two-way pair keeps to its own side; if nothing there is clear, the
+      // other side is better than running through a state.
+      if (two && bestCost)
+        for (const extra of [-24, -44, -66, -90, -120, -150]) {
+          const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', extra - base, w.directed)
+          const c = cost(alt.pts)
+          if (c < bestCost) {
+            path = alt
+            bestCost = c
+          }
+          if (!bestCost) break
+        }
       out.push({ ...w, path, labelAt: w.label ? pointAt(path.pts, path.len / 2).p : undefined })
     }
   }
-  // Labels never sit on one another or on a block: slide each along its own line until clear.
-  const boxes: Rect[] = []
+  // Labels never sit on one another, on a block or on another arrow: each
+  // tries places along its own line and just beside it, and takes the first
+  // clear one (else the one with the fewest conflicts).
   const boxAt = (p: Pt, text: string): Rect => {
     const w = textWidth(text, 12) + 12
     return { x: p[0] - w / 2, y: p[1] - 10, w, h: 20 }
   }
-  const clash = (r: Rect) => boxes.some((b) => r.x < b.x + b.w + 2 && b.x < r.x + r.w + 2 && r.y < b.y + b.h + 2 && b.y < r.y + r.h + 2) || obstacles.some((b) => r.x < b.x + b.w && b.x < r.x + r.w && r.y < b.y + b.h && b.y < r.y + r.h)
-  for (const w of [...out].sort((a, b) => (a.from === a.to ? -1 : 0) - (b.from === b.to ? -1 : 0))) {
-    if (!w.label || !w.labelAt) continue
-    let best = w.labelAt
-    if (w.from !== w.to && clash(boxAt(best, w.label)))
-      for (const k of [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8]) {
-        const p = pointAt(w.path.pts, w.path.len * k).p
-        if (!clash(boxAt(p, w.label))) {
+  const meets = (r: Rect, b: Rect, m: number) => r.x < b.x + b.w + m && b.x < r.x + r.w + m && r.y < b.y + b.h + m && b.y < r.y + r.h + m
+  const through = (pts: Pt[], r: Rect) => {
+    const inner = { x: r.x + 2, y: r.y + 2, w: r.w - 4, h: r.h - 4 }
+    for (let j = 1; j < pts.length; j++) if (segmentHits(pts[j - 1], pts[j], inner)) return true
+    return false
+  }
+  const labelBox = new Map<RoutedWire, Rect>()
+  const conflicts = (r: Rect, own: RoutedWire) =>
+    [...labelBox].filter(([o, b]) => o !== own && meets(r, b, 2)).length +
+    obstacles.filter((b) => meets(r, b, 0)).length +
+    out.filter((o) => o !== own && !o.over && through(o.path.pts, r)).length
+  const place = (w: RoutedWire) => {
+    const home = w.labelAt!
+    let best = labelBox.has(w) ? w.labelAt! : home
+    let score = conflicts(boxAt(best, w.label!), w)
+    if (score > 0) {
+      const lw = textWidth(w.label!, 12) + 12
+      const cands: Pt[] = []
+      for (const k of w.from === w.to ? [] : [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8, 0.44, 0.56, 0.33, 0.67, 0.24, 0.76, 0.15, 0.85]) {
+        const { p, a } = pointAt(w.path.pts, w.path.len * k)
+        cands.push(p)
+        // Beside the line: far enough that the label clears it.
+        const off = Math.abs(Math.cos(a)) * 14 + Math.abs(Math.sin(a)) * (lw / 2 + 6)
+        for (const d of [off, off + 18, off + 36])
+          cands.push([p[0] + Math.sin(a) * d, p[1] - Math.cos(a) * d], [p[0] - Math.sin(a) * d, p[1] + Math.cos(a) * d])
+      }
+      const at0 = labelHome.get(w)!
+      if (w.from === w.to) for (const dy of [-14, 14, -28]) for (const dx of [0, -lw / 2 - 8, lw / 2 + 8]) cands.push([at0[0] + dx, at0[1] + dy])
+      // Small nudges around where it would sit (dense tables leave only slivers of room).
+      for (const c of [best, at0]) for (const d of [4, 8, 12, 18, 24, 32]) for (const [dx, dy] of [[d, 0], [-d, 0], [0, d], [0, -d]]) cands.push([c[0] + dx, c[1] + dy])
+      // Of the clear places, the one that hugs its own line (then stays near its middle).
+      const offLine = (q: Pt) => {
+        let d = Infinity
+        for (let j = 1; j < w.path.pts.length; j++) {
+          const [a, b] = [w.path.pts[j - 1], w.path.pts[j]]
+          const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1
+          const t = clamp01(((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / L2)
+          d = Math.min(d, Math.hypot(a[0] + t * (b[0] - a[0]) - q[0], a[1] + t * (b[1] - a[1]) - q[1]))
+        }
+        return d
+      }
+      const mid0 = pointAt(w.path.pts, w.path.len / 2).p
+      const fit = (q: Pt) => offLine(q) * 3 + Math.hypot(q[0] - mid0[0], q[1] - mid0[1]) * 0.25
+      let bestFit = Infinity
+      for (const p of cands) {
+        const c = conflicts(boxAt(p, w.label!), w)
+        if (c < score || (c === 0 && score === 0 && fit(p) < bestFit)) {
           best = p
-          break
+          score = c
+          if (!c) bestFit = fit(p)
         }
       }
+      // Last resort: a fine scan near the line for any clear spot, closest to the line
+      // (never more than 40 px from the line, so the label still reads as its own).
+      if (score > 0 && w.from !== w.to) {
+        const mid = pointAt(w.path.pts, w.path.len / 2).p
+        const near = (q: Pt) => {
+          let d = Infinity
+          for (let j = 1; j < w.path.pts.length; j++) {
+            const [a, b] = [w.path.pts[j - 1], w.path.pts[j]]
+            const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1
+            const t = clamp01(((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / L2)
+            d = Math.min(d, Math.hypot(a[0] + t * (b[0] - a[0]) - q[0], a[1] + t * (b[1] - a[1]) - q[1]))
+          }
+          return d
+        }
+        let pick: Pt | null = null
+        let pd = Infinity
+        const xs = w.path.pts.map((p) => p[0])
+        const ys = w.path.pts.map((p) => p[1])
+        for (let x = Math.min(...xs) - 40; x <= Math.max(...xs) + 40; x += 6)
+          for (let y = Math.min(...ys) - 40; y <= Math.max(...ys) + 40; y += 6) {
+            const q: Pt = [x, y]
+            const off = near(q)
+            if (off > 40) continue
+            // Hug the line first (so the label reads as its own), then stay near its middle.
+            const d = off * 3 + Math.hypot(x - mid[0], y - mid[1]) * 0.25
+            if (d >= pd || conflicts(boxAt(q, w.label!), w)) continue
+            pick = q
+            pd = d
+          }
+        if (pick) {
+          best = pick
+          score = 0
+        }
+      }
+    }
     w.labelAt = best
-    boxes.push(boxAt(best, w.label))
+    labelBox.set(w, boxAt(best, w.label!))
+    return score
+  }
+  const labelled = [...out].filter((w) => w.label && w.labelAt).sort((a, b) => (a.from === a.to ? -1 : 0) - (b.from === b.to ? -1 : 0))
+  const labelHome = new Map(labelled.map((w) => [w, w.labelAt!] as [RoutedWire, Pt]))
+  for (const w of labelled) place(w)
+  // Later labels may have taken the only room an earlier one had: those still in conflict look again.
+  for (let round = 0; round < 3; round++) {
+    const stuck = labelled.filter((w) => conflicts(labelBox.get(w)!, w) > 0)
+    if (!stuck.length) break
+    for (const w of stuck) place(w)
+  }
+  // Arrows with the same words that still meet (an X of two "×2" arrows in a
+  // narrow gap) share one label, placed where the first one sits.
+  for (const w of labelled) {
+    if (!w.labelAt) continue
+    for (const o of labelled) {
+      if (o === w || !o.labelAt || o.label !== w.label) continue
+      const a = labelBox.get(w)!
+      const b = labelBox.get(o)!
+      if (!meets(a, b, 2) && !through(o.path.pts, a) && !through(w.path.pts, b)) continue
+      w.also = [...(w.also ?? []), o.id]
+      o.labelAt = undefined
+      labelBox.delete(o)
+    }
   }
 
   // Junctions: where a wire leaves a sibling from the same source.
@@ -357,17 +505,8 @@ function onPath(p: Pt, pts: Pt[]) {
 
 /** Does a polyline pass through a rectangle (shrunk a little so grazing is fine)? */
 function hits(pts: Pt[], r: Rect, k = 3) {
-  const x0 = r.x - k
-  const x1 = r.x + r.w + k
-  const y0 = r.y - k
-  const y1 = r.y + r.h + k
-  for (let i = 1; i < pts.length; i++)
-    for (let s = 0; s <= 12; s++) {
-      const t = s / 12
-      const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t
-      const y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t
-      if (x > x0 && x < x1 && y > y0 && y < y1) return true
-    }
+  const around = { x: r.x - k, y: r.y - k, w: r.w + 2 * k, h: r.h + 2 * k }
+  for (let i = 1; i < pts.length; i++) if (segmentHits(pts[i - 1], pts[i], around)) return true
   return false
 }
 
@@ -503,6 +642,8 @@ const phase = (span: [number, number] | null, t: number) => (span ? clamp01((t -
 
 export interface DrawBlock {
   id: string
+  /** Wrap text mode: draw the value in whole lines at this size (px). */
+  wrap?: number
   block: Block
   /** Values before the change (cross-fade), when they differ. */
   was?: Block
@@ -534,6 +675,8 @@ export interface DrawTag {
   side: 'top' | 'bottom' | 'right'
   opacity: number
   w: number
+  /** Where the caret points (on its own block) when the label had to move aside; else x. */
+  at?: number
 }
 
 export interface DrawZone extends Zone {
@@ -556,6 +699,15 @@ export interface Picture {
 }
 
 const TAG_H = 22
+
+/** A pointer tag's box as the stage draws it (Stage.tsx TagView): above, below or right of its block. */
+export function tagRect(t: { x: number; y: number; w: number; side: Placed['tagSide'] }): Rect {
+  const c = 5
+  if (t.side === 'top') return { x: t.x - t.w / 2, y: t.y - 8 - TAG_H - c + 2, w: t.w, h: TAG_H }
+  if (t.side === 'bottom') return { x: t.x - t.w / 2, y: t.y + 26 + c, w: t.w, h: TAG_H }
+  return { x: t.x + c, y: t.y - TAG_H / 2, w: t.w, h: TAG_H }
+}
+
 export const tagWidth = (name: string) => Math.max(26, textWidth(name, FONT.tag, true, 600) + 18)
 
 /** Tag anchors for every pointer of a frame, spread when several share a block. */
@@ -563,7 +715,7 @@ export function tagSpots(f: Frame, rects: Record<string, Placed>) {
   const by = new Map<string, string[]>()
   const text = new Map(f.pointers.map((p) => [p.name, p.label ?? p.name]))
   for (const p of f.pointers) if (p.to && rects[p.to]) by.set(p.to, [...(by.get(p.to) ?? []), p.name])
-  const out = new Map<string, { x: number; y: number; side: Placed['tagSide']; w: number }>()
+  const out = new Map<string, { x: number; y: number; side: Placed['tagSide']; w: number; at?: number; on?: Rect }>()
   for (const [id, names] of by) {
     const r = rects[id]
     const ws = names.map((n) => tagWidth(text.get(n) ?? n))
@@ -579,10 +731,37 @@ export function tagSpots(f: Frame, rects: Record<string, Placed>) {
     const total = ws.reduce((s, w) => s + w, 0) + (names.length - 1) * 6
     let x = r.x + r.w / 2 - total / 2
     names.forEach((n, i) => {
-      out.set(n, { x: x + ws[i] / 2, y: side === 'top' ? r.y : r.y + r.h, side, w: ws[i] })
+      out.set(n, { x: x + ws[i] / 2, y: side === 'top' ? r.y : r.y + r.h, side, w: ws[i], on: r })
       x += ws[i] + 6
     })
   }
+  // Tags of neighbouring blocks in one row push apart until none overlap; each
+  // caret stays on its own block, so a tag that moved still points at its block.
+  const rows = new Map<string, string[]>()
+  for (const [n, t] of out) if (t.side !== 'right') rows.set(`${t.side}|${Math.round(t.y)}`, [...(rows.get(`${t.side}|${Math.round(t.y)}`) ?? []), n])
+  for (const names of rows.values()) {
+    if (names.length < 2) continue
+    const ts = names.map((n) => out.get(n)!).sort((a, b) => a.x - b.x)
+    const at = ts.map((t) => t.x)
+    for (let round = 0; round < 30; round++) {
+      let moved = false
+      for (let i = 1; i < ts.length; i++) {
+        const need = (ts[i - 1].w + ts[i].w) / 2 + 6 - (ts[i].x - ts[i - 1].x)
+        if (need > 0.01) {
+          ts[i - 1].x -= need / 2
+          ts[i].x += need / 2
+          moved = true
+        }
+      }
+      if (!moved) break
+    }
+    ts.forEach((t, i) => {
+      if (Math.abs(t.x - at[i]) < 0.01) return
+      const r = t.on!
+      t.at = Math.max(r.x + 8, Math.min(r.x + r.w - 8, at[i]))
+    })
+  }
+  for (const t of out.values()) delete t.on
   return out
 }
 
@@ -596,10 +775,206 @@ export function freshIds(LA: FrameLayout, LB: FrameLayout) {
   return out
 }
 
+const clash = (a: Rect, b: Rect) => a.x + 2 < b.x + b.w && b.x + 2 < a.x + a.w && a.y + 2 < b.y + b.h && b.y + 2 < a.y + a.h
+
+/** Blocks that move in this step, apart from values trading places along a row (those lift past each other). */
+function movers(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout) {
+  const lanes = rowLanes(A, LA, B, LB)
+  const out: string[] = []
+  for (const id of Object.keys(B.blocks)) {
+    const ra = LA.blocks[id]
+    const rb = LB.blocks[id]
+    if (!A.blocks[id] || !ra || !rb) continue
+    const dx = rb.x - ra.x
+    const dy = rb.y - ra.y
+    if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) continue
+    if (lanes.has(id)) continue
+    out.push(id)
+  }
+  return out
+}
+
+/** A value trading places along its row at eased time k: it leaves the row, slides, then settles. */
+export function traderAt(ra: Rect, rb: Rect, lift: number, k: number): Rect {
+  const off = ease(clamp01(Math.min(k, 1 - k) / 0.3))
+  return { x: lerp(ra.x, rb.x, ease(clamp01((k - 0.3) / 0.4))), y: lerp(ra.y, rb.y, k) - Math.sign(rb.x - ra.x) * lift * off, w: rb.w, h: rb.h }
+}
+
+/** How one block travels in the move beat: its share of the beat, and how far its path bows sideways. */
+export interface Travel {
+  win: [number, number]
+  bow: number
+  /** No clear path exists: fade out where it was, fade in where it lands (as reduced motion does). */
+  fade?: boolean
+}
+
+/** Where a travelling block is at fraction s of the move beat. */
+export function travelAt(ra: Rect, rb: Rect, s: number, tr?: Travel): Rect {
+  if (tr?.fade) return s < 0.5 ? { ...ra } : { ...rb }
+  const k = tr ? ease(clamp01((s - tr.win[0]) / (tr.win[1] - tr.win[0]))) : ease(s)
+  let x = lerp(ra.x, rb.x, k)
+  let y = lerp(ra.y, rb.y, k)
+  if (tr?.bow) {
+    const dx = rb.x - ra.x
+    const dy = rb.y - ra.y
+    const len = Math.hypot(dx, dy) || 1
+    const b = tr.bow * Math.sin(Math.PI * k)
+    x += (-dy / len) * b
+    y += (dx / len) * b
+  }
+  return { x, y, w: lerp(ra.w, rb.w, k), h: lerp(ra.h, rb.h, k) }
+}
+
+/** Does any mover pass through another block, or leave the space the two frames use? */
+function collides(ids: string[], plan: Map<string, Travel> | null, A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout) {
+  const lanes = rowLanes(A, LA, B, LB)
+  const still = Object.keys(B.blocks).filter((id) => A.blocks[id] && LA.blocks[id] && LB.blocks[id] && !ids.includes(id) && !lanes.has(id))
+  const traders = [...lanes.keys()]
+  // A mover's pointer tags travel with it: they must stay on the stage too.
+  const tagged = new Set(B.pointers.map((p) => p.to).filter(Boolean) as string[])
+  const withTags = (id: string, r: Rect): Rect => {
+    if (!tagged.has(id)) return r
+    const side = LB.blocks[id].tagSide
+    if (side === 'top') return { x: r.x, y: r.y - 36, w: r.w, h: r.h + 36 }
+    if (side === 'bottom') return { x: r.x, y: r.y, w: r.w, h: r.h + 54 }
+    return r
+  }
+  const room = union([LA.bounds, LB.bounds])
+  for (let n = 1; n < 24; n++) {
+    const s = n / 24
+    const boxes = ids.map((id) => travelAt(LA.blocks[id], LB.blocks[id], s, plan?.get(id)))
+    const passing = traders.map((id) => traderAt(LA.blocks[id], LB.blocks[id], lanes.get(id)!, ease(s)))
+    for (let i = 0; i < boxes.length; i++) {
+      if (plan?.get(ids[i])?.fade) continue
+      const r = boxes[i]
+      const t = withTags(ids[i], r)
+      if (t.x < room.x - 1 || t.y < room.y - 1 || t.x + t.w > room.x + room.w + 1 || t.y + t.h > room.y + room.h + 1) return true
+      for (let j = i + 1; j < boxes.length; j++) if (clash(r, boxes[j])) return true
+      for (const id of still) if (clash(r, LB.blocks[id])) return true
+      for (const q of passing) if (clash(r, q)) return true
+    }
+  }
+  return false
+}
+
+function* orders<T>(xs: T[]): Generator<T[]> {
+  if (xs.length <= 1) {
+    yield xs
+    return
+  }
+  for (let i = 0; i < xs.length; i++) for (const rest of orders([...xs.slice(0, i), ...xs.slice(i + 1)])) yield [xs[i], ...rest]
+}
+
+function* bows(n: number, size: number): Generator<number[]> {
+  if (n === 0) {
+    yield []
+    return
+  }
+  for (const rest of bows(n - 1, size)) for (const b of [0, size / 2, -size / 2, size, -size]) yield [...rest, b]
+}
+
+const laned = new WeakMap<FrameLayout, WeakMap<FrameLayout, Map<string, number>>>()
+
+/**
+ * Values moving along the same row in the same direction share one lane (the
+ * largest lift any of them needs), so movers keep their spacing; rightward
+ * ones pass over, leftward ones under.
+ */
+export function rowLanes(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout): Map<string, number> {
+  let inner = laned.get(LA)
+  if (!inner) laned.set(LA, (inner = new WeakMap()))
+  const hit = inner.get(LB)
+  if (hit) return hit
+  const lane = new Map<string, number>()
+  const most = new Map<string, number>()
+  const key = (of: string, y: number, dx: number) => `${of}|${Math.round(y)}|${Math.sign(dx)}`
+  // A row moved as a whole (something new placed beside it) glides flat: nothing trades places.
+  const shift = new Map<string, Set<number>>()
+  for (const id of Object.keys(B.blocks)) {
+    const ra = LA.blocks[id]
+    const rb = LB.blocks[id]
+    if (!A.blocks[id] || !ra || !rb) continue
+    const of = B.blocks[id].of
+    if (!shift.has(of)) shift.set(of, new Set())
+    shift.get(of)!.add(Math.round(rb.x - ra.x) * 10000 + Math.round(rb.y - ra.y))
+  }
+  for (const id of Object.keys(B.blocks)) {
+    if (shift.get(B.blocks[id].of)?.size === 1) continue
+    const ra = LA.blocks[id]
+    const rb = LB.blocks[id]
+    if (!A.blocks[id] || !ra || !rb) continue
+    const dx = rb.x - ra.x
+    if (Math.abs(dx) <= 1 || Math.abs(rb.y - ra.y) >= 1 || !sameRow(B, B.blocks[id].of)) continue
+    // A list record trades places only between slots; one still floating (not yet linked in) just moves.
+    const sa = A.structures.find((x) => x.id === B.blocks[id].of)
+    const sb = B.structures.find((x) => x.id === B.blocks[id].of)
+    if (sb?.kind === 'list' && (sa?.slots?.[id] === undefined || sb.slots?.[id] === undefined)) continue
+    const k = key(B.blocks[id].of, rb.y, dx)
+    most.set(k, Math.max(most.get(k) ?? 0, rowLift(dx, rb.w, rb.h)))
+    lane.set(id, 0)
+  }
+  for (const id of lane.keys()) lane.set(id, most.get(key(B.blocks[id].of, LB.blocks[id].y, LB.blocks[id].x - LA.blocks[id].x))!)
+  // Rows stacked close (a list wrapped on a phone) can need the same gap for
+  // two lanes: then no lanes this step, and the planner stages these moves.
+  const ids = [...lane.keys()]
+  for (let n = 1; n < 24 && ids.length > 1; n++) {
+    const k = ease(n / 24)
+    const at = ids.map((id) => traderAt(LA.blocks[id], LB.blocks[id], lane.get(id)!, k))
+    for (let i = 0; i < at.length; i++)
+      for (let j = i + 1; j < at.length; j++)
+        if (clash(at[i], at[j])) {
+          inner.set(LB, new Map())
+          return inner.get(LB)!
+        }
+  }
+  inner.set(LB, lane)
+  return lane
+}
+
+const planned = new WeakMap<FrameLayout, WeakMap<FrameLayout, Map<string, Travel> | null>>()
+
+/**
+ * When blocks moving together would pass through each other (a wrapped list
+ * re-slotting on a phone), the move is staged (VISUALS.md §1): paths bow
+ * aside, or blocks go one after another, in the first plan that keeps every
+ * box clear and on the stage. When none is, they cross-fade to their new
+ * places instead. Null when moving together is already clear.
+ */
+export function movePlan(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout): Map<string, Travel> | null {
+  let inner = planned.get(LA)
+  if (!inner) planned.set(LA, (inner = new WeakMap()))
+  if (inner.has(LB)) return inner.get(LB)!
+  const ids = movers(A, LA, B, LB)
+  let out: Map<string, Travel> | null = null
+  if (ids.length >= 1 && collides(ids, null, A, LA, B, LB)) {
+    const size = Math.max(...ids.map((id) => LB.blocks[id].h)) + 8
+    const together: [number, number] = [0, 1]
+    let tries = 0
+    search: for (const order of ids.length <= 5 ? [ids, ...orders(ids)] : []) {
+      const first = order === ids
+      for (const bw of bows(ids.length, size)) {
+        if (++tries > 2000) break search
+        const plan = new Map(order.map((id, i) => [id, { win: first ? together : ([i / order.length, (i + 1) / order.length] as [number, number]), bow: bw[i] }]))
+        if (!collides(ids, plan, A, LA, B, LB)) {
+          out = plan
+          break search
+        }
+      }
+    }
+    // No clear path on this stage: the movers cross-fade to their new places.
+    if (!out) out = new Map(ids.map((id) => [id, { win: [0, 1] as [number, number], bow: 0, fade: true }]))
+  }
+  inner.set(LB, out)
+  return out
+}
+
 /** Everything to draw at time t of the change A → B (t = 1 is frame B at rest). */
 export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t: number, beats = planBeats(A, LA, B, LB), cache?: Map<string, RoutedWire[]>): Picture {
   const d = phase(beats.detach, t)
-  const mv = ease(phase(beats.move, t))
+  const mvRaw = phase(beats.move, t)
+  const mv = ease(mvRaw)
+  const plan = beats.move ? movePlan(A, LA, B, LB) : null
+  const lanes = beats.move ? rowLanes(A, LA, B, LB) : new Map<string, number>()
   const at = phase(beats.attach, t)
   const rects: Record<string, Placed> = {}
   const blocks: DrawBlock[] = []
@@ -610,16 +985,23 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     const ra = LA.blocks[id]
     const rb = LB.blocks[id]
     if (a && b && ra && rb) {
-      let x = lerp(ra.x, rb.x, mv)
-      let y = lerp(ra.y, rb.y, mv)
-      const dx = rb.x - ra.x
-      const dy = rb.y - ra.y
-      // Traders in a row arc past each other: rightward over, leftward under.
-      if (Math.abs(dx) > 1 && Math.abs(dy) < 1 && sameRow(B, b.of)) y += -Math.sign(dx) * Math.min(34, 10 + Math.abs(dx) * 0.22) * Math.sin(Math.PI * mv)
+      const tr = plan?.get(id)
+      const k = tr ? ease(clamp01((mvRaw - tr.win[0]) / (tr.win[1] - tr.win[0]))) : mv
+      const pos = tr ? travelAt(ra, rb, mvRaw, tr) : null
+      let x = pos ? pos.x : lerp(ra.x, rb.x, k)
+      let y = pos ? pos.y : lerp(ra.y, rb.y, k)
+      // Traders in a row pass in stages (VISUALS.md §1): rightward lifts over,
+      // leftward drops under, they slide, then settle. The lift clears the
+      // other trader (half a box each) or, on a longer trip, the whole row.
+      if (lanes.has(id)) {
+        const r = traderAt(ra, rb, lanes.get(id)!, mv)
+        x = r.x
+        y = r.y
+      }
       x = Number(x.toFixed(2))
       y = Number(y.toFixed(2))
-      const w = lerp(ra.w, rb.w, mv)
-      const h = lerp(ra.h, rb.h, mv)
+      const w = lerp(ra.w, rb.w, k)
+      const h = lerp(ra.h, rb.h, k)
       const changed = new Set<string>()
       b.fields.forEach((f, i) => {
         const g = a.fields[i]
@@ -627,7 +1009,8 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       })
       const swap = changed.size ? easeOut(at) : 1
       rects[id] = { ...rb, x, y, w, h }
-      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: 1, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
+      const seen = tr?.fade && beats.move ? (mvRaw < 0.5 ? 1 - 2 * mvRaw : 2 * mvRaw - 1) : 1
+      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: seen, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
     } else if (a && ra && !b) {
       const k = easeOut(d)
       const [ex, ey] = ra.enter
@@ -639,6 +1022,11 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       if (rb.grow) blocks.push({ id, block: b, x: rb.x, y: rb.y, w: Math.max(0.01, rb.w * ease(at)), h: rb.h, opacity: Math.min(1, at * 4), scale: 1, swap: 1, glow: 0, changed: new Set() })
       else blocks.push({ id, block: b, x: rb.x + ex * (1 - k), y: rb.y + ey * (1 - k), w: rb.w, h: rb.h, opacity: k, scale: 0.92 + 0.08 * k, swap: 1, glow: 0, changed: new Set() })
     }
+  }
+
+  for (const d of blocks) {
+    const at = LB.blocks[d.id] ?? LA.blocks[d.id]
+    if (at?.wrap) d.wrap = at.wrap
   }
 
   // Connectors. Unchanged ones follow their blocks; changed ones let go, then grow anew.
@@ -694,7 +1082,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     if (s0 && s1) {
       const same = q?.to === p?.to
       const k = same ? 1 : mv || (beats.move ? 0 : 1)
-      tags.push({ name, label: p!.label ?? name, tone: p!.tone, x: lerp(s0.x, s1.x, k), y: lerp(s0.y, s1.y, k), side: k < 0.5 ? s0.side : s1.side, opacity: 1, w: s1.w })
+      tags.push({ name, label: p!.label ?? name, tone: p!.tone, x: lerp(s0.x, s1.x, k), y: lerp(s0.y, s1.y, k), side: k < 0.5 ? s0.side : s1.side, opacity: 1, w: s1.w, at: s0.at !== undefined || s1.at !== undefined ? lerp(s0.at ?? s0.x, s1.at ?? s1.x, k) : undefined })
     } else if (s1) tags.push({ name, label: p!.label ?? name, tone: p!.tone, ...s1, opacity: easeOut(at) })
     else if (s0) tags.push({ name, label: q!.label ?? name, tone: q!.tone, ...s0, opacity: 1 - easeOut(d || at) })
   }
@@ -731,5 +1119,5 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
 
 function sameRow(f: Frame, of: string) {
   const k = f.structures.find((s) => s.id === of)?.kind
-  return k === 'array' || k === 'queue'
+  return k === 'array' || k === 'queue' || k === 'list'
 }
