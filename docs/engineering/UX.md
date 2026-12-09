@@ -134,3 +134,22 @@ set from spike S9's measurements):
   one-time download size before a large engine loads ("This lesson downloads
   3.5 MB once"), then keeps it for next time.
 - With the browser's data-saver setting on, large engines wait for a tap.
+
+**The budgets (set from S9, 2026-12-08; `RISKS.md` R17).** CI measures with
+Lighthouse's mobile preset and devtools throttling: CPU 4× slower, 150 ms
+round trip, 1.6 Mbit/s, which comes to 562.5 ms per request.
+
+| What | Budget | Measured basis |
+|---|---|---|
+| Requests in a row before the first view works | at most 2 (the page, then one file) | 2 in a row: interactive 1.24–1.33 s; 3 in a row: 2.39–2.47 s, same bytes |
+| Bytes the first view needs (HTML, script, styles, brotli) | 100 KB | 68.4 KB measured at 1.3 s; the other 30 KB costs about 0.17 s at this profile's 1.47 Mbit/s |
+| Interactive | 2 s | as above |
+| Total blocking time | 200 ms (Lighthouse's "good" limit) | 0 ms for the stub |
+| JavaScript memory, lesson page alone | 20 MB | stub 4 MB; today's DSA lesson page 14 MB |
+| Step engine (jsrun), after Run | shown as "loading" within 0.1 s, ready about 4 s later on this profile | 248,045 bytes, ready and a 10,897-step run done in 3.7–4.5 s |
+| Real Postgres (PGlite), data lessons only | size shown first ("This lesson downloads 3.9 MB once"), then loads only after a tap | 3,939,476 bytes; ready in 26.1–26.5 s on this profile; 73–215 MB of JavaScript memory once started (73 MB on every slowed run, 215 MB on the two full-speed runs) |
+| Project map parser, with the map only | one grammar per language the project uses | runtime plus four grammars 376,166 bytes; 200 files read in 4.2–4.8 s on this profile |
+
+Today's site frame does not fit these budgets (`RISKS.md` R41). Until the
+owner decides how lesson pages load, CI measures the lesson's own critical
+path, and reports the frame's cost beside it.

@@ -4,14 +4,32 @@
   from the layout and router; this file only paints.
 */
 import { memo } from 'react'
-import { FONT, textWidth, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
+import { FONT, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
-import { dataCell, dotY, refCell, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
+import { dataCell, dotY, refCell, tagRect, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
 
 const show = (v: string | number | null) => (v === null ? '' : String(v))
 
-/** Value text that fits its box: shrinks to 12px, then trims with an ellipsis (full text in the title). */
-function Fit({ text, x, y, w, cls = 'nm-value', size = FONT.valueSize, opacity = 1, dy = 0 }: { text: string; x: number; y: number; w: number; cls?: string; size?: number; opacity?: number; dy?: number }) {
+/**
+ * Value text that fits its box: shrinks to 12px, then trims with an ellipsis
+ * (full text in the title). In wrap mode (`wrap`: the size in px) it breaks
+ * into whole lines at word boundaries instead; the layout made the box tall
+ * enough, so nothing is ever cut.
+ */
+function Fit({ text, x, y, w, cls = 'nm-value', size = FONT.valueSize, opacity = 1, dy = 0, wrap }: { text: string; x: number; y: number; w: number; cls?: string; size?: number; opacity?: number; dy?: number; wrap?: number }) {
+  if (wrap) {
+    const lines = wrapLines(text, wrap, Math.max(w, 1))
+    const lh = lineHeight(wrap)
+    return (
+      <text className={cls} x={x} y={y + dy - ((lines.length - 1) * lh) / 2} textAnchor="middle" dominantBaseline="central" style={{ fontSize: wrap, opacity }}>
+        {lines.map((t, i) => (
+          <tspan key={i} x={x} dy={i ? lh : 0}>
+            {t}
+          </tspan>
+        ))}
+      </text>
+    )
+  }
   let s = size
   let t = text
   while (s > 12 && textWidth(t, s) > w) s -= 1
@@ -28,12 +46,12 @@ function Fit({ text, x, y, w, cls = 'nm-value', size = FONT.valueSize, opacity =
 }
 
 /** Old value rising out while the new one rises in. */
-function Value({ now, was, k, x, y, w }: { now: string; was?: string; k: number; x: number; y: number; w: number }) {
-  if (was === undefined || was === now || k >= 1) return <Fit text={now} x={x} y={y} w={w} />
+function Value({ now, was, k, x, y, w, wrap }: { now: string; was?: string; k: number; x: number; y: number; w: number; wrap?: number }) {
+  if (was === undefined || was === now || k >= 1) return <Fit text={now} x={x} y={y} w={w} wrap={wrap} />
   return (
     <>
-      <Fit text={was} x={x} y={y} w={w} opacity={1 - k} dy={-8 * k} />
-      <Fit text={now} x={x} y={y} w={w} opacity={k} dy={8 * (1 - k)} />
+      <Fit text={was} x={x} y={y} w={w} opacity={1 - k} dy={-8 * k} wrap={wrap} />
+      <Fit text={now} x={x} y={y} w={w} opacity={k} dy={8 * (1 - k)} wrap={wrap} />
     </>
   )
 }
@@ -86,7 +104,7 @@ function Record({ d }: { d: DrawBlock }) {
         return (
           <g key={f.key}>
             {f.label && <text className="nm-label" x={dataX} y={16} textAnchor="middle">{f.label}</text>}
-            <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={dataX} y={d.h / 2 + 7} w={dataW - 14} />
+            <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={dataX} y={d.h / 2 + 7} w={dataW - 14} wrap={d.wrap} />
           </g>
         )
       })}
@@ -111,7 +129,7 @@ function Cell({ d }: { d: DrawBlock }) {
           <text className="nm-null" x={d.w / 2} y={d.h / 2} textAnchor="middle" dominantBaseline="central">∅</text>
         )
       ) : (
-        f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={d.w / 2} y={d.h / 2} w={d.w - 12} />
+        f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={d.w / 2} y={d.h / 2} w={d.w - 12} wrap={d.wrap} />
       )}
       {corner && (
         <text className="nm-corner" x={5} y={5} dominantBaseline="hanging">
@@ -133,7 +151,7 @@ function Circle({ d }: { d: DrawBlock }) {
       <ellipse className="nm-face" cx={rx} cy={ry} rx={rx - 0.5} ry={ry - 0.5} />
       <path className="nm-rim" d={`M${rx * 0.45},${ry * 0.32}A${rx - 1.5},${ry - 1.5} 0 0 1 ${rx * 1.55},${ry * 0.32}`} />
       {d.block.ring && <ellipse className="nm-ring2" cx={rx} cy={ry} rx={rx - 5} ry={ry - 5} />}
-      {f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={rx} y={ry} w={d.w - 12} />}
+      {f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={rx} y={ry} w={d.w - 12} wrap={d.wrap} />}
       {d.glow > 0.01 && <ellipse className="nm-glow" cx={rx} cy={ry} rx={rx + 2} ry={ry + 2} style={{ opacity: d.glow }} />}
     </>
   )
@@ -196,7 +214,7 @@ function Bar({ d }: { d: DrawBlock }) {
   return (
     <>
       <rect className="nm-face" x={0.5} y={0.5} width={Math.max(0, d.w - 1)} height={d.h - 1} rx={Math.min(8, d.w / 2)} />
-      {d.w > 22 && f && <Fit text={show(f.value)} x={d.w / 2} y={d.h / 2} w={d.w - 10} size={15} />}
+      {d.w > 22 && f && <Fit text={show(f.value)} x={d.w / 2} y={d.h / 2} w={d.w - 10} size={15} wrap={d.wrap} />}
     </>
   )
 }
@@ -263,17 +281,21 @@ function TagView({ t }: { t: DrawTag }) {
   let x: number
   let y: number
   let caret: string
+  // The caret points at the tag's own block, even when the label moved aside for a neighbour.
+  const cx = Math.max(t.x - t.w / 2 + c + 2, Math.min(t.x + t.w / 2 - c - 2, t.at ?? t.x))
+  // One geometry for drawing and for the camera (choreo.ts tagRect).
+  const box = tagRect(t)
   if (t.side === 'top') {
-    x = t.x - t.w / 2
-    y = t.y - 8 - h - c + 2
-    caret = `M${t.x - c},${y + h - 0.5}L${t.x},${y + h + c}L${t.x + c},${y + h - 0.5}Z`
+    x = box.x
+    y = box.y
+    caret = `M${cx - c},${y + h - 0.5}L${cx},${y + h + c}L${cx + c},${y + h - 0.5}Z`
   } else if (t.side === 'bottom') {
-    x = t.x - t.w / 2
-    y = t.y + 26 + c
-    caret = `M${t.x - c},${y + 0.5}L${t.x},${y - c}L${t.x + c},${y + 0.5}Z`
+    x = box.x
+    y = box.y
+    caret = `M${cx - c},${y + 0.5}L${cx},${y - c}L${cx + c},${y + 0.5}Z`
   } else {
-    x = t.x + c
-    y = t.y - h / 2
+    x = box.x
+    y = box.y
     caret = `M${x + 0.5},${t.y - c}L${x - c},${t.y}L${x + 0.5},${t.y + c}Z`
   }
   return (

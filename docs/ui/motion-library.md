@@ -92,6 +92,69 @@ messages), `note` (an operator between structures, such as × or =), forests
 `focus` (being looked at), `done` (finished or correct), `warn`, `error`,
 `muted` (ruled out). `cat1`–`cat3` only tell groups apart (K-map groups, sets).
 
+## Text: fit or wrap
+
+A structure's `textMode` decides what happens to a value too long for its box:
+
+- `fit` (the default, every existing figure): shrink to 12 px, then trim with
+  an ellipsis and keep the whole text as a tooltip.
+- `wrap`: break into lines at word boundaries (`Intl.Segmenter`; a word
+  longer than a line breaks between characters) and grow the box by whole
+  lines, so a label is never cut. Use it for teaching labels and anything
+  that will be translated. Every block of that kind keeps the height the
+  longest value in the run needs (`Metrics.lines`).
+
+`wrapLines(text, size, max)` and `lineHeight(size)` (layout.ts) are the same
+functions the stage draws with, so a test can check exactly what a learner
+sees. `measureFrames(frames, { wrap: true })` turns wrap on for a whole run
+(tests), except for structures that set `textMode: 'fit'`.
+
+**Pseudo-language** (`motion/pseudo.ts`): `pseudoFrames(frames)` redraws any
+animation with every word 40% longer and accented, the way translations run
+long; numbers, ids and table row and column names stay as they are. The
+tests draw every animation this way in wrap mode.
+
+## Every frame of a run is laid out first (foresight)
+
+`MotionStage` lays a run out with `layoutRun(frames, metrics, width,
+{ foresight: true })`: `planSlots` reads every frame first and gives each
+structure one place for the whole run, as large as it ever gets, so nothing
+moves when something new appears or grows. Structures that are never on the
+stage together (one picture replacing another) share a place. Inside a
+structure the same rule holds: wrapped array rows, grid and timeline heading
+columns, tree level spacing and grid gaps keep what the run needs anywhere.
+Use `layoutFrame` alone only for a single picture.
+
+## Between the pictures
+
+The choreography keeps every box clear while it moves (VISUALS.md §1, change
+in stages):
+
+- **Values trading places along a row** (arrays, queues, lists) lift out of
+  it, slide, then settle: rightward ones over, leftward ones under, by half a
+  box past a neighbour and a whole box past more. Values moving the same way
+  share one lane (`rowLanes`). A row that reorders reserves that room in
+  every frame (`Metrics.reach`). A row moved as a whole glides flat.
+- **Other moves that would collide** (a wrapped list re-slotting on a phone)
+  are planned (`movePlan`): paths bow aside, or blocks go one after another,
+  in the first plan that keeps every box clear and on the stage; when none
+  exists they cross-fade to their new places, as reduced motion does.
+
+## Labels and arrows
+
+- **Arrow labels** try places along their line, then beside it, then a fine
+  scan within 40 px of it, until no other label, box or arrow is under them;
+  labels still in conflict look again once the others have settled. Crossing
+  arrows with the same words share one label (`also`).
+- **Pointer tags** of neighbouring blocks push apart; each caret still points
+  at its own block (`DrawTag.at`).
+- **Graph arrows** route by least cost: never through a state when the room
+  kept for a self-loop will do; a two-way pair keeps to its own side unless
+  only the other is clear. Fixed-position graphs spread just enough that no
+  two nodes touch.
+- Grids whose arrows carry labels leave a gap as wide as the widest label.
+- Hit tests are exact (Liang–Barsky clipping, `segmentHits`), not sampled.
+
 ## Adding a new subject (ML, DL, anything)
 
 Most subjects need no new code: find the structure that *is* the idea.
@@ -169,6 +232,18 @@ float noise a script can print (`0.09999999999999998`).
 - `nexora-motion-pipeline.test.js`:
   - every trace, scene and notes kind has a drawing;
   - retired renderers stay retired.
+- `nexora-motion-midframes.test.js`: every transition of every library, DSA
+  and GATE animation at t = 0.25, 0.5 and 0.75, at 760 and 330 px: no moving
+  box through another box, no arrow through a box, nothing leaves the stage.
+- `nexora-motion-stability.test.js`: over each run, landmarks (trays,
+  titles) never move and a box moves only when its own structure changed;
+  every frame at rest has no overlap, no arrow through a box, and no label on
+  a label, a box or an arrow.
+- `nexora-motion-wrap.test.js`: wrap mode keeps every word and grows the box;
+  every animation in wrap mode and the pseudo-language passes the same checks.
+
+The checks themselves live in `tests/helpers/motion-check.js` (`midframes`,
+`stability`, `rest`, `labels`, `loadRuns`), for any new test to reuse.
 
 Before pushing UI changes to animations, also look at a few in `/motion-lab` in
 light, dark and at 360 px.
@@ -184,5 +259,5 @@ light, dark and at 360 px.
   corners. References start from a dot in the field that holds them, and
   `NULL` is written out.
 - **Text** is measured and fitted: it shrinks to 12px, then trims with an
-  ellipsis and a tooltip.
+  ellipsis and a tooltip; in wrap mode it breaks into whole lines instead.
 - **Reduced motion** makes every change instant.
