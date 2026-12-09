@@ -16,6 +16,7 @@
     node scripts/engineering/differential/run.mjs                 run what is installed
     node scripts/engineering/differential/run.mjs --require-all   fail unless all three browsers ran (CI)
     node scripts/engineering/differential/run.mjs --json out.json write every observation
+    node scripts/engineering/differential/run.mjs --browsers chromium,firefox   only these
 */
 import { createRequire } from 'node:module'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -143,7 +144,7 @@ function requestsOf(log, from) {
   return mine.filter((r) => r.visitor === visitor || r.visitor === null).map((r) => `${r.method} ${r.path}${r.body ? ` ${r.body}` : ''}`)
 }
 
-export async function runDifferential({ requireAll = false } = {}) {
+export async function runDifferential({ requireAll = false, only = null } = {}) {
   const lab = await startLab()
   const results = []
   const versions = {}
@@ -152,7 +153,7 @@ export async function runDifferential({ requireAll = false } = {}) {
     const runners = { model: { run: model } }
     const pw = playwright()
     if (!pw && requireAll) throw new Error('Playwright is not installed: set PLAYWRIGHT_MODULE')
-    for (const name of pw ? ['chromium', 'firefox', 'webkit'] : []) {
+    for (const name of pw ? ['chromium', 'firefox', 'webkit'].filter((n) => !only || only.includes(n)) : []) {
       try {
         runners[name] = await browserRunner(pw, name, lab.base)
         versions[name] = runners[name].version
@@ -197,7 +198,8 @@ export function compare(results, differences) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const requireAll = process.argv.includes('--require-all')
-  const { results, versions } = await runDifferential({ requireAll })
+  const bi = process.argv.indexOf('--browsers')
+  const { results, versions } = await runDifferential({ requireAll, only: bi > 0 ? process.argv[bi + 1].split(',') : null })
   const ji = process.argv.indexOf('--json')
   if (ji > 0) writeFileSync(process.argv[ji + 1], JSON.stringify({ versions, results }, null, 2) + '\n')
   const differences = existsSync(DIFFERENCES) ? JSON.parse(readFileSync(DIFFERENCES, 'utf8')) : { differences: [] }

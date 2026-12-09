@@ -1,1 +1,138 @@
-{ "differences": [] }
+{
+  "about": "Where real browsers differ from the Browser model, found by scripts/engineering/differential/run.mjs against the lab server. Each entry gives what the browser and the model did, exactly as the suite observes it; the suite fails when a difference is new, gone or changed. RISKS.md R2 and R11.",
+  "differences": [
+    {
+      "scenario": "refresh-after-post",
+      "browser": "chromium",
+      "rule": "http-safe-methods",
+      "explanation": "Chromium resends the POST on reload without asking; the model asks first, as RFC 9110 §9.2.1 asks of user agents, and sends nothing when the learner says no. A headless browser has no window to ask in (RISKS.md R2); the dialog people see in Chrome waits on the owner's screenshots.",
+      "lessonImpact": "The refresh-warning lesson shows the model's question, and says that Chrome under automation resends at once.",
+      "evidence": {
+        "date": "2026-12-09",
+        "tool": "Playwright 1.65.1",
+        "browserVersion": "Chromium 159.0.8154.6",
+        "run": "node scripts/engineering/differential/run.mjs --browsers chromium,firefox"
+      },
+      "browserObserved": {
+        "asked": false,
+        "url": "/pay",
+        "error": null,
+        "requests": [
+          "GET /cart",
+          "POST /pay item=book&price=499",
+          "POST /pay item=book&price=499"
+        ]
+      },
+      "modelObserved": {
+        "asked": true,
+        "url": "/pay",
+        "error": null,
+        "requests": [
+          "GET /cart",
+          "POST /pay item=book&price=499"
+        ]
+      }
+    },
+    {
+      "scenario": "refresh-after-post-resend",
+      "browser": "chromium",
+      "rule": "http-safe-methods",
+      "explanation": "Both send the POST again; Chromium without asking first, the model after the learner agrees.",
+      "lessonImpact": "Same as refresh-after-post.",
+      "evidence": {
+        "date": "2026-12-09",
+        "tool": "Playwright 1.65.1",
+        "browserVersion": "Chromium 159.0.8154.6",
+        "run": "node scripts/engineering/differential/run.mjs --browsers chromium,firefox"
+      },
+      "browserObserved": {
+        "asked": false,
+        "url": "/pay",
+        "error": null,
+        "requests": [
+          "GET /cart",
+          "POST /pay item=book&price=499",
+          "POST /pay item=book&price=499"
+        ]
+      },
+      "modelObserved": {
+        "asked": true,
+        "url": "/pay",
+        "error": null,
+        "requests": [
+          "GET /cart",
+          "POST /pay item=book&price=499",
+          "POST /pay item=book&price=499"
+        ]
+      }
+    },
+    {
+      "scenario": "redirect-loop",
+      "browser": "chromium",
+      "rule": "redirect-limit",
+      "explanation": "Chromium gives up after 20 requests (19 redirects followed); the model follows the Fetch standard, which fails when a 21st redirect arrives, so it sends 21 requests. Firefox matches the model.",
+      "lessonImpact": "A lesson on redirect loops says browsers stop after about 20 redirects, not an exact count.",
+      "evidence": {
+        "date": "2026-12-09",
+        "tool": "Playwright 1.65.1",
+        "browserVersion": "Chromium 159.0.8154.6",
+        "run": "node scripts/engineering/differential/run.mjs --browsers chromium,firefox"
+      },
+      "browserObserved": {
+        "asked": false,
+        "url": null,
+        "error": "too-many-redirects",
+        "requests": [
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop"
+        ]
+      },
+      "modelObserved": {
+        "asked": false,
+        "url": null,
+        "error": "too-many-redirects",
+        "requests": [
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop",
+          "GET /loop"
+        ]
+      }
+    }
+  ]
+}
