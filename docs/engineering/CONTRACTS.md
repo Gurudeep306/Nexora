@@ -192,6 +192,11 @@ logs before any engine exists.
   block markers (`LESSON-SPEC.md` §3); the parser lives in
   `client/src/engineering/lesson/blocks.ts` and is used by the player, the
   checker and the studio alike.
+- A lesson's `deeper` part ("Go deeper", `UNIVERSITY.md` §2) and a
+  module's lab (`content/engineering/<module>/lab.json`, `UNIVERSITY.md` §4)
+  follow the same schema (`$defs/deeper` and `$defs/lab`). A lab's hidden
+  tests are server code (`src/engineering/labs/<module>.js`), never content
+  the browser can load.
 - Message ids: `eng.ui.<key>` (interface words), `eng.event.<kind>` (step-list
   lines), `eng.rule.<id>` (Why-chain rules), `eng.label.<scene>.<key>`
   (words in a lesson's views).
@@ -210,11 +215,25 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 | `POST /api/engineering/ask` | the snapshot (C8) | `{ answer }` |
 | `GET /api/engineering/me/export` | — | all my learning data as JSON |
 | `DELETE /api/engineering/me` | — | deletes all my learning data |
+| `POST /api/engineering/labs/:module/submit` | `{ files }` (path → text, the learner's lab work) | `{ state: "queued" }` (202); 409 while one of mine is queued or running; 400 for an unknown module or files over the lab's limits |
+| `GET /api/engineering/labs/:module/result` | — | `{ state, score?, report? }`, my latest submission: `state` is `none`, `queued`, `running`, `done` or `error`; `score` is passed variants ÷ all; `report` is `{ passed, total, failures: [{ test, message, values? }] }` |
+| `POST /api/engineering/lessons/:id/deeper` | `{ problem, answer }` | `{ correct }`: true or false for a problem with an automatic check, null for one with a model answer only; recorded, never counted as proof |
+
+**Labs are judged on the server** (`RISKS.md` R46): the server runs the
+lab's engines in Node against seeded hidden variants. A variant's seed,
+inputs and expected results never leave the server: a failure names only
+the hidden test's id, a message id (`eng.ui.lab.*`) and values the learner's
+own work produced. One submission per learner at a time, a short queue,
+and a step and time limit per run. "Go deeper" answers are practice: the
+browser checks them for instant feedback, the server records them, and
+neither the Proof page nor readiness reads them.
 
 Tables (core store, `docs/ops/DATA_SPLIT.md`): `eng_progress (user_id,
 lesson_id, version, state, read_at, done_at)`, `eng_predictions (user_id,
 lesson_id, step, option, correct, at)`, `eng_checks (user_id, lesson_id,
-answers, score, at)`.
+answers, score, at)`, `eng_labs (user_id, module, version, seed, state,
+score, report, at)`, `eng_deeper (user_id, lesson_id, problem, answer,
+correct, at)`.
 
 ## C8. The "Ask about this" snapshot
 
