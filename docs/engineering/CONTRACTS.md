@@ -189,7 +189,8 @@ logs before any engine exists.
 - `lesson.json` follows `scripts/engineering/lesson.schema.json`
   (`LESSON-SPEC.md` §3).
 - Language files parse to `{ blocks: Record<string, string> }` keyed by the
-  block markers (`LESSON-SPEC.md` §3); the parser lives in
+  block markers (`LESSON-SPEC.md` §3), starting with the lesson's `title`;
+  the parser lives in
   `client/src/engineering/lesson/blocks.ts` and is used by the player, the
   checker and the studio alike.
 - A lesson's `deeper` part ("Go deeper", `UNIVERSITY.md` §2) and a

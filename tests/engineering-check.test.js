@@ -77,6 +77,7 @@ test('rule 1: schema, unique ids, known step kinds, scenes that exist', async ()
 });
 
 test('rule 2: every language file has exactly the markers lesson.json asks for', async () => {
+  await failsOnly(2, ({ text }) => text('en.md', (s) => s.replace(/@@ title\n[^@]*/, '')));
   await failsOnly(2, ({ text }) => text('en.md', (s) => s.replace('@@ explore-1\n', '@@ explore-2\n')));
   await failsOnly(2, ({ text }) => text('en.md', (s) => s + '\n@@ something-else\nText.\n'));
   // A second language must have exactly English's blocks.

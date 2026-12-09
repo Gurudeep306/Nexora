@@ -1,3 +1,6 @@
+@@ title
+Why does refreshing a payment page warn you?
+
 @@ question
 You pay, the thank-you page loads, and refreshing it makes the browser stop and ask.
 

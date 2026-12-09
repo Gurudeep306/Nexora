@@ -197,6 +197,8 @@ Resend?
 
 Block kinds:
 
+- `title`: the lesson's title, one line: the question it answers, as
+  `CURRICULUM.md` names it ("Why does refreshing a payment page warn you?");
 - every id in `lesson.json`: its steps (including `ai-check`, `mistakes`,
   `check`, `drill`, `sources`), its check questions (`c1`…), and for each
   question, prediction or AI check `<id>.<option>` and `<id>.<option>.why`;
