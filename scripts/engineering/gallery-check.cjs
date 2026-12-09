@@ -25,7 +25,7 @@ const arg = (k, d) => {
 }
 const BASE = arg('base', 'http://localhost:3100')
 const SHOTS = arg('shots', '')
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams']
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs']
 
 async function signedIn(browser, opts) {
   const ctx = await browser.newContext(opts)
@@ -153,14 +153,90 @@ async function keyboardCheck(browser) {
   return problems
 }
 
+async function p07Check(browser) {
+  const problems = []
+  const fail = (m) => problems.push(`p07: ${m}`)
+  const ctx = await signedIn(browser, { viewport: { width: 1280, height: 900 } })
+  const page = await ctx.newPage()
+  page.on('pageerror', (e) => fail(`page error: ${e}`))
+
+  // Why: the panel is open on the browser's question; it names the rule and its source.
+  await open(page, '/engineering-gallery?section=why&mode=light')
+  const stage = page.locator('.ev-stage').first()
+  const panel = stage.locator('.ev-why')
+  if (!(await panel.isVisible())) fail('the Why panel is not open on the question')
+  if (!/safe method/i.test(await panel.innerText())) fail('the Why panel does not name the safe-methods rule')
+  if (!(await panel.locator('a.ev-why-source').count())) fail('the rule has no source link')
+  // Close and reopen it from the keyboard.
+  const whyBtn = stage.locator('.ev-why-btn')
+  await whyBtn.focus()
+  await page.keyboard.press('Enter')
+  if (await panel.count()) fail('Why? does not close the panel')
+  await page.keyboard.press('Enter')
+  if (!(await stage.locator('.ev-why').count())) fail('Why? does not open the panel from the keyboard')
+  // On the error: Show the code goes to the Code view and its line.
+  const err = page.locator('.ev-stage').nth(1)
+  const before = await err.locator('.ev-count').innerText()
+  const shows = err.locator('.ev-why .ev-why-show')
+  if ((await shows.count()) < 2) fail('the error chain has fewer than two Show buttons')
+  await shows.nth(1).focus()
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(300)
+  if ((await err.locator('.ev-count').innerText()) !== before) fail('Show of a cause in the same step moved the step')
+  await shows.first().focus()
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(300)
+  if ((await err.locator('[role="tab"][aria-selected="true"]', { hasText: 'Code' }).count()) === 0) fail('Show the code does not bring the Code view forward')
+
+  // Time: the scrubber moves the step with the arrow keys and every view follows.
+  await open(page, '/engineering-gallery?section=time&mode=light')
+  const t0 = page.locator('.ev-stage').first()
+  const range = t0.locator('.ev-scrub input[type=range]')
+  const c0 = await t0.locator('.ev-count').innerText()
+  await range.focus()
+  await page.keyboard.press('ArrowRight')
+  if ((await t0.locator('.ev-count').innerText()) === c0) fail('→ on the scrubber does not move the step')
+  await page.keyboard.press('Home')
+  if (!/^Step 1 /.test(await t0.locator('.ev-count').innerText())) fail('Home on the scrubber does not go to step 1')
+  if (!/ms/.test(await range.getAttribute('aria-valuetext'))) fail('the scrubber does not say the time')
+
+  // Two worlds: go to the first difference: the learner's answer, marked as changed.
+  await open(page, '/engineering-gallery?section=worlds&mode=light')
+  const w = page.locator('.ev-worlds').first()
+  await w.getByRole('button', { name: 'Go to the first difference' }).focus()
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(300)
+  const firstRow = w.locator('tr[data-first]')
+  if (!(await firstRow.count())) fail('no row is marked as the first difference')
+  else if (!/chose to send it again/.test(await firstRow.innerText()) || !/chose not to send/.test(await firstRow.innerText())) fail(`the first difference is not the answer: ${await firstRow.innerText()}`)
+  if (!/^Step 4 /.test(await w.locator('.ev-count').innerText())) fail('the first difference is not on step 4')
+
+  // Knobs: turn the network delay; the story runs again with the real engines, then compare.
+  await open(page, '/engineering-gallery?section=knobs&mode=light')
+  const lab = page.locator('.ev-knob-lab').first()
+  await lab.getByRole('button', { name: '300 ms' }).focus()
+  await page.keyboard.press('Enter')
+  await lab.locator('.ev-knobs-status', { hasText: 'Ran again' }).waitFor({ timeout: 30000 }).catch(() => fail('turning a knob did not run the story again'))
+  if (!/Network delay per round trip: 300 ms/.test(await lab.locator('.ev-knobs-status').innerText())) fail('the status does not name the knob')
+  await lab.getByRole('button', { name: 'Compare with the first run' }).click()
+  const cmp = lab.locator('.ev-worlds')
+  if (!(await cmp.count())) fail('the comparison does not open')
+  else if (!/0 events differ/.test(await cmp.locator('.ev-worlds-summary').innerText())) fail(`a latency knob changed events: ${await cmp.locator('.ev-worlds-summary').innerText()}`)
+  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'p07-knobs-compare.png'), fullPage: true })
+  await ctx.close()
+  for (const p of problems) console.log(p)
+  console.log(`p07 checks: ${problems.length} problems`)
+  return problems
+}
+
 ;(async () => {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true })
   const browser = await chromium.launch()
-  const problems = [...(await axeCheck(browser)), ...(await keyboardCheck(browser))]
+  const problems = [...(await axeCheck(browser)), ...(await keyboardCheck(browser)), ...(await p07Check(browser))]
   await browser.close()
   if (problems.length) {
     console.log(`\n${problems.length} problems:\n${problems.join('\n')}`)
     process.exit(1)
   }
-  console.log('\nall gallery checks passed: axe 0 violations in light and dark at 1280 and 360 px, keyboard-only pass')
+  console.log('\nall gallery checks passed: axe 0 violations in light and dark at 1280 and 360 px, keyboard-only pass, Why, time travel, two worlds and knobs')
 })()

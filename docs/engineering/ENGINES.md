@@ -594,6 +594,41 @@ literal text. Views follow `CONTRACTS.md` C5.
   `/engineering-gallery`.
 - How the views work and how to extend them: `client/src/engineering/views/README.md`.
 
+### As built (P07, 2026-12)
+
+- **The Why chain** (`views/why/chain.ts`, `WhyPanel.tsx`) walks an event's
+  `cause` back, newest first: an earlier event, a code line (`at`, a cause's
+  `line`, or for an error without a place the line running when it was
+  thrown), or a rule with its source from `content/engineering/rules.json`.
+  When the engines recorded nothing earlier, the chain ends at **the
+  learner's own action** (every event carries it, C2 `action`). "Why?" on
+  the stage opens it for the selected event (else the step's last) beside
+  the views, or as a bottom sheet on a phone; "Show" moves the stage and
+  keeps the question.
+- **Causes across engines** are recorded by the merge (`views/merge.ts`),
+  the only place that sees both sides of a request: the server's
+  `http.request` ← the browser's `http.send`, and the browser's
+  `http.receive` ← the server's `http.response` (or the send, when another
+  site answered).
+- **A story record** (`views/time/story.ts`) is a `RunRecord` led by the
+  Browser model: the app's files, the host they answer, the actions (a list
+  runs them at once) and the knobs. `playStory` plays it on the real
+  Browser model and Sandbox; the same record always gives the same run.
+- **Time travel**: the scrubber (`time/Scrubber.tsx`) moves through every
+  step, placed at its simulated time. Playing only the first n actions gives
+  exactly the run's events up to step n (tested on every fixture).
+- **Two worlds** (`time/worlds.ts`, `TwoWorlds.tsx`): steps pair by number;
+  inside a step, events pair by what they are (kind, data, code place, rule;
+  not numbers or times) with the longest common subsequence. Rows are same,
+  another time, changed (same kind, other data), or in one world only; the
+  first difference is marked and one button goes there.
+- **Knobs** (`knobs/knobs.ts`, `KnobLab.tsx`): a knob is a key of the
+  record's `knobs` with its allowed values; turning one plays the same record
+  again (same seed, same actions) and offers the comparison with the first
+  run. The Browser model's are `latencyMs` and `laxByDefault`.
+- **Checks**: `tests/engineering-why.test.js` and the P07 part of
+  `scripts/engineering/gallery-check.cjs`.
+
 ## 11. The toy machine (Module 15)
 
 A deliberately tiny computer, for learners who have never programmed: 16

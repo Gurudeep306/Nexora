@@ -1,0 +1,3731 @@
+{
+ "about": "Two worlds, world B: the pilot story, but the learner answers \"Don't resend\" when the browser asks, so no second order is made. Recorded from the real Browser model and Sandbox by scripts/engineering/views-fixtures.mjs.",
+ "label": "Recorded",
+ "record": {
+  "engine": "browser",
+  "engineVersion": "1.0.0",
+  "seed": 1,
+  "inputs": {
+   "files": [
+    "server.js"
+   ],
+   "entry": "server.js",
+   "host": "shop.example"
+  },
+  "knobs": {},
+  "actions": [
+   {
+    "type": "navigate",
+    "url": "https://shop.example/cart"
+   },
+   {
+    "type": "submit",
+    "selector": "#pay"
+   },
+   {
+    "type": "reload"
+   },
+   {
+    "type": "answer",
+    "resend": false
+   },
+   {
+    "type": "navigate",
+    "url": "https://shop.example/style.css"
+   },
+   {
+    "type": "navigate",
+    "url": "https://shop.example/style.css"
+   },
+   {
+    "type": "navigate",
+    "url": "https://shop.example/cart"
+   },
+   {
+    "type": "fetch",
+    "url": "https://api.example/price"
+   },
+   {
+    "type": "navigate",
+    "url": "https://shop.example/broken"
+   }
+  ]
+ },
+ "files": {
+  "server.js": "// The views' fixture shop (P06): the pilot lesson's story (pay, refresh, the\n// browser asks first, resend: two orders), with middleware, a session\n// cookie, a cached stylesheet and a route that fails.\nimport { server, store } from 'nexora:server'\n\nconst app = server()\nconst orders = store('orders')\n\nfunction logRequest(req, res, next) {\n  next()\n}\n\nfunction session(req, res, next) {\n  if (!req.cookies.sid) res.cookie('sid', 'a1', { httpOnly: true, sameSite: 'Lax', path: '/' })\n  next()\n}\n\napp.use(logRequest)\napp.use(session)\n\napp.get('/cart', (req, res) => {\n  res.send('<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>')\n})\n\napp.post('/orders', function placeOrder(req, res) {\n  const order = orders.insert({ item: req.body.item, price: Number(req.body.price) })\n  res.send(`<title>Thank you</title><h1>Thank you</h1><p>Order ${order.id}: ${order.item}</p>`)\n})\n\napp.get('/style.css', (req, res) => {\n  res.header('Content-Type', 'text/css')\n  res.header('Cache-Control', 'max-age=60')\n  res.send('h1 { font-size: 2rem }')\n})\n\napp.get('/broken', function report(req, res) {\n  throw new Error('the report is not ready')\n})\n\nexport default app\n"
+ },
+ "steps": [
+  {
+   "from": 0,
+   "to": 48
+  },
+  {
+   "from": 49,
+   "to": 87
+  },
+  {
+   "from": 88,
+   "to": 88
+  },
+  {
+   "from": 89,
+   "to": 89
+  },
+  {
+   "from": 90,
+   "to": 127
+  },
+  {
+   "from": 128,
+   "to": 132
+  },
+  {
+   "from": 133,
+   "to": 168
+  },
+  {
+   "from": 169,
+   "to": 176
+  },
+  {
+   "from": 177,
+   "to": 213
+  }
+ ],
+ "events": [
+  {
+   "seq": 0,
+   "action": 1,
+   "t": 0,
+   "kind": "nav.start",
+   "data": {
+    "url": "https://shop.example/cart",
+    "method": "GET",
+    "how": "address"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 1,
+   "action": 1,
+   "t": 0,
+   "kind": "request.build",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/cart",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ]
+    ],
+    "body": "",
+    "cookies": [],
+    "left": [],
+    "sameSite": true
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 2,
+   "action": 1,
+   "t": 0,
+   "kind": "http.send",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/cart",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 3,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 0,
+    "node": "VariableDeclaration"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 6,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 4,
+   "action": 1,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "app",
+    "value": {
+     "t": "object",
+     "props": {
+      "get": {
+       "t": "function",
+       "name": "get"
+      },
+      "post": {
+       "t": "function",
+       "name": "post"
+      },
+      "put": {
+       "t": "function",
+       "name": "put"
+      },
+      "patch": {
+       "t": "function",
+       "name": "patch"
+      },
+      "delete": {
+       "t": "function",
+       "name": "delete"
+      },
+      "options": {
+       "t": "function",
+       "name": "options"
+      },
+      "use": {
+       "t": "function",
+       "name": "use"
+      }
+     },
+     "keys": 7
+    }
+   },
+   "at": {
+    "file": "server.js",
+    "line": 6,
+    "col": 7
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 5,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 2,
+    "node": "VariableDeclaration"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 7,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 6,
+   "action": 1,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "orders",
+    "value": {
+     "t": "object",
+     "props": {
+      "insert": {
+       "t": "function",
+       "name": "insert"
+      },
+      "get": {
+       "t": "function",
+       "name": "get"
+      },
+      "list": {
+       "t": "function",
+       "name": "list"
+      },
+      "update": {
+       "t": "function",
+       "name": "update"
+      },
+      "remove": {
+       "t": "function",
+       "name": "remove"
+      },
+      "set": {
+       "t": "function",
+       "name": "set"
+      }
+     },
+     "keys": 6
+    }
+   },
+   "at": {
+    "file": "server.js",
+    "line": 7,
+    "col": 7
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 7,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 10,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 18,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 8,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 11,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 19,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 9,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 12,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 21,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 10,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 15,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 25,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 11,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 20,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 30,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 12,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 25,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 36,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 13,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 28,
+    "node": "ExportDefaultDeclaration"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 40,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 14,
+   "action": 1,
+   "t": 0,
+   "kind": "task.queue",
+   "data": {
+    "task": 1,
+    "timer": 0,
+    "source": "host"
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 15,
+   "action": 1,
+   "t": 0,
+   "kind": "task.run",
+   "data": {
+    "task": 1,
+    "timer": 0,
+    "source": "host"
+   },
+   "cause": {
+    "event": 14
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 16,
+   "action": 1,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 1,
+    "state": "pending"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 40,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 17,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 18,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 19,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 20,
+   "action": 1,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/cart",
+    "path": "/cart",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "sandbox",
+   "cause": {
+    "event": 2
+   }
+  },
+  {
+   "seq": 21,
+   "action": 1,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 20
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 22,
+   "action": 1,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "logRequest",
+    "call": 1,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 23,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 5,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 10,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 24,
+   "action": 1,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 21
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 25,
+   "action": 1,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 20
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 26,
+   "action": 1,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "session",
+    "call": 2,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 27,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 7,
+    "node": "IfStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 14,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 28,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 8,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 14,
+    "col": 25
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 29,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 9,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 15,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 30,
+   "action": 1,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 25
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 31,
+   "action": 1,
+   "t": 0,
+   "kind": "route.match",
+   "data": {
+    "route": "GET /cart",
+    "params": {}
+   },
+   "cause": {
+    "event": 20
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 32,
+   "action": 1,
+   "t": 0,
+   "kind": "handler.enter",
+   "data": {
+    "name": "(anonymous)",
+    "route": "GET /cart"
+   },
+   "cause": {
+    "event": 31
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 33,
+   "action": 1,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "(anonymous)",
+    "call": 3,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 21,
+    "col": 18
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 34,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 14,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 22,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 35,
+   "action": 1,
+   "t": 0,
+   "kind": "http.response",
+   "data": {
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+     [
+      "Set-Cookie",
+      "sid=a1; Path=/; HttpOnly; SameSite=Lax"
+     ],
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "225"
+     ]
+    ],
+    "body": "<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>",
+    "raw": "PHRpdGxlPkNhcnQ8L3RpdGxlPjxoMT5DYXJ0PC9oMT48cD5ib29rLCDigrk0OTk8L3A+PGZvcm0gaWQ9InBheSIgbWV0aG9kPSJwb3N0IiBhY3Rpb249Ii9vcmRlcnMiPjxpbnB1dCBuYW1lPSJpdGVtIiB2YWx1ZT0iYm9vayI+PGlucHV0IG5hbWU9InByaWNlIiB2YWx1ZT0iNDk5Ij48YnV0dG9uPlBheSDigrk0OTk8L2J1dHRvbj48L2Zvcm0+PGEgaHJlZj0iL3N0eWxlLmNzcyI+U3R5bGU8L2E+"
+   },
+   "cause": {
+    "event": 20
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 36,
+   "action": 1,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "(anonymous)",
+    "call": 3,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 21,
+    "col": 18
+   },
+   "cause": {
+    "event": 33
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 37,
+   "action": 1,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "session",
+    "call": 2,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "cause": {
+    "event": 26
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 38,
+   "action": 1,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "logRequest",
+    "call": 1,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "cause": {
+    "event": 22
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 39,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 40,
+   "action": 1,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 2,
+    "state": "fulfilled"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 22,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 41,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.queue",
+   "data": {
+    "source": "reaction",
+    "promise": 2
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 42,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 43,
+   "action": 1,
+   "t": 20000,
+   "kind": "http.receive",
+   "data": {
+    "status": 200,
+    "url": "https://shop.example/cart",
+    "headers": [
+     [
+      "Set-Cookie",
+      "sid=a1; Path=/; HttpOnly; SameSite=Lax"
+     ],
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "225"
+     ]
+    ],
+    "body": "<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>",
+    "site": true
+   },
+   "engine": "browser",
+   "cause": {
+    "event": 35
+   }
+  },
+  {
+   "seq": 44,
+   "action": 1,
+   "t": 20000,
+   "kind": "cookie.set",
+   "data": {
+    "name": "sid",
+    "value": "a1",
+    "domain": "shop.example",
+    "path": "/",
+    "expires": null,
+    "secure": false,
+    "httpOnly": true,
+    "sameSite": "Lax",
+    "replaced": false
+   },
+   "cause": {
+    "rule": "cookie-store"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 45,
+   "action": 1,
+   "t": 20000,
+   "kind": "cache.miss",
+   "data": {
+    "url": "https://shop.example/cart"
+   },
+   "cause": {
+    "rule": "cache-miss-nothing-stored"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 46,
+   "action": 1,
+   "t": 20000,
+   "kind": "cache.store",
+   "data": {
+    "url": "https://shop.example/cart",
+    "stored": true
+   },
+   "cause": {
+    "rule": "cache-store"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 47,
+   "action": 1,
+   "t": 20000,
+   "kind": "history.push",
+   "data": {
+    "index": 0,
+    "url": "https://shop.example/cart",
+    "method": "GET",
+    "length": 1
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 48,
+   "action": 1,
+   "t": 20000,
+   "kind": "page.load",
+   "data": {
+    "url": "https://shop.example/cart",
+    "status": 200,
+    "title": "Cart",
+    "links": [
+     {
+      "id": null,
+      "href": "/style.css",
+      "text": "Style"
+     }
+    ],
+    "forms": [
+     {
+      "id": "pay",
+      "action": "/orders",
+      "method": "POST",
+      "enctype": "application/x-www-form-urlencoded",
+      "fields": [
+       "item",
+       "price"
+      ]
+     }
+    ]
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 49,
+   "action": 2,
+   "t": 20000,
+   "kind": "form.submit",
+   "data": {
+    "url": "https://shop.example/orders",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "entries": [
+     [
+      "item",
+      "book"
+     ],
+     [
+      "price",
+      "499"
+     ]
+    ]
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 50,
+   "action": 2,
+   "t": 20000,
+   "kind": "nav.start",
+   "data": {
+    "url": "https://shop.example/orders",
+    "method": "POST",
+    "how": "form"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 51,
+   "action": 2,
+   "t": 20000,
+   "kind": "request.build",
+   "data": {
+    "method": "POST",
+    "url": "https://shop.example/orders",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Content-Type",
+      "application/x-www-form-urlencoded"
+     ],
+     [
+      "Origin",
+      "https://shop.example"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": "item=book&price=499",
+    "cookies": [
+     "sid"
+    ],
+    "left": [],
+    "sameSite": true
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 52,
+   "action": 2,
+   "t": 20000,
+   "kind": "http.send",
+   "data": {
+    "method": "POST",
+    "url": "https://shop.example/orders",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Content-Type",
+      "application/x-www-form-urlencoded"
+     ],
+     [
+      "Origin",
+      "https://shop.example"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": "item=book&price=499"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 53,
+   "action": 2,
+   "t": 0,
+   "kind": "task.queue",
+   "data": {
+    "task": 2,
+    "timer": 0,
+    "source": "host"
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 54,
+   "action": 2,
+   "t": 0,
+   "kind": "task.run",
+   "data": {
+    "task": 2,
+    "timer": 0,
+    "source": "host"
+   },
+   "cause": {
+    "event": 53
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 55,
+   "action": 2,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 3,
+    "state": "pending"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 22,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 56,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 57,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 58,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 59,
+   "action": 2,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "POST",
+    "url": "https://shop.example/orders",
+    "path": "/orders",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Content-Type",
+      "application/x-www-form-urlencoded"
+     ],
+     [
+      "Origin",
+      "https://shop.example"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": "item=book&price=499"
+   },
+   "engine": "sandbox",
+   "cause": {
+    "event": 52
+   }
+  },
+  {
+   "seq": 60,
+   "action": 2,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 59
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 61,
+   "action": 2,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "logRequest",
+    "call": 4,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 62,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 5,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 10,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 63,
+   "action": 2,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 60
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 64,
+   "action": 2,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 59
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 65,
+   "action": 2,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "session",
+    "call": 5,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 66,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 7,
+    "node": "IfStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 14,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 67,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 9,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 15,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 68,
+   "action": 2,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 64
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 69,
+   "action": 2,
+   "t": 0,
+   "kind": "route.match",
+   "data": {
+    "route": "POST /orders",
+    "params": {}
+   },
+   "cause": {
+    "event": 59
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 70,
+   "action": 2,
+   "t": 0,
+   "kind": "handler.enter",
+   "data": {
+    "name": "placeOrder",
+    "route": "POST /orders"
+   },
+   "cause": {
+    "event": 69
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 71,
+   "action": 2,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "placeOrder",
+    "call": 6,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 25,
+    "col": 21
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 72,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 17,
+    "node": "VariableDeclaration"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 26,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 73,
+   "action": 2,
+   "t": 0,
+   "kind": "db.insert",
+   "data": {
+    "store": "orders",
+    "id": "1",
+    "row": {
+     "item": "book",
+     "price": 499,
+     "id": "1"
+    }
+   },
+   "cause": {
+    "event": 59
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 74,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "order",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "price": 499,
+      "id": "1"
+     },
+     "keys": 3
+    }
+   },
+   "at": {
+    "file": "server.js",
+    "line": 26,
+    "col": 9
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 75,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 19,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 27,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 76,
+   "action": 2,
+   "t": 0,
+   "kind": "http.response",
+   "data": {
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "62"
+     ]
+    ],
+    "body": "<title>Thank you</title><h1>Thank you</h1><p>Order 1: book</p>",
+    "raw": "PHRpdGxlPlRoYW5rIHlvdTwvdGl0bGU+PGgxPlRoYW5rIHlvdTwvaDE+PHA+T3JkZXIgMTogYm9vazwvcD4="
+   },
+   "cause": {
+    "event": 59
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 77,
+   "action": 2,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "placeOrder",
+    "call": 6,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 25,
+    "col": 21
+   },
+   "cause": {
+    "event": 71
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 78,
+   "action": 2,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "session",
+    "call": 5,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "cause": {
+    "event": 65
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 79,
+   "action": 2,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "logRequest",
+    "call": 4,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "cause": {
+    "event": 61
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 80,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 81,
+   "action": 2,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 4,
+    "state": "fulfilled"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 27,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 82,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.queue",
+   "data": {
+    "source": "reaction",
+    "promise": 4
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 83,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 84,
+   "action": 2,
+   "t": 40000,
+   "kind": "http.receive",
+   "data": {
+    "status": 200,
+    "url": "https://shop.example/orders",
+    "headers": [
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "62"
+     ]
+    ],
+    "body": "<title>Thank you</title><h1>Thank you</h1><p>Order 1: book</p>",
+    "site": true
+   },
+   "engine": "browser",
+   "cause": {
+    "event": 76
+   }
+  },
+  {
+   "seq": 85,
+   "action": 2,
+   "t": 40000,
+   "kind": "cache.bypass",
+   "data": {
+    "url": "https://shop.example/orders"
+   },
+   "cause": {
+    "rule": "cache-unsafe-method"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 86,
+   "action": 2,
+   "t": 40000,
+   "kind": "history.push",
+   "data": {
+    "index": 1,
+    "url": "https://shop.example/orders",
+    "method": "POST",
+    "length": 2
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 87,
+   "action": 2,
+   "t": 40000,
+   "kind": "page.load",
+   "data": {
+    "url": "https://shop.example/orders",
+    "status": 200,
+    "title": "Thank you",
+    "links": [],
+    "forms": []
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 88,
+   "action": 3,
+   "t": 40000,
+   "kind": "reload.confirm",
+   "data": {
+    "url": "https://shop.example/orders",
+    "method": "POST"
+   },
+   "cause": {
+    "rule": "http-safe-methods"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 89,
+   "action": 4,
+   "t": 40000,
+   "kind": "reload.answer",
+   "data": {
+    "resend": false
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 90,
+   "action": 5,
+   "t": 40000,
+   "kind": "nav.start",
+   "data": {
+    "url": "https://shop.example/style.css",
+    "method": "GET",
+    "how": "address"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 91,
+   "action": 5,
+   "t": 40000,
+   "kind": "request.build",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/style.css",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": "",
+    "cookies": [
+     "sid"
+    ],
+    "left": [],
+    "sameSite": true
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 92,
+   "action": 5,
+   "t": 40000,
+   "kind": "http.send",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/style.css",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 93,
+   "action": 5,
+   "t": 0,
+   "kind": "task.queue",
+   "data": {
+    "task": 3,
+    "timer": 0,
+    "source": "host"
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 94,
+   "action": 5,
+   "t": 0,
+   "kind": "task.run",
+   "data": {
+    "task": 3,
+    "timer": 0,
+    "source": "host"
+   },
+   "cause": {
+    "event": 93
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 95,
+   "action": 5,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 5,
+    "state": "pending"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 27,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 96,
+   "action": 5,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 97,
+   "action": 5,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 98,
+   "action": 5,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 99,
+   "action": 5,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/style.css",
+    "path": "/style.css",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "sandbox",
+   "cause": {
+    "event": 92
+   }
+  },
+  {
+   "seq": 100,
+   "action": 5,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 99
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 101,
+   "action": 5,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "logRequest",
+    "call": 7,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 102,
+   "action": 5,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 5,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 10,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 103,
+   "action": 5,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 100
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 104,
+   "action": 5,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 99
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 105,
+   "action": 5,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "session",
+    "call": 8,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 106,
+   "action": 5,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 7,
+    "node": "IfStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 14,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 107,
+   "action": 5,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 9,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 15,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 108,
+   "action": 5,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 104
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 109,
+   "action": 5,
+   "t": 0,
+   "kind": "route.match",
+   "data": {
+    "route": "GET /style.css",
+    "params": {}
+   },
+   "cause": {
+    "event": 99
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 110,
+   "action": 5,
+   "t": 0,
+   "kind": "handler.enter",
+   "data": {
+    "name": "(anonymous)",
+    "route": "GET /style.css"
+   },
+   "cause": {
+    "event": 109
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 111,
+   "action": 5,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "(anonymous)",
+    "call": 9,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 30,
+    "col": 23
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 112,
+   "action": 5,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 22,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 31,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 113,
+   "action": 5,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 23,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 32,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 114,
+   "action": 5,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 24,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 33,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 115,
+   "action": 5,
+   "t": 0,
+   "kind": "http.response",
+   "data": {
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+     [
+      "Content-Type",
+      "text/css"
+     ],
+     [
+      "Cache-Control",
+      "max-age=60"
+     ],
+     [
+      "Content-Length",
+      "22"
+     ]
+    ],
+    "body": "h1 { font-size: 2rem }",
+    "raw": "aDEgeyBmb250LXNpemU6IDJyZW0gfQ=="
+   },
+   "cause": {
+    "event": 99
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 116,
+   "action": 5,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "(anonymous)",
+    "call": 9,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 30,
+    "col": 23
+   },
+   "cause": {
+    "event": 111
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 117,
+   "action": 5,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "session",
+    "call": 8,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "cause": {
+    "event": 105
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 118,
+   "action": 5,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "logRequest",
+    "call": 7,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "cause": {
+    "event": 101
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 119,
+   "action": 5,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 120,
+   "action": 5,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 6,
+    "state": "fulfilled"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 33,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 121,
+   "action": 5,
+   "t": 0,
+   "kind": "microtask.queue",
+   "data": {
+    "source": "reaction",
+    "promise": 6
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 122,
+   "action": 5,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 123,
+   "action": 5,
+   "t": 60000,
+   "kind": "http.receive",
+   "data": {
+    "status": 200,
+    "url": "https://shop.example/style.css",
+    "headers": [
+     [
+      "Content-Type",
+      "text/css"
+     ],
+     [
+      "Cache-Control",
+      "max-age=60"
+     ],
+     [
+      "Content-Length",
+      "22"
+     ]
+    ],
+    "body": "h1 { font-size: 2rem }",
+    "site": true
+   },
+   "engine": "browser",
+   "cause": {
+    "event": 115
+   }
+  },
+  {
+   "seq": 124,
+   "action": 5,
+   "t": 60000,
+   "kind": "cache.miss",
+   "data": {
+    "url": "https://shop.example/style.css"
+   },
+   "cause": {
+    "rule": "cache-miss-nothing-stored"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 125,
+   "action": 5,
+   "t": 60000,
+   "kind": "cache.store",
+   "data": {
+    "url": "https://shop.example/style.css",
+    "stored": true
+   },
+   "cause": {
+    "rule": "cache-store"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 126,
+   "action": 5,
+   "t": 60000,
+   "kind": "history.push",
+   "data": {
+    "index": 2,
+    "url": "https://shop.example/style.css",
+    "method": "GET",
+    "length": 3
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 127,
+   "action": 5,
+   "t": 60000,
+   "kind": "page.load",
+   "data": {
+    "url": "https://shop.example/style.css",
+    "status": 200,
+    "title": "",
+    "links": [],
+    "forms": []
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 128,
+   "action": 6,
+   "t": 60000,
+   "kind": "nav.start",
+   "data": {
+    "url": "https://shop.example/style.css",
+    "method": "GET",
+    "how": "address"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 129,
+   "action": 6,
+   "t": 60000,
+   "kind": "request.build",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/style.css",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": "",
+    "cookies": [
+     "sid"
+    ],
+    "left": [],
+    "sameSite": true
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 130,
+   "action": 6,
+   "t": 60000,
+   "kind": "cache.hit",
+   "data": {
+    "url": "https://shop.example/style.css",
+    "age": 0
+   },
+   "cause": {
+    "rule": "cache-fresh-max-age"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 131,
+   "action": 6,
+   "t": 60000,
+   "kind": "history.push",
+   "data": {
+    "index": 3,
+    "url": "https://shop.example/style.css",
+    "method": "GET",
+    "length": 4
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 132,
+   "action": 6,
+   "t": 60000,
+   "kind": "page.load",
+   "data": {
+    "url": "https://shop.example/style.css",
+    "status": 200,
+    "title": "",
+    "links": [],
+    "forms": []
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 133,
+   "action": 7,
+   "t": 60000,
+   "kind": "nav.start",
+   "data": {
+    "url": "https://shop.example/cart",
+    "method": "GET",
+    "how": "address"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 134,
+   "action": 7,
+   "t": 60000,
+   "kind": "request.build",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/cart",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": "",
+    "cookies": [
+     "sid"
+    ],
+    "left": [],
+    "sameSite": true
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 135,
+   "action": 7,
+   "t": 60000,
+   "kind": "http.send",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/cart",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 136,
+   "action": 7,
+   "t": 0,
+   "kind": "task.queue",
+   "data": {
+    "task": 4,
+    "timer": 0,
+    "source": "host"
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 137,
+   "action": 7,
+   "t": 0,
+   "kind": "task.run",
+   "data": {
+    "task": 4,
+    "timer": 0,
+    "source": "host"
+   },
+   "cause": {
+    "event": 136
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 138,
+   "action": 7,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 7,
+    "state": "pending"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 33,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 139,
+   "action": 7,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 140,
+   "action": 7,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 141,
+   "action": 7,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 142,
+   "action": 7,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/cart",
+    "path": "/cart",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "sandbox",
+   "cause": {
+    "event": 135
+   }
+  },
+  {
+   "seq": 143,
+   "action": 7,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 142
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 144,
+   "action": 7,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "logRequest",
+    "call": 10,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 145,
+   "action": 7,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 5,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 10,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 146,
+   "action": 7,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 143
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 147,
+   "action": 7,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 142
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 148,
+   "action": 7,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "session",
+    "call": 11,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 149,
+   "action": 7,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 7,
+    "node": "IfStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 14,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 150,
+   "action": 7,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 9,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 15,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 151,
+   "action": 7,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 147
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 152,
+   "action": 7,
+   "t": 0,
+   "kind": "route.match",
+   "data": {
+    "route": "GET /cart",
+    "params": {}
+   },
+   "cause": {
+    "event": 142
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 153,
+   "action": 7,
+   "t": 0,
+   "kind": "handler.enter",
+   "data": {
+    "name": "(anonymous)",
+    "route": "GET /cart"
+   },
+   "cause": {
+    "event": 152
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 154,
+   "action": 7,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "(anonymous)",
+    "call": 12,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 21,
+    "col": 18
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 155,
+   "action": 7,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 14,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 22,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 156,
+   "action": 7,
+   "t": 0,
+   "kind": "http.response",
+   "data": {
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "225"
+     ]
+    ],
+    "body": "<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>",
+    "raw": "PHRpdGxlPkNhcnQ8L3RpdGxlPjxoMT5DYXJ0PC9oMT48cD5ib29rLCDigrk0OTk8L3A+PGZvcm0gaWQ9InBheSIgbWV0aG9kPSJwb3N0IiBhY3Rpb249Ii9vcmRlcnMiPjxpbnB1dCBuYW1lPSJpdGVtIiB2YWx1ZT0iYm9vayI+PGlucHV0IG5hbWU9InByaWNlIiB2YWx1ZT0iNDk5Ij48YnV0dG9uPlBheSDigrk0OTk8L2J1dHRvbj48L2Zvcm0+PGEgaHJlZj0iL3N0eWxlLmNzcyI+U3R5bGU8L2E+"
+   },
+   "cause": {
+    "event": 142
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 157,
+   "action": 7,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "(anonymous)",
+    "call": 12,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 21,
+    "col": 18
+   },
+   "cause": {
+    "event": 154
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 158,
+   "action": 7,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "session",
+    "call": 11,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "cause": {
+    "event": 148
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 159,
+   "action": 7,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "logRequest",
+    "call": 10,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "cause": {
+    "event": 144
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 160,
+   "action": 7,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 161,
+   "action": 7,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 8,
+    "state": "fulfilled"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 22,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 162,
+   "action": 7,
+   "t": 0,
+   "kind": "microtask.queue",
+   "data": {
+    "source": "reaction",
+    "promise": 8
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 163,
+   "action": 7,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 164,
+   "action": 7,
+   "t": 80000,
+   "kind": "http.receive",
+   "data": {
+    "status": 200,
+    "url": "https://shop.example/cart",
+    "headers": [
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "225"
+     ]
+    ],
+    "body": "<title>Cart</title><h1>Cart</h1><p>book, ₹499</p><form id=\"pay\" method=\"post\" action=\"/orders\"><input name=\"item\" value=\"book\"><input name=\"price\" value=\"499\"><button>Pay ₹499</button></form><a href=\"/style.css\">Style</a>",
+    "site": true
+   },
+   "engine": "browser",
+   "cause": {
+    "event": 156
+   }
+  },
+  {
+   "seq": 165,
+   "action": 7,
+   "t": 80000,
+   "kind": "cache.miss",
+   "data": {
+    "url": "https://shop.example/cart"
+   },
+   "cause": {
+    "rule": "cache-stale"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 166,
+   "action": 7,
+   "t": 80000,
+   "kind": "cache.store",
+   "data": {
+    "url": "https://shop.example/cart",
+    "stored": true
+   },
+   "cause": {
+    "rule": "cache-store"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 167,
+   "action": 7,
+   "t": 80000,
+   "kind": "history.push",
+   "data": {
+    "index": 4,
+    "url": "https://shop.example/cart",
+    "method": "GET",
+    "length": 5
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 168,
+   "action": 7,
+   "t": 80000,
+   "kind": "page.load",
+   "data": {
+    "url": "https://shop.example/cart",
+    "status": 200,
+    "title": "Cart",
+    "links": [
+     {
+      "id": null,
+      "href": "/style.css",
+      "text": "Style"
+     }
+    ],
+    "forms": [
+     {
+      "id": "pay",
+      "action": "/orders",
+      "method": "POST",
+      "enctype": "application/x-www-form-urlencoded",
+      "fields": [
+       "item",
+       "price"
+      ]
+     }
+    ]
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 169,
+   "action": 8,
+   "t": 80000,
+   "kind": "fetch.start",
+   "data": {
+    "url": "https://api.example/price",
+    "method": "GET",
+    "credentials": "same-origin"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 170,
+   "action": 8,
+   "t": 80000,
+   "kind": "request.build",
+   "data": {
+    "method": "GET",
+    "url": "https://api.example/price",
+    "headers": [
+     [
+      "Host",
+      "api.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Origin",
+      "https://shop.example"
+     ]
+    ],
+    "body": "",
+    "cookies": [],
+    "left": [],
+    "sameSite": false
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 171,
+   "action": 8,
+   "t": 80000,
+   "kind": "http.send",
+   "data": {
+    "method": "GET",
+    "url": "https://api.example/price",
+    "headers": [
+     [
+      "Host",
+      "api.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Origin",
+      "https://shop.example"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 172,
+   "action": 8,
+   "t": 100000,
+   "kind": "http.receive",
+   "data": {
+    "status": 200,
+    "url": "https://api.example/price",
+    "headers": [
+     [
+      "Content-Type",
+      "application/json"
+     ]
+    ],
+    "body": "{\"price\":499}",
+    "site": true
+   },
+   "engine": "browser",
+   "cause": {
+    "event": 171
+   }
+  },
+  {
+   "seq": 173,
+   "action": 8,
+   "t": 100000,
+   "kind": "cache.miss",
+   "data": {
+    "url": "https://api.example/price"
+   },
+   "cause": {
+    "rule": "cache-miss-nothing-stored"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 174,
+   "action": 8,
+   "t": 100000,
+   "kind": "cache.store",
+   "data": {
+    "url": "https://api.example/price",
+    "stored": true
+   },
+   "cause": {
+    "rule": "cache-store"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 175,
+   "action": 8,
+   "t": 100000,
+   "kind": "cors.block",
+   "data": {
+    "url": "https://api.example/price",
+    "stage": "response"
+   },
+   "cause": {
+    "rule": "cors-no-allow-origin"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 176,
+   "action": 8,
+   "t": 100000,
+   "kind": "fetch.done",
+   "data": {
+    "url": "https://api.example/price",
+    "ok": false,
+    "status": 0,
+    "headers": [],
+    "body": ""
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 177,
+   "action": 9,
+   "t": 100000,
+   "kind": "nav.start",
+   "data": {
+    "url": "https://shop.example/broken",
+    "method": "GET",
+    "how": "address"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 178,
+   "action": 9,
+   "t": 100000,
+   "kind": "request.build",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/broken",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": "",
+    "cookies": [
+     "sid"
+    ],
+    "left": [],
+    "sameSite": true
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 179,
+   "action": 9,
+   "t": 100000,
+   "kind": "http.send",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/broken",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 180,
+   "action": 9,
+   "t": 0,
+   "kind": "task.queue",
+   "data": {
+    "task": 5,
+    "timer": 0,
+    "source": "host"
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 181,
+   "action": 9,
+   "t": 0,
+   "kind": "task.run",
+   "data": {
+    "task": 5,
+    "timer": 0,
+    "source": "host"
+   },
+   "cause": {
+    "event": 180
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 182,
+   "action": 9,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 9,
+    "state": "pending"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 22,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 183,
+   "action": 9,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 184,
+   "action": 9,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 185,
+   "action": 9,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 186,
+   "action": 9,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/broken",
+    "path": "/broken",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "User-Agent",
+      "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "text/html"
+     ],
+     [
+      "Cookie",
+      "sid=a1"
+     ]
+    ],
+    "body": ""
+   },
+   "engine": "sandbox",
+   "cause": {
+    "event": 179
+   }
+  },
+  {
+   "seq": 187,
+   "action": 9,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 186
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 188,
+   "action": 9,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "logRequest",
+    "call": 13,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 189,
+   "action": 9,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 5,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 10,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 190,
+   "action": 9,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "logRequest",
+    "index": 0
+   },
+   "cause": {
+    "event": 187
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 191,
+   "action": 9,
+   "t": 0,
+   "kind": "mw.enter",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 186
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 192,
+   "action": 9,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "session",
+    "call": 14,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 193,
+   "action": 9,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 7,
+    "node": "IfStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 14,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 194,
+   "action": 9,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 9,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 15,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 195,
+   "action": 9,
+   "t": 0,
+   "kind": "mw.exit",
+   "data": {
+    "name": "session",
+    "index": 1
+   },
+   "cause": {
+    "event": 191
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 196,
+   "action": 9,
+   "t": 0,
+   "kind": "route.match",
+   "data": {
+    "route": "GET /broken",
+    "params": {}
+   },
+   "cause": {
+    "event": 186
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 197,
+   "action": 9,
+   "t": 0,
+   "kind": "handler.enter",
+   "data": {
+    "name": "report",
+    "route": "GET /broken"
+   },
+   "cause": {
+    "event": 196
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 198,
+   "action": 9,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "report",
+    "call": 15,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 36,
+    "col": 20
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 199,
+   "action": 9,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 27,
+    "node": "ThrowStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 37,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 200,
+   "action": 9,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "report",
+    "call": 15,
+    "depth": 2
+   },
+   "at": {
+    "file": "server.js",
+    "line": 36,
+    "col": 20
+   },
+   "cause": {
+    "event": 198
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 201,
+   "action": 9,
+   "t": 0,
+   "kind": "error.thrown",
+   "data": {
+    "name": "Error",
+    "message": "the report is not ready"
+   },
+   "cause": {
+    "event": 186
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 202,
+   "action": 9,
+   "t": 0,
+   "kind": "http.response",
+   "data": {
+    "status": 500,
+    "reason": "Internal Server Error",
+    "headers": [
+     [
+      "Content-Type",
+      "text/plain; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "21"
+     ]
+    ],
+    "body": "Internal Server Error",
+    "raw": "SW50ZXJuYWwgU2VydmVyIEVycm9y"
+   },
+   "cause": {
+    "event": 186
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 203,
+   "action": 9,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "session",
+    "call": 14,
+    "depth": 1
+   },
+   "at": {
+    "file": "server.js",
+    "line": 13,
+    "col": 1
+   },
+   "cause": {
+    "event": 192
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 204,
+   "action": 9,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "logRequest",
+    "call": 13,
+    "depth": 0
+   },
+   "at": {
+    "file": "server.js",
+    "line": 9,
+    "col": 1
+   },
+   "cause": {
+    "event": 188
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 205,
+   "action": 9,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 206,
+   "action": 9,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 10,
+    "state": "fulfilled"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 37,
+    "col": 3
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 207,
+   "action": 9,
+   "t": 0,
+   "kind": "microtask.queue",
+   "data": {
+    "source": "reaction",
+    "promise": 10
+   },
+   "engine": "sandbox"
+  },
+  {
+   "seq": 208,
+   "action": 9,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {},
+   "engine": "sandbox"
+  },
+  {
+   "seq": 209,
+   "action": 9,
+   "t": 120000,
+   "kind": "http.receive",
+   "data": {
+    "status": 500,
+    "url": "https://shop.example/broken",
+    "headers": [
+     [
+      "Content-Type",
+      "text/plain; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "21"
+     ]
+    ],
+    "body": "Internal Server Error",
+    "site": true
+   },
+   "engine": "browser",
+   "cause": {
+    "event": 202
+   }
+  },
+  {
+   "seq": 210,
+   "action": 9,
+   "t": 120000,
+   "kind": "cache.miss",
+   "data": {
+    "url": "https://shop.example/broken"
+   },
+   "cause": {
+    "rule": "cache-miss-nothing-stored"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 211,
+   "action": 9,
+   "t": 120000,
+   "kind": "cache.store",
+   "data": {
+    "url": "https://shop.example/broken",
+    "stored": false
+   },
+   "cause": {
+    "rule": "cache-store-no-freshness"
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 212,
+   "action": 9,
+   "t": 120000,
+   "kind": "history.push",
+   "data": {
+    "index": 5,
+    "url": "https://shop.example/broken",
+    "method": "GET",
+    "length": 6
+   },
+   "engine": "browser"
+  },
+  {
+   "seq": 213,
+   "action": 9,
+   "t": 120000,
+   "kind": "page.load",
+   "data": {
+    "url": "https://shop.example/broken",
+    "status": 500,
+    "title": "",
+    "links": [],
+    "forms": []
+   },
+   "engine": "browser"
+  }
+ ]
+}
