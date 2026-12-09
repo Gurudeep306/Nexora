@@ -54,9 +54,11 @@ export interface MotionStageProps {
   selected?: string | null
   /** Tapping a block picks it (views link it to the same event everywhere). */
   onPick?: (id: string) => void
+  /** Change this number to play the change into the current index again ("Replay this step"). */
+  replay?: number
 }
 
-export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, className, selected, onPick }: MotionStageProps) {
+export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, className, selected, onPick, replay = 0 }: MotionStageProps) {
   const reduced = usePrefersReduced()
   const [wrapRef, width] = useWidth<HTMLDivElement>()
   const n = frames.length
@@ -122,6 +124,27 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
     }
     raf.current = requestAnimationFrame(tick)
   }, [step, shown, reduced, layouts, frames, speed])
+
+  // Replay: play the change from the step before into this one again.
+  const replayed = useRef(replay)
+  useEffect(() => {
+    if (replayed.current === replay) return
+    replayed.current = replay
+    cancelAnimationFrame(raf.current)
+    if (shown < 1 || reduced || !layouts.length) return
+    const prev = shown - 1
+    setFrom(prev)
+    const ms = planBeats(frames[prev], layouts[prev], frames[shown], layouts[shown]).ms / speed
+    const t0 = performance.now()
+    setT(0)
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - t0) / ms)
+      setT(k)
+      if (k < 1) raf.current = requestAnimationFrame(tick)
+      else settled.current?.(shown)
+    }
+    raf.current = requestAnimationFrame(tick)
+  }, [replay, shown, reduced, layouts, frames, speed])
 
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
   // New frames (a new input) are at rest at once.
