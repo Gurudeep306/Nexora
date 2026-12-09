@@ -67,6 +67,71 @@
       }
     },
     {
+      "scenario": "refresh-after-post",
+      "browser": "webkit",
+      "rule": "http-safe-methods",
+      "explanation": "WebKit resends the POST on page.reload() without asking, as Chromium does; the model asks first (RFC 9110 §9.2.1). Measured on Playwright's Linux WebKit, not Safari; what Safari shows people waits on the owner's screenshots (RISKS.md R2).",
+      "lessonImpact": "The refresh-warning lesson shows the model's question and states that some engines under automation resend at once.",
+      "evidence": {
+        "date": "2026-12-09",
+        "tool": "Playwright 1.65.1",
+        "browserVersion": "WebKit 27.2 (Playwright's Linux build, not Safari)",
+        "run": "CI, Engineering in every browser, node scripts/engineering/differential/run.mjs --require-all"
+      },
+      "browserObserved": {
+        "asked": false,
+        "url": "/pay",
+        "error": null,
+        "requests": [
+          "GET /cart",
+          "POST /pay item=book&price=499",
+          "POST /pay item=book&price=499"
+        ]
+      },
+      "modelObserved": {
+        "asked": true,
+        "url": "/pay",
+        "error": null,
+        "requests": [
+          "GET /cart",
+          "POST /pay item=book&price=499"
+        ]
+      }
+    },
+    {
+      "scenario": "refresh-after-post-resend",
+      "browser": "webkit",
+      "rule": "http-safe-methods",
+      "explanation": "Both send the POST again; WebKit without asking first, the model after the learner agrees.",
+      "lessonImpact": "Same as refresh-after-post.",
+      "evidence": {
+        "date": "2026-12-09",
+        "tool": "Playwright 1.65.1",
+        "browserVersion": "WebKit 27.2 (Playwright's Linux build, not Safari)",
+        "run": "CI, Engineering in every browser, node scripts/engineering/differential/run.mjs --require-all"
+      },
+      "browserObserved": {
+        "asked": false,
+        "url": "/pay",
+        "error": null,
+        "requests": [
+          "GET /cart",
+          "POST /pay item=book&price=499",
+          "POST /pay item=book&price=499"
+        ]
+      },
+      "modelObserved": {
+        "asked": true,
+        "url": "/pay",
+        "error": null,
+        "requests": [
+          "GET /cart",
+          "POST /pay item=book&price=499",
+          "POST /pay item=book&price=499"
+        ]
+      }
+    },
+    {
       "scenario": "redirect-loop",
       "browser": "chromium",
       "rule": "redirect-limit",

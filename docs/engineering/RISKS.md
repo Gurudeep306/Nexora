@@ -59,6 +59,13 @@ engine does without a person. The dialogs people see, and their exact
 wording (the pilot quotes Chrome's "Confirm form resubmission"), wait on
 screenshots from real Chrome, Firefox and Safari by the owner.
 
+**The differential suite (P05, 2026-12-09)** now checks this on every pull
+request, at top level against the lab's shop, with Playwright 1.65.1:
+Chromium 159 and WebKit 27.2 resend the POST on reload without asking;
+Firefox 159 asks first, as the model does, and matches the model in all
+eight pilot scenarios. The entries, with what each side sent, are in
+`content/engineering/browser-differences.json`.
+
 **Decision.** The lesson's main path uses the Browser model, which follows
 what the standard asks for (user agents should make the user aware before
 repeating an unsafe request; RFC 9110, §9.2.1) and is the same for everyone.
