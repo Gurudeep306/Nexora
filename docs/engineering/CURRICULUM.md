@@ -229,12 +229,14 @@ sends real load patterns and failures and reports what broke.
 
 | Id | Design | What is tested |
 |---|---|---|
+| 11-00 | How do you design any system? The method, step by step, on one small example, in the Design Studio (`FEATURES.md` B18) | The eight steps, the numbers, writing decisions down, running and reviewing a design |
 | 11-01 | A URL shortener | IDs, storage, caching, redirects at scale |
 | 11-02 | A chat app | Real-time delivery, ordering, offline users |
 | 11-03 | A news feed | Fan-out on write vs read, ranking, caches |
 | 11-04 | An online judge (NexoraGuru's own) | Queues, isolation of untrusted code, fairness |
 | 11-05 | A payment flow | Idempotency, consistency, failure recovery |
 | 11-06 | A video platform | Uploads, processing pipelines, CDN delivery |
+| 11-07 | Your own design: anything you choose, through the whole method, run, reviewed and defended; then taken to Module 14 if you want to build it | The whole method without help; defending trade-offs |
 
 ## Module 12 — Building with AI
 

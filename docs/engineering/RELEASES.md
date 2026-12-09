@@ -85,6 +85,7 @@ report; every "Report a mistake".
 
 ## Release 5 — "Scale and design"
 
+- The Design Studio (P43): design anything, run it, review it.
 - The simulator (P19), Modules 7 and 11 (P20): the chaos lab and system
   design capstones.
 - The interview simulator's system-design mode (P34).

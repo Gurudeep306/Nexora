@@ -236,6 +236,62 @@ After each lesson, one suggested next step (a misconception to review, a gap
 to fill, or the next lesson), from an interpretable model of what the
 learner knows, always saying why (`IDEAS.md` N3). Built in phase P41.
 
+### 18. The Design Studio: design anything, then run it
+
+Where the whole course comes together: anyone can design **any** system with
+one guided method, run it under real traffic and failures, read a review of
+its weak points, and turn it into a design document or a real product. Built
+in phase P43; Module 11 is taught in it (lessons 11-00 and 11-07), and it
+stays open to every learner for good.
+
+**The method** (the steps most system design guides share, in our own words
+and order; `RISKS.md` R43): (1) what the system must do and must never do;
+(2) the numbers: users, requests per second, data size, growth; (3) the API;
+(4) the data model and how it is split; (5) the architecture; (6) deep dives
+into the two or three hardest parts; (7) what happens when each part fails;
+(8) the trade-offs, each decision with its reason and the alternatives
+rejected. Each step is a card that links the lessons it uses ("a cache here?
+lesson 07-03") and shows a worked example from Module 11.
+
+**Building blocks that behave like the real ones**: clients, DNS, CDN, load
+balancer, servers, cache, database with replicas, queue, object storage and
+links. Each is a part of the simulator (`ENGINES.md` §6); its default
+numbers are **ranges with a cited source**, shown in its panel.
+
+**Run it end to end**: steady traffic, a daily curve or a spike; failures
+(a server killed, a slow database, a network split, a cache emptied);
+retries and timeouts as settings. The views show where requests go, where
+they queue, what broke first, p50/p95/p99, errors and an estimated cost.
+
+**The design review**: rules that flag single points of failure, missing
+timeouts, retries without back-off, hot keys, unbounded queues, writes beyond
+what one database can take, payments without idempotency and more. Each rule
+names the lesson that explains it and how to fix it. Fix, run again, compare
+the two runs side by side (two worlds, `FEATURES.md` B2).
+
+**Out of the Studio**: a design document in our own outline, and a hand-off
+that becomes the starting spec of the learner's own product in Module 14.
+Designs replay exactly, so they can go on the Proof page.
+
+**Honest about others** (`FEATURES.md` B12): browser system design
+simulators already exist (for example paperdraw.dev, Breakscale,
+systemdesignsimulator.in, SyDe and GraphFlow, all launched 2025–26). We copy
+none of them. What is ours: the method linked to lessons that explain every
+block, numbers with sources, a simulator checked against queueing theory
+(`ENGINES.md` §6), the review rules, exact replays, translation, and the path
+from a design to a running product.
+
+**Sources:**
+- System design interview frameworks (the common steps):
+  https://interviewing.io/guides/system-design-interview/part-three,
+  https://algomaster.io/learn/system-design-interviews/answering-framework
+- Existing simulators: https://paperdraw.dev/,
+  https://themenonlab.blog/blog/breakscale-system-design-simulator-distributed-systems,
+  https://www.systemdesignsimulator.in/, https://syde.cc/
+- Little's law and M/M/c checks against simulation:
+  https://asimpy.readthedocs.io/en/latest/tutorial/13_littles/,
+  https://metricgate.com/blogs/queueing-theory-mm1-mmc-models/
+
 ## Part C — Building with AI, correctly
 
 Most code is now written with AI, and most people hand the whole job to it.

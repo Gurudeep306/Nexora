@@ -249,9 +249,17 @@ Fails the build when any of these is false:
    planted defects (a wrong fact, a missing step, a misleading option, an
    unexplained line) and must find them all, again every ten reviews with
    new plants. A reviewer who misses a plant doesn't review until they pass.
-5. **Owner spot-check**: the owner tries any lesson they choose; their notes
+5. **Human expert review, per module**: before a module is published, a
+   working engineer or teacher the owner trusts reads the whole module (its
+   outline, lessons, checks and detective case) against §1 and the sources,
+   and lists anything wrong or unclear; everything on the list is fixed or
+   answered. AI drafts and AI reviewers are never the last word on facts.
+   If no expert is available yet, the module may be published, marked
+   "expert review pending" on its page, and reviewed before the next
+   release.
+6. **Owner spot-check**: the owner tries any lesson they choose; their notes
    change this file when they change the bar.
-6. **Publish**, with `verified` set to the day the facts were checked.
+7. **Publish**, with `verified` set to the day the facts were checked.
 
 ## 8. The quality gates (a lesson is published only when all pass)
 
