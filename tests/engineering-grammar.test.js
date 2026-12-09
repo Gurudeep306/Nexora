@@ -63,6 +63,11 @@ test('every view takes its look from the grammar: no view imports an icon set it
   for (const f of files) {
     const text = fs.readFileSync(path.join(VIEWS, f), 'utf8');
     assert.doesNotMatch(text, /from ['"]lucide-react['"]/, `${f} imports icons directly; take them from views/grammar.ts`);
-    if (/\b(ACTORS|STATES|requestChip|responseChip)\b/.test(text) || /<(svg|Motion)/.test(text)) assert.match(text, /from ['"](\.\/|@\/engineering\/views\/)grammar['"]/, `${f} draws without the grammar`);
+    if (!(/\b(ACTORS|STATES|requestChip|responseChip)\b/.test(text) || /<(svg|Motion)/.test(text))) continue;
+    // It takes the grammar itself, or draws the frames of its view's own core
+    // (a file beside it, such as wire/wire.ts) that does.
+    const usesGrammar = (t) => /from ['"](?:(?:\.\.?\/)+|@\/engineering\/views\/)grammar(?:\.ts)?['"]/.test(t);
+    const siblings = [...text.matchAll(/from ['"]\.\/([\w-]+)\.ts['"]/g)].map((m) => path.join(VIEWS, path.dirname(f), `${m[1]}.ts`)).filter((p) => fs.existsSync(p));
+    assert.ok(usesGrammar(text) || siblings.some((p) => usesGrammar(fs.readFileSync(p, 'utf8'))), `${f} draws without the grammar`);
   }
 });

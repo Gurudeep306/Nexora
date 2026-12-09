@@ -4,7 +4,8 @@
   from the layout and router; this file only paints.
 */
 import { memo } from 'react'
-import { FONT, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
+import { PartArt, ART_H, ART_W } from './parts.tsx'
+import { FONT, PART_ART, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
 import { dataCell, dotY, refCell, tagRect, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
 
@@ -117,7 +118,8 @@ function Cell({ d }: { d: DrawBlock }) {
   const b = d.block
   const f = b.fields[0]
   const corner = b.fields.find((x) => x.key === 'corner')
-  const rx = 10
+  // A wire's chip and a server's request token are pills (VISUALS.md §2).
+  const rx = b.group === 'chip' || b.group === 'token' ? Math.min(17, d.h / 2) : 10
   const was = d.was?.fields[0]
   return (
     <>
@@ -137,6 +139,23 @@ function Cell({ d }: { d: DrawBlock }) {
         </text>
       )}
       {d.glow > 0.01 && <rect className="nm-glow" x={-2} y={-2} width={d.w + 4} height={d.h + 4} rx={rx + 2} style={{ opacity: d.glow }} />}
+    </>
+  )
+}
+
+/** A machine drawn with its insides (parts.tsx), its name under the drawing. */
+function Part({ d }: { d: DrawBlock }) {
+  const b = d.block
+  const f = b.fields[0]
+  const was = d.was?.fields[0]
+  const artH = (PART_ART * ART_H) / ART_W
+  const top = 8
+  return (
+    <>
+      <Face w={d.w} h={d.h} rx={12} />
+      <g transform={`translate(${(d.w - PART_ART) / 2} ${top})`}>{b.part && <PartArt kind={b.part} load={b.load ?? 'idle'} w={PART_ART} />}</g>
+      {f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={d.w / 2} y={top + artH + (d.h - top - artH) / 2} w={d.w - 12} wrap={d.wrap} />}
+      {d.glow > 0.01 && <rect className="nm-glow" x={-2} y={-2} width={d.w + 4} height={d.h + 4} rx={14} style={{ opacity: d.glow }} />}
     </>
   )
 }
@@ -234,7 +253,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: { d: DrawBlock; 
   return (
     <g transform={tf} opacity={d.opacity} data-id={b.id}>
       <g className="nm-block" data-tone={b.tone}>
-        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : <Cell d={d} />}
+        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : <Cell d={d} />}
       </g>
       {cap && (
         <text className="nm-caption" x={cap.x} y={cap.y} textAnchor="middle">
@@ -381,15 +400,34 @@ export interface StageProps {
   /** The camera: the union of every frame's bounds, so nothing jumps. */
   view: Rect
   label: string
+  /** A block drawn with the selection ring (the event selected in any view, VISUALS.md §1.5). */
+  selected?: string | null
+  /** Called with a block's id when it is tapped or clicked (the keyboard way in is the view's step list). */
+  onPick?: (id: string) => void
 }
 
-export function Stage({ pic, view, label }: StageProps) {
+export function Stage({ pic, view, label, selected, onPick }: StageProps) {
   const L: FrameLayout = pic.layout
   const pad = 14
   const vb = `${view.x - pad} ${view.y - pad} ${view.w + 2 * pad} ${view.h + 2 * pad}`
   const side = (id: string) => L.blocks[id]?.tagSide ?? 'top'
   return (
-    <svg className="nm-svg" viewBox={vb} style={{ maxWidth: view.w + 2 * pad }} role="img" aria-label={label}>
+    <svg
+      className="nm-svg"
+      viewBox={vb}
+      style={{ maxWidth: view.w + 2 * pad }}
+      role="img"
+      aria-label={label}
+      data-pickable={onPick ? '' : undefined}
+      onClick={
+        onPick
+          ? (e) => {
+              const id = (e.target as Element).closest?.('[data-id]')?.getAttribute('data-id')
+              if (id) onPick(id)
+            }
+          : undefined
+      }
+    >
       {L.trays.map((t) => (
         <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={12} />
       ))}
@@ -427,6 +465,10 @@ export function Stage({ pic, view, label }: StageProps) {
       {pic.blocks.map((d) => (
         <BlockView key={d.id} d={d} side={side(d.id)} capLeft={L.blocks[d.id]?.capLeft} />
       ))}
+      {selected &&
+        pic.blocks
+          .filter((d) => d.id === selected && d.opacity > 0.05)
+          .map((d) => <rect key={`sel-${d.id}`} className="nm-select" x={d.x - 4} y={d.y - 4} width={d.w + 8} height={d.h + 8} rx={d.block.group === 'chip' || d.block.group === 'token' ? Math.min(21, d.h / 2 + 4) : 13} opacity={d.opacity} />)}
       {pic.wires.filter((w) => w.over).map((w) => (
         <WireView key={w.id + (w.drawn < 1 ? '~' : '')} w={w} />
       ))}

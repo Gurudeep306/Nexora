@@ -14,6 +14,7 @@
   pointer moving from one block to another glides, and a value changing in a
   field cross-fades. Nothing here knows about pixels.
 */
+import type { PartKind, PartLoad } from './parts.tsx'
 import type { Block, Field, Frame, GateKind, InputSpec, Lesson, Link, Note, Pointer, Region, Structure, Tone } from './model.ts'
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T
@@ -237,8 +238,8 @@ export class Motion {
   }
 
   /** A timeline (a CPU Gantt chart, a disk schedule). */
-  timeline(id: string, o: { title?: string; lanes?: string[] } = {}) {
-    const s: Structure = { id, kind: 'timeline', title: o.title, lanes: o.lanes ?? [''], spans: {}, now: null }
+  timeline(id: string, o: { title?: string; lanes?: string[]; scale?: number } = {}) {
+    const s: Structure = { id, kind: 'timeline', title: o.title, lanes: o.lanes ?? [''], spans: {}, now: null, scale: o.scale }
     this.structures.push(s)
     return new TimelineApi(this, s)
   }
@@ -254,6 +255,44 @@ export class Motion {
     const s: Structure = { id, kind: 'hash', title: o.title, order: [] }
     this.structures.push(s)
     return new HashApi(this, s, buckets)
+  }
+
+  /**
+   * The Wire: what travels between actors (browser, server, …), one message
+   * per row, time flowing down, each message's words on a chip above its
+   * arrow. Teaching labels wrap (never cut).
+   */
+  wire(id: string, actors: string[], o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'wire', title: o.title, textMode: 'wrap', actors: [...actors], messages: [] }
+    this.structures.push(s)
+    for (const a of actors) this.addBlock({ id: `${id}:${a}`, of: id, shape: 'cell', group: 'actor', fields: [{ key: 'v', value: a }] })
+    return new WireApi(this, s)
+  }
+
+  /**
+   * A system map (VISUALS.md §7.3): machines drawn with their insides
+   * (parts.tsx) on the author's grid, joined by the links between them.
+   * Each part has a state (idle, busy, overloaded, failed) drawn as shape and
+   * colour. Names wrap, never cut.
+   */
+  system(id: string, o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'graph', title: o.title, textMode: 'wrap', at: {} }
+    this.structures.push(s)
+    return new SystemApi(this, s)
+  }
+
+  /**
+   * The Server: the stages a request passes through, in order, with the
+   * line of waiting requests before them and the answered ones after.
+   * `ends` are the words over those two ("Waiting", "Answered").
+   */
+  pipeline(id: string, stages: string[], o: { title?: string; ends?: [string, string]; ids?: string[] } = {}) {
+    const ids = stages.map((_, i) => o.ids?.[i] ?? `${id}:s${i}`)
+    const s: Structure = { id, kind: 'pipeline', title: o.title, textMode: 'wrap', order: ids, place: {}, ends: o.ends ?? ['', ''] }
+    this.structures.push(s)
+    stages.forEach((name, i) => this.addBlock({ id: ids[i], of: id, shape: 'cell', group: 'stage', fields: [{ key: 'v', value: name }] }))
+    for (let i = 1; i < ids.length; i++) this.link(`${id}>${i}`, ids[i - 1], ids[i], { directed: true })
+    return new PipelineApi(this, s)
   }
 }
 
@@ -1021,5 +1060,163 @@ export class CircuitApi {
     }
     for (const l of links) l.tone = val[l.from] ? 'active' : 'base'
     return out
+  }
+}
+
+/* -------------------------------------------------------------------- wire */
+
+export interface WireMessage {
+  /** The words on the chip ("POST /orders", "303 See Other"). */
+  text: string
+  /** Colour by meaning: requests stay neutral, responses take their outcome (VISUALS.md §2). */
+  tone?: Tone
+  /** It never arrived: the arrow stops halfway with a cross. */
+  lost?: boolean
+  /** It arrived and was refused: the arrow stops at the receiver with a cross; say why in `text` ("Blocked: CORS"). */
+  blocked?: boolean
+  id?: string
+}
+
+export class WireApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** Send a message from one actor to another on the next row. Returns its id (the chip's id is `${id}:chip`). */
+  send(from: string, to: string, msg: WireMessage) {
+    for (const a of [from, to]) if (!this.s.actors!.includes(a)) throw new Error(`Wire "${this.s.id}" has no actor "${a}"`)
+    const id = msg.id ?? this.m.uid(`${this.s.id}_m`)
+    const row = this.s.messages!.length
+    const tone = msg.tone ?? (msg.blocked ? 'error' : 'base')
+    const chip = `${id}:chip`
+    this.m.addBlock({ id: chip, of: this.s.id, shape: 'cell', group: 'chip', tone, fields: [{ key: 'v', value: msg.text }] })
+    this.s.messages!.push({ id, from, to, t0: row, t1: row, tone, chip, lost: msg.lost, blocked: msg.blocked })
+    return id
+  }
+
+  /** Recolour a message (the current one is 'active'; settle it back to its outcome after). */
+  mark(id: string, tone: Tone) {
+    const msg = this.s.messages!.find((x) => x.id === id)
+    if (!msg) throw new Error(`No message "${id}"`)
+    msg.tone = tone
+    if (msg.chip) this.m.block(msg.chip).tone = tone
+    return this
+  }
+
+  /** The ids of the messages so far, in order. */
+  ids() {
+    return this.s.messages!.map((x) => x.id)
+  }
+}
+
+/* ---------------------------------------------------------------- pipeline */
+
+export class PipelineApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** The id of the i-th stage. */
+  stage(i: number) {
+    const id = this.s.order![i]
+    if (!id) throw new Error(`Pipeline "${this.s.id}" has no stage ${i}`)
+    return id
+  }
+
+  /** A request arrives and waits in line. Returns its token id. */
+  arrive(text: string, o: { id?: string; tone?: Tone } = {}) {
+    const id = o.id ?? this.m.uid(`${this.s.id}_r`)
+    this.m.addBlock({ id, of: this.s.id, shape: 'cell', group: 'token', tone: o.tone ?? 'base', fields: [{ key: 'v', value: text }] })
+    this.s.place![id] = '@wait'
+    return id
+  }
+
+  /** Move a request to a stage (by index or id); the stage it is at shows as busy. */
+  at(token: string, stage: number | string, tone: Tone = 'active') {
+    if (!(token in this.s.place!)) throw new Error(`No request "${token}" in "${this.s.id}"`)
+    const id = typeof stage === 'number' ? this.stage(stage) : stage
+    if (!id || !this.s.order!.includes(id)) throw new Error(`No stage "${id}" in "${this.s.id}"`)
+    this.s.place![token] = id
+    this.m.block(token).tone = tone
+    this.busy()
+    return this
+  }
+
+  /** The request is answered: it leaves the stages, coloured by its outcome. */
+  answer(token: string, tone: Tone = 'done') {
+    if (!(token in this.s.place!)) throw new Error(`No request "${token}" in "${this.s.id}"`)
+    this.s.place![token] = '@out'
+    this.m.block(token).tone = tone
+    this.busy()
+    return this
+  }
+
+  /** The request is gone from the picture (its lane can be used again). */
+  drop(token: string) {
+    delete this.s.place![token]
+    this.m.removeBlock(token)
+    this.busy()
+    return this
+  }
+
+  /** Set a stage's look directly (a failed database, a refusing guard). */
+  mark(stage: number | string, tone: Tone) {
+    this.m.block(typeof stage === 'number' ? this.stage(stage) : stage).tone = tone
+    return this
+  }
+
+  /** Stages with a request in them are busy (the accent); the others rest, unless marked warn or error. */
+  private busy() {
+    const at = new Set(Object.values(this.s.place!))
+    for (const id of this.s.order!) {
+      if (!id) continue
+      const b = this.m.block(id)
+      if (b.tone === 'warn' || b.tone === 'error') continue
+      b.tone = at.has(id) ? 'active' : 'base'
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ system */
+
+export class SystemApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** A machine at grid position `at` (columns, rows). Returns its id. */
+  part(id: string, kind: PartKind, name: string, at: [number, number], load: PartLoad = 'idle') {
+    this.m.addBlock({ id, of: this.s.id, shape: 'part', group: 'part', part: kind, load, fields: [{ key: 'v', value: name }] })
+    this.s.at![id] = at
+    return id
+  }
+
+  /** Change a part's state. */
+  load(id: string, load: PartLoad) {
+    this.m.block(id).load = load
+    return this
+  }
+
+  /** A connection between two parts (a cable, a call). */
+  connect(a: string, b: string, o: { label?: string; directed?: boolean; dashed?: boolean } = {}) {
+    this.m.link(`${this.s.id}:${a}>${b}`, a, b, { directed: o.directed ?? true, label: o.label })
+    if (o.dashed) this.m.links[`${this.s.id}:${a}>${b}`].dashed = true
+    return this
+  }
+
+  /** Light a connection while traffic flows on it (null puts it back). */
+  flow(a: string, b: string, tone: Tone | null = 'active') {
+    const l = this.m.links[`${this.s.id}:${a}>${b}`]
+    if (l) l.tone = tone ?? 'base'
+    return this
   }
 }

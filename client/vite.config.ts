@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { defineConfig, loadEnv, searchForWorkspaceRoot, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
@@ -67,6 +67,9 @@ export default defineConfig(({ mode }) => ({
   },
   server: {
     port: 5173,
+    // The engineering view gallery reads the recorded runs in
+    // tests/fixtures/engineering/events (one source for tests and gallery).
+    fs: { allow: [searchForWorkspaceRoot(process.cwd()), path.resolve(__dirname, '../tests/fixtures/engineering/events')] },
     proxy: {
       '/api': { target: 'http://localhost:3000', changeOrigin: true },
       '/auth/github': { target: 'http://localhost:3000', changeOrigin: true },

@@ -10,6 +10,8 @@
   wide screen, and movement between frames is worked out, never authored.
 */
 
+import type { PartKind, PartLoad } from './parts.tsx'
+
 /** What a block's colour means. Colour is only ever state (docs/ui/premium.md). */
 export type Tone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted' | 'cat1' | 'cat2' | 'cat3'
 
@@ -30,8 +32,8 @@ export interface Field {
   tone?: Tone
 }
 
-/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis. */
-export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot'
+/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis · part: a machine drawn with its insides (parts.tsx). */
+export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot' | 'part'
 
 /** Logic gate drawn by a 'gate' block. */
 export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
@@ -57,6 +59,10 @@ export interface Block {
   pins?: number
   /** Arrays drawn as bars: the value's height, 0–1 (sorting). */
   level?: number
+  /** Parts: which machine this block draws (server, cache, database…; parts.tsx). */
+  part?: PartKind
+  /** Parts: its state, drawn as shape and colour (idle, busy, overloaded, failed). */
+  load?: PartLoad
 }
 
 /** A drawn connection that is not a reference field: tree child, graph edge, chain link. */
@@ -91,7 +97,7 @@ export interface Pointer {
  * `cell`s whose `caption` is the name and whose `under` says what the value
  * was before this step.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -157,6 +163,8 @@ export interface Structure {
   edgeStyle?: Record<string, { tone?: Tone; label?: string }>
   /** array: shaded ranges over cells (a window, the part still to sort); uses r0 = r1 = 0 and c0..c1. */
   ranges?: Region[]
+  /** timeline: what one unit of time stands for on the axis (10 = the axis reads 0, 10, 20… for units 0, 1, 2), so a long run stays to scale and readable. */
+  scale?: number
   /** timeline: labelled reference marks (a cost meter's n, n log n, n²). */
   ticks?: { label: string; at: number }[]
   /** axis: the number line's range and tick step. Points are 'dot' blocks placed by `at`. */
@@ -171,10 +179,23 @@ export interface Structure {
   shade?: { region: string; tone: Tone }[]
   /** sequence: actors (lifelines) and the messages between them, in time units. */
   actors?: string[]
-  messages?: { id: string; from: string; to: string; t0: number; t1: number; label?: string; tone: Tone; lost?: boolean }[]
+  /**
+   * wire: each message is one row (t0 = t1 = its row) with its words on a chip
+   * block (`chip`) riding just above the arrow. A blocked message reaches the
+   * receiver and stops there with a cross (the chip says why).
+   */
+  messages?: { id: string; from: string; to: string; t0: number; t1: number; label?: string; tone: Tone; lost?: boolean; chip?: string; blocked?: boolean }[]
   unit?: string
   /** note: text set between structures (an operator between matrices: ×, =, ⇄). */
   text?: string
+  /**
+   * pipeline: the stages in order are `order`; each request token's place is a
+   * stage id, '@wait' (the line before the first stage) or '@out' (answered).
+   * A token keeps one lane for its whole life, so it only ever slides along it.
+   */
+  place?: Record<string, string>
+  /** pipeline: the words over the line before the first stage and over the answered requests ("Waiting", "Answered"). */
+  ends?: [string, string]
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }

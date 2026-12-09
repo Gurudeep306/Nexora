@@ -559,9 +559,40 @@ literal text. Views follow `CONTRACTS.md` C5.
 | Data | `m.pages`, `m.btree`, `m.plan`, `m.txlanes` | Pages and rows, the index walk, the plan tree, transactions on parallel lanes |
 | Browser window | (React, with Motion for the panels' changes) | The Nexora Browser: address bar, page (sandboxed frame), history, cookie jar and cache panels, and the decision behind each request |
 | Runtime | `m.eventloop`, `m.render` | Module 8: the call stack and queues; the rendering steps |
-| System | `m.system` | Parts and links with live traffic and samples |
+| System | `m.system` (built in P06) | Parts drawn with their insides and states (`motion/parts.tsx`), links lit while traffic flows |
 | Project map | `m.filemap` | Files as boxes grouped by layer, import arrows, cross-file calls lighting up in order with their values |
 | Code pane | (React, not Motion) | The code with lines linked to events, both ways |
+
+### As built (P06, 2026-12)
+
+- **The stage** (`views/Stage.tsx`) holds the views of one run: tabs, the
+  Live / Recorded / Model label, the step bar (`StepBar.tsx`: first,
+  previous, "Step n of N", next, last, speed 0.5×/1×/2×, replay this step,
+  showcase), one selected event shared by every view, a step list per view
+  and a polite live region. Keys work only while the stage has focus and
+  never inside the editor, a field, the tabs or the step list (WCAG 2.1.4).
+  Two views sit side by side from 1024 px; on a phone one shows at a time
+  (swipe), and the Code pane is a bottom sheet that starts closed.
+- **Replay** is a Motion feature (`MotionStage`'s `replay` prop plays the
+  change into the current picture again), not a view's own timer.
+- **Diagram kinds** (`views/diagrams/diagrams.ts`) are recorded with Motion:
+  sequence (the Wire), state machine (`m.graph`), timeline and lanes
+  (`m.timeline`, with `scale` so an axis in milliseconds stays readable),
+  layers (`m.stack`) and the system map (`m.system`). `DiagramStage.tsx`
+  plays one with the same step bar and keys. The state machine and the
+  system map turn on their side under 560 px (columns become rows) instead
+  of shrinking.
+- **Fixture runs** (`tests/fixtures/engineering/events/pilot.json` and
+  `busy.json`) are recorded from the real Browser model and Sandbox by
+  `scripts/engineering/views-fixtures.mjs`; a test fails while they are out
+  of date.
+- **Checks**: `tests/nexora-motion-engineering.test.js` (geometry at rest,
+  mid-move and over the run, labels; 880 and 330 px; English and the
+  pseudo-language; unit tests of the run helpers) and
+  `scripts/engineering/gallery-check.cjs` (axe in light and dark at 1280
+  and 360 px, and a keyboard-only pass) on the staff gallery
+  `/engineering-gallery`.
+- How the views work and how to extend them: `client/src/engineering/views/README.md`.
 
 ## 11. The toy machine (Module 15)
 

@@ -73,7 +73,7 @@ export function requestChip(method: string, path: string): Chip {
 
 /** A response: a return arrow with a chip for its status, coloured only by outcome. */
 export function responseChip(status: number, reason: string): Chip {
-  return { text: `${status} ${reason}`, tone: OUTCOME_TONE[outcomeOf(status)] }
+  return { text: reason ? `${status} ${reason}` : String(status), tone: OUTCOME_TONE[outcomeOf(status)] }
 }
 
 /** The states anything in a view can be in, and how each is drawn. */

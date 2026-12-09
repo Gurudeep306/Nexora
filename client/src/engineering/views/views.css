@@ -1,0 +1,541 @@
+/*
+  The views kit's look (P06), carried over from the approved design
+  prototype (docs/engineering/design/README.md): solid boxes, the site's
+  tokens, 44 px touch targets, one accent for the current item and the state
+  colours for outcomes, light and dark, phone first.
+*/
+.ev-stage {
+  --ev-gap: 12px;
+  position: relative;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  border-radius: 16px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  outline: none;
+}
+.ev-stage:focus-visible {
+  box-shadow: var(--ui-solid), 0 0 0 2px var(--color-accent-brand);
+}
+.ev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 0;
+  min-width: 0;
+}
+.ev-tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.ev-tabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.ev-tabs button[aria-selected='true'] {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  background-color: color-mix(in oklch, var(--color-text-primary) 7%, transparent);
+}
+.ev-tabs button:focus-visible,
+.ev-btn:focus-visible,
+.ev-list button:focus-visible,
+.ev-seg button:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 1px;
+}
+.ev-label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  padding: 3px 9px;
+  border-radius: 99px;
+  background-color: color-mix(in oklch, var(--color-state-success) 14%, transparent);
+}
+.ev-label i {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background-color: var(--color-state-success);
+}
+.ev-label[data-kind='Recorded'] {
+  background-color: color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ev-label[data-kind='Recorded'] i {
+  background-color: var(--color-text-muted);
+}
+.ev-label[data-kind='Model'] {
+  background-color: color-mix(in oklch, var(--color-state-info) 14%, transparent);
+}
+.ev-label[data-kind='Model'] i {
+  background-color: var(--color-state-info);
+}
+.ev-body {
+  padding: var(--ev-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ev-gap);
+  min-height: 280px;
+  align-content: start;
+  touch-action: pan-y;
+}
+@media (min-width: 1024px) {
+  .ev-body[data-split='true'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.ev-pane {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.ev-pane-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.ev-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ev-count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.ev-title {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ev-btn {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.ev-btn:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+  color: var(--color-text-primary);
+}
+.ev-btn:disabled {
+  opacity: 0.4;
+}
+.ev-btn[data-primary='true'] {
+  background-color: var(--color-accent-brand);
+  color: var(--color-bg-surface);
+}
+.ev-btn[data-primary='true']:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--color-accent-brand) 88%, black);
+  color: var(--color-bg-surface);
+}
+.ev-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.ev-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 10px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+}
+.ev-seg button {
+  min-height: 40px;
+  min-width: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.ev-seg button[aria-pressed='true'] {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--ui-solid);
+  font-weight: 600;
+}
+.ev-more {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* the step list: the words for what the picture shows */
+.ev-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ev-list button {
+  width: 100%;
+  text-align: start;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.ev-list button:hover {
+  background-color: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+}
+.ev-list button[aria-pressed='true'] {
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-accent-brand) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--color-accent-brand);
+}
+.ev-empty {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  padding: 8px 10px;
+}
+.ev-steps-box {
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+  padding: 8px var(--ev-gap) var(--ev-gap);
+}
+.ev-steps-box summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.ev-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* the Browser window */
+.ev-win {
+  border-radius: 12px;
+  background-color: var(--color-bg-app);
+  box-shadow: var(--ui-solid);
+  overflow: hidden;
+  min-width: 0;
+}
+.ev-win-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+  min-width: 0;
+}
+.ev-win-url {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ev-win-page {
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  min-height: 150px;
+  align-content: start;
+}
+.ev-win-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.ev-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 7%, transparent);
+  overflow-wrap: anywhere;
+}
+.ev-chip[data-tone='success'] {
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-state-success) 16%, transparent);
+}
+.ev-chip[data-tone='error'] {
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-state-error) 16%, transparent);
+}
+.ev-chip[data-tone='warning'] {
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-state-warning) 18%, transparent);
+}
+.ev-chip svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.ev-dialog {
+  display: grid;
+  gap: 8px;
+  border-radius: 12px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-elev-2, var(--ui-solid));
+  padding: 14px;
+}
+.ev-dialog p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.ev-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+/* The panels follow their pane's width, not the window's (a pane is half the stage when split, a phone's width in the gallery). */
+.ev-pane {
+  container-type: inline-size;
+}
+@container (min-width: 520px) {
+  .ev-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ev-panel {
+  border-radius: 12px;
+  background-color: var(--color-bg-app);
+  box-shadow: var(--ui-solid);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+.ev-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.ev-panel ul {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ev-item {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.ev-item b {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.ev-item small {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+/* On the lit (accent-tinted) row the quiet caption steps up one ink, to keep 4.5:1. */
+.ev-stage [data-now='true'] small {
+  color: var(--color-text-secondary);
+}
+.ev-item[data-now='true'] {
+  background-color: color-mix(in oklch, var(--color-accent-brand) 12%, transparent);
+  animation: ev-glow 900ms ease-out 1;
+}
+.ev-item[aria-current='true'] b::after {
+  content: ' ●';
+  color: var(--color-accent-brand);
+}
+@keyframes ev-glow {
+  from {
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-accent-brand) 60%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 2px transparent;
+  }
+}
+.ev-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+.ev-loading i {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background-color: var(--color-text-muted);
+  animation: ev-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ev-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* the Code pane */
+.ev-code {
+  border-radius: 12px;
+  background-color: var(--color-bg-app);
+  box-shadow: var(--ui-solid);
+  overflow: hidden;
+  min-width: 0;
+}
+.ev-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ev-code .cm-editor {
+  font-size: 13px;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  max-height: 460px;
+}
+.ev-code .cm-editor.cm-focused {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: -2px;
+}
+.ev-code .cm-scroller {
+  font-family: var(--font-mono);
+  line-height: 1.7;
+}
+.ev-code .cm-gutters {
+  background-color: transparent;
+  border: none;
+  color: var(--color-text-muted);
+}
+.ev-code .cm-activeLine,
+.ev-code .cm-activeLineGutter {
+  background-color: transparent;
+}
+.ev-code .cm-cursor {
+  border-left-color: var(--color-text-primary);
+}
+.ev-code .cm-selectionBackground,
+.ev-code .cm-focused .cm-selectionBackground {
+  background-color: color-mix(in oklch, var(--color-accent-brand) 22%, transparent) !important;
+}
+.ev-code .ev-line-ran {
+  background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+}
+.ev-code .ev-line-now {
+  background-color: color-mix(in oklch, var(--color-accent-brand) 16%, transparent);
+  box-shadow: inset 3px 0 0 var(--color-accent-brand);
+}
+.ev-code .tok-keyword {
+  color: color-mix(in oklch, var(--color-accent-brand) 80%, var(--color-text-primary));
+  font-weight: 500;
+}
+.ev-code .tok-string,
+.ev-code .tok-string2 {
+  color: color-mix(in oklch, var(--color-state-success) 70%, var(--color-text-primary));
+}
+.ev-code .tok-number,
+.ev-code .tok-bool,
+.ev-code .tok-atom {
+  color: color-mix(in oklch, var(--color-state-warning) 70%, var(--color-text-primary));
+}
+.ev-code .tok-comment {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+.ev-code .tok-variableName2,
+.ev-code .tok-definition {
+  color: var(--color-text-primary);
+}
+
+/* showcase mode (VISUALS.md §7.6): any view full screen, large type */
+.ev-stage[data-showcase='true'] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  border-radius: 0;
+  overflow: auto;
+  font-size: 1.25rem;
+  background-color: var(--color-bg-app);
+}
+.ev-stage[data-showcase='true'] .ev-body {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+.ev-stage[data-showcase='true'] .ev-title,
+.ev-stage[data-showcase='true'] .ev-list button {
+  font-size: 20px;
+}
+.ev-stage[data-showcase='true'] .ev-count {
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-item[data-now='true'],
+  .ev-loading i {
+    animation: none;
+  }
+}
+
+/* A tall picture (a long Wire run) scrolls inside its pane, never the page. */
+.ev-scroll {
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+}
+.ev-scroll:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+.ev-stage[data-showcase='true'] .ev-scroll {
+  max-height: none;
+}

@@ -242,6 +242,8 @@
 .nm-caption { fill: var(--nm-faint); font: 500 11.5px var(--nm-mono); }
 .nm-origin { fill: var(--nm-wire); }
 .nm-glow { fill: none; stroke: var(--nm-accent); stroke-width: 2; }
+.nm-select { fill: none; stroke: var(--nm-accent); stroke-width: 2.5; pointer-events: none; }
+.nm-svg[data-pickable] [data-id] { cursor: pointer; }
 
 .nm-block[data-tone='active'] .nm-face { fill: color-mix(in oklab, var(--nm-accent) 20%, var(--nm-block)); stroke: color-mix(in oklab, var(--nm-accent) 60%, transparent); }
 .nm-block[data-tone='active'] .nm-cell-field { fill: color-mix(in oklab, var(--nm-accent) 30%, var(--nm-field)); }
@@ -402,3 +404,25 @@ path.nm-zone-line { fill: none; }
 .nm-set[data-tone='warn'] { stroke: var(--color-state-warning); fill: color-mix(in oklab, var(--color-state-warning) 10%, transparent); }
 .nm-set[data-tone='error'] { stroke: var(--color-state-error); fill: color-mix(in oklab, var(--color-state-error) 10%, transparent); }
 .nm-set[data-tone='muted'] { opacity: 0.5; }
+
+/* ------------------------------------------------------ parts (parts.tsx) */
+/* A part's insides in the stage's own tokens; its state is shape as well as
+   colour (VISUALS.md §7.2): units fill as it gets busier, an overload spills
+   past its edge with a triangle, a failure greys out with a cross. */
+.nm-part-icon { display: block; overflow: visible; }
+.nm-part .nm-pt-body { fill: var(--nm-block); stroke: var(--nm-wire); stroke-width: 1.5; }
+.nm-part .nm-pt-slot { fill: var(--nm-field); stroke: none; }
+.nm-part .nm-pt-line { fill: none; stroke: var(--nm-wire); stroke-width: 1.5; stroke-linecap: round; }
+.nm-part .nm-pt-lit { fill: none; stroke: var(--nm-accent); stroke-width: 2; stroke-linecap: round; }
+.nm-part .nm-pt-mark { fill: none; stroke: var(--nm-sub); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.nm-part .nm-pt-on { fill: var(--nm-accent); }
+.nm-part .nm-pt-off { fill: color-mix(in oklab, var(--nm-wire) 45%, var(--nm-field)); }
+.nm-part .nm-pt-wait { fill: var(--nm-sub); }
+.nm-part .nm-pt-hot { fill: var(--color-state-warning); }
+.nm-part[data-load='overloaded'] .nm-pt-body { stroke: var(--color-state-warning); }
+.nm-part[data-load='failed'] .nm-part-insides { opacity: 0.45; filter: grayscale(1); }
+.nm-part[data-load='failed'] .nm-pt-body { stroke-dasharray: 3 2.5; }
+.nm-pt-badge[data-load='busy'] circle { fill: var(--nm-accent); }
+.nm-pt-badge[data-load='overloaded'] path:first-child { fill: var(--color-state-warning); }
+.nm-pt-badge[data-load='failed'] circle { fill: var(--color-state-error); }
+.nm-pt-badge-mark { fill: none; stroke: var(--nm-panel); stroke-width: 1.6; stroke-linecap: round; }

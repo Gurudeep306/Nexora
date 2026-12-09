@@ -1,0 +1,111 @@
+/*
+  The engineering view gallery (P06). Phone first; each mode panel carries
+  the theme's own attributes, so light and dark sit side by side with their
+  real tokens. Boxes are solid surfaces, never outlined.
+*/
+.eg {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 48px;
+}
+.eg-note {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.eg-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.eg-bar a {
+  flex: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.eg-bar a[aria-current='page'] {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  font-weight: 600;
+}
+.eg-section {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.eg-case {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+.eg-case > figcaption {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.eg-modes {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.eg-mode {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 14px;
+  background-color: var(--color-bg-app);
+  color: var(--color-text-primary);
+  box-shadow: var(--ui-solid);
+}
+.eg-mode-name {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+/* A phone case keeps every panel at 360 px, wide screens or not. */
+.eg-case[data-phone] .eg-modes {
+  grid-template-columns: repeat(auto-fill, minmax(0, 360px));
+}
+@media (min-width: 1100px) {
+  .eg-case:not([data-phone]) .eg-modes[data-count='2'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.eg-parts {
+  border-collapse: separate;
+  border-spacing: 8px;
+  font-size: 13px;
+}
+.eg-parts th {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+.eg-parts td {
+  padding: 6px;
+  border-radius: 10px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.eg-parts thead td,
+.eg-parts thead th {
+  background-color: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+.eg-parts-box {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+.eg-parts-box:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}

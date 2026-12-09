@@ -158,6 +158,9 @@ const show = (v: string | number | null) => (v === null ? '' : String(v))
 
 /** The longest a wrapped line may be inside a box (the widest box is 220 px). */
 export const WRAP_MAX = 196
+/** A server's stages and request tokens wrap sooner, so a column of them stays narrow enough for a phone. */
+const PIPE_WRAP_MAX = 120
+const wrapMax = (s: Structure | undefined) => (s?.kind === 'pipeline' ? PIPE_WRAP_MAX : WRAP_MAX)
 /** Line height for wrapped text at a size. */
 export const lineHeight = (size: number) => Math.round(size * 1.25)
 
@@ -227,15 +230,27 @@ export interface Metrics {
   notes?: Record<string, boolean>
   /** Grids: the widest gap between cells any frame of the run needs (for its arrows and their labels). */
   gaps?: Record<string, number>
+  /** graph: the widest label on an arrow between two nodes of one row, over the whole run (the columns keep room for it). */
+  edgeLabels?: Record<string, number>
   /** Wrap mode for every structure of the run (tests; a structure's own `textMode` still wins). */
   wrapAll?: boolean
   /** Wrap mode: the most lines a kind of block needs anywhere in the run (its height). */
   lines?: Record<string, number>
+  /** Pipelines: each request token's lane for the whole run (tokens alive at once never share one). */
+  lanes?: Record<string, Record<string, number>>
+  /** Pipelines: how many lanes the run needs (the band keeps that height). */
+  laneCount?: Record<string, number>
 }
 
 const REF_W = 54
+/** The height of a chip or a token (one line). */
+const PILL_H = 34
 const RECORD_H = 60
 const CELL = 52
+/** A part (parts.tsx): its drawing on top, its name under it. */
+export const PART_W = 104
+export const PART_H = 84
+export const PART_ART = 60
 const CIRCLE = 48
 
 export function measureLesson(lesson: Lesson): Metrics {
@@ -274,6 +289,13 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
   const notes: Record<string, boolean> = {}
   const gaps: Record<string, number> = {}
   for (const f of lesson.frames) for (const s of f.structures) if (s.kind === 'grid') gaps[s.id] = Math.max(gaps[s.id] ?? 0, gridGap(s, f))
+  const edgeLabels: Record<string, number> = {}
+  for (const f of lesson.frames)
+    for (const s of f.structures) {
+      if (s.kind !== 'graph' || !s.at) continue
+      const at = s.at
+      for (const l of Object.values(f.links)) if (l.label && at[l.from] && at[l.to] && l.from !== l.to && at[l.from][1] === at[l.to][1]) edgeLabels[s.id] = Math.max(edgeLabels[s.id] ?? 0, textWidth(l.label, 12) + 20)
+    }
   for (const f of lesson.frames) for (const b of Object.values(f.blocks)) if (b.under) notes[b.of] = true
   for (const f of lesson.frames)
     for (const s of f.structures) {
@@ -298,7 +320,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       const v = b.fields.find((x) => !x.ref)
       const text = v ? show(v.value) : ''
       const small = s?.kind === 'table' || s?.kind === 'grid'
-      const wrapped = wraps(s, { wrapAll: opts.wrap }) && b.shape !== 'keys' && b.shape !== 'gate' && b.shape !== 'dot' && b.shape !== 'bar' ? wrapLines(text, wrapSize(s), WRAP_MAX) : null
+      const wrapped = wraps(s, { wrapAll: opts.wrap }) && b.shape !== 'keys' && b.shape !== 'gate' && b.shape !== 'dot' && b.shape !== 'bar' ? wrapLines(text, wrapSize(s), wrapMax(s)) : null
       const tw = wrapped ? Math.max(...wrapped.map((t) => textWidth(t, wrapSize(s)))) : textWidth(text, small ? 15 : FONT.valueSize)
       if (wrapped) lines[key] = Math.max(lines[key] ?? 1, wrapped.length)
       let need: number
@@ -309,6 +331,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else if (b.shape === 'record') need = Math.max(58, tw + 30)
       else if (b.shape === 'circle') need = Math.max(CIRCLE, tw + 20)
       else if (b.shape === 'gate') need = 64
+      else if (b.shape === 'part') need = Math.max(PART_W, tw + 20)
       else if (b.shape === 'bar') need = 0
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
@@ -320,7 +343,26 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       if (s?.kind === 'scope' && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
-  return { data, cap, tmax, reach, tall, heads, notes, gaps, wrapAll: !!opts.wrap, lines }
+  // Pipelines: a lane per request token, given when it first appears and kept
+  // until it leaves; tokens alive in the same frame never share one.
+  const lanes: Record<string, Record<string, number>> = {}
+  const laneCount: Record<string, number> = {}
+  for (const f of lesson.frames)
+    for (const s of f.structures) {
+      if (s.kind !== 'pipeline') continue
+      const L = (lanes[s.id] ??= {})
+      const here = Object.keys(s.place ?? {}).filter((id) => f.blocks[id])
+      const used = new Set(here.filter((id) => id in L).map((id) => L[id]))
+      for (const id of here) {
+        if (id in L) continue
+        let k = 0
+        while (used.has(k)) k++
+        L[id] = k
+        used.add(k)
+      }
+      laneCount[s.id] = Math.max(laneCount[s.id] ?? 1, ...here.map((id) => L[id] + 1))
+    }
+  return { data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
@@ -338,9 +380,12 @@ export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: 
 function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const d = m.data[`${b.of}:${b.group ?? b.shape}`] ?? CELL
   if (b.shape === 'gate') return { w: 64, h: 52 }
+  if (b.shape === 'part') return { w: d, h: PART_H }
   if (b.shape === 'keys') return { w: d * Math.max(1, b.fields.filter((x) => !x.ref).length), h: 42 }
   if (b.shape === 'dot') return { w: 16, h: 16 }
   if (b.group === 'io') return { w: d, h: 44 }
+  // Chips (a message's words on the wire) and request tokens are pills.
+  if (b.group === 'chip' || b.group === 'token') return { w: d, h: PILL_H }
   if (s?.kind === 'table') return { w: d, h: 40 }
   if (s?.kind === 'grid') return { w: d, h: Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + REF_W * Math.max(1, b.fields.filter((x) => x.ref).length), h: RECORD_H }
@@ -610,7 +655,9 @@ const graph: Builder = (s, f, m, width) => {
   const { w, h } = size(f, m, s, ids[0])
   const maxC = Math.max(...ids.map((id) => at[id][0]))
   const maxR = Math.max(...ids.map((id) => at[id][1]))
-  let sx = maxC ? Math.max(w + 34, Math.min(132, (width - w - (s.start ? 44 : 0)) / maxC)) : 0
+  // An arrow's label sits beside it between two nodes: leave it room (long, translated labels too).
+  const labelW = m.edgeLabels?.[s.id] ?? 0
+  let sx = maxC ? Math.max(w + 34, w + labelW, Math.min(132, (width - w - (s.start ? 44 : 0)) / maxC)) : 0
   let sy = Math.max(h + 44, Math.min(108, sx * 0.85))
   // Nodes placed between columns or rows (half steps) must still clear each
   // other: spread the whole graph just enough that no two touch.
@@ -767,11 +814,11 @@ const timeline: Builder = (s, f, m, width) => {
   }
   const axisY = pad + lanes.length * laneH - 10 + pad + 16
   const marks: Mark[] = [
-    ...[...edges].sort((a, b) => a - b).map((t) => ({ id: `${s.id}-t${t}`, text: String(t), x: lw + pad + t * u, y: axisY, anchor: 'middle' as const })),
+    ...[...edges].sort((a, b) => a - b).map((t) => ({ id: `${s.id}-t${t}`, text: String(Math.round(t * (s.scale ?? 1) * 1000) / 1000), x: lw + pad + t * u, y: axisY, anchor: 'middle' as const })),
     ...lanes.map((t, k) => ({ id: `${s.id}-l${k}`, text: t, x: lw - 8, y: pad + k * laneH + h / 2 + 4, anchor: 'end' as const })),
   ].filter((x) => x.text !== '')
   const W = lw + 2 * pad + tmax * u
-  const rules: Rule[] = s.now !== null && s.now !== undefined ? [{ id: `${s.id}-now`, x: lw + pad + s.now * u, y0: -6, y1: axisY - 12, label: `t = ${s.now}` }] : []
+  const rules: Rule[] = s.now !== null && s.now !== undefined ? [{ id: `${s.id}-now`, x: lw + pad + s.now * u, y0: -6, y1: axisY - 12, label: `t = ${Math.round(s.now * (s.scale ?? 1) * 1000) / 1000}` }] : []
   // Reference marks: a thin rule with its name under the axis.
   for (const tk of s.ticks ?? []) {
     marks.push({ id: `${s.id}-k${tk.label}`, text: tk.label, x: lw + pad + tk.at * u, y: axisY + 16, anchor: 'middle' })
@@ -939,6 +986,169 @@ const sequence: Builder = (s, f, m, width) => {
 }
 
 /**
+ * The Wire (VISUALS.md §2): actors across the top with their lifelines, one
+ * row per message, time flowing down. A message's words sit on a chip just
+ * above its arrow (a request names its method and path, a response its
+ * status). Rows are fixed by order, so nothing on the wire ever moves; the
+ * run's longest wire reserves its height from the first step (foresight).
+ */
+const wire: Builder = (s, f, m, width) => {
+  const actors = (s.actors ?? []).filter((a) => f.blocks[`${s.id}:${a}`])
+  if (!actors.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const sizes = actors.map((a) => size(f, m, s, `${s.id}:${a}`))
+  const actorW = Math.max(...sizes.map((z) => z.w))
+  const actorH = Math.max(...sizes.map((z) => z.h))
+  const chipW = m.data[`${s.id}:chip`] ?? 0
+  const chipH = PILL_H + ((m.lines?.[`${s.id}:chip`] ?? 1) - 1) * (wraps(s, m) ? lineHeight(wrapSize(s)) : 0)
+  const edge = 4
+  // Wide: room for a chip between two lifelines. Narrow (a phone): the
+  // lifelines share the width, and a chip that is wider than its gap stays
+  // inside the picture, drawn over the lifeline it crosses.
+  const fit = (width - actorW - 2 * edge) / Math.max(1, actors.length - 1)
+  const wide = Math.max(actorW + 24, chipW + 40, Math.min(320, fit))
+  // Three or more actors that don't fit: reflow as a list (VISUALS.md §7.4).
+  if (actors.length >= 3 && 2 * edge + actorW + (actors.length - 1) * wide > width) return wireList(s, f, m, width, actors, sizes, chipH)
+  const pitch = actors.length < 2 ? 0 : width < 520 ? Math.max(actorW + 16, fit) : wide
+  const X: Record<string, number> = {}
+  const out: Placed[] = []
+  actors.forEach((a, i) => {
+    X[a] = edge + actorW / 2 + i * pitch
+    out.push({ id: `${s.id}:${a}`, x: X[a] - sizes[i].w / 2, y: 0, w: sizes[i].w, h: sizes[i].h, tagSide: 'top', enter: [0, -10] })
+  })
+  const row = chipH + 30
+  const top = actorH + 14
+  const rows = Math.max(1, (m.tmax[s.id] ?? 0) + 1)
+  const lineY = (r: number) => top + r * row + chipH + 14
+  const end = top + rows * row + 6
+  const lines: Line[] = actors.map((a) => ({ id: `${s.id}-life-${a}`, x1: X[a], y1: actorH, x2: X[a], y2: end, kind: 'life' }))
+  for (const msg of s.messages ?? []) {
+    if (X[msg.from] === undefined || X[msg.to] === undefined) continue
+    const x1 = X[msg.from]
+    const x2 = X[msg.to]
+    const dir = x2 > x1 ? 1 : -1
+    const y = lineY(msg.t0)
+    const ex = msg.lost ? (x1 + x2) / 2 : x2 - dir * 2
+    lines.push({ id: msg.id, x1, y1: y, x2: ex, y2: y, kind: 'msg', tone: msg.tone, head: !msg.lost && !msg.blocked, lost: msg.lost || msg.blocked })
+    if (msg.chip && f.blocks[msg.chip]) {
+      const z = size(f, m, s, msg.chip)
+      const span = 2 * edge + actorW + (actors.length - 1) * pitch
+      const cx = Math.min(Math.max((x1 + x2) / 2 - z.w / 2, 0), Math.max(0, span - z.w))
+      out.push({ id: msg.chip, x: cx, y: y - 8 - z.h, w: z.w, h: z.h, tagSide: 'top', enter: [0, -6] })
+    }
+  }
+  const w = 2 * edge + actorW + (actors.length - 1) * pitch
+  return { blocks: out, trays: [], w, h: end + 6, lines }
+}
+
+/**
+ * The Wire reflowed for a narrow stage (VISUALS.md §7.4: a vertical sequence
+ * instead of shrinking): the actors as a wrapped row of cards on top, then
+ * each message on its own row, "from → to" over a full-width arrow that
+ * points the way it went, its chip riding on the arrow.
+ */
+function wireList(s: Structure, f: Frame, m: Metrics, width: number, actors: string[], sizes: { w: number; h: number }[], chipH: number): Built {
+  const out: Placed[] = []
+  const name = (a: string) => String(f.blocks[`${s.id}:${a}`]?.fields[0]?.value ?? a)
+  let x = 0
+  let y = 0
+  let rowH = 0
+  let widest = 0
+  actors.forEach((a, i) => {
+    const z = sizes[i]
+    if (x > 0 && x + z.w > width) {
+      x = 0
+      y += rowH + 10
+      rowH = 0
+    }
+    out.push({ id: `${s.id}:${a}`, x, y, w: z.w, h: z.h, tagSide: 'top', enter: [0, -10] })
+    x += z.w + 10
+    rowH = Math.max(rowH, z.h)
+    widest = Math.max(widest, x - 10)
+  })
+  const chipW = m.data[`${s.id}:chip`] ?? 0
+  const W = Math.max(Math.min(width, Math.max(widest, chipW + 48)), chipW + 24)
+  const top = y + rowH + 22
+  const row = chipH + 42
+  const rows = Math.max(1, (m.tmax[s.id] ?? 0) + 1)
+  const lines: Line[] = []
+  const marks: Mark[] = []
+  for (const msg of s.messages ?? []) {
+    if (!actors.includes(msg.from) || !actors.includes(msg.to)) continue
+    const y0 = top + msg.t0 * row
+    const right = actors.indexOf(msg.to) > actors.indexOf(msg.from)
+    marks.push({ id: `${msg.id}-who`, text: `${name(msg.from)} → ${name(msg.to)}`, x: right ? 0 : W, y: y0 + 12, anchor: right ? 'start' : 'end', sans: true, tone: 'muted' })
+    const ly = y0 + 22 + chipH / 2
+    const x1 = right ? 0 : W
+    const x2 = right ? W : 0
+    lines.push({ id: msg.id, x1, y1: ly, x2: msg.lost ? W / 2 : x2, y2: ly, kind: 'msg', tone: msg.tone, head: !msg.lost && !msg.blocked, lost: msg.lost || msg.blocked })
+    if (msg.chip && f.blocks[msg.chip]) {
+      const z = size(f, m, s, msg.chip)
+      out.push({ id: msg.chip, x: (W - z.w) / 2, y: ly - z.h / 2, w: z.w, h: z.h, tagSide: 'top', enter: [0, -6] })
+    }
+  }
+  return { blocks: out, trays: [], w: W, h: top + rows * row, lines, marks }
+}
+
+/**
+ * The Server (VISUALS.md §7.2): the stages a request passes through in order
+ * (parse, route, the handler, the database, the answer), with a line of
+ * waiting requests before them and the answered ones after. Each request is
+ * a token with its own lane for the whole run, so it only ever slides along
+ * its lane from stage to stage and never through another. Wide: stages in a
+ * row, lanes under them. Narrow: stages in a column, lanes beside them.
+ */
+const pipeline: Builder = (s, f, m, width) => {
+  const stages = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
+  if (!stages.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const sz = stages.map((id) => size(f, m, s, id))
+  const stageW = Math.max(...sz.map((z) => z.w))
+  const stageH = Math.max(...sz.map((z) => z.h))
+  const tokenW = m.data[`${s.id}:token`] ?? 96
+  const tokenH = PILL_H + ((m.lines?.[`${s.id}:token`] ?? 1) - 1) * (wraps(s, m) ? lineHeight(wrapSize(s)) : 0)
+  const lanes = m.lanes?.[s.id] ?? {}
+  const n = Math.max(1, m.laneCount?.[s.id] ?? 1)
+  const col: Record<string, number> = { '@wait': 0, '@out': stages.length + 1 }
+  stages.forEach((id, i) => (col[id] = i + 1))
+  const [waitWord, outWord] = s.ends ?? ['', '']
+  const out: Placed[] = []
+  const trays: Tray[] = []
+  const marks: Mark[] = []
+  const tokens = Object.entries(s.place ?? {}).filter(([id]) => f.blocks[id])
+  const colW = Math.max(stageW, tokenW)
+  const rowWide = (stages.length + 2) * (colW + 28) - 28
+  if (rowWide <= width) {
+    const pitch = colW + 28
+    const cx = (c: number) => c * pitch + colW / 2
+    stages.forEach((id, i) => out.push({ id, x: cx(i + 1) - sz[i].w / 2, y: 0, w: sz[i].w, h: sz[i].h, tagSide: 'top', enter: [0, -8] }))
+    const band = stageH + 20
+    const laneY = (l: number) => band + 8 + l * (tokenH + 10)
+    const bandH = 16 + n * (tokenH + 10) - 10
+    for (const c of [0, stages.length + 1]) trays.push({ id: `${s.id}-tray${c}`, x: c * pitch, y: band, w: colW, h: bandH })
+    marks.push({ id: `${s.id}-wait`, text: waitWord, x: cx(0), y: stageH / 2 + 5, anchor: 'middle', sans: true, tone: 'muted' })
+    marks.push({ id: `${s.id}-out`, text: outWord, x: cx(stages.length + 1), y: stageH / 2 + 5, anchor: 'middle', sans: true, tone: 'muted' })
+    for (const [id, at] of tokens) {
+      const z = size(f, m, s, id)
+      out.push({ id, x: cx(col[at] ?? 0) - z.w / 2, y: laneY(lanes[id] ?? 0), w: z.w, h: z.h, tagSide: 'top', enter: [-14, 0] })
+    }
+    return { blocks: out, trays, w: rowWide, h: band + bandH, marks }
+  }
+  // Too many stages for a row (or a phone): a column of stages, each request's lane a column beside them.
+  const rowP = Math.max(stageH, tokenH) + 26
+  const cy = (r: number) => r * rowP + rowP / 2
+  const laneX = (l: number) => stageW + 18 + l * (tokenW + 10)
+  stages.forEach((id, i) => out.push({ id, x: 0, y: cy(i + 1) - sz[i].h / 2, w: sz[i].w, h: sz[i].h, tagSide: 'top', enter: [-8, 0] }))
+  const lanesW = n * (tokenW + 10) - 10
+  for (const r of [0, stages.length + 1]) trays.push({ id: `${s.id}-tray${r}`, x: stageW + 10, y: r * rowP + 6, w: lanesW + 16, h: rowP - 12 })
+  marks.push({ id: `${s.id}-wait`, text: waitWord, x: stageW, y: cy(0) + 5, anchor: 'end', sans: true, tone: 'muted' })
+  marks.push({ id: `${s.id}-out`, text: outWord, x: stageW, y: cy(stages.length + 1) + 5, anchor: 'end', sans: true, tone: 'muted' })
+  for (const [id, at] of tokens) {
+    const z = size(f, m, s, id)
+    out.push({ id, x: laneX(lanes[id] ?? 0), y: cy(col[at] ?? 0) - z.h / 2, w: z.w, h: z.h, tagSide: 'top', enter: [0, -12] })
+  }
+  return { blocks: out, trays, w: stageW + 26 + lanesW + 8, h: (stages.length + 2) * rowP, marks }
+}
+
+/**
  * The variables of a scope (a function's frame): a box per name, the name
  * above it and what it was before this step under it, flowing left to right
  * and wrapping. Every box keeps its width for the whole run (sized per name
@@ -977,7 +1187,7 @@ const note: Builder = (s) => {
   return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope }
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline }
 
 /** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
 export type Slots = Map<string, { x: number; y: number; rowH: number }>
