@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // npm run engineering:check: the course's content and source checker.
-// Fails when any of rules 1–12 of docs/engineering/LESSON-SPEC.md §6 is
+// Fails when any of rules 1–14 of docs/engineering/LESSON-SPEC.md §6 is
 // broken in any lesson under content/engineering/ (rules 13 and 14, the
-// university bar and coverage, join in phase P46), and checks what every lesson shares
+// university bar and coverage, joined in phase P46), and checks what every lesson shares
 // (languages, rules, glossary, misconceptions, superseded standards, the
 // interface words and their pseudo-language) and the source rules of
 // CONTRACTS.md C1 (scripts/engineering/lint.mjs).
@@ -10,6 +10,7 @@
 //   npm run engineering:check
 //   node scripts/engineering/check.mjs --content <dir>   check another content folder (tests)
 //   node scripts/engineering/check.mjs --offline         never fetch sources (rule 9 then needs a filled cache)
+//   node scripts/engineering/check.mjs --labs <dir>      where the labs' hidden tests live (default src/engineering/labs)
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -21,9 +22,14 @@ const requireClient = createRequire(join(ROOT, 'client/package.json'))
 const ts = requireClient('typescript')
 const Ajv2020 = createRequire(import.meta.url)('ajv/dist/2020').default
 const { parseBlocksDetailed } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/lesson/blocks.ts')).href)
+const { checkDeeper } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/lesson/deeper.ts')).href)
 
 const SCHEMA = JSON.parse(readFileSync(join(ROOT, 'scripts/engineering/lesson.schema.json'), 'utf8'))
-const validateSchema = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true }).compile(SCHEMA)
+const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true })
+const validateSchema = ajv.compile(SCHEMA)
+const validateLab = ajv.getSchema(`${SCHEMA.$id}#/$defs/lab`)
+const validateCoverage = ajv.compile(JSON.parse(readFileSync(join(ROOT, 'scripts/engineering/coverage.schema.json'), 'utf8')))
+const schemaErrors = (errors) => errors.map((e) => `${e.instancePath || '(root)'} ${e.message}${e.params?.allowedValues ? `: ${e.params.allowedValues.join(', ')}` : ''}${e.params?.additionalProperty ? ` ("${e.params.additionalProperty}")` : ''}`)
 
 /** Step kinds that are assessment or reference, not taught on the stage (exempt from rule 12's scene). */
 const NO_PICTURE_KINDS = new Set(['check', 'drill', 'sources'])
@@ -242,10 +248,22 @@ export function checkLesson(dir, shared, { sources } = {}) {
   for (const s of lesson.steps) if (s.kind === 'predict' && s.options) for (const o of s.options) need(`${s.id}.${o}.why`, 4)
   for (const c of lesson.check) for (const o of c.options) need(`${c.id}.${o}.why`, 4)
   for (const d of lesson.drill) need(`drill ${d}.model`, 5)
+  // Rule 13 asks for the Go deeper blocks: the formal model, each problem, a
+  // model answer where nothing checks the answer automatically, each choice.
+  if (lesson.deeper) {
+    need('deeper model', 13)
+    for (const pr of lesson.deeper.problems) {
+      need(`deeper ${pr.id}`, 13)
+      if (!pr.check) need(`deeper ${pr.id}.model`, 13)
+      if (pr.check?.type === 'choice') for (const o of pr.check.options) need(`deeper ${pr.id}.${o}`, 13)
+    }
+  }
 
   for (const m of en.markers) {
     if (required.has(m.key)) continue
     if (m.kind === 'label' || m.kind === 'indepth') continue
+    // a model answer is welcome on a problem that is also checked automatically
+    if (m.kind === 'deeper' && /\.model$/.test(m.name) && lesson.deeper?.problems.some((p) => `${p.id}.model` === m.name)) continue
     if (m.kind === 'line') {
       const f = codeByBase.get(m.file)
       if (!f) add(2, enFile, `"@@ ${m.key}": ${m.file} is not one of the lesson's code files`, m.at)
@@ -368,6 +386,226 @@ export function checkLesson(dir, shared, { sources } = {}) {
     for (const n of Object.keys(sl.links)) if (Number(n) < sl.from || Number(n) > sl.to) add(12, lessonFile, `step ${s.id}: link for line ${n} is outside the slice`)
   }
 
+  // Rule 13: the university bar (UNIVERSITY.md §2). The blocks are asked for
+  // above; the examples of automatic checks are run by checkDeeperExamples.
+  const dp = lesson.deeper
+  if (!dp) add(13, lessonFile, 'has no "deeper" part: every lesson has Go deeper (its formal model, a primary source and two to four problems; UNIVERSITY.md §2)')
+  else {
+    for (const id of dp.sources) if (!sourceIds.has(id)) add(13, lessonFile, `deeper: source "${id}" is not one of the lesson's sources`)
+    if (dp.scene && scenes && !scenes.has(dp.scene)) add(13, lessonFile, `deeper: scene "${dp.scene}" is not exported by scenes.ts`)
+    const pids = new Set()
+    for (const pr of dp.problems) {
+      if (pids.has(pr.id) || seen.has(pr.id)) add(13, lessonFile, `deeper: problem id "${pr.id}" is used twice`)
+      pids.add(pr.id)
+      if (pr.check?.type === 'choice' && !pr.check.options.includes(pr.check.answer)) add(13, lessonFile, `deeper ${pr.id}: the answer "${pr.check.answer}" is not one of its options`)
+      if (pr.check?.type === 'run' && !(pr.check.engine in lesson.engines)) add(13, lessonFile, `deeper ${pr.id}: engine "${pr.check.engine}" is not in the lesson's engines`)
+      if (pr.check?.type === 'run' && !existsSync(join(dir, 'deeper.ts'))) add(13, lessonFile, `deeper ${pr.id}: a run check needs the lesson's deeper.ts`)
+    }
+  }
+
+  return problems
+}
+
+// ---------------------------------------------------------------- rule 13: Go deeper examples
+
+/**
+ * Every problem with an automatic check passes each of its "pass" examples
+ * and fails each of its "fail" examples, through the same function the page
+ * and the server use (client/src/engineering/lesson/deeper.ts).
+ */
+/** The engines a Go deeper run check may use, here in Node (the page passes its own). */
+let nodeEngines = null
+async function deeperEngines() {
+  if (nodeEngines) return nodeEngines
+  const { Sandbox } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/sandbox/engine.ts')).href)
+  const serverSource = readFileSync(join(ROOT, 'client/src/engineering/engines/sandbox/server.js'), 'utf8')
+  nodeEngines = { sandbox: (options) => Sandbox.app(options, { serverSource }) }
+  return nodeEngines
+}
+
+export async function checkDeeperExamples(dir) {
+  const problems = []
+  const lessonFile = join(dir, 'lesson.json')
+  let lesson
+  try {
+    lesson = readJson(lessonFile)
+  } catch {
+    return problems // rule 1 reports it
+  }
+  const list = lesson.deeper?.problems?.filter((p) => p.check && p.examples) ?? []
+  if (!list.length) return problems
+  const add = (message) => problems.push({ rule: 13, file: relative(ROOT, lessonFile), message })
+  let run = {}
+  if (list.some((p) => p.check.type === 'run')) {
+    const file = join(dir, 'deeper.ts')
+    if (!existsSync(file)) return problems // reported by checkLesson
+    try {
+      run = await import(pathToFileURL(file).href)
+    } catch (e) {
+      add(`deeper.ts cannot be loaded (${e.message})`)
+      return problems
+    }
+  }
+  for (const pr of list) {
+    for (const [want, answers] of [[true, pr.examples.pass], [false, pr.examples.fail]])
+      for (const a of answers) {
+        let got
+        try {
+          got = await checkDeeper(pr, a, run, pr.check.type === 'run' ? await deeperEngines() : {})
+        } catch (e) {
+          add(`deeper ${pr.id}: checking ${JSON.stringify(a)} threw ${e.message}`)
+          continue
+        }
+        if (got !== want) add(`deeper ${pr.id}: the ${want ? 'pass' : 'fail'} example ${JSON.stringify(a)} ${want ? 'fails' : 'passes'} its check`)
+      }
+  }
+  return problems
+}
+
+// ---------------------------------------------------------------- rule 13: a lab in every module
+
+/** Names a TypeScript file exports (read, not run). */
+function exportedNames(file) {
+  const sf = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  const names = new Set()
+  for (const st of sf.statements) {
+    if (!st.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue
+    if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name) names.add(st.name.text)
+    if (ts.isVariableStatement(st)) for (const d of st.declarationList.declarations) if (ts.isIdentifier(d.name)) names.add(d.name.text)
+  }
+  return names
+}
+
+/**
+ * Every module with lessons has a lab (UNIVERSITY.md §4): lab/lab.json, its
+ * starter files, lab/en.md with the task and one line per test, lab/visible.ts
+ * with the visible tests, and the hidden tests as server code in
+ * <labsDir>/<module>.js (never under client/ or content/: RISKS.md R46).
+ */
+export function checkLabs(contentDir, { labsDir = join(ROOT, 'src/engineering/labs'), languages = ['en'] } = {}) {
+  const problems = []
+  const add = (file, message) => problems.push({ rule: 13, file: relative(ROOT, file), message })
+  const r = relative(ROOT, labsDir)
+  if (r.startsWith('client') || r.startsWith('content')) add(labsDir, 'hidden lab tests must live in server code, never where the browser can load them')
+  const modules = existsSync(contentDir) ? readdirSync(contentDir).filter((m) => /^[0-9]{2}-/.test(m) && statSync(join(contentDir, m)).isDirectory()) : []
+  for (const mod of modules) {
+    if (!lessonDirs(contentDir).some((d) => basename(dirname(d)) === mod)) continue
+    const labDir = join(contentDir, mod, 'lab')
+    const labFile = join(labDir, 'lab.json')
+    if (!existsSync(labFile)) {
+      add(labFile, `module ${mod} has no lab: every module ends with one (UNIVERSITY.md §4)`)
+      continue
+    }
+    let lab
+    try {
+      lab = readJson(labFile)
+    } catch (e) {
+      add(labFile, `cannot be read as JSON (${e.message})`)
+      continue
+    }
+    if (!validateLab(lab)) {
+      for (const m of schemaErrors(validateLab.errors)) add(labFile, m)
+      continue
+    }
+    if (lab.module !== mod) add(labFile, `module is "${lab.module}" but the lab sits in ${mod}/`)
+    let bytes = 0
+    for (const f of lab.starter) {
+      if (!existsSync(join(labDir, f))) add(labFile, `${f} is listed but missing`)
+      else bytes += statSync(join(labDir, f)).size
+    }
+    if (lab.starter.length > lab.limits.files) add(labFile, `${lab.starter.length} starter files, more than its own limit of ${lab.limits.files}`)
+    if (bytes > lab.limits.bytes) add(labFile, `the starter files are ${bytes} bytes, more than its own limit of ${lab.limits.bytes}`)
+    const both = [...lab.visible, ...lab.hidden.tests]
+    for (const id of lab.visible) if (lab.hidden.tests.includes(id)) add(labFile, `test "${id}" is both visible and hidden`)
+    // the text
+    const enFile = join(labDir, 'en.md')
+    for (const code of languages) {
+      const f = join(labDir, `${code}.md`)
+      if (code !== 'en' && !existsSync(f)) continue
+      if (!existsSync(f)) {
+        add(f, 'the English text of the lab is missing')
+        continue
+      }
+      const parsed = parseBlocksDetailed(readFileSync(f, 'utf8'))
+      for (const pr of parsed.problems) problems.push({ rule: 13, file: relative(ROOT, f), line: pr.at, message: pr.message })
+      const want = new Set(['task', ...both.map((t) => `test ${t}`)])
+      for (const k of want) if (!(k in parsed.blocks)) add(f, `block "@@ ${k}" is missing`)
+      for (const m of parsed.markers) if (!want.has(m.key)) add(f, `"@@ ${m.key}" is not the task or one of the lab's tests`)
+    }
+    // the visible tests
+    const visibleFile = join(labDir, 'visible.ts')
+    if (!existsSync(visibleFile)) add(visibleFile, 'is missing: the visible tests the learner runs while working')
+    else {
+      const names = exportedNames(visibleFile)
+      for (const id of lab.visible) if (!names.has(id.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()))) add(visibleFile, `exports no test for "${id}" (as ${id.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())})`)
+    }
+    // the hidden tests: server code
+    const hiddenFile = join(labsDir, `${mod}.js`)
+    if (!existsSync(hiddenFile)) {
+      add(hiddenFile, `is missing: the hidden tests of module ${mod}'s lab (server code, RISKS.md R46)`)
+      continue
+    }
+    let hidden
+    try {
+      hidden = createRequire(import.meta.url)(hiddenFile)
+    } catch (e) {
+      add(hiddenFile, `cannot be loaded (${e.message})`)
+      continue
+    }
+    if (hidden.module !== mod) add(hiddenFile, `module is "${hidden.module}", not ${mod}`)
+    if (hidden.version !== lab.version) add(hiddenFile, `version ${hidden.version} differs from lab.json's ${lab.version}`)
+    if (typeof hidden.variant !== 'function') add(hiddenFile, 'exports no variant(rng): the seeded hidden variants')
+    const ids = Array.isArray(hidden.tests) ? hidden.tests.map((t) => t?.id) : []
+    if (!Array.isArray(hidden.tests) || hidden.tests.some((t) => typeof t?.run !== 'function')) add(hiddenFile, 'tests must be a list of { id, run }')
+    for (const id of lab.hidden.tests) if (!ids.includes(id)) add(hiddenFile, `has no hidden test "${id}" (lab.json lists it)`)
+    for (const id of ids) if (!lab.hidden.tests.includes(id)) add(hiddenFile, `hidden test "${id}" is not in lab.json`)
+  }
+  return problems
+}
+
+// ---------------------------------------------------------------- rule 14: coverage
+
+/** The lesson ids the plan fixes (docs/engineering/CURRICULUM.md), as check-plan.mjs reads them. */
+export function curriculumLessons(file = join(ROOT, 'docs/engineering/CURRICULUM.md')) {
+  return new Set([...readFileSync(file, 'utf8').matchAll(/^\| (\d{2}-\d{2}) \|/gm)].map((m) => m[1]))
+}
+
+/**
+ * The coverage map (UNIVERSITY.md §3): every unit names the lessons that
+ * teach it or the reason it is out of scope, every lesson it names exists,
+ * and every unit's source is listed.
+ */
+export function checkCoverage(contentDir, { lessons = curriculumLessons() } = {}) {
+  const problems = []
+  const file = join(contentDir, 'coverage.json')
+  const add = (message) => problems.push({ rule: 14, file: relative(ROOT, file), message })
+  if (!existsSync(file)) {
+    add('is missing: the coverage map of CS2023 and the benchmark courses (UNIVERSITY.md §3)')
+    return problems
+  }
+  let cov
+  try {
+    cov = readJson(file)
+  } catch (e) {
+    add(`cannot be read as JSON (${e.message})`)
+    return problems
+  }
+  if (!validateCoverage(cov)) {
+    // a unit with neither lessons nor a reason fails the schema's oneOf; say it plainly
+    for (const [i, u] of (Array.isArray(cov.units) ? cov.units : []).entries())
+      if (u && !u.lessons && !u.out) add(`unit ${u.id ?? i} names no lesson that teaches it and no reason it is out of scope`)
+    for (const m of schemaErrors(validateCoverage.errors)) if (!/must match exactly one schema|must have required property '(lessons|out)'|must NOT be valid/.test(m)) add(m)
+    if (!problems.length) for (const m of schemaErrors(validateCoverage.errors)) add(m)
+    return problems
+  }
+  const ids = new Set()
+  for (const u of cov.units) {
+    if (ids.has(u.id)) add(`unit ${u.id} is listed twice`)
+    ids.add(u.id)
+    if (!cov.sources[u.source]) add(`unit ${u.id}: source "${u.source}" is not in sources`)
+    if (u.id.includes(':') && u.id.split(':')[0] !== u.source) add(`unit ${u.id}: its id names another source than "${u.source}"`)
+    for (const l of u.lessons ?? []) if (!lessons.has(l)) add(`unit ${u.id}: lesson ${l} does not exist (docs/engineering/CURRICULUM.md)`)
+  }
   return problems
 }
 
@@ -460,7 +698,7 @@ export function lessonDirs(contentDir) {
     .filter((d) => existsSync(join(d, 'lesson.json')))
 }
 
-export async function checkAll({ contentDir = join(ROOT, 'content/engineering'), offline = false, cacheDir, sourcesAndLint = true } = {}) {
+export async function checkAll({ contentDir = join(ROOT, 'content/engineering'), offline = false, cacheDir, sourcesAndLint = true, labsDir } = {}) {
   const shared = loadShared(contentDir)
   const problems = [...shared.problems]
   const dirs = lessonDirs(contentDir)
@@ -473,6 +711,9 @@ export async function checkAll({ contentDir = join(ROOT, 'content/engineering'),
     }
   }))
   for (const d of dirs) problems.push(...checkLesson(d, shared, { sources: reader }))
+  for (const d of dirs) problems.push(...(await checkDeeperExamples(d)))
+  problems.push(...checkLabs(contentDir, { ...(labsDir ? { labsDir } : {}), languages: shared.languages }))
+  problems.push(...checkCoverage(contentDir))
   problems.push(...checkMedia(contentDir))
   if (sourcesAndLint) {
     const { lintEngineering } = await import(pathToFileURL(join(ROOT, 'scripts/engineering/lint.mjs')).href)
@@ -488,11 +729,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     return i > 0 ? process.argv[i + 1] : undefined
   }
   const contentDir = arg('--content') ? join(process.cwd(), arg('--content')) : undefined
-  const { problems, lessons } = await checkAll({ ...(contentDir ? { contentDir } : {}), offline: process.argv.includes('--offline') })
+  const labsDir = arg('--labs') ? join(process.cwd(), arg('--labs')) : undefined
+  const { problems, lessons } = await checkAll({ ...(contentDir ? { contentDir } : {}), ...(labsDir ? { labsDir } : {}), offline: process.argv.includes('--offline') })
   for (const p of problems) console.error(`${p.file}${p.line ? `:${p.line}` : ''}  [rule ${p.rule}] ${p.message}`)
   if (problems.length) {
     console.error(`\n${problems.length} problem(s).`)
     process.exit(1)
   }
-  console.log(`Engineering check OK: ${lessons} lesson(s), shared content, interface words and sources.`)
+  console.log(`Engineering check OK: ${lessons} lesson(s), their labs, the coverage map, shared content, interface words and sources.`)
 }

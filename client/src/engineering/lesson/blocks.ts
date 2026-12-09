@@ -14,11 +14,14 @@
     @@ indepth browsers-differ   a folded "In depth" section
     @@ drill d1 / drill d1.model a drill question and its model answer
     @@ source rfc9110-9.2.1      a source's citation text
+    @@ deeper model              "Go deeper": the formal model (UNIVERSITY.md §2)
+    @@ deeper p1 / p1.model      a Go deeper problem, its model answer (p1.a: a choice)
+    @@ test cache-fresh          a lab test's one-line description (lab/en.md)
 */
 import type { LessonBlocks } from '../contracts.ts'
 
 /** The kinds of marker. 'id' is any lesson.json id (steps, check questions, options). */
-export type MarkerKind = 'id' | 'line' | 'file' | 'label' | 'indepth' | 'drill' | 'source'
+export type MarkerKind = 'id' | 'line' | 'file' | 'label' | 'indepth' | 'drill' | 'source' | 'deeper' | 'test'
 
 export interface Marker {
   /** the whole marker text after '@@ ', as the block's key */
@@ -46,7 +49,7 @@ export interface ParsedBlocks extends LessonBlocks {
 const MARKER = /^@@[ \t]+(.+?)[ \t]*$/
 const ID = /^[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)*$/
 const LINE = /^line[ \t]+([^\s:]+):([1-9][0-9]*)$/
-const NAMED = /^(file|label|indepth|drill|source)[ \t]+(\S+)$/
+const NAMED = /^(file|label|indepth|drill|source|deeper|test)[ \t]+(\S+)$/
 
 /** Reads one marker's text. Returns null when it is not a valid marker. */
 export function parseMarker(text: string, at: number): Marker | null {

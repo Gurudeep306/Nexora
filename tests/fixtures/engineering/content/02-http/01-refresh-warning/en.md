@@ -63,3 +63,24 @@ Sources.
 
 @@ source rfc9110-9.2.1
 RFC 9110, §9.2.1 "Safe Methods".
+
+@@ deeper model
+A method is safe when the server's state after it is the state before it, and idempotent when doing it twice leaves the same state as doing it once (RFC 9110, §9.2.1).
+
+@@ deeper p1
+Which method is safe?
+@@ deeper p1.a
+GET
+@@ deeper p1.b
+POST
+
+@@ deeper p2
+A POST and two retries all reach a server with no idempotency key. How many orders are there?
+
+@@ deeper p3
+Write a handler that creates one order per idempotency key.
+
+@@ deeper p4
+Why does the stored key also keep a fingerprint of the request body?
+@@ deeper p4.model
+So that the same key sent with a different body is refused as a mistake instead of being answered as a repeat.

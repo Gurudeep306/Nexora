@@ -1145,6 +1145,7 @@ async function initDb() {
   )`);
 
   await initGateTables();
+  await initEngineeringTables();
   await initAdminTables();
   await initSocialTables();
   // Catalog version (triggers) + snapshot — src/problem-catalog.js.
@@ -1500,6 +1501,38 @@ async function initAdminTables() {
 /* ===== GATE learning platform (src/routes/gate-me.js) =====
  * All per-user rows are keyed by the session username. One batched round
  * trip on Turso. */
+// Nexora Engineering (docs/engineering/CONTRACTS.md C7), core store. user_id
+// holds the account's username, the key every per-user table on the site uses.
+// eng_labs: one row per lab submission, judged on the server (RISKS.md R46);
+// seed is the hidden variants' seed and never leaves the server. eng_deeper:
+// "Go deeper" practice answers, recorded, never counted as proof.
+async function initEngineeringTables() {
+  await runBatch([
+    [`CREATE TABLE IF NOT EXISTS eng_labs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      module TEXT NOT NULL,
+      version INTEGER NOT NULL,
+      seed INTEGER NOT NULL,
+      state TEXT NOT NULL,
+      score REAL,
+      report TEXT,
+      at INTEGER NOT NULL
+    )`],
+    [`CREATE INDEX IF NOT EXISTS idx_eng_labs_user ON eng_labs(user_id, module, id)`],
+    [`CREATE TABLE IF NOT EXISTS eng_deeper (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      problem TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      correct INTEGER,
+      at INTEGER NOT NULL
+    )`],
+    [`CREATE INDEX IF NOT EXISTS idx_eng_deeper_user ON eng_deeper(user_id, lesson_id)`],
+  ]);
+}
+
 async function initGateTables() {
   await runBatch([
     [`CREATE TABLE IF NOT EXISTS gate_attempts (
