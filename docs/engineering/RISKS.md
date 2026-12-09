@@ -356,6 +356,12 @@ this plan is not legal advice.
 - **Owner action, before 13 May 2027:** a site-wide check with a lawyer on
   age, consent and the Rule 12 exemptions for education. Flagged on the
   owner's list.
+- **The site does not record anyone's age yet** (found in P08, 2026-12-09).
+  So the on-device mode is a choice every learner can make in the course
+  ("Keep my learning on this device"): progress, predictions, checks and
+  drill answers then stay in the browser (IndexedDB) under the same rules,
+  and the server stores nothing for them. When the site records age (with
+  the consent flow above), the mode turns on by itself for learners under 18.
 
 ## R16. Accessibility of moving, interactive views — settled
 
