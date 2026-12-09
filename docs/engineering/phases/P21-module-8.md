@@ -9,7 +9,7 @@ Write and publish Module 8 to the approved bar, following the module procedure i
 
 ## Before you start
 
-- **Depends on:** P20 (Modules 7 and 11: speed and scale, system design). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P20 (Modules 7 and 11: speed and scale, system design), P45 (Module 16: modules are written one after another). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P27, any engine phase whose dependencies are done.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `CURRICULUM.md`: the rows of Module 8

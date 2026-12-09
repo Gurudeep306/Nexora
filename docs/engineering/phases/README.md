@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **45 phases** (P00–P44). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
+The build is split into **46 phases** (P00–P45). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -66,7 +66,7 @@ The pilot:
 
 Then the modules, one after another (curriculum order):
   P42 Module 15, start from zero (needs P12, P03, P06, P28) ─► P13 Module 2 ─► P14 Modules 0–1 (+P29) ─► P15 Modules 3–5
-  ─► P18 Module 6 (+P17) ─► P20 Modules 7, 11 (+P19) ─► P21 Module 8
+  ─► P18 Module 6 (+P17) ─► P20 Modules 7, 11 (+P19, P43) ─► P45 Module 16 ─► P21 Module 8
   ─► P23 Module 9 (+P22) ─► P24 Module 10 ─► P25 Module 12
   ─► P26 Module 13 (+P11) ─► P32 Module 14 (+P31)
 
@@ -139,7 +139,7 @@ For each module, in curriculum order:
 | [P18](P18-module-6.md) | Module 6: data | P15, P17 | not started | — |
 | [P19](P19-sim.md) | sim: the scale and failure simulator, with Raft | P02 | not started | — |
 | [P20](P20-modules-7-and-11.md) | Modules 7 and 11: speed and scale, system design | P18, P19, P43 | not started | — |
-| [P21](P21-module-8.md) | Module 8: inside the browser | P20 | not started | — |
+| [P21](P21-module-8.md) | Module 8: inside the browser | P20, P45 | not started | — |
 | [P22](P22-git-model.md) | The Git model | P02 | not started | — |
 | [P23](P23-module-9.md) | Module 9: shipping software | P21, P22 | not started | — |
 | [P24](P24-module-10.md) | Module 10: apps on devices | P23 | not started | — |
@@ -163,3 +163,4 @@ For each module, in curriculum order:
 | [P42](P42-module-15-from-zero.md) | Module 15: start from zero (studied first) | P12, P03, P06, P28 | not started | — |
 | [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | not started | — |
 | [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | not started | — |
+| [P45](P45-module-16.md) | Module 16: distributed systems | P20, P19, P43 | not started | — |

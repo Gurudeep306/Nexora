@@ -38,14 +38,14 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `PREMORTEM.md` | "It failed. Why?": eight ways the project could fail, and what the plan does about each |
 | `REVIEW-PERSPECTIVES.md` | The plan inspected from every side (beginner, expert, cheap phone, screen reader, Hindi speaker, teacher, employer, attacker, lawyer, owner paying, builders, search engine, failures, twenty years, wellbeing), what each found and what changed |
 | `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
-| `phases/README.md` | **The 45 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P44-…`), each complete on its own |
+| `phases/README.md` | **The 46 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P45-…`), each complete on its own |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
 
 ## Size of the course
 
-16 modules (Module 15, "Start from zero", is studied first, then 0–14), 135
-lessons, about 25 minutes each with their views and practice: roughly 56
-hours of study, plus the Design Studio and the code design view, open to every learner for good, plus the module detective cases and the
+17 modules (Module 15, "Start from zero", is studied first; Module 16,
+distributed systems, comes after Module 11), 151 lessons, about 25 minutes
+each with their views and practice: roughly 63 hours of study, plus the Design Studio and the code design view, open to every learner for good, plus the module detective cases and the
 system design capstones.
 
 ## What this plan can and cannot promise
