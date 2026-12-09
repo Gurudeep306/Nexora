@@ -15,9 +15,11 @@
   numeric is kept as a JavaScript double in the model (README: where the
   model is simpler than PostgreSQL).
 */
+// verbatim-output: PostgreSQL (its error messages and how EXPLAIN prints expressions)
 import type { OrderItem, Expr, Select } from './parser.ts'
 import type { SqlType, Value } from './storage.ts'
 import { compareNonNull, isInteger, isNumeric, SqlError, hashKey } from './values.ts'
+import { powInt } from '../../core/math.ts'
 
 export type ExprType = SqlType | 'unknown'
 
@@ -285,7 +287,7 @@ function likeRegex(p: string, ci: boolean): RegExp {
     else if (ch === '_') re += '[\\s\\S]'
     else re += ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   }
-  return new RegExp(re + '$', ci ? 'su' : 'su')
+  return new RegExp(re + '$', ci ? 'siu' : 'su')
 }
 
 export function compile(e: Expr, ctx: Ctx): Compiled {
@@ -454,7 +456,7 @@ export function compile(e: Expr, ctx: Ctx): Compiled {
         const v = fa(env)
         const pat = fp(env)
         if (v === null || pat === null) return null
-        return likeRegex(String(pat), e.ci).test(e.ci ? String(v) : String(v)) !== e.not
+        return likeRegex(String(pat), e.ci).test(String(v)) !== e.not
       }, `(${a.text} ${e.not ? '!' : ''}${e.ci ? '~~*' : '~~'} ${p.text})`)
     }
     case 'fn':
@@ -689,7 +691,7 @@ function call(e: Extract<Expr, { k: 'fn' }>, ctx: Ctx): Compiled {
         const v = f(env) as number | null
         if (v === null) return null
         const d = Number(digits(env) ?? 0)
-        const k = 10 ** d
+        const k = powInt(10, d)
         const x = v * k
         let r: number
         if (name === 'floor') r = Math.floor(v)

@@ -9,6 +9,7 @@
   leaves nothing of that statement behind (rows already written by it are
   removed again). BEGIN, COMMIT and ROLLBACK come in stage 2 (P17).
 */
+// verbatim-output: PostgreSQL (command tags, error messages and EXPLAIN as it prints them)
 import { bufferPool, type SqlType, type Tid, type Value } from './storage.ts'
 import { catalog, type Table, type TableColumn } from './catalog.ts'
 import { parse, type Expr, type Statement } from './parser.ts'
@@ -344,7 +345,7 @@ export function database(options: DatabaseOptions = {}) {
     for (const s of stmts) {
       try {
         const r = exec(s)
-        emit({ kind: 'db.result', data: { command: r.command, columns: r.columns.map((c) => c.name), rows: r.rows.length } })
+        emit({ kind: 'db.result', data: { command: r.command, columns: r.columns.map((c) => c.name), rows: r.rows } })
         out.push(r)
       } catch (e) {
         if (e instanceof SqlError) emit({ kind: 'db.error', data: { code: e.code, message: e.message } })

@@ -154,5 +154,15 @@
   "eng.event.fetch.done": "fetch() is done: status {status}",
   "eng.event.cors.preflight": "Preflight for {url}: {cached, select, true {already allowed by a remembered one} other {the browser asks first with OPTIONS}}",
   "eng.event.cors.allow": "CORS lets the page read the answer",
-  "eng.event.cors.block": "CORS blocks the page from reading the answer"
+  "eng.event.cors.block": "CORS blocks the page from reading the answer",
+  "eng.event.db.parse": "The database reads {statements} statement(s)",
+  "eng.event.db.plan": "The planner chooses a plan",
+  "eng.event.db.page.read": "Page {page} of {rel} is read: {hit, select, true {already in memory} other {from disk}}",
+  "eng.event.db.page.write": "Page {page} of {rel} is changed in memory",
+  "eng.event.db.btree.visit": "The index {index} visits node {node} on level {level}",
+  "eng.event.db.btree.split": "Node {node} of {index} is full and splits; node {newNode} takes the upper half",
+  "eng.event.db.btree.merge": "Node {removed} of {index} is under half full and merges into node {kept}",
+  "eng.event.db.btree.root": "{index} has a new root, node {root}",
+  "eng.event.db.result": "{command}",
+  "eng.event.db.error": "Error {code}: {message}"
 }

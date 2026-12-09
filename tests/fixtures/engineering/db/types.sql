@@ -1,0 +1,28 @@
+-- Types, NULLs and the arithmetic edge cases.
+CREATE TABLE n (i integer, g bigint, d double precision, m numeric, t text, f boolean);
+INSERT INTO n VALUES (1, 10000000000, 1.5, 2.25, 'x', true), (-3, -1, -0.5, 0.1, '', false), (NULL, NULL, NULL, NULL, NULL, NULL);
+SELECT i + g, i * d, m * 2, t || 'y', NOT f FROM n ORDER BY i NULLS LAST;
+SELECT i FROM n WHERE f ORDER BY i;
+SELECT i FROM n WHERE f IS NOT TRUE ORDER BY i NULLS FIRST;
+SELECT count(i), count(*), sum(i), avg(i) FROM n;
+SELECT sum(g), max(t), min(t) FROM n;
+SELECT 2147483647 + 1;
+SELECT -2147483648;
+SELECT 2147483647::bigint + 1;
+SELECT '12'::integer + 1, '3.5'::numeric * 2, 'true'::boolean;
+SELECT 5::double precision / 2, 5 / 2, 5::numeric / 2;
+SELECT CAST(2.5 AS integer), CAST(3.5 AS integer), CAST(-2.5 AS integer);
+SELECT i FROM n WHERE i BETWEEN -5 AND 0;
+SELECT i FROM n WHERE i NOT BETWEEN -5 AND 0;
+SELECT coalesce(t, 'none') FROM n ORDER BY 1;
+SELECT greatest(1, 5, 3), least(4, 2, 8);
+SELECT 1 = NULL, NULL IS NULL, NULL AND false, NULL OR true;
+SELECT 1 IS DISTINCT FROM NULL, NULL IS NOT DISTINCT FROM NULL;
+SELECT 'a' < 'b', 'B' < 'a', 'abc' LIKE 'a_c', 'ABC' ILIKE 'a%';
+SELECT i FROM n WHERE t = 1;
+SELECT 'x' + 1;
+INSERT INTO n (i) VALUES ('7');
+INSERT INTO n (i) VALUES (7.6);
+INSERT INTO n (i) VALUES ('seven');
+SELECT i FROM n WHERE i > 5;
+UPDATE n SET i = i * 1000000000 WHERE i = 8;

@@ -90,6 +90,11 @@ export function lintImports(file, text) {
   ('eng.ui.next-step'), kinds, CSS classes and paths never match. A literal
   that is not shown can be marked with a comment on the line before:
   // not-shown: <reason>
+  An engine core that reproduces a real system's own output (NexoraDB prints
+  PostgreSQL's error messages, EXPLAIN lines and command tags, which are
+  never translated) says so once, on a line of its own near the top:
+  // verbatim-output: <the system whose output it reproduces>
+  Only files under engines/<name>/core/ may use it.
 */
 const SHOWN_ATTRS = new Set(['title', 'alt', 'aria-label', 'placeholder', 'label', 'aria-description'])
 const looksLikeWords = (s) => /[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(s) && (/[A-Z]/.test(s) || /[.!?:,;]\s|[.!?]$/.test(s)) && !/^eng\.[a-z]/.test(s)
@@ -107,8 +112,9 @@ export function lintShownText(file, text) {
     }
     return false
   }
+  const verbatim = /\/engines\/[a-z]+\/core\//.test(file.replace(/\\/g, '/')) && /^\/\/[ \t]*verbatim-output:[ \t]*\S/m.test(lines.slice(0, 40).join('\n'))
   const allowed = (node) => {
-    if (forDevelopers(node)) return true
+    if (verbatim || forDevelopers(node)) return true
     const line = posOf(sf, node)
     return /\/\/\s*not-shown\b/.test(lines[line - 2] ?? '') || /\/\/\s*not-shown\b/.test(lines[line - 1] ?? '')
   }

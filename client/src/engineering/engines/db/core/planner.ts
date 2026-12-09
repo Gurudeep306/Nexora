@@ -12,11 +12,13 @@
   order (with both orders tried for two tables), and there is no
   Materialize, Bitmap Scan or parallel plan. README lists the differences.
 */
+// verbatim-output: PostgreSQL (EXPLAIN node names, its lines and error messages)
 import type { Expr, FromItem, Select } from './parser.ts'
 import { compile, deparse, aggregateValues, type AggState, type Column, type Compiled, type Ctx, type Env, type SubPlan, commonType, typeName } from './expr.ts'
 import type { Catalog, Index, Table, TableStats } from './catalog.ts'
 import type { SqlType, Tid, Value } from './storage.ts'
 import { compareForSort, compareNonNull, hashKey, SqlError } from './values.ts'
+import { ln, LN_2 } from '../../core/math.ts'
 
 export const COST = { seqPage: 1, randomPage: 4, cpuTuple: 0.01, cpuIndexTuple: 0.005, cpuOperator: 0.0025 }
 
@@ -380,7 +382,7 @@ function indexScan(rel: RelInfo, idx: Index, filters: Expr[], ctx: Ctx): PlanNod
   // PostgreSQL's index cost, simplified: descend, read the leaf pages holding the matches, then the heap pages
   const leafPages = Math.max(1, idx.tree.pageCount())
   const indexPages = Math.max(1, Math.ceil(condSel * leafPages))
-  const descent = Math.ceil(Math.log2(Math.max(2, n))) * COST.cpuOperator + (idx.tree.height() + 1) * 50 * COST.cpuOperator
+  const descent = Math.ceil(ln(Math.max(2, n)) / LN_2) * COST.cpuOperator + (idx.tree.height() + 1) * 50 * COST.cpuOperator
   const pagesFetched = Math.min(st.pages, (2 * st.pages * tuples) / (2 * st.pages + tuples))
   const maxIO = pagesFetched * COST.randomPage
   const minIO = COST.randomPage + (Math.ceil(condSel * st.pages) - 1) * COST.seqPage
@@ -584,7 +586,7 @@ function hashJoin(type: JoinType, l: Side, r: Side, conds: Expr[], ctx: Ctx, rel
 function sortNode(child: PlanNode, keys: { c: Compiled; desc: boolean; nullsFirst: boolean }[], text: string[], outer: Ctx): PlanNode {
   void outer
   const n = Math.max(2, child.rows)
-  const startup = child.total + 2 * COST.cpuOperator * n * Math.log2(n)
+  const startup = child.total + 2 * COST.cpuOperator * n * (ln(n) / LN_2)
   const node: PlanNode = {
     type: 'Sort',
     label: '',
