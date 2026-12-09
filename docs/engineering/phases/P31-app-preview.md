@@ -1,6 +1,6 @@
 # P31 — App preview and export
 
-**Status:** in progress. **Branch:** `claude/eng-p31-app-preview-<timestamp>`.
+**Status:** done ([Gurudeep306/Nexora#357](https://github.com/Gurudeep306/Nexora/pull/357)). **Branch:** `claude/eng-p31-app-preview-<timestamp>`.
 **Pull request title:** `Engineering P31: App preview and export`.
 
 ## Goal
