@@ -145,7 +145,7 @@ For each module, in curriculum order:
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12, P42 | not started | — |
 | [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29, P11 | not started | — |
 | [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |
-| [P16](P16-nexoradb-1.md) | NexoraDB, stage 1: storage, B+tree, SQL, planner | P02 | not started | — |
+| [P16](P16-nexoradb-1.md) | NexoraDB, stage 1: storage, B+tree, SQL, planner | P02 | in progress (`claude/eng-p16-nexoradb-1-1796818796`) | — |
 | [P17](P17-nexoradb-2.md) | NexoraDB, stage 2: transactions, row versions, isolation | P16 | not started | — |
 | [P18](P18-module-6.md) | Module 6: data | P15, P17 | not started | — |
 | [P19](P19-sim.md) | sim: the scale and failure simulator, with Raft | P02 | not started | — |
