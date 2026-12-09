@@ -175,4 +175,4 @@ For each module, in curriculum order:
 | [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | not started | — |
 | [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | not started | — |
 | [P45](P45-module-16.md) | Module 16: distributed systems | P20, P19, P43 | not started | — |
-| [P46](P46-university-bar.md) | The university bar: coverage map, deeper layer and labs | P02 | in progress | [Gurudeep306/Nexora#360](https://github.com/Gurudeep306/Nexora/pull/360) |
+| [P46](P46-university-bar.md) | The university bar: coverage map, deeper layer and labs | P02 | done (four proposed lessons, 04-09, 04-10, 06-13 and 09-12, wait for the owner) | [Gurudeep306/Nexora#360](https://github.com/Gurudeep306/Nexora/pull/360) |

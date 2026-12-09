@@ -74,6 +74,13 @@ content/engineering/<module>/<lesson>/
   hi.md, …           other languages, added later (same block ids)
   code/<file>.js     the lesson's code (comments in it are message ids, see §5)
   scenes.ts          scripts that drive the views (no prose)
+  deeper.ts          run checks of the Go deeper problems, when any is checked by running
+content/engineering/<module>/lab/
+  lab.json           the module's lab: starter files, visible and hidden test ids, limits
+  en.md              the task and one line per test (blocks "task" and "test <id>")
+  starter/<file>.js  what the learner starts from
+  visible.ts         the visible tests, run in the browser for feedback
+src/engineering/labs/<module>.js   the hidden tests (server code only, RISKS.md R46)
 ```
 
 ### `lesson.json`
@@ -119,9 +126,27 @@ has none, and its schema is `scripts/engineering/lesson.schema.json`).
   "knobs": [                          // what-if knobs (FEATURES.md, B3)
     { "id": "networkDrop", "type": "toggle" },
     { "id": "idempotencyKey", "type": "toggle" }
-  ]
+  ],
+  "deeper": {                         // "Go deeper" (UNIVERSITY.md §2): its text is the "deeper model" block
+    "sources": ["rfc9110-9.2.2"],     // the primary sources to read, from "sources"
+    "problems": [                     // two to four, routine to hard
+      { "id": "p1", "level": "routine", "check": { "type": "choice", "options": ["a", "b"], "answer": "b" },
+        "examples": { "pass": ["b"], "fail": ["a"] } },          // the checker runs the check on these
+      { "id": "p2", "level": "harder", "check": { "type": "run", "engine": "sandbox", "export": "oneOrderPerKey" },
+        "examples": { "pass": ["…"], "fail": ["…"] } },          // a function deeper.ts exports
+      { "id": "p3", "level": "hard" }  // no check: the "deeper p3.model" block is the model answer
+    ]
+  }
 }
 ```
+
+A check is `value` (a number within `tolerance`, or text, case and outer
+spaces ignored), `choice`, or `run` (a function of the lesson's `deeper.ts`,
+given the answer and the engines, that runs them and says whether the answer
+holds). The page, the checker and the server decide through one function
+(`client/src/engineering/lesson/deeper.ts`). Answers are practice: recorded,
+never counted as proof (`CONTRACTS.md` C7). The pilot's layer is the example
+(`lessons/02-http/01-refresh-warning.md`, "Go deeper").
 
 The schema (`scripts/engineering/lesson.schema.json`) allows exactly these
 fields. Step kinds: `question`, `explore`, `predict`, `explain`, `indepth`,
@@ -180,7 +205,12 @@ Block kinds:
 - `indepth <id>`: a folded "In depth" section (the marker of a step with
   kind `indepth`; more may be added freely);
 - `drill <id>` and `drill <id>.model`;
-- `source <id>`: the citation text.
+- `source <id>`: the citation text;
+- `deeper model` (the formal model), `deeper <problem>` (each Go deeper
+  problem), `deeper <problem>.model` (its model answer: required when nothing
+  checks it automatically) and `deeper <problem>.<option>` (a choice);
+- in a lab's `en.md`: `task` and `test <id>` (one line per visible and
+  hidden test).
 
 ## 4. Writing rules (all languages)
 
@@ -270,15 +300,18 @@ Fails the build when any of these is false:
    the stage, so they are the only kinds without a scene.
 13. University bar (`UNIVERSITY.md` §2): every lesson has a `deeper` part
    with its formal model, at least one primary source and two to four
-   problems, each with an automatic check or a model answer; every module
-   has a lab with hidden tests.
+   problems, each with an automatic check or a model answer, and every
+   automatic check passes its `pass` examples and fails its `fail` examples;
+   every module with lessons has a lab (`lab/lab.json`, its starter files,
+   its text, `visible.ts` exporting each visible test, and its hidden tests
+   in `src/engineering/labs/<module>.js`, never under `client/` or
+   `content/`).
 14. Coverage (`UNIVERSITY.md` §3): every unit in
    `content/engineering/coverage.json` names the lessons that teach it or a
    reason it is out of scope, and every lesson it names exists.
 
-Rules 1–12 are enforced from P02 on; rules 13 and 14 join the checker in
-P46, which adds the `deeper` part, the module `lab` and `coverage.json` to the
-format first.
+Rules 1–12 are enforced from P02 on; rules 13 and 14 since P46, which added
+the `deeper` part, the module `lab` and `coverage.json` to the format.
 
 Problems in the shared files (`languages.json`, `rules.json`, the glossary,
 misconceptions, `superseded.json`) and in the interface words (every message

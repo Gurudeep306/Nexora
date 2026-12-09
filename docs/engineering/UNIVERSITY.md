@@ -107,6 +107,10 @@ engines, judged by hidden tests:
 | 13 | A machine-coding problem in 90 minutes, then a change request |
 | 14 | The learner's own product, live on the internet |
 
+Labs are judged on the server against hidden, seeded variants (`RISKS.md`
+R46); the format, the judge and the checker's rule are built (phase P46),
+and each module's phase writes its own lab.
+
 ## 5. How this stays practical
 
 - The deeper layer never blocks the path: a learner can finish a lesson with
