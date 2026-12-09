@@ -453,3 +453,16 @@ literal text. Views follow `CONTRACTS.md` C5.
 | System | `m.system` | Parts and links with live traffic and samples |
 | Project map | `m.filemap` | Files as boxes grouped by layer, import arrows, cross-file calls lighting up in order with their values |
 | Code pane | (React, not Motion) | The code with lines linked to events, both ways |
+
+## 11. The toy machine (Module 15)
+
+A deliberately tiny computer, for learners who have never programmed: 16
+memory cells holding small whole numbers, one place for "the instruction I am
+on", and eight instructions (load, store, add, subtract, jump, jump if zero,
+print, stop). Built in phase P42 as a C2 `Engine` (`CONTRACTS.md`): every step
+emits `machine.step` with the instruction and the cells it read and wrote.
+Numbers wrap at 255 (one byte), so the overflow the learner meets in 15-02 is
+the same one the machine shows. It is a model and says so (`BLUEPRINT.md`
+rule 3): it teaches what a processor and memory do, not any real processor's
+instruction set. Tests: every instruction, wrap-around, an endless loop
+stopped after a step limit, and identical events in every browser.

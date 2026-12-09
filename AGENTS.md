@@ -634,7 +634,7 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   `docs/engineering/`. Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in
-     `docs/engineering/phases/` (P00–P41). Work is done one phase per pull
+     `docs/engineering/phases/` (P00–P42). Work is done one phase per pull
      request, exactly as the phase file says; mark it in the status table in
      `phases/README.md`.
   2. Builds only against the shared shapes in `docs/engineering/CONTRACTS.md`

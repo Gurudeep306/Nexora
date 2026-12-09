@@ -30,6 +30,9 @@ list of questions to memorise.
 
 ## 2. Who it is for
 
+0. **Complete beginners** who have never programmed. They start at Module 15
+   ("Start from zero"): ideas shown running, never syntax. The course is
+   meant to take someone from zero to building and running a real product.
 1. **Students and freshers preparing for software jobs** (the main group).
    They need to answer "how does this work and why" in interviews.
 2. **Working developers** who use frameworks daily without knowing what is

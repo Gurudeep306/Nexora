@@ -60,6 +60,8 @@ report; every "Report a mistake".
 
 - Module 2 complete (P13), with its placement check, module check and
   detective case.
+- Module 15, "Start from zero" (P42): the course's first module, for learners
+  who have never programmed.
 - Modules 0 and 1 complete (P14): the whole path and networks, live.
 - The Project map (P11) and lesson 00-05, "How do a project's files work
   together?".
