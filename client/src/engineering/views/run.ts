@@ -46,6 +46,14 @@ export function stepOf(steps: readonly StepRange[], seq: number): number {
   return i < 0 ? 0 : i
 }
 
+/** The simulated time at the end of a step, in milliseconds (events keep microseconds). */
+export function stepTimeMs(events: readonly EngineEvent[], steps: readonly StepRange[], step: number): number {
+  const r = steps[step]
+  if (!r) return 0
+  const e = events[r.to]
+  return e ? Math.round(e.t / 100) / 10 : 0
+}
+
 /**
  * Finer steps for a view or the gallery: each story step is cut after every
  * event of the given kinds, so a request can be followed stage by stage.
@@ -72,9 +80,60 @@ export function plainValues(data: Readonly<Record<string, unknown>>): Record<str
   return out
 }
 
-/** One event as a sentence in the learner's language (its registered message). */
+/**
+ * A JavaScript value recorded by jsrun (its encoding in engines/jsrun/prelude.ts)
+ * written as code, the way browser developer tools show it: 42, "book",
+ * [1, 2, …], {item, price}, get(), Promise, Error: message. It is code, so it
+ * is never translated.
+ */
+export function shownValue(v: unknown, depth = 0): string {
+  if (v === null) return 'null'
+  if (typeof v === 'string') return JSON.stringify(v.length > 40 ? `${v.slice(0, 39)}…` : v)
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v)
+  if (typeof v !== 'object') return String(v)
+  const o = v as { t?: string; [k: string]: unknown }
+  const list = (xs: string[], more: boolean) => (more ? [...xs, '…'] : xs).join(', ')
+  switch (o.t) {
+    case 'undefined':
+      return 'undefined'
+    case 'hole':
+      return 'empty'
+    case 'number':
+    case 'symbol':
+    case 'date':
+      return String(o.v)
+    case 'bigint':
+      return `${String(o.v)}n`
+    case 'function':
+      return `${String(o.name || 'anonymous')}()`
+    case 'promise':
+      return 'Promise'
+    case 'error':
+      return `${String(o.name)}: ${String(o.message)}`
+    case 'array': {
+      const items = Array.isArray(o.items) ? o.items : []
+      if (depth > 0) return `Array(${Number(o.length ?? items.length)})`
+      return `[${list(items.slice(0, 3).map((x) => shownValue(x, depth + 1)), Number(o.length ?? items.length) > 3)}]`
+    }
+    case 'map':
+      return `Map(${Number(o.size ?? 0)})`
+    case 'set':
+      return `Set(${Number(o.size ?? 0)})`
+    case 'object': {
+      const keys = Object.keys((o.props as Record<string, unknown>) ?? {})
+      if (depth > 0) return keys.length ? '{…}' : '{}'
+      return `{${list(keys.slice(0, 3), Number(o.keys ?? keys.length) > 3)}}`
+    }
+    default:
+      return o.t ? String(o.t) : '{…}'
+  }
+}
+
+/** One event as a sentence in the learner's language (its registered message); its code place gives `file` and `line`, a value its `shown`. */
 export function eventLine(t: Translator, e: EngineEvent): string {
-  return t(`eng.event.${e.kind}`, plainValues(e.data))
+  const extra: Record<string, string | number> = e.at ? { file: e.at.file, line: e.at.line } : {}
+  if ('value' in e.data && !('shown' in e.data)) extra.shown = shownValue(e.data.value)
+  return t(`eng.event.${e.kind}`, { ...extra, ...plainValues(e.data) })
 }
 
 /**

@@ -23,5 +23,10 @@ export {
   RotateCcw,
   Send,
   TriangleAlert,
+  ArrowLeft,
+  CircleHelp,
+  SlidersHorizontal,
+  Columns2,
+  X,
 } from 'lucide-react'
 export type { LucideIcon as IconComponent } from 'lucide-react'

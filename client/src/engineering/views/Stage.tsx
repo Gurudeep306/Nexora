@@ -12,6 +12,10 @@
     the editor or a field (WCAG 2.1.4).
   - Each step is announced politely to screen readers.
   - Showcase mode: full screen, large type, slower steps (VISUALS.md §7.6).
+  - "Why?" (FEATURES.md B1, UX.md §3) opens the Why panel for the selected
+    event (or the step's last one): beside the views on wide screens, a
+    bottom sheet on phones. Its "Show" moves the stage to a cause.
+  - The time scrubber under the step bar moves through the whole run (B2).
 
   Views never call engines (C5): the stage passes them the run's events.
 */
@@ -32,6 +36,9 @@ import { BrowserWindow } from './browser/BrowserWindow.tsx'
 import { stepList as browserSteps } from './browser/state.ts'
 import { CodePane } from './code/CodePane.tsx'
 import { stepList as codeSteps } from './code/lines.ts'
+import { WhyPanel } from './why/WhyPanel.tsx'
+import { Scrubber } from './time/Scrubber.tsx'
+import { CircleHelp } from '../adapters/icons.ts'
 import './views.css'
 
 export type ViewId = 'browser' | 'wire' | 'server' | 'code'
@@ -62,6 +69,10 @@ export interface StageProps {
   layout?: 'phone' | 'normal' | 'wide'
   /** Accessible name of the stage. */
   label?: string
+  /** The event selected on open (the gallery opens on a question). */
+  initialSelected?: number
+  /** Open with the Why panel showing. */
+  initialWhy?: boolean
 }
 
 function useMedia(query: string): boolean {
@@ -86,7 +97,7 @@ function isTyping(el: EventTarget | null): boolean {
 
 const LABEL_ID: Record<Provenance, string> = { Live: 'eng.ui.label.live', Recorded: 'eng.ui.label.recorded', Model: 'eng.ui.label.model' }
 
-export function Stage({ events, steps, views, provenance, lang, files, file, titles, initialStep = 0, onStep, initialShowcase = false, layout, label }: StageProps) {
+export function Stage({ events, steps, views, provenance, lang, files, file, titles, initialStep = 0, onStep, initialShowcase = false, layout, label, initialSelected, initialWhy = false }: StageProps) {
   const t = useMemo(() => translator(lang), [lang])
   const mqPhone = useMedia('(max-width: 639px)')
   const mqWide = useMedia('(min-width: 1024px)')
@@ -97,7 +108,8 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
   const total = steps.length
   const clamp = useCallback((s: number) => Math.max(0, Math.min(Math.max(0, total - 1), s)), [total])
   const [step, setStepState] = useState(() => clamp(initialStep))
-  const [selected, setSelected] = useState<number | undefined>(undefined)
+  const [selected, setSelected] = useState<number | undefined>(initialSelected)
+  const [whyOpen, setWhyOpen] = useState(initialWhy)
   const [speed, setSpeed] = useState<Speed>(1)
   const [replay, setReplay] = useState(0)
   const [showcase, setShowcase] = useState(initialShowcase)
@@ -125,7 +137,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
   )
 
   // Selecting an event from another step moves the story to it ("Show").
-  const select = useCallback(
+  const moveTo = useCallback(
     (seq: number) => {
       setSelected(seq)
       const r = rangeOf(steps, step)
@@ -133,6 +145,37 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
     },
     [steps, step, total, setStep],
   )
+
+  // Why? asks about one event: the one selected when it opened (else the step's last), then whatever the learner
+  // selects in a view or the step list. "Show" in the panel moves the stage but keeps the question.
+  const [asked, setAsked] = useState<number | undefined>(initialWhy ? initialSelected : undefined)
+  const select = useCallback(
+    (seq: number) => {
+      moveTo(seq)
+      setAsked(seq)
+    },
+    [moveTo],
+  )
+  const whySeq = asked !== undefined && events[asked] ? asked : (selected ?? rangeOf(steps, step)?.to)
+  const openWhy = (open: boolean) => {
+    if (open) {
+      const q = selected ?? rangeOf(steps, step)?.to
+      if (q !== undefined) {
+        setSelected(q)
+        setAsked(q)
+      }
+    }
+    setWhyOpen(open)
+  }
+  // "Show" in the Why panel: move to the cause; a code line also brings the Code view forward.
+  const showCause = (seq: number, code: boolean) => {
+    moveTo(seq)
+    // On a phone the sheet covers the stage: close it so the cause can be seen.
+    if (phone) setWhyOpen(false)
+    if (!code || !views.includes('code')) return
+    if (phone) setCodeOpen(true)
+    else if (current !== 'code' && partner !== 'code') setActive('code')
+  }
 
   const showcaseSpeed = showcase ? speed * 0.75 : speed
   const props: ViewProps = { events, steps, step, selected, onSelect: select, lang, reducedMotion }
@@ -214,6 +257,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
   const nameOf = (v: ViewId) => t(`eng.ui.view.${v}`)
   const shown: ViewId[] = partner ? [current, partner].sort((a, b) => tabs.indexOf(a) - tabs.indexOf(b)) : [current]
   const keysId = useId()
+  const whyId = useId()
   const tabIds = useMemo(() => Object.fromEntries(views.map((v) => [v, `${keysId}-${v}`])), [views, keysId])
 
   return (
@@ -249,6 +293,12 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
           ))}
         </div>
         <span className="flex items-center gap-1">
+          {total > 0 && !showcase && (
+            <button type="button" className="ev-btn ev-why-btn" aria-expanded={whyOpen} aria-controls={phone ? undefined : whyId} onClick={() => openWhy(!whyOpen)}>
+              <CircleHelp aria-hidden="true" />
+              {t('eng.ui.why')}
+            </button>
+          )}
           {wide && !showcase && tabs.length > 1 && (
             <button type="button" className="ev-btn ev-split" aria-pressed={split} onClick={() => setSplit(!split)}>
               {t('eng.ui.stage.side-by-side')}
@@ -261,6 +311,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         </span>
       </div>
 
+      <div className="ev-row" data-why={(whyOpen && !phone && !showcase) || undefined}>
       <div className="ev-body" data-split={shown.length > 1 || undefined} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
         {total === 0 ? (
           <p className="ev-empty">{t('eng.ui.stage.empty')}</p>
@@ -272,6 +323,12 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
             </section>
           ))
         )}
+      </div>
+      {whyOpen && !phone && !showcase && whySeq !== undefined && (
+        <div id={whyId} className="ev-why" role="group" aria-labelledby={`${whyId}-h`}>
+          <WhyPanel t={t} events={events} files={files ?? {}} seq={whySeq} onShow={showCause} onClose={() => setWhyOpen(false)} headingId={`${whyId}-h`} />
+        </div>
+      )}
       </div>
 
       <StepBar
@@ -289,6 +346,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         onShowcase={setShowcase}
         onCode={setCodeOpen}
       />
+      <Scrubber t={t} events={events} steps={steps} step={step} title={title} onStep={setStep} />
 
       <details className="ev-steps-box">
         <summary>{t('eng.ui.stage.steps-heading')}</summary>
@@ -303,6 +361,19 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
       <p className="ev-sr" aria-live="polite" aria-atomic="true">
         {announce}
       </p>
+
+      {phone && whySeq !== undefined && (
+        <Sheet open={whyOpen} onOpenChange={setWhyOpen}>
+          <SheetContent side="bottom" className="max-h-[75vh] overflow-y-auto">
+            <SheetHeader>
+              <SheetTitle>{t('eng.ui.why.ask')}</SheetTitle>
+            </SheetHeader>
+            <div className="px-4 pb-4">
+              <WhyPanel t={t} events={events} files={files ?? {}} seq={whySeq} onShow={showCause} onClose={() => setWhyOpen(false)} headingId={`${whyId}-h`} inSheet />
+            </div>
+          </SheetContent>
+        </Sheet>
+      )}
 
       {phone && views.includes('code') && (
         <Sheet open={codeOpen} onOpenChange={setCodeOpen}>

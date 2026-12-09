@@ -69,7 +69,7 @@ export default defineConfig(({ mode }) => ({
     port: 5173,
     // The engineering view gallery reads the recorded runs in
     // tests/fixtures/engineering/events (one source for tests and gallery).
-    fs: { allow: [searchForWorkspaceRoot(process.cwd()), path.resolve(__dirname, '../tests/fixtures/engineering/events')] },
+    fs: { allow: [searchForWorkspaceRoot(process.cwd()), path.resolve(__dirname, '../tests/fixtures/engineering/events'), path.resolve(__dirname, '../content/engineering')] },
     proxy: {
       '/api': { target: 'http://localhost:3000', changeOrigin: true },
       '/auth/github': { target: 'http://localhost:3000', changeOrigin: true },
