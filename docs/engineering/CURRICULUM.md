@@ -266,10 +266,14 @@ use to filter candidates, and the testing every job needs.
 
 Every lesson uses the **change request** (`FEATURES.md`, B11): after the
 learner's design works, the lab adds a new requirement, and the Project map
-shows how many files and lines the change touches.
+shows how many files and lines the change touches. Every lesson is taught in
+the **code design view** (`FEATURES.md` B19): the classes drawn from the
+code, then alive while it runs. Lesson code is TypeScript, run live; the same
+design in Java is shown beside it, because many Indian interviews use Java.
 
 | Id | Question | You see | Interview |
 |---|---|---|---|
+| 13-00 | How do you approach any low-level design problem? | One small problem taken through the method in the code design view: the things and their jobs, how they relate, the interfaces between them, the states they can be in, what may run at the same time, what will change later, and the tests that prove it (Live) | The LLD answering method, explaining a class diagram |
 | 13-01 | What makes code easy or hard to change? | The same feature built two ways, then a change request; the Project map counts what each must touch (Live) | Coupling and cohesion, separation of concerns |
 | 13-02 | What do classes and objects really buy you? | Data and behaviour together vs apart; objects in memory and their links (Live, jsrun) | OOP pillars: encapsulation, abstraction, inheritance, polymorphism |
 | 13-03 | Why do people keep saying SOLID? | Each principle broken, the change request that hurts because of it, then fixed (Live) | SOLID with real reasons |

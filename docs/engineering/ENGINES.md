@@ -400,6 +400,12 @@ map.impact('server/orders.js')                  // what depends on this file, di
 `map.call` (caller, callee, arguments and result, as values), linked by
 `cause` to the engine event that produced them.
 
+**Design level** (phase P44, `FEATURES.md` B19): `map.design()` reads
+classes, interfaces, fields, methods and their relationships (extends,
+implements, has, uses) with their lines, in every language with a grammar;
+jsrun adds the runtime kinds `obj.create`, `obj.field`, `call.enter`,
+`call.exit` and `thread.switch`, so the same diagram comes alive.
+
 **Limits:** calls decided only at runtime (a function chosen from a variable)
 are not in the static map; the live flow shows them when they run, marked as
 "found while running".

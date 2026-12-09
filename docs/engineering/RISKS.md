@@ -802,6 +802,21 @@ site keeps its labels clear in both languages.
 
 <!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
 
+## R45. Low-level design is usually asked in Java, but our live engine runs JavaScript — settled
+
+**Finding.** Low-level design and machine-coding rounds in India are often
+done in Java (or C++ and Python), and they lean on interfaces and types,
+which plain JavaScript lacks. jsrun runs JavaScript only.
+
+**Decision.** Module 13's lesson code is **TypeScript**, so interfaces and
+types are real; its types are stripped before jsrun runs it (spike S12 picks
+the tool). The same design in **Java** is shown beside each lesson's code,
+read by the tree-sitter Java grammar, and the code design view draws both
+from their code, so they visibly have the same shape. Learners' own Java,
+C++ and Python projects are drawn from their code but not run in the
+browser; the view says so. Running them live would need a different engine
+per language, which is out of scope until the course is complete.
+
 ## The spikes of phase P00 (each answers a risk with numbers)
 
 | Spike | Question | Pass | Result (2026-12-08) |
@@ -817,6 +832,7 @@ site keeps its labels clear in both languages.
 | S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers | Budgets set in `UX.md` §7 (R17); today's site frame misses them (R41) |
 | S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` | Recorded in `TECH.md` §4 and §4b; first subsets run (results below); test262 found an instrumentation bug, fixed (R5) |
 | S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded | Part a (outgoing DNS) and part b (Caddy layer 4, wildcard certificate, probes from phones) wait on the owner and the server (`evidence/p00/OWNER-STEPS.md` §4) |
+| S12 | Stripping TypeScript types in the browser before jsrun runs the code: candidate tools (TypeScript's own `transpileModule`, sucrase, esbuild-wasm), their licence, download size, speed on the phone profile, and that line numbers stay the same | One chosen, recorded in `TECH.md` §4, lines preserved | Not yet run (added 2026-12-09 for P44); a session runs it before P44 |
 
 ## Spike results (phase P00, 2026-12-08)
 

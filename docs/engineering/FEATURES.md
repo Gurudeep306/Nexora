@@ -297,6 +297,33 @@ from a design to a running product.
   https://asimpy.readthedocs.io/en/latest/tutorial/13_littles/,
   https://metricgate.com/blogs/queueing-theory-mm1-mmc-models/
 
+### 19. The code design view: low-level design made visible
+
+What the Design Studio (B18) does for whole systems, this does for the code
+inside one part of them. Built in phase P44; Module 13 is taught in it.
+
+- **Drawn from the real code:** classes, interfaces, fields and methods, and
+  how they relate (extends, implements, has, uses), each linked to its line.
+  Never drawn by hand, so it can't disagree with the code.
+- **Alive while it runs:** objects appear beside their class with their
+  field values changing; each method call travels from caller to callee and
+  back; a sequence diagram writes itself line by line as the program runs.
+- **Threads as lanes:** two threads touching the same object at once light
+  up as a race, step by step (lesson 13-07).
+- **Design checks:** a class doing too many jobs, dependency cycles, a class
+  everything depends on that keeps changing, a subclass breaking its
+  parent's promise, long chains through other objects; each names the lesson
+  that explains it.
+- **The change request, visible** (B11): a new requirement lights up every
+  class, method and line it touches, so a good design is seen to touch less.
+- **One zoom from top to bottom:** a system in the Design Studio → one
+  service → its classes in this view → one method → its line in the Code
+  pane → that line running in jsrun. HLD, LLD and code become one picture.
+- **Languages** (`RISKS.md` R45): lessons run live in TypeScript (types
+  stripped before jsrun runs them); a Java version of the same design is
+  shown beside it, and learners' Java, C++ and Python projects are drawn
+  from their code (not run).
+
 ## Part C — Building with AI, correctly
 
 Most code is now written with AI, and most people hand the whole job to it.

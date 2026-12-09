@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **44 phases** (P00–P43). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
+The build is split into **45 phases** (P00–P44). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -51,6 +51,7 @@ After P02 (all in parallel):
                             └─► P31 App preview (needs P04 and P05)
   P16 NexoraDB 1 ─► P17 NexoraDB 2
   P19 sim ─► P43 Design Studio (also needs P06, P07, P28)
+  P44 Code design view (needs P03, P06, P11, P28 and spike S12)
   P22 Git model
   P06 Views (also needs P01, P28) ─► P07 Why and time
                                  ─► P08 Player and site (also needs P28)
@@ -143,7 +144,7 @@ For each module, in curriculum order:
 | [P23](P23-module-9.md) | Module 9: shipping software | P21, P22 | not started | — |
 | [P24](P24-module-10.md) | Module 10: apps on devices | P23 | not started | — |
 | [P25](P25-module-12.md) | Module 12: building with AI, and the AI workbench | P24 | not started | — |
-| [P26](P26-module-13.md) | Module 13: designing and testing code | P25, P11 | not started | — |
+| [P26](P26-module-13.md) | Module 13: designing and testing code | P25, P11, P44 | not started | — |
 | [P32](P32-module-14.md) | Module 14: build anything, from an idea to a running product | P26, P31 | not started | — |
 | [P27](P27-proof-together.md) | Teach it back, the Proof page, and Study together | P12 | not started | — |
 | [P28](P28-design-prototype.md) | Design prototype: the look, approved before it is built | — | done (approved 2026-12-09; student interviews and usability check wait for the owner) | [Gurudeep306/Nexora#346](https://github.com/Gurudeep306/Nexora/pull/346) |
@@ -161,3 +162,4 @@ For each module, in curriculum order:
 | [P41](P41-next-best-step.md) | Your next best step: the adaptive path | P15, P33 | not started | — |
 | [P42](P42-module-15-from-zero.md) | Module 15: start from zero (studied first) | P12, P03, P06, P28 | not started | — |
 | [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | not started | — |
+| [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | not started | — |

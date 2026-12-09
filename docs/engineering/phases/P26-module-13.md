@@ -9,7 +9,7 @@ Write and publish Module 13 to the approved bar, following the module procedure 
 
 ## Before you start
 
-- **Depends on:** P25 (Module 12: building with AI, and the AI workbench), P11 (The Project map). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** P25 (Module 12: building with AI, and the AI workbench), P11 (The Project map), P44 (the code design view; every Module 13 lesson, including 13-00, is taught in it). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P27, any engine phase whose dependencies are done.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `CURRICULUM.md`: the rows of Module 13
