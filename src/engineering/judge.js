@@ -191,7 +191,7 @@ function createJudge({
       const results = await runVariant(entry, job.files, l.limits, variant, hidden.tests, jsrunMod);
       if (results.every((r) => r.pass)) passed++;
       for (const r of results)
-        if (!r.pass && !failures.has(r.test)) failures.set(r.test, { test: r.test, message: typeof r.message === 'string' && /^eng\.ui\.lab\./.test(r.message) ? r.message : 'eng.ui.lab.fail.wrong', ...(cleanValues(r.values) ? { values: cleanValues(r.values) } : {}) });
+        if (!r.pass && !failures.has(r.test)) failures.set(r.test, { test: r.test, message: typeof r.message === 'string' && /^eng\.ui\.lab\.fail\./.test(r.message) ? r.message : 'eng.ui.lab.fail.other', ...(cleanValues(r.values) ? { values: cleanValues(r.values) } : {}) });
     }
     return { state: 'done', score: passed / total, report: { passed, total, failures: [...failures.values()] } };
   }
@@ -223,6 +223,7 @@ function createJudge({
 
   return {
     lab,
+    store,
     /** → { status, body }: 202 queued, 409 busy, 400 unknown module or files over the limits */
     async submit(user, module, files) {
       const found = lab(module);

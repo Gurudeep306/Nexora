@@ -6,7 +6,7 @@
   owner to approve before P06, P08 and P30 build the real pages. The spec
   and screenshots are in docs/engineering/design/README.md. Removed after P30.
 
-  Each screen has its own address (?screen=hub|module|lesson|interview|build|states)
+  Each screen has its own address (?screen=hub|module|lesson|interview|build|states|deeper)
   so it can be reviewed and photographed on its own.
 */
 import { Link, useSearchParams } from 'react-router-dom'
@@ -17,6 +17,7 @@ import { LessonScreen } from './screens/LessonScreen'
 import { InterviewScreen } from './screens/InterviewScreen'
 import { BuildScreen } from './screens/BuildScreen'
 import { StatesScreen } from './screens/StatesScreen'
+import { DeeperScreen } from './screens/DeeperScreen'
 import './prototype.css'
 
 const SCREENS = [
@@ -26,6 +27,7 @@ const SCREENS = [
   { id: 'interview', label: 'Interview practice', render: () => <InterviewScreen /> },
   { id: 'build', label: 'Build', render: () => <BuildScreen /> },
   { id: 'states', label: 'Every state', render: () => <StatesScreen /> },
+  { id: 'deeper', label: 'Go deeper and lab', render: () => <DeeperScreen /> },
 ] as const
 
 export default function EngineeringPrototypePage() {
