@@ -9,7 +9,7 @@ Build the stage and the first views to the visual standard and the approved desi
 
 ## Before you start
 
-- **Depends on:** P01 (Motion readiness), P02 (Foundations: contracts, content format, checker), P28 (Design prototype: the look, approved before it is built). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** spike S2 passed (for the Code pane only), P01 (Motion readiness), P02 (Foundations: contracts, content format, checker), P28 (Design prototype: the look, approved before it is built). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P03, P04, P05, P11, P16, P19, P22.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `VISUALS.md` (all)
@@ -45,6 +45,14 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 4. Browser window view and its panels.
 5. Step lists and phone layouts for each view.
 6. The gallery page entry (used by the lesson studio, P10).
+7. **The illustration set** (`VISUALS.md` §7.2): every part (server, load
+   balancer, cache, database, queue, link, DNS, CDN, storage, browser,
+   phone) drawn in P28's approved style with its insides and at least four
+   states (idle, busy, overloaded, failed), light and dark, crisp at every
+   zoom; the owner approves it in the gallery. Do not redo P28: extend its
+   style.
+8. Code and picture linked both ways (`VISUALS.md` §7.1), and the Code pane
+   closed by default on phones.
 
 ## Tests and checks
 
@@ -55,6 +63,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Done when
 
 - Every view shows every fixture state correctly in the gallery, in light, dark and 360 px.
+- The illustration set is approved by the owner, and no view draws a part as a plain box.
 
 ## Out of scope
 

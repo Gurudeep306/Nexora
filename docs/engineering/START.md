@@ -28,8 +28,10 @@ To a new Claude Code session (or as a Hive task), copy this, changing only
 the phase id:
 
 > Read `docs/engineering/README.md`, `docs/engineering/phases/README.md` and
-> `docs/engineering/phases/P00-evidence.md`. Do phase P00 exactly as its file
-> says. Mark it in progress in the status table in your first pull request.
+> `docs/engineering/phases/P00-evidence.md`. First check the open pull
+> requests: if one already has this phase's title, stop and tell me. Otherwise
+> open a draft pull request at once that marks the phase in progress, then do
+> phase P00 exactly as its file says.
 > Follow `AGENTS.md`. Don't merge; tell me when it's ready for review.
 
 After P00, P01 and P28 are done, the next is P02 (Foundations), then up to

@@ -572,6 +572,26 @@ that it is a teaching reconstruction, simplified where noted.
 
 ---
 
+<!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
+
+## R43. A design simulator's numbers mistaken for real ones — settled
+
+**Risk.** In the Design Studio (`FEATURES.md` B18), learners may read the
+simulator's latencies and costs as what a real system would do, or the
+simulator may be subtly wrong (queueing mistakes are easy to make and hard
+to see). Several free simulators already exist; ours must be clearly better,
+not just another one.
+
+**Decision.** Every result is labelled Model; every block's numbers are
+ranges with cited sources, shown in its panel; the simulator is verified
+against closed-form queueing results and Little's law (`ENGINES.md` §6),
+and Little's law is checked on every learner run (a run that breaks it is
+reported as a bug, never shown as a result); results are shown as
+comparisons (before and after a change) more than as absolute numbers. The
+method's steps are the ones common to published system design guides,
+written in our own words; no other tool's text, diagrams or examples are
+copied.
+
 ## The spikes of phase P00 (each answers a risk with numbers)
 
 | Spike | Question | Pass |

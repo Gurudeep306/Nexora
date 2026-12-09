@@ -338,10 +338,17 @@ const report = s.run({ until: 120_000_000, sampleEveryUs: 100_000 })
 samples (queue length, CPU, hit rate), and failures. The report gives the
 latency percentiles (p50, p95, p99), errors, and what broke first.
 
-**Tests:** queueing results compared with textbook formulas (an M/M/1 queue's
-average wait); Raft safety properties checked over many seeded runs (never two
-leaders in one term; committed entries never lost); the same seed always
-gives the same report.
+**Tests:** queueing results compared with closed-form results over many
+seeds, each with a stated tolerance: M/M/1 mean wait; M/M/c (Erlang C)
+probability of waiting and mean wait; the tail of the wait (for M/M/c, the
+wait of a request that queues is exponential with rate cμ − λ, so p95 and
+p99 are checked too); Little's law (L = λW) checked on every run, including
+learners' runs in the Design Studio; a retry storm reproduces the known
+shape (goodput falling as offered load passes capacity); Raft safety
+properties checked over many seeded runs (never two leaders in one term;
+committed entries never lost); the same seed always gives the same report.
+Every default number a part uses is a range with a cited source
+(`content/engineering/studio/blocks.json`, `RISKS.md` R43).
 
 **Label:** Model.
 
@@ -453,3 +460,16 @@ literal text. Views follow `CONTRACTS.md` C5.
 | System | `m.system` | Parts and links with live traffic and samples |
 | Project map | `m.filemap` | Files as boxes grouped by layer, import arrows, cross-file calls lighting up in order with their values |
 | Code pane | (React, not Motion) | The code with lines linked to events, both ways |
+
+## 11. The toy machine (Module 15)
+
+A deliberately tiny computer, for learners who have never programmed: 16
+memory cells holding small whole numbers, one place for "the instruction I am
+on", and eight instructions (load, store, add, subtract, jump, jump if zero,
+print, stop). Built in phase P42 as a C2 `Engine` (`CONTRACTS.md`): every step
+emits `machine.step` with the instruction and the cells it read and wrote.
+Numbers wrap at 255 (one byte), so the overflow the learner meets in 15-02 is
+the same one the machine shows. It is a model and says so (`BLUEPRINT.md`
+rule 3): it teaches what a processor and memory do, not any real processor's
+instruction set. Tests: every instruction, wrap-around, an endless loop
+stopped after a step limit, and identical events in every browser.
