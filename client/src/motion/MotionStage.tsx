@@ -50,9 +50,13 @@ export interface MotionStageProps {
   /** Largest width to use (the stage is centred). */
   maxWidth?: number
   className?: string
+  /** A block drawn with the selection ring. */
+  selected?: string | null
+  /** Tapping a block picks it (views link it to the same event everywhere). */
+  onPick?: (id: string) => void
 }
 
-export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, className }: MotionStageProps) {
+export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, className, selected, onPick }: MotionStageProps) {
   const reduced = usePrefersReduced()
   const [wrapRef, width] = useWidth<HTMLDivElement>()
   const n = frames.length
@@ -134,7 +138,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
 
   return (
     <div ref={wrapRef} className={`nm nm-embed${className ? ` ${className}` : ''}`} style={{ display: 'flex', justifyContent: 'center', minWidth: 0 }}>
-      {pic && <Stage pic={pic} view={view} label={label} />}
+      {pic && <Stage pic={pic} view={view} label={label} selected={selected} onPick={onPick} />}
     </div>
   )
 }

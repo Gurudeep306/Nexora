@@ -242,6 +242,8 @@
 .nm-caption { fill: var(--nm-faint); font: 500 11.5px var(--nm-mono); }
 .nm-origin { fill: var(--nm-wire); }
 .nm-glow { fill: none; stroke: var(--nm-accent); stroke-width: 2; }
+.nm-select { fill: none; stroke: var(--nm-accent); stroke-width: 2.5; pointer-events: none; }
+.nm-svg[data-pickable] [data-id] { cursor: pointer; }
 
 .nm-block[data-tone='active'] .nm-face { fill: color-mix(in oklab, var(--nm-accent) 20%, var(--nm-block)); stroke: color-mix(in oklab, var(--nm-accent) 60%, transparent); }
 .nm-block[data-tone='active'] .nm-cell-field { fill: color-mix(in oklab, var(--nm-accent) 30%, var(--nm-field)); }

@@ -91,7 +91,7 @@ export interface Pointer {
  * `cell`s whose `caption` is the name and whose `under` says what the value
  * was before this step.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -171,10 +171,23 @@ export interface Structure {
   shade?: { region: string; tone: Tone }[]
   /** sequence: actors (lifelines) and the messages between them, in time units. */
   actors?: string[]
-  messages?: { id: string; from: string; to: string; t0: number; t1: number; label?: string; tone: Tone; lost?: boolean }[]
+  /**
+   * wire: each message is one row (t0 = t1 = its row) with its words on a chip
+   * block (`chip`) riding just above the arrow. A blocked message reaches the
+   * receiver and stops there with a cross (the chip says why).
+   */
+  messages?: { id: string; from: string; to: string; t0: number; t1: number; label?: string; tone: Tone; lost?: boolean; chip?: string; blocked?: boolean }[]
   unit?: string
   /** note: text set between structures (an operator between matrices: ×, =, ⇄). */
   text?: string
+  /**
+   * pipeline: the stages in order are `order`; each request token's place is a
+   * stage id, '@wait' (the line before the first stage) or '@out' (answered).
+   * A token keeps one lane for its whole life, so it only ever slides along it.
+   */
+  place?: Record<string, string>
+  /** pipeline: the words over the line before the first stage and over the answered requests ("Waiting", "Answered"). */
+  ends?: [string, string]
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }

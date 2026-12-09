@@ -255,6 +255,32 @@ export class Motion {
     this.structures.push(s)
     return new HashApi(this, s, buckets)
   }
+
+  /**
+   * The Wire: what travels between actors (browser, server, …), one message
+   * per row, time flowing down, each message's words on a chip above its
+   * arrow. Teaching labels wrap (never cut).
+   */
+  wire(id: string, actors: string[], o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'wire', title: o.title, textMode: 'wrap', actors: [...actors], messages: [] }
+    this.structures.push(s)
+    for (const a of actors) this.addBlock({ id: `${id}:${a}`, of: id, shape: 'cell', group: 'actor', fields: [{ key: 'v', value: a }] })
+    return new WireApi(this, s)
+  }
+
+  /**
+   * The Server: the stages a request passes through, in order, with the
+   * line of waiting requests before them and the answered ones after.
+   * `ends` are the words over those two ("Waiting", "Answered").
+   */
+  pipeline(id: string, stages: string[], o: { title?: string; ends?: [string, string]; ids?: string[] } = {}) {
+    const ids = stages.map((_, i) => o.ids?.[i] ?? `${id}:s${i}`)
+    const s: Structure = { id, kind: 'pipeline', title: o.title, textMode: 'wrap', order: ids, place: {}, ends: o.ends ?? ['', ''] }
+    this.structures.push(s)
+    stages.forEach((name, i) => this.addBlock({ id: ids[i], of: id, shape: 'cell', group: 'stage', fields: [{ key: 'v', value: name }] }))
+    for (let i = 1; i < ids.length; i++) this.link(`${id}>${i}`, ids[i - 1], ids[i], { directed: true })
+    return new PipelineApi(this, s)
+  }
 }
 
 export function motion(opts: MotionOptions) {
@@ -1021,5 +1047,125 @@ export class CircuitApi {
     }
     for (const l of links) l.tone = val[l.from] ? 'active' : 'base'
     return out
+  }
+}
+
+/* -------------------------------------------------------------------- wire */
+
+export interface WireMessage {
+  /** The words on the chip ("POST /orders", "303 See Other"). */
+  text: string
+  /** Colour by meaning: requests stay neutral, responses take their outcome (VISUALS.md §2). */
+  tone?: Tone
+  /** It never arrived: the arrow stops halfway with a cross. */
+  lost?: boolean
+  /** It arrived and was refused: the arrow stops at the receiver with a cross; say why in `text` ("Blocked: CORS"). */
+  blocked?: boolean
+  id?: string
+}
+
+export class WireApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** Send a message from one actor to another on the next row. Returns its id (the chip's id is `${id}:chip`). */
+  send(from: string, to: string, msg: WireMessage) {
+    for (const a of [from, to]) if (!this.s.actors!.includes(a)) throw new Error(`Wire "${this.s.id}" has no actor "${a}"`)
+    const id = msg.id ?? this.m.uid(`${this.s.id}_m`)
+    const row = this.s.messages!.length
+    const tone = msg.tone ?? (msg.blocked ? 'error' : 'base')
+    const chip = `${id}:chip`
+    this.m.addBlock({ id: chip, of: this.s.id, shape: 'cell', group: 'chip', tone, fields: [{ key: 'v', value: msg.text }] })
+    this.s.messages!.push({ id, from, to, t0: row, t1: row, tone, chip, lost: msg.lost, blocked: msg.blocked })
+    return id
+  }
+
+  /** Recolour a message (the current one is 'active'; settle it back to its outcome after). */
+  mark(id: string, tone: Tone) {
+    const msg = this.s.messages!.find((x) => x.id === id)
+    if (!msg) throw new Error(`No message "${id}"`)
+    msg.tone = tone
+    if (msg.chip) this.m.block(msg.chip).tone = tone
+    return this
+  }
+
+  /** The ids of the messages so far, in order. */
+  ids() {
+    return this.s.messages!.map((x) => x.id)
+  }
+}
+
+/* ---------------------------------------------------------------- pipeline */
+
+export class PipelineApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** The id of the i-th stage. */
+  stage(i: number) {
+    const id = this.s.order![i]
+    if (!id) throw new Error(`Pipeline "${this.s.id}" has no stage ${i}`)
+    return id
+  }
+
+  /** A request arrives and waits in line. Returns its token id. */
+  arrive(text: string, o: { id?: string; tone?: Tone } = {}) {
+    const id = o.id ?? this.m.uid(`${this.s.id}_r`)
+    this.m.addBlock({ id, of: this.s.id, shape: 'cell', group: 'token', tone: o.tone ?? 'base', fields: [{ key: 'v', value: text }] })
+    this.s.place![id] = '@wait'
+    return id
+  }
+
+  /** Move a request to a stage (by index or id); the stage it is at shows as busy. */
+  at(token: string, stage: number | string, tone: Tone = 'active') {
+    if (!(token in this.s.place!)) throw new Error(`No request "${token}" in "${this.s.id}"`)
+    const id = typeof stage === 'number' ? this.stage(stage) : stage
+    if (!id || !this.s.order!.includes(id)) throw new Error(`No stage "${id}" in "${this.s.id}"`)
+    this.s.place![token] = id
+    this.m.block(token).tone = tone
+    this.busy()
+    return this
+  }
+
+  /** The request is answered: it leaves the stages, coloured by its outcome. */
+  answer(token: string, tone: Tone = 'done') {
+    if (!(token in this.s.place!)) throw new Error(`No request "${token}" in "${this.s.id}"`)
+    this.s.place![token] = '@out'
+    this.m.block(token).tone = tone
+    this.busy()
+    return this
+  }
+
+  /** The request is gone from the picture (its lane can be used again). */
+  drop(token: string) {
+    delete this.s.place![token]
+    this.m.removeBlock(token)
+    this.busy()
+    return this
+  }
+
+  /** Set a stage's look directly (a failed database, a refusing guard). */
+  mark(stage: number | string, tone: Tone) {
+    this.m.block(typeof stage === 'number' ? this.stage(stage) : stage).tone = tone
+    return this
+  }
+
+  /** Stages with a request in them are busy (the accent); the others rest, unless marked warn or error. */
+  private busy() {
+    const at = new Set(Object.values(this.s.place!))
+    for (const id of this.s.order!) {
+      if (!id) continue
+      const b = this.m.block(id)
+      if (b.tone === 'warn' || b.tone === 'error') continue
+      b.tone = at.has(id) ? 'active' : 'base'
+    }
   }
 }

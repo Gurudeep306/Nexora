@@ -117,7 +117,8 @@ function Cell({ d }: { d: DrawBlock }) {
   const b = d.block
   const f = b.fields[0]
   const corner = b.fields.find((x) => x.key === 'corner')
-  const rx = 10
+  // A wire's chip and a server's request token are pills (VISUALS.md §2).
+  const rx = b.group === 'chip' || b.group === 'token' ? Math.min(17, d.h / 2) : 10
   const was = d.was?.fields[0]
   return (
     <>
@@ -381,15 +382,34 @@ export interface StageProps {
   /** The camera: the union of every frame's bounds, so nothing jumps. */
   view: Rect
   label: string
+  /** A block drawn with the selection ring (the event selected in any view, VISUALS.md §1.5). */
+  selected?: string | null
+  /** Called with a block's id when it is tapped or clicked (the keyboard way in is the view's step list). */
+  onPick?: (id: string) => void
 }
 
-export function Stage({ pic, view, label }: StageProps) {
+export function Stage({ pic, view, label, selected, onPick }: StageProps) {
   const L: FrameLayout = pic.layout
   const pad = 14
   const vb = `${view.x - pad} ${view.y - pad} ${view.w + 2 * pad} ${view.h + 2 * pad}`
   const side = (id: string) => L.blocks[id]?.tagSide ?? 'top'
   return (
-    <svg className="nm-svg" viewBox={vb} style={{ maxWidth: view.w + 2 * pad }} role="img" aria-label={label}>
+    <svg
+      className="nm-svg"
+      viewBox={vb}
+      style={{ maxWidth: view.w + 2 * pad }}
+      role="img"
+      aria-label={label}
+      data-pickable={onPick ? '' : undefined}
+      onClick={
+        onPick
+          ? (e) => {
+              const id = (e.target as Element).closest?.('[data-id]')?.getAttribute('data-id')
+              if (id) onPick(id)
+            }
+          : undefined
+      }
+    >
       {L.trays.map((t) => (
         <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={12} />
       ))}
@@ -427,6 +447,10 @@ export function Stage({ pic, view, label }: StageProps) {
       {pic.blocks.map((d) => (
         <BlockView key={d.id} d={d} side={side(d.id)} capLeft={L.blocks[d.id]?.capLeft} />
       ))}
+      {selected &&
+        pic.blocks
+          .filter((d) => d.id === selected && d.opacity > 0.05)
+          .map((d) => <rect key={`sel-${d.id}`} className="nm-select" x={d.x - 4} y={d.y - 4} width={d.w + 8} height={d.h + 8} rx={d.block.group === 'chip' || d.block.group === 'token' ? Math.min(21, d.h / 2 + 4) : 13} opacity={d.opacity} />)}
       {pic.wires.filter((w) => w.over).map((w) => (
         <WireView key={w.id + (w.drawn < 1 ? '~' : '')} w={w} />
       ))}
