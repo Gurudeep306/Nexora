@@ -188,7 +188,7 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
   const fnName = (n: EsNode, hint?: string) => n.id?.name ?? hint ?? '(anonymous)'
 
   /** A function: entry and exit around its body, the directives kept first. */
-  const fn = (n: EsNode, ctx: Ctx, hint?: string): EsNode => {
+  const fn = (n: EsNode, _ctx: Ctx, hint?: string): EsNode => {
     const name = fnName(n, hint)
     const inner: Ctx = { inWith: false, fnName: name }
     const params = n.params.map((p: EsNode) => visit(p, inner))
