@@ -117,7 +117,7 @@ For each module, in curriculum order:
 
 | Phase | Title | Depends on | Status | Pull request |
 |---|---|---|---|---|
-| [P00](P00-evidence.md) | Evidence: measure before building | — | in progress (`claude/eng-p00-evidence-1796713660`; waiting on the owner for S2, S6's dialogs and S11) | [#343](https://github.com/Gurudeep306/Nexora/pull/343) |
+| [P00](P00-evidence.md) | Evidence: measure before building | — | done (S2, S6's dialogs and S11 still wait for the owner's phone and server; they gate P06, P12 and P29) | [#343](https://github.com/Gurudeep306/Nexora/pull/343) |
 | [P01](P01-motion-readiness.md) | Motion readiness | — | not started | — |
 | [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 (merged; S2, S6, S11 may still wait) | not started | — |
 | [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | not started | — |
