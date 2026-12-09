@@ -9,7 +9,7 @@ Build the stage and the first views to the visual standard and the approved desi
 
 ## Before you start
 
-- **Depends on:** P01 (Motion readiness), P02 (Foundations: contracts, content format, checker), P28 (Design prototype: the look, approved before it is built). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** spike S2 passed (for the Code pane only), P01 (Motion readiness), P02 (Foundations: contracts, content format, checker), P28 (Design prototype: the look, approved before it is built). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P03, P04, P05, P11, P16, P19, P22.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `VISUALS.md` (all)

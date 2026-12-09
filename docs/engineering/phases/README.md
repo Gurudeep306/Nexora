@@ -41,7 +41,8 @@ site working.
 Start at once, in parallel:
   P00 Evidence      P01 Motion readiness      P28 Design prototype (owner approves)
 
-After P00:
+After P00 is merged (S2, S6 and S11 may still wait for the owner; they gate
+P06's Code pane, P12's wording and P29 instead):
   P02 Foundations
 
 After P02 (all in parallel):
@@ -118,7 +119,7 @@ For each module, in curriculum order:
 |---|---|---|---|---|
 | [P00](P00-evidence.md) | Evidence: measure before building | — | not started | — |
 | [P01](P01-motion-readiness.md) | Motion readiness | — | not started | — |
-| [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 | not started | — |
+| [P02](P02-foundations.md) | Foundations: contracts, content format, checker | P00 (merged; S2, S6, S11 may still wait) | not started | — |
 | [P03](P03-jsrun.md) | jsrun: JavaScript with every step recorded | P02 | not started | — |
 | [P04](P04-sandbox.md) | Sandbox: the server framework, in the browser and in Node | P02, P03 | not started | — |
 | [P05](P05-browser-model.md) | Nexora Browser and the lab server base | P02 | not started | — |

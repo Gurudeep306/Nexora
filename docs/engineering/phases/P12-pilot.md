@@ -9,7 +9,7 @@ Build lesson 02-01 to the full standard and have the owner approve the bar for e
 
 ## Before you start
 
-- **Depends on:** P03 (jsrun: JavaScript with every step recorded), P04 (Sandbox: the server framework, in the browser and in Node), P05 (Nexora Browser and the lab server base), P06 (The views kit: stage, step bar, Code pane, Wire, Server, Browser window), P07 (The Why chain, time travel, two worlds and knobs), P08 (The lesson player, progress API and the course on the site), P09 ("Ask about this" and voice), P10 (The quality rig and the lesson studio), P29 (Live probes: your own connection). Check their status in `phases/README.md`; do not start until each is done.
+- **Depends on:** spike S6 done (the pilot's wording matches each browser), P03 (jsrun: JavaScript with every step recorded), P04 (Sandbox: the server framework, in the browser and in Node), P05 (Nexora Browser and the lab server base), P06 (The views kit: stage, step bar, Code pane, Wire, Server, Browser window), P07 (The Why chain, time travel, two worlds and knobs), P08 (The lesson player, progress API and the course on the site), P09 ("Ask about this" and voice), P10 (The quality rig and the lesson studio), P29 (Live probes: your own connection). Check their status in `phases/README.md`; do not start until each is done.
 - **Can run at the same time as:** P11, P16, P19, P22, P30.
 - **Read first:** `README.md`, `phases/README.md`, and:
   - `lessons/02-http/01-refresh-warning.md` (all)
