@@ -1,6 +1,6 @@
 # P02 — Foundations: contracts, content format, checker
 
-**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p02-foundations-<timestamp>`.
+**Status:** in progress. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p02-foundations-<timestamp>`.
 **Pull request title:** `Engineering P02: Foundations: contracts, content format, checker`.
 
 ## Goal
