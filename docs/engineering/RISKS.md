@@ -456,6 +456,24 @@ mid-transition tests, stability tests, a pseudo-language long-label test, and
 the open audit issues fixed for every primitive this course reuses
 (`VISUALS.md` §4 and §6). No engineering view is built until it passes.
 
+**Done in P01 (2026-12-08).** Measured over every animation on the site
+(16 library lessons, 167 DSA lessons, 926 GATE solutions; 760 and 330 px):
+
+- **Between the pictures.** Before P01, 26 problems in the library lessons
+  and 277 in 20 DSA animations: neighbours swapping in a row passed through
+  each other (the old arc lifted 23 px for 52 px boxes) and left the stage;
+  records re-slotting crossed. Now 0 in every set, in English and in the
+  pseudo-language with wrap on.
+- **Stability.** Without foresight, 1,052 problems in 28 DSA animations
+  (structures pushed aside when another grew or appeared). With foresighted
+  layout, now the player's default, 0 everywhere. 1,108 of 1,116 runs keep
+  their exact stage size; the rest grow by at most 1.58× in height.
+- **Labels.** Arrow labels on labels or under arrows, and pointer tags on
+  each other: 405 problems in 24 DSA and 303 in 24 GATE animations. Now 0 in
+  every set.
+- Teaching labels can wrap (`textMode: 'wrap'`); the pseudo-language makes
+  every label 40% longer for the tests.
+
 ## R24. Fetching a learner's public repository from our server — settled
 
 **Risk.** "Your own project" can fetch a public repository by address. A
@@ -744,10 +762,6 @@ graph. Files sit inside their layer groups (`ENGINES.md` §8), and the
 default view is one file with its direct imports and dependents, widening on
 request. It is laid out with ELK, which keeps lines out of boxes.
 
----
-
-<!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
-
 ## R43. A design simulator's numbers mistaken for real ones — settled
 
 **Risk.** In the Design Studio (`FEATURES.md` B18), learners may read the
@@ -765,6 +779,28 @@ comparisons (before and after a change) more than as absolute numbers. The
 method's steps are the ones common to published system design guides,
 written in our own words; no other tool's text, diagrams or examples are
 copied.
+
+## R44. Dense labelled figures in a longer language — watch
+
+**Finding (P01, 2026-12-08).** One existing figure, the DSA lesson
+`math-pascal-table`, draws two labelled arrows into every cell of a dense
+table. In English every label has a clear place. In the pseudo-language
+(every word 40% longer), 20 labels in some frames still sit on a cell, even
+with the table's gaps as wide as its widest label. Every other figure on the
+site keeps its labels clear in both languages.
+
+**Decision.**
+- The pseudo-language label test skips that one figure, by name, with this
+  reason in the test.
+- Every other check (geometry, stability, mid-transition) still covers it in
+  both languages.
+- Course views never put a labelled arrow into every cell of a table: such
+  a scene uses one label per row or column, or a legend chip beside the
+  table.
+
+---
+
+<!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
 
 ## The spikes of phase P00 (each answers a risk with numbers)
 

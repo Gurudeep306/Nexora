@@ -111,6 +111,8 @@ export interface Structure {
   kind: StructureKind
   /** Shown above the structure ("Stack", "A[ ]"). */
   title?: string
+  /** How values that are too long for their box are shown: `fit` (the default) shrinks to 12 px, then trims with an ellipsis; `wrap` breaks them at word boundaries and the box grows, so a label is always whole (teaching labels, translations). */
+  textMode?: 'fit' | 'wrap'
   /** list: the first block. tree: the root. */
   root?: string | null
   /** array/stack/queue/hash: block ids in slot order (null = empty slot). */
