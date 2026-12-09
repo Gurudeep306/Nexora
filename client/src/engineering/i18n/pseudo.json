@@ -194,5 +194,18 @@
   "eng.event.raft.dropped": "Ñö ļéåđéŕ îš ŕéåçĥåƀļé: ţĥé çöɱɱåñđ îš ñöţ åççéþţéđ ļö ŕéɱ îþšûɱ đöļ šîţ",
   "eng.event.raft.down": "Ñöđé {node} çŕåšĥéš ļö ŕéɱ",
   "eng.event.raft.up": "Ñöđé {node} ŕéšţåŕţš ŵîţĥ îţš ţéŕɱ, ṽöţé åñđ ļöĝ ƒŕöɱ đîšķ ļö ŕéɱ îþšûɱ đöļ šîţ",
-  "eng.event.raft.report": "Ţĥé ŕûñ éñđš: {committed} éñţŕîéš çöɱɱîţţéđ ļö ŕéɱ îþšûɱ"
+  "eng.event.raft.report": "Ţĥé ŕûñ éñđš: {committed} éñţŕîéš çöɱɱîţţéđ ļö ŕéɱ îþšûɱ",
+  "eng.event.git.object": "Å {type} öƀĵéçţ îš šţöŕéđ åš {id} ļö ŕéɱ îþšûɱ",
+  "eng.event.git.ref": "{ref} ñöŵ þöîñţš ţö {to} ļö ŕéɱ",
+  "eng.event.git.head": "ĤÉÅĐ ñöŵ þöîñţš ţö {to} ļö ŕéɱ îþšûɱ",
+  "eng.event.git.write": "{path} îš çĥåñĝéđ îñ ţĥé ŵöŕķîñĝ ţŕéé ļö ŕéɱ îþšûɱ",
+  "eng.event.git.remove": "{path} îš đéļéţéđ ƒŕöɱ ţĥé ŵöŕķîñĝ ţŕéé ļö ŕéɱ îþšûɱ đöļ",
+  "eng.event.git.add": "Ţĥé çĥåñĝéš åŕé åđđéđ ţö ţĥé îñđéẋ ļö ŕéɱ îþšûɱ đöļ",
+  "eng.event.git.commit": "Çöɱɱîţ {id} îš ɱåđé ļö ŕéɱ",
+  "eng.event.git.checkout": "Ţĥé ŵöŕķîñĝ ţŕéé ñöŵ šĥöŵš {target} ļö ŕéɱ îþšûɱ",
+  "eng.event.git.merge": "Ṁéŕĝîñĝ {theirs}: {kind,select,fastForward{å ƒåšţ-ƒöŕŵåŕđ ļö ŕéɱ} merge{å ɱéŕĝé çöɱɱîţ ļö ŕéɱ} other{šţöþþéđ öñ çöñƒļîçţš ļö ŕéɱ îþšûɱ} upToDate{åļŕéåđý ûþ ţö đåţé ļö ŕéɱ îþšûɱ}} ļö ŕéɱ",
+  "eng.event.git.conflict": "{path} ĥåš å çöñƒļîçţ ļö ŕéɱ",
+  "eng.event.git.rebase": "{done,select,other{Ţĥé ŕéƀåšé šţöþþéđ öñ å çöñƒļîçţ ļö ŕéɱ îþšûɱ} true{Ţĥé ŕéƀåšé ĥåš ƒîñîšĥéđ ļö ŕéɱ îþšûɱ}}",
+  "eng.event.git.abort": "Ţĥé {operation} îš åƀåñđöñéđ; éṽéŕýţĥîñĝ îš åš îţ ŵåš ƀéƒöŕé ļö ŕéɱ îþšûɱ đöļ šîţ",
+  "eng.event.git.error": "Ĝîţ ŕéƒûšéš: {code} ļö ŕéɱ"
 }

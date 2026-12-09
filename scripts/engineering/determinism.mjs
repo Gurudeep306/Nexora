@@ -3,7 +3,9 @@
 // seeds of the fixture engine (tests/fixtures/engineering/fixture-engine.ts)
 // run in Node and in Chromium, Firefox and WebKit through Playwright, and
 // every run's canonical event log (RFC 8785) must be byte-identical to Node's.
-// Each engine's phase adds its own records here as it is built.
+// Each engine's phase adds its own records here as it is built. Real engines
+// run a record's actions in start(), so they are run with engine.replay(record);
+// runRecord (start, then act each action) is for the fixture engine only.
 //
 //   node scripts/engineering/determinism.mjs                   the browsers installed here
 //   node scripts/engineering/determinism.mjs --require-all     fail unless all three ran (CI)
@@ -31,6 +33,9 @@ function buildBundle(outDir) {
     // the simulator (P19): same seed, same report in every browser
     'tests/fixtures/engineering/sim-records.ts',
     ...readdirSync(join(ROOT, 'client/src/engineering/engines/sim/core')).map((f) => `client/src/engineering/engines/sim/core/${f}`),
+    // the Git model (P22): same commands, same object ids in every browser
+    'tests/fixtures/engineering/git-records.ts',
+    ...readdirSync(join(ROOT, 'client/src/engineering/engines/git/core')).map((f) => `client/src/engineering/engines/git/core/${f}`),
   ]
   for (const f of files) {
     const src = readFileSync(join(ROOT, f), 'utf8')
@@ -50,9 +55,12 @@ import { runRecord } from './client/src/engineering/engines/core/replay.js'
 import { canonical } from './client/src/engineering/engines/core/canonical.js'
 import { simEngine } from './client/src/engineering/engines/sim/core/engine.js'
 import { SIM_RECORDS } from './tests/fixtures/engineering/sim-records.js'
+import { gitEngine } from './client/src/engineering/engines/git/core/engine.js'
+import { GIT_RECORDS } from './tests/fixtures/engineering/git-records.js'
 const out = []
 for (const record of FIXTURE_RECORDS) out.push(canonical(await runRecord(fixtureEngine(), record)))
-for (const record of SIM_RECORDS) out.push(canonical(await runRecord(simEngine(), record)))
+for (const record of SIM_RECORDS) out.push(canonical(await simEngine().replay(record)))
+for (const record of GIT_RECORDS) out.push(canonical(await gitEngine().replay(record)))
 window.__result = out
 </script>`
 
@@ -62,9 +70,12 @@ async function nodeRuns() {
   const { canonical } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/core/canonical.ts')).href)
   const { simEngine } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/sim/core/engine.ts')).href)
   const { SIM_RECORDS } = await import(pathToFileURL(join(ROOT, 'tests/fixtures/engineering/sim-records.ts')).href)
+  const { gitEngine } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/git/core/engine.ts')).href)
+  const { GIT_RECORDS } = await import(pathToFileURL(join(ROOT, 'tests/fixtures/engineering/git-records.ts')).href)
   const out = []
   for (const record of FIXTURE_RECORDS) out.push(canonical(await runRecord(fixtureEngine(), record)))
-  for (const record of SIM_RECORDS) out.push(canonical(await runRecord(simEngine(), record)))
+  for (const record of SIM_RECORDS) out.push(canonical(await simEngine().replay(record)))
+  for (const record of GIT_RECORDS) out.push(canonical(await gitEngine().replay(record)))
   return out
 }
 
