@@ -23,6 +23,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
 | `IDEAS.md` | Every new idea, scored on value, novelty, fit, cost and risk; which were promoted into the plan and why the rest were not |
 | `VALUE.md` | Why it is worth building: the problem in numbers, the ideas that make it valuable and hard to copy (replayable proof, seeded variants, the grounded interview simulator, readiness by role, the classroom, the growing library), how outcomes are measured, honest options for sustaining it |
+| `UNIVERSITY.md` | **The university bar**: the curriculum standard (CS2023) and a benchmark university course for every module, three layers in every lesson (see it, understand it, go deeper), the coverage map and a lab in every module |
 | `PEDAGOGY.md` | The learning research behind the lesson design, and what each finding requires of every lesson |
 | `VISUALS.md` | The visual standard: research-based principles, one visual grammar for every view, motion, text, craft, and the seven ways we prove every frame is right |
 | `PRESENTATION.md` | How the course appears on the site: everything alive, the hub and its live panel, try before signing up, every page's purpose, and how the interface is proved outstanding |
@@ -38,7 +39,7 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 | `PREMORTEM.md` | "It failed. Why?": eight ways the project could fail, and what the plan does about each |
 | `REVIEW-PERSPECTIVES.md` | The plan inspected from every side (beginner, expert, cheap phone, screen reader, Hindi speaker, teacher, employer, attacker, lawyer, owner paying, builders, search engine, failures, twenty years, wellbeing), what each found and what changed |
 | `BUILD-PLAN.md` | How the build is organised and the rules for every pull request |
-| `phases/README.md` | **The 46 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P45-…`), each complete on its own |
+| `phases/README.md` | **The 47 phases**: what can run in parallel, the module procedure, and the status of each phase; one file per phase (`phases/P00-…` to `phases/P46-…`), each complete on its own |
 | `lessons/02-http/01-refresh-warning.md` | The pilot lesson, written in full: the bar every lesson must reach |
 
 ## Size of the course

@@ -1,6 +1,6 @@
 # Nexora Engineering — the phases
 
-The build is split into **46 phases** (P00–P45). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
+The build is split into **47 phases** (P00–P46). What ships when is decided by `RELEASES.md`. Each phase is a self-contained package
 of work: one file says its goal, what it depends on, what it may run beside,
 what to read, the contracts it provides and uses, the exact files, the steps,
 the tests and when it is done. **Any session or agent can pick up any phase
@@ -60,8 +60,11 @@ After P02 (all in parallel):
                                  ─► P11 Project map
   P30 Hub and presentation (needs P08, P28, P29)
 
+After P02, also:
+  P46 The university bar (coverage map, "Go deeper", labs)
+
 The pilot:
-  P12 Pilot (needs P03–P10 and P29), approved by the owner; then 00-01,
+  P12 Pilot (needs P03–P10, P29 and P46), approved by the owner; then 00-01,
   02-02 and 02-03 for Release 1
 
 Then the modules, one after another (curriculum order):
@@ -104,7 +107,12 @@ For each module, in curriculum order:
    - the **detective case**: the broken system, its symptoms, logs and
      graphs, the cause, the fix, and the test that catches it;
    - the **Constructing** task (`PEDAGOGY.md` §1): what the learner builds
-     themselves in this module.
+     themselves in this module, and the module's **lab** (`UNIVERSITY.md`
+     §4) with its hidden tests;
+   - per lesson, its **Go deeper** layer (`UNIVERSITY.md` §2): the formal
+     model, the primary source and the problems;
+   - which units of `content/engineering/coverage.json` the module covers,
+     checked against its benchmark course (`UNIVERSITY.md` §1).
    The owner or a reviewer from a different model family approves the
    outline before any lesson is written.
 2. **Any new view or engine feature** the outline needs is built first, to
@@ -130,7 +138,7 @@ For each module, in curriculum order:
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | not started | — |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | not started | — |
 | [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |
-| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29 | not started | — |
+| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | not started | — |
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12, P42 | not started | — |
 | [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29, P11 | not started | — |
 | [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |
@@ -164,3 +172,4 @@ For each module, in curriculum order:
 | [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | not started | — |
 | [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | not started | — |
 | [P45](P45-module-16.md) | Module 16: distributed systems | P20, P19, P43 | not started | — |
+| [P46](P46-university-bar.md) | The university bar: coverage map, deeper layer and labs | P02 | not started | — |
