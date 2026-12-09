@@ -93,6 +93,9 @@ The shop's pages: small functions that turn data into the HTML you see.
 @@ file catalog.js
 The items the shop sells and their prices.
 
+@@ title
+Why does refreshing a payment page warn you?
+
 @@ question
 You pay for something online. The "Thank you" page loads. You press refresh,
 and the browser stops you: "Confirm form resubmission: the page that you're
