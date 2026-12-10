@@ -138,7 +138,7 @@ For each module, in curriculum order:
 | [P06](P06-views.md) | The views kit: stage, step bar, Code pane, Wire, Server, Browser window | P01, P02, P28 | done (the illustrations and the first diagram of each kind wait for the owner's approval in the gallery; spike S2 still waits for the owner's phone) | [Gurudeep306/Nexora#358](https://github.com/Gurudeep306/Nexora/pull/358) |
 | [P07](P07-why-time.md) | The Why chain, time travel, two worlds and knobs | P06 | done | [Gurudeep306/Nexora#362](https://github.com/Gurudeep306/Nexora/pull/362) |
 | [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06, P28 | done | [Gurudeep306/Nexora#366](https://github.com/Gurudeep306/Nexora/pull/366) |
-| [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | not started | — |
+| [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | done | [Gurudeep306/Nexora#368](https://github.com/Gurudeep306/Nexora/pull/368) |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | not started | — |
 | [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |
 | [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | not started | — |

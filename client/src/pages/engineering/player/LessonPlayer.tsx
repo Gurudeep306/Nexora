@@ -250,7 +250,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
           {stageOpen ? t('eng.ui.stage.hide') : t('eng.ui.stage.show')}
         </Button>
       </div>
-      {stageOpen && <LessonStage t={t} lang={lang} bundle={bundle} sceneName={sceneStep.scene} waiting={sceneStep.kind === 'predict' && !answered(sceneStep)} play={play} label={`${t('eng.ui.stage.title')}: ${names[sceneStep.id]}`} />}
+      {stageOpen && <LessonStage t={t} lang={lang} bundle={bundle} sceneName={sceneStep.scene} waiting={sceneStep.kind === 'predict' && !answered(sceneStep)} play={play} label={`${t('eng.ui.stage.title')}: ${names[sceneStep.id]}`} guru={preview ? 'preview' : canChoose ? 'yes' : 'sign-in'} />}
     </section>
   ) : null
 

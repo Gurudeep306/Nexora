@@ -641,7 +641,11 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   "coming soon" until P12 publishes; staff see the fixture lesson at
   `/engineering-preview`), the progress API (`src/routes/engineering.js`, done
   only when earned: every prediction, AI check, the check and one drill), and
-  its place in Courses ("Nexora Engineering"), Explore and search. Any agent
+  its place in Courses ("Nexora Engineering"), Explore and search, and
+  "Ask about this" under the stage (answers from the engine record first, then
+  Guru on free models with a Leak Guard and a daily share,
+  `POST /api/engineering/ask`; stage controls are voice actions, and a spoken
+  question goes to the stage on screen, `voice/ask/active.ts`). Any agent
   working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in

@@ -1588,6 +1588,13 @@ async function initEngineeringTables() {
       at INTEGER NOT NULL
     )`],
     [`CREATE INDEX IF NOT EXISTS idx_eng_placement_user ON eng_placement(user_id, module)`],
+    // "Ask about this" (P09): only a count per learner per day, never the question.
+    [`CREATE TABLE IF NOT EXISTS eng_ask (
+      user_id TEXT NOT NULL,
+      day TEXT NOT NULL,
+      n INTEGER NOT NULL,
+      PRIMARY KEY (user_id, day)
+    )`],
   ]);
 }
 

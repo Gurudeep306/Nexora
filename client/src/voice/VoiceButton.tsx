@@ -21,6 +21,7 @@ import type { VoiceAction } from './actions/types'
 import { listenOnce, useVoiceSupport, type Heard, type ListenHandle, type SpeechError } from './speech'
 import { useVoicePrefs, type VoicePrefs } from './prefs'
 import { activeScene, type SceneHandle } from './scene/active'
+import { activeAsker } from './ask/active'
 import { parseScene, type SceneCommand } from './scene/parse'
 import { resolveScene } from './scene/resolve'
 import { activeCode, type CodeHandle } from './code/active'
@@ -235,6 +236,16 @@ export function VoiceButton({ layer }: { layer?: 'top' } = {}) {
   const askGuru = useCallback(
     async (heard: string) => {
       setPhase({ kind: 'thinking', heard })
+      // A page that answers questions about its own screen (an Engineering lesson's stage) answers first.
+      const asker = activeAsker()
+      if (asker) {
+        const said = await asker.ask(heard).catch(() => null)
+        if (said) {
+          setPhase({ kind: 'scene', heard, title: asker.title, say: said })
+          if (prefs.speak) speak(said, prefs.lang)
+          return hideSoon(14000)
+        }
+      }
       const full = pageContext()
       const page = shareContext ? full : { path: full.path }
       const item = String(page.gateQuestionId || page.problemId || page.path || '')
@@ -275,7 +286,7 @@ export function VoiceButton({ layer }: { layer?: 'top' } = {}) {
         if (getTalk().on) sayThenListen(prefs.lang === 'hi-IN' ? 'माफ़ करना, अभी जवाब नहीं दे पाया। फिर से बोलो?' : 'Sorry, I couldn’t answer that just now. Say it again?')
       }
     },
-    [pageContext, shareContext, prefs.lang, prefs.speak, prefs.teacher, prefs.teacherNames, prefs.brain, sayThenListen, viaTeacher],
+    [pageContext, shareContext, prefs.lang, prefs.speak, prefs.teacher, prefs.teacherNames, prefs.brain, sayThenListen, viaTeacher, hideSoon],
   )
 
   /** Would acting on this text change something (an edit, Build mode, an action that isn't just looking)? */

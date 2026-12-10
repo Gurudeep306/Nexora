@@ -524,10 +524,12 @@ are named only as facts about the field, never as requirements.
 The course uses what the site already has, so it feels like one product:
 
 - **Voice** (`AGENTS.md`, Voice and the Action Graph): every lesson control is
-  a voice action through `useVoiceAction` ("next step", "why", "show the
-  server", "go to the redirect", "turn the network drop on"). Spoken questions
-  about the stage are answered from the engine's record, like Scene Voice,
-  before any AI is used.
+  a voice action through `useVoiceAction` ("next step", "previous", "first
+  step", "why", "replay", "show the server"; built in P09). Jumping to a named
+  event ("go to the redirect") and knobs by voice ("turn the network drop
+  on") come with the knobs' own phases. Spoken questions about the stage are
+  answered from the engine's record, like Scene Voice, before any AI is used
+  ("Ask about this", P09).
 - **The virtual teacher** can narrate a lesson's steps on request, using the
   lesson's own text (never inventing).
 - **Live rooms**: "Study together" shares one lesson stage in a Live room;

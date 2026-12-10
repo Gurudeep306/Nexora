@@ -1,6 +1,6 @@
 # P09 — "Ask about this" and voice
 
-**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p09-ask-voice-<timestamp>`.
+**Status:** done. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p09-ask-voice-<timestamp>`.
 **Pull request title:** `Engineering P09: "Ask about this" and voice`.
 
 ## Goal
@@ -32,9 +32,11 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 ## Files
 
-- `client/src/engineering/ask/`, `lesson/voice.ts`
-- `src/routes/engineering.js` (ask)
-- `tests/engineering-ask*.test.js`
+- `client/src/engineering/ask/`, `client/src/engineering/lesson/voice.ts`
+- `client/src/pages/engineering/player/StageAsk.tsx`, `client/src/pages/engineering/player/stageVoice.ts`
+- `client/src/voice/ask/active.ts` (a spoken question reaches the stage on screen)
+- `src/engineering/ask.js`, `src/routes/engineering.js` (ask)
+- `tests/engineering-ask.test.js`, `tests/engineering-voice.test.js`
 
 ## Steps
 

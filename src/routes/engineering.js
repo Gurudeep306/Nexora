@@ -37,6 +37,7 @@ const { pathToFileURL } = require('node:url');
 const { run, get, all, runBatch } = require('../db');
 const { requireAuthenticatedUser } = require('../middleware/auth');
 const { createJudge } = require('../engineering/judge');
+const ask = require('../engineering/ask');
 
 const ROOT = path.join(__dirname, '..', '..');
 const MAX_ANSWER_BYTES = 20 * 1024;
@@ -102,7 +103,7 @@ let rulesPromise = null;
 const lessonRules = () => (rulesPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/lesson/rules.ts')).href));
 
 /** The tables that hold a learner's Engineering data, for export and delete. */
-const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper'];
+const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper', 'eng_ask'];
 /** Columns never given back: a lab's seed picks its hidden variants (RISKS.md R46). */
 const HIDDEN_COLUMNS = { eng_labs: ['seed'] };
 /** Columns stored as JSON text, given back as JSON. */
@@ -168,6 +169,8 @@ function createEngineeringRouter({
   contentDir = process.env.NODE_ENV === 'test' && process.env.ENG_CONTENT_DIR ? process.env.ENG_CONTENT_DIR : path.join(ROOT, 'content', 'engineering'),
   labsDir = process.env.NODE_ENV === 'test' && process.env.ENG_LABS_DIR ? process.env.ENG_LABS_DIR : path.join(ROOT, 'src', 'engineering', 'labs'),
   judge,
+  /** The free providers "Ask about this" may use; Guru's free chain by default (tests pass a fake). */
+  askProviders = () => require('../voice/guru').chain(),
 } = {}) {
   const router = express.Router();
   const auth = requireAuthenticatedUser;
@@ -328,6 +331,37 @@ function createEngineeringRouter({
     res.set('Cache-Control', 'no-store');
     res.set('Content-Disposition', 'attachment; filename="nexora-engineering.json"');
     res.json(out);
+  }));
+
+  // "Ask about this" (P09): the record answers on the page first; this is Guru, on free providers, with the guards in engineering/ask.js.
+  const askLimit = userLimiter(10, 60 * 1000);
+  const blocksOf = new Map();
+  /** A lesson's English text blocks (for the Leak Guard), read once. */
+  const lessonBlocks = async (found) => {
+    if (!blocksOf.has(found.lesson.id)) {
+      const { parseBlocks } = await import(pathToFileURL(path.join(ROOT, 'client/src/engineering/lesson/blocks.ts')).href);
+      const file = path.join(found.dir, 'en.md');
+      blocksOf.set(found.lesson.id, fs.existsSync(file) ? parseBlocks(fs.readFileSync(file, 'utf8')) : {});
+    }
+    return blocksOf.get(found.lesson.id);
+  };
+  router.post('/api/engineering/ask', auth, askLimit, json, safe('ask', async (req, res) => {
+    const found = lessonsById().get(req.body?.lesson);
+    const snapshot = ask.validSnapshot(req.body, found?.lesson);
+    if (!snapshot) return res.status(400).json({ error: 'eng.ui.ask.bad' });
+    const user = req.sessionUser.username;
+    if (require('../voice/guru').offTopic(snapshot.question)) return res.json({ notice: 'eng.ui.ask.off-topic' });
+    // The fair share: count first, so two quick questions can't both slip past the limit.
+    const day = new Date().toISOString().slice(0, 10);
+    await run('INSERT INTO eng_ask (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1', [user, day]);
+    const used = await get('SELECT n FROM eng_ask WHERE user_id = ? AND day = ?', [user, day]);
+    const limit = ask.ASK_DAILY();
+    if (Number(used?.n) > limit) return res.status(429).json({ error: 'eng.ui.ask.share', limit });
+    const guarded = ask.protectedAnswers(found.lesson, await lessonBlocks(found), await answeredIn(user, found.lesson.id));
+    const out = await ask.askEngineering({ snapshot, guarded, providers: askProviders() });
+    // No free provider answered: that question doesn't use up the share.
+    if (out.notice === 'eng.ui.ask.unavailable') await run('UPDATE eng_ask SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]);
+    res.json({ ...out, left: Math.max(0, limit - Number(used?.n) + (out.notice === 'eng.ui.ask.unavailable' ? 1 : 0)) });
   }));
 
   router.delete('/api/engineering/me', auth, dataLimit, safe('delete', async (req, res) => {
