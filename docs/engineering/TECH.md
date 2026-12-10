@@ -105,6 +105,7 @@ Each is specified in `ENGINES.md`.
 | Long lists (step lists, event logs) | **@tanstack/react-virtual** (already on the site) | the site's version (3.14.x) | MIT | Draws only the visible rows, so a 50,000-event run stays smooth | — |
 | Translation file exchange | none: our own converter between language files and **XLIFF 2.0** (the OASIS standard most translation tools, including Weblate, read) | — | ours | Translators can use any professional tool without learning our block format | Asking translators to edit our Markdown blocks directly |
 | System view canvas | **@xyflow/react** (React Flow, already on the site) | the site's version (13.0.x) | MIT | Already used by Courses; pan, zoom and touch work | — |
+| Stripping TypeScript types before jsrun runs Module 13's lesson code (P44; spike S12) | **sucrase** (`typescript` transform only, `disableESTransforms`), behind `adapters/`, loaded only when a TypeScript lesson runs | 3.35.1 | MIT | The only candidate that keeps every line in place for all the TypeScript lessons use, including enums and parameter properties; 39 KB brotli; 4 ms per lesson file on the phone profile (§6 item 7) | TypeScript `transpileModule` (778 KB, lines move), esbuild-wasm (2.6 MB, lines move), ts-blank-space (needs TypeScript; erasable syntax only), amaro (needs Node) |
 | Graph layout for the system view and the Project map | **elkjs** (`layered`, orthogonal lines, model-order cycle breaking; loaded only with those views, run in a Web Worker) | 0.12.2 | EPL-2.0 OR GPL-3.0-or-later; we take EPL-2.0, using it unmodified | Chosen in S7 (§6 item 1): no more crossings than dagre on any Module 11 design, never a line through a box, and with model order it keeps the order a request meets the parts | **@dagrejs/dagre** (MIT, 3.1.3, stays where the site already uses it): drew lines through boxes on two of the six designs and on the Project map |
 | Animations | **Nexora Motion** (ours) and **motion** (already on the site) | the site's | ours; MIT | The site's one animation system | — |
 | Recording network traffic (a tool, not shipped) | **tshark** (Wireshark) in a GitHub Actions job | the runner's package | GPL-2.0 (run only) | The standard dissector; outputs JSON | — |
@@ -208,11 +209,26 @@ app's web views (WebKit on Mac, WebView2 on Windows) in phase P00 (spikes S2 and
      language the project uses.
 6. Licences at the pinned versions (S10): **settled 2026-12-08**, read from
    each package's own licence file; see §4 and §4b.
-7. Stripping TypeScript types for Module 13 (S12, `RISKS.md` R45): **open**;
-   candidates are TypeScript's own `transpileModule`, sucrase and
-   esbuild-wasm; the chosen one keeps line numbers unchanged and is added to
-   §4 with its licence. Also add the tree-sitter Java grammar (and C++ when
-   needed) to §4 at its pinned version and licence.
+7. Stripping TypeScript types for Module 13 (S12, `RISKS.md` R45):
+   **settled 2026-12-10: sucrase 3.35.1** (MIT), its `typescript` transform
+   only, with `disableESTransforms` so modern JavaScript passes through.
+   - It is the only candidate that keeps every line where it was for all
+     TypeScript a lesson uses: interfaces, generics, abstract classes,
+     overloads, `satisfies`, `as`, `!`, enums and parameter properties. A
+     thrown error reports the same line as the source.
+   - On the phone profile (CPU 4× slower) it loads in 27–33 ms and strips a
+     77-line lesson file in 4 ms and a 770-line file in 15–17 ms.
+   - It weighs 39 KB brotli and loads only when a TypeScript lesson runs.
+   - Rejected: TypeScript's own `transpileModule` (778 KB brotli, 0.6–0.7 s
+     to load on the phone profile, and it drops blank lines, so line numbers
+     move); esbuild-wasm (2.6 MB brotli WebAssembly, lines move);
+     ts-blank-space (keeps lines, but it needs the TypeScript package, 781 KB,
+     and handles only "erasable" TypeScript, so no enums or parameter
+     properties); amaro (Node's own stripper: its build needs Node, and its
+     strip mode refuses parameter properties).
+   - The numbers and the scripts that measured them are in
+     `evidence/s12/README.md`. Still to do in P44: add the tree-sitter Java
+     grammar (and C++ when needed) to §4 at its pinned version and licence.
 8. Accessibility checks for lesson 08-08: **open, decided in P21** with
    their licences read at the source (candidates: axe-core, MPL-2.0, used
    unmodified; dom-accessibility-api, MIT, for the names and roles a screen

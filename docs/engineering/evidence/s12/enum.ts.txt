@@ -1,0 +1,15 @@
+enum Level {
+  Low,
+  High = 10,
+}
+const enum Fast { A = 1 }
+abstract class Shape {
+  constructor(public readonly name: string, protected sides?: number) {}
+  abstract area(): number
+}
+class Sq extends Shape { constructor(private s: number) { super('square', 4) } area() { return this.s ** 2 } }
+const x = <number>(5 as any)
+let y: number | undefined
+y!
+console.log(Level.High, Fast.A, new Sq(3).area(), x)
+throw new Error('line 15')
