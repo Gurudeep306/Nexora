@@ -28,6 +28,26 @@
     __nxp(id, executor) / __nxq(id, promise)  a `new Promise(...)` in the
                               learner's code, so its settling is recorded
 
+  Objects (1.2.0, the code design view): a class's instance methods and base
+  constructors pass `this` to __nxe, a derived constructor reports `this`
+  once `super()` returns it, and an instance field's initializer reports its
+  value. Each object is numbered the first time it is seen as `this`, and
+  from then on its field writes are recorded:
+
+    __nxe(id, this)           as above, with the object the method runs on
+    __nxo(id, call, obj)      `super(...)` returned this object (its value)
+    __nxf(id, this, value)    an instance field's initializer gave this value
+    __nxm(id, obj, set)       `obj.f = v`, `obj.f += v`, `obj.f++`: `set` is an
+                              arrow made here, `(__nxo) => __nxo.f = v`, so the
+                              object is evaluated once, then the write runs
+                              exactly as written (strictness, setters, private
+                              names, evaluation order); its result is recorded
+                              as before, and as a field of the object when the
+                              object is one being followed. Left out where the
+                              right side holds an await or yield (an arrow
+                              cannot), and for logical assignments (&&= …),
+                              which may not write at all.
+
   The rules from P00's test262 runs (RISKS.md R5) are kept: no call ever goes
   inside a directive prologue; files are parsed with their own strictness
   (modules strict, scripts by their directives); and nothing is re-read.
@@ -36,7 +56,7 @@
 import { parseProgram, type EsNode } from '../../../adapters/acorn.ts'
 import { printProgram } from '../../../adapters/astring.ts'
 
-export type StepKind = 'stmt' | 'assign' | 'update' | 'declare' | 'enter' | 'return' | 'await' | 'yield' | 'promise'
+export type StepKind = 'stmt' | 'assign' | 'update' | 'declare' | 'enter' | 'return' | 'await' | 'yield' | 'promise' | 'field' | 'object'
 
 export interface StepInfo {
   kind: StepKind
@@ -51,6 +71,11 @@ export interface StepInfo {
   prefix?: boolean
   /** for statements: the statement's type (ForStatement, ReturnStatement…) */
   node?: string
+  /** for a method's entry and a field's initializer: the class it is written in (1.2.0) */
+  cls?: string
+  static?: boolean
+  /** for `obj.f = …` and `obj.f++`: the field written (1.2.0) */
+  field?: string
 }
 
 export interface Instrumented {
@@ -64,6 +89,8 @@ export interface InstrumentOptions {
   module: boolean
   /** the first id to give out, so several files share one table */
   base?: number
+  /** threads mode (the program imports nexora:threads): functions can pause between statements so threads interleave (1.2.0) */
+  threads?: boolean
 }
 
 export const RESERVED_PREFIX = '__nx'
@@ -87,6 +114,26 @@ const call = (fn: string, args: EsNode[]): EsNode => ({ ...P, type: 'CallExpress
 const stmt = (expression: EsNode): EsNode => ({ ...P, type: 'ExpressionStatement', expression })
 const block = (body: EsNode[]): EsNode => ({ ...P, type: 'BlockStatement', body })
 const arr = (elements: EsNode[]): EsNode => ({ ...P, type: 'ArrayExpression', elements })
+const str = (v: string): EsNode => ({ ...P, type: 'Literal', value: v, raw: JSON.stringify(v) })
+const thisExpr = (): EsNode => ({ ...P, type: 'ThisExpression' })
+const arrow = (param: string, body: EsNode): EsNode => ({ ...P, type: 'ArrowFunctionExpression', id: null, params: [ident(param)], body, expression: true, generator: false, async: false })
+
+/** Whether evaluating `n` may await or yield (nested functions are their own matter): such an expression cannot move into an arrow. */
+function suspends(n: unknown): boolean {
+  if (!n || typeof n !== 'object') return false
+  if (Array.isArray(n)) return n.some(suspends)
+  const node = n as EsNode
+  if (node.type === 'AwaitExpression' || node.type === 'YieldExpression') return true
+  if (FUNCTIONS.has(node.type) || node.type === 'ClassBody') return false
+  for (const k of Object.keys(node)) if (k !== 'loc' && suspends(node[k])) return true
+  return false
+}
+
+/** `obj.f` written as a plain member (not `super.f`, `obj[k]` or `obj?.f`): its field name, else null. */
+function plainMember(n: EsNode): string | null {
+  if (n.type !== 'MemberExpression' || n.computed || n.optional || n.object.type === 'Super') return null
+  return n.property.type === 'PrivateIdentifier' ? `#${n.property.name}` : n.property.name
+}
 
 /** An anonymous function, arrow or class: assigning one to a name gives it that name, so it must stay the direct right-hand side. */
 const isAnonymousDefinition = (n: EsNode | null | undefined): boolean =>
@@ -118,7 +165,7 @@ function boundNames(pattern: EsNode | null | undefined, out: string[] = []): str
   return out
 }
 
-export function instrument(source: string, { file, module, base = 0 }: InstrumentOptions): Instrumented {
+export function instrument(source: string, { file, module, base = 0, threads = false }: InstrumentOptions): Instrumented {
   let ast: EsNode
   try {
     ast = parseProgram(source, { module })
@@ -155,12 +202,86 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
   interface Ctx {
     inWith: boolean
     fnName?: string
+    /** the class whose body this is in, and whether it extends another */
+    cls?: { name: string; derived: boolean }
+    /** inside a derived class's constructor (or an arrow in it): `super()` gives `this` */
+    derivedCtor?: boolean
+    /** threads mode: inside a function that runs as a generator, so it may pause */
+    gen?: boolean
+    /** inside an optional chain (a?.b.c): its members are left as written */
+    chain?: boolean
+  }
+  /** what a class member's function is: its class, static or not, a constructor or not */
+  interface Member {
+    cls: { name: string; derived: boolean }
+    static: boolean
+    ctor: boolean
+    /** an accessor (get / set) */
+    accessor?: boolean
   }
 
-  const stepFor = (s: EsNode): EsNode => stmt(call('__nxs', [num(add({ kind: 'stmt', node: s.type }, s))]))
+  // ---- threads mode (1.2.0) ----
+  // A function that can pause (a "dual") keeps its signature and runs its body as a generator:
+  //   function f(a) { return __nxdual(this, function* () { …body… }) }
+  // Called from another pausable body through __nxinv, it hands back the generator, which the
+  // caller runs with yield*, so the whole thread pauses at each statement (`yield __nxs(id)`).
+  // Called from anywhere else (a constructor, a getter, a callback a built-in runs, the main
+  // program), it runs to its end at once. Functions that are async or generators, accessors,
+  // constructors, and functions using `arguments`, `super` or `new.target`, or with anything but
+  // plain parameters, stay as they are (they run at once).
+  const dualNodes = new WeakSet<EsNode>()
+  const classDuals = new WeakMap<EsNode, { inst: string[]; stat: string[] }>()
+  /** member expressions that are written, deleted, called or tagged: never turned into reads */
+  const targets = new WeakSet<EsNode>()
+  const markTargets = (p: EsNode | null | undefined): void => {
+    if (!p) return
+    if (p.type === 'MemberExpression') targets.add(p)
+    else if (p.type === 'ArrayPattern') p.elements.forEach(markTargets)
+    else if (p.type === 'ObjectPattern') p.properties.forEach((q: EsNode) => markTargets(q.type === 'RestElement' ? q.argument : q.value))
+    else if (p.type === 'RestElement') markTargets(p.argument)
+    else if (p.type === 'AssignmentPattern') markTargets(p.left)
+    else if (p.type === 'ParenthesizedExpression') markTargets(p.expression)
+  }
+  /** whether a function's own body uses `arguments`, `super` or `new.target` (arrows inside share them) */
+  const usesOwnScope = (n: unknown, top = true): boolean => {
+    if (!n || typeof n !== 'object') return false
+    if (Array.isArray(n)) return n.some((x) => usesOwnScope(x, false))
+    const node = n as EsNode
+    if (!top && (node.type === 'FunctionDeclaration' || node.type === 'FunctionExpression' || node.type === 'ClassBody')) return false
+    if ((node.type === 'Identifier' && node.name === 'arguments') || node.type === 'Super' || node.type === 'MetaProperty') return true
+    for (const k of Object.keys(node)) if (k !== 'loc' && usesOwnScope(node[k], false)) return true
+    return false
+  }
+  const canPause = (n: EsNode, member?: Member): boolean =>
+    threads && !n.async && !n.generator && !(member && (member.ctor || member.accessor)) &&
+    n.params.every((q: EsNode) => q.type === 'Identifier' || (q.type === 'RestElement' && q.argument.type === 'Identifier')) &&
+    !usesOwnScope(n.body)
+  const yieldStar = (argument: EsNode): EsNode => ({ ...P, type: 'YieldExpression', delegate: true, argument })
+  const pause = (argument: EsNode | null = null): EsNode => ({ ...P, type: 'YieldExpression', delegate: false, argument })
+  const voidZero = (): EsNode => ({ ...P, type: 'UnaryExpression', operator: 'void', prefix: true, argument: num(0) })
+  const arrow2 = (a: string, b: string, body: EsNode): EsNode => ({ ...P, type: 'ArrowFunctionExpression', id: null, params: [ident(a), ident(b)], body, expression: true, generator: false, async: false })
+  /** `(o, v) => o.f = v` and `(o) => o.f` for a member as written (private names included) */
+  const setter = (m: EsNode): EsNode => arrow2('__nxo', '__nxw', { ...P, type: 'AssignmentExpression', operator: '=', left: { ...m, object: ident('__nxo') }, right: ident('__nxw') })
+  const getter = (m: EsNode): EsNode => arrow('__nxo', { ...m, object: ident('__nxo') })
+
+  // in a pausable body each step is also a point where the thread may pause
+  const stepFor = (s: EsNode, ctx?: Ctx): EsNode => {
+    const step = call('__nxs', [num(add({ kind: 'stmt', node: s.type }, s))])
+    return stmt(ctx?.gen ? pause(step) : step)
+  }
 
   /** A statement list: a step before each statement (never before directives or imports), captures after destructuring declarations. */
   const list = (body: EsNode[], ctx: Ctx, allowDirectives: boolean): EsNode[] => {
+    const out = listBody(body, ctx, allowDirectives)
+    // threads mode: function declarations are hoisted, so they are registered before anything runs
+    const declared = body.map((s) => (s.type === 'ExportNamedDeclaration' || s.type === 'ExportDefaultDeclaration' ? s.declaration : s)).filter((s: EsNode | null) => s?.type === 'FunctionDeclaration' && s.id && dualNodes.has(s))
+    if (!declared.length) return out
+    let i = 0
+    while (allowDirectives && i < out.length && out[i].type === 'ExpressionStatement' && typeof out[i].directive === 'string') i++
+    out.splice(i, 0, ...declared.map((d: EsNode) => stmt(call('__nxreg', [ident(d.id.name)]))))
+    return out
+  }
+  const listBody = (body: EsNode[], ctx: Ctx, allowDirectives: boolean): EsNode[] => {
     const out: EsNode[] = []
     let prologue = allowDirectives
     for (const s of body) {
@@ -173,13 +294,24 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
         out.push(visit(s, ctx))
         continue
       }
-      out.push(stepFor(s))
+      out.push(stepFor(s, ctx))
       out.push(visit(s, ctx))
+      // threads mode: a class's pausable methods are registered as soon as it exists
+      const klass = s.type === 'ClassDeclaration' ? s : (s.type === 'ExportNamedDeclaration' || s.type === 'ExportDefaultDeclaration') && s.declaration?.type === 'ClassDeclaration' ? s.declaration : null
+      const cd = klass && classDuals.get(klass)
+      if (cd && klass.id && (cd.inst.length || cd.stat.length)) out.push(stmt(call('__nxregc', [ident(klass.id.name), arr(cd.inst.map(str)), arr(cd.stat.map(str))])))
       const decl = s.type === 'VariableDeclaration' ? s : s.type === 'ExportNamedDeclaration' && s.declaration?.type === 'VariableDeclaration' ? s.declaration : null
       if (decl && !(ctx.inWith && decl.kind === 'var')) {
         // destructured names, and names given an anonymous function (left unwrapped so it keeps its name)
         const names = decl.declarations.filter((d: EsNode) => d.id.type !== 'Identifier' || isAnonymousDefinition(d.init)).flatMap((d: EsNode) => boundNames(d.id))
         if (names.length) out.push(stmt(call('__nxd', [num(add({ kind: 'declare', names }, s)), arr(names.map(ident))])))
+        // threads mode: `const work = () => …` is registered by its name (wrapping it would lose the name)
+        for (const d of decl.declarations) {
+          if (d.id.type !== 'Identifier' || !isAnonymousDefinition(d.init)) continue
+          if (dualNodes.has(d.init)) out.push(stmt(call('__nxreg', [ident(d.id.name)])))
+          const cd = classDuals.get(d.init)
+          if (cd && (cd.inst.length || cd.stat.length)) out.push(stmt(call('__nxregc', [ident(d.id.name), arr(cd.inst.map(str)), arr(cd.stat.map(str))])))
+        }
       }
     }
     return out
@@ -209,13 +341,21 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
   const fnName = (n: EsNode, hint?: string) => n.id?.name ?? hint ?? '(anonymous)'
 
   /** A function: entry and exit around its body, the directives kept first. */
-  const fn = (n: EsNode, _ctx: Ctx, hint?: string): EsNode => {
+  const fn = (n: EsNode, ctx: Ctx, hint?: string, member?: Member): EsNode => {
     const name = fnName(n, hint)
-    const inner: Ctx = { inWith: false, fnName: name }
+    // an arrow keeps its surroundings' `this` (and `super()` in a derived constructor)
+    const isArrow = n.type === 'ArrowFunctionExpression'
+    const dual = canPause(n, member)
+    if (dual) dualNodes.add(n)
+    const inner: Ctx = { inWith: false, fnName: name, cls: ctx.cls }
     const params = n.params.map((p: EsNode) => visit(p, inner))
-    const enterId = add({ kind: 'enter', name }, n)
+    inner.derivedCtor = isArrow ? ctx.derivedCtor : !!member && member.ctor && member.cls.derived
+    const enterId = add({ kind: 'enter', name, ...(member ? { cls: member.cls.name, ...(member.static ? { static: true } : {}) } : {}) }, n)
+    // the object an instance method runs on (a derived constructor's `this` exists only after super())
+    const passThis = !!member && !member.static && !(member.ctor && member.cls.derived)
     let directives: EsNode[] = []
     let rest: EsNode[]
+    inner.gen = dual
     if (n.body.type === 'BlockStatement') {
       const body = list(n.body.body, inner, true)
       let i = 0
@@ -226,12 +366,17 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
       const retId = add({ kind: 'return', name }, n.body)
       rest = [{ ...P, type: 'ReturnStatement', argument: call('__nxr', [num(retId), visit(n.body, inner)]) }]
     }
-    const enter: EsNode = { ...P, type: 'VariableDeclaration', kind: 'const', declarations: [{ ...P, type: 'VariableDeclarator', id: ident('__nxc'), init: call('__nxe', [num(enterId)]) }] }
+    const enter: EsNode = { ...P, type: 'VariableDeclaration', kind: 'const', declarations: [{ ...P, type: 'VariableDeclarator', id: ident('__nxc'), init: call('__nxe', passThis ? [num(enterId), thisExpr()] : [num(enterId)]) }] }
     // the parameters as bound, read once the call has begun (the Project map shows them as the call's arguments)
     const paramNames = n.params.flatMap((p: EsNode) => boundNames(p))
     // Its site is numbered after the whole program (late), so every other site keeps the number it had before parameters were recorded.
     const bind: EsNode[] = paramNames.length ? [stmt(call('__nxd', [later({ kind: 'declare', names: paramNames }, n.params[0]), arr(paramNames.map(ident))]))] : []
     const guarded: EsNode = { ...P, type: 'TryStatement', block: block([...bind, ...rest]), handler: null, finalizer: block([stmt(call('__nxx', [num(enterId), ident('__nxc')]))]) }
+    if (dual) {
+      // the body as a generator, run with this function's `this`; directives stay outside (they decide the parameters' strictness too)
+      const gen: EsNode = { ...P, type: 'FunctionExpression', id: null, params: [], generator: true, async: false, expression: false, body: block([enter, guarded]) }
+      return { ...n, params, expression: false, body: block([...directives, { ...P, type: 'ReturnStatement', argument: call('__nxdual', [thisExpr(), gen]) }]) }
+    }
     return { ...n, params, expression: false, body: block([...directives, enter, guarded]) }
   }
 
@@ -258,6 +403,7 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
         return { ...n, init: n.init && visit(n.init, ctx), test: n.test && visit(n.test, ctx), update: n.update && visit(n.update, ctx), body: loopTick(n, single(n.body, ctx, true)) }
       case 'ForInStatement':
       case 'ForOfStatement': {
+        markTargets(n.left)
         const body = loopTick(n, single(n.body, ctx, true))
         // A fresh binding per iteration (for (const x of xs)) is read safely at the top of the body.
         if (n.left.type === 'VariableDeclaration' && !(ctx.inWith && n.left.kind === 'var') && body?.type === 'BlockStatement') {
@@ -281,7 +427,21 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
         }
       case 'AssignmentExpression': {
         const name = text(n.left)
+        markTargets(n.left)
         const right = visit(n.right, ctx, n.left.type === 'Identifier' ? n.left.name : undefined)
+        const field = plainMember(n.left)
+        if (field !== null && ctx.gen && !ctx.chain && !['&&=', '||=', '??='].includes(n.operator)) {
+          // threads mode: work out the value, pause, then write it (a read-modify-write is where a race happens)
+          const id = add({ kind: 'assign', name, field }, n)
+          const obj = visit(n.left.object, ctx)
+          const target = n.operator === '=' ? obj : call('__nxread', [obj, getter(n.left), str(field)])
+          return call('__nxmt', [num(id), target, setter(n.left), str(field), str(n.operator), right, pause()])
+        }
+        if (field !== null && !['&&=', '||=', '??='].includes(n.operator) && !suspends(n.right)) {
+          // obj.f = v: the object once, then the write exactly as written, inside an arrow
+          const id = add({ kind: 'assign', name, field }, n)
+          return call('__nxm', [num(id), visit(n.left.object, ctx), arrow('__nxo', { ...n, left: { ...n.left, object: ident('__nxo') }, right }), str(field)])
+        }
         const id = add({ kind: 'assign', name }, n)
         // Plain `x = e` / `o.p = e`: capture e's value on its way in (unless e is an anonymous
         // function, which must stay the direct right-hand side to receive its name).
@@ -291,8 +451,20 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
         // Compound, logical and destructuring assignments: the expression's own value is the stored value (or the assigned value).
         return call('__nxv', [num(id), { ...n, left: visit(n.left, ctx), right }])
       }
-      case 'UpdateExpression':
+      case 'UpdateExpression': {
+        markTargets(n.argument)
+        const field = plainMember(n.argument)
+        if (field !== null && ctx.gen && !ctx.chain) {
+          const id = add({ kind: 'update', name: text(n.argument), op: n.operator, prefix: n.prefix, field }, n)
+          const target = call('__nxread', [visit(n.argument.object, ctx), getter(n.argument), str(field)])
+          return call('__nxmt', [num(id), target, setter(n.argument), str(field), str(n.operator), { ...P, type: 'Literal', value: !!n.prefix, raw: String(!!n.prefix) }, pause()])
+        }
+        if (field !== null) {
+          const id = add({ kind: 'update', name: text(n.argument), op: n.operator, prefix: n.prefix, field }, n)
+          return call('__nxm', [num(id), visit(n.argument.object, ctx), arrow('__nxo', { ...n, argument: { ...n.argument, object: ident('__nxo') } }), str(field)])
+        }
         return call('__nxu', [num(add({ kind: 'update', name: text(n.argument), op: n.operator, prefix: n.prefix }, n)), { ...n, argument: visit(n.argument, ctx) }])
+      }
       case 'ReturnStatement':
         if (!n.argument) return n
         return { ...n, argument: call('__nxr', [num(add({ kind: 'return', name: ctx.fnName }, n)), visit(n.argument, ctx)]) }
@@ -315,16 +487,75 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
         }
         break
       case 'FunctionDeclaration':
-      case 'FunctionExpression':
-      case 'ArrowFunctionExpression':
         return fn(n, ctx, hint)
+      case 'FunctionExpression':
+      case 'ArrowFunctionExpression': {
+        const out = fn(n, ctx, hint)
+        // threads mode: registered where it is made, unless it is being given a name (then by that name, after)
+        return dualNodes.has(n) && (hint === undefined || n.id) ? call('__nxreg', [out]) : out
+      }
+      case 'ClassDeclaration':
+      case 'ClassExpression': {
+        const inClass: Ctx = { ...ctx, gen: false, chain: false, cls: { name: n.id?.name ?? hint ?? '(anonymous class)', derived: !!n.superClass } }
+        const out = { ...n, superClass: n.superClass && visit(n.superClass, ctx), body: visit(n.body, inClass) }
+        if (threads) {
+          const named = (m: EsNode) => (m.computed ? null : m.key.type === 'PrivateIdentifier' ? null : String(m.key.name ?? m.key.value))
+          const duals = n.body.body.filter((m: EsNode) => m.type === 'MethodDefinition' && m.kind === 'method' && dualNodes.has(m.value) && named(m))
+          classDuals.set(n, { inst: duals.filter((m: EsNode) => !m.static).map(named), stat: duals.filter((m: EsNode) => m.static).map(named) })
+        }
+        return out
+      }
+      case 'AssignmentPattern':
+        // a default (`{ f = () => {} }`) names an anonymous function after its binding: pass the name on, so it is not wrapped
+        return { ...n, left: visit(n.left, ctx), right: visit(n.right, ctx, n.left.type === 'Identifier' ? n.left.name : undefined) }
+      case 'ChainExpression':
+        return { ...n, expression: visit(n.expression, { ...ctx, chain: true }) }
+      case 'TaggedTemplateExpression':
+        // a tagged member (o.tag`…`) is called on its object: left as written
+        targets.add(n.tag)
+        break
+      case 'UnaryExpression':
+        if (n.operator === 'delete') targets.add(n.argument)
+        break
+      case 'MemberExpression': {
+        // threads mode: reading a field may race with another thread's write, so reads in a pausable body are seen
+        const field = plainMember(n)
+        if (!ctx.gen || ctx.chain || targets.has(n) || field === null) break
+        return call('__nxget', [visit(n.object, ctx), getter(n), str(field)])
+      }
+      case 'CallExpression':
+        if (n.callee.type === 'MemberExpression') targets.add(n.callee)
+        if (ctx.gen && !ctx.chain && !n.optional) {
+          // a call that may pause: the callee hands back its generator, run here with yield*
+          const args = arr(n.arguments.map((a: EsNode) => visit(a, ctx)))
+          if (n.callee.type === 'Identifier' && n.callee.name !== 'eval') return yieldStar(call('__nxg', [call('__nxinv', [visit(n.callee, ctx), voidZero(), args])]))
+          const m = n.callee
+          if (m.type === 'MemberExpression' && !m.optional && m.object.type !== 'Super' && m.property.type !== 'PrivateIdentifier') {
+            const key = m.computed ? visit(m.property, ctx) : str(m.property.name)
+            return yieldStar(call('__nxg', [call('__nxinvm', [call('__nxpair', [visit(m.object, ctx), key]), args])]))
+          }
+        }
+        if (n.callee.type === 'Super' && ctx.derivedCtor) {
+          // super(...) returns the new object: from here on it is followed
+          // numbered late, like parameters, so every older site keeps its number
+          return call('__nxo', [later({ kind: 'object', name: ctx.fnName }, n), ident('__nxc'), { ...n, arguments: n.arguments.map((a: EsNode) => visit(a, ctx)) }])
+        }
+        break
       case 'Property':
         if (n.value && FUNCTIONS.has(n.value.type)) return { ...n, key: n.computed ? visit(n.key, ctx) : n.key, value: fn(n.value, ctx, n.key.name ?? n.key.value) }
         break
-      case 'MethodDefinition':
-      case 'PropertyDefinition':
+      case 'MethodDefinition': {
+        const member: Member | undefined = ctx.cls ? { cls: ctx.cls, static: !!n.static, ctor: n.kind === 'constructor', accessor: n.kind === 'get' || n.kind === 'set' } : undefined
+        return { ...n, key: n.computed ? visit(n.key, ctx) : n.key, value: fn(n.value, ctx, n.key.name ?? n.key.value, member) }
+      }
+      case 'PropertyDefinition': {
         if (n.value && FUNCTIONS.has(n.value.type)) return { ...n, key: n.computed ? visit(n.key, ctx) : n.key, value: fn(n.value, ctx, n.key.name ?? n.key.value) }
-        break
+        // an instance field's first value, on the object being made (not for computed names, or an anonymous class, which must keep its name)
+        if (n.static || n.computed || !ctx.cls || isAnonymousDefinition(n.value)) break
+        const fieldName = n.key.type === 'PrivateIdentifier' ? `#${n.key.name}` : String(n.key.name ?? n.key.value)
+        const value = n.value ? visit(n.value, { ...ctx, derivedCtor: false }) : ({ ...P, type: 'UnaryExpression', operator: 'void', prefix: true, argument: num(0) } as EsNode)
+        return { ...n, value: call('__nxf', [later({ kind: 'field', name: fieldName, cls: ctx.cls.name }, n), thisExpr(), value, str(fieldName)]) }
+      }
     }
     // Everything else: visit children.
     const out: EsNode = { ...n }

@@ -263,13 +263,13 @@ function analyse(lang: MapLanguage, body: SyntaxNode | null, fields: Set<string>
   const calls: DesignMethod['calls'] = []
   const chains: DesignMethod['chains'] = []
   if (!body) return { reads: [], writes: [], calls, chains, throwsOnly: false }
-  const self = lang === 'python' ? 'self' : 'this'
+  const selfName = lang === 'python' ? 'self' : 'this'
   const fieldOf = (n: SyntaxNode): string | null => {
     const t = n.type
     if (t === 'member_expression' || t === 'attribute' || t === 'field_access' || t === 'field_expression') {
       const obj = field(n, t === 'member_expression' || t === 'attribute' || t === 'field_access' ? 'object' : 'argument')
       const prop = field(n, t === 'attribute' ? 'attribute' : t === 'member_expression' ? 'property' : 'field')
-      if (obj && prop && (obj.text === self || obj.type === 'this')) return prop.text
+      if (obj && prop && (obj.text === selfName || obj.type === 'this')) return prop.text
       return null
     }
     // Java and C++ name their own fields bare (`slots`, `clock_`)
