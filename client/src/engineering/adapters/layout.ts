@@ -37,10 +37,10 @@ export const LAYERED_OPTIONS: Readonly<Record<string, string>> = {
 }
 
 /** The graph in ELK's shape (plain data, so it can cross to the worker). */
-export function elkGraph(g: LayoutInput) {
+export function elkGraph(g: LayoutInput, options: Readonly<Record<string, string>> = {}) {
   return {
     id: 'root',
-    layoutOptions: { ...LAYERED_OPTIONS },
+    layoutOptions: { ...LAYERED_OPTIONS, ...options },
     children: g.nodes.map((n) => ({ id: n.id, width: n.width, height: n.height })),
     edges: g.edges.map((e) => ({ id: e.id, sources: [e.from], targets: [e.to] })),
   }
@@ -72,10 +72,10 @@ function loadElk(): Promise<ElkLike> {
   return elk
 }
 
-/** Lay out a graph left to right (requests flow that way). */
-export async function layered(g: LayoutInput): Promise<LayoutResult> {
+/** Lay out a graph left to right (requests flow that way); `options` overrides some of them (the class diagram flows down). */
+export async function layered(g: LayoutInput, options: Readonly<Record<string, string>> = {}): Promise<LayoutResult> {
   if (!g.nodes.length) return {}
-  const out = await (await loadElk()).layout(elkGraph(g))
+  const out = await (await loadElk()).layout(elkGraph(g, options))
   const res: LayoutResult = {}
   for (const c of out.children ?? []) res[c.id] = { x: c.x ?? 0, y: c.y ?? 0 }
   return res

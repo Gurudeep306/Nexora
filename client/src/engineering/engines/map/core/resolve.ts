@@ -14,6 +14,8 @@ export function languageOf(path: string): MapLanguage | null {
   if (/\.tsx$/.test(path)) return 'tsx'
   if (/\.(m|c)?ts$/.test(path) && !/\.d\.(m|c)?ts$/.test(path)) return 'typescript'
   if (/\.py$/.test(path)) return 'python'
+  if (/\.java$/.test(path)) return 'java'
+  if (/\.(cc|cpp|cxx|hh|hpp|hxx|h)$/.test(path)) return 'cpp'
   return null
 }
 

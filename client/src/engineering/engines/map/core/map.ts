@@ -12,7 +12,8 @@
 import type { EngineEvent } from '../../../contracts.ts'
 import { flow, type Flow } from './flow.ts'
 import { readProject, type Grammars } from './read.ts'
-import { normalise } from './resolve.ts'
+import { languageOf, normalise } from './resolve.ts'
+import type { Design } from './design.ts'
 import { byCode, type Impact, type MapFile, type StaticMap } from './types.ts'
 
 export const MAP_VERSION = '1.0.0'
@@ -20,14 +21,23 @@ export const MAP_VERSION = '1.0.0'
 export class ProjectMap implements StaticMap {
   readonly files: StaticMap['files']
   readonly edges: StaticMap['edges']
+  private readonly classes: Design
 
   private constructor(map: StaticMap) {
     this.files = map.files
     this.edges = map.edges
+    this.classes = map.classDesign ?? { classes: [], relations: [] }
+  }
+
+  /** The design level (P44): classes, interfaces, fields, methods, and extends / implements / has / uses, each with its line. */
+  design(): Design {
+    return this.classes
   }
 
   static async read({ files }: { files: Record<string, string> }, grammars: Grammars | Promise<Grammars>): Promise<ProjectMap> {
-    return new ProjectMap(readProject(files, await grammars))
+    const g = await grammars
+    await g.need?.(Object.keys(files).map(languageOf).filter((l): l is NonNullable<typeof l> => !!l))
+    return new ProjectMap(readProject(files, g))
   }
 
   /** A map from an already-read static map (a saved one, or a test's). */

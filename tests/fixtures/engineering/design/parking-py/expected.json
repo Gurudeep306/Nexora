@@ -1,0 +1,128 @@
+{
+  "classes": {
+    "ParkingLot": {
+      "kind": "class",
+      "file": "parking/lot.py",
+      "line": 9,
+      "fields": [
+        "#_pricing: PricingPolicy",
+        "#_slots*: List[Slot]",
+        "#_open*: Dict[str, Ticket]"
+      ],
+      "methods": [
+        "+__init__",
+        "+park",
+        "+leave"
+      ]
+    },
+    "HourlyPricing": {
+      "kind": "class",
+      "file": "parking/pricing.py",
+      "line": 10,
+      "fields": [
+        "#_rate: int"
+      ],
+      "methods": [
+        "+__init__",
+        "+price"
+      ]
+    },
+    "PricingPolicy": {
+      "kind": "interface",
+      "file": "parking/pricing.py",
+      "line": 6,
+      "fields": [],
+      "methods": [
+        "+abstract price"
+      ]
+    },
+    "Slot": {
+      "kind": "class",
+      "file": "parking/slot.py",
+      "line": 6,
+      "fields": [
+        "+id: int",
+        "+size: Size",
+        "+holds: Optional[Vehicle]"
+      ],
+      "methods": [
+        "+__init__",
+        "+fits"
+      ]
+    },
+    "Ticket": {
+      "kind": "class",
+      "file": "parking/ticket.py",
+      "line": 7,
+      "fields": [
+        "+plate: str",
+        "+slot: Slot",
+        "+start: int"
+      ],
+      "methods": []
+    },
+    "Car": {
+      "kind": "class",
+      "file": "parking/vehicle.py",
+      "line": 18,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [],
+      "methods": [
+        "+size"
+      ]
+    },
+    "Size": {
+      "kind": "enum",
+      "file": "parking/vehicle.py",
+      "line": 5,
+      "fields": [
+        "+SMALL: ?",
+        "+LARGE: ?"
+      ],
+      "methods": []
+    },
+    "Truck": {
+      "kind": "class",
+      "file": "parking/vehicle.py",
+      "line": 23,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [],
+      "methods": [
+        "+size"
+      ]
+    },
+    "Vehicle": {
+      "kind": "abstract",
+      "file": "parking/vehicle.py",
+      "line": 10,
+      "fields": [
+        "+plate: str"
+      ],
+      "methods": [
+        "+__init__",
+        "+abstract size"
+      ]
+    }
+  },
+  "relations": [
+    "ParkingLot has PricingPolicy via _pricing @11",
+    "ParkingLot has* Slot via _slots @12",
+    "ParkingLot has* Ticket via _open @13",
+    "ParkingLot uses Size via __init__ @12",
+    "ParkingLot uses Vehicle via park @15",
+    "HourlyPricing uses Vehicle via price @14",
+    "PricingPolicy uses Vehicle via price @7",
+    "Slot has Size via size @9",
+    "Slot has Vehicle via holds @10",
+    "Ticket has Slot via slot @9",
+    "Car extends Vehicle @18",
+    "Car uses Size via size @19",
+    "Truck extends Vehicle @23",
+    "Truck uses Size via size @24",
+    "Vehicle uses Size via size @15"
+  ]
+}

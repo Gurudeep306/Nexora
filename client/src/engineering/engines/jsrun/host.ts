@@ -5,7 +5,7 @@
   A run's record:
     inputs: { files: { 'main.js': '…', 'pages.js': '…' }, entry: 'main.js',
               module?: true, hostModules?: { 'nexora:server': '…' } }
-    knobs:  { maxSteps?: 50000, maxMs?: 2000, instrument?: true, budgetPerAction?: false }
+    knobs:  { maxSteps?: 50000, maxMs?: 2000, instrument?: true, budgetPerAction?: false, threads?: false }
             (budgetPerAction: each action gets the full step budget again, as a
             server answering many requests needs)
             (instrument: false runs the same code unrecorded: the plain half of
@@ -36,7 +36,7 @@ import { KINDS, type KindRegistry } from '../kinds.ts'
 import { instrument, InstrumentError, type StepInfo } from './core/instrument.ts'
 import { DEFAULT_START_MS, preludeSource } from './prelude.ts'
 
-export const JSRUN_VERSION = '1.1.0'
+export const JSRUN_VERSION = '1.2.0'
 
 export interface JsRunInputs {
   files: Record<string, string>
@@ -58,12 +58,18 @@ export interface JsRunOptions {
   clock?: () => number
 }
 
+/** nexora:threads (1.2.0): simulated threads, from the prelude (prelude.ts, "threads"). */
+// not-shown: JavaScript source evaluated inside the engine
+export const THREADS_MODULE = 'const t = globalThis.__nxthreads;\nexport const spawn = t.spawn, join = t.join, Lock = t.Lock;\n'
+
 export const DEFAULTS = { maxSteps: 50_000, maxMs: 2_000, memoryBytes: 64 * 1024 * 1024, stackBytes: 256 * 1024 }
 
 interface Frame {
   fn: string
   call: number
   enter: number
+  /** the object the method runs on (1.2.0) */
+  obj?: number
 }
 
 type Rec = [string, ...unknown[]]
@@ -78,6 +84,16 @@ export function resolveSpecifier(base: string, name: string): string {
     else parts.push(seg)
   }
   return parts.join('/')
+}
+
+const isTypeScript = (name: string) => /\.(ts|mts|cts)$/.test(name) && !name.endsWith('.d.ts')
+
+/** TypeScript imports name the JavaScript file or none: './lot.js' or './lot' finds 'lot.ts' (as tsc resolves them). */
+export function typedFile(name: string, code: Record<string, string>): string {
+  if (name in code) return name
+  const bare = name.replace(/\.(m|c)?js$/, '')
+  for (const ext of ['.ts', '.mts', '.cts', '.js', '.mjs']) if (bare + ext in code) return bare + ext
+  return name
 }
 
 export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): string | null } {
@@ -100,6 +116,12 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
   const taskQueued = new Map<number, number>()
   const awaitSeq = new Map<number, number>()
   let lastStep: StepInfo | null = null
+  let threadsMode = false
+  // threads (1.2.0): the thread running now (0: the main program), each thread's own call stack
+  let thread = 0
+  let threaded = false
+  const stacks = new Map<number, Frame[]>()
+  const onThread = () => (threaded ? { thread } : {})
 
   const at = (s: StepInfo) => ({ file: s.file, line: s.line, col: s.col })
   const lastByKind = new Map<string, number>()
@@ -142,8 +164,12 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
         }
         case 'e': {
           const s = table[r[1] as number]
-          const ev = emit('call.enter', { fn: s.name ?? '(anonymous)', call: r[2], depth: stack.length }, { at: at(s) })
-          stack.push({ fn: s.name ?? '(anonymous)', call: r[2] as number, enter: ev.seq })
+          const obj = r[3] as number | undefined
+          // the calling object: the nearest frame below that runs on one (an arrow inside a method counts as its method)
+          let from: number | undefined
+          for (let i = stack.length - 1; i >= 0 && from === undefined; i--) from = stack[i].obj
+          const ev = emit('call.enter', { fn: s.name ?? '(anonymous)', call: r[2], depth: stack.length, ...(s.cls ? { cls: s.cls } : {}), ...(obj ? { obj } : {}), ...(from ? { from } : {}), ...onThread() }, { at: at(s) })
+          stack.push({ fn: s.name ?? '(anonymous)', call: r[2] as number, enter: ev.seq, ...(obj ? { obj } : {}) })
           lastEnter.set(r[2] as number, ev.seq)
           break
         }
@@ -153,8 +179,44 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
           suspended.delete(call)
           let i = stack.length - 1
           while (i >= 0 && stack[i].call !== call) i--
+          const obj = i >= 0 ? stack[i].obj : undefined
           if (i >= 0) stack.length = i
-          emit('call.exit', { fn: s.name ?? '(anonymous)', call, depth: Math.max(0, i) }, { at: at(s), cause: { event: lastEnter.get(call) } })
+          emit('call.exit', { fn: s.name ?? '(anonymous)', call, depth: Math.max(0, i), ...(obj ? { obj } : {}), ...onThread() }, { at: at(s), cause: { event: lastEnter.get(call) } })
+          break
+        }
+        case 'oc':
+          emit('obj.create', { obj: r[1], cls: r[2], fields: r[3], ...onThread() }, lastStep ? { at: at(lastStep) } : {})
+          break
+        case 'o': {
+          // super() gave a derived constructor its object
+          const frame = stack.find((f) => f.call === r[2])
+          if (frame && r[3]) frame.obj = r[3] as number
+          break
+        }
+        case 'f': {
+          const s = table[r[1] as number]
+          if (r[2]) emit('obj.field', { obj: r[2], field: s.name ?? '', value: r[3], ...onThread() }, { at: at(s) })
+          break
+        }
+        case 'fc':
+          // a field's array, map or object changed in place during a method on its object
+          emit('obj.field', { obj: r[1], field: r[2], value: r[3], ...onThread() }, { at: at(table[r[4] as number]) })
+          break
+        case 'm': {
+          const s = table[r[1] as number]
+          const value = s.kind === 'update' ? newValue(s, r[2]) : r[2]
+          emit('var.set', { name: s.name ?? '', value }, { at: at(s) })
+          if (r[3]) emit('obj.field', { obj: r[3], field: s.field ?? '', value, ...onThread(), ...(r[4] ? { race: r[4] as Record<string, unknown> } : {}) }, { at: at(s) })
+          break
+        }
+        case 'th': {
+          // another thread takes its turn: it has its own call stack
+          threaded = true
+          stacks.set(thread, stack.splice(0))
+          thread = r[1] as number
+          stack.push(...(stacks.get(thread) ?? []))
+          stacks.delete(thread)
+          emit('thread.switch', { thread, ...(r[2] !== undefined ? { from: r[2] as number } : {}), reason: String(r[3]) }, lastStep ? { at: at(lastStep) } : {})
           break
         }
         case 'r': {
@@ -288,6 +350,11 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
   /** The event loop: microtasks, then one task, until nothing is left or a limit stops it. */
   const loop = () => {
     drain()
+    if (vm && !stop && threadsMode) {
+      const t = vm.callGlobal('__nxrunthreads')
+      if (!t.ok && !stop) hostError(t.error)
+      drain()
+    }
     while (vm && !stop) {
       const r = vm.callGlobal('__nxtick')
       if (!r.ok) {
@@ -310,6 +377,9 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
       action = 0
       stack.length = 0
       suspended.clear()
+      stacks.clear()
+      thread = 0
+      threaded = false
       lastStep = null
       lastByKind.clear()
       const inputs = record.inputs as JsRunInputs
@@ -319,16 +389,36 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
       budgetPerAction = record.knobs.budgetPerAction === true
       maxMs = Number(record.knobs.maxMs ?? DEFAULTS.maxMs)
 
+      // Threads mode (1.2.0): a program that imports nexora:threads gets functions that can pause.
+      // (the `threads` knob turns it on for any program: the test262 check of threads mode uses it)
+      threadsMode = record.knobs.threads === true || Object.values(inputs.files).some((src) => /from\s*['"]nexora:threads['"]|import\s*\(\s*['"]nexora:threads['"]/.test(src))
+      // TypeScript files (Module 13's lessons, 1.2.0) lose their types first, line for line (spike S12).
+      const sources: Record<string, string> = {}
+      for (const [name, src] of Object.entries(inputs.files)) if (!name.endsWith('.d.ts')) sources[name] = src
+      const typed = Object.keys(sources).filter(isTypeScript)
+      if (typed.length) {
+        const { stripTypes } = await import('../../adapters/strip-types.ts')
+        for (const name of typed) {
+          try {
+            sources[name] = stripTypes(sources[name], name)
+          } catch (e) {
+            const err = e as Error & { loc?: { line: number; column: number } }
+            emit('error', { name: 'SyntaxError', message: err.message.replace(/^Error transforming [^:]*: /, ''), uncaught: true }, { at: { file: name, line: err.loc?.line ?? 1, col: (err.loc?.column ?? 0) + 1 } })
+            deliver()
+            return
+          }
+        }
+      }
       // Instrument every lesson file up front (one table for all of them).
       table = []
       const code: Record<string, string> = {}
-      for (const [name, src] of Object.entries(inputs.files)) {
+      for (const [name, src] of Object.entries(sources)) {
         if (!recorded) {
           code[name] = src
           continue
         }
         try {
-          const out = instrument(src, { file: name, module, base: table.length })
+          const out = instrument(src, { file: name, module, base: table.length, threads: threadsMode })
           table.push(...out.table)
           code[name] = out.code
         } catch (e) {
@@ -350,8 +440,8 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
       vm.definePromiseState('__nxpstate')
       const hostModules = inputs.hostModules ?? {}
       vm.setModules(
-        (name) => (name in code ? code[name] : name in hostModules ? hostModules[name] : null),
-        (base, name) => resolveSpecifier(base, name),
+        (name) => (name in code ? code[name] : name in hostModules ? hostModules[name] : name === 'nexora:threads' ? THREADS_MODULE : null),
+        (base, name) => typedFile(resolveSpecifier(base, name), code),
       )
       started = wall()
       vm.setInterrupt(() => {

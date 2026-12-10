@@ -386,6 +386,16 @@ Built in P03 (`client/src/engineering/engines/jsrun/`, with its README):
   to Node's;
 - 10,000 steps record in 164 ms on the phone profile.
 
+Version 1.2.0 (P44) adds learner objects and simulated threads: `obj.create`
+and `obj.field` (with `race` when a write lost another thread's update),
+`call.enter`/`call.exit` with the object a method runs on (`obj`), the
+calling object (`from`) and the thread, and `thread.switch`. A program that
+imports `nexora:threads` (`spawn`, `join`, `Lock`), or a run with the
+`threads` knob, runs its functions as threads that take turns between
+statements, drawn from the seed; test262 gives the same results in threads
+mode. TypeScript files run too: their types are stripped first by
+sucrase (spike S12), line for line. The README has each kind's data.
+
 **Label:** Live.
 
 ---
@@ -545,6 +555,12 @@ that names one decides, then the file's name, otherwise services. jsrun
 returns a new log (every source event kept, with `seqOf` from old to new
 seq) with the map's events placed after their causes, plus the numbered
 hops for the phone list.
+
+**Built (P44):** the design level, `ProjectMap.design()` in
+`engines/map/core/design.ts`, in JavaScript, TypeScript, TSX, Python, Java
+and C++, drawn by `views/CodeDesignView.tsx`; the live design is read from
+jsrun 1.2.0's object events by `design/live.ts`, and the design checks are in
+`design/smells.ts`.
 
 ## 9. App preview and export
 

@@ -5,6 +5,10 @@
 //   1. runs every event-order program through jsrun's real Web Worker: the
 //      printed lines must equal Node's own output, and the whole event log
 //      must be byte-identical to jsrun's log in Node;
+//      the code design view's live programs (tests/fixtures/engineering/
+//      design/live: objects, fields, calls and simulated threads, 1.2.0) have
+//      no Node output to compare (nexora:threads exists only in jsrun), so
+//      only their event logs are compared;
 //   2. runs every Sandbox fixture app (tests/fixtures/engineering/apps)
 //      through the Worker: every response must equal Node's, byte for byte;
 //   3. in Chromium, on the mid-range phone profile (CPU 4× slower, as spike
@@ -24,6 +28,7 @@ import { pathToFileURL } from 'node:url'
 const ROOT = new URL('../../', import.meta.url).pathname
 const PAGE = join(ROOT, 'tests/fixtures/engineering/jsrun-page')
 const ORDER = join(ROOT, 'tests/fixtures/engineering/event-order')
+const DESIGN = join(ROOT, 'tests/fixtures/engineering/design/live')
 
 // The S1 program: a bubble sort of 86 numbers (10,897 recorded steps).
 export const BENCH = `var a = [];
@@ -56,12 +61,14 @@ const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 't
 
 export async function runBrowserCheck({ requireAll = false, log = console.log } = {}) {
   const programs = Object.fromEntries(readdirSync(ORDER).filter((f) => f.endsWith('.mjs')).sort().map((f) => [f, readFileSync(join(ORDER, f), 'utf8')]))
+  const designs = readdirSync(DESIGN).filter((f) => f.endsWith('.js')).sort()
+  for (const f of designs) programs[`design/${f}`] = readFileSync(join(DESIGN, f), 'utf8')
   // Node's own output, and jsrun's log in Node: the references.
   const { jsrun } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/jsrun/host.ts')).href)
   const { canonical } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/core/canonical.ts')).href)
   const ref = {}
   for (const [name, src] of Object.entries(programs)) {
-    const node = spawnSync(process.execPath, [join(ORDER, name)], { encoding: 'utf8' }).stdout.trimEnd().split('\n')
+    const node = name.startsWith('design/') ? null : spawnSync(process.execPath, [join(ORDER, name)], { encoding: 'utf8' }).stdout.trimEnd().split('\n')
     const e = jsrun()
     await e.start({ engine: 'jsrun', engineVersion: '1.0.0', seed: 1, knobs: {}, actions: [], inputs: { files: { 'main.js': src }, entry: 'main.js' } })
     ref[name] = { node, log: canonical(e.events()) }
@@ -133,7 +140,7 @@ export async function runBrowserCheck({ requireAll = false, log = console.log } 
         const got = await page.evaluate((p) => window.__run(p), programs)
         let same = 0
         for (const [prog, r] of Object.entries(got)) {
-          if (JSON.stringify(r.printed) !== JSON.stringify(ref[prog].node)) problems.push(`${name} ${prog}: printed ${JSON.stringify(r.printed)}, Node printed ${JSON.stringify(ref[prog].node)}`)
+          if (ref[prog].node && JSON.stringify(r.printed) !== JSON.stringify(ref[prog].node)) problems.push(`${name} ${prog}: printed ${JSON.stringify(r.printed)}, Node printed ${JSON.stringify(ref[prog].node)}`)
           else if (r.log !== ref[prog].log) problems.push(`${name} ${prog}: the event log differs from jsrun's in Node`)
           else same++
         }

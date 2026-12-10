@@ -344,3 +344,38 @@
   white-space: normal;
   text-align: left;
 }
+
+/* A service's own code, and the zoom to its classes (P44). */
+.sd-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+.sd-code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.sd-file {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+.sd-file:hover {
+  box-shadow: var(--ui-solid-hover);
+}
+.sd-file:focus-within {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}

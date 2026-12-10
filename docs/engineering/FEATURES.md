@@ -155,6 +155,11 @@ then shows exactly which files, functions and tests the change touches, and a
 **change cost** (files and lines touched, tests broken). The learner sees the
 value of a design, not just hears it.
 
+Built so far (P44): `footprint(before, after)` in `design/smells.ts` counts
+the files, lines, classes and methods a change touched (and which already
+existed), and the code design view's Change mode lights them on the classes,
+before and after. The tests broken are counted by the lab that runs them.
+
 ### 12. Honest about what others already do
 
 Interactive system-design simulators already exist (for example Vetora,
@@ -370,6 +375,32 @@ inside one part of them. Built in phase P44; Module 13 is taught in it.
   stripped before jsrun runs them); a Java version of the same design is
   shown beside it, and learners' Java, C++ and Python projects are drawn
   from their code (not run).
+
+**As built (P44, 2026-12).** Reading in `engines/map/core/design.ts`
+(`ProjectMap.design()`, six languages), the live record in
+`design/live.ts` from jsrun 1.2.0's `obj.create`, `obj.field`,
+`call.enter`/`call.exit` (with `obj` and `from`) and `thread.switch`, the
+checks and the change footprint in `design/smells.ts`, the views in
+`views/CodeDesignView.tsx` and `views/SequenceView.tsx` (Nexora Motion's
+`classes` kind: class cards, object cards, UML ends). Seen at
+`/engineering-gallery?section=design`.
+- Three modes: Classes (ELK lays out the cards; a check lights what it
+  names, with why, how to fix, where and its lesson), Running (up to three
+  objects per class appear beside it with their field values; the latest call
+  is an arrow between object cards; a lost update is marked on the field and
+  said in words), Change (the footprint before and after, the files, classes,
+  methods and lines a requirement touched, so the split design visibly
+  touches less).
+- Threads: `import { spawn, join, Lock } from 'nexora:threads'`; threads take
+  turns between statements, drawn from the run's seed, so a race lands on the
+  same step every time.
+- Five checks: too many jobs (LCOM4-style groups, 13-03), a dependency cycle
+  (Tarjan, 13-01), a hub that keeps changing (fan-in × churn, 13-01), a
+  subclass breaking its parent's promise (Liskov, 13-03), a long chain
+  through other objects (Demeter, 13-01).
+- The zoom from the Design Studio: a server block carries its own code
+  (`Block.code`, at most 40 files and 200 KB) and opens it as its classes
+  ("See its classes" in the part's settings).
 
 ### 20. The shop's life story: one system, the whole course
 

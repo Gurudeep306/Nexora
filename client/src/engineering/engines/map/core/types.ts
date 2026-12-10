@@ -6,13 +6,15 @@
 
 /** The layers a project's files are grouped into, top (what people see) to bottom (where data lives). */
 /** Code-point order: the same on every device (never the locale's). */
+import type { Design } from './design.ts'
+
 export const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
 
 export const LAYERS = ['pages', 'routes', 'services', 'data', 'shared'] as const
 export type Layer = (typeof LAYERS)[number]
 
 /** The languages read with a grammar; any other file is listed with nothing read from it. */
-export type MapLanguage = 'javascript' | 'typescript' | 'tsx' | 'python'
+export type MapLanguage = 'javascript' | 'typescript' | 'tsx' | 'python' | 'java' | 'cpp'
 
 /** Where a call goes, when the map can tell. */
 export interface Target {
@@ -83,6 +85,8 @@ export interface MapEdge {
 export interface StaticMap {
   files: MapFile[]
   edges: MapEdge[]
+  /** classes, interfaces and how they relate (P44, core/design.ts); absent in a map saved before it */
+  classDesign?: Design
 }
 
 export interface Impact {

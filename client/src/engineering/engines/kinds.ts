@@ -26,8 +26,12 @@ export const KINDS: Record<string, KindSpec> = {
   // jsrun (P03, ENGINES.md §5): JavaScript with every step recorded
   'code.line': { engine: 'jsrun', data: { step: 'integer', node: 'string' } },
   'var.set': { engine: 'jsrun', data: { name: 'string', value: 'unknown' } },
-  'call.enter': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer' } },
-  'call.exit': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer' } },
+  'call.enter': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer', cls: 'string?', obj: 'integer?', from: 'integer?', thread: 'integer?' } },
+  'call.exit': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer', obj: 'integer?', thread: 'integer?' } },
+  // the code design view (P44): learner objects and their fields, and simulated threads
+  'obj.create': { engine: 'jsrun', data: { obj: 'integer', cls: 'string', fields: 'object', thread: 'integer?' } },
+  'obj.field': { engine: 'jsrun', data: { obj: 'integer', field: 'string', value: 'unknown', thread: 'integer?', race: 'object?' } },
+  'thread.switch': { engine: 'jsrun', data: { thread: 'integer', from: 'integer?', reason: 'string' } },
   'stack': { engine: 'jsrun', data: { frames: 'array' } },
   'await.suspend': { engine: 'jsrun', data: { fn: 'string', call: 'integer', kind: 'string' } },
   'await.resume': { engine: 'jsrun', data: { fn: 'string', call: 'integer', value: 'unknown' } },

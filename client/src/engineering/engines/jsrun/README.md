@@ -66,7 +66,10 @@ source ──► core/instrument.ts ──► QuickJS (WebAssembly, plain build)
 |---|---|---|
 | `code.line` | `step`, `node` | a statement is about to run (`at`: its file, line, column) |
 | `var.set` | `name`, `value` | a variable, field or element is given a value; `name: 'return'` for a return value; a function's parameters, right after its `call.enter` (1.1.0; their sites are numbered after the whole program, so every other site keeps its number) |
-| `call.enter` / `call.exit` | `fn`, `call`, `depth` | a function is entered and left (exit's cause is the entry) |
+| `call.enter` / `call.exit` | `fn`, `call`, `depth`; since 1.2.0 also `cls`, `obj` (the object the method runs on), `from` (the calling object) and `thread` | a function is entered and left (exit's cause is the entry) |
+| `obj.create` | `obj`, `cls`, `fields`, `thread?` | a learner object is first seen as `this` (1.2.0): numbered in order, its most derived class, its fields then |
+| `obj.field` | `obj`, `field`, `value`, `thread?`, `race?` | a followed object's field is written, or an array, map or plain object in it changed in place (compared again when a method on it returns); `race: { with, read, now }` when this write lost another thread's update |
+| `thread.switch` | `thread`, `from?`, `reason` | threads mode: another simulated thread takes its turn (0 is the main program) |
 | `await.suspend` / `await.resume` | `fn`, `call`, … | an `await` or `yield` leaves the stack and comes back |
 | `promise.state` | `promise`, `state`, `value` | a learner `new Promise` is created, resolved or rejected |
 | `promise.then` | `promise`, `state` | a callback is registered on a promise |
@@ -86,6 +89,28 @@ getter never runs.
   the `.then` callbacks they queue;
 - unhandled rejections (QuickJS gives the host no hook for them);
 - anything inside `with`.
+
+**TypeScript** (1.2.0, spike S12): `.ts`, `.mts` and `.cts` files lose
+their types through `adapters/strip-types.ts` (sucrase's `typescript`
+transform only, loaded only when a run has one) before they are
+instrumented. Every line stays where it was, so events point at the
+learner's own lines; enums and parameter properties become code, `.d.ts`
+files are left out, and an import of `./lot` or `./lot.js` finds `lot.ts`.
+A TypeScript syntax error is an uncaught `SyntaxError` at its line. Types
+are not checked: that is the editor's job.
+
+**Threads mode** (1.2.0, for Module 13's 13-07 and the code design view): a
+program that imports `nexora:threads` (`spawn`, `join`, `Lock`), or a run
+with the `threads` knob, gets functions that can pause. Each thread has its
+own call stack; the current one keeps going for 1 to 3 statements, then the
+next is drawn from those that can run, by a generator seeded from the run's
+seed, so the same seed interleaves the same way on every device. Threads
+nobody joined run after the main program; when nothing can ever run again the
+waiting threads end with the deadlock as their error. A race is found by
+versions: a thread that read a field and writes it after another thread
+wrote it in between has lost that update (`obj.field` carries `race`).
+Callbacks passed to built-ins (`map`, `forEach`, a sort comparator) run to
+their end at once, without switching.
 
 ## Limits
 

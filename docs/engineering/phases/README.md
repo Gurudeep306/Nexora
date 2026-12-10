@@ -173,6 +173,6 @@ For each module, in curriculum order:
 | [P41](P41-next-best-step.md) | Your next best step: the adaptive path | P15, P33 | not started | — |
 | [P42](P42-module-15-from-zero.md) | Module 15: start from zero (studied first) | P12, P03, P06, P28 | not started | — |
 | [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | done (the Studio's own screens wait for the owner's approval, step 1) | [Gurudeep306/Nexora#377](https://github.com/Gurudeep306/Nexora/pull/377) |
-| [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | not started (spike S12 done 2026-12-10: sucrase) | — |
+| [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | done (the new pieces, class card, object card, call and thread lane, wait for the owner's approval, step 1) | [Gurudeep306/Nexora#379](https://github.com/Gurudeep306/Nexora/pull/379) |
 | [P45](P45-module-16.md) | Module 16: distributed systems | P20, P19, P43 | not started | — |
 | [P46](P46-university-bar.md) | The university bar: coverage map, deeper layer and labs | P02 | done (four proposed lessons, 04-09, 04-10, 06-13 and 09-12, wait for the owner) | [Gurudeep306/Nexora#360](https://github.com/Gurudeep306/Nexora/pull/360) |

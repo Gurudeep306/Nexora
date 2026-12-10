@@ -21,7 +21,7 @@
   well as colour. The draft is kept in this browser only (a convenience);
   "Save the design" downloads it.
 */
-import { useMemo, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useMemo, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/ui'
 import { Badge } from '@/components/sc/badge'
@@ -54,6 +54,8 @@ import {
   type SettingValue,
   type StudioDesign,
   type StudioFailure,
+  MAX_CODE_BYTES,
+  MAX_CODE_FILES,
 } from '@/engineering/studio/design'
 import { runDesign, type StudioRun } from '@/engineering/studio/run'
 import { review, ruleOf, type Finding } from '@/engineering/studio/review'
@@ -86,6 +88,10 @@ const GUIDE: { block: string | null; tab: Tab }[] = [
 ]
 
 const clone = (d: StudioDesign): StudioDesign => JSON.parse(designJson(d)) as StudioDesign
+
+// The zoom from a service to its classes (P44): the code design view and its grammars load only when opened.
+const LoadedDesign = lazy(() => import('@/engineering/views/design/LoadedDesign').then((m) => ({ default: m.LoadedDesign })))
+const CODE_FILES = '.js,.mjs,.cjs,.ts,.tsx,.py,.java,.cpp,.cc,.hpp,.h'
 
 function readDraft(): StudioDesign | null {
   try {
@@ -688,7 +694,78 @@ function Settings({ t, block, setDesign }: { t: Translator; block: Block; setDes
           )
         })}
       </ul>
+      {block.type === 'server' && <ServiceCode t={t} block={block} setDesign={setDesign} />}
     </section>
+  )
+}
+
+/** The zoom from the Design Studio (P44 step 7): a service carries its own code, and opens it as its classes. */
+function ServiceCode({ t, block, setDesign }: { t: Translator; block: Block; setDesign: SetDesign }) {
+  const [open, setOpen] = useState(false)
+  const [tooBig, setTooBig] = useState(false)
+  const files = block.code ? Object.keys(block.code).length : 0
+  const setCode = (code: Record<string, string> | undefined) =>
+    setDesign((d) => {
+      const b = d.blocks.find((x) => x.id === block.id)
+      if (!b) return
+      if (code) b.code = code
+      else delete b.code
+    })
+  const add = async (e: ChangeEvent<HTMLInputElement>) => {
+    const list = [...(e.target.files ?? [])]
+    e.target.value = ''
+    if (!list.length) return
+    const size = list.reduce((n, f) => n + f.size + f.name.length, 0)
+    if (list.length > MAX_CODE_FILES || size > MAX_CODE_BYTES) {
+      setTooBig(true)
+      return
+    }
+    setTooBig(false)
+    const code: Record<string, string> = {}
+    for (const f of list) code[f.webkitRelativePath || f.name] = await f.text()
+    setCode(code)
+  }
+  const inputId = `sd-code-${block.id}`
+  return (
+    <div className="sd-code" role="group" aria-labelledby={`${inputId}-h`}>
+      <h3 className="sd-h3" id={`${inputId}-h`}>
+        {t('eng.ui.design.code.title')}
+      </h3>
+      {files ? <p className="sd-meta">{t('eng.ui.design.code.files', { count: files })}</p> : <p className="sd-meta">{t('eng.ui.design.code.none')}</p>}
+      {tooBig && (
+        <p className="sd-meta" role="alert">
+          {t('eng.ui.design.code.too-big', { files: MAX_CODE_FILES, kb: MAX_CODE_BYTES / 1000 })}
+        </p>
+      )}
+      <div className="sd-code-actions">
+        {files > 0 && (
+          <Button variant="outline" className="el-touch" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {t(open ? 'eng.ui.design.code.hide' : 'eng.ui.design.code.show')}
+          </Button>
+        )}
+        <label className="sd-file el-touch">
+          <input id={inputId} type="file" multiple accept={CODE_FILES} className="sr-only" onChange={add} />
+          <span>{t(files ? 'eng.ui.design.code.replace' : 'eng.ui.design.code.add')}</span>
+        </label>
+        {files > 0 && (
+          <Button
+            variant="ghost"
+            className="el-touch"
+            onClick={() => {
+              setOpen(false)
+              setCode(undefined)
+            }}
+          >
+            {t('eng.ui.design.code.remove')}
+          </Button>
+        )}
+      </div>
+      {open && block.code && (
+        <Suspense fallback={<p className="sd-meta" role="status">{t('eng.ui.map.reading')}</p>}>
+          <LoadedDesign files={block.code} lang={t.lang} label={t('eng.ui.design.code.view', { name: block.name })} layout="phone" />
+        </Suspense>
+      )}
+    </div>
   )
 }
 

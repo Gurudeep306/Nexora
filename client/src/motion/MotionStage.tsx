@@ -49,6 +49,8 @@ export interface MotionStageProps {
   onSettled?: (index: number) => void
   /** Largest width to use (the stage is centred). */
   maxWidth?: number
+  /** Smallest width to draw at: a wide picture on a phone keeps readable text and scrolls inside its own box. */
+  minWidth?: number
   className?: string
   /** A block drawn with the selection ring. */
   selected?: string | null
@@ -58,7 +60,7 @@ export interface MotionStageProps {
   replay?: number
 }
 
-export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, className, selected, onPick, replay = 0 }: MotionStageProps) {
+export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, minWidth, className, selected, onPick, replay = 0 }: MotionStageProps) {
   const reduced = usePrefersReduced()
   const [wrapRef, width] = useWidth<HTMLDivElement>()
   const n = frames.length
@@ -73,7 +75,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
   })
 
   const metrics = useMemo(() => measureFrames(frames), [frames])
-  const W = Math.max(240, Math.min(maxWidth ?? Infinity, width) - 4)
+  const W = Math.max(240, minWidth ?? 0, Math.min(maxWidth ?? Infinity, width) - 4)
   // Foresighted layout: every structure keeps one place for the whole run (VISUALS.md §1.3).
   const layouts = useMemo<FrameLayout[]>(() => (width ? layoutRun(frames, metrics, W, { foresight: true }) : []), [frames, metrics, W, width])
   const view = useMemo(() => {
@@ -160,7 +162,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
   }, [layouts, frames, from, shown, t, cache, n])
 
   return (
-    <div ref={wrapRef} className={`nm nm-embed${className ? ` ${className}` : ''}`} style={{ display: 'flex', justifyContent: 'center', minWidth: 0 }}>
+    <div ref={wrapRef} className={`nm nm-embed${className ? ` ${className}` : ''}`} style={{ display: 'flex', justifyContent: 'center', minWidth: minWidth ? minWidth + 4 : 0 }}>
       {pic && <Stage pic={pic} view={view} label={label} selected={selected} onPick={onPick} />}
     </div>
   )

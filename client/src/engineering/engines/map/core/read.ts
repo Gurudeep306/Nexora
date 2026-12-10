@@ -14,6 +14,7 @@
   not a call: the live flow shows that crossing, marked "found while running".
 */
 import { dirOf, languageOf, layerOf, normalise, resolveJs, resolvePy } from './resolve.ts'
+import { joinDesign, readClasses, type RawClass } from './design.ts'
 import { byCode, type MapCall, type MapEdge, type MapExport, type MapFile, type MapFunction, type MapImport, type MapLanguage, type StaticMap, type Target } from './types.ts'
 
 /** The few parts of a tree-sitter node the reader uses (web-tree-sitter's Node has them all). */
@@ -34,6 +35,8 @@ export interface SyntaxNode {
 /** Parses source with a language's grammar and hands the root to `use`; the tree is freed after. */
 export interface Grammars {
   withTree<T>(language: MapLanguage, source: string, use: (root: SyntaxNode) => T): T
+  /** Loads the grammars of these languages if they are not loaded yet (each only once). */
+  need?(languages: readonly MapLanguage[]): Promise<void>
 }
 
 /** One file's reading before calls are joined across files. */
@@ -439,6 +442,40 @@ function fileOf(path: string, imports: MapImport[], exports: MapExport[], functi
 }
 
 // ---------------------------------------------------------------------------
+// Java and C++ (P44): read for their design; on the file map they show their
+// imports (Java `import a.b.C`, C++ `#include "x.h"`), their public classes and
+// their methods. Calls are not joined across files in these languages.
+
+function readClassFile(path: string, lang: 'java' | 'cpp', root: SyntaxNode, files: ReadonlySet<string>, cls: readonly RawClass[]): Reading {
+  const imports: MapImport[] = []
+  const exports: MapExport[] = []
+  const functions: MapFunction[] = []
+  const all = [...files]
+  for (const n of kids(root)) {
+    if (lang === 'java' && n.type === 'import_declaration') {
+      const name = kids(n).find((k) => k.type === 'scoped_identifier' || k.type === 'identifier')?.text ?? ''
+      const wild = kids(n).some((k) => k.type === 'asterisk')
+      const rel = name.replace(/\./g, '/')
+      const file = wild ? null : (all.find((f) => f === `${rel}.java` || f.endsWith(`/${rel}.java`)) ?? null)
+      const last = name.slice(name.lastIndexOf('.') + 1)
+      imports.push({ from: name + (wild ? '.*' : ''), file, names: [{ imported: wild ? '*' : last, local: wild ? '*' : last }], kind: 'import', line: line(n) })
+    }
+    if (lang === 'cpp' && n.type === 'preproc_include') {
+      const spec = kids(n).find((k) => k.type === 'string_literal')
+      if (!spec) continue
+      const text = spec.text.slice(1, -1)
+      const want = normalise(`${dirOf(path)}/${text}`) ?? text
+      imports.push({ from: text, file: files.has(want) ? want : files.has(text) ? text : null, names: [{ imported: '*', local: '*' }], kind: 'import', line: line(n) })
+    }
+  }
+  for (const c of cls) {
+    exports.push({ name: c.name, local: c.name, kind: 'class', line: c.line })
+    for (const m of c.methods) if (!m.abstract || lang === 'java') functions.push({ name: `${c.name}.${m.name}`, line: m.line, endLine: m.endLine, exported: m.visibility === 'public' })
+  }
+  return { file: fileOf(path, imports, exports, functions, [], root), bindings: new Map(), instances: new Map() }
+}
+
+// ---------------------------------------------------------------------------
 // Joining calls across files
 
 function joinCalls(readings: Map<string, Reading>) {
@@ -525,13 +562,18 @@ export function readProject(input: Record<string, string>, grammars: Grammars): 
   const paths = [...sources.keys()].sort()
   const set = new Set(paths)
   const readings = new Map<string, Reading>()
+  const raw: RawClass[] = []
   for (const p of paths) {
     const lang = languageOf(p)
     if (!lang) {
       readings.set(p, { file: fileOf(p, [], [], [], [], null), bindings: new Map(), instances: new Map() })
       continue
     }
-    const reading = grammars.withTree(lang, sources.get(p)!, (root) => (lang === 'python' ? readPy(p, root, set) : readJs(p, root, set)))
+    const reading = grammars.withTree(lang, sources.get(p)!, (root) => {
+      const cls = readClasses({ path: p, language: lang, root })
+      raw.push(...cls)
+      return lang === 'python' ? readPy(p, root, set) : lang === 'java' || lang === 'cpp' ? readClassFile(p, lang, root, set, cls) : readJs(p, root, set)
+    })
     readings.set(p, reading)
   }
   joinCalls(readings)
@@ -545,9 +587,11 @@ export function readProject(input: Record<string, string>, grammars: Grammars): 
       for (const n of imp.names) if (!e.names.includes(n.imported)) e.names.push(n.imported)
       edges.set(key, e)
     }
+  const files = paths.map((p) => readings.get(p)!.file)
   return {
-    files: paths.map((p) => readings.get(p)!.file),
+    files,
     edges: [...edges.values()].sort((a, b) => byCode(a.from, b.from) || byCode(a.to, b.to)),
+    classDesign: joinDesign(raw, files),
   }
 }
 

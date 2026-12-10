@@ -36,15 +36,19 @@ import { BrowserWindow } from './browser/BrowserWindow.tsx'
 import { stepList as browserSteps } from './browser/state.ts'
 import { CodePane } from './code/CodePane.tsx'
 import { stepList as codeSteps } from './code/lines.ts'
+import { SequenceView, stepList as sequenceSteps } from './SequenceView.tsx'
+import { stepList as designSteps } from './design/scene.ts'
+import { LoadedDesign } from './design/LoadedDesign.tsx'
 import { WhyPanel } from './why/WhyPanel.tsx'
 import { Scrubber } from './time/Scrubber.tsx'
 import { CircleHelp } from '../adapters/icons.ts'
 import './views.css'
 
-export type ViewId = 'browser' | 'wire' | 'server' | 'code'
+/** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram. */
+export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence'
 
 type Lines = (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => { seq: number; text: string }[]
-const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps }
+const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps }
 
 /**
  * What a page may do with a stage it shows (the lesson player's voice actions
@@ -201,6 +205,8 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
 
   const showcaseSpeed = showcase ? speed * 0.75 : speed
   const props: ViewProps = { events, steps, step, selected, onSelect: select, lang, reducedMotion }
+  // the design view reads the files once (a new object each render would read them again)
+  const designFiles = useMemo(() => ({ ...(files ?? {}) }), [files])
 
   const title = useMemo(() => {
     if (titles?.[step]) return titles[step]
@@ -274,6 +280,10 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         return <BrowserWindow key={`b${replay}`} {...props} />
       case 'code':
         return <CodePane {...props} files={files ?? {}} file={file} />
+      case 'design':
+        return <LoadedDesign files={designFiles} events={events} steps={steps} step={step} selected={selected} onSelect={select} lang={lang} label={label ? `${label}: ${t('eng.ui.view.design')}` : t('eng.ui.view.design')} layout={phone ? 'phone' : 'wide'} initialMode="running" />
+      case 'sequence':
+        return <SequenceView {...props} speed={showcaseSpeed} replay={replay} />
     }
   }
   const nameOf = (v: ViewId) => t(`eng.ui.view.${v}`)

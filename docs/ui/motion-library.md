@@ -79,6 +79,7 @@ Add the maker to `LESSONS` in `motion/lessons.ts` and the tests cover it.
 | `m.circuit(id)` | logic circuit, wired pin to pin | `input`, `output`, `gate`, `wire`, `set`, `evaluate` |
 | `m.filemap(id, layers)` | a project's files in layer bands (the engineering Project map) | `file`, `imports`, `hop`, `rest` |
 | `m.system(id)` | machines on a grid, drawn with their insides and state (`parts.tsx`), joined by links | `part`, `load`, `connect`, `flow`, `traffic` (dots moving along a link, denser for a higher rate; still under reduced motion) |
+| `m.classes(id)` | a code design: class cards (kind line, name, fields, a rule, methods; rows wrap, never cut) on a grid of cells (`at: [col, row]`, columns and rows sized for the widest and tallest card over the run), and object cards with live field values | `card`, `row` (light one field or method row), `rest`, `relate` (UML ends: `extends` and `implements` a hollow triangle, `implements` and `uses` dashed, `has` a hollow diamond at the owner), `instance` (an object to its class, dashed), `call` (an arrow between object cards), `tone` |
 
 Shared verbs on `m`: `mark(ids, tone)`, `calm()`, `point(name, blockId, tone)`,
 `unpoint(name)`, `set({ var: value })` (the variables row), `link(...)`.
@@ -266,4 +267,14 @@ light, dark and at 360 px.
   `NULL` is written out.
 - **Text** is measured and fitted: it shrinks to 12px, then trims with an
   ellipsis and a tooltip; in wrap mode it breaks into whole lines instead.
+- **Cards** (shape `card`, the `classes` kind): a class card has its kind
+  line (`«interface»`, `object`), its name, then its fields and methods under
+  a thin rule, in mono; a row lit by `row(…, { tone })` gets a quiet fill in
+  its tone. A card's width is its widest line within 132–300 px, rounded up so
+  the widest line never wraps by a fraction.
+- **UML ends** (`Link.ends`): a hollow triangle at the head for extends and
+  implements, a hollow diamond at the tail for has; filled with the stage, so
+  the line never shows through.
+- `MotionStage minWidth`: a wide picture on a phone is drawn at least this
+  wide, so its text stays readable, and scrolls inside its own box.
 - **Reduced motion** makes every change instant.
