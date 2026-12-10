@@ -133,6 +133,76 @@
   background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
 }
 
+/* "Ask about this" under the stage (P09): one solid field, the answer below it. */
+.el-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.el-ask-h {
+  margin: 0;
+  padding-inline: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.el-ask-field {
+  border: 0;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+}
+.el-ask-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 2px;
+  min-width: 0;
+}
+.el-ask-note {
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+.el-ask-send {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+}
+.el-ask-out:empty {
+  display: none;
+}
+.el-ask-answer {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 4%, transparent);
+}
+.el-ask-kicker,
+.el-ask-sub,
+.el-ask-busy {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+.el-ask-text {
+  margin: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.el-ask-chain {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 4px;
+  list-style: decimal;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
 /* Boxes: a prediction, the AI check, the check, a drill, the placement check. */
 .el-box {
   display: grid;

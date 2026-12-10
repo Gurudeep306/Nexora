@@ -19,7 +19,7 @@
 
   Views never call engines (C5): the stage passes them the run's events.
 */
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from '../adapters/react.ts'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from '../adapters/react.ts'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/sc/sheet'
 import type { EngineEvent } from '../contracts.ts'
 import { translator } from '../i18n/index.ts'
@@ -45,6 +45,23 @@ export type ViewId = 'browser' | 'wire' | 'server' | 'code'
 
 type Lines = (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => { seq: number; text: string }[]
 const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps }
+
+/**
+ * What a page may do with a stage it shows (the lesson player's voice actions
+ * and "Ask about this", P09). Every call reads the stage as it is now.
+ */
+export interface StageApi {
+  step(): number
+  total(): number
+  go(step: number): void
+  /** Bring a view forward; false when this stage has no such view. */
+  view(v: ViewId): boolean
+  why(open: boolean): void
+  replay(): void
+  /** The event the learner is asking about: the Why question, else the selection, else the step's last event. */
+  asking(): number | undefined
+  el(): HTMLElement | null
+}
 
 export interface StageProps {
   events: readonly EngineEvent[]
@@ -73,6 +90,8 @@ export interface StageProps {
   initialSelected?: number
   /** Open with the Why panel showing. */
   initialWhy?: boolean
+  /** Hands the page a way to drive this stage (voice, "Ask about this"). */
+  onApi?(api: StageApi | null): void
 }
 
 function useMedia(query: string): boolean {
@@ -97,7 +116,7 @@ function isTyping(el: EventTarget | null): boolean {
 
 const LABEL_ID: Record<Provenance, string> = { Live: 'eng.ui.label.live', Recorded: 'eng.ui.label.recorded', Model: 'eng.ui.label.model' }
 
-export function Stage({ events, steps, views, provenance, lang, files, file, titles, initialStep = 0, onStep, initialShowcase = false, layout, label, initialSelected, initialWhy = false }: StageProps) {
+export function Stage({ events, steps, views, provenance, lang, files, file, titles, initialStep = 0, onStep, initialShowcase = false, layout, label, initialSelected, initialWhy = false, onApi }: StageProps) {
   const t = useMemo(() => translator(lang), [lang])
   const mqPhone = useMedia('(max-width: 639px)')
   const mqWide = useMedia('(min-width: 1024px)')
@@ -157,16 +176,19 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
     [moveTo],
   )
   const whySeq = asked !== undefined && events[asked] ? asked : (selected ?? rangeOf(steps, step)?.to)
-  const openWhy = (open: boolean) => {
-    if (open) {
-      const q = selected ?? rangeOf(steps, step)?.to
-      if (q !== undefined) {
-        setSelected(q)
-        setAsked(q)
+  const openWhy = useCallback(
+    (open: boolean) => {
+      if (open) {
+        const q = selected ?? rangeOf(steps, step)?.to
+        if (q !== undefined) {
+          setSelected(q)
+          setAsked(q)
+        }
       }
-    }
-    setWhyOpen(open)
-  }
+      setWhyOpen(open)
+    },
+    [selected, steps, step],
+  )
   // "Show" in the Why panel: move to the cause; a code line also brings the Code view forward.
   const showCause = (seq: number, code: boolean) => {
     moveTo(seq)
@@ -256,12 +278,38 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
   }
   const nameOf = (v: ViewId) => t(`eng.ui.view.${v}`)
   const shown: ViewId[] = partner ? [current, partner].sort((a, b) => tabs.indexOf(a) - tabs.indexOf(b)) : [current]
+  // The page's handle reads the latest state through a ref, so it never goes stale.
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const liveRef = useRef({ step, total, tabs, whySeq, setStep, openWhy, setActive, setReplay })
+  useLayoutEffect(() => {
+    liveRef.current = { step, total, tabs, whySeq, setStep, openWhy, setActive, setReplay }
+  }, [step, total, tabs, whySeq, setStep, openWhy])
+  useEffect(() => {
+    if (!onApi) return
+    const api: StageApi = {
+      step: () => liveRef.current.step,
+      total: () => liveRef.current.total,
+      go: (s) => liveRef.current.setStep(s),
+      view: (v) => {
+        if (!liveRef.current.tabs.includes(v)) return false
+        liveRef.current.setActive(v)
+        return true
+      },
+      why: (open) => liveRef.current.openWhy(open),
+      replay: () => liveRef.current.setReplay((r) => r + 1),
+      asking: () => liveRef.current.whySeq,
+      el: () => rootRef.current,
+    }
+    onApi(api)
+    return () => onApi(null)
+  }, [onApi])
   const keysId = useId()
   const whyId = useId()
   const tabIds = useMemo(() => Object.fromEntries(views.map((v) => [v, `${keysId}-${v}`])), [views, keysId])
 
   return (
     <div
+      ref={rootRef}
       className="ev-stage"
       data-showcase={showcase || undefined}
       data-layout={phone ? 'phone' : wide ? 'wide' : 'normal'}

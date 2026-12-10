@@ -6,12 +6,17 @@
 */
 import { useEffect, useState } from 'react'
 import type { Translator } from '@/engineering/i18n/t'
-import { Stage } from '@/engineering/views/Stage'
+import { Stage, type StageApi } from '@/engineering/views/Stage'
 import type { StoryRun } from '@/engineering/views/time/story'
 import type { LessonBundle } from '@/engineering/lesson/content'
 import { beforeAnswer, openingStep, sceneRecord, type Player, type SceneDef } from '@/engineering/lesson/scene'
+import { StageAsk, type StageAskProps } from './StageAsk'
+import { useStageVoice } from './stageVoice'
 
-export function LessonStage({ t, lang, bundle, sceneName, waiting, play, label }: { t: Translator; lang: string; bundle: LessonBundle; sceneName: string; waiting: boolean; play: Player; label: string }) {
+export function LessonStage({ t, lang, bundle, sceneName, waiting, play, label, guru }: { t: Translator; lang: string; bundle: LessonBundle; sceneName: string; waiting: boolean; play: Player; label: string; guru: StageAskProps['guru'] }) {
+  // The stage's handle: its voice actions and "Ask about this" drive and read it.
+  const [stage, setStage] = useState<StageApi | null>(null)
+  useStageVoice(t, stage)
   const scene: SceneDef | undefined = bundle.scenes[sceneName]
   const [state, setState] = useState<{ key: string; run: StoryRun | null; failed: boolean }>({ key: '', run: null, failed: false })
   const key = `${bundle.lesson.id}:${sceneName}:${waiting ? 'wait' : 'all'}`
@@ -55,8 +60,10 @@ export function LessonStage({ t, lang, bundle, sceneName, waiting, play, label }
         files={run.files}
         initialStep={openingStep(run, scene, !waiting)}
         label={label}
+        onApi={setStage}
       />
       {waiting && <p className="el-stage-wait">{t('eng.ui.stage.waiting')}</p>}
+      <StageAsk t={t} lang={lang} lesson={bundle.lesson.id} stage={stage} events={run.events} files={run.files} guru={guru} title={label} />
     </>
   )
 }

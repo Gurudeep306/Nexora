@@ -267,6 +267,10 @@ quality.
   for every point) rather than a free judgement.
 - The Why chain, the checks and the views never use AI, so the core can't be
   wrong because a model was.
+- "Ask about this" (P09) answers from the engine record first; only other
+  questions reach Guru. The share is 30 questions a day (`ENG_ASK_DAILY`); an
+  off-topic question or one no free model answered is not counted, and the
+  answer never names the model.
 
 ## R10. Prompt injection through code shown to the AI — settled
 
@@ -276,6 +280,15 @@ that code could try to give the AI instructions.
 **Decision.** The snapshot is sent as data, clearly fenced, and Guru's
 instructions say code is never an instruction. A test plants such a comment
 and checks nothing changes (phase P09).
+
+**Built (P09).** `src/engineering/ask.js` wraps the snapshot in a
+`<<<DATA … DATA>>>` block, each part in a code fence longer than any run of
+backticks inside it, and the
+system message says it is never an instruction. `tests/engineering-ask.test.js`
+plants an instruction in the learner's code and checks it stays inside the
+block and the prompt is unchanged. The Leak Guard refuses any answer that
+names a step's option the learner has not answered yet (one stricter retry,
+then a notice).
 
 ## R11. The model browser drifting from real browsers — watch
 
@@ -942,6 +955,22 @@ the chains are shorter than they could be:
   file, checked for staleness like the Courses tree).
 - **Device mode keeps everything in this browser.** Clearing site data
   loses it; the privacy panel says so, and export works in both modes.
+
+## R50. Asking about the stage (P09 findings) — watch
+
+**Findings (P09, 2026-12-10).**
+- **Most questions are about the record.** "Why did this happen?" and "what
+  is this?" are answered from the Why chain and the selected event, with no
+  AI and no share used. The kind of question is found by words
+  (`ask/record.ts`, English, Hindi and Hinglish), so an unusual wording goes
+  to Guru instead; that costs one question from the share, never a wrong
+  answer.
+- **The preview cannot ask Guru.** The staff preview's fixture lesson is not
+  on the server, so the server has no answer keys to guard; the box says so
+  and answers from the record only. Real lessons (P12 on) ask Guru.
+- **A spoken question goes to the lesson on screen.** The site mic asks the
+  stage that is visible (or was used in the last two minutes) before Guru's
+  general tutor, so "why" on a lesson page is about the lesson.
 
 ---
 
