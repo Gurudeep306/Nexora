@@ -1,6 +1,7 @@
 import type { SyllabusEntry, Topic, TopicMeta } from '../../types'
 import type { PlLang } from './langs'
 import { PL_CURRICULUM, type PlTopicInfo, type PlUnit } from './curriculum'
+import plFirstProgramMeta from './pl-first-program/meta'
 import plVariablesMeta from './pl-variables/meta'
 
 /**
@@ -9,6 +10,7 @@ import plVariablesMeta from './pl-variables/meta'
  * rest are listed and marked "being written", so the whole course is visible.
  */
 const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: Topic }> }> = {
+  'pl-first-program': { meta: plFirstProgramMeta, load: () => import('./pl-first-program') },
   'pl-variables': { meta: plVariablesMeta, load: () => import('./pl-variables') },
 }
 
