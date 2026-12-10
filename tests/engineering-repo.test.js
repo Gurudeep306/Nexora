@@ -301,3 +301,52 @@ test('the browser keeps its own limits: 20 MB counted as it arrives, 20 s, and t
   const en = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'engineering', 'i18n', 'en.json'), 'utf8'));
   for (const p of ['address', 'missing', 'too-big', 'slow', 'unreachable', 'share', 'busy', 'signin', 'none']) assert.ok(en[`eng.ui.map.repo.${p}`], p);
 });
+
+test('the share is given back before an error answer goes out, so a quick retry never sees it used', async () => {
+  const repo = require('../src/engineering/repo');
+  // a stand-in response that notes when the answer goes out
+  const stand = (order) => ({
+    headersSent: false,
+    statusCode: 0,
+    status(s) {
+      this.statusCode = s;
+      return this;
+    },
+    json() {
+      this.headersSent = true;
+      order.push('answer');
+    },
+    set() {},
+    write() {
+      this.headersSent = true;
+      return true;
+    },
+    end() {},
+    destroy() {},
+    once() {},
+  });
+  for (const [name, fetchImpl, status] of [
+    ['missing', async () => new Response('Not Found', { status: 404 }), 404],
+    ['moved', async () => new Response(null, { status: 302, headers: { Location: 'https://example.com' } }), 404],
+    ['too big', async () => new Response(pieces(1, 10), { status: 200, headers: { 'Content-Length': String(21 * 1024 * 1024) } }), 413],
+    ['unreachable', async () => { throw new TypeError('fetch failed'); }, 502],
+  ]) {
+    const order = [];
+    const res = stand(order);
+    const out = await repo.streamArchive({ owner: 'a', repo: 'b' }, res, {
+      fetchImpl,
+      beforeError: async () => {
+        await new Promise((r) => setTimeout(r, 5));
+        order.push('share back');
+      },
+    });
+    assert.equal(out.sent, false, name);
+    assert.equal(res.statusCode, status, name);
+    assert.deepEqual(order, ['share back', 'answer'], name);
+  }
+  // a whole archive gives nothing back
+  let gave = false;
+  const out = await repo.streamArchive({ owner: 'a', repo: 'b' }, stand([]), { fetchImpl: async () => new Response(pieces(2, 10), { status: 200 }), beforeError: async () => { gave = true; } });
+  assert.equal(out.sent, true);
+  assert.equal(gave, false);
+});
