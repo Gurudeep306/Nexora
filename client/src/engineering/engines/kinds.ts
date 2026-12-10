@@ -144,6 +144,10 @@ export const KINDS: Record<string, KindSpec> = {
   'git.rebase': { engine: 'git', data: { onto: 'unknown', picked: 'array', done: 'boolean' } },
   'git.abort': { engine: 'git', data: { operation: 'string' } },
   'git.error': { engine: 'git', data: { code: 'string', data: 'object' } },
+  // map (P11, ENGINES.md §8): the Project map's live flow, placed on files and functions
+  'map.file.enter': { engine: 'map', data: { file: 'string', fn: 'string', from: 'string' } },
+  'map.file.exit': { engine: 'map', data: { file: 'string', fn: 'string', to: 'string' } },
+  'map.call': { engine: 'map', data: { file: 'string', fn: 'string', fromFile: 'string', fromFn: 'string', args: 'array', result: 'unknown', found: 'string' } },
 }
 
 /** The message id of a kind's step-list line. */

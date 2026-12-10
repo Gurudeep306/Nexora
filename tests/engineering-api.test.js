@@ -241,7 +241,7 @@ test('export gives back all my learning data, never a lab seed; delete removes i
   assert.match(r.headers.get('content-disposition') || '', /attachment/);
   const t = r.body.tables;
   assert.equal(r.body.kind, 'nexora-engineering-export');
-  assert.deepEqual(Object.keys(t).sort(), ['eng_ai_checks', 'eng_ask', 'eng_checks', 'eng_deeper', 'eng_drills', 'eng_labs', 'eng_placement', 'eng_predictions', 'eng_progress']);
+  assert.deepEqual(Object.keys(t).sort(), ['eng_ai_checks', 'eng_ask', 'eng_checks', 'eng_deeper', 'eng_drills', 'eng_labs', 'eng_placement', 'eng_predictions', 'eng_progress', 'eng_repo']);
   assert.equal(t.eng_progress[0].state, 'done');
   assert.equal(t.eng_drills[0].answer, 'A POST may change data, so a second one could order twice.');
   assert.deepEqual(t.eng_checks.map((c) => c.answers), [{ c1: 'b' }, { c1: 'a' }]);

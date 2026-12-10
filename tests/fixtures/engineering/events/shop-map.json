@@ -1,0 +1,2225 @@
+{
+ "files": {
+  "data/orders.js": "import { store } from 'nexora:server'\n\nconst orders = store('orders')\n\nexport function saveOrder(row) {\n  return orders.insert(row)\n}\n\nexport function loadOrder(id) {\n  return orders.get(id)\n}\n",
+  "lib/money.js": "export function toPaise(price) {\n  return Math.round(Number(price) * 100)\n}\n\nexport function rupees(paise) {\n  return `₹${(paise / 100).toFixed(2)}`\n}\n",
+  "routes/cart.js": "import { cartPage } from '../views/pages.js'\n\nexport function showCart(req, res) {\n  res.send(cartPage(['book']))\n}\n",
+  "routes/orders.js": "import { placeOrder, findOrder } from '../services/orders.js'\nimport { orderPage } from '../views/pages.js'\n\nexport function create(req, res) {\n  const order = placeOrder(req.body.item, req.body.price)\n  res.redirect(303, `/orders/${order.id}`)\n}\n\nexport function show(req, res) {\n  const order = findOrder(req.params.id)\n  if (!order) return res.status(404).send('No such order')\n  res.send(orderPage(order))\n}\n",
+  "server.js": "// The shop, in layers: routes call services, services call the data layer,\n// pages are drawn by the views. The Project map's fixture (P11); it runs in\n// the Sandbox, so its live flow comes from real engine events.\nimport { server } from 'nexora:server'\nimport { showCart } from './routes/cart.js'\nimport * as orders from './routes/orders.js'\n\nconst app = server()\n\napp.get('/cart', showCart)\napp.post('/orders', orders.create)\napp.get('/orders/:id', orders.show)\n\nexport default app\n",
+  "services/orders.js": "import { saveOrder, loadOrder } from '../data/orders.js'\nimport { toPaise } from '../lib/money.js'\n\nexport function placeOrder(item, price) {\n  return saveOrder({ item, paise: toPaise(price) })\n}\n\nexport function findOrder(id) {\n  return loadOrder(id)\n}\n",
+  "views/pages.js": "import { rupees } from '../lib/money.js'\n\nexport function cartPage(items) {\n  return `<h1>Cart</h1><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`\n}\n\nexport function orderPage(order) {\n  return `<h1>Order ${order.id}</h1><p>${order.item} for ${rupees(order.paise)}</p>`\n}\n"
+ },
+ "events": [
+  {
+   "seq": 0,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 12,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 1,
+    "col": 1
+   }
+  },
+  {
+   "seq": 1,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 17,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 5,
+    "col": 1
+   }
+  },
+  {
+   "seq": 2,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 57,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 3,
+    "col": 1
+   }
+  },
+  {
+   "seq": 3,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 65,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 7,
+    "col": 1
+   }
+  },
+  {
+   "seq": 4,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 22,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "routes/cart.js",
+    "line": 3,
+    "col": 1
+   }
+  },
+  {
+   "seq": 5,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 0,
+    "node": "VariableDeclaration"
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 3,
+    "col": 1
+   }
+  },
+  {
+   "seq": 6,
+   "action": 0,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "orders",
+    "value": {
+     "t": "object",
+     "props": {
+      "insert": {
+       "t": "function",
+       "name": "insert"
+      },
+      "get": {
+       "t": "function",
+       "name": "get"
+      },
+      "list": {
+       "t": "function",
+       "name": "list"
+      },
+      "update": {
+       "t": "function",
+       "name": "update"
+      },
+      "remove": {
+       "t": "function",
+       "name": "remove"
+      },
+      "set": {
+       "t": "function",
+       "name": "set"
+      }
+     },
+     "keys": 6
+    }
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 3,
+    "col": 7
+   }
+  },
+  {
+   "seq": 7,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 2,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 5,
+    "col": 1
+   }
+  },
+  {
+   "seq": 8,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 7,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 9,
+    "col": 1
+   }
+  },
+  {
+   "seq": 9,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 47,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 4,
+    "col": 1
+   }
+  },
+  {
+   "seq": 10,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 52,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 8,
+    "col": 1
+   }
+  },
+  {
+   "seq": 11,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 26,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 4,
+    "col": 1
+   }
+  },
+  {
+   "seq": 12,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 32,
+    "node": "ExportNamedDeclaration"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 9,
+    "col": 1
+   }
+  },
+  {
+   "seq": 13,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 41,
+    "node": "VariableDeclaration"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 8,
+    "col": 1
+   }
+  },
+  {
+   "seq": 14,
+   "action": 0,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "app",
+    "value": {
+     "t": "object",
+     "props": {
+      "get": {
+       "t": "function",
+       "name": "get"
+      },
+      "post": {
+       "t": "function",
+       "name": "post"
+      },
+      "put": {
+       "t": "function",
+       "name": "put"
+      },
+      "patch": {
+       "t": "function",
+       "name": "patch"
+      },
+      "delete": {
+       "t": "function",
+       "name": "delete"
+      },
+      "options": {
+       "t": "function",
+       "name": "options"
+      },
+      "use": {
+       "t": "function",
+       "name": "use"
+      }
+     },
+     "keys": 7
+    }
+   },
+   "at": {
+    "file": "server.js",
+    "line": 8,
+    "col": 7
+   }
+  },
+  {
+   "seq": 15,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 43,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 10,
+    "col": 1
+   }
+  },
+  {
+   "seq": 16,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 44,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 11,
+    "col": 1
+   }
+  },
+  {
+   "seq": 17,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 45,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 12,
+    "col": 1
+   }
+  },
+  {
+   "seq": 18,
+   "action": 0,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 46,
+    "node": "ExportDefaultDeclaration"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 14,
+    "col": 1
+   }
+  },
+  {
+   "seq": 19,
+   "action": 1,
+   "t": 0,
+   "kind": "task.queue",
+   "data": {
+    "task": 1,
+    "timer": 0,
+    "source": "host"
+   }
+  },
+  {
+   "seq": 20,
+   "action": 1,
+   "t": 0,
+   "kind": "task.run",
+   "data": {
+    "task": 1,
+    "timer": 0,
+    "source": "host"
+   },
+   "cause": {
+    "event": 19
+   }
+  },
+  {
+   "seq": 21,
+   "action": 1,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 1,
+    "state": "pending"
+   },
+   "at": {
+    "file": "server.js",
+    "line": 14,
+    "col": 1
+   }
+  },
+  {
+   "seq": 22,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 23,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 24,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 25,
+   "action": 1,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/cart",
+    "path": "/cart",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ]
+    ],
+    "body": ""
+   }
+  },
+  {
+   "seq": 26,
+   "action": 1,
+   "t": 0,
+   "kind": "route.match",
+   "data": {
+    "route": "GET /cart",
+    "params": {}
+   },
+   "cause": {
+    "event": 25
+   }
+  },
+  {
+   "seq": 27,
+   "action": 1,
+   "t": 0,
+   "kind": "handler.enter",
+   "data": {
+    "name": "showCart",
+    "route": "GET /cart"
+   },
+   "cause": {
+    "event": 26
+   }
+  },
+  {
+   "seq": 28,
+   "action": 1,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "showCart",
+    "call": 1,
+    "depth": 0
+   },
+   "at": {
+    "file": "routes/cart.js",
+    "line": 3,
+    "col": 8
+   }
+  },
+  {
+   "seq": 29,
+   "action": 1,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "req",
+    "value": {
+     "t": "object",
+     "props": {
+      "method": "GET",
+      "url": "/cart",
+      "path": "/cart",
+      "params": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "query": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "headers": {
+       "t": "object",
+       "props": {
+        "host": "shop.example"
+       },
+       "keys": 1
+      },
+      "cookies": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "body": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "header": {
+       "t": "function",
+       "name": "header"
+      }
+     },
+     "keys": 9
+    }
+   },
+   "at": {
+    "file": "routes/cart.js",
+    "line": 3,
+    "col": 26
+   }
+  },
+  {
+   "seq": 30,
+   "action": 1,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "res",
+    "value": {
+     "t": "object",
+     "props": {
+      "statusCode": 200,
+      "headersSent": false,
+      "status": {
+       "t": "function",
+       "name": "status"
+      },
+      "header": {
+       "t": "function",
+       "name": "header"
+      },
+      "cookie": {
+       "t": "function",
+       "name": "cookie"
+      },
+      "send": {
+       "t": "function",
+       "name": "send"
+      },
+      "json": {
+       "t": "function",
+       "name": "json"
+      },
+      "redirect": {
+       "t": "function",
+       "name": "redirect"
+      }
+     },
+     "keys": 8
+    }
+   },
+   "at": {
+    "file": "routes/cart.js",
+    "line": 3,
+    "col": 26
+   }
+  },
+  {
+   "seq": 31,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 24,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "routes/cart.js",
+    "line": 4,
+    "col": 3
+   }
+  },
+  {
+   "seq": 32,
+   "action": 1,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "cartPage",
+    "call": 2,
+    "depth": 1
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 3,
+    "col": 8
+   }
+  },
+  {
+   "seq": 33,
+   "action": 1,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "items",
+    "value": {
+     "t": "array",
+     "length": 1,
+     "items": [
+      "book"
+     ]
+    }
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 3,
+    "col": 26
+   }
+  },
+  {
+   "seq": 34,
+   "action": 1,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 59,
+    "node": "ReturnStatement"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 4,
+    "col": 3
+   }
+  },
+  {
+   "seq": 35,
+   "action": 1,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "(anonymous)",
+    "call": 3,
+    "depth": 2
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 4,
+    "col": 40
+   }
+  },
+  {
+   "seq": 36,
+   "action": 1,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "i",
+    "value": "book"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 4,
+    "col": 41
+   }
+  },
+  {
+   "seq": 37,
+   "action": 1,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": "<li>book</li>"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 4,
+    "col": 47
+   }
+  },
+  {
+   "seq": 38,
+   "action": 1,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "(anonymous)",
+    "call": 3,
+    "depth": 2
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 4,
+    "col": 40
+   },
+   "cause": {
+    "event": 35
+   }
+  },
+  {
+   "seq": 39,
+   "action": 1,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": "<h1>Cart</h1><ul><li>book</li></ul>"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 4,
+    "col": 3
+   }
+  },
+  {
+   "seq": 40,
+   "action": 1,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "cartPage",
+    "call": 2,
+    "depth": 1
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 3,
+    "col": 8
+   },
+   "cause": {
+    "event": 32
+   }
+  },
+  {
+   "seq": 41,
+   "action": 1,
+   "t": 0,
+   "kind": "http.response",
+   "data": {
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "35"
+     ]
+    ],
+    "body": "<h1>Cart</h1><ul><li>book</li></ul>",
+    "raw": "PGgxPkNhcnQ8L2gxPjx1bD48bGk+Ym9vazwvbGk+PC91bD4="
+   },
+   "cause": {
+    "event": 25
+   }
+  },
+  {
+   "seq": 42,
+   "action": 1,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "showCart",
+    "call": 1,
+    "depth": 0
+   },
+   "at": {
+    "file": "routes/cart.js",
+    "line": 3,
+    "col": 8
+   },
+   "cause": {
+    "event": 28
+   }
+  },
+  {
+   "seq": 43,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 44,
+   "action": 1,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 2,
+    "state": "fulfilled"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 4,
+    "col": 3
+   }
+  },
+  {
+   "seq": 45,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.queue",
+   "data": {
+    "source": "reaction",
+    "promise": 2
+   }
+  },
+  {
+   "seq": 46,
+   "action": 1,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 47,
+   "action": 2,
+   "t": 0,
+   "kind": "task.queue",
+   "data": {
+    "task": 2,
+    "timer": 0,
+    "source": "host"
+   }
+  },
+  {
+   "seq": 48,
+   "action": 2,
+   "t": 0,
+   "kind": "task.run",
+   "data": {
+    "task": 2,
+    "timer": 0,
+    "source": "host"
+   },
+   "cause": {
+    "event": 47
+   }
+  },
+  {
+   "seq": 49,
+   "action": 2,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 3,
+    "state": "pending"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 4,
+    "col": 3
+   }
+  },
+  {
+   "seq": 50,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 51,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 52,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 53,
+   "action": 2,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "POST",
+    "url": "https://shop.example/orders",
+    "path": "/orders",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ],
+     [
+      "Content-Type",
+      "application/x-www-form-urlencoded"
+     ]
+    ],
+    "body": "item=book&price=499"
+   }
+  },
+  {
+   "seq": 54,
+   "action": 2,
+   "t": 0,
+   "kind": "route.match",
+   "data": {
+    "route": "POST /orders",
+    "params": {}
+   },
+   "cause": {
+    "event": 53
+   }
+  },
+  {
+   "seq": 55,
+   "action": 2,
+   "t": 0,
+   "kind": "handler.enter",
+   "data": {
+    "name": "create",
+    "route": "POST /orders"
+   },
+   "cause": {
+    "event": 54
+   }
+  },
+  {
+   "seq": 56,
+   "action": 2,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "create",
+    "call": 4,
+    "depth": 0
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 4,
+    "col": 8
+   }
+  },
+  {
+   "seq": 57,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "req",
+    "value": {
+     "t": "object",
+     "props": {
+      "method": "POST",
+      "url": "/orders",
+      "path": "/orders",
+      "params": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "query": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "headers": {
+       "t": "object",
+       "props": {
+        "host": "shop.example",
+        "content-type": "application/x-www-form-urlencoded"
+       },
+       "keys": 2
+      },
+      "cookies": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "body": {
+       "t": "object",
+       "props": {
+        "item": "book",
+        "price": "499"
+       },
+       "keys": 2
+      },
+      "header": {
+       "t": "function",
+       "name": "header"
+      }
+     },
+     "keys": 9
+    }
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 4,
+    "col": 24
+   }
+  },
+  {
+   "seq": 58,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "res",
+    "value": {
+     "t": "object",
+     "props": {
+      "statusCode": 200,
+      "headersSent": false,
+      "status": {
+       "t": "function",
+       "name": "status"
+      },
+      "header": {
+       "t": "function",
+       "name": "header"
+      },
+      "cookie": {
+       "t": "function",
+       "name": "cookie"
+      },
+      "send": {
+       "t": "function",
+       "name": "send"
+      },
+      "json": {
+       "t": "function",
+       "name": "json"
+      },
+      "redirect": {
+       "t": "function",
+       "name": "redirect"
+      }
+     },
+     "keys": 8
+    }
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 4,
+    "col": 24
+   }
+  },
+  {
+   "seq": 59,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 28,
+    "node": "VariableDeclaration"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 5,
+    "col": 3
+   }
+  },
+  {
+   "seq": 60,
+   "action": 2,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "placeOrder",
+    "call": 5,
+    "depth": 1
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 4,
+    "col": 8
+   }
+  },
+  {
+   "seq": 61,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "item",
+    "value": "book"
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 4,
+    "col": 28
+   }
+  },
+  {
+   "seq": 62,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "price",
+    "value": "499"
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 4,
+    "col": 28
+   }
+  },
+  {
+   "seq": 63,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 49,
+    "node": "ReturnStatement"
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 5,
+    "col": 3
+   }
+  },
+  {
+   "seq": 64,
+   "action": 2,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "toPaise",
+    "call": 6,
+    "depth": 2
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 1,
+    "col": 8
+   }
+  },
+  {
+   "seq": 65,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "price",
+    "value": "499"
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 1,
+    "col": 25
+   }
+  },
+  {
+   "seq": 66,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 14,
+    "node": "ReturnStatement"
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 2,
+    "col": 3
+   }
+  },
+  {
+   "seq": 67,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": 49900
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 2,
+    "col": 3
+   }
+  },
+  {
+   "seq": 68,
+   "action": 2,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "toPaise",
+    "call": 6,
+    "depth": 2
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 1,
+    "col": 8
+   },
+   "cause": {
+    "event": 64
+   }
+  },
+  {
+   "seq": 69,
+   "action": 2,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "saveOrder",
+    "call": 7,
+    "depth": 2
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 5,
+    "col": 8
+   }
+  },
+  {
+   "seq": 70,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "row",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "paise": 49900
+     },
+     "keys": 2
+    }
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 5,
+    "col": 27
+   }
+  },
+  {
+   "seq": 71,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 4,
+    "node": "ReturnStatement"
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 6,
+    "col": 3
+   }
+  },
+  {
+   "seq": 72,
+   "action": 2,
+   "t": 0,
+   "kind": "db.insert",
+   "data": {
+    "store": "orders",
+    "id": "1",
+    "row": {
+     "item": "book",
+     "paise": 49900,
+     "id": "1"
+    }
+   },
+   "cause": {
+    "event": 53
+   }
+  },
+  {
+   "seq": 73,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "paise": 49900,
+      "id": "1"
+     },
+     "keys": 3
+    }
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 6,
+    "col": 3
+   }
+  },
+  {
+   "seq": 74,
+   "action": 2,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "saveOrder",
+    "call": 7,
+    "depth": 2
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 5,
+    "col": 8
+   },
+   "cause": {
+    "event": 69
+   }
+  },
+  {
+   "seq": 75,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "paise": 49900,
+      "id": "1"
+     },
+     "keys": 3
+    }
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 5,
+    "col": 3
+   }
+  },
+  {
+   "seq": 76,
+   "action": 2,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "placeOrder",
+    "call": 5,
+    "depth": 1
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 4,
+    "col": 8
+   },
+   "cause": {
+    "event": 60
+   }
+  },
+  {
+   "seq": 77,
+   "action": 2,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "order",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "paise": 49900,
+      "id": "1"
+     },
+     "keys": 3
+    }
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 5,
+    "col": 9
+   }
+  },
+  {
+   "seq": 78,
+   "action": 2,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 30,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 6,
+    "col": 3
+   }
+  },
+  {
+   "seq": 79,
+   "action": 2,
+   "t": 0,
+   "kind": "http.response",
+   "data": {
+    "status": 303,
+    "reason": "See Other",
+    "headers": [
+     [
+      "Location",
+      "/orders/1"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ],
+    "body": "",
+    "raw": ""
+   },
+   "cause": {
+    "event": 53
+   }
+  },
+  {
+   "seq": 80,
+   "action": 2,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "create",
+    "call": 4,
+    "depth": 0
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 4,
+    "col": 8
+   },
+   "cause": {
+    "event": 56
+   }
+  },
+  {
+   "seq": 81,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 82,
+   "action": 2,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 4,
+    "state": "fulfilled"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 6,
+    "col": 3
+   }
+  },
+  {
+   "seq": 83,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.queue",
+   "data": {
+    "source": "reaction",
+    "promise": 4
+   }
+  },
+  {
+   "seq": 84,
+   "action": 2,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 85,
+   "action": 3,
+   "t": 0,
+   "kind": "task.queue",
+   "data": {
+    "task": 3,
+    "timer": 0,
+    "source": "host"
+   }
+  },
+  {
+   "seq": 86,
+   "action": 3,
+   "t": 0,
+   "kind": "task.run",
+   "data": {
+    "task": 3,
+    "timer": 0,
+    "source": "host"
+   },
+   "cause": {
+    "event": 85
+   }
+  },
+  {
+   "seq": 87,
+   "action": 3,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 5,
+    "state": "pending"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 6,
+    "col": 3
+   }
+  },
+  {
+   "seq": 88,
+   "action": 3,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 89,
+   "action": 3,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 90,
+   "action": 3,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 91,
+   "action": 3,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "GET",
+    "url": "https://shop.example/orders/1",
+    "path": "/orders/1",
+    "headers": [
+     [
+      "Host",
+      "shop.example"
+     ]
+    ],
+    "body": ""
+   }
+  },
+  {
+   "seq": 92,
+   "action": 3,
+   "t": 0,
+   "kind": "route.match",
+   "data": {
+    "route": "GET /orders/:id",
+    "params": {
+     "id": "1"
+    }
+   },
+   "cause": {
+    "event": 91
+   }
+  },
+  {
+   "seq": 93,
+   "action": 3,
+   "t": 0,
+   "kind": "handler.enter",
+   "data": {
+    "name": "show",
+    "route": "GET /orders/:id"
+   },
+   "cause": {
+    "event": 92
+   }
+  },
+  {
+   "seq": 94,
+   "action": 3,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "show",
+    "call": 8,
+    "depth": 0
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 9,
+    "col": 8
+   }
+  },
+  {
+   "seq": 95,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "req",
+    "value": {
+     "t": "object",
+     "props": {
+      "method": "GET",
+      "url": "/orders/1",
+      "path": "/orders/1",
+      "params": {
+       "t": "object",
+       "props": {
+        "id": "1"
+       },
+       "keys": 1
+      },
+      "query": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "headers": {
+       "t": "object",
+       "props": {
+        "host": "shop.example"
+       },
+       "keys": 1
+      },
+      "cookies": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "body": {
+       "t": "object",
+       "props": {},
+       "keys": 0
+      },
+      "header": {
+       "t": "function",
+       "name": "header"
+      }
+     },
+     "keys": 9
+    }
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 9,
+    "col": 22
+   }
+  },
+  {
+   "seq": 96,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "res",
+    "value": {
+     "t": "object",
+     "props": {
+      "statusCode": 200,
+      "headersSent": false,
+      "status": {
+       "t": "function",
+       "name": "status"
+      },
+      "header": {
+       "t": "function",
+       "name": "header"
+      },
+      "cookie": {
+       "t": "function",
+       "name": "cookie"
+      },
+      "send": {
+       "t": "function",
+       "name": "send"
+      },
+      "json": {
+       "t": "function",
+       "name": "json"
+      },
+      "redirect": {
+       "t": "function",
+       "name": "redirect"
+      }
+     },
+     "keys": 8
+    }
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 9,
+    "col": 22
+   }
+  },
+  {
+   "seq": 97,
+   "action": 3,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 34,
+    "node": "VariableDeclaration"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 10,
+    "col": 3
+   }
+  },
+  {
+   "seq": 98,
+   "action": 3,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "findOrder",
+    "call": 9,
+    "depth": 1
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 8,
+    "col": 8
+   }
+  },
+  {
+   "seq": 99,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "id",
+    "value": "1"
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 8,
+    "col": 27
+   }
+  },
+  {
+   "seq": 100,
+   "action": 3,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 54,
+    "node": "ReturnStatement"
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 9,
+    "col": 3
+   }
+  },
+  {
+   "seq": 101,
+   "action": 3,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "loadOrder",
+    "call": 10,
+    "depth": 2
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 9,
+    "col": 8
+   }
+  },
+  {
+   "seq": 102,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "id",
+    "value": "1"
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 9,
+    "col": 27
+   }
+  },
+  {
+   "seq": 103,
+   "action": 3,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 9,
+    "node": "ReturnStatement"
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 10,
+    "col": 3
+   }
+  },
+  {
+   "seq": 104,
+   "action": 3,
+   "t": 0,
+   "kind": "db.get",
+   "data": {
+    "store": "orders",
+    "id": "1",
+    "found": true
+   },
+   "cause": {
+    "event": 91
+   }
+  },
+  {
+   "seq": 105,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "paise": 49900,
+      "id": "1"
+     },
+     "keys": 3
+    }
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 10,
+    "col": 3
+   }
+  },
+  {
+   "seq": 106,
+   "action": 3,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "loadOrder",
+    "call": 10,
+    "depth": 2
+   },
+   "at": {
+    "file": "data/orders.js",
+    "line": 9,
+    "col": 8
+   },
+   "cause": {
+    "event": 101
+   }
+  },
+  {
+   "seq": 107,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "paise": 49900,
+      "id": "1"
+     },
+     "keys": 3
+    }
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 9,
+    "col": 3
+   }
+  },
+  {
+   "seq": 108,
+   "action": 3,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "findOrder",
+    "call": 9,
+    "depth": 1
+   },
+   "at": {
+    "file": "services/orders.js",
+    "line": 8,
+    "col": 8
+   },
+   "cause": {
+    "event": 98
+   }
+  },
+  {
+   "seq": 109,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "order",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "paise": 49900,
+      "id": "1"
+     },
+     "keys": 3
+    }
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 10,
+    "col": 9
+   }
+  },
+  {
+   "seq": 110,
+   "action": 3,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 36,
+    "node": "IfStatement"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 11,
+    "col": 3
+   }
+  },
+  {
+   "seq": 111,
+   "action": 3,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 39,
+    "node": "ExpressionStatement"
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 12,
+    "col": 3
+   }
+  },
+  {
+   "seq": 112,
+   "action": 3,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "orderPage",
+    "call": 11,
+    "depth": 1
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 7,
+    "col": 8
+   }
+  },
+  {
+   "seq": 113,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "order",
+    "value": {
+     "t": "object",
+     "props": {
+      "item": "book",
+      "paise": 49900,
+      "id": "1"
+     },
+     "keys": 3
+    }
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 7,
+    "col": 27
+   }
+  },
+  {
+   "seq": 114,
+   "action": 3,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 67,
+    "node": "ReturnStatement"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 8,
+    "col": 3
+   }
+  },
+  {
+   "seq": 115,
+   "action": 3,
+   "t": 0,
+   "kind": "call.enter",
+   "data": {
+    "fn": "rupees",
+    "call": 12,
+    "depth": 2
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 5,
+    "col": 8
+   }
+  },
+  {
+   "seq": 116,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "paise",
+    "value": 49900
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 5,
+    "col": 24
+   }
+  },
+  {
+   "seq": 117,
+   "action": 3,
+   "t": 0,
+   "kind": "code.line",
+   "data": {
+    "step": 19,
+    "node": "ReturnStatement"
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 6,
+    "col": 3
+   }
+  },
+  {
+   "seq": 118,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": "₹499.00"
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 6,
+    "col": 3
+   }
+  },
+  {
+   "seq": 119,
+   "action": 3,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "rupees",
+    "call": 12,
+    "depth": 2
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 5,
+    "col": 8
+   },
+   "cause": {
+    "event": 115
+   }
+  },
+  {
+   "seq": 120,
+   "action": 3,
+   "t": 0,
+   "kind": "var.set",
+   "data": {
+    "name": "return",
+    "value": "<h1>Order 1</h1><p>book for ₹499.00</p>"
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 8,
+    "col": 3
+   }
+  },
+  {
+   "seq": 121,
+   "action": 3,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "orderPage",
+    "call": 11,
+    "depth": 1
+   },
+   "at": {
+    "file": "views/pages.js",
+    "line": 7,
+    "col": 8
+   },
+   "cause": {
+    "event": 112
+   }
+  },
+  {
+   "seq": 122,
+   "action": 3,
+   "t": 0,
+   "kind": "http.response",
+   "data": {
+    "status": 200,
+    "reason": "OK",
+    "headers": [
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Content-Length",
+      "41"
+     ]
+    ],
+    "body": "<h1>Order 1</h1><p>book for ₹499.00</p>",
+    "raw": "PGgxPk9yZGVyIDE8L2gxPjxwPmJvb2sgZm9yIOKCuTQ5OS4wMDwvcD4="
+   },
+   "cause": {
+    "event": 91
+   }
+  },
+  {
+   "seq": 123,
+   "action": 3,
+   "t": 0,
+   "kind": "call.exit",
+   "data": {
+    "fn": "show",
+    "call": 8,
+    "depth": 0
+   },
+   "at": {
+    "file": "routes/orders.js",
+    "line": 9,
+    "col": 8
+   },
+   "cause": {
+    "event": 94
+   }
+  },
+  {
+   "seq": 124,
+   "action": 3,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  },
+  {
+   "seq": 125,
+   "action": 3,
+   "t": 0,
+   "kind": "promise.then",
+   "data": {
+    "promise": 6,
+    "state": "fulfilled"
+   },
+   "at": {
+    "file": "lib/money.js",
+    "line": 6,
+    "col": 3
+   }
+  },
+  {
+   "seq": 126,
+   "action": 3,
+   "t": 0,
+   "kind": "microtask.queue",
+   "data": {
+    "source": "reaction",
+    "promise": 6
+   }
+  },
+  {
+   "seq": 127,
+   "action": 3,
+   "t": 0,
+   "kind": "microtask.run",
+   "data": {}
+  }
+ ]
+}

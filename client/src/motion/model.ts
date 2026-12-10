@@ -97,7 +97,7 @@ export interface Pointer {
  * `cell`s whose `caption` is the name and whose `under` says what the value
  * was before this step.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -194,6 +194,12 @@ export interface Structure {
    * A token keeps one lane for its whole life, so it only ever slides along it.
    */
   place?: Record<string, string>
+  /**
+   * filemap: the layer bands, top to bottom (pages, routes, services, data,
+   * shared). Each file's band is its `place` (file block id → layer id); its
+   * order inside the band is `order`. Imports are the frame's links.
+   */
+  layers?: { id: string; label: string }[]
   /** pipeline: the words over the line before the first stage and over the answered requests ("Waiting", "Answered"). */
   ends?: [string, string]
   /** list: records without a slot, shown floating under the row, beside the record they join. */

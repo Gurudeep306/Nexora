@@ -160,7 +160,9 @@ const show = (v: string | number | null) => (v === null ? '' : String(v))
 export const WRAP_MAX = 196
 /** A server's stages and request tokens wrap sooner, so a column of them stays narrow enough for a phone. */
 const PIPE_WRAP_MAX = 120
-const wrapMax = (s: Structure | undefined) => (s?.kind === 'pipeline' ? PIPE_WRAP_MAX : WRAP_MAX)
+/** A file's path wraps at its folders, so two files sit side by side on a phone. */
+const FILE_WRAP_MAX = 140
+const wrapMax = (s: Structure | undefined) => (s?.kind === 'pipeline' ? PIPE_WRAP_MAX : s?.kind === 'filemap' ? FILE_WRAP_MAX : WRAP_MAX)
 /** Line height for wrapped text at a size. */
 export const lineHeight = (size: number) => Math.round(size * 1.25)
 
@@ -1149,6 +1151,56 @@ const pipeline: Builder = (s, f, m, width) => {
 }
 
 /**
+ * The Project map (UX.md §4, ENGINES.md §8): a band per layer, top to bottom
+ * (pages, routes, services, data, shared), each with its name, and the
+ * layer's files in it as solid boxes, flowing left to right and wrapping at
+ * the width, so the same map reads on a phone. Imports are the frame's links
+ * (routed round every box by choreo); the live path is their tone. Every
+ * file is in every frame, so nothing moves between steps: only colours change.
+ */
+const filemap: Builder = (s, f, m, width) => {
+  const place = s.place ?? {}
+  const files = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
+  if (!files.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const pad = 12
+  const gapX = 40
+  const gapY = 30
+  const head = 32
+  const bandGap = 30
+  const out: Placed[] = []
+  const trays: Tray[] = []
+  const marks: Mark[] = []
+  let y = 0
+  let W = 0
+  for (const layer of s.layers ?? []) {
+    const ids = files.filter((id) => place[id] === layer.id)
+    if (!ids.length) continue
+    let x = pad
+    let rowY = y + head
+    let rowH = 0
+    for (const id of ids) {
+      const z = size(f, m, s, id)
+      if (x > pad && x + z.w + pad > width) {
+        x = pad
+        rowY += rowH + gapY
+        rowH = 0
+      }
+      out.push({ id, x, y: rowY, w: z.w, h: z.h, tagSide: 'top', enter: [0, 0] })
+      x += z.w + gapX
+      rowH = Math.max(rowH, z.h)
+      W = Math.max(W, x - gapX + pad)
+    }
+    const bandH = rowY + rowH + pad - y
+    W = Math.max(W, textWidth(layer.label, 12.5, false, 500) + 2 * pad)
+    trays.push({ id: `${s.id}-band-${layer.id}`, x: 0, y, w: 0, h: bandH })
+    marks.push({ id: `${s.id}-name-${layer.id}`, text: layer.label, x: pad, y: y + 21, anchor: 'start', sans: true, tone: 'muted' })
+    y += bandH + bandGap
+  }
+  for (const t of trays) t.w = W
+  return { blocks: out, trays, w: W, h: Math.max(0, y - bandGap), marks }
+}
+
+/**
  * The variables of a scope (a function's frame): a box per name, the name
  * above it and what it was before this step under it, flowing left to right
  * and wrapping. Every box keeps its width for the whole run (sized per name
@@ -1187,7 +1239,7 @@ const note: Builder = (s) => {
   return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline }
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap }
 
 /** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
 export type Slots = Map<string, { x: number; y: number; rowH: number }>

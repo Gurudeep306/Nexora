@@ -1595,6 +1595,13 @@ async function initEngineeringTables() {
       n INTEGER NOT NULL,
       PRIMARY KEY (user_id, day)
     )`],
+    // The Project map's "your own project" (P11, RISKS.md R24): only a count per learner per day, never which repository.
+    [`CREATE TABLE IF NOT EXISTS eng_repo (
+      user_id TEXT NOT NULL,
+      day TEXT NOT NULL,
+      n INTEGER NOT NULL,
+      PRIMARY KEY (user_id, day)
+    )`],
   ]);
 }
 
