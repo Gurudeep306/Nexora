@@ -129,7 +129,7 @@ export default function GateLessonsPage() {
                 const n = r?.next
                 return n ? (
                   <Link to={n.href} className="gl-resume-link">
-                    <span className="gl-resume-title">{n.title}</span>
+                    <span className="gl-resume-title text-text-primary">{n.title}</span>
                     <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                   </Link>
                 ) : (

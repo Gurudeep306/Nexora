@@ -69,13 +69,19 @@
   margin-top: 4px;
   padding: 9px 12px;
   border-radius: 10px;
-  background: var(--color-accent-brand);
-  color: var(--color-accent-brand-fg, #fff);
+  /* A quiet filled row: the title keeps text-primary on surface-2 and
+     surface-3, pairs the theme audit checks in every tone and accent. */
+  background-color: var(--color-bg-surface-2);
+  color: var(--color-text-primary);
   font-size: 13.5px;
   font-weight: 600;
+  transition: background-color 150ms var(--ease-standard);
 }
 .gl-resume-link:hover {
-  background: var(--color-accent-brand-hover, var(--color-accent-brand));
+  background-color: var(--color-bg-surface-3);
+}
+.gl-resume-link svg {
+  color: var(--color-accent-brand);
 }
 .gl-resume-title {
   min-width: 0;
