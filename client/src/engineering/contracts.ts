@@ -202,7 +202,7 @@ export type MessageId = `eng.ui.${string}` | `eng.event.${string}` | `eng.rule.$
 
 // ---- C7. The server API (src/routes/engineering.js) ----
 
-/** Signed-in members only, except the lab (`/lab/*`, RISKS.md R13). */
+/** Signed-in members only, except the lab (`/lab/*`, RISKS.md R13) and device error reports (anonymous); the studio routes are staff only. */
 export const ENGINEERING_API = [
   { method: 'GET', path: '/api/engineering/progress' },
   { method: 'POST', path: '/api/engineering/lessons/:id/predictions' },
@@ -217,7 +217,36 @@ export const ENGINEERING_API = [
   { method: 'POST', path: '/api/engineering/labs/:module/submit' },
   { method: 'GET', path: '/api/engineering/labs/:module/result' },
   { method: 'POST', path: '/api/engineering/lessons/:id/deeper' },
+  { method: 'POST', path: '/api/engineering/errors' },
+  { method: 'GET', path: '/api/engineering/studio/check/:source/:id' },
+  { method: 'GET', path: '/api/engineering/studio/health' },
+  { method: 'POST', path: '/api/engineering/studio/health' },
 ] as const
+
+/** POST /api/engineering/errors: an engine or view failed on the learner's device. Anonymous; never the learner's code or answers. */
+export interface DeviceError {
+  lesson: string
+  step: string
+  engine: string
+  version: string
+  /** the error's class, e.g. "TypeError" */
+  name: string
+  /** at most 5 function names from our own code */
+  frames: string[]
+}
+/** One check of the weekly health job (staff page). */
+export interface HealthCheck {
+  name: string
+  ok: boolean
+  detail?: string
+}
+export interface HealthReport {
+  at: string
+  ok: boolean
+  /** the workflow run's address */
+  run: string
+  checks: HealthCheck[]
+}
 
 /*
   Request and answer bodies as C7 names them. The tables (eng_progress,
