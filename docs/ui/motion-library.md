@@ -77,6 +77,7 @@ Add the maker to `LESSONS` in `motion/lessons.ts` and the tests cover it.
 | `m.grid(id, values, { rowHeads?, colHeads? })` | K-map, DP table, matrix | `get`, `set`, `mark`, `corner`, `region`, `arrow` |
 | `m.timeline(id, { lanes? })` | Gantt chart | `bar`, `extend`, `clock` |
 | `m.circuit(id)` | logic circuit, wired pin to pin | `input`, `output`, `gate`, `wire`, `set`, `evaluate` |
+| `m.filemap(id, layers)` | a project's files in layer bands (the engineering Project map) | `file`, `imports`, `hop`, `rest` |
 
 Shared verbs on `m`: `mark(ids, tone)`, `calm()`, `point(name, blockId, tone)`,
 `unpoint(name)`, `set({ var: value })` (the variables row), `link(...)`.
@@ -153,6 +154,10 @@ in stages):
   only the other is clear. Fixed-position graphs spread just enough that no
   two nodes touch.
 - Grids whose arrows carry labels leave a gap as wide as the widest label.
+- **Names kept clear**: a mark with `clear` (a file map's band name) is an
+  obstacle for every connector (`FrameLayout.clear`, passed to `routeWires`);
+  curved links pay for crossing one, and the rest check fails if a line still
+  runs over it.
 - Hit tests are exact (Liang–Barsky clipping, `segmentHits`), not sampled.
 
 ## Adding a new subject (ML, DL, anything)

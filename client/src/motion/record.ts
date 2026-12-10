@@ -294,6 +294,16 @@ export class Motion {
     for (let i = 1; i < ids.length; i++) this.link(`${id}>${i}`, ids[i - 1], ids[i], { directed: true })
     return new PipelineApi(this, s)
   }
+  /**
+   * The Project map: a band per layer (`layers`, top to bottom), files as
+   * solid boxes in their band, imports as quiet lines between them. Light the
+   * live path with `FilemapApi.hop`, the dependents of a file with `mark`.
+   */
+  filemap(id: string, layers: { id: string; label: string }[], o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'filemap', title: o.title, textMode: 'wrap', layers: layers.map((l) => ({ ...l })), order: [], place: {} }
+    this.structures.push(s)
+    return new FilemapApi(this, s)
+  }
 }
 
 export function motion(opts: MotionOptions) {
@@ -1217,6 +1227,54 @@ export class SystemApi {
   flow(a: string, b: string, tone: Tone | null = 'active') {
     const l = this.m.links[`${this.s.id}:${a}>${b}`]
     if (l) l.tone = tone ?? 'base'
+    return this
+  }
+}
+
+/* ----------------------------------------------------------------- filemap */
+
+export class FilemapApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** Add a file to a layer's band (after the files already there). Returns its block id. */
+  file(path: string, layer: string, o: { id?: string } = {}) {
+    if (!this.s.layers!.some((l) => l.id === layer)) throw new Error(`Project map "${this.s.id}" has no layer "${layer}"`)
+    const id = o.id ?? this.m.uid(`${this.s.id}_f`)
+    this.m.addBlock({ id, of: this.s.id, shape: 'cell', group: 'file', fields: [{ key: 'v', value: path }] })
+    this.s.order!.push(id)
+    this.s.place![id] = layer
+    return id
+  }
+
+  /** The import from one file to another, as a quiet line. Returns the link id. */
+  imports(from: string, to: string) {
+    const id = `${this.s.id}:${from}>${to}`
+    if (!this.m.links[id]) this.m.link(id, from, to, { directed: true, tone: 'muted' })
+    return id
+  }
+
+  /** A call crossing from one file to another on the live path: the line (made if there was no import) in `tone`, with its hop number. */
+  hop(from: string, to: string, n: number, tone: Tone = 'active') {
+    const id = this.imports(from, to)
+    const l = this.m.links[id]
+    l.tone = tone
+    l.label = String(n)
+    return id
+  }
+
+  /** Every line back to quiet, without numbers, and every file to its resting colour. */
+  rest() {
+    for (const l of Object.values(this.m.links)) {
+      if (!l.id.startsWith(`${this.s.id}:`)) continue
+      l.tone = 'muted'
+      delete l.label
+    }
+    for (const id of this.s.order!) if (id) this.m.block(id).tone = 'base'
     return this
   }
 }

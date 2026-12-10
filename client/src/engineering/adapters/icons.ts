@@ -8,6 +8,7 @@
 export { AppWindow, Ban, Boxes, Database, FileCode, ListOrdered, MemoryStick, Server } from 'lucide-react'
 export {
   Check,
+  CircleAlert,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,

@@ -1,6 +1,6 @@
 # P11 — The Project map
 
-**Status:** not started. **Branch:** `claude/eng-p11-project-map-<timestamp>`.
+**Status:** done. **Branch:** `claude/eng-p11-project-map-<timestamp>`.
 **Pull request title:** `Engineering P11: The Project map`.
 
 ## Goal
@@ -60,3 +60,23 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 - Write `engines/<name>/README.md` for future maintainers: how it works, how to debug it, how to extend it.
 - Set this phase to done in the status table in `phases/README.md`, with the pull request link.
 - Write any new risk or finding into `RISKS.md`; change the plan files first if the plan must change.
+
+## Built
+
+- The engine, `client/src/engineering/engines/map/` (README there): tree-sitter
+  reading of JavaScript, TypeScript, TSX and Python; resolution as Node,
+  TypeScript and Python resolve; layers; joined cross-file calls; impact;
+  the live flow from jsrun's calls (jsrun 1.1.0 records parameters).
+- Four fixture projects with hand-checked answers in
+  `tests/fixtures/engineering/projects/` (ES modules, TypeScript with TSX,
+  CommonJS, Python/Flask); `tests/engineering-map.test.js`.
+- Nexora Motion's `filemap` kind (`m.filemap`, layer bands, solid files,
+  quiet imports, the live path) and the view `views/map/`: the file card,
+  "What breaks if I change this?", the phone list of layers and the numbered
+  hops; `tests/engineering-map-view.test.js` (geometry at 880 and 330 px, in
+  English and the pseudo-language).
+- `GET /api/engineering/repo` and the browser's archive reader with R24's
+  limits; `tests/engineering-repo.test.js`.
+- The gallery's "Project map" section: the shop read in the browser with its
+  stored run (`scripts/engineering/map-fixture.mjs`), "What breaks", the
+  phone list in the pseudo-language, and a public GitHub project.

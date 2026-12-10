@@ -44,7 +44,7 @@ function camera(mods, frames, lays) {
   const { L, C } = mods;
   const rects = lays.map((l) => l.bounds);
   frames.forEach((f, i) => {
-    for (const w of C.routeWires(f, C.wiresOf(f), lays[i].blocks)) {
+    for (const w of C.routeWires(f, C.wiresOf(f), lays[i].blocks, lays[i].clear)) {
       const xs = w.path.pts.map((p) => p[0]);
       const ys = w.path.pts.map((p) => p[1]);
       rects.push({ x: Math.min(...xs) - 4, y: Math.min(...ys) - 4, w: Math.max(...xs) - Math.min(...xs) + 8, h: Math.max(...ys) - Math.min(...ys) + 8 });
@@ -159,12 +159,13 @@ function rest(mods, frames, width, name, opts = {}) {
     const bl = Object.values(lays[i].blocks);
     for (let a = 0; a < bl.length; a++)
       for (let b = a + 1; b < bl.length; b++) if (overlap(bl[a], bl[b], 0.5)) problems.push(`${where}: ${bl[a].id} overlaps ${bl[b].id}`);
-    for (const w of C.routeWires(f, C.wiresOf(f), lays[i].blocks)) {
+    for (const w of C.routeWires(f, C.wiresOf(f), lays[i].blocks, lays[i].clear)) {
       if (w.over) continue;
       for (const r of bl) {
         if (r.id === w.from || r.id === w.to) continue;
         if (crosses(w.path.pts, r, 2, f.blocks[r.id]?.shape === 'circle')) problems.push(`${where}: arrow ${w.id} passes through ${r.id}`);
       }
+      for (const r of lays[i].clear ?? []) if (crosses(w.path.pts, r, 4)) problems.push(`${where}: arrow ${w.id} runs over a name that must stay clear`);
     }
   });
   return problems;
@@ -184,7 +185,7 @@ function labels(mods, frames, width, name, opts = {}) {
     const lay = lays[i];
     const items = [];
     for (const [n, t] of C.tagSpots(f, lay.blocks)) items.push({ id: `tag ${n}`, r: C.tagRect(t), on: f.pointers.find((p) => p.name === n)?.to });
-    const wires = C.routeWires(f, C.wiresOf(f), lay.blocks);
+    const wires = C.routeWires(f, C.wiresOf(f), lay.blocks, lay.clear);
     for (const w of wires) if (w.label && w.labelAt) {
       const lw = L.textWidth(w.label, 12) + 12;
       items.push({ id: `label of ${w.id}`, r: { x: w.labelAt[0] - lw / 2, y: w.labelAt[1] - 10, w: lw, h: 20 }, wire: w.id, also: w.also ?? [] });

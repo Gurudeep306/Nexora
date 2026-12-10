@@ -7,11 +7,16 @@
   phone width and in the pseudo-language. The owner approves the parts and
   the first diagram of each kind here (VISUALS.md §7.2, §7.5).
 
+  P11 adds the Project map: the shop project read here by tree-sitter, its
+  live path from a stored run (tests/fixtures/engineering/map/shop-run.json,
+  made by scripts/engineering/map-fixture.mjs), "What breaks", the phone list
+  and a public GitHub project.
+
   P07 adds the Why chain, time travel, two worlds and the what-if knobs
   (docs/engineering/phases/P07-why-time.md); the knobs play the story again
   with the real engines in this page.
 
-  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs) so
+  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs|map) so
   it can be reviewed and photographed on its own; ?mode=light|dark shows one
   mode only (the axe pass uses it).
 */
@@ -36,6 +41,8 @@ import pilotRun from '../../../../../tests/fixtures/engineering/events/pilot.jso
 import busyRun from '../../../../../tests/fixtures/engineering/events/busy.json'
 import noResendRun from '../../../../../tests/fixtures/engineering/events/pilot-no-resend.json'
 import slowRun from '../../../../../tests/fixtures/engineering/events/pilot-slow.json'
+import shopMapRun from '../../../../../tests/fixtures/engineering/map/shop-run.json'
+import { LoadedMap, RepoMap } from '@/engineering/views/map/LoadedMap'
 import './gallery.css'
 
 interface Run {
@@ -62,7 +69,7 @@ const playHere = (record: StoryRecord): Promise<StoryRun> => playStory(record, {
 const seqOf = (r: Run, kind: string) => r.events.find((e) => e.kind === kind)?.seq ?? 0
 const stepOfSeq = (r: Run, seq: number) => Math.max(0, r.steps.findIndex((s) => seq >= s.from && seq <= s.to))
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs'] as const
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map'] as const
 /** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
 const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
@@ -303,6 +310,32 @@ function KnobsSection({ only }: { only: 'light' | 'dark' | null }) {
   )
 }
 
+const shopMap = shopMapRun as unknown as { files: Record<string, string>; events: EngineEvent[] }
+
+function MapSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const flow = t('eng.ui.gallery.map-flow')
+  const impact = t('eng.ui.gallery.map-impact')
+  const phone = `${t('eng.ui.gallery.map')} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`
+  const repo = t('eng.ui.map.repo.title')
+  return (
+    <>
+      <Case title={flow}>
+        <Modes only={only} label={flow}>{(label) => <LoadedMap label={label} files={shopMap.files} events={shopMap.events} lang="en" layout={WIDE} initialStep={5} initialFile="services/orders.js" />}</Modes>
+      </Case>
+      <Case title={impact}>
+        <Modes only={only} label={impact}>{(label) => <LoadedMap label={label} files={shopMap.files} events={shopMap.events} lang="en" layout={WIDE} initialFile="lib/money.js" initialImpact />}</Modes>
+      </Case>
+      <Case title={phone} phone>
+        <Modes only={only} label={phone}>{(label) => <LoadedMap label={label} files={shopMap.files} events={shopMap.events} lang="pseudo" layout="phone" initialFile="routes/orders.js" initialImpact />}</Modes>
+      </Case>
+      <Case title={repo}>
+        <Modes only={only} label={repo}>{(label) => <RepoMap label={label} lang="en" layout={WIDE} />}</Modes>
+      </Case>
+    </>
+  )
+}
+
 export default function EngineeringGalleryPage() {
   const [params] = useSearchParams()
   const t = translator('en')
@@ -318,6 +351,7 @@ export default function EngineeringGalleryPage() {
     time: t('eng.ui.gallery.time'),
     worlds: t('eng.ui.gallery.worlds'),
     knobs: t('eng.ui.gallery.knobs'),
+    map: t('eng.ui.gallery.map'),
   }
   return (
     <div className="eg">
@@ -339,6 +373,7 @@ export default function EngineeringGalleryPage() {
         {section === 'time' && <TimeSection only={only} />}
         {section === 'worlds' && <WorldsSection only={only} />}
         {section === 'knobs' && <KnobsSection only={only} />}
+        {section === 'map' && <MapSection only={only} />}
       </section>
     </div>
   )

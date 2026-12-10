@@ -126,8 +126,8 @@ export function segmentHits(a: Pt, b: Pt, r: Rect): boolean {
 }
 
 /** Route every connector of a frame for the given block rectangles. */
-export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>): RoutedWire[] {
-  const obstacles: Rect[] = Object.values(rects)
+export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>, keepOff: Rect[] = []): RoutedWire[] {
+  const obstacles: Rect[] = [...Object.values(rects), ...keepOff]
   // Pointer tags are in the way too: arrows go round them, never under them.
   const placed = rects as Record<string, Placed>
   if (Object.values(placed).every((r) => 'tagSide' in r))
@@ -241,7 +241,8 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
       const loopSpace: Rect[] = []
       for (const l of wires) if (l.kind === 'link' && l.from === l.to && rects[l.from]) loopSpace.push({ x: rects[l.from].x - 8, y: rects[l.from].y - 44, w: rects[l.from].w + 16, h: 40 })
       // Through a state is far worse than through the room kept for a loop.
-      const cost = (pts: Pt[]) => blocksInWay.filter((r) => hits(pts, r)).length * 10 + loopSpace.filter((r) => hits(pts, r)).length
+      // A name kept clear (a band's name) costs less than a block, more than loop room.
+      const cost = (pts: Pt[]) => blocksInWay.filter((r) => hits(pts, r)).length * 10 + keepOff.filter((r) => hits(pts, r)).length * 3 + loopSpace.filter((r) => hits(pts, r)).length
       const base = two ? 14 : 0
       let path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base, w.directed)
       // Touching neighbours (a DP table): arc out so the arrow has room for its head.
@@ -1045,7 +1046,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
   const key = atRest ? 'B' : mv <= 0 ? 'M0' : ''
   let routedB = key ? cache?.get(key) : undefined
   if (!routedB) {
-    routedB = routeWires(B, atRest ? [...keep, ...grow] : keep, rects)
+    routedB = routeWires(B, atRest ? [...keep, ...grow] : keep, rects, LB.clear)
     if (key) cache?.set(key, routedB)
   }
   for (const w of routedB) {
@@ -1060,7 +1061,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     }
   }
   if (d < 1 && gone.length) {
-    const routedA = cache?.get('A') ?? routeWires(A, wa, LA.blocks)
+    const routedA = cache?.get('A') ?? routeWires(A, wa, LA.blocks, LA.clear)
     cache?.set('A', routedA)
     for (const w of routedA)
       if (gone.some((g) => g.id === w.id)) {

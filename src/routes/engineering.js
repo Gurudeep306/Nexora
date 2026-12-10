@@ -16,6 +16,7 @@
     POST   /api/engineering/labs/:module/submit      { files } → 202 { state: "queued" }
     GET    /api/engineering/labs/:module/result      → { state, score?, report? }
     POST   /api/engineering/lessons/:id/deeper       { problem, answer } → { correct }
+    GET    /api/engineering/repo?url=<github address> → a public repository's gzip tarball, streamed, never stored (P11, R24)
     POST   /api/engineering/errors                   a failure on a device (anonymous) → 204
     GET    /api/engineering/studio/check/:source/:id → { findings }          (staff)
     GET    /api/engineering/studio/health            → { report, errors }    (staff)
@@ -43,6 +44,7 @@ const { run, get, all, runBatch } = require('../db');
 const { requireAuthenticatedUser } = require('../middleware/auth');
 const { createJudge } = require('../engineering/judge');
 const ask = require('../engineering/ask');
+const repo = require('../engineering/repo');
 const rig = require('../engineering/rig');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -109,7 +111,7 @@ let rulesPromise = null;
 const lessonRules = () => (rulesPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/lesson/rules.ts')).href));
 
 /** The tables that hold a learner's Engineering data, for export and delete. */
-const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper', 'eng_ask'];
+const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper', 'eng_ask', 'eng_repo'];
 /** Columns never given back: a lab's seed picks its hidden variants (RISKS.md R46). */
 const HIDDEN_COLUMNS = { eng_labs: ['seed'] };
 /** Columns stored as JSON text, given back as JSON. */
@@ -177,6 +179,10 @@ function createEngineeringRouter({
   judge,
   /** The free providers "Ask about this" may use; Guru's free chain by default (tests pass a fake). */
   askProviders = () => require('../voice/guru').chain(),
+  /** How the Project map reaches GitHub's archive host (tests pass a fake; R24). */
+  repoFetch = (...a) => fetch(...a),
+  /** Requests a minute per learner: a refused or missing repository gives the day's share back, so this bounds how often GitHub is asked. */
+  repoPerMinute = 5,
   /** The studio's second source of lessons: the fixture course the tests and the staff preview use. */
   fixtureDir = path.join(ROOT, 'tests', 'fixtures', 'engineering', 'content'),
   /** The third: a copy of the fixture lesson broken on purpose, which every check of the lesson runner must fail. */
@@ -374,6 +380,26 @@ function createEngineeringRouter({
     // No free provider answered: that question doesn't use up the share.
     if (out.notice === 'eng.ui.ask.unavailable') await run('UPDATE eng_ask SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]);
     res.json({ ...out, left: Math.max(0, limit - Number(used?.n) + (out.notice === 'eng.ui.ask.unavailable' ? 1 : 0)) });
+  }));
+
+  // The Project map's "your own project" (P11, RISKS.md R24): a public GitHub
+  // repository streamed from GitHub's archive host, never stored. Only the
+  // owner and name are taken from the address; the server builds the one
+  // address it fetches. Counted first, and given back when nothing reached the learner.
+  const repoLimit = userLimiter(repoPerMinute, 60 * 1000);
+  router.get('/api/engineering/repo', auth, repoLimit, safe('repo', async (req, res) => {
+    const target = repo.parseRepoUrl(req.query.url);
+    if (!target) return res.status(400).json({ error: 'eng.ui.map.repo.address' });
+    const user = req.sessionUser.username;
+    const day = new Date().toISOString().slice(0, 10);
+    await run('INSERT INTO eng_repo (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1', [user, day]);
+    const used = await get('SELECT n FROM eng_repo WHERE user_id = ? AND day = ?', [user, day]);
+    if (Number(used?.n) > repo.DAILY) {
+      await run('UPDATE eng_repo SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]);
+      return res.status(429).json({ error: 'eng.ui.map.repo.share', limit: repo.DAILY });
+    }
+    const out = await repo.streamArchive(target, res, { fetchImpl: repoFetch });
+    if (out.sent === false) await run('UPDATE eng_repo SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]);
   }));
 
   router.delete('/api/engineering/me', auth, dataLimit, safe('delete', async (req, res) => {

@@ -1,0 +1,15 @@
+{
+  "about": "Hand-checked answers for the CommonJS project (P11): require of a whole module and destructured, module.exports as an object, as a function and as a value, exports.x = function. The route handler users.show is passed to app.get, not called.",
+  "files": {
+    "app.js": { "layer": "routes", "imports": [["express", null, "*"], ["./routes/users", "routes/users.js", "*"]], "exports": ["default"], "functions": [], "calls": [] },
+    "routes/users.js": { "layer": "routes", "imports": [["../services/users", "services/users.js", "findUser"], ["../utils/log", "utils/log.js", "*"]], "exports": ["show"], "functions": ["show"], "calls": [["show", "log", "utils/log.js:log"], ["show", "findUser", "services/users.js:findUser"]] },
+    "services/users.js": { "layer": "services", "imports": [["../models/user", "models/user.js", "*"], ["../utils/text", "utils/text.js", "clean"]], "exports": ["findUser"], "functions": ["findUser"], "calls": [["findUser", "User.byId", "models/user.js:byId"], ["findUser", "clean", "utils/text.js:clean"]] },
+    "models/user.js": { "layer": "data", "imports": [], "exports": ["byId"], "functions": ["byId"], "calls": [] },
+    "utils/log.js": { "layer": "shared", "imports": [], "exports": ["default"], "functions": ["log"], "calls": [] },
+    "utils/text.js": { "layer": "shared", "imports": [], "exports": ["clean"], "functions": ["clean"], "calls": [] }
+  },
+  "impact": {
+    "utils/text.js": { "direct": ["services/users.js"], "indirect": [["routes/users.js", "services/users.js", 2], ["app.js", "routes/users.js", 3]] },
+    "utils/log.js": { "direct": ["routes/users.js"], "indirect": [["app.js", "routes/users.js", 2]] }
+  }
+}

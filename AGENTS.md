@@ -658,7 +658,13 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   engine change, once the lesson is re-verified), a lesson broken on
   purpose that every check must fail (`tests/fixtures/engineering/broken`,
   never fix it), and the weekly `engineering-health.yml` (its report reaches
-  the studio when the `ENG_HEALTH_TOKEN` secret and server variable are set).
+  the studio when the `ENG_HEALTH_TOKEN` secret and server variable are set),
+  and the Project map (P11, `engines/map/`, README there): tree-sitter reads
+  a project's files (JS, TS, TSX, Python) into layers, imports and
+  cross-file calls, `impact` says what depends on a file, and `flow` places a
+  run's calls on the map (jsrun records parameters since 1.1.0); drawn by
+  Nexora Motion's `filemap` (`views/map/`, gallery `?section=map`), with a
+  public GitHub project read through `GET /api/engineering/repo` (RISKS R24).
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in

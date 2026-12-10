@@ -36,7 +36,7 @@ import { KINDS, type KindRegistry } from '../kinds.ts'
 import { instrument, InstrumentError, type StepInfo } from './core/instrument.ts'
 import { DEFAULT_START_MS, preludeSource } from './prelude.ts'
 
-export const JSRUN_VERSION = '1.0.0'
+export const JSRUN_VERSION = '1.1.0'
 
 export interface JsRunInputs {
   files: Record<string, string>

@@ -16,8 +16,9 @@
                               scopes and proxies a second time)
     __nxu(id, result)         x++ / --x: the expression's result (the host
                               works out the new value from it)
-    __nxd(id, [a, b])         names bound by a destructuring declaration, read
-                              once the declaration has run (safe: they are new
+    __nxd(id, [a, b])         names bound by a destructuring declaration, or a
+                              function's parameters, read once the declaration
+                              has run or the call has begun (safe: they are new
                               bindings), never inside `with`
     __nxe(id) / __nxx(id, c)  function entry, and exit in a `finally`, so the
                               call stack is right even when an error unwinds it
@@ -132,6 +133,14 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
     return base + table.length - 1
   }
 
+  /** A site numbered once the program has been visited: its number literal is filled in then. */
+  const late: { lit: EsNode; info: Omit<StepInfo, 'file' | 'line' | 'col'>; at: EsNode }[] = []
+  const later = (info: Omit<StepInfo, 'file' | 'line' | 'col'>, at: EsNode): EsNode => {
+    const lit = num(-1)
+    late.push({ lit, info, at })
+    return lit
+  }
+
   // Refuse the reserved names before changing anything.
   const scan = (n: unknown): void => {
     if (!n || typeof n !== 'object') return
@@ -218,7 +227,11 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
       rest = [{ ...P, type: 'ReturnStatement', argument: call('__nxr', [num(retId), visit(n.body, inner)]) }]
     }
     const enter: EsNode = { ...P, type: 'VariableDeclaration', kind: 'const', declarations: [{ ...P, type: 'VariableDeclarator', id: ident('__nxc'), init: call('__nxe', [num(enterId)]) }] }
-    const guarded: EsNode = { ...P, type: 'TryStatement', block: block(rest), handler: null, finalizer: block([stmt(call('__nxx', [num(enterId), ident('__nxc')]))]) }
+    // the parameters as bound, read once the call has begun (the Project map shows them as the call's arguments)
+    const paramNames = n.params.flatMap((p: EsNode) => boundNames(p))
+    // Its site is numbered after the whole program (late), so every other site keeps the number it had before parameters were recorded.
+    const bind: EsNode[] = paramNames.length ? [stmt(call('__nxd', [later({ kind: 'declare', names: paramNames }, n.params[0]), arr(paramNames.map(ident))]))] : []
+    const guarded: EsNode = { ...P, type: 'TryStatement', block: block([...bind, ...rest]), handler: null, finalizer: block([stmt(call('__nxx', [num(enterId), ident('__nxc')]))]) }
     return { ...n, params, expression: false, body: block([...directives, enter, guarded]) }
   }
 
@@ -325,5 +338,10 @@ export function instrument(source: string, { file, module, base = 0 }: Instrumen
   }
 
   const program = visit(ast, { inWith: false })
+  for (const x of late) {
+    const id = add(x.info, x.at)
+    x.lit.value = id
+    x.lit.raw = String(id)
+  }
   return { code: printProgram(program), table }
 }
