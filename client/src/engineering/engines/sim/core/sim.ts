@@ -126,8 +126,20 @@ export interface Report {
   little: { L: number; lambda: number; W: number; relativeError: number }
   /** the first part to fail a request, and why */
   firstFailure: { at: number; part: string; reason: string } | null
+  /** Be the system: the run stopped here, waiting for the learner's choice */
+  paused?: Ask
   parts: Record<string, { served: number; refused: number; meanWaitUs: number; waitUs: { p50: number; p95: number; p99: number }; waitedShare: number; hits: number; misses: number; staleReads: number }>
 }
+
+/**
+ * Be the system (FEATURES.md 15): a played part asks instead of deciding.
+ * A balancer asks where each request goes; a DNS server asks how long its
+ * answer may be kept (its TTL).
+ */
+export type Ask =
+  | { part: string; role: 'lb'; t: number; request: number; op: 'read' | 'write'; key: number; targets: { id: string; inFlight: number }[] }
+  | { part: string; role: 'dns'; t: number; request: number; client: string }
+export type Choice = { target: string } | { ttlUs: number }
 
 export interface SimOptions {
   seed: number
@@ -137,6 +149,13 @@ export interface SimOptions {
   onSpan?: (s: Span) => void
   onSample?: (s: Sample) => void
   onFailure?: (f: Failure) => void
+  /** parts the learner plays (a balancer or a DNS server) */
+  played?: string[]
+  /**
+   * The learner's choice for a played part: a choice, 'auto' (the part decides
+   * as designed), or undefined, which stops the run there (Report.paused).
+   */
+  decide?: (ask: Ask) => Choice | 'auto' | undefined
 }
 
 // ---------------------------------------------------------------- the simulator
@@ -216,6 +235,17 @@ export function simulator(opts: SimOptions) {
   const cacheStore = new Map<string, Map<number, { until: number; used: number }>>()
   const dbVersions = new Map<string, Map<number, number>>()
   const dnsCache = new Map<string, number>()
+  const played = new Set(opts.played ?? [])
+  for (const id of played) if (!['lb', 'dns'].includes(specs.get(id)?.kind ?? '')) throw new Error(`"${id}" cannot be played: only a balancer (lb) or a DNS server can`)
+  let paused: Ask | undefined
+  /** what a played part decides, or undefined: stop the run here and wait */
+  const ask = (q: Ask): Choice | 'auto' | undefined => {
+    const c = opts.decide?.(q)
+    if (c === undefined) paused = q
+    return c
+  }
+  /** the TTL a played DNS server chose for one lookup */
+  const ttlChosen = new WeakMap<Req, number>()
 
   function handle(id: string, req: Req, reply: (s: Status) => void) {
     const p = specs.get(id)!
@@ -229,7 +259,12 @@ export function simulator(opts: SimOptions) {
     switch (p.kind) {
       case 'lb': {
         let target: string
-        if (p.policy === 'round-robin') {
+        const c = played.has(id) ? ask({ part: id, role: 'lb', t: now, request: req.id, op: req.op, key: req.key, targets: p.targets.map((t) => ({ id: t, inFlight: outstanding.get(t) ?? 0 })) }) : 'auto'
+        if (c === undefined) return
+        if (c !== 'auto' && 'target' in c) {
+          if (!p.targets.includes(c.target)) throw new Error(`"${c.target}" is not a target of "${id}"`)
+          target = c.target
+        } else if (p.policy === 'round-robin') {
           const i = rr.get(id) ?? 0
           rr.set(id, i + 1)
           target = p.targets[i % p.targets.length]
@@ -289,6 +324,14 @@ export function simulator(opts: SimOptions) {
         s.served++
         return at(now + draw(p.lookupUs, r), () => {
           hop.end = now
+          if (played.has(id)) {
+            const c = ask({ part: id, role: 'dns', t: now, request: req.id, client: req.client })
+            if (c === undefined) return
+            if (c !== 'auto' && 'ttlUs' in c) {
+              if (!Number.isSafeInteger(c.ttlUs) || c.ttlUs < 0) throw new Error('ttlUs: a whole number of microseconds, 0 or more')
+              ttlChosen.set(req, c.ttlUs)
+            }
+          }
           reply('ok')
         })
       }
@@ -473,7 +516,7 @@ export function simulator(opts: SimOptions) {
         const d = specs.get(c.dns) as Extract<PartSpec, { kind: 'dns' }>
         send(c.id, c.dns, thisTry, (res) => {
           if (res !== 'ok') return
-          dnsCache.set(c.id, now + d.ttlUs)
+          dnsCache.set(c.id, now + (ttlChosen.get(thisTry) ?? d.ttlUs))
           go()
         })
       } else go()
@@ -553,6 +596,7 @@ export function simulator(opts: SimOptions) {
       q.pop()
       now = e.at
       e.item()
+      if (paused) break
     }
     now = until
     countChange(0)
@@ -585,6 +629,7 @@ export function simulator(opts: SimOptions) {
       latencyUs: { p50: percentile(sorted, 50), p95: percentile(sorted, 95), p99: percentile(sorted, 99), mean: sorted.length ? sorted.reduce((a, b) => a + b, 0) / sorted.length : 0, max: sorted.at(-1) ?? 0 },
       little: { L, lambda: lambda * 1e6, W, relativeError: L ? Math.abs(L - lambda * W) / L : 0 },
       firstFailure,
+      ...(paused ? { paused } : {}),
       parts,
     }
   }

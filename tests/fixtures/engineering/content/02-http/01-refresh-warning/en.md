@@ -25,6 +25,9 @@ Right: repeating a POST could repeat the order.
 @@ explain-1
 A POST asks the server to act, so it is not a safe method (RFC 9110, §9.2.1).
 
+@@ be-1
+Now you are the server. The browser asks for the cart and then sends the order: build each answer yourself, and watch the browser react to exactly what you send.
+
 @@ line server.js:1
 Brings in the course's small server framework.
 @@ line server.js:2

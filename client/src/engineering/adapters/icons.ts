@@ -29,5 +29,8 @@ export {
   SlidersHorizontal,
   Columns2,
   X,
+  Plus,
+  Trash2,
+  Play,
 } from 'lucide-react'
 export type { LucideIcon as IconComponent } from 'lucide-react'

@@ -16,7 +16,7 @@
 */
 import type { EngineEvent, RunRecord, SiteHandler } from '../../contracts.ts'
 import type { SandboxApp, SandboxOptions } from '../../engines/sandbox/engine.ts'
-import { nexoraBrowser, BROWSER_VERSION, type BrowserAction } from '../../engines/browser/core/browser.ts'
+import { nexoraBrowser, BROWSER_VERSION, type Asking, type BrowserAction } from '../../engines/browser/core/browser.ts'
 import { merger, stepsByAction } from '../merge.ts'
 import type { StepRange } from '../run.ts'
 
@@ -30,6 +30,11 @@ export interface StoryInputs {
   entry: string
   /** the host the app answers on, e.g. "shop.example" */
   host: string
+  /**
+   * Be the system (P40): the learner plays the host. No code answers it; each
+   * request waits for a `respond` action in the record (roles/server.ts).
+   */
+  played?: boolean
 }
 
 /**
@@ -53,6 +58,8 @@ export interface StoryRun {
   files: Record<string, string>
   steps: StepRange[]
   events: EngineEvent[]
+  /** a played host's request still waiting for the learner's answer */
+  asking?: Asking | null
 }
 
 /** A story record with its version filled in. */
@@ -72,8 +79,9 @@ export function firstActions(record: StoryRecord, n: number): StoryRecord {
 
 /** Play a story: start both engines from the record and play its actions in order. */
 export async function playStory(record: StoryRecord, deps: StoryDeps): Promise<StoryRun> {
-  const { files, entry, host } = record.inputs
-  const app = await deps.sandbox({ files, entry, seed: record.seed })
+  const { files, entry, host, played } = record.inputs
+  // A played host has no app: the learner answers (Be the system).
+  const app = played ? null : await deps.sandbox({ files, entry, seed: record.seed })
   const run = merger()
   let action = 0
   // The browser's engine is built before its site handler can be called, so the handler reads it late.
@@ -81,11 +89,11 @@ export async function playStory(record: StoryRecord, deps: StoryDeps): Promise<S
   // The app is reached through this handler, so the server's events land between the browser's send and receive.
   const served: SiteHandler = async (req) => {
     if (box.browser) run.take('browser', box.browser.events(), action)
-    const res = await app.handler(req)
-    run.take('sandbox', app.events(), action)
+    const res = await app!.handler(req)
+    run.take('sandbox', app!.events(), action)
     return res
   }
-  const browser = nexoraBrowser({ sites: { ...(deps.sites ?? {}), [host]: served } })
+  const browser = nexoraBrowser({ sites: { ...(deps.sites ?? {}), ...(app ? { [host]: served } : {}) }, played: played ? [host] : [] })
   box.browser = browser
   await browser.start({ ...record, actions: [] })
   for (const step of record.actions) {
@@ -93,10 +101,11 @@ export async function playStory(record: StoryRecord, deps: StoryDeps): Promise<S
     await (Array.isArray(step) ? Promise.all(step.map((a) => browser.act(a))) : browser.act(step))
     run.take('browser', browser.events(), action)
   }
+  const asking = browser.state().asking
   browser.stop()
-  app.stop()
+  app?.stop()
   const events = run.events()
-  return { files: { ...files }, steps: stepsByAction(events), events }
+  return { files: { ...files }, steps: stepsByAction(events), events, ...(played ? { asking } : {}) }
 }
 
 /** The events of a run that belong to its first `n` actions (the scrubber's "state at step n"). */

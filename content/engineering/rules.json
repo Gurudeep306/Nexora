@@ -406,5 +406,17 @@
       "title": "Fetch standard, \"CORS check\"",
       "url": "https://fetch.spec.whatwg.org/#concept-cors-check"
     }
+  },
+  "http-status-range": {
+    "source": {
+      "title": "RFC 9110, §15 \"Status Codes\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15"
+    }
+  },
+  "http-field-name": {
+    "source": {
+      "title": "RFC 9110, §5.1 \"Field Names\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-5.1"
+    }
   }
 }
