@@ -52,16 +52,19 @@ const archiveUrl = ({ owner, repo }) => `https://${ARCHIVE_HOST}/${encodeURIComp
  *   { sent: true }                         the whole archive went out
  *   { sent: false, status, error }         answered with an error before any byte (404, 413, 502, 504)
  *   { sent: 'cut', reason }                cut off after it began ('size' or 'time')
+ * `beforeError` runs (and is awaited) before an error answer goes out, so the
+ * share is back before the learner can see the answer and ask again.
  */
-async function streamArchive(target, res, { fetchImpl = fetch, maxBytes = MAX_BYTES, maxMs = MAX_MS } = {}) {
+async function streamArchive(target, res, { fetchImpl = fetch, maxBytes = MAX_BYTES, maxMs = MAX_MS, beforeError = async () => {} } = {}) {
   const controller = new AbortController();
   let timedOut = false;
   const timer = setTimeout(() => {
     timedOut = true;
     controller.abort();
   }, maxMs);
-  const fail = (status, error) => {
+  const fail = async (status, error) => {
     clearTimeout(timer);
+    await beforeError();
     if (!res.headersSent) res.status(status).json({ error });
     return { sent: false, status, error };
   };
