@@ -923,6 +923,26 @@ the chains are shorter than they could be:
 - The pilot lesson (P12) checks that every event its story steps point at
   has a chain with at least one link before the action.
 
+## R49. The lesson page at real sizes (P08 findings) — watch
+
+**Findings (P08, 2026-12-10).** Measured on the fixture lesson at 1440 and
+360 px, light and dark (axe: no violations; no sideways scroll):
+- **The stage is taller than the window.** With Browser and Wire side by
+  side it is about 1,100 px tall, so the planned sticky stage (UX.md §2)
+  would cover the text it explains. Decision: it never sticks; each step that
+  uses it has "See it on the stage", on every screen size.
+- **The Courses name clashed.** The map already has "Software Engineering &
+  Testing" (a subject map), so the plan's name "Software engineering" would
+  have shown two nearly equal boxes. Decision: the subject is called
+  "Nexora Engineering" (BLUEPRINT.md §5).
+- **Search reads every lesson's text for its title.** Titles live in each
+  lesson's `en.md` (`@@ title`), so the search index loads those files the
+  first time someone searches. Fine for the pilot's five lessons; before
+  Module 2 is complete (P13), a generated title list replaces it (one small
+  file, checked for staleness like the Courses tree).
+- **Device mode keeps everything in this browser.** Clearing site data
+  loses it; the privacy panel says so, and export works in both modes.
+
 ---
 
 <!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->

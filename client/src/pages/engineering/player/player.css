@@ -80,7 +80,8 @@
   list-style: decimal;
 }
 
-/* The stage: one box, sticky on large screens while the lesson is read. */
+/* The stage: one box in the reading column. It is taller than most windows,
+   so it never sticks; each scene step has a "See it on the stage" button. */
 .el-stage {
   margin-block: 1.5rem 2.5rem;
   padding: 10px;
@@ -88,13 +89,6 @@
   background-color: var(--color-bg-surface);
   box-shadow: var(--ui-solid);
   min-width: 0;
-}
-@media (min-width: 1024px) and (min-height: 820px) {
-  .el-stage {
-    position: sticky;
-    top: var(--nr-top, 4.75rem);
-    z-index: 2;
-  }
 }
 .el-stage-bar {
   display: flex;
@@ -127,7 +121,8 @@
   font-size: 0.875rem;
 }
 .el-see {
-  display: none;
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   margin-top: 0.5rem;
   padding: 0 12px;
@@ -136,12 +131,6 @@
   font-weight: 500;
   color: var(--color-text-primary);
   background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
-}
-@media not ((min-width: 1024px) and (min-height: 820px)) {
-  .el-see {
-    display: inline-flex;
-    align-items: center;
-  }
 }
 
 /* Boxes: a prediction, the AI check, the check, a drill, the placement check. */

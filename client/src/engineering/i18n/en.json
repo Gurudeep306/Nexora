@@ -552,7 +552,7 @@
   "eng.ui.worked.folded": "Worked steps: {title}",
   "eng.ui.privacy.title": "Your learning data",
   "eng.ui.privacy.where-server": "Your answers are saved to your account, so they follow you to any device.",
-  "eng.ui.privacy.where-device": "Your answers stay on this device. The server keeps nothing for you.",
+  "eng.ui.privacy.where-device": "Your answers stay in this browser. The server keeps nothing for you, so clearing this site's data deletes them.",
   "eng.ui.privacy.device": "Keep my learning on this device",
   "eng.ui.privacy.device-note": "Choose this if you are under 18, or if you would rather nothing is stored on the server. Answers already saved to your account stay there until you delete them.",
   "eng.ui.privacy.export": "Download my data",

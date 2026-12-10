@@ -530,7 +530,7 @@ export function ProgressPanel({ t, lesson, progress }: { t: Translator; lesson: 
         {rows.map((r) => (
           <li key={r.key}>
             <span>{r.label}</span>
-            <span className="el-dots" aria-label={`${r.done} / ${r.total} ${r.done === r.total ? t('eng.ui.progress.part-done') : t('eng.ui.progress.part-open')}`}>
+            <span className="el-dots" role="img" aria-label={`${r.done} / ${r.total} ${r.done === r.total ? t('eng.ui.progress.part-done') : t('eng.ui.progress.part-open')}`}>
               {Array.from({ length: r.total }, (_, i) => (
                 <i key={i} data-on={i < r.done || undefined} aria-hidden="true" />
               ))}

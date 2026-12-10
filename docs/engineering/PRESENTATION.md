@@ -29,7 +29,7 @@ their own code. If the learner changes something, the picture changes.
 | Place | What the visitor finds |
 |---|---|
 | **`/engineering`**, the hub (its own top-level destination) | The front door: section 3 |
-| **Courses** | "Software engineering" as a subject; its addresses redirect to `/engineering` (`BLUEPRINT.md` §5), so it is found where every subject is without a second address |
+| **Courses** | "Nexora Engineering" as a subject (its modules as chapters); its addresses redirect to `/engineering` (`BLUEPRINT.md` §5), so it is found where every subject is without a second address |
 | **The main navigation and the Dock** | An "Engineering" item; for new members a default Dock pin (owner's decision, `BLUEPRINT.md` §6) |
 | **Explore** | Every lesson, lab and tool, one line each |
 | **Search and the ⌘K palette** | Every lesson by its question ("why does refresh warn") |

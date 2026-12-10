@@ -486,8 +486,8 @@
    "x": 2312,
    "y": 2106,
    "w": 600,
-   "h": 374,
-   "members": 3
+   "h": 508,
+   "members": 4
   }
  ],
  "tracks": [
@@ -8460,6 +8460,262 @@
      "at": [
       948,
       120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "engineering",
+   "name": "Nexora Engineering",
+   "short": "How software works, end to end",
+   "stream": "software-engineering",
+   "color": "#0891b2",
+   "soon": true,
+   "at": [
+    2460,
+    2534
+   ],
+   "lessons": 0,
+   "written": 0,
+   "size": {
+    "w": 4636,
+    "h": 130
+   },
+   "links": [
+    [
+     "module-0",
+     "module-1"
+    ],
+    [
+     "module-1",
+     "module-2"
+    ],
+    [
+     "module-10",
+     "module-11"
+    ],
+    [
+     "module-11",
+     "module-16"
+    ],
+    [
+     "module-12",
+     "module-13"
+    ],
+    [
+     "module-13",
+     "module-14"
+    ],
+    [
+     "module-15",
+     "module-0"
+    ],
+    [
+     "module-16",
+     "module-12"
+    ],
+    [
+     "module-2",
+     "module-3"
+    ],
+    [
+     "module-3",
+     "module-4"
+    ],
+    [
+     "module-4",
+     "module-5"
+    ],
+    [
+     "module-5",
+     "module-6"
+    ],
+    [
+     "module-6",
+     "module-7"
+    ],
+    [
+     "module-7",
+     "module-8"
+    ],
+    [
+     "module-8",
+     "module-9"
+    ],
+    [
+     "module-9",
+     "module-10"
+    ]
+   ],
+   "chapters": [
+    {
+     "id": "module-15",
+     "title": "Start from zero",
+     "written": false,
+     "lessons": [],
+     "at": [
+      126,
+      65
+     ]
+    },
+    {
+     "id": "module-0",
+     "title": "The whole path",
+     "written": false,
+     "lessons": [],
+     "at": [
+      400,
+      65
+     ]
+    },
+    {
+     "id": "module-1",
+     "title": "Networks",
+     "written": false,
+     "lessons": [],
+     "at": [
+      674,
+      65
+     ]
+    },
+    {
+     "id": "module-2",
+     "title": "HTTP in depth",
+     "written": false,
+     "lessons": [],
+     "at": [
+      948,
+      65
+     ]
+    },
+    {
+     "id": "module-3",
+     "title": "APIs",
+     "written": false,
+     "lessons": [],
+     "at": [
+      1222,
+      65
+     ]
+    },
+    {
+     "id": "module-4",
+     "title": "Inside the server",
+     "written": false,
+     "lessons": [],
+     "at": [
+      1496,
+      65
+     ]
+    },
+    {
+     "id": "module-5",
+     "title": "Identity and security",
+     "written": false,
+     "lessons": [],
+     "at": [
+      1770,
+      65
+     ]
+    },
+    {
+     "id": "module-6",
+     "title": "Data",
+     "written": false,
+     "lessons": [],
+     "at": [
+      2044,
+      65
+     ]
+    },
+    {
+     "id": "module-7",
+     "title": "Speed and scale",
+     "written": false,
+     "lessons": [],
+     "at": [
+      2318,
+      65
+     ]
+    },
+    {
+     "id": "module-8",
+     "title": "Inside the browser",
+     "written": false,
+     "lessons": [],
+     "at": [
+      2592,
+      65
+     ]
+    },
+    {
+     "id": "module-9",
+     "title": "Shipping software",
+     "written": false,
+     "lessons": [],
+     "at": [
+      2866,
+      65
+     ]
+    },
+    {
+     "id": "module-10",
+     "title": "Apps on devices",
+     "written": false,
+     "lessons": [],
+     "at": [
+      3140,
+      65
+     ]
+    },
+    {
+     "id": "module-11",
+     "title": "System design",
+     "written": false,
+     "lessons": [],
+     "at": [
+      3414,
+      65
+     ]
+    },
+    {
+     "id": "module-16",
+     "title": "Distributed systems",
+     "written": false,
+     "lessons": [],
+     "at": [
+      3688,
+      65
+     ]
+    },
+    {
+     "id": "module-12",
+     "title": "Building with AI",
+     "written": false,
+     "lessons": [],
+     "at": [
+      3962,
+      65
+     ]
+    },
+    {
+     "id": "module-13",
+     "title": "Designing and testing code",
+     "written": false,
+     "lessons": [],
+     "at": [
+      4236,
+      65
+     ]
+    },
+    {
+     "id": "module-14",
+     "title": "Build anything: from an idea to a running product",
+     "written": false,
+     "lessons": [],
+     "at": [
+      4510,
+      65
      ]
     }
    ]

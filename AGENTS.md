@@ -632,11 +632,17 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
   `docs/ai-courses/AGENT_RULES.md`.
-- **Nexora Engineering (planned, nothing built yet):** a course on how
+- **Nexora Engineering (being built; no lesson published yet):** a course on how
   software works end to end (a request through browser, network, server and
   database; systems, debugging, using AI well), taught with live,
   deterministic engines instead of videos. The whole plan is in
-  `docs/engineering/`. Any agent working on it:
+  `docs/engineering/`. Built so far: the engines, the views and the lesson
+  player (`client/src/engineering/`, `pages/engineering/`; `/engineering` says
+  "coming soon" until P12 publishes; staff see the fixture lesson at
+  `/engineering-preview`), the progress API (`src/routes/engineering.js`, done
+  only when earned: every prediction, AI check, the check and one drill), and
+  its place in Courses ("Nexora Engineering"), Explore and search. Any agent
+  working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in
      `docs/engineering/phases/` (P00–P46). Before starting a phase, check the open pull requests so two sessions never build the same phase. Work is done one phase per pull

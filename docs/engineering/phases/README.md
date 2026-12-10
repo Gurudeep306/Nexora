@@ -137,7 +137,7 @@ For each module, in curriculum order:
 | [P05](P05-browser-model.md) | Nexora Browser and the lab server base | P02 | done | [Gurudeep306/Nexora#352](https://github.com/Gurudeep306/Nexora/pull/352) |
 | [P06](P06-views.md) | The views kit: stage, step bar, Code pane, Wire, Server, Browser window | P01, P02, P28 | done (the illustrations and the first diagram of each kind wait for the owner's approval in the gallery; spike S2 still waits for the owner's phone) | [Gurudeep306/Nexora#358](https://github.com/Gurudeep306/Nexora/pull/358) |
 | [P07](P07-why-time.md) | The Why chain, time travel, two worlds and knobs | P06 | done | [Gurudeep306/Nexora#362](https://github.com/Gurudeep306/Nexora/pull/362) |
-| [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06, P28 | not started | — |
+| [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06, P28 | done | PR_LINK |
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | not started | — |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | not started | — |
 | [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |

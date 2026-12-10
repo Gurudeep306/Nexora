@@ -13,6 +13,7 @@ import { useAuth } from '@/context/AuthContext'
 import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { cachedState, loadWeb } from '@/components/nexus/data'
 import type { NexusWebState } from '@/components/nexus/types'
+import { engineeringHref } from '@/pages/engineering/href'
 
 export type TreeLesson = { id: string; title: string; href: string; minutes?: number; pages?: number; pyq?: string[]; pyqs?: number }
 export type TreeChapter = { id: string; title: string; written: boolean; zone?: number; lessons: TreeLesson[]; at: [number, number] }
@@ -23,6 +24,8 @@ export type TreeSubject = {
   stream: string
   color?: string
   gate?: boolean
+  /** Nothing published yet (Nexora Engineering before its first module). */
+  soon?: boolean
   at: [number, number]
   lessons: number
   /** Past GATE questions its written lessons cover. */
@@ -99,4 +102,5 @@ export function useCourseProgress(tree: CourseTree | null): Record<string, Subje
 }
 
 /** Where a subject's page is. */
-export const subjectPage = (id: string) => `/courses/${encodeURIComponent(id)}`
+/** A subject's page. Nexora Engineering lives at /engineering (its /courses address only redirects there). */
+export const subjectPage = (id: string) => (id === 'engineering' ? engineeringHref() : `/courses/${encodeURIComponent(id)}`)

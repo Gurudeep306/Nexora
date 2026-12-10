@@ -58,8 +58,10 @@ the site's kit (`AGENTS.md`: the calm look, solid boxes, tokens,
 
 - One view at a time, tabs and swipe; the Code pane opens as a sheet from
   the bottom over the view, so a line and its effect can be seen together.
-- The stage sticks below the top bar while its section is being read, then
-  scrolls away (a compact strip stays to bring it back).
+- The stage does not stick: with two views it is taller than most windows
+  (measured in P08, about 1,100 px at 1440 px wide), so a sticky stage would
+  hide the text. Instead every step that uses it has a "See it on the stage"
+  button that scrolls back to it, on every screen size (`RISKS.md` R49).
 - Every control is at least 44×44 px; no hover-only actions.
 
 ## 3. The Why chain

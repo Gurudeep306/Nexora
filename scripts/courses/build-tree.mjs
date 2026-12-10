@@ -44,6 +44,43 @@ const subjectFiles = fs
   .sort()
 const subjects = subjectFiles.map((f) => readJson(`content/nexus/${f}`))
 
+/*
+  Nexora Engineering (docs/engineering/BLUEPRINT.md §5) is a subject here too,
+  though it has no subject map: its chapters are the curriculum's modules in
+  study order (docs/engineering/CURRICULUM.md), its lessons the published ones
+  (content/engineering/<module>/<lesson>/lesson.json, titled by their en.md).
+  Its addresses are /courses/engineering/…, which redirect to /engineering/….
+*/
+function engineeringCourse() {
+  const curriculum = fs.readFileSync(path.join(root, 'docs/engineering/CURRICULUM.md'), 'utf8')
+  const modules = [...curriculum.matchAll(/^## Module (\d+) — ([^(\n]+?)\s*(?:\(.*\))?$/gm)].map((m) => ({ n: Number(m[1]), title: m[2].trim() }))
+  const dir = path.join(root, 'content/engineering')
+  const lessons = []
+  for (const mod of fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^\d{2}-[a-z]/.test(f)) : []) {
+    for (const l of fs.readdirSync(path.join(dir, mod))) {
+      const file = path.join(dir, mod, l, 'lesson.json')
+      if (!fs.existsSync(file)) continue
+      const lesson = JSON.parse(fs.readFileSync(file, 'utf8'))
+      const en = fs.readFileSync(path.join(dir, mod, l, 'en.md'), 'utf8')
+      const title = en.match(/^@@ title\s*\n+([^\n]+)/m)?.[1]?.trim() ?? lesson.slug
+      lessons.push({ id: lesson.id, n: Number(lesson.id.slice(0, 2)), title, href: `/courses/engineering/${lesson.id}-${lesson.slug}`, minutes: lesson.minutes || undefined })
+    }
+  }
+  lessons.sort((a, b) => a.id.localeCompare(b.id))
+  return {
+    id: 'engineering',
+    name: 'Nexora Engineering',
+    short: 'How software works, end to end',
+    stream: 'software-engineering',
+    color: '#0891b2',
+    order: 42,
+    engine: 'engineering',
+    soon: lessons.length === 0 || undefined,
+    modules: modules.map((m) => ({ id: `module-${m.n}`, title: m.title, lessons: lessons.filter((l) => l.n === m.n).map(({ n: _n, ...l }) => l) })),
+  }
+}
+subjects.push(engineeringCourse())
+
 function notesOf(s) {
   const id = s.gate?.notesSubject
   if (!id) return null
@@ -193,7 +230,11 @@ function zoneForChapter(s, book, ch, index) {
 function buildSubject(s, dsa) {
   const chapters = []
   const chEdges = []
-  if (s.engine === 'dsa') {
+  if (s.engine === 'engineering') {
+    // The modules in study order, each leading to the next.
+    for (const m of s.modules) chapters.push({ id: m.id, title: m.title, written: m.lessons.length > 0, lessons: m.lessons })
+    for (let i = 1; i < chapters.length; i++) chEdges.push([chapters[i - 1].id, chapters[i].id])
+  } else if (s.engine === 'dsa') {
     for (const u of dsa.units) {
       const lessons = dsa.topics
         .filter((t) => t.unit === u.id)
@@ -333,6 +374,7 @@ function build() {
       stream: s.stream,
       color: s.color,
       gate: s.gate?.syllabus ? true : undefined,
+      soon: s.soon,
       at: big.pos[s.id],
       lessons: chapters.reduce((n, c) => n + c.lessons.length, 0),
       pyqs: chapters.reduce((n, c) => n + c.lessons.reduce((m, l) => m + (l.pyqs || 0), 0), 0) || undefined,
