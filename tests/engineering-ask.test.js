@@ -16,6 +16,12 @@ const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
+// A fresh database for this file, set before anything loads src/db (Guru
+// does, in the free-providers test), so no count from another run is read.
+const DB_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'eng-ask-'));
+process.env.DB_PATH = path.join(DB_DIR, 'ask.db');
+process.on('exit', () => fs.rmSync(DB_DIR, { recursive: true, force: true }));
+
 const ROOT = path.join(__dirname, '..');
 const CONTENT = path.join(ROOT, 'tests', 'fixtures', 'engineering', 'content');
 const LESSON = JSON.parse(fs.readFileSync(path.join(CONTENT, '02-http', '01-refresh-warning', 'lesson.json'), 'utf8'));
@@ -155,13 +161,11 @@ test('free providers only: the route uses Guru\'s free chain, which skips paid h
 // ---------------------------------------------------------------- the route, in this process
 
 test('POST /api/engineering/ask: signed in only, answers, and the daily share is enforced', async (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eng-ask-'));
-  const old = { DB_PATH: process.env.DB_PATH, ENG_ASK_DAILY: process.env.ENG_ASK_DAILY };
-  process.env.DB_PATH = path.join(dir, 'ask.db');
+  const old = process.env.ENG_ASK_DAILY;
   process.env.ENG_ASK_DAILY = '2';
   t.after(() => {
-    for (const [k, v] of Object.entries(old)) if (v === undefined) delete process.env[k]; else process.env[k] = v;
-    fs.rmSync(dir, { recursive: true, force: true });
+    if (old === undefined) delete process.env.ENG_ASK_DAILY;
+    else process.env.ENG_ASK_DAILY = old;
   });
   const db = require('../src/db');
   await db.initDb();
