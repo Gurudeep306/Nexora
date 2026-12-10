@@ -246,6 +246,61 @@ export interface Metrics {
   lanes?: Record<string, Record<string, number>>
   /** Pipelines: how many lanes the run needs (the band keeps that height). */
   laneCount?: Record<string, number>
+  /** Cards (classes, objects): each card's size, the largest it is anywhere in the run. */
+  cards?: Record<string, { w: number; h: number }>
+  /** Classes: each column's width and each row's height over the run (so no card ever moves). */
+  cardGrid?: Record<string, { cols: number[]; rows: number[] }>
+}
+
+/* ----------------------------------------------------------------- cards */
+
+/** A card's sizes (UML's class box: the name, the fields, a rule, the methods). */
+export const CARD = { min: 132, max: 300, padX: 12, name: 15, kind: 11.5, row: 12.5, rowH: 17, head: 34, kindH: 14, gap: 6 }
+
+export interface CardRow {
+  key: string
+  lines: string[]
+  /** the baseline area's top of its first line */
+  y: number
+  tone?: Tone
+}
+
+/** Where everything inside a card sits, for a card `w` wide (rows wrap, never cut). */
+export function cardRows(b: Block, w: number): { nameY: number; kindY: number | null; rows: CardRow[]; rule: number | null; h: number } {
+  const inner = Math.max(40, w - 2 * CARD.padX)
+  const kind = b.fields.find((f) => f.key === 'kind')
+  let y = kind ? CARD.kindH + 6 : 6
+  const kindY = kind ? 6 + CARD.kindH / 2 + 2 : null
+  const nameY = y + (CARD.head - 6) / 2
+  y += CARD.head - 6
+  const rows: CardRow[] = []
+  const section = (prefix: string) => {
+    y += CARD.gap
+    for (const f of b.fields)
+      if (f.key.startsWith(prefix)) {
+        const lines = wrapLines(show(f.value), CARD.row, inner, true, 500)
+        rows.push({ key: f.key, lines, y, tone: f.tone })
+        y += lines.length * CARD.rowH
+      }
+    y += CARD.gap
+  }
+  const hasF = b.fields.some((f) => f.key.startsWith('f:'))
+  const hasM = b.fields.some((f) => f.key.startsWith('m:'))
+  if (hasF || hasM) section('f:')
+  const rule = hasM ? y : null
+  if (hasM) section('m:')
+  return { nameY, kindY, rows, rule, h: Math.max(y, CARD.head + (kind ? CARD.kindH : 0)) + 2 }
+}
+
+/** A card's natural size: as wide as its widest line (within CARD.min…max), as tall as its rows. */
+function cardSize(b: Block): { w: number; h: number } {
+  const name = b.fields.find((f) => f.key === 'name')
+  const kind = b.fields.find((f) => f.key === 'kind')
+  let need = Math.max(textWidth(show(name?.value ?? ''), CARD.name, false, 600), kind ? textWidth(show(kind.value), CARD.kind, false, 500) : 0)
+  for (const f of b.fields) if (f.key.startsWith('f:') || f.key.startsWith('m:')) need = Math.max(need, textWidth(show(f.value), CARD.row, true, 500))
+  // Rounded up with a pixel spare, so the widest line never wraps by a fraction.
+  const w = Math.ceil(Math.max(CARD.min, Math.min(CARD.max, need + 2 * CARD.padX + 1)))
+  return { w, h: cardRows(b, w).h }
 }
 
 const REF_W = 54
@@ -368,11 +423,28 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       }
       laneCount[s.id] = Math.max(laneCount[s.id] ?? 1, ...here.map((id) => L[id] + 1))
     }
-  return { data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount }
+  // Cards: the widest each one gets, then its height at that width, the tallest over the run.
+  const cards: Record<string, { w: number; h: number }> = {}
+  for (const f of lesson.frames) for (const b of Object.values(f.blocks)) if (b.shape === 'card') cards[b.id] = { w: Math.max(cards[b.id]?.w ?? 0, cardSize(b).w), h: 0 }
+  for (const f of lesson.frames) for (const b of Object.values(f.blocks)) if (b.shape === 'card') cards[b.id].h = Math.max(cards[b.id].h, cardRows(b, cards[b.id].w).h)
+  const cardGrid: Record<string, { cols: number[]; rows: number[] }> = {}
+  for (const f of lesson.frames)
+    for (const s of f.structures) {
+      if (s.kind !== 'classes') continue
+      const g = (cardGrid[s.id] ??= { cols: [], rows: [] })
+      for (const [id, [c, r]] of Object.entries(s.at ?? {})) {
+        const z = cards[id]
+        if (!z || !f.blocks[id]) continue
+        g.cols[c] = Math.max(g.cols[c] ?? 0, z.w)
+        g.rows[r] = Math.max(g.rows[r] ?? 0, z.h)
+      }
+    }
+  return { data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const base = baseSize(b, m, s)
+  if (b.shape === 'card') return base
   // Wrap mode: the box grows by the extra lines its kind needs anywhere in the run.
   const n = m.lines?.[`${b.of}:${b.group ?? b.shape}`] ?? 1
   if (n > 1 && wraps(s, m) && b.shape !== 'keys' && b.shape !== 'gate' && b.shape !== 'dot') {
@@ -384,6 +456,7 @@ export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: 
 }
 
 function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
+  if (b.shape === 'card') return m.cards?.[b.id] ?? cardSize(b)
   const d = m.data[`${b.of}:${b.group ?? b.shape}`] ?? CELL
   if (b.shape === 'gate') return { w: 64, h: 52 }
   if (b.shape === 'part') return { w: d, h: PART_H }
@@ -1205,6 +1278,41 @@ const filemap: Builder = (s, f, m, width) => {
 }
 
 /**
+ * A class diagram (UML): cards on the author's grid (`at`, columns and rows,
+ * worked out by ELK in the views), each column as wide and each row as tall
+ * as its largest card over the whole run, so a card never moves when an
+ * object appears or a field changes. Cards sit centred in their column, at
+ * the top of their row; the gaps leave room for links and their labels.
+ */
+const classes: Builder = (s, f, m) => {
+  const at = s.at ?? {}
+  const ids = Object.keys(at).filter((id) => f.blocks[id])
+  const g = m.cardGrid?.[s.id]
+  if (!ids.length || !g) return { blocks: [], trays: [], w: 0, h: 0 }
+  const gapX = 64
+  const gapY = 72
+  const top = TAG_BAND
+  const colX: number[] = []
+  let x = 0
+  for (let c = 0; c < g.cols.length; c++) {
+    colX[c] = x
+    x += (g.cols[c] ?? 0) + (g.cols[c] ? gapX : 0)
+  }
+  const rowY: number[] = []
+  let y = top
+  for (let r = 0; r < g.rows.length; r++) {
+    rowY[r] = y
+    y += (g.rows[r] ?? 0) + (g.rows[r] ? gapY : 0)
+  }
+  const out: Placed[] = ids.map((id) => {
+    const [c, r] = at[id]
+    const z = size(f, m, s, id)
+    return { id, x: colX[c] + ((g.cols[c] ?? z.w) - z.w) / 2, y: rowY[r], w: z.w, h: z.h, tagSide: 'top', enter: [0, -8] }
+  })
+  return { blocks: out, trays: [], w: Math.max(0, x - gapX), h: Math.max(top, y - gapY) + 8 }
+}
+
+/**
  * The variables of a scope (a function's frame): a box per name, the name
  * above it and what it was before this step under it, flowing left to right
  * and wrapping. Every box keeps its width for the whole run (sized per name
@@ -1243,7 +1351,7 @@ const note: Builder = (s) => {
   return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap }
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes }
 
 /** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
 export type Slots = Map<string, { x: number; y: number; rowH: number }>

@@ -19,7 +19,7 @@
   (docs/engineering/phases/P07-why-time.md); the knobs play the story again
   with the real engines in this page.
 
-  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles) so
+  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design) so
   it can be reviewed and photographed on its own; ?mode=light|dark shows one
   mode only (the axe pass uses it).
 */
@@ -45,6 +45,8 @@ import busyRun from '../../../../../tests/fixtures/engineering/events/busy.json'
 import noResendRun from '../../../../../tests/fixtures/engineering/events/pilot-no-resend.json'
 import slowRun from '../../../../../tests/fixtures/engineering/events/pilot-slow.json'
 import shopMapRun from '../../../../../tests/fixtures/engineering/map/shop-run.json'
+import designRuns from '../../../../../tests/fixtures/engineering/design/runs.json'
+import { LoadedDesign } from '@/engineering/views/design/LoadedDesign'
 import { LoadedMap, RepoMap } from '@/engineering/views/map/LoadedMap'
 import { ServerPlay, BalancerPlay, DnsPlay, SchedulerPlay } from './RolesSection'
 import './gallery.css'
@@ -73,7 +75,7 @@ const playHere = (record: StoryRecord): Promise<StoryRun> => playStory(record, {
 const seqOf = (r: Run, kind: string) => r.events.find((e) => e.kind === kind)?.seq ?? 0
 const stepOfSeq = (r: Run, seq: number) => Math.max(0, r.steps.findIndex((s) => seq >= s.from && seq <= s.to))
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles'] as const
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles', 'design'] as const
 /** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
 const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
@@ -340,6 +342,42 @@ function MapSection({ only }: { only: 'light' | 'dark' | null }) {
   )
 }
 
+type DesignRun = { files: Record<string, string>; events: EngineEvent[]; steps: { from: number; to: number }[] }
+const design = designRuns as unknown as { parking: DesignRun; race: DesignRun; change: { before: Record<string, string>; after: Record<string, string> }; changeSplit: { before: Record<string, string>; after: Record<string, string> }; smells: Record<string, string> }
+
+/** The code design view (P44): checks, the run alive, the race on two threads, and a change request on two designs. */
+function DesignSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const checks = t('eng.ui.gallery.design-checks')
+  const running = t('eng.ui.gallery.design-running')
+  const race = t('eng.ui.gallery.design-race')
+  const tangled = t('eng.ui.gallery.design-change-tangled')
+  const split = t('eng.ui.gallery.design-change-split')
+  const phone = `${running} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`
+  return (
+    <>
+      <Case title={checks}>
+        <Modes only={only} label={checks}>{(label) => <LoadedDesign label={label} files={design.smells} lang="en" layout={WIDE ? 'wide' : undefined} initialFinding={0} />}</Modes>
+      </Case>
+      <Case title={running}>
+        <Modes only={only} label={running}>{(label) => <LoadedDesign label={label} files={design.parking.files} events={design.parking.events} steps={design.parking.steps} lang="en" layout={WIDE ? 'wide' : undefined} initialMode="running" />}</Modes>
+      </Case>
+      <Case title={race}>
+        <Modes only={only} label={race}>{(label) => <Stage label={label} events={design.race.events} steps={design.race.steps} views={['sequence', 'design']} provenance="Live" lang="en" files={design.race.files} layout={WIDE} initialStep={design.race.steps.length - 1} />}</Modes>
+      </Case>
+      <Case title={tangled}>
+        <Modes only={only} label={tangled}>{(label) => <LoadedDesign label={label} files={design.change.after} change={design.change} lang="en" layout={WIDE ? 'wide' : undefined} initialMode="change" />}</Modes>
+      </Case>
+      <Case title={split}>
+        <Modes only={only} label={split}>{(label) => <LoadedDesign label={label} files={design.changeSplit.after} change={design.changeSplit} lang="en" layout={WIDE ? 'wide' : undefined} initialMode="change" />}</Modes>
+      </Case>
+      <Case title={phone} phone>
+        <Modes only={only} label={phone}>{(label) => <LoadedDesign label={label} files={design.parking.files} events={design.parking.events} steps={design.parking.steps} lang="pseudo" layout="phone" initialMode="running" />}</Modes>
+      </Case>
+    </>
+  )
+}
+
 function RolesSection({ only }: { only: 'light' | 'dark' | null }) {
   const t = translator('en')
   const server = t('eng.ui.gallery.role-server')
@@ -385,6 +423,7 @@ export default function EngineeringGalleryPage() {
     knobs: t('eng.ui.gallery.knobs'),
     map: t('eng.ui.gallery.map'),
     roles: t('eng.ui.gallery.roles'),
+    design: t('eng.ui.gallery.design'),
   }
   return (
     <div className="eg">
@@ -408,6 +447,7 @@ export default function EngineeringGalleryPage() {
         {section === 'knobs' && <KnobsSection only={only} />}
         {section === 'map' && <MapSection only={only} />}
         {section === 'roles' && <RolesSection only={only} />}
+        {section === 'design' && <DesignSection only={only} />}
       </section>
     </div>
   )

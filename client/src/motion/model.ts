@@ -32,8 +32,8 @@ export interface Field {
   tone?: Tone
 }
 
-/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis · part: a machine drawn with its insides (parts.tsx). */
-export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot' | 'part'
+/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis · part: a machine drawn with its insides (parts.tsx) · card: a class or an object (its name, then a row per field, a rule, then a row per method; layout.ts `cardRows`). */
+export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot' | 'part' | 'card'
 
 /** Logic gate drawn by a 'gate' block. */
 export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
@@ -81,6 +81,8 @@ export interface Link {
   dashed?: boolean
   /** Traffic moving along it, drawn as dots travelling from `from` to `to`: 1 light, 2 steady, 3 heavy (density is the rate). Still under reduced motion. */
   traffic?: 1 | 2 | 3
+  /** UML ends (class diagrams): a hollow triangle at `to` (extends, implements) in place of the arrowhead, a hollow diamond at `from` (the whole that has the part). */
+  ends?: { head?: 'triangle'; tail?: 'diamond' }
 }
 
 /** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
@@ -99,7 +101,7 @@ export interface Pointer {
  * `cell`s whose `caption` is the name and whose `under` says what the value
  * was before this step.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -127,7 +129,7 @@ export interface Structure {
   order?: (string | null)[]
   /** tree: children per block, [left, right] for a binary tree (null keeps the side). */
   children?: Record<string, (string | null)[]>
-  /** graph: positions in grid units (columns, rows). */
+  /** graph and classes: positions in grid units (columns, rows). Classes: each column is as wide, and each row as tall, as its largest card anywhere in the run, so nothing moves. */
   at?: Record<string, [number, number]>
   /** hash: chain head per bucket index. */
   chains?: (string | null)[]

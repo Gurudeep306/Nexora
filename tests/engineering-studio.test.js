@@ -281,7 +281,7 @@ test('a design and its seed replay exactly, and its canonical JSON ignores key o
 });
 
 test('problems() names what keeps a design from running', async () => {
-  const { problems, emptyDesign, MAX_REQUESTS } = await load('studio/design.ts');
+  const { problems, emptyDesign, MAX_REQUESTS, MAX_CODE_BYTES, MAX_CODE_FILES } = await load('studio/design.ts');
   const ids = (d) => problems(cat, d).map((p) => p.id);
   assert.deepEqual(ids(emptyDesign('x')), ['no-users']);
   assert.ok(ids(set(base(), 's1', 'workers', 0)).includes('out-of-range'));
@@ -293,7 +293,13 @@ test('problems() names what keeps a design from running', async () => {
   assert.ok(ids({ ...base(), failures: [{ atS: 99, kind: 'kill', block: 's1' }] }).includes('failure-time'));
   assert.ok(ids({ ...base(), failures: [{ atS: 1, kind: 'flush', block: 's1' }] }).includes('flush-cache'));
   assert.ok(ids({ ...set(base(), 'users', 'perSecond', 5000), traffic: { pattern: 'steady', seconds: MAX_REQUESTS / 5000 + 1 } }).includes('too-much'));
-  for (const p of ['same-id', 'unknown-type', 'unknown-setting', 'bad-flag', 'self-link', 'users-one-dns', 'balancer-targets', 'cache-origin', 'replica-primary', 'queue-one-next', 'failure-block', 'run-length', 'bad-pattern'])
+  // A service's own code (P44's zoom to its classes): servers only, and small.
+  const coded = (id, code) => ({ ...base(), blocks: base().blocks.map((b) => (b.id === id ? { ...b, code } : b)) });
+  assert.deepEqual(ids(coded('s1', { 'lot.js': 'class Lot {}' })), []);
+  assert.ok(ids(coded('db', { 'lot.js': 'class Lot {}' })).includes('code-not-service'));
+  assert.ok(ids(coded('s1', { 'big.js': 'x'.repeat(MAX_CODE_BYTES + 1) })).includes('code-too-big'));
+  assert.ok(ids(coded('s1', Object.fromEntries(Array.from({ length: MAX_CODE_FILES + 1 }, (_, i) => [`f${i}.js`, ''])))).includes('code-too-big'));
+  for (const p of ['code-not-service', 'code-too-big', 'same-id', 'unknown-type', 'unknown-setting', 'bad-flag', 'self-link', 'users-one-dns', 'balancer-targets', 'cache-origin', 'replica-primary', 'queue-one-next', 'failure-block', 'run-length', 'bad-pattern'])
     assert.ok(en[`eng.ui.design.problem.${p}`], p);
 });
 

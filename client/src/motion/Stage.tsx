@@ -5,7 +5,7 @@
 */
 import { memo } from 'react'
 import { PartArt, ART_H, ART_W } from './parts.tsx'
-import { FONT, PART_ART, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
+import { CARD, FONT, PART_ART, cardRows, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
 import { dataCell, dotY, refCell, tagRect, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
 
@@ -160,6 +160,43 @@ function Part({ d }: { d: DrawBlock }) {
   )
 }
 
+/** A class or an object (UML's box): its kind and name, a row per field, a rule, a row per method. Rows wrap, never cut; a row's tone lights it. */
+function Card({ d }: { d: DrawBlock }) {
+  const b = d.block
+  const g = cardRows(b, d.w)
+  const name = b.fields.find((f) => f.key === 'name')
+  const kind = b.fields.find((f) => f.key === 'kind')
+  const x = CARD.padX
+  return (
+    <>
+      <Face w={d.w} h={d.h} rx={10} />
+      {kind && g.kindY !== null && (
+        <text className="nm-card-kind" x={d.w / 2} y={g.kindY} textAnchor="middle" dominantBaseline="central">
+          {show(kind.value)}
+        </text>
+      )}
+      <text className="nm-card-name" x={d.w / 2} y={g.nameY} textAnchor="middle" dominantBaseline="central">
+        {show(name?.value ?? '')}
+      </text>
+      {g.rows.length > 0 && <path className="nm-card-rule" d={`M1,${(g.rows[0].y - CARD.gap).toFixed(1)}H${d.w - 1}`} />}
+      {g.rule !== null && <path className="nm-card-rule" d={`M1,${g.rule.toFixed(1)}H${d.w - 1}`} />}
+      {g.rows.map((r) => (
+        <g key={r.key} data-row={r.key} data-tone={r.tone}>
+          {r.tone && r.tone !== 'base' && <rect className="nm-card-lit" x={3} y={r.y - 1} width={d.w - 6} height={r.lines.length * CARD.rowH + 2} rx={4} />}
+          <text className="nm-card-row" x={x} y={r.y + CARD.rowH / 2} dominantBaseline="central">
+            {r.lines.map((t, i) => (
+              <tspan key={i} x={x} dy={i ? CARD.rowH : 0}>
+                {t}
+              </tspan>
+            ))}
+          </text>
+        </g>
+      ))}
+      {d.glow > 0.01 && <rect className="nm-glow" x={-2} y={-2} width={d.w + 4} height={d.h + 4} rx={12} style={{ opacity: d.glow }} />}
+    </>
+  )
+}
+
 function Circle({ d }: { d: DrawBlock }) {
   const f = d.block.fields[0]
   const was = d.was?.fields[0]
@@ -253,7 +290,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: { d: DrawBlock; 
   return (
     <g transform={tf} opacity={d.opacity} data-id={b.id}>
       <g className="nm-block" data-tone={b.tone}>
-        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : <Cell d={d} />}
+        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : b.shape === 'card' ? <Card d={d} /> : <Cell d={d} />}
       </g>
       {cap && (
         <text className="nm-caption" x={cap.x} y={cap.y} textAnchor="middle">
@@ -269,11 +306,37 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: { d: DrawBlock; 
   )
 })
 
+/** UML's hollow triangle (extends, implements), its tip on the class it points at. */
+const UML_HEAD = 14
+function trianglePath(p: [number, number], a: number) {
+  const c = Math.cos(a)
+  const s = Math.sin(a)
+  const bx = p[0] - c * UML_HEAD
+  const by = p[1] - s * UML_HEAD
+  const w = 8
+  return `M${p[0].toFixed(1)},${p[1].toFixed(1)}L${(bx - s * w).toFixed(1)},${(by + c * w).toFixed(1)}L${(bx + s * w).toFixed(1)},${(by - c * w).toFixed(1)}Z`
+}
+
+/** UML's hollow diamond at the whole's end of a "has" link (`a`: the link's direction there). */
+function diamondPath(p: [number, number], a: number) {
+  const c = Math.cos(a)
+  const s = Math.sin(a)
+  const len = 16
+  const w = 6
+  const mx = p[0] + (c * len) / 2
+  const my = p[1] + (s * len) / 2
+  const fx = p[0] + c * len
+  const fy = p[1] + s * len
+  return `M${p[0].toFixed(1)},${p[1].toFixed(1)}L${(mx - s * w).toFixed(1)},${(my + c * w).toFixed(1)}L${fx.toFixed(1)},${fy.toFixed(1)}L${(mx + s * w).toFixed(1)},${(my - c * w).toFixed(1)}Z`
+}
+
 function WireView({ w }: { w: DrawWire }) {
   const L = w.path.len * w.drawn
   if (L < 1) return null
-  const pts = slice(w.path.pts, w.directed ? Math.max(0, L - HEAD_LEN + 1) : L)
+  const tri = w.ends?.head === 'triangle'
+  const pts = slice(w.path.pts, w.directed ? Math.max(0, L - (tri ? UML_HEAD : HEAD_LEN) + 1) : L)
   const tip = pointAt(w.path.pts, L)
+  const tail = w.ends?.tail === 'diamond' && w.drawn >= 1 ? pointAt(w.path.pts, 0) : null
   const showLabel = w.label && w.labelAt && w.drawn >= 1
   const lw = w.label ? textWidth(w.label, 12) + 12 : 0
   return (
@@ -281,7 +344,8 @@ function WireView({ w }: { w: DrawWire }) {
       <path className="nm-wire-halo" d={toD(pts)} />
       <path className="nm-wire" data-tone={w.tone} data-dashed={w.dashed || undefined} d={toD(pts)} />
       {w.traffic && w.drawn >= 1 && <path className="nm-traffic" data-tone={w.tone} data-rate={w.traffic} d={toD(pts)} />}
-      {w.directed && <path className="nm-head" data-tone={w.tone} d={headPath(tip.p, tip.a)} />}
+      {w.directed && (tri ? <path className="nm-uml" data-tone={w.tone} d={trianglePath(tip.p, tip.a)} /> : <path className="nm-head" data-tone={w.tone} d={headPath(tip.p, tip.a)} />)}
+      {tail && <path className="nm-uml" data-tone={w.tone} d={diamondPath(tail.p, tail.a)} />}
       {w.junction && w.drawn >= 1 && <circle className="nm-head" data-tone={w.tone} cx={w.junction[0]} cy={w.junction[1]} r={3.6} />}
       {showLabel && (
         <g className="nm-wire-label" transform={`translate(${w.labelAt![0]} ${w.labelAt![1]})`}>

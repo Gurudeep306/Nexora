@@ -75,7 +75,13 @@ export interface Block {
   name: string
   /** only the settings changed from the block's defaults */
   settings: Record<string, SettingValue>
+  /** A service's own code (Module 14), files by path: the code design view (P44) draws its classes. Servers only. */
+  code?: Record<string, string>
 }
+
+/** A service's code stays small enough to read in a browser in a moment. */
+export const MAX_CODE_FILES = 40
+export const MAX_CODE_BYTES = 200_000
 
 /** A request goes from `from` to `to`. `ms` is one way; without it, the catalog's default for where the link runs. */
 export interface Link {
@@ -157,6 +163,11 @@ export function problems(cat: Catalog, d: StudioDesign): Problem[] {
     if (!spec) {
       out.push({ id: 'unknown-type', values: { block: b.name } })
       continue
+    }
+    if (b.code !== undefined) {
+      if (b.type !== 'server') out.push({ id: 'code-not-service', values: { block: b.name } })
+      const files = Object.entries(b.code)
+      if (files.length > MAX_CODE_FILES || files.reduce((n, [k, v]) => n + k.length + (typeof v === 'string' ? v.length : MAX_CODE_BYTES), 0) > MAX_CODE_BYTES) out.push({ id: 'code-too-big', values: { block: b.name, files: MAX_CODE_FILES, kb: MAX_CODE_BYTES / 1000 } })
     }
     for (const [k, v] of Object.entries(b.settings)) {
       const s = spec.settings[k]
