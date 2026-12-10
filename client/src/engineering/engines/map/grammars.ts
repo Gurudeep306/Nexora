@@ -1,6 +1,6 @@
 /*
-  The browser's grammars: web-tree-sitter and the four grammar files, fetched
-  only when a map is first read (adapters/tree-sitter.ts).
+  The browser's grammars: web-tree-sitter when a map is first read, and each
+  language's grammar file only when a project uses it (adapters/tree-sitter.ts).
 */
 import type { Grammars } from './core/read.ts'
 import { loadGrammars } from './core/grammars.ts'
@@ -10,8 +10,8 @@ let once: Promise<Grammars> | null = null
 
 export function browserGrammars(): Promise<Grammars> {
   once ??= (async () => {
-    const { ts, runtime, grammars } = await treeSitterModules()
-    return loadGrammars(ts as never, { runtime, grammar: (l) => grammars[l] })
+    const { ts, runtime, grammar } = await treeSitterModules()
+    return loadGrammars(ts as never, { runtime, grammar })
   })()
   once.catch(() => (once = null))
   return once

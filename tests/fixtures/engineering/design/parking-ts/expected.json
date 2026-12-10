@@ -1,0 +1,135 @@
+{
+  "classes": {
+    "ParkingLot": {
+      "kind": "class",
+      "file": "src/lot.ts",
+      "line": 6,
+      "fields": [
+        "-slots*: Slot[]",
+        "-open*: Map<string, Ticket>",
+        "-pricing: PricingPolicy"
+      ],
+      "methods": [
+        "+constructor",
+        "+park",
+        "+leave"
+      ]
+    },
+    "HourlyPricing": {
+      "kind": "class",
+      "file": "src/pricing.ts",
+      "line": 7,
+      "bases": [
+        "PricingPolicy"
+      ],
+      "fields": [
+        "-rate: number"
+      ],
+      "methods": [
+        "+constructor",
+        "+price"
+      ]
+    },
+    "PricingPolicy": {
+      "kind": "interface",
+      "file": "src/pricing.ts",
+      "line": 3,
+      "fields": [],
+      "methods": [
+        "+abstract price"
+      ]
+    },
+    "Slot": {
+      "kind": "class",
+      "file": "src/slot.ts",
+      "line": 3,
+      "fields": [
+        "+holds: Vehicle | null",
+        "+id: number",
+        "+size: Size"
+      ],
+      "methods": [
+        "+constructor",
+        "+fits"
+      ]
+    },
+    "Ticket": {
+      "kind": "class",
+      "file": "src/ticket.ts",
+      "line": 3,
+      "fields": [
+        "+plate: string",
+        "+slot: Slot",
+        "+start: number"
+      ],
+      "methods": [
+        "+constructor"
+      ]
+    },
+    "Car": {
+      "kind": "class",
+      "file": "src/vehicle.ts",
+      "line": 11,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [
+        "+size: Size",
+        "+plate: string"
+      ],
+      "methods": [
+        "+constructor"
+      ]
+    },
+    "Size": {
+      "kind": "enum",
+      "file": "src/vehicle.ts",
+      "line": 1,
+      "fields": [],
+      "methods": []
+    },
+    "Truck": {
+      "kind": "class",
+      "file": "src/vehicle.ts",
+      "line": 16,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [
+        "+size: Size",
+        "+plate: string"
+      ],
+      "methods": [
+        "+constructor"
+      ]
+    },
+    "Vehicle": {
+      "kind": "interface",
+      "file": "src/vehicle.ts",
+      "line": 6,
+      "fields": [
+        "+plate: string",
+        "+size: Size"
+      ],
+      "methods": []
+    }
+  },
+  "relations": [
+    "ParkingLot has PricingPolicy via pricing @10",
+    "ParkingLot has* Slot via slots @7",
+    "ParkingLot has* Ticket via open @8",
+    "ParkingLot uses Size via constructor @11",
+    "ParkingLot uses Vehicle via park @14",
+    "HourlyPricing implements PricingPolicy @7",
+    "HourlyPricing uses Vehicle via price @10",
+    "PricingPolicy uses Vehicle via price @4",
+    "Slot has Size via size @5",
+    "Slot has Vehicle via holds @4",
+    "Ticket has Slot via slot @6",
+    "Car implements Vehicle @11",
+    "Car has Size via size @12",
+    "Truck implements Vehicle @16",
+    "Truck has Size via size @17",
+    "Vehicle has Size via size @8"
+  ]
+}

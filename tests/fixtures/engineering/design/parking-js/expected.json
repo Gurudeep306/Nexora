@@ -1,0 +1,100 @@
+{
+  "classes": {
+    "ParkingLot": {
+      "kind": "class",
+      "file": "src/lot.js",
+      "line": 5,
+      "fields": [
+        "+pricing: ?",
+        "+slots*: ?",
+        "+open*: Map"
+      ],
+      "methods": [
+        "+constructor",
+        "+park",
+        "+leave"
+      ]
+    },
+    "HourlyPricing": {
+      "kind": "class",
+      "file": "src/pricing.js",
+      "line": 1,
+      "fields": [
+        "-#rate: ?"
+      ],
+      "methods": [
+        "+constructor",
+        "+price"
+      ]
+    },
+    "Slot": {
+      "kind": "class",
+      "file": "src/slot.js",
+      "line": 1,
+      "fields": [
+        "+id: ?",
+        "+size: ?",
+        "+holds: ?"
+      ],
+      "methods": [
+        "+constructor",
+        "+fits"
+      ]
+    },
+    "Ticket": {
+      "kind": "class",
+      "file": "src/ticket.js",
+      "line": 1,
+      "fields": [
+        "+plate: ?",
+        "+slot: ?",
+        "+start: ?"
+      ],
+      "methods": [
+        "+constructor"
+      ]
+    },
+    "Car": {
+      "kind": "class",
+      "file": "src/vehicle.js",
+      "line": 10,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [],
+      "methods": [
+        "+constructor"
+      ]
+    },
+    "Truck": {
+      "kind": "class",
+      "file": "src/vehicle.js",
+      "line": 16,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [],
+      "methods": [
+        "+constructor"
+      ]
+    },
+    "Vehicle": {
+      "kind": "class",
+      "file": "src/vehicle.js",
+      "line": 3,
+      "fields": [
+        "+plate: ?",
+        "+size: ?"
+      ],
+      "methods": [
+        "+constructor"
+      ]
+    }
+  },
+  "relations": [
+    "ParkingLot uses Slot via constructor @10",
+    "ParkingLot uses Ticket via park @17",
+    "Car extends Vehicle @10",
+    "Truck extends Vehicle @16"
+  ]
+}
