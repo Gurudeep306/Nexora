@@ -128,6 +128,9 @@ export function emptyDesign(title: string): StudioDesign {
 /** The canonical text of a design: what is saved, shared and hashed. */
 export const designJson = (d: StudioDesign) => canonical(d)
 
+/** The message id of a setting's name (ids are kebab-case; setting keys are camelCase). */
+export const settingMessage = (key: string) => `eng.ui.design.setting.${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`
+
 /** A setting's value: the design's, else the block's default. */
 export function value(cat: Catalog, b: Block, key: string): SettingValue {
   const s = cat.blocks[b.type].settings[key]
@@ -137,7 +140,7 @@ export function value(cat: Catalog, b: Block, key: string): SettingValue {
 export const num = (cat: Catalog, b: Block, key: string) => value(cat, b, key) as number
 export const flag = (cat: Catalog, b: Block, key: string) => value(cat, b, key) as boolean
 
-/** What is wrong with a design's shape (message ids under eng.studio.problem.*, with their values). */
+/** What is wrong with a design's shape (message ids under eng.ui.design.problem.*, with their values). */
 export interface Problem {
   id: string
   values: Record<string, string | number>
@@ -228,6 +231,7 @@ export function problems(cat: Catalog, d: StudioDesign): Problem[] {
     if (!(f.atS >= 0 && f.atS < d.traffic.seconds)) out.push({ id: 'failure-time', values: { seconds: d.traffic.seconds } })
   }
   if (!(d.traffic.seconds >= 1 && d.traffic.seconds <= 3600)) out.push({ id: 'run-length', values: {} })
+  if (!(PATTERNS as readonly string[]).includes(d.traffic.pattern)) out.push({ id: 'bad-pattern', values: {} })
   // the run happens in the learner's browser: keep it to a few seconds of work
   const requests = users.reduce((n, u) => n + num(cat, u, 'perSecond') * d.traffic.seconds, 0)
   if (requests > MAX_REQUESTS) out.push({ id: 'too-much', values: { max: MAX_REQUESTS } })
@@ -268,6 +272,8 @@ export function trafficLoad(pattern: Pattern, perSecond: number, seconds: number
           [T, perSecond * 0.25],
         ],
       }
+    default:
+      throw new Error(`unknown traffic pattern ${String(pattern)}`)
   }
 }
 

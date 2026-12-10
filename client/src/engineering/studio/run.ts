@@ -21,7 +21,7 @@ export interface Frame {
   t: number
   loads: Record<string, BlockLoad>
   /** links (index into design.links) carrying traffic in this frame; 'error' where the receiving block refuses */
-  flows: { link: number; tone: 'ok' | 'error' }[]
+  flows: { link: number; tone: 'ok' | 'error'; rate: 1 | 2 | 3 }[]
   /** per block: waiting requests, busy workers, utilisation 0..1, hits, misses, done and errors since the last frame */
   parts: Record<string, { queue: number; busy: number; utilization: number; hits: number; misses: number; done: number; errors: number }>
 }
@@ -121,6 +121,16 @@ export function framesOf(d: StudioDesign, events: readonly EngineEvent[]): Frame
     const b = d.blocks.find((x) => x.id === id)
     return b?.type === 'users' || b?.type === 'dns' || b?.type === 'balancer' || b?.type === 'cdn' || b?.type === 'cache' ? 0 : 1
   }
+  // how much each block handled in a frame, against its busiest frame: the density of the dots on the links into it
+  const work = (p: Frame['parts'][string] | undefined) => (p ? p.done + p.errors + p.hits + p.misses : 0)
+  const most = new Map<string, number>()
+  for (const parts of byT.values()) for (const [id, p] of Object.entries(parts)) most.set(id, Math.max(most.get(id) ?? 0, work(p)))
+  const rateOf = (id: string, parts: Frame['parts']): 1 | 2 | 3 => {
+    // a part that only passes requests on counts no work of its own: show it as steady traffic
+    if (!most.get(id)) return 2
+    const share = work(parts[id]) / most.get(id)!
+    return share > 2 / 3 ? 3 : share > 1 / 3 ? 2 : 1
+  }
   const frames: Frame[] = []
   for (const [t, parts] of [...byT.entries()].sort((a, b) => a[0] - b[0])) {
     const loads: Record<string, BlockLoad> = {}
@@ -133,12 +143,16 @@ export function framesOf(d: StudioDesign, events: readonly EngineEvent[]): Frame
       else if (p.utilization > 0.02 || p.done > 0 || p.hits + p.misses > 0) loads[b.id] = 'busy'
       else loads[b.id] = 'idle'
     }
+    // a part that only passes requests on (a balancer, DNS, a CDN or cache on a miss) is busy while what it sends to is
+    for (let pass = 0; pass < 3; pass++)
+      for (const b of d.blocks)
+        if (loads[b.id] === 'idle' && (b.type === 'balancer' || b.type === 'cdn' || b.type === 'cache') && d.links.some((l) => l.from === b.id && loads[l.to] !== 'idle')) loads[b.id] = 'busy'
     // users are busy whenever anything downstream is
     for (const b of d.blocks) if (b.type === 'users' && Object.values(loads).some((l) => l !== 'idle')) loads[b.id] = loads[b.id] === 'failed' ? 'failed' : 'busy'
     const flows = d.links
       .map((l, i) => ({ l, i }))
       .filter(({ l }) => d.blocks.find((b) => b.id === l.from)?.type !== 'replica' && loads[l.from] !== 'idle' && loads[l.to] !== 'idle')
-      .map(({ l, i }) => ({ link: i, tone: loads[l.to] === 'failed' ? ('error' as const) : ('ok' as const) }))
+      .map(({ l, i }) => ({ link: i, tone: loads[l.to] === 'failed' ? ('error' as const) : ('ok' as const), rate: rateOf(l.to, parts) }))
     frames.push({ t: t / S, loads, flows, parts })
   }
   return frames

@@ -79,6 +79,8 @@ export interface Link {
   flow?: boolean
   /** Drawn dashed (an optional or implied relation). */
   dashed?: boolean
+  /** Traffic moving along it, drawn as dots travelling from `from` to `to`: 1 light, 2 steady, 3 heavy (density is the rate). Still under reduced motion. */
+  traffic?: 1 | 2 | 3
 }
 
 /** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */

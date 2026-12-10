@@ -2,7 +2,7 @@
   The design review (P43 step 6; FEATURES.md B18). Each rule has an id, what
   it checks, why (the lesson that explains it and a cited source from
   content/engineering/studio/blocks.json) and how to fix it; the words are
-  messages eng.studio.rule.<id>.{title,why,fix}. A rule reads the design,
+  messages eng.ui.design.rule.<id>.{title,why,fix}. A rule reads the design,
   and the one about headroom also reads the run (it needs measured
   utilisation). Every rule is tested with a design that breaks it and one
   that doesn't (tests/engineering-studio-review.test.js).

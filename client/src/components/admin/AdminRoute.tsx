@@ -12,6 +12,7 @@ const EngineeringPrototypePage = lazy(pageLoaders.EngineeringPrototypePage)
 const EngineeringGalleryPage = lazy(pageLoaders.EngineeringGalleryPage)
 const EngineeringPreviewPage = lazy(pageLoaders.EngineeringPreviewPage)
 const EngineeringStudioPage = lazy(pageLoaders.EngineeringStudioPage)
+const EngineeringDesignPage = lazy(pageLoaders.EngineeringDesignPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
 
 /**
@@ -137,4 +138,18 @@ export function EngineeringStudioRoute() {
   }
   if (!isStaff) return <NotFoundPage />
   return <EngineeringStudioPage />
+}
+
+/** /engineering-design: the Design Studio (P43). Staff only until the course is presented (P30). */
+export function EngineeringDesignRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (loading && !status) {
+    return (
+      <div className="py-8" aria-busy="true">
+        <LoadingBlock rows={6} />
+      </div>
+    )
+  }
+  if (!isStaff) return <NotFoundPage />
+  return <EngineeringDesignPage />
 }

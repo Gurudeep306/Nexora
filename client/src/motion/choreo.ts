@@ -40,6 +40,7 @@ export interface Wire {
   toPin?: number
   flow?: boolean
   dashed?: boolean
+  traffic?: 1 | 2 | 3
 }
 
 /** Every connector a frame draws: reference fields and links. */
@@ -61,7 +62,7 @@ export function wiresOf(f: Frame): Wire[] {
       }
   }
   for (const l of Object.values(f.links))
-    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed })
+    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed, traffic: l.traffic })
   return out
 }
 

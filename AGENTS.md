@@ -670,7 +670,15 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   `respond`), the balancer or DNS server (sim's played parts) or the
   database's scheduler; every answer is an action in the record, so a
   role-play replays (a lesson step sets `play: 'server'`; gallery
-  `?section=roles`).
+  `?section=roles`), and the Design Studio (P43, `engineering/studio/`,
+  README there; staff page `/engineering-design`): one method in eight
+  steps, ten blocks whose every number cites a source (`content/engineering/
+  studio/blocks.json`), a run through sim (curve traffic, kill, slow, cut
+  off, empty a cache; Little's law checked, results labelled Model), a
+  15-rule review, and export to a design document or the Module 14 spec;
+  the canvas is Nexora Motion's system kind laid out by ELK in a worker,
+  with traffic as moving dots (`traffic`). After a change that alters a
+  run, rebuild `node scripts/engineering/studio-records.mjs`.
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in
