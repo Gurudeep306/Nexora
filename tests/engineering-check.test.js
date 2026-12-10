@@ -34,6 +34,7 @@ async function run(mutate, { sources = () => SOURCE_TEXT } = {}) {
     ...m.checkLesson(dir, shared, { sources }),
     ...(await m.checkDeeperExamples(dir)),
     ...m.checkLabs(tmp, { labsDir: labsDir ?? LABS, languages: shared.languages }),
+    ...m.checkPlacements(tmp, { languages: shared.languages }),
     ...m.checkCoverage(tmp),
     ...m.checkMedia(tmp),
   ];
@@ -167,7 +168,7 @@ test('rule 11: no pre-rendered media in content', async () => {
 
 test('rule 12: picture first: scenes with views, short slices, every shown line linked', async () => {
   await failsOnly(12, ({ json }) => json('lesson.json', (l) => void delete l.steps[3].scene));
-  await failsOnly(12, ({ text }) => text('scenes.ts', (s) => s.replace("{ views: ['browser'], parts: [] }", '{ views: [], parts: [] }')));
+  await failsOnly(12, ({ text }) => text('scenes.ts', (s) => s.replace("refresh = { views: ['browser', 'wire'], parts: []", 'refresh = { views: [], parts: []')));
   await failsOnly(12, ({ json }) => json('lesson.json', (l) => void delete l.steps[1].slice.links['4']));
   await failsOnly(12, ({ json }) => json('lesson.json', (l) => void (l.steps[1].slice.links['4'] = 'notAPart')));
   // A 13-line slice is too long (12 is the limit outside Module 15).
@@ -229,6 +230,16 @@ test('rule 13: every module has a lab with its text, visible tests and hidden te
   const m = await load();
   const where = m.checkLabs(path.join(ROOT, 'tests', 'fixtures', 'engineering', 'content'), { labsDir: path.join(ROOT, 'client', 'src') });
   assert.ok(where.some((p) => /never where the browser can load them/.test(p.message)));
+});
+
+test('rule 15: every module with lessons has a placement check, every question and option written', async () => {
+  const pl = (content) => path.join(content, '02-http', 'placement');
+  await failsOnly(15, ({ content }) => fs.rmSync(pl(content), { recursive: true }));
+  await failsOnly(15, ({ content }) => editJson(path.join(pl(content), 'placement.json'), (p) => void (p.questions[0].answer = 'z')));
+  await failsOnly(15, ({ content }) => editJson(path.join(pl(content), 'placement.json'), (p) => void (p.questions = p.questions.slice(0, 2))));
+  await failsOnly(15, ({ content }) => editJson(path.join(pl(content), 'placement.json'), (p) => void (p.module = '03-dns')));
+  await failsOnly(15, ({ content }) => editText(path.join(pl(content), 'en.md'), (s) => s.replace(/@@ q2\.b\.why\n[^@]*/, '')));
+  await failsOnly(15, ({ content }) => editText(path.join(pl(content), 'en.md'), (s) => s.replace('@@ placement\n', '@@ intro\n')));
 });
 
 test('rule 14: every coverage unit names lessons that exist or a reason it is out of scope', async () => {

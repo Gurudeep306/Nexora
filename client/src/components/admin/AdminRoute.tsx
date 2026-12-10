@@ -10,6 +10,7 @@ const AuthorProblemPage = lazy(pageLoaders.AuthorProblemPage)
 const HivePage = lazy(pageLoaders.HivePage)
 const EngineeringPrototypePage = lazy(pageLoaders.EngineeringPrototypePage)
 const EngineeringGalleryPage = lazy(pageLoaders.EngineeringGalleryPage)
+const EngineeringPreviewPage = lazy(pageLoaders.EngineeringPreviewPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
 
 /**
@@ -107,4 +108,18 @@ export function EngineeringGalleryRoute() {
   }
   if (!isStaff) return <NotFoundPage />
   return <EngineeringGalleryPage />
+}
+
+/** The lesson player on the fixture lesson, before any lesson is published (P08). Staff only. */
+export function EngineeringPreviewRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (loading && !status) {
+    return (
+      <div className="py-8" aria-busy="true">
+        <LoadingBlock rows={6} />
+      </div>
+    )
+  }
+  if (!isStaff) return <NotFoundPage />
+  return <EngineeringPreviewPage />
 }

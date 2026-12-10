@@ -1,0 +1,10 @@
+{
+  "module": "02-http",
+  "version": 1,
+  "pass": 0.66,
+  "questions": [
+    { "id": "q1", "options": ["a", "b"], "answer": "a" },
+    { "id": "q2", "options": ["a", "b"], "answer": "b" },
+    { "id": "q3", "options": ["a", "b", "c"], "answer": "c" }
+  ]
+}

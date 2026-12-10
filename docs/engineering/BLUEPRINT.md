@@ -118,7 +118,11 @@ on NexoraGuru; it does not certify who did it.
     `/engineering/02-01-refresh-warning`);
   - interview practice `/engineering/interview`, labs `/engineering/labs/<lab>`,
     build `/engineering/build`, the daily incident `/engineering/daily`.
-- It is also the subject "Software engineering" in **Courses**:
+- It is also a subject in **Courses**, named "Nexora Engineering" (the map
+  already has a subject "Software Engineering & Testing", so the plan's first
+  name, "Software engineering", would have shown two nearly equal boxes;
+  P08, `RISKS.md` R49). Its chapters are the curriculum's modules in study
+  order and its lessons the published ones (`scripts/courses/build-tree.mjs`):
   `/courses/engineering` and anything under it **redirect** to the same
   address under `/engineering`, keeping `?query` and `#hash` (the site's
   `Moved` pattern in `App.tsx`), so there is only ever one address for a
@@ -135,7 +139,7 @@ on NexoraGuru; it does not certify who did it.
 
 ## 6. Decisions for the owner (defaults used until answered)
 
-1. **Name:** "Nexora Engineering", the subject "Software engineering".
+1. **Name:** "Nexora Engineering", also the subject's name in Courses (see §5).
 2. **Place:** a subject in Courses, as in §5.
 3. **Server code shown in lessons:** JavaScript, because it runs in every
    browser. Key snippets also get a Python version later.

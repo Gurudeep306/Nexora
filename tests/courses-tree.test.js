@@ -17,7 +17,9 @@ test("the courses tree is current with its sources", () => {
 
 test("every subject map is in the tree, laid out, with chapters and lessons", () => {
   const files = fs.readdirSync(path.join(root, "content/nexus")).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
-  assert.equal(tree.subjects.length, files.length);
+  // Every subject map, plus Nexora Engineering (its modules, not a map; BLUEPRINT.md §5).
+  assert.equal(tree.subjects.length, files.length + 1);
+  assert.ok(tree.subjects.some((s) => s.id === "engineering"), "Nexora Engineering is a subject");
   for (const s of tree.subjects) {
     assert.ok(Array.isArray(s.at) && s.at.length === 2, `${s.id} has a position`);
     assert.ok(s.chapters.length > 0, `${s.id} has chapters`);
@@ -123,4 +125,14 @@ test("course tracks name real subjects, and GATE CSE covers the written GATE sub
   }
   const cse = new Set(tree.tracks.find((t) => t.id === "gate-cse").subjects);
   for (const id of ["dl", "os", "dm", "dsa", "coa", "toc", "cd", "dbms", "cn", "algo"]) assert.ok(cse.has(id), `GATE CSE misses ${id}`);
+});
+
+test("Nexora Engineering: its modules in study order, its published lessons, coming soon until one is", () => {
+  const s = tree.subjects.find((x) => x.id === "engineering");
+  const curriculum = fs.readFileSync(path.join(root, "docs/engineering/CURRICULUM.md"), "utf8");
+  const modules = [...curriculum.matchAll(/^## Module (\d+) — /gm)].map((m) => `module-${m[1]}`);
+  assert.deepEqual(s.chapters.map((c) => c.id), modules);
+  assert.equal(s.chapters[0].id, "module-15", "Start from zero is studied first");
+  for (const c of s.chapters) for (const l of c.lessons) assert.match(l.href, /^\/courses\/engineering\/\d{2}-\d{2}-[a-z0-9-]+$/);
+  assert.equal(s.soon === true, s.lessons === 0);
 });

@@ -7,6 +7,7 @@ import { DSA_TOPICS } from '@/learn/content/dsa/syllabus'
 import type { AiCourse, AiTopicInfo } from '@/learn/content/ai/web.gen'
 import type { SearchResult } from '@/gate/notes/types'
 import type { IconName } from '@/components/icon/names'
+import { engineeringHref } from '@/pages/engineering/href'
 
 /*
  * One "find a lesson" index for the whole site: every written lesson (GATE
@@ -66,6 +67,44 @@ function useAiIndex(enabled: boolean): AiIndex | null {
   return ix
 }
 
+/* Nexora Engineering's published lessons by title (engineering/lesson/content.ts),
+   loaded the first time someone searches. Titles live in each lesson's en.md,
+   so this reads those files; see docs/engineering/RISKS.md (R-search). */
+interface EngIndex {
+  lessons: { id: string; title: string; module: string; to: string }[]
+}
+let engIndex: EngIndex | null = null
+let engLoad: Promise<EngIndex> | null = null
+function loadEngIndex(): Promise<EngIndex> {
+  engLoad ??= import('@/pages/engineering/player/courseContent').then(async ({ course }) => {
+    const all = course.lessons()
+    const modules = [...new Set(all.map((l) => l.module))]
+    const titles = Object.assign({}, ...(await Promise.all(modules.map((m) => course.titles(m, 'en')))))
+    return (engIndex = {
+      lessons: all.map((l) => ({ id: l.id, title: titles[l.id] ?? l.slug, module: `Module ${Number(l.id.slice(0, 2))}`, to: engineeringHref({ lesson: l }) })),
+    })
+  })
+  return engLoad
+}
+function useEngIndex(enabled: boolean): EngIndex | null {
+  const [ix, setIx] = useState<EngIndex | null>(engIndex)
+  useEffect(() => {
+    if (!enabled || ix) return
+    let live = true
+    loadEngIndex()
+      .then((v) => live && setIx(v))
+      .catch(() => {
+        engLoad = null // try again next time
+      })
+    return () => {
+      live = false
+    }
+  }, [enabled, ix])
+  return ix
+}
+/** The course itself, found by its name or what it teaches. */
+const ENGINEERING = { label: 'Nexora Engineering', hint: 'How software works, end to end', words: ['nexora engineering', 'software engineering', 'how software works', 'engineering'] }
+
 let structureLoad: Promise<NexusWebStructure | null> | null = null
 /** The Nexus map: this browser's copy, else fetched once. */
 export function useNexusStructure(enabled = true) {
@@ -124,6 +163,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
   // Still waiting for the server's answer to this exact query.
   const loading = enabled && q.length >= 2 && notes.q !== q
   const ai = useAiIndex(enabled && q.length > 0)
+  const eng = useEngIndex(enabled && q.length > 0)
 
   const hits = useMemo<LessonHit[]>(() => {
     if (!enabled || !q) return []
@@ -150,6 +190,10 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
           if (sr >= 0) lessons.push({ r: sr + 1, h: { id: `ai:${id}/${p.page}#${sec}`, kind: 'lesson', label: sec, hint: `${t.title} · ${p.title}`, to: `${ai!.base(id)}/${p.page}` } })
         }
       }
+    }
+    for (const l of eng?.lessons ?? []) {
+      const r = matchRank(l.title, q)
+      if (r >= 0) lessons.push({ r, h: { id: `eng:${l.id}`, kind: 'lesson', label: l.title, hint: `Nexora Engineering · ${l.module}`, to: l.to } })
     }
     if (notes.q === q) {
       for (const n of notes.results) {
@@ -179,6 +223,8 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
         if (nr >= 0) skills.push({ r: nr, h: { id: `skill:${c.id}/${n.id}`, kind: 'skill', label: n.n, hint: nameOf(c), to: subjectHref(c, n.id) } })
       }
     }
+    const er = Math.min(...ENGINEERING.words.map((w) => matchRank(w, q)).map((x) => (x < 0 ? 99 : x)))
+    if (er < 99) subjects.push({ r: er, h: { id: 'subject:engineering', kind: 'subject', label: ENGINEERING.label, hint: ENGINEERING.hint, to: engineeringHref() } })
     const top = (xs: { h: LessonHit; r: number }[], n: number) => {
       const seen = new Set<string>()
       return xs
@@ -188,7 +234,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
         .map((x) => x.h)
     }
     return [...top(lessons, limit), ...top(subjects, Math.ceil(limit / 2)), ...top(skills, limit)]
-  }, [q, enabled, structure, notes, limit, ai])
+  }, [q, enabled, structure, notes, limit, ai, eng])
 
   return { hits, loading, ready: !!structure }
 }
