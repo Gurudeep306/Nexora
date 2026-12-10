@@ -19,7 +19,7 @@ import { PromptInput, PromptInputActions, PromptInputTextarea } from '@/componen
 import { api, ApiError } from '@/lib/api'
 import { registerAsker, touchAsker } from '@/voice/ask/active'
 import type { Translator } from '@/engineering/i18n/t'
-import type { EngineEvent } from '@/engineering/contracts'
+import type { AskAnswer, EngineEvent } from '@/engineering/contracts'
 import type { StageApi } from '@/engineering/views/Stage'
 import type { Rules } from '@/engineering/views/why/chain'
 import { answerFromRecord } from '@/engineering/ask/record'
@@ -74,12 +74,12 @@ export function StageAsk({ t, lang, lesson, stage, events, files, guru, title }:
       setBusy(true)
       try {
         const snapshot = buildSnapshot({ lesson, step: stage.step(), lang, question: words, events, seq, files, rules: RULES })
-        const r = await api.post<{ answer?: string; notice?: string; left?: number }>('/api/engineering/ask', snapshot)
-        if (r.answer) {
+        const r = await api.post<AskAnswer>('/api/engineering/ask', snapshot)
+        if ('answer' in r && r.answer) {
           setAnswer({ kind: 'guru', text: r.answer, left: r.left })
           return r.answer
         }
-        const note = r.notice ?? 'eng.ui.ask.unavailable'
+        const note = ('notice' in r && r.notice) || 'eng.ui.ask.unavailable'
         setAnswer({ kind: 'note', id: note })
         return t(note)
       } catch (e) {
