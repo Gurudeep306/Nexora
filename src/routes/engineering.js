@@ -17,6 +17,10 @@
     GET    /api/engineering/labs/:module/result      → { state, score?, report? }
     POST   /api/engineering/lessons/:id/deeper       { problem, answer } → { correct }
     GET    /api/engineering/repo?url=<github address> → a public repository's gzip tarball, streamed, never stored (P11, R24)
+    POST   /api/engineering/errors                   a failure on a device (anonymous) → 204
+    GET    /api/engineering/studio/check/:source/:id → { findings }          (staff)
+    GET    /api/engineering/studio/health            → { report, errors }    (staff)
+    POST   /api/engineering/studio/health            { report } with the health job's token → { ok }
 
   Grading and "what is still missing" come from one file the page uses too
   (client/src/engineering/lesson/rules.ts), so the on-device mode (RISKS.md
@@ -27,7 +31,8 @@
   RISKS.md R46). Go deeper answers are practice: checked with the same
   function the page uses (client/src/engineering/lesson/deeper.ts), recorded
   in eng_deeper, and never read by the Proof page or readiness.
-  Signed-in members only.
+  Signed-in members only, except the device error report (anonymous; P10)
+  and the studio (staff) and the health job (its token).
 */
 'use strict';
 
@@ -40,6 +45,7 @@ const { requireAuthenticatedUser } = require('../middleware/auth');
 const { createJudge } = require('../engineering/judge');
 const ask = require('../engineering/ask');
 const repo = require('../engineering/repo');
+const rig = require('../engineering/rig');
 
 const ROOT = path.join(__dirname, '..', '..');
 const MAX_ANSWER_BYTES = 20 * 1024;
@@ -177,6 +183,12 @@ function createEngineeringRouter({
   repoFetch = (...a) => fetch(...a),
   /** Requests a minute per learner: a refused or missing repository gives the day's share back, so this bounds how often GitHub is asked. */
   repoPerMinute = 5,
+  /** The studio's second source of lessons: the fixture course the tests and the staff preview use. */
+  fixtureDir = path.join(ROOT, 'tests', 'fixtures', 'engineering', 'content'),
+  /** The third: a copy of the fixture lesson broken on purpose, which every check of the lesson runner must fail. */
+  brokenDir = path.join(ROOT, 'tests', 'fixtures', 'engineering', 'broken'),
+  /** Staff decide the studio routes (tests pass their own). */
+  isStaff = (req) => !!require('../middleware/auth').getSessionUser(req)?.username && require('../authz/permissions').hasAnyAdminPerm(req),
 } = {}) {
   const router = express.Router();
   const auth = requireAuthenticatedUser;
@@ -428,6 +440,71 @@ function createEngineeringRouter({
     }
     res.json({ correct });
   });
+
+  // ---------------------------------------------------------------- the quality rig (P10)
+
+  // A failure on a learner's device: anonymous counts only (rig.js says what is accepted).
+  const errorLimit = rig.ipLimiter(30, 60 * 1000);
+  const smallJson = express.json({ limit: '4kb' });
+  let fixtures = null;
+  const fixturesById = () => (fixtures ??= lessonIndex(fixtureDir));
+  router.post('/api/engineering/errors', errorLimit, smallJson, safe('errors', async (req, res) => {
+    const report = rig.validDeviceError(req.body);
+    if (!report || !(lessonsById().has(report.lesson) || fixturesById().has(report.lesson))) return res.status(400).json({ error: 'eng.ui.studio.bad-report' });
+    const day = new Date().toISOString().slice(0, 10);
+    // A flood of different reports in one day stops being stored, never the page.
+    const rows = await get('SELECT COUNT(*) AS c FROM eng_errors WHERE day = ?', [day]);
+    const frames = report.frames.join(' < ');
+    if (Number(rows?.c) >= 2000) {
+      await run('UPDATE eng_errors SET n = n + 1 WHERE day = ? AND lesson = ? AND step = ? AND engine = ? AND version = ? AND name = ? AND frames = ?', [day, report.lesson, report.step, report.engine, report.version, report.name, frames]);
+    } else {
+      await run(
+        `INSERT INTO eng_errors (day, lesson, step, engine, version, name, frames, n) VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+         ON CONFLICT(day, lesson, step, engine, version, name, frames) DO UPDATE SET n = n + 1`,
+        [day, report.lesson, report.step, report.engine, report.version, report.name, frames],
+      );
+    }
+    res.status(204).end();
+  }));
+
+  // The studio's API is staff only; everyone else gets the ordinary 404.
+  const staffOnly = (req, res, next) => (isStaff(req) ? next() : res.status(404).json({ error: 'eng.ui.player.unknown-lesson' }));
+  let broken = null;
+  const studioSources = () => ({
+    course: { dir: contentDir, lessons: lessonsById() },
+    fixture: { dir: fixtureDir, lessons: fixturesById() },
+    // It shares the fixture course's common files, so its findings are its own faults.
+    broken: { dir: fixtureDir, lessons: (broken ??= lessonIndex(brokenDir)) },
+  });
+  router.get('/api/engineering/studio/check/:source/:id', staffOnly, safe('studio-check', async (req, res) => {
+    const source = studioSources()[req.params.source];
+    const found = source?.lessons.get(req.params.id);
+    if (!found) return res.status(404).json({ error: 'eng.ui.player.unknown-lesson' });
+    const C = await import(pathToFileURL(path.join(ROOT, 'scripts/engineering/check.mjs')).href);
+    // Read fresh each time: the studio is where a lesson is being written.
+    const shared = C.loadShared(source.dir);
+    const findings = [...shared.problems, ...C.checkLesson(found.dir, shared), ...(await C.checkDeeperExamples(found.dir))];
+    res.json({ findings });
+  }));
+  router.get('/api/engineering/studio/health', staffOnly, safe('studio-health', async (req, res) => {
+    const last = await get('SELECT report FROM eng_health ORDER BY id DESC LIMIT 1');
+    const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+    const errors = await all(
+      `SELECT lesson, step, engine, version, name, frames, SUM(n) AS n, MAX(day) AS last FROM eng_errors WHERE day >= ?
+       GROUP BY lesson, step, engine, version, name, frames ORDER BY n DESC LIMIT 100`,
+      [since],
+    );
+    res.json({ report: last ? JSON.parse(last.report) : null, errors: errors.map((e) => ({ ...e, n: Number(e.n), frames: e.frames ? e.frames.split(' < ') : [] })) });
+  }));
+  router.post('/api/engineering/studio/health', express.json({ limit: '128kb' }), safe('studio-health-post', async (req, res) => {
+    if (!rig.healthTokenOk(req.get('authorization'))) return res.status(404).json({ error: 'eng.ui.player.unknown-lesson' });
+    const report = rig.validHealthReport(req.body?.report);
+    if (!report) return res.status(400).json({ error: 'eng.ui.studio.bad-report' });
+    await run('INSERT INTO eng_health (at, ok, report) VALUES (?, ?, ?)', [report.at, report.ok ? 1 : 0, JSON.stringify(report)]);
+    // A year of weekly reports is plenty.
+    await run('DELETE FROM eng_health WHERE id NOT IN (SELECT id FROM eng_health ORDER BY id DESC LIMIT 60)');
+    res.json({ ok: true });
+  }));
 
   return router;
 }

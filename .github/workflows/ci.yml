@@ -96,6 +96,55 @@ jobs:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/differential/run.mjs --require-all
 
+  # Every Engineering lesson played start to finish in a real browser
+  # (phase P10; LESSON-SPEC.md §8; VISUALS.md §6): light, dark, 360 px and
+  # reduced motion; axe; console errors; marked done; the stage of every step
+  # compared with its approved picture; smoothness on the phone profile; key
+  # events against the stored copies. Then the lesson broken on purpose must
+  # fail every check. One pinned browser and font image, so pictures compare.
+  engineering-lessons:
+    name: Engineering lessons in a browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --prefix client --no-audit --no-fund
+      - name: Playwright (the image's own version)
+        run: npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
+      - name: Build the site
+        run: npm run build --prefix client
+      - name: Key events (the course and the fixture)
+        run: |
+          node scripts/engineering/e2e/key-events.mjs
+          node scripts/engineering/e2e/key-events.mjs --content tests/fixtures/engineering/content
+      - name: Every lesson, every set-up
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/e2e/lesson-run.mjs --serve --require-baselines --out e2e-out/lessons
+      - name: The lesson broken on purpose fails every check
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/e2e/lesson-run.mjs --serve --expect-broken --require-baselines --out e2e-out/broken
+      # The pictures (new ones to approve, and the differences) for review.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: engineering-pictures
+          path: e2e-out
+          retention-days: 14
+
   notes-checks:
     name: GATE notes verification scripts
     runs-on: ubuntu-24.04

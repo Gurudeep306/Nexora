@@ -292,7 +292,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 12,
+    "step": 10,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -308,7 +308,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 13,
+    "step": 11,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -324,7 +324,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 14,
+    "step": 12,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -340,7 +340,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 18,
+    "step": 15,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -356,7 +356,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 24,
+    "step": 20,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -372,7 +372,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 30,
+    "step": 25,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -388,7 +388,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 34,
+    "step": 28,
     "node": "ExportDefaultDeclaration"
    },
    "at": {
@@ -839,7 +839,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 8,
+    "step": 7,
     "node": "IfStatement"
    },
    "at": {
@@ -855,7 +855,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 9,
+    "step": 8,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -871,7 +871,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 10,
+    "step": 9,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -1050,7 +1050,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 16,
+    "step": 14,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -1899,7 +1899,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 8,
+    "step": 7,
     "node": "IfStatement"
    },
    "at": {
@@ -1915,7 +1915,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 10,
+    "step": 9,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -2102,7 +2102,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 20,
+    "step": 17,
     "node": "VariableDeclaration"
    },
    "at": {
@@ -2161,7 +2161,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 22,
+    "step": 19,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -2918,7 +2918,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 8,
+    "step": 7,
     "node": "IfStatement"
    },
    "at": {
@@ -2934,7 +2934,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 10,
+    "step": 9,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -3116,7 +3116,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 26,
+    "step": 22,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -3132,7 +3132,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 27,
+    "step": 23,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -3148,7 +3148,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 28,
+    "step": 24,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -3991,7 +3991,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 8,
+    "step": 7,
     "node": "IfStatement"
    },
    "at": {
@@ -4007,7 +4007,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 10,
+    "step": 9,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -4189,7 +4189,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 16,
+    "step": 14,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -5097,7 +5097,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 8,
+    "step": 7,
     "node": "IfStatement"
    },
    "at": {
@@ -5113,7 +5113,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 10,
+    "step": 9,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -5295,7 +5295,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 32,
+    "step": 27,
     "node": "ThrowStatement"
    },
    "at": {

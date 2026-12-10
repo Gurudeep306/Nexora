@@ -10,7 +10,7 @@ day) never slows the pages students use.
 | **hive** | every `hive_*` table (staff AI workspace) | Very busy with writes; only staff use it. |
 | **files** | `uploads`, `upload_chunks`, `statement_media`, `statement_media_chunks` | Large binary chunks. Keeps core small and its backups fast. |
 | **cache** | `translation_cache`, `catalog_snapshot` | Can always be rebuilt. |
-| **logs** | `audit_log`, `code_replays` | Only ever grows; rarely read. |
+| **logs** | `audit_log`, `code_replays`, `eng_errors`, `eng_health` | Only ever grows; rarely read. |
 
 The list is in `src/db-stores.js`. `catalog_meta` stays in core because the
 triggers on `problems` update it, and a trigger can only write to its own

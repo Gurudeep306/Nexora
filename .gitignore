@@ -81,3 +81,6 @@ docs/voice/tests/asr/results/
 
 # Nexora Engineering: sources fetched once for the originality check (LESSON-SPEC.md §6 rule 9)
 .cache/
+
+# Engineering lesson runner output in CI (pictures, diffs, report.json)
+/e2e-out/

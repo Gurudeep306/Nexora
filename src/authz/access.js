@@ -42,6 +42,9 @@ const PUBLIC_API = new Set([
   "/api/user/forgot",
   "/api/user/reset",
   "/api/site/status",
+  // The weekly Engineering health job (GitHub, never signed in) posts its
+  // report with its own token; reading it stays staff only (src/routes/engineering.js).
+  "/api/engineering/studio/health",
 ]);
 // Express routes case-insensitively and ignores trailing slashes, so compare
 // a canonical form (see src/middleware/authz.js).

@@ -313,6 +313,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
       className="ev-stage"
       data-showcase={showcase || undefined}
       data-layout={phone ? 'phone' : wide ? 'wide' : 'normal'}
+      data-steps={total}
       tabIndex={0}
       role="region"
       aria-roledescription={t('eng.ui.stage.views')}

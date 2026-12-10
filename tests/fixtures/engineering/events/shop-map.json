@@ -30,7 +30,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 17,
+    "step": 16,
     "node": "ExportNamedDeclaration"
    },
    "at": {
@@ -60,7 +60,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 65,
+    "step": 63,
     "node": "ExportNamedDeclaration"
    },
    "at": {
@@ -164,7 +164,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 7,
+    "step": 6,
     "node": "ExportNamedDeclaration"
    },
    "at": {
@@ -194,7 +194,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 52,
+    "step": 51,
     "node": "ExportNamedDeclaration"
    },
    "at": {
@@ -224,7 +224,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 32,
+    "step": 31,
     "node": "ExportNamedDeclaration"
    },
    "at": {
@@ -1718,7 +1718,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 34,
+    "step": 33,
     "node": "VariableDeclaration"
    },
    "at": {
@@ -1764,7 +1764,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 54,
+    "step": 53,
     "node": "ReturnStatement"
    },
    "at": {
@@ -1810,7 +1810,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 9,
+    "step": 8,
     "node": "ReturnStatement"
    },
    "at": {
@@ -1946,7 +1946,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 36,
+    "step": 35,
     "node": "IfStatement"
    },
    "at": {
@@ -1961,7 +1961,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 39,
+    "step": 38,
     "node": "ExpressionStatement"
    },
    "at": {
@@ -2015,7 +2015,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 67,
+    "step": 65,
     "node": "ReturnStatement"
    },
    "at": {
@@ -2061,7 +2061,7 @@
    "t": 0,
    "kind": "code.line",
    "data": {
-    "step": 19,
+    "step": 18,
     "node": "ReturnStatement"
    },
    "at": {

@@ -1,0 +1,172 @@
+{
+  "id": "02-01",
+  "slug": "refresh-warning",
+  "module": "02-http",
+  "version": 1,
+  "verified": "2026-12-09",
+  "minutes": 10,
+  "labels": [
+    "live",
+    "model"
+  ],
+  "engines": {
+    "sandbox": "1.0",
+    "browser": "1.0"
+  },
+  "code": [
+    "code/server.js"
+  ],
+  "support": [
+    "code/pages.js"
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "kind": "question",
+      "scene": "order"
+    },
+    {
+      "id": "explore-1",
+      "kind": "explore",
+      "scene": "order",
+      "slice": {
+        "file": "code/server.js",
+        "from": 3,
+        "to": 5,
+        "links": {
+          "3": "postArrow",
+          "4": "reply",
+          "5": "handler"
+        }
+      }
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "scene": "refresh",
+      "options": [
+        "a",
+        "b"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "explain-1",
+      "kind": "explain",
+      "scene": "order"
+    },
+    {
+      "id": "ai-check",
+      "scene": "order",
+      "kind": "ai-check",
+      "options": [
+        "a",
+        "b"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "check",
+      "kind": "check"
+    },
+    {
+      "id": "drill",
+      "kind": "drill"
+    },
+    {
+      "id": "sources",
+      "kind": "sources"
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "options": [
+        "a",
+        "b"
+      ],
+      "answer": "c"
+    }
+  ],
+  "drill": [
+    "d1"
+  ],
+  "sources": [
+    {
+      "id": "rfc9110-9.2.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1"
+    }
+  ],
+  "glossary": [
+    "safe-method"
+  ],
+  "misconceptions": {
+    "predict-1.a": "fixture-refresh-is-silent"
+  },
+  "deeper": {
+    "sources": [
+      "rfc9110-9.2.1"
+    ],
+    "problems": [
+      {
+        "id": "p1",
+        "level": "routine",
+        "check": {
+          "type": "choice",
+          "options": [
+            "a",
+            "b"
+          ],
+          "answer": "a"
+        },
+        "examples": {
+          "pass": [
+            "a"
+          ],
+          "fail": [
+            "b"
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "level": "harder",
+        "check": {
+          "type": "value",
+          "answer": 3
+        },
+        "examples": {
+          "pass": [
+            3,
+            "3"
+          ],
+          "fail": [
+            1,
+            "three"
+          ]
+        }
+      },
+      {
+        "id": "p3",
+        "level": "hard",
+        "check": {
+          "type": "run",
+          "engine": "sandbox",
+          "export": "oneOrderPerKey"
+        },
+        "examples": {
+          "pass": [
+            "import { server, store } from 'nexora:server'\nconst app = server()\nconst orders = store('orders')\nconst seen = store('keys')\napp.post('/orders', (req, res) => {\n  const key = req.header('idempotency-key')\n  const old = seen.get(key)\n  if (old) return res.status(303).header('location', '/orders/' + old.order).send('')\n  const o = orders.insert({ item: 'book' })\n  seen.set(key, { order: o.id })\n  res.status(303).header('location', '/orders/' + o.id).send('')\n})\n"
+          ],
+          "fail": [
+            "import { server, store } from 'nexora:server'\nconst app = server()\nconst orders = store('orders')\napp.post('/orders', (req, res) => {\n  const o = orders.insert({ item: 'book' })\n  res.status(303).header('location', '/orders/' + o.id).send('')\n})\n"
+          ]
+        }
+      },
+      {
+        "id": "p4",
+        "level": "hard"
+      }
+    ]
+  }
+}

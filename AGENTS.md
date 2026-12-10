@@ -645,8 +645,21 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   "Ask about this" under the stage (answers from the engine record first, then
   Guru on free models with a Leak Guard and a daily share,
   `POST /api/engineering/ask`; stage controls are voice actions, and a spoken
-  question goes to the stage on screen, `voice/ask/active.ts`). Any agent
-  working on it:
+  question goes to the stage on screen, `voice/ask/active.ts`), and the
+  quality rig (P10): the staff lesson studio `/engineering-studio` (every
+  lesson: play, edit `en.md` with preview, checker findings, key events, the
+  weekly health report and learners' device errors), the lesson runner
+  `scripts/engineering/e2e/lesson-run.mjs` (every lesson in light, dark,
+  360 px and reduced motion: axe, errors, marked done, approved pictures in
+  `tests/engineering-shots/`, smoothness on the phone profile; CI job
+  "Engineering lessons in a browser"; a new or changed picture is approved
+  by committing it from the run's `engineering-pictures` artifact), key
+  events per lesson (`key-events.json`; `key-events.mjs --update` after an
+  engine change, once the lesson is re-verified), a lesson broken on
+  purpose that every check must fail (`tests/fixtures/engineering/broken`,
+  never fix it), and the weekly `engineering-health.yml` (its report reaches
+  the studio when the `ENG_HEALTH_TOKEN` secret and server variable are set).
+  Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in
      `docs/engineering/phases/` (P00–P46). Before starting a phase, check the open pull requests so two sessions never build the same phase. Work is done one phase per pull

@@ -22,6 +22,14 @@
 .el-step {
   margin-block: 2.25rem;
   scroll-margin-top: 1rem;
+  /* Steps off screen skip style, layout and paint, so a stage step change on
+     a long lesson redraws only what is in view (measured on the phone
+     profile, P10). The size is a guess until the step has been seen once. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+.el-step > :last-child {
+  margin-block-end: 0;
 }
 .el-step-h,
 .el-box-title {
@@ -115,6 +123,17 @@
   padding: 18px 12px;
   color: var(--color-text-secondary);
   font-size: 0.9375rem;
+}
+/* "This step couldn't run" (P10): the message and its retry. */
+.el-stage-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.el-stage-failed p {
+  margin: 0;
+  flex: 1 1 16rem;
 }
 .el-stage-wait {
   padding: 10px 6px 2px;

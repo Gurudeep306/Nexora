@@ -1602,6 +1602,26 @@ async function initEngineeringTables() {
       n INTEGER NOT NULL,
       PRIMARY KEY (user_id, day)
     )`],
+    // The quality rig (P10, logs store): engine and view failures reported
+    // from learners' devices, as anonymous counts per day (never who, never
+    // their code or answers), and the weekly health job's reports.
+    [`CREATE TABLE IF NOT EXISTS eng_errors (
+      day TEXT NOT NULL,
+      lesson TEXT NOT NULL,
+      step TEXT NOT NULL,
+      engine TEXT NOT NULL,
+      version TEXT NOT NULL,
+      name TEXT NOT NULL,
+      frames TEXT NOT NULL,
+      n INTEGER NOT NULL,
+      PRIMARY KEY (day, lesson, step, engine, version, name, frames)
+    )`],
+    [`CREATE TABLE IF NOT EXISTS eng_health (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      at TEXT NOT NULL,
+      ok INTEGER NOT NULL,
+      report TEXT NOT NULL
+    )`],
   ]);
 }
 

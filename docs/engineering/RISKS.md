@@ -343,6 +343,13 @@ job (`FEATURES.md`, Part A). A lesson not verified for 12 months is flagged
 on the staff page for review; Module 12 (AI), which changes fastest, is
 flagged after 6 months.
 
+**Built (P10).** The lesson studio's list (`/engineering-studio`, staff)
+shows each lesson's `verified` date and marks it "Check again" once it is
+due (12 months, 6 for Module 12). The weekly health job
+(`.github/workflows/engineering-health.yml`) runs every check on `main`,
+fetching each lesson's sources fresh, plays every lesson in a browser, sends
+the result to the studio's Health tab and opens an issue on failure (R51).
+
 ## R15. Learners under 18, and India's data protection law — open (owner and legal check)
 
 **Finding.** Under India's Digital Personal Data Protection Act, 2023, a
@@ -509,6 +516,14 @@ it was verified with; the lesson's end-to-end run compares its key events
 an engine change is never published without the lessons it affects being
 re-verified.
 
+**Built (P10).** Each lesson folder keeps `key-events.json`: every scene's
+events (kind, cause, place and data; no times) and the engine versions it
+was verified with. `scripts/engineering/e2e/key-events.mjs` plays the scenes
+in Node with the real engines and names the first event that differs; an
+engine that moved a minor or major release marks the lesson stale (a patch
+keeps every event). It runs in CI and in the weekly health job, and the
+studio's Key events tab plays the same comparison in the page.
+
 ## R23. The animation library is not yet ready for this course — settled
 
 **Finding.** Nexora Motion is a strong base (staged three-beat changes,
@@ -552,7 +567,9 @@ accepted, fetched only from GitHub's own archive host, with no redirects
 followed to anywhere else; a size limit (20 MB compressed), a time limit
 (20 s), a per-learner daily limit, and the archive streamed straight to the
 learner's browser, never stored. Everything else is refused with a plain
-message. Uploading a folder from the learner's own computer needs no server
+message. Because the archive is streamed, a size or time limit passed after
+the first bytes have gone out cuts the stream instead of changing the status
+(`CONTRACTS.md` C7); the browser checks the size too. Uploading a folder from the learner's own computer needs no server
 at all.
 
 ## R25. Live network probes on our own server — open (spike S11)
@@ -971,6 +988,40 @@ the chains are shorter than they could be:
 - **A spoken question goes to the lesson on screen.** The site mic asks the
   stage that is visible (or was used in the last two minutes) before Guru's
   general tutor, so "why" on a lesson page is about the lesson.
+
+## R51. Proving every lesson works and looks right (P10 findings) — watch
+
+**Findings (P10, 2026-12-10).**
+- **The rig catches what it claims to.** A copy of the fixture lesson
+  broken on purpose (`tests/fixtures/engineering/broken`: a scene that
+  fails in a browser, a link with no name, a check answer that is not an
+  option, changed key events) must fail every kind of check; CI runs it
+  with `--expect-broken`. It found two real faults on its first run: a
+  scene that threw while being built took the whole lesson page down
+  instead of showing "This step couldn't run", and a device's error report
+  was refused while the site is private (it now carries the sign-in cookie;
+  the server still stores no one's name).
+- **Smoothness is measured as main-thread work, not frame gaps.** CI
+  machines have no graphics chip, so a frame that waits only on drawing says
+  nothing about a phone (R6). The runner traces each step change on the
+  phone profile (CPU 4× slower) and takes the longest main-thread task, five
+  runs in fresh tabs, judged by the median: a stray garbage collection
+  (up to 70 ms here) cannot fail a lesson, a slow step always does.
+- **Three fixes the measurement found.** A step change repainted the whole
+  5,700 px lesson page every frame; the stage now has its own layer and
+  layout (`views.css`). Steps off screen now skip style, layout and paint
+  (`content-visibility: auto`, `player.css`). The top bar's rolling search
+  hint laid out the whole page every 2.6 s on every page of the site; it is
+  now contained to its own line (`RotatingText.tsx`). A step change went
+  from 50–66 ms to about 22–30 ms of work on the phone profile (limit 32).
+- **Pictures are approved in pull requests.** They are taken in the pinned
+  Playwright image (`mcr.microsoft.com/playwright:v1.65.1-noble`) and
+  compared on a canvas in the page (no image package). A new picture fails
+  CI until it is reviewed and committed under `tests/engineering-shots/`
+  from the run's `engineering-pictures` artifact. A browser or font update
+  in that image means approving the pictures again, in one pull request.
+- **A real phone run is still the owner's** (R6): the numbers here bound a
+  phone from one side only.
 
 ---
 
