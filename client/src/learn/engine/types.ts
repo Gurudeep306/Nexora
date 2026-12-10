@@ -53,6 +53,8 @@ export interface ArrayState {
   cells: Cell[]
   /** Draw this many slots; slots past cells.length render as empty (capacity). */
   capacity?: number
+  /** Narrow cells for short values (bits, digits), so a long row fits the stage without wrapping. */
+  dense?: boolean
   roles?: Record<number, Role>
   pointers?: Record<string, number>
   ranges?: Range[]
