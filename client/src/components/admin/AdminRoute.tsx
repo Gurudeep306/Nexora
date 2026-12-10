@@ -11,6 +11,7 @@ const HivePage = lazy(pageLoaders.HivePage)
 const EngineeringPrototypePage = lazy(pageLoaders.EngineeringPrototypePage)
 const EngineeringGalleryPage = lazy(pageLoaders.EngineeringGalleryPage)
 const EngineeringPreviewPage = lazy(pageLoaders.EngineeringPreviewPage)
+const EngineeringStudioPage = lazy(pageLoaders.EngineeringStudioPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
 
 /**
@@ -122,4 +123,18 @@ export function EngineeringPreviewRoute() {
   }
   if (!isStaff) return <NotFoundPage />
   return <EngineeringPreviewPage />
+}
+
+/** /engineering-studio: the lesson studio (P10): every lesson, its checks, key events and text, and the health job. Staff only. */
+export function EngineeringStudioRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (loading && !status) {
+    return (
+      <div className="py-8" aria-busy="true">
+        <LoadingBlock rows={6} />
+      </div>
+    )
+  }
+  if (!isStaff) return <NotFoundPage />
+  return <EngineeringStudioPage />
 }

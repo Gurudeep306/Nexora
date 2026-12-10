@@ -14,6 +14,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   outline: none;
+  /* Its own layer, so a moving step repaints only the stage, never the whole
+     lesson page (measured on the phone profile, P10: a full-page repaint per
+     frame made step changes take 50-66 ms); and its own layout, so a step
+     change lays out the stage, not the 600 boxes around it. */
+  will-change: transform;
+  contain: layout;
 }
 .ev-stage:focus-visible {
   box-shadow: var(--ui-solid), 0 0 0 2px var(--color-accent-brand);

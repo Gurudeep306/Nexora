@@ -40,6 +40,8 @@ export interface LessonPlayerProps {
   onChooseDevice?: (on: boolean) => void
   /** the staff preview: a note at the top, nothing sent */
   preview?: boolean
+  /** the studio and the lesson runner (P10): show this step's scene on the stage, whatever is scrolled into view */
+  pinStep?: string
 }
 
 const play = cachedPlayer(playInPage)
@@ -78,7 +80,7 @@ function download(name: string, data: unknown) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, onChooseDevice, preview }: LessonPlayerProps) {
+export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, onChooseDevice, preview, pinStep }: LessonPlayerProps) {
   const t = useMemo(() => translator(lang), [lang])
   const panels = useReaderPanels()
   const [loaded, setLoaded] = useState<{ key: string; bundle: LessonBundle | null; titles: Record<string, string>; placement: PlacementBundle | null; failed: boolean } | null>(null)
@@ -124,7 +126,8 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
 
   const steps = lesson.steps
   const ids = useMemo(() => steps.map((s) => s.id), [steps])
-  const active = useScrollSpy(bundle ? ids : [])
+  const spied = useScrollSpy(bundle ? ids : [])
+  const active = pinStep && ids.includes(pinStep) ? pinStep : spied
   const names = useMemo(() => headings(steps, t), [steps, t])
   const mine = progress?.lessons[lesson.id] ?? null
   const expert = !!progress?.placement[lesson.module]?.passed
@@ -250,7 +253,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
           {stageOpen ? t('eng.ui.stage.hide') : t('eng.ui.stage.show')}
         </Button>
       </div>
-      {stageOpen && <LessonStage t={t} lang={lang} bundle={bundle} sceneName={sceneStep.scene} waiting={sceneStep.kind === 'predict' && !answered(sceneStep)} play={play} label={`${t('eng.ui.stage.title')}: ${names[sceneStep.id]}`} guru={preview ? 'preview' : canChoose ? 'yes' : 'sign-in'} />}
+      {stageOpen && <LessonStage t={t} lang={lang} bundle={bundle} stepId={sceneStep.id} sceneName={sceneStep.scene} waiting={sceneStep.kind === 'predict' && !answered(sceneStep)} play={play} label={`${t('eng.ui.stage.title')}: ${names[sceneStep.id]}`} guru={preview ? 'preview' : canChoose ? 'yes' : 'sign-in'} />}
     </section>
   ) : null
 

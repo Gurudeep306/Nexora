@@ -69,6 +69,7 @@ export const pageLoaders = {
   EngineeringPrototypePage: () => import('@/pages/engineering/prototype/EngineeringPrototypePage'),
   EngineeringGalleryPage: () => import('@/pages/engineering/gallery/EngineeringGalleryPage'),
   EngineeringPreviewPage: () => import('@/pages/engineering/preview/EngineeringPreviewPage'),
+  EngineeringStudioPage: () => import('@/pages/engineering/Studio'),
   EngineeringPage: () => import('@/pages/engineering/EngineeringPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
   HivePage: () => import('@/hive/HivePage'),

@@ -1,6 +1,6 @@
 # P10 — The quality rig and the lesson studio
 
-**Status:** not started. **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p10-quality-rig-<timestamp>`.
+**Status:** done ([Gurudeep306/Nexora#PRNUM](https://github.com/Gurudeep306/Nexora/pull/PRNUM)). **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p10-quality-rig-<timestamp>`.
 **Pull request title:** `Engineering P10: The quality rig and the lesson studio`.
 
 ## Goal
@@ -33,6 +33,23 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 - `scripts/engineering/e2e/`, `.github/workflows/engineering-health.yml`
 - `client/src/pages/engineering/Studio.tsx`
+
+Built:
+
+- `scripts/engineering/e2e/lesson-run.mjs` (the lesson runner: four set-ups,
+  axe, errors, marked done, pictures, smoothness; `--serve`,
+  `--expect-broken`), `scripts/engineering/e2e/key-events.mjs`, and each
+  lesson's `key-events.json`
+- `client/src/engineering/rig/keyEvents.ts`, `client/src/engineering/rig/report.ts`
+  (the device error report), `src/engineering/rig.js` (its checks on the
+  server), the routes in `src/routes/engineering.js` and the tables
+  `eng_errors` and `eng_health` (logs store)
+- the "couldn't run" state and retry in `client/src/pages/engineering/player/LessonStage.tsx`
+- `client/src/pages/engineering/Studio.tsx` and `studio/` (lessons, play,
+  text with preview, checks, key events, health)
+- `tests/fixtures/engineering/broken/` (the lesson broken on purpose),
+  `tests/engineering-rig.test.js`, `tests/engineering-shots/`
+- the CI job "Engineering lessons in a browser" (`.github/workflows/ci.yml`)
 
 ## Steps
 
