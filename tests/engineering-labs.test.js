@@ -195,10 +195,13 @@ test('routes: signed-in only; submit, then the queued result arrives with no see
   assert.equal((await call('GET', '/api/engineering/labs/02-http/result')).status, 401);
   assert.equal((await call('GET', '/api/engineering/labs/02-http/result', member)).body.state, 'none');
 
-  const sub = await call('POST', '/api/engineering/labs/02-http/submit', member, { files: { 'cache.js': OFF_BY_ONE } });
-  assert.equal(sub.status, 202, sub.text);
+  // Both at once: the judge marks the learner busy before it waits on anything,
+  // so one is queued and the other refused. (Sent one after the other, a fast
+  // judge could finish the first before the second arrived.)
+  const both = await Promise.all([1, 2].map(() => call('POST', '/api/engineering/labs/02-http/submit', member, { files: { 'cache.js': OFF_BY_ONE } })));
+  assert.deepEqual(both.map((r) => r.status).sort(), [202, 409], both.map((r) => r.text).join(' | '));
+  const sub = both.find((r) => r.status === 202);
   assert.deepEqual(sub.body, { state: 'queued' });
-  assert.equal((await call('POST', '/api/engineering/labs/02-http/submit', member, { files: { 'cache.js': OFF_BY_ONE } })).status, 409);
 
   let res;
   for (let i = 0; i < 100; i++) {
