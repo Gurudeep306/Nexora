@@ -3,6 +3,7 @@ import type { PlLang } from './langs'
 import { PL_CURRICULUM, type PlTopicInfo, type PlUnit } from './curriculum'
 import plFirstProgramMeta from './pl-first-program/meta'
 import plNumbersMeta from './pl-numbers/meta'
+import plInputOutputMeta from './pl-input-output/meta'
 import plTextMeta from './pl-text/meta'
 import plVariablesMeta from './pl-variables/meta'
 
@@ -14,6 +15,7 @@ import plVariablesMeta from './pl-variables/meta'
 const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: Topic }> }> = {
   'pl-first-program': { meta: plFirstProgramMeta, load: () => import('./pl-first-program') },
   'pl-numbers': { meta: plNumbersMeta, load: () => import('./pl-numbers') },
+  'pl-input-output': { meta: plInputOutputMeta, load: () => import('./pl-input-output') },
   'pl-text': { meta: plTextMeta, load: () => import('./pl-text') },
   'pl-variables': { meta: plVariablesMeta, load: () => import('./pl-variables') },
 }

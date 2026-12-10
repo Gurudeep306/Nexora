@@ -52,9 +52,10 @@ folder exists and `meta.ready` is true.
 | `pl-variables` Variables, values and types | written: 5 pages, 13 labs (60 programs), 3 animations, 20 questions |
 | `pl-numbers` Numbers and arithmetic | written: 5 pages, 5 labs (35 programs), 3 animations, 22 questions |
 | `pl-text` Characters and strings | written: 5 pages, 6 labs (42 programs), 3 animations, 21 questions |
+| `pl-input-output` Reading input and printing output | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | everything else | not written |
 
-Next in order: `pl-input-output`, then `pl-conditions`, `pl-if`. Write one topic per pull request, to the quality bar in
+Next in order: `pl-conditions`, then `pl-if`, `pl-loops`. Write one topic per pull request, to the quality bar in
 the README, and update this table in the same pull request.
 
 ## Checking a topic
