@@ -148,7 +148,7 @@ button.pm-hop:hover {
   margin-top: 2px;
   color: var(--color-state-warning);
 }
-.pm-hops h3 {
+.pm-hops-h {
   font-size: 14px;
   font-weight: 600;
   color: var(--color-text-primary);

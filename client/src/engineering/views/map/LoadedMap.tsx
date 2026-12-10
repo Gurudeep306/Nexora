@@ -51,7 +51,7 @@ export function RepoMap({ lang, label, layout }: { lang: string; label: string; 
   }
   return (
     <div className="pm">
-      <form className="pm-repo" onSubmit={open} aria-label={t('eng.ui.map.repo.title')}>
+      <form className="pm-repo" onSubmit={open} aria-label={`${t('eng.ui.map.repo.title')} · ${label}`}>
         <label htmlFor={id}>{t('eng.ui.map.repo.label')}</label>
         <div className="pm-repo-row">
           <input id={id} type="url" inputMode="url" required placeholder={t('eng.ui.map.repo.placeholder')} value={url} onChange={(e) => setUrl(e.target.value)} autoComplete="off" spellCheck={false} />

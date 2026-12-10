@@ -44,7 +44,7 @@ function shortValue(v: unknown): string {
 
 function FileCard({ t, map, file, impact, onFile, onImpact }: { t: Translator; map: ProjectMap; file: string | null; impact: boolean; onFile(path: string): void; onImpact(on: boolean): void }) {
   const card = file ? map.card(file) : null
-  if (!card) return <aside className="pm-card" aria-label={t('eng.ui.map.card')}><p className="pm-quiet">{t('eng.ui.map.choose')}</p></aside>
+  if (!card) return <div className="pm-card" role="group" aria-label={t('eng.ui.map.card')}><p className="pm-quiet">{t('eng.ui.map.choose')}</p></div>
   const risk = impact ? map.impact(card.file.path) : null
   const fileButton = (p: string, extra?: string) => (
     <li key={p}>
@@ -55,8 +55,9 @@ function FileCard({ t, map, file, impact, onFile, onImpact }: { t: Translator; m
     </li>
   )
   return (
-    <aside className="pm-card" aria-label={t('eng.ui.map.card')}>
-      <h3 className="pm-mono pm-path">{card.file.path}</h3>
+    // a group, not a landmark or a heading: several maps can share a page (a lesson, the gallery)
+    <div className="pm-card" role="group" aria-label={t('eng.ui.map.card')}>
+      <p className="pm-mono pm-path">{card.file.path}</p>
       <dl className="pm-facts">
         <dt>{t('eng.ui.map.card.job')}</dt>
         <dd>{t(`eng.ui.map.job.${card.file.layer}`)}</dd>
@@ -97,14 +98,14 @@ function FileCard({ t, map, file, impact, onFile, onImpact }: { t: Translator; m
           )}
         </div>
       )}
-    </aside>
+    </div>
   )
 }
 
 function HopList({ t, hops, step, onStep }: { t: Translator; hops: readonly Hop[]; step: number | null; onStep: ((s: number) => void) | null }) {
   return (
-    <section className="pm-hops" aria-label={t('eng.ui.map.hops')}>
-      <h3>{t('eng.ui.map.hops')}</h3>
+    <div className="pm-hops" role="group" aria-label={t('eng.ui.map.hops')}>
+      <p className="pm-hops-h">{t('eng.ui.map.hops')}</p>
       {hops.length ? (
         <ol>
           {hops.map((h, i) => {
@@ -134,7 +135,7 @@ function HopList({ t, hops, step, onStep }: { t: Translator; hops: readonly Hop[
       ) : (
         <p className="pm-quiet">{t('eng.ui.map.hops-none')}</p>
       )}
-    </section>
+    </div>
   )
 }
 
@@ -153,7 +154,7 @@ export function ProjectMapView({ map, hops, lang, label, layout = 'wide', initia
   if (layout === 'phone')
     return (
       <div className="pm" data-layout="phone" role="region" aria-label={label}>
-        <section className="pm-layers" aria-label={t('eng.ui.map.layers')}>
+        <div className="pm-layers" role="group" aria-label={t('eng.ui.map.layers')}>
           {LAYERS.map((layer) => {
             const files = map.files.filter((f) => f.layer === layer)
             if (!files.length) return null
@@ -176,7 +177,7 @@ export function ProjectMapView({ map, hops, lang, label, layout = 'wide', initia
               </details>
             )
           })}
-        </section>
+        </div>
         {card}
         <HopList t={t} hops={hops} step={null} onStep={null} />
       </div>
