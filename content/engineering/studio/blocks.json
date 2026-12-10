@@ -1,0 +1,614 @@
+{
+  "checked": "2026-12-10",
+  "about": "The Design Studio's building blocks (docs/engineering/FEATURES.md B18, RISKS.md R43). Every number a block uses is a default inside an allowed range, each with the published source it comes from. The Studio shows the source in the block's panel and labels every result Model.",
+  "sources": {
+    "dean": {
+      "title": "Latency numbers every programmer should know (Jeff Dean and Peter Norvig's list, about 2010–2012)",
+      "url": "https://gist.github.com/jboner/2841832",
+      "says": "A round trip within the same datacenter is about 500 µs. An old order-of-magnitude rule; modern networks are often faster."
+    },
+    "cf-rtt": {
+      "title": "Cloudflare: Are you measuring what matters? A fresh look at Time To First Byte",
+      "url": "https://blog.cloudflare.com/ttfb-is-not-what-it-used-to-be/",
+      "says": "Cloudflare reaches 95% of the Internet-connected population within about 50 ms round trip."
+    },
+    "dns-te": {
+      "title": "ThousandEyes: Ranking the performance of public DNS providers (2018)",
+      "url": "https://www.thousandeyes.com/blog/ranking-performance-public-dns-providers-2018",
+      "says": "Mean resolver latency about 18 ms (Cloudflare) to 24 ms (Google), varying by place."
+    },
+    "dns-google": {
+      "title": "Google Public DNS: Performance benefits",
+      "url": "https://developers.google.com/speed/public-dns/docs/performance",
+      "says": "Resolving a name the resolver has not cached took about 130 ms on average for responding name servers."
+    },
+    "dns-ttl": {
+      "title": "Cloudflare DNS docs: Time to Live (TTL)",
+      "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+      "says": "A record's TTL says how long resolvers may keep the answer; Auto TTL is 300 seconds."
+    },
+    "ttfb": {
+      "title": "web.dev: Optimize Time to First Byte",
+      "url": "https://web.dev/articles/optimize-ttfb",
+      "says": "Most sites should aim for a first byte within 0.8 seconds, all of the server's work included."
+    },
+    "t4g": {
+      "title": "Amazon EC2 T4g instances",
+      "url": "https://aws.amazon.com/ec2/instance-types/t4/",
+      "says": "A t4g.small has 2 vCPUs and 2 GiB of memory."
+    },
+    "redis-latency": {
+      "title": "Redis docs: Diagnosing latency issues",
+      "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/",
+      "says": "Redis serves most commands in under a microsecond; measured intrinsic latency was 0.115 ms on an entry-level server and 9.7 ms on one virtual machine; the network round trip usually dominates."
+    },
+    "redis-eviction": {
+      "title": "Redis docs: Key eviction",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "says": "A cache with a memory limit evicts keys by a policy such as least recently used."
+    },
+    "pgbench-old": {
+      "title": "PostgreSQL mailing list: pgbench results (8 cores, 24 GB)",
+      "url": "https://www.postgresql.org/message-id/attachment/86273/pgbench_results.htm",
+      "says": "About 978 transactions per second with 16 clients on modest older hardware."
+    },
+    "pgbench-2026": {
+      "title": "ClickHouse: PostgresBench (April 2026)",
+      "url": "https://clickhouse.com/blog/postgresbench",
+      "says": "Managed Postgres instances ran about 6,000 to 15,000 pgbench transactions per second with 256 clients. A vendor's benchmark; treat the ranking with care."
+    },
+    "rds-lag": {
+      "title": "Amazon RDS: Monitoring read replication",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html",
+      "says": "Replica lag is reported in seconds; it depends on the engine and the load, and grows when the replica falls behind."
+    },
+    "sqs-faq": {
+      "title": "Amazon SQS FAQs",
+      "url": "https://aws.amazon.com/sqs/faqs/",
+      "says": "Typical latencies for sending, receiving and deleting a message are in the tens or low hundreds of milliseconds."
+    },
+    "sqs-throughput": {
+      "title": "Amazon SQS Developer Guide: Increasing throughput",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-throughput-horizontal-scaling-and-batching.html",
+      "says": "An example client in the same region sees about 20 ms per request."
+    },
+    "s3-perf": {
+      "title": "Amazon S3: Best practices design patterns, optimizing performance",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html",
+      "says": "Applications can achieve about 100–200 ms for small objects and the first byte of larger ones, and at least 3,500 writes and 5,500 reads per second per prefix."
+    },
+    "elb-health": {
+      "title": "Elastic Load Balancing: Health checks for target groups",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+      "says": "The balancer checks each server every 5 to 300 seconds (30 by default) and stops sending to it after 2 failed checks in a row (the default)."
+    },
+    "rate-limit": {
+      "title": "Google Cloud: Rate-limiting strategies and techniques",
+      "url": "https://cloud.google.com/architecture/rate-limiting-strategies-techniques",
+      "says": "Limiting the rate at the edge protects a service from overload and abuse."
+    },
+    "aws-retry": {
+      "title": "Amazon Builders' Library: Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "says": "Set timeouts on every remote call; retry a small number of times, with exponential backoff and jitter."
+    },
+    "sre-cascade": {
+      "title": "Google SRE book: Addressing cascading failures",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "says": "Overload in one part spreads through long chains of synchronous calls and retries."
+    },
+    "sre-overload": {
+      "title": "Google SRE book: Handling overload",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "says": "Plan capacity from measured limits and reject work early rather than let queues grow."
+    },
+    "sre-practices": {
+      "title": "Google SRE book: Service best practices",
+      "url": "https://sre.google/sre-book/service-best-practices/",
+      "says": "Plan capacity with headroom: N + 2, so a planned and an unplanned outage together still leave enough."
+    },
+    "aws-backlog": {
+      "title": "Amazon Builders' Library: Avoiding insurmountable queue backlogs",
+      "url": "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/",
+      "says": "Put slow work behind a queue, bound it, and watch its age, so a backlog cannot grow without limit."
+    },
+    "stripe-idem": {
+      "title": "Stripe API: Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "says": "An idempotency key lets a payment request be retried safely without charging twice."
+    },
+    "ddb-hot": {
+      "title": "Amazon DynamoDB: Designing partition keys to distribute your workload",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+      "says": "A few very popular keys put most of the load on one partition (a hot key)."
+    },
+    "pg-standby": {
+      "title": "PostgreSQL docs: Hot standby",
+      "url": "https://www.postgresql.org/docs/current/hot-standby.html",
+      "says": "A standby applies changes after the primary, so a read there can miss a write just made."
+    },
+    "rds-backup": {
+      "title": "Amazon RDS: Introduction to backups",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+      "says": "Automated backups let a database be restored to a point in time after data is lost."
+    },
+    "aws-wa-rel": {
+      "title": "AWS Well-Architected: Reliability pillar",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html",
+      "says": "Remove single points of failure: run more than one of every part a request needs."
+    },
+    "price-t4g": {
+      "title": "Amazon EC2 On-Demand pricing (t4g.small, US East), as listed by economize.cloud, August 2026",
+      "url": "https://www.economize.cloud/resources/aws/pricing/ec2/t4g.small/",
+      "says": "$0.0168 an hour, about $12.26 a month. Check the AWS price list before relying on it."
+    },
+    "price-s3": {
+      "title": "Amazon S3 pricing",
+      "url": "https://aws.amazon.com/s3/pricing/",
+      "says": "S3 Standard storage is $0.023 per GB-month for the first 50 TB (US East)."
+    },
+    "free-oracle": {
+      "title": "Oracle Cloud: Always Free resources",
+      "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/resourceref.htm",
+      "says": "Arm (Ampere A1) instances free up to a monthly allowance (the docs say 4 OCPUs and 24 GB; a July 2026 report says free-only accounts were cut to 2 OCPUs and 12 GB)."
+    },
+    "free-cf": {
+      "title": "Cloudflare plans: Free",
+      "url": "https://www.cloudflare.com/plans/free/",
+      "says": "The free plan includes the CDN, with no charge for bandwidth."
+    },
+    "rds-multiaz": {
+      "title": "Amazon RDS: Multi-AZ DB instance deployments",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.SingleStandby.html",
+      "says": "A standby copy in another zone takes over automatically if the primary fails."
+    }
+  },
+  "blocks": {
+    "users": {
+      "art": "phone",
+      "sim": "client",
+      "settings": {
+        "perSecond": {
+          "kind": "number",
+          "unit": "per-second",
+          "default": 50,
+          "min": 1,
+          "max": 5000,
+          "source": "sre-overload"
+        },
+        "timeoutMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 2000,
+          "min": 0,
+          "max": 30000,
+          "zero": "none",
+          "source": "aws-retry"
+        },
+        "retries": {
+          "kind": "number",
+          "unit": "count",
+          "default": 2,
+          "min": 0,
+          "max": 10,
+          "source": "aws-retry"
+        },
+        "backoffMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 100,
+          "min": 0,
+          "max": 10000,
+          "source": "aws-retry"
+        },
+        "writeShare": {
+          "kind": "number",
+          "unit": "percent",
+          "default": 10,
+          "min": 0,
+          "max": 100,
+          "source": "pg-standby"
+        },
+        "keys": {
+          "kind": "number",
+          "unit": "count",
+          "default": 10000,
+          "min": 1,
+          "max": 1000000,
+          "source": "ddb-hot"
+        },
+        "skew": {
+          "kind": "number",
+          "unit": "zipf",
+          "default": 0,
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "source": "ddb-hot"
+        }
+      }
+    },
+    "dns": {
+      "art": "dns",
+      "sim": "dns",
+      "settings": {
+        "lookupMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 20,
+          "min": 1,
+          "max": 400,
+          "source": "dns-te",
+          "also": "dns-google"
+        },
+        "ttlS": {
+          "kind": "number",
+          "unit": "s",
+          "default": 300,
+          "min": 1,
+          "max": 86400,
+          "source": "dns-ttl"
+        }
+      }
+    },
+    "cdn": {
+      "art": "cdn",
+      "sim": "cdn",
+      "settings": {
+        "lookupMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 1,
+          "min": 0.1,
+          "max": 20,
+          "step": 0.1,
+          "source": "redis-latency"
+        },
+        "ttlS": {
+          "kind": "number",
+          "unit": "s",
+          "default": 3600,
+          "min": 1,
+          "max": 604800,
+          "source": "dns-ttl"
+        },
+        "capacity": {
+          "kind": "number",
+          "unit": "items",
+          "default": 100000,
+          "min": 1,
+          "max": 10000000,
+          "source": "redis-eviction"
+        }
+      }
+    },
+    "balancer": {
+      "art": "balancer",
+      "sim": "lb",
+      "settings": {
+        "policy": {
+          "kind": "choice",
+          "options": [
+            "round-robin",
+            "least-connections",
+            "hash"
+          ],
+          "default": "round-robin",
+          "source": "elb-health"
+        },
+        "healthChecks": {
+          "kind": "flag",
+          "default": true,
+          "source": "elb-health"
+        },
+        "checkEveryS": {
+          "kind": "number",
+          "unit": "s",
+          "default": 10,
+          "min": 5,
+          "max": 300,
+          "source": "elb-health"
+        },
+        "managed": {
+          "kind": "flag",
+          "default": true,
+          "source": "aws-wa-rel",
+          "model": false
+        },
+        "rateLimit": {
+          "kind": "number",
+          "unit": "per-second",
+          "default": 0,
+          "min": 0,
+          "max": 100000,
+          "zero": "none",
+          "source": "rate-limit",
+          "model": false
+        }
+      }
+    },
+    "server": {
+      "art": "server",
+      "sim": "server",
+      "settings": {
+        "workers": {
+          "kind": "number",
+          "unit": "count",
+          "default": 4,
+          "min": 1,
+          "max": 256,
+          "source": "t4g"
+        },
+        "serviceMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 40,
+          "min": 1,
+          "max": 5000,
+          "source": "ttfb"
+        },
+        "queueLimit": {
+          "kind": "number",
+          "unit": "count",
+          "default": 100,
+          "min": 0,
+          "max": 100000,
+          "zero": "none",
+          "source": "aws-backlog"
+        },
+        "rateLimit": {
+          "kind": "number",
+          "unit": "per-second",
+          "default": 0,
+          "min": 0,
+          "max": 100000,
+          "zero": "none",
+          "source": "rate-limit",
+          "model": false
+        },
+        "payments": {
+          "kind": "flag",
+          "default": false,
+          "source": "stripe-idem",
+          "model": false
+        },
+        "idempotency": {
+          "kind": "flag",
+          "default": false,
+          "source": "stripe-idem",
+          "model": false
+        },
+        "readYourWrites": {
+          "kind": "flag",
+          "default": false,
+          "source": "pg-standby",
+          "model": false
+        }
+      }
+    },
+    "cache": {
+      "art": "cache",
+      "sim": "cache",
+      "settings": {
+        "lookupMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 0.5,
+          "min": 0.1,
+          "max": 10,
+          "step": 0.1,
+          "source": "redis-latency"
+        },
+        "ttlS": {
+          "kind": "number",
+          "unit": "s",
+          "default": 60,
+          "min": 0,
+          "max": 86400,
+          "zero": "none",
+          "source": "redis-eviction"
+        },
+        "capacity": {
+          "kind": "number",
+          "unit": "items",
+          "default": 1000,
+          "min": 1,
+          "max": 10000000,
+          "source": "redis-eviction"
+        },
+        "eviction": {
+          "kind": "choice",
+          "options": [
+            "lru",
+            "none"
+          ],
+          "default": "lru",
+          "source": "redis-eviction"
+        }
+      }
+    },
+    "database": {
+      "art": "database",
+      "sim": "db",
+      "settings": {
+        "workers": {
+          "kind": "number",
+          "unit": "count",
+          "default": 16,
+          "min": 1,
+          "max": 512,
+          "source": "pgbench-old"
+        },
+        "serviceMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 10,
+          "min": 0.5,
+          "max": 500,
+          "step": 0.5,
+          "source": "pgbench-old",
+          "also": "pgbench-2026"
+        },
+        "queueLimit": {
+          "kind": "number",
+          "unit": "count",
+          "default": 200,
+          "min": 0,
+          "max": 100000,
+          "zero": "none",
+          "source": "sre-overload"
+        },
+        "backups": {
+          "kind": "flag",
+          "default": true,
+          "source": "rds-backup",
+          "model": false
+        },
+        "standby": {
+          "kind": "flag",
+          "default": false,
+          "source": "rds-multiaz",
+          "model": false
+        }
+      }
+    },
+    "replica": {
+      "art": "database",
+      "sim": "db",
+      "settings": {
+        "workers": {
+          "kind": "number",
+          "unit": "count",
+          "default": 16,
+          "min": 1,
+          "max": 512,
+          "source": "pgbench-old"
+        },
+        "serviceMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 10,
+          "min": 0.5,
+          "max": 500,
+          "step": 0.5,
+          "source": "pgbench-old",
+          "also": "pgbench-2026"
+        },
+        "lagMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 200,
+          "min": 1,
+          "max": 60000,
+          "source": "rds-lag"
+        }
+      }
+    },
+    "queue": {
+      "art": "queue",
+      "sim": "queue",
+      "settings": {
+        "enqueueMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 20,
+          "min": 1,
+          "max": 500,
+          "source": "sqs-throughput",
+          "also": "sqs-faq"
+        },
+        "consumers": {
+          "kind": "number",
+          "unit": "count",
+          "default": 4,
+          "min": 1,
+          "max": 256,
+          "source": "aws-backlog"
+        },
+        "serviceMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 500,
+          "min": 1,
+          "max": 600000,
+          "source": "aws-backlog"
+        },
+        "maxLength": {
+          "kind": "number",
+          "unit": "count",
+          "default": 10000,
+          "min": 0,
+          "max": 10000000,
+          "zero": "none",
+          "source": "aws-backlog",
+          "model": false
+        }
+      }
+    },
+    "storage": {
+      "art": "storage",
+      "sim": "server",
+      "settings": {
+        "serviceMs": {
+          "kind": "number",
+          "unit": "ms",
+          "default": 150,
+          "min": 50,
+          "max": 1000,
+          "source": "s3-perf"
+        },
+        "parallel": {
+          "kind": "number",
+          "unit": "count",
+          "default": 5500,
+          "min": 1,
+          "max": 100000,
+          "source": "s3-perf"
+        },
+        "sizeGb": {
+          "kind": "number",
+          "unit": "gb",
+          "default": 100,
+          "min": 1,
+          "max": 1000000,
+          "source": "price-s3",
+          "model": false
+        }
+      }
+    }
+  },
+  "links": {
+    "insideMs": {
+      "kind": "number",
+      "unit": "ms",
+      "default": 0.25,
+      "min": 0.05,
+      "max": 5,
+      "step": 0.05,
+      "source": "dean"
+    },
+    "internetMs": {
+      "kind": "number",
+      "unit": "ms",
+      "default": 25,
+      "min": 1,
+      "max": 300,
+      "source": "cf-rtt"
+    }
+  },
+  "prices": {
+    "instanceHour": {
+      "usd": 0.0168,
+      "source": "price-t4g"
+    },
+    "storageGbMonth": {
+      "usd": 0.023,
+      "source": "price-s3"
+    },
+    "free": [
+      "free-oracle",
+      "free-cf"
+    ]
+  },
+  "healthChecksToFail": 2
+}

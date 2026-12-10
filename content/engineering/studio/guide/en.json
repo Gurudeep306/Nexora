@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "lang": "en",
+  "cards": {
+    "goals": {
+      "write": "List what a user must be able to do, in a few short lines. Then list what must never happen: lost data, a payment taken twice, someone reading another person's messages. The second list decides more of the design than the first.",
+      "lessons": ["11-00", "03-05", "05-01"],
+      "example": "11-05-payment"
+    },
+    "numbers": {
+      "write": "Estimate, then write the sums: users a day, requests a second on average and at the peak (often two to ten times the average), the share that write, how much data a year. Round boldly; the point is which part of the design the numbers break first.",
+      "lessons": ["11-00", "09-10", "07-06"],
+      "example": "11-01-url-shortener"
+    },
+    "api": {
+      "write": "Write each request the system answers: its method and path, what goes in, what comes out, and the errors. Mark the requests that change something, and how a retry of each stays safe.",
+      "lessons": ["03-01", "03-02", "03-05"],
+      "example": "11-01-url-shortener"
+    },
+    "data": {
+      "write": "Name what is stored and how each thing is found (by which key). Say which data is read far more than it is written, and how it is split across machines when one is not enough.",
+      "lessons": ["06-02", "06-10", "07-06"],
+      "example": "11-03-news-feed"
+    },
+    "architecture": {
+      "write": "Build the parts on the canvas and connect them in the order a request travels. Start with the smallest design that works, run it, and add a part only when a run or the review shows you need it.",
+      "lessons": ["07-01", "07-03", "07-04", "07-05"],
+      "example": "11-00-links-page"
+    },
+    "deep-dives": {
+      "write": "Pick the two or three hardest parts and explain how each works inside: the queue that absorbs a spike, the cache and how it stays true, the way untrusted work is kept apart.",
+      "lessons": ["07-02", "07-04", "11-04"],
+      "example": "11-04-online-judge"
+    },
+    "failures": {
+      "write": "For each part, write what happens when it dies, slows down or is cut off. Then inject that failure and run: does the design behave the way you wrote?",
+      "lessons": ["07-07", "09-09", "16-01"],
+      "example": "11-02-chat"
+    },
+    "trade-offs": {
+      "write": "Write each decision as what you chose, why, and what you rejected. A good reason names a number from step 2 or a failure from step 7.",
+      "lessons": ["11-00", "16-03", "16-04"],
+      "example": "11-06-video"
+    }
+  }
+}
