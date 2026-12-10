@@ -393,7 +393,8 @@ calling object (`from`) and the thread, and `thread.switch`. A program that
 imports `nexora:threads` (`spawn`, `join`, `Lock`), or a run with the
 `threads` knob, runs its functions as threads that take turns between
 statements, drawn from the seed; test262 gives the same results in threads
-mode. The README has each kind's data.
+mode. TypeScript files run too: their types are stripped first by
+sucrase (spike S12), line for line. The README has each kind's data.
 
 **Label:** Live.
 

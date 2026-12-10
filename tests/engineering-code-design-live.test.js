@@ -172,3 +172,46 @@ test('without nexora:threads nothing pauses, and objects are still followed', as
   assert.deepEqual(events.filter((e) => e.kind === 'obj.field').map((e) => e.data.value), [1, 2, 4]);
   assert.deepEqual(events.filter((e) => e.kind === 'console').map((e) => e.data.text), ['4']);
 });
+
+test('TypeScript runs live with its types stripped, every line in place (spike S12: sucrase)', async () => {
+  const { jsrun } = await load('engines/jsrun/host.ts');
+  const start = async (files, entry) => {
+    const e = jsrun();
+    await e.start({ engine: 'jsrun', engineVersion: '1.2.0', seed: 1, knobs: {}, actions: [], inputs: { entry, files } });
+    const events = e.events();
+    e.stop();
+    return events;
+  };
+  const lot = [
+    'export enum Size { Small, Large }',
+    'interface Parkable { plate: string }',
+    'export class Lot {',
+    '  private taken: string[] = []',
+    '  constructor(private readonly count: number) {}',
+    '  park(v: Parkable): boolean {',
+    '    if (this.taken.length >= this.count) return false',
+    '    this.taken.push(v.plate)',
+    '    return true',
+    '  }',
+    '  free(): number { return this.count - this.taken.length }',
+    '}',
+    '',
+  ].join('\n');
+  const main = "import { Lot } from './lot'\nimport type { Car } from './car.js'\nconst lot: Lot = new Lot(2)\nconst car: Car = { plate: 'KA01' }\nconsole.log(lot.park(car), lot.free())\n";
+  const events = await start({ 'main.ts': main, 'lot.ts': lot, 'car.ts': 'export interface Car { plate: string }\n', 'types.d.ts': 'declare const x: number\n' }, 'main.ts');
+  assert.ok(!events.some((e) => e.kind === 'error'), JSON.stringify(events.filter((e) => e.kind === 'error')));
+  assert.deepEqual(events.filter((e) => e.kind === 'console').map((e) => e.data.text), ['true 1']);
+  // the parameter property and the field are the object's fields, at their own lines
+  const fields = events.filter((e) => e.kind === 'obj.field').map((e) => `${e.data.field}@${e.at.file}:${e.at.line}`);
+  assert.deepEqual(fields.slice(0, 2), ['taken@lot.ts:4', 'count@lot.ts:5']);
+  // each method's call is at its own line in the TypeScript file
+  const calls = Object.fromEntries(events.filter((e) => e.kind === 'call.enter' && e.data.obj).map((e) => [e.data.fn, e.at.line]));
+  assert.deepEqual(calls, { constructor: 5, park: 6, free: 11 });
+  const lines = new Set(events.filter((e) => e.kind === 'code.line' && e.at.file === 'lot.ts').map((e) => e.at.line));
+  for (const l of [7, 8, 9, 11]) assert.ok(lines.has(l), `line ${l} ran`);
+  // a TypeScript syntax error is reported where it is
+  const bad = await start({ 'main.ts': 'const a: number = 1\nconst b: = 2\n' }, 'main.ts');
+  const err = bad.find((e) => e.kind === 'error');
+  assert.ok(err && err.data.name === 'SyntaxError');
+  assert.equal(err.at.line, 2);
+});

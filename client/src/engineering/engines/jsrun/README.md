@@ -90,6 +90,15 @@ getter never runs.
 - unhandled rejections (QuickJS gives the host no hook for them);
 - anything inside `with`.
 
+**TypeScript** (1.2.0, spike S12): `.ts`, `.mts` and `.cts` files lose
+their types through `adapters/strip-types.ts` (sucrase's `typescript`
+transform only, loaded only when a run has one) before they are
+instrumented. Every line stays where it was, so events point at the
+learner's own lines; enums and parameter properties become code, `.d.ts`
+files are left out, and an import of `./lot` or `./lot.js` finds `lot.ts`.
+A TypeScript syntax error is an uncaught `SyntaxError` at its line. Types
+are not checked: that is the editor's job.
+
 **Threads mode** (1.2.0, for Module 13's 13-07 and the code design view): a
 program that imports `nexora:threads` (`spawn`, `join`, `Lock`), or a run
 with the `threads` knob, gets functions that can pause. Each thread has its

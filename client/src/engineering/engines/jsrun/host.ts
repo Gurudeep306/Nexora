@@ -86,6 +86,16 @@ export function resolveSpecifier(base: string, name: string): string {
   return parts.join('/')
 }
 
+const isTypeScript = (name: string) => /\.(ts|mts|cts)$/.test(name) && !name.endsWith('.d.ts')
+
+/** TypeScript imports name the JavaScript file or none: './lot.js' or './lot' finds 'lot.ts' (as tsc resolves them). */
+export function typedFile(name: string, code: Record<string, string>): string {
+  if (name in code) return name
+  const bare = name.replace(/\.(m|c)?js$/, '')
+  for (const ext of ['.ts', '.mts', '.cts', '.js', '.mjs']) if (bare + ext in code) return bare + ext
+  return name
+}
+
 export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): string | null } {
   const registry = options.registry ?? KINDS
   const wall = options.clock ?? (() => performance.now())
@@ -382,10 +392,27 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
       // Threads mode (1.2.0): a program that imports nexora:threads gets functions that can pause.
       // (the `threads` knob turns it on for any program: the test262 check of threads mode uses it)
       threadsMode = record.knobs.threads === true || Object.values(inputs.files).some((src) => /from\s*['"]nexora:threads['"]|import\s*\(\s*['"]nexora:threads['"]/.test(src))
+      // TypeScript files (Module 13's lessons, 1.2.0) lose their types first, line for line (spike S12).
+      const sources: Record<string, string> = {}
+      for (const [name, src] of Object.entries(inputs.files)) if (!name.endsWith('.d.ts')) sources[name] = src
+      const typed = Object.keys(sources).filter(isTypeScript)
+      if (typed.length) {
+        const { stripTypes } = await import('../../adapters/strip-types.ts')
+        for (const name of typed) {
+          try {
+            sources[name] = stripTypes(sources[name], name)
+          } catch (e) {
+            const err = e as Error & { loc?: { line: number; column: number } }
+            emit('error', { name: 'SyntaxError', message: err.message.replace(/^Error transforming [^:]*: /, ''), uncaught: true }, { at: { file: name, line: err.loc?.line ?? 1, col: (err.loc?.column ?? 0) + 1 } })
+            deliver()
+            return
+          }
+        }
+      }
       // Instrument every lesson file up front (one table for all of them).
       table = []
       const code: Record<string, string> = {}
-      for (const [name, src] of Object.entries(inputs.files)) {
+      for (const [name, src] of Object.entries(sources)) {
         if (!recorded) {
           code[name] = src
           continue
@@ -414,7 +441,7 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
       const hostModules = inputs.hostModules ?? {}
       vm.setModules(
         (name) => (name in code ? code[name] : name in hostModules ? hostModules[name] : name === 'nexora:threads' ? THREADS_MODULE : null),
-        (base, name) => resolveSpecifier(base, name),
+        (base, name) => typedFile(resolveSpecifier(base, name), code),
       )
       started = wall()
       vm.setInterrupt(() => {
