@@ -229,9 +229,10 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 | `GET /api/engineering/labs/:module/result` | — | `{ state, score?, report? }`, my latest submission: `state` is `none`, `queued`, `running`, `done` or `error`; `score` is passed variants ÷ all; `report` is `{ passed, total, failures: [{ test, message, values? }] }` |
 | `POST /api/engineering/lessons/:id/deeper` | `{ problem, answer }` | `{ correct }`: true or false for a problem with an automatic check, null for one with a model answer only; recorded, never counted as proof |
 | `POST /api/engineering/errors` | `{ lesson, step, engine, version, name, frames }`: an engine or view that failed on the learner's device; `name` is the error's class (`TypeError`), `frames` at most 5 function names from our own code. Never the learner's code, answers, message text or who they are | 204; no sign-in needed (anonymous), rate limited; counted per day, never stored per learner (phase P10) |
-| `GET /api/engineering/studio/check/:source/:id` | — (staff only; `source` is `course` or `fixture`) | `{ findings }`: the checker's findings for that lesson (`scripts/engineering/check.mjs`, the same as `engineering:check`) |
+| `GET /api/engineering/studio/check/:source/:id` | — (staff only; `source` is `course`, `fixture` or `broken`, the fixture lesson broken on purpose) | `{ findings }`: the checker's findings for that lesson (`scripts/engineering/check.mjs`, the same as `engineering:check`) |
 | `GET /api/engineering/studio/health` | — (staff only) | `{ report, errors }`: the weekly health job's latest report (`{ at, ok, run, checks: [{ name, ok, detail? }] }` or null) and the device error counts of the last 30 days |
 | `POST /api/engineering/studio/health` | `{ report }` (from the weekly health job, with `Authorization: Bearer <ENG_HEALTH_TOKEN>`) | `{ ok }`; 404 when no token is set on the server |
+| `GET /api/engineering/repo?url=<address>` | — (signed in; `url` is `https://github.com/<owner>/<repo>`) | the public repository's default branch as a gzip tarball (`application/gzip`), streamed from GitHub's archive host (`codeload.github.com`) and never stored; no redirect is followed. 400 `{ error }` for any other address; 404 `{ error }` when GitHub has no such public repository; 413 `{ error }` past 20 MB; 504 `{ error }` past 20 s; 429 `{ error, limit }` past the daily limit (10 a day). For the Project map's "your own project" (phase P11, `RISKS.md` R24) |
 
 **Lesson checks are learning, not proof.** The player has the lesson's
 content, answer keys included (a prediction must run the stage at once), so
@@ -257,7 +258,7 @@ answers, score, at)`, `eng_ai_checks (user_id, lesson_id, step, answer,
 correct, at)`, `eng_drills (user_id, lesson_id, drill, answer, at)`,
 `eng_placement (user_id, module, answers, score, passed, at)`, `eng_labs (user_id, module, version, seed, state,
 score, report, at)`, `eng_deeper (user_id, lesson_id, problem, answer,
-correct, at)`, `eng_ask (user_id, day, n)` (questions asked per day, a count only: the questions themselves are never stored). Staff and the health job (logs store): `eng_errors (day, lesson, step, engine, version, name, frames, n)` (anonymous counts) and `eng_health (at, ok, report)`.
+correct, at)`, `eng_ask (user_id, day, n)` (questions asked per day, a count only: the questions themselves are never stored), `eng_repo (user_id, day, n)` (repositories fetched per day, a count only: never which). Staff and the health job (logs store): `eng_errors (day, lesson, step, engine, version, name, frames, n)` (anonymous counts) and `eng_health (at, ok, report)`.
 
 ## C8. The "Ask about this" snapshot
 

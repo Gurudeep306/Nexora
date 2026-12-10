@@ -221,6 +221,7 @@ export const ENGINEERING_API = [
   { method: 'GET', path: '/api/engineering/studio/check/:source/:id' },
   { method: 'GET', path: '/api/engineering/studio/health' },
   { method: 'POST', path: '/api/engineering/studio/health' },
+  { method: 'GET', path: '/api/engineering/repo' },
 ] as const
 
 /** POST /api/engineering/errors: an engine or view failed on the learner's device. Anonymous; never the learner's code or answers. */
