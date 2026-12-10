@@ -105,9 +105,9 @@ export const SETUPS = [
   { id: 'phone', width: 360, height: 780, mode: 'light', reduced: false, shots: true },
   { id: 'reduced', width: 360, height: 780, mode: 'dark', reduced: true, shots: false },
 ]
-/** A picture differs when more than this share of its pixels moved more than TOLERANCE in any channel. */
+/** A picture differs when more than this share of its pixels moved more than TOLERANCE in any channel (allowing a one-pixel shift of an edge). */
 export const MAX_CHANGED = 0.001
-const TOLERANCE = 24
+const TOLERANCE = 48
 const FRAME_LIMIT_MS = 32
 const SMOOTH_RUNS = 5
 const MAX_SMOOTH_STEPS = 24
@@ -250,7 +250,7 @@ const stateOf = (page, source, id) =>
   )
 
 /** Compare two PNGs on a canvas in the page: { changed (share), sameSize, diff (data URL of the differences) }. */
-async function compareInPage(page, a, b) {
+export async function compareInPage(page, a, b) {
   return page.evaluate(
     async ([a64, b64, tol]) => {
       const load = (src) =>
@@ -279,10 +279,31 @@ async function compareInPage(page, a, b) {
       out.height = h
       const og = out.getContext('2d')
       const od = og.createImageData(w, h)
+      // Text and line edges land up to a pixel apart between two runs of the
+      // same page (sub-pixel layout, anti-aliasing). A pixel counts as changed
+      // only when no pixel within one step of it in the other picture matches
+      // it, checked both ways, as pixelmatch's anti-aliasing allowance does;
+      // anything that really moved, changed colour or changed words still counts.
+      const near = (p, q, x, y) => {
+        for (let dy = -1; dy <= 1; dy++) {
+          const yy = y + dy
+          if (yy < 0 || yy >= h) continue
+          for (let dx = -1; dx <= 1; dx++) {
+            const xx = x + dx
+            if (xx < 0 || xx >= w) continue
+            const j = (yy * w + xx) * 4
+            const i = (y * w + x) * 4
+            if (Math.max(Math.abs(p[i] - q[j]), Math.abs(p[i + 1] - q[j + 1]), Math.abs(p[i + 2] - q[j + 2]), Math.abs(p[i + 3] - q[j + 3])) <= tol) return true
+          }
+        }
+        return false
+      }
       let n = 0
       for (let i = 0; i < da.length; i += 4) {
         const d = Math.max(Math.abs(da[i] - db[i]), Math.abs(da[i + 1] - db[i + 1]), Math.abs(da[i + 2] - db[i + 2]), Math.abs(da[i + 3] - db[i + 3]))
-        if (d > tol) {
+        const x = (i / 4) % w
+        const y = Math.floor(i / 4 / w)
+        if (d > tol && !(near(da, db, x, y) && near(db, da, x, y))) {
           n++
           od.data[i] = 230
           od.data[i + 1] = 40

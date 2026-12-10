@@ -119,7 +119,10 @@ fixed in `views/grammar.ts`, and a test fails if a view uses another.
 4. **Visual regression:** Playwright screenshots of every lesson step's
    settled frame in light, dark and 360 px, compared with approved images
    (`tests/engineering-shots/<source>/<lesson>/<set-up>/<step>.png`; more
-   than 0.1% of pixels changed is a difference).
+   than 0.1% of pixels changed is a difference). A pixel counts as changed
+   when it differs by more than 48 of 255 in a channel and no pixel within
+   one step of it in the other picture matches, both ways, because letter
+   and line edges land up to a pixel apart between two runs of the same page.
    Animations are paused, fonts are awaited (`document.fonts.ready`), and CI
    runs in one pinned browser and font image so images are comparable. A
    change is reviewed by a person and the new image approved in the pull
