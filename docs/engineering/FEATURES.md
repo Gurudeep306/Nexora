@@ -311,6 +311,28 @@ block, numbers with sources, a simulator checked against queueing theory
 (`ENGINES.md` §6), the review rules, exact replays, translation, and the path
 from a design to a running product.
 
+**As built (P43, 2026-12).** `/engineering-design` (staff only until P30),
+code in `client/src/engineering/studio/` (its README says how a design
+becomes a sim run and where the model is simpler), the canvas in
+`views/studio/StudioView.tsx`, the page in `pages/engineering/design/`.
+- Ten blocks (users, DNS, CDN, load balancer, server, cache, database, read
+  replica, queue, object storage) with 43 settings in `blocks.json`, each
+  with its default, range, unit and one of 32 cited sources; the panel shows
+  the source beside every number.
+- The canvas is Nexora Motion's system kind, laid out by ELK in a worker,
+  with each block's state per moment of the run and traffic drawn as dots
+  moving along the links (denser for a higher rate, red where requests are
+  turned away); on a phone it runs top to bottom.
+- Guided first: a small design with six steps that point at one thing each.
+- Run: steady, daily or spike traffic; kill, slow, cut off, empty a cache;
+  p50/p95/p99, errors, goodput, what broke first, cost, Little's law, and
+  the run before beside it.
+- The review: 15 rules, each naming its lesson and source.
+- Export: the design document (Markdown), the Module 14 starting spec
+  (JSON) and the design itself (canonical JSON, so it replays exactly).
+- Seven reference designs (11-00 and the six Module 11 systems) pass the
+  review with their own run.
+
 **Sources:**
 - System design interview frameworks (the common steps):
   https://interviewing.io/guides/system-design-interview/part-three,

@@ -883,6 +883,22 @@ method's steps are the ones common to published system design guides,
 written in our own words; no other tool's text, diagrams or examples are
 copied.
 
+**Built (P43, 2026-12-10).** As decided, plus what building it showed:
+- A server in the Studio calls every block it links to on every request,
+  and some settings (rate limit, backups, standby, idempotency keys, a
+  queue's longest length, stored data) are read only by the review and the
+  cost. Both are said where the learner sees them (the settings panel marks
+  "Not simulated") and in `studio/README.md`.
+- A balancer without health checks kept sending to a killed server; sim
+  1.2.0 added health checks (a delay, not probes), so the Studio's kill
+  failures behave as real managed balancers do.
+- Free tiers change. The Oracle Always Free page lists 4 Arm cores and
+  24 GB; a 2026 report says new accounts get less. Prices carry the date
+  they were checked (`blocks.json` `checked`) and the Studio says "check
+  their current limits"; it never promises that a design runs free.
+- Before and after: every run after the first is shown beside the one
+  before it (served, errors, p99, cost).
+
 ## R44. Dense labelled figures in a longer language — watch
 
 **Finding (P01, 2026-12-08).** One existing figure, the DSA lesson

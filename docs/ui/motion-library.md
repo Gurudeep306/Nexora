@@ -78,6 +78,7 @@ Add the maker to `LESSONS` in `motion/lessons.ts` and the tests cover it.
 | `m.timeline(id, { lanes? })` | Gantt chart | `bar`, `extend`, `clock` |
 | `m.circuit(id)` | logic circuit, wired pin to pin | `input`, `output`, `gate`, `wire`, `set`, `evaluate` |
 | `m.filemap(id, layers)` | a project's files in layer bands (the engineering Project map) | `file`, `imports`, `hop`, `rest` |
+| `m.system(id)` | machines on a grid, drawn with their insides and state (`parts.tsx`), joined by links | `part`, `load`, `connect`, `flow`, `traffic` (dots moving along a link, denser for a higher rate; still under reduced motion) |
 
 Shared verbs on `m`: `mark(ids, tone)`, `calm()`, `point(name, blockId, tone)`,
 `unpoint(name)`, `set({ var: value })` (the variables row), `link(...)`.

@@ -1229,6 +1229,25 @@ export class SystemApi {
     if (l) l.tone = tone ?? 'base'
     return this
   }
+
+  /**
+   * Traffic moving along a connection, drawn as dots travelling from `a` to
+   * `b` whose density is the rate (1 light, 2 steady, 3 heavy); 0 stops it.
+   * The connection takes `tone` while it carries traffic ('error' where the
+   * receiver turns requests away).
+   */
+  traffic(a: string, b: string, rate: 0 | 1 | 2 | 3, tone: Tone = 'active') {
+    const l = this.m.links[`${this.s.id}:${a}>${b}`]
+    if (!l) throw new Error(`System "${this.s.id}" has no connection ${a} > ${b}`)
+    if (rate) {
+      l.traffic = rate
+      l.tone = tone
+    } else {
+      delete l.traffic
+      l.tone = 'base'
+    }
+    return this
+  }
 }
 
 /* ----------------------------------------------------------------- filemap */

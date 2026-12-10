@@ -443,6 +443,22 @@ policy decide from there. The run is played again from zero with every
 choice so far, so it stays deterministic, and only the new events are
 emitted.
 
+**As built (P43, sim 1.2.0):** what the Design Studio needed.
+- A `curve` load: the rate at each time point with straight lines between
+  them (a daily curve, a spike), arrivals drawn as a Poisson process by
+  thinning (Lewis and Shedler); a run sends as many requests as the area
+  under the curve (checked within 5%).
+- A `flush` failure empties a cache or CDN: the next read of every key it
+  held is a miss.
+- Health checks on a balancer (`healthCheckUs`): a target that has been down
+  that long is left out until it is restored (all targets down: it tries
+  them anyway). The Studio sets it to the check interval times the failed
+  checks in a row the provider needs (`blocks.json`).
+The Studio turns a design into a sim design in `studio/design.ts` (`toSim`)
+and runs it through `simEngine().replay` only; its records are in the
+cross-browser determinism check (`tests/fixtures/engineering/studio-records.ts`,
+made by `scripts/engineering/studio-records.mjs`).
+
 **Label:** Model.
 
 ---

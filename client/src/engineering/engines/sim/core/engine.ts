@@ -28,7 +28,7 @@ import { eventLog, type EventLog } from '../../core/log.ts'
 import { simulator, type Ask, type Choice, type Design, type Failure } from './sim.ts'
 import { raft, type RaftAction, type RaftOptions } from './raft.ts'
 
-export const SIM_VERSION = '1.1.0'
+export const SIM_VERSION = '1.2.0'
 
 export type SimInputs = { kind: 'system'; design: Design; spanLimit?: number; played?: string[] } | ({ kind: 'raft' } & Omit<RaftOptions, 'seed' | 'onEvent'>)
 export type SimAction = { type: 'inject'; failure: Failure } | { type: 'raft'; action: RaftAction } | { type: 'run'; until: number; sampleEveryUs?: number } | { type: 'choose'; choice: Choice } | { type: 'auto' }

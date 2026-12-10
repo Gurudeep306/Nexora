@@ -280,6 +280,7 @@ function WireView({ w }: { w: DrawWire }) {
     <g opacity={w.opacity} data-wire={w.id}>
       <path className="nm-wire-halo" d={toD(pts)} />
       <path className="nm-wire" data-tone={w.tone} data-dashed={w.dashed || undefined} d={toD(pts)} />
+      {w.traffic && w.drawn >= 1 && <path className="nm-traffic" data-tone={w.tone} data-rate={w.traffic} d={toD(pts)} />}
       {w.directed && <path className="nm-head" data-tone={w.tone} d={headPath(tip.p, tip.a)} />}
       {w.junction && w.drawn >= 1 && <circle className="nm-head" data-tone={w.tone} cx={w.junction[0]} cy={w.junction[1]} r={3.6} />}
       {showLabel && (
