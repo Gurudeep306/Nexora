@@ -11,7 +11,7 @@
   ],
   "engines": {
     "sandbox": "1.0",
-    "browser": "1.0"
+    "browser": "1.1"
   },
   "code": [
     "code/server.js"
@@ -54,6 +54,11 @@
       "id": "explain-1",
       "kind": "explain",
       "scene": "order"
+    },
+    {
+      "id": "be-1",
+      "kind": "be-the-system",
+      "scene": "serve"
     },
     {
       "id": "ai-check",

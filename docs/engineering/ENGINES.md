@@ -187,6 +187,15 @@ wptserve's Python handlers and a page that runs scripts, so CORS and
 navigation are checked by unit tests and by the differential suite in the
 three real browsers instead.
 
+**As built (P40, browser 1.1.0):** a host can be *played* (`played: [host]`):
+no code answers it. Each request to it emits `role.ask` and waits; the
+learner's answer is the `respond` action (status, headers, body), checked as
+a real browser would (a status outside 100–599 or a header name that is not
+a token is refused, rules `http-status-range` and `http-field-name`), and
+emits `role.answer`. An action out of turn emits `role.refuse`
+(`answerFirst`, `nothingAsked`). The answers are actions in the record, so a
+role-play replays like any run (`roles/`, `tests/engineering-roles.test.js`).
+
 **Label:** Model ("how a browser works, following the standards; checked
 against Chrome, Firefox and Safari").
 
@@ -424,6 +433,15 @@ determinism check. Parts carry no default numbers: every number comes from
 the design (the Design Studio's blocks, P43, carry the cited ranges). Raft
 can leave out a rule on purpose to show what it protects. What the model
 leaves out is listed in `engines/sim/README.md`.
+
+**As built (P40, sim 1.1.0):** a balancer or a DNS part can be *played*
+(`played`): each request it gets asks the learner (`sim.ask`: where it goes,
+with each server's requests in progress; or how long the answer may be
+kept), and the run pauses until the `choose` action answers (`sim.choice`;
+a choice that is not on offer is `sim.refuse`). `auto` lets the part's own
+policy decide from there. The run is played again from zero with every
+choice so far, so it stays deterministic, and only the new events are
+emitted.
 
 **Label:** Model.
 

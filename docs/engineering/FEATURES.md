@@ -245,7 +245,9 @@ The learner plays one part of the system while the rest runs for real: the
 server (choose the status, headers and body; the Nexora Browser reacts as a
 real browser would), the DNS resolver, the load balancer, the database
 deciding which transaction waits. Role-play has strong evidence for
-protocols (`IDEAS.md` N1). Built in phase P40.
+protocols (`IDEAS.md` N1). Built in phase P40 (`client/src/engineering/roles/`):
+the server, the balancer, the DNS server and the database's scheduler; a
+lesson step plays the server with `be-the-system` and `play: 'server'`.
 
 ### 16. Famous incidents, recreated
 

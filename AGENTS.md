@@ -664,7 +664,13 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   cross-file calls, `impact` says what depends on a file, and `flow` places a
   run's calls on the map (jsrun records parameters since 1.1.0); drawn by
   Nexora Motion's `filemap` (`views/map/`, gallery `?section=map`), with a
-  public GitHub project read through `GET /api/engineering/repo` (RISKS R24).
+  public GitHub project read through `GET /api/engineering/repo` (RISKS R24),
+  and Be the system (P40, `engineering/roles/`, README there): the learner
+  plays the server (a played host in the Browser model waits for each
+  `respond`), the balancer or DNS server (sim's played parts) or the
+  database's scheduler; every answer is an action in the record, so a
+  role-play replays (a lesson step sets `play: 'server'`; gallery
+  `?section=roles`).
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in

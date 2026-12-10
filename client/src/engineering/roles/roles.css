@@ -1,0 +1,230 @@
+/*
+  Be the system panels (P40): solid boxes on the site's tokens, one primary
+  action (send, go on, run), 44 px touch targets (.el-touch), one column on
+  phones with no sideways scroll.
+*/
+.rl-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.rl-h {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.rl-say {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.rl-next {
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .rl-next {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+.rl-req {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--color-bg-app);
+}
+.rl-line {
+  overflow-wrap: anywhere;
+}
+.rl-method {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.rl-path {
+  color: var(--color-text-primary);
+}
+.rl-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.rl-facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.rl-chip {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.rl-fold summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.rl-headers-read {
+  display: grid;
+  gap: 2px;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.rl-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rl-presets [aria-pressed='true'] {
+  color: var(--color-accent-brand);
+}
+.rl-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.rl-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.rl-field legend {
+  margin-bottom: 6px;
+}
+.rl-status {
+  max-width: 8rem;
+}
+.rl-headers {
+  display: grid;
+  gap: 6px;
+}
+.rl-header {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+.rl-header input,
+.rl-body {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.rl-add {
+  justify-self: start;
+}
+.rl-body {
+  min-height: 6rem;
+}
+.rl-hints {
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--color-state-warning);
+}
+.rl-hints li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.rl-hints span {
+  color: var(--color-text-secondary);
+}
+.rl-send {
+  justify-self: start;
+}
+/* the sim and database roles */
+.rl-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rl-choice-n {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+.rl-report {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 8px;
+}
+.rl-stat {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--color-bg-app);
+}
+.rl-stat dt {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+.rl-stat dd {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.rl-sessions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .rl-sessions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.rl-session {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--color-bg-app);
+}
+.rl-script {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8125rem;
+}
+.rl-script li {
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+.rl-script li[data-state='sent'] {
+  color: var(--color-text-secondary);
+}
+.rl-script li[data-state='next'] {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.rl-wait {
+  font-size: 0.8125rem;
+  color: var(--color-state-warning);
+}
+.rl-log {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}

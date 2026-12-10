@@ -2,7 +2,7 @@
  "lesson": "02-01",
  "engines": {
   "sandbox": "1.0",
-  "browser": "1.0"
+  "browser": "1.1"
  },
  "scenes": {
   "order": [
@@ -2038,6 +2038,95 @@
     "data": {
      "url": "https://shop.example/orders",
      "method": "POST"
+    }
+   }
+  ],
+  "serve": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "nav.start",
+    "data": {
+     "url": "https://shop.example/cart",
+     "method": "GET",
+     "how": "address"
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "request.build",
+    "data": {
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": "",
+     "cookies": [],
+     "left": [],
+     "sameSite": true
+    }
+   },
+   {
+    "seq": 2,
+    "action": 1,
+    "kind": "http.send",
+    "data": {
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 3,
+    "action": 1,
+    "kind": "role.ask",
+    "data": {
+     "role": "server",
+     "host": "shop.example",
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": ""
     }
    }
   ]

@@ -8,6 +8,9 @@
     at       for a prediction: the story step it asks about; the stage stops
              just before it until the learner has answered
     host     the host the app answers on (default "shop.example")
+    play     'server' for a "Be the system" step: the learner answers the
+             host's requests instead of its code (roles/, P40); the actions
+             are then played one by one as the learner goes on
 
   A scene with no actions shows its views with nothing played yet.
 */
@@ -22,6 +25,7 @@ export interface SceneDef {
   actions?: StoryAction[]
   at?: number
   host?: string
+  play?: 'server'
 }
 
 const base = (f: string) => f.split('/').pop()!
@@ -31,7 +35,9 @@ export function sceneRecord(bundle: LessonBundle, scene: SceneDef): StoryRecord 
   const files: Record<string, string> = {}
   for (const [path, text] of Object.entries(bundle.files)) files[base(path)] = text
   const entry = base(bundle.lesson.code[0] ?? 'server.js')
-  return storyRecord({ files, entry, host: scene.host ?? 'shop.example' }, [...(scene.actions ?? [])])
+  // A played scene opens on its first action: the learner's answers and the rest follow as they go on (roles/RoleStage).
+  const actions = scene.play === 'server' ? (scene.actions ?? []).slice(0, 1) : [...(scene.actions ?? [])]
+  return storyRecord({ files, entry, host: scene.host ?? 'shop.example', ...(scene.play === 'server' ? { played: true } : {}) }, actions)
 }
 
 /** The record cut before the step a prediction asks about (the stage waits there until the answer). */

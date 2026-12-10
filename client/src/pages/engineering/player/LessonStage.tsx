@@ -4,15 +4,21 @@
   before the moment in question (the story cut there) until the learner
   commits; then the whole story plays and the stage opens on that moment.
 
+  A "Be the system" scene (play: 'server', P40) opens on its first action
+  with the request waiting; under the stage the learner builds each answer
+  and starts the browser's next move, and each is appended to the scene's
+  record, which plays again from the start (roles/ServerRole.tsx).
+
   When the engines or a view fail on this device, the stage says "This step
   couldn't run" with a retry, and the fault is reported without the
   learner's code or answers (P10, rig/report.ts).
 */
-import { Component, useEffect, useState, type ReactNode } from 'react'
+import { Component, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/sc/button'
 import type { Translator } from '@/engineering/i18n/t'
-import { BROWSER_VERSION } from '@/engineering/engines/browser/core/browser'
+import { BROWSER_VERSION, type BrowserAction } from '@/engineering/engines/browser/core/browser'
+import { ServerRole } from '@/engineering/roles/ServerRole'
 import { deviceError, reportDeviceError, VIEWS_VERSION } from '@/engineering/rig/report'
 import { Stage, type StageApi } from '@/engineering/views/Stage'
 import type { StoryRun } from '@/engineering/views/time/story'
@@ -20,6 +26,8 @@ import type { LessonBundle } from '@/engineering/lesson/content'
 import { beforeAnswer, openingStep, sceneRecord, type Player, type SceneDef } from '@/engineering/lesson/scene'
 import { StageAsk, type StageAskProps } from './StageAsk'
 import { useStageVoice } from './stageVoice'
+
+const NO_MOVES: BrowserAction[] = []
 
 /** "This step couldn't run", with a retry. */
 function Failed({ t, onRetry }: { t: Translator; onRetry: () => void }) {
@@ -57,7 +65,10 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
   const [state, setState] = useState<{ key: string; run: StoryRun | null; failed: boolean }>({ key: '', run: null, failed: false })
   // Each retry plays the scene again (a failed play is not cached, lesson/scene.ts).
   const [attempt, setAttempt] = useState(0)
-  const key = `${bundle.lesson.id}:${sceneName}:${waiting ? 'wait' : 'all'}:${attempt}`
+  // Be the system: the learner's answers and moves after the scene's opening
+  const [role, setRole] = useState<{ scene: string; more: BrowserAction[] }>({ scene: sceneName, more: [] })
+  const more = useMemo(() => (role.scene === sceneName ? role.more : NO_MOVES), [role, sceneName])
+  const key = `${bundle.lesson.id}:${sceneName}:${waiting ? 'wait' : 'all'}:${attempt}:${more.length}`
   const lessonId = bundle.lesson.id
   useEffect(() => {
     if (!scene) return
@@ -65,7 +76,8 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
     // Built inside the promise, so a scene that throws shows "couldn't run" instead of taking the page down.
     Promise.resolve()
       .then(() => {
-        const full = sceneRecord(bundle, scene)
+        const opening = sceneRecord(bundle, scene)
+        const full = more.length ? { ...opening, actions: [...opening.actions, ...more] } : opening
         return play(waiting ? beforeAnswer(full, scene) : full)
       })
       .then(
@@ -80,7 +92,7 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
     return () => {
       live = false
     }
-  }, [bundle, scene, waiting, play, key, lessonId, stepId])
+  }, [bundle, scene, waiting, play, key, lessonId, stepId, more])
 
   if (!scene) return null
   const ready = state.key === key ? state : null
@@ -107,6 +119,16 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
         onApi={setStage}
       />
       {waiting && <p className="el-stage-wait">{t('eng.ui.stage.waiting')}</p>}
+      {scene.play === 'server' && (
+        <ServerRole
+          t={t}
+          asking={run.asking ?? null}
+          answered={more.filter((a) => a.type === 'respond').length}
+          // the scene's moves not yet made (the opening made the first)
+          next={(scene.actions ?? []).filter((a): a is BrowserAction => !Array.isArray(a))[1 + more.filter((a) => a.type !== 'respond').length] ?? null}
+          onAct={(a) => setRole({ scene: sceneName, more: [...more, a] })}
+        />
+      )}
       <StageAsk t={t} lang={lang} lesson={bundle.lesson.id} stage={stage} events={run.events} files={run.files} guru={guru} title={label} />
     </ViewBoundary>
   )

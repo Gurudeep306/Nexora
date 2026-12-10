@@ -12,11 +12,14 @@
   made by scripts/engineering/map-fixture.mjs), "What breaks", the phone list
   and a public GitHub project.
 
+  P40 adds "Be the system" (RolesSection.tsx): the learner plays the server,
+  the balancer, the DNS server and the database's scheduler.
+
   P07 adds the Why chain, time travel, two worlds and the what-if knobs
   (docs/engineering/phases/P07-why-time.md); the knobs play the story again
   with the real engines in this page.
 
-  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs|map) so
+  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles) so
   it can be reviewed and photographed on its own; ?mode=light|dark shows one
   mode only (the axe pass uses it).
 */
@@ -43,6 +46,7 @@ import noResendRun from '../../../../../tests/fixtures/engineering/events/pilot-
 import slowRun from '../../../../../tests/fixtures/engineering/events/pilot-slow.json'
 import shopMapRun from '../../../../../tests/fixtures/engineering/map/shop-run.json'
 import { LoadedMap, RepoMap } from '@/engineering/views/map/LoadedMap'
+import { ServerPlay, BalancerPlay, DnsPlay, SchedulerPlay } from './RolesSection'
 import './gallery.css'
 
 interface Run {
@@ -69,7 +73,7 @@ const playHere = (record: StoryRecord): Promise<StoryRun> => playStory(record, {
 const seqOf = (r: Run, kind: string) => r.events.find((e) => e.kind === kind)?.seq ?? 0
 const stepOfSeq = (r: Run, seq: number) => Math.max(0, r.steps.findIndex((s) => seq >= s.from && seq <= s.to))
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map'] as const
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles'] as const
 /** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
 const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
@@ -336,6 +340,34 @@ function MapSection({ only }: { only: 'light' | 'dark' | null }) {
   )
 }
 
+function RolesSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const server = t('eng.ui.gallery.role-server')
+  const phone = `${server} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`
+  const lb = t('eng.ui.gallery.role-lb')
+  const dns = t('eng.ui.gallery.role-dns')
+  const db = t('eng.ui.gallery.role-db')
+  return (
+    <>
+      <Case title={server}>
+        <Modes only={only} label={server}>{(label) => <ServerPlay label={label} lang="en" layout={WIDE} />}</Modes>
+      </Case>
+      <Case title={phone} phone>
+        <Modes only={only} label={phone}>{(label) => <ServerPlay label={label} lang="pseudo" layout="phone" />}</Modes>
+      </Case>
+      <Case title={lb}>
+        <Modes only={only} label={lb}>{() => <BalancerPlay lang="en" />}</Modes>
+      </Case>
+      <Case title={dns}>
+        <Modes only={only} label={dns}>{() => <DnsPlay lang="en" />}</Modes>
+      </Case>
+      <Case title={db}>
+        <Modes only={only} label={db}>{() => <SchedulerPlay lang="en" />}</Modes>
+      </Case>
+    </>
+  )
+}
+
 export default function EngineeringGalleryPage() {
   const [params] = useSearchParams()
   const t = translator('en')
@@ -352,6 +384,7 @@ export default function EngineeringGalleryPage() {
     worlds: t('eng.ui.gallery.worlds'),
     knobs: t('eng.ui.gallery.knobs'),
     map: t('eng.ui.gallery.map'),
+    roles: t('eng.ui.gallery.roles'),
   }
   return (
     <div className="eg">
@@ -374,6 +407,7 @@ export default function EngineeringGalleryPage() {
         {section === 'worlds' && <WorldsSection only={only} />}
         {section === 'knobs' && <KnobsSection only={only} />}
         {section === 'map' && <MapSection only={only} />}
+        {section === 'roles' && <RolesSection only={only} />}
       </section>
     </div>
   )

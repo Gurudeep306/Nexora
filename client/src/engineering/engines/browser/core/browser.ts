@@ -20,6 +20,14 @@
     { type: 'back' } | { type: 'forward' }
     { type: 'fetch', url, method?, headers?, body?, credentials? }   what page code would fetch()
     { type: 'wait', ms }                            time passes (cookies expire, cache entries go stale)
+    { type: 'respond', status, headers?, body? }    the learner's answer for a host they play (P40)
+
+  Be the system (FEATURES.md 15): a host in `played` has no code behind it.
+  When the browser sends it a request, the engine records role.ask and the
+  action ends there, waiting; the learner's next action is a `respond`, which
+  is recorded as role.answer and carries the browser on exactly as a site's
+  answer would (cookies, cache, redirects). Any other action while a request
+  waits is refused (role.refuse), so the run never forks.
 */
 import type { Engine, EngineEvent, HttpRequest, HttpResponse, RunRecord, SiteHandler } from '../../../contracts.ts'
 import { eventLog, type EventLog } from '../../core/log.ts'
@@ -31,7 +39,7 @@ import { checkPreflight, corsCheck, exposedHeaders, FORBIDDEN_REQUEST_HEADERS, n
 import { boundary, entryList, multipart, readPage, select, textPlain, urlencoded, type Page } from './html.ts'
 import { originOf, parseUrl, resolveUrl, sameOrigin, sameSite, serializeUrl, hostHeader, UrlError, type Url } from './url.ts'
 
-export const BROWSER_VERSION = '1.0.0'
+export const BROWSER_VERSION = '1.1.0'
 /** 2026-01-01T00:00:00Z, the same start as jsrun's virtual clock */
 export const DEFAULT_START_MS = 1767225600000
 export const USER_AGENT = 'NexoraBrowser/1.0'
@@ -46,6 +54,7 @@ export type BrowserAction =
   | { type: 'forward' }
   | { type: 'fetch'; url: string; method?: string; headers?: [string, string][]; body?: string; credentials?: 'omit' | 'same-origin' | 'include' }
   | { type: 'wait'; ms: number }
+  | { type: 'respond'; status: number; headers?: [string, string][]; body?: string }
 
 export interface HistoryEntry {
   url: string
@@ -62,6 +71,17 @@ export interface BrowserOptions {
   sites: Record<string, SiteHandler>
   /** treat cookies without SameSite as Lax (Chrome, Edge); RFC 6265bis leaves the default to the browser */
   laxByDefault?: boolean
+  /** hosts the learner plays (Be the system): their requests wait for a `respond` action */
+  played?: string[]
+}
+
+/** The request a played host is waiting to answer. */
+export interface Asking {
+  host: string
+  method: string
+  url: string
+  headers: [string, string][]
+  body: string
 }
 
 const dec = new TextDecoder()
@@ -69,7 +89,7 @@ const enc = new TextEncoder()
 const isSafe = (m: string) => m === 'GET' || m === 'HEAD' || m === 'OPTIONS' || m === 'TRACE'
 
 export function nexoraBrowser(options: BrowserOptions): Engine & {
-  state(): { url: string | null; index: number; history: HistoryEntry[]; pending: string | null; cookies: ReturnType<CookieJar['all']>; cache: ReturnType<HttpCache['entries']>; now: number }
+  state(): { url: string | null; index: number; history: HistoryEntry[]; pending: string | null; asking: Asking | null; cookies: ReturnType<CookieJar['all']>; cache: ReturnType<HttpCache['entries']>; now: number }
 } {
   let log: EventLog = eventLog()
   let jar: CookieJar
@@ -83,6 +103,11 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
   let latencyMs = 20
   let actionNo = 0
   let record: RunRecord | null = null
+  const played = new Set(options.played ?? [])
+  // Be the system: the request waiting for the learner, the action still under way, and who to wake when it pauses
+  let asking: (Asking & { resolve: (r: HttpResponse) => void }) | null = null
+  let flight: Promise<void> | null = null
+  let wake: (() => void) | null = null
 
   const now = () => DEFAULT_START_MS + Math.floor(tUs / 1000)
   const tick = (ms: number) => {
@@ -104,6 +129,68 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
     tUs = 0
     latencyMs = typeof r.knobs.latencyMs === 'number' ? r.knobs.latencyMs : 20
     actionNo = 0
+    asking = null
+    flight = null
+    wake = null
+  }
+
+  /** a played host: record the question, pause the action, and go on with the learner's answer */
+  function learner(host: string, req: HttpRequest): Promise<HttpResponse> {
+    const q: Asking = { host, method: req.method, url: req.url, headers: req.headers, body: dec.decode(req.body) }
+    emit('role.ask', { role: 'server', ...q })
+    return new Promise((resolve) => {
+      asking = { ...q, resolve }
+      wake?.()
+    })
+  }
+
+  /** run one action until it is done or a played host is waiting for the learner */
+  function drive(a: BrowserAction): Promise<void> {
+    if (a.type === 'respond') {
+      if (!asking) {
+        emit('role.refuse', { action: a.type, reason: 'nothingAsked' })
+        return Promise.resolve()
+      }
+      const status = Number.isInteger(a.status) && a.status >= 100 && a.status <= 599 ? a.status : 0
+      if (!status) {
+        emit('role.refuse', { action: a.type, reason: 'badStatus', status: a.status }, 'http-status-range')
+        return Promise.resolve()
+      }
+      const headers = a.headers ?? []
+      const badName = headers.find(([n]) => !/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(n))
+      if (badName) {
+        emit('role.refuse', { action: a.type, reason: 'badHeader', name: badName[0] }, 'http-field-name')
+        return Promise.resolve()
+      }
+      const body = a.body ?? ''
+      const w = asking
+      asking = null
+      emit('role.answer', { role: 'server', host: w.host, url: w.url, status, headers, body })
+      const done = new Promise<void>((res, rej) => {
+        wake = res
+        flight?.then(res, rej)
+      })
+      w.resolve({ status, headers, body: enc.encode(body) })
+      return done
+    }
+    if (asking) {
+      emit('role.refuse', { action: a.type, reason: 'answerFirst', url: asking.url })
+      return Promise.resolve()
+    }
+    // `wake` is set before the action starts: a played host can be reached before its first await
+    let res!: () => void
+    let rej!: (e: unknown) => void
+    const paused = new Promise<void>((y, n) => {
+      res = y
+      rej = n
+    })
+    wake = res
+    const f = act(a).finally(() => {
+      if (flight === f) flight = null
+    })
+    flight = f
+    f.then(res, rej)
+    return paused
   }
 
   // ------------------------------------------------------------ the network
@@ -112,11 +199,12 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
   async function network(req: HttpRequest): Promise<HttpResponse> {
     const host = parseUrl(req.url).host
     const site = options.sites[host]
+    const byLearner = played.has(host)
     emit('http.send', { method: req.method, url: req.url, headers: req.headers, body: dec.decode(req.body) })
     tick(latencyMs / 2)
-    const res: HttpResponse = site ? await site(req) : { status: 502, headers: [['Content-Type', 'text/plain']], body: enc.encode(`no site at ${host}`) }
+    const res: HttpResponse = byLearner ? await learner(host, req) : site ? await site(req) : { status: 502, headers: [['Content-Type', 'text/plain']], body: enc.encode(`no site at ${host}`) }
     tick(latencyMs / 2)
-    emit('http.receive', { status: res.status, url: req.url, headers: res.headers, body: dec.decode(res.body), site: Boolean(site) })
+    emit('http.receive', { status: res.status, url: req.url, headers: res.headers, body: dec.decode(res.body), site: Boolean(site) || byLearner, ...(byLearner ? { by: 'learner' } : {}) })
     return res
   }
 
@@ -397,7 +485,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
       for (const a of r.actions) {
         actionNo += 1
         log.beginAction(actionNo)
-        await act(a as BrowserAction)
+        await drive(a as BrowserAction)
       }
     },
     async act(a: unknown): Promise<EngineEvent[]> {
@@ -406,7 +494,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
       actionNo += 1
       log.beginAction(actionNo)
       record.actions.push(a)
-      await act(a as BrowserAction)
+      await drive(a as BrowserAction)
       return log.since(from)
     },
     events: () => log.events(),
@@ -424,6 +512,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
         index,
         history: history.map((h) => ({ ...h })),
         pending,
+        asking: asking ? { host: asking.host, method: asking.method, url: asking.url, headers: asking.headers, body: asking.body } : null,
         cookies: jar ? jar.all(now()) : [],
         cache: cache ? cache.entries() : [],
         now: now(),
@@ -456,6 +545,7 @@ export const NexoraBrowser = {
       forward: () => run({ type: 'forward' }),
       fetch: (url: string, init: Omit<Extract<BrowserAction, { type: 'fetch' }>, 'type' | 'url'> = {}) => run({ type: 'fetch', url, ...init }),
       wait: (ms: number) => run({ type: 'wait', ms }),
+      respond: (status: number, headers: [string, string][] = [], body = '') => run({ type: 'respond', status, headers, body }),
       state: () => engine.state(),
       events: () => engine.events(),
     }
