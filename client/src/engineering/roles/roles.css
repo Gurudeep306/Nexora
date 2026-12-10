@@ -92,7 +92,10 @@
   gap: 6px;
 }
 .rl-presets [aria-pressed='true'] {
-  color: var(--color-accent-brand);
+  /* chosen: a quiet accent fill, the text stays the page's ink (contrast) */
+  background-color: color-mix(in oklch, var(--color-accent-brand) 16%, var(--ui-secondary));
+  color: var(--color-text-primary);
+  font-weight: 600;
 }
 .rl-form {
   display: grid;
@@ -158,7 +161,7 @@
 }
 .rl-choice-n {
   font-size: 0.8125rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 .rl-report {
   display: grid;

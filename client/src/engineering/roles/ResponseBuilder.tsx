@@ -32,10 +32,10 @@ export function ResponseBuilder({ t, asking, onSend }: { t: Translator; asking: 
   const setHeader = (i: number, k: 0 | 1, v: string) => set({ headers: draft.headers.map((h, j) => (j === i ? ((k === 0 ? [v, h[1]] : [h[0], v]) as [string, string]) : h)) })
 
   return (
-    <section className="rl-panel" aria-labelledby={`${id}-h`}>
-      <h3 id={`${id}-h`} className="rl-h">
+    <div className="rl-panel" role="group" aria-labelledby={`${id}-h`}>
+      <p id={`${id}-h`} className="rl-h">
         {t('eng.ui.role.server.waiting')}
-      </h3>
+      </p>
       <div className="rl-req">
         <p className="rl-line">
           <code className="rl-method">{req.method}</code> <code className="rl-path">{req.path}</code>
@@ -144,6 +144,6 @@ export function ResponseBuilder({ t, asking, onSend }: { t: Translator; asking: 
         <Send className="size-4" aria-hidden="true" />
         {t('eng.ui.role.server.send', { status: Number.isFinite(draft.status) ? draft.status : '?' })}
       </Button>
-    </section>
+    </div>
   )
 }
