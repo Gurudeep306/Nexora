@@ -109,6 +109,8 @@ export interface Design {
 interface RawClass extends Omit<DesignClass, 'id'> {
   /** class names each member mentions: field types, parameter and return types, `new X`, locals, static calls */
   refs: { name: string; kind: 'has' | 'uses'; via: string; line: number; many?: boolean; file?: string }[]
+  /** fields found only by assignment (`this.x = …`, `self.x = …`): a parent's field when a parent declares one */
+  assigned?: string[]
   /** C++ method bodies written in another file (`int Lot::leave(…) { … }` in lot.cpp): joined to their class by name */
   elsewhere?: true
 }
@@ -432,6 +434,7 @@ function jsClass(path: string, lang: MapLanguage, n: SyntaxNode, name: string, k
       const fromParam = value?.type === 'identifier' ? typed.get(value.text) : undefined
       const made = fromParam ? typeNames(fromParam) : value?.type === 'new_expression' ? madeOf(value) : value ? enumValue(value) : { names: [], many: false }
       const many = made.many || value?.type === 'array'
+      if (!declared.has(nm)) (c.assigned ??= []).push(nm)
       if (!declared.has(nm)) addField({ name: nm, type: fromParam ? fromParam.text.replace(/^:\s*/, '') : value ? inferredType(value) : null, line: line(x), visibility: nm.startsWith('#') ? 'private' : 'public', ...(many ? { many: true } : {}) })
       for (const t of made.names) ref(nm)(t, 'has', line(x), many)
     }
@@ -524,6 +527,7 @@ function readPyClasses(path: string, root: SyntaxNode): RawClass[] {
         const t = typeNames(typeNode)
         const made = right?.type === 'call' && field(right, 'function')?.type === 'identifier' && /^[A-Z]/.test(field(right, 'function')!.text) ? field(right, 'function')!.text : null
         const many = t.many || right?.type === 'list' || right?.type === 'dictionary' || right?.type === 'set' || right?.type === 'list_comprehension'
+        ;(c.assigned ??= []).push(nm)
         c.fields.push({ name: nm, type: typeNode?.text.replace(/^:\s*/, '') ?? null, line: line(x), visibility: vis(nm), ...(many ? { many: true } : {}) })
         for (const tn of t.names) ref(nm)(tn, 'has', line(x), many)
         if (made) ref(nm)(made, 'has', line(x))
@@ -882,6 +886,25 @@ export function joinDesign(all: RawClass[], files: readonly MapFile[]): Design {
     const imp = imported.get(from.file)
     return cands.find((c) => imp?.has(c.file)) ?? null
   }
+  // a field only assigned in a subclass (`this.height = w` in Square) is its parent's, not a new one
+  const ancestorFields = (c: RawClass, seenBases = new Set<RawClass>()): Set<string> => {
+    const out = new Set<string>()
+    for (const b of c.bases) {
+      const p = resolve(c, b)
+      if (!p || p === c || seenBases.has(p)) continue
+      seenBases.add(p)
+      for (const f of p.fields) if (!p.assigned?.includes(f.name) || !ancestorFields(p, new Set(seenBases)).has(f.name)) out.add(f.name)
+      for (const f of ancestorFields(p, seenBases)) out.add(f)
+    }
+    return out
+  }
+  const inherited = new Map<RawClass, Set<string>>()
+  for (const c of raw) if (c.assigned?.length) inherited.set(c, new Set(c.assigned.filter((f) => ancestorFields(c).has(f))))
+  for (const [c, names] of inherited) {
+    if (!names.size) continue
+    c.fields = c.fields.filter((f) => !names.has(f.name))
+    c.refs = c.refs.filter((r) => !(r.kind === 'has' && names.has(r.via)))
+  }
   const relations: DesignRelation[] = []
   const seen = new Set<string>()
   const add = (r: DesignRelation) => {
@@ -915,7 +938,7 @@ export function joinDesign(all: RawClass[], files: readonly MapFile[]): Design {
       }
     }
   const classes: DesignClass[] = raw.map((c) => {
-    const { refs: _refs, ...rest } = c
+    const { refs: _refs, assigned: _assigned, ...rest } = c
     return { id: ids.get(c)!, ...rest }
   })
   classes.sort((a, b) => byCode(a.id, b.id))

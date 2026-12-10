@@ -1068,5 +1068,20 @@
   "eng.ui.design.doc.review": "Review",
   "eng.ui.design.doc.sources": "Sources",
   "eng.ui.design.run.stale": "The design changed since the last run. Run it again to see its results.",
-  "eng.ui.design.problem.bad-pattern": "Choose a traffic pattern: steady, a daily curve or a spike."
+  "eng.ui.design.problem.bad-pattern": "Choose a traffic pattern: steady, a daily curve or a spike.",
+  "eng.ui.code-design.check.too-many-jobs.title": "{cls} does {jobs, plural, one {# job} other {# separate jobs}}",
+  "eng.ui.code-design.check.too-many-jobs.why": "Its methods fall into groups that share no data and never call each other. Each group changes for its own reason, so a change for one caller risks the others.",
+  "eng.ui.code-design.check.too-many-jobs.fix": "Move each group, with its fields, into a class of its own, and let the callers that use that group hold the new class.",
+  "eng.ui.code-design.check.cycle.title": "{loop} depend on each other in a loop",
+  "eng.ui.code-design.check.cycle.why": "None of these {count, plural, one {# class} other {# classes}} can be changed, tested or reused without the others.",
+  "eng.ui.code-design.check.cycle.fix": "Break one link: let one side depend on an interface, or pass it only the value it needs.",
+  "eng.ui.code-design.check.hub-churn.title": "{users, plural, one {# class depends} other {# classes depend}} on {cls}, and its file changed {changes, plural, one {# time} other {# times}}",
+  "eng.ui.code-design.check.hub-churn.why": "Every change to {cls} can break everything that depends on it, and it keeps changing.",
+  "eng.ui.code-design.check.hub-churn.fix": "Put a small, stable interface in front of it, or split off the part that keeps changing.",
+  "eng.ui.code-design.check.broken-promise.title": "{how, select, refuses {{cls}.{method} refuses what {parent}.{method} promised} writes {{cls}.{method} also changes {field}, which {parent}.{method} leaves alone} other {{cls}.{method} breaks the promise of {parent}.{method}}}",
+  "eng.ui.code-design.check.broken-promise.why": "Code written for a {parent} gets a surprise when it is handed a {cls}.",
+  "eng.ui.code-design.check.broken-promise.fix": "Do not make it a subclass: give both a smaller shared interface, or let one hold the other.",
+  "eng.ui.code-design.check.long-chain.title": "{cls}.{method} reaches through other objects: {chain}",
+  "eng.ui.code-design.check.long-chain.why": "It depends on how objects it was never given are built inside, so a change far away breaks it.",
+  "eng.ui.code-design.check.long-chain.fix": "Ask the object you hold for what you need, with a method on it, instead of reaching through it."
 }
