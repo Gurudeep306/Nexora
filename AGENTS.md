@@ -678,7 +678,16 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   15-rule review, and export to a design document or the Module 14 spec;
   the canvas is Nexora Motion's system kind laid out by ELK in a worker,
   with traffic as moving dots (`traffic`). After a change that alters a
-  run, rebuild `node scripts/engineering/studio-records.mjs`.
+  run, rebuild `node scripts/engineering/studio-records.mjs`. And the code
+  design view (P44, `views/CodeDesignView.tsx`, `views/SequenceView.tsx`,
+  gallery `?section=design`): a project's classes read from its code in six
+  languages (`ProjectMap.design()`), drawn by Nexora Motion's `classes` kind
+  (class and object cards, UML ends, ELK layout); jsrun 1.2.0 records
+  learner objects, fields and simulated threads (`nexora:threads`, races
+  found by field versions), so the classes come alive and a sequence writes
+  itself; five design checks (`design/smells.ts`) and the change footprint;
+  a Studio server block carries its code and opens it as its classes. After
+  a jsrun change, rebuild `node scripts/engineering/design-fixture.mjs`.
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in

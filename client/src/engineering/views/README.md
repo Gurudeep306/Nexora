@@ -36,6 +36,8 @@ engines ──events──► merge.ts (one numbered list, per-action steps)
 | `why/` | P07. `chain.ts`: an event's causes walked back to a line, a sourced rule or the learner's action; `WhyPanel.tsx`: the panel beside the stage (a sheet on phones) |
 | `time/` | P07. `story.ts`: a story as a `RunRecord` played on the real Browser model and Sandbox; `Scrubber.tsx`: the time scrubber; `worlds.ts` + `TwoWorlds.tsx`: two runs lined up, first difference marked |
 | `knobs/` | P07. `knobs.ts`: knob definitions (the Browser model's `latencyMs`, `laxByDefault`); `KnobLab.tsx`: turn a knob, the story plays again, compare with the first run |
+| `CodeDesignView.tsx`, `design/` | P44. The code design view (Nexora Motion's `classes` kind): Classes (a project's class cards and their four relationships, laid out by ELK; a design check lights what it names), Running (objects appear beside their class with live field values, the latest call drawn between object cards, a lost update marked on its field and in words), Change (a requirement's footprint before and after). `design/scene.ts` builds the frames; `design/LoadedDesign.tsx` reads files in the browser first; on a phone the picture keeps readable text and scrolls inside its box, following what each step lights |
+| `SequenceView.tsx`, `design/sequence.ts` | P44. The same run as a sequence: each message (new, call, return) written as it happens between objects, and, when the program has threads, a lane per thread on a timeline with the running one lit |
 
 The parts (server, cache, database…) are drawn by Nexora Motion itself:
 `client/src/motion/parts.tsx`, used as the `part` block shape and by
@@ -45,7 +47,7 @@ The parts (server, cache, database…) are drawn by Nexora Motion itself:
 
 `/engineering-gallery` (staff only): every view, part and diagram in every
 state, light and dark side by side, at phone width and in the
-pseudo-language. `?section=stage|states|parts|diagrams|why|time|worlds|knobs`, `&mode=light|dark`.
+pseudo-language. `?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design`, `&mode=light|dark`.
 It draws the recorded runs in `tests/fixtures/engineering/events/`.
 
 ## Check it
@@ -54,6 +56,8 @@ It draws the recorded runs in `tests/fixtures/engineering/events/`.
 node --test tests/nexora-motion-engineering.test.js     # geometry, labels, unit tests
 node --test tests/engineering-why.test.js               # Why chains, scrub = run, two worlds, knobs
 node scripts/engineering/views-fixtures.mjs --check     # fixture runs up to date
+node --test tests/engineering-code-design-view.test.js  # P44: class, object and sequence pictures
+node scripts/engineering/design-fixture.mjs --check    # P44: the gallery's stored runs
 node scripts/engineering/gallery-check.cjs              # axe light/dark, 1280/360 px, keyboard
 ```
 

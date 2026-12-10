@@ -45,6 +45,22 @@ files ──► core/read.ts (tree-sitter) ──► StaticMap ──► Project
    `adapters/tar.ts`), keeps only source files outside installed or built
    folders (at most 400, each at most 256 KB), and reads them here.
 
+7. **Design** (`core/design.ts`, `ProjectMap.design()`, P44). From the same
+   trees, in JavaScript, TypeScript, TSX, Python, Java and C++ (each with its
+   own small reader, the same shapes out): classes, interfaces, enums,
+   records and structs; fields and methods with visibility, types and lines;
+   and the four relationships (extends, implements, has, uses), each with the
+   line it came from. Without types, a field's class is read from what it is
+   given (`this.engine = new Engine()`). A field only assigned in a subclass
+   that an ancestor already declares stays the ancestor's (`assigned` while
+   joining, dropped from the output), so a `Square` that sets `width` does
+   not get a `width` of its own. What each method touches (fields read and
+   written, calls, chains through other objects, a body that only throws) is
+   kept for the design checks (`design/smells.ts`). Classes from libraries
+   (List, Map, `std::vector`) are not drawn; they only mark a field as
+   holding many. Drawn by `views/CodeDesignView.tsx` (Nexora Motion's
+   `classes` kind).
+
 The view is `views/map/` (Nexora Motion's `filemap`: bands, solid file boxes,
 quiet import lines, the live path in the accent; the file card, "What breaks
 if I change this?", and the phone list). The gallery shows it at

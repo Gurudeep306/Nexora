@@ -1065,6 +1065,22 @@ C++ and Python projects are drawn from their code but not run in the
 browser; the view says so. Running them live would need a different engine
 per language, which is out of scope until the course is complete.
 
+**As built (P44, 2026-12).** The design reader covers JavaScript,
+TypeScript, TSX, Python, Java and C++, and the parking lot fixture gives the
+same classes and relationships in all of them
+(`tests/engineering-code-design-static.test.js`). Honest limits, said in the
+view or its README:
+- Only JavaScript and TypeScript run; the other languages are drawn, not run.
+- In threads mode, callbacks passed to built-ins (`map`, `forEach`, a sort
+  comparator) run to their end without switching threads.
+- The Running picture draws at most three objects per class; the "Objects
+  now" panel lists them all.
+- A field holding an array, map or plain object that changes in place is
+  compared again when a method on its object returns, so a change made
+  from outside a method shows at the next method's end.
+- Design checks are rules of thumb with their sources (LCOM4, Martin,
+  Liskov, Demeter, Tarjan, Tornhill's hotspots), never a grade.
+
 ## R46. Labs judged in the learner's browser can be faked — settled
 
 **Risk.** Labs (`UNIVERSITY.md` §4) and checked problems run the learner's
