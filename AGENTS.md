@@ -628,6 +628,13 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   lessons. The blueprint, defaults and phases are in `docs/voice/BLUEPRINT.md`,
   with the research in `docs/voice/research/`. Training data must not come
   from closed models' outputs (their terms forbid it).
+- **Programming languages course (being written):** `/learn/languages`, one
+  course for C, C++, Java, Python, JavaScript, Go and Rust (spec
+  `docs/languages/README.md`, order and status `docs/languages/CURRICULUM.md`,
+  41 topics in `curriculum.ts`). Every lab is compiled, run and compared byte
+  for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
+  course labs"; a lab that compiles with warnings fails). Written so far:
+  `pl-variables`. One topic per pull request.
 - **AI courses (planned, not built):** the plan, agent rules, notation, the
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows

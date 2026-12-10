@@ -30,6 +30,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     line: 'Courses where every idea is animated step by step.',
     items: [
       { id: 'dsa', name: 'DSA course', what: 'Chapters with animations, proofs and problems with editorials in five languages.', where: 'Courses → Data Structures & Algorithms', to: '/courses/dsa', icon: 'learn', tags: 'arrays graphs trees dp' },
+      { id: 'languages', name: 'Programming languages', what: 'One course for C, C++, Java, Python, JavaScript, Go and Rust: pick your language and every example runs in it.', where: 'Learn → Programming languages', to: '/learn/languages', icon: 'learn', tags: 'c cpp java python javascript go rust syntax variables' },
       { id: 'subjects', name: 'CS subjects', what: 'Lessons for every subject, with a map of its chapters, a plan and a leaderboard.', where: 'Courses → pick a subject', to: '/courses', icon: 'book' },
       { id: 'ai-courses', name: 'AI courses', what: 'From school maths to how big models are built.', where: 'Courses → AI courses', to: '/learn/ai-courses', icon: 'brain' },
       { id: 'engineering', name: 'Nexora Engineering', what: 'How software works end to end: a request through the browser, the network, the server and the database, run live as you read. Coming soon.', where: 'Courses → Nexora Engineering', to: '/engineering', icon: 'route', tags: 'software engineering http web server database system design' },

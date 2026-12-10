@@ -160,6 +160,31 @@ jobs:
       - name: Run content/gate-notes/_checks
         run: python3 scripts/gate-notes/run_checks.py
 
+  languages:
+    name: Languages course labs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: npm ci --prefix client --no-audit --no-fund
+      # gcc, g++ and Rust are on the image's PATH; Java 21 and Go sit in its
+      # tool cache, so put them first on PATH (newest Go the image has).
+      - name: Toolchains (from the runner image)
+        run: |
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          go_root=$(env | grep -E '^GOROOT_1_[0-9]+_X64=' | sort -t_ -k3 -n | tail -1 | cut -d= -f2)
+          if [ -n "$go_root" ]; then echo "$go_root/bin" >> "$GITHUB_PATH"; fi
+      - name: Every lab compiles, runs and prints what the lesson says
+        run: node scripts/languages/verify.mjs
+
   client:
     name: Client build
     runs-on: ubuntu-24.04

@@ -1,13 +1,16 @@
 import type { SyllabusEntry, Topic, TopicMeta } from '../../types'
 import type { PlLang } from './langs'
 import { PL_CURRICULUM, type PlTopicInfo, type PlUnit } from './curriculum'
+import plVariablesMeta from './pl-variables/meta'
 
 /**
  * The Programming Languages course (docs/languages/README.md): every topic of
  * curriculum.ts in teaching order. Written topics lazy-load their pages; the
  * rest are listed and marked "being written", so the whole course is visible.
  */
-const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: Topic }> }> = {}
+const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: Topic }> }> = {
+  'pl-variables': { meta: plVariablesMeta, load: () => import('./pl-variables') },
+}
 
 const INFO = new Map<string, { info: PlTopicInfo; unit: PlUnit; unitNo: number; topicNo: number }>()
 PL_CURRICULUM.forEach((u, i) => u.topics.forEach((t, k) => INFO.set(t.id, { info: t, unit: u, unitNo: i + 1, topicNo: k + 1 })))
