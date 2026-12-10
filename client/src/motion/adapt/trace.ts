@@ -87,7 +87,7 @@ function array(c: Ctx, s: Extract<TStructure, { kind: 'array' }>): MStructure {
     c.links[id] = { id, from, to, directed: true, label: a.label, tone: a.role ? tone(a.role) : 'active' }
   })
   const ranges: Region[] = (s.ranges ?? []).map((r, k) => ({ id: `${s.id}~r${r.label ?? k}`, r0: 0, r1: 0, c0: r.from, c1: r.to, tone: tone(r.role), label: r.label }))
-  return { id: s.id, kind: 'array', title: s.label, order, ranges }
+  return { id: s.id, kind: 'array', title: s.label, order, ranges, dense: s.dense }
 }
 
 function seq(c: Ctx, s: Extract<TStructure, { kind: 'stack' | 'queue' }>): MStructure {
