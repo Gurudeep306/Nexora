@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><body><script type=module>
+const tool = new URLSearchParams(location.search).get('t')
+const src = await (await fetch('sample.ts')).text(), big = await (await fetch('big.ts')).text()
+const t0 = performance.now()
+let T
+if (tool === 'esbuild') { const e = await import('./esbuild-browser.js'); await e.initialize({ wasmURL: './esbuild.wasm' }); T = async (s) => (await e.transform(s, { loader: 'ts' })).code }
+else { await import('./' + tool + '.js'); const f = window.T; T = async (s) => f(s) }
+const ready = performance.now() - t0
+const t1 = performance.now(); await T(src); const first = performance.now() - t1
+let t2 = performance.now(); for (let i = 0; i < 20; i++) await T(src); const small = (performance.now() - t2) / 20
+t2 = performance.now(); for (let i = 0; i < 5; i++) await T(big); const large = (performance.now() - t2) / 5
+window.R = { ready, first, small, large }
+</script>
