@@ -169,7 +169,7 @@ For each module, in curriculum order:
 | [P37](P37-discovery-and-errata.md) | Discovery and mistakes: share pages, embeds, public concept pages, "Report a mistake" | P08, P30 | not started | — |
 | [P38](P38-xray-website.md) | X-ray any website | P29, P37 | not started | — |
 | [P39](P39-launch-readiness.md) | Launch readiness: hosting, capacity, rehearsal | P29, P30 | not started | — |
-| [P40](P40-be-the-system.md) | Be the system: the learner plays a part | P04, P05, P06 | done | [Gurudeep306/Nexora#PRNUM](https://github.com/Gurudeep306/Nexora/pull/PRNUM) |
+| [P40](P40-be-the-system.md) | Be the system: the learner plays a part | P04, P05, P06 | done | [Gurudeep306/Nexora#376](https://github.com/Gurudeep306/Nexora/pull/376) |
 | [P41](P41-next-best-step.md) | Your next best step: the adaptive path | P15, P33 | not started | — |
 | [P42](P42-module-15-from-zero.md) | Module 15: start from zero (studied first) | P12, P03, P06, P28 | not started | — |
 | [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | not started | — |
