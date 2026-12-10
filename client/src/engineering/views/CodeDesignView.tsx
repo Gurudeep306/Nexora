@@ -31,6 +31,9 @@ import { rangeOf, shownValue, type StepRange } from './run.ts'
 import './views.css'
 import './design/design.css'
 
+/** On a phone the picture is drawn at least this wide (readable text) and scrolls inside its box. */
+const PHONE_MIN = 720
+
 export type DesignMode = 'classes' | 'running' | 'change'
 
 export interface CodeDesignViewProps {
@@ -162,29 +165,42 @@ export function CodeDesignView({ design, lang, label, layout = 'wide', events, s
   const words = useMemo(() => designLines(shownDesign, t), [shownDesign, t])
   const ring = obj !== null ? objectBlock(obj) : cls ? classBlock(cls) : null
 
-  // A tall picture scrolls inside its box: bring what this step lights into view (the box only, never the page).
+  // A big picture scrolls inside its box (never the page): it opens centred, then each step brings what it lights into view.
   const scrollRef = useRef<HTMLDivElement | null>(null)
+  const centred = useRef(false)
   useEffect(() => {
     const box = scrollRef.current
     const frame = shown.frames[index]
     if (!box || !frame) return
     const lit = Object.values(frame.blocks).filter((b) => b.tone !== 'base' || b.fields.some((f) => f.tone && f.tone !== 'base'))
-    if (!lit.length) return
     const id = window.setTimeout(() => {
+      const smooth = centred.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!centred.current) {
+        box.scrollLeft = Math.max(0, (box.scrollWidth - box.clientWidth) / 2)
+        centred.current = true
+      }
+      if (!lit.length) return
       const outer = box.getBoundingClientRect()
-      let top = Infinity
-      let bottom = -Infinity
+      const r = { top: Infinity, bottom: -Infinity, left: Infinity, right: -Infinity }
       for (const b of lit) {
         const el = box.querySelector(`[data-id="${CSS.escape(b.id)}"]`)
         if (!el) continue
-        const r = el.getBoundingClientRect()
-        top = Math.min(top, r.top)
-        bottom = Math.max(bottom, r.bottom)
+        const q = el.getBoundingClientRect()
+        r.top = Math.min(r.top, q.top)
+        r.bottom = Math.max(r.bottom, q.bottom)
+        r.left = Math.min(r.left, q.left)
+        r.right = Math.max(r.right, q.right)
       }
-      if (top === Infinity || (top >= outer.top && bottom <= outer.bottom)) return
-      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const want = bottom > outer.bottom ? box.scrollTop + (bottom - outer.bottom) + 16 : box.scrollTop - (outer.top - top) - 16
-      box.scrollTo({ top: Math.max(0, want), behavior: smooth ? 'smooth' : 'auto' })
+      if (r.top === Infinity) return
+      // per axis: already in view stays; too big or before the box shows its start; past the box shows its end
+      const along = (lo: number, hi: number, from: number, to: number, at: number) => {
+        if (lo >= from && hi <= to) return at
+        if (lo < from || hi - lo > to - from - 32) return at + (lo - from) - 16
+        return at + (hi - to) + 16
+      }
+      const top = along(r.top, r.bottom, outer.top, outer.bottom, box.scrollTop)
+      const left = along(r.left, r.right, outer.left, outer.right, box.scrollLeft)
+      if (top !== box.scrollTop || left !== box.scrollLeft) box.scrollTo({ top: Math.max(0, top), left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' })
     }, 60)
     return () => window.clearTimeout(id)
   }, [shown, index])
@@ -289,10 +305,11 @@ export function CodeDesignView({ design, lang, label, layout = 'wide', events, s
     </div>
   )
 
+  const phone = layout === 'phone'
   const picture = (
     <div className="ev-stage cd-stage">
       <div className="cd-scroll" ref={scrollRef} tabIndex={0} role="group" aria-label={t('eng.ui.code-design.picture')}>
-        <MotionStage frames={shown.frames} index={index} label={`${t('eng.ui.view.design')}: ${shown.titles[index] ?? ''}`} selected={ring} onPick={pick} />
+        <MotionStage frames={shown.frames} index={index} minWidth={phone ? PHONE_MIN : undefined} label={`${t('eng.ui.view.design')}: ${shown.titles[index] ?? ''}`} selected={ring} onPick={pick} />
       </div>
       {bar}
       <p className="ev-title cd-title" aria-live="polite">{shown.titles[index]}</p>
