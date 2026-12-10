@@ -222,7 +222,7 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 | `POST /api/engineering/lessons/:id/drill` | `{ drill, answer }` (an Explain-back answer in the learner's own words, typed or spoken; at most 4,000 characters) | `{ ok }`; the model answer is shown after |
 | `POST /api/engineering/lessons/:id/complete` | — | `{ ok }`, or 409 `{ missing }` until earned: a prediction for every `predict` step, an answer for every `ai-check` step, the check answered (any score) and at least one drill answer (`LESSON-SPEC.md` §2). Marked once, at the current lesson version |
 | `POST /api/engineering/placement/:module` | `{ answers }` | `{ passed, correct, total, reasons }`; passing gives the module's lessons their expert form (`LESSON-SPEC.md` §2). Recorded every time; the best stands |
-| `POST /api/engineering/ask` | the snapshot (C8) | `{ answer }` |
+| `POST /api/engineering/ask` | the snapshot (C8) | `{ answer, left }` (`left`: questions left in today's fair share), or `{ notice, left? }` with a message id (`eng.ui.ask.*`) when the question is off topic, the answer would give away a step's answer (Leak Guard) or no free model answered; 400 `{ error }` for a bad snapshot; 429 `{ error, limit }` once the daily share is used. Never names the model |
 | `GET /api/engineering/me/export` | — | all my learning data as JSON |
 | `DELETE /api/engineering/me` | — | deletes all my learning data |
 | `POST /api/engineering/labs/:module/submit` | `{ files }` (path → text, the learner's lab work) | `{ state: "queued" }` (202); 409 while one of mine is queued or running; 400 for an unknown module or files over the lab's limits |
@@ -253,7 +253,7 @@ answers, score, at)`, `eng_ai_checks (user_id, lesson_id, step, answer,
 correct, at)`, `eng_drills (user_id, lesson_id, drill, answer, at)`,
 `eng_placement (user_id, module, answers, score, passed, at)`, `eng_labs (user_id, module, version, seed, state,
 score, report, at)`, `eng_deeper (user_id, lesson_id, problem, answer,
-correct, at)`.
+correct, at)`, `eng_ask (user_id, day, n)` (questions asked per day, a count only: the questions themselves are never stored).
 
 ## C8. The "Ask about this" snapshot
 

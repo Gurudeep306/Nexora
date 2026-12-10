@@ -299,9 +299,10 @@ export interface PlacementAnswer {
   total: number
   reasons: Record<string, Reason>
 }
-export interface AskAnswer {
-  answer: string
-}
+/** POST /api/engineering/ask: an answer, or a notice (an eng.ui.ask.* message id); `left` is the questions left today. */
+export type AskAnswer =
+  | { answer: string; left: number }
+  | { notice: string; left?: number }
 
 /** POST /api/engineering/labs/:module/submit: the learner's lab work, path → text. */
 export interface LabSubmitBody {
