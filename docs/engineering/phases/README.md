@@ -140,7 +140,7 @@ For each module, in curriculum order:
 | [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06, P28 | done | [Gurudeep306/Nexora#366](https://github.com/Gurudeep306/Nexora/pull/366) |
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | done | [Gurudeep306/Nexora#368](https://github.com/Gurudeep306/Nexora/pull/368) |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | done | [Gurudeep306/Nexora#371](https://github.com/Gurudeep306/Nexora/pull/371) |
-| [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |
+| [P11](P11-project-map.md) | The Project map | P02, P06 | done | [Gurudeep306/Nexora#PRNUM](https://github.com/Gurudeep306/Nexora/pull/PRNUM) |
 | [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | not started | — |
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12, P42 | not started | — |
 | [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29, P11 | not started | — |

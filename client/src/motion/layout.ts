@@ -50,6 +50,8 @@ export interface Mark extends Caption {
   /** Ordinary reading text rather than mono (a message label, a set name). */
   sans?: boolean
   tone?: Tone
+  /** Connectors keep off it (a band's name): the router treats it as an obstacle. */
+  clear?: boolean
 }
 
 /** A drawn line that is not a connector between blocks: an axis, a tick, a lifeline, a message. */
@@ -112,6 +114,8 @@ export interface FrameLayout {
   starts: { id: string; from: [number, number]; to: [number, number] }[]
   lines: Line[]
   shapes: Shape[]
+  /** Areas connectors keep off (marks with `clear`), for `routeWires`. */
+  clear: Rect[]
   /** Everything drawn, for the camera. */
   bounds: Rect
   /** Which layout was chosen. */
@@ -1165,7 +1169,7 @@ const filemap: Builder = (s, f, m, width) => {
   const pad = 12
   const gapX = 40
   const gapY = 30
-  const head = 32
+  const head = 50
   const bandGap = 30
   const out: Placed[] = []
   const trays: Tray[] = []
@@ -1193,7 +1197,7 @@ const filemap: Builder = (s, f, m, width) => {
     const bandH = rowY + rowH + pad - y
     W = Math.max(W, textWidth(layer.label, 12.5, false, 500) + 2 * pad)
     trays.push({ id: `${s.id}-band-${layer.id}`, x: 0, y, w: 0, h: bandH })
-    marks.push({ id: `${s.id}-name-${layer.id}`, text: layer.label, x: pad, y: y + 21, anchor: 'start', sans: true, tone: 'muted' })
+    marks.push({ id: `${s.id}-name-${layer.id}`, text: layer.label, x: pad, y: y + 19, anchor: 'start', sans: true, tone: 'muted', clear: true })
     y += bandH + bandGap
   }
   for (const t of trays) t.w = W
@@ -1411,13 +1415,16 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
     const below = p.tagSide === 'bottom' ? TAG_BAND + 18 : 0
     rects.push({ x: p.x, y: p.y - lift - above, w: p.w, h: p.h + 2 * lift + above + below })
   }
+  const clear: Rect[] = []
   for (const k of marks) {
     const tw = textWidth(k.text, k.big ? 26 : 12, !k.big && !k.sans)
-    rects.push({ x: k.anchor === 'middle' ? k.x - tw / 2 : k.anchor === 'end' ? k.x - tw : k.x, y: k.y - 12, w: tw, h: 16 })
+    const r = { x: k.anchor === 'middle' ? k.x - tw / 2 : k.anchor === 'end' ? k.x - tw : k.x, y: k.y - 12, w: tw, h: 16 }
+    rects.push(r)
+    if (k.clear) clear.push({ x: r.x - 6, y: r.y - 4, w: r.w + 12, h: r.h + 8 })
   }
   for (const r of rules) rects.push({ x: r.x - 30, y: r.y0 - 24, w: 60, h: r.y1 - r.y0 + 24 })
   for (const st of starts) rects.push({ x: st.from[0], y: st.from[1] - 6, w: 4, h: 12 })
-  return { blocks, titles, trays, marks, zones, rules, starts, lines, shapes, bounds: union(rects), narrow }
+  return { blocks, titles, trays, marks, zones, rules, starts, lines, shapes, clear, bounds: union(rects), narrow }
 }
 
 export function union(rects: Rect[]): Rect {

@@ -91,7 +91,7 @@ for (const lang of ['en', 'pseudo'])
 for (const lang of ['en', 'pseudo'])
   test(`the shop's live path (${lang}): clean at rest, mid-move and over the run`, async () => {
     const { mods, t, V, Map, grammars } = await load();
-    const run = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/engineering/events/shop-map.json'), 'utf8'));
+    const run = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/engineering/map/shop-run.json'), 'utf8'));
     const map = await Map.ProjectMap.read({ files: run.files }, grammars);
     const { frames } = V.flowFrames(map, map.flow(run.events).hops, t(lang));
     const problems = check(mods, frames, `shop flow ${lang}`);
@@ -109,7 +109,7 @@ test('the pictures say what the map says: files in their bands, imports quiet, t
   assert.equal(Object.keys(rest.links).length, shop.edges.length, 'one line per import');
   for (const l of Object.values(rest.links)) assert.equal(l.tone, 'muted');
 
-  const run = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/engineering/events/shop-map.json'), 'utf8'));
+  const run = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/engineering/map/shop-run.json'), 'utf8'));
   const map = await Map.ProjectMap.read({ files: run.files }, grammars);
   const hops = map.flow(run.events).hops;
   const { frames, titles } = V.flowFrames(map, hops, tr);

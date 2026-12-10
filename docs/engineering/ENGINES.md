@@ -502,6 +502,16 @@ fixtures; the live flow for the shop matched against the Sandbox's events.
 
 **Label:** Live (read from the real files; the flow from the real run).
 
+**Built (P11):** `client/src/engineering/engines/map/` (its README says how
+it reads, joins calls, decides layers and places the flow), the view in
+`views/map/` and Nexora Motion's `filemap` kind. Layers: the nearest folder
+that names one decides, then the file's name, otherwise services. jsrun
+(1.1.0) records each call's parameters as `var.set` right after
+`call.enter`, which the flow shows as the arguments. `map.flow(events)`
+returns a new log (every source event kept, with `seqOf` from old to new
+seq) with the map's events placed after their causes, plus the numbered
+hops for the phone list.
+
 ## 9. App preview and export
 
 **For:** Module 14 and the labs, where learners build pages.

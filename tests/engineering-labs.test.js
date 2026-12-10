@@ -66,6 +66,22 @@ const submitAndWait = async (judge, user, src) => {
 };
 
 /** Every number a variant made from this seed holds (its hidden inputs). */
+/**
+ * What a reply could leak through: everything except the judge's own counts
+ * (score, passed, total), which are numbers like 0 or 5 that a hidden
+ * variant can share by chance and would match falsely.
+ */
+function exposed(body) {
+  const strip = (v) => {
+    if (Array.isArray(v)) return v.map(strip);
+    if (!v || typeof v !== 'object') return v;
+    const out = {};
+    for (const [k, x] of Object.entries(v)) if (!['score', 'passed', 'total'].includes(k) || typeof x !== 'number') out[k] = strip(x);
+    return out;
+  };
+  return JSON.stringify(strip(typeof body === 'string' ? JSON.parse(body) : body));
+}
+
 function variantNumbers(seed, count) {
   const out = new Set();
   for (let k = 0; k < count; k++) for (const v of Object.values(hidden.variant(rngOf((seed + k) >>> 0)))) out.add(v);
@@ -124,8 +140,8 @@ test('nothing the judge reports holds the seed or a hidden variant', async () =>
   for (const [u, src] of [['s1', OFF_BY_ONE], ['s2', "export function isFresh(h, age) { return age }\n"]]) {
     const body = await submitAndWait(judge, u, src);
     const row = store.rows.find((r) => r.user === u);
-    const text = JSON.stringify(body);
-    assert.ok(!text.includes(String(row.seed)), 'no seed');
+    assert.ok(!JSON.stringify(body).includes(String(row.seed)), 'no seed');
+    const text = exposed(body);
     for (const n of variantNumbers(row.seed, 5)) assert.ok(!new RegExp(`\\b${n}\\b`).test(text), `variant value ${n} leaked: ${text}`);
   }
 });
@@ -216,7 +232,7 @@ test('routes: signed-in only; submit, then the queued result arrives with no see
   assert.equal(row.version, 1);
   for (const text of [sub.text, res.text]) {
     assert.ok(!text.includes('seed') && !text.includes(String(row.seed)), 'no seed leaves the server');
-    for (const n of variantNumbers(row.seed, 5)) assert.ok(!new RegExp(`\\b${n}\\b`).test(text), `variant value ${n} leaked`);
+    for (const n of variantNumbers(row.seed, 5)) assert.ok(!new RegExp(`\\b${n}\\b`).test(exposed(text)), `variant value ${n} leaked`);
   }
 
   assert.equal((await call('POST', '/api/engineering/labs/99-none/submit', member, { files: {} })).status, 400);

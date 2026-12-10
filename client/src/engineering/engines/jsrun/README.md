@@ -65,7 +65,7 @@ source ──► core/instrument.ts ──► QuickJS (WebAssembly, plain build)
 | Kind | Data | When |
 |---|---|---|
 | `code.line` | `step`, `node` | a statement is about to run (`at`: its file, line, column) |
-| `var.set` | `name`, `value` | a variable, field or element is given a value; `name: 'return'` for a return value |
+| `var.set` | `name`, `value` | a variable, field or element is given a value; `name: 'return'` for a return value; a function's parameters, right after its `call.enter` (1.1.0; their sites are numbered after the whole program, so every other site keeps its number) |
 | `call.enter` / `call.exit` | `fn`, `call`, `depth` | a function is entered and left (exit's cause is the entry) |
 | `await.suspend` / `await.resume` | `fn`, `call`, … | an `await` or `yield` leaves the stack and comes back |
 | `promise.state` | `promise`, `state`, `value` | a learner `new Promise` is created, resolved or rejected |

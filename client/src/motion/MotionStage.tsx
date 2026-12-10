@@ -80,7 +80,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
     const rects = layouts.map((l) => l.bounds)
     frames.forEach((f, i) => {
       if (!layouts[i]) return
-      for (const w of routeWires(f, wiresOf(f), layouts[i].blocks)) {
+      for (const w of routeWires(f, wiresOf(f), layouts[i].blocks, layouts[i].clear)) {
         const xs = w.path.pts.map((p) => p[0])
         const ys = w.path.pts.map((p) => p[1])
         rects.push({ x: Math.min(...xs) - 4, y: Math.min(...ys) - 4, w: Math.max(...xs) - Math.min(...xs) + 8, h: Math.max(...ys) - Math.min(...ys) + 8 })

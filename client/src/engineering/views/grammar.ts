@@ -77,7 +77,7 @@ export function responseChip(status: number, reason: string): Chip {
 }
 
 /** The states anything in a view can be in, and how each is drawn. */
-export type State = 'current' | 'waiting' | 'blocked' | 'changed' | 'done' | 'idle'
+export type State = 'current' | 'waiting' | 'blocked' | 'changed' | 'risk' | 'done' | 'idle'
 
 export interface StateStyle {
   /** Motion tone for the box. */
@@ -98,6 +98,8 @@ export const STATES: Record<State, StateStyle> = {
   blocked: { tone: 'error', icon: Ban, word: 'Blocked' },
   /** A value that changed: Motion cross-fades it and glows once, then it rests. */
   changed: { tone: 'focus' },
+  /** May break: the warning colour (the Project map's "What breaks if I change this?"); the card and the list say it in words too. */
+  risk: { tone: 'warn' },
   done: { tone: 'done' },
   idle: { tone: 'base' },
 }

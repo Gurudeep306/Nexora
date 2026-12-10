@@ -8,7 +8,7 @@
   the first diagram of each kind here (VISUALS.md §7.2, §7.5).
 
   P11 adds the Project map: the shop project read here by tree-sitter, its
-  live path from a stored run (tests/fixtures/engineering/events/shop-map.json,
+  live path from a stored run (tests/fixtures/engineering/map/shop-run.json,
   made by scripts/engineering/map-fixture.mjs), "What breaks", the phone list
   and a public GitHub project.
 
@@ -41,7 +41,7 @@ import pilotRun from '../../../../../tests/fixtures/engineering/events/pilot.jso
 import busyRun from '../../../../../tests/fixtures/engineering/events/busy.json'
 import noResendRun from '../../../../../tests/fixtures/engineering/events/pilot-no-resend.json'
 import slowRun from '../../../../../tests/fixtures/engineering/events/pilot-slow.json'
-import shopMapRun from '../../../../../tests/fixtures/engineering/events/shop-map.json'
+import shopMapRun from '../../../../../tests/fixtures/engineering/map/shop-run.json'
 import { LoadedMap, RepoMap } from '@/engineering/views/map/LoadedMap'
 import './gallery.css'
 

@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url'
 
 const ROOT = new URL('../../', import.meta.url).pathname
 const SHOP = join(ROOT, 'tests/fixtures/engineering/projects/shop')
-const OUT = join(ROOT, 'tests/fixtures/engineering/events/shop-map.json')
+const OUT = join(ROOT, 'tests/fixtures/engineering/map/shop-run.json')
 const ENG = join(ROOT, 'client/src/engineering')
 
 /** The shop's source files by path (its .json files are answers and requests, not source). */
@@ -53,10 +53,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       now = readFileSync(OUT, 'utf8')
     } catch {}
     if (now !== text) {
-      console.error('tests/fixtures/engineering/events/shop-map.json is out of date: run node scripts/engineering/map-fixture.mjs')
+      console.error('tests/fixtures/engineering/map/shop-run.json is out of date: run node scripts/engineering/map-fixture.mjs')
       process.exit(1)
     }
-    console.log('shop-map.json is current')
+    console.log('shop-run.json is current')
   } else {
     writeFileSync(OUT, text)
     console.log(`wrote ${OUT.slice(ROOT.length)}`)

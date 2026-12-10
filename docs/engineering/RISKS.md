@@ -572,6 +572,13 @@ the first bytes have gone out cuts the stream instead of changing the status
 (`CONTRACTS.md` C7); the browser checks the size too. Uploading a folder from the learner's own computer needs no server
 at all.
 
+**Built (P11).** `src/engineering/repo.js` and `GET /api/engineering/repo`
+(10 a day per learner, 5 a minute, a refused or missing repository gives
+the day's share back; only a count per day is kept, never which repository),
+and `client/src/engineering/engines/map/repo.ts` in the browser (its own
+20 MB and 20 s count, a 120 MB limit on the unpacked size, source files
+only). Tested in `tests/engineering-repo.test.js` with a fake GitHub.
+
 ## R25. Live network probes on our own server — open (spike S11)
 
 **Risk.** The live DNS resolver and the TLS hello reader (`FEATURES.md` B13)

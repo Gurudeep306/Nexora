@@ -18,6 +18,7 @@ import { motion, type FilemapApi, type Motion } from '../../../motion/record.ts'
 import type { Translator } from '../../i18n/t.ts'
 import type { Hop, Impact, StaticMap } from '../../engines/map/core/types.ts'
 import { LAYERS } from '../../engines/map/core/types.ts'
+import { STATES } from '../grammar.ts'
 
 export const fileBlock = (path: string) => `mf:${path}`
 export const pathOfBlock = (id: string) => (id.startsWith('mf:') ? id.slice(3) : null)
@@ -47,12 +48,12 @@ export function flowFrames(map: StaticMap, hops: readonly Hop[], t: Translator):
   let lastLine: string | null = null
   let lastFile: string | null = null
   for (const h of hops) {
-    if (lastLine) m.links[lastLine].tone = 'done'
-    if (lastFile) m.block(lastFile).tone = 'done'
+    if (lastLine) m.links[lastLine].tone = STATES.done.tone
+    if (lastFile) m.block(lastFile).tone = STATES.done.tone
     const to = fileBlock(h.to.file)
     if (!m.blocks[to]) continue
-    lastLine = h.from && h.from.file !== h.to.file && m.blocks[fileBlock(h.from.file)] ? fm.hop(fileBlock(h.from.file), to, h.n) : null
-    m.block(to).tone = 'active'
+    lastLine = h.from && h.from.file !== h.to.file && m.blocks[fileBlock(h.from.file)] ? fm.hop(fileBlock(h.from.file), to, h.n, STATES.current.tone) : null
+    m.block(to).tone = STATES.current.tone
     lastFile = to
     const title = hopTitle(h, t)
     titles.push(title)
@@ -65,11 +66,11 @@ export function flowFrames(map: StaticMap, hops: readonly Hop[], t: Translator):
 export function impactFrame(map: StaticMap, impact: Impact, t: Translator): { frames: Frame[]; titles: string[] } {
   const { m, fm } = base(map, t)
   const at = fileBlock(impact.file)
-  if (m.blocks[at]) m.block(at).tone = 'focus'
+  if (m.blocks[at]) m.block(at).tone = STATES.changed.tone
   const hit = new Set([impact.file, ...impact.direct, ...impact.indirect.map((x) => x.file)])
-  for (const f of [...impact.direct, ...impact.indirect.map((x) => x.file)]) if (m.blocks[fileBlock(f)]) m.block(fileBlock(f)).tone = 'warn'
+  for (const f of [...impact.direct, ...impact.indirect.map((x) => x.file)]) if (m.blocks[fileBlock(f)]) m.block(fileBlock(f)).tone = STATES.risk.tone
   // The lines a change travels along: an import between two files that are both at risk (or the file itself).
-  for (const e of map.edges) if (hit.has(e.from) && hit.has(e.to)) fm.hop(fileBlock(e.from), fileBlock(e.to), 0, 'warn')
+  for (const e of map.edges) if (hit.has(e.from) && hit.has(e.to)) fm.hop(fileBlock(e.from), fileBlock(e.to), 0, STATES.risk.tone)
   for (const l of Object.values(m.links)) if (l.label === '0') delete l.label
   const n = impact.direct.length + impact.indirect.length
   const title = t('eng.ui.map.impact-title', { file: impact.file, n })
