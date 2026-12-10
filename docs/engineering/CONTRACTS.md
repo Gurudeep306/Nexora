@@ -228,6 +228,10 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 | `POST /api/engineering/labs/:module/submit` | `{ files }` (path → text, the learner's lab work) | `{ state: "queued" }` (202); 409 while one of mine is queued or running; 400 for an unknown module or files over the lab's limits |
 | `GET /api/engineering/labs/:module/result` | — | `{ state, score?, report? }`, my latest submission: `state` is `none`, `queued`, `running`, `done` or `error`; `score` is passed variants ÷ all; `report` is `{ passed, total, failures: [{ test, message, values? }] }` |
 | `POST /api/engineering/lessons/:id/deeper` | `{ problem, answer }` | `{ correct }`: true or false for a problem with an automatic check, null for one with a model answer only; recorded, never counted as proof |
+| `POST /api/engineering/errors` | `{ lesson, step, engine, version, name, frames }`: an engine or view that failed on the learner's device; `name` is the error's class (`TypeError`), `frames` at most 5 function names from our own code. Never the learner's code, answers, message text or who they are | 204; no sign-in needed (anonymous), rate limited; counted per day, never stored per learner (phase P10) |
+| `GET /api/engineering/studio/check/:source/:id` | — (staff only; `source` is `course` or `fixture`) | `{ findings }`: the checker's findings for that lesson (`scripts/engineering/check.mjs`, the same as `engineering:check`) |
+| `GET /api/engineering/studio/health` | — (staff only) | `{ report, errors }`: the weekly health job's latest report (`{ at, ok, run, checks: [{ name, ok, detail? }] }` or null) and the device error counts of the last 30 days |
+| `POST /api/engineering/studio/health` | `{ report }` (from the weekly health job, with `Authorization: Bearer <ENG_HEALTH_TOKEN>`) | `{ ok }`; 404 when no token is set on the server |
 
 **Lesson checks are learning, not proof.** The player has the lesson's
 content, answer keys included (a prediction must run the stage at once), so
@@ -253,7 +257,7 @@ answers, score, at)`, `eng_ai_checks (user_id, lesson_id, step, answer,
 correct, at)`, `eng_drills (user_id, lesson_id, drill, answer, at)`,
 `eng_placement (user_id, module, answers, score, passed, at)`, `eng_labs (user_id, module, version, seed, state,
 score, report, at)`, `eng_deeper (user_id, lesson_id, problem, answer,
-correct, at)`, `eng_ask (user_id, day, n)` (questions asked per day, a count only: the questions themselves are never stored).
+correct, at)`, `eng_ask (user_id, day, n)` (questions asked per day, a count only: the questions themselves are never stored). Staff and the health job (logs store): `eng_errors (day, lesson, step, engine, version, name, frames, n)` (anonymous counts) and `eng_health (at, ok, report)`.
 
 ## C8. The "Ask about this" snapshot
 
