@@ -12,6 +12,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 
 const DB_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'eng-repo-'));
 process.env.DB_PATH = path.join(DB_DIR, 'repo.db');
@@ -228,4 +229,75 @@ test('time: 504 when nothing has arrived in 20 s, a cut stream when it runs past
   assert.equal(sent.status, 200);
   assert.equal(sent.destroyed, true);
   assert.equal(sent.chunks.length, 1);
+});
+
+/* ---------------------------------------------- the browser's side (engines/map/repo.ts) */
+
+const clientRepo = () => import(pathToFileURL(path.join(__dirname, '..', 'client', 'src', 'engineering', 'engines', 'map', 'repo.ts')).href);
+const tar = () => import(pathToFileURL(path.join(__dirname, '..', 'client', 'node_modules', 'modern-tar', 'dist', 'web', 'index.js')).href);
+
+/** A gzip tarball as GitHub sends it: everything under "<repo>-<sha>/", long paths in the ustar prefix. */
+async function tarball(files) {
+  const { packTar } = await tar();
+  const enc = new TextEncoder();
+  const bytes = await packTar(Object.entries(files).map(([name, text]) => ({ header: { name: `shop-0a1b2c/${name}`, type: 'file', size: enc.encode(text).length }, body: enc.encode(text) })));
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+}
+const answer = (bytes, chunk = bytes.length) =>
+  new Response(
+    new ReadableStream({
+      start(c) {
+        for (let i = 0; i < bytes.length; i += chunk) c.enqueue(bytes.slice(i, i + chunk));
+        c.close();
+      },
+    }),
+    { status: 200, headers: { 'Content-Type': 'application/gzip' } },
+  );
+
+test('the browser unpacks a project: source files only, the top folder dropped, long paths whole', async () => {
+  const { fetchRepo } = await clientRepo();
+  const deep = `src/${'very-long-folder-name/'.repeat(5)}orders.ts`;
+  const gz = await tarball({ 'server.js': 'x', 'README.md': '# shop', [deep]: 'export const a = 1', 'app/views.py': 'def f(): pass', 'node_modules/lib/index.js': 'y', 'types/x.d.ts': 'z' });
+  let asked = '';
+  const out = await fetchRepo('https://github.com/a/shop', { fetchImpl: async (u) => ((asked = u), answer(gz, 7)) });
+  assert.equal(asked, '/api/engineering/repo?url=https%3A%2F%2Fgithub.com%2Fa%2Fshop');
+  assert.deepEqual(Object.keys(out.files), ['app/views.py', 'server.js', deep]);
+  assert.equal(out.files[deep], 'export const a = 1');
+  assert.equal(out.skipped, 0);
+});
+
+test('the browser keeps its own limits: 20 MB counted as it arrives, 20 s, and the server\'s words', async () => {
+  const { fetchRepo, RepoError } = await clientRepo();
+  const gz = await tarball({ 'a.js': 'a'.repeat(5000), 'b.js': 'b' });
+  const problem = (p) => p.then(() => 'none', (e) => (assert.ok(e instanceof RepoError, String(e)), e.problem));
+  // past the size as it arrives (no size was given): too big
+  assert.equal(await problem(fetchRepo('https://github.com/a/b', { fetchImpl: async () => answer(gz, 10), maxBytes: 40 })), 'too-big');
+  // nothing within the time: slow
+  const hang = (_u, init) => new Promise((_r, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted'))));
+  assert.equal(await problem(fetchRepo('https://github.com/a/b', { fetchImpl: hang, maxMs: 40 })), 'slow');
+  // began, then ran past the time: slow
+  const stall = async (_u, init) =>
+    new Response(
+      new ReadableStream({
+        start(c) {
+          c.enqueue(gz.slice(0, 20));
+          init.signal.addEventListener('abort', () => c.error(new Error('aborted')));
+        },
+      }),
+      { status: 200 },
+    );
+  assert.equal(await problem(fetchRepo('https://github.com/a/b', { fetchImpl: stall, maxMs: 40 })), 'slow');
+  // the server's refusals keep their words
+  const refuse = (status, error) => async () => new Response(JSON.stringify(error ? { error } : {}), { status, headers: { 'Content-Type': 'application/json' } });
+  assert.equal(await problem(fetchRepo('x', { fetchImpl: refuse(400, 'eng.ui.map.repo.address') })), 'address');
+  assert.equal(await problem(fetchRepo('x', { fetchImpl: refuse(413, 'eng.ui.map.repo.too-big') })), 'too-big');
+  assert.equal(await problem(fetchRepo('x', { fetchImpl: refuse(429, 'eng.ui.map.repo.share') })), 'share');
+  assert.equal(await problem(fetchRepo('x', { fetchImpl: refuse(429) })), 'busy');
+  assert.equal(await problem(fetchRepo('x', { fetchImpl: refuse(401) })), 'signin');
+  assert.equal(await problem(fetchRepo('x', { fetchImpl: async () => Promise.reject(new Error('offline')) })), 'unreachable');
+  // a project with nothing the map reads
+  assert.equal(await problem(fetchRepo('x', { fetchImpl: async () => answer(await tarball({ 'README.md': '#' })) })), 'none');
+  // every problem has its words
+  const en = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'engineering', 'i18n', 'en.json'), 'utf8'));
+  for (const p of ['address', 'missing', 'too-big', 'slow', 'unreachable', 'share', 'busy', 'signin', 'none']) assert.ok(en[`eng.ui.map.repo.${p}`], p);
 });

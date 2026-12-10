@@ -13,7 +13,7 @@ import type { EngineEvent } from '../../../contracts.ts'
 import { flow, type Flow } from './flow.ts'
 import { readProject, type Grammars } from './read.ts'
 import { normalise } from './resolve.ts'
-import type { Impact, MapFile, StaticMap } from './types.ts'
+import { byCode, type Impact, type MapFile, type StaticMap } from './types.ts'
 
 export const MAP_VERSION = '1.0.0'
 
@@ -58,7 +58,7 @@ export class ProjectMap implements StaticMap {
           next.push({ file: up, via: f })
         }
       // one distance at a time, each in path order (the first file found through is the one named)
-      next.sort((a, b) => a.file.localeCompare(b.file))
+      next.sort((a, b) => byCode(a.file, b.file))
       for (const n of next) indirect.push({ ...n, depth })
       frontier = next
     }

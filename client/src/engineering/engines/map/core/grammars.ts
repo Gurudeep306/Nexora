@@ -32,13 +32,13 @@ export async function loadGrammars(
     parsers.set(lang, p)
   }
   return {
-    withTree(language, source, use) {
+    withTree(language, source, fn) {
       const p = parsers.get(language)
       if (!p) throw new Error(`map: no grammar loaded for ${language}`)
       const tree = p.parse(source)
       if (!tree) throw new Error(`map: the ${language} grammar gave no tree`)
       try {
-        return use(tree.rootNode as SyntaxNode)
+        return fn(tree.rootNode as SyntaxNode)
       } finally {
         tree.delete()
       }

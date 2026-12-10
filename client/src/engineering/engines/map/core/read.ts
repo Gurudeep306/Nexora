@@ -14,7 +14,7 @@
   not a call: the live flow shows that crossing, marked "found while running".
 */
 import { dirOf, languageOf, layerOf, normalise, resolveJs, resolvePy } from './resolve.ts'
-import type { MapCall, MapEdge, MapExport, MapFile, MapFunction, MapImport, MapLanguage, StaticMap, Target } from './types.ts'
+import { byCode, type MapCall, type MapEdge, type MapExport, type MapFile, type MapFunction, type MapImport, type MapLanguage, type StaticMap, type Target } from './types.ts'
 
 /** The few parts of a tree-sitter node the reader uses (web-tree-sitter's Node has them all). */
 export interface SyntaxNode {
@@ -547,7 +547,7 @@ export function readProject(input: Record<string, string>, grammars: Grammars): 
     }
   return {
     files: paths.map((p) => readings.get(p)!.file),
-    edges: [...edges.values()].sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to)),
+    edges: [...edges.values()].sort((a, b) => byCode(a.from, b.from) || byCode(a.to, b.to)),
   }
 }
 

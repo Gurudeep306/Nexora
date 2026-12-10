@@ -640,5 +640,10 @@
   "eng.ui.map.repo.none": "No JavaScript, TypeScript or Python files were found in that project.",
   "eng.ui.gallery.map": "Project map",
   "eng.ui.gallery.map-flow": "The live path",
-  "eng.ui.gallery.map-impact": "What breaks"
+  "eng.ui.gallery.map-impact": "What breaks",
+  "eng.ui.map.repo.busy": "Several projects were opened in the last minute. Wait a minute and try again.",
+  "eng.ui.map.repo.signin": "Sign in to open a project.",
+  "eng.ui.map.reading": "Reading the files…",
+  "eng.ui.map.read-failed": "The files could not be read here. Reload the page to try again.",
+  "eng.ui.map.repo.placeholder": "https://github.com/owner/project"
 }

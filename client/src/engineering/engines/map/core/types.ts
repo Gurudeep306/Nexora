@@ -5,6 +5,9 @@
 */
 
 /** The layers a project's files are grouped into, top (what people see) to bottom (where data lives). */
+/** Code-point order: the same on every device (never the locale's). */
+export const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+
 export const LAYERS = ['pages', 'routes', 'services', 'data', 'shared'] as const
 export type Layer = (typeof LAYERS)[number]
 
