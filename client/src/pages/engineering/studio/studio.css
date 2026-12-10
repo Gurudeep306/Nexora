@@ -1,0 +1,242 @@
+/*
+  The lesson studio (P10). A work tool: plain, solid boxes, rows separated by
+  lines, one primary action per box. Phone first; nothing scrolls sideways.
+*/
+.es {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 48px;
+}
+.es-lesson-page {
+  gap: 14px;
+}
+.es-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.es-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.es-source {
+  margin-left: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+.es-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.es-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.es-link:hover {
+  box-shadow: var(--ui-solid-hover);
+}
+.es-link-inline {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.es-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.es .es-tab {
+  min-height: 36px;
+  padding-inline: 12px;
+  /* The tab kit's 60% text is too faint on light surfaces (axe, 4.5:1). */
+  color: var(--color-text-secondary);
+}
+.es .es-tab[data-active] {
+  color: var(--color-text-primary);
+}
+.es-box {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--color-bg-surface);
+}
+.es-stack {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.es-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.es-h {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.es-h3 {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.es-muted {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+.es-id {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.es-lesson {
+  display: inline-flex;
+  gap: 6px;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.es-lesson:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.es-when {
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.es-group td {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.es-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.es-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.es-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.es-row + .es-row {
+  border-top: 1px solid var(--color-border);
+}
+.es-row-name {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.es-ok,
+.es-bad {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.es-ok {
+  color: var(--color-state-success);
+}
+.es-bad {
+  color: var(--color-state-error);
+}
+.es-pre {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+  background-color: var(--color-bg-app);
+}
+.es-frames {
+  overflow-wrap: anywhere;
+}
+.es-editor {
+  min-height: 22rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.es-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.es-fold {
+  gap: 0;
+  padding-block: 4px;
+}
+.es-fold summary {
+  min-height: 44px;
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.es-events {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.es-preview {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .es-hide-phone {
+    display: none;
+  }
+}
+
+.es-fold summary::-webkit-details-marker {
+  display: none;
+}
+.es-chev {
+  color: var(--color-text-muted);
+  transition: transform 150ms ease;
+}
+.es-fold[open] .es-chev {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-chev {
+    transition: none;
+  }
+}

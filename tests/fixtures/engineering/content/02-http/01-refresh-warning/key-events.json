@@ -1,0 +1,1641 @@
+{
+ "lesson": "02-01",
+ "engines": {
+  "sandbox": "1.0",
+  "browser": "1.0"
+ },
+ "scenes": {
+  "order": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "nav.start",
+    "data": {
+     "url": "https://shop.example/cart",
+     "method": "GET",
+     "how": "address"
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "request.build",
+    "data": {
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": "",
+     "cookies": [],
+     "left": [],
+     "sameSite": true
+    }
+   },
+   {
+    "seq": 2,
+    "action": 1,
+    "kind": "http.send",
+    "data": {
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 3,
+    "action": 1,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 2,
+     "col": 1
+    },
+    "data": {
+     "step": 0,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 4,
+    "action": 1,
+    "kind": "var.set",
+    "at": {
+     "file": "server.js",
+     "line": 2,
+     "col": 7
+    },
+    "data": {
+     "name": "app",
+     "value": {
+      "t": "object",
+      "props": {
+       "get": {
+        "t": "function",
+        "name": "get"
+       },
+       "post": {
+        "t": "function",
+        "name": "post"
+       },
+       "put": {
+        "t": "function",
+        "name": "put"
+       },
+       "patch": {
+        "t": "function",
+        "name": "patch"
+       },
+       "delete": {
+        "t": "function",
+        "name": "delete"
+       },
+       "options": {
+        "t": "function",
+        "name": "options"
+       },
+       "use": {
+        "t": "function",
+        "name": "use"
+       }
+      },
+      "keys": 7
+     }
+    }
+   },
+   {
+    "seq": 5,
+    "action": 1,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 3,
+     "col": 1
+    },
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 6,
+    "action": 1,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 6,
+     "col": 1
+    },
+    "data": {
+     "step": 5,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 7,
+    "action": 1,
+    "kind": "task.queue",
+    "data": {
+     "task": 1,
+     "timer": 0,
+     "source": "host"
+    }
+   },
+   {
+    "seq": 8,
+    "action": 1,
+    "kind": "task.run",
+    "cause": {
+     "event": 7
+    },
+    "data": {
+     "task": 1,
+     "timer": 0,
+     "source": "host"
+    }
+   },
+   {
+    "seq": 9,
+    "action": 1,
+    "kind": "promise.then",
+    "at": {
+     "file": "server.js",
+     "line": 6,
+     "col": 1
+    },
+    "data": {
+     "promise": 1,
+     "state": "pending"
+    }
+   },
+   {
+    "seq": 10,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 11,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 12,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 13,
+    "action": 1,
+    "kind": "http.request",
+    "cause": {
+     "event": 2
+    },
+    "data": {
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "path": "/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 14,
+    "action": 1,
+    "kind": "route.match",
+    "cause": {
+     "event": 13
+    },
+    "data": {
+     "route": "GET /cart",
+     "params": {}
+    }
+   },
+   {
+    "seq": 15,
+    "action": 1,
+    "kind": "handler.enter",
+    "cause": {
+     "event": 14
+    },
+    "data": {
+     "name": "(anonymous)",
+     "route": "GET /cart"
+    }
+   },
+   {
+    "seq": 16,
+    "action": 1,
+    "kind": "call.enter",
+    "at": {
+     "file": "server.js",
+     "line": 6,
+     "col": 18
+    },
+    "data": {
+     "fn": "(anonymous)",
+     "call": 1,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 17,
+    "action": 1,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 7,
+     "col": 3
+    },
+    "data": {
+     "step": 7,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 18,
+    "action": 1,
+    "kind": "http.response",
+    "cause": {
+     "event": 13
+    },
+    "data": {
+     "status": 200,
+     "reason": "OK",
+     "headers": [
+      [
+       "Content-Type",
+       "text/html; charset=utf-8"
+      ],
+      [
+       "Content-Length",
+       "73"
+      ]
+     ],
+     "body": "<form id=\"pay\" method=\"post\" action=\"/orders\"><button>Pay</button></form>",
+     "raw": "PGZvcm0gaWQ9InBheSIgbWV0aG9kPSJwb3N0IiBhY3Rpb249Ii9vcmRlcnMiPjxidXR0b24+UGF5PC9idXR0b24+PC9mb3JtPg=="
+    }
+   },
+   {
+    "seq": 19,
+    "action": 1,
+    "kind": "call.exit",
+    "cause": {
+     "event": 16
+    },
+    "at": {
+     "file": "server.js",
+     "line": 6,
+     "col": 18
+    },
+    "data": {
+     "fn": "(anonymous)",
+     "call": 1,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 20,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 21,
+    "action": 1,
+    "kind": "promise.then",
+    "at": {
+     "file": "server.js",
+     "line": 7,
+     "col": 3
+    },
+    "data": {
+     "promise": 2,
+     "state": "fulfilled"
+    }
+   },
+   {
+    "seq": 22,
+    "action": 1,
+    "kind": "microtask.queue",
+    "data": {
+     "source": "reaction",
+     "promise": 2
+    }
+   },
+   {
+    "seq": 23,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 24,
+    "action": 1,
+    "kind": "http.receive",
+    "cause": {
+     "event": 18
+    },
+    "data": {
+     "status": 200,
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Content-Type",
+       "text/html; charset=utf-8"
+      ],
+      [
+       "Content-Length",
+       "73"
+      ]
+     ],
+     "body": "<form id=\"pay\" method=\"post\" action=\"/orders\"><button>Pay</button></form>",
+     "site": true
+    }
+   },
+   {
+    "seq": 25,
+    "action": 1,
+    "kind": "cache.miss",
+    "cause": {
+     "rule": "cache-miss-nothing-stored"
+    },
+    "data": {
+     "url": "https://shop.example/cart"
+    }
+   },
+   {
+    "seq": 26,
+    "action": 1,
+    "kind": "cache.store",
+    "cause": {
+     "rule": "cache-store"
+    },
+    "data": {
+     "url": "https://shop.example/cart",
+     "stored": true
+    }
+   },
+   {
+    "seq": 27,
+    "action": 1,
+    "kind": "history.push",
+    "data": {
+     "index": 0,
+     "url": "https://shop.example/cart",
+     "method": "GET",
+     "length": 1
+    }
+   },
+   {
+    "seq": 28,
+    "action": 1,
+    "kind": "page.load",
+    "data": {
+     "url": "https://shop.example/cart",
+     "status": 200,
+     "title": "",
+     "links": [],
+     "forms": [
+      {
+       "id": "pay",
+       "action": "/orders",
+       "method": "POST",
+       "enctype": "application/x-www-form-urlencoded",
+       "fields": []
+      }
+     ]
+    }
+   },
+   {
+    "seq": 29,
+    "action": 2,
+    "kind": "form.submit",
+    "data": {
+     "url": "https://shop.example/orders",
+     "method": "POST",
+     "enctype": "application/x-www-form-urlencoded",
+     "entries": []
+    }
+   },
+   {
+    "seq": 30,
+    "action": 2,
+    "kind": "nav.start",
+    "data": {
+     "url": "https://shop.example/orders",
+     "method": "POST",
+     "how": "form"
+    }
+   },
+   {
+    "seq": 31,
+    "action": 2,
+    "kind": "request.build",
+    "data": {
+     "method": "POST",
+     "url": "https://shop.example/orders",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ],
+      [
+       "Content-Type",
+       "application/x-www-form-urlencoded"
+      ],
+      [
+       "Origin",
+       "https://shop.example"
+      ]
+     ],
+     "body": "",
+     "cookies": [],
+     "left": [],
+     "sameSite": true
+    }
+   },
+   {
+    "seq": 32,
+    "action": 2,
+    "kind": "http.send",
+    "data": {
+     "method": "POST",
+     "url": "https://shop.example/orders",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ],
+      [
+       "Content-Type",
+       "application/x-www-form-urlencoded"
+      ],
+      [
+       "Origin",
+       "https://shop.example"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 33,
+    "action": 2,
+    "kind": "task.queue",
+    "data": {
+     "task": 2,
+     "timer": 0,
+     "source": "host"
+    }
+   },
+   {
+    "seq": 34,
+    "action": 2,
+    "kind": "task.run",
+    "cause": {
+     "event": 33
+    },
+    "data": {
+     "task": 2,
+     "timer": 0,
+     "source": "host"
+    }
+   },
+   {
+    "seq": 35,
+    "action": 2,
+    "kind": "promise.then",
+    "at": {
+     "file": "server.js",
+     "line": 7,
+     "col": 3
+    },
+    "data": {
+     "promise": 3,
+     "state": "pending"
+    }
+   },
+   {
+    "seq": 36,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 37,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 38,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 39,
+    "action": 2,
+    "kind": "http.request",
+    "cause": {
+     "event": 32
+    },
+    "data": {
+     "method": "POST",
+     "url": "https://shop.example/orders",
+     "path": "/orders",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ],
+      [
+       "Content-Type",
+       "application/x-www-form-urlencoded"
+      ],
+      [
+       "Origin",
+       "https://shop.example"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 40,
+    "action": 2,
+    "kind": "route.match",
+    "cause": {
+     "event": 39
+    },
+    "data": {
+     "route": "POST /orders",
+     "params": {}
+    }
+   },
+   {
+    "seq": 41,
+    "action": 2,
+    "kind": "handler.enter",
+    "cause": {
+     "event": 40
+    },
+    "data": {
+     "name": "(anonymous)",
+     "route": "POST /orders"
+    }
+   },
+   {
+    "seq": 42,
+    "action": 2,
+    "kind": "call.enter",
+    "at": {
+     "file": "server.js",
+     "line": 3,
+     "col": 21
+    },
+    "data": {
+     "fn": "(anonymous)",
+     "call": 2,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 43,
+    "action": 2,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 4,
+     "col": 3
+    },
+    "data": {
+     "step": 4,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 44,
+    "action": 2,
+    "kind": "http.response",
+    "cause": {
+     "event": 39
+    },
+    "data": {
+     "status": 200,
+     "reason": "OK",
+     "headers": [
+      [
+       "Content-Type",
+       "text/html; charset=utf-8"
+      ],
+      [
+       "Content-Length",
+       "16"
+      ]
+     ],
+     "body": "<p>Thank you</p>",
+     "raw": "PHA+VGhhbmsgeW91PC9wPg=="
+    }
+   },
+   {
+    "seq": 45,
+    "action": 2,
+    "kind": "call.exit",
+    "cause": {
+     "event": 42
+    },
+    "at": {
+     "file": "server.js",
+     "line": 3,
+     "col": 21
+    },
+    "data": {
+     "fn": "(anonymous)",
+     "call": 2,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 46,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 47,
+    "action": 2,
+    "kind": "promise.then",
+    "at": {
+     "file": "server.js",
+     "line": 4,
+     "col": 3
+    },
+    "data": {
+     "promise": 4,
+     "state": "fulfilled"
+    }
+   },
+   {
+    "seq": 48,
+    "action": 2,
+    "kind": "microtask.queue",
+    "data": {
+     "source": "reaction",
+     "promise": 4
+    }
+   },
+   {
+    "seq": 49,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 50,
+    "action": 2,
+    "kind": "http.receive",
+    "cause": {
+     "event": 44
+    },
+    "data": {
+     "status": 200,
+     "url": "https://shop.example/orders",
+     "headers": [
+      [
+       "Content-Type",
+       "text/html; charset=utf-8"
+      ],
+      [
+       "Content-Length",
+       "16"
+      ]
+     ],
+     "body": "<p>Thank you</p>",
+     "site": true
+    }
+   },
+   {
+    "seq": 51,
+    "action": 2,
+    "kind": "cache.bypass",
+    "cause": {
+     "rule": "cache-unsafe-method"
+    },
+    "data": {
+     "url": "https://shop.example/orders"
+    }
+   },
+   {
+    "seq": 52,
+    "action": 2,
+    "kind": "history.push",
+    "data": {
+     "index": 1,
+     "url": "https://shop.example/orders",
+     "method": "POST",
+     "length": 2
+    }
+   },
+   {
+    "seq": 53,
+    "action": 2,
+    "kind": "page.load",
+    "data": {
+     "url": "https://shop.example/orders",
+     "status": 200,
+     "title": "",
+     "links": [],
+     "forms": []
+    }
+   }
+  ],
+  "refresh": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "nav.start",
+    "data": {
+     "url": "https://shop.example/cart",
+     "method": "GET",
+     "how": "address"
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "request.build",
+    "data": {
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": "",
+     "cookies": [],
+     "left": [],
+     "sameSite": true
+    }
+   },
+   {
+    "seq": 2,
+    "action": 1,
+    "kind": "http.send",
+    "data": {
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 3,
+    "action": 1,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 2,
+     "col": 1
+    },
+    "data": {
+     "step": 0,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 4,
+    "action": 1,
+    "kind": "var.set",
+    "at": {
+     "file": "server.js",
+     "line": 2,
+     "col": 7
+    },
+    "data": {
+     "name": "app",
+     "value": {
+      "t": "object",
+      "props": {
+       "get": {
+        "t": "function",
+        "name": "get"
+       },
+       "post": {
+        "t": "function",
+        "name": "post"
+       },
+       "put": {
+        "t": "function",
+        "name": "put"
+       },
+       "patch": {
+        "t": "function",
+        "name": "patch"
+       },
+       "delete": {
+        "t": "function",
+        "name": "delete"
+       },
+       "options": {
+        "t": "function",
+        "name": "options"
+       },
+       "use": {
+        "t": "function",
+        "name": "use"
+       }
+      },
+      "keys": 7
+     }
+    }
+   },
+   {
+    "seq": 5,
+    "action": 1,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 3,
+     "col": 1
+    },
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 6,
+    "action": 1,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 6,
+     "col": 1
+    },
+    "data": {
+     "step": 5,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 7,
+    "action": 1,
+    "kind": "task.queue",
+    "data": {
+     "task": 1,
+     "timer": 0,
+     "source": "host"
+    }
+   },
+   {
+    "seq": 8,
+    "action": 1,
+    "kind": "task.run",
+    "cause": {
+     "event": 7
+    },
+    "data": {
+     "task": 1,
+     "timer": 0,
+     "source": "host"
+    }
+   },
+   {
+    "seq": 9,
+    "action": 1,
+    "kind": "promise.then",
+    "at": {
+     "file": "server.js",
+     "line": 6,
+     "col": 1
+    },
+    "data": {
+     "promise": 1,
+     "state": "pending"
+    }
+   },
+   {
+    "seq": 10,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 11,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 12,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 13,
+    "action": 1,
+    "kind": "http.request",
+    "cause": {
+     "event": 2
+    },
+    "data": {
+     "method": "GET",
+     "url": "https://shop.example/cart",
+     "path": "/cart",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 14,
+    "action": 1,
+    "kind": "route.match",
+    "cause": {
+     "event": 13
+    },
+    "data": {
+     "route": "GET /cart",
+     "params": {}
+    }
+   },
+   {
+    "seq": 15,
+    "action": 1,
+    "kind": "handler.enter",
+    "cause": {
+     "event": 14
+    },
+    "data": {
+     "name": "(anonymous)",
+     "route": "GET /cart"
+    }
+   },
+   {
+    "seq": 16,
+    "action": 1,
+    "kind": "call.enter",
+    "at": {
+     "file": "server.js",
+     "line": 6,
+     "col": 18
+    },
+    "data": {
+     "fn": "(anonymous)",
+     "call": 1,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 17,
+    "action": 1,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 7,
+     "col": 3
+    },
+    "data": {
+     "step": 7,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 18,
+    "action": 1,
+    "kind": "http.response",
+    "cause": {
+     "event": 13
+    },
+    "data": {
+     "status": 200,
+     "reason": "OK",
+     "headers": [
+      [
+       "Content-Type",
+       "text/html; charset=utf-8"
+      ],
+      [
+       "Content-Length",
+       "73"
+      ]
+     ],
+     "body": "<form id=\"pay\" method=\"post\" action=\"/orders\"><button>Pay</button></form>",
+     "raw": "PGZvcm0gaWQ9InBheSIgbWV0aG9kPSJwb3N0IiBhY3Rpb249Ii9vcmRlcnMiPjxidXR0b24+UGF5PC9idXR0b24+PC9mb3JtPg=="
+    }
+   },
+   {
+    "seq": 19,
+    "action": 1,
+    "kind": "call.exit",
+    "cause": {
+     "event": 16
+    },
+    "at": {
+     "file": "server.js",
+     "line": 6,
+     "col": 18
+    },
+    "data": {
+     "fn": "(anonymous)",
+     "call": 1,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 20,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 21,
+    "action": 1,
+    "kind": "promise.then",
+    "at": {
+     "file": "server.js",
+     "line": 7,
+     "col": 3
+    },
+    "data": {
+     "promise": 2,
+     "state": "fulfilled"
+    }
+   },
+   {
+    "seq": 22,
+    "action": 1,
+    "kind": "microtask.queue",
+    "data": {
+     "source": "reaction",
+     "promise": 2
+    }
+   },
+   {
+    "seq": 23,
+    "action": 1,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 24,
+    "action": 1,
+    "kind": "http.receive",
+    "cause": {
+     "event": 18
+    },
+    "data": {
+     "status": 200,
+     "url": "https://shop.example/cart",
+     "headers": [
+      [
+       "Content-Type",
+       "text/html; charset=utf-8"
+      ],
+      [
+       "Content-Length",
+       "73"
+      ]
+     ],
+     "body": "<form id=\"pay\" method=\"post\" action=\"/orders\"><button>Pay</button></form>",
+     "site": true
+    }
+   },
+   {
+    "seq": 25,
+    "action": 1,
+    "kind": "cache.miss",
+    "cause": {
+     "rule": "cache-miss-nothing-stored"
+    },
+    "data": {
+     "url": "https://shop.example/cart"
+    }
+   },
+   {
+    "seq": 26,
+    "action": 1,
+    "kind": "cache.store",
+    "cause": {
+     "rule": "cache-store"
+    },
+    "data": {
+     "url": "https://shop.example/cart",
+     "stored": true
+    }
+   },
+   {
+    "seq": 27,
+    "action": 1,
+    "kind": "history.push",
+    "data": {
+     "index": 0,
+     "url": "https://shop.example/cart",
+     "method": "GET",
+     "length": 1
+    }
+   },
+   {
+    "seq": 28,
+    "action": 1,
+    "kind": "page.load",
+    "data": {
+     "url": "https://shop.example/cart",
+     "status": 200,
+     "title": "",
+     "links": [],
+     "forms": [
+      {
+       "id": "pay",
+       "action": "/orders",
+       "method": "POST",
+       "enctype": "application/x-www-form-urlencoded",
+       "fields": []
+      }
+     ]
+    }
+   },
+   {
+    "seq": 29,
+    "action": 2,
+    "kind": "form.submit",
+    "data": {
+     "url": "https://shop.example/orders",
+     "method": "POST",
+     "enctype": "application/x-www-form-urlencoded",
+     "entries": []
+    }
+   },
+   {
+    "seq": 30,
+    "action": 2,
+    "kind": "nav.start",
+    "data": {
+     "url": "https://shop.example/orders",
+     "method": "POST",
+     "how": "form"
+    }
+   },
+   {
+    "seq": 31,
+    "action": 2,
+    "kind": "request.build",
+    "data": {
+     "method": "POST",
+     "url": "https://shop.example/orders",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ],
+      [
+       "Content-Type",
+       "application/x-www-form-urlencoded"
+      ],
+      [
+       "Origin",
+       "https://shop.example"
+      ]
+     ],
+     "body": "",
+     "cookies": [],
+     "left": [],
+     "sameSite": true
+    }
+   },
+   {
+    "seq": 32,
+    "action": 2,
+    "kind": "http.send",
+    "data": {
+     "method": "POST",
+     "url": "https://shop.example/orders",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ],
+      [
+       "Content-Type",
+       "application/x-www-form-urlencoded"
+      ],
+      [
+       "Origin",
+       "https://shop.example"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 33,
+    "action": 2,
+    "kind": "task.queue",
+    "data": {
+     "task": 2,
+     "timer": 0,
+     "source": "host"
+    }
+   },
+   {
+    "seq": 34,
+    "action": 2,
+    "kind": "task.run",
+    "cause": {
+     "event": 33
+    },
+    "data": {
+     "task": 2,
+     "timer": 0,
+     "source": "host"
+    }
+   },
+   {
+    "seq": 35,
+    "action": 2,
+    "kind": "promise.then",
+    "at": {
+     "file": "server.js",
+     "line": 7,
+     "col": 3
+    },
+    "data": {
+     "promise": 3,
+     "state": "pending"
+    }
+   },
+   {
+    "seq": 36,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 37,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 38,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 39,
+    "action": 2,
+    "kind": "http.request",
+    "cause": {
+     "event": 32
+    },
+    "data": {
+     "method": "POST",
+     "url": "https://shop.example/orders",
+     "path": "/orders",
+     "headers": [
+      [
+       "Host",
+       "shop.example"
+      ],
+      [
+       "User-Agent",
+       "NexoraBrowser/1.0"
+      ],
+      [
+       "Accept",
+       "text/html"
+      ],
+      [
+       "Content-Type",
+       "application/x-www-form-urlencoded"
+      ],
+      [
+       "Origin",
+       "https://shop.example"
+      ]
+     ],
+     "body": ""
+    }
+   },
+   {
+    "seq": 40,
+    "action": 2,
+    "kind": "route.match",
+    "cause": {
+     "event": 39
+    },
+    "data": {
+     "route": "POST /orders",
+     "params": {}
+    }
+   },
+   {
+    "seq": 41,
+    "action": 2,
+    "kind": "handler.enter",
+    "cause": {
+     "event": 40
+    },
+    "data": {
+     "name": "(anonymous)",
+     "route": "POST /orders"
+    }
+   },
+   {
+    "seq": 42,
+    "action": 2,
+    "kind": "call.enter",
+    "at": {
+     "file": "server.js",
+     "line": 3,
+     "col": 21
+    },
+    "data": {
+     "fn": "(anonymous)",
+     "call": 2,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 43,
+    "action": 2,
+    "kind": "code.line",
+    "at": {
+     "file": "server.js",
+     "line": 4,
+     "col": 3
+    },
+    "data": {
+     "step": 4,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 44,
+    "action": 2,
+    "kind": "http.response",
+    "cause": {
+     "event": 39
+    },
+    "data": {
+     "status": 200,
+     "reason": "OK",
+     "headers": [
+      [
+       "Content-Type",
+       "text/html; charset=utf-8"
+      ],
+      [
+       "Content-Length",
+       "16"
+      ]
+     ],
+     "body": "<p>Thank you</p>",
+     "raw": "PHA+VGhhbmsgeW91PC9wPg=="
+    }
+   },
+   {
+    "seq": 45,
+    "action": 2,
+    "kind": "call.exit",
+    "cause": {
+     "event": 42
+    },
+    "at": {
+     "file": "server.js",
+     "line": 3,
+     "col": 21
+    },
+    "data": {
+     "fn": "(anonymous)",
+     "call": 2,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 46,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 47,
+    "action": 2,
+    "kind": "promise.then",
+    "at": {
+     "file": "server.js",
+     "line": 4,
+     "col": 3
+    },
+    "data": {
+     "promise": 4,
+     "state": "fulfilled"
+    }
+   },
+   {
+    "seq": 48,
+    "action": 2,
+    "kind": "microtask.queue",
+    "data": {
+     "source": "reaction",
+     "promise": 4
+    }
+   },
+   {
+    "seq": 49,
+    "action": 2,
+    "kind": "microtask.run",
+    "data": {}
+   },
+   {
+    "seq": 50,
+    "action": 2,
+    "kind": "http.receive",
+    "cause": {
+     "event": 44
+    },
+    "data": {
+     "status": 200,
+     "url": "https://shop.example/orders",
+     "headers": [
+      [
+       "Content-Type",
+       "text/html; charset=utf-8"
+      ],
+      [
+       "Content-Length",
+       "16"
+      ]
+     ],
+     "body": "<p>Thank you</p>",
+     "site": true
+    }
+   },
+   {
+    "seq": 51,
+    "action": 2,
+    "kind": "cache.bypass",
+    "cause": {
+     "rule": "cache-unsafe-method"
+    },
+    "data": {
+     "url": "https://shop.example/orders"
+    }
+   },
+   {
+    "seq": 52,
+    "action": 2,
+    "kind": "history.push",
+    "data": {
+     "index": 1,
+     "url": "https://shop.example/orders",
+     "method": "POST",
+     "length": 2
+    }
+   },
+   {
+    "seq": 53,
+    "action": 2,
+    "kind": "page.load",
+    "data": {
+     "url": "https://shop.example/orders",
+     "status": 200,
+     "title": "",
+     "links": [],
+     "forms": []
+    }
+   },
+   {
+    "seq": 54,
+    "action": 3,
+    "kind": "reload.confirm",
+    "cause": {
+     "rule": "http-safe-methods"
+    },
+    "data": {
+     "url": "https://shop.example/orders",
+     "method": "POST"
+    }
+   }
+  ]
+ }
+}
