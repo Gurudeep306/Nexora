@@ -101,5 +101,7 @@ export function isReaderRoute(pathname: string): boolean {
   // A written lesson (/courses/<subject>/<lesson>) or a DSA lesson (/courses/dsa/<topic>[/<page>]);
   // a skill (/courses/<id>/skill/…) and practice are not reading pages.
   if (/\/(practice|skill)(\/|$)/.test(pathname)) return false
+  // An Engineering lesson (/engineering/<id>-<slug>) and its staff preview (BLUEPRINT.md §5).
+  if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname)) return true
   return /^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)
 }

@@ -11,7 +11,7 @@ import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
 import { useQuickChat } from '@/components/social/chat/quick'
-import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPrototypeRoute, HiveRoute } from '@/components/admin/AdminRoute'
+import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, HiveRoute } from '@/components/admin/AdminRoute'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -61,6 +61,7 @@ const GateDailyPage = lazy(pageLoaders.GateDailyPage)
 const GateTestsPage = lazy(pageLoaders.GateTestsPage)
 const GateTestPage = lazy(pageLoaders.GateTestPage)
 const NotesLessonPage = lazy(pageLoaders.NotesLessonPage)
+const EngineeringPage = lazy(pageLoaders.EngineeringPage)
 const NotesFontsPage = lazy(pageLoaders.NotesFontsPage)
 const SocialPage = lazy(pageLoaders.SocialPage)
 const MessagesPage = lazy(pageLoaders.MessagesPage)
@@ -289,6 +290,12 @@ export default function App() {
             <Route path="/admin/problems/:id" element={<AuthorRoute />} />
             <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
             <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />
+            <Route path="/engineering-preview" element={<EngineeringPreviewRoute />} />
+            {/* Nexora Engineering (BLUEPRINT.md §5): one set of addresses under /engineering; Courses' address only redirects. */}
+            <Route path="/engineering" element={<EngineeringPage />} />
+            <Route path="/engineering/:slug" element={<EngineeringPage />} />
+            <Route path="/courses/engineering" element={<Moved to={() => '/engineering'} />} />
+            <Route path="/courses/engineering/*" element={<Moved to={(p) => `/engineering/${p['*'] ?? ''}`.replace(/\/$/, '')} />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

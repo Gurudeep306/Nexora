@@ -7,7 +7,18 @@ import type { OutlineItem } from './outlineSpy'
  * "On this page": the lesson's headings, with a clay tick that slides to the
  * section being read (the scroll spy's `active` id).
  */
-export function Outline({ items, active, onFold }: { items: OutlineItem[]; active: string | null; onFold?: () => void }) {
+export function Outline({
+  items,
+  active,
+  onFold,
+  labels = { head: 'On this page', fold: 'Fold On this page' },
+}: {
+  items: OutlineItem[]
+  active: string | null
+  onFold?: () => void
+  /** the words shown, for pages in another language (the Engineering course's own messages) */
+  labels?: { head: string; fold: string }
+}) {
   const list = useRef<HTMLOListElement>(null)
 
   // Where each link sits, read when the list is laid out (a ResizeObserver
@@ -31,9 +42,9 @@ export function Outline({ items, active, onFold }: { items: OutlineItem[]; activ
   return (
     <>
       <div className="nr-toc-top">
-        <p className="nr-toc-head">On this page</p>
+        <p className="nr-toc-head">{labels.head}</p>
         {onFold && (
-          <button type="button" className="nr-icon" onClick={onFold} aria-label="Fold On this page" title="Fold On this page  ]">
+          <button type="button" className="nr-icon" onClick={onFold} aria-label={labels.fold} title={`${labels.fold}  ]`}>
             <PanelRightClose className="size-4" aria-hidden="true" />
           </button>
         )}
