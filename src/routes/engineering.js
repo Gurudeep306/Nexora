@@ -398,8 +398,8 @@ function createEngineeringRouter({
       await run('UPDATE eng_repo SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]);
       return res.status(429).json({ error: 'eng.ui.map.repo.share', limit: repo.DAILY });
     }
-    const out = await repo.streamArchive(target, res, { fetchImpl: repoFetch });
-    if (out.sent === false) await run('UPDATE eng_repo SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]);
+    // nothing reached the learner: the share is given back before the error answer goes out
+    await repo.streamArchive(target, res, { fetchImpl: repoFetch, beforeError: () => run('UPDATE eng_repo SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]) });
   }));
 
   router.delete('/api/engineering/me', auth, dataLimit, safe('delete', async (req, res) => {
