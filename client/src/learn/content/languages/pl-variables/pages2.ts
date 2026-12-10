@@ -1,5 +1,5 @@
 import type { Page } from '@/learn/types'
-import { prog } from './pages1'
+import { prog } from '../prog'
 
 /*
  * Variables, values and types — pages 3 to 5: types, constants and names.

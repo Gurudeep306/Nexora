@@ -634,7 +634,7 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   41 topics in `curriculum.ts`). Every lab is compiled, run and compared byte
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). Written so far:
-  `pl-variables`. One topic per pull request.
+  `pl-first-program`, `pl-variables`; labs share `prog` from `languages/prog.ts`. One topic per pull request.
 - **AI courses (planned, not built):** the plan, agent rules, notation, the
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows

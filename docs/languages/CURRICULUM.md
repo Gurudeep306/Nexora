@@ -48,11 +48,11 @@ folder exists and `meta.ready` is true.
 
 | Topic | Status |
 |---|---|
+| `pl-first-program` Your first program | written: 5 pages, 7 labs (49 programs), 1 animation, 20 questions |
 | `pl-variables` Variables, values and types | written: 5 pages, 13 labs (60 programs), 3 animations, 20 questions |
 | everything else | not written |
 
-Next in order: `pl-first-program`, then `pl-numbers`, `pl-text`,
-`pl-input-output`. Write one topic per pull request, to the quality bar in
+Next in order: `pl-numbers`, then `pl-text`, `pl-input-output`. Write one topic per pull request, to the quality bar in
 the README, and update this table in the same pull request.
 
 ## Checking a topic

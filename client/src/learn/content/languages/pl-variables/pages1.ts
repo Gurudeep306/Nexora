@@ -1,4 +1,5 @@
 import type { Page } from '@/learn/types'
+import { prog } from '../prog'
 
 /*
  * Variables, values and types — pages 1 and 2: what a variable is, and how
@@ -6,9 +7,6 @@ import type { Page } from '@/learn/types'
  * scripts/languages/verify.mjs (each program is compiled, run and its output
  * compared byte for byte).
  */
-
-/** A program written as it appears in the editor: backslashes stay as typed, the first newline goes. */
-export const prog = (s: TemplateStringsArray) => String.raw(s).replace(/^\n/, '')
 
 export const idea: Page = {
   id: 'idea',
