@@ -1,6 +1,6 @@
 # P10 — The quality rig and the lesson studio
 
-**Status:** done ([Gurudeep306/Nexora#PRNUM](https://github.com/Gurudeep306/Nexora/pull/PRNUM)). **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p10-quality-rig-<timestamp>`.
+**Status:** done ([Gurudeep306/Nexora#371](https://github.com/Gurudeep306/Nexora/pull/371)). **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p10-quality-rig-<timestamp>`.
 **Pull request title:** `Engineering P10: The quality rig and the lesson studio`.
 
 ## Goal

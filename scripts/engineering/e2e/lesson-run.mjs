@@ -314,6 +314,18 @@ async function photograph(page, ctx, { url, source, lesson, setup, checks }) {
     if (pinnedAxe === null) pinnedAxe = await axe(page)
     const stage = page.locator('section.el-stage')
     await stage.scrollIntoViewIfNeeded()
+    // The picture is of the stage alone: fixed or sticky page chrome (the top
+    // bar, the lesson's search bar, a focused "Skip to content" link) would
+    // otherwise sit over it, and differently on every run.
+    await page.evaluate(() => {
+      document.activeElement?.blur?.()
+      const stage = document.querySelector('section.el-stage')
+      for (const el of document.querySelectorAll('body *')) {
+        if (!(el instanceof HTMLElement) || el.contains(stage) || stage?.contains(el)) continue
+        const pos = getComputedStyle(el).position
+        if (pos === 'fixed' || pos === 'sticky') el.style.setProperty('visibility', 'hidden', 'important')
+      }
+    })
     await page.waitForTimeout(300)
     const png = await stage.screenshot({ animations: 'disabled', caret: 'hide', scale: 'css' })
     const name = `${step.id}.png`
