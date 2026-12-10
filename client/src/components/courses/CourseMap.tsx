@@ -77,7 +77,9 @@ const SubjectBox = memo(function SubjectBox({ data, selected }: NodeProps<Subjec
         <MiniWeb subject={s} progress={progress?.chapters} className="cm-web" />
       </div>
       <div className="cm-status">
-        {state === 'new'
+        {s.soon
+          ? `${s.chapters.length} modules · coming soon`
+          : state === 'new'
           ? `${s.chapters.length} chapters · ${s.pyqs ? `${s.pyqs} GATE questions` : `${s.lessons} lessons`}`
           : `${doneChapters} of ${s.chapters.length} chapters · ${pct(progress?.done ?? 0)}`}
       </div>

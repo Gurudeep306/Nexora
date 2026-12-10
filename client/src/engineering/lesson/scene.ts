@@ -1,0 +1,70 @@
+/*
+  A lesson's scenes (LESSON-SPEC.md §3): each export of scenes.ts lists the
+  views it shows and the parts of its picture code lines link to (the checker
+  reads those two), and the player reads the rest:
+
+    actions  the story the Browser model plays on the lesson's app (its code
+             files, run by the Sandbox), one action per step
+    at       for a prediction: the story step it asks about; the stage stops
+             just before it until the learner has answered
+    host     the host the app answers on (default "shop.example")
+
+  A scene with no actions shows its views with nothing played yet.
+*/
+import type { StoryAction, StoryRecord, StoryRun } from '../views/time/story.ts'
+import { firstActions, playStory, storyRecord } from '../views/time/story.ts'
+import type { ViewId } from '../views/Stage.tsx'
+import type { LessonBundle } from './content.ts'
+
+export interface SceneDef {
+  views: ViewId[]
+  parts: string[]
+  actions?: StoryAction[]
+  at?: number
+  host?: string
+}
+
+const base = (f: string) => f.split('/').pop()!
+
+/** The story record a scene plays: the lesson's code on its host, the scene's actions, seed 1. */
+export function sceneRecord(bundle: LessonBundle, scene: SceneDef): StoryRecord {
+  const files: Record<string, string> = {}
+  for (const [path, text] of Object.entries(bundle.files)) files[base(path)] = text
+  const entry = base(bundle.lesson.code[0] ?? 'server.js')
+  return storyRecord({ files, entry, host: scene.host ?? 'shop.example' }, [...(scene.actions ?? [])])
+}
+
+/** The record cut before the step a prediction asks about (the stage waits there until the answer). */
+export function beforeAnswer(record: StoryRecord, scene: SceneDef): StoryRecord {
+  return scene.at ? firstActions(record, scene.at - 1) : record
+}
+
+/** The step the stage opens on: the moment in question once answered, else the last step played. */
+export function openingStep(run: StoryRun, scene: SceneDef, answered: boolean): number {
+  if (!run.steps.length) return 0
+  if (scene.at && answered) return Math.min(scene.at - 1, run.steps.length - 1)
+  return run.steps.length - 1
+}
+
+export type Player = (record: StoryRecord) => Promise<StoryRun>
+
+/** Plays each record once (the same record always gives the same run, story.ts). */
+export function cachedPlayer(play: Player): Player {
+  const cache = new Map<string, Promise<StoryRun>>()
+  return (record) => {
+    const key = JSON.stringify(record)
+    let p = cache.get(key)
+    if (!p) {
+      p = play(record)
+      cache.set(key, p)
+      p.catch(() => cache.delete(key))
+    }
+    return p
+  }
+}
+
+/** Plays a story in the page: the Browser model with the Sandbox's code in a worker. */
+export async function playInPage(record: StoryRecord): Promise<StoryRun> {
+  const { Sandbox } = await import('../engines/sandbox/engine.ts')
+  return playStory(record, { sandbox: (o) => Sandbox.app(o) })
+}

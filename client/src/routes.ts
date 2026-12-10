@@ -68,6 +68,8 @@ export const pageLoaders = {
   AdminPage: () => import('@/pages/AdminPage'),
   EngineeringPrototypePage: () => import('@/pages/engineering/prototype/EngineeringPrototypePage'),
   EngineeringGalleryPage: () => import('@/pages/engineering/gallery/EngineeringGalleryPage'),
+  EngineeringPreviewPage: () => import('@/pages/engineering/preview/EngineeringPreviewPage'),
+  EngineeringPage: () => import('@/pages/engineering/EngineeringPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
   HivePage: () => import('@/hive/HivePage'),
 } satisfies Record<string, Loader>
@@ -96,6 +98,7 @@ const BY_SEGMENT: Record<string, Loader[]> = {
   auth: [pageLoaders.AuthPage],
   admin: [pageLoaders.AdminPage],
   hive: [pageLoaders.HivePage],
+  engineering: [pageLoaders.EngineeringPage],
 }
 
 const started = new Set<Loader>()

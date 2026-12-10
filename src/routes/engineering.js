@@ -1,11 +1,26 @@
 /*
-  Nexora Engineering's server API (docs/engineering/CONTRACTS.md C7). Phase
-  P46 adds the labs and "Go deeper"; P08 adds progress, predictions, checks,
-  completion, Ask and the learner's own data.
+  Nexora Engineering's server API (docs/engineering/CONTRACTS.md C7). P46
+  added the labs and "Go deeper"; P08 adds progress, predictions, checks,
+  the AI check, drills, completion, placement and the learner's own data
+  (P09 adds Ask).
 
-    POST /api/engineering/labs/:module/submit   { files } → 202 { state: "queued" }
-    GET  /api/engineering/labs/:module/result   → { state, score?, report? }
-    POST /api/engineering/lessons/:id/deeper    { problem, answer } → { correct }
+    GET    /api/engineering/progress                 → { lessons, placement }
+    POST   /api/engineering/lessons/:id/predictions  { step, option } → { ok }
+    POST   /api/engineering/lessons/:id/check        { answers } → { correct, reasons }
+    POST   /api/engineering/lessons/:id/ai-check     { step, answer } → { ok, correct }
+    POST   /api/engineering/lessons/:id/drill        { drill, answer } → { ok }
+    POST   /api/engineering/lessons/:id/complete     → { ok } | 409 { missing }
+    POST   /api/engineering/placement/:module        { answers } → { passed, correct, total, reasons }
+    GET    /api/engineering/me/export                → all my learning data
+    DELETE /api/engineering/me                       → { ok }
+    POST   /api/engineering/labs/:module/submit      { files } → 202 { state: "queued" }
+    GET    /api/engineering/labs/:module/result      → { state, score?, report? }
+    POST   /api/engineering/lessons/:id/deeper       { problem, answer } → { correct }
+
+  Grading and "what is still missing" come from one file the page uses too
+  (client/src/engineering/lesson/rules.ts), so the on-device mode (RISKS.md
+  R15) and the server always agree. Predictions and AI checks are recorded
+  once per step: the first answer stands.
 
   Labs are judged here, never in the browser (src/engineering/judge.js,
   RISKS.md R46). Go deeper answers are practice: checked with the same
@@ -19,7 +34,7 @@ const express = require('express');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { run } = require('../db');
+const { run, get, all, runBatch } = require('../db');
 const { requireAuthenticatedUser } = require('../middleware/auth');
 const { createJudge } = require('../engineering/judge');
 
@@ -63,6 +78,79 @@ function lessonIndex(contentDir) {
     }
   }
   return out;
+}
+
+/** Every module's placement check, by module: <module>/placement/placement.json (CONTRACTS.md C6). */
+function placementIndex(contentDir) {
+  const out = new Map();
+  if (!fs.existsSync(contentDir)) return out;
+  for (const m of fs.readdirSync(contentDir)) {
+    const file = path.join(contentDir, m, 'placement', 'placement.json');
+    if (!/^[0-9]{2}-/.test(m) || !fs.existsSync(file)) continue;
+    try {
+      const placement = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (placement.module === m) out.set(m, placement);
+    } catch {
+      // a broken placement check fails npm run engineering:check; it is skipped here
+    }
+  }
+  return out;
+}
+
+/** The lesson rules shared with the page (grading, what is missing). */
+let rulesPromise = null;
+const lessonRules = () => (rulesPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/lesson/rules.ts')).href));
+
+/** The tables that hold a learner's Engineering data, for export and delete. */
+const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper'];
+/** Columns never given back: a lab's seed picks its hidden variants (RISKS.md R46). */
+const HIDDEN_COLUMNS = { eng_labs: ['seed'] };
+/** Columns stored as JSON text, given back as JSON. */
+const JSON_COLUMNS = { eng_checks: ['answers'], eng_placement: ['answers'], eng_labs: ['report'], eng_deeper: ['answer'] };
+const parse = (text) => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
+};
+
+/** What a learner has answered in one lesson (the shape rules.missingParts reads). */
+async function answeredIn(user, lessonId) {
+  const [p, a, c, d] = await Promise.all([
+    all('SELECT step FROM eng_predictions WHERE user_id = ? AND lesson_id = ?', [user, lessonId]),
+    all('SELECT step FROM eng_ai_checks WHERE user_id = ? AND lesson_id = ?', [user, lessonId]),
+    get('SELECT MAX(score) AS best FROM eng_checks WHERE user_id = ? AND lesson_id = ?', [user, lessonId]),
+    all('SELECT DISTINCT drill FROM eng_drills WHERE user_id = ? AND lesson_id = ?', [user, lessonId]),
+  ]);
+  return {
+    predictions: p.map((r) => r.step),
+    ai: a.map((r) => r.step),
+    check: c?.best == null ? null : Number(c.best),
+    drills: d.map((r) => r.drill),
+  };
+}
+
+/** GET /progress: every lesson I started and every module's placement. */
+async function progressOf(user) {
+  const [rows, p, a, c, d, pl] = await Promise.all([
+    all('SELECT lesson_id, version, state, done_at FROM eng_progress WHERE user_id = ?', [user]),
+    all('SELECT lesson_id, step FROM eng_predictions WHERE user_id = ?', [user]),
+    all('SELECT lesson_id, step FROM eng_ai_checks WHERE user_id = ?', [user]),
+    all('SELECT lesson_id, MAX(score) AS best FROM eng_checks WHERE user_id = ? GROUP BY lesson_id', [user]),
+    all('SELECT DISTINCT lesson_id, drill FROM eng_drills WHERE user_id = ?', [user]),
+    all('SELECT module, MAX(passed) AS passed, MIN(CASE WHEN passed = 1 THEN at END) AS first_pass, MAX(at) AS last FROM eng_placement WHERE user_id = ? GROUP BY module', [user]),
+  ]);
+  const lessons = {};
+  for (const r of rows) lessons[r.lesson_id] = { version: r.version, state: r.state, predictions: [], ai: [], check: null, drills: [], doneAt: r.done_at ?? null };
+  const of = (id) => lessons[id];
+  for (const r of p) of(r.lesson_id)?.predictions.push(r.step);
+  for (const r of a) of(r.lesson_id)?.ai.push(r.step);
+  for (const r of c) if (of(r.lesson_id)) of(r.lesson_id).check = r.best == null ? null : Number(r.best);
+  for (const r of d) of(r.lesson_id)?.drills.push(r.drill);
+  const placement = {};
+  for (const r of pl) placement[r.module] = { passed: !!r.passed, at: Number(r.passed ? r.first_pass : r.last) };
+  return { lessons, placement };
 }
 
 /** The engines a run check may use, in Node (loaded once, on the first run check). */
@@ -114,6 +202,140 @@ function createEngineeringRouter({
     }
   });
 
+  const answerLimit = userLimiter(120, 60 * 1000);
+  const readLimit = userLimiter(120, 60 * 1000);
+  const dataLimit = userLimiter(10, 60 * 1000);
+  let placements = null;
+  const placementsByModule = () => (placements ??= placementIndex(contentDir));
+  /** A handler that answers 500 with a message id when something unexpected fails. */
+  const safe = (what, fn) => async (req, res) => {
+    try {
+      await fn(req, res);
+    } catch (e) {
+      console.warn(`[engineering] ${what} failed`, e?.message);
+      if (!res.headersSent) res.status(500).json({ error: 'eng.ui.player.unavailable' });
+    }
+  };
+  /** The lesson named in the address, or a 404 already sent. */
+  const lessonOf = (req, res) => {
+    const found = lessonsById().get(req.params.id);
+    if (!found) res.status(404).json({ error: 'eng.ui.player.unknown-lesson' });
+    return found?.lesson ?? null;
+  };
+  /** A lesson becomes "started" with its first answer. */
+  const start = (user, lesson) =>
+    run("INSERT OR IGNORE INTO eng_progress (user_id, lesson_id, version, state, read_at, done_at) VALUES (?, ?, ?, 'started', ?, NULL)", [user, lesson.id, lesson.version, Date.now()]);
+
+  router.get('/api/engineering/progress', auth, readLimit, safe('progress', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json(await progressOf(req.sessionUser.username));
+  }));
+
+  router.post('/api/engineering/lessons/:id/predictions', auth, answerLimit, json, safe('prediction', async (req, res) => {
+    const lesson = lessonOf(req, res);
+    if (!lesson) return;
+    const { predictionValid, predictionRight } = await lessonRules();
+    const step = lesson.steps.find((s) => s.id === req.body?.step && s.kind === 'predict');
+    if (!step || !predictionValid(step, req.body?.option)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
+    const user = req.sessionUser.username;
+    await start(user, lesson);
+    await run('INSERT OR IGNORE INTO eng_predictions (user_id, lesson_id, step, option, correct, at) VALUES (?, ?, ?, ?, ?, ?)', [
+      user, lesson.id, step.id, String(req.body.option), predictionRight(step, req.body.option) ? 1 : 0, Date.now(),
+    ]);
+    res.json({ ok: true });
+  }));
+
+  router.post('/api/engineering/lessons/:id/check', auth, answerLimit, json, safe('check', async (req, res) => {
+    const lesson = lessonOf(req, res);
+    if (!lesson) return;
+    const { grade, answersSome } = await lessonRules();
+    const answers = req.body?.answers;
+    if (!lesson.check.length || !answersSome(lesson.check, answers)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
+    const g = grade(lesson.check, answers);
+    const kept = Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([id, r]) => [id, r.picked]));
+    const user = req.sessionUser.username;
+    await start(user, lesson);
+    await run('INSERT INTO eng_checks (user_id, lesson_id, answers, score, at) VALUES (?, ?, ?, ?, ?)', [user, lesson.id, JSON.stringify(kept), g.correct / g.total, Date.now()]);
+    res.json({ correct: g.correct, reasons: g.reasons });
+  }));
+
+  router.post('/api/engineering/lessons/:id/ai-check', auth, answerLimit, json, safe('ai-check', async (req, res) => {
+    const lesson = lessonOf(req, res);
+    if (!lesson) return;
+    const { aiCheckValid } = await lessonRules();
+    const step = lesson.steps.find((s) => s.id === req.body?.step && s.kind === 'ai-check');
+    if (!step || !aiCheckValid(step, req.body?.answer)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
+    const user = req.sessionUser.username;
+    const correct = req.body.answer === String(step.answer);
+    await start(user, lesson);
+    await run('INSERT OR IGNORE INTO eng_ai_checks (user_id, lesson_id, step, answer, correct, at) VALUES (?, ?, ?, ?, ?, ?)', [user, lesson.id, step.id, req.body.answer, correct ? 1 : 0, Date.now()]);
+    res.json({ ok: true, correct });
+  }));
+
+  router.post('/api/engineering/lessons/:id/drill', auth, answerLimit, json, safe('drill', async (req, res) => {
+    const lesson = lessonOf(req, res);
+    if (!lesson) return;
+    const { MAX_DRILL_CHARS } = await lessonRules();
+    const drill = req.body?.drill;
+    const answer = typeof req.body?.answer === 'string' ? req.body.answer.trim() : '';
+    if (!lesson.drill.includes(drill)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
+    if (!answer || [...answer].length > MAX_DRILL_CHARS) return res.status(400).json({ error: 'eng.ui.drill.too-long' });
+    const user = req.sessionUser.username;
+    await start(user, lesson);
+    await run('INSERT INTO eng_drills (user_id, lesson_id, drill, answer, at) VALUES (?, ?, ?, ?, ?)', [user, lesson.id, drill, answer, Date.now()]);
+    res.json({ ok: true });
+  }));
+
+  router.post('/api/engineering/lessons/:id/complete', auth, answerLimit, safe('complete', async (req, res) => {
+    const lesson = lessonOf(req, res);
+    if (!lesson) return;
+    const { missingParts } = await lessonRules();
+    const user = req.sessionUser.username;
+    const missing = missingParts(lesson, await answeredIn(user, lesson.id));
+    if (missing.length) return res.status(409).json({ missing });
+    await start(user, lesson);
+    // Marked once: a lesson already done keeps its first date and version.
+    await run("UPDATE eng_progress SET state = 'done', version = ?, done_at = ? WHERE user_id = ? AND lesson_id = ? AND state <> 'done'", [lesson.version, Date.now(), user, lesson.id]);
+    res.json({ ok: true });
+  }));
+
+  router.post('/api/engineering/placement/:module', auth, answerLimit, json, safe('placement', async (req, res) => {
+    const placement = placementsByModule().get(req.params.module);
+    if (!placement) return res.status(404).json({ error: 'eng.ui.placement.unknown' });
+    const { gradePlacement, answersSome } = await lessonRules();
+    if (!answersSome(placement.questions, req.body?.answers)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
+    const g = gradePlacement(placement, req.body.answers);
+    const kept = Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([id, r]) => [id, r.picked]));
+    await run('INSERT INTO eng_placement (user_id, module, answers, score, passed, at) VALUES (?, ?, ?, ?, ?, ?)', [
+      req.sessionUser.username, placement.module, JSON.stringify(kept), g.correct / g.total, g.passed ? 1 : 0, Date.now(),
+    ]);
+    res.json(g);
+  }));
+
+  router.get('/api/engineering/me/export', auth, dataLimit, safe('export', async (req, res) => {
+    const user = req.sessionUser.username;
+    const out = { kind: 'nexora-engineering-export', version: 1, exportedAt: new Date().toISOString(), tables: {} };
+    for (const table of MY_TABLES) {
+      const rows = await all(`SELECT * FROM ${table} WHERE user_id = ?`, [user]);
+      out.tables[table] = rows.map((r) => {
+        const row = { ...r };
+        delete row.user_id;
+        for (const c of HIDDEN_COLUMNS[table] ?? []) delete row[c];
+        for (const c of JSON_COLUMNS[table] ?? []) if (typeof row[c] === 'string') row[c] = parse(row[c]);
+        return row;
+      });
+    }
+    res.set('Cache-Control', 'no-store');
+    res.set('Content-Disposition', 'attachment; filename="nexora-engineering.json"');
+    res.json(out);
+  }));
+
+  router.delete('/api/engineering/me', auth, dataLimit, safe('delete', async (req, res) => {
+    const user = req.sessionUser.username;
+    await runBatch(MY_TABLES.map((table) => [`DELETE FROM ${table} WHERE user_id = ?`, [user]]));
+    res.json({ ok: true });
+  }));
+
   router.post('/api/engineering/lessons/:id/deeper', auth, deeperLimit, json, async (req, res) => {
     const found = lessonsById().get(req.params.id);
     const problem = found?.lesson.deeper?.problems.find((p) => p.id === req.body?.problem);
@@ -150,4 +372,4 @@ function createEngineeringRouter({
   return router;
 }
 
-module.exports = { createEngineeringRouter, lessonIndex };
+module.exports = { createEngineeringRouter, lessonIndex, placementIndex, MY_TABLES };

@@ -1,6 +1,6 @@
 # P08 — The lesson player, progress API and the course on the site
 
-**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p08-player-and-site-<timestamp>`.
+**Status:** done (see the status table for its pull request). **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p08-player-and-site-<timestamp>`.
 **Pull request title:** `Engineering P08: The lesson player, progress API and the course on the site`.
 
 ## Goal
@@ -38,7 +38,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 - `client/src/engineering/lesson/` (player, predictions, check, AI check step, drill hand-off, done-only-when-earned)
 - `src/routes/engineering.js`, migrations for the tables
-- `content/courses/…` entry, `pages/explore/features.ts`, `lib/lessonSearch.ts`
+- `scripts/courses/build-tree.mjs` (the subject), `client/src/pages/explore/features.ts`, `client/src/lib/lessonSearch.ts`
 - `tests/engineering-api*.test.js`
 
 ## Steps
@@ -47,7 +47,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 2. API and tables; 409 on early completion; recorded once per step.
 3. Placement check and expert form.
 4. Export and delete; under-18 local mode.
-5. Courses subject "Software engineering" redirecting to `/engineering` ("coming soon" until P12 publishes), Explore entry, search index.
+5. Courses subject "Nexora Engineering" (BLUEPRINT.md §5) redirecting to `/engineering` ("coming soon" until P12 publishes), Explore entry, search index.
 
 ## Tests and checks
 

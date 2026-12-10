@@ -1,0 +1,639 @@
+/*
+  The Engineering lesson page (UX.md §1–2) inside the site's reader
+  (styles/reader.css: nr-layout, nr-main, nr-prose). Solid boxes (ui-solid),
+  tokens only, light and dark, every control at least 44 px, nothing moves
+  under reduced motion.
+*/
+.el-page-msg {
+  max-width: 46rem;
+  margin: 3rem auto;
+  padding-inline: 16px;
+  color: var(--color-text-secondary);
+}
+
+/* The stage and wide parts break out of the text column. */
+.nr-main .nr-prose > .el-step-wrap {
+  max-width: var(--nr-wide);
+}
+.el-step-wrap > .el-step {
+  max-width: var(--nr-col);
+  margin-inline: auto;
+}
+.el-step {
+  margin-block: 2.25rem;
+  scroll-margin-top: 1rem;
+}
+.el-step-h,
+.el-box-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display, inherit);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+.el-anchor {
+  display: block;
+  scroll-margin-top: 1rem;
+}
+
+/* Markdown text. */
+.el-md {
+  color: var(--color-text-primary);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.el-md > * + * {
+  margin-top: 0.85em;
+}
+.el-md a {
+  color: var(--color-accent-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.el-md code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 7%, transparent);
+}
+.el-md pre {
+  overflow-x: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+}
+.el-md pre code {
+  padding: 0;
+  background-color: transparent;
+}
+.el-md ul,
+.el-md ol {
+  padding-left: 1.4em;
+}
+.el-md ul {
+  list-style: disc;
+}
+.el-md ol {
+  list-style: decimal;
+}
+
+/* The stage: one box in the reading column. It is taller than most windows,
+   so it never sticks; each scene step has a "See it on the stage" button. */
+.el-stage {
+  margin-block: 1.5rem 2.5rem;
+  padding: 10px;
+  border-radius: 16px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  min-width: 0;
+}
+.el-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 8px;
+  min-width: 0;
+}
+.el-stage-h {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.el-stage.is-folded {
+  padding-bottom: 2px;
+}
+.el-stage-msg,
+.el-stage-wait {
+  margin: 0;
+  padding: 18px 12px;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+.el-stage-wait {
+  padding: 10px 6px 2px;
+  font-size: 0.875rem;
+}
+.el-see {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+}
+
+/* Boxes: a prediction, the AI check, the check, a drill, the placement check. */
+.el-box {
+  display: grid;
+  gap: 12px;
+  margin-block: 1rem;
+  padding: 16px;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+  min-width: 0;
+}
+.el-box-q .el-md,
+.el-box-q {
+  font-weight: 500;
+}
+.el-box-h {
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.el-hint,
+.el-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+.el-options {
+  display: grid;
+  gap: 8px;
+}
+.el-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+  overflow-wrap: anywhere;
+}
+button.el-option:hover {
+  background-color: color-mix(in oklch, var(--color-text-primary) 9%, transparent);
+}
+button.el-option:focus-visible,
+.el-see:focus-visible,
+.el-tree-link:focus-visible,
+.el-pager-link:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+.el-option.is-picked {
+  background-color: color-mix(in oklch, var(--color-state-warning) 12%, transparent);
+}
+.el-option.is-picked[data-right] {
+  background-color: color-mix(in oklch, var(--color-state-success) 12%, transparent);
+}
+.el-option-key {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 6px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.el-why {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 4%, transparent);
+}
+.el-why-mark {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.el-why.is-right .el-why-mark {
+  color: var(--color-state-success);
+}
+.el-why.is-wrong .el-why-mark {
+  color: var(--color-state-warning);
+}
+.el-why .el-md {
+  font-size: 0.9375rem;
+}
+.el-fold > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+.el-fold[open] > summary {
+  margin-bottom: 6px;
+}
+.el-other {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.el-other-text {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+}
+.el-indepth {
+  padding: 4px 14px 10px;
+  border-radius: 12px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 4%, transparent);
+}
+.el-reveal {
+  display: grid;
+  gap: 8px;
+}
+.el-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.el-value input {
+  min-height: 44px;
+  min-width: 0;
+  flex: 1 1 10rem;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+}
+
+/* Questions (the check, the placement check). */
+.el-questions {
+  display: grid;
+  gap: 16px;
+}
+.el-q {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.el-q legend {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 0;
+}
+.el-q-n {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.el-q-options {
+  display: grid;
+  gap: 6px;
+}
+.el-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.el-radio input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent-brand);
+}
+.el-radio.is-answer {
+  background-color: color-mix(in oklch, var(--color-state-success) 12%, transparent);
+}
+.el-radio.is-wrong {
+  background-color: color-mix(in oklch, var(--color-state-warning) 12%, transparent);
+}
+.el-q:disabled .el-radio {
+  cursor: default;
+}
+.el-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.el-touch {
+  min-height: 44px;
+}
+.el-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+.el-failed {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-state-error);
+}
+.el-drill {
+  display: grid;
+  gap: 10px;
+}
+
+/* The code a step walks. */
+.el-slice {
+  margin: 1.25rem 0 0;
+  padding: 12px;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+  min-width: 0;
+}
+.el-slice figcaption {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.el-slice ol {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.el-slice li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 2px;
+  padding: 6px 4px;
+  border-radius: 8px;
+}
+.el-slice li + li {
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 7%, transparent);
+}
+.el-slice-n {
+  grid-row: span 2;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+.el-slice-code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+.el-slice-what {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+/* Sources. */
+.el-sources {
+  display: grid;
+  gap: 6px;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.el-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* The placement offer and the expert form note. */
+.el-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-block: 0.5rem 1rem;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background-color: var(--color-bg-surface);
+}
+.el-banner p {
+  margin: 0;
+  flex: 1 1 18rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+.el-preview {
+  margin-block: 0.75rem;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  background-color: color-mix(in oklch, var(--color-state-info) 10%, transparent);
+}
+
+/* Your learning data. */
+.el-privacy {
+  display: grid;
+  gap: 10px;
+  margin-block: 3rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.el-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+}
+.el-switch label {
+  cursor: pointer;
+}
+
+/* The lesson list and the pager. */
+.el-tree {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.el-tree-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+.el-tree-link:hover {
+  background-color: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+}
+.el-tree-link[aria-current='page'] {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  background-color: color-mix(in oklch, var(--color-accent-brand) 12%, transparent);
+}
+.el-tree-n {
+  flex: none;
+  width: 1.25rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.el-tree-done {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-state-success);
+}
+.el-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 2rem 3rem;
+}
+.el-pager-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 48%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+}
+.el-pager-link.is-next {
+  margin-left: auto;
+  text-align: right;
+}
+.el-pager-dir {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* Progress, in the right column. */
+.el-progress {
+  display: grid;
+  gap: 8px;
+  margin-top: 1.25rem;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.el-progress-h {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.el-progress ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.el-progress li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+}
+.el-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.el-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 16%, transparent);
+}
+.el-dots i[data-on] {
+  background-color: var(--color-accent-brand);
+}
+.el-progress-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.el-progress-state.is-done {
+  color: var(--color-state-success);
+  font-weight: 600;
+}
+
+/* Narrow screens: the lesson list and progress sit above the lesson (the side columns are hidden). */
+.el-inline {
+  display: grid;
+  gap: 10px;
+  max-width: var(--nr-col);
+  margin: 0 auto 1rem;
+}
+.el-inline .el-progress {
+  margin-top: 0;
+}
+.el-mobile-tree {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+@media (min-width: 1024px) {
+  .el-mobile-tree {
+    display: none;
+  }
+}
+@media (min-width: 1280px) {
+  .el-inline {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .el-pager-link {
+    max-width: none;
+    flex: 1 1 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .el-page * {
+    scroll-behavior: auto !important;
+  }
+}

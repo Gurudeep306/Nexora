@@ -113,6 +113,8 @@ export const DOCK_FOCUS_PREFIXES = ['/solve', '/courses/dsa', '/gate/cbt']
 export function isDockFocusRoute(pathname: string): boolean {
   // A written lesson (/courses/<subject>/<lesson>, not a skill) reads without the Dock.
   if (/^\/courses\/(?!dsa\/)[^/]+\/(?!skill(\/|$))[^/_][^/]*\/?$/.test(pathname)) return true
+  // An Engineering lesson and its staff preview read without the Dock too.
+  if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname)) return true
   return DOCK_FOCUS_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
 }
 

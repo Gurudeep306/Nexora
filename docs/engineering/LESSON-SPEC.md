@@ -314,9 +314,14 @@ Fails the build when any of these is false:
 14. Coverage (`UNIVERSITY.md` §3): every unit in
    `content/engineering/coverage.json` names the lessons that teach it or a
    reason it is out of scope, and every lesson it names exists.
+15. Placement (`PEDAGOGY.md` §4, `CONTRACTS.md` C6): every module with
+   lessons has a placement check (`<module>/placement/placement.json`,
+   3–12 questions, each answer one of its options) whose language files have
+   the `placement` block, each question, and each option with its why.
 
 Rules 1–12 are enforced from P02 on; rules 13 and 14 since P46, which added
-the `deeper` part, the module `lab` and `coverage.json` to the format.
+the `deeper` part, the module `lab` and `coverage.json` to the format; rule
+15 since P08, which added the placement check.
 
 Problems in the shared files (`languages.json`, `rules.json`, the glossary,
 misconceptions, `superseded.json`) and in the interface words (every message
