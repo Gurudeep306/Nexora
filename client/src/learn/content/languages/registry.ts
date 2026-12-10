@@ -2,6 +2,7 @@ import type { SyllabusEntry, Topic, TopicMeta } from '../../types'
 import type { PlLang } from './langs'
 import { PL_CURRICULUM, type PlTopicInfo, type PlUnit } from './curriculum'
 import plConditionsMeta from './pl-conditions/meta'
+import plIfMeta from './pl-if/meta'
 import plFirstProgramMeta from './pl-first-program/meta'
 import plNumbersMeta from './pl-numbers/meta'
 import plInputOutputMeta from './pl-input-output/meta'
@@ -15,6 +16,7 @@ import plVariablesMeta from './pl-variables/meta'
  */
 const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: Topic }> }> = {
   'pl-conditions': { meta: plConditionsMeta, load: () => import('./pl-conditions') },
+  'pl-if': { meta: plIfMeta, load: () => import('./pl-if') },
   'pl-first-program': { meta: plFirstProgramMeta, load: () => import('./pl-first-program') },
   'pl-numbers': { meta: plNumbersMeta, load: () => import('./pl-numbers') },
   'pl-input-output': { meta: plInputOutputMeta, load: () => import('./pl-input-output') },
