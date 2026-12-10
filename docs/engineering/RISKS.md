@@ -552,7 +552,9 @@ accepted, fetched only from GitHub's own archive host, with no redirects
 followed to anywhere else; a size limit (20 MB compressed), a time limit
 (20 s), a per-learner daily limit, and the archive streamed straight to the
 learner's browser, never stored. Everything else is refused with a plain
-message. Uploading a folder from the learner's own computer needs no server
+message. Because the archive is streamed, a size or time limit passed after
+the first bytes have gone out cuts the stream instead of changing the status
+(`CONTRACTS.md` C7); the browser checks the size too. Uploading a folder from the learner's own computer needs no server
 at all.
 
 ## R25. Live network probes on our own server — open (spike S11)
