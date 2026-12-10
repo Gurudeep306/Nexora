@@ -345,7 +345,20 @@ path.nm-zone-line { fill: none; }
 .nm-dot { stroke-width: 2; }
 .nm-divider { stroke: color-mix(in oklab, var(--nm-sub) 35%, transparent); stroke-width: 1; }
 
+/* Traffic on a link (a system map): round dots travelling from source to target; denser dots are a higher rate. */
+.nm-traffic { fill: none; stroke: var(--nm-accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 22; animation: nm-traffic 0.9s linear infinite; pointer-events: none; }
+.nm-traffic[data-rate='2'] { stroke-dasharray: 0 14; }
+.nm-traffic[data-rate='3'] { stroke-dasharray: 0 8; }
+.nm-traffic[data-tone='error'] { stroke: var(--color-state-error); }
+.nm-traffic[data-tone='warn'] { stroke: var(--color-state-warning); }
+@keyframes nm-traffic { to { stroke-dashoffset: -22; } }
+.nm-traffic[data-rate='2'] { animation-name: nm-traffic-2; }
+.nm-traffic[data-rate='3'] { animation-name: nm-traffic-3; }
+@keyframes nm-traffic-2 { to { stroke-dashoffset: -14; } }
+@keyframes nm-traffic-3 { to { stroke-dashoffset: -8; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .nm-traffic { animation: none; }
   .nm-face, .nm-cell-field, .nm-code div { transition: none; }
   .nm-var[data-changed='true'] span { animation: none; }
 }

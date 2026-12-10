@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "title": "A news feed",
+  "seed": 1,
+  "blocks": [
+    {
+      "id": "users",
+      "type": "users",
+      "name": "Readers",
+      "settings": {
+        "perSecond": 300,
+        "writeShare": 5,
+        "skew": 0.8
+      }
+    },
+    {
+      "id": "dns",
+      "type": "dns",
+      "name": "DNS",
+      "settings": {}
+    },
+    {
+      "id": "lb",
+      "type": "balancer",
+      "name": "Load balancer",
+      "settings": {
+        "rateLimit": 3000
+      }
+    },
+    {
+      "id": "feed-a",
+      "type": "server",
+      "name": "Feed server A",
+      "settings": {
+        "workers": 8,
+        "serviceMs": 15
+      }
+    },
+    {
+      "id": "feed-b",
+      "type": "server",
+      "name": "Feed server B",
+      "settings": {
+        "workers": 8,
+        "serviceMs": 15
+      }
+    },
+    {
+      "id": "feed-c",
+      "type": "server",
+      "name": "Feed server C",
+      "settings": {
+        "workers": 8,
+        "serviceMs": 15
+      }
+    },
+    {
+      "id": "cache",
+      "type": "cache",
+      "name": "Feed cache",
+      "settings": {
+        "ttlS": 30,
+        "capacity": 50000
+      }
+    },
+    {
+      "id": "replica",
+      "type": "replica",
+      "name": "Read copy",
+      "settings": {}
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "name": "Posts database",
+      "settings": {
+        "standby": true
+      }
+    },
+    {
+      "id": "queue",
+      "type": "queue",
+      "name": "Fan-out queue",
+      "settings": {
+        "consumers": 48,
+        "serviceMs": 50
+      }
+    },
+    {
+      "id": "fanout",
+      "type": "server",
+      "name": "Fan-out worker",
+      "settings": {
+        "workers": 16,
+        "serviceMs": 20
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "users",
+      "to": "dns"
+    },
+    {
+      "from": "users",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "feed-a"
+    },
+    {
+      "from": "lb",
+      "to": "feed-b"
+    },
+    {
+      "from": "lb",
+      "to": "feed-c"
+    },
+    {
+      "from": "feed-a",
+      "to": "cache"
+    },
+    {
+      "from": "feed-b",
+      "to": "cache"
+    },
+    {
+      "from": "feed-c",
+      "to": "cache"
+    },
+    {
+      "from": "feed-a",
+      "to": "queue"
+    },
+    {
+      "from": "feed-b",
+      "to": "queue"
+    },
+    {
+      "from": "feed-c",
+      "to": "queue"
+    },
+    {
+      "from": "cache",
+      "to": "replica"
+    },
+    {
+      "from": "replica",
+      "to": "db"
+    },
+    {
+      "from": "queue",
+      "to": "fanout"
+    }
+  ],
+  "traffic": {
+    "pattern": "daily",
+    "seconds": 60
+  },
+  "failures": [],
+  "method": {
+    "goals": "Show each person the newest posts from the people they follow, quickly. A post must reach every follower's feed; a private post must never reach anyone else.",
+    "numbers": "About 300 feed reads a second at the busiest and 1 post for every 19 reads. Most people follow a few hundred others.",
+    "api": "GET /feed?before=t returns a page of posts; POST /posts publishes one.",
+    "data": "posts(id, author, text, at) and feeds(reader, post_id, at): a post is copied into each follower's feed when it is written (fan-out on write).",
+    "architecture": "A balancer, three feed servers, a feed cache in front of a read copy of the database, and a queue with workers that copy each new post into followers' feeds.",
+    "deep-dives": "Fan-out on write: reading a feed is one lookup, and the slow copying happens on the queue, not while anyone waits. Accounts with millions of followers would be read at read time instead (fan-out on read).",
+    "failures": "The read copy falling behind: feeds show posts a little late. A feed server dying: the others share its load.",
+    "trade-offs": "Fan-out on write makes reading fast and writing slow and costly; for very popular accounts the cost flips, so they are merged at read time."
+  },
+  "decisions": [
+    {
+      "choice": "Fan-out on write through a queue",
+      "reason": "Reads outnumber posts 19 to 1, so make reads cheap.",
+      "rejected": [
+        "Fan-out on read for everyone (every read joins hundreds of authors)"
+      ]
+    }
+  ]
+}

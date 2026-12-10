@@ -33,6 +33,8 @@ function buildBundle(outDir) {
     // the simulator (P19): same seed, same report in every browser
     'tests/fixtures/engineering/sim-records.ts',
     ...readdirSync(join(ROOT, 'client/src/engineering/engines/sim/core')).map((f) => `client/src/engineering/engines/sim/core/${f}`),
+    // the Design Studio (P43): its designs run through sim, curve load, emptied cache, health checks
+    'tests/fixtures/engineering/studio-records.ts',
     // the Git model (P22): same commands, same object ids in every browser
     'tests/fixtures/engineering/git-records.ts',
     ...readdirSync(join(ROOT, 'client/src/engineering/engines/git/core')).map((f) => `client/src/engineering/engines/git/core/${f}`),
@@ -57,10 +59,12 @@ import { simEngine } from './client/src/engineering/engines/sim/core/engine.js'
 import { SIM_RECORDS } from './tests/fixtures/engineering/sim-records.js'
 import { gitEngine } from './client/src/engineering/engines/git/core/engine.js'
 import { GIT_RECORDS } from './tests/fixtures/engineering/git-records.js'
+import { STUDIO_RECORDS } from './tests/fixtures/engineering/studio-records.js'
 const out = []
 for (const record of FIXTURE_RECORDS) out.push(canonical(await runRecord(fixtureEngine(), record)))
 for (const record of SIM_RECORDS) out.push(canonical(await simEngine().replay(record)))
 for (const record of GIT_RECORDS) out.push(canonical(await gitEngine().replay(record)))
+for (const record of STUDIO_RECORDS) out.push(canonical(await simEngine().replay(record)))
 window.__result = out
 </script>`
 
@@ -72,10 +76,12 @@ async function nodeRuns() {
   const { SIM_RECORDS } = await import(pathToFileURL(join(ROOT, 'tests/fixtures/engineering/sim-records.ts')).href)
   const { gitEngine } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/engines/git/core/engine.ts')).href)
   const { GIT_RECORDS } = await import(pathToFileURL(join(ROOT, 'tests/fixtures/engineering/git-records.ts')).href)
+  const { STUDIO_RECORDS } = await import(pathToFileURL(join(ROOT, 'tests/fixtures/engineering/studio-records.ts')).href)
   const out = []
   for (const record of FIXTURE_RECORDS) out.push(canonical(await runRecord(fixtureEngine(), record)))
   for (const record of SIM_RECORDS) out.push(canonical(await simEngine().replay(record)))
   for (const record of GIT_RECORDS) out.push(canonical(await gitEngine().replay(record)))
+  for (const record of STUDIO_RECORDS) out.push(canonical(await simEngine().replay(record)))
   return out
 }
 

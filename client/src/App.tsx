@@ -11,7 +11,7 @@ import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
 import { useQuickChat } from '@/components/social/chat/quick'
-import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, HiveRoute } from '@/components/admin/AdminRoute'
+import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute, HiveRoute } from '@/components/admin/AdminRoute'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -292,6 +292,7 @@ export default function App() {
             <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />
             <Route path="/engineering-preview" element={<EngineeringPreviewRoute />} />
             <Route path="/engineering-studio" element={<EngineeringStudioRoute />} />
+            <Route path="/engineering-design" element={<EngineeringDesignRoute />} />
             <Route path="/engineering-studio/:source/:lesson" element={<EngineeringStudioRoute />} />
             {/* Nexora Engineering (BLUEPRINT.md §5): one set of addresses under /engineering; Courses' address only redirects. */}
             <Route path="/engineering" element={<EngineeringPage />} />

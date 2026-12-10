@@ -1,6 +1,6 @@
 # P43 — The Design Studio: design anything, then run it
 
-**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p43-design-studio-<timestamp>`.
+**Status:** done (the Studio's own screens wait for the owner's approval, step 1). **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p43-design-studio-<timestamp>`.
 **Pull request title:** `Engineering P43: The Design Studio`.
 
 ## Goal
@@ -75,3 +75,29 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 - Update the status table in `phases/README.md`.
 - Set this phase to done in the status table in `phases/README.md`, with the pull request link.
 - Write any new risk or finding into `RISKS.md`; change the plan files first if the plan must change.
+
+## Built (2026-12)
+
+- `client/src/engineering/studio/`: `design.ts` (the design file, canonical
+  JSON, `problems()`, `toSim()`), `run.ts` (`studioRecord`, `runDesign`,
+  frames, cost), `review.ts` (15 rules), `export.ts` (document and hand-off),
+  `layout.ts` (ELK through `adapters/layout.ts`, in a worker); README there.
+  The canvas scene is `views/studio/scene.ts` (Nexora Motion frames and their
+  sentences, colours from the grammar).
+- sim 1.2.0: the `curve` load, the `flush` failure, balancer health checks
+  (`ENGINES.md` §6).
+- Nexora Motion: `SystemApi.traffic` draws moving dots on a link
+  (`docs/ui/motion-library.md`).
+- `views/studio/StudioView.tsx` and the page
+  `pages/engineering/design/DesignStudioPage.tsx` at `/engineering-design`
+  (staff only): guided first design, Method, Build, Run, Review, Export.
+- Content: `content/engineering/studio/blocks.json` (settings and 32
+  sources, prices checked 2026-12-10), `designs/` (11-00 to 11-06),
+  `guide/en.json` (the eight cards) and `guide/guided-en.json`.
+- Tests: `tests/engineering-studio.test.js` (every rule both ways, the
+  reference designs, M/M/1, M/M/c, a retry storm, curve, flush, health
+  checks, replay, problems, layout, canvas, export, messages); the Studio's
+  records are in the cross-browser determinism check
+  (`scripts/engineering/studio-records.mjs`).
+- Step 1 (the owner's approval of the Studio's screens) is open: the
+  screenshots are in the pull request.
