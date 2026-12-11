@@ -8,6 +8,7 @@ import plFunctionsMeta from './pl-functions/meta'
 import plScopeMeta from './pl-scope/meta'
 import plPassingMeta from './pl-passing/meta'
 import plRecursionMeta from './pl-recursion/meta'
+import plClosuresMeta from './pl-closures/meta'
 import plFirstProgramMeta from './pl-first-program/meta'
 import plNumbersMeta from './pl-numbers/meta'
 import plInputOutputMeta from './pl-input-output/meta'
@@ -27,6 +28,7 @@ const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: 
   'pl-scope': { meta: plScopeMeta, load: () => import('./pl-scope') },
   'pl-passing': { meta: plPassingMeta, load: () => import('./pl-passing') },
   'pl-recursion': { meta: plRecursionMeta, load: () => import('./pl-recursion') },
+  'pl-closures': { meta: plClosuresMeta, load: () => import('./pl-closures') },
   'pl-first-program': { meta: plFirstProgramMeta, load: () => import('./pl-first-program') },
   'pl-numbers': { meta: plNumbersMeta, load: () => import('./pl-numbers') },
   'pl-input-output': { meta: plInputOutputMeta, load: () => import('./pl-input-output') },
