@@ -704,7 +704,13 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   2026-12-11, and every later lesson is held to it). A new lesson carries
   `"draft": true` until the owner approves it: staff open it at its address;
   everyone else gets "coming soon" and the API answers 404, and lists,
-  search and the Courses map leave it out (`LESSON-SPEC.md` §7). Browser 1.2.0 adds
+  search and the Courses map leave it out (`LESSON-SPEC.md` §7). Lesson 02-02
+  "What is actually inside a request and a response?" is built as a draft.
+  Browser 1.3.0 adds the `raw` action (a request typed by hand, sent as
+  written; the site's HTTP/1.1 reader `core/h1.ts` refuses a broken one with
+  400/408/501/505, `http.reject`, rules `h1-*`), writes Accept and
+  Content-Length as the Fetch standard does, and a scene with `compose: true`
+  shows the "send your own" editor under the stage. Browser 1.2.0 adds
   the lost answer (`fetch` with `lose: true`: `http.lost`, `fetch.fail`).
   The message view (`views/message/`, view id `message`) writes one HTTP
   exchange as HTTP/1.1 puts it on the wire, in labelled parts, for Module 2.
