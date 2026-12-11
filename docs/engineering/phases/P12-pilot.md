@@ -79,10 +79,12 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
   reviewer from another model family (`LESSON-SPEC.md` §8) were not run
   separately; the author's own review and the checks above stand in for
   them. Run them with the next lessons and apply what they find here too.
-- **Next:** step 5 (00-00, 00-01, 02-02, 02-03). Their outlines are in
-  `docs/engineering/modules/00.md` and `02.md`, waiting for approval by the
-  owner or a reviewer from another model family. 02-02 needs a new message
-  view first; 00-01's live DNS and TLS steps need P29 (and spike S11).
+- **Step 5:** the outlines of 00-00, 00-01, 02-02 and 02-03 are in
+  `docs/engineering/modules/00.md` and `02.md`; the owner approved them on
+  2026-12-11. Lesson 00-00 is built, with Module 0's lab (`hops`) and
+  placement check, and stays a draft until the owner approves it. Next:
+  the message view, then 02-02 and 02-03; 00-01's live DNS and TLS steps
+  need P29 (and spike S11), and until then it uses the Model replay.
 - **P29:** lesson 02-01 does not need the live probes (its real-browser step
   uses the lab server from P05). Lesson 00-01, in step 5, does.
 

@@ -1,0 +1,55 @@
+{
+  "id": "00-00",
+  "slug": "words",
+  "module": "00-whole-path",
+  "version": 1,
+  "verified": "2026-12-11",
+  "draft": true,
+  "minutes": 12,
+  "labels": ["live"],
+  "engines": { "sandbox": "1.0", "browser": "1.2" },
+  "code": ["code/server.js", "code/server-bug.js"],
+  "support": ["code/pages.js", "code/catalog.js"],
+  "steps": [
+    { "id": "question", "kind": "question", "scene": "cartOpen" },
+    { "id": "explore-1", "kind": "explore", "scene": "cartOpen" },
+    { "id": "explain-words", "kind": "explain", "scene": "cartOpen", "slice": { "file": "code/server.js", "from": 8, "to": 10, "links": { "8": "cartRequest", "9": "cartReply", "10": "cartReply" } } },
+    { "id": "predict-1", "kind": "predict", "scene": "payOnce", "options": ["a", "b", "c", "d"], "answer": "b" },
+    { "id": "explore-2", "kind": "explore", "scene": "payOnce" },
+    { "id": "explain-request", "kind": "explain", "scene": "payOnce", "slice": { "file": "code/server.js", "from": 12, "to": 16, "links": { "12": "orderRequest", "13": "orderRequest", "14": "database", "15": "thanksReply", "16": "thanksReply" } } },
+    { "id": "predict-2", "kind": "predict", "scene": "payThenCart", "answer": 3 },
+    { "id": "explain-memory", "kind": "explain", "scene": "payThenCart" },
+    { "id": "break-1", "kind": "break", "scene": "payBug", "slice": { "file": "code/server-bug.js", "from": 12, "to": 16, "links": { "12": "orderRequest", "13": "orderRequest", "14": "bugLine", "15": "errorReply", "16": "errorReply" } } },
+    { "id": "mistakes", "kind": "mistakes", "scene": "payOnce" },
+    { "id": "check", "kind": "check" },
+    { "id": "drill", "kind": "drill" },
+    { "id": "sources", "kind": "sources" }
+  ],
+  "check": [
+    { "id": "c1", "options": ["a", "b", "c", "d"], "answer": "c" },
+    { "id": "c2", "options": ["a", "b", "c", "d"], "answer": "a" },
+    { "id": "c3", "options": ["a", "b", "c", "d"], "answer": "d" },
+    { "id": "c4", "options": ["a", "b", "c", "d"], "answer": "b" }
+  ],
+  "drill": ["d1", "d2"],
+  "sources": [
+    { "id": "rfc9110-3", "url": "https://www.rfc-editor.org/rfc/rfc9110#section-3" },
+    { "id": "rfc9110-3.9", "url": "https://www.rfc-editor.org/rfc/rfc9110#section-3.9" },
+    { "id": "rfc9110-15.6.1", "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.6.1" },
+    { "id": "mdn-overview", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" }
+  ],
+  "glossary": ["client", "server", "request", "response", "database", "url", "status-code"],
+  "misconceptions": {
+    "predict-1.a": "browser-writes-database",
+    "predict-1.c": "server-speaks-first",
+    "predict-1.d": "website-is-database"
+  },
+  "deeper": {
+    "sources": ["rfc9110-3", "rfc9110-3.9"],
+    "problems": [
+      { "id": "p1", "level": "routine", "check": { "type": "choice", "options": ["a", "b", "c", "d"], "answer": "a" }, "examples": { "pass": ["a"], "fail": ["b", "c", "d"] } },
+      { "id": "p2", "level": "routine", "check": { "type": "choice", "options": ["a", "b", "c", "d"], "answer": "c" }, "examples": { "pass": ["c"], "fail": ["a", "b", "d"] } },
+      { "id": "p3", "level": "harder" }
+    ]
+  }
+}
