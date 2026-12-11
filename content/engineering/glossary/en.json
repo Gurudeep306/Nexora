@@ -26,5 +26,21 @@
   "idempotency-key": {
     "term": "idempotency key",
     "definition": "A unique value the client sends with a request so the server can recognise a repeat of the same intention and answer it without acting again."
+  },
+  "header-field": {
+    "term": "header field",
+    "definition": "One line in the header of an HTTP message: a name, a colon and a value, such as Host: shop.example. Fields describe the message and its content."
+  },
+  "status-line": {
+    "term": "status line",
+    "definition": "The first line of an HTTP response: the version, a three-digit status code and a reason phrase, such as HTTP/1.1 200 OK."
+  },
+  "content-type": {
+    "term": "Content-Type",
+    "definition": "The field that says how to read a message's content, such as text/html for a page or application/json for JSON."
+  },
+  "content-length": {
+    "term": "Content-Length",
+    "definition": "The field that gives the length of a message's content in bytes, so the reader knows where the message ends."
   }
 }

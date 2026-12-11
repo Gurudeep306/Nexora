@@ -1,0 +1,386 @@
+{
+  "id": "02-02",
+  "slug": "inside-a-request",
+  "module": "02-http",
+  "version": 1,
+  "verified": "2026-12-11",
+  "draft": true,
+  "minutes": 25,
+  "labels": [
+    "live"
+  ],
+  "engines": {
+    "sandbox": "1.0",
+    "browser": "1.3"
+  },
+  "code": [
+    "code/server.js",
+    "code/server-check.js"
+  ],
+  "support": [
+    "code/pages.js",
+    "code/catalog.js"
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "kind": "question",
+      "scene": "cartOnly"
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "scene": "cartAsk",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "explore-1",
+      "kind": "explore",
+      "scene": "cartOnly"
+    },
+    {
+      "id": "explain-start",
+      "kind": "explain",
+      "scene": "cartOnly",
+      "worked": true
+    },
+    {
+      "id": "explain-fields",
+      "kind": "explain",
+      "scene": "cartOnly",
+      "worked": true
+    },
+    {
+      "id": "predict-2",
+      "kind": "predict",
+      "scene": "noHostAsk",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "explain-host",
+      "kind": "explain",
+      "scene": "noHostAll"
+    },
+    {
+      "id": "explore-2",
+      "kind": "explore",
+      "scene": "sendYourOwn"
+    },
+    {
+      "id": "http2",
+      "kind": "indepth",
+      "scene": "cartOnly"
+    },
+    {
+      "id": "explain-body",
+      "kind": "explain",
+      "scene": "formAndJson",
+      "worked": true
+    },
+    {
+      "id": "predict-3",
+      "kind": "predict",
+      "scene": "lengthAsk",
+      "answer": 15
+    },
+    {
+      "id": "predict-4",
+      "kind": "predict",
+      "scene": "hindiAsk",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "explain-bytes",
+      "kind": "explain",
+      "scene": "lengthAll"
+    },
+    {
+      "id": "break-1",
+      "kind": "break",
+      "scene": "jsonAsForm",
+      "slice": {
+        "file": "code/server.js",
+        "from": 12,
+        "to": 16,
+        "links": {
+          "12": "postRoute",
+          "13": "item",
+          "14": "ordersStore",
+          "15": "thanksReply",
+          "16": "thanksReply"
+        }
+      }
+    },
+    {
+      "id": "fix-1",
+      "kind": "explain",
+      "scene": "checked",
+      "slice": {
+        "file": "code/server-check.js",
+        "from": 13,
+        "to": 20,
+        "links": {
+          "13": "postRoute",
+          "14": "typeCheck",
+          "15": "refused",
+          "16": "item",
+          "17": "itemCheck",
+          "18": "ordersStore",
+          "19": "thanksReply",
+          "20": "thanksReply"
+        }
+      }
+    },
+    {
+      "id": "ai-check",
+      "kind": "ai-check",
+      "scene": "aiRaw",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "scene": "cartOnly"
+    },
+    {
+      "id": "check",
+      "kind": "check"
+    },
+    {
+      "id": "drill",
+      "kind": "drill"
+    },
+    {
+      "id": "sources",
+      "kind": "sources"
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "c2",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "c3",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "c4",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "c5",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "c6",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    }
+  ],
+  "drill": [
+    "d1",
+    "d2",
+    "d3"
+  ],
+  "sources": [
+    {
+      "id": "rfc9110-6",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-6"
+    },
+    {
+      "id": "rfc9110-5",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-5"
+    },
+    {
+      "id": "rfc9110-8.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-8.3"
+    },
+    {
+      "id": "rfc9110-8.6",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-8.6"
+    },
+    {
+      "id": "rfc9112-2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-2"
+    },
+    {
+      "id": "rfc9112-3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-3"
+    },
+    {
+      "id": "rfc9112-4",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-4"
+    },
+    {
+      "id": "rfc9112-6.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-6.3"
+    },
+    {
+      "id": "rfc9110-15.5.16",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.5.16"
+    },
+    {
+      "id": "rfc9113-8.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113#section-8.3"
+    }
+  ],
+  "glossary": [
+    "header-field",
+    "status-line",
+    "content-type",
+    "content-length"
+  ],
+  "misconceptions": {
+    "predict-1.a": "request-is-the-url",
+    "predict-1.c": "request-carries-the-page",
+    "predict-2.a": "host-is-optional",
+    "predict-2.b": "host-is-optional",
+    "predict-2.d": "browser-checks-the-request",
+    "predict-4.a": "length-counts-characters",
+    "predict-4.c": "length-counts-the-value",
+    "predict-4.d": "server-measures-the-length",
+    "predict-1.d": "request-is-binary"
+  },
+  "deeper": {
+    "sources": [
+      "rfc9112-2",
+      "rfc9112-6.3",
+      "rfc9110-8.6"
+    ],
+    "problems": [
+      {
+        "id": "p1",
+        "level": "routine",
+        "check": {
+          "type": "choice",
+          "options": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "answer": "c"
+        },
+        "examples": {
+          "pass": [
+            "c"
+          ],
+          "fail": [
+            "a",
+            "b",
+            "d"
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "level": "routine",
+        "check": {
+          "type": "value",
+          "answer": 23
+        },
+        "examples": {
+          "pass": [
+            23,
+            "23"
+          ],
+          "fail": [
+            12,
+            15,
+            "twenty-three"
+          ]
+        }
+      },
+      {
+        "id": "p3",
+        "level": "harder",
+        "check": {
+          "type": "run",
+          "engine": "browser",
+          "export": "commentRequest"
+        },
+        "examples": {
+          "pass": [
+            "POST /comments HTTP/1.1\r\nHost: blog.example\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 7\r\n\r\ntext=hi",
+            "POST /comments HTTP/1.1\nhost: blog.example\ncontent-type: application/x-www-form-urlencoded\ncontent-length: 7\n\ntext=hi"
+          ],
+          "fail": [
+            "POST /comments HTTP/1.1\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 7\r\n\r\ntext=hi",
+            "POST /comments HTTP/1.1\r\nHost: blog.example\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 6\r\n\r\ntext=hi",
+            "GET /comments?text=hi HTTP/1.1\r\nHost: blog.example\r\n\r\n",
+            "POST /comments HTTP/1.1\r\nHost: blog.example\r\nContent-Type: application/json\r\nContent-Length: 13\r\n\r\n{\"text\":\"hi\"}",
+            42
+          ]
+        }
+      },
+      {
+        "id": "p4",
+        "level": "hard"
+      }
+    ]
+  }
+}
