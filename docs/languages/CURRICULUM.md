@@ -62,9 +62,10 @@ folder exists and `meta.ready` is true.
 | `pl-recursion` Recursion | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | `pl-closures` Lambdas and closures | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | `pl-arrays` Arrays and lists | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
+| `pl-strings` Working with strings | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | everything else | not written |
 
-Next in order: `pl-strings`, then `pl-maps-sets`, `pl-iteration`. Write one topic per pull request, to the quality bar in
+Next in order: `pl-maps-sets`, then `pl-iteration`, then the Memory unit. Write one topic per pull request, to the quality bar in
 the README, and update this table in the same pull request.
 
 ## Checking a topic

@@ -63,8 +63,8 @@ else: print("not found")  # find gives -1  # @none`,
     const n = text.length
     const m = pat.length
     return trace((t) => {
-      const T = t.array('text', text.map(shown), { label: 'text' })
-      const P = t.array('pat', pat.map(shown), { label: 'pattern' })
+      const T = t.array('text', text.map(shown), { label: 'text', dense: true })
+      const P = t.array('pat', pat.map(shown), { label: 'pattern', dense: true })
       let compares = 0
       for (let s = 0; s + m <= n; s++) {
         T.clear()
