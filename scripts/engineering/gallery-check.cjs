@@ -25,7 +25,7 @@ const arg = (k, d) => {
 }
 const BASE = arg('base', 'http://localhost:3100')
 const SHOTS = arg('shots', '')
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs']
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'message']
 
 async function signedIn(browser, opts) {
   const ctx = await browser.newContext(opts)

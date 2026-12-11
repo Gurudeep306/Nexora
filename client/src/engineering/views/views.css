@@ -886,3 +886,115 @@
 .ev-row[data-why] > .ev-why {
   align-self: start;
 }
+
+/* The message view (docs/engineering/modules/02.md): an HTTP message in its four labelled parts, as written on the wire. */
+.ev-msg-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ev-msg-pill {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-app);
+  box-shadow: var(--ui-solid);
+  overflow-wrap: anywhere;
+}
+.ev-msg-pill[aria-pressed='true'] {
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-accent-brand) 12%, var(--color-bg-app));
+  box-shadow: var(--ui-solid), inset 0 0 0 1.5px var(--color-accent-brand);
+}
+.ev-msg[data-now='true'] {
+  animation: ev-glow 900ms ease-out 1;
+}
+.ev-msg-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  text-align: start;
+  border-radius: 8px;
+}
+.ev-msg-head small {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.ev-msg-head[aria-pressed='true'] small {
+  color: var(--color-accent-brand);
+}
+.ev-msg-part {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ev-msg-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.ev-msg-start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.ev-msg-tok {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ev-msg-tok code,
+.ev-msg-fields code,
+.ev-msg-content {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.ev-msg-tok small {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+.ev-msg-start[data-tone='success'] .ev-msg-tok:nth-child(2) code {
+  color: var(--color-state-success);
+}
+.ev-msg-start[data-tone='error'] .ev-msg-tok:nth-child(2) code {
+  color: var(--color-state-error);
+}
+.ev-msg-fields {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ev-msg-fields b {
+  font-weight: 600;
+}
+.ev-msg-blank {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.ev-msg-content {
+  white-space: pre-wrap;
+  max-height: 12rem;
+  overflow: auto;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background-color: var(--color-bg-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-msg[data-now='true'] {
+    animation: none;
+  }
+}

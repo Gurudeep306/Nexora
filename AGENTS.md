@@ -706,6 +706,8 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   everyone else gets "coming soon" and the API answers 404, and lists,
   search and the Courses map leave it out (`LESSON-SPEC.md` §7). Browser 1.2.0 adds
   the lost answer (`fetch` with `lose: true`: `http.lost`, `fetch.fail`).
+  The message view (`views/message/`, view id `message`) writes one HTTP
+  exchange as HTTP/1.1 puts it on the wire, in labelled parts, for Module 2.
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in

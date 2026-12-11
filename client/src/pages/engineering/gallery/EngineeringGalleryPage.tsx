@@ -75,7 +75,7 @@ const playHere = (record: StoryRecord): Promise<StoryRun> => playStory(record, {
 const seqOf = (r: Run, kind: string) => r.events.find((e) => e.kind === kind)?.seq ?? 0
 const stepOfSeq = (r: Run, seq: number) => Math.max(0, r.steps.findIndex((s) => seq >= s.from && seq <= s.to))
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles', 'design'] as const
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles', 'design', 'message'] as const
 /** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
 const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
@@ -123,6 +123,28 @@ function StageSection({ only }: { only: 'light' | 'dark' | null }) {
       </Case>
       <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
         <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} {...common} views={VIEWS} lang="pseudo" layout="phone" initialStep={4} />}</Modes>
+      </Case>
+    </>
+  )
+}
+
+/** The message view: a form POST and its answer, the request picker, a phone, the pseudo-language, and no request yet. */
+function MessageSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const common = { provenance: 'Recorded' as const, files: pilot.files, file: 'server.js', events: pilot.events, steps: pilot.steps }
+  return (
+    <>
+      <Case title={t('eng.ui.gallery.wide')}>
+        <Modes only={only} label={t('eng.ui.gallery.wide')}>{(label) => <Stage label={label} {...common} views={['message', 'wire']} lang="en" layout={WIDE} initialStep={1} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.phone')} phone>
+        <Modes only={only} label={t('eng.ui.gallery.phone')}>{(label) => <Stage label={label} {...common} views={['message', 'wire']} lang="en" layout="phone" initialStep={1} />}</Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} {...common} views={['message', 'wire']} lang="pseudo" layout="phone" initialStep={4} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.empty')}>
+        <Modes only={only} label={t('eng.ui.gallery.empty')}>{(label) => <Stage label={label} {...common} events={[]} steps={[]} views={['message']} lang="en" layout={WIDE} />}</Modes>
       </Case>
     </>
   )
@@ -424,6 +446,7 @@ export default function EngineeringGalleryPage() {
     map: t('eng.ui.gallery.map'),
     roles: t('eng.ui.gallery.roles'),
     design: t('eng.ui.gallery.design'),
+    message: t('eng.ui.gallery.message'),
   }
   return (
     <div className="eg">
@@ -447,6 +470,7 @@ export default function EngineeringGalleryPage() {
         {section === 'knobs' && <KnobsSection only={only} />}
         {section === 'map' && <MapSection only={only} />}
         {section === 'roles' && <RolesSection only={only} />}
+        {section === 'message' && <MessageSection only={only} />}
         {section === 'design' && <DesignSection only={only} />}
       </section>
     </div>

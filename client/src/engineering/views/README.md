@@ -30,6 +30,7 @@ engines ──events──► merge.ts (one numbered list, per-action steps)
 | `grammar.ts` | The one visual grammar: actor icons, chips, state tones. Every view takes its look from here (a test checks) |
 | `wire/` | The Wire: `m.wire` from `http.send`/`http.receive`/`cache.hit`/`cors.block` (or the server's `http.request`/`http.response`). Scrolls inside its own box on long runs |
 | `server/` | The Server: `m.pipeline`, one token per request sliding through middleware, route, handler and stores |
+| `message/` | The message view: one HTTP exchange as HTTP/1.1 writes it on the wire (RFC 9112 §2–4), each message in four labelled parts (start line with its three words named, field lines, the empty line, the content with its length in bytes); a button per exchange so far picks which one is shown (it selects that request's event). `message.ts` is pure (`messageState`, `wireText`, `byteLength`, `fieldOf`); tests in `tests/engineering-message-view.test.js` |
 | `browser/` | The browser window: address bar, page, dialog, history, cookies, cache, page requests (`state.ts` is pure) |
 | `code/` | The Code pane (CodeMirror through `adapters/codemirror.ts`) and `lines.ts`: lines run per step, the line of an event, the event at a line |
 | `diagrams/` | The diagram kinds of VISUALS.md §7.3 recorded with Motion, their gallery samples, and `DiagramStage` |
@@ -47,7 +48,7 @@ The parts (server, cache, database…) are drawn by Nexora Motion itself:
 
 `/engineering-gallery` (staff only): every view, part and diagram in every
 state, light and dark side by side, at phone width and in the
-pseudo-language. `?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design`, `&mode=light|dark`.
+pseudo-language. `?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design|message`, `&mode=light|dark`.
 It draws the recorded runs in `tests/fixtures/engineering/events/`.
 
 ## Check it
