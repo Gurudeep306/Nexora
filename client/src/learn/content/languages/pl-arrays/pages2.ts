@@ -149,7 +149,7 @@ package main
 import "fmt"
 
 func main() {
-	var s []int
+	s := make([]int, 0, 4) // room for 4 up front
 	copied := 0
 	for x := 1; x <= 10; x++ {
 		before := cap(s)
@@ -190,10 +190,10 @@ fn main() {
         java: 'grew to 1\ngrew to 2\ngrew to 4\ngrew to 8\ngrew to 16\nlength 10, capacity 16\ncopied 15 items in all\n',
         python: 'grew to 1\ngrew to 2\ngrew to 4\ngrew to 8\ngrew to 16\nlength 10, capacity 16\ncopied 15 items in all\n',
         js: 'grew to 1\ngrew to 2\ngrew to 4\ngrew to 8\ngrew to 16\nlength 10, capacity 16\ncopied 15 items in all\n',
-        go: 'grew to 1\ngrew to 2\ngrew to 4\ngrew to 8\ngrew to 16\nlength 10, capacity 16\ncopied 15 items in all\n',
+        go: 'grew to 8\ngrew to 16\nlength 10, capacity 16\ncopied 12 items in all\n',
         rust: 'grew to 4\ngrew to 8\ngrew to 16\nlength 10, capacity 16\ncopied 12 items in all\n',
       },
-      note: 'Ten appends, five new blocks, 15 copies: 1 + 2 + 4 + 8, under two per append. Rust skips the tiny sizes and starts a Vec of small items at capacity 4. C++, Go and Rust report their real capacity; Java, Python and JavaScript hide it, so their version does by hand what the library does inside.',
+      note: 'Ten appends, five new blocks, 15 copies: 1 + 2 + 4 + 8, under two per append. Rust skips the tiny sizes and starts a Vec of small items at capacity 4, and the Go version asks for 4 up front with make (where an empty slice starts depends on the Go version), so both copy 4 + 8 = 12. C++, Go and Rust report their real capacity; Java, Python and JavaScript hide it, so their version does by hand what the library does inside.',
     },
     {
       t: 'compare',
