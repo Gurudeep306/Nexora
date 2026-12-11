@@ -661,7 +661,7 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   360 px and reduced motion: axe, errors, marked done, approved pictures in
   `tests/engineering-shots/`, smoothness on the phone profile; CI job
   "Engineering lessons in a browser"; a new or changed picture is approved
-  by committing it from the run's `engineering-pictures` artifact), key
+  by committing it from the run's `engineering-pictures-<shard>` artifact; the job runs in four shards side by side, `lesson-run.mjs --shard i/4`), key
   events per lesson (`key-events.json`; `key-events.mjs --update` after an
   engine change, once the lesson is re-verified), a lesson broken on
   purpose that every check must fail (`tests/fixtures/engineering/broken`,

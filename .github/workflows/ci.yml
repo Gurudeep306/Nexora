@@ -104,10 +104,17 @@ jobs:
   # compared with its approved picture; smoothness on the phone profile; key
   # events against the stored copies. Then the lesson broken on purpose must
   # fail every check. One pinned browser and font image, so pictures compare.
+  # The lessons are split over four shards that run side by side (lesson-run's
+  # --shard: together they play every lesson, so a new lesson is never left
+  # out); each shard uploads its own pictures, engineering-pictures-<shard>.
   engineering-lessons:
     name: Engineering lessons in a browser
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --user 1001
@@ -133,9 +140,9 @@ jobs:
       - name: Every lesson, every set-up
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
-        run: node scripts/engineering/e2e/lesson-run.mjs --serve --require-baselines --out e2e-out/lessons
+        run: node scripts/engineering/e2e/lesson-run.mjs --serve --require-baselines --shard ${{ matrix.shard }}/4 --out e2e-out/lessons
       - name: The lesson broken on purpose fails every check
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.shard == 1 }}
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/e2e/lesson-run.mjs --serve --expect-broken --require-baselines --out e2e-out/broken
@@ -143,7 +150,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: engineering-pictures
+          name: engineering-pictures-${{ matrix.shard }}
           path: e2e-out
           retention-days: 14
 
