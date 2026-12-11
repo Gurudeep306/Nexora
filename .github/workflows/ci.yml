@@ -44,14 +44,16 @@ jobs:
       # matches the sources. npm test runs the same check; this step names it.
       - name: GATE notes pipeline (validate + up to date)
         run: npm run notes:check
-      - name: Tests (incl. cloud-database end-to-end)
-        run: npm test
       # Nexora Engineering: the plan's cross-references, then every lesson,
       # shared content file, interface word and source rule (LESSON-SPEC.md §6).
+      # Before the tests: this run reads each lesson's cited sources into the
+      # cache that the offline test in tests/engineering-check.test.js reads.
       - name: Engineering plan
         run: node scripts/engineering/check-plan.mjs
       - name: Engineering content (npm run engineering:check)
         run: npm run engineering:check
+      - name: Tests (incl. cloud-database end-to-end)
+        run: npm test
 
   # The same seeds must give byte-identical event logs in Chromium, Firefox and
   # WebKit (docs/engineering/RISKS.md R38). Playwright is pinned here only.
