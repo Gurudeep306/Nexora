@@ -5,6 +5,7 @@ import plConditionsMeta from './pl-conditions/meta'
 import plIfMeta from './pl-if/meta'
 import plLoopsMeta from './pl-loops/meta'
 import plFunctionsMeta from './pl-functions/meta'
+import plScopeMeta from './pl-scope/meta'
 import plFirstProgramMeta from './pl-first-program/meta'
 import plNumbersMeta from './pl-numbers/meta'
 import plInputOutputMeta from './pl-input-output/meta'
@@ -21,6 +22,7 @@ const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: 
   'pl-if': { meta: plIfMeta, load: () => import('./pl-if') },
   'pl-loops': { meta: plLoopsMeta, load: () => import('./pl-loops') },
   'pl-functions': { meta: plFunctionsMeta, load: () => import('./pl-functions') },
+  'pl-scope': { meta: plScopeMeta, load: () => import('./pl-scope') },
   'pl-first-program': { meta: plFirstProgramMeta, load: () => import('./pl-first-program') },
   'pl-numbers': { meta: plNumbersMeta, load: () => import('./pl-numbers') },
   'pl-input-output': { meta: plInputOutputMeta, load: () => import('./pl-input-output') },
