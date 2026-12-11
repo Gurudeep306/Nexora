@@ -18,7 +18,7 @@
     { "id": "explore-2", "kind": "explore", "scene": "payOnce" },
     { "id": "explain-request", "kind": "explain", "scene": "payOnce", "slice": { "file": "code/server.js", "from": 12, "to": 16, "links": { "12": "orderRequest", "13": "orderRequest", "14": "database", "15": "thanksReply", "16": "thanksReply" } } },
     { "id": "predict-2", "kind": "predict", "scene": "payThenCart", "answer": 3 },
-    { "id": "explain-memory", "kind": "explain", "scene": "payThenCart" },
+    { "id": "explain-memory", "kind": "explain", "scene": "payThenCartAll" },
     { "id": "break-1", "kind": "break", "scene": "payBug", "slice": { "file": "code/server-bug.js", "from": 12, "to": 16, "links": { "12": "orderRequest", "13": "orderRequest", "14": "bugLine", "15": "errorReply", "16": "errorReply" } } },
     { "id": "mistakes", "kind": "mistakes", "scene": "payOnce" },
     { "id": "check", "kind": "check" },
