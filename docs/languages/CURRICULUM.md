@@ -66,9 +66,10 @@ folder exists and `meta.ready` is true.
 | `pl-maps-sets` Maps and sets | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | `pl-iteration` Iterating and transforming | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | `pl-memory` Stack and heap | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
+| `pl-pointers` Pointers (C, C++) | written: 5 pages, 5 labs (10 programs), 3 animations, 20 questions |
 | everything else | not written |
 
-Next in order: `pl-pointers`, then `pl-dynamic-memory`, `pl-raii`, `pl-ownership` and the rest of the Memory unit. Write one topic per pull request, to the quality bar in
+Next in order: `pl-dynamic-memory`, then `pl-raii`, `pl-ownership` and the rest of the Memory unit. Write one topic per pull request, to the quality bar in
 the README, and update this table in the same pull request.
 
 ## Checking a topic
