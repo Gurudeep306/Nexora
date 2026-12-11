@@ -58,9 +58,10 @@ folder exists and `meta.ready` is true.
 | `pl-loops` Loops | written: 5 pages, 6 labs (42 programs), 3 animations, 20 questions |
 | `pl-functions` Defining and calling functions | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | `pl-scope` Scope and lifetime | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
+| `pl-passing` Passing values and references | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | everything else | not written |
 
-Next in order: `pl-passing`, then `pl-recursion`, `pl-closures`. Write one topic per pull request, to the quality bar in
+Next in order: `pl-recursion`, then `pl-closures`, `pl-arrays`. Write one topic per pull request, to the quality bar in
 the README, and update this table in the same pull request.
 
 ## Checking a topic
