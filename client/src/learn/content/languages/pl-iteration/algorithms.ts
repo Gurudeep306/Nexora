@@ -182,9 +182,9 @@ next(s for s in sq if s > limit)           # @find,done`,
     const limit = num(inp.limit, 50, 1, 99)
     const nums = Array.from({ length: 20 }, (_, i) => i + 1)
     return trace((t) => {
-      const N = t.array('nums', nums, { label: 'numbers', dense: true })
-      const O = t.array('odd', [], { label: 'odd ones', capacity: 10, dense: true })
-      const S = t.array('sq', [], { label: 'squares', capacity: 10 })
+      const N = t.array('nums', nums, { label: 'numbers' })
+      const O = t.array('odd', [], { label: 'odd ones' })
+      const S = t.array('sq', [], { label: 'squares' })
       let work = 0
       t.step('start', `${lazy ? 'Lazy' : 'Eager'} pipeline over 1 to 20: keep the odd numbers, square them, and find the first square over ${limit}. Count every time a stage handles an item.`, { mode: lazy ? 'lazy' : 'eager', work })
       if (lazy) {

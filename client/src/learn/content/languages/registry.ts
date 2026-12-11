@@ -12,6 +12,7 @@ import plClosuresMeta from './pl-closures/meta'
 import plArraysMeta from './pl-arrays/meta'
 import plStringsMeta from './pl-strings/meta'
 import plMapsSetsMeta from './pl-maps-sets/meta'
+import plIterationMeta from './pl-iteration/meta'
 import plFirstProgramMeta from './pl-first-program/meta'
 import plNumbersMeta from './pl-numbers/meta'
 import plInputOutputMeta from './pl-input-output/meta'
@@ -35,6 +36,7 @@ const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: 
   'pl-arrays': { meta: plArraysMeta, load: () => import('./pl-arrays') },
   'pl-strings': { meta: plStringsMeta, load: () => import('./pl-strings') },
   'pl-maps-sets': { meta: plMapsSetsMeta, load: () => import('./pl-maps-sets') },
+  'pl-iteration': { meta: plIterationMeta, load: () => import('./pl-iteration') },
   'pl-first-program': { meta: plFirstProgramMeta, load: () => import('./pl-first-program') },
   'pl-numbers': { meta: plNumbersMeta, load: () => import('./pl-numbers') },
   'pl-input-output': { meta: plInputOutputMeta, load: () => import('./pl-input-output') },

@@ -181,6 +181,7 @@ fn main() {
         { aspect: 'The usual chain', cells: { c: 'a loop (does one item at a time)', cpp: 'ranges: lazy; `<algorithm>` on containers: eager', java: 'streams: lazy', python: 'generators: lazy; list comprehensions: eager', js: 'array methods: eager; iterator helpers: lazy', go: 'a loop, or `iter.Seq`: lazy', rust: 'iterator chains: lazy' } },
         { aspect: 'Runs when', cells: { c: 'at once', cpp: 'the range is looped over', java: 'a terminal step: `toList`, `findFirst`, `sum`…', python: 'something asks: `next`, `list`, `for`…', js: 'the iterator is used', go: '`range` over it', rust: 'a consumer: `collect`, `find`, `sum`…' } },
         { aspect: 'Endless source', cells: { c: '`for (int n = 1; ; n++)`', cpp: '`std::views::iota(1)`', java: '`IntStream.iterate(1, n -> n + 1)`', python: '`itertools.count(1)`', js: 'a `function*` with an endless loop', go: 'an `iter.Seq` with an endless loop', rust: '`(1..)`' } },
+        { aspect: 'Fold to one value (reduce)', cells: { c: 'a loop with a running total', cpp: '`std::accumulate(b, e, 0)`; `std::ranges::fold_left` (C++23)', java: '`.reduce(0, Integer::sum)`', python: '`functools.reduce(f, xs, 0)`, or just `sum(xs)`', js: '`xs.reduce((acc, x) => acc + x, 0)`', go: 'a loop with a running total', rust: '`.fold(0, |acc, x| acc + x)`, or `.sum()`' } },
       ],
     },
     {
