@@ -181,7 +181,12 @@ export function BrowserWindow({ events, steps, step, selected, onSelect, lang }:
                     <b>
                       {f.method} {f.url.replace(/^https?:\/\//, '')}
                     </b>
-                    {f.blocked ? (
+                    {f.lost ? (
+                      <span className="ev-chip" data-tone="error">
+                        <Ban aria-hidden="true" />
+                        {t('eng.ui.browser.request-lost')}
+                      </span>
+                    ) : f.blocked ? (
                       <span className="ev-chip" data-tone="error">
                         <Ban aria-hidden="true" />
                         {t('eng.ui.blocked', { reason: 'CORS' })}

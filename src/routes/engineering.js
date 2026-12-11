@@ -237,9 +237,14 @@ function createEngineeringRouter({
       if (!res.headersSent) res.status(500).json({ error: 'eng.ui.player.unavailable' });
     }
   };
+  /** A lesson a learner may use: a draft (waiting for the owner's approval, LESSON-SPEC.md §7) only for staff. */
+  const learnerLesson = (req, id) => {
+    const found = lessonsById().get(id);
+    return found && (!found.lesson.draft || isStaff(req)) ? found : null;
+  };
   /** The lesson named in the address, or a 404 already sent. */
   const lessonOf = (req, res) => {
-    const found = lessonsById().get(req.params.id);
+    const found = learnerLesson(req, req.params.id);
     if (!found) res.status(404).json({ error: 'eng.ui.player.unknown-lesson' });
     return found?.lesson ?? null;
   };
@@ -364,7 +369,7 @@ function createEngineeringRouter({
     return blocksOf.get(found.lesson.id);
   };
   router.post('/api/engineering/ask', auth, askLimit, json, safe('ask', async (req, res) => {
-    const found = lessonsById().get(req.body?.lesson);
+    const found = learnerLesson(req, req.body?.lesson);
     const snapshot = ask.validSnapshot(req.body, found?.lesson);
     if (!snapshot) return res.status(400).json({ error: 'eng.ui.ask.bad' });
     const user = req.sessionUser.username;
@@ -409,7 +414,7 @@ function createEngineeringRouter({
   }));
 
   router.post('/api/engineering/lessons/:id/deeper', auth, deeperLimit, json, async (req, res) => {
-    const found = lessonsById().get(req.params.id);
+    const found = learnerLesson(req, req.params.id);
     const problem = found?.lesson.deeper?.problems.find((p) => p.id === req.body?.problem);
     if (!problem) return res.status(400).json({ error: 'eng.ui.deeper.unknown' });
     const answer = req.body?.answer;

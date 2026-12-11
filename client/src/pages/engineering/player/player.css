@@ -60,6 +60,26 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.el-md .el-term {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-text-muted);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.el-md .el-term:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.el-term-pop {
+  max-width: min(18rem, calc(100vw - 2rem));
+}
 .el-md code {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.9em;

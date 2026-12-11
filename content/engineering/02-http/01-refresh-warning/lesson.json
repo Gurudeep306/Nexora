@@ -1,0 +1,417 @@
+{
+  "id": "02-01",
+  "slug": "refresh-warning",
+  "module": "02-http",
+  "version": 1,
+  "verified": "2026-12-11",
+  "draft": true,
+  "minutes": 25,
+  "labels": [
+    "live",
+    "model"
+  ],
+  "engines": {
+    "sandbox": "1.0",
+    "browser": "1.2"
+  },
+  "code": [
+    "code/server.js",
+    "code/server-prg.js",
+    "code/server-key.js"
+  ],
+  "support": [
+    "code/pages.js",
+    "code/catalog.js",
+    "code/server-ai.js",
+    "code/payments.js"
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "kind": "question",
+      "scene": "shopOpen"
+    },
+    {
+      "id": "explore-1",
+      "kind": "explore",
+      "scene": "sendBoth"
+    },
+    {
+      "id": "explain-requests",
+      "kind": "explain",
+      "scene": "sendBoth",
+      "worked": true,
+      "slice": {
+        "file": "code/server.js",
+        "from": 8,
+        "to": 16,
+        "links": {
+          "8": "getArrow",
+          "9": "cartReply",
+          "10": "cartReply",
+          "12": "postArrow",
+          "13": "body",
+          "14": "ordersStore",
+          "15": "thanksReply",
+          "16": "thanksReply"
+        }
+      }
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "scene": "refreshBoth",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "explain-safe",
+      "kind": "explain",
+      "scene": "refreshBoth",
+      "worked": true
+    },
+    {
+      "id": "real-browser",
+      "kind": "explore",
+      "scene": "refreshBoth"
+    },
+    {
+      "id": "browsers-differ",
+      "kind": "indepth",
+      "scene": "refreshBoth"
+    },
+    {
+      "id": "safe-means",
+      "kind": "indepth",
+      "scene": "sendBoth"
+    },
+    {
+      "id": "be-1",
+      "kind": "be-the-system",
+      "scene": "serve"
+    },
+    {
+      "id": "break-1",
+      "kind": "break",
+      "scene": "resendThrice",
+      "slice": {
+        "file": "code/server.js",
+        "from": 12,
+        "to": 16,
+        "links": {
+          "12": "postArrow",
+          "13": "body",
+          "14": "ordersStore",
+          "15": "thanksReply",
+          "16": "thanksReply"
+        }
+      }
+    },
+    {
+      "id": "explain-duplicates",
+      "kind": "explain",
+      "scene": "resendThrice",
+      "worked": true
+    },
+    {
+      "id": "explain-idempotent",
+      "kind": "explain",
+      "scene": "resendThrice",
+      "worked": true
+    },
+    {
+      "id": "predict-2",
+      "kind": "predict",
+      "scene": "resendThrice",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "fix-1",
+      "kind": "explain",
+      "scene": "prg",
+      "slice": {
+        "file": "code/server-prg.js",
+        "from": 12,
+        "to": 20,
+        "links": {
+          "12": "postArrow",
+          "13": "body",
+          "14": "ordersStore",
+          "15": "redirect",
+          "16": "redirect",
+          "18": "getOrder",
+          "19": "orderReply",
+          "20": "orderReply"
+        }
+      }
+    },
+    {
+      "id": "redirect-codes",
+      "kind": "indepth",
+      "scene": "prg"
+    },
+    {
+      "id": "predict-3",
+      "kind": "predict",
+      "scene": "prgDrop",
+      "answer": 2
+    },
+    {
+      "id": "explain-limits-prg",
+      "kind": "explain",
+      "scene": "prgDrop"
+    },
+    {
+      "id": "predict-4",
+      "kind": "predict",
+      "scene": "keyDrop",
+      "answer": 1
+    },
+    {
+      "id": "fix-2",
+      "kind": "explain",
+      "scene": "keyDrop",
+      "slice": {
+        "file": "code/server-key.js",
+        "from": 9,
+        "to": 18,
+        "links": {
+          "9": "postArrow",
+          "10": "keyHeader",
+          "11": "refused",
+          "12": "keysStore",
+          "13": "repeatReply",
+          "14": "body",
+          "15": "ordersStore",
+          "16": "keysStore",
+          "17": "redirect",
+          "18": "redirect"
+        }
+      }
+    },
+    {
+      "id": "idempotency-key-details",
+      "kind": "indepth",
+      "scene": "keyDrop"
+    },
+    {
+      "id": "ai-check",
+      "kind": "ai-check",
+      "scene": "aiDrop",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "scene": "sendBoth"
+    },
+    {
+      "id": "check",
+      "kind": "check"
+    },
+    {
+      "id": "drill",
+      "kind": "drill"
+    },
+    {
+      "id": "sources",
+      "kind": "sources"
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "c2",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "c3",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "c4",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "c5",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "c6",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    }
+  ],
+  "drill": [
+    "d1",
+    "d2",
+    "d3"
+  ],
+  "sources": [
+    {
+      "id": "rfc9110-9",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9"
+    },
+    {
+      "id": "rfc9110-9.2.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1"
+    },
+    {
+      "id": "rfc9110-9.2.2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2"
+    },
+    {
+      "id": "rfc9110-15.4",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4"
+    },
+    {
+      "id": "idem-draft",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/"
+    }
+  ],
+  "glossary": [
+    "http-method",
+    "request-body",
+    "safe-method",
+    "idempotent",
+    "prg",
+    "redirect",
+    "idempotency-key"
+  ],
+  "misconceptions": {
+    "predict-1.a": "refresh-repeats-get-with-warning",
+    "predict-1.c": "warning-follows-the-page-not-the-method",
+    "predict-1.d": "browser-never-warns",
+    "predict-2.a": "get-may-change-data",
+    "predict-2.c": "client-can-stop-refresh",
+    "predict-2.d": "only-the-browser-can-stop-repeats"
+  },
+  "deeper": {
+    "sources": [
+      "rfc9110-9.2.1",
+      "rfc9110-9.2.2",
+      "idem-draft"
+    ],
+    "problems": [
+      {
+        "id": "p1",
+        "level": "routine",
+        "check": {
+          "type": "choice",
+          "options": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "answer": "b"
+        },
+        "examples": {
+          "pass": [
+            "b"
+          ],
+          "fail": [
+            "a",
+            "c",
+            "d"
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "level": "routine",
+        "check": {
+          "type": "value",
+          "answer": 3
+        },
+        "examples": {
+          "pass": [
+            3,
+            "3"
+          ],
+          "fail": [
+            1,
+            2,
+            "three"
+          ]
+        }
+      },
+      {
+        "id": "p3",
+        "level": "harder",
+        "check": {
+          "type": "run",
+          "engine": "sandbox",
+          "export": "oneOrderPerKey"
+        },
+        "examples": {
+          "pass": [
+            "import { server, store } from 'nexora:server'\n\nconst app = server()\nconst orders = store('orders')\nconst keys = store('idempotency-keys')\n\napp.post('/orders', (req, res) => {\n  const key = req.header('Idempotency-Key')\n  if (!key) return res.status(400).send('Idempotency-Key header required')\n  const seen = keys.get(key)\n  if (seen) return res.status(303).header('Location', seen.location).send()\n  const order = orders.insert({ item: req.body.item })\n  keys.set(key, { location: `/orders/${order.id}` })\n  res.status(303).header('Location', `/orders/${order.id}`).send()\n})\n\nexport default app\n"
+          ],
+          "fail": [
+            "import { server, store } from 'nexora:server'\n\nconst app = server()\nconst orders = store('orders')\n\napp.post('/orders', (req, res) => {\n  const order = orders.insert({ item: req.body.item })\n  res.status(303).header('Location', `/orders/${order.id}`).send()\n})\n\nexport default app\n"
+          ]
+        }
+      },
+      {
+        "id": "p4",
+        "level": "hard"
+      }
+    ]
+  }
+}

@@ -22,14 +22,35 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/sc/alert-dialog'
+import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from '@/components/sc/popover'
 import { cn } from '@/lib/utils'
 import type { Translator } from '@/engineering/i18n/t'
 import type { CheckAnswer, LessonProgress, PlacementAnswer, Reason } from '@/engineering/contracts'
 import { MAX_DRILL_CHARS, requiredParts, type Lesson, type LessonStep, type Placement, type Question } from '@/engineering/lesson/rules'
 
 import { line, type Blocks } from './text'
+import glossaryEn from '../../../../../content/engineering/glossary/en.json'
 
-/** A block's Markdown. Links leave the site in a new tab; nothing the text holds runs as HTML. */
+const GLOSSARY: Record<string, { term: string; definition: string }> = glossaryEn
+
+/** A word from the shared glossary (LESSON-SPEC.md §4: a term links to it the first time): its definition opens beside it. */
+function GlossaryTerm({ id, children }: { id: string; children: ReactNode }) {
+  const entry = GLOSSARY[id]
+  if (!entry) return <>{children}</>
+  return (
+    <Popover>
+      <PopoverTrigger className="el-term" render={<button type="button" />}>
+        {children}
+      </PopoverTrigger>
+      <PopoverContent side="top" className="el-term-pop">
+        <PopoverTitle>{entry.term}</PopoverTitle>
+        <PopoverDescription>{entry.definition}</PopoverDescription>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+/** A block's Markdown. Links leave the site in a new tab, except glossary terms (#glossary-<id>), which open their definition; nothing the text holds runs as HTML. */
 export function Md({ text, className }: { text: string | undefined; className?: string }) {
   if (!text) return null
   return (
@@ -37,11 +58,14 @@ export function Md({ text, className }: { text: string | undefined; className?: 
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
-          a: ({ href, children }) => (
-            <a href={href} target="_blank" rel="noopener noreferrer">
-              {children}
-            </a>
-          ),
+          a: ({ href, children }) =>
+            href?.startsWith('#glossary-') ? (
+              <GlossaryTerm id={href.slice('#glossary-'.length)}>{children}</GlossaryTerm>
+            ) : (
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {children}
+              </a>
+            ),
         }}
       >
         {text}
