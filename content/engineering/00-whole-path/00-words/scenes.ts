@@ -10,4 +10,4 @@ const pay = { type: 'submit', selector: '#pay' } as const
 export const cartOpen = { views: ['browser', 'wire', 'server'], parts: ['client', 'cartRequest', 'server', 'cartReply'], actions: [cart] }
 export const payOnce = { views: ['browser', 'wire', 'server'], parts: ['client', 'orderRequest', 'server', 'database', 'thanksReply'], actions: [cart, pay], at: 2 }
 export const payThenCart = { views: ['wire', 'browser', 'server'], parts: ['cartRequest', 'orderRequest', 'database'], actions: [cart, pay, cart], at: 2 }
-export const payBug = { views: ['browser', 'wire', 'server'], parts: ['orderRequest', 'bugLine', 'errorReply'], entry: 'code/server-bug.js', actions: [cart, pay] }
+export const payBug = { views: ['server', 'wire', 'browser'], parts: ['orderRequest', 'bugLine', 'errorReply'], entry: 'code/server-bug.js', actions: [cart, pay] }
