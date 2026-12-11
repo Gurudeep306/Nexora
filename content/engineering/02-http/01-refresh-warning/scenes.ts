@@ -26,6 +26,8 @@ export const keyDrop = {
   actions: [cart, order(true, [key]), order(false, [key])],
   at: 3,
 }
-export const aiDrop = { views: ['wire', 'server', 'browser'], parts: ['chargesStore', 'ordersStore', 'lostReply'], entry: 'code/server-ai.js', actions: [cart, order(true, [], 'item=book&amount=499'), order(false, [], 'item=book&amount=499')] }
+/** the AI's handler reads JSON, so the page sends its order as JSON */
+const aiOrder = (lose: boolean) => ({ type: 'fetch', url: '/orders', method: 'POST', headers: [['Content-Type', 'application/json']] as [string, string][], body: '{"items":["book"],"amount":499,"paymentMethodId":"pm_card_4242"}', ...(lose ? { lose: true } : {}) }) as const
+export const aiDrop = { views: ['wire', 'server', 'browser'], parts: ['chargesStore', 'ordersStore', 'lostReply'], entry: 'code/server-ai.js', actions: [cart, aiOrder(true), aiOrder(false)] }
 // Be the system (P40): the learner answers shop.example's requests; the actions play one by one as they go on.
 export const serve = { views: ['browser', 'wire'], parts: [], play: 'server', actions: [cart, pay] }

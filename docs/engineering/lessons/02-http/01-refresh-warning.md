@@ -800,8 +800,11 @@ Internet-Draft (draft-ietf-httpapi-idempotency-key-header), work in progress.
   WebKit under automation resend; frames differ), and the real-browser step
   quotes Firefox's measured wording; the RFC 9110 sections (9, 9.2.1, 9.2.2,
   15.4) were checked; the crawler claim is now a general warning.
-- Still open: the AI check's code is still our stand-in, labelled as a draft
-  in the lesson text. It must come from a free model before publishing.
+- The AI check now shows a real free model's answer, unchanged (GPT-6 Luna
+  through Pollinations, 11 December 2026, with the quick beginner prompt;
+  the "production-ready" prompt got a correct answer). The built lesson's
+  text is the source of truth for that section; the placeholder code above
+  is kept only as the plan's sketch. Published 2026-12-11.
 
 
 **Go deeper in `lesson.json`** (the schema's `deeper` part, `LESSON-SPEC.md`

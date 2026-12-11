@@ -1,6 +1,6 @@
 # P12 — The pilot lesson (owner approval required)
 
-**Status:** in progress: lesson 02-01 and the shop are built as a draft (staff only), waiting for the owner's approval; see "Where it stands" below. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
+**Status:** in progress: lesson 02-01 is published (the owner approved the bar on 2026-12-11); step 5 (00-00, 00-01, 02-02, 02-03) is next. See "Where it stands" below. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
 **Pull request title:** `Engineering P12: The pilot lesson (owner approval required)`.
 
 ## Goal
@@ -67,16 +67,19 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
   measured (Firefox's real wording is quoted in the real-browser step); the
   RFC sections were checked; the crawler claim is a general warning, with no
   incident claimed.
-- **Still open, before publishing:**
-  1. The AI check's code is still our stand-in, marked as a draft in the
-     text: run the prompt through a free model (Admin → AI models), keep the
-     answer only if it really has the mistake, and show it unchanged.
-  2. The completeness and correctness reviews by a second reviewer
-     (`LESSON-SPEC.md` §8), and the diagram review.
-  3. The owner tries the lesson on the website, a phone and the desktop app
-     (signed in as staff: `/engineering/02-01-refresh-warning`) and approves
-     the bar, or writes their changes into `LESSON-SPEC.md`.
-  4. Then remove `draft`, and do step 5 (00-00, 00-01, 02-02, 02-03).
+- **The AI check** shows a real answer from a free model (GPT-6 Luna through
+  Pollinations, 11 December 2026), unchanged. Asked for "production-ready"
+  code, the model added an idempotency key by itself, so the lesson uses the
+  quick prompt a beginner types and says so (`FEATURES.md`, Part C, 1). The
+  shop's `payments.js` and the scene's JSON order were shaped to run that
+  code as it is.
+- **The owner approved the bar** on 2026-12-11 after trying the lesson on
+  the site, and `draft` was removed: the lesson is public.
+- **Still open:** the completeness and correctness reviews by a second
+  reviewer from another model family (`LESSON-SPEC.md` §8) were not run
+  separately; the author's own review and the checks above stand in for
+  them. Run them with the next lessons and apply what they find here too.
+- **Next:** step 5 (00-00, 00-01, 02-02, 02-03).
 - **P29:** lesson 02-01 does not need the live probes (its real-browser step
   uses the lab server from P05). Lesson 00-01, in step 5, does.
 

@@ -125,14 +125,21 @@ test('the lab serves the same shop in a real browser at /lab/checkout/', async (
   }
 });
 
-test('a draft lesson is not there for a member who is not staff', async () => {
+test('the published lesson is there for members; a draft is not, for a member who is not staff', async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nexora-eng-draft-'));
+  // the real lesson, and a copy of it marked draft (LESSON-SPEC.md §7)
+  const content = path.join(tmp, 'content');
+  const real = path.join(ROOT, 'content/engineering/02-http/01-refresh-warning');
+  fs.cpSync(real, path.join(content, '02-http/01-refresh-warning'), { recursive: true });
+  fs.cpSync(real, path.join(content, '02-http/99-draft-copy'), { recursive: true });
+  const draftFile = path.join(content, '02-http/99-draft-copy/lesson.json');
+  fs.writeFileSync(draftFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(draftFile, 'utf8')), id: '02-99', slug: 'draft-copy', draft: true }));
   const port = await freePort();
   const base = `http://127.0.0.1:${port}`;
   let log = '';
   const proc = spawn(process.execPath, ['src/server.js'], {
     cwd: ROOT,
-    env: { ...process.env, PORT: String(port), NODE_ENV: 'test', DB_PATH: path.join(tmp, 'test.db'), DISABLE_PUPPETEER: '1', DISABLE_SCRAPER: '1', ENG_CONTENT_DIR: '' },
+    env: { ...process.env, PORT: String(port), NODE_ENV: 'test', DB_PATH: path.join(tmp, 'test.db'), DISABLE_PUPPETEER: '1', DISABLE_SCRAPER: '1', ENG_CONTENT_DIR: content },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   proc.stdout.on('data', (d) => (log += d));
@@ -149,9 +156,12 @@ test('a draft lesson is not there for a member who is not staff', async () => {
     const reg = await fetch(`${base}/api/user/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: user, email: `${user}@t.io`, password: 'secret123' }) });
     assert.equal(reg.status, 200);
     const cookie = (reg.headers.get('set-cookie') || '').split(';')[0];
-    const r = await fetch(`${base}/api/engineering/lessons/02-01/predictions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify({ step: 'predict-1', option: 'b' }) });
-    assert.equal(r.status, 404);
-    assert.equal((await r.json()).error, 'eng.ui.player.unknown-lesson');
+    const predict = (id) => fetch(`${base}/api/engineering/lessons/${id}/predictions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify({ step: 'predict-1', option: 'b' }) });
+    const published = await predict('02-01');
+    assert.equal(published.status, 200, await published.text());
+    const draft = await predict('02-99');
+    assert.equal(draft.status, 404);
+    assert.equal((await draft.json()).error, 'eng.ui.player.unknown-lesson');
   } finally {
     const done = new Promise((r) => proc.once('exit', r));
     proc.kill('SIGKILL');
