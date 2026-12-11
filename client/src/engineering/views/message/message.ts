@@ -67,7 +67,13 @@ function request(e: EngineEvent, now: boolean): Message {
   const method = String(d.method ?? 'GET')
   const target = d.path !== undefined ? String(d.path) : pathOf(String(d.url ?? '/'))
   const content = String(d.body ?? '')
-  return { seq: e.seq, now, start: `${method} ${target} ${VERSION}`, parts: [method, target, VERSION], fields: fieldsOf(d.headers), content, bytes: byteLength(content) }
+  const fields = fieldsOf(d.headers)
+  if (typeof d.start === 'string') {
+    // a request typed by hand: its start line exactly as written, even when broken
+    const [m = '', t = '', ...rest] = d.start.split(' ')
+    return { seq: e.seq, now, start: d.start, parts: [m, t, rest.join(' ')], fields, content, bytes: byteLength(content) }
+  }
+  return { seq: e.seq, now, start: `${method} ${target} ${VERSION}`, parts: [method, target, VERSION], fields, content, bytes: byteLength(content) }
 }
 
 function response(e: EngineEvent, now: boolean): Message {

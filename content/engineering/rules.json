@@ -418,5 +418,53 @@
       "title": "RFC 9110, §5.1 \"Field Names\"",
       "url": "https://www.rfc-editor.org/rfc/rfc9110#section-5.1"
     }
+  },
+  "h1-request-line": {
+    "source": {
+      "title": "RFC 9112, §3 \"Request Line\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-3"
+    }
+  },
+  "h1-version": {
+    "source": {
+      "title": "RFC 9110, §15.6.6 \"505 HTTP Version Not Supported\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.6.6"
+    }
+  },
+  "h1-field-line": {
+    "source": {
+      "title": "RFC 9112, §5.1 \"Field Line Parsing\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-5.1"
+    }
+  },
+  "h1-host": {
+    "source": {
+      "title": "RFC 9112, §3.2 \"Request Target\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-3.2"
+    }
+  },
+  "h1-length": {
+    "source": {
+      "title": "RFC 9112, §6.3 \"Message Body Length\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-6.3"
+    }
+  },
+  "h1-transfer-coding": {
+    "source": {
+      "title": "RFC 9112, §6.1 \"Transfer-Encoding\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-6.1"
+    }
+  },
+  "h1-incomplete": {
+    "source": {
+      "title": "RFC 9112, §6.3 \"Message Body Length\" (incomplete message)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-6.3"
+    }
+  },
+  "h1-extra": {
+    "source": {
+      "title": "RFC 9112, §9.3 \"Persistence\" (the next request on the connection)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-9.3"
+    }
   }
 }

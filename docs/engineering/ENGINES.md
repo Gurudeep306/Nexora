@@ -206,6 +206,22 @@ request the site handles again. The pilot uses it to show why a retry after
 a lost answer makes a second order, and how an idempotency key stops it. The
 Wire view draws the lost answer cut, in the error colour.
 
+**As built (P12, browser 1.3.0):** the `raw` action (`{ type: 'raw', url,
+text }`) sends a request typed by hand, exactly as written, to the site at
+`url`, the way a terminal tool does: the browser adds nothing (no Host,
+User-Agent, cookies or cache) and the page and history stay as they were.
+The site's HTTP/1.1 layer (`core/h1.ts`, RFC 9112) reads the text first: the
+request line, the field lines, the Host field and the content's length
+(Content-Length in bytes, or chunked). A broken message never reaches the
+site's code: the engine emits `http.reject` (rules `h1-request-line`,
+`h1-version`, `h1-field-line`, `h1-host`, `h1-length`, `h1-transfer-coding`,
+`h1-incomplete`; `why` names the exact fault) and the answer is 400, 408,
+501 or 505 with `Connection: close`. Bytes after the end of the message are
+reported as `http.extra` (rule `h1-extra`: the next request on the
+connection). `http.send` carries the typed `start` line and `raw` text, so
+the message view shows the request as typed, even when it is broken.
+Lesson 02-02 uses it for "send your own".
+
 **Label:** Model ("how a browser works, following the standards; checked
 against Chrome, Firefox and Safari").
 

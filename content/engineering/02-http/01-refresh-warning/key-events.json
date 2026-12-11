@@ -2,7 +2,7 @@
  "lesson": "02-01",
  "engines": {
   "sandbox": "1.0",
-  "browser": "1.2"
+  "browser": "1.3"
  },
  "scenes": {
   "aiDrop": [

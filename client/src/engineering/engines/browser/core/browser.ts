@@ -23,6 +23,11 @@
                                                     so the answer never arrives (a retry's reason, RFC 9110 §9.2.2)
     { type: 'wait', ms }                            time passes (cookies expire, cache entries go stale)
     { type: 'respond', status, headers?, body? }    the learner's answer for a host they play (P40)
+    { type: 'raw', url, text }                      a request typed by hand, sent as written to the site at
+                                                    url (like a terminal tool): no Host, cookies or cache added,
+                                                    the page and history untouched. The site's HTTP/1.1 layer
+                                                    reads it first (h1.ts, RFC 9112) and answers 400, 408, 501
+                                                    or 505 itself when the message is broken (http.reject).
 
   Be the system (FEATURES.md 15): a host in `played` has no code behind it.
   When the browser sends it a request, the engine records role.ask and the
@@ -39,9 +44,10 @@ import { httpCache, type HttpCache, type CacheMode, getField } from './cache.ts'
 import { nextRequest, MAX_REDIRECTS } from './redirects.ts'
 import { checkPreflight, corsCheck, exposedHeaders, FORBIDDEN_REQUEST_HEADERS, needsPreflight, preflightCache, preflightRequest, type CorsRequest } from './cors.ts'
 import { boundary, entryList, multipart, readPage, select, textPlain, urlencoded, type Page } from './html.ts'
+import { parseRequest } from './h1.ts'
 import { originOf, parseUrl, resolveUrl, sameOrigin, sameSite, serializeUrl, hostHeader, UrlError, type Url } from './url.ts'
 
-export const BROWSER_VERSION = '1.2.0'
+export const BROWSER_VERSION = '1.3.0'
 /** 2026-01-01T00:00:00Z, the same start as jsrun's virtual clock */
 export const DEFAULT_START_MS = 1767225600000
 export const USER_AGENT = 'NexoraBrowser/1.0'
@@ -57,6 +63,7 @@ export type BrowserAction =
   | { type: 'fetch'; url: string; method?: string; headers?: [string, string][]; body?: string; credentials?: 'omit' | 'same-origin' | 'include'; lose?: boolean }
   | { type: 'wait'; ms: number }
   | { type: 'respond'; status: number; headers?: [string, string][]; body?: string }
+  | { type: 'raw'; url: string; text: string }
 
 export interface HistoryEntry {
   url: string
@@ -434,7 +441,42 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
       case 'fetch':
         await pageFetch(a)
         return
+      case 'raw':
+        await rawSend(a)
+        return
     }
+  }
+
+  /**
+   * A request typed by hand and sent as written (the `raw` action). The site's
+   * HTTP/1.1 layer reads the text first (h1.ts); a broken message is answered
+   * there, before the site's code runs, as a real server's HTTP layer does.
+   */
+  async function rawSend(a: Extract<BrowserAction, { type: 'raw' }>): Promise<void> {
+    const conn = parseUrl(a.url)
+    const base = `${conn.scheme}://${hostHeader(conn)}`
+    const r = parseRequest(a.text)
+    const [method = '', target = ''] = r.parts.start.split(' ')
+    const url = /^https?:\/\//i.test(target) ? target : base + (target.startsWith('/') ? target : '/')
+    emit('http.send', { method, url, headers: r.parts.fields, body: r.parts.content, start: r.parts.start, raw: a.text })
+    tick(latencyMs / 2)
+    let res: HttpResponse
+    let site = true
+    if (!r.ok) {
+      const { why, text, promised, got } = r
+      emit('http.reject', { url, status: r.status, why, ...(text !== undefined && { text }), ...(promised !== undefined && { promised, got }) }, r.rule)
+      // the HTTP layer answers before any site code runs, with no content, and closes the connection (RFC 9112 §9.6)
+      res = { status: r.status, headers: [['Content-Length', '0'], ['Connection', 'close']], body: new Uint8Array() }
+    } else {
+      if (r.request.extra) emit('http.extra', { url, bytes: enc.encode(r.request.extra).length, text: r.request.extra }, 'h1-extra')
+      const req: HttpRequest = { method: r.request.method, url, headers: r.request.headers, body: r.request.body }
+      const host = conn.host
+      const handler = options.sites[host]
+      site = Boolean(handler) || played.has(host)
+      res = played.has(host) ? await learner(host, req) : handler ? await handler(req) : { status: 502, headers: [['Content-Type', 'text/plain']], body: enc.encode(`no site at ${host}`) }
+    }
+    tick(latencyMs / 2)
+    emit('http.receive', { status: res.status, url, headers: res.headers, body: dec.decode(res.body), site, raw: true })
   }
 
   /** what page code's fetch() does: same-origin, or CORS with its preflight */
@@ -571,6 +613,7 @@ export const NexoraBrowser = {
       fetch: (url: string, init: Omit<Extract<BrowserAction, { type: 'fetch' }>, 'type' | 'url'> = {}) => run({ type: 'fetch', url, ...init }),
       wait: (ms: number) => run({ type: 'wait', ms }),
       respond: (status: number, headers: [string, string][] = [], body = '') => run({ type: 'respond', status, headers, body }),
+      raw: (url: string, text: string) => run({ type: 'raw', url, text }),
       state: () => engine.state(),
       events: () => engine.events(),
     }
