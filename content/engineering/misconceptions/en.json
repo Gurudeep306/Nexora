@@ -4,5 +4,8 @@
   "browser-never-warns": "Browsers repeat any request on refresh without asking.",
   "warning-follows-the-page-not-the-method": "The browser decides whether to warn from the page it shows, not from the method that produced it.",
   "client-can-stop-refresh": "A page can stop the user from refreshing or resending, so the server need not care about repeats.",
-  "only-the-browser-can-stop-repeats": "Only the browser's warning can stop a repeated order; the server cannot."
+  "only-the-browser-can-stop-repeats": "Only the browser's warning can stop a repeated order; the server cannot.",
+  "browser-writes-database": "The browser saves data in the website's database itself.",
+  "server-speaks-first": "A server can see what you do on a page and send you something without being asked.",
+  "website-is-database": "The website you see and its database are the same thing, with nothing between them."
 }

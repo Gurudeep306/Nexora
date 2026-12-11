@@ -1041,7 +1041,7 @@ the chains are shorter than they could be:
   Playwright image (`mcr.microsoft.com/playwright:v1.65.1-noble`) and
   compared on a canvas in the page (no image package). A new picture fails
   CI until it is reviewed and committed under `tests/engineering-shots/`
-  from the run's `engineering-pictures` artifact. A browser or font update
+  from the run's `engineering-pictures-<shard>` artifacts (the job runs in four shards). A browser or font update
   in that image means approving the pictures again, in one pull request.
 - **A real phone run is still the owner's** (R6): the numbers here bound a
   phone from one side only.

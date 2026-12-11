@@ -26,5 +26,33 @@
   "idempotency-key": {
     "term": "idempotency key",
     "definition": "A unique value the client sends with a request so the server can recognise a repeat of the same intention and answer it without acting again."
+  },
+  "client": {
+    "term": "client",
+    "definition": "The program that sends a request and waits for the answer, such as a browser or a phone app. A client starts every exchange."
+  },
+  "server": {
+    "term": "server",
+    "definition": "A program, usually on another computer, that waits for requests and sends a response to each one."
+  },
+  "request": {
+    "term": "request",
+    "definition": "The message a client sends to a server, saying what it wants: a method, the address of the thing, and sometimes data."
+  },
+  "response": {
+    "term": "response",
+    "definition": "The server's answer to one request: a status code saying how it went, and usually some content, such as a page."
+  },
+  "database": {
+    "term": "database",
+    "definition": "Where a server keeps data that must last after a response is sent, such as orders or messages. Clients never use it directly."
+  },
+  "url": {
+    "term": "URL",
+    "definition": "A web address, such as https://shop.example/cart: it names the server (shop.example) and the thing asked for on it (/cart)."
+  },
+  "status-code": {
+    "term": "status code",
+    "definition": "The three-digit number at the start of every response, saying how the request went: 200 OK, 404 Not Found, 500 Internal Server Error."
   }
 }

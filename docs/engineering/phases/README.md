@@ -141,7 +141,7 @@ For each module, in curriculum order:
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | done | [Gurudeep306/Nexora#368](https://github.com/Gurudeep306/Nexora/pull/368) |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | done | [Gurudeep306/Nexora#371](https://github.com/Gurudeep306/Nexora/pull/371) |
 | [P11](P11-project-map.md) | The Project map | P02, P06 | done | [Gurudeep306/Nexora#374](https://github.com/Gurudeep306/Nexora/pull/374) |
-| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | in progress: 02-01 published (owner approved 2026-12-11); next 00-00, 00-01, 02-02, 02-03 (00-01 needs P29) | — |
+| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | in progress: 02-01 published (owner approved 2026-12-11); 00-00 built (draft, with Module 0's lab and placement); next 02-02, 02-03, 00-01 (00-01 needs P29) | — |
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12, P42 | not started | — |
 | [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29, P11 | not started | — |
 | [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |

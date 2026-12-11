@@ -1,0 +1,12 @@
+{
+  "module": "00-whole-path",
+  "version": 1,
+  "engines": { "jsrun": "1.2" },
+  "starter": ["starter/timing.js"],
+  "visible": ["fresh-https-example", "reused-example"],
+  "hidden": {
+    "tests": ["fresh-https", "plain-http", "reused-connection", "cached-dns", "whole-milliseconds", "hidden-timings"],
+    "variants": 5
+  },
+  "limits": { "steps": 50000, "ms": 2000, "files": 1, "bytes": 20000 }
+}
