@@ -360,7 +360,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
           }
           throw e
         }
-        await navigateTo({ method: 'GET', url: serializeUrl(u), headers: [['Accept', 'text/html']], body: new Uint8Array() }, 'address', null)
+        await navigateTo({ method: 'GET', url: serializeUrl(u), headers: [], body: new Uint8Array() }, 'address', null)
         return
       }
       case 'click': {
@@ -371,7 +371,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
           return
         }
         const to = resolveUrl(link.href, parseUrl(here.url))
-        await navigateTo({ method: 'GET', url: serializeUrl(to), headers: [['Accept', 'text/html']], body: new Uint8Array() }, 'link', parseUrl(here.url))
+        await navigateTo({ method: 'GET', url: serializeUrl(to), headers: [], body: new Uint8Array() }, 'link', parseUrl(here.url))
         return
       }
       case 'submit': {
@@ -389,7 +389,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
         if (form.method === 'GET') {
           const target = serializeUrl({ ...action, query: urlencoded(entries), fragment: null })
           emit('form.submit', { url: target, method: 'GET', enctype: 'application/x-www-form-urlencoded', entries: entries.map((e) => [e.name, e.value]) })
-          await navigateTo({ method: 'GET', url: target, headers: [['Accept', 'text/html']], body: new Uint8Array() }, 'form', base)
+          await navigateTo({ method: 'GET', url: target, headers: [], body: new Uint8Array() }, 'form', base)
           return
         }
         let body: Uint8Array
@@ -407,7 +407,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
         }
         const target = serializeUrl({ ...action, fragment: null })
         emit('form.submit', { url: target, method: 'POST', enctype: form.enctype, entries: entries.map((e) => [e.name, e.value]) })
-        await navigateTo({ method: 'POST', url: target, headers: [['Accept', 'text/html'], ['Content-Type', type]], body }, 'form', base)
+        await navigateTo({ method: 'POST', url: target, headers: [['Content-Type', type]], body }, 'form', base)
         return
       }
       case 'reload': {
@@ -419,7 +419,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
           emit('reload.confirm', { url: here.url, method: here.method }, 'http-safe-methods')
           return
         }
-        await navigateTo({ method: 'GET', url: here.url, headers: [['Accept', 'text/html']], body: new Uint8Array() }, 'reload', null, true, 'no-cache')
+        await navigateTo({ method: 'GET', url: here.url, headers: [], body: new Uint8Array() }, 'reload', null, true, 'no-cache')
         return
       }
       case 'answer': {
@@ -428,7 +428,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
         emit('reload.answer', { resend: a.resend })
         const here = history[index]
         if (!a.resend || !here) return
-        await navigateTo({ method: here.method, url: here.url, headers: [['Accept', 'text/html'], ...(here.contentType ? ([['Content-Type', here.contentType]] as [string, string][]) : [])], body: here.body }, 'reload', null, true, 'no-cache')
+        await navigateTo({ method: here.method, url: here.url, headers: [...(here.contentType ? ([['Content-Type', here.contentType]] as [string, string][]) : [])], body: here.body }, 'reload', null, true, 'no-cache')
         return
       }
       case 'back':
