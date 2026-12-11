@@ -286,6 +286,11 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
               {t('eng.ui.player.preview')}
             </p>
           )}
+          {lesson.draft && !preview && (
+            <p className="el-preview nr-bar" role="note">
+              {t('eng.ui.player.draft')}
+            </p>
+          )}
           <header className="nr-head">
             <p className="nr-kicker">{t('eng.ui.player.lesson-of', { module: moduleN, n: num(lesson.id.slice(3)) })}</p>
             <h1 className="nr-title">{title}</h1>

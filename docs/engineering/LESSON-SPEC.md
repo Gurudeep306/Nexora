@@ -95,6 +95,7 @@ has none, and its schema is `scripts/engineering/lesson.schema.json`).
   "module": "02-http",
   "version": 1,                         // raised when the lesson changes meaningfully
   "verified": "2026-12-20",             // the last date every fact was checked against its source
+  "draft": true,                        // waiting for the owner's approval (§7): staff only, left out of lists and search
   "minutes": 25,                       // honest estimate including Explore
   "labels": ["live"],                  // live | recorded | model
   "engines": { "sandbox": "1.0", "browser": "1.0" },   // engine versions this lesson was verified with (RISKS.md R22)
@@ -168,7 +169,11 @@ export const sendBoth = scene({ views: ['browser', 'wire', 'server'], parts: ['p
 ```
 
 The checker reads these two lists without running the file; everything else
-in a scene belongs to the player (P08).
+in a scene belongs to the player (P08): `actions` (the Browser model's
+steps), `at` (the step a prediction asks about), `host`, `play: 'server'`
+for "Be the system", and `entry`, the code file the scene's app starts
+from (default the first of `code`), so a fixed version of the server is its
+own file and two scenes show two worlds.
 
 ### The language file (`en.md`)
 
@@ -357,7 +362,12 @@ fails the check rather than passing silently.
    release.
 6. **Owner spot-check**: the owner tries any lesson they choose; their notes
    change this file when they change the bar.
-7. **Publish**, with `verified` set to the day the facts were checked.
+7. **Publish**, with `verified` set to the day the facts were checked. Until
+   then the lesson carries `"draft": true` in `lesson.json`: staff open it at
+   its address (with a "Draft" note) to try it on the site, a phone and the
+   desktop app, while everyone else gets "coming soon", the lesson API
+   answers 404, and the course list, search and the Courses map leave it
+   out. Publishing removes the field.
 
 ## 8. The quality gates (a lesson is published only when all pass)
 

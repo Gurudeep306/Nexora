@@ -695,6 +695,15 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   itself; five design checks (`design/smells.ts`) and the change footprint;
   a Studio server block carries its code and opens it as its classes. After
   a jsrun change, rebuild `node scripts/engineering/design-fixture.mjs`.
+  The pilot (P12): lesson 02-01 "Why does refreshing a payment page warn
+  you?" is built on the shop (`content/engineering/apps/shop/`, three
+  server versions; its copy at `/lab/checkout/` for the real-browser step),
+  with Module 2's lab and placement check. It carries `"draft": true`:
+  staff open it at `/engineering/02-01-refresh-warning`; everyone else gets
+  "coming soon" and the API answers 404, and lists, search and the Courses
+  map leave it out. Publishing removes `draft`, only after the owner
+  approves (`phases/P12-pilot.md`, "Where it stands"). Browser 1.2.0 adds
+  the lost answer (`fetch` with `lose: true`: `http.lost`, `fetch.fail`).
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in

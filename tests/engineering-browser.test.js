@@ -317,3 +317,26 @@ line2</textarea>
   assert.equal(body, '--B\r\nContent-Disposition: form-data; name="n%22m"\r\n\r\nv\r\n--B--\r\n');
   assert.deepEqual(entryList(f, { q: 'new', c: false, r: '1' }).map((e) => [e.name, e.value]).slice(0, 2), [['q', 'new'], ['r', '1']]);
 });
+
+test('a lost answer (fetch with lose): the site did its work, the page sees a network error, and a retry is a new request (RFC 9110 §9.2.2)', async () => {
+  const { nexoraBrowser } = await load('browser.ts');
+  const { sites, orders } = shopSites();
+  const b = nexoraBrowser({ sites });
+  const post = { type: 'fetch', url: '/pay', method: 'POST', headers: [['Content-Type', 'application/x-www-form-urlencoded']], body: 'item=pen' };
+  await b.start({ engine: 'browser', engineVersion: '1.2.0', seed: 1, inputs: {}, knobs: {}, actions: [{ type: 'navigate', url: 'https://shop.example/cart' }, { ...post, lose: true }, post] });
+  const ev = b.events();
+  // the site saw both, and stored both: losing the answer does not undo the work
+  assert.equal(orders.length, 2);
+  const lost = ev.filter((e) => e.kind === 'http.lost');
+  assert.equal(lost.length, 1);
+  assert.deepEqual([lost[0].data.method, lost[0].data.status, lost[0].cause.rule], ['POST', 200, 'http-idempotent-methods']);
+  // the lost answer never arrives: no http.receive for it, and page code gets a network error, not a status
+  const sends = ev.filter((e) => e.kind === 'http.send' && e.data.method === 'POST');
+  assert.equal(sends.length, 2);
+  const between = ev.filter((e) => e.seq > sends[0].seq && e.seq < sends[1].seq).map((e) => e.kind);
+  assert.ok(!between.includes('http.receive'));
+  assert.ok(between.includes('fetch.fail') && !between.includes('fetch.done'));
+  // the retry is an ordinary request, answered as usual; the next fetch loses nothing
+  assert.equal(ev.filter((e) => e.kind === 'fetch.done').length, 1);
+  b.stop();
+});

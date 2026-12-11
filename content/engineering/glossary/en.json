@@ -10,5 +10,21 @@
   "prg": {
     "term": "Post/Redirect/Get",
     "definition": "A pattern where the server answers a form's POST with a redirect to a page fetched by GET, so refreshing that page repeats only the GET."
+  },
+  "http-method": {
+    "term": "method",
+    "definition": "The first word of an HTTP request, such as GET or POST. It says what kind of action the request asks for."
+  },
+  "request-body": {
+    "term": "request body",
+    "definition": "The data a request carries after its headers, such as the fields of a form sent with POST."
+  },
+  "redirect": {
+    "term": "redirect",
+    "definition": "An answer with a 3xx status and a Location header that tells the browser to make a request to another address."
+  },
+  "idempotency-key": {
+    "term": "idempotency key",
+    "definition": "A unique value the client sends with a request so the server can recognise a repeat of the same intention and answer it without acting again."
   }
 }

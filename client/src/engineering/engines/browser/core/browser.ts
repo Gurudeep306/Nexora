@@ -18,7 +18,9 @@
     { type: 'reload' }                              asks first if the entry was not a safe request
     { type: 'answer', resend }                      the learner's answer to that question
     { type: 'back' } | { type: 'forward' }
-    { type: 'fetch', url, method?, headers?, body?, credentials? }   what page code would fetch()
+    { type: 'fetch', url, method?, headers?, body?, credentials?, lose? }   what page code would fetch();
+                                                    lose: the connection drops after the site has answered,
+                                                    so the answer never arrives (a retry's reason, RFC 9110 §9.2.2)
     { type: 'wait', ms }                            time passes (cookies expire, cache entries go stale)
     { type: 'respond', status, headers?, body? }    the learner's answer for a host they play (P40)
 
@@ -39,7 +41,7 @@ import { checkPreflight, corsCheck, exposedHeaders, FORBIDDEN_REQUEST_HEADERS, n
 import { boundary, entryList, multipart, readPage, select, textPlain, urlencoded, type Page } from './html.ts'
 import { originOf, parseUrl, resolveUrl, sameOrigin, sameSite, serializeUrl, hostHeader, UrlError, type Url } from './url.ts'
 
-export const BROWSER_VERSION = '1.1.0'
+export const BROWSER_VERSION = '1.2.0'
 /** 2026-01-01T00:00:00Z, the same start as jsrun's virtual clock */
 export const DEFAULT_START_MS = 1767225600000
 export const USER_AGENT = 'NexoraBrowser/1.0'
@@ -52,7 +54,7 @@ export type BrowserAction =
   | { type: 'answer'; resend: boolean }
   | { type: 'back' }
   | { type: 'forward' }
-  | { type: 'fetch'; url: string; method?: string; headers?: [string, string][]; body?: string; credentials?: 'omit' | 'same-origin' | 'include' }
+  | { type: 'fetch'; url: string; method?: string; headers?: [string, string][]; body?: string; credentials?: 'omit' | 'same-origin' | 'include'; lose?: boolean }
   | { type: 'wait'; ms: number }
   | { type: 'respond'; status: number; headers?: [string, string][]; body?: string }
 
@@ -86,6 +88,9 @@ export interface Asking {
 
 const dec = new TextDecoder()
 const enc = new TextEncoder()
+/** thrown through the cache and redirects when a `lose` fetch's answer is lost on the way back */
+class LostAnswer extends Error {}
+
 const isSafe = (m: string) => m === 'GET' || m === 'HEAD' || m === 'OPTIONS' || m === 'TRACE'
 
 export function nexoraBrowser(options: BrowserOptions): Engine & {
@@ -107,6 +112,8 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
   // Be the system: the request waiting for the learner, the action still under way, and who to wake when it pauses
   let asking: (Asking & { resolve: (r: HttpResponse) => void }) | null = null
   let flight: Promise<void> | null = null
+  // a `lose` fetch: the next answer from a site is lost on the way back
+  let losing = false
   let wake: (() => void) | null = null
 
   const now = () => DEFAULT_START_MS + Math.floor(tUs / 1000)
@@ -132,6 +139,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
     asking = null
     flight = null
     wake = null
+    losing = false
   }
 
   /** a played host: record the question, pause the action, and go on with the learner's answer */
@@ -204,6 +212,12 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
     tick(latencyMs / 2)
     const res: HttpResponse = byLearner ? await learner(host, req) : site ? await site(req) : { status: 502, headers: [['Content-Type', 'text/plain']], body: enc.encode(`no site at ${host}`) }
     tick(latencyMs / 2)
+    if (losing && (host in options.sites || byLearner)) {
+      // The site did its work and answered; the connection dropped before the answer arrived.
+      losing = false
+      emit('http.lost', { method: req.method, url: req.url, status: res.status }, 'http-idempotent-methods')
+      throw new LostAnswer()
+    }
     emit('http.receive', { status: res.status, url: req.url, headers: res.headers, body: dec.decode(res.body), site: Boolean(site) || byLearner, ...(byLearner ? { by: 'learner' } : {}) })
     return res
   }
@@ -455,7 +469,18 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
         }
       }
     }
-    const out = await sendFollowing({ method, url: target, headers, body }, { initiator: page, topLevel: false, credentials, crossSiteTainted: false })
+    losing = Boolean(a.lose)
+    let out: Awaited<ReturnType<typeof sendFollowing>>
+    try {
+      out = await sendFollowing({ method, url: target, headers, body }, { initiator: page, topLevel: false, credentials, crossSiteTainted: false })
+    } catch (e) {
+      if (!(e instanceof LostAnswer)) throw e
+      // fetch() rejects with a network error: page code sees no status and no body
+      emit('fetch.fail', { url: target, method, error: 'network' })
+      return
+    } finally {
+      losing = false
+    }
     if ('error' in out) {
       emit('fetch.done', { url: target, ok: false, status: 0, headers: [], body: '' })
       return

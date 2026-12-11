@@ -196,6 +196,16 @@ emits `role.answer`. An action out of turn emits `role.refuse`
 (`answerFirst`, `nothingAsked`). The answers are actions in the record, so a
 role-play replays like any run (`roles/`, `tests/engineering-roles.test.js`).
 
+**As built (P12, browser 1.2.0):** a page `fetch` action may carry `lose: true`:
+the request reaches the site and the site does its work, but the connection
+drops before the answer arrives. The engine emits `http.lost` (rule
+`http-idempotent-methods`, with the status the site answered) instead of
+`http.receive`, and the page's fetch ends in `fetch.fail` (a network error:
+no status, no body). The next request is ordinary, so a retry is a new
+request the site handles again. The pilot uses it to show why a retry after
+a lost answer makes a second order, and how an idempotency key stops it. The
+Wire view draws the lost answer cut, in the error colour.
+
 **Label:** Model ("how a browser works, following the standards; checked
 against Chrome, Firefox and Safari").
 

@@ -1,6 +1,6 @@
 # P12 — The pilot lesson (owner approval required)
 
-**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
+**Status:** in progress: lesson 02-01 and the shop are built as a draft (staff only), waiting for the owner's approval; see "Where it stands" below. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
 **Pull request title:** `Engineering P12: The pilot lesson (owner approval required)`.
 
 ## Goal
@@ -53,6 +53,32 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Out of scope
 
 - Other lessons.
+
+## Where it stands (2026-12-11)
+
+- **Built:** the shop (`content/engineering/apps/shop/`, three server
+  versions), lesson 02-01 to the pilot document (`draft: true`), Module 2's
+  lab (part one: freshness, RFC 9111 §4.2) and placement check, the lab's
+  copy of the shop at `/lab/checkout/` for the real-browser step, and what
+  the lesson needed from the engines and the player (Browser 1.2.0's lost
+  answer, a scene's `entry`, glossary terms, the draft mark).
+- **Review notes resolved:** the opening describes the dialog instead of
+  quoting Chrome; `browsers-differ` says what S6 and the differential suite
+  measured (Firefox's real wording is quoted in the real-browser step); the
+  RFC sections were checked; the crawler claim is a general warning, with no
+  incident claimed.
+- **Still open, before publishing:**
+  1. The AI check's code is still our stand-in, marked as a draft in the
+     text: run the prompt through a free model (Admin → AI models), keep the
+     answer only if it really has the mistake, and show it unchanged.
+  2. The completeness and correctness reviews by a second reviewer
+     (`LESSON-SPEC.md` §8), and the diagram review.
+  3. The owner tries the lesson on the website, a phone and the desktop app
+     (signed in as staff: `/engineering/02-01-refresh-warning`) and approves
+     the bar, or writes their changes into `LESSON-SPEC.md`.
+  4. Then remove `draft`, and do step 5 (00-00, 00-01, 02-02, 02-03).
+- **P29:** lesson 02-01 does not need the live probes (its real-browser step
+  uses the lab server from P05). Lesson 00-01, in step 5, does.
 
 ## Hand-off
 

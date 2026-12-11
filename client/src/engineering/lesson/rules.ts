@@ -40,6 +40,8 @@ export interface Lesson {
   module: string
   version: number
   verified: string
+  /** waiting for the owner's approval: only staff can open it (LESSON-SPEC.md §7) */
+  draft?: boolean
   minutes: number
   labels: ('live' | 'recorded' | 'model')[]
   engines: Record<string, string>

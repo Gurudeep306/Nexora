@@ -1,0 +1,12 @@
+{
+  "module": "02-http",
+  "version": 1,
+  "engines": { "jsrun": "1.2" },
+  "starter": ["starter/cache.js"],
+  "visible": ["max-age-example", "expires-example"],
+  "hidden": {
+    "tests": ["fresh-within-max-age", "stale-at-max-age", "no-store", "no-cache", "expires", "max-age-over-expires", "no-lifetime"],
+    "variants": 5
+  },
+  "limits": { "steps": 50000, "ms": 2000, "files": 1, "bytes": 20000 }
+}
