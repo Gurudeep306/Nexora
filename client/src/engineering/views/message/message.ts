@@ -148,3 +148,9 @@ export function fieldOf(m: Message, name: string): string | undefined {
 export function stepList(events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) {
   return stepLines(events, steps, step, t, MESSAGE_KINDS)
 }
+
+/** The content of a typed message: everything after the first empty line (CRLF or a bare LF, RFC 9112 §2.2). */
+export function contentOf(text: string): string {
+  const m = /\r?\n\r?\n/.exec(text)
+  return m ? text.slice(m.index + m[0].length) : ''
+}

@@ -221,6 +221,12 @@ reported as `http.extra` (rule `h1-extra`: the next request on the
 connection). `http.send` carries the typed `start` line and `raw` text, so
 the message view shows the request as typed, even when it is broken.
 Lesson 02-02 uses it for "send your own".
+Browser 1.3.0 also writes the two fields every real browser sends that 1.2
+left out, as the Fetch standard sets them: `Accept` (the page's own, else
+`text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8` for a
+navigation and `*/*` for `fetch()`) and `Content-Length` (the content's
+length in bytes; `0` for a POST or PUT with none). Stored runs were
+re-recorded; nothing else changed.
 
 **Label:** Model ("how a browser works, following the standards; checked
 against Chrome, Firefox and Safari").

@@ -231,3 +231,15 @@
   font-size: 0.875rem;
   color: var(--color-text-secondary);
 }
+/* "Send your own" (lesson 02-02): the typed request and its two buttons */
+.rl-compose {
+  min-height: 11rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+.rl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}

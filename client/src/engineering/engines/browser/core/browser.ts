@@ -51,6 +51,8 @@ export const BROWSER_VERSION = '1.3.0'
 /** 2026-01-01T00:00:00Z, the same start as jsrun's virtual clock */
 export const DEFAULT_START_MS = 1767225600000
 export const USER_AGENT = 'NexoraBrowser/1.0'
+/** the Accept a navigation sends (Fetch standard, "navigate": the document destination's default) */
+export const NAVIGATION_ACCEPT = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
 
 export type BrowserAction =
   | { type: 'navigate'; url: string }
@@ -247,7 +249,13 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
     const same = !ctx.crossSiteTainted && (ctx.initiator === null || sameSite(ctx.initiator, url))
     const cookieCtx = { now: now(), sameSite: same, topLevelNavigation: ctx.topLevel, method: req.method }
     const withCookies = ctx.credentials === 'include' || (ctx.credentials === 'same-origin' && (ctx.initiator === null || sameOrigin(ctx.initiator, url)))
-    const headers: [string, string][] = [['Host', hostHeader(url)], ['User-Agent', USER_AGENT], ...req.headers.filter(([n]) => !FORBIDDEN_REQUEST_HEADERS.has(n.toLowerCase()))]
+    const own = req.headers.filter(([n]) => !FORBIDDEN_REQUEST_HEADERS.has(n.toLowerCase()))
+    const headers: [string, string][] = [['Host', hostHeader(url)], ['User-Agent', USER_AGENT]]
+    // Accept: the page's own, else the Fetch standard's default (a navigation asks for HTML first; fetch() takes anything)
+    if (!own.some(([n]) => n.toLowerCase() === 'accept')) headers.push(['Accept', ctx.topLevel ? NAVIGATION_ACCEPT : '*/*'])
+    headers.push(...own)
+    // Content-Length: the content's length in bytes, and 0 for a POST or PUT with none (Fetch, "HTTP-network-or-cache fetch"; RFC 9110 §8.6)
+    if (req.body.length || req.method === 'POST' || req.method === 'PUT') headers.push(['Content-Length', String(req.body.length)])
     // Origin: on every non-GET/HEAD request, and on cross-origin CORS requests (Fetch: "append a request Origin header")
     const origin = ctx.initiator ? originOf(ctx.initiator) : null
     if (origin && (!isSafe(req.method) || (!ctx.topLevel && !sameOrigin(ctx.initiator!, url)))) headers.push(['Origin', origin])
@@ -296,7 +304,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
       if (hops >= MAX_REDIRECTS) return { error: 'too-many-redirects', url: current.url }
       emit('redirect.follow', { status: next.hop.status, from: next.hop.from, to: next.hop.to, method: next.hop.method, nextMethod: next.hop.nextMethod }, next.hop.rule)
       if (c.initiator && !sameSite(c.initiator, parseUrl(next.request.url))) c = { ...c, crossSiteTainted: true }
-      current = { ...next.request, headers: next.request.headers.filter(([n]) => !['host', 'user-agent', 'cookie', 'origin'].includes(n.toLowerCase())) }
+      current = { ...next.request, headers: next.request.headers.filter(([n]) => !['host', 'user-agent', 'cookie', 'origin', 'content-length'].includes(n.toLowerCase())) }
     }
   }
 
