@@ -33,6 +33,8 @@ import { stepList as wireSteps } from './wire/wire.ts'
 import { ServerView } from './server/ServerView.tsx'
 import { stepList as serverSteps } from './server/server.ts'
 import { BrowserWindow } from './browser/BrowserWindow.tsx'
+import { MessageView } from './message/MessageView.tsx'
+import { stepList as messageSteps } from './message/message.ts'
 import { stepList as browserSteps } from './browser/state.ts'
 import { CodePane } from './code/CodePane.tsx'
 import { stepList as codeSteps } from './code/lines.ts'
@@ -44,11 +46,11 @@ import { Scrubber } from './time/Scrubber.tsx'
 import { CircleHelp } from '../adapters/icons.ts'
 import './views.css'
 
-/** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram. */
-export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence'
+/** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram; message: one HTTP exchange as written on the wire. */
+export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence' | 'message'
 
 type Lines = (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => { seq: number; text: string }[]
-const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps }
+const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps }
 
 /**
  * What a page may do with a stage it shows (the lesson player's voice actions
@@ -278,6 +280,8 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         return <ServerView {...props} speed={showcaseSpeed} replay={replay} />
       case 'browser':
         return <BrowserWindow key={`b${replay}`} {...props} />
+      case 'message':
+        return <MessageView {...props} />
       case 'code':
         return <CodePane {...props} files={files ?? {}} file={file} />
       case 'design':

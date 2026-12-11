@@ -16,6 +16,7 @@ export {
   Clock3,
   Code2,
   Cookie,
+  CornerDownLeft,
   History,
   Link2,
   Lock,
