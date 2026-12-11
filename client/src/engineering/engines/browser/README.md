@@ -8,11 +8,13 @@ app, the lab server, or a test's own function.
 ## How it works
 
 ```
-action (navigate, click, submit, reload, answer, back, forward, fetch, wait)
+action (navigate, click, submit, reload, answer, back, forward, fetch, wait,
+respond, raw)
   │
   ▼
 browser.ts ─ builds the request ─► cookies.ts (which cookies go, and why not the others)
   │                                cors.ts    (page fetch(): preflight, CORS check)
+  │                                h1.ts      (the site's HTTP/1.1 reader for raw requests, RFC 9112)
   ▼
 cache.ts ─ fresh? stale? revalidate? ─► SiteHandler (the site) ─► cookies.ts stores Set-Cookie
   │
@@ -72,6 +74,7 @@ do it).
 | `form.submit` | `url`, `method`, `enctype`, `entries` | |
 | `request.build` | `method`, `url`, `headers`, `body`, `cookies` (sent), `left` (name and rule), `sameSite` | |
 | `http.send` / `http.receive` | the request / the response as the site saw it | |
+| `http.reject` / `http.extra` | a typed (`raw`) request the site's HTTP/1.1 layer refused (`status`, `why`, `text`) / bytes left after it | the `h1-*` rule |
 | `cookie.set` / `cookie.reject` | the cookie / its name and line | the rule |
 | `cache.hit` / `cache.miss` / `cache.revalidate` / `cache.bypass` / `cache.store` | `url` and details | the rule |
 | `redirect.follow` | `status`, `from`, `to`, `method`, `nextMethod` | the rule |

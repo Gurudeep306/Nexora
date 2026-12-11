@@ -277,6 +277,8 @@ test('the browser model: every event is registered, and the same record replays 
       { type: 'reload' }, { type: 'answer', resend: true },
       { type: 'click', selector: '#orders' }, { type: 'back' }, { type: 'wait', ms: 5000 },
       { type: 'fetch', url: 'https://api.example/item', method: 'PUT', headers: [['Content-Type', 'application/json']] },
+      { type: 'raw', url: 'https://shop.example/', text: 'GET /orders HTTP/1.1\r\nHost: shop.example\r\n\r\nGET /' },
+      { type: 'raw', url: 'https://shop.example/', text: 'GET /orders HTTP/1.1\r\n\r\n' },
     ],
   };
   const a = nexoraBrowser({ sites: shopSites().sites });
@@ -339,4 +341,58 @@ test('a lost answer (fetch with lose): the site did its work, the page sees a ne
   // the retry is an ordinary request, answered as usual; the next fetch loses nothing
   assert.equal(ev.filter((e) => e.kind === 'fetch.done').length, 1);
   b.stop();
+});
+
+test('HTTP/1.1 requests are read as RFC 9112 says, and broken ones get the right refusal', async () => {
+  const { parseRequest } = await load('h1.ts');
+  const ok = parseRequest('POST /pay HTTP/1.1\r\nHost: shop.example\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 6\r\n\r\nqty=2&');
+  assert.equal(ok.ok, true);
+  assert.equal(ok.request.method, 'POST');
+  assert.equal(dec.decode(ok.request.body), 'qty=2&');
+  const bare = parseRequest('GET / HTTP/1.1\nHost: a\n\n');
+  assert.equal(bare.ok, true, 'a bare LF is accepted (§2.2)');
+  const chunked = parseRequest('POST / HTTP/1.1\r\nHost: a\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nabc\r\n2\r\nde\r\n0\r\n\r\n');
+  assert.equal(dec.decode(chunked.request.body), 'abcde');
+  // Content-Length counts bytes, not characters: "₹" is three bytes in UTF-8
+  const rupee = parseRequest('POST / HTTP/1.1\r\nHost: a\r\nContent-Length: 1\r\n\r\n₹');
+  assert.equal(rupee.ok, true);
+  assert.equal(rupee.request.body.length, 1);
+  assert.ok(rupee.request.extra.length > 0, 'the rest of the character is left over');
+  const refused = {
+    'GET /\r\nHost: a\r\n\r\n': [400, 'h1-request-line'],
+    'GET / HTTP/2.0\r\nHost: a\r\n\r\n': [505, 'h1-version'],
+    'GET / HTTP/1.1\r\nHost : a\r\n\r\n': [400, 'h1-field-line'],
+    'GET / HTTP/1.1\r\nAccept: x\r\n\r\n': [400, 'h1-host'],
+    'GET / HTTP/1.1\r\nHost: a\r\nHost: b\r\n\r\n': [400, 'h1-host'],
+    'POST / HTTP/1.1\r\nHost: a\r\nContent-Length: ten\r\n\r\n': [400, 'h1-length'],
+    // chunked must come last, or the length cannot be known (§6.3 rule 4)
+    'POST / HTTP/1.1\r\nHost: a\r\nTransfer-Encoding: gzip\r\n\r\n': [400, 'h1-length'],
+    // a coding the server does not know (§6.1)
+    'POST / HTTP/1.1\r\nHost: a\r\nTransfer-Encoding: gzip, chunked\r\n\r\n0\r\n\r\n': [501, 'h1-transfer-coding'],
+    'POST / HTTP/1.1\r\nHost: a\r\nContent-Length: 20\r\n\r\nshort': [408, 'h1-incomplete'],
+  };
+  for (const [text, [status, rule]] of Object.entries(refused)) {
+    const r = parseRequest(text);
+    assert.equal(r.ok, false, JSON.stringify(text));
+    assert.deepEqual([r.status, r.rule], [status, rule], JSON.stringify(text));
+  }
+});
+
+test('the browser model: a request typed by hand is sent exactly as written (raw)', async () => {
+  const { NexoraBrowser } = await load('browser.ts');
+  const { sites, orders } = shopSites();
+  const b = NexoraBrowser.create({ sites, seed: 1 });
+  const ev = await b.raw('https://shop.example/', 'POST /pay HTTP/1.1\r\nHost: shop.example\r\nContent-Length: 6\r\n\r\nqty=2&');
+  const send = ev.find((e) => e.kind === 'http.send');
+  assert.deepEqual(send.data.headers, [['Host', 'shop.example'], ['Content-Length', '6']], 'nothing is added: no User-Agent, no cookies');
+  assert.equal(send.data.start, 'POST /pay HTTP/1.1');
+  assert.deepEqual(orders, ['qty=2&']);
+  assert.equal(ev.find((e) => e.kind === 'http.receive').data.status, 200);
+  assert.equal(b.state().history.length, 0, 'the page and history stay as they were');
+  const broken = await b.raw('https://shop.example/', 'POST /pay HTTP/1.1\r\nContent-Length: 6\r\n\r\nqty=2&');
+  assert.equal(broken.find((e) => e.kind === 'http.reject').cause.rule, 'h1-host');
+  assert.equal(broken.find((e) => e.kind === 'http.receive').data.status, 400);
+  assert.equal(orders.length, 1, 'a refused message never reaches the shop');
+  const extra = await b.raw('https://shop.example/', 'GET /orders HTTP/1.1\r\nHost: shop.example\r\nContent-Length: 0\r\n\r\nhello');
+  assert.equal(extra.find((e) => e.kind === 'http.extra').data.bytes, 5);
 });
