@@ -1,8 +1,8 @@
 /*
   Nexora Engineering on the site (BLUEPRINT.md §5): /engineering and
   /engineering/<id>-<slug>. A published lesson opens in the reader
-  (LessonPlayer); the hub and module pages say "coming soon" until P12
-  publishes the first module. A lesson marked `draft` opens for staff only,
+  (LessonPlayer); the hub and module pages say "coming soon" until
+  Release 1 (RELEASES.md) is published. A lesson marked `draft` opens for staff only,
   so the owner can try it on the site before approving it. Signed-in members keep their learning on their
   account unless they choose this device (RISKS.md R15); a visitor who is not
   signed in keeps it on this device.

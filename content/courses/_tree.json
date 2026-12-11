@@ -8470,13 +8470,12 @@
    "short": "How software works, end to end",
    "stream": "software-engineering",
    "color": "#0891b2",
-   "soon": true,
    "at": [
     2460,
     2534
    ],
-   "lessons": 0,
-   "written": 0,
+   "lessons": 1,
+   "written": 1,
    "size": {
     "w": 4636,
     "h": 130
@@ -8581,8 +8580,15 @@
     {
      "id": "module-2",
      "title": "HTTP in depth",
-     "written": false,
-     "lessons": [],
+     "written": true,
+     "lessons": [
+      {
+       "id": "02-01",
+       "title": "Why does refreshing a payment page warn you?",
+       "href": "/courses/engineering/02-01-refresh-warning",
+       "minutes": 25
+      }
+     ],
      "at": [
       948,
       65

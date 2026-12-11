@@ -639,13 +639,14 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
   `docs/ai-courses/AGENT_RULES.md`.
-- **Nexora Engineering (being built; no lesson published yet):** a course on how
+- **Nexora Engineering (being built; first lesson published):** a course on how
   software works end to end (a request through browser, network, server and
   database; systems, debugging, using AI well), taught with live,
   deterministic engines instead of videos. The whole plan is in
   `docs/engineering/`. Built so far: the engines, the views and the lesson
-  player (`client/src/engineering/`, `pages/engineering/`; `/engineering` says
-  "coming soon" until P12 publishes; staff see the fixture lesson at
+  player (`client/src/engineering/`, `pages/engineering/`; the `/engineering`
+  home page says "coming soon" until Release 1, while published lessons open
+  at their own address; staff see the fixture lesson at
   `/engineering-preview`), the progress API (`src/routes/engineering.js`, done
   only when earned: every prediction, AI check, the check and one drill), and
   its place in Courses ("Nexora Engineering"), Explore and search, and
@@ -698,11 +699,12 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   The pilot (P12): lesson 02-01 "Why does refreshing a payment page warn
   you?" is built on the shop (`content/engineering/apps/shop/`, three
   server versions; its copy at `/lab/checkout/` for the real-browser step),
-  with Module 2's lab and placement check. It carries `"draft": true`:
-  staff open it at `/engineering/02-01-refresh-warning`; everyone else gets
-  "coming soon" and the API answers 404, and lists, search and the Courses
-  map leave it out. Publishing removes `draft`, only after the owner
-  approves (`phases/P12-pilot.md`, "Where it stands"). Browser 1.2.0 adds
+  with Module 2's lab and placement check, and is published
+  (`/engineering/02-01-refresh-warning`; the owner approved its bar on
+  2026-12-11, and every later lesson is held to it). A new lesson carries
+  `"draft": true` until the owner approves it: staff open it at its address;
+  everyone else gets "coming soon" and the API answers 404, and lists,
+  search and the Courses map leave it out (`LESSON-SPEC.md` §7). Browser 1.2.0 adds
   the lost answer (`fetch` with `lose: true`: `http.lost`, `fetch.fail`).
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and

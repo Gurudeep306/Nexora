@@ -413,24 +413,45 @@ Ends the handler.
 @@ ai-check
 ### AI check
 
-A beginner asks an AI assistant: "Write an Express handler that creates an
-order and charges the card. Make it production-ready." This is the kind of
-handler that comes back:
-
-*(Draft: this code stands in for a real model's answer, which is generated
-with a free model and shown unchanged before the lesson is published.)*
+A beginner asks a free AI assistant (GPT-6 Luna, through Pollinations, on
+11 December 2026) the way beginners often do: "write a quick express post
+/orders that charges the card with payments.charge and saves the order in
+db.orders, just the code". This is its answer, unchanged:
 
 ```js
-app.post('/orders', async (req, res) => {
-  const charge = await payments.charge(req.user.card, req.body.amount)
-  const order = await db.orders.insert({ item: req.body.item, chargeId: charge.id })
-  res.status(201).json(order)
-})
+app.post("/orders", async (req, res) => {
+  try {
+    const { amount, currency = "usd", paymentMethodId, items } = req.body;
+
+    const payment = await payments.charge({
+      amount,
+      currency,
+      paymentMethodId,
+    });
+
+    const [order] = await db.orders.insert({
+      items,
+      amount,
+      currency,
+      paymentId: payment.id,
+      status: "paid",
+    });
+
+    res.status(201).json(order);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
 ```
 
-It looks complete: it charges, saves and answers 201 Created. On the stage
-it runs in the shop, and the connection drops once, as before. Watch the
-charges store. Where is the mistake that charged the customer twice?
+(Asked for "production-ready" code with no shortcuts, the same assistant
+added an idempotency key by itself. The quick prompt is the one beginners
+type, and its answer is the one shown here.)
+
+It looks complete: it charges, saves, answers 201 Created and catches
+errors. On the stage it runs in the shop, and the connection drops once, as
+before. Watch the charges store. Where is the mistake that charged the
+customer twice?
 
 @@ ai-check.a
 `res.status(201)`: the handler answers 201 Created.
@@ -438,10 +459,11 @@ charges store. Where is the mistake that charged the customer twice?
 201 Created is the right answer to a request that created something. The
 answer is not what repeats the charge.
 @@ ai-check.b
-`req.user.card`: it charges the card stored on the account.
+The `try`/`catch`: errors are answered with 400.
 @@ ai-check.b.why
-Charging the account's own card is normal. It isn't why the card was
-charged twice.
+Catching errors is good, though a failed charge is not the client's fault
+and deserves a better answer than 400. No error happened here: both
+requests succeeded, and that is the trouble.
 @@ ai-check.c
 The handler as a whole: nothing in it can tell a retry from a new purchase.
 @@ ai-check.c.why
