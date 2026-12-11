@@ -15,6 +15,7 @@ import plMapsSetsMeta from './pl-maps-sets/meta'
 import plIterationMeta from './pl-iteration/meta'
 import plMemoryMeta from './pl-memory/meta'
 import plPointersMeta from './pl-pointers/meta'
+import plDynamicMemoryMeta from './pl-dynamic-memory/meta'
 import plFirstProgramMeta from './pl-first-program/meta'
 import plNumbersMeta from './pl-numbers/meta'
 import plInputOutputMeta from './pl-input-output/meta'
@@ -41,6 +42,7 @@ const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: 
   'pl-iteration': { meta: plIterationMeta, load: () => import('./pl-iteration') },
   'pl-memory': { meta: plMemoryMeta, load: () => import('./pl-memory') },
   'pl-pointers': { meta: plPointersMeta, load: () => import('./pl-pointers') },
+  'pl-dynamic-memory': { meta: plDynamicMemoryMeta, load: () => import('./pl-dynamic-memory') },
   'pl-first-program': { meta: plFirstProgramMeta, load: () => import('./pl-first-program') },
   'pl-numbers': { meta: plNumbersMeta, load: () => import('./pl-numbers') },
   'pl-input-output': { meta: plInputOutputMeta, load: () => import('./pl-input-output') },
