@@ -37,6 +37,17 @@ test('the lesson and the lab use the shop\'s own files, unchanged', () => {
   for (const f of [...lesson.code, ...lesson.support]) assert.ok(fs.existsSync(path.join(LESSON_DIR, f)), `${f} exists`);
 });
 
+test('lesson 00-00 shows the shop\'s own files, and its broken server differs by one typo only', () => {
+  const dir = path.join(ROOT, 'content/engineering/00-whole-path/00-words/code');
+  for (const f of ['catalog.js', 'pages.js', 'server.js']) assert.equal(read(dir, f), read(SHOP, f), `00-00 code/${f} is the shop's ${f}`);
+  const good = read(SHOP, 'server.js').split('\n');
+  const bug = read(dir, 'server-bug.js').split('\n');
+  assert.equal(bug.length, good.length);
+  const diff = good.map((l, i) => i).filter((i) => good[i] !== bug[i]);
+  assert.equal(diff.length, 1, 'one line differs');
+  assert.equal(bug[diff[0]], good[diff[0]].replace('catalog.price(', 'catalog.prise('), 'the typo: prise for price');
+});
+
 let mods;
 async function load() {
   if (mods) return mods;

@@ -48,6 +48,7 @@
     node scripts/engineering/e2e/lesson-run.mjs --base http://localhost:3100   use a running server (CRAWL_USER / CRAWL_PASS, default vowner / secret123)
       [--source fixture|course|broken|all]  which lessons (default all: the course and the fixture)
       [--lesson <id>]                one lesson
+      [--shard <i>/<n>]              only every n-th lesson, starting at the i-th (CI runs the shards side by side; together they cover every lesson)
       [--out <dir>]                  pictures, diffs and report.json (default .cache/engineering-e2e)
       [--update-baselines]           write the pictures as the approved ones
       [--require-baselines]          a picture with no approved copy fails
@@ -89,6 +90,13 @@ const SHOTS_DIR = join(ROOT, 'tests/engineering-shots')
 const EXPECT_BROKEN = flag('expect-broken')
 const SOURCE = EXPECT_BROKEN ? 'broken' : arg('source', 'all')
 const ONLY = arg('lesson', null)
+const SHARD = (() => {
+  const v = arg('shard', null)
+  if (!v) return null
+  const m = /^(\d+)\/(\d+)$/.exec(v)
+  if (!m || +m[1] < 1 || +m[1] > +m[2]) throw new Error(`--shard takes i/n with 1 ≤ i ≤ n, not ${v}`)
+  return { i: +m[1], n: +m[2] }
+})()
 const CONTENT = {
   course: join(ROOT, 'content/engineering'),
   fixture: join(ROOT, 'tests/fixtures/engineering/content'),
@@ -531,12 +539,15 @@ export async function main() {
   const browser = await pw.chromium.launch()
   const checks = []
   let lessons = 0
+  let k = 0
   try {
     for (const source of ['fixture', 'course', 'broken']) {
       if (SOURCE === 'all' ? source === 'broken' : SOURCE !== source) continue
       for (const dir of lessonDirs(CONTENT[source])) {
         const id = JSON.parse(readFileSync(join(dir, 'lesson.json'), 'utf8')).id
         if (ONLY && ONLY !== id) continue
+        // Shards take turns over one fixed order (fixture, then the course in folder order), so together they play every lesson once.
+        if (SHARD && k++ % SHARD.n !== SHARD.i - 1) continue
         lessons++
         await runLesson(browser, server, { source, dir, checks })
       }
