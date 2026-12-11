@@ -56,9 +56,10 @@ folder exists and `meta.ready` is true.
 | `pl-conditions` Booleans and conditions | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | `pl-if` if, else and switch | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | `pl-loops` Loops | written: 5 pages, 6 labs (42 programs), 3 animations, 20 questions |
+| `pl-functions` Defining and calling functions | written: 5 pages, 5 labs (35 programs), 3 animations, 20 questions |
 | everything else | not written |
 
-Next in order: `pl-functions`, then `pl-scope`. Write one topic per pull request, to the quality bar in
+Next in order: `pl-scope`, then `pl-passing`, `pl-recursion`. Write one topic per pull request, to the quality bar in
 the README, and update this table in the same pull request.
 
 ## Checking a topic
