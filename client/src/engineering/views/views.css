@@ -26,18 +26,27 @@
 }
 .ev-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 8px 10px 0;
   min-width: 0;
 }
+/* The tabs keep their full names: when they and the controls do not fit on
+   one line (three views on a phone), the controls wrap under them instead of
+   a tab being cut off behind a hidden scroll. */
 .ev-tabs {
   display: flex;
+  flex: 0 0 auto;
+  max-width: 100%;
   gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
   min-width: 0;
+}
+.ev-top > .ev-tabs + * {
+  margin-left: auto;
 }
 .ev-tabs button {
   flex: none;
