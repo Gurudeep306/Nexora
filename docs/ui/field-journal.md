@@ -76,10 +76,8 @@ The Dock and the phone tab bar use these classes:
 
 ## Hive
 
-Since 2026-11 Hive wears the person's own look like every other page, dressed
-as "the desk" for a work tool. `hiveLook` in `theme/look.ts` now returns the
-look unchanged, and the first-paint script in `client/index.html` no longer
-swaps it. See `docs/ui/hive-desk.md`.
+Hive, which wore this look as "the desk", has moved to its own repository
+(`Gurudeep306/hivedev`).
 
 ## Checks
 
@@ -87,7 +85,7 @@ The Dock still magnifies, auto-hides and opens More in every style. To check
 it, start the demo server:
 
 ```bash
-PORT=3300 node scripts/hive-demo.js
+PORT=3300 node scripts/demo.js
 ```
 
 Then run the check:

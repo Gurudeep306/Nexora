@@ -60,8 +60,7 @@ nearest theme below).
 On top of any theme a person can set the **text size**, the **code font** and
 the **handwriting for GATE solutions**. Everything else belongs to the theme.
 
-Hive wears the person's own look too, dressed as "the desk"
-(`docs/ui/hive-desk.md`).
+Hive has moved to its own repository (`Gurudeep306/hivedev`).
 
 ### How a theme is built
 

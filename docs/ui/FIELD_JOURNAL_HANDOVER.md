@@ -42,9 +42,8 @@ The owner is the founder. They often work from a phone. They want:
 - No model names or model ids in commit messages, PR titles, PR bodies or code
   comments.
 - Never skip, weaken, disable or delete a test to get CI green. Fix the cause.
-- **Hive** (updated 2026-11): the owner asked for Hive to match the site. It
-  now wears the person's own theme as "the desk" — see `docs/ui/hive-desk.md`
-  before changing `client/src/hive/**`, the `--hv-*` tokens or the Hive kit.
+- **Hive** has moved to its own repository (`Gurudeep306/hivedev`); nothing
+  of it is left in this one.
 - Tokens only: no raw colours in components (colour values live only in the
   palette `client/src/theme/palettes.ts` and the style CSS).
 - Light and dark both work; `prefers-reduced-motion` is respected; no
@@ -652,7 +651,7 @@ Then run the demo server and check in a browser (Playwright and Chromium are
 available):
 
 ```bash
-PORT=3300 node scripts/hive-demo.js        # sign in as owner / owner123
+PORT=3300 node scripts/demo.js        # sign in as owner / owner123
 node client/scripts/check-dock.cjs         # the dock still magnifies, auto-hides, opens More
 npm i --no-save --prefix /tmp/axe axe-core # once, for the page checker
 node client/scripts/check-page.cjs /learn/dsa/arrays dsa-arrays          # light, dark, phone: overflow + axe
@@ -1695,7 +1694,7 @@ timer per component.
 - explain in the description what moved where, so nothing is lost
 
 Test on the demo server:
-- run `PORT=3300 node scripts/hive-demo.js`
+- run `PORT=3300 node scripts/demo.js`
 - log in as owner / owner123
 - the landing page is at `/?preview`
 

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { DEFAULT_LOOK, hiveLook, isHivePath, lookAttributes, sanitizeLook, type Look } from '@/theme/look'
+import { DEFAULT_LOOK, lookAttributes, sanitizeLook, type Look } from '@/theme/look'
 import { PALETTE_BY_ID, DEFAULT_PALETTE, resolveMode, type Palette, type ThemeMode } from '@/theme/palettes'
 import { oklchToHex } from '@/theme/color'
 import { loadCodeFont, loadUiFont } from '@/theme/fontLoaders'
@@ -32,10 +32,8 @@ interface ThemeValue {
   /** The mode the user wants (preference resolved against the OS). */
   preferredMode: ThemeMode
   look: Look
-  /** The look actually on the page: `look`, except inside Hive (see hiveLook). */
+  /** The look actually on the page (the same as `look`). */
   shown: Look
-  /** Hive's route calls this while mounted, so Hive keeps its pre-journal look. */
-  setHiveScope: (on: boolean) => void
   palette: Palette
   /** Change part of the look; the result is validated. */
   setLook: (patch: Partial<Look>) => void
@@ -88,8 +86,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [system, setSystem] = useState<ThemeMode>(systemMode)
   const [look, setLookState] = useState<Look>(readLook)
   const [recentThemes, setRecent] = useState<string[]>(readRecent)
-  const [hiveScope, setHiveScope] = useState(() => isHivePath(window.location.pathname))
-  const shown = useMemo(() => (hiveScope ? hiveLook(look) : look), [hiveScope, look])
+  const shown = look
 
   useEffect(() => {
     const mq = window.matchMedia?.('(prefers-color-scheme: light)')
@@ -198,7 +195,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       preferredMode,
       look,
       shown,
-      setHiveScope,
       palette,
       setLook,
       applyLook: setLook,

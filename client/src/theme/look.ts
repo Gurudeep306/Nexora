@@ -49,7 +49,6 @@ export interface LookTables {
   corners: string[]
   tabStyles: string[]
   defaults: Look
-  hive: Bundle & { style: string; accent: string; ink: string; uiFont: string; headingFont: string; readFont: string; corners: string; drawings: string; tabStyle: string }
   v5: { styles: Record<string, string>; accessible: string[]; palettes: Record<string, string> }
   legacyFontSize: Record<string, string>
 }
@@ -70,14 +69,6 @@ export const DEFAULT_LOOK: Look = {
   textSize: DEFAULT_TEXT_SIZE,
 }
 
-export function hiveLook(look: Look): Look {
-  return look
-}
-
-export function isHivePath(pathname: string): boolean {
-  return pathname === '/hive' || pathname.startsWith('/hive/')
-}
-
 export const LOOK_TABLES: LookTables = {
   styles: THEMES.map((s) => s.id),
   kits: Object.fromEntries(STYLES.filter((s) => s.kit).map((s) => [s.id, s.kit as string])),
@@ -93,7 +84,6 @@ export const LOOK_TABLES: LookTables = {
   corners: ['sharp', 'soft', 'round'],
   tabStyles: ['underline', 'pill', 'segmented'],
   defaults: DEFAULT_LOOK,
-  hive: { style: 'studio', ...bundleOf('studio'), ...OWN },
   v5: { styles: {}, accessible: [], palettes: {} },
   legacyFontSize: { normal: 'default', comfortable: 'default', large: 'large', huge: 'xl' },
 }

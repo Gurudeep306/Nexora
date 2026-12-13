@@ -1,6 +1,6 @@
 /*
   Plain words for the audit log's action codes (src/routes/admin.js audit()).
-  An unknown code (a new action, or a Hive one) is turned into words from the
+  An unknown code (a new action, or an old Hive one) is turned into words from the
   code itself, so nothing ever shows as raw dots and underscores.
 */
 export const AUDIT_LABELS: Record<string, string> = {

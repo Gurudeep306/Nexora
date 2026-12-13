@@ -201,7 +201,7 @@ sources disagree, derive it yourself and verify by script.
   npm test
   cd client && npx tsc -b && npx oxlint src && npx vite build
 Browser (for engine jobs, labs and every lesson):
-  PORT=3300 node scripts/hive-demo.js            (login owner / owner123)
+  PORT=3300 node scripts/demo.js            (login owner / owner123)
   node client/scripts/check-page.cjs /gate/notes/dm/<lesson-id> <name> light,dark,phone
   → axe 0, overflowX 0, every scene plays to the end, every lab loads; also
   check 360 px wide, reduced motion, and two other themes.

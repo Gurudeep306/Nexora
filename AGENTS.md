@@ -1,8 +1,8 @@
 # Nexora — guide for every AI agent
 
 Read this before working in this repository. It is the shared context for every
-model that works here: Claude Code, Codex, Mistral Vibe, and every model Hive
-runs (its agents, its Copilot and its project chats). Keep it current: when you
+model that works here: Claude Code, Codex, Mistral Vibe, and the agents Hive
+runs on this repository. Keep it current: when you
 learn something every future agent needs, add it here in the same pull request.
 
 ## What Nexora is
@@ -21,8 +21,8 @@ learning platform for Indian students. Every idea is animated step by step.
 - **Practice/Judge**: problems from Codeforces, CodeChef, AtCoder, LeetCode,
   SPOJ and Project Euler, judged in 30+ languages, with XP, streaks and the
   11-tier Rift levels from Bit to ∞ Overflow.
-- **Hive** (`/hive`, staff only): the team's multi-agent AI workspace, used to
-  build Nexora itself. See [Hive](#hive) below.
+- **Hive**, the team's multi-agent AI workspace, is no longer part of Nexora:
+  it moved to its own repository, `Gurudeep306/hivedev`. See [Hive](#hive) below.
 
 ## How the owner wants work done
 
@@ -59,8 +59,8 @@ The owner is the founder. These preferences come from many sessions. Follow them
   personal data (emails, names) to outside services.
 - Don't put model names or ids in commit messages, PR titles or code comments.
 - Never skip, disable or delete a test to get CI green. Fix the cause.
-- The Hive Copilot's permission to merge is an admin-only switch and is **off
-  by default**. Don't turn it on yourself.
+- Hive's Copilot (now in hivedev) may merge only through an admin-only switch
+  that is **off by default**. Don't turn it on yourself.
 - Several free accounts per person at one provider, or sharing one person's
   plan across many people, breaks providers' terms. Don't build or suggest it.
   Each staff member can add their own keys, and paid plans can be connected
@@ -75,22 +75,21 @@ The owner is the founder. These preferences come from many sessions. Follow them
 
 | Path | What's there |
 |---|---|
-| `src/routes/` | API routers (auth, learn, gate, gate-me, gate-notes, hive, hive-v4, hive-ops, admin, social, …) |
+| `src/routes/` | API routers (auth, learn, gate, gate-me, gate-notes, admin, social, …) |
 | `src/gate/` | GATE grading, spaced-repetition review, figures |
-| `src/db.js`, `src/db-stores.js` | Database layer. Tables are split into stores (core, hive, files, cache, logs), each optionally its own database; no statement may touch two stores (`docs/ops/DATA_SPLIT.md`) |
+| `src/db.js`, `src/db-stores.js` | Database layer. Tables are split into stores (core, hive, files, cache, logs), each optionally its own database (the hive store only keeps Hive's old data routed and backed up until hivedev serves it); no statement may touch two stores (`docs/ops/DATA_SPLIT.md`) |
 | `src/nexus/` | Nexus subjects, mastery and per-user cache (`invalidateNexusUser` on every progress write) |
 | `src/learn/` | Learn problems (`src/learn/problems/<topic>.json`) |
-| `src/hive/` | Hive: agents, router, keys, Copilot, Dispatcher, Drive, health, providers |
-| `client/src/pages/` | Site pages; `client/src/hive/` is the Hive app |
+| `src/vault.js` | Seals stored secrets (email, voice, live rooms, runners, AI settings) with `HIVE_SECRET`; never change the variable or the key derivation |
+| `client/src/pages/` | Site pages |
 | `client/src/learn/` | Learn engine and course content (`AUTHORING.md` explains it) |
 | `client/src/viz/` | Animation player and scene schema |
 | `content/nexus/` | One JSON file per subject, plus streams, routes and hubs |
 | `content/gate-notes/`, `public/gate-fig/` | GATE notes and figures. The past-paper PDFs and third-party reference notes are in the private repo `Gurudeep306/Materials` (clone it next to this one; the GATE scripts find it there or via `GATE_PYQ_DIR`) |
 | `scripts/learn/` | Problem and solution build/verify pipeline |
-| `bridge/` | Hive bridge (runs Claude Code / Codex / Vibe on a worker machine) |
-| `deploy/` | Deploy configs; `deploy/model-farm/` serves open models on a GPU; `deploy/coder-model/` runs NexoraGuru's own small coding model on a free Oracle server (the Solve page's AI tests); `deploy/voice-server/` runs its own free Indian voices there (HeadTTS + Kokoro, exact lip shapes for the virtual teacher) |
+| `deploy/` | Deploy configs; `deploy/coder-model/` runs NexoraGuru's own small coding model on a free Oracle server (the Solve page's AI tests); `deploy/voice-server/` runs its own free Indian voices there (HeadTTS + Kokoro, exact lip shapes for the virtual teacher) |
 | `desktop/` | NexoraGuru for Mac and Windows (Tauri 2, one codebase): a built-in bridge serves the site's current pages (built-in copy offline) and passes data to the server with the sign-in kept in the app; self-updates from the `desktop` GitHub release. Built and install-tested on real Macs and Windows by `.github/workflows/desktop-apps.yml`. The sign-in page's side panel offers the installers in one small "Get the app" capsule (`AuthShell.tsx`, links in `lib/desktopApp.ts`; the visitor's computer first, hidden on phones and inside the app). Sign-in: Google and GitHub run in the browser (Google refuses app windows; GitHub's own "Continue with Google" and passkeys fail in them) and hand back a one-time pass (`src/app-handoff.js`, `POST /auth/app-pass`, `tests/app-handoff.test.js`). See `desktop/README.md` |
-| `docs/` | `docs/hive/GUIDE.md`, `docs/gate/*`, `docs/ui/*`, `docs/ops/*`; `docs/engineering/` is the Nexora Engineering plan (not built yet) |
+| `docs/` | `docs/gate/*`, `docs/ui/*`, `docs/ops/*`; `docs/engineering/` is the Nexora Engineering plan (not built yet) |
 | `tests/` | Server tests (`node --test`) |
 
 ## Commands
@@ -106,7 +105,7 @@ cd client && npx vite build                   # production build
 npm run notes:check                           # GATE notes integrity
 npm run nexus:check                           # Nexus subject files
 node scripts/gate/audit-render.mjs --solutions # GATE questions display cleanly
-node scripts/hive-demo.js                     # Hive demo with mock providers (login owner / owner123)
+node scripts/demo.js                          # local site on a throwaway database (login owner / owner123)
 ```
 
 Learn problems:
@@ -188,15 +187,6 @@ from a range, since test files run in parallel and a clash fails the run.
   `state-info`.
 - Light and dark themes must both work. Respect `prefers-reduced-motion`.
   Layouts must work at phone width with no horizontal scroll.
-- Hive screens are built from the Hive kit (`client/src/hive/kit/`) on the
-  site's own theme ("the desk", `docs/ui/hive-desk.md`; mark and boot screen
-  in `hive/HiveLogo.tsx` and `hive/HiveBoot.tsx`):
-  - `--hv-*` tokens
-  - `StatusPill`, `Row`/`RowList`, `DataTable`, `SegmentedControl`,
-    `Composer`, `StackedBars`/`Sparkline`, `Empty`
-  - a plain page header (title plus one short line)
-  - one primary button per page
-  - no raw ids shown to people
 
   No hexagons, honeycomb patterns, glow blobs or gradient text.
   `docs/ui-changes.md` has the full rules, the old-URL redirects and how the
@@ -234,7 +224,7 @@ from a range, since test files run in parallel and a clash fails the run.
   theme, Nexora "calm" (`client/src/theme/palettes.ts`, style `nexora` in
   `theme/styles.ts`), in light and dark (owner's choice, 2026-12: exactly two
   themes; only Light and Dark are offered, no System, and dark is the default). Each mode has two tones, chosen separately in Appearance → Theme (owner's choice, 2026-12): dark Indigo night (default) or Graphite, light Frost (default) or Paper (`TONES` in `palettes.ts`, Radix gray and sand, generated by `scripts/theme/radix-palette.mjs`; `theme/tone.ts` writes `data-tone-dark`/`data-tone-light`; checked with every accent by `tests/theme-contrast.test.js`). The legacy `midnight` palette id and hidden `studio` style resolve
-  to the same colours so saved looks and the Hive desk still work; retired
+  to the same colours so saved looks still work; retired
   looks migrate in `look.ts`. People can still choose an accent (`ACCENTS`)
   and a text ink (`INKS`), each checked for contrast by
   `tests/theme-contrast.test.js`, plus faces, text size and the Dock
@@ -272,8 +262,7 @@ from a range, since test files run in parallel and a clash fails the run.
   and shell rules under `[data-kit='journal']` in `theme/styles.css` (every
   theme sets `data-kit="journal"`; to branch in code use `isJournalKit()`).
   Clay is never text; one clay action per screen; no shadows, glows or
-  gradients. Hive wears the same look, dressed as "the desk" for a work tool
-  (`docs/ui/hive-desk.md`). See `docs/ui/field-journal.md`. Every animation there is a real lesson (binary search, round-robin,
+  gradients. See `docs/ui/field-journal.md`. Every animation there is a real lesson (binary search, round-robin,
   BFS) or shows real numbers. Copy stays true to the site: no invented stats.
 - **Notes and lessons** share one reader (`styles/reader.css`): a lesson list on
   the left and "On this page" on the right, each folding to a slim strip (the
@@ -591,36 +580,24 @@ from a range, since test files run in parallel and a clash fails the run.
 
 ## Hive
 
-Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
-`docs/hive/GUIDE.md`, and what has been built is in `docs/hive/HISTORY.md`.
+Hive, the team's multi-agent AI workspace, moved out of Nexora into its own
+repository, `Gurudeep306/hivedev`, with its history. Nexora no longer has a
+`/hive` page, API, bridge or model farm. What stays here, on purpose:
 
-- **Copilot**: the owner's chief of staff. Claude (on the owner's plan) leads:
-  it plans, starts sessions, gives work to the right agents, checks the
-  results and reports back. It can do anything the owner can do in Hive
-  through its tools. "Save Claude tokens" is on by default: other models do the
-  work, and a reviewer from a different model family checks it. Claude-only
-  areas (signature UI, shaders, architecture, final review) always go to Claude.
-- **Agents**: Claude Code, Codex and Mistral Vibe run on the always-on worker
-  machine `hive-worker` (AWS EC2) through the bridge, on the owner's plans.
-  API models are added as keys under Keys & limits: free sources, OpenRouter,
-  Groq, Gemini, the GPU farm, OneAIAPIKey and more. Only models that answered a
-  real test call are offered.
-- **Router**: picks the best model per kind of work, with quality first.
-  Hard engineering needs a high bar (normally Claude). Measured speed decides
-  between models of similar quality.
-- **Projects**: any GitHub repo, opened as a project with a brief written from
-  its code. Each project has its own chat. Machine agents get the repo cloned
-  onto their machine automatically.
-- **Context**: this file is given to every agent and every project chat. Shared
-  project memory (Hive → Memory) holds facts the team adds over time.
+- `src/vault.js` (formerly `src/hive/vault.js`) seals the site's own secrets.
+  It still reads `HIVE_SECRET` and derives its key exactly as before; changing
+  either makes every stored secret unreadable.
+- The `hive` database store (`src/db-stores.js`) and its nightly backup keep
+  Hive's old data (keys, chats, projects) safe until hivedev serves it.
+  Nothing in Nexora reads or writes those tables.
+
+Agents that Hive runs on this repository still follow this file.
 
 ## Where things stand
 
 - Done: the landing and login redesign; the DSA course chapters published so
   far; the GATE platform (practice, review, tests, notes, figures); Nexus;
-  Hive with the Copilot, Dispatcher, Judge, pipelines, automations, Drive,
-  health checks, budgets, subscriptions (Claude Code, Codex, Vibe), per-project
-  chat and the model farm.
+  Hive (since moved to its own repository, hivedev).
 - **Voice tutor (built through Phase 3; Phases 4–6 planned):** "NexoraGuru Voice" — talk to the
   whole site in English, Hindi and Hinglish, Scene Voice (talk to the
   animations), Mirror Run (your spoken algorithm animated, bugs included), the

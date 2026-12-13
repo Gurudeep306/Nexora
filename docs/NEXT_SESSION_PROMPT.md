@@ -27,7 +27,7 @@ yourself once CI is green, there are no conflicts, and all of these pass:
   - npx oxlint on the files you touched (no new warnings)
   - cd client && npx vite build
   - axe 0 in light, dark and phone (360 px), with no sideways scroll
-    (client/scripts/check-page.cjs against the demo: node scripts/hive-demo.js,
+    (client/scripts/check-page.cjs against the demo: node scripts/demo.js,
     sign in owner / owner123).
 After a merge, restart your branch from the new main.
 
@@ -49,7 +49,6 @@ RULES (never break):
     sideways scroll at 360 px.
   - Never show made-up data. Never put model names in commits, PRs or code
     comments. Never skip, disable or delete a test.
-  - Leave Hive untouched (client/src/hive/**, --hv-* tokens).
   - No force-push. No secrets in commits. Never send my or users' personal
     data to outside services. Never suggest breaking a provider's terms.
   - Be honest about limits. Explain to me in short, simple sentences.

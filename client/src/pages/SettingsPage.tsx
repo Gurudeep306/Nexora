@@ -43,7 +43,7 @@ function DockSettings() {
 
 const PARTS = [
   { id: 'account', label: 'Account', lead: 'Your picture, your name on the site and your password.' },
-  { id: 'platform', label: 'Platforms', lead: 'Judge accounts you have verified, and the handles and languages Hive and the solver use.' },
+  { id: 'platform', label: 'Platforms', lead: 'Judge accounts you have verified, and the handles and languages the solver uses.' },
   { id: 'prefs', label: 'Preferences', lead: 'How the editor behaves, the Dock, and the theme.' },
   { id: 'danger', label: 'Danger zone', lead: 'Sign out everywhere, download or delete your data.' },
 ] as const

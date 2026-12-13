@@ -2,7 +2,7 @@
   The Dock still works: it magnifies under the cursor, auto-hides and comes
   back at the bottom edge, and opens More. Run against the demo server:
 
-    PORT=3300 node scripts/hive-demo.js        (in the repo root)
+    PORT=3300 node scripts/demo.js        (in the repo root)
     node client/scripts/check-dock.cjs [base-url]
 
   Checks every style named in STYLES (default: journal and studio), so a skin

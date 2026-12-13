@@ -1,7 +1,7 @@
 // Open the Solve page, run the visual dry run on a program, screenshot it and
 // run axe — the way every dry-run change in docs/HANDOFF.md was checked.
 //
-//   PORT=3300 node scripts/hive-demo.js             (in another terminal; see HANDOFF for the proxy)
+//   PORT=3300 node scripts/demo.js             (in another terminal; see HANDOFF for the proxy)
 //   npm i --no-save --prefix /tmp/axe axe-core      (once; or set AXE=path/to/axe.min.js)
 //   node client/scripts/check-dryrun.cjs <name> <lang> <code-file> [light|dark|phone] [theme]
 //

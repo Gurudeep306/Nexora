@@ -1,6 +1,6 @@
 // Screenshot a page and run axe-core on it, signed in as the demo owner.
 //
-//   PORT=3300 node scripts/hive-demo.js            (in another terminal)
+//   PORT=3300 node scripts/demo.js            (in another terminal)
 //   npm i --no-save --prefix /tmp/axe axe-core     (once; or set AXE=path/to/axe.min.js)
 //   node client/scripts/check-page.cjs <route> <name> [light,dark,phone] [--full] [--wait=ms] [--noaxe] [--click=sel] [--style=journal]
 //

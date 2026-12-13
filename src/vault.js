@@ -1,8 +1,13 @@
-// Secrets at rest for Hive: provider API keys and GitHub tokens.
+// Secrets at rest: the site's API keys, passwords and tokens (email, voice,
+// live rooms, judge runners, AI settings).
 //
 // AES-256-GCM with a key derived from HIVE_SECRET (falls back to
-// SESSION_SECRET). The plaintext only exists in memory for the duration of a
-// provider call; the API never returns it, only the last four characters.
+// SESSION_SECRET). The name and the derivation ("hive:v1:" + secret) are kept
+// exactly as they were when this file lived in Hive (src/hive/vault.js, until
+// Hive moved to its own repository, hivedev): changing either would make every
+// secret already sealed in the database unreadable. The plaintext only exists
+// in memory while it is used; the API never returns it, only the last four
+// characters.
 const crypto = require("crypto");
 
 function masterKey() {

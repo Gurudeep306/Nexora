@@ -263,7 +263,7 @@ Live site last deployed at `6c04b8fe` (PR #226).
   api.paiza.io, api.kotlinlang.org). Start the demo through the proxy like
   this (Node's own `fetch` ignores the proxy without the first variable):
   `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt
-  NODE_OPTIONS="-r <scratch>/proxy/preload.js" PORT=3300 node scripts/hive-demo.js`
+  NODE_OPTIONS="-r <scratch>/proxy/preload.js" PORT=3300 node scripts/demo.js`
   (the preload patches `https` with `https-proxy-agent@7`; v9 is ESM-only).
 - **To do on the live site (owner):** set `GITHUB_CLIENT_ID` and
   `GITHUB_CLIENT_SECRET` on Render and add the callback
@@ -791,7 +791,7 @@ Live site last deployed at `6c04b8fe` (PR #226).
   - everything in progress rotates, with its real animation
   - "For you today"
   - animations are sized properly
-- **Hive:** see `docs/hive/GUIDE.md`.
+- **Hive:** moved to its own repository, `Gurudeep306/hivedev` (its guide is `docs/hive/GUIDE.md` there).
 
 ### Coding (session 2, PR #127)
 
@@ -1227,7 +1227,7 @@ npm i --no-save --prefix /tmp/axe axe-core  # once, for the browser checks
   2. Write a preload that sets it as the agent on every `https.request` to a
      non-localhost host (CA `/root/.ccr/ca-bundle.crt`).
   3. Start the demo:
-     `NODE_OPTIONS="-r /path/preload.js" PORT=3300 node scripts/hive-demo.js`
+     `NODE_OPTIONS="-r /path/preload.js" PORT=3300 node scripts/demo.js`
      (NODE_OPTIONS, so the server's child process gets it too).
 - Log in as owner / owner123.
 - The demo database is new on every start. Rebuild the client after client

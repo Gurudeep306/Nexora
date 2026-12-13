@@ -1,5 +1,5 @@
 // Live settings, chosen in Admin → Live (one JSON row 'live_config' in
-// site_settings). Secrets are sealed with AES-256-GCM (src/hive/vault.js) and
+// site_settings). Secrets are sealed with AES-256-GCM (src/vault.js) and
 // never leave the server: the admin API shows only their last four characters.
 //
 //   provider    'auto' | 'direct' | 'cloudflare' | 'livekit'
@@ -18,7 +18,7 @@
 // LIVEKIT_* environment variables still work when nothing is set here.
 const crypto = require("crypto");
 const { all, run, onWrite } = require("../db");
-const { seal, open, last4 } = require("../hive/vault");
+const { seal, open, last4 } = require("../vault");
 
 const KEY = "live_config";
 const TTL_MS = 30_000;

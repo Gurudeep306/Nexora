@@ -201,96 +201,30 @@ test('each GATE notes subject is its own part: hidden from its pages, the list a
   ok(await call('PUT', '/api/admin/sitemap/gate.notes.dm', c[OWNER], { mode: 'visible' }));
 });
 
-test('Hive: admins and the owner only — everyone else finds nothing, not even in the Site map', async () => {
-  const hiveMe = (who) => call('GET', '/api/hive/overview', c[who]);
-  assert.equal((await hiveMe(MEM)).status, 404);
-  assert.equal((await hiveMe(MOD)).status, 404, 'moderators are staff, but not Hive');
-  assert.notEqual((await hiveMe(ADA)).status, 404, 'admins get in');
-  assert.notEqual((await hiveMe(OWNER)).status, 404);
-  const stMod = await call('GET', '/api/site/status', c[MOD]);
-  assert.equal(stMod.body.me.mayHive, false);
-  assert.ok(stMod.body.parts.some((p) => p.id === 'hive'), 'the app drops it from menus');
-  const stAda = await call('GET', '/api/site/status', c[ADA]);
-  assert.equal(stAda.body.me.mayHive, true);
-  assert.ok(!stAda.body.parts.some((p) => p.id === 'hive'));
-  // In the Site map the owner sees Hive and its parts; a hidden part shuts it for admins too.
+test('Hive is gone from Nexora (it moved to its own repository, hivedev): no API, no live connection, no Site map part', async () => {
+  for (const who of [MEM, ADA, OWNER]) {
+    assert.equal((await call('GET', '/api/hive/overview', c[who])).status, 404, `no Hive API (${who})`);
+    assert.equal((await call('GET', '/api/hive-bridge/script', c[who])).status, 404, `no bridge (${who})`);
+  }
+  assert.equal((await call('GET', '/api/hive-bridge/script')).status, 404, 'not even signed out');
+  const st = await call('GET', '/api/site/status', c[OWNER]);
+  assert.equal(st.body.me.mayHive, undefined);
   const map = await call('GET', '/api/admin/sitemap', c[OWNER]);
-  assert.ok(map.body.parts.some((p) => p.id === 'hive.drive'));
-  ok(await call('PUT', '/api/admin/sitemap/hive.drive', c[OWNER], { mode: 'hidden' }));
-  assert.equal((await call('GET', '/api/hive/drive/tree', c[ADA])).status, 403, 'a hidden Hive part shuts for admins too');
-  ok(await call('GET', '/api/hive/overview', c[ADA]), 'the rest of Hive stays open');
-  ok(await call('PUT', '/api/admin/sitemap/hive.drive', c[OWNER], { mode: 'visible' }));
-});
-
-test('Hive "owner only" also shuts its live connection: admins cannot join, and those already in are dropped', async () => {
-  // A tiny socket.io client (EIO=4, polling) for the /hive namespace.
-  const join = async (who) => {
-    const headers = { Cookie: c[who] };
-    const open = await fetch(`${base}/socket.io/?EIO=4&transport=polling`, { headers });
-    const { sid } = JSON.parse((await open.text()).slice(1));
-    const url = `${base}/socket.io/?EIO=4&transport=polling&sid=${sid}`;
-    const send = (packet) => fetch(url, { method: 'POST', headers: { ...headers, 'Content-Type': 'text/plain' }, body: packet });
-    const poll = async () => {
-      const text = await (await fetch(url, { headers, signal: AbortSignal.timeout(8000) })).text();
-      const out = [];
-      for (const pk of text.split('\x1e')) {
-        if (pk === '2') await send('3');
-        else out.push(pk);
-      }
-      return out;
-    };
-    await send('40/hive,');
-    for (;;) {
-      const packets = await poll();
-      const reply = packets.find((pk) => pk.startsWith('40/hive,') || pk.startsWith('44/hive,'));
-      if (!reply) continue;
-      if (reply.startsWith('44')) return { ok: false };
-      const s = { connected: true };
-      // Keep polling: a "41/hive," (namespace disconnect) or a closed transport means dropped.
-      s.dropped = (async () => {
-        for (let i = 0; i < 20; i++) {
-          let pk;
-          try { pk = await poll(); } catch { continue; }
-          if (pk.some((x) => x.startsWith('41/hive') || x === '1' || x.startsWith('{"code"'))) return (s.connected = false), true;
-        }
-        return false;
-      })();
-      s.close = () => send('1').catch(() => {});
-      return { ok: true, s };
-    }
-  };
-  const dropped = (sock) => Promise.race([sock.dropped, new Promise((r) => setTimeout(() => r(false), 6000))]);
-
-  assert.equal((await join(MEM)).ok, false, 'members never');
-  const ada = await join(ADA);
-  assert.equal(ada.ok, true, 'admins join while Hive is for admins and the owner');
-  const own = await join(OWNER);
-  assert.equal(own.ok, true);
-
-  ok(await call('PUT', '/api/admin/sitemap/hive', c[OWNER], { mode: 'hidden' }));
-  try {
-    assert.equal(await dropped(ada.s), true, 'an admin already connected is dropped');
-    assert.equal((await join(ADA)).ok, false, 'and cannot join again');
-    assert.equal(own.s.connected, true, 'the owner stays');
-    const again = await join(OWNER);
-    assert.equal(again.ok, true, 'the owner can still join');
-    again.s.close();
-  } finally {
-    ok(await call('PUT', '/api/admin/sitemap/hive', c[OWNER], { mode: 'visible' }));
-    ada.s.close();
-    own.s.close();
+  assert.ok(!map.body.parts.some((p) => p.id === 'hive' || p.id.startsWith('hive.')));
+  assert.equal((await call('PUT', '/api/admin/sitemap/hive', c[OWNER], { mode: 'hidden' })).status, 404);
+  // The /hive socket.io namespace no longer exists: joining it is refused.
+  const headers = { Cookie: c[OWNER] };
+  const open = await fetch(`${base}/socket.io/?EIO=4&transport=polling`, { headers });
+  const { sid } = JSON.parse((await open.text()).slice(1));
+  const url = `${base}/socket.io/?EIO=4&transport=polling&sid=${sid}`;
+  await fetch(url, { method: 'POST', headers: { ...headers, 'Content-Type': 'text/plain' }, body: '40/hive,' });
+  let reply;
+  for (let i = 0; i < 5 && !reply; i++) {
+    const text = await (await fetch(url, { headers, signal: AbortSignal.timeout(8000) })).text();
+    reply = text.split('\x1e').find((pk) => pk.startsWith('40/hive,') || pk.startsWith('44/hive,'));
   }
-  const back = await join(ADA);
-  assert.equal(back.ok, true, 'admins join again once Hive is back');
-  // An admin made a member while in Hive is dropped too.
-  ok(await call('POST', `/api/admin/users/${ADA}/role`, c[OWNER], { role: 'member' }));
-  try {
-    assert.equal(await dropped(back.s), true, 'a demoted admin is dropped');
-    assert.equal((await join(ADA)).ok, false);
-  } finally {
-    ok(await call('POST', `/api/admin/users/${ADA}/role`, c[OWNER], { role: 'admin' }));
-    back.s.close();
-  }
+  assert.ok(reply?.startsWith('44/hive,'), `joining /hive is refused: ${reply}`);
+  await fetch(url, { method: 'POST', headers: { ...headers, 'Content-Type': 'text/plain' }, body: '1' }).catch(() => {});
 });
 
 test('a Learn subject that is staff only drops out of every shared list for members, not only its own page', async () => {
@@ -413,18 +347,4 @@ test('Admin sections and Social tabs are parts too; the owner can keep an Admin 
   assert.ok(st.body.parts.some((p) => p.id === 'social.messages'));
   assert.equal(st.body.flags.social, true, 'Social itself stays on');
   ok(await call('PUT', '/api/admin/sitemap/social.messages', c[OWNER], { mode: 'visible' }));
-});
-
-test('Hive parts have two choices: admins and the owner (full access, whatever else was chosen), or the owner only', () => {
-  const sitemap = require('../src/sitemap');
-  const part = sitemap.BY_ID.get('hive.copilot');
-  const admin = { owner: false, staff: true, hive: true };
-  const moderator = { owner: false, staff: true, hive: false };
-  const owner = { owner: true, staff: true, hive: true };
-  for (const mode of ['visible', 'staff', 'soon']) {
-    assert.equal(sitemap.allowed(mode, admin, part), true, `admins have full access (${mode})`);
-    assert.equal(sitemap.allowed(mode, moderator, part), false, `never for anyone else (${mode})`);
-  }
-  assert.equal(sitemap.allowed('hidden', admin, part), false, 'owner only');
-  assert.equal(sitemap.allowed('hidden', owner, part), true);
 });

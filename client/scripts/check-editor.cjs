@@ -2,7 +2,7 @@
 // type, parameter hints, hover help, the live syntax check, Format and the
 // cheat sheet. Run it against a running site (the demo is enough):
 //
-//   PORT=3300 node scripts/hive-demo.js            # in one terminal
+//   PORT=3300 node scripts/demo.js            # in one terminal
 //   node client/scripts/check-editor.cjs [base] [lang,lang…]
 //
 // Each language prints one line: ok/BAD per feature. Exit code 1 if any fails.

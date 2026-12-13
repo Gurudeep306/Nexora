@@ -25,7 +25,7 @@ dependencies, what to read, the contracts it provides and uses
 
 ## Building it with Hive
 
-Each phase can be given to Hive as a task (`docs/hive/GUIDE.md`): the phase
+Each phase can be given to Hive as a task (Hive's guide is `docs/hive/GUIDE.md` in `Gurudeep306/hivedev`): the phase
 file is the brief. Following the project's rules (`CLAUDE.md`):
 
 - **Claude only:** the design prototype (P28), Motion readiness (P01), the

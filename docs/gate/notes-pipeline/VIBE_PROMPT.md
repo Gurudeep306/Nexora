@@ -161,7 +161,7 @@ delete a test or a check.
   npm test
   cd client && npx tsc -b && npx oxlint src && npx vite build
 Browser check (for labs, viz-engine changes and every new lesson):
-  PORT=3300 node scripts/hive-demo.js   (login owner / owner123)
+  PORT=3300 node scripts/demo.js   (login owner / owner123)
   node client/scripts/check-page.cjs /gate/notes/<s>/<lesson-id> <name> light,dark,phone
   → axe 0 violations, overflowX 0, every scene plays, every lab loads.
   Also check at 360 px wide, with reduced motion, and in two other themes.

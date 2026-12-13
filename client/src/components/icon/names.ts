@@ -13,5 +13,5 @@ export type IconName = (typeof ICON_GROUPS)[keyof typeof ICON_GROUPS][number]
 
 export const ICON_NAMES: readonly IconName[] = Object.values(ICON_GROUPS).flat()
 
-/** A pack icon, or a brand mark drawn the same in every icon set (see <Icon>). */
-export type IconOrBrand = IconName | 'hive'
+/** Kept as a name for older imports: every icon is a pack icon now. */
+export type IconOrBrand = IconName

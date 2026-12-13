@@ -4,7 +4,9 @@
 //
 //   core   users, sessions, progress, submissions, problems, social, GATE …
 //          (everything a student's pages read and write; joined together a lot)
-//   hive   the staff AI workspace (hive_*): only ever used with each other
+//   hive   Hive's data (hive_*). Hive itself moved to its own repository
+//          (hivedev); its tables stay routed here, and backed up, until
+//          hivedev serves that data itself. Nothing in Nexora uses them.
 //   files  uploaded files and statement images, stored in chunks
 //   cache  data the server can always rebuild (translations, catalog snapshot).
 //          catalog_meta stays in core: triggers on problems bump it, and a

@@ -54,8 +54,6 @@ export interface SiteStatus {
     permissions: string[]
     isOwner: boolean
     isStaff: boolean
-    /** Admins and the owner: may open Hive. */
-    mayHive?: boolean
     verified: boolean
   } | null
 }

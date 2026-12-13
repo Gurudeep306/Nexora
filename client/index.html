@@ -47,7 +47,6 @@
         } catch (e) { /* storage blocked or unreadable — defaults apply */ }
         var look = T.defaults;
         try { if (sanitize) look = sanitize(raw, T); } catch (e) {}
-        /* Hive wears the person's own look too (theme/look.ts hiveLook). */
         var system = 'dark';
         try { if (matchMedia('(prefers-color-scheme: light)').matches) system = 'light'; } catch (e) {}
         var want = appearance === 'system' ? system : appearance;

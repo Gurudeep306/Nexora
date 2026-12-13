@@ -12,11 +12,6 @@ const { errMessage } = require("../http-error");
 const { getSessionUser } = require("../middleware/auth");
 const { MY_TABLES: ENG_TABLES } = require("./engineering");
 const P = require("../authz/permissions");
-/** Drop live Hive connections of people who may no longer use Hive. */
-function recheckHive(req) {
-  const may = req.app?.locals?.mayJoinHive;
-  if (may) require("../hive/hub").recheck(may).catch(() => {});
-}
 const S = require("../authz/sections");
 const sitemap = require("../sitemap");
 const fs = require("fs");
@@ -260,7 +255,7 @@ function createAdminRouter(deps) {
         registrationsOpen: s.registrations.open && !priv,
         // The old section flags and the Site map's blocked parts, for this viewer.
         ...(() => {
-          const v = sitemap.viewerParts(s, { owner: a?.role === "owner", staff: !!a && P.hasAnyAdminPerm(a), hive: !!a && P.mayUseHive(a) });
+          const v = sitemap.viewerParts(s, { owner: a?.role === "owner", staff: !!a && P.hasAnyAdminPerm(a) });
           return { flags: v.flags, parts: v.blocked };
         })(),
         maintenance: s.maintenance.enabled ? { message: s.maintenance.message } : null,
@@ -277,8 +272,6 @@ function createAdminRouter(deps) {
               permissions: [...a.perms],
               isOwner: a.role === "owner",
               isStaff: P.hasAnyAdminPerm(a),
-              // Hive is for admins and the owner only.
-              mayHive: P.mayUseHive(a),
               verified: a.verified,
             }
           : null,
@@ -420,19 +413,16 @@ function createAdminRouter(deps) {
     h(async (req, res) => {
       const s = await getSettings();
       const chosen = sitemap.chosenModes(s);
-      // Hive isn't even listed for someone who can't use it.
-      const seesHive = P.mayUseHive(req);
       const effective = sitemap.effectiveModes(s);
       res.json({
         ok: true,
         modes: sitemap.MODES,
-        parts: sitemap.PARTS.filter((p) => seesHive || !sitemap.isHive(p)).map((p) => ({
+        parts: sitemap.PARTS.map((p) => ({
           id: p.id,
           label: p.label,
           parent: p.parent || null,
           core: !!p.core,
           adminSection: !!p.adminSection,
-          hiveSection: sitemap.isHive(p),
           pages: p.pages || null,
           api: p.api || null,
           mode: chosen[p.id],
@@ -448,7 +438,7 @@ function createAdminRouter(deps) {
     requirePerm("site.settings"),
     h(async (req, res) => {
       const part = sitemap.BY_ID.get(String(req.params.id));
-      if (!part || (sitemap.isHive(part) && !P.mayUseHive(req))) return res.status(404).json({ ok: false, error: "Unknown part" });
+      if (!part) return res.status(404).json({ ok: false, error: "Unknown part" });
       if (part.core) bad(`${part.label} is always on`);
       const mode = str(req.body?.mode, { max: 10, field: "mode" });
       if (!sitemap.MODES.includes(mode)) bad("Mode must be visible, staff, soon or hidden");
@@ -459,7 +449,6 @@ function createAdminRouter(deps) {
       if (part.flag) await setSetting("feature_flags", { ...s.feature_flags, [part.flag]: mode !== "hidden" }, req.access.username);
       await audit(req, "site.part", { targetType: "part", target: part.id, before: { mode: before }, after: { mode } });
       siteChanged();
-      if (sitemap.isHive(part)) recheckHive(req);
       const next = await getSettings();
       res.json({ ok: true, effective: sitemap.effectiveModes(next), chosen: sitemap.chosenModes(next) });
     }),
@@ -817,7 +806,6 @@ function createAdminRouter(deps) {
     await run("UPDATE users SET role = ? WHERE username = ?", [role, t.username]);
     await audit(req, "user.role", { targetType: "user", target: t.username, before: { role: t.role }, after: { role } });
     invalidateBadges();
-    recheckHive(req);
     res.json({ ok: true, role });
   }
   router.post("/api/admin/users/:username/role", requirePerm("users.manage"), h(changeRole));
@@ -1406,7 +1394,7 @@ function createAdminRouter(deps) {
       if (!/^[A-Za-z0-9_-]+$/.test(appId)) bad("The App ID has letters and numbers only.");
       const c = await liveCfg.loadConfig();
       const secretIn = String(b.secret || "").trim();
-      const secret = secretIn || (c.cloudflare?.appId === appId && c.cloudflare?.secret ? require("../hive/vault").open(c.cloudflare.secret) : "");
+      const secret = secretIn || (c.cloudflare?.appId === appId && c.cloudflare?.secret ? require("../vault").open(c.cloudflare.secret) : "");
       if (!secret) bad("Paste the app's API token.");
       if (secret.length > 400) bad("That token is too long.");
       const t = await liveCfg.testCloudflare(appId, secret);
@@ -1428,7 +1416,7 @@ function createAdminRouter(deps) {
       const key = str(b.key, { max: 100, min: 3, field: "API key" }).trim();
       const c = await liveCfg.loadConfig();
       const secretIn = String(b.secret || "").trim();
-      const secret = secretIn || (c.livekit?.key === key && c.livekit?.secret ? require("../hive/vault").open(c.livekit.secret) : "");
+      const secret = secretIn || (c.livekit?.key === key && c.livekit?.secret ? require("../vault").open(c.livekit.secret) : "");
       if (!secret) bad("Paste the API secret.");
       const lk = { url, key, secret, http: url.replace(/^ws(s?):\/\//, "http$1://") };
       const t = await liveCfg.testLivekit(lk);
