@@ -7,13 +7,13 @@
 //   budget:    { dailyTokens }                    (per-user daily AI budget)
 //
 // Every provider is OpenAI-compatible (chat/completions + models), so one
-// client serves them all. Keys are sealed with AES-256-GCM (src/hive/vault.js)
+// client serves them all. Keys are sealed with AES-256-GCM (src/vault.js)
 // and never leave the server: the API returns only the last four characters.
 // When nothing is configured here, the GROQ_* environment variables apply
 // exactly as before.
 const crypto = require("crypto");
 const { all, run, onWrite } = require("../db");
-const { seal, open, last4 } = require("../hive/vault");
+const { seal, open, last4 } = require("../vault");
 
 /** Providers an admin can pick from (all speak the OpenAI chat API). */
 const PRESETS = [

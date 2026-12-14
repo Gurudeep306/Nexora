@@ -1,6 +1,6 @@
 import { useMemo, type ComponentType } from 'react'
 import { iconComponent } from '@/components/icon/iconComponent'
-import { ACCOUNT_ITEMS, ADMIN_ITEM, CREATE_SECTION, HIVE_ITEM, NAV_SECTIONS, type NavItem } from '@/config/nav'
+import { ACCOUNT_ITEMS, ADMIN_ITEM, CREATE_SECTION, NAV_SECTIONS, type NavItem } from '@/config/nav'
 import { useSite } from '@/context/SiteContext'
 import type { RecentSearch } from '@/lib/recentSearches'
 import type { IconName } from '@/components/icon/Icon'
@@ -13,7 +13,7 @@ export type PageEntry = NavItem & { section: string }
  * command palette (same list, same order, same permissions).
  */
 export function usePageEntries(): PageEntry[] {
-  const { can, pathOn, isStaff, mayHive } = useSite()
+  const { can, pathOn, isStaff } = useSite()
   return useMemo(
     () => [
       ...NAV_SECTIONS.flatMap((s) => s.items.filter((i) => pathOn(i.to)).map((i) => ({ ...i, section: s.title }))),
@@ -21,9 +21,8 @@ export function usePageEntries(): PageEntry[] {
       ...CREATE_SECTION.items.filter((i) => !i.adminOnly || can('problems.manage')).map((i) => ({ ...i, section: CREATE_SECTION.title })),
       ...ACCOUNT_ITEMS.map((i) => ({ ...i, section: 'Account' })),
       ...(isStaff ? [{ ...ADMIN_ITEM, section: 'Account' }] : []),
-      ...(mayHive ? [{ ...HIVE_ITEM, section: 'Account' }] : []),
     ],
-    [can, pathOn, isStaff, mayHive],
+    [can, pathOn, isStaff],
   )
 }
 

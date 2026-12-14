@@ -70,14 +70,6 @@ export const DEFAULT_LOOK: Look = {
   textSize: DEFAULT_TEXT_SIZE,
 }
 
-export function hiveLook(look: Look): Look {
-  return look
-}
-
-export function isHivePath(pathname: string): boolean {
-  return pathname === '/hive' || pathname.startsWith('/hive/')
-}
-
 export const LOOK_TABLES: LookTables = {
   styles: THEMES.map((s) => s.id),
   kits: Object.fromEntries(STYLES.filter((s) => s.kit).map((s) => [s.id, s.kit as string])),

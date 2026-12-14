@@ -4,13 +4,13 @@
   provider). Each device that turns alerts on stores a subscription here.
 
   The VAPID key pair is made once and kept in site_settings, the private key
-  sealed (src/hive/vault.js), so nothing has to be configured. An alert is
+  sealed (src/vault.js), so nothing has to be configured. An alert is
   sent only to someone with no open tab (their tab shows its own alert), and
   never with the message's code or attachments: the name and a short line.
 */
 const webpush = require("web-push");
 const { all, get, run } = require("./db");
-const { seal, open } = require("./hive/vault");
+const { seal, open } = require("./vault");
 
 const KEY = "push_vapid";
 let ready = null; // Promise<{ publicKey }>

@@ -4,7 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { all, get, run } = require("../db");
 const { requireAuthenticatedUser } = require("../middleware/auth");
-const { hasAnyAdminPerm, mayUseHive } = require("../authz/permissions");
+const { hasAnyAdminPerm } = require("../authz/permissions");
 const sitemap = require("../sitemap");
 const { peekSettings } = require("../authz/site-settings");
 const { invalidateNexusUser } = require("../nexus/user-cache");
@@ -208,7 +208,7 @@ function partOpen(req, id) {
   const part = sitemap.BY_ID.get(`gate.notes.${id}`);
   if (!part) return true;
   const mode = sitemap.effectiveModes(peekSettings())[part.id];
-  return sitemap.allowed(mode, { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req), hive: mayUseHive(req) }, part);
+  return sitemap.allowed(mode, { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req) }, part);
 }
 
 /** Visible subject view, or null (unknown, or hidden from this visitor). */

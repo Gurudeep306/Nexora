@@ -17,7 +17,7 @@ process.env.NODE_ENV = 'test';
 process.env.SESSION_SECRET = process.env.SESSION_SECRET || 'tts-test-secret-tts-test-secret-0123456789';
 
 const db = require('../src/db');
-const { seal } = require('../src/hive/vault');
+const { seal } = require('../src/vault');
 const tts = require('../src/voice/tts');
 
 const azure = (on = true) => async () => ({ providers: on ? [{ id: 'azure', kind: 'azure', enabled: true, key: seal('azure-key'), region: 'centralindia' }] : [] });

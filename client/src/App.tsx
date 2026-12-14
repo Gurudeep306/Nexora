@@ -11,7 +11,7 @@ import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
 import { useQuickChat } from '@/components/social/chat/quick'
-import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute, HiveRoute } from '@/components/admin/AdminRoute'
+import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -200,7 +200,6 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
           {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
-          <Route path="/hive/*" element={<RequireAuth><HiveRoute /></RequireAuth>} />
           <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
             <Route path="/hub" element={<HubPage />} />
             <Route path="/problems" element={<ProblemsPage />} />

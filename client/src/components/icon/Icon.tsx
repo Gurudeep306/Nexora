@@ -22,7 +22,6 @@ import {
 } from '@/theme/iconCatalog'
 import { LUCIDE_PACK, loadIconPack, packKey, useIconChoice, useIconPack } from './iconStore'
 import type { IconName, IconOrBrand } from './names'
-import { HiveGlyph } from '@/components/brand/hiveMark'
 import type { Glyph } from './packs/types'
 import './icon.css'
 
@@ -66,12 +65,6 @@ function lucideStyleFor(style: string): string {
 }
 
 export function Icon(props: Omit<IconProps, 'name'> & { name: IconOrBrand }) {
-  // Brand marks are drawn the same whatever the icon set.
-  if (props.name === 'hive') {
-    const { size, className, label, title, 'aria-label': ariaLabel } = props
-    const a11yName = label ?? title ?? ariaLabel
-    return <HiveGlyph size={size ?? 24} weight={2.55} className={cn('nx-icon shrink-0', className)} aria-hidden={a11yName ? undefined : true} role={a11yName ? 'img' : undefined} aria-label={a11yName} />
-  }
   return <PackIcon {...(props as IconProps)} />
 }
 
