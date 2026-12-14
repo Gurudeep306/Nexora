@@ -71,9 +71,6 @@ export const CREATE_SECTION: NavSection = {
 /** Shown to anyone holding an admin-panel permission. */
 export const ADMIN_ITEM: NavItem = { to: '/admin', label: 'Admin', icon: 'shield' }
 
-/** Staff-only multi-agent workspace. */
-export const HIVE_ITEM: NavItem = { to: '/hive', label: 'Hive · AI workspace', icon: 'hive' }
-
 export const ACCOUNT_ITEMS: NavItem[] = [
   { to: '/profile', label: 'Profile', icon: 'profile' },
   { to: '/theme', label: 'Appearance', icon: 'palette' },
@@ -97,7 +94,6 @@ export function navMeta(pathname: string): { section?: string; label: string } {
   const OFF_MENU: [string, { section?: string; label: string }][] = [
     ['/admin', { section: 'Account', label: 'Admin' }],
     ['/engineering-prototype', { section: 'Staff', label: 'Engineering prototype' }],
-    ['/hive', { section: 'Staff', label: 'Hive' }],
     ['/learn/ai-courses', { section: 'Grow', label: 'AI courses' }],
     ['/learn/languages', { section: 'Grow', label: 'Languages' }],
     ['/notifications', { section: 'Connect', label: 'Notifications' }],

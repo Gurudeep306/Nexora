@@ -13,11 +13,11 @@
     student's own browser recognition is used instead.
   - Usage is counted here (requests and audio seconds) in the `voice_stt_usage`
     table, so it survives restarts.
-  - Keys are sealed at rest (src/hive/vault) and never sent back to a browser.
+  - Keys are sealed at rest (src/vault) and never sent back to a browser.
   - Audio is never stored.
 */
 const { all, get, run } = require("../db");
-const { seal, open } = require("../hive/vault");
+const { seal, open } = require("../vault");
 const { normalise } = require("./normalise");
 
 const KEY = "voice_stt";

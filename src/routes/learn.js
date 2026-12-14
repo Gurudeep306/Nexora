@@ -5,14 +5,14 @@ const path = require('path');
 const { me } = require('../context');
 const sitemap = require('../sitemap');
 const { peekSettings } = require('../authz/site-settings');
-const { hasAnyAdminPerm, mayUseHive } = require('../authz/permissions');
+const { hasAnyAdminPerm } = require('../authz/permissions');
 
 /** May this visitor see this DSA chapter (Admin → Site map, learn.dsa.<topic>)? */
 function chapterOpen(req, topic) {
   const part = sitemap.BY_ID.get(`learn.dsa.${topic}`);
   if (!part) return true;
   const mode = sitemap.effectiveModes(peekSettings())[part.id];
-  return sitemap.allowed(mode, { owner: req.access?.role === 'owner', staff: hasAnyAdminPerm(req), hive: mayUseHive(req) }, part);
+  return sitemap.allowed(mode, { owner: req.access?.role === 'owner', staff: hasAnyAdminPerm(req) }, part);
 }
 
 /*

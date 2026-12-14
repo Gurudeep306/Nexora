@@ -11,10 +11,8 @@ export interface DockItem {
   /** Served by Express, not a client route. */
   external?: boolean
   action?: 'search'
-  /** Only staff and admins see it (Hive, the AI workspace). */
+  /** Only staff and admins see it. */
   staffOnly?: boolean
-  /** Hive: admins and the owner only — everyone else never sees it. */
-  hiveOnly?: boolean
 }
 
 // GATE (past papers, mocks, review) has its own icon; lessons are in Courses.
@@ -44,7 +42,6 @@ const ALL_DOCK_ITEMS: DockItem[] = [
   { id: 'look', label: 'Appearance', hue: 310, to: '/theme' },
   { id: 'settings', label: 'Settings', hue: 260, chroma: 0.02, to: '/settings' },
   { id: 'search', label: 'Search', hue: 260, chroma: 0.02, action: 'search' },
-  { id: 'hive', label: 'Hive', hue: 285, to: '/hive', staffOnly: true, hiveOnly: true },
 ]
 
 export const DOCK_ITEMS: DockItem[] = ALL_DOCK_ITEMS.filter((i) => !RETIRED_DOCK_IDS.has(i.id))

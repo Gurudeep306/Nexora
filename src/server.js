@@ -30,7 +30,7 @@ const { isSetAvatar, normalizeAvatar } = require("./avatar-set");
 const { restoreUploads } = require("./upload-store");
 const { authz } = require("./middleware/authz");
 const { createAccessControl, initAdminSystem, socketAccess } = require("./authz/access");
-const { can, hasAnyAdminPerm, mayUseHive } = require("./authz/permissions");
+const { can, hasAnyAdminPerm } = require("./authz/permissions");
 const { createAdminRouter } = require("./routes/admin");
 const { createSocialRouter } = require("./routes/social");
 const {
@@ -55,8 +55,6 @@ const { createVoiceRouter } = require("./routes/voice");
 const { weaknessAnalysis } = require("./ai/data");
 const { createForgeRouter } = require("./routes/forge");
 const { createLiveRouter } = require("./routes/live");
-const { createHiveRouter } = require("./routes/hive");
-const { attachHive } = require("./hive/hub");
 const { initForgeDb } = require("./forge-db");
 const { initLiveDb } = require("./live-db");
 const {
@@ -3932,7 +3930,7 @@ function nexusStructure() {
 function nexusBlocked(req) {
   const sitemap = require("./sitemap");
   const modes = sitemap.effectiveModes(require("./authz/site-settings").peekSettings());
-  const who = { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req), hive: mayUseHive(req) };
+  const who = { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req) };
   const out = new Set();
   for (const p of sitemap.PARTS) {
     const m = /^learn\.([a-z0-9-]+)$/.exec(p.id);
@@ -6318,8 +6316,6 @@ app.use("/api/forge", createForgeRouter({ all, get, run }));
 
 // LiveClass routes
 app.use("/api/live", createLiveRouter({ all, get, run }));
-// Nexora Hive: staff-only multi-agent workspace (src/routes/hive.js).
-app.use(createHiveRouter());
 
 /* ========== START ========== */
 const PORT = process.env.PORT || 3000;
@@ -6384,31 +6380,6 @@ io.use(async (socket, next) => {
   }
   socket.data.username = user.username;
   next();
-});
-
-// Hive's realtime namespace: same session, origin, ban and private-mode checks
-// as the default namespace; admins and the owner only (src/hive/hub.js).
-/** Hive's live connection: admins and the owner, unless Admin → Site map keeps Hive to the owner. */
-async function mayJoinHive(username) {
-  const verdict = await socketAccess(username);
-  if (!verdict.ok) return false;
-  const P = require("./authz/permissions");
-  const sitemap = require("./sitemap");
-  const a = verdict.access;
-  const mode = sitemap.effectiveModes(await require("./authz/site-settings").getSettings())["hive"];
-  return sitemap.allowed(mode, { owner: a.role === "owner", staff: P.hasAnyAdminPerm(a), hive: P.mayUseHive(a) }, sitemap.BY_ID.get("hive"));
-}
-app.locals.mayJoinHive = mayJoinHive;
-
-attachHive(io, {
-  authorize: async (socket) => {
-    if (!isAllowedSocketOrigin(socket.request)) return null;
-    const user = getSessionUser(socket.request);
-    if (!user?.username) return null;
-    return (await mayJoinHive(user.username)) ? user.username : null;
-  },
-  // Hive is one shared staff workspace: every staff member can follow every chat.
-  canSeeConvo: async (id) => !!(await get("SELECT id FROM hive_convos WHERE id=?", [id])),
 });
 
 /** Payloads come straight from the client — never destructure null. */
@@ -6477,7 +6448,7 @@ async function socketPartOpen(username, partId) {
   if (!verdict.ok) return false;
   const a = verdict.access;
   const mode = sitemap.effectiveModes(await require("./authz/site-settings").getSettings())[partId];
-  return sitemap.allowed(mode, { owner: a.role === "owner", staff: hasAnyAdminPerm(a), hive: mayUseHive(a) }, part);
+  return sitemap.allowed(mode, { owner: a.role === "owner", staff: hasAnyAdminPerm(a) }, part);
 }
 
 io.on("connection", (socket) => {

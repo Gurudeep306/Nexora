@@ -1,10 +1,10 @@
 // Sending email (password reset links), through a free tier the owner
 // connects in Admin → Site → Email: Brevo (300 emails a day free) or Resend
 // (100 a day, 3,000 a month free). The API key is sealed at rest
-// (src/hive/vault.js) and never sent back to a browser, only its last four
+// (src/vault.js) and never sent back to a browser, only its last four
 // characters. Stored as one JSON row ('email_config') in site_settings.
 const { all, run } = require("./db");
-const { seal, open, last4 } = require("./hive/vault");
+const { seal, open, last4 } = require("./vault");
 
 const KEY = "email_config";
 const PROVIDERS = {

@@ -26,7 +26,6 @@ export const DOCK_ICONS: Record<string, IconOrBrand> = {
   look: 'palette',
   settings: 'settings',
   search: 'search',
-  hive: 'hive',
 }
 
 export function dockIconName(id: string): IconOrBrand {

@@ -68,22 +68,6 @@ const PARTS = [
   { id: "settings", label: "Settings and Appearance", pages: "^/(settings|theme)(/|$)", core: true, files: ["client/src/pages/SettingsPage.tsx", "client/src/pages/ThemeCentrePage.tsx", "client/src/components/account/", "client/src/components/look/"] },
   { id: "auth", label: "Sign-in and sign-up", pages: "^/(auth|welcome)(/|$)", core: true, files: ["client/src/pages/AuthPage.tsx", "client/src/pages/WelcomePage.tsx", "src/routes/auth.js"] },
   { id: "admin", label: "Admin", pages: "^/admin(/|$)", core: true, files: ["client/src/pages/AdminPage.tsx", "client/src/components/admin/", "src/routes/admin.js", "src/authz/"] },
-
-  // Hive, the team's AI workspace: admins and the owner only, whatever is
-  // chosen here (src/authz/permissions.js mayUseHive). Its parts can still be
-  // hidden from admins ("hidden": the owner only).
-  { id: "hive", label: "Hive", pages: "^/hive(/|$)", api: "^/api/hive(/|$)", hiveOnly: true, files: ["client/src/hive/HivePage.tsx", "client/src/hive/pages/HomePage.tsx", "src/routes/hive.js", "src/hive/hub.js"] },
-  { id: "hive.copilot", parent: "hive", label: "Copilot", pages: "^/hive/copilot(/|$)", api: "^/api/hive/(copilot|dispatches|team|architect|approvals)(/|$)", files: ["client/src/hive/pages/CopilotPage.tsx", "client/src/hive/Copilot.tsx", "src/hive/copilot.js", "src/hive/dispatcher.js"] },
-  { id: "hive.chat", parent: "hive", label: "Chat", pages: "^/hive/chat(/|$)", api: "^/api/hive/convos(/|$)", files: ["client/src/hive/pages/ChatPage.tsx", "src/hive/chat.js", "src/hive/chattools.js"] },
-  { id: "hive.projects", parent: "hive", label: "Projects", pages: "^/hive/(projects|p)(/|$)", api: "^/api/hive/(projects|tasks|ideas|repos|github|import)(/|$)", files: ["client/src/hive/pages/ProjectPage.tsx", "client/src/hive/pages/ReposPage.tsx", "client/src/hive/pages/LaunchpadPage.tsx", "src/routes/hive-v4.js", "src/hive/repos.js", "src/hive/github.js"] },
-  { id: "hive.pipelines", parent: "hive", label: "Pipelines and schedules", pages: "^/hive/pipelines(/|$)", api: "^/api/hive/(pipelines|pipeline-runs|schedules)(/|$)", files: ["client/src/hive/pages/PipelinesPage.tsx", "client/src/hive/pages/AutomationsPage.tsx", "src/hive/pipelines.js", "src/hive/automation.js"] },
-  { id: "hive.machines", parent: "hive", label: "Machines", pages: "^/hive/machines(/|$)", api: "^/api/hive/(machines|subscriptions|bridge)(/|$)", files: ["client/src/hive/pages/MachinesPage.tsx", "client/src/hive/pages/MachineTerminalPage.tsx", "src/hive/machines.js", "src/hive/terminal.js", "bridge/"] },
-  { id: "hive.drive", parent: "hive", label: "Drive", pages: "^/hive/drive(/|$)", api: "^/api/hive/(drive|files)(/|$)", files: ["client/src/hive/pages/DrivePage.tsx", "src/hive/drive.js"] },
-  { id: "hive.models", parent: "hive", label: "Models and health", pages: "^/hive/models(/|$)", api: "^/api/hive/(models|health|catalog|bench|perf|route|agents)(/|$)", files: ["client/src/hive/pages/ModelsPage.tsx", "client/src/hive/pages/HealthPage.tsx", "src/hive/models.js", "src/hive/router.js", "src/hive/health.js"] },
-  { id: "hive.keys", parent: "hive", label: "Keys and limits", pages: "^/hive/keys(/|$)", api: "^/api/hive/(keys|caps)(/|$)", files: ["client/src/hive/pages/KeysPage.tsx", "src/hive/keys.js", "src/hive/caps.js", "src/hive/vault.js"] },
-  { id: "hive.extensions", parent: "hive", label: "Toolbox, plugins and memory", pages: "^/hive/extensions(/|$)", api: "^/api/hive/(toolbox|plugins|memory)(/|$)", files: ["client/src/hive/pages/ToolboxPage.tsx", "client/src/hive/pages/PluginsPage.tsx", "client/src/hive/pages/MemoryPage.tsx", "src/hive/toolbox.js", "src/hive/plugins.js"] },
-  { id: "hive.spend", parent: "hive", label: "Spend and budgets", pages: "^/hive/spend(/|$)", api: "^/api/hive/(spend|steward|stats|alerts)(/|$)", files: ["client/src/hive/pages/BudgetsPage.tsx", "client/src/hive/pages/StewardPage.tsx", "src/hive/steward.js"] },
-  { id: "hive.inbox", parent: "hive", label: "Inbox", pages: "^/hive/inbox(/|$)", files: ["client/src/hive/pages/InboxPage.tsx", "client/src/hive/Inbox.tsx"] },
 ];
 
 /* ── One part per subject, read from the content itself, so a new subject
@@ -217,12 +201,9 @@ function effectiveModes(settings) {
   return out;
 }
 
-/** May this viewer use a part in this mode? who: { owner, staff, hive } */
+/** May this viewer use a part in this mode? who: { owner, staff } */
 function allowed(mode, who, part) {
   if (who.owner) return true;
-  // Hive has two choices, like Admin's own sections: admins and the owner
-  // (the default: full access), or the owner only ("hidden"). Members never.
-  if (part && isHive(part)) return !!who.hive && mode !== "hidden";
   if (part?.adminSection) return mode !== "hidden"; // the team (by permission), or the owner only
   if (mode === "visible") return true;
   if (mode === "hidden") return false;
@@ -230,7 +211,6 @@ function allowed(mode, who, part) {
 }
 /** The old feature flag a part falls under (its own, or its nearest parent's). */
 const flagOf = (p) => (p.flag ? p.flag : p.parent ? flagOf(BY_ID.get(p.parent)) : null);
-const isHive = (p) => (p.hiveOnly ? true : p.parent ? isHive(BY_ID.get(p.parent)) : false);
 
 function partForApi(path) {
   for (const p of API_ORDER) if (p.apiRe.test(path)) return p;
@@ -254,4 +234,4 @@ function viewerParts(settings, who) {
   return { blocked, flags };
 }
 
-module.exports = { MODES, PARTS, BY_ID, chosenModes, effectiveModes, allowed, isHive, flagOf, partForApi, viewerParts };
+module.exports = { MODES, PARTS, BY_ID, chosenModes, effectiveModes, allowed, flagOf, partForApi, viewerParts };

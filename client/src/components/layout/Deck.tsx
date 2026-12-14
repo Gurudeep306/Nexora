@@ -229,13 +229,9 @@ export function Deck() {
   const reduce = useReducedMotion()
 
   // Sections switched off by an admin (feature flags) leave the dock.
-  const { pathOn, isStaff, mayHive } = useSite()
-  const enabled = (i: DockItem) => (!i.staffOnly || isStaff) && (!i.hiveOnly || mayHive) && pathOn(i.to ?? '')
-  const pinnedItems = dock.pinned.map((id) => DOCK_BY_ID.get(id)).filter((i): i is DockItem => !!i && enabled(i))
-  // Admins and the owner always get Hive (the AI workspace) in the Dock, even if
-  // they never pinned it. Nobody else ever sees it.
-  const hive = DOCK_BY_ID.get('hive')
-  const items = mayHive && hive && enabled(hive) && !pinnedItems.includes(hive) ? [...pinnedItems, hive] : pinnedItems
+  const { pathOn, isStaff } = useSite()
+  const enabled = (i: DockItem) => (!i.staffOnly || isStaff) && pathOn(i.to ?? '')
+  const items = dock.pinned.map((id) => DOCK_BY_ID.get(id)).filter((i): i is DockItem => !!i && enabled(i))
   // Explore already heads this menu ("See everything…"), so it is not repeated as a tile.
   const rest = DOCK_ITEMS.filter((i) => !items.includes(i) && enabled(i) && i.id !== 'explore')
   // Recents (like the recent apps on a Mac's Dock): the last two places you

@@ -5,7 +5,7 @@
 //   - Judge0 Cloud / RapidAPI: Judge0's own paid or free-tier API, sold for
 //     "competitive programming platforms, e-learning platforms". The key the
 //     admin bought there. (*.rapidapi.com gets RapidAPI's headers.)
-// Keys are sealed with src/hive/vault.js by src/runners.js and only opened here.
+// Keys are sealed with src/vault.js by src/runners.js and only opened here.
 //
 // Judge0 numbers its languages; a runner's test reads /languages and keeps,
 // for each of our languages, the newest matching one (`map`).

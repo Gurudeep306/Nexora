@@ -17,7 +17,7 @@ process.env.SESSION_SECRET = process.env.SESSION_SECRET || 'stt-test-secret-stt-
 delete process.env.GROQ_API_KEY;
 
 const db = require('../src/db');
-const { seal } = require('../src/hive/vault');
+const { seal } = require('../src/vault');
 const stt = require('../src/voice/stt');
 
 const clip = (seconds) => {
