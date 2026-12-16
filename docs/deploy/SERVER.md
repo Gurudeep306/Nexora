@@ -25,6 +25,32 @@ version isn't healthy it rolls back. It needs the repository secrets
 5. In `/etc/caddy/Caddyfile`, serve `nexoraguru.in, www.nexoraguru.in, api.nexoraguru.in`.
 6. Add the deploy key and secrets above, then run **Deploy site** once from the Actions tab: it puts the pages (`client/dist`) on the server.
 
+## The Engineering lab's live probes (P29)
+
+`/lab/net/*` (the DNS lookup, the ping and the live panel's data) runs in the
+app itself and needs nothing on the server except outgoing DNS (UDP and TCP
+to port 53). Two more parts need Caddy built with two free add-ons
+(`deploy/lab-net/`):
+
+- `hello.lab.nexoraguru.in`: Caddy's layer-4 add-on (caddy-l4) passes these
+  connections, unread, to the app's TLS hello reader on `127.0.0.1:8444`
+  (`src/engineering/tls-hello.js`), still on port 443. Caddy obtains the
+  name's certificate over port 80; a systemd timer
+  (`nexora-lab-hello-cert.timer`) copies it to `/opt/nexora/data/lab-hello/`
+  for the app.
+- `*.probe.nexoraguru.in`: never-used names for the fresh-connection probe,
+  with a wildcard certificate through Cloudflare's DNS API (caddy-dns/cloudflare;
+  the token in `/etc/caddy/lab-net.env`, root only). Only `/lab/net/ping`
+  answers there.
+
+`deploy/lab-net/setup.sh` does all of it (the owner's steps are in
+`docs/engineering/OWNER-REVIEW.md`), keeping the packaged Caddy as
+`/usr/bin/caddy.default` (`dpkg-divert`) and the old Caddyfile as
+`/etc/caddy/Caddyfile.before-lab-net`; `deploy/lab-net/rollback.sh` puts both
+back. The app reads `LAB_NET_DNS`, `LAB_PROBE_FRESH`, `LAB_HELLO_PORT`,
+`LAB_HELLO_CERT`, `LAB_HELLO_KEY` and `LAB_HELLO_URL` from `/opt/nexora/.env`
+(the script writes them). Check: `curl -s https://nexoraguru.in/lab/net/panel`.
+
 ## Turso: copying a database between locations
 
 `turso db create … --from-dump` reported success but produced an empty

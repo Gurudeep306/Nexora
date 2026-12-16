@@ -377,6 +377,9 @@ app.use(
 // Before CORS, the body parsers, the session and access control: the lab's apps
 // answer CORS and read bodies themselves, and the lab never touches the site's
 // cookies (src/engineering/lab.js, docs/engineering/RISKS.md R13).
+// The live probes (/lab/net: DNS step by step, timings, the hub's live panel;
+// src/engineering/lab-net.js, phase P29) come first: /lab would read "net" as an app.
+app.use("/lab/net", require("./engineering/lab-net").createLabNet({ prod: IS_PROD }));
 app.use("/lab", require("./engineering/lab").createLab({ secure: IS_PROD }));
 
 /* ── CORS ── */
@@ -6895,6 +6898,30 @@ io.on("connection", (socket) => {
       setTimeout(() => require("./topics").classifyNew({ by: "startup" }), 60_000).unref();
     }
   });
+
+  /* ── The lab's TLS hello reader (hello.lab.nexoraguru.in; phase P29) ──
+     Caddy passes that name's connections here unread (deploy/lab-net/). It
+     starts only when the server is set up for it: LAB_HELLO_PORT and the
+     certificate files Caddy obtained (copied by deploy/lab-net/setup.sh). */
+  if (process.env.LAB_HELLO_PORT && process.env.LAB_HELLO_CERT && process.env.LAB_HELLO_KEY) {
+    const { createHelloServer } = require("./engineering/tls-hello");
+    const { allowedOrigins } = require("./engineering/lab-net");
+    const hello = createHelloServer({
+      certFile: process.env.LAB_HELLO_CERT,
+      keyFile: process.env.LAB_HELLO_KEY,
+      origins: allowedOrigins(IS_PROD),
+      maxConnections: 200,
+    });
+    // during a reload the old process may still hold the port for a moment: try again
+    let tries = 0;
+    const listenHello = () => hello.listen(Number(process.env.LAB_HELLO_PORT), "127.0.0.1");
+    hello.on("listening", () => console.log(`   Lab hello: 127.0.0.1:${process.env.LAB_HELLO_PORT}`));
+    hello.on("error", (e) => {
+      if (e.code === "EADDRINUSE" && ++tries < 20) return setTimeout(listenHello, 1000).unref();
+      console.warn("[lab-hello] not started:", e.message);
+    });
+    listenHello();
+  }
 
   /* ── Graceful shutdown ── */
   const shutdown = (signal) => {

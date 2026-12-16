@@ -418,5 +418,53 @@
       "title": "RFC 9110, §5.1 \"Field Names\"",
       "url": "https://www.rfc-editor.org/rfc/rfc9110#section-5.1"
     }
+  },
+  "dns-iterative-resolution": {
+    "source": {
+      "title": "RFC 1034, §5.3.3 \"Algorithm\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034#section-5.3.3"
+    }
+  },
+  "tcp-three-way-handshake": {
+    "source": {
+      "title": "RFC 9293, §3.5 \"Establishing a Connection\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293#section-3.5"
+    }
+  },
+  "tls13-handshake-one-rtt": {
+    "source": {
+      "title": "RFC 8446, §2 \"Protocol Overview\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446#section-2"
+    }
+  },
+  "tls12-handshake-two-rtt": {
+    "source": {
+      "title": "RFC 5246, §7.3 \"Handshake Protocol Overview\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc5246#section-7.3"
+    }
+  },
+  "tcp-initial-window": {
+    "source": {
+      "title": "RFC 6928, §2 \"TCP Modification\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc6928#section-2"
+    }
+  },
+  "tcp-initial-rto": {
+    "source": {
+      "title": "RFC 6298, §2 \"The Basic Algorithm\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc6298#section-2"
+    }
+  },
+  "http2-multiplexing": {
+    "source": {
+      "title": "RFC 9113, §5 \"Streams and Multiplexing\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113#section-5"
+    }
+  },
+  "http1-connection-limit": {
+    "source": {
+      "title": "RFC 9112, §9.4 \"Concurrency\"",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112#section-9.4"
+    }
   }
 }
