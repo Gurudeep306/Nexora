@@ -1,0 +1,96 @@
+# Caddy for NexoraGuru with the lab's live probes (phase P29; RISKS.md R25).
+# Installed to /etc/caddy/Caddyfile by deploy/lab-net/setup.sh, which also
+# installs a Caddy built with two free add-ons: caddy-l4 (layer 4) and
+# caddy-dns/cloudflare (the wildcard certificate). Undo: deploy/lab-net/rollback.sh.
+#
+# The same as deploy/oracle/Caddyfile, plus:
+#  - hello.lab.nexoraguru.in reaches the lab's TLS hello reader unread on
+#    port 443 (src/engineering/tls-hello.js on 127.0.0.1:8444): the layer-4
+#    wrapper looks only at the name in the browser's hello and passes the
+#    connection through. Every other name is served by Caddy as before.
+#  - Caddy still obtains and renews hello.lab's certificate (over port 80);
+#    a timer copies it for the hello reader (setup.sh).
+#  - *.probe.nexoraguru.in: never-used names for the fresh-connection probe,
+#    with a wildcard certificate through Cloudflare's DNS (a token limited to
+#    DNS edits, in /etc/caddy/lab-net.env, never in the repository). Only
+#    /lab/net/ping answers there.
+#  - X-Nx-* headers tell the app what Caddy negotiated with the browser
+#    (the live panel's TLS and HTTP versions). The app reads them only from
+#    this machine (src/engineering/lab-net.js).
+{
+	email admin@nexoraguru.in
+
+	servers {
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP X-Forwarded-For
+
+		listener_wrappers {
+			layer4 {
+				@hello tls sni hello.lab.nexoraguru.in
+				route @hello {
+					proxy 127.0.0.1:8444
+				}
+			}
+			tls
+		}
+	}
+}
+
+nexoraguru.in, www.nexoraguru.in, api.nexoraguru.in {
+	encode zstd gzip
+
+	request_body {
+		max_size 60MB
+	}
+
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-For {client_ip}
+		header_up X-Real-IP {client_ip}
+
+		# what Caddy negotiated with the browser, for the live panel
+		header_up X-Nx-Proto {http.request.proto}
+		header_up X-Nx-Tls-Version {http.request.tls.version}
+		header_up X-Nx-Tls-Cipher {http.request.tls.cipher_suite}
+		header_up X-Nx-Tls-Alpn {http.request.tls.proto}
+		header_up X-Nx-Tls-Sni {http.request.tls.server_name}
+
+		flush_interval -1
+		stream_close_delay 5s
+
+		lb_try_duration 10s
+		lb_try_interval 250ms
+	}
+
+	log {
+		output file /var/log/caddy/api.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
+
+# Never served on 443 (the wrapper above passes it on); this block makes Caddy
+# obtain and renew the name's certificate through port 80.
+hello.lab.nexoraguru.in {
+	tls {
+		issuer acme {
+			disable_tlsalpn_challenge
+		}
+	}
+	respond "The hello reader answers on HTTPS." 404
+}
+
+# BEGIN probe (removed by setup.sh when there is no Cloudflare token)
+*.probe.nexoraguru.in {
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+	}
+	handle /lab/net/ping {
+		reverse_proxy 127.0.0.1:3000 {
+			header_up X-Forwarded-For {client_ip}
+			header_up X-Real-IP {client_ip}
+		}
+	}
+	respond 404
+}
+# END probe

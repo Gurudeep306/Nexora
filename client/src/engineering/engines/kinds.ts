@@ -99,6 +99,14 @@ export const KINDS: Record<string, KindSpec> = {
   'cors.allow': { engine: 'browser', data: { url: 'string' } },
   'cors.block': { engine: 'browser', data: { url: 'string', stage: 'string' } },
 
+  // wire (P29, ENGINES.md §4): the lab's live probes, your own connection
+  'dns.query': { engine: 'wire', data: { id: 'integer', server: 'string', serverName: 'string', zone: 'string', name: 'string', type: 'string', proto: 'string', depth: 'integer', bytes: 'integer', hex: 'string' } },
+  'dns.answer': { engine: 'wire', data: { id: 'integer', server: 'string', serverName: 'string', zone: 'string', depth: 'integer', proto: 'string', ms: 'number', bytes: 'integer', hex: 'string', rcode: 'string', aa: 'boolean', tc: 'boolean', outcome: 'string', answers: 'array', authority: 'array', additional: 'array', next: 'string?' } },
+  'dns.fail': { engine: 'wire', data: { server: 'string', serverName: 'string', zone: 'string', depth: 'integer', proto: 'string', ms: 'number', error: 'string' } },
+  'dns.done': { engine: 'wire', data: { name: 'string', type: 'string', ok: 'boolean', outcome: 'string', records: 'array', ms: 'number', queries: 'integer', error: 'string?' } },
+  'tls.hello': { engine: 'wire', data: { serverName: 'string?', versions: 'array', cipherSuites: 'array', groups: 'array', keyShares: 'array', alpn: 'array', ech: 'boolean', bytes: 'integer', tlsVersion: 'string?', cipher: 'string?', negotiatedAlpn: 'string?' } },
+  'net.timing': { engine: 'wire', data: { url: 'string', from: 'string', protocol: 'string', reused: 'boolean', dns: 'number', connect: 'number', tls: 'number', wait: 'number', download: 'number', total: 'number', bytes: 'integer' } },
+
   // db (P16, ENGINES.md §3): NexoraDB, a teaching database following PostgreSQL
   'db.parse': { engine: 'db', data: { session: 'integer?', statements: 'integer', kinds: 'array' } },
   'db.plan': { engine: 'db', data: { session: 'integer?', shape: 'unknown', text: 'array' } },

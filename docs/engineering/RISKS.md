@@ -579,7 +579,7 @@ and `client/src/engineering/engines/map/repo.ts` in the browser (its own
 20 MB and 20 s count, a 120 MB limit on the unpacked size, source files
 only). Tested in `tests/engineering-repo.test.js` with a fake GitHub.
 
-## R25. Live network probes on our own server — open (spike S11)
+## R25. Live network probes on our own server — settled (the server step waits for the owner)
 
 **Risk.** The live DNS resolver and the TLS hello reader (`FEATURES.md` B13)
 need our server to send DNS queries over UDP and to read TLS connections in
@@ -607,6 +607,38 @@ TLS version, cipher and ALPN) instead of the full hello, labelled. The resolver 
 them, limits rate per learner, never follows into private address ranges,
 and sends nothing but ordinary queries. If either check fails, that part uses
 the Model view built from the standards, labelled, and the rest stays live.
+
+**Built and measured (P29, 2026-12-16).**
+
+- Our resolver, run from a GitHub Actions runner against the real root
+  servers, resolved every test name (an answer, a CNAME across zones,
+  IPv6, NXDOMAIN, MX, TXT, HTTPS records, glueless delegations) in 3 to 6
+  questions and 70 to 470 ms; the root zone's DNSSEC keys came back over
+  UDP and TCP. So outgoing DNS from an ordinary cloud machine works; the
+  server's own check is the first step of `deploy/lab-net/setup.sh`, which
+  sets `LAB_NET_DNS=off` (the Model) if Azure blocks it.
+- Caddy built with caddy-l4 and caddy-dns/cloudflare, with
+  `deploy/lab-net/Caddyfile`, was run for real (`scripts/engineering/caddy-l4-check.mjs`,
+  also weekly in CI): `hello.lab` reached our reader unread (it read the
+  hello and finished the handshake with its own certificate), every other
+  name was served by Caddy with its own certificate as before, a probe name
+  answered only `/lab/net/ping`, and plain HTTP still redirected. Caddy's
+  layer-4 add-on runs as a listener wrapper on the same port 443, so no
+  other port is needed.
+- The reader parsed the real hellos of Chromium 159, Firefox 159 and WebKit
+  27.2 field by field (post-quantum X25519MLKEM768 shares from Chromium and
+  Firefox, GREASE, ECH placeholders).
+- `hello.lab`'s certificate is obtained by Caddy over port 80 (HTTP-01; the
+  TLS-ALPN challenge is off for that name, since port 443 passes it on) and
+  copied for the app by a timer; the app re-reads it when it changes.
+- The setup downloads the add-on build from Caddy's own build service
+  (caddyserver.com, built with xcaddy there) instead of compiling on the
+  1 GB server; it checks both add-ons are in the binary, keeps the packaged
+  Caddy aside with `dpkg-divert` (so apt never replaces ours), and rolls
+  everything back by itself if the site stops answering.
+- Until the owner runs it, the panel reports each probe's state honestly:
+  `dns` live (the lookup runs wherever outgoing DNS works), `hello` and
+  `fresh` off or `model`.
 
 ## R26. First-run experience and sign-up — open (owner's decision)
 
@@ -1159,7 +1191,7 @@ versions.
 | S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile | Passed: 200 real files read in 2.0–2.6 s on the laptop profile (`TECH.md` §6 item 5) |
 | S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers | Budgets set in `UX.md` §7 (R17); today's site frame misses them (R41) |
 | S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` | Recorded in `TECH.md` §4 and §4b; first subsets run (results below); test262 found an instrumentation bug, fixed (R5) |
-| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded | Part a (outgoing DNS) and part b (Caddy layer 4, wildcard certificate, probes from phones) wait on the owner and the server (`evidence/p00/OWNER-STEPS.md` §4) |
+| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded | Built and run for real off the server in P29 (R25: DNS from the root servers down, Caddy with caddy-l4 end to end, three browsers' hellos); on the server it is one script, `deploy/lab-net/setup.sh`, which waits for the owner (`OWNER-REVIEW.md`) |
 | S12 | Stripping TypeScript types in the browser before jsrun runs the code: candidate tools (TypeScript's own `transpileModule`, sucrase, esbuild-wasm), their licence, download size, speed on the phone profile, and that line numbers stay the same | One chosen, recorded in `TECH.md` §4, lines preserved | Done 2026-12-10: sucrase 3.35.1 (MIT) chosen. It keeps every line for all the TypeScript lessons use, weighs 39 KB brotli and strips a lesson file in 4 ms on the phone profile (`TECH.md` §6 item 7, `evidence/s12/README.md`) |
 
 ## Spike results (phase P00, 2026-12-08)

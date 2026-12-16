@@ -189,7 +189,7 @@ pseudo-header fields: `:method`, `:scheme`, `:authority` (which plays Host's
 part) and `:path` (RFC 9113, §8.3). Field names must be lower case.
 
 What a request *means* did not change: the methods, the status codes and
-the fields are defined once, in RFC 9110, for every version. That's why this
+what each field means is defined once, in RFC 9110, for every version. That's why this
 lesson reads HTTP/1.1. It is the version you can read and type by hand, and
 what you learn from it carries over to the others.
 
