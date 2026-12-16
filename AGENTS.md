@@ -684,6 +684,14 @@ the model farm.
   the lost answer (`fetch` with `lose: true`: `http.lost`, `fetch.fail`).
   The message view (`views/message/`, view id `message`) writes one HTTP
   exchange as HTTP/1.1 puts it on the wire, in labelled parts, for Module 2.
+  The live probes (P29; `engines/wire/README.md`): `/lab/net/dns` streams our
+  own iterative DNS lookup from the root servers, `/lab/net/ping` and
+  `/lab/net/panel` give the learner's own timings and what was negotiated, and
+  the TLS hello reader (`src/engineering/tls-hello.js`) sits behind Caddy's
+  layer-4 pass-through at `hello.lab.nexoraguru.in` (`deploy/lab-net/`, set up
+  by the owner's one command). The "Engineering live probes" workflow runs
+  them weekly against the real internet, three real browsers and the real
+  Caddy config; refresh `tests/fixtures/engineering/net/` from its log.
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in
