@@ -80,9 +80,20 @@ what lane B already shipped without changing its contracts: failing or missing t
 suites, speed budgets, accessibility (axe 0), phone width and dark theme, in that order, one small pull
 request at a time.
 
-### Lane C: reserved
+### Lane C: the Nexora Ink redesign
 
-For the third agent, later. Until the owner assigns it, no agent takes work marked for lane C.
+Assigned 2026-12-16. Lane C redesigns the whole site, every page and part, in the "Nexora Ink" look, behind
+the `ui_ink` site switch. Its plan is `docs/redesign/` (start with `docs/redesign/README.md`). Its review
+file is `docs/redesign/OWNER-REVIEW.md`. §1 applies to Lane C, except that the flip (redesign phase 13)
+needs the owner's explicit yes.
+
+- Lane C owns the look: `client/src/theme/`, `client/src/styles/`, `client/src/components/sc/`, the
+  shell (`components/layout/`), brand, icons, fonts, and new `*Ink` page components.
+- Lanes A and B keep building with the shared kit. When Lane C changes a shared component's API, it says
+  so in the Asks table (§4), and fixes the callers in the same pull request.
+- Engineering pages (`client/src/engineering/`, `pages/engineering/`) get their new look from the kit
+  and from Nexora Motion's figure grammar. Lane C changes their page frames only, after asking Lane B
+  in the Asks table (§4).
 
 ## 3. Who owns which files
 
