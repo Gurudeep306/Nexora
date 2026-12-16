@@ -3,7 +3,7 @@
  "label": "Recorded",
  "record": {
   "engine": "browser",
-  "engineVersion": "1.2.0",
+  "engineVersion": "1.3.0",
   "seed": 1,
   "inputs": {
    "files": [
@@ -124,7 +124,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ]
     ],
     "body": "",
@@ -153,7 +153,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ]
     ],
     "body": ""
@@ -485,7 +485,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ]
     ],
     "body": ""
@@ -554,7 +554,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html"
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
        },
        "keys": 3
       },
@@ -738,7 +738,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html"
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
        },
        "keys": 3
       },
@@ -968,7 +968,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html"
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
        },
        "keys": 3
       },
@@ -1368,11 +1368,15 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Content-Type",
       "application/x-www-form-urlencoded"
+     ],
+     [
+      "Content-Length",
+      "19"
      ],
      [
       "Origin",
@@ -1411,11 +1415,15 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Content-Type",
       "application/x-www-form-urlencoded"
+     ],
+     [
+      "Content-Length",
+      "19"
      ],
      [
       "Origin",
@@ -1517,11 +1525,15 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Content-Type",
       "application/x-www-form-urlencoded"
+     ],
+     [
+      "Content-Length",
+      "19"
      ],
      [
       "Origin",
@@ -1598,12 +1610,13 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "content-type": "application/x-www-form-urlencoded",
+        "content-length": "19",
         "origin": "https://shop.example",
         "cookie": "sid=a1"
        },
-       "keys": 6
+       "keys": 7
       },
       "cookies": {
        "t": "object",
@@ -1790,12 +1803,13 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "content-type": "application/x-www-form-urlencoded",
+        "content-length": "19",
         "origin": "https://shop.example",
         "cookie": "sid=a1"
        },
-       "keys": 6
+       "keys": 7
       },
       "cookies": {
        "t": "object",
@@ -2012,12 +2026,13 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "content-type": "application/x-www-form-urlencoded",
+        "content-length": "19",
         "origin": "https://shop.example",
         "cookie": "sid=a1"
        },
-       "keys": 6
+       "keys": 7
       },
       "cookies": {
        "t": "object",
@@ -2421,11 +2436,15 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Content-Type",
       "application/x-www-form-urlencoded"
+     ],
+     [
+      "Content-Length",
+      "19"
      ],
      [
       "Cookie",
@@ -2460,11 +2479,15 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Content-Type",
       "application/x-www-form-urlencoded"
+     ],
+     [
+      "Content-Length",
+      "19"
      ],
      [
       "Cookie",
@@ -2566,11 +2589,15 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Content-Type",
       "application/x-www-form-urlencoded"
+     ],
+     [
+      "Content-Length",
+      "19"
      ],
      [
       "Cookie",
@@ -2647,12 +2674,13 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "content-type": "application/x-www-form-urlencoded",
+        "content-length": "19",
         "cookie": "sid=a1",
         "cache-control": "max-age=0"
        },
-       "keys": 6
+       "keys": 7
       },
       "cookies": {
        "t": "object",
@@ -2839,12 +2867,13 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "content-type": "application/x-www-form-urlencoded",
+        "content-length": "19",
         "cookie": "sid=a1",
         "cache-control": "max-age=0"
        },
-       "keys": 6
+       "keys": 7
       },
       "cookies": {
        "t": "object",
@@ -3061,12 +3090,13 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "content-type": "application/x-www-form-urlencoded",
+        "content-length": "19",
         "cookie": "sid=a1",
         "cache-control": "max-age=0"
        },
-       "keys": 6
+       "keys": 7
       },
       "cookies": {
        "t": "object",
@@ -3446,7 +3476,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -3481,7 +3511,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -3579,7 +3609,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -3652,7 +3682,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
@@ -3839,7 +3869,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
@@ -4056,7 +4086,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
@@ -4431,7 +4461,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -4519,7 +4549,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -4554,7 +4584,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -4652,7 +4682,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -4725,7 +4755,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
@@ -4912,7 +4942,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
@@ -5129,7 +5159,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
@@ -5480,6 +5510,10 @@
       "NexoraBrowser/1.0"
      ],
      [
+      "Accept",
+      "*/*"
+     ],
+     [
       "Origin",
       "https://shop.example"
      ]
@@ -5507,6 +5541,10 @@
      [
       "User-Agent",
       "NexoraBrowser/1.0"
+     ],
+     [
+      "Accept",
+      "*/*"
      ],
      [
       "Origin",
@@ -5625,7 +5663,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -5660,7 +5698,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -5758,7 +5796,7 @@
      ],
      [
       "Accept",
-      "text/html"
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
      ],
      [
       "Cookie",
@@ -5831,7 +5869,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
@@ -6018,7 +6056,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
@@ -6235,7 +6273,7 @@
        "props": {
         "host": "shop.example",
         "user-agent": "NexoraBrowser/1.0",
-        "accept": "text/html",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "cookie": "sid=a1"
        },
        "keys": 4
