@@ -1,0 +1,55 @@
+# The lab's live probes against the real world (phase P29; ENGINES.md §4,
+# RISKS.md R25): our own iterative resolver asks the real root servers, the
+# top-level-domain servers and each domain's own servers, and our hello reader
+# reads the TLS hellos of real Chromium, Firefox and WebKit, each checked field
+# by field. Runs weekly (protocols and browsers change) and on changes to the
+# probes. The captured messages are printed (and kept as an artifact) so they
+# can be added to tests/fixtures/engineering/net/ when they change.
+name: Engineering live probes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+  push:
+    paths:
+      - src/engineering/lab-net.js
+      - src/engineering/dns-message.js
+      - src/engineering/tls-hello.js
+      - scripts/engineering/capture-net.mjs
+      - scripts/engineering/hello-browsers.mjs
+      - .github/workflows/engineering-live-probes.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probes:
+    name: Live probes against the real internet and real browsers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: DNS, from the root servers down
+        env:
+          CAPTURE_PRINT: '1'
+        run: node scripts/engineering/capture-net.mjs
+      - name: Playwright and its three browsers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+      - name: TLS hellos of Chromium, Firefox and WebKit
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+          CAPTURE_PRINT: '1'
+        run: node scripts/engineering/hello-browsers.mjs --require-all --write
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-probe-captures
+          path: tests/fixtures/engineering/net/
