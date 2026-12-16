@@ -503,3 +503,16 @@ test('/lab/net/panel reports the probes and what Caddy saw of the connection', a
     await bare.close();
   }
 });
+
+test('every event the probe emits is registered in engines/kinds.ts with exactly its shape (C2)', async () => {
+  const { KINDS, checkEventData } = await import('../client/src/engineering/engines/kinds.ts');
+  const runs = [await run('static.nexoraguru.in', 'A'), await run('nope.nexoraguru.in', 'A'), await run('nexoraguru.in', 'A', world({ [IN]: { timeout: true } })), await run('nexoraguru.in', 'A', world({ [SITE]: { truncateUdp: true, zones: world().servers[SITE].zones } }))];
+  const kinds = new Set();
+  for (const { events } of runs)
+    for (const e of events) {
+      kinds.add(e.kind);
+      assert.equal(KINDS[e.kind].engine, 'wire');
+      assert.deepEqual(checkEventData(KINDS, e.kind, e.data), [], e.kind);
+    }
+  assert.deepEqual([...kinds].sort(), ['dns.answer', 'dns.done', 'dns.fail', 'dns.query']);
+});

@@ -293,6 +293,12 @@ async function resolve(qname, qtype, options = {}) {
       let tried = 0;
       for (const server of servers) {
         if (tried >= o.triesPerStep) break;
+        // a name server named without its address (no glue): look its address up only now, when it is needed
+        if (!server.ip) {
+          const ips = await addressesOf(server.name, server.glue, depth);
+          server.ip = ips.find(allowAddress) || ips[0];
+          if (!server.ip) continue;
+        }
         tried++;
         const r = await ask(server, zone, current, qt, depth);
         if (!r) continue;
@@ -307,7 +313,7 @@ async function resolve(qname, qtype, options = {}) {
         got = r;
         break;
       }
-      if (!got) return { ok: false, outcome: 'error', error: 'no-server-answered', records };
+      if (!got) return { ok: false, outcome: 'error', error: servers.some((x) => x.ip) ? 'no-server-answered' : 'no-name-server-address', records };
       const { m, base } = got;
 
       // the answer itself, following a CNAME chain inside it
@@ -346,16 +352,13 @@ async function resolve(qname, qtype, options = {}) {
       if (!m.answers.length && ns.length) {
         const next = ns[0].name;
         out('dns.answer', { ...base, outcome: 'referral', next });
-        const nextServers = [];
-        for (const rec of shuffle(ns.filter((r) => dns.sameName(r.name, next)), rand)) {
-          if (nextServers.length >= o.triesPerStep) break;
-          const ips = await addressesOf(rec.data.target, m.additional, depth);
-          const ip = ips.find(allowAddress) || ips[0];
-          if (ip) nextServers.push({ name: rec.data.target, ip });
-        }
-        if (!nextServers.length) return { ok: false, outcome: 'error', error: 'no-name-server-address', records };
+        // servers with glue first (no extra lookup); the others keep their names until they are needed
+        const named = shuffle(ns.filter((r) => dns.sameName(r.name, next)), rand).map((r) => {
+          const glue = m.additional.filter((g) => dns.sameName(g.name, r.data.target) && g.type === 'A').map((g) => g.data.address);
+          return { name: r.data.target, ip: glue.find(allowAddress) || glue[0] || null, glue: m.additional };
+        });
         zone = next;
-        servers = nextServers;
+        servers = [...named.filter((x) => x.ip), ...named.filter((x) => !x.ip)];
         continue;
       }
 

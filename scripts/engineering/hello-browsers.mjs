@@ -21,6 +21,13 @@ import { pathToFileURL, fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const require = createRequire(import.meta.url)
 const { createHelloServer, parseClientHello } = require(join(ROOT, 'src/engineering/tls-hello.js'))
+/** Print a value in numbered base64 lines (GitHub cuts log lines at 64 KB), for copying from a CI log. */
+function printChunked(tag, value) {
+  const b64 = Buffer.from(JSON.stringify(value)).toString('base64')
+  for (let i = 0, n = 0; i < b64.length; i += 8000, n++) console.log(`${tag}-${String(n).padStart(4, '0')} ${b64.slice(i, i + 8000)}`)
+  console.log(`${tag}-END`)
+}
+
 export const FIXTURE = join(ROOT, 'tests/fixtures/engineering/net/hellos.json')
 
 async function loadPlaywright() {
@@ -135,7 +142,7 @@ export async function runHelloBrowsers({ requireAll = false, write = false, log 
     writeFileSync(FIXTURE, JSON.stringify({ how: 'scripts/engineering/hello-browsers.mjs --write: each browser opened https://localhost/ on the hello reader', browsers: captured.browsers }, null, 1) + '\n')
     log(`Wrote ${FIXTURE}`)
   }
-  if (process.env.CAPTURE_PRINT) log('HELLOS-BEGIN ' + Buffer.from(JSON.stringify(captured.browsers)).toString('base64') + ' HELLOS-END')
+  if (process.env.CAPTURE_PRINT) printChunked('HELLOS', captured.browsers)
   if (requireAll && missing.length) throw new Error(`browsers not installed: ${missing.join(', ')}`)
   return { ran, problems }
 }

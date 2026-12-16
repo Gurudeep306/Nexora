@@ -28,6 +28,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { resolve, udpExchange, tcpExchange } = require(join(ROOT, 'src/engineering/lab-net.js'))
 const dnsm = require(join(ROOT, 'src/engineering/dns-message.js'))
 
+/** Print a value in numbered base64 lines (GitHub cuts log lines at 64 KB), for copying from a CI log. */
+function printChunked(tag, value) {
+  const b64 = Buffer.from(JSON.stringify(value)).toString('base64')
+  for (let i = 0, n = 0; i < b64.length; i += 8000, n++) console.log(`${tag}-${String(n).padStart(4, '0')} ${b64.slice(i, i + 8000)}`)
+  console.log(`${tag}-END`)
+}
+
 const OUT = join(ROOT, 'tests/fixtures/engineering/net/dns-captures.json')
 const check = process.argv.includes('--check')
 
@@ -91,6 +98,6 @@ if (!check) {
   mkdirSync(dirname(OUT), { recursive: true })
   writeFileSync(OUT, JSON.stringify({ captured: new Date().toISOString().slice(0, 10), how: 'scripts/engineering/capture-net.mjs on a GitHub Actions runner', lookups, dnskey }, null, 1) + '\n')
   console.log(`Wrote ${OUT}`)
-  if (process.env.CAPTURE_PRINT) console.log('CAPTURE-BEGIN ' + Buffer.from(JSON.stringify({ lookups, dnskey })).toString('base64') + ' CAPTURE-END')
+  if (process.env.CAPTURE_PRINT) printChunked('CAPTURE', { lookups, dnskey })
 }
 process.exit(failed ? 1 : 0)
