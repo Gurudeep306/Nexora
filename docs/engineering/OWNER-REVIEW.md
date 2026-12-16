@@ -23,4 +23,4 @@ Lessons, outlines, designs and views shipped under `HANDOFF.md` §1.2.
 
 | Date | Lane | Note |
 |---|---|---|
-| 2026-12-16 | A | 02-02: the second-reviewer review (`LESSON-SPEC.md` §8) ran without a second model (none reachable from the agent's session). The agent checked every claim against RFC 9110, 9112 and 9113 itself; one sentence changed (408 is the shop's answer; §6.3 itself only says to treat the message as incomplete and close the connection). Worth a look when you try the lesson. |
+| 2026-12-16 | A | 02-02: the agent checked every claim against RFC 9110, 9112 and 9113 (one sentence changed: 408 is the shop's answer; §6.3 itself says to treat the message as incomplete and close the connection), then a second model family (Qwen, Groq free tier) reviewed it. Of its five findings, four were wrong when checked against the RFCs (e.g. it said §3.2 only allows 400 without Host; it requires it); one wording was sharpened (what each field *means* is shared by every version, not its wire form). |
