@@ -1,6 +1,7 @@
-// Secrets at rest for Hive: provider API keys and GitHub tokens.
+// Secrets at rest: provider API keys, tokens and service credentials.
 //
-// AES-256-GCM with a key derived from HIVE_SECRET (falls back to
+// AES-256-GCM with a key derived from HIVE_SECRET (the name is historical: keep
+// it, or every stored secret becomes unreadable; falls back to
 // SESSION_SECRET). The plaintext only exists in memory for the duration of a
 // provider call; the API never returns it, only the last four characters.
 const crypto = require("crypto");

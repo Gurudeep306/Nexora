@@ -295,7 +295,7 @@ export function RunnersSection() {
         <ol className={cn('m-0 list-decimal space-y-3 pl-5 text-[13.5px] text-text-secondary')}>
           <li>
             Make the machine. Oracle Cloud Always Free (Ampere, 2 OCPU / 12 GB) costs nothing; Hetzner CX22 is about €4–5 a month; AWS t3.small about $15 a
-            month. Use a new machine, never the Hive worker.
+            month. Use a new machine, never one that runs another service.
           </li>
           <li className="space-y-2">
             <span>Open its terminal and run these two lines:</span>

@@ -1,6 +1,6 @@
 /*
   Plain words for the audit log's action codes (src/routes/admin.js audit()).
-  An unknown code (a new action, or a Hive one) is turned into words from the
+  An unknown code (a new action, or one from an older version) is turned into words from the
   code itself, so nothing ever shows as raw dots and underscores.
 */
 export const AUDIT_LABELS: Record<string, string> = {
@@ -53,7 +53,7 @@ export const AUDIT_LABELS: Record<string, string> = {
   'content.restore': 'Restored content',
 }
 
-/** "ai.provider.add" → "Added an AI provider"; unknown codes → "Hive · agent added". */
+/** "ai.provider.add" → "Added an AI provider"; unknown codes → "Area · words". */
 export function auditLabel(action: string): string {
   if (AUDIT_LABELS[action]) return AUDIT_LABELS[action]
   const [area, ...rest] = action.split('.')

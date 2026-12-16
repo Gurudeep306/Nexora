@@ -4,7 +4,8 @@
 //
 //   core   users, sessions, progress, submissions, problems, social, GATE …
 //          (everything a student's pages read and write; joined together a lot)
-//   hive   the staff AI workspace (hive_*): only ever used with each other
+//   hive   tables of the former Hive workspace (hive_*), kept so their data
+//          stays where it is; Hive now runs as its own app
 //   files  uploaded files and statement images, stored in chunks
 //   cache  data the server can always rebuild (translations, catalog snapshot).
 //          catalog_meta stays in core: triggers on problems bump it, and a

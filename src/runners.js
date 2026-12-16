@@ -10,11 +10,11 @@
 // PISTON_URL in the environment, and each one backs up the others; the free
 // public sandboxes stay behind them all (src/remote-exec.js). A runner whose
 // last test listed its languages only gets the languages it really has.
-// Passwords are sealed with AES-256-GCM (src/hive/vault.js) and never leave
+// Passwords are sealed with AES-256-GCM (src/vault.js) and never leave
 // the server: the API returns only the last four characters.
 const crypto = require("crypto");
 const { all, run, onWrite } = require("./db");
-const { seal, open, last4 } = require("./hive/vault");
+const { seal, open, last4 } = require("./vault");
 const judge0 = require("./judge0");
 
 const KINDS = ["piston", "judge0"];

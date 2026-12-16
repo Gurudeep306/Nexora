@@ -19,7 +19,6 @@ const {
   buildAccess,
   hasAnyAdminPerm,
   mayEnterPrivateSite,
-  mayUseHive,
 } = require("./permissions");
 const { getSettings, ownerSource, privateModeActive, setSetting, DEFAULT_PRIVATE_MESSAGE } = require("./site-settings");
 
@@ -50,7 +49,6 @@ const PUBLIC_API = new Set([
 // a canonical form (see src/middleware/authz.js).
 const canon = (p) => String(p || "/").replace(/\/{2,}/g, "/").replace(/\/+$/, "") || "/";
 const isApi = (p) => /^\/api(\/|$)/i.test(canon(p));
-// The Hive bridge authenticates with its own machine token (src/routes/hive.js).
 // A handwriting link (/pad, /snap) is opened on a tablet or phone that is not
 // signed in: its token stands for the member (src/routes/hand.js).
 const isHandDevice = (p) =>
@@ -63,7 +61,7 @@ const isLiveDevice = (p) => /^\/api\/live\/device\/[A-Za-z0-9_-]{20,64}$/.test(c
 const isExplainDevice = (p) => /^\/api\/explain\/device\/[A-Za-z0-9_-]{20,64}(\/videos(\/[A-Za-z0-9_-]{16,32}\/(data|finish))?)?$/.test(canon(p));
 // Checking a password reset link (src/routes/auth.js): the token is the key.
 const isResetCheck = (p) => /^\/api\/user\/reset\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
-const isPublicApi = (p) => isResetCheck(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase()) || (/^\/api\/hive-bridge\/(hello|poll|result|script|approve|setup\.sh)$/i.test(canon(p)) || /^\/api\/hive-mcp$/i.test(canon(p)));
+const isPublicApi = (p) => isResetCheck(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
 function isPublicPath(p) {
   if (isApi(p)) return isPublicApi(p);
   if (p === "/auth" || p.startsWith("/auth/")) return true; // sign-in page + OAuth
@@ -200,9 +198,7 @@ function createAccessControl() {
     const part = isApi(p) && sitemap.partForApi(canon(p));
     if (part) {
       const mode = sitemap.effectiveModes(settings)[part.id];
-      const who = { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req), hive: mayUseHive(req) };
-      // Hive doesn't exist to anyone but admins and the owner: the plain 404.
-      if (sitemap.isHive(part) && !who.hive && !who.owner) return res.status(404).json({ ok: false, error: "API endpoint not found" });
+      const who = { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req) };
       if (!sitemap.allowed(mode, who, part)) {
         return res.status(403).json({
           ok: false,
