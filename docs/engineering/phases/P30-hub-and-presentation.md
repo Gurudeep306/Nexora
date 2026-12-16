@@ -34,6 +34,8 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 
 ## Steps
 
+**Built so far:** the hub's data layer. `scripts/engineering/build-curriculum.mjs` writes `content/engineering/curriculum.json` from `CURRICULUM.md` (every module in study order with its address part, purpose and planned lessons; run it after changing the curriculum, `tests/engineering-curriculum.test.js` fails while it is stale or while a `lesson.json` has no row in its module). `client/src/pages/engineering/hub/curriculum.ts` joins it with the published lessons and the learner's progress (C7, server or device): each station's state (coming, new, going, caught up, done, or skipped when Module 15's placement is passed), each lesson's state, and `whatNext` for Continue (a started lesson first, then the first lesson not started in study order). The path shows all 17 modules in study order, including Module 0 and Module 16, which the prototype's 15 stations predate.
+
 0. The course path on the hub and the module pages starts at Module 15 ("Start from zero", studied first, `CURRICULUM.md`) and offers its placement check to skip to Module 0; until P42 is done, Module 15 shows as "coming".
 
 1. Hub: live panel, path, continue, entries.

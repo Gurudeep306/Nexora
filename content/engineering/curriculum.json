@@ -1,0 +1,1357 @@
+{
+  "source": "docs/engineering/CURRICULUM.md",
+  "modules": [
+    {
+      "n": 15,
+      "id": "15-from-zero",
+      "title": "Start from zero",
+      "note": "studied first",
+      "purpose": "for someone who has never programmed: what a computer, a program, data, the operating system, the internet and an app really are, each shown running. No syntax and no HTML or CSS: every idea is introduced by what it does before its name. It ends exactly where Module 0 begins.",
+      "skippable": true,
+      "lessons": [
+        {
+          "id": "15-01",
+          "question": "What does a computer actually do?",
+          "labels": [
+            "model"
+          ],
+          "interview": "What a CPU and memory do"
+        },
+        {
+          "id": "15-02",
+          "question": "How is everything stored as numbers?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Bits and bytes, ASCII vs Unicode and UTF-8, overflow"
+        },
+        {
+          "id": "15-03",
+          "question": "What is a program, and how does code become something running?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Compiled vs interpreted"
+        },
+        {
+          "id": "15-04",
+          "question": "What happens inside a program while it runs?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Stack vs heap, what a variable is"
+        },
+        {
+          "id": "15-05",
+          "question": "What is the operating system for?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Process vs program, what an OS does, permissions"
+        },
+        {
+          "id": "15-06",
+          "question": "What is the internet, physically?",
+          "labels": [
+            "model"
+          ],
+          "interview": "What the internet is, packets, routers"
+        },
+        {
+          "id": "15-07",
+          "question": "What is an app, really?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Client and server, frontend and backend"
+        },
+        {
+          "id": "15-08",
+          "question": "How do people build software together?",
+          "labels": [
+            "model"
+          ],
+          "interview": "The development workflow"
+        }
+      ]
+    },
+    {
+      "n": 0,
+      "id": "00-whole-path",
+      "title": "The whole path",
+      "note": "the spine",
+      "purpose": "one picture of everything that happens for one action, which every later module zooms into.",
+      "lessons": [
+        {
+          "id": "00-00",
+          "question": "What are a client, a server, a request and a database, in plain words?",
+          "labels": [
+            "live"
+          ],
+          "interview": null
+        },
+        {
+          "id": "00-01",
+          "question": "What happens between pressing Enter and seeing a page?",
+          "labels": [
+            "live"
+          ],
+          "interview": "\"What happens when you type a URL\""
+        },
+        {
+          "id": "00-02",
+          "question": "Why is one page made of 60 requests?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Critical path, render-blocking"
+        },
+        {
+          "id": "00-03",
+          "question": "Where does the time go?",
+          "labels": [
+            "live",
+            "model"
+          ],
+          "interview": "Latency vs bandwidth, the latency numbers"
+        },
+        {
+          "id": "00-04",
+          "question": "What happens when you press a button that saves something?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Request lifecycle overview"
+        },
+        {
+          "id": "00-05",
+          "question": "How do a project's files work together?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Project structure, separation of concerns, layered architecture, \"walk me through your project\""
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "id": "01-networks",
+      "title": "Networks",
+      "purpose": "what the network does under every request, and why it costs what it costs.",
+      "lessons": [
+        {
+          "id": "01-01",
+          "question": "How does your computer find nexoraguru.in?",
+          "labels": [
+            "live"
+          ],
+          "interview": "How DNS works, TTL, A vs CNAME"
+        },
+        {
+          "id": "01-02",
+          "question": "What is an IP address and a port, really?",
+          "labels": [
+            "model"
+          ],
+          "interview": "IP, ports, NAT, public vs private"
+        },
+        {
+          "id": "01-03",
+          "question": "Why does a connection start with a handshake?",
+          "labels": [
+            "recorded",
+            "model"
+          ],
+          "interview": "TCP handshake, reliability, TCP vs UDP"
+        },
+        {
+          "id": "01-04",
+          "question": "Why can't the café Wi-Fi read your password?",
+          "labels": [
+            "live",
+            "recorded"
+          ],
+          "interview": "HTTPS, TLS handshake, certificates"
+        },
+        {
+          "id": "01-05",
+          "question": "Why did HTTP need versions 2 and 3?",
+          "labels": [
+            "recorded",
+            "model"
+          ],
+          "interview": "HTTP/1.1 vs 2 vs 3, QUIC"
+        },
+        {
+          "id": "01-06",
+          "question": "Why is a server in Mumbai faster for us?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Latency, CDNs, regions"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "id": "02-http",
+      "title": "HTTP in depth",
+      "purpose": "the language every web request speaks, exactly as the standard defines it (RFC 9110, 9111, 6265 and the Fetch standard).",
+      "lessons": [
+        {
+          "id": "02-01",
+          "question": "Why does refreshing a payment page warn you?",
+          "labels": [
+            "live"
+          ],
+          "interview": "GET vs POST, safe and idempotent methods, PRG, idempotency keys"
+        },
+        {
+          "id": "02-02",
+          "question": "What is actually inside a request and a response?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Request structure, headers, body"
+        },
+        {
+          "id": "02-03",
+          "question": "PUT, PATCH or POST?",
+          "labels": [
+            "live"
+          ],
+          "interview": "PUT vs PATCH vs POST, idempotency"
+        },
+        {
+          "id": "02-04",
+          "question": "What is the server telling you with 200, 301, 404 and 500?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Status code classes, 401 vs 403, 301 vs 302 vs 307"
+        },
+        {
+          "id": "02-05",
+          "question": "How does a website remember you?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Cookies, HttpOnly, Secure, SameSite"
+        },
+        {
+          "id": "02-06",
+          "question": "Why didn't my page change after I updated it?",
+          "labels": [
+            "live"
+          ],
+          "interview": "HTTP caching, ETag, Cache-Control"
+        },
+        {
+          "id": "02-07",
+          "question": "Why does the browser block my request to another site?",
+          "labels": [
+            "live"
+          ],
+          "interview": "CORS, preflight, simple vs non-simple requests"
+        },
+        {
+          "id": "02-08",
+          "question": "What does a redirect really do?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Redirect codes, HSTS"
+        },
+        {
+          "id": "02-09",
+          "question": "How is a file upload different from a form?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Content-Type, multipart"
+        },
+        {
+          "id": "02-10",
+          "question": "How does compression make pages smaller?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Content negotiation, compression"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "id": "03-apis",
+      "title": "APIs",
+      "purpose": "how programs talk to each other, and how to design that well.",
+      "lessons": [
+        {
+          "id": "03-01",
+          "question": "What makes an API \"REST\"?",
+          "labels": [
+            "live"
+          ],
+          "interview": "REST principles, resource design"
+        },
+        {
+          "id": "03-02",
+          "question": "How should an API say something went wrong?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Error design, problem details (RFC 9457)"
+        },
+        {
+          "id": "03-03",
+          "question": "How do you return a million rows?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Pagination, cursor vs offset"
+        },
+        {
+          "id": "03-04",
+          "question": "How do you stop a client from hammering your API?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Rate limiting algorithms"
+        },
+        {
+          "id": "03-05",
+          "question": "What if the network fails halfway through a payment?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Idempotency keys, retries with backoff"
+        },
+        {
+          "id": "03-06",
+          "question": "How do you change an API without breaking apps?",
+          "labels": [
+            "live"
+          ],
+          "interview": "API versioning"
+        },
+        {
+          "id": "03-07",
+          "question": "How does one service tell another that something happened?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Webhooks, signing, at-least-once delivery"
+        },
+        {
+          "id": "03-08",
+          "question": "REST, GraphQL or gRPC?",
+          "labels": [
+            "live",
+            "model"
+          ],
+          "interview": "REST vs GraphQL vs gRPC"
+        },
+        {
+          "id": "03-09",
+          "question": "How does a chat app get messages instantly?",
+          "labels": [
+            "live"
+          ],
+          "interview": "WebSockets, SSE, polling"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "id": "04-server",
+      "title": "Inside the server",
+      "purpose": "what a server program does with a request, step by step.",
+      "lessons": [
+        {
+          "id": "04-01",
+          "question": "What does a server do from the first byte to the response?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Request lifecycle"
+        },
+        {
+          "id": "04-02",
+          "question": "What runs before and after your code?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Middleware, pre and post processing"
+        },
+        {
+          "id": "04-03",
+          "question": "How does one server handle 1,000 users at once?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Event loop, blocking vs non-blocking"
+        },
+        {
+          "id": "04-04",
+          "question": "Threads, processes or async?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Concurrency models"
+        },
+        {
+          "id": "04-05",
+          "question": "Where does a logged-in user's data live between requests?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Sessions, stateless servers"
+        },
+        {
+          "id": "04-06",
+          "question": "What happens when your code throws?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Error handling, graceful failure"
+        },
+        {
+          "id": "04-07",
+          "question": "How do you check what comes in?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Input validation"
+        },
+        {
+          "id": "04-08",
+          "question": "Where is my server spending its time?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Profiling, finding bottlenecks"
+        },
+        {
+          "id": "04-09",
+          "question": "Proposed (P46, waiting for the owner): why does my server run out of memory?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Memory leaks, garbage collection, virtual memory, out-of-memory kills"
+        },
+        {
+          "id": "04-10",
+          "question": "Proposed (P46, waiting for the owner): what does the operating system do when your code reads a file or a socket?",
+          "labels": [
+            "model"
+          ],
+          "interview": "System calls, file descriptors, buffering, durability"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "id": "05-security",
+      "title": "Identity and security",
+      "purpose": "proving who someone is, deciding what they may do, and the attacks every developer must stop.",
+      "lessons": [
+        {
+          "id": "05-01",
+          "question": "How should a password be stored?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Hashing vs encryption, salts, bcrypt/argon2"
+        },
+        {
+          "id": "05-02",
+          "question": "Session or token?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Sessions vs JWT, stateless auth"
+        },
+        {
+          "id": "05-03",
+          "question": "What is inside a JWT, and what does its signature prove?",
+          "labels": [
+            "live"
+          ],
+          "interview": "JWT structure, signing vs encryption"
+        },
+        {
+          "id": "05-04",
+          "question": "How does \"Sign in with Google\" work without giving the site your password?",
+          "labels": [
+            "live",
+            "recorded"
+          ],
+          "interview": "OAuth 2, OIDC, PKCE, state"
+        },
+        {
+          "id": "05-05",
+          "question": "Authentication or authorisation?",
+          "labels": [
+            "live"
+          ],
+          "interview": "AuthN vs AuthZ, IDOR"
+        },
+        {
+          "id": "05-06",
+          "question": "How can another site make you do things?",
+          "labels": [
+            "live"
+          ],
+          "interview": "CSRF"
+        },
+        {
+          "id": "05-07",
+          "question": "How can a comment steal your account?",
+          "labels": [
+            "live"
+          ],
+          "interview": "XSS, CSP"
+        },
+        {
+          "id": "05-08",
+          "question": "How can a search box delete a table?",
+          "labels": [
+            "live"
+          ],
+          "interview": "SQL injection"
+        },
+        {
+          "id": "05-09",
+          "question": "Where do secrets go?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Secret management"
+        },
+        {
+          "id": "05-10",
+          "question": "What does the law ask of your app's data?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Privacy by design, data minimisation"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "id": "06-data",
+      "title": "Data",
+      "purpose": "how data is stored, found, changed safely, and kept correct when many people change it at once.",
+      "lessons": [
+        {
+          "id": "06-01",
+          "question": "What does a database do with a query?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Query lifecycle"
+        },
+        {
+          "id": "06-02",
+          "question": "Why is finding one row in a million fast?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Indexes, B-trees"
+        },
+        {
+          "id": "06-03",
+          "question": "Why didn't my index help?",
+          "labels": [
+            "live",
+            "model"
+          ],
+          "interview": "Composite indexes, selectivity"
+        },
+        {
+          "id": "06-04",
+          "question": "How does a database join two tables?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Join algorithms, EXPLAIN"
+        },
+        {
+          "id": "06-05",
+          "question": "What does a transaction promise?",
+          "labels": [
+            "model"
+          ],
+          "interview": "ACID, WAL"
+        },
+        {
+          "id": "06-06",
+          "question": "What can go wrong when two people change the same row?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Isolation levels, anomalies"
+        },
+        {
+          "id": "06-07",
+          "question": "How does Postgres let readers and writers not block each other?",
+          "labels": [
+            "model"
+          ],
+          "interview": "MVCC, vacuum"
+        },
+        {
+          "id": "06-08",
+          "question": "Why is my page making 101 queries?",
+          "labels": [
+            "live"
+          ],
+          "interview": "N+1, ORMs"
+        },
+        {
+          "id": "06-09",
+          "question": "How do you change a table without downtime?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Migrations, schema changes"
+        },
+        {
+          "id": "06-10",
+          "question": "When is SQL the wrong choice?",
+          "labels": [
+            "model"
+          ],
+          "interview": "SQL vs NoSQL, CAP basics"
+        },
+        {
+          "id": "06-11",
+          "question": "How does search find a word in a billion documents?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Inverted index, full-text search"
+        },
+        {
+          "id": "06-12",
+          "question": "Why are analytics databases built differently?",
+          "labels": [
+            "model"
+          ],
+          "interview": "OLTP vs OLAP, columnar storage"
+        },
+        {
+          "id": "06-13",
+          "question": "Proposed (P46, waiting for the owner): how should data be split into tables?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Keys, normalisation, update anomalies, denormalisation"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "id": "07-scale",
+      "title": "Speed and scale",
+      "purpose": "what changes when many people use a system, and the trade-off behind every fix.",
+      "lessons": [
+        {
+          "id": "07-01",
+          "question": "Where can an answer be cached?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Caching layers"
+        },
+        {
+          "id": "07-02",
+          "question": "How do you keep a cache from lying?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Cache strategies, invalidation"
+        },
+        {
+          "id": "07-03",
+          "question": "What does a load balancer decide?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Load balancing"
+        },
+        {
+          "id": "07-04",
+          "question": "Why put a queue between two services?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Message queues, async processing"
+        },
+        {
+          "id": "07-05",
+          "question": "How do you read faster without one database melting?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Replication, read-your-writes"
+        },
+        {
+          "id": "07-06",
+          "question": "What if the data no longer fits one machine?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Sharding, partitioning"
+        },
+        {
+          "id": "07-07",
+          "question": "What happens when everything is slow at once?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Cascading failure, circuit breakers"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "id": "08-browser",
+      "title": "Inside the browser",
+      "purpose": "what the browser does with the bytes it receives.",
+      "lessons": [
+        {
+          "id": "08-01",
+          "question": "How do bytes become pixels?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Rendering pipeline, reflow vs repaint"
+        },
+        {
+          "id": "08-02",
+          "question": "In what order does JavaScript really run?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Event loop, microtasks vs macrotasks"
+        },
+        {
+          "id": "08-03",
+          "question": "What do async and await actually do?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Promises, async/await"
+        },
+        {
+          "id": "08-04",
+          "question": "Why does a framework redraw what it redraws?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Virtual DOM, reconciliation, re-renders"
+        },
+        {
+          "id": "08-05",
+          "question": "Server or browser: who should build the page?",
+          "labels": [
+            "model"
+          ],
+          "interview": "CSR vs SSR vs SSG, hydration"
+        },
+        {
+          "id": "08-06",
+          "question": "Where can a website keep data on your device?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Web storage"
+        },
+        {
+          "id": "08-07",
+          "question": "How do hundreds of source files become a few files the browser loads?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Bundlers, code splitting, tree shaking"
+        },
+        {
+          "id": "08-08",
+          "question": "Who can't use your page, and how do you fix it?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Accessibility, WCAG, semantic HTML"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "id": "09-shipping",
+      "title": "Shipping software",
+      "purpose": "how code goes from a laptop to millions of people safely, and how failures are found.",
+      "lessons": [
+        {
+          "id": "09-01",
+          "question": "What does Git actually store?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Git internals"
+        },
+        {
+          "id": "09-02",
+          "question": "What happens in a merge conflict?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Merge vs rebase"
+        },
+        {
+          "id": "09-03",
+          "question": "What does CI check before anything ships?",
+          "labels": [
+            "model"
+          ],
+          "interview": "CI/CD"
+        },
+        {
+          "id": "09-04",
+          "question": "What is a container, really?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Containers vs VMs, Docker"
+        },
+        {
+          "id": "09-05",
+          "question": "How do you deploy without downtime?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Deployment strategies"
+        },
+        {
+          "id": "09-06",
+          "question": "How do you know what a running system is doing?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Observability"
+        },
+        {
+          "id": "09-07",
+          "question": "Something is broken at 2 a.m. Where do you start?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Debugging, incident response"
+        },
+        {
+          "id": "09-08",
+          "question": "What is \"the cloud\" actually renting you?",
+          "labels": [
+            "model"
+          ],
+          "interview": "IaaS vs PaaS vs serverless, cold starts"
+        },
+        {
+          "id": "09-09",
+          "question": "Who restarts your server when it crashes at night?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Kubernetes basics, health checks, autoscaling"
+        },
+        {
+          "id": "09-10",
+          "question": "How reliable is reliable enough?",
+          "labels": [
+            "model"
+          ],
+          "interview": "SLIs, SLOs, error budgets"
+        },
+        {
+          "id": "09-11",
+          "question": "How do teams change software safely together?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Code review, feature flags, trunk-based development"
+        },
+        {
+          "id": "09-12",
+          "question": "Proposed (P46, waiting for the owner): who answers for what your software does?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Licences, professional ethics, responsibility, sustainability"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "id": "10-devices",
+      "title": "Apps on devices",
+      "purpose": "what changes when software runs as an app on a phone or computer.",
+      "lessons": [
+        {
+          "id": "10-01",
+          "question": "What is an app's life on a phone?",
+          "labels": [
+            "model"
+          ],
+          "interview": "App lifecycle"
+        },
+        {
+          "id": "10-02",
+          "question": "How does an app work offline?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Offline-first, sync"
+        },
+        {
+          "id": "10-03",
+          "question": "How does an app update itself safely?",
+          "labels": [
+            "recorded",
+            "model"
+          ],
+          "interview": "Updates, code signing"
+        },
+        {
+          "id": "10-04",
+          "question": "Web, native or cross-platform?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Native vs cross-platform vs web"
+        },
+        {
+          "id": "10-05",
+          "question": "How does a notification reach a closed app?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Push notifications"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "id": "11-design",
+      "title": "System design",
+      "purpose": "put it all together, and defend every decision under load and failure.",
+      "lessons": [
+        {
+          "id": "11-00",
+          "question": "How do you design any system? The method, step by step, on one small example, in the Design Studio (FEATURES.md B18)",
+          "labels": [],
+          "interview": "The eight steps, the numbers, writing decisions down, running and reviewing a design"
+        },
+        {
+          "id": "11-01",
+          "question": "A URL shortener",
+          "labels": [],
+          "interview": "IDs, storage, caching, redirects at scale"
+        },
+        {
+          "id": "11-02",
+          "question": "A chat app",
+          "labels": [],
+          "interview": "Real-time delivery, ordering, offline users"
+        },
+        {
+          "id": "11-03",
+          "question": "A news feed",
+          "labels": [],
+          "interview": "Fan-out on write vs read, ranking, caches"
+        },
+        {
+          "id": "11-04",
+          "question": "An online judge (NexoraGuru's own)",
+          "labels": [],
+          "interview": "Queues, isolation of untrusted code, fairness"
+        },
+        {
+          "id": "11-05",
+          "question": "A payment flow",
+          "labels": [],
+          "interview": "Idempotency, consistency, failure recovery"
+        },
+        {
+          "id": "11-06",
+          "question": "A video platform",
+          "labels": [],
+          "interview": "Uploads, processing pipelines, CDN delivery"
+        },
+        {
+          "id": "11-07",
+          "question": "Your own design: anything you choose, through the whole method, run, reviewed and defended; then taken to Module 14 if you want to build it",
+          "labels": [],
+          "interview": "The whole method without help; defending trade-offs"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "id": "16-distributed",
+      "title": "Distributed systems",
+      "note": "studied after Module 11",
+      "purpose": "why many machines working together fail in ways one machine never does, and the ideas that tame it. Every lesson runs on the simulator (ENGINES.md §6) and feeds the Design Studio (FEATURES.md B18). Studied right after Module 11; numbered 16 so that no existing id changes.",
+      "lessons": [
+        {
+          "id": "16-01",
+          "question": "Why is \"it worked on one machine\" not enough?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Partial failure, timeouts"
+        },
+        {
+          "id": "16-02",
+          "question": "How do copies of data stay in step?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Replication, leader-follower, lag"
+        },
+        {
+          "id": "16-03",
+          "question": "What does \"consistent\" actually promise?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Consistency models"
+        },
+        {
+          "id": "16-04",
+          "question": "What does CAP really say, and what does it leave out?",
+          "labels": [
+            "model"
+          ],
+          "interview": "CAP, PACELC"
+        },
+        {
+          "id": "16-05",
+          "question": "How do machines agree on one leader?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Consensus, Raft, quorums"
+        },
+        {
+          "id": "16-06",
+          "question": "Why can't you trust a machine's clock?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Clock skew, Lamport and vector clocks"
+        },
+        {
+          "id": "16-07",
+          "question": "How do you keep a payment consistent across services?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Two-phase commit, sagas"
+        },
+        {
+          "id": "16-08",
+          "question": "Why is \"exactly once\" so hard?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Delivery guarantees, idempotent consumers"
+        },
+        {
+          "id": "16-09",
+          "question": "What is an event log, and why does everyone use one?",
+          "labels": [
+            "model"
+          ],
+          "interview": "Event logs, streaming, event sourcing"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "id": "12-ai",
+      "title": "Building with AI",
+      "purpose": "use AI to build software well: specify precisely, verify with evidence, and never ship what you can't explain. The full lesson table and the AI workbench are in FEATURES.md, Part C. Every earlier lesson also has its own AI check step (LESSON-SPEC.md, §2).",
+      "lessons": [
+        {
+          "id": "12-01",
+          "question": "What is a language model actually doing when it writes code?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-02",
+          "question": "Why does AI sound sure when it is wrong?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-03",
+          "question": "What does the model know about your project?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-04",
+          "question": "How do you write a specification AI can't misread?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-05",
+          "question": "How do you split a big job for AI?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-06",
+          "question": "How do you review code you didn't write?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-07",
+          "question": "Tests first: how do you make AI prove its work?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-08",
+          "question": "What new security risks does AI bring?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-09",
+          "question": "AI agents: what happens when AI runs commands itself?",
+          "labels": [],
+          "interview": null
+        },
+        {
+          "id": "12-10",
+          "question": "When should you not use AI?",
+          "labels": [],
+          "interview": null
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "id": "13-code",
+      "title": "Designing and testing code",
+      "purpose": "design code that is easy to change and prove it works: the low-level design and machine-coding rounds that many Indian product companies use to filter candidates, and the testing every job needs.",
+      "lessons": [
+        {
+          "id": "13-00",
+          "question": "How do you approach any low-level design problem?",
+          "labels": [
+            "live"
+          ],
+          "interview": "The LLD answering method, explaining a class diagram"
+        },
+        {
+          "id": "13-01",
+          "question": "What makes code easy or hard to change?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Coupling and cohesion, separation of concerns"
+        },
+        {
+          "id": "13-02",
+          "question": "What do classes and objects really buy you?",
+          "labels": [
+            "live"
+          ],
+          "interview": "OOP pillars: encapsulation, abstraction, inheritance, polymorphism"
+        },
+        {
+          "id": "13-03",
+          "question": "Why do people keep saying SOLID?",
+          "labels": [
+            "live"
+          ],
+          "interview": "SOLID with real reasons"
+        },
+        {
+          "id": "13-04",
+          "question": "When is a design pattern the answer, and when is it noise?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Common patterns, overuse"
+        },
+        {
+          "id": "13-05",
+          "question": "How do you turn a problem statement into classes and tables?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Class diagrams, schema design, entities"
+        },
+        {
+          "id": "13-06",
+          "question": "How do you finish a working app in 90 minutes?",
+          "labels": [
+            "live"
+          ],
+          "interview": "The machine-coding round"
+        },
+        {
+          "id": "13-07",
+          "question": "What can go wrong when two threads share an object?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Thread safety, locks, deadlock"
+        },
+        {
+          "id": "13-08",
+          "question": "What should you test, and how?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Testing levels, test pyramid"
+        },
+        {
+          "id": "13-09",
+          "question": "What is a mock, and when does it lie to you?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Mocks, stubs, fakes"
+        },
+        {
+          "id": "13-10",
+          "question": "Why does a test pass on your laptop and fail in CI?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Flaky tests, test isolation"
+        },
+        {
+          "id": "13-11",
+          "question": "You're given someone else's codebase and one hour. Where do you start?",
+          "labels": [
+            "live"
+          ],
+          "interview": "The 2026 \"existing codebase with AI\" round"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "id": "14-build",
+      "title": "Build anything: from an idea to a running product",
+      "purpose": "build a real product end to end, by hand or with AI, judged by the same checks either way (FEATURES.md, Part E). The learner's own product grows through the module and ends on the internet.",
+      "lessons": [
+        {
+          "id": "14-01",
+          "question": "How do you turn an idea into something buildable?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Requirements, user stories"
+        },
+        {
+          "id": "14-02",
+          "question": "What data and API does the spec need?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Data modelling, API design"
+        },
+        {
+          "id": "14-03",
+          "question": "Which tools should you build with?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Choosing a stack"
+        },
+        {
+          "id": "14-04",
+          "question": "Build the server, by hand or with AI",
+          "labels": [
+            "live"
+          ],
+          "interview": "Backend structure"
+        },
+        {
+          "id": "14-05",
+          "question": "Build the pages, by hand or with AI",
+          "labels": [
+            "live"
+          ],
+          "interview": "Frontend structure, state"
+        },
+        {
+          "id": "14-06",
+          "question": "Is it safe?",
+          "labels": [
+            "live"
+          ],
+          "interview": "OWASP basics in practice"
+        },
+        {
+          "id": "14-07",
+          "question": "Will it still work tomorrow?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Testing strategy"
+        },
+        {
+          "id": "14-08",
+          "question": "How do you put it on the internet for free?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Deployment, hosting choices"
+        },
+        {
+          "id": "14-09",
+          "question": "It's live. How do you know it works?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Monitoring, debugging in production"
+        },
+        {
+          "id": "14-10",
+          "question": "Users want a change. Now what?",
+          "labels": [
+            "live"
+          ],
+          "interview": "Maintaining software"
+        },
+        {
+          "id": "14-11",
+          "question": "Can it be an app too?",
+          "labels": [
+            "model"
+          ],
+          "interview": "PWA, packaging"
+        },
+        {
+          "id": "14-12",
+          "question": "Capstone: your product",
+          "labels": [
+            "live"
+          ],
+          "interview": "\"Walk me through something you built\""
+        }
+      ]
+    }
+  ]
+}
