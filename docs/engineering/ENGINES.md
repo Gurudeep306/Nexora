@@ -335,6 +335,22 @@ opens a pull request when a recording changes).
 **Label:** Live for the probes; Recorded ("a real connection, recorded on
 <date>") for packet captures.
 
+### As built (P29, 2026-12)
+
+The probes are built: `src/engineering/dns-message.js`, `lab-net.js`
+(`/lab/net/dns`, `/lab/net/ping`, `/lab/net/panel`) and `tls-hello.js`, with
+the page side in `client/src/engineering/engines/wire/` (its README says how
+each part works, is tested and is extended). The resolver streams C2 events
+(`dns.query`, `dns.answer`, `dns.fail`, `dns.done`); the page adds
+`tls.hello` and `net.timing`. "What if…" (cold DNS cache, a far server,
+HTTP/1.1, packet loss) is `engines/wire/core/whatif.ts`, each world B built
+from named rules with sources. The server's Caddy with the layer-4
+pass-through and the wildcard certificate is `deploy/lab-net/`, run for real
+weekly by the "Engineering live probes" workflow, which also runs the
+resolver against the real root servers and reads real browsers' hellos. The
+recorder, annotator and packet-capture player stay for the modules that need
+raw packets.
+
 ---
 
 ## 5. jsrun: JavaScript with every step recorded

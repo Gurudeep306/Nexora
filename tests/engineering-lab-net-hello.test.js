@@ -23,7 +23,7 @@ test('real browsers’ hellos, captured from the browsers themselves, parse fiel
   const { checkHello } = await loadScript();
   const { browsers } = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
   // Chromium is captured on any machine; Firefox and WebKit join from CI's capture
-  assert.ok(browsers.chromium, 'a Chromium hello is captured');
+  for (const b of ['chromium', 'firefox', 'webkit']) assert.ok(browsers[b], `a ${b} hello is captured`);
   for (const [name, b] of Object.entries(browsers)) {
     const raw = Buffer.from(b.hex, 'hex');
     const h = parseClientHello(raw);
@@ -38,6 +38,9 @@ test('real browsers’ hellos, captured from the browsers themselves, parse fiel
     for (const [field, [s, e]] of Object.entries(h.fields)) assert.ok(s >= 5 && e <= raw.length && s < e, `${name}: ${field}`);
     // a hello cut anywhere short is "not yet", never a wrong answer
     for (const cut of [0, 3, 5, 6, 40, raw.length - 1]) assert.equal(parseClientHello(raw.subarray(0, cut)), null, `${name}: cut at ${cut}`);
+    // every value a current browser sends has its name in our tables (a new one fails here first)
+    const unknown = [...h.cipherSuites, ...h.groups, ...h.signatureAlgorithms, ...h.extensions].filter((x) => String(x.name).startsWith('unknown'));
+    assert.deepEqual(unknown.map((x) => x.id), [], `${name}: values not in our tables`);
     const s = summarize(h);
     assert.ok(s.versions.includes('TLS 1.3'));
     assert.ok(!s.cipherSuites.includes('GREASE'));

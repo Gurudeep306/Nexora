@@ -18,6 +18,8 @@ on:
       - src/engineering/tls-hello.js
       - scripts/engineering/capture-net.mjs
       - scripts/engineering/hello-browsers.mjs
+      - scripts/engineering/caddy-l4-check.mjs
+      - deploy/lab-net/**
       - .github/workflows/engineering-live-probes.yml
 
 permissions:
@@ -48,6 +50,21 @@ jobs:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
           CAPTURE_PRINT: '1'
         run: node scripts/engineering/hello-browsers.mjs --require-all --write
+      # The server's Caddy config (deploy/lab-net/Caddyfile), run for real with
+      # the same add-ons setup.sh installs: the layer-4 pass-through for
+      # hello.lab and the probe names, checked end to end.
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - name: Caddy with caddy-l4 and caddy-dns/cloudflare
+        run: |
+          go install github.com/caddyserver/xcaddy/cmd/xcaddy@latest
+          "$(go env GOPATH)/bin/xcaddy" build --with github.com/mholt/caddy-l4 --with github.com/caddy-dns/cloudflare --output "$RUNNER_TEMP/caddy"
+      - name: The live probes behind Caddy
+        env:
+          CADDY: ${{ runner.temp }}/caddy
+        run: node scripts/engineering/caddy-l4-check.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:

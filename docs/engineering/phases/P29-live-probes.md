@@ -1,6 +1,6 @@
 # P29 — Live probes: your own connection
 
-**Status:** in progress (lane B). **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p29-live-probes-<timestamp>`.
+**Status:** done (the server step, `deploy/lab-net/setup.sh`, waits for the owner: `OWNER-REVIEW.md`). **Size:** M (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p29-live-probes-<timestamp>`.
 **Pull request title:** `Engineering P29: Live probes: your own connection`.
 
 ## Goal
@@ -55,6 +55,34 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Done when
 
 - All tests pass; on the real server the probes work, or the Model fallback of R25 is chosen and recorded.
+
+## Where it stands (2026-12-16)
+
+Built, all in one pull request:
+
+- Step 1: `src/engineering/dns-message.js`, tested against real messages
+  captured from the root servers down (`tests/fixtures/engineering/net/dns-captures.json`).
+- Step 2: the resolver and `/lab/net/dns` (Server-Sent Events), with
+  validation, private-range refusal, rate limits, a cap on lookups at once,
+  timeouts and query limits; `/lab/net/ping` and `/lab/net/panel`.
+- Step 3: `src/engineering/tls-hello.js`, tested with the real hellos of
+  Chromium, Firefox and WebKit; the reader's server finishes the handshake itself.
+- Step 4: `deploy/lab-net/Caddyfile`, `setup.sh` (with automatic rollback)
+  and `rollback.sh`; the Caddyfile was run for real in Caddy built with
+  caddy-l4 (`scripts/engineering/caddy-l4-check.mjs`, weekly in CI).
+- Step 5: the `*.probe` names in the same Caddyfile (Cloudflare DNS
+  challenge; the owner makes the token).
+- Step 6: `Timing-Allow-Origin` and CORS for the site and the app's origin;
+  the panel's data; "What if…" (`engines/wire/core/whatif.ts`) on the
+  learner's own timings.
+- Step 7: `engines/wire/live.ts` measures from the app's window and labels it (R34).
+- The **Engineering live probes** workflow runs it all against the real
+  internet and real browsers every week.
+
+Waiting for the owner: the two DNS records, the Cloudflare token and the one
+command on the server (`OWNER-REVIEW.md`). Until then the panel reports
+`hello` as `model` and `fresh` as `off`, and lane A's lessons use the Model
+replay for those parts (HANDOFF.md §4, ask 1).
 
 ## Out of scope
 
