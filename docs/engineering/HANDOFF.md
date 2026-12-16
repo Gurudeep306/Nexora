@@ -1,0 +1,135 @@
+# Nexora Engineering — the work split between agents
+
+**Every agent session working on Nexora Engineering reads this file first, after `README.md`.**
+It splits the remaining phases into lanes so that two agents never take the same work, says the order each
+lane follows, and lets each lane keep working and shipping without waiting for the owner.
+
+Written 2026-12-16 at the owner's request. Lane C is reserved for a third agent the owner will add later.
+
+## 1. Owner decisions for these lanes (2026-12-16)
+
+These replace the matching rules in `phases/README.md` and phase files **for work done under this file**:
+
+1. **Agents merge their own pull requests.** When a phase (or a part of one) is done and every check and all
+   CI pass, the agent squash-merges its pull request, waits for the "Deploy site" workflow, and checks the
+   change on https://nexoraguru.in. If the deploy fails or the live site breaks, it opens and merges a revert
+   pull request at once and writes what happened in `OWNER-REVIEW.md`.
+2. **Approvals become reviews after the fact.** The owner approved the lesson bar (02-01) on 2026-12-11.
+   A lesson that passes every gate in `LESSON-SPEC.md` §8 is published (no `draft: true`). Module outlines,
+   new designs and new views are built and shipped when they follow `PRESENTATION.md`, `VISUALS.md` and the
+   approved prototype (P28). Each such item is listed in `OWNER-REVIEW.md` for the owner to review later;
+   changes the owner asks for come back as new work in the right lane.
+3. **Owner-only steps never block a lane.** Server, DNS, account, phone and money steps are written click by
+   click into `OWNER-REVIEW.md` ("Waiting for you"). The agent builds everything else, with the plan's
+   fallback where one exists (for example the Model replay until the live probes run), marks the phase
+   **done (… waits for the owner)** as earlier phases did, and moves on. A phase marked that way counts as
+   done for every phase that depends on it.
+4. **Overruns don't stop work.** Past 1.5× a phase's size estimate (`PREMORTEM.md` F1), the agent writes a
+   line in `OWNER-REVIEW.md` (what took longer and why) and continues; it splits the phase into smaller pull
+   requests if that helps.
+5. **The second-reviewer reviews** (`LESSON-SPEC.md` §8, "another model family") are run with any free model
+   allowed by Admin → AI models when one is available; when none is, the agent runs the review checklist
+   itself, says so in the pull request, and lists the lesson in `OWNER-REVIEW.md`.
+
+Everything else stays: `AGENTS.md`, the quality gates, curriculum order for lessons, free and licensed
+parts only, no copied material, never committing to `main`, never skipping a test.
+
+## 2. The lanes
+
+### Lane A: the lessons (content, in curriculum order)
+
+Lane A writes every lesson, module outline, lab, placement check, module check and detective case, one
+module after another. Do the next item whose dependencies are done; never skip ahead in this list.
+
+| Order | Phase | Notes |
+|---|---|---|
+| A1 | **P12** step 5: finish **02-02** | Continue the open pull request [Gurudeep306/Nexora#406](https://github.com/Gurudeep306/Nexora/pull/406) (check out its branch; do not open a second one). |
+| A2 | P12: **02-03** | |
+| A3 | P12: **00-01** | Use the Model replay for the live DNS/TLS steps until P29's live probes run; then switch (lane B tells you in the Asks table). |
+| A4 | P12: close the phase | 00-00 out of draft once it passes every gate; run the outstanding second reviews (§1.5); mark P12 done. |
+| A5 | **P42** Module 15, start from zero | Studied first by learners. |
+| A6 | **P13** Module 2 (the rest) | |
+| A7 | **P14** Modules 0 and 1 | Needs P29 (lane B); "done (waits for the owner)" counts. |
+| A8 | **P15** Modules 3, 4 and 5 | |
+| A9 | **P18** Module 6 | |
+| A10 | **P20** Modules 7 and 11: speed and scale, **system design** | Uses the simulator (P19) and the Design Studio (P43), both done. |
+| A11 | **P45** Module 16: distributed systems | |
+| A12 | **P21** Module 8 → **P23** Module 9 → **P24** Module 10 → **P25** Module 12 → **P26** Module 13 → **P32** Module 14 | In this order. |
+
+### Lane B: the platform and features (engines, site, tools)
+
+Lane B builds everything that is not lesson content, and serves lane A's requests (§4). Take the first item
+in this list whose dependencies are done; if it is blocked, take the next one; come back when it unblocks.
+
+| Order | Phase | Depends on |
+|---|---|---|
+| B1 | **P29** Live probes | P05 (done); S11's server steps go to `OWNER-REVIEW.md` |
+| B2 | **P30** The hub, module pages, interview practice | P08, P28, P29 |
+| B3 | **P37** Discovery and mistakes | P08, P30 |
+| B4 | **P39** Launch readiness | P29, P30 (Cloudflare Pages steps go to `OWNER-REVIEW.md`) |
+| B5 | **P33** Seeded variants and the daily incident | P08, P12 (lane A) |
+| B6 | **P27** Teach it back, the Proof page, Study together | P12 (lane A) |
+| B7 | **P36** Replayable proof and readiness by role | P27, P33 |
+| B8 | **P35** The classroom | P27, P33 |
+| B9 | **P38** X-ray any website | P29, P37 |
+| B10 | **P41** Your next best step | P15 (lane A), P33 |
+| B11 | **P34** The interview simulator | P09, P20 (lane A), P33 |
+
+**When every remaining lane B item is blocked:** work through the Asks table (§4); if it is empty, improve
+what lane B already shipped without changing its contracts: failing or missing tests, the differential
+suites, speed budgets, accessibility (axe 0), phone width and dark theme, in that order, one small pull
+request at a time.
+
+### Lane C: reserved
+
+For the third agent, later. Until the owner assigns it, no agent takes work marked for lane C.
+
+## 3. Who owns which files
+
+- **Lane A** owns lesson and module content: `docs/engineering/modules/`, `docs/engineering/lessons/`, the
+  lesson files under `content/engineering/` (lessons, labs, placement and module checks, detective cases,
+  the shop's versions), and each lesson's entries in `content/engineering/coverage.json`.
+- **Lane B** owns the engines, views, player, site pages and server code for Engineering (under
+  `client/src/engineering/`, `client/src/pages/engineering/`, `src/` and `scripts/engineering/`, except
+  lesson content).
+- **A change across the line** goes through the Asks table (§4). Exception: a lesson may add its own scene
+  data, glossary terms or fixtures that an engine already supports.
+- **Shared files** both lanes edit: `phases/README.md` (status table), `RISKS.md`, `OWNER-REVIEW.md` and the
+  Asks table here. Edit only your own rows; before merging, update your branch from `main` and keep both
+  lanes' rows when resolving conflicts.
+
+## 4. Asks between lanes
+
+Lane A writes a row when a lesson needs something from an engine, view or the site; lane B writes one when a
+feature needs content. The other lane takes open asks before starting its next phase, and marks them done
+with the pull request link.
+
+| # | From → to | What is needed, and for which lesson or phase | Status |
+|---|---|---|---|
+| 1 | B → A | When P29's live probes run on the server, lesson 00-01 switches from the Model replay to them | open (after B1) |
+
+## 5. How every session works (both lanes)
+
+1. **Start:** read `AGENTS.md`, `docs/engineering/README.md`, this file and `phases/README.md`. You are the
+   lane named in the owner's message.
+2. **Resume before starting anything new:** list the open pull requests
+   (`gh api "repos/Gurudeep306/Nexora/pulls?state=open&per_page=100" --jq '.[] | "#\(.number) \(.head.ref) \(.title)"'`).
+   If one is your lane's, check out its branch and continue it. Otherwise take your lane's next item (§2)
+   and claim it as `phases/README.md` says (a draft pull request within minutes, marking it in progress).
+3. **Build** exactly as the phase file says, against `CONTRACTS.md`, with every check the phase lists:
+   `npm test`, `cd client && npx tsc -b && npx oxlint src && npx vite build`,
+   `node scripts/engineering/check-plan.mjs`, `node scripts/engineering/check.mjs` for lessons, and the
+   site crawl after page changes.
+4. **Ship in pieces:** a phase may take several pull requests; each one leaves CI green and the site
+   working. Commit and push often, so a session that ends (or a usage limit) loses nothing; keep the phase
+   file's "Where it stands" section current so the next session can resume.
+5. **Merge and check live** (§1.1). Update the status table and the phase file in the same pull request.
+6. **Then continue** with the next item. Do not stop to ask the owner; record anything that needs them in
+   `OWNER-REVIEW.md` (§1).
+7. **If the plan is wrong or incomplete:** write the finding into `RISKS.md`, change the plan files (with
+   `check-plan.mjs` passing) in the same lane's pull request, then continue.
+
+## 6. What the owner says to start each agent
+
+> You are **Lane A** (or **Lane B**) of Nexora Engineering. Read `docs/engineering/HANDOFF.md` and follow it
+> exactly, without asking me anything. Keep going item after item.
