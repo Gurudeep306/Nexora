@@ -8474,7 +8474,7 @@
     2460,
     2534
    ],
-   "lessons": 1,
+   "lessons": 2,
    "written": 1,
    "size": {
     "w": 4636,
@@ -8586,6 +8586,12 @@
        "id": "02-01",
        "title": "Why does refreshing a payment page warn you?",
        "href": "/courses/engineering/02-01-refresh-warning",
+       "minutes": 25
+      },
+      {
+       "id": "02-02",
+       "title": "What is actually inside a request and a response?",
+       "href": "/courses/engineering/02-02-inside-a-request",
        "minutes": 25
       }
      ],

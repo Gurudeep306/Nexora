@@ -17,8 +17,10 @@ Lessons, outlines, designs and views shipped under `HANDOFF.md` §1.2.
 
 | Date | Lane | What (with link) | What to look at |
 |---|---|---|---|
+| 2026-12-16 | A | Lesson 02-02 "What is actually inside a request and a response?" ([#406](https://github.com/Gurudeep306/Nexora/pull/406), https://nexoraguru.in/engineering/02-02-inside-a-request) | Try "Send your own" under the stage (delete Host, type `get`, change the version); the Hindi Content-Length prediction; the AI check (a free model's real answer, Content-Length 31 for 78 bytes) |
 
 ## Notes (overruns, reverts, reviews run without a second model)
 
 | Date | Lane | Note |
 |---|---|---|
+| 2026-12-16 | A | 02-02: the second-reviewer review (`LESSON-SPEC.md` §8) ran without a second model (none reachable from the agent's session). The agent checked every claim against RFC 9110, 9112 and 9113 itself; one sentence changed (408 is the shop's answer; §6.3 itself only says to treat the message as incomplete and close the connection). Worth a look when you try the lesson. |

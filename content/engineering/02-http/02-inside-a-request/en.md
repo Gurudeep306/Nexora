@@ -262,8 +262,10 @@ vowel sign ा are characters of their own), and is 21 bytes.
 So a program that sets Content-Length from a string's length in characters
 is right for English and wrong for Hindi. If the number is too small, the
 server stops reading early and the rest of the content is left over. If it
-is too large, the server waits for bytes that never come, then gives up with
-408 Request Timeout (RFC 9112, §6.3). You can try both in **Send your own**.
+is too large, the server waits for bytes that never come; when it gives up,
+it must treat the message as incomplete and close the connection (RFC 9112,
+§6.3). The shop's server first answers 408 Request Timeout. You can try both
+in **Send your own**.
 
 @@ break-1
 ### Break it: JSON labelled as a form

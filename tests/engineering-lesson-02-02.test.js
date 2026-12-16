@@ -25,7 +25,7 @@ const src = (rel) => import(pathToFileURL(path.join(ROOT, rel)).href);
 test('02-02 uses the shop\'s own files, unchanged', () => {
   const lesson = JSON.parse(read(DIR, 'lesson.json'));
   for (const f of [...lesson.code, ...lesson.support]) assert.equal(read(DIR, f), read(SHOP, path.basename(f)), `${f} is the shop's ${path.basename(f)}`);
-  assert.equal(lesson.draft, true, 'a draft until the owner approves it');
+  assert.equal(lesson.draft, undefined, 'published: it passed every gate (HANDOFF.md §1.2)');
 });
 
 let mods;
