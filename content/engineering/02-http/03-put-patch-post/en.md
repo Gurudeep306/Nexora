@@ -49,7 +49,7 @@ sending". A [resource](#glossary-resource) is whatever a URL names, here
 the saved address `/addresses/1`. The server stores the content as the new
 state of that resource, replacing the old one (RFC 9110, §9.3.4). So the
 page sent the whole address, and the stored address became exactly that
-whole address. Line 21 does it: it stores the request's content under the
+whole address. Line 27 does it: it stores the request's content under the
 id, and nothing of the old address survives unless the request carried it.
 If nothing was stored at that URL before, PUT creates it, and the answer is
 201 Created instead of 200 OK.
@@ -93,69 +93,80 @@ Builds the page from every saved address and sends it.
 @@ line server-addresses.js:11
 Ends the GET handler.
 @@ line server-addresses.js:13
-Registers a handler for **POST** requests to the collection `/addresses`.
+Registers a handler for **GET** requests to one address, such as
+`/addresses/1`: the address book page links each address here.
 @@ line server-addresses.js:14
-Saves the content as a new address. The store gives it the next id.
+Looks the address up by the id in the URL.
 @@ line server-addresses.js:15
+An id with no address gets 404.
+@@ line server-addresses.js:16
+Answers with the stored address as JSON.
+@@ line server-addresses.js:17
+Ends the GET handler.
+@@ line server-addresses.js:19
+Registers a handler for **POST** requests to the collection `/addresses`.
+@@ line server-addresses.js:20
+Saves the content as a new address. The store gives it the next id.
+@@ line server-addresses.js:21
 Answers **201 Created**, with a Location field naming the new address, and
 the address itself as JSON.
-@@ line server-addresses.js:16
+@@ line server-addresses.js:22
 Ends the POST handler.
-@@ line server-addresses.js:18
+@@ line server-addresses.js:24
 Registers a handler for **PUT** requests to one address, such as
 `/addresses/1`. `:id` takes whatever stands in that place.
-@@ line server-addresses.js:19
+@@ line server-addresses.js:25
 The id from the URL.
-@@ line server-addresses.js:20
+@@ line server-addresses.js:26
 Notes whether something was stored at that id before.
-@@ line server-addresses.js:21
+@@ line server-addresses.js:27
 Stores the request's content, and only that, as the address with this id.
 Whatever the old address had and the content doesn't is gone.
-@@ line server-addresses.js:22
+@@ line server-addresses.js:28
 Answers 200 if it replaced an address, 201 if it created one, with the
 stored address.
-@@ line server-addresses.js:23
+@@ line server-addresses.js:29
 Ends the PUT handler.
-@@ line server-addresses.js:25
+@@ line server-addresses.js:31
 Registers a handler for **PATCH** requests to one address.
-@@ line server-addresses.js:26
+@@ line server-addresses.js:32
 Reads the Content-Type's format name, without parameters, in lower case.
-@@ line server-addresses.js:27
+@@ line server-addresses.js:33
 Any format other than a JSON merge patch is refused with 415, and the
 Accept-Patch field names the format the shop does read.
-@@ line server-addresses.js:28
+@@ line server-addresses.js:34
 Looks up the address to change.
-@@ line server-addresses.js:29
+@@ line server-addresses.js:35
 A patch needs something to change: an unknown id gets 404.
-@@ line server-addresses.js:30
+@@ line server-addresses.js:36
 Reads the content as JSON. It gives nothing back if the content is not a
 JSON object.
-@@ line server-addresses.js:31
+@@ line server-addresses.js:37
 Anything that is not a JSON object is refused with 400.
-@@ line server-addresses.js:32
+@@ line server-addresses.js:38
 Applies the patch to the stored address: fields in the patch are set, a
 field set to `null` is removed, and every other field is kept. The id
 always stays the address's own.
-@@ line server-addresses.js:33
+@@ line server-addresses.js:39
 Stores the changed address under its id.
-@@ line server-addresses.js:34
+@@ line server-addresses.js:40
 Answers with the changed address.
-@@ line server-addresses.js:35
+@@ line server-addresses.js:41
 Ends the PATCH handler.
-@@ line server-addresses.js:37
+@@ line server-addresses.js:43
 Registers a handler for **PATCH** requests to `/credit`, in the shop's own
 patch format: `{"add": 50}` means "add ₹50".
-@@ line server-addresses.js:38
-Reads the current credit, or starts from ₹0.
-@@ line server-addresses.js:39
-Adds the amount the request names to whatever the credit is now.
-@@ line server-addresses.js:40
-Stores the new credit.
-@@ line server-addresses.js:41
-Answers with the new credit.
-@@ line server-addresses.js:42
-Ends the credit handler.
 @@ line server-addresses.js:44
+Reads the current credit, or starts from ₹0.
+@@ line server-addresses.js:45
+Adds the amount the request names to whatever the credit is now.
+@@ line server-addresses.js:46
+Stores the new credit.
+@@ line server-addresses.js:47
+Answers with the new credit.
+@@ line server-addresses.js:48
+Ends the credit handler.
+@@ line server-addresses.js:50
 Makes the app available to the course's Sandbox, which runs it.
 
 @@ explain-patch
@@ -293,8 +304,8 @@ applied.
 @@ explain-credit
 ### Same method, different promise
 
-₹100. The method was PATCH both times, and the effect doubled. Read lines 38
-to 40: the handler takes the credit as it is *now* and adds to it. Applied
+₹100. The method was PATCH both times, and the effect doubled. Read lines 44
+to 46: the handler takes the credit as it is *now* and adds to it. Applied
 twice, it adds twice.
 
 Compare the merge patch `{"pin":"411038"}`: it says what the pin code must
@@ -339,7 +350,7 @@ address is what POST to `/addresses` does.
 
 This is what happened to the customer, step by step.
 
-Line 21 stores the content and nothing else: `{"pin":"411038"}` plus the id.
+Line 27 stores the content and nothing else: `{"pin":"411038"}` plus the id.
 The answer is 200 OK, because the server did what PUT asked: "make the
 address exactly this". The address book page at the end shows the result:
 only the pin code.

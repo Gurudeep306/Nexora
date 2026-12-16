@@ -63,7 +63,7 @@ test('02-03: the incident and the three ways', async () => {
   const incident = await play('incident');
   assert.deepEqual(stored(incident, 'addresses', '1'), { pin: '411038', id: '1' }, 'PUT with only the pin code leaves only the pin code');
   assert.equal(of(incident, 'http.receive').at(-2).data.status, 200, 'and the answer is 200 OK');
-  assert.match(page(incident), /<li id="address-1">411038<\/li>/, 'the address book shows only the pin code');
+  assert.match(page(incident), /<a id="address-1" href="\/addresses\/1">411038<\/a>/, 'the address book shows only the pin code');
 
   const three = await play('threeWays');
   const sent = of(three, 'http.send').filter((e) => e.data.method !== 'GET');

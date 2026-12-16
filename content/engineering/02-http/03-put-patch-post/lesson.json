@@ -38,19 +38,19 @@
       "worked": true,
       "slice": {
         "file": "code/server-addresses.js",
-        "from": 13,
-        "to": 23,
+        "from": 19,
+        "to": 29,
         "links": {
-          "13": "postRoute",
-          "14": "create",
-          "15": "create",
-          "16": "create",
-          "18": "putRoute",
-          "19": "putRoute",
-          "20": "replace",
-          "21": "replace",
-          "22": "replace",
-          "23": "replace"
+          "19": "postRoute",
+          "20": "create",
+          "21": "create",
+          "22": "create",
+          "24": "putRoute",
+          "25": "putRoute",
+          "26": "replace",
+          "27": "replace",
+          "28": "replace",
+          "29": "replace"
         }
       }
     },
@@ -61,20 +61,20 @@
       "worked": true,
       "slice": {
         "file": "code/server-addresses.js",
-        "from": 25,
-        "to": 35,
+        "from": 31,
+        "to": 41,
         "links": {
-          "25": "patchRoute",
-          "26": "typeCheck",
-          "27": "typeCheck",
-          "28": "find",
-          "29": "find",
-          "30": "readPatch",
-          "31": "readPatch",
-          "32": "merge",
-          "33": "addressesStore",
-          "34": "patchReply",
-          "35": "patchReply"
+          "31": "patchRoute",
+          "32": "typeCheck",
+          "33": "typeCheck",
+          "34": "find",
+          "35": "find",
+          "36": "readPatch",
+          "37": "readPatch",
+          "38": "merge",
+          "39": "addressesStore",
+          "40": "patchReply",
+          "41": "patchReply"
         }
       }
     },
@@ -119,15 +119,15 @@
       "scene": "creditAll",
       "slice": {
         "file": "code/server-addresses.js",
-        "from": 37,
-        "to": 42,
+        "from": 43,
+        "to": 48,
         "links": {
-          "37": "creditRoute",
-          "38": "creditStore",
-          "39": "creditStore",
-          "40": "creditStore",
-          "41": "creditRoute",
-          "42": "creditRoute"
+          "43": "creditRoute",
+          "44": "creditStore",
+          "45": "creditStore",
+          "46": "creditStore",
+          "47": "creditRoute",
+          "48": "creditRoute"
         }
       }
     },
@@ -149,15 +149,15 @@
       "scene": "incident",
       "slice": {
         "file": "code/server-addresses.js",
-        "from": 18,
-        "to": 23,
+        "from": 24,
+        "to": 29,
         "links": {
-          "18": "putRoute",
-          "19": "putRoute",
-          "20": "replace",
-          "21": "addressesStore",
-          "22": "putReply",
-          "23": "putReply"
+          "24": "putRoute",
+          "25": "putRoute",
+          "26": "replace",
+          "27": "addressesStore",
+          "28": "putReply",
+          "29": "putReply"
         }
       }
     },
@@ -167,20 +167,20 @@
       "scene": "fixed",
       "slice": {
         "file": "code/server-addresses.js",
-        "from": 25,
-        "to": 35,
+        "from": 31,
+        "to": 41,
         "links": {
-          "25": "patchRoute",
-          "26": "typeCheck",
-          "27": "typeCheck",
-          "28": "find",
-          "29": "find",
-          "30": "readPatch",
-          "31": "readPatch",
-          "32": "merge",
-          "33": "addressesStore",
-          "34": "patchReply",
-          "35": "patchReply"
+          "31": "patchRoute",
+          "32": "typeCheck",
+          "33": "typeCheck",
+          "34": "find",
+          "35": "find",
+          "36": "readPatch",
+          "37": "readPatch",
+          "38": "merge",
+          "39": "addressesStore",
+          "40": "patchReply",
+          "41": "patchReply"
         }
       }
     },

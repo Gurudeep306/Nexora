@@ -10,6 +10,6 @@ const line = (address) =>
 export const account = {
   page: ({ addresses }) =>
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Your addresses</title></head><body><h1>Your addresses</h1>${
-      addresses.length ? `<ol id="addresses">${addresses.map((a) => `<li id="address-${esc(a.id)}">${line(a) || '(empty)'}</li>`).join('')}</ol>` : '<p id="addresses">No saved addresses.</p>'
+      addresses.length ? `<ol id="addresses">${addresses.map((a) => `<li><a id="address-${esc(a.id)}" href="/addresses/${esc(a.id)}">${line(a) || '(empty)'}</a></li>`).join('')}</ol>` : '<p id="addresses">No saved addresses.</p>'
     }<p class="note">A teaching shop: no money moves and nothing is sent.</p></body></html>`,
 }

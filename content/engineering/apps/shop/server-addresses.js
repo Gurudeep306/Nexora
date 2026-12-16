@@ -10,6 +10,12 @@ app.get('/account', (req, res) => {
   res.send(account.page({ addresses: addresses.list() }))
 })
 
+app.get('/addresses/:id', (req, res) => {
+  const address = addresses.get(req.params.id)
+  if (!address) return res.status(404).send('There is no such address.')
+  res.json(address)
+})
+
 app.post('/addresses', (req, res) => {
   const address = addresses.insert(req.body)
   res.status(201).header('Location', `/addresses/${address.id}`).json(address)
