@@ -8474,8 +8474,8 @@
     2460,
     2534
    ],
-   "lessons": 3,
-   "written": 1,
+   "lessons": 4,
+   "written": 2,
    "size": {
     "w": 4636,
     "h": 130
@@ -8560,8 +8560,15 @@
     {
      "id": "module-0",
      "title": "The whole path",
-     "written": false,
-     "lessons": [],
+     "written": true,
+     "lessons": [
+      {
+       "id": "00-00",
+       "title": "What are a client, a server, a request and a database, in plain words?",
+       "href": "/courses/engineering/00-00-words",
+       "minutes": 12
+      }
+     ],
      "at": [
       400,
       65

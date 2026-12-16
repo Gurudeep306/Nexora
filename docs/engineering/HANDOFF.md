@@ -109,6 +109,7 @@ with the pull request link.
 | 1 | B → A | When P29's live probes run on the server, lesson 00-01 switches from the Model replay to them | open (after B1) |
 | 2 | A → B | Lesson player: a scene that shows **two worlds** side by side (`views/time/TwoWorlds.tsx`) and the **knobs** (`lesson.json` `knobs`, `views/knobs/`), as `modules/02.md` planned for 02-03 (the three methods side by side; repeat count and the lost answer). 02-03 ships with one scene per step meanwhile and adopts them when they exist | open |
 | 3 | A → B | Server view: show what a store **holds** after each step (its rows), not only that it was used, so a lesson can point at the stored address (02-03) or order (02-02) on the stage. Meanwhile those lessons answer with the stored row and end on a page that lists it | open |
+| 4 | A → B | Lesson 00-01 (`RISKS.md` R52): P29 records the visit (`engines/wire`: `net.timing`, `dns.*`, What if as the Model), but nothing draws it in a lesson yet. Needed: (a) a **scene kind** in `lesson/scene.ts` that plays the learner's **own visit** through `live.ts` (`measure`, `lookup`), labelled Live, and a **Model replay** of the same hops when a number is missing or for "what if" (cached DNS answer, reused connection, round-trip time; `whatif.ts`), labelled Model; (b) the **Wire view** drawing `net.timing` as hops (DNS, TCP, TLS, waiting, download) with their milliseconds, and `dns.*` as the resolver's walk; (c) the key-events rig able to verify a Model scene (a Live one can't be replayed) | open |
 
 ## 5. How every session works (both lanes)
 
