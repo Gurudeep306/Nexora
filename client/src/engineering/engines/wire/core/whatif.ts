@@ -88,14 +88,14 @@ const withTotal = (p: Omit<Phases, 'total'>, rest: number): Phases => {
   return b
 }
 
-/** Round trips a download of `bytes` needs past the first window, as the window doubles (slow start, RFC 5681). */
+/** Round trips a download of `bytes` needs past the first round, as the congestion window doubles (slow start, RFC 5681). */
 export function extraDownloadRounds(bytes: number): number {
   let sent = INITIAL_WINDOW_BYTES
-  let window = INITIAL_WINDOW_BYTES
+  let cwnd = INITIAL_WINDOW_BYTES
   let rounds = 0
   while (sent < bytes && rounds < 64) {
-    window *= 2
-    sent += window
+    cwnd *= 2
+    sent += cwnd
     rounds++
   }
   return rounds
