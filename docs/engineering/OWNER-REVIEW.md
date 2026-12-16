@@ -17,6 +17,7 @@ Lessons, outlines, designs and views shipped under `HANDOFF.md` §1.2.
 
 | Date | Lane | What (with link) | What to look at |
 |---|---|---|---|
+| 2026-12-16 | A | Lesson 02-03 "PUT, PATCH or POST?" (https://nexoraguru.in/engineering/02-03-put-patch-post) | The incident (a PUT with only the pin code wipes the address); each method sent twice after a lost answer; the "add ₹50" PATCH; the AI check (a free model's merging PUT keeps the old landmark) |
 | 2026-12-16 | A | Lesson 02-02 "What is actually inside a request and a response?" ([#406](https://github.com/Gurudeep306/Nexora/pull/406), https://nexoraguru.in/engineering/02-02-inside-a-request) | Try "Send your own" under the stage (delete Host, type `get`, change the version); the Hindi Content-Length prediction; the AI check (a free model's real answer, Content-Length 31 for 78 bytes) |
 
 ## Notes (overruns, reverts, reviews run without a second model)

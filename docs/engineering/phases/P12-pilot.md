@@ -87,7 +87,8 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
   `HANDOFF.md` §1.2, after its own correctness and completeness review;
   Browser 1.3.0 adds the `raw` action and the HTTP/1.1 reader `core/h1.ts`,
   and the player's "send your own" editor; "As built" in `modules/02.md`).
-  Next: 02-03; 00-01's live DNS and TLS steps
+  02-03 is published too (2026-12-16; the shop's address book,
+  `server-addresses.js`; "As built" in `modules/02.md`). Next: 00-01; 00-01's live DNS and TLS steps
   need P29 (and spike S11), and until then it uses the Model replay.
 - **P29:** lesson 02-01 does not need the live probes (its real-browser step
   uses the lab server from P05). Lesson 00-01, in step 5, does.

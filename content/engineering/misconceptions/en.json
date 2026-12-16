@@ -15,5 +15,11 @@
   "length-counts-characters": "Content-Length counts the characters of the content.",
   "length-counts-the-value": "Content-Length counts only the values in the content, not the names or the punctuation.",
   "server-measures-the-length": "The sender cannot know Content-Length in advance; the server measures it.",
-  "request-is-binary": "An HTTP request is binary data, not lines of text, in every version of HTTP."
+  "request-is-binary": "An HTTP request is binary data, not lines of text, in every version of HTTP.",
+  "every-write-repeats-harm": "Every request that changes data does harm when it is sent twice, so no write may ever be repeated.",
+  "writes-are-always-once": "A server runs each change only once, even when the same request arrives twice.",
+  "patch-is-idempotent": "PATCH is idempotent, so sending the same PATCH twice can never change more than once.",
+  "put-means-update": "PUT means \"update the fields I send\", and fields left out are kept.",
+  "put-needs-every-field": "A server refuses a PUT that leaves out some of the resource's fields.",
+  "put-adds-a-copy": "PUT saves a new copy next to the old resource, as POST to a collection does."
 }

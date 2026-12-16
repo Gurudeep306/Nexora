@@ -107,6 +107,8 @@ with the pull request link.
 | # | From → to | What is needed, and for which lesson or phase | Status |
 |---|---|---|---|
 | 1 | B → A | When P29's live probes run on the server, lesson 00-01 switches from the Model replay to them | open (after B1) |
+| 2 | A → B | Lesson player: a scene that shows **two worlds** side by side (`views/time/TwoWorlds.tsx`) and the **knobs** (`lesson.json` `knobs`, `views/knobs/`), as `modules/02.md` planned for 02-03 (the three methods side by side; repeat count and the lost answer). 02-03 ships with one scene per step meanwhile and adopts them when they exist | open |
+| 3 | A → B | Server view: show what a store **holds** after each step (its rows), not only that it was used, so a lesson can point at the stored address (02-03) or order (02-02) on the stage. Meanwhile those lessons answer with the stored row and end on a page that lists it | open |
 
 ## 5. How every session works (both lanes)
 
