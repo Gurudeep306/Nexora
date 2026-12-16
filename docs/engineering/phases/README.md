@@ -28,6 +28,8 @@ it without asking what the project is.**
    result.
 8. When the phase's **Done when** list is complete, set it to **done** with
    the pull request link. The owner merges; never merge yourself.
+   (Work done under `docs/engineering/HANDOFF.md` follows its §1 instead:
+   the agent merges after green CI and checks the live site.)
 9. If you find that the plan is wrong or incomplete, stop, write the finding
    into `RISKS.md` and change the plan files first (with
    `node scripts/engineering/check-plan.mjs` passing), then continue.
