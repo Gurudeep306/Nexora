@@ -63,7 +63,7 @@ export interface EngineEvent {
 
 /** Everything needed to replay a run exactly. */
 export interface RunRecord {
-  engine: string            // 'sandbox' | 'browser' | 'db' | 'jsrun' | 'sim' | 'git' | 'map' | 'wire'
+  engine: string            // 'sandbox' | 'browser' | 'db' | 'jsrun' | 'sim' | 'git' | 'map' | 'wire' | 'machine'
   engineVersion: string     // semver of the engine (RISKS.md R22)
   seed: number
   inputs: unknown           // engine-specific: files, SQL script, design, recording name…

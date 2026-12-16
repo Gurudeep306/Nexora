@@ -48,7 +48,7 @@ export interface EngineEvent {
 }
 
 /** The engines a run can belong to. */
-export type EngineName = 'sandbox' | 'browser' | 'db' | 'jsrun' | 'sim' | 'git' | 'map' | 'wire'
+export type EngineName = 'sandbox' | 'browser' | 'db' | 'jsrun' | 'sim' | 'git' | 'map' | 'wire' | 'machine'
 
 /** Everything needed to replay a run exactly. */
 export interface RunRecord {
