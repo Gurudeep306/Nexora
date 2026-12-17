@@ -31,6 +31,8 @@ const { can } = require("../authz/permissions");
 const content = require("../authz/content");
 const { persistUpload } = require("../upload-store");
 const { isSetAvatar } = require("../avatar-set");
+// "Private profile" (Lane C3, src/routes/profile.js); loaded when first used.
+const hiddenFromViewer = (...args) => require("./profile").hiddenFromViewer(...args);
 const { getCatalog, byId: catalogById } = require("../problem-catalog");
 const { sharedCache } = require("../shared-cache");
 const inbox = require("../inbox");
@@ -1590,6 +1592,8 @@ function createSocialRouter(deps) {
       const viewer = me(req);
       const rel = await relation(viewer, row.username);
       const visible = await canSee(req, row.username, rel);
+      // A private profile shows others the basics only: never when they were last here.
+      const privateToViewer = await hiddenFromViewer({ get }, req, row.username);
       res.json({
         ok: true,
         profile: {
@@ -1604,7 +1608,7 @@ function createSocialRouter(deps) {
           // Staff only: the job title the owner gave them (Admin → Staff access).
           team_title: (row.role && row.role !== "member") || row.team_title ? row.team_title || null : null,
           created_at: row.created_at,
-          last_seen: visible ? row.last_seen : null,
+          last_seen: visible && !privateToViewer ? row.last_seen : null,
           cover: row.cover || "plain",
           accent: row.accent || "brand",
           location: row.location || "",
@@ -1627,7 +1631,8 @@ function createSocialRouter(deps) {
       if (!NAME_RE.test(name)) return res.status(404).json({ ok: false, error: "User not found" });
       const user = await get("SELECT username, xp_override, solved_override FROM users WHERE username = ?", [name]);
       if (!user) return res.status(404).json({ ok: false, error: "User not found" });
-      if (!(await canSee(req, user.username))) return res.json({ ok: true, locked: true });
+      // Followers-only to a stranger, or a "Private profile" (src/routes/profile.js): the locked answer.
+      if (!(await canSee(req, user.username)) || (await hiddenFromViewer({ get }, req, user.username))) return res.json({ ok: true, locked: true });
       const u = user.username;
       const since = new Date(Date.now() - 371 * DAY).toISOString().slice(0, 10);
       // This user's progress is read ONCE (by index) and joined with the
