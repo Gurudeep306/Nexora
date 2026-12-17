@@ -42,6 +42,7 @@ const {
   requireSelfOrAdmin,
 } = require("./middleware/auth");
 const { createAuthRouter } = require("./routes/auth");
+const { createPasskeysRouter } = require("./routes/passkeys");
 const { appTarget, makePass, takePass, appSigninUrl } = require("./app-handoff");
 const { createLearningRouter } = require("./routes/learning");
 const { createLearnRouter } = require("./routes/learn");
@@ -5542,6 +5543,8 @@ app.use(
     calcStreak,
   }),
 );
+// Passkeys (src/routes/passkeys.js): sign in with a fingerprint, face or device PIN.
+app.use(createPasskeysRouter({ get, all, run, getSessionUser, persistSessionUser, requireAuthenticatedUser }));
 
 /* ── Owner / admin system: /api/admin/*, /api/site/*, /api/reports ── */
 // Filled in once socket.io is up (below): presence, per-user pushes,
@@ -5568,8 +5571,19 @@ app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel
 app.use(require("./routes/saved").createSavedRouter());
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
+// Your own account: delete it (src/routes/me.js, src/account-delete.js).
+app.use(require("./routes/me").createMeRouter({ verifyPassword, realtime, isTrustedOrigin }));
 // Where each member left each lesson, on any device (src/routes/reading.js).
 app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
+/* ── Nexora Ink lanes (docs/redesign/LANES.md §6) ──────────────────────────────
+   Each lane mounts its new routers inside its own block, just above its "end"
+   line, so pull requests from different lanes never edit the same lines. */
+// Lane C1 routers:
+// (end of lane C1)
+// Lane C2 routers:
+// (end of lane C2)
+// Lane C3 routers:
+// (end of lane C3)
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.
