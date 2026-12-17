@@ -102,6 +102,19 @@ taste, so the agent must ask first. Each has a recommended answer.
 | A18 | The flip (phase 13): turn `ui_ink` on for everyone and delete the old look. This is asked again, separately, when everything is ready. | Ask at the end |
 | A19 | Any paid service: none is needed. The plan uses only free and open-source parts. If one ever seems needed, the agent stops and asks. | — |
 
+**Also ask, in the same phase-0 message, every question from these sections:**
+
+- `01-foundations.md` §15;
+- `02-shell.md` §28;
+- `03-learn.md`, its last section;
+- `04-practice-gate.md`, its last section;
+- `05-social-live-ai.md` §37;
+- `06-brand-account-admin.md` §0.1 (O1–O11) and its Q list.
+
+Group the questions by topic, give each one its recommended answer, and drop any that repeat A1–A19.
+Where the owner does not answer a question, use the default its plan file gives, and note that in
+`OWNER-REVIEW.md`.
+
 ---
 
 ## 5. What is not changing

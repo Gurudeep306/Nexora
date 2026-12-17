@@ -1619,3 +1619,206 @@ Arrowheads everywhere: solid triangle, 60°, 7px at 1.25px stroke, filled with t
 - **Data and API**: `learn/content/courses` (`courseOfTopic`, `isAiTopic`), `docs/ai-courses/` curriculum data.
 - **Build steps**: rewrite `AiCoursesPage.tsx`; restyle `learn/ui/AiWeb.tsx`; delete the second back button and eyebrow.
 - **Done when**: no underlined "Needs" on finished prerequisites; axe 0; light/dark/360.
+
+---
+
+## K. Nexora Engineering pages
+
+Code: `pages/engineering/` (home `EngineeringPage.tsx`, player `player/*`, studio `Studio.tsx` + `studio/`,
+design `design/DesignStudioPage.tsx`, gallery `gallery/*`, preview, prototype) and `client/src/engineering/`
+(engines, views, roles, studio). The plan files in `docs/engineering/` (`UX.md`, `VISUALS.md`,
+`LESSON-SPEC.md`) stay binding for behaviour; this section changes the **look** only. Update `UX.md`
+and `VISUALS.md` in the same pull request wherever a rule here changes what they say, and run
+`node scripts/engineering/check-plan.mjs`. Approved pictures in `tests/engineering-shots/` will change:
+re-approve them from the run's `engineering-pictures-<shard>` artifact after the owner looks.
+
+### K1. Engineering home (`/engineering`; T1, "coming soon" state)
+
+- **Job**: say what the course is, show every module, and open the published lesson.
+- **Today** (`d_engineering.png`): `ComingSoon` = h1, two lines and one outlined "Browse Courses" button; the top crumb reads "NexoraGuru"; 75% empty.
+- **Target layout**:
+  ```
+  Courses › Nexora Engineering                                        (top-bar crumb)
+  Nexora Engineering                                                  (h1)
+  How software works end to end, taught with live engines you drive.  (line)
+  [ Try the first lesson: Why does refreshing a payment page warn you? · 25 min ]   (the one primary)
+  Module 0  …                                    Planned
+  Module 2  HTTP and the browser                 1 lesson published
+     02-01  Why does refreshing a payment page warn you?   25 min   Published ✓/○
+  …
+  Get a note when Module 2 opens   (muted link; only when push is on)
+  PHONE: same, one column.
+  ```
+- **Parts**: `PageHeader`, `Button` primary, `ChapterFold` per module, `IndexRow`.
+- **Features**: module rows from `player/courseContent.ts`; lesson minutes from the lesson data (never typed); drafts show only to staff with the word "Draft".
+- **States**: nothing published (no primary; modules listed "Planned"); signed out (progress kept on this device, line "Your progress stays on this device until you sign in", existing rule R15).
+- **Motion**: none. **Accessibility**: as T1. **Data and API**: `GET /api/engineering/progress`.
+- **Build steps**: rewrite `ComingSoon` in `EngineeringPage.tsx`; fix the crumb label in the shell's route map to "Courses › Nexora Engineering".
+- **Done when**: crumb correct; one primary; axe 0; light/dark/360.
+
+### K2. Lesson player (`/engineering/:slug`, `player/LessonPlayer.tsx`; T4 Stage)
+
+- **Job**: a question, a live engine you drive, predictions, checks and a drill, in the one reader.
+- **Today** (`d_engineering_02-01-refresh-warning.png`, phone): TOC of 25 entries named by step type ("Explore 1, Explain 1, Predict 1…"); a "Your progress" slab under the TOC covered by the AI button; meta "about 25 minutes · Live · Model · Checked…"; placement check as a slab banner; stage = three nested slabs with a green "Live" chip and three controls; on phone progress and the module list come before the question.
+- **Target layout**:
+  ```
+  DESKTOP ≥1280 (ReaderFrame; the stage is sticky beside the text inside each section that uses it)
+  rail 264 │ column 560 (text)            │ stage 560, sticky top: topbar+16  │ (TOC folds to strip by default)
+           │ The question                 │ ┌ one surface --surface-1, r 8 ───┐
+           │ Predict: refresh after POST  │ │ Browser · Wire · Server · Code   │ ← segmented control on the top edge
+           │ …                            │ │ [ engine view, G9 system grammar ]│
+           │                              │ │ Running            Why?  Side by side │
+           │                              │ └──────────────────────────────────┘
+           │                              │ Ask about what the stage shows…  [field]
+  1024–1279: stage inline above each step that uses it.
+  PHONE: question first → stage inline, full width, view switch as a select, "Pin stage" keeps it at the top (max 45dvh) while steps scroll → progress only in the end block.
+  ```
+  Meta: "25 min · 4 predictions · 1 drill · Checked against its sources on 11 Dec 2026" — "Live" and "Model" become a muted state word on the stage ("Running" / "Replay") with a tooltip explaining it. Placement check = one line under the meta: "Know this module? Take the placement check · 8 min →".
+- **TOC by meaning**: entries name the idea ("The question", "What the browser sends", "Predict: refresh after POST", "Safe and idempotent", "Two fixes shops use", "Check", "Drill"); only Predict and Check keep a muted prefix. Under the TOC one text line "4 of 7 parts". Headings come from the lesson's own step titles (`headings()` in `LessonPlayer.tsx`): add a required `title` to each step in `LESSON-SPEC.md` and the lesson checker.
+- **Parts**: `ReaderFrame`, `StickyStage` (`components/learn-kit/StickyStage.tsx`: sticky within its section parent, The Pudding pattern — https://pudding.cool/process/scrollytelling-sticky/; never `100vh`, use `dvh`), `ToggleGroup` view switch, `EndBlock`.
+- **Predictions** (`PredictBox` in `player/parts.tsx`): a `CheckQuestion`-style block in the text: question, choices or a value field, **Lock in**; then the stage runs and the result line reads "You said 'resend'. It was 'warn first'." Locked state disables choices.
+- **Checks / AI check / Drill** (`CheckBox`, `AiCheckBox`, `DrillBox`): same block look as A8; the AI check shows its rubric points as a plain list with each quoted phrase in Newsreader italic is **not** used (italic serif emphasis is banned in headlines only; quotes in body are fine) — show quotes in `--font-read` regular inside “ ”.
+- **Ask about this** (`StageAsk.tsx`): one-line field under the stage ("Ask about what the stage shows…"); answers open in a right `Sheet` (400px) and never cover the stage; on phone a bottom sheet. Engine-record answers first, then Guru (existing rule).
+- **Go deeper** (`GoDeeper.tsx`): the E7 "Go deeper" fold.
+- **Features**: stage keys (`1`–`4` views, figure keys G0.5); `?step=` deep link (existing `pinStep`); stage voice actions (`stageVoice.ts`); Pop out the stage (G8); progress export/delete stay in ⋯ (`PrivacyPanel`).
+- **States**: engine loading (poster + "Starting the browser model…" after 200 ms); engine failed ("The stage couldn't start. Read on; the steps still make sense." + Retry — `Failed` in `LessonStage.tsx`); prediction locked; reduced motion (steps jump, packets don't fly, rates as numbers); draft (staff "Draft" in crumb); signed out (device store).
+- **Motion**: G5; view switch is a 150 ms cross-fade; reduced: instant.
+- **Accessibility**: stage is a `region` named "Stage: Browser view"; view switch is a radio group; predictions are fieldsets; results announced politely.
+- **Data and API**: existing `POST /api/engineering/lessons/:id/predictions|check|ai-check|drill|complete|deeper`, `POST /api/engineering/placement/:module`, `POST /api/engineering/ask`, `GET /api/engineering/me/export`, `DELETE /api/engineering/me`.
+- **Build steps**: 1. Port `LessonPlayer.tsx` onto `ReaderFrame` + `StickyStage`. 2. Delete `ProgressPanel` slab (progress in end block + TOC line). 3. Restyle `player/player.css` (748 lines) to tokens; remove the nested slabs and the green chip. 4. Restyle `engineering/views/views.css` and `views/grammar.ts` to the G9 system grammar (text-first boxes, 3px dots, Geist grid). 5. Run `node scripts/engineering/e2e/lesson-run.mjs` (all 4 shards) and `tests/engineering-*.test.js`.
+- **Done when**: lesson-run passes in light, dark, 360px and reduced motion with axe 0; new pictures approved by the owner.
+
+### K3. Lesson studio (`/engineering-studio`, `pages/engineering/Studio.tsx`; T7 Ledger, staff)
+
+- **Job**: the ledger of every lesson with its checks and health.
+- **Today** (`d_engineering-studio.png`): frosted slab around a table; the same lesson repeated three times with identical titles; boxed segmented control; two equal heavy buttons.
+- **Target layout**: header "Lesson studio" + one primary "Open lesson…" (a combobox) + ⋯ (View gallery, Staff preview, Design studio); underline tabs `Lessons · Health · Device errors` (`?tab=`); a plain `Table` on the page surface: Lesson · Status (Published / Draft / Fixture) · Verified (date) · Engines · Checks ("12 of 12 pass") · ⋯; group headings as section rows (Course, Test lessons, Broken on purpose). The broken fixture reads "Fails on purpose" and "12 of 12 failed as expected" in muted text. Detail (`/engineering-studio/:source/:lesson`) opens as T5: play the lesson left, `en.md` editor with preview right (`resizable.tsx`, layout remembered), findings list under.
+- **Features**: sticky table header; `j`/`k`; row context menu (Open, Open in studio, Copy link); Health tab shows the weekly report as a table; Device errors tab is a table with filter.
+- **States**: permission denied; health report missing ("The weekly report hasn't arrived. It needs the ENG_HEALTH_TOKEN secret." — existing rule); loading; error + Retry.
+- **Data and API**: `GET /api/engineering/studio/check/:source/:id`, `GET /api/engineering/studio/health`.
+- **Build steps**: restyle `Studio.tsx`, replace `studio/studio.css`; keep `tests/engineering-studio.test.js` green.
+- **Done when**: no slab; titles disambiguated by group rows; axe 0.
+
+### K4. Design Studio (`/engineering-design`, `design/DesignStudioPage.tsx`; T5 Workbench)
+
+- **Job**: design a system from cited blocks, run it, review it, export it.
+- **Today** (`d_engineering-design.png`): "Start from" slab with a native "Choose File" input; a guide slab (Back/Next/Close); Name field; canvas in a slab in a slab; heavy labels with pictograms; the Dock covers the sixth box.
+- **Target layout**:
+  ```
+  DESKTOP (full bleed under the top bar)
+  ┌ top strip 44px: [Untitled design ✎]  New ▾  Open…  │  Run  Review  Export ▾  │  ⋯ ┐
+  ├ left palette 240 (folds) ┬ canvas (ELK layout, G9 system grammar, Geist grid) ┬ right sheet 360 ┤
+  │ Load balancer            │                                                    │ selected block: │
+  │ Cache                    │      [Visitors] ─── [Load balancer] ─── [Web ×3]   │ settings,       │
+  │ …(10 blocks; hover shows │                                                    │ cited numbers   │
+  │  its cited number)       │                                                    │ with sources    │
+  └──────────────────────────┴────────────────────────────────────────────────────┴─────────────────┘
+  PHONE: "Building a design is easiest on a laptop." once; canvas read-only with Run.
+  ```
+  The guide = `CoachPopover` (A14) attached to the part it explains ("1 of 8 · Next"), the eight steps of the method. "Open…" is a styled button over a hidden file input. Run in progress: strip shows "Running · 12 s · Stop". Review findings: a numbered list in the right sheet, each linking to its block.
+- **Parts**: `Button`, `DropdownMenu`, `Sheet` (docked, non-modal), `CoachPopover`, `Input` inline title; canvas via the existing ELK worker and Nexora Motion `system` kind.
+- **Features**: drag blocks from palette (and a keyboard alternative: Enter on a palette row adds it to the selected block's right); ⌘Z/⇧⌘Z undo/redo of canvas edits (`lib/undo.ts`); autosave to the device with "Saved on this device" text; Export ▾ (design document, Module 14 spec, PNG/SVG); `?design=` share links if designs are stored (they are local today; do not add a server store without the owner, §Y).
+- **States**: empty canvas ("Drag a block here, or start the guided design"); invalid file (inline under the strip: "This file isn't a NexoraGuru design."); run failed; review with no findings ("No findings. 15 rules checked.").
+- **Motion**: traffic dots per G5; sheet slides `--d-sheet` `--ease-sheet`; reduced: numbers instead of dots.
+- **Accessibility**: canvas nodes focusable with names ("Load balancer, round robin, 3 instances"); arrow keys move selection; the guide is skippable.
+- **Data and API**: client-only (`engineering/studio/*`, `content/engineering/studio/blocks.json`). After behaviour changes run `node scripts/engineering/studio-records.mjs`.
+- **Build steps**: restructure `DesignStudioPage.tsx` (1,123 lines) into `design/TopStrip.tsx`, `Palette.tsx`, `Inspector.tsx`, `Guide.ts`; replace `design.css`; remove pictograms from blocks (G6 `parts.tsx`).
+- **Done when**: no native file input visible; nothing covers the canvas; axe 0; light/dark/360.
+
+### K5. View gallery (`/engineering-gallery`, `gallery/EngineeringGalleryPage.tsx`; T5, staff)
+
+- **Job**: every engine view in every state, for review and owner approval.
+- **Today** (`d_engineering-gallery.png`): 12 boxed tabs in a row (`?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design|message`).
+- **Target layout** (Storybook shape): left list of sections → states (240px); canvas middle with a toolbar `Light · Dark · 360 px · Reduced motion`; right panel: the record's notes and the **approval control** ("Approved by owner on 11 Dec" or "Waiting for approval · Approve") — the page's one primary for the owner.
+- **Features**: `?section=&state=&mode=` in the URL (existing `section`, `mode`); keys `j`/`k` through states.
+- **States**: permission denied; approval failed (inline + Retry).
+- **Data and API**: existing gallery data; approval stays as the repo does it today (committed pictures) — the control links to the instructions if there is no server approval endpoint; do not invent one.
+- **Build steps**: rewrite the section nav as a side list; restyle `gallery.css`.
+- **Done when**: all 12 sections reachable from the side list; axe 0.
+
+### K6. Project map (`views/map/ProjectMapView.tsx`, gallery `?section=map`) and code design (`?section=design`)
+
+- File map in G9 `filemap` grammar: layer columns, 8px square bullets, mono file names, faint orthogonal imports, the selected file's imports/dependents in ink; "Impact: 7 files depend on cart.js" in the caption.
+- Code design view (`CodeDesignView.tsx`) and `SequenceView.tsx` in G9 `classes` / `sequence` grammar; design checks (`design/smells.ts`) listed under the figure as numbered findings, each linking to its card.
+- Public GitHub repo input (`GET /api/engineering/repo`): one field "github.com/owner/repo" + "Read"; states: reading, not public ("This repository isn't public."), too large (the existing limit message).
+- Build: restyle `views/map/map.css` and the design view CSS; run `tests/engineering-map*.test.js`, `tests/engineering-code-design-*.test.js`.
+
+### K7. Be the system (roles: `engineering/roles/*`, gallery `?section=roles`)
+
+- The learner plays the server, balancer, DNS or the database scheduler. Layout: the stage (G9 system) on top; under it a **response builder** (`ResponseBuilder.tsx`) as a plain form: status line select, headers as rows (name · value inputs), body editor (CodeMirror), **Respond** (primary); the waiting request shown as the message view (`views/message/`, labelled parts of an HTTP/1.1 exchange) in mono with Inter part labels.
+- States: waiting for you ("The browser is waiting for your answer · 12 s"), answered (result line in words), wrong (the browser's real reaction shown on the stage, plus "Why?").
+- Restyle `roles/roles.css`; keep `tests/engineering-roles.test.js` green.
+
+### K8. Preview and prototype pages (`/engineering-preview`, `/engineering-prototype`)
+
+Staff-only; same T3/T4 templates; the word "Staff preview" in the crumb. Restyle `prototype/prototype.css` (600 lines) to tokens; no separate look.
+
+---
+
+## X. Done when (whole file)
+
+Tick every box before calling the learning redesign finished.
+
+- [ ] Every part in §A–§K has its own pull request merged with green CI, in the §Z order.
+- [ ] `npm test` passes, including new tests: `tests/reading-position.test.js`, `tests/notes-parts.test.js`, `tests/highlights-tags.test.js` (or the extended highlights test), `tests/settings-focus.test.js`, `tests/nexora-motion-posters.test.js`, the per-frame state limits in `tests/nexora-motion.test.js`, the bullet-layout check in `tests/courses-tree.test.js`, and the figure contrast pairs in `tests/theme-contrast.test.js`.
+- [ ] Existing suites untouched in spirit and green: `tests/nexora-motion*.test.js`, `tests/viz-*.test.js`, `tests/dryrun-*.test.js`, `tests/engineering-*.test.js`, `tests/gate-notes*.test.js`, `tests/reader-*.test.js`, `tests/notes-bank.test.js`. No test skipped, disabled or deleted.
+- [ ] `cd client && npx tsc -b`, `npx oxlint src`, `npx vite build` pass; first-route JS ≤ 170 KB brotli; Shiki, React Flow, pdf.js and the figure engine load only where used.
+- [ ] `node scripts/site/crawl.cjs` (signed in as the owner): 0 page errors, 0 failed API calls, 0 axe violations, no sideways scroll, on every route in this file, in dark, light and at 360px.
+- [ ] `node scripts/engineering/e2e/lesson-run.mjs` all shards pass; new pictures approved.
+- [ ] `node scripts/gate/audit-render.mjs --solutions`, `npm run notes:check`, `npm run nexus:check`, `npm run courses:tree` (no diff after commit), `node scripts/languages/verify.mjs <topic>` for converted topics.
+- [ ] Screenshots retaken in **real light mode** (research/12 and 15 found every `l_*` capture was dark): fix the capture first (set the theme in storage and `data-theme` before load), then attach light, dark and 360px images of every page to its PR.
+- [ ] Keyboard-only pass on: Home, Courses Index and Map, a subject page, a notes lesson, a DSA lesson (including a figure, a check, Finish), a languages lab, the Engineering lesson.
+- [ ] Reduced motion: nothing moves except ≤120 ms fades; figures cut between steps.
+- [ ] Banned list (00 §4) clean on every page in this file: no gradients, glass, grain, glows, coloured icon tiles, rainbow per item, cards in cards, pill buttons, bounce, tracked capitals, mono eyebrows, flames, XP bars, badges, dials, padlocks, dashed outlines (except UML/ghost states inside figures), more than one primary per screen, floating buttons over content.
+- [ ] The pen moves only at the moment a lesson is earned (D20) in this area; the stop appears only for "you are here", "this step" and "done".
+- [ ] `AGENTS.md` updated in the same PRs where a rule changed: reader width (680px, no width setting), figure grammar (tones → states, fonts in figures), one reader frame, Courses opens on Index, skill pages are routes (no bloom), Explore's `syn`/`added` fields, the reading-position API.
+- [ ] `docs/ui/motion-library.md`, `client/src/learn/AUTHORING.md`, `docs/gate/notes-pipeline/README.md`, `docs/languages/README.md`, `docs/engineering/UX.md` and `VISUALS.md` updated to match.
+
+---
+
+## Y. Open questions for the owner
+
+Ask these in the first message of the build session. Defaults are given so work never stops.
+
+1. **Motion lab in production**: serve `/motion-lab` to staff on the live site so you can review figures on your phone? Default: yes, staff only.
+2. **Home "idea" preview**: keep a small still "Idea of the day" strip (three posters, plays only inside its lesson), or nothing? Default: nothing.
+3. **Discover / random picks** (`/api/today/picks`): remove from Home entirely, or move to Explore as one "Something new" line? Default: remove.
+4. **Explore "Most used"**: confirm the six — Courses, GATE past questions, Problems, Live rooms, Messages, Review.
+5. **Course map dragging**: positions are laid out at build time; remove box dragging? Default: remove.
+6. **Ranks tab**: a plain leaderboard table only (XP and level move to Profile, per D26). If "Rating" isn't in the leaderboard data yet, show Lessons and Questions until it is. OK?
+7. **Reader width setting**: remove Standard / Wide / Full and always use the 680px column (D17)? Default: remove.
+8. **Splitting long notes lessons** into parts of about 25 minutes (same lesson, same finish rule). OK to change the notes pipeline for this?
+9. **DSA subject description**: the current line ("The competitive-programming rift…") is jargon. Approve a replacement, for example "Data structures and algorithms, from arrays to graphs, with animations, proofs and problems in five languages."
+10. **On-device translation** (Chrome only, free, private) for Indian languages beyond English, Hinglish and Hindi: offer it, clearly labelled "Translated on your device"? Default: yes, hidden where unsupported.
+11. **Welcome focus choices**: GATE CSE, GATE DA, Placements and DSA, Learning computer science, Teaching. Add or remove any?
+12. **Design Studio designs**: stay on the device (today), or add saving to the account (a new server table)? Default: stay on the device.
+
+---
+
+## Z. Build order (one pull request each)
+
+| # | Branch | Contents | Depends on |
+|---|---|---|---|
+| 1 | `redesign/learn-kit` | §A1–A8, A14–A16 components + CSS (no page changes yet) | foundation tokens and kit |
+| 2 | `redesign/code-shiki` | A10 `CodeBlock`, Shiki worker, A11 `SyncedLangTabs`, `lib/langStore.ts` | 1, Nexora Ink Shiki theme |
+| 3 | `redesign/reading-position-api` | §E14 server table, routes, `tests/reading-position.test.js` | — |
+| 4 | `redesign/motion-grammar` | §G1, G5, G6 (tokens, choreo, Stage, motion.css, tones → states, FONT), test updates and state limits | foundation tokens |
+| 5 | `redesign/motion-figure` | §G2–G4, G10–G11 (`Figure`, scrubber, code panel, predict, Mirror Run slot); FramePlayer and VizPlayer through `Figure` | 4 |
+| 6 | `redesign/motion-posters` | §G7 posters script + test, G8 pop out | 5 |
+| 7 | `redesign/reader-frame` | §E1–E5, E7, E8, E10, E15, E17, E19, E20; both lesson pages on `ReaderFrame` | 1, 2, 3, 5 |
+| 8 | `redesign/reader-tools` | §E6 sidenotes authoring, E11 highlights + Notebook + server tags, E12 Listen, E13 translate, E18 print | 7 |
+| 9 | `redesign/notes-parts` | §E16 (pipeline + API + route + test) | 7 |
+| 10 | `redesign/learn-home` | §B1 | 1, 3 |
+| 11 | `redesign/learn-welcome` | §B2 (+ settings focus test) | 1 |
+| 12 | `redesign/learn-explore` | §B3 | 1 |
+| 13 | `redesign/courses-index` | §C1, C3, C4, C5 | 1 |
+| 14 | `redesign/courses-map` | §C2 (+ build-tree bullet layout and test), C6 | 13 |
+| 15 | `redesign/learn-subject` | §D0–D5, §F skill page | 1, 14 |
+| 16 | `redesign/dryrun-stage` | §H | 5 |
+| 17 | `redesign/languages` | §I1–I3 (reference topic `pl-loops`) | 2, 7 |
+| 18 | `redesign/ai-courses` | §J | 7 |
+| 19 | `redesign/engineering-reader` | §K1, K2 (+ re-approved pictures) | 5, 7 |
+| 20 | `redesign/engineering-staff` | §K3–K8 | 19 |
+| 21 | `redesign/motion-lab` | §G12, G13 | 5, 6 |
+
+After each merge: retake that page's light, dark and 360px screenshots, run the crawl, and tick its "Done when" list in the PR body.
