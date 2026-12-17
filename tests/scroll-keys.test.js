@@ -98,8 +98,11 @@ test('App uses the data router with ScrollRestoration, and every old route is st
 test('the old scroll-to-top effect is off under Ink only', () => {
   // Since 3.4 Ink draws its own frame: AppLayout hands over to InkShell, whose page changes
   // restore scroll (the router's ScrollRestoration); only the old body jumps to the top.
+  // The admin console has its own Ink frame (06 F0), which doesn't jump either.
   const layout = read('components/layout/AppLayout.tsx');
-  assert.match(layout, /if \(useInk\(\)\)\s*return \(\s*<AppErrorBoundary>\s*<Suspense fallback=\{null\}>\s*<InkShell \/>/);
+  assert.match(layout, /const ink = useInk\(\)/);
+  assert.match(layout, /if \(ink\)\s*return \(\s*<AppErrorBoundary>\s*<Suspense fallback=\{null\}>\{[^}]*\? <AdminFrame \/> : <InkShell \/>\}/);
+  assert.doesNotMatch(read('components/admin/console/ink/AdminFrame.tsx'), /window\.scrollTo\(\{ top: 0/);
   // The frame loads on demand, so members (old look until the flip) don't download it.
   assert.match(layout, /const InkShell = lazy\(\(\) => import\('@\/components\/shell\/InkShell'\)/);
   assert.match(layout, /window\.scrollTo\(\{ top: 0/);

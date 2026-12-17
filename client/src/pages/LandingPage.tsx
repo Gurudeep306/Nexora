@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, CalendarCheck, Check, Moon, RotateCcw, Sun, Timer, TrendingUp, X } from 'lucide-react'
@@ -7,10 +7,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { OAUTH_KEY, useAuth } from '@/context/AuthContext'
 import { useTheme } from '@/context/ThemeContext'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import '@/components/landing/landing.css'
 import '@/components/landing/home.css'
-import { cseItLine, cseItShort, daLine, gateQuestions, lessons, lessonsChapters, subjects } from '@/lib/siteCounts'
+import { FAQ } from '@/components/landing/faq'
+import { cseItShort, gateQuestions, lessons, lessonsChapters, subjects } from '@/lib/siteCounts'
 
 /*
  * The public landing page (owner's brief, 2026-12: simple, premium, true).
@@ -37,6 +39,7 @@ import { cseItLine, cseItShort, daLine, gateQuestions, lessons, lessonsChapters,
 const CTA = 'Start learning free'
 const YEAR = new Date().getFullYear()
 const SIGNUP = '/auth?mode=register'
+const LandingInk = lazy(() => import('@/pages/landing/LandingInk'))
 
 const NAV = [
   { href: '#tour', label: 'Inside' },
@@ -55,13 +58,6 @@ const POINTS: { icon: ReactNode; lead: string; text: string }[] = [
   { icon: <TrendingUp />, lead: 'Eleven levels.', text: 'XP and streaks, from Bit to ∞ Overflow.' },
 ]
 
-const FAQ: { q: string; a: string }[] = [
-  { q: 'Is NexoraGuru free?', a: 'Yes. Lessons, problems, the judge and the GATE papers cost nothing, and signing up needs no card.' },
-  { q: 'Who is it for?', a: 'Anyone learning computer science in India: first-years meeting pointers for the first time, final-years preparing for placements, GATE aspirants, and contest regulars who want to understand what they already use.' },
-  { q: 'How much of GATE CSE is here?', a: `${cseItLine}, each with a checked solution and its figures, plus notes, practice, timed tests and spaced review. GATE DA has ${daLine} too.` },
-  { q: 'Which languages can I code in?', a: 'The judge runs more than 30. Course solutions come in C++, Java, Python, JavaScript and C.' },
-  { q: 'Does it work on a phone?', a: 'Yes. Nothing to install; everything runs in the browser. Lessons, practice and GATE work on a phone. Longer code is kinder on a laptop.' },
-]
 
 
 /* ───────────────────────── header (Tailark hero header) ───────────────────────── */
@@ -478,6 +474,7 @@ export default function LandingPage() {
   // Signed-in people normally go straight to the app; "/?preview" shows them the public page.
   const [params] = useSearchParams()
   const preview = params.has('preview')
+  const ink = useInk()
 
   if (!loading && user && !preview) return <Navigate to="/hub" replace />
   // GitHub/Google callbacks land on "/": send them on to finish sign-in.
@@ -488,6 +485,12 @@ export default function LandingPage() {
     /* storage blocked */
   }
   if (!preview && (oauthPending || oauthReturn)) return <Navigate to="/auth" replace />
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <LandingInk />
+      </Suspense>
+    )
 
   return (
     <div className="lh min-h-dvh bg-bg-app text-text-primary">
