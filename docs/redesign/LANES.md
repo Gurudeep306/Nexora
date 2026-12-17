@@ -54,8 +54,8 @@ that change, so the other lane sees it.
 | Phase 2 | C1 | | |
 | Phase 3 | C1 | | |
 | S1, counts | C2 | in review | Gurudeep306/Nexora#420 |
-| S2, real bugs | C2 | in review (this pull request) | |
-| S3, sign-in server | C2 | | |
+| S2, real bugs | C2 | done | Gurudeep306/Nexora#422 |
+| S3, sign-in server | C2 | in review: S3a passwords (this pull request), S3b passkeys #424, S3c 503 maintenance #426; "stay signed in" next | |
 | S4, server APIs | C2 | | |
 | Phase 4 | C2 | waits for phase 3 | |
 | Phase 5 | C2 | | |
