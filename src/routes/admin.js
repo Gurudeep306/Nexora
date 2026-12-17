@@ -1167,6 +1167,12 @@ function createAdminRouter(deps) {
         ownerSource: ownerSource(),
         allowlist,
         earlyAccess: early,
+        // What is set up outside this page, read-only (Settings → Integrations).
+        integrations: {
+          google: !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
+          github: !!(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET),
+          push: !!(await get("SELECT 1 AS x FROM site_settings WHERE key = 'push_vapid'").catch(() => null)),
+        },
       });
     }),
   );

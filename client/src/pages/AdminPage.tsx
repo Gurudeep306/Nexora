@@ -35,6 +35,7 @@ import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/co
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
+import { SettingsInk } from '@/components/admin/console/ink/SettingsInk'
 import type { AdminMe } from '@/components/admin/types'
 
 type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'system' | 'audit'
@@ -169,7 +170,8 @@ export default function AdminPage() {
       {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
       {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
       {current?.id === 'staff' && <StaffAccessSection />}
-      {current?.id === 'site' && (
+      {current?.id === 'site' && ink && <SettingsInk />}
+      {current?.id === 'site' && !ink && (
         <div className="space-y-6">
           <SiteSettingsPanel />
           <EmailPanel />
