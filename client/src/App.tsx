@@ -196,6 +196,18 @@ function SettingsRoute() {
   return <SettingsPage />
 }
 
+/** /theme: the Theme Centre on the old look; under Nexora Ink, Settings → Appearance at this address (docs/redesign/06 E7). */
+function ThemeRoute() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <SettingsInk page="appearance" />
+      </Suspense>
+    )
+  return <ThemeCentrePage />
+}
+
 /**
   The app's frame for members; for a visitor without an account, the
   Engineering pages they may try first open in a light frame of their own
@@ -379,7 +391,7 @@ const router = createBrowserRouter(
         <Route path="/u/:username" element={<ProfilePage />} />
         <Route path="/settings" element={<SettingsRoute />} />
         <Route path="/settings/:page" element={<SettingsRoute />} />
-        <Route path="/theme" element={<ThemeCentrePage />} />
+        <Route path="/theme" element={<ThemeRoute />} />
         {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
         <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
         <Route path="/ai-lab" element={<AiLabPage />} />
