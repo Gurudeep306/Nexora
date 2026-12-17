@@ -34,6 +34,7 @@ const {
   privateModeActive,
   setSetting,
 } = require("../authz/site-settings");
+const { parseBackBy } = require("../authz/maintenance");
 
 const { requirePerm, requireOwner } = P;
 
@@ -258,7 +259,7 @@ function createAdminRouter(deps) {
           const v = sitemap.viewerParts(s, { owner: a?.role === "owner", staff: !!a && P.hasAnyAdminPerm(a) });
           return { flags: v.flags, parts: v.blocked };
         })(),
-        maintenance: s.maintenance.enabled ? { message: s.maintenance.message } : null,
+        maintenance: s.maintenance.enabled || s.maintenance.full ? { message: s.maintenance.message, full: s.maintenance.full, backBy: s.maintenance.backBy } : null,
         defaultStyle: s.default_style,
         themeConfig: s.theme_config && Object.keys(s.theme_config).length ? s.theme_config : null,
         banners: announcements.filter((x) => x.kind === "banner").slice(0, 3),
@@ -1208,9 +1209,19 @@ function createAdminRouter(deps) {
     requirePerm("site.settings"),
     h(async (req, res) => {
       const before = (await getSettings()).maintenance;
+      const b = req.body || {};
+      // `full` and `backBy` are optional: saving the banner keeps them as they are.
+      let backBy = before.backBy;
+      if (b.backBy !== undefined) {
+        backBy = b.backBy === null || b.backBy === "" ? null : parseBackBy(str(b.backBy, { max: 40, field: "backBy" }));
+        if (b.backBy && !backBy) bad("backBy must be a date and time");
+        if (backBy && Date.parse(backBy) > Date.now() + 14 * 24 * 3600 * 1000) bad("backBy must be within 14 days");
+      }
       const after = {
-        enabled: bool(req.body?.enabled, "enabled"),
-        message: str(req.body?.message ?? "", { max: 280, field: "message" }),
+        enabled: bool(b.enabled, "enabled"),
+        message: str(b.message ?? "", { max: 280, field: "message" }),
+        full: b.full === undefined ? before.full : bool(b.full, "full"),
+        backBy,
       };
       await setSetting("maintenance", after, req.access.username);
       await audit(req, "site.maintenance", { targetType: "site", target: "maintenance", before, after });
