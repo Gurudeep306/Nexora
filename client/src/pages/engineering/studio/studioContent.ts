@@ -7,6 +7,7 @@
 */
 import { courseSource, type CourseSource } from '@/engineering/lesson/content'
 import type { RunChecks } from '@/engineering/lesson/deeper'
+import type { VariantModule } from '@/engineering/variants/variants'
 import type { Lesson, Placement } from '@/engineering/lesson/rules'
 import type { KeyEvents } from '@/engineering/rig/keyEvents'
 import { course } from '../player/courseContent'
@@ -21,6 +22,7 @@ const brokenCourse = courseSource({
   code: import.meta.glob<string>('../../../../../tests/fixtures/engineering/broken/*/*/code/*', { query: '?raw', import: 'default' }),
   scenes: import.meta.glob<Record<string, unknown>>('../../../../../tests/fixtures/engineering/broken/*/*/scenes.ts'),
   deeper: import.meta.glob<RunChecks>('../../../../../tests/fixtures/engineering/broken/*/*/deeper.ts'),
+  variants: import.meta.glob<VariantModule>('../../../../../tests/fixtures/engineering/broken/*/*/variants.ts'),
   placements: {} as Record<string, Placement>,
   placementTexts: {},
 })

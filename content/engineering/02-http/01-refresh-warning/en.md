@@ -637,6 +637,31 @@ Loading the next page of results.
 @@ c6.d.why
 Paging only reads.
 
+@@ c7
+A customer pays for {itemName} on the first version of the shop, the one
+without a redirect. Then they refresh the "Thank you" page {refreshes} times
+and confirm the browser's warning each time. How many orders does the server
+now hold for them?
+@@ c7.a
+1: the browser sent the payment only once.
+@@ c7.a.why
+Each confirmed refresh sends the same POST again, and this server makes an
+order for every POST it gets.
+@@ c7.b
+{refreshes}: one for each refresh.
+@@ c7.b.why
+The first payment made an order too, before any refresh.
+@@ c7.c
+{total}: the payment and one for each refresh.
+@@ c7.c.why
+Right. The payment and every confirmed refresh are the same POST, and this
+server makes an order for each one.
+@@ c7.d
+0: the server waits until the customer leaves the page.
+@@ c7.d.why
+The server makes the order as soon as the POST arrives. It never knows when
+the customer leaves the page.
+
 @@ drill
 ### Interview drill
 

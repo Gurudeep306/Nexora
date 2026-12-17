@@ -1370,5 +1370,8 @@
   "eng.ui.message.lost": "The server answered {status}, but the answer never arrived",
   "eng.ui.message.waiting": "Waiting for the answer",
   "eng.ui.gallery.message": "Message",
-  "eng.ui.gallery.machine": "Toy machine"
+  "eng.ui.gallery.machine": "Toy machine",
+  "eng.ui.check.variant": "Your own version: the numbers in some questions are yours, and each try gets new ones.",
+  "eng.ui.check.variant-loading": "Preparing your check…",
+  "eng.ui.check.variant-failed": "Your check couldn't be prepared."
 }
