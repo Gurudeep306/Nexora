@@ -123,7 +123,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { id: 'themes', name: 'Light and dark', what: 'One calm look in light and dark, with your own accent, text ink, faces and text size.', where: 'Appearance', to: '/theme', icon: 'palette', syn: 'theme dark mode light mode font size' },
       { id: 'dock', name: 'Your Dock', what: 'Choose what is in it, where it sits and how big it is.', where: 'Dock → … → Customize Dock', to: '/settings', icon: 'sliders', account: true },
       { id: 'profile', name: 'Profile and achievements', what: 'Your levels, badges, solved problems and a shareable card.', where: 'Profile', to: '/profile', icon: 'profile', account: true },
-      { id: 'bookmarks', name: 'Bookmarks and submissions', what: 'Everything you saved and every solution you sent.', where: 'Bookmarks', to: '/bookmarks', icon: 'bookmarks', account: true },
+      { id: 'bookmarks', name: 'Saved', what: 'Everything you saved in one list: problems, GATE questions, lessons, posts and messages, with reminders.', where: 'Saved (menu, under You)', to: '/saved', icon: 'bookmarks', tags: 'bookmarks saved later remind', syn: 'bookmarks saved later', account: true },
     ],
   },
 ]

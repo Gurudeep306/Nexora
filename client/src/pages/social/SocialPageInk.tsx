@@ -186,7 +186,7 @@ export default function SocialPageInk() {
       {phone && primary && <div className="soi-actionbar">{primary}</div>}
 
       <div className="soi-body">
-        {tab === 'feed' && <FeedTabInk me={me} />}
+        {tab === 'feed' && (params.get('view') === 'saved' ? <Navigate to="/saved?tab=posts" replace /> : <FeedTabInk me={me} />)}
         {tab === 'search' && <SearchResults q={params.get('q') ?? ''} />}
         {tab === 'messages' && (
           <>
