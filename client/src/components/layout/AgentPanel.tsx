@@ -416,17 +416,21 @@ export function AgentPanel() {
 
   // Nexora Ink (02-shell.md §8): Guru lives in the shared right panel — docked, floating or a
   // sheet by width — with no floating button. Which panel is open is remembered (shellStore).
-  useEffect(() => {
-    if (!ink) return
-    if (open) setDevice({ rightPanel: 'ask' })
-    else if (getShell().device.rightPanel === 'ask') setDevice({ rightPanel: null })
-  }, [ink, open])
+  // Restore first (the panel that was open before a reload), then keep the store in step;
+  // the first run of the sync must not erase what it is about to restore.
   const restored = useRef(false)
   useEffect(() => {
-    if (!ink || restored.current) return
-    restored.current = true
-    if (getShell().device.rightPanel === 'ask' && !summary.examActive) openAssistant()
-  }, [ink, openAssistant, summary.examActive])
+    if (!ink) return
+    if (!restored.current) {
+      restored.current = true
+      if (getShell().device.rightPanel === 'ask' && !open) {
+        if (!summary.examActive) openAssistant()
+        return
+      }
+    }
+    if (open) setDevice({ rightPanel: 'ask' })
+    else if (getShell().device.rightPanel === 'ask') setDevice({ rightPanel: null })
+  }, [ink, open, openAssistant, summary.examActive])
   if (ink) {
     const context = summary.examActive ? 'Guru answers concepts only during a test' : shareContext ? `On: ${summary.label}` : 'Page not shared'
     return (

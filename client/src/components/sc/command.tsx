@@ -49,10 +49,6 @@ function CommandDialog({
   return (
     // A search box has nothing to lose: Escape always closes (no "Discard changes?").
     <Dialog guard={false} {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
       <DialogContent
         data-command=""
         className={cn(
@@ -61,6 +57,11 @@ function CommandDialog({
         )}
         showCloseButton={showCloseButton}
       >
+        {/* Inside the popup: outside it, the hidden title sat in the page with no landmark (axe "region"). */}
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
         {children}
       </DialogContent>
     </Dialog>

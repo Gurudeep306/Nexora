@@ -2,17 +2,17 @@ diff --git a/client/src/components/sc/command.tsx b/client/src/components/sc/com
 index 31e36678..a37710b0 100644
 --- a/client/src/components/sc/command.tsx
 +++ b/client/src/components/sc/command.tsx
-@@ -47,14 +47,16 @@ function CommandDialog({
+@@ -47,18 +47,21 @@ function CommandDialog({
    children: React.ReactNode
  }) {
    return (
 -    <Dialog {...props}>
+-      <DialogHeader className="sr-only">
+-        <DialogTitle>{title}</DialogTitle>
+-        <DialogDescription>{description}</DialogDescription>
+-      </DialogHeader>
 +    // A search box has nothing to lose: Escape always closes (no "Discard changes?").
 +    <Dialog guard={false} {...props}>
-       <DialogHeader className="sr-only">
-         <DialogTitle>{title}</DialogTitle>
-         <DialogDescription>{description}</DialogDescription>
-       </DialogHeader>
        <DialogContent
 +        data-command=""
          className={cn(
@@ -21,7 +21,16 @@ index 31e36678..a37710b0 100644
            className
          )}
          showCloseButton={showCloseButton}
-@@ -182,8 +184,20 @@ function CommandShortcut({
+       >
++        {/* Inside the popup: outside it, the hidden title sat in the page with no landmark (axe "region"). */}
++        <DialogHeader className="sr-only">
++          <DialogTitle>{title}</DialogTitle>
++          <DialogDescription>{description}</DialogDescription>
++        </DialogHeader>
+         {children}
+       </DialogContent>
+     </Dialog>
+@@ -182,8 +185,20 @@ function CommandShortcut({
    )
  }
  
