@@ -122,3 +122,4 @@
 }
 :root[data-ui='ink'] .kit-code-pane { min-block-size: 200px; overflow: hidden; border-radius: var(--r-sm); background-color: var(--surface-1); }
 :root[data-ui='ink'] .kit-code-pane .cm-editor { max-block-size: 880px; }
+:root[data-ui='ink'] .kit-table-scroll { max-inline-size: 100%; overflow-x: auto; }

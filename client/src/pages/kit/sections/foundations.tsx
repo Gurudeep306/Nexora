@@ -38,6 +38,8 @@ export function TokensSection() {
         ))}
       </div>
       <Demo title="Contrast of text on every surface (4.5:1 needed; 3:1 for --edge)">
+        {/* Scrolls inside itself on narrow screens, never the page (01 §11.27). */}
+        <div className="kit-table-scroll" data-scroll="panel" tabIndex={0} role="region" aria-label="Contrast of each text colour on each surface">
         <table className="kit-contrast">
           <thead>
             <tr>
@@ -67,6 +69,7 @@ export function TokensSection() {
             ))}
           </tbody>
         </table>
+        </div>
       </Demo>
     </KitSection>
   )
