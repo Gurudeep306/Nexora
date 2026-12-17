@@ -6984,6 +6984,13 @@ io.on("connection", (socket) => {
       `[${new Date().toISOString()}] ${req.method} ${req.path} → ${status}:`,
       err.message,
     );
+    // A page (not an API call) that broke gets the plain error page (src/error-page.js).
+    if (status >= 500 && !res.headersSent && req.method === "GET" && !req.path.startsWith("/api/") && /text\/html/.test(req.headers.accept || "")) {
+      const { errorHtml, newRef } = require("./error-page");
+      const ref = newRef();
+      console.error(`  reference ${ref}`);
+      return res.status(status).set("Cache-Control", "no-store").type("html").send(errorHtml({ ref }));
+    }
     res.status(status).json({
       ok: false,
       error: status < 500 ? err.message : "Internal server error",
