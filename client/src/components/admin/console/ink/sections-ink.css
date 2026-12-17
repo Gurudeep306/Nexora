@@ -19,7 +19,6 @@
   color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
   letter-spacing: 0; text-transform: none;
 }
-:root[data-ui='ink'] .aci-body .nx-chip.capitalize::first-letter { text-transform: uppercase; }
 :root[data-ui='ink'] .aci-body .nx-chip svg { display: none; }
 :root[data-ui='ink'] .aci-body .nx-chip:is([data-tone='success'], [data-tone='warning'], [data-tone='danger'])::before {
   content: ''; flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--ok);
@@ -44,7 +43,8 @@
 
 /* Text: no mono outside code; muted labels in the interface face. */
 :root[data-ui='ink'] .aci-body :is(.font-mono, [class*='mono']):not(code, pre, kbd, code *, pre *) { font-family: var(--font-ui); letter-spacing: 0; }
-:root[data-ui='ink'] .aci-body :is(.uppercase):not(kbd) { text-transform: none; letter-spacing: 0; }
+/* Old all-capitals labels read in sentence case (the class is matched by part of its name). */
+:root[data-ui='ink'] .aci-body [class*='uppercas']:not(kbd) { text-transform: none; letter-spacing: 0; }
 :root[data-ui='ink'] .aci-body :is(.ac-panel-title) { color: var(--text); font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); }
 :root[data-ui='ink'] .aci-body :is(.ac-panel-sub, .desk-budget-note) { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .aci-body .ac-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
