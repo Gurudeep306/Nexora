@@ -148,6 +148,8 @@ test('crumbs: examples, page crumbs, and titles', async () => {
   assert.deepEqual(labels(crumbs('/courses/dsa/graphs/bfs')), ['Courses', 'DSA', 'Graphs', 'BFS']);
   assert.deepEqual(labels(crumbs('/courses', '?view=ranks')), ['Progress', 'Ranks']);
   assert.deepEqual(labels(crumbs('/social', '?tab=messages')), ['Community', 'Messages']);
+  assert.deepEqual(labels(crumbs('/social', '?tab=feed')), ['Community', 'Feed']);
+  assert.deepEqual(labels(crumbs('/social', '?tab=rooms')), ['Community', 'Rooms']);
   assert.deepEqual(labels(crumbs('/theme')), ['Settings', 'Appearance']);
   assert.deepEqual(labels(crumbs('/nowhere')), ['Page not found']);
   // A page names itself.

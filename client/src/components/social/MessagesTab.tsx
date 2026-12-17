@@ -49,7 +49,7 @@ function useFitHeight(ref: React.RefObject<HTMLDivElement | null>, on: boolean, 
       // bottom Dock (its room is --dock-bottom, index.css). The Dock floats
       // above the edge and slides in after load, so it is not measured.
       let reserve = 12
-      const tabbar = document.querySelector<HTMLElement>('.tabbar')
+      const tabbar = document.querySelector<HTMLElement>('.tabbar, .ink-tabbar')
       if (tabbar && getComputedStyle(tabbar).display !== 'none') {
         const r = tabbar.getBoundingClientRect()
         if (r.height > 0) reserve = Math.max(reserve, window.innerHeight - r.top + 8)
