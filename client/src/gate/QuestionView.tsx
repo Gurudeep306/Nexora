@@ -25,6 +25,7 @@ import { SimilarStrip } from './practice/SimilarStrip'
 import { RelatedQuestions } from './notes/RelatedQuestions'
 import { LearnThis } from './notes/LearnThis'
 
+import './ink/gate-question-ink.css'
 const GateSolution = lazy(() => import('./solution/GateSolution'))
 const HandSolutions = lazy(() => import('@/components/hand/HandSolutions').then((m) => ({ default: m.HandSolutions })))
 const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => ({ default: m.ExplainVideos })))
@@ -286,7 +287,7 @@ export function QuestionView({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-gate-q>
       <QuestionCard
         id={q.id}
         masthead={
