@@ -1153,6 +1153,8 @@ async function initDb() {
   await require("./problem-catalog").initCatalogTables();
   // Topics of every problem (src/topics.js).
   await require("./topics").init();
+  // Each Nexora Ink lane's new tables live in its own file (docs/redesign/LANES.md §6).
+  for (const lane of ["c1", "c2", "c3"]) await require(`./schema/lane-${lane}`)({ run, runBatch, columnsOf });
 }
 
 /* ===== Per-user totals for the leaderboard =====
