@@ -87,10 +87,10 @@ changed only when an item moves between lanes.
 | Phase 6 | C1 | | |
 | Phase 7 | C1 | | |
 | Phase 8 | C1 | | |
-| Phase 9 | C3 | waits for phase 3 | |
-| Phase 10 | C3 | | |
+| Phase 9 | C3 → Engineering session 2 | waits for phase 3; specs read | |
+| Phase 10 | C3 → Engineering session 2 | after phase 9 | |
 | Phase 11 | C2 | | |
-| Phase 12a–c | C3 | | |
+| Phase 12a–c | C3 → Engineering session 2 | after phase 10; builds on #451 | |
 | T1, GATE server and logic | C3 | in review: #447, #450, #458 (#438, #442, #445 merged) | |
 | T2, profile and gamification server and logic | C3 | in review: #444, #446 (#441 merged) | |
 | T3, Live, video, Guru and voice server and logic | C3 | in review: #440, #443, #448, #449, #451 | |
