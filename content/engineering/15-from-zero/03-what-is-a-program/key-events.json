@@ -1,0 +1,2111 @@
+{
+ "lesson": "15-03",
+ "engines": {
+  "jsrun": "1.3",
+  "machine": "1.0"
+ },
+ "scenes": {
+  "bracket": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "code.words",
+    "data": {
+     "file": "main.js",
+     "words": [
+      {
+       "text": "function",
+       "kind": "keyword",
+       "line": 1,
+       "col": 1
+      },
+      {
+       "text": "show",
+       "kind": "name",
+       "line": 1,
+       "col": 10
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 1,
+       "col": 14
+      },
+      {
+       "text": "amount",
+       "kind": "name",
+       "line": 1,
+       "col": 15
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 1,
+       "col": 21
+      },
+      {
+       "text": "{",
+       "kind": "symbol",
+       "line": 1,
+       "col": 23
+      },
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 2,
+       "col": 3
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 2,
+       "col": 10
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 2,
+       "col": 11
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 2,
+       "col": 14
+      },
+      {
+       "text": "'You pay '",
+       "kind": "text",
+       "line": 2,
+       "col": 15
+      },
+      {
+       "text": "+",
+       "kind": "symbol",
+       "line": 2,
+       "col": 26
+      },
+      {
+       "text": "amount",
+       "kind": "name",
+       "line": 2,
+       "col": 28
+      },
+      {
+       "text": "}",
+       "kind": "symbol",
+       "line": 3,
+       "col": 1
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 4,
+       "col": 1
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 4,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 4,
+       "col": 11
+      },
+      {
+       "text": "40",
+       "kind": "number",
+       "line": 4,
+       "col": 13
+      },
+      {
+       "text": "show",
+       "kind": "name",
+       "line": 5,
+       "col": 1
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 5,
+       "col": 5
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 5,
+       "col": 6
+      },
+      {
+       "text": "+",
+       "kind": "symbol",
+       "line": 5,
+       "col": 12
+      },
+      {
+       "text": "2",
+       "kind": "number",
+       "line": 5,
+       "col": 14
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 5,
+       "col": 15
+      }
+     ]
+    }
+   },
+   {
+    "seq": 1,
+    "action": 2,
+    "kind": "error",
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 1
+    },
+    "data": {
+     "name": "SyntaxError",
+     "message": "Unexpected token",
+     "uncaught": true
+    }
+   }
+  ],
+  "compiled": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      29,
+      62,
+      112,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      40,
+      2,
+      0
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.step",
+    "data": {
+     "pc": 0,
+     "value": 29,
+     "op": "load",
+     "cell": 13,
+     "read": [
+      {
+       "cell": 13,
+       "value": 40
+      }
+     ],
+     "wrote": [
+      {
+       "at": "acc",
+       "from": 0,
+       "to": 40
+      }
+     ],
+     "acc": 40,
+     "next": 1,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 2,
+    "action": 2,
+    "kind": "machine.step",
+    "data": {
+     "pc": 1,
+     "value": 62,
+     "op": "add",
+     "cell": 14,
+     "read": [
+      {
+       "cell": 14,
+       "value": 2
+      }
+     ],
+     "wrote": [
+      {
+       "at": "acc",
+       "from": 40,
+       "to": 42
+      }
+     ],
+     "acc": 42,
+     "next": 2,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "machine.step",
+    "data": {
+     "pc": 2,
+     "value": 112,
+     "op": "print",
+     "cell": -1,
+     "read": [],
+     "wrote": [],
+     "acc": 42,
+     "next": 3,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 4,
+    "action": 3,
+    "kind": "machine.print",
+    "cause": {
+     "event": 3
+    },
+    "data": {
+     "value": 42,
+     "shown": [
+      42
+     ]
+    }
+   },
+   {
+    "seq": 5,
+    "action": 4,
+    "kind": "machine.step",
+    "data": {
+     "pc": 3,
+     "value": 0,
+     "op": "stop",
+     "cell": -1,
+     "read": [],
+     "wrote": [],
+     "acc": 42,
+     "next": 3,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 6,
+    "action": 4,
+    "kind": "machine.halt",
+    "cause": {
+     "event": 5
+    },
+    "data": {
+     "reason": "stop",
+     "pc": 3,
+     "count": 4
+    }
+   }
+  ],
+  "noOperator": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "code.words",
+    "data": {
+     "file": "main.js",
+     "words": [
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 1,
+       "col": 1
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 1,
+       "col": 8
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 1,
+       "col": 9
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 1,
+       "col": 12
+      },
+      {
+       "text": "'Hello'",
+       "kind": "text",
+       "line": 1,
+       "col": 13
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 1,
+       "col": 20
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 2,
+       "col": 1
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 2,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 2,
+       "col": 11
+      },
+      {
+       "text": "40",
+       "kind": "number",
+       "line": 2,
+       "col": 13
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 3,
+       "col": 1
+      },
+      {
+       "text": "tax",
+       "kind": "name",
+       "line": 3,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 3,
+       "col": 9
+      },
+      {
+       "text": "2",
+       "kind": "number",
+       "line": 3,
+       "col": 11
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 4,
+       "col": 1
+      },
+      {
+       "text": "total",
+       "kind": "name",
+       "line": 4,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 4,
+       "col": 11
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 4,
+       "col": 13
+      },
+      {
+       "text": "tax",
+       "kind": "name",
+       "line": 4,
+       "col": 19
+      },
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 5,
+       "col": 1
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 5,
+       "col": 8
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 5,
+       "col": 9
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 5,
+       "col": 12
+      },
+      {
+       "text": "total",
+       "kind": "name",
+       "line": 5,
+       "col": 13
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 5,
+       "col": 18
+      }
+     ]
+    }
+   },
+   {
+    "seq": 1,
+    "action": 2,
+    "kind": "error",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 19
+    },
+    "data": {
+     "name": "SyntaxError",
+     "message": "Unexpected token",
+     "uncaught": true
+    }
+   }
+  ],
+  "program": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "code.words",
+    "data": {
+     "file": "main.js",
+     "words": [
+      {
+       "text": "function",
+       "kind": "keyword",
+       "line": 1,
+       "col": 1
+      },
+      {
+       "text": "show",
+       "kind": "name",
+       "line": 1,
+       "col": 10
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 1,
+       "col": 14
+      },
+      {
+       "text": "amount",
+       "kind": "name",
+       "line": 1,
+       "col": 15
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 1,
+       "col": 21
+      },
+      {
+       "text": "{",
+       "kind": "symbol",
+       "line": 1,
+       "col": 23
+      },
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 2,
+       "col": 3
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 2,
+       "col": 10
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 2,
+       "col": 11
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 2,
+       "col": 14
+      },
+      {
+       "text": "'You pay '",
+       "kind": "text",
+       "line": 2,
+       "col": 15
+      },
+      {
+       "text": "+",
+       "kind": "symbol",
+       "line": 2,
+       "col": 26
+      },
+      {
+       "text": "amount",
+       "kind": "name",
+       "line": 2,
+       "col": 28
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 2,
+       "col": 34
+      },
+      {
+       "text": "}",
+       "kind": "symbol",
+       "line": 3,
+       "col": 1
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 4,
+       "col": 1
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 4,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 4,
+       "col": 11
+      },
+      {
+       "text": "40",
+       "kind": "number",
+       "line": 4,
+       "col": 13
+      },
+      {
+       "text": "show",
+       "kind": "name",
+       "line": 5,
+       "col": 1
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 5,
+       "col": 5
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 5,
+       "col": 6
+      },
+      {
+       "text": "+",
+       "kind": "symbol",
+       "line": 5,
+       "col": 12
+      },
+      {
+       "text": "2",
+       "kind": "number",
+       "line": 5,
+       "col": 14
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 5,
+       "col": 15
+      }
+     ]
+    }
+   },
+   {
+    "seq": 1,
+    "action": 2,
+    "kind": "code.tree",
+    "data": {
+     "file": "main.js",
+     "trees": [
+      {
+       "label": "function show(amount)",
+       "kind": "function",
+       "line": 1,
+       "to": 3,
+       "children": [
+        {
+         "label": "console.log( )",
+         "kind": "call",
+         "op": "console.log",
+         "line": 2,
+         "to": 2,
+         "children": [
+          {
+           "label": "+",
+           "kind": "operator",
+           "op": "+",
+           "line": 2,
+           "to": 2,
+           "children": [
+            {
+             "label": "'You pay '",
+             "kind": "value",
+             "value": "You pay ",
+             "line": 2,
+             "to": 2,
+             "children": [],
+             "text": "'You pay '"
+            },
+            {
+             "label": "amount",
+             "kind": "name",
+             "op": "amount",
+             "line": 2,
+             "to": 2,
+             "children": [],
+             "text": "amount"
+            }
+           ],
+           "text": "'You pay ' + amount"
+          }
+         ],
+         "text": "console.log('You pay ' + am…"
+        }
+       ],
+       "text": "function show(amount) { con…"
+      },
+      {
+       "label": "let price =",
+       "kind": "statement",
+       "op": "price",
+       "line": 4,
+       "to": 4,
+       "children": [
+        {
+         "label": "40",
+         "kind": "value",
+         "value": 40,
+         "line": 4,
+         "to": 4,
+         "children": [],
+         "text": "40"
+        }
+       ],
+       "text": "let price = 40"
+      },
+      {
+       "label": "show( )",
+       "kind": "call",
+       "op": "show",
+       "line": 5,
+       "to": 5,
+       "children": [
+        {
+         "label": "+",
+         "kind": "operator",
+         "op": "+",
+         "line": 5,
+         "to": 5,
+         "children": [
+          {
+           "label": "price",
+           "kind": "name",
+           "op": "price",
+           "line": 5,
+           "to": 5,
+           "children": [],
+           "text": "price"
+          },
+          {
+           "label": "2",
+           "kind": "value",
+           "value": 2,
+           "line": 5,
+           "to": 5,
+           "children": [],
+           "text": "2"
+          }
+         ],
+         "text": "price + 2"
+        }
+       ],
+       "text": "show(price + 2)"
+      }
+     ]
+    }
+   },
+   {
+    "seq": 2,
+    "action": 3,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 1
+    },
+    "data": {
+     "step": 2,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "var.set",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 5
+    },
+    "data": {
+     "name": "price",
+     "value": 40
+    }
+   },
+   {
+    "seq": 4,
+    "action": 4,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 5,
+     "col": 1
+    },
+    "data": {
+     "step": 4,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 5,
+    "action": 5,
+    "kind": "call.enter",
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    },
+    "data": {
+     "fn": "show",
+     "call": 1,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 6,
+    "action": 5,
+    "kind": "var.set",
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 15
+    },
+    "data": {
+     "name": "amount",
+     "value": 42
+    }
+   },
+   {
+    "seq": 7,
+    "action": 6,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 3
+    },
+    "data": {
+     "step": 1,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 8,
+    "action": 6,
+    "kind": "console",
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 3
+    },
+    "data": {
+     "method": "log",
+     "text": "You pay 42"
+    }
+   },
+   {
+    "seq": 9,
+    "action": 6,
+    "kind": "call.exit",
+    "cause": {
+     "event": 5
+    },
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    },
+    "data": {
+     "fn": "show",
+     "call": 1,
+     "depth": 0
+    }
+   }
+  ],
+  "programAsk": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "code.words",
+    "data": {
+     "file": "main.js",
+     "words": [
+      {
+       "text": "function",
+       "kind": "keyword",
+       "line": 1,
+       "col": 1
+      },
+      {
+       "text": "show",
+       "kind": "name",
+       "line": 1,
+       "col": 10
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 1,
+       "col": 14
+      },
+      {
+       "text": "amount",
+       "kind": "name",
+       "line": 1,
+       "col": 15
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 1,
+       "col": 21
+      },
+      {
+       "text": "{",
+       "kind": "symbol",
+       "line": 1,
+       "col": 23
+      },
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 2,
+       "col": 3
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 2,
+       "col": 10
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 2,
+       "col": 11
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 2,
+       "col": 14
+      },
+      {
+       "text": "'You pay '",
+       "kind": "text",
+       "line": 2,
+       "col": 15
+      },
+      {
+       "text": "+",
+       "kind": "symbol",
+       "line": 2,
+       "col": 26
+      },
+      {
+       "text": "amount",
+       "kind": "name",
+       "line": 2,
+       "col": 28
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 2,
+       "col": 34
+      },
+      {
+       "text": "}",
+       "kind": "symbol",
+       "line": 3,
+       "col": 1
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 4,
+       "col": 1
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 4,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 4,
+       "col": 11
+      },
+      {
+       "text": "40",
+       "kind": "number",
+       "line": 4,
+       "col": 13
+      },
+      {
+       "text": "show",
+       "kind": "name",
+       "line": 5,
+       "col": 1
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 5,
+       "col": 5
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 5,
+       "col": 6
+      },
+      {
+       "text": "+",
+       "kind": "symbol",
+       "line": 5,
+       "col": 12
+      },
+      {
+       "text": "2",
+       "kind": "number",
+       "line": 5,
+       "col": 14
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 5,
+       "col": 15
+      }
+     ]
+    }
+   },
+   {
+    "seq": 1,
+    "action": 2,
+    "kind": "code.tree",
+    "data": {
+     "file": "main.js",
+     "trees": [
+      {
+       "label": "function show(amount)",
+       "kind": "function",
+       "line": 1,
+       "to": 3,
+       "children": [
+        {
+         "label": "console.log( )",
+         "kind": "call",
+         "op": "console.log",
+         "line": 2,
+         "to": 2,
+         "children": [
+          {
+           "label": "+",
+           "kind": "operator",
+           "op": "+",
+           "line": 2,
+           "to": 2,
+           "children": [
+            {
+             "label": "'You pay '",
+             "kind": "value",
+             "value": "You pay ",
+             "line": 2,
+             "to": 2,
+             "children": [],
+             "text": "'You pay '"
+            },
+            {
+             "label": "amount",
+             "kind": "name",
+             "op": "amount",
+             "line": 2,
+             "to": 2,
+             "children": [],
+             "text": "amount"
+            }
+           ],
+           "text": "'You pay ' + amount"
+          }
+         ],
+         "text": "console.log('You pay ' + am…"
+        }
+       ],
+       "text": "function show(amount) { con…"
+      },
+      {
+       "label": "let price =",
+       "kind": "statement",
+       "op": "price",
+       "line": 4,
+       "to": 4,
+       "children": [
+        {
+         "label": "40",
+         "kind": "value",
+         "value": 40,
+         "line": 4,
+         "to": 4,
+         "children": [],
+         "text": "40"
+        }
+       ],
+       "text": "let price = 40"
+      },
+      {
+       "label": "show( )",
+       "kind": "call",
+       "op": "show",
+       "line": 5,
+       "to": 5,
+       "children": [
+        {
+         "label": "+",
+         "kind": "operator",
+         "op": "+",
+         "line": 5,
+         "to": 5,
+         "children": [
+          {
+           "label": "price",
+           "kind": "name",
+           "op": "price",
+           "line": 5,
+           "to": 5,
+           "children": [],
+           "text": "price"
+          },
+          {
+           "label": "2",
+           "kind": "value",
+           "value": 2,
+           "line": 5,
+           "to": 5,
+           "children": [],
+           "text": "2"
+          }
+         ],
+         "text": "price + 2"
+        }
+       ],
+       "text": "show(price + 2)"
+      }
+     ]
+    }
+   },
+   {
+    "seq": 2,
+    "action": 3,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 1
+    },
+    "data": {
+     "step": 2,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "var.set",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 5
+    },
+    "data": {
+     "name": "price",
+     "value": 40
+    }
+   },
+   {
+    "seq": 4,
+    "action": 4,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 5,
+     "col": 1
+    },
+    "data": {
+     "step": 4,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 5,
+    "action": 5,
+    "kind": "call.enter",
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    },
+    "data": {
+     "fn": "show",
+     "call": 1,
+     "depth": 0
+    }
+   },
+   {
+    "seq": 6,
+    "action": 5,
+    "kind": "var.set",
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 15
+    },
+    "data": {
+     "name": "amount",
+     "value": 42
+    }
+   },
+   {
+    "seq": 7,
+    "action": 6,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 3
+    },
+    "data": {
+     "step": 1,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 8,
+    "action": 6,
+    "kind": "console",
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 3
+    },
+    "data": {
+     "method": "log",
+     "text": "You pay 42"
+    }
+   },
+   {
+    "seq": 9,
+    "action": 6,
+    "kind": "call.exit",
+    "cause": {
+     "event": 5
+    },
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    },
+    "data": {
+     "fn": "show",
+     "call": 1,
+     "depth": 0
+    }
+   }
+  ],
+  "typo": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "code.words",
+    "data": {
+     "file": "main.js",
+     "words": [
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 1,
+       "col": 1
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 1,
+       "col": 8
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 1,
+       "col": 9
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 1,
+       "col": 12
+      },
+      {
+       "text": "'Hello'",
+       "kind": "text",
+       "line": 1,
+       "col": 13
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 1,
+       "col": 20
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 2,
+       "col": 1
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 2,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 2,
+       "col": 11
+      },
+      {
+       "text": "40",
+       "kind": "number",
+       "line": 2,
+       "col": 13
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 3,
+       "col": 1
+      },
+      {
+       "text": "tax",
+       "kind": "name",
+       "line": 3,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 3,
+       "col": 9
+      },
+      {
+       "text": "2",
+       "kind": "number",
+       "line": 3,
+       "col": 11
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 4,
+       "col": 1
+      },
+      {
+       "text": "total",
+       "kind": "name",
+       "line": 4,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 4,
+       "col": 11
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 4,
+       "col": 13
+      },
+      {
+       "text": "+",
+       "kind": "symbol",
+       "line": 4,
+       "col": 19
+      },
+      {
+       "text": "taks",
+       "kind": "name",
+       "line": 4,
+       "col": 21
+      },
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 5,
+       "col": 1
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 5,
+       "col": 8
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 5,
+       "col": 9
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 5,
+       "col": 12
+      },
+      {
+       "text": "total",
+       "kind": "name",
+       "line": 5,
+       "col": 13
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 5,
+       "col": 18
+      }
+     ]
+    }
+   },
+   {
+    "seq": 1,
+    "action": 2,
+    "kind": "code.tree",
+    "data": {
+     "file": "main.js",
+     "trees": [
+      {
+       "label": "console.log( )",
+       "kind": "call",
+       "op": "console.log",
+       "line": 1,
+       "to": 1,
+       "children": [
+        {
+         "label": "'Hello'",
+         "kind": "value",
+         "value": "Hello",
+         "line": 1,
+         "to": 1,
+         "children": [],
+         "text": "'Hello'"
+        }
+       ],
+       "text": "console.log('Hello')"
+      },
+      {
+       "label": "let price =",
+       "kind": "statement",
+       "op": "price",
+       "line": 2,
+       "to": 2,
+       "children": [
+        {
+         "label": "40",
+         "kind": "value",
+         "value": 40,
+         "line": 2,
+         "to": 2,
+         "children": [],
+         "text": "40"
+        }
+       ],
+       "text": "let price = 40"
+      },
+      {
+       "label": "let tax =",
+       "kind": "statement",
+       "op": "tax",
+       "line": 3,
+       "to": 3,
+       "children": [
+        {
+         "label": "2",
+         "kind": "value",
+         "value": 2,
+         "line": 3,
+         "to": 3,
+         "children": [],
+         "text": "2"
+        }
+       ],
+       "text": "let tax = 2"
+      },
+      {
+       "label": "let total =",
+       "kind": "statement",
+       "op": "total",
+       "line": 4,
+       "to": 4,
+       "children": [
+        {
+         "label": "+",
+         "kind": "operator",
+         "op": "+",
+         "line": 4,
+         "to": 4,
+         "children": [
+          {
+           "label": "price",
+           "kind": "name",
+           "op": "price",
+           "line": 4,
+           "to": 4,
+           "children": [],
+           "text": "price"
+          },
+          {
+           "label": "taks",
+           "kind": "name",
+           "op": "taks",
+           "line": 4,
+           "to": 4,
+           "children": [],
+           "text": "taks"
+          }
+         ],
+         "text": "price + taks"
+        }
+       ],
+       "text": "let total = price + taks"
+      },
+      {
+       "label": "console.log( )",
+       "kind": "call",
+       "op": "console.log",
+       "line": 5,
+       "to": 5,
+       "children": [
+        {
+         "label": "total",
+         "kind": "name",
+         "op": "total",
+         "line": 5,
+         "to": 5,
+         "children": [],
+         "text": "total"
+        }
+       ],
+       "text": "console.log(total)"
+      }
+     ]
+    }
+   },
+   {
+    "seq": 2,
+    "action": 3,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    },
+    "data": {
+     "step": 0,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "console",
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    },
+    "data": {
+     "method": "log",
+     "text": "Hello"
+    }
+   },
+   {
+    "seq": 4,
+    "action": 4,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 1
+    },
+    "data": {
+     "step": 1,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 5,
+    "action": 4,
+    "kind": "var.set",
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 5
+    },
+    "data": {
+     "name": "price",
+     "value": 40
+    }
+   },
+   {
+    "seq": 6,
+    "action": 5,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 1
+    },
+    "data": {
+     "step": 3,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 7,
+    "action": 5,
+    "kind": "var.set",
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 5
+    },
+    "data": {
+     "name": "tax",
+     "value": 2
+    }
+   },
+   {
+    "seq": 8,
+    "action": 6,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 1
+    },
+    "data": {
+     "step": 5,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 9,
+    "action": 6,
+    "kind": "error",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 1
+    },
+    "data": {
+     "name": "ReferenceError",
+     "message": "'taks' is not defined",
+     "uncaught": true
+    }
+   },
+   {
+    "seq": 10,
+    "action": 6,
+    "kind": "stack",
+    "data": {
+     "frames": []
+    }
+   }
+  ],
+  "typoAsk": [
+   {
+    "seq": 0,
+    "action": 1,
+    "kind": "code.words",
+    "data": {
+     "file": "main.js",
+     "words": [
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 1,
+       "col": 1
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 1,
+       "col": 8
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 1,
+       "col": 9
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 1,
+       "col": 12
+      },
+      {
+       "text": "'Hello'",
+       "kind": "text",
+       "line": 1,
+       "col": 13
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 1,
+       "col": 20
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 2,
+       "col": 1
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 2,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 2,
+       "col": 11
+      },
+      {
+       "text": "40",
+       "kind": "number",
+       "line": 2,
+       "col": 13
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 3,
+       "col": 1
+      },
+      {
+       "text": "tax",
+       "kind": "name",
+       "line": 3,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 3,
+       "col": 9
+      },
+      {
+       "text": "2",
+       "kind": "number",
+       "line": 3,
+       "col": 11
+      },
+      {
+       "text": "let",
+       "kind": "keyword",
+       "line": 4,
+       "col": 1
+      },
+      {
+       "text": "total",
+       "kind": "name",
+       "line": 4,
+       "col": 5
+      },
+      {
+       "text": "=",
+       "kind": "symbol",
+       "line": 4,
+       "col": 11
+      },
+      {
+       "text": "price",
+       "kind": "name",
+       "line": 4,
+       "col": 13
+      },
+      {
+       "text": "+",
+       "kind": "symbol",
+       "line": 4,
+       "col": 19
+      },
+      {
+       "text": "taks",
+       "kind": "name",
+       "line": 4,
+       "col": 21
+      },
+      {
+       "text": "console",
+       "kind": "name",
+       "line": 5,
+       "col": 1
+      },
+      {
+       "text": ".",
+       "kind": "symbol",
+       "line": 5,
+       "col": 8
+      },
+      {
+       "text": "log",
+       "kind": "name",
+       "line": 5,
+       "col": 9
+      },
+      {
+       "text": "(",
+       "kind": "symbol",
+       "line": 5,
+       "col": 12
+      },
+      {
+       "text": "total",
+       "kind": "name",
+       "line": 5,
+       "col": 13
+      },
+      {
+       "text": ")",
+       "kind": "symbol",
+       "line": 5,
+       "col": 18
+      }
+     ]
+    }
+   },
+   {
+    "seq": 1,
+    "action": 2,
+    "kind": "code.tree",
+    "data": {
+     "file": "main.js",
+     "trees": [
+      {
+       "label": "console.log( )",
+       "kind": "call",
+       "op": "console.log",
+       "line": 1,
+       "to": 1,
+       "children": [
+        {
+         "label": "'Hello'",
+         "kind": "value",
+         "value": "Hello",
+         "line": 1,
+         "to": 1,
+         "children": [],
+         "text": "'Hello'"
+        }
+       ],
+       "text": "console.log('Hello')"
+      },
+      {
+       "label": "let price =",
+       "kind": "statement",
+       "op": "price",
+       "line": 2,
+       "to": 2,
+       "children": [
+        {
+         "label": "40",
+         "kind": "value",
+         "value": 40,
+         "line": 2,
+         "to": 2,
+         "children": [],
+         "text": "40"
+        }
+       ],
+       "text": "let price = 40"
+      },
+      {
+       "label": "let tax =",
+       "kind": "statement",
+       "op": "tax",
+       "line": 3,
+       "to": 3,
+       "children": [
+        {
+         "label": "2",
+         "kind": "value",
+         "value": 2,
+         "line": 3,
+         "to": 3,
+         "children": [],
+         "text": "2"
+        }
+       ],
+       "text": "let tax = 2"
+      },
+      {
+       "label": "let total =",
+       "kind": "statement",
+       "op": "total",
+       "line": 4,
+       "to": 4,
+       "children": [
+        {
+         "label": "+",
+         "kind": "operator",
+         "op": "+",
+         "line": 4,
+         "to": 4,
+         "children": [
+          {
+           "label": "price",
+           "kind": "name",
+           "op": "price",
+           "line": 4,
+           "to": 4,
+           "children": [],
+           "text": "price"
+          },
+          {
+           "label": "taks",
+           "kind": "name",
+           "op": "taks",
+           "line": 4,
+           "to": 4,
+           "children": [],
+           "text": "taks"
+          }
+         ],
+         "text": "price + taks"
+        }
+       ],
+       "text": "let total = price + taks"
+      },
+      {
+       "label": "console.log( )",
+       "kind": "call",
+       "op": "console.log",
+       "line": 5,
+       "to": 5,
+       "children": [
+        {
+         "label": "total",
+         "kind": "name",
+         "op": "total",
+         "line": 5,
+         "to": 5,
+         "children": [],
+         "text": "total"
+        }
+       ],
+       "text": "console.log(total)"
+      }
+     ]
+    }
+   },
+   {
+    "seq": 2,
+    "action": 3,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    },
+    "data": {
+     "step": 0,
+     "node": "ExpressionStatement"
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "console",
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    },
+    "data": {
+     "method": "log",
+     "text": "Hello"
+    }
+   },
+   {
+    "seq": 4,
+    "action": 4,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 1
+    },
+    "data": {
+     "step": 1,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 5,
+    "action": 4,
+    "kind": "var.set",
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 5
+    },
+    "data": {
+     "name": "price",
+     "value": 40
+    }
+   },
+   {
+    "seq": 6,
+    "action": 5,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 1
+    },
+    "data": {
+     "step": 3,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 7,
+    "action": 5,
+    "kind": "var.set",
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 5
+    },
+    "data": {
+     "name": "tax",
+     "value": 2
+    }
+   },
+   {
+    "seq": 8,
+    "action": 6,
+    "kind": "code.line",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 1
+    },
+    "data": {
+     "step": 5,
+     "node": "VariableDeclaration"
+    }
+   },
+   {
+    "seq": 9,
+    "action": 6,
+    "kind": "error",
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 1
+    },
+    "data": {
+     "name": "ReferenceError",
+     "message": "'taks' is not defined",
+     "uncaught": true
+    }
+   },
+   {
+    "seq": 10,
+    "action": 6,
+    "kind": "stack",
+    "data": {
+     "frames": []
+    }
+   }
+  ]
+ }
+}

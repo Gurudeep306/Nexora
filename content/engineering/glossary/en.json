@@ -126,5 +126,29 @@
   "pixel": {
     "term": "pixel",
     "definition": "One dot of a picture, kept as numbers: one for a shade of grey, or three for red, green and blue."
+  },
+  "source-code": {
+    "term": "source code",
+    "definition": "A program as a person writes it: text in a programming language, which a compiler or an interpreter reads before anything runs."
+  },
+  "parse": {
+    "term": "parse",
+    "definition": "To group a program's words into a tree by the language's grammar, showing what belongs to what. A program that breaks the grammar cannot be parsed."
+  },
+  "interpreter": {
+    "term": "interpreter",
+    "definition": "A program that runs another program itself, part by part, without first making a separate program for the processor."
+  },
+  "compiler": {
+    "term": "compiler",
+    "definition": "A program that translates a whole program, before it runs, into another program, usually machine code the processor can run on its own."
+  },
+  "syntax-error": {
+    "term": "syntax error",
+    "definition": "A mistake that breaks a language's grammar, so the program cannot be read. Found before the program runs."
+  },
+  "runtime-error": {
+    "term": "runtime error",
+    "definition": "A mistake found only when a statement runs and cannot be done, such as using a name that has no value."
   }
 }

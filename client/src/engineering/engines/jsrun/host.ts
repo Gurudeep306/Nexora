@@ -5,11 +5,15 @@
   A run's record:
     inputs: { files: { 'main.js': '…', 'pages.js': '…' }, entry: 'main.js',
               module?: true, hostModules?: { 'nexora:server': '…' } }
-    knobs:  { maxSteps?: 50000, maxMs?: 2000, instrument?: true, budgetPerAction?: false, threads?: false }
+    knobs:  { maxSteps?: 50000, maxMs?: 2000, instrument?: true, budgetPerAction?: false, threads?: false, read?: false }
             (budgetPerAction: each action gets the full step budget again, as a
             server answering many requests needs)
             (instrument: false runs the same code unrecorded: the plain half of
             the test262 comparison)
+            (read, 1.3.0: before the entry file runs, record how it was read:
+            `code.words`, its words, then `code.tree`, its tree, both from
+            core/read.ts; a program the reader cannot read stops at that
+            point with its SyntaxError, before any line runs)
     seed:   Math.random's seed (Date reads a virtual clock from 2026-01-01 UTC)
     actions: [{ type: 'call', module: './main.js', export: 'handle', args: [...] }, …]
 
@@ -34,9 +38,11 @@ import { eventLog, type EventLog } from '../core/log.ts'
 import { runRecord } from '../core/replay.ts'
 import { KINDS, type KindRegistry } from '../kinds.ts'
 import { instrument, InstrumentError, type StepInfo } from './core/instrument.ts'
+import { readTree, readWords } from './core/read.ts'
 import { DEFAULT_START_MS, preludeSource } from './prelude.ts'
 
-export const JSRUN_VERSION = '1.2.0'
+import { JSRUN_VERSION } from './version.ts'
+export { JSRUN_VERSION }
 
 export interface JsRunInputs {
   files: Record<string, string>
@@ -412,18 +418,28 @@ export function jsrun(options: JsRunOptions = {}): Engine & { stopReason(): stri
       // Instrument every lesson file up front (one table for all of them).
       table = []
       const code: Record<string, string> = {}
+      const reading = record.knobs.read === true
       for (const [name, src] of Object.entries(sources)) {
         if (!recorded) {
           code[name] = src
           continue
         }
         try {
+          // Reading (1.3.0): the words, then the tree, the way the parser meets them
+          if (reading && name === inputs.entry) {
+            emit('code.words', { file: name, words: readWords(src, module) })
+            const trees = readTree(src, module)
+            emit('code.tree', { file: name, trees })
+          }
           const out = instrument(src, { file: name, module, base: table.length, threads: threadsMode })
           table.push(...out.table)
           code[name] = out.code
         } catch (e) {
-          const err = e as InstrumentError
-          emit('error', { name: 'SyntaxError', message: err.message, uncaught: true }, { at: { file: name, line: err.line ?? 1, col: err.col ?? 1 } })
+          // acorn's own SyntaxError (from the reader) carries `loc`; the instrumentation pass's its line and column
+          const err = e as InstrumentError & { loc?: { line: number; column: number } }
+          const line = err.loc?.line ?? err.line ?? 1
+          const col = err.loc ? err.loc.column + 1 : (err.col ?? 1)
+          emit('error', { name: 'SyntaxError', message: err.message.replace(/\s*\(\d+:\d+\)$/, ''), uncaught: true }, { at: { file: name, line, col } })
           deliver()
           return
         }

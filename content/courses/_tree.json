@@ -8474,7 +8474,7 @@
     2460,
     2534
    ],
-   "lessons": 6,
+   "lessons": 7,
    "written": 3,
    "size": {
     "w": 4636,
@@ -8563,6 +8563,12 @@
        "title": "How is everything stored as numbers?",
        "href": "/courses/engineering/15-02-stored-as-numbers",
        "minutes": 20
+      },
+      {
+       "id": "15-03",
+       "title": "What is a program, and how does code become something running?",
+       "href": "/courses/engineering/15-03-what-is-a-program",
+       "minutes": 25
       }
      ],
      "at": [

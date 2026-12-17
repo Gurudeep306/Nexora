@@ -20,6 +20,10 @@
     machine  the toy machine's cells (Module 15, P42): the scene plays the
              machine instead of a browser and a server, and its actions
              are the machine's (step, run, set, encode, reset)
+    program  a small program's text (Module 15, lesson 15-03): the scene
+             plays jsrun on it alone, reading it first (its words, then its
+             tree) and then running it, a step per statement and per call
+             (views/time/story.ts, programSteps); it has no actions
     type     true for "type your own" (lesson 15-02), on a machine scene:
              under the stage, a box for the learner's own text; each
              "Write it" replaces the text of the scene's first `encode`
@@ -42,7 +46,7 @@
 */
 import type { MachineAction } from '../engines/machine/core/engine.ts'
 import type { SceneStory, StoryAction, StoryRecord, StoryRun } from '../views/time/story.ts'
-import { firstActions, machineStory, playStory, storyRecord } from '../views/time/story.ts'
+import { firstActions, machineStory, playStory, programStory, storyRecord } from '../views/time/story.ts'
 import type { ViewId } from '../views/Stage.tsx'
 import type { LessonBundle } from './content.ts'
 import type { WorldView } from '../views/time/TwoWorlds.tsx'
@@ -58,6 +62,7 @@ export interface SceneDef {
   play?: 'server'
   compose?: boolean
   machine?: (number | string)[]
+  program?: string
   type?: boolean
   worlds?: { b: { entry?: string; actions?: StoryAction[] }; view: WorldView; labels: [string, string] }
   knobs?: { id: string; label: string; values: KnobValue[] }[]
@@ -119,6 +124,7 @@ const base = (f: string) => f.split('/').pop()!
 /** The story record a scene plays: the lesson's code on its host, the scene's actions, seed 1. */
 export function sceneRecord(bundle: LessonBundle, scene: SceneDef): SceneStory {
   if (scene.machine) return machineStory(scene.machine, (scene.actions ?? []) as MachineAction[])
+  if (scene.program !== undefined) return programStory(scene.program)
   const files: Record<string, string> = {}
   for (const [path, text] of Object.entries(bundle.files)) files[base(path)] = text
   const entry = base(scene.entry ?? bundle.lesson.code[0] ?? 'server.js')
@@ -159,7 +165,7 @@ export function cachedPlayer(play: Player): Player {
 
 /** Plays a story in the page: the Browser model with the Sandbox's code in a worker. */
 export async function playInPage(record: SceneStory): Promise<StoryRun> {
-  if (record.engine === 'machine') return playStory(record, { sandbox: () => Promise.reject(new Error('the toy machine needs no server')) })
+  if (record.engine === 'machine' || record.engine === 'jsrun') return playStory(record, { sandbox: () => Promise.reject(new Error('a machine or program story needs no server')) })
   const { Sandbox } = await import('../engines/sandbox/engine.ts')
   return playStory(record, { sandbox: (o) => Sandbox.app(o) })
 }

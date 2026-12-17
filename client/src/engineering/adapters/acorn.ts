@@ -1,8 +1,9 @@
 /*
   Adapter: parsing JavaScript with acorn (MIT, pinned; TECH.md §4). jsrun's
-  instrumentation pass reads ESTree nodes through this file only.
+  instrumentation pass reads ESTree nodes through this file only, and its
+  reader (jsrun/core/read.ts) the program's words.
 */
-import { parse } from 'acorn'
+import { parse, tokenizer } from 'acorn'
 
 /** An ESTree node, loosely typed: the instrumentation reads and rewrites it by its `type`. */
 // oxlint-disable-next-line typescript/no-explicit-any -- ESTree nodes are open-ended records
@@ -27,4 +28,22 @@ export function parseProgram(source: string, { module }: ParseOptions): EsNode {
     allowReturnOutsideFunction: false,
     allowAwaitOutsideFunction: false,
   }) as unknown as EsNode
+}
+
+/** One word of a program as acorn's tokenizer reads it: its token type's label ('name', 'num', 'string', '+/-'…), whether it is a keyword, its text and place. */
+export interface Token {
+  type: string
+  keyword: boolean
+  text: string
+  line: number
+  col: number
+}
+
+/** A program's words, in order, with the same rules as parseProgram. Throws SyntaxError at a character no word can start with. */
+export function tokenize(source: string, { module }: ParseOptions): Token[] {
+  const out: Token[] = []
+  for (const t of tokenizer(source, { ecmaVersion: 'latest', sourceType: module ? 'module' : 'script', locations: true, allowHashBang: true })) {
+    out.push({ type: t.type.label, keyword: !!t.type.keyword, text: source.slice(t.start, t.end), line: t.loc?.start.line ?? 1, col: (t.loc?.start.column ?? 0) + 1 })
+  }
+  return out
 }

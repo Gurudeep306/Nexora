@@ -33,6 +33,7 @@ import { Button } from '@/components/sc/button'
 import type { Translator } from '@/engineering/i18n/t'
 import { BROWSER_VERSION, type BrowserAction } from '@/engineering/engines/browser/core/browser'
 import { MACHINE_VERSION } from '@/engineering/engines/machine/core/engine'
+import { JSRUN_VERSION } from '@/engineering/engines/jsrun/version'
 import { ServerRole } from '@/engineering/roles/ServerRole'
 import { deviceError, reportDeviceError, VIEWS_VERSION } from '@/engineering/rig/report'
 import { Stage, type StageApi } from '@/engineering/views/Stage'
@@ -116,7 +117,7 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
         (e) => {
           // Shown in the console too, so the lesson runner and a developer see it (the learner sees "couldn't run").
           console.error('Engineering: a step could not run', e)
-          reportDeviceError(deviceError(e, { lesson: lessonId, step: stepId, engine: scene.machine ? 'machine' : 'browser', version: scene.machine ? MACHINE_VERSION : BROWSER_VERSION }))
+          reportDeviceError(deviceError(e, { lesson: lessonId, step: stepId, engine: scene.machine ? 'machine' : scene.program !== undefined ? 'jsrun' : 'browser', version: scene.machine ? MACHINE_VERSION : scene.program !== undefined ? JSRUN_VERSION : BROWSER_VERSION }))
           if (live) setState({ key, run: null, failed: true })
         },
       )

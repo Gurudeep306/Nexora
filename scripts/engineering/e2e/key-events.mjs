@@ -64,7 +64,8 @@ export async function playLesson(dir) {
   for (const name of Object.keys(mod).sort()) {
     const scene = mod[name]
     if (!scene || typeof scene !== 'object' || !Array.isArray(scene.views)) continue
-    if (!scene.actions?.length) {
+    // a scene with nothing played shows its views empty; a program scene (lesson 15-03) plays its program, with no actions
+    if (!scene.actions?.length && scene.program === undefined) {
       scenes[name] = []
       continue
     }

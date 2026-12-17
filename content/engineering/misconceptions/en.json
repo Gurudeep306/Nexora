@@ -31,5 +31,11 @@
   "numbers-stop-at-max": "A number too big for its space is kept as the biggest number that fits.",
   "cells-grow": "A memory cell grows to hold whatever number is put in it.",
   "computer-refuses-big-numbers": "A computer always stops with an error when a number is too big.",
-  "same-word-same-bytes": "A word takes the same number of bytes whatever script it is written in."
+  "same-word-same-bytes": "A word takes the same number of bytes whatever script it is written in.",
+  "function-runs-before-its-input": "A function starts first and works out what it was given inside itself.",
+  "code-runs-left-to-right": "A line of code is worked out left to right, in the order its words are written.",
+  "code-runs-top-to-bottom": "A program runs its lines from top to bottom, so a function's lines run where they are written.",
+  "names-checked-before-run": "A language checks that every name has a value before it runs any line.",
+  "missing-value-is-zero": "A name that was never given a value counts as 0.",
+  "computer-guesses-meaning": "A computer works out what you meant when a name is misspelled."
 }
