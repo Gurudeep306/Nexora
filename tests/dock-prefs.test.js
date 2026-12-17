@@ -68,3 +68,14 @@ test('v9: no repeated icons: PYQs fold into GATE, Search and Messages leave', as
   // A Dock left with nothing gets the default.
   assert.deepEqual(sanitizeDock({ v: 8, pinned: ['search'] }).pinned, DEFAULT_DOCK.pinned);
 });
+
+test('Nexora Engineering: pinned for new members; a Dock someone already has keeps its pins', async () => {
+  const { sanitizeDock, DEFAULT_DOCK, DOCK_BY_ID } = await store();
+  assert.ok(DEFAULT_DOCK.pinned.includes('engineering'));
+  assert.equal(DOCK_BY_ID.get('engineering').to, '/engineering');
+  // a saved v9 Dock is the member's own arrangement: nothing is added to it
+  const mine = ['hub', 'learn', 'gate', 'problems', 'contests', 'social'];
+  assert.deepEqual(sanitizeDock({ v: 9, pinned: mine }).pinned, mine);
+  // a new member's Dock (the default, saved once) keeps Engineering
+  assert.deepEqual(sanitizeDock({ v: 9, pinned: DEFAULT_DOCK.pinned }).pinned, DEFAULT_DOCK.pinned);
+});
