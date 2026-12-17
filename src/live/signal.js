@@ -34,6 +34,30 @@ const CHAT_MAX = 2000;
 const HISTORY = 150;
 const REACTIONS = new Set(["👍", "👏", "😂", "🎉", "🤔", "❤️", "✅", "❓"]);
 const newId = () => crypto.randomBytes(9).toString("base64url");
+const CAPTION_MAX = 300; // characters of one caption line
+const LASER_POINTS = 64; // points in one laser message
+const SPOKE_TO_LOWER_MS = 3000; // a raised hand lowers itself after its owner has spoken this long
+
+/** Raised hands, first raised first: [{ peerId, raisedAt }]. A hand raised again goes to the back. */
+function handQueue(s) {
+  return [...s.peers.values()]
+    .filter((p) => p.hand && p.raisedAt)
+    .sort((a, b) => a.raisedAt - b.raisedAt)
+    .map((p) => ({ peerId: p.peerId, raisedAt: p.raisedAt }));
+}
+
+/** Laser points from the board: [x, y, t] with x, y in 0…1 of the page and t ms since the stroke began. */
+function cleanLaser(pts) {
+  if (!Array.isArray(pts) || !pts.length || pts.length > LASER_POINTS) return null;
+  const out = [];
+  for (const q of pts) {
+    if (!Array.isArray(q) || q.length !== 3) return null;
+    const [x, y, t] = q.map(Number);
+    if (![x, y, t].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || t < 0 || t > 600_000) return null;
+    out.push([Math.round(x * 10000) / 10000, Math.round(y * 10000) / 10000, Math.round(t)]);
+  }
+  return out;
+}
 
 /** A small per-socket budget for each kind of event. */
 function budget() {
@@ -305,11 +329,60 @@ function createLiveSignal({ io, getSessionUser, socketAccess, realtime }) {
       }
     });
 
+    // Raised hands queue in the order they went up; raising again goes to the back.
     socket.on("hand", (payload) => {
       const c = ctx();
       if (!c || !allow("hand", 20, 10_000)) return;
-      c.p.hand = !!payload?.up;
-      to(socket.data.code).emit("hand", { peerId: c.p.peerId, up: c.p.hand, at: Date.now() });
+      const up = !!payload?.up;
+      const at = Date.now();
+      if (up && !c.p.hand) c.p.raisedAt = at;
+      if (!up) c.p.raisedAt = null;
+      c.p.hand = up;
+      to(socket.data.code).emit("hand", { peerId: c.p.peerId, up, at, raisedAt: c.p.raisedAt || null, queue: handQueue(c.s) });
+    });
+
+    // "I have spoken" from the hand's owner only (their own mic level): after 3 s of
+    // speaking with the hand up, the hand lowers itself.
+    socket.on("spoke", (payload) => {
+      const c = ctx();
+      if (!c || !allow("spoke", 20, 10_000)) return;
+      const { p, s } = c;
+      if (!p.hand || !p.raisedAt || p.role === "viewer" || !p.mic) return;
+      const ms = Number(payload?.ms);
+      // Nobody speaks for longer than the hand has been up.
+      if (!Number.isFinite(ms) || ms < SPOKE_TO_LOWER_MS || Date.now() - p.raisedAt < SPOKE_TO_LOWER_MS) return;
+      p.hand = false;
+      p.raisedAt = null;
+      const at = Date.now();
+      to(socket.data.code).emit("hand:auto-lower", { peerId: p.peerId, at });
+      to(socket.data.code).emit("hand", { peerId: p.peerId, up: false, at, raisedAt: null, queue: handQueue(s), auto: true });
+    });
+
+    // Live captions: each speaker captions their own mic and sends the text; it
+    // reaches only this room and is never stored. Watchers in a lecture can't send.
+    socket.on("caption", (payload) => {
+      const c = ctx();
+      if (!c) return;
+      const { p } = c;
+      if (p.role === "viewer" || !p.mic) return;
+      if (!allow("caption", 30, 10_000)) return;
+      const text = String(payload?.text ?? "").replace(/\s+/g, " ").trim().slice(0, CAPTION_MAX);
+      if (!text) return;
+      to(socket.data.code).emit("caption", { peerId: p.peerId, name: p.name, text, final: payload?.final === true, at: Date.now() });
+    });
+
+    // The board's laser: points pass straight on to the others in the room (not stored, not in undo).
+    socket.on("laser", (payload) => {
+      const c = ctx();
+      if (!c) return;
+      const { p } = c;
+      if (p.role === "viewer") return;
+      if (!allow("laser", 60, 1_000)) return;
+      if (payload?.clear === true) return socket.to(`live:${socket.data.code}`).emit("laser", { peerId: p.peerId, clear: true });
+      const pts = cleanLaser(payload?.pts);
+      if (!pts) return;
+      const page = Number.isInteger(payload?.page) && payload.page >= 0 && payload.page < 1000 ? payload.page : 0;
+      socket.to(`live:${socket.data.code}`).emit("laser", { peerId: p.peerId, page, stroke: String(payload?.stroke ?? "").slice(0, 24), pts, end: payload?.end === true });
     });
 
     // Everyone is told when someone records the room.
@@ -318,7 +391,8 @@ function createLiveSignal({ io, getSessionUser, socketAccess, realtime }) {
       if (!c || !allow("recording", 10, 10_000)) return;
       if (payload?.on && !config.peekConfig().recording) return socket.emit("room", { recordingOff: true });
       c.p.recording = !!payload?.on;
-      to(socket.data.code).emit("recording", { peerId: c.p.peerId, on: c.p.recording, name: c.p.name });
+      c.p.recordingPaused = c.p.recording && payload?.paused === true;
+      to(socket.data.code).emit("recording", { peerId: c.p.peerId, on: c.p.recording, paused: c.p.recordingPaused, name: c.p.name });
     });
 
     socket.on("react", (payload) => {
@@ -588,6 +662,9 @@ function createLiveSignal({ io, getSessionUser, socketAccess, realtime }) {
     const s = rooms.get(room.code);
     nsp.to(`live:${room.code}`).emit("ended", { reason });
     if (s) {
+      // Everyone still inside was there until the end (recent rooms show how long a room ran).
+      const inside = [...new Set([...s.peers.values()].map((p) => p.username))];
+      if (inside.length) await run(`UPDATE live_attendance SET last_at=? WHERE room_id=? AND username IN (${inside.map(() => "?").join(",")})`, [Date.now(), room.id, ...inside]).catch(() => {});
       for (const w of s.waiting.values()) nsp.sockets.get(w.socketId)?.emit("denied", { reason });
       for (const p of s.peers.values()) {
         const ps = nsp.sockets.get(p.socketId);
@@ -603,9 +680,12 @@ function createLiveSignal({ io, getSessionUser, socketAccess, realtime }) {
     run("DELETE FROM live_devices WHERE room_id=?", [room.id]).catch(() => {});
   }
 
-  const api = { nsp, endRoom, realtime };
+  /** Tells everyone in a room (the HTTP routes use it: a new name, a lecture going live). */
+  const broadcast = (code, event, data) => nsp.to(`live:${code}`).emit(event, data);
+
+  const api = { nsp, endRoom, broadcast, realtime };
   module.exports.current = api;
   return api;
 }
 
-module.exports = { createLiveSignal };
+module.exports = { createLiveSignal, handQueue, cleanLaser };
