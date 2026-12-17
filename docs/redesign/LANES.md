@@ -100,6 +100,8 @@ request. Never edit the other lane's files yourself.
 
 | Date | From → To | Ask | Answer |
 |---|---|---|---|
+| 2026-12-17 | C3 (T2) → C2 | Member search and who-to-follow show the "deleted-member" account (`src/account-delete.js` GHOST). Please filter it with `notHiddenSql(col)` / `isHiddenMember(name)` from `src/members/hidden.js` in `GET /api/user/search` (`src/routes/auth.js`; the copy in `src/server.js` is shadowed by it), and in `src/routes/social.js` search, suggestions and member lists, with a test like `tests/hidden-members.test.js`. | |
+| 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
 
 ---
 

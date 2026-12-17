@@ -3724,6 +3724,8 @@ const { NEXUS_NODES } = require("./nexus/dsa-nodes");
 const nexusSubjects = require("./nexus/subjects");
 const nexusCache = require("./nexus/user-cache");
 const nexusRanks = require("./nexus/ranks");
+// Placeholder accounts (the deleted-member one) stay out of lists, boards and search.
+const { notHiddenSql } = require("./members/hidden");
 
 const ZONE_NAMES = [
   "",
@@ -5944,7 +5946,7 @@ async function computeLeaderboard(type, limit) {
       -- Per-user totals kept in step with progress / daily_activity by
       -- triggers (src/db.js initUserStats): ~2 rows read per user.
       LEFT JOIN user_stats us ON us.username = u.username
-      WHERE u.username IS NOT NULL
+      WHERE u.username IS NOT NULL AND ${notHiddenSql("u.username")}
       ORDER BY ${type === "solved" ? "total_solved DESC, total_xp DESC" : "total_xp DESC, total_solved DESC"}
       LIMIT ?`,
       [type === "streak" ? 500 : limit],
