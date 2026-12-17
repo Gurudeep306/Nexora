@@ -5583,6 +5583,8 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
 // Lane C2 routers:
 // (end of lane C2)
 // Lane C3 routers:
+// Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
+app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
 // (end of lane C3)
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
@@ -6318,8 +6320,6 @@ app.get(
 
 app.use(createLearnRouter({ get, all, run }));
 app.use(require("./routes/today").createTodayRouter({ all }));
-// Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
-app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
 
 // GATE CSE / IT / DA past-year question bank
 app.use(createGateRouter());

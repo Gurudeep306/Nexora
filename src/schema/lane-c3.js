@@ -7,6 +7,21 @@
 const STATEMENTS = [
 ];
 
-module.exports = async function laneSchema({ runBatch }) {
+// Columns this lane adds to existing tables, added once when missing:
+// [table, column, type].
+const COLUMNS = [
+  // Milestones (src/milestones.js): a plain name beside the old game name, and
+  // surprises that are only counted until earned. Ids stay the same.
+  ["achievements", "title_plain", "TEXT"],
+  ["achievements", "hidden", "INTEGER DEFAULT 0"],
+];
+
+module.exports = async function laneSchema({ run, runBatch, columnsOf }) {
   if (STATEMENTS.length) await runBatch(STATEMENTS);
+  for (const [table, column, type] of COLUMNS) {
+    if (!(await columnsOf(table)).includes(column)) await run(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+  }
+  // The milestones' plain names and which are hidden until earned (04 §4.1).
+  // eslint-disable-next-line global-require
+  await require("../milestones").seedMilestoneNames({ all: require("../db").all, run });
 };
