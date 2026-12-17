@@ -33,6 +33,7 @@ public/uploads/*
 # Video explanations (src/routes/explain.js) live on the server's disk.
 /data/explain/
 /data/guru/
+/data/og/
 !public/uploads/.gitkeep
 
 

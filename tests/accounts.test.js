@@ -25,7 +25,10 @@ function net(routes) {
 }
 
 test.before(async () => {
+  // The real schema: connecting GitHub also records a sign-in identity (src/identities.js).
+  await require("../src/db").initDb();
   await accounts.init();
+  for (const u of ["gus", "hal"]) await run("INSERT OR IGNORE INTO users(username, created_at) VALUES(?, ?)", [u, Date.now()]);
 });
 test.after(() => accounts.setFetch(null));
 
@@ -232,6 +235,7 @@ test("GitHub: connected through OAuth only; the token is used once and revoked; 
   const stored = await require("../src/db").get("SELECT token, stats_json FROM linked_accounts WHERE username='gus' AND platform='github'");
   assert.equal(stored.token, null);
   assert.ok(!stored.stats_json.includes("gho_test"), "the token is never stored");
+  assert.equal((await require("../src/identities").findLinked("github", 1))?.username, "gus", "the connected GitHub signs in to gus");
   const r = await accounts.importSolved("gus", "github", { catalog: [], markSolved: async () => 0 });
   assert.deepEqual([r.account.stats.repos, r.account.stats.followers, r.account.stats.contributions], [13, 31, 140], "refresh updates public numbers, keeps contributions");
   // One GitHub account, one Nexora account.

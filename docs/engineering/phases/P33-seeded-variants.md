@@ -1,6 +1,6 @@
 # P33 — Seeded variants and the daily incident
 
-**Status:** not started. **Branch:** `claude/eng-p33-seeded-variants-<timestamp>`.
+**Status:** in progress (seeded variants built; the daily incident next). **Branch:** `claude/eng-p33-seeded-variants-<timestamp>`.
 **Pull request title:** `Engineering P33: Seeded variants and the daily incident`.
 
 ## Goal
@@ -47,6 +47,34 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Done when
 
 - All tests pass; the pilot's check runs in variant form.
+
+## Where it stands (2026-12-17)
+
+Contract first (Gurudeep306/Nexora#478: C6 seeded variants and the daily
+incident's files, C7 the variant and daily routes and `eng_daily`).
+
+Seeded variants (steps 1–3), built:
+
+- The generator, `client/src/engineering/variants/variants.ts`: values drawn
+  from a seed with the engines' own generator, in name order; `{name}` in
+  the text filled in the learner's number format; a question answered
+  `"variant"` worked out by the lesson's `variants.ts` with the engines; a
+  variant refused when a question has no right option or several, or two
+  options read the same, and the next seed tried (`#1` … `#19`).
+- Lesson 02-01's check keeps its six questions and gains c7, seeded (the
+  item and the number of refreshes), whose answer the Sandbox counts by
+  running the lesson's first server.
+- The server draws the variant per learner and try (`GET …/variant`; the seed
+  holds a hash of the account, never the account), grades each try by its
+  own variant, and grades a device's own seed the same way on join. The page
+  shows the variant's values and a new variant after each try; on a device
+  it draws the variant itself.
+- The checker's rule 16 (100 seeds per lesson) and
+  `tests/engineering-variants.test.js` (1,000 seeds, the same seed twice,
+  refusals, the server and the device store).
+
+Still to do: step 4, the daily incident (`/engineering/daily`, its cases,
+the streak and the XP).
 
 ## Out of scope
 
