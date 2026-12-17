@@ -1,6 +1,6 @@
 /*
-  Settings → Learning under Nexora Ink (docs/redesign/06 E8): goals, the
-  keyboard, and the code editor (E9; its own page in 12d-2c). Everything saves
+  Settings → Learning under Nexora Ink (docs/redesign/06 E8): goals and the
+  keyboard (the code editor has its own page, E9). Everything saves
   at once and says "Saved".
     Daily goal   the problems a day Home counts (key daily_goal).
     GATE paper   the same choice as GATE's paper menu (gate/ink/PaperMenu.tsx):
@@ -23,7 +23,6 @@ import { useGatePlan } from '@/gate/shell/useGateData'
 import { DEFAULT_PLAN, readLocalPlan } from '@/gate/insights/planInputs'
 import { Row, SavedLine, Section, useSaveState } from './kit'
 import { ChoiceRow } from './prefs'
-import { EditorSettings } from './EditorSettings'
 
 type Paper = 'CSE' | 'DA' | 'BOTH'
 
@@ -96,7 +95,6 @@ export function LearningPage() {
         </Row>
       </Section>
       <SavedLine state={state.state} />
-      <EditorSettings />
     </>
   )
 }
