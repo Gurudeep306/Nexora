@@ -1,0 +1,64 @@
+/*
+  The phone top bar (docs/redesign/02-shell.md §4, phone): on deep pages a
+  "‹ Parent" back link (useSmartBack, as BackButton: the page you came from,
+  else one level up) with the page title beside it, else the area name as the
+  title; on the right Search (⌘K as a full sheet), Ask, the bell, the timer
+  while a block runs (minutes only), and the avatar that opens the You sheet.
+  Every target is 44×44.
+*/
+import type { RefObject } from 'react'
+import { useAuth } from '@/context/AuthContext'
+import { useSite } from '@/context/SiteContext'
+import { openAssistantEvent } from '@/context/AgentContext'
+import { PersonAvatar } from '@/components/sc/avatar'
+import { Icon } from '@/components/icon/Icon'
+import { ChevronLeft } from '@/components/icon/lucide'
+import { InboxBell } from './inbox/InboxPanel'
+import { FocusTimer } from '@/components/layout/FocusTimer'
+import { openCommandPalette } from '@/components/layout/palette'
+import { useSmartBack } from '@/lib/backNav'
+import { useFocus } from '@/lib/focusTimer'
+import { usePageCrumbs } from './crumbsStore'
+
+export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youRef?: RefObject<HTMLButtonElement | null> }) {
+  const { user } = useAuth()
+  const { featureOn } = useSite()
+  const trail = usePageCrumbs({ username: user?.username ?? null })
+  const back = useSmartBack()
+  const timerOn = useFocus().phase !== 'idle'
+  const deep = trail.length > 1
+  const title = trail[trail.length - 1]?.label ?? 'NexoraGuru'
+  const name = typeof user?.display_name === 'string' && user.display_name.trim() ? user.display_name : (user?.username ?? '')
+
+  return (
+    <header className="tb tb-phone" data-ui="ink-topbar">
+      {deep && back.target && (
+        <button type="button" className="tb-back" onClick={back.go} aria-label={back.label}>
+          <Icon icon={ChevronLeft} size={20} />
+          <span className="tb-back-label">{back.label.replace(/^Back to /, '')}</span>
+        </button>
+      )}
+      <span className="tb-phone-title">{title}</span>
+      <div className="tb-actions">
+        {timerOn && <FocusTimer />}
+        <button type="button" className="tb-icon tb-touch" onClick={() => openCommandPalette()} aria-label="Search">
+          <Icon line="search" size={20} />
+        </button>
+        {featureOn('ai_tutor') && (
+          <button type="button" className="tb-icon tb-touch" onClick={() => openAssistantEvent()} aria-label="Ask">
+            <Icon line="ask" size={20} />
+          </button>
+        )}
+        <InboxBell touch />
+        {user && (
+          <button ref={youRef} type="button" className="tb-icon tb-touch" onClick={onOpenYou} aria-label="You: account and more" aria-haspopup="dialog">
+            <PersonAvatar name={name} src={typeof user.avatar_url === 'string' ? user.avatar_url : null} id={user.id ?? user.username} size="sm" decorative />
+          </button>
+        )}
+      </div>
+    </header>
+  )
+}
+
+/** Phones: the call sits in a full-width row under the top bar. */
+export { CallCapsule as PhoneCallRow } from './call/CallCapsule'

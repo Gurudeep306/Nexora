@@ -1,10 +1,11 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react'
+import { createContext, lazy, Suspense, useContext, useMemo, type ReactNode } from 'react'
 import { Toaster, toast as sonner } from 'sonner'
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react'
 import { useTheme } from '@/context/ThemeContext'
 import { isJournalKit } from '@/theme/styles'
 import { useInk } from '@/lib/ink'
-import { Toaster as InkToaster } from '@/components/sc/sonner'
+// Nexora Ink parts load on demand: members see the old look until the flip, so they stay out of the first load.
+const ShellToaster = lazy(() => import('@/components/shell/feedback/Toaster').then((m) => ({ default: m.ShellToaster })))
 
 type ToastKind = 'success' | 'error' | 'warning' | 'info'
 
@@ -18,6 +19,11 @@ interface ToastApi {
 
 const ToastContext = createContext<ToastApi | null>(null)
 
+/** Under Nexora Ink, confirmations belong where the change happened, not in a toast. */
+function quietUnderInk(kind: ToastKind): boolean {
+  return kind === 'success' || kind === 'info'
+}
+
 /** Modern toast notifications using the new design system. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const { mode, shown } = useTheme()
@@ -25,9 +31,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const journal = isJournalKit(shown.style)
   const ink = useInk()
   const api = useMemo<ToastApi>(() => {
-    // Nexora Ink (01 §11.25): errors are rare in a toast and stay until closed.
-    const toast = (kind: ToastKind, title: string, description?: string) =>
+    // Nexora Ink (01 §11.25, 02 §14, D36): errors are rare in a toast and stay
+    // until closed; "Saved" and other confirmations are not toasts any more, so
+    // success and info say nothing in production (each page phase removes its
+    // calls; client/scripts/ui/toast-audit.mjs lists what is left).
+    const toast = (kind: ToastKind, title: string, description?: string) => {
+      if (ink && quietUnderInk(kind)) {
+        if (import.meta.env.DEV) console.warn(`[ink] useToast().${kind}("${title}") is silent under Nexora Ink; show it inline instead.`, new Error().stack?.split('\n')[3]?.trim() ?? '')
+        return
+      }
       sonner[kind](title, ink && kind === 'error' ? { description, duration: Infinity } : { description })
+    }
     return {
       toast,
       success: (t, d) => toast('success', t, d),
@@ -40,7 +54,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      {ink ? <InkToaster /> : <Toaster
+      {ink ? (
+        <Suspense fallback={null}>
+          <ShellToaster />
+        </Suspense>
+      ) : <Toaster
         theme={mode}
         position={journal ? 'bottom-left' : 'bottom-right'}
         gap={8}

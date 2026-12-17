@@ -1,5 +1,5 @@
 diff --git a/client/src/components/sc/sonner.tsx b/client/src/components/sc/sonner.tsx
-index b7dcc25d..3650d6fc 100644
+index b7dcc25..5e7baff 100644
 --- a/client/src/components/sc/sonner.tsx
 +++ b/client/src/components/sc/sonner.tsx
 @@ -1,5 +1,8 @@
@@ -12,7 +12,7 @@ index b7dcc25d..3650d6fc 100644
  import { Toaster as Sonner, type ToasterProps } from "sonner"
  import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
  
-@@ -12,7 +15,74 @@ function subscribeMode(cb: () => void) {
+@@ -12,7 +15,77 @@ function subscribeMode(cb: () => void) {
    return () => mo.disconnect()
  }
  
@@ -35,10 +35,13 @@ index b7dcc25d..3650d6fc 100644
 +function InkToaster(props: ToasterProps) {
 +  const theme = useSyncExternalStore(subscribeMode, readMode, () => "light")
 +  const narrow = useSyncExternalStore(subscribeNarrow, readNarrow, () => false)
++  // Only the default toaster listens for ⌘Z (a second, named one must not undo twice).
++  const named = Boolean(props.id)
 +  useEffect(() => {
++    if (named) return
 +    window.addEventListener("keydown", onUndoKey)
 +    return () => window.removeEventListener("keydown", onUndoKey)
-+  }, [])
++  }, [named])
 +  return (
 +    <Sonner
 +      theme={theme as ToasterProps["theme"]}
