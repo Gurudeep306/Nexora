@@ -83,7 +83,7 @@ changed only when an item moves between lanes.
 | S3, sign-in server | C2 | in review: S3a passwords (this pull request), S3b passkeys #424, S3c 503 maintenance #426; "stay signed in" next | |
 | S4, server APIs | C2 | | |
 | Phase 4 | C2 | waits for phase 3 | |
-| Phase 5 | C2 | | |
+| Phase 5 | C2 | in review: the landing in the new look (nav, hero with the one stroke, numbered sequence, Courses and GATE spreads with real stills, Practice and Live, questions, closing call, footer); stills to be retaken once phases 7 and 9 give those pages the new look | (this pull request) |
 | Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
