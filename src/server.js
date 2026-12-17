@@ -6964,6 +6964,12 @@ io.on("connection", (socket) => {
     setInterval(tick, 6 * 3600_000).unref?.();
   }
 
+  // Inbox: cleared notifications are kept 30 days (src/inbox.js). Each
+  // member's are also tidied when they open their Inbox.
+  if (process.env.NODE_ENV !== "test") {
+    setInterval(() => require("./inbox").purgeCleared().catch((e) => console.warn("[inbox]", e.message)), 24 * 3600_000).unref?.();
+  }
+
   // Problem sources an admin marked for daily syncing (checked hourly).
   if (process.env.NODE_ENV !== "test" && process.env.DISABLE_SCRAPER !== "1") {
     const sourcesTick = () => require("./sources").autoSyncDue().catch((e) => console.warn("[sources] auto sync:", e.message));
