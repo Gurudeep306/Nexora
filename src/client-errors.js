@@ -3,6 +3,7 @@
 // admins can see it later (Admin → Server health, phase 12e).
 //
 //   POST /api/client-errors  { ref, route, message, stack?, build?, kind? } → 204
+//   kind: page | app | chunk | panel (a crash) or link ("Report a broken link" on the 404)
 //
 // Anonymous on purpose (a crash can happen before or without sign-in) and
 // small: no username, no page content, no query string, no IP stored. Rate
@@ -28,7 +29,8 @@ function cleanReport(body, userAgent = "") {
   // Keep the path only: a query or a fragment can hold someone's search or a token.
   const route = text(b.route, LIMITS.route).split(/[?#]/)[0];
   if (!/^\/[^\s]*$/.test(route)) return null;
-  const kind = ["page", "app", "chunk", "panel"].includes(b.kind) ? b.kind : "page";
+  // "link": someone reported a broken link from the 404 page (06 D1); the route is the missing address.
+  const kind = ["page", "app", "chunk", "panel", "link"].includes(b.kind) ? b.kind : "page";
   return {
     ref,
     route,
