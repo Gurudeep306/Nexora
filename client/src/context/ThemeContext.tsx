@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_LOOK, lookAttributes, sanitizeLook, type Look } from '@/theme/look'
 import { PALETTE_BY_ID, DEFAULT_PALETTE, resolveMode, type Palette, type ThemeMode } from '@/theme/palettes'
 import { oklchToHex } from '@/theme/color'
@@ -103,6 +103,25 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const preferredMode: ThemeMode = appearance === 'system' ? system : appearance
   const mode = resolveMode(palette, preferredMode)
   const modeLocked = !(palette.dark && palette.light)
+
+  // A mode change never animates under Nexora Ink: transitions are off for one frame (01 §7).
+  const lastMode = useRef(mode)
+  useEffect(() => {
+    if (lastMode.current === mode) return
+    lastMode.current = mode
+    if (!ink) return
+    const root = document.documentElement
+    root.setAttribute('data-theme-switching', '')
+    let b = 0
+    const a = requestAnimationFrame(() => {
+      b = requestAnimationFrame(() => root.removeAttribute('data-theme-switching'))
+    })
+    return () => {
+      cancelAnimationFrame(a)
+      cancelAnimationFrame(b)
+      root.removeAttribute('data-theme-switching')
+    }
+  }, [mode, ink])
 
   useEffect(() => {
     const root = document.documentElement

@@ -153,3 +153,137 @@
   :root[data-ui='ink'] .t-code { font: var(--w-regular) var(--t-code) / var(--lh-code) var(--font-code); font-variant-ligatures: none; }
   :root[data-ui='ink'] .t-num { font-variant-numeric: tabular-nums; }
 }
+
+/* ───────────── Base (docs/redesign/01 §7) ───────────── */
+
+:root[data-ui='ink'] {
+  accent-color: var(--text);
+  caret-color: var(--text);
+  scrollbar-gutter: stable;
+}
+:root[data-ui='ink'] body {
+  font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui);
+  font-feature-settings: var(--ui-features);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color: var(--text);
+  background-color: var(--bg);
+}
+:root[data-ui='ink'] :is(code, kbd, samp, pre) { font-family: var(--font-code); font-variant-ligatures: none; }
+
+/* Focus (D16): 2px link colour, 2px offset; an outline, so Windows High Contrast keeps it */
+:root[data-ui='ink'] :focus { outline: none; }
+:root[data-ui='ink'] :focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] :is(input, textarea, select, [role='combobox']):focus-visible { outline-offset: 1px; }
+/* inside a list or a menu the row shows focus with a fill, not a ring */
+:root[data-ui='ink'] [data-highlighted] { background-color: var(--hover); outline: none; }
+
+:root[data-ui='ink'] ::selection { background-color: var(--selection); color: var(--text); }
+
+:root[data-ui='ink'] :is(.scroll-panel, [data-scroll='panel']) {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--text) 24%, transparent) transparent;
+  overscroll-behavior: contain;
+}
+
+/* Text */
+:root[data-ui='ink'] :is(h1, h2, h3, h4, figcaption, .t-h1, .t-h2, .t-h3, .t-h4) { text-wrap: balance; }
+:root[data-ui='ink'] :is(p, li, dd, blockquote) { text-wrap: pretty; }
+:root[data-ui='ink'] :is(table, time, .t-num, [data-num]) { font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] :is(h1, h2, h3, [id]) { scroll-margin-top: calc(var(--topbar) + 16px); }
+
+/* Links: link colour, underline on hover; always underlined in reading text */
+:root[data-ui='ink'] :is(.t-read, .prose) a {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--link) 45%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+:root[data-ui='ink'] a[data-nav] { color: inherit; }
+
+/* Touch */
+:root[data-ui='ink'] :is(button, a, [role='button'], input, label) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* Every box keeps a transparent border so Windows High Contrast draws it (D12) */
+:root[data-ui='ink'] :is(.surface, .surface-2, .surface-3, [data-slot='card'], [data-slot='popover'], [data-slot='dialog-popup'], [data-slot='sheet-popup'], [data-slot='menu-popup'], [data-slot='tooltip-popup']) {
+  border: 1px solid transparent;
+}
+
+@media (forced-colors: active) {
+  :root[data-ui='ink'] :focus-visible { outline-color: Highlight; }
+  :root[data-ui='ink'] :is(.ink-stop, .ink-line) { forced-color-adjust: none; background-color: CanvasText; }
+  :root[data-ui='ink'] [aria-current='page'] { outline: 1px solid Highlight; }
+}
+
+/* More contrast (prefers-contrast: more) */
+@media (prefers-contrast: more) {
+  :root[data-ui='ink'] { --text-2: var(--text); --text-3: var(--text-2); --hair: var(--edge); --focus-w: 3px; }
+}
+
+/* A mode change never animates (ThemeContext sets data-theme-switching for one frame) */
+:root[data-ui='ink'][data-theme-switching] :is(*, *::before, *::after) { transition: none !important; }
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-ui='ink'] { overscroll-behavior: none; }
+}
+
+@media print {
+  :root[data-ui='ink'] { --bg: #fff; --surface-1: #fff; --surface-2: #fff; --text: #000; --text-2: #222; --text-3: #444; --shadow-1: none; color-scheme: light; }
+  :root[data-ui='ink'] [data-print='hide'] { display: none !important; }
+}
+
+/* ───────────── Motion (01 §8, D19) ───────────── */
+
+/* Page change: only the main column fades and rises 6px; the shell never moves.
+   React's <ViewTransition> (AppLayout) names the page "ink-page". */
+:root[data-ui='ink']::view-transition-group(*) { animation-duration: var(--d-page); animation-timing-function: var(--ease-enter); }
+:root[data-ui='ink']::view-transition-old(.ink-page) { animation: ink-fade-out 120ms var(--ease-leave) both; }
+:root[data-ui='ink']::view-transition-new(.ink-page) { animation: ink-rise-in var(--d-page) var(--ease-enter) both; }
+:root[data-ui='ink']::view-transition-group(sidebar),
+:root[data-ui='ink']::view-transition-group(topbar),
+:root[data-ui='ink']::view-transition-group(tabbar),
+:root[data-ui='ink']::view-transition-group(callpill),
+:root[data-ui='ink']::view-transition-group(aside) { animation: none; }
+/* Navigations started from the keyboard do not animate */
+:root[data-ui='ink']:active-view-transition-type(kbd)::view-transition-group(*),
+:root[data-ui='ink']:active-view-transition-type(kbd)::view-transition-old(*),
+:root[data-ui='ink']:active-view-transition-type(kbd)::view-transition-new(*) { animation: none; }
+@keyframes ink-fade-out { to { opacity: 0; } }
+@keyframes ink-rise-in { from { opacity: 0; transform: translateY(var(--enter-rise)); } }
+@keyframes ink-fade-in { from { opacity: 0; } }
+
+/* Shared moves of one object between pages (names given by the page plans) */
+:root[data-ui='ink']::view-transition-group(.vt-shared) { animation-duration: var(--d-menu); animation-timing-function: var(--ease-move); }
+
+/* Overlays (01 §10.4). Base UI sets data-starting-style / data-ending-style and --transform-origin. */
+:root[data-ui='ink'] .ink-pop { transform-origin: var(--transform-origin); transition: opacity var(--d-menu) var(--ease-enter), transform var(--d-menu) var(--ease-enter); }
+:root[data-ui='ink'] .ink-pop[data-starting-style] { opacity: 0; transform: scale(var(--enter-scale)); }
+:root[data-ui='ink'] .ink-pop[data-ending-style] { opacity: 0; transform: scale(var(--enter-scale)); transition-duration: var(--d-menu-out); transition-timing-function: var(--ease-leave); }
+:root[data-ui='ink'] .ink-dialog { transition: opacity var(--d-dialog) var(--ease-enter), transform var(--d-dialog) var(--ease-enter); }
+:root[data-ui='ink'] .ink-dialog:is([data-starting-style], [data-ending-style]) { opacity: 0; transform: scale(var(--enter-scale)); }
+:root[data-ui='ink'] .ink-dialog[data-ending-style] { transition-duration: var(--d-dialog-out); transition-timing-function: var(--ease-leave); }
+:root[data-ui='ink'] .ink-scrim { transition: opacity 200ms var(--ease-enter); }
+:root[data-ui='ink'] .ink-scrim:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+:root[data-ui='ink'] .ink-sheet-right { transition: transform var(--d-sheet) var(--ease-sheet); }
+:root[data-ui='ink'] .ink-sheet-right:is([data-starting-style], [data-ending-style]) { transform: translateX(100%); }
+:root[data-ui='ink'] .ink-sheet-right[data-ending-style] { transition-duration: var(--d-sheet-out); }
+:root[data-ui='ink'] .ink-sheet-bottom { transition: transform var(--d-sheet) var(--ease-sheet); }
+:root[data-ui='ink'] .ink-sheet-bottom:is([data-starting-style], [data-ending-style]) { transform: translateY(100%); }
+:root[data-ui='ink'] .ink-sheet-bottom[data-ending-style] { transition-duration: var(--d-sheet-out); }
+:root[data-ui='ink'] .ink-instant { transition: none !important; }
+
+/* Reduced motion: the OS setting, or Appearance → Reduce motion (data-reduce-motion="on") */
+:root[data-ui='ink'][data-reduce-motion='on'] { --enter-rise: 0px; --press-scale: 1; --enter-scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] { --enter-rise: 0px; --press-scale: 1; --enter-scale: 1; }
+  :root[data-ui='ink']::view-transition-group(*),
+  :root[data-ui='ink']::view-transition-old(*),
+  :root[data-ui='ink']::view-transition-new(*) { animation-duration: var(--d-reduced) !important; }
+  :root[data-ui='ink']::view-transition-new(.ink-page) { animation-name: ink-fade-in; }
+  :root[data-ui='ink'] :is(.ink-pop, .ink-dialog, .ink-sheet-right, .ink-sheet-bottom) { transition: opacity var(--d-reduced) linear !important; transform: none !important; }
+}
+:root[data-ui='ink'][data-reduce-motion='on']::view-transition-new(.ink-page) { animation-name: ink-fade-in; animation-duration: var(--d-reduced); }
+:root[data-ui='ink'][data-reduce-motion='on'] :is(.ink-pop, .ink-dialog, .ink-sheet-right, .ink-sheet-bottom) { transition: opacity var(--d-reduced) linear !important; transform: none !important; }

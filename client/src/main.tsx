@@ -1,5 +1,4 @@
 import { StrictMode } from 'react'
-import { MotionConfig } from 'motion/react'
 import { createRoot } from 'react-dom/client'
 import { applyTone } from './theme/tone'
 import { applyMaterial } from './theme/material'
@@ -29,6 +28,7 @@ import { ToastProvider } from './components/ui'
 import { SocketProvider } from './lib/socket'
 import { SiteProvider } from './context/SiteContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { InkMotionConfig } from './theme/InkMotionConfig'
 import { DefaultStyleSync } from './components/look/DefaultStyleSync'
 import { initFaviconFx } from './lib/faviconFx'
 import { initSentry } from './lib/sentry'
@@ -48,7 +48,7 @@ applyMaterial()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {/* Every motion animation honours the reduced-motion setting. */}
-    <MotionConfig reducedMotion="user">
+    <InkMotionConfig>
     <ThemeProvider>
       <AuthProvider>
         <ToastProvider>
@@ -61,6 +61,6 @@ createRoot(document.getElementById('root')!).render(
         </ToastProvider>
       </AuthProvider>
     </ThemeProvider>
-    </MotionConfig>
+    </InkMotionConfig>
   </StrictMode>,
 )
