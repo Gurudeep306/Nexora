@@ -1,4 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react'
+import { guestAllowed } from '@/pages/engineering/guest'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useSite } from '@/context/SiteContext'
 import { useAuth } from '@/context/AuthContext'
@@ -41,7 +42,8 @@ export function SiteGate({ children }: { children: ReactNode }) {
   // The handwriting pages open on a tablet or phone that is not signed in;
   // their one-time link is the key (src/routes/hand.js). So does a tablet
   // joining a Live room by QR (src/routes/live-rooms.js).
-  const handDevice = /^\/(pad|snap|live\/d)\/[A-Za-z0-9_-]{20,64}\/?$/.test(pathname) || /^\/reset\/[A-Za-z0-9_-]{40,64}\/?$/.test(pathname)
+  // The Engineering pages a visitor may try before signing up pass too (pages/engineering/guest.ts).
+  const handDevice = /^\/(pad|snap|live\/d)\/[A-Za-z0-9_-]{20,64}\/?$/.test(pathname) || /^\/reset\/[A-Za-z0-9_-]{40,64}\/?$/.test(pathname) || guestAllowed(pathname)
   if (blocked && pathname !== '/auth' && !handDevice) {
     return (
       <Suspense fallback={<Blank />}>

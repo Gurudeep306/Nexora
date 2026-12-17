@@ -3,6 +3,8 @@ import { TEACHER_LIVE } from '@/voice/teacher/available'
 import { LegacyGateRedirect } from '@/gate/LegacyGateRedirect'
 import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
+import { GuestFrame } from '@/pages/engineering/GuestFrame'
+import { guestAllowed } from '@/pages/engineering/guest'
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
@@ -166,6 +168,27 @@ function SettingsRoute() {
 }
 
 /**
+  The app's frame for members; for a visitor without an account, the
+  Engineering pages they may try first open in a light frame of their own
+  (pages/engineering/guest.ts, PRESENTATION.md §4); every other page asks
+  them to sign in.
+*/
+function AppOrGuest() {
+  const { user, loading } = useAuth()
+  const location = useLocation()
+  if (loading) return <PageLoader />
+  if (!user) {
+    if (guestAllowed(location.pathname)) return <GuestFrame />
+    return <Navigate to="/auth" state={{ from: location }} replace />
+  }
+  return (
+    <IdlePrefetch>
+      <AppLayout />
+    </IdlePrefetch>
+  )
+}
+
+/**
  * An address no page knows. Signed in, the 404 sits inside the app frame; signed out, it shows on its
  * own. It is never the sign-in page: that is only for real pages that need an account.
  */
@@ -216,7 +239,7 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
           {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
-          <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
+          <Route element={<AppOrGuest />}>
             <Route path="/hub" element={<HubPage />} />
             <Route path="/problems" element={<ProblemsPage />} />
             <Route path="/problems/sets" element={<ProblemSetsPage />} />

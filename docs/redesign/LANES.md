@@ -58,13 +58,19 @@ merges that change, so the other lanes see it.
 | New server routes and tables for Inbox, Saved, reading position, account deletion and admin addresses | **C2** | Uses them. |
 | Social and Messages client code; `components/brand/`; `pages/AuthPage.tsx`; landing; settings; admin pages; `src/routes/social.js`, `src/chat.js`, `src/routes/chat.js`, `src/inbox.js`, `src/routes/saved.js`, `src/routes/reading.js`, `src/routes/me.js`, `src/account-delete.js` | **C2** (client from step 5) | C1 and C3 don't touch them. |
 | GATE: `pages/gate/`, `client/src/gate/` (the exam console included), `src/gate/`, `src/routes/gate*.js`, `content/gate-notes/` screens only (not the notes content pipeline). Profile, milestones, analytics, share card and gamification pages and their server code | **C3** | C1 and C2 don't touch them. GATE *lessons* in the reader stay C1 (phase 7). |
-| Live, lecture, calls, board: `client/src/live/`, `components/live/`, `src/routes/live-rooms.js`, `src/live/`. Video explanations: `client/src/explain/`, `src/routes/explain.js`. Handwriting: `components/hand/`, `pages/hand/`, `src/routes/hand.js`. Guru and voice: `client/src/voice/`, `src/voice/` | **C3** | C1 and C2 don't touch them. C2's open pull request Gurudeep306/Nexora#427 edits `src/routes/live-rooms.js` (missed-call and room-invite notifications): C3 starts on that file only after #427 merges. |
+| Live, lecture, calls, board: `client/src/live/`, `components/live/`, `src/routes/live-rooms.js`, `src/live/`. Video explanations: `client/src/explain/`, `src/routes/explain.js`. Handwriting: `components/hand/`, `pages/hand/`, `src/routes/hand.js`. Guru and voice: `client/src/voice/`, `src/voice/`, `src/routes/voice.js`, the Guru panel's `src/routes/agent.js` | **C3** | C1 and C2 don't touch them. C2's open pull request Gurudeep306/Nexora#427 edits `src/routes/live-rooms.js` (missed-call and room-invite notifications): C3 starts on that file only after #427 merges. |
 | Nexora Engineering (`client/src/engineering/`, `src/routes/engineering.js`, `docs/engineering/`) | its own sessions (P/C phases) | None of C1, C2 or C3 touch it. |
 | `AGENTS.md`, `docs/redesign/*.md` | Both | Edit only your own lines. Before merging, merge `main` in and keep both sides. |
 
 ---
 
-## 3. Status (each lane updates its own rows in the pull request that changes them)
+## 3. Status
+
+**Live status is in one file per lane: `status/C1.md`, `status/C2.md`, `status/C3.md`** (§6.4). Each lane
+edits only its own file, so status updates never collide. The table below is the plan's order and is
+changed only when an item moves between lanes.
+
+### 3a. The plan's items (as of 2026-12-17)
 
 | Item | Lane | State | Pull request |
 |---|---|---|---|
@@ -85,9 +91,9 @@ merges that change, so the other lanes see it.
 | Phase 10 | C3 | | |
 | Phase 11 | C2 | | |
 | Phase 12a–c | C3 | | |
-| T1, GATE server and logic | C3 | next | |
-| T2, profile and gamification server and logic | C3 | | |
-| T3, Live, video, Guru and voice server and logic | C3 | | |
+| T1, GATE server and logic | C3 | in review: #447, #450, #458 (#438, #442, #445 merged) | |
+| T2, profile and gamification server and logic | C3 | in review: #444, #446 (#441 merged) | |
+| T3, Live, video, Guru and voice server and logic | C3 | in review: #440, #443, #448, #449, #451 | |
 | Phase 12d–f | C2 | | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 
@@ -101,7 +107,9 @@ request. Never edit the other lane's files yourself.
 | Date | From → To | Ask | Answer |
 |---|---|---|---|
 | 2026-12-17 | C1 → C2 | Look v7 (`ThemeContext` `inkLook` / `setInkLook`, stored under `nexora:look-ink`) is ready for the Appearance screen (12d). | |
+| 2026-12-17 | C3 (T1) → Engineering | #416 committed `node_modules` as a symlink to `/home/user/Nexora/node_modules`. A checkout of main replaces a real `node_modules` folder with that dangling link. Please remove it from the repository (`git rm --cached node_modules`); `.gitignore` should keep it out. | |
 | 2026-12-17 | C3 (T2) → C2 | Member search and who-to-follow show the "deleted-member" account (`src/account-delete.js` GHOST). Please filter it with `notHiddenSql(col)` / `isHiddenMember(name)` from `src/members/hidden.js` in `GET /api/user/search` (`src/routes/auth.js`; the copy in `src/server.js` is shadowed by it), and in `src/routes/social.js` search, suggestions and member lists, with a test like `tests/hidden-members.test.js`. | |
+| 2026-12-17 | C3 (T2) → C2 | "Private profile" (04 §4.3) is stored in `member_profile.private` and enforced by the new `/api/profile/:username/*` routes. The old profile routes still show a private member's activity to others: please return the locked answer from `GET /api/profiles/:username/showcase` (and leave out `last_seen`) when `hiddenFromViewer({ get }, req, username)` from `src/routes/profile.js` is true. | |
 | 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
 
 ---
@@ -117,3 +125,68 @@ request. Never edit the other lane's files yourself.
    side and ask in §4.
 5. Anything for the owner goes in `OWNER-REVIEW.md`. Don't stop to ask unless the action is
    irreversible, costs money or needs a permission the owner hasn't given.
+
+---
+
+## 6. Working together without getting stuck (2026-12-17)
+
+On 2026-12-17 work stalled. About 30 pull requests were open at once (13 from one lane), so each
+waited an hour or more for CI. One flaky timing check failed on many of them. Lanes kept
+editing the same lines of `src/server.js`, `src/db.js` and this file, so every merge caused new
+conflicts. And phase 1a, which every page waits for, sat green but unmerged. These rules fix
+each of those. They bind every lane and every session.
+
+### 6.1 The critical path comes first
+
+- **Phases 1, 2 and 3 (C1) unblock every page of every lane.** C1 merges each one the moment CI is
+  green and starts the next at once. C1 does nothing else until phase 3 is merged.
+- C2 and C3 never ask C1 for anything before phase 3 unless they are blocked; such asks go in §4 marked
+  **blocking**.
+- When phase 3 merges, C1 writes "phase 3 merged" at the top of `status/C1.md`. C2 then starts phase 4 and
+  C3 phase 9.
+
+### 6.2 Keep the CI queue short
+
+- **At most 4 open pull requests per lane** (Engineering sessions: at most 4 together). Every pull
+  request runs about 10 jobs, so 30 open pull requests means hours of waiting for everyone.
+- Bundle small items of the same area into one pull request (several T1 items can be one "T1" pull
+  request with a test each).
+- A stacked branch (built on another open branch) stays a branch until its base merges; then merge
+  `main` in and open it.
+- Merge your own green pull requests at once (OWNER-REVIEW 61). A green pull request left open costs
+  every other lane a conflict later.
+
+### 6.3 New tables and routers go in your lane's own place
+
+- **Tables**: in `src/schema/lane-c1.js`, `lane-c2.js` or `lane-c3.js` (append to its `STATEMENTS`
+  list). `src/db.js` runs all three after its own schema. Don't add new tables to `src/db.js`.
+- **Routers**: in `src/server.js`, inside your lane's block under "Nexora Ink lanes", just above your
+  `(end of lane …)` line.
+- Then two lanes never edit the same lines. A conflict inside your own block is your own: keep both lines.
+- **Shared lists** (`AGENTS.md`, `pages/explore/features.ts`, notification types): add your line at the
+  end of the list or of your own entry; never reorder or rewrap others' lines. In a conflict there,
+  keep both sides; order doesn't matter.
+
+### 6.4 Status files and hand-off
+
+- `status/C1.md`, `status/C2.md`, `status/C3.md`: open pull requests, what is next, what blocks you and
+  any known breakage. Update yours in each pull request. A session that hits its limit leaves this file
+  true, so the next session (or the owner) knows exactly where it stopped.
+- `status/CI.md` (kept by C2): known CI problems and their fixes (§6.5).
+
+### 6.5 When CI fails
+
+1. **Read the failing job's log first.** If your change caused it, fix the cause. Never skip,
+   disable, loosen or delete a test (AGENTS.md).
+2. **If the failing test is not touched by your change**, look it up in `status/CI.md`:
+   - **Listed**: re-run the failed jobs once (`POST /repos/Gurudeep306/Nexora/actions/runs/<run id>/rerun-failed-jobs`).
+     If it fails again, add the pull request and the log line to that row.
+   - **Not listed**: add a row (test, log line, pull request) and an ask to C2 in §4. Then carry on with
+     your next item; don't wait.
+3. **C2 owns the shared test machinery** (`tests/helpers/`, the CI workflow, `scripts/engineering/e2e/` timing
+   only, with the Engineering sessions told in the pull request). It fixes the cause, not the symptom.
+4. A broken `main` (a check red on `main` itself) is fixed before anything else by the lane whose
+   merge broke it; if that's unclear, by C2.
+5. Never commit `node_modules` or other generated folders: run `git status` before every commit and
+   add files by name.
+

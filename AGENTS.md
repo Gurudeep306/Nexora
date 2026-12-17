@@ -633,10 +633,16 @@ the model farm.
   database; systems, debugging, using AI well), taught with live,
   deterministic engines instead of videos. The whole plan is in
   `docs/engineering/`. Built so far: the engines, the views and the lesson
-  player (`client/src/engineering/`, `pages/engineering/`; the `/engineering`
-  home page says "coming soon" until Release 1, while published lessons open
-  at their own address; staff see the fixture lesson at
-  `/engineering-preview`), the progress API (`src/routes/engineering.js`, done
+  player (`client/src/engineering/`, `pages/engineering/`; staff see the
+  fixture lesson at `/engineering-preview`), the hub `/engineering` (P30,
+  `pages/engineering/hub/`: the live panel on the visitor's own request, the
+  path of all 17 modules from `content/engineering/curriculum.json`, built by
+  `scripts/engineering/build-curriculum.mjs` from `CURRICULUM.md`), module
+  pages, interview practice and labs, open to everyone (`release.ts`) with a
+  menu item and a Dock pin; visitors without an account may try the hub, the
+  labs and lessons 00-00 and 00-01 (`guest.ts`, the same list in
+  `src/authz/access.js`), and their device progress joins their account on
+  sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done
   only when earned: every prediction, AI check, the check and one drill), and
   its place in Courses ("Nexora Engineering"), Explore and search, and
   "Ask about this" under the stage (answers from the engine record first, then
