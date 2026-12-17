@@ -318,6 +318,16 @@ from a range, since test files run in parallel and a clash fails the run.
   what devices report; over the monthly limit new rooms go direct. In the direct mode the
   newcomer always starts each connection; keep that, or two offers clash and
   Chrome's ICE stalls. `routes/live.js` is the older LiveClass API, unrelated.
+- **The You pages' data** (Nexora Ink, `docs/redesign/04-practice-gate.md` §4; server only so far):
+  `GET /api/milestones` (plain names in `achievements.title_plain`, ids kept; surprise ones in
+  `achievements.hidden` are only counted until earned; "% of members" over members active in 90
+  days, `src/milestones.js`), `GET /api/analytics/summary?period=4w|year|all`
+  (`src/analytics/summary.js`; no XP, streak or rating), and `src/routes/profile.js`: the Record,
+  up to 6 pins and "Private profile" (table `member_profile`; others see avatar, name and bio only;
+  you and staff see all) plus the share card's data. `showPoints` (on) and `showStreak` (off) are
+  member settings (`src/member-prefs.js`). The **deleted-member** account is a placeholder: keep it
+  out of every member list, leaderboard and search with `notHiddenSql(col)` / `isHiddenMember()`
+  from `src/members/hidden.js`.
 - **Explore** (`/explore`, `pages/explore/`): every feature on one page —
   grouped, one plain line each, where it lives and a link straight there,
   with a search box. The list is `pages/explore/features.ts`: when you add a
