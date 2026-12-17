@@ -1,0 +1,39 @@
+/* The Profile under Nexora Ink (04 §4.3): no card around the header, a monogram or photo, a flat Record panel. */
+:root[data-ui='ink'] .pfi-head { display: flex; align-items: flex-start; gap: var(--s5); }
+:root[data-ui='ink'] .pfi-head-text { flex: 1; min-inline-size: 0; }
+:root[data-ui='ink'] .pfi-head-text .ph { margin-block-start: var(--s2); }
+:root[data-ui='ink'] .pfi-avatar {
+  flex: none; display: grid; place-items: center; inline-size: 80px; block-size: 80px; margin-block-start: var(--s5);
+  border-radius: var(--r-full); overflow: hidden; background-color: var(--surface-2); color: var(--text-2);
+  font: var(--w-label) 1.5rem / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .pfi-avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+@media (max-width: 767.98px) { :root[data-ui='ink'] .pfi-avatar { inline-size: 64px; block-size: 64px; font-size: 1.25rem; } }
+:root[data-ui='ink'] .pfi-actions { display: inline-flex; gap: var(--s2); }
+:root[data-ui='ink'] .pfi-bio { margin: 0 0 var(--s2); max-inline-size: 60ch; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); text-wrap: balance; }
+:root[data-ui='ink'] .pfi-facts { margin: 0 0 var(--s5); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfi-h { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfi-link { color: var(--link); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfi-link-quiet { color: inherit; text-decoration: none; }
+:root[data-ui='ink'] .pfi-link-quiet:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] :is(.pfi-link, .pfi-link-quiet):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .tpl-book-main > section + section { margin-block-start: var(--s7); }
+:root[data-ui='ink'] .pfi-rows { list-style: none; margin: 0 0 var(--s2); padding: 0; }
+:root[data-ui='ink'] .pfi-row { display: flex; justify-content: space-between; gap: var(--s3); min-block-size: 44px; align-items: center; color: var(--text); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+/* The Record: one flat panel with a definition list. */
+:root[data-ui='ink'] .pfi-record { padding: var(--s5); border: 1px solid transparent; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .pfi-dl { display: grid; gap: var(--s3); margin: 0; }
+:root[data-ui='ink'] .pfi-dl div { display: grid; gap: 2px; }
+:root[data-ui='ink'] .pfi-dl dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfi-dl dd { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+/* The activity calendar: weeks as columns, the ink ramp (no colour per level beyond ink strength). */
+:root[data-ui='ink'] .pfi-cal { display: flex; gap: 3px; margin-block-start: var(--s3); overflow-x: auto; padding-block-end: var(--s2); }
+:root[data-ui='ink'] .pfi-week { display: grid; grid-template-rows: repeat(7, 10px); gap: 3px; }
+:root[data-ui='ink'] .pfi-day { inline-size: 10px; block-size: 10px; border-radius: 2px; background-color: var(--surface-2); }
+:root[data-ui='ink'] .pfi-day[data-level='1'] { background-color: color-mix(in oklab, var(--text) 30%, var(--surface-2)); }
+:root[data-ui='ink'] .pfi-day[data-level='2'] { background-color: color-mix(in oklab, var(--text) 50%, var(--surface-2)); }
+:root[data-ui='ink'] .pfi-day[data-level='3'] { background-color: color-mix(in oklab, var(--text) 72%, var(--surface-2)); }
+:root[data-ui='ink'] .pfi-day[data-level='4'] { background-color: var(--text); }
+:root[data-ui='ink'] .pfi-tabs { margin-block-end: var(--s6); }
+:root[data-ui='ink'] .pfi-facts { margin-block-end: var(--s4); }
