@@ -22,10 +22,10 @@ import type { LearnState } from './logic'
 export interface IndexRowProps {
   /** "1.4", "12" — shown in tabular figures. */
   n?: string
-  title: string
+  title: ReactNode
   to?: string
   /** One line under the title (at most two lines are shown). */
-  line?: string
+  line?: ReactNode
   /** Right-hand facts: "22 min · 5 checks". */
   facts?: ReactNode
   state?: LearnState
