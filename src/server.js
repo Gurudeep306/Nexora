@@ -5700,7 +5700,7 @@ app.get("/api/friends/:username", async (req, res) => {
     const u = req.params.username;
     const friends = await all(
       `
-      SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified, u.status, u.last_seen, f.created_at as friends_since
+      SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified, u.status, u.last_seen, f.created_at as friends_since, f.id as friendship_id
       FROM friendships f JOIN users u ON (CASE WHEN f.from_user=? THEN f.to_user ELSE f.from_user END) = u.username
       WHERE (f.from_user=? OR f.to_user=?) AND f.status='accepted'`,
       [u, u, u],

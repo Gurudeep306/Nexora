@@ -273,7 +273,7 @@ function RoomList({
 
 /* ════════════════ Inside a room: chat + synced code ════════════════ */
 
-function RoomView({
+export function RoomView({
   me,
   socket,
   roomId,
