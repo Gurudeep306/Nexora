@@ -3,8 +3,10 @@ import { TEACHER_LIVE } from '@/voice/teacher/available'
 import { LegacyGateRedirect } from '@/gate/LegacyGateRedirect'
 import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
-import { GuestFrame } from '@/pages/engineering/GuestFrame'
 import { guestAllowed } from '@/pages/engineering/guest'
+// Only signed-out visitors on the Engineering try-out pages need this frame, and it brings the
+// lesson translations with it: loaded on demand, so it stays out of every member's first load.
+const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) => ({ default: m.GuestFrame })))
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
@@ -178,7 +180,12 @@ function AppOrGuest() {
   const location = useLocation()
   if (loading) return <PageLoader />
   if (!user) {
-    if (guestAllowed(location.pathname)) return <GuestFrame />
+    if (guestAllowed(location.pathname))
+      return (
+        <Suspense fallback={<PageLoader />}>
+          <GuestFrame />
+        </Suspense>
+      )
     return <Navigate to="/auth" state={{ from: location }} replace />
   }
   return (
