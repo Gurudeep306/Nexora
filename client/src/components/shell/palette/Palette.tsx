@@ -31,7 +31,7 @@ import { PLANS, focus as focusTimer, useFocus } from '@/lib/focusTimer'
 import { useActionList } from '@/voice/actions/useVoiceAction'
 import { GLOBAL_SPECS } from '@/voice/actions/globalSpecs'
 import { FEATURE_GROUPS } from '@/pages/explore/features'
-import { paletteMounted, paletteQueued } from '@/components/layout/palette'
+import { paletteMounted, paletteQueued, takePaletteQuery } from '@/components/layout/palette'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { AREAS, PLACES, focusMode, staffItems, areaOf } from '../nav'
 import { cleanSearch, pin, setAccount, setDevice, unpin, useShell, MAX_PINS } from '../shellStore'
@@ -40,6 +40,7 @@ import { useViewport } from '../useViewport'
 
 // Phones have no mic in the top bar: it sits in this sheet's input (02 §4, §6).
 const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ default: m.VoiceButton })))
+import { prefetchNow } from '@/lib/prefetchIntent'
 import { capRows, promote, rank, type Candidate, type Ranked, type Source } from './rank'
 import { matchCommand } from '@/voice/actions/match'
 
@@ -61,6 +62,8 @@ interface Item extends Candidate {
   run: () => void
   /** Keep the palette open after running (opens a nested page). */
   stay?: boolean
+  /** Where it goes, so the highlighted row starts loading at once (02 §21.3). */
+  to?: string
 }
 
 type Page = { id: 'root' } | { id: 'theme' } | { id: 'sidebar' } | { id: 'timer' } | { id: 'gate' } | { id: 'signout' } | { id: 'more'; group: string }
@@ -115,7 +118,7 @@ interface Person { username: string; display_name?: string | null }
 export function Palette() {
   const [open, setOpen] = useState(paletteQueued)
   useEffect(() => paletteMounted(), [])
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(() => takePaletteQuery() ?? '')
   const [stack, setStack] = useState<Page[]>([{ id: 'root' }])
   const page = stack[stack.length - 1]
   const navigate = useNavigate()
@@ -164,8 +167,14 @@ export function Palette() {
         setOpen(true)
       }
     }
-    const onOpen = () => {
+    const onOpen = (e: Event) => {
       returnTo.current = document.activeElement as HTMLElement | null
+      // ?k=<query> (02 §21.6) opens the palette already searching.
+      const q = (e as CustomEvent<{ q?: string } | undefined>).detail?.q
+      if (typeof q === 'string') {
+        takePaletteQuery()
+        setQuery(q)
+      }
       setOpen(true)
     }
     window.addEventListener('keydown', onKey)
@@ -243,29 +252,29 @@ export function Palette() {
     const out: Item[] = []
     for (const a of AREAS) {
       if (!pathOn(a.to) || !featureOn(featureForPath(a.to))) continue
-      out.push({ id: `place:${a.id}`, source: 'place', label: a.label, icon: a.icon, go: a.go, caps: ['G', a.go.toUpperCase()], keywords: [...a.say.en, ...(a.say.hi ?? [])], run: () => go(a.to, { kind: 'page', label: a.label }) })
+      out.push({ id: `place:${a.id}`, source: 'place', label: a.label, icon: a.icon, go: a.go, caps: ['G', a.go.toUpperCase()], keywords: [...a.say.en, ...(a.say.hi ?? [])], to: a.to, run: () => go(a.to, { kind: 'page', label: a.label }) })
     }
     for (const p of PLACES) {
       if (p.staffOnly && !isStaff) continue
-      out.push({ id: `place:${p.id}`, source: 'place', label: p.label, icon: p.icon, go: p.go, caps: ['G', p.go.toUpperCase()], run: () => go(p.to, { kind: 'page', label: p.label }) })
+      out.push({ id: `place:${p.id}`, source: 'place', label: p.label, icon: p.icon, go: p.go, caps: ['G', p.go.toUpperCase()], to: p.to, run: () => go(p.to, { kind: 'page', label: p.label }) })
     }
-    for (const s of staffItems(isStaff, previewAsMember, import.meta.env.DEV)) if (s.id !== 'admin') out.push({ id: `place:staff:${s.id}`, source: 'place', label: s.label, icon: 'admin', run: () => go(s.to, { kind: 'page', label: s.label }) })
+    for (const s of staffItems(isStaff, previewAsMember, import.meta.env.DEV)) if (s.id !== 'admin') out.push({ id: `place:staff:${s.id}`, source: 'place', label: s.label, icon: 'admin', to: s.to, run: () => go(s.to, { kind: 'page', label: s.label }) })
     const seen = new Set(out.map((o) => o.label.toLowerCase()))
     for (const g of FEATURE_GROUPS)
       for (const f of g.items) {
         if (f.action || seen.has(f.name.toLowerCase()) || !pathOn(f.to.split('?')[0])) continue
-        out.push({ id: `feature:${f.id}`, source: 'place', label: f.name, hint: f.where, icon: areaOf(f.to.split('?')[0], f.to.split('?')[1])?.icon, keywords: f.tags ? f.tags.split(/[\s,;]+/).filter(Boolean) : [], run: () => go(f.to, { kind: 'page', label: f.name }) })
+        out.push({ id: `feature:${f.id}`, source: 'place', label: f.name, hint: f.where, icon: areaOf(f.to.split('?')[0], f.to.split('?')[1])?.icon, keywords: f.tags ? f.tags.split(/[\s,;]+/).filter(Boolean) : [], to: f.to, run: () => go(f.to, { kind: 'page', label: f.name }) })
       }
     return out
   }, [pathOn, featureOn, isStaff, previewAsMember, go])
 
-  const lessonItems: Item[] = lessons.hits.map((h) => ({ id: `lesson:${h.id}`, source: 'lesson', label: h.label, hint: h.hint, icon: h.kind === 'skill' ? 'report' : 'courses', run: () => go(h.to, { kind: 'page', label: h.label }) }))
-  const problemItems: Item[] = problems.results.map((p) => ({ id: `problem:${p.id}`, source: 'problem', label: p.title, hint: p.platform, icon: 'practice', run: () => go(`/solve/${p.id}`, { kind: 'problem', label: p.title, hint: p.platform }) }))
+  const lessonItems: Item[] = lessons.hits.map((h) => ({ id: `lesson:${h.id}`, source: 'lesson', label: h.label, hint: h.hint, icon: h.kind === 'skill' ? 'report' : 'courses', to: h.to, run: () => go(h.to, { kind: 'page', label: h.label }) }))
+  const problemItems: Item[] = problems.results.map((p) => ({ id: `problem:${p.id}`, source: 'problem', label: p.title, hint: p.platform, icon: 'practice', to: `/solve/${p.id}`, run: () => go(`/solve/${p.id}`, { kind: 'problem', label: p.title, hint: p.platform }) }))
   const gateItems: Item[] = gate.items.map((g) => {
     const label = `GATE ${g.year ?? ''} · Q${g.number ?? ''}`.replace(/\s+/g, ' ')
-    return { id: `gate:${g.id}`, source: 'gate', label, keywords: [g.id, g.text ?? ''], hint: (g.text ?? '').slice(0, 48), icon: 'gate', run: () => go(`/gate/practice?ids=${encodeURIComponent(g.id)}`, { kind: 'page', label }) }
+    return { id: `gate:${g.id}`, source: 'gate', label, keywords: [g.id, g.text ?? ''], hint: (g.text ?? '').slice(0, 48), icon: 'gate', to: `/gate/practice?ids=${encodeURIComponent(g.id)}`, run: () => go(`/gate/practice?ids=${encodeURIComponent(g.id)}`, { kind: 'page', label }) }
   })
-  const peopleItems: Item[] = people.items.map((u) => ({ id: `person:${u.username}`, source: 'person', label: u.display_name || u.username, keywords: [u.username], hint: `@${u.username}`, icon: 'profile', run: () => go(`/u/${encodeURIComponent(u.username)}`, { kind: 'page', label: u.display_name || u.username }) }))
+  const peopleItems: Item[] = people.items.map((u) => ({ id: `person:${u.username}`, source: 'person', label: u.display_name || u.username, keywords: [u.username], hint: `@${u.username}`, icon: 'profile', to: `/u/${encodeURIComponent(u.username)}`, run: () => go(`/u/${encodeURIComponent(u.username)}`, { kind: 'page', label: u.display_name || u.username }) }))
 
   /* ── groups for the current page ────────────────────────────────────────── */
 
@@ -324,7 +333,7 @@ export function Palette() {
           : page.id === 'timer'
             ? PLANS.map((p) => ({ id: `timer:${p.id}`, source: 'action' as const, label: `${p.focus} minutes, then ${p.rest} off`, run: () => (focusTimer.setPlan(p.id), focusTimer.start(), close()) }))
             : page.id === 'gate'
-              ? GATE_SECTIONS.map(([label, to]) => ({ id: `gate:${to}`, source: 'place' as const, label, icon: 'gate' as const, run: () => go(to, { kind: 'page', label: `GATE · ${label}` }) }))
+              ? GATE_SECTIONS.map(([label, to]) => ({ id: `gate:${to}`, source: 'place' as const, label, icon: 'gate' as const, to: to, run: () => go(to, { kind: 'page', label: `GATE · ${label}` }) }))
               : [
                   {
                     id: 'signout:yes',
@@ -386,7 +395,16 @@ export function Palette() {
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange} title="Search and commands" description="Search places, lessons, problems, questions, people and actions" className="pal">
-      <Command shouldFilter={false} loop vimBindings={false} className="pal-cmd">
+      <Command
+        shouldFilter={false}
+        loop
+        vimBindings={false}
+        className="pal-cmd"
+        onValueChange={(id) => {
+          const hit = groups.flatMap((g) => g.rows).find((r) => r.item.id === id)?.item.to
+          if (hit) prefetchNow(hit)
+        }}
+      >
       <div className="pal-input">
         {page.id !== 'root' && <span className="pal-chip">{PAGE_TITLE[page.id]} ›</span>}
         <CommandInput

@@ -15,6 +15,7 @@ import { Kbd } from '@/components/sc/kbd'
 import { Icon } from '@/components/icon/Icon'
 import { X } from '@/components/icon/lucide'
 import type { LineIconName } from '@/icons/line/data'
+import { prefetchIntent } from '@/lib/prefetchIntent'
 import { MAX_PINS, pin as pinPage, reorderPins, unpin, useShell } from './shellStore'
 
 export interface SidebarItemProps {
@@ -76,6 +77,7 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
       aria-description={off ? 'Off for now' : dot}
       aria-keyshortcuts={go ? `G ${go.toUpperCase()}` : undefined}
       onClick={onNavigate}
+      {...prefetchIntent(to)}
     >
       {glyph}
       {!rail && <span className="sb-label">{label}</span>}

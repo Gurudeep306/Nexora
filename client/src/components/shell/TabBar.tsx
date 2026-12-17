@@ -15,6 +15,7 @@ import { useSite } from '@/context/SiteContext'
 import { useSocket } from '@/lib/socket'
 import { useChatUnread } from '@/components/social/useChatUnread'
 import { featureForPath } from '@/lib/site'
+import { prefetchIntent } from '@/lib/prefetchIntent'
 import { AREA_BY_ID, areaOf, type AreaId } from './nav'
 
 const TABS: AreaId[] = ['home', 'courses', 'gate', 'practice', 'community']
@@ -54,6 +55,7 @@ export function TabBar() {
             key={a.id}
             to={a.to}
             className="ink-tab"
+            {...prefetchIntent(a.to)}
             aria-current={here ? 'page' : undefined}
             onClick={(e) => {
               if (!here) return

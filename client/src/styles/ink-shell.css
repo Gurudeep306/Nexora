@@ -688,3 +688,13 @@
 :root[data-ui='ink'] .pal-mic { flex: none; display: inline-flex; }
 :root[data-ui='ink'] .pal-mic .vc-mic { inline-size: var(--touch); block-size: var(--touch); }
 :root[data-ui='ink'] .pal-cancel { flex: none; block-size: var(--touch); margin-inline-end: var(--s2); padding-inline: var(--s2); border: 0; background: none; color: var(--link); font: var(--w-label) var(--t-ui) / var(--lh-ui) var(--font-ui); cursor: pointer; }
+
+/* ── Page changes (§21.2): the shell never moves; Back and Forward are instant ── */
+:root[data-ui='ink'] .sb:not([data-floating]) { view-transition-name: sidebar; }
+:root[data-ui='ink'] .tb { view-transition-name: topbar; }
+:root[data-ui='ink'] .ink-tabbar { view-transition-name: tabbar; }
+:root[data-ui='ink'] .cc:not([data-phone]) { view-transition-name: callpill; }
+:root[data-ui='ink'] .rp { view-transition-name: aside; }
+:root[data-ui='ink'][data-nav-instant]::view-transition-group(*),
+:root[data-ui='ink'][data-nav-instant]::view-transition-old(*),
+:root[data-ui='ink'][data-nav-instant]::view-transition-new(*) { animation: none; }

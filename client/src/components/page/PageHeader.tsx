@@ -78,11 +78,13 @@ function Tabs({ tabs, label, compact }: { tabs: PageTab[]; label: string; compac
 
 function MoreMenu({ menu, printable, title }: { menu?: ReactNode; printable?: boolean; title: string }) {
   const { pathname, search } = useLocation()
-  const { account } = useShell()
+  const { account, device } = useShell()
   const [sharing, setSharing] = useState(false)
   const here = `${pathname}${cleanSearch(search)}`
   const pinned = account.pins.some((p) => p.to === here)
-  const url = typeof window !== 'undefined' ? new URL(here, window.location.origin).href : here
+  // A shared link reopens the panel that is open now (02 §21.6).
+  const withPanel = device.rightPanel ? `${here}${here.includes('?') ? '&' : '?'}panel=${device.rightPanel}` : here
+  const url = typeof window !== 'undefined' ? new URL(withPanel, window.location.origin).href : withPanel
   return (
     <>
       <DropdownMenu>

@@ -11,13 +11,13 @@
   Engineering lessons) hide the sidebar but let it peek; the exam console
   hides every part of the shell (D43).
 */
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
+import { addTransitionType, lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { PageErrorBoundary } from './feedback/PageError'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { RouteProgress } from '@/components/layout/RouteProgress'
 import { DockSync } from '@/components/layout/DockSync'
-import { paletteIsMounted, queuePalette } from '@/components/layout/palette'
+import { openPaletteWithQuery, paletteIsMounted, queuePalette } from '@/components/layout/palette'
 import { LookSync } from '@/components/look/LookSync'
 import { SiteBanners } from '@/components/site/SiteBanners'
 import { PartOff, SectionOff } from '@/components/site/SectionOff'
@@ -75,21 +75,30 @@ export function InkShell() {
   const [params, setParams] = useSearchParams()
   const youOpen = params.get('sheet') === 'you'
   const youTrigger = useRef<HTMLButtonElement>(null)
-  // ?panel=ask opens Guru on load; the address is then cleaned (the store keeps the state).
+  // Deep links to shell states (02 §21.6), read once on load, then removed from the address:
+  // ?panel=ask[&q=…] · ?panel=inbox · ?k=<query> (⌘K with a query) · ?keys=1 (the shortcut sheet).
   const panelParam = params.get('panel')
+  const paletteParam = params.get('k')
+  const keysParam = params.get('keys')
   useEffect(() => {
-    if (panelParam !== 'ask' && panelParam !== 'inbox') return
-    if (panelParam === 'ask') openAssistantEvent()
-    else setDevice({ rightPanel: 'inbox' })
+    if (!panelParam && paletteParam === null && !keysParam) return
+    if (panelParam === 'ask') openAssistantEvent(params.get('q') ?? undefined)
+    else if (panelParam === 'inbox') setDevice({ rightPanel: 'inbox' })
+    if (paletteParam !== null) {
+      openPaletteWithQuery(paletteParam)
+      wake()
+    }
+    if (keysParam) openShortcuts()
     setParams(
       (q) => {
         const next = new URLSearchParams(q)
-        next.delete('panel')
+        for (const k of ['panel', 'q', 'k', 'keys']) next.delete(k)
         return next
       },
       { replace: true },
     )
-  }, [panelParam, setParams])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [panelParam, paletteParam, keysParam])
   const setYouOpen = useCallback(
     (open: boolean) =>
       setParams(
@@ -160,7 +169,12 @@ export function InkShell() {
       b.id,
       () => {
         const to = goTarget(b.id)
-        if (to) navigate(to)
+        // Keyboard-started: no animation (02 §21.2, ink.css :active-view-transition-type(kbd)).
+        if (to)
+          startTransition(() => {
+            addTransitionType('kbd')
+            navigate(to)
+          })
       },
     ]),
   )
@@ -189,6 +203,17 @@ export function InkShell() {
     },
     { singleKeys: account.singleKeys, exam: focus === 'exam', staff: isStaff },
   )
+
+  // Back and Forward bring the page straight back, with its scroll: no animation for that one change.
+  useEffect(() => {
+    const html = document.documentElement
+    const onPop = () => {
+      html.dataset.navInstant = ''
+      setTimeout(() => delete html.dataset.navInstant, 400)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   // The palette and the AI panel load once the page is idle (lib/idle.ts); ⌘K, Ctrl+K or "/" wake them early.
   const [idle, wake] = useIdleReady()

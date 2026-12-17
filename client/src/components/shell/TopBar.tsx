@@ -22,6 +22,7 @@ import { InboxBell } from './inbox/InboxPanel'
 import { CallCapsule } from './call/CallCapsule'
 import { ConnectionChip } from './feedback/ConnectionChip'
 import { usePageCrumbs } from './crumbsStore'
+import { prefetchIntent } from '@/lib/prefetchIntent'
 import { ASK_KEYS, TOGGLE_KEYS } from './keyLabels'
 
 const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ default: m.VoiceButton })))
@@ -58,7 +59,7 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
       )}
       <div className="tb-crumbs">
         {items.length > 1 ? (
-          <BreadcrumbTrail items={items} renderLink={(c, children) => <Link to={c.href ?? '/hub'}>{children}</Link>} />
+          <BreadcrumbTrail items={items} renderLink={(c, children) => <Link to={c.href ?? '/hub'} {...prefetchIntent(c.href ?? '/hub')}>{children}</Link>} />
         ) : (
           <span className="tb-page">{items[0]?.label}</span>
         )}
