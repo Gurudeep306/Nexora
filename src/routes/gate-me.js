@@ -1402,7 +1402,10 @@ function createGateMeRouter() {
       members = new Set();
       collegeSet = false;
     }
-    const { rows, you, eligible } = rankBoard(all_, { board, members, you: u || null });
+    // Settings → Privacy "Show me on leaderboards" (06 E5): the same rule as
+    // onBoardsSql in src/member-privacy.js, read fresh so a change shows at once.
+    const off = new Set((await all("SELECT username FROM settings WHERE key = 'show_on_boards' AND value = '0'")).map((r) => r.username));
+    const { rows, you, eligible } = rankBoard(all_, { board, members, you: u || null, off });
     const shape = (r) => {
       const row = {
         username: r.username,
@@ -1428,7 +1431,9 @@ function createGateMeRouter() {
     };
     if (scope === "college") out.collegeSet = collegeSet;
     if (you) {
-      out.you = { ...shape(you), eligible: you.eligible, ...(you.eligible ? {} : { needed: you.needed }) };
+      out.you = you.offBoards
+        ? { ...shape(you), eligible: false, offBoards: true }
+        : { ...shape(you), eligible: you.eligible, ...(you.eligible ? {} : { needed: you.needed }) };
       // The older page reads `me` (only when ranked).
       if (you.eligible) out.me = shape(you);
     }

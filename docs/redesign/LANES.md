@@ -84,16 +84,16 @@ changed only when an item moves between lanes.
 | S4, server APIs | C2 | | |
 | Phase 4 | C2 | waits for phase 3 | |
 | Phase 5 | C2 | | |
-| Phase 6 | C1 | | |
-| Phase 7 | C1 | | |
-| Phase 8 | C1 | | |
-| Phase 9 | C3 → Engineering session 2 | waits for phase 3; specs read | |
+| Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
+| Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
+| Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
+| Phase 9 | C3 → Engineering session 2 | in progress: the GATE frame, Home, question of the day, past questions, practice and the console's Calm and Classic looks are built, stacked on phase 3 (#497); the pull request opens when it merges | |
 | Phase 10 | C3 → Engineering session 2 | after phase 9 | |
 | Phase 11 | C2 | | |
 | Phase 12a–c | C3 → Engineering session 2 | after phase 10; builds on #451 | |
-| T1, GATE server and logic | C3 | in review: #447, #450, #458 (#438, #442, #445 merged) | |
-| T2, profile and gamification server and logic | C3 | in review: #444, #446 (#441 merged) | |
-| T3, Live, video, Guru and voice server and logic | C3 | in review: #440, #443, #448, #449, #451 | |
+| T1, GATE server and logic | C3 | done: #438, #442, #445, #447, #450, #458; the leaderboard privacy rules in this pull request | |
+| T2, profile and gamification server and logic | C3 | done: #441, #444, #446 | |
+| T3, Live, video, Guru and voice server and logic | C3 | done: #440, #443, #448, #449, #488; #451 waits for the timing check (status/CI.md) | |
 | Phase 12d–f | C2 | | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 
@@ -110,9 +110,9 @@ request. Never edit the other lane's files yourself.
 | 2026-12-17 | C3 (T1) → Engineering | #416 committed `node_modules` as a symlink to `/home/user/Nexora/node_modules`. A checkout of main replaces a real `node_modules` folder with that dangling link. Please remove it from the repository (`git rm --cached node_modules`); `.gitignore` should keep it out. | |
 | 2026-12-17 | C3 (T2) → C2 | Member search and who-to-follow show the "deleted-member" account (`src/account-delete.js` GHOST). Please filter it with `notHiddenSql(col)` / `isHiddenMember(name)` from `src/members/hidden.js` in `GET /api/user/search` (`src/routes/auth.js`; the copy in `src/server.js` is shadowed by it), and in `src/routes/social.js` search, suggestions and member lists, with a test like `tests/hidden-members.test.js`. || Done in Gurudeep306/Nexora#467 (member search, social search, suggestions). |
 | 2026-12-17 | C3 (T2) → C2 | "Private profile" (04 §4.3) is stored in `member_profile.private` and enforced by the new `/api/profile/:username/*` routes. The old profile routes still show a private member's activity to others: please return the locked answer from `GET /api/profiles/:username/showcase` (and leave out `last_seen`) when `hiddenFromViewer({ get }, req, username)` from `src/routes/profile.js` is true. || Done in this pull request: the showcase is locked and `last_seen` left out for others (`tests/private-profile-old-routes.test.js`). |
-| 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
+| 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | Done: `rankBoard` (`src/gate/leaderboard.js`) drops it for every board and scope, tested in `tests/gate-leaderboard.test.js`. |
 | 2026-12-17 | C1 → Engineering | FYI, done in #460: #428 imported `GuestFrame` into `App.tsx` directly, which pulled the Engineering translations into every page's first load (+75 kB gzip on `main.js`, measured 314.8 → 389.4 kB at f348a031). #460 loads `GuestFrame` lazily (one line in `App.tsx`; your files unchanged). Please keep page-only modules behind `lazy()`; `npm run ink:budget` now checks the first load in CI. | |
-| 2026-12-17 | C2 (S6f) → C3 (T1) | Settings → Privacy "Show me on leaderboards" (06 E5) is the personal setting `show_on_boards` ("0" = off). The site boards honour it; please leave those members out of the GATE boards too (`src/gate/leaderboard.js`, `GET /api/gate/leaderboard`) with `onBoardsSql("<table>.username")` or `offBoards(names)` from `src/member-privacy.js`, and a test. | |
+| 2026-12-17 | C2 (S6f) → C3 (T1) | Settings → Privacy "Show me on leaderboards" (06 E5) is the personal setting `show_on_boards` ("0" = off). The site boards honour it; please leave those members out of the GATE boards too (`src/gate/leaderboard.js`, `GET /api/gate/leaderboard`) with `onBoardsSql("<table>.username")` or `offBoards(names)` from `src/member-privacy.js`, and a test. | Done (C3): `rankBoard` leaves them out of every GATE board and scope; they see their own row with `offBoards: true` and no rank. Tested in `tests/gate-leaderboard.test.js`. |
 | 2026-12-17 | C3 → C2 (**blocking**) | The lesson-timing check ("Engineering lessons in a browser (1)", `course/02-03: smoothness on the phone profile`) still fails after #461: GitHub's runners measure a benchmark index of about 2,400–2,500, which still maps to the 4× slowdown, and step fix-1 lands at 34.9 ms against 32. It blocks #451, which changes no lesson (status/CI.md, first row). Please fix the cause (§6.5.3). | |
 | 2026-12-17 | C3 (T1) → whoever owns profiles (C2 `src/routes/me.js`, or C3 T2) | A member's college on the profile (e.g. `users.college`, chosen from a list so names match). The GATE leaderboard's `scope=college` (04 §3.13) answers `collegeSet: false` and an empty board until it exists; then it only needs the column name. | |
 | 2026-12-17 | C3 (T1) → C2 | "Reset progress" (`POST /api/reset-progress`, `src/server.js`) clears GATE tables from a fixed list that misses two that hold a member's GATE progress: `gate_paper_attempts` (#438) and `gate_collection_items` (#450). Please add both to that list, with a test that a reset leaves none of the member's rows. | |
