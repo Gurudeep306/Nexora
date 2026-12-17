@@ -7,6 +7,7 @@ import * as O from './sections/overlays'
 import * as D from './sections/data'
 import * as T from './sections/content'
 import { FormsSection } from './sections/forms'
+import { PageHeaderSection, TemplatesSection } from './sections/patterns'
 
 export const KIT_GROUPS = ['Foundations', 'Controls', 'Overlays', 'Data', 'Content', 'Patterns'] as const
 export type KitGroup = (typeof KIT_GROUPS)[number]
@@ -70,6 +71,8 @@ export const KIT_SECTIONS: KitSectionDef[] = [
   { id: 'stat', title: 'Stat line', group: 'Content', Component: T.StatSection },
   { id: 'surface', title: 'Surface and rows', group: 'Content', Component: T.SurfaceSection },
   { id: 'forms', title: 'A full form', group: 'Patterns', Component: FormsSection },
+  { id: 'page-header', title: 'Page header', group: 'Patterns', Component: PageHeaderSection },
+  { id: 'templates', title: 'Page templates', group: 'Patterns', Component: TemplatesSection },
 ]
 
 export function findSection(id: string): KitSectionDef | undefined {

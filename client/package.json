@@ -127,6 +127,7 @@
     "tailwind-merge": "^3.7.1",
     "tailwindcss": "^4.3.3",
     "three": "0.187.0",
+    "tinykeys": "3.1.0",
     "tree-sitter-cpp": "0.23.4",
     "tree-sitter-java": "0.23.5",
     "tree-sitter-javascript": "0.25.0",

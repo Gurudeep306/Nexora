@@ -7,6 +7,8 @@
 export const TAB_TITLE = 'NexoraGuru'
 
 function pin() {
+  // Nexora Ink names each page in the tab ("Problems — NexoraGuru", components/shell/PageTitle.tsx).
+  if (typeof document !== 'undefined' && document.documentElement.dataset.ui === 'ink') return
   if (typeof document !== 'undefined' && document.title !== TAB_TITLE) document.title = TAB_TITLE
 }
 

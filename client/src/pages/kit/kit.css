@@ -122,4 +122,9 @@
 }
 :root[data-ui='ink'] .kit-code-pane { min-block-size: 200px; overflow: hidden; border-radius: var(--r-sm); background-color: var(--surface-1); }
 :root[data-ui='ink'] .kit-code-pane .cm-editor { max-block-size: 880px; }
+
+/* Page templates in the gallery: a bordered frame the template fills. */
+:root[data-ui='ink'] .kit-template-frame { margin-block-start: var(--s4); padding: var(--s5); border-radius: var(--r-md); background-color: var(--bg); box-shadow: inset 0 0 0 var(--hair-w) var(--hair); overflow: hidden; }
+:root[data-ui='ink'] .kit-template-frame[data-template='stage'] { padding-block: 0; }
+:root[data-ui='ink'] .kit-stage-sample { display: grid; place-items: center; block-size: 320px; }
 :root[data-ui='ink'] .kit-table-scroll { max-inline-size: 100%; overflow-x: auto; }
