@@ -104,7 +104,10 @@ Then:
   - LCP ≤ 2.0s on the phone profile;
   - CLS ≤ 0.05;
   - no new chunk over 150 kB gzip on first load.
-  Measure with the crawl and Lighthouse.
+  Measure with `scripts/redesign/budget.mjs` (1h): `npm run ink:budget` checks the first-load chunks
+  against `scripts/redesign/budget-baseline.json` (CI, client job); `npm run ink:vitals` measures LCP,
+  CLS and INP on the phone profile with the switch off and on (`--detail` names what each points at).
+  The numbers and what they mean: `perf-budget.md`.
 - **Both modes and phone width on every change.**
 - **Don't fight the rest of the team.** The engineering lanes A and B (`docs/engineering/HANDOFF.md`)
   keep building lessons and features. Shared components change under the switch, so their pages pick

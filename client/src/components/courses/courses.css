@@ -529,6 +529,9 @@
   gap: 8px 14px;
   margin: 0 0 18px;
 }
+.ct-wait {
+  min-height: 16px; /* the current lesson's dot, the trail's tallest part */
+}
 .ct-chapter {
   font-size: 13px;
   color: var(--color-text-secondary);
