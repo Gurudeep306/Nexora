@@ -1,0 +1,92 @@
+/*
+  Admin → Voice recognition under Nexora Ink (docs/redesign/06 §F14; classes
+  are vok- because the older page's styles own vstt- and ai-): parts with a
+  plain heading, a numbered chain of hairline rows, status as a dot and
+  words, a thin meter for the free limit.
+*/
+:root[data-ui='ink'] .vok-ink { display: grid; gap: var(--s6); min-inline-size: 0; }
+:root[data-ui='ink'] .vok-muted { margin: 0; color: var(--text-3); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-skel { block-size: 120px; border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .vok-note { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-md); background-color: var(--surface-2); color: var(--text); }
+:root[data-ui='ink'] .vok-empty p { margin: 0; flex: 1 1 280px; }
+:root[data-ui='ink'] .vok-warn { margin: 0; color: var(--warn); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+:root[data-ui='ink'] .vok-part { display: grid; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .vok-part-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); padding-block-end: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .vok-part-head > div { flex: 1 1 320px; min-inline-size: 0; }
+:root[data-ui='ink'] .vok-part-head h2 { margin: 0; color: var(--text); font: var(--w-h) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .vok-part-head p { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-add { inline-size: auto; gap: 6px; }
+:root[data-ui='ink'] .vok-switch { max-inline-size: 720px; }
+:root[data-ui='ink'] .vok-switch [data-slot='switch-field-label'] { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-switch [data-slot='switch-field-description'] { color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* The chain: rank · name, why or results, meter · status · ⋯ */
+:root[data-ui='ink'] .vok-rows { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .vok-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 32px; align-items: center; gap: var(--s3); min-block-size: 56px; padding-block: var(--s3); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .vok-row[data-off] .vok-name { color: var(--text-2); }
+:root[data-ui='ink'] .vok-rank { align-self: start; padding-block-start: 1px; color: var(--text-3); text-align: end; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-main { display: grid; gap: 2px; min-inline-size: 0; }
+:root[data-ui='ink'] .vok-name { display: block; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-sub { display: block; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .vok-use { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-block-start: 2px; }
+:root[data-ui='ink'] .vok-meter { position: relative; inline-size: 120px; block-size: 4px; overflow: hidden; border-radius: var(--r-full); background-color: var(--surface-3); }
+:root[data-ui='ink'] .vok-meter > span { position: absolute; inset-block: 0; inset-inline-start: 0; background-color: var(--text-2); }
+:root[data-ui='ink'] .vok-meter[data-high] > span { background-color: var(--warn); }
+:root[data-ui='ink'] .vok-use-text { color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .vok-status { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .vok-status[data-tone='ok'] .vok-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .vok-status[data-tone='warn'] .vok-dot { background-color: var(--warn); }
+
+/* Forms */
+:root[data-ui='ink'] .vok-form { display: grid; gap: var(--s3); max-block-size: calc(100dvh - 180px); overflow-y: auto; overscroll-behavior: contain; padding: 2px; margin: -2px; }
+:root[data-ui='ink'] .vok-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--s3); }
+:root[data-ui='ink'] .vok-inline { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s2); }
+:root[data-ui='ink'] .vok-field { display: grid; gap: var(--s1); min-inline-size: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-narrow { max-inline-size: 320px; }
+:root[data-ui='ink'] .vok-field-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); }
+:root[data-ui='ink'] .vok-field input {
+  block-size: 36px; min-inline-size: 0; padding: 0 var(--s3); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text);
+  font: var(--w-regular) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .vok-inline .vok-field input { inline-size: 200px; }
+:root[data-ui='ink'] .vok-field input::placeholder { color: var(--text-3); }
+:root[data-ui='ink'] .vok-field input:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: 0; }
+:root[data-ui='ink'] .vok-select { inline-size: 100%; }
+:root[data-ui='ink'] .vok-link { display: inline-flex; align-items: center; gap: 4px; color: var(--link); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-underline-offset: 3px; }
+:root[data-ui='ink'] .vok-label { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vok-extra { display: grid; gap: var(--s2); padding-block-start: var(--s2); border-block-start: 1px solid var(--hair); }
+:root[data-ui='ink'] .vok-extra-list { display: grid; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .vok-extra-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: 'name test del' 'sub test del'; align-items: center; column-gap: var(--s2); padding-block: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .vok-extra-list .vok-name { grid-area: name; }
+:root[data-ui='ink'] .vok-extra-list .vok-sub { grid-area: sub; }
+:root[data-ui='ink'] .vok-extra-list button:not([aria-label]) { grid-area: test; }
+:root[data-ui='ink'] .vok-extra-list button[aria-label] { grid-area: del; }
+:root[data-ui='ink'] .vok-extra-form { display: grid; gap: var(--s3); padding: var(--s3); border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .vok-extra-form .vok-field input { background-color: var(--surface-3); }
+:root[data-ui='ink'] .vok-extra-add { justify-self: start; }
+:root[data-ui='ink'] .vok-consent { display: flex; align-items: start; gap: var(--s2); color: var(--text); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
+:root[data-ui='ink'] .vok-consent [data-slot='checkbox'] { margin-block-start: 2px; }
+
+/* Test clips */
+:root[data-ui='ink'] .vok-rec { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .vok-rec-text { margin: 0; max-inline-size: 640px; color: var(--text); font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .vok-rec audio { block-size: 36px; max-inline-size: 100%; }
+:root[data-ui='ink'] .vok-seg { display: inline-grid; grid-auto-flow: column; justify-self: start; gap: 2px; padding: 2px; border-radius: var(--r-sm); background-color: var(--surface-1); max-inline-size: 100%; overflow-x: auto; }
+:root[data-ui='ink'] .vok-seg-item { block-size: 28px; padding-inline: var(--s3); border: 0; border-radius: calc(var(--r-sm) - 2px); background: none; color: var(--text-2); cursor: pointer; white-space: nowrap; font: var(--w-label) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .vok-seg-item:hover { color: var(--text); }
+:root[data-ui='ink'] .vok-seg-item[aria-pressed='true'] { background-color: var(--surface-3); color: var(--text); box-shadow: var(--shadow-1); }
+
+/* Phones: the status goes under the name; the menu keeps its column. */
+@media (max-width: 639px) {
+  :root[data-ui='ink'] .vok-row { grid-template-columns: 20px minmax(0, 1fr) 32px; row-gap: var(--s1); }
+  :root[data-ui='ink'] .vok-row .vok-status { grid-column: 2; grid-row: 2; }
+  :root[data-ui='ink'] .vok-row > [data-slot='dropdown-menu-trigger'], :root[data-ui='ink'] .vok-row > .vok-menu-gap { grid-column: 3; grid-row: 1 / span 2; }
+  :root[data-ui='ink'] .vok-inline .vok-field input { inline-size: 100%; }
+  :root[data-ui='ink'] .vok-inline .vok-field { flex: 1 1 100%; }
+}
+@media (pointer: coarse) {
+  :root[data-ui='ink'] .vok-seg-item { block-size: 40px; }
+}
