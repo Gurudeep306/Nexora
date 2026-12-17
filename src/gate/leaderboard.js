@@ -10,7 +10,10 @@
  *   one graded answer), then answers, then name.
  * - Scopes rank within themselves: "friends" is you and your accepted
  *   friends; "college" is members of your college (once profiles carry one).
+ * - Accounts that are not members (the deleted-member placeholder,
+ *   src/members/hidden.js) are never ranked, in any board or scope.
  */
+const { isHiddenMember } = require("../members/hidden");
 const LEADERBOARD_MIN_ANSWERS = 20;
 const CONSISTENT_DAYS = 90;
 const BOARDS = ["marks", "consistent"];
@@ -29,7 +32,8 @@ const compare = {
  * @returns {{ rows: object[], you: object|null, eligible: number }}
  */
 function rankBoard(rows, { board = "marks", members = null, you = null, top = 50 } = {}) {
-  const inScope = members ? rows.filter((r) => members.has(r.username)) : rows;
+  const real = rows.filter((r) => !isHiddenMember(r.username));
+  const inScope = members ? real.filter((r) => members.has(r.username)) : real;
   const ranked = inScope
     .filter((r) => r.attempted >= LEADERBOARD_MIN_ANSWERS)
     .sort(compare[board] || compare.marks)

@@ -134,3 +134,16 @@ test('leaderboard API: boards, scopes and the rule', async () => {
   walk(week.body);
   for (const s of strings) assert.ok(!/\s/.test(s), `no sentences in the answer: "${s}"`);
 });
+
+test('rankBoard: the deleted-member account is never ranked, in any board or scope', () => {
+  const row = (username, score) => ({ username, attempted: LEADERBOARD_MIN_ANSWERS + 5, correct: 10, score, activeDays: 30 });
+  const rows = [row('deleted-member', 999), row('a', 50), row('b', 40)];
+  for (const board of ['marks', 'consistent']) {
+    const out = rankBoard(rows, { board });
+    assert.deepEqual(out.rows.map((r) => r.username).sort(), ['a', 'b']);
+    assert.equal(out.eligible, 2);
+  }
+  const scoped = rankBoard(rows, { members: new Set(['deleted-member', 'a']), you: 'a' });
+  assert.deepEqual(scoped.rows.map((r) => r.username), ['a']);
+  assert.equal(scoped.you.rank, 1);
+});
