@@ -64,16 +64,21 @@ function Bar({
   )
 }
 
-function OpenLink({ href }: { href: string }) {
+/** "21:30 IST" for a back-by time. */
+function istTime(iso: string) {
+  return `${new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso))} IST`
+}
+
+function OpenLink({ href, label = 'Open' }: { href: string; label?: string }) {
   const cls =
     'ml-2 inline-flex items-center gap-0.5 font-semibold whitespace-nowrap text-[var(--tone)] underline-offset-[3px] hover:underline'
   return href.startsWith('/') ? (
     <Link to={href} className={cls}>
-      Open <span aria-hidden="true">→</span>
+      {label} <span aria-hidden="true">→</span>
     </Link>
   ) : (
     <a href={href} target="_blank" rel="noreferrer noopener" className={cls}>
-      Open <span aria-hidden="true">↗</span>
+      {label} <span aria-hidden="true">↗</span>
     </a>
   )
 }
@@ -90,7 +95,13 @@ export function SiteBanners() {
   return (
     <>
       <AnimatePresence initial={false}>
-        {status?.maintenance && (
+        {status?.maintenance?.full && (
+          <Bar key="maint-full" tone="danger" icon="wrench" variant="maintenance" action={<OpenLink href="/admin?section=site" label="Turn off" />}>
+            <span className="font-semibold">Full maintenance is on</span>
+            <span className="text-text-secondary"> · only staff can use the site{status.maintenance.backBy ? `; members see “Back by ${istTime(status.maintenance.backBy)}”` : ''}</span>
+          </Bar>
+        )}
+        {status?.maintenance && !status.maintenance.full && (
           <Bar key="maint" tone="warning" icon="wrench" variant="maintenance">
             <span className="font-semibold">Maintenance in progress</span>
             {status.maintenance.message ? <span className="text-text-secondary"> · {status.maintenance.message}</span> : null}

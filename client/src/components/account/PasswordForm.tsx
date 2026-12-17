@@ -5,6 +5,7 @@ import { api } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import { SettingsSection } from './SettingsPrimitives'
 import type { ProfileUser, UpdateProfileResponse } from './types'
+import { SHORT_MESSAGE, passwordTooShort } from '@/lib/password'
 
 export function PasswordForm({ user }: { user: ProfileUser }) {
   const { refresh } = useAuth()
@@ -20,8 +21,8 @@ export function PasswordForm({ user }: { user: ProfileUser }) {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setError(undefined)
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.')
+    if (passwordTooShort(password)) {
+      setError(SHORT_MESSAGE)
       return
     }
     if (password !== confirm) {
@@ -74,7 +75,7 @@ export function PasswordForm({ user }: { user: ProfileUser }) {
                   />
                 </Field>
               )}
-              <Field label="New password" error={error} hint="Minimum 6 characters — 8+ with a number and symbol is best.">
+              <Field label="New password" error={error} hint="At least 8 characters. A longer phrase is stronger than symbols.">
                 <Input
                   type="password"
                   value={password}

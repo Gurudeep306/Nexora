@@ -182,7 +182,7 @@ test('server (production mode): cookie flags, OAuth redirect to PUBLIC_URL', asy
       // Caddy / Render terminate TLS and forward the scheme.
       'X-Forwarded-Proto': 'https',
     },
-    body: JSON.stringify({ username, display_name: 'Deploy', password: 'pass1234', avatar: 'coder' }),
+    body: JSON.stringify({ username, display_name: 'Deploy', password: 'quiet river 1234', avatar: 'coder' }),
   });
   assert.equal(res.status, 200, await res.clone().text());
   assert.equal(res.headers.get('access-control-allow-origin'), SITE);

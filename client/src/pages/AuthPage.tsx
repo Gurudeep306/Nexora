@@ -9,6 +9,7 @@ import { takeOAuthResult, useAuth } from '@/context/AuthContext'
 import { api, apiUrl, ApiError } from '@/lib/api'
 import { useSite } from '@/context/SiteContext'
 import { cn } from '@/lib/utils'
+import { MIN_PASSWORD, SHORT_MESSAGE, passwordTooShort } from '@/lib/password'
 
 /*
  * Sign in, create an account, and ask for a password reset link. The look is
@@ -60,7 +61,7 @@ const writeLast = (v: string) => {
 
 /* ── password strength: four thin segments ─────────────────────────── */
 const RULES = [
-  { hint: 'use 8+ characters', test: (p: string) => p.length >= 8 },
+  { hint: 'use 12+ characters', test: (p: string) => p.length >= 12 },
   { hint: 'mix upper and lower case', test: (p: string) => /[a-z]/.test(p) && /[A-Z]/.test(p) },
   { hint: 'add a number', test: (p: string) => /\d/.test(p) },
   { hint: 'add a symbol', test: (p: string) => /[^A-Za-z0-9]/.test(p) },
@@ -69,8 +70,8 @@ const STRENGTH = ['Too short', 'Weak', 'Fair', 'Strong', 'Very strong']
 
 export function Strength({ password }: { password: string }) {
   const passed = RULES.filter((r) => r.test(password)).length
-  const score = password.length < 6 ? 0 : passed
-  const next = password.length < 6 ? { hint: 'at least 6 characters' } : RULES.find((r) => !r.test(password))
+  const score = passwordTooShort(password) ? 0 : passed
+  const next = passwordTooShort(password) ? { hint: `at least ${MIN_PASSWORD} characters` } : RULES.find((r) => !r.test(password))
   const tone = score <= 1 ? 'var(--color-state-error)' : score === 2 ? 'var(--color-state-warning)' : 'var(--color-state-success)'
   return (
     <div className="pt-2" aria-live="polite">
@@ -80,7 +81,7 @@ export function Strength({ password }: { password: string }) {
         ))}
       </div>
       <p className="m-0 mt-1.5 flex justify-between text-[12px] text-text-muted">
-        <span>{password ? STRENGTH[score] : 'At least 6 characters'}</span>
+        <span>{password ? STRENGTH[score] : `At least ${MIN_PASSWORD} characters`}</span>
         {password && next && score < 4 && <span>{next.hint}</span>}
       </p>
     </div>
@@ -314,7 +315,7 @@ export default function AuthPage() {
   const canSubmit = useMemo(() => {
     if (!username.trim()) return false
     if (mode === 'register' && (availability === 'taken' || availability === 'invalid')) return false
-    if (needsPassword && password.length < (mode === 'register' ? 6 : 1)) return false
+    if (needsPassword && password.length < (mode === 'register' ? MIN_PASSWORD : 1)) return false
     return true
   }, [username, password, mode, availability, needsPassword])
 
@@ -339,7 +340,7 @@ export default function AuthPage() {
       if (!username.trim()) fail('Enter your username.')
       else if (mode === 'register' && availability === 'taken') fail('That username is taken. Try another.')
       else if (mode === 'register' && availability === 'invalid') fail('Usernames are 2–20 letters, numbers or underscores.')
-      else fail(mode === 'register' ? 'Use a password of at least 6 characters.' : 'Enter your password.')
+      else fail(mode === 'register' ? SHORT_MESSAGE : 'Enter your password.')
       return
     }
     setError(null)
@@ -388,7 +389,7 @@ export default function AuthPage() {
       : site.status && !site.status.registrationsOpen
         ? 'Sign-ups are by invitation. Use the name or email you were invited with.'
         : 'Free, with no card. One account for every lesson, problem and paper.'
-  const pwTooShort = mode === 'register' && needsPassword && pwTouched && password.length > 0 && password.length < 6
+  const pwTooShort = mode === 'register' && needsPassword && pwTouched && password.length > 0 && passwordTooShort(password)
   const hasOAuth = !oauthPending && providers && (providers.github || providers.google)
   const showAccount = mode === 'login' && !oauthPending && account && username.trim() !== account.username
 
@@ -602,7 +603,7 @@ export default function AuthPage() {
                 onKeyDown={(e) => setCapsOn(e.getModifierState?.('CapsLock') ?? false)}
                 onKeyUp={(e) => setCapsOn(e.getModifierState?.('CapsLock') ?? false)}
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                placeholder={mode === 'login' ? '••••••••' : 'At least 6 characters'}
+                placeholder={mode === 'login' ? '••••••••' : `At least ${MIN_PASSWORD} characters`}
                 aria-invalid={pwTooShort || undefined}
                 className="au-input"
                 required

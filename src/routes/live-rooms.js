@@ -269,6 +269,8 @@ function createLiveRoomsRouter({ realtime, live }) {
       } catch {
         // Messages refused (a request limit, a block): the ring still went.
       }
+      // A row in their Inbox (Priority), so the invite is there after the ring.
+      await require("../solve-invites").notify(realtime, u, me, "room_invite", { link: `/live/${room.code}`, title: room.title });
       out.push({ username: u, rang: online.has(u), messaged });
     }
     res.json({ ok: true, invited: out, link });
@@ -288,6 +290,14 @@ function createLiveRoomsRouter({ realtime, live }) {
     if (!room || room.host !== req.sessionUser.username) bad("No such call.", 404);
     const invited = await all("SELECT username FROM live_invites WHERE room_id=?", [room.id]);
     for (const r of invited) realtime.emitToUser?.(r.username, "live:ring-cancel", { code: room.code });
+    // Whoever never picked up gets "Missed call" in their Inbox, with Call back.
+    if (room.is_call) {
+      const title = room.mode === "voice" ? "Missed voice call" : "Missed video call";
+      for (const r of invited) {
+        if (inRoom(room, r.username)) continue;
+        await require("../solve-invites").notify(realtime, r.username, room.host, "missed_call", { link: `/social?tab=messages&peer=${encodeURIComponent(room.host)}`, title });
+      }
+    }
     if (room.is_call && headcount(room.code) <= 1) await live.signal.endRoom(room, "The call ended.");
     res.json({ ok: true });
   }));

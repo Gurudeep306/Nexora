@@ -44,7 +44,7 @@ export function fmt(v: Scalar | undefined): string {
 export const SIDE_KINDS = new Set<TStructure['kind']>(['vars', 'output', 'calls'])
 
 /** Is this structure drawn on the stage (data, or variables marked for the stage)? */
-export const onStageOf = (s: TStructure) => !SIDE_KINDS.has(s.kind) || (s.kind === 'vars' && !!s.onStage && Object.keys(s.vars).length > 0)
+export const onStageOf = (s: TStructure) => !SIDE_KINDS.has(s.kind) || (s.kind === 'vars' && !!s.onStage)
 
 interface Ctx {
   blocks: Record<string, Block>
@@ -307,7 +307,7 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
   const c: Ctx = { blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
   const structures: MStructure[] = []
   // The variables come first on the stage (where the line's effect shows), then the data.
-  for (const s of f.structures) if (s.kind === 'vars' && s.onStage && Object.keys(s.vars).length) structures.push(scope(c, s))
+  for (const s of f.structures) if (s.kind === 'vars' && s.onStage) structures.push(scope(c, s))
   for (const s of f.structures) {
     if (SIDE_KINDS.has(s.kind)) continue
     switch (s.kind) {

@@ -1338,6 +1338,9 @@ async function initSocialTables() {
   // What a notification points at when it isn't a post (an "invite to solve"):
   // JSON { link, title }, a path on this site and the problem's name.
   await run("ALTER TABLE social_notifications ADD COLUMN ref TEXT").catch(() => {});
+  // Inbox triage (src/inbox.js): snoozed until a time, cleared (kept 30 days).
+  await run("ALTER TABLE social_notifications ADD COLUMN snoozed_until INTEGER").catch(() => {});
+  await run("ALTER TABLE social_notifications ADD COLUMN cleared_at INTEGER").catch(() => {});
 }
 
 /* ===== Owner / admin system (src/authz/*, src/routes/admin.js) =====
@@ -1751,6 +1754,19 @@ async function initGateTables() {
       updated_at INTEGER NOT NULL,
       PRIMARY KEY (username, subject, lesson)
     )`],
+    // Where each member left each lesson, on any device (src/routes/reading.js).
+    [`CREATE TABLE IF NOT EXISTS reading_positions (
+      username TEXT NOT NULL,
+      key TEXT NOT NULL,
+      anchor TEXT,
+      frac REAL NOT NULL DEFAULT 0,
+      page INTEGER,
+      step INTEGER,
+      device TEXT NOT NULL DEFAULT 'desktop',
+      updated_at INTEGER NOT NULL,
+      PRIMARY KEY (username, key)
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_reading_positions_recent ON reading_positions(username, updated_at)"],
     // GATE Notes reader: the student's highlights and margin notes. A
     // highlight is found again by its quote plus a little text on each side.
     [`CREATE TABLE IF NOT EXISTS gate_notes_highlights (
