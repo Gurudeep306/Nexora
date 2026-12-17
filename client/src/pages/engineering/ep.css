@@ -1,6 +1,9 @@
 /*
-  Nexora Engineering design prototype (phase P28). Phone first: the base rules
-  are the 360 px layout; wider screens add columns (min-width queries only).
+  The Nexora Engineering page kit: the hub, module pages, interview practice
+  and labs (phase P30), built to the design the owner approved in P28
+  (docs/engineering/design/README.md), whose prototype shares it. Phone
+  first: the base rules are the 360 px layout; wider screens add columns
+  (min-width queries only).
   Boxes are solid surfaces (`ui-solid`), never outlined; colours are the
   site's tokens; nothing moves without a reason, and nothing at all under
   reduced motion.
@@ -14,7 +17,7 @@
   padding-bottom: 48px;
 }
 
-/* ---- the prototype's own bar: which screen, which state ---- */
+/* ---- the prototype's own bar: which screen, which state (removed with the prototype) ---- */
 .ep-bar {
   display: grid;
   gap: 12px;
@@ -513,6 +516,170 @@
 @media (prefers-reduced-motion: reduce) {
   .ep-waiting {
     animation: none;
+  }
+}
+
+/* ---- the real hub and the pages around the lessons (P30) ---- */
+.ep-hop-why {
+  margin-top: 12px;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 4%, transparent);
+}
+/* loading: a shape like the real row, never a spinner (design/README.md §7) */
+.ep-skeleton {
+  min-height: 52px;
+  border-radius: 10px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+  animation: ep-pulse 2.4s ease-in-out infinite;
+}
+.ep-sub {
+  border-radius: 12px;
+  padding: 14px;
+  background-color: color-mix(in oklch, var(--color-text-primary) 3%, transparent);
+  min-width: 0;
+}
+.ep-world {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 2px;
+}
+.ep-world-ms {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.ep-world-ms strong {
+  color: var(--color-text-primary);
+  font-weight: 650;
+}
+.ep-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+.ep-fact {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ep-fact dt {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.ep-fact dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.ep-dns-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.ep-input {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+}
+.ep-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+.ep-steps-list li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+.ep-steps-list li[data-depth='1'],
+.ep-steps-list li[data-depth='2'] {
+  padding-left: 16px;
+}
+.ep-steps-list li[data-kind='dns.done'] {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.ep-way {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 0 8px;
+}
+.ep-way:hover,
+.ep-row-link:hover {
+  background-color: color-mix(in oklch, var(--color-text-primary) 5%, transparent);
+}
+.ep-row-link {
+  border-radius: 10px;
+}
+.ep-row[data-coming='true'] .ep-row-q {
+  color: var(--color-text-secondary);
+}
+.ep-state[data-state='coming'] {
+  color: var(--color-text-muted);
+}
+.ep-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ep-chips li {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+  overflow-wrap: anywhere;
+}
+.ep-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ep-skeleton {
+    animation: none;
+  }
+}
+@media (min-width: 640px) {
+  .ep-world {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .ep-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ep-dns-form {
+    grid-template-columns: minmax(0, 1fr) 120px auto;
   }
 }
 

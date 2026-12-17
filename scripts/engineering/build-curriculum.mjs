@@ -126,7 +126,8 @@ export function parseCurriculum(md) {
       id: `${pad(n)}-${SLUGS[n]}`,
       title,
       ...(note ? { note } : {}),
-      purpose: plain(purpose),
+      // the curriculum writes "**Purpose:** for someone…"; on its own the sentence starts with a capital
+      purpose: plain(purpose).replace(/^./, (c) => c.toUpperCase()),
       ...(SKIPPABLE.has(n) ? { skippable: true } : {}),
       lessons,
     })

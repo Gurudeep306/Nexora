@@ -65,6 +65,7 @@ Lessons, outlines, designs and views shipped under `HANDOFF.md` §1.2.
 
 | Date | Lane | What (with link) | What to look at |
 |---|---|---|---|
+| 2026-12-17 | B | The Engineering hub, module pages, interview practice and labs (P30, [Gurudeep306/Nexora#415](https://github.com/Gurudeep306/Nexora/pull/415)) | Signed in as staff, open https://nexoraguru.in/engineering on a computer, a phone and the desktop app: your own request hop by hop, What if…, Look up a name, the path, a module (Module 2), Interview practice and Labs. Everyone else still sees "coming soon" until Release 1; to open it earlier, tell Claude. |
 
 ## Notes (overruns, reverts, reviews run without a second model)
 

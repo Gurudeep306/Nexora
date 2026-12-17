@@ -6,7 +6,7 @@
       "id": "15-from-zero",
       "title": "Start from zero",
       "note": "studied first",
-      "purpose": "for someone who has never programmed: what a computer, a program, data, the operating system, the internet and an app really are, each shown running. No syntax and no HTML or CSS: every idea is introduced by what it does before its name. It ends exactly where Module 0 begins.",
+      "purpose": "For someone who has never programmed: what a computer, a program, data, the operating system, the internet and an app really are, each shown running. No syntax and no HTML or CSS: every idea is introduced by what it does before its name. It ends exactly where Module 0 begins.",
       "skippable": true,
       "lessons": [
         {
@@ -80,7 +80,7 @@
       "id": "00-whole-path",
       "title": "The whole path",
       "note": "the spine",
-      "purpose": "one picture of everything that happens for one action, which every later module zooms into.",
+      "purpose": "One picture of everything that happens for one action, which every later module zooms into.",
       "lessons": [
         {
           "id": "00-00",
@@ -137,7 +137,7 @@
       "n": 1,
       "id": "01-networks",
       "title": "Networks",
-      "purpose": "what the network does under every request, and why it costs what it costs.",
+      "purpose": "What the network does under every request, and why it costs what it costs.",
       "lessons": [
         {
           "id": "01-01",
@@ -196,7 +196,7 @@
       "n": 2,
       "id": "02-http",
       "title": "HTTP in depth",
-      "purpose": "the language every web request speaks, exactly as the standard defines it (RFC 9110, 9111, 6265 and the Fetch standard).",
+      "purpose": "The language every web request speaks, exactly as the standard defines it (RFC 9110, 9111, 6265 and the Fetch standard).",
       "lessons": [
         {
           "id": "02-01",
@@ -284,7 +284,7 @@
       "n": 3,
       "id": "03-apis",
       "title": "APIs",
-      "purpose": "how programs talk to each other, and how to design that well.",
+      "purpose": "How programs talk to each other, and how to design that well.",
       "lessons": [
         {
           "id": "03-01",
@@ -365,7 +365,7 @@
       "n": 4,
       "id": "04-server",
       "title": "Inside the server",
-      "purpose": "what a server program does with a request, step by step.",
+      "purpose": "What a server program does with a request, step by step.",
       "lessons": [
         {
           "id": "04-01",
@@ -453,7 +453,7 @@
       "n": 5,
       "id": "05-security",
       "title": "Identity and security",
-      "purpose": "proving who someone is, deciding what they may do, and the attacks every developer must stop.",
+      "purpose": "Proving who someone is, deciding what they may do, and the attacks every developer must stop.",
       "lessons": [
         {
           "id": "05-01",
@@ -542,7 +542,7 @@
       "n": 6,
       "id": "06-data",
       "title": "Data",
-      "purpose": "how data is stored, found, changed safely, and kept correct when many people change it at once.",
+      "purpose": "How data is stored, found, changed safely, and kept correct when many people change it at once.",
       "lessons": [
         {
           "id": "06-01",
@@ -655,7 +655,7 @@
       "n": 7,
       "id": "07-scale",
       "title": "Speed and scale",
-      "purpose": "what changes when many people use a system, and the trade-off behind every fix.",
+      "purpose": "What changes when many people use a system, and the trade-off behind every fix.",
       "lessons": [
         {
           "id": "07-01",
@@ -719,7 +719,7 @@
       "n": 8,
       "id": "08-browser",
       "title": "Inside the browser",
-      "purpose": "what the browser does with the bytes it receives.",
+      "purpose": "What the browser does with the bytes it receives.",
       "lessons": [
         {
           "id": "08-01",
@@ -791,7 +791,7 @@
       "n": 9,
       "id": "09-shipping",
       "title": "Shipping software",
-      "purpose": "how code goes from a laptop to millions of people safely, and how failures are found.",
+      "purpose": "How code goes from a laptop to millions of people safely, and how failures are found.",
       "lessons": [
         {
           "id": "09-01",
@@ -895,7 +895,7 @@
       "n": 10,
       "id": "10-devices",
       "title": "Apps on devices",
-      "purpose": "what changes when software runs as an app on a phone or computer.",
+      "purpose": "What changes when software runs as an app on a phone or computer.",
       "lessons": [
         {
           "id": "10-01",
@@ -944,7 +944,7 @@
       "n": 11,
       "id": "11-design",
       "title": "System design",
-      "purpose": "put it all together, and defend every decision under load and failure.",
+      "purpose": "Put it all together, and defend every decision under load and failure.",
       "lessons": [
         {
           "id": "11-00",
@@ -1001,7 +1001,7 @@
       "id": "16-distributed",
       "title": "Distributed systems",
       "note": "studied after Module 11",
-      "purpose": "why many machines working together fail in ways one machine never does, and the ideas that tame it. Every lesson runs on the simulator (ENGINES.md §6) and feeds the Design Studio (FEATURES.md B18). Studied right after Module 11; numbered 16 so that no existing id changes.",
+      "purpose": "Why many machines working together fail in ways one machine never does, and the ideas that tame it. Every lesson runs on the simulator (ENGINES.md §6) and feeds the Design Studio (FEATURES.md B18). Studied right after Module 11; numbered 16 so that no existing id changes.",
       "lessons": [
         {
           "id": "16-01",
@@ -1081,7 +1081,7 @@
       "n": 12,
       "id": "12-ai",
       "title": "Building with AI",
-      "purpose": "use AI to build software well: specify precisely, verify with evidence, and never ship what you can't explain. The full lesson table and the AI workbench are in FEATURES.md, Part C. Every earlier lesson also has its own AI check step (LESSON-SPEC.md, §2).",
+      "purpose": "Use AI to build software well: specify precisely, verify with evidence, and never ship what you can't explain. The full lesson table and the AI workbench are in FEATURES.md, Part C. Every earlier lesson also has its own AI check step (LESSON-SPEC.md, §2).",
       "lessons": [
         {
           "id": "12-01",
@@ -1149,7 +1149,7 @@
       "n": 13,
       "id": "13-code",
       "title": "Designing and testing code",
-      "purpose": "design code that is easy to change and prove it works: the low-level design and machine-coding rounds that many Indian product companies use to filter candidates, and the testing every job needs.",
+      "purpose": "Design code that is easy to change and prove it works: the low-level design and machine-coding rounds that many Indian product companies use to filter candidates, and the testing every job needs.",
       "lessons": [
         {
           "id": "13-00",
@@ -1253,7 +1253,7 @@
       "n": 14,
       "id": "14-build",
       "title": "Build anything: from an idea to a running product",
-      "purpose": "build a real product end to end, by hand or with AI, judged by the same checks either way (FEATURES.md, Part E). The learner's own product grows through the module and ends on the internet.",
+      "purpose": "Build a real product end to end, by hand or with AI, judged by the same checks either way (FEATURES.md, Part E). The learner's own product grows through the module and ends on the internet.",
       "lessons": [
         {
           "id": "14-01",
