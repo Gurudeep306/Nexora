@@ -5,6 +5,14 @@
 // so a second boot changes nothing. One batch may not touch two stores
 // (docs/ops/DATA_SPLIT.md): a table for another store gets its own runBatch.
 const STATEMENTS = [
+  // The redesigned Profile (src/routes/profile.js): "Private profile" and up
+  // to 6 pinned items, one row per member who has chosen either.
+  [`CREATE TABLE IF NOT EXISTS member_profile (
+    username TEXT PRIMARY KEY,
+    private INTEGER NOT NULL DEFAULT 0,
+    pins TEXT NOT NULL DEFAULT '[]',
+    updated_at INTEGER NOT NULL
+  )`],
   // Collections hold any kind of item (04 §3.11): a note, a highlight, a
   // handwritten page or a video. Questions stay in gate_qstate.collections.
   [`CREATE TABLE IF NOT EXISTS gate_collection_items (
