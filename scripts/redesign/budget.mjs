@@ -229,7 +229,7 @@ async function vitals() {
     await ctx.addInitScript((mode) => localStorage.setItem('nexora:ink-site', mode), ink)
     await ctx.addInitScript({ content: `${WV};(function(){var v=window.__vitals={lcp:null,cls:0,inp:null,lcpEl:'',lcpParts:null,clsEl:'',inpEl:''};` +
       `webVitals.onLCP(function(m){var a=m.attribution||{};v.lcp=m.value;v.lcpEl=a.target||a.url||'';v.lcpParts=[a.timeToFirstByte,a.resourceLoadDelay,a.resourceLoadDuration,a.elementRenderDelay].map(Math.round)},{reportAllChanges:true});` +
-      `webVitals.onCLS(function(m){v.cls=m.value;v.clsEl=(m.attribution&&m.attribution.largestShiftTarget)||''},{reportAllChanges:true});` +
+      `webVitals.onCLS(function(m){v.cls=m.value;v.clsEl=(m.attribution&&m.attribution.largestShiftTarget)||'';v.clsAt=m.entries.map(function(e){return Math.round(e.startTime)+'ms:'+e.value.toFixed(3)}).join(' ')},{reportAllChanges:true});` +
       `webVitals.onINP(function(m){v.inp=m.value;v.inpEl=(m.attribution&&m.attribution.interactionTarget)||''},{reportAllChanges:true,durationThreshold:0});})();` })
     const p = await ctx.newPage()
     const cdp = await ctx.newCDPSession(p)
@@ -296,6 +296,7 @@ async function vitals() {
           lcpEl: all[0].lcpEl,
           lcpParts: all[0].lcpParts,
           clsEl: all.map((x) => x.clsEl).find(Boolean) || '',
+          clsAt: all.map((x) => x.clsAt || '-').join(' | '),
           inpEl: all[0].inpEl,
           inkApplied: all.every((x) => (x.ui === 'ink') === (ink === 'on')),
           js: median(all.map((x) => x.js)),
@@ -312,7 +313,7 @@ async function vitals() {
         )
         for (const e of r.errors) console.log(`    error: ${e}`)
         if (flag('detail')) {
-          console.log(`    LCP ${r.lcpEl} (ttfb, load delay, load, render delay: ${r.lcpParts?.join(', ')} ms)  CLS ${r.clsEl}  INP ${r.inpEl}`)
+          console.log(`    LCP ${r.lcpEl} (ttfb, load delay, load, render delay: ${r.lcpParts?.join(', ')} ms)  CLS ${r.clsEl} (shifts per run: ${r.clsAt})  INP ${r.inpEl}`)
           console.log(`    fonts: ${r.fonts.join(' ')}`)
         }
       }

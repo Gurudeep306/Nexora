@@ -25,14 +25,16 @@ const OUT = path.join(here, '..', '..', 'src', 'theme', 'inkFallbacks.json')
   Arimo, Cousine, Gelasio, metric-compatible with Arial, Courier New and
   Georgia) and Android (Roboto, Roboto Mono, Noto Sans Mono). The ascent,
   descent and line gap are overrides, so only the width depends on the font.
-  Android has no Georgia-wide serif: its Noto Serif gets a face of its own
-  (`suffix`), next in the reading stack (styles/ink.css). Without these,
+  Serifs of another width get faces of their own (`suffix`), next in the
+  reading stack (styles/ink.css): Times New Roman and its Linux twins
+  (Liberation Serif, Tinos), and Android's Noto Serif. Without these,
   local('Arial') fails on a phone and the swap to the web font moves the text
   (docs/redesign/perf-budget.md).
 */
 const FACES = [
   { family: 'Inter Variable', file: '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2', local: 'Arial', also: ['Helvetica', 'Liberation Sans', 'Arimo', 'Roboto'] },
   { family: 'Newsreader Variable', file: '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2', local: 'Georgia', also: ['Gelasio'] },
+  { family: 'Newsreader Variable', suffix: ' Times', file: '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2', local: 'Times New Roman', also: ['Liberation Serif', 'Tinos'] },
   { family: 'Newsreader Variable', suffix: ' Noto', file: '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2', local: 'Noto Serif', also: [] },
   { family: 'JetBrains Mono Variable', file: '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2', local: 'Courier New', also: ['Liberation Mono', 'Cousine', 'Roboto Mono', 'Noto Sans Mono'] },
 ]

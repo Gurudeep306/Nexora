@@ -25,6 +25,18 @@
     "lineGap": 0
   },
   {
+    "family": "Newsreader Variable Ink Fallback Times",
+    "local": [
+      "Times New Roman",
+      "Liberation Serif",
+      "Tinos"
+    ],
+    "size": 100.68,
+    "ascent": 73.01,
+    "descent": 26.32,
+    "lineGap": 0
+  },
+  {
     "family": "Newsreader Variable Ink Fallback Noto",
     "local": [
       "Noto Serif"

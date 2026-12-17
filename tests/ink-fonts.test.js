@@ -59,7 +59,7 @@ test('the fallback metrics are fresh (scripts/theme/ink-fallbacks.mjs)', () => {
 test('the Ink stacks use only the Ink faces and their fallbacks; no ligatures in code', () => {
   const css = read('src/styles/ink.css');
   const stacks = ['--font-ui', '--font-read', '--font-code'].map((v) => css.match(new RegExp(`${v}: ([^;]+);`))[1]);
-  const allowed = /^('(Inter Variable|Newsreader Variable|JetBrains Mono Variable|IBM Plex Sans Devanagari|Tiro Devanagari Hindi)( Ink Fallback( Noto)?)?'|system-ui|sans-serif|serif|Georgia|ui-monospace|monospace)$/;
+  const allowed = /^('(Inter Variable|Newsreader Variable|JetBrains Mono Variable|IBM Plex Sans Devanagari|Tiro Devanagari Hindi)( Ink Fallback( Noto| Times)?)?'|system-ui|sans-serif|serif|Georgia|ui-monospace|monospace)$/;
   for (const s of stacks) for (const f of s.split(',').map((x) => x.trim())) assert.match(f, allowed, `allowed face: ${f}`);
   assert.match(css, /font-variant-ligatures: none/);
 });
