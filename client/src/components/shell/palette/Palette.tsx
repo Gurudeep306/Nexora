@@ -11,7 +11,7 @@
   dangerous actions (Sign out) only when typed, with a confirm row. No
   animation; the same key closes it. In a test only the exam's own actions.
 */
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@/components/sc/command'
 import { Kbd } from '@/components/sc/kbd'
@@ -36,6 +36,10 @@ import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { AREAS, PLACES, focusMode, staffItems, areaOf } from '../nav'
 import { cleanSearch, pin, setAccount, setDevice, unpin, useShell, MAX_PINS } from '../shellStore'
 import { reloadToUpdate, useUpdate } from '../feedback/UpdateBanner'
+import { useViewport } from '../useViewport'
+
+// Phones have no mic in the top bar: it sits in this sheet's input (02 §4, §6).
+const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ default: m.VoiceButton })))
 import { capRows, promote, rank, type Candidate, type Ranked, type Source } from './rank'
 import { matchCommand } from '@/voice/actions/match'
 
@@ -124,12 +128,23 @@ export function Palette() {
   const updateReady = useUpdate()
   const exam = focusMode(pathname) === 'exam'
   const returnTo = useRef<HTMLElement | null>(null)
+  const phone = useViewport() === 'phone'
 
   const close = useCallback(() => {
     setOpen(false)
     setQuery('')
     setStack([{ id: 'root' }])
   }, [])
+
+  // A voice command (or anything else) that moves to another page closes the palette.
+  const openedAt = useRef(pathname)
+  useEffect(() => {
+    if (open) openedAt.current = pathname
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+  useEffect(() => {
+    if (open && pathname !== openedAt.current) close()
+  }, [pathname, open, close])
 
   // ⌘K / Ctrl+K toggles anywhere (the same key closes it); "/" opens when not typing and single keys are on.
   useEffect(() => {
@@ -385,6 +400,18 @@ export function Palette() {
             }
           }}
         />
+        {phone && !exam && (
+          <span className="pal-mic">
+            <Suspense fallback={null}>
+              <VoiceButton />
+            </Suspense>
+          </span>
+        )}
+        {phone && (
+          <button type="button" className="pal-cancel" onClick={() => onOpenChange(false)}>
+            Cancel
+          </button>
+        )}
       </div>
       <CommandList className="pal-list">
         {groups.map((g) => (

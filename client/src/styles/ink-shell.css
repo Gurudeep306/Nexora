@@ -667,3 +667,24 @@
 :root[data-ui='ink'][data-shell-sidebar='expanded'] .ub { inset-inline-start: calc(var(--sidebar) + var(--s4)); }
 :root[data-ui='ink'][data-shell-sidebar='rail'] .ub { inset-inline-start: calc(var(--rail) + var(--s4)); }
 @media (max-width: 767.98px) { :root[data-ui='ink'] .ub { inset-inline: var(--s3); inset-block-end: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--s3)); inline-size: auto; } }
+
+/* ── The mic and its result card (§18), restyled; the phase machine is unchanged ── */
+
+:root[data-ui='ink'] .vc-mic { inline-size: 32px; block-size: 32px; border-radius: var(--r-sm); color: var(--text-2); }
+:root[data-ui='ink'] .vc-mic:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .vc-mic svg { inline-size: 16px; block-size: 16px; }
+/* Listening: the button widens and turns ink, so it reads as "on" without an accent fill. */
+:root[data-ui='ink'] .vc-mic.is-on { inline-size: 56px; background-color: var(--primary); color: var(--on-primary); transition: inline-size 150ms var(--ease-enter); }
+:root[data-ui='ink'] .vc-pill { inset-block-start: calc(var(--topbar) + var(--s2)); inset-inline-end: var(--s4); z-index: var(--z-toast); inline-size: min(360px, calc(100vw - 32px)); }
+:root[data-ui='ink'] .vc-pill-in { gap: var(--s2); padding: var(--s4); border: 0; border-radius: var(--r-md); background-color: var(--surface-3); color: var(--text); box-shadow: var(--shadow-float); }
+:root[data-ui='ink'] .vc-pill-title { color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); letter-spacing: normal; }
+:root[data-ui='ink'] .vc-dot { inline-size: 6px; block-size: 6px; background-color: var(--text-3); }
+:root[data-ui='ink'] .vc-dot.is-live, :root[data-ui='ink'] .vc-dot.is-think, :root[data-ui='ink'] .vc-pill-in:has(.vc-guru) .vc-dot { background-color: var(--text); }
+:root[data-ui='ink'] :is(.vc-heard, .vc-note) { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vc-answer { color: var(--text); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vc-num { display: inline-grid; place-items: center; min-inline-size: 20px; block-size: 20px; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); }
+@media (max-width: 767.98px) { :root[data-ui='ink'] .vc-pill { inset-inline: var(--s3); inline-size: auto; inset-block-start: calc(var(--topbar) + env(safe-area-inset-top) + var(--s2)); } }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .vc-mic.is-on { transition: none; } }
+:root[data-ui='ink'] .pal-mic { flex: none; display: inline-flex; }
+:root[data-ui='ink'] .pal-mic .vc-mic { inline-size: var(--touch); block-size: var(--touch); }
+:root[data-ui='ink'] .pal-cancel { flex: none; block-size: var(--touch); margin-inline-end: var(--s2); padding-inline: var(--s2); border: 0; background: none; color: var(--link); font: var(--w-label) var(--t-ui) / var(--lh-ui) var(--font-ui); cursor: pointer; }
