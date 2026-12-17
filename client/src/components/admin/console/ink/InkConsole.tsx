@@ -27,6 +27,7 @@ import { api } from '@/lib/api'
 import { adminPath } from '../addresses'
 import { BackLink } from './BackLink'
 import './console-ink.css'
+import './sections-ink.css'
 
 export type Width = 'small' | 'default' | 'full'
 export interface InkSection {

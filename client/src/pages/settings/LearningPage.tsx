@@ -49,7 +49,10 @@ function GatePaperRow({ run }: { run: (fn: () => Promise<boolean>) => Promise<bo
           if (!user) return
           void run(async () => {
             try {
-              const r = await gateApi.savePlan({ ...(plan ?? DEFAULT_PLAN), exam: v })
+              const base = plan ?? DEFAULT_PLAN
+              // A sitting of the other paper can't stay (the server refuses a CS sitting on a DA plan).
+              const keepSitting = v === 'BOTH' || !base.examSession || base.examSession === 'other' || base.examSession.startsWith(v === 'DA' ? 'DA' : 'CS')
+              const r = await gateApi.savePlan({ ...base, exam: v, ...(keepSitting ? {} : { examSession: null }) })
               q.setData(r.plan)
               return true
             } catch {

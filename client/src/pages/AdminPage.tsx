@@ -33,6 +33,7 @@ import NotFoundPage from '@/pages/NotFoundPage'
 import { useInk } from '@/lib/ink'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
+import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
 import type { AdminMe } from '@/components/admin/types'
 
 type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'system' | 'audit'
@@ -164,7 +165,7 @@ export default function AdminPage() {
 
   const sections = (
     <>
-      {current?.id === 'overview' && <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />}
+      {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
       {current?.id === 'users' && <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />}
       {current?.id === 'staff' && <StaffAccessSection />}
       {current?.id === 'site' && (

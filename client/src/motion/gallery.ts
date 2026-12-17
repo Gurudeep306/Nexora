@@ -1,0 +1,144 @@
+/*
+  Nexora Motion: small examples for the structure kinds the library lessons
+  do not draw (docs/redesign/03 §G12: the motion lab shows every kind, in
+  every state, in both modes). Each is built the way real content is: the
+  recorder for the engineering kinds, the GATE adapter for the maths kinds.
+  The library lessons (lessons.ts) cover the rest.
+*/
+import type { Frame, Lesson } from './model.ts'
+import { motion } from './record.ts'
+import { gateFrame } from './adapt/gate.ts'
+import type { Frame as GFrame } from '../gate/solution/types.ts'
+
+export interface KindExample {
+  id: string
+  /** The structure kind it shows (model.ts StructureKind). */
+  kind: string
+  title: string
+  lesson: () => Lesson
+}
+
+/** A lesson from GATE scene frames, each with its step sentence. */
+function fromGate(id: string, eyebrow: string, title: string, steps: [GFrame, string][]): Lesson {
+  const frames: Frame[] = steps.map(([g, note]) => ({ ...gateFrame(g)!, note: { title: note } }))
+  return { id, eyebrow, title, frames }
+}
+
+export const KIND_EXAMPLES: KindExample[] = [
+  {
+    id: 'ex-axis',
+    kind: 'axis',
+    title: 'A number line: where |x − 2| < 3 holds',
+    lesson: () =>
+      fromGate('ex-axis', 'Number line', 'Where |x − 2| < 3 holds', [
+        [{ kind: 'numberline', min: -3, max: 7, step: 1, points: [{ x: 2, label: 'centre', tone: 'accent' }] }, 'The distance is measured from 2.'],
+        [{ kind: 'numberline', min: -3, max: 7, step: 1, points: [{ x: 2, label: 'centre' }], intervals: [{ from: -1, to: 5, label: '(−1, 5)', open: [true, true] }] }, 'Everything closer than 3: the open interval from −1 to 5.'],
+      ]),
+  },
+  {
+    id: 'ex-venn',
+    kind: 'venn',
+    title: 'Two sets: inclusion and exclusion',
+    lesson: () =>
+      fromGate('ex-venn', 'Sets', 'Inclusion and exclusion', [
+        [{ kind: 'venn', sets: [{ id: 'A', label: 'C programmers' }, { id: 'B', label: 'Java programmers' }], regions: { A: 12, AB: 5, B: 8, '-': 3 } }, 'Twelve know only C, eight only Java, five both.'],
+        [{ kind: 'venn', sets: [{ id: 'A', label: 'C programmers' }, { id: 'B', label: 'Java programmers' }], regions: { A: 12, AB: 5, B: 8, '-': 3 }, hl: [{ region: 'AB' }] }, 'Counted twice if we add the sets: subtract the five once.'],
+      ]),
+  },
+  {
+    id: 'ex-sequence',
+    kind: 'sequence',
+    title: 'A sequence: stop-and-wait',
+    lesson: () =>
+      fromGate('ex-sequence', 'Networks', 'Stop-and-wait', [
+        [{ kind: 'sequence', actors: ['Sender', 'Receiver'], messages: [{ from: 'Sender', to: 'Receiver', t0: 0, t1: 1, label: 'frame 0' }], unit: 'ms' }, 'The sender sends frame 0 and waits.'],
+        [{ kind: 'sequence', actors: ['Sender', 'Receiver'], messages: [{ from: 'Sender', to: 'Receiver', t0: 0, t1: 1, label: 'frame 0', tone: 'muted' }, { from: 'Receiver', to: 'Sender', t0: 1, t1: 2, label: 'ack 0' }], unit: 'ms' }, 'The acknowledgement comes back; only now may frame 1 go.'],
+      ]),
+  },
+  {
+    id: 'ex-note',
+    kind: 'note',
+    title: 'Notes between structures: a product of matrices',
+    lesson: () =>
+      fromGate('ex-note', 'Matrices', 'A product of matrices', [
+        [{ kind: 'matrix', terms: [{ name: 'A', rows: [[1, 2], [3, 4]] }, '×', { name: 'B', rows: [[0, 1], [1, 0]] }, '=', { name: 'AB', rows: [[2, 1], [4, 3]] }] }, 'Multiplying by B swaps the columns of A.'],
+      ]),
+  },
+  {
+    id: 'ex-wire',
+    kind: 'wire',
+    title: 'The wire: a request and its answer',
+    lesson: () => {
+      const m = motion({ id: 'ex-wire', eyebrow: 'Engineering', title: 'A request and its answer' })
+      const W = m.wire('W', ['Browser', 'Server'])
+      m.step('The browser and the server, nothing sent yet.')
+      const q = W.send('Browser', 'Server', { text: 'GET /cart' })
+      W.mark(q, 'active')
+      m.step('The browser asks for the cart.')
+      W.mark(q, 'base')
+      W.send('Browser', 'Server', { text: '200 OK', tone: 'done' })
+      m.step('The server answers with the page.')
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-pipeline',
+    kind: 'pipeline',
+    title: 'The server: a request through its stages',
+    lesson: () => {
+      const m = motion({ id: 'ex-pipeline', eyebrow: 'Engineering', title: 'A request through the server' })
+      const P = m.pipeline('P', ['Parse', 'Check', 'Store'], { ends: ['Waiting', 'Answered'] })
+      const r = P.arrive('POST /orders')
+      m.step('A request arrives and waits.')
+      P.at(r, 0, 'focus')
+      m.step('The server reads it.')
+      P.at(r, 2, 'focus')
+      m.step('It writes the order.')
+      P.answer(r)
+      m.step('The answer goes back.')
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-filemap',
+    kind: 'filemap',
+    title: 'The project map: one call across files',
+    lesson: () => {
+      const m = motion({ id: 'ex-filemap', eyebrow: 'Engineering', title: 'One call across files' })
+      const F = m.filemap('F', [
+        { id: 'ui', label: 'Pages' },
+        { id: 'api', label: 'Server' },
+        { id: 'db', label: 'Data' },
+      ])
+      const a = F.file('cart.tsx', 'ui')
+      const b = F.file('orders.js', 'api')
+      const c = F.file('db.js', 'db')
+      F.imports(a, b)
+      F.imports(b, c)
+      m.step('Three files, each importing the next.')
+      F.hop(a, b, 1)
+      m.step('The page calls the server.')
+      F.hop(b, c, 2)
+      m.step('The server calls the database.')
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-classes',
+    kind: 'classes',
+    title: 'Classes: an interface and two shapes',
+    lesson: () => {
+      const m = motion({ id: 'ex-classes', eyebrow: 'Design', title: 'An interface and two shapes' })
+      const K = m.classes('K')
+      K.card('Shape', 'Shape', [{ key: 'area', section: 'm', text: '+ area(): number' }], [1, 0], { kind: '«interface»' })
+      K.card('Circle', 'Circle', [{ key: 'r', section: 'f', text: '− r: number' }, { key: 'area', section: 'm', text: '+ area(): number' }], [0, 1])
+      K.card('Square', 'Square', [{ key: 's', section: 'f', text: '− s: number' }, { key: 'area', section: 'm', text: '+ area(): number' }], [2, 1])
+      K.relate('Circle', 'Shape', 'implements')
+      K.relate('Square', 'Shape', 'implements')
+      m.step('Two classes keep one promise: area().')
+      K.row('Circle', 'm', 'area', { tone: 'active' })
+      m.step('A call to area() on a circle runs the circle’s own code.')
+      return m.done()
+    },
+  },
+]
