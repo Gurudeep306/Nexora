@@ -1,0 +1,63 @@
+[
+  {
+    "family": "Inter Variable Ink Fallback",
+    "local": [
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "Arimo",
+      "Roboto"
+    ],
+    "size": 107.12,
+    "ascent": 90.44,
+    "descent": 22.52,
+    "lineGap": 0
+  },
+  {
+    "family": "Newsreader Variable Ink Fallback",
+    "local": [
+      "Georgia",
+      "Gelasio"
+    ],
+    "size": 91.75,
+    "ascent": 80.11,
+    "descent": 28.88,
+    "lineGap": 0
+  },
+  {
+    "family": "Newsreader Variable Ink Fallback Times",
+    "local": [
+      "Times New Roman",
+      "Liberation Serif",
+      "Tinos"
+    ],
+    "size": 100.68,
+    "ascent": 73.01,
+    "descent": 26.32,
+    "lineGap": 0
+  },
+  {
+    "family": "Newsreader Variable Ink Fallback Noto",
+    "local": [
+      "Noto Serif"
+    ],
+    "size": 85.03,
+    "ascent": 86.44,
+    "descent": 31.17,
+    "lineGap": 0
+  },
+  {
+    "family": "JetBrains Mono Variable Ink Fallback",
+    "local": [
+      "Courier New",
+      "Liberation Mono",
+      "Cousine",
+      "Roboto Mono",
+      "Noto Sans Mono"
+    ],
+    "size": 99.98,
+    "ascent": 102.02,
+    "descent": 30,
+    "lineGap": 0
+  }
+]

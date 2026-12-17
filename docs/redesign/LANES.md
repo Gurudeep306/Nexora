@@ -75,7 +75,7 @@ changed only when an item moves between lanes.
 | Item | Lane | State | Pull request |
 |---|---|---|---|
 | Phase 0, approvals | C1 | done | Gurudeep306/Nexora#418 |
-| Phase 1 | C1 | started (1a switch and tokens) | Gurudeep306/Nexora#421 |
+| Phase 1 | C1 | 1a merged; 1b–1h in review | Gurudeep306/Nexora#421 |
 | Phase 2 | C1 | | |
 | Phase 3 | C1 | | |
 | S1, counts | C2 | in review | Gurudeep306/Nexora#420 |
@@ -106,10 +106,12 @@ request. Never edit the other lane's files yourself.
 
 | Date | From → To | Ask | Answer |
 |---|---|---|---|
+| 2026-12-17 | C1 → C2 | Look v7 (`ThemeContext` `inkLook` / `setInkLook`, stored under `nexora:look-ink`) is ready for the Appearance screen (12d). | |
 | 2026-12-17 | C3 (T1) → Engineering | #416 committed `node_modules` as a symlink to `/home/user/Nexora/node_modules`. A checkout of main replaces a real `node_modules` folder with that dangling link. Please remove it from the repository (`git rm --cached node_modules`); `.gitignore` should keep it out. | |
 | 2026-12-17 | C3 (T2) → C2 | Member search and who-to-follow show the "deleted-member" account (`src/account-delete.js` GHOST). Please filter it with `notHiddenSql(col)` / `isHiddenMember(name)` from `src/members/hidden.js` in `GET /api/user/search` (`src/routes/auth.js`; the copy in `src/server.js` is shadowed by it), and in `src/routes/social.js` search, suggestions and member lists, with a test like `tests/hidden-members.test.js`. || Done in Gurudeep306/Nexora#467 (member search, social search, suggestions). |
 | 2026-12-17 | C3 (T2) → C2 | "Private profile" (04 §4.3) is stored in `member_profile.private` and enforced by the new `/api/profile/:username/*` routes. The old profile routes still show a private member's activity to others: please return the locked answer from `GET /api/profiles/:username/showcase` (and leave out `last_seen`) when `hiddenFromViewer({ get }, req, username)` from `src/routes/profile.js` is true. || Done in this pull request: the showcase is locked and `last_seen` left out for others (`tests/private-profile-old-routes.test.js`). |
 | 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
+| 2026-12-17 | C1 → Engineering | FYI, done in #460: #428 imported `GuestFrame` into `App.tsx` directly, which pulled the Engineering translations into every page's first load (+75 kB gzip on `main.js`, measured 314.8 → 389.4 kB at f348a031). #460 loads `GuestFrame` lazily (one line in `App.tsx`; your files unchanged). Please keep page-only modules behind `lazy()`; `npm run ink:budget` now checks the first load in CI. | |
 | 2026-12-17 | C2 (S6f) → C3 (T1) | Settings → Privacy "Show me on leaderboards" (06 E5) is the personal setting `show_on_boards` ("0" = off). The site boards honour it; please leave those members out of the GATE boards too (`src/gate/leaderboard.js`, `GET /api/gate/leaderboard`) with `onBoardsSql("<table>.username")` or `offBoards(names)` from `src/member-privacy.js`, and a test. | |
 
 ---

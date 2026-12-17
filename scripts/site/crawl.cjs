@@ -47,6 +47,15 @@ const pattern = (p) => p.replace(/\/\d+(?=\/|$)/g, '/:n').split('/').map((s, i) 
   async function ctxFor(scheme, width) {
     const ctx = await b.newContext({ viewport: { width, height: width < 500 ? 780 : 900 }, colorScheme: scheme, reducedMotion: 'reduce' })
     await ctx.addInitScript((m) => localStorage.setItem('nexora:appearance', m), scheme)
+    // The account's saved look would switch the page back to its own mode (LookSync), so
+    // each pass hides it from the page and really gets the mode it asks for. Read-only.
+    await ctx.route('**/api/settings', async (route) => {
+      if (route.request().method() !== 'GET') return route.continue()
+      const res = await route.fetch()
+      const body = await res.json().catch(() => null)
+      if (body?.settings) delete body.settings.ui_look
+      return route.fulfill({ response: res, json: body ?? {} })
+    })
     await ctx.request.post(`${BASE}/api/user/login`, { data: { username: process.env.CRAWL_USER || 'vowner', password: process.env.CRAWL_PASS || 'secret123' } })
     return ctx
   }
@@ -78,6 +87,43 @@ const pattern = (p) => p.replace(/\/\d+(?=\/|$)/g, '/:n').split('/').map((s, i) 
         .evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.map((v) => `${v.id} (${v.nodes.length}): ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`))
         .catch((e) => [`axe failed: ${e.message.slice(0, 80)}`])
     }
+    // Nexora Ink rules a script can only check in a browser (docs/redesign/01 §14.2,
+    // README §3). Reported apart from the pass/fail above: old pages break them
+    // until each is rebuilt, and each page phase holds its own pages to them.
+    r.ink = await p.evaluate(() => {
+      if (document.documentElement.dataset.ui !== 'ink') return null
+      const vis = (el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.bottom > 0 && b.top < innerHeight && getComputedStyle(el).visibility !== 'hidden' }
+      const out = { modeShown: document.documentElement.dataset.mode }
+      const primaries = [...document.querySelectorAll("[data-slot='button'][data-variant='primary']")].filter(vis).length
+      if (primaries > 1) out.primaries = primaries
+      const FACES = /^(Inter Variable|Newsreader Variable|JetBrains Mono Variable|Tiro Devanagari Hindi|IBM Plex Sans Devanagari|KaTeX_.*)$/
+      const fonts = [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))].filter((f) => !FACES.test(f))
+      if (fonts.length) out.fonts = fonts
+      const mono = [...document.querySelectorAll("button, label, [role='tab']")].filter((el) => vis(el) && /Mono/.test(getComputedStyle(el).fontFamily)).length
+      if (mono) out.monoLabels = mono
+      out.icons = document.querySelectorAll('svg.lucide').length
+      // A box must never be darker than the page in light mode (README §3).
+      if (document.documentElement.dataset.mode === 'light') {
+        // any CSS colour (oklch, color-mix…) to sRGB through a 1x1 canvas
+        const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+        const lum = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = '#000'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const [r, g, b, a] = cv.getImageData(0, 0, 1, 1).data; return a < 255 ? 255 : 0.2126 * r + 0.7152 * g + 0.0722 * b }
+        const page = lum(getComputedStyle(document.body).backgroundColor)
+        const dark = [...document.querySelectorAll(".ui-solid, .surface, [data-slot='card']")].filter((el) => { const c = getComputedStyle(el).backgroundColor; return vis(el) && lum(c) < page - 2 }).length
+        if (dark) out.darkerBoxes = dark
+      }
+      // Anything fixed over the main column other than the shell and overlays.
+      const main = document.querySelector('main')?.getBoundingClientRect()
+      if (main) {
+        const floating = [...document.querySelectorAll('body *')].filter((el) => {
+          if (getComputedStyle(el).position !== 'fixed' || !vis(el)) return false
+          if (el.closest("[role='dialog'], [role='alertdialog'], [data-sonner-toaster], [data-shell], header, nav, [role='status']")) return false
+          const b = el.getBoundingClientRect()
+          return b.width < innerWidth && b.left < main.right && b.right > main.left && b.top < main.bottom && b.bottom > main.top
+        }).length
+        if (floating) out.floating = floating
+      }
+      return out
+    }).catch(() => null)
     if (links) {
       r.links = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))).catch(() => [])
     }
@@ -148,6 +194,10 @@ const pattern = (p) => p.replace(/\/\d+(?=\/|$)/g, '/:n').split('/').map((s, i) 
 
   const all = [...results.map((r) => ({ ...r, mode: 'light 1280' })), ...extra]
   const bad = all.filter((r) => r.errors.length || r.api.length || r.axe.length || r.notFound || r.sideways > 0)
-  fs.writeFileSync(path.join(OUT, 'crawl-report.json'), JSON.stringify({ pages: results.length, kinds: kinds.size, checks: all.length, bad }, null, 1))
+  // Nexora Ink (only when the switch is on for the crawler): the browser-only rules, per page and mode.
+  const ink = all.filter((r) => r.ink).map((r) => ({ url: r.url, mode: r.mode, ...r.ink }))
+  const inkBad = ink.filter((r) => r.primaries || r.fonts || r.monoLabels || r.darkerBoxes || r.floating)
+  fs.writeFileSync(path.join(OUT, 'crawl-report.json'), JSON.stringify({ pages: results.length, kinds: kinds.size, checks: all.length, bad, ink: { checked: ink.length, notYet: inkBad } }, null, 1))
   console.log(`\n${results.length} pages crawled, ${kinds.size} kinds, ${all.length} page checks; ${bad.length} with problems. Report: ${path.join(OUT, 'crawl-report.json')}`)
+  if (ink.length) console.log(`Nexora Ink: ${ink.length} page checks; ${inkBad.length} not yet to the Ink rules (more than one primary, other fonts, mono labels, a box darker than the page, something floating over content). See "ink" in the report.`)
 })()
