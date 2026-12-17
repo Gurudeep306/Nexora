@@ -64,7 +64,7 @@
 :root[data-ui='ink'] .ghi-day[data-on] { border-color: var(--text); background-color: var(--text); }
 
 /* The question of the day page (04 §3.14). */
-:root[data-ui='ink'] .gdi { display: grid; gap: var(--s6); max-inline-size: 760px; }
+:root[data-ui='ink'] .gdi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); max-inline-size: 760px; }
 :root[data-ui='ink'] .gdi-facts { display: grid; gap: var(--s3); padding-block-start: var(--s4); box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
 :root[data-ui='ink'] .gdi-verdict { display: flex; align-items: center; gap: var(--s2); margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .gdi-verdict svg { color: var(--err); }
