@@ -93,7 +93,7 @@ changed only when an item moves between lanes.
 | Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
-| Phase 9 | C3 → Engineering session 2 | 9a merged (#503); 9b in review: Tests with the builder, Review with grades and undo, Report with its charts, Syllabus; 9c next: Planner, Notebook, Lessons, Leaderboard, the result page, console extras, figures last | |
+| Phase 9 | C3 → Engineering session 2 | 9a merged (#503); 9b merged (#510); 9c in review: Planner, Notebook, Lessons, Leaderboard; next: the result page, console extras, figures last | |
 | Phase 10 | C3 → Engineering session 2 | after phase 9 | |
 | Phase 11 | C2 | | |
 | Phase 12a–c | C3 → Engineering session 2 | after phase 10; builds on #451 | |
