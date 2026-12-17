@@ -19,7 +19,7 @@
 
   Views never call engines (C5): the stage passes them the run's events.
 */
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from '../adapters/react.ts'
+import { startTransition, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from '../adapters/react.ts'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/sc/sheet'
 import type { EngineEvent } from '../contracts.ts'
 import { translator } from '../i18n/index.ts'
@@ -182,7 +182,9 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
     (s: number) => {
       const next = clamp(s)
       holdHeight(bodyRef.current)
-      setStepState(next)
+      // A transition: React draws the new step in short slices and lets the
+      // browser in between, so no single task carries the whole stage (R54).
+      startTransition(() => setStepState(next))
       onStep?.(next)
     },
     [clamp, onStep],
