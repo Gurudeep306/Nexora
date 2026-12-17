@@ -242,6 +242,8 @@ export interface DailyIncident {
   day: string
   case: string
   version: number
+  /** the lesson whose code the case runs, and where "Learn why" goes */
+  lesson: string
   values: Record<string, string | number>
   minutes: number
   answered?: { option: string; correct: boolean; answer: string }
