@@ -24,6 +24,7 @@ const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const rateLimit = require("express-rate-limit");
+const { notHiddenSql } = require("../members/hidden");
 const { errMessage } = require("../http-error");
 const { getSessionUser } = require("../middleware/auth");
 const { can } = require("../authz/permissions");
@@ -1322,7 +1323,8 @@ function createSocialRouter(deps) {
     {
       const exclude = `c.username <> ?
         AND NOT EXISTS (SELECT 1 FROM social_follows f WHERE f.follower = ? AND f.followee = c.username)
-        AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = c.username) OR (b.blocker = c.username AND b.blocked = ?))`;
+        AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = c.username) OR (b.blocker = c.username AND b.blocked = ?))
+        AND ${notHiddenSql("c.username")}`;
       const ex = [u, u, u, u];
       const myCats = await all(
         `SELECT pb.category, COUNT(*) AS n FROM progress pr JOIN problems pb ON pb.id = pr.problem_rowid
@@ -1389,6 +1391,7 @@ function createSocialRouter(deps) {
           `SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified,
              (SELECT COUNT(*) FROM social_follows f WHERE f.followee = u.username AND f.status = 'accepted') AS followers
            FROM users u WHERE (u.username LIKE ? ESCAPE '\\' OR u.display_name LIKE ? ESCAPE '\\')
+             AND ${notHiddenSql("u.username")}
              AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = u.username) OR (b.blocker = u.username AND b.blocked = ?))
            ORDER BY (u.username = ?) DESC, followers DESC LIMIT 8`,
           [like, like, v, v, q],

@@ -10,6 +10,7 @@ const { getSettings, privateModeActive } = require("../authz/site-settings");
 const { banPayload } = require("../authz/access");
 const { createResetToken, findResetToken, consumeResetToken, SELF_TTL } = require("../password-reset");
 const { passwordProblem } = require("../pwned");
+const { notHiddenSql } = require("../members/hidden");
 const { finishSignIn, signInRefusal } = require("../auth-signin");
 const throttle = require("../login-throttle");
 const { emailConfigured, sendEmail, resetEmail } = require("../email");
@@ -626,7 +627,9 @@ function createAuthRouter(deps) {
       const q = (req.query.q || "").trim();
       if (!q || q.length < 2) return res.json({ ok: true, users: [] });
       const users = await all(
-        "SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users WHERE username LIKE ? OR display_name LIKE ? LIMIT 20",
+        // The deleted-member placeholder is not a person and is never found (src/members/hidden.js).
+        `SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users
+         WHERE (username LIKE ? OR display_name LIKE ?) AND ${notHiddenSql("username")} LIMIT 20`,
         [`%${q}%`, `%${q}%`],
       );
       res.json({ ok: true, users });
