@@ -42,6 +42,7 @@ export const GENERAL: Binding[] = [
   { id: 'ask', keys: ['$mod+j'], caps: ['$mod', 'J'], label: 'Ask Guru', group: 'General', scope: 'global', single: false, owner: 'elsewhere' },
   { id: 'sidebar', keys: ['$mod+Backslash', '$mod+\\'], caps: ['$mod', '\\'], label: 'Show or hide the sidebar', group: 'General', scope: 'global', single: false, owner: 'shell' },
   { id: 'sidebar-bracket', keys: ['['], caps: ['['], label: 'Show or hide the sidebar (not on reading pages)', group: 'General', scope: 'global', single: true, owner: 'shell' },
+  { id: 'regions', keys: ['F6'], caps: ['F6'], label: 'Move between sidebar, page and panel', group: 'General', scope: 'global', single: false, owner: 'shell' },
   { id: 'mic', keys: ['Alt+m'], caps: ['Alt', 'M'], label: 'Voice command', group: 'General', scope: 'global', single: false, owner: 'elsewhere' },
   { id: 'sheet', keys: ['Shift+?', '?'], caps: ['?'], label: 'This list of shortcuts', group: 'General', scope: 'global', single: true, owner: 'shell' },
   { id: 'undo', keys: ['$mod+z'], caps: ['$mod', 'Z'], label: 'Undo the last change', group: 'General', scope: 'global', single: false, owner: 'elsewhere' },

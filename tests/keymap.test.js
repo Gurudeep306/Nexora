@@ -29,7 +29,7 @@ test('no two bindings share a key', async () => {
 test('single-letter keys are exactly the bindings without a modifier, and turning them off drops them', async () => {
   const { KEYMAP, activeBindings } = await keymap();
   for (const b of KEYMAP) {
-    const hasMod = b.keys.every((k) => /(\$mod|Alt|Control|Meta)\+/.test(k));
+    const hasMod = b.keys.every((k) => /(\$mod|Alt|Control|Meta)\+/.test(k) || /^F\d+$/.test(k));
     assert.equal(b.single, !hasMod, `${b.id}: single is ${b.single}`);
   }
   const on = activeBindings({ singleKeys: true, exam: false, staff: true });

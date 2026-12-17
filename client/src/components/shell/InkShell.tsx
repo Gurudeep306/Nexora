@@ -39,6 +39,8 @@ import { focusMode, isReaderPath } from './nav'
 import { getShell, setDevice, useShell } from './shellStore'
 import { useFinePointer, useViewport } from './useViewport'
 import { useKeys } from './keys/useKeys'
+import { usePanelMode } from './panels/RightPanel'
+import { openAssistantEvent } from '@/context/AgentContext'
 import { GO_TO, goTarget } from './keys/keymap'
 import { ShortcutSheet } from './keys/ShortcutSheet'
 
@@ -68,6 +70,20 @@ export function InkShell() {
   const [params, setParams] = useSearchParams()
   const youOpen = params.get('sheet') === 'you'
   const youTrigger = useRef<HTMLButtonElement>(null)
+  // ?panel=ask opens Guru on load; the address is then cleaned (the store keeps the state).
+  const panelParam = params.get('panel')
+  useEffect(() => {
+    if (panelParam !== 'ask') return
+    openAssistantEvent()
+    setParams(
+      (q) => {
+        const next = new URLSearchParams(q)
+        next.delete('panel')
+        return next
+      },
+      { replace: true },
+    )
+  }, [panelParam, setParams])
   const setYouOpen = useCallback(
     (open: boolean) =>
       setParams(
@@ -149,6 +165,15 @@ export function InkShell() {
         if (!isReaderPath(pathname)) toggle(true)
       },
       sheet: () => openShortcuts(),
+      // F6 cycles the regions, as desktop apps do (02 §8): sidebar → page → right panel.
+      regions: () => {
+        const regions = [document.getElementById('sidebar'), document.getElementById('main-content'), document.querySelector<HTMLElement>('aside.rp')].filter((el): el is HTMLElement => !!el)
+        if (!regions.length) return
+        const at = regions.findIndex((el) => el.contains(document.activeElement))
+        const next = regions[(at + 1) % regions.length]
+        const target = next.id === 'main-content' ? next : next.querySelector<HTMLElement>('a[href], button, input, textarea, [tabindex]:not([tabindex="-1"])') ?? next
+        target.focus()
+      },
       ...goHandlers,
     },
     { singleKeys: account.singleKeys, exam: focus === 'exam', staff: isStaff },
@@ -216,6 +241,9 @@ export function InkShell() {
   const partOff = blockedPart(pathname + location.search)
   const flag = featureForPath(pathname)
   const sectionOff = !partOff && flag && !featureOn(flag) ? flag : null
+  // A docked right panel takes a column; the page reflows once (02 §8).
+  const panelMode = usePanelMode()
+  const panelCol = device.rightPanel && panelMode === 'dock' && focus !== 'exam' ? `var(--rp-live, ${device.rightWidth}px)` : '0px'
   const spacer = columnMode === 'expanded' ? `${device.sidebarWidth}px` : columnMode === 'rail' ? '56px' : '0px'
 
   const page = (
@@ -246,7 +274,7 @@ export function InkShell() {
       )}
       <ShortcutSheet />
 
-      <div className="ink-shell" data-focus={focus} style={{ ['--sb-w' as string]: spacer }}>
+      <div className="ink-shell" data-focus={focus} style={{ ['--sb-w' as string]: spacer, ['--rp-col' as string]: panelCol }}>
         {focus !== 'exam' && !phone && columnMode !== 'hidden' && (
           <Sidebar mode={columnMode === 'rail' ? 'rail' : 'expanded'} onToggle={() => toggle(false)} />
         )}
