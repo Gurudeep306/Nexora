@@ -28,6 +28,7 @@ import { RunnersInk } from '@/components/admin/console/ink/RunnersInk'
 import { EmailPanel } from '@/components/admin/EmailPanel'
 import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
 import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
+import { StaffInk } from '@/components/admin/console/ink/StaffInk'
 import { SiteMapSection } from '@/components/admin/SiteMapSection'
 import { SystemSection } from '@/components/admin/SystemSection'
 import '@/components/admin/ai.css'
@@ -172,7 +173,7 @@ export default function AdminPage() {
     <>
       {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
       {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
-      {current?.id === 'staff' && <StaffAccessSection />}
+      {current?.id === 'staff' && (ink ? <StaffInk /> : <StaffAccessSection />)}
       {current?.id === 'site' && (
         <div className="space-y-6">
           <SiteSettingsPanel />
