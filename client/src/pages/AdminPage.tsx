@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Activity, Bell, Bot, Code2, Database, Eye, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from 'lucide-react'
 import '@/components/site/brand.css'
 import '@/components/admin/desk.css'
@@ -10,6 +10,7 @@ import { refreshBadges } from '@/lib/badges'
 import { useSite } from '@/context/SiteContext'
 import { Failed } from '@/components/admin/kit'
 import { AdminShell, type ConsoleGroup } from '@/components/admin/console/AdminShell'
+import { adminPath, legacyTarget, sectionOf } from '@/components/admin/console/addresses'
 import { OverviewSection } from '@/components/admin/OverviewSection'
 import { UsersSection } from '@/components/admin/UsersSection'
 import { UserDrawer } from '@/components/admin/UserDrawer'
@@ -81,10 +82,15 @@ const ALL = SECTIONS.flatMap((g) => g.items)
 
 export default function AdminPage() {
   const { data: me, loading, error, refetch } = useApi(() => api.get<AdminMe>('/api/admin/me'), [], { cacheKey: 'admin:me' })
-  const [params, setParams] = useSearchParams()
+  const { section: slug, record } = useParams()
+  const location = useLocation()
   const [revision, setRevision] = useState(0)
   const { previewAsMember, setPreviewAsMember, status } = useSite()
   const navigate = useNavigate()
+
+  // Old links (/admin?section=x&user=y) move to the section's own address.
+  const legacy = legacyTarget(location.search)
+  if (legacy) return <Navigate to={`${legacy}${location.hash}`} replace />
 
   if (loading && !me) {
     return (
@@ -103,22 +109,20 @@ export default function AdminPage() {
     id === 'staff' ? (me.canStaff ? 'edit' : 'none') : id === 'system' ? (can('analytics.view') ? 'edit' : 'none') : (me.sections?.[id] ?? (can(ALL.find((s) => s.id === id)!.perm) ? 'edit' : 'none'))
   const shown = (s: { id: SectionId }) => levelOf(s.id) !== 'none'
   const visible = ALL.filter(shown)
-  const requested = params.get('section') as SectionId | null
+  const requested = sectionOf(slug) as SectionId
+  // An address that names no section this person may open: the ordinary not-found page.
+  if (slug && !ALL.some((s) => s.id === requested)) return <NotFoundPage />
   const current = visible.find((s) => s.id === requested) ?? visible[0]
-  const openUser = params.get('user')
+  // A member's sheet opens over the section it was opened from; its own address is /admin/users/<name>.
+  const openUser = requested === 'users' && record ? record : null
   const go = (id: string) => {
-    const next = new URLSearchParams(params)
-    next.set('section', id)
-    next.delete('user')
-    setParams(next)
+    navigate(adminPath(id))
     window.scrollTo({ top: 0 })
   }
   const setUser = (u: string | null) => {
     if (levelOf('users') === 'none') return
-    const next = new URLSearchParams(params)
-    if (u) next.set('user', u)
-    else next.delete('user')
-    setParams(next, { replace: !u })
+    if (u) navigate(adminPath('users', u))
+    else navigate(adminPath(current?.id === 'users' ? 'users' : (current?.id ?? 'overview')), { replace: true })
   }
   const changed = () => {
     setRevision((r) => r + 1)

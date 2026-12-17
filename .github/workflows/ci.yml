@@ -1,6 +1,15 @@
 # Runs on every push and pull request. Render waits for these checks to pass
 # before deploying (autoDeployTrigger: checksPass in render.yaml), so a commit
 # that breaks the server or the client build never reaches the live site.
+#
+# Faster pull requests (owner's call, 2026-12-17): the free plan runs about 20
+# jobs at once and every pull request started 9, so with 30 pull requests open
+# the queue held them for hours. Server tests and the client build run on every
+# pull request. The Engineering browser jobs, the GATE notes scripts and the
+# Languages labs do their work on a pull request only when it changes their
+# area (the `changes` job); otherwise they pass in about a minute, saying so.
+# Every check keeps its name. On main (push) and by hand, everything runs, and
+# the deploy waits for all of it.
 name: CI
 
 on:
@@ -9,9 +18,15 @@ on:
   pull_request:
   workflow_dispatch:
 
+# A pull request's newer push cancels its older run. On main a run is never
+# cancelled: merges land every few minutes and a run takes longer than that,
+# so cancelling meant main never finished CI and "Deploy site" (which waits
+# for CI on main) never ran. One run at a time still holds, and while one runs
+# only the newest waiting commit is kept, so the latest main is always tested
+# and deployed next.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   PUPPETEER_SKIP_DOWNLOAD: "1"
@@ -19,6 +34,50 @@ env:
   DISABLE_PUPPETEER: "1"
 
 jobs:
+  changes:
+    name: What this change touches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      engineering: ${{ steps.areas.outputs.engineering }}
+      notes: ${{ steps.areas.outputs.notes }}
+      languages: ${{ steps.areas.outputs.languages }}
+    steps:
+      - id: areas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            for a in engineering notes languages; do echo "$a=true" >> "$GITHUB_OUTPUT"; done
+            echo "Not a pull request: every check runs."; exit 0
+          fi
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')
+          n=$(printf '%s\n' "$files" | grep -c . || true)
+          echo "$n files changed"
+          # The list stops at 3000 files: then run everything.
+          if [ "$n" -ge 3000 ]; then
+            for a in engineering notes languages; do echo "$a=true" >> "$GITHUB_OUTPUT"; done; exit 0
+          fi
+          # Shared by everything: dependencies, the Node version, this workflow.
+          shared='^(package(-lock)?\.json|client/package(-lock)?\.json|\.node-version|\.github/workflows/ci\.yml)$'
+          # The lessons run in the whole site (its frame, sign-in and progress API), so any client
+          # change and the sign-in path count, as do the course's own engines, content and scripts.
+          engineering='^(client/|src/engineering/|src/routes/engineering\.js|src/middleware/|src/authz/|src/auth|src/session-store\.js|content/engineering/|scripts/engineering/|tests/fixtures/engineering/|tests/engineering-shots/)'
+          notes='^(content/gate-notes/|scripts/gate-notes/)'
+          languages='^(client/src/learn/|scripts/languages/|docs/languages/)'
+          # Client folders that only their own pages load (no shared code, the site frame or an
+          # Engineering page imports them; checked 2026-12-17): a change only there can't reach a lesson.
+          pageonly='^client/src/(dryrun/|pages/(gate|hand)/|pages/(Gate|GateCbt|Landing|Auth|ResetPassword|Contests|Workshop|Achievements|Analytics|Submissions)Page\.tsx|components/(hand|landing|auth|contests|workshop|solve|submissions|achievements|analytics|profile)/)'
+          hit() { printf '%s\n' "$files" | grep -Ev "$2" | grep -Eq "$1|$shared" && echo true || echo false; }
+          for a in engineering notes languages; do
+            skip='^$'; [ "$a" = engineering ] && skip="$pageonly"
+            v=$(hit "${!a}" "$skip"); echo "$a=$v" >> "$GITHUB_OUTPUT"; echo "$a: $v"
+          done
+
   server:
     name: Server tests
     runs-on: ubuntu-24.04
@@ -58,45 +117,57 @@ jobs:
   # The same seeds must give byte-identical event logs in Chromium, Firefox and
   # WebKit (docs/engineering/RISKS.md R38). Playwright is pinned here only.
   engineering-determinism:
+    needs: changes
     name: Engineering in every browser (Chromium, Firefox, WebKit)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - if: needs.changes.outputs.engineering == 'true'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.engineering == 'true'
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
           cache-dependency-path: client/package-lock.json
-      - run: npm ci --prefix client --no-audit --no-fund
-      - name: Playwright and its three browsers
+      - if: needs.changes.outputs.engineering == 'true'
+        run: npm ci --prefix client --no-audit --no-fund
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Playwright and its three browsers
         run: |
           npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
-      - name: Same seeds, same bytes in every browser
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Same seeds, same bytes in every browser
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/determinism.mjs --require-all
       # jsrun through its real Worker in all three browsers: every event-order
       # program prints what Node prints, with a byte-identical event log, and
       # 10,000 steps record in under 1 s on the phone profile (ENGINES.md §5).
-      - name: jsrun in every browser
+      - if: needs.changes.outputs.engineering == 'true'
+        name: jsrun in every browser
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/jsrun-browser.mjs --require-all
       # The Browser model against real Chromium, Firefox and WebKit on the lab
       # server: every difference must be listed in
       # content/engineering/browser-differences.json (ENGINES.md §2, RISKS.md R11).
-      - run: npm ci --no-audit --no-fund
+      - if: needs.changes.outputs.engineering == 'true'
+        run: npm ci --no-audit --no-fund
       # The app preview frame (P31): isolated from the site in every browser, its fetch through the bridge.
-      - name: App preview isolation
+      - if: needs.changes.outputs.engineering == 'true'
+        name: App preview isolation
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/preview-browser.mjs --require-all
-      - name: Browser model vs real browsers
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Browser model vs real browsers
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/differential/run.mjs --require-all
+      - if: needs.changes.outputs.engineering != 'true'
+        run: echo "Not needed, this pull request changes nothing the Engineering course runs on. main runs it after merging."
 
   # Every Engineering lesson played start to finish in a real browser
   # (phase P10; LESSON-SPEC.md §8; VISUALS.md §6): light, dark, 360 px and
@@ -107,7 +178,9 @@ jobs:
   # The lessons are split over four shards that run side by side (lesson-run's
   # --shard: together they play every lesson, so a new lesson is never left
   # out); each shard uploads its own pictures, engineering-pictures-<shard>.
+
   engineering-lessons:
+    needs: changes
     name: Engineering lessons in a browser
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -119,80 +192,106 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --user 1001
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - if: needs.changes.outputs.engineering == 'true'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.engineering == 'true'
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
           cache-dependency-path: |
             package-lock.json
             client/package-lock.json
-      - run: npm ci --no-audit --no-fund
-      - run: npm ci --prefix client --no-audit --no-fund
-      - name: Playwright (the image's own version)
+      - if: needs.changes.outputs.engineering == 'true'
+        run: npm ci --no-audit --no-fund
+      - if: needs.changes.outputs.engineering == 'true'
+        run: npm ci --prefix client --no-audit --no-fund
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Playwright (the image's own version)
         run: npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
-      - name: Build the site
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Build the site
         run: npm run build --prefix client
-      - name: Key events (the course and the fixture)
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Key events (the course and the fixture)
         run: |
           node scripts/engineering/e2e/key-events.mjs
           node scripts/engineering/e2e/key-events.mjs --content tests/fixtures/engineering/content
-      - name: Every lesson, every set-up
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Every lesson, every set-up
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/e2e/lesson-run.mjs --serve --require-baselines --shard ${{ matrix.shard }}/4 --out e2e-out/lessons
       - name: The lesson broken on purpose fails every check
-        if: ${{ !cancelled() && matrix.shard == 1 }}
+        if: ${{ needs.changes.outputs.engineering == 'true' && !cancelled() && matrix.shard == 1 }}
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
         run: node scripts/engineering/e2e/lesson-run.mjs --serve --expect-broken --require-baselines --out e2e-out/broken
       # The pictures (new ones to approve, and the differences) for review.
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: ${{ needs.changes.outputs.engineering == 'true' && !cancelled() }}
         with:
           name: engineering-pictures-${{ matrix.shard }}
           path: e2e-out
           retention-days: 14
+      - if: needs.changes.outputs.engineering != 'true'
+        run: echo "Not needed, this pull request changes nothing the Engineering lessons run on. main runs them after merging."
 
   notes-checks:
+    needs: changes
     name: GATE notes verification scripts
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - if: needs.changes.outputs.notes == 'true'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.notes == 'true'
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # networkx is pinned and used ONLY as a cross-check referee in
       # content/gate-notes/_checks/dm/graph_toolkit.py (never for scene data).
-      - run: pip install sympy networkx==3.4.2
-      - name: Run content/gate-notes/_checks
+      - if: needs.changes.outputs.notes == 'true'
+        run: pip install sympy networkx==3.4.2
+      - if: needs.changes.outputs.notes == 'true'
+        name: Run content/gate-notes/_checks
         run: python3 scripts/gate-notes/run_checks.py
+      - if: needs.changes.outputs.notes != 'true'
+        run: echo "Not needed, this pull request changes no GATE notes. main runs them after merging."
 
   languages:
+    needs: changes
     name: Languages course labs
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - if: needs.changes.outputs.languages == 'true'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.languages == 'true'
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
           cache-dependency-path: client/package-lock.json
-      - uses: actions/setup-python@v7
+      - if: needs.changes.outputs.languages == 'true'
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: npm ci --prefix client --no-audit --no-fund
+      - if: needs.changes.outputs.languages == 'true'
+        run: npm ci --prefix client --no-audit --no-fund
       # gcc, g++ and Rust are on the image's PATH; Java 21 and Go sit in its
       # tool cache, so put them first on PATH (newest Go the image has).
-      - name: Toolchains (from the runner image)
+      - if: needs.changes.outputs.languages == 'true'
+        name: Toolchains (from the runner image)
         run: |
           echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
           go_root=$(env | grep -E '^GOROOT_1_[0-9]+_X64=' | sort -t_ -k3 -n | tail -1 | cut -d= -f2)
           if [ -n "$go_root" ]; then echo "$go_root/bin" >> "$GITHUB_PATH"; fi
-      - name: Every lab compiles, runs and prints what the lesson says
+      - if: needs.changes.outputs.languages == 'true'
+        name: Every lab compiles, runs and prints what the lesson says
         run: node scripts/languages/verify.mjs
+      - if: needs.changes.outputs.languages != 'true'
+        run: echo "Not needed, this pull request changes nothing in the Languages course. main runs it after merging."
 
   client:
     name: Client build

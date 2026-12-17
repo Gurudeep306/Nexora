@@ -77,6 +77,7 @@
     "@remixicon/react": "^4.9.0",
     "@sentry/browser": "^11.19.0",
     "@shikijs/transformers": "4.6.1",
+    "@simplewebauthn/browser": "14.2.0",
     "@tabler/icons-react": "^3.53.0",
     "@tanstack/react-table": "9.3.1",
     "@tanstack/react-virtual": "3.14.26",
@@ -135,6 +136,7 @@
     "use-stick-to-bottom": "1.1.6",
     "vaul": "1.1.2",
     "web-tree-sitter": "0.27.2",
+    "web-vitals": "6.2.3",
     "y-monaco": "0.1.6",
     "y-protocols": "1.0.7",
     "yjs": "13.6.33"
