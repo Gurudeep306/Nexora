@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import {
   Bookmark,
   Ban,
+  EyeOff,
   Flag,
   Heart,
   Link2,
@@ -24,6 +25,8 @@ import { Avatar, Button, ConfirmDialog, Menu, MenuContent, MenuItem, MenuSeparat
 import { UserBadges } from '@/components/shared/UserBadges'
 import { api, assetUrl } from '@/lib/api'
 import { cn, timeAgo } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
+import { AuthorHover } from './AuthorHoverInk'
 import { CodeBlock } from './CodeBlock'
 import { CommentsThread } from './CommentsThread'
 import { Composer } from './Composer'
@@ -46,9 +49,12 @@ export interface PostCardProps {
   onHideAuthor?: (username: string) => void
   expanded?: boolean
   pinned?: boolean
+  /** On Explore: the ⋯ menu offers "Show fewer like this" (Nexora Ink). */
+  explore?: boolean
 }
 
-function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideAuthor, expanded, pinned }: PostCardProps) {
+function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideAuthor, expanded, pinned, explore }: PostCardProps) {
+  const ink = useInk()
   const toast = useToast()
   const navigate = useNavigate()
   const { me, canModerate, canFeature } = useSocialPerms()
@@ -75,7 +81,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
   }
   const like = () => {
     const liked = !post.me.liked
-    if (liked) setBurst((n) => n + 1)
+    if (liked && !ink) setBurst((n) => n + 1)
     void optimistic(
       { ...post, me: { ...post.me, liked }, counts: { ...post.counts, likes: post.counts.likes + (liked ? 1 : -1) } },
       () => (liked ? api.put(`/api/social/posts/${post.id}/like`) : api.delete(`/api/social/posts/${post.id}/like`)),
@@ -175,6 +181,18 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
       toast.error('Moderation failed', errorText(e))
     }
   }
+  // Explore only: rank this author and these tags lower for 30 days, and
+  // take the post out of the list now (POST /api/social/posts/:id/less).
+  const less = async () => {
+    try {
+      await api.post(`/api/social/posts/${post.id}/less`)
+      onRemove?.(post.id)
+      toast.success('You will see fewer posts like this')
+    } catch (e) {
+      toast.error('Could not update', errorText(e))
+    }
+  }
+  const hover = (el: React.ReactElement) => (ink && !mine ? <AuthorHover user={post.author}>{el}</AuthorHover> : el)
   const feature = async () => {
     try {
       await api.post(`/api/social/posts/${post.id}/feature`, { on: !post.featured })
@@ -197,6 +215,8 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
     <article
       onClick={open}
       aria-label={`Post by ${displayName(post.author)}`}
+      tabIndex={ink && !expanded ? 0 : undefined}
+      data-post={post.id}
       className={cn(
         'so-post card group/post relative px-4 pt-3.5 pb-2 transition-colors sm:px-5',
         !expanded && 'cursor-pointer hover:border-border-strong',
@@ -229,18 +249,22 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
         </div>
       )}
       <div className="flex gap-3">
-        <Link to={profilePath(post.author.username)} className="shrink-0">
-          <span className="sr-only">{`${displayName(post.author)}'s profile`}</span>
-          <span aria-hidden="true">
-            <Avatar seed={post.author.username} avatar={post.author.avatar} src={post.author.avatar_url} name={displayName(post.author)} size="md" />
-          </span>
-        </Link>
+        {hover(
+          <Link to={profilePath(post.author.username)} className="shrink-0">
+            <span className="sr-only">{`${displayName(post.author)}'s profile`}</span>
+            <span aria-hidden="true">
+              <Avatar seed={post.author.username} avatar={post.author.avatar} src={post.author.avatar_url} name={displayName(post.author)} size="md" />
+            </span>
+          </Link>,
+        )}
         <div className="min-w-0 flex-1">
           <header className="flex items-start gap-2">
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm">
-              <Link to={profilePath(post.author.username)} className="truncate font-semibold text-text-primary hover:underline">
-                {displayName(post.author)}
-              </Link>
+              {hover(
+                <Link to={profilePath(post.author.username)} className="truncate font-semibold text-text-primary hover:underline">
+                  {displayName(post.author)}
+                </Link>,
+              )}
               <UserBadges username={post.author.username} role={post.author.role} verified={post.author.verified} />
               <span className="truncate text-text-muted">@{post.author.username}</span>
               <span className="text-text-muted" aria-hidden="true">
@@ -257,7 +281,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
                 </span>
               )}
             </div>
-            <Menu>
+            <Menu modal={!ink}>
               <MenuTrigger asChild>
                 <button type="button" aria-label="Post options" className="-mt-1 -mr-2 grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-text-muted transition-colors hover:bg-accent-brand/10 hover:text-accent-brand">
                   <MoreHorizontal className="size-[18px]" />
@@ -290,6 +314,11 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
                     <MenuItem icon={<Ban />} onSelect={() => setConfirm('block')}>
                       Block @{post.author.username}
                     </MenuItem>
+                    {ink && explore && (
+                      <MenuItem icon={<EyeOff />} onSelect={() => void less()}>
+                        Show fewer like this
+                      </MenuItem>
+                    )}
                     <MenuItem icon={<Flag />} danger onSelect={() => setReporting(true)}>
                       Report post
                     </MenuItem>
@@ -338,40 +367,74 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
             {post.quote && <QuotedPost quote={post.quote} />}
           </div>
 
-          <footer className="mt-1.5 -ml-2 flex items-center justify-between sm:max-w-md">
-            <Action label="Comment" count={post.counts.comments} onClick={() => setShowComments((v) => !v)} tone="info" active={showComments}>
-              <MessageCircle />
-            </Action>
-            <Menu>
-              <MenuTrigger asChild>
-                <Action label={post.me.reposted ? 'Undo repost' : 'Repost'} count={post.counts.reposts} tone="success" active={post.me.reposted}>
-                  <Repeat2 />
-                </Action>
-              </MenuTrigger>
-              <MenuContent align="start">
-                <MenuItem icon={<Repeat2 />} onSelect={repost}>
-                  {post.me.reposted ? 'Undo repost' : 'Repost'}
-                </MenuItem>
-                <MenuItem icon={<Quote />} onSelect={() => setQuoting(true)}>
-                  Quote
-                </MenuItem>
-              </MenuContent>
-            </Menu>
-            <span className="relative">
-              <Action label={post.me.liked ? 'Unlike' : 'Like'} count={post.counts.likes} onClick={like} tone="error" active={post.me.liked}>
-                <motion.span key={`${post.me.liked}`} initial={{ scale: post.me.liked ? 0.4 : 1 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 520, damping: 14 }} className="grid">
-                  <Heart className={cn(post.me.liked && 'fill-current')} />
-                </motion.span>
+          {ink ? (
+            /* Nexora Ink (05 §3.1): Reply, Like, Repost, Save, Share; counts
+               only for replies and likes; no burst. */
+            <footer className="so-acts-ink mt-1.5 -ml-2 flex items-center gap-1">
+              <Action label="Reply" count={post.counts.comments} onClick={() => setShowComments((v) => !v)} tone="info" active={showComments} data-act="reply">
+                <MessageCircle />
               </Action>
-              {burst > 0 && post.me.liked && <Burst key={burst} />}
-            </span>
-            <Action label={post.me.bookmarked ? 'Remove bookmark' : 'Bookmark'} onClick={bookmark} tone="brand" active={post.me.bookmarked}>
-              <Bookmark className={cn(post.me.bookmarked && 'fill-current')} />
-            </Action>
-            <Action label="Share" onClick={() => void share()} tone="brand">
-              <Share />
-            </Action>
-          </footer>
+              <Action label={post.me.liked ? 'Unlike' : 'Like'} count={post.counts.likes} onClick={like} tone="error" active={post.me.liked} data-act="like">
+                <Heart className={cn(post.me.liked && 'fill-current')} />
+              </Action>
+              <Menu modal={!ink}>
+                <MenuTrigger asChild>
+                  <Action label={post.me.reposted ? 'Undo repost' : 'Repost'} tone="success" active={post.me.reposted} data-act="repost" data-on={post.me.reposted || undefined}>
+                    <Repeat2 />
+                  </Action>
+                </MenuTrigger>
+                <MenuContent align="start">
+                  <MenuItem icon={<Repeat2 />} onSelect={repost}>
+                    {post.me.reposted ? 'Undo repost' : 'Repost'}
+                  </MenuItem>
+                  <MenuItem icon={<Quote />} onSelect={() => setQuoting(true)}>
+                    Quote
+                  </MenuItem>
+                </MenuContent>
+              </Menu>
+              <Action label={post.me.bookmarked ? 'Remove from saved' : 'Save'} onClick={bookmark} tone="brand" active={post.me.bookmarked} data-act="save">
+                <Bookmark className={cn(post.me.bookmarked && 'fill-current')} />
+              </Action>
+              <Action label="Share" onClick={() => void share()} tone="brand" data-act="share">
+                <Share />
+              </Action>
+            </footer>
+          ) : (
+            <footer className="mt-1.5 -ml-2 flex items-center justify-between sm:max-w-md">
+              <Action label="Comment" count={post.counts.comments} onClick={() => setShowComments((v) => !v)} tone="info" active={showComments}>
+                <MessageCircle />
+              </Action>
+              <Menu modal={!ink}>
+                <MenuTrigger asChild>
+                  <Action label={post.me.reposted ? 'Undo repost' : 'Repost'} count={post.counts.reposts} tone="success" active={post.me.reposted}>
+                    <Repeat2 />
+                  </Action>
+                </MenuTrigger>
+                <MenuContent align="start">
+                  <MenuItem icon={<Repeat2 />} onSelect={repost}>
+                    {post.me.reposted ? 'Undo repost' : 'Repost'}
+                  </MenuItem>
+                  <MenuItem icon={<Quote />} onSelect={() => setQuoting(true)}>
+                    Quote
+                  </MenuItem>
+                </MenuContent>
+              </Menu>
+              <span className="relative">
+                <Action label={post.me.liked ? 'Unlike' : 'Like'} count={post.counts.likes} onClick={like} tone="error" active={post.me.liked}>
+                  <motion.span key={`${post.me.liked}`} initial={{ scale: post.me.liked ? 0.4 : 1 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 520, damping: 14 }} className="grid">
+                    <Heart className={cn(post.me.liked && 'fill-current')} />
+                  </motion.span>
+                </Action>
+                {burst > 0 && post.me.liked && <Burst key={burst} />}
+              </span>
+              <Action label={post.me.bookmarked ? 'Remove bookmark' : 'Bookmark'} onClick={bookmark} tone="brand" active={post.me.bookmarked}>
+                <Bookmark className={cn(post.me.bookmarked && 'fill-current')} />
+              </Action>
+              <Action label="Share" onClick={() => void share()} tone="brand">
+                <Share />
+              </Action>
+            </footer>
+          )}
 
           <AnimatePresence initial={false}>
             {showComments && (
