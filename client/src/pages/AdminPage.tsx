@@ -27,6 +27,7 @@ import { EmailPanel } from '@/components/admin/EmailPanel'
 import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
 import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
 import { SiteMapSection } from '@/components/admin/SiteMapSection'
+import { SiteMapInk } from '@/components/admin/console/ink/SiteMapInk'
 import { SystemSection } from '@/components/admin/SystemSection'
 import '@/components/admin/ai.css'
 import NotFoundPage from '@/pages/NotFoundPage'
@@ -177,7 +178,7 @@ export default function AdminPage() {
           <DefaultStylePanel />
         </div>
       )}
-      {current?.id === 'sitemap' && <SiteMapSection />}
+      {current?.id === 'sitemap' && (ink ? <SiteMapInk /> : <SiteMapSection />)}
       {current?.id === 'ai' && <AiSection />}
       {current?.id === 'voice' && <VoiceSttSection />}
       {current?.id === 'live' && <LiveSection />}
