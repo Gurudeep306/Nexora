@@ -74,7 +74,20 @@
         /* Personal choices on top of the theme (v6); 'theme' = none. */
         var own = { 'data-ink': look.ink, 'data-ui-font': look.uiFont, 'data-heading-font': look.headingFont, 'data-read-font': look.readFont, 'data-corners': look.corners };
         for (var a in own) { if (own[a] && own[a] !== 'theme') d.setAttribute(a, own[a]); else d.removeAttribute(a); }
-        var color = modes[mode === 'dark' ? 0 : 1];
+        /* Nexora Ink (docs/redesign/07 §1; lib/ink.ts inkWanted is the same rule):
+           the site switch cached by SiteContext, or a staff member's ?ink=1 / ?ink=0 for this tab. */
+        var ink = false;
+        try {
+          var site = localStorage.getItem('nexora:ink-site');
+          var staff = localStorage.getItem('nexora:ink-staff') === '1';
+          var q = new URLSearchParams(location.search).get('ink');
+          if (staff && (q === '1' || q === '0')) sessionStorage.setItem('nexora:ink', q);
+          var tab = staff ? sessionStorage.getItem('nexora:ink') : null;
+          ink = tab === '1' ? true : tab === '0' ? false : site === 'on' || (site === 'staff' && staff);
+        } catch (e) { /* storage blocked: today's look */ }
+        if (ink) d.setAttribute('data-ui', 'ink');
+        var INK_BG = /*__INK_BG__*/{};
+        var color = ink ? INK_BG[mode] : modes[mode === 'dark' ? 0 : 1];
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta && typeof color === 'string') meta.setAttribute('content', color);
       })();
@@ -95,6 +108,11 @@
         @keyframes boot-n { 0% { stroke-dashoffset: 1.05; } 25% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
         @keyframes boot-g { 0%, 30% { stroke-dashoffset: 1.05; } 60% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
         @keyframes boot-dot { 0%, 58% { transform: scale(0); } 66% { transform: scale(1.35); } 72%, 80% { transform: scale(1); opacity: 1; } 95%, 100% { transform: scale(1); opacity: 0; } }
+        /* Nexora Ink: blue-black ink on paper, the vermilion stop (docs/redesign/01 §4.4). */
+        [data-ui='ink'] .boot { background: #f9fafb; color: #151922; }
+        [data-ui='ink'][data-mode='dark'] .boot { background: #0d0e12; color: #e8e9ec; }
+        [data-ui='ink'] .boot circle { fill: #ce2c1d; }
+        [data-ui='ink'][data-mode='dark'] .boot circle { fill: #f75f4c; }
         @media (prefers-reduced-motion: reduce) { .boot path, .boot circle { animation: none; stroke-dashoffset: 0; transform: none; } }
       </style>
       <div class="boot" role="status" aria-label="Loading NexoraGuru">

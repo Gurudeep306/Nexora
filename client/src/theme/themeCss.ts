@@ -11,6 +11,7 @@
   The selectors work on any element, so previews can scope a theme.
 */
 import { ACCENTS, DEFAULT_PALETTE, INKS, PALETTES, TONES, type ModeTokens } from './palettes.ts'
+import { buildInkCss } from './ink.ts'
 import { CODE_FONTS, HEADING_FACES, READ_FACES, SOLUTION_FONTS, UI_FONTS, codeFontStack, faceStack, solutionFontStack, uiFontStacks, type FallbackMetrics } from './fonts.ts'
 
 const ok = (s: string) => `oklch(${s})`
@@ -115,5 +116,7 @@ export function buildThemeCss(): string {
     ]
     out.push(`[data-solution-font="${f.id}"]{${vars.join(';')}}`)
   }
+  // Nexora Ink: both modes, only under <html data-ui="ink"> (docs/redesign/01 §3.2).
+  out.push(buildInkCss())
   return out.join('\n') + '\n'
 }
