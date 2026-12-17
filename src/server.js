@@ -6995,6 +6995,9 @@ io.on("connection", (socket) => {
     setInterval(() => require("./inbox").purgeCleared().catch((e) => console.warn("[inbox]", e.message)), 24 * 3600_000).unref?.();
   }
 
+  // The daily summary email, for members who turned it on (src/email-digest.js).
+  require("./email-digest").startHourly();
+
   // Problem sources an admin marked for daily syncing (checked hourly).
   if (process.env.NODE_ENV !== "test" && process.env.DISABLE_SCRAPER !== "1") {
     const sourcesTick = () => require("./sources").autoSyncDue().catch((e) => console.warn("[sources] auto sync:", e.message));

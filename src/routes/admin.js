@@ -987,12 +987,8 @@ function createAdminRouter(deps) {
     h(async (req, res) => {
       const to = typeof req.body?.to === "string" ? req.body.to.trim() : "";
       try {
-        await email.sendEmail({
-          to,
-          subject: "NexoraGuru email works",
-          text: "This is a test from Admin → Site → Email. Password reset links will arrive like this.",
-          html: "<p>This is a test from Admin → Site → Email. Password reset links will arrive like this.</p>",
-        });
+        const settings = await email.emailSettings();
+        await email.sendEmail({ to, ...email.testEmail({ provider: settings.provider }) });
       } catch (e) {
         return res.status(400).json({ ok: false, error: e.message });
       }

@@ -99,19 +99,51 @@ async function sendEmail({ to, subject, text, html }, { fetchImpl = globalThis.f
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 
-/** The reset email: plain, short, one link. */
-function resetEmail({ username, link, minutes }) {
-  const subject = "Reset your NexoraGuru password";
-  const text = `Hi ${username},\n\nSomeone (hopefully you) asked to reset the password for your NexoraGuru account.\n\nChoose a new password here (the link works once, for ${minutes} minutes):\n${link}\n\nIf you didn't ask, ignore this email; your password stays the same.\n\nNexoraGuru`;
-  const html = `<!doctype html><html><body style="margin:0;padding:32px 16px;background:#f6f7f9;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2024">
-<table role="presentation" width="100%" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.05)"><tr><td>
-<p style="margin:0 0 24px;font-size:15px;font-weight:600">NexoraGuru</p>
-<h1 style="margin:0 0 12px;font-size:22px;font-weight:600;letter-spacing:-.01em">Reset your password</h1>
-<p style="margin:0 0 24px;font-size:15px;line-height:1.55;color:#60646c">Hi ${escapeHtml(username)}, someone (hopefully you) asked to reset the password for your account. The link works once, for ${minutes} minutes.</p>
-<p style="margin:0 0 24px"><a href="${escapeHtml(link)}" style="display:inline-block;background:#1c2024;color:#ffffff;text-decoration:none;font-weight:500;font-size:15px;padding:12px 20px;border-radius:10px">Choose a new password</a></p>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#80838d">If you didn't ask, ignore this email; your password stays the same.</p>
-</td></tr></table></body></html>`;
-  return { subject, text, html };
+// The templates (src/emails/templates.mjs, React Email) are rendered ahead of time into
+// src/emails/dist by scripts/emails/build.mjs; here their {{tokens}} are filled. In the HTML every
+// value is escaped, except tokens ending in _html, which this file builds itself from escaped parts.
+const fs = require("fs");
+const path = require("path");
+const DIST = path.join(__dirname, "emails", "dist");
+const tplCache = new Map();
+function template(name, ext) {
+  const key = `${name}.${ext}`;
+  if (!tplCache.has(key)) tplCache.set(key, fs.readFileSync(path.join(DIST, key), "utf8"));
+  return tplCache.get(key);
+}
+const siteBase = () => String(process.env.PUBLIC_URL || process.env.APP_URL || "https://nexoraguru.in").replace(/\/+$/, "");
+function fill(name, vars) {
+  const all = { base: siteBase(), ...vars };
+  const html = template(name, "html").replace(/\{\{(\w+)\}\}/g, (_m, k) => (k.endsWith("_html") ? String(all[k] ?? "") : escapeHtml(all[k] ?? "")));
+  const text = template(name, "txt").replace(/\{\{(\w+)\}\}/g, (_m, k) => String(all[k.endsWith("_html") ? k.replace(/_html$/, "_text") : k] ?? ""));
+  return { html, text };
 }
 
-module.exports = { emailSettings, emailConfigured, saveEmailSettings, sendEmail, resetEmail, PROVIDERS };
+/** The reset email: one link, which works once for `minutes`. */
+function resetEmail({ username, link, minutes }) {
+  return { subject: "Reset your NexoraGuru password", ...fill("ResetPassword", { username, link, minutes }) };
+}
+
+/** Admin → Site → Email → Send a test. */
+function testEmail({ provider = "" } = {}) {
+  return { subject: "NexoraGuru email works", ...fill("TestEmail", { provider: PROVIDERS[provider]?.name || provider || "your provider" }) };
+}
+
+/**
+ * The daily summary (docs/redesign/06 E4): a few counts with links, never code or answers.
+ * rows: [{ text, href }] (text is plain; it is escaped here).
+ */
+function digestEmail({ username, rows }) {
+  const base = siteBase();
+  const rowsHtml = rows
+    .map(
+      (r) =>
+        `<p style="margin:0 0 8px;font-size:15px;line-height:24px;color:#151922">· <a href="${escapeHtml(base + r.href)}" style="color:#151922">${escapeHtml(r.text)}</a></p>`,
+    )
+    .join("");
+  const rowsText = rows.map((r) => `· ${r.text}: ${base}${r.href}`).join("\n");
+  const summary = rows.map((r) => r.text).join(" · ");
+  return { subject: `Today on NexoraGuru: ${summary}`, ...fill("Digest", { username, rows_html: rowsHtml, rows_text: rowsText, summary, link: `${base}/` }) };
+}
+
+module.exports = { emailSettings, emailConfigured, saveEmailSettings, sendEmail, resetEmail, testEmail, digestEmail, PROVIDERS };
