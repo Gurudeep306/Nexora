@@ -1,0 +1,51 @@
+/*
+  The subject and skill pages under Nexora Ink (docs/redesign/03-learn.md §D, §F).
+  Tokens only; every selector starts with :root[data-ui='ink'].
+*/
+:root[data-ui='ink'] .sj-panel { outline: none; }
+:root[data-ui='ink'] .sj-book { display: flex; flex-direction: column; gap: var(--s2); max-inline-size: 840px; }
+:root[data-ui='ink'] .sj-note { margin: var(--s2) 0 0; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .sj-muted { color: var(--text-3); }
+:root[data-ui='ink'] .sj-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .sj-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .sj-table { margin-block-start: var(--s4); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sj-skill-link { color: var(--text); font-weight: var(--w-title); text-decoration: none; }
+:root[data-ui='ink'] .sj-skill-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .sj-skill { min-inline-size: 11rem; white-space: normal; overflow-wrap: break-word; }
+:root[data-ui='ink'] .sj-level { display: inline-flex; align-items: center; gap: var(--s2); white-space: nowrap; }
+:root[data-ui='ink'] .sj-num { text-align: end; }
+:root[data-ui='ink'] .sj-table [data-me] { background-color: var(--surface-1); }
+:root[data-ui='ink'] .sj-bank { max-inline-size: 840px; }
+
+/* plan */
+:root[data-ui='ink'] .sj-plan { display: flex; flex-direction: column; gap: var(--s5); max-inline-size: 840px; }
+:root[data-ui='ink'] .sj-plan-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .sj-plan-top .sj-note { margin: 0; }
+:root[data-ui='ink'] .sj-plan-actions { display: flex; gap: var(--s2); }
+:root[data-ui='ink'] .sj-day-h { margin: 0 0 var(--s1); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
+
+/* skill page */
+:root[data-ui='ink'] .sj-level-block { margin-block: var(--s3) var(--s5); }
+:root[data-ui='ink'] .sj-level-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .sj-level-word { font-weight: var(--w-title); }
+:root[data-ui='ink'] .sj-sec { margin-block-start: var(--s7); max-inline-size: 840px; }
+:root[data-ui='ink'] .sj-sec:first-child { margin-block-start: 0; }
+:root[data-ui='ink'] .sj-h2 { margin: 0 0 var(--s3); font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .sj-h3 { margin: 0 0 var(--s2); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .sj-links + .sj-links { margin-block-start: var(--s5); }
+:root[data-ui='ink'] .sj-links-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--s2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sj-notes { max-inline-size: 680px; }
+:root[data-ui='ink'] .sj-prereq { margin-block-end: var(--s6); border-block: var(--hair-w) solid var(--hair); padding-block: var(--s3); }
+:root[data-ui='ink'] .sj-prereq-trigger { padding: 0; border: 0; background: none; color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
+:root[data-ui='ink'] .sj-prereq-trigger:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] .sj-prereq [data-slot='collapsible-content'] { padding-block-start: var(--s4); }
+:root[data-ui='ink'] .sj-testout { max-inline-size: 720px; max-block-size: 85vh; overflow-y: auto; }
+
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .sj-hide-phone { display: none; }
+}
+
+/* The question bank inside the Questions tab: one column that never outgrows the page, no box material (03 §0.6). */
+:root[data-ui='ink'] .sj-bank .qb { grid-template-columns: minmax(0, 1fr); }
+:root[data-ui='ink'] .sj-bank .qb-head h2 { font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); }
+:root[data-ui='ink'] .sj-bank .qb-filters { padding: 0; border-radius: 0; background-color: transparent; background-image: none; box-shadow: none; }
