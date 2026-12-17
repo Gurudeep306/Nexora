@@ -29,9 +29,15 @@ export interface StepBarProps {
   quietNext?: boolean
 }
 
+/** One number formatter per language: making one is costly, and the bar draws on every step (RISKS.md R54). */
+const FORMATS = new Map<string, Intl.NumberFormat>()
+
 /** "0.5×", "1×", "2×" in the learner's number format. */
 function speedText(lang: string, s: number): string {
-  return `${new Intl.NumberFormat(lang === 'pseudo' ? 'en' : lang).format(s)}×`
+  const locale = lang === 'pseudo' ? 'en' : lang
+  let f = FORMATS.get(locale)
+  if (!f) FORMATS.set(locale, (f = new Intl.NumberFormat(locale)))
+  return `${f.format(s)}×`
 }
 
 export function StepBar({ t, step, total, title, speed, showcase, codeButton, codeOpen, onStep, onSpeed, onReplay, onShowcase, onCode, quietNext }: StepBarProps) {

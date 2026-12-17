@@ -17,21 +17,36 @@
     compose  true for "send your own" (lesson 02-02): under the stage, the
              scene's first request in an editor; each Send adds a `raw`
              action, the learner's text sent exactly as written
-  machine  the toy machine's cells (Module 15, P42): the scene plays the
+    machine  the toy machine's cells (Module 15, P42): the scene plays the
              machine instead of a browser and a server, and its actions
              are the machine's (step, run, set, encode, reset)
-  type     true for "type your own" (lesson 15-02), on a machine scene:
+    type     true for "type your own" (lesson 15-02), on a machine scene:
              under the stage, a box for the learner's own text; each
              "Write it" replaces the text of the scene's first `encode`
              with what they typed, and the scene plays again
 
+    worlds   { b, view, labels }: two worlds side by side (FEATURES.md B2,
+             views/time/TwoWorlds.tsx): world A is the scene itself, world B
+             the same with its own `entry` (another version of the server)
+             and/or `actions`; `view` is the view they are compared in
+             ('wire', 'server' or 'browser'); `labels` are the keys of the two
+             names, the en.md blocks `label scene.<scene>.<key>`
+    knobs    what-if knobs of the scene's own (FEATURES.md B3): each
+             { id, label, values } (label: a `label scene.<scene>.<key>`
+             block, values: the first is the default); `vary(values)` gives
+             the actions for chosen values, and turning a knob plays the scene
+             again with them (views/knobs/KnobLab.tsx). `compare` is the view
+             the "compare" button lines the two runs up in (default 'wire')
+
   A scene with no actions shows its views with nothing played yet.
 */
 import type { MachineAction } from '../engines/machine/core/engine.ts'
-import type { SceneStory, StoryAction, StoryRun } from '../views/time/story.ts'
+import type { SceneStory, StoryAction, StoryRecord, StoryRun } from '../views/time/story.ts'
 import { firstActions, machineStory, playStory, storyRecord } from '../views/time/story.ts'
 import type { ViewId } from '../views/Stage.tsx'
 import type { LessonBundle } from './content.ts'
+import type { WorldView } from '../views/time/TwoWorlds.tsx'
+import type { KnobDef, KnobValue } from '../views/knobs/knobs.ts'
 
 export interface SceneDef {
   views: ViewId[]
@@ -44,6 +59,10 @@ export interface SceneDef {
   compose?: boolean
   machine?: (number | string)[]
   type?: boolean
+  worlds?: { b: { entry?: string; actions?: StoryAction[] }; view: WorldView; labels: [string, string] }
+  knobs?: { id: string; label: string; values: KnobValue[] }[]
+  vary?: (values: Record<string, KnobValue>) => StoryAction[]
+  compare?: WorldView
 }
 
 /** The most characters "type your own" takes: more than the 16 cells can hold, so the learner sees what does not fit. */
@@ -58,6 +77,41 @@ export function typedScene(scene: SceneDef, text: string | null): SceneDef {
   const a = actions[i] as Extract<MachineAction, { type: 'encode' }>
   actions[i] = { ...a, text: [...text].slice(0, TYPED_MAX).join('') }
   return { ...scene, actions }
+}
+
+/** A word of a scene's own (the en.md block `label scene.<scene>.<key>`), else the key itself. */
+export function sceneLabel(bundle: LessonBundle, sceneName: string, key: string): string {
+  return bundle.blocks[`label scene.${sceneName}.${key}`]?.trim() || key
+}
+
+/** The two records of a "two worlds" scene: the scene itself, and the same with world B's entry and actions. */
+export function worldRecords(bundle: LessonBundle, scene: SceneDef): [SceneStory, SceneStory] {
+  const a = sceneRecord(bundle, scene)
+  const b = sceneRecord(bundle, { ...scene, entry: scene.worlds?.b.entry ?? scene.entry, actions: scene.worlds?.b.actions ?? scene.actions })
+  return [a, b]
+}
+
+/** A knob scene's knobs, named in the lesson's words (views/knobs/knobs.ts KnobDef). */
+export function sceneKnobs(bundle: LessonBundle, sceneName: string, scene: SceneDef): KnobDef[] {
+  return (scene.knobs ?? []).map((k) => ({ id: k.id, label: k.label, name: sceneLabel(bundle, sceneName, k.label), values: k.values }))
+}
+
+/** A knob scene's opening record, ready for the knob lab; null when the scene has no knobs or plays the toy machine. */
+export function knobRecord(bundle: LessonBundle, scene: SceneDef): StoryRecord | null {
+  if (!scene.vary || !scene.knobs?.length) return null
+  const record = variedRecord(sceneRecord(bundle, scene), scene)
+  return record.engine === 'browser' ? record : null
+}
+
+/** A knob scene's record with the actions its chosen values give (the defaults when none are chosen). */
+export function variedRecord(record: SceneStory, scene: SceneDef): SceneStory {
+  if (!scene.vary || !scene.knobs?.length || record.engine !== 'browser') return record
+  const values: Record<string, KnobValue> = {}
+  for (const k of scene.knobs) {
+    const v = record.knobs[k.id]
+    values[k.id] = v !== undefined && k.values.includes(v) ? v : k.values[0]!
+  }
+  return { ...record, actions: scene.vary(values) }
 }
 
 const base = (f: string) => f.split('/').pop()!
