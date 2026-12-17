@@ -19,12 +19,12 @@
   (docs/engineering/phases/P07-why-time.md); the knobs play the story again
   with the real engines in this page.
 
-  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design) so
+  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design|message|machine) so
   it can be reviewed and photographed on its own; ?mode=light|dark shows one
   mode only (the axe pass uses it).
 */
 import type { ReactNode } from 'react'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/ui'
 import { useTheme } from '@/context/ThemeContext'
@@ -38,7 +38,8 @@ import { PartIcon, PART_KINDS, PART_LOADS } from '@/motion/parts'
 import { TwoWorlds } from '@/engineering/views/time/TwoWorlds'
 import { KnobLab } from '@/engineering/views/knobs/KnobLab'
 import { STORY_KNOBS } from '@/engineering/views/knobs/knobs'
-import { playStory, type StoryRecord, type StoryRun } from '@/engineering/views/time/story'
+import { machineStory, playMachine, playStory, type StoryRecord, type StoryRun } from '@/engineering/views/time/story'
+import type { MachineAction } from '@/engineering/engines/machine/core/engine'
 import { Sandbox } from '@/engineering/engines/sandbox/engine'
 import pilotRun from '../../../../../tests/fixtures/engineering/events/pilot.json'
 import busyRun from '../../../../../tests/fixtures/engineering/events/busy.json'
@@ -75,7 +76,7 @@ const playHere = (record: StoryRecord): Promise<StoryRun> => playStory(record, {
 const seqOf = (r: Run, kind: string) => r.events.find((e) => e.kind === kind)?.seq ?? 0
 const stepOfSeq = (r: Run, seq: number) => Math.max(0, r.steps.findIndex((s) => seq >= s.from && seq <= s.to))
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles', 'design', 'message'] as const
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles', 'design', 'message', 'machine'] as const
 /** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
 const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
@@ -145,6 +146,45 @@ function MessageSection({ only }: { only: 'light' | 'dark' | null }) {
       </Case>
       <Case title={t('eng.ui.gallery.empty')}>
         <Modes only={only} label={t('eng.ui.gallery.empty')}>{(label) => <Stage label={label} {...common} events={[]} steps={[]} views={['message']} lang="en" layout={WIDE} />}</Modes>
+      </Case>
+    </>
+  )
+}
+
+/** The toy machine of Module 15 (P42): the sum of 3, 2, 1 one instruction at a time, an overflow, and a name as bytes. */
+const MACHINE_SUM = ['load 13', 'add 14', 'store 13', 'load 14', 'subtract 15', 'store 14', 'ifzero 8', 'jump 0', 'load 13', 'print', 'stop', 0, 0, 0, 3, 1]
+function useMachine(cells: (number | string)[], actions: MachineAction[]): StoryRun | null {
+  const [run, setRun] = useState<StoryRun | null>(null)
+  const key = JSON.stringify([cells, actions])
+  useEffect(() => {
+    let live = true
+    const [c, a] = JSON.parse(key) as [(number | string)[], MachineAction[]]
+    void playMachine(machineStory(c, a)).then((r) => live && setRun(r))
+    return () => {
+      live = false
+    }
+  }, [key])
+  return run
+}
+
+function MachineSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const sum = useMachine(MACHINE_SUM, Array.from({ length: 30 }, () => ({ type: 'step' as const })))
+  const bytes = useMachine([], [{ type: 'encode', text: 'Asha', cell: 0 }, { type: 'encode', text: 'आशा', cell: 0 }, { type: 'set', cell: 15, value: 300 }])
+  if (!sum || !bytes) return <p role="status">{t('eng.ui.stage.playing')}</p>
+  return (
+    <>
+      <Case title={t('eng.ui.gallery.wide')}>
+        <Modes only={only} label={t('eng.ui.gallery.wide')}>{(label) => <Stage label={label} events={sum.events} steps={sum.steps} views={['machine', 'bytes']} provenance="Model" lang="en" layout={WIDE} initialStep={3} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.phone')} phone>
+        <Modes only={only} label={t('eng.ui.gallery.phone')}>{(label) => <Stage label={label} events={sum.events} steps={sum.steps} views={['machine', 'bytes']} provenance="Model" lang="en" layout="phone" initialStep={sum.steps.length - 1} />}</Modes>
+      </Case>
+      <Case title={`${t('eng.ui.view.bytes')} · ${t('eng.ui.gallery.wide')}`}>
+        <Modes only={only} label={`${t('eng.ui.view.bytes')} · ${t('eng.ui.gallery.wide')}`}>{(label) => <Stage label={label} events={bytes.events} steps={bytes.steps} views={['bytes', 'machine']} provenance="Model" lang="en" layout={WIDE} initialStep={2} />}</Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} events={bytes.events} steps={bytes.steps} views={['bytes', 'machine']} provenance="Model" lang="pseudo" layout="phone" initialStep={3} />}</Modes>
       </Case>
     </>
   )
@@ -447,6 +487,7 @@ export default function EngineeringGalleryPage() {
     roles: t('eng.ui.gallery.roles'),
     design: t('eng.ui.gallery.design'),
     message: t('eng.ui.gallery.message'),
+    machine: t('eng.ui.gallery.machine'),
   }
   return (
     <div className="eg">
@@ -472,6 +513,7 @@ export default function EngineeringGalleryPage() {
         {section === 'roles' && <RolesSection only={only} />}
         {section === 'message' && <MessageSection only={only} />}
         {section === 'design' && <DesignSection only={only} />}
+        {section === 'machine' && <MachineSection only={only} />}
       </section>
     </div>
   )
