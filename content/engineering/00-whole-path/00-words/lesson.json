@@ -4,7 +4,6 @@
   "module": "00-whole-path",
   "version": 1,
   "verified": "2026-12-11",
-  "draft": true,
   "minutes": 12,
   "labels": ["live"],
   "engines": { "sandbox": "1.0", "browser": "1.3" },
