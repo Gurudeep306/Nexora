@@ -168,6 +168,12 @@ export interface StudyPlan {
   priorities: Record<string, number>
   /** Days of the week available (0 = Sunday). */
   days: number[]
+  /** The paper being prepared for; left out when saving keeps the saved one, null clears it. */
+  exam?: 'CSE' | 'DA' | 'BOTH' | null
+  /** The sitting (`examSchedule.ts`), or `other` for a date of one's own. */
+  examSession?: 'CS1' | 'CS2' | 'CS3' | 'DA1' | 'DA2' | 'other' | null
+  /** Per planner block (`YYYY-MM-DD:<name>`): ticked done, or moved to another day. */
+  blocks?: Record<string, { done?: boolean; movedTo?: string }> | null
 }
 
 export interface LeaderboardRow {
