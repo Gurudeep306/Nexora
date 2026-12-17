@@ -1153,6 +1153,8 @@ async function initDb() {
   await require("./problem-catalog").initCatalogTables();
   // Topics of every problem (src/topics.js).
   await require("./topics").init();
+  // Each Nexora Ink lane's new tables live in its own file (docs/redesign/LANES.md §6).
+  for (const lane of ["c1", "c2", "c3"]) await require(`./schema/lane-${lane}`)({ run, runBatch, columnsOf });
 }
 
 /* ===== Per-user totals for the leaderboard =====
@@ -1315,6 +1317,13 @@ async function initSocialTables() {
     [`CREATE TABLE IF NOT EXISTS social_mutes (
       muter TEXT NOT NULL, muted TEXT NOT NULL, created_at INTEGER NOT NULL,
       PRIMARY KEY (muter, muted)
+    )`],
+    // "Show fewer like this": one row per author or hashtag a member asked
+    // to see less of; Explore lowers them for 30 days (docs/redesign/05 §5).
+    [`CREATE TABLE IF NOT EXISTS social_less (
+      username TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', tag TEXT NOT NULL DEFAULT '',
+      post_id INTEGER, created_at INTEGER NOT NULL,
+      PRIMARY KEY (username, author, tag)
     )`],
     [`CREATE TABLE IF NOT EXISTS social_notifications (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1702,17 +1711,6 @@ async function initGateTables() {
       created_at INTEGER NOT NULL
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_gate_collections_user ON gate_collections(username)"],
-    // Collections hold any kind of item (04 §3.11): a note, a highlight, a
-    // handwritten page or a video. Questions stay in gate_qstate.collections.
-    [`CREATE TABLE IF NOT EXISTS gate_collection_items (
-      collection_id TEXT NOT NULL,
-      username TEXT NOT NULL,
-      kind TEXT NOT NULL,
-      ref TEXT NOT NULL,
-      added_at INTEGER NOT NULL,
-      PRIMARY KEY (collection_id, kind, ref)
-    )`],
-    ["CREATE INDEX IF NOT EXISTS idx_gate_collection_items_user ON gate_collection_items(username, kind, ref)"],
     [`CREATE TABLE IF NOT EXISTS gate_tests (
       id TEXT PRIMARY KEY,
       username TEXT NOT NULL,
