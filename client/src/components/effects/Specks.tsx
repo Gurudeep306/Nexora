@@ -144,7 +144,7 @@ export function Specks({ className, quantity = 40, size = 0.5, vy = -0.04, color
   }, [quantity, size, vy, color])
 
   return (
-    <div ref={wrap} className={cn('pointer-events-none', className)} aria-hidden="true" {...props}>
+    <div ref={wrap} data-ink-fx="" className={cn('pointer-events-none', className)} aria-hidden="true" {...props}>
       <canvas ref={canvas} className="block size-full" />
     </div>
   )

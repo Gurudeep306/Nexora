@@ -25,6 +25,8 @@ export interface AttemptInput {
   confidence?: 1 | 2 | 3
   /** Test id when mode = 'test'. */
   testId?: string
+  /** Review grade: 1 forgot, 2 partly recalled, 3 recalled with effort, 4 easily recalled. */
+  grade?: 1 | 2 | 3 | 4
 }
 
 export interface AttemptResult {
@@ -52,6 +54,32 @@ export interface QuestionProgress {
   collections?: string[]
   hasNote?: boolean
   review?: ReviewState
+  /** Taken out of the review queue. */
+  suspended?: boolean
+}
+
+export interface ReviewSettings {
+  /** Most reviews a day, 10–200 (default 50). */
+  maxPerDay: number
+  /** Share of reviews to recall, 0.80–0.97 (default 0.9). */
+  retention: number
+  /** Four grade words instead of Forgot / Remembered. */
+  advancedGrading: boolean
+}
+
+export interface ReviewQueue {
+  /** Due now, capped by what is left of today's maximum. */
+  due: string[]
+  /** Every question due now. */
+  dueCount: number
+  /** How many can still be reviewed today. */
+  available: number
+  upcoming: Record<string, number>
+  today: { reviewed: number; forgotten: number }
+  /** Review answers right over the last 30 days; share is null with none. */
+  retention: { days: number; answered: number; right: number; share: number | null }
+  suspendedCount: number
+  settings: ReviewSettings
 }
 
 export interface SubjectStat {
@@ -168,6 +196,12 @@ export interface StudyPlan {
   priorities: Record<string, number>
   /** Days of the week available (0 = Sunday). */
   days: number[]
+  /** The paper being prepared for; left out when saving keeps the saved one, null clears it. */
+  exam?: 'CSE' | 'DA' | 'BOTH' | null
+  /** The sitting (`examSchedule.ts`), or `other` for a date of one's own. */
+  examSession?: 'CS1' | 'CS2' | 'CS3' | 'DA1' | 'DA2' | 'other' | null
+  /** Per planner block (`YYYY-MM-DD:<name>`): ticked done, or moved to another day. */
+  blocks?: Record<string, { done?: boolean; movedTo?: string }> | null
 }
 
 export interface LeaderboardRow {
@@ -225,9 +259,18 @@ export const gateApi = {
 
   /** Spaced repetition: due question ids (oldest due first). */
   reviewQueue: (limit = 20) =>
-    api.get<{ ok: true; due: string[]; dueCount: number; upcoming: Record<string, number> }>(
-      `/api/gate/me/review?limit=${limit}`,
-    ),
+    api.get<{ ok: true } & ReviewQueue>(`/api/gate/me/review?limit=${limit}`),
+  /** Only the counts (the GATE frame's "Review 18"). */
+  reviewCount: () => api.get<{ ok: true; dueCount: number; available: number }>('/api/gate/me/review?countOnly=1'),
+  reviewSettings: () => api.get<{ ok: true; settings: ReviewSettings }>('/api/gate/me/review/settings'),
+  saveReviewSettings: (s: Partial<ReviewSettings>) =>
+    api.put<{ ok: true; settings: ReviewSettings }>('/api/gate/me/review/settings', s),
+  /** Suspend (or bring back) questions in the review queue. */
+  suspendReview: (ids: string[], suspended = true) =>
+    api.post<{ ok: true; ids: string[]; suspended: boolean }>('/api/gate/me/review/suspend', { ids, suspended }),
+  /** Start questions over: due today, schedule reset, not suspended. */
+  resetReview: (ids: string[]) =>
+    api.post<{ ok: true; ids: string[]; review: ReviewState }>('/api/gate/me/review/reset', { ids }),
 
   /** Question-level community stats (public). */
   questionStats: (questionId: string) =>
