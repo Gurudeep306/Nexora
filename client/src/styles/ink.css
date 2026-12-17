@@ -292,3 +292,9 @@
 }
 :root[data-ui='ink'][data-reduce-motion='on']::view-transition-new(.ink-page) { animation-name: ink-fade-in; animation-duration: var(--d-reduced); }
 :root[data-ui='ink'][data-reduce-motion='on'] :is(.ink-pop, .ink-dialog, .ink-sheet-right, .ink-sheet-bottom) { transition: opacity var(--d-reduced) linear !important; transform: none !important; }
+
+/* ───────────── Icons (01 §6.1, D21) ───────────── */
+/* Every Lucide icon, however it was imported, draws at 1.5px on screen in the
+   text colour it inherits. */
+:root[data-ui='ink'] svg.lucide { stroke-width: 1.5; }
+:root[data-ui='ink'] svg.lucide :is(path, circle, rect, line, polyline, polygon, ellipse) { vector-effect: non-scaling-stroke; }
