@@ -5587,7 +5587,8 @@ app.get("/api/user/search", async (req, res) => {
     // Require at least 2 chars to prevent overly broad scans
     if (!q || q.length < 2) return res.json({ ok: true, users: [] });
     const users = await all(
-      "SELECT username, display_name, avatar, avatar_url, status, last_seen, role FROM users WHERE username LIKE ? OR display_name LIKE ? LIMIT 20",
+      `SELECT username, display_name, avatar, avatar_url, status, last_seen, role FROM users
+       WHERE (username LIKE ? OR display_name LIKE ?) AND ${require("./members/hidden").notHiddenSql("username")} LIMIT 20`,
       [`%${q}%`, `%${q}%`],
     );
     res.json({ ok: true, users });
