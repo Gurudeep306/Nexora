@@ -1,7 +1,8 @@
+// Lane C3's own test helper (docs/redesign/LANES.md §6.5: tests/helpers/ is C2's shared machinery).
 // A server on its own database for the GATE community-number tests, plus a
 // way to write answers straight into that database (as if many members had
 // answered), so floors like "20 members" can be reached without 20 sign-ups.
-const { freePort } = require('./free-port');
+const { freePort } = require('../helpers/free-port');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
