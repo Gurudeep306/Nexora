@@ -1,0 +1,55 @@
+/*
+ * The GATE leaderboard's rules (04 §3.13), pure so they can be tested alone:
+ *
+ * - A member appears only with LEADERBOARD_MIN_ANSWERS graded answers in the
+ *   period (Lichess's eligibility idea). The server enforces it; the client
+ *   cannot lower it.
+ * - Board "marks": positive marks earned in the period, then right answers,
+ *   then fewer answers, then name.
+ * - Board "consistent": active days in the last 90 days (a day counts with
+ *   one graded answer), then answers, then name.
+ * - Scopes rank within themselves: "friends" is you and your accepted
+ *   friends; "college" is members of your college (once profiles carry one).
+ */
+const LEADERBOARD_MIN_ANSWERS = 20;
+const CONSISTENT_DAYS = 90;
+const BOARDS = ["marks", "consistent"];
+const SCOPES = ["everyone", "friends", "college"];
+const PERIODS = ["week", "month", "all"];
+
+const compare = {
+  marks: (a, b) => b.score - a.score || b.correct - a.correct || a.attempted - b.attempted || (a.username < b.username ? -1 : a.username > b.username ? 1 : 0),
+  consistent: (a, b) => b.activeDays - a.activeDays || b.attempted - a.attempted || (a.username < b.username ? -1 : a.username > b.username ? 1 : 0),
+};
+
+/**
+ * @param {Array<{ username, attempted, correct, score, activeDays }>} rows  every member with answers in the period
+ * @param {{ board?: string, members?: Set<string>|null, you?: string|null, top?: number }} opts
+ *   `members` limits the board to a scope (null = everyone).
+ * @returns {{ rows: object[], you: object|null, eligible: number }}
+ */
+function rankBoard(rows, { board = "marks", members = null, you = null, top = 50 } = {}) {
+  const inScope = members ? rows.filter((r) => members.has(r.username)) : rows;
+  const ranked = inScope
+    .filter((r) => r.attempted >= LEADERBOARD_MIN_ANSWERS)
+    .sort(compare[board] || compare.marks)
+    .map((r, i) => ({ ...r, rank: i + 1 }));
+  let mine = null;
+  if (you) {
+    const hit = ranked.find((r) => r.username === you);
+    if (hit) mine = { ...hit, eligible: true };
+    else {
+      const own = rows.find((r) => r.username === you);
+      const attempted = own ? own.attempted : 0;
+      mine = {
+        ...(own || { username: you, attempted: 0, correct: 0, score: 0, activeDays: 0 }),
+        rank: null,
+        eligible: false,
+        needed: Math.max(0, LEADERBOARD_MIN_ANSWERS - attempted),
+      };
+    }
+  }
+  return { rows: ranked.slice(0, top), you: mine, eligible: ranked.length };
+}
+
+module.exports = { rankBoard, LEADERBOARD_MIN_ANSWERS, CONSISTENT_DAYS, BOARDS, SCOPES, PERIODS };

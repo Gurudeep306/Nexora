@@ -100,6 +100,7 @@ request. Never edit the other lane's files yourself.
 
 | Date | From → To | Ask | Answer |
 |---|---|---|---|
+| 2026-12-17 | C3 (T1) → whoever owns profiles (C2 `src/routes/me.js`, or C3 T2) | A member's college on the profile (e.g. `users.college`, chosen from a list so names match). The GATE leaderboard's `scope=college` (04 §3.13) answers `collegeSet: false` and an empty board until it exists; then it only needs the column name. | |
 
 ---
 
