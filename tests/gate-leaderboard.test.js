@@ -4,7 +4,7 @@
 // your own row always, and no interface copy in the answer.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startGateServer } = require('./helpers/gate-server');
+const { startGateServer } = require('./lane-c3/gate-server');
 const { rankBoard, LEADERBOARD_MIN_ANSWERS } = require('../src/gate/leaderboard');
 const { loadGateBank } = require('../src/routes/gate');
 
