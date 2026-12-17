@@ -63,3 +63,22 @@ export const STATUS_LABEL: Record<QuestionStatus, string> = {
   'answered-marked': 'Answered & marked for review',
 }
 
+
+/** How many questions are in each state. Every question is in exactly one. */
+export function countStatuses(ids: string[], statusMap: Record<string, QuestionStatus>) {
+  const c: Record<QuestionStatus, number> = { answered: 0, 'not-answered': 0, 'not-visited': 0, 'marked-for-review': 0, 'answered-marked': 0 }
+  for (const id of ids) c[statusMap[id] || 'not-visited']++
+  return c
+}
+
+/**
+ * The columns of the submit summary, as the real GATE console shows them: five separate states,
+ * nothing counted twice. "Answered and marked for review" is graded, so the summary says so.
+ */
+export const SUBMIT_COLUMNS: { status: QuestionStatus; label: string; hint?: string }[] = [
+  { status: 'answered', label: 'Answered' },
+  { status: 'not-answered', label: 'Not answered' },
+  { status: 'marked-for-review', label: 'Marked for review' },
+  { status: 'answered-marked', label: 'Answered and marked for review', hint: 'These are evaluated.' },
+  { status: 'not-visited', label: 'Not visited' },
+]

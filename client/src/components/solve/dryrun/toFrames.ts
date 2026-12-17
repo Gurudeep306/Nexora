@@ -1060,7 +1060,8 @@ export function toFrames(snaps: Snapshot[], src: string, stdout: string, lang = 
       }
       side.push(calls)
     }
-    if (Object.keys(cards).length) {
+    // Always on the stage, even before the first variable (then drawn as the function's empty frame).
+    {
       const vars: VarsState = { kind: 'vars', id: `vars:${top.k}`, label: top.fn === 'main' ? 'Variables' : `Variables in ${top.fn}`, vars: cards, changed: shownChanged, prev, read, onStage: true }
       side.push(vars)
     }
