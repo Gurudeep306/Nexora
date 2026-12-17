@@ -11,6 +11,8 @@ import { MARK_G, MARK_N } from '@/components/brand/traversal'
 import { useAuth } from '@/context/AuthContext'
 import { FEATURE_GROUPS } from '@/pages/explore/features'
 import { useLessonSearch } from '@/lib/lessonSearch'
+import { newRef } from '@/components/shell/feedback/PageError'
+import { previousPath } from '@/lib/backNav'
 import { closestPages } from './nearest'
 import './system-ink.css'
 
@@ -50,6 +52,50 @@ const MAIN = [
 ]
 const PAGES = MAIN.concat(FEATURE_GROUPS.flatMap((g) => g.items.filter((f) => f.to.startsWith('/')).map((f) => ({ label: f.name, hint: g.title, to: f.to }))))
 
+/**
+  "Report a broken link" (06 D1): one anonymous report to /api/client-errors
+  (kind "link"): the missing address and, when you came from another page of
+  this site in this tab, that page's path. Never a query, another site's address or who
+  you are. Once per page view.
+*/
+function ReportLink({ pathname }: { pathname: string }) {
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  const report = async () => {
+    setState('sending')
+    // The site sends no Referer (privacy), so the page before is this tab's own trail (lib/backNav).
+    const from = previousPath(pathname) ?? ''
+    try {
+      const res = await fetch('/api/client-errors', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        credentials: 'omit',
+        body: JSON.stringify({ ref: newRef(), kind: 'link', route: pathname, message: from ? `Broken link from ${from}` : 'Broken link (typed, or from another site)' }),
+      })
+      setState(res.ok ? 'sent' : 'failed')
+    } catch {
+      setState('failed')
+    }
+  }
+  if (state === 'sent')
+    return (
+      <p className="sx-note" role="status">
+        Thanks. The address is on the list to fix.
+      </p>
+    )
+  return (
+    <>
+      <button type="button" className="sx-link" disabled={state === 'sending'} onClick={() => void report()}>
+        Report a broken link
+      </button>
+      {state === 'failed' && (
+        <p className="sx-note" role="alert">
+          Couldn’t send the report. Try again.
+        </p>
+      )}
+    </>
+  )
+}
+
 export default function NotFoundInk() {
   const { pathname } = useLocation()
   const { user } = useAuth()
@@ -83,8 +129,10 @@ export default function NotFoundInk() {
     return [...near, ...lessons].slice(0, 3)
   }, [pathname, hits, last])
 
+  // Signed in, the shell already gives the page its <main>; a visitor's 404 has no shell around it.
+  const Root = user ? 'div' : 'main'
   return (
-    <div className="sx">
+    <Root className="sx">
       <div className="sx-col">
         <BrokenMark />
         <p className="sx-code">404</p>
@@ -146,8 +194,9 @@ export default function NotFoundInk() {
               Sign in
             </Link>
           )}
+          <ReportLink pathname={pathname} />
         </div>
       </div>
-    </div>
+    </Root>
   )
 }

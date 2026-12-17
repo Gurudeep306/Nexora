@@ -1,0 +1,17 @@
+/* Analytics under Nexora Ink (04 §4.2): numbers in one line, greys carry data, link for "now". */
+:root[data-ui='ink'] .ani { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+:root[data-ui='ink'] .ani-h { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ani-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ani-empty { display: grid; justify-items: start; gap: var(--s4); padding-block: var(--s6); }
+:root[data-ui='ink'] .ani-empty p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ani-bar { fill: color-mix(in oklab, var(--text-3) 60%, transparent); }
+:root[data-ui='ink'] .ani-bar-now { fill: var(--link); }
+:root[data-ui='ink'] .ani-num { text-align: end; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .ani-acc-h { inline-size: 32%; }
+:root[data-ui='ink'] .ani-acc { display: flex; align-items: center; gap: var(--s3); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .ani-acc-n { flex: none; inline-size: 4ch; text-align: end; }
+:root[data-ui='ink'] .ani-acc-bar { flex: 1; min-inline-size: 32px; block-size: 4px; border-radius: 2px; background-color: var(--surface-2); overflow: hidden; }
+:root[data-ui='ink'] .ani-acc-bar > span { display: block; block-size: 100%; background-color: var(--text-2); }
+@media (max-width: 767.98px) { :root[data-ui='ink'] .ani-acc-bar { display: none; } }
+@media print { :root[data-ui='ink'] .ani-acc-bar > span { background-color: #000; } }
+@media (max-width: 479.98px) { :root[data-ui='ink'] .ani-wide { display: none; } }

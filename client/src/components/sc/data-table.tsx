@@ -144,6 +144,8 @@ export interface DataTableProps<T extends RowData> {
   titleColumn?: string
   /** Two columns shown as the meta line on phones. */
   phoneMeta?: string[]
+  /** A column drawn before the title on phones (a status glyph). */
+  phoneLead?: string
   /** Right-aligned, tabular columns. */
   numeric?: string[]
   /** Columns cut with "…" and a tooltip carrying the full text. */
@@ -169,6 +171,10 @@ export interface DataTableProps<T extends RowData> {
   onRetry?: () => void
   /** What lives here on first use (an EmptyState). */
   empty?: React.ReactNode
+  /** Replaces "n rows" in the table's own bar (a page that loads in pages names its real total). */
+  count?: React.ReactNode
+  /** The page's own controls in the table's bar, before View (e.g. Sort). */
+  tools?: React.ReactNode
   /** Height of the scroller when virtualised. Default 560px. */
   height?: number
   className?: string
@@ -199,7 +205,7 @@ export function DataTable<T extends RowData>({
   onRetry,
   empty,
   height = 560,
-  className,
+  className, count, tools, phoneLead,
 }: DataTableProps<T>) {
   const narrow = useNarrow()
   // Phones draw no virtual rows: a long list grows by PHONE_STEP with "Show more" instead.
@@ -427,8 +433,9 @@ export function DataTable<T extends RowData>({
   const toolbar = (
     <div data-slot="data-table-toolbar">
       <span data-slot="data-table-count" className="t-num">
-        {filter ? `${total.toLocaleString("en-IN")} of ${data.length.toLocaleString("en-IN")}` : `${data.length.toLocaleString("en-IN")} rows`}
+        {count ?? (filter ? `${total.toLocaleString("en-IN")} of ${data.length.toLocaleString("en-IN")}` : `${data.length.toLocaleString("en-IN")} rows`)}
       </span>
+      {tools}
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>View</DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -507,6 +514,11 @@ export function DataTable<T extends RowData>({
               return (
                 <li key={row.id} data-slot="data-table-list-row" data-state={row.getIsSelected() ? "selected" : undefined}>
                   {selectable && cells._select && <table.FlexRender cell={cells._select} />}
+                  {phoneLead && cells[phoneLead] && (
+                    <span data-slot="data-table-list-lead">
+                      <table.FlexRender cell={cells[phoneLead]} />
+                    </span>
+                  )}
                   <div data-slot="data-table-list-text">
                     <span data-slot="data-table-list-title">
                       {title && (onOpen ? (

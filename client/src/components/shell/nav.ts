@@ -128,11 +128,11 @@ export const AREAS: readonly Area[] = [
   {
     id: 'saved',
     label: 'Saved',
-    to: '/bookmarks',
+    to: '/saved',
     icon: 'saved',
     group: 'You',
     go: 'b',
-    owns: (p) => under(p, '/bookmarks'),
+    owns: (p) => under(p, '/bookmarks') || under(p, '/saved'),
     say: { en: ['saved', 'bookmarks', 'saved items'], hi: ['saved dikhao'] },
   },
 ] as const
@@ -221,6 +221,9 @@ export interface Crumb {
 }
 
 /** "process-states" → "Process states"; ids stay readable until the page names itself (useCrumbs). */
+/** Community's sections (docs/redesign/05 §2), named as the section row names them. */
+const SOCIAL_TABS: Record<string, string> = { feed: 'Feed', messages: 'Messages', friends: 'Friends', rooms: 'Rooms', leaderboard: 'Leaderboard', search: 'Search' }
+
 export function humanize(slug: string): string {
   let s = slug
   try {
@@ -291,7 +294,7 @@ const LEVELS: Level[] = [
   // Community
   [/^\/social\/post\/([^/]+)/, () => [{ label: 'Post' }]],
   [/^\/social\/tag\/([^/]+)/, (m) => [{ label: `#${decodeURIComponent(m[1])}` }]],
-  [/^\/social\/?$/, (_m, q) => (q.get('tab') === 'messages' ? [{ label: 'Messages' }] : q.get('tab') ? [{ label: humanize(q.get('tab')!) }] : [])],
+  [/^\/social\/?$/, (_m, q) => { const t = q.get('tab'); return t ? [{ label: SOCIAL_TABS[t] ?? humanize(t) }] : [] }],
   [/^\/messages\/?$/, () => [{ label: 'Messages' }]],
   [/^\/(?:profile|u)\/([^/]+)/, (m) => [{ label: decodeURIComponent(m[1]) }]],
   // Progress

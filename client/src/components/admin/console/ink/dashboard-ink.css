@@ -1,0 +1,80 @@
+/* Admin → Dashboard under Nexora Ink (docs/redesign/06 F2). */
+
+:root[data-ui='ink'] .adi { display: grid; gap: var(--s6); }
+:root[data-ui='ink'] .adi-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+@media (min-width: 900px) {
+  :root[data-ui='ink'] .adi-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+:root[data-ui='ink'] .adi-needs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .adi-needs--calm { color: var(--text-3); }
+:root[data-ui='ink'] .adi-needs-dot { inline-size: 6px; block-size: 6px; margin-inline-end: var(--s2); border-radius: var(--r-full); background-color: var(--warn); }
+:root[data-ui='ink'] .adi-sep { color: var(--text-3); }
+:root[data-ui='ink'] .adi-linkbtn {
+  padding: 0; border: 0; background: none; color: var(--link); cursor: pointer;
+  font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: underline; text-underline-offset: 3px;
+}
+:root[data-ui='ink'] .adi-needs .adi-linkbtn { font-size: var(--t-ui); }
+
+/* One solid strip with hairline dividers; 2×2 on phones. */
+:root[data-ui='ink'] .adi-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0;
+  border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink'] .adi-strip-cell { padding: var(--s4) var(--s5); min-inline-size: 0; }
+:root[data-ui='ink'] .adi-strip-cell + .adi-strip-cell { box-shadow: inset 1px 0 0 var(--hair); }
+:root[data-ui='ink'] .adi-strip dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .adi-strip dd { display: grid; gap: 2px; margin: var(--s1) 0 0; }
+:root[data-ui='ink'] .adi-strip-n { color: var(--text); font: var(--w-title) var(--t-h2) / var(--lh-h2) var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .adi-strip-foot { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .adi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-ui='ink'] .adi-strip-cell + .adi-strip-cell { box-shadow: none; }
+  :root[data-ui='ink'] .adi-strip-cell:nth-child(even) { box-shadow: inset 1px 0 0 var(--hair); }
+  :root[data-ui='ink'] .adi-strip-cell:nth-child(n + 3) { box-shadow: inset 0 1px 0 var(--hair); }
+  :root[data-ui='ink'] .adi-strip-cell:nth-child(4) { box-shadow: inset 1px 1px 0 var(--hair); }
+  :root[data-ui='ink'] .adi-strip-cell { padding: var(--s3) var(--s4); }
+}
+
+:root[data-ui='ink'] .adi-block { display: grid; gap: var(--s3); align-content: start; min-inline-size: 0; }
+:root[data-ui='ink'] .adi-block-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+:root[data-ui='ink'] .adi-spacer { flex: 1; }
+:root[data-ui='ink'] .adi-h2 { margin: 0; color: var(--text); font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .adi-fact { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .adi-note, :root[data-ui='ink'] .adi-fail, :root[data-ui='ink'] .adi-row-fact { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .adi-legend { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .adi-legend i { display: inline-block; inline-size: 12px; block-size: 2px; background-color: var(--text); }
+:root[data-ui='ink'] .adi-legend i[data-k='s'] { opacity: 0.4; margin-inline-start: var(--s2); }
+:root[data-ui='ink'] .adi-chart { block-size: 240px; }
+
+:root[data-ui='ink'] .adi-tablewrap { max-block-size: 320px; overflow: auto; }
+:root[data-ui='ink'] .adi-table { inline-size: 100%; border-collapse: collapse; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .adi-table th, :root[data-ui='ink'] .adi-table td { padding: 6px var(--s3) 6px 0; text-align: start; box-shadow: inset 0 -1px 0 var(--hair); }
+:root[data-ui='ink'] .adi-table thead th { color: var(--text-3); font-weight: var(--w-label); }
+:root[data-ui='ink'] .adi-table tbody th { color: var(--text-2); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .adi-speed td[data-rating='poor'] { color: var(--err); }
+:root[data-ui='ink'] .adi-speed td[data-rating='needs-improvement'] { color: var(--warn); }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .adi-speed { display: block; overflow-x: auto; }
+}
+
+:root[data-ui='ink'] .adi-meter { display: grid; gap: 6px; }
+:root[data-ui='ink'] .adi-meter-top { display: flex; justify-content: space-between; gap: var(--s3); color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .adi-meter-n { color: var(--text-2); }
+:root[data-ui='ink'] .adi-meter-track { block-size: 4px; border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
+:root[data-ui='ink'] .adi-meter-fill { block-size: 100%; background-color: var(--text-2); }
+:root[data-ui='ink'] .adi-meter[data-high] .adi-meter-fill { background-color: var(--warn); }
+:root[data-ui='ink'] .adi-meter[data-high] .adi-meter-n { color: var(--warn); }
+
+:root[data-ui='ink'] .adi-rows { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .adi-row {
+  display: flex; align-items: center; gap: var(--s3); inline-size: 100%; padding: var(--s2) 0;
+  border: 0; background: none; color: inherit; text-align: start; cursor: pointer; box-shadow: inset 0 -1px 0 var(--hair);
+}
+:root[data-ui='ink'] .adi-row:hover .adi-row-name { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .adi-row-text { display: grid; flex: 1; min-inline-size: 0; }
+:root[data-ui='ink'] .adi-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .adi-row-sub { color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .adi-row-time { color: var(--text-3); font: var(--w-ui) var(--t-cap) / 1 var(--font-ui); }
+
+:root[data-ui='ink'] .adi-skel { border-radius: var(--r-sm); background-color: var(--surface-2); }

@@ -7,6 +7,9 @@ export interface Friend {
   status?: 'online' | 'offline' | string
   last_seen?: string | null
   friends_since?: string | null
+  avatar_url?: string | null
+  /** The friendship's id (DELETE /api/friends/:id unfriends). */
+  friendship_id?: number | null
 }
 
 export interface FriendRequest {
@@ -14,6 +17,7 @@ export interface FriendRequest {
   username: string
   display_name?: string | null
   avatar?: string | null
+  avatar_url?: string | null
   created_at?: string
 }
 

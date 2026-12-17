@@ -33,6 +33,9 @@ import NotFoundPage from '@/pages/NotFoundPage'
 import { useInk } from '@/lib/ink'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
+import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
+import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
+import { UsersInk } from '@/components/admin/console/ink/UsersInk'
 import type { AdminMe } from '@/components/admin/types'
 
 type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'system' | 'audit'
@@ -164,8 +167,8 @@ export default function AdminPage() {
 
   const sections = (
     <>
-      {current?.id === 'overview' && <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />}
-      {current?.id === 'users' && <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />}
+      {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
+      {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
       {current?.id === 'staff' && <StaffAccessSection />}
       {current?.id === 'site' && (
         <div className="space-y-6">
@@ -182,7 +185,7 @@ export default function AdminPage() {
       {current?.id === 'sources' && <SourcesSection />}
       {current?.id === 'authored' && <AuthoredSection />}
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
-      {current?.id === 'moderation' && <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />}
+      {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && <SystemSection me={me} />}
       {current?.id === 'audit' && <AuditSection me={me} />}
       {levelOf('users') !== 'none' && <UserDrawer username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />}

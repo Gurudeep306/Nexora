@@ -10,17 +10,19 @@ const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) 
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
+import { BookmarksRoute, SavedRoute } from '@/pages/saved/SavedRoute'
 import { SiteGate } from '@/components/site/SiteGate'
 import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
-import { useQuickChat } from '@/components/social/chat/quick'
+import { quickChat, useQuickChat } from '@/components/social/chat/quick'
 import { createScrollKeyer } from '@/lib/scrollKeys'
 import { useInk } from '@/lib/ink'
 import { RouteFocus } from '@/components/shell/RouteFocus'
 import { PageTitle } from '@/components/shell/PageTitle'
 import { bindUndoNavigation } from '@/lib/undo'
 import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
+import { useSite } from '@/context/SiteContext'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -87,7 +89,6 @@ const ExplorePage = lazy(pageLoaders.ExplorePage)
 const SocialPostPage = lazy(pageLoaders.SocialPostPage)
 const SocialTagPage = lazy(pageLoaders.SocialTagPage)
 const SubmissionsPage = lazy(pageLoaders.SubmissionsPage)
-const BookmarksPage = lazy(pageLoaders.BookmarksPage)
 const InboxPage = lazy(pageLoaders.InboxPage)
 const ProfilePage = lazy(pageLoaders.ProfilePage)
 const SettingsPage = lazy(pageLoaders.SettingsPage)
@@ -100,6 +101,7 @@ const KitPage = lazy(pageLoaders.KitPage)
 // The call bar and the quick chat load only once there is a call or the chat is opened.
 const OngoingCall = lazy(() => import('@/components/live/OngoingCall').then((m) => ({ default: m.OngoingCall })))
 const QuickChat = lazy(() => import('@/components/social/chat/QuickChat').then((m) => ({ default: m.QuickChat })))
+const QuickChatInk = lazy(() => import('@/components/social/chat/QuickChatInk').then((m) => ({ default: m.QuickChatInk })))
 function CallGate() {
   const call = useActiveCall()
   return call ? (
@@ -111,16 +113,46 @@ function CallGate() {
 let quickChatUsed = false
 function QuickChatGate() {
   const { open } = useQuickChat()
+  const ink = useInk()
+  // ⌘⇧M / Ctrl+Shift+M opens or closes the quick chat from anywhere (Ink, 05 §9).
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'm') {
+        e.preventDefault()
+        quickChat.toggle()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink])
   // Once opened it stays mounted, so it can animate closed and keep its place.
   if (open) quickChatUsed = true
   return quickChatUsed ? (
-    <Suspense fallback={null}>
-      <QuickChat />
-    </Suspense>
+    <Suspense fallback={null}>{ink ? <QuickChatInk /> : <QuickChat />}</Suspense>
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
-const MotionLab = import.meta.env.DEV ? lazy(() => import('@/pages/motion/MotionLab')) : null
+const MotionLab = lazy(() => import('@/pages/motion/MotionLab'))
+
+/**
+ * /motion-lab: the Nexora Motion gallery. Open in development; on the live
+ * site for staff only (owner, 2026-12-17, OWNER-REVIEW #42), so the owner can
+ * review figures on a phone. Everyone else is told plainly, and the chunk is
+ * never downloaded.
+ */
+function MotionLabRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (import.meta.env.DEV) return <MotionLab />
+  if (loading && !status) return null
+  if (!isStaff)
+    return (
+      <main className="grid min-h-screen place-items-center p-6 text-center">
+        <p>This page is for staff.</p>
+      </main>
+    )
+  return <MotionLab />
+}
 
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
@@ -319,7 +351,7 @@ const router = createBrowserRouter(
       <Route path="/" element={<LandingPage />} />
       <Route path="/download" element={<DownloadRoute />} />
       {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
-      {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
+      <Route path="/motion-lab" element={<MotionLabRoute />} />
       <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
       <Route element={<AppOrGuest />}>
         <Route path="/hub" element={<HubPage />} />
@@ -349,6 +381,7 @@ const router = createBrowserRouter(
         <Route path="/courses/:subject/:lesson" element={<NotesLessonPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/achievements" element={<AchievementsPage />} />
+        <Route path="/milestones" element={<AchievementsPage />} />
         {/* AI Lab was retired; AI courses live under Learn. Keep old links working. */}
         <Route path="/ailab/*" element={<Navigate to="/courses" replace />} />
         <Route path="/learn" element={<LearnMoved />} />
@@ -397,7 +430,8 @@ const router = createBrowserRouter(
         <Route path="/social/post/:id" element={<SocialPostPage />} />
         <Route path="/social/tag/:tag" element={<SocialTagPage />} />
         <Route path="/submissions" element={<SubmissionsPage />} />
-        <Route path="/bookmarks" element={<BookmarksPage />} />
+        <Route path="/bookmarks" element={<BookmarksRoute />} />
+        <Route path="/saved" element={<SavedRoute />} />
         <Route path="/inbox" element={<InboxPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/profile/:username" element={<ProfilePage />} />

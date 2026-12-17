@@ -22,10 +22,10 @@ import type { LearnState } from './logic'
 export interface IndexRowProps {
   /** "1.4", "12" — shown in tabular figures. */
   n?: string
-  title: string
+  title: ReactNode
   to?: string
   /** One line under the title (at most two lines are shown). */
-  line?: string
+  line?: ReactNode
   /** Right-hand facts: "22 min · 5 checks". */
   facts?: ReactNode
   state?: LearnState
@@ -46,6 +46,8 @@ export interface IndexRowProps {
   /** Rows that are buttons (open the mic, the AI panel) instead of links. */
   onSelect?: () => void
   className?: string
+  /** The row's anchor id ("#t-<topic>" links land on it). */
+  id?: string
 }
 
 const INTENT_MS = 200
@@ -66,6 +68,7 @@ export function IndexRow({
   variant = 'ui',
   onSelect,
   className,
+  id,
 }: IndexRowProps) {
   const factsId = useId()
   const navigate = useNavigate()
@@ -155,7 +158,7 @@ export function IndexRow({
   }
 
   return (
-    <li className={cn('lk-row', className)} data-state={state} data-muted={muted || undefined} data-variant={variant}>
+    <li id={id} className={cn('lk-row', className)} data-state={state} data-muted={muted || undefined} data-variant={variant}>
       {target}
     </li>
   )

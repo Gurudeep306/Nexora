@@ -28,7 +28,7 @@
 
 /* The nav: the page header's tabs, flush under the section row. */
 :root[data-ui='ink'] .gfi-nav { margin-block-start: 0; }
-:root[data-ui='ink'] .gfi-count-in { color: var(--text-3); }
+:root[data-ui='ink'] .gfi-count-in { margin-inline-start: 0.35em; color: var(--text-3); }
 :root[data-ui='ink'] .ph-tab[aria-current='page'] .gfi-count-in { color: var(--text-2); }
 
 /* The exam card and the paper menu. */
@@ -77,3 +77,4 @@
   }
   :root[data-ui='ink'] .gfi-nav { padding-inline-end: var(--s4); }
 }
+:root[data-ui='ink'] .gfi-actionbar :is(a, button) { min-inline-size: 0; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

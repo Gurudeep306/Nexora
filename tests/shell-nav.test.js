@@ -38,7 +38,7 @@ test('the eight areas, in order, with the plan’s addresses and keys', async ()
       ['community', '/social', 'm', 'People'],
       ['live', '/live', 'l', 'People'],
       ['progress', '/analytics', 'y', 'You'],
-      ['saved', '/bookmarks', 'b', 'You'],
+      ['saved', '/saved', 'b', 'You'],
     ],
   );
   for (const a of AREAS) {
@@ -89,6 +89,7 @@ test('the places light the right area', async () => {
     ['/live', '', 'live'],
     ['/live/abc-def', '', null],
     ['/bookmarks', '', 'saved'],
+    ['/saved', '?tab=posts', 'saved'],
     ['/explore', '', 'explore'],
     ['/admin', '', 'staff:admin'],
     ['/kit', '', 'staff:kit'],
@@ -148,6 +149,8 @@ test('crumbs: examples, page crumbs, and titles', async () => {
   assert.deepEqual(labels(crumbs('/courses/dsa/graphs/bfs')), ['Courses', 'DSA', 'Graphs', 'BFS']);
   assert.deepEqual(labels(crumbs('/courses', '?view=ranks')), ['Progress', 'Ranks']);
   assert.deepEqual(labels(crumbs('/social', '?tab=messages')), ['Community', 'Messages']);
+  assert.deepEqual(labels(crumbs('/social', '?tab=feed')), ['Community', 'Feed']);
+  assert.deepEqual(labels(crumbs('/social', '?tab=rooms')), ['Community', 'Rooms']);
   assert.deepEqual(labels(crumbs('/theme')), ['Settings', 'Appearance']);
   assert.deepEqual(labels(crumbs('/nowhere')), ['Page not found']);
   // A page names itself.
