@@ -84,3 +84,6 @@ docs/voice/tests/asr/results/
 
 # Engineering lesson runner output in CI (pictures, diffs, report.json)
 /e2e-out/
+
+# Picture rigs write here; approved pictures live under tests/
+/out/
