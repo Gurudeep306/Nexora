@@ -14,5 +14,6 @@ export { CheckQuestion, type CheckQuestionProps, type CheckOption } from './Chec
 export { CoachPopover, type CoachStep } from './CoachPopover'
 export { HoverPreview, type PreviewFacts } from './HoverPreview'
 export { TimeLeft } from './TimeLeft'
+export { LevelMeter } from './LevelMeter'
 export { coachDone, cycleTimeLeft, readingPace, recordSession, restartCoach, setAllFolds } from './store'
 export * from './logic'
