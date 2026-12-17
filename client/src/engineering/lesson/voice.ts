@@ -32,7 +32,7 @@ export const STAGE_VOICE: readonly (StageVoiceSpec & { id: StageVoiceId })[] = [
     id: 'eng.stage.view',
     title: 'eng.ui.voice.view',
     risk: 'safe',
-    args: { view: ['browser|the browser|ब्राउज़र', 'wire|network|the wire', 'server|the server|सर्वर', 'code|the code|कोड'] },
+    args: { view: ['browser|the browser|ब्राउज़र', 'wire|network|the wire', 'server|the server|सर्वर', 'code|the code|कोड', 'machine|the machine|मशीन', 'bytes|the bytes|बाइट्स'] },
     say: { en: ['show the {view}', 'show {view}', 'open the {view}', '{view} view'], hi: ['{view} dikhao', '{view} kholo'] },
   },
 ]

@@ -208,6 +208,11 @@ export function Thread({
       if (message.conversationId !== convId) return
       setMessages((ms) => ms.map((m) => (m.id === message.id ? message : m)))
     }
+    // Unsent within the sender's window: gone, as if never sent.
+    const onUnsend = (p: { conversationId: number; id: number }) => {
+      if (p.conversationId !== convId) return
+      setMessages((ms) => ms.filter((m) => m.id !== p.id))
+    }
     const onReaction = (p: { conversationId: number; messageId: number; reactions: Record<string, string[]> }) => {
       if (p.conversationId !== convId) return
       setMessages((ms) => ms.map((m) => (m.id === p.messageId ? { ...m, reactions: p.reactions } : m)))
@@ -233,6 +238,7 @@ export function Thread({
     const onConnect = () => void loadNewer().catch(() => {})
     socket.on('chat:message', onMessage)
     socket.on('chat:update', onUpdate)
+    socket.on('chat:unsend', onUnsend)
     socket.on('chat:reaction', onReaction)
     socket.on('chat:read', onRead)
     socket.on('chat:typing', onTyping)
@@ -241,6 +247,7 @@ export function Thread({
     return () => {
       socket.off('chat:message', onMessage)
       socket.off('chat:update', onUpdate)
+      socket.off('chat:unsend', onUnsend)
       socket.off('chat:reaction', onReaction)
       socket.off('chat:read', onRead)
       socket.off('chat:typing', onTyping)

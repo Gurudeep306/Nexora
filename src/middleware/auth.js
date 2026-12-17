@@ -35,7 +35,12 @@ function persistSessionUser(req, user) {
 function regenerateSession(req) {
   return new Promise((resolve, reject) => {
     if (typeof req.session?.regenerate !== 'function') return resolve();
-    req.session.regenerate((err) => (err ? reject(err) : resolve()));
+    req.session.regenerate((err) => {
+      if (err) return reject(err);
+      // When this sign-in happened: deleting the account asks for a recent one.
+      req.session.signedInAt = Date.now();
+      resolve();
+    });
   });
 }
 

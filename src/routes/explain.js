@@ -672,4 +672,4 @@ function createExplainRouter() {
   return router;
 }
 
-module.exports = { createExplainRouter, targetInfo, checkChapters, CHAPTER_MIN_MS, CHAPTER_SEGMENTS_MIN };
+module.exports = { createExplainRouter, targetInfo, fileOf, posterOf, checkChapters, CHAPTER_MIN_MS, CHAPTER_SEGMENTS_MIN };

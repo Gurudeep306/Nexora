@@ -95,6 +95,9 @@ function init() {
       who TEXT NOT NULL DEFAULT 'everyone'
     )`);
     await run("CREATE TABLE IF NOT EXISTS chat_meta (k TEXT PRIMARY KEY, v TEXT)");
+    // Archive is each member's own; the unsend window is each member's setting.
+    await run("ALTER TABLE chat_members ADD COLUMN archived INTEGER NOT NULL DEFAULT 0").catch(() => {});
+    await run("ALTER TABLE chat_settings ADD COLUMN unsend_s INTEGER NOT NULL DEFAULT 10").catch(() => {});
     await migrateLegacy();
   })().catch((e) => {
     ready = null;
@@ -138,15 +141,27 @@ async function blocked(a, b) {
 }
 /** Who may start a conversation with me: everyone (strangers land in Requests), people I follow, or nobody. */
 const WHO = ["everyone", "following", "nobody"];
+/** How long after sending a message can still be unsent, in seconds (docs/redesign/05 §8). */
+const UNSEND_CHOICES = [5, 10, 20, 30];
+const UNSEND_DEFAULT = 10;
+const UNSEND_GRACE_MS = 3000; // the tap travels; a message unsent at 10.0 s on screen arrives a little later
+
 async function settingsFor(u) {
-  const row = await get("SELECT who FROM chat_settings WHERE username=?", [u]);
-  return { who: WHO.includes(row?.who) ? row.who : "everyone" };
-}
-async function setSettings(u, { who }) {
   await init();
-  if (!WHO.includes(who)) fail(400, "Choose everyone, people you follow, or nobody");
-  await run("INSERT INTO chat_settings(username, who) VALUES(?,?) ON CONFLICT(username) DO UPDATE SET who=excluded.who", [u, who]);
-  return { who };
+  const row = await get("SELECT who, unsend_s FROM chat_settings WHERE username=?", [u]);
+  return { who: WHO.includes(row?.who) ? row.who : "everyone", unsendSeconds: UNSEND_CHOICES.includes(row?.unsend_s) ? row.unsend_s : UNSEND_DEFAULT };
+}
+async function setSettings(u, { who, unsendSeconds }) {
+  await init();
+  const cur = await settingsFor(u);
+  const next = { who: who === undefined || who === "" ? cur.who : who, unsendSeconds: unsendSeconds === undefined ? cur.unsendSeconds : Number(unsendSeconds) };
+  if (!WHO.includes(next.who)) fail(400, "Choose everyone, people you follow, or nobody");
+  if (!UNSEND_CHOICES.includes(next.unsendSeconds)) fail(400, "Choose 5, 10, 20 or 30 seconds");
+  await run(
+    "INSERT INTO chat_settings(username, who, unsend_s) VALUES(?,?,?) ON CONFLICT(username) DO UPDATE SET who=excluded.who, unsend_s=excluded.unsend_s",
+    [u, next.who, next.unsendSeconds],
+  );
+  return next;
 }
 async function knows(a, b) {
   // a follows b, or they are friends.
@@ -369,7 +384,7 @@ async function people(names) {
 async function listFor(me) {
   await init();
   const convs = await all(
-    `SELECT c.id, c.kind, c.title, c.description, c.created_by, c.last_message_at, m.role, m.last_read_id, m.muted, m.accepted FROM chat_members m
+    `SELECT c.id, c.kind, c.title, c.description, c.created_by, c.last_message_at, m.role, m.last_read_id, m.muted, m.accepted, m.archived FROM chat_members m
      JOIN chat_conversations c ON c.id = m.conversation_id WHERE m.username=? ORDER BY c.last_message_at DESC, c.id DESC LIMIT 200`,
     [me],
   );
@@ -399,6 +414,7 @@ async function listFor(me) {
       role: c.role,
       lastReadId: c.last_read_id,
       muted: !!c.muted,
+      archived: !!c.archived,
       request: !c.accepted,
       description: c.description || "",
       lastMessageAt: c.last_message_at,
@@ -648,6 +664,98 @@ async function remove(me, id) {
     ["DELETE FROM chat_reactions WHERE message_id=?", [msg.id]],
   ]);
   return (await hydrate([await get("SELECT * FROM chat_messages WHERE id=?", [msg.id])]))[0];
+}
+
+/**
+ * Unsend: your own message, within your unsend window, is taken back as if it
+ * was never sent (no "message deleted" left behind). After the window, delete.
+ */
+async function unsend(me, id) {
+  const { msg } = await messageFor(me, id);
+  if (msg.username !== me || msg.kind === "system") fail(403, "You can only unsend your own messages");
+  const { unsendSeconds } = await settingsFor(me);
+  if (Date.now() - Date.parse(msg.created_at) > unsendSeconds * 1000 + UNSEND_GRACE_MS) fail(409, "Too late to unsend; delete it instead");
+  await runBatch([
+    ["DELETE FROM chat_reactions WHERE message_id=?", [msg.id]],
+    ["DELETE FROM chat_poll_votes WHERE message_id=?", [msg.id]],
+    ["DELETE FROM chat_saved WHERE message_id=?", [msg.id]],
+    ["DELETE FROM chat_messages WHERE id=?", [msg.id]],
+  ]);
+  // The list's time goes back to the newest message still there.
+  const last = await get("SELECT MAX(created_at) AS at FROM chat_messages WHERE conversation_id=?", [msg.conversation_id]);
+  const conv = await get("SELECT created_at FROM chat_conversations WHERE id=?", [msg.conversation_id]);
+  await run("UPDATE chat_conversations SET last_message_at=? WHERE id=?", [last?.at || conv.created_at, msg.conversation_id]);
+  return { id: msg.id, conversationId: msg.conversation_id };
+}
+
+/** Archive or bring back a conversation, for you only. */
+async function archive(me, convId, on) {
+  const m = await membership(convId, me);
+  await run("UPDATE chat_members SET archived=? WHERE conversation_id=? AND username=?", [on ? 1 : 0, m.id, me]);
+  return !!on;
+}
+
+/* ── shared in a conversation: media, files, links, code, problems ── */
+
+const SHARED_KINDS = ["media", "files", "links", "code", "problems"];
+const SHARED_PAGE = 30;
+const LINK_RE = /\bhttps?:\/\/[^\s<>()"']+[^\s<>()"'.,;:!?]/g;
+const FENCE_RE = /```([\w+#-]*)\n?([\s\S]*?)```/g;
+const PROBLEM_CARDS = new Set(["problem", "gate", "invite", "contest"]);
+
+/** What one message holds of a kind (a message can hold several links or code blocks). */
+function sharedOf(kind, r) {
+  const att = parse(r.attachment);
+  const share = parse(r.share);
+  const base = { messageId: r.id, username: r.username, createdAt: r.created_at };
+  if (kind === "media") return att?.kind === "image" ? [{ ...base, attachment: att }] : [];
+  if (kind === "files") return att && att.kind !== "image" ? [{ ...base, attachment: att }] : [];
+  if (kind === "links") return [...new Set(String(r.body || "").match(LINK_RE) || [])].map((url) => ({ ...base, url }));
+  if (kind === "code") {
+    const out = [];
+    for (const m of String(r.body || "").matchAll(FENCE_RE)) if (m[2].trim()) out.push({ ...base, language: m[1] || null, lines: m[2].replace(/\n$/, "").split("\n").length, preview: m[2].trim().split("\n").slice(0, 3).join("\n").slice(0, 240) });
+    if (share?.type === "submission") out.push({ ...base, share }); // locked per viewer in shared()
+    return out;
+  }
+  if (kind === "problems") return share && PROBLEM_CARDS.has(share.type) ? [{ ...base, share }] : [];
+  return [];
+}
+
+/**
+ * Everything of one kind shared in a conversation, newest first, a page at a
+ * time (`before` is a message id). Deleted messages are left out.
+ */
+async function shared(me, convId, kind, before) {
+  const m = await membership(convId, me);
+  if (!SHARED_KINDS.includes(kind)) fail(400, `Choose ${SHARED_KINDS.join(", ")}`);
+  const where = {
+    media: "attachment LIKE '%\"kind\":\"image\"%'",
+    files: "attachment IS NOT NULL AND attachment NOT LIKE '%\"kind\":\"image\"%'",
+    links: "(body LIKE '%http://%' OR body LIKE '%https://%')",
+    code: "(body LIKE '%```%' OR share LIKE '%\"type\":\"submission\"%')",
+    problems: "share IS NOT NULL",
+  }[kind];
+  const items = [];
+  let cursor = Number(before) || 0;
+  let more = true;
+  // Read in pages until a page of items is filled (a message can match the filter and hold none).
+  for (let round = 0; round < 10 && items.length < SHARED_PAGE && more; round++) {
+    const rows = await all(
+      `SELECT * FROM chat_messages WHERE conversation_id=? AND deleted=0 AND kind<>'system' AND ${where} ${cursor ? "AND id<?" : ""} ORDER BY id DESC LIMIT 100`,
+      cursor ? [m.id, cursor] : [m.id],
+    );
+    more = rows.length === 100;
+    for (const r of rows) {
+      items.push(...sharedOf(kind, r));
+      cursor = r.id;
+      if (items.length >= SHARED_PAGE) {
+        more = true;
+        break;
+      }
+    }
+  }
+  // Shared code stays hidden until the viewer has solved that problem, as in the chat itself.
+  return { kind, items: await viewMany(me, items), next: more && items.length ? String(cursor) : null };
 }
 
 // One emoji (with skin tones and joiners): no letters, digits or markup.
@@ -915,6 +1023,10 @@ async function conversationInfo(convId) {
 }
 
 module.exports = {
+  unsend,
+  archive,
+  shared,
+  SHARED_KINDS,
   listMembersState,
   conversationInfo,
   viewMany,

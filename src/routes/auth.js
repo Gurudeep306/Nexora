@@ -5,11 +5,12 @@ const { persistUpload } = require("../upload-store");
 const { isSetAvatar, normalizeAvatar } = require("../avatar-set");
 const { regenerateSession, sanitizeSessionUser } = require("../middleware/auth");
 const { renameUserEverywhere } = require("../user-rename");
-const { isOwnerName, mayEnterPrivateSite } = require("../authz/permissions");
+const { isOwnerName } = require("../authz/permissions");
 const { getSettings, privateModeActive } = require("../authz/site-settings");
-const { banPayload, loadUserAccess, privatePayload } = require("../authz/access");
+const { banPayload } = require("../authz/access");
 const { createResetToken, findResetToken, consumeResetToken, SELF_TTL } = require("../password-reset");
 const { passwordProblem } = require("../pwned");
+const { finishSignIn } = require("../auth-signin");
 const { emailConfigured, sendEmail, resetEmail } = require("../email");
 const { deployConfig } = require("../deploy-config");
 
@@ -312,24 +313,8 @@ function createAuthRouter(deps) {
       // Banned / suspended accounts, and everyone without access while the
       // site is private, are turned away after the password check (so the
       // answer reveals nothing to someone who doesn't know the password).
-      const access = await loadUserAccess(user.username);
-      if (access?.ban) return res.status(403).json(banPayload(access.ban));
-      const site = await getSettings();
-      if (privateModeActive(site) && !mayEnterPrivateSite(access)) {
-        return res.status(403).json(privatePayload(site));
-      }
-
-      // Lazy migration: accounts from before the avatar set still hold an old
-      // generated/preset value; store their default set avatar on sign-in.
-      if (!isSetAvatar(user.avatar)) {
-        user.avatar = normalizeAvatar(user.avatar, user.username);
-        await run("UPDATE users SET avatar=? WHERE username=?", [user.avatar, user.username]).catch(() => {});
-      }
-
-      // New session id on sign-in (prevents session fixation).
-      await regenerateSession(req);
-      persistSessionUser(req, user);
-      res.json({ ok: true, user: sanitizeSessionUser(user) });
+      // The same final steps as a passkey sign-in (src/auth-signin.js).
+      await finishSignIn(req, res, user, { run, persistSessionUser });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }

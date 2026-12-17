@@ -284,7 +284,7 @@ export const Particles: React.FC<ParticlesProps> = ({
   })
 
   return (
-    <div
+    <div data-ink-fx=""
       className={cn("pointer-events-none", className)}
       ref={canvasContainerRef}
       aria-hidden="true"

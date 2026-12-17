@@ -1297,6 +1297,11 @@ async function initSocialTables() {
       PRIMARY KEY (tag, post_id)
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_social_hashtags_time ON social_hashtags(created_at)"],
+    // Topics a member follows: their posts join the Following feed (05 §5).
+    [`CREATE TABLE IF NOT EXISTS social_tag_follows (
+      username TEXT NOT NULL, tag TEXT NOT NULL, created_at INTEGER NOT NULL,
+      PRIMARY KEY (username, tag)
+    )`],
     [`CREATE TABLE IF NOT EXISTS social_follows (
       follower TEXT NOT NULL, followee TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'accepted', created_at INTEGER NOT NULL,
       PRIMARY KEY (follower, followee)
@@ -1396,6 +1401,21 @@ async function initAdminTables() {
       used_at INTEGER
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(username)"],
+    // Passkeys (src/routes/passkeys.js): WebAuthn credentials. Only the public key is kept.
+    [`CREATE TABLE IF NOT EXISTS passkeys (
+      id TEXT PRIMARY KEY,
+      username TEXT NOT NULL,
+      public_key BLOB NOT NULL,
+      counter INTEGER NOT NULL DEFAULT 0,
+      transports TEXT,
+      aaguid TEXT,
+      device_type TEXT,
+      backed_up INTEGER NOT NULL DEFAULT 0,
+      name TEXT,
+      created_at INTEGER NOT NULL,
+      last_used_at INTEGER
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_passkeys_user ON passkeys(username)"],
     [`CREATE TABLE IF NOT EXISTS site_settings (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL,
