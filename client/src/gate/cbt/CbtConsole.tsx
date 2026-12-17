@@ -27,7 +27,7 @@ import type { GateQuestion } from '../types'
  * without saving discards the change. Grading is the caller's job (onSubmit).
  */
 
-import { STATUS_LABEL, cbtOptions, clearCbtSaved, formatHms, hasValue, loadSaved, type CbtResponse, type CbtSection, type QuestionStatus, type Saved } from './cbtCore'
+import { STATUS_LABEL, SUBMIT_COLUMNS, cbtOptions, countStatuses, clearCbtSaved, formatHms, hasValue, loadSaved, type CbtResponse, type CbtSection, type QuestionStatus, type Saved } from './cbtCore'
 
 export type { CbtResponse, CbtSection, QuestionStatus } from './cbtCore'
 
@@ -331,11 +331,7 @@ export function CbtConsole({
   }, [timeUp, running, isSubmitting])
 
   /* ── Counts ── */
-  const countsFor = (qs: GateQuestion[]) => {
-    const c: Record<QuestionStatus, number> = { answered: 0, 'not-answered': 0, 'not-visited': 0, 'marked-for-review': 0, 'answered-marked': 0 }
-    qs.forEach((q) => c[statusMap[q.id] || 'not-visited']++)
-    return c
-  }
+  const countsFor = (qs: GateQuestion[]) => countStatuses(qs.map((q) => q.id), statusMap)
   const counts = countsFor(questions)
   const bySection = useMemo(() => {
     const m = new Map<string, GateQuestion[]>()
@@ -708,10 +704,11 @@ export function CbtConsole({
               <thead>
                 <tr className="text-left text-[11.5px] text-text-muted">
                   <th className="py-1.5 pr-2 font-medium">Section</th>
-                  <th className="px-1 py-1.5 text-center font-medium">Answered</th>
-                  <th className="px-1 py-1.5 text-center font-medium">Not answered</th>
-                  <th className="px-1 py-1.5 text-center font-medium">Review</th>
-                  <th className="px-1 py-1.5 text-center font-medium">Not visited</th>
+                  {SUBMIT_COLUMNS.map((col) => (
+                    <th key={col.status} className="px-1 py-1.5 text-center font-medium">
+                      {col.label}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="font-mono">
@@ -720,16 +717,18 @@ export function CbtConsole({
                   return (
                     <tr key={sec.id} className="border-t border-border">
                       <td className="py-2 pr-2 font-sans">{sec.title}</td>
-                      <td className="text-center text-state-success">{c.answered + c['answered-marked']}</td>
-                      <td className="text-center text-state-error">{c['not-answered']}</td>
-                      <td className="text-center text-state-info">{c['marked-for-review'] + c['answered-marked']}</td>
-                      <td className="text-center text-text-muted">{c['not-visited']}</td>
+                      {SUBMIT_COLUMNS.map((col) => (
+                        <td key={col.status} className="text-center">
+                          {c[col.status]}
+                        </td>
+                      ))}
                     </tr>
                   )
                 })}
               </tbody>
             </table>
           </div>
+          <p className="text-[12.5px] text-text-muted">Questions answered and marked for review are evaluated.</p>
           {hasValue(draft) && currentQuestion && !hasValue(responses[currentQuestion.id]) && (
             <p className="rounded-lg border border-state-warning/40 bg-state-warning/10 px-3 py-2 text-[12.5px] text-text-primary">The response on question {qNo} isn’t saved yet and won’t be evaluated.</p>
           )}

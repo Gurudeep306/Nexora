@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import '@/components/landing/landing.css'
 import '@/components/landing/home.css'
+import { cseItLine, cseItShort, daLine, gateQuestions, lessons, lessonsChapters, subjects } from '@/lib/siteCounts'
 
 /*
  * The public landing page (owner's brief, 2026-12: simple, premium, true).
@@ -27,9 +28,9 @@ import '@/components/landing/home.css'
  * captured from the running site with scripts/landing/capture.cjs). Nothing
  * moves on this page.
  *
- * Every word and number is true to the site: 3,987 GATE questions from 54
- * papers (1991-2026, src/gate/questions.json), 69 subject maps
- * (content/nexus), a judge in 30+ languages. No testimonials or logos of
+ * Every word and number is true to the site: the counts come from
+ * lib/siteCounts (written by scripts/site/counts.mjs from the question bank,
+ * the Courses tree and the judge), each naming its scope. No testimonials or logos of
  * partners until real ones exist.
  */
 
@@ -57,7 +58,7 @@ const POINTS: { icon: ReactNode; lead: string; text: string }[] = [
 const FAQ: { q: string; a: string }[] = [
   { q: 'Is NexoraGuru free?', a: 'Yes. Lessons, problems, the judge and the GATE papers cost nothing, and signing up needs no card.' },
   { q: 'Who is it for?', a: 'Anyone learning computer science in India: first-years meeting pointers for the first time, final-years preparing for placements, GATE aspirants, and contest regulars who want to understand what they already use.' },
-  { q: 'How much of GATE CSE is here?', a: '3,987 questions from 54 papers, 1991 to 2026, each with a checked solution and its figures, plus notes, practice, timed tests and spaced review.' },
+  { q: 'How much of GATE CSE is here?', a: `${cseItLine}, each with a checked solution and its figures, plus notes, practice, timed tests and spaced review. GATE DA has ${daLine} too.` },
   { q: 'Which languages can I code in?', a: 'The judge runs more than 30. Course solutions come in C++, Java, Python, JavaScript and C.' },
   { q: 'Does it work on a phone?', a: 'Yes. Nothing to install; everything runs in the browser. Lessons, practice and GATE work on a phone. Longer code is kinder on a laptop.' },
 ]
@@ -268,7 +269,7 @@ const TOUR: { id: string; kicker: string; title: string; text: string; points: s
     kicker: 'GATE CSE',
     title: 'Every past paper, every answer checked',
     text: 'Practise real questions by subject and topic, see the official key, and read a solution that shows the working.',
-    points: ['3,987 questions from 54 papers, 1991 to 2026', 'Timed tests in an exam-style console', 'Missed questions come back for review'],
+    points: [cseItShort, 'Timed tests in an exam-style console', 'Missed questions come back for review'],
     shot: 'gate',
     url: 'nexoraguru.in/gate/practice',
     alt: 'GATE practice: a 2023 question on CPU scheduling and starvation, with the three correct options marked and the solution below.',
@@ -279,7 +280,7 @@ const TOUR: { id: string; kicker: string; title: string; text: string; points: s
     kicker: 'Courses',
     title: 'One map of the whole subject',
     text: 'Every subject, chapter and lesson on one map, linked by what each needs first. Nothing is locked; your progress lights it up.',
-    points: ['1,394 lessons in 331 chapters', 'Written lessons with checks you answer as you read', 'Pick up where you stopped, on any device'],
+    points: [lessonsChapters, 'Written lessons with checks you answer as you read', 'Pick up where you stopped, on any device'],
     shot: 'map',
     url: 'nexoraguru.in/courses',
     alt: 'The Courses map: subjects such as Data Structures, Discrete Mathematics and Linear Algebra, joined by arrows to what they need first.',
@@ -346,8 +347,8 @@ function Tour() {
 
 function Stats() {
   const items = [
-    ['3,987', 'past GATE questions, each with a checked solution'],
-    ['1,394', 'lessons across 65 subjects'],
+    [gateQuestions, 'past GATE questions (CSE, IT and DA), each with a checked solution'],
+    [lessons, `lessons across ${subjects}`],
     ['30+', 'languages on the judge'],
   ]
   return (
