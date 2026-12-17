@@ -356,6 +356,7 @@ const router = createBrowserRouter(
         <Route path="/courses/:subject/:lesson" element={<NotesLessonPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/achievements" element={<AchievementsPage />} />
+        <Route path="/milestones" element={<AchievementsPage />} />
         {/* AI Lab was retired; AI courses live under Learn. Keep old links working. */}
         <Route path="/ailab/*" element={<Navigate to="/courses" replace />} />
         <Route path="/learn" element={<LearnMoved />} />

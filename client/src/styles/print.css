@@ -1,0 +1,26 @@
+/*
+  Print under Nexora Ink (docs/redesign/06 D4): a page prints like a page from
+  a book. ink.css already swaps to the light palette and ink-shell.css hides
+  the sidebar and the top bar; this adds the page box, page numbers, the
+  phone bars and side panels, breaks, outside links and the footer line
+  (components/shell/PrintFooter.tsx). Not yet: the reader's "Print" item and
+  animations printing their current frame (the reader, phase 7).
+*/
+@media print {
+  @page {
+    margin: 18mm 16mm;
+    @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Inter, sans-serif; color: #636870; }
+  }
+  :root[data-ui='ink'] { color-scheme: light; }
+  :root[data-ui='ink'] :is(html, body) { background: #fff !important; color: #151922 !important; }
+  :root[data-ui='ink'] :is(.ink-tabbar, .tb-phone, [data-slot='sheet-content'], .rp, .rp-sheet, .rp-resize, .no-print, [data-sonner-toaster]) { display: none !important; }
+  :root[data-ui='ink'] .ink-main { padding: 0 !important; overflow: visible !important; }
+  :root[data-ui='ink'] :is(h1, h2, h3, h4) { break-after: avoid; page-break-after: avoid; }
+  :root[data-ui='ink'] :is(figure, table, pre, [data-slot='callout'], img, svg) { break-inside: avoid; page-break-inside: avoid; }
+  :root[data-ui='ink'] :is(pre, figure, [data-slot='code-block-pre']) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  /* A link to another site prints its address; links within NexoraGuru don't. */
+  :root[data-ui='ink'] main a[href^='http']:not([href*='nexoraguru.in'])::after { content: ' (' attr(href) ')'; font-size: 9pt; color: #494d56; overflow-wrap: anywhere; }
+  :root[data-ui='ink'] .print-only { display: block !important; }
+}
+:root[data-ui='ink'] .print-only { display: none; }
+:root[data-ui='ink'] .print-foot { margin-top: 12mm; padding-top: 3mm; border-top: 0.5pt solid #e0e1e4; font: 9pt Inter, sans-serif; color: #636870; }

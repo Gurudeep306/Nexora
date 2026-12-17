@@ -41,11 +41,12 @@ test('the page offers the bulk bar and x selects; the bar clears on Esc', () => 
   assert.match(css, /prefers-reduced-motion/)
 })
 
-test('Explore lists the Inbox at its real address', async () => {
-  const { FEATURE_GROUPS } = await import(src('pages/explore/features.ts'))
-  const all = FEATURE_GROUPS.flatMap((g) => g.items)
-  const inbox = all.find((f) => f.id === 'inbox')
+test('Explore lists the Inbox at its real address', () => {
+  // Read as text: features.ts imports through the client's '@/' alias.
+  const text = require('node:fs').readFileSync(src('pages/explore/features.ts'), 'utf8')
+  const inbox = /\{ id: 'inbox',[^\n]*\}/.exec(text)
   assert.ok(inbox, 'listed')
-  assert.equal(inbox.to, '/inbox')
-  assert.equal(new Set(all.map((f) => f.id)).size, all.length, 'ids stay unique')
+  assert.match(inbox[0], /to: '\/inbox'/)
+  const ids = [...text.matchAll(/\{ id: '([^']+)', name:/g)].map((m) => m[1])
+  assert.equal(new Set(ids).size, ids.length, 'ids stay unique')
 })
