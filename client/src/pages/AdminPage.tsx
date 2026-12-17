@@ -15,6 +15,7 @@ import { OverviewSection } from '@/components/admin/OverviewSection'
 import { UsersSection } from '@/components/admin/UsersSection'
 import { UserDrawer } from '@/components/admin/UserDrawer'
 import { AnnouncementsPanel, SiteSettingsPanel } from '@/components/admin/SiteSection'
+import { AnnouncementsInk } from '@/components/admin/console/ink/AnnouncementsInk'
 import { ModerationSection } from '@/components/admin/ModerationSection'
 import { AuditSection } from '@/components/admin/AuditSection'
 import { SourcesSection } from '@/components/admin/SourcesSection'
@@ -184,7 +185,7 @@ export default function AdminPage() {
       {current?.id === 'runners' && <RunnersSection />}
       {current?.id === 'sources' && <SourcesSection />}
       {current?.id === 'authored' && <AuthoredSection />}
-      {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
+      {current?.id === 'announcements' && (ink ? <AnnouncementsInk me={me} /> : <AnnouncementsPanel me={me} />)}
       {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && <SystemSection me={me} />}
       {current?.id === 'audit' && <AuditSection me={me} />}
