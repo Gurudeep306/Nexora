@@ -4,7 +4,8 @@
   weight 600, an optional quote, and the time; on hover or focus the time
   gives way to Done, Snooze and Read. Grouped by day (Today, Yesterday,
   Earlier). Keys while the list has focus: j / k move, Enter opens (and
-  marks read), e done, h snooze, u read or unread. Rows that leave the list
+  marks read), e done, h snooze, u read or unread; on the /inbox page x selects
+  (⇧x a range) for the bulk bar. Rows that leave the list
   close the gap at once; Undo puts them back.
 */
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
@@ -52,7 +53,7 @@ export function sentence(g: NotificationGroup): { who: string; rest: string } {
   return { who: g.actors.length ? actorsText(g.actors, g.actor_count) : 'Someone', rest: meta.verb(g.actor_count > 1) }
 }
 
-function Row({ g, view, active, onTriage, onOpen, dense }: { g: NotificationGroup; view: InboxView; active: boolean; onTriage: (a: Triage, until?: number) => void; onOpen: () => void; dense: boolean }) {
+function Row({ g, view, active, onTriage, onOpen, dense, selected, onSelect }: { g: NotificationGroup; view: InboxView; active: boolean; onTriage: (a: Triage, until?: number) => void; onOpen: () => void; dense: boolean; selected?: boolean; onSelect?: (on: boolean) => void }) {
   const { who, rest } = sentence(g)
   const glyph = GLYPH[g.type]
   const quote = g.snippet ? plainSnippet(g.snippet) : ''
@@ -60,7 +61,18 @@ function Row({ g, view, active, onTriage, onOpen, dense }: { g: NotificationGrou
   const name = actor?.display_name || actor?.username || ''
   const snoozedOrDone = view === 'snoozed' || view === 'cleared'
   return (
-    <li className="ib-row" data-unread={!g.read || undefined} data-active={active || undefined} data-dense={dense || undefined}>
+    <li className="ib-row" data-unread={!g.read || undefined} data-active={active || undefined} data-dense={dense || undefined} data-selected={selected || undefined} data-selectable={onSelect ? true : undefined}>
+      {onSelect && (
+        <input
+          type="checkbox"
+          className="ib-check"
+          checked={!!selected}
+          onChange={(e) => onSelect(e.target.checked)}
+          aria-label={`Select: ${who} ${rest}`}
+          aria-keyshortcuts="X"
+          tabIndex={-1}
+        />
+      )}
       <Link to={notifLink(g)} className="ib-link" onClick={onOpen} tabIndex={active ? 0 : -1}>
         <span className="ib-dot" aria-hidden="true" />
         {glyph || !actor ? (
@@ -119,16 +131,20 @@ export function InboxList({
   dense,
   onTriage,
   onNavigate,
+  selection,
 }: {
   groups: NotificationGroup[]
   view: InboxView
   dense: boolean
   onTriage: (rows: NotificationGroup[], action: Triage, until?: number) => void
   onNavigate?: () => void
+  /** The /inbox page: x selects the row, ⇧x a range from the last one (05 §7, research 10 §3.5). */
+  selection?: { selected: ReadonlySet<number>; onSelect: (ids: number[], on: boolean) => void }
 }) {
   const navigate = useNavigate()
   const [cursor, setCursor] = useState(0)
   const listRef = useRef<HTMLDivElement>(null)
+  const anchor = useRef<number | null>(null)
   const at = Math.min(cursor, Math.max(0, groups.length - 1))
   const sections = useMemo(() => {
     const out: { label: string; rows: { g: NotificationGroup; i: number }[] }[] = []
@@ -158,7 +174,14 @@ export function InboxList({
     else if (e.key === 'e' && view !== 'cleared') onTriage([g], 'done')
     else if (e.key === 'u') onTriage([g], g.read ? 'unread' : 'read')
     else if (e.key === 'h' && view !== 'snoozed') onTriage([g], 'snooze', snoozeChoices()[2].at)
-    else if (e.key === 'Enter') {
+    else if (selection && (e.key === 'x' || e.key === 'X')) {
+      const on = !selection.selected.has(g.id)
+      if (e.shiftKey && anchor.current !== null) {
+        const [a, b] = [Math.min(anchor.current, at), Math.max(anchor.current, at)]
+        selection.onSelect(groups.slice(a, b + 1).map((x) => x.id), true)
+      } else selection.onSelect([g.id], on)
+      anchor.current = at
+    } else if (e.key === 'Enter') {
       open(g)
       navigate(notifLink(g))
     } else return
@@ -172,7 +195,24 @@ export function InboxList({
           <h3 className="ib-day">{s.label}</h3>
           <ul className="ib-rows">
             {s.rows.map(({ g, i }) => (
-              <Row key={g.id} g={g} view={view} dense={dense} active={i === at} onOpen={() => open(g)} onTriage={(a, until) => onTriage([g], a, until)} />
+              <Row
+                key={g.id}
+                g={g}
+                view={view}
+                dense={dense}
+                active={i === at}
+                onOpen={() => open(g)}
+                onTriage={(a, until) => onTriage([g], a, until)}
+                selected={selection?.selected.has(g.id)}
+                onSelect={
+                  selection
+                    ? (on) => {
+                        anchor.current = i
+                        selection.onSelect([g.id], on)
+                      }
+                    : undefined
+                }
+              />
             ))}
           </ul>
         </section>
