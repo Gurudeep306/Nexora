@@ -19,6 +19,8 @@ export type RightPanel = 'ask' | 'inbox' | 'chat'
 export interface ShellDevice {
   /** null until the person chooses: expanded on desktop, rail on tablet (§3). */
   sidebar: SidebarMode | null
+  /** The narrow state ⌘\ and [ return to from expanded (rail unless you chose hidden). */
+  sidebarNarrow: 'rail' | 'hidden'
   sidebarWidth: number
   shortcutsOpen: boolean
   staffOpen: boolean
@@ -60,6 +62,7 @@ export const ACCOUNT_SETTING = 'ui_shell'
 
 export const DEFAULT_DEVICE: ShellDevice = {
   sidebar: null,
+  sidebarNarrow: 'rail',
   sidebarWidth: SIDEBAR_DEFAULT,
   shortcutsOpen: true,
   staffOpen: true,
@@ -78,6 +81,7 @@ export function sanitizeDevice(raw: unknown): ShellDevice {
   const r = obj(raw)
   return {
     sidebar: r.sidebar === 'expanded' || r.sidebar === 'rail' || r.sidebar === 'hidden' ? r.sidebar : null,
+    sidebarNarrow: r.sidebarNarrow === 'hidden' ? 'hidden' : 'rail',
     sidebarWidth: clampInt(r.sidebarWidth, SIDEBAR_MIN, SIDEBAR_MAX, SIDEBAR_DEFAULT),
     shortcutsOpen: bool(r.shortcutsOpen, true),
     staffOpen: bool(r.staffOpen, true),
@@ -215,7 +219,17 @@ export function reorderPins(from: number, to: number) {
 /* ── recents ─────────────────────────────────────────────────────────────── */
 
 /** The address to remember for a visit, or null for the eight areas' own pages, pins and non-pages. */
-export function recentAddress(pathname: string, search: string, pins: Pin[]): string | null {
+/** The query without the staff-only look switch (?ink=1), which is not part of a page's address. */
+export function cleanSearch(search: string): string {
+  if (!search || !/[?&]ink=/.test(search)) return search
+  const q = new URLSearchParams(search)
+  q.delete('ink')
+  const s = q.toString()
+  return s ? `?${s}` : ''
+}
+
+export function recentAddress(pathname: string, rawSearch: string, pins: Pin[]): string | null {
+  const search = cleanSearch(rawSearch)
   const to = `${pathname}${search}`
   if (!isSiteAddress(to)) return null
   const area = areaOf(pathname, search)
@@ -234,9 +248,27 @@ export function readRecent(): string[] {
   return Array.isArray(r) ? r.filter(isSiteAddress).slice(0, MAX_RECENT) : []
 }
 
+const recentListeners = new Set<() => void>()
+let recentCache: string[] | null = null
+
 export function writeRecent(list: string[]) {
   writeJson(RECENT_KEY, list.filter(isSiteAddress).slice(0, MAX_RECENT))
+  recentCache = null
+  recentListeners.forEach((l) => l())
 }
+
+/** The recent addresses, kept in step with every visit (the sidebar's Shortcuts). */
+export function useRecent(): string[] {
+  return useSyncExternalStore(
+    (l) => {
+      recentListeners.add(l)
+      return () => recentListeners.delete(l)
+    },
+    () => (recentCache ??= hasWindow ? readRecent() : []),
+    () => EMPTY_RECENT,
+  )
+}
+const EMPTY_RECENT: string[] = []
 
 export function noteRecent(pathname: string, search: string): void {
   const before = readRecent()

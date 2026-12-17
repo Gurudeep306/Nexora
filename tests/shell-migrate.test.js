@@ -103,8 +103,11 @@ test('Dock recents seed this device’s recents with the same mapping', async ()
 test('the shell store: device and account parts are clamped; pins capped, unique, same-site', async () => {
   const s = await store();
   const d = s.sanitizeDevice({ sidebar: 'rail', sidebarWidth: 999, rightWidth: 10, rightPanel: 'nope', askMode: 'float' });
-  assert.deepEqual(d, { sidebar: 'rail', sidebarWidth: 320, shortcutsOpen: true, staffOpen: true, rightPanel: null, rightWidth: 360, askMode: 'float' });
+  assert.deepEqual(d, { sidebar: 'rail', sidebarNarrow: 'rail', sidebarWidth: 320, shortcutsOpen: true, staffOpen: true, rightPanel: null, rightWidth: 360, askMode: 'float' });
   assert.equal(s.sanitizeDevice(null).sidebarWidth, 248);
+  // The narrow state ⌘\\ returns to: rail unless hidden was chosen (3.4).
+  assert.equal(s.sanitizeDevice({ sidebarNarrow: 'hidden' }).sidebarNarrow, 'hidden');
+  assert.equal(s.sanitizeDevice({ sidebarNarrow: 'expanded' }).sidebarNarrow, 'rail');
   const pins = s.sanitizePins([
     { to: '/a', title: 'A' },
     { to: '/a', title: 'dup' },
@@ -122,6 +125,10 @@ test('the shell store: device and account parts are clamped; pins capped, unique
   assert.equal(s.recentAddress('/problems', '', []), null);
   assert.equal(s.recentAddress('/gate/pyqs', '?subject=os', [{ to: '/gate/pyqs?subject=os', title: 'x' }]), null);
   assert.equal(s.recentAddress('/gate/pyqs', '?subject=os', []), '/gate/pyqs?subject=os');
+  // The staff look switch (?ink=1) is not part of an address (3.4).
+  assert.equal(s.recentAddress('/hub', '?ink=1', []), null);
+  assert.equal(s.recentAddress('/gate/pyqs', '?subject=os&ink=1', []), '/gate/pyqs?subject=os');
+  assert.equal(s.cleanSearch('?ink=0'), '');
   let list = [];
   for (let i = 0; i < 12; i++) list = s.nextRecent(list, `/p/${i}`);
   assert.equal(list.length, 10);

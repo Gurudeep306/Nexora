@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, ViewTransition } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Topbar } from './Topbar'
@@ -10,7 +10,6 @@ import { isReaderRoute } from '@/components/reader/panels'
 import { RouteProgress } from './RouteProgress'
 import { LookSync } from '../look/LookSync'
 import { DockSync } from './DockSync'
-import { ShellSync } from '@/components/shell/ShellSync'
 import { GlobalActions } from '@/voice/actions/GlobalActions'
 import { AgentProvider } from '@/context/AgentContext'
 import { cn } from '@/lib/utils'
@@ -22,6 +21,7 @@ import { DUR, EASE_EMPHASIZED } from '@/lib/motion'
 import { useIdleReady } from '@/lib/idle'
 import { paletteIsMounted, queuePalette } from './palette'
 import { useInk } from '@/lib/ink'
+import { InkShell } from '@/components/shell/InkShell'
 
 // Not needed to draw a page: loaded as their own chunks once the browser is
 // idle (lib/idle.ts), so every page paints and answers sooner.
@@ -30,8 +30,13 @@ const AgentPanel = lazy(() => import('./AgentPanel').then((m) => ({ default: m.A
 const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) => ({ default: m.TeacherHost })))
 
 export function AppLayout() {
+  // Nexora Ink draws its own frame (docs/redesign/02-shell.md §2); the old body stays for everyone else until the flip.
+  if (useInk()) return <InkShell />
+  return <OldLayout />
+}
+
+function OldLayout() {
   const location = useLocation()
-  const ink = useInk()
   // Workspace pages (the solver) use the full width; everything else sits in a centred column.
   // Solving and reading use the whole window.
   const wide = location.pathname.startsWith('/solve') || isReaderRoute(location.pathname)
@@ -68,13 +73,10 @@ export function AppLayout() {
     }
   }, [wake])
 
-  // Start every page at the top. Under Nexora Ink the router's <ScrollRestoration>
-  // (App.tsx) does it and also brings Back to where you were; this old-look
-  // effect goes at the flip (docs/redesign/02-shell.md §21.4).
+  // Start every page at the top (Nexora Ink's InkShell restores scroll instead, 02-shell.md §21.4).
   useEffect(() => {
-    if (ink) return
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  }, [location.pathname, ink])
+  }, [location.pathname])
 
   return (
     <AgentProvider>
@@ -87,9 +89,6 @@ export function AppLayout() {
       </a>
       <LookSync />
       <DockSync />
-      {/* Nexora Ink: the shell's account part and the Dock's places carried over once (02-shell.md §1.5, §22).
-          The Dock itself stays until the sidebar arrives (phase 3.4). */}
-      {ink && <ShellSync />}
       <GlobalActions />
 
       <RouteProgress />
@@ -112,17 +111,6 @@ export function AppLayout() {
           )}
         >
           <div className={cn(!wide && 'mx-auto w-full max-w-[1320px]')}>
-            {ink ? (
-              /* Nexora Ink: React's view transition fades and lifts the page by 6px in
-                 160ms; the frame stays still (styles/ink.css, docs/redesign/01 §8.3). */
-              <ViewTransition default="none" enter="ink-page" exit="ink-page" update="ink-page">
-                <div key={location.pathname}>
-                  <PageErrorBoundary key={location.pathname}>
-                    {sectionOff ? <SectionOff flag={sectionOff} /> : partOff ? <PartOff part={partOff} /> : <Outlet />}
-                  </PageErrorBoundary>
-                </div>
-              </ViewTransition>
-            ) : (
             <AnimatePresence mode="wait">
               <motion.div
                 key={location.pathname}
@@ -139,7 +127,6 @@ export function AppLayout() {
                 </PageErrorBoundary>
               </motion.div>
             </AnimatePresence>
-            )}
           </div>
         </main>
       </div>

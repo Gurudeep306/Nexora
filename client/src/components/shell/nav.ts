@@ -375,3 +375,29 @@ export function mergeCrumbs(base: Crumb[], page: Crumb[] | null | undefined): Cr
   const keep = Math.max(1, base.length - page.length)
   return finish([...base.slice(0, keep), ...page])
 }
+
+/* ── Focus routes (§2) ───────────────────────────────────────────────────── */
+
+export type FocusMode = 'none' | 'focus' | 'exam'
+
+/**
+ * How much shell a page gets. Readers, the solver and Engineering lessons are
+ * 'focus': the sidebar hides but can peek. The exam console is 'exam': no
+ * shell at all, no peek, no ⌘\ (D43). Replaces isDockFocusRoute under Ink.
+ */
+export function focusMode(pathname: string): FocusMode {
+  if (under(pathname, '/gate/cbt')) return 'exam'
+  if (under(pathname, '/solve')) return 'focus'
+  if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname)) return 'focus'
+  if (/^\/engineering-studio\/(course|fixture|broken)\/[^/]+\/?$/.test(pathname)) return 'focus'
+  if (/\/(practice|skill)(\/|$)/.test(pathname)) return 'none'
+  if (/^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)) return 'focus'
+  return 'none'
+}
+
+/** A reading page: there "[" and "]" fold the reader's panels (components/reader/panels.ts isReaderRoute). */
+export function isReaderPath(pathname: string): boolean {
+  if (/\/(practice|skill)(\/|$)/.test(pathname)) return false
+  if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname)) return true
+  return /^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)
+}
