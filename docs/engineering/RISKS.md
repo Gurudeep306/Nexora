@@ -1062,6 +1062,12 @@ the chains are shorter than they could be:
   phone profile (CPU 4× slower) and takes the longest main-thread task, five
   runs in fresh tabs, judged by the median: a stray garbage collection
   (up to 70 ms here) cannot fail a lesson, a slow step always does.
+  The phone is the same on every machine (2026-12-17): a fixed 4× made a
+  busy CI runner slower than the phone, and step 02-03 fix-1 failed at 34 ms
+  on some pull requests and passed on others. Each run now measures the
+  machine with Lighthouse's BenchmarkIndex and slows it to a mid-tier phone
+  (index 440, what Lighthouse's 4× makes of a high-end desktop), never more
+  than 4× (`benchmark-index.mjs`); the report prints the index and slowdown.
 - **Three fixes the measurement found.** A step change repainted the whole
   5,700 px lesson page every frame; the stage now has its own layer and
   layout (`views.css`). Steps off screen now skip style, layout and paint
