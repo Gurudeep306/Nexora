@@ -689,6 +689,14 @@ async function initDb() {
   await run("ALTER TABLE achievements ADD COLUMN title_plain TEXT").catch(() => {});
   await run("ALTER TABLE achievements ADD COLUMN hidden INTEGER DEFAULT 0").catch(() => {});
   await require("./milestones").seedMilestoneNames({ all, run });
+  // The redesigned Profile (src/routes/profile.js): "Private profile" and up
+  // to 6 pinned items, one row per member who has chosen either.
+  await run(`CREATE TABLE IF NOT EXISTS member_profile (
+    username TEXT PRIMARY KEY,
+    private INTEGER NOT NULL DEFAULT 0,
+    pins TEXT NOT NULL DEFAULT '[]',
+    updated_at INTEGER NOT NULL
+  )`);
 
   // Problem statements table — own local database
   await run(`CREATE TABLE IF NOT EXISTS problem_statements (

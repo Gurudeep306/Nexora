@@ -5565,6 +5565,8 @@ app.use(adminApi.router);
 app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel, calcStreak }).router);
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
+// The redesigned Profile: Record, pins, "Private profile", share-card data (docs/redesign/04 §4.3–4.4).
+app.use(require("./routes/profile").createProfileRouter({ all, get, run, requireAuthenticatedUser, isTrustedOrigin, calcLevel, levels: RIFT_LEVELS.length }));
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.
