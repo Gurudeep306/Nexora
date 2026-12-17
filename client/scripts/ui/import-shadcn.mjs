@@ -6,10 +6,14 @@
   Why a script: shadcn components are copied source. This keeps the copy
   repeatable, so a component can be refreshed later with the same changes.
 
-  1. Generate the components in a scratch Vite project (shadcn CLI 4.23.0):
-       npx shadcn@4.23.0 init -t vite -b base -p nova
-       npx shadcn@4.23.0 add <names> -y -o
+  1. Generate the components in a scratch Vite project (shadcn CLI 4.24.1):
+       npx shadcn@4.24.1 init -t vite -b base -p nova
+       npx shadcn@4.24.1 add <names> -y -o
+     (or copy a part's source from github.com/shadcn-ui/ui,
+      apps/v4/registry/bases/base/ui/<name>.tsx, when the registry host is
+      out of reach; its IconPlaceholder becomes the Lucide icon below.)
   2. Run:  node scripts/ui/import-shadcn.mjs <scratch>/src/components/ui [names…]
+           (--out <dir> writes somewhere else, to make or check a patch)
 
   What it changes in each file:
   - Colour tokens get a `ui-` prefix (bg-primary → bg-ui-primary,
@@ -21,13 +25,28 @@
   - "Solid" look: hairline rings around surfaces become elevation shadows,
     outlined inputs become filled fields, controls are one step larger.
   - Sonner reads the site's own light/dark mode instead of next-themes.
+  - Nexora Ink (docs/redesign/01 §10): the Ink layer of each part is kept as a
+    patch in scripts/ui/ink-patches/<name>.patch and applied after the import
+    (git apply), so a refresh keeps it; a patch that no longer applies stops
+    the import and names the part. The patches add the Ink names
+    (data-variant / data-size from components/sc/ink-variants.ts), the extra
+    props (loading, shortcut, choice rows, settings rows, value text…) and the
+    hooks (.ink-pop, .ink-positioner); the look itself is in
+    src/styles/ink-kit.css under :root[data-ui='ink']. The 01 §10.3 rewrite
+    table is applied there rather than to the class strings, because old
+    pages still use these parts in today's look until the flip (07 §1).
 */
 import fs from 'node:fs'
 import path from 'node:path'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const DEST = path.resolve(here, '../../src/components/sc')
+const SC = path.resolve(here, '../../src/components/sc')
+const PATCHES = path.join(here, 'ink-patches')
+const outAt = process.argv.indexOf('--out')
+const DEST = outAt > 0 ? path.resolve(process.argv[outAt + 1]) : SC
+if (outAt > 0) process.argv.splice(outAt, 2)
 
 const TOKENS = [
   'sidebar-primary-foreground', 'sidebar-accent-foreground', 'sidebar-foreground', 'sidebar-primary',
@@ -126,6 +145,18 @@ function transform(name, src) {
   s = s.replace(/from "cn"/g, 'from "@/lib/utils"')
   s = s.replace(/@\/components\/ui\//g, '@/components/sc/')
   s = s.replace(/@\/hooks\/use-mobile/g, '@/components/sc/use-mobile')
+  s = s.replace(/@\/registry\/bases\/base\/ui\//g, '@/components/sc/')
+  // Registry sources draw icons through IconPlaceholder: use the Lucide one (through our one door).
+  const icons = new Set()
+  s = s.replace(/<IconPlaceholder[\s\S]*?\/>/g, (block) => {
+    const name = /lucide="(\w+)"/.exec(block)?.[1]
+    const cls = /className="([^"]*)"/.exec(block)?.[1]
+    if (!name) throw new Error(`${name}: IconPlaceholder without a lucide name`)
+    icons.add(name)
+    return `<${name}${cls ? ` className="${cls}"` : ''} aria-hidden="true" />`
+  })
+  s = s.replace(/import \{ IconPlaceholder \} from "[^"]+"\n/, icons.size ? `import { ${[...icons].sort().join(', ')} } from "@/components/icon/lucide"\n` : '')
+  s = s.replace(/import \{ (\w+) as (\w+)Primitive \} from "@base-ui\/react"\n/g, (_, a, b) => `import { ${a} as ${b}Primitive } from "@base-ui/react/${a.replace(/[A-Z]/g, (c, i) => (i ? '-' : '') + c.toLowerCase())}"\n`)
   s = s.replace(CLASS_RE, (_, u, t) => `${u}-ui-${t}`)
   s = s.replace(VAR_RE, (_, t) => `var(--ui-${t})`)
   s = s.replace(COLOR_VAR_RE, (_, t) => `--color-ui-${t}`)
@@ -143,7 +174,11 @@ function transform(name, src) {
     s = s.replace(a, b)
     if (s === before) throw new Error(`${name}: solid rule did not apply: ${a}`)
   }
-  return `// Generated from shadcn/ui or a shadcn-registry library (MIT) by scripts/ui/import-shadcn.mjs.\n${s}`
+  // Keep a part's existing credit line, so the Nexora Ink patches still apply on a refresh.
+  const existing = path.join(SC, name)
+  const first = fs.existsSync(existing) ? fs.readFileSync(existing, 'utf8').split('\n', 1)[0] : ''
+  const credit = first.startsWith('// Generated from ') ? first : '// Generated from shadcn/ui or a shadcn-registry library (MIT) by scripts/ui/import-shadcn.mjs.'
+  return `${credit}\n${s}`
 }
 
 const [src, ...only] = process.argv.slice(2)
@@ -156,4 +191,21 @@ const files = fs.readdirSync(src).filter((f) => f.endsWith('.tsx') && (!only.len
 for (const f of files) fs.writeFileSync(path.join(DEST, f), transform(f, fs.readFileSync(path.join(src, f), 'utf8')))
 const hook = path.join(src, '..', '..', 'hooks', 'use-mobile.ts')
 if (fs.existsSync(hook)) fs.writeFileSync(path.join(DEST, 'use-mobile.ts'), transform('use-mobile.ts', fs.readFileSync(hook, 'utf8')))
-console.log(`imported ${files.length} components into src/components/sc`)
+
+// The Nexora Ink layer (see the header). Only into the real folder.
+let patched = 0
+if (DEST === SC && fs.existsSync(PATCHES)) {
+  const repo = path.resolve(here, '../../..')
+  for (const f of files) {
+    const patch = path.join(PATCHES, f.replace(/\.tsx$/, '.patch'))
+    if (!fs.existsSync(patch)) continue
+    try {
+      execFileSync('git', ['apply', '--whitespace=nowarn', patch], { cwd: repo, stdio: 'pipe' })
+      patched++
+    } catch (e) {
+      console.error(`${f}: the Nexora Ink patch no longer applies (${path.relative(repo, patch)}).\n${e.stderr}`)
+      process.exit(1)
+    }
+  }
+}
+console.log(`imported ${files.length} components into ${path.relative(process.cwd(), DEST) || '.'}${patched ? `, Nexora Ink layer on ${patched}` : ''}`)

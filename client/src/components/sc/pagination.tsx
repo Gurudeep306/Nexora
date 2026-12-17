@@ -4,12 +4,14 @@ import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/sc/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+import { NativeSelect, NativeSelectOption } from "@/components/sc/native-select"
+import { pageWindow, rangeText } from "@/components/sc/data-rules"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
       role="navigation"
-      aria-label="pagination"
+      aria-label="Pagination"
       data-slot="pagination"
       className={cn("mx-auto flex w-full justify-center", className)}
       {...props}
@@ -120,7 +122,130 @@ function PaginationEllipsis({
   )
 }
 
+/**
+  Nexora Ink table pager (01 §11.28): "1–50 of 1,204", ‹ › and a page-size
+  choice. Pages count from 0 here, as in TanStack Table.
+*/
+function PagePager({
+  pageIndex,
+  pageSize,
+  total,
+  pageSizes = [25, 50, 100],
+  onPageChange,
+  onPageSizeChange,
+  label = "Pagination",
+  className,
+}: {
+  pageIndex: number
+  pageSize: number
+  total: number
+  pageSizes?: number[]
+  onPageChange: (index: number) => void
+  onPageSizeChange?: (size: number) => void
+  /** The landmark's name; give each pager on one page its own. */
+  label?: string
+  className?: string
+}) {
+  const last = Math.max(0, Math.ceil(total / Math.max(1, pageSize)) - 1)
+  return (
+    <nav aria-label={label} data-slot="page-pager" className={cn("flex items-center gap-2", className)}>
+      {onPageSizeChange && (
+        <NativeSelect
+          aria-label="Rows per page"
+          size="sm"
+          value={String(pageSize)}
+          onChange={(e) => onPageSizeChange(Number(e.target.value))}
+        >
+          {pageSizes.map((n) => (
+            <NativeSelectOption key={n} value={String(n)}>
+              {n} per page
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      )}
+      <span data-slot="page-pager-range" aria-live="polite">
+        {rangeText(pageIndex, pageSize, total)}
+      </span>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Previous page"
+        disabled={pageIndex <= 0}
+        onClick={() => onPageChange(pageIndex - 1)}
+      >
+        <ChevronLeftIcon />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Next page"
+        disabled={pageIndex >= last}
+        onClick={() => onPageChange(pageIndex + 1)}
+      >
+        <ChevronRightIcon />
+      </Button>
+    </nav>
+  )
+}
+
+/**
+  Numbered pages, only where people jump (GATE papers; 01 §11.28): first,
+  last, the current page and its neighbours, gaps as "…". Pages count from 1;
+  `href` keeps the page in the address (?page=3).
+*/
+function PageNumbers({
+  page,
+  pages,
+  href,
+  onPage,
+  label = "Pagination",
+  className,
+}: {
+  page: number
+  pages: number
+  href?: (page: number) => string
+  onPage?: (page: number) => void
+  /** The landmark's name; give each pager on one page its own. */
+  label?: string
+  className?: string
+}) {
+  const slots = pageWindow(page, pages)
+  return (
+    <Pagination className={className} aria-label={label} data-numbers="">
+      <PaginationContent>
+        {slots.map((slot, i) =>
+          slot === "gap" ? (
+            <PaginationItem key={`gap-${i}`}>
+              <PaginationEllipsis />
+            </PaginationItem>
+          ) : (
+            <PaginationItem key={slot}>
+              <PaginationLink
+                href={href ? href(slot) : `?page=${slot}`}
+                isActive={slot === page}
+                aria-label={`Page ${slot}`}
+                onClick={
+                  onPage
+                    ? (e) => {
+                        e.preventDefault()
+                        onPage(slot)
+                      }
+                    : undefined
+                }
+              >
+                {slot}
+              </PaginationLink>
+            </PaginationItem>
+          )
+        )}
+      </PaginationContent>
+    </Pagination>
+  )
+}
+
 export {
+  PagePager,
+  PageNumbers,
   Pagination,
   PaginationContent,
   PaginationEllipsis,

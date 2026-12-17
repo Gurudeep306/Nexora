@@ -76,6 +76,8 @@ const ThemeCentrePage = lazy(pageLoaders.ThemeCentrePage)
 const TeacherStudio = lazy(pageLoaders.TeacherStudio)
 const AiLabPage = lazy(pageLoaders.AiLabPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
+// Nexora Ink kit gallery (docs/redesign/01 §14.5): staff only, always in Ink.
+const KitPage = lazy(pageLoaders.KitPage)
 // The call bar and the quick chat load only once there is a call or the chat is opened.
 const OngoingCall = lazy(() => import('@/components/live/OngoingCall').then((m) => ({ default: m.OngoingCall })))
 const QuickChat = lazy(() => import('@/components/social/chat/QuickChat').then((m) => ({ default: m.QuickChat })))
@@ -216,6 +218,7 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
           {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
+          <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
           <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
             <Route path="/hub" element={<HubPage />} />
             <Route path="/problems" element={<ProblemsPage />} />

@@ -14,6 +14,7 @@
     "ink:banned": "node scripts/redesign/banned.mjs",
     "ink:budget": "node scripts/redesign/budget.mjs chunks",
     "ink:vitals": "node scripts/redesign/budget.mjs vitals --serve",
+    "ink:kit-shots": "node scripts/redesign/kit-shots.mjs",
     "notes:build": "node scripts/build-gate-notes.js",
     "notes:check": "node scripts/build-gate-notes.js --check",
     "notes:checks": "python3 scripts/gate-notes/run_checks.py",

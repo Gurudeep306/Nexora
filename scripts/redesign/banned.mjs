@@ -122,7 +122,8 @@ export const RULES = [
     id: 'stop',
     re: [/import[^;]*\b(?:Stop|PenWrite)\b[^;]*from\s+['"][^'"]*components\/ink[^'"]*['"]/g],
     ext: ['.ts', '.tsx'],
-    skip: (p) => has(p, 'components/brand/Logo.tsx', 'components/ink/', 'components/shell/', 'components/reader/'),
+    // the /kit gallery shows each signature part once, so it may import them
+    skip: (p) => has(p, 'components/brand/Logo.tsx', 'components/ink/', 'components/shell/', 'components/reader/', 'pages/kit/'),
   },
   {
     id: 'game',
