@@ -176,8 +176,13 @@
 /* Hindi: the interface face and the reading face for Devanagari, with taller lines (D9) */
 :root[data-ui='ink'] :lang(hi) { font-family: 'IBM Plex Sans Devanagari', var(--font-ui); line-height: 1.6; }
 :root[data-ui='ink'] :is(.t-read, .reader, .nr-prose) :lang(hi) { font-family: 'Tiro Devanagari Hindi', var(--font-read); line-height: 1.8; }
-/* Reading font: Book (Newsreader) or Plain (Inter), Appearance (D7, D39) */
-:root[data-ui='ink'][data-read-font='plain'] { --font-read: var(--font-ui); }
+/* Appearance under Ink (Look v7, theme/look.ts; D39, 06 E6): text size, reading font, underlined links.
+   The v6 text-size rules in index.css are neutralised first. */
+:root[data-ui='ink'] { font-size: 100%; }
+:root[data-ui='ink'][data-ink-size='sm'] { font-size: 93.75%; }
+:root[data-ui='ink'][data-ink-size='lg'] { font-size: 112.5%; }
+:root[data-ui='ink'][data-reading-font='plain'] { --font-read: var(--font-ui); }
+:root[data-ui='ink'][data-underline-links='on'] a:not([data-nav]) { text-decoration-line: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* Focus (D16): 2px link colour, 2px offset; an outline, so Windows High Contrast keeps it */
 :root[data-ui='ink'] :focus { outline: none; }

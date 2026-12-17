@@ -87,6 +87,19 @@
         } catch (e) { /* storage blocked: today's look */ }
         if (ink) {
           d.setAttribute('data-ui', 'ink');
+          /* Look v7 (theme/look.ts sanitizeLookV7): its own key, else migrated from the v6 look. */
+          var v7 = null;
+          try {
+            var sanitize7 = /*__SANITIZE_LOOK_V7__*/null;
+            var raw7 = JSON.parse(localStorage.getItem('nexora:look-ink') || 'null');
+            if (sanitize7) v7 = sanitize7(raw7 || raw);
+          } catch (e) {}
+          if (v7) {
+            if (v7.textSize !== 'md') d.setAttribute('data-ink-size', v7.textSize);
+            if (v7.readFont === 'plain') d.setAttribute('data-reading-font', 'plain');
+            if (v7.reduceMotion === 'on') d.setAttribute('data-reduce-motion', 'on');
+            if (v7.underlineLinks) d.setAttribute('data-underline-links', 'on');
+          }
           var INK_FONT = /*__INK_FONT__*/"";
           if (INK_FONT) {
             var l = document.createElement('link');

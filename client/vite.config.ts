@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
-import { LOOK_TABLES, sanitizeLookWith } from './src/theme/look.ts'
+import { LOOK_TABLES, sanitizeLookV7, sanitizeLookWith } from './src/theme/look.ts'
 import { PALETTES } from './src/theme/palettes.ts'
 import { oklchToHex } from './src/theme/color.ts'
 import { buildThemeCss } from './src/theme/themeCss.ts'
@@ -36,6 +36,7 @@ function themeLayer(): Plugin {
         .replace('/*__LOOK_TABLES__*/{}', JSON.stringify(LOOK_TABLES))
         .replace('/*__PALETTE_MODES__*/{}', JSON.stringify(modes))
         .replace('/*__SANITIZE_LOOK__*/null', `(${sanitizeLookWith.toString()})`)
+        .replace('/*__SANITIZE_LOOK_V7__*/null', `(${sanitizeLookV7.toString()})`)
         .replace('/*__INK_BG__*/{}', JSON.stringify({ dark: INK.dark.bg, light: INK.light.bg })),
   }
 }
