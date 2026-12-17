@@ -27,8 +27,9 @@
   comparable from the same browser and fonts, so CI takes them in the pinned
   Playwright image (.github/workflows/ci.yml).
 
-  Smoothness (VISUALS.md §6.5): on the mid-range phone profile (CPU 4×
-  slower, as jsrun-browser.mjs), every scene is stepped through with the
+  Smoothness (VISUALS.md §6.5): on the mid-range phone profile (the CPU
+  slowed to a mid-tier phone's speed, Lighthouse BenchmarkIndex 440, at most
+  4×: benchmark-index.mjs, so a busy machine is not slowed twice), every scene is stepped through with the
   keyboard under the browser's performance timeline (a trace). The longest
   main-thread task of a step change is the longest frame it can cause; it
   must stay within 32 ms. Each scene runs five times in a fresh tab and each
@@ -66,6 +67,7 @@ import { join, relative, resolve } from 'node:path'
 import { createServer } from 'node:net'
 import { pathToFileURL } from 'node:url'
 import { compareLesson, engineVersions, lessonDirs } from './key-events.mjs'
+import { computeBenchmarkIndex, slowdownFor } from './benchmark-index.mjs'
 
 const ROOT = new URL('../../../', import.meta.url).pathname
 const req = createRequire(join(ROOT, 'client/package.json'))
@@ -421,7 +423,9 @@ async function traceSteps(page, cdp, presses) {
   })
 }
 
-/** Step through every scene on the phone profile (CPU 4x slower), three times, and time each step. */
+const range = (xs, d) => (xs.length ? `${Math.min(...xs).toFixed(d)}-${Math.max(...xs).toFixed(d)}` : 'n/a')
+
+/** Step through every scene on the phone profile (a mid-tier phone's CPU: see benchmark-index.mjs), five times, and time each step. */
 async function smoothness(browser, server, { url, source, lesson, checks }) {
   const setup = SETUPS[2]
   const ctx = await signedIn(browser, server, setup)
@@ -429,6 +433,8 @@ async function smoothness(browser, server, { url, source, lesson, checks }) {
   let where = ''
   let measured = 0
   let spikes = 0
+  const indexes = []
+  const rates = []
   try {
     for (const step of lesson.steps.filter((s) => s.scene)) {
       const runs = []
@@ -449,7 +455,13 @@ async function smoothness(browser, server, { url, source, lesson, checks }) {
           await page.waitForTimeout(600)
           const steps = await page.evaluate(() => Number(document.querySelector('section.el-stage .ev-stage')?.getAttribute('data-steps') ?? 0))
           const n = Math.min(MAX_SMOOTH_STEPS, Math.max(1, (steps || 2) - 1))
-          await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+          // Same phone on every machine: measure this machine now (Lighthouse's
+          // BenchmarkIndex) and slow it just enough (benchmark-index.mjs).
+          const index = await page.evaluate(computeBenchmarkIndex)
+          const rate = slowdownFor(index)
+          indexes.push(index)
+          rates.push(rate)
+          await cdp.send('Emulation.setCPUThrottlingRate', { rate })
           await page.waitForTimeout(1000)
           runs.push(await traceSteps(page, cdp, [...Array(n).fill('ArrowRight'), ...Array(Math.min(n, 4)).fill('ArrowLeft')]))
         } finally {
@@ -477,7 +489,7 @@ async function smoothness(browser, server, { url, source, lesson, checks }) {
     kind: 'smoothness',
     name: `${source}/${lesson.id}: smoothness on the phone profile`,
     ok: worst <= FRAME_LIMIT_MS,
-    detail: `${measured} step changes, ${SMOOTH_RUNS} runs each; the slowest (median) took ${worst.toFixed(1)} ms of main-thread work${where ? ` (${where})` : ''}; limit ${FRAME_LIMIT_MS} ms; ${spikes} single-run spike(s) over the limit`,
+    detail: `${measured} step changes, ${SMOOTH_RUNS} runs each; the slowest (median) took ${worst.toFixed(1)} ms of main-thread work${where ? ` (${where})` : ''}; limit ${FRAME_LIMIT_MS} ms; ${spikes} single-run spike(s) over the limit; machine benchmark index ${range(indexes, 0)}, CPU slowdown ${range(rates, 1)}x`,
   })
 }
 

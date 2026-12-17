@@ -25,6 +25,8 @@ export interface AttemptInput {
   confidence?: 1 | 2 | 3
   /** Test id when mode = 'test'. */
   testId?: string
+  /** Review grade: 1 forgot, 2 partly recalled, 3 recalled with effort, 4 easily recalled. */
+  grade?: 1 | 2 | 3 | 4
 }
 
 export interface AttemptResult {
@@ -52,6 +54,32 @@ export interface QuestionProgress {
   collections?: string[]
   hasNote?: boolean
   review?: ReviewState
+  /** Taken out of the review queue. */
+  suspended?: boolean
+}
+
+export interface ReviewSettings {
+  /** Most reviews a day, 10–200 (default 50). */
+  maxPerDay: number
+  /** Share of reviews to recall, 0.80–0.97 (default 0.9). */
+  retention: number
+  /** Four grade words instead of Forgot / Remembered. */
+  advancedGrading: boolean
+}
+
+export interface ReviewQueue {
+  /** Due now, capped by what is left of today's maximum. */
+  due: string[]
+  /** Every question due now. */
+  dueCount: number
+  /** How many can still be reviewed today. */
+  available: number
+  upcoming: Record<string, number>
+  today: { reviewed: number; forgotten: number }
+  /** Review answers right over the last 30 days; share is null with none. */
+  retention: { days: number; answered: number; right: number; share: number | null }
+  suspendedCount: number
+  settings: ReviewSettings
 }
 
 export interface SubjectStat {
@@ -134,6 +162,87 @@ export interface GateTest {
   result?: TestResult
 }
 
+/** The exam console's state as the server keeps it (04 §3.5.9; ≤ 64 KB). */
+export type ConsoleStatus = 'not-visited' | 'not-answered' | 'answered' | 'marked-for-review' | 'answered-marked'
+export interface ConsoleState {
+  responses: Record<string, string | string[] | number | null>
+  statuses: Record<string, ConsoleStatus>
+  /** Seconds per question. */
+  timeSpent: Record<string, number>
+  /** Index of the open question. */
+  current: number
+  /** Every saved change: question, answer before and after, seconds into the attempt. */
+  log: { q: string; from: unknown; to: unknown; t: number }[]
+}
+
+/** POST /api/gate/attempts/:id/submit result: /api/gate/evaluate's summary plus the attempt's own facts. */
+export interface PaperAttemptResult {
+  paperId: string
+  paperTitle: string
+  totalScore: number
+  maxMarks: number
+  positiveMarks: number
+  negativeMarks: number
+  accuracy: number
+  attemptedCount: number
+  unattemptedCount: number
+  correctCount: number
+  incorrectCount: number
+  sectionStats: Record<'ga' | 'subject', { score: number; max: number; correct: number; incorrect: number; unattempted: number }>
+  subjectStats: Record<string, { score: number; max: number; correct: number; incorrect: number; unattempted: number; accuracy: number }>
+  evaluationDetails: {
+    id: string
+    number: string
+    section: string
+    subject: string
+    topic: string
+    type: string
+    marks: number
+    userAnswer: unknown
+    officialAnswer: unknown
+    isAttempted: boolean
+    isCorrect: boolean
+    marksAwarded: number
+    timeSpentSeconds: number
+  }[]
+  timeTakenMs: number
+  /** Submitted after the end time: graded from the last mirrored state. */
+  late: boolean
+  changes: { wrongToRight: string[]; rightToWrong: string[]; wrongToWrong: string[] }
+  /** Members who have sat the paper. */
+  members?: number
+  /** Only from 30 members, always with its count. */
+  rank?: { position: number; of: number } | null
+  /** Members' median seconds per question (questions 30 members spent time on). */
+  membersMedianSeconds?: Record<string, number>
+}
+
+export interface PaperAttempt {
+  id: string
+  paperId: string
+  startedAt: number
+  /** Fixed when the attempt starts. */
+  endsAt: number
+  /** The server's clock, to correct the device's. */
+  now: number
+  state: ConsoleState | null
+  stateAt: number | null
+  submittedAt?: number
+  result?: PaperAttemptResult
+}
+
+export interface MyPapers {
+  now: number
+  papers: {
+    paperId: string
+    attempts: number
+    best: { attemptId: string; score: number; submittedAt: number }
+    last: { attemptId: string; score: number; submittedAt: number }
+  }[]
+  /** Not submitted; overdue ones are graded from their last state when submitted. */
+  open: { attemptId: string; paperId: string; startedAt: number; endsAt: number; overdue: boolean }[]
+}
+
 export interface TestResult {
   score: number
   maxScore: number
@@ -168,6 +277,12 @@ export interface StudyPlan {
   priorities: Record<string, number>
   /** Days of the week available (0 = Sunday). */
   days: number[]
+  /** The paper being prepared for; left out when saving keeps the saved one, null clears it. */
+  exam?: 'CSE' | 'DA' | 'BOTH' | null
+  /** The sitting (`examSchedule.ts`), or `other` for a date of one's own. */
+  examSession?: 'CS1' | 'CS2' | 'CS3' | 'DA1' | 'DA2' | 'other' | null
+  /** Per planner block (`YYYY-MM-DD:<name>`): ticked done, or moved to another day. */
+  blocks?: Record<string, { done?: boolean; movedTo?: string }> | null
 }
 
 export interface LeaderboardRow {
@@ -225,9 +340,18 @@ export const gateApi = {
 
   /** Spaced repetition: due question ids (oldest due first). */
   reviewQueue: (limit = 20) =>
-    api.get<{ ok: true; due: string[]; dueCount: number; upcoming: Record<string, number> }>(
-      `/api/gate/me/review?limit=${limit}`,
-    ),
+    api.get<{ ok: true } & ReviewQueue>(`/api/gate/me/review?limit=${limit}`),
+  /** Only the counts (the GATE frame's "Review 18"). */
+  reviewCount: () => api.get<{ ok: true; dueCount: number; available: number }>('/api/gate/me/review?countOnly=1'),
+  reviewSettings: () => api.get<{ ok: true; settings: ReviewSettings }>('/api/gate/me/review/settings'),
+  saveReviewSettings: (s: Partial<ReviewSettings>) =>
+    api.put<{ ok: true; settings: ReviewSettings }>('/api/gate/me/review/settings', s),
+  /** Suspend (or bring back) questions in the review queue. */
+  suspendReview: (ids: string[], suspended = true) =>
+    api.post<{ ok: true; ids: string[]; suspended: boolean }>('/api/gate/me/review/suspend', { ids, suspended }),
+  /** Start questions over: due today, schedule reset, not suspended. */
+  resetReview: (ids: string[]) =>
+    api.post<{ ok: true; ids: string[]; review: ReviewState }>('/api/gate/me/review/reset', { ids }),
 
   /** Question-level community stats (public). */
   questionStats: (questionId: string) =>
@@ -249,6 +373,27 @@ export const gateApi = {
     timeMs: Record<string, number>,
   ) => api.post<{ ok: true; result: TestResult }>(`/api/gate/tests/${encodeURIComponent(id)}/submit`, { responses, timeMs }),
   tests: () => api.get<{ ok: true; tests: GateTest[] }>('/api/gate/me/tests'),
+  /** Mirror a custom test's console state (GET /api/gate/tests/:id returns it until submit). */
+  mirrorTest: (id: string, state: ConsoleState) =>
+    api.put<{ ok: true; stateAt: number }>(`/api/gate/tests/${encodeURIComponent(id)}/state`, state),
+
+  /** Past papers kept on the server: start (or resume the open attempt), mirror, submit once. */
+  startPaper: (paperId: string) =>
+    api.post<{ ok: true; resumed: boolean; attempt: PaperAttempt }>(`/api/gate/papers/${encodeURIComponent(paperId)}/attempts`),
+  paperAttempt: (attemptId: string) =>
+    api.get<{ ok: true; attempt: PaperAttempt }>(`/api/gate/attempts/${encodeURIComponent(attemptId)}`),
+  mirrorPaper: (attemptId: string, state: ConsoleState) =>
+    api.put<{ ok: true; stateAt: number; endsAt: number; now: number }>(
+      `/api/gate/attempts/${encodeURIComponent(attemptId)}/state`,
+      state,
+    ),
+  /** `key` (8–100 of A–Z a–z 0–9 _ : . -) makes a retried submit return the first result. */
+  submitPaper: (attemptId: string, key: string, state?: Partial<ConsoleState>) =>
+    api.post<{ ok: true; repeated: boolean; attempt: PaperAttempt }>(
+      `/api/gate/attempts/${encodeURIComponent(attemptId)}/submit`,
+      { ...state, key },
+    ),
+  myPapers: () => api.get<{ ok: true } & MyPapers>('/api/gate/me/papers'),
 
   /** Study plan. */
   plan: () => api.get<{ ok: true; plan: StudyPlan | null }>('/api/gate/me/plan'),

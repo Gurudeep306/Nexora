@@ -5,8 +5,31 @@
 // so a second boot changes nothing. One batch may not touch two stores
 // (docs/ops/DATA_SPLIT.md): a table for another store gets its own runBatch.
 const STATEMENTS = [
+  // The redesigned Profile (src/routes/profile.js): "Private profile" and up
+  // to 6 pinned items, one row per member who has chosen either.
+  [`CREATE TABLE IF NOT EXISTS member_profile (
+    username TEXT PRIMARY KEY,
+    private INTEGER NOT NULL DEFAULT 0,
+    pins TEXT NOT NULL DEFAULT '[]',
+    updated_at INTEGER NOT NULL
+  )`],
 ];
 
-module.exports = async function laneSchema({ runBatch }) {
+// Columns this lane adds to existing tables, added once when missing:
+// [table, column, type].
+const COLUMNS = [
+  // Milestones (src/milestones.js): a plain name beside the old game name, and
+  // surprises that are only counted until earned. Ids stay the same.
+  ["achievements", "title_plain", "TEXT"],
+  ["achievements", "hidden", "INTEGER DEFAULT 0"],
+];
+
+module.exports = async function laneSchema({ run, runBatch, columnsOf }) {
   if (STATEMENTS.length) await runBatch(STATEMENTS);
+  for (const [table, column, type] of COLUMNS) {
+    if (!(await columnsOf(table)).includes(column)) await run(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+  }
+  // The milestones' plain names and which are hidden until earned (04 §4.1).
+  // eslint-disable-next-line global-require
+  await require("../milestones").seedMilestoneNames({ all: require("../db").all, run });
 };

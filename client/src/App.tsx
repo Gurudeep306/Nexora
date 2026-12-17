@@ -3,6 +3,10 @@ import { TEACHER_LIVE } from '@/voice/teacher/available'
 import { LegacyGateRedirect } from '@/gate/LegacyGateRedirect'
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, ScrollRestoration, Route, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
+import { guestAllowed } from '@/pages/engineering/guest'
+// Only signed-out visitors on the Engineering try-out pages need this frame, and it brings the
+// lesson translations with it: loaded on demand, so it stays out of every member's first load.
+const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) => ({ default: m.GuestFrame })))
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
@@ -173,6 +177,32 @@ function SettingsRoute() {
 }
 
 /**
+  The app's frame for members; for a visitor without an account, the
+  Engineering pages they may try first open in a light frame of their own
+  (pages/engineering/guest.ts, PRESENTATION.md §4); every other page asks
+  them to sign in.
+*/
+function AppOrGuest() {
+  const { user, loading } = useAuth()
+  const location = useLocation()
+  if (loading) return <PageLoader />
+  if (!user) {
+    if (guestAllowed(location.pathname))
+      return (
+        <Suspense fallback={<PageLoader />}>
+          <GuestFrame />
+        </Suspense>
+      )
+    return <Navigate to="/auth" state={{ from: location }} replace />
+  }
+  return (
+    <IdlePrefetch>
+      <AppLayout />
+    </IdlePrefetch>
+  )
+}
+
+/**
  * An address no page knows. Signed in, the 404 sits inside the app frame; signed out, it shows on its
  * own. It is never the sign-in page: that is only for real pages that need an account.
  */
@@ -246,7 +276,7 @@ const router = createBrowserRouter(
       {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
       {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
       <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
-      <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
+      <Route element={<AppOrGuest />}>
         <Route path="/hub" element={<HubPage />} />
         <Route path="/problems" element={<ProblemsPage />} />
         <Route path="/problems/sets" element={<ProblemSetsPage />} />
@@ -332,6 +362,8 @@ const router = createBrowserRouter(
         <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
         <Route path="/ai-lab" element={<AiLabPage />} />
         <Route path="/admin" element={<AdminRoute />} />
+        <Route path="/admin/:section" element={<AdminRoute />} />
+        <Route path="/admin/:section/:record" element={<AdminRoute />} />
         <Route path="/admin/problems/:id" element={<AuthorRoute />} />
         <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
         <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />

@@ -42,6 +42,7 @@ const {
   requireSelfOrAdmin,
 } = require("./middleware/auth");
 const { createAuthRouter } = require("./routes/auth");
+const { createPasskeysRouter } = require("./routes/passkeys");
 const { appTarget, makePass, takePass, appSigninUrl } = require("./app-handoff");
 const { createLearningRouter } = require("./routes/learning");
 const { createLearnRouter } = require("./routes/learn");
@@ -2359,6 +2360,7 @@ app.get("/api/contests", async (req, res) => {
 });
 
 /* ========== SETTINGS ========== */
+const { withMemberDefaults, normalizeMemberSetting } = require("./member-prefs");
 app.get("/api/settings", async (req, res) => {
   try {
     // Site-wide values (username '') first, then the user's own on top.
@@ -2368,7 +2370,8 @@ app.get("/api/settings", async (req, res) => {
     );
     const settings = {};
     for (const r of rows) settings[r.key] = r.value;
-    res.json({ ok: true, settings });
+    // Member choices with a default (showPoints on, showStreak off): src/member-prefs.js.
+    res.json({ ok: true, settings: me() ? withMemberDefaults(settings) : settings });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -2396,7 +2399,7 @@ app.post("/api/settings", async (req, res) => {
       await run("INSERT OR REPLACE INTO settings(username,key,value) VALUES(?,?,?)", [
         me(),
         key,
-        String(value).slice(0, 4000),
+        String(normalizeMemberSetting(key, value)).slice(0, 4000),
       ]);
     }
     res.json({ ok: true });
@@ -3733,6 +3736,8 @@ const { NEXUS_NODES } = require("./nexus/dsa-nodes");
 const nexusSubjects = require("./nexus/subjects");
 const nexusCache = require("./nexus/user-cache");
 const nexusRanks = require("./nexus/ranks");
+// Placeholder accounts (the deleted-member one) stay out of lists, boards and search.
+const { notHiddenSql } = require("./members/hidden");
 
 const ZONE_NAMES = [
   "",
@@ -5547,6 +5552,8 @@ app.use(
     calcStreak,
   }),
 );
+// Passkeys (src/routes/passkeys.js): sign in with a fingerprint, face or device PIN.
+app.use(createPasskeysRouter({ get, all, run, getSessionUser, persistSessionUser, requireAuthenticatedUser }));
 
 /* ── Owner / admin system: /api/admin/*, /api/site/*, /api/reports ── */
 // Filled in once socket.io is up (below): presence, per-user pushes,
@@ -5573,6 +5580,8 @@ app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel
 app.use(require("./routes/saved").createSavedRouter());
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
+// Your own account: delete it (src/routes/me.js, src/account-delete.js).
+app.use(require("./routes/me").createMeRouter({ verifyPassword, realtime, isTrustedOrigin }));
 // Where each member left each lesson, on any device (src/routes/reading.js).
 app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
 /* ── Nexora Ink lanes (docs/redesign/LANES.md §6) ──────────────────────────────
@@ -5583,6 +5592,10 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
 // Lane C2 routers:
 // (end of lane C2)
 // Lane C3 routers:
+// Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
+app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
+// The redesigned Profile: Record, pins, "Private profile", share-card data (docs/redesign/04 §4.3–4.4).
+app.use(require("./routes/profile").createProfileRouter({ all, get, run, requireAuthenticatedUser, isTrustedOrigin, calcLevel, levels: RIFT_LEVELS.length }));
 // (end of lane C3)
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
@@ -5962,7 +5975,7 @@ async function computeLeaderboard(type, limit) {
       -- Per-user totals kept in step with progress / daily_activity by
       -- triggers (src/db.js initUserStats): ~2 rows read per user.
       LEFT JOIN user_stats us ON us.username = u.username
-      WHERE u.username IS NOT NULL
+      WHERE u.username IS NOT NULL AND ${notHiddenSql("u.username")}
       ORDER BY ${type === "solved" ? "total_solved DESC, total_xp DESC" : "total_xp DESC, total_solved DESC"}
       LIMIT ?`,
       [type === "streak" ? 500 : limit],

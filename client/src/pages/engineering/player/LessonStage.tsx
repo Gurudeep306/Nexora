@@ -14,6 +14,11 @@
   action (the text exactly as typed) to the record, which plays again, so
   the message view shows the server's answer to the learner's message.
 
+  A "two worlds" scene (worlds) shows the scene beside world B, its other
+  version, once the moment in question is answered; a knob scene (knobs,
+  vary) opens the knob lab, where each turn plays the scene again with the
+  actions its values give (lesson/scene.ts).
+
   When the engines or a view fail on this device, the stage says "This step
   couldn't run" with a retry, and the fault is reported without the
   learner's code or answers (P10, rig/report.ts).
@@ -29,7 +34,9 @@ import { deviceError, reportDeviceError, VIEWS_VERSION } from '@/engineering/rig
 import { Stage, type StageApi } from '@/engineering/views/Stage'
 import type { StoryRun } from '@/engineering/views/time/story'
 import type { LessonBundle } from '@/engineering/lesson/content'
-import { beforeAnswer, openingStep, sceneRecord, type Player, type SceneDef } from '@/engineering/lesson/scene'
+import { beforeAnswer, openingStep, knobRecord, sceneKnobs, sceneLabel, sceneRecord, variedRecord, worldRecords, type Player, type SceneDef } from '@/engineering/lesson/scene'
+import { KnobLab } from '@/engineering/views/knobs/KnobLab'
+import { TwoWorlds } from '@/engineering/views/time/TwoWorlds'
 import { exchangesOf, wireText } from '@/engineering/views/message/message'
 import { Compose } from './Compose'
 import { StageAsk, type StageAskProps } from './StageAsk'
@@ -70,7 +77,7 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
   const [stage, setStage] = useState<StageApi | null>(null)
   useStageVoice(t, stage)
   const scene: SceneDef | undefined = bundle.scenes[sceneName]
-  const [state, setState] = useState<{ key: string; run: StoryRun | null; failed: boolean }>({ key: '', run: null, failed: false })
+  const [state, setState] = useState<{ key: string; run: StoryRun | null; second?: StoryRun; failed: boolean }>({ key: '', run: null, failed: false })
   // Each retry plays the scene again (a failed play is not cached, lesson/scene.ts).
   const [attempt, setAttempt] = useState(0)
   // Be the system: the learner's answers and moves after the scene's opening
@@ -85,14 +92,17 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
     let live = true
     // Built inside the promise, so a scene that throws shows "couldn't run" instead of taking the page down.
     Promise.resolve()
-      .then(() => {
-        const opening = sceneRecord(bundle, scene)
+      .then((): Promise<{ run: StoryRun; second?: StoryRun }> => {
+        // a knob scene opens on the actions of its knobs' defaults
+        const opening = variedRecord(sceneRecord(bundle, scene), scene)
         // the learner's own moves (Be the system, Send your own) only extend a browser story
         const full = more.length && opening.engine === 'browser' ? { ...opening, actions: [...opening.actions, ...more] } : opening
-        return play(waiting ? beforeAnswer(full, scene) : full)
+        // two worlds: world B plays beside it once the moment in question is answered
+        if (scene.worlds && !waiting) return Promise.all([play(full), play(worldRecords(bundle, scene)[1])]).then(([run, second]) => ({ run, second }))
+        return play(waiting ? beforeAnswer(full, scene) : full).then((run) => ({ run, second: undefined }))
       })
       .then(
-        (run) => live && setState({ key, run, failed: false }),
+        ({ run, second }) => live && setState({ key, run, second, failed: false }),
         (e) => {
           // Shown in the console too, so the lesson runner and a developer see it (the learner sees "couldn't run").
           console.error('Engineering: a step could not run', e)
@@ -116,12 +126,36 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
     )
   const run = ready.run
   const host = scene.host ?? 'shop.example'
+  const knobBase = knobRecord(bundle, scene)
   // the scene's own first request, as the browser sent it, with a typed line break per line
   const first = scene.compose ? exchangesOf(run.events, run.steps, run.steps.length - 1)[0]?.request : undefined
   const initial = first ? wireText(first).replace(/\r\n/g, '\n') : `GET / HTTP/1.1\nHost: ${host}\n\n`
   const text = typed?.scene === sceneName ? typed.text : initial
   return (
     <ViewBoundary key={key} t={t} onError={(e) => reportDeviceError(deviceError(e, { lesson: lessonId, step: stepId, engine: 'views', version: VIEWS_VERSION }))}>
+      {scene.worlds && ready.second ? (
+        <TwoWorlds
+          a={run}
+          b={ready.second}
+          labelA={sceneLabel(bundle, sceneName, scene.worlds.labels[0])}
+          labelB={sceneLabel(bundle, sceneName, scene.worlds.labels[1])}
+          view={scene.worlds.view}
+          lang={lang}
+          label={label}
+        />
+      ) : knobBase && !waiting ? (
+        <KnobLab
+          record={knobBase}
+          first={run}
+          knobs={sceneKnobs(bundle, sceneName, scene)}
+          run={(record) => play(variedRecord(record, scene))}
+          views={scene.views}
+          compareView={scene.compare ?? 'wire'}
+          lang={lang}
+          label={label}
+          initialStep={openingStep(run, scene, true)}
+        />
+      ) : (
       <Stage
         key={key}
         events={run.events}
@@ -135,6 +169,7 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
         label={label}
         onApi={setStage}
       />
+      )}
       {waiting && <p className="el-stage-wait">{t('eng.ui.stage.waiting')}</p>}
       {scene.play === 'server' && (
         <ServerRole
