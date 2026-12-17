@@ -2,9 +2,12 @@
 // src/live/signal.js). Not the older LiveClass API (routes/live.js, /api/live/classes).
 //
 //   GET  /api/live/config                 how media travels here, and room size
-//   GET  /api/live/rooms                  live now (public), mine, invited
+//   GET  /api/live/rooms                  live now (public), mine (with how long and who), invited;
+//                                         ?mine=recent gives only mine
 //   POST /api/live/rooms                  open a room
 //   GET  /api/live/rooms/:code            one room (before joining)
+//   PATCH /api/live/rooms/:code           the host renames it ({ name })
+//   POST /api/live/rooms/:code/golive     a lecture's teacher starts it (prelive → live)
 //   POST /api/live/rooms/:code/end        the host closes it for everyone
 //   POST /api/live/rooms/:code/device     a one-time code for a tablet (QR)
 //   GET  /api/live/device/:token          the tablet's page reads its room (no sign-in)
@@ -93,6 +96,39 @@ function createLiveRoomsRouter({ realtime, live }) {
     return get("SELECT * FROM live_rooms WHERE id=?", [id]);
   }
 
+  /**
+   * Rooms I hosted or joined, with how long each ran (first in to last out;
+   * still running: until now) and up to five faces of the others who came.
+   */
+  async function recentRooms(rows, me) {
+    if (!rows.length) return [];
+    const ids = rows.map((r) => r.id);
+    const q = ids.map(() => "?").join(",");
+    const spans = new Map((await all(`SELECT room_id, MIN(first_at) AS a, MAX(last_at) AS b, COUNT(*) AS n FROM live_attendance WHERE room_id IN (${q}) GROUP BY room_id`, ids)).map((x) => [x.room_id, x]));
+    const seen = await all(`SELECT room_id, username FROM live_attendance WHERE room_id IN (${q}) AND username != ? ORDER BY first_at`, [...ids, me]);
+    const others = new Map();
+    for (const x of seen) {
+      const list = others.get(x.room_id) || [];
+      if (list.length < 5) list.push(x.username);
+      others.set(x.room_id, list);
+    }
+    const who = await store.people([...others.values()].flat());
+    const now = Date.now();
+    return rows.map((r) => {
+      const span = spans.get(r.id);
+      const running = !r.ended_at && headcount(r.code) > 0;
+      const end = running ? now : Math.max(Number(span?.b) || 0, 0);
+      const start = Number(span?.a) || r.created_at;
+      return store.roomView(r, {
+        people: headcount(r.code),
+        mineHost: r.host === me,
+        durationMs: span ? Math.max(0, end - start) : 0,
+        attended: Number(span?.n) || 0,
+        faces: (others.get(r.id) || []).map((u) => who.get(u) || { username: u, name: u, avatar: null, avatarUrl: null }),
+      });
+    });
+  }
+
   router.get("/api/live/config", auth, wrap(async (req, res) => {
     const t = await require("../live/config").chooseTransport();
     const c = require("../live/config").peekConfig();
@@ -130,7 +166,8 @@ function createLiveRoomsRouter({ realtime, live }) {
        WHERE r.host=? OR a.username IS NOT NULL ORDER BY COALESCE(a.last_at, r.created_at) DESC LIMIT 20`,
       [me, me],
     );
-    const mine = mineRows.map((r) => store.roomView(r, { people: headcount(r.code), mineHost: r.host === me }));
+    const mine = await recentRooms(mineRows, me);
+    if (req.query.mine === "recent") return res.json({ ok: true, mine });
     res.json({ ok: true, live, invited, mine });
   }));
 
@@ -142,7 +179,7 @@ function createLiveRoomsRouter({ realtime, live }) {
     const about = aboutOf(b.about);
     // A lecture: the host (and co-hosts) teach, everyone else watches.
     const kind = b.kind === "lecture" ? "lecture" : "room";
-    const title = cleanTitle(b.title, kind === "lecture" ? "Live lecture" : about ? `Solving ${about.title}` : mode === "voice" ? "Voice room" : "Study room");
+    const title = cleanTitle(b.name ?? b.title, kind === "lecture" ? "Live lecture" : about ? `Solving ${about.title}` : mode === "voice" ? "Voice room" : "Study room");
     const room = await createRoom({ host: me, title, mode, visibility, about, kind });
     res.json({ ok: true, room: store.roomView(room, { people: 0 }) });
   }));
@@ -157,6 +194,36 @@ function createLiveRoomsRouter({ realtime, live }) {
     const s = rooms.get(room.code);
     const faces = room.visibility === "invite" && !invited && room.host !== me ? [] : [...(s?.peers.values() || [])].filter((p) => p.device === "main").slice(0, 6).map(peerView).map(({ username, name, avatar, avatarUrl }) => ({ username, name, avatar, avatarUrl }));
     res.json({ ok: true, room: store.roomView(room, { people: headcount(room.code), faces, hostInfo: host, isHost: room.host === me, enter }) });
+  }));
+
+  router.patch("/api/live/rooms/:code", auth, light, wrap(async (req, res) => {
+    const room = await store.roomByCode(req.params.code);
+    if (!room) bad("This room does not exist.", 404);
+    if (room.host !== req.sessionUser.username) bad("Only the host can rename the room.", 403);
+    if (room.ended_at) bad("This room has ended.", 410);
+    const b = req.body || {};
+    const raw = b.name ?? b.title;
+    if (typeof raw !== "string") bad("Give the room a name.");
+    const name = cleanTitle(raw, "");
+    if (!name) bad("Give the room a name.");
+    await run("UPDATE live_rooms SET title=? WHERE id=?", [name, room.id]);
+    live.signal?.broadcast(room.code, "room", { name, title: name });
+    res.json({ ok: true, room: store.roomView({ ...room, title: name }, { people: headcount(room.code) }) });
+  }));
+
+  // A lecture opens in "prelive": viewers may come in and wait; the teacher goes live when ready.
+  router.post("/api/live/rooms/:code/golive", auth, light, wrap(async (req, res) => {
+    const room = await store.roomByCode(req.params.code);
+    if (!room) bad("This room does not exist.", 404);
+    if (room.kind !== "lecture") bad("Only a lecture goes live.");
+    if (room.host !== req.sessionUser.username) bad("Only the teacher can start the lecture.", 403);
+    if (room.ended_at) bad("This lecture has ended.", 410);
+    const liveAt = room.live_at || Date.now();
+    if (!room.live_at) {
+      await run("UPDATE live_rooms SET live_at=? WHERE id=? AND live_at IS NULL", [liveAt, room.id]);
+      live.signal?.broadcast(room.code, "room", { stage: "live", liveAt });
+    }
+    res.json({ ok: true, room: store.roomView({ ...room, live_at: liveAt }, { people: headcount(room.code) }) });
   }));
 
   router.post("/api/live/rooms/:code/end", auth, light, wrap(async (req, res) => {

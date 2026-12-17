@@ -135,7 +135,7 @@ import {
 import type { IconName } from '../names'
 import { mapGlyphs, type IconPack } from './types'
 
-const BASE: Record<IconName, LucideIcon> = {
+export const LUCIDE_BASE: Record<IconName, LucideIcon> = {
   home: LuHouse,
   problems: LuSwords,
   contests: LuTrophy,
@@ -269,7 +269,7 @@ const BASE: Record<IconName, LucideIcon> = {
   shapes: LuShapes,
 }
 
-const stroke = (w: number) => mapGlyphs(BASE, (C) => (p) => <C strokeWidth={w} {...p} />)
+const stroke = (w: number) => mapGlyphs(LUCIDE_BASE, (C) => (p) => <C strokeWidth={w} {...p} />)
 
 export const lucideLight = stroke(1.5)
 export const lucideRegular = stroke(2)

@@ -13,6 +13,20 @@ const STATEMENTS = [
     pins TEXT NOT NULL DEFAULT '[]',
     updated_at INTEGER NOT NULL
   )`],
+  // Guru's hint ladder (src/voice/hints.js): the rungs given today per member
+  // and item, so the "Stuck?" strip restores after a reload (05 §31).
+  [`CREATE TABLE IF NOT EXISTS voice_hint_rungs (
+    username TEXT NOT NULL,
+    item TEXT NOT NULL,
+    day TEXT NOT NULL,
+    step INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    say TEXT NOT NULL,
+    source TEXT NOT NULL,
+    cites TEXT NOT NULL DEFAULT '[]',
+    at INTEGER NOT NULL,
+    PRIMARY KEY (username, item, day, step)
+  )`],
 ];
 
 // Columns this lane adds to existing tables, added once when missing:

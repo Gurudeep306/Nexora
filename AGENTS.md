@@ -136,6 +136,12 @@ from a range, since test files run in parallel and a clash fails the run.
   Until then the rules below still hold for the old look; where they
   disagree with `00-decisions.md`, the Ink plan wins for everything built
   under the switch.
+  The performance budget (`07-build-order.md` §4) is checked by
+  `scripts/redesign/budget.mjs`: `npm run ink:budget` (first-load chunks
+  against `scripts/redesign/budget-baseline.json`, in CI) and `npm run
+  ink:vitals` (LCP, CLS and INP on the phone profile, switch off and on);
+  results in `docs/redesign/perf-budget.md`. No font preload: measured, it
+  delayed LCP.
 
 - **The calm look (owner's choice, 2026-12) is the bar for every page.**
   Read `docs/ui/benchmark.md` (the quality bar and the gates) and
@@ -351,6 +357,13 @@ from a range, since test files run in parallel and a clash fails the run.
   ("RTP extension ID reassignment") the link rebuilds itself from the side
   that started it (`mesh.ts`, unstick/rebuild); keep that. Large audiences need the video server (Cloudflare or LiveKit,
   Admin → Live); direct mode holds 5 devices.
+  Rooms have a name the host changes (`PATCH /api/live/rooms/:code`); a
+  lecture opens in `prelive` until the teacher's `POST …/golive`. In
+  `signal.js` hands queue by `raisedAt` (raising again goes last) and lower
+  themselves after the owner's own `spoke` ping (3 s, mic on); `caption` and
+  `laser` pass straight on to the room, never stored, each with its own
+  per-socket budget, and lecture viewers send neither. Tests start their
+  server with `tests/helpers/live-server.js`.
 - **Messages, alerts and invites**: chats live in Community → Messages
   (`/social?tab=messages`; `/messages` only redirects there). That view fits
   the window exactly (`useFitHeight` in `MessagesTab.tsx`) so only the chat
@@ -490,7 +503,12 @@ from a range, since test files run in parallel and a clash fails the run.
   off-topic and live-exam turns get a rule reply. It walks only free
   providers (Admin → AI models, `features.tutor` first) and fails over; if
   all fail it answers from the verified solution or says it can't, never
-  guesses. **Code by voice** (`voice/code/`, lane C, no AI): with a code
+  guesses. Hint mode (`mode: 'hint'`, `target: { kind, id }`, no text = next
+  rung) feeds the "Stuck?" strip: rungs given today are kept per member and
+  item (`src/voice/hints.js`, India's day; `GET /api/voice/guru/ladder`),
+  each named (Nudge … Verified solution), with cites only to our own lesson
+  sections from the notes' coverage map (`src/voice/cites.js`; never worked
+  examples or the "GATE questions" section). **Code by voice** (`voice/code/`, lane C, no AI): with a code
   editor in use the mic edits it — "line 12 pe jao", "rename i to j" (skips
   strings, comments and fields), "for loop 0 se n tak" (written in the
   editor's language), "read line 5", "read my code", "undo"; each edit is one

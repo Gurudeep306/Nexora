@@ -120,7 +120,9 @@ test('the first-paint script follows the same rule and never uses a bare [data-u
   assert.match(html, /setAttribute\('data-ui', 'ink'\)/);
   assert.match(html, /\/\*__INK_BG__\*\/\{\}/);
   const css = ['ink.css', 'ink-bridge.css'].map((f) => fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'styles', f), 'utf8')).join('\n');
-  const rules = css.replace(/\/\*[\s\S]*?\*\//g, '').match(/[^{}]+\{/g) || [];
+  // keyframe bodies (from / to / 40%) are not selectors
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+  const rules = bare.match(/[^{}]+\{/g) || [];
   for (const r of rules) {
     if (/^\s*@/.test(r)) continue;
     // split on top-level commas only (not inside :is(…))
