@@ -2784,7 +2784,7 @@ Server: `GET /api/stats` keeps returning XP and level (other clients use them); 
 ```
 Desktop ≥1100: main column | Record panel 320
 ┌───────────────────────────────────────────────────────────────┬──────────────────────┐
-│ ◯ 80px   Gurudeep S.                    [Edit profile] Share  │ Record               │ no card around the header
+│ ◯ 80px   Asha R.                        [Edit profile] Share  │ Record               │ no card around the header
 │          @vowner · Owner                                       │ Rating  1684?        │ (owner role as plain text)
 │          Builds NexoraGuru. Loves graphs.                      │ Kernel · level 6 of 11│
 │          Joined Dec 2026 · Delhi · github.com/…                │ Solved  214          │
@@ -2798,7 +2798,7 @@ Desktop ≥1100: main column | Record panel 320
 
 Phone
 ┌──────────────────────────────┐
-│ ◯64  Gurudeep S.             │
+│ ◯64  Asha R.                 │
 │      @vowner · Owner         │
 │ [Edit profile]  [Share]      │
 │ Rating 1684? │ Solved 214    │ Record as a 2×2 fact grid
