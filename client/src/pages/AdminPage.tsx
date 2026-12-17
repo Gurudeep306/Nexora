@@ -26,6 +26,7 @@ import { RunnersSection } from '@/components/admin/RunnersSection'
 import { EmailPanel } from '@/components/admin/EmailPanel'
 import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
 import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
+import { StaffInk } from '@/components/admin/console/ink/StaffInk'
 import { SiteMapSection } from '@/components/admin/SiteMapSection'
 import { SystemSection } from '@/components/admin/SystemSection'
 import '@/components/admin/ai.css'
@@ -34,7 +35,7 @@ import { useInk } from '@/lib/ink'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
-import { StaffInk } from '@/components/admin/console/ink/StaffInk'
+import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
 import type { AdminMe } from '@/components/admin/types'
 
@@ -185,7 +186,7 @@ export default function AdminPage() {
       {current?.id === 'sources' && <SourcesSection />}
       {current?.id === 'authored' && <AuthoredSection />}
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
-      {current?.id === 'moderation' && <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />}
+      {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && <SystemSection me={me} />}
       {current?.id === 'audit' && <AuditSection me={me} />}
       {levelOf('users') !== 'none' && <UserDrawer username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />}
