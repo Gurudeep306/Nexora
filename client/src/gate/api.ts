@@ -170,6 +170,23 @@ export interface StudyPlan {
   days: number[]
 }
 
+/** Members' numbers for one question; rightShare and medianSeconds are null under 20 members. */
+export interface CommunityStats {
+  members: number
+  rightShare: number | null
+  medianSeconds: number | null
+}
+
+/** GET /api/gate/medians: members' median share right (0–1), only groups with 30 members. */
+export interface MembersMedians {
+  exam: 'CSE' | 'DA' | null
+  minMembers: number
+  computedAt: number
+  subjects: Record<string, { members: number; rightShare: number }>
+  /** Keyed "subject/topic". */
+  topics: Record<string, { members: number; rightShare: number }>
+}
+
 export interface LeaderboardRow {
   username: string
   displayName?: string
@@ -238,7 +255,18 @@ export const gateApi = {
     api.get<{ ok: true; ids: string[] }>(`/api/gate/questions/${encodeURIComponent(questionId)}/similar`),
 
   /** Daily challenge: one question per day, the same for everyone (public). */
-  daily: () => api.get<{ ok: true; date: string; questionId: string; solvedToday?: boolean }>('/api/gate/daily'),
+  daily: () =>
+    api.get<{
+      ok: true
+      date: string
+      questionId: string
+      solvedToday?: boolean
+      stats: CommunityStats
+      yesterday?: { date: string; questionId: string; members: number; rightShare: number | null }
+    }>('/api/gate/daily'),
+  /** Members' medians per subject and topic (public, hourly). */
+  medians: (exam?: 'CSE' | 'DA') =>
+    api.get<{ ok: true } & MembersMedians>(`/api/gate/medians${exam ? `?exam=${exam}` : ''}`),
 
   /** Custom / sectional tests. */
   createTest: (config: TestConfig) => api.post<{ ok: true; test: GateTest }>('/api/gate/tests', config),

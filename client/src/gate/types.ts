@@ -54,6 +54,8 @@ export interface GateQuestion {
   sourceUrl: string | null
   needsReview: boolean
   reviewNote: string | null
+  /** In list results only: share of members right on their first answer (0–1), null under 20 members. */
+  rightShare?: number | null
 }
 
 export interface GatePaper {

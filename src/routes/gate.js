@@ -5,6 +5,7 @@ const { annotateFigure } = require("../gate/figures");
 const { gradeQuestion } = require("../gate/grade");
 const { me } = require("../context");
 const { recordAttempts } = require("../gate/attempts");
+const { rightShareMap } = require("../gate/community");
 
 /*
  * GATE CSE / IT / DA past-year questions.
@@ -225,7 +226,7 @@ function createGateRouter() {
   });
 
   /* The searchable, filterable list. */
-  router.get("/api/gate/questions", (req, res) => {
+  const listQuestions = async (req, res) => {
     const b = load();
     const {
       q = "",
@@ -330,15 +331,24 @@ function createGateRouter() {
       }
     }
 
+    // Share of members right on their first answer (04 §3.2): null until 20
+    // members have answered; the numbers are cached for an hour.
+    let shares = null;
+    try {
+      shares = await rightShareMap();
+    } catch (err) {
+      console.error(`[gate] right share: ${err.message}`);
+    }
     res.json({
       ok: true,
       total: rows.length,
       offset,
       limit,
       facets,
-      questions: rows.slice(offset, offset + limit).map(strip),
+      questions: rows.slice(offset, offset + limit).map((x) => ({ ...strip(x), rightShare: shares?.get(x.id) ?? null })),
     });
-  });
+  };
+  router.get("/api/gate/questions", (req, res, next) => listQuestions(req, res).catch(next));
 
   /* One question, plus its neighbours in the same paper. */
   router.get("/api/gate/questions/:id", (req, res) => {
