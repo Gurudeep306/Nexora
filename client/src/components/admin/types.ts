@@ -111,7 +111,7 @@ export interface SiteAdmin {
     private_mode: { enabled: boolean; message: string }
     registrations: { open: boolean }
     feature_flags: Record<FeatureFlag, boolean>
-    maintenance: { enabled: boolean; message: string }
+    maintenance: { enabled: boolean; message: string; full: boolean; backBy: string | null }
     /** The Nexora Ink redesign switch (docs/redesign/07 §1). */
     ui_ink?: 'off' | 'staff' | 'on'
     notes_shortcut_url: string | null

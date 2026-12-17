@@ -67,6 +67,7 @@ async function loadRaw() {
   return raw;
 }
 
+const { parseBackBy } = require("./maintenance");
 const objectAt = (raw, k) => (raw[k] && typeof raw[k] === "object" && !Array.isArray(raw[k]) ? raw[k] : {});
 
 function build(raw) {
@@ -86,7 +87,13 @@ function build(raw) {
     feature_flags: flags,
     // Admin → Site map: { partId: 'visible' | 'staff' | 'soon' | 'hidden' } (src/sitemap.js).
     site_parts: objectAt(raw, "site_parts"),
-    maintenance: { enabled: !!maint.enabled, message: String(maint.message || "") },
+    // `full`: everyone but staff gets a 503 until `backBy` (src/authz/maintenance.js).
+    maintenance: {
+      enabled: !!maint.enabled,
+      message: String(maint.message || ""),
+      full: !!maint.full,
+      backBy: parseBackBy(maint.backBy),
+    },
     // The design style new visitors see until they pick their own (Admin → Site).
     default_style: typeof raw.default_style === "string" && /^[a-z-]{2,40}$/.test(raw.default_style) ? raw.default_style : null,
     theme_config: objectAt(raw, "theme_config"),
