@@ -452,3 +452,249 @@ path.nm-zone-line { fill: none; }
 .nm-pt-badge[data-load='overloaded'] path:first-child { fill: var(--color-state-warning); }
 .nm-pt-badge[data-load='failed'] circle { fill: var(--color-state-error); }
 .nm-pt-badge-mark { fill: none; stroke: var(--nm-panel); stroke-width: 1.6; stroke-linecap: round; }
+
+/* =====================================================================
+   Nexora Ink: the figure grammar (docs/redesign/03 §G1, G6; D29;
+   research/12 §2). Only under <html data-ui="ink">; the rules above stay
+   the old look. One ink at five strengths, one accent per frame, 1.25px
+   strokes, radius 2–4 (set in Stage.tsx), no shadows, rims or glows.
+   Figures sit on the page paper. Ramp after research/12 §2.2 (Sedgewick's
+   grey/black traces, CLRS's black key); strokes after Observable Plot and
+   IBM's technical diagrams; text halos after Plot's `paint-order` halo.
+   ===================================================================== */
+
+:root[data-ui='ink'] .nm {
+  /* G1 grammar tokens, derived from the theme so both modes follow */
+  --fig-ink: color-mix(in oklab, var(--text) 92%, var(--bg));
+  --fig-line: color-mix(in oklab, var(--text) 70%, var(--bg));
+  --fig-quiet: color-mix(in oklab, var(--text) 45%, var(--bg));
+  --fig-faint: color-mix(in oklab, var(--text) 20%, var(--bg));
+  --fig-wash: color-mix(in oklab, var(--text) 7%, var(--bg));
+  --fig-paper: var(--bg);
+  --fig-on-ink: var(--bg);
+  --fig-accent: var(--link);
+  --fig-error: var(--err);
+  --fig-warn: var(--warn);
+  --fig-index: var(--text-3);
+  --fig-stroke: 1.25px;
+  --fig-stroke-strong: 2px;
+  --fig-stroke-guide: 1px;
+  --fig-r-cell: 2px;
+  --fig-r-box: 4px;
+  --fig-sans: var(--font-ui);
+  --fig-mono: var(--font-code);
+  /* the old names the shared rules read, pointed at the grammar */
+  --nm-panel: var(--fig-paper);
+  --nm-stage: var(--fig-paper);
+  --nm-block: var(--fig-paper);
+  --nm-field: transparent;
+  --nm-ring: var(--fig-line);
+  --nm-shadow: none;
+  --nm-ink: var(--fig-ink);
+  --nm-sub: var(--fig-line);
+  --nm-faint: var(--fig-index);
+  --nm-wire: var(--fig-faint);
+  --nm-accent: var(--fig-accent);
+  --nm-on-accent: var(--fig-on-ink);
+  --nm-tag: var(--fig-wash);
+  --nm-tray: transparent;
+  --nm-mono: var(--fig-mono);
+  --nm-sans: var(--fig-sans);
+  --nm-cat1: var(--fig-line);
+  --nm-cat2: var(--fig-line);
+  --nm-cat3: var(--fig-line);
+}
+@media (pointer: coarse) {
+  :root[data-ui='ink'] .nm { --fig-stroke: 1.5px; }
+}
+
+/* the drawing sits on page paper: no inset stage */
+:root[data-ui='ink'] .nm-embed { background-color: transparent; border-radius: 0; padding: 8px 0; }
+
+/* shapes: no shadow, no rim, no glow */
+:root[data-ui='ink'] .nm-block { filter: none; }
+:root[data-ui='ink'] .nm-rim,
+:root[data-ui='ink'] .nm-glow,
+:root[data-ui='ink'] .nm-token-halo { display: none; }
+:root[data-ui='ink'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); transition: fill 180ms cubic-bezier(0, 0, 0.3, 1), stroke 180ms cubic-bezier(0, 0, 0.3, 1); }
+:root[data-ui='ink'] .nm-cell-field { fill: transparent; }
+:root[data-ui='ink'] .nm-tray { fill: none; stroke: var(--fig-faint); stroke-width: var(--fig-stroke-guide); }
+:root[data-ui='ink'] .nm-title-text { fill: var(--fig-index); font: 500 12px var(--fig-sans); }
+
+/* labels: values mono 14/450 tabular; indices mono 11; names and captions Inter 12 */
+:root[data-ui='ink'] .nm-label { fill: var(--fig-index); font: 400 11px var(--fig-mono); }
+:root[data-ui='ink'] .nm-value { fill: var(--fig-line); font: 450 14px var(--fig-mono); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .nm-null { fill: var(--fig-index); font: 400 11px var(--fig-mono); letter-spacing: 0; }
+:root[data-ui='ink'] .nm-null-slash { fill: none; stroke: var(--fig-quiet); stroke-width: 1px; stroke-linecap: round; }
+:root[data-ui='ink'] .nm-origin { fill: var(--fig-line); }
+:root[data-ui='ink'] .nm-caption,
+:root[data-ui='ink'] .nm-mark { fill: var(--fig-index); font: 400 12px var(--fig-sans); }
+:root[data-ui='ink'] .nm-corner { fill: var(--fig-index); font: 400 10px var(--fig-mono); }
+:root[data-ui='ink'] .nm-mark-big { fill: var(--fig-line); font: 400 24px var(--fig-sans); }
+:root[data-ui='ink'] .nm-mark-sans { fill: var(--fig-line); font: 400 12px var(--fig-sans); stroke: var(--fig-paper); stroke-width: 3px; }
+
+/* states (03 §G6 table): data-tone carries the stored tone; the grammar names them */
+:root[data-ui='ink'] .nm-block[data-tone] { opacity: 1; }
+/* current: the ink fill with paper text (CLRS's black key) */
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-face { fill: var(--fig-ink); stroke: var(--fig-ink); }
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-cell-field { fill: transparent; }
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-value,
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-corner,
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-label,
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-card-name,
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-card-kind,
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-card-row,
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-gate-label { fill: var(--fig-on-ink); font-weight: 600; }
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-origin { fill: var(--fig-on-ink); }
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-null-slash,
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-divider,
+:root[data-ui='ink'] .nm-block[data-tone='active'] .nm-card-rule { stroke: var(--fig-on-ink); }
+/* compared: a 2px ink outline and a bold value */
+:root[data-ui='ink'] .nm-block[data-tone='focus'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-ink); stroke-width: var(--fig-stroke-strong); }
+:root[data-ui='ink'] .nm-block[data-tone='focus'] .nm-value { fill: var(--fig-ink); font-weight: 600; }
+:root[data-ui='ink'] .nm-block[data-tone='focus'] .nm-origin,
+:root[data-ui='ink'] .nm-block[data-tone='focus'] .nm-corner { fill: var(--fig-ink); }
+/* visited / in range: a wash */
+:root[data-ui='ink'] .nm-block[data-tone='visited'] .nm-face { fill: var(--fig-wash); stroke: var(--fig-line); }
+/* named: the frame's one accent (the thing the step sentence names) */
+:root[data-ui='ink'] .nm-block[data-tone='named'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-accent); stroke-width: var(--fig-stroke-strong); }
+:root[data-ui='ink'] .nm-block[data-tone='named'] .nm-value { fill: var(--fig-accent); font-weight: 600; }
+/* done: settles quiet, no green (Sedgewick's light grey) */
+:root[data-ui='ink'] .nm-block[data-tone='done'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-faint); }
+:root[data-ui='ink'] .nm-block[data-tone='done'] .nm-value { fill: var(--fig-index); }
+/* ghost: dashed faint, would-be or removed */
+:root[data-ui='ink'] .nm-block[data-tone='muted'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-faint); stroke-width: 1px; stroke-dasharray: 4 4; }
+:root[data-ui='ink'] .nm-block[data-tone='muted'] .nm-value { fill: var(--fig-index); font-weight: 400; }
+/* warn and error: a 2px outline; the content carries the word */
+:root[data-ui='ink'] .nm-block[data-tone='warn'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-warn); stroke-width: var(--fig-stroke-strong); }
+:root[data-ui='ink'] .nm-block[data-tone='error'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-error); stroke-width: var(--fig-stroke-strong); }
+/* groups: wash steps, never hue (Bertin: value orders, hue only groups) */
+:root[data-ui='ink'] .nm-block[data-tone='cat1'] .nm-face { fill: color-mix(in oklab, var(--text) 6%, var(--bg)); stroke: var(--fig-line); }
+:root[data-ui='ink'] .nm-block[data-tone='cat2'] .nm-face { fill: color-mix(in oklab, var(--text) 12%, var(--bg)); stroke: var(--fig-line); stroke-dasharray: 6 3; }
+:root[data-ui='ink'] .nm-block[data-tone='cat3'] .nm-face { fill: color-mix(in oklab, var(--text) 18%, var(--bg)); stroke: var(--fig-line); stroke-dasharray: 1 3; }
+
+/* connectors: faint at rest, 2px ink when active; paper halo 4px */
+:root[data-ui='ink'] .nm-wire-halo { stroke: var(--fig-paper); stroke-width: 4; }
+:root[data-ui='ink'] .nm-wire { stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-head { fill: var(--fig-line); }
+:root[data-ui='ink'] .nm-wire[data-tone='active'], :root[data-ui='ink'] .nm-wire[data-tone='focus'] { stroke: var(--fig-ink); stroke-width: 2; }
+:root[data-ui='ink'] .nm-head[data-tone='active'], :root[data-ui='ink'] .nm-head[data-tone='focus'] { fill: var(--fig-ink); }
+:root[data-ui='ink'] .nm-wire[data-tone='named'] { stroke: var(--fig-accent); stroke-width: 2; }
+:root[data-ui='ink'] .nm-head[data-tone='named'] { fill: var(--fig-accent); }
+:root[data-ui='ink'] .nm-wire[data-tone='done'], :root[data-ui='ink'] .nm-wire[data-tone='muted'] { stroke: var(--fig-faint); stroke-width: var(--fig-stroke); opacity: 1; }
+:root[data-ui='ink'] .nm-head[data-tone='done'], :root[data-ui='ink'] .nm-head[data-tone='muted'] { fill: var(--fig-faint); }
+:root[data-ui='ink'] .nm-wire[data-tone='muted'] { stroke-dasharray: 4 4; }
+:root[data-ui='ink'] .nm-wire[data-tone='visited'] { stroke: var(--fig-line); }
+:root[data-ui='ink'] .nm-wire[data-tone='warn'] { stroke: var(--fig-warn); stroke-width: 2; }
+:root[data-ui='ink'] .nm-head[data-tone='warn'] { fill: var(--fig-warn); }
+:root[data-ui='ink'] .nm-wire[data-tone='error'] { stroke: var(--fig-error); stroke-width: 2; }
+:root[data-ui='ink'] .nm-head[data-tone='error'] { fill: var(--fig-error); }
+:root[data-ui='ink'] .nm-wire[data-tone='cat1'] { stroke: var(--fig-line); }
+:root[data-ui='ink'] .nm-wire[data-tone='cat2'] { stroke: var(--fig-line); stroke-dasharray: 6 3; }
+:root[data-ui='ink'] .nm-wire[data-tone='cat3'] { stroke: var(--fig-line); stroke-dasharray: 1 3; }
+:root[data-ui='ink'] .nm-head[data-tone^='cat'] { fill: var(--fig-line); }
+:root[data-ui='ink'] .nm-wire[data-dashed] { stroke-dasharray: 4 4; }
+:root[data-ui='ink'] .nm-wire-label text { fill: var(--fig-index); font: 400 12px var(--fig-sans); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 3px; stroke-linejoin: round; }
+:root[data-ui='ink'] .nm-uml { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-uml[data-tone='active'], :root[data-ui='ink'] .nm-uml[data-tone='focus'] { stroke: var(--fig-ink); }
+
+/* UML cards: name Inter 600 13, kind Inter 12, rows mono 12; a lit row is a wash */
+:root[data-ui='ink'] .nm-card-name { fill: var(--fig-ink); font: 600 13px var(--fig-sans); }
+:root[data-ui='ink'] .nm-card-kind { fill: var(--fig-index); font: 400 12px var(--fig-sans); }
+:root[data-ui='ink'] .nm-card-row { fill: var(--fig-line); font: 400 12px var(--fig-mono); }
+:root[data-ui='ink'] .nm-card-rule { stroke: var(--fig-faint); }
+:root[data-ui='ink'] .nm-card-lit,
+:root[data-ui='ink'] [data-tone] > .nm-card-lit { fill: var(--fig-wash); }
+
+/* circuits: distinctive shapes in line ink; names Inter 11, no tracking */
+:root[data-ui='ink'] .nm-gate-back { stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-gate-label { fill: var(--fig-index); font: 500 11px var(--fig-sans); letter-spacing: 0; }
+:root[data-ui='ink'] .nm-ring2 { stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-divider { stroke: var(--fig-faint); }
+
+/* zones: wash steps and line styles with a name label, never hue */
+:root[data-ui='ink'] .nm-zone { --nm-z: var(--fig-line); }
+:root[data-ui='ink'] .nm-zone-fill { fill: color-mix(in oklab, var(--text) 6%, transparent); }
+:root[data-ui='ink'] .nm-zone-line { stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-zone-swatch { fill: color-mix(in oklab, var(--text) 6%, var(--bg)); stroke: var(--fig-line); stroke-width: 1px; }
+:root[data-ui='ink'] .nm-zone[data-tone='active'] .nm-zone-line, :root[data-ui='ink'] .nm-zone[data-tone='focus'] .nm-zone-line { stroke: var(--fig-ink); stroke-width: var(--fig-stroke-strong); }
+:root[data-ui='ink'] .nm-zone[data-tone='cat2'] .nm-zone-fill, :root[data-ui='ink'] .nm-zone[data-tone='cat2'] .nm-zone-swatch { fill: color-mix(in oklab, var(--text) 12%, transparent); }
+:root[data-ui='ink'] .nm-zone[data-tone='cat2'] .nm-zone-line, :root[data-ui='ink'] .nm-zone[data-tone='cat2'] .nm-zone-swatch { stroke-dasharray: 6 3; }
+:root[data-ui='ink'] .nm-zone[data-tone='cat3'] .nm-zone-fill, :root[data-ui='ink'] .nm-zone[data-tone='cat3'] .nm-zone-swatch { fill: color-mix(in oklab, var(--text) 18%, transparent); }
+:root[data-ui='ink'] .nm-zone[data-tone='cat3'] .nm-zone-line, :root[data-ui='ink'] .nm-zone[data-tone='cat3'] .nm-zone-swatch { stroke-dasharray: 1 3; }
+:root[data-ui='ink'] .nm-zone[data-tone='warn'] .nm-zone-line { stroke: var(--fig-warn); }
+:root[data-ui='ink'] .nm-zone[data-tone='error'] .nm-zone-line { stroke: var(--fig-error); }
+:root[data-ui='ink'] .nm-zone[data-tone='muted'] .nm-zone-line { stroke: var(--fig-faint); stroke-dasharray: 4 4; }
+:root[data-ui='ink'] .nm-zone .nm-zone-text { fill: var(--fig-index); font: 400 12px var(--fig-sans); }
+
+/* rules (a "now" line): 1px ink, the label as text with a paper halo */
+:root[data-ui='ink'] .nm-rule line { stroke: var(--fig-ink); stroke-width: 1; }
+:root[data-ui='ink'] .nm-rule text { fill: var(--fig-ink); font: 400 11px var(--fig-mono); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 3px; stroke-linejoin: round; }
+:root[data-ui='ink'] .nm .nm-tick { stroke: var(--fig-faint); stroke-width: 1; }
+
+/* a pointer moving along a link: a 3px ink dot */
+:root[data-ui='ink'] .nm-token circle { fill: var(--fig-ink); }
+
+/* pointer tags: the name on a 1px stem, no chip; ink when it moved, index grey otherwise */
+:root[data-ui='ink'] .nm-tag-ink text { fill: var(--fig-index); font: 400 12px var(--fig-mono); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 3px; stroke-linejoin: round; }
+:root[data-ui='ink'] .nm-tag-stem { fill: none; stroke: var(--fig-quiet); stroke-width: 1px; }
+:root[data-ui='ink'] .nm-tag-ink[data-tone='active'] text, :root[data-ui='ink'] .nm-tag-ink[data-tone='focus'] text { fill: var(--fig-ink); font-weight: 600; }
+:root[data-ui='ink'] .nm-tag-ink[data-tone='active'] .nm-tag-stem, :root[data-ui='ink'] .nm-tag-ink[data-tone='focus'] .nm-tag-stem { stroke: var(--fig-ink); }
+:root[data-ui='ink'] .nm-tag-ink[data-tone='named'] text { fill: var(--fig-accent); font-weight: 600; }
+:root[data-ui='ink'] .nm-tag-ink[data-tone='named'] .nm-tag-stem { stroke: var(--fig-accent); }
+:root[data-ui='ink'] .nm-tag-ink[data-tone='error'] text { fill: var(--fig-error); }
+:root[data-ui='ink'] .nm-tag-ink[data-tone='warn'] text { fill: var(--fig-warn); }
+
+/* selection: 2px ink, never the accent */
+:root[data-ui='ink'] .nm-select { stroke: var(--fig-ink); stroke-width: 2; }
+
+/* lines (axes, lifelines, messages), Venn sets, ends */
+:root[data-ui='ink'] .nm-line-path { stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-line-axis .nm-line-path { stroke: var(--fig-line); stroke-width: 1; }
+:root[data-ui='ink'] .nm-line-tick .nm-line-path { stroke: var(--fig-line); stroke-width: 1; }
+:root[data-ui='ink'] .nm-line-life .nm-line-path { stroke: var(--fig-quiet); stroke-width: 1; stroke-dasharray: 1 3; }
+:root[data-ui='ink'] .nm-line[data-tone='active'] .nm-line-path, :root[data-ui='ink'] .nm-line[data-tone='focus'] .nm-line-path { stroke: var(--fig-ink); stroke-width: 2; }
+:root[data-ui='ink'] .nm-line[data-tone='done'] .nm-line-path { stroke: var(--fig-line); }
+:root[data-ui='ink'] .nm-line[data-tone='warn'] .nm-line-path { stroke: var(--fig-warn); }
+:root[data-ui='ink'] .nm-line[data-tone='error'] .nm-line-path { stroke: var(--fig-error); }
+:root[data-ui='ink'] .nm-lost { stroke: var(--fig-error); stroke-width: 2; }
+:root[data-ui='ink'] .nm-set { fill: transparent; stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-set[data-tone='active'], :root[data-ui='ink'] .nm-set[data-tone='focus'] { stroke: var(--fig-ink); fill: var(--fig-wash); }
+:root[data-ui='ink'] .nm-set[data-tone='done'] { stroke: var(--fig-faint); fill: transparent; }
+:root[data-ui='ink'] .nm-set[data-tone='warn'] { stroke: var(--fig-warn); fill: transparent; }
+:root[data-ui='ink'] .nm-set[data-tone='error'] { stroke: var(--fig-error); fill: transparent; }
+:root[data-ui='ink'] .nm-end { fill: var(--fig-ink); stroke: var(--fig-ink); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-end[data-hollow] { fill: var(--fig-paper); }
+:root[data-ui='ink'] .nm-end[data-tone='done'] { fill: var(--fig-faint); stroke: var(--fig-faint); }
+:root[data-ui='ink'] .nm-end[data-tone='warn'] { fill: var(--fig-warn); stroke: var(--fig-warn); }
+:root[data-ui='ink'] .nm-end[data-tone='error'] { fill: var(--fig-error); stroke: var(--fig-error); }
+:root[data-ui='ink'] .nm-mark[data-tone='active'], :root[data-ui='ink'] .nm-mark[data-tone='focus'] { fill: var(--fig-ink); }
+:root[data-ui='ink'] .nm-mark[data-tone='named'] { fill: var(--fig-accent); }
+:root[data-ui='ink'] .nm-mark[data-tone='done'] { fill: var(--fig-index); }
+:root[data-ui='ink'] .nm-mark[data-tone='warn'] { fill: var(--fig-warn); }
+:root[data-ui='ink'] .nm-mark[data-tone='error'] { fill: var(--fig-error); }
+
+/* traffic: 3px round ink dots at a steady speed; spacing is the rate */
+:root[data-ui='ink'] .nm-traffic { stroke: var(--fig-ink); stroke-width: 3; }
+:root[data-ui='ink'] .nm-traffic[data-tone='error'] { stroke: var(--fig-error); }
+:root[data-ui='ink'] .nm-traffic[data-tone='warn'] { stroke: var(--fig-warn); }
+
+/* legend swatches outside the stage follow the states */
+:root[data-ui='ink'] .nm-swatch { border-radius: 2px; background: var(--bg); box-shadow: inset 0 0 0 1.25px color-mix(in oklab, var(--text) 70%, var(--bg)); }
+:root[data-ui='ink'] .nm-swatch[data-tone='active'] { background: color-mix(in oklab, var(--text) 92%, var(--bg)); box-shadow: none; }
+:root[data-ui='ink'] .nm-swatch[data-tone='focus'] { background: var(--bg); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--text) 92%, var(--bg)); }
+:root[data-ui='ink'] .nm-swatch[data-tone='done'] { background: var(--bg); box-shadow: inset 0 0 0 1.25px color-mix(in oklab, var(--text) 20%, var(--bg)); }
+:root[data-ui='ink'] .nm-swatch[data-tone='warn'] { background: var(--bg); box-shadow: inset 0 0 0 2px var(--warn); }
+:root[data-ui='ink'] .nm-swatch[data-tone='error'] { background: var(--bg); box-shadow: inset 0 0 0 2px var(--err); }
+:root[data-ui='ink'] .nm-swatch[data-tone='muted'] { opacity: 1; background: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, var(--bg)); }
+:root[data-ui='ink'] .nm-swatch[data-tone^='cat'] { background: color-mix(in oklab, var(--text) 12%, var(--bg)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 70%, var(--bg)); }
+
+/* parts drawn as pictograms (notes and old stages) take the line ink */
+:root[data-ui='ink'] .nm-part .nm-pt-body { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-part .nm-pt-lit { stroke: var(--fig-ink); }
+:root[data-ui='ink'] .nm-part .nm-pt-on, :root[data-ui='ink'] .nm-pt-badge[data-load='busy'] circle { fill: var(--fig-ink); }
+:root[data-ui='ink'] .nm-part[data-load='failed'] .nm-part-insides { filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .nm-face { transition: none; }
+}
