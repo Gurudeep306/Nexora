@@ -1405,6 +1405,11 @@ New: `client/src/pages/settings/SettingsLayout.tsx`, one file per page in `pages
      `Connect`. GitHub `Connect` uses the existing `/auth/github/link` flow; a Google link flow is new
      (`/auth/google/link`, mirror the GitHub one in `src/server.js`; tested). Disconnect is refused if it
      would leave no way in ("Add a password or passkey first.").
+     **Server built** (`src/identities.js`, `src/routes/identities.js`): `GET /api/account/identities`
+     (`identities`, `ways`, `available`), `DELETE /api/account/identities/:provider`, and
+     `/auth/google/link`, which returns through the already registered `/auth/google/callback` with
+     its own state (no change in Google's console). Connecting GitHub in Platforms also lets it sign in.
+     Tests: `tests/identities.test.js`.
   4. **Devices** (sessions; GitHub [sessions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/viewing-and-managing-your-sessions)):
      a list: device and browser ("Chrome on Windows"), place (country from the IP at sign-in, if the
      server has a free lookup — else none), "Active now" / "Last active 2 days ago", "This device" tag
@@ -1465,6 +1470,12 @@ New: `client/src/pages/settings/SettingsLayout.tsx`, one file per page in `pages
   presence and leaderboard flags); new ones are `/api/settings` keys enforced where the data is served
   (profile route, messages send, presence, leaderboard queries). Each enforcement gets a test.
 - Only build the rows the server can honour; a row that is stored but not enforced is not allowed.
+- **Built on the server (S6f, `src/member-privacy.js`)**: `show_online` (search, friends, chats,
+  profile cards and the live "online" signal read as offline), `show_on_boards` (site boards; the GATE
+  boards are C3's ask in `LANES.md` §4) and `hand_default` (`private`/`public` for new handwritten
+  solutions), each `"1"`/`"0"` or as named, defaults in `PRIVACY_DEFAULTS`. Already enforced elsewhere:
+  who can message you (`GET/PUT /api/chat/settings`, `who`), Private profile (`PUT /api/profile/privacy`)
+  and the points line (`showPoints`). Tests: `tests/member-privacy.test.js`, `tests/leaderboard-metrics.test.js`.
 
 ## E6. Appearance (`/settings/appearance`, also `/theme`) — D39
 

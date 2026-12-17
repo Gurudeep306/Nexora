@@ -121,6 +121,23 @@ test("leaderboard ranks by each user's own XP", async () => {
   assert.equal(rowB.total_xp, 0);
 });
 
+test("reset clears your GATE paper attempts and collection items, and no one else's", async () => {
+  const { DatabaseSync } = require('node:sqlite');
+  const db = new DatabaseSync(DB, { timeout: 10000 });
+  db.exec(`CREATE TABLE IF NOT EXISTS gate_collection_items (collection_id TEXT NOT NULL, username TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT NOT NULL, added_at INTEGER NOT NULL, PRIMARY KEY (collection_id, kind, ref))`);
+  for (const u of [`al${stamp}`, `bo${stamp}`]) {
+    db.prepare("INSERT INTO gate_paper_attempts(id, username, paper_id, started_at, ends_at) VALUES(?, ?, 'cse-2023', 1, 2)").run(`pa-${u}`, u);
+    db.prepare("INSERT INTO gate_collection_items(collection_id, username, kind, ref, added_at) VALUES(?, ?, 'question', 'q1', 1)").run(`c-${u}`, u);
+  }
+  db.close();
+  assert.equal((await call('POST', '/api/reset-progress', bob, {})).status, 200);
+  const read = new DatabaseSync(DB, { timeout: 10000 });
+  const left = (t) => read.prepare(`SELECT username FROM ${t} ORDER BY username`).all().map((r) => r.username);
+  assert.deepEqual(left('gate_paper_attempts'), [`al${stamp}`]);
+  assert.deepEqual(left('gate_collection_items'), [`al${stamp}`]);
+  read.close();
+});
+
 test("settings and reset are personal", async () => {
   await call('POST', '/api/settings', alice, { cf_handle: 'alice_cf' });
   const sb = await call('GET', '/api/settings', bob);

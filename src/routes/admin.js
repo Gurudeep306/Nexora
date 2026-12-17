@@ -76,6 +76,19 @@ function safeLink(v) {
   bad("link must be a path like /learn or an http(s) URL");
 }
 const COLORS = ["brand", "info", "success", "warning", "danger"];
+// Nexora Ink keeps only state meanings for announcements (docs/redesign/06 F8): every old colour id
+// maps to a tone, and a new announcement may be sent with a tone instead of a colour.
+const TONES = ["info", "success", "warning"];
+const TONE_OF = { brand: "info", info: "info", success: "success", warning: "warning", danger: "warning" };
+const toneOf = (color) => TONE_OF[color] || "info";
+const withTone = (row) => (row ? { ...row, tone: toneOf(row.color) } : row);
+
+/** One CSV cell: quoted, inner quotes doubled, spreadsheet formulas defused. */
+function csvCell(v) {
+  const t = v == null ? "" : String(v);
+  const safe = /^[=+\-@\t\r]/.test(t) ? "'" + t : t;
+  return '"' + safe.replace(/"/g, '""') + '"';
+}
 const json = (v) => (v === undefined ? null : JSON.stringify(v));
 const day = (offsetDays = 0) => new Date(Date.now() - offsetDays * 86400000).toISOString().slice(0, 10);
 const sidTag = (sid) => crypto.createHash("sha256").update(String(sid)).digest("hex").slice(0, 10);
@@ -241,7 +254,7 @@ function createAdminRouter(deps) {
                WHERE active = 1 ORDER BY pinned DESC, created_at DESC LIMIT 200`,
             ),
           )
-          .then((rows) => rows.filter((x) => x.expires_at == null || x.expires_at > now).slice(0, 12).map((x) => ({ ...x }))),
+          .then((rows) => rows.filter((x) => x.expires_at == null || x.expires_at > now).slice(0, 12).map(withTone)),
         me
           ? all("SELECT id, reason, created_at FROM user_warnings WHERE username = ? AND acknowledged_at IS NULL ORDER BY id DESC LIMIT 5", [me])
           : Promise.resolve([]),
@@ -574,7 +587,7 @@ function createAdminRouter(deps) {
           [t.username, req.access.username, Date.now()],
         );
       } else await run("DELETE FROM user_permissions WHERE username = ? AND perm = 'staff.access'", [t.username]);
-      await audit(req, on ? "staff.manage.grant" : "staff.manage.revoke", { targetType: "user", target: t.username });
+      await audit(req, on ? "staff.manage.grant" : "staff.manage.revoke", { targetType: "user", target: t.username, after: { staffAccess: on } });
       const row = await get(`SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.team_title, ${P.ACCESS_COLUMNS} FROM users u WHERE u.username = ?`, [t.username]);
       res.json({ ok: true, person: staffRow(req, row) });
     }),
@@ -651,48 +664,62 @@ function createAdminRouter(deps) {
 
   /* ═════════════ Users ═════════════ */
 
+  /**
+   * The Users list filters (q, role, status, joined, active, seen, sort) as SQL, shared by the list
+   * and the CSV export so an export of "the filtered" is exactly what the table shows.
+   */
+  function userFilter(req) {
+    const q = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 60) : "";
+    const where = [];
+    const args = [];
+    if (q) {
+      where.push("(u.username LIKE ? OR u.display_name LIKE ? OR u.email LIKE ?)");
+      args.push(`%${q}%`, `%${q}%`, `%${q}%`);
+    }
+    const role = String(req.query.role || "");
+    if (role === "owner") {
+      where.push("u.username = ? COLLATE NOCASE");
+      args.push(P.ownerUsername() || "");
+    } else if (["admin", "moderator", "member", "teacher"].includes(role)) {
+      where.push(role === "member" ? "(u.role IS NULL OR u.role = 'member')" : "u.role = ?");
+      if (role !== "member") args.push(role);
+    }
+    const status = String(req.query.status || "");
+    if (status === "banned") where.push(ACTIVE_BAN_EXISTS);
+    if (status === "active") where.push(`NOT ${ACTIVE_BAN_EXISTS}`);
+    if (status === "verified") where.push("u.verified = 1");
+    if (status === "early") {
+      where.push("EXISTS (SELECT 1 FROM user_permissions p WHERE p.username = u.username AND p.perm = 'early_access' AND p.granted = 1)");
+    }
+    const joined = intIn(req.query.joined, 0, 3650, 0);
+    if (joined) {
+      where.push("u.created_at >= ?");
+      args.push(`${day(joined - 1)}T00:00:00.000Z`);
+    }
+    const active = intIn(req.query.active, 0, 3650, 0);
+    if (active) {
+      where.push("EXISTS (SELECT 1 FROM user_daily_active a WHERE a.username = u.username AND a.day >= ?)");
+      args.push(day(active - 1));
+    }
+    const sorts = {
+      joined: "u.created_at DESC",
+      seen: "u.last_seen IS NULL, u.last_seen DESC",
+      name: "u.username COLLATE NOCASE ASC",
+    };
+    const order = sorts[req.query.sort] || sorts.joined;
+    const seen = intIn(req.query.seen, 0, 3650, 0);
+    if (seen) {
+      where.push("u.last_seen >= ?");
+      args.push(new Date(Date.now() - seen * 86400000).toISOString());
+    }
+    return { where, args, order };
+  }
+
   router.get(
     "/api/admin/users",
     requirePerm("users.view"),
     h(async (req, res) => {
-      const q = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 60) : "";
-      const where = [];
-      const args = [];
-      if (q) {
-        where.push("(u.username LIKE ? OR u.display_name LIKE ? OR u.email LIKE ?)");
-        args.push(`%${q}%`, `%${q}%`, `%${q}%`);
-      }
-      const role = String(req.query.role || "");
-      if (role === "owner") {
-        where.push("u.username = ? COLLATE NOCASE");
-        args.push(P.ownerUsername() || "");
-      } else if (["admin", "moderator", "member", "teacher"].includes(role)) {
-        where.push(role === "member" ? "(u.role IS NULL OR u.role = 'member')" : "u.role = ?");
-        if (role !== "member") args.push(role);
-      }
-      const status = String(req.query.status || "");
-      if (status === "banned") where.push(ACTIVE_BAN_EXISTS);
-      if (status === "active") where.push(`NOT ${ACTIVE_BAN_EXISTS}`);
-      if (status === "verified") where.push("u.verified = 1");
-      if (status === "early") {
-        where.push("EXISTS (SELECT 1 FROM user_permissions p WHERE p.username = u.username AND p.perm = 'early_access' AND p.granted = 1)");
-      }
-      const joined = intIn(req.query.joined, 0, 3650, 0);
-      if (joined) {
-        where.push("u.created_at >= ?");
-        args.push(`${day(joined - 1)}T00:00:00.000Z`);
-      }
-      const active = intIn(req.query.active, 0, 3650, 0);
-      if (active) {
-        where.push("EXISTS (SELECT 1 FROM user_daily_active a WHERE a.username = u.username AND a.day >= ?)");
-        args.push(day(active - 1));
-      }
-      const sorts = {
-        joined: "u.created_at DESC",
-        seen: "u.last_seen IS NULL, u.last_seen DESC",
-        name: "u.username COLLATE NOCASE ASC",
-      };
-      const order = sorts[req.query.sort] || sorts.joined;
+      const { where, args, order } = userFilter(req);
       const limit = intIn(req.query.limit, 1, 200, 50);
       const offset = intIn(req.query.offset, 0, 1e7, 0);
       const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
@@ -920,7 +947,7 @@ function createAdminRouter(deps) {
         req.access.username,
         t.username,
       ]);
-      if (r.changes) await audit(req, "user.unban", { targetType: "user", target: t.username });
+      if (r.changes) await audit(req, "user.unban", { targetType: "user", target: t.username, before: { banned: true }, after: { banned: false } });
       res.json({ ok: true, lifted: r.changes });
     }),
   );
@@ -987,12 +1014,8 @@ function createAdminRouter(deps) {
     h(async (req, res) => {
       const to = typeof req.body?.to === "string" ? req.body.to.trim() : "";
       try {
-        await email.sendEmail({
-          to,
-          subject: "NexoraGuru email works",
-          text: "This is a test from Admin → Site → Email. Password reset links will arrive like this.",
-          html: "<p>This is a test from Admin → Site → Email. Password reset links will arrive like this.</p>",
-        });
+        const settings = await email.emailSettings();
+        await email.sendEmail({ to, ...email.testEmail({ provider: settings.provider }) });
       } catch (e) {
         return res.status(400).json({ ok: false, error: e.message });
       }
@@ -1066,7 +1089,7 @@ function createAdminRouter(deps) {
       } else {
         await run("DELETE FROM user_permissions WHERE username = ? AND perm = 'early_access'", [t.username]);
       }
-      await audit(req, enabled ? "user.early_access.grant" : "user.early_access.revoke", { targetType: "user", target: t.username });
+      await audit(req, enabled ? "user.early_access.grant" : "user.early_access.revoke", { targetType: "user", target: t.username, after: { earlyAccess: enabled } });
       res.json({ ok: true, enabled });
     }),
   );
@@ -1335,7 +1358,7 @@ function createAdminRouter(deps) {
     h(async (req, res) => {
       const entry = String(req.params.entry || "").slice(0, 254);
       const r = await run("DELETE FROM access_allowlist WHERE entry = ?", [entry]);
-      if (r.changes) await audit(req, "site.allowlist.remove", { targetType: "allowlist", target: entry });
+      if (r.changes) await audit(req, "site.allowlist.remove", { targetType: "allowlist", target: entry, before: { entry } });
       res.json({ ok: true, removed: r.changes });
     }),
   );
@@ -1741,6 +1764,7 @@ function createAdminRouter(deps) {
       if (list.some((x) => x.url === r.url)) bad("That runner is already added");
       // Test straight away: the admin sees at once whether it works.
       const t = await runners.testRunner(r);
+      await require("../runner-checks").recordCheck(r.id, t).catch(() => {});
       r.test = { ok: t.ok, at: Date.now(), ms: t.ms, error: t.error, languages: t.languages, runtimes: t.runtimes || 0, ...(t.map ? { map: t.map } : {}) };
       await runners.saveRunners([...list, r], req.access.username);
       await audit(req, "runner.add", { targetType: "runner", target: r.id, after: { name: r.name, host: r.host, url: r.url, last4: r.last4 } });
@@ -1809,11 +1833,24 @@ function createAdminRouter(deps) {
       const list = await runners.loadRunners();
       const r = { ...findRunner(list, req.params.id) };
       const t = await runners.testRunner(r);
+      await require("../runner-checks").recordCheck(r.id, t).catch(() => {});
       r.test = { ok: t.ok, at: Date.now(), ms: t.ms, error: t.error, languages: t.languages, runtimes: t.runtimes || 0, ...(t.map ? { map: t.map } : {}) };
       await runners.saveRunners(list.map((x) => (x.id === r.id ? r : x)), req.access.username);
       // A runner that works again should not sit out its rest.
       if (t.ok) require("../remote-exec").resetHealth();
       res.json({ ok: true, test: r.test, ...(await runnerView()) });
+    }),
+  );
+
+  // The last 24 hours of each runner's hourly checks (src/runner-checks.js), for the Health tracker.
+  router.get(
+    "/api/admin/runners/checks",
+    requirePerm("runners.manage"),
+    h(async (req, res) => {
+      const list = await runners.loadRunners();
+      const hours = intIn(req.query.hours, 1, 24 * 7, 24);
+      const checks = await require("../runner-checks").history(list.map((r) => r.id), { hours });
+      res.json({ ok: true, runners: list.map((r) => ({ id: r.id, name: r.name, enabled: r.enabled !== false, ...checks[r.id] })) });
     }),
   );
 
@@ -1846,7 +1883,7 @@ function createAdminRouter(deps) {
       if (!compilers.SERVICES.some((x) => x.id === id)) bad("No such service");
       const on = bool(req.body?.on, "on");
       await compilers.setService(id, on, req.access.username);
-      await audit(req, on ? "compilers.service.on" : "compilers.service.off", { targetType: "runner", target: id });
+      await audit(req, on ? "compilers.service.on" : "compilers.service.off", { targetType: "runner", target: id, after: { on } });
       res.json({ ok: true, ...(await compilers.view()) });
     }),
   );
@@ -1904,7 +1941,7 @@ function createAdminRouter(deps) {
     requirePerm("announcements.post"),
     h(async (_req, res) => {
       const rows = await all("SELECT * FROM announcements ORDER BY id DESC LIMIT 100");
-      res.json({ ok: true, announcements: rows });
+      res.json({ ok: true, announcements: rows.map(withTone) });
     }),
   );
 
@@ -1917,7 +1954,7 @@ function createAdminRouter(deps) {
       const title = str(b.title ?? "", { max: 120, field: "title" });
       const body = str(b.body, { max: 500, min: 2, field: "body" });
       const link = safeLink(b.link);
-      const color = COLORS.includes(b.color) ? b.color : "brand";
+      const color = TONES.includes(b.tone) ? b.tone : COLORS.includes(b.color) ? b.color : "brand";
       const pinned = b.pinned === true;
       if (pinned && req.access.role !== "owner") return res.status(403).json({ ok: false, error: "Only the owner can pin announcements" });
       let expiresAt = null;
@@ -1932,7 +1969,7 @@ function createAdminRouter(deps) {
          VALUES(?,?,?,?,?,?,1,?,?,?)`,
         [kind, title, body, link, color, pinned ? 1 : 0, expiresAt, req.access.username, now],
       );
-      const row = { id: r.lastID, kind, title, body, link, color, pinned: pinned ? 1 : 0, expires_at: expiresAt, created_at: now };
+      const row = withTone({ id: r.lastID, kind, title, body, link, color, pinned: pinned ? 1 : 0, expires_at: expiresAt, created_at: now });
       await audit(req, `announcement.${kind}`, { targetType: "announcement", target: String(r.lastID), after: row });
       if (kind === "broadcast") realtime?.broadcast?.("site:broadcast", row);
       siteChanged();
@@ -2084,37 +2121,62 @@ function createAdminRouter(deps) {
 
   /* ═════════════ Audit log ═════════════ */
 
+  /** The audit log filters (actor, action, target, from, to) and who may see what, as SQL. */
+  function auditFilter(req) {
+    const where = [];
+    const args = [];
+    const me = req.access;
+    // Admins see actions by lower roles (and their own); only the owner
+    // sees what admins did.
+    if (me.role !== "owner") {
+      const below = Object.entries(P.RANK)
+        .filter(([, r]) => r < P.rankOf(me.role))
+        .map(([k]) => k);
+      where.push(`(a.actor = ? OR COALESCE(a.actor_role, 'member') IN (${below.map(() => "?").join(",") || "''"}))`);
+      args.push(me.username, ...below);
+    }
+    for (const [param, col] of [
+      ["actor", "a.actor"],
+      ["target", "a.target"],
+    ]) {
+      const v = typeof req.query[param] === "string" ? req.query[param].trim().slice(0, 60) : "";
+      if (v) {
+        where.push(`${col} LIKE ?`);
+        args.push(`%${v}%`);
+      }
+    }
+    const action = typeof req.query.action === "string" ? req.query.action.trim().slice(0, 60) : "";
+    if (action) {
+      where.push("a.action LIKE ?");
+      args.push(`${action}%`);
+    }
+    // A date range: from and to are dates (YYYY-MM-DD, whole days in UTC) or times in milliseconds.
+    const when = (v, end) => {
+      if (typeof v !== "string" || !v) return 0;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        const t = Date.parse(`${v}T00:00:00.000Z`);
+        return Number.isFinite(t) ? t + (end ? 86400000 : 0) : 0;
+      }
+      return intIn(v, 1, 1e14, 0);
+    };
+    const from = when(req.query.from, false);
+    const to = when(req.query.to, true);
+    if (from) {
+      where.push("a.created_at >= ?");
+      args.push(from);
+    }
+    if (to) {
+      where.push("a.created_at < ?");
+      args.push(to);
+    }
+    return { where, args };
+  }
+
   router.get(
     "/api/admin/audit",
     requirePerm("audit.view"),
     h(async (req, res) => {
-      const where = [];
-      const args = [];
-      const me = req.access;
-      // Admins see actions by lower roles (and their own); only the owner
-      // sees what admins did.
-      if (me.role !== "owner") {
-        const below = Object.entries(P.RANK)
-          .filter(([, r]) => r < P.rankOf(me.role))
-          .map(([k]) => k);
-        where.push(`(a.actor = ? OR COALESCE(a.actor_role, 'member') IN (${below.map(() => "?").join(",") || "''"}))`);
-        args.push(me.username, ...below);
-      }
-      for (const [param, col] of [
-        ["actor", "a.actor"],
-        ["target", "a.target"],
-      ]) {
-        const v = typeof req.query[param] === "string" ? req.query[param].trim().slice(0, 60) : "";
-        if (v) {
-          where.push(`${col} LIKE ?`);
-          args.push(`%${v}%`);
-        }
-      }
-      const action = typeof req.query.action === "string" ? req.query.action.trim().slice(0, 60) : "";
-      if (action) {
-        where.push("a.action LIKE ?");
-        args.push(`${action}%`);
-      }
+      const { where, args } = auditFilter(req);
       const beforeId = intIn(req.query.before, 0, 1e12, 0);
       if (beforeId) {
         where.push("a.id < ?");
@@ -2138,6 +2200,31 @@ function createAdminRouter(deps) {
         entries: rows.map((r) => ({ ...r, before: parse(r.before), after: parse(r.after) })),
         next: rows.length === limit ? rows[rows.length - 1].id : null,
       });
+    }),
+  );
+
+  // The filtered audit log as a CSV file; the export is itself recorded.
+  router.get(
+    "/api/admin/audit/export",
+    requirePerm("audit.view"),
+    h(async (req, res) => {
+      const { where, args } = auditFilter(req);
+      const whereSql = where.length ? "WHERE " + where.join(" AND ") : "";
+      const rows = await all(
+        `SELECT a.id, a.created_at, a.actor, a.actor_role, a.action, a.target_type, a.target, a.before, a.after
+           FROM audit_log a ${whereSql} ORDER BY a.id DESC LIMIT 50000`,
+        args,
+      );
+      const head = ["id", "time", "actor", "actor_role", "action", "target_type", "target", "before", "after"];
+      const lines = [head.join(",")].concat(
+        rows.map((r) =>
+          [r.id, new Date(r.created_at).toISOString(), r.actor, r.actor_role, r.action, r.target_type, r.target, r.before, r.after].map(csvCell).join(","),
+        ),
+      );
+      await audit(req, "audit.export", { targetType: "site", target: "audit", after: { rows: rows.length, filter: req.query } });
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      res.setHeader("Content-Disposition", `attachment; filename="nexoraguru-audit-${new Date().toISOString().slice(0, 10)}.csv"`);
+      res.send(lines.join("\r\n") + "\r\n");
     }),
   );
 
@@ -2196,19 +2283,22 @@ function createAdminRouter(deps) {
     "/api/admin/export/users",
     requirePerm("users.view"),
     h(async (req, res) => {
+      // The same filters as the Users list (none: every member). Emails only for staff who may see them there.
+      const { where, args, order } = userFilter(req);
+      const showEmail = P.can(req, "users.manage");
+      const whereSql = where.length ? "WHERE " + where.join(" AND ") : "";
+      const emailCol = showEmail ? "u.email" : "NULL AS email";
       const rows = await all(
-        "SELECT username, display_name, email, role, verified, created_at, last_seen FROM users ORDER BY created_at DESC LIMIT 50000",
+        `SELECT u.username, u.display_name, ${emailCol}, u.role, u.verified, u.created_at, u.last_seen
+           FROM users u ${whereSql} ORDER BY ${order} LIMIT 50000`,
+        args,
       );
-      const cell = (v) => {
-        const t = v == null ? "" : String(v);
-        // Quote every cell, double inner quotes, and defuse spreadsheet formulas.
-        return `"${(/^[=+\-@]/.test(t) ? `'${t}` : t).replace(/"/g, '""')}"`;
-      };
+      const filtered = Object.keys(req.query).some((k) => ["q", "role", "status", "joined", "active", "seen"].includes(k) && req.query[k]);
       const head = ["username", "display_name", "email", "role", "verified", "joined", "last_seen"];
       const lines = [head.join(",")].concat(
-        rows.map((r) => [r.username, r.display_name, r.email, r.role || "member", r.verified ? "yes" : "no", r.created_at, r.last_seen].map(cell).join(",")),
+        rows.map((r) => [r.username, r.display_name, r.email, r.role || "member", r.verified ? "yes" : "no", r.created_at, r.last_seen].map(csvCell).join(",")),
       );
-      await audit(req, "users.export", { targetType: "site", target: "users", after: { rows: rows.length } });
+      await audit(req, "users.export", { targetType: "site", target: "users", after: { rows: rows.length, ...(filtered ? { filter: req.query } : {}) } });
       res.setHeader("Content-Type", "text/csv; charset=utf-8");
       res.setHeader("Content-Disposition", `attachment; filename="nexoraguru-users-${new Date().toISOString().slice(0, 10)}.csv"`);
       res.send(lines.join("\r\n") + "\r\n");

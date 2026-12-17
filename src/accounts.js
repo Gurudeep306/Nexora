@@ -295,6 +295,11 @@ async function githubLink(username, { code, clientId, clientSecret, redirectUri 
     }
     const taken = await get("SELECT username FROM linked_accounts WHERE platform='github' AND LOWER(handle)=LOWER(?) AND username<>?", [u.login, username]);
     if (taken) throw bad("That GitHub account is already linked to another Nexora account", 409);
+    // Connecting GitHub also lets it sign in to this account (06 E3, src/identities.js), so it
+    // must not already sign in to someone else.
+    const identities = require("./identities");
+    const signsIn = await identities.findLinked("github", u.id);
+    if (signsIn && signsIn.username !== username) throw bad("That GitHub account already signs in to another NexoraGuru account", 409);
     const now = Date.now();
     const stats = { repos: u.public_repos ?? 0, followers: u.followers ?? 0, contributions, contributionsAt: contributions == null ? null : now, since: u.created_at || null, githubId: u.id };
     await run(
@@ -302,6 +307,7 @@ async function githubLink(username, { code, clientId, clientSecret, redirectUri 
        ON CONFLICT(username, platform) DO UPDATE SET handle=excluded.handle, token=NULL, token_at=NULL, verified_at=excluded.verified_at, stats_json=excluded.stats_json, last_import=excluded.last_import, last_error=NULL`,
       [username, u.login, now, JSON.stringify(stats), now],
     );
+    await identities.link(username, "github", u.id).catch(() => {}); // another GitHub already signs in: keep that one
     return pub(await get("SELECT * FROM linked_accounts WHERE username=? AND platform='github'", [username]));
   } finally {
     // Revoke it: we only needed to read once.
