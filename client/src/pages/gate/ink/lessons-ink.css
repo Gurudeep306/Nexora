@@ -1,0 +1,30 @@
+/* GATE Lessons under Nexora Ink (04 §3.12). */
+:root[data-ui='ink'] .lsi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding-block-end: var(--s9); }
+:root[data-ui='ink'] .lsi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lsi-h { margin: var(--s5) 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lsi-table { inline-size: 100%; border-collapse: collapse; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lsi-table :is(th, td) { padding: var(--s2); text-align: start; box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .lsi-table thead th { color: var(--text-2); font-weight: var(--w-ui); white-space: nowrap; }
+:root[data-ui='ink'] .lsi-table tbody th { font-weight: var(--w-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .lsi-subject > * { block-size: 52px; }
+:root[data-ui='ink'] .lsi-chapter > * { block-size: 40px; color: var(--text-2); }
+:root[data-ui='ink'] .lsi-chapter > th { padding-inline-start: calc(var(--s2) + 1.5em); }
+:root[data-ui='ink'] .lsi-ch-n { display: inline-block; min-inline-size: 1.5em; color: var(--text-3); }
+:root[data-ui='ink'] .lsi-num { text-align: end !important; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .lsi-toggle { display: inline-flex; gap: var(--s2); align-items: baseline; padding: 0; border: 0; background: none; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-align: start; cursor: pointer; }
+:root[data-ui='ink'] .lsi-toggle > span { inline-size: 1em; color: var(--text-2); }
+:root[data-ui='ink'] .lsi-done { inline-size: 9rem; white-space: nowrap; }
+:root[data-ui='ink'] .lsi-done > .tnum { display: inline-block; min-inline-size: 4.5em; }
+:root[data-ui='ink'] .lsi-line { display: inline-block; vertical-align: middle; inline-size: 3.5rem; block-size: 2px; margin-inline-start: var(--s2); background-color: var(--hair); }
+:root[data-ui='ink'] .lsi-line > span { display: block; block-size: 100%; background-color: var(--text); }
+:root[data-ui='ink'] .lsi-next { max-inline-size: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .lsi-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; }
+:root[data-ui='ink'] .lsi-link:hover { text-decoration-color: currentColor; }
+:root[data-ui='ink'] :is(.lsi-link, .lsi-toggle):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .lsi-wide { display: none; }
+  :root[data-ui='ink'] .lsi-done { inline-size: auto; text-align: end !important; }
+  :root[data-ui='ink'] .lsi-line { display: none; }
+  :root[data-ui='ink'] .lsi-next-sub { display: block; margin-block-start: 2px; padding-inline-start: 1.5em; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+}
+@media (min-width: 768px) { :root[data-ui='ink'] .lsi-next-sub { display: none; } }

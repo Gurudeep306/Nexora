@@ -93,8 +93,8 @@ changed only when an item moves between lanes.
 | Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
-| Phase 9 | C3 → Engineering session 2 | 9a merged (#503); 9b merged (#510): Tests with the builder, Review with grades and undo, Report with its charts, Syllabus; 9c next: Planner, Notebook, Lessons, Leaderboard, the result page, console extras, figures last | |
-| Phase 10 | C3 → Engineering session 2 | in review: Milestones (`/milestones`; `/achievements` opens it), Profile, Analytics, How levels work, the share card | |
+| Phase 9 | C3 → Engineering session 2 | 9a merged (#503); 9b merged (#510); 9c in review: Planner, Notebook, Lessons, Leaderboard; next: the result page, console extras, figures last | |
+| Phase 10 | C3 → Engineering session 2 | merged (#511): Milestones (`/milestones`; `/achievements` opens it), Profile, Analytics, How levels work, the share card | |
 | Phase 11 | C2 | | |
 | Phase 12a–c | C3 → Engineering session 2 | after phase 10; builds on #451 | |
 | T1, GATE server and logic | C3 | done: #438, #442, #445, #447, #450, #458; the leaderboard privacy rules in this pull request | |
