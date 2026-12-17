@@ -1118,6 +1118,27 @@ module (reusing an instruction's number as data).
 gain a ninth instruction under a new engine version; Module 15 does not need
 it.
 
+## R54. A lesson's step changes sit near the smoothness limit on CI (lane B, 2026-12-17) — open
+
+**Finding.** The lesson runner's smoothness check (R51: the longest main-thread
+task per stage step on the phone profile, the CPU slowed 4 times, at most
+32 ms) failed twice on one pull request for lesson 02-03 (step `fix-1`, 32.8
+and 37.3 ms) and passed on others the same day. A trace shows where a step
+change goes: React re-rendering the stage (about 23 ms slowed down; the Stage,
+the Message view and the step bar, which formats its speed with `Intl` on every
+render), and one frame of layout and paint (12 to 21 ms of layout and up to
+25 ms of paint). The stage's height changes from step to step (the message's
+content is 32 px tall on one step and 90 px on the next), so the whole lesson
+page is laid out and painted again each time; the stage cannot be a size-bounded
+layout root while its height varies.
+
+**What we do.** Lane B lowers the cost in its own pull request after P30, each
+change measured with the runner's own trace: the stage keeps its height within
+a scene (it grows, never shrinks, so following content stops moving), the step
+bar keeps one number formatter, and the views skip re-rendering parts whose
+data did not change. The limit stays as it is; a failing run is re-run once
+only when other pull requests pass the same check that day.
+
 ## R45. Low-level design is usually asked in Java, but our live engine runs JavaScript — settled
 
 **Finding.** Low-level design and machine-coding rounds in India are often

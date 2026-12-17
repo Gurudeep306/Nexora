@@ -144,6 +144,8 @@ const ADMIN_FILES = {
   announcements: ["client/src/components/admin/SiteSection.tsx"],
   audit: ["client/src/components/admin/AuditSection.tsx"],
 };
+// /admin/<section> ("site" is /admin/settings); the Dashboard is /admin itself.
+const ADMIN_SLUG = (id) => (id === "overview" ? "/?(\\?(?![^#]*section=)|$)" : `/${id === "site" ? "settings" : id}(/|\\?|$)`);
 {
   const { SECTIONS } = require("./authz/sections");
   const list = [
@@ -157,7 +159,8 @@ const ADMIN_FILES = {
       parent: "admin",
       label: sec.label,
       adminSection: true,
-      pages: `^/admin\\?(.*&)?section=${sec.id}(&|$)`,
+      // Its own address (client/src/components/admin/console/addresses.ts) or an old ?section= link.
+      pages: `^/admin${ADMIN_SLUG(sec.id)}|^/admin\\?(.*&)?section=${sec.id}(&|$)`,
       api: sec.paths.map((re) => `(?:${re.source})`).join("|"),
       files: ADMIN_FILES[sec.id] || ["client/src/pages/AdminPage.tsx"],
     });
