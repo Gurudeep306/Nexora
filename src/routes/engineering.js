@@ -13,6 +13,7 @@
     POST   /api/engineering/placement/:module        { answers } → { passed, correct, total, reasons }
     GET    /api/engineering/me/export                → all my learning data
     DELETE /api/engineering/me                       → { ok }
+    POST   /api/engineering/me/join                  a visitor's device progress → { joined } (graded again, once)
     POST   /api/engineering/labs/:module/submit      { files } → 202 { state: "queued" }
     GET    /api/engineering/labs/:module/result      → { state, score?, report? }
     POST   /api/engineering/lessons/:id/deeper       { problem, answer } → { correct }
@@ -336,6 +337,88 @@ function createEngineeringRouter({
       req.sessionUser.username, placement.module, JSON.stringify(kept), g.correct / g.total, g.passed ? 1 : 0, Date.now(),
     ]);
     res.json(g);
+  }));
+
+  /*
+    Try before signing up (PRESENTATION.md §4): a visitor's learning kept on
+    their device (the player's device store) joins their account once, when
+    they sign in. Nothing is trusted as sent: every answer is checked and
+    graded by the same rules as a live answer, a lesson becomes done only if
+    the server finds it earned, the first answer on the server still stands,
+    and sending the same data again adds nothing (rows already here are kept
+    once). The page then clears the device copy.
+  */
+  const joinJson = express.json({ limit: '512kb' });
+  router.post('/api/engineering/me/join', auth, dataLimit, joinJson, safe('join', async (req, res) => {
+    const { predictionValid, predictionRight, aiCheckValid, grade, answersSome, gradePlacement, missingParts, MAX_DRILL_CHARS } = await lessonRules();
+    const user = req.sessionUser.username;
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const lessons = body.lessons && typeof body.lessons === 'object' ? Object.entries(body.lessons).slice(0, 300) : [];
+    const placement = body.placement && typeof body.placement === 'object' ? Object.entries(body.placement).slice(0, 40) : [];
+    const now = Date.now();
+    // a time from the device: kept when it is a plausible past moment, else now
+    const when = (at) => (Number.isFinite(at) && at <= now && at > now - 2 * 365 * 24 * 3600 * 1000 ? Math.round(at) : now);
+    const out = { lessons: 0, done: 0, placement: 0 };
+    for (const [id, l] of lessons) {
+      const found = learnerLesson(req, id);
+      if (!found || !l || typeof l !== 'object') continue;
+      const lesson = found.lesson;
+      let joined = false;
+      for (const [stepId, option] of Object.entries(l.predictionAnswers || {}).slice(0, 50)) {
+        const step = lesson.steps.find((s) => s.id === stepId && s.kind === 'predict');
+        if (!step || !predictionValid(step, option)) continue;
+        await start(user, lesson);
+        const r = await run('INSERT OR IGNORE INTO eng_predictions (user_id, lesson_id, step, option, correct, at) VALUES (?, ?, ?, ?, ?, ?)', [user, lesson.id, step.id, String(option), predictionRight(step, option) ? 1 : 0, now]);
+        if (r?.changes) joined = true;
+      }
+      for (const [stepId, answer] of Object.entries(l.aiAnswers || {}).slice(0, 50)) {
+        const step = lesson.steps.find((s) => s.id === stepId && s.kind === 'ai-check');
+        if (!step || !aiCheckValid(step, answer)) continue;
+        await start(user, lesson);
+        const r = await run('INSERT OR IGNORE INTO eng_ai_checks (user_id, lesson_id, step, answer, correct, at) VALUES (?, ?, ?, ?, ?, ?)', [user, lesson.id, step.id, answer, answer === String(step.answer) ? 1 : 0, now]);
+        if (r?.changes) joined = true;
+      }
+      for (const c of (Array.isArray(l.checks) ? l.checks : []).slice(0, 20)) {
+        if (!lesson.check.length || !answersSome(lesson.check, c?.answers)) continue;
+        const g = grade(lesson.check, c.answers);
+        const kept = JSON.stringify(Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([q, r]) => [q, r.picked])));
+        const at = when(c.at);
+        if (await get('SELECT 1 FROM eng_checks WHERE user_id = ? AND lesson_id = ? AND answers = ? AND at = ?', [user, lesson.id, kept, at])) continue;
+        await start(user, lesson);
+        await run('INSERT INTO eng_checks (user_id, lesson_id, answers, score, at) VALUES (?, ?, ?, ?, ?)', [user, lesson.id, kept, g.correct / g.total, at]);
+        joined = true;
+      }
+      for (const d of (Array.isArray(l.drillAnswers) ? l.drillAnswers : []).slice(0, 50)) {
+        const answer = typeof d?.answer === 'string' ? d.answer.trim() : '';
+        if (!lesson.drill.includes(d?.drill) || !answer || [...answer].length > MAX_DRILL_CHARS) continue;
+        const at = when(d.at);
+        if (await get('SELECT 1 FROM eng_drills WHERE user_id = ? AND lesson_id = ? AND drill = ? AND answer = ? AND at = ?', [user, lesson.id, d.drill, answer, at])) continue;
+        await start(user, lesson);
+        await run('INSERT INTO eng_drills (user_id, lesson_id, drill, answer, at) VALUES (?, ?, ?, ?, ?)', [user, lesson.id, d.drill, answer, at]);
+        joined = true;
+      }
+      if (joined) out.lessons++;
+      // done only when the server, with everything now joined, finds it earned
+      if (l.state === 'done' && !missingParts(lesson, await answeredIn(user, lesson.id)).length) {
+        await start(user, lesson);
+        const r = await run("UPDATE eng_progress SET state = 'done', version = ?, done_at = ? WHERE user_id = ? AND lesson_id = ? AND state <> 'done'", [lesson.version, when(l.doneAt), user, lesson.id]);
+        if (r?.changes) out.done++;
+      }
+    }
+    for (const [module, p] of placement) {
+      const pl = placementsByModule().get(module);
+      if (!pl) continue;
+      for (const tr of (Array.isArray(p?.tries) ? p.tries : []).slice(0, 10)) {
+        if (!answersSome(pl.questions, tr?.answers)) continue;
+        const g = gradePlacement(pl, tr.answers);
+        const kept = JSON.stringify(Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([q, r]) => [q, r.picked])));
+        const at = when(tr.at);
+        if (await get('SELECT 1 FROM eng_placement WHERE user_id = ? AND module = ? AND answers = ? AND at = ?', [user, pl.module, kept, at])) continue;
+        await run('INSERT INTO eng_placement (user_id, module, answers, score, passed, at) VALUES (?, ?, ?, ?, ?, ?)', [user, pl.module, kept, g.correct / g.total, g.passed ? 1 : 0, at]);
+        out.placement++;
+      }
+    }
+    res.json({ ok: true, joined: out });
   }));
 
   router.get('/api/engineering/me/export', auth, dataLimit, safe('export', async (req, res) => {
