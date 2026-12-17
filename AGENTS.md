@@ -210,10 +210,12 @@ from a range, since test files run in parallel and a clash fails the run.
 - **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab` in dev). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar.
 - **Premium look, site-wide (2026).** See `docs/ui/premium.md`:
   - The NexoraGuru mark is "One line": the N and G written by hand in one
-    line of ink with a shared stem, and a clay full stop where the pen stops
+    line of ink with a shared stem, and a vermilion full stop where the pen stops
     (`MARK_N`, `MARK_G`, `MARK_DOT` and `markSvg` in
     `client/src/components/brand/traversal.ts`). The ink takes the text colour;
-    the full stop is clay. It is drawn to be animated: `LogoMark interactive`
+    the full stop is vermilion (`MARK_STOP`: `#CE2C1D` on light grounds,
+    `#F75F4C` on dark; `var(--mark-stop)` in the page; owner's choice
+    2026-12-17, tested by `tests/brand-mark.test.js`). It is drawn to be animated: `LogoMark interactive`
     writes it once (top bar, landing, sign-in), `LogoMark write` writes it on
     mount, and `MarkLoader` keeps writing it (the page loader); the boot screen
     in `client/index.html` writes it in plain CSS. Don't add gradients, glows
@@ -349,6 +351,13 @@ from a range, since test files run in parallel and a clash fails the run.
   ("RTP extension ID reassignment") the link rebuilds itself from the side
   that started it (`mesh.ts`, unstick/rebuild); keep that. Large audiences need the video server (Cloudflare or LiveKit,
   Admin → Live); direct mode holds 5 devices.
+  Rooms have a name the host changes (`PATCH /api/live/rooms/:code`); a
+  lecture opens in `prelive` until the teacher's `POST …/golive`. In
+  `signal.js` hands queue by `raisedAt` (raising again goes last) and lower
+  themselves after the owner's own `spoke` ping (3 s, mic on); `caption` and
+  `laser` pass straight on to the room, never stored, each with its own
+  per-socket budget, and lecture viewers send neither. Tests start their
+  server with `tests/helpers/live-server.js`.
 - **Messages, alerts and invites**: chats live in Community → Messages
   (`/social?tab=messages`; `/messages` only redirects there). That view fits
   the window exactly (`useFitHeight` in `MessagesTab.tsx`) so only the chat

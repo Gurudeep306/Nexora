@@ -162,6 +162,87 @@ export interface GateTest {
   result?: TestResult
 }
 
+/** The exam console's state as the server keeps it (04 §3.5.9; ≤ 64 KB). */
+export type ConsoleStatus = 'not-visited' | 'not-answered' | 'answered' | 'marked-for-review' | 'answered-marked'
+export interface ConsoleState {
+  responses: Record<string, string | string[] | number | null>
+  statuses: Record<string, ConsoleStatus>
+  /** Seconds per question. */
+  timeSpent: Record<string, number>
+  /** Index of the open question. */
+  current: number
+  /** Every saved change: question, answer before and after, seconds into the attempt. */
+  log: { q: string; from: unknown; to: unknown; t: number }[]
+}
+
+/** POST /api/gate/attempts/:id/submit result: /api/gate/evaluate's summary plus the attempt's own facts. */
+export interface PaperAttemptResult {
+  paperId: string
+  paperTitle: string
+  totalScore: number
+  maxMarks: number
+  positiveMarks: number
+  negativeMarks: number
+  accuracy: number
+  attemptedCount: number
+  unattemptedCount: number
+  correctCount: number
+  incorrectCount: number
+  sectionStats: Record<'ga' | 'subject', { score: number; max: number; correct: number; incorrect: number; unattempted: number }>
+  subjectStats: Record<string, { score: number; max: number; correct: number; incorrect: number; unattempted: number; accuracy: number }>
+  evaluationDetails: {
+    id: string
+    number: string
+    section: string
+    subject: string
+    topic: string
+    type: string
+    marks: number
+    userAnswer: unknown
+    officialAnswer: unknown
+    isAttempted: boolean
+    isCorrect: boolean
+    marksAwarded: number
+    timeSpentSeconds: number
+  }[]
+  timeTakenMs: number
+  /** Submitted after the end time: graded from the last mirrored state. */
+  late: boolean
+  changes: { wrongToRight: string[]; rightToWrong: string[]; wrongToWrong: string[] }
+  /** Members who have sat the paper. */
+  members?: number
+  /** Only from 30 members, always with its count. */
+  rank?: { position: number; of: number } | null
+  /** Members' median seconds per question (questions 30 members spent time on). */
+  membersMedianSeconds?: Record<string, number>
+}
+
+export interface PaperAttempt {
+  id: string
+  paperId: string
+  startedAt: number
+  /** Fixed when the attempt starts. */
+  endsAt: number
+  /** The server's clock, to correct the device's. */
+  now: number
+  state: ConsoleState | null
+  stateAt: number | null
+  submittedAt?: number
+  result?: PaperAttemptResult
+}
+
+export interface MyPapers {
+  now: number
+  papers: {
+    paperId: string
+    attempts: number
+    best: { attemptId: string; score: number; submittedAt: number }
+    last: { attemptId: string; score: number; submittedAt: number }
+  }[]
+  /** Not submitted; overdue ones are graded from their last state when submitted. */
+  open: { attemptId: string; paperId: string; startedAt: number; endsAt: number; overdue: boolean }[]
+}
+
 export interface TestResult {
   score: number
   maxScore: number
@@ -202,6 +283,23 @@ export interface StudyPlan {
   examSession?: 'CS1' | 'CS2' | 'CS3' | 'DA1' | 'DA2' | 'other' | null
   /** Per planner block (`YYYY-MM-DD:<name>`): ticked done, or moved to another day. */
   blocks?: Record<string, { done?: boolean; movedTo?: string }> | null
+}
+
+/** Members' numbers for one question; rightShare and medianSeconds are null under 20 members. */
+export interface CommunityStats {
+  members: number
+  rightShare: number | null
+  medianSeconds: number | null
+}
+
+/** GET /api/gate/medians: members' median share right (0–1), only groups with 30 members. */
+export interface MembersMedians {
+  exam: 'CSE' | 'DA' | null
+  minMembers: number
+  computedAt: number
+  subjects: Record<string, { members: number; rightShare: number }>
+  /** Keyed "subject/topic". */
+  topics: Record<string, { members: number; rightShare: number }>
 }
 
 export interface LeaderboardRow {
@@ -281,7 +379,18 @@ export const gateApi = {
     api.get<{ ok: true; ids: string[] }>(`/api/gate/questions/${encodeURIComponent(questionId)}/similar`),
 
   /** Daily challenge: one question per day, the same for everyone (public). */
-  daily: () => api.get<{ ok: true; date: string; questionId: string; solvedToday?: boolean }>('/api/gate/daily'),
+  daily: () =>
+    api.get<{
+      ok: true
+      date: string
+      questionId: string
+      solvedToday?: boolean
+      stats: CommunityStats
+      yesterday?: { date: string; questionId: string; members: number; rightShare: number | null }
+    }>('/api/gate/daily'),
+  /** Members' medians per subject and topic (public, hourly). */
+  medians: (exam?: 'CSE' | 'DA') =>
+    api.get<{ ok: true } & MembersMedians>(`/api/gate/medians${exam ? `?exam=${exam}` : ''}`),
 
   /** Custom / sectional tests. */
   createTest: (config: TestConfig) => api.post<{ ok: true; test: GateTest }>('/api/gate/tests', config),
@@ -292,6 +401,27 @@ export const gateApi = {
     timeMs: Record<string, number>,
   ) => api.post<{ ok: true; result: TestResult }>(`/api/gate/tests/${encodeURIComponent(id)}/submit`, { responses, timeMs }),
   tests: () => api.get<{ ok: true; tests: GateTest[] }>('/api/gate/me/tests'),
+  /** Mirror a custom test's console state (GET /api/gate/tests/:id returns it until submit). */
+  mirrorTest: (id: string, state: ConsoleState) =>
+    api.put<{ ok: true; stateAt: number }>(`/api/gate/tests/${encodeURIComponent(id)}/state`, state),
+
+  /** Past papers kept on the server: start (or resume the open attempt), mirror, submit once. */
+  startPaper: (paperId: string) =>
+    api.post<{ ok: true; resumed: boolean; attempt: PaperAttempt }>(`/api/gate/papers/${encodeURIComponent(paperId)}/attempts`),
+  paperAttempt: (attemptId: string) =>
+    api.get<{ ok: true; attempt: PaperAttempt }>(`/api/gate/attempts/${encodeURIComponent(attemptId)}`),
+  mirrorPaper: (attemptId: string, state: ConsoleState) =>
+    api.put<{ ok: true; stateAt: number; endsAt: number; now: number }>(
+      `/api/gate/attempts/${encodeURIComponent(attemptId)}/state`,
+      state,
+    ),
+  /** `key` (8–100 of A–Z a–z 0–9 _ : . -) makes a retried submit return the first result. */
+  submitPaper: (attemptId: string, key: string, state?: Partial<ConsoleState>) =>
+    api.post<{ ok: true; repeated: boolean; attempt: PaperAttempt }>(
+      `/api/gate/attempts/${encodeURIComponent(attemptId)}/submit`,
+      { ...state, key },
+    ),
+  myPapers: () => api.get<{ ok: true } & MyPapers>('/api/gate/me/papers'),
 
   /** Study plan. */
   plan: () => api.get<{ ok: true; plan: StudyPlan | null }>('/api/gate/me/plan'),

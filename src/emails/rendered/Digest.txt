@@ -1,0 +1,12 @@
+YOUR DAY ON NEXORAGURU
+
+Hi {{username}}, here is what is waiting for you.
+
+{{rows_html}}
+Open NexoraGuru {{link}}
+
+----------------------------------------
+
+You get this because the daily summary is on for @{{username}}. Turn it off in Settings → Notifications.
+
+NexoraGuru · Made in India

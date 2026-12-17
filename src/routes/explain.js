@@ -13,7 +13,8 @@
 //   POST   /api/explain/videos/:id/finish      check the file, poster, publish
 //   GET    /api/explain/videos?kind&target     mine + public ones, most helpful first
 //   GET    /api/explain/videos/:id             one
-//   PATCH  /api/explain/videos/:id             title, note, chapters, trim, visibility
+//   PATCH  /api/explain/videos/:id             title, note, chapters, trim, visibility, padding
+//   GET    /api/explain/limits                 the real size, length and space limits
 //   DELETE /api/explain/videos/:id             the author (or staff) removes it
 //   PUT|DELETE /api/explain/videos/:id/vote    "helpful"
 //   POST   /api/explain/videos/:id/view        counted once per person
@@ -65,17 +66,18 @@ const MIME_ALIAS = { "video/quicktime": "video/mp4" };
 const ID_RE = /^[A-Za-z0-9_-]{16,32}$/;
 
 class HttpError extends Error {
-  constructor(status, message) {
+  constructor(status, message, extra) {
     super(message);
     this.status = status;
+    this.extra = extra;
   }
 }
-const bad = (message, status = 400) => {
-  throw new HttpError(status, message);
+const bad = (message, status = 400, extra = undefined) => {
+  throw new HttpError(status, message, extra);
 };
 const wrap = (fn) => (req, res) =>
   Promise.resolve(fn(req, res)).catch((e) => {
-    if (e instanceof HttpError) return res.status(e.status).json({ ok: false, error: e.message });
+    if (e instanceof HttpError) return res.status(e.status).json({ ...(e.extra || {}), ok: false, error: e.message });
     console.error(`[explain] ${req.method} ${req.path}: ${e.message}`);
     if (!res.headersSent) res.status(500).json({ ok: false, error: "Something went wrong" });
   });
@@ -167,6 +169,8 @@ function ensureTables() {
         last_video TEXT
       )`);
       await run("CREATE INDEX IF NOT EXISTS idx_explain_links_user ON explain_links(username, created_at)");
+      // "Show with padding": the player insets a screen recording on the stage (presentation only).
+      await run("ALTER TABLE explain_videos ADD COLUMN padding INTEGER NOT NULL DEFAULT 0").catch(() => {});
     })().catch((e) => {
       ready = null;
       throw e;
@@ -225,6 +229,42 @@ function cleanChapters(list, durationMs) {
     .sort((a, b) => a.at - b.at);
 }
 
+/*
+  Chapter rules (as YouTube's: support.google.com/youtube/answer/9884579),
+  enforced when a member edits chapters. Chapter times are in the recording;
+  the kept part runs from the trim start to the trim end (or the end).
+    - the first chapter starts where the kept part starts ("0:00"),
+    - each chapter lasts at least 10 seconds (the last one too),
+    - every chapter is inside the kept part.
+  The player shows chapter segments on its bar only with 3 or more.
+  The client's copy is client/src/explain/chapters.ts (same rules, same words).
+*/
+const CHAPTER_MIN_MS = 10_000;
+const CHAPTER_START_SLACK_MS = 1000;
+const CHAPTER_SEGMENTS_MIN = 3;
+
+/**
+ * Checks chapters against the kept part. Returns { ok: true, chapters }
+ * (cleaned, the first snapped to the start) or { ok: false, index, error }.
+ */
+function checkChapters(list, { durationMs, trimStartMs = 0, trimEndMs = null }) {
+  if (list !== undefined && !Array.isArray(list)) return { ok: false, index: -1, error: "Chapters must be a list." };
+  if (Array.isArray(list) && list.length > MAX_CHAPTERS) return { ok: false, index: MAX_CHAPTERS, error: `A video can have up to ${MAX_CHAPTERS} chapters.` };
+  const chapters = cleanChapters(list, durationMs);
+  if (!chapters.length) return { ok: true, chapters };
+  const start = trimStartMs || 0;
+  const end = trimEndMs == null ? durationMs : trimEndMs;
+  if (Math.abs(chapters[0].at - start) > CHAPTER_START_SLACK_MS) return { ok: false, index: 0, error: "The first chapter must start at 0:00." };
+  chapters[0] = { ...chapters[0], at: start };
+  for (let i = 0; i < chapters.length; i++) {
+    const at = chapters[i].at;
+    if (at < start || at >= end) return { ok: false, index: i, error: `Chapter ${i + 1} is outside the part you kept.` };
+    const next = i + 1 < chapters.length ? chapters[i + 1].at : end;
+    if (next - at < CHAPTER_MIN_MS) return { ok: false, index: i, error: `Chapter ${i + 1} is shorter than 10 seconds.` };
+  }
+  return { ok: true, chapters };
+}
+
 function cleanTrim(start, end, durationMs) {
   const s = Math.max(0, Math.min(durationMs, Math.round(Number(start) || 0)));
   const e = end == null ? null : Math.max(s + 1000, Math.min(durationMs, Math.round(Number(end) || durationMs)));
@@ -245,6 +285,7 @@ function view(v, me, people, extra = {}) {
     trimStartMs: v.trim_start_ms,
     trimEndMs: v.trim_end_ms,
     chapters: JSON.parse(v.chapters || "[]"),
+    padding: Boolean(v.padding),
     src: `/api/explain/media/${v.id}.${ext}`,
     poster: v.poster ? `/api/explain/media/${v.id}.jpg?v=${v.updated_at}` : null,
     visibility: v.visibility,
@@ -310,7 +351,7 @@ function createExplainRouter() {
     if (!ext) bad("Videos must be WebM or MP4.");
     const size = Math.round(Number(b.size));
     if (!(size > 0)) bad("The video is empty.");
-    if (size > MAX_BYTES) bad(`Videos can be up to ${Math.round(MAX_BYTES / 1024 / 1024)} MB. Try a shorter one, or record at a lower quality.`);
+    if (size > MAX_BYTES) bad(`Your video is over ${Math.round(MAX_BYTES / 1024 / 1024)} MB. Trim it or record again.`, 400, { maxBytes: MAX_BYTES });
     const durationMs = Math.round(Number(b.durationMs));
     if (!(durationMs >= 3000)) bad("Record at least a few seconds.");
     if (durationMs > MAX_MS + 30_000) bad("Videos can be up to 20 minutes.");
@@ -318,16 +359,16 @@ function createExplainRouter() {
     if (!title) bad("Give the video a title.");
     const source = SOURCES.has(b.source) ? b.source : "camera";
     const used = await get("SELECT COALESCE(SUM(size), 0) AS n FROM explain_videos WHERE username=? AND status != 'deleted'", [me]);
-    if (Number(used.n) + size > USER_BYTES) bad("You have used your video space. Delete an old video to add a new one.", 413);
+    if (Number(used.n) + size > USER_BYTES) bad("You have used your video space. Delete an old video to add a new one.", 413, { used: Number(used.n), userBytes: USER_BYTES });
     const total = await get("SELECT COALESCE(SUM(size), 0) AS n FROM explain_videos WHERE status != 'deleted'");
     if (Number(total.n) + size > TOTAL_BYTES) bad("Video space on NexoraGuru is full right now. Please try again later.", 507);
     const id = crypto.randomBytes(12).toString("base64url");
     const now = Date.now();
     const [ts, te] = cleanTrim(b.trimStartMs, b.trimEndMs, durationMs);
     await run(
-      `INSERT INTO explain_videos(id, username, kind, target, about, title, note, source, mime, size, duration_ms, trim_start_ms, trim_end_ms, chapters, visibility, created_at, updated_at)
-       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-      [id, me, b.kind, b.target, b.kind === "learn" ? cleanAbout(b.about) || null : null, title, String(b.note || "").trim().slice(0, NOTE_MAX), source, mime, size, durationMs, ts, te, JSON.stringify(cleanChapters(b.chapters, durationMs)), b.visibility === "private" ? "private" : "public", now, now],
+      `INSERT INTO explain_videos(id, username, kind, target, about, title, note, source, mime, size, duration_ms, trim_start_ms, trim_end_ms, chapters, visibility, padding, created_at, updated_at)
+       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      [id, me, b.kind, b.target, b.kind === "learn" ? cleanAbout(b.about) || null : null, title, String(b.note || "").trim().slice(0, NOTE_MAX), source, mime, size, durationMs, ts, te, JSON.stringify(cleanChapters(b.chapters, durationMs)), b.visibility === "private" ? "private" : "public", b.padding === true ? 1 : 0, now, now],
     );
     fs.writeFileSync(path.join(DIR, `${id}.${ext}`), Buffer.alloc(0));
     return id;
@@ -489,6 +530,12 @@ function createExplainRouter() {
     res.json({ ok: true, videos });
   }));
 
+  /** The real limits, so screens never hard-code them. */
+  router.get("/api/explain/limits", auth, light, wrap(async (req, res) => {
+    const used = await get("SELECT COALESCE(SUM(size), 0) AS n FROM explain_videos WHERE username=? AND status != 'deleted'", [req.sessionUser.username]);
+    res.json({ ok: true, maxBytes: MAX_BYTES, maxMs: MAX_MS, userBytes: USER_BYTES, used: Number(used.n), chapterMinMs: CHAPTER_MIN_MS, maxChapters: MAX_CHAPTERS, chapterSegmentsMin: CHAPTER_SEGMENTS_MIN });
+  }));
+
   router.get("/api/explain/mine", auth, light, wrap(async (req, res) => {
     const me = req.sessionUser.username;
     const rows = await all("SELECT * FROM explain_videos WHERE username=? AND status IN ('ready','hidden') ORDER BY created_at DESC LIMIT 200", [me]);
@@ -525,14 +572,29 @@ function createExplainRouter() {
     }
     if (b.note !== undefined) (sets.push("note=?"), vals.push(String(b.note).trim().slice(0, NOTE_MAX)));
     if (b.visibility !== undefined) (sets.push("visibility=?"), vals.push(b.visibility === "private" ? "private" : "public"));
-    if (b.chapters !== undefined) (sets.push("chapters=?"), vals.push(JSON.stringify(cleanChapters(b.chapters, v.duration_ms))));
+    if (b.padding !== undefined) {
+      if (typeof b.padding !== "boolean") bad("Padding is on or off.");
+      sets.push("padding=?");
+      vals.push(b.padding ? 1 : 0);
+    }
+    let [ts, te] = [v.trim_start_ms, v.trim_end_ms];
     if (b.trimStartMs !== undefined || b.trimEndMs !== undefined) {
-      const [ts, te] = cleanTrim(b.trimStartMs ?? v.trim_start_ms, b.trimEndMs === undefined ? v.trim_end_ms : b.trimEndMs, v.duration_ms);
+      [ts, te] = cleanTrim(b.trimStartMs ?? v.trim_start_ms, b.trimEndMs === undefined ? v.trim_end_ms : b.trimEndMs, v.duration_ms);
       sets.push("trim_start_ms=?", "trim_end_ms=?");
       vals.push(ts, te);
     }
-    if (!sets.length) bad("Nothing to change.");
-    await run(`UPDATE explain_videos SET ${sets.join(", ")}, updated_at=? WHERE id=?`, [...vals, Date.now(), v.id]);
+    if (b.chapters !== undefined) {
+      // Chapters saved before the rules stay as they are until they change.
+      const same = JSON.stringify(cleanChapters(b.chapters, v.duration_ms)) === v.chapters;
+      if (!same) {
+        const c = checkChapters(b.chapters, { durationMs: v.duration_ms, trimStartMs: ts, trimEndMs: te });
+        if (!c.ok) bad(c.error, 400, { field: "chapters", index: c.index });
+        sets.push("chapters=?");
+        vals.push(JSON.stringify(c.chapters));
+      }
+    }
+    if (!sets.length && b.chapters === undefined) bad("Nothing to change.");
+    if (sets.length) await run(`UPDATE explain_videos SET ${sets.join(", ")}, updated_at=? WHERE id=?`, [...vals, Date.now(), v.id]);
     const r = await get("SELECT * FROM explain_videos WHERE id=?", [v.id]);
     const { counts, mine } = await votesFor([r.id], v.username);
     res.json({ ok: true, video: view(r, req.sessionUser.username, await people([r.username]), { votes: counts.get(r.id) || 0, voted: mine.has(r.id) }) });
@@ -610,4 +672,4 @@ function createExplainRouter() {
   return router;
 }
 
-module.exports = { createExplainRouter, targetInfo, fileOf, posterOf };
+module.exports = { createExplainRouter, targetInfo, fileOf, posterOf, checkChapters, CHAPTER_MIN_MS, CHAPTER_SEGMENTS_MIN };

@@ -15,7 +15,7 @@ import { translator } from '../../i18n/index.ts'
 import { Stage, type StageProps } from '../Stage.tsx'
 import { TwoWorlds, type WorldView } from '../time/TwoWorlds.tsx'
 import { withKnobs, type StoryRecord, type StoryRun } from '../time/story.ts'
-import { changedText, cleanKnobs, knobValue, valueText, type KnobDef, type KnobValue } from './knobs.ts'
+import { changedText, cleanKnobs, knobName, knobValue, valueText, type KnobDef, type KnobValue } from './knobs.ts'
 
 export interface KnobLabProps {
   record: StoryRecord
@@ -91,7 +91,7 @@ export function KnobLab({ record, first, knobs, run, views, compareView, lang, l
           {knobs.map((d) => (
             <div key={d.id} className="ev-knob">
               <span className="ev-knob-name" id={`${headId}-${d.id}`}>
-                {t(d.label)}
+                {knobName(t, d)}
               </span>
               <span className="ev-seg" role="group" aria-labelledby={`${headId}-${d.id}`}>
                 {d.values.map((v) => (

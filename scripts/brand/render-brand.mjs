@@ -60,6 +60,8 @@ copyFileSync(join(OUT, 'favicon.ico'), join(PUB, 'favicon.ico'))
 // Home-screen / PWA icons
 await icon(join(OUT, 'ngmark-apple.svg'), 180, join(OUT, 'apple-touch-icon.png'))
 copyFileSync(join(OUT, 'apple-touch-icon.png'), join(PUB, 'apple-touch-icon.png'))
+// The mark at the top of every email (src/emails), 32px shown at 2x.
+await icon(join(OUT, 'ngmark-on-light.svg'), 64, join(OUT, 'email-mark.png'))
 await icon(join(OUT, 'ngmark-tile.svg'), 192, join(OUT, 'icon-192.png'))
 await icon(join(OUT, 'ngmark-tile.svg'), 512, join(OUT, 'icon-512.png'))
 await icon(join(OUT, 'ngmark-maskable.svg'), 192, join(OUT, 'icon-maskable-192.png'))
