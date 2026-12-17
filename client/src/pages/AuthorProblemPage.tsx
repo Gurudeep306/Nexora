@@ -817,7 +817,7 @@ function PublishTab({
           try {
             await api.delete(`/api/authoring/${id}`)
             toast.success('Draft deleted')
-            navigate('/admin?section=authored')
+            navigate('/admin/authored')
           } catch (e) {
             toast.error(e instanceof ApiError ? e.message : 'Could not delete')
           }
