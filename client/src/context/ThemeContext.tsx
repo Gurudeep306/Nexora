@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { DEFAULT_LOOK, lookAttributes, sanitizeLook, type Look } from '@/theme/look'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { DEFAULT_LOOK, LOOK_V7_KEY, lookAttributes, lookAttributesV7, sanitizeLook, sanitizeLookV7, type Look, type LookV7 } from '@/theme/look'
 import { PALETTE_BY_ID, DEFAULT_PALETTE, resolveMode, type Palette, type ThemeMode } from '@/theme/palettes'
 import { oklchToHex } from '@/theme/color'
 import { loadCodeFont, loadUiFont } from '@/theme/fontLoaders'
@@ -44,6 +44,9 @@ interface ThemeValue {
   resetLook: () => void
   /** Most recently applied themes, newest first. */
   recentThemes: string[]
+  /** Nexora Ink's Appearance (Look v7: text size, reading font, reduce motion, underlined links). */
+  inkLook: LookV7
+  setInkLook: (patch: Partial<Omit<LookV7, 'v'>>) => void
 }
 
 const ThemeContext = createContext<ThemeValue | null>(null)
@@ -70,6 +73,16 @@ function readLook(): Look {
   }
 }
 
+/** Look v7: its own key, else migrated from the v6 look (theme/look.ts). */
+function readInkLook(): LookV7 {
+  try {
+    const own = localStorage.getItem(LOOK_V7_KEY)
+    return sanitizeLookV7(JSON.parse(own ?? localStorage.getItem(LOOK_KEY) ?? 'null'))
+  } catch {
+    return sanitizeLookV7(null)
+  }
+}
+
 function readRecent(): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]')
@@ -88,6 +101,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [system, setSystem] = useState<ThemeMode>(systemMode)
   const [look, setLookState] = useState<Look>(readLook)
   const ink = useInk()
+  const [inkLook, setInkLookState] = useState<LookV7>(readInkLook)
+  // Under Nexora Ink the v7 attributes are on <html>; without it they are removed.
+  useEffect(() => {
+    const root = document.documentElement
+    for (const [k, v] of Object.entries(lookAttributesV7(inkLook))) {
+      if (ink && v !== undefined) root.setAttribute(k, v)
+      else root.removeAttribute(k)
+    }
+  }, [ink, inkLook])
+  const setInkLook = useCallback((patch: Partial<Omit<LookV7, 'v'>>) => {
+    setInkLookState((prev) => {
+      const next = sanitizeLookV7({ ...prev, ...patch, v: 7 })
+      try {
+        localStorage.setItem(LOOK_V7_KEY, JSON.stringify(next))
+      } catch {
+        /* still applies for this visit */
+      }
+      return next
+    })
+  }, [])
   const [recentThemes, setRecent] = useState<string[]>(readRecent)
   const shown = look
 
@@ -103,6 +136,25 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const preferredMode: ThemeMode = appearance === 'system' ? system : appearance
   const mode = resolveMode(palette, preferredMode)
   const modeLocked = !(palette.dark && palette.light)
+
+  // A mode change never animates under Nexora Ink: transitions are off for one frame (01 §7).
+  const lastMode = useRef(mode)
+  useEffect(() => {
+    if (lastMode.current === mode) return
+    lastMode.current = mode
+    if (!ink) return
+    const root = document.documentElement
+    root.setAttribute('data-theme-switching', '')
+    let b = 0
+    const a = requestAnimationFrame(() => {
+      b = requestAnimationFrame(() => root.removeAttribute('data-theme-switching'))
+    })
+    return () => {
+      cancelAnimationFrame(a)
+      cancelAnimationFrame(b)
+      root.removeAttribute('data-theme-switching')
+    }
+  }, [mode, ink])
 
   useEffect(() => {
     const root = document.documentElement
@@ -203,8 +255,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       applyLook: setLook,
       resetLook,
       recentThemes,
+      inkLook,
+      setInkLook,
     }),
-    [appearance, setAppearance, followSiteMode, cycle, mode, modeLocked, preferredMode, look, shown, palette, setLook, resetLook, recentThemes],
+    [appearance, setAppearance, followSiteMode, cycle, mode, modeLocked, preferredMode, look, shown, palette, setLook, resetLook, recentThemes, inkLook, setInkLook],
   )
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

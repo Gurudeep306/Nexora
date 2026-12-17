@@ -69,7 +69,7 @@ export function handQrCard(url: string, { title, sub, colors = FALLBACK }: { tit
   // and keeps the dots larger than H, so older phone cameras read it faster.
   const m = encodeQr(url, 'Q')
   const centre = m.length >= 33 ? 7 : 5
-  const art = qrArt(m, { quiet: 0, centre, ink, paper, eye: accent, mark: markSvg({ id: 'hqrmark', ink, clay: accent }) })
+  const art = qrArt(m, { quiet: 0, centre, ink, paper, eye: accent, mark: markSvg({ id: 'hqrmark', ink }) })
   const W = 340
   const pad = 30
   const qr = W - pad * 2
@@ -77,7 +77,7 @@ export function handQrCard(url: string, { title, sub, colors = FALLBACK }: { tit
   const k = qr / art.size
   const tick = (x: number, y: number, dx: number, dy: number) => `M${x} ${y + dy * 12}V${y}H${x + dx * 12}`
   const foot = pad + qr
-  const brand = markSvg({ id: 'hqrfoot', ink, clay: accent }).replace('<svg ', `<svg x="${W - pad - 100}" y="${foot + 29}" width="19" height="19" `)
+  const brand = markSvg({ id: 'hqrfoot', ink }).replace('<svg ', `<svg x="${W - pad - 100}" y="${foot + 29}" width="19" height="19" `)
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="QR code: ${esc(title)}">` +
     `<rect width="${W}" height="${H}" rx="24" fill="${paper}"/>` +
@@ -95,10 +95,10 @@ export function handQrCard(url: string, { title, sub, colors = FALLBACK }: { tit
 
 /** A placeholder card with the mark, shown for the moment before the code exists. */
 export function handQrPlaceholder(colors: QrColors = FALLBACK): string {
-  const { paper, ink, accent, muted } = colors
+  const { paper, ink, muted } = colors
   const W = 340
   const H = 30 + 280 + 92
-  const mark = markSvg({ id: 'hqrwait', ink, clay: accent }).replace('<svg ', `<svg x="${W / 2 - 28}" y="${30 + 140 - 28}" width="56" height="56" `)
+  const mark = markSvg({ id: 'hqrwait', ink }).replace('<svg ', `<svg x="${W / 2 - 28}" y="${30 + 140 - 28}" width="56" height="56" `)
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Making your code">` +
     `<rect width="${W}" height="${H}" rx="24" fill="${paper}"/>` +

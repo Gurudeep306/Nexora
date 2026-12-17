@@ -378,6 +378,12 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
                     <Icon name="nexus" className="size-3.5" aria-hidden="true" /> {skill ? 'Skill' : 'Skills'}
                   </Link>
                 )}
+                {/* Hold the Skill link's room until the map arrives, so the bar does not wrap later and push the lesson down (CLS). */}
+                {!structure && (
+                  <span className="nr-bar-link invisible" aria-hidden="true">
+                    <Icon name="nexus" className="size-3.5" aria-hidden="true" /> Skill
+                  </span>
+                )}
                 <Link to={`/gate/practice?subject=${encodeURIComponent(subject.id)}`} className="nr-bar-link">
                   <Icon name="practice" className="size-3.5" aria-hidden="true" /> Practice
                 </Link>

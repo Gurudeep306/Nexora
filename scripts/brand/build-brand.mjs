@@ -17,16 +17,17 @@ import { fileURLToPath } from 'node:url'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(HERE, '..', '..')
 const OUT = join(ROOT, 'client', 'public', 'brand')
-const { markSvg } = await import(join(ROOT, 'client/src/components/brand/traversal.ts'))
+const { markSvg, MARK_TILE } = await import(join(ROOT, 'client/src/components/brand/traversal.ts'))
 const WM = JSON.parse(readFileSync(join(HERE, 'wordmark-paths.json'), 'utf8'))
 
 /** Ink per ground: the mark, "Nexora", and the quieter "Guru". One colour family, no gradient. */
 export const INK = {
-  dark: { ink: '#f4f4f5', guru: '#a1a1aa' },
-  light: { ink: '#16171a', guru: '#5f6168' },
+  dark: { ink: MARK_TILE.dark.ink, guru: '#a1a1aa' },
+  light: { ink: MARK_TILE.light.ink, guru: '#5f6168' },
 }
-export const TILE = '#16171a'
-export const ON_TILE = '#f4f4f5'
+/** App icons and favicons: the dark tile (06 A1). The stop takes the dark-ground vermilion. */
+export const TILE = MARK_TILE.dark.tile
+export const ON_TILE = MARK_TILE.dark.ink
 
 /** Place a 32-unit mark SVG string at (x, y) with size s inside another SVG. */
 const place = (markSvg, x, y, s) =>

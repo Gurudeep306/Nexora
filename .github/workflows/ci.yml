@@ -18,9 +18,15 @@ on:
   pull_request:
   workflow_dispatch:
 
+# A pull request's newer push cancels its older run. On main a run is never
+# cancelled: merges land every few minutes and a run takes longer than that,
+# so cancelling meant main never finished CI and "Deploy site" (which waits
+# for CI on main) never ran. One run at a time still holds, and while one runs
+# only the newest waiting commit is kept, so the latest main is always tested
+# and deployed next.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   PUPPETEER_SKIP_DOWNLOAD: "1"
@@ -303,8 +309,15 @@ jobs:
         run: npm audit --prefix client --omit=dev --audit-level=high
       - name: Lint
         run: npm run lint --prefix client
+      - name: Nexora Ink banned list (docs/redesign/00-decisions.md §4)
+        run: node scripts/redesign/banned.mjs
       - name: Type-check + build
         run: npm run build --prefix client
+      # First-load chunks (gzip) against scripts/redesign/budget-baseline.json:
+      # no new first-load chunk over 150 kB, no known one growing over 15 kB
+      # (docs/redesign/07-build-order.md §4). Needs only the build above.
+      - name: Nexora Ink first-load budget
+        run: node scripts/redesign/budget.mjs chunks
       # Cloudflare Pages limits: 20,000 files, 25 MiB per file. The GATE
       # figures (client/public/gate-fig → public/gate-fig) must be in dist.
       - name: Cloudflare Pages output check

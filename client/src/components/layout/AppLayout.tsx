@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, ViewTransition } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Topbar } from './Topbar'
@@ -20,6 +20,7 @@ import { PartOff, SectionOff } from '@/components/site/SectionOff'
 import { DUR, EASE_EMPHASIZED } from '@/lib/motion'
 import { useIdleReady } from '@/lib/idle'
 import { paletteIsMounted, queuePalette } from './palette'
+import { useInk } from '@/lib/ink'
 
 // Not needed to draw a page: loaded as their own chunks once the browser is
 // idle (lib/idle.ts), so every page paints and answers sooner.
@@ -29,6 +30,7 @@ const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) =>
 
 export function AppLayout() {
   const location = useLocation()
+  const ink = useInk()
   // Workspace pages (the solver) use the full width; everything else sits in a centred column.
   // Solving and reading use the whole window.
   const wide = location.pathname.startsWith('/solve') || isReaderRoute(location.pathname)
@@ -103,6 +105,17 @@ export function AppLayout() {
           )}
         >
           <div className={cn(!wide && 'mx-auto w-full max-w-[1320px]')}>
+            {ink ? (
+              /* Nexora Ink: React's view transition fades and lifts the page by 6px in
+                 160ms; the frame stays still (styles/ink.css, docs/redesign/01 §8.3). */
+              <ViewTransition default="none" enter="ink-page" exit="ink-page" update="ink-page">
+                <div key={location.pathname}>
+                  <PageErrorBoundary key={location.pathname}>
+                    {sectionOff ? <SectionOff flag={sectionOff} /> : partOff ? <PartOff part={partOff} /> : <Outlet />}
+                  </PageErrorBoundary>
+                </div>
+              </ViewTransition>
+            ) : (
             <AnimatePresence mode="wait">
               <motion.div
                 key={location.pathname}
@@ -119,6 +132,7 @@ export function AppLayout() {
                 </PageErrorBoundary>
               </motion.div>
             </AnimatePresence>
+            )}
           </div>
         </main>
       </div>

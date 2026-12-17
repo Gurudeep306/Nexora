@@ -20,7 +20,11 @@ import {
   type IconSetId,
   type IconShapeId,
 } from '@/theme/iconCatalog'
+import type { LucideIcon } from 'lucide-react'
+import { useInk } from '@/lib/ink'
 import { LUCIDE_PACK, loadIconPack, packKey, useIconChoice, useIconPack } from './iconStore'
+import { LUCIDE_BASE } from './packs/lucide'
+import { LineIcon, type LineIconProps } from '@/icons/line/LineIcon'
 import type { IconName, IconOrBrand } from './names'
 import type { Glyph } from './packs/types'
 import './icon.css'
@@ -64,11 +68,49 @@ function lucideStyleFor(style: string): string {
   return 'regular'
 }
 
-export function Icon(props: Omit<IconProps, 'name'> & { name: IconOrBrand }) {
+/** Nexora Ink icon sizes (01 §6.1): 16 inline and in rows, 20 by default, 24 in empty states and toolbars. */
+export type IconSize = 16 | 20 | 24
+
+/** <Icon icon={Search} />: a Lucide glyph from '@/components/icon/lucide' (docs/redesign/01 §6.2). */
+export interface GlyphIconProps extends Omit<IconProps, 'name' | 'set' | 'style' | 'size'> {
+  icon: LucideIcon
+  size?: IconSize
+  name?: never
+}
+
+/** <Icon line="home" current />: a Nexora Line icon (docs/redesign/01 §6.5–6.8). */
+export type LineGlyphProps = LineIconProps & { name?: never; icon?: never }
+
+export function Icon(
+  props: (Omit<IconProps, 'name'> & { name: IconOrBrand; icon?: never; line?: never }) | (GlyphIconProps & { line?: never }) | LineGlyphProps,
+) {
+  if ('line' in props && props.line) return <LineIcon {...(props as LineIconProps)} />
+  if ('icon' in props && props.icon) return <LucideGlyph {...(props as GlyphIconProps)} />
   return <PackIcon {...(props as IconProps)} />
 }
 
+/* Under Nexora Ink every icon is Lucide at 1.5px on screen whatever its size
+   (absoluteStrokeWidth, D21); the old look keeps Lucide's own default. */
+function LucideGlyph({ icon: G, size = 20, className, label, title, 'aria-label': ariaLabel, ...rest }: GlyphIconProps) {
+  const ink = useInk()
+  const a11yName = label ?? title ?? ariaLabel
+  return (
+    <G
+      size={size}
+      strokeWidth={ink ? 1.5 : undefined}
+      absoluteStrokeWidth={ink || undefined}
+      className={cn('nx-icon shrink-0', className)}
+      aria-hidden={a11yName ? undefined : true}
+      role={a11yName ? 'img' : undefined}
+      aria-label={a11yName}
+      focusable="false"
+      {...rest}
+    />
+  )
+}
+
 function PackIcon({ name, set, style, size, className, label, title, 'aria-label': ariaLabel, ...rest }: IconProps) {
+  const ink = useInk()
   const choice = useIconChoice()
   const info = findIconSet(set ?? choice.set)
   // An explicit set without a style uses that set's default (unless it is the user's set).
@@ -77,8 +119,28 @@ function PackIcon({ name, set, style, size, className, label, title, 'aria-label
   const pack = useIconPack(key)
 
   useEffect(() => {
-    if (!pack) void loadIconPack(key)
-  }, [pack, key])
+    if (!pack && !ink) void loadIconPack(key)
+  }, [pack, key, ink])
+
+  // Nexora Ink: Lucide only, whatever set the person once chose (D21).
+  if (ink) {
+    const L = LUCIDE_BASE[name]
+    if (!L) return null
+    const a11y = label ?? title ?? ariaLabel
+    return (
+      <L
+        size={size ?? 24}
+        strokeWidth={1.5}
+        absoluteStrokeWidth
+        className={cn('nx-icon shrink-0', className)}
+        aria-hidden={a11y ? undefined : true}
+        role={a11y ? 'img' : undefined}
+        aria-label={a11y}
+        focusable="false"
+        {...rest}
+      />
+    )
+  }
 
   const active = pack ?? LUCIDE_PACK
   const activeStyle = pack ? styleId : lucideStyleFor(styleId)
@@ -147,6 +209,9 @@ export interface IconBadgeProps extends Omit<IconProps, 'name'>, BadgeFrameOptio
 }
 
 export function IconBadge({ boxClassName, box, tone, color, onColor, container, shape, ...icon }: IconBadgeProps) {
+  // Nexora Ink: never an icon on a coloured tile (D21) — the plain glyph in the text colour.
+  const ink = useInk()
+  if (ink) return <Icon {...icon} className={cn('text-text-2', icon.className)} />
   return (
     <IconFrame boxClassName={boxClassName} box={box} tone={tone} color={color} onColor={onColor} container={container} shape={shape}>
       <Icon {...icon} className={cn('icon-badge__glyph', icon.className)} />
