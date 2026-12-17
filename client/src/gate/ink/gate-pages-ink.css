@@ -1,0 +1,20 @@
+/*
+  GATE pages that still use the older insight parts (gate/insights/ui.tsx),
+  inside the Ink frame (docs/redesign/00-decisions.md D3, D5, D12; 04 §0.1):
+  the one primary is the ink button, an empty state sits flat (never a box
+  inside a box), and subjects carry no colour of their own (no rainbow per
+  item). Each page's own rebuild replaces these rules as it lands.
+*/
+/* The one primary: ink (D5), never the link colour. */
+:root[data-ui='ink'] .gfi :is(.gbtn[data-variant='primary'], .btn-primary:not(.cbt-submit)) {
+  background-color: var(--primary); background-image: none; color: var(--on-primary); box-shadow: none; border: 1px solid transparent;
+}
+:root[data-ui='ink'] .gfi :is(.gbtn[data-variant='primary'], .btn-primary):hover { background-color: var(--primary); opacity: 0.92; }
+
+/* An empty state inside a panel sits flat on the panel. */
+:root[data-ui='ink'] .gfi .gp .gempty { background: none; background-image: none; box-shadow: none; border: 1px solid transparent; }
+
+/* Lessons: subjects in ink, not one colour each; "Start here" as the ink primary (contrast). */
+:root[data-ui='ink'] .gfi .gl-card { --gl-tone: var(--text-2) !important; }
+:root[data-ui='ink'] .gfi .gl-resume-link { background-color: var(--primary); color: var(--on-primary); }
+:root[data-ui='ink'] .gfi .gl-resume-link:hover { background-color: var(--primary); opacity: 0.92; }

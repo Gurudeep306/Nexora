@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import { MARK_DOT, MARK_G, MARK_N, markWeight } from './traversal'
 import './mark.css'
 
@@ -175,10 +176,32 @@ export function LogoMark({
 
 /** The mark writing itself on a loop, with one quiet line beneath: the page loader. */
 export function MarkLoader({ size = 64, label = 'Loading' }: { size?: number; label?: string }) {
+  const ink = useInk()
+  if (ink) return <InkLoader label={label} />
   return (
     <div className="grid justify-items-center gap-4" role="status">
       <LogoMark size={size} loop />
       <span className="font-serif text-[15px] text-text-muted italic">{label}…</span>
+    </div>
+  )
+}
+
+/**
+ * Nexora Ink's loader (docs/redesign/05 A2): the mark writes once at 48 px and
+ * stays still; only a wait longer than 2.4 s starts the loop and says so.
+ */
+function InkLoader({ label }: { label: string }) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const t = window.setTimeout(() => setSlow(true), 2400)
+    return () => window.clearTimeout(t)
+  }, [])
+  return (
+    <div className="grid justify-items-center gap-3" role="status" aria-label={`${label}…`}>
+      <LogoMark size={48} write loop={slow} />
+      <span className="text-[length:var(--t-sm)] text-[color:var(--text-3)]" style={{ visibility: slow ? 'visible' : 'hidden' }} aria-hidden="true">
+        {label}…
+      </span>
     </div>
   )
 }

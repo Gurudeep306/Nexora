@@ -1,0 +1,32 @@
+/* GATE past questions under Nexora Ink (04 §3.2): search, the views as one line, and the subjects as one table. */
+:root[data-ui='ink'] .pqi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+:root[data-ui='ink'] .pqi-search { max-inline-size: 560px; }
+:root[data-ui='ink'] .pqi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pqi-views { display: flex; flex-wrap: wrap; gap: var(--s2); }
+:root[data-ui='ink'] .pqi-view {
+  display: inline-flex; align-items: center; gap: var(--s2); min-block-size: 36px; padding-inline: var(--s3);
+  border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); text-decoration: none;
+  font: var(--w-ui) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .pqi-view:hover { background-color: var(--surface-3); }
+:root[data-ui='ink'] .pqi-view:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .pqi-view-n { color: var(--text-2); }
+:root[data-ui='ink'] .pqi-browse { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); justify-items: start; }
+:root[data-ui='ink'] .pqi-browse > :not(:first-child) { justify-self: stretch; }
+:root[data-ui='ink'] .pqi-table { overflow-x: auto; }
+:root[data-ui='ink'] .pqi-num { text-align: end; white-space: nowrap; }
+:root[data-ui='ink'] .pqi-name { color: var(--text); text-decoration: none; font-weight: var(--w-label); }
+:root[data-ui='ink'] .pqi-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .pqi-acts { text-align: end; white-space: nowrap; }
+:root[data-ui='ink'] .pqi-act { margin-inline-start: var(--s3); color: var(--link); text-decoration: none; font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .pqi-act:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] :is(.pqi-name, .pqi-act):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+/* The one primary: an ink button (D5). */
+:root[data-ui='ink'] .pqi-primary {
+  display: inline-flex; align-items: center; min-block-size: 36px; padding-inline: var(--s4); border-radius: var(--r-sm);
+  background-color: var(--primary); color: var(--on-primary); text-decoration: none; font: var(--w-label) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .pqi-primary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .pqi-table :is(th, td):nth-child(3) { display: none; }
+}
