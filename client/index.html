@@ -87,6 +87,11 @@
         } catch (e) { /* storage blocked: today's look */ }
         if (ink) {
           d.setAttribute('data-ui', 'ink');
+          /* Ink's icons and manifest (public/ink/, theme/inkIcons.ts keeps them in step later). */
+          [['link[rel="icon"][type="image/svg+xml"]', '/ink/icon.svg'], ['link[rel="icon"]:not([type])', '/ink/favicon.ico'], ['link[rel="apple-touch-icon"]', '/ink/apple-touch-icon.png'], ['link[rel="manifest"]', '/ink/manifest.webmanifest']].forEach(function (x) {
+            var l = document.querySelector(x[0]);
+            if (l) { l.setAttribute('data-old-href', l.getAttribute('href') || ''); l.setAttribute('href', x[1]); if (l.hasAttribute('sizes')) { l.setAttribute('data-old-sizes', l.getAttribute('sizes')); l.setAttribute('sizes', '32x32'); } }
+          });
           /* Look v7 (theme/look.ts sanitizeLookV7): its own key, else migrated from the v6 look. */
           var v7 = null;
           try {
