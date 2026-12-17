@@ -15,14 +15,14 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/sc/collapsible'
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/sc/drawer'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
 import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
 import { Segmented } from '@/components/sc/segmented'
 import { Slider } from '@/components/sc/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/sc/toggle-group'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { Icon } from '@/components/icon/Icon'
-import { Check, ChevronLeft, ChevronRight } from '@/components/icon/lucide'
+import { CalendarArrowUp, ChevronLeft, ChevronRight, Circle, CircleCheck } from '@/components/icon/lucide'
 import { toast } from '@/components/shell/feedback/toast'
 import { useViewport } from '@/components/shell/useViewport'
 import { useAuth } from '@/context/AuthContext'
@@ -85,7 +85,8 @@ function ExamField({ plan, paper, disabled, onChange }: { plan: StudyPlan; paper
           else if (v === 'other') setDate(y || String(year + 1), m || '02', d || '01')
           else {
             const s = sessionById(v)
-            if (s) onChange({ examDate: s.date, examSession: s.id as ExamSession })
+            // A sitting belongs to one paper; the plan follows it (the server refuses a CS sitting on a DA plan).
+            if (s) onChange({ examDate: s.date, examSession: s.id as ExamSession, ...(plan.exam === 'BOTH' ? {} : { exam: s.paper }) })
           }
         }}
       >
@@ -190,31 +191,37 @@ function Rail({ plan, paper, readOnly, subjects, onChange }: { plan: StudyPlan; 
 function BlockCard({ b, today, readOnly, onDone, onMove }: { b: Block; today: string; readOnly: boolean; onDone: (b: Block) => void; onMove: (b: Block, to: string) => void }) {
   const t = b.task
   const targets = [today, shiftDay(today, 1), shiftDay(today, 2), shiftDay(today, 3), shiftDay(today, 7)].filter((d) => d !== b.date)
+  const name = blockTitle(t)
+  const head = t.kind === 'mock' ? 'Full mock test' : `${t.kind === 'revise' ? 'Revise ' : ''}${shortSubject(t.subjectName ?? t.subject ?? 'Mixed')}`
   return (
-    <div className="pli-block" data-kind={t.kind} data-done={b.done || undefined} role="group" aria-label={blockTitle(t)}>
-      <Link className="pli-block-title" to={taskHref(b)}>
-        {blockTitle(t)}
+    <div className="pli-block" data-kind={t.kind} data-done={b.done || undefined} role="group" aria-label={name}>
+      <Link className="pli-block-title" to={taskHref(b)} title={name}>
+        {head}
       </Link>
+      {t.topicName && <span className="pli-block-topic">{t.topicName}</span>}
       <span className="pli-block-facts tnum">
-        {t.hours} h{t.questions ? ` · ${t.questions} past questions` : ''}
-        {b.date !== b.planned && ` · moved from ${dayLabel(b.planned)}`}
+        {t.hours} h{t.questions ? ` · ${t.questions} PYQs` : ''}
+        {b.date !== b.planned && ` · from ${dayLabel(b.planned)}`}
       </span>
       {!readOnly && (
         <span className="pli-block-acts">
-          <Button variant="ghost" size="sm" aria-pressed={b.done} onClick={() => onDone(b)}>
-            {b.done && <Icon icon={Check} size={16} />}
-            {b.done ? 'Done' : 'Mark done'}
+          <Button variant="ghost" size="icon-sm" aria-pressed={b.done} aria-label={b.done ? `Done: ${name}. Mark not done` : `Mark done: ${name}`} title={b.done ? 'Done' : 'Mark done'} onClick={() => onDone(b)}>
+            <Icon icon={b.done ? CircleCheck : Circle} size={16} />
           </Button>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>Move to…</DropdownMenuTrigger>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`Move ${name} to another day`} title="Move to…" />}>
+              <Icon icon={CalendarArrowUp} size={16} />
+            </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Move “{blockTitle(t)}” to</DropdownMenuLabel>
-              {targets.map((d) => (
-                <DropdownMenuItem key={d} onClick={() => onMove(b, d)}>
-                  {d === today ? 'Today' : d === shiftDay(today, 1) ? 'Tomorrow' : dayLabel(d)}
-                </DropdownMenuItem>
-              ))}
-              {b.date !== b.planned && <DropdownMenuItem onClick={() => onMove(b, b.planned)}>Back to {dayLabel(b.planned)}</DropdownMenuItem>}
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Move to</DropdownMenuLabel>
+                {targets.map((d) => (
+                  <DropdownMenuItem key={d} onClick={() => onMove(b, d)}>
+                    {d === today ? 'Today' : d === shiftDay(today, 1) ? 'Tomorrow' : dayLabel(d)}
+                  </DropdownMenuItem>
+                ))}
+                {b.date !== b.planned && <DropdownMenuItem onClick={() => onMove(b, b.planned)}>Back to {dayLabel(b.planned)}</DropdownMenuItem>}
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </span>
@@ -223,10 +230,15 @@ function BlockCard({ b, today, readOnly, onDone, onMove }: { b: Block; today: st
   )
 }
 
-function DayColumn({ date, today, blocks, carried, readOnly, studyDay, onDone, onMove, head }: { date: string; today: string; blocks: Block[]; carried?: Block[]; readOnly: boolean; studyDay: boolean; onDone: (b: Block) => void; onMove: (b: Block, to: string) => void; head?: ReactNode }) {
+function DayColumn({ date, today, blocks: all, carried, readOnly, studyDay, onDone, onMove, head, level = 3 }: { date: string; today: string; blocks: Block[]; carried?: Block[]; readOnly: boolean; studyDay: boolean; onDone: (b: Block) => void; onMove: (b: Block, to: string) => void; head?: ReactNode; level?: 2 | 3 }) {
+  // A missed block lives in today's "Carried over", not twice: past days show what was done.
+  const past = date < today
+  const blocks = past ? all.filter((b) => b.done) : all
+  const missed = past && all.length > blocks.length
+  const H = level === 2 ? 'h2' : 'h3'
   return (
-    <section className="pli-day" data-today={date === today || undefined} aria-label={dayLabel(date, true)}>
-      <h3 className="pli-day-h">{head ?? (date === today ? `Today · ${dayLabel(date)}` : dayLabel(date))}</h3>
+    <section className="pli-day" data-today={date === today || undefined} data-past={past || undefined} aria-label={dayLabel(date, true)}>
+      <H className="pli-day-h">{head ?? (date === today ? `Today · ${dayLabel(date)}` : dayLabel(date))}</H>
       {carried && carried.length > 0 && (
         <div className="pli-carried">
           <p className="pli-carried-h">Carried over ({carried.length})</p>
@@ -238,7 +250,8 @@ function DayColumn({ date, today, blocks, carried, readOnly, studyDay, onDone, o
       {blocks.map((b) => (
         <BlockCard key={b.id} b={b} today={today} readOnly={readOnly} onDone={onDone} onMove={onMove} />
       ))}
-      {!blocks.length && !(carried && carried.length) && <p className="pli-rest">{studyDay ? 'Nothing planned' : 'Rest day'}</p>}
+      {missed && <p className="pli-rest">Carried over to today</p>}
+      {!blocks.length && !missed && !(carried && carried.length) && <p className="pli-rest">{studyDay ? 'Nothing planned' : 'Rest day'}</p>}
     </section>
   )
 }
@@ -255,7 +268,8 @@ export default function GatePlannerInk() {
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const plan = draft ?? stored.plan ?? DEFAULT_PLAN
-  const paper = plan.exam ?? (exam === 'DA' ? 'DA' : 'CSE')
+  // The sittings follow the frame's paper menu (examStore), like every GATE page.
+  const paper: 'CSE' | 'DA' | 'BOTH' = plan.exam === 'BOTH' ? 'BOTH' : exam
   const today = indiaToday()
   const readOnly = !!plan.examDate && plan.examDate < today
 
@@ -389,7 +403,7 @@ export default function GatePlannerInk() {
         {!plan.examDate && nextSitting && !readOnly && (
           <p className="pli-note">
             Using a 12-week plan. {nextSitting.id} is on {dayLabel(nextSitting.date, true)}.{' '}
-            <button type="button" className="pli-link" onClick={() => change({ examDate: nextSitting.date, examSession: nextSitting.id })}>
+            <button type="button" className="pli-link" onClick={() => change({ examDate: nextSitting.date, examSession: nextSitting.id, ...(plan.exam === 'BOTH' ? {} : { exam: nextSitting.paper }) })}>
               Use this date
             </button>
           </p>
@@ -419,7 +433,7 @@ export default function GatePlannerInk() {
             ) : (
               <div className="pli-list">
                 {Array.from({ length: 8 }, (_, i) => shiftDay(today, i)).map((d) => (
-                  <DayColumn key={d} date={d} today={today} blocks={byDay.get(d) ?? []} carried={d === today ? carried : undefined} readOnly={readOnly} studyDay={plan.days.includes(new Date(`${d}T00:00:00Z`).getUTCDay())} onDone={onDone} onMove={onMove} />
+                  <DayColumn key={d} level={2} date={d} today={today} blocks={byDay.get(d) ?? []} carried={d === today ? carried : undefined} readOnly={readOnly} studyDay={plan.days.includes(new Date(`${d}T00:00:00Z`).getUTCDay())} onDone={onDone} onMove={onMove} />
                 ))}
                 <p className="pli-note">
                   Later: {[...byDay.keys()].filter((d) => d > shiftDay(today, 7)).length} more study days, to {plan.examDate ? dayLabel(plan.examDate, true) : 'the end of the 12 weeks'}.

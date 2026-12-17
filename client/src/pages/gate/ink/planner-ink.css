@@ -27,7 +27,7 @@
 :root[data-ui='ink'] .pli-saved[data-state='error'] { color: var(--err); }
 :root[data-ui='ink'] .pli-phone-bar { display: flex; align-items: center; gap: var(--s3); }
 :root[data-ui='ink'] .pli-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s2); }
-@media (max-width: 1279.98px) { :root[data-ui='ink'] .pli-week { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1439.98px) { :root[data-ui='ink'] .pli-week { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 :root[data-ui='ink'] .pli-day { display: grid; align-content: start; gap: var(--s2); min-inline-size: 0; min-block-size: 120px; padding: var(--s2); border: 1px solid transparent; border-radius: var(--r-sm); }
 :root[data-ui='ink'] .pli-day[data-today] { background-color: var(--surface-2); }
 :root[data-ui='ink'] .pli-day-h { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
@@ -37,8 +37,11 @@
 :root[data-ui='ink'] .pli-block[data-done] .pli-block-title { color: var(--text-3); text-decoration: line-through; }
 :root[data-ui='ink'] .pli-block-title { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; overflow-wrap: anywhere; }
 :root[data-ui='ink'] .pli-block-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .pli-block-topic { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--text-2); font-size: var(--t-cap); line-height: 16px; }
+:root[data-ui='ink'] .pli-day[data-past] .pli-day-h { color: var(--text-3); }
 :root[data-ui='ink'] .pli-block-facts { color: var(--text-3); font-size: var(--t-cap); }
-:root[data-ui='ink'] .pli-block-acts { display: flex; flex-wrap: wrap; gap: var(--s1); margin-inline: calc(-1 * var(--s2)); }
+:root[data-ui='ink'] .pli-block-acts { display: flex; gap: var(--s1); margin-inline-start: calc(-1 * var(--s1)); }
+:root[data-ui='ink'] .pli-block[data-done] .pli-block-acts [aria-pressed='true'] { color: var(--ok); }
 :root[data-ui='ink'] .pli-carried { display: grid; gap: var(--s2); padding-block-end: var(--s2); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
 :root[data-ui='ink'] .pli-carried-h { margin: 0; color: var(--text-2); font-size: var(--t-cap); }
 :root[data-ui='ink'] .pli-list { display: grid; gap: var(--s3); }
