@@ -26,11 +26,15 @@
              tls, dnsMs), defaults in visit.ts's MODEL_DEFAULTS
     dns      { name, type? }: our lab looks the name up live from the root
              servers and the stage plays each question and answer (P29)
+  machine  the toy machine's cells (Module 15, P42): the scene plays the
+             machine instead of a browser and a server, and its actions
+             are the machine's (step, run, set, encode, reset)
 
   A scene with no actions shows its views with nothing played yet.
 */
-import type { StoryAction, StoryRecord, StoryRun } from '../views/time/story.ts'
-import { firstActions, playStory, storyRecord } from '../views/time/story.ts'
+import type { MachineAction } from '../engines/machine/core/engine.ts'
+import type { SceneStory, StoryAction, StoryRun } from '../views/time/story.ts'
+import { firstActions, machineStory, playStory, storyRecord } from '../views/time/story.ts'
 import type { ViewId } from '../views/Stage.tsx'
 import type { LessonBundle } from './content.ts'
 import type { VisitModel } from '../engines/wire/core/visit.ts'
@@ -38,7 +42,7 @@ import type { VisitModel } from '../engines/wire/core/visit.ts'
 export interface SceneDef {
   views: ViewId[]
   parts: string[]
-  actions?: StoryAction[]
+  actions?: StoryAction[] | MachineAction[]
   at?: number
   host?: string
   entry?: string
@@ -47,22 +51,25 @@ export interface SceneDef {
   visit?: 'own' | 'model'
   model?: Partial<VisitModel>
   dns?: { name: string; type?: string }
+  machine?: (number | string)[]
 }
 
 const base = (f: string) => f.split('/').pop()!
 
 /** The story record a scene plays: the lesson's code on its host, the scene's actions, seed 1. */
-export function sceneRecord(bundle: LessonBundle, scene: SceneDef): StoryRecord {
+export function sceneRecord(bundle: LessonBundle, scene: SceneDef): SceneStory {
+  if (scene.machine) return machineStory(scene.machine, (scene.actions ?? []) as MachineAction[])
   const files: Record<string, string> = {}
   for (const [path, text] of Object.entries(bundle.files)) files[base(path)] = text
   const entry = base(scene.entry ?? bundle.lesson.code[0] ?? 'server.js')
   // A played scene opens on its first action: the learner's answers and the rest follow as they go on (roles/RoleStage).
-  const actions = scene.play === 'server' ? (scene.actions ?? []).slice(0, 1) : [...(scene.actions ?? [])]
+  const story = (scene.actions ?? []) as StoryAction[]
+  const actions = scene.play === 'server' ? story.slice(0, 1) : [...story]
   return storyRecord({ files, entry, host: scene.host ?? 'shop.example', ...(scene.play === 'server' ? { played: true } : {}) }, actions)
 }
 
 /** The record cut before the step a prediction asks about (the stage waits there until the answer). */
-export function beforeAnswer(record: StoryRecord, scene: SceneDef): StoryRecord {
+export function beforeAnswer<R extends SceneStory>(record: R, scene: SceneDef): R {
   return scene.at ? firstActions(record, scene.at - 1) : record
 }
 
@@ -73,7 +80,7 @@ export function openingStep(run: StoryRun, scene: SceneDef, answered: boolean): 
   return run.steps.length - 1
 }
 
-export type Player = (record: StoryRecord) => Promise<StoryRun>
+export type Player = (record: SceneStory) => Promise<StoryRun>
 
 /** Plays each record once (the same record always gives the same run, story.ts). */
 export function cachedPlayer(play: Player): Player {
@@ -91,7 +98,8 @@ export function cachedPlayer(play: Player): Player {
 }
 
 /** Plays a story in the page: the Browser model with the Sandbox's code in a worker. */
-export async function playInPage(record: StoryRecord): Promise<StoryRun> {
+export async function playInPage(record: SceneStory): Promise<StoryRun> {
+  if (record.engine === 'machine') return playStory(record, { sandbox: () => Promise.reject(new Error('the toy machine needs no server')) })
   const { Sandbox } = await import('../engines/sandbox/engine.ts')
   return playStory(record, { sandbox: (o) => Sandbox.app(o) })
 }

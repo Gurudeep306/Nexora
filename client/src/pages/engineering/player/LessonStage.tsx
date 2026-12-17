@@ -26,6 +26,7 @@ import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/sc/button'
 import type { Translator } from '@/engineering/i18n/t'
 import { BROWSER_VERSION, type BrowserAction } from '@/engineering/engines/browser/core/browser'
+import { MACHINE_VERSION } from '@/engineering/engines/machine/core/engine'
 import { ServerRole } from '@/engineering/roles/ServerRole'
 import { deviceError, reportDeviceError, VIEWS_VERSION } from '@/engineering/rig/report'
 import { Stage, type StageApi } from '@/engineering/views/Stage'
@@ -114,7 +115,8 @@ function StoryStage({ t, lang, bundle, stepId, sceneName, waiting, play, label, 
     Promise.resolve()
       .then(() => {
         const opening = sceneRecord(bundle, scene)
-        const full = more.length ? { ...opening, actions: [...opening.actions, ...more] } : opening
+        // the learner's own moves (Be the system, Send your own) only extend a browser story
+        const full = more.length && opening.engine === 'browser' ? { ...opening, actions: [...opening.actions, ...more] } : opening
         return play(waiting ? beforeAnswer(full, scene) : full)
       })
       .then(
@@ -122,7 +124,7 @@ function StoryStage({ t, lang, bundle, stepId, sceneName, waiting, play, label, 
         (e) => {
           // Shown in the console too, so the lesson runner and a developer see it (the learner sees "couldn't run").
           console.error('Engineering: a step could not run', e)
-          reportDeviceError(deviceError(e, { lesson: lessonId, step: stepId, engine: 'browser', version: BROWSER_VERSION }))
+          reportDeviceError(deviceError(e, { lesson: lessonId, step: stepId, engine: scene.machine ? 'machine' : 'browser', version: scene.machine ? MACHINE_VERSION : BROWSER_VERSION }))
           if (live) setState({ key, run: null, failed: true })
         },
       )
@@ -153,7 +155,8 @@ function StoryStage({ t, lang, bundle, stepId, sceneName, waiting, play, label, 
         events={run.events}
         steps={run.steps}
         views={scene.views}
-        provenance="Live"
+        // the toy machine is a model, and says so (ENGINES.md §11)
+        provenance={scene.machine ? 'Model' : 'Live'}
         lang={lang}
         files={run.files}
         initialStep={openingStep(run, scene, !waiting)}
