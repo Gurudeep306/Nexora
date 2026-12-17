@@ -2279,3 +2279,764 @@ Desktop (address: /gate/tests/:id?view=questions or /gate/cbt/:paperId/result/:a
   30 attempts (test in `tests/gate-paper-attempts.test.js`).
 
 ---
+### 3.7 Review (`/gate/review`) — spaced repetition
+
+- **Job:** bring back the questions you are about to forget, a few minutes a day, and say plainly
+  how well you remember.
+- **Today** (`d_gate_review.png`, `pages/gate/GateReviewPage.tsx`, `gate/practice/Forecast.tsx`):
+  nothing due shows a big slab with the NG logo as an illustration, "All caught up", two buttons, and
+  a 14-day forecast of empty bars with ambiguous one-letter days (T, F, S, S…); "Browse due" in the
+  header while nothing is due.
+- **Target layout**
+
+```
+Review home (Ledger)                                   Session (Workbench, full width column)
+┌───────────────────────────────────────────────┐     ┌──────────────────────────────────────────┐
+│ Review                       [Start review 18]│     │ ‹ Review        12 of 18           ⋯     │ 40px bar
+│ 18 due · 4 learning · 6 new · about 9 min     │     │ ━━━━━━━━━━━━━━━━━━━━──────── (1.5px ink)  │
+│                                               │     │ 2021 · Q14 · MCQ · 1 mark · Paging       │
+│ Next 14 days                                  │     │ stem …                                   │
+│ ▇ ▅ ▃ ▂ ▂ ▁ ▃ …   (bars, Mo 16 … labels)      │     │ A … B … C … D …                          │
+│ Retention: you recall 86% · target 90%        │     │ [Check]                                  │
+│ Today: 12 reviewed · 2 forgotten              │     │ after Check → solution, then:            │
+│ Settings: max 50 a day · target 90% · Edit    │     │ [ Forgot  F ]      [ Remembered  Space ] │ two big buttons (Mochi)
+└───────────────────────────────────────────────┘     └──────────────────────────────────────────┘
+ Advanced grading (setting): Forgot · Partly recalled · Recalled with effort · Easily recalled
+ (keys 1–4), each with its next interval under it ("10 min", "1 d", "3 d", "8 d").
+```
+
+- **Parts:** `GateFrame` (primary "Start review (18)" only when something is due); `SentenceSummary`;
+  forecast = Recharts bar chart (§1.8) with two-letter weekday + date tick labels ("Mo 16"), today's bar
+  in `--link`; retention line; settings as a `sc/popover` (Max reviews a day 10–200, default 50;
+  Retention target 80–97%, default 90% — Anki FSRS's default, with Anki's warning shown above 95%:
+  "Above 97% the daily workload grows very fast", https://docs.ankiweb.net/deck-options.html;
+  Advanced grading on/off). Session uses `SessionBar`, `QuestionMeta`, `OptionRow`, `VerdictLine`,
+  the solution block, and grade buttons (`sc/button` 56px tall, two or four equal widths).
+- **Features:** Mochi's two grades by default (https://mochi.cards/docs/getting-started/reviewing-cards/),
+  RemNote's four humane words when advanced (https://help.remnote.com/en/articles/6022755-basics-of-spaced-repetition);
+  keys `Space`/`Enter` Check then Remembered, `F` Forgot, `1`–`4` advanced, `z` undo the last grade
+  (goes back to that card; `research/10` §5.2); the next card is prefetched; grades save through the
+  write queue (work offline) and the due count updates optimistically; "Suspend this question" and
+  "Reset" in `⋯`; multi-select in a "Browse due" list (secondary, only when ≥ 1 due) with Suspend/Reset
+  bulk; no timer and no points during a session; URL `?session=1&i=12`.
+- **States:** nothing due → Blankslate flat on the page "Nothing is due. Next: 6 questions tomorrow."
+  + "Practise new questions" (secondary), forecast still shown; first use → "Questions you get wrong
+  come back here on the right day." + "Practise"; session done → "18 reviewed · 2 forgotten come back
+  in 10 minutes" + "Back to review"; offline → session works from cached cards, grades queued.
+- **Motion:** M0; the progress line grows with `scaleX`; card change instant.
+- **Accessibility:** A0; grade buttons name their interval ("Remembered, next in 3 days"); progress is
+  `role="progressbar"` "12 of 18".
+- **Data and API:** `GET /api/gate/me/review?limit=`, `POST /api/gate/attempts` (grades — **check**
+  how today's review page records a grade; if it uses the attempt endpoint, add a `grade` field
+  `1–4` with a test in `tests/gate-review.test.js`), new `GET/PUT /api/gate/me/review/settings`
+  (max a day, retention target), new `POST /api/gate/me/review/:id/suspend|reset`. Retention = share
+  of review answers right over the last 30 days (computed on the server; same test file).
+- **Build steps:** `pages/gate/ink/GateReviewInk.tsx`, `gate/ink/ReviewSession.tsx`,
+  `gate/ink/GradeBar.tsx`, restyle `Forecast.tsx`; server settings, suspend/reset, retention.
+- **Done when:** D0; the logo never appears; "Browse due" hidden at 0; undo of a grade works.
+
+---
+
+### 3.8 Report (`/gate/report`), with Analytics merged in (`?view=charts`)
+
+- **Job:** say what is strong, what needs work and where the next marks are; charts for those who
+  want them, on the same page.
+- **Today** (`d_gate_report.png`, `d_gate_analytics.png`, `pages/gate/GateReportPage.tsx`,
+  `pages/gate/GateAnalyticsPage.tsx`, `gate/insights/report.ts`, `charts.tsx`): Report is an empty slab
+  with a box inside; Analytics shows four "—"/"0" tiles, a box-in-box empty state, and a chart with an
+  axis but no data; Analytics lights the Report tab but is a different page with two primaries.
+- **Target layout**
+
+```
+Summary (default)
+┌───────────────────────────────────────────────────────────────────────────┐
+│ Report                                      Summary | Charts    [Practise 10] │ primary = practise the top "next marks" topic
+│ You're strongest in Databases (82% over 34 answers). The most marks are   │ lead sentence (report.ts)
+│ waiting in Computer networks: 8.3 marks a paper, you're at 41%.           │
+│ Strong                                                                    │
+│ Databases          34 answers   82%   ──────●──|────   Practise 10        │ dot = you, tick = members' median
+│ Needs work                                                                │
+│ Computer networks  21 answers   41%   ──●─────|────    Practise 10        │ the only colour: --warn dot here
+│ Where the next marks are                                                  │
+│ Computer networks  8.3 marks a paper × 59% missing = 4.9                   │
+│ Recent mistakes (12)                                       Retry all       │
+└───────────────────────────────────────────────────────────────────────────┘
+
+Charts (?view=charts)
+│ 7 d · 30 d · 90 d · All                                                    │
+│ Answered 412 │ Right 64% │ Median time 2:31 vs GATE pace 2:46 │ Net marks 118.33 │ KPI tiles, non-zero only
+│ Accuracy over time (line, 7-day delta beside the number)                   │
+│ By subject (table with a 4px ink bar) · By type (MCQ/MSQ/NAT) · By year    │
+│ Activity calendar                                                          │
+```
+
+- **Parts:** `GateFrame`; `sc/toggle-group` Summary | Charts under the title; list rows (`DataTable`
+  without headers, 48px) with a dot-plot strip (custom SVG, 160×16: a 1px `--hair` track, members'
+  median as a 1×10px `--text-3` tick, you as a 6px dot `--text`, `--warn` only in "Needs work");
+  `KpiTile`s; charts from §1.8; `ActivityCalendar` (§1.9).
+- **Features:** structure copied from Lichess's puzzle dashboard (strengths, improvement areas,
+  recent mistakes with "replay"): https://lichess.org/@/lichess/blog/some-puzzling-analysis/YAMFfhUA;
+  thresholds stay AGENTS.md's (a subject needs 5 answers, a topic 3; use `rightShare`, the API's
+  accuracy is a percentage); every "Practise 10" builds a slice; "Retry all" builds a slice of recent
+  mistakes; Export as PDF (print) and CSV of the subject table; time range in the URL
+  (`?view=charts&range=30d`); `/gate/analytics` **redirects** to `/gate/report?view=charts` (keep the
+  old address; `also` in `nav.ts` already lights Report).
+- **States:** too early → Summary rows read "needs 5 answers · you have 2" with a hairline instead of
+  a number; Charts toggle disabled with the tooltip "Charts start after 20 answers"; no "—" without a
+  reason; long topic table (~95 rows) grouped by subject, collapsed except "Needs work", virtualised;
+  error per section inline.
+- **Motion:** M0; no chart animation on load.
+- **Accessibility:** A0; each dot strip has a text name ("You 41%, members' median 58%"); every chart
+  has its table.
+- **Data and API:** `GET /api/gate/me/summary`, `GET /api/gate/me/progress`, `GET /api/gate/trends`;
+  members' median per subject/topic — **new** `GET /api/gate/medians?exam=` (cached hourly, only
+  groups with ≥ 30 members) with `tests/gate-medians.test.js`; rules in `gate/insights/report.ts`
+  (tests `tests/gate-report.test.js` stay green).
+- **Build steps:** `pages/gate/ink/GateReportInk.tsx` with `ReportSummary.tsx` and `ReportCharts.tsx`
+  (moving the chart parts of `GateAnalyticsPage.tsx` there); redirect route; medians endpoint.
+- **Done when:** D0; one tab = one page; no empty chart drawn; `gate-report` and `gate-medians` tests
+  pass.
+
+---
+
+### 3.9 Syllabus (`/gate/syllabus`)
+
+- **Job:** the official syllabus as a table that shows where the marks are and how far you've got.
+- **Today** (`d_gate_syllabus.png`, `pages/gate/GateSyllabusPage.tsx`): four outlined KPI tiles
+  (Subjects 14, PYQs 3,792 with no scope, Coverage 0%, Proficient+ 0); a filter slab with a five-step
+  legend of near-identical lavender squares; heavy squeezed subject titles; every weightage bar in
+  the accent.
+- **Target layout**
+
+```
+┌──────────────────────────────────────────────────────────────────┬──────────────────────┐
+│ Syllabus                         Test me on unseen questions     │ Marks a paper        │ right column ≥1280
+│ 14 subjects, 95 topics, GATE 2027 syllabus (IIT Madras) ↗.        │ (last 5 years)       │
+│ You've started 3. Highest weight: General aptitude 15 marks.      │ GA        ▇▇▇▇▇ 15.0 │ grey bars; hovered row --link
+│ All · Not started · Weak · Strong      ⌕ Search topics            │ Prog & DS ▇▇▇  9.9   │
+│ Name                   Marks/paper  Questions Tried Right Level  │ …                    │
+│ ▸ General aptitude        15.0        520      14   71%   ◑      │                      │
+│ ▾ Operating systems        8.3        312       9   41%   ◔      │                      │
+│     Deadlock      New in 2027  —     38        3    —     ○  Lessons ›               │
+└──────────────────────────────────────────────────────────────────┴──────────────────────┘
+ Key under the table: ○ not started · ◔ attempted · ◑ proficient (70%+ over 5 answers) · ● mastered.
+```
+
+- **Parts:** `GateFrame` (no primary; secondary "Test me on unseen questions" pre-fills the builder);
+  `SentenceSummary`; `sc/toggle-group` filter + `SearchInput`; an outline table (`DataTable` with
+  expandable rows, `role="treegrid"`); `LevelMeter`; the weightage list (bars `--text-3`, current row
+  `--link`).
+- **Features:** default sort marks/paper descending; "New in 2027" muted label on topics added in the
+  2027 syllabus (from `content/syllabus/<exam>.json`; add a `since` field per item if missing — **check
+  the official 2027 syllabus PDF before marking anything new**); the level rule in a tooltip and in the
+  key; each topic links to its lessons (`subjectHref`) and to its past questions (Past questions with
+  `subject`/`topic`); keys `j`/`k`, `→`/`←` expand/collapse, `Enter` opens questions; URL
+  `?filter=&q=&open=os,dbms`.
+- **States:** not started (table shown, every level ○, Right column "—" with the header tooltip
+  "after 3 answers"); no search match ("No topic matches 'xyz'"); loading (14 skeleton rows).
+- **Motion:** M0; expand is instant.
+- **Accessibility:** A0; treegrid with `aria-expanded`; level glyphs have names ("Proficient").
+- **Data and API:** `GET /api/gate/meta`, `GET /api/gate/me/progress`, `GET /api/gate/trends?exam=`,
+  `gate/insights/planInputs.ts` counts. Counts use §5.1.
+- **Build steps:** `pages/gate/ink/GateSyllabusInk.tsx`, `gate/ink/SyllabusTable.tsx`,
+  `Weightage.tsx`; syllabus `since` data if needed with `npm run nexus:check` still passing.
+- **Done when:** D0; no KPI tiles; the PYQ count names its scope; one colour only for the current row.
+
+---
+
+### 3.10 Planner (`/gate/planner`)
+
+- **Job:** a week-by-week plan to exam day that fits the hours you really have, and adjusts when you
+  fall behind.
+- **Today** (`d_gate_planner.png`, `pages/gate/GatePlannerPage.tsx`, `gate/insights/planner.ts`,
+  `planInputs.ts`): a native `mm/dd/yyyy` date input; 14 rows of Skip/Low/Normal/High (56 buttons);
+  four KPI tiles; a truncated "Today's tasks" card inside a slab; accent bars; two primaries ("Start
+  practising", "Save plan").
+- **Target layout**
+
+```
+Desktop: settings rail 280 | week grid
+┌ Settings ────────────────┬ Week of 15 Dec · 52 days to CS1 · 7 weeks left   ‹ ›  Saved ┐
+│ Exam  Sat 6 Feb 2027 ▾   │ Mon       Tue       Wed       Thu      Fri      Sat     Sun │
+│  (CS1, forenoon)         │ OS 2 h    COA 3 h   OS 2 h    —        DM 3 h   Mock    —   │
+│ Hours a day  3 h ──●──   │ Deadlock  CPU…      Memory             Logic    Full 3 h    │
+│ Days  M T W T F S ·      │ 12 PYQs   18 PYQs                                           │
+│ Priorities: all normal ▸ │ ✓         ○         ○                                       │
+│                          ├──────────────────────────────────────────────────────────────┤
+│ The plan fits:           │ Progress: scope (grey) vs done (ink) over the weeks          │
+│ 216 h needed · 216 h free│ On track: 11 of 13 weeks' work fits.                        │
+└──────────────────────────┴──────────────────────────────────────────────────────────────┘
+ Header primary: "Start today's first task". Autosave, "Saved" text — no Save button.
+
+Phone: day list (Today, then the next 7 days, then "Later"); settings in a bottom Drawer.
+```
+
+- **Parts:** `GateFrame`; rail with a date picker (`sc/popover` + a calendar; Indian format; quick
+  choices from `examSchedule.ts`: "CS1 · 6 Feb (forenoon)", "CS2 · 6 Feb (afternoon)", "DA · 14 Feb",
+  "Other date"), `sc/slider` hours, `sc/toggle-group` days, priorities in a collapsible list with one
+  three-state control per subject (Skip · Normal · High — "Low" dropped) and the subject's marks/paper
+  beside it; week grid of plain text blocks (`--surface-1` blocks, radius `--r-sm`, today's column
+  `--surface-2`), done blocks get an ink check; progress chart (Linear's cycle graph idea:
+  https://linear.app/docs/cycle-graph) in the chart theme.
+- **Features:** the fit check replaces KPI tiles (Sunsama's "what remains":
+  https://help.sunsama.com/docs/weekly-planning) — "216 h needed · 216 h available", `--warn` with
+  words when it doesn't fit, plus fixes "Reduce revision weeks" / "Add a study day"; missed blocks
+  roll into "Carried over" at the top of today, never a red pile; drag a block to another day
+  (keyboard: "Move to…" menu, and `Space`/arrows on a focused block); `J`/`K` or `←`/`→` change week
+  (Notion Calendar keys: https://www.notion.com/help/notion-calendar-keyboard-shortcuts); autosave
+  (`mutate`, debounced 800ms) with Undo for moves; export "Add to calendar (.ics)"; print the week;
+  URL `?week=2026-12-14`.
+- **States:** no date → a rolling 12-week plan with a line "Using a 12-week plan. CS1 is on 6 Feb 2027
+  — [Use this date]"; behind schedule → "Carried over (3)"; plan doesn't fit → `--warn` line + fixes;
+  exam passed → planner read-only with "Your exam was on 6 Feb"; save failed → "Couldn't save · Retry".
+- **Motion:** M0; dragged block follows the pointer, drops with a 200ms `--ease-move` settle (none
+  under reduced motion).
+- **Accessibility:** A0; the week is a `grid` of days with blocks as buttons; drag has the menu
+  alternative and announcements.
+- **Data and API:** `GET/PUT /api/gate/me/plan` (exists; add `examSession`, per-block `done` and
+  `movedTo` if missing, tests in `tests/gate-plan.test.js`); `.ics` built on the client.
+- **Build steps:** `pages/gate/ink/GatePlannerInk.tsx`, `gate/ink/WeekGrid.tsx`, `PlanRail.tsx`,
+  `FitCheck.tsx`; keep `planner.ts` as the engine.
+- **Done when:** D0; no `mm/dd/yyyy`; no Save button; one primary; phone day list captured.
+
+---
+
+### 3.11 Notebook (`/gate/notebook`)
+
+- **Job:** everything you marked — saved questions, notes, highlights, handwritten pages, videos and
+  mistakes — in one place, grouped into your own collections, exportable.
+- **Today** (`d_gate_notebook.png`, `pages/gate/GateNotebookPage.tsx` 519 lines): six icon tabs + a
+  "Collections" box + a content slab holding an empty-state box (three box levels); "Retest mistakes"
+  offered with zero mistakes.
+- **Target layout**
+
+```
+Desktop: rail 240 | list | open item 420 (≥1280)
+┌─────────────────┬──────────────────────────────────────┬──────────────────────────┐
+│ All          41 │ ⌕ Search your notebook               │ Highlight · Deadlock ›   │
+│ Saved        12 │ ☆ 2024 S1 Q37  Which of the…   16 Dec│ Banker's algorithm       │
+│ Notes         8 │ ✎ Deadlock › Banker's  "safe state   │ "A state is safe if…"    │
+│ Highlights   14 │    means…"                     15 Dec│ (Newsreader quote)       │
+│ Handwritten   3 │ ▤ 2023 Q12 handwritten page    12 Dec│ Your note: …             │
+│ Videos        1 │                                       │ [Open in context]        │
+│ Mistakes      3 │                                       │ Add to collection ▾      │
+│ Collections     │                                       │                          │
+│ Revise before exam 9                                    │                          │
+│ + New collection│                                       │                          │
+└─────────────────┴──────────────────────────────────────┴──────────────────────────┘
+ Header: secondary "Export"; primary "Retest these 12" only on Saved or Mistakes with ≥ 1 item.
+Phone: kinds as a chip row + a "Collections" select; rows full width; an item opens full screen.
+```
+
+- **Parts:** `GateFrame`; rail `nav`; virtualised list (`sc/item` rows: kind glyph, source, snippet —
+  quotes in `--font-read`, handwritten thumbnail 48×64 — and date); the open item pane; `SearchInput`.
+- **Features:** collections across kinds (drag a row onto a collection, or "Add to collection" in the
+  row menu; inline "New collection" row with Enter to save); "Open in context" jumps to the question
+  or the exact highlight (quote + context anchor, `components/reader/anchor.ts`); edit notes inline
+  (autosave); delete with a 6s Undo; multi-select → BulkBar (Add to collection, Export, Delete);
+  Export to Markdown (Readwise-style: https://docs.readwise.io/reader/docs/faqs/exporting), per kind,
+  per collection or the selection, with a small editable template stored per member; Print; keys
+  `j`/`k`, `Enter`, `e` edit, `⌫` delete (Undo), `/`; URL `?kind=&collection=&q=&item=`.
+- **States:** empty per kind teaches where things come from: Saved "Tap ☆ on any question.",
+  Highlights "Select text in a GATE lesson to highlight it.", Handwritten "Under any question, 'Add
+  handwritten' adds your working from a tablet or phone.", Mistakes "Questions you get wrong collect
+  here."; long → virtualised; offline → edits queued.
+- **Motion:** M0; the open item swaps instantly.
+- **Accessibility:** A0; rows are links; drag has the menu alternative.
+- **Data and API:** `GET/PUT /api/gate/me/notes[/:id]`, `PUT /api/gate/me/bookmarks/:id`,
+  `GET/POST/DELETE /api/gate/me/collections[/:id]`, highlights (table `gate_notes_highlights`, existing
+  routes in `gate-notes.js`), hand and explain "mine" routes (`/api/explain/mine`). **New:**
+  collections accept items of any kind (`{ kind, ref }`; check the current shape) — test
+  `tests/gate-collections.test.js`.
+- **Build steps:** `pages/gate/ink/GateNotebookInk.tsx` (split the 519-line page into
+  `gate/ink/notebook/{Rail,List,ItemPane,exportMarkdown}.ts(x)`), server change + test.
+- **Done when:** D0; one box level; no "Retest" with zero items; Markdown export round-trips (unit test
+  for `exportMarkdown.ts`).
+
+---
+
+### 3.12 Lessons (`/gate/lessons`, `?view=map`)
+
+- **Job:** your paper's subjects, chapter by chapter, with progress and the next lesson; a map view of
+  how they connect.
+- **Today** (`d_gate_lessons.png`, `pages/gate/GateLessonsPage.tsx`, `gate-lessons.css`): three stat
+  tiles, one holding a full-width lavender button; subject cards with a **coloured dot and line per
+  subject** (rainbow per item); mixed units ("0 of 26 lessons · 7 chapters" vs "20 skills · 5
+  chapters"); the Dock covers the second row.
+- **Target:**
+
+```
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Lessons                    List | Map     [Start: Propositions and truth tables]│
+│ 372 lessons across 15 subjects on the GATE CS and IT syllabus · 0 finished      │ check the numbers from the API
+│ Subject               Done        Chapters  Next lesson                 Past questions │
+│ ▸ Discrete maths      0 / 26 ───  7         Propositions and truth…     346 ›    │
+│ ▸ Digital logic       4 / 31 ───  6         Karnaugh maps               210 ›    │
+│ Finished                                                                         │
+└───────────────────────────────────────────────────────────────────────────────┘
+```
+
+- **Parts:** `GateFrame` (primary = the next lesson); `DataTable` with expandable rows (first five
+  chapters on expand, "All 7 chapters"); progress hairline 2px `--text`; Map = the Courses map cut to
+  the paper (`components/courses/subsetTree.ts`, owned visually by `03`), opening fitted to the frame,
+  quiet dots and thin lines, no colour per subject.
+- **Features:** units always "lessons" for written subjects; "skills" only where no lessons exist,
+  labelled; finished subjects move to a "Finished" group; prefetch the next lesson; keys `j`/`k`, `→`
+  expand, `Enter` open; URL `?view=list|map&open=`.
+- **States:** S0; phone → list only, Map behind a "Map" button opening full screen.
+- **Motion:** M0. **Accessibility:** A0 (treegrid).
+- **Data and API:** `GET /api/courses/tree`, `/api/gate/me/notes-progress`, `content/courses/tracks.json`.
+- **Build steps:** `pages/gate/ink/GateLessonsInk.tsx`; reuse the track logic in `GateLessonsPage.tsx`.
+- **Done when:** D0; no colour per subject; no button inside a tile.
+
+---
+
+### 3.13 Leaderboard (`/gate/leaderboard`)
+
+- **Job:** a fair, calm ranking by GATE marks earned, with friends and your college first, and a board
+  that rewards consistency instead of cramming.
+- **Today** (`d_gate_leaderboard.png`, `pages/gate/GateLeaderboardPage.tsx`): box-in-box empty state
+  with a trophy icon; the copy bug "Be the first on the this week board"; the score rule only in the
+  subtitle.
+- **Target:**
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Leaderboard            Marks | Most consistent (90 days)                  │
+│ This week · This month · All time      Everyone · Friends · My college    │
+│ Rank  Name              Marks    Answered  Right   Active days            │
+│ 1     ◯ Asha R.         31.67    48        71%     6     ↑3               │
+│ 2     ◯ Dev K.          29.00    52        64%     7                      │
+│ …                                                                         │
+│ 214   ◯ You             8.33     21        52%     3                      │ pinned when off-screen
+│ Members appear with at least 20 graded answers in the period.            │ footnote rule
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+- **Parts:** `GateFrame` (no primary); two `sc/toggle-group`s; `DataTable` with `pinnedRow`;
+  monogram avatars (D22); rank change `↑3`/`↓2` muted `--t-cap`.
+- **Features:** eligibility like Lichess (https://lichess.org/faq): ≥ 20 graded answers in the period;
+  scopes like Strava's filters but free; "Most consistent (90 days)" ranks by active days (Strava Local
+  Legends: https://support.strava.com/de/articles/15401751-local-legends); default scope Friends when
+  you have ≥ 3 friends, else Everyone; `HoverPreview` on names; revalidate every 60s; URL
+  `?board=marks|consistent&period=week|month|all&scope=everyone|friends|college`.
+- **States:** empty board → flat Blankslate "No one has 20 answers this week yet. Answers from Monday
+  count." + "Practise"; not eligible → your pinned row "You need 12 more answers to appear"; no college
+  set → the My college option says "Add your college in your profile".
+- **Motion:** M0; ranks don't animate rows. **Accessibility:** A0; the table caption states the rule.
+- **Data and API:** `GET /api/gate/leaderboard?period=` exists. **New params:** `scope`, `board`, and
+  the `minAnswers` rule enforced on the server; `you` row always returned. Test
+  `tests/gate-leaderboard.test.js` (eligibility, friends scope, consistency order, copy-free).
+- **Build steps:** `pages/gate/ink/GateLeaderboardInk.tsx`; server params + test.
+- **Done when:** D0; no trophy; the copy bug gone; the rule is visible.
+
+---
+
+### 3.14 Question of the day (`/gate/daily`)
+
+- **Job:** one question a day, the same for everyone, with the facts after.
+- **Today** (`d_gate_daily.png`, `pages/gate/GateDailyPage.tsx`): titled "Daily challenge"; an amber
+  flame in a circle, "0 day streak", seven dotted circles, a giant mono countdown "2:34:34", a "Keep
+  going" list; the question repeats the old practice look.
+- **Target:**
+
+```
+┌────────────────────────────────────────────────────────┐
+│ Question of the day · Tue 16 Dec                        │ --t-h2
+│ (Workbench question, §3.3 parts)                        │
+│ after answering:                                        │
+│ ✓ Correct · +1 · 62% of 1,204 members got this right ·  │
+│   median 1:48                                           │
+│ Solution …                                              │
+│ Answered 23 · right 70% · longest run 9 days            │ quiet stats
+│ This month ■■□■■□■■■□ …  (30 squares)                   │
+│ Next question at midnight.                              │ small muted text
+└────────────────────────────────────────────────────────┘
+```
+
+- **Parts:** `GateFrame` (Home tab lit, as `HOME_PAGES` does); the §3.3 parts; `ActivityCalendar` in
+  30-day mode (right = ink, wrong = outline with an `--err` bar, missed = empty).
+- **Features:** Wordle-style facts (https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/24611727334932-Wordle);
+  "longest run" is a fact line, never a headline, and **no flame**; Share result (text "NexoraGuru
+  question of the day, 16 Dec: correct in 1:12" via `ShareSheet`, no answer revealed); past days list
+  ("Earlier questions") as rows that open in practice.
+- **States:** answered today (shows result + solution on revisit); missed yesterday (just an empty
+  square); signed out (answer works, "Sign in to keep your record").
+- **Motion:** M0. **Accessibility:** A0.
+- **Data and API:** `GET /api/gate/daily` (+ `stats`, §3.1), `POST /api/gate/attempts`.
+- **Build steps:** `pages/gate/ink/GateDailyInk.tsx` reusing `gate/ink` parts.
+- **Done when:** D0; no "challenge", "streak" headline, flame or big countdown.
+
+---
+
+## 4. You: Milestones, Analytics, Profile and the share card (phase 10)
+
+### 4.0 Gamification changes (apply everywhere first, D26)
+
+| Today | Change to | Where in code |
+|---|---|---|
+| XP chip "⚡0" in the top bar; "+XP" toasts | Removed. XP is kept in the database and shown only as one quiet line on your own Profile ("1,240 points · level 6 of 11"), hideable in Settings → Profile → "Show points and level" | top bar (owned by `02`), `lib/faviconFx.ts` stays, remove XP toasts (grep `XP` in `components/`) |
+| 11 Rift levels with badge art (`components/profile/RankCard.tsx`, `LevelRules.tsx`) | The ladder stays as data; shown as text "Level 6 of 11 · Kernel"; the full ladder only in a "How levels work" dialog | `RankCard.tsx` retired under ink |
+| Streak flame and "0 days" | Activity calendar + "Active 5 of the last 7 days"; an optional streak number in Settings, off by default (GitHub removed streak counters: https://blog.github.com/2016-05-19-more-contributions-on-your-profile/) | Profile, GATE Home, Daily, Analytics |
+| Quests | "This week": up to 3 plain goals with checkboxes and `2 / 5` counts | Home (owned by `03`), Profile overview |
+| Achievements wall ("First Blood", "Daily Warrior", `+100 XP`) | Milestones list with plain names, dates and "% of members" | §4.1 |
+| Leaderboards with podium/crowns | Calm tables (§3.13) | — |
+| Rating | A number with "?" while provisional (Lichess: https://lichess.org/faq) — **only if the site computes a rating today**; see open question 1 | Profile, Analytics |
+| Celebration (confetti, bounces) | One line ("Accepted. Level 6 → 7.") + NumberFlow on the changed number + the optional sound | Solve, Profile |
+
+Server: `GET /api/stats` keeps returning XP and level (other clients use them); add a member setting
+`showPoints` (default on) to `/api/settings`.
+
+### 4.1 Milestones (`/milestones`; `/achievements` redirects)
+
+- **Job:** a typeset record of things you've done, and the next few within reach.
+- **Today** (`d_achievements.png`, `pages/AchievementsPage.tsx`, `components/achievements/*`): four
+  zero tiles; two tab sets on one bar (All/Earned/Locked with lavender pills + 8 category tabs) that
+  overflow under the AI button; every achievement a frosted card with a lock tile, a game name, mono
+  `0 / 5`, a bar and `+100 XP`; "Judge accounts" achievements reuse other sites' rank colours by name.
+- **Target:**
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Milestones                                                                │ no primary
+│ 9 of 58 · latest: Solved 50 problems, 12 Dec                               │
+│ Next 5   Earned 9   All 58                       Category: All ▾           │
+│ ⌇ Solve 5 problems in one day        3 / 5   3 more today      18% of members │
+│ ⌇ Solve 100 problems                 61 / 100                   9% of members │
+│ Elsewhere                                                                 │
+│ ⌇ Reached 1900 on Codeforces         earned 3 Nov 2026          4% of members │
+│ 4 hidden milestones                                                       │
+└──────────────────────────────────────────────────────────────────────────┘
+ Earned row click → a sheet with an engraved one-line medallion (SVG, ink only, a shape per category),
+ the date and the problem that earned it.
+```
+
+- **Parts:** `PageHeader` with tabs (`?tab=next|earned|all`), category as a `sc/select` (desktop also
+  a left index ≥ 1280); `DataTable`-style rows with a Nexora Line glyph per category (D21, `06` draws
+  them), name, progress `3 / 5` `tnum` or earned date, "% of members" right; detail `sc/sheet`.
+- **Features:** "Next" shows the 5 closest with exact remaining counts and is the default until
+  something is earned; hidden milestones count only (Steam reveals details once unlocked:
+  https://store.steampowered.com/news/2488); "% of members" as rarity (Steam global stats), not tiers;
+  external judge milestones grouped as "Elsewhere" with plain facts and **no external rank colours**;
+  medallions only for earned items, line-only SVG in `--text` (no colour, no glow); share an earned
+  milestone (`ShareSheet`); URL `?tab=&category=&item=`.
+- **States:** nothing earned → "Next" default with "Your first milestone is one solve away" + "Open a
+  problem"; many → grouped by category with sticky headers; signed-out viewer of someone's public page
+  → earned only.
+- **Motion:** M0. **Accessibility:** A0; progress named "3 of 5".
+- **Data and API:** `GET /api/stats` (achievements via `achievementsSql()` in `src/server.js`). **New:**
+  `share` per achievement = members who earned it ÷ members active in the last 90 days, cached daily;
+  plain-name field `title_plain` (rename "First Blood" → "Solve your first problem" etc. in the
+  achievements seed; keep ids). Test `tests/milestones.test.js` (share computed, hidden ones not
+  revealed before earning).
+- **Build steps:** route `/milestones` + redirect from `/achievements`; `pages/ink/MilestonesInk.tsx`;
+  `components/achievements/ink/Medallion.tsx`; server share + names + test.
+- **Done when:** D0; no XP column, no lock tiles, no game names, no zero tiles.
+
+### 4.2 Analytics (`/analytics`)
+
+- **Job:** what your practice says about you, in a sentence, four numbers and a few charts.
+- **Today** (`d_analytics.png`, `pages/AnalyticsPage.tsx`, `components/analytics/*`): eyebrow "The
+  Ledger"; a banner card "Nothing judged yet"; six zero tiles (Solved, Total XP, Accuracy, Streak 0d,
+  Consistency 0%, Daily pace); five chart cards each with the logo and "No data yet"; a "Next level"
+  card.
+- **Target:**
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Analytics                                  4 weeks · Year · All time      │
+│ This month: 14 solves, mostly arrays. Graph problems are where you lose   │
+│ the most attempts.                                                        │
+│ Solved 214 ↑14 │ Rating 1684? │ Accuracy 61% │ Active days 19 of 30         │ non-zero tiles only
+│ Rating over time (contests as points; you in --link)                      │
+│ By topic: topic · solved · attempts per solve · accuracy (4px ink bar)     │
+│ By difficulty band: 800–1199 · 1200–1599 · …                               │
+│ Weekly solves, last 12 weeks (bars)                                        │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+- **Parts:** `PageHeader` with a period `sc/toggle-group` (`?period=4w|year|all`); `SentenceSummary`
+  from `components/analytics/sentences.ts`; `KpiTile`s; charts via §1.8 (`components/analytics/chartTheme.ts`
+  replaced by the shared theme); two `DataTable`s; weekly bars.
+- **Features:** empty page = one sentence "Analytics start after your first judged solve." + primary
+  "Open a problem", no charts drawn; partial data renders what exists ("Rating appears after your first
+  rated contest"); removed: Total XP, Streak, Consistency %, Daily pace and "Next level" (it moves to
+  the Profile line); comparisons only by an explicit "Compare with a friend…" action (Chess.com
+  pattern); Export CSV; print.
+- **States:** S0 + empty + partial. **Motion:** M0 (no chart load animation). **Accessibility:** A0;
+  every chart has its table.
+- **Data and API:** `GET /api/performance`, `GET /api/weakness-analysis`, `GET /api/stats`.
+- **Build steps:** `pages/ink/AnalyticsInk.tsx` reusing `components/analytics/*` data shaping;
+  delete `ChartCard.tsx`'s logo placeholder under ink.
+- **Done when:** D0; no zero tiles; no empty chart frames; no XP or streak.
+
+### 4.3 Profile (`/profile`, `/u/:username`, `/profile/:username`)
+
+- **Job:** who you are and what you've done, in a calm, text-led page that others can read.
+- **Today** (`d_profile.png`, `p_profile.png`, `pages/ProfilePage.tsx` 636 lines,
+  `components/profile/*`): a cover banner with dots and specks (`covers.tsx`, `coverArt.ts`); a cartoon
+  avatar; a yellow "Owner" pill with a crown emoji; "Online" as a pill button; a bordered 4-cell
+  follow table; a glowing "Rank · Level 1/11 · Bit" card; pill tabs not in the URL (`useState` at line
+  47); stat tiles with coloured icon tiles; an empty heatmap and an Easy/Medium/Hard ring; the public
+  view identical to your own (shows "Edit profile"); phone header 560px tall.
+- **Target layout**
+
+```
+Desktop ≥1100: main column | Record panel 320
+┌───────────────────────────────────────────────────────────────┬──────────────────────┐
+│ ◯ 80px   Gurudeep S.                    [Edit profile] Share  │ Record               │ no card around the header
+│          @vowner · Owner                                       │ Rating  1684?        │ (owner role as plain text)
+│          Builds NexoraGuru. Loves graphs.                      │ Kernel · level 6 of 11│
+│          Joined Dec 2026 · Delhi · github.com/…                │ Solved  214          │
+│          12 following · 40 followers                           │ Arrays 40 · Graphs 22│
+│ Overview  Activity  Posts  Milestones                          │ Contests 9 · best 112│
+│ Pinned (up to 6)                                               │ 1,240 points ⓘ       │ own view only, hideable
+│ Activity: 53-week calendar · 212 active days in 2026           │                      │
+│ Recent (Timeline)                                              │                      │
+│ Milestones: 4 latest medallions · All milestones ›             │                      │
+└───────────────────────────────────────────────────────────────┴──────────────────────┘
+
+Phone
+┌──────────────────────────────┐
+│ ◯64  Gurudeep S.             │
+│      @vowner · Owner         │
+│ [Edit profile]  [Share]      │
+│ Rating 1684? │ Solved 214    │ Record as a 2×2 fact grid
+│ Contests 9   │ Level 6 of 11 │
+│ Overview Activity Posts …    │ sticky scrolling tab row
+│ calendar scrolls inside its  │
+│ own box, latest weeks first  │
+└──────────────────────────────┘
+```
+
+- **Parts:** avatar `sc/avatar` (photo or monogram on a neutral tile, D22; presence = an 8px `--ok`
+  dot on the avatar, friends only, named "Online"); name `--t-h2` 600; handle and role `--text-2`; bio
+  `--t-ui` with `text-wrap: balance`, 160 characters then "More"; facts row; counts as text links;
+  actions (own: "Edit profile" secondary + "Share"; other: "Follow" primary, "Message", `⋯` with Block
+  and Report); tabs `?tab=overview|activity|posts|milestones` (Replies and Media become chips inside
+  Posts); Record panel = one flat `--surface-1` panel with a `<dl>`; Pinned = a 2- or 3-column list
+  of rows (not cards) chosen by the owner; `ActivityCalendar`; `Timeline`.
+- **Features:** pin up to 6 items (problems solved, sets, Workshop problems, videos; GitHub "Pinned":
+  https://docs.github.com/en/account-and-profile/concepts/personal-profile) with drag reorder and a
+  menu alternative; calendar day click opens that day in the Activity tab; recent activity timeline
+  (Lichess-style feed); 4 latest milestones then "All milestones"; inline edit of bio for the owner
+  (Enter saves) besides the Edit sheet (`EditProfileSheet.tsx` restyled as `sc/sheet`); privacy: a
+  "Private profile" setting hides activity, calendar, counts and milestones but keeps avatar, name and
+  bio (GitHub's model); public view hides empty sections entirely; the own view shows quiet prompts
+  ("Add a bio", "Pin up to 6 items"); breadcrumb `Community / @handle` for others, `Profile` for you;
+  keys `e` edit (own), `f` follow (other), `1`–`4` tabs; shared-element view transition from an avatar
+  elsewhere to the header avatar (`avatar-${username}`); Notebook tab (`components/profile/Notebook.tsx`)
+  moves to Settings or GATE Notebook — **check with the owner** (open question 4).
+- **States:** new member (Rating "—" labelled "after your first contest"; Overview shows one "Start
+  here" row: Open a problem · Follow a set; no zero calendar or ring); private ("This profile is
+  private" + header only); blocked (same as private, no Follow); not found ("No member called @xyz" +
+  search field); long name/bio (wrap to 2 lines, then More); loading (header skeleton + Record
+  skeleton).
+- **Motion:** M0; Follow toggles optimistically with the count via NumberFlow.
+- **Accessibility:** A0; the Record is a `<dl>`; tabs are a tablist linked to the URL; the calendar per
+  §1.9.
+- **Data and API:** `GET /api/user/profile/:username`, `GET /api/profiles/me`, `GET /api/profiles/:username`,
+  `GET /api/feed/:username`, `GET /api/friends/:username`, `/api/social/users/:username`,
+  `/api/social/:kind/:username`, `GET /api/stats?username=`, `GET /api/level-roadmap`,
+  `GET /api/levels/rules`, `GET /api/activity/:date`. **New:** `pins` (≤ 6, owner-only write) and
+  `private` on the profile; tests `tests/profile-pins-privacy.test.js` (private hides fields from
+  others, owner and staff still see them, pins capped at 6).
+- **Build steps:** `pages/ink/ProfileInk.tsx` (split into `components/profile/ink/{Header,RecordPanel,Overview,ActivityTab,Pinned}.tsx`
+  with a shared `useProfile.ts`); retire covers, `RankCard.tsx` and coloured stat tiles under ink;
+  server pins/privacy + test.
+- **Done when:** D0; no cover art, crown, cartoon avatar or coloured icon tile; public view has no
+  "Edit profile"; tabs in the URL; phone header under 260px tall.
+
+### 4.4 Share card (`ShareProfileDialog.tsx`, `ShareCard.tsx`, `qr.ts`)
+
+- **Job:** share your profile as a link with a clean preview image, or as a QR.
+- **Target:** "Share" opens `ShareSheet` (WhatsApp, Telegram, email, QR, the phone's share sheet; on
+  phones the native sheet first via `navigator.share` when `canShare`) plus "Download card".
+  - The card: 1200×630, `--bg` of the chosen mode (light by default for link previews). Left: avatar or
+    monogram 160px, name `--t-h1`, handle, one fact line. Right: Rating (or level), Solved, and a
+    26-week activity strip in the ink ramp. Bottom left: the NexoraGuru mark in ink with the vermilion
+    stop (from `06`'s brand files). No gradients, no glow.
+  - Generation: keep today's in-browser canvas card in `ShareCard.tsx` for "Download card"; for link
+    previews, the server renders the same layout to PNG — Satori (**MPL-2.0**, file-level copyleft:
+    fine to use unmodified; say so in the PR) + `@resvg/resvg-js` (MPL-2.0) at `GET /og/u/:username.png`,
+    cached a week, with `?v=<ISO week>` on the `og:image` URL so WhatsApp's cached previews refresh. If
+    the owner prefers no server rendering, `06`'s OG plan decides (open question 5).
+  - QR: today's in-house `qr.ts`, ink on paper, no logo in the middle.
+  - Private profiles: the card shows name and handle only.
+- **States:** generating (button shows "Making the card…"), failed ("Couldn't make the card · Try
+  again"), private.
+- **Accessibility:** the card image has alt text "NexoraGuru profile card for @vowner: rating 1684,
+  214 solved"; the dialog is focus-trapped.
+- **Data and API:** new `GET /og/u/:username.png` (test `tests/og-profile.test.js`: 200 with
+  `image/png`, private profile has no stats, cache headers set).
+- **Build steps:** restyle `ShareCard.tsx` to the layout above; `src/routes/og.js` if the server route
+  is approved; `og:image` meta on `/u/:username` (server-side HTML injection is owned by `06`).
+- **Done when:** D0; the preview shows in WhatsApp's link preview (manual check, screenshot in the PR).
+
+---
+
+## 5. Cross-cutting fixes
+
+### 5.1 The question-count mismatch (3,792 vs 3,987)
+
+- **What's wrong:** Past questions says "3,792 questions from 51 GATE CSE and IT papers"; Practice
+  says "3,987 past-year questions from 54 papers" while showing CSE; Syllabus says "3,792 PYQs in bank"
+  with no scope; the landing FAQ answers "How much of GATE CSE is here?" with 3,987 (which includes
+  DA); `AuthShell.tsx`, `HubPage.tsx` and `LandingPage.tsx` hard-code 3,987. Both numbers are true
+  for **different scopes**: all papers (CSE + IT + DA) vs CSE and IT only. **Check both numbers from
+  the bank before writing them anywhere.**
+- **Rule:** every count names its scope, and every count comes from one source.
+  - "3,987 across GATE CSE, IT and DA, from 54 papers, 1991–2026" (all).
+  - "3,792 in GATE CSE and IT, from 51 papers" (CSE scope).
+  - DA: its own number, from the same source.
+- **Build steps:**
+  1. Server: `GET /api/gate/meta` adds `scopes: { all: { questions, papers, from, to }, CSE: {…}, DA: {…} }`
+     computed in the existing loop (IT counts in CSE).
+  2. Script `scripts/gate/counts.mjs` writes `client/src/gate/counts.generated.ts` from the question
+     bank for pages that render before the API (landing, sign-in, Hub). Add `npm run gate:counts`.
+  3. Helper `client/src/gate/counts.ts` → `countLine(scope, { withPapers, withYears })` returning the
+     sentence; every page above uses it (`GatePyqsPage.tsx` line ~346, `GatePage.tsx` line ~306,
+     `GateSyllabusPage.tsx` line ~102, `GateHomePage.tsx` line ~210, `AuthShell.tsx` `POINTS`,
+     `HubPage.tsx` line ~273, `LandingPage.tsx` lines ~30, 60, 271, 349).
+  4. Fix the landing FAQ question to "How much of GATE is here?" or answer it with the CSE number
+     (the landing copy is owned by `06`; tell its builder).
+  5. Test `tests/gate-counts.test.js`: `scopes.all.questions === total`, `CSE + DA === all`, and
+     `counts.generated.ts` matches the bank (fails while stale, like `tests/courses-tree.test.js`).
+- **Done when:** a grep for `3,987`, `3987`, `3,792` and `3792` in `client/src` finds only
+  `counts.generated.ts`; each page's count line names its scope.
+
+### 5.2 Notes for the shell owner (`02`)
+
+- Solve and the exam console need a "workspace" mode of the top bar (Solve) and a "no chrome" mode
+  (console). The names used here (`PageHeader`, `Blankslate`) map to `02`'s
+  `components/page/PageHeader.tsx` and `components/ui/EmptyState.tsx` if that is what `02` built: use
+  those and keep this file's behaviour.
+- The top bar's search must not read "Search problems…" on GATE pages (it is the global ⌘K field).
+
+---
+
+## 6. Build order and pull requests
+
+Each line is one pull request (or more if it grows past about 1,500 changed lines). All behind the
+switch. Title format `Nexora Ink 8.n: …` (phase 8), `9.n` (GATE), `10.n` (you pages).
+
+| PR | Contents | Tests that must pass (new in bold) |
+|---|---|---|
+| 8.1 | Shared components §1 (DataTable, FilterBar, CountLine, DifficultyMeter, StatusGlyph, VerdictStrip, Kpi, chart theme, ActivityCalendar, Timeline, Blankslate, CodeView, DiffView, HoverPreview, CopyButton, BulkBar, Delayed, useUrlState) + `/kit` entries | **DataTable.test, filter parse.test, urlState.test** |
+| 8.2 | Nexora Ink code theme (Monaco, CodeMirror) + contrast script | theme-contrast (extended) |
+| 8.3 | Problems | **problems-list** |
+| 8.4 | Problem sets, smart sets | **problem-sets-smart** |
+| 8.5 | Solve split (`useSolve.ts`), no visual change | existing |
+| 8.6 | Solve frame, panes, statement, editor switch, console, verdict fix | **run-verdict-words**, settings |
+| 8.7 | Solve hints sheet, build mode, explain-back, phone/tablet | **guru-typed** (if needed) |
+| 8.8 | Submissions list + detail | **submissions-api** |
+| 8.9 | Contests list + join + reminders | **contest-reminders** |
+| 8.10 | Contest builder, contest page, paper | **hosted-contests-rules** |
+| 8.11 | Results with DOMjudge cells | **hosted-standings-cells** |
+| 8.12 | Workshop + author page | **authoring-checks** |
+| 9.1 | Count fix (§5.1) | **gate-counts** |
+| 9.2 | GATE frame, paper menu, countdown, shared GATE parts | **gate-plan** |
+| 9.3 | Home, Daily | **gate-daily** |
+| 9.4 | Past questions | **gate-questions-rightshare** |
+| 9.5 | Practice (question, solution, related, handwritten, videos) | existing gate tests, audit-render |
+| 9.6 | Tests + papers list merge | gate tests |
+| 9.7 | Console split (`useCbt.ts`), no visual change | **cbt rules.test** |
+| 9.8 | Console ink: looks, palette, calculator, submit, phone | theme-contrast (Classic pairs) |
+| 9.9 | Console write queue + server attempts + result page | **gate-paper-attempts, cbt queue.test** |
+| 9.10 | Review | **gate-review** |
+| 9.11 | Report + charts merge | gate-report, **gate-medians** |
+| 9.12 | Syllabus, Planner | nexus:check, gate-plan |
+| 9.13 | Notebook | **gate-collections**, exportMarkdown unit |
+| 9.14 | Lessons, Leaderboard | courses-tree, **gate-leaderboard** |
+| 10.1 | Gamification changes (§4.0) | stats tests unchanged |
+| 10.2 | Milestones | **milestones** |
+| 10.3 | Analytics | — |
+| 10.4 | Profile | **profile-pins-privacy** |
+| 10.5 | Share card | **og-profile** (if the server route is approved) |
+
+Before each PR: `npm test`, `cd client && npx tsc -b && npx oxlint src && npx vite build`,
+`node scripts/gate/audit-render.mjs --solutions` (GATE PRs), the crawl, the banned-list check and the
+screenshots (`07-build-order.md` §3).
+
+New dependencies in this file (all to be confirmed on their LICENSE file before installing):
+`@codemirror/merge` 6.13.0, `@codemirror/lang-cpp`, `-java`, `-python`, `-markdown`,
+`@codemirror/commands`, `@codemirror/search`, `@codemirror/autocomplete` (MIT); `idb-keyval`
+(Apache-2.0); `@dnd-kit/react` (MIT, confirm) or `@atlaskit/pragmatic-drag-and-drop` (Apache-2.0);
+optional `react-medium-image-zoom` (BSD-3-Clause), `react-activity-calendar` 3.2.6 (MIT), `satori` +
+`@resvg/resvg-js` (MPL-2.0). Nothing paid.
+
+---
+
+## 7. Final "Done when" for this whole file
+
+- [ ] Every part in §2, §3 and §4 has its own D0 checklist ticked in its PR description.
+- [ ] Every page in scope captured in dark, light (really light) and 360px, with the switch on,
+  including the console in all its states and Solve with Monaco (desktop) and CodeMirror (phone).
+- [ ] The crawl reports 0 axe violations, 0 page errors, 0 failed API calls and no sideways scroll on
+  every route in scope: `/problems`, `/problems/sets`, `/problems/sets/:id`,
+  `/problems/sets/company/:company`, `/solve/:id`, `/solve/learn/:id`, `/solve/custom/:id`,
+  `/submissions`, `/submissions/:id`, `/contests`, `/contests/new`, `/contests/:id/edit`,
+  `/contests/c/:code`, `/contests/:id/paper`, `/contests/:id/results`, `/workshop`, the author page,
+  `/milestones`, `/analytics`, `/profile`, `/u/:username`, `/gate`, `/gate/pyqs`, `/gate/practice`,
+  `/gate/tests`, `/gate/tests/:id`, `/gate/cbt/:paperId`, the result page, `/gate/review`,
+  `/gate/report`, `/gate/report?view=charts`, `/gate/syllabus`, `/gate/planner`, `/gate/notebook`,
+  `/gate/lessons`, `/gate/leaderboard`, `/gate/daily`.
+- [ ] Old addresses still work: `/achievements` → `/milestones`, `/gate/analytics` →
+  `/gate/report?view=charts`, `/gate/cbt` → `/gate/tests#papers`.
+- [ ] No feature removed silently (`07-build-order.md` §4): layout presets, Arena, dry run, How it
+  runs, AI tests, analysis, translate, voice actions, explain-back, build mode, handwritten, videos,
+  related questions, AI diagnostic, collections, highlights all reachable.
+- [ ] One primary per screen everywhere; no game words; no mono outside code; no colour on difficulty.
+- [ ] Every count names its scope (§5.1 grep passes).
+- [ ] All new tests in §6 pass; `npm test` green.
+
+---
+
+## 8. Open questions for the owner
+
+1. **Rating.** D26 asks for a Lichess-style rating with "?". The site shows "Rating climb" from
+   linked judge accounts but may not compute its own rating. Should the Profile and Analytics show (a)
+   the member's Codeforces rating when linked, (b) a new NexoraGuru rating from solves (needs a
+   rating system and a server test), or (c) the level number only?
+2. **Exam console default look.** This plan makes **Classic** (real exam colours) the default for full
+   past papers and Strict mode, and **Calm** for custom tests. D43 says "Calm (default)". Which should
+   win for full papers?
+3. **A "Previous" button in the console.** The real CBT has none. Keep today's `‹` as an option (off in
+   Classic), or remove it?
+4. **The Profile "Notebook" tab** (`components/profile/Notebook.tsx`): move it into GATE → Notebook,
+   into Settings, or keep it on the Profile?
+5. **Server-rendered profile cards** (Satori, MPL-2.0) for link previews, or the in-browser card only?
+6. **Achievement names.** Renaming "First Blood", "Daily Warrior", "Marathon" to plain names changes
+   what members already earned (ids stay). OK to rename?
+7. **Leaderboard eligibility** of 20 graded answers per period: is 20 right for a site this size, or
+   start at 10?
+8. **Hints allowance** shown as "3 hints left today": what is the daily number? (Check
+   `src/voice/guru.js`'s fair share and confirm it.)
+
+---
+
+## Sources
+
+Every decision above cites its reference inline. The full lists, with what each source supports, are
+in `research/04-practice-exam.md`, `research/13-gate-pages.md`, `research/14-practice-pages.md`,
+`research/10-premium-features.md` and `research/06-icons-motion-detail.md`. The most load-bearing:
+
+- GATE 2027 brochure (question types, keypad, calculator, negative marks, score formula):
+  https://gate2027.iitm.ac.in/static/doc/IB/GATE2027-IB.pdf
+- GATE 2027 site, schedule and mock links: https://gate2027.iitm.ac.in/ ·
+  https://gate2027.iitm.ac.in/examination_schedule · https://gate2027.iitm.ac.in/mock_test_links
+- TCS-iON style CBT instructions (palette, collapse arrows, jump buttons, section summary, save rules):
+  https://assets.collegedunia.com/public/image/2023021360_1_36_38_800ccc9c7e83e12ffcf8b25bd0d88a5f.pdf
+- College Board Bluebook tools and shortcuts: https://bluebook.collegeboard.org/students/tools
+- Primer DataTable, PageHeader, Blankslate, Timeline: https://primer.style/product/components/data-table/
+- tonsky on syntax highlighting: https://tonsky.me/blog/syntax-highlighting/ ; Alabaster (MIT)
+  https://github.com/tonsky/vscode-theme-alabaster ; Vesper (MIT) https://github.com/raunofreiberg/vesper
+- react-resizable-panels (MIT): https://github.com/bvaughn/react-resizable-panels
+- CodeMirror merge: https://codemirror.net/docs/ref/#merge ; Monaco mobile FAQ:
+  https://github.com/microsoft/monaco-editor
+- Exercism test-runner vocabulary: https://exercism.org/docs/building/tooling/test-runners/interface
+- DOMjudge team manual (scoreboard cells): https://www.cs.umd.edu/Outreach/hsContest25/domjudge-team-manual.pdf
+- Anki deck options (retention target): https://docs.ankiweb.net/deck-options.html ; Mochi reviewing:
+  https://mochi.cards/docs/getting-started/reviewing-cards/
+- Vercel Web Interface Guidelines (skeleton timing, undo, deep links): https://vercel.com/design/guidelines
+- GitHub streak removal: https://blog.github.com/2016-05-19-more-contributions-on-your-profile/
