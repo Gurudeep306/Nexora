@@ -14,6 +14,7 @@ import { useQuickChat } from '@/components/social/chat/quick'
 import { createScrollKeyer } from '@/lib/scrollKeys'
 import { useInk } from '@/lib/ink'
 import { RouteFocus } from '@/components/shell/RouteFocus'
+import { PageTitle } from '@/components/shell/PageTitle'
 import { bindUndoNavigation } from '@/lib/undo'
 import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
 
@@ -210,8 +211,9 @@ function Root() {
     <SiteGate>
       {/* Back and Forward land where you were; a new page starts at the top; a ?query change keeps the scroll. */}
       <ScrollRestoration getKey={getScrollKey} />
-      {/* Nexora Ink: focus the new page's h1 and announce it. */}
+      {/* Nexora Ink: focus the new page's h1 and announce it; name the page in the tab. */}
       {ink && <RouteFocus />}
+      {ink && <PageTitle />}
       {/* Incoming Live calls ring on any page. */}
       <CallRinger />
       {/* A call still going while you look at another page. */}

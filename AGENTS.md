@@ -142,6 +142,19 @@ from a range, since test files run in parallel and a clash fails the run.
   ink:vitals` (LCP, CLS and INP on the phone profile, switch off and on);
   results in `docs/redesign/perf-budget.md`. No font preload: measured, it
   delayed LCP.
+  The shell's foundations (phase 3.1–3.3, `docs/redesign/02-shell.md`): the
+  app runs on React Router's data router (`App.tsx`: `createBrowserRouter`
+  under one `Root`; `<ScrollRestoration>` keyed by `lib/scrollKeys.ts`, so a
+  `?query` change keeps the scroll). Change server data with `lib/mutate.ts`
+  (optimistic cache update, `Idempotency-Key`, rollback with an inline
+  `ErrorRow`, Undo); the server dedupes keyed writes (`src/idempotency.js`,
+  table `idem_keys` in the cache store). Empty, loading and error states come
+  from `components/page/` (`Empty`, `Delayed`, `Skeletons`, `ErrorRow`,
+  `Spinner`); toasts only through `components/shell/feedback/toast.ts`
+  (undo and background events; errors inline). Every place in the new shell
+  comes from `components/shell/nav.ts` (areas, `g` keys, Staff items,
+  `crumbs()`); shell state lives in `shellStore.ts` (`nexora:shell` per
+  device, settings key `ui_shell` per account, checked by `src/ui-shell.js`).
 
 - **The calm look (owner's choice, 2026-12) is the bar for every page.**
   Read `docs/ui/benchmark.md` (the quality bar and the gates) and

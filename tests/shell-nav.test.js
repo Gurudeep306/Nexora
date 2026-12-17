@@ -1,0 +1,161 @@
+/*
+  Nexora Ink 3.3 (docs/redesign/02-shell.md §1.4): the nav model every part of
+  the shell reads. Every route in App.tsx lights at most one item, the `g` keys
+  are unique, Staff items are staff only, and every route has a breadcrumb.
+*/
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+
+const SRC = path.join(__dirname, '..', 'client', 'src');
+const nav = () => import(pathToFileURL(path.join(SRC, 'components', 'shell', 'nav.ts')).href);
+
+/** Every `path="…"` in App.tsx, with sample values for its parameters. */
+function routes() {
+  const app = fs.readFileSync(path.join(SRC, 'App.tsx'), 'utf8');
+  const out = [];
+  for (const m of app.matchAll(/path="([^"]+)"/g)) {
+    const p = m[1];
+    out.push({
+      route: p,
+      sample: p === '*' ? '/no-such-page' : p.replace(/\/\*$/, '/deep/page').replace(/:(\w+)\?/g, 'opt-$1').replace(/:(\w+)/g, 'sample-$1'),
+    });
+  }
+  return out;
+}
+
+test('the eight areas, in order, with the plan’s addresses and keys', async () => {
+  const { AREAS } = await nav();
+  assert.deepEqual(
+    AREAS.map((a) => [a.id, a.to, a.go, a.group]),
+    [
+      ['home', '/hub', 'h', 'none'],
+      ['courses', '/courses', 'c', 'Learn'],
+      ['gate', '/gate', 'g', 'Learn'],
+      ['practice', '/problems', 'p', 'Learn'],
+      ['community', '/social', 'm', 'People'],
+      ['live', '/live', 'l', 'People'],
+      ['progress', '/analytics', 'y', 'You'],
+      ['saved', '/bookmarks', 'b', 'You'],
+    ],
+  );
+  for (const a of AREAS) {
+    assert.ok(a.label && a.label[0] === a.label[0].toUpperCase(), a.id);
+    assert.ok(a.say.en.length > 0, `${a.id} has voice phrases`);
+  }
+});
+
+test('every route in App.tsx lights at most one area', async () => {
+  const { AREAS } = await nav();
+  const list = routes();
+  assert.ok(list.length > 80, 'App.tsx routes were read');
+  for (const viewer of [undefined, { username: 'sample-username' }, { username: 'someone-else' }]) {
+    for (const { route, sample } of list) {
+      for (const search of ['', '?view=ranks', '?tab=messages']) {
+        const q = new URLSearchParams(search);
+        const lit = AREAS.filter((a) => a.owns(sample, q, viewer)).map((a) => a.id);
+        assert.ok(lit.length <= 1, `${route}${search} lights ${lit.join(', ')}`);
+      }
+    }
+  }
+});
+
+test('the places light the right area', async () => {
+  const { litItem } = await nav();
+  const me = { username: 'asha' };
+  const cases = [
+    ['/hub', '', 'home'],
+    ['/welcome', '', 'home'],
+    ['/courses', '', 'courses'],
+    ['/courses', '?view=ranks', 'progress'],
+    ['/courses/os/process-states', '', 'courses'],
+    ['/learn/languages', '', 'courses'],
+    ['/engineering/02-01-refresh-warning', '', 'courses'],
+    ['/gate/pyqs', '', 'gate'],
+    ['/solve/123', '', 'practice'],
+    ['/contests/c/abc', '', 'practice'],
+    ['/workshop', '', 'practice'],
+    ['/submissions', '', 'practice'],
+    ['/social', '?tab=messages', 'community'],
+    ['/messages', '', 'community'],
+    ['/profile/ravi', '', 'community'],
+    ['/u/ravi', '', 'community'],
+    ['/profile/asha', '', 'progress'],
+    ['/profile', '', 'progress'],
+    ['/achievements', '', 'progress'],
+    ['/analytics', '', 'progress'],
+    ['/live', '', 'live'],
+    ['/live/abc-def', '', null],
+    ['/bookmarks', '', 'saved'],
+    ['/explore', '', 'explore'],
+    ['/admin', '', 'staff:admin'],
+    ['/kit', '', 'staff:kit'],
+    ['/engineering-studio/course/x', '', 'staff:engineering-studio'],
+    ['/settings', '', null],
+  ];
+  for (const [p, q, want] of cases) assert.equal(litItem(p, q, me), want, `${p}${q}`);
+});
+
+test('g keys are unique, and match the owner’s letters', async () => {
+  const { goShortcuts } = await nav();
+  const keys = goShortcuts(true);
+  const seen = new Map();
+  for (const k of keys) {
+    assert.ok(!seen.has(k.key), `g ${k.key} is both ${seen.get(k.key)} and ${k.label}`);
+    seen.set(k.key, k.label);
+  }
+  const to = Object.fromEntries(keys.map((k) => [k.key, k.to]));
+  // OWNER-REVIEW 13: c Courses, l Live, m Messages, y Progress, i Inbox.
+  assert.equal(to.c, '/courses');
+  assert.equal(to.l, '/live');
+  assert.equal(to.m, '/social?tab=messages');
+  assert.equal(to.y, '/analytics');
+  assert.equal(to.i, '/inbox');
+  assert.equal(to.e, '/explore');
+  assert.equal(to.r, '/gate/review');
+  assert.ok(!goShortcuts(false).some((k) => k.key === 'a'), 'g a (Admin) is staff only');
+});
+
+test('every Staff item is staff only; dev-only labs stay out of production', async () => {
+  const { STAFF_ITEMS, staffItems } = await nav();
+  for (const i of STAFF_ITEMS) assert.equal(i.staffOnly, true, i.id);
+  assert.deepEqual(staffItems(false), []);
+  assert.deepEqual(staffItems(true, true), [], 'View as member hides them');
+  const prod = staffItems(true).map((i) => i.id);
+  assert.deepEqual(prod, ['admin', 'engineering-studio', 'engineering-design', 'ai-lab', 'kit']);
+  assert.ok(staffItems(true, false, true).some((i) => i.id === 'motion-lab'));
+});
+
+test('crumbs: every route has a non-empty trail whose last crumb has no link', async () => {
+  const { crumbs, pageTitle } = await nav();
+  for (const { route, sample } of routes()) {
+    const trail = crumbs(sample, '', { username: 'me' });
+    assert.ok(trail.length >= 1, route);
+    for (const c of trail) assert.ok(typeof c.label === 'string' && c.label.trim(), `${route}: ${JSON.stringify(trail)}`);
+    assert.equal(trail[trail.length - 1].to, undefined, `${route}: the page itself is not a link`);
+    assert.match(pageTitle(trail), / — NexoraGuru$|^NexoraGuru$/);
+  }
+});
+
+test('crumbs: examples, page crumbs, and titles', async () => {
+  const { crumbs, mergeCrumbs, pageTitle, humanize } = await nav();
+  const labels = (t) => t.map((c) => c.label);
+  assert.deepEqual(labels(crumbs('/hub')), ['Home']);
+  assert.deepEqual(crumbs('/gate/tests/abc'), [{ label: 'GATE', to: '/gate' }, { label: 'Tests', to: '/gate/tests' }, { label: 'ABC' }]);
+  assert.deepEqual(labels(crumbs('/courses/os/process-states')), ['Courses', 'OS', 'Process states']);
+  assert.deepEqual(labels(crumbs('/courses/dsa/graphs/bfs')), ['Courses', 'DSA', 'Graphs', 'BFS']);
+  assert.deepEqual(labels(crumbs('/courses', '?view=ranks')), ['Progress', 'Ranks']);
+  assert.deepEqual(labels(crumbs('/social', '?tab=messages')), ['Community', 'Messages']);
+  assert.deepEqual(labels(crumbs('/theme')), ['Settings', 'Appearance']);
+  assert.deepEqual(labels(crumbs('/nowhere')), ['Page not found']);
+  // A page names itself.
+  assert.deepEqual(labels(mergeCrumbs(crumbs('/courses/os'), [{ label: 'Operating systems' }])), ['Courses', 'Operating systems']);
+  assert.deepEqual(labels(mergeCrumbs(crumbs('/hub'), [{ label: 'Ignored area swap' }])), ['Home', 'Ignored area swap']);
+  assert.equal(pageTitle(crumbs('/problems')), 'Practice — NexoraGuru');
+  assert.equal(pageTitle(crumbs('/gate/pyqs')), 'Past questions — NexoraGuru');
+  assert.equal(humanize('dsa'), 'DSA');
+  assert.equal(humanize('process-states'), 'Process states');
+  assert.equal(humanize('123'), '123');
+});

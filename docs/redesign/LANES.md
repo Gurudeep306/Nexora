@@ -71,7 +71,7 @@ merges that change, so the other lanes see it.
 | Phase 0, approvals | C1 | done | Gurudeep306/Nexora#418 |
 | Phase 1 | C1 | 1a merged; 1b–1h in review | Gurudeep306/Nexora#421 |
 | Phase 2 | C1 | | |
-| Phase 3 | C1 | | |
+| Phase 3 | C1 | 3.1–3.3 built (data router, page states, mutate and idempotency, nav model and shell store); 3.4 next | |
 | S1, counts | C2 | in review | Gurudeep306/Nexora#420 |
 | S2, real bugs | C2 | done | Gurudeep306/Nexora#422 |
 | S3, sign-in server | C2 | in review: S3a passwords (this pull request), S3b passkeys #424, S3c 503 maintenance #426; "stay signed in" next | |

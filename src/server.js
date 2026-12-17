@@ -2377,8 +2377,14 @@ app.get("/api/settings", async (req, res) => {
 app.post("/api/settings", async (req, res) => {
   try {
     // Personal settings only (handles, layout…); keys/values are size-capped.
-    for (const [key, value] of Object.entries(req.body || {}).slice(0, 50)) {
+    for (const [key, posted] of Object.entries(req.body || {}).slice(0, 50)) {
       if (!/^[a-z0-9_]{1,64}$/i.test(key) || key.startsWith("stmt_") || key === "last_sync") continue;
+      let value = posted;
+      // The Nexora Ink shell's settings keep only their known fields (src/ui-shell.js).
+      if (key === "ui_shell") {
+        value = require("./ui-shell").uiShellValue(posted);
+        if (value === null) return res.status(400).json({ ok: false, error: "ui_shell must be a JSON object" });
+      }
       // A Codeforces handle imports that account's solves (/api/sync-solved),
       // so one handle can be linked to only one Nexora account.
       if (key === "cf_handle" && String(value).trim()) {

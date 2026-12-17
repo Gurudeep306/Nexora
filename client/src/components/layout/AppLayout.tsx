@@ -10,6 +10,7 @@ import { isReaderRoute } from '@/components/reader/panels'
 import { RouteProgress } from './RouteProgress'
 import { LookSync } from '../look/LookSync'
 import { DockSync } from './DockSync'
+import { ShellSync } from '@/components/shell/ShellSync'
 import { GlobalActions } from '@/voice/actions/GlobalActions'
 import { AgentProvider } from '@/context/AgentContext'
 import { cn } from '@/lib/utils'
@@ -86,6 +87,9 @@ export function AppLayout() {
       </a>
       <LookSync />
       <DockSync />
+      {/* Nexora Ink: the shell's account part and the Dock's places carried over once (02-shell.md §1.5, §22).
+          The Dock itself stays until the sidebar arrives (phase 3.4). */}
+      {ink && <ShellSync />}
       <GlobalActions />
 
       <RouteProgress />
