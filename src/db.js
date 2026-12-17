@@ -1721,6 +1721,12 @@ async function initGateTables() {
       plan TEXT NOT NULL,
       updated_at INTEGER NOT NULL
     )`],
+    // Review settings per member (GET/PUT /api/gate/me/review/settings).
+    [`CREATE TABLE IF NOT EXISTS gate_review_settings (
+      username TEXT PRIMARY KEY,
+      settings TEXT NOT NULL,
+      updated_at INTEGER NOT NULL
+    )`],
     // The Nexus web rank (src/nexus/ranks.js): one row per user, written only
     // when their score changes, so the leaderboards read one small table.
     [`CREATE TABLE IF NOT EXISTS nexus_scores (
@@ -1805,6 +1811,12 @@ async function initGateTables() {
     )`],
     [`CREATE INDEX IF NOT EXISTS idx_gate_notes_highlights_user ON gate_notes_highlights(username, subject, lesson)`],
   ]);
+  // Review (04 §3.7): a question can be suspended from the queue, and a
+  // review answer keeps the member's own grade (1 forgot … 4 easily).
+  const qsCols = await columnsOf("gate_qstate");
+  if (!qsCols.includes("suspended")) await run("ALTER TABLE gate_qstate ADD COLUMN suspended INTEGER NOT NULL DEFAULT 0").catch(() => {});
+  const gaCols = await columnsOf("gate_attempts");
+  if (!gaCols.includes("grade")) await run("ALTER TABLE gate_attempts ADD COLUMN grade INTEGER").catch(() => {});
   // Courses (docs/courses/PLAN.md §4): a lesson is done when it has been read
   // to the end (read_at) and its check questions answered (checked: a JSON
   // list of question ids). The server sets completed from these.

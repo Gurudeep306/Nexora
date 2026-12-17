@@ -7,6 +7,7 @@ const { loadGateBank } = require("./gate");
 const { gradeQuestion, isAnswered, questionMarks } = require("../gate/grade");
 const { recordAttempts, reviewState, isoDay, addDays, DAY_MS } = require("../gate/attempts");
 const { sharedCache } = require("../shared-cache");
+const { parseReviewSettings, readReviewSettings, writeReviewSettings } = require("../gate/review-settings");
 const { invalidateNexusUser } = require("../nexus/user-cache");
 
 // Leaderboard rows per period (all ranked users), shared by every visitor.
@@ -569,6 +570,11 @@ function createGateMeRouter() {
     if (b.testId !== undefined && b.testId !== null && (typeof b.testId !== "string" || !TEST_ID_RE.test(b.testId))) {
       return fail(res, 400, "Invalid testId");
     }
+    // The member's own recall after a review: 1 forgot, 2 partly recalled,
+    // 3 recalled with effort, 4 easily recalled (04 §3.7).
+    if (b.grade !== undefined && b.grade !== null && ![1, 2, 3, 4].includes(b.grade)) {
+      return fail(res, 400, "grade must be 1, 2, 3 or 4");
+    }
     const grade = gradeQuestion(q, b.response);
     const revealed = b.revealed === true;
     if (!grade.attempted && !revealed) {
@@ -589,6 +595,7 @@ function createGateMeRouter() {
         mode,
         testId: mode === "test" ? b.testId : null,
         confidence: b.confidence,
+        recall: b.grade ?? undefined,
       },
     ]);
     res.json({ ok: true, ...r });
@@ -618,7 +625,7 @@ function createGateMeRouter() {
          WHERE username=? ORDER BY created_at DESC, id DESC LIMIT 50`,
         [u],
       ),
-      all("SELECT question_id, attempts, bookmarked, due FROM gate_qstate WHERE username=?", [u]),
+      all("SELECT question_id, attempts, bookmarked, due, suspended FROM gate_qstate WHERE username=?", [u]),
       get("SELECT COUNT(*) AS n FROM gate_notes WHERE username=?", [u]),
     ]);
 
@@ -647,7 +654,7 @@ function createGateMeRouter() {
     let bookmarks = 0;
     for (const r of qs) {
       if (r.attempts > 0) attemptedIds.add(r.question_id);
-      if (r.due && r.due <= today) reviewDue++;
+      if (r.due && r.due <= today && !Number(r.suspended)) reviewDue++;
       if (r.bookmarked) bookmarks++;
     }
     let papersCompleted = 0;
@@ -720,6 +727,7 @@ function createGateMeRouter() {
       const cols = parseJson(r.collections, []);
       if (cols.length) p.collections = cols;
       if (r.due) p.review = reviewState(r);
+      if (Number(r.suspended)) p.suspended = true;
       progress[r.question_id] = p;
     }
     for (const r of noteRows) {
@@ -893,16 +901,50 @@ function createGateMeRouter() {
     res.json({ ok: true, note: { questionId: q.id, text: text.trim() ? text : "", updatedAt: now } });
   }));
 
-  /* Spaced-repetition queue. */
+  /* Spaced-repetition queue (04 §3.7). Suspended questions never come up.
+     `due` is capped by what is left of the member's daily maximum;
+     `dueCount` is every question due. `?countOnly=1` answers just the counts
+     (the GATE frame's "Review 18" label). */
   router.get("/api/gate/me/review", auth, wrap(async (req, res) => {
-    const limit = Math.min(100, Math.max(1, Math.round(Number(req.query.limit)) || 20));
+    const u = user(req);
     const today = isoDay();
+    const dayStart = Date.parse(`${today}T00:00:00Z`);
+    const countOnly = req.query.countOnly === "1" || req.query.countOnly === "true";
+    const [settings, doneToday] = await Promise.all([
+      readReviewSettings(u),
+      get(
+        `SELECT COUNT(*) AS n, SUM(outcome <> 'correct' OR grade = 1) AS forgot FROM gate_attempts
+         WHERE username=? AND mode='review' AND created_at >= ?`,
+        [u, dayStart],
+      ),
+    ]);
+    const reviewedToday = Number(doneToday?.n) || 0;
+    const left = Math.max(0, settings.maxPerDay - reviewedToday);
+    if (countOnly) {
+      const c = await get(
+        "SELECT COUNT(*) AS n FROM gate_qstate WHERE username=? AND suspended=0 AND due IS NOT NULL AND due <= ?",
+        [u, today],
+      );
+      const dueCount = Number(c?.n) || 0;
+      return res.json({ ok: true, dueCount, available: Math.min(dueCount, left) });
+    }
+    const limit = Math.min(100, Math.max(1, Math.round(Number(req.query.limit)) || 20));
     const horizon = addDays(today, 14);
-    const rows = await all(
-      `SELECT question_id, due FROM gate_qstate WHERE username=? AND due IS NOT NULL AND due <= ?
-       ORDER BY due ASC, last_at ASC`,
-      [user(req), horizon],
-    );
+    const since30 = Date.parse(`${addDays(today, -30)}T00:00:00Z`);
+    const [rows, ret, suspended] = await Promise.all([
+      all(
+        `SELECT question_id, due FROM gate_qstate WHERE username=? AND suspended=0 AND due IS NOT NULL AND due <= ?
+         ORDER BY due ASC, last_at ASC`,
+        [u, horizon],
+      ),
+      // Retention: the share of review answers right over the last 30 days.
+      get(
+        `SELECT COUNT(*) AS n, SUM(outcome='correct' AND (grade IS NULL OR grade > 1)) AS c FROM gate_attempts
+         WHERE username=? AND mode='review' AND created_at >= ? AND outcome IN ('correct','wrong','partial','revealed')`,
+        [u, since30],
+      ),
+      get("SELECT COUNT(*) AS n FROM gate_qstate WHERE username=? AND suspended=1", [u]),
+    ]);
     const upcoming = {};
     for (let i = 1; i <= 14; i++) upcoming[addDays(today, i)] = 0;
     const due = [];
@@ -910,8 +952,73 @@ function createGateMeRouter() {
       if (r.due <= today) due.push(r.question_id);
       else if (upcoming[r.due] !== undefined) upcoming[r.due]++;
     }
-    res.json({ ok: true, due: due.slice(0, limit), dueCount: due.length, upcoming });
+    const retN = Number(ret?.n) || 0;
+    const retC = Number(ret?.c) || 0;
+    res.json({
+      ok: true,
+      due: due.slice(0, Math.min(limit, left)),
+      dueCount: due.length,
+      available: Math.min(due.length, left),
+      upcoming,
+      today: { reviewed: reviewedToday, forgotten: Number(doneToday?.forgot) || 0 },
+      retention: { days: 30, answered: retN, right: retC, share: retN ? Math.round((retC / retN) * 1000) / 1000 : null },
+      suspendedCount: Number(suspended?.n) || 0,
+      settings,
+    });
   }));
+
+  router.get("/api/gate/me/review/settings", auth, wrap(async (req, res) => {
+    res.json({ ok: true, settings: await readReviewSettings(user(req)) });
+  }));
+
+  router.put("/api/gate/me/review/settings", auth, wrap(async (req, res) => {
+    const u = user(req);
+    const { settings, error } = parseReviewSettings(req.body, await readReviewSettings(u));
+    if (error) return fail(res, 400, error);
+    await writeReviewSettings(u, settings);
+    res.json({ ok: true, settings });
+  }));
+
+  /* Suspend (or bring back) and reset questions in the queue: one by its
+     address, or several with { ids: [...] } (the "Browse due" list). */
+  const reviewIds = (req) => {
+    if (req.params.id !== undefined) return question(req.params.id) ? [req.params.id] : null;
+    const ids = req.body?.ids;
+    if (!Array.isArray(ids) || !ids.length || ids.length > 200) return null;
+    const uniq = [...new Set(ids)];
+    return uniq.every((id) => question(id)) ? uniq : null;
+  };
+  const suspend = wrap(async (req, res) => {
+    const ids = reviewIds(req);
+    if (!ids) return fail(res, 404, "Unknown question");
+    const on = req.body?.suspended === undefined ? true : req.body.suspended;
+    if (typeof on !== "boolean") return fail(res, 400, "suspended must be a boolean");
+    const u = user(req);
+    await runBatch(ids.map((id) => [
+      `INSERT INTO gate_qstate(username, question_id, suspended) VALUES(?,?,?)
+       ON CONFLICT(username, question_id) DO UPDATE SET suspended=excluded.suspended`,
+      [u, id, on ? 1 : 0],
+    ]));
+    res.json({ ok: true, ids, suspended: on });
+  });
+  // Reset: the question starts over (due today, ease and streak back to the
+  // start) and is no longer suspended. Its answer history stays.
+  const reset = wrap(async (req, res) => {
+    const ids = reviewIds(req);
+    if (!ids) return fail(res, 404, "Unknown question");
+    const u = user(req);
+    const today = isoDay();
+    await runBatch(ids.map((id) => [
+      `INSERT INTO gate_qstate(username, question_id, ease, interval_days, srs_streak, due, suspended) VALUES(?,?,2.5,0,0,?,0)
+       ON CONFLICT(username, question_id) DO UPDATE SET ease=2.5, interval_days=0, srs_streak=0, due=excluded.due, suspended=0`,
+      [u, id, today],
+    ]));
+    res.json({ ok: true, ids, review: reviewState({ due: today, interval_days: 0, ease: 2.5, srs_streak: 0 }) });
+  });
+  router.post("/api/gate/me/review/suspend", auth, suspend);
+  router.post("/api/gate/me/review/reset", auth, reset);
+  router.post("/api/gate/me/review/:id/suspend", auth, suspend);
+  router.post("/api/gate/me/review/:id/reset", auth, reset);
 
   /* Community stats (public, cached ~5 min). */
   router.get("/api/gate/questions/:id/stats", wrap(async (req, res) => {
