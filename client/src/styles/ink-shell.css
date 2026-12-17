@@ -463,3 +463,28 @@
 :root[data-ui='ink'] .you-controls { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s4) var(--s3); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
 :root[data-ui='ink'] .you-control { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); color: var(--text); }
 :root[data-ui='ink'] .you-signout { display: block; inline-size: 100%; min-block-size: 48px; margin-block-start: var(--s2); padding-inline: var(--s3); border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui); text-align: start; cursor: pointer; }
+
+/* ── The ? shortcut sheet (§7) ──────────────────────────────────────────── */
+
+:root[data-ui='ink'] .ks-sheet { inline-size: min(720px, calc(100vw - 32px)); max-inline-size: none; padding: 0; gap: 0; }
+:root[data-ui='ink'] .ks-head { display: flex; align-items: center; gap: var(--s4); min-block-size: 56px; padding: var(--s3) var(--s5) var(--s3) var(--s5); padding-inline-end: var(--s7); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .ks-heading { flex: 1 1 auto; margin: 0; }
+:root[data-ui='ink'] .ks-search { inline-size: 200px; block-size: 32px; }
+:root[data-ui='ink'] .ks-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--s6); max-block-size: min(60dvh, 560px); overflow-y: auto; padding: var(--s4) var(--s5); }
+@media (min-width: 640px) { :root[data-ui='ink'] .ks-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+:root[data-ui='ink'] .ks-section + .ks-section { margin-block-start: var(--s5); }
+:root[data-ui='ink'] .ks-title { margin: 0 0 var(--s2); color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ks-list { margin: 0; }
+:root[data-ui='ink'] .ks-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-block-size: 32px; box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .ks-row dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ks-row dd { display: inline-flex; align-items: center; gap: var(--s1); margin: 0; flex: none; }
+:root[data-ui='ink'] .ks-row[data-off] dt, :root[data-ui='ink'] .ks-row[data-off] dd { color: var(--text-3); }
+:root[data-ui='ink'] .ks-off { margin-inline-start: var(--s1); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .ks-none { grid-column: 1 / -1; margin: var(--s4) 0; color: var(--text-2); }
+:root[data-ui='ink'] .ks-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-block-size: 48px; padding: var(--s3) var(--s5); box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
+@media print {
+  :root[data-ui='ink'] body > :not([data-base-ui-portal], [data-base-ui-focus-guard]) { display: none !important; }
+  :root[data-ui='ink'] .ks-sheet { position: static !important; inline-size: auto; box-shadow: none; }
+  :root[data-ui='ink'] .ks-body { max-block-size: none; overflow: visible; }
+  :root[data-ui='ink'] :is(.ks-head .ks-search, .ks-foot) { display: none; }
+}

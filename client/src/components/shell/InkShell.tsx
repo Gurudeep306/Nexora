@@ -12,9 +12,9 @@
   hides every part of the shell (D43).
 */
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
-import { Outlet, useLocation, useSearchParams } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { PageErrorBoundary } from '@/components/layout/PageErrorBoundary'
-import { ShortcutsDialog } from '@/components/layout/ShortcutsDialog'
+import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { RouteProgress } from '@/components/layout/RouteProgress'
 import { DockSync } from '@/components/layout/DockSync'
 import { paletteIsMounted, queuePalette } from '@/components/layout/palette'
@@ -36,8 +36,11 @@ import { PhoneTopBar } from './PhoneTopBar'
 import { TabBar } from './TabBar'
 import { YouSheet } from './YouSheet'
 import { focusMode, isReaderPath } from './nav'
-import { setDevice, useShell } from './shellStore'
+import { getShell, setDevice, useShell } from './shellStore'
 import { useFinePointer, useViewport } from './useViewport'
+import { useKeys } from './keys/useKeys'
+import { GO_TO, goTarget } from './keys/keymap'
+import { ShortcutSheet } from './keys/ShortcutSheet'
 
 const CommandPalette = lazy(() => import('@/components/layout/CommandPalette').then((m) => ({ default: m.CommandPalette })))
 const AgentPanel = lazy(() => import('@/components/layout/AgentPanel').then((m) => ({ default: m.AgentPanel })))
@@ -57,7 +60,7 @@ export function InkShell() {
   const viewport = useViewport()
   const fine = useFinePointer()
   const { device, account } = useShell()
-  const { featureOn, blockedPart } = useSite()
+  const { featureOn, blockedPart, isStaff } = useSite()
   const focus = focusMode(pathname)
   const phone = viewport === 'phone'
   const tablet = viewport === 'tablet'
@@ -116,34 +119,47 @@ export function InkShell() {
     [phone, focus, tablet, chosen, device.sidebarNarrow, setOverlay, setPeek],
   )
 
-  // ⌘\ (Ctrl+\) anywhere; "[" when single-letter keys are on and the page is not a reader ([ ] fold its panels).
+  // Escape closes a floating sidebar (the keymap below owns every other shell key).
   useEffect(() => {
+    if (!overlay && !peek) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === '\\' && (e.metaKey || e.ctrlKey) && !e.altKey) {
-        e.preventDefault()
-        toggle(true)
-        return
-      }
-      if (e.key === 'Escape' && (overlay || peek)) {
-        setOverlay(false)
-        setPeek(false)
-        return
-      }
-      if (e.key === '[' && !e.metaKey && !e.ctrlKey && !e.altKey && account.singleKeys && !typingIn(e.target) && !isReaderPath(pathname) && focus !== 'exam') {
-        e.preventDefault()
-        toggle(true)
-      }
+      if (e.key !== 'Escape') return
+      setOverlay(false)
+      setPeek(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [toggle, overlay, peek, account.singleKeys, pathname, focus, setOverlay, setPeek])
+  }, [overlay, peek, setOverlay, setPeek])
+
+  // The one keymap (02 §7): ⌘\ and [ for the sidebar, ? for the sheet, g + key to go places.
+  const navigate = useNavigate()
+  const goHandlers = Object.fromEntries(
+    GO_TO.map((b) => [
+      b.id,
+      () => {
+        const to = goTarget(b.id)
+        if (to) navigate(to)
+      },
+    ]),
+  )
+  useKeys(
+    {
+      sidebar: () => toggle(true),
+      'sidebar-bracket': () => {
+        if (!isReaderPath(pathname)) toggle(true)
+      },
+      sheet: () => openShortcuts(),
+      ...goHandlers,
+    },
+    { singleKeys: account.singleKeys, exam: focus === 'exam', staff: isStaff },
+  )
 
   // The palette and the AI panel load once the page is idle (lib/idle.ts); ⌘K, Ctrl+K or "/" wake them early.
   const [idle, wake] = useIdleReady()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (paletteIsMounted()) return
-      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typingIn(e.target))) {
+      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && getShell().account.singleKeys && !typingIn(e.target))) {
         e.preventDefault()
         queuePalette()
         wake()
@@ -228,7 +244,7 @@ export function InkShell() {
           <CommandPalette />
         </Suspense>
       )}
-      <ShortcutsDialog />
+      <ShortcutSheet />
 
       <div className="ink-shell" data-focus={focus} style={{ ['--sb-w' as string]: spacer }}>
         {focus !== 'exam' && !phone && columnMode !== 'hidden' && (

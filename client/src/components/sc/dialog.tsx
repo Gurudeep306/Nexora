@@ -23,8 +23,13 @@ const DialogGuardContext = React.createContext<DialogGuard | null>(null)
 function Dialog({
   onOpenChange,
   actionsRef,
+  guard: guarded = true,
   ...props
-}: DialogPrimitive.Root.Props) {
+}: DialogPrimitive.Root.Props & {
+  /** Ask "Discard changes?" before Escape or an outside click closes a dialog the person typed in
+   *  (01 §11.22). Turn off for dialogs with nothing to lose (a search field, instant settings). */
+  guard?: boolean
+}) {
   const ink = useInk()
   const dirty = React.useRef(false)
   const [asking, setAsking] = React.useState(false)
@@ -51,6 +56,7 @@ function Dialog({
   ) => {
     if (
       ink &&
+      guarded &&
       !open &&
       dirty.current &&
       (details.reason === "outside-press" || details.reason === "escape-key")
