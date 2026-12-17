@@ -102,7 +102,7 @@ test('progress rule: share, label and spoken text', async () => {
 });
 
 test('the stop and the pen are only imported where the plan allows', () => {
-  const allowed = ['components/brand/Logo.tsx', 'components/ink/', 'components/shell/', 'components/reader/'];
+  const allowed = ['components/brand/Logo.tsx', 'components/ink/', 'components/shell/', 'components/reader/', 'pages/kit/'];
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
   for (const file of walk(SRC).filter((f) => /\.tsx?$/.test(f))) {
     const rel = path.relative(SRC, file).split(path.sep).join('/');

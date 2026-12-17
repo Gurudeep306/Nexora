@@ -73,6 +73,7 @@ export const pageLoaders = {
   EngineeringDesignPage: () => import('@/pages/engineering/design/DesignStudioPage'),
   EngineeringPage: () => import('@/pages/engineering/EngineeringPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
+  KitPage: () => import('@/pages/kit/KitPage'),
 } satisfies Record<string, Loader>
 
 /** First path segment → the chunk(s) that route renders. */
