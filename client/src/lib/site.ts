@@ -23,7 +23,8 @@ export interface SiteStatus {
   flags: Record<FeatureFlag, boolean>
   /** Parts of the site this viewer can't use (Admin → Site map), with their page paths. */
   parts?: BlockedPart[]
-  maintenance: { message: string } | null
+  /** `full`: everyone but staff gets the 503 page until `backBy` (an ISO time). */
+  maintenance: { message: string; full?: boolean; backBy?: string | null } | null
   /** The design style new visitors get until they choose their own. */
   defaultStyle?: string | null
   themeConfig?: {
