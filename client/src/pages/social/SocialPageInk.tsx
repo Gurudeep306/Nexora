@@ -24,7 +24,7 @@ import { api } from '@/lib/api'
 import { FriendsTab } from '@/components/social/FriendsTab'
 import { RoomsTab } from '@/components/social/RoomsTab'
 import { LeaderboardTab } from '@/components/social/LeaderboardTab'
-import { FeedTab } from '@/components/social/FeedTab'
+import { FeedTabInk } from '@/components/social/FeedTabInk'
 import { useSocialUnread } from '@/components/social/feed/notifications'
 import { FeedEmpty, PostList, usePostList } from '@/components/social/feed/PostList'
 import { FollowButton, SocialSearch, UserRow } from '@/components/social/feed/People'
@@ -173,7 +173,7 @@ export default function SocialPageInk() {
       {phone && primary && tab === 'feed' && <div className="soi-actionbar">{primary}</div>}
 
       <div className="soi-body">
-        {tab === 'feed' && <FeedTab me={me} />}
+        {tab === 'feed' && <FeedTabInk me={me} />}
         {tab === 'search' && <SearchResults q={params.get('q') ?? ''} />}
         {tab === 'messages' && (
           <>
