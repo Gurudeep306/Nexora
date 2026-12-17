@@ -793,6 +793,64 @@ function createSocialRouter(deps) {
     }),
   );
 
+  /* ═════════════ show fewer like this ═════════════ */
+
+  const LESS_DAYS = 30;
+  const LESS_AUTHOR = 0.2; // an author you asked to see less of
+  const LESS_TAG = 0.5; // per hashtag you asked to see less of
+
+  /**
+   * How much each Explore candidate is lowered for this member: the post they
+   * pressed is left out, its author and its hashtags rank lower for 30 days.
+   */
+  async function lessFactors(u, cands, now) {
+    const rows = await all("SELECT author, tag, post_id FROM social_less WHERE username = ? AND created_at > ?", [u, now - LESS_DAYS * DAY]);
+    if (!rows.length || !cands.length) return () => 1;
+    const authors = new Set(rows.filter((r) => r.author).map((r) => r.author));
+    const tags = new Set(rows.filter((r) => r.tag).map((r) => r.tag));
+    const posts = new Set(rows.map((r) => r.post_id).filter(Boolean));
+    const tagsOf = new Map();
+    if (tags.size) {
+      const ids = cands.map((c) => c.id);
+      for (let i = 0; i < ids.length; i += 400) {
+        const part = ids.slice(i, i + 400);
+        const hits = await all(
+          `SELECT post_id, tag FROM social_hashtags WHERE post_id IN (${part.map(() => "?").join(",")}) AND tag IN (${[...tags].map(() => "?").join(",")})`,
+          [...part, ...tags],
+        );
+        for (const t of hits) tagsOf.set(t.post_id, (tagsOf.get(t.post_id) || 0) + 1);
+      }
+    }
+    return (r) => {
+      if (posts.has(r.id)) return 0;
+      let f = authors.has(r.username) ? LESS_AUTHOR : 1;
+      const n = tagsOf.get(r.id) || 0;
+      if (n) f *= Math.pow(LESS_TAG, n);
+      return f;
+    };
+  }
+
+  /** "Show fewer like this": remember the post's author and hashtags for this member only. */
+  router.post(
+    "/api/social/posts/:id/less",
+    requireMe,
+    h(async (req, res) => {
+      const u = me(req);
+      const id = intParam(req.params.id, 0);
+      const post = id ? await get("SELECT id, username FROM social_posts WHERE id = ? AND deleted = 0", [id]) : null;
+      if (!post) return res.status(404).json({ error: "Post not found" });
+      if (post.username === u) bad("That is your own post");
+      const tags = (await all("SELECT tag FROM social_hashtags WHERE post_id = ?", [id])).map((r) => r.tag);
+      const at = Date.now();
+      const put = "INSERT INTO social_less(username, author, tag, post_id, created_at) VALUES(?,?,?,?,?) ON CONFLICT(username, author, tag) DO UPDATE SET post_id = excluded.post_id, created_at = excluded.created_at";
+      await run(put, [u, post.username, "", id, at]);
+      for (const tag of tags) await run(put, [u, "", tag, id, at]);
+      // Keep the table small: drop this member's signals past their 30 days.
+      await run("DELETE FROM social_less WHERE username = ? AND created_at <= ?", [u, at - LESS_DAYS * DAY]);
+      res.json({ ok: true, author: post.username, tags });
+    }),
+  );
+
   /* ═════════════ feeds ═════════════ */
 
   const FEED_FROM = "FROM social_posts p JOIN users u ON u.username = p.username";
@@ -825,7 +883,7 @@ function createSocialRouter(deps) {
       const vis = visibleSql(u, mod, { mutes: true, publicOnly: true });
       const [cands, featured] = await Promise.all([
         all(
-          `SELECT p.id, p.like_count, p.comment_count, p.repost_count, p.created_at FROM social_posts p
+          `SELECT p.id, p.username, p.like_count, p.comment_count, p.repost_count, p.created_at FROM social_posts p
            WHERE p.kind <> 'repost' AND p.featured_at IS NULL AND p.created_at > ? AND ${vis.sql}
            ORDER BY p.created_at DESC, p.id DESC LIMIT 800`,
           [Date.now() - 14 * DAY, ...vis.args],
@@ -835,13 +893,16 @@ function createSocialRouter(deps) {
           : [],
       ]);
       const now = Date.now();
-      const score = (r) => (r.like_count + 2 * r.comment_count + 3 * r.repost_count + 1) / Math.pow((now - r.created_at) / 3600000 + 2, 1.5);
-      cands.sort((a, b) => score(b) - score(a) || b.id - a.id);
-      const slice = cands.slice(offset, offset + limit).map((r) => r.id);
+      const lower = await lessFactors(u, cands, now);
+      const score = (r) =>
+        ((r.like_count + 2 * r.comment_count + 3 * r.repost_count + 1) / Math.pow((now - r.created_at) / 3600000 + 2, 1.5)) * lower(r);
+      const ranked = cands.filter((r) => lower(r) > 0);
+      ranked.sort((a, b) => score(b) - score(a) || b.id - a.id);
+      const slice = ranked.slice(offset, offset + limit).map((r) => r.id);
       const byId = await fetchVisible(slice, u, mod);
       const rows = slice.map((id) => byId.get(id)).filter(Boolean);
       const items = await hydrate([...featured, ...rows], req);
-      res.json({ ok: true, items, next: offset + limit < cands.length ? String(offset + limit) : null });
+      res.json({ ok: true, items, next: offset + limit < ranked.length ? String(offset + limit) : null });
     }),
   );
 
