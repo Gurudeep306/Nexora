@@ -1297,6 +1297,11 @@ async function initSocialTables() {
       PRIMARY KEY (tag, post_id)
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_social_hashtags_time ON social_hashtags(created_at)"],
+    // Topics a member follows: their posts join the Following feed (05 §5).
+    [`CREATE TABLE IF NOT EXISTS social_tag_follows (
+      username TEXT NOT NULL, tag TEXT NOT NULL, created_at INTEGER NOT NULL,
+      PRIMARY KEY (username, tag)
+    )`],
     [`CREATE TABLE IF NOT EXISTS social_follows (
       follower TEXT NOT NULL, followee TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'accepted', created_at INTEGER NOT NULL,
       PRIMARY KEY (follower, followee)
