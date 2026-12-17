@@ -7,6 +7,8 @@ import { useMemo, useState } from 'react'
 import { Check, Copy, Mail, QrCode, Share2 } from 'lucide-react'
 import { handQrCard, themeQrColors } from '@/components/hand/qrCard'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
+import { ShareSheetInk } from './ShareSheetInk'
 import './share.css'
 
 const WA = (
@@ -20,7 +22,12 @@ const TG = (
   </svg>
 )
 
-export function ShareSheet({ url, text, title, qrTitle }: { url: string; text: string; title: string; qrTitle?: string }) {
+export function ShareSheet(props: { url: string; text: string; title: string; qrTitle?: string }) {
+  // Under Nexora Ink the same props draw the new sheet (05 §11).
+  return useInk() ? <ShareSheetInk {...props} /> : <ShareSheetToday {...props} />
+}
+
+function ShareSheetToday({ url, text, title, qrTitle }: { url: string; text: string; title: string; qrTitle?: string }) {
   const [copied, setCopied] = useState(false)
   const [qr, setQr] = useState(false)
   const full = `${text} ${url}`

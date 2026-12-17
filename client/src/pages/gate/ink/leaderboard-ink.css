@@ -1,0 +1,23 @@
+/* Leaderboard under Nexora Ink (04 §3.13). */
+:root[data-ui='ink'] .lbi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); max-inline-size: 880px; padding-block-end: var(--s9); }
+:root[data-ui='ink'] .lbi-tools { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); }
+:root[data-ui='ink'] .lbi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lbi-empty { display: grid; justify-items: start; gap: var(--s3); padding-block: var(--s5); }
+:root[data-ui='ink'] .lbi-empty p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lbi-table { inline-size: 100%; border-collapse: collapse; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lbi-table :is(th, td) { padding: var(--s2); text-align: start; block-size: 48px; box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .lbi-table thead th { block-size: 40px; color: var(--text-2); font-weight: var(--w-ui); white-space: nowrap; }
+:root[data-ui='ink'] .lbi-num { text-align: end !important; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .lbi-main { font-weight: var(--w-label); }
+:root[data-ui='ink'] .lbi-me > * { background-color: var(--surface-2); }
+:root[data-ui='ink'] tfoot .lbi-me > * { position: sticky; inset-block-end: 0; }
+:root[data-ui='ink'] .lbi-who { display: inline-flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .lbi-av { display: grid; flex: none; place-items: center; inline-size: 28px; block-size: 28px; border-radius: var(--r-full); overflow: hidden; background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) 0.6875rem / 1 var(--font-ui); }
+:root[data-ui='ink'] .lbi-me .lbi-av { background-color: var(--surface-3, var(--surface-1)); }
+:root[data-ui='ink'] .lbi-av img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+:root[data-ui='ink'] .lbi-name { color: var(--text); text-decoration: none; }
+:root[data-ui='ink'] .lbi-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .lbi-name:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .lbi-need { display: block; margin-inline-start: calc(28px + var(--s3)); color: var(--text-2); font-size: var(--t-cap, 0.75rem); }
+@media (max-width: 767.98px) { :root[data-ui='ink'] .lbi-wide { display: none; } }
+@media (max-width: 767.98px) { :root[data-ui='ink'] tfoot .lbi-me > * { inset-block-end: var(--tabbar, 56px); } }

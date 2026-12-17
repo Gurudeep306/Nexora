@@ -93,15 +93,15 @@ changed only when an item moves between lanes.
 | Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
-| Phase 9 | C3 → Engineering session 2 | 9a merged (#503); 9b merged (#510): Tests with the builder, Review with grades and undo, Report with its charts, Syllabus; 9c next: Planner, Notebook, Lessons, Leaderboard, the result page, console extras, figures last | |
-| Phase 10 | C3 → Engineering session 2 | in review: Milestones (`/milestones`; `/achievements` opens it), Profile, Analytics, How levels work, the share card | |
+| Phase 9 | C3 → Engineering session 2 | 9a merged (#503); 9b merged (#510); 9c in review: Planner, Notebook, Lessons, Leaderboard; next: the result page, console extras, figures last | |
+| Phase 10 | C3 → Engineering session 2 | merged (#511): Milestones (`/milestones`; `/achievements` opens it), Profile, Analytics, How levels work, the share card | |
 | Phase 11 | C2 | | |
 | Phase 12a–c | C3 → Engineering session 2 | after phase 10; builds on #451 | |
 | T1, GATE server and logic | C3 | done: #438, #442, #445, #447, #450, #458; the leaderboard privacy rules in this pull request | |
 | T2, profile and gamification server and logic | C3 | done: #441, #444, #446 | |
 | T3, Live, video, Guru and voice server and logic | C3 | done: #440, #443, #448, #449, #488; #451 waits for the timing check (status/CI.md) | |
 | Phase 12d–f | C2 | 12d-1 done (#504); 12f 404 and error page done (#501); 12e with C2 | |
-| Phase 12d-2 and the 12f leftovers | C2 → C4 | 12d-2a done (#512); 12d-2b forms in this pull request, 12d-2c Editor, 12d-2d Desktop app and `/download`, 12f leftovers | |
+| Phase 12d-2 and the 12f leftovers | C2 → C4 | 12d-2a done (#512); 12d-2b done (#516); 12d-2c Editor in this pull request; 12f leftovers in review (#517); 12d-2d Desktop app and `/download` next | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 
 ---

@@ -62,7 +62,10 @@ export function PaperMenu({ open, onOpenChange }: { open?: boolean; onOpenChange
     if (!user) return
     setFailed(false)
     try {
-      const r = await gateApi.savePlan({ ...(plan ?? DEFAULT_PLAN), exam: value })
+      const base = plan ?? DEFAULT_PLAN
+      // A sitting of the other paper can't stay: the server refuses a CS sitting on a DA plan.
+      const keepSitting = value === 'BOTH' || !base.examSession || base.examSession === 'other' || base.examSession.startsWith(value === 'DA' ? 'DA' : 'CS')
+      const r = await gateApi.savePlan({ ...base, exam: value, ...(keepSitting ? {} : { examSession: null }) })
       q.setData(r.plan)
     } catch {
       setFailed(true)

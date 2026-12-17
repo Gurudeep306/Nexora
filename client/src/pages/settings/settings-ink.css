@@ -463,6 +463,22 @@
   font-family: var(--font-code);
 }
 
+/* Editor: the live preview under the editor's rows (06 E9) */
+:root[data-ui='ink'] .st-preview {
+  display: grid;
+  gap: var(--s3);
+  margin-bottom: var(--s6);
+}
+:root[data-ui='ink'] .st-code-preview {
+  min-block-size: 168px;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--hair);
+}
+:root[data-ui='ink'] .st-code-preview .cm-editor {
+  border-radius: var(--r-sm);
+}
+
 /* delete */
 :root[data-ui='ink'] .st-delete {
   display: grid;

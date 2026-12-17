@@ -2,7 +2,7 @@
   The Feed under Nexora Ink (docs/redesign/05 §3.1): one 640px column of
   flat, hairline-separated posts and a 300px rail on wide screens. A
   segmented Following | Explore | Saved control sits above the composer
-  row (Saved moves to the Saved page in 11-7). Rail blocks with nothing to
+  row (Saved opens the Saved page's Posts tab, 05 §12). Rail blocks with nothing to
   show are not drawn. New posts from people you follow raise one ink pill
   instead of moving what you're reading.
 
@@ -11,7 +11,7 @@
   feed-ink.css until PostRowInk replaces it.
 */
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowUp, Compass, UserPlus } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
@@ -96,6 +96,7 @@ function PeopleToFollow() {
 
 export function FeedTabInk({ me }: { me: string }) {
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
   const viewport = useViewport()
   const wide = viewport === 'wide' || viewport === 'desktop'
   const asked = params.get('view')
@@ -155,7 +156,7 @@ export function FeedTabInk({ me }: { me: string }) {
       <div className="fdi-col">
         <div className="fdi-seg" role="group" aria-label="Which posts">
           {VIEWS.map((v) => (
-            <button key={v.id} type="button" className="fdi-seg-item" aria-pressed={view === v.id} onClick={() => (view === v.id ? void refresh() : setView(v.id))}>
+            <button key={v.id} type="button" className="fdi-seg-item" aria-pressed={view === v.id} onClick={() => (v.id === 'saved' ? navigate('/saved?tab=posts') : view === v.id ? void refresh() : setView(v.id))}>
               {v.label}
             </button>
           ))}
