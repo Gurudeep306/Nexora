@@ -30,7 +30,8 @@ interface AuthContextValue {
   oauthPending: OAuthPending | null
   loading: boolean
   refresh: () => Promise<void>
-  login: (username: string, password: string) => Promise<User>
+  /** `remember: false` ("Stay signed in" unticked) ends the session when the browser closes. */
+  login: (username: string, password: string, remember?: boolean) => Promise<User>
   register: (username: string, email: string, password: string) => Promise<User>
   logout: () => Promise<void>
 }
@@ -102,8 +103,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void refresh()
   }, [refresh])
 
-  const login = useCallback(async (username: string, password: string) => {
-    const res = await api.post<{ user?: User } & User>('/api/user/login', { username, password })
+  const login = useCallback(async (username: string, password: string, remember?: boolean) => {
+    const res = await api.post<{ user?: User } & User>('/api/user/login', remember === undefined ? { username, password } : { username, password, remember })
     const u = (res as { user?: User }).user ?? (res as User)
     setUser(u)
     return u

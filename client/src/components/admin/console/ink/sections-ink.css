@@ -1,0 +1,59 @@
+/* The admin sections inside the Ink console (docs/redesign/06 F1, F17),
+   until each is rewritten in the kit: the old Panel, mono Chip, slab
+   buttons and solid cards take the Ink look here. Flat surfaces, no
+   gradients, no glows, no mono, no coloured pills, no crown. */
+
+/* Panels and cards: one solid surface, no gradient or ring. */
+:root[data-ui='ink'] .aci-body :is(.nx-panel, .ac-card, .card) {
+  border: 0; border-radius: var(--r-md);
+  background: var(--surface-1); box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink'] .aci-body .nx-panel::before { display: none; }
+:root[data-ui='ink'] .aci-body .nx-panel > header { border-color: var(--hair) !important; }
+:root[data-ui='ink'] .aci-body :is(.nx-panel, .ac-card, .card) :is(.nx-panel, .ac-card, .card) { background: var(--surface-2); box-shadow: none; }
+
+/* Chips: sentence-case words in the interface face; state as a 6px dot. */
+:root[data-ui='ink'] .aci-body .nx-chip {
+  display: inline-flex; align-items: center; gap: 6px; block-size: auto; padding: 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+  letter-spacing: 0; text-transform: none;
+}
+:root[data-ui='ink'] .aci-body .nx-chip svg { display: none; }
+:root[data-ui='ink'] .aci-body .nx-chip:is([data-tone='success'], [data-tone='warning'], [data-tone='danger'])::before {
+  content: ''; flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--ok);
+}
+:root[data-ui='ink'] .aci-body .nx-chip[data-tone='warning']::before { background-color: var(--warn); }
+:root[data-ui='ink'] .aci-body .nx-chip[data-tone='danger']::before { background-color: var(--err); }
+
+/* Buttons: the Ink secondary button; primary in ink; danger as red words. */
+:root[data-ui='ink'] .aci-body :is(.nx-btn, .ac-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  block-size: var(--ctl-md); padding-inline: var(--s3); border: 0; border-radius: var(--r-sm);
+  background: var(--surface-2); box-shadow: none; color: var(--text);
+  font: var(--w-label) var(--t-sm) / 1 var(--font-ui); transform: none;
+}
+:root[data-ui='ink'] .aci-body :is(.nx-btn, .ac-btn):hover:not(:disabled) { background: var(--surface-3); }
+:root[data-ui='ink'] .aci-body :is(.nx-btn, .ac-btn):focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); box-shadow: none; }
+:root[data-ui='ink'] .aci-body .nx-btn[data-size='sm'] { block-size: var(--ctl-sm); padding-inline: var(--s2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .aci-body .nx-btn[data-variant='primary'] { background: var(--primary); color: var(--on-primary); }
+:root[data-ui='ink'] .aci-body .nx-btn[data-variant='primary']:hover:not(:disabled) { background: var(--primary); opacity: 0.9; }
+:root[data-ui='ink'] .aci-body .nx-btn:is([data-tone='danger'], [data-tone='danger-solid']) { background: var(--surface-2); color: var(--err); }
+:root[data-ui='ink'] .aci-body .nx-btn svg { inline-size: 16px; block-size: 16px; }
+
+/* Text: no mono outside code; muted labels in the interface face. */
+:root[data-ui='ink'] .aci-body :is(.font-mono, [class*='mono']):not(code, pre, kbd, code *, pre *) { font-family: var(--font-ui); letter-spacing: 0; }
+/* Old all-capitals labels read in sentence case (the class is matched by part of its name). */
+:root[data-ui='ink'] .aci-body [class*='uppercas']:not(kbd) { text-transform: none; letter-spacing: 0; }
+:root[data-ui='ink'] .aci-body :is(.ac-panel-title) { color: var(--text); font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .aci-body :is(.ac-panel-sub, .desk-budget-note) { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aci-body .ac-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Fields and selects: the Ink control surface. */
+:root[data-ui='ink'] .aci-body :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  border-color: transparent; border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hair); color: var(--text);
+}
+:root[data-ui='ink'] .aci-body :is(input, select, textarea):focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 0; }
+
+/* The view-only note the old sections drew. */
+:root[data-ui='ink'] .aci-body .desk-readonly { display: none; }

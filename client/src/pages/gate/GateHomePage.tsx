@@ -35,12 +35,19 @@ import { subjectHref } from '@/components/nexus/course'
 import { Discover } from '@/components/today/Discover'
 import { discoverPool } from '@/lib/discover'
 import { FeatureFx } from '@/components/effects/FeatureFx'
+import { useInk } from '@/lib/ink'
+import GateHomeInk from './ink/GateHomeInk'
 
 const QUESTIONS_PER_HOUR = 6
 
 type GateDeskTab = 'plan' | 'syllabus' | 'insights' | 'tests'
 
+/** Nexora Ink (04 §3.1) or today's look, by the site switch. */
 export default function GateHomePage() {
+  return useInk() ? <GateHomeInk /> : <GateHomeOld />
+}
+
+function GateHomeOld() {
   const [exam] = useGateExam()
   const summary = useGateSummary()
   const s = summary.data

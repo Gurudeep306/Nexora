@@ -221,6 +221,9 @@ export interface Crumb {
 }
 
 /** "process-states" → "Process states"; ids stay readable until the page names itself (useCrumbs). */
+/** Community's sections (docs/redesign/05 §2), named as the section row names them. */
+const SOCIAL_TABS: Record<string, string> = { feed: 'Feed', messages: 'Messages', friends: 'Friends', rooms: 'Rooms', leaderboard: 'Leaderboard', search: 'Search' }
+
 export function humanize(slug: string): string {
   let s = slug
   try {
@@ -291,7 +294,7 @@ const LEVELS: Level[] = [
   // Community
   [/^\/social\/post\/([^/]+)/, () => [{ label: 'Post' }]],
   [/^\/social\/tag\/([^/]+)/, (m) => [{ label: `#${decodeURIComponent(m[1])}` }]],
-  [/^\/social\/?$/, (_m, q) => (q.get('tab') === 'messages' ? [{ label: 'Messages' }] : q.get('tab') ? [{ label: humanize(q.get('tab')!) }] : [])],
+  [/^\/social\/?$/, (_m, q) => { const t = q.get('tab'); return t ? [{ label: SOCIAL_TABS[t] ?? humanize(t) }] : [] }],
   [/^\/messages\/?$/, () => [{ label: 'Messages' }]],
   [/^\/(?:profile|u)\/([^/]+)/, (m) => [{ label: decodeURIComponent(m[1]) }]],
   // Progress
@@ -300,11 +303,27 @@ const LEVELS: Level[] = [
   [/^\/profile\/?$/, () => [{ label: 'Profile' }]],
 ]
 
+/** Settings pages' names (pages/settings/registry.ts; tests/shell-nav.test.js keeps the two equal). */
+export const SETTINGS_TITLES: Record<string, string> = {
+  profile: 'Profile',
+  security: 'Sign-in and security',
+  notifications: 'Notifications',
+  privacy: 'Privacy',
+  appearance: 'Appearance',
+  learning: 'Learning and editor',
+  voice: 'Voice and Guru',
+  judges: 'Judge accounts',
+  desktop: 'Desktop app',
+  data: 'Your data',
+  danger: 'Danger zone',
+}
+
 /* Pages outside the eight areas: their own first crumb. */
 const OUTSIDE: [RegExp, (m: RegExpExecArray) => Crumb[]][] = [
   [/^\/explore\/?$/, () => [{ label: 'Explore' }]],
   [/^\/inbox\/?$/, () => [{ label: 'Inbox' }]],
   [/^\/settings\/?$/, () => [{ label: 'Settings' }]],
+  [/^\/settings\/([^/]+)/, (m) => [{ label: 'Settings', to: '/settings' }, { label: SETTINGS_TITLES[m[1]] ?? humanize(m[1]) }]],
   [/^\/theme\/?$/, () => [{ label: 'Settings', to: '/settings' }, { label: 'Appearance' }]],
   [/^\/teacher\/?$/, () => [{ label: 'Settings', to: '/settings' }, { label: 'Teacher studio' }]],
   [/^\/admin\/problems\/([^/]+)/, (m) => [{ label: 'Admin', to: '/admin' }, { label: `Problem ${decodeURIComponent(m[1])}` }]],

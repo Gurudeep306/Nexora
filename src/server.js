@@ -5700,7 +5700,7 @@ app.get("/api/friends/:username", async (req, res) => {
     const u = req.params.username;
     const friends = await all(
       `
-      SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified, u.status, u.last_seen, f.created_at as friends_since
+      SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified, u.status, u.last_seen, f.created_at as friends_since, f.id as friendship_id
       FROM friendships f JOIN users u ON (CASE WHEN f.from_user=? THEN f.to_user ELSE f.from_user END) = u.username
       WHERE (f.from_user=? OR f.to_user=?) AND f.status='accepted'`,
       [u, u, u],
@@ -7002,6 +7002,13 @@ io.on("connection", (socket) => {
       `[${new Date().toISOString()}] ${req.method} ${req.path} → ${status}:`,
       err.message,
     );
+    // A page (not an API call) that broke gets the plain error page (src/error-page.js).
+    if (status >= 500 && !res.headersSent && req.method === "GET" && !req.path.startsWith("/api/") && /text\/html/.test(req.headers.accept || "")) {
+      const { errorHtml, newRef } = require("./error-page");
+      const ref = newRef();
+      console.error(`  reference ${ref}`);
+      return res.status(status).set("Cache-Control", "no-store").type("html").send(errorHtml({ ref }));
+    }
     res.status(status).json({
       ok: false,
       error: status < 500 ? err.message : "Internal server error",

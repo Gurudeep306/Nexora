@@ -148,6 +148,8 @@ test('crumbs: examples, page crumbs, and titles', async () => {
   assert.deepEqual(labels(crumbs('/courses/dsa/graphs/bfs')), ['Courses', 'DSA', 'Graphs', 'BFS']);
   assert.deepEqual(labels(crumbs('/courses', '?view=ranks')), ['Progress', 'Ranks']);
   assert.deepEqual(labels(crumbs('/social', '?tab=messages')), ['Community', 'Messages']);
+  assert.deepEqual(labels(crumbs('/social', '?tab=feed')), ['Community', 'Feed']);
+  assert.deepEqual(labels(crumbs('/social', '?tab=rooms')), ['Community', 'Rooms']);
   assert.deepEqual(labels(crumbs('/theme')), ['Settings', 'Appearance']);
   assert.deepEqual(labels(crumbs('/nowhere')), ['Page not found']);
   // A page names itself.
@@ -175,5 +177,14 @@ test('3.4: focus modes — readers, Solve and Engineering lessons peek; the exam
   const isReaderRoute = new Function('pathname', body);
   for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/courses/os/skill/x', '/courses/dsa/arrays/practice', '/engineering/02-01-refresh-warning', '/engineering-preview', '/hub', '/courses/os', '/solve/x']) {
     assert.equal(isReaderPath(p), isReaderRoute(p), p);
+  }
+});
+
+test('settings pages have their own breadcrumb, named as the settings registry names them', async () => {
+  const { crumbs, SETTINGS_TITLES } = await nav();
+  const { SETTINGS_PAGES } = await import(pathToFileURL(path.join(SRC, 'pages', 'settings', 'registry.ts')).href);
+  assert.deepEqual(Object.fromEntries(SETTINGS_PAGES.map((p) => [p.id, p.title])), SETTINGS_TITLES);
+  for (const p of SETTINGS_PAGES) {
+    assert.deepEqual(crumbs(`/settings/${p.id}`).map((c) => c.label), ['Settings', p.title]);
   }
 });

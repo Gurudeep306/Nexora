@@ -1,5 +1,6 @@
 import { useSite } from '@/context/SiteContext'
-import { useCallback, useState } from 'react'
+import { lazy, Suspense, useCallback, useState } from 'react'
+import { useInk } from '@/lib/ink'
 import { Link, useSearchParams } from 'react-router-dom'
 import { DoorOpen, PenSquare, Radio, Rss } from 'lucide-react'
 import { Avatar, Button, Card, EmptyState, PageHeader } from '@/components/ui'
@@ -21,9 +22,22 @@ import { useChatUnread } from '@/components/social/useChatUnread'
 import { MessagesTab } from '@/components/social/MessagesTab'
 import { MessageTools } from '@/components/social/chat/MessageTools'
 
+// Nexora Ink draws Community its own way (docs/redesign/05 §2); members keep this page until the flip.
+const SocialPageInk = lazy(() => import('@/pages/social/SocialPageInk'))
+
+export default function SocialRoute() {
+  if (useInk())
+    return (
+      <Suspense fallback={null}>
+        <SocialPageInk />
+      </Suspense>
+    )
+  return <SocialPage />
+}
+
 const TAB_IDS = new Set(['feed', 'notifications', 'friends', 'messages', 'rooms', 'leaderboard', 'search'])
 
-export default function SocialPage() {
+function SocialPage() {
   const { user } = useAuth()
   const socket = useSocket()
   const [params, setParams] = useSearchParams()

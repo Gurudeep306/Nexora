@@ -280,3 +280,35 @@ test('Nexora Ink code theme: every token colour passes 4.5:1, at most four colou
   }
   assert.deepEqual(failures, []);
 });
+
+/* ─────────────── Nexora Ink figure grammar (docs/redesign/03 §G1) ─────────────── */
+
+test('Nexora Ink figures: --fig-line passes 3:1 on the page (WCAG 1.4.11); figure text uses --fig-index at 4.5:1', async () => {
+  const { INK } = await inkModule();
+  const { contrast, hexToOklch, mixOklab } = await colorModule();
+  const fs = require('node:fs');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'motion', 'motion.css'), 'utf8');
+  // The ramp as written in motion.css: color-mix(in oklab, var(--text) N%, var(--bg)).
+  const pct = (name) => Number(css.match(new RegExp(`${name}:\\s*color-mix\\(in oklab, var\\(--text\\) (\\d+)%, var\\(--bg\\)\\)`))[1]);
+  const ramp = { ink: pct('--fig-ink'), line: pct('--fig-line'), quiet: pct('--fig-quiet'), faint: pct('--fig-faint'), wash: pct('--fig-wash') };
+  assert.deepEqual(ramp, { ink: 92, line: 70, quiet: 45, faint: 20, wash: 7 }, 'the five strengths of 03 §G1');
+  assert.match(css, /--fig-index:\s*var\(--text-3\)/);
+  for (const mode of ['dark', 'light']) {
+    const t = INK[mode];
+    // color-mix(in oklab, text p%, bg): mixOklab takes the share of its first colour.
+    const mix = (p) => mixOklab(hexToOklch(t.text), hexToOklch(t.bg), p / 100);
+    const bg = hexToOklch(t.bg);
+    assert.ok(contrast(mix(ramp.line), bg) >= 3, `${mode} --fig-line on --bg: ${contrast(mix(ramp.line), bg).toFixed(2)}`);
+    assert.ok(contrast(mix(ramp.ink), bg) >= 4.5, `${mode} --fig-ink on --bg`);
+    // Text on a current (ink-filled) cell is the paper colour.
+    assert.ok(contrast(bg, mix(ramp.ink)) >= 4.5, `${mode} paper text on --fig-ink`);
+    assert.ok(contrast(hexToOklch(t.text3), bg) >= 4.5, `${mode} --fig-index (text-3) on --bg`);
+    assert.ok(contrast(hexToOklch(t.text3), mix(ramp.wash)) >= 4.5, `${mode} --fig-index on --fig-wash`);
+    assert.ok(contrast(hexToOklch(t.link), bg) >= 3, `${mode} --fig-accent on --bg`);
+  }
+  // Quiet and faint are for strokes and fills only, never text: no figure text rule may use them as fill.
+  const inkPart = css.slice(css.indexOf('Nexora Ink: the figure grammar'));
+  for (const m of inkPart.matchAll(/\{[^}]*\}/g)) {
+    if (/font:/.test(m[0])) assert.doesNotMatch(m[0], /fill:\s*var\(--fig-(?:quiet|faint)\)/, `text drawn in quiet or faint: ${m[0]}`);
+  }
+});
