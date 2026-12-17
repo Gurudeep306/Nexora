@@ -124,6 +124,19 @@ from a range, since test files run in parallel and a clash fails the run.
 
 ## Design and UI conventions
 
+- **Nexora Ink (in progress; owner approved 2026-12-17).** The final redesign
+  of the whole site is being built behind the site switch `ui_ink`
+  (`off` / `staff` / `on`, Admin → Site). Its plan is `docs/redesign/`: start
+  with `README.md`; `00-decisions.md` is the ruling document and
+  `07-build-order.md` the phases and the checklist every pull request passes;
+  the owner's answers are in `OWNER-REVIEW.md`. Lane C
+  (`docs/engineering/HANDOFF.md`) builds it. New look: write every new style
+  under `:root[data-ui='ink']` and choose new pages with `useInk()`; members
+  see today's look until the flip (phase 13, which needs the owner's yes).
+  Until then the rules below still hold for the old look; where they
+  disagree with `00-decisions.md`, the Ink plan wins for everything built
+  under the switch.
+
 - **The calm look (owner's choice, 2026-12) is the bar for every page.**
   Read `docs/ui/benchmark.md` (the quality bar and the gates) and
   `docs/ui/libraries.md` (which library for which job) before UI work.
