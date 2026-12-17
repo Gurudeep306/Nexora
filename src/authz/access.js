@@ -197,7 +197,7 @@ function createAccessControl() {
       res.set("Cache-Control", "no-store");
       if (isApi(p)) return res.status(403).json(privatePayload(settings));
       if (wantsHtml(req)) {
-        return res.status(403).type("html").send(comingSoonHtml({ message: settings.private_mode.message }));
+        return res.status(403).type("html").send(comingSoonHtml({ message: settings.private_mode.message, ink: settings.ui_ink === "on" }));
       }
       return res.status(403).type("text").send("NexoraGuru is private right now");
     }

@@ -1,14 +1,16 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import { LogoMark } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
+import { useInk } from '@/lib/ink'
 import './brand.css'
 import './coming-soon.css'
 import '@fontsource-variable/newsreader/opsz.css'
 
 const EASE = [0.16, 1, 0.3, 1] as const
+const ComingSoonInk = lazy(() => import('./ComingSoonInk'))
 
 function Stage({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null)
@@ -42,6 +44,13 @@ function Stage({ children }: { children: React.ReactNode }) {
  */
 export function ComingSoon({ message }: { message?: string }) {
   const { user, logout } = useAuth()
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <ComingSoonInk message={message} />
+      </Suspense>
+    )
   return (
     <main className="cs cs-only-mark">
       <motion.div className="cs-stack" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
