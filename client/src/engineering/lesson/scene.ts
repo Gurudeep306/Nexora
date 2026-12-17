@@ -17,6 +17,15 @@
     compose  true for "send your own" (lesson 02-02): under the stage, the
              scene's first request in an editor; each Send adds a `raw`
              action, the learner's text sent exactly as written
+    visit    'own': the learner's own visit to this page, hop by hop, measured
+             by their browser (Live); when the browser gives no timings, the
+             Model replay of the same hops, labelled Model. 'model': the Model
+             replay always, worked out from `model` (engines/wire/core/visit.ts;
+             lesson 00-01, RISKS.md R52)
+    model    the Model's numbers (rttMs, serverMs, bytes, reused, cachedDns,
+             tls, dnsMs), defaults in visit.ts's MODEL_DEFAULTS
+    dns      { name, type? }: our lab looks the name up live from the root
+             servers and the stage plays each question and answer (P29)
 
   A scene with no actions shows its views with nothing played yet.
 */
@@ -24,6 +33,7 @@ import type { StoryAction, StoryRecord, StoryRun } from '../views/time/story.ts'
 import { firstActions, playStory, storyRecord } from '../views/time/story.ts'
 import type { ViewId } from '../views/Stage.tsx'
 import type { LessonBundle } from './content.ts'
+import type { VisitModel } from '../engines/wire/core/visit.ts'
 
 export interface SceneDef {
   views: ViewId[]
@@ -34,6 +44,9 @@ export interface SceneDef {
   entry?: string
   play?: 'server'
   compose?: boolean
+  visit?: 'own' | 'model'
+  model?: Partial<VisitModel>
+  dns?: { name: string; type?: string }
 }
 
 const base = (f: string) => f.split('/').pop()!

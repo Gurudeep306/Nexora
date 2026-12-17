@@ -65,6 +65,7 @@ Lessons, outlines, designs and views shipped under `HANDOFF.md` §1.2.
 
 | Date | Lane | What (with link) | What to look at |
 |---|---|---|---|
+| 2026-12-17 | B | Lessons can play a visit hop by hop and the lab's DNS lookup on the Wire (lane A's ask 4, for lesson 00-01) | Signed in as staff, open https://nexoraguru.in/engineering-gallery?section=visit in light and dark and on a phone |
 | 2026-12-17 | B | The Engineering hub, module pages, interview practice and labs (P30, [Gurudeep306/Nexora#415](https://github.com/Gurudeep306/Nexora/pull/415)) | Signed in as staff, open https://nexoraguru.in/engineering on a computer, a phone and the desktop app: your own request hop by hop, What if…, Look up a name, the path, a module (Module 2), Interview practice and Labs. Everyone else still sees "coming soon" until Release 1; to open it earlier, tell Claude. |
 | 2026-12-16 | A | Lesson 00-00 "What are a client, a server, a request and a database, in plain words?" (https://nexoraguru.in/engineering/00-00-words), out of draft | The five words on the shop; the typo that gives a 500. Changed after review: a browser may keep its connection open or reuse a saved copy; some apps use a hosted database directly; "stateless" is named |
 | 2026-12-16 | A | Lesson 02-03 "PUT, PATCH or POST?" (https://nexoraguru.in/engineering/02-03-put-patch-post) | The incident (a PUT with only the pin code wipes the address); each method sent twice after a lost answer; the "add ₹50" PATCH; the AI check (a free model's merging PUT keeps the old landmark) |

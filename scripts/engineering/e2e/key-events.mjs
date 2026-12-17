@@ -63,7 +63,13 @@ export async function playLesson(dir) {
   for (const name of Object.keys(mod).sort()) {
     const scene = mod[name]
     if (!scene || typeof scene !== 'object' || !Array.isArray(scene.views)) continue
-    if (!scene.actions?.length) {
+    // a Model visit replays exactly, so it is checked like a story; a live visit or lookup cannot be replayed (VisitStage)
+    if (scene.visit === 'model') {
+      const V = await load('engines/wire/core/visit.ts')
+      scenes[name] = V.visitEvents(V.modelTiming(scene.model), 'nexoraguru.in').map(K.keyEvent)
+      continue
+    }
+    if (scene.visit || scene.dns || !scene.actions?.length) {
       scenes[name] = []
       continue
     }
