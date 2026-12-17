@@ -180,17 +180,20 @@ function hopName(t: Translator, h: Hop): string {
   return t(`eng.ui.hub.hop.${h.id}.name`)
 }
 
+/** The same precision as the tiles: one decimal under 10 ms. */
+const ms1 = (x: number | null | undefined) => (x == null ? 0 : x < 10 ? Math.round(x * 10) / 10 : Math.round(x))
+
 function hopWhy(t: Translator, h: Hop, v: Visit): string {
-  const share = { ms: Math.round(h.ms ?? 0), total: Math.round(v.total) }
+  const share = { ms: ms1(h.ms), total: ms1(v.total) }
   switch (h.id) {
     case 'you':
       return t('eng.ui.hub.hop.you.why')
     case 'dns':
       return h.ms ? t('eng.ui.hub.hop.dns.why', share) : t('eng.ui.hub.hop.dns.cached')
     case 'connect':
-      return h.ms ? t('eng.ui.hub.hop.connect.why', { ...share, tcp: Math.round(h.tcp ?? 0), tls: Math.round(h.tls ?? 0) }) : t('eng.ui.hub.hop.connect.reused')
+      return h.ms ? t('eng.ui.hub.hop.connect.why', { ...share, tcp: ms1(h.tcp), tls: ms1(h.tls) }) : t('eng.ui.hub.hop.connect.reused')
     case 'http':
-      return t('eng.ui.hub.hop.http.why', { ...share, wait: Math.round(h.wait ?? 0), download: Math.round(h.download ?? 0) })
+      return t('eng.ui.hub.hop.http.why', { ...share, wait: ms1(h.wait), download: ms1(h.download) })
     case 'drawn':
       return t('eng.ui.hub.hop.drawn.why', share)
   }
