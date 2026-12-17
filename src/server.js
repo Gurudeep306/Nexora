@@ -6824,6 +6824,7 @@ io.on("connection", (socket) => {
   require("./ai/settings").startRefresh();
   // Our own code runners (Admin → Code runners) join the judge's chain.
   require("./runners").startRefresh();
+  require("./runner-checks").startHourly();
   require("./piston").setExtraServers(require("./runners").judgeServers);
   require("./judge0").setServers(require("./runners").judge0Servers);
   // Public runners turned on/off and their compiler versions, kept up to date
