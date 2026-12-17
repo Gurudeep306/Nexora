@@ -1,6 +1,5 @@
 /* Nexora Ink system pages (docs/redesign/06 Part D): the bare frame, one 560px column. */
 :root[data-ui='ink'] .sx {
-  min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -10,24 +9,12 @@
   outline-offset: var(--focus-offset);
   border-radius: var(--r-xs);
 }
-:root[data-ui='ink'] .sx-top {
-  display: flex;
-  align-items: center;
-  height: 56px;
-  padding-inline: var(--s6);
-}
-:root[data-ui='ink'] .sx-wordmark {
-  font-weight: var(--w-title);
-  letter-spacing: -0.02em;
-  color: var(--text);
-  text-decoration: none;
-}
 :root[data-ui='ink'] .sx-col {
   box-sizing: border-box;
   width: 100%;
   max-width: calc(560px + 2 * var(--s4));
   margin: 0 auto;
-  padding: 12vh var(--s4) var(--s9);
+  padding: 10vh var(--s4) var(--s9);
 }
 :root[data-ui='ink'] .sx-mark {
   display: block;

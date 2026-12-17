@@ -1,5 +1,6 @@
 /*
-  The 404 page in Nexora Ink (docs/redesign/06 D1): the bare frame, the mark
+  The 404 page in Nexora Ink (docs/redesign/06 D1), inside the frame the
+  person already has (the shell when signed in): the mark
   drawn still with the G stopping short and the stop where the line broke,
   "This page isn't here.", the address that failed, up to three real pages it
   may have meant, a lesson search and one way home. Nothing moves.
@@ -84,12 +85,7 @@ export default function NotFoundInk() {
 
   return (
     <div className="sx">
-      <header className="sx-top">
-        <Link to={user ? '/hub' : '/'} className="sx-wordmark">
-          NexoraGuru
-        </Link>
-      </header>
-      <main className="sx-col" id="main">
+      <div className="sx-col">
         <BrokenMark />
         <p className="sx-code">404</p>
         <h1 className="sx-title">This page isn&apos;t here.</h1>
@@ -151,7 +147,7 @@ export default function NotFoundInk() {
             </Link>
           )}
         </div>
-      </main>
+      </div>
     </div>
   )
 }
