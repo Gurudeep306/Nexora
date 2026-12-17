@@ -100,6 +100,7 @@ request. Never edit the other lane's files yourself.
 
 | Date | From → To | Ask | Answer |
 |---|---|---|---|
+| 2026-12-17 | C3 (T1) → Engineering | #416 committed `node_modules` as a symlink to `/home/user/Nexora/node_modules`. A checkout of main replaces a real `node_modules` folder with that dangling link. Please remove it from the repository (`git rm --cached node_modules`); `.gitignore` should keep it out. | |
 
 ---
 
