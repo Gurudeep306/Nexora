@@ -89,7 +89,7 @@ engines, judged by hidden tests:
 
 | Module | Lab |
 |---|---|
-| 15 | A program for the toy machine that adds 1 to 10, then one that finds the largest number |
+| 15 | A program for the toy machine that adds up 1 to n, then one that multiplies two numbers by adding ("finds the largest number" does not fit in 16 cells, `RISKS.md` R53) |
 | 0 | Follow one of your own requests from Enter to pixels and back, naming every hop and where its time went, checked against the real recording |
 | 1 | Reliable delivery over a lossy link in sim: numbering, acknowledgements, retransmission |
 | 2 | A cache in the Browser model that follows the caching rules of the standard, passing the HTTP cache tests (`TECH.md` §4b) |
