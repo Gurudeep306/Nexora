@@ -30,9 +30,9 @@ import type { GateQuestion } from '../types'
 import { useInk } from '@/lib/ink'
 import { readLook, writeLook, type CbtLook } from './classic'
 import './cbt-ink.css'
-import { STATUS_LABEL, SUBMIT_COLUMNS, cbtOptions, countStatuses, clearCbtSaved, formatHms, hasValue, loadSaved, type CbtResponse, type CbtSection, type QuestionStatus, type Saved } from './cbtCore'
+import { STATUS_LABEL, SUBMIT_COLUMNS, cbtOptions, countStatuses, clearCbtSaved, formatHms, hasValue, loadSaved, logChange, type CbtResponse, type CbtSection, type LogEntry, type QuestionStatus, type Saved } from './cbtCore'
 
-export type { CbtResponse, CbtSection, QuestionStatus } from './cbtCore'
+export type { CbtResponse, CbtSection, QuestionStatus, Saved as CbtSaved } from './cbtCore'
 
 /* ── Palette status chip (shape + colour, like TCS iON) ─────────────────── */
 
@@ -87,8 +87,12 @@ export interface CbtConsoleProps {
   negativeMarking?: boolean
   onExit: () => void
   exitLabel?: string
-  /** Grade the attempt; throw to show the error with a retry. */
-  onSubmit: (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>) => Promise<void>
+  /** Grade the attempt; throw to show the error with a retry. `full` adds the statuses, the open question and the change log. */
+  onSubmit: (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>, full: Saved) => Promise<void>
+  /** Resume from this state (a server attempt) instead of this browser's copy; null starts fresh. */
+  resumeFrom?: Saved | null
+  /** Each saved state, 1.5 s after the last change (a server attempt mirrors it). */
+  onMirror?: (state: Saved) => void
   /** Extra lines at the top of the instructions. */
   intro?: ReactNode
   /** A fixed end (ms since 1970), e.g. a contest's: the clock never runs past it, reloads included. */
@@ -112,6 +116,8 @@ export function CbtConsole({
   onSubmit,
   intro,
   deadline,
+  resumeFrom,
+  onMirror,
 }: CbtConsoleProps) {
   const { user } = useAuth()
   const ink = useInk()
@@ -123,7 +129,11 @@ export function CbtConsole({
   const inkLook = ink ? look : null
   const [phase, setPhase] = useState<'instructions' | 'exam' | 'done'>('instructions')
   const [agreed, setAgreed] = useState(false)
-  const [resume, setResume] = useState<Saved | null>(() => loadSaved(storageKey))
+  const [resume, setResume] = useState<Saved | null>(() => (resumeFrom !== undefined ? resumeFrom : loadSaved(storageKey)))
+  // Every saved change (question, before, after, seconds in): the result page's "Changes" view.
+  const logRef = useRef<LogEntry[]>([])
+  const mirrorRef = useRef(onMirror)
+  mirrorRef.current = onMirror
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [responses, setResponses] = useState<Record<string, CbtResponse>>({})
@@ -169,6 +179,7 @@ export function CbtConsole({
   const begin = (from: Saved | null) => {
     const initial: Record<string, QuestionStatus> = {}
     questions.forEach((q, idx) => (initial[q.id] = idx === 0 ? 'not-answered' : 'not-visited'))
+    logRef.current = from?.log ?? []
     if (from) {
       const at = Math.min(from.currentIndex, questions.length - 1)
       setResponses(from.responses)
@@ -205,8 +216,9 @@ export function CbtConsole({
     if (!running) return
     const t = setTimeout(() => {
       try {
-        const s: Saved = { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex }
+        const s: Saved = { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex, log: logRef.current }
         localStorage.setItem(storageKey, JSON.stringify(s))
+        mirrorRef.current?.(s)
       } catch {
         /* ignore */
       }
@@ -260,6 +272,7 @@ export function CbtConsole({
     const next = { ...responses }
     if (has) next[id] = draft as CbtResponse
     else delete next[id]
+    logRef.current = logChange(logRef.current, id, responses[id], has ? (draft as CbtResponse) : null, durationMinutes * 60 - timeRemaining)
     setResponses(next)
     setStatusMap((prev) => ({ ...prev, [id]: mark ? (has ? 'answered-marked' : 'marked-for-review') : has ? 'answered' : 'not-answered' }))
     if (currentIndex < questions.length - 1) visit(currentIndex + 1, next)
@@ -269,6 +282,7 @@ export function CbtConsole({
     if (!currentQuestion) return
     const id = currentQuestion.id
     setDraft(undefined)
+    logRef.current = logChange(logRef.current, id, responses[id], null, durationMinutes * 60 - timeRemaining)
     setResponses((prev) => {
       const next = { ...prev }
       delete next[id]
@@ -332,7 +346,7 @@ export function CbtConsole({
     setIsSubmitting(true)
     setSubmitError(null)
     try {
-      await onSubmit(responses, timeSpent)
+      await onSubmit(responses, timeSpent, { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex, log: logRef.current })
       clearCbtSaved(storageKey)
       setResume(null)
       setPhase('done')
