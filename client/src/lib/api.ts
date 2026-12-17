@@ -88,6 +88,11 @@ async function request<T>(method: string, path: string, options: RequestOptions 
       if (res.status === 403 && (code === 'site_private' || code === 'account_banned' || code === 'feature_disabled')) {
         window.dispatchEvent(new CustomEvent(SITE_ACCESS_EVENT, { detail: data }))
       }
+      // Full maintenance (src/authz/maintenance.js): reloading shows the
+      // server's "being updated" page. The sign-in page stays, so staff can sign in.
+      if (res.status === 503 && code === 'maintenance' && !/^\/auth(\/|$)/.test(window.location.pathname)) {
+        window.location.reload()
+      }
       const message =
         (data as { error?: string; message?: string } | null)?.error ??
         (data as { error?: string; message?: string } | null)?.message ??
