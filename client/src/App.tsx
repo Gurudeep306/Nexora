@@ -12,6 +12,7 @@ import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
 import { useQuickChat } from '@/components/social/chat/quick'
 import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
+import { useSite } from '@/context/SiteContext'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -99,7 +100,26 @@ function QuickChatGate() {
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
-const MotionLab = import.meta.env.DEV ? lazy(() => import('@/pages/motion/MotionLab')) : null
+const MotionLab = lazy(() => import('@/pages/motion/MotionLab'))
+
+/**
+ * /motion-lab: the Nexora Motion gallery. Open in development; on the live
+ * site for staff only (owner, 2026-12-17, OWNER-REVIEW #42), so the owner can
+ * review figures on a phone. Everyone else is told plainly, and the chunk is
+ * never downloaded.
+ */
+function MotionLabRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (import.meta.env.DEV) return <MotionLab />
+  if (loading && !status) return null
+  if (!isStaff)
+    return (
+      <main className="grid min-h-screen place-items-center p-6 text-center">
+        <p>This page is for staff.</p>
+      </main>
+    )
+  return <MotionLab />
+}
 
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
@@ -199,7 +219,7 @@ export default function App() {
           <Route path="/welcome" element={<RequireAuth><WelcomePage /></RequireAuth>} />
           <Route path="/" element={<LandingPage />} />
           {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
-          {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
+          <Route path="/motion-lab" element={<MotionLabRoute />} />
           <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
             <Route path="/hub" element={<HubPage />} />
             <Route path="/problems" element={<ProblemsPage />} />

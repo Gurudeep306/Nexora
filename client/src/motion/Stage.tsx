@@ -582,9 +582,11 @@ function StageBody({ pic, view, label, selected, onPick, ink = false }: StagePro
           : undefined
       }
     >
-      {L.trays.map((t) => (
-        <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
-      ))}
+      {L.trays
+        .filter((t) => !ink || t.named)
+        .map((t) => (
+          <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
+        ))}
       {L.shapes.filter((c) => c.kind === 'set').map((c) => (
         <circle key={c.id} className="nm-set" cx={c.cx} cy={c.cy} r={c.r} opacity={pic.fresh.has(c.id) ? pic.fade : 1} />
       ))}

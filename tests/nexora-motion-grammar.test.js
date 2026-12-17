@@ -200,8 +200,25 @@ test('every structure kind has an example in the motion lab gallery (03 §G12)',
     assert.ok(frames.length && frames.every((f) => f.structures.some((s) => s.kind === ex.kind)), `${ex.id} draws ${ex.kind}`);
     for (const f of frames) for (const s of f.structures) kinds.add(s.kind);
   }
-  // 'free' is reserved in model.ts and has no layout yet, so nothing can show it.
+  // 'free' is laid out as a graph and no recorder or adapter makes it, so it has no example of its own.
   const all = ['list', 'array', 'tree', 'graph', 'stack', 'queue', 'hash', 'table', 'grid', 'timeline', 'circuit', 'axis', 'venn', 'sequence', 'note', 'scope', 'wire', 'pipeline', 'filemap', 'classes'];
   const missing = all.filter((k) => !kinds.has(k));
   assert.deepEqual(missing, [], `kinds with no example: ${missing.join(', ')}`);
+});
+
+test('the Figure shell (03 §G2, G3): one chrome under Ink, a real slider, the step sentence underneath', () => {
+  const read = (f) => fs.readFileSync(path.join(ROOT, 'client', 'src', 'motion', f), 'utf8');
+  const player = read('Player.tsx');
+  assert.match(player, /ink \? <InkPlayer/, 'MotionPlayer renders the Figure under Ink');
+  const fig = read('Figure.tsx');
+  for (const part of ['<figcaption', 'Fig. {number}', '<Scrubber', 'fig-step', 'Pause all figures', 'Copy link to this step', 'dwellMs(']) assert.ok(fig.includes(part), `Figure has ${part}`);
+  const scrub = read('Scrubber.tsx');
+  for (const a of ['role="slider"', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext', "'PageUp'", "'Home'"]) assert.ok(scrub.includes(a), `Scrubber has ${a}`);
+  // Every Figure style is scoped to Ink.
+  const css = read('figure.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const sel of css.match(/(^|\})\s*[^@{}][^{}]*\{/g) ?? []) {
+    const s = sel.replace(/^\}?\s*/, '').replace(/\{$/, '').trim();
+    if (!s || s.startsWith('@')) continue;
+    for (const one of s.split(',')) assert.match(one.trim(), /^:root\[data-ui='ink'\]/, `unscoped figure rule: ${one.trim()}`);
+  }
 });
