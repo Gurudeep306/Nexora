@@ -27,6 +27,17 @@ const STATEMENTS = [
     at INTEGER NOT NULL,
     PRIMARY KEY (username, item, day, step)
   )`],
+  // Collections hold any kind of item (04 §3.11): a note, a highlight, a
+  // handwritten page or a video. Questions stay in gate_qstate.collections.
+  [`CREATE TABLE IF NOT EXISTS gate_collection_items (
+    collection_id TEXT NOT NULL,
+    username TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    added_at INTEGER NOT NULL,
+    PRIMARY KEY (collection_id, kind, ref)
+  )`],
+  ["CREATE INDEX IF NOT EXISTS idx_gate_collection_items_user ON gate_collection_items(username, kind, ref)"],
 ];
 
 // Columns this lane adds to existing tables, added once when missing:

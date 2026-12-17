@@ -230,7 +230,9 @@ async function playThrough(page, lesson) {
       } else if (step.kind === 'check') {
         const sets = sec.locator('fieldset.el-q')
         for (let q = 0; q < lesson.check.length; q++) {
-          const { id, answer } = lesson.check[q]
+          const { id, answer: key } = lesson.check[q]
+          // a seeded question's answer differs per learner (VALUE.md V2): any option counts toward done
+          const answer = key === 'variant' ? lesson.check[q].options[0] : key
           const radio = sets.nth(q).locator(`input[type=radio][value="${answer}"]`)
           if (!(await radio.count())) throw new Error(`question ${id}'s answer "${answer}" is not one of its options`)
           await radio.check(opt)

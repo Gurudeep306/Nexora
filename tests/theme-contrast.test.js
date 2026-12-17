@@ -222,3 +222,34 @@ test('Nexora Ink: the generated CSS defines every token in both modes, only unde
     }
   }
 });
+
+test('Nexora Ink: sanitizeLookV7 migrates every saved look (01 §4.2, 06 E6)', async () => {
+  const { sanitizeLookV7, lookAttributesV7, DEFAULT_LOOK, DEFAULT_LOOK_V7 } = await theme('look.ts');
+  const D = { v: 7, textSize: 'md', readFont: 'book', reduceMotion: 'system', underlineLinks: false };
+  assert.deepEqual(DEFAULT_LOOK_V7, D);
+  // garbage never throws
+  for (const g of [null, undefined, [], 'x', 42, { v: 'seven' }]) assert.deepEqual(sanitizeLookV7(g), D, JSON.stringify(g));
+  // today's v6 default
+  assert.deepEqual(sanitizeLookV7(DEFAULT_LOOK), D);
+  // a v6 look with every retired key set: only size and reading font carry over
+  const v6 = { ...DEFAULT_LOOK, textSize: 'xl', readFont: 'lexend', accent: 'jade', ink: 'soft', uiFont: 'sora', headingFont: 'fraunces', corners: 'round', tabStyle: 'pill', iconSet: 'phosphor', codeFont: 'fira', solutionFont: 'kalam', drawings: 'on' };
+  assert.deepEqual(sanitizeLookV7(v6), { ...D, textSize: 'lg', readFont: 'plain' });
+  assert.equal(sanitizeLookV7({ ...DEFAULT_LOOK, textSize: 'small' }).textSize, 'sm');
+  assert.equal(sanitizeLookV7({ ...DEFAULT_LOOK, textSize: 'large' }).textSize, 'lg');
+  assert.equal(sanitizeLookV7({ ...DEFAULT_LOOK, readFont: 'newsreader' }).readFont, 'book');
+  assert.equal(sanitizeLookV7({ ...DEFAULT_LOOK, readFont: 'theme' }).readFont, 'book');
+  // a v3 look with the old fontSize names
+  assert.equal(sanitizeLookV7({ v: 3, fontSize: 'huge', theme: 'midnight' }).textSize, 'lg');
+  assert.equal(sanitizeLookV7({ v: 3, fontSize: 'normal' }).textSize, 'md');
+  // a v7 look keeps its choices; bad values fall back
+  const own = { v: 7, textSize: 'sm', readFont: 'plain', reduceMotion: 'on', underlineLinks: true };
+  assert.deepEqual(sanitizeLookV7(own), own);
+  assert.deepEqual(sanitizeLookV7({ v: 7, textSize: 'huge', readFont: 'comic', reduceMotion: 'yes', underlineLinks: 'true' }), D);
+  // attributes: only what differs from the default is written
+  assert.deepEqual(lookAttributesV7(D), { 'data-ink-size': undefined, 'data-reading-font': undefined, 'data-reduce-motion': undefined, 'data-underline-links': undefined });
+  assert.deepEqual(lookAttributesV7(own), { 'data-ink-size': 'sm', 'data-reading-font': 'plain', 'data-reduce-motion': 'on', 'data-underline-links': 'on' });
+  // the first-paint script runs the function's own source: it must not reach outside itself
+  const src = sanitizeLookV7.toString();
+  const fn = new Function(`return (${src})`)();
+  assert.deepEqual(fn(v6), sanitizeLookV7(v6));
+});

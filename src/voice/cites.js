@@ -85,4 +85,15 @@ function citesForGate(notes, questionId, limit = 3) {
   return out;
 }
 
-module.exports = { citesForGate, blocksOf };
+/**
+ * Cites for a Guru panel (agent chat) reply: the lesson sections that teach
+ * what the member is looking at (docs/redesign/05-social-live-ai.md §32).
+ * Only a GATE question page has a reviewed link to lessons today, so other
+ * pages get none rather than a guess. Every cite is one of our own lessons.
+ */
+function citesForPage(notes, page, limit = 3) {
+  const id = page && typeof page === "object" ? String(page.gateQuestionId || "").slice(0, 80) : "";
+  return id ? citesForGate(notes, id, limit) : [];
+}
+
+module.exports = { citesForGate, citesForPage, blocksOf };

@@ -10,6 +10,7 @@ Each step is written click by click by the agent that needs it.
 
 | Date | Lane | Phase | What you need to do | Why it matters |
 |---|---|---|---|---|
+| 2026-12-17 | B | P30 | Open https://nexoraguru.in/engineering on your computer, on your phone and in the desktop app. Click around the hub, a module, the labs, interview practice and, once it is live, "Today's incident". Then say "Engineering hub approved" (or what to change) | The phase is done only with your approval; after it, the old design prototype (`/engineering-prototype`) is removed |
 | 2026-12-16 | B | P29 | Two DNS records, one Cloudflare token, one command on the server: [the steps below](#p29-the-live-probes-on-the-server-about-15-minutes) | Turns on your visitors' own TLS hello and the "Make a fresh connection" button on the hub; until then the hub shows its labelled fallback |
 
 ### P29: the live probes on the server (about 15 minutes)
@@ -66,6 +67,7 @@ Lessons, outlines, designs and views shipped under `HANDOFF.md` §1.2.
 | Date | Lane | What (with link) | What to look at |
 |---|---|---|---|
 | 2026-12-17 | B | Lessons can play a visit hop by hop and the lab's DNS lookup on the Wire (lane A's ask 4, for lesson 00-01) | Signed in as staff, open https://nexoraguru.in/engineering-gallery?section=visit in light and dark and on a phone |
+| 2026-12-17 | B | Seeded variants (P33): each learner's check has their own numbers, and lesson 02-01's check gains a seventh question, c7, whose answer the Sandbox works out by running the lesson's first server | Open https://nexoraguru.in/engineering/02-01-refresh-warning, go to the check: c7 names an item and a number of refreshes that are yours; after "Try again" they change. The other six questions are as you approved them |
 | 2026-12-17 | B | A new lesson view, "Data": what the server's stores hold after each step (lane A's ask 3) | Signed in as staff, open https://nexoraguru.in/engineering-gallery?section=data in light and dark and on a phone |
 | 2026-12-17 | B | Lessons can show two worlds side by side and knobs of their own (lane A's ask 2, for 02-03) | Seen in lessons once lane A uses them; the parts themselves are in the gallery's "Two worlds" and "What-if knobs" |
 | 2026-12-17 | B | Nexora Engineering open to everyone (P30, second pull request): the menu item, a Dock pin for new members, and trying it without an account (the hub, the labs and lessons 00-00 and 00-01; progress joins the account on sign-in) | Signed out, open https://nexoraguru.in/engineering: the light frame with "Sign in", the live panel, lesson 00-00. Then sign in: one line says your learning joined your account. To hide it again from everyone but staff, set `HUB_OPEN` to false in `client/src/pages/engineering/release.ts` (ask Claude) |

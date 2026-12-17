@@ -1401,5 +1401,8 @@
   "eng.ui.gallery.message": "Message",
   "eng.ui.gallery.data": "Data",
   "eng.ui.gallery.visit": "Visit",
-  "eng.ui.gallery.machine": "Toy machine"
+  "eng.ui.gallery.machine": "Toy machine",
+  "eng.ui.check.variant": "Your own version: the numbers in some questions are yours, and each try gets new ones.",
+  "eng.ui.check.variant-loading": "Preparing your check…",
+  "eng.ui.check.variant-failed": "Your check couldn't be prepared."
 }

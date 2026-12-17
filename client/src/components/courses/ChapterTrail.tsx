@@ -14,6 +14,9 @@ export function ChapterTrail({ subject, lesson, dotsOnly }: { subject: string; l
   const notes = useNotesProgress()
   const s = tree.data?.subjects.find((x) => x.id === subject)
   const ci = s?.chapters.findIndex((c) => c.lessons.some((l) => l.id === lesson)) ?? -1
+  // Keep the trail's room while the course tree loads, so the lesson's title
+  // does not jump down when it arrives (CLS; docs/redesign/perf-budget.md).
+  if (!tree.data && tree.loading) return <div className="ct ct-wait" aria-hidden="true" />
   if (!s || ci < 0) return null
   const c = s.chapters[ci]!
   return (

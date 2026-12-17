@@ -16,7 +16,7 @@
     labelled Model, and a line says why (RISKS.md R25).
 */
 import { useEffect, useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { RotateCcw } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
 import { StageAsk, type StageAskProps } from './StageAsk'
 import { useStageVoice } from './stageVoice'

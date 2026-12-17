@@ -7,6 +7,7 @@
 import { courseSource, type ContentGlobs } from '@/engineering/lesson/content'
 import type { Lesson, Placement } from '@/engineering/lesson/rules'
 import type { RunChecks } from '@/engineering/lesson/deeper'
+import type { VariantModule } from '@/engineering/variants/variants'
 
 const globs: ContentGlobs = {
   lessons: import.meta.glob<Lesson>('../../../../../tests/fixtures/engineering/content/*/*/lesson.json', { eager: true, import: 'default' }),
@@ -14,6 +15,7 @@ const globs: ContentGlobs = {
   code: import.meta.glob<string>('../../../../../tests/fixtures/engineering/content/*/*/code/*', { query: '?raw', import: 'default' }),
   scenes: import.meta.glob<Record<string, unknown>>('../../../../../tests/fixtures/engineering/content/*/*/scenes.ts'),
   deeper: import.meta.glob<RunChecks>('../../../../../tests/fixtures/engineering/content/*/*/deeper.ts'),
+  variants: import.meta.glob<VariantModule>('../../../../../tests/fixtures/engineering/content/*/*/variants.ts'),
   placements: import.meta.glob<Placement>('../../../../../tests/fixtures/engineering/content/*/placement/placement.json', { eager: true, import: 'default' }),
   placementTexts: import.meta.glob<string>('../../../../../tests/fixtures/engineering/content/*/placement/*.md', { query: '?raw', import: 'default' }),
 }
