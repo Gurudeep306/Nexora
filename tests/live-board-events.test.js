@@ -6,7 +6,7 @@
 */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startLiveServer, emit, next, collect, sleep } = require('./helpers/live-server');
+const { startLiveServer, emit, next, collect, sleep } = require('./lane-c3/live-server');
 const { cleanLaser } = require('../src/live/signal');
 
 test('laser points are checked', () => {

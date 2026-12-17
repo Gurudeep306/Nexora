@@ -5,7 +5,7 @@
 */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startLiveServer, emit, next, sleep } = require('./helpers/live-server');
+const { startLiveServer, emit, next, sleep } = require('./lane-c3/live-server');
 
 test('room names and recent rooms', async (t) => {
   const { call, signup, connect, stamp } = await startLiveServer(t, 'live-name');

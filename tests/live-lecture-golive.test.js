@@ -6,7 +6,7 @@
 */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startLiveServer, emit, next } = require('./helpers/live-server');
+const { startLiveServer, emit, next } = require('./lane-c3/live-server');
 
 test('a lecture goes live only by its teacher', async (t) => {
   const { call, signup, connect } = await startLiveServer(t, 'live-golive');

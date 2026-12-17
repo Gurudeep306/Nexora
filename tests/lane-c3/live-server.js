@@ -1,7 +1,8 @@
 'use strict';
+// Lane C3's own test helper (docs/redesign/LANES.md §6.5: tests/helpers/ is C2's shared machinery).
 // A server for Live tests: started on a free port with its own database,
 // plus small helpers for HTTP calls, members and "/live" sockets.
-const { freePort } = require('./free-port');
+const { freePort } = require('../helpers/free-port');
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');

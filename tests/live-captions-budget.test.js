@@ -7,7 +7,7 @@
 */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startLiveServer, emit, next, collect, sleep } = require('./helpers/live-server');
+const { startLiveServer, emit, next, collect, sleep } = require('./lane-c3/live-server');
 
 test('captions and the recording sign', async (t) => {
   const { call, signup, connect } = await startLiveServer(t, 'live-captions');
