@@ -28,6 +28,7 @@ engines ──events──► merge.ts (one numbered list, per-action steps)
 | `run.ts` | Step ranges: `rangeOf` (clamped), `upTo`, `inStep`, `stepOf`, `requestAround`, `eventLine` |
 | `merge.ts` | `merger()` puts several engines' events in one order and renumbers causes; `stepsByAction` makes the story steps |
 | `grammar.ts` | The one visual grammar: actor icons, chips, state tones. Every view takes its look from here (a test checks) |
+| `data/` | The Data view (lane A's ask 3): what each of the server's stores holds after the step, from the Sandbox's `db.*` events; one table per store (shadcn/ui's table parts), rows marked New, Changed or Removed in words and colour; a wide table scrolls in its own box (`tests/engineering-data-view.test.js`, gallery `?section=data`) |
 | `wire/` | The Wire: `m.wire` from `http.send`/`http.receive`/`cache.hit`/`cors.block` (or the server's `http.request`/`http.response`). Scrolls inside its own box on long runs |
 | `server/` | The Server: `m.pipeline`, one token per request sliding through middleware, route, handler and stores |
 | `message/` | The message view: one HTTP exchange as HTTP/1.1 writes it on the wire (RFC 9112 §2–4), each message in four labelled parts (start line with its three words named, field lines, the empty line, the content with its length in bytes); a button per exchange so far picks which one is shown (it selects that request's event). `message.ts` is pure (`messageState`, `wireText`, `byteLength`, `fieldOf`); tests in `tests/engineering-message-view.test.js` |
