@@ -1,0 +1,31 @@
+/* Explore under Nexora Ink (docs/redesign/03-learn.md §B3). Tokens only; every rule under the Ink root. */
+
+:root[data-ui='ink'] .xpk .tpl-body { display: flex; flex-direction: column; gap: var(--s5); }
+:root[data-ui='ink'] .xpk-search { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); }
+:root[data-ui='ink'] .xpk-search-field { inline-size: 100%; max-inline-size: 480px; }
+:root[data-ui='ink'] .xpk-count { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+
+/* The in-page index: text links that stay under the top bar. */
+:root[data-ui='ink'] .xpk-index { position: sticky; inset-block-start: 0; z-index: var(--z-sticky); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); padding-block: var(--s2); background-color: var(--bg); border-block-end: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .xpk-index a { color: var(--text-2); font-size: var(--t-sm); text-decoration: none; }
+:root[data-ui='ink'] .xpk-index a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .xpk-jump-phone { max-inline-size: 240px; }
+
+:root[data-ui='ink'] .xpk-body { display: flex; flex-direction: column; gap: var(--s7); }
+:root[data-ui='ink'] .xpk-group { display: flex; flex-direction: column; gap: var(--s2); scroll-margin-block-start: 64px; }
+:root[data-ui='ink'] .xpk-h2 { margin: 0; font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .xpk-new { color: var(--text-3); }
+:root[data-ui='ink'] .xpk mark { border-radius: var(--r-xs); background-color: var(--selection); color: inherit; }
+
+:root[data-ui='ink'] .xpk-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); color: var(--text-2); }
+:root[data-ui='ink'] .xpk-empty p { margin: 0; }
+
+/* Phone: groups fold. */
+:root[data-ui='ink'] .xpk-accordion [data-slot='accordion-item'] { scroll-margin-block-start: 64px; }
+:root[data-ui='ink'] .xpk-acc-trigger { display: flex; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .xpk-acc-title { flex: 1; font-weight: var(--w-title); color: var(--text); }
+:root[data-ui='ink'] .xpk-acc-n { color: var(--text-3); font-size: var(--t-sm); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui='ink']:not([data-reduce-motion='on']):has(.xpk) { scroll-behavior: smooth; }
+}

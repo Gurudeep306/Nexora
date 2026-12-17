@@ -24,9 +24,18 @@ function savedAttempt(id: string): number | null {
   }
 }
 
-/** Under Nexora Ink the papers live on Tests (04 §3.4): /gate/cbt opens /gate/tests#papers. */
+/**
+  Under Nexora Ink the list of papers lives on Tests (04 §3.4): /gate/cbt opens
+  /gate/tests#papers. A paper itself (/gate/cbt/:paperId, where Tests' Start
+  and Resume go) still opens the console: redirecting it too sent people back
+  to Tests in a loop, so no paper could be started.
+*/
 export default function GateCbtPage() {
-  return useInk() ? <Navigate to="/gate/tests#papers" replace /> : <GateCbtOld />
+  const { paperId } = useParams<{ paperId?: string }>()
+  const navigate = useNavigate()
+  const ink = useInk()
+  if (ink && paperId) return <GateCbtExam key={paperId} paperId={paperId} onExit={() => navigate('/gate/tests#papers')} />
+  return ink ? <Navigate to="/gate/tests#papers" replace /> : <GateCbtOld />
 }
 
 function GateCbtOld() {

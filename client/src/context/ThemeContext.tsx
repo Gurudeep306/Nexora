@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_LOOK, LOOK_V7_KEY, lookAttributes, lookAttributesV7, sanitizeLook, sanitizeLookV7, type Look, type LookV7 } from '@/theme/look'
+import { applyInkIcons } from '@/theme/inkIcons'
 import { PALETTE_BY_ID, DEFAULT_PALETTE, resolveMode, type Palette, type ThemeMode } from '@/theme/palettes'
 import { oklchToHex } from '@/theme/color'
 import { loadCodeFont, loadUiFont } from '@/theme/fontLoaders'
@@ -103,6 +104,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const ink = useInk()
   const [inkLook, setInkLookState] = useState<LookV7>(readInkLook)
   // Under Nexora Ink the v7 attributes are on <html>; without it they are removed.
+  // Ink's icons and manifest follow the switch (theme/inkIcons.ts).
+  useEffect(() => applyInkIcons(ink), [ink])
   useEffect(() => {
     const root = document.documentElement
     for (const [k, v] of Object.entries(lookAttributesV7(inkLook))) {

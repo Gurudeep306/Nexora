@@ -139,3 +139,17 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+:root[data-ui='ink'] button.sx-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+:root[data-ui='ink'] button.sx-link:disabled { color: var(--text-3); cursor: progress; }
+:root[data-ui='ink'] .sx-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--text-2);
+}
