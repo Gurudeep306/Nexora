@@ -128,7 +128,7 @@ export function GateShell({ title, subtitle, actions, bare, cta = true, children
       </div>
 
       {/* Section links — sticky under the app top bar */}
-      <div className="sticky top-14 z-20 -mx-4 mb-6 border-b border-border bg-bg-app/85 px-4 backdrop-blur-md md:-mx-6 md:px-6 lg:-mx-8 lg:px-8">
+      <div data-ui="gate-bar" className="sticky top-14 z-20 -mx-4 mb-6 border-b border-border bg-bg-app/85 px-4 backdrop-blur-md md:-mx-6 md:px-6 lg:-mx-8 lg:px-8">
         <GateNav reviewDue={review.data ?? 0} />
       </div>
 

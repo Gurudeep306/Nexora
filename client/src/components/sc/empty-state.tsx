@@ -10,7 +10,10 @@
     <EmptyState kind="error" description="The list did not load." onRetry={…} code="502" />
 */
 import { useState, type ReactNode } from "react"
+import { Link } from "react-router-dom"
 import {
+  CircleCheck,
+  CirclePause,
   Inbox,
   Lock,
   LogIn,
@@ -23,7 +26,7 @@ import { Icon } from "@/components/icon/Icon"
 import { Button } from "@/components/sc/button"
 import { cn } from "@/lib/utils"
 
-type EmptyKind = "first-use" | "no-results" | "error" | "offline" | "denied" | "signed-out"
+type EmptyKind = "first-use" | "no-results" | "error" | "offline" | "denied" | "signed-out" | "cleared" | "off"
 
 const GLYPH: Record<EmptyKind, LucideIcon> = {
   "first-use": Inbox,
@@ -32,6 +35,8 @@ const GLYPH: Record<EmptyKind, LucideIcon> = {
   offline: WifiOff,
   denied: Lock,
   "signed-out": LogIn,
+  cleared: CircleCheck,
+  off: CirclePause,
 }
 
 const TITLE: Partial<Record<EmptyKind, string>> = {
@@ -40,6 +45,8 @@ const TITLE: Partial<Record<EmptyKind, string>> = {
   offline: "You're offline",
   denied: "This needs staff access.",
   "signed-out": "Sign in to keep your progress.",
+  cleared: "You're all caught up.",
+  off: "Off for now.",
 }
 
 function EmptyState({
@@ -55,6 +62,9 @@ function EmptyState({
   code,
   as: Heading = "h2",
   alert = false,
+  matches,
+  align = "center",
+  glyphSize = 24,
   className,
 }: {
   kind?: EmptyKind
@@ -77,6 +87,12 @@ function EmptyState({
   as?: "h1" | "h2" | "h3" | "h4"
   /** error: role="alert" when it replaces content after an action. */
   alert?: boolean
+  /** no-results: up to 3 close matches, shown as links under the sentence. */
+  matches?: { label: string; href: string }[]
+  /** "start" for a page's content column (02-shell.md §21.1); "center" inside a panel. */
+  align?: "center" | "start"
+  /** 20 in a page (02 §21.1), 24 in a panel (01 §11.33). */
+  glyphSize?: 20 | 24
   className?: string
 }) {
   const [copied, setCopied] = useState(false)
@@ -89,7 +105,9 @@ function EmptyState({
       ? "Try fewer words or clear the filters."
       : kind === "offline"
         ? "Saved pages still open."
-        : undefined)
+        : kind === "off"
+          ? "The admins turned this off."
+          : undefined)
   const main =
     action ??
     (kind === "no-results" && onClear ? (
@@ -105,12 +123,22 @@ function EmptyState({
     <div
       data-slot="empty-state"
       data-kind={kind}
+      data-align={align}
       role={alert && kind === "error" ? "alert" : undefined}
-      className={cn("flex flex-col items-center text-center", className)}
+      className={cn("flex flex-col", align === "start" ? "items-start text-start" : "items-center text-center", className)}
     >
-      <Icon icon={glyph} size={24} data-slot="empty-state-glyph" aria-hidden="true" />
+      <Icon icon={glyph} size={glyphSize} data-slot="empty-state-glyph" aria-hidden="true" />
       <Heading data-slot="empty-state-title">{heading}</Heading>
       {body && <p data-slot="empty-state-description">{body}</p>}
+      {kind === "no-results" && matches && matches.length > 0 && (
+        <ul data-slot="empty-state-matches" aria-label="Close matches">
+          {matches.slice(0, 3).map((m) => (
+            <li key={m.href}>
+              <Link to={m.href}>{m.label}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
       {main && <div data-slot="empty-state-action">{main}</div>}
       {link && <div data-slot="empty-state-link">{link}</div>}
       {kind === "error" && code != null && (

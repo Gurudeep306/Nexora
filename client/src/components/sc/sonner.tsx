@@ -34,10 +34,13 @@ function subscribeNarrow(cb: () => void) {
 function InkToaster(props: ToasterProps) {
   const theme = useSyncExternalStore(subscribeMode, readMode, () => "light")
   const narrow = useSyncExternalStore(subscribeNarrow, readNarrow, () => false)
+  // Only the default toaster listens for ⌘Z (a second, named one must not undo twice).
+  const named = Boolean(props.id)
   useEffect(() => {
+    if (named) return
     window.addEventListener("keydown", onUndoKey)
     return () => window.removeEventListener("keydown", onUndoKey)
-  }, [])
+  }, [named])
   return (
     <Sonner
       theme={theme as ToasterProps["theme"]}
