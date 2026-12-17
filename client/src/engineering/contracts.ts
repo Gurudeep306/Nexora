@@ -48,7 +48,7 @@ export interface EngineEvent {
 }
 
 /** The engines a run can belong to. */
-export type EngineName = 'sandbox' | 'browser' | 'db' | 'jsrun' | 'sim' | 'git' | 'map' | 'wire'
+export type EngineName = 'sandbox' | 'browser' | 'db' | 'jsrun' | 'sim' | 'git' | 'map' | 'wire' | 'machine'
 
 /** Everything needed to replay a run exactly. */
 export interface RunRecord {
@@ -214,6 +214,7 @@ export const ENGINEERING_API = [
   { method: 'POST', path: '/api/engineering/ask' },
   { method: 'GET', path: '/api/engineering/me/export' },
   { method: 'DELETE', path: '/api/engineering/me' },
+  { method: 'POST', path: '/api/engineering/me/join' },
   { method: 'POST', path: '/api/engineering/labs/:module/submit' },
   { method: 'GET', path: '/api/engineering/labs/:module/result' },
   { method: 'POST', path: '/api/engineering/lessons/:id/deeper' },
