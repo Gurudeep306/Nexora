@@ -224,6 +224,26 @@ test('live rooms', async (t) => {
     assert.equal((await call('POST', `/api/live/rooms/${callCode}/decline`, ben)).status, 404);
   });
 
+  await t.test('Inbox: an unanswered call is a missed call; a room invite is there after the ring', async () => {
+    const rang = await call('POST', '/api/live/call', ana, { to: [`lcal${stamp}`], mode: 'video' });
+    assert.equal(rang.status, 200);
+    assert.equal((await call('POST', `/api/live/rooms/${rang.body.room.code}/cancel`, ana)).status, 200);
+    const room = await call('POST', '/api/live/rooms', ana, { title: 'Graphs revision' });
+    const inv = await call('POST', `/api/live/rooms/${room.body.room.code}/invite`, ana, { to: [`lcal${stamp}`] });
+    assert.equal(inv.status, 200, JSON.stringify(inv.body));
+    const pri = await call('GET', '/api/social/notifications?view=priority', cal);
+    assert.equal(pri.status, 200);
+    const missed = pri.body.groups.find((g) => g.type === 'missed_call');
+    assert.ok(missed, JSON.stringify(pri.body.groups));
+    assert.equal(missed.actors[0].username, `lana${stamp}`);
+    assert.match(missed.link, /^\/social\?tab=messages&peer=/);
+    assert.equal(missed.snippet, 'Missed video call');
+    const invite = pri.body.groups.find((g) => g.type === 'room_invite');
+    assert.ok(invite);
+    assert.equal(invite.link, `/live/${room.body.room.code}`);
+    assert.equal(invite.snippet, 'Graphs revision');
+  });
+
   await t.test('study tools: polls, a shared timer and a shared code pad', async () => {
     const Y = require('yjs');
     const nextWhere = (sock, ev, pred, ms = 3000) =>

@@ -8,7 +8,8 @@ const { renameUserEverywhere } = require("../user-rename");
 const { isOwnerName, mayEnterPrivateSite } = require("../authz/permissions");
 const { getSettings, privateModeActive } = require("../authz/site-settings");
 const { banPayload, loadUserAccess, privatePayload } = require("../authz/access");
-const { createResetToken, findResetToken, consumeResetToken, SELF_TTL, MIN_PASSWORD } = require("../password-reset");
+const { createResetToken, findResetToken, consumeResetToken, SELF_TTL } = require("../password-reset");
+const { passwordProblem } = require("../pwned");
 const { emailConfigured, sendEmail, resetEmail } = require("../email");
 const { deployConfig } = require("../deploy-config");
 
@@ -219,8 +220,9 @@ function createAuthRouter(deps) {
       // A pending GitHub/Google login supplies the verified identity; otherwise
       // a password is required.
       const oauth = req.session?.oauthUser || null;
-      if (!oauth && (!password || typeof password !== "string" || password.length < 6)) {
-        return res.status(400).json({ ok: false, error: "Password must be at least 6 characters" });
+      if (!oauth) {
+        const problem = await passwordProblem(password);
+        if (problem) return res.status(400).json({ ok: false, error: problem });
       }
       if (oauth) {
         const linked = await get("SELECT username FROM users WHERE auth_provider=? AND provider_id=?", [
@@ -386,9 +388,8 @@ function createAuthRouter(deps) {
   router.post("/api/user/reset", resetLimiter, async (req, res) => {
     try {
       const { token, password } = req.body || {};
-      if (typeof password !== "string" || password.length < MIN_PASSWORD || password.length > 200) {
-        return res.status(400).json({ ok: false, error: `Use a password of at least ${MIN_PASSWORD} characters` });
-      }
+      const problem = await passwordProblem(password);
+      if (problem) return res.status(400).json({ ok: false, error: problem });
       const row = await findResetToken(token);
       if (!row || !(await consumeResetToken(token))) {
         return res.status(400).json({ ok: false, error: "This link has expired or was already used. Ask for a new one." });
@@ -430,14 +431,8 @@ function createAuthRouter(deps) {
           return res.status(404).json({ ok: false, error: "User not found" });
 
         if (password && typeof password === "string") {
-          if (password.length < 6) {
-            return res
-              .status(400)
-              .json({
-                ok: false,
-                error: "Password must be at least 6 characters",
-              });
-          }
+          const problem = await passwordProblem(password);
+          if (problem) return res.status(400).json({ ok: false, error: problem });
           if (user.password_hash) {
             if (!currentPassword) {
               return res

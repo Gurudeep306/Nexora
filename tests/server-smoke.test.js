@@ -74,7 +74,7 @@ test('manual auth creates a session and blocks unauthenticated profile writes', 
     body: JSON.stringify({
       username,
       display_name: 'Codex Smoke',
-      password: 'pass1234',
+      password: 'quiet river 1234',
       avatar: 'coder',
     }),
   });

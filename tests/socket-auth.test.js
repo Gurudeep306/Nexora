@@ -80,7 +80,7 @@ async function registerUser(prefix) {
   const res = await fetch(`${baseUrl}/api/user/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, display_name: prefix, password: 'pass1234', avatar: 'coder' }),
+    body: JSON.stringify({ username, display_name: prefix, password: 'quiet river 1234', avatar: 'coder' }),
   });
   assert.equal(res.status, 200, await res.clone().text());
   const cookie = res.headers.get('set-cookie')?.split(';')[0] || '';

@@ -704,7 +704,9 @@ NG mark as an empty-state picture; six saturated board colours; native `<select>
   "Cleared · Undo available"); swipe actions also in the row menu; targets 44 px on touch.
 - **Data and API**: existing `GET /api/social/notifications`, `POST /api/social/notifications/read`,
   `GET /api/social/notifications/unread`. **New** (core store, `src/routes/social.js`):
-  - table `notification_state(user, notif_id, read_at, snoozed_until, cleared_at)`;
+  - triage state: **built (S4a)** as columns `snoozed_until` and `cleared_at` beside the existing
+    `read_at` on `social_notifications` (each row belongs to one member, so no second table); rules in
+    `src/inbox.js`;
   - `PATCH /api/social/notifications/:id` body `{ read?, snoozeUntil?, cleared? }`;
   - `POST /api/social/notifications/bulk` `{ ids, action }` (same guards per id);
   - `GET /api/social/notifications?view=priority|all|snoozed|cleared&cursor=`; priority is decided

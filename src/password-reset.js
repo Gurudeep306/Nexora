@@ -10,7 +10,7 @@ const { get, run } = require("./db");
 
 const SELF_TTL = 30 * 60 * 1000;
 const STAFF_TTL = 24 * 60 * 60 * 1000;
-const MIN_PASSWORD = 6;
+const { MIN_PASSWORD } = require("./pwned");
 
 const hashToken = (t) => crypto.createHash("sha256").update(String(t)).digest("hex");
 const looksLikeToken = (t) => typeof t === "string" && /^[A-Za-z0-9_-]{40,64}$/.test(t);
