@@ -15,7 +15,7 @@ import { SiteGate } from '@/components/site/SiteGate'
 import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
-import { useQuickChat } from '@/components/social/chat/quick'
+import { quickChat, useQuickChat } from '@/components/social/chat/quick'
 import { createScrollKeyer } from '@/lib/scrollKeys'
 import { useInk } from '@/lib/ink'
 import { RouteFocus } from '@/components/shell/RouteFocus'
@@ -101,6 +101,7 @@ const KitPage = lazy(pageLoaders.KitPage)
 // The call bar and the quick chat load only once there is a call or the chat is opened.
 const OngoingCall = lazy(() => import('@/components/live/OngoingCall').then((m) => ({ default: m.OngoingCall })))
 const QuickChat = lazy(() => import('@/components/social/chat/QuickChat').then((m) => ({ default: m.QuickChat })))
+const QuickChatInk = lazy(() => import('@/components/social/chat/QuickChatInk').then((m) => ({ default: m.QuickChatInk })))
 function CallGate() {
   const call = useActiveCall()
   return call ? (
@@ -112,12 +113,23 @@ function CallGate() {
 let quickChatUsed = false
 function QuickChatGate() {
   const { open } = useQuickChat()
+  const ink = useInk()
+  // ⌘⇧M / Ctrl+Shift+M opens or closes the quick chat from anywhere (Ink, 05 §9).
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'm') {
+        e.preventDefault()
+        quickChat.toggle()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink])
   // Once opened it stays mounted, so it can animate closed and keep its place.
   if (open) quickChatUsed = true
   return quickChatUsed ? (
-    <Suspense fallback={null}>
-      <QuickChat />
-    </Suspense>
+    <Suspense fallback={null}>{ink ? <QuickChatInk /> : <QuickChat />}</Suspense>
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null

@@ -1489,6 +1489,16 @@ async function initAdminTables() {
       removed_at INTEGER NOT NULL,
       PRIMARY KEY (content_type, content_id)
     )`],
+    // Staff notes on a reported piece of content (Admin → Moderation), shared by every report about it.
+    [`CREATE TABLE IF NOT EXISTS report_notes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      content_type TEXT NOT NULL,
+      content_id TEXT NOT NULL,
+      author TEXT NOT NULL,
+      body TEXT NOT NULL,
+      created_at INTEGER NOT NULL
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_report_notes_content ON report_notes(content_type, content_id, id)"],
     [`CREATE TABLE IF NOT EXISTS user_warnings (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       username TEXT NOT NULL,
