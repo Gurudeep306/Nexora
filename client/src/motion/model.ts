@@ -224,6 +224,8 @@ export interface Note {
   line?: number
   /** Short status line, e.g. "found at index 3". */
   result?: string
+  /** The step's id ("swap", "phase:merge"): a `phase:` id gets a long tick on the Ink scrubber (03 §G3). */
+  id?: string
 }
 
 export interface Frame {
