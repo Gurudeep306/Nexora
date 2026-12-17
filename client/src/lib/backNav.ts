@@ -45,6 +45,15 @@ export function recordVisit(path: string, kind: 'PUSH' | 'POP' | 'REPLACE') {
   commit([...trail, path])
 }
 
+/** The page before this one in this tab's trail (path only, no query), or null. */
+export function previousPath(current: string): string | null {
+  const strip = (p: string) => p.split(/[?#]/)[0]
+  const t = trail.map(strip)
+  const i = t.lastIndexOf(strip(current))
+  const prev = i > 0 ? t[i - 1] : t.length && t[t.length - 1] !== strip(current) ? t[t.length - 1] : null
+  return prev && prev !== strip(current) ? prev : null
+}
+
 /** Paths that look like parents but aren't pages of their own. */
 const UP: Record<string, string> = {
   '/solve': '/problems',

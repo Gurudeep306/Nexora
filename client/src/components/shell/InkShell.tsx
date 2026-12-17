@@ -13,6 +13,8 @@
 */
 import { addTransitionType, lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { PrintFooter } from './PrintFooter'
+import { useTrailRecorder } from '@/lib/backNav'
 import { PageErrorBoundary } from './feedback/PageError'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { RouteProgress } from '@/components/layout/RouteProgress'
@@ -62,6 +64,8 @@ function typingIn(target: EventTarget | null): boolean {
 }
 
 export function InkShell() {
+  // The tab's trail of pages (lib/backNav): Back buttons and the 404's report read it. The old look records it in its Topbar.
+  useTrailRecorder()
   const location = useLocation()
   const { pathname } = location
   const viewport = useViewport()
@@ -337,6 +341,7 @@ export function InkShell() {
           {phone && focus !== 'exam' && <ConnectionChip phone />}
           <main id="main-content" tabIndex={-1} className="ink-main" data-focus={focus}>
             {page}
+            <PrintFooter />
           </main>
         </div>
       </div>
