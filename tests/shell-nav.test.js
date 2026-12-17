@@ -38,7 +38,7 @@ test('the eight areas, in order, with the plan’s addresses and keys', async ()
       ['community', '/social', 'm', 'People'],
       ['live', '/live', 'l', 'People'],
       ['progress', '/analytics', 'y', 'You'],
-      ['saved', '/bookmarks', 'b', 'You'],
+      ['saved', '/saved', 'b', 'You'],
     ],
   );
   for (const a of AREAS) {
@@ -89,6 +89,7 @@ test('the places light the right area', async () => {
     ['/live', '', 'live'],
     ['/live/abc-def', '', null],
     ['/bookmarks', '', 'saved'],
+    ['/saved', '?tab=posts', 'saved'],
     ['/explore', '', 'explore'],
     ['/admin', '', 'staff:admin'],
     ['/kit', '', 'staff:kit'],

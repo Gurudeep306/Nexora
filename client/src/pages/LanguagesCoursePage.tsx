@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
+import { useInk } from '@/lib/ink'
 import { Link } from 'react-router-dom'
 import { BackButton, PageHeader, SearchInput } from '@/components/ui'
 import { PL_CURRICULUM } from '@/learn/content/languages/curriculum'
@@ -24,7 +25,7 @@ function matches(t: { title: string; blurb: string }, q: string) {
     .every((w) => hay.includes(w))
 }
 
-export default function LanguagesCoursePage() {
+function ClassicLanguagesCoursePage() {
   const choice = usePlLangChoice()
   const lang = usePlLang()
   const [q, setQ] = useState('')
@@ -108,4 +109,17 @@ export default function LanguagesCoursePage() {
       ))}
     </div>
   )
+}
+
+const Ink = lazy(() => import('./learn-ink/InkLanguages'))
+
+export default function LanguagesCoursePage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <Ink />
+      </Suspense>
+    )
+  return <ClassicLanguagesCoursePage />
 }

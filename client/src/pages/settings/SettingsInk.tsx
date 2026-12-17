@@ -17,6 +17,7 @@ import { Row, RowsSkeleton, Section, SettingsProvider, useSettings } from './kit
 import { AppearancePage } from './AppearancePage'
 import { ProfilePage } from './ProfilePage'
 import { LearningPage } from './LearningPage'
+import { EditorSettings } from './EditorSettings'
 import { JudgesPage } from './JudgesPage'
 import { OLD_TABS, PAGE_IDS, SETTINGS_PAGES, searchSettings, type SettingsPageId } from './registry'
 import SecurityPage from './SecurityPage'
@@ -247,6 +248,8 @@ function Body({ page, user }: { page: SettingsPageId; user: ProfileUser }) {
       return <AppearancePage />
     case 'learning':
       return <LearningPage />
+    case 'editor':
+      return <EditorSettings />
     case 'voice':
       return (
         <Section id="voice" title="Voice" line="The voice that reads lessons to you, and Guru on this device.">
@@ -396,7 +399,8 @@ export default function SettingsInk({ page: fixed }: { page?: SettingsPageId } =
   // Old addresses: /settings?tab=…, /settings/editor (now with Learning), unknown pages.
   const tab = params.get('tab')
   if (!raw && tab && OLD_TABS[tab]) return <Navigate to={`/settings/${OLD_TABS[tab]}${hash}`} replace />
-  if (raw === 'editor') return <Navigate to="/settings/learning#editor" replace />
+  // The editor rows lived in Learning until 12d-2c.
+  if (raw === 'learning' && hash === '#editor') return <Navigate to="/settings/editor" replace />
   if (raw === 'account') return <Navigate to="/settings/profile#about" replace />
   if (raw && !page) return <Navigate to="/settings" replace />
   if (!raw && !phone) {

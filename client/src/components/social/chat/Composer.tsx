@@ -5,25 +5,12 @@ import { useToast } from '@/components/ui'
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/Menu'
 import { api, ApiError } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import { chatDraftKey, readDraft, writeDraft } from '@/lib/useDraft'
 import { fileSize, nameOf, type Attachment, type Conversation, type Message, type People } from './types'
 
 const MAX_BYTES = 5 * 1024 * 1024
-const draftKey = (id: number) => `nexora:chat-draft:${id}`
-const readDraft = (id: number) => {
-  try {
-    return localStorage.getItem(draftKey(id)) ?? ''
-  } catch {
-    return ''
-  }
-}
-const writeDraft = (id: number, v: string) => {
-  try {
-    if (v.trim()) localStorage.setItem(draftKey(id), v)
-    else localStorage.removeItem(draftKey(id))
-  } catch {
-    /* private window */
-  }
-}
+const readChatDraft = (id: number) => readDraft(chatDraftKey(id))
+const writeChatDraft = (id: number, v: string) => writeDraft(chatDraftKey(id), v)
 
 /** Upload one file for a message (pictures, PDFs, voice notes, text and code). */
 async function uploadFile(file: Blob, name: string): Promise<Attachment> {
@@ -71,7 +58,7 @@ export const Composer = forwardRef<
   }
 >(function Composer({ conv, me, people, socket, replyTo, editing, onCancel, onSend, onEditSave, onShare, onPoll, onSolveTogether, disabled }, ref) {
   const toast = useToast()
-  const [text, setText] = useState(() => readDraft(conv.id))
+  const [text, setText] = useState(() => readChatDraft(conv.id))
   const [pending, setPending] = useState<Pending | null>(null)
   const [rec, setRec] = useState<{ started: number; seconds: number } | null>(null)
   const [mention, setMention] = useState<{ q: string; at: number; index: number } | null>(null)
@@ -86,11 +73,11 @@ export const Composer = forwardRef<
   const [editingId, setEditingId] = useState<number | null>(null)
   if ((editing?.id ?? null) !== editingId) {
     setEditingId(editing?.id ?? null)
-    setText(editing ? editing.body : readDraft(conv.id))
+    setText(editing ? editing.body : readChatDraft(conv.id))
   }
 
   useEffect(() => {
-    if (!editing) writeDraft(conv.id, text)
+    if (!editing) writeChatDraft(conv.id, text)
   }, [text, conv.id, editing])
 
   const stopTyping = useCallback(() => {
@@ -141,14 +128,14 @@ export const Composer = forwardRef<
     if (editing) {
       if (body !== editing.body) onEditSave(editing, body)
       else onCancel()
-      setText(readDraft(conv.id))
+      setText(readChatDraft(conv.id))
       return
     }
     if (pending?.uploading) return toast.error('Wait for the file to finish uploading')
     if (!body && !pending?.attachment) return
     onSend({ body, attachment: pending?.attachment ?? null })
     setText('')
-    writeDraft(conv.id, '')
+    writeChatDraft(conv.id, '')
     clearPending()
     stopTyping()
     setMention(null)
