@@ -674,10 +674,24 @@ the model farm.
   2026-12-11, and every later lesson is held to it). A new lesson carries
   `"draft": true` until the owner approves it: staff open it at its address;
   everyone else gets "coming soon" and the API answers 404, and lists,
-  search and the Courses map leave it out (`LESSON-SPEC.md` §7). Browser 1.2.0 adds
+  search and the Courses map leave it out (`LESSON-SPEC.md` §7). Lesson 02-02
+  "What is actually inside a request and a response?" is built as a draft.
+  Browser 1.3.0 adds the `raw` action (a request typed by hand, sent as
+  written; the site's HTTP/1.1 reader `core/h1.ts` refuses a broken one with
+  400/408/501/505, `http.reject`, rules `h1-*`), writes Accept and
+  Content-Length as the Fetch standard does, and a scene with `compose: true`
+  shows the "send your own" editor under the stage. Browser 1.2.0 adds
   the lost answer (`fetch` with `lose: true`: `http.lost`, `fetch.fail`).
   The message view (`views/message/`, view id `message`) writes one HTTP
   exchange as HTTP/1.1 puts it on the wire, in labelled parts, for Module 2.
+  The live probes (P29; `engines/wire/README.md`): `/lab/net/dns` streams our
+  own iterative DNS lookup from the root servers, `/lab/net/ping` and
+  `/lab/net/panel` give the learner's own timings and what was negotiated, and
+  the TLS hello reader (`src/engineering/tls-hello.js`) sits behind Caddy's
+  layer-4 pass-through at `hello.lab.nexoraguru.in` (`deploy/lab-net/`, set up
+  by the owner's one command). The "Engineering live probes" workflow runs
+  them weekly against the real internet, three real browsers and the real
+  Caddy config; refresh `tests/fixtures/engineering/net/` from its log.
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in

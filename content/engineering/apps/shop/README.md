@@ -10,6 +10,7 @@ course's server framework `nexora:server` (`docs/engineering/CONTRACTS.md` C4).
 | `server.js` | The shop as it starts: the POST that places an order answers with the "Thank you" page itself. |
 | `server-prg.js` | Fix 1, Post/Redirect/Get: the POST answers 303 to `GET /orders/:id`. |
 | `server-key.js` | Fix 2: the POST needs an `Idempotency-Key` header, and a repeated key gets the first answer. |
+| `server-check.js` | Lesson 02-02's fix: the POST reads only a form or JSON (415 otherwise) and refuses an order that names no item it sells (400). |
 
 The files carry no comments on purpose: lessons show them line by line, and
 each line's explanation is in the lesson's language file (`LESSON-SPEC.md`

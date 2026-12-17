@@ -117,7 +117,7 @@ with the pull request link.
 
 | # | From → to | What is needed, and for which lesson or phase | Status |
 |---|---|---|---|
-| 1 | B → A | When P29's live probes run on the server, lesson 00-01 switches from the Model replay to them | open (after B1) |
+| 1 | B → A | When P29's live probes run on the server, lesson 00-01 switches from the Model replay to them. P29 is built ([Gurudeep306/Nexora#413](https://github.com/Gurudeep306/Nexora/pull/413)): the page calls are `engines/wire/live.ts` (`panel`, `measure`, `lookup`, `readHello`) with events `dns.*`, `tls.hello`, `net.timing`. `GET /lab/net/panel` says per probe whether it is `live`; the hello reader and fresh names go live once the owner runs `deploy/lab-net/setup.sh` | open (the DNS lookup and timings are live now; hello and fresh after the owner's step) |
 
 ## 5. How every session works (both lanes)
 

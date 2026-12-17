@@ -68,8 +68,10 @@ export const KINDS: Record<string, KindSpec> = {
   'nav.error': { engine: 'browser', data: { url: 'string', error: 'string' } },
   'form.submit': { engine: 'browser', data: { url: 'string', method: 'string', enctype: 'string', entries: 'array' } },
   'request.build': { engine: 'browser', data: { method: 'string', url: 'string', headers: 'array', body: 'string', cookies: 'array', left: 'array', sameSite: 'boolean' } },
-  'http.send': { engine: 'browser', data: { method: 'string', url: 'string', headers: 'array', body: 'string' } },
-  'http.receive': { engine: 'browser', data: { status: 'integer', url: 'string', headers: 'array', body: 'string', site: 'boolean', by: 'string?' } },
+  'http.send': { engine: 'browser', data: { method: 'string', url: 'string', headers: 'array', body: 'string', start: 'string?', raw: 'string?' } },
+  'http.receive': { engine: 'browser', data: { status: 'integer', url: 'string', headers: 'array', body: 'string', site: 'boolean', by: 'string?', raw: 'boolean?' } },
+  'http.reject': { engine: 'browser', data: { url: 'string', status: 'integer', why: 'string', text: 'string?', promised: 'integer?', got: 'integer?' } },
+  'http.extra': { engine: 'browser', data: { url: 'string', bytes: 'integer', text: 'string' } },
   'http.lost': { engine: 'browser', data: { method: 'string', url: 'string', status: 'integer' } },
   'redirect.follow': { engine: 'browser', data: { status: 'integer', from: 'string', to: 'string', method: 'string', nextMethod: 'string' } },
   'cookie.set': { engine: 'browser', data: { name: 'string', value: 'string', domain: 'string', path: 'string', expires: 'unknown', secure: 'boolean', httpOnly: 'boolean', sameSite: 'string', replaced: 'boolean' } },
@@ -96,6 +98,14 @@ export const KINDS: Record<string, KindSpec> = {
   'cors.preflight': { engine: 'browser', data: { url: 'string', method: 'string', headers: 'array', cached: 'boolean', ok: 'boolean' } },
   'cors.allow': { engine: 'browser', data: { url: 'string' } },
   'cors.block': { engine: 'browser', data: { url: 'string', stage: 'string' } },
+
+  // wire (P29, ENGINES.md §4): the lab's live probes, your own connection
+  'dns.query': { engine: 'wire', data: { id: 'integer', server: 'string', serverName: 'string', zone: 'string', name: 'string', type: 'string', proto: 'string', depth: 'integer', bytes: 'integer', hex: 'string' } },
+  'dns.answer': { engine: 'wire', data: { id: 'integer', server: 'string', serverName: 'string', zone: 'string', depth: 'integer', proto: 'string', ms: 'number', bytes: 'integer', hex: 'string', rcode: 'string', aa: 'boolean', tc: 'boolean', outcome: 'string', answers: 'array', authority: 'array', additional: 'array', next: 'string?' } },
+  'dns.fail': { engine: 'wire', data: { server: 'string', serverName: 'string', zone: 'string', depth: 'integer', proto: 'string', ms: 'number', error: 'string' } },
+  'dns.done': { engine: 'wire', data: { name: 'string', type: 'string', ok: 'boolean', outcome: 'string', records: 'array', ms: 'number', queries: 'integer', error: 'string?' } },
+  'tls.hello': { engine: 'wire', data: { serverName: 'string?', versions: 'array', cipherSuites: 'array', groups: 'array', keyShares: 'array', alpn: 'array', ech: 'boolean', bytes: 'integer', tlsVersion: 'string?', cipher: 'string?', negotiatedAlpn: 'string?' } },
+  'net.timing': { engine: 'wire', data: { url: 'string', from: 'string', protocol: 'string', reused: 'boolean', dns: 'number', connect: 'number', tls: 'number', wait: 'number', download: 'number', total: 'number', bytes: 'integer' } },
 
   // db (P16, ENGINES.md §3): NexoraDB, a teaching database following PostgreSQL
   'db.parse': { engine: 'db', data: { session: 'integer?', statements: 'integer', kinds: 'array' } },

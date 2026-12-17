@@ -7,5 +7,13 @@
   "only-the-browser-can-stop-repeats": "Only the browser's warning can stop a repeated order; the server cannot.",
   "browser-writes-database": "The browser saves data in the website's database itself.",
   "server-speaks-first": "A server can see what you do on a page and send you something without being asked.",
-  "website-is-database": "The website you see and its database are the same thing, with nothing between them."
+  "website-is-database": "The website you see and its database are the same thing, with nothing between them.",
+  "request-is-the-url": "An HTTP request is only the address; nothing else is sent.",
+  "request-carries-the-page": "A request carries the page it asks for, so it is as large as the page.",
+  "host-is-optional": "The Host field is optional, because the address already names the site.",
+  "browser-checks-the-request": "The browser refuses to send a request that is missing a required field.",
+  "length-counts-characters": "Content-Length counts the characters of the content.",
+  "length-counts-the-value": "Content-Length counts only the values in the content, not the names or the punctuation.",
+  "server-measures-the-length": "The sender cannot know Content-Length in advance; the server measures it.",
+  "request-is-binary": "An HTTP request is binary data, not lines of text, in every version of HTTP."
 }

@@ -143,7 +143,7 @@ For each module, in curriculum order:
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | done | [Gurudeep306/Nexora#368](https://github.com/Gurudeep306/Nexora/pull/368) |
 | [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | done | [Gurudeep306/Nexora#371](https://github.com/Gurudeep306/Nexora/pull/371) |
 | [P11](P11-project-map.md) | The Project map | P02, P06 | done | [Gurudeep306/Nexora#374](https://github.com/Gurudeep306/Nexora/pull/374) |
-| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | in progress: 02-01 published (owner approved 2026-12-11); 00-00 built (draft, with Module 0's lab and placement); next 02-02, 02-03, 00-01 (00-01 needs P29) | — |
+| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | in progress: 02-01 published (owner approved 2026-12-11); 02-02 published 2026-12-16 (Browser 1.3.0 with the raw action); 00-00 built (draft); next 02-03, then 00-01 (needs P29) | — |
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12, P42 | not started | — |
 | [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29, P11 | not started | — |
 | [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |
@@ -161,7 +161,7 @@ For each module, in curriculum order:
 | [P32](P32-module-14.md) | Module 14: build anything, from an idea to a running product | P26, P31 | not started | — |
 | [P27](P27-proof-together.md) | Teach it back, the Proof page, and Study together | P12 | not started | — |
 | [P28](P28-design-prototype.md) | Design prototype: the look, approved before it is built | — | done (approved 2026-12-09; student interviews and usability check wait for the owner) | [Gurudeep306/Nexora#346](https://github.com/Gurudeep306/Nexora/pull/346) |
-| [P29](P29-live-probes.md) | Live probes: your own connection | P05 | not started | — |
+| [P29](P29-live-probes.md) | Live probes: your own connection | P05 | done (the server step waits for the owner: `OWNER-REVIEW.md`) | [Gurudeep306/Nexora#413](https://github.com/Gurudeep306/Nexora/pull/413) |
 | [P30](P30-hub-and-presentation.md) | The hub, module pages, interview practice and the course on the site | P08, P28, P29 | not started | — |
 | [P31](P31-app-preview.md) | App preview and export | P04, P05 | done | [Gurudeep306/Nexora#357](https://github.com/Gurudeep306/Nexora/pull/357) |
 | [P33](P33-seeded-variants.md) | Seeded variants and the daily incident | P08, P12 | not started | — |

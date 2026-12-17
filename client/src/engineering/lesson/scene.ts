@@ -14,6 +14,9 @@
     play     'server' for a "Be the system" step: the learner answers the
              host's requests instead of its code (roles/, P40); the actions
              are then played one by one as the learner goes on
+    compose  true for "send your own" (lesson 02-02): under the stage, the
+             scene's first request in an editor; each Send adds a `raw`
+             action, the learner's text sent exactly as written
 
   A scene with no actions shows its views with nothing played yet.
 */
@@ -30,6 +33,7 @@ export interface SceneDef {
   host?: string
   entry?: string
   play?: 'server'
+  compose?: boolean
 }
 
 const base = (f: string) => f.split('/').pop()!
