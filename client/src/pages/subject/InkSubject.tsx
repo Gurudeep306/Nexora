@@ -1,0 +1,231 @@
+/*
+  The subject page under Nexora Ink (docs/redesign/03-learn.md §D; template
+  T2 Book): a subject as a book. The header (title, one line, the "⋯" menu),
+  the reading line with the one primary (Start or Continue), and the tabs
+  Lessons · Questions · Skills · Plan · Leaderboard, each at its own address
+  (?view=…; old names contents, board and ranks still open theirs). No chapter
+  web, rank seal or bloom above the tabs. A skill (/skill/<node>) is its own
+  page (InkSkill, §F). Members see the old page until the flip.
+*/
+import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { PageHeader } from '@/components/page/PageHeader'
+import { SubjectSkeleton } from './SubjectSkeleton'
+import { BookTemplate } from '@/components/page/templates'
+import { ErrorRow } from '@/components/page/ErrorRow'
+import { DropdownMenuItem } from '@/components/sc/dropdown-menu'
+import { ChapterFold, ChapterFoldSkeleton, IndexRow, ReadingLine, useRowKeys } from '@/components/learn-kit'
+import { useAgentPageContext } from '@/context/AgentContext'
+import { useVoiceAction } from '@/voice/actions/useVoiceAction'
+import { subjectHref } from '@/components/nexus/course'
+import { QuestionBank } from '@/gate/notes/QuestionBank'
+import { useBook } from './useBook'
+import { useSubject, useSubjectRoute, type SubjectData } from './useSubject'
+import { bookLine, lessonFacts, lessonState, nextLesson, tabFrom, tabSearch, tabsFor, TAB_LABEL, type BookChapter, type SubjectTab } from './subjectData'
+import { SkillsTab } from './SkillsTab'
+import { PlanTab } from './PlanTab'
+import { BoardTab } from './BoardTab'
+import './subject.css'
+
+const InkSkill = lazy(() => import('./InkSkill'))
+
+const TAB_KEY = (id: string) => `nx.subject.tab.${id}`
+function remembered(id: string): string | null {
+  try {
+    return localStorage.getItem(TAB_KEY(id))
+  } catch {
+    return null
+  }
+}
+
+export default function InkSubject() {
+  const { subject, node } = useSubjectRoute()
+  const data = useSubject(subject)
+  if (!subject) return <Navigate to="/courses" replace />
+  if (data.unknown) return <Navigate to="/courses" replace />
+  if (node)
+    return (
+      <Suspense fallback={<SubjectSkeleton />}>
+        <InkSkill subject={subject} node={node} data={data} />
+      </Suspense>
+    )
+  return <SubjectBook subject={subject} data={data} />
+}
+
+
+function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) {
+  const { nexus, cluster, isDsa, notesId } = data
+  const location = useLocation()
+  const navigate = useNavigate()
+  const hasBook = isDsa || !!notesId
+  const offered = { lessons: hasBook, questions: !!notesId }
+  const view = new URLSearchParams(location.search).get('view')
+  const tab = tabFrom(view, offered, remembered(subject))
+  const book = useBook(isDsa, notesId)
+  const line = useMemo(() => bookLine(book.chapters), [book.chapters])
+  const panel = useRef<HTMLDivElement>(null)
+
+  // Remember the tab the member chose (an address with ?view=); used only when the address has none.
+  useEffect(() => {
+    if (!view || !data.notesKnown) return
+    try {
+      localStorage.setItem(TAB_KEY(subject), tab)
+    } catch {
+      /* private mode */
+    }
+  }, [subject, tab, view, data.notesKnown])
+
+  // A deep link to a tab shows it: the tab panel in view and focused (D0).
+  const deep = useRef(!!view)
+  useEffect(() => {
+    const el = panel.current
+    if (!deep.current || !nexus || !el) return
+    deep.current = false
+    el.focus({ preventScroll: true })
+    // Bring the tab bar up under the top bar, the header's last row still on screen.
+    const head = document.querySelector<HTMLElement>('.sj [data-ui="page-header"]')
+    const bottom = head ? head.getBoundingClientRect().bottom + window.scrollY : el.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: Math.max(0, bottom - 112) })
+  }, [nexus, data.notesKnown])
+
+  const name = nexus?.subject?.name ?? cluster?.name ?? ''
+  const nodes = useMemo(() => nexus?.nodes ?? [], [nexus])
+  const skills = useMemo(() => {
+    const mastered = nodes.filter((n) => n.completed).length
+    const next = nodes.find((n) => n.unlocked && !n.completed && n.progress > 0) ?? nodes.find((n) => !n.completed) ?? null
+    return { mastered, total: nodes.length, next }
+  }, [nodes])
+
+  const go = (t: SubjectTab) => navigate({ search: tabSearch(t, location.search, offered) }, { replace: true })
+  useVoiceAction({ id: 'subject.lessons', title: 'Open the lessons', group: 'Subject', say: { en: ['open the lessons', 'show the lessons'], hi: ['लेसन खोलो'] }, risk: 'safe', run: () => go('lessons') })
+  useVoiceAction({ id: 'subject.skills', title: 'Open the skills', group: 'Subject', say: { en: ['open the skills', 'show the skills'], hi: ['स्किल्स खोलो'] }, risk: 'safe', run: () => go('skills') })
+
+  useAgentPageContext({
+    label: name || 'Subject',
+    visibleText: nexus ? `Subject page: ${name}. ${line.total ? `${line.done} of ${line.total} lessons done.` : ''} ${skills.mastered} of ${skills.total} skills mastered.` : undefined,
+  })
+
+  // Wait for the notes list before drawing the tabs, so a subject never opens on the wrong one.
+  if (!nexus || !data.notesKnown) {
+    if (data.error) {
+      return (
+        <div className="tpl tpl-book sj">
+          <ErrorRow message={`Couldn't load this subject. ${data.error}`} onRetry={data.refetch} />
+        </div>
+      )
+    }
+    return <SubjectSkeleton />
+  }
+
+  const tabs = tabsFor(offered).map((t) => ({ label: TAB_LABEL[t], to: tabSearch(t, location.search, offered) || location.pathname, current: t === tab }))
+  const description = nexus.subject?.description ?? ''
+  const firstLine = description.split(/(?<=\.)\s/)[0] ?? ''
+  const hasPyq = !!cluster?.gate?.pyq
+  const subjRef = { id: subject, engine: isDsa ? ('dsa' as const) : null }
+
+  // The reading line: lessons when the subject has them, else skills (D0 states).
+  const reading = hasBook ? (
+    book.loading ? (
+      <ReadingLine done={0} total={0} loading />
+    ) : (
+      <ReadingLine
+        done={line.done}
+        total={line.total}
+        next={line.next}
+        nextMinutes={line.nextMinutes}
+        hours={line.hours}
+        to={line.to}
+        signedOut={!data.signedIn}
+        finishedExtra={notesId ? 'Review your answers in the Questions tab' : undefined}
+      />
+    )
+  ) : (
+    <ReadingLine
+      done={skills.mastered}
+      total={skills.total}
+      unit="skills"
+      next={skills.next?.name}
+      to={skills.next ? subjectHref(subjRef, skills.next.id) : undefined}
+      signedOut={!data.signedIn}
+    />
+  )
+
+  const menu = (
+    <>
+      {notesId && <DropdownMenuItem onClick={() => go('questions')}>Search questions</DropdownMenuItem>}
+      {hasPyq && <DropdownMenuItem onClick={() => navigate(`/gate/practice?subject=${encodeURIComponent(cluster!.gate!.pyq!)}`)}>Past GATE questions</DropdownMenuItem>}
+      {isDsa && <DropdownMenuItem onClick={() => navigate('/problems')}>Practice problems</DropdownMenuItem>}
+      <DropdownMenuItem onClick={() => navigate('/courses?view=map')}>Show map</DropdownMenuItem>
+      <DropdownMenuItem onClick={() => go('plan')}>Today's plan</DropdownMenuItem>
+    </>
+  )
+
+  return (
+    <BookTemplate
+      className="sj"
+      header={
+        <>
+          <PageHeader title={name} fact={firstLine || undefined} menu={menu} tabs={tabs} />
+          {reading}
+        </>
+      }
+    >
+      <div ref={panel} tabIndex={-1} className="sj-panel" role="region" aria-label={TAB_LABEL[tab]}>
+        <h2 className="sr-only">{TAB_LABEL[tab]}</h2>
+        {tab === 'lessons' ? (
+          <LessonsTab subject={subject} chapters={book.chapters} loading={book.loading} error={book.error} retry={book.retry} />
+        ) : tab === 'questions' && notesId ? (
+          <div className="sj-bank">
+            <QuestionBank subject={notesId} />
+          </div>
+        ) : tab === 'skills' ? (
+          <SkillsTab subject={subject} subjRef={subjRef} nodes={nodes} zones={nexus.zones} gate={cluster?.gate?.syllabus ? new Set((cluster.nodes ?? []).filter((n) => n.g).map((n) => n.id)) : null} />
+        ) : tab === 'plan' ? (
+          <PlanTab subject={subject} name={name} subjRef={subjRef} nodes={nodes} insights={data.insights} examDate={data.examDate} signedIn={data.signedIn} />
+        ) : (
+          <BoardTab subject={subject} />
+        )}
+      </div>
+    </BookTemplate>
+  )
+}
+
+/** D1: the numbered contents, one fold per chapter; DSA and notes look the same. */
+function LessonsTab({ subject, chapters, loading, error, retry }: { subject: string; chapters: BookChapter[]; loading: boolean; error: string | null; retry: () => void }) {
+  const list = useRef<HTMLDivElement>(null)
+  useRowKeys(list)
+  const next = nextLesson(chapters)
+  if (error) return <ErrorRow message="Couldn't load the lessons." onRetry={retry} />
+  if (loading) return <ChapterFoldSkeleton />
+  return (
+    <div ref={list} className="sj-book">
+      {chapters.map((c) => {
+        const open = c.lessons.filter((l) => l.href)
+        const done = open.filter((l) => l.done).length
+        const current = !!next && c.lessons.some((l) => l.id === next.id)
+        return (
+          <ChapterFold key={c.id} subject={`subject:${subject}`} id={c.id} n={String(c.n)} title={c.title} done={done} total={open.length} current={current} writing={!open.length}>
+            <ol className="lk-index">
+              {c.lessons.map((l, i) => {
+                const state = lessonState(l, next)
+                return (
+                  <IndexRow
+                    key={l.id}
+                    n={`${c.n}.${i + 1}`}
+                    title={l.title}
+                    to={l.href ?? undefined}
+                    muted={!l.href}
+                    facts={lessonFacts(l)}
+                    state={state}
+                    stateFact={l.pages && l.read ? `${l.read} of ${l.pages} pages read` : undefined}
+                  />
+                )
+              })}
+            </ol>
+          </ChapterFold>
+        )
+      })}
+    </div>
+  )
+}
+

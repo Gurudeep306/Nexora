@@ -19,9 +19,12 @@ import type { Block } from '../types'
 import { useTopic } from './useTopic'
 import { useDomOutline, useScrollSpy } from '@/components/reader/outlineSpy'
 import { useAuth } from '@/context/AuthContext'
+import { useInk } from '@/lib/ink'
 
 const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => ({ default: m.ExplainVideos })))
 const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) => ({ default: m.SectionExplain })))
+// Nexora Ink: the same lesson through the one reader frame (03-learn §E), in its own chunk.
+const InkTopicReader = lazy(() => import('./InkTopicReader'))
 
 /**
  * A topic, read page by page: a sidebar of pages (with what you have read),
@@ -31,6 +34,7 @@ const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) =>
 export default function TopicPage() {
   const { topic: topicId, page: pageId } = useParams()
   const { user } = useAuth()
+  const ink = useInk()
   const { entry, topic, error } = useTopic(topicId)
   const { items } = useProgress()
   const end = useRef<HTMLDivElement>(null)
@@ -80,6 +84,12 @@ export default function TopicPage() {
   if (!entry.load) return <BeingWritten title={entry.title} blurb={entry.blurb} back={base} />
   if (error) return <ErrorState message={error} />
   if (!topic || !page) return <LoadingBlock rows={8} />
+  if (ink)
+    return (
+      <Suspense fallback={<LoadingBlock rows={8} />}>
+        <InkTopicReader key={topic.id} topic={topic} pageIndex={pageIndex} />
+      </Suspense>
+    )
 
   const read = topic.pages.filter((p) => isDone(items[pageKey(topic.id, p.id)])).length
   const prev = topic.pages[pageIndex - 1]

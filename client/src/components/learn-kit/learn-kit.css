@@ -194,3 +194,8 @@
 /* A whole row with a preview is not an inline link: keep the kit's hover-card underline off it. */
 :root[data-ui='ink'] a.lk-row-link[data-slot='hover-card-trigger'] { color: var(--text); text-decoration: none; }
 :root[data-ui='ink'] a.lk-row-link[data-slot='hover-card-trigger']:hover .lk-row-title { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───── D3 LevelMeter ───── */
+:root[data-ui='ink'] .lk-meter { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; }
+:root[data-ui='ink'] .lk-meter-seg { inline-size: 12px; block-size: 6px; border: 1px solid transparent; border-radius: 1px; background-color: var(--hair); }
+:root[data-ui='ink'] .lk-meter-seg[data-on] { background-color: var(--text); }

@@ -1,5 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '@/lib/api'
+import { useInk } from '@/lib/ink'
+import { useAuth } from '@/context/AuthContext'
+import { gateApi, type PaperAttempt } from './api'
+import { fromServerState, toServerState, type Saved } from './cbt/cbtCore'
 import { agentTask } from '@/lib/agent'
 import { useAgentPageContext } from '@/context/AgentContext'
 import { Icon } from '@/components/icon/Icon'
@@ -12,7 +16,44 @@ import { paperLabel, type GateQuestion, type GatePaper } from './types'
  * (cbt/CbtConsole). The server sends the paper without answers; it grades
  * via /api/gate/evaluate (which also records the attempts — nothing is
  * recorded from here) and the AI report follows.
+ *
+ * Under Nexora Ink a signed-in member's attempt lives on the server (04
+ * §3.5.9): it starts or resumes there with a fixed end, the console's state
+ * (with every saved change) is mirrored as it goes, and the submit grades it
+ * once from that state. The browser copy stays as a second safety net.
  */
+
+/** Sends the newest state, one request at a time; a failed send is retried with the newest state. */
+function useMirrorQueue(attemptId: string | null) {
+  const pending = useRef<Saved | null>(null)
+  const busy = useRef(false)
+  const retry = useRef<number | undefined>(undefined)
+  const flush = useCallback(async () => {
+    if (!attemptId || busy.current || !pending.current) return
+    const state = pending.current
+    pending.current = null
+    busy.current = true
+    try {
+      await gateApi.mirrorPaper(attemptId, toServerState(state))
+    } catch {
+      // Keep the newest state; try again shortly (offline, a slow network). The browser copy is safe meanwhile.
+      pending.current ??= state
+      window.clearTimeout(retry.current)
+      retry.current = window.setTimeout(() => void flush(), 5000)
+    } finally {
+      busy.current = false
+    }
+    if (pending.current && retry.current === undefined) void flush()
+  }, [attemptId])
+  useEffect(() => () => window.clearTimeout(retry.current), [])
+  return useCallback(
+    (state: Saved) => {
+      pending.current = state
+      void flush()
+    },
+    [flush],
+  )
+}
 
 export type { QuestionStatus } from './cbt/CbtConsole'
 
@@ -34,6 +75,24 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
   const [attempt, setAttempt] = useState(0)
   const [evalResult, setEvalResult] = useState<ExamEvaluation | null>(null)
   const [aiAnalysis, setAiAnalysis] = useState<AiDiagnostic | null>(null)
+  const ink = useInk()
+  const { user } = useAuth()
+  const onServer = ink && !!user
+  // The server attempt: undefined while starting, null when the server can't keep one (the browser copy runs alone).
+  const [server, setServer] = useState<PaperAttempt | null | undefined>(onServer ? undefined : null)
+  const mirror = useMirrorQueue(server?.id ?? null)
+
+  useEffect(() => {
+    if (!onServer) return
+    let live = true
+    gateApi
+      .startPaper(paperId)
+      .then((r) => live && setServer(r.attempt))
+      .catch(() => live && setServer(null))
+    return () => {
+      live = false
+    }
+  }, [onServer, paperId, attempt])
 
   useEffect(() => {
     let unmounted = false
@@ -56,8 +115,15 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
 
   useAgentPageContext(evalResult ? { examReview: true, title: `${data?.paper.exam ?? 'GATE'} ${data?.paper.year ?? ''} mock — results` } : null)
 
-  const submit = async (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>) => {
-    const evalRes = await api.post<ExamEvaluation>('/api/gate/evaluate', { paperId, responses, timeSpent })
+  const submit = async (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>, full: Saved) => {
+    let evalRes: ExamEvaluation
+    if (server) {
+      // Graded once on the server; a retried submit with the same key returns the first result.
+      const key = `submit:${server.id}`
+      const r = await gateApi.submitPaper(server.id, key, toServerState(full))
+      if (!r.attempt.result) throw new Error('The attempt was saved, but its result is not ready. Try again.')
+      evalRes = r.attempt.result as unknown as ExamEvaluation
+    } else evalRes = await api.post<ExamEvaluation>('/api/gate/evaluate', { paperId, responses, timeSpent })
     setEvalResult(evalRes)
     try {
       const diagRes = await api.post<{ ok: true; analysis: AiDiagnostic }>('/api/gate/ai-analysis', { evalResult: evalRes })
@@ -90,7 +156,7 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
   const core = data?.sections.find((s) => s.id !== 'ga')?.id ?? 'subject'
   const sectionOf = useCallback((q: GateQuestion) => (q.section === 'ga' ? ga : core), [ga, core])
 
-  if (loading) {
+  if (loading || server === undefined) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3">
         <div className="size-8 animate-spin rounded-full border-2 border-accent-brand border-t-transparent" />
@@ -140,6 +206,14 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
       durationMinutes={data.durationMinutes || 180}
       totalMarks={data.totalMarks}
       storageKey={storeKey(paperId)}
+      {...(server
+        ? {
+            // The server's clock fixes the end; the device's clock is corrected by the difference.
+            deadline: server.endsAt + (Date.now() - server.now),
+            resumeFrom: fromServerState(server.state, (server.endsAt - server.now) / 1000),
+            onMirror: mirror,
+          }
+        : {})}
       onExit={onExit}
       exitLabel="Back to papers"
       onSubmit={submit}

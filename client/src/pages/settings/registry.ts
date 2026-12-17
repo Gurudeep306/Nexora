@@ -10,6 +10,7 @@ export type SettingsPageId =
   | 'privacy'
   | 'appearance'
   | 'learning'
+  | 'editor'
   | 'voice'
   | 'judges'
   | 'desktop'
@@ -29,9 +30,10 @@ export const SETTINGS_PAGES: SettingsPageDef[] = [
   { id: 'notifications', title: 'Notifications', line: 'Choose what reaches you, and when.', group: 'Account' },
   { id: 'privacy', title: 'Privacy', line: 'Who sees you, and who can reach you.', group: 'Account' },
   { id: 'appearance', title: 'Appearance', line: 'Light or dark, text size, reading font, motion and links.', group: 'App' },
-  { id: 'learning', title: 'Learning and editor', line: 'Your daily goal, the code editor and sounds.', group: 'App' },
+  { id: 'learning', title: 'Learning', line: 'Your daily goal, your GATE paper and keyboard shortcuts.', group: 'App' },
+  { id: 'editor', title: 'Editor', line: 'How the code editor looks and behaves.', group: 'App' },
   { id: 'voice', title: 'Voice and Guru', line: 'The voice that reads to you, and Guru on this device.', group: 'App' },
-  { id: 'judges', title: 'Judge accounts', line: 'Your Codeforces, CodeChef, AtCoder, LeetCode and SPOJ accounts.', group: 'App' },
+  { id: 'judges', title: 'Judge accounts', line: 'Link your accounts on other judges and bring in what you solved.', group: 'App' },
   { id: 'desktop', title: 'Desktop app', line: 'NexoraGuru for Mac and Windows.', group: 'App' },
   { id: 'data', title: 'Your data', line: 'Download what you have done, and sync your solves.', group: 'Data' },
   { id: 'danger', title: 'Danger zone', line: 'Reset your progress or delete your account.', group: 'Data' },
@@ -48,7 +50,9 @@ export interface SettingsRow {
 
 export const SETTINGS_ROWS: SettingsRow[] = [
   { id: 'picture', page: 'profile', title: 'Picture', keywords: ['avatar', 'photo', 'image'] },
-  { id: 'about', page: 'profile', title: 'Name and bio', keywords: ['display name', 'bio', 'username', 'email', 'profile'] },
+  { id: 'about', page: 'profile', title: 'Name, bio and links', keywords: ['display name', 'name', 'bio', 'links', 'website', 'profile'] },
+  { id: 'account', page: 'profile', title: 'Username', keywords: ['username', 'handle', 'rename', 'change username'] },
+  { id: 'email', page: 'profile', title: 'Email', keywords: ['email', 'mail', 'address'] },
   { id: 'password', page: 'security', title: 'Password', keywords: ['change password', 'set password'] },
   { id: 'passkeys', page: 'security', title: 'Passkeys', keywords: ['passkey', 'fingerprint', 'face', 'touch id', 'windows hello'] },
   { id: 'connected', page: 'security', title: 'Connected sign-in', keywords: ['google', 'github', 'connect', 'disconnect', 'oauth'] },
@@ -67,12 +71,16 @@ export const SETTINGS_ROWS: SettingsRow[] = [
   { id: 'read-font', page: 'appearance', title: 'Reading font', keywords: ['font', 'reading font', 'serif', 'newsreader', 'inter', 'book'] },
   { id: 'motion', page: 'appearance', title: 'Reduce motion', keywords: ['animation', 'motion', 'reduce motion', 'still'] },
   { id: 'underline', page: 'appearance', title: 'Underline links', keywords: ['links', 'underline', 'accessibility'] },
-  { id: 'editor', page: 'learning', title: 'Code editor', keywords: ['font size', 'tab size', 'word wrap', 'minimap', 'brackets', 'time limit'] },
-  { id: 'goal', page: 'learning', title: 'Daily goal', keywords: ['daily goal', 'goal', 'target'] },
-  { id: 'app', page: 'learning', title: 'Sounds and popups', keywords: ['sound', 'xp popups', 'auto-submit', 'compact sidebar'] },
+  { id: 'goal', page: 'learning', title: 'Daily goal', keywords: ['daily goal', 'goal', 'target', 'problems a day'] },
+  { id: 'gate-paper', page: 'learning', title: 'GATE paper', keywords: ['gate', 'cse', 'da', 'paper', 'exam'] },
+  { id: 'single-keys', page: 'learning', title: 'Single-key shortcuts', keywords: ['keyboard', 'shortcuts', 'keys', 'hotkeys'] },
+  { id: 'font-size', page: 'editor', title: 'Code font size', keywords: ['editor', 'code font size', 'font size', 'code size'] },
+  { id: 'tab-size', page: 'editor', title: 'Tab size', keywords: ['tab', 'indent', 'spaces'] },
+  { id: 'word-wrap', page: 'editor', title: 'Word wrap', keywords: ['wrap', 'long lines'] },
+  { id: 'minimap', page: 'editor', title: 'Minimap', keywords: ['minimap', 'map'] },
+  { id: 'brackets', page: 'editor', title: 'Bracket colours', keywords: ['brackets', 'bracket colors', 'pairs'] },
   { id: 'voice', page: 'voice', title: 'Voice', keywords: ['voice', 'read aloud', 'kokoro', 'speech'] },
   { id: 'judges', page: 'judges', title: 'Linked judges', keywords: ['codeforces', 'codechef', 'atcoder', 'leetcode', 'spoj', 'handle', 'platforms'] },
-  { id: 'handles', page: 'judges', title: 'Handles and languages', keywords: ['handles', 'languages', 'solver'] },
   { id: 'app-download', page: 'desktop', title: 'Get the app', keywords: ['mac', 'windows', 'download', 'desktop'] },
   { id: 'download', page: 'data', title: 'Download my data', keywords: ['export', 'download', 'json'] },
   { id: 'sync', page: 'data', title: 'Sync solved problems', keywords: ['sync', 'solved', 'import'] },

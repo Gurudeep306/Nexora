@@ -25,6 +25,11 @@ import { useCourseTree } from '@/components/courses/tree'
 import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { cachedState, cachedStructure, fetchNexusPath, loadWeb, mergeWeb, nexusPathKey } from '@/components/nexus/data'
 import type { CrossLink, NexusNode, NexusWebStructure } from '@/components/nexus/types'
+import { useInk } from '@/lib/ink'
+import { SubjectSkeleton as InkSubjectSkeleton } from './subject/SubjectSkeleton'
+
+// Nexora Ink (03 §D, §F): the new subject and skill pages, loaded only when the switch is on.
+const InkSubject = lazy(() => import('./subject/InkSubject'))
 
 /*
  * A subject's one page — its course tree: /learn/<id> (/learn/dsa for DSA).
@@ -53,6 +58,17 @@ type Tab = 'lessons' | 'questions' | 'contents' | 'tree' | 'plan' | 'board'
 const VIEWS: Tab[] = ['lessons', 'questions', 'contents', 'tree', 'plan', 'board']
 
 export default function SubjectPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={<InkSubjectSkeleton />}>
+        <InkSubject />
+      </Suspense>
+    )
+  return <ClassicSubject />
+}
+
+function ClassicSubject() {
   const { subject, node: nodeParam } = useSubjectRoute()
   const reduce = useReducedMotion()
   const location = useLocation()

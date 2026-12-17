@@ -72,6 +72,17 @@ test('a report is stored once per reference, counted, with no query string and o
   assert.ok(!Object.keys(r[0]).some((k) => /user|name|ip/i.test(k)), 'no username or IP column');
 });
 
+test('a broken link reported from the 404 is kept as kind "link"', async () => {
+  const report = { ref: 'NG-LINK01', route: '/coursez/os?from=x', message: 'Broken link from /hub', kind: 'link' };
+  assert.equal((await send(report)).status, 204);
+  const r = rows().find((x) => x.ref === 'NG-LINK01');
+  assert.equal(r.kind, 'link');
+  assert.equal(r.route, '/coursez/os', 'the missing address, without its query');
+  assert.equal(r.message, 'Broken link from /hub');
+  assert.equal((await send({ ...report, ref: 'NG-LINK02', kind: 'other' })).status, 204);
+  assert.equal(rows().find((x) => x.ref === 'NG-LINK02').kind, 'page', 'an unknown kind is stored as a page error');
+});
+
 test('bad reports are refused and long ones cut', async () => {
   assert.equal((await send({ ref: 'nope', route: '/x', message: 'm' })).status, 400, 'reference format');
   assert.equal((await send({ ref: 'NG-ZZZZ99', route: 'https://evil.example/', message: 'm' })).status, 400, 'a site path only');

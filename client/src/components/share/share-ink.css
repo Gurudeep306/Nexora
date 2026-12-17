@@ -1,0 +1,35 @@
+/*
+  The share sheet under Nexora Ink (docs/redesign/05 §11). Targets are 48 px
+  tiles in ink with the label under; the QR stays black on white in both
+  modes so a camera can read it.
+*/
+:root[data-ui='ink'] .shi { display: grid; gap: var(--s4); min-inline-size: 0; }
+:root[data-ui='ink'] .shi-what { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .shi-what-icon { display: inline-grid; flex: none; place-items: center; inline-size: 40px; block-size: 40px; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text-2); }
+:root[data-ui='ink'] .shi-what-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .shi-what-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .shi-what-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .shi-link { display: flex; align-items: center; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .shi-link input,
+:root[data-ui='ink'] .shi-msg input {
+  flex: 1; min-inline-size: 0; block-size: 36px; padding: 0 var(--s3); border: 0; border-radius: var(--r-sm);
+  background-color: var(--surface-2); color: var(--text); font: var(--w-regular) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .shi-link input { color: var(--text-2); }
+:root[data-ui='ink'] .shi-link input:focus-visible,
+:root[data-ui='ink'] .shi-msg input:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: 0; }
+:root[data-ui='ink'] .shi-targets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+:root[data-ui='ink'] .shi-target {
+  display: grid; justify-items: center; gap: 6px; padding: var(--s1) 0; border: 0; border-radius: var(--r-sm); background: none;
+  color: var(--text-2); text-decoration: none; cursor: pointer; font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui);
+}
+:root[data-ui='ink'] .shi-tile { display: inline-grid; place-items: center; inline-size: 48px; block-size: 48px; border-radius: 8px; background-color: var(--surface-2); color: var(--text); }
+:root[data-ui='ink'] .shi-target:hover .shi-tile { background-color: var(--surface-3); }
+:root[data-ui='ink'] .shi-target:hover { color: var(--text); }
+:root[data-ui='ink'] .shi-target[aria-pressed='true'] .shi-tile { background-color: var(--primary); color: var(--on-primary); }
+:root[data-ui='ink'] .shi-target:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] .shi-msg { display: grid; gap: var(--s1); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .shi-qr { display: grid; justify-items: center; gap: var(--s2); margin: 0; }
+:root[data-ui='ink'] .shi-qr-code { display: block; inline-size: 200px; block-size: 200px; padding: 0; border-radius: var(--r-sm); background-color: #fff; }
+:root[data-ui='ink'] .shi-qr-code svg { display: block; inline-size: 100%; block-size: 100%; }
+:root[data-ui='ink'] .shi-qr figcaption { color: var(--text); text-align: center; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }

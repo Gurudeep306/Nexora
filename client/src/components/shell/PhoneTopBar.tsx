@@ -51,8 +51,10 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
         )}
         <InboxBell touch />
         {user && (
-          <button ref={youRef} type="button" className="tb-icon tb-touch" onClick={onOpenYou} aria-label="You: account and more" aria-haspopup="dialog">
+          // Named by its hidden text, not aria-label: the monogram's initials are a picture of the person, not a label (WCAG 2.5.3).
+          <button ref={youRef} type="button" className="tb-icon tb-touch" onClick={onOpenYou} aria-haspopup="dialog">
             <PersonAvatar name={name} src={typeof user.avatar_url === 'string' ? user.avatar_url : null} id={user.id ?? user.username} size="sm" decorative />
+            <span className="sr-only">You: account and more</span>
           </button>
         )}
       </div>
