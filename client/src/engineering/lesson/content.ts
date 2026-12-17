@@ -1,7 +1,7 @@
 /*
   A course's content as the lesson page reads it (CONTRACTS.md C6): each
-  lesson's lesson.json, its language files, its code, its scenes and its
-  deeper.ts, plus each module's placement check.
+  lesson's lesson.json, its language files, its code, its scenes, its
+  deeper.ts and its variants.ts, plus each module's placement check.
 
   A source is built from Vite's import.meta.glob maps (lesson/source.ts for
   the real course, the staff preview for the fixture lesson), so lessons are
@@ -11,6 +11,7 @@ import { parseBlocks } from './blocks.ts'
 import type { Lesson, Placement } from './rules.ts'
 import type { RunChecks } from './deeper.ts'
 import type { SceneDef } from './scene.ts'
+import type { VariantModule } from '../variants/variants.ts'
 
 type Lazy<T> = () => Promise<T>
 
@@ -26,6 +27,8 @@ export interface ContentGlobs {
   scenes: Record<string, Lazy<Record<string, unknown>>>
   /** <module>/<lesson>/deeper.ts */
   deeper: Record<string, Lazy<RunChecks>>
+  /** <module>/<lesson>/variants.ts: the check's seeded variants (VALUE.md V2) */
+  variants: Record<string, Lazy<VariantModule>>
   /** <module>/placement/placement.json, eager */
   placements: Record<string, Placement>
   /** <module>/placement/<lang>.md, raw text */
@@ -42,6 +45,8 @@ export interface LessonBundle {
   files: Record<string, string>
   scenes: Record<string, SceneDef>
   deeper?: RunChecks
+  /** the lesson's variants.ts, when its check has seeded variants */
+  variants?: VariantModule
 }
 
 export interface PlacementBundle {
@@ -103,6 +108,7 @@ export function courseSource(g: ContentGlobs): CourseSource {
       )
       const scenesMod = g.scenes[`${base}scenes.ts`]
       const deeperMod = g.deeper[`${base}deeper.ts`]
+      const variantsMod = g.variants[`${base}variants.ts`]
       return {
         lesson,
         lang: t?.lang ?? 'en',
@@ -110,6 +116,7 @@ export function courseSource(g: ContentGlobs): CourseSource {
         files,
         scenes: scenesMod ? scenesOf(await scenesMod()) : {},
         deeper: deeperMod ? await deeperMod() : undefined,
+        variants: variantsMod ? await variantsMod() : undefined,
       }
     },
     async titles(module, lang) {

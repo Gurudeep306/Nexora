@@ -10,6 +10,7 @@ const { getSettings, privateModeActive } = require("../authz/site-settings");
 const { banPayload } = require("../authz/access");
 const { createResetToken, findResetToken, consumeResetToken, SELF_TTL } = require("../password-reset");
 const { passwordProblem } = require("../pwned");
+const { notHiddenSql } = require("../members/hidden");
 const { finishSignIn, signInRefusal } = require("../auth-signin");
 const throttle = require("../login-throttle");
 const { emailConfigured, sendEmail, resetEmail } = require("../email");
@@ -256,10 +257,8 @@ function createAuthRouter(deps) {
         if (problem) return res.status(400).json({ ok: false, error: problem });
       }
       if (oauth) {
-        const linked = await get("SELECT username FROM users WHERE auth_provider=? AND provider_id=?", [
-          oauth.provider,
-          String(oauth.providerId),
-        ]);
+        // Its first provider or one connected later (src/identities.js).
+        const linked = await require("../identities").findLinked(oauth.provider, oauth.providerId);
         if (linked) {
           return res.status(409).json({ ok: false, error: `This ${oauth.provider} account is already linked to @${linked.username}` });
         }
@@ -626,10 +625,12 @@ function createAuthRouter(deps) {
       const q = (req.query.q || "").trim();
       if (!q || q.length < 2) return res.json({ ok: true, users: [] });
       const users = await all(
-        "SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users WHERE username LIKE ? OR display_name LIKE ? LIMIT 20",
+        // The deleted-member placeholder is not a person and is never found (src/members/hidden.js).
+        `SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users
+         WHERE (username LIKE ? OR display_name LIKE ?) AND ${notHiddenSql("username")} LIMIT 20`,
         [`%${q}%`, `%${q}%`],
       );
-      res.json({ ok: true, users });
+      res.json({ ok: true, users: await require("../member-privacy").scrubPresence(users, getSessionUser(req)?.username || null) });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }

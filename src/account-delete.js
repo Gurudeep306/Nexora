@@ -32,6 +32,7 @@ const USER_COLUMNS = new Set([
   "host",
   "reporter",
   "inviter",
+  "author", // social_less: someone chose "show fewer" from this member
 ]);
 
 /** Public content others read and reply to: kept, under the deleted-member name. */
