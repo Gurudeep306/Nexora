@@ -13,9 +13,13 @@ const laneSchema = require('../src/schema/lane-c1');
 const { storeOfSql } = require('../src/db-stores');
 const { freePort } = require('./helpers/free-port');
 
-async function setup() {
+async function setup({ storeMs = 0 } = {}) {
   const db = new DatabaseSync(':memory:');
-  const run = async (sql, params = []) => db.prepare(sql).run(...params);
+  // storeMs: a slow store (a busy database), to test the moment after an answer is sent and before it is kept.
+  const run = async (sql, params = []) => {
+    if (storeMs && /^INSERT/i.test(sql)) await new Promise((r) => setTimeout(r, storeMs));
+    return db.prepare(sql).run(...params);
+  };
   const get = async (sql, params = []) => db.prepare(sql).get(...params);
   await laneSchema({ runBatch: async (stmts) => stmts.forEach(([sql, p]) => db.prepare(sql).run(...(p || []))) });
   let clock = 1_000_000;
@@ -135,6 +139,21 @@ test('the same key while the first is still running gets 409', async () => {
     assert.equal(a.status, 200);
     assert.equal(b.status, 409);
     assert.equal(s.count(), 1);
+  } finally {
+    await s.close();
+  }
+});
+
+test('the same key right after the answer, while it is being kept, is replayed (not a false 409)', async () => {
+  const s = await setup({ storeMs: 300 });
+  try {
+    const a = await s.call('POST', '/api/notes', { key: 'race-key-01', body: { text: 'x' } });
+    // The first answer is out; its record is still being written.
+    const b = await s.call('POST', '/api/notes', { key: 'race-key-01', body: { text: 'y' } });
+    assert.equal(a.status, 201);
+    assert.equal(b.status, 201, 'waits for the record, then replays it');
+    assert.equal(b.headers.get('idempotent-replayed'), 'true');
+    assert.equal(s.count(), 1, 'the write ran once');
   } finally {
     await s.close();
   }
