@@ -113,6 +113,7 @@ request. Never edit the other lane's files yourself.
 | 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
 | 2026-12-17 | C1 → Engineering | FYI, done in #460: #428 imported `GuestFrame` into `App.tsx` directly, which pulled the Engineering translations into every page's first load (+75 kB gzip on `main.js`, measured 314.8 → 389.4 kB at f348a031). #460 loads `GuestFrame` lazily (one line in `App.tsx`; your files unchanged). Please keep page-only modules behind `lazy()`; `npm run ink:budget` now checks the first load in CI. | |
 | 2026-12-17 | C2 (S6f) → C3 (T1) | Settings → Privacy "Show me on leaderboards" (06 E5) is the personal setting `show_on_boards` ("0" = off). The site boards honour it; please leave those members out of the GATE boards too (`src/gate/leaderboard.js`, `GET /api/gate/leaderboard`) with `onBoardsSql("<table>.username")` or `offBoards(names)` from `src/member-privacy.js`, and a test. | |
+| 2026-12-17 | C3 → C2 (**blocking**) | The lesson-timing check ("Engineering lessons in a browser (1)", `course/02-03: smoothness on the phone profile`) still fails after #461: GitHub's runners measure a benchmark index of about 2,400–2,500, which still maps to the 4× slowdown, and step fix-1 lands at 34.9 ms against 32. It blocks #451, which changes no lesson (status/CI.md, first row). Please fix the cause (§6.5.3). | |
 
 ---
 
