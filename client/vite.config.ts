@@ -7,6 +7,7 @@ import { LOOK_TABLES, sanitizeLookWith } from './src/theme/look.ts'
 import { PALETTES } from './src/theme/palettes.ts'
 import { oklchToHex } from './src/theme/color.ts'
 import { buildThemeCss } from './src/theme/themeCss.ts'
+import { INK } from './src/theme/ink.ts'
 import { pagesHeaders, pagesRedirects } from './pages-files.ts'
 
 const THEME_CSS = 'virtual:nexora-theme.css'
@@ -34,7 +35,8 @@ function themeLayer(): Plugin {
       html
         .replace('/*__LOOK_TABLES__*/{}', JSON.stringify(LOOK_TABLES))
         .replace('/*__PALETTE_MODES__*/{}', JSON.stringify(modes))
-        .replace('/*__SANITIZE_LOOK__*/null', `(${sanitizeLookWith.toString()})`),
+        .replace('/*__SANITIZE_LOOK__*/null', `(${sanitizeLookWith.toString()})`)
+        .replace('/*__INK_BG__*/{}', JSON.stringify({ dark: INK.dark.bg, light: INK.light.bg })),
   }
 }
 
