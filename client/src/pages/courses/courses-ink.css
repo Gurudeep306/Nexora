@@ -1,0 +1,71 @@
+/* Courses under Nexora Ink (docs/redesign/03-learn.md §C1, §C3–§C5): the
+   page's groups, filters, the Ranks table and the guided path page. Tokens
+   only; rows come from the learn kit, the subject index from
+   components/courses/course-index.css. */
+
+:root[data-ui='ink'] .cx-finder { inline-size: min(18rem, 100%); }
+:root[data-ui='ink'] .cx-index { display: flex; flex-direction: column; gap: var(--s8); }
+:root[data-ui='ink'] .cx-group { display: flex; flex-direction: column; gap: var(--s2); }
+:root[data-ui='ink'] .cx-h2 { margin: 0; font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .cx-subjects-head { display: flex; justify-content: flex-start; margin-block-end: calc(var(--s4) * -1); }
+:root[data-ui='ink'] .cx-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-end: var(--s5); }
+:root[data-ui='ink'] .cx-filters [data-slot='native-select-wrapper'] { inline-size: min(16rem, 100%); }
+:root[data-ui='ink'] .cx-empty,
+:root[data-ui='ink'] .cx-saved { margin: 0; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .cx-saved { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); color: var(--text-3); }
+:root[data-ui='ink'] .cx-tut { display: flex; flex-direction: column; }
+:root[data-ui='ink'] .cx-tut .cx-group + .cx-group { margin-block-start: var(--s8); }
+:root[data-ui='ink'] .cx-map { min-block-size: 520px; }
+
+/* ── Ranks (§C3) ── */
+:root[data-ui='ink'] .cr { display: flex; flex-direction: column; gap: var(--s4); max-inline-size: var(--table-max, 960px); }
+:root[data-ui='ink'] .cr-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .cr-note { margin: 0; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .cr-table td { vertical-align: middle; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .cr-table th.cr-rank,
+:root[data-ui='ink'] .cr-table td.cr-rank { inline-size: 1%; padding-inline: var(--s3) var(--s5); white-space: nowrap; color: var(--text-3); }
+:root[data-ui='ink'] .cr-name { display: inline-flex; align-items: center; gap: var(--s3); color: var(--text); text-decoration: none; }
+:root[data-ui='ink'] .cr-name:hover span { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .cx-rank-row { position: relative; }
+/* your row: the ink line at its left edge (03 §0.2) */
+:root[data-ui='ink'] .cx-rank-row[data-me] > td:first-child { box-shadow: inset var(--ink-line) 0 0 var(--text); color: var(--text); }
+:root[data-ui='ink'] .cx-rank-row[data-me] .cr-name span { font-weight: var(--w-title); }
+:root[data-ui='ink'] .cr-gap td { color: var(--text-3); text-align: center; }
+:root[data-ui='ink'] .cr-sk { display: flex; flex-direction: column; gap: var(--s3); }
+:root[data-ui='ink'] .cr-sk-row { block-size: 36px; }
+
+/* ── A guided path (§C5) ── */
+:root[data-ui='ink'] .cp { display: flex; flex-direction: column; gap: var(--s3); max-inline-size: var(--read-max, 720px); }
+:root[data-ui='ink'] .cp-back { align-self: flex-start; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--link); }
+:root[data-ui='ink'] .cp-title { margin: 0; font: var(--w-title) var(--t-h2) / var(--lh-h2) var(--font-read); color: var(--text); }
+:root[data-ui='ink'] .cp-line { margin: 0; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .cp-reading { margin-block: var(--s2); }
+:root[data-ui='ink'] .cp-finished { margin: 0; font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .cp-steps { position: relative; margin: var(--s4) 0 0; padding: 0; list-style: none; }
+/* the steps hang on one hairline (Fumadocs Steps look) */
+:root[data-ui='ink'] .cp-steps::before { content: ''; position: absolute; inset-block: var(--s3); inset-inline-start: 11px; inline-size: var(--hair-w); background-color: var(--hair); }
+:root[data-ui='ink'] .cp-step { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s4); padding-block-end: var(--s6); }
+:root[data-ui='ink'] .cp-step-n { position: relative; display: inline-grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: var(--r-full); background-color: var(--bg); box-shadow: inset 0 0 0 var(--hair-w) var(--hair); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .cp-step[data-current] .cp-step-n { box-shadow: inset 0 0 0 var(--ink-line) var(--text); color: var(--text); }
+:root[data-ui='ink'] .cp-step-body { display: flex; flex-direction: column; gap: var(--s1); min-inline-size: 0; }
+:root[data-ui='ink'] .cp-step-title { margin: 0; font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .cp-step-facts { margin: 0; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-3); }
+:root[data-ui='ink'] .cp-topics { margin: var(--s2) 0 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .cp-topic { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3); padding-block: var(--s2); border-block-end: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .cp-topic:last-child { border-block-end: 0; }
+:root[data-ui='ink'] .cp-topic:not(:has(.lk-state)) { grid-template-columns: minmax(0, 1fr) auto; }
+:root[data-ui='ink'] .cp-topic-main { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+:root[data-ui='ink'] .cp-topic-title { font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .cp-topic-line { font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .cp-topic-facts { font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-3); white-space: nowrap; }
+:root[data-ui='ink'] .cp-topic-status { inline-size: 9.5rem; }
+
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .cx-finder { inline-size: 100%; }
+  :root[data-ui='ink'] .cp-topic { grid-template-columns: 16px minmax(0, 1fr); }
+  :root[data-ui='ink'] .cp-topic-facts,
+  :root[data-ui='ink'] .cp-topic-status { grid-column: 2; }
+}
+:root[data-ui='ink'] .cp-topic { align-items: start; }
+:root[data-ui='ink'] .cp-topic > .lk-state { margin-block-start: 4px; }
+:root[data-ui='ink'] .cp-topic-facts { padding-block-start: 2px; }
