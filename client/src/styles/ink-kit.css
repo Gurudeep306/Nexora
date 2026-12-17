@@ -525,6 +525,8 @@
   transition: transform var(--d-hover) var(--ease-enter), background-color var(--d-hover) var(--ease-hover);
 }
 :root[data-ui='ink'] [data-slot='switch'][data-checked] [data-slot='switch-thumb'] { background-color: var(--on-primary); transform: translateX(16px); }
+/* The imported part also moves the thumb with Tailwind's `translate`; under Ink only `transform` moves it. */
+:root[data-ui='ink'] [data-slot='switch'] [data-slot='switch-thumb'][data-slot] { translate: none; }
 :root[data-ui='ink'] [data-slot='switch-field'] { padding-block: var(--s3); }
 :root[data-ui='ink'] [data-slot='switch-field-label'] { font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); color: var(--text); }
 :root[data-ui='ink'] [data-slot='switch-field-description'] { font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); color: var(--text-3); }

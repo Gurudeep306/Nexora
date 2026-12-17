@@ -2349,6 +2349,18 @@ function createAdminRouter(deps) {
     }),
   );
 
+  // The services behind the site, checked now, with each one's last 24 hours (src/service-checks.js).
+  router.get(
+    "/api/admin/system/services",
+    requirePerm("analytics.view"),
+    h(async (_req, res) => {
+      const sc = require("../service-checks");
+      const now = await sc.checkNow();
+      const past = await sc.history({ hours: 24 });
+      res.json({ ok: true, services: now.map((s) => ({ ...s, ...past[s.id] })) });
+    }),
+  );
+
   // Sign every account out on every device (after a leak, say). The owner stays signed in here.
   router.post(
     "/api/admin/system/signout-all",
