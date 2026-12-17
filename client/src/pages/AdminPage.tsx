@@ -34,6 +34,7 @@ import { useInk } from '@/lib/ink'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
+import { StaffInk } from '@/components/admin/console/ink/StaffInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
 import type { AdminMe } from '@/components/admin/types'
 
@@ -168,7 +169,7 @@ export default function AdminPage() {
     <>
       {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
       {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
-      {current?.id === 'staff' && <StaffAccessSection />}
+      {current?.id === 'staff' && (ink ? <StaffInk /> : <StaffAccessSection />)}
       {current?.id === 'site' && (
         <div className="space-y-6">
           <SiteSettingsPanel />
