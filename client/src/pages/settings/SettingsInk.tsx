@@ -15,10 +15,10 @@ import { HandlesForm } from '@/components/account/HandlesForm'
 import { PreferencesForm } from '@/components/account/PreferencesForm'
 import type { LanguageOption, ProfileUser } from '@/components/account/types'
 import { useAuth } from '@/context/AuthContext'
-import { useTheme } from '@/context/ThemeContext'
 import { api, ApiError } from '@/lib/api'
 import { DESKTOP_DOWNLOADS, detectDesktopOs, inDesktopApp } from '@/lib/desktopApp'
 import { Row, RowsSkeleton, Section, SettingsProvider, useSettings } from './kit'
+import { AppearancePage } from './AppearancePage'
 import { OLD_TABS, PAGE_IDS, SETTINGS_PAGES, searchSettings, type SettingsPageId } from './registry'
 import SecurityPage from './SecurityPage'
 import { NotificationsPage, PrivacyPage } from './ChoicesPages'
@@ -79,34 +79,6 @@ function ProfilePage({ user }: { user: ProfileUser }) {
         <Form>
           <ProfileForm user={user} />
         </Form>
-      </Section>
-    </>
-  )
-}
-
-function AppearancePage() {
-  const { mode, setAppearance } = useTheme()
-  return (
-    <>
-      <Section id="mode" title="Light or dark" line="Saved to your account.">
-        <div className="st-modes" role="radiogroup" aria-label="Appearance">
-          {(['light', 'dark'] as const).map((m) => (
-            <button key={m} type="button" role="radio" aria-checked={mode === m} className="st-mode" data-mode-card={m} onClick={() => setAppearance(m)}>
-              <span className="st-mode-swatch" aria-hidden="true">
-                <span />
-                <span />
-              </span>
-              {m === 'light' ? 'Light' : 'Dark'}
-            </button>
-          ))}
-        </div>
-      </Section>
-      <Section id="more-look" title="Text size and fonts" line="The rest of the look, for now on its own page.">
-        <Row label="Text size, reading font and the Dock">
-          <Link className="st-btn-link" to="/theme">
-            Open Appearance
-          </Link>
-        </Row>
       </Section>
     </>
   )
@@ -441,8 +413,24 @@ function useRowFocus(page: string | null) {
   }, [page, hash])
 }
 
-export default function SettingsInk() {
-  const { page: raw } = useParams()
+/** While shown at another address (/theme), the page's one canonical link names its own address (06 E7). */
+function useCanonical(path: string | null) {
+  useEffect(() => {
+    const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!path || !link) return
+    const before = link.getAttribute('href')
+    link.href = new URL(path, before ?? location.origin).href
+    return () => {
+      if (before !== null) link.setAttribute('href', before)
+    }
+  }, [path])
+}
+
+/** `page` fixes the page whatever the address (Appearance at /theme, 06 E7). */
+export default function SettingsInk({ page: fixed }: { page?: SettingsPageId } = {}) {
+  const { page: param } = useParams()
+  const raw = fixed ?? param
+  useCanonical(fixed && fixed !== param ? `/settings/${fixed}` : null)
   const [params] = useSearchParams()
   const { hash } = useLocation()
   const user = useProfileUser()
