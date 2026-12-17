@@ -35,6 +35,8 @@ import { stepList as serverSteps } from './server/server.ts'
 import { BrowserWindow } from './browser/BrowserWindow.tsx'
 import { MessageView } from './message/MessageView.tsx'
 import { stepList as messageSteps } from './message/message.ts'
+import { DataView } from './data/DataView.tsx'
+import { stepList as dataSteps } from './data/data.ts'
 import { stepList as browserSteps } from './browser/state.ts'
 import { CodePane } from './code/CodePane.tsx'
 import { stepList as codeSteps } from './code/lines.ts'
@@ -47,10 +49,10 @@ import { CircleHelp } from '../adapters/icons.ts'
 import './views.css'
 
 /** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram; message: one HTTP exchange as written on the wire. */
-export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence' | 'message'
+export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence' | 'message' | 'data'
 
 type Lines = (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => { seq: number; text: string }[]
-const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps }
+const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps, data: dataSteps }
 
 /**
  * What a page may do with a stage it shows (the lesson player's voice actions
@@ -282,6 +284,8 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         return <BrowserWindow key={`b${replay}`} {...props} />
       case 'message':
         return <MessageView {...props} />
+      case 'data':
+        return <DataView {...props} />
       case 'code':
         return <CodePane {...props} files={files ?? {}} file={file} />
       case 'design':

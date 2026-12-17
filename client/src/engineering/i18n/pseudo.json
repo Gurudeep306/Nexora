@@ -281,6 +281,14 @@
   "eng.ui.server.route": "Ƒîñđ ţĥé ŕöûţé ļö ŕéɱ",
   "eng.ui.server.handler": "Ĥåñđļéŕ ļö",
   "eng.ui.server.store": "Šţöŕé: {store} ļö",
+  "eng.ui.data.store-title": "Ŵĥåţ {store} ĥöļđš ļö ŕéɱ",
+  "eng.ui.data.id": "îđ ļö",
+  "eng.ui.data.none": "Ñöţĥîñĝ šţöŕéđ ýéţ ļö ŕéɱ îþšûɱ",
+  "eng.ui.data.empty": "Éɱþţý: ñöţĥîñĝ šţöŕéđ ĥéŕé ýéţ ļö ŕéɱ îþšûɱ",
+  "eng.ui.data.state": "Ŵĥåţ ţĥîš šţéþ đîđ ļö ŕéɱ îþšûɱ",
+  "eng.ui.data.new": "Ñéŵ ļö",
+  "eng.ui.data.changed": "Çĥåñĝéđ ļö",
+  "eng.ui.data.removed": "Ŕéɱöṽéđ ļö",
   "eng.ui.server.waiting": "Ŵåîţîñĝ ļö",
   "eng.ui.server.answered": "Åñšŵéŕéđ ļö ŕéɱ",
   "eng.ui.browser.address": "Åđđŕéšš ļö",
@@ -1303,6 +1311,7 @@
   "eng.ui.gallery.design-change-tangled": "Å çĥåñĝé ŕéǫûéšţ: þŕîçîñĝ ŵŕîţţéñ îñţö ţŵö çļåššéš ļö ŕéɱ îþšûɱ đöļ šîţ",
   "eng.ui.gallery.design-change-split": "Ţĥé šåɱé çĥåñĝé ƀéĥîñđ å þŕîçîñĝ îñţéŕƒåçé ļö ŕéɱ îþšûɱ đöļ",
   "eng.ui.view.message": "Ṁéššåĝé ļö",
+  "eng.ui.view.data": "Đåţå ļö",
   "eng.ui.compose.title": "Šéñđ ýöûŕ öŵñ ŕéǫûéšţ ļö ŕéɱ îþšûɱ",
   "eng.ui.compose.hint": "Ţĥîš îš ţĥé ŕéǫûéšţ ţĥé ƀŕöŵšéŕ šéñţ. Çĥåñĝé åñý ļîñé, đéļéţé öñé öŕ åđđ ýöûŕ öŵñ, ţĥéñ šéñđ îţ ţö {host} éẋåçţļý åš ŵŕîţţéñ. ļö ŕéɱ îþšûɱ đöļ šîţ åɱéţ ļö ŕéɱ îþšûɱ đöļ šîţ åɱéţ",
   "eng.ui.compose.label": "Ţĥé ŕéǫûéšţ, ļîñé ƀý ļîñé ļö ŕéɱ îþšûɱ",
@@ -1331,5 +1340,6 @@
   "eng.ui.message.no-content": "Ñö çöñţéñţ ļö ŕéɱ",
   "eng.ui.message.lost": "Ţĥé šéŕṽéŕ åñšŵéŕéđ {status}, ƀûţ ţĥé åñšŵéŕ ñéṽéŕ åŕŕîṽéđ ļö ŕéɱ îþšûɱ đöļ šîţ",
   "eng.ui.message.waiting": "Ŵåîţîñĝ ƒöŕ ţĥé åñšŵéŕ ļö ŕéɱ îþšûɱ",
-  "eng.ui.gallery.message": "Ṁéššåĝé ļö"
+  "eng.ui.gallery.message": "Ṁéššåĝé ļö",
+  "eng.ui.gallery.data": "Đåţå ļö"
 }
