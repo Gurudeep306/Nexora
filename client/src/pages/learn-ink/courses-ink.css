@@ -1,0 +1,34 @@
+/*
+  The languages course and the AI courses under Nexora Ink
+  (docs/redesign/03-learn.md §I1 and §J). Tokens only; every selector starts
+  with :root[data-ui='ink'], so nothing applies while the switch is off.
+*/
+:root[data-ui='ink'] .lc-lang { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-end: var(--s3); }
+:root[data-ui='ink'] .lc-lang-line,
+:root[data-ui='ink'] .lc-blurb { margin: 0 0 var(--s4); color: var(--text-2); font-size: var(--t-sm); line-height: var(--lh-sm); max-inline-size: var(--read-max); }
+:root[data-ui='ink'] .lc-rl { margin-block-end: var(--s5); }
+:root[data-ui='ink'] .lc-search { display: grid; gap: var(--s2); margin-block-end: var(--s6); }
+:root[data-ui='ink'] .lc-count { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+:root[data-ui='ink'] .lc-unit { margin-block-end: var(--s7); }
+:root[data-ui='ink'] .lc-unit-h { display: flex; align-items: baseline; gap: var(--s3); margin: 0 0 var(--s1); font-size: var(--t-h3); line-height: var(--lh-h3); font-weight: var(--w-title); color: var(--text); }
+:root[data-ui='ink'] .lc-unit-n { color: var(--text-3); font-size: var(--t-sm); font-weight: var(--w-regular); white-space: nowrap; }
+:root[data-ui='ink'] .lc-unit-sum { margin: 0 0 var(--s3); color: var(--text-2); font-size: var(--t-sm); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .lc-rows .lk-row { scroll-margin-block-start: calc(var(--topbar) + var(--s4)); }
+:root[data-ui='ink'] .lc-rows .lk-row:target .lk-row-link { background-color: var(--selection); }
+:root[data-ui='ink'] .lc-needs .lk-row-line { color: var(--text-3); }
+
+/* AI course page: the course list beside the index on wide screens, a select below. */
+:root[data-ui='ink'] .lc-course { display: grid; grid-template-columns: minmax(0, 1fr); }
+:root[data-ui='ink'] .lc-courses { display: none; }
+@media (min-width: 1280px) {
+  :root[data-ui='ink'] .lc-course { grid-template-columns: 240px minmax(0, 1fr); gap: var(--s6); }
+  :root[data-ui='ink'] .lc-courses { display: block; position: sticky; inset-block-start: calc(var(--topbar) + var(--s6)); align-self: start; padding-block-start: var(--s8); }
+  :root[data-ui='ink'] .lc-switch { display: none; }
+}
+:root[data-ui='ink'] .lc-courses ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s1); }
+:root[data-ui='ink'] .lc-courses a { display: block; padding: var(--s2) var(--s3); border-radius: var(--r-sm); color: var(--text-2); font-size: var(--t-sm); text-decoration: none; transition: background-color var(--d-hover) var(--ease-hover); }
+:root[data-ui='ink'] .lc-courses a:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .lc-courses a[aria-current='page'] { background-color: var(--surface-2); color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .lc-courses .t-num { color: var(--text-3); margin-inline-end: var(--s1); }
+:root[data-ui='ink'] .lc-switch { margin-block-end: var(--s4); max-inline-size: 360px; }
+:root[data-ui='ink'] .lc-blurb a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
