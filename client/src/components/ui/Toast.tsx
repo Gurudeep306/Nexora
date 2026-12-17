@@ -1,10 +1,11 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react'
+import { createContext, lazy, Suspense, useContext, useMemo, type ReactNode } from 'react'
 import { Toaster, toast as sonner } from 'sonner'
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react'
 import { useTheme } from '@/context/ThemeContext'
 import { isJournalKit } from '@/theme/styles'
 import { useInk } from '@/lib/ink'
-import { ShellToaster } from '@/components/shell/feedback/Toaster'
+// Nexora Ink parts load on demand: members see the old look until the flip, so they stay out of the first load.
+const ShellToaster = lazy(() => import('@/components/shell/feedback/Toaster').then((m) => ({ default: m.ShellToaster })))
 
 type ToastKind = 'success' | 'error' | 'warning' | 'info'
 
@@ -53,7 +54,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      {ink ? <ShellToaster /> : <Toaster
+      {ink ? (
+        <Suspense fallback={null}>
+          <ShellToaster />
+        </Suspense>
+      ) : <Toaster
         theme={mode}
         position={journal ? 'bottom-left' : 'bottom-right'}
         gap={8}

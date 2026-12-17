@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from 'react'
+import { lazy, Suspense, type ReactElement, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { useTheme } from '@/context/ThemeContext'
 import './loading.css'
@@ -7,9 +7,10 @@ import { IconBadge, type IconName } from '@/components/icon/Icon'
 import { isJournalKit } from '@/theme/styles'
 import { LogoMark } from '@/components/brand/Logo'
 import { useInk } from '@/lib/ink'
-import { Empty } from '@/components/page/Empty'
-import { ErrorRow } from '@/components/page/ErrorRow'
-import { RowsSkeleton } from '@/components/page/Skeletons'
+// Nexora Ink parts load on demand: members see the old look until the flip, so they stay out of the first load.
+const Empty = lazy(() => import('@/components/page/Empty').then((m) => ({ default: m.Empty })))
+const ErrorRow = lazy(() => import('@/components/page/ErrorRow').then((m) => ({ default: m.ErrorRow })))
+const RowsSkeleton = lazy(() => import('@/components/page/Skeletons').then((m) => ({ default: m.RowsSkeleton })))
 
 export function EmptyState({
   icon,
@@ -29,7 +30,12 @@ export function EmptyState({
   // old glyph names are left out (one quiet glyph per kind).
   const ink = useInk()
   const theme = useTheme()
-  if (ink) return <Empty kind="first-use" title={title} description={description} action={action} className={className} />
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <Empty kind="first-use" title={title} description={description} action={action} className={className} />
+      </Suspense>
+    )
   // Under the journal kit (every NexoraGuru theme) an empty page is a brand
   // moment: the mark writes itself once, then a serif line says what's next.
   if (isJournalKit(theme.shown.style))
@@ -69,7 +75,9 @@ export function LoadingBlock({ rows = 4, className }: { rows?: number; className
   if (ink)
     return (
       <div className={className} role="status" aria-label="Loading">
-        <RowsSkeleton rows={rows} />
+        <Suspense fallback={null}>
+          <RowsSkeleton rows={rows} />
+        </Suspense>
       </div>
     )
   // The journal style writes ruled lines instead of grey blocks.
@@ -92,7 +100,12 @@ export function LoadingBlock({ rows = 4, className }: { rows?: number; className
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   // Nexora Ink: the inline error row (02-shell.md §21.1).
-  if (useInk()) return <ErrorRow message={message} onRetry={onRetry} />
+  if (useInk())
+    return (
+      <Suspense fallback={<p className="mb-0 text-sm text-error">{message}</p>}>
+        <ErrorRow message={message} onRetry={onRetry} />
+      </Suspense>
+    )
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
       <p className="mb-0 text-sm text-error">{message}</p>

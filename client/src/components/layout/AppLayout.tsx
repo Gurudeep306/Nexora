@@ -21,11 +21,12 @@ import { DUR, EASE_EMPHASIZED } from '@/lib/motion'
 import { useIdleReady } from '@/lib/idle'
 import { paletteIsMounted, queuePalette } from './palette'
 import { useInk } from '@/lib/ink'
-import { InkShell } from '@/components/shell/InkShell'
 import { AppErrorBoundary } from '@/components/shell/feedback/PageError'
 
 // Not needed to draw a page: loaded as their own chunks once the browser is
 // idle (lib/idle.ts), so every page paints and answers sooner.
+// The Nexora Ink frame: only staff see it before the flip, so it stays out of everyone's first load.
+const InkShell = lazy(() => import('@/components/shell/InkShell').then((m) => ({ default: m.InkShell })))
 const CommandPalette = lazy(() => import('./CommandPalette').then((m) => ({ default: m.CommandPalette })))
 const AgentPanel = lazy(() => import('./AgentPanel').then((m) => ({ default: m.AgentPanel })))
 const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) => ({ default: m.TeacherHost })))
@@ -35,7 +36,9 @@ export function AppLayout() {
   if (useInk())
     return (
       <AppErrorBoundary>
-        <InkShell />
+        <Suspense fallback={null}>
+          <InkShell />
+        </Suspense>
       </AppErrorBoundary>
     )
   return <OldLayout />
