@@ -3,6 +3,8 @@ import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { IconBadge, type IconName } from '@/components/icon/Icon'
 import { tEnter } from '@/lib/motion'
+import { useInk } from '@/lib/ink'
+import { PageHeader as InkPageHeader } from '@/components/page/PageHeader'
 
 /**
  * Page title block. An optional `eyebrow` sits above the title (section name),
@@ -26,6 +28,9 @@ export function PageHeader({
   /** @deprecated kept for compatibility — headings no longer glow. */
   glow?: boolean
 }) {
+  // Nexora Ink (02-shell.md §19): the new header; eyebrow, icon and glow are dropped, the
+  // subtitle is the one fact, the actions stay as they are until each page moves to `primary`/`menu`.
+  if (useInk()) return <InkPageHeader title={title} fact={subtitle} secondary={actions} className={className} />
   return (
     <motion.div
       initial={{ opacity: 0, y: 4 }}

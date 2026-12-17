@@ -45,7 +45,8 @@ export function SidebarShortcuts({ rail, onNavigate }: { rail: boolean; onNaviga
   const viewer = { username: user?.username }
   const pins = account.pins
   // Read through the same rule as when written, so older entries (an area page, the ?ink= switch) drop out.
-  const recents = [...new Set(recent.map((to) => recentAddress(...split(to), pins)).filter((to): to is string => !!to))].slice(0, RECENT_SHOWN)
+  // The page you are on is not repeated as a recent: the list is where you were before.
+  const recents = [...new Set(recent.map((to) => recentAddress(...split(to), pins)).filter((to): to is string => !!to && to !== here))].slice(0, RECENT_SHOWN)
 
   if (rail) {
     if (!pins.length) return null

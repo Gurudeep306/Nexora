@@ -14,6 +14,7 @@ import { useChatUnread } from '@/components/social/useChatUnread'
 import { api } from '@/lib/api'
 import { featureForPath } from '@/lib/site'
 import { AREAS, areaOf, type Area, type NavGroup } from './nav'
+import { cleanSearch, useShell } from './shellStore'
 import { SidebarItem } from './SidebarItem'
 
 const GROUPS: NavGroup[] = ['none', 'Learn', 'People', 'You']
@@ -40,7 +41,7 @@ function useReviewDue(enabled: boolean): number {
   return n
 }
 
-function Group({ group, areas, rail, current, extras, onNavigate }: { group: NavGroup; areas: Area[]; rail: boolean; current: string | null; extras: Record<string, { count?: number; dot?: string }>; onNavigate?: () => void }) {
+function Group({ group, areas, rail, current, owner, extras, onNavigate }: { group: NavGroup; areas: Area[]; rail: boolean; current: string | null; owner: string | null; extras: Record<string, { count?: number; dot?: string }>; onNavigate?: () => void }) {
   const id = useId()
   if (!areas.length) return null
   return (
@@ -57,6 +58,7 @@ function Group({ group, areas, rail, current, extras, onNavigate }: { group: Nav
             go={a.go}
             rail={rail}
             current={current === a.id}
+            owner={owner === a.id && current !== a.id}
             count={extras[a.id]?.count}
             dot={extras[a.id]?.dot}
             onNavigate={onNavigate}
@@ -75,7 +77,11 @@ export function SidebarNav({ rail, onNavigate }: { rail: boolean; onNavigate?: (
   const unread = useChatUnread(user?.username ?? '', socket)
   const gateOn = pathOn('/gate')
   const due = useReviewDue(!!user && gateOn)
-  const current = areaOf(pathname, search, { username: user?.username })?.id ?? null
+  const { account } = useShell()
+  // A pin for this exact page takes the here line; its area keeps only the fill (one stop per sidebar).
+  const pinnedHere = account.pins.some((p) => p.to === `${pathname}${cleanSearch(search)}`)
+  const owner = areaOf(pathname, search, { username: user?.username })?.id ?? null
+  const current = pinnedHere ? null : owner
   const shown = AREAS.filter((a) => pathOn(a.to) && featureOn(featureForPath(a.to)))
   const extras: Record<string, { count?: number; dot?: string }> = {
     community: { count: unread },
@@ -84,7 +90,7 @@ export function SidebarNav({ rail, onNavigate }: { rail: boolean; onNavigate?: (
   return (
     <>
       {GROUPS.map((g) => (
-        <Group key={g} group={g} areas={shown.filter((a) => a.group === g)} rail={rail} current={current} extras={extras} onNavigate={onNavigate} />
+        <Group key={g} group={g} areas={shown.filter((a) => a.group === g)} rail={rail} current={current} owner={owner} extras={extras} onNavigate={onNavigate} />
       ))}
     </>
   )

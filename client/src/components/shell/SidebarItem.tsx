@@ -24,6 +24,8 @@ export interface SidebarItemProps {
   /** Two letters drawn when a pin or recent has no area icon. */
   monogram?: string
   current?: boolean
+  /** The area this page belongs to when a pin is the current item: the fill without the here line. */
+  owner?: boolean
   rail?: boolean
   /** Rows under Shortcuts are 28px; areas are 32px. */
   dense?: boolean
@@ -46,7 +48,7 @@ function copyLink(to: string) {
   void navigator.clipboard?.writeText(new URL(to, window.location.origin).href)
 }
 
-export function SidebarItem({ to, label, icon, monogram, current, rail, dense, quiet, count, dot, go, kind, pinIndex, off, onNavigate }: SidebarItemProps) {
+export function SidebarItem({ to, label, icon, monogram, current, owner, rail, dense, quiet, count, dot, go, kind, pinIndex, off, onNavigate }: SidebarItemProps) {
   const { account } = useShell()
   const navigate = useNavigate()
   const pins = account.pins
@@ -68,6 +70,7 @@ export function SidebarItem({ to, label, icon, monogram, current, rail, dense, q
       data-dense={dense || undefined}
       data-quiet={quiet || undefined}
       data-off={off || undefined}
+      data-owner={owner || undefined}
       aria-current={current ? 'page' : undefined}
       aria-label={rail ? label : undefined}
       aria-description={off ? 'Off for now' : dot}

@@ -34,6 +34,7 @@ import { ChevronsUpDown } from '@/components/icon/lucide'
 import { tierFor } from '@/components/ui/RankGlyph'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { DESKTOP_DOWNLOADS, detectDesktopOs, inDesktopApp } from '@/lib/desktopApp'
+import { PLANS, focus, useFocus } from '@/lib/focusTimer'
 import { setAccount, useShell } from './shellStore'
 
 function displayName(user: { username: string; display_name?: unknown }): string {
@@ -46,6 +47,7 @@ export function SidebarAccount({ rail }: { rail: boolean }) {
   const { isStaff, isOwner, previewAsMember, setPreviewAsMember } = useSite()
   const { mode, setAppearance } = useTheme()
   const { account } = useShell()
+  const timer = useFocus()
   if (!user) return null
   const name = displayName(user)
   const level = Number(user.level) || 1
@@ -106,6 +108,22 @@ export function SidebarAccount({ rail }: { rail: boolean }) {
             Keyboard shortcuts
             <DropdownMenuShortcut>?</DropdownMenuShortcut>
           </DropdownMenuItem>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger disabled={timer.phase !== 'idle'}>Start focus timer</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              {PLANS.map((p) => (
+                <DropdownMenuItem
+                  key={p.id}
+                  onClick={() => {
+                    focus.setPlan(p.id)
+                    focus.start()
+                  }}
+                >
+                  {p.focus} minutes, then {p.rest} off
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
           <DropdownMenuCheckboxItem checked={account.dnd} onCheckedChange={(on) => setAccount({ dnd: !!on })}>
             Do not disturb
           </DropdownMenuCheckboxItem>

@@ -1,12 +1,12 @@
 /*
   The Nexora Ink top bar (docs/redesign/02-shell.md §4), first part: the
   "Show sidebar" button when the sidebar is hidden, the breadcrumb from the
-  nav model (pages refine it with useCrumbs), and on the right the mic, the
-  focus timer and the notifications bell. 3.5 adds Ask, the timer capsule and
-  the call capsule; 3.10 replaces the bell with the Inbox. The brand, search
-  and account live in the sidebar, so the bar never repeats them.
+  nav model (pages refine it with useCrumbs), and on the right, in order,
+  Ask, the mic, the bell and the focus timer while a block runs. Nothing
+  else (D25): the brand, search and account live in the sidebar. 3.10
+  replaces the bell with the Inbox; 3.11 puts the call capsule in the centre.
 */
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BreadcrumbTrail } from '@/components/sc/breadcrumb'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/sc/tooltip'
@@ -17,6 +17,7 @@ import { useAuth } from '@/context/AuthContext'
 import { useSite } from '@/context/SiteContext'
 import { openAssistantEvent } from '@/context/AgentContext'
 import { FocusTimer } from '@/components/layout/FocusTimer'
+import { useFocus } from '@/lib/focusTimer'
 import { Notifications } from '@/components/layout/Notifications'
 import { usePageCrumbs } from './crumbsStore'
 import { ASK_KEYS, TOGGLE_KEYS } from './keyLabels'
@@ -26,6 +27,16 @@ const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ defa
 export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolean; onShowSidebar: () => void }) {
   const { user } = useAuth()
   const { featureOn } = useSite()
+  // The timer shows only while a block runs (D25); it is started from ⌘K or the account menu.
+  const timerOn = useFocus().phase !== 'idle'
+  // A hairline under the bar once the page has scrolled (no tween).
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 4)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
   const trail = usePageCrumbs({ username: user?.username ?? null })
   const items = trail.map((c) => ({ label: c.label, href: c.to }))
   const show = (
@@ -34,7 +45,7 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
     </button>
   )
   return (
-    <header className="tb" data-ui="ink-topbar">
+    <header className="tb" data-ui="ink-topbar" data-scrolled={scrolled || undefined}>
       {sidebarHidden && (
         <Tooltip>
           <TooltipTrigger render={show} />
@@ -61,8 +72,8 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
         <Suspense fallback={<span className="tb-slot" aria-hidden="true" />}>
           <VoiceButton />
         </Suspense>
-        {user && <FocusTimer />}
         <Notifications />
+        {user && timerOn && <FocusTimer />}
       </div>
     </header>
   )
