@@ -1,3 +1,4 @@
+import { Navigate, useLocation } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import {
@@ -29,7 +30,11 @@ type StatusFilter = 'all' | 'earned' | 'locked'
 
 /** Nexora Ink (04 §4.1, Milestones) or today's look, by the site switch. */
 export default function AchievementsPage() {
-  return useInk() ? <MilestonesInk /> : <AchievementsOld />
+  const ink = useInk()
+  const { pathname, search } = useLocation()
+  // Under Ink the page is Milestones (04 §4.1): the old address opens the new one.
+  if (ink && pathname.startsWith('/achievements')) return <Navigate to={`/milestones${search}`} replace />
+  return ink ? <MilestonesInk /> : <AchievementsOld />
 }
 
 function AchievementsOld() {
