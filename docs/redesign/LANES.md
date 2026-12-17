@@ -84,9 +84,9 @@ changed only when an item moves between lanes.
 | S4, server APIs | C2 | | |
 | Phase 4 | C2 | waits for phase 3 | |
 | Phase 5 | C2 | | |
-| Phase 6 | C1 | | |
-| Phase 7 | C1 | | |
-| Phase 8 | C1 | | |
+| Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
+| Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
+| Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 9 | C3 | waits for phase 3 | |
 | Phase 10 | C3 | | |
 | Phase 11 | C2 | | |
