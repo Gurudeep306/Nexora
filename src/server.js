@@ -2358,6 +2358,7 @@ app.get("/api/contests", async (req, res) => {
 
 /* ========== SETTINGS ========== */
 const { withMemberDefaults, normalizeMemberSetting } = require("./member-prefs");
+const { PRIVACY_DEFAULTS, normalizePrivacySetting } = require("./member-privacy");
 app.get("/api/settings", async (req, res) => {
   try {
     // Site-wide values (username '') first, then the user's own on top.
@@ -2368,7 +2369,7 @@ app.get("/api/settings", async (req, res) => {
     const settings = {};
     for (const r of rows) settings[r.key] = r.value;
     // Member choices with a default (showPoints on, showStreak off): src/member-prefs.js.
-    res.json({ ok: true, settings: me() ? withMemberDefaults(settings) : settings });
+    res.json({ ok: true, settings: me() ? withMemberDefaults({ ...PRIVACY_DEFAULTS, ...settings }) : settings });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -2390,7 +2391,7 @@ app.post("/api/settings", async (req, res) => {
       await run("INSERT OR REPLACE INTO settings(username,key,value) VALUES(?,?,?)", [
         me(),
         key,
-        String(normalizeMemberSetting(key, value)).slice(0, 4000),
+        String(normalizePrivacySetting(key, normalizeMemberSetting(key, value))).slice(0, 4000),
       ]);
     }
     res.json({ ok: true });
@@ -5605,7 +5606,8 @@ app.get("/api/user/search", async (req, res) => {
       "SELECT username, display_name, avatar, avatar_url, status, last_seen, role FROM users WHERE username LIKE ? OR display_name LIKE ? LIMIT 20",
       [`%${q}%`, `%${q}%`],
     );
-    res.json({ ok: true, users });
+    // Settings → Privacy: "Show when I'm online" off reads as offline (src/member-privacy.js).
+    res.json({ ok: true, users: await require("./member-privacy").scrubPresence(users, me()) });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -5622,7 +5624,7 @@ app.get("/api/friends/:username", async (req, res) => {
       WHERE (f.from_user=? OR f.to_user=?) AND f.status='accepted'`,
       [u, u, u],
     );
-    res.json({ ok: true, friends });
+    res.json({ ok: true, friends: await require("./member-privacy").scrubPresence(friends, me()) });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -5939,10 +5941,27 @@ const leaderboardCache = sharedCache({
   name: "leaderboard",
   ttlMs: 5 * 60 * 1000,
   minAgeMs: 60 * 1000,
-  tables: ["progress", "daily_activity", "users"],
+  tables: ["progress", "daily_activity", "users", "settings"],
+});
+// The redesigned board (src/leaderboard.js): ?metric=xp|solved|lessons|days&period=week|month|all
+// &scope=everyone|friends. The everyone ranking is cached; friends boards are cut from it.
+const rankingCache = sharedCache({
+  name: "leaderboard-ranking",
+  ttlMs: 5 * 60 * 1000,
+  minAgeMs: 60 * 1000,
+  tables: ["progress", "daily_activity", "users", "settings", "gate_notes_progress", "learn_progress", "user_stats"],
 });
 app.get("/api/leaderboard", async (req, res) => {
   try {
+    if (req.query.metric || req.query.period || req.query.scope) {
+      const lb = require("./leaderboard");
+      const q = lb.parseQuery(req.query);
+      const viewer = me() || null;
+      if (q.scope === "friends" && !viewer) return res.status(401).json({ ok: false, error: "Sign in to compare with friends" });
+      const limit = Math.min(Math.max(parseInt(req.query.limit) || 25, 1), 100);
+      const ranked = await rankingCache.get(`${q.metric}|${q.period}|${lb.periodStart(q.period) || ""}`, () => lb.ranking(q.metric, q.period));
+      return res.json({ ok: true, ...q, ...(await lb.board({ ranked, scope: q.scope, viewer, limit })) });
+    }
     const limit = Math.min(parseInt(req.query.limit) || 25, 100);
     const type = req.query.type || "xp"; // xp | solved | streak
     const leaderboard = await leaderboardCache.get(`${type}|${limit}`, () => computeLeaderboard(type, limit));
@@ -5966,7 +5985,7 @@ async function computeLeaderboard(type, limit) {
       -- Per-user totals kept in step with progress / daily_activity by
       -- triggers (src/db.js initUserStats): ~2 rows read per user.
       LEFT JOIN user_stats us ON us.username = u.username
-      WHERE u.username IS NOT NULL AND ${notHiddenSql("u.username")}
+      WHERE u.username IS NOT NULL AND ${notHiddenSql("u.username")} AND ${require("./member-privacy").onBoardsSql("u.username")}
       ORDER BY ${type === "solved" ? "total_solved DESC, total_xp DESC" : "total_xp DESC, total_solved DESC"}
       LIMIT ?`,
       [type === "streak" ? 500 : limit],
@@ -6507,8 +6526,8 @@ io.on("connection", (socket) => {
         [new Date().toISOString(), me],
       );
     } catch {}
-    // Broadcast online status to friends
-    socket.broadcast.emit("user-online", { username: me });
+    // Broadcast online status to friends, unless they chose not to show it (Settings → Privacy).
+    if (await require("./member-privacy").showsOnline(me).catch(() => true)) socket.broadcast.emit("user-online", { username: me });
   };
   registerPresence();
   // Kept for older clients; any `username` in the payload is ignored.
@@ -6802,7 +6821,7 @@ io.on("connection", (socket) => {
               [new Date().toISOString(), username],
             );
           } catch {}
-          socket.broadcast.emit("user-offline", { username });
+          if (await require("./member-privacy").showsOnline(username).catch(() => true)) socket.broadcast.emit("user-offline", { username });
         }
       }
       delete onlineUsers[socket.id];

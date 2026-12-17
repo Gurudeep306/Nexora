@@ -586,7 +586,7 @@ function createAuthRouter(deps) {
         "SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users WHERE username LIKE ? OR display_name LIKE ? LIMIT 20",
         [`%${q}%`, `%${q}%`],
       );
-      res.json({ ok: true, users });
+      res.json({ ok: true, users: await require("../member-privacy").scrubPresence(users, getSessionUser(req)?.username || null) });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }

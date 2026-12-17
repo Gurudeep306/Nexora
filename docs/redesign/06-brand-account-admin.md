@@ -1465,6 +1465,12 @@ New: `client/src/pages/settings/SettingsLayout.tsx`, one file per page in `pages
   presence and leaderboard flags); new ones are `/api/settings` keys enforced where the data is served
   (profile route, messages send, presence, leaderboard queries). Each enforcement gets a test.
 - Only build the rows the server can honour; a row that is stored but not enforced is not allowed.
+- **Built on the server (S6f, `src/member-privacy.js`)**: `show_online` (search, friends, chats,
+  profile cards and the live "online" signal read as offline), `show_on_boards` (site boards; the GATE
+  boards are C3's ask in `LANES.md` §4) and `hand_default` (`private`/`public` for new handwritten
+  solutions), each `"1"`/`"0"` or as named, defaults in `PRIVACY_DEFAULTS`. Already enforced elsewhere:
+  who can message you (`GET/PUT /api/chat/settings`, `who`), Private profile (`PUT /api/profile/privacy`)
+  and the points line (`showPoints`). Tests: `tests/member-privacy.test.js`, `tests/leaderboard-metrics.test.js`.
 
 ## E6. Appearance (`/settings/appearance`, also `/theme`) — D39
 
