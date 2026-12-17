@@ -401,6 +401,69 @@ test('user search, filters and detail', async () => {
   assert.equal(d.body.canAct, true);
 });
 
+test('the users export follows the list filters and stays defused', async () => {
+  sql('UPDATE users SET display_name = ? WHERE username = ?', '=HYPERLINK("x")', DAVE);
+  const mods = await call('GET', '/api/admin/export/users?role=moderator', c.owner);
+  assert.equal(mods.status, 200);
+  const lines = mods.text.trim().split('\r\n');
+  assert.equal(lines[0], 'username,display_name,email,role,verified,joined,last_seen');
+  assert.deepEqual(lines.slice(1).map((l) => JSON.parse(l.split(',')[0])), [CARL], 'only the filtered rows');
+  const dave = await call('GET', `/api/admin/export/users?q=${DAVE}`, c.owner);
+  assert.ok(dave.text.includes(`"'=HYPERLINK(""x"")"`), 'formulas still defused');
+  const everyone = await call('GET', '/api/admin/export/users', c.owner);
+  assert.ok(everyone.text.trim().split('\r\n').length > 4, 'no filter: every member');
+  const audit = await call('GET', '/api/admin/audit?action=users.export&limit=5', c.owner);
+  const [all3, daves, modsLog] = audit.body.entries;
+  assert.equal(all3.after.filter, undefined, 'an export of everyone has no filter');
+  assert.deepEqual(daves.after.filter, { q: DAVE }, 'a filtered export is recorded with its filter');
+  assert.deepEqual(modsLog.after.filter, { role: 'moderator' });
+});
+
+test('audit log: date range filters and a CSV export that is itself audited', async () => {
+  const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+  const future = await call('GET', `/api/admin/audit?from=${day(1)}`, c.owner);
+  assert.equal(future.body.entries.length, 0);
+  const past = await call('GET', `/api/admin/audit?to=${day(-1)}`, c.owner);
+  assert.equal(past.body.entries.length, 0);
+  const today = await call('GET', `/api/admin/audit?from=${day(0)}&to=${day(0)}&limit=200`, c.owner);
+  assert.ok(today.body.entries.length > 5);
+  const ms = await call('GET', `/api/admin/audit?from=${Date.now() + 60000}`, c.owner);
+  assert.equal(ms.body.entries.length, 0, 'a time in milliseconds works too');
+
+  const csv = await call('GET', `/api/admin/audit/export?actor=${CARL}`, c.owner);
+  assert.equal(csv.status, 200);
+  assert.match(csv.headers.get('content-type'), /text\/csv/);
+  const rows = csv.text.trim().split('\r\n');
+  assert.equal(rows[0], 'id,time,actor,actor_role,action,target_type,target,before,after');
+  assert.ok(rows.length > 1 && rows.slice(1).every((r) => r.split(',')[2] === `"${CARL}"`));
+  const bobs = await call('GET', '/api/admin/audit/export', c[BOB]);
+  const bobRows = bobs.text.trim().split('\r\n').slice(1);
+  assert.ok(bobRows.length > 0 && bobRows.every((r) => r.split(',')[2] !== `"${OWNER}"`), "an admin's export leaves out the owner's actions");
+  const logged = await call('GET', '/api/admin/audit?action=audit.export', c.owner);
+  assert.ok(logged.body.entries.length >= 2);
+});
+
+test('announcements carry a tone: old colours map to info, success or warning', async () => {
+  const w = await call('POST', '/api/admin/announcements', c[BOB], { body: 'Judge is slow today', tone: 'warning' });
+  assert.equal(w.status, 200, JSON.stringify(w.body));
+  assert.equal(w.body.announcement.tone, 'warning');
+  const old = await call('POST', '/api/admin/announcements', c[BOB], { body: 'Old red banner', color: 'danger' });
+  assert.equal(old.body.announcement.tone, 'warning');
+  const list = await call('GET', '/api/admin/announcements', c[BOB]);
+  const byBody = Object.fromEntries(list.body.announcements.map((a) => [a.body, a.tone]));
+  assert.equal(byBody['Contest on Sunday'], 'info');
+  assert.equal(byBody['Pinned by owner'], 'info', 'the old default (brand) is info');
+  const st = await call('GET', '/api/site/status', c[DAVE]);
+  assert.ok(st.body.banners.every((b) => ['info', 'success', 'warning'].includes(b.tone)));
+});
+
+test('runner health: the hourly checks are listed per runner', async () => {
+  const r = await call('GET', '/api/admin/runners/checks', c.owner);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.ok(Array.isArray(r.body.runners));
+  assert.equal((await call('GET', '/api/admin/runners/checks', c[DAVE])).status, 404);
+});
+
 test('only the owner deletes accounts, with type-to-confirm', async () => {
   assert.equal((await call('DELETE', `/api/admin/users/${ERIN}`, c[BOB], { confirm: ERIN })).status, 403);
   assert.equal((await call('DELETE', `/api/admin/users/${ERIN}`, c.owner, { confirm: 'wrong' })).status, 400);
