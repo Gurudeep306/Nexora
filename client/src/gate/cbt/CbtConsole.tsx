@@ -30,9 +30,9 @@ import type { GateQuestion } from '../types'
 import { useInk } from '@/lib/ink'
 import { readLook, writeLook, type CbtLook } from './classic'
 import './cbt-ink.css'
-import { STATUS_LABEL, SUBMIT_COLUMNS, cbtOptions, countStatuses, clearCbtSaved, formatHms, hasValue, loadSaved, type CbtResponse, type CbtSection, type QuestionStatus, type Saved } from './cbtCore'
+import { STATUS_LABEL, SUBMIT_COLUMNS, cbtOptions, countStatuses, clearCbtSaved, formatHms, hasValue, loadSaved, logChange, type CbtResponse, type CbtSection, type LogEntry, type QuestionStatus, type Saved } from './cbtCore'
 
-export type { CbtResponse, CbtSection, QuestionStatus } from './cbtCore'
+export type { CbtResponse, CbtSection, QuestionStatus, Saved as CbtSaved } from './cbtCore'
 
 /* ── Palette status chip (shape + colour, like TCS iON) ─────────────────── */
 
@@ -87,8 +87,12 @@ export interface CbtConsoleProps {
   negativeMarking?: boolean
   onExit: () => void
   exitLabel?: string
-  /** Grade the attempt; throw to show the error with a retry. */
-  onSubmit: (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>) => Promise<void>
+  /** Grade the attempt; throw to show the error with a retry. `full` adds the statuses, the open question and the change log. */
+  onSubmit: (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>, full: Saved) => Promise<void>
+  /** Resume from this state (a server attempt) instead of this browser's copy; null starts fresh. */
+  resumeFrom?: Saved | null
+  /** Each saved state, 1.5 s after the last change (a server attempt mirrors it). */
+  onMirror?: (state: Saved) => void
   /** Extra lines at the top of the instructions. */
   intro?: ReactNode
   /** A fixed end (ms since 1970), e.g. a contest's: the clock never runs past it, reloads included. */
@@ -112,6 +116,8 @@ export function CbtConsole({
   onSubmit,
   intro,
   deadline,
+  resumeFrom,
+  onMirror,
 }: CbtConsoleProps) {
   const { user } = useAuth()
   const ink = useInk()
@@ -123,7 +129,11 @@ export function CbtConsole({
   const inkLook = ink ? look : null
   const [phase, setPhase] = useState<'instructions' | 'exam' | 'done'>('instructions')
   const [agreed, setAgreed] = useState(false)
-  const [resume, setResume] = useState<Saved | null>(() => loadSaved(storageKey))
+  const [resume, setResume] = useState<Saved | null>(() => (resumeFrom !== undefined ? resumeFrom : loadSaved(storageKey)))
+  // Every saved change (question, before, after, seconds in): the result page's "Changes" view.
+  const logRef = useRef<LogEntry[]>([])
+  const mirrorRef = useRef(onMirror)
+  mirrorRef.current = onMirror
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [responses, setResponses] = useState<Record<string, CbtResponse>>({})
@@ -169,6 +179,7 @@ export function CbtConsole({
   const begin = (from: Saved | null) => {
     const initial: Record<string, QuestionStatus> = {}
     questions.forEach((q, idx) => (initial[q.id] = idx === 0 ? 'not-answered' : 'not-visited'))
+    logRef.current = from?.log ?? []
     if (from) {
       const at = Math.min(from.currentIndex, questions.length - 1)
       setResponses(from.responses)
@@ -200,19 +211,33 @@ export function CbtConsole({
     return () => clearInterval(t)
   }, [running, timeUp, capped])
 
-  // Keep the attempt across an accidental reload.
+  // Keep the attempt across an accidental reload, and mirror it to the server when there is one.
+  // A steady beat, not a wait after the last change: the clock changes every second, so a
+  // 1.5 s debounce on it never fired and the attempt was never saved while it ran.
+  const latestRef = useRef<Saved | null>(null)
+  latestRef.current = running ? { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex, log: logRef.current } : null
   useEffect(() => {
     if (!running) return
-    const t = setTimeout(() => {
+    let lastKey = ''
+    let lastSentAt = 0
+    const t = setInterval(() => {
+      const s = latestRef.current
+      if (!s) return
       try {
-        const s: Saved = { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex }
         localStorage.setItem(storageKey, JSON.stringify(s))
       } catch {
-        /* ignore */
+        /* storage full or blocked: the server copy (if any) still goes */
+      }
+      // The server gets each change, and the time spent at least every 30 s.
+      const key = JSON.stringify([s.responses, s.statusMap, s.currentIndex, s.log?.length ?? 0])
+      if (key !== lastKey || Date.now() - lastSentAt > 30_000) {
+        lastKey = key
+        lastSentAt = Date.now()
+        mirrorRef.current?.(s)
       }
     }, 1500)
-    return () => clearTimeout(t)
-  }, [running, responses, statusMap, timeRemaining, timeSpent, currentIndex, storageKey])
+    return () => clearInterval(t)
+  }, [running, storageKey])
 
   // Warn before closing the tab mid-exam.
   useEffect(() => {
@@ -260,6 +285,7 @@ export function CbtConsole({
     const next = { ...responses }
     if (has) next[id] = draft as CbtResponse
     else delete next[id]
+    logRef.current = logChange(logRef.current, id, responses[id], has ? (draft as CbtResponse) : null, durationMinutes * 60 - timeRemaining)
     setResponses(next)
     setStatusMap((prev) => ({ ...prev, [id]: mark ? (has ? 'answered-marked' : 'marked-for-review') : has ? 'answered' : 'not-answered' }))
     if (currentIndex < questions.length - 1) visit(currentIndex + 1, next)
@@ -269,6 +295,7 @@ export function CbtConsole({
     if (!currentQuestion) return
     const id = currentQuestion.id
     setDraft(undefined)
+    logRef.current = logChange(logRef.current, id, responses[id], null, durationMinutes * 60 - timeRemaining)
     setResponses((prev) => {
       const next = { ...prev }
       delete next[id]
@@ -332,7 +359,7 @@ export function CbtConsole({
     setIsSubmitting(true)
     setSubmitError(null)
     try {
-      await onSubmit(responses, timeSpent)
+      await onSubmit(responses, timeSpent, { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex, log: logRef.current })
       clearCbtSaved(storageKey)
       setResume(null)
       setPhase('done')

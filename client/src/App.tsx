@@ -10,6 +10,7 @@ const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) 
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
+import { BookmarksRoute, SavedRoute } from '@/pages/saved/SavedRoute'
 import { SiteGate } from '@/components/site/SiteGate'
 import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
@@ -88,7 +89,6 @@ const ExplorePage = lazy(pageLoaders.ExplorePage)
 const SocialPostPage = lazy(pageLoaders.SocialPostPage)
 const SocialTagPage = lazy(pageLoaders.SocialTagPage)
 const SubmissionsPage = lazy(pageLoaders.SubmissionsPage)
-const BookmarksPage = lazy(pageLoaders.BookmarksPage)
 const InboxPage = lazy(pageLoaders.InboxPage)
 const ProfilePage = lazy(pageLoaders.ProfilePage)
 const SettingsPage = lazy(pageLoaders.SettingsPage)
@@ -405,7 +405,8 @@ const router = createBrowserRouter(
         <Route path="/social/post/:id" element={<SocialPostPage />} />
         <Route path="/social/tag/:tag" element={<SocialTagPage />} />
         <Route path="/submissions" element={<SubmissionsPage />} />
-        <Route path="/bookmarks" element={<BookmarksPage />} />
+        <Route path="/bookmarks" element={<BookmarksRoute />} />
+        <Route path="/saved" element={<SavedRoute />} />
         <Route path="/inbox" element={<InboxPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/profile/:username" element={<ProfilePage />} />

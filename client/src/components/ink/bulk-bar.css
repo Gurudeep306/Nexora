@@ -1,0 +1,31 @@
+/* The bulk bar (05 §7): one floating bar; rises 8px and fades in 220ms, fades only under reduced motion. */
+:root[data-ui='ink'] .ink-bulk {
+  position: fixed; z-index: var(--z-sticky); inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: calc(100vw - 2 * var(--s4));
+  inset-block-end: calc(var(--s5) + env(safe-area-inset-bottom));
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4);
+  border-radius: var(--r-md); background-color: var(--surface-3); box-shadow: var(--shadow-float);
+  color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+  animation: ink-bulk-in 220ms var(--ease-enter) both;
+}
+:root[data-ui='ink'] .ink-bulk-acts { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+:root[data-ui='ink'] .ink-bulk-clear { position: relative; margin-inline-start: var(--s1); display: inline-flex; align-items: center; gap: var(--s2); block-size: 32px; padding-inline: var(--s2); border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); font: inherit; cursor: pointer; }
+:root[data-ui='ink'] .ink-bulk-clear::before { content: ''; position: absolute; inset-inline-start: calc(-1 * var(--s1)); inset-block: 8px; border-inline-start: 1px solid var(--hair); }
+:root[data-ui='ink'] .ink-bulk-clear:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .ink-bulk-clear-x { display: none; }
+:root[data-ui='ink'] .ink-bulk-clear kbd { color: var(--text-3); font: var(--w-ui) var(--t-cap) / 1 var(--font-ui); }
+@keyframes ink-bulk-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes ink-bulk-in { from { opacity: 0; } to { opacity: 1; } }
+}
+/* Phone: full width, one line (after the base rules so it wins). */
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .ink-bulk { inset-block-end: calc(var(--tabbar) + var(--s3) + env(safe-area-inset-bottom)); flex-wrap: nowrap; gap: var(--s1); padding-inline-start: var(--s3); }
+  :root[data-ui='ink'] .ink-bulk { inset-inline: var(--s3); inline-size: auto; max-inline-size: none; }
+  :root[data-ui='ink'] .ink-bulk-acts { flex: 1 1 auto; flex-wrap: nowrap; }
+  :root[data-ui='ink'] .ink-bulk-acts > *, :root[data-ui='ink'] .ink-bulk-clear { padding-inline: 6px; white-space: nowrap; }
+  :root[data-ui='ink'] .ink-bulk-clear { margin-inline-start: var(--s3); }
+  :root[data-ui='ink'] .ink-bulk-clear::before { inset-inline-start: calc(-1 * var(--s2)); }
+  :root[data-ui='ink'] .ink-bulk-n { white-space: nowrap; }
+  :root[data-ui='ink'] .ink-bulk-clear :is(kbd, .ink-bulk-clear-t) { display: none; }
+  :root[data-ui='ink'] .ink-bulk-clear .ink-bulk-clear-x { display: inline-block; }
+}
