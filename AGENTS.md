@@ -349,6 +349,13 @@ from a range, since test files run in parallel and a clash fails the run.
   ("RTP extension ID reassignment") the link rebuilds itself from the side
   that started it (`mesh.ts`, unstick/rebuild); keep that. Large audiences need the video server (Cloudflare or LiveKit,
   Admin → Live); direct mode holds 5 devices.
+  Rooms have a name the host changes (`PATCH /api/live/rooms/:code`); a
+  lecture opens in `prelive` until the teacher's `POST …/golive`. In
+  `signal.js` hands queue by `raisedAt` (raising again goes last) and lower
+  themselves after the owner's own `spoke` ping (3 s, mic on); `caption` and
+  `laser` pass straight on to the room, never stored, each with its own
+  per-socket budget, and lecture viewers send neither. Tests start their
+  server with `tests/helpers/live-server.js`.
 - **Messages, alerts and invites**: chats live in Community → Messages
   (`/social?tab=messages`; `/messages` only redirects there). That view fits
   the window exactly (`useFitHeight` in `MessagesTab.tsx`) so only the chat

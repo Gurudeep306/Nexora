@@ -53,6 +53,8 @@ function ensureTables() {
         last_at INTEGER NOT NULL,
         PRIMARY KEY (room_id, username)
       )`);
+      // A lecture opens before it starts ("prelive"); the teacher's "Go live" stamps this.
+      await run("ALTER TABLE live_rooms ADD COLUMN live_at INTEGER").catch(() => {});
       await run(`CREATE TABLE IF NOT EXISTS live_devices (
         token TEXT PRIMARY KEY,
         room_id TEXT NOT NULL,
@@ -111,12 +113,17 @@ function roomView(r, extra = {}) {
   return {
     code: r.code,
     title: r.title,
+    // The room's name (the plan's word for it; the same text as title).
+    name: r.title,
     host: r.host,
     mode: r.mode,
     visibility: r.visibility,
     locked: !!r.locked,
     isCall: !!r.is_call,
     kind: r.kind === "lecture" ? "lecture" : "room",
+    // A lecture waits ("prelive") until the teacher goes live; rooms have no stage state.
+    stage: r.kind === "lecture" ? (r.ended_at ? "ended" : r.live_at ? "live" : "prelive") : null,
+    liveAt: r.live_at || null,
     about: r.about_kind ? { kind: r.about_kind, target: r.about_target, title: r.about_title } : null,
     createdAt: r.created_at,
     endedAt: r.ended_at || null,
