@@ -24,6 +24,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useInk } from '@/lib/ink'
 import { LUCIDE_PACK, loadIconPack, packKey, useIconChoice, useIconPack } from './iconStore'
 import { LUCIDE_BASE } from './packs/lucide'
+import { LineIcon, type LineIconProps } from '@/icons/line/LineIcon'
 import type { IconName, IconOrBrand } from './names'
 import type { Glyph } from './packs/types'
 import './icon.css'
@@ -77,7 +78,13 @@ export interface GlyphIconProps extends Omit<IconProps, 'name' | 'set' | 'style'
   name?: never
 }
 
-export function Icon(props: (Omit<IconProps, 'name'> & { name: IconOrBrand; icon?: never }) | GlyphIconProps) {
+/** <Icon line="home" current />: a Nexora Line icon (docs/redesign/01 §6.5–6.8). */
+export type LineGlyphProps = LineIconProps & { name?: never; icon?: never }
+
+export function Icon(
+  props: (Omit<IconProps, 'name'> & { name: IconOrBrand; icon?: never; line?: never }) | (GlyphIconProps & { line?: never }) | LineGlyphProps,
+) {
+  if ('line' in props && props.line) return <LineIcon {...(props as LineIconProps)} />
   if ('icon' in props && props.icon) return <LucideGlyph {...(props as GlyphIconProps)} />
   return <PackIcon {...(props as IconProps)} />
 }
