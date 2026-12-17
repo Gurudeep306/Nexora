@@ -2442,6 +2442,12 @@ app.post("/api/settings", async (req, res) => {
         value = require("./ui-shell").uiShellValue(posted);
         if (value === null) return res.status(400).json({ ok: false, error: "ui_shell must be a JSON object" });
       }
+      // What the member is here for and their GATE year (Welcome, src/member-focus.js).
+      if (key === "focus" || key === "gate_year") {
+        const { focusValue, gateYearValue } = require("./member-focus");
+        value = key === "focus" ? focusValue(posted) : gateYearValue(posted);
+        if (value === null) return res.status(400).json({ ok: false, error: key === "focus" ? "Choose one of the listed reasons" : "Choose a GATE year from the list" });
+      }
       // A Codeforces handle imports that account's solves (/api/sync-solved),
       // so one handle can be linked to only one Nexora account.
       if (key === "cf_handle" && String(value).trim()) {
