@@ -28,13 +28,14 @@ import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
 import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
 import { SiteMapSection } from '@/components/admin/SiteMapSection'
 import { SystemSection } from '@/components/admin/SystemSection'
+import { SystemInk } from '@/components/admin/console/ink/SystemInk'
 import '@/components/admin/ai.css'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { useInk } from '@/lib/ink'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
-import { SystemInk } from '@/components/admin/console/ink/SystemInk'
+import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
 import type { AdminMe } from '@/components/admin/types'
 
@@ -187,6 +188,8 @@ export default function AdminPage() {
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
       {current?.id === 'moderation' && <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />}
       {current?.id === 'system' && (ink ? <SystemInk me={me} /> : <SystemSection me={me} />)}
+      {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
+      {current?.id === 'system' && <SystemSection me={me} />}
       {current?.id === 'audit' && <AuditSection me={me} />}
       {levelOf('users') !== 'none' && <UserDrawer username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />}
     </>
