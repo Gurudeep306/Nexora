@@ -41,6 +41,9 @@ const PUBLIC_API = new Set([
   "/api/user/check-username",
   "/api/user/forgot",
   "/api/user/reset",
+  // Passkey sign-in (src/routes/passkeys.js), like /api/user/login.
+  "/api/passkeys/login/options",
+  "/api/passkeys/login/verify",
   "/api/site/status",
   // The weekly Engineering health job (GitHub, never signed in) posts its
   // report with its own token; reading it stays staff only (src/routes/engineering.js).

@@ -136,3 +136,89 @@ test('the first-paint script sets data-solution-font, and the theme CSS defines 
     assert.match(css, new RegExp(`\\[data-solution-font="${f.id}"\\]\\{--font-solution:`));
   }
 });
+
+/* ─────────────── Nexora Ink (docs/redesign/01 §14.1) ─────────────── */
+
+const inkModule = () => theme('ink.ts');
+const colorModule = () => theme('color.ts');
+
+test('Nexora Ink: tokens match the tables in docs/redesign/00-decisions.md §3', async () => {
+  const { INK } = await inkModule();
+  const fs = require('node:fs');
+  const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'redesign', '00-decisions.md'), 'utf8');
+  const section = (title) => doc.slice(doc.indexOf(title), doc.indexOf('###', doc.indexOf(title) + title.length));
+  const KEY = { '--bg': 'bg', '--surface-1': 'surface1', '--surface-2': 'surface2', '--surface-3': 'surface3', '--hair': 'hair', '--edge': 'edge', '--text': 'text', '--text-2': 'text2', '--text-3': 'text3', '--link': 'link', '--stop': 'stop', '--ok': 'ok', '--warn': 'warn', '--err': 'err', '--selection': 'selection', '--stage': 'stage' };
+  for (const [mode, title] of [['dark', '### 3.1'], ['light', '### 3.2']]) {
+    const rows = section(title).split('\n').filter((l) => l.startsWith('| `--'));
+    assert.ok(rows.length >= 17, `${mode}: table read`);
+    for (const row of rows) {
+      const name = row.match(/`(--[a-z0-9-]+)`/)[1];
+      const hexes = row.match(/#[0-9A-Fa-f]{6}/g);
+      if (name === '--primary') {
+        assert.equal(INK[mode].primary.toUpperCase(), hexes[0].toUpperCase(), `${mode} --primary`);
+        assert.equal(INK[mode].onPrimary.toUpperCase(), hexes[1].toUpperCase(), `${mode} --on-primary`);
+        continue;
+      }
+      assert.ok(KEY[name], `${mode}: ${name} has a token`);
+      assert.equal(INK[mode][KEY[name]].toUpperCase(), hexes[0].toUpperCase(), `${mode} ${name}`);
+    }
+  }
+});
+
+test('Nexora Ink: every text token passes 4.5:1 on every surface and on selection, both modes', async () => {
+  const { INK } = await inkModule();
+  const { contrast, hexToOklch } = await colorModule();
+  const c = (a, b) => contrast(hexToOklch(a), hexToOklch(b));
+  for (const mode of ['dark', 'light']) {
+    const t = INK[mode];
+    for (const fg of ['text', 'text2', 'text3', 'link', 'ok', 'warn', 'err']) {
+      for (const bg of ['bg', 'surface1', 'surface2', 'surface3']) {
+        assert.ok(c(t[fg], t[bg]) >= 4.5, `${mode} ${fg} on ${bg}: ${c(t[fg], t[bg]).toFixed(2)}`);
+      }
+    }
+    for (const fg of ['text', 'text2', 'text3', 'link']) {
+      assert.ok(c(t[fg], t.selection) >= 4.5, `${mode} ${fg} on selection: ${c(t[fg], t.selection).toFixed(2)}`);
+    }
+  }
+});
+
+test('Nexora Ink: control edges, focus ring and the stop pass 3:1; filled buttons and the stage pass', async () => {
+  const { INK } = await inkModule();
+  const { contrast, hexToOklch } = await colorModule();
+  const c = (a, b) => contrast(hexToOklch(a), hexToOklch(b));
+  for (const mode of ['dark', 'light']) {
+    const t = INK[mode];
+    for (const bg of ['bg', 'surface1', 'surface2']) assert.ok(c(t.edge, t[bg]) >= 3, `${mode} edge on ${bg}: ${c(t.edge, t[bg]).toFixed(2)}`);
+    for (const bg of ['bg', 'surface1', 'surface3']) assert.ok(c(t.link, t[bg]) >= 3, `${mode} focus ring on ${bg}`);
+    for (const bg of ['bg', 'surface1', 'surface2', 'surface3']) assert.ok(c(t.stop, t[bg]) >= 3, `${mode} stop on ${bg}: ${c(t.stop, t[bg]).toFixed(2)}`);
+    assert.ok(c(t.onPrimary, t.primary) >= 7, `${mode} primary button`);
+    assert.ok(c(t.onLink, t.link) >= 4.5, `${mode} text on link fill`);
+    assert.ok(c(t.onErr, t.err) >= 4.5, `${mode} text on error fill: ${c(t.onErr, t.err).toFixed(2)}`);
+    for (const a of ['avatar1', 'avatar2', 'avatar3']) assert.ok(c(t.text2, t[a]) >= 4.5, `${mode} monogram on ${a}`);
+  }
+  // The stage is dark in both modes (D32), so its text uses the dark values.
+  assert.ok(c(INK.dark.text, INK.dark.stage) >= 7, 'stage text');
+  assert.ok(c(INK.dark.text2, INK.dark.stage) >= 4.5, 'stage secondary text');
+  assert.equal(INK.dark.stage, INK.light.stage, 'one stage colour in both modes');
+});
+
+test('Nexora Ink: the generated CSS defines every token in both modes, only under data-ui="ink"', async () => {
+  const { buildThemeCss } = await theme('themeCss.ts');
+  const { INK_VAR, INK_DERIVED } = await inkModule();
+  const css = buildThemeCss();
+  for (const mode of ['dark', 'light']) {
+    const block = css.match(new RegExp(`:root\\[data-ui='ink'\\]\\[data-mode='${mode}'\\]\\{([^}]*)\\}`));
+    assert.ok(block, `${mode} block present`);
+    for (const v of [...Object.values(INK_VAR), ...Object.keys(INK_DERIVED[mode])]) assert.match(block[1], new RegExp(`${v}:`), `${mode} defines ${v}`);
+    assert.match(block[1], new RegExp(`color-scheme:${mode}`));
+  }
+  // Exact: the OKLCH written for each token is the approved hex.
+  const { INK, inkOklch } = await inkModule();
+  const { oklchToHex } = await colorModule();
+  for (const mode of ['dark', 'light']) {
+    for (const [k, hex] of Object.entries(INK[mode])) {
+      const back = oklchToHex(inkOklch(hex).slice(6, -1)).toUpperCase();
+      assert.equal(back, hex.toUpperCase(), `${mode} ${k} round-trips`);
+    }
+  }
+});

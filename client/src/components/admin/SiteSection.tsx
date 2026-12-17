@@ -38,6 +38,12 @@ function useAct() {
   return { busy, act }
 }
 
+const INK_CHOICES = [
+  { id: 'off', name: 'Off', line: 'Everyone sees today’s look', done: 'Nexora Ink off' },
+  { id: 'staff', name: 'Staff', line: 'Only staff see the new look', done: 'Nexora Ink on for staff' },
+  { id: 'on', name: 'On', line: 'Everyone sees the new look', done: 'Nexora Ink on for everyone' },
+] as const
+
 /** Private mode, early access, registrations, feature flags, maintenance (site.settings). */
 export function SiteSettingsPanel() {
   const { data, loading, error, refetch } = useApi(() => api.get<SiteAdmin>('/api/admin/site'), [])
@@ -254,6 +260,34 @@ export function SiteSettingsPanel() {
           >
             Save
           </button>
+        </div>
+      </Panel>
+
+      <Panel
+        icon="palette"
+        title="Nexora Ink"
+        description="The new look, built in steps. Staff: only staff see it (open any page with ?ink=0 to compare). On: everyone sees it."
+      >
+        <div role="radiogroup" aria-label="Nexora Ink" className="grid grid-cols-3 gap-2">
+          {INK_CHOICES.map((c) => {
+            const current = (s.ui_ink ?? 'off') === c.id
+            return (
+              <button
+                key={c.id}
+                type="button"
+                role="radio"
+                aria-checked={current}
+                disabled={busy === 'ink'}
+                onClick={() => {
+                  if (!current) act('ink', () => api.put('/api/admin/site/ui-ink', { mode: c.id }), c.done, refetch)
+                }}
+                className={`ui-solid rounded-xl bg-bg-surface p-3 text-left transition-colors ${current ? 'ring-1 ring-accent-brand' : 'hover:bg-bg-surface-2'}`}
+              >
+                <span className="block text-[13.5px] font-medium text-text-primary">{c.name}</span>
+                <span className="block text-[12px] text-text-muted">{c.line}</span>
+              </button>
+            )
+          })}
         </div>
       </Panel>
 

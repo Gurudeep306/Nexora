@@ -382,7 +382,9 @@ test('question stats, similar questions, trends and plan', async () => {
   assert.ok(Object.keys(tr.marksBySubjectYear).length > 3);
 
   assert.equal((await call('GET', '/api/gate/me/plan', alice)).body.plan, null);
-  const plan = { examDate: '2027-02-01', hoursPerDay: 3, priorities: { algo: 3, cn: 1 }, days: [1, 3, 5] };
+  // A year ahead, so a past date (refused) never creeps in.
+  const ahead = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
+  const plan = { examDate: ahead, hoursPerDay: 3, priorities: { algo: 3, cn: 1 }, days: [1, 3, 5] };
   assert.deepEqual((await call('PUT', '/api/gate/me/plan', alice, plan)).body.plan, plan);
   assert.deepEqual((await call('GET', '/api/gate/me/plan', alice)).body.plan, plan);
   assert.equal((await call('GET', '/api/gate/me/plan', bob)).body.plan, null);
