@@ -9,15 +9,17 @@
   "Copied" in a polite live region (no toast).
 
   Colours follow the Nexora Ink code roles (01 §12.1: text, keyword grey,
-  quiet grey, one constant colour; comments italic). Until the Shiki themes
-  land (phase 2e, needs shiki@4.6.1), tokens come from the site's own small
-  tokenizer (learn/engine/code.ts), so the look already matches.
+  quiet grey, one constant colour; comments italic). The site's own small
+  tokenizer (learn/engine/code.ts) draws the first paint; Shiki (lib/shiki.ts,
+  in a worker, both modes at once) swaps its colours in without moving
+  anything. Pseudocode and plain text stay on the small tokenizer.
 */
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react"
 import { Check, Copy, WrapText } from "@/components/icon/lucide"
 import { Button } from "@/components/sc/button"
 import { codeFold } from "@/components/sc/data-rules"
 import { tokenize } from "@/learn/engine/code"
+import { highlight as shikiHighlight, SHIKI_LANG, type ShikiToken } from "@/lib/shiki"
 import { cn } from "@/lib/utils"
 
 type CodeLang = "cpp" | "c" | "java" | "python" | "js" | "go" | "rust" | "pseudo" | "text"
@@ -44,7 +46,19 @@ function readWrap(): boolean {
   }
 }
 
-function CodeLine({ text, lang }: { text: string; lang: CodeLang }) {
+function CodeLine({ text, lang, shiki }: { text: string; lang: CodeLang; shiki?: ShikiToken[] }) {
+  if (shiki) {
+    if (!shiki.length) return <> </>
+    return (
+      <>
+        {shiki.map((t, i) => (
+          <span key={i} data-sk="" style={t.s}>
+            {t.t}
+          </span>
+        ))}
+      </>
+    )
+  }
   if (lang === "text") return <>{text || " "}</>
   const toks = tokenize(text, lang)
   if (!toks.length) return <> </>
@@ -91,6 +105,21 @@ function CodeBlock({
   const id = useId()
   const fold = codeFold(lines.length, expanded)
   const marks = new Set(highlight)
+  const shikiLang = SHIKI_LANG[lang]
+  const [shiki, setShiki] = useState<{ code: string; lines: ShikiToken[][] } | null>(null)
+
+  useEffect(() => {
+    if (!shikiLang || diff) return
+    let live = true
+    shikiHighlight(lines.join("\n"), shikiLang).then(
+      (res) => live && res.length === lines.length && setShiki({ code, lines: res }),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [code, lines, shikiLang, diff])
+  const shikiLines = shiki?.code === code ? shiki.lines : undefined
 
   useEffect(() => {
     if (!copied) return
@@ -149,7 +178,7 @@ function CodeBlock({
                 )}
                 {change && <span className="sr-only">{change === "add" ? "added: " : "removed: "}</span>}
                 <span data-slot="code-line-text">
-                  <CodeLine text={body} lang={lang} />
+                  <CodeLine text={body} lang={lang} shiki={shikiLines?.[i]} />
                 </span>
                 {"\n"}
               </span>

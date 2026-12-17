@@ -1439,3 +1439,8 @@
 :root[data-ui='ink'] [data-slot='accordion-trigger'] > [data-slot='accordion-trigger-icon']:first-of-type { display: inline-block; }
 :root[data-ui='ink'] [data-slot='accordion-trigger'] > [data-slot='accordion-trigger-icon'] + [data-slot='accordion-trigger-icon'] { display: none; }
 :root[data-ui='ink'] [data-slot='accordion-trigger'][aria-expanded='true'] > [data-slot='accordion-trigger-icon']:first-of-type { transform: rotate(180deg); }
+
+/* Shiki tokens (01 §12.2): both modes ride on each token as variables; the mode picks one. */
+:root[data-ui='ink'][data-mode='light'] [data-sk] { color: var(--shiki-light); font-style: var(--shiki-light-font-style, normal); font-weight: var(--shiki-light-font-weight, inherit); text-decoration: var(--shiki-light-text-decoration, none); }
+:root[data-ui='ink'][data-mode='dark'] [data-sk] { color: var(--shiki-dark); font-style: var(--shiki-dark-font-style, normal); font-weight: var(--shiki-dark-font-weight, inherit); text-decoration: var(--shiki-dark-text-decoration, none); }
+:root[data-ui='ink'] [data-slot='code-block'][data-focus] [data-slot='code-line']:not([data-mark]) [data-sk] { color: inherit; font-style: normal; font-weight: inherit; }

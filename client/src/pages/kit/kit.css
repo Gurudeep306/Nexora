@@ -114,3 +114,11 @@
   :root[data-ui='ink'] .kit-motion-row { grid-template-columns: minmax(0, 1fr); }
   :root[data-ui='ink'] .kit-frame { --kit-sticky-top: 0px; }
 }
+
+/* Code theme: the three highlighters side by side on wide screens, stacked on phones. */
+:root[data-ui='ink'] .kit-code-compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); margin-block-start: var(--s4); }
+@media (min-width: 1280px) {
+  :root[data-ui='ink'] .kit-code-compare { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+:root[data-ui='ink'] .kit-code-pane { min-block-size: 200px; overflow: hidden; border-radius: var(--r-sm); background-color: var(--surface-1); }
+:root[data-ui='ink'] .kit-code-pane .cm-editor { max-block-size: 880px; }

@@ -16,7 +16,10 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { InkLine } from '@/components/ink/InkLine'
 import { BookOpen, FileText } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
-import { Cell, Demo, KitSection, StateGrid } from '../kit'
+import { lazy, Suspense, useState } from 'react'
+import { Segmented } from '@/components/sc/segmented'
+import { CODE_LANGS, SAMPLES, type SampleLang } from './codeSamples'
+import { Cell, Demo, KitSection, StateGrid, useKitMode } from '../kit'
 
 const BINARY = `#include <vector>
 using namespace std;
@@ -43,7 +46,7 @@ const DIFF = `def total(xs):
 
 export function CodeSection() {
   return (
-    <KitSection title="Code block" intro="Code to read and copy. Scrolls inside itself, never the page." source="Our part; Nexora Ink code roles (01 §12.1, Alabaster and Vesper rules, MIT). Shiki arrives with phase 2e.">
+    <KitSection title="Code block" intro="Code to read and copy. Scrolls inside itself, never the page." source="Our part; Nexora Ink code roles (01 §12.1, Alabaster and Vesper rules, MIT). Colours from Shiki 4.6.1 (MIT), drawn first by our small tokenizer.">
       <Demo title="C++ with a highlighted line and a file name">
         <CodeBlock code={BINARY} lang="cpp" filename="binary_search.cpp" highlight={[8]} />
       </Demo>
@@ -246,6 +249,40 @@ export function SurfaceSection() {
           </CollapsibleContent>
         </Collapsible>
       </Demo>
+    </KitSection>
+  )
+}
+
+const LANG_LABEL: Record<SampleLang, string> = { cpp: 'C++', java: 'Java', python: 'Python', js: 'JavaScript', c: 'C', go: 'Go', rust: 'Rust' }
+const MonacoPane = lazy(() => import('./codeThemePanes').then((m) => ({ default: m.MonacoPane })))
+const CodeMirrorPane = lazy(() => import('./codeThemePanes').then((m) => ({ default: m.CodeMirrorPane })))
+
+export function CodeThemeSection() {
+  const [lang, setLang] = useState<SampleLang>('cpp')
+  const mode = useKitMode()
+  const code = SAMPLES[lang]
+  return (
+    <KitSection
+      title="Code theme"
+      intro="One code theme everywhere: text, a keyword grey, a quiet grey and one colour for constants; definitions bold, comments italic."
+      source="Our theme from Alabaster and Vesper's rules (MIT, values only). Shiki 4.6.1 (MIT) in a worker; Monaco (MIT); CodeMirror 6 and its language packages (MIT)."
+    >
+      <Segmented label="Language" value={lang} onValueChange={setLang} options={CODE_LANGS.map((l) => ({ value: l, label: LANG_LABEL[l] }))} />
+      <div className="kit-code-compare">
+        <Demo title="Shiki (reading pages)">
+          <CodeBlock code={code} lang={lang} />
+        </Demo>
+        <Demo title="Monaco (desktop editor)">
+          <Suspense fallback={<p className="kit-p">Loading the editor…</p>}>
+            <MonacoPane code={code} lang={lang} mode={mode} />
+          </Suspense>
+        </Demo>
+        <Demo title="CodeMirror (phone editor)">
+          <Suspense fallback={<p className="kit-p">Loading the editor…</p>}>
+            <CodeMirrorPane code={code} lang={lang} mode={mode} />
+          </Suspense>
+        </Demo>
+      </div>
     </KitSection>
   )
 }

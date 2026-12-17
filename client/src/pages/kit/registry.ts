@@ -62,6 +62,7 @@ export const KIT_SECTIONS: KitSectionDef[] = [
   { id: 'skeleton', title: 'Skeleton', group: 'Data', Component: D.SkeletonSection },
   { id: 'empty', title: 'Empty states', group: 'Data', Component: D.EmptySection },
   { id: 'code', title: 'Code block', group: 'Content', Component: T.CodeSection },
+  { id: 'code-theme', title: 'Code theme', group: 'Content', Component: T.CodeThemeSection },
   { id: 'callout', title: 'Callout', group: 'Content', Component: T.CalloutSection },
   { id: 'sidenote', title: 'Sidenote', group: 'Content', Component: T.SidenoteSection },
   { id: 'figure', title: 'Figure', group: 'Content', Component: T.FigureSection },
