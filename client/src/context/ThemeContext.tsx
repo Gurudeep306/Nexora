@@ -4,6 +4,8 @@ import { PALETTE_BY_ID, DEFAULT_PALETTE, resolveMode, type Palette, type ThemeMo
 import { oklchToHex } from '@/theme/color'
 import { loadCodeFont, loadUiFont } from '@/theme/fontLoaders'
 import { STYLE_BY_ID } from '@/theme/styles'
+import { INK } from '@/theme/ink'
+import { useInk } from '@/lib/ink'
 
 export type Appearance = 'light' | 'dark' | 'system'
 export type { Look }
@@ -85,6 +87,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [appearance, setAppearanceState] = useState<Appearance>(readAppearance)
   const [system, setSystem] = useState<ThemeMode>(systemMode)
   const [look, setLookState] = useState<Look>(readLook)
+  const ink = useInk()
   const [recentThemes, setRecent] = useState<string[]>(readRecent)
   const shown = look
 
@@ -108,9 +111,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       else root.setAttribute(k, v)
     }
     root.classList.toggle('dark', mode === 'dark')
-    const bg = palette[mode]?.bg[0]
-    if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', oklchToHex(bg))
-  }, [shown, mode, palette])
+    const bg = ink ? INK[mode].bg : palette[mode]?.bg[0] && oklchToHex(palette[mode]!.bg[0])
+    if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg)
+  }, [shown, mode, palette, ink])
 
   useEffect(() => {
     void loadUiFont(shown.font)

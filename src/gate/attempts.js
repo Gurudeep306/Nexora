@@ -10,6 +10,7 @@
  */
 const { all, runBatch } = require("../db");
 const { invalidateNexusUser } = require("../nexus/user-cache");
+const { readReviewSettings } = require("./review-settings");
 
 const DAY_MS = 86400000;
 const MAX_RESPONSE_CHARS = 2000;
@@ -21,21 +22,49 @@ const EASE_MIN = 1.3;
 const EASE_MAX = 3.0;
 const round2 = (n) => Math.round(n * 100) / 100;
 
+/** Default share of reviews a member wants to recall (Anki FSRS's default). */
+const RETENTION_DEFAULT = 0.9;
+
+/**
+ * How a review grade (04 §3.7; 1 forgot, 2 partly recalled, 3 recalled with
+ * effort, 4 easily recalled) maps onto the scheduler: 1 is a lapse even when
+ * the answer was right; 2–4 are the old confidence 1–3. A wrong answer is a
+ * lapse whatever the grade.
+ */
+function confidenceOfGrade(grade) {
+  return grade === 2 ? 1 : grade === 3 ? 2 : grade === 4 ? 3 : undefined;
+}
+
 /**
  * SM-2 lite. Wrong (or revealed) → due tomorrow, ease −0.2 (min 1.3), streak
  * reset. Correct → interval 1 → 3 → interval × ease; confidence 1 lowers the
  * ease by 0.15, 3 raises it by 0.1 (2 or none leaves it).
+ *
+ * `opts.grade` (1–4) is the member's own rating after a review: 1 schedules a
+ * lapse; 2–4 stand for confidence 1–3. `opts.retention` (0.8–0.97) stretches
+ * or shrinks the grown intervals by ln(R) / ln(0.9), the interval–retention
+ * relation of FSRS (https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm),
+ * so 0.9 changes nothing.
  */
-function nextReview(prev, outcome, confidence, today = isoDay()) {
+function nextReview(prev, outcome, confidence, today = isoDay(), opts = {}) {
   let ease = prev && Number.isFinite(prev.ease) && prev.ease > 0 ? prev.ease : 2.5;
   let interval = prev && Number(prev.interval_days) > 0 ? Number(prev.interval_days) : 0;
   let streak = prev ? Number(prev.srs_streak) || 0 : 0;
-  if (outcome === "correct") {
+  const grade = [1, 2, 3, 4].includes(opts.grade) ? opts.grade : undefined;
+  if (grade !== undefined) confidence = confidenceOfGrade(grade);
+  const remembered = outcome === "correct" && grade !== 1;
+  if (remembered) {
     if (confidence === 1) ease -= 0.15;
     else if (confidence === 3) ease += 0.1;
     ease = Math.min(EASE_MAX, Math.max(EASE_MIN, ease));
     streak += 1;
-    interval = streak === 1 ? 1 : streak === 2 ? 3 : Math.max(1, Math.round(interval * ease));
+    if (streak === 1) interval = 1;
+    else if (streak === 2) interval = 3;
+    else {
+      const r = Number(opts.retention);
+      const factor = Number.isFinite(r) && r > 0 && r < 1 ? Math.log(r) / Math.log(RETENTION_DEFAULT) : 1;
+      interval = Math.max(1, Math.round(interval * ease * factor));
+    }
   } else {
     ease = Math.max(EASE_MIN, ease - 0.2);
     streak = 0;
@@ -58,10 +87,11 @@ function responseJson(response) {
 
 /**
  * @param {string} username   the session user
- * @param {Array<{ q, response, grade?, revealed?, timeMs?, mode, testId?, confidence? }>} entries
+ * @param {Array<{ q, response, grade?, revealed?, timeMs?, mode, testId?, confidence?, recall? }>} entries
  *   `grade` comes from gateQuestion() (src/gate/grade.js); entries with
  *   neither an answer nor `revealed` must be filtered out by the caller.
- * @param {{ negativeMarking?: boolean }} [opts]
+ *   `recall` is the member's own review grade, 1–4 (see nextReview).
+ * @param {{ negativeMarking?: boolean, retention?: number }} [opts]
  * @returns {Promise<Array<{ outcome, marks, review }>>}
  */
 async function recordAttempts(username, entries, opts = {}) {
@@ -71,11 +101,15 @@ async function recordAttempts(username, entries, opts = {}) {
   const today = isoDay(now);
   const ids = [...new Set(entries.map((e) => e.q.id))];
 
-  const prevRows = await all(
-    `SELECT question_id, outcome, ease, interval_days, srs_streak FROM gate_qstate
-     WHERE username=? AND question_id IN (${ids.map(() => "?").join(",")})`,
-    [username, ...ids],
-  );
+  const [prevRows, settings] = await Promise.all([
+    all(
+      `SELECT question_id, outcome, ease, interval_days, srs_streak FROM gate_qstate
+       WHERE username=? AND question_id IN (${ids.map(() => "?").join(",")})`,
+      [username, ...ids],
+    ),
+    opts.retention === undefined ? readReviewSettings(username) : null,
+  ]);
+  const retention = opts.retention ?? settings?.retention;
   const state = new Map(prevRows.map((r) => [r.question_id, r]));
   const delta = new Map(); // question_id → { attempts, correct }
 
@@ -87,7 +121,8 @@ async function recordAttempts(username, entries, opts = {}) {
     if (opts.negativeMarking === false && marks < 0) marks = 0;
     marks = round2(marks);
     const prev = state.get(e.q.id);
-    const sched = nextReview(prev, outcome, e.confidence, today);
+    const recall = [1, 2, 3, 4].includes(e.recall) ? e.recall : null;
+    const sched = nextReview(prev, outcome, e.confidence, today, { grade: recall ?? undefined, retention });
     // A "show answer" never hides an earlier real result.
     const shownOutcome = outcome === "revealed" && prev && prev.outcome ? prev.outcome : outcome;
     state.set(e.q.id, { ...(prev || {}), question_id: e.q.id, outcome: shownOutcome, ...sched });
@@ -99,7 +134,7 @@ async function recordAttempts(username, entries, opts = {}) {
     attemptRows.push([
       username, e.q.id, e.q.paper || null, e.q.exam || null, Number(e.q.year) || null,
       e.q.subject || null, e.q.topic || null, e.q.type || null,
-      responseJson(revealed ? null : e.response), outcome, marks, timeMs, e.mode, e.testId || null, now,
+      responseJson(revealed ? null : e.response), outcome, marks, timeMs, e.mode, e.testId || null, now, recall,
     ]);
     return { outcome, marks, review: reviewState(sched) };
   });
@@ -108,8 +143,8 @@ async function recordAttempts(username, entries, opts = {}) {
   for (let i = 0; i < attemptRows.length; i += 60) {
     const chunk = attemptRows.slice(i, i + 60);
     stmts.push([
-      `INSERT INTO gate_attempts(username, question_id, paper, exam, year, subject, topic, type, response, outcome, marks, time_ms, mode, test_id, created_at)
-       VALUES ${chunk.map(() => "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").join(",")}`,
+      `INSERT INTO gate_attempts(username, question_id, paper, exam, year, subject, topic, type, response, outcome, marks, time_ms, mode, test_id, created_at, grade)
+       VALUES ${chunk.map(() => "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").join(",")}`,
       chunk.flat(),
     ]);
   }
@@ -145,4 +180,4 @@ async function recordAttempts(username, entries, opts = {}) {
   return results;
 }
 
-module.exports = { recordAttempts, nextReview, reviewState, isoDay, addDays, DAY_MS };
+module.exports = { recordAttempts, nextReview, confidenceOfGrade, RETENTION_DEFAULT, reviewState, isoDay, addDays, DAY_MS };

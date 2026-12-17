@@ -32,6 +32,7 @@ export const NAV_SECTIONS: NavSection[] = [
     title: 'Grow',
     items: [
       { to: '/courses', label: 'Courses', icon: 'learn' },
+      { to: '/engineering', label: 'Engineering', icon: 'route' },
       { to: '/gate', label: 'GATE', icon: 'gate' },
       { to: '/courses?view=ranks', label: 'Ranks', icon: 'nexus' },
       { to: '/analytics', label: 'Analytics', icon: 'analytics' },
