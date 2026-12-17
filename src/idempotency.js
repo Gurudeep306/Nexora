@@ -12,6 +12,8 @@
 //   - an answer is kept 24 hours, in the cache store (idem_keys);
 //   - the same key on a different method or address is refused (422);
 //   - the same key while the first request is still running is refused (409);
+//     once its answer is sent, the same key gets that answer at once, even
+//     while it is still being written to the store;
 //   - server errors (5xx) are not kept, so a retry runs again.
 // Requests without the header, reads, and signed-out requests pass through.
 
@@ -23,6 +25,9 @@ const PRUNE_EVERY_MS = 10 * 60 * 1000;
 
 function createIdempotency({ get, run, me, now = Date.now, ttlMs = DAY_MS }) {
   const pending = new Set();
+  // Answers already sent whose row is still being written: a retry that comes
+  // straight back gets the answer from here, not a 409.
+  const settling = new Map();
   let lastPrune = 0;
 
   function prune() {
@@ -42,6 +47,8 @@ function createIdempotency({ get, run, me, now = Date.now, ttlMs = DAY_MS }) {
     }
     const path = String(req.originalUrl || req.url || "").split("?")[0];
     const id = `${username}\n${key}`;
+    const sent = settling.get(id);
+    if (sent) return replay(req, res, path, sent);
     if (pending.has(id)) {
       return res.status(409).json({ ok: false, code: "idem_in_progress", error: "This change is still being saved." });
     }
@@ -60,11 +67,7 @@ function createIdempotency({ get, run, me, now = Date.now, ttlMs = DAY_MS }) {
       );
       if (row) {
         release();
-        if (row.method !== req.method || row.path !== path) {
-          return res.status(422).json({ ok: false, code: "idem_mismatch", error: "This Idempotency-Key was used for a different request." });
-        }
-        res.set("Idempotent-Replayed", "true");
-        return res.status(Number(row.status)).type("application/json").send(row.response);
+        return replay(req, res, path, row);
       }
     } catch {
       // The cache store is unreachable: run the request as if there were no key.
@@ -87,12 +90,16 @@ function createIdempotency({ get, run, me, now = Date.now, ttlMs = DAY_MS }) {
       const status = res.statusCode;
       const json = /json/i.test(String(res.get("Content-Type") || ""));
       if (status >= 500 || body === null || !json || body.length > MAX_STORED) return release();
+      settling.set(id, { method: req.method, path, status, response: body });
       run(
         "INSERT OR REPLACE INTO idem_keys(username, key, method, path, status, response, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
         [username, key, req.method, path, status, body, now()],
       )
         .catch(() => {})
-        .finally(release);
+        .finally(() => {
+          settling.delete(id);
+          release();
+        });
       prune();
     };
     res.on("finish", done);
@@ -101,6 +108,15 @@ function createIdempotency({ get, run, me, now = Date.now, ttlMs = DAY_MS }) {
     });
     next();
   };
+}
+
+/** Send a kept answer again, or refuse a key reused on another request. */
+function replay(req, res, path, row) {
+  if (row.method !== req.method || row.path !== path) {
+    return res.status(422).json({ ok: false, code: "idem_mismatch", error: "This Idempotency-Key was used for a different request." });
+  }
+  res.set("Idempotent-Replayed", "true");
+  return res.status(Number(row.status)).type("application/json").send(row.response);
 }
 
 module.exports = { createIdempotency, KEY_RE, DAY_MS };

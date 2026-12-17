@@ -13,9 +13,13 @@ const laneSchema = require('../src/schema/lane-c1');
 const { storeOfSql } = require('../src/db-stores');
 const { freePort } = require('./helpers/free-port');
 
-async function setup() {
+async function setup({ slowWriteMs = 0 } = {}) {
   const db = new DatabaseSync(':memory:');
-  const run = async (sql, params = []) => db.prepare(sql).run(...params);
+  const run = async (sql, params = []) => {
+    // A busy store: the answer is written well after it was sent.
+    if (slowWriteMs && /^INSERT/.test(sql)) await new Promise((r) => setTimeout(r, slowWriteMs));
+    return db.prepare(sql).run(...params);
+  };
   const get = async (sql, params = []) => db.prepare(sql).get(...params);
   await laneSchema({ runBatch: async (stmts) => stmts.forEach(([sql, p]) => db.prepare(sql).run(...(p || []))) });
   let clock = 1_000_000;
@@ -134,6 +138,29 @@ test('the same key while the first is still running gets 409', async () => {
     const [a, b] = await Promise.all([s.call('POST', '/api/slow', { key: 'slow-key-01' }), new Promise((r) => setTimeout(r, 20)).then(() => s.call('POST', '/api/slow', { key: 'slow-key-01' }))]);
     assert.equal(a.status, 200);
     assert.equal(b.status, 409);
+    assert.equal(s.count(), 1);
+  } finally {
+    await s.close();
+  }
+});
+
+test('a retry right after the answer replays it while the row is still being written', async () => {
+  const s = await setup({ slowWriteMs: 300 });
+  try {
+    const a = await s.call('POST', '/api/notes', { key: 'key-fast-0001', body: { text: 'one' } });
+    assert.equal(a.status, 201);
+    const b = await s.call('POST', '/api/notes', { key: 'key-fast-0001', body: { text: 'two' } });
+    assert.equal(b.status, 201);
+    assert.equal(b.headers.get('idempotent-replayed'), 'true');
+    assert.deepEqual(await b.json(), await a.json());
+    assert.equal(s.count(), 1, 'the write ran once');
+    // Another address with the same key is still refused while it settles.
+    const c = await s.call('POST', '/api/slow', { key: 'key-fast-0001' });
+    assert.equal(c.status, 422);
+    await new Promise((r) => setTimeout(r, 350));
+    assert.equal(s.rows(), 1);
+    const d = await s.call('POST', '/api/notes', { key: 'key-fast-0001', body: { text: 'three' } });
+    assert.equal(d.headers.get('idempotent-replayed'), 'true');
     assert.equal(s.count(), 1);
   } finally {
     await s.close();
