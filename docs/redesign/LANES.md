@@ -109,6 +109,7 @@ request. Never edit the other lane's files yourself.
 | 2026-12-17 | C3 (T1) → whoever owns profiles (C2 `src/routes/me.js`, or C3 T2) | A member's college on the profile (e.g. `users.college`, chosen from a list so names match). The GATE leaderboard's `scope=college` (04 §3.13) answers `collegeSet: false` and an empty board until it exists; then it only needs the column name. | |
 | 2026-12-17 | C3 (T2) → C2 | Member search and who-to-follow show the "deleted-member" account (`src/account-delete.js` GHOST). Please filter it with `notHiddenSql(col)` / `isHiddenMember(name)` from `src/members/hidden.js` in `GET /api/user/search` (`src/routes/auth.js`; the copy in `src/server.js` is shadowed by it), and in `src/routes/social.js` search, suggestions and member lists, with a test like `tests/hidden-members.test.js`. | |
 | 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
+| 2026-12-17 | C3 (T1) → C2 | "Reset progress" (`POST /api/reset-progress`, `src/server.js`) clears GATE tables from a fixed list that misses two that hold a member's GATE progress: `gate_paper_attempts` (#438) and `gate_collection_items` (#450). Please add both to that list, with a test that a reset leaves none of the member's rows. | |
 
 ---
 
