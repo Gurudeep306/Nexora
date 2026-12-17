@@ -178,7 +178,7 @@ function Header() {
 /* ───────────────────────── hero (Tailark hero section one) ───────────────────────── */
 
 /** A real screen of the site, in the mode the visitor is looking at (both are loaded lazily but the hero). */
-function Shot({ name, alt, eager }: { name: 'reader' | 'gate' | 'map'; alt: string; eager?: boolean }) {
+function Shot({ name, alt, eager }: { name: 'reader' | 'gate' | 'map' | 'engineering'; alt: string; eager?: boolean }) {
   const common = { width: 2400, height: 1500, decoding: 'async' as const, loading: eager ? ('eager' as const) : ('lazy' as const), className: 'lh-shot-img' }
   return (
     <>
@@ -263,7 +263,7 @@ function Hero() {
 
 /* ───────────────────────── tour (Tailark content sections, image beside text) ───────────────────────── */
 
-const TOUR: { id: string; kicker: string; title: string; text: string; points: string[]; shot: 'reader' | 'gate' | 'map'; url: string; alt: string; link: [string, string] }[] = [
+const TOUR: { id: string; kicker: string; title: string; text: string; points: string[]; shot: 'reader' | 'gate' | 'map' | 'engineering'; url: string; alt: string; link: [string, string] }[] = [
   {
     id: 'gate',
     kicker: 'GATE CSE',
@@ -285,6 +285,17 @@ const TOUR: { id: string; kicker: string; title: string; text: string; points: s
     url: 'nexoraguru.in/courses',
     alt: 'The Courses map: subjects such as Data Structures, Discrete Mathematics and Linear Algebra, joined by arrows to what they need first.',
     link: ['See all courses', '/courses'],
+  },
+  {
+    id: 'engineering',
+    kicker: 'Nexora Engineering',
+    title: 'How software works, shown live',
+    text: 'Follow one request from your browser to a server and back. The first page times your own visit, and the lessons run real engines you drive, not videos.',
+    points: ['Your own connection, timed as the page opens', 'Send, break and fix it yourself in every lesson', 'Try the first lessons without an account'],
+    shot: 'engineering',
+    url: 'nexoraguru.in/engineering',
+    alt: 'Nexora Engineering: the visit to the page timed live, step by step: the name looked up, the secure connection, the page asked for and drawn, then the path of modules.',
+    link: ['Open Nexora Engineering', '/engineering'],
   },
 ]
 
