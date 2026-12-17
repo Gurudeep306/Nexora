@@ -330,7 +330,7 @@ export function InkConsole({
             </ol>
           </nav>
           <span className="aci-spacer" />
-          <button type="button" className="aci-topfind" onClick={() => setFind(true)} aria-label="Find (⌘K)">
+          <button type="button" className="aci-topfind" onClick={() => setFind(true)} aria-label="Find ⌘K" aria-keyshortcuts="Meta+K Control+K">
             <Icon icon={Search} size={16} />
             <span className="aci-topfind-text">Find</span>
             <kbd className="aci-kbd">⌘K</kbd>
