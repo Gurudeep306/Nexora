@@ -80,7 +80,7 @@ function ModeSwitch() {
   )
 }
 
-/** A still of the real product, swapped by the site's mode (not the OS's). Fails to its caption only. */
+/** A still of the real product in the new look (scripts/landing/capture.cjs --ink), swapped by the site's mode (not the OS's). Fails to its caption only. */
 function Still({ name, n, caption, alt, eager = false }: { name: string; n: number; caption: string; alt: string; eager?: boolean }) {
   const { mode } = useTheme()
   const [failed, setFailed] = useState(false)
@@ -88,7 +88,7 @@ function Still({ name, n, caption, alt, eager = false }: { name: string; n: numb
     <figure className="li-fig">
       {!failed && (
         <img
-          src={`/landing/${name}-${mode === 'dark' ? 'dark' : 'light'}.webp`}
+          src={`/landing/${name}-ink-${mode === 'dark' ? 'dark' : 'light'}.webp`}
           width={2400}
           height={1500}
           alt={alt}
@@ -470,7 +470,7 @@ export default function LandingInk() {
             name: 'gate',
             n: 3,
             caption: 'A GATE CSE 2023 question with its solution.',
-            alt: 'GATE practice: a list of questions on the left and a 2023 question on CPU scheduling with its marked answers.',
+            alt: 'GATE practice: a 2023 question on CPU scheduling with its marked answers and solution, and the question numbers on the right.',
           }}
         />
         <div className="li-wrap li-section li-pair">
