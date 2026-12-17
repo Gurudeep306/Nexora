@@ -29,6 +29,7 @@ import './theme/themes.css'
 import './theme/personal.css'
 // Nexora Ink (docs/redesign): tokens, then the bridge that points old names at them. Both apply only under <html data-ui="ink">.
 import './styles/ink.css'
+import './styles/ink-kit.css'
 import './styles/ink-bridge.css'
 import { loadCodeFont, loadUiFont } from './theme/fontLoaders'
 import App from './App'

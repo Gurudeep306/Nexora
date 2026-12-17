@@ -1,0 +1,162 @@
+/*
+  Nexora Ink — the kit (docs/redesign/01 §9–§11).
+
+  The parts in components/sc are shadcn/ui on Base UI (MIT). Old pages still
+  use them in today's look, so their class strings are left as generated and
+  the Ink look is written here instead, keyed on the attributes shadcn already
+  puts on every part (data-slot, data-variant, data-size). This sheet is not
+  in a cascade layer, so it wins over the Tailwind utilities in the TSX — and
+  every selector starts with :root[data-ui='ink'], so nothing here applies
+  while the switch is off. The 01 §10.3 rewrite table is applied by these
+  rules (see the "rewrite" comments).
+
+  Each part only sets what the kit owns (colour, height, padding, radius,
+  type, motion); a page's own width and margin classes keep working.
+*/
+
+/* ───────────── 9. The signature ───────────── */
+
+:root[data-ui='ink'] .ink-stop {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--stop-size);
+  block-size: var(--stop-size);
+  border-radius: var(--r-full);
+  background-color: var(--stop);
+  vertical-align: middle;
+}
+:root[data-ui='ink'] .ink-stop[data-size='display'] { inline-size: var(--stop-size-display); block-size: var(--stop-size-display); }
+
+:root[data-ui='ink'] .ink-line {
+  position: relative;
+  display: block;
+  flex: none;
+  background-color: var(--text);
+  transform-origin: left center;
+}
+:root[data-ui='ink'] .ink-line[data-orientation='h'] { inline-size: var(--ink-line-length, 100%); block-size: var(--ink-line); }
+:root[data-ui='ink'] .ink-line[data-orientation='v'] { block-size: var(--ink-line-length, 100%); inline-size: var(--ink-line); transform-origin: center top; }
+:root[data-ui='ink'] .ink-line[data-tone='quiet'] { background-color: var(--text-3); }
+/* the line ends at the stop's centre */
+:root[data-ui='ink'] .ink-line > .ink-line-stop { position: absolute; }
+:root[data-ui='ink'] .ink-line[data-orientation='h'] > .ink-line-stop { inset-inline-end: calc(var(--stop-size) / -2); inset-block-start: 50%; translate: 0 -50%; }
+:root[data-ui='ink'] .ink-line[data-orientation='v'] > .ink-line-stop { inset-block-end: calc(var(--stop-size) / -2); inset-inline-start: 50%; translate: -50% 0; }
+/* the three pen moments only (01 §9.6) */
+:root[data-ui='ink'] .ink-line[data-write][data-orientation='h'] { animation: ink-write-x 600ms var(--ease-enter) both; }
+:root[data-ui='ink'] .ink-line[data-write][data-orientation='v'] { animation: ink-write-y 600ms var(--ease-enter) both; }
+:root[data-ui='ink'] .ink-line[data-write] > .ink-line-stop { animation: ink-fade-in 120ms var(--ease-enter) 600ms both; }
+@keyframes ink-write-x { from { transform: scaleX(0); } }
+@keyframes ink-write-y { from { transform: scaleY(0); } }
+
+/* NavUnderline (01 §9.3) */
+:root[data-ui='ink'] .ink-nav-u { display: inline-grid; grid-template-areas: 'label' 'mark'; justify-items: start; }
+:root[data-ui='ink'] .ink-nav-u-label { grid-area: label; }
+:root[data-ui='ink'] .ink-nav-u-mark { grid-area: mark; display: flex; align-items: center; block-size: 0; margin-block-start: 2px; pointer-events: none; }
+:root[data-ui='ink'] .ink-nav-u-line { block-size: var(--ink-line); inline-size: calc(100% + 8px); background-color: var(--text); }
+:root[data-ui='ink'] .ink-nav-u[data-variant='row'] .ink-nav-u-mark { inline-size: calc(100% + 8px); }
+:root[data-ui='ink'] .ink-nav-u[data-variant='row'] .ink-nav-u-line { inline-size: 100%; }
+:root[data-ui='ink'] .ink-nav-u[data-variant='row'] .ink-nav-u-mark .ink-stop,
+:root[data-ui='ink'] .ink-nav-u[data-variant='tab'] .ink-nav-u-mark .ink-stop { margin-inline-start: calc(var(--stop-size) / -2); }
+:root[data-ui='ink'] .ink-nav-u[data-variant='tab'] { justify-items: center; }
+:root[data-ui='ink'] .ink-nav-u[data-variant='tab'] .ink-nav-u-line { inline-size: 16px; }
+:root[data-ui='ink'] .ink-nav-u[data-variant='tab'] .ink-nav-u-mark { margin-block-start: 4px; translate: calc(var(--stop-size) / 4) 0; }
+:root[data-ui='ink'] .ink-nav-u[data-variant='rail'] { justify-items: center; }
+:root[data-ui='ink'] .ink-nav-u[data-variant='rail'] .ink-nav-u-mark { margin-block-start: 4px; block-size: var(--stop-size); }
+
+/* ProgressRule (01 §9.4) */
+:root[data-ui='ink'] .ink-progress { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .ink-progress-track { position: relative; flex: 1 1 auto; min-inline-size: 0; block-size: var(--stop-size); display: flex; align-items: center; }
+:root[data-ui='ink'] .ink-progress-track::before { content: ''; position: absolute; inset-inline: 0; block-size: var(--hair-w); background-color: var(--hair); }
+:root[data-ui='ink'] .ink-progress-fill {
+  position: absolute;
+  inset-inline: 0;
+  block-size: var(--ink-line);
+  background-color: var(--text);
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-enter);
+}
+:root[data-ui='ink'] .ink-progress-head {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  transform: translateX(calc((var(--p) - 1) * 100%));
+  transition: transform 300ms var(--ease-enter);
+}
+:root[data-ui='ink'] .ink-progress-head > .ink-stop { margin-inline-end: calc(var(--stop-size) / -2); }
+:root[data-ui='ink'] .ink-progress-label { flex: none; font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); color: var(--text-3); white-space: nowrap; }
+:root[data-ui='ink'] .ink-progress[data-state='done'] .ink-progress-label { color: var(--text-2); }
+:root[data-ui='ink'] .ink-progress-seg {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 24%;
+  block-size: var(--ink-line);
+  background-color: var(--text);
+  animation: ink-progress-slide 1.2s linear infinite;
+}
+@keyframes ink-progress-slide { from { transform: translateX(-100%); } to { transform: translateX(417%); } }
+:root[data-ui='ink'] .ink-progress[data-state='indeterminate'] .ink-progress-track { overflow: hidden; }
+:root[data-ui='ink'] .ink-progress-working { display: none; }
+:root[data-ui='ink'] .ink-progress[data-size='read'] { inline-size: 100%; }
+/* moment 3: the last segment writes itself, then the stop lands */
+:root[data-ui='ink'] .ink-progress[data-write] :is(.ink-progress-fill, .ink-progress-head) { transition-duration: 600ms; }
+:root[data-ui='ink'] .ink-progress[data-write][data-state='done'] .ink-progress-head .ink-stop { animation: ink-fade-in 120ms var(--ease-enter) 600ms both; }
+
+/* StepTrace (01 §9.5): vertical below 640px, horizontal above (orientation="auto") */
+:root[data-ui='ink'] .ink-steps { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .ink-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px auto 1fr;
+  align-items: start;
+  column-gap: var(--s2);
+  min-block-size: 44px;
+  font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .ink-step[data-state='current'] { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .ink-step-num { grid-column: 2; }
+:root[data-ui='ink'] .ink-step-label { grid-column: 3; }
+:root[data-ui='ink'] .ink-step-mark { grid-column: 1; grid-row: 1; display: flex; justify-content: center; align-items: center; block-size: var(--lh-sm); position: relative; z-index: 1; }
+:root[data-ui='ink'] .ink-step-check { color: var(--text-3); background-color: var(--bg); }
+:root[data-ui='ink'] .ink-step-stop { display: none; }
+/* the vertical line at x=8px: walked part ink, the rest a hairline */
+:root[data-ui='ink'] .ink-step-conn { position: absolute; inset-inline-start: 7.25px; inset-block-start: -24px; block-size: calc(24px + 4px); inline-size: var(--hair-w); background-color: var(--hair); }
+:root[data-ui='ink'] .ink-step-conn[data-walked] { inline-size: var(--ink-line); inset-inline-start: 7.25px; background-color: var(--text); }
+@media (min-width: 640px) {
+  :root[data-ui='ink'] .ink-steps:is([data-orientation='auto'], [data-orientation='h']) { flex-direction: row; flex-wrap: wrap; align-items: center; row-gap: var(--s2); }
+  :root[data-ui='ink'] .ink-steps:is([data-orientation='auto'], [data-orientation='h']) .ink-step { display: flex; align-items: center; gap: var(--s2); min-block-size: 0; }
+  :root[data-ui='ink'] .ink-steps:is([data-orientation='auto'], [data-orientation='h']) .ink-step-mark { display: none; }
+  :root[data-ui='ink'] .ink-steps:is([data-orientation='auto'], [data-orientation='h']) .ink-step-stop { display: inline-flex; }
+  :root[data-ui='ink'] .ink-steps:is([data-orientation='auto'], [data-orientation='h']) .ink-step-conn { position: static; inline-size: var(--s6); block-size: var(--hair-w); margin-inline: var(--s1) var(--s2); }
+  :root[data-ui='ink'] .ink-steps:is([data-orientation='auto'], [data-orientation='h']) .ink-step-conn[data-walked] { block-size: var(--ink-line); inline-size: var(--s6); }
+}
+:root[data-ui='ink'] .ink-steps[data-orientation='h'] { flex-direction: row; flex-wrap: wrap; align-items: center; row-gap: var(--s2); }
+:root[data-ui='ink'] .ink-steps[data-orientation='h'] .ink-step { display: flex; align-items: center; gap: var(--s2); min-block-size: 0; }
+:root[data-ui='ink'] .ink-steps[data-orientation='h'] .ink-step-mark { display: none; }
+:root[data-ui='ink'] .ink-steps[data-orientation='h'] .ink-step-stop { display: inline-flex; }
+:root[data-ui='ink'] .ink-steps[data-orientation='h'] .ink-step-conn { position: static; inline-size: var(--s6); block-size: var(--hair-w); margin-inline: var(--s1) var(--s2); }
+:root[data-ui='ink'] .ink-steps[data-orientation='h'] .ink-step-conn[data-walked] { block-size: var(--ink-line); }
+
+/* PenWrite (01 §9.6) */
+:root[data-ui='ink'] .ink-pen { color: var(--text); overflow: visible; }
+:root[data-ui='ink'] .ink-pen-stop { fill: var(--stop); }
+
+@media (forced-colors: active) {
+  :root[data-ui='ink'] :is(.ink-nav-u-line, .ink-progress-fill, .ink-progress-seg, .ink-step-conn[data-walked]) { forced-color-adjust: none; background-color: CanvasText; }
+  :root[data-ui='ink'] .ink-pen-stop { fill: CanvasText; }
+}
+
+/* Reduced motion: nothing moves; the indeterminate rule says "Working…" instead */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] :is(.ink-progress-fill, .ink-progress-head) { transition: none; }
+  :root[data-ui='ink'] :is(.ink-line[data-write], .ink-line[data-write] > .ink-line-stop, .ink-progress-head .ink-stop) { animation: none; }
+  :root[data-ui='ink'] .ink-progress-seg { animation: none; display: none; }
+  :root[data-ui='ink'] .ink-progress-working { display: inline; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] :is(.ink-progress-fill, .ink-progress-head) { transition: none; }
+:root[data-ui='ink'][data-reduce-motion='on'] :is(.ink-line[data-write], .ink-line[data-write] > .ink-line-stop, .ink-progress-head .ink-stop) { animation: none; }
+:root[data-ui='ink'][data-reduce-motion='on'] .ink-progress-seg { animation: none; display: none; }
+:root[data-ui='ink'][data-reduce-motion='on'] .ink-progress-working { display: inline; }
