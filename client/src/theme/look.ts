@@ -160,3 +160,62 @@ export function lookAttributes(look: Look, mode: 'dark' | 'light'): Record<strin
     'data-tab-style': look.tabStyle === 'theme' ? undefined : look.tabStyle,
   }
 }
+
+/* ───────────── Nexora Ink: Look v7 (docs/redesign/01 §4.2, 06 E6, D39) ─────────────
+   Under the ui_ink switch Appearance keeps five things: Light / Dark (the
+   appearance key, unchanged), text size, reading font, reduce motion and
+   underlined links. Everything else of v6 is dropped, never an error. The v6
+   look stays stored and in use for the old look until the flip. */
+
+export interface LookV7 {
+  v: 7
+  /** Small 15px · Default 16px · Large 18px root size (06 E6). */
+  textSize: 'sm' | 'md' | 'lg'
+  /** Book = Newsreader (default), Plain = Inter (D7). */
+  readFont: 'book' | 'plain'
+  reduceMotion: 'system' | 'on'
+  underlineLinks: boolean
+}
+
+export const LOOK_V7_KEY = 'nexora:look-ink'
+export const DEFAULT_LOOK_V7: LookV7 = { v: 7, textSize: 'md', readFont: 'book', reduceMotion: 'system', underlineLinks: false }
+
+/**
+ * Any saved look (v1–v7, or garbage) → a valid v7. Self-contained (no imports,
+ * no outer names), because the first-paint script in index.html runs its source.
+ * v6 and older: textSize small → sm, default → md, large and xl → lg (and the
+ * v1–v2 fontSize names); a sans reading face → plain, a serif or the theme's → book.
+ */
+export function sanitizeLookV7(raw: unknown): LookV7 {
+  const r: Record<string, unknown> = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {}
+  const s = (v: unknown) => (typeof v === 'string' ? v : '')
+  if (r.v === 7) {
+    const t = s(r.textSize)
+    return {
+      v: 7,
+      textSize: t === 'sm' || t === 'lg' ? t : 'md',
+      readFont: s(r.readFont) === 'plain' ? 'plain' : 'book',
+      reduceMotion: s(r.reduceMotion) === 'on' ? 'on' : 'system',
+      underlineLinks: r.underlineLinks === true,
+    }
+  }
+  const size = s(r.textSize) || ({ normal: 'default', comfortable: 'default', large: 'large', huge: 'xl' } as Record<string, string>)[s(r.fontSize)] || ''
+  const SANS = ['atkinson', 'lexend', 'plex', 'geist', 'inter-tight', 'manrope', 'figtree', 'jakarta', 'nunito', 'space-grotesk', 'sora', 'outfit', 'onest', 'hanken', 'instrument-sans', 'schibsted', 'red-hat', 'bricolage']
+  return {
+    v: 7,
+    textSize: size === 'small' ? 'sm' : size === 'large' || size === 'xl' ? 'lg' : 'md',
+    readFont: SANS.indexOf(s(r.readFont)) >= 0 ? 'plain' : 'book',
+    reduceMotion: 'system',
+    underlineLinks: false,
+  }
+}
+
+/** The <html> attributes for a v7 look under Nexora Ink (undefined = remove). */
+export function lookAttributesV7(look: LookV7): Record<string, string | undefined> {
+  return {
+    'data-ink-size': look.textSize === 'md' ? undefined : look.textSize,
+    'data-reading-font': look.readFont === 'plain' ? 'plain' : undefined,
+    'data-reduce-motion': look.reduceMotion === 'on' ? 'on' : undefined,
+    'data-underline-links': look.underlineLinks ? 'on' : undefined,
+  }
+}

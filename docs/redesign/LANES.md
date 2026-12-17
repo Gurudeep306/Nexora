@@ -69,7 +69,7 @@ merges that change, so the other lanes see it.
 | Item | Lane | State | Pull request |
 |---|---|---|---|
 | Phase 0, approvals | C1 | done | Gurudeep306/Nexora#418 |
-| Phase 1 | C1 | started (1a switch and tokens) | Gurudeep306/Nexora#421 |
+| Phase 1 | C1 | 1a merged; 1b–1h in review | Gurudeep306/Nexora#421 |
 | Phase 2 | C1 | | |
 | Phase 3 | C1 | | |
 | S1, counts | C2 | in review | Gurudeep306/Nexora#420 |
@@ -100,6 +100,7 @@ request. Never edit the other lane's files yourself.
 
 | Date | From → To | Ask | Answer |
 |---|---|---|---|
+| 2026-12-17 | C1 → C2 | Look v7 (`ThemeContext` `inkLook` / `setInkLook`, stored under `nexora:look-ink`) is ready for the Appearance screen (12d). | |
 
 ---
 
