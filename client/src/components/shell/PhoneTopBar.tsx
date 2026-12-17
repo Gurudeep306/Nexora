@@ -13,7 +13,7 @@ import { openAssistantEvent } from '@/context/AgentContext'
 import { PersonAvatar } from '@/components/sc/avatar'
 import { Icon } from '@/components/icon/Icon'
 import { ChevronLeft } from '@/components/icon/lucide'
-import { Notifications } from '@/components/layout/Notifications'
+import { InboxBell } from './inbox/InboxPanel'
 import { FocusTimer } from '@/components/layout/FocusTimer'
 import { openCommandPalette } from '@/components/layout/palette'
 import { useSmartBack } from '@/lib/backNav'
@@ -49,7 +49,7 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
             <Icon line="ask" size={20} />
           </button>
         )}
-        <Notifications />
+        <InboxBell touch />
         {user && (
           <button ref={youRef} type="button" className="tb-icon tb-touch" onClick={onOpenYou} aria-label="You: account and more" aria-haspopup="dialog">
             <PersonAvatar name={name} src={typeof user.avatar_url === 'string' ? user.avatar_url : null} id={user.id ?? user.username} size="sm" decorative />

@@ -40,6 +40,7 @@ import { getShell, setDevice, useShell } from './shellStore'
 import { useFinePointer, useViewport } from './useViewport'
 import { useKeys } from './keys/useKeys'
 import { usePanelMode } from './panels/RightPanel'
+import { InboxPanel } from './inbox/InboxPanel'
 import { openAssistantEvent } from '@/context/AgentContext'
 import { GO_TO, goTarget } from './keys/keymap'
 import { ShortcutSheet } from './keys/ShortcutSheet'
@@ -73,8 +74,9 @@ export function InkShell() {
   // ?panel=ask opens Guru on load; the address is then cleaned (the store keeps the state).
   const panelParam = params.get('panel')
   useEffect(() => {
-    if (panelParam !== 'ask') return
-    openAssistantEvent()
+    if (panelParam !== 'ask' && panelParam !== 'inbox') return
+    if (panelParam === 'ask') openAssistantEvent()
+    else setDevice({ rightPanel: 'inbox' })
     setParams(
       (q) => {
         const next = new URLSearchParams(q)
@@ -305,6 +307,7 @@ export function InkShell() {
 
       {phone && focus === 'none' && <TabBar />}
       {phone && <YouSheet open={youOpen} onOpenChange={setYouOpen} returnFocus={youTrigger} />}
+      {focus !== 'exam' && <InboxPanel />}
       {idle && (
         <Suspense fallback={null}>
           <TeacherHost />

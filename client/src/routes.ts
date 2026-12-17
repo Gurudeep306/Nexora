@@ -58,6 +58,7 @@ export const pageLoaders = {
   SocialTagPage: () => import('@/pages/social/HashtagPage'),
   SubmissionsPage: () => import('@/pages/SubmissionsPage'),
   BookmarksPage: () => import('@/pages/BookmarksPage'),
+  InboxPage: () => import('@/components/shell/inbox/InboxPage'),
   ProfilePage: () => import('@/pages/ProfilePage'),
   SettingsPage: () => import('@/pages/SettingsPage'),
   WelcomePage: () => import('@/pages/WelcomePage'),

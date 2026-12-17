@@ -2,9 +2,9 @@
   The Nexora Ink top bar (docs/redesign/02-shell.md §4), first part: the
   "Show sidebar" button when the sidebar is hidden, the breadcrumb from the
   nav model (pages refine it with useCrumbs), and on the right, in order,
-  Ask, the mic, the bell and the focus timer while a block runs. Nothing
-  else (D25): the brand, search and account live in the sidebar. 3.10
-  replaces the bell with the Inbox; 3.11 puts the call capsule in the centre.
+  Ask, the mic, the Inbox bell and the focus timer while a block runs.
+  Nothing else (D25): the brand, search and account live in the sidebar.
+  3.11 puts the call capsule in the centre.
 */
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -18,7 +18,7 @@ import { useSite } from '@/context/SiteContext'
 import { openAssistantEvent } from '@/context/AgentContext'
 import { FocusTimer } from '@/components/layout/FocusTimer'
 import { useFocus } from '@/lib/focusTimer'
-import { Notifications } from '@/components/layout/Notifications'
+import { InboxBell } from './inbox/InboxPanel'
 import { usePageCrumbs } from './crumbsStore'
 import { ASK_KEYS, TOGGLE_KEYS } from './keyLabels'
 
@@ -72,7 +72,7 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
         <Suspense fallback={<span className="tb-slot" aria-hidden="true" />}>
           <VoiceButton />
         </Suspense>
-        <Notifications />
+        <InboxBell />
         {user && timerOn && <FocusTimer />}
       </div>
     </header>

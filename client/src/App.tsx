@@ -79,6 +79,7 @@ const SocialPostPage = lazy(pageLoaders.SocialPostPage)
 const SocialTagPage = lazy(pageLoaders.SocialTagPage)
 const SubmissionsPage = lazy(pageLoaders.SubmissionsPage)
 const BookmarksPage = lazy(pageLoaders.BookmarksPage)
+const InboxPage = lazy(pageLoaders.InboxPage)
 const ProfilePage = lazy(pageLoaders.ProfilePage)
 const SettingsPage = lazy(pageLoaders.SettingsPage)
 const ThemeCentrePage = lazy(pageLoaders.ThemeCentrePage)
@@ -353,6 +354,7 @@ const router = createBrowserRouter(
         <Route path="/social/tag/:tag" element={<SocialTagPage />} />
         <Route path="/submissions" element={<SubmissionsPage />} />
         <Route path="/bookmarks" element={<BookmarksPage />} />
+        <Route path="/inbox" element={<InboxPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/profile/:username" element={<ProfilePage />} />
         <Route path="/u/:username" element={<ProfilePage />} />

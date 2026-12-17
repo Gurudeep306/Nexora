@@ -431,6 +431,14 @@ export function AgentPanel() {
     if (open) setDevice({ rightPanel: 'ask' })
     else if (getShell().device.rightPanel === 'ask') setDevice({ rightPanel: null })
   }, [ink, open, openAssistant, summary.examActive])
+  // One panel at a time (02 §8): opening the Inbox puts Guru away.
+  const lastPanel = useRef(device.rightPanel)
+  useEffect(() => {
+    const was = lastPanel.current
+    lastPanel.current = device.rightPanel
+    // Only a switch to another panel closes Guru (not Guru's own opening, which writes 'ask' next).
+    if (ink && open && was !== device.rightPanel && device.rightPanel && device.rightPanel !== 'ask') closeAssistant()
+  }, [ink, open, device.rightPanel, closeAssistant])
   if (ink) {
     const context = summary.examActive ? 'Guru answers concepts only during a test' : shareContext ? `On: ${summary.label}` : 'Page not shared'
     return (
