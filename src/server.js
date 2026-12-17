@@ -5583,6 +5583,8 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
 // Lane C1 routers:
 // (end of lane C1)
 // Lane C2 routers:
+// Real-user speed: Core Web Vitals from a sample of page views (src/vitals.js, Admin → Server health).
+app.use(require("./routes/vitals").createVitalsRouter());
 // (end of lane C2)
 // Lane C3 routers:
 // Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
