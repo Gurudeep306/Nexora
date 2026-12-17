@@ -82,7 +82,8 @@ request at a time.
 
 ### Lane C: the Nexora Ink redesign
 
-Assigned 2026-12-16. Lane C redesigns the whole site, every page and part, in the "Nexora Ink" look, behind
+Assigned 2026-12-16; the owner approved the plan's open questions on 2026-12-17
+(`docs/redesign/OWNER-REVIEW.md`). Lane C redesigns the whole site, every page and part, in the "Nexora Ink" look, behind
 the `ui_ink` site switch. Its plan is `docs/redesign/` (start with `docs/redesign/README.md`). Its review
 file is `docs/redesign/OWNER-REVIEW.md`. §1 applies to Lane C, except that the flip (redesign phase 13)
 needs the owner's explicit yes.
