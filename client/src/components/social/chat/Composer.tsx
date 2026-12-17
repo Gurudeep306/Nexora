@@ -1,11 +1,12 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { BarChart3, Code2, DoorOpen, Loader2, Mic, Paperclip, Plus, Send, Share2, Square, Trash2, X } from 'lucide-react'
+import { BarChart3, Code2, DoorOpen, Link2, Loader2, Mic, Paperclip, Plus, Send, Share2, Square, Trash2, X } from 'lucide-react'
 import type { Socket } from 'socket.io-client'
 import { useToast } from '@/components/ui'
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/Menu'
 import { api, ApiError } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { chatDraftKey, readDraft, writeDraft } from '@/lib/useDraft'
+import { useQuickPage, withPage } from './quickPage'
 import { fileSize, nameOf, type Attachment, type Conversation, type Message, type People } from './types'
 
 const MAX_BYTES = 5 * 1024 * 1024
@@ -58,6 +59,7 @@ export const Composer = forwardRef<
   }
 >(function Composer({ conv, me, people, socket, replyTo, editing, onCancel, onSend, onEditSave, onShare, onPoll, onSolveTogether, disabled }, ref) {
   const toast = useToast()
+  const page = useQuickPage()
   const [text, setText] = useState(() => readChatDraft(conv.id))
   const [pending, setPending] = useState<Pending | null>(null)
   const [rec, setRec] = useState<{ started: number; seconds: number } | null>(null)
@@ -132,8 +134,9 @@ export const Composer = forwardRef<
       return
     }
     if (pending?.uploading) return toast.error('Wait for the file to finish uploading')
-    if (!body && !pending?.attachment) return
-    onSend({ body, attachment: pending?.attachment ?? null })
+    if (!body && !pending?.attachment && !page) return
+    onSend({ body: page ? withPage(body, page, window.location.origin) : body, attachment: pending?.attachment ?? null })
+    page?.dismiss()
     setText('')
     writeChatDraft(conv.id, '')
     clearPending()
@@ -260,6 +263,18 @@ export const Composer = forwardRef<
           )}
         </div>
       )}
+      {page && !editing && (
+        <div className="chat-composer-ctx chat-page-chip">
+          <Link2 className="size-4 shrink-0 text-text-muted" aria-hidden="true" />
+          <span className="min-w-0">
+            <span className="block truncate text-[12.5px] font-medium text-text-primary">{page.title}</span>
+            <span className="block truncate text-[12px] text-text-muted">{page.path}</span>
+          </span>
+          <button type="button" className="chat-act ml-auto" aria-label="Don't send this page" onClick={page.dismiss}>
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
       {mention && candidates.length > 0 && (
         <ul className="chat-mentions" role="listbox" aria-label="Mention someone">
           {candidates.map((u, i) => (
@@ -363,7 +378,7 @@ export const Composer = forwardRef<
               }
             }}
           />
-          {!editing && !text.trim() && !pending ? (
+          {!editing && !text.trim() && !pending && !page ? (
             <button type="button" className="chat-act" aria-label="Record a voice note" onClick={() => void startRec()}>
               <Mic className="size-5" aria-hidden="true" />
             </button>
