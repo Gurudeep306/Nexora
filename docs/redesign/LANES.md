@@ -13,6 +13,11 @@ file says **who builds what** and **who owns which files**, so the two never edi
   video explanations, Guru and voice (phase 12a–c). These were the last rows of C1's and C2's columns;
   they move to C3 whole, with their files (§2), so no file has two owners. Before phase 3 merges, C3 does
   only the server and logic work its own phases need (§1b).
+- **Lane C4, "settings and the small pages"** (added 2026-12-17 by the owner): the rest of phase 12d
+  (12d-2: Appearance and the Look v6 → v7 migration, the old forms rebuilt in the settings kit, the
+  Editor page, the Desktop app page and `/download`) and the 12f leftovers (report a broken link on the
+  404, favicons and the web manifest, print styles). 12d-1 (C2) built the settings frame; C4 takes the
+  settings pages from there. The desktop hand-off page (06 B11) stays with C2.
 
 ---
 
@@ -59,6 +64,7 @@ merges that change, so the other lanes see it.
 | Social and Messages client code; `components/brand/`; `pages/AuthPage.tsx`; landing; settings; admin pages; `src/routes/social.js`, `src/chat.js`, `src/routes/chat.js`, `src/inbox.js`, `src/routes/saved.js`, `src/routes/reading.js`, `src/routes/me.js`, `src/account-delete.js` | **C2** (client from step 5) | C1 and C3 don't touch them. |
 | GATE: `pages/gate/`, `client/src/gate/` (the exam console included), `src/gate/`, `src/routes/gate*.js`, `content/gate-notes/` screens only (not the notes content pipeline). Profile, milestones, analytics, share card and gamification pages and their server code | **C3** | C1 and C2 don't touch them. GATE *lessons* in the reader stay C1 (phase 7). |
 | Live, lecture, calls, board: `client/src/live/`, `components/live/`, `src/routes/live-rooms.js`, `src/live/`. Video explanations: `client/src/explain/`, `src/routes/explain.js`. Handwriting: `components/hand/`, `pages/hand/`, `src/routes/hand.js`. Guru and voice: `client/src/voice/`, `src/voice/`, `src/routes/voice.js`, the Guru panel's `src/routes/agent.js` | **C3** | C1 and C2 don't touch them. C2's open pull request Gurudeep306/Nexora#427 edits `src/routes/live-rooms.js` (missed-call and room-invite notifications): C3 starts on that file only after #427 merges. |
+| Settings pages from 12d-2 on: `client/src/pages/settings/`, the forms they use (`components/account/`), `components/look/MiniHome.tsx`, `LookSync.tsx`; the Ink 404 (`pages/system/`); favicons, the web manifest and print styles | **C4** | C2 keeps the settings server routes and the desktop hand-off page. Look v7 itself lives in C1's `theme/look.ts`: C4 adds only its account helpers there (C1 agreed). |
 | Nexora Engineering (`client/src/engineering/`, `src/routes/engineering.js`, `docs/engineering/`) | its own sessions (P/C phases) | None of C1, C2 or C3 touch it. |
 | `AGENTS.md`, `docs/redesign/*.md` | Both | Edit only your own lines. Before merging, merge `main` in and keep both sides. |
 
@@ -87,14 +93,15 @@ changed only when an item moves between lanes.
 | Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
-| Phase 9 | C3 → Engineering session 2 | 9a merged (#503); 9b in review: Tests with the builder, Review with grades and undo, Report with its charts, Syllabus; 9c next: Planner, Notebook, Lessons, Leaderboard, the result page, console extras, figures last | |
-| Phase 10 | C3 → Engineering session 2 | after phase 9 | |
+| Phase 9 | C3 → Engineering session 2 | 9a merged (#503); 9b merged (#510): Tests with the builder, Review with grades and undo, Report with its charts, Syllabus; 9c next: Planner, Notebook, Lessons, Leaderboard, the result page, console extras, figures last | |
+| Phase 10 | C3 → Engineering session 2 | in review: Milestones (`/milestones`; `/achievements` opens it), Profile, Analytics, How levels work, the share card | |
 | Phase 11 | C2 | | |
 | Phase 12a–c | C3 → Engineering session 2 | after phase 10; builds on #451 | |
 | T1, GATE server and logic | C3 | done: #438, #442, #445, #447, #450, #458; the leaderboard privacy rules in this pull request | |
 | T2, profile and gamification server and logic | C3 | done: #441, #444, #446 | |
 | T3, Live, video, Guru and voice server and logic | C3 | done: #440, #443, #448, #449, #488; #451 waits for the timing check (status/CI.md) | |
-| Phase 12d–f | C2 | | |
+| Phase 12d–f | C2 | 12d-1 done (#504); 12f 404 and error page done (#501); 12e with C2 | |
+| Phase 12d-2 and the 12f leftovers | C2 → C4 | 12d-2a done (#512); 12d-2b forms in this pull request, 12d-2c Editor, 12d-2d Desktop app and `/download`, 12f leftovers | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 
 ---
@@ -118,9 +125,13 @@ request. Never edit the other lane's files yourself.
 | 2026-12-17 | C3 (T1) → C2 | "Reset progress" (`POST /api/reset-progress`, `src/server.js`) clears GATE tables from a fixed list that misses two that hold a member's GATE progress: `gate_paper_attempts` (#438) and `gate_collection_items` (#450). Please add both to that list, with a test that a reset leaves none of the member's rows. | |
 | 2026-12-17 | C1 → C3 | Shell 3.11 is in (`components/shell/call/CallCapsule.tsx`, the top bar's centre; ⌘D mutes from any page). Under Ink the old bar `.oc` is hidden but kept mounted, only because its `Sinks` keep remote audio playing. Please move `Sinks`/`Sink` from `components/live/OngoingCall.tsx` to `live/sinks.tsx` (02 §12) so the capsule can host them and the old bar can go at the flip; and give `CallRinger` the words "Accept" / "Decline" (02 §13: no round red/green icon buttons, Ink restyles them for now), plus "Accept with audio only" and "Decline with message…". | |
 | 2026-12-17 | Engineering session 2 (C3's pages) → C1 | Under Ink the sheet's backdrop sits above the sheet: `[data-slot='sheet-overlay']` takes `--z-dialog` (60) and `[data-slot='sheet-content']` takes `--z-sheet`, so a modal sheet shows under its own blurred scrim; and the backdrop keeps shadcn's `backdrop-blur-xs` (the `backdrop-filter: none` rule loses to the utility). `styles/ink-kit.css` 11.22/11.24. GATE's test builder lifts itself for now (`pages/gate/ink/tests-ink.css`, last rule); please fix it in the kit so that rule can go. | |
+| 2026-12-17 | Engineering session 2 (C3's pages, 10.1) → C1 | Points under Ink (04 §4.0, D26): please drop the "+n XP" lines from the Solve result (`components/solve/ResultsPanel.tsx` "What an Accepted earned", `VerdictBanner.tsx`) and the problem list's tooltips (`components/problems/ProblemTable.tsx`) when `useInk()`; the plan's one line is "Accepted. Level 6 → 7." | |
+| 2026-12-17 | Engineering session 2 (C3's pages, 10.1) → C2 | Points under Ink (04 §4.0): please add "Show points and level" (member setting `showPoints`, default on, already stored by `src/member-prefs.js` and honoured by the Profile) to Settings → Profile, and drop "+n XP" from Saved (`components/library/BookmarkCard.tsx`) and the Hub's XP figures (`pages/HubPage.tsx`) under Ink. | |
 | 2026-12-17 | Engineering session 2 (C3's pages) → shell owner | `/milestones` (phase 10, 04 §4.2) has no place in `components/shell/nav.ts`, so its breadcrumb reads "Page not found". Please add it under You → Progress (title "Milestones"), next to `/achievements`. | |
 | 2026-12-17 | C1 → C2 | Shell 3.11: the Ink alerts toaster is mounted (`components/shell/feedback/Toaster.tsx`, id `ALERTS_TOASTER`, top right). Please port `components/social/MessageAlerts.tsx` into it with `toast.custom` (02 §11: same-chat merging, inline reply, Do not disturb from `ui_shell.dnd` in `components/shell/shellStore.ts`, never code), and point quick chat's `openChat()` (`components/social/chat/quick.ts`) at the shared right panel (`setDevice({ rightPanel: 'chat' })`, 02 §10). Until then Ink restyles the current cards. | |
 | 2026-12-17 | C1 → C3 | Shell 3.13: the mic and its card are restyled under Ink from `styles/ink-shell.css` (`.vc-mic`, `.vc-pill*`), and phones get the mic in the ⌘K sheet (`VoiceButton` mounted there; the top bar has none on phones). The phase machine is untouched. Still yours (02 §18): the 96×32 listening button with 5 level bars from the real input (reuse `live/levels.ts`) and a stop square, "Undo" on reversible results, and the soft on/off tick (owner's yes, OWNER-REVIEW 41, off under Do not disturb: `ui_shell.dnd`). | |
+| 2026-12-17 | C4 → C2 | Settings → Profile shows the account's email read only: there is no route to change it. Please add one (06 E2: the new address and the current password; the old address told, the new one confirmed if email is set up), with a test; C4 adds "Change email…" then. | |
+| 2026-12-17 | C4 → whoever owns Solve (phase 8) | The old Preferences form saved keys that only the retired `public/js/app.js` reads: `default_lang`, `ai_hints`, `time_limit` (as a member's choice), `auto_submit`, `show_xp`, `sound`, `ai_difficulty`, `compact_sidebar`, `cc_handle`. Settings no longer offers switches that do nothing. If Solve should honour default language, auto-submit or inline suggestions again, read the key there and tell C4: the row comes back the same day. Also, `CodeEditor.tsx` reads font size, word wrap and minimap from this device only (it writes them to the account but never reads them back); Settings writes both, so this device is right, but a new device starts at the defaults. | |
 
 ---
 

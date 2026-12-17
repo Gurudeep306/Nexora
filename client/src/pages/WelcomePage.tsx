@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { BookOpen, Code2, Compass, GraduationCap } from 'lucide-react'
@@ -11,6 +11,10 @@ import { formatAvatar, resolveAvatarId } from '@/lib/avatar'
 import { cn } from '@/lib/utils'
 import { loadUiFont } from '@/theme/fontLoaders'
 import '@/components/auth/welcome.css'
+import { useInk } from '@/lib/ink'
+
+// Nexora Ink (03 §B2): the new Welcome, loaded only when the switch is on.
+const InkWelcome = lazy(() => import('./welcome/InkWelcome'))
 
 /*
   "Make it yours": the short, optional step right after an account is made
@@ -32,6 +36,17 @@ const FOCUS: { id: Focus; title: string; text: string; to: string | null; Icon: 
 const EASE = [0.22, 1, 0.36, 1] as const
 
 export default function WelcomePage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <InkWelcome />
+      </Suspense>
+    )
+  return <ClassicWelcome />
+}
+
+function ClassicWelcome() {
   const { user, refresh } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

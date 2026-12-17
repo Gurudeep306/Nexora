@@ -22,6 +22,15 @@ for (const set of ['library', 'dsa', 'gate']) {
   });
 }
 
+for (const set of ['library', 'dsa', 'gate']) {
+  test(`mid-transition, Ink grammar (03 §G5): ${set} animations stay clear at t = 0.25, 0.5, 0.75`, async () => {
+    const { mods, runs } = await H.loadRuns([set]);
+    const problems = [];
+    for (const r of runs) for (const w of [760, 330]) problems.push(...H.midframes(mods, r.frames, w, r.id, { foresight: true, ink: true }));
+    assert.equal(problems.length, 0, `${problems.length} problems, first:\n${problems.slice(0, 15).join('\n')}`);
+  });
+}
+
 test('mid-transition: neighbours trading places pass clear of each other (one over, one under)', async () => {
   const { mods } = await H.loadRuns([]);
   const path = require('node:path');

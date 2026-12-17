@@ -872,9 +872,13 @@
 :root[data-ui='ink'] :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'], [data-slot='sheet-overlay']) {
   z-index: var(--z-dialog);
   background-color: var(--scrim);
-  backdrop-filter: none; -webkit-backdrop-filter: none; /* ink-allow blur: turns shadcn's backdrop blur off under Ink */
+  /* Only the standard property: next to the -webkit- one, the minifier kept the prefixed one alone and Chrome kept blurring */
+  backdrop-filter: none; /* ink-allow blur: turns shadcn's backdrop blur off under Ink */
   animation: none;
 }
+/* A sheet's scrim sits on the sheet's own layer, under the sheet (it comes first in the portal);
+   on the dialog layer it covered the sheet it belongs to. */
+:root[data-ui='ink'] [data-slot='sheet-overlay'] { z-index: var(--z-sheet); }
 :root[data-ui='ink'] :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
   --dlg-w: 440px;
   z-index: var(--z-dialog);

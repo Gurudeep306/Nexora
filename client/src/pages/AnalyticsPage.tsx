@@ -1,3 +1,5 @@
+import { useInk } from '@/lib/ink'
+import AnalyticsInk from './ink/AnalyticsInk'
 import { useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import {
@@ -33,7 +35,12 @@ import { weekSentence } from '@/components/analytics/sentences'
 // Solid boxes, never outlined (owner's choice, 2026-12).
 const KPI_CARD_CLS = 'rounded-[10px]'
 
+/** Nexora Ink (04 §4.2) or today's look, by the site switch. */
 export default function AnalyticsPage() {
+  return useInk() ? <AnalyticsInk /> : <AnalyticsOld />
+}
+
+function AnalyticsOld() {
   const c = useChartColors()
   const [today] = useState(() => new Date())
   const { data, loading, error, refetch } = useApi(

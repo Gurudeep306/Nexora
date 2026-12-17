@@ -111,6 +111,9 @@
 /* page */
 :root[data-ui='ink'] .st-main {
   min-width: 0;
+  /* the page's own width decides its layout, not the window's: the shell's
+     sidebar and the settings nav take a share of the window that varies */
+  container: st-main / inline-size;
 }
 :root[data-ui='ink'] .st-head {
   padding-bottom: var(--s5);
@@ -125,14 +128,6 @@
 :root[data-ui='ink'] .st-lead {
   margin: var(--s2) 0 0;
   color: var(--text-2);
-}
-:root[data-ui='ink'] .st-back {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch);
-  margin-bottom: var(--s2);
-  color: var(--link);
-  text-decoration: none;
 }
 
 /* sections and rows */
@@ -287,7 +282,7 @@
   padding-block: 0;
 }
 
-/* appearance */
+/* appearance (06 E6): two mode cards, each a real miniature of Home (components/look/MiniHome.tsx) */
 :root[data-ui='ink'] .st-modes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -297,44 +292,175 @@
 :root[data-ui='ink'] .st-mode {
   display: grid;
   gap: var(--s2);
-  padding: var(--s3);
-  border: 0;
+  min-inline-size: 0;
+  padding: var(--s2);
+  border: 1px solid transparent;
   border-radius: var(--r-sm);
   background: none;
   font: inherit;
-  font-weight: var(--w-label);
   color: var(--text);
   text-align: start;
   cursor: pointer;
 }
-:root[data-ui='ink'] .st-mode[aria-checked='true'] {
-  box-shadow: 0 0 0 2px var(--link);
+:root[data-ui='ink'] .st-mode:hover { background: var(--hover); }
+:root[data-ui='ink'] .st-mode[data-checked] { box-shadow: 0 0 0 2px var(--link); }
+:root[data-ui='ink'] .st-mode:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .st-mode-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui);
 }
-:root[data-ui='ink'] .st-mode-swatch {
-  display: grid;
-  gap: 6px;
-  height: 64px;
-  padding: 10px;
+/* the stop after the chosen mode's name: "this one" */
+:root[data-ui='ink'] .st-mode-stop {
+  inline-size: var(--stop-size);
+  block-size: var(--stop-size);
+  border-radius: var(--r-full);
+  background: var(--stop);
+}
+
+/* The miniature: laid out at 720px and scaled to its card. Its colours are the
+   mode's own (inline custom properties), so these rules only use tokens. */
+:root[data-ui='ink'] .mini-home {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
   border-radius: var(--r-xs);
-  background: #f9fafb;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  pointer-events: none;
+  user-select: none;
 }
-:root[data-ui='ink'] .st-mode[data-mode-card='dark'] .st-mode-swatch {
-  background: #0d0e12;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+:root[data-ui='ink'] .mini-home-page {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  block-size: 450px;
+  transform-origin: 0 0;
+  color: var(--text);
+  font-family: var(--font-ui);
 }
-:root[data-ui='ink'] .st-mode-swatch span {
-  height: 8px;
-  border-radius: 2px;
-  background: #151922;
-  opacity: 0.8;
+:root[data-ui='ink'] .mini-home-side {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 22px 18px;
+  background: var(--surface-1);
+  box-shadow: inset -1px 0 0 var(--hair);
 }
-:root[data-ui='ink'] .st-mode-swatch span + span {
-  width: 60%;
-  opacity: 0.35;
+:root[data-ui='ink'] .mini-home-mark { inline-size: 26px; block-size: 26px; margin-block-end: 10px; border-radius: var(--r-xs); background: var(--text); }
+:root[data-ui='ink'] .mini-home-nav { block-size: 10px; border-radius: 3px; background: var(--text-3); opacity: 0.45; }
+:root[data-ui='ink'] .mini-home-nav[data-here] { background: var(--text); opacity: 0.9; }
+:root[data-ui='ink'] .mini-home-main { display: grid; align-content: start; gap: 8px; padding: 30px 34px; }
+:root[data-ui='ink'] .mini-home-main p { margin: 0; }
+:root[data-ui='ink'] .mini-home-h1 { font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
+:root[data-ui='ink'] .mini-home-date { margin-block-end: 14px !important; font-size: 15px; color: var(--text-3); }
+:root[data-ui='ink'] .mini-home-card {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--hair);
 }
-:root[data-ui='ink'] .st-mode[data-mode-card='dark'] .st-mode-swatch span {
-  background: #e8e9ec;
+:root[data-ui='ink'] .mini-home-crumb { font-size: 14px; color: var(--text-2); }
+:root[data-ui='ink'] .mini-home-read { font-family: var(--font-read); font-size: 19px; }
+:root[data-ui='ink'] .mini-home-line { display: flex; align-items: center; gap: 18px; }
+:root[data-ui='ink'] .mini-home-rule { position: relative; flex: 1; block-size: 2px; background: var(--hair); }
+:root[data-ui='ink'] .mini-home-fill { position: absolute; inset: 0 62% 0 0; background: var(--text); }
+:root[data-ui='ink'] .mini-home-stop { position: absolute; inset-block-start: -3px; inset-inline-start: 38%; inline-size: 8px; block-size: 8px; border-radius: var(--r-full); background: var(--stop); }
+:root[data-ui='ink'] .mini-home-btn { padding: 8px 16px; border-radius: var(--r-sm); background: var(--primary); color: var(--on-primary); font-size: 14px; font-weight: 500; }
+:root[data-ui='ink'] .mini-home-h2 { margin-block-start: 16px !important; font-size: 18px; font-weight: 600; }
+:root[data-ui='ink'] .mini-home-row { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; font-size: 15px; box-shadow: 0 1px 0 var(--hair); }
+:root[data-ui='ink'] .mini-home-fact { color: var(--text-3); }
+
+/* the phone's first screen, the list of pages */
+:root[data-ui='ink'] .st-list-title {
+  margin-bottom: var(--s4);
+}
+
+/* forms in the kit (Profile, judges' link sheet) */
+:root[data-ui='ink'] .st-form-ink {
+  display: grid;
+  gap: var(--s4);
+  padding-block: var(--s4);
+}
+:root[data-ui='ink'] .st-form-ink + .st-row {
+  border-top: 1px solid var(--hair);
+}
+:root[data-ui='ink'] .st-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s3);
+}
+:root[data-ui='ink'] .st-form-foot .st-saved {
+  margin: 0 auto 0 0;
+}
+:root[data-ui='ink'] .st-links {
+  display: grid;
+  gap: var(--s2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:root[data-ui='ink'] .st-links legend {
+  margin-bottom: var(--s2);
+  padding: 0;
+}
+:root[data-ui='ink'] .st-link-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) auto;
+  gap: var(--s2);
+  align-items: center;
+}
+:root[data-ui='ink'] .st-link-add {
+  justify-self: start;
+}
+@container st-main (max-width: 520px) {
+  :root[data-ui='ink'] .st-link-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  :root[data-ui='ink'] .st-link-row > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* a judge: name and where it stands on the left, its actions on the right */
+:root[data-ui='ink'] .st-entity .st-row-desc a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 3px;
+}
+:root[data-ui='ink'] .st-entity .st-row-desc a:hover {
+  text-decoration-color: currentColor;
+}
+:root[data-ui='ink'] .st-sheet-body {
+  display: grid;
+  align-content: start;
+  gap: var(--s4);
+}
+:root[data-ui='ink'] .st-verify {
+  display: grid;
+  gap: var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--hair);
+}
+:root[data-ui='ink'] .st-verify p {
+  margin: 0;
+}
+:root[data-ui='ink'] .st-code {
+  justify-self: start;
+  gap: var(--s3);
+}
+:root[data-ui='ink'] .st-code code {
+  font-family: var(--font-code);
 }
 
 /* delete */
@@ -358,11 +484,20 @@
   gap: var(--s2);
 }
 
-/* tablet */
-@media (max-width: 1023px) {
+/* narrow page (a tablet, or a laptop with the sidebar open): the summary goes above its box */
+@container st-main (max-width: 679px) {
   :root[data-ui='ink'] .st-section {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s3);
+  }
+}
+/* very narrow: a control goes under its label when they don't fit side by side */
+@container st-main (max-width: 520px) {
+  :root[data-ui='ink'] .st-row {
+    flex-wrap: wrap;
+  }
+  :root[data-ui='ink'] .st-row-ctl {
+    justify-content: flex-start;
   }
 }
 
@@ -382,11 +517,5 @@
   }
   :root[data-ui='ink'] .st-box {
     padding-inline: var(--s4);
-  }
-  :root[data-ui='ink'] .st-row {
-    flex-wrap: wrap;
-  }
-  :root[data-ui='ink'] .st-row-ctl {
-    justify-content: flex-start;
   }
 }
