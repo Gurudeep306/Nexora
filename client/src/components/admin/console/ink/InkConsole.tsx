@@ -330,13 +330,10 @@ export function InkConsole({
             </ol>
           </nav>
           <span className="aci-spacer" />
-          {/* Named by its word "Find" (no aria-label: WCAG 2.5.3); the shortcut is announced, not read out as a symbol. */}
-          <button type="button" className="aci-topfind" onClick={() => setFind(true)} aria-keyshortcuts="Meta+K Control+K">
+          <button type="button" className="aci-topfind" onClick={() => setFind(true)} aria-label="Find ⌘K" aria-keyshortcuts="Meta+K Control+K">
             <Icon icon={Search} size={16} />
             <span className="aci-topfind-text">Find</span>
-            <kbd className="aci-kbd" aria-hidden="true">
-              ⌘K
-            </kbd>
+            <kbd className="aci-kbd">⌘K</kbd>
           </button>
           {has('moderation') && (
             <Link to={adminPath('moderation')} className="aci-icon aci-bell" aria-label={reports ? `${reports} open reports` : 'No open reports'}>
