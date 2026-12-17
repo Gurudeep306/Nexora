@@ -20,6 +20,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/compon
 import { Button } from '@/components/sc/button'
 import { Icon } from '@/components/icon/Icon'
 import { MoreHorizontal, X } from '@/components/icon/lucide'
+import { PageErrorBoundary } from '../feedback/PageError'
 import { RIGHT_DEFAULT, RIGHT_MAX, RIGHT_MIN, setDevice, useShell } from '../shellStore'
 
 function useMin(width: number): boolean {
@@ -144,7 +145,9 @@ export function RightPanel({ open, onClose, title, context, menu, children, pane
         <DrawerContent className="rp-sheet" aria-labelledby={titleId}>
           <DrawerTitle className="sr-only">{title}</DrawerTitle>
           <Head title={title} context={context} menu={menu} onClose={onClose} titleId={titleId} />
-          <div className="rp-body">{children}</div>
+          <div className="rp-body">
+            <PageErrorBoundary kind="panel">{children}</PageErrorBoundary>
+          </div>
         </DrawerContent>
       </Drawer>
     )
@@ -166,7 +169,9 @@ export function RightPanel({ open, onClose, title, context, menu, children, pane
     >
       {mode === 'dock' && <Resize width={device.rightWidth} />}
       <Head title={title} context={context} menu={menu} onClose={onClose} titleId={titleId} />
-      <div className="rp-body">{children}</div>
+      <div className="rp-body">
+        <PageErrorBoundary kind="panel">{children}</PageErrorBoundary>
+      </div>
     </aside>
   )
 }

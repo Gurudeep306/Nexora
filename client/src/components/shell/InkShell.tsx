@@ -13,7 +13,7 @@
 */
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { PageErrorBoundary } from '@/components/layout/PageErrorBoundary'
+import { PageErrorBoundary } from './feedback/PageError'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { RouteProgress } from '@/components/layout/RouteProgress'
 import { DockSync } from '@/components/layout/DockSync'
@@ -34,6 +34,8 @@ import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 import { PhoneTopBar } from './PhoneTopBar'
 import { CallCapsule } from './call/CallCapsule'
+import { ConnectionChip } from './feedback/ConnectionChip'
+import { UpdateBanner } from './feedback/UpdateBanner'
 import { getActiveCall } from '@/live/activeCall'
 import { TabBar } from './TabBar'
 import { YouSheet } from './YouSheet'
@@ -307,6 +309,7 @@ export function InkShell() {
           <SiteBanners />
           {focus === 'exam' ? null : phone ? <PhoneTopBar onOpenYou={() => setYouOpen(true)} youRef={youTrigger} /> : <TopBar sidebarHidden={columnMode === 'hidden'} onShowSidebar={() => toggle(false)} />}
           {phone && focus !== 'exam' && <CallCapsule phone />}
+          {phone && focus !== 'exam' && <ConnectionChip phone />}
           <main id="main-content" tabIndex={-1} className="ink-main" data-focus={focus}>
             {page}
           </main>
@@ -316,6 +319,7 @@ export function InkShell() {
       {phone && focus === 'none' && <TabBar />}
       {phone && <YouSheet open={youOpen} onOpenChange={setYouOpen} returnFocus={youTrigger} />}
       {focus !== 'exam' && <InboxPanel />}
+      <UpdateBanner />
       {idle && (
         <Suspense fallback={null}>
           <TeacherHost />

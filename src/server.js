@@ -745,9 +745,10 @@ if (HAS_CLIENT_BUILD) {
       index: "index.html",
       // index.html names the current build's files: always check it, so a deploy
       // shows on the next load. Hashed build files never change: cache them for good.
+      // version.json is never cached: open tabs compare it with their build (src/static-headers.js).
       setHeaders(res, filePath) {
-        if (filePath.endsWith("index.html")) res.setHeader("Cache-Control", "no-cache");
-        else if (filePath.includes(`${path.sep}assets${path.sep}`)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        const rule = require("./static-headers").clientCacheControl(filePath);
+        if (rule) res.setHeader("Cache-Control", rule);
       },
     }),
   );
@@ -5588,6 +5589,8 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
    Each lane mounts its new routers inside its own block, just above its "end"
    line, so pull requests from different lanes never edit the same lines. */
 // Lane C1 routers:
+// Errors from members' devices, reported by the Ink error boundaries (docs/redesign/02-shell.md §15).
+app.use(require("./client-errors").createClientErrorsRouter({ get, run }));
 // (end of lane C1)
 // Lane C2 routers:
 // (end of lane C2)

@@ -99,7 +99,7 @@ test('the old scroll-to-top effect is off under Ink only', () => {
   // Since 3.4 Ink draws its own frame: AppLayout hands over to InkShell, whose page changes
   // restore scroll (the router's ScrollRestoration); only the old body jumps to the top.
   const layout = read('components/layout/AppLayout.tsx');
-  assert.match(layout, /if \(useInk\(\)\) return <InkShell \/>/);
+  assert.match(layout, /if \(useInk\(\)\)\s*return \(\s*<AppErrorBoundary>\s*<InkShell \/>/);
   assert.match(layout, /window\.scrollTo\(\{ top: 0/);
   const shell = read('components/shell/InkShell.tsx');
   assert.doesNotMatch(shell, /window\.scrollTo\(\{ top: 0/);

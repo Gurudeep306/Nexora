@@ -24,7 +24,28 @@ const CACHE_STATEMENTS = [
   ["CREATE INDEX IF NOT EXISTS idx_idem_keys_created ON idem_keys(created_at)"],
 ];
 
+// The logs store: errors reported by members' devices (src/client-errors.js,
+// docs/redesign/02-shell.md §15). One row per reference per day, counted.
+const LOG_STATEMENTS = [
+  [`CREATE TABLE IF NOT EXISTS client_errors (
+    day TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    route TEXT NOT NULL,
+    message TEXT NOT NULL,
+    stack TEXT NOT NULL DEFAULT '',
+    build TEXT NOT NULL DEFAULT '',
+    ua TEXT NOT NULL DEFAULT '',
+    n INTEGER NOT NULL DEFAULT 1,
+    first_at INTEGER NOT NULL,
+    last_at INTEGER NOT NULL,
+    PRIMARY KEY (day, ref)
+  )`],
+  ["CREATE INDEX IF NOT EXISTS idx_client_errors_last ON client_errors(last_at)"],
+];
+
 module.exports = async function laneSchema({ runBatch }) {
   if (STATEMENTS.length) await runBatch(STATEMENTS);
   await runBatch(CACHE_STATEMENTS);
+  await runBatch(LOG_STATEMENTS);
 };

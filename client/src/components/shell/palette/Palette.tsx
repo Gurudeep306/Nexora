@@ -35,6 +35,7 @@ import { paletteMounted, paletteQueued } from '@/components/layout/palette'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { AREAS, PLACES, focusMode, staffItems, areaOf } from '../nav'
 import { cleanSearch, pin, setAccount, setDevice, unpin, useShell, MAX_PINS } from '../shellStore'
+import { reloadToUpdate, useUpdate } from '../feedback/UpdateBanner'
 import { capRows, promote, rank, type Candidate, type Ranked, type Source } from './rank'
 import { matchCommand } from '@/voice/actions/match'
 
@@ -120,6 +121,7 @@ export function Palette() {
   const { mode, setAppearance } = useTheme()
   const { account } = useShell()
   const timer = useFocus()
+  const updateReady = useUpdate()
   const exam = focusMode(pathname) === 'exam'
   const returnTo = useRef<HTMLElement | null>(null)
 
@@ -215,10 +217,11 @@ export function Palette() {
       { id: 'shell:gate', source: 'place', label: 'Go to GATE', keywords: ['gate sections', 'pyqs', 'mock'], stay: true, run: () => push({ id: 'gate' }) },
       { id: 'shell:signout', source: 'action', label: 'Sign out', keywords: ['log out', 'logout'], typedOnly: true, stay: true, run: () => push({ id: 'signout' }) },
     ]
+    if (updateReady) list.unshift({ id: 'shell:update', source: 'action', label: 'Reload to update', keywords: ['update', 'new version', 'refresh'], run: () => reloadToUpdate() })
     if (featureOn('ai_tutor')) list.push({ id: 'shell:ask', source: 'action', label: 'Ask Guru', caps: [MAC ? '⌘' : 'Ctrl', 'J'], keywords: ['ai', 'assistant', 'help', 'doubt'], run: () => (close(), openAssistantEvent()) })
     return list
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pinned, here, account.pins.length, account.dnd, mode, timer.phase, featureOn])
+  }, [pinned, here, account.pins.length, account.dnd, mode, timer.phase, featureOn, updateReady])
   const otherActions: Item[] = [...shellActions, ...usable.filter((a) => GLOBAL_IDS.has(a.id) && !['palette.open', 'shortcuts.open', 'assistant.open'].includes(a.id)).map((a) => actionItem(a, 'action'))]
 
   const places: Item[] = useMemo(() => {

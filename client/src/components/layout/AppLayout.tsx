@@ -22,6 +22,7 @@ import { useIdleReady } from '@/lib/idle'
 import { paletteIsMounted, queuePalette } from './palette'
 import { useInk } from '@/lib/ink'
 import { InkShell } from '@/components/shell/InkShell'
+import { AppErrorBoundary } from '@/components/shell/feedback/PageError'
 
 // Not needed to draw a page: loaded as their own chunks once the browser is
 // idle (lib/idle.ts), so every page paints and answers sooner.
@@ -31,7 +32,12 @@ const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) =>
 
 export function AppLayout() {
   // Nexora Ink draws its own frame (docs/redesign/02-shell.md §2); the old body stays for everyone else until the flip.
-  if (useInk()) return <InkShell />
+  if (useInk())
+    return (
+      <AppErrorBoundary>
+        <InkShell />
+      </AppErrorBoundary>
+    )
   return <OldLayout />
 }
 

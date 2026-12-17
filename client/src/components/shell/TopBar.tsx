@@ -20,6 +20,7 @@ import { FocusTimer } from '@/components/layout/FocusTimer'
 import { useFocus } from '@/lib/focusTimer'
 import { InboxBell } from './inbox/InboxPanel'
 import { CallCapsule } from './call/CallCapsule'
+import { ConnectionChip } from './feedback/ConnectionChip'
 import { usePageCrumbs } from './crumbsStore'
 import { ASK_KEYS, TOGGLE_KEYS } from './keyLabels'
 
@@ -66,6 +67,7 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
         <CallCapsule />
       </div>
       <div className="tb-actions">
+        <ConnectionChip />
         {featureOn('ai_tutor') && (
           <button type="button" className="tb-ask" onClick={() => openAssistantEvent()} aria-keyshortcuts="Meta+J Control+J">
             <Icon line="ask" size={16} />
