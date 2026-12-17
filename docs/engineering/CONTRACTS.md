@@ -221,10 +221,11 @@ logs before any engine exists.
   browser and on the server. A lesson without `params` has one variant, its
   own text.
 - A **daily incident** is `content/engineering/daily/<id>/`: `case.json`
-  (`{ id, version, module, params, scene?, options, answer, minutes }`, where
-  `answer` is an option or `"variant"`), `en.md` (blocks `title`, `case`,
-  each option and `<option>.why`, and `explain`), `variants.ts` as above
-  (one function, `answer`) and, when it has a `scene`, `scenes.ts`. The day
+  (`{ id, version, module, lesson, params, options, answer, minutes }`, where
+  `lesson` is the published lesson whose code files the case runs and links
+  to, and `answer` is an option or `"variant"`), `en.md` (blocks `title`,
+  `case`, each option and `<option>.why`, and `explain`) and `variants.ts`
+  as above (one function, `answer`, given that lesson's files). The day
   is the date in India (Asia/Kolkata); the day's case is the one at
   `fnv1a("eng-daily:<day>") mod n` of the cases in id order, and its seed is
   `eng-daily:<day>`, so everyone gets the same case on the same day.
@@ -250,7 +251,7 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 | `GET /api/engineering/me/export` | — | all my learning data as JSON |
 | `DELETE /api/engineering/me` | — | deletes all my learning data |
 | `POST /api/engineering/me/join` | `{ lessons, placement }`: what the player's device store kept for a visitor before they signed in (`PRESENTATION.md` §4, "try before signing up"); per lesson its `predictionAnswers`, `aiAnswers`, `checks` (`{ answers, at, seed? }`, `seed` the device's own variant), `drillAnswers` (`{ drill, answer, at }`), `state` and `doneAt`, and per module its placement `tries` (`{ answers, at }`); at most 512 KB | `{ ok, joined: { lessons, done, placement } }`. Nothing is trusted as sent: every answer is checked and graded by the same rules as a live answer, the first answer already on the server still stands, a lesson becomes done only when the server finds it earned, and sending the same data twice adds nothing. The page then clears the device copy. Not used for a learner who keeps their learning on their device (`RISKS.md` R15) |
-| `GET /api/engineering/daily` | — (no sign-in needed) | `{ day, case, version, values, minutes }`: today's incident in India (C6), the same for everyone; signed in, also `answered` (`{ option, correct, answer }` once I have answered today) and `streak` (`{ current, best, todayDone }`) |
+| `GET /api/engineering/daily` | — (no sign-in needed) | `{ day, case, version, lesson, values, minutes }`: today's incident in India (C6), the same for everyone; signed in, also `answered` (`{ option, correct, answer }` once I have answered today) and `streak` (`{ current, best, todayDone }`) |
 | `POST /api/engineering/daily` | `{ day, option }` | `{ correct, answer, streak }`; today's case only (400 for another day or an unknown option), once a day (409 after that). A right answer adds 10 XP to the site's XP (`user_stats`) |
 | `POST /api/engineering/labs/:module/submit` | `{ files }` (path → text, the learner's lab work) | `{ state: "queued" }` (202); 409 while one of mine is queued or running; 400 for an unknown module or files over the lab's limits |
 | `GET /api/engineering/labs/:module/result` | — | `{ state, score?, report? }`, my latest submission: `state` is `none`, `queued`, `running`, `done` or `error`; `score` is passed variants ÷ all; `report` is `{ passed, total, failures: [{ test, message, values? }] }` |
