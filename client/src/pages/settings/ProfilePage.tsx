@@ -37,7 +37,9 @@ const errText = (e: unknown, fallback: string) => (e instanceof ApiError || e in
 
 /** The photo, cropped to its centre square and resized to 512px WebP on this device. */
 async function squarePhoto(file: File): Promise<string> {
-  const bitmap = await createImageBitmap(file)
+  const bitmap = await createImageBitmap(file).catch(() => {
+    throw new Error('This file can’t be read as a photo. Try another one.')
+  })
   const side = Math.min(bitmap.width, bitmap.height)
   const out = Math.min(PHOTO_PX, side)
   const canvas = document.createElement('canvas')

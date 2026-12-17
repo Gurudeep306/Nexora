@@ -1,68 +1,102 @@
 /*
-  The code editor's settings (docs/redesign/06 E9). The same keys the editor
-  and the Solve page read today (font_size, tab_size, word_wrap, minimap,
-  bracket_color, ai_hints, time_limit, auto_submit, default_lang); each saves
-  at once. Shown in Learning for now; 12d-2c gives it its own page.
+  The code editor's settings (docs/redesign/06 E9): the keys the editor reads
+  today (components/solve/CodeEditor.tsx: font size, word wrap and minimap
+  per device, tab size and bracket colours from the account); each saves at once. The old form's other keys
+  (default language, inline suggestions, run time limit, auto-submit) were
+  read only by the retired public/js/app.js, so they are not offered: a
+  switch must do what it says (LANES §4 asks the Solve page's owner).
+  Shown in Learning for now; 12d-2c gives it its own page.
 */
-import { useEffect, useState } from 'react'
-import type { LanguageOption } from '@/components/account/types'
-import { api } from '@/lib/api'
-import { SavedLine, Section, useSaveState } from './kit'
+import { useState } from 'react'
+import { SwitchField } from '@/components/sc/switch'
+import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Row, SavedLine, Section, useSaveState, useSettings } from './kit'
 import { SelectRow, SwitchRow } from './prefs'
 
-function useLanguages(): LanguageOption[] {
-  const [languages, setLanguages] = useState<LanguageOption[]>([])
-  useEffect(() => {
-    let live = true
-    api
-      .get<LanguageOption[]>('/api/languages')
-      .then((l) => live && setLanguages(Array.isArray(l) ? l : []))
-      .catch(() => live && setLanguages([]))
-    return () => {
-      live = false
-    }
-  }, [])
-  return languages
+/* The editor keeps these three per device (CodeEditor.tsx reads localStorage
+   first and copies them to the account). Writing both keeps this page and the
+   editor in step on this device, with the editor's own defaults. */
+const DEVICE = { font: 'nexora:editor-font', wrap: 'nexora:editor-wrap', minimap: 'nexora:editor-minimap' } as const
+function readDevice(key: string): string | null {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+function writeDevice(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    /* storage blocked: the account still has it */
+  }
+}
+
+function DeviceRows({ run }: { run: (fn: () => Promise<boolean>) => Promise<boolean> }) {
+  const { settings, save } = useSettings()
+  const [font, setFont] = useState(() => readDevice(DEVICE.font) || settings?.font_size || '14')
+  const [wrap, setWrap] = useState(() => readDevice(DEVICE.wrap) !== 'off')
+  const [minimap, setMinimap] = useState(() => readDevice(DEVICE.minimap) === 'on')
+  const fonts = ['12', '13', '14', '15', '16', '18', '20']
+  return (
+    <>
+      <Row id="font-size" label="Font size" htmlFor="st-font-size">
+        <NativeSelect
+          id="st-font-size"
+          value={font}
+          onChange={(e) => {
+            const v = e.target.value
+            setFont(v)
+            writeDevice(DEVICE.font, v)
+            void run(() => save({ font_size: v }))
+          }}
+        >
+          {(fonts.includes(font) ? fonts : [...fonts, font]).map((v) => (
+            <NativeSelectOption key={v} value={v}>
+              {v} px
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      </Row>
+      <div id="word-wrap" className="st-row st-row-block">
+        <SwitchField
+          label="Word wrap"
+          description="Long lines wrap instead of scrolling sideways."
+          checked={wrap}
+          onCheckedChange={(v) => {
+            setWrap(v)
+            writeDevice(DEVICE.wrap, v ? 'on' : 'off')
+            void run(() => save({ word_wrap: String(v) }))
+          }}
+        />
+      </div>
+      <div id="minimap" className="st-row st-row-block">
+        <SwitchField
+          label="Minimap"
+          description="A small map of the whole file at the side."
+          checked={minimap}
+          onCheckedChange={(v) => {
+            setMinimap(v)
+            writeDevice(DEVICE.minimap, v ? 'on' : 'off')
+            void run(() => save({ minimap: String(v) }))
+          }}
+        />
+      </div>
+    </>
+  )
 }
 
 export function EditorSettings() {
   const state = useSaveState()
-  const languages = useLanguages()
   const run = state.run
+  const { settings } = useSettings()
+  if (!settings) return null
   return (
     <>
       <Section id="editor" title="Code editor" line="How code looks and behaves when you write it.">
-        <SelectRow
-          id="default-lang"
-          k="default_lang"
-          label="Default language"
-          description="Chosen first when you open a problem."
-          fallback="cpp"
-          options={languages.map((l) => ({ value: l.id, label: l.label }))}
-          run={run}
-        />
-        <SelectRow id="font-size" k="font_size" label="Font size" fallback="14" options={['12', '13', '14', '15', '16', '18', '20'].map((v) => ({ value: v, label: `${v} px` }))} run={run} />
+        <DeviceRows run={run} />
         <SelectRow id="tab-size" k="tab_size" label="Tab size" fallback="4" options={['2', '4', '8'].map((v) => ({ value: v, label: `${v} spaces` }))} run={run} />
-        <SwitchRow id="word-wrap" k="word_wrap" label="Word wrap" description="Long lines wrap instead of scrolling sideways." run={run} />
-        <SwitchRow id="minimap" k="minimap" label="Minimap" description="A small map of the whole file at the side." run={run} />
         <SwitchRow id="brackets" k="bracket_color" label="Bracket colours" description="Each pair of brackets gets its own colour." on run={run} />
-        <SwitchRow id="ai-hints" k="ai_hints" label="Inline suggestions" description="The editor suggests the rest of a line as you type." on run={run} />
-      </Section>
-      <Section id="running" title="Running code" line="What happens when you run and submit.">
-        <SelectRow
-          id="time-limit"
-          k="time_limit"
-          label="Time limit when you run"
-          fallback="5000"
-          options={[
-            { value: '2000', label: '2 seconds' },
-            { value: '3000', label: '3 seconds' },
-            { value: '5000', label: '5 seconds' },
-            { value: '10000', label: '10 seconds' },
-          ]}
-          run={run}
-        />
-        <SwitchRow id="auto-submit" k="auto_submit" label="Submit when every test passes" description="Skips pressing Submit after a run that passes all the examples." run={run} />
       </Section>
       <SavedLine state={state.state} />
     </>
