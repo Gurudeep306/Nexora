@@ -488,3 +488,33 @@
   :root[data-ui='ink'] .ks-body { max-block-size: none; overflow: visible; }
   :root[data-ui='ink'] :is(.ks-head .ks-search, .ks-foot) { display: none; }
 }
+
+/* ── ⌘K (§6) ────────────────────────────────────────────────────────────── */
+
+:root[data-ui='ink'] .pal-input { display: flex; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .pal-input [data-slot='command-input-wrapper'] { flex: 1 1 auto; min-inline-size: 0; }
+/* The caret shows where typing goes; no second ring inside the palette's own field. */
+:root[data-ui='ink'] .pal [data-slot='command-input']:focus-visible { outline: none; }
+:root[data-ui='ink'] .pal-chip { flex: none; margin-inline-start: var(--s4); padding: 2px var(--s2); border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .pal-input:has(.pal-chip) [data-slot='command-input-wrapper'] [data-slot='input-group'] { padding-inline-start: var(--s2); }
+/* At most 8 rows show; the ninth is cut in half, the cue that there is more (Superhuman). */
+:root[data-ui='ink'] .pal-list[data-slot='command-list'] { max-block-size: min(60dvh, 440px); overflow-y: auto; }
+:root[data-ui='ink'] .pal-row[data-slot='command-item'] { display: flex; align-items: center; }
+:root[data-ui='ink'] .pal-label { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .pal-mark { font-weight: var(--w-title); }
+:root[data-ui='ink'] .pal-alias { color: var(--text-3); }
+:root[data-ui='ink'] .pal-hint { flex: none; max-inline-size: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .pal-keys { display: inline-flex; gap: var(--s1); margin-inline-start: auto; }
+:root[data-ui='ink'] .pal-noicon { flex: none; inline-size: 16px; }
+:root[data-ui='ink'] .pal-more .pal-label, :root[data-ui='ink'] .pal-quiet .pal-label { color: var(--text-2); }
+:root[data-ui='ink'] .pal-status { padding: var(--s3) var(--s3); color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] [data-slot='dialog-content'][data-command].pal { inset: 0 !important; inline-size: 100vw; max-inline-size: none; block-size: 100dvh; max-block-size: none; border-radius: 0 !important; padding-block-start: env(safe-area-inset-top); }
+  /* Its own rule: the minifier folds transform and translate together and drops translate (the kit centres with translate). */
+  :root[data-ui='ink'] .pal[data-slot='dialog-content'][data-command] { translate: none !important; }
+  :root[data-ui='ink'] .pal[data-slot='dialog-content'][data-command][data-command] { transform: none !important; }
+  :root[data-ui='ink'] .pal .pal-list[data-slot='command-list'] { max-block-size: none; flex: 1 1 auto; }
+  :root[data-ui='ink'] .pal .pal-cmd { block-size: 100%; display: flex; flex-direction: column; }
+  :root[data-ui='ink'] .pal .pal-row[data-slot='command-item'] { min-block-size: 48px; }
+}
+:root[data-ui='ink'] .pal-run { color: var(--text-2); }

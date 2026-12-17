@@ -42,7 +42,7 @@ import { useKeys } from './keys/useKeys'
 import { GO_TO, goTarget } from './keys/keymap'
 import { ShortcutSheet } from './keys/ShortcutSheet'
 
-const CommandPalette = lazy(() => import('@/components/layout/CommandPalette').then((m) => ({ default: m.CommandPalette })))
+const Palette = lazy(() => import('./palette/Palette').then((m) => ({ default: m.Palette })))
 const AgentPanel = lazy(() => import('@/components/layout/AgentPanel').then((m) => ({ default: m.AgentPanel })))
 const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) => ({ default: m.TeacherHost })))
 
@@ -241,7 +241,7 @@ export function InkShell() {
       <RouteProgress />
       {idle && (
         <Suspense fallback={null}>
-          <CommandPalette />
+          <Palette />
         </Suspense>
       )}
       <ShortcutSheet />

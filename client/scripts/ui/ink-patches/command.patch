@@ -2,7 +2,15 @@ diff --git a/client/src/components/sc/command.tsx b/client/src/components/sc/com
 index 31e36678..a37710b0 100644
 --- a/client/src/components/sc/command.tsx
 +++ b/client/src/components/sc/command.tsx
-@@ -53,8 +53,9 @@ function CommandDialog({
+@@ -47,14 +47,16 @@ function CommandDialog({
+   children: React.ReactNode
+ }) {
+   return (
+-    <Dialog {...props}>
++    // A search box has nothing to lose: Escape always closes (no "Discard changes?").
++    <Dialog guard={false} {...props}>
+       <DialogHeader className="sr-only">
+         <DialogTitle>{title}</DialogTitle>
          <DialogDescription>{description}</DialogDescription>
        </DialogHeader>
        <DialogContent
@@ -13,7 +21,7 @@ index 31e36678..a37710b0 100644
            className
          )}
          showCloseButton={showCloseButton}
-@@ -182,8 +183,20 @@ function CommandShortcut({
+@@ -182,8 +184,20 @@ function CommandShortcut({
    )
  }
  

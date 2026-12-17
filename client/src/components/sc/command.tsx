@@ -47,7 +47,8 @@ function CommandDialog({
   children: React.ReactNode
 }) {
   return (
-    <Dialog {...props}>
+    // A search box has nothing to lose: Escape always closes (no "Discard changes?").
+    <Dialog guard={false} {...props}>
       <DialogHeader className="sr-only">
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
