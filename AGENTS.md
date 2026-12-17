@@ -488,7 +488,12 @@ from a range, since test files run in parallel and a clash fails the run.
   off-topic and live-exam turns get a rule reply. It walks only free
   providers (Admin → AI models, `features.tutor` first) and fails over; if
   all fail it answers from the verified solution or says it can't, never
-  guesses. **Code by voice** (`voice/code/`, lane C, no AI): with a code
+  guesses. Hint mode (`mode: 'hint'`, `target: { kind, id }`, no text = next
+  rung) feeds the "Stuck?" strip: rungs given today are kept per member and
+  item (`src/voice/hints.js`, India's day; `GET /api/voice/guru/ladder`),
+  each named (Nudge … Verified solution), with cites only to our own lesson
+  sections from the notes' coverage map (`src/voice/cites.js`; never worked
+  examples or the "GATE questions" section). **Code by voice** (`voice/code/`, lane C, no AI): with a code
   editor in use the mic edits it — "line 12 pe jao", "rename i to j" (skips
   strings, comments and fields), "for loop 0 se n tak" (written in the
   editor's language), "read line 5", "read my code", "undo"; each edit is one
