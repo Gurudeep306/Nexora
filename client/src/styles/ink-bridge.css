@@ -51,7 +51,7 @@
   --ui-elev-1: var(--shadow-1);
   --ui-elev-2: var(--shadow-float);
   --ui-elev-btn: none;
-  --ui-grain: none;
+  --ui-grain: none; /* ink-allow texture: the bridge switches the old material off */
   --ui-edge: transparent;
   --hairline: var(--hair);
   --overlay-ink: var(--hair);

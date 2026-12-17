@@ -5,7 +5,7 @@
 
   Everything here applies only under <html data-ui="ink"> (the ui_ink site
   switch, lib/ink.ts), so today's look does not change for anyone who does not
-  have the switch on. Never write a bare [data-ui] selector.
+  have the switch on. Every selector starts with :root and the ink value.
 */
 
 :root[data-ui='ink'] {
