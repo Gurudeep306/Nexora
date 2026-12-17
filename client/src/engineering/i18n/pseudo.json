@@ -1380,5 +1380,8 @@
   "eng.ui.message.waiting": "Ŵåîţîñĝ ƒöŕ ţĥé åñšŵéŕ ļö ŕéɱ îþšûɱ",
   "eng.ui.gallery.message": "Ṁéššåĝé ļö",
   "eng.ui.gallery.data": "Đåţå ļö",
-  "eng.ui.gallery.machine": "Ţöý ɱåçĥîñé ļö ŕéɱ"
+  "eng.ui.gallery.machine": "Ţöý ɱåçĥîñé ļö ŕéɱ",
+  "eng.ui.check.variant": "Ýöûŕ öŵñ ṽéŕšîöñ: ţĥé ñûɱƀéŕš îñ šöɱé ǫûéšţîöñš åŕé ýöûŕš, åñđ éåçĥ ţŕý ĝéţš ñéŵ öñéš. ļö ŕéɱ îþšûɱ đöļ šîţ åɱéţ ļö ŕéɱ îþšûɱ",
+  "eng.ui.check.variant-loading": "Þŕéþåŕîñĝ ýöûŕ çĥéçķ… ļö ŕéɱ îþšûɱ",
+  "eng.ui.check.variant-failed": "Ýöûŕ çĥéçķ çöûļđñ''ţ ƀé þŕéþåŕéđ. ļö ŕéɱ îþšûɱ"
 }
