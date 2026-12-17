@@ -1,7 +1,8 @@
 /* HTTP surface of the NexoraGuru AI agent (src/ai/agent.js). Everything needs a
    signed-in account; the user is always the session user.
 
-   POST   /api/agent/chat                  → text/event-stream
+   POST   /api/agent/chat                  → text/event-stream (ends with a
+                                              "cites" event on a GATE question page)
    POST   /api/agent/task                  → { ok, result }
    GET    /api/agent/status                → { ok, configured, used, limit }
    GET    /api/agent/conversations         → own conversations
@@ -13,6 +14,7 @@ const { errMessage, logError } = require("../http-error");
 const agent = require("../ai/agent");
 const { isConfigured, NOT_CONFIGURED } = require("../ai/groq");
 const { MODES } = require("../ai/modes");
+const { citesForPage } = require("../voice/cites");
 
 // Modes a page may call directly. Internal pipelines (translate, find-problems)
 // go through their own endpoints, which call runTask themselves.
@@ -109,6 +111,9 @@ function createAgentRouter({ getSessionUser, requireAuthenticatedUser, studioAut
         signal: ctrl.signal,
         onEvent: send,
       });
+      // The lesson sections that teach what the member is looking at (05 §32): our own lessons only.
+      const cites = citesForPage(require("./gate-notes").loadGateNotes(), page);
+      if (cites.length) send("cites", { cites });
     } catch (e) {
       if (ctrl.signal.aborted && !res.writableEnded) return res.end();
       if (!started) return sendError(res, e, "agent.chat");
