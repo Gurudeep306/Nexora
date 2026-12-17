@@ -1439,6 +1439,15 @@
 :root[data-ui='ink'] [data-slot='accordion-trigger'] > [data-slot='accordion-trigger-icon']:first-of-type { display: inline-block; }
 :root[data-ui='ink'] [data-slot='accordion-trigger'] > [data-slot='accordion-trigger-icon'] + [data-slot='accordion-trigger-icon'] { display: none; }
 :root[data-ui='ink'] [data-slot='accordion-trigger'][aria-expanded='true'] > [data-slot='accordion-trigger-icon']:first-of-type { transform: rotate(180deg); }
+/* Empty states placed in a page's content column (02-shell.md §21.1): left-aligned, a 20px glyph, up to 3 close matches. */
+:root[data-ui='ink'] [data-slot='empty-state'][data-align='start'] { padding-inline: 0; }
+:root[data-ui='ink'] [data-slot='empty-state-matches'] { display: flex; flex-direction: column; gap: var(--s1); margin: var(--s2) 0 0; padding: 0; list-style: none; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] [data-slot='empty-state-matches'] a { color: var(--link); }
+/* The inline error row (02-shell.md §14, §21.1): never a toast. */
+:root[data-ui='ink'] [data-slot='error-row'] { font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] [data-slot='error-row-glyph'] { flex: none; color: var(--err); }
+:root[data-ui='ink'] [data-slot='error-row']:not([data-compact]) { padding-block: var(--s4); }
+:root[data-ui='ink'] [data-slot='skeleton'][data-shape='box'] { border-radius: var(--r-sm); }
 
 /* Shiki tokens (01 §12.2): both modes ride on each token as variables; the mode picks one. */
 :root[data-ui='ink'][data-mode='light'] [data-sk] { color: var(--shiki-light); font-style: var(--shiki-light-font-style, normal); font-weight: var(--shiki-light-font-weight, inherit); text-decoration: var(--shiki-light-text-decoration, none); }

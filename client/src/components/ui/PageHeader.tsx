@@ -1,8 +1,11 @@
-import type { ReactElement, ReactNode } from 'react'
+import { lazy, Suspense, type ReactElement, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { IconBadge, type IconName } from '@/components/icon/Icon'
 import { tEnter } from '@/lib/motion'
+import { useInk } from '@/lib/ink'
+// Nexora Ink parts load on demand: members see the old look until the flip, so they stay out of the first load.
+const InkPageHeader = lazy(() => import('@/components/page/PageHeader').then((m) => ({ default: m.PageHeader })))
 
 /**
  * Page title block. An optional `eyebrow` sits above the title (section name),
@@ -26,6 +29,14 @@ export function PageHeader({
   /** @deprecated kept for compatibility — headings no longer glow. */
   glow?: boolean
 }) {
+  // Nexora Ink (02-shell.md §19): the new header; eyebrow, icon and glow are dropped, the
+  // subtitle is the one fact, the actions stay as they are until each page moves to `primary`/`menu`.
+  if (useInk())
+    return (
+      <Suspense fallback={null}>
+        <InkPageHeader title={title} fact={subtitle} secondary={actions} className={className} />
+      </Suspense>
+    )
   return (
     <motion.div
       initial={{ opacity: 0, y: 4 }}

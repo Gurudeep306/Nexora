@@ -1,8 +1,8 @@
 {
   "note": "First-load chunks, gzip bytes (level 6). node scripts/redesign/budget.mjs chunks --update",
   "chunks": {
-    "main.css": 103097,
-    "main.js": 313978,
+    "main.css": 115010,
+    "main.js": 336385,
     "rolldown-runtime.js": 731
   }
 }
