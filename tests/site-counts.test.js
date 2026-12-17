@@ -16,7 +16,7 @@ test('client/src/lib/site-counts.json is up to date', async () => {
 })
 
 test('pages never type a count by hand', () => {
-  const files = ['client/src/pages/LandingPage.tsx', 'client/src/components/auth/AuthShell.tsx', 'client/src/pages/HubPage.tsx', 'client/index.html', 'client/src/pages/landing/LandingInk.tsx', 'client/src/components/landing/faq.ts']
+  const files = ['client/src/pages/LandingPage.tsx', 'client/src/components/auth/AuthShell.tsx', 'client/src/pages/HubPage.tsx', 'client/index.html', 'client/src/components/auth/ink/AuthFrame.tsx', 'client/src/pages/auth/AuthInk.tsx', 'client/src/pages/auth/ResetInk.tsx', 'client/src/pages/landing/LandingInk.tsx', 'client/src/components/landing/faq.ts']
   const counts = JSON.parse(fs.readFileSync(path.join(root, 'client/src/lib/site-counts.json'), 'utf8'))
   const g = Object.values(counts.gate)
   const c = counts.courses
