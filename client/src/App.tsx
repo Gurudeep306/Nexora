@@ -171,9 +171,19 @@ function IdlePrefetch({ children }: { children: React.ReactNode }) {
 }
 
 /** The Appearance tab moved to the Theme Centre; keep old links working. */
+const SettingsInk = lazy(() => import('@/pages/settings/SettingsInk'))
+
 function SettingsRoute() {
   const { search } = useLocation()
-  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to="/theme" replace />
+  const ink = useInk()
+  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to={ink ? '/settings/appearance' : '/theme'} replace />
+  // Nexora Ink: one page per setting (docs/redesign/06 E0).
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <SettingsInk />
+      </Suspense>
+    )
   return <SettingsPage />
 }
 
@@ -359,6 +369,7 @@ const router = createBrowserRouter(
         <Route path="/profile/:username" element={<ProfilePage />} />
         <Route path="/u/:username" element={<ProfilePage />} />
         <Route path="/settings" element={<SettingsRoute />} />
+        <Route path="/settings/:page" element={<SettingsRoute />} />
         <Route path="/theme" element={<ThemeCentrePage />} />
         {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
         <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
