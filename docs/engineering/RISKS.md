@@ -1100,7 +1100,25 @@ that ask (`HANDOFF.md` §1.3's rule for owner steps, applied to a cross-lane
 ask), so lane A goes on to the next item and comes back to 00-01 when the ask
 is done.
 
-## R53. A lesson's step changes sit near the smoothness limit on CI (lane B, 2026-12-17) — open
+## R53. Module 15's lab asked for a program the toy machine cannot hold (lane A, 2026-12-17) — settled
+
+**Finding.** `UNIVERSITY.md` §4 asked Module 15's lab for "a program that
+adds 1 to 10, then one that finds the largest number". The toy machine
+(`ENGINES.md` §11) has 16 cells and eight instructions with no comparison.
+Finding the larger of two numbers then means counting both down until one
+reaches 0, and the shortest such program found needs about 22 cells (11
+instructions for the loop, two endings of three, and five numbers).
+Squeezing it in would need tricks a beginner should not meet in their first
+module (reusing an instruction's number as data).
+
+**What we do.** Part two of the lab became "multiply two numbers by adding"
+(`modules/15.md`): the same loop as part one, 15 cells, and a hidden test
+(16 × 16) that shows the overflow from 15-02. The plan files say so
+(`UNIVERSITY.md` §4). If a later module wants comparisons, the machine can
+gain a ninth instruction under a new engine version; Module 15 does not need
+it.
+
+## R54. A lesson's step changes sit near the smoothness limit on CI (lane B, 2026-12-17) — open
 
 **Finding.** The lesson runner's smoothness check (R51: the longest main-thread
 task per stage step on the phone profile, the CPU slowed 4 times, at most
