@@ -1,6 +1,6 @@
 # P12 — The pilot lesson (owner approval required)
 
-**Status:** in progress: lesson 02-01 is published (the owner approved the bar on 2026-12-11); step 5 (00-00, 00-01, 02-02, 02-03) is next. See "Where it stands" below. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
+**Status:** done (00-01 waits for lane B's ask 4, `HANDOFF.md` §4 and `RISKS.md` R52): lessons 02-01, 02-02, 02-03 and 00-00 are published. See "Where it stands" below. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
 **Pull request title:** `Engineering P12: The pilot lesson (owner approval required)`.
 
 ## Goal
@@ -75,10 +75,11 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
   code as it is.
 - **The owner approved the bar** on 2026-12-11 after trying the lesson on
   the site, and `draft` was removed: the lesson is public.
-- **Still open:** the completeness and correctness reviews by a second
-  reviewer from another model family (`LESSON-SPEC.md` §8) were not run
-  separately; the author's own review and the checks above stand in for
-  them. Run them with the next lessons and apply what they find here too.
+- **Second reviews** (`LESSON-SPEC.md` §8, `HANDOFF.md` §1.5): run on
+  2026-12-16 for 00-00, 02-02 and 02-03 with a free model of another family
+  (Qwen on Groq's free tier), each finding checked against the RFCs before
+  it was applied (`OWNER-REVIEW.md`, Notes). 02-01, approved by the owner
+  on the site, had the author's review only.
 - **Step 5:** the outlines of 00-00, 00-01, 02-02 and 02-03 are in
   `docs/engineering/modules/00.md` and `02.md`; the owner approved them on
   2026-12-11. Lesson 00-00 is built, with Module 0's lab (`hops`) and
@@ -87,7 +88,12 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
   `HANDOFF.md` §1.2, after its own correctness and completeness review;
   Browser 1.3.0 adds the `raw` action and the HTTP/1.1 reader `core/h1.ts`,
   and the player's "send your own" editor; "As built" in `modules/02.md`).
-  Next: 02-03; 00-01's live DNS and TLS steps
+  02-03 is published too (2026-12-16; the shop's address book,
+  `server-addresses.js`; "As built" in `modules/02.md`), and so is 00-00
+  (2026-12-16, after its review). 00-01 waits for lane B's ask 4: P29
+  records a visit, but no view or lesson scene draws it yet (`RISKS.md`
+  R52). The phase is marked done with that wait, as `HANDOFF.md` §1.3 does
+  for owner steps; lane A comes back to 00-01 when the ask is done. Before: 00-01's live DNS and TLS steps
   need P29 (and spike S11), and until then it uses the Model replay.
 - **P29:** lesson 02-01 does not need the live probes (its real-browser step
   uses the lab server from P05). Lesson 00-01, in step 5, does.

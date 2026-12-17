@@ -70,5 +70,21 @@
   "content-length": {
     "term": "Content-Length",
     "definition": "The field that gives the length of a message's content in bytes, so the reader knows where the message ends."
+  },
+  "resource": {
+    "term": "resource",
+    "definition": "Whatever a URL names: a page, an order, a saved address. An HTTP request is always about one resource, its target."
+  },
+  "put": {
+    "term": "PUT",
+    "definition": "The HTTP method that replaces the resource at the request's URL with the request's content, or creates it there. Repeating it changes nothing more: it is idempotent."
+  },
+  "patch": {
+    "term": "PATCH",
+    "definition": "The HTTP method that applies a set of changes to a resource. The changes are written in a patch document whose format Content-Type names. It is idempotent only when its patch is."
+  },
+  "merge-patch": {
+    "term": "JSON merge patch",
+    "definition": "A patch format (RFC 7396, media type application/merge-patch+json) that looks like the resource: fields it names are set, a field set to null is removed, and every other field is kept."
   }
 }
