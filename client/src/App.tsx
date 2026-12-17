@@ -302,6 +302,8 @@ export default function App() {
             <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
             <Route path="/ai-lab" element={<AiLabPage />} />
             <Route path="/admin" element={<AdminRoute />} />
+            <Route path="/admin/:section" element={<AdminRoute />} />
+            <Route path="/admin/:section/:record" element={<AdminRoute />} />
             <Route path="/admin/problems/:id" element={<AuthorRoute />} />
             <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
             <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />

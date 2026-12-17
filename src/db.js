@@ -1316,6 +1316,13 @@ async function initSocialTables() {
       muter TEXT NOT NULL, muted TEXT NOT NULL, created_at INTEGER NOT NULL,
       PRIMARY KEY (muter, muted)
     )`],
+    // "Show fewer like this": one row per author or hashtag a member asked
+    // to see less of; Explore lowers them for 30 days (docs/redesign/05 §5).
+    [`CREATE TABLE IF NOT EXISTS social_less (
+      username TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', tag TEXT NOT NULL DEFAULT '',
+      post_id INTEGER, created_at INTEGER NOT NULL,
+      PRIMARY KEY (username, author, tag)
+    )`],
     [`CREATE TABLE IF NOT EXISTS social_notifications (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       username TEXT NOT NULL,
