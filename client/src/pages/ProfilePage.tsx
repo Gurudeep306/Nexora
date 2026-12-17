@@ -1,3 +1,5 @@
+import { useInk } from '@/lib/ink'
+import ProfileInk from './ink/ProfileInk'
 import { lazy, Suspense, useCallback, useEffect, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
@@ -32,7 +34,12 @@ const ShareProfileDialog = lazy(() => import('@/components/profile/ShareProfileD
 
 type TabId = 'overview' | 'posts' | 'replies' | 'media' | 'achievements'
 
+/** Nexora Ink (04 §4.3) or today's look, by the site switch. */
 export default function ProfilePage() {
+  return useInk() ? <ProfileInk /> : <ProfileOld />
+}
+
+function ProfileOld() {
   const { user } = useAuth()
   const me = user?.username ?? ''
   const { username: param } = useParams()
