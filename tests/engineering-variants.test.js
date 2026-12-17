@@ -202,7 +202,9 @@ async function register(username) {
   return (r.headers.get('set-cookie') || '').split(';')[0];
 }
 
-test.before(async () => {
+/** Started when the server tests begin: an idle kept-alive connection from an early start would be closed by the time they run. */
+let starting = null;
+const startServer = () => (starting ??= (async () => {
   const port = await freePort();
   base = `http://127.0.0.1:${port}`;
   proc = spawn(process.execPath, ['src/server.js'], {
@@ -219,7 +221,7 @@ test.before(async () => {
     if (proc.exitCode !== null) throw new Error(`server exited early: ${serverLog}`);
     await new Promise((r) => setTimeout(r, 250));
   }
-});
+})());
 test.after(async () => {
   if (!proc) return;
   const done = new Promise((r) => proc.once('exit', r));
@@ -229,6 +231,7 @@ test.after(async () => {
 });
 
 test('server: each try has its own variant, graded by its own answers; the seed never names the account', async () => {
+  await startServer();
   const { make, lesson } = await lessonKit(path.join(CONTENT, '02-http', '01-refresh-warning'));
   const name = `var${stamp}`;
   const anon = await call('GET', '/api/engineering/lessons/02-01/variant').catch((e) => { throw new Error(serverLog.slice(-3000)) });
@@ -264,6 +267,7 @@ test('server: each try has its own variant, graded by its own answers; the seed 
 });
 
 test("server: a device's own seed is graded by its own variant when the device's learning joins an account", async () => {
+  await startServer();
   const { make, lesson } = await lessonKit(path.join(CONTENT, '02-http', '01-refresh-warning'));
   const me = await register(`vaj${stamp}`);
   const seed = `eng-check:02-01:v${lesson.version}:dfeed0123456789ab:0`;
