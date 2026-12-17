@@ -5585,6 +5585,8 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
 // Lane C3 routers:
 // Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
 app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
+// The redesigned Profile: Record, pins, "Private profile", share-card data (docs/redesign/04 §4.3–4.4).
+app.use(require("./routes/profile").createProfileRouter({ all, get, run, requireAuthenticatedUser, isTrustedOrigin, calcLevel, levels: RIFT_LEVELS.length }));
 // (end of lane C3)
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
