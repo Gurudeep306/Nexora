@@ -64,3 +64,36 @@
 :root[data-ui='ink'] .fdi-topics a:hover { color: var(--link); }
 :root[data-ui='ink'] .fdi-topics a span:last-child { color: var(--text-3); }
 :root[data-ui='ink'] .fdi-find { display: inline-flex; align-items: center; gap: 6px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Post rows (PostCard under useInk): a post takes focus for j/k; the
+   action row is Reply, Like, Repost, Save, Share in --text-2. Liked and
+   saved are personal marks, filled in --text, never red or accent. */
+:root[data-ui='ink'] .fdi .so-post[data-post] { outline: none; }
+:root[data-ui='ink'] .fdi .so-post[data-post]:focus-visible { box-shadow: inset 0 -1px 0 var(--hair), inset var(--focus-w) 0 0 var(--link); }
+:root[data-ui='ink'] .so-acts-ink .so-act { block-size: 32px; min-inline-size: 32px; border-radius: var(--r-sm); color: var(--text-2); background: none; }
+:root[data-ui='ink'] .so-acts-ink .so-act svg { inline-size: 16px; block-size: 16px; }
+:root[data-ui='ink'] .so-acts-ink .so-act span { color: var(--text-3); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .so-acts-ink .so-act:hover { color: var(--text); background-color: var(--hover); }
+:root[data-ui='ink'] .so-acts-ink .so-act[aria-pressed='true'],
+:root[data-ui='ink'] .so-acts-ink .so-act[data-on] { color: var(--text); }
+:root[data-ui='ink'] .so-acts-ink .so-act:active svg { transform: scale(0.92); transition: transform 110ms var(--ease-enter); }
+@media (pointer: coarse) {
+  :root[data-ui='ink'] .so-acts-ink .so-act { block-size: 44px; min-inline-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .so-acts-ink .so-act:active svg { transform: none; }
+}
+
+/* The author hover card. */
+:root[data-ui='ink'] .fdi-hc { display: grid; gap: var(--s3); inline-size: 272px; padding: var(--s4); }
+:root[data-ui='ink'] .fdi-hc-top { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .fdi-hc-id { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .fdi-hc-name { overflow: hidden; color: var(--text); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .fdi-hc-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .fdi-hc-handle { overflow: hidden; color: var(--text-3); text-overflow: ellipsis; white-space: nowrap; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .fdi-hc-line { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .fdi-hc-acts { display: flex; gap: var(--s2); }
+
+/* The author's name is the row's title, not a link-coloured word. */
+:root[data-ui='ink'] .fdi .so-post header a.font-semibold { color: var(--text); text-decoration: none; font-weight: var(--w-label); }
+:root[data-ui='ink'] .fdi .so-post header a.font-semibold:hover { text-decoration: underline; text-underline-offset: 3px; }
