@@ -100,11 +100,11 @@ async function sendEmail({ to, subject, text, html }, { fetchImpl = globalThis.f
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 
 // The templates (src/emails/templates.mjs, React Email) are rendered ahead of time into
-// src/emails/dist by scripts/emails/build.mjs; here their {{tokens}} are filled. In the HTML every
+// src/emails/rendered by scripts/emails/build.mjs; here their {{tokens}} are filled. In the HTML every
 // value is escaped, except tokens ending in _html, which this file builds itself from escaped parts.
 const fs = require("fs");
 const path = require("path");
-const DIST = path.join(__dirname, "emails", "dist");
+const DIST = path.join(__dirname, "emails", "rendered");
 const tplCache = new Map();
 function template(name, ext) {
   const key = `${name}.${ext}`;

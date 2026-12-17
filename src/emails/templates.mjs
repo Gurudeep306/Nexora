@@ -1,5 +1,5 @@
 // NexoraGuru's emails (docs/redesign/06 A6), built from React Email (MIT) components. They are
-// rendered once by scripts/emails/build.mjs into src/emails/dist/*.html and *.txt, with {{tokens}}
+// rendered once by scripts/emails/build.mjs into src/emails/rendered/*.html and *.txt, with {{tokens}}
 // that src/email.js fills in (escaped), so the server needs no React at run time.
 //
 // The look: a #F9FAFB page, one white 480px card (white in both modes: email dark mode is unreliable),
