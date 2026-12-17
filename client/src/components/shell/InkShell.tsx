@@ -5,16 +5,14 @@
   restoration keep working). The frame never animates; the sidebar is fixed
   with a spacer column that changes once per toggle.
 
-  Widths (§1.2): phone < 768 keeps today's top bar and tab bar until 3.6;
-  tablet starts as the rail and expands over the page; desktop and wide use
+  Widths (§1.2): phones get the phone top bar, the five-tab bar and the You
+  sheet (§4, §5); tablet starts as the rail and expands over the page; desktop and wide use
   the person's choice (expanded by default). Focus routes (readers, Solve,
   Engineering lessons) hide the sidebar but let it peek; the exam console
   hides every part of the shell (D43).
 */
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
-import { Topbar } from '@/components/layout/Topbar'
-import { MobileTabBar } from '@/components/layout/MobileTabBar'
+import { Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import { PageErrorBoundary } from '@/components/layout/PageErrorBoundary'
 import { ShortcutsDialog } from '@/components/layout/ShortcutsDialog'
 import { RouteProgress } from '@/components/layout/RouteProgress'
@@ -34,6 +32,9 @@ import { ShellSync } from './ShellSync'
 import { PageTitle } from './PageTitle'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
+import { PhoneTopBar } from './PhoneTopBar'
+import { TabBar } from './TabBar'
+import { YouSheet } from './YouSheet'
 import { focusMode, isReaderPath } from './nav'
 import { setDevice, useShell } from './shellStore'
 import { useFinePointer, useViewport } from './useViewport'
@@ -60,6 +61,23 @@ export function InkShell() {
   const focus = focusMode(pathname)
   const phone = viewport === 'phone'
   const tablet = viewport === 'tablet'
+  // The You sheet (phones): opened by the avatar, or by ?sheet=you (push notifications that point at Settings).
+  const [params, setParams] = useSearchParams()
+  const youOpen = params.get('sheet') === 'you'
+  const youTrigger = useRef<HTMLButtonElement>(null)
+  const setYouOpen = useCallback(
+    (open: boolean) =>
+      setParams(
+        (q) => {
+          const next = new URLSearchParams(q)
+          if (open) next.set('sheet', 'you')
+          else next.delete('sheet')
+          return next
+        },
+        { replace: !open },
+      ),
+    [setParams],
+  )
 
   // The width the person chose; first visit: expanded on desktop, rail on tablet.
   const chosen = device.sidebar ?? (tablet ? 'rail' : 'expanded')
@@ -234,14 +252,15 @@ export function InkShell() {
 
         <div className="ink-column">
           <SiteBanners />
-          {focus === 'exam' ? null : phone ? <Topbar /> : <TopBar sidebarHidden={columnMode === 'hidden'} onShowSidebar={() => toggle(false)} />}
+          {focus === 'exam' ? null : phone ? <PhoneTopBar onOpenYou={() => setYouOpen(true)} youRef={youTrigger} /> : <TopBar sidebarHidden={columnMode === 'hidden'} onShowSidebar={() => toggle(false)} />}
           <main id="main-content" tabIndex={-1} className="ink-main" data-focus={focus}>
             {page}
           </main>
         </div>
       </div>
 
-      {phone && focus !== 'exam' && <MobileTabBar />}
+      {phone && focus === 'none' && <TabBar />}
+      {phone && <YouSheet open={youOpen} onOpenChange={setYouOpen} returnFocus={youTrigger} />}
       {idle && (
         <Suspense fallback={null}>
           <TeacherHost />
