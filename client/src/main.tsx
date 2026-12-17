@@ -32,8 +32,10 @@ import { ThemeProvider } from './context/ThemeContext'
 import { DefaultStyleSync } from './components/look/DefaultStyleSync'
 import { initFaviconFx } from './lib/faviconFx'
 import { initSentry } from './lib/sentry'
+import { initVitals } from './lib/vitals'
 
 initSentry()
+initVitals()
 // The first-paint script has already put the chosen fonts on <html>; start
 // fetching them now, before React renders, so the swap is as early as it can be.
 void loadUiFont(document.documentElement.dataset.font ?? '')
