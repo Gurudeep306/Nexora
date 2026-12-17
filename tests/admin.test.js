@@ -339,6 +339,38 @@ test('reports queue: report, remove, restore', async () => {
   assert.equal(st.body.notices[0].reason, 'Be kind');
 });
 
+test('reports context: every report, the author record, staff notes and the reason filter', async () => {
+  const m = await call('POST', '/api/messages', c[DAVE], { from: DAVE, to: BOB, content: 'more rude words' });
+  const id = m.body.message.id;
+  assert.equal((await call('POST', '/api/reports', c[BOB], { content_type: 'message', content_id: id, reason: 'spam', details: 'again' })).status, 200);
+  const q = await call('GET', '/api/admin/reports?reason=spam', c[CARL]);
+  assert.equal(q.status, 200);
+  assert.ok(q.body.reports.length >= 1 && q.body.reports.every((r) => r.reason === 'spam'), 'reason filter');
+  assert.ok(q.body.reasons.includes('harassment') && q.body.reasons.includes('spam'));
+  assert.equal(typeof q.body.last_resolved_at, 'number', 'an earlier report was resolved');
+  assert.equal((await call('GET', '/api/admin/reports?reason=' + encodeURIComponent("x' OR 1=1"), c[CARL])).body.reports.length > 0, true, 'a bad reason is ignored, not injected');
+  const report = q.body.reports.find((r) => String(r.content_id) === String(id));
+
+  const ctx = await call('GET', `/api/admin/reports/${report.id}/context`, c[CARL]);
+  assert.equal(ctx.status, 200, JSON.stringify(ctx.body));
+  assert.equal(ctx.body.reports.length, 1);
+  assert.equal(ctx.body.reports[0].reporter, BOB);
+  assert.equal(ctx.body.author.username, DAVE);
+  assert.ok(ctx.body.author.prior_reports >= 1, 'the earlier message report counts');
+  assert.ok(ctx.body.author.prior_removals >= 1, 'it was removed');
+  assert.ok(ctx.body.author.warnings >= 1);
+  assert.deepEqual(ctx.body.notes, []);
+
+  assert.equal((await call('POST', `/api/admin/reports/${report.id}/notes`, c[CARL], { body: '' })).status, 400);
+  const n = await call('POST', `/api/admin/reports/${report.id}/notes`, c[CARL], { body: 'Second time this week.' });
+  assert.equal(n.status, 200, JSON.stringify(n.body));
+  assert.equal(n.body.note.author, CARL);
+  assert.equal((await call('GET', `/api/admin/reports/${report.id}/context`, c[CARL])).body.notes[0].body, 'Second time this week.');
+  assert.equal((await call('GET', `/api/admin/reports/${report.id}/context`, c.erin)).status, 404, 'members cannot read it');
+  assert.equal((await call('POST', `/api/admin/reports/${report.id}/notes`, c.erin, { body: 'x' })).status, 404);
+  assert.equal((await call('GET', '/api/admin/reports/999999/context', c[CARL])).status, 404);
+});
+
 test('announcements: banner + broadcast; pinning is owner-only', async () => {
   const b = await call('POST', '/api/admin/announcements', c[BOB], { kind: 'banner', body: 'Contest on Sunday', link: '/contests', color: 'info', hours: 24 });
   assert.equal(b.status, 200, JSON.stringify(b.body));

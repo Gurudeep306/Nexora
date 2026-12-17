@@ -2034,6 +2034,7 @@ function createAdminRouter(deps) {
     h(async (req, res) => {
       const status = ["open", "resolved", "dismissed"].includes(req.query.status) ? req.query.status : req.query.status === "all" ? null : "open";
       const type = content.isValidType(req.query.type) ? req.query.type : null;
+      const reason = typeof req.query.reason === "string" && /^[a-z][a-z_ -]{0,39}$/i.test(req.query.reason) ? req.query.reason : null;
       const where = [];
       const args = [];
       if (status) {
@@ -2044,6 +2045,10 @@ function createAdminRouter(deps) {
         where.push("r.content_type = ?");
         args.push(type);
       }
+      if (reason) {
+        where.push("r.reason = ?");
+        args.push(reason);
+      }
       const rows = await all(
         `SELECT r.*,
             (SELECT COUNT(*) FROM reports r2 WHERE r2.content_type = r.content_type AND r2.content_id = r.content_id) AS report_count,
@@ -2052,12 +2057,90 @@ function createAdminRouter(deps) {
           ORDER BY r.id DESC LIMIT ?`,
         [...args, intIn(req.query.limit, 1, 200, 100)],
       );
-      const counts = await all("SELECT status, COUNT(*) AS c FROM reports GROUP BY status");
+      const [counts, reasons, last] = await Promise.all([
+        all("SELECT status, COUNT(*) AS c FROM reports GROUP BY status"),
+        all("SELECT reason, COUNT(*) AS c FROM reports GROUP BY reason ORDER BY c DESC LIMIT 20"),
+        get("SELECT MAX(resolved_at) AS t FROM reports WHERE resolved_at IS NOT NULL"),
+      ]);
       res.json({
         ok: true,
         reports: rows.map((r) => ({ ...r, removed: !!r.removed })),
         counts: Object.fromEntries(counts.map((c) => [c.status, c.c])),
+        reasons: reasons.map((r) => r.reason),
+        last_resolved_at: last?.t || null,
       });
+    }),
+  );
+
+  /** One report's context: every report about the same content, the message before it, the author's record and staff notes. */
+  router.get(
+    "/api/admin/reports/:id/context",
+    requirePerm("content.moderate"),
+    h(async (req, res) => {
+      const report = await get("SELECT * FROM reports WHERE id = ?", [intIn(req.params.id, 1, 1e12, 0)]);
+      if (!report) return res.status(404).json({ ok: false, error: "Report not found" });
+      const key = [report.content_type, report.content_id];
+      const author = report.target_user;
+      const [reports, notes, before, user, priorReports, priorRemovals, warnings, ban] = await Promise.all([
+        all("SELECT id, reporter, reason, details, status, created_at FROM reports WHERE content_type = ? AND content_id = ? ORDER BY id LIMIT 50", key),
+        all("SELECT id, author, body, created_at FROM report_notes WHERE content_type = ? AND content_id = ? ORDER BY id LIMIT 100", key),
+        report.content_type === "chat_message"
+          ? get(
+              `SELECT p.username, p.body FROM chat_messages m JOIN chat_messages p ON p.conversation_id = m.conversation_id AND p.id < m.id
+                WHERE m.id = ? ORDER BY p.id DESC LIMIT 1`,
+              [report.content_id],
+            ).catch(() => null)
+          : null,
+        author ? get("SELECT username, created_at FROM users WHERE username = ?", [author]) : null,
+        author
+          ? get(
+              "SELECT COUNT(DISTINCT content_type || ':' || content_id) AS c FROM reports WHERE target_user = ? AND NOT (content_type = ? AND content_id = ?)",
+              [author, ...key],
+            )
+          : null,
+        author ? get("SELECT COUNT(DISTINCT content_type || ':' || content_id) AS c FROM reports WHERE target_user = ? AND resolution LIKE 'removed%'", [author]) : null,
+        author ? get("SELECT COUNT(*) AS c FROM user_warnings WHERE username = ?", [author]) : null,
+        author
+          ? get("SELECT kind, expires_at FROM user_bans WHERE username = ? AND lifted_at IS NULL AND (expires_at IS NULL OR expires_at > ?) ORDER BY id DESC LIMIT 1", [author, Date.now()])
+          : null,
+      ]);
+      res.json({
+        ok: true,
+        reports,
+        notes,
+        before: before ? { username: before.username, text: String(before.body || "").slice(0, 500) } : null,
+        author: user
+          ? {
+              username: user.username,
+              joined_at: user.created_at || null,
+              prior_reports: priorReports?.c || 0,
+              prior_removals: priorRemovals?.c || 0,
+              warnings: warnings?.c || 0,
+              ban: ban ? { kind: ban.kind, until: ban.expires_at || null } : null,
+            }
+          : null,
+      });
+    }),
+  );
+
+  /** A staff note on the reported content; every report about it shares the notes. */
+  router.post(
+    "/api/admin/reports/:id/notes",
+    requirePerm("content.moderate"),
+    h(async (req, res) => {
+      const report = await get("SELECT content_type, content_id FROM reports WHERE id = ?", [intIn(req.params.id, 1, 1e12, 0)]);
+      if (!report) return res.status(404).json({ ok: false, error: "Report not found" });
+      const body = str(req.body?.body, { max: 1000, min: 1, field: "body" });
+      const at = Date.now();
+      const r = await run("INSERT INTO report_notes(content_type, content_id, author, body, created_at) VALUES(?,?,?,?,?)", [
+        report.content_type,
+        report.content_id,
+        req.access.username,
+        body,
+        at,
+      ]);
+      await audit(req, "report.note", { targetType: report.content_type, target: report.content_id, after: { body } });
+      res.json({ ok: true, note: { id: r.lastID, author: req.access.username, body, created_at: at } });
     }),
   );
 

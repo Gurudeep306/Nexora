@@ -1,0 +1,59 @@
+/*
+  Admin → Audit log under Nexora Ink (06 §F16). Prefix ali-: one toolbar
+  line with chips, a full-width hairline table, the entry in a side sheet
+  with a before → after table (changed rows in the selection colour).
+*/
+:root[data-ui='ink'] .ali { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; padding-block-end: var(--s8); }
+:root[data-ui='ink'] .ali-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .ali-search { flex: 1 1 240px; min-inline-size: 0; max-inline-size: 420px; }
+:root[data-ui='ink'] .ali-count { margin-inline-start: auto; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ali-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .ali-chip { display: inline-flex; align-items: center; gap: 2px; min-block-size: 28px; padding-inline: var(--s2) 2px; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .ali-chip-x { display: inline-grid; place-items: center; inline-size: 24px; block-size: 24px; border: 0; border-radius: var(--r-xs); background: none; color: var(--text-3); cursor: pointer; }
+:root[data-ui='ink'] .ali-chip-x:hover { color: var(--text); }
+:root[data-ui='ink'] .ali-clear { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.ali-clear, .ali-chip-x, .ali-open):focus-visible { outline: var(--focus-w, 2px) solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .ali-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ali-empty { display: grid; justify-items: start; gap: var(--s2); padding-block: var(--s5); }
+:root[data-ui='ink'] .ali-empty p, :root[data-ui='ink'] .ali-failed p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ali-failed { display: grid; justify-items: start; gap: var(--s3); }
+
+/* The table */
+:root[data-ui='ink'] .ali-table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ali-table th { block-size: 36px; padding: 0 var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); text-align: start; font-weight: var(--w-label); }
+:root[data-ui='ink'] .ali-table td { block-size: 52px; padding: var(--s2) var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); vertical-align: middle; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .ali-table tr[data-open] td { background-color: var(--surface-2); }
+:root[data-ui='ink'] .ali-c-time { inline-size: 120px; }
+:root[data-ui='ink'] .ali-c-actor { inline-size: 200px; }
+:root[data-ui='ink'] .ali-c-from { inline-size: 140px; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .ali-actor { display: flex; align-items: center; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .ali-actor-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .ali-name { overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .ali-role { color: var(--text-3); font-size: var(--t-cap); }
+:root[data-ui='ink'] .ali-open { padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; text-align: start; font: inherit; }
+:root[data-ui='ink'] .ali-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ali-more { justify-self: start; }
+
+/* The sheet */
+:root[data-ui='ink'] .ali-sheet-body { display: grid; gap: var(--s6); }
+:root[data-ui='ink'] .ali-sec { display: grid; gap: var(--s2); }
+:root[data-ui='ink'] .ali-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ali-kv { display: grid; margin: 0; }
+:root[data-ui='ink'] .ali-kv div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s3); padding-block: var(--s2); border-block-end: 1px solid var(--hair); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ali-kv dt { color: var(--text-2); }
+:root[data-ui='ink'] .ali-kv dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .ali-sheet code { font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-code); }
+:root[data-ui='ink'] .ali-diff { inline-size: 100%; border-collapse: collapse; table-layout: fixed; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ali-diff :is(th, td) { padding: var(--s2); border-block-end: 1px solid var(--hair); color: var(--text); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .ali-diff thead th { color: var(--text-2); font-weight: var(--w-label); }
+:root[data-ui='ink'] .ali-diff tbody th { inline-size: 30%; font-weight: var(--w-ui); }
+:root[data-ui='ink'] .ali-diff tr[data-changed] > * { background-color: var(--selection); }
+:root[data-ui='ink'] .ali-changed { display: block; color: var(--text-2); font-size: var(--t-cap); }
+:root[data-ui='ink'] .ali-val { white-space: pre-wrap; }
+
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .ali-wide { display: none; }
+  :root[data-ui='ink'] .ali-c-time { inline-size: 84px; }
+  :root[data-ui='ink'] .ali-c-actor { inline-size: 40px; }
+  :root[data-ui='ink'] .ali-actor-text { display: none; }
+}
