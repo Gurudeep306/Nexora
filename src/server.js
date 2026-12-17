@@ -5573,6 +5573,8 @@ app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrusted
 app.use(require("./routes/me").createMeRouter({ verifyPassword, realtime, isTrustedOrigin }));
 // Where each member left each lesson, on any device (src/routes/reading.js).
 app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
+// Real-user speed: Core Web Vitals from a sample of page views (src/vitals.js, Admin → Server health).
+app.use(require("./routes/vitals").createVitalsRouter());
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.
