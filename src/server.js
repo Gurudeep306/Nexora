@@ -482,6 +482,8 @@ const sessionMiddleware = session({
 app.use(sessionMiddleware);
 app.use(passport.initialize());
 app.use(passport.session());
+// Settings → Devices: when each signed-in session was last used (src/devices.js).
+app.use(require("./devices").touchLastSeen);
 // Roles, permissions, bans, private mode and feature flags for every request
 // (pages and API) — see src/authz/access.js. Before requestContext so a banned
 // user's request already runs signed out.
