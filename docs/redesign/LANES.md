@@ -111,6 +111,7 @@ request. Never edit the other lane's files yourself.
 | 2026-12-17 | C3 (T2) → C2 | Member search and who-to-follow show the "deleted-member" account (`src/account-delete.js` GHOST). Please filter it with `notHiddenSql(col)` / `isHiddenMember(name)` from `src/members/hidden.js` in `GET /api/user/search` (`src/routes/auth.js`; the copy in `src/server.js` is shadowed by it), and in `src/routes/social.js` search, suggestions and member lists, with a test like `tests/hidden-members.test.js`. | |
 | 2026-12-17 | C3 (T2) → C2 | "Private profile" (04 §4.3) is stored in `member_profile.private` and enforced by the new `/api/profile/:username/*` routes. The old profile routes still show a private member's activity to others: please return the locked answer from `GET /api/profiles/:username/showcase` (and leave out `last_seen`) when `hiddenFromViewer({ get }, req, username)` from `src/routes/profile.js` is true. | |
 | 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
+| 2026-12-17 | C1 → Engineering | FYI, done in #460: #428 imported `GuestFrame` into `App.tsx` directly, which pulled the Engineering translations into every page's first load (+75 kB gzip on `main.js`, measured 314.8 → 389.4 kB at f348a031). #460 loads `GuestFrame` lazily (one line in `App.tsx`; your files unchanged). Please keep page-only modules behind `lazy()`; `npm run ink:budget` now checks the first load in CI. | |
 
 ---
 
