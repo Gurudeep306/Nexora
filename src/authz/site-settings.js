@@ -90,6 +90,8 @@ function build(raw) {
     // The design style new visitors see until they pick their own (Admin → Site).
     default_style: typeof raw.default_style === "string" && /^[a-z-]{2,40}$/.test(raw.default_style) ? raw.default_style : null,
     theme_config: objectAt(raw, "theme_config"),
+    // The Nexora Ink redesign switch (docs/redesign/07 §1): off, staff (staff see it) or on.
+    ui_ink: raw.ui_ink === "staff" || raw.ui_ink === "on" ? raw.ui_ink : "off",
     // The iCloud link of the NexoraGuru Shortcut for the iPad Notes app
     // (Admin → Site; docs/hand/NOTES_SHORTCUT.md). NOTES_SHORTCUT_URL is the fallback.
     notes_shortcut_url: NOTES_SHORTCUT_RE.test(String(raw.notes_shortcut_url || "")) ? raw.notes_shortcut_url : null,

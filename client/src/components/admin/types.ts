@@ -112,6 +112,8 @@ export interface SiteAdmin {
     registrations: { open: boolean }
     feature_flags: Record<FeatureFlag, boolean>
     maintenance: { enabled: boolean; message: string }
+    /** The Nexora Ink redesign switch (docs/redesign/07 §1). */
+    ui_ink?: 'off' | 'staff' | 'on'
     notes_shortcut_url: string | null
   }
   privateActive: boolean

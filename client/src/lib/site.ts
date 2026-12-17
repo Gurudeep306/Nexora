@@ -24,6 +24,8 @@ export interface SiteStatus {
   /** Parts of the site this viewer can't use (Admin → Site map), with their page paths. */
   parts?: BlockedPart[]
   maintenance: { message: string } | null
+  /** The Nexora Ink switch (Admin → Site; docs/redesign/07 §1). Absent on an older server: off. */
+  ink?: 'off' | 'staff' | 'on'
   /** The design style new visitors get until they choose their own. */
   defaultStyle?: string | null
   themeConfig?: {
