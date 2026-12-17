@@ -111,7 +111,7 @@ export interface SiteAdmin {
     private_mode: { enabled: boolean; message: string }
     registrations: { open: boolean }
     feature_flags: Record<FeatureFlag, boolean>
-    maintenance: { enabled: boolean; message: string }
+    maintenance: { enabled: boolean; message: string; full: boolean; backBy: string | null }
     notes_shortcut_url: string | null
   }
   privateActive: boolean

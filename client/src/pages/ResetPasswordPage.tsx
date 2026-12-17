@@ -11,6 +11,7 @@ import { AuthShell, CardHead } from '@/components/auth/AuthShell'
 import { ErrorLine, Field, Strength } from '@/pages/AuthPage'
 import { useAuth } from '@/context/AuthContext'
 import { api, ApiError } from '@/lib/api'
+import { SHORT_MESSAGE, passwordTooShort } from '@/lib/password'
 
 type State = { phase: 'checking' } | { phase: 'invalid' } | { phase: 'ready'; username: string } | { phase: 'done'; username: string }
 
@@ -43,7 +44,7 @@ export default function ResetPasswordPage() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (busy || state.phase !== 'ready') return
-    if (password.length < 6) return setError('Use a password of at least 6 characters.')
+    if (passwordTooShort(password)) return setError(SHORT_MESSAGE)
     if (password !== confirm) return setError("The two passwords don't match.")
     setBusy(true)
     setError(null)
@@ -103,7 +104,7 @@ export default function ResetPasswordPage() {
                 hint={<Strength password={password} />}
               >
                 <KeyRound className="au-field-icon" aria-hidden="true" />
-                <input ref={ref} id="reset-password" type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" placeholder="At least 6 characters" className="au-input" />
+                <input ref={ref} id="reset-password" type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" placeholder="At least 8 characters" className="au-input" />
               </Field>
               <Field id="reset-confirm" label="Type it again">
                 <KeyRound className="au-field-icon" aria-hidden="true" />

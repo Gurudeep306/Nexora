@@ -32,6 +32,7 @@ const { persistUpload } = require("../upload-store");
 const { isSetAvatar } = require("../avatar-set");
 const { getCatalog, byId: catalogById } = require("../problem-catalog");
 const { sharedCache } = require("../shared-cache");
+const inbox = require("../inbox");
 
 // Who-to-follow per user: several aggregates over users/progress/follows, so
 // cached for 10 minutes and dropped the moment a follow/block/friendship or
@@ -366,6 +367,8 @@ function createSocialRouter(deps) {
         [recipient, actor, type, post_id || 0, comment_id || 0],
       );
     }
+    // New activity on a thing brings back anything snoozed about it (Inbox).
+    await inbox.wakeOnActivity(recipient, { post_id, comment_id });
     await run(
       "INSERT INTO social_notifications(username, actor, type, post_id, comment_id, created_at) VALUES(?,?,?,?,?,?)",
       [recipient, actor, type, post_id, comment_id, Date.now()],
@@ -1317,23 +1320,37 @@ function createSocialRouter(deps) {
     requireMe,
     h(async (req, res) => {
       const u = me(req);
+      const now = Date.now();
+      // Inbox views (src/inbox.js); without one, the old list (all, not cleared).
+      const view = inbox.VIEWS.has(req.query.view) ? req.query.view : "all";
+      const cursor = Number.parseInt(req.query.cursor, 10);
+      await inbox.tidy(u, now);
+      const where = inbox.viewWhere(view, now);
       const rows = await all(
         `SELECT n.*, a.display_name, a.avatar, a.avatar_url, a.role, a.verified,
            p.body AS post_body, c.body AS comment_body
          FROM social_notifications n JOIN users a ON a.username = n.actor
          LEFT JOIN social_posts p ON p.id = n.post_id
          LEFT JOIN social_comments c ON c.id = n.comment_id
-         WHERE n.username = ? ORDER BY n.id DESC LIMIT 200`,
-        [u],
+         WHERE n.username = ? AND ${where.sql}${Number.isInteger(cursor) && cursor > 0 ? " AND n.id < ?" : ""}
+         ORDER BY n.id DESC LIMIT ${inbox.PAGE_ROWS}`,
+        [u, ...where.args, ...(Number.isInteger(cursor) && cursor > 0 ? [cursor] : [])],
       );
       const groups = [];
       const byKey = new Map();
       for (const r of rows) {
-        const key = GROUPED.has(r.type) ? `${r.type}:${r.post_id || ""}:${r.comment_id || ""}:${r.read_at ? "r" : "u"}` : `n${r.id}`;
+        // Likes and follows on one thing in one day (India) are one row.
+        const key = GROUPED.has(r.type)
+          ? `${r.type}:${r.post_id || ""}:${r.comment_id || ""}:${inbox.istDay(r.created_at)}:${r.read_at ? "r" : "u"}`
+          : `n${r.id}`;
         let g = byKey.get(key);
         if (!g) {
           g = {
             id: r.id,
+            ids: [],
+            priority: inbox.PRIORITY.has(r.type),
+            snoozed_until: r.snoozed_until && r.snoozed_until > now ? r.snoozed_until : null,
+            cleared_at: r.cleared_at || null,
             type: r.type,
             post_id: r.post_id,
             comment_id: r.comment_id,
@@ -1348,22 +1365,66 @@ function createSocialRouter(deps) {
           groups.push(g);
         }
         g.actor_count++;
+        g.ids.push(r.id);
         if (g.actors.length < 3) g.actors.push({ username: r.actor, display_name: r.display_name, avatar: r.avatar, avatar_url: r.avatar_url, role: r.role, verified: !!r.verified });
       }
-      const unread = rows.filter((r) => !r.read_at).length;
-      res.json({ ok: true, groups: groups.slice(0, 60), unread });
+      const unreadRow = await get(
+        "SELECT COUNT(*) AS n FROM social_notifications WHERE username = ? AND read_at IS NULL AND cleared_at IS NULL AND (snoozed_until IS NULL OR snoozed_until <= ?)",
+        [u, now],
+      );
+      res.json({
+        ok: true,
+        view,
+        groups,
+        unread: unreadRow?.n || 0,
+        next: rows.length === inbox.PAGE_ROWS ? rows[rows.length - 1].id : null,
+      });
+    }),
+  );
+  /** Triage one notification: { read?, snoozeUntil?, cleared? } (your own only). */
+  router.patch(
+    "/api/social/notifications/:id",
+    requireMe,
+    h(async (req, res) => {
+      try {
+        const changed = await inbox.apply(me(req), [req.params.id], req.body || {});
+        if (!changed) return res.status(404).json({ ok: false, error: "No such notification" });
+        res.json({ ok: true, changed });
+      } catch (e) {
+        if (e instanceof inbox.InboxInput) return res.status(400).json({ ok: false, error: e.message });
+        throw e;
+      }
+    }),
+  );
+  /** Triage many: { ids, action: read|unread|clear|unclear|snooze|unsnooze, until? }. Other people's ids are skipped. */
+  router.post(
+    "/api/social/notifications/bulk",
+    requireMe,
+    h(async (req, res) => {
+      try {
+        const b = req.body || {};
+        const changed = await inbox.apply(me(req), b.ids, inbox.bulkChange(b.action, b.until));
+        res.json({ ok: true, changed });
+      } catch (e) {
+        if (e instanceof inbox.InboxInput) return res.status(400).json({ ok: false, error: e.message });
+        throw e;
+      }
     }),
   );
   router.get(
     "/api/social/notifications/unread",
     requireMe,
     h(async (req, res) => {
-      const r = await get("SELECT COUNT(*) AS n FROM social_notifications WHERE username = ? AND read_at IS NULL", [me(req)]);
+      const r = await get(
+        "SELECT COUNT(*) AS n FROM social_notifications WHERE username = ? AND read_at IS NULL AND cleared_at IS NULL AND (snoozed_until IS NULL OR snoozed_until <= ?)",
+        [me(req), Date.now()],
+      );
       res.json({ ok: true, unread: r?.n || 0 });
     }),
   );
   router.post(
     "/api/social/notifications/read",
+    requireMe,
     h(async (req, res) => {
       await run("UPDATE social_notifications SET read_at = ? WHERE username = ? AND read_at IS NULL", [Date.now(), me(req)]);
       res.json({ ok: true });

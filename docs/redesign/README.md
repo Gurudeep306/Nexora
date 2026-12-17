@@ -27,6 +27,7 @@ Read everything in this order before writing any code.
 | 7 | `04-practice-gate.md` | Problems, sets, Solve (every pane, dry run, editor), submissions, contests, every GATE page, the exam console (Calm and Classic), review, report, planner, notebook, leaderboards, profile, milestones, analytics. | Phases 8–10 |
 | 8 | `05-social-live-ai.md` | Community, Messages, quick chat, notifications, Live (lobby, pre-join, stage, lecture, calls), the tablet teaching board, handwriting pad, video recorder and player, Guru and the voice parts. | Phases 11–12c |
 | 9 | `06-brand-account-admin.md` | The mark and loader, sign-in and every auth state, landing, settings (every tab), Appearance, the admin console (every section), system pages, emails, OG images, favicons, PWA, desktop app window, print. | Phases 4, 5, 12d–f |
+| 11 | `LANES.md` | Who builds what when two agents work at once, file ownership, status and asks. | First, if you are one of two Lane C agents |
 | 10 | `research/` | The evidence. `00-context.md` describes the site today. Files 01–17 are the research rounds, `18-critic-gaps.md` is the final critic. Read a file when a plan section points to it. | As needed |
 
 Every plan file uses the same sections for each part: **Job**, **Today**, **Target layout** (with
