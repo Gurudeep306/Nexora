@@ -17,6 +17,7 @@ import { UserDrawer } from '@/components/admin/UserDrawer'
 import { AnnouncementsPanel, SiteSettingsPanel } from '@/components/admin/SiteSection'
 import { ModerationSection } from '@/components/admin/ModerationSection'
 import { AuditSection } from '@/components/admin/AuditSection'
+import { AuditInk } from '@/components/admin/console/ink/AuditInk'
 import { SourcesSection } from '@/components/admin/SourcesSection'
 import { AuthoredSection } from '@/components/admin/AuthoredSection'
 import { AiSection } from '@/components/admin/AiSection'
@@ -189,7 +190,7 @@ export default function AdminPage() {
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
       {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && <SystemSection me={me} />}
-      {current?.id === 'audit' && <AuditSection me={me} />}
+      {current?.id === 'audit' && (ink ? <AuditInk /> : <AuditSection me={me} />)}
       {levelOf('users') !== 'none' && <UserDrawer username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />}
     </>
   )
