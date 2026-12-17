@@ -1338,6 +1338,9 @@ async function initSocialTables() {
   // What a notification points at when it isn't a post (an "invite to solve"):
   // JSON { link, title }, a path on this site and the problem's name.
   await run("ALTER TABLE social_notifications ADD COLUMN ref TEXT").catch(() => {});
+  // Inbox triage (src/inbox.js): snoozed until a time, cleared (kept 30 days).
+  await run("ALTER TABLE social_notifications ADD COLUMN snoozed_until INTEGER").catch(() => {});
+  await run("ALTER TABLE social_notifications ADD COLUMN cleared_at INTEGER").catch(() => {});
 }
 
 /* ===== Owner / admin system (src/authz/*, src/routes/admin.js) =====
