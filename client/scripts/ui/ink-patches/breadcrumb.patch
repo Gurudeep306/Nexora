@@ -1,0 +1,126 @@
+diff --git a/client/src/components/sc/breadcrumb.tsx b/client/src/components/sc/breadcrumb.tsx
+index 5c823d7b..cd20dd9a 100644
+--- a/client/src/components/sc/breadcrumb.tsx
++++ b/client/src/components/sc/breadcrumb.tsx
+@@ -3,12 +3,20 @@ import * as React from "react"
+ import { mergeProps } from "@base-ui/react/merge-props"
+ import { useRender } from "@base-ui/react/use-render"
+ import { cn } from "@/lib/utils"
+-import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
++import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
++import { useInk } from "@/lib/ink"
++import { collapseCrumbs } from "@/components/sc/data-rules"
++import {
++  DropdownMenu,
++  DropdownMenuContent,
++  DropdownMenuItem,
++  DropdownMenuTrigger,
++} from "@/components/sc/dropdown-menu"
+ 
+ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+   return (
+     <nav
+-      aria-label="breadcrumb"
++      aria-label="Breadcrumb"
+       data-slot="breadcrumb"
+       className={cn(className)}
+       {...props}
+@@ -77,6 +85,8 @@ function BreadcrumbSeparator({
+   className,
+   ...props
+ }: React.ComponentProps<"li">) {
++  // Nexora Ink (01 §11.29): a "/" glyph, not an icon (D21: fewer icons).
++  const ink = useInk()
+   return (
+     <li
+       data-slot="breadcrumb-separator"
+@@ -85,9 +95,7 @@ function BreadcrumbSeparator({
+       className={cn("[&>svg]:size-3.5", className)}
+       {...props}
+     >
+-      {children ?? (
+-        <ChevronRightIcon />
+-      )}
++      {children ?? (ink ? "/" : <ChevronRightIcon />)}
+     </li>
+   )
+ }
+@@ -114,7 +122,78 @@ function BreadcrumbEllipsis({
+   )
+ }
+ 
++type Crumb = { label: string; href?: string }
++
++/**
++  Nexora Ink breadcrumb from a list (01 §11.29): shown 2+ levels deep; more
++  than 4 levels fold the middle into a "…" menu; the last crumb is the page.
++  On phones it becomes one back link to the parent ("‹ Courses").
++  `renderLink` lets the page use its router's Link.
++*/
++function BreadcrumbTrail({
++  items,
++  renderLink,
++  label = "Breadcrumb",
++  className,
++}: {
++  items: Crumb[]
++  renderLink?: (crumb: Crumb, children: React.ReactNode) => React.ReactElement
++  /** The landmark's name; a page has one trail, so only galleries change it. */
++  label?: string
++  className?: string
++}) {
++  if (items.length < 2) return null
++  const parent = items[items.length - 2]
++  const { head, hidden, tail } = collapseCrumbs(items)
++  const shown = hidden.length ? [...head, null, ...tail] : head
++  const link = (c: Crumb, children: React.ReactNode) =>
++    renderLink ? renderLink(c, children) : <a href={c.href}>{children}</a>
++  return (
++    <>
++      <Breadcrumb className={className} aria-label={label} data-trail="">
++        <BreadcrumbList>
++          {shown.map((c, i) => {
++            const isLast = i === shown.length - 1
++            return (
++              <React.Fragment key={c ? `${c.label}-${i}` : "more"}>
++                {i > 0 && <BreadcrumbSeparator />}
++                <BreadcrumbItem>
++                  {c == null ? (
++                    <DropdownMenu>
++                      <DropdownMenuTrigger data-slot="breadcrumb-more" aria-label={`${hidden.length} more levels`}>
++                        …
++                      </DropdownMenuTrigger>
++                      <DropdownMenuContent align="start">
++                        {hidden.map((h) => (
++                          <DropdownMenuItem key={h.label} render={link(h, h.label)} />
++                        ))}
++                      </DropdownMenuContent>
++                    </DropdownMenu>
++                  ) : isLast ? (
++                    <BreadcrumbPage>{c.label}</BreadcrumbPage>
++                  ) : (
++                    <BreadcrumbLink render={link(c, c.label)} />
++                  )}
++                </BreadcrumbItem>
++              </React.Fragment>
++            )
++          })}
++        </BreadcrumbList>
++      </Breadcrumb>
++      <span data-slot="breadcrumb-back">
++        {link(parent, (
++          <>
++            <ChevronLeftIcon aria-hidden="true" />
++            {parent.label}
++          </>
++        ))}
++      </span>
++    </>
++  )
++}
++
+ export {
++  BreadcrumbTrail,
+   Breadcrumb,
+   BreadcrumbList,
+   BreadcrumbItem,

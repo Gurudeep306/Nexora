@@ -10,8 +10,64 @@ import { useTheme } from '@/context/ThemeContext'
 import { oklchToHex } from './color'
 import { CODE_FONTS, DEFAULT_CODE_FONT, codeFontStack } from './fonts'
 import { modeTokens, type ModeTokens, type ThemeMode } from './palettes'
+import { INK_CODE, type InkMode } from './ink'
+import { useInk } from '@/lib/ink'
 
 export const APP_EDITOR_THEME = 'nexora-app'
+
+/** Nexora Ink in Monaco (01 §12.2 item 3): the same table as Shiki and CodeMirror. */
+export function buildMonacoInkTheme(mode: InkMode): editor.IStandaloneThemeData {
+  const c = INK_CODE[mode]
+  const bare = (h: string) => h.slice(1)
+  return {
+    base: mode === 'dark' ? 'vs-dark' : 'vs',
+    inherit: true,
+    rules: [
+      { token: '', foreground: bare(c.text) },
+      { token: 'identifier', foreground: bare(c.text) },
+      { token: 'variable', foreground: bare(c.text) },
+      { token: 'type', foreground: bare(c.text) },
+      { token: 'function', foreground: bare(c.text), fontStyle: 'bold' },
+      { token: 'keyword', foreground: bare(c.keyword) },
+      { token: 'delimiter', foreground: bare(c.quiet) },
+      { token: 'operator', foreground: bare(c.quiet) },
+      { token: 'comment', foreground: bare(c.quiet), fontStyle: 'italic' },
+      { token: 'string', foreground: bare(c.constant) },
+      { token: 'regexp', foreground: bare(c.constant) },
+      { token: 'number', foreground: bare(c.constant) },
+      { token: 'constant', foreground: bare(c.constant) },
+      { token: 'invalid', foreground: bare(c.invalid), fontStyle: 'underline' },
+    ],
+    colors: {
+      'editor.background': c.background,
+      'editorGutter.background': c.background,
+      'editor.foreground': c.text,
+      'editor.lineHighlightBackground': c.currentLine,
+      'editor.lineHighlightBorder': '#00000000',
+      'editor.selectionBackground': c.selection,
+      'editorCursor.foreground': c.text,
+      'editorLineNumber.foreground': c.lineNumber,
+      'editorLineNumber.activeForeground': c.lineNumberActive,
+      'editorLineNumber.dimmedForeground': c.lineNumber,
+      'editorIndentGuide.background1': c.indent,
+      'editorIndentGuide.activeBackground1': c.indentActive,
+      'editorBracketMatch.border': c.bracket,
+      'editorBracketMatch.background': '#00000000',
+      'editor.findMatchBackground': c.findCurrent,
+      'editor.findMatchHighlightBackground': c.findMatch,
+      'editorError.foreground': c.invalid,
+      'editorWarning.foreground': c.warn,
+      'editorInfo.foreground': c.info,
+      'scrollbarSlider.background': `${c.lineNumber}3d`,
+      'scrollbarSlider.hoverBackground': `${c.lineNumber}52`,
+      'scrollbarSlider.activeBackground': `${c.lineNumber}66`,
+      'minimap.background': c.background,
+      // Bracket pairs stay quiet grey: no extra hues (D30).
+      ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((i) => [`editorBracketHighlight.foreground${i}`, c.quiet])),
+      'editorBracketHighlight.unexpectedBracket.foreground': c.invalid,
+    },
+  }
+}
 
 export function buildMonacoTheme(t: ModeTokens, mode: ThemeMode): editor.IStandaloneThemeData {
   const hex = (s: string) => oklchToHex(s)
@@ -77,12 +133,20 @@ export function buildMonacoTheme(t: ModeTokens, mode: ThemeMode): editor.IStanda
  */
 export function useMonacoAppTheme() {
   const { palette, mode, look } = useTheme()
+  const ink = useInk()
   const data = useMemo(
-    () => buildMonacoTheme(modeTokens(palette, mode, look.accent === 'theme' ? undefined : look.accent), mode),
-    [palette, mode, look.accent],
+    () =>
+      ink
+        ? buildMonacoInkTheme(mode === 'dark' ? 'dark' : 'light')
+        : buildMonacoTheme(modeTokens(palette, mode, look.accent === 'theme' ? undefined : look.accent), mode),
+    [ink, palette, mode, look.accent],
   )
-  const font = CODE_FONTS.find((f) => f.id === look.codeFont) ?? CODE_FONTS.find((f) => f.id === DEFAULT_CODE_FONT)!
-  const fontFamily = codeFontStack(font)
+  const oldFont = CODE_FONTS.find((f) => f.id === look.codeFont) ?? CODE_FONTS.find((f) => f.id === DEFAULT_CODE_FONT)!
+  // Under Ink the code face is JetBrains Mono, no ligatures (01 §12.2 item 3).
+  const font = ink ? { family: 'JetBrains Mono Variable', ligatures: false } : oldFont
+  const fontFamily = ink
+    ? "'JetBrains Mono Variable', 'JetBrains Mono Variable Ink Fallback', ui-monospace, monospace"
+    : codeFontStack(oldFont)
 
   const define = useCallback(() => monaco.editor.defineTheme(APP_EDITOR_THEME, data), [data])
   useEffect(define, [define])

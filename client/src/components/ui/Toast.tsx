@@ -3,6 +3,8 @@ import { Toaster, toast as sonner } from 'sonner'
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react'
 import { useTheme } from '@/context/ThemeContext'
 import { isJournalKit } from '@/theme/styles'
+import { useInk } from '@/lib/ink'
+import { Toaster as InkToaster } from '@/components/sc/sonner'
 
 type ToastKind = 'success' | 'error' | 'warning' | 'info'
 
@@ -21,8 +23,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const { mode, shown } = useTheme()
   // Field Journal sets toasts as an ink slip at the bottom left.
   const journal = isJournalKit(shown.style)
+  const ink = useInk()
   const api = useMemo<ToastApi>(() => {
-    const toast = (kind: ToastKind, title: string, description?: string) => sonner[kind](title, { description })
+    // Nexora Ink (01 §11.25): errors are rare in a toast and stay until closed.
+    const toast = (kind: ToastKind, title: string, description?: string) =>
+      sonner[kind](title, ink && kind === 'error' ? { description, duration: Infinity } : { description })
     return {
       toast,
       success: (t, d) => toast('success', t, d),
@@ -30,12 +35,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       warning: (t, d) => toast('warning', t, d),
       info: (t, d) => toast('info', t, d),
     }
-  }, [])
+  }, [ink])
 
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <Toaster
+      {ink ? <InkToaster /> : <Toaster
         theme={mode}
         position={journal ? 'bottom-left' : 'bottom-right'}
         gap={8}
@@ -67,7 +72,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             cancelButton: '!rounded-md !bg-bg-surface-3 !text-text-secondary !text-[12px]',
           },
         }}
-      />
+      />}
     </ToastContext.Provider>
   )
 }

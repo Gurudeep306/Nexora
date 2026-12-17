@@ -17,8 +17,10 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
         data-slot="checkbox-indicator"
         className="grid place-content-center text-current transition-none [&>svg]:size-3.5"
       >
-        <CheckIcon
+        <CheckIcon data-slot="checkbox-check"
         />
+        {/* Nexora Ink: the indeterminate bar (shown by styles/ink-kit.css) */}
+        <span data-slot="checkbox-bar" className="hidden" aria-hidden="true" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

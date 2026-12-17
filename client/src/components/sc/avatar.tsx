@@ -2,13 +2,15 @@
 import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cn } from "@/lib/utils"
+import { initials, monogramTone } from "@/components/sc/monogram"
 
 function Avatar({
   className,
   size = "default",
   ...props
 }: AvatarPrimitive.Root.Props & {
-  size?: "default" | "sm" | "lg"
+  /** Ink sizes: xs 20, sm 24, default 32, lg 40, xl 64, 2xl 96 (01 §11.30). */
+  size?: "xs" | "default" | "sm" | "lg" | "xl" | "2xl"
 }) {
   return (
     <AvatarPrimitive.Root
@@ -97,7 +99,37 @@ function AvatarGroupCount({
   )
 }
 
+/**
+ * A person (01 §11.30, D22): their photo, or a monogram (initials on one of
+ * three neutral steps chosen by their id). A photo that fails falls back to
+ * the monogram. Next to a visible name, pass `decorative`.
+ */
+function PersonAvatar({
+  name,
+  src,
+  id,
+  size = "default",
+  decorative = false,
+  className,
+}: {
+  name: string
+  src?: string | null
+  id?: string | number | null
+  size?: "xs" | "default" | "sm" | "lg" | "xl" | "2xl"
+  decorative?: boolean
+  className?: string
+}) {
+  const a11y = decorative ? { "aria-hidden": true as const } : { role: "img", "aria-label": name.trim() || "No name" }
+  return (
+    <Avatar size={size} className={className} data-tone={monogramTone(id ?? name)} {...a11y}>
+      {src && <AvatarImage src={src} alt="" loading="lazy" decoding="async" />}
+      <AvatarFallback data-slot="avatar-monogram">{initials(name)}</AvatarFallback>
+    </Avatar>
+  )
+}
+
 export {
+  PersonAvatar,
   Avatar,
   AvatarImage,
   AvatarFallback,

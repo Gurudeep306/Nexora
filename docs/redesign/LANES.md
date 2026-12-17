@@ -75,8 +75,8 @@ changed only when an item moves between lanes.
 | Item | Lane | State | Pull request |
 |---|---|---|---|
 | Phase 0, approvals | C1 | done | Gurudeep306/Nexora#418 |
-| Phase 1 | C1 | 1a merged; 1b–1h in review | Gurudeep306/Nexora#421 |
-| Phase 2 | C1 | | |
+| Phase 1 | C1 | done | Gurudeep306/Nexora#421, Gurudeep306/Nexora#460 |
+| Phase 2 | C1 | in review | (this pull request) |
 | Phase 3 | C1 | | |
 | S1, counts | C2 | in review | Gurudeep306/Nexora#420 |
 | S2, real bugs | C2 | done | Gurudeep306/Nexora#422 |
