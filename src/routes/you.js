@@ -7,36 +7,21 @@
 // /api/stats and /api/performance, which are unchanged.
 const express = require("express");
 const { me } = require("../context");
-const { sharedCache } = require("../shared-cache");
 const { errMessage } = require("../http-error");
 const milestones = require("../milestones");
 const { summarize, activeInLast } = require("../analytics/summary");
-
-// "% of members" is the same for everyone and changes slowly: once a day.
-const sharesCache = sharedCache({ name: "milestone-shares", ttlMs: 24 * 60 * 60 * 1000, max: 4 });
 
 function createYouRouter({ all, get, requireAuthenticatedUser }) {
   const router = express.Router();
   const h = (fn) => (req, res) =>
     Promise.resolve(fn(req, res)).catch((e) => res.status(500).json({ ok: false, error: errMessage(e) }));
 
-  const sharesToday = () => sharesCache.get(new Date().toISOString().slice(0, 10), () => milestones.computeShares({ all, get }));
-
   router.get(
     "/api/milestones",
     requireAuthenticatedUser,
     h(async (_req, res) => {
       const u = me();
-      const [rows, shares] = await Promise.all([
-        all(
-          `SELECT a.id, a.title, a.title_plain, a.description, a.category, a.target, a.hidden,
-             COALESCE(ua.progress, 0) AS progress, ua.unlocked_at
-           FROM achievements a LEFT JOIN user_achievements ua ON ua.achievement_id = a.id AND ua.username = ?
-           ORDER BY a.category, a.target, a.id`,
-          [u],
-        ),
-        sharesToday(),
-      ]);
+      const [rows, shares] = await Promise.all([milestones.milestoneRows({ all }, u), milestones.sharesToday({ all, get })]);
       res.json({ ok: true, ...milestones.buildMilestones(rows, shares, { own: true }) });
     }),
   );

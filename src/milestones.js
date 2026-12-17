@@ -90,6 +90,25 @@ async function computeShares({ all, get }, { now = Date.now() } = {}) {
   return { active, since, shares };
 }
 
+// "% of members" is the same for everyone and changes slowly: once a day.
+let sharesCache = null;
+/** computeShares, cached for the day (one computation per day per server). */
+function sharesToday(db) {
+  if (!sharesCache) sharesCache = require("./shared-cache").sharedCache({ name: "milestone-shares", ttlMs: 24 * 60 * 60 * 1000, max: 4 });
+  return sharesCache.get(new Date().toISOString().slice(0, 10), () => computeShares(db));
+}
+
+/** A member's achievements joined with their progress (title_plain and hidden included). */
+function milestoneRows({ all }, username) {
+  return all(
+    `SELECT a.id, a.title, a.title_plain, a.description, a.category, a.target, a.hidden,
+       COALESCE(ua.progress, 0) AS progress, ua.unlocked_at
+     FROM achievements a LEFT JOIN user_achievements ua ON ua.achievement_id = a.id AND ua.username = ?
+     ORDER BY a.category, a.target, a.id`,
+    [username],
+  );
+}
+
 /** One row as the Milestones page shows it (no XP, no icon art). */
 function toItem(r, shares) {
   const target = Math.max(1, Number(r.target) || 1);
@@ -167,4 +186,4 @@ function buildMilestones(rows, shares, { own = true, nextCount = 5 } = {}) {
   };
 }
 
-module.exports = { PLAIN_TITLES, HIDDEN_IDS, ACTIVE_DAYS, plainTitle, seedMilestoneNames, computeShares, buildMilestones };
+module.exports = { PLAIN_TITLES, HIDDEN_IDS, ACTIVE_DAYS, plainTitle, seedMilestoneNames, computeShares, sharesToday, milestoneRows, buildMilestones };
