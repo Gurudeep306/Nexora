@@ -5569,6 +5569,8 @@ app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel
 app.use(require("./routes/saved").createSavedRouter());
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
+// Your own account: delete it (src/routes/me.js, src/account-delete.js).
+app.use(require("./routes/me").createMeRouter({ verifyPassword, realtime, isTrustedOrigin }));
 // Where each member left each lesson, on any device (src/routes/reading.js).
 app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
