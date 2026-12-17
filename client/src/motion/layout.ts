@@ -1320,7 +1320,12 @@ const classes: Builder = (s, f, m) => {
  */
 const scope: Builder = (s, f, m, width) => {
   const order = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
-  if (!order.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  if (!order.length) {
+    // A function before its first variable: its frame, empty, so the stage is never blank.
+    const t = 'No variables yet'
+    const w = Math.max(textWidth(t, FONT.small, false, 400), textWidth(s.title ?? '', FONT.small, true, 500)) + 32
+    return { blocks: [], trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w, h: 56 }], w, h: 56, marks: [{ id: `${s.id}-none`, text: t, x: w / 2, y: 36, anchor: 'middle', sans: true }] }
+  }
   const pad = 10
   const gap = 14
   const NAME = 20
