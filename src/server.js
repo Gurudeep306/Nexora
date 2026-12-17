@@ -2355,6 +2355,7 @@ app.get("/api/contests", async (req, res) => {
 });
 
 /* ========== SETTINGS ========== */
+const { withMemberDefaults, normalizeMemberSetting } = require("./member-prefs");
 app.get("/api/settings", async (req, res) => {
   try {
     // Site-wide values (username '') first, then the user's own on top.
@@ -2364,7 +2365,8 @@ app.get("/api/settings", async (req, res) => {
     );
     const settings = {};
     for (const r of rows) settings[r.key] = r.value;
-    res.json({ ok: true, settings });
+    // Member choices with a default (showPoints on, showStreak off): src/member-prefs.js.
+    res.json({ ok: true, settings: me() ? withMemberDefaults(settings) : settings });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -2386,7 +2388,7 @@ app.post("/api/settings", async (req, res) => {
       await run("INSERT OR REPLACE INTO settings(username,key,value) VALUES(?,?,?)", [
         me(),
         key,
-        String(value).slice(0, 4000),
+        String(normalizeMemberSetting(key, value)).slice(0, 4000),
       ]);
     }
     res.json({ ok: true });
@@ -6297,6 +6299,8 @@ app.get(
 
 app.use(createLearnRouter({ get, all, run }));
 app.use(require("./routes/today").createTodayRouter({ all }));
+// Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
+app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
 
 // GATE CSE / IT / DA past-year question bank
 app.use(createGateRouter());

@@ -684,6 +684,11 @@ async function initDb() {
     `INSERT OR IGNORE INTO achievements(id,title,description,icon,category,target,xp_reward) VALUES(?,?,?,?,?,?,?)`,
     require("./accounts").badgeDefs(),
   );
+  // Milestones (src/milestones.js): a plain name beside the old game name, and
+  // surprises that are only counted until earned. Ids stay the same.
+  await run("ALTER TABLE achievements ADD COLUMN title_plain TEXT").catch(() => {});
+  await run("ALTER TABLE achievements ADD COLUMN hidden INTEGER DEFAULT 0").catch(() => {});
+  await require("./milestones").seedMilestoneNames({ all, run });
 
   // Problem statements table — own local database
   await run(`CREATE TABLE IF NOT EXISTS problem_statements (
