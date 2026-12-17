@@ -1,0 +1,102 @@
+/*
+  A GATE question under Nexora Ink (docs/redesign/04-practice-gate.md §3.0.4,
+  §3.3): the question sits flat on the page (no card), the meta line is one
+  quiet line in the interface face (never mono), the stem is in the reading
+  face, options are full-width rows with a round letter, the choice is a
+  link-colour ring, and right or wrong always comes with a word and an icon.
+
+  Scoped to GATE's questions ([data-gate-q] on QuestionView): the shared
+  question kit (components/question) also draws the learn pages, which are
+  restyled in their own phase.
+*/
+:root[data-ui='ink'] [data-gate-q] .qc {
+  background: none; background-image: none; box-shadow: none; border: 1px solid transparent; border-radius: 0; overflow: visible;
+}
+:root[data-ui='ink'] [data-gate-q] .qc-masthead { padding: 0 0 var(--s3); min-block-size: 0; border-block-end: 0; box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] [data-gate-q] .qc-masthead-line {
+  font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-2);
+}
+:root[data-ui='ink'] [data-gate-q] .qc-masthead-line strong { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] [data-gate-q] .qc-masthead-line a { color: var(--link); text-decoration: none; }
+:root[data-ui='ink'] [data-gate-q] .qc-masthead-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] [data-gate-q] .qc-body { padding: var(--s5) 0 0; }
+
+/* The stem: reading face, 68ch. */
+:root[data-ui='ink'] [data-gate-q] .qc-text {
+  max-inline-size: 68ch; color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read);
+}
+:root[data-ui='ink'] [data-gate-q] .qc-hint { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Options: full-width rows, 48px, a well fill, the letter in a 28px circle. */
+:root[data-ui='ink'] [data-gate-q] .qc-option {
+  min-block-size: 48px; gap: var(--s3); padding: var(--s3) var(--s4);
+  border: 1px solid transparent; border-radius: var(--r-sm); box-shadow: none; background-image: none;
+  background-color: var(--surface-2); color: var(--text); transition: background-color var(--d-hover) var(--ease-hover), box-shadow var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] [data-gate-q] .qc-option:hover:not(:disabled) { border-color: transparent; background-color: var(--hover, var(--surface-3)); }
+:root[data-ui='ink'] [data-gate-q] .qc-option:active:not(:disabled) { transform: none; }
+:root[data-ui='ink'] [data-gate-q] .qc-option:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] [data-gate-q] .qc-letter {
+  inline-size: 28px; block-size: 28px; border: 0; border-radius: var(--r-full);
+  background-color: var(--surface-3); color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] [data-gate-q] .qc-option-text { font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
+/* Chosen: a 2px link-colour ring inside the row. */
+:root[data-ui='ink'] [data-gate-q] .qc-option.is-on { box-shadow: inset 0 0 0 2px var(--link); background-color: var(--surface-2); }
+:root[data-ui='ink'] [data-gate-q] .qc-option.is-on .qc-letter { background-color: var(--link); color: var(--on-link, var(--bg)); }
+/* After checking: the right one gets an ok ring and its word, a wrong pick an error ring; colour is never alone. */
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='right'] { box-shadow: inset 0 0 0 2px var(--ok); background-color: var(--surface-2); }
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='right'] .qc-letter { background-color: var(--ok); color: var(--bg); }
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='wrong'] { box-shadow: inset 0 0 0 2px var(--err); background-color: var(--surface-2); }
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='wrong'] .qc-letter { background-color: var(--err); color: var(--bg); }
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='missed'] { box-shadow: inset 0 0 0 2px var(--ok); }
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='dim'] { background-color: var(--surface-2); }
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='dim'] .qc-option-text { color: var(--text-2); }
+:root[data-ui='ink'] [data-gate-q] .qc-word { color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='right'] .qc-word { color: var(--ok); }
+:root[data-ui='ink'] [data-gate-q] .qc-option[data-state='wrong'] .qc-word { color: var(--err); }
+
+/* The numerical answer field. */
+:root[data-ui='ink'] [data-gate-q] .qc-field-label { color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] [data-gate-q] .qc-field {
+  max-inline-size: 320px; border: var(--hair-w) solid var(--edge); border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: none;
+}
+:root[data-ui='ink'] [data-gate-q] .qc-field input { font: var(--w-ui) var(--t-ui) / 1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text); background: none; }
+:root[data-ui='ink'] [data-gate-q] .qc-field:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] [data-gate-q] .qc-field[data-state='right'] { border-color: var(--ok); }
+:root[data-ui='ink'] [data-gate-q] .qc-field[data-state='wrong'] { border-color: var(--err); }
+
+/* The verdict: an icon and a word, never a coloured slab. */
+:root[data-ui='ink'] [data-gate-q] .qc-verdict {
+  border: 1px solid transparent; border-radius: 0; background: none; background-image: none; box-shadow: none; padding: var(--s3) 0;
+  border-block-start: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] [data-gate-q] .qc-verdict[data-tone='right'] .qc-verdict-mark { color: var(--ok); }
+:root[data-ui='ink'] [data-gate-q] .qc-verdict[data-tone='wrong'] .qc-verdict-mark { color: var(--err); }
+:root[data-ui='ink'] [data-gate-q] .qc-verdict-detail { color: var(--text-2); font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] [data-gate-q] .qc-verdict-detail .ed-mono { font-family: var(--font-ui); font-size: var(--t-sm); }
+
+/* Actions: quiet text actions in the interface face; the timer is quiet tnum text. */
+:root[data-ui='ink'] [data-gate-q] .qc-actions { gap: var(--s4); }
+:root[data-ui='ink'] [data-gate-q] .qc-text-action { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] [data-gate-q] .qc-text-action:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] [data-gate-q] .qc-timer { color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* The solution reads like the reader: reading face, 68ch, no slab. */
+:root[data-ui='ink'] [data-gate-q] .qc-solution { background: none; background-image: none; box-shadow: none; border: 1px solid transparent; padding-inline: 0; }
+:root[data-ui='ink'] [data-gate-q] .qc-solution-body { max-inline-size: 68ch; font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); color: var(--text); }
+
+/* Check, and Next after it, is the one primary: an ink button (D5). */
+:root[data-ui='ink'] [data-gate-q] :is(.qc-check, .qc-next) {
+  display: inline-flex; align-items: center; gap: var(--s2); min-block-size: 40px; padding-inline: var(--s5);
+  border: 1px solid transparent; border-radius: var(--r-sm); box-shadow: none; background-image: none;
+  background-color: var(--primary); color: var(--on-primary); font: var(--w-label) var(--t-ui) / 1 var(--font-ui); cursor: pointer;
+}
+:root[data-ui='ink'] [data-gate-q] :is(.qc-check, .qc-next):hover { opacity: 0.92; }
+:root[data-ui='ink'] [data-gate-q] :is(.qc-check, .qc-next):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] [data-gate-q] :is(.qc-check, .qc-next):disabled { opacity: 0.5; cursor: default; }
+
+/* Phone: the paper line, then the topic on one line that truncates (04 §3.3). */
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] [data-gate-q] .qc-masthead-line > :last-child { flex-basis: 100%; min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}

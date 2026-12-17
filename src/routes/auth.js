@@ -318,7 +318,9 @@ function createAuthRouter(deps) {
           .status(400)
           .json({ ok: false, error: "Username and password required" });
       }
-      const clean = username.replace(/[^a-zA-Z0-9_]/g, "");
+      // A username, or the email on the account (the sign-in field says "Username or email").
+      const byEmail = username.includes("@");
+      const clean = byEmail ? username.trim().toLowerCase().slice(0, 254) : username.replace(/[^a-zA-Z0-9_]/g, "");
       // Checked before anything else, for names that exist and names that don't alike.
       const wait = await throttle.waitFor(clean);
       if (wait) return tooMany(res, wait);
@@ -326,7 +328,10 @@ function createAuthRouter(deps) {
         const secs = await throttle.recordFailure(clean);
         return secs ? tooMany(res, secs) : res.status(401).json({ ok: false, error: LOGIN_FAILED });
       };
-      const user = await get("SELECT * FROM users WHERE username=?", [clean]);
+      // An email that two accounts share signs neither in (the person uses the username instead).
+      const user = byEmail
+        ? await all("SELECT * FROM users WHERE lower(email)=? LIMIT 2", [clean]).then((rows) => (rows.length === 1 ? rows[0] : null))
+        : await get("SELECT * FROM users WHERE username=?", [clean]);
       // Same answer (and roughly the same time) for an unknown user and a
       // wrong password, so the form can't be used to probe for accounts.
       if (!user) {

@@ -8,6 +8,9 @@ import { EmptyState, ErrorState, LoadingBlock } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
 import { useAgentPageContext } from '@/context/AgentContext'
+import { useInk } from '@/lib/ink'
+import { useGateExam, bankExams } from '@/gate/shell/examStore'
+import { PracticeInk } from './gate/ink/PracticeInk'
 import { GateShell } from '@/gate/shell/GateShell'
 import { GATE_ROUTES } from '@/gate/api'
 import { GateFilterStudio, type GateFilters, type ViewMode } from '@/gate/GateFilterStudio'
@@ -70,6 +73,8 @@ async function fetchUnseen(query: Record<string, string | number>, seen: Set<str
 }
 
 export default function GatePage() {
+  const ink = useInk()
+  const [gateExam] = useGateExam()
   const [params, setParams] = useSearchParams()
   const progress = useGateProgress()
   const backend = useGateBackend()
@@ -226,6 +231,8 @@ export default function GatePage() {
   const query: Record<string, string | number> = { q: f.q, hasFigure: f.hasFigure, sort: serverSort, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE }
   for (const k of LIST_KEYS) query[k] = (f[k] as string[]).join(',')
   if (idsParam) query.ids = idsParam
+  // Nexora Ink: the list follows the chosen paper, so its count never mixes scopes (04 §5.1).
+  if (ink && !f.exam.length && !idsParam) query.exam = bankExams(gateExam).join(',')
   const unseen = f.status === 'unseen'
   const [seenSnapshot, setSeenSnapshot] = useState<{ on: boolean; ids: Set<string> }>({ on: false, ids: new Set() })
   if (unseen && !seenSnapshot.on) setSeenSnapshot({ on: true, ids: new Set(Object.keys(progress).filter((id) => (progress[id].attempts ?? 0) > 0 || progress[id].outcome)) })
@@ -325,6 +332,61 @@ export default function GatePage() {
       </Link>
     </div>
   )
+
+  if (ink) {
+    const where = f.exam.length || idsParam ? 'questions' : gateExam === 'DA' ? 'in GATE DA' : 'in GATE CSE and IT'
+    const scope = paperTitle ? `GATE ${paperTitle.exam} ${paperTitle.year}${paperTitle.set ? ` Set ${paperTitle.set}` : ''}` : activeCount ? activeSummary : customIds.length ? 'A set of questions' : 'All questions'
+    return (
+      <GateShell title="Practice" bare>
+        {meta.error && <ErrorState message={meta.error} onRetry={meta.refetch} />}
+        {list.loading && !list.data ? (
+          <LoadingBlock rows={6} />
+        ) : list.error ? (
+          <ErrorState message={list.error} onRetry={list.refetch} />
+        ) : total === 0 || questions.length === 0 ? (
+          <EmptyState
+            icon="search"
+            title={f.status === 'wrong' ? 'No wrong answers yet' : f.status === 'bookmarked' ? 'Nothing saved yet' : 'No questions match these filters'}
+            description={f.status === 'wrong' ? 'Questions you get wrong collect here.' : 'Try another subject or year, or clear the filters.'}
+            action={
+              <button type="button" onClick={clearAll} className="btn-secondary !px-4 !py-2 !text-[13px]">
+                Clear filters
+              </button>
+            }
+          />
+        ) : (
+          <PracticeInk
+            questions={questions}
+            index={index}
+            page={page}
+            pageSize={PAGE_SIZE}
+            total={total}
+            scope={scope}
+            scopeWhere={where}
+            onIndex={setIndex}
+            onPage={setPage}
+            subjectName={subjectName}
+            topicName={topicName}
+            onAttempt={onAttempt}
+            events={session.events}
+            progress={progress}
+            filters={
+              <button type="button" className="gpi-filters" onClick={() => toggleFilters()} aria-expanded={filtersOpen} aria-controls="gq-filters">
+                Filters{activeCount ? ` · ${activeCount}` : ''}
+              </button>
+            }
+            filtersPanel={
+              filtersOpen ? (
+                <div id="gq-filters">
+                  <GateFilterStudio f={f} searchInput={searchInput} setSearchInput={setSearchInput} setList={setList} toggle={toggle} setParam={setParam} patch={(p) => patch(p)} viewMode={viewMode} setViewMode={setViewMode} clearAll={clearAll} meta={meta.data} list={list.data} savedCount={savedCount} statusCounts={statusCounts} />
+                </div>
+              ) : null
+            }
+          />
+        )}
+      </GateShell>
+    )
+  }
 
   return (
     <GateShell title="Practice" subtitle={subtitle} actions={actions} bare cta={false}>

@@ -5,6 +5,8 @@
     subjects (weightage, PYQ count, mastery bar) → topics (PYQs, accuracy, mastery, practise)
     weightage over the years (per subject) · most-asked topics
 */
+import { useInk } from '@/lib/ink'
+import GateSyllabusInk from './ink/GateSyllabusInk'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card, SearchInput, Select, Skeleton } from '@/components/ui'
@@ -21,7 +23,12 @@ import { shortSubject } from '@/gate/insights/subjects'
 
 type Filter = 'all' | 'todo' | 'weak' | 'mastered'
 
+/** Nexora Ink (04 §3.9) or today's look, by the site switch. */
 export default function GateSyllabusPage() {
+  return useInk() ? <GateSyllabusInk /> : <GateSyllabusOld />
+}
+
+function GateSyllabusOld() {
   const [exam] = useGateExam()
   const summary = useGateSummary()
   const inputs = usePlanInputs(exam)

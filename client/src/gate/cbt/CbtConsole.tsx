@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, FileText, LayoutGrid, Maximize, Minimize, Send, User, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -27,6 +27,9 @@ import type { GateQuestion } from '../types'
  * without saving discards the change. Grading is the caller's job (onSubmit).
  */
 
+import { useInk } from '@/lib/ink'
+import { readLook, writeLook, type CbtLook } from './classic'
+import './cbt-ink.css'
 import { STATUS_LABEL, SUBMIT_COLUMNS, cbtOptions, countStatuses, clearCbtSaved, formatHms, hasValue, loadSaved, type CbtResponse, type CbtSection, type QuestionStatus, type Saved } from './cbtCore'
 
 export type { CbtResponse, CbtSection, QuestionStatus } from './cbtCore'
@@ -47,7 +50,19 @@ const FILL: Record<QuestionStatus, string> = {
   'answered-marked': 'bg-state-info text-bg-app',
   'not-visited': 'bg-bg-surface-3 text-text-secondary border border-border',
 }
+/** Under Nexora Ink, the console's look (Calm or Classic); null under today's look. */
+const LookContext = createContext<CbtLook | null>(null)
+
 export function StatusChip({ status, children, className }: { status: QuestionStatus; children: ReactNode; className?: string }) {
+  const look = useContext(LookContext)
+  // Nexora Ink (04 §3.5.3): the chip is drawn by cbt-ink.css in the chosen look.
+  if (look)
+    return (
+      <span className={cn('cbt-chip', className)} data-status={status} data-look={look}>
+        {children}
+        {status === 'answered-marked' && <span className="cbt-chip-tick" aria-hidden="true" />}
+      </span>
+    )
   return (
     <span className={cn('relative inline-flex items-center justify-center font-mono text-[12px] font-semibold tabular-nums', SHAPE[status], FILL[status], className)}>
       {children}
@@ -78,6 +93,8 @@ export interface CbtConsoleProps {
   intro?: ReactNode
   /** A fixed end (ms since 1970), e.g. a contest's: the clock never runs past it, reloads included. */
   deadline?: number
+  /** A full past paper or a custom test: picks the default look under Nexora Ink (Classic or Calm). */
+  kind?: 'paper' | 'test'
 }
 
 export function CbtConsole({
@@ -91,11 +108,19 @@ export function CbtConsole({
   negativeMarking = true,
   onExit,
   exitLabel = 'Back',
+  kind = 'test',
   onSubmit,
   intro,
   deadline,
 }: CbtConsoleProps) {
   const { user } = useAuth()
+  const ink = useInk()
+  const [look, setLookState] = useState<CbtLook>(() => readLook(kind))
+  const setLook = (l: CbtLook) => {
+    setLookState(l)
+    writeLook(kind, l)
+  }
+  const inkLook = ink ? look : null
   const [phase, setPhase] = useState<'instructions' | 'exam' | 'done'>('instructions')
   const [agreed, setAgreed] = useState(false)
   const [resume, setResume] = useState<Saved | null>(() => loadSaved(storageKey))
@@ -358,7 +383,8 @@ export function CbtConsole({
 
   if (phase === 'instructions') {
     return createPortal(
-      <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary">
+      <LookContext.Provider value={inkLook}>
+      <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary" data-cbt data-look={inkLook ?? undefined}>
         <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-bg-surface px-4 sm:px-6">
           <button type="button" onClick={onExit} className="rounded-lg p-1.5 text-text-muted hover:bg-bg-surface-2 hover:text-text-primary" aria-label={exitLabel}>
             <ChevronLeft className="size-5" />
@@ -391,6 +417,33 @@ export function CbtConsole({
             </div>
             {intro}
             <InstructionsBody durationMinutes={durationMinutes} totalQuestions={questions.length} totalMarks={totalMarks} sections={sections} negativeMarking={negativeMarking} />
+            {ink && (
+              <fieldset className="cbt-looks">
+                <legend>The palette's look</legend>
+                {(
+                  [
+                    ['classic', 'Classic', 'The real GATE exam colours and shapes.'],
+                    ['calm', 'Calm', 'Each status by its shape, in ink.'],
+                  ] as const
+                ).map(([id, name, hint]) => (
+                  <label key={id} className="cbt-look">
+                    <input type="radio" name="cbt-look" value={id} checked={look === id} onChange={() => setLook(id)} />
+                    <span>
+                      <span className="cbt-look-name">{name}</span>
+                      <span className="cbt-look-hint">{hint}</span>
+                    </span>
+                    <span className="cbt-look-chips" aria-hidden="true">
+                      {(['answered', 'not-answered', 'marked-for-review', 'answered-marked', 'not-visited'] as QuestionStatus[]).map((st, i) => (
+                        <span key={st} className="cbt-chip" data-status={st} data-look={id}>
+                          {i + 1}
+                          {st === 'answered-marked' && <span className="cbt-chip-tick" />}
+                        </span>
+                      ))}
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
             <label className="flex items-start gap-2.5 rounded-xl ui-solid bg-bg-surface p-3 text-[13.5px]">
               <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-accent-brand)]" />
               <span>I have read and understood the instructions. I agree that the answer key and solutions are shown only after I submit.</span>
@@ -416,7 +469,8 @@ export function CbtConsole({
             </div>
           </div>
         </div>
-      </div>,
+      </div>
+      </LookContext.Provider>,
       document.body,
     )
   }
@@ -461,14 +515,14 @@ export function CbtConsole({
                 <StatusChip status={s} className="h-9 w-full">
                   {idx + 1}
                 </StatusChip>
-                <span className={cn('mt-0.5 h-0.5 w-5 rounded-full', cur ? 'bg-accent-brand' : 'bg-transparent')} />
+                <span className={cn('cbt-cur mt-0.5 h-0.5 w-5 rounded-full', cur ? 'bg-accent-brand' : 'bg-transparent')} data-on={cur || undefined} />
               </button>
             )
           })}
         </div>
       </div>
       <div className="border-t border-border p-3 lg:pr-16">
-        <button type="button" onClick={() => setShowSubmit(true)} className="btn-primary inline-flex w-full items-center justify-center gap-2 !py-2.5">
+        <button type="button" onClick={() => setShowSubmit(true)} className="cbt-submit btn-primary inline-flex w-full items-center justify-center gap-2 !py-2.5">
           <Send className="size-4" /> Submit
         </button>
       </div>
@@ -478,7 +532,8 @@ export function CbtConsole({
   const toolBtn = 'inline-flex h-9 items-center gap-1.5 rounded-lg ui-solid bg-bg-surface px-2.5 text-[12.5px] text-text-secondary hover:bg-bg-surface-2 hover:text-text-primary'
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary">
+    <LookContext.Provider value={inkLook}>
+    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary" data-cbt data-look={inkLook ?? undefined}>
       {/* Header */}
       <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-bg-surface px-2 sm:px-4">
         <button type="button" onClick={() => setShowExit(true)} className="rounded-lg p-1.5 text-text-muted hover:bg-bg-surface-2 hover:text-text-primary" aria-label="Leave" title="Leave">
@@ -769,7 +824,8 @@ export function CbtConsole({
           )}
         </div>
       )}
-    </div>,
+    </div>
+    </LookContext.Provider>,
     document.body,
   )
 }

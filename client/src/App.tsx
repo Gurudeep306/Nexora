@@ -21,6 +21,7 @@ import { RouteFocus } from '@/components/shell/RouteFocus'
 import { PageTitle } from '@/components/shell/PageTitle'
 import { bindUndoNavigation } from '@/lib/undo'
 import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
+import { useSite } from '@/context/SiteContext'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -32,6 +33,15 @@ const LiveDevicePage = lazy(() => import('@/pages/live/LiveDevicePage'))
 const ExplainPadPage = lazy(() => import('@/pages/explain/ExplainPadPage'))
 const AuthPage = lazy(pageLoaders.AuthPage)
 const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'))
+// Nexora Ink sign-in (docs/redesign/06 B): written beside the old pages, chosen by the switch.
+const AuthInk = lazy(() => import('@/pages/auth/AuthInk'))
+const ResetInk = lazy(() => import('@/pages/auth/ResetInk'))
+function AuthRoute() {
+  return useInk() ? <AuthInk /> : <AuthPage />
+}
+function ResetRoute() {
+  return useInk() ? <ResetInk /> : <ResetPasswordPage />
+}
 const WelcomePage = lazy(pageLoaders.WelcomePage)
 const LandingPage = lazy(pageLoaders.LandingPage)
 const HubPage = lazy(pageLoaders.HubPage)
@@ -111,7 +121,26 @@ function QuickChatGate() {
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
-const MotionLab = import.meta.env.DEV ? lazy(() => import('@/pages/motion/MotionLab')) : null
+const MotionLab = lazy(() => import('@/pages/motion/MotionLab'))
+
+/**
+ * /motion-lab: the Nexora Motion gallery. Open in development; on the live
+ * site for staff only (owner, 2026-12-17, OWNER-REVIEW #42), so the owner can
+ * review figures on a phone. Everyone else is told plainly, and the chunk is
+ * never downloaded.
+ */
+function MotionLabRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (import.meta.env.DEV) return <MotionLab />
+  if (loading && !status) return null
+  if (!isStaff)
+    return (
+      <main className="grid min-h-screen place-items-center p-6 text-center">
+        <p>This page is for staff.</p>
+      </main>
+    )
+  return <MotionLab />
+}
 
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
@@ -171,10 +200,32 @@ function IdlePrefetch({ children }: { children: React.ReactNode }) {
 }
 
 /** The Appearance tab moved to the Theme Centre; keep old links working. */
+const SettingsInk = lazy(() => import('@/pages/settings/SettingsInk'))
+
 function SettingsRoute() {
   const { search } = useLocation()
-  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to="/theme" replace />
+  const ink = useInk()
+  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to={ink ? '/settings/appearance' : '/theme'} replace />
+  // Nexora Ink: one page per setting (docs/redesign/06 E0).
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <SettingsInk />
+      </Suspense>
+    )
   return <SettingsPage />
+}
+
+/** /theme: the Theme Centre on the old look; under Nexora Ink, Settings → Appearance at this address (docs/redesign/06 E7). */
+function ThemeRoute() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <SettingsInk page="appearance" />
+      </Suspense>
+    )
+  return <ThemeCentrePage />
 }
 
 /**
@@ -263,8 +314,8 @@ function Root() {
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<Root />}>
-      <Route path="/auth" element={<AuthPage />} />
-      <Route path="/reset/:token" element={<ResetPasswordPage />} />
+      <Route path="/auth" element={<AuthRoute />} />
+      <Route path="/reset/:token" element={<ResetRoute />} />
       {/* Handwriting on a tablet or a phone: opened from a one-time link, no sign-in. */}
       <Route path="/pad/:token" element={<PadPage />} />
       <Route path="/snap/:token" element={<SnapPage />} />
@@ -275,7 +326,7 @@ const router = createBrowserRouter(
       <Route path="/welcome" element={<RequireAuth><WelcomePage /></RequireAuth>} />
       <Route path="/" element={<LandingPage />} />
       {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
-      {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
+      <Route path="/motion-lab" element={<MotionLabRoute />} />
       <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
       <Route element={<AppOrGuest />}>
         <Route path="/hub" element={<HubPage />} />
@@ -359,7 +410,8 @@ const router = createBrowserRouter(
         <Route path="/profile/:username" element={<ProfilePage />} />
         <Route path="/u/:username" element={<ProfilePage />} />
         <Route path="/settings" element={<SettingsRoute />} />
-        <Route path="/theme" element={<ThemeCentrePage />} />
+        <Route path="/settings/:page" element={<SettingsRoute />} />
+        <Route path="/theme" element={<ThemeRoute />} />
         {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
         <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
         <Route path="/ai-lab" element={<AiLabPage />} />
