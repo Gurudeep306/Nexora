@@ -67,10 +67,13 @@ export function AppLayout() {
     }
   }, [wake])
 
-  // Start every page at the top.
+  // Start every page at the top. Under Nexora Ink the router's <ScrollRestoration>
+  // (App.tsx) does it and also brings Back to where you were; this old-look
+  // effect goes at the flip (docs/redesign/02-shell.md §21.4).
   useEffect(() => {
+    if (ink) return
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  }, [location.pathname])
+  }, [location.pathname, ink])
 
   return (
     <AgentProvider>
