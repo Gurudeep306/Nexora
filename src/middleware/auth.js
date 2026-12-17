@@ -37,8 +37,11 @@ function regenerateSession(req) {
     if (typeof req.session?.regenerate !== 'function') return resolve();
     req.session.regenerate((err) => {
       if (err) return reject(err);
-      // When this sign-in happened: deleting the account asks for a recent one.
+      // When this sign-in happened (deleting the account asks for a recent one),
+      // and on what, for Settings → Devices (src/routes/me.js).
       req.session.signedInAt = Date.now();
+      req.session.lastSeen = req.session.signedInAt;
+      req.session.ua = String(req.headers?.["user-agent"] || "").slice(0, 300);
       resolve();
     });
   });
