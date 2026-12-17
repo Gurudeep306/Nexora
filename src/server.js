@@ -2359,6 +2359,7 @@ app.get("/api/contests", async (req, res) => {
 });
 
 /* ========== SETTINGS ========== */
+const { withMemberDefaults, normalizeMemberSetting } = require("./member-prefs");
 app.get("/api/settings", async (req, res) => {
   try {
     // Site-wide values (username '') first, then the user's own on top.
@@ -2368,7 +2369,8 @@ app.get("/api/settings", async (req, res) => {
     );
     const settings = {};
     for (const r of rows) settings[r.key] = r.value;
-    res.json({ ok: true, settings });
+    // Member choices with a default (showPoints on, showStreak off): src/member-prefs.js.
+    res.json({ ok: true, settings: me() ? withMemberDefaults(settings) : settings });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -2390,7 +2392,7 @@ app.post("/api/settings", async (req, res) => {
       await run("INSERT OR REPLACE INTO settings(username,key,value) VALUES(?,?,?)", [
         me(),
         key,
-        String(value).slice(0, 4000),
+        String(normalizeMemberSetting(key, value)).slice(0, 4000),
       ]);
     }
     res.json({ ok: true });
@@ -5575,6 +5577,19 @@ app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrusted
 app.use(require("./routes/me").createMeRouter({ verifyPassword, realtime, isTrustedOrigin }));
 // Where each member left each lesson, on any device (src/routes/reading.js).
 app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
+/* ── Nexora Ink lanes (docs/redesign/LANES.md §6) ──────────────────────────────
+   Each lane mounts its new routers inside its own block, just above its "end"
+   line, so pull requests from different lanes never edit the same lines. */
+// Lane C1 routers:
+// (end of lane C1)
+// Lane C2 routers:
+// (end of lane C2)
+// Lane C3 routers:
+// Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
+app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
+// The redesigned Profile: Record, pins, "Private profile", share-card data (docs/redesign/04 §4.3–4.4).
+app.use(require("./routes/profile").createProfileRouter({ all, get, run, requireAuthenticatedUser, isTrustedOrigin, calcLevel, levels: RIFT_LEVELS.length }));
+// (end of lane C3)
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.

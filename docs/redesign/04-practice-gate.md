@@ -1510,6 +1510,8 @@ Phone 360–430
   https://gate2027.iitm.ac.in/examination_schedule):**
   - CS1: Saturday 6 February 2027, forenoon 9:30 am–12:30 pm.
   - CS2: Saturday 6 February 2027, afternoon 2:30 pm–5:30 pm.
+  - CS3: Sunday 7 February 2027, forenoon 9:30 am–12:30 pm (re-checked 2026-12-17; the menu lists
+    it under CS too).
   - DA1 and DA2: Sunday 14 February 2027.
   - Exam weeks: 6–7, 13–14 and 20–21 February 2027. Results: 19 March 2027.
   - **Re-check these on the official site on the day you build** and update
@@ -1526,7 +1528,7 @@ Phone 360–430
   - Tap the countdown → a `sc/popover` "exam card": paper and session, date and time, days left,
     "Weeks of plan: 7" (from the planner), "Change", and "Official GATE 2027 mock ↗"
     (https://gate2027.iitm.ac.in/mock_test_links).
-- **Data:** `examDate` in `GET/PUT /api/gate/me/plan` (exists); new `examSession` (`CS1`, `CS2`,
+- **Data:** `examDate` in `GET/PUT /api/gate/me/plan` (exists); new `examSession` (`CS1`, `CS2`, `CS3`,
   `DA1`, `DA2`, `other`).
 - **Build steps:** `client/src/gate/examSchedule.ts` (the dates above, with the source URL and the
   date checked, as data), `gate/ink/ExamCountdown.tsx`; server field + `tests/gate-plan.test.js`
