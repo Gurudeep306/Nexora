@@ -684,19 +684,6 @@ async function initDb() {
     `INSERT OR IGNORE INTO achievements(id,title,description,icon,category,target,xp_reward) VALUES(?,?,?,?,?,?,?)`,
     require("./accounts").badgeDefs(),
   );
-  // Milestones (src/milestones.js): a plain name beside the old game name, and
-  // surprises that are only counted until earned. Ids stay the same.
-  await run("ALTER TABLE achievements ADD COLUMN title_plain TEXT").catch(() => {});
-  await run("ALTER TABLE achievements ADD COLUMN hidden INTEGER DEFAULT 0").catch(() => {});
-  await require("./milestones").seedMilestoneNames({ all, run });
-  // The redesigned Profile (src/routes/profile.js): "Private profile" and up
-  // to 6 pinned items, one row per member who has chosen either.
-  await run(`CREATE TABLE IF NOT EXISTS member_profile (
-    username TEXT PRIMARY KEY,
-    private INTEGER NOT NULL DEFAULT 0,
-    pins TEXT NOT NULL DEFAULT '[]',
-    updated_at INTEGER NOT NULL
-  )`);
 
   // Problem statements table — own local database
   await run(`CREATE TABLE IF NOT EXISTS problem_statements (
@@ -1166,6 +1153,8 @@ async function initDb() {
   await require("./problem-catalog").initCatalogTables();
   // Topics of every problem (src/topics.js).
   await require("./topics").init();
+  // Each Nexora Ink lane's new tables live in its own file (docs/redesign/LANES.md §6).
+  for (const lane of ["c1", "c2", "c3"]) await require(`./schema/lane-${lane}`)({ run, runBatch, columnsOf });
 }
 
 /* ===== Per-user totals for the leaderboard =====
@@ -1328,6 +1317,13 @@ async function initSocialTables() {
     [`CREATE TABLE IF NOT EXISTS social_mutes (
       muter TEXT NOT NULL, muted TEXT NOT NULL, created_at INTEGER NOT NULL,
       PRIMARY KEY (muter, muted)
+    )`],
+    // "Show fewer like this": one row per author or hashtag a member asked
+    // to see less of; Explore lowers them for 30 days (docs/redesign/05 §5).
+    [`CREATE TABLE IF NOT EXISTS social_less (
+      username TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', tag TEXT NOT NULL DEFAULT '',
+      post_id INTEGER, created_at INTEGER NOT NULL,
+      PRIMARY KEY (username, author, tag)
     )`],
     [`CREATE TABLE IF NOT EXISTS social_notifications (
       id INTEGER PRIMARY KEY AUTOINCREMENT,

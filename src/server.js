@@ -5571,12 +5571,23 @@ app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel
 app.use(require("./routes/saved").createSavedRouter());
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
-// The redesigned Profile: Record, pins, "Private profile", share-card data (docs/redesign/04 §4.3–4.4).
-app.use(require("./routes/profile").createProfileRouter({ all, get, run, requireAuthenticatedUser, isTrustedOrigin, calcLevel, levels: RIFT_LEVELS.length }));
 // Your own account: delete it (src/routes/me.js, src/account-delete.js).
 app.use(require("./routes/me").createMeRouter({ verifyPassword, realtime, isTrustedOrigin }));
 // Where each member left each lesson, on any device (src/routes/reading.js).
 app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
+/* ── Nexora Ink lanes (docs/redesign/LANES.md §6) ──────────────────────────────
+   Each lane mounts its new routers inside its own block, just above its "end"
+   line, so pull requests from different lanes never edit the same lines. */
+// Lane C1 routers:
+// (end of lane C1)
+// Lane C2 routers:
+// (end of lane C2)
+// Lane C3 routers:
+// Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
+app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
+// The redesigned Profile: Record, pins, "Private profile", share-card data (docs/redesign/04 §4.3–4.4).
+app.use(require("./routes/profile").createProfileRouter({ all, get, run, requireAuthenticatedUser, isTrustedOrigin, calcLevel, levels: RIFT_LEVELS.length }));
+// (end of lane C3)
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.
@@ -6311,8 +6322,6 @@ app.get(
 
 app.use(createLearnRouter({ get, all, run }));
 app.use(require("./routes/today").createTodayRouter({ all }));
-// Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
-app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
 
 // GATE CSE / IT / DA past-year question bank
 app.use(createGateRouter());

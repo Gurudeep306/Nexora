@@ -28,6 +28,7 @@ const ALL_DOCK_ITEMS: DockItem[] = [
   { id: 'nexus', label: 'Ranks', hue: 295, to: '/courses?view=ranks' },
   { id: 'learn', label: 'Courses', hue: 150, to: '/courses' },
   { id: 'gate', label: 'GATE', hue: 340, to: '/gate' },
+  { id: 'engineering', label: 'Engineering', hue: 195, to: '/engineering' },
   { id: 'pyqs', label: 'GATE PYQs', hue: 355, to: '/gate/pyqs' },
   { id: 'analytics', label: 'Analytics', hue: 210, to: '/analytics' },
   { id: 'social', label: 'Social', hue: 185, to: '/social' },
@@ -93,7 +94,9 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 
 export const DEFAULT_DOCK: DockPrefs = {
   // A short, calm default; everything else is one click away in the Dock's "…" menu.
-  pinned: ['hub', 'learn', 'gate', 'problems', 'contests', 'social'],
+  // Nexora Engineering is pinned for new members (docs/engineering/BLUEPRINT.md §6,
+  // decision 8); a Dock someone already has keeps its pins and finds it in "…".
+  pinned: ['hub', 'learn', 'engineering', 'gate', 'problems', 'contests', 'social'],
   // Magnification as in Magic UI / Motion Primitives docks (owner's pick, 2026-12).
   magnify: true,
   recents: true,
