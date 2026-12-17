@@ -87,10 +87,10 @@ changed only when an item moves between lanes.
 | Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
-| Phase 9 | C3 | waits for phase 3 | |
-| Phase 10 | C3 | | |
+| Phase 9 | C3 → Engineering session 2 | in progress: the GATE frame, Home, question of the day, past questions, practice and the console's Calm and Classic looks are built, stacked on phase 3 (#497); the pull request opens when it merges | |
+| Phase 10 | C3 → Engineering session 2 | after phase 9 | |
 | Phase 11 | C2 | | |
-| Phase 12a–c | C3 | | |
+| Phase 12a–c | C3 → Engineering session 2 | after phase 10; builds on #451 | |
 | T1, GATE server and logic | C3 | done: #438, #442, #445, #447, #450, #458; the leaderboard privacy rules in this pull request | |
 | T2, profile and gamification server and logic | C3 | done: #441, #444, #446 | |
 | T3, Live, video, Guru and voice server and logic | C3 | done: #440, #443, #448, #449, #488; #451 waits for the timing check (status/CI.md) | |
