@@ -15,10 +15,11 @@ import { ArrowDown, Check, Moon, ShieldCheck, Sun } from 'lucide-react'
 import { LogoMark } from '@/components/brand/Logo'
 import { useTheme } from '@/context/ThemeContext'
 import { DESKTOP_DOWNLOADS, detectDesktopOs, inDesktopApp, type DesktopOs } from '@/lib/desktopApp'
+import { gateQuestions, lessonsLine } from '@/lib/siteCounts'
 import './auth.css'
 
-/** True of the site today (the same numbers as the landing page). */
-const POINTS = ['3,987 past GATE questions with checked solutions', '1,394 lessons across 65 subjects', 'A judge that runs more than 30 languages']
+/** True of the site today: the numbers come from lib/siteCounts, like the landing page's. */
+const POINTS = [`${gateQuestions} past GATE questions with checked solutions`, lessonsLine, 'A judge that runs more than 30 languages']
 
 const YEAR = new Date().getFullYear()
 

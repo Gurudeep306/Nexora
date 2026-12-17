@@ -55,6 +55,7 @@ import '@/components/hub/hub-dashboard.css'
 import { Sprinkles } from '@/components/effects/Sprinkles'
 import { BlurFade } from '@/components/sc/blur-fade'
 import { FeatureFx } from '@/components/effects/FeatureFx'
+import { gateQuestions } from '@/lib/siteCounts'
 
 type HubTab = 'for-you' | 'library' | 'activity' | 'workspaces'
 
@@ -270,7 +271,7 @@ export default function HubPage() {
       live:
         daysToExam != null && daysToExam >= 0
           ? `${daysToExam} days until GATE${reviewDue ? ` · ${reviewDue} review due` : ''}`
-          : '3,987 past questions, timed CBT mocks, and analytics.',
+          : `${gateQuestions} past questions, timed CBT mocks, and analytics.`,
       links: [
         { label: 'PYQ Bank', to: '/gate/practice' },
         { label: 'CBT Mocks', to: '/gate/cbt' },
