@@ -1,3 +1,5 @@
+import { Navigate } from 'react-router-dom'
+import { useInk } from '@/lib/ink'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Play, Search } from 'lucide-react'
@@ -22,7 +24,12 @@ function savedAttempt(id: string): number | null {
   }
 }
 
+/** Under Nexora Ink the papers live on Tests (04 §3.4): /gate/cbt opens /gate/tests#papers. */
 export default function GateCbtPage() {
+  return useInk() ? <Navigate to="/gate/tests#papers" replace /> : <GateCbtOld />
+}
+
+function GateCbtOld() {
   const { paperId } = useParams<{ paperId?: string }>()
   const navigate = useNavigate()
   const [search, setSearch] = useState('')

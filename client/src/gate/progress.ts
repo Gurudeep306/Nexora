@@ -280,7 +280,7 @@ const reviewBefore = new Map<string, ReviewState | undefined>()
  * Record one answer. `hold` keeps it briefly so a confidence rating can join
  * it (see setConfidence / releaseAttempt). Returns the optimistic state.
  */
-export function recordAttempt(input: AttemptInput & { outcome: Outcome }, opts: { hold?: boolean } = {}) {
+export function recordAttempt(input: AttemptInput & { outcome: Outcome }, opts: { hold?: boolean; holdMs?: number } = {}) {
   const { outcome, ...body } = input
   const id = body.questionId
   const prev = state[id] ?? { attempts: 0, correct: 0 }
@@ -297,8 +297,9 @@ export function recordAttempt(input: AttemptInput & { outcome: Outcome }, opts: 
   }
   state = { ...state, [id]: next }
   if (backend !== 'down') {
-    queue.push({ kind: 'attempt', key: `${id}:${Date.now()}`, input: body, holdUntil: opts.hold ? Date.now() + HOLD_MS : 0 })
-    scheduleFlush(opts.hold ? HOLD_MS + 50 : 0)
+    const hold = opts.hold ? (opts.holdMs ?? HOLD_MS) : 0
+    queue.push({ kind: 'attempt', key: `${id}:${Date.now()}`, input: body, holdUntil: hold ? Date.now() + hold : 0 })
+    scheduleFlush(hold ? hold + 50 : 0)
   }
   persist()
   emit()
@@ -315,6 +316,32 @@ export function setConfidence(id: string, confidence: 1 | 2 | 3) {
     const q = queue[i]
     if (q.kind === 'attempt' && q.input.questionId === id) {
       q.input = { ...q.input, confidence }
+      q.holdUntil = 0
+      break
+    }
+  }
+  persist()
+  emit()
+  scheduleFlush()
+}
+
+/**
+ * Attach a review grade (04 §3.7: 1 forgot, 2 partly recalled, 3 recalled
+ * with effort, 4 easily recalled) to the latest held attempt and send it.
+ * Forgot schedules like a wrong answer; the others like confidence 1–3, as
+ * the server does (src/gate/attempts.js confidenceOfGrade).
+ */
+export function setGrade(id: string, grade: 1 | 2 | 3 | 4) {
+  const p = state[id]
+  if (!p || !p.outcome) return
+  const before = reviewBefore.has(id) ? reviewBefore.get(id) : p.review
+  const confidence = grade === 2 ? 1 : grade === 3 ? 2 : grade === 4 ? 3 : undefined
+  const outcome: Outcome = p.outcome === 'correct' && grade === 1 ? 'wrong' : p.outcome
+  state = { ...state, [id]: { ...p, review: scheduleLocal(before, outcome, confidence) } }
+  for (let i = queue.length - 1; i >= 0; i--) {
+    const q = queue[i]
+    if (q.kind === 'attempt' && q.input.questionId === id) {
+      q.input = { ...q.input, grade, ...(confidence ? { confidence } : {}) }
       q.holdUntil = 0
       break
     }

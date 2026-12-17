@@ -1,3 +1,5 @@
+import { useInk } from '@/lib/ink'
+import GateReviewInk from './ink/GateReviewInk'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
@@ -40,7 +42,12 @@ async function loadQueue(): Promise<Queue> {
   }
 }
 
+/** Nexora Ink (04 §3.7) or today's look, by the site switch. */
 export default function GateReviewPage() {
+  return useInk() ? <GateReviewInk /> : <GateReviewOld />
+}
+
+function GateReviewOld() {
   const { user } = useAuth()
   const [queue, setQueue] = useState<Queue | null>(null)
   const [questions, setQuestions] = useState<GateQuestion[] | null>(null)
