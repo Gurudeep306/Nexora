@@ -43,3 +43,9 @@
 :root[data-ui='ink'] .pfi-rules { margin-block-start: var(--s4); }
 :root[data-ui='ink'] .pfi-dl dd .pfi-link { display: block; margin-block-start: var(--s1); }
 @media (max-width: 479.98px) { :root[data-ui='ink'] .pfi-here { display: flex; margin: 2px 0 0; } }
+/* The share dialog: the card at the dialog's width, then the actions and the share sheet. */
+:root[data-ui='ink'] .pfi-share { max-inline-size: min(640px, calc(100vw - 2 * var(--s4))); }
+:root[data-ui='ink'] .pfi-card { margin: 0 0 var(--s3); border-radius: var(--r-sm); overflow: hidden; box-shadow: var(--shadow-1); aspect-ratio: 1200 / 630; }
+:root[data-ui='ink'] .pfi-card-wait { background-color: var(--surface-2); }
+:root[data-ui='ink'] .pfi-card-svg { display: block; inline-size: 100%; block-size: auto; }
+:root[data-ui='ink'] .pfi-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-end: var(--s5); }

@@ -17,15 +17,15 @@ import { Button } from '@/components/sc/button'
 import { PageHeader } from '@/components/page/PageHeader'
 import { BookTemplate } from '@/components/page/templates'
 import { FollowButton } from '@/components/social/feed/People'
-import type { ProfileResponse, Showcase } from '@/components/social/feed/types'
+import type { ProfileResponse } from '@/components/social/feed/types'
 import { useAuth } from '@/context/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
 import { LevelsDialog } from './LevelsDialog'
+import { ShareProfileInk } from './ShareProfileInk'
 import './profile-ink.css'
 
 const EditProfileSheet = lazy(() => import('@/components/profile/EditProfileSheet'))
-const ShareProfileDialog = lazy(() => import('@/components/profile/ShareProfileDialog'))
 
 interface Summary {
   own: boolean
@@ -104,12 +104,11 @@ export default function ProfileInk() {
     async () => {
       if (!username) return null
       const u = encodeURIComponent(username)
-      const [who, sum, show] = await Promise.all([
+      const [who, sum] = await Promise.all([
         api.get<ProfileResponse>(`/api/profiles/${u}`),
         api.get<{ ok: true } & Summary>(`/api/profile/${u}/summary`).catch(() => null),
-        api.get<Showcase>(`/api/profiles/${u}/showcase`).catch(() => null),
       ])
-      return { who, sum, show }
+      return { who, sum }
     },
     [username],
     { cacheKey: `profile-ink:${username}` },
@@ -117,7 +116,6 @@ export default function ProfileInk() {
   const load = res.refetch
   const who = res.data?.who ?? null
   const sum = res.data?.sum ?? null
-  const show = res.data?.show ?? null
   const failed = !!res.error && !res.data
 
   if (!username)
@@ -355,7 +353,7 @@ export default function ProfileInk() {
       )}
       <Suspense fallback={null}>
         {editing && <EditProfileSheet open={editing} onClose={() => setEditing(false)} profile={p} onSaved={() => load()} />}
-        {sharing && <ShareProfileDialog open={sharing} onClose={() => setSharing(false)} profile={p} stats={show?.stats} days={show?.heatmap} />}
+        {sharing && <ShareProfileInk open={sharing} onClose={() => setSharing(false)} username={p.username} name={name} photo={photo} />}
       </Suspense>
     </BookTemplate>
   )
