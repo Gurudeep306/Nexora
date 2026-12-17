@@ -1,4 +1,4 @@
-import { markSvg } from '@/components/brand/traversal'
+import { MARK_STOP, markSvg } from '@/components/brand/traversal'
 import { encodeQr, qrArt } from './qr'
 
 /*
@@ -9,7 +9,7 @@ import { encodeQr, qrArt } from './qr'
  */
 const INK = '#1C1B19'
 const MUTED = '#6B6A64'
-const CLAY = '#D97757'
+const STOP = MARK_STOP.onLight
 
 export function qrTagSvg(url: string, username: string): { svg: string; w: number; h: number } {
   const m = encodeQr(url, 'H')
@@ -30,7 +30,7 @@ export function qrTagSvg(url: string, username: string): { svg: string; w: numbe
     `<path d="M${pad} ${pad + qr + 24}H${W - pad}" stroke="${INK}" stroke-width="1"/>` +
     `<text x="${pad}" y="${pad + qr + 50}" fill="${INK}" font-family="'Newsreader Variable', Newsreader, Georgia, serif" font-size="22">@${escapeXml(username)}</text>` +
     `<text x="${pad}" y="${pad + qr + 72}" fill="${MUTED}" font-family="'JetBrains Mono Variable', ui-monospace, Menlo, monospace" font-size="11">${escapeXml(host)}</text>` +
-    `<rect x="${W - pad - 30}" y="${pad + qr + 38}" width="30" height="4" fill="${CLAY}"/>` +
+    `<rect x="${W - pad - 30}" y="${pad + qr + 38}" width="30" height="4" fill="${STOP}"/>` +
     `<text x="${W - pad}" y="${pad + qr + 64}" text-anchor="end" fill="${MUTED}" font-family="'Geist Variable', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">SCAN TO OPEN</text>` +
     `</svg>`
   return { svg, w: W, h: H }

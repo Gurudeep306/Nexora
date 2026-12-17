@@ -10,7 +10,9 @@ const { getSettings, privateModeActive } = require("../authz/site-settings");
 const { banPayload } = require("../authz/access");
 const { createResetToken, findResetToken, consumeResetToken, SELF_TTL } = require("../password-reset");
 const { passwordProblem } = require("../pwned");
-const { finishSignIn } = require("../auth-signin");
+const { notHiddenSql } = require("../members/hidden");
+const { finishSignIn, signInRefusal } = require("../auth-signin");
+const throttle = require("../login-throttle");
 const { emailConfigured, sendEmail, resetEmail } = require("../email");
 const { deployConfig } = require("../deploy-config");
 
@@ -64,7 +66,15 @@ function createAuthRouter(deps) {
     skipSuccessfulRequests: true,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { ok: false, error: "Too many sign-in attempts — try again in a few minutes." },
+    // The form counts down, so the answer says how long to wait (docs/redesign/06 B).
+    handler: (req, res, _next, options) => {
+      const reset = req.rateLimit?.resetTime ? new Date(req.rateLimit.resetTime).getTime() : Date.now() + options.windowMs;
+      res.status(options.statusCode).json({
+        ok: false,
+        error: "Too many sign-in attempts — try again in a few minutes.",
+        retryAfter: Math.max(1, Math.ceil((reset - Date.now()) / 1000)),
+      });
+    },
   });
   const registerLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -83,7 +93,27 @@ function createAuthRouter(deps) {
   // and a wrong password take about the same time.
   let dummyHashPromise = null;
   const dummyHash = () => (dummyHashPromise ||= hashPassword("nexora-dummy-password"));
-  const LOGIN_FAILED = "Incorrect username or password";
+  const LOGIN_FAILED = "That username or password didn't match.";
+
+  // The per-account wait (src/login-throttle.js): the same 429 shape as loginLimiter.
+  const tooMany = (res, seconds) => {
+    res.set("Retry-After", String(seconds));
+    return res.status(429).json({ ok: false, error: "Too many sign-in attempts — try again in a few minutes.", retryAfter: seconds });
+  };
+
+  // Up to two free usernames close to a taken one ("asha" → "asha_cs", "asha7"), for the sign-up form.
+  async function usernameSuggestions(name) {
+    const base = name.slice(0, 17);
+    const tries = [`${base}_cs`, `${base}7`, `${base}_dev`, `${base}_42`, `${base}_io`];
+    for (let n = 2; n < 100; n++) tries.push(`${base}${n}`);
+    const out = [];
+    for (const t of tries) {
+      if (out.length >= 2) break;
+      if (t.length > 20 || t.toLowerCase() === name.toLowerCase()) continue;
+      if (!(await findUsernameNoCase(t))) out.push(t);
+    }
+    return out;
+  }
 
   router.get("/api/auth/status", (req, res) => {
     const sessionUser = getSessionUser(req);
@@ -140,7 +170,8 @@ function createAuthRouter(deps) {
           });
       }
       const exists = await findUsernameNoCase(username);
-      res.json({ ok: true, available: !exists });
+      if (!exists) return res.json({ ok: true, available: true });
+      res.json({ ok: true, available: false, suggestions: await usernameSuggestions(username) });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }
@@ -226,10 +257,8 @@ function createAuthRouter(deps) {
         if (problem) return res.status(400).json({ ok: false, error: problem });
       }
       if (oauth) {
-        const linked = await get("SELECT username FROM users WHERE auth_provider=? AND provider_id=?", [
-          oauth.provider,
-          String(oauth.providerId),
-        ]);
+        // Its first provider or one connected later (src/identities.js).
+        const linked = await require("../identities").findLinked(oauth.provider, oauth.providerId);
         if (linked) {
           return res.status(409).json({ ok: false, error: `This ${oauth.provider} account is already linked to @${linked.username}` });
         }
@@ -290,12 +319,19 @@ function createAuthRouter(deps) {
           .json({ ok: false, error: "Username and password required" });
       }
       const clean = username.replace(/[^a-zA-Z0-9_]/g, "");
+      // Checked before anything else, for names that exist and names that don't alike.
+      const wait = await throttle.waitFor(clean);
+      if (wait) return tooMany(res, wait);
+      const failed = async () => {
+        const secs = await throttle.recordFailure(clean);
+        return secs ? tooMany(res, secs) : res.status(401).json({ ok: false, error: LOGIN_FAILED });
+      };
       const user = await get("SELECT * FROM users WHERE username=?", [clean]);
       // Same answer (and roughly the same time) for an unknown user and a
       // wrong password, so the form can't be used to probe for accounts.
       if (!user) {
         await verifyPassword(password, await dummyHash()).catch(() => false);
-        return res.status(401).json({ ok: false, error: LOGIN_FAILED });
+        return failed();
       }
 
       // Accounts created through GitHub/Google have no password: never let
@@ -307,14 +343,14 @@ function createAuthRouter(deps) {
         });
       }
       const valid = await verifyPassword(password, user.password_hash);
-      if (!valid)
-        return res.status(401).json({ ok: false, error: LOGIN_FAILED });
+      if (!valid) return failed();
+      await throttle.clearFailures(clean);
 
       // Banned / suspended accounts, and everyone without access while the
       // site is private, are turned away after the password check (so the
       // answer reveals nothing to someone who doesn't know the password).
       // The same final steps as a passkey sign-in (src/auth-signin.js).
-      await finishSignIn(req, res, user, { run, persistSessionUser });
+      await finishSignIn(req, res, user, { run, persistSessionUser, remember: req.body.remember !== false });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }
@@ -382,7 +418,13 @@ function createAuthRouter(deps) {
       await run("UPDATE users SET password_hash=? WHERE username=?", [await hashPassword(password), row.username]);
       // Every other device signs in again with the new password.
       await run("DELETE FROM sessions WHERE json_extract(sess, '$.user.username') = ?", [row.username]).catch(() => {});
-      res.json({ ok: true, username: row.username });
+      // The link proved access, so this device is signed in (docs/redesign/06 B5), through the same
+      // checks as any sign-in. A banned account, or anyone without access while the site is private,
+      // keeps the new password but is not signed in (signedIn: false).
+      const user = await get("SELECT * FROM users WHERE username=?", [row.username]);
+      await throttle.clearFailures(row.username);
+      if (!user || (await signInRefusal(user))) return res.json({ ok: true, username: row.username, signedIn: false });
+      await finishSignIn(req, res, user, { run, persistSessionUser, extra: { username: row.username, signedIn: true } });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }
@@ -583,10 +625,12 @@ function createAuthRouter(deps) {
       const q = (req.query.q || "").trim();
       if (!q || q.length < 2) return res.json({ ok: true, users: [] });
       const users = await all(
-        "SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users WHERE username LIKE ? OR display_name LIKE ? LIMIT 20",
+        // The deleted-member placeholder is not a person and is never found (src/members/hidden.js).
+        `SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users
+         WHERE (username LIKE ? OR display_name LIKE ?) AND ${notHiddenSql("username")} LIMIT 20`,
         [`%${q}%`, `%${q}%`],
       );
-      res.json({ ok: true, users });
+      res.json({ ok: true, users: await require("../member-privacy").scrubPresence(users, getSessionUser(req)?.username || null) });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }

@@ -377,6 +377,8 @@ async function people(names) {
   const list = [...new Set(names)].filter(Boolean);
   if (!list.length) return {};
   const rows = await all(`SELECT username, display_name, avatar, avatar_url, status, last_seen FROM users WHERE username IN (${ph(list.length)})`, list);
+  // Settings → Privacy: "Show when I'm online" off reads as offline to everyone (src/member-privacy.js).
+  await require("./member-privacy").scrubPresence(rows);
   return Object.fromEntries(rows.map((r) => [r.username, r]));
 }
 

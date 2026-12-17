@@ -11,7 +11,7 @@
 
 /** Every Admin section, the permissions its API asks for, and its API paths. */
 const SECTIONS = [
-  { id: "overview", label: "Overview", group: "Insights", perms: ["analytics.view"], paths: [/^\/api\/admin\/(overview|db-stats)(\/|$)/] },
+  { id: "overview", label: "Overview", group: "Insights", perms: ["analytics.view"], paths: [/^\/api\/admin\/(overview|db-stats|vitals)(\/|$)/] },
   { id: "users", label: "Users", group: "People", perms: ["users.view", "users.manage", "users.ban", "users.verify"], paths: [/^\/api\/admin\/(users|set-role)(\/|$)/] },
   { id: "moderation", label: "Moderation", group: "People", perms: ["content.moderate"], paths: [/^\/api\/admin\/(reports|content)(\/|$)/] },
   { id: "site", label: "Site", group: "Platform", perms: ["site.settings"], paths: [/^\/api\/admin\/site(\/|$)/] },

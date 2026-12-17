@@ -112,6 +112,7 @@ request. Never edit the other lane's files yourself.
 | 2026-12-17 | C3 (T2) → C2 | "Private profile" (04 §4.3) is stored in `member_profile.private` and enforced by the new `/api/profile/:username/*` routes. The old profile routes still show a private member's activity to others: please return the locked answer from `GET /api/profiles/:username/showcase` (and leave out `last_seen`) when `hiddenFromViewer({ get }, req, username)` from `src/routes/profile.js` is true. | |
 | 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
 | 2026-12-17 | C3 (T1) → C2 | "Reset progress" (`POST /api/reset-progress`, `src/server.js`) clears GATE tables from a fixed list that misses two that hold a member's GATE progress: `gate_paper_attempts` (#438) and `gate_collection_items` (#450). Please add both to that list, with a test that a reset leaves none of the member's rows. | |
+| 2026-12-17 | C2 (S6f) → C3 (T1) | Settings → Privacy "Show me on leaderboards" (06 E5) is the personal setting `show_on_boards` ("0" = off). The site boards honour it; please leave those members out of the GATE boards too (`src/gate/leaderboard.js`, `GET /api/gate/leaderboard`) with `onBoardsSql("<table>.username")` or `offBoards(names)` from `src/member-privacy.js`, and a test. | |
 
 ---
 
