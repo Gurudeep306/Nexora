@@ -142,6 +142,18 @@ test('signing in issues a new session id (no session fixation)', async () => {
   victim.cookie = fresh;
 });
 
+test('the account field takes the email on the account too', async () => {
+  // Case does not matter; a wrong password by email gets the same generic answer as by name.
+  const ok = await call('POST', '/api/user/login', null, { username: `${VICTIM.toUpperCase()}@T.IO`, password: 'secret123' });
+  assert.equal(ok.status, 200, JSON.stringify(ok.body));
+  assert.equal(ok.body.user.username, VICTIM);
+  const wrong = await call('POST', '/api/user/login', null, { username: `${VICTIM}@t.io`, password: 'whatever1' });
+  const unknown = await call('POST', '/api/user/login', null, { username: `nobody${stamp}@t.io`, password: 'whatever1' });
+  assert.equal(wrong.status, 401);
+  assert.equal(unknown.status, 401);
+  assert.equal(wrong.body.error, unknown.body.error);
+});
+
 test('contest passwords are hashed with scrypt and still verify', async () => {
   const created = await call('POST', '/api/contests/create', admin.cookie, {
     creator: ADMIN, title: 'T', type: 'speed', password: 'pass1234', start_time: new Date().toISOString(),

@@ -1,0 +1,57 @@
+/*
+  The exam console under Nexora Ink (docs/redesign/04-practice-gate.md §3.5):
+  the same console and rules, drawn calm. No mono anywhere (D8); the palette
+  chips in the chosen look (Calm by shape in ink, Classic in the real exam's
+  colours, classic.ts); the current question marked by the vermilion stop;
+  Save & next is the one primary, so Submit is a secondary button.
+*/
+:root[data-ui='ink'] [data-cbt] :is(.font-mono, .ed-mono) { font-family: var(--font-ui); }
+:root[data-ui='ink'] [data-cbt] [role='timer'] { font-family: var(--font-ui); font-size: 1.25rem; font-weight: var(--w-label); }
+
+/* The chips. */
+:root[data-ui='ink'] .cbt-chip {
+  position: relative; display: inline-grid; place-items: center; min-inline-size: 28px; min-block-size: 24px;
+  border: 1px solid transparent; font: var(--w-label) var(--t-cap) / 1 var(--font-ui); font-variant-numeric: tabular-nums;
+}
+:root[data-ui='ink'] .cbt-chip-tick { position: absolute; inset-inline-end: -3px; inset-block-end: -3px; inline-size: 10px; block-size: 10px; border-radius: var(--r-full); }
+
+/* Calm: status by shape, in ink. */
+:root[data-ui='ink'] .cbt-chip[data-look='calm'] { border-radius: var(--r-xs); color: var(--text); }
+:root[data-ui='ink'] .cbt-chip[data-look='calm'][data-status='not-visited'] { background: none; box-shadow: inset 0 0 0 1px var(--edge); color: var(--text-2); }
+:root[data-ui='ink'] .cbt-chip[data-look='calm'][data-status='not-answered'] { background-color: var(--surface-2); box-shadow: inset 0 -2px 0 var(--err); }
+:root[data-ui='ink'] .cbt-chip[data-look='calm'][data-status='answered'] { background-color: var(--text); color: var(--bg); }
+:root[data-ui='ink'] .cbt-chip[data-look='calm'][data-status='marked-for-review'] { border-radius: var(--r-full); background: none; box-shadow: inset 0 0 0 1.5px var(--text); }
+:root[data-ui='ink'] .cbt-chip[data-look='calm'][data-status='answered-marked'] { border-radius: var(--r-full); background-color: var(--text); color: var(--bg); }
+:root[data-ui='ink'] .cbt-chip[data-look='calm'] .cbt-chip-tick { background-color: var(--ok); box-shadow: 0 0 0 2px var(--bg); }
+
+/* Classic: the real GATE CBT's colours (classic.ts) and today's shapes. */
+:root[data-ui='ink'] .cbt-chip[data-look='classic'] { border-radius: var(--r-xs); }
+:root[data-ui='ink'] .cbt-chip[data-look='classic'][data-status='not-visited'] { background-color: #e6e7ea; color: #151922; box-shadow: inset 0 0 0 1px #82858a; }
+:root[data-ui='ink'] .cbt-chip[data-look='classic'][data-status='not-answered'] { background-color: #c23a26; color: #fff; clip-path: polygon(50% 0, 100% 32%, 100% 100%, 0 100%, 0 32%); border-radius: 0; }
+:root[data-ui='ink'] .cbt-chip[data-look='classic'][data-status='answered'] { background-color: #2b7a3a; color: #fff; clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%); border-radius: 0; }
+:root[data-ui='ink'] .cbt-chip[data-look='classic'][data-status='marked-for-review'] { background-color: #6b3fa0; color: #fff; border-radius: var(--r-full); }
+:root[data-ui='ink'] .cbt-chip[data-look='classic'][data-status='answered-marked'] { background-color: #6b3fa0; color: #fff; border-radius: var(--r-full); }
+:root[data-ui='ink'] .cbt-chip[data-look='classic'] .cbt-chip-tick { background-color: #2b7a3a; box-shadow: 0 0 0 2px #fff; }
+
+/* "You are here": the stop under the current chip (D3). */
+:root[data-ui='ink'] [data-cbt] .cbt-cur { inline-size: 6px; block-size: 6px; margin-block-start: 3px; border-radius: var(--r-full); background-color: transparent; }
+:root[data-ui='ink'] [data-cbt] .cbt-cur[data-on] { background-color: var(--stop); }
+
+/* Submit is a secondary: Save & next is the one primary on the screen. */
+:root[data-ui='ink'] [data-cbt] .cbt-submit {
+  border: var(--hair-w) solid var(--edge); background: none; background-image: none; box-shadow: none; color: var(--text);
+}
+:root[data-ui='ink'] [data-cbt] .cbt-submit:hover { background-color: var(--surface-2); }
+
+/* The look choice on the instructions screen. */
+:root[data-ui='ink'] .cbt-looks { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; }
+:root[data-ui='ink'] .cbt-looks legend { margin-block-end: var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .cbt-look { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-sm); background-color: var(--surface-2); cursor: pointer; }
+:root[data-ui='ink'] .cbt-look:has(input:checked) { box-shadow: inset 0 0 0 2px var(--link); }
+:root[data-ui='ink'] .cbt-look input { accent-color: var(--link); }
+:root[data-ui='ink'] .cbt-look > span:first-of-type { display: grid; flex: 1; }
+:root[data-ui='ink'] .cbt-look-name { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .cbt-look-hint { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .cbt-look-chips { display: flex; gap: var(--s2); }
+:root[data-ui='ink'] .cbt-look-chips .cbt-chip { inline-size: 28px; block-size: 28px; }
+@media (max-width: 639.98px) { :root[data-ui='ink'] .cbt-look-chips { display: none; } }

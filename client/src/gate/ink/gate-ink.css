@@ -1,0 +1,79 @@
+/*
+  The GATE frame under Nexora Ink (docs/redesign/04-practice-gate.md §3.0).
+  Everything is scoped to :root[data-ui='ink']; today's look never sees it.
+  The nav reuses the page header's tab classes (.ph-tabs, .ph-tab) so GATE's
+  sections look exactly like every other page's views.
+*/
+
+:root[data-ui='ink'] .gfi { display: block; }
+
+/* Section row: paper menu left, countdown right; 48px; no primary here. */
+:root[data-ui='ink'] .gfi-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+  block-size: 48px;
+}
+:root[data-ui='ink'] .gfi-paper,
+:root[data-ui='ink'] .gfi-count {
+  display: inline-flex; align-items: center; gap: var(--s1);
+  min-block-size: 40px; padding-inline: var(--s2); margin-inline: calc(-1 * var(--s2));
+  border: 1px solid transparent; border-radius: var(--r-sm); background: none;
+  color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); cursor: pointer;
+}
+:root[data-ui='ink'] .gfi-count { color: var(--text-2); font-weight: var(--w-ui); font-size: var(--t-sm); white-space: nowrap; }
+:root[data-ui='ink'] .gfi-paper:hover,
+:root[data-ui='ink'] .gfi-count:hover { background-color: var(--surface-2); color: var(--text); }
+:root[data-ui='ink'] .gfi-paper:focus-visible,
+:root[data-ui='ink'] .gfi-count:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .gfi-count-skel { display: inline-block; inline-size: 160px; block-size: 16px; border-radius: var(--r-xs); background-color: var(--surface-2); }
+
+/* The nav: the page header's tabs, flush under the section row. */
+:root[data-ui='ink'] .gfi-nav { margin-block-start: 0; }
+:root[data-ui='ink'] .gfi-count-in { color: var(--text-3); }
+:root[data-ui='ink'] .ph-tab[aria-current='page'] .gfi-count-in { color: var(--text-2); }
+
+/* The exam card and the paper menu. */
+:root[data-ui='ink'] .gfi-card { inline-size: min(340px, calc(100vw - 32px)); display: grid; gap: var(--s2); }
+:root[data-ui='ink'] .gfi-card-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .gfi-card-line { margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .gfi-card-fact,
+:root[data-ui='ink'] .gfi-card-note { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .gfi-card-note { color: var(--text-3); }
+:root[data-ui='ink'] .gfi-card-err,
+:root[data-ui='ink'] .gfi-menu-err { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .gfi-menu-err { padding: var(--s2); max-inline-size: 280px; }
+:root[data-ui='ink'] .gfi-card-sessions { display: flex; flex-wrap: wrap; gap: var(--s1); }
+:root[data-ui='ink'] .gfi-card-links { display: grid; gap: var(--s1); padding-block-start: var(--s2); box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
+:root[data-ui='ink'] .gfi-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .gfi-menu { min-inline-size: 280px; }
+:root[data-ui='ink'] .gfi-menu-item { align-items: flex-start; padding-block: var(--s2); }
+:root[data-ui='ink'] .gfi-menu-sub { color: var(--text-2); font-size: var(--t-cap); }
+
+/* Phone: the page's primary moves to a sticky bar above the tab bar, and the page leaves room for it. */
+:root[data-ui='ink'] .gfi-actionbar { display: none; }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .gfi-row { block-size: 44px; }
+  :root[data-ui='ink'] .gfi[data-action-bar] { padding-block-end: calc(48px + var(--s4)); }
+  :root[data-ui='ink'] .gfi-actionbar {
+    position: fixed; z-index: var(--z-sticky); inset-inline: 0;
+    inset-block-end: calc(var(--tabbar) + env(safe-area-inset-bottom));
+    display: flex; align-items: center; block-size: 48px; padding-inline: var(--s4);
+    background-color: var(--bg); box-shadow: inset 0 var(--hair-w) 0 var(--hair);
+  }
+  :root[data-ui='ink'] .gfi-actionbar > * { flex: 1; }
+  :root[data-ui='ink'] .gfi-actionbar :is(a, button) { inline-size: 100%; }
+}
+
+/* GATE pages are inner pages: the title is h2 size (04 §1.14), with room under the nav. */
+:root[data-ui='ink'] .gfi.gfi > .ph:first-of-type { margin-block-start: var(--s6); }
+:root[data-ui='ink'] .gfi .ph-title { font-size: var(--t-h2); line-height: var(--lh-h2); }
+
+/* Phone: the nav scrolls inside itself; a hairline at its right edge says there is more
+   (the plan's fade mask would be a gradient, which the banned list forbids: 04 §1.14). */
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .gfi-nav-wrap { position: relative; }
+  :root[data-ui='ink'] .gfi-nav-wrap::after {
+    content: ''; position: absolute; inset-block: 8px 8px; inset-inline-end: 0; inline-size: var(--hair-w);
+    background-color: var(--edge); pointer-events: none;
+  }
+  :root[data-ui='ink'] .gfi-nav { padding-inline-end: var(--s4); }
+}
