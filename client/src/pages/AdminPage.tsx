@@ -23,6 +23,7 @@ import { AiSection } from '@/components/admin/AiSection'
 import { LiveSection } from '@/components/admin/LiveSection'
 import { VoiceSttSection } from '@/components/admin/VoiceSttSection'
 import { RunnersSection } from '@/components/admin/RunnersSection'
+import { RunnersInk } from '@/components/admin/console/ink/RunnersInk'
 import { EmailPanel } from '@/components/admin/EmailPanel'
 import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
 import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
@@ -182,7 +183,7 @@ export default function AdminPage() {
       {current?.id === 'ai' && <AiSection />}
       {current?.id === 'voice' && (ink ? <VoiceInk /> : <VoiceSttSection />)}
       {current?.id === 'live' && <LiveSection />}
-      {current?.id === 'runners' && <RunnersSection />}
+      {current?.id === 'runners' && (ink ? <RunnersInk /> : <RunnersSection />)}
       {current?.id === 'sources' && <SourcesSection />}
       {current?.id === 'authored' && <AuthoredSection />}
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
