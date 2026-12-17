@@ -8,7 +8,7 @@
 */
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { BookOpen, CalendarCheck, Flame } from 'lucide-react'
+import { BookOpen, CalendarCheck, Flame } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
 import { BackButton, LoadingBlock } from '@/components/ui'
 import { useAuth } from '@/context/AuthContext'

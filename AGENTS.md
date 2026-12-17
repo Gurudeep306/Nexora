@@ -136,6 +136,12 @@ from a range, since test files run in parallel and a clash fails the run.
   Until then the rules below still hold for the old look; where they
   disagree with `00-decisions.md`, the Ink plan wins for everything built
   under the switch.
+  The performance budget (`07-build-order.md` §4) is checked by
+  `scripts/redesign/budget.mjs`: `npm run ink:budget` (first-load chunks
+  against `scripts/redesign/budget-baseline.json`, in CI) and `npm run
+  ink:vitals` (LCP, CLS and INP on the phone profile, switch off and on);
+  results in `docs/redesign/perf-budget.md`. No font preload: measured, it
+  delayed LCP.
 
 - **The calm look (owner's choice, 2026-12) is the bar for every page.**
   Read `docs/ui/benchmark.md` (the quality bar and the gates) and
