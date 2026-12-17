@@ -3,7 +3,9 @@
 const express = require("express");
 const rateLimit = require("express-rate-limit");
 const { logError } = require("../http-error");
-const { askGuru, planGuru, localAllowed } = require("../voice/guru");
+const { askGuru, planGuru, localAllowed, rungTitle } = require("../voice/guru");
+const hints = require("../voice/hints");
+const { citesForGate } = require("../voice/cites");
 const { approachToPseudo } = require("../voice/pseudo");
 const { buildCode } = require("../voice/build");
 const { makeBoard } = require("../voice/board");
@@ -25,10 +27,52 @@ function createVoiceRouter({ getSessionUser, requireAuthenticatedUser }) {
 
   explain.ensureTables(db).catch((e) => logError("voice.explain.tables", e));
 
+  /** A hint strip's target, checked against the real question banks. */
+  const targetOf = (t) =>
+    hints.cleanTarget(t, {
+      // eslint-disable-next-line global-require
+      gateExists: (id) => !!require("./gate").findGateQuestion(id),
+      // eslint-disable-next-line global-require
+      learnExists: (id) => !!require("./learn").findProblem(id),
+    });
+  /** Lesson sections that teach the target (only NexoraGuru's own lessons). */
+  const citesFor = (target) => {
+    if (target?.kind !== "gate") return [];
+    try {
+      // eslint-disable-next-line global-require
+      return citesForGate(require("./gate-notes").loadGateNotes(), target.id);
+    } catch (e) {
+      logError("voice.guru.cites", e);
+      return [];
+    }
+  };
+
+  // The hints already given today on one question or problem, so the strip
+  // under it comes back after a reload (docs/redesign/05-social-live-ai.md §31).
+  router.get("/api/voice/guru/ladder", requireAuthenticatedUser, async (req, res) => {
+    const target = targetOf({ kind: req.query.kind, id: req.query.id });
+    if (!target) return res.status(404).json({ ok: false, error: "Unknown question or problem" });
+    try {
+      const rungs = await hints.rungsToday(db, req.sessionUser?.username || "", target.item);
+      res.json({ ok: true, kind: target.kind, id: target.id, day: hints.istDay(), max: 6, rungs });
+    } catch (e) {
+      logError("voice.guru.ladder", e);
+      res.status(500).json({ ok: false, error: "Couldn't load your hints — try again." });
+    }
+  });
+
   router.post("/api/voice/guru", requireAuthenticatedUser, limiter, async (req, res) => {
-    const { text, page, hintsGiven, lang, teacher, teacherName, talk, history } = req.body || {};
+    const { text, hintsGiven, lang, teacher, teacherName, talk, history } = req.body || {};
     const username = req.sessionUser?.username || "";
-    const problemId = page && typeof page === "object" ? page.problemId : null;
+    // Hint mode (the "Stuck?" strip): { mode: 'hint', target: { kind, id } }, text optional ("next rung").
+    const hintMode = req.body?.mode === "hint";
+    const target = hintMode ? targetOf(req.body?.target) : null;
+    if (hintMode && !target) return res.status(404).json({ ok: false, error: "Unknown question or problem" });
+    const rawPage = req.body?.page && typeof req.body.page === "object" && !Array.isArray(req.body.page) ? req.body.page : {};
+    // The target decides what Guru looks at; the client's page only adds where it is (a test console, for example).
+    const where = target ? Object.fromEntries(["path", "examActive", "examReview", "visibleText", "gateQuestionText"].filter((k) => rawPage[k] !== undefined).map((k) => [k, rawPage[k]])) : null;
+    const page = target ? { ...where, ...target.page, ...(target.kind === "gate" && typeof where.path === "string" ? { path: where.path } : {}) } : rawPage;
+    const problemId = page.problemId ?? null;
     // Explain-back is a viva: no hints until it ends.
     if (problemId && explain.explaining(username, problemId)) {
       return res.json({ ok: true, say: lang === "hi-IN" ? "अभी Explain-back चल रहा है — अपने शब्दों में समझाओ, हिंट बाद में।" : "Explain-back is on — tell it in your own words. Hints after.", step: 0, source: "rule" });
@@ -36,12 +80,15 @@ function createVoiceRouter({ getSessionUser, requireAuthenticatedUser }) {
     try {
       // A teacher on screen remembers the student between sessions (src/voice/memory.js; study facts only go to the AI).
       const mem = teacher ? await memory.recall(username).catch(() => null) : null;
+      const given = hintMode ? await hints.rungsToday(db, username, target.item) : null;
       const out = await askGuru({
         memory: memory.promptFacts(mem),
         user: req.sessionUser,
-        page: page && typeof page === "object" && !Array.isArray(page) ? page : {},
-        text,
-        hintsGiven: Math.max(0, Math.min(10, Number(hintsGiven) || 0)),
+        page,
+        text: hintMode && !String(text || "").trim() ? "next hint" : text,
+        // In hint mode the server counts the rungs given today; the browser's count is not needed.
+        hintsGiven: hintMode ? given.length : Math.max(0, Math.min(10, Number(hintsGiven) || 0)),
+        hintMode,
         lang: lang === "hi-IN" ? "hi-IN" : "en-IN",
         // Conversation mode with the virtual teacher: who is speaking, and what was said before.
         teacher: typeof teacher === "string" ? teacher.slice(0, 20) : "",
@@ -52,6 +99,12 @@ function createVoiceRouter({ getSessionUser, requireAuthenticatedUser }) {
       // Any help on a problem makes a later explain-back of it "aided" for a day.
       if (problemId && out.source !== "rule" && out.source !== "none") explain.logHint(db, username, problemId).catch(() => {});
       if (teacher) memory.remember(username, { heard: text, page }).catch(() => {});
+      if (hintMode) {
+        const rung = hints.isRung(out) ? { ...out, title: rungTitle(out.step), cites: citesFor(target) } : null;
+        if (rung) await hints.saveRung(db, username, target.item, rung);
+        const rungs = given.filter((r) => !rung || r.step !== rung.step).length + (rung ? 1 : 0);
+        return res.json({ ok: true, ...out, title: rung?.title ?? null, cites: rung?.cites ?? [], rungs });
+      }
       res.json({ ok: true, ...out });
     } catch (e) {
       if (e?.name === "AiError") return res.status(e.status || 502).json({ ok: false, error: e.message });
