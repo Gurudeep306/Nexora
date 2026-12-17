@@ -28,12 +28,13 @@ import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/sc/button'
 import type { Translator } from '@/engineering/i18n/t'
 import { BROWSER_VERSION, type BrowserAction } from '@/engineering/engines/browser/core/browser'
+import { MACHINE_VERSION } from '@/engineering/engines/machine/core/engine'
 import { ServerRole } from '@/engineering/roles/ServerRole'
 import { deviceError, reportDeviceError, VIEWS_VERSION } from '@/engineering/rig/report'
 import { Stage, type StageApi } from '@/engineering/views/Stage'
 import type { StoryRun } from '@/engineering/views/time/story'
 import type { LessonBundle } from '@/engineering/lesson/content'
-import { beforeAnswer, openingStep, sceneKnobs, sceneLabel, sceneRecord, variedRecord, worldRecords, type Player, type SceneDef } from '@/engineering/lesson/scene'
+import { beforeAnswer, openingStep, knobRecord, sceneKnobs, sceneLabel, sceneRecord, variedRecord, worldRecords, type Player, type SceneDef } from '@/engineering/lesson/scene'
 import { KnobLab } from '@/engineering/views/knobs/KnobLab'
 import { TwoWorlds } from '@/engineering/views/time/TwoWorlds'
 import { exchangesOf, wireText } from '@/engineering/views/message/message'
@@ -94,7 +95,8 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
       .then((): Promise<{ run: StoryRun; second?: StoryRun }> => {
         // a knob scene opens on the actions of its knobs' defaults
         const opening = variedRecord(sceneRecord(bundle, scene), scene)
-        const full = more.length ? { ...opening, actions: [...opening.actions, ...more] } : opening
+        // the learner's own moves (Be the system, Send your own) only extend a browser story
+        const full = more.length && opening.engine === 'browser' ? { ...opening, actions: [...opening.actions, ...more] } : opening
         // two worlds: world B plays beside it once the moment in question is answered
         if (scene.worlds && !waiting) return Promise.all([play(full), play(worldRecords(bundle, scene)[1])]).then(([run, second]) => ({ run, second }))
         return play(waiting ? beforeAnswer(full, scene) : full).then((run) => ({ run, second: undefined }))
@@ -104,7 +106,7 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
         (e) => {
           // Shown in the console too, so the lesson runner and a developer see it (the learner sees "couldn't run").
           console.error('Engineering: a step could not run', e)
-          reportDeviceError(deviceError(e, { lesson: lessonId, step: stepId, engine: 'browser', version: BROWSER_VERSION }))
+          reportDeviceError(deviceError(e, { lesson: lessonId, step: stepId, engine: scene.machine ? 'machine' : 'browser', version: scene.machine ? MACHINE_VERSION : BROWSER_VERSION }))
           if (live) setState({ key, run: null, failed: true })
         },
       )
@@ -124,6 +126,7 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
     )
   const run = ready.run
   const host = scene.host ?? 'shop.example'
+  const knobBase = knobRecord(bundle, scene)
   // the scene's own first request, as the browser sent it, with a typed line break per line
   const first = scene.compose ? exchangesOf(run.events, run.steps, run.steps.length - 1)[0]?.request : undefined
   const initial = first ? wireText(first).replace(/\r\n/g, '\n') : `GET / HTTP/1.1\nHost: ${host}\n\n`
@@ -140,9 +143,9 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
           lang={lang}
           label={label}
         />
-      ) : scene.knobs?.length && scene.vary && !waiting ? (
+      ) : knobBase && !waiting ? (
         <KnobLab
-          record={variedRecord(sceneRecord(bundle, scene), scene)}
+          record={knobBase}
           first={run}
           knobs={sceneKnobs(bundle, sceneName, scene)}
           run={(record) => play(variedRecord(record, scene))}
@@ -158,7 +161,8 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
         events={run.events}
         steps={run.steps}
         views={scene.views}
-        provenance="Live"
+        // the toy machine is a model, and says so (ENGINES.md §11)
+        provenance={scene.machine ? 'Model' : 'Live'}
         lang={lang}
         files={run.files}
         initialStep={openingStep(run, scene, !waiting)}

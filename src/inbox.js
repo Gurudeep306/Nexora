@@ -24,6 +24,7 @@ const PRIORITY = new Set([
   "room_invite",
   "invite_solve",
   "invite_solved",
+  "reminder",
 ]);
 const VIEWS = new Set(["priority", "all", "snoozed", "cleared"]);
 

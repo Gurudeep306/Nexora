@@ -749,3 +749,11 @@ the same one the machine shows. It is a model and says so (`BLUEPRINT.md`
 rule 3): it teaches what a processor and memory do, not any real processor's
 instruction set. Tests: every instruction, wrap-around, an endless loop
 stopped after a step limit, and identical events in every browser.
+
+**As built (P42):** an instruction is a number, 16 × what to do + which
+cell (`ifzero` is "jump if zero"; a cell from 128 up holds no instruction and
+stops the machine there), so a program and its numbers share the same
+memory. Besides stepping and running, the learner can put a number in a cell
+(past 255 it wraps, `machine.set`) and write text into the cells as UTF-8
+bytes (`machine.encode`, for 15-02), which the Bytes view draws. Files and
+events: `client/src/engineering/engines/machine/README.md`.

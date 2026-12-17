@@ -18,6 +18,8 @@ import type { EngineEvent, RunRecord, SiteHandler } from '../../contracts.ts'
 import type { SandboxApp, SandboxOptions } from '../../engines/sandbox/engine.ts'
 import { nexoraBrowser, BROWSER_VERSION, type Asking, type BrowserAction } from '../../engines/browser/core/browser.ts'
 import { merger, stepsByAction } from '../merge.ts'
+import { machineEngine, MACHINE_VERSION, type MachineAction } from '../../engines/machine/core/engine.ts'
+import { assemble } from '../../engines/machine/core/machine.ts'
 import type { StepRange } from '../run.ts'
 
 /** One step of a story: a browser action, or several started together. */
@@ -48,6 +50,36 @@ export interface StoryRecord extends RunRecord {
   actions: StoryAction[]
 }
 
+/**
+ * A story on the toy machine (Module 15, P42): no browser and no server, only
+ * the machine's 16 cells and the learner's steps. The cells may be written as
+ * a person reads them ('add 14') or as numbers.
+ */
+export interface MachineStoryRecord extends RunRecord {
+  engine: 'machine'
+  inputs: { cells: (number | string)[] }
+  actions: MachineAction[]
+}
+
+/** Either kind of story a lesson scene plays. */
+export type SceneStory = StoryRecord | MachineStoryRecord
+
+export function machineStory(cells: (number | string)[], actions: MachineAction[], knobs: RunRecord['knobs'] = {}): MachineStoryRecord {
+  return { engine: 'machine', engineVersion: MACHINE_VERSION, seed: 1, inputs: { cells: [...cells] }, knobs, actions: [...actions] }
+}
+
+/** The machine's cells as numbers ('add 14' → 62). */
+export const machineCells = (cells: readonly (number | string)[]): number[] => cells.map((c) => (typeof c === 'number' ? c : assemble([c])[0]))
+
+/** Plays a machine story: one story step per action, the machine's start being step 1. */
+export async function playMachine(record: MachineStoryRecord): Promise<StoryRun> {
+  const engine = machineEngine()
+  await engine.start({ ...record, inputs: { cells: machineCells(record.inputs.cells) } })
+  const events = [...engine.events()]
+  engine.stop()
+  return { files: {}, steps: stepsByAction(events), events }
+}
+
 export interface StoryDeps {
   sandbox(options: SandboxOptions): Promise<SandboxApp>
   /** other sites the story reaches (a test fake, another origin) */
@@ -73,12 +105,13 @@ export function withKnobs(record: StoryRecord, knobs: RunRecord['knobs']): Story
 }
 
 /** The same record cut after its first `n` actions (what the scrubber's "run to n" means). */
-export function firstActions(record: StoryRecord, n: number): StoryRecord {
+export function firstActions<R extends SceneStory>(record: R, n: number): R {
   return { ...record, actions: record.actions.slice(0, Math.max(0, n)) }
 }
 
 /** Play a story: start both engines from the record and play its actions in order. */
-export async function playStory(record: StoryRecord, deps: StoryDeps): Promise<StoryRun> {
+export async function playStory(record: SceneStory, deps: StoryDeps): Promise<StoryRun> {
+  if (record.engine === 'machine') return playMachine(record)
   const { files, entry, host, played } = record.inputs
   // A played host has no app: the learner answers (Be the system).
   const app = played ? null : await deps.sandbox({ files, entry, seed: record.seed })

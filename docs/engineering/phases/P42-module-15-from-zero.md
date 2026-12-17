@@ -1,6 +1,6 @@
 # P42 — Module 15: start from zero
 
-**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p42-module-15-<timestamp>`.
+**Status:** in progress. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p42-module-15-<timestamp>`.
 **Pull request title:** `Engineering P42: Module 15: start from zero`.
 
 ## Goal
@@ -37,7 +37,7 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 - `client/src/engineering/views/MachineView.tsx`, `views/BytesView.tsx`
 - `content/engineering/15-from-zero/` (one folder per lesson, `LESSON-SPEC.md` §3)
 - `docs/engineering/modules/15.md` (the module outline)
-- `tests/engineering/machine.test.js`
+- `tests/engineering-machine.test.js`, `tests/engineering-machine-view.test.js`
 
 ## Steps
 
@@ -59,6 +59,17 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 - Lessons 15-01 to 15-08, the placement check, the module check and the detective case are published, each through every gate.
 - A learner who has never programmed can finish the module without outside help (checked in the usability test with at least five such learners, `PRESENTATION.md` §6).
 - The status table in `phases/README.md` says done, with the pull request links.
+
+## Where it stands
+
+- **Step 2 (built):** the toy machine (`engines/machine/`, README there), the
+  Machine and Bytes views (`views/machine/`, `views/bytes/`, gallery
+  `?section=machine`), and machine scenes in the lesson player (`machine` in
+  `scenes.ts`, labelled Model). Step 1's new screens are these two views,
+  shipped for the owner's review after the fact (`HANDOFF.md` §1.2,
+  `OWNER-REVIEW.md`).
+- **Step 3:** the module outline, `modules/15.md`.
+- **Next:** lessons 15-01 to 15-08, one pull request each.
 
 ## Out of scope
 

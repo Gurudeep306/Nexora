@@ -107,6 +107,15 @@ export const KINDS: Record<string, KindSpec> = {
   'tls.hello': { engine: 'wire', data: { serverName: 'string?', versions: 'array', cipherSuites: 'array', groups: 'array', keyShares: 'array', alpn: 'array', ech: 'boolean', bytes: 'integer', tlsVersion: 'string?', cipher: 'string?', negotiatedAlpn: 'string?' } },
   'net.timing': { engine: 'wire', data: { url: 'string', from: 'string', protocol: 'string', reused: 'boolean', dns: 'number', connect: 'number', tls: 'number', wait: 'number', download: 'number', total: 'number', bytes: 'integer' } },
 
+  // machine (P42, ENGINES.md §11): the toy machine of Module 15
+  'machine.start': { engine: 'machine', data: { cells: 'array', pc: 'integer', acc: 'integer' } },
+  'machine.step': { engine: 'machine', data: { pc: 'integer', value: 'integer', op: 'string', cell: 'integer', read: 'array', wrote: 'array', acc: 'integer', next: 'integer', wrapped: 'boolean' } },
+  'machine.print': { engine: 'machine', data: { value: 'integer', shown: 'array' } },
+  'machine.halt': { engine: 'machine', data: { reason: 'string', pc: 'integer', count: 'integer' } },
+  'machine.set': { engine: 'machine', data: { cell: 'integer', from: 'integer', to: 'integer', asked: 'integer', wrapped: 'boolean' } },
+  'machine.encode': { engine: 'machine', data: { text: 'string', cell: 'integer', chars: 'array', bytes: 'integer', fit: 'boolean' } },
+  'machine.reset': { engine: 'machine', data: { cells: 'array' } },
+
   // db (P16, ENGINES.md §3): NexoraDB, a teaching database following PostgreSQL
   'db.parse': { engine: 'db', data: { session: 'integer?', statements: 'integer', kinds: 'array' } },
   'db.plan': { engine: 'db', data: { session: 'integer?', shape: 'unknown', text: 'array' } },
