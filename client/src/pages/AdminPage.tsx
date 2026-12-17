@@ -35,6 +35,7 @@ import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/co
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
 import { AiInk } from '@/components/admin/console/ink/AiInk'
+import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
 import type { AdminMe } from '@/components/admin/types'
 
@@ -185,7 +186,7 @@ export default function AdminPage() {
       {current?.id === 'sources' && <SourcesSection />}
       {current?.id === 'authored' && <AuthoredSection />}
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
-      {current?.id === 'moderation' && <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />}
+      {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && <SystemSection me={me} />}
       {current?.id === 'audit' && <AuditSection me={me} />}
       {levelOf('users') !== 'none' && <UserDrawer username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />}
