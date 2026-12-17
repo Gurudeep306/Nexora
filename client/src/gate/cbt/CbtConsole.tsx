@@ -211,20 +211,33 @@ export function CbtConsole({
     return () => clearInterval(t)
   }, [running, timeUp, capped])
 
-  // Keep the attempt across an accidental reload.
+  // Keep the attempt across an accidental reload, and mirror it to the server when there is one.
+  // A steady beat, not a wait after the last change: the clock changes every second, so a
+  // 1.5 s debounce on it never fired and the attempt was never saved while it ran.
+  const latestRef = useRef<Saved | null>(null)
+  latestRef.current = running ? { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex, log: logRef.current } : null
   useEffect(() => {
     if (!running) return
-    const t = setTimeout(() => {
+    let lastKey = ''
+    let lastSentAt = 0
+    const t = setInterval(() => {
+      const s = latestRef.current
+      if (!s) return
       try {
-        const s: Saved = { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex, log: logRef.current }
         localStorage.setItem(storageKey, JSON.stringify(s))
-        mirrorRef.current?.(s)
       } catch {
-        /* ignore */
+        /* storage full or blocked: the server copy (if any) still goes */
+      }
+      // The server gets each change, and the time spent at least every 30 s.
+      const key = JSON.stringify([s.responses, s.statusMap, s.currentIndex, s.log?.length ?? 0])
+      if (key !== lastKey || Date.now() - lastSentAt > 30_000) {
+        lastKey = key
+        lastSentAt = Date.now()
+        mirrorRef.current?.(s)
       }
     }, 1500)
-    return () => clearTimeout(t)
-  }, [running, responses, statusMap, timeRemaining, timeSpent, currentIndex, storageKey])
+    return () => clearInterval(t)
+  }, [running, storageKey])
 
   // Warn before closing the tab mid-exam.
   useEffect(() => {
