@@ -101,7 +101,7 @@ changed only when an item moves between lanes.
 | T2, profile and gamification server and logic | C3 | done: #441, #444, #446 | |
 | T3, Live, video, Guru and voice server and logic | C3 | done: #440, #443, #448, #449, #488; #451 waits for the timing check (status/CI.md) | |
 | Phase 12d–f | C2 | 12d-1 done (#504); 12f 404 and error page done (#501); 12e with C2 | |
-| Phase 12d-2 and the 12f leftovers | C2 → C4 | 12d-2a Appearance and the Look v6 → v7 migration in this pull request; then 12d-2b forms, 12d-2c Editor, 12d-2d Desktop app and `/download`, 12f leftovers | |
+| Phase 12d-2 and the 12f leftovers | C2 → C4 | 12d-2a done (#512); 12d-2b forms in this pull request, 12d-2c Editor, 12d-2d Desktop app and `/download`, 12f leftovers | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 
 ---
@@ -128,6 +128,8 @@ request. Never edit the other lane's files yourself.
 | 2026-12-17 | Engineering session 2 (C3's pages) → shell owner | `/milestones` (phase 10, 04 §4.2) has no place in `components/shell/nav.ts`, so its breadcrumb reads "Page not found". Please add it under You → Progress (title "Milestones"), next to `/achievements`. | |
 | 2026-12-17 | C1 → C2 | Shell 3.11: the Ink alerts toaster is mounted (`components/shell/feedback/Toaster.tsx`, id `ALERTS_TOASTER`, top right). Please port `components/social/MessageAlerts.tsx` into it with `toast.custom` (02 §11: same-chat merging, inline reply, Do not disturb from `ui_shell.dnd` in `components/shell/shellStore.ts`, never code), and point quick chat's `openChat()` (`components/social/chat/quick.ts`) at the shared right panel (`setDevice({ rightPanel: 'chat' })`, 02 §10). Until then Ink restyles the current cards. | |
 | 2026-12-17 | C1 → C3 | Shell 3.13: the mic and its card are restyled under Ink from `styles/ink-shell.css` (`.vc-mic`, `.vc-pill*`), and phones get the mic in the ⌘K sheet (`VoiceButton` mounted there; the top bar has none on phones). The phase machine is untouched. Still yours (02 §18): the 96×32 listening button with 5 level bars from the real input (reuse `live/levels.ts`) and a stop square, "Undo" on reversible results, and the soft on/off tick (owner's yes, OWNER-REVIEW 41, off under Do not disturb: `ui_shell.dnd`). | |
+| 2026-12-17 | C4 → C2 | Settings → Profile shows the account's email read only: there is no route to change it. Please add one (06 E2: the new address and the current password; the old address told, the new one confirmed if email is set up), with a test; C4 adds "Change email…" then. | |
+| 2026-12-17 | C4 → whoever owns Solve (phase 8) | The old Preferences form saved keys that only the retired `public/js/app.js` reads: `default_lang`, `ai_hints`, `time_limit` (as a member's choice), `auto_submit`, `show_xp`, `sound`, `ai_difficulty`, `compact_sidebar`, `cc_handle`. Settings no longer offers switches that do nothing. If Solve should honour default language, auto-submit or inline suggestions again, read the key there and tell C4: the row comes back the same day. Also, `CodeEditor.tsx` reads font size, word wrap and minimap from this device only (it writes them to the account but never reads them back); Settings writes both, so this device is right, but a new device starts at the defaults. | |
 
 ---
 

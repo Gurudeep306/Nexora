@@ -129,14 +129,6 @@
   margin: var(--s2) 0 0;
   color: var(--text-2);
 }
-:root[data-ui='ink'] .st-back {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch);
-  margin-bottom: var(--s2);
-  color: var(--link);
-  text-decoration: none;
-}
 
 /* sections and rows */
 :root[data-ui='ink'] .st-section {
@@ -383,6 +375,93 @@
 :root[data-ui='ink'] .mini-home-h2 { margin-block-start: 16px !important; font-size: 18px; font-weight: 600; }
 :root[data-ui='ink'] .mini-home-row { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; font-size: 15px; box-shadow: 0 1px 0 var(--hair); }
 :root[data-ui='ink'] .mini-home-fact { color: var(--text-3); }
+
+/* the phone's first screen, the list of pages */
+:root[data-ui='ink'] .st-list-title {
+  margin-bottom: var(--s4);
+}
+
+/* forms in the kit (Profile, judges' link sheet) */
+:root[data-ui='ink'] .st-form-ink {
+  display: grid;
+  gap: var(--s4);
+  padding-block: var(--s4);
+}
+:root[data-ui='ink'] .st-form-ink + .st-row {
+  border-top: 1px solid var(--hair);
+}
+:root[data-ui='ink'] .st-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s3);
+}
+:root[data-ui='ink'] .st-form-foot .st-saved {
+  margin: 0 auto 0 0;
+}
+:root[data-ui='ink'] .st-links {
+  display: grid;
+  gap: var(--s2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:root[data-ui='ink'] .st-links legend {
+  margin-bottom: var(--s2);
+  padding: 0;
+}
+:root[data-ui='ink'] .st-link-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) auto;
+  gap: var(--s2);
+  align-items: center;
+}
+:root[data-ui='ink'] .st-link-add {
+  justify-self: start;
+}
+@container st-main (max-width: 520px) {
+  :root[data-ui='ink'] .st-link-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  :root[data-ui='ink'] .st-link-row > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* a judge: name and where it stands on the left, its actions on the right */
+:root[data-ui='ink'] .st-entity .st-row-desc a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 3px;
+}
+:root[data-ui='ink'] .st-entity .st-row-desc a:hover {
+  text-decoration-color: currentColor;
+}
+:root[data-ui='ink'] .st-sheet-body {
+  display: grid;
+  align-content: start;
+  gap: var(--s4);
+}
+:root[data-ui='ink'] .st-verify {
+  display: grid;
+  gap: var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--hair);
+}
+:root[data-ui='ink'] .st-verify p {
+  margin: 0;
+}
+:root[data-ui='ink'] .st-code {
+  justify-self: start;
+  gap: var(--s3);
+}
+:root[data-ui='ink'] .st-code code {
+  font-family: var(--font-code);
+}
 
 /* delete */
 :root[data-ui='ink'] .st-delete {

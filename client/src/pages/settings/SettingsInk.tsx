@@ -8,17 +8,16 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } 
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
-import { PictureCard } from '@/components/account/PictureCard'
-import { ProfileForm } from '@/components/account/ProfileForm'
-import { LinkedAccounts } from '@/components/account/LinkedAccounts'
-import { HandlesForm } from '@/components/account/HandlesForm'
-import { PreferencesForm } from '@/components/account/PreferencesForm'
-import type { LanguageOption, ProfileUser } from '@/components/account/types'
+import type { ProfileUser } from '@/components/account/types'
+import { fetchSubmissionHistory } from '@/components/submissions/fetchHistory'
 import { useAuth } from '@/context/AuthContext'
 import { api, ApiError } from '@/lib/api'
 import { DESKTOP_DOWNLOADS, detectDesktopOs, inDesktopApp } from '@/lib/desktopApp'
 import { Row, RowsSkeleton, Section, SettingsProvider, useSettings } from './kit'
 import { AppearancePage } from './AppearancePage'
+import { ProfilePage } from './ProfilePage'
+import { LearningPage } from './LearningPage'
+import { JudgesPage } from './JudgesPage'
 import { OLD_TABS, PAGE_IDS, SETTINGS_PAGES, searchSettings, type SettingsPageId } from './registry'
 import SecurityPage from './SecurityPage'
 import { NotificationsPage, PrivacyPage } from './ChoicesPages'
@@ -62,61 +61,9 @@ function useProfileUser(): ProfileUser | null {
   }, [user, nowIso])
 }
 
-/** The old forms keep their own look inside a plain wrapper until their own rewrite. */
+/** Voice still shows its old form inside a plain wrapper until 12c rebuilds it (05). */
 function Form({ children }: { children: ReactNode }) {
   return <div className="st-form">{children}</div>
-}
-
-function ProfilePage({ user }: { user: ProfileUser }) {
-  return (
-    <>
-      <Section id="picture" title="Picture" line="Shown beside your name across the site.">
-        <Form>
-          <PictureCard user={user} />
-        </Form>
-      </Section>
-      <Section id="about" title="About you" line="Your name, username, bio and email." action={<Link className="st-btn-link" to={`/u/${encodeURIComponent(user.username)}`}>See your public profile</Link>}>
-        <Form>
-          <ProfileForm user={user} />
-        </Form>
-      </Section>
-    </>
-  )
-}
-
-function LearningPage() {
-  const { settings, reload } = useSettings()
-  if (!settings) return <RowsSkeleton rows={5} />
-  return (
-    <Section id="editor" title="Learning and editor" line="The code editor, your daily goal, sounds and popups.">
-      <Form>
-        <PreferencesForm settings={settings} onSaved={reload} />
-      </Form>
-    </Section>
-  )
-}
-
-function JudgesPage() {
-  const { settings, reload } = useSettings()
-  const [languages, setLanguages] = useState<LanguageOption[]>([])
-  useEffect(() => {
-    api
-      .get<LanguageOption[]>('/api/languages')
-      .then((l) => setLanguages(Array.isArray(l) ? l : []))
-      .catch(() => setLanguages([]))
-  }, [])
-  return (
-    <>
-      <Section id="judges" title="Linked judges" line="Prove a handle is yours and your solves sync here.">
-        <Form>
-          <LinkedAccounts />
-        </Form>
-      </Section>
-      <Section id="handles" title="Handles and languages" line="What the solver uses.">
-        <Form>{settings ? <HandlesForm settings={settings} languages={languages} onSaved={reload} /> : <RowsSkeleton rows={3} />}</Form>
-      </Section>
-    </>
-  )
 }
 
 function DesktopPage() {
@@ -151,8 +98,8 @@ function DataPage() {
     setBusy('export')
     try {
       const q = { query: { username: user?.username || undefined } }
-      const [stats, bookmarks] = await Promise.all([api.get<unknown>('/api/stats', q), api.get<unknown>('/api/bookmarks', q)])
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), username: user?.username, settings, stats, bookmarks }, null, 2)], { type: 'application/json' })
+      const [stats, bookmarks, submissions] = await Promise.all([api.get<unknown>('/api/stats', q), api.get<unknown>('/api/bookmarks', q), fetchSubmissionHistory().catch(() => null)])
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), username: user?.username, settings, stats, bookmarks, submissions }, null, 2)], { type: 'application/json' })
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
@@ -177,7 +124,7 @@ function DataPage() {
   }
   return (
     <Section title="Your data" line="What you have done here is yours.">
-      <Row id="download" label="Download my data" description="Your settings, progress and bookmarks as one file.">
+      <Row id="download" label="Download my data" description="Your settings, progress, bookmarks and submissions as one file.">
         <Button variant="secondary" size="sm" loading={busy === 'export'} onClick={() => void exportData()}>
           Download
         </Button>
@@ -466,14 +413,10 @@ export default function SettingsInk({ page: fixed }: { page?: SettingsPageId } =
   return (
     <SettingsProvider>
       <div className="st" data-page={page ?? 'list'}>
+        {!def && <h1 className="st-title st-list-title">Settings</h1>}
         {(!phone || !page) && <Nav current={page} />}
         {def && (
           <div className="st-main">
-            {phone && (
-              <Link to="/settings" className="st-back">
-                ‹ Settings
-              </Link>
-            )}
             <header className="st-head">
               <h1 className="st-title">{def.title}</h1>
               <p className="st-lead">{def.line}</p>
