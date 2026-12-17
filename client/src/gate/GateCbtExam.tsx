@@ -132,6 +132,7 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
   return (
     <CbtConsole
       key={attempt}
+      kind="paper"
       title={paperLabel(data.paper)}
       questions={data.questions}
       sections={data.sections.map((s) => ({ ...s, title: s.id === 'ga' ? 'General Aptitude' : s.title }))}
