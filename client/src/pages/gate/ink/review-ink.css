@@ -1,0 +1,36 @@
+/* Review under Nexora Ink (04 §3.7). */
+:root[data-ui='ink'] .rvi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); max-inline-size: 720px; padding-block-end: var(--s9); }
+:root[data-ui='ink'] .rvi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rvi-link { color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: inherit; }
+:root[data-ui='ink'] .rvi-link[aria-pressed='true'] { color: var(--text); font-weight: var(--w-label); text-decoration: none; }
+:root[data-ui='ink'] .rvi-link + .rvi-link { margin-inline-start: var(--s3); }
+:root[data-ui='ink'] .rvi-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] :is(.rvi-empty, .rvi-done) { display: grid; justify-items: start; gap: var(--s3); }
+:root[data-ui='ink'] :is(.rvi-empty, .rvi-done) p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rvi-bar { fill: color-mix(in oklab, var(--text-3) 60%, transparent); }
+:root[data-ui='ink'] .rvi-bar-now { fill: var(--link); }
+:root[data-ui='ink'] .rvi-facts { display: grid; gap: var(--s3); margin: 0; }
+:root[data-ui='ink'] .rvi-facts > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s3); }
+:root[data-ui='ink'] .rvi-facts dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rvi-facts dd { margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rvi-settings { display: grid; gap: var(--s5); inline-size: min(320px, calc(100vw - 2 * var(--s4))); }
+:root[data-ui='ink'] .rvi-field { display: grid; gap: var(--s2); }
+:root[data-ui='ink'] .rvi-label { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rvi-value { margin-inline-start: var(--s2); color: var(--text-2); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .rvi-warn { margin: 0; color: var(--warn); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+/* The session. */
+:root[data-ui='ink'] .rvi-session { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); max-inline-size: 760px; margin-block-start: var(--s5); padding-block-end: var(--s9); }
+:root[data-ui='ink'] .rvi-top { display: flex; align-items: center; justify-content: space-between; min-block-size: 40px; }
+:root[data-ui='ink'] .rvi-back { color: var(--text-2); text-decoration: none; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rvi-back:hover { color: var(--text); }
+:root[data-ui='ink'] .rvi-pos { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rvi-line { block-size: 1.5px; background-color: var(--hair); overflow: hidden; }
+:root[data-ui='ink'] .rvi-line > span { display: block; block-size: 100%; background-color: var(--text); transform-origin: left; transition: transform var(--d-hover, 150ms) var(--ease-enter, ease-out); }
+:root[data-ui='ink'] .rvi-last { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rvi-grades { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: var(--s3); }
+:root[data-ui='ink'] .rvi-grades[data-n='1'] { --n: 1; }
+:root[data-ui='ink'] .rvi-grades[data-n='4'] { --n: 4; }
+:root[data-ui='ink'] .rvi-grade { display: grid; place-content: center; gap: 2px; block-size: 56px; text-align: center; }
+:root[data-ui='ink'] .rvi-when { font-size: var(--t-cap, 0.75rem); font-weight: var(--w-ui); opacity: 0.8; }
+@media (max-width: 767.98px) { :root[data-ui='ink'] .rvi-grades[data-n='4'] { --n: 2; } }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .rvi-line > span { transition: none; } }

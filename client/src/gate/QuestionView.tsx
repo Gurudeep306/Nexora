@@ -89,6 +89,7 @@ export function QuestionView({
   onAttempt,
   onRated,
   onNext,
+  gradeLater = false,
 }: {
   q: GateQuestion
   subjectName?: string
@@ -114,6 +115,8 @@ export function QuestionView({
   onRated?: (c: 1 | 2 | 3) => void
   /** Enter after answering moves on (review / daily flows). */
   onNext?: () => void
+  /** The page grades recall itself (Ink review, 04 §3.7): hide the confidence row and hold a right answer until setGrade. */
+  gradeLater?: boolean
 }) {
   const review = initialPick !== undefined
   const [showSolution, setShowSolution] = useState(initialShowSolution)
@@ -169,20 +172,21 @@ export function QuestionView({
     const timeMs = Math.round(timer.read())
     setMyTime(timeMs)
     setOutcome(o)
-    recordAttempt({ questionId: q.id, response: response ?? null, timeMs, mode, outcome: o, ...extra }, { hold: o === 'correct' })
+    recordAttempt({ questionId: q.id, response: response ?? null, timeMs, mode, outcome: o, ...extra }, { hold: o === 'correct', holdMs: gradeLater ? 10 * 60_000 : undefined })
     onAttempt?.({ questionId: q.id, outcome: o, timeMs })
     // A teacher on screen reacts to the grade; never in a test.
     if (mode !== 'test' && (o === 'correct' || o === 'wrong' || o === 'partial')) teacherReact(o === 'wrong' ? 'incorrect' : o)
   }
 
   // Leaving the question: send a held attempt; an ungraded self-check counts as seen.
-  const pending = useRef({ selfOpen: false, recorded: false, mode })
+  const pending = useRef({ selfOpen: false, recorded: false, mode, gradeLater })
   useEffect(() => {
-    pending.current = { selfOpen: hasChecked && selfCheck && !review, recorded: outcome !== null, mode }
+    pending.current = { selfOpen: hasChecked && selfCheck && !review, recorded: outcome !== null, mode, gradeLater }
   })
   useEffect(
     () => () => {
-      releaseAttempt(q.id)
+      // With gradeLater the page sends the held answer with its grade (setGrade), so undo can still change it.
+      if (!pending.current.gradeLater) releaseAttempt(q.id)
       const p = pending.current
       if (p.selfOpen && !p.recorded) recordAttempt({ questionId: q.id, response: null, timeMs: 0, mode: p.mode, outcome: 'revealed', revealed: true })
     },
@@ -239,7 +243,7 @@ export function QuestionView({
       const t = e.target as HTMLElement | null
       if (t && (t.closest('input, textarea, select, [contenteditable="true"]') || t.closest('[role="dialog"]'))) return
       const k = e.key
-      if (outcome === 'correct' && /^[1-3]$/.test(k)) {
+      if (outcome === 'correct' && /^[1-3]$/.test(k) && !gradeLater) {
         e.preventDefault()
         rate(Number(k) as 1 | 2 | 3)
         return
@@ -261,7 +265,7 @@ export function QuestionView({
       } else if ((k === 'n' || k === 'N') && insights) {
         e.preventDefault()
         note.current?.focus()
-      } else if ((k === 'c' || k === 'C') && outcome === 'correct') {
+      } else if ((k === 'c' || k === 'C') && outcome === 'correct' && !gradeLater) {
         e.preventDefault()
         rate(conf === null ? 2 : (((conf % 3) + 1) as 1 | 2 | 3))
       }
@@ -271,7 +275,7 @@ export function QuestionView({
   })
 
   const negative = q.type === 'MCQ' && q.marks ? `−${(q.marks / 3).toFixed(2)}` : '0'
-  const showTimer = !review && !compact
+  const showTimer = !review && !compact && !gradeLater
   const clock = fmtClock(answered && myTime != null ? myTime / 1000 : timer.seconds)
   const keyText = formatKey(q)
   const practiceHref = `/gate/practice?subject=${encodeURIComponent(q.subject)}`
@@ -432,7 +436,7 @@ export function QuestionView({
         )}
 
         {/* Confidence (feeds spaced repetition) */}
-        {outcome === 'correct' && !review && (
+        {outcome === 'correct' && !review && !gradeLater && (
           <div className="ed-ui-sm ed-ink-2 flex flex-wrap items-center gap-x-5 gap-y-2" role="group" aria-label="How sure were you?">
             <span>How sure were you?</span>
             {CONFIDENCE.map(({ c, label, hint }) => {
