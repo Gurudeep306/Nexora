@@ -1,13 +1,15 @@
 /*
-  Nexora Engineering on the site (BLUEPRINT.md §5): /engineering and
-  /engineering/<id>-<slug>. A published lesson opens in the reader
-  (LessonPlayer); the hub and module pages say "coming soon" until
-  Release 1 (RELEASES.md) is published. A lesson marked `draft` opens for staff only,
+  Nexora Engineering on the site (BLUEPRINT.md §5): /engineering (the hub),
+  /engineering/<nn>-<slug> (a module), /engineering/interview,
+  /engineering/labs and /engineering/<id>-<slug> (a lesson). A published
+  lesson opens in the reader (LessonPlayer). The hub and the pages around
+  the lessons (phase P30, hub/) open to staff now and to everyone at
+  Release 1 (release.ts); until then everyone else sees "coming soon". A lesson marked `draft` opens for staff only,
   so the owner can try it on the site before approving it. Signed-in members keep their learning on their
   account unless they choose this device (RISKS.md R15); a visitor who is not
   signed in keeps it on this device.
 */
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { PageHeader } from '@/components/ui'
 import { Button } from '@/components/sc/button'
@@ -18,6 +20,13 @@ import { LessonPlayer } from './player/LessonPlayer'
 import { course } from './player/courseContent'
 import { browserStorage, deviceStore, keepsOnDevice, serverStore, setKeepOnDevice } from './player/store'
 import { engineeringHref } from './href'
+import { HUB_OPEN } from './release'
+import { moduleOf, PLAN } from './hub/curriculum'
+
+const HubPage = lazy(() => import('./hub/HubPage'))
+const ModulePage = lazy(() => import('./hub/ModulePage'))
+const InterviewPage = lazy(() => import('./hub/InterviewPage'))
+const LabsPage = lazy(() => import('./hub/LabsPage'))
 
 const LANG = 'en'
 
@@ -44,10 +53,15 @@ export default function EngineeringPage() {
   const signedIn = !!user
   const store = useMemo(() => (signedIn && !onDevice ? serverStore() : deviceStore(browserStorage())), [signedIn, onDevice])
   const found = slug ? course.find(slug) : null
+  // the pages around the lessons (P30): staff now, everyone at Release 1
+  if (!found && (HUB_OPEN || isStaff)) {
+    const page = !slug ? <HubPage /> : slug === 'interview' ? <InterviewPage /> : slug === 'labs' ? <LabsPage /> : moduleOf(PLAN, slug) ? <ModulePage id={slug} /> : null
+    if (page) return <Suspense fallback={null}>{page}</Suspense>
+  }
   // A draft waits for the owner's approval (LESSON-SPEC.md §7): staff open it, everyone else sees "coming soon".
   const lesson = found && (!found.draft || isStaff) ? found : null
   // A module address (02-http) is "coming soon" until it is published; anything else unknown is missing.
-  if (!lesson) return <ComingSoon missing={!!slug && !/^[0-9]{2}-[a-z][a-z0-9-]*$/.test(slug)} />
+  if (!lesson) return <ComingSoon missing={!!slug && !/^([0-9]{2}-[a-z][a-z0-9-]*|interview|labs)$/.test(slug)} />
   return (
     <LessonPlayer
       source={course}
