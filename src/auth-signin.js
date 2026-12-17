@@ -11,9 +11,11 @@ const { banPayload, loadUserAccess, privatePayload } = require("./authz/access")
 
 /**
  * Finish signing `user` in, or answer why not. Returns true when signed in (the response is sent
- * either way). deps: { run, persistSessionUser }.
+ * either way). deps: { run, persistSessionUser, remember }. `remember: false` ("Stay signed in on this
+ * computer" unticked, docs/redesign/06 O10) gives a cookie with no expiry: it ends when the browser
+ * closes. Anything else keeps the usual 7 days.
  */
-async function finishSignIn(req, res, user, { run, persistSessionUser }) {
+async function finishSignIn(req, res, user, { run, persistSessionUser, remember = true }) {
   const access = await loadUserAccess(user.username);
   if (access?.ban) {
     res.status(403).json(banPayload(access.ban));
@@ -30,6 +32,9 @@ async function finishSignIn(req, res, user, { run, persistSessionUser }) {
     await run("UPDATE users SET avatar=? WHERE username=?", [user.avatar, user.username]).catch(() => {});
   }
   await regenerateSession(req);
+  // express-session: maxAge null drops Expires and Max-Age from the cookie; the choice is kept
+  // with the session, so later responses don't bring the 7 days back.
+  if (remember === false) req.session.cookie.maxAge = null;
   persistSessionUser(req, user);
   res.json({ ok: true, user: sanitizeSessionUser(user) });
   return true;

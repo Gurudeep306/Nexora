@@ -64,7 +64,15 @@ function createAuthRouter(deps) {
     skipSuccessfulRequests: true,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { ok: false, error: "Too many sign-in attempts — try again in a few minutes." },
+    // The form counts down, so the answer says how long to wait (docs/redesign/06 B).
+    handler: (req, res, _next, options) => {
+      const reset = req.rateLimit?.resetTime ? new Date(req.rateLimit.resetTime).getTime() : Date.now() + options.windowMs;
+      res.status(options.statusCode).json({
+        ok: false,
+        error: "Too many sign-in attempts — try again in a few minutes.",
+        retryAfter: Math.max(1, Math.ceil((reset - Date.now()) / 1000)),
+      });
+    },
   });
   const registerLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -314,7 +322,7 @@ function createAuthRouter(deps) {
       // site is private, are turned away after the password check (so the
       // answer reveals nothing to someone who doesn't know the password).
       // The same final steps as a passkey sign-in (src/auth-signin.js).
-      await finishSignIn(req, res, user, { run, persistSessionUser });
+      await finishSignIn(req, res, user, { run, persistSessionUser, remember: req.body.remember !== false });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }
