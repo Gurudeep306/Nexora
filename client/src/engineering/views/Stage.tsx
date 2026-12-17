@@ -128,6 +128,21 @@ function isTyping(el: EventTarget | null): boolean {
 
 const LABEL_ID: Record<Provenance, string> = { Live: 'eng.ui.label.live', Recorded: 'eng.ui.label.recorded', Model: 'eng.ui.label.model' }
 
+/** Each stage body's height as last laid out (a ResizeObserver reports it, so reading it never forces a layout). */
+const laidOut = new WeakMap<HTMLElement, number>()
+
+/** Keep the stage body at least as tall as it was last laid out (its height so far is its min-height). */
+function holdHeight(body: HTMLElement | null) {
+  const h = body ? laidOut.get(body) : undefined
+  if (!body || h === undefined) return
+  if (h > parseFloat(body.style.minHeight || '0')) body.style.minHeight = `${h}px`
+}
+
+/** Let the stage body take its content's own height again. */
+function releaseHeight(body: HTMLElement | null) {
+  if (body) body.style.minHeight = ''
+}
+
 export function Stage({ events, steps, views, provenance, lang, files, file, titles, initialStep = 0, onStep, initialShowcase = false, layout, label, initialSelected, initialWhy = false, onApi }: StageProps) {
   const t = useMemo(() => translator(lang), [lang])
   const mqPhone = useMedia('(max-width: 639px)')
@@ -158,14 +173,34 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
     return tabs[j] ?? null
   }, [wide, split, showcase, tabs, current])
 
+  // The stage keeps its height within a scene: it grows, never shrinks, so the
+  // lesson below it stops moving and a step change lays out only the stage
+  // (RISKS.md R54). The height comes from a ResizeObserver, so holding it
+  // never forces a layout.
+  const bodyRef = useRef<HTMLDivElement | null>(null)
   const setStep = useCallback(
     (s: number) => {
       const next = clamp(s)
+      holdHeight(bodyRef.current)
       setStepState(next)
       onStep?.(next)
     },
     [clamp, onStep],
   )
+
+  // A new story, another view or another width starts from the content's own height.
+  useLayoutEffect(() => {
+    const body = bodyRef.current
+    const reset = () => releaseHeight(body)
+    reset()
+    const ro = typeof ResizeObserver === 'undefined' || !body ? null : new ResizeObserver(([e]) => e && laidOut.set(body, e.borderBoxSize?.[0]?.blockSize ?? body.offsetHeight))
+    if (ro && body) ro.observe(body)
+    window.addEventListener('resize', reset)
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', reset)
+    }
+  }, [events, steps, current, partner, phone, wide, showcase])
 
   // Selecting an event from another step moves the story to it ("Show").
   const moveTo = useCallback(
@@ -387,7 +422,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
       </div>
 
       <div className="ev-row" data-why={(whyOpen && !phone && !showcase) || undefined}>
-      <div className="ev-body" data-split={shown.length > 1 || undefined} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
+      <div ref={bodyRef} className="ev-body" data-split={shown.length > 1 || undefined} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
         {total === 0 ? (
           <p className="ev-empty">{t('eng.ui.stage.empty')}</p>
         ) : (

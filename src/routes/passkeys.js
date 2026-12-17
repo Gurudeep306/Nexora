@@ -106,7 +106,7 @@ function createPasskeysRouter({ get, all, run, getSessionUser, persistSessionUse
     await run("UPDATE passkeys SET counter=?, last_used_at=? WHERE id=?", [verification.authenticationInfo.newCounter, Date.now(), row.id]);
     const user = await get("SELECT * FROM users WHERE username=?", [row.username]);
     if (!user) return res.status(404).json({ ok: false, unknownCredential: true, error: "This passkey isn't on any account here." });
-    await finishSignIn(req, res, user, { run, persistSessionUser });
+    await finishSignIn(req, res, user, { run, persistSessionUser, remember: req.body?.remember !== false });
   }));
 
   /* ── Add a passkey (signed in) ───────────────────────────────────── */
