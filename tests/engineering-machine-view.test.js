@@ -148,5 +148,8 @@ test('a long step lists its first lines, how many it left out, and how it ended'
   assert.equal(lines.at(-1).text, 'Stopped after 1000 instructions: the program never reached stop');
   for (let i = 1; i < lines.length; i++) assert.ok(lines[i].seq > lines[i - 1].seq, 'still in order');
   assert.ok(bv.stepList(events, steps, 2, en).length <= mv.LIST_HEAD + 1 + mv.LIST_TAIL);
+  const run = await src('engineering/views/run.ts');
+  const whole = mv.condense(run.stepLines(events, steps, 2, en, new Set(events.map((e) => e.kind))), en);
+  assert.deepEqual(mv.condensedLines(events, steps, 2, en, new Set(events.map((e) => e.kind))), whole, 'writing out only the kept lines gives the same list');
   assert.equal(mv.stepList(runs.sum.events, runs.sum.steps, 3, en).length, 1, 'a short step is listed whole');
 });

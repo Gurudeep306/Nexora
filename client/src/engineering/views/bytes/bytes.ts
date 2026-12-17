@@ -25,8 +25,8 @@ import type { Frame } from '../../../motion/model.ts'
 import { motion } from '../../../motion/record.ts'
 import { CELLS } from '../../engines/machine/core/machine.ts'
 import { STATES } from '../grammar.ts'
-import { stepLines, type StepRange } from '../run.ts'
-import { condense } from '../machine/machine.ts'
+import { type StepRange } from '../run.ts'
+import { condensedLines } from '../machine/machine.ts'
 
 export const BYTES_KINDS: ReadonlySet<string> = new Set(['machine.start', 'machine.encode', 'machine.set', 'machine.step', 'machine.reset'])
 
@@ -116,5 +116,5 @@ export function bytesFrames(events: readonly EngineEvent[], steps: readonly Step
 
 /** The step list: what each step did to the bytes, as sentences (the machine's own lines). */
 export function stepList(events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) {
-  return condense(stepLines(events, steps, step, t, BYTES_KINDS), t)
+  return condensedLines(events, steps, step, t, BYTES_KINDS)
 }

@@ -162,7 +162,22 @@ export function seqOfBlock(events: readonly EngineEvent[], steps: readonly StepR
 }
 
 export function stepList(events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) {
-  return condense(stepLines(events, steps, step, t, MACHINE_KINDS), t)
+  return condensedLines(events, steps, step, t, MACHINE_KINDS)
+}
+
+/**
+ * A step's list, already shortened by `condense`, writing out only the lines
+ * it keeps: a run of 1,000 instructions formats 19 lines, not 1,000, so
+ * stepping through a long run makes no garbage to collect.
+ */
+export function condensedLines(events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator, kinds: ReadonlySet<string>): { seq: number; text: string }[] {
+  const r = rangeOf(steps, step)
+  if (!r) return []
+  const at: number[] = []
+  for (let q = r.from; q <= r.to; q++) if (events[q] && kinds.has(events[q].kind)) at.push(q)
+  if (at.length <= LIST_HEAD + LIST_TAIL + 1) return stepLines(events, steps, step, t, kinds)
+  const line = (q: number) => ({ seq: events[q].seq, text: eventLine(t, events[q]) })
+  return [...at.slice(0, LIST_HEAD).map(line), { seq: events[at[LIST_HEAD]].seq, text: t('eng.ui.machine.left-out', { count: at.length - LIST_HEAD - LIST_TAIL }) }, ...at.slice(-LIST_TAIL).map(line)]
 }
 
 /** A step's list keeps this many lines from its start and from its end; a longer step (a run of hundreds of instructions) says how many it left out between them. */
