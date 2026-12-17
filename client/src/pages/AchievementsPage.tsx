@@ -10,6 +10,8 @@ import {
   Tabs,
 } from '@/components/ui'
 import { useApi } from '@/hooks/useApi'
+import { useInk } from '@/lib/ink'
+import MilestonesInk from './ink/MilestonesInk'
 import { api } from '@/lib/api'
 import { useSessionUser } from '@/components/profile/useSessionUser'
 import { AchievementCard } from '@/components/achievements/AchievementCard'
@@ -25,7 +27,12 @@ interface StatsResponse {
 
 type StatusFilter = 'all' | 'earned' | 'locked'
 
+/** Nexora Ink (04 §4.1, Milestones) or today's look, by the site switch. */
 export default function AchievementsPage() {
+  return useInk() ? <MilestonesInk /> : <AchievementsOld />
+}
+
+function AchievementsOld() {
   const { username } = useSessionUser()
   const [status, setStatus] = useState<StatusFilter>('all')
   const [category, setCategory] = useState('all')

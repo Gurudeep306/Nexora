@@ -1,0 +1,21 @@
+/* Milestones under Nexora Ink (04 §4.1): typeset rows, a line glyph per row, the stop dot when earned. */
+:root[data-ui='ink'] .msi-list { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .msi-row {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; grid-template-areas: 'g n p' 'g s s';
+  align-items: center; gap: 2px var(--s3); min-block-size: 56px; padding-block: var(--s2);
+  box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair);
+}
+@media (min-width: 768px) { :root[data-ui='ink'] .msi-row { grid-template-columns: 16px minmax(0, 1fr) 160px 160px; grid-template-areas: 'g n p s'; } }
+:root[data-ui='ink'] .msi-glyph { grid-area: g; position: relative; inline-size: 12px; block-size: 12px; border-radius: var(--r-full); box-shadow: inset 0 0 0 1.5px var(--text-2); }
+/* Earned: the stop inside the ring ("done", D3). */
+:root[data-ui='ink'] .msi-glyph[data-earned]::after { content: ''; position: absolute; inset: 3px; border-radius: var(--r-full); background-color: var(--stop); }
+:root[data-ui='ink'] .msi-name { grid-area: n; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .msi-progress { grid-area: p; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-align: end; white-space: nowrap; }
+:root[data-ui='ink'] .msi-share { grid-area: s; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+@media (min-width: 768px) { :root[data-ui='ink'] .msi-share { text-align: end; } }
+:root[data-ui='ink'] .msi-group + .msi-group { margin-block-start: var(--s6); }
+:root[data-ui='ink'] .msi-h { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .msi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .msi-hidden { margin-block-start: var(--s5); }
+:root[data-ui='ink'] .msi-empty { display: grid; gap: var(--s2); justify-items: start; }
+:root[data-ui='ink'] .msi-link { color: var(--link); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
