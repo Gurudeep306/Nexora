@@ -1405,6 +1405,11 @@ New: `client/src/pages/settings/SettingsLayout.tsx`, one file per page in `pages
      `Connect`. GitHub `Connect` uses the existing `/auth/github/link` flow; a Google link flow is new
      (`/auth/google/link`, mirror the GitHub one in `src/server.js`; tested). Disconnect is refused if it
      would leave no way in ("Add a password or passkey first.").
+     **Server built** (`src/identities.js`, `src/routes/identities.js`): `GET /api/account/identities`
+     (`identities`, `ways`, `available`), `DELETE /api/account/identities/:provider`, and
+     `/auth/google/link`, which returns through the already registered `/auth/google/callback` with
+     its own state (no change in Google's console). Connecting GitHub in Platforms also lets it sign in.
+     Tests: `tests/identities.test.js`.
   4. **Devices** (sessions; GitHub [sessions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/viewing-and-managing-your-sessions)):
      a list: device and browser ("Chrome on Windows"), place (country from the IP at sign-in, if the
      server has a free lookup — else none), "Active now" / "Last active 2 days ago", "This device" tag
