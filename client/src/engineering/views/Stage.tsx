@@ -43,16 +43,20 @@ import { stepList as codeSteps } from './code/lines.ts'
 import { SequenceView, stepList as sequenceSteps } from './SequenceView.tsx'
 import { stepList as designSteps } from './design/scene.ts'
 import { LoadedDesign } from './design/LoadedDesign.tsx'
+import { MachineView } from './machine/MachineView.tsx'
+import { stepList as machineSteps } from './machine/machine.ts'
+import { BytesView } from './bytes/BytesView.tsx'
+import { stepList as bytesSteps } from './bytes/bytes.ts'
 import { WhyPanel } from './why/WhyPanel.tsx'
 import { Scrubber } from './time/Scrubber.tsx'
 import { CircleHelp } from '../adapters/icons.ts'
 import './views.css'
 
-/** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram; message: one HTTP exchange as written on the wire. */
-export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence' | 'message' | 'data'
+/** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram; message: one HTTP exchange as written on the wire; data: what the server's stores hold; machine and bytes: the toy machine and the bytes it keeps (Module 15, P42). */
+export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence' | 'message' | 'data' | 'machine' | 'bytes'
 
 type Lines = (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => { seq: number; text: string }[]
-const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps, data: dataSteps }
+const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps, data: dataSteps, machine: machineSteps, bytes: bytesSteps }
 
 /**
  * What a page may do with a stage it shows (the lesson player's voice actions
@@ -292,6 +296,10 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         return <LoadedDesign files={designFiles} events={events} steps={steps} step={step} selected={selected} onSelect={select} lang={lang} label={label ? `${label}: ${t('eng.ui.view.design')}` : t('eng.ui.view.design')} layout={phone ? 'phone' : 'wide'} initialMode="running" />
       case 'sequence':
         return <SequenceView {...props} speed={showcaseSpeed} replay={replay} />
+      case 'machine':
+        return <MachineView {...props} speed={showcaseSpeed} replay={replay} />
+      case 'bytes':
+        return <BytesView {...props} speed={showcaseSpeed} replay={replay} />
     }
   }
   const nameOf = (v: ViewId) => t(`eng.ui.view.${v}`)

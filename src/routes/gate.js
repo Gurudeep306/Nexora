@@ -2,7 +2,7 @@ const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const { annotateFigure } = require("../gate/figures");
-const { gradeQuestion } = require("../gate/grade");
+const { evaluatePaper } = require("../gate/paper-eval");
 const { me } = require("../context");
 const { recordAttempts } = require("../gate/attempts");
 
@@ -412,100 +412,8 @@ function createGateRouter() {
     if (!paper) return res.status(404).json({ ok: false, error: "Paper not found" });
 
     const questions = sortPaperQuestions(b.questions.filter((x) => x.paper === paper.id));
-
-    let totalScore = 0;
-    let maxMarks = 0;
-    let positiveMarks = 0;
-    let negativeMarks = 0;
-    let correctCount = 0;
-    let incorrectCount = 0;
-    let unattemptedCount = 0;
-
-    const sectionStats = {
-      ga: { score: 0, max: 0, correct: 0, incorrect: 0, unattempted: 0 },
-      subject: { score: 0, max: 0, correct: 0, incorrect: 0, unattempted: 0 },
-    };
-
-    const subjectStats = {};
-    const graded = [];
-
-    const evaluationDetails = questions.map((q) => {
-      const qMarks = q.marks != null ? q.marks : 1;
-      maxMarks += qMarks;
-
-      const secKey = q.section === "ga" ? "ga" : "subject";
-      sectionStats[secKey].max += qMarks;
-
-      if (!subjectStats[q.subject]) {
-        subjectStats[q.subject] = { score: 0, max: 0, correct: 0, incorrect: 0, unattempted: 0 };
-      }
-      subjectStats[q.subject].max += qMarks;
-
-      const userAns = responses[q.id];
-      const time = timeSpent[q.id] || 0;
-
-      const g = gradeQuestion(q, userAns);
-      const isAttempted = g.attempted;
-      const isCorrect = g.correct;
-      const marksAwarded = g.marks;
-      if (isAttempted) graded.push({ q, response: userAns, grade: g, timeMs: Number(time) * 1000 });
-
-      if (!isAttempted) {
-        unattemptedCount++;
-        sectionStats[secKey].unattempted++;
-        subjectStats[q.subject].unattempted++;
-      } else {
-        if (isCorrect) {
-          correctCount++;
-          positiveMarks += qMarks;
-          sectionStats[secKey].correct++;
-          subjectStats[q.subject].correct++;
-        } else {
-          incorrectCount++;
-          if (marksAwarded < 0) {
-            negativeMarks += Math.abs(marksAwarded);
-          }
-          sectionStats[secKey].incorrect++;
-          subjectStats[q.subject].incorrect++;
-        }
-      }
-
-      totalScore += marksAwarded;
-      sectionStats[secKey].score += marksAwarded;
-      subjectStats[q.subject].score += marksAwarded;
-
-      return {
-        id: q.id,
-        number: q.number,
-        section: q.section,
-        subject: q.subject,
-        topic: q.topic,
-        type: q.type,
-        marks: qMarks,
-        userAnswer: userAns,
-        officialAnswer: q.answer,
-        isAttempted,
-        isCorrect,
-        marksAwarded: Number(marksAwarded.toFixed(2)),
-        timeSpentSeconds: time,
-      };
-    });
-
-    // Clean decimals
-    totalScore = Math.max(0, Number(totalScore.toFixed(2)));
-    positiveMarks = Number(positiveMarks.toFixed(2));
-    negativeMarks = Number(negativeMarks.toFixed(2));
-    sectionStats.ga.score = Number(sectionStats.ga.score.toFixed(2));
-    sectionStats.subject.score = Number(sectionStats.subject.score.toFixed(2));
-
-    for (const k of Object.keys(subjectStats)) {
-      subjectStats[k].score = Number(subjectStats[k].score.toFixed(2));
-      const att = subjectStats[k].correct + subjectStats[k].incorrect;
-      subjectStats[k].accuracy = att > 0 ? Math.round((subjectStats[k].correct / att) * 100) : 0;
-    }
-
-    const totalAttempted = correctCount + incorrectCount;
-    const accuracy = totalAttempted > 0 ? Math.round((correctCount / totalAttempted) * 100) : 0;
+    const { summary, graded } = evaluatePaper(questions, responses, timeSpent);
+    const { totalScore } = summary;
 
     // Rank and Percentile calculation
     let predictedAir = "15000+";
@@ -550,20 +458,9 @@ function createGateRouter() {
       ok: true,
       paperId,
       paperTitle: `GATE ${paper.exam} ${paper.year}${paper.set ? ` Set ${paper.set}` : ""}`,
-      totalScore,
-      maxMarks,
-      positiveMarks,
-      negativeMarks,
-      accuracy,
-      attemptedCount: totalAttempted,
-      unattemptedCount,
-      correctCount,
-      incorrectCount,
-      sectionStats,
-      subjectStats,
+      ...summary,
       predictedAir,
       percentile,
-      evaluationDetails,
     });
   });
 
