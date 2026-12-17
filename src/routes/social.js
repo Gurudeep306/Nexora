@@ -810,10 +810,11 @@ function createSocialRouter(deps) {
         const vis = visibleSql(u, mod, { mutes: true });
         const rows = await all(
           `SELECT ${POST_COLS} ${FEED_FROM}
-           WHERE (p.username = ? OR p.username IN (SELECT followee FROM social_follows WHERE follower = ? AND status = 'accepted'))
+           WHERE (p.username = ? OR p.username IN (SELECT followee FROM social_follows WHERE follower = ? AND status = 'accepted')
+                  OR p.id IN (SELECT t.post_id FROM social_hashtags t JOIN social_tag_follows f ON f.tag = t.tag WHERE f.username = ?))
              AND ${vis.sql} ${before ? "AND p.id < ?" : ""}
            ORDER BY p.id DESC LIMIT ?`,
-          [u, u, ...vis.args, ...(before ? [before] : []), limit + 1],
+          [u, u, u, ...vis.args, ...(before ? [before] : []), limit + 1],
         );
         const more = rows.length > limit;
         const page = rows.slice(0, limit);
@@ -845,11 +846,48 @@ function createSocialRouter(deps) {
     }),
   );
 
+  const tagOf = (req) => {
+    const tag = String(req.params.tag || "").toLowerCase().replace(/^#/, "");
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(tag)) bad("Invalid hashtag");
+    return tag;
+  };
+  const TAG_FOLLOW_MAX = 200;
+  /** Follow a topic: its posts join your Following feed. */
+  router.post(
+    "/api/social/tags/:tag/follow",
+    requireMe,
+    h(async (req, res) => {
+      const u = me(req);
+      const tag = tagOf(req);
+      const n = await get("SELECT COUNT(*) AS n FROM social_tag_follows WHERE username = ?", [u]);
+      if ((n?.n || 0) >= TAG_FOLLOW_MAX) bad(`You can follow up to ${TAG_FOLLOW_MAX} topics`);
+      await run("INSERT OR IGNORE INTO social_tag_follows(username, tag, created_at) VALUES(?,?,?)", [u, tag, Date.now()]);
+      res.json({ ok: true, tag, following: true });
+    }),
+  );
+  router.delete(
+    "/api/social/tags/:tag/follow",
+    requireMe,
+    h(async (req, res) => {
+      const tag = tagOf(req);
+      await run("DELETE FROM social_tag_follows WHERE username = ? AND tag = ?", [me(req), tag]);
+      res.json({ ok: true, tag, following: false });
+    }),
+  );
+  /** The topics you follow. */
+  router.get(
+    "/api/social/tags-followed",
+    requireMe,
+    h(async (req, res) => {
+      const rows = await all("SELECT tag, created_at FROM social_tag_follows WHERE username = ? ORDER BY created_at DESC LIMIT ?", [me(req), TAG_FOLLOW_MAX]);
+      res.json({ ok: true, tags: rows.map((r) => r.tag) });
+    }),
+  );
+
   router.get(
     "/api/social/tags/:tag",
     h(async (req, res) => {
-      const tag = String(req.params.tag || "").toLowerCase().replace(/^#/, "");
-      if (!/^[a-z][a-z0-9_]{1,39}$/.test(tag)) bad("Invalid hashtag");
+      const tag = tagOf(req);
       const before = intParam(req.query.cursor, 0);
       const vis = visibleSql(me(req), isMod(req), { mutes: true });
       const [rows, stats] = await Promise.all([
@@ -862,7 +900,8 @@ function createSocialRouter(deps) {
       ]);
       const more = rows.length > PAGE;
       const page = rows.slice(0, PAGE);
-      res.json({ ok: true, tag, stats, items: await hydrate(page, req), next: more ? String(page[page.length - 1].id) : null });
+      const following = me(req) ? !!(await get("SELECT 1 AS x FROM social_tag_follows WHERE username = ? AND tag = ?", [me(req), tag])) : false;
+      res.json({ ok: true, tag, stats, following, items: await hydrate(page, req), next: more ? String(page[page.length - 1].id) : null });
     }),
   );
 

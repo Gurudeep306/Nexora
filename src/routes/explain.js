@@ -610,4 +610,4 @@ function createExplainRouter() {
   return router;
 }
 
-module.exports = { createExplainRouter, targetInfo };
+module.exports = { createExplainRouter, targetInfo, fileOf, posterOf };

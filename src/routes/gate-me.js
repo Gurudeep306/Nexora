@@ -460,13 +460,33 @@ async function percentileFor(qset, testId, score) {
 }
 
 /* ── Study plan ── */
-function parsePlan(body) {
+const PLAN_EXAMS = new Set(["CSE", "DA", "BOTH"]);
+// The sittings of the CSE and DA papers in GATE 2027 (official schedule:
+// client/src/gate/examSchedule.ts), or "other" for a date of the member's own.
+const PLAN_SESSIONS = { CS1: "CSE", CS2: "CSE", CS3: "CSE", DA1: "DA", DA2: "DA", other: null };
+const PLAN_MAX_BLOCKS = 2000;
+const PLAN_BLOCK_RE = /^\d{4}-\d{2}-\d{2}:[A-Za-z0-9_.:-]{1,80}$/;
+const isIsoDate = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`))
+  && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+/** Today's date in India (the exam's time zone), YYYY-MM-DD. */
+const indiaToday = (now = Date.now()) => new Date(now + 330 * 60 * 1000).toISOString().slice(0, 10);
+
+/**
+ * Validate a plan. Fields the old planner doesn't send (exam, examSession,
+ * blocks) keep their saved values when left out, so saving from either look
+ * never wipes the other's choices.
+ * @param {object} body
+ * @param {object|null} saved  the plan already stored
+ * @param {number} now
+ */
+function parsePlan(body, saved = null, now = Date.now()) {
   if (!isPlainObject(body)) return { error: "Plan required" };
   const { examDate, hoursPerDay, priorities, days } = body;
   if (examDate !== null && examDate !== undefined) {
-    if (typeof examDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(examDate) || Number.isNaN(Date.parse(`${examDate}T00:00:00Z`))) {
-      return { error: "examDate must be YYYY-MM-DD or null" };
-    }
+    if (!isIsoDate(examDate)) return { error: "examDate must be YYYY-MM-DD or null" };
+    // A date already passed is refused, unless it is the one already saved
+    // (after the exam the plan stays readable and its ticks still save).
+    if (examDate < indiaToday(now) && examDate !== saved?.examDate) return { error: "examDate is in the past" };
   }
   if (!Number.isFinite(hoursPerDay) || hoursPerDay < 0.5 || hoursPerDay > 16) return { error: "hoursPerDay must be 0.5–16" };
   if (!isPlainObject(priorities) || Object.keys(priorities).length > 64) return { error: "Invalid priorities" };
@@ -478,14 +498,52 @@ function parsePlan(body) {
   if (!Array.isArray(days) || days.length > 7 || !days.every((d) => Number.isInteger(d) && d >= 0 && d <= 6)) {
     return { error: "days must be weekday numbers 0..6" };
   }
-  return {
-    plan: {
-      examDate: examDate || null,
-      hoursPerDay: round2(hoursPerDay),
-      priorities: pr,
-      days: [...new Set(days)].sort((a, b) => a - b),
-    },
+
+  const keep = (k) => (body[k] === undefined ? saved?.[k] ?? null : body[k]);
+  const exam = keep("exam");
+  if (exam !== null && !PLAN_EXAMS.has(exam)) return { error: "exam must be CSE, DA or BOTH" };
+  const examSession = keep("examSession");
+  if (examSession !== null) {
+    if (typeof examSession !== "string" || !Object.prototype.hasOwnProperty.call(PLAN_SESSIONS, examSession)) {
+      return { error: "examSession must be CS1, CS2, CS3, DA1, DA2 or other" };
+    }
+    const paper = PLAN_SESSIONS[examSession];
+    if (paper && exam && exam !== "BOTH" && exam !== paper) return { error: `${examSession} is not a ${exam} sitting` };
+  }
+
+  const rawBlocks = keep("blocks");
+  let blocks = null;
+  if (rawBlocks !== null) {
+    if (!isPlainObject(rawBlocks)) return { error: "blocks must be an object" };
+    const entries = Object.entries(rawBlocks);
+    if (entries.length > PLAN_MAX_BLOCKS) return { error: `At most ${PLAN_MAX_BLOCKS} blocks` };
+    blocks = {};
+    for (const [id, b] of entries) {
+      if (!PLAN_BLOCK_RE.test(id)) return { error: "Block ids are YYYY-MM-DD:<name>" };
+      if (!isPlainObject(b)) return { error: `Invalid block ${id}` };
+      const out = {};
+      if (b.done !== undefined && b.done !== null) {
+        if (typeof b.done !== "boolean") return { error: `done must be a boolean (${id})` };
+        if (b.done) out.done = true;
+      }
+      if (b.movedTo !== undefined && b.movedTo !== null) {
+        if (!isIsoDate(b.movedTo)) return { error: `movedTo must be YYYY-MM-DD (${id})` };
+        if (b.movedTo !== id.slice(0, 10)) out.movedTo = b.movedTo;
+      }
+      if (Object.keys(out).length) blocks[id] = out;
+    }
+  }
+
+  const plan = {
+    examDate: examDate || null,
+    hoursPerDay: round2(hoursPerDay),
+    priorities: pr,
+    days: [...new Set(days)].sort((a, b) => a - b),
   };
+  if (exam !== null) plan.exam = exam;
+  if (examSession !== null) plan.examSession = examSession;
+  if (blocks && Object.keys(blocks).length) plan.blocks = blocks;
+  return { plan };
 }
 
 function createGateMeRouter() {
@@ -1003,7 +1061,8 @@ function createGateMeRouter() {
   }));
 
   router.put("/api/gate/me/plan", auth, wrap(async (req, res) => {
-    const { plan, error } = parsePlan(req.body);
+    const saved = await get("SELECT plan FROM gate_plans WHERE username=?", [user(req)]);
+    const { plan, error } = parsePlan(req.body, saved ? parseJson(saved.plan, null) : null);
     if (error) return fail(res, 400, error);
     await run(
       `INSERT INTO gate_plans(username, plan, updated_at) VALUES(?,?,?)
@@ -1063,4 +1122,4 @@ function createGateMeRouter() {
   return router;
 }
 
-module.exports = { createGateMeRouter, difficultyOf, streakFromDays, pickQuestions, parseTestConfig };
+module.exports = { createGateMeRouter, difficultyOf, streakFromDays, pickQuestions, parseTestConfig, parsePlan };
