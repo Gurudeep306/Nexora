@@ -8,6 +8,7 @@ import * as D from './sections/data'
 import * as T from './sections/content'
 import { FormsSection } from './sections/forms'
 import { PageHeaderSection, TemplatesSection } from './sections/patterns'
+import * as L from './sections/learning'
 
 export const KIT_GROUPS = ['Foundations', 'Controls', 'Overlays', 'Data', 'Content', 'Patterns'] as const
 export type KitGroup = (typeof KIT_GROUPS)[number]
@@ -73,6 +74,13 @@ export const KIT_SECTIONS: KitSectionDef[] = [
   { id: 'forms', title: 'A full form', group: 'Patterns', Component: FormsSection },
   { id: 'page-header', title: 'Page header', group: 'Patterns', Component: PageHeaderSection },
   { id: 'templates', title: 'Page templates', group: 'Patterns', Component: TemplatesSection },
+  { id: 'index-row', title: 'Index row', group: 'Patterns', Component: L.IndexRowSection },
+  { id: 'state-glyph', title: 'State glyph', group: 'Patterns', Component: L.StateGlyphSection },
+  { id: 'reading-line', title: 'Reading line', group: 'Patterns', Component: L.ReadingLineSection },
+  { id: 'chapter-fold', title: 'Chapter fold', group: 'Patterns', Component: L.ChapterFoldSection },
+  { id: 'reader-tools', title: 'Reader tools and pages', group: 'Patterns', Component: L.ReaderToolsSection },
+  { id: 'lesson-end', title: 'Checks and the end of a lesson', group: 'Patterns', Component: L.LessonEndSection },
+  { id: 'coach', title: 'Coach and preview', group: 'Patterns', Component: L.CoachSection },
 ]
 
 export function findSection(id: string): KitSectionDef | undefined {

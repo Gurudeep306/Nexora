@@ -130,10 +130,23 @@
         [data-ui='ink'] .boot { background: #f9fafb; color: #151922; }
         [data-ui='ink'][data-mode='dark'] .boot { background: #0d0e12; color: #e8e9ec; }
         [data-mode='dark'] .boot circle { fill: #f75f4c; }
-        @media (prefers-reduced-motion: reduce) { .boot path, .boot circle { animation: none; stroke-dashoffset: 0; transform: none; } }
+        /* Under Ink the mark writes once at 48 px (N 0-380 ms, G 380-820, the stop
+           820-980) and stays still; only a load slower than 2.4 s starts the loop
+           and says "Loading" (docs/redesign/05 A2). */
+        .boot-wait { display: none; }
+        [data-ui='ink'] .boot svg { width: 48px; height: 48px; }
+        [data-ui='ink'] .boot .bn { animation: boot-w .38s cubic-bezier(0.65, 0, 0.35, 1) both, boot-n 2.4s cubic-bezier(0.65, 0, 0.35, 1) 3s infinite; }
+        [data-ui='ink'] .boot .bg { animation: boot-w .44s cubic-bezier(0.65, 0, 0.35, 1) .38s both, boot-g 2.4s cubic-bezier(0.65, 0, 0.35, 1) 3s infinite; }
+        [data-ui='ink'] .boot circle { animation: boot-s .16s ease-out .82s both, boot-dot 2.4s ease 3s infinite; }
+        [data-ui='ink'] .boot-wait { display: block; position: absolute; top: calc(50% + 40px); left: 0; right: 0; text-align: center; font: 14px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; opacity: 0; animation: boot-f .3s ease 2.4s forwards; }
+        @keyframes boot-w { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+        @keyframes boot-s { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes boot-f { to { opacity: 0.7; } }
+        @media (prefers-reduced-motion: reduce) { .boot path, .boot circle, [data-ui='ink'] .boot path, [data-ui='ink'] .boot circle { animation: none; stroke-dashoffset: 0; transform: none; } }
       </style>
       <div class="boot" role="status" aria-label="Loading NexoraGuru">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path class="bn" pathLength="1" d="M6.6 25.4V6.9L16.1 25.4"/><path class="bg" pathLength="1" d="M26 11.2C25.2 8.4 22.9 6.9 20.2 6.9H16.1V25.4H21.2C24.2 25.4 26 23.5 26 20.7V17.4H21.4"/><circle cx="21.4" cy="17.4" r="2.1"/></svg>
+        <span class="boot-wait" aria-hidden="true">Loading…</span>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
