@@ -106,7 +106,7 @@ export const INK_DERIVED: Record<InkMode, Record<string, string>> = {
   },
 }
 
-export interface InkFallback { family: string; local: string; size: number; ascent: number; descent: number; lineGap: number }
+export interface InkFallback { family: string; local: string[]; size: number; ascent: number; descent: number; lineGap: number }
 /** Metric-matched local fallbacks for the Ink faces (scripts/theme/ink-fallbacks.mjs). */
 export const INK_FALLBACKS: InkFallback[] = fallbacks
 
@@ -114,7 +114,7 @@ export const INK_FALLBACKS: InkFallback[] = fallbacks
 export function buildInkCss(): string {
   const out: string[] = []
   for (const f of INK_FALLBACKS) {
-    out.push(`@font-face{font-family:'${f.family}';src:local('${f.local}');size-adjust:${f.size}%;ascent-override:${f.ascent}%;descent-override:${f.descent}%;line-gap-override:${f.lineGap}%}`)
+    out.push(`@font-face{font-family:'${f.family}';src:${f.local.map((l) => `local('${l}')`).join(',')};size-adjust:${f.size}%;ascent-override:${f.ascent}%;descent-override:${f.descent}%;line-gap-override:${f.lineGap}%}`)
   }
   for (const mode of ['dark', 'light'] as const) {
     const c = INK[mode]

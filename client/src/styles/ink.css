@@ -11,7 +11,7 @@
 :root[data-ui='ink'] {
   /* faces (D6–D9): the packages are imported in main.tsx; fallbacks from scripts/theme/ink-fallbacks.mjs */
   --font-ui: 'Inter Variable', 'IBM Plex Sans Devanagari', 'Inter Variable Ink Fallback', system-ui, sans-serif;
-  --font-read: 'Newsreader Variable', 'Tiro Devanagari Hindi', 'Newsreader Variable Ink Fallback', Georgia, serif;
+  --font-read: 'Newsreader Variable', 'Tiro Devanagari Hindi', 'Newsreader Variable Ink Fallback', 'Newsreader Variable Ink Fallback Noto', Georgia, serif;
   --font-code: 'JetBrains Mono Variable', 'JetBrains Mono Variable Ink Fallback', ui-monospace, monospace;
   --ui-features: 'cv05' 1, 'cv11' 1, 'ss03' 1;
 

@@ -18,10 +18,23 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const mods = path.join(here, '..', '..', 'node_modules')
 const OUT = path.join(here, '..', '..', 'src', 'theme', 'inkFallbacks.json')
 
+/*
+  `local` is the font the metrics are matched to; `also` are installed fonts of
+  the same average width (within 1%, checked below), tried in turn, so the
+  fallback works where the first is missing: Linux and ChromeOS (Liberation,
+  Arimo, Cousine, Gelasio, metric-compatible with Arial, Courier New and
+  Georgia) and Android (Roboto, Roboto Mono, Noto Sans Mono). The ascent,
+  descent and line gap are overrides, so only the width depends on the font.
+  Android has no Georgia-wide serif: its Noto Serif gets a face of its own
+  (`suffix`), next in the reading stack (styles/ink.css). Without these,
+  local('Arial') fails on a phone and the swap to the web font moves the text
+  (docs/redesign/perf-budget.md).
+*/
 const FACES = [
-  { family: 'Inter Variable', file: '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2', local: 'Arial' },
-  { family: 'Newsreader Variable', file: '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2', local: 'Georgia' },
-  { family: 'JetBrains Mono Variable', file: '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2', local: 'Courier New' },
+  { family: 'Inter Variable', file: '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2', local: 'Arial', also: ['Helvetica', 'Liberation Sans', 'Arimo', 'Roboto'] },
+  { family: 'Newsreader Variable', file: '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2', local: 'Georgia', also: ['Gelasio'] },
+  { family: 'Newsreader Variable', suffix: ' Noto', file: '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2', local: 'Noto Serif', also: [] },
+  { family: 'JetBrains Mono Variable', file: '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2', local: 'Courier New', also: ['Liberation Mono', 'Cousine', 'Roboto Mono', 'Noto Sans Mono'] },
 ]
 
 const pct = (n) => Math.round(n * 1e4) / 100
@@ -37,9 +50,15 @@ export async function build() {
     const width = m.xWidthAvg / m.unitsPerEm
     const fbWidth = fb.xWidthAvg / fb.unitsPerEm
     const size = width / fbWidth
+    for (const name of f.also) {
+      const o = await getMetricsForFamily(name)
+      if (!o) throw new Error(`metrics missing for ${name}`)
+      const off = Math.abs(o.xWidthAvg / o.unitsPerEm / fbWidth - 1)
+      if (off > 0.01) throw new Error(`${name} is ${(off * 100).toFixed(1)}% wider or narrower than ${f.local}: give it a face of its own`)
+    }
     out.push({
-      family: `${f.family} Ink Fallback`,
-      local: f.local,
+      family: `${f.family} Ink Fallback${f.suffix ?? ''}`,
+      local: [f.local, ...f.also],
       size: pct(size),
       ascent: pct(m.ascent / (m.unitsPerEm * size)),
       descent: pct(Math.abs(m.descent) / (m.unitsPerEm * size)),

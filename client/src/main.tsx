@@ -13,11 +13,7 @@ import '@fontsource-variable/newsreader/opsz.css'
 // where used — under <html data-ui="ink">, and Devanagari only when Hindi is on screen.
 import '@fontsource-variable/inter/opsz.css'
 import '@fontsource-variable/newsreader/opsz-italic.css'
-import '@fontsource/tiro-devanagari-hindi/devanagari-400.css'
-import '@fontsource/tiro-devanagari-hindi/devanagari-400-italic.css'
-import '@fontsource/ibm-plex-sans-devanagari/devanagari-400.css'
-import '@fontsource/ibm-plex-sans-devanagari/devanagari-500.css'
-import '@fontsource/ibm-plex-sans-devanagari/devanagari-600.css'
+import './styles/ink-devanagari.css' // the Devanagari faces with their unicode-range
 import './index.css'
 import './styles/reading.css'
 import './styles/reader.css'

@@ -100,12 +100,9 @@
             if (v7.reduceMotion === 'on') d.setAttribute('data-reduce-motion', 'on');
             if (v7.underlineLinks) d.setAttribute('data-underline-links', 'on');
           }
-          var INK_FONT = /*__INK_FONT__*/"";
-          if (INK_FONT) {
-            var l = document.createElement('link');
-            l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = INK_FONT;
-            document.head.appendChild(l);
-          }
+          /* No font preload: on the phone profile it took bandwidth from the app's
+             first script and made LCP ~400 ms later, while the metric-matched
+             fallbacks already keep the swap from moving text (docs/redesign/perf-budget.md). */
         }
         var INK_BG = /*__INK_BG__*/{};
         var color = ink ? INK_BG[mode] : modes[mode === 'dark' ? 0 : 1];

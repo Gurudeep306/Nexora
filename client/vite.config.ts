@@ -42,25 +42,6 @@ function themeLayer(): Plugin {
 }
 
 /**
- * Nexora Ink preloads Inter's Latin file (the face above the fold) — only when
- * the switch is on, so nobody else downloads it. The first-paint script in
- * index.html adds the <link rel="preload"> from this URL (docs/redesign/01 §5.4).
- */
-function inkFontPreload(): Plugin {
-  return {
-    name: 'nexora-ink-font-preload',
-    apply: 'build',
-    transformIndexHtml: {
-      order: 'post',
-      handler(html, ctx) {
-        const file = Object.keys(ctx.bundle ?? {}).find((f) => /inter-latin-opsz-normal[^/]*\.woff2$/.test(f))
-        return html.replace('/*__INK_FONT__*/""', JSON.stringify(file ? `/${file}` : ''))
-      },
-    },
-  }
-}
-
-/**
  * Cloudflare Pages control files (_redirects, _headers) for the split deploy —
  * see pages-files.ts. GATE figures come from public/gate-fig, a symlink to
  * the repo's root public/gate-fig that Vite copies (dereferenced) into dist/.
@@ -77,7 +58,7 @@ function pagesFiles(apiUrl: string | undefined): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), themeLayer(), inkFontPreload(), pagesFiles(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL)],
+  plugins: [react(), tailwindcss(), themeLayer(), pagesFiles(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL)],
   resolve: {
     alias: [
       { find: '@', replacement: path.resolve(__dirname, './src') },
