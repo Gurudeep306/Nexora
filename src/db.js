@@ -1754,6 +1754,19 @@ async function initGateTables() {
       updated_at INTEGER NOT NULL,
       PRIMARY KEY (username, subject, lesson)
     )`],
+    // Where each member left each lesson, on any device (src/routes/reading.js).
+    [`CREATE TABLE IF NOT EXISTS reading_positions (
+      username TEXT NOT NULL,
+      key TEXT NOT NULL,
+      anchor TEXT,
+      frac REAL NOT NULL DEFAULT 0,
+      page INTEGER,
+      step INTEGER,
+      device TEXT NOT NULL DEFAULT 'desktop',
+      updated_at INTEGER NOT NULL,
+      PRIMARY KEY (username, key)
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_reading_positions_recent ON reading_positions(username, updated_at)"],
     // GATE Notes reader: the student's highlights and margin notes. A
     // highlight is found again by its quote plus a little text on each side.
     [`CREATE TABLE IF NOT EXISTS gate_notes_highlights (
@@ -1778,6 +1791,30 @@ async function initGateTables() {
   const cols = await columnsOf("gate_notes_progress");
   if (!cols.includes("read_at")) await run("ALTER TABLE gate_notes_progress ADD COLUMN read_at INTEGER").catch(() => {});
   if (!cols.includes("checked")) await run("ALTER TABLE gate_notes_progress ADD COLUMN checked TEXT NOT NULL DEFAULT '[]'").catch(() => {});
+  // Past-paper attempts kept on the server (src/routes/gate-papers.js): the
+  // end time is fixed at start, the console mirrors its state while it runs,
+  // and a submit is graded once (submit_key makes a retry return the same).
+  await runBatch([
+    [`CREATE TABLE IF NOT EXISTS gate_paper_attempts (
+      id TEXT PRIMARY KEY,
+      username TEXT NOT NULL,
+      paper_id TEXT NOT NULL,
+      started_at INTEGER NOT NULL,
+      ends_at INTEGER NOT NULL,
+      state TEXT,
+      state_at INTEGER,
+      submitted_at INTEGER,
+      submit_key TEXT,
+      score REAL,
+      result TEXT
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_gate_paper_attempts_user ON gate_paper_attempts(username, paper_id, started_at)"],
+    ["CREATE INDEX IF NOT EXISTS idx_gate_paper_attempts_paper ON gate_paper_attempts(paper_id, submitted_at)"],
+  ]);
+  // Custom tests mirror the console's state the same way.
+  const testCols = await columnsOf("gate_tests");
+  if (!testCols.includes("state")) await run("ALTER TABLE gate_tests ADD COLUMN state TEXT").catch(() => {});
+  if (!testCols.includes("state_at")) await run("ALTER TABLE gate_tests ADD COLUMN state_at INTEGER").catch(() => {});
 }
 
 
