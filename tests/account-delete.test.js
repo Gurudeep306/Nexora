@@ -74,6 +74,8 @@ test.before(async () => {
   assert.equal((await call('POST', `/api/social/posts/${ids.amyPost}/comments`, jar[AMY], { body: 'Thanks!' })).status, 200);
   assert.equal((await call('PUT', `/api/social/posts/${ids.amyPost}/like`, jar[ZED])).status, 200);
   assert.equal((await call('PUT', `/api/social/follow/${AMY}`, jar[ZED])).status, 200);
+  // Amy asks to see fewer posts like Zed's (the row names Zed as the author).
+  assert.equal((await call('POST', `/api/social/posts/${ids.zedPost}/less`, jar[AMY])).status, 200);
   // A chat between them.
   const dm = await call('POST', '/api/chat/dm', jar[ZED], { username: AMY });
   ids.conv = dm.body.id;
@@ -133,6 +135,9 @@ test('deleting: personal data gone, public content kept as Deleted member, threa
   assert.deepEqual(msgs.map((m) => [m.username, m.body, m.deleted]), [[GHOST, '', 1], [AMY, 'Got it', 0]]);
   assert.equal((await call('GET', '/api/chat/conversations', jar[AMY])).status, 200);
 
+  // Amy's "show fewer" choice about Zed is gone with him.
+  assert.equal(sql('SELECT COUNT(*) AS n FROM social_less WHERE author = ?', ZED)[0].n, 0);
+
   // Amy's own post and the like count without Zed.
   assert.equal(sql('SELECT COUNT(*) AS n FROM social_posts WHERE id = ?', ids.amyPost)[0].n, 1);
   assert.equal(sql('SELECT COUNT(*) AS n FROM social_likes WHERE post_id = ?', ids.amyPost)[0].n, 0);
@@ -146,6 +151,9 @@ test('no row anywhere still names the member (except the audit log)', () => {
   const left = [];
   for (const t of tables) {
     if (t === 'audit_log') continue;
+    // Counts of failed sign-ins hold whatever name was typed, account or not (src/login-throttle.js),
+    // so the sign-in attempt above, made after the deletion, adds one. It names no account.
+    if (t === 'login_fail') continue;
     const cols = sql(`PRAGMA table_info(${t})`).map((c) => c.name).filter((c) => USER_COLUMNS.has(c));
     for (const c of cols) {
       const n = sql(`SELECT COUNT(*) AS n FROM ${t} WHERE ${c} = ?`, ZED)[0].n;

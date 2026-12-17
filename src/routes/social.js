@@ -24,12 +24,15 @@ const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const rateLimit = require("express-rate-limit");
+const { notHiddenSql } = require("../members/hidden");
 const { errMessage } = require("../http-error");
 const { getSessionUser } = require("../middleware/auth");
 const { can } = require("../authz/permissions");
 const content = require("../authz/content");
 const { persistUpload } = require("../upload-store");
 const { isSetAvatar } = require("../avatar-set");
+// "Private profile" (Lane C3, src/routes/profile.js); loaded when first used.
+const hiddenFromViewer = (...args) => require("./profile").hiddenFromViewer(...args);
 const { getCatalog, byId: catalogById } = require("../problem-catalog");
 const { sharedCache } = require("../shared-cache");
 const inbox = require("../inbox");
@@ -1037,6 +1040,31 @@ function createSocialRouter(deps) {
 
   const commentAuthorCols = "u.display_name, u.avatar, u.avatar_url, u.role, u.verified";
 
+  /**
+   * ?sort=top|new on a post's replies (docs/redesign/05, post page): top-level replies by likes
+   * (then oldest first) or newest first; replies under a reply keep their order, each run right
+   * after its parent. Without ?sort the order stays oldest first.
+   */
+  function sortThreads(list, sort) {
+    const kids = new Map();
+    const ids = new Set(list.map((c) => c.id));
+    const roots = [];
+    for (const c of list) {
+      if (c.parent_id != null && ids.has(c.parent_id)) {
+        if (!kids.has(c.parent_id)) kids.set(c.parent_id, []);
+        kids.get(c.parent_id).push(c);
+      } else roots.push(c);
+    }
+    roots.sort(sort === "top" ? (a, b) => (b.likes || 0) - (a.likes || 0) || a.id - b.id : (a, b) => b.id - a.id);
+    const out = [];
+    const walk = (c) => {
+      out.push(c);
+      for (const k of kids.get(c.id) || []) walk(k);
+    };
+    roots.forEach(walk);
+    return out;
+  }
+
   router.get(
     "/api/social/posts/:id/comments",
     h(async (req, res) => {
@@ -1073,7 +1101,8 @@ function createSocialRouter(deps) {
           edited_at: r.edited_at || null,
         });
       }
-      res.json({ ok: true, comments: out });
+      const sort = req.query.sort === "top" || req.query.sort === "new" ? req.query.sort : null;
+      res.json({ ok: true, comments: sort ? sortThreads(out, sort) : out, sort: sort || "old" });
     }),
   );
 
@@ -1322,7 +1351,8 @@ function createSocialRouter(deps) {
     {
       const exclude = `c.username <> ?
         AND NOT EXISTS (SELECT 1 FROM social_follows f WHERE f.follower = ? AND f.followee = c.username)
-        AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = c.username) OR (b.blocker = c.username AND b.blocked = ?))`;
+        AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = c.username) OR (b.blocker = c.username AND b.blocked = ?))
+        AND ${notHiddenSql("c.username")}`;
       const ex = [u, u, u, u];
       const myCats = await all(
         `SELECT pb.category, COUNT(*) AS n FROM progress pr JOIN problems pb ON pb.id = pr.problem_rowid
@@ -1389,6 +1419,7 @@ function createSocialRouter(deps) {
           `SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified,
              (SELECT COUNT(*) FROM social_follows f WHERE f.followee = u.username AND f.status = 'accepted') AS followers
            FROM users u WHERE (u.username LIKE ? ESCAPE '\\' OR u.display_name LIKE ? ESCAPE '\\')
+             AND ${notHiddenSql("u.username")}
              AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = u.username) OR (b.blocker = u.username AND b.blocked = ?))
            ORDER BY (u.username = ?) DESC, followers DESC LIMIT 8`,
           [like, like, v, v, q],
@@ -1587,6 +1618,10 @@ function createSocialRouter(deps) {
       const viewer = me(req);
       const rel = await relation(viewer, row.username);
       const visible = await canSee(req, row.username, rel);
+      // A private profile shows others the basics only: never when they were last here.
+      const privateToViewer = await hiddenFromViewer({ get }, req, row.username);
+      // Settings → Privacy: "Show when I'm online" off reads as offline (src/member-privacy.js).
+      await require("../member-privacy").scrubPresence([row], viewer);
       res.json({
         ok: true,
         profile: {
@@ -1601,7 +1636,7 @@ function createSocialRouter(deps) {
           // Staff only: the job title the owner gave them (Admin → Staff access).
           team_title: (row.role && row.role !== "member") || row.team_title ? row.team_title || null : null,
           created_at: row.created_at,
-          last_seen: visible ? row.last_seen : null,
+          last_seen: visible && !privateToViewer ? row.last_seen : null,
           cover: row.cover || "plain",
           accent: row.accent || "brand",
           location: row.location || "",
@@ -1624,7 +1659,8 @@ function createSocialRouter(deps) {
       if (!NAME_RE.test(name)) return res.status(404).json({ ok: false, error: "User not found" });
       const user = await get("SELECT username, xp_override, solved_override FROM users WHERE username = ?", [name]);
       if (!user) return res.status(404).json({ ok: false, error: "User not found" });
-      if (!(await canSee(req, user.username))) return res.json({ ok: true, locked: true });
+      // Followers-only to a stranger, or a "Private profile" (src/routes/profile.js): the locked answer.
+      if (!(await canSee(req, user.username)) || (await hiddenFromViewer({ get }, req, user.username))) return res.json({ ok: true, locked: true });
       const u = user.username;
       const since = new Date(Date.now() - 371 * DAY).toISOString().slice(0, 10);
       // This user's progress is read ONCE (by index) and joined with the

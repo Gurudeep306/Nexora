@@ -129,4 +129,33 @@ function rankAmongMembers(score, bestScores) {
   return { position: above + 1, of };
 }
 
-module.exports = { evaluatePaper, rankAmongMembers, RANK_MIN_MEMBERS };
+/**
+ * Members' median seconds per question on one paper (04 §3.6, the Time
+ * view's members' line): one time map per member (their latest submitted
+ * attempt), and a question is listed only when RANK_MIN_MEMBERS members
+ * spent time on it.
+ * @param {Array<Record<string, number>>} timeMaps  question id → seconds
+ * @returns {Record<string, number>}
+ */
+function membersMedianTimes(timeMaps) {
+  const per = new Map();
+  for (const m of timeMaps) {
+    if (!m || typeof m !== "object") continue;
+    for (const [id, t] of Object.entries(m)) {
+      const n = Number(t);
+      if (!Number.isFinite(n) || n <= 0) continue;
+      if (!per.has(id)) per.set(id, []);
+      per.get(id).push(n);
+    }
+  }
+  const out = {};
+  for (const [id, list] of per) {
+    if (list.length < RANK_MIN_MEMBERS) continue;
+    list.sort((a, b) => a - b);
+    const m = list.length >> 1;
+    out[id] = Math.round(list.length % 2 ? list[m] : (list[m - 1] + list[m]) / 2);
+  }
+  return out;
+}
+
+module.exports = { evaluatePaper, rankAmongMembers, membersMedianTimes, RANK_MIN_MEMBERS };

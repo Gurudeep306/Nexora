@@ -32,6 +32,7 @@ const USER_COLUMNS = new Set([
   "host",
   "reporter",
   "inviter",
+  "author", // social_less: someone chose "show fewer" from this member
 ]);
 
 /** Public content others read and reply to: kept, under the deleted-member name. */
@@ -53,7 +54,11 @@ const KEEP = new Set([
 ]);
 
 /** Tables outside the core store (sqlite_master there doesn't list them). */
-const OTHER_STORES = [{ table: "code_replays", col: "username" }];
+const OTHER_STORES = [
+  { table: "code_replays", col: "username" },
+  // Failed sign-in counts (cache store) are kept under the lower-cased name (src/login-throttle.js).
+  { table: "login_fail", col: "username", lower: true },
+];
 
 const ident = (s) => /^[a-z_][a-z0-9_]*$/i.test(s);
 
@@ -119,8 +124,8 @@ async function deleteAccount(username, { log = () => {} } = {}) {
       count(deleted, table, r?.changes);
     }
   }
-  for (const { table, col } of OTHER_STORES) {
-    const r = await run(`DELETE FROM ${table} WHERE ${col} = ?`, [username]).catch(() => null);
+  for (const { table, col, lower } of OTHER_STORES) {
+    const r = await run(`DELETE FROM ${table} WHERE ${col} = ?`, [lower ? username.toLowerCase() : username]).catch(() => null);
     count(deleted, table, r?.changes);
   }
   const r = await run("DELETE FROM users WHERE username = ?", [username]);
