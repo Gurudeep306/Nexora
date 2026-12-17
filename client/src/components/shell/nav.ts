@@ -128,11 +128,11 @@ export const AREAS: readonly Area[] = [
   {
     id: 'saved',
     label: 'Saved',
-    to: '/bookmarks',
+    to: '/saved',
     icon: 'saved',
     group: 'You',
     go: 'b',
-    owns: (p) => under(p, '/bookmarks'),
+    owns: (p) => under(p, '/bookmarks') || under(p, '/saved'),
     say: { en: ['saved', 'bookmarks', 'saved items'], hi: ['saved dikhao'] },
   },
 ] as const

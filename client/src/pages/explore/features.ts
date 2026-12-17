@@ -109,7 +109,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { id: 'themes', name: 'Twelve themes', what: 'Himalaya, Sakura, Kerala and more — plus your own accent, fonts and text size.', where: 'Appearance', to: '/theme', icon: 'palette' },
       { id: 'dock', name: 'Your Dock', what: 'Choose what is in it, where it sits and how big it is.', where: 'Dock → … → Customize Dock', to: '/settings', icon: 'sliders' },
       { id: 'profile', name: 'Profile and achievements', what: 'Your levels, badges, solved problems and a shareable card.', where: 'Profile', to: '/profile', icon: 'profile' },
-      { id: 'bookmarks', name: 'Bookmarks and submissions', what: 'Everything you saved and every solution you sent.', where: 'Bookmarks', to: '/bookmarks', icon: 'bookmarks' },
+      { id: 'bookmarks', name: 'Saved', what: 'Everything you saved in one list: problems, GATE questions, lessons, posts and messages, with reminders.', where: 'Saved (menu, under You)', to: '/saved', icon: 'bookmarks', tags: 'bookmarks saved later remind' },
     ],
   },
 ]
