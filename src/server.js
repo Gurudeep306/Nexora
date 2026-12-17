@@ -42,6 +42,7 @@ const {
   requireSelfOrAdmin,
 } = require("./middleware/auth");
 const { createAuthRouter } = require("./routes/auth");
+const { createPasskeysRouter } = require("./routes/passkeys");
 const { appTarget, makePass, takePass, appSigninUrl } = require("./app-handoff");
 const { createLearningRouter } = require("./routes/learning");
 const { createLearnRouter } = require("./routes/learn");
@@ -5540,6 +5541,8 @@ app.use(
     calcStreak,
   }),
 );
+// Passkeys (src/routes/passkeys.js): sign in with a fingerprint, face or device PIN.
+app.use(createPasskeysRouter({ get, all, run, getSessionUser, persistSessionUser, requireAuthenticatedUser }));
 
 /* ── Owner / admin system: /api/admin/*, /api/site/*, /api/reports ── */
 // Filled in once socket.io is up (below): presence, per-user pushes,

@@ -1396,6 +1396,21 @@ async function initAdminTables() {
       used_at INTEGER
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(username)"],
+    // Passkeys (src/routes/passkeys.js): WebAuthn credentials. Only the public key is kept.
+    [`CREATE TABLE IF NOT EXISTS passkeys (
+      id TEXT PRIMARY KEY,
+      username TEXT NOT NULL,
+      public_key BLOB NOT NULL,
+      counter INTEGER NOT NULL DEFAULT 0,
+      transports TEXT,
+      aaguid TEXT,
+      device_type TEXT,
+      backed_up INTEGER NOT NULL DEFAULT 0,
+      name TEXT,
+      created_at INTEGER NOT NULL,
+      last_used_at INTEGER
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_passkeys_user ON passkeys(username)"],
     [`CREATE TABLE IF NOT EXISTS site_settings (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL,
