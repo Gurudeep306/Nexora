@@ -19,8 +19,10 @@ import { RightPanel } from '../panels/RightPanel'
 import { setDevice, useShell } from '../shellStore'
 import { InboxList } from './InboxList'
 import { useInbox, type InboxView } from './useInbox'
+import { PAGE_VIEWS } from './inboxPage'
 
 const DENSE_KEY = 'nexora:inbox-dense'
+
 const readDense = () => {
   try {
     return localStorage.getItem(DENSE_KEY) === '1'
@@ -52,12 +54,26 @@ function useFriendRequests(username: string | undefined) {
 }
 
 /** The Inbox's content and its ⋯ menu, for the panel and the /inbox page. */
-export function useInboxBody({ onNavigate, page = false }: { onNavigate?: () => void; page?: boolean }) {
+export function useInboxBody({
+  onNavigate,
+  page = false,
+  pageView,
+  selection,
+}: {
+  onNavigate?: () => void
+  page?: boolean
+  /** The /inbox page: the view comes from the address and its four tabs are links (05 §7). */
+  pageView?: InboxView
+  /** The /inbox page: rows can be selected for the bulk bar. */
+  selection?: { selected: ReadonlySet<number>; onSelect: (ids: number[], on: boolean) => void }
+}) {
   const { user } = useAuth()
   const socket = useSocket()
-  const [tab, setTab] = useState<'priority' | 'all'>('priority')
-  const [filter, setFilter] = useState<'none' | 'snoozed' | 'cleared'>('none')
+  const [ownTab, setTab] = useState<'priority' | 'all'>('priority')
+  const [ownFilter, setFilter] = useState<'none' | 'snoozed' | 'cleared'>('none')
   const [dense, setDense] = useState(readDense)
+  const tab: 'priority' | 'all' = pageView === 'all' ? 'all' : pageView ? 'priority' : ownTab
+  const filter: 'none' | 'snoozed' | 'cleared' = pageView ? (pageView === 'snoozed' || pageView === 'cleared' ? pageView : 'none') : ownFilter
   const view: InboxView = filter === 'none' ? tab : filter
   const inbox = useInbox(view, true)
   const chats = useChatUnread(user?.username ?? '', socket)
@@ -66,14 +82,18 @@ export function useInboxBody({ onNavigate, page = false }: { onNavigate?: () => 
 
   const menu = (
     <>
-      <DropdownMenuItem onClick={() => void inbox.readAll()}>Mark all read</DropdownMenuItem>
-      <DropdownMenuSeparator />
-      <DropdownMenuRadioGroup value={filter} onValueChange={(v) => setFilter(v as typeof filter)}>
-        <DropdownMenuRadioItem value="none" closeOnClick>Inbox</DropdownMenuRadioItem>
-        <DropdownMenuRadioItem value="snoozed" closeOnClick>Snoozed</DropdownMenuRadioItem>
-        <DropdownMenuRadioItem value="cleared" closeOnClick>Done (kept 30 days)</DropdownMenuRadioItem>
-      </DropdownMenuRadioGroup>
-      <DropdownMenuSeparator />
+      {!pageView && (
+        <>
+          <DropdownMenuItem onClick={() => void inbox.readAll()}>Mark all read</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuRadioGroup value={filter} onValueChange={(v) => setFilter(v as typeof filter)}>
+            <DropdownMenuRadioItem value="none" closeOnClick>Inbox</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="snoozed" closeOnClick>Snoozed</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="cleared" closeOnClick>Done (kept 30 days)</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator />
+        </>
+      )}
       <DropdownMenuCheckboxItem
         checked={dense}
         onCheckedChange={(on) => {
@@ -93,7 +113,16 @@ export function useInboxBody({ onNavigate, page = false }: { onNavigate?: () => 
 
   const body = (
     <div className="ib" data-page={page || undefined}>
-      {filter === 'none' ? (
+      {pageView ? (
+        <nav className="ib-tabs" aria-label="Inbox views">
+          {PAGE_VIEWS.map((v) => (
+            <Link key={v.id} to={v.id === 'priority' ? '/inbox' : `/inbox?view=${v.id}`} replace className="ib-tab" aria-current={view === v.id ? 'page' : undefined}>
+              {v.label}
+              {v.id === 'priority' && inbox.priorityUnread > 0 && <span className="ib-count">{inbox.priorityUnread}</span>}
+            </Link>
+          ))}
+        </nav>
+      ) : filter === 'none' ? (
         <div className="ib-tabs" role="tablist" aria-label="Inbox">
           {(['priority', 'all'] as const).map((t) => (
             <button
@@ -119,7 +148,7 @@ export function useInboxBody({ onNavigate, page = false }: { onNavigate?: () => 
           </button>
         </div>
       )}
-      <div id={`${tabsId}-panel`} role={filter === 'none' ? 'tabpanel' : undefined} aria-labelledby={filter === 'none' ? `${tabsId}-${tab}` : undefined} className="ib-scroll" data-scroll="panel">
+      <div id={`${tabsId}-panel`} role={filter === 'none' && !pageView ? 'tabpanel' : undefined} aria-labelledby={filter === 'none' && !pageView ? `${tabsId}-${tab}` : undefined} className="ib-scroll" data-scroll="panel">
         {filter === 'none' && (chats > 0 || friends > 0) && (
           <ul className="ib-waiting" aria-label="Also waiting">
             {chats > 0 && (
@@ -132,7 +161,7 @@ export function useInboxBody({ onNavigate, page = false }: { onNavigate?: () => 
             )}
             {friends > 0 && (
               <li>
-                <Link to="/social?tab=friends" className="ib-wait" onClick={onNavigate}>
+                <Link to="/social?tab=friends&view=requests" className="ib-wait" onClick={onNavigate}>
                   <Icon line="community" size={16} />
                   {friends} friend {friends === 1 ? 'request' : 'requests'}
                 </Link>
@@ -159,7 +188,7 @@ export function useInboxBody({ onNavigate, page = false }: { onNavigate?: () => 
             {filter === 'snoozed' ? 'Nothing snoozed.' : filter === 'cleared' ? 'Nothing done in the last 30 days.' : tab === 'priority' ? "You're all caught up." : 'Replies, mentions and invites will show here.'}
           </p>
         ) : (
-          <InboxList groups={inbox.groups} view={view} dense={dense} onNavigate={onNavigate} onTriage={(rows, action, until) => inbox.triage(rows, action, { until })} />
+          <InboxList groups={inbox.groups} view={view} dense={dense} onNavigate={onNavigate} selection={selection} onTriage={(rows, action, until) => inbox.triage(rows, action, { until })} />
         )}
       </div>
     </div>
