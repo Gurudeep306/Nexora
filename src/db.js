@@ -1754,6 +1754,19 @@ async function initGateTables() {
       updated_at INTEGER NOT NULL,
       PRIMARY KEY (username, subject, lesson)
     )`],
+    // Where each member left each lesson, on any device (src/routes/reading.js).
+    [`CREATE TABLE IF NOT EXISTS reading_positions (
+      username TEXT NOT NULL,
+      key TEXT NOT NULL,
+      anchor TEXT,
+      frac REAL NOT NULL DEFAULT 0,
+      page INTEGER,
+      step INTEGER,
+      device TEXT NOT NULL DEFAULT 'desktop',
+      updated_at INTEGER NOT NULL,
+      PRIMARY KEY (username, key)
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_reading_positions_recent ON reading_positions(username, updated_at)"],
     // GATE Notes reader: the student's highlights and margin notes. A
     // highlight is found again by its quote plus a little text on each side.
     [`CREATE TABLE IF NOT EXISTS gate_notes_highlights (
