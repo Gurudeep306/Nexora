@@ -213,7 +213,8 @@ async function createSolution({ username, kind, target, source, images, note }) 
     source,
     images: JSON.stringify(urls),
     note: typeof note === "string" ? note.trim().slice(0, NOTE_MAX) : "",
-    visibility: "private",
+    // Private until shared, unless the member chose "Shared" for new ones (Settings → Privacy).
+    visibility: await require("../member-privacy").handDefault(username),
     created_at: now,
     updated_at: now,
   };
@@ -535,7 +536,7 @@ function createHandRouter() {
           source: "notes",
           images: JSON.stringify([url]),
           note: "",
-          visibility: "private",
+          visibility: await require("../member-privacy").handDefault(username),
           created_at: now,
           updated_at: now,
         };

@@ -19,6 +19,9 @@ import 'virtual:nexora-theme.css'
 import './theme/styles.css'
 import './theme/themes.css'
 import './theme/personal.css'
+// Nexora Ink (docs/redesign): tokens, then the bridge that points old names at them. Both apply only under <html data-ui="ink">.
+import './styles/ink.css'
+import './styles/ink-bridge.css'
 import { loadCodeFont, loadUiFont } from './theme/fontLoaders'
 import App from './App'
 import { AuthProvider } from './context/AuthContext'
@@ -29,8 +32,10 @@ import { ThemeProvider } from './context/ThemeContext'
 import { DefaultStyleSync } from './components/look/DefaultStyleSync'
 import { initFaviconFx } from './lib/faviconFx'
 import { initSentry } from './lib/sentry'
+import { initVitals } from './lib/vitals'
 
 initSentry()
+initVitals()
 // The first-paint script has already put the chosen fonts on <html>; start
 // fetching them now, before React renders, so the swap is as early as it can be.
 void loadUiFont(document.documentElement.dataset.font ?? '')

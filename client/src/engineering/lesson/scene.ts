@@ -30,14 +30,29 @@
              machine instead of a browser and a server, and its actions
              are the machine's (step, run, set, encode, reset)
 
+    worlds   { b, view, labels }: two worlds side by side (FEATURES.md B2,
+             views/time/TwoWorlds.tsx): world A is the scene itself, world B
+             the same with its own `entry` (another version of the server)
+             and/or `actions`; `view` is the view they are compared in
+             ('wire', 'server' or 'browser'); `labels` are the keys of the two
+             names, the en.md blocks `label scene.<scene>.<key>`
+    knobs    what-if knobs of the scene's own (FEATURES.md B3): each
+             { id, label, values } (label: a `label scene.<scene>.<key>`
+             block, values: the first is the default); `vary(values)` gives
+             the actions for chosen values, and turning a knob plays the scene
+             again with them (views/knobs/KnobLab.tsx). `compare` is the view
+             the "compare" button lines the two runs up in (default 'wire')
+
   A scene with no actions shows its views with nothing played yet.
 */
 import type { MachineAction } from '../engines/machine/core/engine.ts'
-import type { SceneStory, StoryAction, StoryRun } from '../views/time/story.ts'
+import type { SceneStory, StoryAction, StoryRecord, StoryRun } from '../views/time/story.ts'
 import { firstActions, machineStory, playStory, storyRecord } from '../views/time/story.ts'
 import type { ViewId } from '../views/Stage.tsx'
 import type { LessonBundle } from './content.ts'
 import type { VisitModel } from '../engines/wire/core/visit.ts'
+import type { WorldView } from '../views/time/TwoWorlds.tsx'
+import type { KnobDef, KnobValue } from '../views/knobs/knobs.ts'
 
 export interface SceneDef {
   views: ViewId[]
@@ -52,6 +67,45 @@ export interface SceneDef {
   model?: Partial<VisitModel>
   dns?: { name: string; type?: string }
   machine?: (number | string)[]
+  worlds?: { b: { entry?: string; actions?: StoryAction[] }; view: WorldView; labels: [string, string] }
+  knobs?: { id: string; label: string; values: KnobValue[] }[]
+  vary?: (values: Record<string, KnobValue>) => StoryAction[]
+  compare?: WorldView
+}
+
+/** A word of a scene's own (the en.md block `label scene.<scene>.<key>`), else the key itself. */
+export function sceneLabel(bundle: LessonBundle, sceneName: string, key: string): string {
+  return bundle.blocks[`label scene.${sceneName}.${key}`]?.trim() || key
+}
+
+/** The two records of a "two worlds" scene: the scene itself, and the same with world B's entry and actions. */
+export function worldRecords(bundle: LessonBundle, scene: SceneDef): [SceneStory, SceneStory] {
+  const a = sceneRecord(bundle, scene)
+  const b = sceneRecord(bundle, { ...scene, entry: scene.worlds?.b.entry ?? scene.entry, actions: scene.worlds?.b.actions ?? scene.actions })
+  return [a, b]
+}
+
+/** A knob scene's knobs, named in the lesson's words (views/knobs/knobs.ts KnobDef). */
+export function sceneKnobs(bundle: LessonBundle, sceneName: string, scene: SceneDef): KnobDef[] {
+  return (scene.knobs ?? []).map((k) => ({ id: k.id, label: k.label, name: sceneLabel(bundle, sceneName, k.label), values: k.values }))
+}
+
+/** A knob scene's opening record, ready for the knob lab; null when the scene has no knobs or plays the toy machine. */
+export function knobRecord(bundle: LessonBundle, scene: SceneDef): StoryRecord | null {
+  if (!scene.vary || !scene.knobs?.length) return null
+  const record = variedRecord(sceneRecord(bundle, scene), scene)
+  return record.engine === 'browser' ? record : null
+}
+
+/** A knob scene's record with the actions its chosen values give (the defaults when none are chosen). */
+export function variedRecord(record: SceneStory, scene: SceneDef): SceneStory {
+  if (!scene.vary || !scene.knobs?.length || record.engine !== 'browser') return record
+  const values: Record<string, KnobValue> = {}
+  for (const k of scene.knobs) {
+    const v = record.knobs[k.id]
+    values[k.id] = v !== undefined && k.values.includes(v) ? v : k.values[0]!
+  }
+  return { ...record, actions: scene.vary(values) }
 }
 
 const base = (f: string) => f.split('/').pop()!

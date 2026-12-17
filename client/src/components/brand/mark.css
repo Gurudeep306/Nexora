@@ -1,0 +1,8 @@
+/* The mark's full stop (06 A1; 00-decisions D3, D4): vermilion, dot only. Under the Ink look the
+   site's `--stop` token decides; the older look gets the same two values by mode. */
+:root {
+  --mark-stop: var(--stop, #ce2c1d);
+}
+:root[data-mode='dark'] {
+  --mark-stop: var(--stop, #f75f4c);
+}

@@ -46,6 +46,7 @@ import busyRun from '../../../../../tests/fixtures/engineering/events/busy.json'
 import noResendRun from '../../../../../tests/fixtures/engineering/events/pilot-no-resend.json'
 import { dnsSteps, modelLookup, modelTiming, oneStepEach, visitEvents } from '@/engineering/engines/wire/core/visit'
 import slowRun from '../../../../../tests/fixtures/engineering/events/pilot-slow.json'
+import addressesRun from '../../../../../tests/fixtures/engineering/data/addresses.json'
 import shopMapRun from '../../../../../tests/fixtures/engineering/map/shop-run.json'
 import designRuns from '../../../../../tests/fixtures/engineering/design/runs.json'
 import { LoadedDesign } from '@/engineering/views/design/LoadedDesign'
@@ -62,6 +63,7 @@ interface Run {
 }
 const pilot = pilotRun as unknown as Run
 const busy = busyRun as unknown as Run
+const addresses = addressesRun as unknown as Run
 const noResend = noResendRun as unknown as Run
 const slow = slowRun as unknown as Run
 
@@ -77,7 +79,7 @@ const playHere = (record: StoryRecord): Promise<StoryRun> => playStory(record, {
 const seqOf = (r: Run, kind: string) => r.events.find((e) => e.kind === kind)?.seq ?? 0
 const stepOfSeq = (r: Run, seq: number) => Math.max(0, r.steps.findIndex((s) => seq >= s.from && seq <= s.to))
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles', 'design', 'message', 'visit', 'machine'] as const
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles', 'design', 'message', 'data', 'visit', 'machine'] as const
 /** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
 const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
@@ -171,6 +173,28 @@ function VisitSection({ only }: { only: 'light' | 'dark' | null }) {
       </Case>
       <Case title={`${t('eng.ui.gallery.wide')} · ${t('eng.ui.wire.lab')}`}>
         <Modes only={only} label={`${t('eng.ui.gallery.wide')} · ${t('eng.ui.wire.lab')}`}>{(label) => <Stage label={label} provenance="Model" events={look} steps={dnsSteps(look)} views={['wire']} lang="en" layout={WIDE} initialStep={2} />}</Modes>
+      </Case>
+    </>
+  )
+}
+
+/** The Data view (lane A's ask 3): what the server's stores hold after each step. */
+function DataSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const common = { provenance: 'Recorded' as const, files: pilot.files, file: 'server.js', events: addresses.events, steps: addresses.steps }
+  return (
+    <>
+      <Case title={t('eng.ui.gallery.wide')}>
+        <Modes only={only} label={t('eng.ui.gallery.wide')}>{(label) => <Stage label={label} {...common} views={['data', 'server']} lang="en" layout={WIDE} initialStep={2} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.phone')} phone>
+        <Modes only={only} label={t('eng.ui.gallery.phone')}>{(label) => <Stage label={label} {...common} views={['data', 'server']} lang="en" layout="phone" initialStep={1} />}</Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} {...common} views={['data']} lang="pseudo" layout="phone" initialStep={4} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.empty')}>
+        <Modes only={only} label={t('eng.ui.gallery.empty')}>{(label) => <Stage label={label} {...common} events={[]} steps={[]} views={['data']} lang="en" layout={WIDE} />}</Modes>
       </Case>
     </>
   )
@@ -513,6 +537,7 @@ export default function EngineeringGalleryPage() {
     design: t('eng.ui.gallery.design'),
     message: t('eng.ui.gallery.message'),
     visit: t('eng.ui.gallery.visit'),
+    data: t('eng.ui.gallery.data'),
     machine: t('eng.ui.gallery.machine'),
   }
   return (
@@ -539,6 +564,7 @@ export default function EngineeringGalleryPage() {
         {section === 'roles' && <RolesSection only={only} />}
         {section === 'message' && <MessageSection only={only} />}
         {section === 'visit' && <VisitSection only={only} />}
+        {section === 'data' && <DataSection only={only} />}
         {section === 'design' && <DesignSection only={only} />}
         {section === 'machine' && <MachineSection only={only} />}
       </section>

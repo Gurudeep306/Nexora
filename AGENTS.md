@@ -210,10 +210,12 @@ from a range, since test files run in parallel and a clash fails the run.
 - **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab` in dev). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar.
 - **Premium look, site-wide (2026).** See `docs/ui/premium.md`:
   - The NexoraGuru mark is "One line": the N and G written by hand in one
-    line of ink with a shared stem, and a clay full stop where the pen stops
+    line of ink with a shared stem, and a vermilion full stop where the pen stops
     (`MARK_N`, `MARK_G`, `MARK_DOT` and `markSvg` in
     `client/src/components/brand/traversal.ts`). The ink takes the text colour;
-    the full stop is clay. It is drawn to be animated: `LogoMark interactive`
+    the full stop is vermilion (`MARK_STOP`: `#CE2C1D` on light grounds,
+    `#F75F4C` on dark; `var(--mark-stop)` in the page; owner's choice
+    2026-12-17, tested by `tests/brand-mark.test.js`). It is drawn to be animated: `LogoMark interactive`
     writes it once (top bar, landing, sign-in), `LogoMark write` writes it on
     mount, and `MarkLoader` keeps writing it (the page loader); the boot screen
     in `client/index.html` writes it in plain CSS. Don't add gradients, glows
@@ -349,6 +351,13 @@ from a range, since test files run in parallel and a clash fails the run.
   ("RTP extension ID reassignment") the link rebuilds itself from the side
   that started it (`mesh.ts`, unstick/rebuild); keep that. Large audiences need the video server (Cloudflare or LiveKit,
   Admin → Live); direct mode holds 5 devices.
+  Rooms have a name the host changes (`PATCH /api/live/rooms/:code`); a
+  lecture opens in `prelive` until the teacher's `POST …/golive`. In
+  `signal.js` hands queue by `raisedAt` (raising again goes last) and lower
+  themselves after the owner's own `spoke` ping (3 s, mic on); `caption` and
+  `laser` pass straight on to the room, never stored, each with its own
+  per-socket budget, and lecture viewers send neither. Tests start their
+  server with `tests/helpers/live-server.js`.
 - **Messages, alerts and invites**: chats live in Community → Messages
   (`/social?tab=messages`; `/messages` only redirects there). That view fits
   the window exactly (`useFitHeight` in `MessagesTab.tsx`) so only the chat
@@ -488,7 +497,12 @@ from a range, since test files run in parallel and a clash fails the run.
   off-topic and live-exam turns get a rule reply. It walks only free
   providers (Admin → AI models, `features.tutor` first) and fails over; if
   all fail it answers from the verified solution or says it can't, never
-  guesses. **Code by voice** (`voice/code/`, lane C, no AI): with a code
+  guesses. Hint mode (`mode: 'hint'`, `target: { kind, id }`, no text = next
+  rung) feeds the "Stuck?" strip: rungs given today are kept per member and
+  item (`src/voice/hints.js`, India's day; `GET /api/voice/guru/ladder`),
+  each named (Nudge … Verified solution), with cites only to our own lesson
+  sections from the notes' coverage map (`src/voice/cites.js`; never worked
+  examples or the "GATE questions" section). **Code by voice** (`voice/code/`, lane C, no AI): with a code
   editor in use the mic edits it — "line 12 pe jao", "rename i to j" (skips
   strings, comments and fields), "for loop 0 se n tak" (written in the
   editor's language), "read line 5", "read my code", "undo"; each edit is one
@@ -627,10 +641,16 @@ the model farm.
   database; systems, debugging, using AI well), taught with live,
   deterministic engines instead of videos. The whole plan is in
   `docs/engineering/`. Built so far: the engines, the views and the lesson
-  player (`client/src/engineering/`, `pages/engineering/`; the `/engineering`
-  home page says "coming soon" until Release 1, while published lessons open
-  at their own address; staff see the fixture lesson at
-  `/engineering-preview`), the progress API (`src/routes/engineering.js`, done
+  player (`client/src/engineering/`, `pages/engineering/`; staff see the
+  fixture lesson at `/engineering-preview`), the hub `/engineering` (P30,
+  `pages/engineering/hub/`: the live panel on the visitor's own request, the
+  path of all 17 modules from `content/engineering/curriculum.json`, built by
+  `scripts/engineering/build-curriculum.mjs` from `CURRICULUM.md`), module
+  pages, interview practice and labs, open to everyone (`release.ts`) with a
+  menu item and a Dock pin; visitors without an account may try the hub, the
+  labs and lessons 00-00 and 00-01 (`guest.ts`, the same list in
+  `src/authz/access.js`), and their device progress joins their account on
+  sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done
   only when earned: every prediction, AI check, the check and one drill), and
   its place in Courses ("Nexora Engineering"), Explore and search, and
   "Ask about this" under the stage (answers from the engine record first, then
