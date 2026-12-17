@@ -3,7 +3,7 @@
 // member's first answer; null under 20 members) and yesterday's share right.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startGateServer } = require('./helpers/gate-server');
+const { startGateServer } = require('./lane-c3/gate-server');
 const { dailyQuestionId } = require('../src/routes/gate-me');
 const { isoDay, addDays } = require('../src/gate/attempts');
 const { loadGateBank } = require('../src/routes/gate');

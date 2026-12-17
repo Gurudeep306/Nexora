@@ -3,7 +3,7 @@
 // 30 members count; IT papers sit inside CSE; cached for an hour.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startGateServer } = require('./helpers/gate-server');
+const { startGateServer } = require('./lane-c3/gate-server');
 const { loadGateBank } = require('../src/routes/gate');
 
 const bank = loadGateBank();
