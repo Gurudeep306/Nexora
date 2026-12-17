@@ -68,7 +68,7 @@ export function Confetti({ burstKey, count = 46 }: { burstKey: string | number; 
       color: PAPER[i % PAPER.length],
     }))
     return createPortal(
-      <div className="pointer-events-none fixed inset-0 z-[90] overflow-hidden" aria-hidden="true">
+      <div data-ink-fx="" className="pointer-events-none fixed inset-0 z-[90] overflow-hidden" aria-hidden="true">
         {slips.map((p) => (
           <motion.span
             key={p.id}

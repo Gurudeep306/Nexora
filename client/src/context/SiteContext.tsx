@@ -3,6 +3,7 @@ import { api, SITE_ACCESS_EVENT } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import { useSocket } from '@/lib/socket'
 import { useToast } from '@/components/ui'
+import { isInkMode, syncInk } from '@/lib/ink'
 import { ALL_ON, featureForPath, type Announcement, type BlockedPart, type FeatureFlag, type SiteStatus } from '@/lib/site'
 
 /**
@@ -72,6 +73,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     try {
       const next = await api.get<SiteStatus>('/api/site/status')
       setStatus(next)
+      // The Nexora Ink switch: cached for the next first paint and applied now (lib/ink.ts).
+      syncInk(isInkMode(next.ink) ? next.ink : 'off', !!next.me?.isStaff)
       if (next.banned) setBan(next.banned)
     } catch {
       /* offline / server down — keep what we have */

@@ -117,6 +117,7 @@ Pages and parts merged behind the `ui_ink` switch (seen only by staff until the 
 
 | Date | Phase | What (with link) | What to look at |
 |---|---|---|---|
+| 2026-12-17 | 1a | The Nexora Ink switch (Admin → Site → Nexora Ink: Off / Staff / On), the colours of Ink night and Paper, and the bridge that turns every old page flat Ink (Gurudeep306/Nexora pull request "Nexora Ink 1a") | With the switch on Staff, open any page: the colours change, boxes go flat, the sparkles and specks go. The layout and fonts are still today's; they change in later steps. Open any page with `?ink=0` to compare with today's look. |
 
 ## Notes (deviations from the plan, reverts, licence findings)
 
@@ -125,3 +126,5 @@ Pages and parts merged behind the `ui_ink` switch (seen only by staff until the 
 | 2026-12-17 | 0 | Plan conflicts settled by the owner's answers: code theme (01 §12 over 04 §2.3.4), incoming-call buttons (02 §13 over 05 §23.1), console default look (04 §3.5.3 over D43's single "Calm" default), presence dot (04/05 over 01 §11.30). |
 | 2026-12-17 | 0 | The Inbox is planned twice (02 §9 `inbox_state` + `/api/inbox`; 05 §7 `notification_state` in `social.js`). Lane C builds one: 02 §9's server, which the 05 §7 page then reuses. |
 | 2026-12-17 | 0 | Leaderboard eligibility is 10 answers (owner), not the 20 in 04 §3.13. |
+| 2026-12-17 | 1a | The colours are written in OKLCH computed exactly from the approved hex values (00 §3), not from the rounded OKLCH numbers in research/08 §2.6, so the screen shows exactly the approved colours. A test checks every token round-trips to its hex. |
+| 2026-12-17 | 1a | Old pages dimmed "not started" chapter and subject cards with opacity; under Ink that pushed grey text below 4.5:1, so the bridge removes the dimming (the state still shows in each card). The Admin header's "Public" status chip already fails contrast on the live site today (both looks); the admin redesign (12e) replaces it. |

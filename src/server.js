@@ -42,12 +42,14 @@ const {
   requireSelfOrAdmin,
 } = require("./middleware/auth");
 const { createAuthRouter } = require("./routes/auth");
+const { createPasskeysRouter } = require("./routes/passkeys");
 const { appTarget, makePass, takePass, appSigninUrl } = require("./app-handoff");
 const { createLearningRouter } = require("./routes/learning");
 const { createLearnRouter } = require("./routes/learn");
 const { createCoursesRouter } = require("./routes/courses");
 const { createGateRouter, loadGateBank } = require("./routes/gate");
 const { createGateMeRouter } = require("./routes/gate-me");
+const { createGatePapersRouter } = require("./routes/gate-papers");
 const { createGateNotesRouter, loadGateNotes } = require("./routes/gate-notes");
 const { createStudioRouter } = require("./routes/studio");
 const { createAgentRouter } = require("./routes/agent");
@@ -3725,6 +3727,8 @@ const { NEXUS_NODES } = require("./nexus/dsa-nodes");
 const nexusSubjects = require("./nexus/subjects");
 const nexusCache = require("./nexus/user-cache");
 const nexusRanks = require("./nexus/ranks");
+// Placeholder accounts (the deleted-member one) stay out of lists, boards and search.
+const { notHiddenSql } = require("./members/hidden");
 
 const ZONE_NAMES = [
   "",
@@ -5539,6 +5543,8 @@ app.use(
     calcStreak,
   }),
 );
+// Passkeys (src/routes/passkeys.js): sign in with a fingerprint, face or device PIN.
+app.use(createPasskeysRouter({ get, all, run, getSessionUser, persistSessionUser, requireAuthenticatedUser }));
 
 /* ── Owner / admin system: /api/admin/*, /api/site/*, /api/reports ── */
 // Filled in once socket.io is up (below): presence, per-user pushes,
@@ -5561,10 +5567,14 @@ app.use(adminApi.router);
 
 /* ── Social network + public profiles: /api/social/*, /api/profiles/* ── */
 app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel, calcStreak }).router);
+// Saved: every saved thing in one list, and reminders (src/routes/saved.js).
+app.use(require("./routes/saved").createSavedRouter());
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Your own account: delete it (src/routes/me.js, src/account-delete.js).
 app.use(require("./routes/me").createMeRouter({ verifyPassword, realtime, isTrustedOrigin }));
+// Where each member left each lesson, on any device (src/routes/reading.js).
+app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.
@@ -5943,7 +5953,7 @@ async function computeLeaderboard(type, limit) {
       -- Per-user totals kept in step with progress / daily_activity by
       -- triggers (src/db.js initUserStats): ~2 rows read per user.
       LEFT JOIN user_stats us ON us.username = u.username
-      WHERE u.username IS NOT NULL
+      WHERE u.username IS NOT NULL AND ${notHiddenSql("u.username")}
       ORDER BY ${type === "solved" ? "total_solved DESC, total_xp DESC" : "total_xp DESC, total_solved DESC"}
       LIMIT ?`,
       [type === "streak" ? 500 : limit],
@@ -6304,6 +6314,7 @@ app.use(require("./routes/today").createTodayRouter({ all }));
 app.use(createGateRouter());
 // GATE learning platform: attempts, progress, review, tests, plan, leaderboard
 app.use(createGateMeRouter());
+app.use(createGatePapersRouter());
 // GATE Notes: the course reader (compiled lessons) + per-user study state
 app.use(createGateNotesRouter());
 // Nexora Engineering: labs judged on the server and Go deeper answers
@@ -6963,6 +6974,12 @@ io.on("connection", (socket) => {
     const tick = () => startStatementBackfill({ auto: true }).catch((e) => console.warn("[backfill]", e.message));
     setTimeout(tick, 2 * 60_000).unref?.();
     setInterval(tick, 6 * 3600_000).unref?.();
+  }
+
+  // Inbox: cleared notifications are kept 30 days (src/inbox.js). Each
+  // member's are also tidied when they open their Inbox.
+  if (process.env.NODE_ENV !== "test") {
+    setInterval(() => require("./inbox").purgeCleared().catch((e) => console.warn("[inbox]", e.message)), 24 * 3600_000).unref?.();
   }
 
   // Problem sources an admin marked for daily syncing (checked hourly).

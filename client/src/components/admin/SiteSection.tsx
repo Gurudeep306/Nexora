@@ -38,6 +38,12 @@ function useAct() {
   return { busy, act }
 }
 
+const INK_CHOICES = [
+  { id: 'off', name: 'Off', line: 'Everyone sees today’s look', done: 'Nexora Ink off' },
+  { id: 'staff', name: 'Staff', line: 'Only staff see the new look', done: 'Nexora Ink on for staff' },
+  { id: 'on', name: 'On', line: 'Everyone sees the new look', done: 'Nexora Ink on for everyone' },
+] as const
+
 /** Private mode, early access, registrations, feature flags, maintenance (site.settings). */
 export function SiteSettingsPanel() {
   const { data, loading, error, refetch } = useApi(() => api.get<SiteAdmin>('/api/admin/site'), [])
@@ -49,6 +55,8 @@ export function SiteSettingsPanel() {
   const [entry, setEntry] = useState('')
   const [note, setNote] = useState('')
   const [confirmPrivate, setConfirmPrivate] = useState<boolean | null>(null)
+  const [confirmFull, setConfirmFull] = useState(false)
+  const [backByDraft, setBackBy] = useState<string | null>(null)
 
   if (loading && !data) {
     return (
@@ -65,6 +73,7 @@ export function SiteSettingsPanel() {
   const message = messageDraft ?? s.private_mode.message
   const maint = maintDraft ?? s.maintenance.message
   const shortcut = shortcutDraft ?? s.notes_shortcut_url ?? ''
+  const backBy = backByDraft ?? (s.maintenance.backBy ? istClock(s.maintenance.backBy) : defaultBackBy())
   const on = data.privateActive
 
   return (
@@ -255,6 +264,34 @@ export function SiteSettingsPanel() {
       </Panel>
 
       <Panel
+        icon="palette"
+        title="Nexora Ink"
+        description="The new look, built in steps. Staff: only staff see it (open any page with ?ink=0 to compare). On: everyone sees it."
+      >
+        <div role="radiogroup" aria-label="Nexora Ink" className="grid grid-cols-3 gap-2">
+          {INK_CHOICES.map((c) => {
+            const current = (s.ui_ink ?? 'off') === c.id
+            return (
+              <button
+                key={c.id}
+                type="button"
+                role="radio"
+                aria-checked={current}
+                disabled={busy === 'ink'}
+                onClick={() => {
+                  if (!current) act('ink', () => api.put('/api/admin/site/ui-ink', { mode: c.id }), c.done, refetch)
+                }}
+                className={`ui-solid rounded-xl bg-bg-surface p-3 text-left transition-colors ${current ? 'ring-1 ring-accent-brand' : 'hover:bg-bg-surface-2'}`}
+              >
+                <span className="block text-[13.5px] font-medium text-text-primary">{c.name}</span>
+                <span className="block text-[12px] text-text-muted">{c.line}</span>
+              </button>
+            )
+          })}
+        </div>
+      </Panel>
+
+      <Panel
         icon="link"
         title="iPad Notes shortcut"
         description={
@@ -289,6 +326,55 @@ export function SiteSettingsPanel() {
         </div>
       </Panel>
 
+      <Panel
+        icon="wrench"
+        title="Full maintenance"
+        description={
+          s.maintenance.full
+            ? 'On: members see a 503 page until you turn it off. Staff can sign in and use the site.'
+            : "Serves a 503 page with a 'back by' time; search engines keep your pages. Staff can still sign in."
+        }
+        actions={
+          <Toggle
+            label="Full maintenance"
+            checked={s.maintenance.full}
+            disabled={busy === 'full'}
+            onChange={(full) =>
+              full
+                ? /^\d\d:\d\d$/.test(backBy) && setConfirmFull(true)
+                : act('full', () => api.put('/api/admin/site/maintenance', { enabled: s.maintenance.enabled, message: s.maintenance.message, full: false }), 'Site is open again', refetch)
+            }
+          />
+        }
+      >
+        <label className="flex items-center gap-2 text-sm text-text-secondary">
+          Back by
+          <input className="nx-input w-32" type="time" value={backBy} onChange={(e) => setBackBy(e.target.value)} aria-label="Back by (IST)" />
+          IST
+        </label>
+      </Panel>
+
+      <Confirm
+        open={confirmFull}
+        onClose={() => setConfirmFull(false)}
+        danger
+        title="Turn on full maintenance?"
+        confirmLabel="Turn on"
+        onConfirm={() =>
+          act(
+            'full',
+            () => api.put('/api/admin/site/maintenance', { enabled: s.maintenance.enabled, message: s.maintenance.message, full: true, backBy: nextIst(backBy) }),
+            'Full maintenance on',
+            () => {
+              setBackBy(null)
+              refetch()
+            },
+          )
+        }
+      >
+        {`Everyone except staff gets the "being updated" page, back by ${backBy} IST. Members who are signed in see it on their next click.`}
+      </Confirm>
+
       <Confirm
         open={confirmPrivate !== null}
         onClose={() => setConfirmPrivate(null)}
@@ -302,6 +388,28 @@ export function SiteSettingsPanel() {
       </Confirm>
     </div>
   )
+}
+
+const IST_MS = 330 * 60 * 1000
+
+/** "HH:MM" in India for an ISO time. */
+function istClock(iso: string) {
+  return new Date(Date.parse(iso) + IST_MS).toISOString().slice(11, 16)
+}
+
+/** An hour from now in India, to the next quarter hour. */
+function defaultBackBy() {
+  const q = 15 * 60 * 1000
+  return istClock(new Date(Math.ceil((Date.now() + 60 * 60 * 1000) / q) * q).toISOString())
+}
+
+/** The next time the clock in India reads HH:MM, as an ISO time. */
+function nextIst(hhmm: string) {
+  const [h, m] = hhmm.split(':').map(Number)
+  const nowIst = new Date(Date.now() + IST_MS)
+  let t = Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth(), nowIst.getUTCDate(), h, m) - IST_MS
+  if (t <= Date.now()) t += 24 * 60 * 60 * 1000
+  return new Date(t).toISOString()
 }
 
 /** Announcement bar + broadcast notifications (announcements.post). */
