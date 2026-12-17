@@ -393,7 +393,7 @@ app.use(
     origin: corsOrigin(DEPLOY),
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "Idempotency-Key"],
   }),
 );
 
@@ -505,6 +505,9 @@ if (process.env.DB_QUERY_STATS === "1") {
 }
 // Enforce who-can-do-what on every /api route (see src/middleware/authz.js).
 app.use(authz());
+// Nexora Ink: a write sent again with the same Idempotency-Key is done once
+// (src/idempotency.js, lib/mutate.ts). It must run before every API router.
+app.use("/api", require("./idempotency").createIdempotency({ get, run, me }));
 
 passport.serializeUser((user, done) => done(null, user));
 passport.deserializeUser((obj, done) => done(null, obj));
@@ -794,9 +797,10 @@ if (HAS_CLIENT_BUILD) {
       index: "index.html",
       // index.html names the current build's files: always check it, so a deploy
       // shows on the next load. Hashed build files never change: cache them for good.
+      // version.json is never cached: open tabs compare it with their build (src/static-headers.js).
       setHeaders(res, filePath) {
-        if (filePath.endsWith("index.html")) res.setHeader("Cache-Control", "no-cache");
-        else if (filePath.includes(`${path.sep}assets${path.sep}`)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        const rule = require("./static-headers").clientCacheControl(filePath);
+        if (rule) res.setHeader("Cache-Control", rule);
       },
     }),
   );
@@ -2430,8 +2434,14 @@ app.get("/api/settings", async (req, res) => {
 app.post("/api/settings", async (req, res) => {
   try {
     // Personal settings only (handles, layout…); keys/values are size-capped.
-    for (const [key, value] of Object.entries(req.body || {}).slice(0, 50)) {
+    for (const [key, posted] of Object.entries(req.body || {}).slice(0, 50)) {
       if (!/^[a-z0-9_]{1,64}$/i.test(key) || key.startsWith("stmt_") || key === "last_sync") continue;
+      let value = posted;
+      // The Nexora Ink shell's settings keep only their known fields (src/ui-shell.js).
+      if (key === "ui_shell") {
+        value = require("./ui-shell").uiShellValue(posted);
+        if (value === null) return res.status(400).json({ ok: false, error: "ui_shell must be a JSON object" });
+      }
       // A Codeforces handle imports that account's solves (/api/sync-solved),
       // so one handle can be linked to only one Nexora account.
       if (key === "cf_handle" && String(value).trim()) {
@@ -5638,6 +5648,8 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
    Each lane mounts its new routers inside its own block, just above its "end"
    line, so pull requests from different lanes never edit the same lines. */
 // Lane C1 routers:
+// Errors from members' devices, reported by the Ink error boundaries (docs/redesign/02-shell.md §15).
+app.use(require("./client-errors").createClientErrorsRouter({ get, run }));
 // (end of lane C1)
 // Lane C2 routers:
 // Real-user speed: Core Web Vitals from a sample of page views (src/vitals.js, Admin → Server health).
