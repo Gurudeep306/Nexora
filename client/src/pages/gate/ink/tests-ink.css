@@ -1,0 +1,50 @@
+/* Tests under Nexora Ink (04 §3.4): rows, sticky year headings, the builder sheet. */
+:root[data-ui='ink'] .tsi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); max-inline-size: 960px; padding-block-end: var(--s9); }
+:root[data-ui='ink'] .tsi-h { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-h4, 1.125rem) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tsi-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .tsi-quiet { margin: var(--s2) 0 var(--s3); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tsi-link { color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: inherit; }
+:root[data-ui='ink'] .tsi-head .tsi-link { font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tsi-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .tsi-rows { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .tsi-row {
+  display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s4);
+  min-block-size: 56px; padding-block: var(--s2); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair);
+}
+:root[data-ui='ink'] .tsi-row > [data-slot='error-row'] { grid-column: 1 / -1; }
+:root[data-ui='ink'] .tsi-name { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tsi-line { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tsi-select { display: inline-block; inline-size: auto; max-inline-size: 16rem; vertical-align: middle; }
+:root[data-ui='ink'] .tsi-year { margin-block-start: var(--s3); }
+:root[data-ui='ink'] .tsi-year-h {
+  position: sticky; inset-block-start: var(--topbar); z-index: 1; margin: 0; padding-block: var(--s2);
+  background-color: var(--bg); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .tsi-num { text-align: end; font-variant-numeric: tabular-nums; }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .tsi-row { grid-template-columns: minmax(0, 1fr) auto; }
+  :root[data-ui='ink'] .tsi-line { grid-column: 1; grid-row: 2; }
+  :root[data-ui='ink'] .tsi-row > [data-slot='button'], :root[data-ui='ink'] .tsi-row > a, :root[data-ui='ink'] .tsi-row > button { grid-column: 2; grid-row: 1 / span 2; }
+  :root[data-ui='ink'] .tsi-wide { display: none; }
+}
+/* The builder. */
+:root[data-ui='ink'] .tbi-step { display: grid; gap: var(--s6); padding-block-start: var(--s5); }
+:root[data-ui='ink'] .tbi-field { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+:root[data-ui='ink'] .tbi-label { padding: 0; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tbi-value { margin-inline-start: var(--s2); color: var(--text-2); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .tbi-list { list-style: none; margin: 0; padding: 0; columns: 2 14rem; column-gap: var(--s5); }
+:root[data-ui='ink'] .tbi-list li { break-inside: avoid; }
+:root[data-ui='ink'] .tbi-check { display: flex; align-items: center; gap: var(--s2); min-block-size: 36px; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
+:root[data-ui='ink'] .tbi-name { flex: 1; min-inline-size: 0; }
+:root[data-ui='ink'] .tbi-count { color: var(--text-2); }
+:root[data-ui='ink'] .tbi-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
+:root[data-ui='ink'] .tbi-input { inline-size: 6rem; block-size: 36px; padding-inline: var(--s3); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-ui) var(--t-ui) / 1 var(--font-ui); }
+:root[data-ui='ink'] .tbi-input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+:root[data-ui='ink'] .tbi-hint { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tbi-link { color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tbi-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .tbi-summary { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tbi-error { flex-basis: 100%; margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+/* Until the kit's sheet sits above its own backdrop (LANES §4 ask to C1): lift this sheet and drop the backdrop's blur. */
+:root[data-ui='ink'] [data-slot='sheet-content'].tbi { z-index: calc(var(--z-dialog) + 1); }
+:root[data-ui='ink'] [data-slot='sheet-overlay']:has(+ .tbi) { backdrop-filter: none; -webkit-backdrop-filter: none; } /* ink-allow blur: turns the backdrop's blur off */

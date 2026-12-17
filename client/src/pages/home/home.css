@@ -1,0 +1,41 @@
+/* Home under Nexora Ink (docs/redesign/03-learn.md §B1). Tokens only; every rule under the Ink root. */
+
+:root[data-ui='ink'] .home .tpl-body { display: flex; flex-direction: column; gap: var(--s7); }
+:root[data-ui='ink'] .home-section { display: flex; flex-direction: column; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .home-h2 { margin: 0; font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .home-quiet { margin: 0; font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--text-3); }
+:root[data-ui='ink'] .home-date { color: var(--text-3); }
+:root[data-ui='ink'] .home-date[data-soon] { color: var(--text); }
+
+/* Continue: the page's one solid surface. */
+:root[data-ui='ink'] .home-continue { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s6); min-block-size: 168px; }
+:root[data-ui='ink'] .home-crumb { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); margin: 0; font-weight: var(--w-ui); color: var(--text); }
+:root[data-ui='ink'] .home-crumb-fact { color: var(--text-3); }
+:root[data-ui='ink'] .home-continue-line { margin: 0; font: var(--w-regular) var(--t-read) / var(--lh-read) var(--font-read); color: var(--text-2); }
+:root[data-ui='ink'] .home-also { margin: 0; padding-block-start: var(--s3); border-block-start: var(--hair-w) solid var(--hair); color: var(--text-3); }
+:root[data-ui='ink'] .home-also a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in oklab, var(--link) 45%, transparent); }
+:root[data-ui='ink'] .home-also a:hover { text-decoration-color: currentColor; }
+
+/* Today: rows done today are ticked and quiet. */
+:root[data-ui='ink'] .home-done .lk-row-title { color: var(--text-3); font-weight: var(--w-regular); }
+
+/* Your week: the grid, then its facts (7 | 5 columns). */
+:root[data-ui='ink'] .home-week { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); align-items: start; }
+:root[data-ui='ink'] .home-grid { overflow-x: auto; color: var(--text-3); }
+:root[data-ui='ink'] .home-grid svg text { fill: var(--text-3); }
+:root[data-ui='ink'] .home-stats { display: flex; flex-direction: column; margin: 0; }
+:root[data-ui='ink'] .home-stats > div { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s2); border-block-end: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .home-stats dt { color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .home-stats dd { margin: 0; color: var(--text); font-weight: var(--w-ui); }
+
+/* Loading: the same heights as the page, so nothing shifts. */
+:root[data-ui='ink'] .home-continue-sk { display: block; block-size: 168px; margin-block-start: var(--s7); border-radius: var(--r-sm); }
+:root[data-ui='ink'] .home-sk-rows { display: flex; flex-direction: column; gap: var(--s3); margin-block-start: var(--s7); }
+:root[data-ui='ink'] .home-sk-row { display: block; block-size: 56px; }
+
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .home .tpl-body { gap: var(--s6); }
+  :root[data-ui='ink'] .home-continue { padding: var(--s4); min-block-size: 0; }
+  :root[data-ui='ink'] .home-continue-sk { block-size: 150px; }
+  :root[data-ui='ink'] .home-week { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+}
