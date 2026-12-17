@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useReducedMotion } from 'motion/react'
 import { LogoMark } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
+import { useInk } from '@/lib/ink'
 import '@/components/site/not-found.css'
+
+const NotFoundInk = lazy(() => import('@/pages/system/NotFoundInk'))
 
 /* The pages a binary search could look through, in sorted order (what the
    cells show). Real addresses on the site. */
@@ -35,6 +38,16 @@ function searchSteps(target: string): Step[] {
 }
 
 export default function NotFoundPage() {
+  if (useInk())
+    return (
+      <Suspense fallback={null}>
+        <NotFoundInk />
+      </Suspense>
+    )
+  return <OldNotFound />
+}
+
+function OldNotFound() {
   const { pathname } = useLocation()
   const { user } = useAuth()
   // A real page address can't be "found" by this search: search for something just beside it.

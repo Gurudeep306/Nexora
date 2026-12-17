@@ -82,7 +82,7 @@ changed only when an item moves between lanes.
 | S2, real bugs | C2 | done | Gurudeep306/Nexora#422 |
 | S3, sign-in server | C2 | in review: S3a passwords (this pull request), S3b passkeys #424, S3c 503 maintenance #426; "stay signed in" next | |
 | S4, server APIs | C2 | | |
-| Phase 4 | C2 | waits for phase 3 | |
+| Phase 4 | C2 | 4a+4b in review: the sign-in frame, sign in (two steps, remembered account, passkeys, stay signed in, rate-limit countdown), make an account, Google/GitHub username, forgot, reset, the loader, the private-mode page (app and server); the desktop hand-off page follows in its own pull request (it starts the Mac and Windows builds) | (this pull request) |
 | Phase 5 | C2 | | |
 | Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
