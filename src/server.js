@@ -730,6 +730,20 @@ function getAuthProviders() {
   };
 }
 
+/* ── Open Graph cards for shared links (docs/redesign/06 A5): /api/og/:kind/:id.png ── */
+app.use(require("./routes/og").createOgRouter({ get }));
+let spaIndexCache = null; // { mtimeMs, html }
+/** client/dist/index.html with this page's card tags, or null for the plain file. */
+async function spaIndexWithCard(req) {
+  const file = path.join(CLIENT_DIST, "index.html");
+  const st = await fs.promises.stat(file);
+  if (!spaIndexCache || spaIndexCache.mtimeMs !== st.mtimeMs) spaIndexCache = { mtimeMs: st.mtimeMs, html: await fs.promises.readFile(file, "utf8") };
+  const base = (process.env.PUBLIC_URL || process.env.APP_URL || "https://nexoraguru.in").replace(/\/+$/, "");
+  const lookup = require("./routes/og").pageMeta(spaIndexCache.html, { pathname: req.path, query: req.query, base, get });
+  // A slow lookup never holds the page up.
+  return Promise.race([lookup, new Promise((r) => setTimeout(() => r(null), 300).unref?.())]);
+}
+
 /* ── New React client (client/dist) — mounted first so it owns `/` ── */
 const CLIENT_DIST = path.join(__dirname, "..", "client", "dist");
 const HAS_CLIENT_BUILD = fs.existsSync(path.join(CLIENT_DIST, "index.html"));
@@ -6869,11 +6883,11 @@ io.on("connection", (socket) => {
     // SPA fallback — new React client owns client-side routes; fall back to
     // the legacy SPA when no client build exists. Never served from a stale cache.
     res.setHeader("Cache-Control", "no-cache");
-    res.sendFile(
-      HAS_CLIENT_BUILD
-        ? path.join(CLIENT_DIST, "index.html")
-        : path.join(__dirname, "..", "public", "index.html"),
-    );
+    if (!HAS_CLIENT_BUILD) return res.sendFile(path.join(__dirname, "..", "public", "index.html"));
+    // A shared link gets its page's own card (src/routes/og.js); anything else, the plain file.
+    spaIndexWithCard(req)
+      .then((html) => (html ? res.type("html").send(html) : res.sendFile(path.join(CLIENT_DIST, "index.html"))))
+      .catch(() => res.sendFile(path.join(CLIENT_DIST, "index.html")));
   });
 
   /* ── Global error handler ── */
