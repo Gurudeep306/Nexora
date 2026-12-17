@@ -1,0 +1,11 @@
+EMAIL WORKS
+
+This is a test from Admin → Site → Email. Password reset links and daily summaries will arrive like this.
+
+Sent through {{provider}}.
+
+----------------------------------------
+
+You got this because someone with Site settings sent a test from Admin → Site → Email.
+
+NexoraGuru · Made in India
