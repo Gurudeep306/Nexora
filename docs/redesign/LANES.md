@@ -53,8 +53,8 @@ that change, so the other lane sees it.
 | Phase 1 | C1 | next | |
 | Phase 2 | C1 | | |
 | Phase 3 | C1 | | |
-| S1, counts | C2 | started | |
-| S2, real bugs | C2 | | |
+| S1, counts | C2 | in review | Gurudeep306/Nexora#420 |
+| S2, real bugs | C2 | in review (this pull request) | |
 | S3, sign-in server | C2 | | |
 | S4, server APIs | C2 | | |
 | Phase 4 | C2 | waits for phase 3 | |

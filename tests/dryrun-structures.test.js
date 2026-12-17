@@ -79,11 +79,10 @@ for (const c of cases) {
     const all = frames.flatMap((f) => f.structures);
     assert.ok(all.some(EXPECT[c.name].picture), `${c.file}: no ${c.name} picture (got ${[...new Set(all.map((s) => `${s.kind}:${s.label ?? s.id}`))].join(', ')})`);
     if (EXPECT[c.name].also) assert.ok(all.some(EXPECT[c.name].also), `${c.file}: its second structure is missing`);
-    // After the first variable exists, no step has an empty stage.
-    const first = frames.findIndex((f) => f.structures.some((s) => s.kind !== 'output' && s.kind !== 'calls'));
+    // No step has an empty stage: before the first variable the function's empty frame is drawn.
     for (const [i, f] of frames.entries()) {
-      if (i < first || f.kind !== 'line') continue;
-      const stage = f.structures.filter((s) => s.kind !== 'output' && s.kind !== 'calls' && (s.kind !== 'vars' || (s.onStage && Object.keys(s.vars).length)));
+      if (f.kind !== 'line') continue;
+      const stage = f.structures.filter((s) => s.kind !== 'output' && s.kind !== 'calls' && (s.kind !== 'vars' || s.onStage));
       assert.ok(stage.length, `${c.file}: step ${i + 1} (line ${f.line}) draws nothing`);
     }
     // And the library can draw every frame.

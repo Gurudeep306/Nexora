@@ -6,25 +6,8 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui'
 import { judgeOf, sourceLabel } from '@/lib/sources'
 import './results.css'
+import { firstMismatch, runSummary } from './compare'
 import { engineLabel, type JudgeResponse, type RunResult, type XpReport } from './types'
-
-const norm = (s: string) => s.replace(/\r/g, '').split('\n').map((l) => l.trimEnd())
-const trimLines = (a: string[]) => {
-  const out = [...a]
-  while (out.length && out[out.length - 1] === '') out.pop()
-  return out
-}
-
-/** First line where expected and actual differ (judge-style: trailing spaces ignored). */
-function firstMismatch(expected: string, actual: string) {
-  const e = trimLines(norm(expected))
-  const a = trimLines(norm(actual))
-  const n = Math.max(e.length, a.length)
-  for (let i = 0; i < n; i++) {
-    if ((e[i] ?? '') !== (a[i] ?? '')) return { line: i + 1, expected: e[i] ?? '∅ (no line)', actual: a[i] ?? '∅ (no line)' }
-  }
-  return null
-}
 
 function CopyBtn({ text }: { text: string }) {
   const [done, setDone] = useState(false)
@@ -108,12 +91,16 @@ function EngineChip({ engine, cached }: { engine?: string; cached?: boolean }) {
 }
 
 export function RunOutput({ result, expected, caseLabel }: { result: RunResult; expected?: string; caseLabel?: string }) {
-  const compared = expected != null && expected.trim() !== '' && !result.error && result.verdict === 'OK'
-  const match = compared && !firstMismatch(expected, result.output ?? '')
+  const { ranOk, compared, match } = runSummary(result, expected)
   return (
     <div className="space-y-3 p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <VerdictBadge verdict={result.verdict} />
+        {/* A Run is not a judgement: running cleanly is "Ran", never "Accepted". */}
+        {ranOk ? (
+          <span className="rounded-md border border-border px-1.5 py-px text-[12px] font-semibold text-foreground-dim">Ran</span>
+        ) : (
+          <VerdictBadge verdict={result.verdict} />
+        )}
         {compared && (
           <span
             className={cn(
@@ -137,15 +124,15 @@ export function RunOutput({ result, expected, caseLabel }: { result: RunResult; 
           {result.error}
         </pre>
       )}
-      {compared && !match && <Mismatch expected={expected} actual={result.output ?? ''} />}
+      {compared && !match && expected != null && <Mismatch expected={expected} actual={result.output ?? ''} />}
       <div className={cn('grid gap-3', compared && !match ? 'md:grid-cols-2' : 'md:grid-cols-2')}>
         <OutputBlock
           label="stdout"
           text={result.output}
           tone={compared ? (match ? 'ok' : 'error') : undefined}
-          highlightLine={compared && !match ? firstMismatch(expected, result.output ?? '')?.line : undefined}
+          highlightLine={compared && !match && expected != null ? firstMismatch(expected, result.output ?? '')?.line : undefined}
         />
-        {compared && !match ? <OutputBlock label="expected" text={expected} tone="ok" /> : <OutputBlock label="stderr" text={result.stderr} tone="error" />}
+        {compared && !match && expected != null ? <OutputBlock label="expected" text={expected} tone="ok" /> : <OutputBlock label="stderr" text={result.stderr} tone="error" />}
       </div>
       {compared && !match && result.stderr && <OutputBlock label="stderr" text={result.stderr} tone="error" />}
       {!result.output && !result.stderr && !result.error && (
