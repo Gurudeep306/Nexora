@@ -86,7 +86,7 @@ export function bytesFrames(events: readonly EngineEvent[], steps: readonly Step
   // one byte and its bits to a line
   if (text) m.structure('text').wrapMax = TEXT_WRAP
   // before anything is written, the text table says so (a stage is never empty)
-  let textRows: string[] = text ? [text.add(['–', '–', t('eng.ui.bytes.none')], undefined, 'none')] : []
+  const textRows: string[] = text ? [text.add(['–', '–', t('eng.ui.bytes.none')], undefined, 'c0')] : []
   let next = 0
   let n = 0
   steps.forEach((s) => {
@@ -95,15 +95,18 @@ export function bytesFrames(events: readonly EngineEvent[], steps: readonly Step
       const e = events[next]
       const d = e.data as Record<string, unknown>
       if (e.kind === 'machine.encode' && text) {
-        for (const r of textRows) text.remove(r)
-        textRows = []
+        // A new word rewrites the rows in place (row i is always the i-th
+        // character), then adds or removes rows for the difference.
         let room = CELLS - (d.cell as number)
-        for (const c of d.chars as Char[]) {
-          const row = text.add([c.text, codePoint(c.point), c.bytes.map(byteLine).join(' ')], undefined, `c${n++}`)
-          textRows.push(row)
+        ;(d.chars as Char[]).forEach((c, i) => {
+          const values = [c.text, codePoint(c.point), c.bytes.map(byteLine).join(' ')]
+          let row = textRows[i]
+          if (row === undefined) textRows.push((row = text.add(values, undefined, `c${i}`)))
+          else values.forEach((v, k) => text.set(row, k, v))
           room -= c.bytes.length
           text.mark(row, room < 0 ? STATES.risk.tone : STATES.changed.tone)
-        }
+        })
+        for (const r of textRows.splice((d.chars as Char[]).length)) text.remove(r)
       } else if (e.kind === 'machine.set' && nums) {
         const asked = d.asked as number
         const row = nums.add([String(asked), asked >= 0 ? bits(asked) : String(asked), d.wrapped ? `${d.to} (${bits(d.to as number)})` : String(d.to)], undefined, `n${n++}`)

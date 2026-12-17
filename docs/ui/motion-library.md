@@ -58,7 +58,7 @@ pictures the library plays three beats, skipping any with nothing to do:
    labels fade in.
 
 A step that fills a table at once stays light on a phone (VISUALS.md §6.5):
-when more than `BULK_BLOCKS` (16) blocks arrive in one step, they arrive a row
+when more than `BULK_BLOCKS` (8) blocks arrive in one step, they arrive a row
 at a time, top to bottom, over the attach beat (`enterDelays`,
 `ENTER_SPREAD`). Each box costs the browser a layout when it first appears.
 
