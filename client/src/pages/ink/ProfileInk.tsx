@@ -21,6 +21,7 @@ import type { ProfileResponse, Showcase } from '@/components/social/feed/types'
 import { useAuth } from '@/context/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
+import { LevelsDialog } from './LevelsDialog'
 import './profile-ink.css'
 
 const EditProfileSheet = lazy(() => import('@/components/profile/EditProfileSheet'))
@@ -44,6 +45,8 @@ const initials = (s: string) =>
     .slice(0, 2)
     .map((w) => w[0]!.toUpperCase())
     .join('') || '?'
+/** 6 from "Level 6 of 11 · Kernel". */
+const levelNo = (t: string) => Number(/Level (\d+)/.exec(t)?.[1]) || undefined
 const date = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 const PIN_HREF: Record<string, (id: string) => string> = {
@@ -240,6 +243,7 @@ export default function ProfileInk() {
             <dd>
               {rec.level.text}
               {rec.points != null ? ` · ${rec.points.toLocaleString('en-IN')} points` : ''}
+              <LevelsDialog current={levelNo(rec.level.text)} />
             </dd>
           </div>
         )}

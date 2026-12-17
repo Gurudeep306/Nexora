@@ -37,3 +37,9 @@
 :root[data-ui='ink'] .pfi-day[data-level='4'] { background-color: var(--text); }
 :root[data-ui='ink'] .pfi-tabs { margin-block-end: var(--s6); }
 :root[data-ui='ink'] .pfi-facts { margin-block-end: var(--s4); }
+:root[data-ui='ink'] .pfi-num { text-align: end; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .pfi-here { display: inline-flex; align-items: center; gap: var(--s1); margin-inline-start: var(--s3); color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .pfi-stop { inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--stop); }
+:root[data-ui='ink'] .pfi-rules { margin-block-start: var(--s4); }
+:root[data-ui='ink'] .pfi-dl dd .pfi-link { display: block; margin-block-start: var(--s1); }
+@media (max-width: 479.98px) { :root[data-ui='ink'] .pfi-here { display: flex; margin: 2px 0 0; } }
