@@ -69,11 +69,10 @@ const KIND_NOTES: Record<string, string> = {
 function stateTable(): Lesson {
   const m = motion({ id: 'grammar-states', eyebrow: 'Grammar', title: 'States' })
   const order: FigState[] = ['untouched', 'visited', 'compared', 'current', 'named', 'done', 'ghost', 'warn', 'error', 'group1', 'group2', 'group3']
-  const A = m.array('S', order.map((_, i) => i + 1))
-  order.forEach((s, i) => {
-    A.mark(i, s)
-    m.block(A.at(i)).under = s
-  })
+  const A = m.array('S', order.map((_, i) => i + 1), { index: false })
+  // Cells carry their number only; the list under the stage names each one
+  // (a name under every cell ran into its neighbours at this cell width).
+  order.forEach((s, i) => A.mark(i, s))
   m.step('Every state, one cell each.')
   return m.done()
 }
@@ -123,9 +122,11 @@ function GrammarSheet() {
       <h3 className="ml-h3">States</h3>
       <MotionStage frames={states.frames} index={0} label="Every grammar state drawn as a cell" />
       <dl className="ml-states">
-        {Object.entries(STATE_DRAWING).map(([s, d]) => (
+        {Object.entries(STATE_DRAWING).map(([s, d], i) => (
           <div key={s}>
-            <dt>{s}</dt>
+            <dt>
+              <span className="ml-state-n">{i + 1}</span> {s}
+            </dt>
             <dd>{d}</dd>
           </div>
         ))}

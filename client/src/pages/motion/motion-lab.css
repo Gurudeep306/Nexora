@@ -66,3 +66,4 @@
   :root[data-ui='ink'] .ml-fold-head { display: none; }
   :root[data-ui='ink'] .ml-fold { position: sticky; top: var(--s5); align-self: start; }
 }
+:root[data-ui='ink'] .ml-state-n { font-family: var(--font-code); color: var(--text-3); font-weight: 400; }
