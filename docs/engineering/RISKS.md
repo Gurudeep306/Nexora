@@ -1062,6 +1062,12 @@ the chains are shorter than they could be:
   phone profile (CPU 4× slower) and takes the longest main-thread task, five
   runs in fresh tabs, judged by the median: a stray garbage collection
   (up to 70 ms here) cannot fail a lesson, a slow step always does.
+  The phone is the same on every machine (2026-12-17): a fixed 4× made a
+  busy CI runner slower than the phone, and step 02-03 fix-1 failed at 34 ms
+  on some pull requests and passed on others. Each run now measures the
+  machine with Lighthouse's BenchmarkIndex and slows it to a mid-tier phone
+  (index 440, what Lighthouse's 4× makes of a high-end desktop), never more
+  than 4× (`benchmark-index.mjs`); the report prints the index and slowdown.
 - **Three fixes the measurement found.** A step change repainted the whole
   5,700 px lesson page every frame; the stage now has its own layer and
   layout (`views.css`). Steps off screen now skip style, layout and paint
@@ -1138,6 +1144,16 @@ a scene (it grows, never shrinks, so following content stops moving), the step
 bar keeps one number formatter, and the views skip re-rendering parts whose
 data did not change. The limit stays as it is; a failing run is re-run once
 only when other pull requests pass the same check that day.
+
+**Built (lane B, 2026-12-17).** The stage keeps its height within a scene
+(`views/Stage.tsx`: a ResizeObserver knows the body's height, and leaving a
+step holds it as the body's min-height, so nothing forces a layout; a new
+story, another view or another width lets it go), and the step bar keeps
+one number formatter per language. Measured with the runner's trace on
+02-03 `fix-1` (nine fresh pages each, the CPU slowed 4 times, a slower
+machine than CI): the step that shrank the stage went from 41 to 42 ms to
+25 to 31 ms; the other steps did not change. The views re-rendering less is
+left for when a lesson needs it.
 
 ## R45. Low-level design is usually asked in Java, but our live engine runs JavaScript — settled
 
