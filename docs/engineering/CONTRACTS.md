@@ -205,6 +205,29 @@ logs before any engine exists.
   is `{ id, options, answer }` like a lesson's check. Its `en.md` has the
   blocks `placement` (one line on what passing does), each question id, and
   `<id>.<option>` and `<id>.<option>.why`.
+- **Seeded variants** (`VALUE.md` V2, phase P33). A lesson's `params` give
+  each value its range (`{ "int": [min, max] }` or `{ "oneOf": [...] }`). A
+  check question whose `answer` is `"variant"` is worked out for each
+  variant by the lesson's `variants.ts`, which exports one function per such
+  question, `(values, engines) => Promise<option[]>`: the options that are
+  right for those values, found by running the engines. It may also export
+  `values(values) => Record<string, string | number>`, values worked out from
+  the drawn ones (a total, the second request's status). Block text names a
+  value as `{name}`. A variant is drawn from a seed (a string) with the
+  shared generator (`client/src/engineering/variants/`), and refused when a
+  question has no right option or more than one, or two of its options read
+  the same once the values are in; the next seed (`<seed>#1`, `#2`, … up to
+  `#19`) is tried then. The same seed always gives the same variant, in the
+  browser and on the server. A lesson without `params` has one variant, its
+  own text.
+- A **daily incident** is `content/engineering/daily/<id>/`: `case.json`
+  (`{ id, version, module, params, scene?, options, answer, minutes }`, where
+  `answer` is an option or `"variant"`), `en.md` (blocks `title`, `case`,
+  each option and `<option>.why`, and `explain`), `variants.ts` as above
+  (one function, `answer`) and, when it has a `scene`, `scenes.ts`. The day
+  is the date in India (Asia/Kolkata); the day's case is the one at
+  `fnv1a("eng-daily:<day>") mod n` of the cases in id order, and its seed is
+  `eng-daily:<day>`, so everyone gets the same case on the same day.
 - Message ids: `eng.ui.<key>` (interface words), `eng.event.<kind>` (step-list
   lines), `eng.rule.<id>` (Why-chain rules), `eng.label.<scene>.<key>`
   (words in a lesson's views).
@@ -217,7 +240,8 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 |---|---|---|
 | `GET /api/engineering/progress` | — | `{ lessons, placement }`: for each lesson I started, `{ version, state, predictions, ai, check, drills, doneAt }` (`state` is `started` or `done`; `predictions`, `ai` and `drills` list the step or drill ids answered; `check` is my best score 0–1 or null); for each module, `{ passed, at }` |
 | `POST /api/engineering/lessons/:id/predictions` | `{ step, option }` | `{ ok }` (recorded once per step) |
-| `POST /api/engineering/lessons/:id/check` | `{ answers }` | `{ correct, reasons }` |
+| `GET /api/engineering/lessons/:id/variant` | — | `{ n, seed, values }`: my check's current variant (C6, seeded variants). `n` counts my check tries; each try gets a new variant. `values` fill the text; a lesson without `params` answers `{ n, seed, values: {} }` |
+| `POST /api/engineering/lessons/:id/check` | `{ answers, variant? }` (`variant`: the `n` the page showed, at most my current one; left out, the current one) | `{ correct, reasons }`, graded against that variant's own answers |
 | `POST /api/engineering/lessons/:id/ai-check` | `{ step, answer }` (the option the learner picked as the mistake: an `ai-check` step has `options` and an `answer`, C6) | `{ ok, correct }` (recorded once per step) |
 | `POST /api/engineering/lessons/:id/drill` | `{ drill, answer }` (an Explain-back answer in the learner's own words, typed or spoken; at most 4,000 characters) | `{ ok }`; the model answer is shown after |
 | `POST /api/engineering/lessons/:id/complete` | — | `{ ok }`, or 409 `{ missing }` until earned: a prediction for every `predict` step, an answer for every `ai-check` step, the check answered (any score) and at least one drill answer (`LESSON-SPEC.md` §2). Marked once, at the current lesson version |
@@ -225,7 +249,9 @@ Signed-in members only, except the lab (`/lab/*`, `RISKS.md` R13).
 | `POST /api/engineering/ask` | the snapshot (C8) | `{ answer, left }` (`left`: questions left in today's fair share), or `{ notice, left? }` with a message id (`eng.ui.ask.*`) when the question is off topic, the answer would give away a step's answer (Leak Guard) or no free model answered; 400 `{ error }` for a bad snapshot; 429 `{ error, limit }` once the daily share is used. Never names the model |
 | `GET /api/engineering/me/export` | — | all my learning data as JSON |
 | `DELETE /api/engineering/me` | — | deletes all my learning data |
-| `POST /api/engineering/me/join` | `{ lessons, placement }`: what the player's device store kept for a visitor before they signed in (`PRESENTATION.md` §4, "try before signing up"); per lesson its `predictionAnswers`, `aiAnswers`, `checks` (`{ answers, at }`), `drillAnswers` (`{ drill, answer, at }`), `state` and `doneAt`, and per module its placement `tries` (`{ answers, at }`); at most 512 KB | `{ ok, joined: { lessons, done, placement } }`. Nothing is trusted as sent: every answer is checked and graded by the same rules as a live answer, the first answer already on the server still stands, a lesson becomes done only when the server finds it earned, and sending the same data twice adds nothing. The page then clears the device copy. Not used for a learner who keeps their learning on their device (`RISKS.md` R15) |
+| `POST /api/engineering/me/join` | `{ lessons, placement }`: what the player's device store kept for a visitor before they signed in (`PRESENTATION.md` §4, "try before signing up"); per lesson its `predictionAnswers`, `aiAnswers`, `checks` (`{ answers, at, seed? }`, `seed` the device's own variant), `drillAnswers` (`{ drill, answer, at }`), `state` and `doneAt`, and per module its placement `tries` (`{ answers, at }`); at most 512 KB | `{ ok, joined: { lessons, done, placement } }`. Nothing is trusted as sent: every answer is checked and graded by the same rules as a live answer, the first answer already on the server still stands, a lesson becomes done only when the server finds it earned, and sending the same data twice adds nothing. The page then clears the device copy. Not used for a learner who keeps their learning on their device (`RISKS.md` R15) |
+| `GET /api/engineering/daily` | — (no sign-in needed) | `{ day, case, version, values, minutes }`: today's incident in India (C6), the same for everyone; signed in, also `answered` (`{ option, correct, answer }` once I have answered today) and `streak` (`{ current, best, todayDone }`) |
+| `POST /api/engineering/daily` | `{ day, option }` | `{ correct, answer, streak }`; today's case only (400 for another day or an unknown option), once a day (409 after that). A right answer adds 10 XP to the site's XP (`user_stats`) |
 | `POST /api/engineering/labs/:module/submit` | `{ files }` (path → text, the learner's lab work) | `{ state: "queued" }` (202); 409 while one of mine is queued or running; 400 for an unknown module or files over the lab's limits |
 | `GET /api/engineering/labs/:module/result` | — | `{ state, score?, report? }`, my latest submission: `state` is `none`, `queued`, `running`, `done` or `error`; `score` is passed variants ÷ all; `report` is `{ passed, total, failures: [{ test, message, values? }] }` |
 | `POST /api/engineering/lessons/:id/deeper` | `{ problem, answer }` | `{ correct }`: true or false for a problem with an automatic check, null for one with a model answer only; recorded, never counted as proof |
@@ -259,7 +285,7 @@ answers, score, at)`, `eng_ai_checks (user_id, lesson_id, step, answer,
 correct, at)`, `eng_drills (user_id, lesson_id, drill, answer, at)`,
 `eng_placement (user_id, module, answers, score, passed, at)`, `eng_labs (user_id, module, version, seed, state,
 score, report, at)`, `eng_deeper (user_id, lesson_id, problem, answer,
-correct, at)`, `eng_ask (user_id, day, n)` (questions asked per day, a count only: the questions themselves are never stored), `eng_repo (user_id, day, n)` (repositories fetched per day, a count only: never which). Staff and the health job (logs store): `eng_errors (day, lesson, step, engine, version, name, frames, n)` (anonymous counts) and `eng_health (at, ok, report)`.
+correct, at)`, `eng_daily (user_id, day, case_id, version, option, correct, at)` (one row a day; a right answer's XP reaches `user_stats` by a trigger, like solved problems), `eng_ask (user_id, day, n)` (questions asked per day, a count only: the questions themselves are never stored), `eng_repo (user_id, day, n)` (repositories fetched per day, a count only: never which). Staff and the health job (logs store): `eng_errors (day, lesson, step, engine, version, name, frames, n)` (anonymous counts) and `eng_health (at, ok, report)`.
 
 ## C8. The "Ask about this" snapshot
 
