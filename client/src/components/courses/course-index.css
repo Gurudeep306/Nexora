@@ -1,0 +1,63 @@
+/* CourseIndex under Nexora Ink (docs/redesign/03-learn.md §C1). Rows come from
+   the learn kit (.lk-row, learn-kit.css); this file adds the stream groups,
+   the facts column, the progress rule and the chapter toggle. Ink and the
+   link colour only. */
+
+:root[data-ui='ink'] .ci { display: flex; flex-direction: column; gap: var(--s8); }
+:root[data-ui='ink'] .ci-stream { display: flex; flex-direction: column; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .ci-stream-h { margin: 0; font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .ci-stream-line { margin: 0 0 var(--s2); max-inline-size: 64ch; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .ci-list { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--s6); }
+
+/* one subject: the row link, then the chapter toggle beside it */
+:root[data-ui='ink'] .ci-item { position: relative; }
+:root[data-ui='ink'] .ci-head { display: grid; grid-template-columns: minmax(0, 1fr) var(--ctl-md); align-items: center; }
+:root[data-ui='ink'] .ci-link { grid-template-columns: 40px minmax(0, 1fr) auto auto; }
+:root[data-ui='ink'] .ci-facts { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-3); text-align: end; }
+:root[data-ui='ink'] .ci-next { color: var(--text-2); max-inline-size: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .ci-count { min-inline-size: 5ch; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text); text-align: end; }
+:root[data-ui='ink'] .ci-item[data-state='none'] .ci-count { color: var(--text-3); }
+
+:root[data-ui='ink'] .ci-toggle {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--ctl-md);
+  block-size: var(--ctl-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background-color var(--d-hover) var(--ease-hover), color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .ci-toggle:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .ci-toggle:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: calc(var(--focus-offset) * -1); }
+:root[data-ui='ink'] .ci-chev { transition: transform var(--d-menu) var(--ease-move); }
+:root[data-ui='ink'] .ci-item[data-open] .ci-chev { transform: rotate(90deg); }
+
+/* the progress rule: 1.5px of ink across the share finished, under the row's text */
+:root[data-ui='ink'] .ci-rule { position: absolute; inset-inline: calc(40px + var(--s4) + var(--s3)) var(--ctl-md); inset-block-end: -1px; block-size: var(--ink-line); pointer-events: none; }
+:root[data-ui='ink'] .ci-rule > span { display: block; block-size: 100%; background-color: var(--text); }
+:root[data-ui='ink'] .ci-item[data-open] .ci-rule { inset-block-end: auto; top: calc(var(--ctl-md) + var(--s5)); }
+
+/* the chapters, one level in */
+:root[data-ui='ink'] .ci-chapters { padding-inline-start: 40px; padding-block-end: var(--s3); border-block-start: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .ci-chapters .lk-row-title { font-weight: var(--w-regular); }
+:root[data-ui='ink'] .ci-sk-h { display: block; inline-size: 30%; block-size: 20px; }
+
+/* One column at every width: beside the sidebar, two columns left each row too narrow for its facts. */
+
+@media (max-width: 640px) {
+  /* phone: number, title, then one facts line "3 / 26 · Next: …"; the description hides */
+  :root[data-ui='ink'] .ci-link { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: 'n main count' '. facts facts'; }
+  :root[data-ui='ink'] .ci-line { display: none; }
+  :root[data-ui='ink'] .ci-count { grid-area: count; align-self: start; }
+  :root[data-ui='ink'] .ci-facts { grid-area: facts; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); text-align: start; }
+  :root[data-ui='ink'] .ci-size { display: none; }
+  :root[data-ui='ink'] .ci-item:not(:has(.ci-next)) .ci-size { display: inline; }
+  :root[data-ui='ink'] .ci-next { max-inline-size: none; white-space: normal; }
+  :root[data-ui='ink'] .ci-rule { inset-inline-start: 32px; }
+  :root[data-ui='ink'] .ci-chapters { padding-inline-start: 0; }
+}
+:root[data-ui='ink'] .ci-unit { color: var(--text-3); font-weight: var(--w-regular); }
