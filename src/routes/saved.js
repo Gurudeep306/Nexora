@@ -56,7 +56,7 @@ const SOURCES = {
         kind: "gate",
         id: q.id,
         title: `GATE ${q.year}${q.set ? ` set ${q.set}` : ""} · Q${q.number}`,
-        fact: [q.subject, state].filter(Boolean).join(" · "),
+        fact: [bank.subjects?.[q.exam || "CSE"]?.[q.subject]?.name || q.subject, state].filter(Boolean).join(" · "),
         link: `/gate/practice?ids=${encodeURIComponent(q.id)}`,
         savedAt: r.last_at || null,
         done: !!(r.attempts && r.correct),

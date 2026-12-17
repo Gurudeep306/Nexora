@@ -34,7 +34,6 @@ import { FollowButton, SocialSearch, UserRow } from '@/components/social/feed/Pe
 import type { FeedPage, SocialUser } from '@/components/social/feed/types'
 import { useChatUnread } from '@/components/social/useChatUnread'
 import { MessagesTab } from '@/components/social/MessagesTab'
-import { MessageTools } from '@/components/social/chat/MessageTools'
 import { SECTIONS, PEOPLE, LAST_KEY, sectionHref, pickSection, phoneSegment } from './sections'
 import './social-ink.css'
 
@@ -129,7 +128,8 @@ export default function SocialPageInk() {
 
   return (
     <div className="soi" data-section={tab} data-chatting={chatting || undefined}>
-      {!(phone && chatting) && (
+      {/* Messages has no page header: the chat is the app (05 §8). */}
+      {!(phone && chatting) && tab !== 'messages' && (
         <PageHeader title="Community" fact={facts.length ? facts.join(' · ') : undefined} primary={phone ? undefined : primary} large={phone} />
       )}
       {!(phone && chatting) &&
@@ -186,13 +186,10 @@ export default function SocialPageInk() {
       {phone && primary && <div className="soi-actionbar">{primary}</div>}
 
       <div className="soi-body">
-        {tab === 'feed' && <FeedTabInk me={me} />}
+        {tab === 'feed' && (params.get('view') === 'saved' ? <Navigate to="/saved?tab=posts" replace /> : <FeedTabInk me={me} />)}
         {tab === 'search' && <SearchResults q={params.get('q') ?? ''} />}
         {tab === 'messages' && (
-          <>
-            {!chatting && <MessageTools />}
-            <MessagesTab me={me} socket={socket} />
-          </>
+          <MessagesTab me={me} socket={socket} ink />
         )}
         {tab === 'friends' && <FriendsTabInk me={me} socket={socket} onFind={() => setFinding(true)} />}
         {tab === 'rooms' && (
