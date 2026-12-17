@@ -21,9 +21,12 @@ import { useAuth } from '@/context/AuthContext'
 import { useSite } from '@/context/SiteContext'
 import { useSocket } from '@/lib/socket'
 import { api } from '@/lib/api'
-import { FriendsTab } from '@/components/social/FriendsTab'
-import { RoomsTab } from '@/components/social/RoomsTab'
-import { LeaderboardTab } from '@/components/social/LeaderboardTab'
+import { FriendsTabInk } from '@/components/social/people/FriendsTabInk'
+import { RoomsTabInk } from '@/components/social/people/RoomsTabInk'
+import { useRooms } from '@/components/social/people/useRooms'
+import { LeaderboardTabInk } from '@/components/social/people/LeaderboardTabInk'
+import { FindPeopleDialog } from '@/components/social/people/FindPeopleDialog'
+import { roomsFact } from '@/components/social/people/people'
 import { FeedTabInk } from '@/components/social/FeedTabInk'
 import { useSocialUnread } from '@/components/social/feed/notifications'
 import { FeedEmpty, PostList, usePostList } from '@/components/social/feed/PostList'
@@ -85,6 +88,11 @@ export default function SocialPageInk() {
     }
   }, [tab, requested])
 
+  const [finding, setFinding] = useState(false)
+  const [creatingRoom, setCreatingRoom] = useState(false)
+  const rooms = useRooms(tab !== 'rooms')
+  const inRoom = tab === 'rooms' && !!params.get('room')
+
   const newPost = useCallback(() => {
     document.getElementById('composer-text')?.focus()
   }, [])
@@ -98,7 +106,8 @@ export default function SocialPageInk() {
   }
 
   const badge: Record<string, number> = { inbox: unread, messages: chatUnread }
-  const facts = [unread > 0 ? `${count(unread)} unread` : null, chatUnread > 0 ? `${count(chatUnread)} ${chatUnread === 1 ? 'chat' : 'chats'} waiting` : null].filter(Boolean)
+  const openRooms = rooms.data?.rooms.length ?? 0
+  const facts = tab === 'rooms' ? [roomsFact(openRooms) ?? null] : [unread > 0 ? `${count(unread)} unread` : null, chatUnread > 0 ? `${count(chatUnread)} ${chatUnread === 1 ? 'chat' : 'chats'} waiting` : null].filter(Boolean)
   const primary =
     tab === 'feed' ? (
       <Button variant="primary" onClick={newPost}>
@@ -106,8 +115,12 @@ export default function SocialPageInk() {
         New post
       </Button>
     ) : tab === 'friends' ? (
-      <Button variant="primary" render={<Link to="/social?tab=search" />}>
+      <Button variant="primary" onClick={() => setFinding(true)}>
         Find people
+      </Button>
+    ) : tab === 'rooms' && !inRoom ? (
+      <Button variant="primary" onClick={() => setCreatingRoom(true)}>
+        New room
       </Button>
     ) : undefined
   const visible = SECTIONS.filter((s) => s.id === 'inbox' || on(s.id))
@@ -170,7 +183,7 @@ export default function SocialPageInk() {
           Offline · changes will send when you're back
         </p>
       )}
-      {phone && primary && tab === 'feed' && <div className="soi-actionbar">{primary}</div>}
+      {phone && primary && <div className="soi-actionbar">{primary}</div>}
 
       <div className="soi-body">
         {tab === 'feed' && <FeedTabInk me={me} />}
@@ -181,17 +194,20 @@ export default function SocialPageInk() {
             <MessagesTab me={me} socket={socket} />
           </>
         )}
-        {tab === 'friends' && <FriendsTab me={me} socket={socket} />}
+        {tab === 'friends' && <FriendsTabInk me={me} socket={socket} onFind={() => setFinding(true)} />}
         {tab === 'rooms' && (
           <>
-            <p className="soi-line">
-              Solve one problem together, live. For calls and lectures, use <Link to="/live">Live</Link>.
-            </p>
-            <RoomsTab me={me} socket={socket} />
+            {!inRoom && (
+              <p className="soi-line">
+                Solve one problem together, live. For calls and lectures, use <Link to="/live">Live</Link>.
+              </p>
+            )}
+            <RoomsTabInk me={me} socket={socket} rooms={rooms} creating={creatingRoom} onCreating={setCreatingRoom} />
           </>
         )}
-        {tab === 'leaderboard' && <LeaderboardTab me={me} />}
+        {tab === 'leaderboard' && <LeaderboardTabInk me={me} onFind={() => setFinding(true)} />}
       </div>
+      <FindPeopleDialog me={me} socket={socket} open={finding} onOpenChange={setFinding} />
     </div>
   )
 }

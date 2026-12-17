@@ -385,6 +385,10 @@ test('friends list includes uploaded avatar URLs', async () => {
   ok(await call('POST', '/api/friends/accept', c[DAN], { id: pending.body.incoming[0].id }));
   const friends = await call('GET', `/api/friends/${DAN}`, c[DAN]);
   assert.ok('avatar_url' in friends.body.friends[0], 'avatar_url returned');
+  // The Ink Friends list unfriends by this id; only the two friends may use it.
+  const fid = friends.body.friends[0].friendship_id;
+  assert.equal(typeof fid, 'number', 'friendship_id returned');
+  assert.equal((await call('DELETE', `/api/friends/${fid}`, c[EVE])).status, 403);
 });
 
 test('the social feature flag switches the API off', async () => {
