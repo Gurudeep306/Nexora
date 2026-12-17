@@ -4,8 +4,10 @@
   what that number means as an instruction when the program runs it, "add
   14"), and the processor beside it: the working number and what the screen
   shows. A pointer, "now", sits on the cell whose instruction runs next. On each step the cell
-  just run is in focus, the cells it read are lit, a cell or number it
-  changed is active, and a number that wrapped past 255 is a warning.
+  just run is the current item, a cell or number it changed is "changed",
+  the cell that runs next is "waiting", and a number that wrapped past 255
+  is a risk (the states of views/grammar.ts). The cells it read are named in
+  the step's sentence.
 
   Built from the toy machine's events. One frame per story step.
 */
@@ -14,6 +16,7 @@ import type { Translator } from '../../i18n/t.ts'
 import type { Frame, Tone } from '../../../motion/model.ts'
 import { motion } from '../../../motion/record.ts'
 import { CELLS, decode } from '../../engines/machine/core/machine.ts'
+import { STATES } from '../grammar.ts'
 import { stepLines, type StepRange } from '../run.ts'
 
 export const MACHINE_KINDS: ReadonlySet<string> = new Set(['machine.start', 'machine.step', 'machine.print', 'machine.halt', 'machine.set', 'machine.encode', 'machine.reset'])
@@ -49,7 +52,7 @@ export function machineFrames(events: readonly EngineEvent[], steps: readonly St
   const pointAt = (i: number) => {
     if (shownAt >= 0) T.set(rows[shownAt], 0, '')
     T.set(rows[i], 0, NOW)
-    T.mark(rows[i], 'focus', 0)
+    T.mark(rows[i], STATES.waiting.tone, 0)
     shownAt = i
   }
   const A = {
@@ -73,17 +76,16 @@ export function machineFrames(events: readonly EngineEvent[], steps: readonly St
       switch (e.kind) {
         case 'machine.step': {
           const at = d.pc as number
-          A.mark(at, 'focus')
-          for (const r of d.read as { cell: number }[]) A.mark(r.cell, 'active')
+          A.mark(at, STATES.current.tone)
           for (const w of d.wrote as Wrote[]) {
             if (w.at === 'acc') cpu.set(ACC, String(w.to))
             else {
               cells[w.at] = w.to
               A.set(w.at, w.to)
-              A.mark(w.at, 'active')
+              A.mark(w.at, STATES.changed.tone)
             }
           }
-          if (d.wrapped) m.mark(cpu.id(ACC), 'warn')
+          if (d.wrapped) m.mark(cpu.id(ACC), STATES.risk.tone)
           pc = d.next as number
           break
         }
@@ -91,12 +93,12 @@ export function machineFrames(events: readonly EngineEvent[], steps: readonly St
           cpu.set(SHOWN, (d.shown as number[]).join(', '))
           break
         case 'machine.halt':
-          A.mark(d.pc as number, d.reason === 'stop' ? 'done' : 'error')
+          A.mark(d.pc as number, d.reason === 'stop' ? STATES.done.tone : STATES.blocked.tone)
           break
         case 'machine.set':
           cells[d.cell as number] = d.to as number
           A.set(d.cell as number, d.to as number)
-          A.mark(d.cell as number, d.wrapped ? 'warn' : 'active')
+          A.mark(d.cell as number, d.wrapped ? STATES.risk.tone : STATES.changed.tone)
           break
         case 'machine.encode': {
           const from = d.cell as number
@@ -104,7 +106,7 @@ export function machineFrames(events: readonly EngineEvent[], steps: readonly St
           bytes.forEach((b, i) => {
             cells[from + i] = b
             A.set(from + i, b)
-            A.mark(from + i, 'active')
+            A.mark(from + i, STATES.changed.tone)
           })
           break
         }

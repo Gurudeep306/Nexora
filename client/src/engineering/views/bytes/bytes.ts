@@ -15,13 +15,16 @@
 
   The text and numbers tables appear only when the run has their kind of
   event. The rows of the
-  current step are lit. One frame per story step.
+  current step are "changed", what did not fit is a risk, and the cell the
+  machine runs is the current item (views/grammar.ts). One frame per story
+  step.
 */
 import type { EngineEvent } from '../../contracts.ts'
 import type { Translator } from '../../i18n/t.ts'
 import type { Frame } from '../../../motion/model.ts'
 import { motion } from '../../../motion/record.ts'
 import { CELLS } from '../../engines/machine/core/machine.ts'
+import { STATES } from '../grammar.ts'
 import { stepLines, type StepRange } from '../run.ts'
 
 export const BYTES_KINDS: ReadonlySet<string> = new Set(['machine.start', 'machine.encode', 'machine.set', 'machine.step', 'machine.reset'])
@@ -65,7 +68,7 @@ export function bytesFrames(events: readonly EngineEvent[], steps: readonly Step
   const cells: number[] = start ? [...(start.data as { cells: number[] }).cells] : Array(CELLS).fill(0)
   const mem = m.table('memory', [t('eng.ui.bytes.cell'), t('eng.ui.bytes.number'), t('eng.ui.bytes.bits')], [], { title: t('eng.ui.bytes.memory') })
   const memRows = cells.map((v, i) => mem.add([String(i), String(v), bits(v)], undefined, `m${i}`))
-  const put = (cell: number, v: number) => mem.set(memRows[cell], 1, String(v)).set(memRows[cell], 2, bits(v)).mark(memRows[cell], 'active')
+  const put = (cell: number, v: number) => mem.set(memRows[cell], 1, String(v)).set(memRows[cell], 2, bits(v)).mark(memRows[cell], STATES.changed.tone)
   // whole lines, never cut
   for (const id of ['text', 'numbers', 'memory']) if (text || id !== 'text') if (nums || id !== 'numbers') m.structure(id).textMode = 'wrap'
   let textRows: string[] = []
@@ -84,15 +87,15 @@ export function bytesFrames(events: readonly EngineEvent[], steps: readonly Step
           const row = text.add([c.text, codePoint(c.point), c.bytes.join(' '), c.bytes.map((b) => bits(b)).join(' · ')], undefined, `c${n++}`)
           textRows.push(row)
           room -= c.bytes.length
-          text.mark(row, room < 0 ? 'warn' : 'active')
+          text.mark(row, room < 0 ? STATES.risk.tone : STATES.changed.tone)
         }
       } else if (e.kind === 'machine.set' && nums) {
         const asked = d.asked as number
         const row = nums.add([String(asked), asked >= 0 ? bits(asked) : String(asked), d.wrapped ? `${d.to} (${bits(d.to as number)})` : String(d.to)], undefined, `n${n++}`)
-        nums.mark(row, d.wrapped ? 'warn' : 'active')
+        nums.mark(row, d.wrapped ? STATES.risk.tone : STATES.changed.tone)
       }
       if (e.kind === 'machine.step') {
-        mem.mark(memRows[d.pc as number], 'focus')
+        mem.mark(memRows[d.pc as number], STATES.current.tone)
         for (const w of d.wrote as { at: number | 'acc'; to: number }[]) if (w.at !== 'acc') put(w.at, w.to)
       } else if (e.kind === 'machine.set') put(d.cell as number, d.to as number)
       else if (e.kind === 'machine.encode') (d.chars as Char[]).flatMap((c) => c.bytes).slice(0, CELLS - (d.cell as number)).forEach((b, i) => put((d.cell as number) + i, b))
@@ -100,7 +103,7 @@ export function bytesFrames(events: readonly EngineEvent[], steps: readonly Step
         const raw = rawSum(e, events)
         if (raw !== null) {
           const row = nums.add([String(raw), raw >= 0 ? bits(raw) : `${raw}`, `${d.acc} (${bits(d.acc as number)})`], undefined, `n${n++}`)
-          nums.mark(row, 'warn')
+          nums.mark(row, STATES.risk.tone)
         }
       }
     }
