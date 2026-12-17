@@ -10,7 +10,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { loadGateBank, sortPaperQuestions } = require('../src/routes/gate');
-const { evaluatePaper, rankAmongMembers, RANK_MIN_MEMBERS } = require('../src/gate/paper-eval');
+const { evaluatePaper, rankAmongMembers, membersMedianTimes, RANK_MIN_MEMBERS } = require('../src/gate/paper-eval');
 const { parseAttemptState, gradedResponses, answerChanges, MAX_STATE_BYTES } = require('../src/gate/attempt-state');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nexora-papers-'));
@@ -122,6 +122,14 @@ test('rankAmongMembers: null under 30 members, a position with its count from 30
   assert.deepEqual(rankAmongMembers(40, bests), { position: 10, of: 30 });
 });
 
+test('membersMedianTimes: a question needs 30 members who spent time on it', () => {
+  const maps = Array.from({ length: 30 }, (_, i) => ({ a: (i + 1) * 10, b: i < 29 ? 5 : 0 }));
+  maps.push(null, { a: 'x' });
+  // a: 10 … 300 → median (150 + 160) / 2; b: only 29 members with time.
+  assert.deepEqual(membersMedianTimes(maps), { a: 155 });
+  assert.deepEqual(membersMedianTimes([]), {});
+});
+
 test('parseAttemptState: validates against the paper and caps the size', () => {
   const ids = ['x', 'y'];
   const ok = parseAttemptState(
@@ -231,6 +239,7 @@ test('a paper attempt: start, resume, mirror, second device, submit once', async
   assert.deepEqual(res.changes.wrongToRight, [q1.id]);
   assert.equal(res.members, 1);
   assert.equal(res.rank, null, 'no rank under 30 members');
+  assert.deepEqual(res.membersMedianSeconds, {}, 'no members\' times under 30 members');
   const expected = evaluatePaper(paperQs, { [q1.id]: q1.answer, [q2.id]: wrong(q2.answer) }).summary.totalScore;
   assert.equal(res.totalScore, expected);
 

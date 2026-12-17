@@ -5,7 +5,8 @@ const { requireAuthenticatedUser } = require("../middleware/auth");
 const { loadGateBank, sortPaperQuestions } = require("./gate");
 const { recordAttempts } = require("../gate/attempts");
 const { gradeQuestion } = require("../gate/grade");
-const { evaluatePaper, rankAmongMembers } = require("../gate/paper-eval");
+const { evaluatePaper, rankAmongMembers, membersMedianTimes } = require("../gate/paper-eval");
+const { sharedCache } = require("../shared-cache");
 const { parseAttemptState, gradedResponses, answerChanges } = require("../gate/attempt-state");
 
 /*
@@ -84,6 +85,27 @@ async function memberBests(paperId) {
   return rows.map((r) => Number(r.s) || 0);
 }
 
+// Members' median time per question, per paper: hourly (it reads every
+// member's latest attempt on the paper).
+const timesCache = sharedCache({ name: "gate-paper-times", ttlMs: 60 * 60 * 1000, max: 100 });
+function paperMedianTimes(paperId) {
+  return timesCache.get(paperId, async () => {
+    const rows = await all(
+      `SELECT username, state FROM gate_paper_attempts
+       WHERE paper_id=? AND submitted_at IS NOT NULL ORDER BY submitted_at DESC LIMIT 3000`,
+      [paperId],
+    );
+    const seen = new Set();
+    const maps = [];
+    for (const r of rows) {
+      if (seen.has(r.username)) continue;
+      seen.add(r.username);
+      maps.push(parseJson(r.state, null)?.timeSpent);
+    }
+    return membersMedianTimes(maps);
+  });
+}
+
 async function attemptShape(row, { withRank = true } = {}) {
   const a = {
     id: row.id,
@@ -101,6 +123,8 @@ async function attemptShape(row, { withRank = true } = {}) {
       const bests = await memberBests(row.paper_id);
       a.result.members = bests.length;
       a.result.rank = rankAmongMembers(Number(row.score) || 0, bests);
+      // Only questions 30 members spent time on; {} until then.
+      a.result.membersMedianSeconds = await paperMedianTimes(row.paper_id);
     }
   }
   return a;
