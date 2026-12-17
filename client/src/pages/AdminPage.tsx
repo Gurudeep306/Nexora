@@ -35,6 +35,7 @@ import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/co
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
+import { VoiceInk } from '@/components/admin/console/ink/VoiceInk'
 import type { AdminMe } from '@/components/admin/types'
 
 type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'system' | 'audit'
@@ -178,7 +179,7 @@ export default function AdminPage() {
       )}
       {current?.id === 'sitemap' && <SiteMapSection />}
       {current?.id === 'ai' && <AiSection />}
-      {current?.id === 'voice' && <VoiceSttSection />}
+      {current?.id === 'voice' && (ink ? <VoiceInk /> : <VoiceSttSection />)}
       {current?.id === 'live' && <LiveSection />}
       {current?.id === 'runners' && <RunnersSection />}
       {current?.id === 'sources' && <SourcesSection />}
