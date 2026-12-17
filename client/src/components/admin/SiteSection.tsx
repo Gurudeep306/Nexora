@@ -203,7 +203,7 @@ export function SiteSettingsPanel() {
         title="Sections"
         description="Show or hide each part of the site (or make it staff only, or coming soon) in the Site map."
         actions={
-          <Link to="/admin?section=sitemap" className="nx-btn" data-size="sm">
+          <Link to="/admin/sitemap" className="nx-btn" data-size="sm">
             Open the Site map
           </Link>
         }
