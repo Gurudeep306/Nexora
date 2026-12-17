@@ -1153,6 +1153,8 @@ async function initDb() {
   await require("./problem-catalog").initCatalogTables();
   // Topics of every problem (src/topics.js).
   await require("./topics").init();
+  // Each Nexora Ink lane's new tables live in its own file (docs/redesign/LANES.md §6).
+  for (const lane of ["c1", "c2", "c3"]) await require(`./schema/lane-${lane}`)({ run, runBatch, columnsOf });
 }
 
 /* ===== Per-user totals for the leaderboard =====
@@ -1297,6 +1299,11 @@ async function initSocialTables() {
       PRIMARY KEY (tag, post_id)
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_social_hashtags_time ON social_hashtags(created_at)"],
+    // Topics a member follows: their posts join the Following feed (05 §5).
+    [`CREATE TABLE IF NOT EXISTS social_tag_follows (
+      username TEXT NOT NULL, tag TEXT NOT NULL, created_at INTEGER NOT NULL,
+      PRIMARY KEY (username, tag)
+    )`],
     [`CREATE TABLE IF NOT EXISTS social_follows (
       follower TEXT NOT NULL, followee TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'accepted', created_at INTEGER NOT NULL,
       PRIMARY KEY (follower, followee)
@@ -1310,6 +1317,13 @@ async function initSocialTables() {
     [`CREATE TABLE IF NOT EXISTS social_mutes (
       muter TEXT NOT NULL, muted TEXT NOT NULL, created_at INTEGER NOT NULL,
       PRIMARY KEY (muter, muted)
+    )`],
+    // "Show fewer like this": one row per author or hashtag a member asked
+    // to see less of; Explore lowers them for 30 days (docs/redesign/05 §5).
+    [`CREATE TABLE IF NOT EXISTS social_less (
+      username TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', tag TEXT NOT NULL DEFAULT '',
+      post_id INTEGER, created_at INTEGER NOT NULL,
+      PRIMARY KEY (username, author, tag)
     )`],
     [`CREATE TABLE IF NOT EXISTS social_notifications (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1396,6 +1410,21 @@ async function initAdminTables() {
       used_at INTEGER
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(username)"],
+    // Passkeys (src/routes/passkeys.js): WebAuthn credentials. Only the public key is kept.
+    [`CREATE TABLE IF NOT EXISTS passkeys (
+      id TEXT PRIMARY KEY,
+      username TEXT NOT NULL,
+      public_key BLOB NOT NULL,
+      counter INTEGER NOT NULL DEFAULT 0,
+      transports TEXT,
+      aaguid TEXT,
+      device_type TEXT,
+      backed_up INTEGER NOT NULL DEFAULT 0,
+      name TEXT,
+      created_at INTEGER NOT NULL,
+      last_used_at INTEGER
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_passkeys_user ON passkeys(username)"],
     [`CREATE TABLE IF NOT EXISTS site_settings (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL,
@@ -1701,6 +1730,12 @@ async function initGateTables() {
       plan TEXT NOT NULL,
       updated_at INTEGER NOT NULL
     )`],
+    // Review settings per member (GET/PUT /api/gate/me/review/settings).
+    [`CREATE TABLE IF NOT EXISTS gate_review_settings (
+      username TEXT PRIMARY KEY,
+      settings TEXT NOT NULL,
+      updated_at INTEGER NOT NULL
+    )`],
     // The Nexus web rank (src/nexus/ranks.js): one row per user, written only
     // when their score changes, so the leaderboards read one small table.
     [`CREATE TABLE IF NOT EXISTS nexus_scores (
@@ -1785,6 +1820,12 @@ async function initGateTables() {
     )`],
     [`CREATE INDEX IF NOT EXISTS idx_gate_notes_highlights_user ON gate_notes_highlights(username, subject, lesson)`],
   ]);
+  // Review (04 §3.7): a question can be suspended from the queue, and a
+  // review answer keeps the member's own grade (1 forgot … 4 easily).
+  const qsCols = await columnsOf("gate_qstate");
+  if (!qsCols.includes("suspended")) await run("ALTER TABLE gate_qstate ADD COLUMN suspended INTEGER NOT NULL DEFAULT 0").catch(() => {});
+  const gaCols = await columnsOf("gate_attempts");
+  if (!gaCols.includes("grade")) await run("ALTER TABLE gate_attempts ADD COLUMN grade INTEGER").catch(() => {});
   // Courses (docs/courses/PLAN.md §4): a lesson is done when it has been read
   // to the end (read_at) and its check questions answered (checked: a JSON
   // list of question ids). The server sets completed from these.
