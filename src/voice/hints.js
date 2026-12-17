@@ -43,33 +43,10 @@ function cleanTarget(target, { gateExists = () => true, learnExists = () => true
   return { kind, id, item: id, page: { problemId: id, path: `/solve/learn/${id}` } };
 }
 
-let ready = null;
-function ensureTables(db) {
-  if (!ready) {
-    ready = (async () => {
-      await db.run(`CREATE TABLE IF NOT EXISTS voice_hint_rungs (
-        username TEXT NOT NULL,
-        item TEXT NOT NULL,
-        day TEXT NOT NULL,
-        step INTEGER NOT NULL,
-        title TEXT NOT NULL,
-        say TEXT NOT NULL,
-        source TEXT NOT NULL,
-        cites TEXT NOT NULL DEFAULT '[]',
-        at INTEGER NOT NULL,
-        PRIMARY KEY (username, item, day, step)
-      )`);
-    })().catch((e) => {
-      ready = null;
-      throw e;
-    });
-  }
-  return ready;
-}
+// The table voice_hint_rungs is created at boot in src/schema/lane-c3.js (LANES §6.3).
 
 /** Today's rungs for one member and item, lowest first. */
 async function rungsToday(db, username, item, now = Date.now()) {
-  await ensureTables(db);
   const rows = await db.all("SELECT step, title, say, source, cites, at FROM voice_hint_rungs WHERE username=? AND item=? AND day=? ORDER BY step", [username, item, istDay(now)]);
   return rows.map((r) => ({ step: Number(r.step), title: r.title, say: r.say, source: r.source, cites: safeJson(r.cites), at: Number(r.at) }));
 }
@@ -85,7 +62,6 @@ function safeJson(s) {
 
 /** Keeps one rung (a later hint on the same rung replaces it). */
 async function saveRung(db, username, item, rung, now = Date.now()) {
-  await ensureTables(db);
   await db.run(
     `INSERT INTO voice_hint_rungs(username, item, day, step, title, say, source, cites, at) VALUES(?,?,?,?,?,?,?,?,?)
      ON CONFLICT(username, item, day, step) DO UPDATE SET title=excluded.title, say=excluded.say, source=excluded.source, cites=excluded.cites, at=excluded.at`,
@@ -96,4 +72,4 @@ async function saveRung(db, username, item, rung, now = Date.now()) {
 /** Is this reply a rung on the ladder? (A rule reply or "no AI reachable" is not.) */
 const isRung = (out) => out && out.step > 0 && out.source !== "rule" && out.source !== "none";
 
-module.exports = { istDay, cleanTarget, ensureTables, rungsToday, saveRung, isRung, KINDS };
+module.exports = { istDay, cleanTarget, rungsToday, saveRung, isRung, KINDS };
