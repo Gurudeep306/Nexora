@@ -114,6 +114,12 @@ function Record({ d }: { d: DrawBlock }) {
   )
 }
 
+/** A painted cell's text: light on a dark pixel, dark on a light one (relative luminance, WCAG 2). */
+function paintIsDark(hex: string): boolean {
+  const ch = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2] < 0.18
+}
+
 function Cell({ d }: { d: DrawBlock }) {
   const b = d.block
   const f = b.fields[0]
@@ -122,8 +128,9 @@ function Cell({ d }: { d: DrawBlock }) {
   const rx = b.group === 'chip' || b.group === 'token' ? Math.min(17, d.h / 2) : 10
   const was = d.was?.fields[0]
   return (
-    <>
+    <g className={b.paint ? (paintIsDark(b.paint) ? 'nm-on-dark' : 'nm-on-light') : undefined}>
       <Face w={d.w} h={d.h} rx={rx} />
+      {b.paint && <rect className="nm-paint" x={4} y={4} width={Math.max(0, d.w - 8)} height={Math.max(0, d.h - 8)} rx={Math.max(2, rx - 4)} style={{ fill: b.paint }} />}
       {f?.ref ? (
         typeof f.value === 'string' ? (
           <circle className="nm-origin" cx={d.w / 2} cy={d.h / 2} r={4} />
@@ -139,7 +146,7 @@ function Cell({ d }: { d: DrawBlock }) {
         </text>
       )}
       {d.glow > 0.01 && <rect className="nm-glow" x={-2} y={-2} width={d.w + 4} height={d.h + 4} rx={rx + 2} style={{ opacity: d.glow }} />}
-    </>
+    </g>
   )
 }
 
@@ -281,7 +288,18 @@ function captionSpot(d: DrawBlock, side: 'top' | 'bottom' | 'right') {
   return { x: d.w / 2, y: d.h + 17 }
 }
 
-const BlockView = memo(function BlockView({ d, side, capLeft }: { d: DrawBlock; side: 'top' | 'bottom' | 'right'; capLeft?: boolean }) {
+/**
+ * Every frame of a move builds a new DrawBlock for every block; a block that
+ * is still (same values, place and fade) is drawn exactly as before, so it
+ * skips the render. Only what moves, fades or cross-fades is drawn again.
+ */
+function sameDraw(a: DrawBlock, b: DrawBlock) {
+  return a.block === b.block && a.was === b.was && a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h && a.opacity === b.opacity && a.scale === b.scale && a.swap === b.swap && a.glow === b.glow && a.wrap === b.wrap
+}
+
+type BlockProps = { d: DrawBlock; side: 'top' | 'bottom' | 'right'; capLeft?: boolean }
+
+const BlockView = memo(function BlockView({ d, side, capLeft }: BlockProps) {
   const b = d.block
   const cx = d.w / 2
   const cy = d.h / 2
@@ -304,7 +322,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: { d: DrawBlock; 
       )}
     </g>
   )
-})
+}, (p: BlockProps, n: BlockProps) => p.side === n.side && p.capLeft === n.capLeft && sameDraw(p.d, n.d))
 
 /** UML's hollow triangle (extends, implements), its tip on the class it points at. */
 const UML_HEAD = 14

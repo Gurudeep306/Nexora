@@ -166,7 +166,7 @@ export const WRAP_MAX = 196
 const PIPE_WRAP_MAX = 120
 /** A file's path wraps at its folders, so two files sit side by side on a phone. */
 const FILE_WRAP_MAX = 140
-const wrapMax = (s: Structure | undefined) => (s?.kind === 'pipeline' ? PIPE_WRAP_MAX : s?.kind === 'filemap' ? FILE_WRAP_MAX : WRAP_MAX)
+const wrapMax = (s: Structure | undefined) => s?.wrapMax ?? (s?.kind === 'pipeline' ? PIPE_WRAP_MAX : s?.kind === 'filemap' ? FILE_WRAP_MAX : WRAP_MAX)
 /** Line height for wrapped text at a size. */
 export const lineHeight = (size: number) => Math.round(size * 1.25)
 
@@ -178,6 +178,20 @@ let words: Intl.Segmenter | null | undefined
  */
 export function wrapLines(text: string, size: number, max: number, mono = true, weight = 600): string[] {
   if (!text) return ['']
+  // A stage draws every wrapped label on every frame of a move: keep each answer (callers only read it).
+  const key = `${size}|${max}|${mono}|${weight}|${text}`
+  const hit = wrapped.get(key)
+  if (hit) return hit
+  if (wrapped.size >= WRAPPED_MAX) wrapped.clear()
+  const lines = breakLines(text, size, max, mono, weight)
+  wrapped.set(key, lines)
+  return lines
+}
+
+const WRAPPED_MAX = 4000
+const wrapped = new Map<string, string[]>()
+
+function breakLines(text: string, size: number, max: number, mono: boolean, weight: number): string[] {
   if (words === undefined) {
     try {
       words = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'word' }) : null
@@ -801,7 +815,9 @@ const table: Builder = (s, f, m) => {
   const cols = s.columns ?? []
   const rows = (s.rows ?? []).filter((r) => f.blocks[`${s.id}:${r}:${cols[0]}`])
   const ws = cols.map((_, k) => m.data[`${s.id}:col${k}`] ?? 52)
-  const h = 40
+  // Wrap mode: every row is as tall as the most lines any of its columns needs in the run.
+  const most = wraps(s, m) ? Math.max(1, ...cols.map((_, k) => m.lines?.[`${s.id}:col${k}`] ?? 1)) : 1
+  const h = 40 + (most - 1) * lineHeight(wrapSize(s))
   const gap = 4
   const pad = 6
   const headH = 26

@@ -14,6 +14,10 @@
   action (the text exactly as typed) to the record, which plays again, so
   the message view shows the server's answer to the learner's message.
 
+  A "type your own" scene (type: true, lesson 15-02) shows a box for the
+  learner's word under a machine stage; "Write it" plays the scene again
+  with that word in place of the scene's text (lesson/scene.ts).
+
   When the engines or a view fail on this device, the stage says "This step
   couldn't run" with a retry, and the fault is reported without the
   learner's code or answers (P10, rig/report.ts).
@@ -29,9 +33,10 @@ import { deviceError, reportDeviceError, VIEWS_VERSION } from '@/engineering/rig
 import { Stage, type StageApi } from '@/engineering/views/Stage'
 import type { StoryRun } from '@/engineering/views/time/story'
 import type { LessonBundle } from '@/engineering/lesson/content'
-import { beforeAnswer, openingStep, sceneRecord, type Player, type SceneDef } from '@/engineering/lesson/scene'
+import { beforeAnswer, openingStep, sceneRecord, typedScene, type Player, type SceneDef } from '@/engineering/lesson/scene'
 import { exchangesOf, wireText } from '@/engineering/views/message/message'
 import { Compose } from './Compose'
+import { TypeText } from './TypeText'
 import { StageAsk, type StageAskProps } from './StageAsk'
 import { useStageVoice } from './stageVoice'
 
@@ -69,7 +74,12 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
   // The stage's handle: its voice actions and "Ask about this" drive and read it.
   const [stage, setStage] = useState<StageApi | null>(null)
   useStageVoice(t, stage)
-  const scene: SceneDef | undefined = bundle.scenes[sceneName]
+  // Type your own: the word in the box, and the word last written into the cells
+  const [word, setWord] = useState<{ scene: string; text: string; written: string | null } | null>(null)
+  const mine = word?.scene === sceneName ? word : null
+  const given: SceneDef | undefined = bundle.scenes[sceneName]
+  const written = mine?.written ?? null
+  const scene = useMemo(() => (given?.type ? typedScene(given, written) : given), [given, written])
   const [state, setState] = useState<{ key: string; run: StoryRun | null; failed: boolean }>({ key: '', run: null, failed: false })
   // Each retry plays the scene again (a failed play is not cached, lesson/scene.ts).
   const [attempt, setAttempt] = useState(0)
@@ -78,7 +88,7 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
   const more = useMemo(() => (role.scene === sceneName ? role.more : NO_MOVES), [role, sceneName])
   // Send your own: the learner's text, kept here so it survives the stage playing again
   const [typed, setTyped] = useState<{ scene: string; text: string } | null>(null)
-  const key = `${bundle.lesson.id}:${sceneName}:${waiting ? 'wait' : 'all'}:${attempt}:${more.length}`
+  const key = `${bundle.lesson.id}:${sceneName}:${waiting ? 'wait' : 'all'}:${attempt}:${more.length}:${written ?? ''}`
   const lessonId = bundle.lesson.id
   useEffect(() => {
     if (!scene) return
@@ -155,6 +165,16 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
           sent={more.filter((a) => a.type === 'raw').length}
           onChange={(v) => setTyped({ scene: sceneName, text: v })}
           onSend={(v) => setRole({ scene: sceneName, more: [...more, { type: 'raw', url: `https://${host}/`, text: v }] })}
+        />
+      )}
+      {scene.type && scene.machine && !waiting && (
+        <TypeText
+          t={t}
+          text={mine?.text ?? ''}
+          written={written !== null}
+          onChange={(v) => setWord({ scene: sceneName, text: v, written })}
+          onWrite={(v) => setWord({ scene: sceneName, text: v, written: v })}
+          onReset={() => setWord(null)}
         />
       )}
       <StageAsk t={t} lang={lang} lesson={bundle.lesson.id} stage={stage} events={run.events} files={run.files} guru={guru} title={label} />

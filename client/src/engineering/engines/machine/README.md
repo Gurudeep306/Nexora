@@ -48,8 +48,13 @@ cell is kept as 44. After cell 15 comes cell 0.
 
 A lesson scene plays it with `machine: [...]` in `scenes.ts`
 (`lesson/scene.ts`): the cells as numbers or as words (`'add 14'`), and the
-machine's actions. The Machine view (`views/machine/`) and the Bytes view
-(`views/bytes/`) draw it; the gallery shows both (`?section=machine`).
+machine's actions, and `type: true` adds a box for the learner's own text
+(lesson 15-02). The Machine view (`views/machine/`), the Bytes view
+(`views/bytes/`) and the Picture view (`views/picture/`: the cells as a grey
+picture and, in threes, as colours) draw it; the gallery shows them
+(`?section=machine`). The Bytes view lists a run that writes text by its
+characters (the bytes of each and their bits, a byte to a line, so the
+table fits a phone), and any other run by the 16 cells.
 
 ## Tests
 

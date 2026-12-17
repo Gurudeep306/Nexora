@@ -971,6 +971,36 @@ export function movePlan(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout): 
   return out
 }
 
+/** More blocks than this arriving in one step arrive a row at a time (enterDelays). */
+export const BULK_BLOCKS = 8
+
+/** Starts within the attach beat (0 to ENTER_SPREAD), a row at a time from the top, for the blocks given. */
+export const ENTER_SPREAD = 0.6
+function byRows(ids: string[], LB: FrameLayout): Map<string, number> {
+  const ys = [...new Set(ids.map((id) => Math.round(LB.blocks[id].y)))].sort((a, b) => a - b)
+  const rank = new Map(ys.map((y, i) => [y, i]))
+  return new Map(ids.map((id) => [id, ys.length > 1 ? (ENTER_SPREAD * rank.get(Math.round(LB.blocks[id].y))!) / (ys.length - 1) : 0]))
+}
+
+const enterCache = new WeakMap<FrameLayout, WeakMap<FrameLayout, Map<string, number> | null>>()
+/**
+ * When more than BULK_BLOCKS blocks arrive in one step (a table filled at
+ * once: one row per character written), they arrive a row at a time, top to
+ * bottom, in the order they were written; null when few enough arrive
+ * together. A phone lays out each box as it appears, so all of them in one
+ * frame would cost that frame (VISUALS.md §6.5).
+ */
+export function enterDelays(LA: FrameLayout, LB: FrameLayout): Map<string, number> | null {
+  let row = enterCache.get(LA)
+  const hit = row?.get(LB)
+  if (hit !== undefined) return hit
+  const fresh = Object.keys(LB.blocks).filter((id) => !LA.blocks[id])
+  const out = fresh.length > BULK_BLOCKS ? byRows(fresh, LB) : null
+  if (!row) enterCache.set(LA, (row = new WeakMap()))
+  row.set(LB, out)
+  return out
+}
+
 /** Everything to draw at time t of the change A → B (t = 1 is frame B at rest). */
 export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t: number, beats = planBeats(A, LA, B, LB), cache?: Map<string, RoutedWire[]>): Picture {
   const d = phase(beats.detach, t)
@@ -982,6 +1012,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
   const rects: Record<string, Placed> = {}
   const blocks: DrawBlock[] = []
   const ids = new Set([...Object.keys(A.blocks), ...Object.keys(B.blocks)])
+  const delays = t >= 1 ? null : enterDelays(LA, LB)
   for (const id of ids) {
     const a = A.blocks[id]
     const b = B.blocks[id]
@@ -1019,10 +1050,14 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       const [ex, ey] = ra.enter
       blocks.push({ id, block: a, x: ra.x + ex * k * 0.6, y: ra.y + ey * k * 0.6, w: ra.w, h: ra.h, opacity: 1 - k, scale: 1 - 0.08 * k, swap: 1, glow: 0, changed: new Set() })
     } else if (b && rb) {
-      const k = easeOut(at)
-      const [ex, ey] = rb.enter
+      const late = delays?.get(id)
+      const own = late === undefined ? at : clamp01((at - late) / (1 - ENTER_SPREAD))
       rects[id] = rb
-      if (rb.grow) blocks.push({ id, block: b, x: rb.x, y: rb.y, w: Math.max(0.01, rb.w * ease(at)), h: rb.h, opacity: Math.min(1, at * 4), scale: 1, swap: 1, glow: 0, changed: new Set() })
+      // not here yet: nothing to draw (and nothing for the browser to lay out)
+      if (late !== undefined && own <= 0) continue
+      const k = easeOut(own)
+      const [ex, ey] = rb.enter
+      if (rb.grow) blocks.push({ id, block: b, x: rb.x, y: rb.y, w: Math.max(0.01, rb.w * ease(own)), h: rb.h, opacity: Math.min(1, own * 4), scale: 1, swap: 1, glow: 0, changed: new Set() })
       else blocks.push({ id, block: b, x: rb.x + ex * (1 - k), y: rb.y + ey * (1 - k), w: rb.w, h: rb.h, opacity: k, scale: 0.92 + 0.08 * k, swap: 1, glow: 0, changed: new Set() })
     }
   }

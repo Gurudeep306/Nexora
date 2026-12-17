@@ -20,6 +20,10 @@
   machine  the toy machine's cells (Module 15, P42): the scene plays the
              machine instead of a browser and a server, and its actions
              are the machine's (step, run, set, encode, reset)
+  type     true for "type your own" (lesson 15-02), on a machine scene:
+             under the stage, a box for the learner's own text; each
+             "Write it" replaces the text of the scene's first `encode`
+             with what they typed, and the scene plays again
 
   A scene with no actions shows its views with nothing played yet.
 */
@@ -39,6 +43,21 @@ export interface SceneDef {
   play?: 'server'
   compose?: boolean
   machine?: (number | string)[]
+  type?: boolean
+}
+
+/** The most characters "type your own" takes: more than the 16 cells can hold, so the learner sees what does not fit. */
+export const TYPED_MAX = 24
+
+/** A "type your own" scene with the learner's text in place of its first `encode` (unchanged when it has none). */
+export function typedScene(scene: SceneDef, text: string | null): SceneDef {
+  if (text === null || !scene.machine || !scene.actions) return scene
+  const actions = [...(scene.actions as MachineAction[])]
+  const i = actions.findIndex((a) => a.type === 'encode')
+  if (i < 0) return scene
+  const a = actions[i] as Extract<MachineAction, { type: 'encode' }>
+  actions[i] = { ...a, text: [...text].slice(0, TYPED_MAX).join('') }
+  return { ...scene, actions }
 }
 
 const base = (f: string) => f.split('/').pop()!

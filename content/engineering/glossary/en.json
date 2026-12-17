@@ -102,5 +102,29 @@
   "program": {
     "term": "program",
     "definition": "A list of instructions in memory that the processor carries out one at a time."
+  },
+  "bit": {
+    "term": "bit",
+    "definition": "The smallest piece a computer keeps: a single 0 or 1."
+  },
+  "byte": {
+    "term": "byte",
+    "definition": "Eight bits, which can hold a whole number from 0 to 255. Memory is counted in bytes."
+  },
+  "unicode": {
+    "term": "Unicode",
+    "definition": "The standard that gives every character in every writing system its own number, such as U+0906 for आ."
+  },
+  "utf-8": {
+    "term": "UTF-8",
+    "definition": "The usual way to write a Unicode number as bytes: one byte for the 128 ASCII characters, and two, three or four bytes for the rest."
+  },
+  "overflow": {
+    "term": "overflow",
+    "definition": "What happens when a result is too big for the space it is kept in: the bits that do not fit are lost, so 256 in one byte becomes 0."
+  },
+  "pixel": {
+    "term": "pixel",
+    "definition": "One dot of a picture, kept as numbers: one for a shade of grey, or three for red, green and blue."
   }
 }

@@ -75,7 +75,12 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
   programs are plain text read by the toy machine (`readProgram`,
   `runProgram`), so the lab runner now hands every test the learner's files
   and loads only code files into jsrun.
-- **Next:** lessons 15-02 to 15-08, one pull request each.
+- **Lesson 15-02** "How is everything stored as numbers?". It adds the
+  Picture view (`views/picture/`: the cells as a grey picture and as
+  colours, drawn with Nexora Motion's new `paint`, a pixel's own colour)
+  and "type your own" (`type: true` on a machine scene: the learner's word
+  replaces the scene's text, `player/TypeText.tsx`).
+- **Next:** lessons 15-03 to 15-08, one pull request each.
 
 ## Out of scope
 

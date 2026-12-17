@@ -25,5 +25,11 @@
   "program-remembers-answer": "A program that has run once keeps its old answer, so changing its numbers does not change what it shows.",
   "computer-shows-last-number": "The screen shows whatever number was changed last, not what the program says to show.",
   "program-must-be-rewritten": "After a program's numbers change, the program has to be written again before it can run.",
-  "computer-knows-when-done": "A computer understands what its program is for, so it knows when the work is done and stops by itself."
+  "computer-knows-when-done": "A computer understands what its program is for, so it knows when the work is done and stops by itself.",
+  "one-byte-per-letter": "Every letter takes one byte, in any language.",
+  "two-bytes-for-hindi": "Letters outside English take two bytes each.",
+  "numbers-stop-at-max": "A number too big for its space is kept as the biggest number that fits.",
+  "cells-grow": "A memory cell grows to hold whatever number is put in it.",
+  "computer-refuses-big-numbers": "A computer always stops with an error when a number is too big.",
+  "same-word-same-bytes": "A word takes the same number of bytes whatever script it is written in."
 }

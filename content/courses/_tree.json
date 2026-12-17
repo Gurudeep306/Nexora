@@ -8474,7 +8474,7 @@
     2460,
     2534
    ],
-   "lessons": 5,
+   "lessons": 6,
    "written": 3,
    "size": {
     "w": 4636,
@@ -8556,6 +8556,12 @@
        "id": "15-01",
        "title": "What does a computer actually do?",
        "href": "/courses/engineering/15-01-what-a-computer-does",
+       "minutes": 20
+      },
+      {
+       "id": "15-02",
+       "title": "How is everything stored as numbers?",
+       "href": "/courses/engineering/15-02-stored-as-numbers",
        "minutes": 20
       }
      ],
