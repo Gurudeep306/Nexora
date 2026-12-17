@@ -1,0 +1,46 @@
+/* Planner under Nexora Ink (04 §3.10): settings rail | the week; phones: a day list. One box level. */
+:root[data-ui='ink'] .pli { display: grid; gap: var(--s5); padding-block-end: var(--s9); }
+:root[data-ui='ink'] .pli-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+@media (min-width: 1024px) { :root[data-ui='ink'] .pli-grid { grid-template-columns: 280px minmax(0, 1fr); } }
+:root[data-ui='ink'] .pli-rail { display: grid; align-content: start; gap: var(--s5); }
+:root[data-ui='ink'] .pli-rail-body, :root[data-ui='ink'] .pli-drawer { display: grid; gap: var(--s5); }
+:root[data-ui='ink'] .pli-drawer { padding: 0 var(--s4) var(--s6); }
+:root[data-ui='ink'] .pli-field { display: grid; gap: var(--s2); }
+:root[data-ui='ink'] .pli-label { color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pli-date { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5.5rem; gap: var(--s2); margin: 0; padding: 0; border: 0; }
+:root[data-ui='ink'] .pli-days { flex-wrap: wrap; }
+:root[data-ui='ink'] .pli-prio-trigger { display: flex; align-items: center; justify-content: space-between; inline-size: 100%; min-block-size: 36px; padding: 0; border: 0; background: none; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
+:root[data-ui='ink'] .pli-prio-trigger:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .pli-prio-trigger[data-panel-open] .pli-prio-chev { transform: rotate(90deg); }
+:root[data-ui='ink'] .pli-prio-list { display: grid; gap: var(--s2); margin: var(--s2) 0 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .pli-prio-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .pli-fit { display: grid; gap: var(--s1); padding-block-start: var(--s4); box-shadow: inset 0 var(--hair-w) 0 var(--hair); color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .pli-fit p { margin: 0; }
+:root[data-ui='ink'] .pli-fit strong { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .pli-warn { color: var(--warn); }
+:root[data-ui='ink'] .pli-note { margin: 0; color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .pli-link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:root[data-ui='ink'] .pli-main { display: grid; align-content: start; gap: var(--s4); min-inline-size: 0; }
+:root[data-ui='ink'] .pli-weekbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .pli-week-h { margin: 0 var(--s2); font: var(--w-title) var(--t-h4) / 1.3 var(--font-ui); }
+:root[data-ui='ink'] .pli-saved { margin-inline-start: auto; color: var(--text-3); font-size: var(--t-sm); }
+:root[data-ui='ink'] .pli-saved[data-state='error'] { color: var(--err); }
+:root[data-ui='ink'] .pli-phone-bar { display: flex; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .pli-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s2); }
+@media (max-width: 1279.98px) { :root[data-ui='ink'] .pli-week { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+:root[data-ui='ink'] .pli-day { display: grid; align-content: start; gap: var(--s2); min-inline-size: 0; min-block-size: 120px; padding: var(--s2); border: 1px solid transparent; border-radius: var(--r-sm); }
+:root[data-ui='ink'] .pli-day[data-today] { background-color: var(--surface-2); }
+:root[data-ui='ink'] .pli-day-h { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pli-day[data-today] .pli-day-h { color: var(--text); }
+:root[data-ui='ink'] .pli-rest { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+:root[data-ui='ink'] .pli-block { display: grid; gap: var(--s1); padding: var(--s2) var(--s3); border: 1px solid transparent; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1), inset 0 0 0 var(--hair-w) var(--hair); }
+:root[data-ui='ink'] .pli-block[data-done] .pli-block-title { color: var(--text-3); text-decoration: line-through; }
+:root[data-ui='ink'] .pli-block-title { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .pli-block-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .pli-block-facts { color: var(--text-3); font-size: var(--t-cap); }
+:root[data-ui='ink'] .pli-block-acts { display: flex; flex-wrap: wrap; gap: var(--s1); margin-inline: calc(-1 * var(--s2)); }
+:root[data-ui='ink'] .pli-carried { display: grid; gap: var(--s2); padding-block-end: var(--s2); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .pli-carried-h { margin: 0; color: var(--text-2); font-size: var(--t-cap); }
+:root[data-ui='ink'] .pli-list { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .pli-list .pli-day { min-block-size: 0; }
+@media print { :root[data-ui='ink'] :is(.pli-rail, .pli-weekbar button, .pli-block-acts) { display: none !important; } :root[data-ui='ink'] .pli-grid { grid-template-columns: minmax(0, 1fr); } }
