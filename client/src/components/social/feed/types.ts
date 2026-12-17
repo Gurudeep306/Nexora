@@ -91,6 +91,8 @@ export type NotificationType =
   | 'comment_like'
   | 'invite_solve'
   | 'invite_solved'
+  | 'room_invite'
+  | 'missed_call'
 
 export interface NotificationGroup {
   id: number
@@ -104,6 +106,11 @@ export interface NotificationGroup {
   snippet: string
   /** Where it opens when it isn't a post (invites to solve): a path on this site. */
   link?: string | null
+  /** Inbox triage (src/inbox.js): every row id in this group, so a group is triaged as one. */
+  ids?: number[]
+  priority?: boolean
+  snoozed_until?: number | null
+  cleared_at?: number | null
 }
 
 export interface Relation {

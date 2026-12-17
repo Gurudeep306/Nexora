@@ -5563,6 +5563,8 @@ app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Your own account: delete it (src/routes/me.js, src/account-delete.js).
 app.use(require("./routes/me").createMeRouter({ verifyPassword, realtime, isTrustedOrigin }));
+// Where each member left each lesson, on any device (src/routes/reading.js).
+app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.
@@ -6961,6 +6963,12 @@ io.on("connection", (socket) => {
     const tick = () => startStatementBackfill({ auto: true }).catch((e) => console.warn("[backfill]", e.message));
     setTimeout(tick, 2 * 60_000).unref?.();
     setInterval(tick, 6 * 3600_000).unref?.();
+  }
+
+  // Inbox: cleared notifications are kept 30 days (src/inbox.js). Each
+  // member's are also tidied when they open their Inbox.
+  if (process.env.NODE_ENV !== "test") {
+    setInterval(() => require("./inbox").purgeCleared().catch((e) => console.warn("[inbox]", e.message)), 24 * 3600_000).unref?.();
   }
 
   // Problem sources an admin marked for daily syncing (checked hourly).
