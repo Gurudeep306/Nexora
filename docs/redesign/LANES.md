@@ -55,7 +55,7 @@ that change, so the other lane sees it.
 | Phase 3 | C1 | | |
 | S1, counts | C2 | started | |
 | S2, real bugs | C2 | | |
-| S3, sign-in server | C2 | | |
+| S3, sign-in server | C2 | S3a passwords in review (this pull request); S3b passkeys and S3c stay signed in + 503 next | |
 | S4, server APIs | C2 | | |
 | Phase 4 | C2 | waits for phase 3 | |
 | Phase 5 | C2 | | |
