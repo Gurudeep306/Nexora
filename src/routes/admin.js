@@ -261,6 +261,7 @@ function createAdminRouter(deps) {
         })(),
         maintenance: s.maintenance.enabled || s.maintenance.full ? { message: s.maintenance.message, full: s.maintenance.full, backBy: s.maintenance.backBy } : null,
         defaultStyle: s.default_style,
+        ink: s.ui_ink,
         themeConfig: s.theme_config && Object.keys(s.theme_config).length ? s.theme_config : null,
         banners: announcements.filter((x) => x.kind === "banner").slice(0, 3),
         broadcasts: announcements.filter((x) => x.kind === "broadcast").slice(0, 8),
@@ -1242,6 +1243,21 @@ function createAdminRouter(deps) {
       await audit(req, "site.default_style", { targetType: "site", target: "default_style", before, after });
       siteChanged();
       res.json({ ok: true, default_style: after });
+    }),
+  );
+
+  // The Nexora Ink switch (docs/redesign/07 §1): off, staff or on.
+  router.put(
+    "/api/admin/site/ui-ink",
+    requirePerm("site.settings"),
+    h(async (req, res) => {
+      const before = (await getSettings()).ui_ink;
+      const after = req.body?.mode;
+      if (after !== "off" && after !== "staff" && after !== "on") bad("mode must be off, staff or on");
+      await setSetting("ui_ink", after, req.access.username);
+      await audit(req, "site.ui_ink", { targetType: "site", target: "ui_ink", before, after });
+      siteChanged();
+      res.json({ ok: true, ui_ink: after });
     }),
   );
 

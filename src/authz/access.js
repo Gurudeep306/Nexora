@@ -41,6 +41,9 @@ const PUBLIC_API = new Set([
   "/api/user/check-username",
   "/api/user/forgot",
   "/api/user/reset",
+  // Passkey sign-in (src/routes/passkeys.js), like /api/user/login.
+  "/api/passkeys/login/options",
+  "/api/passkeys/login/verify",
   "/api/site/status",
   // The weekly Engineering health job (GitHub, never signed in) posts its
   // report with its own token; reading it stays staff only (src/routes/engineering.js).
@@ -63,6 +66,10 @@ const isExplainDevice = (p) => /^\/api\/explain\/device\/[A-Za-z0-9_-]{20,64}(\/
 // Checking a password reset link (src/routes/auth.js): the token is the key.
 const isResetCheck = (p) => /^\/api\/user\/reset\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
 const isPublicApi = (p) => isResetCheck(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
+// The Engineering pages a visitor may try without an account: the hub, the labs and
+// the first lessons (BLUEPRINT.md §6 decision 7). Kept identical to the client's list in
+// client/src/pages/engineering/guest.ts (tests/engineering-guest.test.js).
+const ENGINEERING_GUEST_PATH = /^\/engineering(\/(labs|00-0[01]-[a-z0-9-]+))?\/?$/;
 function isPublicPath(p) {
   if (isApi(p)) return isPublicApi(p);
   if (p === "/auth" || p.startsWith("/auth/")) return true; // sign-in page + OAuth
@@ -72,6 +79,7 @@ function isPublicPath(p) {
   if (/^\/live\/d\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet joining a Live room
   if (/^\/explain\/pad\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet recording an explanation
   if (p === "/lab" || p.startsWith("/lab/")) return true; // the Engineering lab (src/engineering/lab.js, RISKS.md R13)
+  if (ENGINEERING_GUEST_PATH.test(p)) return true; // try Engineering before signing up (client/src/pages/engineering/guest.ts)
   if (p.startsWith("/uploads/")) return false;
   // Static assets (scripts, styles, fonts, images, manifest) — not pages.
   return /\.(js|mjs|css|map|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|avif|ico|webmanifest|json|txt|wasm)$/i.test(p);
@@ -287,6 +295,7 @@ module.exports = {
   featureFor,
   initAdminSystem,
   isPublicPath,
+  ENGINEERING_GUEST_PATH,
   loadUserAccess,
   privatePayload,
   socketAccess,
