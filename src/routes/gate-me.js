@@ -8,6 +8,7 @@ const { gradeQuestion, isAnswered, questionMarks } = require("../gate/grade");
 const { recordAttempts, reviewState, isoDay, addDays, DAY_MS } = require("../gate/attempts");
 const { sharedCache } = require("../shared-cache");
 const { rankBoard, LEADERBOARD_MIN_ANSWERS, CONSISTENT_DAYS, BOARDS, SCOPES, PERIODS } = require("../gate/leaderboard");
+const { questionCommunity, membersMedians } = require("../gate/community");
 const { parseReviewSettings, readReviewSettings, writeReviewSettings } = require("../gate/review-settings");
 const { invalidateNexusUser } = require("../nexus/user-cache");
 
@@ -1181,6 +1182,13 @@ function createGateMeRouter() {
     const questionId = dailyQuestionId(date);
     if (!questionId) return fail(res, 404, "No questions available");
     const out = { ok: true, date, questionId };
+    // Members' numbers (04 §3.1): for today's question, and yesterday's
+    // share right for Home's line. Null under 20 members.
+    const yDate = addDays(date, -1);
+    const yId = dailyQuestionId(yDate);
+    const [stats, yStats] = await Promise.all([questionCommunity(questionId), yId ? questionCommunity(yId) : null]);
+    out.stats = stats;
+    if (yStats) out.yesterday = { date: yDate, questionId: yId, members: yStats.members, rightShare: yStats.rightShare };
     const u = me();
     if (u) {
       const start = Date.parse(`${date}T00:00:00Z`);
@@ -1432,6 +1440,14 @@ function createGateMeRouter() {
     res.json(out);
   }));
 
+  /* Members' median share right per subject and topic (public, hourly; only
+     groups with 30 members; 04 §3.8). */
+  router.get("/api/gate/medians", wrap(async (req, res) => {
+    const exam = req.query.exam === "CSE" || req.query.exam === "DA" ? req.query.exam : null;
+    if (req.query.exam !== undefined && !exam) return fail(res, 400, "exam must be CSE or DA");
+    res.json({ ok: true, ...(await membersMedians(exam)) });
+  }));
+
   /* Subject weightage over the years (public, computed once from the bank). */
   router.get("/api/gate/trends", (req, res) => {
     const exam = req.query.exam === "DA" ? "DA" : "CSE";
@@ -1441,4 +1457,4 @@ function createGateMeRouter() {
   return router;
 }
 
-module.exports = { createGateMeRouter, difficultyOf, streakFromDays, pickQuestions, parseTestConfig, parsePlan, matchingPool };
+module.exports = { createGateMeRouter, difficultyOf, streakFromDays, pickQuestions, parseTestConfig, parsePlan, matchingPool, dailyQuestionId };
