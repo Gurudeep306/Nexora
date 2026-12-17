@@ -64,7 +64,13 @@ merges that change, so the other lanes see it.
 
 ---
 
-## 3. Status (each lane updates its own rows in the pull request that changes them)
+## 3. Status
+
+**Live status is in one file per lane: `status/C1.md`, `status/C2.md`, `status/C3.md`** (§6.4). Each lane
+edits only its own file, so status updates never collide. The table below is the plan's order and is
+changed only when an item moves between lanes.
+
+### 3a. The plan's items (as of 2026-12-17)
 
 | Item | Lane | State | Pull request |
 |---|---|---|---|
@@ -116,3 +122,68 @@ request. Never edit the other lane's files yourself.
    side and ask in §4.
 5. Anything for the owner goes in `OWNER-REVIEW.md`. Don't stop to ask unless the action is
    irreversible, costs money or needs a permission the owner hasn't given.
+
+---
+
+## 6. Working together without getting stuck (2026-12-17)
+
+On 2026-12-17 work stalled. About 30 pull requests were open at once (13 from one lane), so each
+waited an hour or more for CI. One flaky timing check failed on many of them. Lanes kept
+editing the same lines of `src/server.js`, `src/db.js` and this file, so every merge caused new
+conflicts. And phase 1a, which every page waits for, sat green but unmerged. These rules fix
+each of those. They bind every lane and every session.
+
+### 6.1 The critical path comes first
+
+- **Phases 1, 2 and 3 (C1) unblock every page of every lane.** C1 merges each one the moment CI is
+  green and starts the next at once. C1 does nothing else until phase 3 is merged.
+- C2 and C3 never ask C1 for anything before phase 3 unless they are blocked; such asks go in §4 marked
+  **blocking**.
+- When phase 3 merges, C1 writes "phase 3 merged" at the top of `status/C1.md`. C2 then starts phase 4 and
+  C3 phase 9.
+
+### 6.2 Keep the CI queue short
+
+- **At most 4 open pull requests per lane** (Engineering sessions: at most 4 together). Every pull
+  request runs about 10 jobs, so 30 open pull requests means hours of waiting for everyone.
+- Bundle small items of the same area into one pull request (several T1 items can be one "T1" pull
+  request with a test each).
+- A stacked branch (built on another open branch) stays a branch until its base merges; then merge
+  `main` in and open it.
+- Merge your own green pull requests at once (OWNER-REVIEW 61). A green pull request left open costs
+  every other lane a conflict later.
+
+### 6.3 New tables and routers go in your lane's own place
+
+- **Tables**: in `src/schema/lane-c1.js`, `lane-c2.js` or `lane-c3.js` (append to its `STATEMENTS`
+  list). `src/db.js` runs all three after its own schema. Don't add new tables to `src/db.js`.
+- **Routers**: in `src/server.js`, inside your lane's block under "Nexora Ink lanes", just above your
+  `(end of lane …)` line.
+- Then two lanes never edit the same lines. A conflict inside your own block is your own: keep both lines.
+- **Shared lists** (`AGENTS.md`, `pages/explore/features.ts`, notification types): add your line at the
+  end of the list or of your own entry; never reorder or rewrap others' lines. In a conflict there,
+  keep both sides; order doesn't matter.
+
+### 6.4 Status files and hand-off
+
+- `status/C1.md`, `status/C2.md`, `status/C3.md`: open pull requests, what is next, what blocks you and
+  any known breakage. Update yours in each pull request. A session that hits its limit leaves this file
+  true, so the next session (or the owner) knows exactly where it stopped.
+- `status/CI.md` (kept by C2): known CI problems and their fixes (§6.5).
+
+### 6.5 When CI fails
+
+1. **Read the failing job's log first.** If your change caused it, fix the cause. Never skip,
+   disable, loosen or delete a test (AGENTS.md).
+2. **If the failing test is not touched by your change**, look it up in `status/CI.md`:
+   - **Listed**: re-run the failed jobs once (`POST /repos/Gurudeep306/Nexora/actions/runs/<run id>/rerun-failed-jobs`).
+     If it fails again, add the pull request and the log line to that row.
+   - **Not listed**: add a row (test, log line, pull request) and an ask to C2 in §4. Then carry on with
+     your next item; don't wait.
+3. **C2 owns the shared test machinery** (`tests/helpers/`, the CI workflow, `scripts/engineering/e2e/` timing
+   only, with the Engineering sessions told in the pull request). It fixes the cause, not the symptom.
+4. A broken `main` (a check red on `main` itself) is fixed before anything else by the lane whose
+   merge broke it; if that's unclear, by C2.
+5. Never commit `node_modules` or other generated folders: run `git status` before every commit and
+   add files by name.
+
