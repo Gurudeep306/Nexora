@@ -16,6 +16,25 @@
 */
 import type { PartKind, PartLoad } from './parts.tsx'
 import type { Block, Field, Frame, GateKind, InputSpec, Lesson, Link, Note, Pointer, Region, Structure, Tone } from './model.ts'
+import { storedTone } from './model.ts'
+
+/** A frame stores tones, never their figure-grammar aliases (`current` → `active`; model.ts TONE_ALIASES). */
+function storeTones(f: Frame): Frame {
+  for (const b of Object.values(f.blocks)) {
+    b.tone = storedTone(b.tone)
+    for (const fl of b.fields) if (fl.tone) fl.tone = storedTone(fl.tone)
+  }
+  for (const l of Object.values(f.links)) l.tone = storedTone(l.tone)
+  for (const p of f.pointers) p.tone = storedTone(p.tone)
+  for (const s of f.structures) {
+    for (const r of s.regions ?? []) r.tone = storedTone(r.tone)
+    for (const e of Object.values(s.edgeStyle ?? {})) if (e.tone) e.tone = storedTone(e.tone)
+    for (const i of s.intervals ?? []) i.tone = storedTone(i.tone)
+    for (const x of s.shade ?? []) x.tone = storedTone(x.tone)
+    for (const m of s.messages ?? []) m.tone = storedTone(m.tone)
+  }
+  return f
+}
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T
 const str = (v: unknown) => (v === null || v === undefined ? null : typeof v === 'number' ? v : String(v))
@@ -123,14 +142,14 @@ export class Motion {
   step(title: string, text?: string, extra: Omit<Note, 'title' | 'text'> = {}) {
     for (const s of this.structures) if (s.kind === 'list') syncListFloat(this, s)
     this.frames.push(
-      clone({
+      storeTones(clone({
         structures: this.structures,
         blocks: this.blocks,
         links: this.links,
         pointers: this.pointers,
         vars: this.vars,
         note: { title, text, ...extra },
-      }),
+      })),
     )
     return this
   }

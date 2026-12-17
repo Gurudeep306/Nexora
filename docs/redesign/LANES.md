@@ -13,6 +13,11 @@ file says **who builds what** and **who owns which files**, so the two never edi
   video explanations, Guru and voice (phase 12a–c). These were the last rows of C1's and C2's columns;
   they move to C3 whole, with their files (§2), so no file has two owners. Before phase 3 merges, C3 does
   only the server and logic work its own phases need (§1b).
+- **Lane C4, "settings and the small pages"** (added 2026-12-17 by the owner): the rest of phase 12d
+  (12d-2: Appearance and the Look v6 → v7 migration, the old forms rebuilt in the settings kit, the
+  Editor page, the Desktop app page and `/download`) and the 12f leftovers (report a broken link on the
+  404, favicons and the web manifest, print styles). 12d-1 (C2) built the settings frame; C4 takes the
+  settings pages from there. The desktop hand-off page (06 B11) stays with C2.
 
 ---
 
@@ -59,6 +64,7 @@ merges that change, so the other lanes see it.
 | Social and Messages client code; `components/brand/`; `pages/AuthPage.tsx`; landing; settings; admin pages; `src/routes/social.js`, `src/chat.js`, `src/routes/chat.js`, `src/inbox.js`, `src/routes/saved.js`, `src/routes/reading.js`, `src/routes/me.js`, `src/account-delete.js` | **C2** (client from step 5) | C1 and C3 don't touch them. |
 | GATE: `pages/gate/`, `client/src/gate/` (the exam console included), `src/gate/`, `src/routes/gate*.js`, `content/gate-notes/` screens only (not the notes content pipeline). Profile, milestones, analytics, share card and gamification pages and their server code | **C3** | C1 and C2 don't touch them. GATE *lessons* in the reader stay C1 (phase 7). |
 | Live, lecture, calls, board: `client/src/live/`, `components/live/`, `src/routes/live-rooms.js`, `src/live/`. Video explanations: `client/src/explain/`, `src/routes/explain.js`. Handwriting: `components/hand/`, `pages/hand/`, `src/routes/hand.js`. Guru and voice: `client/src/voice/`, `src/voice/`, `src/routes/voice.js`, the Guru panel's `src/routes/agent.js` | **C3** | C1 and C2 don't touch them. C2's open pull request Gurudeep306/Nexora#427 edits `src/routes/live-rooms.js` (missed-call and room-invite notifications): C3 starts on that file only after #427 merges. |
+| Settings pages from 12d-2 on: `client/src/pages/settings/`, the forms they use (`components/account/`), `components/look/MiniHome.tsx`, `LookSync.tsx`; the Ink 404 (`pages/system/`); favicons, the web manifest and print styles | **C4** | C2 keeps the settings server routes and the desktop hand-off page. Look v7 itself lives in C1's `theme/look.ts`: C4 adds only its account helpers there (C1 agreed). |
 | Nexora Engineering (`client/src/engineering/`, `src/routes/engineering.js`, `docs/engineering/`) | its own sessions (P/C phases) | None of C1, C2 or C3 touch it. |
 | `AGENTS.md`, `docs/redesign/*.md` | Both | Edit only your own lines. Before merging, merge `main` in and keep both sides. |
 
@@ -82,8 +88,8 @@ changed only when an item moves between lanes.
 | S2, real bugs | C2 | done | Gurudeep306/Nexora#422 |
 | S3, sign-in server | C2 | in review: S3a passwords (this pull request), S3b passkeys #424, S3c 503 maintenance #426; "stay signed in" next | |
 | S4, server APIs | C2 | | |
-| Phase 4 | C2 | 4a+4b in review: the sign-in frame, sign in (two steps, remembered account, passkeys, stay signed in, rate-limit countdown), make an account, Google/GitHub username, forgot, reset, the loader, the private-mode page (app and server); the desktop hand-off page follows in its own pull request (it starts the Mac and Windows builds) | (this pull request) |
-| Phase 5 | C2 | | |
+| Phase 4 | C2 | done: the sign-in frame, sign in, make an account, forgot, reset, the loader and the private-mode page; the desktop hand-off page follows in its own pull request | Gurudeep306/Nexora#498 |
+| Phase 5 | C2 | in review: the landing in the new look (nav, hero with the one stroke, numbered sequence, Courses and GATE spreads with real stills, Practice and Live, questions, closing call, footer); stills to be retaken once phases 7 and 9 give those pages the new look | (this pull request) |
 | Phase 6 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 7 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
 | Phase 8 | C1 → Engineering session 1 | in progress (C1 away; status in `status/E1.md`) | |
@@ -94,7 +100,8 @@ changed only when an item moves between lanes.
 | T1, GATE server and logic | C3 | done: #438, #442, #445, #447, #450, #458; the leaderboard privacy rules in this pull request | |
 | T2, profile and gamification server and logic | C3 | done: #441, #444, #446 | |
 | T3, Live, video, Guru and voice server and logic | C3 | done: #440, #443, #448, #449, #488; #451 waits for the timing check (status/CI.md) | |
-| Phase 12d–f | C2 | | |
+| Phase 12d–f | C2 | 12d-1 done (#504); 12f 404 and error page done (#501); 12e with C2 | |
+| Phase 12d-2 and the 12f leftovers | C2 → C4 | 12d-2a Appearance and the Look v6 → v7 migration in this pull request; then 12d-2b forms, 12d-2c Editor, 12d-2d Desktop app and `/download`, 12f leftovers | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 
 ---

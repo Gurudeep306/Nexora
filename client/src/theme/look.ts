@@ -219,3 +219,30 @@ export function lookAttributesV7(look: LookV7): Record<string, string | undefine
     'data-underline-links': look.underlineLinks ? 'on' : undefined,
   }
 }
+
+/**
+ * The account's `ui_look` value: the v6 look and the appearance, as before,
+ * plus Look v7 as `ink`. Both looks live side by side until the flip
+ * (docs/redesign/06 E6), so a device on the old look and one on Ink never
+ * wipe each other's choices.
+ */
+export function lookAccountValue(look: object, appearance: string, ink: LookV7): string {
+  return JSON.stringify({ ...look, appearance, ink })
+}
+
+/**
+ * The Ink look to apply from the account's saved `ui_look` (already parsed):
+ * its own `ink` field; else this device's v7 (`localRaw`, newer than an
+ * account that never had one); else migrated from the account's v6 look.
+ */
+export function inkLookFromAccount(saved: Record<string, unknown>, localRaw: string | null): LookV7 {
+  if (saved.ink && typeof saved.ink === 'object') return sanitizeLookV7(saved.ink)
+  if (localRaw) {
+    try {
+      return sanitizeLookV7(JSON.parse(localRaw))
+    } catch {
+      /* unreadable: migrate below */
+    }
+  }
+  return sanitizeLookV7(saved)
+}
