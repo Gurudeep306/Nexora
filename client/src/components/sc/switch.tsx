@@ -1,4 +1,5 @@
 // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
+import * as React from "react"
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "@/lib/utils"
 
@@ -27,4 +28,37 @@ function Switch({
   )
 }
 
-export { Switch }
+/**
+ * A settings row (01 §11.8): the label on the left with its description under
+ * it, the switch on the right. The visible label is the switch's name. A
+ * failed save shows its error under the row (the page flips the switch back).
+ */
+function SwitchField({
+  label,
+  description,
+  error,
+  className,
+  id,
+  ...props
+}: Omit<SwitchPrimitive.Root.Props, "className"> & {
+  label: React.ReactNode
+  description?: React.ReactNode
+  error?: string | null
+  className?: string
+  id?: string
+}) {
+  const auto = React.useId()
+  const base = id ?? auto
+  return (
+    <div data-slot="switch-field" className={cn("flex items-start justify-between gap-4", className)}>
+      <div data-slot="switch-field-text" className="flex min-w-0 flex-col">
+        <label data-slot="switch-field-label" id={`${base}-l`} htmlFor={base}>{label}</label>
+        {description && <span data-slot="switch-field-description" id={`${base}-d`}>{description}</span>}
+        {error && <span data-slot="switch-field-error" role="alert">{error}</span>}
+      </div>
+      <Switch id={base} aria-labelledby={`${base}-l`} aria-describedby={description ? `${base}-d` : undefined} {...props} />
+    </div>
+  )
+}
+
+export { Switch, SwitchField }

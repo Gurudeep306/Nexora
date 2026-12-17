@@ -16,8 +16,6 @@ import { cn } from '@/lib/utils'
 import { Stop } from './Stop'
 import { progressShare, progressText } from './progress'
 
-export { progressShare } from './progress'
-
 export interface ProgressRuleProps {
   value?: number
   max?: number

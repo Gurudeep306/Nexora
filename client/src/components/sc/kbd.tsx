@@ -1,6 +1,9 @@
 // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
 import { cn } from "@/lib/utils"
+import { formatKey } from "@/lib/keys"
 
+/* Under Nexora Ink (01 §11.14) the look is in styles/ink-kit.css; screen readers
+   get the words through aria-label (formatKey in lib/keys.ts gives both). */
 function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
@@ -24,4 +27,17 @@ function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-export { Kbd, KbdGroup }
+/** A shortcut such as "$mod+k": one <Kbd> per key, 2px apart, read as words by screen readers ("Command K"). */
+function KbdShortcut({ keys, className }: { keys: string; className?: string }) {
+  const f = formatKey(keys)
+  return (
+    <KbdGroup data-slot="kbd-shortcut" className={className}>
+      {f.keys.map((k, i) => (
+        <Kbd key={i} aria-hidden>{k}</Kbd>
+      ))}
+      <span className="sr-only">{f.label}</span>
+    </KbdGroup>
+  )
+}
+
+export { Kbd, KbdGroup, KbdShortcut }

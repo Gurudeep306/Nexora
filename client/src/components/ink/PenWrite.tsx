@@ -9,7 +9,7 @@
   shared by length; then the stop fades in (no scale). Under reduced motion
   the finished mark shows at once and onDone fires on the next frame.
 */
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { MARK_DOT, MARK_G, MARK_N } from '@/components/brand/traversal'
 import { prefersReducedMotion } from '@/lib/inkMotion'
 import { cn } from '@/lib/utils'
@@ -47,7 +47,9 @@ export function PenWrite({
 }: PenWriteProps) {
   const svg = useRef<SVGSVGElement>(null)
   const done = useRef(onDone)
-  done.current = onDone
+  useLayoutEffect(() => {
+    done.current = onDone
+  })
   const paths = Array.isArray(path) ? path : [path]
   // Before the first frame: unwritten (or already finished when motion is reduced), so nothing flashes.
   const start = prefersReducedMotion() ? 0 : 1

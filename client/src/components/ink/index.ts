@@ -3,5 +3,6 @@
    check can see where they are used. */
 export { InkLine, type InkLineProps } from './InkLine'
 export { NavUnderline, type NavUnderlineProps } from './NavUnderline'
-export { ProgressRule, progressShare, type ProgressRuleProps } from './ProgressRule'
+export { ProgressRule, type ProgressRuleProps } from './ProgressRule'
+export { progressShare, progressText } from './progress'
 export { StepTrace, type StepTraceProps } from './StepTrace'
