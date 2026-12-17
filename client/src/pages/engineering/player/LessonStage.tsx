@@ -9,6 +9,11 @@
   and starts the browser's next move, and each is appended to the scene's
   record, which plays again from the start (roles/ServerRole.tsx).
 
+  A "send your own" scene (compose: true, lesson 02-02) shows the request
+  the browser sent in an editor under the stage; each Send appends a `raw`
+  action (the text exactly as typed) to the record, which plays again, so
+  the message view shows the server's answer to the learner's message.
+
   When the engines or a view fail on this device, the stage says "This step
   couldn't run" with a retry, and the fault is reported without the
   learner's code or answers (P10, rig/report.ts).
@@ -24,6 +29,8 @@ import { Stage, type StageApi } from '@/engineering/views/Stage'
 import type { StoryRun } from '@/engineering/views/time/story'
 import type { LessonBundle } from '@/engineering/lesson/content'
 import { beforeAnswer, openingStep, sceneRecord, type Player, type SceneDef } from '@/engineering/lesson/scene'
+import { exchangesOf, wireText } from '@/engineering/views/message/message'
+import { Compose } from './Compose'
 import { StageAsk, type StageAskProps } from './StageAsk'
 import { useStageVoice } from './stageVoice'
 
@@ -68,6 +75,8 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
   // Be the system: the learner's answers and moves after the scene's opening
   const [role, setRole] = useState<{ scene: string; more: BrowserAction[] }>({ scene: sceneName, more: [] })
   const more = useMemo(() => (role.scene === sceneName ? role.more : NO_MOVES), [role, sceneName])
+  // Send your own: the learner's text, kept here so it survives the stage playing again
+  const [typed, setTyped] = useState<{ scene: string; text: string } | null>(null)
   const key = `${bundle.lesson.id}:${sceneName}:${waiting ? 'wait' : 'all'}:${attempt}:${more.length}`
   const lessonId = bundle.lesson.id
   useEffect(() => {
@@ -104,6 +113,11 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
       </p>
     )
   const run = ready.run
+  const host = scene.host ?? 'shop.example'
+  // the scene's own first request, as the browser sent it, with a typed line break per line
+  const first = scene.compose ? exchangesOf(run.events, run.steps, run.steps.length - 1)[0]?.request : undefined
+  const initial = first ? wireText(first).replace(/\r\n/g, '\n') : `GET / HTTP/1.1\nHost: ${host}\n\n`
+  const text = typed?.scene === sceneName ? typed.text : initial
   return (
     <ViewBoundary key={key} t={t} onError={(e) => reportDeviceError(deviceError(e, { lesson: lessonId, step: stepId, engine: 'views', version: VIEWS_VERSION }))}>
       <Stage
@@ -127,6 +141,17 @@ export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play,
           // the scene's moves not yet made (the opening made the first)
           next={(scene.actions ?? []).filter((a): a is BrowserAction => !Array.isArray(a))[1 + more.filter((a) => a.type !== 'respond').length] ?? null}
           onAct={(a) => setRole({ scene: sceneName, more: [...more, a] })}
+        />
+      )}
+      {scene.compose && !waiting && (
+        <Compose
+          t={t}
+          host={host}
+          text={text}
+          initial={initial}
+          sent={more.filter((a) => a.type === 'raw').length}
+          onChange={(v) => setTyped({ scene: sceneName, text: v })}
+          onSend={(v) => setRole({ scene: sceneName, more: [...more, { type: 'raw', url: `https://${host}/`, text: v }] })}
         />
       )}
       <StageAsk t={t} lang={lang} lesson={bundle.lesson.id} stage={stage} events={run.events} files={run.files} guru={guru} title={label} />

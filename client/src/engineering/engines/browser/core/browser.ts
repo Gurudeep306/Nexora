@@ -23,6 +23,11 @@
                                                     so the answer never arrives (a retry's reason, RFC 9110 §9.2.2)
     { type: 'wait', ms }                            time passes (cookies expire, cache entries go stale)
     { type: 'respond', status, headers?, body? }    the learner's answer for a host they play (P40)
+    { type: 'raw', url, text }                      a request typed by hand, sent as written to the site at
+                                                    url (like a terminal tool): no Host, cookies or cache added,
+                                                    the page and history untouched. The site's HTTP/1.1 layer
+                                                    reads it first (h1.ts, RFC 9112) and answers 400, 408, 501
+                                                    or 505 itself when the message is broken (http.reject).
 
   Be the system (FEATURES.md 15): a host in `played` has no code behind it.
   When the browser sends it a request, the engine records role.ask and the
@@ -39,12 +44,15 @@ import { httpCache, type HttpCache, type CacheMode, getField } from './cache.ts'
 import { nextRequest, MAX_REDIRECTS } from './redirects.ts'
 import { checkPreflight, corsCheck, exposedHeaders, FORBIDDEN_REQUEST_HEADERS, needsPreflight, preflightCache, preflightRequest, type CorsRequest } from './cors.ts'
 import { boundary, entryList, multipart, readPage, select, textPlain, urlencoded, type Page } from './html.ts'
+import { parseRequest } from './h1.ts'
 import { originOf, parseUrl, resolveUrl, sameOrigin, sameSite, serializeUrl, hostHeader, UrlError, type Url } from './url.ts'
 
-export const BROWSER_VERSION = '1.2.0'
+export const BROWSER_VERSION = '1.3.0'
 /** 2026-01-01T00:00:00Z, the same start as jsrun's virtual clock */
 export const DEFAULT_START_MS = 1767225600000
 export const USER_AGENT = 'NexoraBrowser/1.0'
+/** the Accept a navigation sends (Fetch standard, "navigate": the document destination's default) */
+export const NAVIGATION_ACCEPT = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
 
 export type BrowserAction =
   | { type: 'navigate'; url: string }
@@ -57,6 +65,7 @@ export type BrowserAction =
   | { type: 'fetch'; url: string; method?: string; headers?: [string, string][]; body?: string; credentials?: 'omit' | 'same-origin' | 'include'; lose?: boolean }
   | { type: 'wait'; ms: number }
   | { type: 'respond'; status: number; headers?: [string, string][]; body?: string }
+  | { type: 'raw'; url: string; text: string }
 
 export interface HistoryEntry {
   url: string
@@ -240,7 +249,13 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
     const same = !ctx.crossSiteTainted && (ctx.initiator === null || sameSite(ctx.initiator, url))
     const cookieCtx = { now: now(), sameSite: same, topLevelNavigation: ctx.topLevel, method: req.method }
     const withCookies = ctx.credentials === 'include' || (ctx.credentials === 'same-origin' && (ctx.initiator === null || sameOrigin(ctx.initiator, url)))
-    const headers: [string, string][] = [['Host', hostHeader(url)], ['User-Agent', USER_AGENT], ...req.headers.filter(([n]) => !FORBIDDEN_REQUEST_HEADERS.has(n.toLowerCase()))]
+    const own = req.headers.filter(([n]) => !FORBIDDEN_REQUEST_HEADERS.has(n.toLowerCase()))
+    const headers: [string, string][] = [['Host', hostHeader(url)], ['User-Agent', USER_AGENT]]
+    // Accept: the page's own, else the Fetch standard's default (a navigation asks for HTML first; fetch() takes anything)
+    if (!own.some(([n]) => n.toLowerCase() === 'accept')) headers.push(['Accept', ctx.topLevel ? NAVIGATION_ACCEPT : '*/*'])
+    headers.push(...own)
+    // Content-Length: the content's length in bytes, and 0 for a POST or PUT with none (Fetch, "HTTP-network-or-cache fetch"; RFC 9110 §8.6)
+    if (req.body.length || req.method === 'POST' || req.method === 'PUT') headers.push(['Content-Length', String(req.body.length)])
     // Origin: on every non-GET/HEAD request, and on cross-origin CORS requests (Fetch: "append a request Origin header")
     const origin = ctx.initiator ? originOf(ctx.initiator) : null
     if (origin && (!isSafe(req.method) || (!ctx.topLevel && !sameOrigin(ctx.initiator!, url)))) headers.push(['Origin', origin])
@@ -289,7 +304,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
       if (hops >= MAX_REDIRECTS) return { error: 'too-many-redirects', url: current.url }
       emit('redirect.follow', { status: next.hop.status, from: next.hop.from, to: next.hop.to, method: next.hop.method, nextMethod: next.hop.nextMethod }, next.hop.rule)
       if (c.initiator && !sameSite(c.initiator, parseUrl(next.request.url))) c = { ...c, crossSiteTainted: true }
-      current = { ...next.request, headers: next.request.headers.filter(([n]) => !['host', 'user-agent', 'cookie', 'origin'].includes(n.toLowerCase())) }
+      current = { ...next.request, headers: next.request.headers.filter(([n]) => !['host', 'user-agent', 'cookie', 'origin', 'content-length'].includes(n.toLowerCase())) }
     }
   }
 
@@ -345,7 +360,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
           }
           throw e
         }
-        await navigateTo({ method: 'GET', url: serializeUrl(u), headers: [['Accept', 'text/html']], body: new Uint8Array() }, 'address', null)
+        await navigateTo({ method: 'GET', url: serializeUrl(u), headers: [], body: new Uint8Array() }, 'address', null)
         return
       }
       case 'click': {
@@ -356,7 +371,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
           return
         }
         const to = resolveUrl(link.href, parseUrl(here.url))
-        await navigateTo({ method: 'GET', url: serializeUrl(to), headers: [['Accept', 'text/html']], body: new Uint8Array() }, 'link', parseUrl(here.url))
+        await navigateTo({ method: 'GET', url: serializeUrl(to), headers: [], body: new Uint8Array() }, 'link', parseUrl(here.url))
         return
       }
       case 'submit': {
@@ -374,7 +389,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
         if (form.method === 'GET') {
           const target = serializeUrl({ ...action, query: urlencoded(entries), fragment: null })
           emit('form.submit', { url: target, method: 'GET', enctype: 'application/x-www-form-urlencoded', entries: entries.map((e) => [e.name, e.value]) })
-          await navigateTo({ method: 'GET', url: target, headers: [['Accept', 'text/html']], body: new Uint8Array() }, 'form', base)
+          await navigateTo({ method: 'GET', url: target, headers: [], body: new Uint8Array() }, 'form', base)
           return
         }
         let body: Uint8Array
@@ -392,7 +407,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
         }
         const target = serializeUrl({ ...action, fragment: null })
         emit('form.submit', { url: target, method: 'POST', enctype: form.enctype, entries: entries.map((e) => [e.name, e.value]) })
-        await navigateTo({ method: 'POST', url: target, headers: [['Accept', 'text/html'], ['Content-Type', type]], body }, 'form', base)
+        await navigateTo({ method: 'POST', url: target, headers: [['Content-Type', type]], body }, 'form', base)
         return
       }
       case 'reload': {
@@ -404,7 +419,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
           emit('reload.confirm', { url: here.url, method: here.method }, 'http-safe-methods')
           return
         }
-        await navigateTo({ method: 'GET', url: here.url, headers: [['Accept', 'text/html']], body: new Uint8Array() }, 'reload', null, true, 'no-cache')
+        await navigateTo({ method: 'GET', url: here.url, headers: [], body: new Uint8Array() }, 'reload', null, true, 'no-cache')
         return
       }
       case 'answer': {
@@ -413,7 +428,7 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
         emit('reload.answer', { resend: a.resend })
         const here = history[index]
         if (!a.resend || !here) return
-        await navigateTo({ method: here.method, url: here.url, headers: [['Accept', 'text/html'], ...(here.contentType ? ([['Content-Type', here.contentType]] as [string, string][]) : [])], body: here.body }, 'reload', null, true, 'no-cache')
+        await navigateTo({ method: here.method, url: here.url, headers: [...(here.contentType ? ([['Content-Type', here.contentType]] as [string, string][]) : [])], body: here.body }, 'reload', null, true, 'no-cache')
         return
       }
       case 'back':
@@ -434,7 +449,42 @@ export function nexoraBrowser(options: BrowserOptions): Engine & {
       case 'fetch':
         await pageFetch(a)
         return
+      case 'raw':
+        await rawSend(a)
+        return
     }
+  }
+
+  /**
+   * A request typed by hand and sent as written (the `raw` action). The site's
+   * HTTP/1.1 layer reads the text first (h1.ts); a broken message is answered
+   * there, before the site's code runs, as a real server's HTTP layer does.
+   */
+  async function rawSend(a: Extract<BrowserAction, { type: 'raw' }>): Promise<void> {
+    const conn = parseUrl(a.url)
+    const base = `${conn.scheme}://${hostHeader(conn)}`
+    const r = parseRequest(a.text)
+    const [method = '', target = ''] = r.parts.start.split(' ')
+    const url = /^https?:\/\//i.test(target) ? target : base + (target.startsWith('/') ? target : '/')
+    emit('http.send', { method, url, headers: r.parts.fields, body: r.parts.content, start: r.parts.start, raw: a.text })
+    tick(latencyMs / 2)
+    let res: HttpResponse
+    let site = true
+    if (!r.ok) {
+      const { why, text, promised, got } = r
+      emit('http.reject', { url, status: r.status, why, ...(text !== undefined && { text }), ...(promised !== undefined && { promised, got }) }, r.rule)
+      // the HTTP layer answers before any site code runs, with no content, and closes the connection (RFC 9112 §9.6)
+      res = { status: r.status, headers: [['Content-Length', '0'], ['Connection', 'close']], body: new Uint8Array() }
+    } else {
+      if (r.request.extra) emit('http.extra', { url, bytes: enc.encode(r.request.extra).length, text: r.request.extra }, 'h1-extra')
+      const req: HttpRequest = { method: r.request.method, url, headers: r.request.headers, body: r.request.body }
+      const host = conn.host
+      const handler = options.sites[host]
+      site = Boolean(handler) || played.has(host)
+      res = played.has(host) ? await learner(host, req) : handler ? await handler(req) : { status: 502, headers: [['Content-Type', 'text/plain']], body: enc.encode(`no site at ${host}`) }
+    }
+    tick(latencyMs / 2)
+    emit('http.receive', { status: res.status, url, headers: res.headers, body: dec.decode(res.body), site, raw: true })
   }
 
   /** what page code's fetch() does: same-origin, or CORS with its preflight */
@@ -571,6 +621,7 @@ export const NexoraBrowser = {
       fetch: (url: string, init: Omit<Extract<BrowserAction, { type: 'fetch' }>, 'type' | 'url'> = {}) => run({ type: 'fetch', url, ...init }),
       wait: (ms: number) => run({ type: 'wait', ms }),
       respond: (status: number, headers: [string, string][] = [], body = '') => run({ type: 'respond', status, headers, body }),
+      raw: (url: string, text: string) => run({ type: 'raw', url, text }),
       state: () => engine.state(),
       events: () => engine.events(),
     }

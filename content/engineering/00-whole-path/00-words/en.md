@@ -137,7 +137,9 @@ The row that appeared is in the **[database](#glossary-database)**: the
 place a server keeps what must last after the response is sent. The orders
 list is the shop's database here. In real shops it is a database server
 (PostgreSQL, MySQL and many others), but the idea is the same: the server
-writes to it and reads from it; nothing else does.
+writes to it and reads from it; nothing else does. (Some apps let the client
+use a hosted database service directly, with access rules the service
+checks for every request. Then that service is playing the server's part.)
 
 Look at what the request carried:
 
@@ -162,10 +164,15 @@ first time you opened the cart, how many requests has your browser sent?
 ### Every visit is a new request
 
 Three: the cart, the order, and the cart again. The browser asks again every
-time; it does not stay connected to the shop in between.
+time. (It may keep its connection to the shop open for the next request, as
+the next lesson shows, but every page is still a new request and a new
+response. A browser may also reuse a copy of a page it saved earlier, which
+Module 2 explains; this shop's pages don't allow that, so every page is asked
+for again.)
 
 Look at the Server view: the server handled three separate requests. After
-each response, it forgot the conversation. What it remembers lives only in
+each response, it forgot the conversation: HTTP calls this being
+*stateless*. What it remembers lives only in
 the database: the order is still there, because it was written there. This
 is why the database matters. A server can restart, and your order is still
 safe; anything the server kept only in its own memory would be gone.
@@ -184,8 +191,9 @@ is broken? What will the browser show?
 
 Play the story. The request goes out exactly as before. The server's code
 runs, reaches line 14 and fails: there is no `catalog.prise`. The server
-answers with status **500 Internal Server Error**, which means "the server
-failed while handling your request" (RFC 9110, §15.6.1). No row is added to the database.
+answers with status **500 Internal Server Error**, which means the server
+met an unexpected problem that stopped it from handling the request
+(RFC 9110, §15.6.1). No row is added to the database.
 
 The client is fine, the request is fine, and the database is fine. The
 fault is in the server's code. When a website shows an error page, the first
@@ -267,7 +275,7 @@ Responses carry nothing of the sort.
 @@ c3.d
 A status code saying how it went.
 @@ c3.d.why
-Right. Every response starts with a status code, such as `200 OK` or
+Right. Every response carries a status code, such as `200 OK` or
 `500 Internal Server Error`.
 
 @@ c4

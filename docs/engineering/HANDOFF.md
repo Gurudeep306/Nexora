@@ -80,9 +80,20 @@ what lane B already shipped without changing its contracts: failing or missing t
 suites, speed budgets, accessibility (axe 0), phone width and dark theme, in that order, one small pull
 request at a time.
 
-### Lane C: reserved
+### Lane C: the Nexora Ink redesign
 
-For the third agent, later. Until the owner assigns it, no agent takes work marked for lane C.
+Assigned 2026-12-16. Lane C redesigns the whole site, every page and part, in the "Nexora Ink" look, behind
+the `ui_ink` site switch. Its plan is `docs/redesign/` (start with `docs/redesign/README.md`). Its review
+file is `docs/redesign/OWNER-REVIEW.md`. §1 applies to Lane C, except that the flip (redesign phase 13)
+needs the owner's explicit yes.
+
+- Lane C owns the look: `client/src/theme/`, `client/src/styles/`, `client/src/components/sc/`, the
+  shell (`components/layout/`), brand, icons, fonts, and new `*Ink` page components.
+- Lanes A and B keep building with the shared kit. When Lane C changes a shared component's API, it says
+  so in the Asks table (§4), and fixes the callers in the same pull request.
+- Engineering pages (`client/src/engineering/`, `pages/engineering/`) get their new look from the kit
+  and from Nexora Motion's figure grammar. Lane C changes their page frames only, after asking Lane B
+  in the Asks table (§4).
 
 ## 3. Who owns which files
 
@@ -107,6 +118,9 @@ with the pull request link.
 | # | From → to | What is needed, and for which lesson or phase | Status |
 |---|---|---|---|
 | 1 | B → A | When P29's live probes run on the server, lesson 00-01 switches from the Model replay to them. P29 is built ([Gurudeep306/Nexora#413](https://github.com/Gurudeep306/Nexora/pull/413)): the page calls are `engines/wire/live.ts` (`panel`, `measure`, `lookup`, `readHello`) with events `dns.*`, `tls.hello`, `net.timing`. `GET /lab/net/panel` says per probe whether it is `live`; the hello reader and fresh names go live once the owner runs `deploy/lab-net/setup.sh` | open (the DNS lookup and timings are live now; hello and fresh after the owner's step) |
+| 2 | A → B | Lesson player: a scene that shows **two worlds** side by side (`views/time/TwoWorlds.tsx`) and the **knobs** (`lesson.json` `knobs`, `views/knobs/`), as `modules/02.md` planned for 02-03 (the three methods side by side; repeat count and the lost answer). 02-03 ships with one scene per step meanwhile and adopts them when they exist | open |
+| 3 | A → B | Server view: show what a store **holds** after each step (its rows), not only that it was used, so a lesson can point at the stored address (02-03) or order (02-02) on the stage. Meanwhile those lessons answer with the stored row and end on a page that lists it | open |
+| 4 | A → B | Lesson 00-01 (`RISKS.md` R52): P29 records the visit (`engines/wire`: `net.timing`, `dns.*`, What if as the Model), but nothing draws it in a lesson yet. Needed: (a) a **scene kind** in `lesson/scene.ts` that plays the learner's **own visit** through `live.ts` (`measure`, `lookup`), labelled Live, and a **Model replay** of the same hops when a number is missing or for "what if" (cached DNS answer, reused connection, round-trip time; `whatif.ts`), labelled Model; (b) the **Wire view** drawing `net.timing` as hops (DNS, TCP, TLS, waiting, download) with their milliseconds, and `dns.*` as the resolver's walk; (c) the key-events rig able to verify a Model scene (a Live one can't be replayed) | open |
 
 ## 5. How every session works (both lanes)
 
