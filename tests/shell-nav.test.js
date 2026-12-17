@@ -179,3 +179,12 @@ test('3.4: focus modes — readers, Solve and Engineering lessons peek; the exam
     assert.equal(isReaderPath(p), isReaderRoute(p), p);
   }
 });
+
+test('settings pages have their own breadcrumb, named as the settings registry names them', async () => {
+  const { crumbs, SETTINGS_TITLES } = await nav();
+  const { SETTINGS_PAGES } = await import(pathToFileURL(path.join(SRC, 'pages', 'settings', 'registry.ts')).href);
+  assert.deepEqual(Object.fromEntries(SETTINGS_PAGES.map((p) => [p.id, p.title])), SETTINGS_TITLES);
+  for (const p of SETTINGS_PAGES) {
+    assert.deepEqual(crumbs(`/settings/${p.id}`).map((c) => c.label), ['Settings', p.title]);
+  }
+});

@@ -1,12 +1,27 @@
 diff --git a/client/src/components/sc/popover.tsx b/client/src/components/sc/popover.tsx
-index 2dac2b73..4cc6950e 100644
+index 2dac2b7..590c18c 100644
 --- a/client/src/components/sc/popover.tsx
 +++ b/client/src/components/sc/popover.tsx
-@@ -30,12 +30,12 @@ function PopoverContent({
+@@ -17,11 +17,12 @@ function PopoverContent({
+   alignOffset = 0,
+   side = "bottom",
+   sideOffset = 4,
++  anchor,
+   ...props
+ }: PopoverPrimitive.Popup.Props &
+   Pick<
+     PopoverPrimitive.Positioner.Props,
+-    "align" | "alignOffset" | "side" | "sideOffset"
++    "align" | "alignOffset" | "side" | "sideOffset" | "anchor"
+   >) {
+   return (
+     <PopoverPrimitive.Portal>
+@@ -30,12 +31,13 @@ function PopoverContent({
          alignOffset={alignOffset}
          side={side}
          sideOffset={sideOffset}
 -        className="isolate z-50"
++        anchor={anchor}
 +        className="ink-positioner isolate z-50"
        >
          <PopoverPrimitive.Popup
