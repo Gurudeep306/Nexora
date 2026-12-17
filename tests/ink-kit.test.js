@@ -123,3 +123,61 @@ test('the Nexora Ink patches match the kit (scripts/ui/import-shadcn.mjs re-appl
     execFileSync('git', ['apply', '--reverse', '--check', path.join(dir, p)], { cwd: root, stdio: 'pipe' });
   }
 });
+
+test('overlays: widths, the typed confirmation, chords and stored sheet widths (01 §11.22–11.25)', async () => {
+  const o = await load('components/sc/overlay-rules.ts');
+  assert.deepEqual(o.DIALOG_WIDTHS, { sm: 440, md: 560, lg: 720 });
+  assert.deepEqual(o.SHEET_WIDTHS, { sm: 400, md: 480, lg: 640 });
+  assert.equal(o.clampSheetWidth(100), 320);
+  assert.equal(o.clampSheetWidth(9999), 720);
+  assert.equal(o.clampSheetWidth(500.4), 500);
+  assert.equal(o.clampSheetWidth(700, 600), 552, 'never wider than the window less 48px');
+  assert.equal(o.clampSheetWidth(NaN), 320);
+  assert.equal(o.readSheetWidth(null), null);
+  assert.equal(o.readSheetWidth(''), null);
+  assert.equal(o.readSheetWidth('abc'), null);
+  assert.equal(o.readSheetWidth('480'), 480);
+  assert.equal(o.sheetWidthKey('ask'), 'nexora:sheet-w:ask');
+  assert.equal(o.typedMatches(' DELETE ', 'DELETE'), true);
+  assert.equal(o.typedMatches('delete', 'DELETE'), false, 'case counts');
+  assert.equal(o.typedMatches('', ''), false);
+  assert.deepEqual([o.TOAST_MS.undo, o.TOAST_MS.info, o.TOAST_MS.error], [6000, 4000, Infinity]);
+  assert.deepEqual([...o.DRAWER_SNAPS], [0.5, 0.92]);
+  const k = (key, mods = {}) => ({ key, metaKey: false, ctrlKey: false, altKey: false, shiftKey: false, ...mods });
+  assert.equal(o.isSubmitChord(k('Enter', { metaKey: true })), true);
+  assert.equal(o.isSubmitChord(k('Enter', { ctrlKey: true })), true);
+  assert.equal(o.isSubmitChord(k('Enter')), false);
+  assert.equal(o.isSubmitChord(k('Enter', { metaKey: true, shiftKey: true })), false);
+  assert.equal(o.isUndoChord(k('z', { metaKey: true })), true);
+  assert.equal(o.isUndoChord(k('Z', { ctrlKey: true, shiftKey: true })), false, 'redo is not undo');
+  assert.equal(o.ownsUndo({ tagName: 'input' }), true);
+  assert.equal(o.ownsUndo({ tagName: 'DIV', isContentEditable: true }), true);
+  assert.equal(o.ownsUndo({ tagName: 'DIV', closest: (s) => (s.includes('.cm-editor') ? {} : null) }), true);
+  assert.equal(o.ownsUndo({ tagName: 'BUTTON', closest: () => null }), false);
+  assert.equal(o.ownsUndo(null), false);
+});
+
+test('overlays: every popup uses the Ink motion classes, the stylesheet draws each part', () => {
+  const uses = {
+    'dropdown-menu.tsx': ['ink-pop', 'ink-positioner', 'ink-scrim'],
+    'context-menu.tsx': ['ink-pop', 'ink-instant'],
+    'popover.tsx': ['ink-pop'],
+    'hover-card.tsx': ['ink-pop'],
+    'tooltip.tsx': ['ink-pop'],
+    'dialog.tsx': ['ink-dialog', 'ink-scrim'],
+    'alert-dialog.tsx': ['ink-dialog', 'ink-scrim'],
+    'sheet.tsx': ['ink-sheet-right', 'ink-scrim'],
+    'command.tsx': ['ink-instant'],
+  };
+  for (const [file, classes] of Object.entries(uses)) {
+    const src = read(`components/sc/${file}`);
+    for (const c of classes) assert.ok(src.includes(c), `${file} uses ${c}`);
+  }
+  const css = read('styles/ink-kit.css');
+  for (const slot of ['dropdown-menu-content', 'context-menu-content', 'popover-content', 'hover-card-content', 'tooltip-content', 'dialog-content', 'alert-dialog-content', 'sheet-content', 'drawer-popup', 'command-item']) {
+    assert.ok(css.includes(`[data-slot='${slot}']`), slot);
+  }
+  for (const cls of ['.ink-toast', '.ink-toast-action', '.ink-toaster']) assert.ok(css.includes(cls), cls);
+  // the scrim never blurs under Ink
+  assert.match(css, /\[data-slot='dialog-overlay'\][^{]*\{[^}]*backdrop-filter: none/);
+});
