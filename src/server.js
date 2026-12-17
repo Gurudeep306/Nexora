@@ -392,7 +392,7 @@ app.use(
     origin: corsOrigin(DEPLOY),
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "Idempotency-Key"],
   }),
 );
 
@@ -502,6 +502,9 @@ if (process.env.DB_QUERY_STATS === "1") {
 }
 // Enforce who-can-do-what on every /api route (see src/middleware/authz.js).
 app.use(authz());
+// Nexora Ink: a write sent again with the same Idempotency-Key is done once
+// (src/idempotency.js, lib/mutate.ts). It must run before every API router.
+app.use("/api", require("./idempotency").createIdempotency({ get, run, me }));
 
 passport.serializeUser((user, done) => done(null, user));
 passport.deserializeUser((obj, done) => done(null, obj));
@@ -5566,6 +5569,15 @@ app.use(require("./routes/saved").createSavedRouter());
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Where each member left each lesson, on any device (src/routes/reading.js).
 app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
+/* ── Nexora Ink lanes (docs/redesign/LANES.md §6) ──────────────────────────────
+   Each lane mounts its new routers inside its own block, just above its "end"
+   line, so pull requests from different lanes never edit the same lines. */
+// Lane C1 routers:
+// (end of lane C1)
+// Lane C2 routers:
+// (end of lane C2)
+// Lane C3 routers:
+// (end of lane C3)
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.

@@ -14,6 +14,7 @@ import { useQuickChat } from '@/components/social/chat/quick'
 import { createScrollKeyer } from '@/lib/scrollKeys'
 import { useInk } from '@/lib/ink'
 import { RouteFocus } from '@/components/shell/RouteFocus'
+import { bindUndoNavigation } from '@/lib/undo'
 import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
@@ -347,6 +348,12 @@ const router = createBrowserRouter(
       </Route>
     </Route>,
   ),
+)
+
+// ⌘Z returns to the page an action happened on before taking it back (lib/undo.ts).
+bindUndoNavigation(
+  () => router.state.location.pathname + router.state.location.search,
+  (to) => router.navigate(to),
 )
 
 export default function App() {

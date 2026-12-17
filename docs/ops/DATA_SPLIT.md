@@ -9,7 +9,7 @@ day) never slows the pages students use.
 | **core** | users, logins, progress, submissions, problems, GATE, Nexus, social | Everything a student's pages read. Joined together a lot, so it stays one database. |
 | **hive** | every `hive_*` table (staff AI workspace) | Very busy with writes; only staff use it. |
 | **files** | `uploads`, `upload_chunks`, `statement_media`, `statement_media_chunks` | Large binary chunks. Keeps core small and its backups fast. |
-| **cache** | `translation_cache`, `catalog_snapshot` | Can always be rebuilt. |
+| **cache** | `translation_cache`, `catalog_snapshot`, `idem_keys` | Can always be rebuilt. |
 | **logs** | `audit_log`, `code_replays`, `eng_errors`, `eng_health` | Only ever grows; rarely read. |
 
 The list is in `src/db-stores.js`. `catalog_meta` stays in core because the

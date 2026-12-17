@@ -6,6 +6,10 @@ import { Skeleton } from './Progress'
 import { IconBadge, type IconName } from '@/components/icon/Icon'
 import { isJournalKit } from '@/theme/styles'
 import { LogoMark } from '@/components/brand/Logo'
+import { useInk } from '@/lib/ink'
+import { Empty } from '@/components/page/Empty'
+import { ErrorRow } from '@/components/page/ErrorRow'
+import { RowsSkeleton } from '@/components/page/Skeletons'
 
 export function EmptyState({
   icon,
@@ -21,9 +25,14 @@ export function EmptyState({
   action?: ReactNode
   className?: string
 }) {
+  // Nexora Ink (02-shell.md §21.1): the page's empty state, same props; the
+  // old glyph names are left out (one quiet glyph per kind).
+  const ink = useInk()
+  const theme = useTheme()
+  if (ink) return <Empty kind="first-use" title={title} description={description} action={action} className={className} />
   // Under the journal kit (every NexoraGuru theme) an empty page is a brand
   // moment: the mark writes itself once, then a serif line says what's next.
-  if (isJournalKit(useTheme().shown.style))
+  if (isJournalKit(theme.shown.style))
     return (
       <div data-ui="empty" className={cn('flex flex-col items-center justify-center px-6 py-14 text-center', className)}>
         <LogoMark size={40} write className="text-text-primary" />
@@ -54,8 +63,17 @@ export function EmptyState({
 const ROW_WIDTHS = [62, 48, 71, 39, 56, 66, 44, 58]
 
 export function LoadingBlock({ rows = 4, className }: { rows?: number; className?: string }) {
+  const ink = useInk()
+  const theme = useTheme()
+  // Nexora Ink: flat rows that pulse (02-shell.md §21.1).
+  if (ink)
+    return (
+      <div className={className} role="status" aria-label="Loading">
+        <RowsSkeleton rows={rows} />
+      </div>
+    )
   // The journal style writes ruled lines instead of grey blocks.
-  if (isJournalKit(useTheme().shown.style))
+  if (isJournalKit(theme.shown.style))
     return (
       <div className={cn('lb-rows', className)} role="status" aria-label="Loading">
         {Array.from({ length: rows }).map((_, i) => (
@@ -73,6 +91,8 @@ export function LoadingBlock({ rows = 4, className }: { rows?: number; className
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  // Nexora Ink: the inline error row (02-shell.md §21.1).
+  if (useInk()) return <ErrorRow message={message} onRetry={onRetry} />
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
       <p className="mb-0 text-sm text-error">{message}</p>
