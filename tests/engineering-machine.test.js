@@ -151,3 +151,35 @@ test('the same record gives the same events; act() equals a replay; every kind i
   assert.deepEqual([...new Set(b.events().map((e) => e.action))], [0, 1, 2, 3, 4, 5, 6]);
   await assert.rejects(machineEngine().start({ ...machineRecord(cells, []), engine: 'git' }));
 });
+
+test('a program as a learner writes it: one cell per line, notes after #, errors name the line', async () => {
+  const { readProgram, ProgramError } = await load('machine.ts');
+  assert.deepEqual(readProgram('# total in 13\nload 13\n\n  ADD 14  # n\nprint\n9\n'), [29, 62, 112, 9]);
+  const lineOf = (text) => {
+    try {
+      readProgram(text);
+      return null;
+    } catch (e) {
+      assert.ok(e instanceof ProgramError);
+      return e.line;
+    }
+  };
+  assert.equal(lineOf('load 13\nfly 2'), 2, 'no such instruction');
+  assert.equal(lineOf('# a note\nadd'), 2, 'an instruction that uses a cell needs one');
+  assert.equal(lineOf('load 16'), 1, 'cells are 0 to 15');
+  assert.equal(lineOf('256'), 1, 'a number is one byte');
+  assert.equal(lineOf(Array(17).fill('0').join('\n')), 17, 'at most 16 cells');
+});
+
+test('runProgram: inputs set, numbers shown, why and where it halted, steps', async () => {
+  const { runProgram } = await load('engine.ts');
+  const { assemble } = await load('machine.ts');
+  const mul = assemble(['load 13', 'add 14', 'store 13', 'load 15', 'subtract 12', 'store 15', 'ifzero 8', 'jump 0', 'load 13', 'print', 'stop', '0', '1', '0']);
+  assert.deepEqual(await runProgram(mul, { 14: 7, 15: 9 }), { shown: [63], reason: 'stop', at: 10, steps: 74 });
+  assert.deepEqual((await runProgram(mul, { 14: 16, 15: 16 })).shown, [0], '256 wraps to 0');
+  const loop = assemble(['print', 'jump 0']);
+  const r = await runProgram(loop, {}, 10);
+  assert.equal(r.reason, 'limit');
+  assert.equal(r.shown.length, 5);
+  assert.equal((await runProgram([200])).reason, 'not-an-instruction');
+});

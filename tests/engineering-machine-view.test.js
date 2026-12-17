@@ -26,6 +26,8 @@ const RUNS = {
   // the sum of 3, 2, 1, one instruction a step
   sum: [SUM, Array.from({ length: 30 }, () => ({ type: 'step' }))],
   overflow: [['load 14', 'add 15', 'print', 'stop', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 250, 10], [{ type: 'step' }, { type: 'step' }, { type: 'step' }, { type: 'set', cell: 13, value: 300 }, { type: 'step' }]],
+  // a loop that never stops, run in one go: 200 numbers shown, cut off at the step limit
+  forever: [['print', 'jump 0', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [{ type: 'step' }, { type: 'run' }]],
   name: [[], [{ type: 'encode', text: 'Asha', cell: 0 }, { type: 'encode', text: 'आशा', cell: 0 }, { type: 'encode', text: 'Gurudeep Krishnan', cell: 0 }]],
 };
 
@@ -120,4 +122,31 @@ test('the Bytes view: UTF-8 rows, the bits, and what did not fit', async () => {
   const nums = o.at(-1).structures.find((s) => s.id === 'numbers');
   const cellsOf = (r) => nums.columns.map((c) => o.at(-1).blocks[`numbers:${r}:${c}`].fields[0].value);
   assert.deepEqual(nums.rows.map(cellsOf), [['260', '1 0000 0100', '4 (0000 0100)'], ['300', '1 0010 1100', '44 (0010 1100)']]);
+});
+
+test('a long run: the screen lists its last numbers and a count, and the step is titled by how it ended', async () => {
+  const { mv, runs, t } = await load();
+  const en = t('en');
+  assert.equal(mv.screenText([1, 2, 3], en), '1, 2, 3');
+  assert.equal(mv.screenText([1, 2, 3, 4, 5, 6, 7], en), '… 5, 6, 7 (7 shown)');
+  const { events, steps } = runs.forever;
+  assert.equal(mv.stepTitle(events, steps, 1, en), null, 'one instruction: its own line says what it did');
+  assert.equal(mv.stepTitle(events, steps, 2, en), 'Stopped after 1000 instructions: the program never reached stop');
+  const { frames } = mv.machineFrames(events, steps, en);
+  const screen = Object.values(frames.at(-1).blocks).find((b) => b.caption === 'screen');
+  assert.equal(screen.fields[0].value, '… 0, 0, 0 (500 shown)', 'the last frame shows the short screen text');
+  assert.equal(screen.under, undefined, 'no "was" line under the screen');
+});
+
+test('a long step lists its first lines, how many it left out, and how it ended', async () => {
+  const { mv, bv, runs, t } = await load();
+  const en = t('en');
+  const { events, steps } = runs.forever;
+  const lines = mv.stepList(events, steps, 2, en);
+  assert.equal(lines.length, mv.LIST_HEAD + 1 + mv.LIST_TAIL);
+  assert.match(lines[mv.LIST_HEAD].text, /^… [\d,]+ more lines of this run, left out here$/);
+  assert.equal(lines.at(-1).text, 'Stopped after 1000 instructions: the program never reached stop');
+  for (let i = 1; i < lines.length; i++) assert.ok(lines[i].seq > lines[i - 1].seq, 'still in order');
+  assert.ok(bv.stepList(events, steps, 2, en).length <= mv.LIST_HEAD + 1 + mv.LIST_TAIL);
+  assert.equal(mv.stepList(runs.sum.events, runs.sum.steps, 3, en).length, 1, 'a short step is listed whole');
 });

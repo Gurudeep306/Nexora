@@ -32,8 +32,8 @@ cell is kept as 44. After cell 15 comes cell 0.
 
 | File | What it does |
 |---|---|
-| `core/machine.ts` | the machine itself: `decode`, `encode`, `assemble` ("add 14" → 62), `tick` (one instruction) |
-| `core/engine.ts` | `machineEngine()`, the Engine (C2), `machineRecord()`, and `utf8()` (RFC 3629) for text written into the cells |
+| `core/machine.ts` | the machine itself: `decode`, `encode`, `assemble` ("add 14" → 62), `tick` (one instruction), and `readProgram`, which reads a program as a learner writes it (one cell per line, notes after `#`; a `ProgramError` names the line) |
+| `core/engine.ts` | `machineEngine()`, the Engine (C2), `machineRecord()`, `runProgram()` (a whole run with some cells set first: what it showed, why and where it halted, its steps; the Module 15 lab and Go deeper checks use it), and `utf8()` (RFC 3629) for text written into the cells |
 
 ## As an engine
 

@@ -151,11 +151,13 @@ function createJudge({
 
   async function runVariant(files, limits, variant, tests, jsrunMod) {
     const engine = jsrunMod.jsrun();
+    // only JavaScript files run in jsrun; a toy machine program (Module 15) is plain text the tests read from `files`
+    const code = Object.fromEntries(Object.entries(files).filter(([name]) => /\.(m?js|ts)$/.test(name)));
     const record = {
       engine: 'jsrun',
       engineVersion: jsrunMod.JSRUN_VERSION,
       seed: 1,
-      inputs: { files: { ...files, [HARNESS]: harnessSource(Object.keys(files)) }, entry: HARNESS },
+      inputs: { files: { ...code, [HARNESS]: harnessSource(Object.keys(code)) }, entry: HARNESS },
       knobs: { maxSteps: limits.steps, maxMs: limits.ms, budgetPerAction: true },
       actions: [],
     };

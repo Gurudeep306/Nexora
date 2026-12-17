@@ -3,8 +3,9 @@
   machine's 16 memory cells as a table (the cell, the number it holds, and
   what that number means as an instruction when the program runs it, "add
   14"), and the processor beside it: the working number and what the screen
-  shows. A pointer, "now", sits on the cell whose instruction runs next. On each step the cell
-  just run is the current item, a cell or number it changed is "changed",
+  shows. A pointer, "now", sits on the cell whose instruction runs next. On a
+  step of one instruction the cell just run is the current item (a run of
+  many lights only what it changed); a cell or number it changed is "changed",
   the cell that runs next is "waiting", and a number that wrapped past 255
   is a risk (the states of views/grammar.ts). The cells it read are named in
   the step's sentence.
@@ -17,7 +18,7 @@ import type { Frame, Tone } from '../../../motion/model.ts'
 import { motion } from '../../../motion/record.ts'
 import { CELLS, decode } from '../../engines/machine/core/machine.ts'
 import { STATES } from '../grammar.ts'
-import { stepLines, type StepRange } from '../run.ts'
+import { eventLine, rangeOf, stepLines, type StepRange } from '../run.ts'
 
 export const MACHINE_KINDS: ReadonlySet<string> = new Set(['machine.start', 'machine.step', 'machine.print', 'machine.halt', 'machine.set', 'machine.encode', 'machine.reset'])
 
@@ -70,13 +71,18 @@ export function machineFrames(events: readonly EngineEvent[], steps: readonly St
   steps.forEach((s) => {
     m.calm(false)
     cpu.settle()
+    // A step that ran many instructions (a "run") lights only what it changed and where it ended:
+    // lighting every cell it passed through redraws most of the memory at once, and the step's
+    // title already says how it ended.
+    let ran = 0
+    for (let q = next; q < events.length && events[q].seq <= s.to; q++) if (events[q].kind === 'machine.step') ran++
     for (; next < events.length && events[next].seq <= s.to; next++) {
       const e = events[next]
       const d = e.data as Record<string, unknown>
       switch (e.kind) {
         case 'machine.step': {
           const at = d.pc as number
-          A.mark(at, STATES.current.tone)
+          if (ran === 1) A.mark(at, STATES.current.tone)
           for (const w of d.wrote as Wrote[]) {
             if (w.at === 'acc') cpu.set(ACC, String(w.to))
             else {
@@ -90,7 +96,9 @@ export function machineFrames(events: readonly EngineEvent[], steps: readonly St
           break
         }
         case 'machine.print':
-          cpu.set(SHOWN, (d.shown as number[]).join(', '))
+          cpu.set(SHOWN, screenText(d.shown as number[], t))
+          // the screen already lists what it showed before: no "was" line under it
+          m.block(cpu.id(SHOWN)).under = undefined
           break
         case 'machine.halt':
           A.mark(d.pc as number, d.reason === 'stop' ? STATES.done.tone : STATES.blocked.tone)
@@ -154,5 +162,48 @@ export function seqOfBlock(events: readonly EngineEvent[], steps: readonly StepR
 }
 
 export function stepList(events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) {
-  return stepLines(events, steps, step, t, MACHINE_KINDS)
+  return condense(stepLines(events, steps, step, t, MACHINE_KINDS), t)
+}
+
+/** A step's list keeps this many lines from its start and from its end; a longer step (a run of hundreds of instructions) says how many it left out between them. */
+export const LIST_HEAD = 12
+export const LIST_TAIL = 6
+
+/**
+ * Shortens a long step's list: its first lines (the first rounds, read in
+ * order), one line saying how many were left out, and its last lines (how
+ * the run ended). A run of 1,000 instructions would otherwise be 1,000 lines
+ * to read and to draw on every step change.
+ */
+export function condense(lines: { seq: number; text: string }[], t: Translator): { seq: number; text: string }[] {
+  if (lines.length <= LIST_HEAD + LIST_TAIL + 1) return lines
+  const left = lines.length - LIST_HEAD - LIST_TAIL
+  return [...lines.slice(0, LIST_HEAD), { seq: lines[LIST_HEAD].seq, text: t('eng.ui.machine.left-out', { count: left }) }, ...lines.slice(-LIST_TAIL)]
+}
+
+/** The most the screen lists; a longer run shows its last numbers and how many there were. */
+export const SCREEN_LAST = 3
+
+/** What the screen shows: every number shown so far, or for a long run its last few and the count. */
+export function screenText(shown: readonly number[], t: Translator): string {
+  if (shown.length <= SCREEN_LAST) return shown.join(', ')
+  return t('eng.ui.machine.shown-many', { last: shown.slice(-SCREEN_LAST).join(', '), count: shown.length })
+}
+
+/**
+ * A step's title when it ran more than one instruction (a "run"): how it
+ * ended, rather than its first instruction. Null for a step of one
+ * instruction, whose first event already says what it did.
+ */
+export function stepTitle(events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator): string | null {
+  const r = rangeOf(steps, step)
+  if (!r) return null
+  let ran = 0
+  let last: EngineEvent | null = null
+  for (let q = r.from; q <= r.to; q++) {
+    const e = events[q]
+    if (e?.kind === 'machine.step') ran++
+    if (e?.kind === 'machine.step' || e?.kind === 'machine.halt') last = e
+  }
+  return ran > 1 && last ? eventLine(t, last) : null
 }

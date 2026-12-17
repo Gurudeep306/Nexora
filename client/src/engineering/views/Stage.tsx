@@ -42,7 +42,7 @@ import { SequenceView, stepList as sequenceSteps } from './SequenceView.tsx'
 import { stepList as designSteps } from './design/scene.ts'
 import { LoadedDesign } from './design/LoadedDesign.tsx'
 import { MachineView } from './machine/MachineView.tsx'
-import { stepList as machineSteps } from './machine/machine.ts'
+import { stepList as machineSteps, stepTitle as machineTitle } from './machine/machine.ts'
 import { BytesView } from './bytes/BytesView.tsx'
 import { stepList as bytesSteps } from './bytes/bytes.ts'
 import { WhyPanel } from './why/WhyPanel.tsx'
@@ -55,6 +55,8 @@ export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequen
 
 type Lines = (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => { seq: number; text: string }[]
 const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps, machine: machineSteps, bytes: bytesSteps }
+/** A view's own title for a step, where its first event would mislead (a toy machine run of many instructions is titled by how it ended). */
+const TITLES: Partial<Record<ViewId, (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => string | null>> = { machine: machineTitle, bytes: machineTitle }
 
 /**
  * What a page may do with a stage it shows (the lesson player's voice actions
@@ -216,10 +218,14 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
 
   const title = useMemo(() => {
     if (titles?.[step]) return titles[step]
+    for (const v of views) {
+      const own = TITLES[v]?.(events, steps, step, t)
+      if (own) return own
+    }
     const r = rangeOf(steps, step)
     const e = r ? events[r.from] : undefined
     return e ? eventLine(t, e) : t('eng.ui.stage.empty')
-  }, [titles, step, steps, events, t])
+  }, [titles, views, step, steps, events, t])
 
   // The polite announcement: the step and its title.
   const announce = total ? `${t('eng.ui.step-of', { step: step + 1, total })}. ${title}` : t('eng.ui.stage.empty')

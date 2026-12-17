@@ -28,15 +28,16 @@ const load = (rel) => import(pathToFileURL(join(ENG, rel)).href)
 
 /** The engines' versions now, by the names lesson.json uses. */
 export async function engineVersions() {
-  const [sandbox, browser, jsrun, sim, git, db] = await Promise.all([
+  const [sandbox, browser, jsrun, sim, git, db, machine] = await Promise.all([
     load('engines/sandbox/engine.ts'),
     load('engines/browser/core/browser.ts'),
     load('engines/jsrun/host.ts'),
     load('engines/sim/core/engine.ts'),
     load('engines/git/core/engine.ts'),
     load('engines/db/core/engine.ts'),
+    load('engines/machine/core/engine.ts'),
   ])
-  return { sandbox: sandbox.SANDBOX_VERSION, browser: browser.BROWSER_VERSION, jsrun: jsrun.JSRUN_VERSION, sim: sim.SIM_VERSION, git: git.GIT_VERSION, db: db.DB_VERSION }
+  return { sandbox: sandbox.SANDBOX_VERSION, browser: browser.BROWSER_VERSION, jsrun: jsrun.JSRUN_VERSION, sim: sim.SIM_VERSION, git: git.GIT_VERSION, db: db.DB_VERSION, machine: machine.MACHINE_VERSION }
 }
 
 let depsP = null

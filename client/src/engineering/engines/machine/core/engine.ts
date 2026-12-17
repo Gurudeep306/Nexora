@@ -163,3 +163,27 @@ export function machineEngine(): Engine & { state(): MachineState | null } {
 export function machineRecord(cells: number[], actions: MachineAction[], knobs: RunRecord['knobs'] = {}): RunRecord {
   return { engine: 'machine', engineVersion: MACHINE_VERSION, seed: 1, inputs: { cells: [...cells] }, knobs, actions }
 }
+
+/** What one run of a program did: the numbers it showed, why it halted, and how many steps it took. */
+export interface ProgramRun {
+  shown: number[]
+  reason: 'stop' | 'limit' | 'not-an-instruction'
+  /** the cell it halted on */
+  at: number
+  steps: number
+}
+
+/**
+ * Runs a program to its end with some cells set first (a lab's inputs: { 14: n }),
+ * as the lab's tests and Go deeper checks do.
+ */
+export async function runProgram(cells: readonly number[], inputs: Readonly<Record<number, number>> = {}, limit = DEFAULT_LIMIT): Promise<ProgramRun> {
+  const start = Array.from({ length: CELLS }, (_, i) => cells[i] ?? 0)
+  for (const [cell, value] of Object.entries(inputs)) start[Number(cell)] = value
+  const engine = machineEngine()
+  await engine.start(machineRecord(start, [{ type: 'run' }], { limit }))
+  const events = [...engine.events()]
+  engine.stop()
+  const halt = events.find((e) => e.kind === 'machine.halt')?.data as { reason: ProgramRun['reason']; pc: number; count: number }
+  return { shown: events.filter((e) => e.kind === 'machine.print').map((e) => (e.data as { value: number }).value), reason: halt.reason, at: halt.pc, steps: halt.count }
+}

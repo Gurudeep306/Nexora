@@ -66,6 +66,37 @@ export function assemble(lines: readonly string[]): number[] {
   })
 }
 
+/** A program text a learner wrote has a line that is neither an instruction nor a number 0 to 255 (`line` counts from 1), or too many cells. */
+export class ProgramError extends Error {
+  readonly line: number
+  constructor(line: number, message: string) {
+    super(message)
+    this.line = line
+  }
+}
+
+/**
+ * Reads a program as a learner writes it: one cell per line from cell 0, an
+ * instruction ("load 13") or a plain number ("9"). Blank lines and anything
+ * after "#" are notes, not cells. At most 16 cells; the rest stay 0.
+ */
+export function readProgram(text: string): number[] {
+  const cells: number[] = []
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.replace(/#.*/, '').trim()
+    if (!line) return
+    if (cells.length === CELLS) throw new ProgramError(i + 1, `toy machine: more than ${CELLS} cells`)
+    const words = line.toLowerCase().split(/\s+/)
+    if (USES_CELL.has(words[0] as Op) && words.length !== 2) throw new ProgramError(i + 1, `toy machine: "${words[0]}" needs one cell number`)
+    try {
+      cells.push(assemble([words.join(' ')])[0])
+    } catch (e) {
+      throw new ProgramError(i + 1, (e as Error).message)
+    }
+  })
+  return cells
+}
+
 export function checkByte(v: number): number {
   if (!Number.isInteger(v) || v < 0 || v >= BYTE) throw new RangeError(`toy machine: ${v} is not a whole number from 0 to 255`)
   return v

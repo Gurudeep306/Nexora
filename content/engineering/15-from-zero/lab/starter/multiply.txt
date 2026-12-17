@@ -1,0 +1,8 @@
+# Part two: multiply by adding.
+# Before your program runs, a is put in cell 14 and b in cell 15
+# (each from 1 to 17). Show a × b once, then stop.
+# The machine has no "multiply": add a to a total, b times.
+#
+# One cell per line from cell 0, as in part one.
+
+stop

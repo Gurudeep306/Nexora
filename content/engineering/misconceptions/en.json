@@ -21,5 +21,9 @@
   "patch-is-idempotent": "PATCH is idempotent, so sending the same PATCH twice can never change more than once.",
   "put-means-update": "PUT means \"update the fields I send\", and fields left out are kept.",
   "put-needs-every-field": "A server refuses a PUT that leaves out some of the resource's fields.",
-  "put-adds-a-copy": "PUT saves a new copy next to the old resource, as POST to a collection does."
+  "put-adds-a-copy": "PUT saves a new copy next to the old resource, as POST to a collection does.",
+  "program-remembers-answer": "A program that has run once keeps its old answer, so changing its numbers does not change what it shows.",
+  "computer-shows-last-number": "The screen shows whatever number was changed last, not what the program says to show.",
+  "program-must-be-rewritten": "After a program's numbers change, the program has to be written again before it can run.",
+  "computer-knows-when-done": "A computer understands what its program is for, so it knows when the work is done and stops by itself."
 }
