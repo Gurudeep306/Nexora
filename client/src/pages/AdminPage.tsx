@@ -31,6 +31,7 @@ import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
 import { StaffInk } from '@/components/admin/console/ink/StaffInk'
 import { SiteMapSection } from '@/components/admin/SiteMapSection'
 import { SystemSection } from '@/components/admin/SystemSection'
+import { SystemInk } from '@/components/admin/console/ink/SystemInk'
 import '@/components/admin/ai.css'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { useInk } from '@/lib/ink'
@@ -189,6 +190,8 @@ export default function AdminPage() {
       {current?.id === 'sources' && <SourcesSection />}
       {current?.id === 'authored' && <AuthoredSection />}
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
+      {current?.id === 'moderation' && <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />}
+      {current?.id === 'system' && (ink ? <SystemInk me={me} /> : <SystemSection me={me} />)}
       {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && <SystemSection me={me} />}
       {current?.id === 'audit' && (ink ? <AuditInk /> : <AuditSection me={me} />)}
