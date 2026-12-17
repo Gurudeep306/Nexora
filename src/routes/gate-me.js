@@ -7,6 +7,7 @@ const { loadGateBank } = require("./gate");
 const { gradeQuestion, isAnswered, questionMarks } = require("../gate/grade");
 const { recordAttempts, reviewState, isoDay, addDays, DAY_MS } = require("../gate/attempts");
 const { sharedCache } = require("../shared-cache");
+const { rankBoard, LEADERBOARD_MIN_ANSWERS, CONSISTENT_DAYS, BOARDS, SCOPES, PERIODS } = require("../gate/leaderboard");
 const { questionCommunity, membersMedians } = require("../gate/community");
 const { parseReviewSettings, readReviewSettings, writeReviewSettings } = require("../gate/review-settings");
 const { invalidateNexusUser } = require("../nexus/user-cache");
@@ -307,7 +308,7 @@ function strList(v, max, itemMax = 80) {
 }
 
 /** Validates a TestConfig; returns { config } or { error }. */
-function parseTestConfig(body) {
+function parseTestConfig(body, opts = {}) {
   if (!isPlainObject(body)) return { error: "Test config required" };
   const config = {};
   if (body.title !== undefined) {
@@ -340,6 +341,13 @@ function parseTestConfig(body) {
     if (!["any", "unseen", "mistakes", "weak"].includes(body.focus)) return { error: "Invalid focus" };
     config.focus = body.focus;
   }
+  // The builder's "From" (04 §3.4): unlike focus (which only puts those
+  // questions first), a source keeps only them.
+  if (body.source !== undefined && body.source !== null) {
+    if (!["all", "unseen", "mistakes", "weak"].includes(body.source)) return { error: "source must be all, unseen, mistakes or weak" };
+    if (body.source !== "all") config.source = body.source;
+  }
+  if (opts.preview) return { config };
   const count = Number(body.count);
   const duration = Number(body.durationMin);
   if (!Number.isFinite(count) || !Number.isFinite(duration)) return { error: "count and durationMin are required numbers" };
@@ -352,8 +360,41 @@ function parseTestConfig(body) {
   return { config };
 }
 
-/* Pick questions: filters → focus tiers → GATE-like 1-mark / 2-mark balance. */
-function pickQuestions(config, qstate, diffMap) {
+/**
+ * Which questions a focus or source prefers: 0 = preferred, 1 = filler.
+ * "weak" means the member's weakest topics: under 60% right (up to 8) plus
+ * the three lowest, each with at least 2 answers.
+ */
+function focusTier(focus, qstate) {
+  const { bank } = bankViews();
+  if (focus === "unseen") return (q) => (qstate.get(q.id)?.attempts > 0 ? 1 : 0);
+  if (focus === "mistakes") {
+    return (q) => {
+      const s = qstate.get(q.id);
+      return s && (s.outcome === "wrong" || s.outcome === "revealed" || s.outcome === "partial") ? 0 : 1;
+    };
+  }
+  if (focus === "weak") {
+    const topics = new Map(); // subject/topic → { n, c }
+    for (const [id, s] of qstate) {
+      const q = bank.byId.get(id);
+      if (!q || !(s.attempts > 0)) continue;
+      const k = `${q.subject}/${q.topic}`;
+      const t = topics.get(k) || { n: 0, c: 0 };
+      t.n += s.attempts;
+      t.c += s.correct;
+      topics.set(k, t);
+    }
+    const ranked = [...topics.entries()].filter(([, t]) => t.n >= 2).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n);
+    const weak = new Set(ranked.filter(([, t]) => t.c / t.n < 0.6).slice(0, 8).map(([k]) => k));
+    for (const [k] of ranked.slice(0, 3)) weak.add(k);
+    return (q) => (weak.has(`${q.subject}/${q.topic}`) ? 0 : 1);
+  }
+  return () => 0;
+}
+
+/* Questions that pass a test config's filters (and its source, if any). */
+function matchingPool(config, qstate, diffMap) {
   const { bank } = bankViews();
   const has = (list, v) => !list || list.includes(v);
   const pool = bank.questions.filter((q) => {
@@ -370,32 +411,16 @@ function pickQuestions(config, qstate, diffMap) {
     }
     return true;
   });
+  if (!config.source) return pool;
+  const tierOf = focusTier(config.source, qstate);
+  return pool.filter((q) => tierOf(q) === 0);
+}
 
-  // Focus: 0 = preferred, 1 = acceptable filler.
-  const focus = config.focus || "any";
-  let tierOf = () => 0;
-  if (focus === "unseen") tierOf = (q) => (qstate.get(q.id)?.attempts > 0 ? 1 : 0);
-  else if (focus === "mistakes") {
-    tierOf = (q) => {
-      const s = qstate.get(q.id);
-      return s && (s.outcome === "wrong" || s.outcome === "revealed" || s.outcome === "partial") ? 0 : 1;
-    };
-  } else if (focus === "weak") {
-    const topics = new Map(); // subject/topic → { n, c }
-    for (const [id, s] of qstate) {
-      const q = bank.byId.get(id);
-      if (!q || !(s.attempts > 0)) continue;
-      const k = `${q.subject}/${q.topic}`;
-      const t = topics.get(k) || { n: 0, c: 0 };
-      t.n += s.attempts;
-      t.c += s.correct;
-      topics.set(k, t);
-    }
-    const ranked = [...topics.entries()].filter(([, t]) => t.n >= 2).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n);
-    const weak = new Set(ranked.filter(([, t]) => t.c / t.n < 0.6).slice(0, 8).map(([k]) => k));
-    for (const [k] of ranked.slice(0, 3)) weak.add(k);
-    tierOf = (q) => (weak.has(`${q.subject}/${q.topic}`) ? 0 : 1);
-  }
+/* Pick questions: filters (and source) → focus tiers → GATE-like 1-mark / 2-mark balance. */
+function pickQuestions(config, qstate, diffMap) {
+  const pool = matchingPool(config, qstate, diffMap);
+  // Focus: 0 = preferred, 1 = acceptable filler (a source already narrowed the pool).
+  const tierOf = focusTier(config.focus || "any", qstate);
   const tiered = shuffle(pool).map((q) => [tierOf(q), q]);
   tiered.sort((a, b) => a[0] - b[0]);
 
@@ -818,13 +843,129 @@ function createGateMeRouter() {
   };
 
   router.get("/api/gate/me/collections", auth, wrap(async (req, res) => {
-    const rows = await all(
-      `SELECT c.id, c.name, c.color,
-         (SELECT COUNT(*) FROM gate_qstate s, json_each(s.collections) j WHERE s.username=c.username AND j.value=c.id) AS count
-       FROM gate_collections c WHERE c.username=? ORDER BY c.created_at`,
-      [user(req)],
-    );
-    res.json({ ok: true, collections: rows.map(collectionShape) });
+    const u = user(req);
+    const [rows, items] = await Promise.all([
+      all(
+        `SELECT c.id, c.name, c.color,
+           (SELECT COUNT(*) FROM gate_qstate s, json_each(s.collections) j WHERE s.username=c.username AND j.value=c.id) AS count
+         FROM gate_collections c WHERE c.username=? ORDER BY c.created_at`,
+        [u],
+      ),
+      all("SELECT collection_id, kind, COUNT(*) AS n FROM gate_collection_items WHERE username=? GROUP BY collection_id, kind", [u]),
+    ]);
+    const kinds = new Map(); // collection id → { kind: n }
+    for (const r of items) {
+      if (!kinds.has(r.collection_id)) kinds.set(r.collection_id, {});
+      kinds.get(r.collection_id)[r.kind] = Number(r.n) || 0;
+    }
+    res.json({
+      ok: true,
+      collections: rows.map((r) => {
+        const k = { question: Number(r.count) || 0, ...(kinds.get(r.id) || {}) };
+        const c = collectionShape({ ...r, count: Object.values(k).reduce((a, b) => a + b, 0) });
+        c.kinds = k;
+        return c;
+      }),
+    });
+  }));
+
+  /* Items of any kind in a collection (04 §3.11): { kind, ref } where kind is
+     question (a question id), note (a question id with the member's note),
+     highlight (a highlight id), hand (a handwritten solution id) or video (an
+     explanation video id). Only the member's own things, or a public video. */
+  const ownCollection = async (req) => {
+    const id = cleanId(req.params.id);
+    if (!id) return null;
+    return get("SELECT id FROM gate_collections WHERE id=? AND username=?", [id, user(req)]);
+  };
+  const ITEM_KINDS = new Set(["question", "note", "highlight", "hand", "video"]);
+  async function itemExists(u, kind, ref) {
+    if (typeof ref !== "string" || !ref || ref.length > 120) return false;
+    const tryGet = (sql, params) => get(sql, params).catch(() => null); // a feature's table may not exist yet
+    if (kind === "question") return !!question(ref);
+    if (kind === "note") return !!(await tryGet("SELECT 1 AS x FROM gate_notes WHERE username=? AND question_id=?", [u, ref]));
+    if (kind === "highlight") return !!(await tryGet("SELECT 1 AS x FROM gate_notes_highlights WHERE username=? AND id=?", [u, ref]));
+    if (kind === "hand") return !!(await tryGet("SELECT 1 AS x FROM hand_solutions WHERE username=? AND id=?", [u, ref]));
+    if (kind === "video") {
+      return !!(await tryGet(
+        "SELECT 1 AS x FROM explain_videos WHERE id=? AND (username=? OR (visibility='public' AND status='ready'))",
+        [ref, u],
+      ));
+    }
+    return false;
+  }
+
+  router.get("/api/gate/me/collections/:id/items", auth, wrap(async (req, res) => {
+    const c = await ownCollection(req);
+    if (!c) return fail(res, 404, "Unknown collection");
+    const u = user(req);
+    const [qs, items] = await Promise.all([
+      all(
+        `SELECT s.question_id FROM gate_qstate s, json_each(s.collections) j WHERE s.username=? AND j.value=?
+         ORDER BY s.last_at DESC`,
+        [u, c.id],
+      ),
+      all("SELECT kind, ref, added_at FROM gate_collection_items WHERE collection_id=? AND username=? ORDER BY added_at DESC", [c.id, u]),
+    ]);
+    res.json({
+      ok: true,
+      items: [
+        ...items.map((r) => ({ kind: r.kind, ref: r.ref, addedAt: Number(r.added_at) })),
+        ...qs.map((r) => ({ kind: "question", ref: r.question_id, addedAt: null })),
+      ],
+    });
+  }));
+
+  router.post("/api/gate/me/collections/:id/items", auth, wrap(async (req, res) => {
+    const c = await ownCollection(req);
+    if (!c) return fail(res, 404, "Unknown collection");
+    const u = user(req);
+    const { kind, ref } = req.body || {};
+    if (!ITEM_KINDS.has(kind)) return fail(res, 400, "kind must be question, note, highlight, hand or video");
+    if (!(await itemExists(u, kind, ref))) return fail(res, 404, "Unknown item");
+    if (kind === "question") {
+      // Questions keep living in gate_qstate (saved, with their collections).
+      await run(
+        `INSERT INTO gate_qstate(username, question_id, bookmarked, collections) VALUES(?,?,1,json_array(?))
+         ON CONFLICT(username, question_id) DO UPDATE SET bookmarked=1,
+           collections = CASE WHEN EXISTS (SELECT 1 FROM json_each(gate_qstate.collections) j WHERE j.value=?)
+             THEN gate_qstate.collections ELSE json_insert(COALESCE(gate_qstate.collections, '[]'), '$[#]', ?) END`,
+        [u, ref, c.id, c.id, c.id],
+      );
+    } else {
+      const n = await get("SELECT COUNT(*) AS n FROM gate_collection_items WHERE username=?", [u]);
+      if (Number(n?.n) >= 5000) return fail(res, 400, "Collections hold at most 5,000 items");
+      await run(
+        `INSERT INTO gate_collection_items(collection_id, username, kind, ref, added_at) VALUES(?,?,?,?,?)
+         ON CONFLICT(collection_id, kind, ref) DO NOTHING`,
+        [c.id, u, kind, ref, Date.now()],
+      );
+    }
+    res.json({ ok: true, item: { kind, ref } });
+  }));
+
+  router.delete("/api/gate/me/collections/:id/items", auth, wrap(async (req, res) => {
+    const c = await ownCollection(req);
+    if (!c) return fail(res, 404, "Unknown collection");
+    const u = user(req);
+    const kind = String(req.query.kind || "");
+    const ref = String(req.query.ref || "");
+    if (!ITEM_KINDS.has(kind) || !ref) return fail(res, 400, "kind and ref are required");
+    let changes = 0;
+    if (kind === "question") {
+      const r = await run(
+        `UPDATE gate_qstate SET collections =
+           (SELECT COALESCE(json_group_array(j.value), '[]') FROM json_each(gate_qstate.collections) j WHERE j.value <> ?)
+         WHERE username=? AND question_id=? AND EXISTS (SELECT 1 FROM json_each(gate_qstate.collections) j WHERE j.value = ?)`,
+        [c.id, u, ref, c.id],
+      );
+      changes = r.changes;
+    } else {
+      const r = await run("DELETE FROM gate_collection_items WHERE collection_id=? AND username=? AND kind=? AND ref=?", [c.id, u, kind, ref]);
+      changes = r.changes;
+    }
+    if (!changes) return fail(res, 404, "Not in this collection");
+    res.json({ ok: true });
   }));
 
   router.post("/api/gate/me/collections", auth, wrap(async (req, res) => {
@@ -854,6 +995,7 @@ function createGateMeRouter() {
     if (!id) return fail(res, 404, "Unknown collection");
     const [del] = await runBatch([
       ["DELETE FROM gate_collections WHERE id=? AND username=?", [id, u]],
+      ["DELETE FROM gate_collection_items WHERE collection_id=? AND username=?", [id, u]],
       [
         `UPDATE gate_qstate SET collections =
            (SELECT COALESCE(json_group_array(j.value), '[]') FROM json_each(gate_qstate.collections) j WHERE j.value <> ?)
@@ -1061,16 +1203,33 @@ function createGateMeRouter() {
   }));
 
   /* Custom / sectional tests. */
-  router.post("/api/gate/tests", auth, testLimit, wrap(async (req, res) => {
-    const u = user(req);
-    const { config, error } = parseTestConfig(req.body);
-    if (error) return fail(res, 400, error);
-    const needState = config.focus && config.focus !== "any";
+  async function testInputs(u, config) {
+    const needState = (config.focus && config.focus !== "any") || !!config.source;
     const [stateRows, diffMap] = await Promise.all([
       needState ? all("SELECT question_id, outcome, attempts, correct FROM gate_qstate WHERE username=?", [u]) : [],
       config.difficulty ? difficultyMap() : new Map(),
     ]);
     const qstate = new Map(stateRows.map((r) => [r.question_id, { outcome: r.outcome, attempts: Number(r.attempts) || 0, correct: Number(r.correct) || 0 }]));
+    return { qstate, diffMap };
+  }
+
+  /* The builder's live line ("from 312 matching"): how many questions the
+     filters and source leave, without making a test. */
+  router.post("/api/gate/tests/preview", auth, attemptLimit, wrap(async (req, res) => {
+    const { config, error } = parseTestConfig(req.body, { preview: true });
+    if (error) return fail(res, 400, error);
+    const { qstate, diffMap } = await testInputs(user(req), config);
+    const pool = matchingPool(config, qstate, diffMap);
+    let one = 0;
+    for (const q of pool) if (questionMarks(q) === 1) one++;
+    res.json({ ok: true, matching: pool.length, oneMark: one, twoMark: pool.length - one });
+  }));
+
+  router.post("/api/gate/tests", auth, testLimit, wrap(async (req, res) => {
+    const u = user(req);
+    const { config, error } = parseTestConfig(req.body);
+    if (error) return fail(res, 400, error);
+    const { qstate, diffMap } = await testInputs(u, config);
     const chosen = pickQuestions(config, qstate, diffMap);
     if (!chosen.length) return fail(res, 400, "No questions match these filters");
     const ids = chosen.map((q) => q.id);
@@ -1187,44 +1346,92 @@ function createGateMeRouter() {
     res.json({ ok: true, plan });
   }));
 
-  /* Leaderboard (public): positive marks earned in the period; top 50 + me. */
+  /* Leaderboard (public; 04 §3.13). ?board=marks|consistent, ?period=
+     week|month|all (marks only; "consistent" is always the last 90 days),
+     ?scope=everyone|friends|college. Members appear with 20 graded answers
+     in the period; `you` is always there for a signed-in member, with how
+     many answers they still need. Every ranked member for a board and period
+     is shared by all visitors and cached (10 min; 5 min after new attempts). */
   router.get("/api/gate/leaderboard", wrap(async (req, res) => {
-    const period = ["week", "month", "all"].includes(req.query.period) ? req.query.period : "week";
-    const since = period === "week" ? Date.now() - 7 * DAY_MS : period === "month" ? Date.now() - 30 * DAY_MS : 0;
+    const q = req.query;
+    for (const [k, list] of [["board", BOARDS], ["period", PERIODS], ["scope", SCOPES]]) {
+      if (q[k] !== undefined && !list.includes(q[k])) return fail(res, 400, `${k} must be one of ${list.join(", ")}`);
+    }
+    const board = q.board || "marks";
+    const period = board === "consistent" ? "90d" : q.period || "week";
+    const scope = q.scope || "everyone";
     const u = me();
-    // Every ranked user for the period, shared by all visitors and cached
-    // (10 min; 5 min after new attempts) — then top 50 + me from memory.
-    const rows = await gateBoardCache.get(period, () => all(
-      `WITH agg AS (
-         SELECT username, COUNT(*) AS attempted, SUM(outcome='correct') AS correct,
-                SUM(CASE WHEN marks > 0 THEN marks ELSE 0 END) AS score
-         FROM gate_attempts WHERE created_at >= ? AND outcome IN ${OUTCOMES_ANSWERED}
-         GROUP BY username
-       ), ranked AS (
-         SELECT agg.*, ROW_NUMBER() OVER (ORDER BY score DESC, correct DESC, attempted ASC, username ASC) AS rnk FROM agg
-       )
-       SELECT r.username, r.attempted, r.correct, r.score, r.rnk, u.display_name, u.avatar, u.avatar_url
-       FROM ranked r LEFT JOIN users u ON u.username = r.username
-       ORDER BY r.rnk`,
-      [since],
-    ));
-    const shape = (r) => {
-      const row = {
+    if (scope !== "everyone" && !u) return fail(res, 401, "Sign in to see this board");
+    const now = Date.now();
+    const since = period === "week" ? now - 7 * DAY_MS : period === "month" ? now - 30 * DAY_MS : period === "90d" ? now - CONSISTENT_DAYS * DAY_MS : 0;
+    const all_ = await gateBoardCache.get(`${board}:${period}`, async () => {
+      const rows = await all(
+        `WITH agg AS (
+           SELECT username, COUNT(*) AS attempted, SUM(outcome='correct') AS correct,
+                  SUM(CASE WHEN marks > 0 THEN marks ELSE 0 END) AS score,
+                  COUNT(DISTINCT date(created_at / 1000, 'unixepoch')) AS days
+           FROM gate_attempts WHERE created_at >= ? AND outcome IN ${OUTCOMES_ANSWERED}
+           GROUP BY username
+         )
+         SELECT a.username, a.attempted, a.correct, a.score, a.days, u.display_name, u.avatar, u.avatar_url
+         FROM agg a LEFT JOIN users u ON u.username = a.username`,
+        [since],
+      );
+      return rows.map((r) => ({
         username: r.username,
         attempted: Number(r.attempted) || 0,
         correct: Number(r.correct) || 0,
-        accuracy: pct(Number(r.correct) || 0, Number(r.attempted) || 0),
         score: round2(Number(r.score) || 0),
-        rank: Number(r.rnk),
+        activeDays: Number(r.days) || 0,
+        displayName: r.display_name || undefined,
+        avatar: r.avatar_url || r.avatar || undefined,
+      }));
+    });
+
+    let members = null;
+    let collegeSet = true;
+    if (scope === "friends") {
+      const fr = await all(
+        `SELECT CASE WHEN from_user=? THEN to_user ELSE from_user END AS f FROM friendships
+         WHERE (from_user=? OR to_user=?) AND status='accepted'`,
+        [u, u, u],
+      );
+      members = new Set([u, ...fr.map((r) => r.f)]);
+    } else if (scope === "college") {
+      // Profiles do not carry a college yet: the board is empty and says so.
+      members = new Set();
+      collegeSet = false;
+    }
+    const { rows, you, eligible } = rankBoard(all_, { board, members, you: u || null });
+    const shape = (r) => {
+      const row = {
+        username: r.username,
+        attempted: r.attempted,
+        correct: r.correct,
+        accuracy: pct(r.correct, r.attempted),
+        score: r.score,
+        activeDays: r.activeDays,
+        rank: r.rank,
       };
-      if (r.display_name) row.displayName = r.display_name;
-      const avatar = r.avatar_url || r.avatar;
-      if (avatar) row.avatar = avatar;
+      if (r.displayName) row.displayName = r.displayName;
+      if (r.avatar) row.avatar = r.avatar;
       return row;
     };
-    const out = { ok: true, rows: rows.filter((r) => Number(r.rnk) <= 50).map(shape) };
-    const mine = u ? rows.find((r) => r.username === u) || null : null;
-    if (mine) out.me = shape(mine);
+    const out = {
+      ok: true,
+      board,
+      period,
+      scope,
+      rule: { minAnswers: LEADERBOARD_MIN_ANSWERS, ...(board === "consistent" ? { days: CONSISTENT_DAYS } : {}) },
+      eligible,
+      rows: rows.map(shape),
+    };
+    if (scope === "college") out.collegeSet = collegeSet;
+    if (you) {
+      out.you = { ...shape(you), eligible: you.eligible, ...(you.eligible ? {} : { needed: you.needed }) };
+      // The older page reads `me` (only when ranked).
+      if (you.eligible) out.me = shape(you);
+    }
     res.json(out);
   }));
 
@@ -1245,4 +1452,4 @@ function createGateMeRouter() {
   return router;
 }
 
-module.exports = { createGateMeRouter, difficultyOf, streakFromDays, pickQuestions, parseTestConfig, parsePlan, dailyQuestionId };
+module.exports = { createGateMeRouter, difficultyOf, streakFromDays, pickQuestions, parseTestConfig, parsePlan, matchingPool, dailyQuestionId };
