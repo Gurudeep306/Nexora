@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { setOpenConversation } from './focus'
+import { DetailsPanel } from './DetailsPanel'
 import { ArrowDown, ArrowLeft, Info, Loader2, Phone, Pin, Video } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import type { Socket } from 'socket.io-client'
@@ -27,6 +28,8 @@ export function Thread({
   onBack,
   onChanged,
   onLeft,
+  ink = false,
+  onJump,
 }: {
   convId: number
   me: string
@@ -37,6 +40,10 @@ export function Thread({
   onBack: () => void
   onChanged: () => void
   onLeft: () => void
+  /** Nexora Ink: details as a side panel (DetailsPanel) instead of a dialog. */
+  ink?: boolean
+  /** Open this chat at one message (from the details panel's shared items). */
+  onJump?: (messageId: number) => void
 }) {
   const toast = useToast()
   // While this conversation is on screen, its messages need no pop-up alert.
@@ -62,6 +69,18 @@ export function Thread({
   const [atBottom, setAtBottom] = useState(true)
   const [dragging, setDragging] = useState(false)
   const [dialog, setDialog] = useState<null | 'info' | 'pins' | 'share' | 'poll'>(null)
+  // Ctrl+I (⌘I) shows or hides the details panel (Ink, 05 §8.6).
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'i') {
+        e.preventDefault()
+        setDialog((d) => (d === 'info' ? null : 'info'))
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink])
   const [forwarding, setForwarding] = useState<Message | null>(null)
   const [reporting, setReporting] = useState<Message | null>(null)
   const [image, setImage] = useState<{ url: string; alt: string } | null>(null)
@@ -425,9 +444,12 @@ export function Thread({
           : ''
   const inviter = conv.request ? (messages.find((m) => m.username !== me)?.username ?? null) : null
 
+  const detailsOpen = ink && dialog === 'info'
   return (
+    <>
     <section
       className={cn('chat-thread', dragging && 'is-dragging')}
+      data-details={detailsOpen || undefined}
       aria-label={`Conversation with ${titleOf(conv, me, allPeople)}`}
       onDragOver={(e) => {
         if ([...e.dataTransfer.types].includes('Files')) {
@@ -468,10 +490,12 @@ export function Thread({
               </button>
             </>
           )}
-          <button type="button" className="chat-act" aria-label="Pinned messages" onClick={() => setDialog('pins')}>
-            <Pin className="size-4" aria-hidden="true" />
-          </button>
-          <button type="button" className="chat-act" aria-label="Details" onClick={() => setDialog('info')}>
+          {!ink && (
+            <button type="button" className="chat-act" aria-label="Pinned messages" onClick={() => setDialog('pins')}>
+              <Pin className="size-4" aria-hidden="true" />
+            </button>
+          )}
+          <button type="button" className="chat-act" aria-label="Details" aria-expanded={ink ? detailsOpen : undefined} title={ink ? 'Details (Ctrl+I)' : undefined} onClick={() => setDialog(detailsOpen ? null : 'info')}>
             <Info className="size-4" aria-hidden="true" />
           </button>
         </span>
@@ -575,7 +599,7 @@ export function Thread({
         />
       )}
 
-      <InfoDialog key={`${dialog === 'info'}-${conv.title}-${conv.description}`} conv={conv} open={dialog === 'info'} onClose={() => setDialog(null)} me={me} people={allPeople} onChanged={() => void loadConv().then(onChanged).catch(() => onLeft())} onLeft={onLeft} />
+      {!ink && <InfoDialog key={`${dialog === 'info'}-${conv.title}-${conv.description}`} conv={conv} open={dialog === 'info'} onClose={() => setDialog(null)} me={me} people={allPeople} onChanged={() => void loadConv().then(onChanged).catch(() => onLeft())} onLeft={onLeft} />}
       <PinsDialog conv={conv} open={dialog === 'pins'} onClose={() => setDialog(null)} me={me} people={allPeople} actions={actions} />
       <ShareDialog open={dialog === 'share'} onClose={() => setDialog(null)} onPick={(share) => send({ body: '', attachment: null, share })} />
       <PollDialog
@@ -596,6 +620,20 @@ export function Thread({
       <ReportDialog message={reporting} onClose={() => setReporting(null)} />
       <ImageViewer image={image} onClose={() => setImage(null)} />
     </section>
+    {detailsOpen && (
+      <DetailsPanel
+        key={`${conv.id}-${conv.title}-${conv.description}`}
+        conv={conv}
+        me={me}
+        people={allPeople}
+        onClose={() => setDialog(null)}
+        onChanged={() => void loadConv().then(onChanged).catch(() => onLeft())}
+        onLeft={onLeft}
+        onJump={(id) => onJump?.(id)}
+        onPins={() => setDialog('pins')}
+      />
+    )}
+    </>
   )
 }
 

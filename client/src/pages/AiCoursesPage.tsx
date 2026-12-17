@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, Suspense, lazy } from 'react'
+import { useInk } from '@/lib/ink'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { BackButton, PageHeader, SearchInput } from '@/components/ui'
 import { AI_COURSES, AI_TOPIC_INFO } from '@/learn/content/ai/web.gen'
@@ -65,7 +66,7 @@ function TopicRow({ id, n }: { id: string; n: string }) {
   )
 }
 
-export default function AiCoursesPage() {
+function ClassicAiCoursesPage() {
   const { course: courseId } = useParams()
   const [q, setQ] = useState('')
   const course = courseId ? AI_COURSES.find((c) => c.id === courseId) : null
@@ -136,4 +137,17 @@ export default function AiCoursesPage() {
       ))}
     </div>
   )
+}
+
+const Ink = lazy(() => import('./learn-ink/InkAiCourses'))
+
+export default function AiCoursesPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <Ink />
+      </Suspense>
+    )
+  return <ClassicAiCoursesPage />
 }
