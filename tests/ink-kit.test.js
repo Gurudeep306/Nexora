@@ -181,3 +181,33 @@ test('overlays: every popup uses the Ink motion classes, the stylesheet draws ea
   // the scrim never blurs under Ink
   assert.match(css, /\[data-slot='dialog-overlay'\][^{]*\{[^}]*backdrop-filter: none/);
 });
+
+test('data and content rules: ranges, page windows, crumbs, prefs, folds, figures, deltas (01 §11.27–11.40)', async () => {
+  const d = await load('components/sc/data-rules.ts');
+  assert.equal(d.rangeText(0, 50, 1204), '1–50 of 1,204');
+  assert.equal(d.rangeText(24, 50, 1204), '1,201–1,204 of 1,204');
+  assert.equal(d.rangeText(0, 50, 0), '0 of 0');
+  assert.deepEqual(d.pageWindow(1, 1), [1]);
+  assert.deepEqual(d.pageWindow(1, 5), [1, 2, 'gap', 5]);
+  assert.deepEqual(d.pageWindow(3, 5), [1, 2, 3, 4, 5]);
+  assert.deepEqual(d.pageWindow(7, 20), [1, 'gap', 6, 7, 8, 'gap', 20]);
+  assert.deepEqual(d.pageWindow(99, 20), [1, 'gap', 19, 20]);
+  assert.deepEqual(d.pageWindow(1, 0), []);
+  assert.deepEqual(d.collapseCrumbs([1, 2, 3, 4]), { head: [1, 2, 3, 4], hidden: [], tail: [] });
+  assert.deepEqual(d.collapseCrumbs([1, 2, 3, 4, 5, 6]), { head: [1], hidden: [2, 3, 4], tail: [5, 6] });
+  assert.equal(d.tablePrefsKey('members'), 'nexora:table:members');
+  assert.deepEqual(d.readTablePrefs(null), { hidden: [], density: 'comfortable' });
+  assert.deepEqual(d.readTablePrefs('{bad'), { hidden: [], density: 'comfortable' });
+  assert.deepEqual(d.readTablePrefs('{"hidden":["note",3],"density":"compact"}'), { hidden: ['note'], density: 'compact' });
+  assert.deepEqual(d.readTablePrefs('{"density":"huge"}'), { hidden: [], density: 'comfortable' });
+  assert.equal(d.VIRTUAL_FROM, 100);
+  assert.deepEqual(d.codeFold(20, false), { shown: 20, more: 0 });
+  assert.deepEqual(d.codeFold(28, false), { shown: 28, more: 0 }, 'folding four lines saves nothing');
+  assert.deepEqual(d.codeFold(40, false), { shown: 24, more: 16 });
+  assert.deepEqual(d.codeFold(40, true), { shown: 40, more: 0 });
+  assert.equal(d.figureLabel(2, 3), 'Fig. 3.2');
+  assert.equal(d.figureLabel(4), 'Fig. 4');
+  assert.deepEqual(d.deltaText(12), { text: 'Up 12', trend: 'up' });
+  assert.deepEqual(d.deltaText(-1500, ' XP'), { text: 'Down 1,500 XP', trend: 'down' });
+  assert.deepEqual(d.deltaText(0), { text: 'No change', trend: 'flat' });
+});
