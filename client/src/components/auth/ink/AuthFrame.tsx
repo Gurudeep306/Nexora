@@ -4,6 +4,7 @@
   on the right with a small colophon, and one footer line. Nothing else:
   no sidebar, top bar, ⌘K, Ask or mic.
 */
+import { gateQuestions, SITE_COUNTS } from '@/lib/siteCounts'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '@/context/ThemeContext'
@@ -76,7 +77,9 @@ export function AuthFrame({ children, colophon = true }: { children: ReactNode; 
         {colophon && (
           <aside className="ai-aside" aria-label="About">
             <p>NexoraGuru — computer science, drawn one line at a time.</p>
-            <p>3,987 GATE questions · 54 papers · 1991–2026</p>
+            <p>
+              {gateQuestions} GATE questions · {SITE_COUNTS.gate.all.papers} papers · {SITE_COUNTS.gate.all.from}–{SITE_COUNTS.gate.all.to}
+            </p>
             <AppLinks />
           </aside>
         )}
