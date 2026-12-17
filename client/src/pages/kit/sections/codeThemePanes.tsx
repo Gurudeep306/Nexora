@@ -55,8 +55,14 @@ export function CodeMirrorPane({ code, lang, mode }: { code: string; lang: Sampl
       if (!live || !host.current) return
       view = new EditorView({
         parent: host.current,
-        state: EditorState.create({ doc: code, extensions: [lineNumbers(), support, codemirrorInk(mode), EditorState.readOnly.of(true)] }),
+        state: EditorState.create({
+          doc: code,
+          extensions: [lineNumbers(), support, codemirrorInk(mode), EditorState.readOnly.of(true), EditorView.contentAttributes.of({ 'aria-label': `Code, ${lang}, read only` })],
+        }),
       })
+      // The scroll area is reachable by keyboard (axe scrollable-region-focusable).
+      view.scrollDOM.tabIndex = 0
+      view.scrollDOM.setAttribute('aria-label', `Code, ${lang}`)
     })
     return () => {
       live = false
