@@ -1,4 +1,4 @@
-# Nexora Ink: two agents, one plan
+# Nexora Ink: three agents, one plan
 
 On 2026-12-17 the owner split the redesign between two agents working at the same time. Both follow
 `README.md`, `00-decisions.md`, `07-build-order.md` and the owner's answers in `OWNER-REVIEW.md`. This
@@ -7,7 +7,12 @@ file says **who builds what** and **who owns which files**, so the two never edi
 - **Lane C1, "the look"**: the agent that did phase 0. It owns the critical path (phases 1–3), then the
   learning, practice and GATE pages.
 - **Lane C2, "the engine room"**: the second agent. It starts with server work and real bugs that don't
-  need the new kit. Once phase 3 is merged, it builds the people, live, brand, account and admin pages.
+  need the new kit. Once phase 3 is merged, it builds the people, brand, account and admin pages.
+- **Lane C3, "the exam hall and the studio"** (added 2026-12-17, the owner's third agent): GATE and the
+  exam console (phase 9), profile and gamification (phase 10), and Live, the tablet board, handwriting,
+  video explanations, Guru and voice (phase 12a–c). These were the last rows of C1's and C2's columns;
+  they move to C3 whole, with their files (§2), so no file has two owners. Before phase 3 merges, C3 does
+  only the server and logic work its own phases need (§1b).
 
 ---
 
@@ -21,14 +26,25 @@ file says **who builds what** and **who owns which files**, so the two never edi
 | 4 | Phase 6: Home, Welcome, Explore (`03`) | **S4, server APIs the plans add for later screens**: Inbox (read, snooze, clear, bulk; `05`), Saved (one list of every saved thing; `05`), reading position (`03` E), account deletion as the owner decided (OWNER-REVIEW 67), per-section admin addresses with redirects (`06` F). Each one gets a test. |
 | 5 | Phase 7: Nexora Motion figure grammar, reader, subjects, Courses, skills, languages, AI and Engineering frames (`03`) | *Waits for phase 3 to merge.* Then phase 4: brand, the mark with the vermilion stop, loader, sign-in and every auth state (`06` A, B) |
 | 6 | Phase 8: problems, sets, Solve, submissions, contests, workshop (`04` §2) | Phase 5: the landing (`06` C) |
-| 7 | Phase 9: every GATE page and the exam console (`04` §3) | Phase 11: Community, Messages, quick chat, Inbox page, Saved (`05`) |
-| 8 | Phase 10: profile, milestones, analytics, share card, gamification changes (`04` §4) | Phase 12a–c: Live, lecture, calls, tablet board, handwriting, video recorder and player, Guru, voice (`05`) |
+| 7 | *(phase 9 moved to C3)* | Phase 11: Community, Messages, quick chat, Inbox page, Saved (`05`) |
+| 8 | *(phase 10 moved to C3)* | *(phase 12a–c moved to C3)* |
 | 9 | | Phase 12d–f: settings, Appearance and the saved-look migration, admin console, system pages, emails, OG images, favicons, PWA, desktop window, print (`06`) |
-| 10 | **Phase 13, the flip**: only after both lanes are done, and only with the owner's separate yes. Lane C1 runs it; Lane C2 reviews it. | |
+| 10 | **Phase 13, the flip**: only after all three lanes are done, and only with the owner's separate yes. Lane C1 runs it; Lanes C2 and C3 review it. | |
 
-If a lane finishes its column early, it takes the next unstarted row from the bottom of the other
-lane's column. First, it writes "C1 → C2" or "C2 → C1" in that row of the status table (§3) and merges
-that change, so the other lane sees it.
+### 1b. Lane C3, in order
+
+| Step | Lane C3 (the exam hall and the studio) |
+|---|---|
+| 1 | **T1, GATE and exam server and logic** that plan `04` §3 adds for the new GATE screens (new or changed APIs, grading or review rules, data the screens need), each with a test. Server files and pure logic only (`src/gate/`, `src/routes/gate*.js`, `client/src/gate/**/*.ts` logic with no JSX or CSS). |
+| 2 | **T2, profile and gamification server and logic** from `04` §4 (milestones, analytics numbers, share-card data, gamification changes), each with a test. |
+| 3 | **T3, Live, board, video, Guru and voice server and logic** from `05` (Live, lecture, calls, tablet board, handwriting, video explanations, Guru, voice sections), each with a test. |
+| 4 | *Waits for phase 3 to merge.* Phase 9: every GATE page and the exam console (`04` §3) |
+| 5 | Phase 10: profile, milestones, analytics, share card, gamification changes (`04` §4) |
+| 6 | Phase 12a–c: Live, lecture, calls, tablet board, handwriting, video recorder and player, Guru, voice (`05`) |
+
+If a lane finishes its column early, it takes the next unstarted row from the bottom of another
+lane's column. First, it writes "C1 → C2", "C2 → C3" and so on in that row of the status table (§3) and
+merges that change, so the other lanes see it.
 
 ---
 
@@ -37,10 +53,13 @@ that change, so the other lane sees it.
 | Area | Owner | The other lane |
 |---|---|---|
 | `client/src/theme/`, `client/src/styles/`, `client/src/components/sc/`, `components/layout/` (the shell), `components/icon/`, fonts, the `ui_ink` switch and `useInk()`, `scripts/redesign/banned.mjs`, `tests/theme-contrast.test.js` | **C1** | Uses them and never edits them. If C2 needs a change, it writes a row in §4 (Asks). |
-| `client/src/motion/`, `client/src/learn/`, `pages/gate/`, `client/src/gate/`, practice and Solve pages, `client/src/dryrun/` (look only) | **C1** | C2 may fix *logic* bugs there in S2 (small, tested). If a C1 pull request on the same file is open, C2 asks first. |
+| `client/src/motion/`, `client/src/learn/`, practice and Solve pages, `client/src/dryrun/` (look only) | **C1** | C2 may fix *logic* bugs there in S2 (small, tested). If a C1 pull request on the same file is open, C2 asks first. |
 | `src/routes/auth.js`, `src/password-reset.js`, new `src/passkeys*.js`, `src/email.js`, maintenance and 503, site counts (`scripts/site/counts*.mjs`, the counts endpoint) | **C2** | Calls them and never edits them. |
 | New server routes and tables for Inbox, Saved, reading position, account deletion and admin addresses | **C2** | Uses them. |
-| Social, live, explain, hand, voice and Guru client code; `components/brand/`; `pages/AuthPage.tsx`; landing; settings; admin pages | **C2** (from step 5) | C1 doesn't touch them. |
+| Social and Messages client code; `components/brand/`; `pages/AuthPage.tsx`; landing; settings; admin pages; `src/routes/social.js`, `src/chat.js`, `src/routes/chat.js`, `src/inbox.js`, `src/routes/saved.js`, `src/routes/reading.js`, `src/routes/me.js`, `src/account-delete.js` | **C2** (client from step 5) | C1 and C3 don't touch them. |
+| GATE: `pages/gate/`, `client/src/gate/` (the exam console included), `src/gate/`, `src/routes/gate*.js`, `content/gate-notes/` screens only (not the notes content pipeline). Profile, milestones, analytics, share card and gamification pages and their server code | **C3** | C1 and C2 don't touch them. GATE *lessons* in the reader stay C1 (phase 7). |
+| Live, lecture, calls, board: `client/src/live/`, `components/live/`, `src/routes/live-rooms.js`, `src/live/`. Video explanations: `client/src/explain/`, `src/routes/explain.js`. Handwriting: `components/hand/`, `pages/hand/`, `src/routes/hand.js`. Guru and voice: `client/src/voice/`, `src/voice/` | **C3** | C1 and C2 don't touch them. C2's open pull request Gurudeep306/Nexora#427 edits `src/routes/live-rooms.js` (missed-call and room-invite notifications): C3 starts on that file only after #427 merges. |
+| Nexora Engineering (`client/src/engineering/`, `src/routes/engineering.js`, `docs/engineering/`) | its own sessions (P/C phases) | None of C1, C2 or C3 touch it. |
 | `AGENTS.md`, `docs/redesign/*.md` | Both | Edit only your own lines. Before merging, merge `main` in and keep both sides. |
 
 ---
@@ -50,7 +69,7 @@ that change, so the other lane sees it.
 | Item | Lane | State | Pull request |
 |---|---|---|---|
 | Phase 0, approvals | C1 | done | Gurudeep306/Nexora#418 |
-| Phase 1 | C1 | next | |
+| Phase 1 | C1 | started (1a switch and tokens) | Gurudeep306/Nexora#421 |
 | Phase 2 | C1 | | |
 | Phase 3 | C1 | | |
 | S1, counts | C2 | in review | Gurudeep306/Nexora#420 |
@@ -62,16 +81,19 @@ that change, so the other lane sees it.
 | Phase 6 | C1 | | |
 | Phase 7 | C1 | | |
 | Phase 8 | C1 | | |
-| Phase 9 | C1 | | |
-| Phase 10 | C1 | | |
+| Phase 9 | C3 | waits for phase 3 | |
+| Phase 10 | C3 | | |
 | Phase 11 | C2 | | |
-| Phase 12a–c | C2 | | |
+| Phase 12a–c | C3 | | |
+| T1, GATE server and logic | C3 | next | |
+| T2, profile and gamification server and logic | C3 | | |
+| T3, Live, video, Guru and voice server and logic | C3 | | |
 | Phase 12d–f | C2 | | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 
 ---
 
-## 4. Asks between the two lanes
+## 4. Asks between the lanes
 
 Write a row when you need something in the other lane's files. The other lane answers in its next pull
 request. Never edit the other lane's files yourself.
@@ -84,7 +106,7 @@ request. Never edit the other lane's files yourself.
 
 ---
 
-## 5. Rules for both lanes
+## 5. Rules for every lane
 
 1. Before starting an item, fetch `main`, read this file and check the open pull requests, so two
    sessions never build the same thing.

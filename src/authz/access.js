@@ -12,6 +12,7 @@
 //      `feature_disabled` (the owner keeps access to everything).
 const { get, run } = require("../db");
 const { comingSoonHtml } = require("./coming-soon");
+const { serveMaintenance } = require("./maintenance");
 const sitemap = require("../sitemap");
 const {
   ACCESS_COLUMNS,
@@ -40,6 +41,9 @@ const PUBLIC_API = new Set([
   "/api/user/check-username",
   "/api/user/forgot",
   "/api/user/reset",
+  // Passkey sign-in (src/routes/passkeys.js), like /api/user/login.
+  "/api/passkeys/login/options",
+  "/api/passkeys/login/verify",
   "/api/site/status",
   // The weekly Engineering health job (GitHub, never signed in) posts its
   // report with its own token; reading it stays staff only (src/routes/engineering.js).
@@ -192,6 +196,9 @@ function createAccessControl() {
       }
       return res.status(403).type("text").send("NexoraGuru is private right now");
     }
+
+    // Full maintenance: a real 503 for everyone but staff (src/authz/maintenance.js).
+    if (settings.maintenance.full && !hasAnyAdminPerm(req) && serveMaintenance(req, res, settings.maintenance)) return;
 
     // Admin → Site map (src/sitemap.js): parts switched off, staff only or
     // coming soon. The older feature flags are the same switch.
