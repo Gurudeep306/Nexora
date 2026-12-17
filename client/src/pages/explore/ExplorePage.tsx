@@ -4,7 +4,7 @@
   live inside other pages (the mic, Dry run, Mirror Run, handwritten
   solutions…); this is where people find them.
 */
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Icon } from '@/components/icon/Icon'
@@ -13,10 +13,25 @@ import { SearchInput } from '@/components/ui'
 import { openAssistantEvent } from '@/context/AgentContext'
 import { FEATURE_GROUPS, type Feature } from './features'
 import './explore.css'
+import { useInk } from '@/lib/ink'
+
+// Nexora Ink (03 §B3): the new Explore, loaded only when the switch is on.
+const InkExplore = lazy(() => import('./InkExplore'))
 
 const openMic = () => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyM', key: 'm', altKey: true }))
 
 export default function ExplorePage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <InkExplore />
+      </Suspense>
+    )
+  return <ClassicExplore />
+}
+
+function ClassicExplore() {
   const [q, setQ] = useState('')
   useEffect(() => {
     document.title = 'Explore · NexoraGuru'
