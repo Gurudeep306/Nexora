@@ -27,6 +27,7 @@ import { useReviewDue } from '@/gate/shell/useGateData'
 import { ExamCountdown } from './ExamCountdown'
 import { PaperMenu } from './PaperMenu'
 import './gate-ink.css'
+import './gate-pages-ink.css'
 
 export interface GateFrameProps {
   title: string
