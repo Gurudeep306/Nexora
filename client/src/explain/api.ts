@@ -22,6 +22,8 @@ export interface ExplainVideo {
   trimStartMs: number
   trimEndMs: number | null
   chapters: Chapter[]
+  /** "Show with padding": the player insets the video on the stage (presentation only). */
+  padding: boolean
   src: string
   poster: string | null
   visibility: 'public' | 'private'
@@ -35,14 +37,27 @@ export interface ExplainVideo {
   about?: { title: string; link: string } | null
 }
 
+export interface ExplainLimits {
+  ok: true
+  maxBytes: number
+  maxMs: number
+  userBytes: number
+  used: number
+  chapterMinMs: number
+  maxChapters: number
+  chapterSegmentsMin: number
+}
+
 const enc = encodeURIComponent
 export const mediaUrl = (path: string) => `${API_BASE || ''}${path}`
 
 export const explainApi = {
   list: (kind: ExplainKind, target: string) => api.get<{ ok: true; videos: ExplainVideo[] }>('/api/explain/videos', { query: { kind, target } }).then((r) => r.videos),
   one: (id: string) => api.get<{ ok: true; video: ExplainVideo }>(`/api/explain/videos/${enc(id)}`).then((r) => r.video),
+  /** The real limits (never hard-code them on a screen). */
+  limits: () => api.get<ExplainLimits>('/api/explain/limits'),
   mine: () => api.get<{ ok: true; used: number; limit: number; videos: ExplainVideo[] }>('/api/explain/mine'),
-  update: (id: string, patch: Partial<Pick<ExplainVideo, 'title' | 'note' | 'visibility' | 'chapters' | 'trimStartMs' | 'trimEndMs'>>) =>
+  update: (id: string, patch: Partial<Pick<ExplainVideo, 'title' | 'note' | 'visibility' | 'chapters' | 'trimStartMs' | 'trimEndMs' | 'padding'>>) =>
     api.patch<{ ok: true; video: ExplainVideo }>(`/api/explain/videos/${enc(id)}`, patch).then((r) => r.video),
   remove: (id: string) => api.delete<{ ok: true }>(`/api/explain/videos/${enc(id)}`),
   vote: (id: string, on: boolean) => (on ? api.put : api.delete)<{ ok: true; votes: number; voted: boolean }>(`/api/explain/videos/${enc(id)}/vote`),
@@ -68,6 +83,7 @@ export interface UploadMeta {
   trimEndMs: number | null
   chapters: Chapter[]
   visibility: 'public' | 'private'
+  padding?: boolean
   /** The lesson's name (kept for DSA lessons, whose content lives here). */
   about?: string
 }
