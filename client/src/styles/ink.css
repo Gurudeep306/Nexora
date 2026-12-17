@@ -1,0 +1,155 @@
+/*
+  Nexora Ink — every token that is not a colour (docs/redesign/01 §3.3,
+  00-decisions §3.3 and research/08 §4). The colours are generated from
+  src/theme/ink.ts into virtual:nexora-theme.css.
+
+  Everything here applies only under <html data-ui="ink"> (the ui_ink site
+  switch, lib/ink.ts), so today's look does not change for anyone who does not
+  have the switch on. Never write a bare [data-ui] selector.
+*/
+
+:root[data-ui='ink'] {
+  /* faces (D6–D9); the font packages arrive in phase 1c */
+  --font-ui: 'Inter Variable', 'Inter', 'IBM Plex Sans Devanagari', 'Inter Fallback', system-ui, sans-serif;
+  --font-read: 'Newsreader Variable', 'Newsreader', 'Tiro Devanagari Hindi', 'Newsreader Fallback', Georgia, serif;
+  --font-code: 'JetBrains Mono Variable', 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
+  --ui-features: 'cv05' 1, 'cv11' 1, 'ss03' 1;
+
+  /* grid (08 §2.1) */
+  --grid-cols: 4;
+  --grid-gutter: 16px;
+  --page-margin: 16px;
+  --content-max: 1280px;
+  --read-max: 680px;
+  --form-max: 640px;
+  --list-max: 1120px;
+  --table-max: 1440px;
+
+  /* space (D17) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 128px;
+
+  /* radii (D15) */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-full: 9999px;
+
+  /* lines (D16) */
+  --hair-w: 1px;
+  --ink-line: 1.5px;
+  --stop-size: 6px;
+  --stop-size-display: 8px;
+  --focus-w: 2px;
+  --focus-offset: 2px;
+
+  /* type (D18; fluid 360→1280, minor third → perfect fourth) */
+  --t-cap: 0.75rem;
+  --t-sm: clamp(0.8125rem, 0.78rem + 0.11vw, 0.875rem);
+  --t-ui: 1rem;
+  --t-read: clamp(1.0625rem, 1.04rem + 0.11vw, 1.125rem);
+  --t-h4: clamp(1.125rem, 1.05rem + 0.33vw, 1.3125rem);
+  --t-h3: clamp(1.25rem, 1.15rem + 0.43vw, 1.5rem);
+  --t-h2: clamp(1.4375rem, 1.3rem + 0.54vw, 1.75rem);
+  --t-h1: clamp(1.75rem, 1.5rem + 1.09vw, 2.375rem);
+  --t-display: clamp(2.125rem, 1.4rem + 3.26vw, 4rem);
+  --t-code: 0.875rem;
+  --lh-cap: 16px;
+  --lh-sm: 20px;
+  --lh-ui: 24px;
+  --lh-read: 1.667;
+  --lh-h4: 28px;
+  --lh-h3: 32px;
+  --lh-h2: 36px;
+  --lh-h1: 44px;
+  --lh-code: 22px;
+  --w-regular: 400;
+  --w-ui: 450;
+  --w-label: 500;
+  --w-h: 550;
+  --w-title: 600;
+  --track-h1: -0.02em;
+  --track-h3: -0.01em;
+
+  /* controls (05 §9.2, on the 4px grid) */
+  --ctl-sm: 28px;
+  --ctl-md: 36px;
+  --ctl-lg: 44px;
+  --touch: 44px;
+  --min-target: 24px;
+
+  /* shell (00 §3.3) */
+  --sidebar: 248px;
+  --rail: 56px;
+  --topbar: 48px;
+  --tabbar: 56px;
+
+  /* layers */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-shell: 20;
+  --z-dropdown: 40;
+  --z-sheet: 50;
+  --z-dialog: 60;
+  --z-toast: 70;
+  --z-tooltip: 80;
+  --z-palette: 90;
+
+  /* motion (D19, 00 §3.3) */
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-leave: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-hover: ease;
+  --d-press: 110ms;
+  --d-hover: 150ms;
+  --d-tooltip: 150ms;
+  --d-page: 160ms;
+  --d-menu: 220ms;
+  --d-menu-out: 160ms;
+  --d-dialog: 280ms;
+  --d-dialog-out: 200ms;
+  --d-sheet: 400ms;
+  --d-sheet-out: 300ms;
+  --d-max: 400ms;
+  --d-reduced: 120ms;
+  --press-scale: 0.97;
+  --enter-scale: 0.97;
+  --enter-rise: 6px;
+}
+@media (min-width: 640px) {
+  :root[data-ui='ink'] { --grid-cols: 8; --grid-gutter: 20px; --page-margin: 32px; }
+}
+@media (min-width: 1024px) {
+  :root[data-ui='ink'] { --grid-cols: 12; --grid-gutter: 24px; --page-margin: 48px; }
+}
+@media (min-width: 1440px) {
+  :root[data-ui='ink'] { --page-margin: 64px; }
+}
+@media (pointer: coarse) {
+  :root[data-ui='ink'] { --ctl-md: 44px; }
+}
+
+/* Type roles: no page writes sizes by hand (01 §3.3). At most three sizes per screen plus captions. */
+@layer components {
+  :root[data-ui='ink'] .t-display { font: 500 var(--t-display) / 1.08 var(--font-read); letter-spacing: -0.02em; font-style: normal; }
+  :root[data-ui='ink'] .t-h1 { font: var(--w-title) var(--t-h1) / var(--lh-h1) var(--font-ui); letter-spacing: var(--track-h1); }
+  :root[data-ui='ink'] .t-h1-read { font: 500 var(--t-h1) / var(--lh-h1) var(--font-read); letter-spacing: var(--track-h3); }
+  :root[data-ui='ink'] .t-h2 { font: var(--w-title) var(--t-h2) / var(--lh-h2) var(--font-ui); letter-spacing: var(--track-h1); }
+  :root[data-ui='ink'] .t-h3 { font: var(--w-h) var(--t-h3) / var(--lh-h3) var(--font-ui); letter-spacing: var(--track-h3); }
+  :root[data-ui='ink'] .t-h4 { font: var(--w-h) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+  :root[data-ui='ink'] .t-ui { font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+  :root[data-ui='ink'] .t-read { font: var(--w-regular) var(--t-read) / var(--lh-read) var(--font-read); }
+  :root[data-ui='ink'] .t-sm { font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+  :root[data-ui='ink'] .t-cap { font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); color: var(--text-3); }
+  :root[data-ui='ink'] .t-code { font: var(--w-regular) var(--t-code) / var(--lh-code) var(--font-code); font-variant-ligatures: none; }
+  :root[data-ui='ink'] .t-num { font-variant-numeric: tabular-nums; }
+}
