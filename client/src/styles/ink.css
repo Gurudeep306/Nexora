@@ -9,10 +9,10 @@
 */
 
 :root[data-ui='ink'] {
-  /* faces (D6–D9); the font packages arrive in phase 1c */
-  --font-ui: 'Inter Variable', 'Inter', 'IBM Plex Sans Devanagari', 'Inter Fallback', system-ui, sans-serif;
-  --font-read: 'Newsreader Variable', 'Newsreader', 'Tiro Devanagari Hindi', 'Newsreader Fallback', Georgia, serif;
-  --font-code: 'JetBrains Mono Variable', 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
+  /* faces (D6–D9): the packages are imported in main.tsx; fallbacks from scripts/theme/ink-fallbacks.mjs */
+  --font-ui: 'Inter Variable', 'IBM Plex Sans Devanagari', 'Inter Variable Ink Fallback', system-ui, sans-serif;
+  --font-read: 'Newsreader Variable', 'Tiro Devanagari Hindi', 'Newsreader Variable Ink Fallback', Georgia, serif;
+  --font-code: 'JetBrains Mono Variable', 'JetBrains Mono Variable Ink Fallback', ui-monospace, monospace;
   --ui-features: 'cv05' 1, 'cv11' 1, 'ss03' 1;
 
   /* grid (08 §2.1) */
@@ -173,6 +173,11 @@
   background-color: var(--bg);
 }
 :root[data-ui='ink'] :is(code, kbd, samp, pre) { font-family: var(--font-code); font-variant-ligatures: none; }
+/* Hindi: the interface face and the reading face for Devanagari, with taller lines (D9) */
+:root[data-ui='ink'] :lang(hi) { font-family: 'IBM Plex Sans Devanagari', var(--font-ui); line-height: 1.6; }
+:root[data-ui='ink'] :is(.t-read, .reader, .nr-prose) :lang(hi) { font-family: 'Tiro Devanagari Hindi', var(--font-read); line-height: 1.8; }
+/* Reading font: Book (Newsreader) or Plain (Inter), Appearance (D7, D39) */
+:root[data-ui='ink'][data-read-font='plain'] { --font-read: var(--font-ui); }
 
 /* Focus (D16): 2px link colour, 2px offset; an outline, so Windows High Contrast keeps it */
 :root[data-ui='ink'] :focus { outline: none; }

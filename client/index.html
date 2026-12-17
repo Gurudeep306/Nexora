@@ -85,7 +85,15 @@
           var tab = staff ? sessionStorage.getItem('nexora:ink') : null;
           ink = tab === '1' ? true : tab === '0' ? false : site === 'on' || (site === 'staff' && staff);
         } catch (e) { /* storage blocked: today's look */ }
-        if (ink) d.setAttribute('data-ui', 'ink');
+        if (ink) {
+          d.setAttribute('data-ui', 'ink');
+          var INK_FONT = /*__INK_FONT__*/"";
+          if (INK_FONT) {
+            var l = document.createElement('link');
+            l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = INK_FONT;
+            document.head.appendChild(l);
+          }
+        }
         var INK_BG = /*__INK_BG__*/{};
         var color = ink ? INK_BG[mode] : modes[mode === 'dark' ? 0 : 1];
         var meta = document.querySelector('meta[name="theme-color"]');

@@ -10,6 +10,7 @@
   Do not add or change a colour without the owner's yes in 00-decisions.md.
 */
 import { formatOklch, hexToOklch } from './color.ts'
+import fallbacks from './inkFallbacks.json' with { type: 'json' }
 
 export type InkMode = 'dark' | 'light'
 
@@ -105,9 +106,16 @@ export const INK_DERIVED: Record<InkMode, Record<string, string>> = {
   },
 }
 
-/** The `:root[data-ui='ink'][data-mode=…]` colour blocks, written into the generated theme CSS. */
+export interface InkFallback { family: string; local: string; size: number; ascent: number; descent: number; lineGap: number }
+/** Metric-matched local fallbacks for the Ink faces (scripts/theme/ink-fallbacks.mjs). */
+export const INK_FALLBACKS: InkFallback[] = fallbacks
+
+/** The `:root[data-ui='ink'][data-mode=…]` colour blocks and the fallback faces, written into the generated theme CSS. */
 export function buildInkCss(): string {
   const out: string[] = []
+  for (const f of INK_FALLBACKS) {
+    out.push(`@font-face{font-family:'${f.family}';src:local('${f.local}');size-adjust:${f.size}%;ascent-override:${f.ascent}%;descent-override:${f.descent}%;line-gap-override:${f.lineGap}%}`)
+  }
   for (const mode of ['dark', 'light'] as const) {
     const c = INK[mode]
     const vars = (Object.keys(INK_VAR) as (keyof InkColours)[]).map((k) => `${INK_VAR[k]}:${inkOklch(c[k])}`)

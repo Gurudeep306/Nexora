@@ -9,6 +9,15 @@ import '@fontsource-variable/jetbrains-mono'
 // Newsreader: the Field Journal serif (the house style), loaded up front so
 // titles never swap faces after the first paint.
 import '@fontsource-variable/newsreader/opsz.css'
+// Nexora Ink faces (docs/redesign/01 §5): declared for everyone, downloaded only
+// where used — under <html data-ui="ink">, and Devanagari only when Hindi is on screen.
+import '@fontsource-variable/inter/opsz.css'
+import '@fontsource-variable/newsreader/opsz-italic.css'
+import '@fontsource/tiro-devanagari-hindi/devanagari-400.css'
+import '@fontsource/tiro-devanagari-hindi/devanagari-400-italic.css'
+import '@fontsource/ibm-plex-sans-devanagari/devanagari-400.css'
+import '@fontsource/ibm-plex-sans-devanagari/devanagari-500.css'
+import '@fontsource/ibm-plex-sans-devanagari/devanagari-600.css'
 import './index.css'
 import './styles/reading.css'
 import './styles/reader.css'

@@ -56,6 +56,20 @@
   --hairline: var(--hair);
   --overlay-ink: var(--hair);
   --field: var(--surface-2);
+  /* faces: Inter for the interface and headings, Newsreader for reading, JetBrains Mono for code (D6–D8) */
+  --font-body: var(--font-ui);
+  --font-display: var(--font-ui);
+  --font-brand: var(--font-ui);
+  --font-mono: var(--font-code);
+  --font-solution: var(--font-read);
+  --kit-display: var(--font-ui);
+  --kit-read: var(--font-read);
+  --kit-hero: var(--font-ui);
+  --kit-hero-weight: 600;
+  --kit-hero-tracking: -0.02em;
+  --kit-heading-tracking: -0.01em;
+  --heading-tracking: -0.01em;
+  --code-ligatures: none;
 }
 
 /* Effects are off on old pages under ink (they are deleted at the flip). */

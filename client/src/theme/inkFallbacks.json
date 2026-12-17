@@ -1,0 +1,26 @@
+[
+  {
+    "family": "Inter Variable Ink Fallback",
+    "local": "Arial",
+    "size": 107.12,
+    "ascent": 90.44,
+    "descent": 22.52,
+    "lineGap": 0
+  },
+  {
+    "family": "Newsreader Variable Ink Fallback",
+    "local": "Georgia",
+    "size": 91.75,
+    "ascent": 80.11,
+    "descent": 28.88,
+    "lineGap": 0
+  },
+  {
+    "family": "JetBrains Mono Variable Ink Fallback",
+    "local": "Courier New",
+    "size": 99.98,
+    "ascent": 102.02,
+    "descent": 30,
+    "lineGap": 0
+  }
+]
