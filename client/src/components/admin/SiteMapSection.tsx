@@ -66,6 +66,10 @@ const AREAS: { title: string; ids: string[] }[] = [
 /** "^/(learn/dsa|solve/learn)(/|$)" → "/learn/dsa, /solve/learn" (readable, not exact). */
 function readablePaths(re: string | null): string | null {
   if (!re) return null
+  // Admin sections: their own address (src/sitemap.js ADMIN_SLUG).
+  if (re.startsWith('^/admin/?(')) return '/admin'
+  const admin = /^\^\/admin\/([a-z-]+)/.exec(re)
+  if (admin) return `/admin/${admin[1]}`
   if (re.includes('section=')) return `/admin · ${/section=([a-z-]+)/.exec(re)?.[1] ?? ''}`
   if (re.includes('tab=')) return `/social · ${/tab=([a-z-]+)/.exec(re)?.[1] ?? ''} tab`
   const body = re.replace(/^\^/, '').split('(/|$)').join('').replace(/\(\?![^)]*\)/g, '').replace(/\\/g, '')

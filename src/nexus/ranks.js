@@ -28,6 +28,8 @@
  * progress or attempts per request.
  */
 
+const { notHiddenSql } = require("../members/hidden");
+
 const TIERS = ["Novice", "Apprentice", "Adept", "Expert", "Master"];
 const TIER_AT = [0, 15, 35, 60, 80];
 
@@ -216,7 +218,8 @@ async function saveScore({ get, run }, last, username, score, level, now = Date.
  * "subject" (mastery of one subject). Banned and suspended users are left out.
  */
 async function leaderboard({ all }, { scope, subject, viewer, limit = 50, now = Date.now() }) {
-  const notBanned = `NOT EXISTS (SELECT 1 FROM user_bans b WHERE b.username = s.username AND b.lifted_at IS NULL AND (b.expires_at IS NULL OR b.expires_at > ${Number(now)}))`;
+  // Banned members and placeholder accounts (the deleted-member one) are never ranked.
+  const notBanned = `${notHiddenSql("s.username")} AND NOT EXISTS (SELECT 1 FROM user_bans b WHERE b.username = s.username AND b.lifted_at IS NULL AND (b.expires_at IS NULL OR b.expires_at > ${Number(now)}))`;
   let rows;
   if (scope === "subject") {
     rows = await all(

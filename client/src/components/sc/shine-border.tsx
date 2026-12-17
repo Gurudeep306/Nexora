@@ -35,7 +35,7 @@ export function ShineBorder({
   ...props
 }: ShineBorderProps) {
   return (
-    <div
+    <div data-ink-fx=""
       style={
         {
           "--border-width": `${borderWidth}px`,

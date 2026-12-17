@@ -268,7 +268,19 @@ function createChatRouter({ realtime, isTrustedOrigin, catalog, gate }) {
     emit([...new Set([...before, ...after])], "chat:conversation", { conversationId: id });
     res.json({ ok: true, ...(out && typeof out === "object" && !Array.isArray(out) ? out : {}) });
   });
+  router.patch("/api/chat/conversations/:id", (req, res, next) => {
+    // Archive is each member's own (DMs too), so it isn't a group change everyone hears.
+    if (typeof req.body?.archived !== "boolean") return next();
+    return h(async () => {
+      const archived = await chat.archive(me(req), req.params.id, req.body.archived);
+      realtime?.emitToUser?.(me(req), "chat:conversation", { conversationId: Number(req.params.id) });
+      res.json({ ok: true, archived });
+    })(req, res, next);
+  });
   router.patch("/api/chat/conversations/:id", groupChange((req) => chat.rename(me(req), req.params.id, req.body?.title, req.body?.description)));
+  router.get("/api/chat/conversations/:id/shared", h(async (req, res) => {
+    res.json({ ok: true, ...(await chat.shared(me(req), req.params.id, String(req.query.kind || ""), req.query.before)) });
+  }));
   router.post("/api/chat/conversations/:id/accept", groupChange((req) => chat.accept(me(req), req.params.id)));
   router.post("/api/chat/conversations/:id/decline", h(async (req, res) => {
     await chat.decline(me(req), req.params.id);
@@ -293,7 +305,10 @@ function createChatRouter({ realtime, isTrustedOrigin, catalog, gate }) {
 
   // Who may message me, and my saved messages.
   router.get("/api/chat/settings", h(async (req, res) => res.json({ ok: true, settings: await chat.settingsFor(me(req)) })));
-  router.put("/api/chat/settings", h(async (req, res) => res.json({ ok: true, settings: await chat.setSettings(me(req), { who: String(req.body?.who || "") }) })));
+  router.put("/api/chat/settings", h(async (req, res) => {
+    const settings = await chat.setSettings(me(req), { who: req.body?.who === undefined ? undefined : String(req.body.who), unsendSeconds: req.body?.unsendSeconds });
+    res.json({ ok: true, settings });
+  }));
   router.get("/api/chat/saved", h(async (req, res) => res.json({ ok: true, ...(await personal(me(req), { messages: await chat.saved(me(req)) })) })));
   router.post("/api/chat/conversations/:id/members", groupChange(async (req) => ({ added: await chat.addMembers(me(req), req.params.id, req.body?.usernames) })));
   router.delete("/api/chat/conversations/:id/members/:username", groupChange((req) => chat.removeMember(me(req), req.params.id, req.params.username)));
@@ -306,6 +321,11 @@ function createChatRouter({ realtime, isTrustedOrigin, catalog, gate }) {
     const message = await chat.edit(me(req), req.params.id, req.body?.body);
     await toMembers(message.conversationId, "chat:update", { message });
     res.json({ ok: true, ...(await personal(me(req), { message })) });
+  }));
+  router.post("/api/chat/messages/:id/unsend", h(async (req, res) => {
+    const out = await chat.unsend(me(req), req.params.id);
+    await toMembers(out.conversationId, "chat:unsend", out);
+    res.json({ ok: true, ...out });
   }));
   router.delete("/api/chat/messages/:id", h(async (req, res) => {
     const message = await chat.remove(me(req), req.params.id);

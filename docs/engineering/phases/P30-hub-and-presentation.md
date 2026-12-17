@@ -80,15 +80,24 @@ First pull request (Gurudeep306/Nexora#415), shipped:
   scroll, light, dark and 360 px (the site crawl), every message formatted
   with its values (`tests/engineering-hub.test.js`).
 
-Still to do in this phase (the next pull request, tied to Release 1):
+Second pull request (the owner chose to open it now, 2026-12-17):
 
-- Step 3: the "Engineering" nav item and the Dock pin for new members
-  (decision 8), shown once the hub is open to everyone.
-- Step 4: the landing section with still screenshots of the real hub.
-- Step 5: try before signing up: guest progress joined to the account
-  exactly once on sign-up, and the private-mode exemptions for the hub,
-  00-01 and the lab (decision 7).
-- Removing the design prototype once the owner approves the real hub.
+- The hub and the pages around the lessons are open to everyone
+  (`release.ts`), with an "Engineering" item in the menu (Grow), a Dock pin
+  for new members (decision 8; a Dock someone already has keeps its pins)
+  and Explore entries for the hub, labs and interview practice.
+- Step 5, try before signing up (decision 7): a visitor without an account
+  opens the hub, the labs and lessons 00-00 and 00-01 in a light frame of
+  their own (`GuestFrame.tsx`, `guest.ts`; the same addresses pass private
+  mode in `src/authz/access.js`); their progress stays in the browser and
+  joins their account once, on sign-in (`player/join.ts`,
+  `POST /api/engineering/me/join`, contract C7), graded again on the server.
+  `tests/engineering-join.test.js`.
+
+Still to do: step 4, the landing section with still pictures of the real
+hub, taken from the live site once it is open (a picture taken on a test
+server would show test timings); and removing the design prototype once the
+owner approves the real hub.
 
 ## Out of scope
 
