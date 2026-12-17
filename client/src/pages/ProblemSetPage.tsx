@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
+import { useInk } from '@/lib/ink'
+import { IndexTemplate as InkIndexTemplate } from '@/components/page/templates'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowDown, ArrowUp, Check, CircleDot, ExternalLink, Heart, Lock, Pencil, Plus, Trash2, Trophy, X } from 'lucide-react'
 import { BackButton, Button, ConfirmDialog, EmptyState, ErrorState, Input, LoadingBlock, Modal, PageHeader, Progress, SearchInput, Textarea, useToast } from '@/components/ui'
@@ -17,7 +19,7 @@ import { cn } from '@/lib/utils'
 const CONTEST_MAX = 60
 
 /** One problem set: its problems in order (by section), your progress, and what you can do with it. */
-export default function ProblemSetPage() {
+function ClassicProblemSet() {
   const { id = '', company } = useParams()
   const navigate = useNavigate()
   const toast = useToast()
@@ -393,4 +395,18 @@ function AddProblemsDialog({ setId, series, have, onClose, onAdded }: { setId: s
       </div>
     </Modal>
   )
+}
+
+const ProblemSetInk = lazy(() => import('./problems/ProblemSetInk'))
+
+/** One problem set: Nexora Ink (04 §2.2) or today's look, by the site switch. */
+export default function ProblemSetPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={<InkIndexTemplate.Skeleton />}>
+        <ProblemSetInk />
+      </Suspense>
+    )
+  return <ClassicProblemSet />
 }

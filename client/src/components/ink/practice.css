@@ -1,0 +1,17 @@
+/* Nexora Ink practice parts (docs/redesign/04-practice-gate.md §1.3–§1.5). */
+:root[data-ui='ink'] .ipr-diff { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text); font-size: var(--t-sm); white-space: nowrap; }
+:root[data-ui='ink'] .ipr-diff.is-none { color: var(--text-3); }
+:root[data-ui='ink'] .ipr-diff-n { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .ipr-diff-bars { display: inline-flex; align-items: flex-end; gap: 2px; }
+:root[data-ui='ink'] .ipr-diff-bars > span { display: block; width: 3px; height: 10px; border-radius: 1px; background-color: var(--hair); }
+:root[data-ui='ink'] .ipr-diff-bars > span.is-on { background-color: var(--text); }
+
+:root[data-ui='ink'] .ipr-glyph { display: block; flex: none; overflow: visible; }
+:root[data-ui='ink'] .ipr-g-fill { fill: var(--text); }
+:root[data-ui='ink'] .ipr-g-paper { fill: none; stroke: var(--bg); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-ui='ink'] .ipr-g-line { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-linecap: round; }
+:root[data-ui='ink'] .ipr-g-half { fill: var(--text-2); }
+:root[data-ui='ink'] .ipr-g-err { fill: var(--err); stroke: var(--bg); stroke-width: 1.5; }
+:root[data-ui='ink'] .ipr-today { font-size: var(--t-cap); color: var(--text-2); white-space: nowrap; }
+
+:root[data-ui='ink'] .ipr-count { margin: 0; font-size: var(--t-sm); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
