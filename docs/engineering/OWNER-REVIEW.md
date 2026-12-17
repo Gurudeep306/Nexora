@@ -10,6 +10,7 @@ Each step is written click by click by the agent that needs it.
 
 | Date | Lane | Phase | What you need to do | Why it matters |
 |---|---|---|---|---|
+| 2026-12-17 | B | P30 | Open https://nexoraguru.in/engineering on your computer, on your phone and in the desktop app. Click around the hub, a module, the labs, interview practice and, once it is live, "Today's incident". Then say "Engineering hub approved" (or what to change) | The phase is done only with your approval; after it, the old design prototype (`/engineering-prototype`) is removed |
 | 2026-12-16 | B | P29 | Two DNS records, one Cloudflare token, one command on the server: [the steps below](#p29-the-live-probes-on-the-server-about-15-minutes) | Turns on your visitors' own TLS hello and the "Make a fresh connection" button on the hub; until then the hub shows its labelled fallback |
 
 ### P29: the live probes on the server (about 15 minutes)

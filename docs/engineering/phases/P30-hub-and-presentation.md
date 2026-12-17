@@ -94,10 +94,15 @@ Second pull request (the owner chose to open it now, 2026-12-17):
   `POST /api/engineering/me/join`, contract C7), graded again on the server.
   `tests/engineering-join.test.js`.
 
-Still to do: step 4, the landing section with still pictures of the real
-hub, taken from the live site once it is open (a picture taken on a test
-server would show test timings); and removing the design prototype once the
-owner approves the real hub.
+Third pull request: step 4, the landing. The tour on the landing page has a
+third row, Nexora Engineering, with still pictures of the live hub in light
+and dark (`client/public/landing/engineering-*.webp`), taken from the live
+site as a visitor sees it (`node scripts/landing/capture.cjs engineering`;
+a picture taken on a test server would show test timings).
+
+Still to do: the owner's approval of the hub on a computer, a phone and the
+desktop app (`OWNER-REVIEW.md`, "Waiting for you"); then the design prototype
+is removed.
 
 ## Out of scope
 
