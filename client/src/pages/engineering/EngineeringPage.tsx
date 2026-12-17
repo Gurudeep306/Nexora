@@ -9,17 +9,19 @@
   account unless they choose this device (RISKS.md R15); a visitor who is not
   signed in keeps it on this device.
 */
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { PageHeader } from '@/components/ui'
 import { Button } from '@/components/sc/button'
 import { useAuth } from '@/context/AuthContext'
+import { api } from '@/lib/api'
 import { useSite } from '@/context/SiteContext'
 import { translator } from '@/engineering/i18n'
 import { LessonPlayer } from './player/LessonPlayer'
 import { course } from './player/courseContent'
 import { browserStorage, deviceStore, keepsOnDevice, serverStore, setKeepOnDevice } from './player/store'
 import { engineeringHref } from './href'
+import { joinDeviceProgress, type Joined } from './player/join'
 import { HUB_OPEN } from './release'
 import { moduleOf, PLAN } from './hub/curriculum'
 
@@ -45,24 +47,60 @@ function ComingSoon({ missing }: { missing: boolean }) {
   )
 }
 
+/** Shown once after a visitor's learning joined their account (try before signing up). */
+function JoinedNote({ joined }: { joined: Joined }) {
+  const t = translator(LANG)
+  return (
+    <p className="mx-auto mt-4 w-full max-w-6xl px-4 text-[14px] text-text-secondary" role="status">
+      {t('eng.ui.guest.joined', { lessons: joined.lessons, done: joined.done })}
+    </p>
+  )
+}
+
 export default function EngineeringPage() {
   const { slug } = useParams()
   const { user } = useAuth()
   const { isStaff } = useSite()
   const [onDevice, setOnDevice] = useState(keepsOnDevice)
   const signedIn = !!user
+  // A visitor's learning on this device joins their account when they sign in (player/join.ts);
+  // the pages below are mounted again then, so they read the joined progress.
+  const [joined, setJoined] = useState<Joined | null>(null)
+  const [epoch, setEpoch] = useState(0)
+  useEffect(() => {
+    if (!signedIn || onDevice) return
+    let live = true
+    joinDeviceProgress(browserStorage(), (body) => api.post('/api/engineering/me/join', body)).then(
+      (j) => {
+        if (live && j) {
+          setJoined(j)
+          setEpoch((n) => n + 1)
+        }
+      },
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [signedIn, onDevice])
   const store = useMemo(() => (signedIn && !onDevice ? serverStore() : deviceStore(browserStorage())), [signedIn, onDevice])
+  const wrap = (node: ReactNode) => (
+    <div key={epoch} className="contents">
+      {joined && <JoinedNote joined={joined} />}
+      {node}
+    </div>
+  )
   const found = slug ? course.find(slug) : null
-  // the pages around the lessons (P30): staff now, everyone at Release 1
+  // the pages around the lessons (P30): open to everyone (release.ts), to staff when it is off
   if (!found && (HUB_OPEN || isStaff)) {
     const page = !slug ? <HubPage /> : slug === 'interview' ? <InterviewPage /> : slug === 'labs' ? <LabsPage /> : moduleOf(PLAN, slug) ? <ModulePage id={slug} /> : null
-    if (page) return <Suspense fallback={null}>{page}</Suspense>
+    if (page) return wrap(<Suspense fallback={null}>{page}</Suspense>)
   }
   // A draft waits for the owner's approval (LESSON-SPEC.md §7): staff open it, everyone else sees "coming soon".
   const lesson = found && (!found.draft || isStaff) ? found : null
   // A module address (02-http) is "coming soon" until it is published; anything else unknown is missing.
   if (!lesson) return <ComingSoon missing={!!slug && !/^([0-9]{2}-[a-z][a-z0-9-]*|interview|labs)$/.test(slug)} />
-  return (
+  return wrap(
     <LessonPlayer
       source={course}
       lesson={lesson}
@@ -74,6 +112,6 @@ export default function EngineeringPage() {
         setKeepOnDevice(on)
         setOnDevice(on)
       }}
-    />
+    />,
   )
 }
