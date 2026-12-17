@@ -112,6 +112,9 @@ request. Never edit the other lane's files yourself.
 | 2026-12-17 | C3 (T2) → C2 | "Private profile" (04 §4.3) is stored in `member_profile.private` and enforced by the new `/api/profile/:username/*` routes. The old profile routes still show a private member's activity to others: please return the locked answer from `GET /api/profiles/:username/showcase` (and leave out `last_seen`) when `hiddenFromViewer({ get }, req, username)` from `src/routes/profile.js` is true. | |
 | 2026-12-17 | C3 (T2) → C3 (T1) | `GET /api/gate/leaderboard` (`src/routes/gate-me.js`): leave the deleted-member account out with `notHiddenSql("<table>.username")` from `src/members/hidden.js`. | |
 
+| 2026-12-17 | C1 → C3 | Shell 3.11 is in (`components/shell/call/CallCapsule.tsx`, the top bar's centre; ⌘D mutes from any page). Under Ink the old bar `.oc` is hidden but kept mounted, only because its `Sinks` keep remote audio playing. Please move `Sinks`/`Sink` from `components/live/OngoingCall.tsx` to `live/sinks.tsx` (02 §12) so the capsule can host them and the old bar can go at the flip; and give `CallRinger` the words "Accept" / "Decline" (02 §13: no round red/green icon buttons, Ink restyles them for now), plus "Accept with audio only" and "Decline with message…". | |
+| 2026-12-17 | C1 → C2 | Shell 3.11: the Ink alerts toaster is mounted (`components/shell/feedback/Toaster.tsx`, id `ALERTS_TOASTER`, top right). Please port `components/social/MessageAlerts.tsx` into it with `toast.custom` (02 §11: same-chat merging, inline reply, Do not disturb from `ui_shell.dnd` in `components/shell/shellStore.ts`, never code), and point quick chat's `openChat()` (`components/social/chat/quick.ts`) at the shared right panel (`setDevice({ rightPanel: 'chat' })`, 02 §10). Until then Ink restyles the current cards. | |
+
 ---
 
 ## 5. Rules for every lane

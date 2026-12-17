@@ -19,6 +19,7 @@ import { openAssistantEvent } from '@/context/AgentContext'
 import { FocusTimer } from '@/components/layout/FocusTimer'
 import { useFocus } from '@/lib/focusTimer'
 import { InboxBell } from './inbox/InboxPanel'
+import { CallCapsule } from './call/CallCapsule'
 import { usePageCrumbs } from './crumbsStore'
 import { ASK_KEYS, TOGGLE_KEYS } from './keyLabels'
 
@@ -60,6 +61,9 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
         ) : (
           <span className="tb-page">{items[0]?.label}</span>
         )}
+      </div>
+      <div className="tb-centre">
+        <CallCapsule />
       </div>
       <div className="tb-actions">
         {featureOn('ai_tutor') && (

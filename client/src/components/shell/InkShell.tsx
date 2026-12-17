@@ -33,6 +33,8 @@ import { PageTitle } from './PageTitle'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 import { PhoneTopBar } from './PhoneTopBar'
+import { CallCapsule } from './call/CallCapsule'
+import { getActiveCall } from '@/live/activeCall'
 import { TabBar } from './TabBar'
 import { YouSheet } from './YouSheet'
 import { focusMode, isReaderPath } from './nav'
@@ -167,6 +169,11 @@ export function InkShell() {
         if (!isReaderPath(pathname)) toggle(true)
       },
       sheet: () => openShortcuts(),
+      // ⌘D mutes or unmutes the call you are in, from any page (02 §12).
+      'call-mute': () => {
+        const call = getActiveCall()
+        if (call) call.session.setMic(!call.session.get().mic)
+      },
       // F6 cycles the regions, as desktop apps do (02 §8): sidebar → page → right panel.
       regions: () => {
         const regions = [document.getElementById('sidebar'), document.getElementById('main-content'), document.querySelector<HTMLElement>('aside.rp')].filter((el): el is HTMLElement => !!el)
@@ -299,6 +306,7 @@ export function InkShell() {
         <div className="ink-column">
           <SiteBanners />
           {focus === 'exam' ? null : phone ? <PhoneTopBar onOpenYou={() => setYouOpen(true)} youRef={youTrigger} /> : <TopBar sidebarHidden={columnMode === 'hidden'} onShowSidebar={() => toggle(false)} />}
+          {phone && focus !== 'exam' && <CallCapsule phone />}
           <main id="main-content" tabIndex={-1} className="ink-main" data-focus={focus}>
             {page}
           </main>

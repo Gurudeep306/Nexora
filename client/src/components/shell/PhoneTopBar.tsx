@@ -59,3 +59,6 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
     </header>
   )
 }
+
+/** Phones: the call sits in a full-width row under the top bar. */
+export { CallCapsule as PhoneCallRow } from './call/CallCapsule'
