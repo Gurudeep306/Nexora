@@ -28,6 +28,7 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/sc/dialog'
 import { Icon } from '@/components/icon/Icon'
 import { MoreHorizontal } from '@/components/icon/lucide'
 import { ShareSheet } from '@/components/share/ShareSheet'
+import { shareFirst } from '@/components/share/share'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { MAX_PINS, cleanSearch, pin, unpin, useShell } from '@/components/shell/shellStore'
 import { cn } from '@/lib/utils'
@@ -106,7 +107,16 @@ function MoreMenu({ menu, printable, title }: { menu?: ReactNode; printable?: bo
               Pin to sidebar
             </DropdownMenuItem>
           )}
-          <DropdownMenuItem onClick={() => setSharing(true)}>Share…</DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              // A phone opens its own share sheet in one tap; computers get ours (05 §11).
+              void shareFirst({ title, url }).then((done) => {
+                if (!done) setSharing(true)
+              })
+            }
+          >
+            Share…
+          </DropdownMenuItem>
           {printable && <DropdownMenuItem onClick={() => window.print()}>Print</DropdownMenuItem>}
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={openShortcuts}>Keyboard shortcuts</DropdownMenuItem>
