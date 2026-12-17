@@ -1040,6 +1040,31 @@ function createSocialRouter(deps) {
 
   const commentAuthorCols = "u.display_name, u.avatar, u.avatar_url, u.role, u.verified";
 
+  /**
+   * ?sort=top|new on a post's replies (docs/redesign/05, post page): top-level replies by likes
+   * (then oldest first) or newest first; replies under a reply keep their order, each run right
+   * after its parent. Without ?sort the order stays oldest first.
+   */
+  function sortThreads(list, sort) {
+    const kids = new Map();
+    const ids = new Set(list.map((c) => c.id));
+    const roots = [];
+    for (const c of list) {
+      if (c.parent_id != null && ids.has(c.parent_id)) {
+        if (!kids.has(c.parent_id)) kids.set(c.parent_id, []);
+        kids.get(c.parent_id).push(c);
+      } else roots.push(c);
+    }
+    roots.sort(sort === "top" ? (a, b) => (b.likes || 0) - (a.likes || 0) || a.id - b.id : (a, b) => b.id - a.id);
+    const out = [];
+    const walk = (c) => {
+      out.push(c);
+      for (const k of kids.get(c.id) || []) walk(k);
+    };
+    roots.forEach(walk);
+    return out;
+  }
+
   router.get(
     "/api/social/posts/:id/comments",
     h(async (req, res) => {
@@ -1076,7 +1101,8 @@ function createSocialRouter(deps) {
           edited_at: r.edited_at || null,
         });
       }
-      res.json({ ok: true, comments: out });
+      const sort = req.query.sort === "top" || req.query.sort === "new" ? req.query.sort : null;
+      res.json({ ok: true, comments: sort ? sortThreads(out, sort) : out, sort: sort || "old" });
     }),
   );
 
@@ -1594,6 +1620,8 @@ function createSocialRouter(deps) {
       const visible = await canSee(req, row.username, rel);
       // A private profile shows others the basics only: never when they were last here.
       const privateToViewer = await hiddenFromViewer({ get }, req, row.username);
+      // Settings → Privacy: "Show when I'm online" off reads as offline (src/member-privacy.js).
+      await require("../member-privacy").scrubPresence([row], viewer);
       res.json({
         ok: true,
         profile: {

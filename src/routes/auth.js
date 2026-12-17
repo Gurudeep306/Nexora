@@ -632,7 +632,7 @@ function createAuthRouter(deps) {
          WHERE (username LIKE ? OR display_name LIKE ?) AND ${notHiddenSql("username")} LIMIT 20`,
         [`%${q}%`, `%${q}%`],
       );
-      res.json({ ok: true, users });
+      res.json({ ok: true, users: await require("../member-privacy").scrubPresence(users, getSessionUser(req)?.username || null) });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }
