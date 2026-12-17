@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { TEACHER_LIVE } from '@/voice/teacher/available'
 import { LegacyGateRedirect } from '@/gate/LegacyGateRedirect'
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
@@ -165,6 +165,22 @@ function SettingsRoute() {
   return <SettingsPage />
 }
 
+/**
+ * An address no page knows. Signed in, the 404 sits inside the app frame; signed out, it shows on its
+ * own. It is never the sign-in page: that is only for real pages that need an account.
+ */
+function UnknownAddress() {
+  const { user, loading } = useAuth()
+  if (loading) return <PageLoader />
+  return user ? (
+    <IdlePrefetch>
+      <AppLayout />
+    </IdlePrefetch>
+  ) : (
+    <Outlet />
+  )
+}
+
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth()
   const location = useLocation()
@@ -298,6 +314,8 @@ export default function App() {
             <Route path="/engineering/:slug" element={<EngineeringPage />} />
             <Route path="/courses/engineering" element={<Moved to={() => '/engineering'} />} />
             <Route path="/courses/engineering/*" element={<Moved to={(p) => `/engineering/${p['*'] ?? ''}`.replace(/\/$/, '')} />} />
+          </Route>
+          <Route element={<UnknownAddress />}>
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
