@@ -27,18 +27,20 @@ import { AppErrorBoundary } from '@/components/shell/feedback/PageError'
 // idle (lib/idle.ts), so every page paints and answers sooner.
 // The Nexora Ink frame: only staff see it before the flip, so it stays out of everyone's first load.
 const InkShell = lazy(() => import('@/components/shell/InkShell').then((m) => ({ default: m.InkShell })))
+// The admin console has its own frame with nothing from the member app (06 F0).
+const AdminFrame = lazy(() => import('@/components/admin/console/ink/AdminFrame').then((m) => ({ default: m.AdminFrame })))
 const CommandPalette = lazy(() => import('./CommandPalette').then((m) => ({ default: m.CommandPalette })))
 const AgentPanel = lazy(() => import('./AgentPanel').then((m) => ({ default: m.AgentPanel })))
 const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) => ({ default: m.TeacherHost })))
 
 export function AppLayout() {
+  const ink = useInk()
+  const { pathname } = useLocation()
   // Nexora Ink draws its own frame (docs/redesign/02-shell.md §2); the old body stays for everyone else until the flip.
-  if (useInk())
+  if (ink)
     return (
       <AppErrorBoundary>
-        <Suspense fallback={null}>
-          <InkShell />
-        </Suspense>
+        <Suspense fallback={null}>{pathname === '/admin' || pathname.startsWith('/admin/') ? <AdminFrame /> : <InkShell />}</Suspense>
       </AppErrorBoundary>
     )
   return <OldLayout />
