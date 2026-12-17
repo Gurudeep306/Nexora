@@ -32,6 +32,15 @@ const LiveDevicePage = lazy(() => import('@/pages/live/LiveDevicePage'))
 const ExplainPadPage = lazy(() => import('@/pages/explain/ExplainPadPage'))
 const AuthPage = lazy(pageLoaders.AuthPage)
 const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'))
+// Nexora Ink sign-in (docs/redesign/06 B): written beside the old pages, chosen by the switch.
+const AuthInk = lazy(() => import('@/pages/auth/AuthInk'))
+const ResetInk = lazy(() => import('@/pages/auth/ResetInk'))
+function AuthRoute() {
+  return useInk() ? <AuthInk /> : <AuthPage />
+}
+function ResetRoute() {
+  return useInk() ? <ResetInk /> : <ResetPasswordPage />
+}
 const WelcomePage = lazy(pageLoaders.WelcomePage)
 const LandingPage = lazy(pageLoaders.LandingPage)
 const HubPage = lazy(pageLoaders.HubPage)
@@ -171,9 +180,19 @@ function IdlePrefetch({ children }: { children: React.ReactNode }) {
 }
 
 /** The Appearance tab moved to the Theme Centre; keep old links working. */
+const SettingsInk = lazy(() => import('@/pages/settings/SettingsInk'))
+
 function SettingsRoute() {
   const { search } = useLocation()
-  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to="/theme" replace />
+  const ink = useInk()
+  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to={ink ? '/settings/appearance' : '/theme'} replace />
+  // Nexora Ink: one page per setting (docs/redesign/06 E0).
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <SettingsInk />
+      </Suspense>
+    )
   return <SettingsPage />
 }
 
@@ -263,8 +282,8 @@ function Root() {
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<Root />}>
-      <Route path="/auth" element={<AuthPage />} />
-      <Route path="/reset/:token" element={<ResetPasswordPage />} />
+      <Route path="/auth" element={<AuthRoute />} />
+      <Route path="/reset/:token" element={<ResetRoute />} />
       {/* Handwriting on a tablet or a phone: opened from a one-time link, no sign-in. */}
       <Route path="/pad/:token" element={<PadPage />} />
       <Route path="/snap/:token" element={<SnapPage />} />
@@ -360,6 +379,7 @@ const router = createBrowserRouter(
         <Route path="/profile/:username" element={<ProfilePage />} />
         <Route path="/u/:username" element={<ProfilePage />} />
         <Route path="/settings" element={<SettingsRoute />} />
+        <Route path="/settings/:page" element={<SettingsRoute />} />
         <Route path="/theme" element={<ThemeCentrePage />} />
         {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
         <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />

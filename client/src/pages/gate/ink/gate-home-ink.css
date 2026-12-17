@@ -1,0 +1,78 @@
+/*
+  GATE Home under Nexora Ink (04 §3.1). Column 720 + rail 320 (gap 48) from
+  1280; below that the rail drops under the column in the same order. The
+  question of the day is the only filled surface in the column; the rail is
+  plain sections separated by hairlines (no cards in the rail).
+*/
+:root[data-ui='ink'] .ghi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+@media (min-width: 1280px) {
+  :root[data-ui='ink'] .ghi { grid-template-columns: minmax(0, 720px) 320px; gap: var(--s8); }
+}
+:root[data-ui='ink'] .ghi-main { display: grid; gap: var(--s6); align-content: start; min-inline-size: 0; }
+
+:root[data-ui='ink'] .ghi-h { margin: 0 0 var(--s3); color: var(--text); font: var(--w-label) var(--t-h4) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ghi-h-meta { color: var(--text-2); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .ghi-h4 { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ghi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ghi-err { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ghi-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ghi-skel { block-size: 48px; margin: 0; border-radius: var(--r-xs); background-color: var(--surface-2); }
+
+/* The ink line: 1.5px of text colour over a 1px hairline track. */
+:root[data-ui='ink'] .ghi-line { position: relative; block-size: 2px; overflow: hidden; }
+:root[data-ui='ink'] .ghi-line::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: 0.5px; block-size: var(--hair-w); background-color: var(--hair); }
+:root[data-ui='ink'] .ghi-line-ink { position: absolute; inset: 0; block-size: 1.5px; background-color: var(--text); transform-origin: left; transition: transform 220ms var(--ease-enter); }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .ghi-line-ink { transition: none; } }
+:root[data-ui='ink'][data-reduce-motion='on'] .ghi-line-ink { transition: none; }
+
+/* Today rows: 56px, a round check, the row text links to the task. */
+:root[data-ui='ink'] .ghi-rows { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .ghi-row { display: flex; align-items: center; gap: var(--s3); min-block-size: 56px; box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .ghi-row-main { display: grid; gap: 2px; flex: 1; min-inline-size: 0; padding-block: var(--s2); color: inherit; text-decoration: none; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .ghi-row-main:hover .ghi-row-label { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ghi-row-main:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .ghi-row-label { color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .ghi-row-meta { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ghi-row[data-done] .ghi-row-label { color: var(--text-2); }
+:root[data-ui='ink'] .ghi-check {
+  appearance: none; flex: none; display: grid; place-items: center; inline-size: 20px; block-size: 20px; margin: 0;
+  border: var(--hair-w) solid var(--edge); border-radius: var(--r-full); background: none; cursor: pointer;
+}
+/* Done: the stop dot inside the circle ("done", D3). */
+:root[data-ui='ink'] .ghi-check:checked::after { content: ''; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--stop); }
+:root[data-ui='ink'] .ghi-check:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (pointer: coarse) { :root[data-ui='ink'] .ghi-check { inline-size: 24px; block-size: 24px; } }
+
+/* The question of the day: the one filled surface in the column. */
+:root[data-ui='ink'] .ghi-daily { display: grid; gap: var(--s3); padding: var(--s5); border: 1px solid transparent; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .ghi-daily .ghi-h { margin: 0; }
+:root[data-ui='ink'] .ghi-daily-stem { margin: 0; color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
+:root[data-ui='ink'] .ghi-daily-foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--s3); }
+:root[data-ui='ink'] .ghi-daily-go { display: inline-flex; align-items: center; min-block-size: 40px; padding-inline: var(--s4); border: var(--hair-w) solid var(--edge); border-radius: var(--r-sm); color: var(--text); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .ghi-daily-go:hover { background-color: var(--surface-2); }
+:root[data-ui='ink'] .ghi-daily-go:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+:root[data-ui='ink'] .ghi-continue-row { box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+
+/* The rail: plain sections between hairlines. */
+:root[data-ui='ink'] .ghi-rail { display: grid; align-content: start; }
+:root[data-ui='ink'] .ghi-rail > section { display: grid; gap: var(--s1); padding-block: var(--s4); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .ghi-rail > section:first-child { padding-block-start: 0; }
+:root[data-ui='ink'] .ghi-rail-line { margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ghi-week { display: flex; gap: var(--s1); list-style: none; margin: var(--s1) 0; padding: 0; }
+:root[data-ui='ink'] .ghi-day { inline-size: 14px; block-size: 14px; border: var(--hair-w) solid var(--edge); border-radius: 2px; }
+:root[data-ui='ink'] .ghi-day[data-on] { border-color: var(--text); background-color: var(--text); }
+
+/* The question of the day page (04 §3.14). */
+:root[data-ui='ink'] .gdi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); max-inline-size: 760px; }
+:root[data-ui='ink'] .gdi-facts { display: grid; gap: var(--s3); padding-block-start: var(--s4); box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
+:root[data-ui='ink'] .gdi-verdict { display: flex; align-items: center; gap: var(--s2); margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .gdi-verdict svg { color: var(--err); }
+:root[data-ui='ink'] .gdi-verdict[data-right] svg { color: var(--ok); }
+:root[data-ui='ink'] .gdi-month { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: var(--s2) 0 0; padding: 0; }
+:root[data-ui='ink'] .gdi-sq { position: relative; inline-size: 14px; block-size: 14px; border: var(--hair-w) solid var(--hair); border-radius: 2px; }
+:root[data-ui='ink'] .gdi-sq[data-state='right'] { border-color: var(--text); background-color: var(--text); }
+:root[data-ui='ink'] .gdi-sq[data-state='wrong'] { border-color: var(--edge); }
+:root[data-ui='ink'] .gdi-sq[data-state='wrong']::after { content: ''; position: absolute; inset-inline: 2px; inset-block-end: 2px; block-size: 2px; background-color: var(--err); }
+:root[data-ui='ink'] .gdi-share { justify-self: start; background: none; cursor: pointer; }
+:root[data-ui='ink'] .gdi-next { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }

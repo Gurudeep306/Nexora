@@ -30,6 +30,10 @@ import { MIN_SUBJECT, MIN_TOPIC, STANDING_LABEL, paperOf, progressByPaper, reaso
 import { useGateProgress } from '@/gate/progress'
 import type { GatePaper } from '@/gate/types'
 import '@/gate/insights/pyqs.css'
+import { useInk } from '@/lib/ink'
+import { Segmented as InkSegmented } from '@/components/sc/segmented'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/sc/table'
+import './ink/pyqs-ink.css'
 
 type Way = 'subject' | 'paper' | 'kind'
 const WAYS: { id: Way; label: string }[] = [
@@ -328,7 +332,155 @@ function ByKind() {
 
 /* ── page ──────────────────────────────────────────────────────────────── */
 
+/** Nexora Ink (04 §3.2) or today's look, by the site switch. */
 export default function GatePyqsPage() {
+  return useInk() ? <GatePyqsInk /> : <GatePyqsOld />
+}
+
+/* ── Nexora Ink: the library ─────────────────────────────────────────── */
+
+/** The saved views as one line of links, non-zero only (plus All): the four cards of today's look. */
+function InkViews({ total }: { total: number | undefined }) {
+  const progress = useGateProgress()
+  const [exam] = useGateExam()
+  const meta = useGateMeta()
+  const [today] = useState(() => new Date().toISOString().slice(0, 10))
+  const c = useMemo(() => {
+    const exams = bankExams(exam)
+    const paperIds = (meta.data?.papers ?? []).filter((p) => exams.includes(p.exam)).map((p) => p.id)
+    let wrong = 0
+    let saved = 0
+    let due = 0
+    for (const [id, p] of Object.entries(progress)) {
+      if (!paperOf(id, paperIds)) continue
+      if (p.outcome === 'wrong' || p.outcome === 'revealed' || p.outcome === 'partial') wrong++
+      if (p.bookmarked) saved++
+      if (p.review?.due && p.review.due <= today) due++
+    }
+    return { wrong, saved, due }
+  }, [progress, meta.data, exam, today])
+  const views = [
+    { label: 'All', n: total, to: practiceLink({ exam }) },
+    { label: 'Not tried', to: practiceLink({ exam, status: 'unseen' }) },
+    { label: 'Got wrong', n: c.wrong, to: practiceLink({ exam, status: 'wrong' }), hide: !c.wrong },
+    { label: 'Saved', n: c.saved, to: practiceLink({ exam, status: 'bookmarked' }), hide: !c.saved },
+    { label: 'Due', n: c.due, to: GATE_ROUTES.review, hide: !c.due },
+  ].filter((v) => !v.hide)
+  return (
+    <nav className="pqi-views" aria-label="Views">
+      {views.map((v) => (
+        <Link key={v.label} to={v.to} className="pqi-view">
+          {v.label}
+          {v.n !== undefined && <span className="pqi-view-n tnum">{n(v.n)}</span>}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+/** Subjects as one table: questions, tried, right, and Practise · Test (04 §3.2 subject view). */
+function InkSubjects() {
+  const [exam] = useGateExam()
+  const { list } = useSubjects(exam)
+  const facets = useTopicCounts(exam)
+  const summary = useGateSummary()
+  const stat = useMemo(() => new Map((summary.data?.bySubject ?? []).map((s) => [s.subject, s])), [summary.data])
+  const subjects = list.filter((s) => (facets.data?.subject[s.id] ?? 0) > 0 || !facets.data)
+  if (!subjects.length) return <p className="pqi-quiet">Loading subjects…</p>
+  return (
+    <div className="pqi-table">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Subject</TableHead>
+            <TableHead className="pqi-num">Questions</TableHead>
+            <TableHead className="pqi-num">Tried</TableHead>
+            <TableHead className="pqi-num">Right</TableHead>
+            <TableHead>
+              <span className="sr-only">Actions</span>
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {subjects.map((s) => {
+            const st = stat.get(s.id)
+            const tried = st?.attempted ?? 0
+            return (
+              <TableRow key={s.id}>
+                <TableCell>
+                  <Link to={practiceLink({ exam, subject: s.id })} className="pqi-name">
+                    {s.name}
+                  </Link>
+                </TableCell>
+                <TableCell className="pqi-num tnum">{n(facets.data?.subject[s.id] ?? 0)}</TableCell>
+                <TableCell className="pqi-num tnum">{tried ? n(tried) : '—'}</TableCell>
+                <TableCell className="pqi-num tnum">{tried ? `${Math.round(rightShare(st) * 100)}%` : '—'}</TableCell>
+                <TableCell className="pqi-acts">
+                  <Link to={practiceLink({ exam, subject: s.id })} className="pqi-act">
+                    Practise
+                  </Link>
+                  <Link to={testLink({ exam, subject: s.id, preset: 'sectional' })} className="pqi-act">
+                    Test
+                  </Link>
+                </TableCell>
+              </TableRow>
+            )
+          })}
+        </TableBody>
+      </Table>
+    </div>
+  )
+}
+
+function GatePyqsInk() {
+  const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const [exam] = useGateExam()
+  const facets = useTopicCounts(exam)
+  const meta = useGateMeta()
+  const way: Way = params.get('by') === 'paper' ? 'paper' : params.get('by') === 'kind' ? 'kind' : 'subject'
+  const [q, setQ] = useState('')
+  const exams = bankExams(exam)
+  const papers = (meta.data?.papers ?? []).filter((p) => exams.includes(p.exam))
+  const years = papers.map((p) => p.year)
+  const total = facets.data?.total
+  // The count names its scope (04 §5.1).
+  const fact = total && years.length ? `${n(total)} in GATE ${exam === 'DA' ? 'DA' : 'CSE and IT'}, from ${papers.length} papers, ${Math.min(...years)}–${Math.max(...years)}.` : 'Every past GATE question, with checked answers.'
+  const search = (e: FormEvent) => {
+    e.preventDefault()
+    const v = q.trim()
+    if (v) navigate(practiceLink({ exam, q: v }))
+  }
+  return (
+    <GateShell
+      title="Past questions"
+      subtitle={fact}
+      actions={
+        <Link to={practiceLink({ exam })} className="pqi-primary">
+          Practise
+        </Link>
+      }
+    >
+      <div className="pqi">
+        <form onSubmit={search} role="search" className="pqi-search">
+          <label htmlFor="pqi-search" className="sr-only">
+            Search past questions
+          </label>
+          <SearchInput id="pqi-search" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Search words, a topic or a question number" />
+        </form>
+        <InkViews total={total} />
+        <section aria-label="Browse past questions" className="pqi-browse">
+          <InkSegmented label="Browse by" value={way} options={WAYS.map((w) => ({ value: w.id, label: w.label }))} onValueChange={(v) => setParams((p) => (v === 'subject' ? p.delete('by') : p.set('by', v), p), { replace: true })} />
+          {way === 'subject' && <InkSubjects />}
+          {way === 'paper' && <ByPaper />}
+          {way === 'kind' && <ByKind />}
+        </section>
+      </div>
+    </GateShell>
+  )
+}
+
+function GatePyqsOld() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const [exam] = useGateExam()

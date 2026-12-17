@@ -19,6 +19,8 @@ import { practiceLink } from './links'
 import { GATE_ROUTES } from '@/gate/api'
 import { daysUntil } from '@/gate/insights/format'
 import { useStudyPlan } from '@/gate/insights/planInputs'
+import { useInk } from '@/lib/ink'
+import { GateFrame } from '@/gate/ink/GateFrame'
 
 export interface GateShellProps {
   /** Page title shown in the header. */
@@ -100,7 +102,13 @@ function Countdown() {
   )
 }
 
-export function GateShell({ title, subtitle, actions, bare, cta = true, children }: GateShellProps) {
+export function GateShell(props: GateShellProps) {
+  // Nexora Ink (docs/redesign/04-practice-gate.md §3.0.1): the new frame; the page's actions are its primary.
+  if (useInk()) return <GateFrame title={props.title} fact={props.subtitle} primary={props.actions} bare={props.bare}>{props.children}</GateFrame>
+  return <GateShellOld {...props} />
+}
+
+function GateShellOld({ title, subtitle, actions, bare, cta = true, children }: GateShellProps) {
   const [exam] = useGateExam()
   const review = useReviewDue()
   const examInfo = GATE_EXAMS.find((x) => x.id === exam)!
