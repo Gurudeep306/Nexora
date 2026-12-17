@@ -68,7 +68,7 @@ import { Skeleton } from "@/components/sc/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/sc/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/sc/tooltip"
 import { ProgressRule } from "@/components/ink/ProgressRule"
-import { VIRTUAL_FROM, readTablePrefs, tablePrefsKey, type TablePrefs } from "@/components/sc/data-rules"
+import { PHONE_STEP, VIRTUAL_FROM, rangeText, readTablePrefs, tablePrefsKey, type TablePrefs } from "@/components/sc/data-rules"
 import { cn } from "@/lib/utils"
 
 /** The features every kit table registers (stable, module scope). */
@@ -202,6 +202,8 @@ export function DataTable<T extends RowData>({
   className,
 }: DataTableProps<T>) {
   const narrow = useNarrow()
+  // Phones draw no virtual rows: a long list grows by PHONE_STEP with "Show more" instead.
+  const [phoneShown, setPhoneShown] = React.useState(PHONE_STEP)
   const [prefs, setPrefs] = usePrefs(id)
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
@@ -499,7 +501,7 @@ export function DataTable<T extends RowData>({
         ) : (
           <ul data-slot="data-table-list" aria-label={label} data-stale={stale || undefined}>
             {error && <li data-slot="data-table-error" role="alert">{error}</li>}
-            {rows.map((row) => {
+            {(pageSize ? rows : rows.slice(0, phoneShown)).map((row) => {
               const cells = Object.fromEntries(row.getAllCells().map((c) => [c.column.id, c]))
               const title = cells[titleId]
               return (
@@ -531,6 +533,14 @@ export function DataTable<T extends RowData>({
               )
             })}
           </ul>
+        )}
+        {!pageSize && rows.length > phoneShown && (
+          <div data-slot="data-table-more">
+            <span>{rangeText(0, phoneShown, rows.length)}</span>
+            <Button variant="secondary" onClick={() => setPhoneShown((n) => n + PHONE_STEP)}>
+              Show more
+            </Button>
+          </div>
         )}
         {bulk}
         {pager}

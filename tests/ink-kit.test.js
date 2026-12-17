@@ -201,6 +201,7 @@ test('data and content rules: ranges, page windows, crumbs, prefs, folds, figure
   assert.deepEqual(d.readTablePrefs('{"hidden":["note",3],"density":"compact"}'), { hidden: ['note'], density: 'compact' });
   assert.deepEqual(d.readTablePrefs('{"density":"huge"}'), { hidden: [], density: 'comfortable' });
   assert.equal(d.VIRTUAL_FROM, 100);
+  assert.equal(d.PHONE_STEP, 50);
   assert.deepEqual(d.codeFold(20, false), { shown: 20, more: 0 });
   assert.deepEqual(d.codeFold(28, false), { shown: 28, more: 0 }, 'folding four lines saves nothing');
   assert.deepEqual(d.codeFold(40, false), { shown: 24, more: 16 });

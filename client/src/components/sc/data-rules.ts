@@ -68,6 +68,8 @@ export function readTablePrefs(raw: string | null | undefined): TablePrefs {
 
 /** Above this many rows a data table draws only the rows in view (01 §11.27). */
 export const VIRTUAL_FROM = 100
+/** Phones draw a long list this many rows at a time, with "Show more" (01 §11.27). */
+export const PHONE_STEP = 50
 
 /** Long code collapses to this many lines with "Show all n lines" (01 §11.34). */
 export const CODE_COLLAPSE_AT = 24
