@@ -50,7 +50,14 @@ function GateNav() {
   const nav = useRef<HTMLElement>(null)
   // On a phone the row scrolls: keep the current section in view.
   useEffect(() => {
-    nav.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    // Scroll the row itself (never the page), so the whole tab and a little of the next show.
+    const n = nav.current
+    const tab = n?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!n || !tab) return
+    const left = tab.offsetLeft - n.offsetLeft
+    const right = left + tab.offsetWidth
+    if (left < n.scrollLeft) n.scrollLeft = Math.max(0, left - 24)
+    else if (right > n.scrollLeft + n.clientWidth) n.scrollLeft = right - n.clientWidth + 48
   }, [current])
   const due = user && typeof review.data === 'number' && review.data > 0 ? review.data : 0
   return (
