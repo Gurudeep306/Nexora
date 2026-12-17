@@ -164,7 +164,7 @@ For each module, in curriculum order:
 | [P29](P29-live-probes.md) | Live probes: your own connection | P05 | done (the server step waits for the owner: `OWNER-REVIEW.md`) | [Gurudeep306/Nexora#413](https://github.com/Gurudeep306/Nexora/pull/413) |
 | [P30](P30-hub-and-presentation.md) | The hub, module pages, interview practice and the course on the site | P08, P28, P29 | in progress (lane B): the hub's data layer is built (the plan from `CURRICULUM.md`, station states, the next step); next the hub page | — |
 | [P31](P31-app-preview.md) | App preview and export | P04, P05 | done | [Gurudeep306/Nexora#357](https://github.com/Gurudeep306/Nexora/pull/357) |
-| [P33](P33-seeded-variants.md) | Seeded variants and the daily incident | P08, P12 | in progress: seeded variants built; the daily incident next | contract [Gurudeep306/Nexora#478](https://github.com/Gurudeep306/Nexora/pull/478) |
+| [P33](P33-seeded-variants.md) | Seeded variants and the daily incident | P08, P12 | done | contract [Gurudeep306/Nexora#478](https://github.com/Gurudeep306/Nexora/pull/478), variants [Gurudeep306/Nexora#481](https://github.com/Gurudeep306/Nexora/pull/481), the daily incident (this pull request) |
 | [P34](P34-interview-simulator.md) | The interview simulator | P09, P20, P33 | not started | — |
 | [P35](P35-classroom.md) | The classroom: colleges and teachers | P27, P33 | not started | — |
 | [P36](P36-replay-proof.md) | Replayable proof and readiness by role | P27, P33 | not started | — |
