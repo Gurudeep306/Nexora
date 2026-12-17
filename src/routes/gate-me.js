@@ -441,6 +441,11 @@ function testShape(row) {
     t.submittedAt = Number(row.submitted_at);
     const r = parseJson(row.result, null);
     if (r) t.result = r;
+  } else if (row.state) {
+    // The console's mirror (PUT /api/gate/tests/:id/state), so a reload or
+    // another device resumes the test.
+    t.state = parseJson(row.state, null);
+    t.stateAt = row.state_at ? Number(row.state_at) : null;
   }
   return t;
 }
@@ -1094,7 +1099,8 @@ function createGateMeRouter() {
 
   router.get("/api/gate/me/tests", auth, wrap(async (req, res) => {
     const rows = await all("SELECT * FROM gate_tests WHERE username=? ORDER BY created_at DESC LIMIT 200", [user(req)]);
-    res.json({ ok: true, tests: rows.map(testShape) });
+    // The list leaves out mirrored states (up to 64 KB each); GET /tests/:id has it.
+    res.json({ ok: true, tests: rows.map((r) => testShape({ ...r, state: null })) });
   }));
 
   /* Study plan. */

@@ -24,7 +24,7 @@ export const AUDIT_LABELS: Record<string, string> = {
   'site.private_mode': 'Private mode',
   'site.registrations': 'Sign-ups',
   'site.feature_flags': 'Feature switches',
-  'site.maintenance': 'Maintenance banner',
+  'site.maintenance': 'Maintenance',
   'site.default_style': 'Default theme',
   'site.notes_shortcut': 'iPad Notes shortcut',
   'site.allowlist.add': 'Invited to early access',

@@ -48,6 +48,7 @@ const { createLearnRouter } = require("./routes/learn");
 const { createCoursesRouter } = require("./routes/courses");
 const { createGateRouter, loadGateBank } = require("./routes/gate");
 const { createGateMeRouter } = require("./routes/gate-me");
+const { createGatePapersRouter } = require("./routes/gate-papers");
 const { createGateNotesRouter, loadGateNotes } = require("./routes/gate-notes");
 const { createStudioRouter } = require("./routes/studio");
 const { createAgentRouter } = require("./routes/agent");
@@ -5559,8 +5560,12 @@ app.use(adminApi.router);
 
 /* ── Social network + public profiles: /api/social/*, /api/profiles/* ── */
 app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel, calcStreak }).router);
+// Saved: every saved thing in one list, and reminders (src/routes/saved.js).
+app.use(require("./routes/saved").createSavedRouter());
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
+// Where each member left each lesson, on any device (src/routes/reading.js).
+app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUser }));
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Natural voice for spoken answers (Azure Speech free tier, capped): docs/voice/STEP1_EARS_DESIGN.md §S8.
@@ -6300,6 +6305,7 @@ app.use(require("./routes/today").createTodayRouter({ all }));
 app.use(createGateRouter());
 // GATE learning platform: attempts, progress, review, tests, plan, leaderboard
 app.use(createGateMeRouter());
+app.use(createGatePapersRouter());
 // GATE Notes: the course reader (compiled lessons) + per-user study state
 app.use(createGateNotesRouter());
 // Nexora Engineering: labs judged on the server and Go deeper answers
