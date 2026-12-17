@@ -253,3 +253,30 @@ test('Nexora Ink: sanitizeLookV7 migrates every saved look (01 §4.2, 06 E6)', a
   const fn = new Function(`return (${src})`)();
   assert.deepEqual(fn(v6), sanitizeLookV7(v6));
 });
+
+test('Nexora Ink code theme: every token colour passes 4.5:1, at most four colours plus error (01 §12)', async () => {
+  const { INK, INK_CODE } = await inkModule();
+  const { contrast, hexToOklch } = await colorModule();
+  const c = (a, b) => contrast(hexToOklch(a), hexToOklch(b));
+  const { buildAll } = await import(pathToFileURL(path.join(__dirname, '..', 'client', 'scripts', 'theme', 'build-code-themes.mjs')).href);
+  const built = await buildAll();
+  const fs = await import('node:fs');
+  const failures = [];
+  for (const mode of ['dark', 'light']) {
+    const k = INK[mode];
+    const code = INK_CODE[mode];
+    for (const role of ['text', 'keyword', 'quiet', 'constant', 'invalid']) {
+      for (const [name, bg] of [['bg', k.bg], ['surface-1', k.surface1], ['surface-2', k.surface2], ['current line', code.currentLine]]) {
+        const r = c(code[role], bg);
+        if (r < 4.5) failures.push(`${mode} ${role} on ${name}: ${r.toFixed(2)}`);
+      }
+    }
+    const file = path.join(__dirname, '..', 'client', 'src', 'theme', 'code', `nexora-ink-${mode}.json`);
+    assert.equal(fs.readFileSync(file, 'utf8'), built[mode], `${mode} JSON is stale: run node client/scripts/theme/build-code-themes.mjs`);
+    const json = JSON.parse(built[mode]);
+    const hues = new Set(json.tokenColors.map((t) => t.settings.foreground.toUpperCase()));
+    hues.delete(code.invalid.toUpperCase());
+    assert.ok(hues.size <= 4, `${mode}: ${hues.size} token colours (${[...hues].join(', ')}), at most 4 plus error`);
+  }
+  assert.deepEqual(failures, []);
+});
