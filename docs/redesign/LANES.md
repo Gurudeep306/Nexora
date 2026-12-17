@@ -58,7 +58,7 @@ merges that change, so the other lanes see it.
 | New server routes and tables for Inbox, Saved, reading position, account deletion and admin addresses | **C2** | Uses them. |
 | Social and Messages client code; `components/brand/`; `pages/AuthPage.tsx`; landing; settings; admin pages; `src/routes/social.js`, `src/chat.js`, `src/routes/chat.js`, `src/inbox.js`, `src/routes/saved.js`, `src/routes/reading.js`, `src/routes/me.js`, `src/account-delete.js` | **C2** (client from step 5) | C1 and C3 don't touch them. |
 | GATE: `pages/gate/`, `client/src/gate/` (the exam console included), `src/gate/`, `src/routes/gate*.js`, `content/gate-notes/` screens only (not the notes content pipeline). Profile, milestones, analytics, share card and gamification pages and their server code | **C3** | C1 and C2 don't touch them. GATE *lessons* in the reader stay C1 (phase 7). |
-| Live, lecture, calls, board: `client/src/live/`, `components/live/`, `src/routes/live-rooms.js`, `src/live/`. Video explanations: `client/src/explain/`, `src/routes/explain.js`. Handwriting: `components/hand/`, `pages/hand/`, `src/routes/hand.js`. Guru and voice: `client/src/voice/`, `src/voice/` | **C3** | C1 and C2 don't touch them. C2's open pull request Gurudeep306/Nexora#427 edits `src/routes/live-rooms.js` (missed-call and room-invite notifications): C3 starts on that file only after #427 merges. |
+| Live, lecture, calls, board: `client/src/live/`, `components/live/`, `src/routes/live-rooms.js`, `src/live/`. Video explanations: `client/src/explain/`, `src/routes/explain.js`. Handwriting: `components/hand/`, `pages/hand/`, `src/routes/hand.js`. Guru and voice: `client/src/voice/`, `src/voice/`, `src/routes/voice.js`, the Guru panel's `src/routes/agent.js` | **C3** | C1 and C2 don't touch them. C2's open pull request Gurudeep306/Nexora#427 edits `src/routes/live-rooms.js` (missed-call and room-invite notifications): C3 starts on that file only after #427 merges. |
 | Nexora Engineering (`client/src/engineering/`, `src/routes/engineering.js`, `docs/engineering/`) | its own sessions (P/C phases) | None of C1, C2 or C3 touch it. |
 | `AGENTS.md`, `docs/redesign/*.md` | Both | Edit only your own lines. Before merging, merge `main` in and keep both sides. |
 
@@ -91,9 +91,9 @@ changed only when an item moves between lanes.
 | Phase 10 | C3 | | |
 | Phase 11 | C2 | | |
 | Phase 12a–c | C3 | | |
-| T1, GATE server and logic | C3 | next | |
-| T2, profile and gamification server and logic | C3 | | |
-| T3, Live, video, Guru and voice server and logic | C3 | | |
+| T1, GATE server and logic | C3 | in review: #447, #450, #458 (#438, #442, #445 merged) | |
+| T2, profile and gamification server and logic | C3 | in review: #444, #446 (#441 merged) | |
+| T3, Live, video, Guru and voice server and logic | C3 | in review: #440, #443, #448, #449, #451 | |
 | Phase 12d–f | C2 | | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 

@@ -2357,6 +2357,7 @@ app.get("/api/contests", async (req, res) => {
 });
 
 /* ========== SETTINGS ========== */
+const { withMemberDefaults, normalizeMemberSetting } = require("./member-prefs");
 app.get("/api/settings", async (req, res) => {
   try {
     // Site-wide values (username '') first, then the user's own on top.
@@ -2366,7 +2367,8 @@ app.get("/api/settings", async (req, res) => {
     );
     const settings = {};
     for (const r of rows) settings[r.key] = r.value;
-    res.json({ ok: true, settings });
+    // Member choices with a default (showPoints on, showStreak off): src/member-prefs.js.
+    res.json({ ok: true, settings: me() ? withMemberDefaults(settings) : settings });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -2388,7 +2390,7 @@ app.post("/api/settings", async (req, res) => {
       await run("INSERT OR REPLACE INTO settings(username,key,value) VALUES(?,?,?)", [
         me(),
         key,
-        String(value).slice(0, 4000),
+        String(normalizeMemberSetting(key, value)).slice(0, 4000),
       ]);
     }
     res.json({ ok: true });
@@ -5581,6 +5583,8 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
 // Lane C2 routers:
 // (end of lane C2)
 // Lane C3 routers:
+// Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
+app.use(require("./routes/you").createYouRouter({ all, get, requireAuthenticatedUser }));
 // (end of lane C3)
 // Voice: speech to text through a chain of services (Admin → AI models → Voice recognition).
 app.use(require("./voice/stt").createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }));
