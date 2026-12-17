@@ -226,10 +226,8 @@ function createAuthRouter(deps) {
         if (problem) return res.status(400).json({ ok: false, error: problem });
       }
       if (oauth) {
-        const linked = await get("SELECT username FROM users WHERE auth_provider=? AND provider_id=?", [
-          oauth.provider,
-          String(oauth.providerId),
-        ]);
+        // Its first provider or one connected later (src/identities.js).
+        const linked = await require("../identities").findLinked(oauth.provider, oauth.providerId);
         if (linked) {
           return res.status(409).json({ ok: false, error: `This ${oauth.provider} account is already linked to @${linked.username}` });
         }

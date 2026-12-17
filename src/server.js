@@ -569,10 +569,8 @@ async function finishOAuth(req, res, next, provider) {
     // Started from the desktop app (src/app-handoff.js): the sign-in goes to the
     // app on this computer, not to this browser.
     const handoff = req.session?.appHandoff || null;
-    const linked = await get(
-      "SELECT * FROM users WHERE auth_provider=? AND provider_id=?",
-      [provider, String(o.providerId)],
-    );
+    // The account's first provider, or one connected later (src/identities.js).
+    const linked = await require("./identities").findLinked(provider, o.providerId);
     // Fresh session id once the provider has vouched for this person, so a
     // session id planted beforehand never becomes signed in (fixation).
     await new Promise((resolve, reject) =>
@@ -657,6 +655,41 @@ app.get("/auth/github/callback/link", authLimiter, async (req, res) => {
   }
 });
 
+/* ── Connect Google to a signed-in account (Settings → Account → Connected sign-in) ──
+   Our own small OAuth exchange (src/identities.js), not passport: passport would sign the
+   browser in as the Google account. It comes back to the registered /auth/google/callback with
+   our state, so nothing new is set up in Google's console. */
+const SIGNIN_BACK = (q) => publicRedirect(DEPLOY, `/settings?tab=account&${q}`);
+app.get("/auth/google/link", authLimiter, (req, res) => {
+  if (!me()) return res.redirect(publicRedirect(DEPLOY, "/?auth_error=signin_first"));
+  if (!process.env.GOOGLE_CLIENT_ID || !process.env.GOOGLE_CLIENT_SECRET) return res.redirect(SIGNIN_BACK("link_error=google_not_configured"));
+  const state = crypto.randomBytes(16).toString("hex");
+  req.session.googleLink = { state, user: me(), at: Date.now() };
+  req.session.save(() =>
+    res.redirect(require("./identities").googleAuthorizeUrl({ clientId: process.env.GOOGLE_CLIENT_ID, redirectUri: `${DEPLOY.apiUrl}/auth/google/callback`, state })),
+  );
+});
+async function finishGoogleLink(req, res) {
+  const pending = req.session.googleLink;
+  delete req.session.googleLink;
+  const fresh = pending && Date.now() - pending.at < 10 * 60_000;
+  if (!fresh || !pending.user || pending.user !== me()) return req.session.save(() => res.redirect(SIGNIN_BACK("link_error=expired")));
+  if (req.query.error || typeof req.query.code !== "string") return req.session.save(() => res.redirect(SIGNIN_BACK("link_error=denied")));
+  try {
+    const ids = require("./identities");
+    const g = await ids.googleIdentity({
+      code: req.query.code,
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      redirectUri: `${DEPLOY.apiUrl}/auth/google/callback`,
+    });
+    await ids.link(me(), "google", g.providerId, g.email);
+    req.session.save(() => res.redirect(SIGNIN_BACK("linked=google")));
+  } catch (e) {
+    req.session.save(() => res.redirect(SIGNIN_BACK(`link_error=${encodeURIComponent(String(e.message || "failed").slice(0, 160))}`)));
+  }
+}
+
 app.get("/auth/google", authLimiter, (req, res, next) => {
   if (!process.env.GOOGLE_CLIENT_ID)
     return res.redirect(publicRedirect(DEPLOY, "/?auth_error=google_not_configured"));
@@ -675,6 +708,9 @@ app.get(
   // Without this guard an unconfigured provider throws "Unknown authentication
   // strategy" and the caller gets a raw 500 instead of a readable message.
   (req, res, next) => {
+    // Our state: this is a member connecting Google, not signing in with it.
+    const link = req.session?.googleLink;
+    if (link && typeof req.query.state === "string" && req.query.state === link.state) return finishGoogleLink(req, res).catch(next);
     if (!process.env.GOOGLE_CLIENT_ID) {
       return res.redirect(publicRedirect(DEPLOY, "/?auth_error=google_not_configured"));
     }
@@ -5581,6 +5617,8 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
 // Lane C1 routers:
 // (end of lane C1)
 // Lane C2 routers:
+// Connected sign-in: list and disconnect Google/GitHub (src/routes/identities.js, 06 E3).
+app.use(require("./routes/identities").createIdentitiesRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // (end of lane C2)
 // Lane C3 routers:
 // Milestones and Analytics for the redesigned "You" pages (docs/redesign/04 §4.1–4.2).
