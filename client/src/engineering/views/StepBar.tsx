@@ -29,7 +29,7 @@ export interface StepBarProps {
   quietNext?: boolean
 }
 
-/** One number formatter per language: making one is costly, and the bar draws on every step (RISKS.md R53). */
+/** One number formatter per language: making one is costly, and the bar draws on every step (RISKS.md R54). */
 const FORMATS = new Map<string, Intl.NumberFormat>()
 
 /** "0.5×", "1×", "2×" in the learner's number format. */
