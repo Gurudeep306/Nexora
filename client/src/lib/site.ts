@@ -25,6 +25,8 @@ export interface SiteStatus {
   parts?: BlockedPart[]
   /** `full`: everyone but staff gets the 503 page until `backBy` (an ISO time). */
   maintenance: { message: string; full?: boolean; backBy?: string | null } | null
+  /** The Nexora Ink switch (Admin → Site; docs/redesign/07 §1). Absent on an older server: off. */
+  ink?: 'off' | 'staff' | 'on'
   /** The design style new visitors get until they choose their own. */
   defaultStyle?: string | null
   themeConfig?: {
