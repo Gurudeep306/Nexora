@@ -46,6 +46,8 @@ export default function EditorPreview({ mode, fontSize, tabSize, wrap }: { mode:
     // The scroll area is reachable by keyboard (axe scrollable-region-focusable).
     view.scrollDOM.tabIndex = 0
     view.scrollDOM.setAttribute('aria-label', 'Code preview')
+    // The code font can arrive after the first measure; measure again so line numbers stay beside their lines.
+    document.fonts?.ready.then(() => view.requestMeasure())
     return () => view.destroy()
   }, [mode, fontSize, tabSize, wrap])
   return <div ref={host} className="st-code-preview" />

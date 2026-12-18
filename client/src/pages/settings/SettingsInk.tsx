@@ -376,7 +376,8 @@ export default function SettingsInk({ page: fixed }: { page?: SettingsPageId } =
   const page = raw && PAGE_IDS.has(raw) ? (raw as SettingsPageId) : null
   useRowFocus(page)
   useEffect(() => {
-    if (page)
+    // Danger zone is never reopened by itself: a bare /settings (or a redirect to it) opens a safe page.
+    if (page && page !== 'danger')
       try {
         localStorage.setItem(LAST_KEY, page)
       } catch {
@@ -398,7 +399,7 @@ export default function SettingsInk({ page: fixed }: { page?: SettingsPageId } =
     } catch {
       /* storage blocked */
     }
-    return <Navigate to={`/settings/${last && PAGE_IDS.has(last) ? last : 'profile'}`} replace />
+    return <Navigate to={`/settings/${last && last !== 'danger' && PAGE_IDS.has(last) ? last : 'profile'}`} replace />
   }
 
   const def = page ? SETTINGS_PAGES.find((p) => p.id === page)! : null
