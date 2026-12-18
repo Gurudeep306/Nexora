@@ -270,26 +270,10 @@
   "icons": 1,
   "radius": 2
  },
- "client/src/components/layout/CommandPalette.tsx": {
-  "blur": 2,
-  "icons": 1
- },
- "client/src/components/layout/Deck.tsx": {
-  "icons": 1,
-  "radius": 2
- },
  "client/src/components/layout/DockEditor.tsx": {
   "icons": 1,
   "radius": 5,
   "raw-colour": 1
- },
- "client/src/components/layout/Notifications.tsx": {
-  "icons": 1,
-  "radius": 7
- },
- "client/src/components/layout/Topbar.tsx": {
-  "effects": 2,
-  "icons": 1
  },
  "client/src/components/learn/PathJourney.tsx": {
   "caps": 1,
@@ -330,11 +314,6 @@
   "icons": 1,
   "radius": 1
  },
- "client/src/components/look/LookPopover.tsx": {
-  "glow": 1,
-  "icons": 1,
-  "radius": 1
- },
  "client/src/components/look/MakeItYours.tsx": {
   "icons": 1
  },
@@ -352,10 +331,6 @@
   "gradient": 1,
   "icons": 1,
   "radius": 2
- },
- "client/src/components/look/look-popover.css": {
-  "gradient": 1,
-  "radius": 3
  },
  "client/src/components/look/make-it-yours.css": {
   "gradient": 1,
@@ -703,9 +678,6 @@
  },
  "client/src/components/social/chat/page.css": {
   "texture": 10
- },
- "client/src/components/social/feed/BellActivity.tsx": {
-  "radius": 1
  },
  "client/src/components/social/feed/CodeBlock.tsx": {
   "icons": 1,

@@ -553,8 +553,11 @@ test('client: /admin is gated before its chunk loads, and admin UI is staff-only
   const routes = read('routes.ts');
   const common = routes.match(/COMMON_ROUTES = \[([^\]]*)\]/)[1];
   assert.doesNotMatch(common, /admin/);
-  // Menu / palette entries require staff (and disappear in "view as member").
-  assert.match(read('components/layout/UserMenu.tsx'), /isStaff &&/);
+  // Menu / palette entries require staff (and disappear in "view as member"). Ink is the only
+  // look (13b): the You sheet's Admin row, and the palette's staff places.
+  assert.match(read('components/shell/YouSheet.tsx'), /isStaff && <Row to="\/admin"/);
+  assert.match(read('components/shell/palette/Palette.tsx'), /staffItems\(isStaff, previewAsMember/);
+  assert.match(read('components/shell/palette/Palette.tsx'), /p\.staffOnly && !isStaff/);
   // Search (top bar and palette) builds its page list in one place.
   const sources = read('components/layout/searchSources.ts');
   assert.match(sources, /isStaff \? \[\{ \.\.\.ADMIN_ITEM/);
@@ -563,9 +566,8 @@ test('client: /admin is gated before its chunk loads, and admin UI is staff-only
   assert.match(sources, /pathOn\(i\.to\)/);
   assert.match(read('context/SiteContext.tsx'), /pathOn: \(path\) => \{[\s\S]*featureForPath\(path[\s\S]*blockedFor\(path\)/);
   // Hive runs as its own app now: no menu item, search entry, Dock item or route here.
-  for (const file of ['components/layout/searchSources.ts', 'components/layout/UserMenu.tsx', 'components/layout/Deck.tsx', 'components/layout/dockStore.ts', 'components/admin/AdminRoute.tsx', 'App.tsx', 'routes.ts', 'config/nav.ts', 'context/SiteContext.tsx']) {
+  for (const file of ['components/layout/searchSources.ts', 'components/shell/YouSheet.tsx', 'components/shell/nav.ts', 'components/shell/palette/Palette.tsx', 'components/layout/dockStore.ts', 'components/admin/AdminRoute.tsx', 'App.tsx', 'routes.ts', 'config/nav.ts', 'context/SiteContext.tsx']) {
     assert.doesNotMatch(read(file), /mayHive|HIVE_ITEM|hiveOnly|HiveRoute|['"]\/hive/, `${file} still points at Hive`);
   }
-  assert.match(read('components/layout/CommandPalette.tsx'), /usePageEntries\(\)/);
   assert.match(read('context/SiteContext.tsx'), /isStaff: !preview/);
 });
