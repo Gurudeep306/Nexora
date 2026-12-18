@@ -998,28 +998,6 @@
   align-items: center;
   gap: 0.75rem;
 }
-.nr-toc-meter {
-  position: relative;
-  display: block;
-  width: 3px;
-  height: 9rem;
-  border-radius: 2px;
-  background: var(--color-border);
-  overflow: hidden;
-}
-.nr-toc-meter > span {
-  position: absolute;
-  inset: 0;
-  background: var(--read-accent, var(--color-accent-brand));
-  transform-origin: top center;
-  transition: transform 200ms linear;
-}
-.nr-toc-meter-no {
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-  font-size: 11px;
-  color: var(--color-text-muted);
-}
 .nr-toc.is-folded {
   align-items: center;
 }

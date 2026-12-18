@@ -151,7 +151,6 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 /* player chrome */
 .viz-player { border-radius: var(--kit-card-radius, 12px); }
 .viz-head { background: transparent; }
-.viz-badge { background: color-mix(in oklab, var(--color-accent-brand) 16%, transparent); color: var(--color-accent-brand); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-brand) 30%, transparent); }
 .viz-stage {
   background-color: color-mix(in oklab, var(--color-background) 55%, transparent);
   background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-text-muted) 22%, transparent) 1px, transparent 0);
