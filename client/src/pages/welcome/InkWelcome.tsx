@@ -23,6 +23,9 @@ import { Skeleton } from '@/components/sc/skeleton'
 import { FOCUS_CHOICES, PHOTO_MAX_BYTES, fitPhoto, gateYears, isFocus, nameProblem, startFor, stepFrom, type CourseTree, type Focus } from './welcomeData'
 import './welcome.css'
 
+/** Each reason's area colour (styles/ink-premium.css hues): GATE amber, placements jade, CS blue, teaching ruby. */
+const CHOICE_AREA: Record<string, string> = { 'gate-cse': 'gate', 'gate-da': 'gate', dsa: 'practice', cs: 'learn', teach: 'live' }
+
 const PENDING_KEY = 'nx.welcome.pending'
 
 /** Saves settings now, or keeps them on this device and sends them when the connection is back. */
@@ -240,7 +243,7 @@ function StepGoal(p: {
       <p className="wlk-lead">We'll order your home around it. You can change it later in Settings.</p>
       <RadioGroup className="wlk-choices" aria-label="What are you here for?" value={p.focus ?? ''} onValueChange={(v) => isFocus(v) && p.setFocus(v)}>
         {FOCUS_CHOICES.map((c) => (
-          <RadioChoice key={c.id} value={c.id} label={c.title} description={c.hint} className="wlk-choice" />
+          <RadioChoice key={c.id} value={c.id} label={c.title} description={c.hint} className={`wlk-choice wlk-c-${CHOICE_AREA[c.id] ?? 'home'}`} />
         ))}
       </RadioGroup>
       {gate && (
