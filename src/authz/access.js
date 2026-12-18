@@ -67,7 +67,9 @@ const isLiveDevice = (p) => /^\/api\/live\/device\/[A-Za-z0-9_-]{20,64}$/.test(c
 const isExplainDevice = (p) => /^\/api\/explain\/device\/[A-Za-z0-9_-]{20,64}(\/videos(\/[A-Za-z0-9_-]{16,32}\/(data|finish))?)?$/.test(canon(p));
 // Checking a password reset link (src/routes/auth.js): the token is the key.
 const isResetCheck = (p) => /^\/api\/user\/reset\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
-const isPublicApi = (p) => isResetCheck(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
+// Confirming a new email from the link in the email (src/email-change.js): the token is the key.
+const isEmailConfirm = (p) => /^\/api\/user\/email\/confirm\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
+const isPublicApi = (p) => isResetCheck(p) || isEmailConfirm(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
 // The Engineering pages a visitor may try without an account: the hub, the labs and
 // the first lessons (BLUEPRINT.md §6 decision 7). Kept identical to the client's list in
 // client/src/pages/engineering/guest.ts (tests/engineering-guest.test.js).
