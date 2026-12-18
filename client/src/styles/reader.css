@@ -1131,30 +1131,6 @@
   font-size: 14px;
   color: var(--color-text-secondary);
 }
-/* AI course pages: numbered topics with what each needs. */
-.ai-topics {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--color-border);
-}
-.ai-topic {
-  display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr);
-  gap: 0.75rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--color-border);
-  scroll-margin-top: 6rem;
-}
-.ai-topic:target {
-  background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
-}
-.ai-topic-n {
-  padding-top: 0.15rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 12px;
-  color: var(--color-text-muted);
-}
 /* A Python example: code, step-through, output (AI courses). */
 .py-block {
   border: 1px solid transparent;
