@@ -1027,7 +1027,7 @@
   "dashed": 6,
   "gradient": 1,
   "radius": 4,
-  "texture": 165
+  "texture": 155
  },
  "client/src/gate/notes/prefs.ts": {
   "fonts": 5
@@ -1091,33 +1091,19 @@
   "texture": 35
  },
  "client/src/learn/ui/Blocks.tsx": {
-  "icons": 1,
-  "radius": 1
+  "icons": 1
  },
  "client/src/learn/ui/CodeTabs.tsx": {
   "icons": 1
  },
- "client/src/learn/ui/LabBlock.tsx": {
-  "dashed": 1,
-  "icons": 1,
-  "radius": 1
- },
  "client/src/learn/ui/PlLangPicker.tsx": {
   "icons": 1
- },
- "client/src/learn/ui/PracticePage.tsx": {
-  "icons": 1,
-  "radius": 1
  },
  "client/src/learn/ui/PythonBlock.tsx": {
   "icons": 1
  },
  "client/src/learn/ui/QuestionCard.tsx": {
   "icons": 1
- },
- "client/src/learn/ui/TopicPage.tsx": {
-  "icons": 1,
-  "radius": 3
  },
  "client/src/live/live.css": {
   "caps": 2,
@@ -1343,9 +1329,6 @@
  },
  "client/src/pages/gate/gate-lessons.css": {
   "radius": 4
- },
- "client/src/pages/gate/notes/NotesLessonPage.tsx": {
-  "icons": 1
  },
  "client/src/pages/hand/hand.css": {
   "dashed": 2,
