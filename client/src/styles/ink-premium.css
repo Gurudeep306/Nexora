@@ -175,9 +175,69 @@
 }
 :root[data-ui='ink'][data-reduce-motion='on'] :is(a, button).pm-card { transition: none; }
 
-/* 6. The sidebar: each area's icon in its colour; the current item is tinted with it (Notion and
-   Linear colour their section icons; Raycast keeps the rest of the chrome neutral). */
-:root[data-ui='ink'] .sb-item[data-kind='area'] .nx-icon { color: var(--area-text); }
-:root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) { background-color: var(--area-tint); }
-:root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) .sb-label { font-weight: var(--w-label); }
-:root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) .sb-label::before { background-color: var(--area-solid); }
+/* 6. The sidebar (research note docs/redesign/polish/research/sidebar.md). Areas, places and staff
+   rows carry their glyph on a small tile in the area's colour (Notion's and Arc's coloured icons;
+   Raycast keeps the rest neutral); the current row takes its area's tint and its tile rises onto a
+   card, with the pen line at the edge (styles/ink-shell.css). The study card sits on top. */
+:root[data-ui='ink'] .sb-item:is([data-kind='area'], [data-kind='place'], [data-kind='staff']) { gap: 10px; block-size: 36px; padding-inline: 6px var(--s2); }
+:root[data-ui='ink'] .sb-item[data-kind='staff'][data-dense] { block-size: 32px; }
+:root[data-ui='ink'] .sb[data-mode='rail'] .sb-item:is([data-kind='area'], [data-kind='place'], [data-kind='staff']) { inline-size: 40px; block-size: 40px; padding: 0; }
+:root[data-ui='ink'] .sb-tile {
+  display: inline-grid; place-items: center; flex: none; inline-size: 24px; block-size: 24px; border-radius: 7px;
+  background-color: var(--area-tint); color: var(--area-text);
+  transition: background-color var(--d-hover) var(--ease-hover), box-shadow var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .sb-item[data-dense] .sb-tile { inline-size: 22px; block-size: 22px; border-radius: 6px; }
+:root[data-ui='ink'] .sb-tile .nx-icon { color: inherit; }
+:root[data-ui='ink'] .sb-item:is([aria-current='page'], [data-owner]) { background-color: var(--area-tint); color: var(--text); }
+:root[data-ui='ink'] .sb-item:is([aria-current='page'], [data-owner]) .sb-label { font-weight: var(--w-label); }
+:root[data-ui='ink'] .sb-item:is([aria-current='page'], [data-owner]) .sb-tile { background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'][data-mode='light'] .sb-item:is([aria-current='page'], [data-owner]) .sb-tile { background-color: #fff; }
+:root[data-ui='ink'] .sb-item[data-kind='pin'] .nx-icon,
+:root[data-ui='ink'] .sb-item[data-kind='recent'] .nx-icon { color: var(--area-text); }
+:root[data-ui='ink'] .sb-count {
+  min-inline-size: 20px; block-size: 20px; padding-inline: 6px; border-radius: var(--r-full);
+  background-color: var(--area-tint); color: var(--area-text); text-align: center; line-height: 20px;
+}
+:root[data-ui='ink'] .sb-group-label { padding-inline-start: 10px; }
+:root[data-ui='ink'] .sb-hint { display: flex; align-items: flex-start; gap: var(--s2); margin: var(--s1) var(--s1) 0; padding: var(--s2); border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text-2); }
+:root[data-ui='ink'][data-mode='light'] .sb-hint { background-color: var(--surface-1); }
+:root[data-ui='ink'] .sb-hint .nx-icon { flex: none; margin-block-start: 1px; color: var(--hue-pink-11); }
+
+/* The study card: streak, level and Continue (components/shell/SidebarToday.tsx). */
+:root[data-ui='ink'] .sb-today {
+  display: grid; gap: var(--s3); margin: var(--s1) 0 var(--s4); padding: var(--s3);
+  border-radius: var(--r-md); background-color: var(--surface-2); box-shadow: var(--shadow-1); color: var(--text);
+}
+:root[data-ui='ink'][data-mode='light'] .sb-today { background-color: var(--surface-1); }
+:root[data-ui='ink'] .sb-today-top { display: flex; align-items: center; gap: 10px; min-inline-size: 0; }
+:root[data-ui='ink'] .sb-today-flame {
+  display: inline-grid; place-items: center; flex: none; inline-size: 32px; block-size: 32px; border-radius: var(--r-sm);
+  background-color: var(--surface-3, var(--surface-2)); color: var(--text-3);
+}
+:root[data-ui='ink'] .sb-today-flame[data-on] { background-color: var(--hue-orange-3); color: var(--hue-orange-11); }
+:root[data-ui='ink'] .sb-today-text,
+:root[data-ui='ink'] .sb-today-go-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .sb-today-big { font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .sb-today-small { overflow: hidden; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .sb-today-level { display: grid; gap: 6px; }
+:root[data-ui='ink'] .sb-today-level-line { display: flex; justify-content: space-between; gap: var(--s2); color: var(--text-2); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .sb-today-xp { color: var(--text-3); font-weight: var(--w-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:root[data-ui='ink'] .sb-today-bar { display: block; overflow: hidden; block-size: 6px; border-radius: var(--r-full); background-color: var(--surface-3, var(--hover)); }
+:root[data-ui='ink'] .sb-today-fill { display: block; block-size: 100%; min-inline-size: 6px; border-radius: inherit; background-color: var(--hue-orange-9); transition: inline-size 600ms var(--ease-enter); }
+:root[data-ui='ink'] .sb-today-go {
+  display: flex; align-items: center; gap: 10px; min-inline-size: 0; margin: 0 calc(-1 * var(--s1)) calc(-1 * var(--s1)); padding: 6px;
+  border-radius: var(--r-sm); background-color: var(--area-tint); color: var(--text); text-decoration: none;
+  transition: background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .sb-today-go .sb-tile { inline-size: 28px; block-size: 28px; background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'][data-mode='light'] .sb-today-go .sb-tile { background-color: #fff; }
+:root[data-ui='ink'] .sb-today-go-title { overflow: hidden; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .sb-today-arrow { flex: none; margin-inline-start: auto; color: var(--area-text); transition: transform var(--d-hover) var(--ease-hover); }
+:root[data-ui='ink'] .sb-today-go:hover .sb-today-arrow { transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .sb-today-fill { transition: none; }
+  :root[data-ui='ink'] .sb-today-go:hover .sb-today-arrow { transform: none; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] .sb-today-fill { transition: none; }
+:root[data-ui='ink'][data-reduce-motion='on'] .sb-today-go:hover .sb-today-arrow { transform: none; }

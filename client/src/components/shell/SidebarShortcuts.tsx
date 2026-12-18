@@ -7,7 +7,7 @@
 */
 import { useLocation } from 'react-router-dom'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/sc/collapsible'
-import { ChevronDown } from '@/components/icon/lucide'
+import { ChevronDown, Pin } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { useAuth } from '@/context/AuthContext'
 import { useSite } from '@/context/SiteContext'
@@ -18,16 +18,16 @@ import { SidebarItem } from './SidebarItem'
 const RECENT_SHOWN = 3
 const RAIL_PINS = 5
 
-function split(to: string): [string, string] {
+export function split(to: string): [string, string] {
   const i = to.indexOf('?')
   return i < 0 ? [to, ''] : [to.slice(0, i), to.slice(i)]
 }
 
 /** An address the breadcrumb model does not know (a mistyped or retired page) is never offered again. */
-const NOT_FOUND = 'Page not found'
+export const NOT_FOUND = 'Page not found'
 
 /** The page's own name from the breadcrumb model, for a recent address. */
-function titleOf(to: string): string {
+export function titleOf(to: string): string {
   const [p, q] = split(to)
   const trail = crumbs(p, q)
   return trail[trail.length - 1]?.label ?? to
@@ -92,7 +92,10 @@ export function SidebarShortcuts({ rail, onNavigate }: { rail: boolean; onNaviga
       </div>
       <CollapsibleContent>
         {!pins.length && !recents.length ? (
-          <p className="sb-hint">Pin pages here with ⌘K → Pin this page.</p>
+          <p className="sb-hint">
+            <Icon icon={Pin} size={16} />
+            <span>Pin any page here: ⌘K → Pin this page.</span>
+          </p>
         ) : (
           <ul className="sb-list" aria-label="Shortcuts">
             {pins.map((p, i) => {

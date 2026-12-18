@@ -178,31 +178,32 @@
 }
 :root[data-ui='ink'] .sb-item:is(:hover, [aria-current='page']) [data-slot='sb-monogram'] { background-color: var(--surface-3); }
 
-/* The here line: the pen line under the current label, ending in the stop (D1, D16). */
-:root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label { overflow: visible; }
-:root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label::after {
-  content: ''; position: absolute; inset-inline: 0 8px; inset-block-end: -3px;
-  block-size: var(--ink-line); border-radius: 1px; background-color: var(--text);
+/* The pen line: the current item is marked by a stroke drawn down the sidebar's left edge in the
+   area's colour, ending in the vermilion stop, the way the mark is written (D1, D16; research note
+   docs/redesign/polish/research/sidebar.md). It is drawn again on every move, top to bottom. */
+:root[data-ui='ink'] .sb-item[aria-current='page'] { position: relative; }
+:root[data-ui='ink'] .sb-item[aria-current='page']::before {
+  content: ''; position: absolute; inset-block: 7px; inset-inline-start: calc(-1 * var(--s2));
+  inline-size: 3px; border-start-end-radius: 2px; border-end-end-radius: 2px;
+  background-color: var(--area-solid, var(--text)); transform-origin: top;
+  animation: sb-pen 240ms var(--ease-enter) backwards;
 }
-:root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label::before {
-  content: ''; position: absolute; inset-inline-end: 0; inset-block-end: calc(-3px - 2.25px);
+:root[data-ui='ink'] .sb-item[aria-current='page']::after {
+  content: ''; position: absolute; inset-block-end: calc(7px - var(--stop-size) - 1.5px); inset-inline-start: calc(-1 * var(--s2) - 0.75px);
   inline-size: var(--stop-size); block-size: var(--stop-size); border-radius: var(--r-full); background-color: var(--stop); /* the stop (D1) */
+  animation: sb-stop 160ms var(--ease-enter) 200ms backwards;
 }
-/* In the rail the here line sits under the icon, 16px wide. */
-:root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page'] { position: relative; }
-:root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page']::after {
-  content: ''; position: absolute; inset-block-end: 4px; inset-inline-start: calc(50% - 10px);
-  inline-size: 12px; block-size: var(--ink-line); border-radius: 1px; background-color: var(--text);
+@keyframes sb-pen { from { transform: scaleY(0); } }
+@keyframes sb-stop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .sb-item[aria-current='page']::before,
+  :root[data-ui='ink'] .sb-item[aria-current='page']::after { animation: none; }
 }
-:root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page']::before {
-  content: ''; position: absolute; inset-block-end: calc(4px - 2.25px); inset-inline-start: calc(50% + 4px);
-  inline-size: var(--stop-size); block-size: var(--stop-size); border-radius: var(--r-full); background-color: var(--stop); /* the stop (D1) */
-}
+:root[data-ui='ink']:is([data-reduce-motion='on'], [data-shell-instant]) .sb-item[aria-current='page']::before,
+:root[data-ui='ink']:is([data-reduce-motion='on'], [data-shell-instant]) .sb-item[aria-current='page']::after { animation: none; }
 @media (forced-colors: active) {
-  :root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label::after,
-  :root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page']::after { background-color: CanvasText; }
-  :root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label::before,
-  :root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page']::before { background-color: Highlight; }
+  :root[data-ui='ink'] .sb-item[aria-current='page']::before { background-color: CanvasText; }
+  :root[data-ui='ink'] .sb-item[aria-current='page']::after { background-color: Highlight; }
 }
 
 /* Hover on a pin shows Unpin where the count would be. */

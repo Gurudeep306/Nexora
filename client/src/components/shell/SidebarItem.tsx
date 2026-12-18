@@ -1,8 +1,10 @@
 /*
   One sidebar row (docs/redesign/02-shell.md §3): a real link (⌘-click and
-  middle-click open new tabs), a Nexora Line icon, the label, and on the right
-  a count, an unread dot or the hover "Unpin" button. The current item gets
-  the surface-2 fill, the filled icon and the here line with the stop.
+  middle-click open new tabs), a Nexora Line icon (on an area-coloured tile for
+  areas, places and staff rows), the label, and on the right a count, an
+  unread dot or the hover "Unpin" button. The current item gets its area's
+  tint, the filled icon and the pen line: a stroke drawn down the left edge
+  that ends in the vermilion stop (the mark's own full stop).
   In the rail it is a 40×32 icon button with its label and `g` key in a
   tooltip. Right-click opens the item's menu: open in a new tab, copy link,
   pin or unpin, and for areas "Go to … (g x)".
@@ -55,8 +57,16 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
   const navigate = useNavigate()
   const pins = account.pins
   const pinned = pins.some((p) => p.to === to)
+  // Areas, places and staff rows carry their glyph on a small tile in the area's colour (styles/ink-premium.css §6).
+  const tiled = kind === 'area' || kind === 'place' || kind === 'staff'
   const glyph = icon ? (
-    <Icon line={icon} current={current} size={16} />
+    tiled ? (
+      <span className="sb-tile" aria-hidden="true">
+        <Icon line={icon} current={current} size={16} />
+      </span>
+    ) : (
+      <Icon line={icon} current={current} size={16} />
+    )
   ) : (
     <span data-slot="sb-monogram" aria-hidden="true">
       {monogram}
