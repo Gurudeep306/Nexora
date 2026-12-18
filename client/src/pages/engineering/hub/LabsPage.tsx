@@ -8,18 +8,23 @@
 import { Link } from 'react-router-dom'
 import { CircleDashed, Network, ShoppingCart } from 'lucide-react'
 import { BackButton } from '@/components/ui'
+import { useInk } from '@/lib/ink'
 import { engineeringHref } from '../href'
 import { DnsLookup } from './LivePanel'
 import { useCourse } from './useCourse'
 import '../ep.css'
 
 export default function LabsPage() {
+  // Under Nexora Ink the breadcrumb and the phone top bar go back; no in-page Back.
+  const ink = useInk()
   const { t } = useCourse()
   return (
     <div className="ep mx-auto w-full max-w-4xl px-4 pt-6">
-      <div>
-        <BackButton />
-      </div>
+      {!ink && (
+        <div>
+          <BackButton />
+        </div>
+      )}
       <header className="grid gap-2">
         <p className="ep-kicker">{t('eng.ui.home.title')}</p>
         <h1 className="ep-title">{t('eng.ui.hub.labs')}</h1>
