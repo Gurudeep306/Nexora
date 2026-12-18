@@ -17,6 +17,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useDefaultLayout, usePanelRef } from 'react-resizable-panels'
 import { Icon } from '@/components/icon/Icon'
+import { SolveTimer } from './SolveTimer'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, LayoutPanelLeft, Maximize2, Minimize2, MoreHorizontal, Play, X } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/sc/resizable'
@@ -158,6 +159,7 @@ function Strip(p: SolveInkProps & { phone: boolean; preset: Preset; onPreset: (v
         {p.meta && <span className="sv-meta">{p.meta}</span>}
       </div>
       <div className="sv-strip-actions">
+        {!p.phone && <SolveTimer id={location.pathname} />}
         <span className="sv-lang">{p.language}</span>
         {!p.phone && (
           <>

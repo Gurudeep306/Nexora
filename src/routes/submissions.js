@@ -2,7 +2,7 @@
 // (docs/redesign/04-practice-gate.md §2.4).
 //
 //   GET /api/submissions?verdict=&lang=&source=&from=&to=&q=&offset=&limit=
-//       → { items, total, summary: { count, acceptedShare, topLanguage }, facets }
+//       → { items, total, summary: { count, acceptedShare, topLanguage, verdicts, last14 }, facets }
 //   GET /api/submissions/export.csv        your runs as CSV (formulas defused)
 //   GET /api/submissions/:id               one run; another member's code only
 //                                          once you have solved that problem
@@ -138,7 +138,7 @@ function createSubmissionsRouter() {
       const { where, args } = buildFilter(u, req.query);
       const limit = Math.min(MAX_LIMIT, Math.max(1, Number(req.query.limit) || 50));
       const offset = Math.max(0, Number(req.query.offset) || 0);
-      const [items, count, langs, facetLangs, facetSources] = await Promise.all([
+      const [items, count, langs, facetLangs, facetSources, verdicts, days] = await Promise.all([
         all(
           `SELECT s.id, s.problem_rowid, s.verdict, s.language, s.exec_time_ms, s.memory_kb, s.submitted_at, s.test_results,
                   p.title, p.platform, p.problem_id
@@ -152,13 +152,30 @@ function createSubmissionsRouter() {
           "SELECT p.platform, COUNT(*) AS n FROM submissions s JOIN problems p ON p.id = s.problem_rowid WHERE s.username = ? AND p.platform IS NOT NULL GROUP BY p.platform ORDER BY n DESC LIMIT 20",
           [u],
         ),
+        // At a glance (lane P-B): verdicts of the runs shown, and every run of the last 14 days.
+        all(`SELECT s.verdict, COUNT(*) AS n ${FROM} WHERE ${where} GROUP BY s.verdict ORDER BY n DESC`, args),
+        all("SELECT substr(submitted_at, 1, 10) AS d, COUNT(*) AS n FROM submissions WHERE username = ? AND submitted_at >= ? GROUP BY d", [
+          u,
+          new Date(Date.now() - 13 * 86400000).toISOString().slice(0, 10),
+        ]),
       ]);
       const total = count?.n || 0;
+      const byDay = new Map(days.map((r) => [r.d, r.n]));
+      const last14 = Array.from({ length: 14 }, (_, i) => {
+        const d = new Date(Date.now() - (13 - i) * 86400000).toISOString().slice(0, 10);
+        return { day: d, runs: byDay.get(d) || 0 };
+      });
       res.json({
         ok: true,
         items: items.map(row),
         total,
-        summary: { count: total, acceptedShare: total ? (count.ac || 0) / total : 0, topLanguage: langs[0]?.language || null },
+        summary: {
+          count: total,
+          acceptedShare: total ? (count.ac || 0) / total : 0,
+          topLanguage: langs[0]?.language || null,
+          verdicts: verdicts.map((r) => ({ verdict: r.verdict, count: r.n })),
+          last14,
+        },
         facets: { languages: facetLangs.map((r) => ({ value: r.language, count: r.n })), sources: facetSources.map((r) => ({ value: r.platform, count: r.n })) },
       });
     } catch (e) {
