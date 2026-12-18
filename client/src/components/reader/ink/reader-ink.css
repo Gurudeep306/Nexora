@@ -200,6 +200,9 @@
 /* KaTeX (§E8): quiet inline, displays scroll sideways and never vertically. */
 :root[data-ui='ink'] .rf-prose .katex { font-size: 1.1em; color: var(--text); }
 :root[data-ui='ink'] .rf-prose .katex-display { font-size: 1.1em; overflow: auto hidden; padding-block: var(--s2); margin-block: 0 var(--s5); }
+:root[data-ui='ink'] .rf-prose .nm-display { overflow: auto hidden; }
+:root[data-ui='ink'] .rf-prose .nm-display > .katex-display { overflow: visible; }
+:root[data-ui='ink'] .rf-prose .nm-display:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); }
 :root[data-ui='ink'] .rf-prose .katex-display > .katex { font-size: 1.1em; }
 
 /* Callouts (§E7): every older kind reads as one of Note, Pitfall, Go deeper, Example. */
