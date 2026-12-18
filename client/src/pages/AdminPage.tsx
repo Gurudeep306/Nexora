@@ -21,6 +21,7 @@ import { AuditSection } from '@/components/admin/AuditSection'
 import { AuditInk } from '@/components/admin/console/ink/AuditInk'
 import { SourcesSection } from '@/components/admin/SourcesSection'
 import { AuthoredSection } from '@/components/admin/AuthoredSection'
+import { AuthoredInk } from '@/components/admin/console/ink/AuthoredInk'
 import { AiSection } from '@/components/admin/AiSection'
 import { LiveSection } from '@/components/admin/LiveSection'
 import { VoiceSttSection } from '@/components/admin/VoiceSttSection'
@@ -190,7 +191,7 @@ export default function AdminPage() {
       {current?.id === 'live' && <LiveSection />}
       {current?.id === 'runners' && (ink ? <RunnersInk /> : <RunnersSection />)}
       {current?.id === 'sources' && <SourcesSection />}
-      {current?.id === 'authored' && <AuthoredSection />}
+      {current?.id === 'authored' && (ink ? <AuthoredInk /> : <AuthoredSection />)}
       {current?.id === 'announcements' && (ink ? <AnnouncementsInk me={me} /> : <AnnouncementsPanel me={me} />)}
       {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && (ink ? <SystemInk me={me} /> : <SystemSection me={me} />)}
