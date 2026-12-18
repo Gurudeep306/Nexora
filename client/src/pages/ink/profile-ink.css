@@ -1,57 +1,169 @@
-/* The Profile under Nexora Ink (04 §4.3): no card around the header, a monogram or photo, a flat Record panel. */
-:root[data-ui='ink'] .pfi-head { display: flex; align-items: flex-start; gap: var(--s5); }
-:root[data-ui='ink'] .pfi-head-text { flex: 1; min-inline-size: 0; }
-:root[data-ui='ink'] .pfi-head-text .ph { margin-block-start: var(--s2); }
-:root[data-ui='ink'] .pfi-avatar {
-  flex: none; display: grid; place-items: center; inline-size: 80px; block-size: 80px; margin-block-start: var(--s5);
-  border-radius: var(--r-full); overflow: hidden; background-color: var(--surface-2); color: var(--text-2);
-  font: var(--w-label) 1.5rem / 1 var(--font-ui);
+/* The profile (lane P-B; research: docs/redesign/polish/research/profile.md).
+   Cover band, the avatar in its level ring overlapping it, key numbers,
+   then a 12-column grid of solid cards (one column below 1024 px). */
+:root[data-ui='ink'] .pfx { max-inline-size: 1280px; }
+:root[data-ui='ink'] .pfx-pad { padding: var(--s5); }
+
+/* Hero */
+:root[data-ui='ink'] .pfx-hero { margin-block-end: var(--s6); }
+:root[data-ui='ink'] .pfx-cover { display: block; block-size: 176px; border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .pfx-cover[data-kind='plain'] { background-color: color-mix(in oklab, var(--link) 10%, var(--surface-2)); }
+:root[data-ui='ink'] .pfx-id { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s3) var(--s5); padding-inline: var(--s5); position: relative; }
+:root[data-ui='ink'] .pfx-id > .pfx-ring { margin-block-start: -56px; }
+:root[data-ui='ink'] .pfx-id-text { flex: 1 1 340px; min-inline-size: 0; padding-block-start: var(--s3); }
+:root[data-ui='ink'] .pfx-name { margin: 0; color: var(--text); font: var(--w-title) var(--t-h2) / var(--lh-h2) var(--font-display); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .pfx-handle { margin: 2px 0 0; color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-level { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: var(--s2) 0 0; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-level .pfi-link, :root[data-ui='ink'] .pfx-level button { font-weight: var(--w-ui); }
+:root[data-ui='ink'] .pfx-level-chip { display: inline-flex; align-items: center; block-size: 24px; padding-inline: var(--s2); border-radius: var(--r-full); background-color: color-mix(in oklab, var(--link) 14%, var(--surface-1)); color: var(--link); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .pfx-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; margin-inline-start: auto; gap: var(--s2); padding-block-start: var(--s3); }
+:root[data-ui='ink'] .pfx-bio { margin: var(--s4) 0 0; padding-inline: var(--s5); max-inline-size: 70ch; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui); white-space: pre-line; }
+:root[data-ui='ink'] .pfx-facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s3) 0 0; padding: 0 var(--s5); list-style: none; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-facts li { display: inline-flex; align-items: center; gap: var(--s1); min-block-size: 24px; }
+:root[data-ui='ink'] .pfx-facts strong { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .pfx-tabs { margin-block-start: var(--s5); }
+:root[data-ui='ink'] .pfx-said { margin: var(--s3) 0 0; padding-inline: var(--s5); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Level ring (after Magic UI's circular progress, MIT). */
+:root[data-ui='ink'] .pfx-ring { position: relative; flex: none; display: grid; place-items: center; border-radius: var(--r-full); background-color: var(--bg); }
+:root[data-ui='ink'] .pfx-ring-svg { position: absolute; inset: 0; }
+:root[data-ui='ink'] .pfx-ring-track { stroke: var(--surface-2); }
+:root[data-ui='ink'] .pfx-ring-fill { stroke: var(--link); transition: stroke-dashoffset 600ms cubic-bezier(.2, 0, 0, 1); }
+:root[data-ui='ink'] .pfx-ring-inner { display: grid; place-items: center; inline-size: calc(100% - 16px); block-size: calc(100% - 16px); }
+:root[data-ui='ink'] .pfx-avatar {
+  display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: var(--r-full); overflow: hidden;
+  background-color: var(--surface-2); color: var(--text-2); font: var(--w-title) 2rem / 1 var(--font-ui);
 }
-:root[data-ui='ink'] .pfi-avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-@media (max-width: 767.98px) { :root[data-ui='ink'] .pfi-avatar { inline-size: 64px; block-size: 64px; font-size: 1.25rem; } }
-:root[data-ui='ink'] .pfi-actions { display: inline-flex; gap: var(--s2); }
-:root[data-ui='ink'] .pfi-bio { margin: 0 0 var(--s2); max-inline-size: 60ch; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); text-wrap: balance; }
-:root[data-ui='ink'] .pfi-facts { margin: 0 0 var(--s5); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] .pfi-h { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] .pfi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .pfx-ring-fill { transition: none; } }
+
+/* Cards and grid */
+:root[data-ui='ink'] .pfx-card { padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); min-inline-size: 0; }
+:root[data-ui='ink'] .pfx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+:root[data-ui='ink'] .pfx-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-content: start; }
+@media (min-width: 1024px) {
+  :root[data-ui='ink'] .pfx-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  :root[data-ui='ink'] .pfx-span-12 { grid-column: span 12; }
+  :root[data-ui='ink'] .pfx-span-8 { grid-column: span 8; }
+  :root[data-ui='ink'] .pfx-span-4 { grid-column: span 4; }
+}
+:root[data-ui='ink'] .pfx-h { margin: 0 0 var(--s4); color: var(--text); font: var(--w-h) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .pfx-h3 { margin: var(--s5) 0 var(--s3); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .pfx-section-head .pfx-h { margin-block-end: var(--s3); }
+:root[data-ui='ink'] .pfx-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-quiet-inline { color: var(--text-2); font-size: var(--t-sm); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .pfx-error { color: var(--err); }
+:root[data-ui='ink'] .pfx-link { color: var(--link); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-link-quiet { color: inherit; text-decoration: none; }
+:root[data-ui='ink'] .pfx-link-quiet:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] :is(.pfx-link, .pfx-link-quiet, .pfx-pin-link):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .pfx-empty { display: grid; justify-items: start; gap: var(--s3); }
+:root[data-ui='ink'] .pfx-actions-row { display: flex; flex-wrap: wrap; gap: var(--s4); margin: var(--s3) 0 0; }
+
+/* Key numbers */
+:root[data-ui='ink'] .pfx-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+@media (min-width: 1024px) { :root[data-ui='ink'] .pfx-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); } }
+:root[data-ui='ink'] .pfx-kpi { padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); min-inline-size: 0; }
+:root[data-ui='ink'] .pfx-kpi-label { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-kpi-value { margin: var(--s1) 0 0; color: var(--text); font: var(--w-title) var(--t-h2) / 1.15 var(--font-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .pfx-kpi-sub { margin: var(--s1) 0 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+@media (max-width: 479.98px) {
+  :root[data-ui='ink'] .pfx-kpi { padding: var(--s4); }
+  :root[data-ui='ink'] .pfx-kpi-value { font-size: var(--t-h3); }
+}
+:root[data-ui='ink'] .pfx-split { display: flex; gap: 2px; block-size: 6px; margin-block-start: var(--s3); border-radius: var(--r-full); overflow: hidden; }
+:root[data-ui='ink'] .pfx-split > span { min-inline-size: 4px; }
+:root[data-ui='ink'] :is(.pfx-split > span, .pfx-dot)[data-d='easy'] { background-color: var(--ok); }
+:root[data-ui='ink'] :is(.pfx-split > span, .pfx-dot)[data-d='medium'] { background-color: var(--warn); }
+:root[data-ui='ink'] :is(.pfx-split > span, .pfx-dot)[data-d='hard'] { background-color: var(--err); }
+:root[data-ui='ink'] :is(.pfx-split > span, .pfx-dot)[data-d='unrated'] { background-color: var(--text-3); }
+:root[data-ui='ink'] .pfx-split-key { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: var(--s2) 0 0; padding: 0; list-style: none; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-split-key li { display: inline-flex; align-items: center; gap: 6px; }
+:root[data-ui='ink'] .pfx-dot { inline-size: 8px; block-size: 8px; border-radius: var(--r-full); }
+
+/* Heatmap */
+:root[data-ui='ink'] .pfx-heat-facts { margin: 0 0 var(--s4); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-heat-facts strong { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .pfx-heat-scroll { overflow-x: auto; padding-block-end: var(--s2); color: var(--text-2); }
+:root[data-ui='ink'] .pfx-heat-scroll .react-activity-calendar { margin-inline: auto; inline-size: max-content; }
+
+/* Rating */
+:root[data-ui='ink'] .pfx-rating { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .pfx-rating-pick { justify-self: start; }
+
+/* Bars */
+:root[data-ui='ink'] .pfx-bars { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .pfx-bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: baseline; }
+:root[data-ui='ink'] .pfx-bar-name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-bar-text { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-bar { grid-column: 1 / -1; display: block; block-size: 6px; border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
+:root[data-ui='ink'] .pfx-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--link); }
+
+/* Pinned */
+:root[data-ui='ink'] .pfx-pins { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { :root[data-ui='ink'] .pfx-pins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { :root[data-ui='ink'] .pfx-pins { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+:root[data-ui='ink'] .pfx-pin { display: grid; gap: var(--s1); align-content: start; }
+:root[data-ui='ink'] .pfx-pin-kind { display: inline-flex; align-items: center; gap: var(--s1); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-pin-link { color: var(--link); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-decoration: none; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .pfx-pin-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Badges */
+:root[data-ui='ink'] .pfx-badges { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { :root[data-ui='ink'] .pfx-badges-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-end: var(--s4); } }
+:root[data-ui='ink'] .pfx-badge { display: flex; align-items: center; gap: var(--s3); min-block-size: 44px; }
+:root[data-ui='ink'] .pfx-badge-mark { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: var(--r-full); background-color: color-mix(in oklab, var(--warn) 16%, var(--surface-1)); color: var(--warn); }
+:root[data-ui='ink'] .pfx-badge-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .pfx-badge-name { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Timeline */
+:root[data-ui='ink'] .pfx-timeline { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .pfx-tl-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline; padding-block: var(--s3); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-tl-row:last-child { box-shadow: none; }
+:root[data-ui='ink'] .pfx-tl-kind { color: var(--text-2); font-weight: var(--w-label); }
+:root[data-ui='ink'] .pfx-tl-kind[data-kind='solved'] { color: var(--ok); }
+:root[data-ui='ink'] .pfx-tl-title { min-inline-size: 0; color: var(--text); overflow-wrap: anywhere; }
+@media (max-width: 479.98px) {
+  :root[data-ui='ink'] .pfx-tl-row { grid-template-columns: minmax(0, 1fr) auto; }
+  :root[data-ui='ink'] .pfx-tl-kind { grid-column: 1 / -1; }
+}
+
+/* Judges */
+:root[data-ui='ink'] .pfx-judges { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .pfx-judge { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfx-judge-name { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .pfx-judge-num { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text); }
+
+/* Pin editor */
+:root[data-ui='ink'] .pfx-pin-group { margin: 0 0 var(--s4); padding: 0; border: 0; }
+:root[data-ui='ink'] .pfx-pin-group legend { margin-block-end: var(--s2); font-size: var(--t-ui); }
+:root[data-ui='ink'] .pfx-pin-choice { display: flex; align-items: center; gap: var(--s3); min-block-size: 44px; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
+:root[data-ui='ink'] .pfx-pin-title { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* Phones: a shorter cover, the avatar centred over it, actions under the name. */
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .pfx-cover { block-size: 120px; }
+  :root[data-ui='ink'] .pfx-id { flex-direction: column; gap: var(--s2); padding-inline: var(--s3); }
+  :root[data-ui='ink'] .pfx-id > .pfx-ring { margin-block-start: -48px; }
+  :root[data-ui='ink'] :is(.pfx-id-text, .pfx-actions) { padding-block-start: 0; }
+  :root[data-ui='ink'] .pfx-actions { justify-content: flex-start; }
+  :root[data-ui='ink'] :is(.pfx-bio, .pfx-facts, .pfx-said) { padding-inline: var(--s3); }
+  :root[data-ui='ink'] .pfx-name { font-size: var(--t-h3); }
+  :root[data-ui='ink'] .pfx-card { padding: var(--s4); }
+}
+
+/* Kept for LevelsDialog and ShareProfileInk. */
 :root[data-ui='ink'] .pfi-link { color: var(--link); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] .pfi-link-quiet { color: inherit; text-decoration: none; }
-:root[data-ui='ink'] .pfi-link-quiet:hover { text-decoration: underline; text-underline-offset: 3px; }
-:root[data-ui='ink'] :is(.pfi-link, .pfi-link-quiet):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
-:root[data-ui='ink'] .tpl-book-main > section + section { margin-block-start: var(--s7); }
-:root[data-ui='ink'] .pfi-rows { list-style: none; margin: 0 0 var(--s2); padding: 0; }
-:root[data-ui='ink'] .pfi-row { display: flex; justify-content: space-between; gap: var(--s3); min-block-size: 44px; align-items: center; color: var(--text); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
-/* The Record: one flat panel with a definition list. */
-:root[data-ui='ink'] .pfi-record { padding: var(--s5); border: 1px solid transparent; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
-:root[data-ui='ink'] .pfi-dl { display: grid; gap: var(--s3); margin: 0; }
-:root[data-ui='ink'] .pfi-dl div { display: grid; gap: 2px; }
-:root[data-ui='ink'] .pfi-dl dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] .pfi-dl dd { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
-/* The activity calendar: weeks as columns, the ink ramp (no colour per level beyond ink strength). */
-:root[data-ui='ink'] .pfi-cal { display: flex; gap: 3px; margin-block-start: var(--s3); overflow-x: auto; padding-block-end: var(--s2); }
-:root[data-ui='ink'] .pfi-week { display: grid; grid-template-rows: repeat(7, 10px); gap: 3px; }
-:root[data-ui='ink'] .pfi-day { inline-size: 10px; block-size: 10px; border-radius: 2px; background-color: var(--surface-2); }
-:root[data-ui='ink'] .pfi-day[data-level='1'] { background-color: color-mix(in oklab, var(--text) 30%, var(--surface-2)); }
-:root[data-ui='ink'] .pfi-day[data-level='2'] { background-color: color-mix(in oklab, var(--text) 50%, var(--surface-2)); }
-:root[data-ui='ink'] .pfi-day[data-level='3'] { background-color: color-mix(in oklab, var(--text) 72%, var(--surface-2)); }
-:root[data-ui='ink'] .pfi-day[data-level='4'] { background-color: var(--text); }
-:root[data-ui='ink'] .pfi-tabs { margin-block-end: var(--s6); }
-:root[data-ui='ink'] .pfi-facts { margin-block-end: var(--s4); }
+:root[data-ui='ink'] .pfi-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .pfi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .pfi-num { text-align: end; font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] .pfi-here { display: inline-flex; align-items: center; gap: var(--s1); margin-inline-start: var(--s3); color: var(--text-2); font-size: var(--t-sm); }
 :root[data-ui='ink'] .pfi-stop { inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--stop); }
 :root[data-ui='ink'] .pfi-rules { margin-block-start: var(--s4); }
-:root[data-ui='ink'] .pfi-dl dd .pfi-link { display: block; margin-block-start: var(--s1); }
 @media (max-width: 479.98px) { :root[data-ui='ink'] .pfi-here { display: flex; margin: 2px 0 0; } }
-/* The share dialog: the card at the dialog's width, then the actions and the share sheet. */
 :root[data-ui='ink'] .pfi-share { max-inline-size: min(640px, calc(100vw - 2 * var(--s4))); }
 :root[data-ui='ink'] .pfi-card { margin: 0 0 var(--s3); border-radius: var(--r-sm); overflow: hidden; box-shadow: var(--shadow-1); aspect-ratio: 1200 / 630; }
 :root[data-ui='ink'] .pfi-card-wait { background-color: var(--surface-2); }
 :root[data-ui='ink'] .pfi-card-svg { display: block; inline-size: 100%; block-size: auto; }
 :root[data-ui='ink'] .pfi-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-end: var(--s5); }
-/* Phones put the rail first; on Posts, Activity and Milestones the tab's own content leads and the Record follows. */
-@media (max-width: 1023.98px) {
-  :root[data-ui='ink'] .tpl-book-rail:has(.pfi-record[data-late]) { order: 1; }
-}
-:root[data-ui='ink'] .pfi-said { margin: 0 0 var(--s2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] .pfi-said-bad { color: var(--err); }

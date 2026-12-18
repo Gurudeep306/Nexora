@@ -1,13 +1,16 @@
 /*
-  Home under Nexora Ink (docs/redesign/03-learn.md §B1): take the member
-  straight back to what they were doing, then show what is due, as facts.
-  One calm column: the greeting and the date, the Continue card (the page's
-  one solid surface), Today, Your week, Pick up. No chips, quests, XP or
-  flames; nothing moves but the page's own fade.
+  Home under Nexora Ink: take the member straight back to what they were
+  doing, show what is due, and show the whole site (the owner's premium brief
+  of 2026-12-18; docs/redesign/polish/PROMPTS.md, research in
+  docs/redesign/polish/research/home.md).
 
-  Members see the old Home until the flip: HubPage picks this with useInk().
+  From the top: the greeting and the date (GATE countdown); four stat cards
+  (streak, level, problems solved and lesson pages read, each with its 8-week
+  trend); Continue beside Today; "Everything on NexoraGuru", a tile for every
+  main part of the site; Coming up (contests and live rooms); your activity and
+  Pick up. Every number is real; nothing appears while its data is unknown.
 */
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
@@ -20,18 +23,66 @@ import { alsoInProgress, findContinue, humanize, startHere, verdictWord, type Co
 import { PageHeader } from '@/components/page/PageHeader'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { IndexTemplate } from '@/components/page/templates'
-import { Card } from '@/components/sc/card'
-import { IndexRow, ReadingLine, useRowKeys } from '@/components/learn-kit'
+import { ReadingLine } from '@/components/learn-kit'
+import { AreaTile, Section, StatCard } from '@/components/ink/premium'
+import { Icon } from '@/components/icon/Icon'
+import type { AreaHue } from '@/components/ink/areas'
+import type { PlatformContest } from '@/components/contests/types'
+import {
+  BookOpen,
+  CalendarDays,
+  ChevronRight,
+  CircleCheck,
+  ClipboardList,
+  Code,
+  Compass,
+  Flame,
+  GraduationCap,
+  History,
+  NotebookPen,
+  Radio,
+  RotateCcw,
+  Server,
+  Sparkles,
+  Timer,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from '@/components/icon/lucide'
 import { useVoiceAction } from '@/voice/actions/useVoiceAction'
 import { prefetchRoute } from '@/routes'
 import { whenIdle } from '@/lib/idle'
 import { timeAgo } from '@/lib/utils'
-import { activeLine, dateLine, daysToExam, dayKey, headline, lastWeekSum, todayRows } from './homeData'
+import { activeLine, dateLine, daysToExam, dayKey, headline, lastWeekSum, LAUNCH, nextContests, startsLine, todayRows, weekSeries, type TodayRow } from './homeData'
 import { WeekGrid } from './WeekGrid'
 import { HomeSkeleton } from './HomeSkeleton'
 import './home.css'
 
 type Stats = StatsResponse & { fetchedAt?: number }
+type LiveRoom = { code: string; title: string; kind?: 'room' | 'lecture'; people?: number }
+
+/** Today's rows as cards: each with its area's colour and glyph. */
+const TODAY_LOOK: Record<TodayRow['id'], { area: AreaHue; icon: LucideIcon }> = {
+  plan: { area: 'learn', icon: BookOpen },
+  review: { area: 'gate', icon: RotateCcw },
+  question: { area: 'gate', icon: Sparkles },
+  challenge: { area: 'practice', icon: Code },
+}
+
+const LAUNCH_ICON: Record<string, LucideIcon> = {
+  courses: BookOpen,
+  gate: GraduationCap,
+  pyqs: ClipboardList,
+  tests: Timer,
+  review: RotateCcw,
+  notebook: NotebookPen,
+  problems: Code,
+  contests: Trophy,
+  engineering: Server,
+  live: Radio,
+  community: Users,
+  explore: Compass,
+}
 
 function useOnline(): boolean {
   const [on, setOn] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
@@ -75,6 +126,8 @@ export default function InkHome() {
   const reviewApi = useApi<{ dueCount: number }>(() => api.get('/api/gate/me/review', { query: { limit: 1 } }), [], { cacheKey: 'gate:me:review:count' })
   const dailyApi = useApi<{ questionId: string; solvedToday?: boolean }>(() => api.get('/api/gate/daily'), [], { cacheKey: 'gate:daily' })
   const planApi = useApi<{ plan: { examDate?: string | null } | null }>(() => api.get('/api/gate/me/plan'), [], { cacheKey: 'gate:me:plan' })
+  const contestsApi = useApi<{ contests: PlatformContest[] }>(() => api.get('/api/contests', { timeoutMs: 60000 }), [], { cacheKey: 'contests' })
+  const roomsApi = useApi<{ live?: LiveRoom[] }>(() => api.get('/api/live/rooms'), [], { cacheKey: 'live:rooms' })
   const { clusters } = useNexusWeb()
   const { items } = useProgress()
   const [now] = useState(() => new Date())
@@ -151,17 +204,18 @@ export default function InkHome() {
   useVoiceAction({ id: 'home.review', title: 'Open review queue', group: 'Home', say: { en: ['open review queue', 'open the review queue'], hi: ['रिव्यू कतार खोलो'] }, risk: 'safe', run: () => navigate('/gate/review') })
   useVoiceAction({ id: 'home.daily', title: "Today's question", group: 'Home', say: { en: ["today's question", 'question of the day'], hi: ['आज का सवाल'] }, risk: 'safe', run: () => navigate('/gate/daily') })
 
-  const todayRef = useRef<HTMLOListElement>(null)
-  useRowKeys(todayRef)
-
   if (!stats && statsApi.loading) return <HomeSkeleton />
 
   const exam = daysToExam(planApi.data?.plan?.examDate, now)
   const date = dateLine(now, exam, !online)
   const title = headline(now, user?.display_name as string | undefined, username)
   const weekPages = lastWeekSum(pagesByDay, now)
-  const weekSolved = lastWeekSum(solvedByDay, now)
   const newMember = !cont && activity.size === 0
+  const solvedWeeks = weekSeries(solvedByDay, 8, now)
+  const pagesWeeks = weekSeries(pagesByDay, 8, now)
+  const lvl = stats?.level
+  const contests = nextContests(contestsApi.data?.contests, now, 3)
+  const rooms = (roomsApi.data?.live ?? []).slice(0, 3)
 
   return (
     <IndexTemplate
@@ -170,106 +224,208 @@ export default function InkHome() {
     >
       {statsApi.error && !stats && <ErrorRow message="Couldn't load your week" onRetry={statsApi.refetch} compact />}
 
-      <section aria-labelledby="home-continue-h" className="home-section">
-        <h2 id="home-continue-h" className="sr-only">
-          Continue
-        </h2>
-        <Card className="home-continue">
-          {cont ? (
-            <ContinueCard cont={cont} counts={countsOf(cont, clusters)} />
-          ) : first ? (
-            <>
-              <p className="home-crumb">
-                <span>Start here · DSA › {first.title}</span>
-              </p>
-              {first.blurb && <p className="home-continue-line">{first.blurb}</p>}
-              <ReadingLine done={0} total={first.pages} unit="pages" next={first.title} to={first.to} />
-            </>
-          ) : (
-            <p className="home-continue-line">Your first lesson will appear here.</p>
-          )}
-          {also.length > 0 && (
-            <p className="home-also t-sm">
-              Also in progress:{' '}
-              {also.slice(0, 2).map((a, i) => (
-                <span key={a.to}>
-                  {i > 0 && ' · '}
-                  <Link to={a.to}>
-                    {a.subject === 'Data Structures & Algorithms' ? 'DSA' : a.subject} › {a.title}
-                  </Link>
-                  <span className="t-num"> ({a.page ? `${a.page.read} of ${a.page.of}` : `${a.pct ?? 0}%`})</span>
-                </span>
-              ))}
-              {also.length > 2 && (
-                <>
-                  {' · '}
-                  <Link to="/courses?status=going">All in progress →</Link>
-                </>
+      <section aria-label="Your numbers" className="home-stats-row">
+        <div className="pm-grid" data-cols="4">
+          <StatCard label="Day streak" value={stats?.streak?.current ?? 0} note={stats?.streak ? `best ${stats.streak.best}` : 'solve or read today'} icon={Flame} area="progress" to="/achievements" />
+          <StatCard
+            label="Level"
+            value={lvl ? `${lvl.level} · ${lvl.name}` : '1'}
+            note={lvl ? `${lvl.xpInLevel} of ${lvl.xpForNext} points to the next` : 'of 11 Rift levels'}
+            icon={Trophy}
+            area="progress"
+            to="/profile"
+          />
+          <StatCard label="Problems solved" value={stats?.solved ?? 0} note="per week, last 8 weeks" trend={solvedWeeks} trendLabel={`Problems solved per week, last 8 weeks: ${solvedWeeks.join(', ')}`} icon={Code} area="practice" to="/submissions" />
+          <StatCard label="Lesson pages read" value={weekPages} note="this week" trend={pagesWeeks} trendLabel={`Lesson pages read per week, last 8 weeks: ${pagesWeeks.join(', ')}`} icon={BookOpen} area="learn" to="/courses" />
+        </div>
+      </section>
+
+      <div className="home-lead">
+        <section aria-labelledby="home-continue-h" className="home-continue-wrap" data-area="learn">
+          <div className="pm-card home-continue">
+            <div className="home-continue-top">
+              <AreaTile icon={BookOpen} area="learn" />
+              <h2 id="home-continue-h" className="home-h2">
+                {cont ? 'Continue learning' : 'Start here'}
+              </h2>
+              {target && (
+                <kbd className="home-kbd" aria-label="Press c to continue">
+                  c
+                </kbd>
               )}
-            </p>
+            </div>
+            {cont ? (
+              <ContinueCard cont={cont} counts={countsOf(cont, clusters)} />
+            ) : first ? (
+              <>
+                <p className="home-crumb">
+                  <span>DSA › {first.title}</span>
+                </p>
+                {first.blurb && <p className="home-continue-line">{first.blurb}</p>}
+                <ReadingLine done={0} total={first.pages} unit="pages" next={first.title} to={first.to} />
+              </>
+            ) : (
+              <p className="home-continue-line">Your first lesson will appear here.</p>
+            )}
+            {also.length > 0 && (
+              <p className="home-also t-sm">
+                Also in progress:{' '}
+                {also.slice(0, 2).map((a, i) => (
+                  <span key={a.to}>
+                    {i > 0 && ' · '}
+                    <Link to={a.to}>
+                      {a.subject === 'Data Structures & Algorithms' ? 'DSA' : a.subject} › {a.title}
+                    </Link>
+                    <span className="t-num"> ({a.page ? `${a.page.read} of ${a.page.of}` : `${a.pct ?? 0}%`})</span>
+                  </span>
+                ))}
+                {also.length > 2 && (
+                  <>
+                    {' · '}
+                    <Link to="/courses?status=going">All in progress →</Link>
+                  </>
+                )}
+              </p>
+            )}
+          </div>
+        </section>
+
+        <section aria-labelledby="home-today-h" className="home-today">
+          <h2 id="home-today-h" className="home-h2">
+            Today
+          </h2>
+          {rows.length === 0 ? (
+            <p className="home-quiet">Nothing due today.</p>
+          ) : (
+            <ul className="home-today-list">
+              {rows.map((r) => {
+                const look = TODAY_LOOK[r.id]
+                return (
+                  <li key={r.id}>
+                    <Link to={r.to} className="pm-card home-today-card" data-area={look.area} data-done={r.done || undefined}>
+                      <AreaTile icon={r.done ? CircleCheck : look.icon} area={look.area} size="sm" />
+                      <span className="home-today-text">
+                        <span className="home-today-title">{r.title}</span>
+                        <span className="home-today-facts t-num">{!online && r.online ? 'Needs a connection' : r.facts}</span>
+                      </span>
+                      <span className="home-today-go" aria-hidden="true"><Icon icon={ChevronRight} size={16} /></span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
           )}
-        </Card>
-      </section>
+        </section>
+      </div>
 
-      <section aria-labelledby="home-today-h" className="home-section">
-        <h2 id="home-today-h" className="home-h2">
-          Today
-        </h2>
-        {rows.length === 0 ? (
-          <p className="home-quiet">Nothing due today.</p>
-        ) : (
-          <ol className="lk-index" ref={todayRef}>
-            {rows.map((r) => (
-              <IndexRow key={r.id} title={r.title} to={r.to} facts={!online && r.online ? 'Needs a connection' : r.facts} state={r.done ? 'done' : 'none'} className={r.done ? 'home-done' : undefined} />
-            ))}
-          </ol>
-        )}
-      </section>
+      <Section id="home-all" title="Everything on NexoraGuru" line="Every part of the site, one tap away." action={<Link to="/explore" className="home-link">All features →</Link>}>
+        <ul className="pm-grid home-launch" data-cols="4">
+          {LAUNCH.map((t) => (
+            <li key={t.id}>
+              <Link to={t.to} className="pm-card home-tile" data-area={t.area}>
+                <AreaTile icon={LAUNCH_ICON[t.id] ?? Compass} area={t.area} />
+                <span className="home-tile-title">{t.title}</span>
+                <span className="home-tile-line">{t.line}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <section aria-labelledby="home-week-h" className="home-section">
-        <h2 id="home-week-h" className="home-h2">
-          Your week
-        </h2>
-        {newMember ? (
-          <p className="home-quiet">Your activity will appear here.</p>
-        ) : (
-          <div className="home-week">
-            <div>
+      {(contests.length > 0 || rooms.length > 0) && (
+        <Section id="home-soon" title="Coming up" line="Contests about to start and rooms you can join now.">
+          <div className="pm-grid" data-cols="2">
+            {contests.length > 0 && (
+              <div className="pm-card" data-area="practice">
+                <div className="home-panel-head">
+                  <AreaTile icon={Trophy} area="practice" size="sm" />
+                  <h3 className="home-h3">Contests</h3>
+                  <Link to="/contests" className="home-link">
+                    All contests →
+                  </Link>
+                </div>
+                <ul className="home-rows">
+                  {contests.map((c) => (
+                    <li key={c.platform + c.name}>
+                      <a href={c.url} target="_blank" rel="noreferrer" className="home-row">
+                        <span className="home-row-title">{c.name}</span>
+                        <span className="home-row-facts t-num">
+                          {c.platform} · {startsLine(c.startTime as number, now)}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {rooms.length > 0 && (
+              <div className="pm-card" data-area="live">
+                <div className="home-panel-head">
+                  <AreaTile icon={Radio} area="live" size="sm" />
+                  <h3 className="home-h3">Live now</h3>
+                  <Link to="/live" className="home-link">
+                    Live →
+                  </Link>
+                </div>
+                <ul className="home-rows">
+                  {rooms.map((r) => (
+                    <li key={r.code}>
+                      <Link to={`/live/${r.code}`} className="home-row">
+                        <span className="home-row-title">{r.title}</span>
+                        <span className="home-row-facts t-num">{r.kind === 'lecture' ? 'Lecture' : 'Room'}{typeof r.people === 'number' ? ` · ${r.people} in it` : ''}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Section>
+      )}
+
+      <div className="pm-grid home-bottom" data-cols="2">
+        <section aria-labelledby="home-week-h" className="pm-card" data-area="progress">
+          <div className="home-panel-head">
+            <AreaTile icon={CalendarDays} area="progress" size="sm" />
+            <h2 id="home-week-h" className="home-h3">
+              Your activity
+            </h2>
+          </div>
+          {newMember ? (
+            <p className="home-quiet">Read a lesson or solve a problem and your days fill in here.</p>
+          ) : (
+            <div className="home-week">
               <WeekGrid counts={activity} now={now} />
               <p className="home-quiet t-num">{activeLine(activity, now)}</p>
             </div>
-            <dl className="home-stats t-num">
-              <div>
-                <dt>Pages read, last 7 days</dt>
-                <dd>{weekPages}</dd>
-              </div>
-              <div>
-                <dt>Problems solved, last 7 days</dt>
-                <dd>{weekSolved}</dd>
-              </div>
-              {stats && stats.submissions > 0 && (
-                <div>
-                  <dt>Accepted, all time</dt>
-                  <dd>{Math.round(stats.accuracy)}%</dd>
-                </div>
-              )}
-            </dl>
-          </div>
-        )}
-      </section>
-
-      {pickUp.length > 0 && (
-        <section aria-labelledby="home-pick-h" className="home-section">
-          <h2 id="home-pick-h" className="home-h2">
-            Pick up
-          </h2>
-          <ol className="lk-index">
-            {pickUp.map((p) => (
-              <IndexRow key={p.to + p.title + p.at} title={p.title} line={p.line} to={p.to} facts={timeAgo(p.at)} />
-            ))}
-          </ol>
+          )}
         </section>
-      )}
+
+        <section aria-labelledby="home-pick-h" className="pm-card" data-area="home">
+          <div className="home-panel-head">
+            <AreaTile icon={History} area="home" size="sm" />
+            <h2 id="home-pick-h" className="home-h3">
+              Pick up
+            </h2>
+          </div>
+          {pickUp.length === 0 ? (
+            <p className="home-quiet">Lessons you read and problems you submit show here.</p>
+          ) : (
+            <ul className="home-rows">
+              {pickUp.map((p) => (
+                <li key={p.to + p.title + p.at}>
+                  <Link to={p.to} className="home-row">
+                    <span className="home-row-title">{p.title}</span>
+                    <span className="home-row-facts t-num">
+                      {p.line} · {timeAgo(p.at)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
     </IndexTemplate>
   )
 }
