@@ -1410,6 +1410,17 @@ async function initAdminTables() {
       used_at INTEGER
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(username)"],
+    // Changing the account's email (src/email-change.js): the new address confirms
+    // through a link; only a hash of its token is kept.
+    [`CREATE TABLE IF NOT EXISTS email_changes (
+      token_hash TEXT PRIMARY KEY,
+      username TEXT NOT NULL,
+      email TEXT NOT NULL,
+      created_at INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL,
+      used_at INTEGER
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_email_changes_user ON email_changes(username)"],
     // Passkeys (src/routes/passkeys.js): WebAuthn credentials. Only the public key is kept.
     [`CREATE TABLE IF NOT EXISTS passkeys (
       id TEXT PRIMARY KEY,

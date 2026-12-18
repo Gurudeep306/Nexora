@@ -125,6 +125,16 @@ function resetEmail({ username, link, minutes }) {
 }
 
 /** Admin → Site → Email → Send a test. */
+/** Confirms a new address: one link, which works once for `hours`. */
+function confirmEmailEmail({ username, email, link, hours }) {
+  return { subject: "Confirm your new NexoraGuru email", ...fill("ConfirmEmail", { username, email, link, hours }) };
+}
+
+/** Tells the old address that the account's email changed (the new one shown masked). */
+function emailChangedEmail({ username, masked }) {
+  return { subject: "Your NexoraGuru email was changed", ...fill("EmailChanged", { username, masked }) };
+}
+
 function testEmail({ provider = "" } = {}) {
   return { subject: "NexoraGuru email works", ...fill("TestEmail", { provider: PROVIDERS[provider]?.name || provider || "your provider" }) };
 }
@@ -146,4 +156,4 @@ function digestEmail({ username, rows }) {
   return { subject: `Today on NexoraGuru: ${summary}`, ...fill("Digest", { username, rows_html: rowsHtml, rows_text: rowsText, summary, link: `${base}/` }) };
 }
 
-module.exports = { emailSettings, emailConfigured, saveEmailSettings, sendEmail, resetEmail, testEmail, digestEmail, PROVIDERS };
+module.exports = { emailSettings, emailConfigured, saveEmailSettings, sendEmail, resetEmail, confirmEmailEmail, emailChangedEmail, testEmail, digestEmail, PROVIDERS };
