@@ -41,6 +41,7 @@ import { useInk } from '@/lib/ink'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
+import { AiInk } from '@/components/admin/console/ink/AiInk'
 import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
 import { VoiceInk } from '@/components/admin/console/ink/VoiceInk'
@@ -186,7 +187,7 @@ export default function AdminPage() {
         </div>
       )}
       {current?.id === 'sitemap' && (ink ? <SiteMapInk /> : <SiteMapSection />)}
-      {current?.id === 'ai' && <AiSection />}
+      {current?.id === 'ai' && (ink ? <AiInk /> : <AiSection />)}
       {current?.id === 'voice' && (ink ? <VoiceInk /> : <VoiceSttSection />)}
       {current?.id === 'live' && <LiveSection />}
       {current?.id === 'runners' && (ink ? <RunnersInk /> : <RunnersSection />)}

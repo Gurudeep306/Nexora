@@ -1564,7 +1564,10 @@ function createAdminRouter(deps) {
       providers: c.providers.map(ai.publicProvider),
       slots: c.slots,
       assignments: c.features,
-      budget: { dailyTokens: c.budget?.dailyTokens ?? null },
+      budget: { dailyTokens: c.budget?.dailyTokens ?? null, serverDefault: Number(process.env.AI_DAILY_TOKENS) > 0 ? Number(process.env.AI_DAILY_TOKENS) : 200000 },
+      today: await get("SELECT COALESCE(SUM(tokens), 0) AS tokens, COUNT(DISTINCT username) AS people FROM ai_usage WHERE day = ?", [day(0)])
+        .then((r) => ({ tokens: Number(r?.tokens || 0), people: Number(r?.people || 0) }))
+        .catch(() => ({ tokens: 0, people: 0 })),
       env: { configured: !!String(process.env.GROQ_API_KEY || "").trim(), models: envModels() },
       active: ai.configuredInAdmin() ? "admin" : String(process.env.GROQ_API_KEY || "").trim() ? "env" : "none",
     };
