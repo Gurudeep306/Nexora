@@ -766,10 +766,18 @@ export function sourceReader({ cacheDir = join(ROOT, '.cache/engineering-sources
     mkdirSync(cacheDir, { recursive: true })
     for (const url of urls) {
       if (read(url) !== null || pending.has(url)) continue
-      try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'nexora-engineering-check' } })
-        if (res.ok) writeFileSync(fileOf(url), await res.text())
-      } catch {}
+      // A site that is slow or briefly down must not fail every pull request: three tries, 2 s and 6 s apart.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) await new Promise((r) => setTimeout(r, attempt === 1 ? 2000 : 6000))
+        try {
+          const res = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'nexora-engineering-check' } })
+          if (res.ok) {
+            writeFileSync(fileOf(url), await res.text())
+            break
+          }
+          if (res.status < 500 && res.status !== 429) break // a 404 or 403 will not change on a retry
+        } catch {}
+      }
       pending.set(url, true)
     }
   }

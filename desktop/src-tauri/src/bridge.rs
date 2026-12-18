@@ -277,15 +277,16 @@ fn begin_browser_signin(b: &Bridge, provider: &'static str) -> Response {
     }
     let (text, again) = match provider {
         "github" => (
-            "GitHub sign-in opened in your browser. Sign in there and this window signs you in by itself.",
-            r#"<a href="/auth/github">Open the browser again</a><a href="/auth">Back to sign-in</a>"#,
+            "GitHub sign-in opened in your browser. Finish there and this window signs you in by itself.",
+            r#"<a class="primary" href="/auth/github">Open the browser again</a><a href="/auth">Back to sign-in</a>"#,
         ),
         _ => (
-            "Google sign-in opened in your browser. Sign in there and this window signs you in by itself.",
-            r#"<a href="/auth/google">Open the browser again</a><a href="/auth">Back to sign-in</a>"#,
+            "Google sign-in opened in your browser. Finish there and this window signs you in by itself.",
+            r#"<a class="primary" href="/auth/google">Open the browser again</a><a href="/auth">Back to sign-in</a>"#,
         ),
     };
-    handoff_page("Continue in your browser", text, again)
+    // The window waits as long as the app accepts the answer (HANDOFF_WAIT), and says so.
+    handoff_page(&Handoff { title: "Continue in your browser", text, actions: again, wait: HANDOFF_WAIT.as_secs(), close: false })
 }
 
 async fn signin_from_browser(b: Arc<Bridge>, req: Request) -> Response {
@@ -305,11 +306,11 @@ async fn signin_from_browser(b: Arc<Bridge>, req: Request) -> Response {
         _ => false,
     };
     let (Some(pass), true) = (pass, ok_state) else {
-        return handoff_page(
-            "This sign-in has expired",
-            "Go back to the NexoraGuru app and sign in again.",
-            "",
-        );
+        return handoff_page(&Handoff {
+            title: "This sign-in link has expired",
+            text: "Links to the app work once, and only for a short time. Start again from the app.",
+            ..Handoff::default()
+        });
     };
     let Ok(url) = b.upstream.join("/auth/app-pass") else { return offline() };
     let mut headers = HeaderMap::new();
@@ -336,23 +337,47 @@ async fn signin_from_browser(b: Arc<Bridge>, req: Request) -> Response {
             if let Some(show) = &b.on_signed_in {
                 show(next);
             }
-            handoff_page("You're signed in to the app", "NexoraGuru is open and signed in. You can close this tab.", "")
+            handoff_page(&Handoff {
+                title: "You're signed in to the app",
+                text: "You can close this tab and go back to NexoraGuru. This browser isn't signed in.",
+                close: true,
+                ..Handoff::default()
+            })
         }
-        None => handoff_page(
-            "Sign-in didn't finish",
-            "Go back to the NexoraGuru app and sign in again.",
-            "",
-        ),
+        None => handoff_page(&Handoff {
+            title: "Sign-in didn't finish",
+            text: "The app couldn't finish signing you in. Start again from the app.",
+            ..Handoff::default()
+        }),
     }
 }
 
-/// The small page used during the hand-off (fixed texts only).
-fn handoff_page(title: &str, text: &str, actions: &str) -> Response {
-    let html = include_str!("handoff.html")
-        .replace("{{TITLE}}", title)
-        .replace("{{TEXT}}", text)
-        .replace("{{ACTIONS}}", actions);
-    html_response(Bytes::from(html))
+/// What one hand-off page says (fixed texts only: no user data ever reaches it).
+#[derive(Default)]
+struct Handoff {
+    title: &'static str,
+    text: &'static str,
+    /// Links: the first may be the ink button (class "primary").
+    actions: &'static str,
+    /// Seconds this window keeps waiting, counted down on the page (0: none).
+    wait: u64,
+    /// The browser tab after success: try to close itself after 3 s.
+    close: bool,
+}
+
+/// The small page used during the hand-off.
+fn handoff_html(h: &Handoff) -> String {
+    include_str!("handoff.html")
+        .replace("{{TITLE}}", h.title)
+        .replace("{{TEXT}}", h.text)
+        .replace("{{ACTIONS}}", h.actions)
+        .replace("{{NOTE}}", "")
+        .replace("{{WAIT}}", &h.wait.to_string())
+        .replace("{{CLOSE}}", if h.close { "1" } else { "0" })
+}
+
+fn handoff_page(h: &Handoff) -> Response {
+    html_response(Bytes::from(handoff_html(h)))
 }
 
 /* ── the app's own helpers: version check, notifications, script ─────────── */
@@ -1001,5 +1026,21 @@ mod tests {
         assert_eq!(browser_signin("/auth/github/link"), None);
         assert_eq!(browser_signin("/auth/google/callback"), None);
         assert_eq!(browser_signin("/auth"), None);
+    }
+
+    #[test]
+    fn the_handoff_page_is_ink_and_fills_every_slot() {
+        let waiting = handoff_html(&Handoff { title: "Continue in your browser", text: "t", actions: r#"<a class="primary" href="/auth/google">x</a>"#, wait: 900, close: false });
+        // No slot is left unfilled, and the old clay colour is gone (06 B11).
+        assert!(!waiting.contains("{{"), "every placeholder is filled");
+        assert!(!waiting.to_uppercase().contains("#D97757"), "no clay");
+        assert!(waiting.contains(r#"data-wait="900""#));
+        assert!(waiting.contains(r#"data-close="0""#));
+        // The vermilion stop, light and dark.
+        assert!(waiting.contains("#CE2C1D") && waiting.contains("#F75F4C"));
+        // Nothing is fetched: no external stylesheet, font or script.
+        assert!(!waiting.contains("<link") && !waiting.contains("src=\"http") && !waiting.contains("url("));
+        let done = handoff_html(&Handoff { title: "You're signed in to the app", text: "t", close: true, ..Handoff::default() });
+        assert!(done.contains(r#"data-close="1""#) && done.contains(r#"data-wait="0""#));
     }
 }

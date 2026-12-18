@@ -121,7 +121,22 @@ const row = (r) => {
 async function list() {
   await init();
   const rows = await all("SELECT * FROM authored_problems ORDER BY updated_at DESC LIMIT 200");
-  return rows.map(row).map((p) => ({ id: p.id, status: p.status, problemRowid: p.problemRowid, title: p.data.title || "Untitled problem", tests: p.data.tests.length, verified: !!p.verify?.ok && p.verify.current, updatedAt: p.updatedAt, updatedBy: p.updatedBy }));
+  return rows.map(row).map((p) => ({
+    id: p.id,
+    status: p.status,
+    problemRowid: p.problemRowid,
+    title: p.data.title || "Untitled problem",
+    tests: p.data.tests.length,
+    verified: !!p.verify?.ok && p.verify.current,
+    // The last check, for the list's "5 of 5 languages pass" (docs/redesign/06 F7): how many
+    // passed, whether the tests and solutions are still the ones it checked, and a check running now.
+    passing: p.verify ? LANGS.filter((l) => p.verify.langs?.[l]?.ok).length : null,
+    languages: LANGS.length,
+    checkCurrent: !!p.verify?.current,
+    checking: !!jobs.get(p.id)?.running,
+    updatedAt: p.updatedAt,
+    updatedBy: p.updatedBy,
+  }));
 }
 async function load(id) {
   await init();
