@@ -201,3 +201,18 @@
 @keyframes chat-details-in {
   from { opacity: 0; transform: translateX(16px); }
 }
+
+/* Search inside the open chat (⌘F, 05 §8.5): a row under the header, part of it; the hit itself is
+   shown by the thread's 2.5 s highlight. */
+:root[data-ui='ink'] .chat-app.is-ink .chat-find {
+  display: flex; align-items: center; gap: var(--s1); min-block-size: 48px; padding: var(--s1) var(--s2) var(--s1) var(--s4);
+  border-block-end: 1px solid var(--hair); background-color: var(--bg);
+}
+:root[data-ui='ink'] .chat-app.is-ink .chat-find .ui-search { flex: 1; min-inline-size: 0; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-find-count {
+  flex-shrink: 0; min-inline-size: 5.5rem; padding-inline: var(--s2); color: var(--text-2); text-align: end;
+  font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums;
+}
+@media (max-width: 479.98px) {
+  :root[data-ui='ink'] .chat-app.is-ink .chat-find-count { min-inline-size: 0; }
+}

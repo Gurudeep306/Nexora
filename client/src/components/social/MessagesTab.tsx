@@ -137,10 +137,12 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
     },
     [nav, urlParams, setParams],
   )
+  // ?c=<chat>&m=<message> (05 §8.5): a found message opens its chat at that message, and the link can be shared.
   const open = useCallback((id: number | null, at?: number) => {
     setFocus(at ? { id: at, n: Date.now() } : null)
-    setParam({ c: id ? String(id) : null, peer: null })
+    setParam({ c: id ? String(id) : null, peer: null, m: at ? String(at) : null })
   }, [setParam])
+  const urlMessage = Number(params.get('m')) || null
 
   const load = useCallback(async () => {
     try {
@@ -513,7 +515,7 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
             me={me}
             people={people}
             socket={socket}
-            focus={focus}
+            focus={focus ?? (urlMessage ? { id: urlMessage, n: 0 } : null)}
             conversations={conversations}
             onBack={() => open(null)}
             onChanged={refresh}
