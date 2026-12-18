@@ -87,3 +87,20 @@ export function countLine(n: number): string {
 export function whereLine(where: string): string {
   return where.replace(/\s*→\s*/g, ' › ')
 }
+
+/** Each group's area colour (components/ink/areas.ts names; kept as plain strings so this file stays import-free). */
+export const GROUP_AREA: Record<string, 'learn' | 'practice' | 'gate' | 'community' | 'engineering' | 'progress'> = {
+  learn: 'learn',
+  code: 'practice',
+  gate: 'gate',
+  together: 'community',
+  ai: 'engineering',
+  you: 'progress',
+}
+
+/** The groups shown for a category chip: all of them, or the one named (an unknown name shows all). */
+export function inGroup<G extends { id: string }>(groups: G[], only: string | null | undefined): G[] {
+  if (!only) return groups
+  const one = groups.filter((g) => g.id === only)
+  return one.length ? one : groups
+}
