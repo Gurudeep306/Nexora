@@ -17,6 +17,8 @@ import { ErrorRow } from '@/components/page/ErrorRow'
 import { Illustrated } from '@/components/page/Illustrated'
 import { DashboardTemplate } from '@/components/page/templates'
 import { useApi } from '@/hooks/useApi'
+import { StatCard } from '@/components/ink/premium'
+import { CalendarDays, CircleCheck, RotateCcw, Target } from '@/components/icon/lucide'
 import { api } from '@/lib/api'
 import './analytics-ink.css'
 
@@ -41,7 +43,7 @@ const PERIODS: { value: Period; label: string }[] = [
   { value: 'year', label: 'Year' },
   { value: 'all', label: 'All time' },
 ]
-const BEFORE: Record<Period, string> = { '4w': 'on the 4 weeks before', year: 'on the year before', all: '' }
+const BEFORE: Record<Period, string> = { '4w': 'on the 4 weeks before', year: 'on last year', all: '' }
 const VERDICT: Record<string, string> = { AC: 'Accepted', WA: 'Wrong answer', TLE: 'Time limit', RE: 'Runtime error', CE: 'Compile error', MLE: 'Memory limit', other: 'Other' }
 const LANG: Record<string, string> = { cpp: 'C++', c: 'C', python: 'Python', python3: 'Python', java: 'Java', javascript: 'JavaScript', js: 'JavaScript', go: 'Go', rust: 'Rust', kotlin: 'Kotlin' }
 /** Axis text: caption size, secondary ink, tabular figures (04 §1.8). */
@@ -57,20 +59,6 @@ function csv(d: Summary): string {
   const q = (s: string) => (/^[=+\-@]/.test(s) ? `'${s}` : s).replace(/"/g, '""')
   const rows = [['Topic', 'Solved', 'Attempts per solve', 'Accuracy %'], ...d.byTopic.map((t) => [t.topic, t.solved, t.attemptsPerSolve ?? '', t.accuracy ?? ''])]
   return rows.map((r) => r.map((c) => `"${q(String(c))}"`).join(',')).join('\n')
-}
-
-function Kpi({ label, value, sub, trend }: { label: string; value: string; sub?: string; trend?: 'up' | 'down' | 'flat' }) {
-  return (
-    <div className="anx-kpi">
-      <p className="anx-kpi-label">{label}</p>
-      <p className="anx-kpi-value tnum">{value}</p>
-      {sub && (
-        <p className="anx-kpi-sub tnum" data-trend={trend}>
-          {sub}
-        </p>
-      )}
-    </div>
-  )
 }
 
 /** A bar list (after Tremor's BarList, Apache-2.0): name, bar, value, an optional word. */
@@ -148,7 +136,6 @@ export default function AnalyticsInk() {
     )
 
   const x = d.numbers
-  const solvedTrend = x.solvedChange == null ? undefined : x.solvedChange > 0 ? 'up' : x.solvedChange < 0 ? 'down' : 'flat'
   const totalAttempts = d.byBand.reduce((a, b) => a + b.attemptsPerSolve * b.solved, 0)
   const bandSolved = d.byBand.reduce((a, b) => a + b.solved, 0)
   const meanAttempts = bandSolved ? Math.round((totalAttempts / bandSolved) * 10) / 10 : null
@@ -174,15 +161,16 @@ export default function AnalyticsInk() {
       </div>
 
       <section className="anx-span-12 anx-kpis" aria-label="This period in numbers">
-        <Kpi
+        <StatCard
           label="Solved"
-          value={n(x.solved)}
-          trend={solvedTrend}
-          sub={x.solvedChange == null ? undefined : x.solvedChange === 0 ? `Same as ${BEFORE[period].replace('on ', '')}` : `${x.solvedChange > 0 ? 'Up' : 'Down'} ${n(Math.abs(x.solvedChange))} ${BEFORE[period]}`}
+          value={x.solved}
+          icon={CircleCheck}
+          area="progress"
+          note={x.solvedChange == null ? 'all time' : x.solvedChange === 0 ? `same as ${BEFORE[period].replace('on ', '')}` : `${x.solvedChange > 0 ? 'up' : 'down'} ${n(Math.abs(x.solvedChange))} ${BEFORE[period]}`}
         />
-        <Kpi label="Accuracy" value={x.accuracy == null ? '—' : `${x.accuracy}%`} sub={x.judged ? `of ${n(x.judged)} judged runs` : 'No judged runs yet'} />
-        <Kpi label="Active days" value={`${n(x.activeDays)}`} sub={`of ${n(x.periodDays)} days`} />
-        <Kpi label="Attempts per solve" value={meanAttempts == null ? '—' : String(meanAttempts)} sub={meanAttempts == null ? 'No rated solves yet' : 'fewer is better'} />
+        <StatCard label="Accuracy" value={x.accuracy == null ? '—' : `${x.accuracy}%`} icon={Target} area="progress" note={x.judged ? `of ${n(x.judged)} judged runs` : 'no judged runs yet'} />
+        <StatCard label="Active days" value={x.activeDays} icon={CalendarDays} area="progress" note={`of ${n(x.periodDays)} days`} />
+        <StatCard label="Attempts per solve" value={meanAttempts == null ? '—' : String(meanAttempts)} icon={RotateCcw} area="progress" note={meanAttempts == null ? 'no rated solves yet' : 'fewer is better'} />
       </section>
 
       <div className="anx-span-8 anx-card">

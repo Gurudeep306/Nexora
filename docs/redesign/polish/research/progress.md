@@ -65,3 +65,10 @@ with a clear first step, visible filters.
    light and dark, still under reduced motion, hidden from screen readers.
 
 Every number comes from the member's own rows; nothing invented.
+
+## Built on the shared kit (lane C2, #581)
+
+The KPI cards are the kit's `StatCard` with its area tile; bars, charts, the
+milestone bars and the illustrations take the page's area colour
+(`--area-solid`, Progress orange; Saved pink), so these pages match the rest
+of the site. The profile's level ring and bars follow the same rule.

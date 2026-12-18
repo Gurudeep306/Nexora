@@ -47,7 +47,7 @@
   display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'g n' 'g w'; gap: 0 var(--s3); align-items: center;
   padding: var(--s3) var(--s4); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); color: var(--text-2); text-decoration: none;
 }
-:root[data-ui='ink'] .svi-kind > svg { grid-area: g; color: var(--link); }
+:root[data-ui='ink'] .svi-kind > svg { grid-area: g; color: var(--area-text); }
 :root[data-ui='ink'] .svi-kind:hover { background-color: var(--surface-2); }
 :root[data-ui='ink'] .svi-kind:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .svi-kind-name { grid-area: n; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }

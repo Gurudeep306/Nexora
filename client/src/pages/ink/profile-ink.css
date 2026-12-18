@@ -28,7 +28,7 @@
 :root[data-ui='ink'] .pfx-ring { position: relative; flex: none; display: grid; place-items: center; border-radius: var(--r-full); background-color: var(--bg); }
 :root[data-ui='ink'] .pfx-ring-svg { position: absolute; inset: 0; }
 :root[data-ui='ink'] .pfx-ring-track { stroke: var(--surface-2); }
-:root[data-ui='ink'] .pfx-ring-fill { stroke: var(--link); transition: stroke-dashoffset 600ms cubic-bezier(.2, 0, 0, 1); }
+:root[data-ui='ink'] .pfx-ring-fill { stroke: var(--area-solid); transition: stroke-dashoffset 600ms cubic-bezier(.2, 0, 0, 1); }
 :root[data-ui='ink'] .pfx-ring-inner { display: grid; place-items: center; inline-size: calc(100% - 16px); block-size: calc(100% - 16px); }
 :root[data-ui='ink'] .pfx-avatar {
   display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: var(--r-full); overflow: hidden;
@@ -98,7 +98,7 @@
 :root[data-ui='ink'] .pfx-bar-name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .pfx-bar-text { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .pfx-bar { grid-column: 1 / -1; display: block; block-size: 6px; border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
-:root[data-ui='ink'] .pfx-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--link); }
+:root[data-ui='ink'] .pfx-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--area-solid); }
 
 /* Pinned */
 :root[data-ui='ink'] .pfx-pins { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin: 0; padding: 0; list-style: none; }

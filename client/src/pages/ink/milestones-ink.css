@@ -16,12 +16,12 @@
 :root[data-ui='ink'] .msi-meta { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .msi-share { color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
 :root[data-ui='ink'] .msi-bar { display: block; block-size: 6px; margin-block: var(--s2) 2px; border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
-:root[data-ui='ink'] .msi-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--link); }
+:root[data-ui='ink'] .msi-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--area-solid); }
 
 /* How far along, above the cards. */
 :root[data-ui='ink'] .msi-summary { display: grid; gap: var(--s2); max-inline-size: 420px; margin-block-end: var(--s5); }
 :root[data-ui='ink'] .msi-summary-bar { display: block; block-size: 8px; border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
-:root[data-ui='ink'] .msi-summary-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--warn); }
+:root[data-ui='ink'] .msi-summary-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--area-solid); }
 
 :root[data-ui='ink'] .msi-group + .msi-group { margin-block-start: var(--s7); }
 :root[data-ui='ink'] .msi-h { display: flex; align-items: baseline; gap: var(--s2); margin: 0 0 var(--s3); color: var(--text); font: var(--w-h) var(--t-h4) / var(--lh-h4) var(--font-ui); }
