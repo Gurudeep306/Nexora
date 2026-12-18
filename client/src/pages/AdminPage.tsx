@@ -43,6 +43,7 @@ import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
 import { AiInk } from '@/components/admin/console/ink/AiInk'
 import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
+import { LiveInk } from '@/components/admin/console/ink/LiveInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
 import { VoiceInk } from '@/components/admin/console/ink/VoiceInk'
 import type { AdminMe } from '@/components/admin/types'
@@ -189,7 +190,7 @@ export default function AdminPage() {
       {current?.id === 'sitemap' && (ink ? <SiteMapInk /> : <SiteMapSection />)}
       {current?.id === 'ai' && (ink ? <AiInk /> : <AiSection />)}
       {current?.id === 'voice' && (ink ? <VoiceInk /> : <VoiceSttSection />)}
-      {current?.id === 'live' && <LiveSection />}
+      {current?.id === 'live' && (ink ? <LiveInk /> : <LiveSection />)}
       {current?.id === 'runners' && (ink ? <RunnersInk /> : <RunnersSection />)}
       {current?.id === 'sources' && (ink ? <SourcesInk /> : <SourcesSection />)}
       {current?.id === 'authored' && (ink ? <AuthoredInk /> : <AuthoredSection />)}
