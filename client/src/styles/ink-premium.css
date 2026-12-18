@@ -241,3 +241,12 @@
 }
 :root[data-ui='ink'][data-reduce-motion='on'] .sb-today-fill { transition: none; }
 :root[data-ui='ink'][data-reduce-motion='on'] .sb-today-go:hover .sb-today-arrow { transform: none; }
+
+/* 8. The page header: the area's icon in a tile beside the title (components/page/PageHeader.tsx). */
+:root[data-ui='ink'] .ph-titles[data-tile] { display: flex; align-items: flex-start; gap: var(--s4); }
+:root[data-ui='ink'] .ph-titles-text { min-inline-size: 0; }
+:root[data-ui='ink'] .ph-tile { --pm-tile: 48px; margin-block-start: 2px; }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .ph-titles[data-tile] { gap: var(--s3); }
+  :root[data-ui='ink'] .ph-tile { --pm-tile: 36px; border-radius: var(--r-sm); }
+}
