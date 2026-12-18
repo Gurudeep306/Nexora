@@ -51,14 +51,18 @@ export interface PostCardProps {
   pinned?: boolean
   /** On Explore: the ⋯ menu offers "Show fewer like this" (Nexora Ink). */
   explore?: boolean
+  /** The post page under Ink draws the replies itself (ThreadInk): no inline thread here. */
+  bare?: boolean
+  /** With `bare`: Reply goes to the page's reply box. */
+  onReply?: () => void
 }
 
-function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideAuthor, expanded, pinned, explore }: PostCardProps) {
+function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideAuthor, expanded, pinned, explore, bare, onReply }: PostCardProps) {
   const ink = useInk()
   const toast = useToast()
   const navigate = useNavigate()
   const { me, canModerate, canFeature } = useSocialPerms()
-  const [showComments, setShowComments] = useState(!!expanded)
+  const [showComments, setShowComments] = useState(!!expanded && !bare)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(post.body)
   const [quoting, setQuoting] = useState(false)
@@ -371,7 +375,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
             /* Nexora Ink (05 §3.1): Reply, Like, Repost, Save, Share; counts
                only for replies and likes; no burst. */
             <footer className="so-acts-ink mt-1.5 -ml-2 flex items-center gap-1">
-              <Action label="Reply" count={post.counts.comments} onClick={() => setShowComments((v) => !v)} tone="info" active={showComments} data-act="reply">
+              <Action label="Reply" count={post.counts.comments} onClick={() => (bare ? onReply?.() : setShowComments((v) => !v))} tone="info" active={showComments} data-act="reply">
                 <MessageCircle />
               </Action>
               <Action label={post.me.liked ? 'Unlike' : 'Like'} count={post.counts.likes} onClick={like} tone="error" active={post.me.liked} data-act="like">
@@ -437,7 +441,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
           )}
 
           <AnimatePresence initial={false}>
-            {showComments && (
+            {showComments && !bare && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
                 <div className="border-t border-border pt-3 pb-2">
                   <CommentsThread
