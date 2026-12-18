@@ -7,11 +7,11 @@
 
 export type CoursesView = 'index' | 'map' | 'ranks' | 'tutorials' | 'paths'
 export const VIEWS: { id: CoursesView; label: string }[] = [
-  { id: 'index', label: 'Index' },
+  { id: 'index', label: 'Browse' },
+  { id: 'paths', label: 'Paths' },
   { id: 'map', label: 'Map' },
-  { id: 'ranks', label: 'Ranks' },
   { id: 'tutorials', label: 'Tutorials' },
-  { id: 'paths', label: 'Guided paths' },
+  { id: 'ranks', label: 'Ranks' },
 ]
 
 /** ?view= → the view. Index is the default on every screen size (D28); old `list` links mean Index. */
