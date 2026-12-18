@@ -118,7 +118,7 @@ function SkillCard({
       const r = await api.post<{ added: number }>(`/api/nexus/review/${subject}/${node.id}`)
       setSaid(`Added ${r.added} question${r.added === 1 ? '' : 's'} to your review queue.`)
     } catch {
-      setSaid("Couldn't add this skill to your review queue. Try again.")
+      setSaid("Couldn't add this lesson to your review queue. Try again.")
     }
   }
 
@@ -127,14 +127,14 @@ function SkillCard({
       {!isDsa && <DropdownMenuItem onClick={() => setTesting(true)}>Test out</DropdownMenuItem>}
       {flash.length > 0 && <DropdownMenuItem onClick={() => setCards(true)}>Flashcards</DropdownMenuItem>}
       {data.signedIn && !isDsa && <DropdownMenuItem onClick={markReview}>Mark for review</DropdownMenuItem>}
-      <DropdownMenuItem onClick={() => navigate(subjectHref(subjRef) + '?view=skills')}>All skills in {nexus!.subject?.short ?? nexus!.subject?.name}</DropdownMenuItem>
+      <DropdownMenuItem onClick={() => navigate(subjectHref(subjRef) + '?view=lessons')}>All lessons in {nexus!.subject?.short ?? nexus!.subject?.name}</DropdownMenuItem>
     </>
   )
 
-  useVoiceAction(!isDsa ? { id: 'skill.testout', title: 'Test out of this skill', group: 'Skill', say: { en: ['test out of this skill', 'test out'], hi: ['टेस्ट आउट करो'] }, risk: 'safe', run: () => setTesting(true) } : null)
+  useVoiceAction(!isDsa ? { id: 'skill.testout', title: 'Test out of this lesson', group: 'Lesson', say: { en: ['test out of this lesson', 'test out of this skill', 'test out'], hi: ['टेस्ट आउट करो'] }, risk: 'safe', run: () => setTesting(true) } : null)
   useAgentPageContext({
     label: `${nexus!.subject?.short ?? subject} · ${node.name}`,
-    visibleText: `Skill: ${node.name}. Level: ${level.word}.${moves ? ` ${moves}` : ''}`,
+    visibleText: `Lesson: ${node.name}. Level: ${level.word}.${moves ? ` ${moves}` : ''}`,
   })
 
   const side = (
@@ -163,7 +163,7 @@ function SkillCard({
                 <Link to="/auth" className="sj-link">
                   Sign in
                 </Link>{' '}
-                to track this skill.
+                to track this lesson.
               </p>
             )}
             {data.signedIn && moves && <p className="sj-note">{moves}</p>}
@@ -208,7 +208,7 @@ function SkillCard({
             ))}
           </ol>
         ) : (
-          <p className="sj-note">{isDsa ? 'This skill is learnt by solving its problems.' : 'No written lesson teaches this skill yet: start with its questions.'}</p>
+          <p className="sj-note">{isDsa ? 'This lesson is learnt by solving its problems.' : 'This lesson is being written: start with its questions.'}</p>
         )}
       </section>
 
@@ -243,7 +243,7 @@ function SkillCard({
               )}
             </>
           ) : (
-            <p className="sj-note">No past GATE question is linked to this skill yet.</p>
+            <p className="sj-note">No past GATE question is linked to this lesson yet.</p>
           )}
         </section>
       )}
@@ -339,7 +339,7 @@ function SkillNotes({ subject, node, initial }: { subject: string; node: NexusNo
         className="sj-notes"
         aria-label={`Your notes on ${node.name}`}
         value={text}
-        placeholder="Write what you want to remember about this skill."
+        placeholder="Write what you want to remember about this lesson."
         onChange={(e) => setText(e.target.value)}
         onBlur={() => void save(text)}
         rows={4}

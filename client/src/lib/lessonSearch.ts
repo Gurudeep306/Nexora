@@ -219,9 +219,12 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
     for (const c of clusters) {
       const r = Math.min(...[matchRank(nameOf(c), q), matchRank(c.short, q)].map((x) => (x < 0 ? 99 : x)))
       if (r < 99) subjects.push({ r, h: { id: `subject:${c.id}`, kind: 'subject', label: nameOf(c), hint: c.short, to: subjectHref(c) } })
+      // One ladder (owner, 2026-12-18): a subject with written lessons (or the DSA course) is searched by its
+      // lessons only; elsewhere its topic pages are its lessons, listed as lessons.
+      if (c.gate?.notes || c.id === 'dsa') continue
       for (const n of c.nodes) {
         const nr = matchRank(n.n, q)
-        if (nr >= 0) skills.push({ r: nr, h: { id: `skill:${c.id}/${n.id}`, kind: 'skill', label: n.n, hint: nameOf(c), to: subjectHref(c, n.id) } })
+        if (nr >= 0) lessons.push({ r: nr, h: { id: `topic:${c.id}/${n.id}`, kind: 'lesson', label: n.n, hint: nameOf(c), to: subjectHref(c, n.id) } })
       }
     }
     const er = Math.min(...ENGINEERING.words.map((w) => matchRank(w, q)).map((x) => (x < 0 ? 99 : x)))

@@ -108,7 +108,7 @@ function typing(t: EventTarget | null): boolean {
 function countsOf(c: Continue, clusters: ReturnType<typeof useNexusWeb>['clusters']): { done: number; total: number; unit: string } {
   if (c.page) return { done: c.page.read, total: c.page.of, unit: 'pages' }
   const cl = clusters?.find((x) => x.name === c.subject)
-  if (cl) return { done: cl.nodes.filter((n) => n.s === 2).length, total: cl.nodes.length, unit: 'skills' }
+  if (cl) return { done: cl.nodes.filter((n) => n.s === 2).length, total: cl.nodes.length, unit: 'lessons' }
   return { done: c.pct ?? 0, total: 100, unit: 'per cent' }
 }
 
