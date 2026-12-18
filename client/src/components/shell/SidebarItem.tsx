@@ -17,6 +17,7 @@ import { X } from '@/components/icon/lucide'
 import type { LineIconName } from '@/icons/line/data'
 import { prefetchIntent } from '@/lib/prefetchIntent'
 import { MAX_PINS, pin as pinPage, reorderPins, unpin, useShell } from './shellStore'
+import { areaHue } from '@/components/ink/areas'
 
 export interface SidebarItemProps {
   to: string
@@ -68,6 +69,7 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
       to={to}
       className="sb-item"
       data-kind={kind}
+      data-area={areaHue(to.split('?')[0])}
       data-dense={dense || undefined}
       data-quiet={quiet || undefined}
       data-off={off || undefined}
