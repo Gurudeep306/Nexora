@@ -12,6 +12,7 @@
   Enter opens, → / ← show or hide a subject's chapters. Right click: Open,
   Open in new tab, Copy link, Show on the map.
 */
+import { SUBJECT_ROLES } from './roles'
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/sc/context-menu'
@@ -101,11 +102,24 @@ function SubjectCard({ n, subject: s, progress: p, signedOut }: { n: string; sub
               {s.name}
             </Link>
           </h3>
-          <p className="ci-card-line">{subjectLine(s)}</p>
+          <p className="ci-card-line">{SUBJECT_ROLES[s.id]?.line ?? subjectLine(s)}</p>
           <p className="ci-card-facts t-num" id={factsId}>
             <span className="ci-size">{subjectFacts(s)}</span>
             {next && <span className="ci-next">Next: {next.title}</span>}
           </p>
+          {SUBJECT_ROLES[s.id]?.see && (
+            <p className="ci-card-see">
+              {SUBJECT_ROLES[s.id]!.see!.map((x, i) => (
+                <span key={x.id}>
+                  {i > 0 && ' · '}
+                  <Link to={subjectPage(x.id)} className="ci-see-link">
+                    {x.name}
+                  </Link>{' '}
+                  {x.why}
+                </span>
+              ))}
+            </p>
+          )}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuItem onClick={() => navigate(to)}>Open</ContextMenuItem>
