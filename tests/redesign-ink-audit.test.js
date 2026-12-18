@@ -65,8 +65,9 @@ test('Staff access has one "Add staff member" and a quiet Access header', () => 
   assert.doesNotMatch(css, /\.sti-c-access \{[^}]*!important/)
 })
 
-test('GATE Lessons counts skills as done of total', () => {
-  assert.match(read('pages/gate/ink/GateLessonsInk.tsx'), /`\$\{r\.finished\} \/ \$\{r\.total\} skills`/)
+// One ladder (owner, 2026-12-18): what was counted as skills is counted as lessons.
+test('GATE Lessons counts lessons as done of total', () => {
+  assert.match(read('pages/gate/ink/GateLessonsInk.tsx'), /`\$\{r\.finished\} \/ \$\{r\.total\} lessons`/)
 })
 
 test('Settings never reopens Danger zone by itself', () => {
