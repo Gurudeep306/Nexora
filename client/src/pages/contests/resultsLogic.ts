@@ -113,10 +113,8 @@ export function filterRows(rows: StandingRow[], who: Who, friends: Set<string>, 
 
 /** The table's caption: the scoring rule in words. */
 export function scoringCaption(items: StandingItem[], penaltyMins: number): string {
-  const coding = items.some((i) => isCoding(i.kind))
-  const paper = items.some((i) => !isCoding(i.kind))
-  if (coding && !paper) return `Ranked by problems solved, then penalty: minutes to each solve plus ${penaltyMins} for each wrong try before it.`
-  if (!coding) return 'Ranked by marks.'
+  // The server ranks by marks, then penalty, then time used (src/contests.js standings()).
+  if (!items.some((i) => isCoding(i.kind))) return 'Ranked by marks.'
   return `Ranked by marks, then penalty: minutes to each solve plus ${penaltyMins} for each wrong try before it.`
 }
 
