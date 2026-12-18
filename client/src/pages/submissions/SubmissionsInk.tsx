@@ -164,7 +164,7 @@ export default function SubmissionsInk() {
       col.accessor('at', {
         id: 'when',
         header: 'When',
-        size: 110,
+        size: 100,
         enableSorting: false,
         cell: (c) => (
           <time dateTime={c.getValue()} title={new Date(c.getValue()).toLocaleString('en-IN')} className="isb-when t-num">
@@ -174,7 +174,7 @@ export default function SubmissionsInk() {
       }),
       col.accessor('title', {
         header: 'Problem',
-        size: 280,
+        size: 240,
         enableSorting: false,
         cell: (c) => (
           <span className="isb-title">
@@ -186,15 +186,16 @@ export default function SubmissionsInk() {
       col.accessor((r) => verdictLine(r), {
         id: 'verdict',
         header: 'Verdict',
-        size: 220,
+        size: 200,
         enableSorting: false,
         cell: (c) => <span className="isb-verdict" data-ok={c.row.original.verdict === 'AC' || undefined}>{c.getValue()}</span>,
       }),
-      col.accessor((r) => langLabel(r.language), { id: 'language', header: 'Language', size: 110, enableSorting: false }),
-      col.accessor((r) => r.timeMs, { id: 'time', header: 'Time', size: 90, enableSorting: false, cell: (c) => <span className="t-num">{timeText(c.getValue())}</span> }),
-      col.accessor((r) => r.memoryKb, { id: 'memory', header: 'Memory', size: 90, enableSorting: false, cell: (c) => <span className="t-num">{memoryText(c.getValue())}</span> }),
+      col.accessor((r) => langLabel(r.language), { id: 'language', header: 'Language', size: 96, enableSorting: false }),
+      // Narrower windows drop Memory, then Time (both stay in the submission's facts).
+      ...(vp !== 'tablet' ? [col.accessor((r) => r.timeMs, { id: 'time', header: 'Time', size: 80, enableSorting: false, cell: (c) => <span className="t-num">{timeText(c.getValue())}</span> })] : []),
+      ...(vp === 'wide' ? [col.accessor((r) => r.memoryKb, { id: 'memory', header: 'Memory', size: 90, enableSorting: false, cell: (c) => <span className="t-num">{memoryText(c.getValue())}</span> })] : []),
     ],
-    [now],
+    [now, vp],
   )
 
   const toks = tokens(f, now)
