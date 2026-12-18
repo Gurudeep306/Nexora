@@ -51,8 +51,8 @@
 :root[data-ui='ink'] .sj-bank .qb-filters { padding: 0; border-radius: 0; background-color: transparent; background-image: none; box-shadow: none; }
 
 /* Map tab: the chapter web (SubjectWeb) in the Ink look. Colour means state only:
-   no subject tone; a finished chapter's number is filled ink, one under way half
-   filled, the rest outlined. Nothing is faded, so every title keeps full contrast. */
+   no subject tone; a finished chapter's number is filled ink, one under way has an
+   ink ring, the rest a quiet outline. Nothing is faded, so every title keeps full contrast. */
 :root[data-ui='ink'] .sj-map { display: grid; gap: var(--s4); margin-block-start: var(--s2); }
 :root[data-ui='ink'] .sj-map-lead { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .sj-map .sw { margin: 0; --cm-tone: var(--text); }
@@ -69,7 +69,7 @@
   border-radius: var(--r-full); color: var(--text-2); font-family: var(--font-ui); font-weight: var(--w-label);
   box-shadow: inset 0 0 0 1.5px var(--edge); background: none;
 }
-:root[data-ui='ink'] .sj-map .sw-chapter[data-state='going'] .sw-n { background: linear-gradient(90deg, var(--hair) 50%, transparent 50%); color: var(--text); }
+:root[data-ui='ink'] .sj-map .sw-chapter[data-state='going'] .sw-n { box-shadow: inset 0 0 0 1.5px var(--text); color: var(--text); }
 :root[data-ui='ink'] .sj-map .sw-chapter[data-state='done'] .sw-n { background: var(--text); color: var(--bg); box-shadow: none; }
 :root[data-ui='ink'] .sj-map .sw-bar { background: var(--hair); }
 :root[data-ui='ink'] .sj-map .sw-bar > span { background: var(--text); }
