@@ -32,7 +32,14 @@ test('an unset or unknown value means on; staff and off are kept', async () => {
   assert.equal((await site.getSettings()).ui_ink, 'staff')
 })
 
-test('the first paint shows Ink when nothing is cached yet', () => {
+test('the first paint always shows Ink (the only look since phase 13b) and forgets the old switch', () => {
   const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'client', 'index.html'), 'utf8')
-  assert.match(html, /site === null \|\| site === 'on'/)
+  assert.match(html, /var ink = true;/)
+  assert.doesNotMatch(html, /sessionStorage\.setItem\('nexora:ink'/, 'no ?ink=0 way back to the old look')
+  for (const key of ['nexora:ink-site', 'nexora:ink-staff']) assert.match(html, new RegExp(`localStorage\\.removeItem\\('${key}'\\)`))
+})
+
+test('the client switch always answers Ink', async () => {
+  const { inkOn } = await import(require('node:url').pathToFileURL(require('node:path').join(__dirname, '..', 'client', 'src', 'lib', 'ink.ts')).href)
+  assert.equal(inkOn(), true)
 })
