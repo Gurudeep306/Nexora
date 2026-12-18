@@ -1,6 +1,6 @@
 import { codeKey, mark as markLearn } from '@/learn/progress'
 import { judgeOf } from '@/lib/sources'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { ContestBar } from '@/components/contests/hosted/ContestBar'
 import { AddToContest } from '@/components/contests/hosted/Pickers'
@@ -76,11 +76,22 @@ import { AiTestsPanel } from '@/components/solve/AiTestsPanel'
 import { AnalysisPanel } from '@/components/solve/AnalysisPanel'
 import { JourneyPanel } from '@/components/solve/journey/JourneyPanel'
 import { DryRunPanel } from '@/components/solve/dryrun/DryRunPanel'
+import { inkOn, useInk } from '@/lib/ink'
+import { sourceLabel } from '@/lib/sources'
+import { useRunHistory } from '@/components/solve/ink/runHistory'
+import type { CaseResult } from '@/components/solve/ink/InkTests'
+import type { InkMenuItem, InkTab } from '@/components/solve/ink/SolveInk'
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@/components/ui'
 import { Building2, GraduationCap, ListChecks, ListPlus, Trophy } from 'lucide-react'
 import { AddToSetDialog, AskedAtDialog } from '@/components/problems/sets/SetDialogs'
 
 type BottomTab = 'tests' | 'output' | 'dryrun' | 'aitests' | 'analysis' | 'journey' | 'coach' | 'issues'
+// Solve under Nexora Ink (04-practice-gate.md §2.3): its own chunks, loaded only with the switch on.
+const SolveInk = lazy(() => import('@/components/solve/ink/SolveInk').then((m) => ({ default: m.SolveInk })))
+const InkTests = lazy(() => import('@/components/solve/ink/InkTests').then((m) => ({ default: m.InkTests })))
+const InkOutput = lazy(() => import('@/components/solve/ink/InkOutput').then((m) => ({ default: m.InkOutput })))
+const INK_TAB: Record<string, InkTab> = { tests: 'tests', output: 'output', dryrun: 'dryrun', journey: 'how' }
+
 const RESULT_VIEWS = [
   { id: 'result' as const, label: 'Result' },
   { id: 'analysis' as const, label: 'Analysis' },
@@ -507,14 +518,20 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
       const reaction = contestId ? null : resultFromVerdict(res.verdict, examplesOnly)
       if (reaction) teacherReact(reaction)
       if (learn && id) markLearn(codeKey(id), res.verdict === 'AC' ? 'solved' : 'attempted')
+      // Under Nexora Ink the verdict strip says it; no toast on top of it (04 §2.3.5).
+      const quiet = inkOn()
       if (res.verdict === 'AC') {
         celebrateFavicon()
-        if (examplesOnly) toast.success('Passed the examples', `${judgeOf(res.coverage!.judge)} full tests are not here${res.coverage!.pending ? ' yet' : ''}: see the Result tab.`)
+        if (quiet) {
+          /* the strip */
+        } else if (examplesOnly) toast.success('Passed the examples', `${judgeOf(res.coverage!.judge)} full tests are not here${res.coverage!.pending ? ' yet' : ''}: see the Result tab.`)
         else toast.success('Accepted!', xp ? `+${xp} XP awarded — nice solve.` : learn ? 'All tests pass — marked solved in your course.' : custom ? 'All workshop tests pass.' : 'Solved again — clean.')
         if (!custom) {
           void refresh()
           problemApi.refetch()
         }
+      } else if (quiet) {
+        if (part && part.passed > 0) void refresh()
       } else if (part && part.passed > 0) {
         toast.error(`Verdict: ${res.verdict}`, `${part.passed} of ${part.total} tests passed${xp ? ` · +${xp} XP for that` : ''}. Pass them all for the full ${part.ofXp} XP.`)
         void refresh()
@@ -827,6 +844,11 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
   const [dryRunFocus, setDryRunFocus] = useState(0)
   const [dryRunPick, setDryRunPick] = useState<number | null>(null)
   const dryRunStart = dryRunPick ?? (selectedTest >= 0 ? selectedTest : testcases.length)
+
+  // Nexora Ink: the run history (Output tab) and the verdict strip read it.
+  const ink = useInk()
+  const runHistory = useRunHistory(`${learn ? 'learn' : custom ? 'custom' : 'p'}:${id}`, { result: runResult, expected: runCase?.expected, label: runCase?.label }, judgeResult)
+  const [closedVerdict, setClosedVerdict] = useState<number | null>(null)
 
   // The results panel has four tabs: Tests, Result (with Analysis), Dry run
   // and How it runs. Older names (aitests, analysis, coach, issues) still land
@@ -1303,6 +1325,205 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
       {!bottomCollapsed && testsBody}
     </div>
   )
+
+  if (ink && !arena) {
+    // The latest Run or Submit, pinned over the console until closed.
+    const latest = runHistory[0]
+    const shownWords = running || submitting || !latest || closedVerdict === latest.id ? null : latest.words
+    // What the judge awarded, as one more fact (only what the server says: never a guess).
+    const xpGained = latest?.kind === 'submit' && judgeResult?.xp?.gainedXp ? judgeResult.xp.gainedXp : 0
+    const verdict = shownWords && xpGained ? { ...shownWords, facts: [...shownWords.facts, `+${xpGained} XP`], say: `${shownWords.say}, ${xpGained} XP` } : shownWords
+    const acceptedForReal = !!judgeResult && judgeResult.verdict === 'AC' && !(judgeResult.coverage && !judgeResult.coverage.full) && latest?.kind === 'submit'
+    // Per-case results for the Tests list: the judge's cases by label, then the last Run.
+    const caseResults = new Map<number, CaseResult>()
+    if (judgeResult) {
+      for (const r of judgeResult.results) {
+        const at = testcases.findIndex((t, i) => (t.label || `Test ${i + 1}`) === r.label)
+        if (at >= 0 && !caseResults.has(at)) caseResults.set(at, { status: r.passed ? 'pass' : 'fail', timeMs: r.timeMs, actual: r.actual, stderr: r.stderr })
+      }
+    }
+    if (runResult && !running) {
+      const at = runCase ? testcases.findIndex((t, i) => (t.label || `Test ${i + 1}`) === runCase.label) : -1
+      const exp = runCase?.expected ?? ''
+      const ranOk = !runResult.error && (runResult.verdict ?? '').toUpperCase() === 'OK'
+      const status: CaseResult['status'] = !ranOk ? 'fail' : exp.trim() ? (latest?.words.tone === 'ok' ? 'pass' : 'fail') : 'run'
+      caseResults.set(at, { status, timeMs: runResult.timeMs, actual: runResult.output ?? '', stderr: [runResult.error, runResult.stderr].filter(Boolean).join('\n') })
+    }
+    const runCaseAt = (i: number) => {
+      if (i < 0) return void handleRun({ input: customInput, label: 'Your input', expected: '' })
+      const t = testcases[i]
+      if (!t) return
+      setSelectedTest(i)
+      void handleRun({ input: t.input, label: t.label || `Test ${i + 1}`, expected: t.expected_output ?? '' })
+    }
+    const dryRunCaseAt = (i: number) => {
+      if (i >= 0) setSelectedTest(i)
+      setDryRunPick(i >= 0 ? i : testcases.length)
+      setDryRunFocus((n) => n + 1)
+      openTab('dryrun')
+    }
+    const menu: InkMenuItem[] = [
+      { group: 'Help', label: 'Give me a hint', onSelect: () => openAssistant('Give me one small hint for this problem, the next step only. Do not give the solution or code.') },
+      ...(lastErrorShown ? [{ label: 'Explain my error', onSelect: () => openAssistant(`Explain this result in simple words and point to the line that causes it, without giving the full solution:\n${lastError.slice(0, 1500)}`) }] : []),
+      { label: fixing ? 'Fixing my code…' : 'Fix my code', onSelect: () => void handleAiFix(), disabled: fixing || !code.trim() },
+      ...(!customProp ? [{ label: 'Explain it back', onSelect: () => setExplainOpen(true) }] : []),
+      { label: 'Ask the tutor', onSelect: () => openAssistant() },
+      { group: 'Code', label: 'Dry run (Alt+D)', onSelect: () => openTab('dryrun') },
+      { label: 'Full screen (Alt+4)', onSelect: openArena },
+      ...(!learn ? [{ group: 'Share', label: 'Add to a contest', onSelect: () => setAddToContest(true) }] : []),
+      ...(!custom
+        ? [
+            { group: learn ? 'Share' : undefined, label: 'Add to a set', onSelect: () => setAddToSet(true) },
+            { label: 'I was asked this at…', onSelect: () => setAskedAt(true) },
+          ]
+        : []),
+    ]
+    const languagePicker = <LanguagePicker languages={languages.length ? languages : [{ id: language, label: language, ext: '', compiled: true }]} value={language} onChange={setLanguage} />
+    const issues =
+      (errorHint && !running && !submitting) || allDiagnostics.length > 0 ? (
+        <div className="svo-issues">
+          {errorHint && !running && !submitting && (
+            <p className="svt-diff-note" role="note">
+              <strong>What it means: {errorHint.label}.</strong> {errorHint.text}
+            </p>
+          )}
+          {langHint && (
+            <p className="svt-diff-note" role="note">
+              {langHint}
+            </p>
+          )}
+          {allDiagnostics.length > 0 && (
+            <ul className="svo-diag" aria-label="Issues in your code">
+              {allDiagnostics.map((d, i) => (
+                <li key={i}>
+                  <button type="button" className="sv-link" onClick={() => setReveal({ line: d.line, id: Date.now() })}>
+                    Line {d.line}: {d.hint ? `${d.hint.label}. ` : ''}
+                    {d.message}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : null
+    const autoNotice =
+      autoTests.kind === 'idle' ? null : (
+        <p className="svt-note" role="status">
+          {autoTests.kind === 'working' && `Making more tests with AI: ${autoTests.step.replace(/^Only \d+ tests so far: /, '')}…`}
+          {autoTests.kind === 'done' && (autoTests.added ? `Added ${autoTests.added} AI-checked tests, corner cases included.` : 'AI tests are ready.')}
+          {autoTests.kind === 'error' && `Couldn’t make AI tests: ${autoTests.message}`}
+        </p>
+      )
+    const inkTab = INK_TAB[bottomTab] ?? (bottomTab === 'aitests' ? 'tests' : 'output')
+    return (
+      <Suspense fallback={<LoadingBlock rows={8} className="p-4" />}>
+        <SolveInk
+          problemKey={`${id}`}
+          title={problem?.title ?? `Problem ${id}`}
+          source={learn ? 'Learn' : custom ? 'Workshop' : problem ? [sourceLabel(problem.platform), problem.problem_id].filter(Boolean).join(' ') : undefined}
+          contestBar={contestId ? <ContestBar id={contestId} /> : undefined}
+          language={languagePicker}
+          running={running}
+          submitting={submitting}
+          onRun={() => void handleRun()}
+          onSubmit={() => void handleSubmit()}
+          menu={menu}
+          statement={problemContent}
+          editor={editorEl}
+          verdict={verdict}
+          verdictActions={
+            acceptedForReal && !customProp ? (
+              <button type="button" className="sv-link" onClick={() => setExplainOpen(true)}>
+                Explain it back (counts toward mastery)
+              </button>
+            ) : undefined
+          }
+          onCloseVerdict={() => latest && setClosedVerdict(latest.id)}
+          tab={inkTab}
+          onTab={(t) => openTab(t === 'how' ? 'journey' : t)}
+          testCount={testcases.length}
+          tabs={{
+            tests: (
+              <InkTests
+                testcases={testcases}
+                selected={selectedTest}
+                onSelect={setSelectedTest}
+                customInput={customInput}
+                onCustomInput={setCustomInput}
+                onAdd={addTestcase}
+                onAddMany={addManyTestcases}
+                onDelete={deleteTestcase}
+                results={caseResults}
+                onRunCase={runCaseAt}
+                onDryRunCase={dryRunCaseAt}
+                notice={autoNotice}
+                generate={
+                  <AiTestsPanel
+                    problemId={custom ? undefined : Number(id)}
+                    customProblemId={custom && !learn ? Number(id) : undefined}
+                    title={problem?.title ?? ''}
+                    statement={coachStatement}
+                    samples={samples}
+                    code={code}
+                    language={language}
+                    onAddTests={addManyTestcases}
+                  />
+                }
+              />
+            ),
+            output: (
+              <InkOutput
+                entries={runHistory}
+                issues={issues}
+                busy={
+                  running || submitting ? (
+                    <div className="svo-busy" role="status">
+                      {submitting ? `Judging on ${testcases.length ? `${testcases.length}+` : 'all'} tests` : 'Running your code'}
+                      <span className="svo-busy-line" aria-hidden="true" />
+                    </div>
+                  ) : undefined
+                }
+                analysis={() => (
+                  <AnalysisPanel
+                    problemId={custom ? undefined : Number(id)}
+                    customProblemId={custom && !learn ? Number(id) : undefined}
+                    title={problem?.title ?? ''}
+                    statement={coachStatement}
+                    code={code}
+                    language={language}
+                    timeLimit={statementApi.data?.timeLimit}
+                    inputs={biggestInputs}
+                    onJumpToLine={(line) => setReveal({ line, id: Date.now() })}
+                  />
+                )}
+              />
+            ),
+            dryrun: (
+              <DryRunPanel key={dryRunFocus} code={code} language={language} cases={dryRunCases} initialCase={dryRunStart} onJumpToLine={(line) => setReveal({ line, id: Date.now() })} />
+            ),
+            how: (
+              <JourneyPanel
+                code={code}
+                language={language}
+                input={selectedTest >= 0 && testcases[selectedTest] ? testcases[selectedTest].input : customInput}
+                inputLabel={selectedTest >= 0 && testcases[selectedTest] ? testcases[selectedTest].label || `Test ${selectedTest + 1}` : 'your custom input'}
+                onJumpToLine={(line) => setReveal({ line, id: Date.now() })}
+              />
+            ),
+          }}
+          dialogs={
+            <>
+              {!learn && <AddToContest open={addToContest} onClose={() => setAddToContest(false)} kind={custom ? 'workshop' : 'problem'} refId={id} title={problem?.title || 'This problem'} />}
+              {!custom && addToSet && <AddToSetDialog problemId={Number(id)} title={problem?.title || `Problem ${id}`} onClose={() => setAddToSet(false)} />}
+              {!custom && askedAt && <AskedAtDialog problemId={Number(id)} title={problem?.title || `Problem ${id}`} onClose={() => setAskedAt(false)} />}
+              {!customProp && <ExplainBack open={explainOpen} problem={buildProblem} code={code} language={language} onClose={() => setExplainOpen(false)} />}
+              <BuildSheet request={buildReq} code={code} language={language} labelOf={labelOf} problem={buildProblem} samples={buildSamples} onClose={() => setBuildReq(null)} onUse={applyBuilt} />
+            </>
+          }
+        />
+      </Suspense>
+    )
+  }
 
   return (
     <motion.div
