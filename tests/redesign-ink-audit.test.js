@@ -84,3 +84,9 @@ test('phone GATE pages: whole words in question tables, one-line action bar', ()
 test('the editor preview measures again once its font arrives', () => {
   assert.match(read('pages/settings/EditorPreview.tsx'), /document\.fonts\?\.ready\.then\(\(\) => view\.requestMeasure\(\)\)/)
 })
+
+test('Engineering hub pages have no in-page Back under Ink', () => {
+  for (const f of ['LabsPage', 'InterviewPage', 'ModulePage']) {
+    assert.match(read(`pages/engineering/hub/${f}.tsx`), /\{!ink && \(\s*<div>\s*<BackButton \/>/, f)
+  }
+})
