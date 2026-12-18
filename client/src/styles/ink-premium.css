@@ -242,6 +242,12 @@
 :root[data-ui='ink'][data-reduce-motion='on'] .sb-today-fill { transition: none; }
 :root[data-ui='ink'][data-reduce-motion='on'] .sb-today-go:hover .sb-today-arrow { transform: none; }
 
+/* 7. The ⌘K palette and the You sheet: each row's icon in its area colour; the selected palette row
+   is tinted with it (Raycast's coloured category icons on neutral chrome). */
+:root[data-ui='ink'] .pal-row[data-area] .nx-icon { color: var(--area-text); }
+:root[data-ui='ink'] .pal-row[data-area][data-selected='true'] { background-color: var(--area-tint); }
+:root[data-ui='ink'] .you-row .pm-tile { margin-inline-end: var(--s1); }
+
 /* 8. The page header: the area's icon in a tile beside the title (components/page/PageHeader.tsx). */
 :root[data-ui='ink'] .ph-titles[data-tile] { display: flex; align-items: flex-start; gap: var(--s4); }
 :root[data-ui='ink'] .ph-titles-text { min-inline-size: 0; }
