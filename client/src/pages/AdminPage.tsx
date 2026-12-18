@@ -154,7 +154,7 @@ export default function AdminPage() {
 
   const sections = (
     <>
-      {current?.id === 'overview' && <DashboardInk key={revision} onOpenUser={setUser} onGo={go} />}
+      {current?.id === 'overview' && <DashboardInk key={revision} onOpenUser={setUser} onGo={go} can={(id) => levelOf(id as SectionId) !== 'none'} />}
       {current?.id === 'users' && <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />}
       {current?.id === 'staff' && <StaffInk />}
       {current?.id === 'site' && <SettingsInk />}

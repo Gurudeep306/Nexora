@@ -10,6 +10,10 @@
   drawer and a four-item bar at the bottom. It holds no data of its own:
   AdminPage passes the sections the person may open.
 
+  Each group has its colour (GROUP_AREA): section glyphs sit on tiles in it,
+  and the open section is tinted with the pen line at the edge, as in the
+  member sidebar (docs/redesign/polish/research/admin-console.md).
+
   Keys: ⌘K / Ctrl+K Find, [ folds, g d / g u / g m / g a go to Dashboard,
   Users, Moderation and Audit log.
 */
@@ -48,6 +52,8 @@ export type SiteState = 'public' | 'private' | 'maintenance'
 const FOLD_KEY = 'nexora:admin:sidebar'
 const STATE_WORD: Record<SiteState, string> = { public: 'Public', private: 'Private', maintenance: 'Maintenance' }
 const GO_KEYS: Record<string, string> = { d: 'overview', u: 'users', m: 'moderation', a: 'audit' }
+/** Each group's colour, from the site's area scale (styles/ink-premium.css): People violet, Content blue, Site jade, AI cyan, System orange. */
+const GROUP_AREA: Record<string, string> = { overview: 'home', people: 'community', content: 'learn', site: 'practice', ai: 'engineering', system: 'progress' }
 
 function readFold(): boolean | null {
   try {
@@ -202,7 +208,7 @@ export function InkConsole({
   const nav = (rail: boolean) => (
     <nav aria-label="Admin" className="aci-groups" ref={rail === compact ? listRef : undefined}>
       {groups.map((g) => (
-        <div key={g.id} className="aci-group">
+        <div key={g.id} className="aci-group" data-area={GROUP_AREA[g.id] ?? 'staff'}>
           {rail ? <hr className="aci-group-gap" aria-hidden="true" /> : <p className="aci-group-label">{g.label}</p>}
           <ul>
             {g.items.map((it) => {
@@ -221,7 +227,9 @@ export function InkConsole({
                       go(it.id)
                     }}
                   >
-                    <Icon icon={it.icon} size={20} className="aci-item-icon" />
+                    <span className="aci-tile" aria-hidden="true">
+                      <Icon icon={it.icon} size={16} className="aci-item-icon" />
+                    </span>
                     {!rail && <span className="aci-item-label">{it.label}</span>}
                     {!!it.badge && (rail ? <span className="aci-dot" aria-hidden="true" /> : <span className="aci-count">{it.badge}</span>)}
                   </a>

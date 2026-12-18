@@ -82,21 +82,67 @@
 :root[data-ui='ink'] .adi-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
 @media (max-width: 1023.98px) { :root[data-ui='ink'] .adi-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); } }
 :root[data-ui='ink'] .adi-card {
-  position: relative; display: grid; align-content: start; gap: 2px; min-inline-size: 0; padding: var(--s4) var(--s5) 56px; border: 0; border-radius: var(--r-md);
+  position: relative; display: grid; align-content: start; gap: 2px; min-inline-size: 0; padding: var(--s4) var(--s5); border: 0; border-radius: var(--r-md);
   background-color: var(--surface-1); box-shadow: var(--shadow-1); color: inherit; text-align: start; cursor: pointer; overflow: hidden;
 }
 :root[data-ui='ink'] .adi-card:hover { box-shadow: var(--shadow-1), inset 0 0 0 var(--hair-w) var(--hair); }
-:root[data-ui='ink'] .adi-card[aria-pressed='true'] { box-shadow: var(--shadow-1), inset 0 0 0 2px var(--link); }
+:root[data-ui='ink'] .adi-card[aria-pressed='true'] { box-shadow: var(--shadow-1), inset 0 0 0 2px var(--area-solid); }
 :root[data-ui='ink'] .adi-card-label { color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .adi-card-n { color: var(--text); font: var(--w-title) var(--t-h2) / var(--lh-h2) var(--font-ui); font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] .adi-card-trend { color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .adi-card-trend[data-trend='up'] { color: var(--ok); }
 :root[data-ui='ink'] .adi-card-trend[data-trend='down'] { color: var(--err); }
 :root[data-ui='ink'] .adi-card-foot { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] .adi-spark { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 44px; pointer-events: none; }
 @media (max-width: 479.98px) {
-  :root[data-ui='ink'] .adi-card { padding: var(--s3) var(--s4) 48px; }
+  :root[data-ui='ink'] .adi-card { padding: var(--s3) var(--s4); }
   :root[data-ui='ink'] .adi-card-n { font-size: var(--t-h3); }
-  :root[data-ui='ink'] .adi-spark { block-size: 36px; }
   :root[data-ui='ink'] .adi-action { flex: 1 1 100%; }
+}
+
+/* The cards' head (a tile in the number's colour) and foot (the 30-day sparkline). */
+:root[data-ui='ink'] .adi-card-top { display: flex; align-items: center; gap: var(--s2); margin-block-end: var(--s2); }
+:root[data-ui='ink'] .adi-card-bottom { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s2) var(--s3); margin-block-start: var(--s2); }
+:root[data-ui='ink'] .adi-card-bottom .adi-card-foot { flex: 1 1 8em; min-inline-size: 0; }
+:root[data-ui='ink'] .adi-card-bottom .pm-spark { flex: none; }
+
+/* Quick actions: each with a small tile in its section's colour. */
+:root[data-ui='ink'] .adi-action { padding-inline: 6px var(--s3); }
+:root[data-ui='ink'] .adi-action-tile {
+  display: inline-grid; place-items: center; flex: none; inline-size: 28px; block-size: 28px; border-radius: 7px;
+  background-color: var(--area-tint); color: var(--area-text);
+}
+
+/* The status board ("Needs you"): four cards, each opening its section. */
+:root[data-ui='ink'] .adi-pulse { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .adi-pulse-h { display: flex; align-items: center; gap: var(--s2); margin: 0; color: var(--text); font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .adi-pulse-mark { display: inline-grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: var(--r-full); background-color: var(--hue-jade-3); color: var(--hue-jade-11); }
+:root[data-ui='ink'] .adi-pulse-mark[data-state='warn'] { background-color: var(--hue-amber-3); color: var(--hue-amber-11); }
+:root[data-ui='ink'] .adi-pulse-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin: 0; padding: 0; list-style: none; }
+@media (max-width: 1023.98px) { :root[data-ui='ink'] .adi-pulse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); } }
+:root[data-ui='ink'] .adi-pulse-card {
+  display: grid; gap: var(--s2); inline-size: 100%; block-size: 100%; min-inline-size: 0; padding: var(--s4); border: 0; border-radius: var(--r-md);
+  background-color: var(--surface-1); box-shadow: var(--shadow-1); color: inherit; text-align: start; cursor: pointer;
+  transition: box-shadow var(--d-hover) var(--ease-hover), background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .adi-pulse-card:hover { box-shadow: var(--shadow-raise); }
+:root[data-ui='ink'] .adi-pulse-card[data-state='warn'] { box-shadow: var(--shadow-1), inset 3px 0 0 var(--warn); }
+:root[data-ui='ink'] .adi-pulse-card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .adi-pulse-top { display: flex; align-items: center; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .adi-pulse-label { flex: 1; min-inline-size: 0; overflow: hidden; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .adi-pulse-go { flex: none; color: var(--text-3); transition: transform var(--d-hover) var(--ease-hover); }
+:root[data-ui='ink'] .adi-pulse-card:hover .adi-pulse-go { transform: translateX(2px); color: var(--text-2); }
+:root[data-ui='ink'] .adi-pulse-n { color: var(--text); font: var(--w-title) var(--t-h2) / var(--lh-h2) var(--font-ui); letter-spacing: -0.02em; }
+:root[data-ui='ink'] .adi-pulse-line { display: flex; align-items: center; gap: 6px; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .adi-pulse-line[data-state='ok'] { color: var(--ok); }
+:root[data-ui='ink'] .adi-pulse-line[data-state='warn'] { color: var(--warn); }
+:root[data-ui='ink'] .adi-pulse-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .adi-pulse-card:hover .adi-pulse-go { transform: none; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] .adi-pulse-card:hover .adi-pulse-go { transform: none; }
+@media (max-width: 479.98px) {
+  :root[data-ui='ink'] .adi-pulse-card { padding: var(--s3); }
+  :root[data-ui='ink'] .adi-pulse-label { white-space: normal; }
+  :root[data-ui='ink'] .adi-pulse-go { display: none; }
+  :root[data-ui='ink'] .adi-pulse-n { font-size: var(--t-h3); }
 }
