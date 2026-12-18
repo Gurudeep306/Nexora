@@ -181,7 +181,7 @@ export interface Showcase {
     streak: { current: number; best: number }
     difficulty: { easy: number; medium: number; hard: number; unrated: number }
     gate: { attempted: number; correct: number; accuracy: number | null; tests: number; best_score: number | null; best_percentile: number | null }
-    contests: { joined: number; rated: number; rating: number | null }
+    contests: { joined: number; rated: number; rating: number | null; best?: number | null }
   }
   heatmap?: { date: string; count: number; solved: number; gate: number; xp: number }[]
   topics?: { topic: string; solved: number }[]
@@ -190,7 +190,21 @@ export interface Showcase {
   pinned?: ({ type: 'post'; post: Post } | { type: 'achievement'; achievement: Achievement })[]
   timeline?: { kind: string; at: number; title: string; meta?: string; link?: string }[]
   /** Verified judge accounts (Codeforces, AtCoder, LeetCode). */
-  linked?: { platform: string; handle: string; rating: number | null; max_rating: number | null; rank: string | null; solved: number | null; last_import: number | null }[]
+  linked?: {
+    platform: string
+    handle: string
+    rating: number | null
+    max_rating: number | null
+    rank: string | null
+    solved: number | null
+    last_import: number | null
+    /** Rated contests on that judge, oldest first (saved at each import). */
+    history?: { at: number; rating: number; name: string }[]
+  }[]
+  /** NexoraGuru contests, in the order they ran: the house rating after each. */
+  ratingHistory?: { at: number | null; title: string; rating: number; change: number; place: number; of: number; link: string }[]
+  /** Courses mastery per subject, strongest first (the Ranks tab's numbers). */
+  subjects?: { id: string; name: string; short: string | null; progress: number; tier: string }[]
 }
 
 export interface Shareables {
