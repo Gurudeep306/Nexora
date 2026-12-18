@@ -250,3 +250,21 @@ test("GitHub: connected through OAuth only; the token is used once and revoked; 
   assert.equal(prog.has("github_solved_10"), false, "GitHub has no solve tiers");
   assert.deepEqual(prog.get("multi_judge"), { p: 1, t: 3 }, "GitHub isn't a judge");
 });
+
+test('imports save the judge rating history for the profile graph, and keep the old one when the call fails', async () => {
+  const catalog = [];
+  net([
+    ['https://codeforces.com/api/user.info', () => json({ status: 'OK', result: [{ handle: 'tourist', rating: 3710, maxRating: 4000 }] })],
+    ['https://codeforces.com/api/user.status', () => json({ status: 'OK', result: [] })],
+    ['https://codeforces.com/api/user.rating', () => json({ status: 'OK', result: [{ contestName: 'Round B', ratingUpdateTimeSeconds: 20, newRating: 1600 }, { contestName: 'Round A', ratingUpdateTimeSeconds: 10, newRating: 1500 }] })],
+  ]);
+  let r = await accounts.importSolved('asha', 'codeforces', { catalog, markSolved: async () => 0 });
+  assert.deepEqual(r.account.stats.history, [{ at: 10000, rating: 1500, name: 'Round A' }, { at: 20000, rating: 1600, name: 'Round B' }]);
+  net([
+    ['https://codeforces.com/api/user.info', () => json({ status: 'OK', result: [{ handle: 'tourist', rating: 3710, maxRating: 4000 }] })],
+    ['https://codeforces.com/api/user.status', () => json({ status: 'OK', result: [] })],
+  ]);
+  r = await accounts.importSolved('asha', 'codeforces', { catalog, markSolved: async () => 0 });
+  assert.equal(r.account.stats.history.length, 2, 'a failed history call keeps the saved one');
+  assert.deepEqual(accounts.historyPoints([{ at: 0, rating: 5 }, { at: 5, rating: 'x' }, { at: 9, rating: 1234.6, name: 'n' }]), [{ at: 9, rating: 1235, name: 'n' }]);
+});

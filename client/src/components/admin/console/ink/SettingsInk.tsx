@@ -3,7 +3,8 @@
   (?tab=):
     General: the site's status (Public / Private / Maintenance, saves at
       once; Private asks first), the coming-soon line or the banner text,
-      full maintenance with "Back by", and the Nexora Ink switch.
+      full maintenance with "Back by". (The Nexora Ink switch is gone: Ink is
+      the only look since phase 13b.)
     Access: sign-ups, and the early-access list with Invite… and Revoke.
     Email: Brevo, Resend or off, the sealed key, the sender, a test.
     Appearance: only the default mode for new visitors (O8). The older
@@ -33,7 +34,6 @@ import { SETTINGS_TABS, charCount, defaultBackBy, emailStatus, istClock, nextIst
 import './set-ink.css'
 
 type Site = SiteAdmin & { integrations?: { google: boolean; github: boolean; push: boolean } }
-type Ink = 'off' | 'staff' | 'on'
 const errText = (e: unknown) => (e instanceof ApiError ? e.message : 'Try again.')
 
 export function SettingsInk() {
@@ -121,14 +121,12 @@ const STATUS_LINE: Record<SiteStatus, string> = {
   private: 'The public sees the coming-soon page. You, staff and early-access members still get in, and the sign-in page stays open.',
   maintenance: 'A banner shows above every page. Turn on full maintenance to close the site for a while.',
 }
-const INK_DONE: Record<Ink, string> = { off: 'Nexora Ink off', staff: 'Nexora Ink on for staff', on: 'Nexora Ink on for everyone' }
 
 function GeneralTab({ data, refetch }: { data: Site; refetch: () => void }) {
   const { busy, act } = useAct(refetch)
   const s = data.settings
   const status = siteStatus(s)
   const [asking, setAsking] = useState<SiteStatus | null>(null)
-  const [askInk, setAskInk] = useState(false)
   const [askFull, setAskFull] = useState(false)
   const [line, setLine] = useState<string | null>(null)
   const [banner, setBanner] = useState<string | null>(null)
@@ -233,18 +231,6 @@ function GeneralTab({ data, refetch }: { data: Site; refetch: () => void }) {
         )}
       </Part>
 
-      <Part id="set-ink-h" title="Nexora Ink" line="The new look, built in steps. Staff: only staff see it (open any page with ?ink=0 to compare). On: everyone sees it.">
-        <Segmented<Ink>
-          label="Nexora Ink"
-          value={(s.ui_ink ?? 'on') as Ink}
-          options={[
-            { value: 'off', label: 'Off' },
-            { value: 'staff', label: 'Staff' },
-            { value: 'on', label: 'On' },
-          ]}
-          onValueChange={(v) => (v === 'on' ? setAskInk(true) : void act('ink', () => api.put('/api/admin/site/ui-ink', { mode: v }), INK_DONE[v]))}
-        />
-      </Part>
 
       <Ask
         open={asking === 'private'}
@@ -271,17 +257,6 @@ function GeneralTab({ data, refetch }: { data: Site; refetch: () => void }) {
             setAskFull(false)
             setBackBy(null)
           }
-        }}
-      />
-      <Ask
-        open={askInk}
-        title="Show Nexora Ink to everyone?"
-        body="Every member sees the new look on their next page. You can switch back to Staff or Off at any time."
-        confirm="Show to everyone"
-        busy={busy === 'ink'}
-        onClose={() => setAskInk(false)}
-        onConfirm={async () => {
-          if (await act('ink', () => api.put('/api/admin/site/ui-ink', { mode: 'on' }), INK_DONE.on)) setAskInk(false)
         }}
       />
     </>

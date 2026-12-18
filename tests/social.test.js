@@ -415,3 +415,30 @@ test('showcase: lists verified judge accounts only (the Bridge)', async () => {
   assert.deepEqual(r.body.linked.map((l) => [l.platform, l.handle, l.rating, l.solved]), [['codeforces', 'ana_cf', 1500, 300]]);
   assert.ok(!JSON.stringify(r.body.linked).includes('nexora-secret'), 'proof tokens never leave the server');
 });
+
+test('showcase: rating history (house contests and judges) and subject strengths, from real rows only', async () => {
+  const { DatabaseSync } = require('node:sqlite');
+  const db = new DatabaseSync(DB, { timeout: 10000 });
+  try {
+    const hist = JSON.stringify({ history: [{ at: 2000, rating: 1400, name: 'Round 2' }, { at: 1000, rating: 1350, name: 'Round 1' }, { at: 'x', rating: 1 }] });
+    db.prepare('UPDATE linked_accounts SET stats_json = ? WHERE username = ? AND platform = ?').run(hist, ANA, 'codeforces');
+    const contest = (title, start) => Number(db.prepare("INSERT INTO custom_contests(creator, title, contest_code, password_hash, start_time) VALUES(?,?,?,?,?)").run(BEN, title, `pb${title}${Date.now()}`, 'x', start).lastInsertRowid);
+    const late = contest('Late', '2026-02-01T10:00:00Z');
+    const early = contest('Early', '2026-01-01T10:00:00Z');
+    const join = (id, u, score) => db.prepare('INSERT INTO contest_participants(contest_id, username, score) VALUES(?,?,?)').run(id, u, score);
+    join(early, ANA, 50); join(early, BEN, 10); join(early, DAN, 5); // ANA first of 3: +100
+    join(late, ANA, 1); join(late, BEN, 9); // ANA second of 2: -100
+    db.exec(`CREATE TABLE IF NOT EXISTS nexus_scores (username TEXT PRIMARY KEY, web_xp INTEGER NOT NULL DEFAULT 0, web_solved INTEGER NOT NULL DEFAULT 0, web_level INTEGER NOT NULL DEFAULT 1, subjects TEXT NOT NULL DEFAULT '{}', week TEXT, week_base_xp INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL)`);
+    db.prepare('INSERT OR REPLACE INTO nexus_scores(username, subjects, updated_at) VALUES(?,?,?)').run(ANA, JSON.stringify({ os: 62, dbms: 10, toc: 0, nosuch: 90 }), Date.now());
+  } finally {
+    db.close();
+  }
+  const r = await call('GET', `/api/profiles/${ANA}/showcase`, c[BEN]);
+  ok(r);
+  assert.deepEqual(r.body.ratingHistory.map((h) => [h.title, h.rating, h.change, h.place, h.of]), [['Early', 1300, 100, 1, 3], ['Late', 1200, -100, 2, 2]], 'in the order the contests ran');
+  assert.equal(r.body.stats.contests.rating, 1200);
+  assert.equal(r.body.stats.contests.best, 1300);
+  const cf = r.body.linked.find((l) => l.platform === 'codeforces');
+  assert.deepEqual(cf.history.map((h) => h.rating), [1350, 1400], 'oldest first, bad points dropped');
+  assert.deepEqual(r.body.subjects.map((s) => [s.id, s.progress, s.tier]), [['os', 62, 'Expert'], ['dbms', 10, 'Novice']], 'known subjects with progress, strongest first');
+});
