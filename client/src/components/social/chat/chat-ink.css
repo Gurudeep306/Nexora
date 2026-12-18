@@ -234,15 +234,15 @@
 }
 :root[data-ui='ink'] .chat-row.is-open { background-color: var(--hue-violet-3); }
 :root[data-ui='ink'] .chat-row.is-open .chat-row-name { color: var(--text); }
-:root[data-ui='ink'] .chat-row-main img.rounded-full { inline-size: 36px; block-size: 36px; }
-:root[data-ui='ink'] .chat-app.is-ink .chat-head img.rounded-full { inline-size: 32px; block-size: 32px; }
-:root[data-ui='ink'] .chat-app.is-ink img.rounded-full { box-shadow: 0 0 0 1px var(--hair); }
+:root[data-ui='ink'] .chat-row-main > span > img { inline-size: 36px; block-size: 36px; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-head span > img { inline-size: 32px; block-size: 32px; }
+:root[data-ui='ink'] .chat-app.is-ink :is(.chat-row-main, .chat-head, .chat-avatar) > span > img { box-shadow: 0 0 0 1px var(--hair); }
 :root[data-ui='ink'] .chat-app.is-ink .chat-avatar,
 :root[data-ui='ink'] .chat-app.is-ink .chat-avatar-gap { inline-size: 28px; }
 :root[data-ui='ink'] .chat-app.is-ink .chat-avatar img { inline-size: 28px; block-size: 28px; }
 
 /* Bubbles: rounder, yours in violet (white text, 5:1), a run tightens the sender's corner. */
-:root[data-ui='ink'] .chat-app.is-ink .chat-bubble { padding: 9px 14px; border-radius: 18px; background-color: var(--surface-2); }
+:root[data-ui='ink'] .chat-app.is-ink .chat-bubble { padding: 9px 14px; border-radius: var(--r-md); background-color: var(--surface-2); }
 :root[data-ui='ink'][data-mode='dark'] .chat-app.is-ink .chat-bubble { background-color: var(--surface-3); }
 :root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine .chat-bubble { background-color: var(--hue-violet-9); color: #fff; }
 :root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine .chat-meta { color: rgb(255 255 255 / 0.78); }
