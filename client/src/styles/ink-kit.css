@@ -1460,3 +1460,14 @@
 :root[data-ui='ink'][data-mode='light'] [data-sk] { color: var(--shiki-light); font-style: var(--shiki-light-font-style, normal); font-weight: var(--shiki-light-font-weight, inherit); text-decoration: var(--shiki-light-text-decoration, none); }
 :root[data-ui='ink'][data-mode='dark'] [data-sk] { color: var(--shiki-dark); font-style: var(--shiki-dark-font-style, normal); font-weight: var(--shiki-dark-font-weight, inherit); text-decoration: var(--shiki-dark-text-decoration, none); }
 :root[data-ui='ink'] [data-slot='code-block'][data-focus] [data-slot='code-line']:not([data-mark]) [data-sk] { color: inherit; font-style: normal; font-weight: inherit; }
+
+/* Back (components/ui/BackButton.tsx): a quiet icon button, no edge; the glyph takes --text-2. */
+:root[data-ui='ink'] .ink-back {
+  display: inline-grid; place-items: center; flex-shrink: 0; inline-size: var(--ctl-md, 36px); block-size: var(--ctl-md, 36px);
+  padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); cursor: pointer;
+  transition: background-color var(--d-hover) var(--ease-hover), color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .ink-back-sm { inline-size: var(--ctl-sm, 32px); block-size: var(--ctl-sm, 32px); }
+:root[data-ui='ink'] .ink-back:hover { background-color: var(--hover, var(--surface-2)); color: var(--text); }
+:root[data-ui='ink'] .ink-back:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .ink-back > svg { inline-size: 16px; block-size: 16px; }

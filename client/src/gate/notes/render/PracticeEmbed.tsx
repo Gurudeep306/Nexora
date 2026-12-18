@@ -9,6 +9,10 @@ import { AnswerField, CheckButton, Masthead, OptionList, OptionRow, QuestionActi
 import type { PracticeQuestion } from '../types'
 import { Nodes, useNotesContext } from './NotesContent'
 import { markChecked } from '../progress'
+import { useInk } from '@/lib/ink'
+import { cn } from '@/lib/utils'
+// The question kit's Ink rules, shared with GATE's questions (scoped by data-check-q here).
+import '@/gate/ink/gate-question-ink.css'
 
 type Pick = string | string[] | null
 
@@ -53,6 +57,7 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
     else setPick(l)
   }
   const ctx = useNotesContext()
+  const ink = useInk()
   const check = () => {
     if (!hasPick) return
     setChecked(true)
@@ -63,7 +68,7 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
   }
 
   return (
-    <QuestionCard as="div" className="np" masthead={<Masthead parts={[<strong key="p">Practice</strong>, q.type, `${q.marks ?? 1} mark${(q.marks ?? 1) === 1 ? '' : 's'}`, 'Check yourself']} />}>
+    <QuestionCard as="div" className="np" data-check-q="" masthead={<Masthead parts={[<strong key="p">Practice</strong>, q.type, `${q.marks ?? 1} mark${(q.marks ?? 1) === 1 ? '' : 's'}`, 'Check yourself']} />}>
       <QuestionText className="np-text">
         <Nodes nodes={q.text} />
       </QuestionText>
@@ -146,7 +151,7 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
       {(showSolution || checked) && (
         <SolutionBlock open={showSolution} onToggle={setShowSolution}>
           <p className="m-0">
-            <span className="ed-label ed-muted mr-2">Idea</span>
+            <span className={cn(ink ? 'qc-kicker' : 'ed-label ed-muted', 'mr-2')}>Idea</span>
             {q.concept}
           </p>
           <div className="mt-4">

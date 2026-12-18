@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import { useSmartBack } from '@/lib/backNav'
 import { Tooltip } from './Tooltip'
 
@@ -26,8 +27,10 @@ export function BackButton({
   className?: string
 }) {
   const smart = useSmartBack()
+  const ink = useInk()
   const name = label ?? (to || onClick ? 'Back' : smart.label)
-  const cls = cn(
+  // Under Nexora Ink: a quiet icon button with no edge (ink-kit.css, .ink-back).
+  const cls = ink ? cn('ink-back', size === 'sm' && 'ink-back-sm', className) : cn(
     'group/back inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border/70 text-text-secondary select-none',
     'transition-[background-color,border-color,color] duration-150 ease-out outline-none motion-reduce:transition-none',
     'hover:border-border hover:bg-bg-surface-2 hover:text-text-primary active:bg-bg-surface-3',

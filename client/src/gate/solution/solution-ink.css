@@ -1,0 +1,97 @@
+/*
+  The worked solution under Nexora Ink (GateSolution.tsx; 04-practice-gate.md
+  §3.3, 03-learn.md §A8): sections are separated by a hairline, never boxed;
+  labels are quiet sentence-case words in the interface face; the answer has
+  a 2px ok line and its word; the walkthrough is one --surface-1 block whose
+  current step carries the ink line. Words and icons, never colour alone.
+  The old look keeps its own classes; nothing here applies with Ink off.
+  Every rule carries :is(.rf-prose, body) so it beats the reader's own
+  `.rf-prose p` reset inside lessons and still applies on GATE pages.
+*/
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-panel { margin-block-start: var(--s5); padding-block-start: var(--s5); box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-label { margin: 0 0 var(--s3); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-gap { margin-block-start: var(--s3); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-note { margin: var(--s4) 0 0; padding-block-start: var(--s3); box-shadow: inset 0 var(--hair-w) 0 var(--hair); color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-caption { margin: var(--s3) 0 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-strong { color: var(--text); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-given { margin-block-start: var(--s4); padding-inline-start: var(--s4); box-shadow: inset 2px 0 0 var(--hair); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-skel { border-radius: var(--r-sm); background-color: var(--surface-2); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-error {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3);
+  color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+
+/* Buttons: one quiet filled shape (the kit's secondary). */
+:root[data-ui='ink'] :is(.rf-prose, body) :is(.gsi-btn, .gsi-tool, .gsi-play) {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-block-size: 36px; padding: 0 var(--s4); border: 0; border-radius: var(--r-sm);
+  background-color: var(--surface-2); color: var(--text); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); cursor: pointer;
+  transition: background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] :is(.rf-prose, body) :is(.gsi-btn, .gsi-tool, .gsi-play):hover:not(:disabled) { background-color: var(--surface-3); }
+:root[data-ui='ink'] :is(.rf-prose, body) :is(.gsi-btn, .gsi-tool, .gsi-play):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] :is(.rf-prose, body) :is(.gsi-btn, .gsi-tool, .gsi-play):disabled { opacity: 0.45; cursor: default; }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-tool { inline-size: 36px; padding: 0; color: var(--text-2); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-tool-wide { inline-size: auto; padding: 0 var(--s3); font-variant-numeric: tabular-nums; }
+
+/* The answer: a 2px ok line, the value in the reading face, and the match in words. */
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-answer { padding-inline-start: var(--s4); box-shadow: inset 2px 0 0 var(--ok); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-answer-value { color: var(--text); font: var(--w-label) var(--t-h4) / 1.35 var(--font-read); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-answer-value p { margin: 0; }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-match {
+  display: inline-flex; align-items: center; gap: var(--s2); margin: var(--s2) 0 0;
+  color: var(--ok); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-match-warn { color: var(--warn); }
+
+/* The walkthrough: one block, the stage on --surface-2, steps as rows. */
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-walk { padding: var(--s5); border-radius: var(--r-sm); background-color: var(--surface-1); outline: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-walk:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-count { margin-block-end: var(--s3); color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-stage { padding: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-static-fig { margin-block-end: var(--s5); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-step {
+  inline-size: 100%; padding: var(--s3); border-radius: var(--r-sm); color: var(--text-2); cursor: pointer; text-align: start;
+  transition: background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-step:hover { background-color: var(--surface-2); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-step:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* The current step: the ink line at its left and full-strength text. */
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-step[aria-current='step'] { background-color: var(--surface-2); color: var(--text); box-shadow: inset 2px 0 0 var(--text); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-step-now { padding: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: inset 2px 0 0 var(--text); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-step-no {
+  inline-size: 1.75rem; flex-shrink: 0; color: var(--text-3);
+  font: var(--w-label) var(--t-sm) / var(--lh-read) var(--font-ui); font-variant-numeric: tabular-nums;
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-step-title { color: inherit; font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-step[aria-current='step'] .gsi-step-no { color: var(--text); }
+
+/* Step progress: thin segments; done and current in --text, the rest a hairline. */
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-seg { display: block; inline-size: 100%; block-size: 3px; border-radius: var(--r-xs, 2px); background-color: var(--hair); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-seg[data-state='done'] { background-color: var(--text-3); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-seg[data-state='now'] { background-color: var(--text); }
+
+/* Why the others are wrong: hairline rows, the right one with an ok line, word and icon. */
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-options { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-option {
+  display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s1) var(--s3) var(--s3);
+  box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair);
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-option[data-right] { box-shadow: inset 2px 0 0 var(--ok), inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-letter {
+  display: inline-grid; place-items: center; inline-size: 28px; block-size: 28px; flex-shrink: 0; border-radius: var(--r-full);
+  background-color: var(--surface-3); color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-option[data-right] .gsi-letter { background-color: var(--ok); color: var(--bg); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-option-text { color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-option-text p { margin: 0; }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-why {
+  display: flex; align-items: flex-start; gap: var(--s2); margin-block-start: var(--s1);
+  color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-option[data-right] .gsi-why { color: var(--ok); }
+
+/* Pitfalls: a short dash, then the line. */
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-pitfall { display: flex; align-items: flex-start; gap: var(--s2); color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-dash { inline-size: 12px; block-size: var(--hair-w); flex-shrink: 0; margin-block-start: 0.75em; background-color: var(--text-3); }
