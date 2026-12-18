@@ -331,7 +331,7 @@ from a range, since test files run in parallel and a clash fails the run.
   shared code pad kept in step with Yjs); calls ring friends from Messages.
   A poll takes its own column (or a row under the people on narrow screens),
   never covering a tile. **Admin → Live** (`src/live/config.js`,
-  `components/admin/LiveSection.tsx`) chooses how media travels: Cloudflare
+  `components/admin/console/ink/LiveInk.tsx`) chooses how media travels: Cloudflare
   Realtime SFU (`client/src/live/cf.ts`; our server passes the browser's
   offers on over the socket with the sealed app token, so it never reaches a
   browser; 1,000 GB a month free), LiveKit (keys there or `LIVEKIT_*`,
@@ -561,7 +561,7 @@ from a range, since test files run in parallel and a clash fails the run.
   stay on the server. The voice feature never calls a paid service
   (`tests/voice-zero-spend.test.js`).
 - **Voice recognition** (Admin → Voice recognition, `src/voice/stt.js`,
-  `components/admin/VoiceSttSection.tsx`, client `voice/capture.ts` used by
+  `components/admin/console/ink/VoiceInk.tsx`, client `voice/capture.ts` used by
   `listenOnce` in `voice/speech.ts`): a chain of speech-to-text services for
   Indian speech (default order Sarvam, Google, ElevenLabs Scribe, Groq Whisper,
   Deepgram, Azure, plus any Whisper-compatible server), each with its free

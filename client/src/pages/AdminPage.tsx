@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { Activity, Bell, Bot, Code2, Database, Eye, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from 'lucide-react'
+import { Activity, Bell, Bot, Code2, Database, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from '@/components/icon/lucide'
 import '@/components/site/brand.css'
 import '@/components/admin/desk.css'
 import { MarkLoader } from '@/components/brand/Logo'
@@ -9,36 +9,18 @@ import { api } from '@/lib/api'
 import { refreshBadges } from '@/lib/badges'
 import { useSite } from '@/context/SiteContext'
 import { Failed } from '@/components/admin/kit'
-import { AdminShell, type ConsoleGroup } from '@/components/admin/console/AdminShell'
 import { adminPath, legacyTarget, sectionOf } from '@/components/admin/console/addresses'
-import { OverviewSection } from '@/components/admin/OverviewSection'
-import { UsersSection } from '@/components/admin/UsersSection'
 import { UserDrawer } from '@/components/admin/UserDrawer'
-import { AnnouncementsPanel, SiteSettingsPanel } from '@/components/admin/SiteSection'
 import { AnnouncementsInk } from '@/components/admin/console/ink/AnnouncementsInk'
-import { ModerationSection } from '@/components/admin/ModerationSection'
-import { AuditSection } from '@/components/admin/AuditSection'
 import { AuditInk } from '@/components/admin/console/ink/AuditInk'
-import { SourcesSection } from '@/components/admin/SourcesSection'
 import { SourcesInk } from '@/components/admin/console/ink/SourcesInk'
-import { AuthoredSection } from '@/components/admin/AuthoredSection'
 import { AuthoredInk } from '@/components/admin/console/ink/AuthoredInk'
-import { AiSection } from '@/components/admin/AiSection'
-import { LiveSection } from '@/components/admin/LiveSection'
-import { VoiceSttSection } from '@/components/admin/VoiceSttSection'
-import { RunnersSection } from '@/components/admin/RunnersSection'
 import { RunnersInk } from '@/components/admin/console/ink/RunnersInk'
-import { EmailPanel } from '@/components/admin/EmailPanel'
-import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
-import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
 import { StaffInk } from '@/components/admin/console/ink/StaffInk'
-import { SiteMapSection } from '@/components/admin/SiteMapSection'
 import { SiteMapInk } from '@/components/admin/console/ink/SiteMapInk'
-import { SystemSection } from '@/components/admin/SystemSection'
 import { SystemInk } from '@/components/admin/console/ink/SystemInk'
 import '@/components/admin/ai.css'
 import NotFoundPage from '@/pages/NotFoundPage'
-import { useInk } from '@/lib/ink'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
@@ -123,9 +105,8 @@ export default function AdminPage() {
   const { section: slug, record } = useParams()
   const location = useLocation()
   const [revision, setRevision] = useState(0)
-  const { previewAsMember, setPreviewAsMember, status } = useSite()
+  const { status } = useSite()
   const navigate = useNavigate()
-  const ink = useInk()
 
   // Old links (/admin?section=x&user=y) move to the section's own address.
   const legacy = legacyTarget(location.search)
@@ -152,7 +133,7 @@ export default function AdminPage() {
   // An address that names no section this person may open: the ordinary not-found page.
   if (slug && !ALL.some((s) => s.id === requested)) return <NotFoundPage />
   // Nexora Ink: a section the person may not open says so (06 F0) instead of showing another.
-  const denied = ink && !!slug && !visible.some((s) => s.id === requested)
+  const denied = !!slug && !visible.some((s) => s.id === requested)
   const current = visible.find((s) => s.id === requested) ?? visible[0]
   // A member's sheet opens over the section it was opened from; its own address is /admin/users/<name>.
   const openUser = requested === 'users' && record ? record : null
@@ -169,89 +150,49 @@ export default function AdminPage() {
     setRevision((r) => r + 1)
     refreshBadges()
   }
-  const groups: ConsoleGroup[] = SECTIONS.map((g) => ({
-    label: g.group,
-    items: g.items.filter(shown).map((s) => ({ ...s, badge: s.id === 'moderation' ? me.counts.openReports : null })),
-  })).filter((g) => g.items.length)
-  const currentItem = current ? groups.flatMap((g) => g.items).find((i) => i.id === current.id) ?? null : null
-
   if (visible.length === 0) return <Failed message="Your permissions don't include any admin sections yet." />
 
   const sections = (
     <>
-      {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
-      {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
-      {current?.id === 'staff' && (ink ? <StaffInk /> : <StaffAccessSection />)}
-      {current?.id === 'site' && ink && <SettingsInk />}
-      {!ink && current?.id === 'site' && (
-        <div className="space-y-6">
-          <SiteSettingsPanel />
-          <EmailPanel />
-          <DefaultStylePanel />
-        </div>
-      )}
-      {current?.id === 'sitemap' && (ink ? <SiteMapInk /> : <SiteMapSection />)}
-      {current?.id === 'ai' && (ink ? <AiInk /> : <AiSection />)}
-      {current?.id === 'voice' && (ink ? <VoiceInk /> : <VoiceSttSection />)}
-      {current?.id === 'live' && (ink ? <LiveInk /> : <LiveSection />)}
-      {current?.id === 'runners' && (ink ? <RunnersInk /> : <RunnersSection />)}
-      {current?.id === 'sources' && (ink ? <SourcesInk /> : <SourcesSection />)}
-      {current?.id === 'authored' && (ink ? <AuthoredInk /> : <AuthoredSection />)}
-      {current?.id === 'announcements' && (ink ? <AnnouncementsInk me={me} /> : <AnnouncementsPanel me={me} />)}
-      {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
-      {current?.id === 'system' && (ink ? <SystemInk me={me} /> : <SystemSection me={me} />)}
-      {current?.id === 'audit' && (ink ? <AuditInk /> : <AuditSection me={me} />)}
+      {current?.id === 'overview' && <DashboardInk key={revision} onOpenUser={setUser} onGo={go} />}
+      {current?.id === 'users' && <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />}
+      {current?.id === 'staff' && <StaffInk />}
+      {current?.id === 'site' && <SettingsInk />}
+      {current?.id === 'sitemap' && <SiteMapInk />}
+      {current?.id === 'ai' && <AiInk />}
+      {current?.id === 'voice' && <VoiceInk />}
+      {current?.id === 'live' && <LiveInk />}
+      {current?.id === 'runners' && <RunnersInk />}
+      {current?.id === 'sources' && <SourcesInk />}
+      {current?.id === 'authored' && <AuthoredInk />}
+      {current?.id === 'announcements' && <AnnouncementsInk me={me} />}
+      {current?.id === 'moderation' && <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} />}
+      {current?.id === 'system' && <SystemInk me={me} />}
+      {current?.id === 'audit' && <AuditInk />}
       {levelOf('users') !== 'none' && <UserDrawer username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />}
     </>
   )
 
-  if (ink) {
-    const inkGroups: InkGroup[] = SECTIONS.map((g) => ({
-      id: g.id,
-      label: g.group,
-      items: g.items.filter(shown).map((s) => ({ id: s.id, label: s.label, icon: s.icon, sentence: s.sentence, width: s.width, badge: s.id === 'moderation' ? me.counts.openReports : null })),
-    })).filter((g) => g.items.length)
-    const site: SiteState = status?.maintenance ? 'maintenance' : status?.private ? 'private' : 'public'
-    const inkCurrent = denied ? null : (inkGroups.flatMap((g) => g.items).find((i) => i.id === current?.id) ?? null)
-    return (
-      <InkConsole
-        groups={inkGroups}
-        current={inkCurrent}
-        record={openUser}
-        onGo={go}
-        me={me}
-        site={site}
-        reports={me.counts.openReports ?? 0}
-        canExport={levelOf('users') !== 'none'}
-        note={!denied && current && levelOf(current.id) === 'view' ? <ReadOnlyNote /> : null}
-      >
-        {denied ? <NoAccess onBack={() => go('overview')} /> : sections}
-      </InkConsole>
-    )
-  }
-
+  const inkGroups: InkGroup[] = SECTIONS.map((g) => ({
+    id: g.id,
+    label: g.group,
+    items: g.items.filter(shown).map((s) => ({ id: s.id, label: s.label, icon: s.icon, sentence: s.sentence, width: s.width, badge: s.id === 'moderation' ? me.counts.openReports : null })),
+  })).filter((g) => g.items.length)
+  const site: SiteState = status?.maintenance ? 'maintenance' : status?.private ? 'private' : 'public'
+  const inkCurrent = denied ? null : (inkGroups.flatMap((g) => g.items).find((i) => i.id === current?.id) ?? null)
   return (
-    <AdminShell
-      groups={groups}
-      current={currentItem}
+    <InkConsole
+      groups={inkGroups}
+      current={inkCurrent}
+      record={openUser}
       onGo={go}
       me={me}
-      status={status}
-      onPreview={
-        me.isOwner
-          ? () => {
-              setPreviewAsMember(!previewAsMember)
-              navigate('/hub')
-            }
-          : undefined
-      }
+      site={site}
+      reports={me.counts.openReports ?? 0}
+      canExport={levelOf('users') !== 'none'}
+      note={!denied && current && levelOf(current.id) === 'view' ? <ReadOnlyNote /> : null}
     >
-      {current && levelOf(current.id) === 'view' && (
-        <p className="desk-readonly mb-4" role="note">
-          <Eye className="inline size-4" aria-hidden="true" /> You can see this section but not change it. Changes you try here are refused.
-        </p>
-      )}
-      {sections}
-    </AdminShell>
+      {denied ? <NoAccess onBack={() => go('overview')} /> : sections}
+    </InkConsole>
   )
 }
