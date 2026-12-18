@@ -13,7 +13,7 @@ import { prefetchSubject } from '@/components/nexus/subjectTree'
 type Loader = () => Promise<unknown>
 
 export const pageLoaders = {
-  AuthPage: () => import('@/pages/AuthPage'),
+  AuthPage: () => import('@/pages/auth/AuthInk'),
   LandingPage: () => import('@/pages/LandingPage'),
   HubPage: () => import('@/pages/HubPage'),
   ProblemsPage: () => import('@/pages/ProblemsPage'),
