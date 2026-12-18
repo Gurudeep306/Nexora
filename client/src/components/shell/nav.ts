@@ -324,6 +324,15 @@ export const SETTINGS_TITLES: Record<string, string> = {
 
 /* Pages outside the eight areas: their own first crumb. */
 const OUTSIDE: [RegExp, (m: RegExpExecArray) => Crumb[]][] = [
+  // Pages outside the app frame: each needs a real name, or its tab reads "Page not found".
+  [/^\/$/, () => [{ label: 'Computer science, drawn one line at a time' }]],
+  [/^\/auth\/?$/, () => [{ label: 'Sign in' }]],
+  [/^\/reset(?:\/|$)/, () => [{ label: 'Choose a new password' }]],
+  [/^\/download\/?$/, () => [{ label: 'Get the app' }]],
+  [/^\/pad(?:\/|$)/, () => [{ label: 'Writing pad' }]],
+  [/^\/snap(?:\/|$)/, () => [{ label: 'Photo of your working' }]],
+  [/^\/explain\/pad(?:\/|$)/, () => [{ label: 'Explain on your tablet' }]],
+  [/^\/live\/d\//, () => [{ label: 'Tablet for a live room' }]],
   [/^\/explore\/?$/, () => [{ label: 'Explore' }]],
   [/^\/inbox\/?$/, () => [{ label: 'Inbox' }]],
   [/^\/settings\/?$/, () => [{ label: 'Settings' }]],

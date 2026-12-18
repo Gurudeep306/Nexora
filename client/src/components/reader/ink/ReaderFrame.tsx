@@ -14,7 +14,8 @@
   pages keep their own data and give the frame its parts as slots.
 */
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen } from '@/components/icon/lucide'
+import { Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen } from '@/components/icon/lucide'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/sc/tooltip'
 import { Button } from '@/components/sc/button'
 import { Sheet, SheetContent, SheetTitle } from '@/components/sc/sheet'
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/sc/drawer'
@@ -119,7 +120,7 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
         </div>
       )}
 
-      <div className="rf-grid" data-rail={sheets ? 'sheet' : railFolded ? 'folded' : 'open'} data-toc={!toc ? 'none' : sheets ? 'sheet' : tocFolded ? 'folded' : 'open'}>
+      <div className="rf-grid" data-width={panels.width} data-rail={sheets ? 'sheet' : railFolded ? 'folded' : 'open'} data-toc={!toc ? 'none' : sheets ? 'sheet' : tocFolded ? 'folded' : 'open'}>
         {vp !== 'phone' && (
           <aside className="rf-rail">
             {sheets || railFolded ? (
@@ -149,6 +150,18 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
 
         {/* The shell's <main> holds the page; the column is the lesson itself. */}
         <article ref={col} className="rf-col" data-focus={focus || undefined}>
+          {!sheets && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button variant="ghost" size="icon-sm" className="rf-focus-btn" aria-pressed={railFolded && tocFolded} aria-label={railFolded && tocFolded ? 'Show both side panels' : 'Focus reading: fold both side panels'} aria-keyshortcuts="Backslash" onClick={panels.toggleFocus} />
+                }
+              >
+                <Icon icon={railFolded && tocFolded ? Minimize2 : Maximize2} size={16} />
+              </TooltipTrigger>
+              <TooltipContent side="left">{railFolded && tocFolded ? 'Show both side panels' : 'Focus reading'} <kbd className="rf-kbd">{'\\'}</kbd></TooltipContent>
+            </Tooltip>
+          )}
           {children}
           {timeLeft && <div className="rf-timeleft">{timeLeft}</div>}
           {/* Every table, code block, equation, picture and still diagram opens large. */}
