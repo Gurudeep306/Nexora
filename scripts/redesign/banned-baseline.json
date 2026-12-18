@@ -253,10 +253,6 @@
   "radius": 1,
   "texture": 70
  },
- "client/src/components/hub/hub-dashboard.css": {
-  "radius": 6,
-  "texture": 25
- },
  "client/src/components/icon/Icon.tsx": {
   "icons": 1
  },
@@ -520,10 +516,6 @@
  "client/src/components/sc/badge.tsx": {
   "motion": 1,
   "radius": 1
- },
- "client/src/components/sc/blur-fade.tsx": {
-  "blur": 2,
-  "effects": 1
  },
  "client/src/components/sc/border-beam.tsx": {
   "effects": 1,
@@ -870,22 +862,7 @@
   "dashed": 1,
   "icons": 1
  },
- "client/src/components/today/Bookshelf.tsx": {
-  "icons": 1
- },
  "client/src/components/today/Discover.tsx": {
-  "icons": 1
- },
- "client/src/components/today/ForYou.tsx": {
-  "icons": 1
- },
- "client/src/components/today/Spotlight.tsx": {
-  "icons": 1
- },
- "client/src/components/today/Today.tsx": {
-  "icons": 1
- },
- "client/src/components/today/YourPath.tsx": {
   "icons": 1
  },
  "client/src/components/today/today.css": {
@@ -1233,10 +1210,6 @@
   "icons": 1
  },
  "client/src/pages/GatePage.tsx": {
-  "icons": 1
- },
- "client/src/pages/HubPage.tsx": {
-  "effects": 9,
   "icons": 1
  },
  "client/src/pages/LandingPage.tsx": {

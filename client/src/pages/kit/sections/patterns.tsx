@@ -16,6 +16,10 @@ import {
   WorkbenchTemplate,
 } from '@/components/page/templates'
 import { Demo, KitSection, Note } from '../kit'
+import { AreaTile, Section, StatCard } from '@/components/ink/premium'
+import { AREA_SCALE, type AreaHue } from '@/components/ink/areas'
+import { BookOpen, CalendarCheck, Code, Flame, GraduationCap, Radio, Server, Star, Trophy, Users } from '@/components/icon/lucide'
+import { Empty } from '@/components/page/Empty'
 
 const LESSONS = ['Why binary search halves the range', 'Lower and upper bound', 'Search on the answer', 'Rotated arrays', 'Peak finding', 'Binary search on reals']
 
@@ -129,6 +133,62 @@ export function TemplatesSection() {
             </DashboardTemplate>
           ))}
       </div>
+    </KitSection>
+  )
+}
+
+const AREA_ICON: Record<AreaHue, typeof BookOpen> = {
+  home: Star,
+  learn: BookOpen,
+  gate: GraduationCap,
+  practice: Code,
+  community: Users,
+  live: Radio,
+  progress: Trophy,
+  saved: Star,
+  engineering: Server,
+  staff: Star,
+}
+
+/** The premium layer's parts (styles/ink-premium.css, components/ink/premium.tsx). */
+export function PremiumSection() {
+  return (
+    <KitSection
+      title="Premium parts"
+      intro="Colour per area, the stat card, the section head and the empty state on its panel. Every page uses its area's colour for tiles, tabs and empty states; the chrome stays neutral."
+      source="Radix Colors scales (MIT) steps 3, 9 and 11; stat cards after shadcn/ui stats blocks and Tremor KPI cards (Apache-2.0); depth after Linear and Material tonal elevation. Research: docs/redesign/polish/research/design-system.md."
+    >
+      <Demo title="Area colours">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+          {(Object.keys(AREA_SCALE) as AreaHue[]).map((a) => (
+            <span key={a} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <AreaTile icon={AREA_ICON[a]} area={a} />
+              <span>{a}</span>
+            </span>
+          ))}
+        </div>
+      </Demo>
+      <Demo title="Stat cards">
+        <div className="pm-grid" data-cols="4">
+          <StatCard label="Day streak" value={12} note="best 21" icon={Flame} area="progress" />
+          <StatCard label="Problems solved" value={148} note="last 8 weeks" trend={[4, 6, 5, 9, 8, 12, 11, 15]} trendLabel="Solved per week, last 8 weeks" icon={Code} area="practice" />
+          <StatCard label="GATE accuracy" value="68%" note="last 30 days" trend={[61, 63, 60, 66, 68]} trendLabel="Accuracy per week" icon={GraduationCap} area="gate" />
+          <StatCard label="Lessons this week" value={5} note="goal 7" icon={CalendarCheck} area="learn" />
+        </div>
+      </Demo>
+      <Demo title="Section head">
+        <Section title="Continue" line="Pick up where you left off." action={<Button variant="ghost" size="sm">See all</Button>}>
+          <div className="pm-grid" data-cols="3">
+            <div className="pm-card" data-area="learn"><AreaTile icon={BookOpen} />Process states</div>
+            <div className="pm-card" data-area="gate"><AreaTile icon={GraduationCap} />GATE 2024 Set 1</div>
+            <div className="pm-card" data-area="practice"><AreaTile icon={Code} />Two pointers</div>
+          </div>
+        </Section>
+      </Demo>
+      <Demo title="Empty state on its panel">
+        <Empty kind="first-use" icon={Trophy} title="No milestones earned yet" description="Solve your first problem or finish a lesson, and your first milestone appears here." action={<Button>Open a problem</Button>} />
+      </Demo>
+      <Note>Wrap a part in data-area="gate" (or any area) to give it that area's colours; inside a page it takes the page's area.</Note>
     </KitSection>
   )
 }
