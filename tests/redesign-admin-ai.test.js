@@ -37,7 +37,7 @@ test('only enabled providers with models are offered, grouped', () => {
 })
 
 test('the Ink page is chosen and keys are never shown', () => {
-  assert.match(fs.readFileSync(path.join(root, 'client/src/pages/AdminPage.tsx'), 'utf8'), /ink \? <AiInk \/>/)
+  assert.match(fs.readFileSync(path.join(root, 'client/src/pages/AdminPage.tsx'), 'utf8'), /current\?\.id === 'ai' && <AiInk \/>/)
   const src = fs.readFileSync(path.join(root, 'client/src/components/admin/console/ink/AiInk.tsx'), 'utf8')
   assert.match(src, /type="password"/)
   assert.doesNotMatch(src, /window\.(prompt|confirm)\(/)

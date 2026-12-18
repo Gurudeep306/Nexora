@@ -68,5 +68,5 @@ test('the page: Ink under the switch; appearance sends only the mode change; no 
   assert.match(page, /Members not on the invite list will see the Coming soon page/)
   assert.ok(!/<select/.test(page))
   const admin = fs.readFileSync(src('pages/AdminPage.tsx'), 'utf8')
-  assert.match(admin, /current\?\.id === 'site' && ink && <SettingsInk \/>/)
+  assert.match(admin, /current\?\.id === 'site' && <SettingsInk \/>/)
 })

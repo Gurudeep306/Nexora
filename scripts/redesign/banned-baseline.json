@@ -42,45 +42,6 @@
  "client/src/components/account/ProfileForm.tsx": {
   "icons": 1
  },
- "client/src/components/achievements/AchievementCard.tsx": {
-  "caps": 1,
-  "icons": 1
- },
- "client/src/components/achievements/seals.css": {
-  "radius": 2,
-  "texture": 15
- },
- "client/src/components/admin/AiSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/AuditSection.tsx": {
-  "blur": 2,
-  "radius": 1
- },
- "client/src/components/admin/AuthoredSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/CompilersPanels.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/DefaultStylePanel.tsx": {
-  "glow": 1,
-  "icons": 1,
-  "motion": 1,
-  "raw-colour": 1
- },
- "client/src/components/admin/LiveSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/OverviewSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/RunnersSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/SiteSection.tsx": {
-  "radius": 4
- },
  "client/src/components/admin/SourceBackfill.tsx": {
   "icons": 1,
   "radius": 2
@@ -91,26 +52,11 @@
  "client/src/components/admin/SourceTopics.tsx": {
   "icons": 1
  },
- "client/src/components/admin/SourcesSection.tsx": {
-  "icons": 1,
-  "radius": 2
- },
- "client/src/components/admin/SystemSection.tsx": {
-  "icons": 1
- },
  "client/src/components/admin/UserDrawer.tsx": {
   "blur": 2,
   "gradient": 3,
   "radius": 6,
   "raw-colour": 1
- },
- "client/src/components/admin/UsersSection.tsx": {
-  "blur": 4,
-  "icons": 1,
-  "radius": 2
- },
- "client/src/components/admin/VoiceSttSection.tsx": {
-  "icons": 1
  },
  "client/src/components/admin/ai.css": {
   "dashed": 1,
@@ -119,12 +65,6 @@
  },
  "client/src/components/admin/author.css": {
   "texture": 25
- },
- "client/src/components/admin/console/AdminShell.tsx": {
-  "icons": 2
- },
- "client/src/components/admin/console/console.css": {
-  "radius": 10
  },
  "client/src/components/admin/desk.css": {
   "caps": 2,
@@ -172,30 +112,9 @@
   "radius": 2,
   "texture": 30
  },
- "client/src/components/analytics/BestsPanel.tsx": {
-  "caps": 1,
-  "icons": 1,
-  "motion": 1
- },
- "client/src/components/analytics/ChartCard.tsx": {
-  "caps": 1,
-  "radius": 1
- },
  "client/src/components/analytics/Charts.tsx": {
   "caps": 1,
   "radius": 1
- },
- "client/src/components/analytics/InsightLists.tsx": {
-  "icons": 1,
-  "motion": 1,
-  "radius": 1
- },
- "client/src/components/analytics/SkillCharts.tsx": {
-  "icons": 1
- },
- "client/src/components/analytics/WeaknessPanel.tsx": {
-  "icons": 1,
-  "motion": 1
  },
  "client/src/components/contests/ContestRow.tsx": {
   "icons": 1
@@ -1071,20 +990,7 @@
  "client/src/motion/motion.css": {
   "glow": 4
  },
- "client/src/pages/AchievementsPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/AdminPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/AnalyticsPage.tsx": {
-  "caps": 1,
-  "icons": 1
- },
  "client/src/pages/AuthorProblemPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/BookmarksPage.tsx": {
   "icons": 1
  },
  "client/src/pages/ContestsPage.tsx": {

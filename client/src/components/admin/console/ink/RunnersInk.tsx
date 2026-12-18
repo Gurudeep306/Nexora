@@ -527,7 +527,9 @@ function PublicRunners() {
           <thead>
             <tr>
               <th scope="col">Name</th>
-              <th scope="col">Status</th>
+              <th scope="col" className="rni-statcol">
+                Status
+              </th>
               <th scope="col" className="rni-num rni-wide">
                 Compilers
               </th>
@@ -547,13 +549,17 @@ function PublicRunners() {
                   <th scope="row">
                     <span className="rni-name">{s.name}</span>
                     <span className="rni-meta rni-block">{s.note}</span>
+                    {/* Phones: the status sits under the name (its own column is hidden). */}
+                    <span className="rni-phone">
+                      <Dot tone={st.tone}>{st.text}</Dot>
+                    </span>
                     {fail?.id === `svc:${s.id}` && (
                       <span className="rni-error rni-block" role="alert">
                         {fail.text}
                       </span>
                     )}
                   </th>
-                  <td>
+                  <td className="rni-statcol">
                     <Dot tone={st.tone}>{st.text}</Dot>
                   </td>
                   <td className="rni-num rni-wide">{s.catalog?.ok ? s.catalog.count : '–'}</td>

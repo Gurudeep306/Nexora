@@ -56,8 +56,10 @@ export function SidebarAccount({ rail }: { rail: boolean }) {
   const os = inDesktopApp() ? null : detectDesktopOs()
 
   const trigger = (
-    <DropdownMenuTrigger className="sb-account" aria-label={rail ? `Account: ${name}` : undefined}>
+    <DropdownMenuTrigger className="sb-account">
       <PersonAvatar name={name} src={photo} id={user.id ?? user.username} size="sm" decorative />
+      {/* Folded rail: the name is hidden text, not an aria-label, so the monogram never contradicts it (axe label-content-name-mismatch). */}
+      {rail && <span className="sr-only">Account: {name}</span>}
       {!rail && (
         <>
           <span className="sb-account-text">

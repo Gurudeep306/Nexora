@@ -7,6 +7,7 @@
 // (04 §4.0, open question 1), so nothing is invented.
 
 const DAY = 24 * 60 * 60 * 1000;
+const IST_MS = 5.5 * 60 * 60 * 1000;
 const PERIODS = { "4w": 28, year: 365, all: null };
 const BANDS = [
   [800, 1199],
@@ -134,6 +135,36 @@ function summarize({ solves = [], submissions = [], activeDays = [], anyJudged }
     if (i !== undefined) weeks[i].solved++;
   }
 
+  // Where attempts go: judged runs by verdict, in a fixed order (others grouped).
+  const VERDICTS = ["AC", "WA", "TLE", "RE", "CE", "MLE"];
+  const verdicts = new Map();
+  for (const s of subs) {
+    const v = VERDICTS.includes(String(s.verdict)) ? String(s.verdict) : "other";
+    verdicts.set(v, (verdicts.get(v) || 0) + 1);
+  }
+  const byVerdict = [...VERDICTS, "other"].filter((v) => verdicts.has(v)).map((v) => ({ verdict: v, count: verdicts.get(v) }));
+
+  // Languages: judged runs and accepted runs per language, most used first.
+  const langs = new Map();
+  for (const s of subs) {
+    const l = String(s.language || "").trim().toLowerCase();
+    if (!l) continue;
+    const row = langs.get(l) || { language: l, runs: 0, accepted: 0 };
+    row.runs++;
+    if (s.verdict === "AC") row.accepted++;
+    langs.set(l, row);
+  }
+  const byLanguage = [...langs.values()].sort((a, b) => b.runs - a.runs || a.language.localeCompare(b.language)).slice(0, 8);
+
+  // When you solve: accepted runs by hour of the day in India time (UTC+5:30).
+  const byHour = Array.from({ length: 24 }, (_, hour) => ({ hour, accepted: 0 }));
+  for (const s of subs) {
+    if (s.verdict !== "AC") continue;
+    const t = Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(String(s.at)) ? s.at : `${String(s.at).replace(" ", "T")}Z`);
+    if (!Number.isFinite(t)) continue;
+    byHour[new Date(t + IST_MS).getUTCHours()].accepted++;
+  }
+
   const numbers = {
     solved: solved.length,
     solvedChange: previous === null ? null : solved.length - previous,
@@ -152,6 +183,9 @@ function summarize({ solves = [], submissions = [], activeDays = [], anyJudged }
     byTopic,
     byBand,
     weekly: weeks,
+    byVerdict,
+    byLanguage,
+    byHour,
   };
 }
 

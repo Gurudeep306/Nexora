@@ -47,7 +47,7 @@ test('after a report leaves, the one below shows, else the one above', () => {
 
 test('the Ink page is chosen and acts through the existing endpoints with Undo', () => {
   const page = fs.readFileSync(path.join(root, 'client/src/pages/AdminPage.tsx'), 'utf8')
-  assert.match(page, /ink \? <ModerationInk/)
+  assert.match(page, /current\?\.id === 'moderation' && <ModerationInk/)
   const src = fs.readFileSync(path.join(root, 'client/src/components/admin/console/ink/ModerationInk.tsx'), 'utf8')
   assert.match(src, /toastUndo\(/)
   assert.match(src, /\/resolve`, \{ action: what \}/)

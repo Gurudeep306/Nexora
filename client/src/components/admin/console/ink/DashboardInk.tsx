@@ -3,19 +3,27 @@
   NexoraGuru healthy and growing, and does anything need me?":
 
     1. Needs you   one line of links, or "Nothing needs you."
-    2. Stat strip  members · active today · code judged · GATE answers
-    3. One chart   sign-ups and active members, 30 days (a table for screen readers)
-    4. Two columns recent sign-ups · budgets
-    5. Speed       real users' p75 INP / LCP / CLS this week
+    2. Quick       find a member, and the four jobs people come here for
+    3. KPI cards   members · active today · code judged · GATE answers, each
+                   with its 30-day sparkline and the change on the week before
+                   (Stripe and shadcn/ui "section cards"; Tremor's spark idea)
+    4. One chart   the card you pick (Plausible's pattern), with its table
+    5. Two columns recent sign-ups · budgets
+    6. Speed       real users' p75 INP / LCP / CLS this week
+  Research: docs/redesign/polish/research/admin.md.
 
   Every number comes from the existing APIs (/api/admin/overview,
   /api/admin/db-stats, /api/admin/vitals); nothing is invented. The chart
   is Recharts (MIT, installed) in ink only; numbers change with NumberFlow
   (@number-flow/react, MIT, installed).
 */
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
 import NumberFlow from '@number-flow/react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Activity, Flag, Megaphone, Search } from '@/components/icon/lucide'
+import { Icon } from '@/components/icon/Icon'
+import { adminPath } from '../addresses'
 import { Avatar } from '@/components/ui'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
@@ -58,45 +66,123 @@ function NeedsYou({ t, onGo }: { t: Overview['totals']; onGo: (id: string) => vo
   )
 }
 
-function Strip({ t }: { t: Overview['totals'] }) {
-  const cells: [string, number, string][] = [
-    ['Members', t.users, `${formatNumber(t.signups7)} joined this week`],
-    ['Active today', t.dau, `${formatNumber(t.wau)} this week`],
-    ['Code judged', t.submissions, 'last 30 days'],
-    ['GATE answers', t.gate_attempts, 'last 30 days'],
+type MetricId = 'members' | 'active' | 'judged' | 'gate'
+interface Metric {
+  id: MetricId
+  label: string
+  value: number
+  foot: string
+  series: number[]
+  /** What one point of the chart is. */
+  unit: string
+}
+
+const sum = (xs: number[]) => xs.reduce((a, b) => a + (b || 0), 0)
+
+/** The last 7 days against the 7 before them, in words ("Up 4 on last week"). */
+function weekChange(series: number[], mean = false): { text: string; trend: 'up' | 'down' | 'flat' } {
+  const now = sum(series.slice(-7))
+  const before = sum(series.slice(-14, -7))
+  const d = mean ? Math.round((now - before) / 7) : now - before
+  if (d === 0) return { text: 'Same as last week', trend: 'flat' }
+  return { text: `${d > 0 ? 'Up' : 'Down'} ${formatNumber(Math.abs(d))} on last week`, trend: d > 0 ? 'up' : 'down' }
+}
+
+/** The four key numbers. Counts labelled "last 30 days" are the sums of the 30-day series. */
+function metricsOf(data: Overview): Metric[] {
+  const t = data.totals
+  return [
+    { id: 'members', label: 'Members', value: t.users, foot: `${formatNumber(t.signups7)} joined this week`, series: data.series.signups, unit: 'Sign-ups' },
+    { id: 'active', label: 'Active today', value: t.dau, foot: `${formatNumber(t.wau)} this week`, series: data.series.dau, unit: 'Active members' },
+    { id: 'judged', label: 'Code judged', value: sum(data.series.submissions), foot: 'last 30 days', series: data.series.submissions, unit: 'Runs judged' },
+    { id: 'gate', label: 'GATE answers', value: sum(data.series.gate), foot: 'last 30 days', series: data.series.gate, unit: 'GATE answers' },
   ]
+}
+
+function Spark({ series }: { series: number[] }) {
+  const data = series.map((v, i) => ({ i, v }))
   return (
-    <dl className="adi-strip">
-      {cells.map(([label, value, foot]) => (
-        <div key={label} className="adi-strip-cell">
-          <dt>{label}</dt>
-          <dd>
-            <NumberFlow value={value} className="adi-strip-n" />
-            <span className="adi-strip-foot">{foot}</span>
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className="adi-spark" aria-hidden="true" inert>
+      <ResponsiveContainer width="100%" height="100%">
+        <AreaChart data={data} margin={{ top: 2, right: 0, bottom: 0, left: 0 }} accessibilityLayer={false}>
+          <Area type="monotone" dataKey="v" stroke="var(--link)" strokeWidth={1.5} fill="var(--link)" fillOpacity={0.1} isAnimationActive={false} />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
+  )
+}
+
+function Cards({ metrics, pick, onPick }: { metrics: Metric[]; pick: MetricId; onPick: (m: MetricId) => void }) {
+  return (
+    <div className="adi-cards" role="group" aria-label="Key numbers; pick one to chart it">
+      {metrics.map((m) => {
+        const ch = weekChange(m.series, m.id === 'active')
+        return (
+          <button key={m.id} type="button" className="adi-card" aria-pressed={pick === m.id} onClick={() => onPick(m.id)}>
+            <span className="adi-card-label">{m.label}</span>
+            <NumberFlow value={m.value} className="adi-card-n" />
+            <span className="adi-card-trend" data-trend={ch.trend}>
+              {ch.text}
+            </span>
+            <span className="adi-card-foot">{m.foot}</span>
+            <Spark series={m.series} />
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function Quick({ onGo, reports }: { onGo: (id: string) => void; reports: number }) {
+  const navigate = useNavigate()
+  const [q, setQ] = useState('')
+  const find = (e: FormEvent) => {
+    e.preventDefault()
+    const v = q.trim()
+    navigate(v ? `${adminPath('users')}?q=${encodeURIComponent(v)}` : adminPath('users'))
+  }
+  return (
+    <section className="adi-quick" aria-label="Quick actions">
+      <form role="search" className="adi-find" onSubmit={find}>
+        <Icon icon={Search} size={16} className="adi-find-icon" />
+        <label htmlFor="adi-find-q" className="sr-only">
+          Find a member
+        </label>
+        <input id="adi-find-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a member" title="Search by name, username or email" autoComplete="off" />
+        <button type="submit" className="adi-find-go">
+          Find
+        </button>
+      </form>
+      <div className="adi-actions">
+        <button type="button" className="adi-action" onClick={() => onGo('moderation')}>
+          <Icon icon={Flag} size={16} /> Review reports{reports > 0 ? ` (${formatNumber(reports)})` : ''}
+        </button>
+        <button type="button" className="adi-action" onClick={() => onGo('announcements')}>
+          <Icon icon={Megaphone} size={16} /> Post an announcement
+        </button>
+        <button type="button" className="adi-action" onClick={() => onGo('system')}>
+          <Icon icon={Activity} size={16} /> Server health
+        </button>
+      </div>
+    </section>
   )
 }
 
 const day = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
 
-function Chart({ days, signups, active }: { days: string[]; signups: number[]; active: number[] }) {
+function Chart({ days, metric }: { days: string[]; metric: Metric }) {
   const [table, setTable] = useState(false)
-  const data = days.map((d, i) => ({ d, s: signups[i] ?? 0, a: active[i] ?? 0 }))
-  const empty = signups.every((v) => !v) && active.filter((v) => v > 0).length < 3
+  const data = days.map((d, i) => ({ d, v: metric.series[i] ?? 0 }))
+  const empty = metric.series.filter((v) => v > 0).length < 3
+  const title = `${metric.unit} per day`
   return (
     <section className="adi-block" aria-labelledby="adi-chart">
       <div className="adi-block-head">
         <h2 id="adi-chart" className="adi-h2">
-          Sign-ups and active members
+          {title}
         </h2>
-        <span className="adi-legend" aria-hidden="true">
-          <i data-k="a" /> Active <i data-k="s" /> Sign-ups
-        </span>
         <span className="adi-spacer" />
-        <span className="adi-fact">Last 30 days</span>
+        <span className="adi-fact">Last 30 days · {formatNumber(sum(metric.series))} in all</span>
         <button type="button" className="adi-linkbtn" aria-pressed={table} onClick={() => setTable((v) => !v)}>
           {table ? 'Show as chart' : 'Show as table'}
         </button>
@@ -105,40 +191,37 @@ function Chart({ days, signups, active }: { days: string[]; signups: number[]; a
       {table ? (
         <div className="adi-tablewrap">
           <table className="adi-table">
-            <caption className="sr-only">Sign-ups and active members per day, last 30 days</caption>
+            <caption className="sr-only">{title}, last 30 days</caption>
             <thead>
               <tr>
                 <th scope="col">Day</th>
-                <th scope="col">Sign-ups</th>
-                <th scope="col">Active</th>
+                <th scope="col">{metric.unit}</th>
               </tr>
             </thead>
             <tbody>
               {data.map((r) => (
                 <tr key={r.d}>
                   <th scope="row">{day(r.d)}</th>
-                  <td className="tnum">{formatNumber(r.s)}</td>
-                  <td className="tnum">{formatNumber(r.a)}</td>
+                  <td className="tnum">{formatNumber(r.v)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <div className="adi-chart" role="img" aria-label={`Sign-ups and active members per day, last 30 days. Today: ${formatNumber(signups.at(-1) ?? 0)} sign-ups, ${formatNumber(active.at(-1) ?? 0)} active.`}>
+        <div className="adi-chart" role="img" aria-label={`${title}, last 30 days. Today: ${formatNumber(metric.series.at(-1) ?? 0)}.`}>
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
               <CartesianGrid vertical={false} stroke="var(--hair)" />
-              <XAxis dataKey="d" tickFormatter={day} interval={6} tickLine={false} axisLine={false} tick={{ fill: 'var(--text-3)', fontSize: 12 }} dy={6} />
-              <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={44} tick={{ fill: 'var(--text-3)', fontSize: 12 }} tickFormatter={(v: number) => formatCompact(v)} />
+              <XAxis dataKey="d" tickFormatter={day} interval="preserveStartEnd" minTickGap={28} tickLine={false} axisLine={false} tick={{ fill: 'var(--text-2)', fontSize: 12 }} dy={6} />
+              <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={44} tick={{ fill: 'var(--text-2)', fontSize: 12 }} tickFormatter={(v: number) => formatCompact(v)} />
               <Tooltip
                 cursor={{ stroke: 'var(--hair)' }}
                 contentStyle={{ background: 'var(--surface-3)', border: 0, borderRadius: 6, color: 'var(--text)', boxShadow: 'var(--shadow-float)', fontSize: 13 }}
                 labelFormatter={(d) => day(String(d))}
-                formatter={(v, k) => [formatNumber(Number(v)), k === 's' ? 'Sign-ups' : 'Active']}
+                formatter={(v) => [formatNumber(Number(v)), metric.unit]}
               />
-              <Area type="monotone" dataKey="a" stroke="var(--text)" strokeWidth={1.5} fill="var(--text)" fillOpacity={0.06} isAnimationActive={false} activeDot={{ r: 3, fill: 'var(--link)', stroke: 'var(--bg)' }} />
-              <Area type="monotone" dataKey="s" stroke="var(--text)" strokeOpacity={0.4} strokeWidth={1.5} fill="none" isAnimationActive={false} activeDot={{ r: 3, fill: 'var(--link)', stroke: 'var(--bg)' }} />
+              <Area type="monotone" dataKey="v" stroke="var(--link)" strokeWidth={2} fill="var(--link)" fillOpacity={0.12} isAnimationActive={false} activeDot={{ r: 4, fill: 'var(--link)', stroke: 'var(--bg)' }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -289,6 +372,7 @@ function Speed({ onGo }: { onGo: (id: string) => void }) {
 
 export function DashboardInk({ onOpenUser, onGo }: { onOpenUser: (u: string) => void; onGo: (id: string) => void }) {
   const { data, error, refetch } = useApi(() => api.get<Overview>('/api/admin/overview'), [], { cacheKey: 'admin:overview' })
+  const [pick, setPick] = useState<MetricId>('active')
   if (error && !data) return <Retry what="the dashboard" onRetry={refetch} />
   if (!data)
     return (
@@ -299,11 +383,14 @@ export function DashboardInk({ onOpenUser, onGo }: { onOpenUser: (u: string) => 
       </div>
     )
   const t = data.totals
+  const metrics = metricsOf(data)
+  const metric = metrics.find((m) => m.id === pick) ?? metrics[0]!
   return (
     <div className="adi">
       <NeedsYou t={t} onGo={onGo} />
-      <Strip t={t} />
-      <Chart days={data.days} signups={data.series.signups} active={data.series.dau} />
+      <Quick onGo={onGo} reports={t.open_reports} />
+      <Cards metrics={metrics} pick={metric.id} onPick={setPick} />
+      <Chart key={metric.id} days={data.days} metric={metric} />
       <div className="adi-two">
         <Recent data={data} onOpenUser={onOpenUser} onGo={onGo} />
         <Budgets t={t} />

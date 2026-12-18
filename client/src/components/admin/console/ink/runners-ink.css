@@ -84,3 +84,10 @@
   :root[data-ui='ink'] .rni-wide { display: none; }
   :root[data-ui='ink'] .rni-cact { margin-inline-start: 0; }
 }
+
+/* Phones: each service reads as a card: name, note and status, then the switch. */
+:root[data-ui='ink'] .rni-phone { display: none; }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .rni-table .rni-statcol { display: none; }
+  :root[data-ui='ink'] .rni-phone { display: block; margin-block-start: var(--s2); }
+}
