@@ -755,7 +755,9 @@
 :root[data-ui='ink'] [data-slot='avatar-badge'] { display: none; } /* presence is a word, not a dot (01 §11.30) */
 :root[data-ui='ink'] [data-slot='avatar-group'] > * { margin-inline: 0; }
 :root[data-ui='ink'] [data-slot='avatar-group'] > :is([data-slot='avatar'], [data-slot='avatar-group-count']) { box-shadow: 0 0 0 2px var(--bg); }
-:root[data-ui='ink'] [data-slot='avatar-group'] > :is([data-slot='avatar'], [data-slot='avatar-group-count']) + * { margin-inline-start: -6px; }
+/* The overlap without a sibling selector: a `[data-slot] + *` rule makes Chrome re-check every data-slot element's siblings on each DOM change, which doubled a lesson stage step's layout on phones (lesson-run smoothness). Each face moves back 6px; the group's padding gives the first one its place back. */
+:root[data-ui='ink'] [data-slot='avatar-group'] { padding-inline-start: 6px; }
+:root[data-ui='ink'] [data-slot='avatar-group'] > :is([data-slot='avatar'], [data-slot='avatar-group-count']) { margin-inline-start: -6px; }
 :root[data-ui='ink'] [data-slot='avatar-group-count'] { border-radius: var(--r-full); background-color: var(--avatar-1); color: var(--text-2); font: var(--w-label) 12px / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
 
 /* ═════════════ 2b: overlays (01 §11.17–11.26) ═════════════
@@ -1444,7 +1446,8 @@
 }
 /* one chevron that turns, instead of two that swap */
 :root[data-ui='ink'] [data-slot='accordion-trigger'] > [data-slot='accordion-trigger-icon']:first-of-type { display: inline-block; }
-:root[data-ui='ink'] [data-slot='accordion-trigger'] > [data-slot='accordion-trigger-icon'] + [data-slot='accordion-trigger-icon'] { display: none; }
+/* The second (up) chevron, named by its own class: no sibling selector (see the avatar group). */
+:root[data-ui='ink'] [data-slot='accordion-trigger'] > .lucide-chevron-up[data-slot='accordion-trigger-icon'] { display: none; }
 :root[data-ui='ink'] [data-slot='accordion-trigger'][aria-expanded='true'] > [data-slot='accordion-trigger-icon']:first-of-type { transform: rotate(180deg); }
 /* Empty states placed in a page's content column (02-shell.md §21.1): left-aligned, a 20px glyph, up to 3 close matches. */
 :root[data-ui='ink'] [data-slot='empty-state'][data-align='start'] { padding-inline: 0; }
