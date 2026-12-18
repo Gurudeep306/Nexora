@@ -124,6 +124,43 @@ const mentionsOf = (text) => {
   return [...out].slice(0, 10);
 };
 
+/** A linked judge's saved rating history (stats_json.history: [{ at, rating, name }]), oldest first. */
+function ratingHistoryOf(statsJson) {
+  const list = parseJson(statsJson, {})?.history;
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((h) => h && Number.isFinite(Number(h.rating)) && Number.isFinite(Number(h.at)))
+    .map((h) => ({ at: Number(h.at), rating: Math.round(Number(h.rating)), name: String(h.name || "").slice(0, 120) }))
+    .sort((a, b) => a.at - b.at)
+    .slice(-200);
+}
+
+/**
+ * Subject strengths for the profile: Courses mastery per subject (nexus_scores.subjects,
+ * the Ranks tab's numbers), strongest first, with the rank word (Novice … Master).
+ */
+function profileSubjects(subjectsJson) {
+  const map = parseJson(subjectsJson, {}) || {};
+  const ids = Object.keys(map).filter((id) => Number(map[id]) > 0);
+  if (!ids.length) return [];
+  const { TIERS, tierFor } = require("../nexus/ranks");
+  let reg = null;
+  try {
+    reg = require("../nexus/subjects").loadRegistry(require("../nexus/dsa-nodes").NEXUS_NODES);
+  } catch {
+    reg = null;
+  }
+  return ids
+    .filter((id) => !reg || reg.subjects.has(id))
+    .map((id) => {
+      const meta = reg?.subjects.get(id)?.meta;
+      const progress = Math.max(0, Math.min(100, Math.round(Number(map[id]) || 0)));
+      return { id, name: meta?.name || id.toUpperCase(), short: meta?.short || null, progress, tier: TIERS[tierFor(progress)] };
+    })
+    .sort((a, b) => b.progress - a.progress || a.name.localeCompare(b.name))
+    .slice(0, 8);
+}
+
 function createSocialRouter(deps) {
   const { all, get, run, realtime, isTrustedOrigin, calcLevel, calcStreak } = deps;
   const router = express.Router();
@@ -1666,7 +1703,7 @@ function createSocialRouter(deps) {
       // This user's progress is read ONCE (by index) and joined with the
       // in-memory problem catalog for the totals, difficulty split, topics
       // and recent solves (was four passes over progress + a lookup per row).
-      const [progRows, catalog, heat, gate, gateTests, contests, langs, achievements, prof, recentPosts, feed, streak, linked] = await Promise.all([
+      const [progRows, catalog, heat, gate, gateTests, contests, langs, achievements, prof, recentPosts, feed, streak, linked, nexusRow] = await Promise.all([
         all("SELECT problem_rowid, status, solved_at, xp_earned FROM progress WHERE username = ?", [u]),
         getCatalog(),
         all(
@@ -1684,10 +1721,11 @@ function createSocialRouter(deps) {
           [u],
         ).catch(() => null),
         all(
-          `SELECT cp.contest_id, cp.score,
+          `SELECT cp.contest_id, cp.score, cc.title, cc.start_time,
              (SELECT COUNT(*) FROM contest_participants c2 WHERE c2.contest_id = cp.contest_id AND c2.score > cp.score) AS better,
              (SELECT COUNT(*) FROM contest_participants c3 WHERE c3.contest_id = cp.contest_id) AS total
-           FROM contest_participants cp WHERE cp.username = ? ORDER BY cp.id LIMIT 200`,
+           FROM contest_participants cp LEFT JOIN custom_contests cc ON cc.id = cp.contest_id
+           WHERE cp.username = ? ORDER BY cp.id LIMIT 200`,
           [u],
         ).catch(() => []),
         all(
@@ -1713,10 +1751,12 @@ function createSocialRouter(deps) {
         calcStreak(u),
         // Verified judge accounts only (the owner proved them; handles are public on the judges).
         all(
-          `SELECT platform, handle, rating, max_rating, rank, solved, last_import FROM linked_accounts
+          `SELECT platform, handle, rating, max_rating, rank, solved, last_import, stats_json FROM linked_accounts
            WHERE username = ? AND verified_at IS NOT NULL ORDER BY platform`,
           [u],
         ).catch(() => []),
+        // Courses mastery per subject (the numbers Courses → Ranks shows), saved on their own visits.
+        get("SELECT subjects FROM nexus_scores WHERE username = ?", [u]).catch(() => null),
       ]);
       const totals = { xp: 0, solved: 0, attempted: progRows.length };
       const solvedRows = [];
@@ -1762,13 +1802,20 @@ function createSocialRouter(deps) {
 
       // House contest rating: everyone starts at 1200; each contest with ≥2
       // players moves it by up to ±100 depending on where you finished.
+      // ratingHistory: the same rule, contest by contest in the order they ran
+      // (the total doesn't depend on the order), for the profile's graph.
       let rating = 1200;
       let rated = 0;
-      for (const c of contests) {
+      const ratingHistory = [];
+      const byStart = contests.slice().sort((a, b) => String(a.start_time || "").localeCompare(String(b.start_time || "")));
+      for (const c of byStart) {
         if (c.total < 2) continue;
         rated++;
-        rating += Math.round(100 * (1 - (2 * c.better) / (c.total - 1)));
+        const change = Math.round(100 * (1 - (2 * c.better) / (c.total - 1)));
+        rating += change;
+        ratingHistory.push({ at: Date.parse(c.start_time) || null, title: c.title || "A contest", rating, change, place: c.better + 1, of: c.total, link: `/contests/${c.contest_id}` });
       }
+      const subjects = profileSubjects(nexusRow?.subjects);
 
       const pins = (parseJson(prof?.pinned, []) || []).slice(0, 3);
       const pinnedPostIds = pins.filter((p) => p.type === "post").map((p) => Number(p.id));
@@ -1804,7 +1851,7 @@ function createSocialRouter(deps) {
           streak: { current: streak.current, best: streak.best },
           difficulty: byDiff,
           gate: { attempted: gate?.n || 0, correct: gate?.c || 0, accuracy: gate?.n ? Math.round((100 * (gate.c || 0)) / gate.n) : null, tests: gateTests?.n || 0, best_score: gateTests?.best ?? null, best_percentile: gateTests?.pct ?? null },
-          contests: { joined: contests.length, rated, rating: rated ? rating : null },
+          contests: { joined: contests.length, rated, rating: rated ? rating : null, best: rated ? Math.max(...ratingHistory.map((r) => r.rating)) : null },
         },
         heatmap: heat.map((d) => ({ date: d.date, count: (d.s || 0) + (d.g || 0), solved: d.s || 0, gate: d.g || 0, xp: d.xp || 0 })),
         topics,
@@ -1812,7 +1859,18 @@ function createSocialRouter(deps) {
         achievements,
         pinned,
         timeline,
-        linked: linked.map((l) => ({ platform: l.platform, handle: l.handle, rating: l.rating ?? null, max_rating: l.max_rating ?? null, rank: l.rank || null, solved: l.solved ?? null, last_import: l.last_import ?? null })),
+        linked: linked.map((l) => ({
+          platform: l.platform,
+          handle: l.handle,
+          rating: l.rating ?? null,
+          max_rating: l.max_rating ?? null,
+          rank: l.rank || null,
+          solved: l.solved ?? null,
+          last_import: l.last_import ?? null,
+          history: ratingHistoryOf(l.stats_json),
+        })),
+        ratingHistory,
+        subjects,
       });
     }),
   );
@@ -1931,4 +1989,4 @@ const SOCIAL_USER_COLUMNS = [
   ["social_notifications", "username"], ["social_notifications", "actor"], ["social_profiles", "username"],
 ];
 
-module.exports = { createSocialRouter, SOCIAL_USER_COLUMNS, hashtagsOf, mentionsOf };
+module.exports = { createSocialRouter, SOCIAL_USER_COLUMNS, hashtagsOf, mentionsOf, ratingHistoryOf, profileSubjects };

@@ -43,6 +43,7 @@ import { getActiveCall } from '@/live/activeCall'
 import { TabBar } from './TabBar'
 import { YouSheet } from './YouSheet'
 import { edgePeek, focusMode, isReaderPath } from './nav'
+import { areaHue } from '@/components/ink/areas'
 import { getShell, setDevice, useShell } from './shellStore'
 import { useFinePointer, useViewport } from './useViewport'
 import { useKeys } from './keys/useKeys'
@@ -317,7 +318,7 @@ export function InkShell() {
       )}
       <ShortcutSheet />
 
-      <div className="ink-shell" data-focus={focus} style={{ ['--sb-w' as string]: spacer, ['--rp-col' as string]: panelCol }}>
+      <div className="ink-shell" data-focus={focus} data-area={areaHue(pathname)} style={{ ['--sb-w' as string]: spacer, ['--rp-col' as string]: panelCol }}>
         {focus !== 'exam' && !phone && columnMode !== 'hidden' && (
           <Sidebar mode={columnMode === 'rail' ? 'rail' : 'expanded'} onToggle={() => toggle(false)} />
         )}

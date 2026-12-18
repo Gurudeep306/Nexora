@@ -66,7 +66,7 @@ const PARTS = [
 
   // Always on: sign-in, settings, the look and Admin can't be switched off here.
   { id: "settings", label: "Settings and Appearance", pages: "^/(settings|theme)(/|$)", core: true, files: ["client/src/pages/SettingsPage.tsx", "client/src/pages/ThemeCentrePage.tsx", "client/src/components/account/", "client/src/components/look/"] },
-  { id: "auth", label: "Sign-in and sign-up", pages: "^/(auth|welcome)(/|$)", core: true, files: ["client/src/pages/AuthPage.tsx", "client/src/pages/WelcomePage.tsx", "src/routes/auth.js"] },
+  { id: "auth", label: "Sign-in and sign-up", pages: "^/(auth|welcome)(/|$)", core: true, files: ["client/src/pages/auth/AuthInk.tsx", "client/src/pages/WelcomePage.tsx", "src/routes/auth.js"] },
   { id: "admin", label: "Admin", pages: "^/admin(/|$)", core: true, files: ["client/src/pages/AdminPage.tsx", "client/src/components/admin/", "src/routes/admin.js", "src/authz/"] },
 ];
 

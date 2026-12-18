@@ -53,7 +53,7 @@
 /* Map tab: the chapter web (SubjectWeb) in the Ink look. Colour means state only:
    no subject tone; a finished chapter's number is filled ink, one under way has an
    ink ring, the rest a quiet outline. Nothing is faded, so every title keeps full contrast. */
-:root[data-ui='ink'] .sj-map { display: grid; gap: var(--s4); margin-block-start: var(--s2); }
+:root[data-ui='ink'] .sj-map { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin-block-start: var(--s2); }
 :root[data-ui='ink'] .sj-map-lead { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .sj-map .sw { margin: 0; --cm-tone: var(--text); }
 :root[data-ui='ink'] .sj-map .sw-chapter {
