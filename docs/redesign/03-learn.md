@@ -798,9 +798,10 @@ Index   Map   Ranks   Tutorials   Guided paths                   ← underline t
   one line
   12 of 36 lessons · next: Process states
   [            Continue            ]   (sticky bottom bar once scrolled off)
-  Lessons  Questions  Skills  Plan  Leaderb…  ⟩ (scrolls sideways, edge fade 24px)
+  Lessons  Map  Questions  Skills  Plan  Leaderb…  ⟩ (scrolls sideways, edge fade 24px)
   ```
-  ⋯ menu: Search questions, Past GATE questions, Practice problems (DSA), Show map, Today's plan, Share, Copy link.
+  ⋯ menu: Search questions, Past GATE questions, Practice problems (DSA), Show map (opens the Map tab), Today's plan, Share, Copy link.
+  **Map tab** (owner's ask, 2026-12-18): the subject's chapter web (`SubjectWeb`, real prerequisite links, progress per chapter, each chapter opens at its next lesson) in the Ink look, as its own tab after Lessons, offered when the subject has two or more chapters. It never sits above the tabs; on a phone it is drawn as rows top to bottom.
 - **Parts**: top-bar breadcrumb (shell); `PageHeader` with `title`, `line`, `ReadingLine` slot; `Tabs` underline; `DropdownMenu`; `Sheet` (description, map).
 - **Features**:
   - **Deep links show their tab**: on load with `?view=`, scroll so the tab bar sits under the top bar and move focus to the tab panel (`research/15` §6). Tab change replaces the URL (no history step).
@@ -825,7 +826,7 @@ Index   Map   Ranks   Tutorials   Guided paths                   ← underline t
 - **Build steps**:
   1. Branch `redesign/learn-subject`.
   2. Split `SubjectPage.tsx` into `pages/subject/SubjectPage.tsx` (frame), `LessonsTab.tsx`, `QuestionsTab.tsx`, `SkillsTab.tsx`, `PlanTab.tsx`, `BoardTab.tsx`, `SkillPage.tsx` (§F). Keep the data hooks.
-  3. Delete the in-page `<nav aria-label="Where you are">` crumbs, the rank seal block, `HistorySpark` here, and `<SubjectWeb>`; delete `components/courses/SubjectWeb.tsx`, `ChapterTrail.tsx`, `MiniWeb.tsx` when nothing imports them.
+  3. Delete the in-page `<nav aria-label="Where you are">` crumbs, the rank seal block, `HistorySpark` here, and `<SubjectWeb>` above the tabs (it moves to the Map tab); delete `ChapterTrail.tsx` and `MiniWeb.tsx` when nothing imports them.
   4. Rename tab ids: `contents` → `skills` (`?view=contents` stays as an alias), `board` → `leaderboard` (alias `board`, `ranks`).
 - **Done when**: `/courses/os?view=questions` opens with the Questions tab in view and focused; no web above the tabs; no dial; axe 0; light/dark/360.
 

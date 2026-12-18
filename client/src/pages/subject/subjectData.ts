@@ -6,8 +6,8 @@
 
 // ───────────── Tabs (D0) ─────────────
 
-export type SubjectTab = 'lessons' | 'questions' | 'skills' | 'plan' | 'leaderboard'
-export const SUBJECT_TABS: readonly SubjectTab[] = ['lessons', 'questions', 'skills', 'plan', 'leaderboard']
+export type SubjectTab = 'lessons' | 'map' | 'questions' | 'skills' | 'plan' | 'leaderboard'
+export const SUBJECT_TABS: readonly SubjectTab[] = ['lessons', 'map', 'questions', 'skills', 'plan', 'leaderboard']
 
 /** Old view names that still open their tab (D0 step 4): contents → skills; board and ranks → leaderboard. */
 const ALIASES: Record<string, SubjectTab> = { contents: 'skills', board: 'leaderboard', ranks: 'leaderboard' }
@@ -15,11 +15,13 @@ const ALIASES: Record<string, SubjectTab> = { contents: 'skills', board: 'leader
 export interface TabsOffered {
   lessons: boolean
   questions: boolean
+  /** The chapter web: only for a subject with two or more chapters on the Courses tree. */
+  map?: boolean
 }
 
-/** The tabs a subject shows: Lessons only with written lessons, Questions only with a question bank. */
+/** The tabs a subject shows: Lessons only with written lessons, Map only with a chapter web, Questions only with a question bank. */
 export function tabsFor(o: TabsOffered): SubjectTab[] {
-  return SUBJECT_TABS.filter((t) => (t === 'lessons' ? o.lessons : t === 'questions' ? o.questions : true))
+  return SUBJECT_TABS.filter((t) => (t === 'lessons' ? o.lessons : t === 'questions' ? o.questions : t === 'map' ? !!o.map : true))
 }
 
 /**
@@ -48,6 +50,7 @@ export function tabSearch(tab: SubjectTab, search: string, offered: TabsOffered)
 
 export const TAB_LABEL: Record<SubjectTab, string> = {
   lessons: 'Lessons',
+  map: 'Map',
   questions: 'Questions',
   skills: 'Skills',
   plan: 'Plan',

@@ -24,6 +24,20 @@ test('tabs: aliases, fallbacks and the remembered tab', async () => {
   assert.equal(tabFrom('skills', book, 'plan'), 'skills')
   assert.equal(tabSearch('lessons', '?view=plan&scope=gate', book), '?scope=gate')
   assert.equal(tabSearch('plan', '', book), '?view=plan')
+  // The chapter web: a Map tab right after Lessons, only when the subject has one.
+  const webbed = { lessons: true, questions: true, map: true }
+  assert.deepEqual(tabsFor(webbed), ['lessons', 'map', 'questions', 'skills', 'plan', 'leaderboard'])
+  assert.equal(tabFrom('map', webbed), 'map')
+  assert.equal(tabFrom('map', book), 'lessons', 'no web, no Map tab')
+  assert.equal(tabSearch('map', '', webbed), '?view=map')
+})
+
+test('the subject page shows its chapter web in the Map tab', () => {
+  const fs = require('node:fs')
+  const s = fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'pages', 'subject', 'InkSubject.tsx'), 'utf8')
+  assert.match(s, /map: webChapters >= 2/)
+  assert.match(s, /tab === 'map' \? \([\s\S]*?<SubjectWeb subjectId=\{subject\} \/>/)
+  assert.match(s, /offered\.map \? go\('map'\)/, 'Show map opens the Map tab')
 })
 
 test('book: next lesson, the reading line and row facts', async () => {
