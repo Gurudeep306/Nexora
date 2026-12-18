@@ -104,6 +104,7 @@ const intParam = (v, dflt = 0) => {
   const n = Number.parseInt(v, 10);
   return Number.isFinite(n) && n >= 0 ? n : dflt;
 };
+const { bandOf } = require("../difficulty");
 const parseJson = (v, dflt = null) => {
   if (v == null || v === "") return dflt;
   try {
@@ -1770,7 +1771,7 @@ function createSocialRouter(deps) {
       const diffCount = new Map();
       for (const { pb } of solvedRows) {
         const rt = pb.rating;
-        const d = rt == null || rt === 0 ? "unrated" : rt < 1200 ? "easy" : rt < 1800 ? "medium" : "hard";
+        const d = bandOf(rt);
         diffCount.set(d, (diffCount.get(d) || 0) + 1);
       }
       const diff = [...diffCount.entries()].map(([d, n]) => ({ d, n }));

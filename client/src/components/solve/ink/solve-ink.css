@@ -267,3 +267,10 @@
 :root[data-ui='ink'] .sv[data-viewport='phone'] .sv-strip { gap: var(--s2); }
 :root[data-ui='ink'] .sv[data-viewport='phone'] .sv-source,
 :root[data-ui='ink'] .sv[data-viewport='phone'] .sv-meta { display: none; }
+
+/* The solve timer (SolveTimer.tsx): the time beside Run and Submit; quiet when paused. */
+:root[data-ui='ink'] .sv-timer { display: inline-flex; align-items: center; gap: 2px; }
+:root[data-ui='ink'] .sv-timer-time { font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .sv-timer[data-running] .sv-timer-time { color: var(--text); }
+:root[data-ui='ink'] .sv-timer:not([data-running]) .sv-timer-time { color: var(--text-2); }
+:root[data-ui='ink'] .sv-timer-paused { color: var(--text-2); font-size: var(--t-cap); }

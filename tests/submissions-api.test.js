@@ -95,6 +95,11 @@ test('the list is yours only, newest first, with the summary line', async () => 
   assert.equal(r.body.total, 4);
   assert.equal(r.body.summary.acceptedShare, 0.5);
   assert.ok(['cpp', 'python'].includes(r.body.summary.topLanguage));
+  // At a glance: verdict counts of the runs shown (they add up) and 14 days, oldest first, ending today.
+  assert.equal(r.body.summary.verdicts.reduce((n, v) => n + v.count, 0), 4);
+  assert.equal(r.body.summary.verdicts.find((v) => v.verdict === 'AC').count, 2);
+  assert.equal(r.body.summary.last14.length, 14);
+  assert.equal(r.body.summary.last14[13].day, new Date().toISOString().slice(0, 10));
   const wa = r.body.items.find((x) => x.id === ids.a1);
   assert.deepEqual([wa.verdict, wa.failedTest, wa.passed, wa.total, wa.title], ['WA', 7, 6, 10, 'Theatre Square']);
   assert.equal((await call('GET', '/api/submissions')).status, 401);

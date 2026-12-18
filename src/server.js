@@ -992,7 +992,7 @@ async function userProgressMap(ids) {
 /**
  * The Problems page's overview: how many problems each platform has, how many
  * sit in each difficulty band (the same bands as the difficulty badge:
- * easy < 1200, medium < 1600, hard 1600+) and how many of those the signed-in
+ * easy < 1200, medium < 1900, hard 1900+, src/difficulty.js) and how many of those the signed-in
  * member has solved, the most common topics, and one problem of the day (the
  * same for everyone on a given date in India, picked from the rated 800–1600
  * problems). Counts come from the in-memory catalog; only this member's
@@ -1003,7 +1003,7 @@ app.get("/api/problems/summary", async (req, res) => {
     const catalog = await getCatalog();
     const exclude = await require("./sources").disabledPlatforms();
     const open = filterIndices(catalog, { exclude });
-    const band = (r) => (!(r > 0) ? "unrated" : r < 1200 ? "easy" : r < 1600 ? "medium" : "hard");
+    const band = require("./difficulty").bandOf;
     const platforms = new Map();
     const bands = { easy: { total: 0, solved: 0 }, medium: { total: 0, solved: 0 }, hard: { total: 0, solved: 0 }, unrated: { total: 0, solved: 0 } };
     const topicCount = new Map();

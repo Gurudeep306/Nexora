@@ -22,6 +22,7 @@ import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@/compon
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/sc/popover'
 import { SearchInput, useToast } from '@/components/ui'
 import { isTyping } from '@/components/shell/keys/keymap'
+import { useViewport } from '@/components/shell/useViewport'
 import { CountLine } from '@/components/ink/CountLine'
 import { DifficultyMeter } from '@/components/ink/DifficultyMeter'
 import { StatusGlyph } from '@/components/ink/StatusGlyph'
@@ -59,6 +60,7 @@ import {
   type SortKey,
   type StatusFilter,
 } from './problemsLogic'
+import { BandStrip, QuickFilters } from './QuickFilters'
 import './problems-ink.css'
 
 const PAGE = 100
@@ -73,6 +75,7 @@ function topicsOf(p: Problem): string[] {
 }
 
 export default function ProblemsInk() {
+  const vp = useViewport()
   const [params, setParams] = useSearchParams()
   const f = useMemo(() => fromParams(params), [params])
   const navigate = useNavigate()
@@ -223,7 +226,8 @@ export default function ProblemsInk() {
           </span>
         ),
       }),
-      col.accessor((r) => topicsOf(r).join(', '), {
+      // Tablets drop Topics (the quick filters above still show them); phones use the kit's rows.
+      ...(vp === 'tablet' ? [] : [col.accessor((r) => topicsOf(r).join(', '), {
         id: 'topics',
         header: 'Topics',
         size: 220,
@@ -242,10 +246,10 @@ export default function ProblemsInk() {
             </span>
           )
         },
-      }),
+      })]),
       col.accessor('rating', { header: 'Difficulty', size: 120, enableSorting: false, cell: (c) => <DifficultyMeter rating={c.getValue()} /> }),
     ],
-    [],
+    [vp],
   )
 
   const progress = progressParts(summary.data)
@@ -365,6 +369,8 @@ export default function ProblemsInk() {
   const noResults = list.data && total === 0 && filtered
   return (
     <IndexTemplate header={header} toolbar={toolbar} className="ipb">
+      {username && summary.data && summary.data.total > 0 && <BandStrip s={summary.data} />}
+      <QuickFilters f={f} s={summary.data ?? null} signedIn={!!username} onApply={(n) => apply(n)} />
       {noResults ? (
         <div className="ipb-none">
           <p className="ipb-none-line">{noMatchLine(f, toks)}</p>

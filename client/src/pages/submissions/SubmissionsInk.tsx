@@ -52,6 +52,8 @@ import {
   type SubFilters,
   type SubmissionItem,
 } from './submissionsLogic'
+import { StatCard } from '@/components/ink/premium'
+import { CircleCheck, Code2, ListChecks } from '@/components/icon/lucide'
 import './submissions-ink.css'
 
 const PAGE = 50
@@ -60,7 +62,7 @@ interface ListResponse {
   ok: boolean
   items: SubmissionItem[]
   total: number
-  summary: { count: number; acceptedShare: number; topLanguage: string | null }
+  summary: { count: number; acceptedShare: number; topLanguage: string | null; verdicts?: { verdict: string; count: number }[]; last14?: { day: string; runs: number }[] }
   facets: { languages: { value: string; count: number }[]; sources: { value: string; count: number }[] }
 }
 
@@ -188,7 +190,7 @@ export default function SubmissionsInk() {
         header: 'Verdict',
         size: 200,
         enableSorting: false,
-        cell: (c) => <span className="isb-verdict" data-ok={c.row.original.verdict === 'AC' || undefined}>{c.getValue()}</span>,
+        cell: (c) => <span className="isb-verdict" data-ok={c.row.original.verdict === 'AC' || undefined} data-tone={toneOf(c.row.original.verdict)}>{c.getValue()}</span>,
       }),
       col.accessor((r) => langLabel(r.language), { id: 'language', header: 'Language', size: 96, enableSorting: false }),
       // Narrower windows drop Memory, then Time (both stay in the submission's facts).
@@ -278,6 +280,7 @@ export default function SubmissionsInk() {
         </div>
       ) : (
         <>
+          {list.data && <AtAGlance s={list.data.summary} f={f} onApply={apply} />}
           <DataTable
             id="submissions"
             label="Submissions"
@@ -419,6 +422,52 @@ function FilterForm({ f, now, facets, onChange }: { f: SubFilters; now: Date; fa
         <Button variant="ghost" size="sm" onClick={() => onChange({ ...clearFilters(f), q: f.q })}>
           Clear filters
         </Button>
+      )}
+    </div>
+  )
+}
+
+/** A verdict's colour by meaning (always beside its word): accepted ok, limits warn, the rest err. */
+function toneOf(v: string): 'ok' | 'warn' | 'err' {
+  return v === 'AC' ? 'ok' : v === 'TLE' || v === 'MLE' ? 'warn' : 'err'
+}
+
+/**
+ * At a glance (lane P-B; docs/redesign/polish/research/practice.md): the runs
+ * shown, how many were accepted, the language used most, and the verdicts as
+ * quick filters with their counts (they set the same address the Filter popover does).
+ */
+function AtAGlance({ s, f, onApply }: { s: ListResponse['summary']; f: SubFilters; onApply: (next: SubFilters) => void }) {
+  const last14 = s.last14 ?? []
+  const week = last14.slice(-7).reduce((a, d) => a + d.runs, 0)
+  const verdicts = (s.verdicts ?? []).slice().sort((a, b) => VERDICT_ORDER.indexOf(a.verdict) - VERDICT_ORDER.indexOf(b.verdict))
+  return (
+    <div className="isq">
+      <div className="isq-cards">
+        <StatCard label="Runs" value={s.count} icon={ListChecks} area="practice" note={`${week.toLocaleString('en-IN')} in the last 7 days`} trend={last14.map((d) => d.runs)} trendLabel="Runs per day, last 14 days" />
+        <StatCard label="Accepted" value={`${Math.round(s.acceptedShare * 100)}%`} icon={CircleCheck} area="practice" note="of the runs shown" />
+        <StatCard label="Most used" value={s.topLanguage ? langLabel(s.topLanguage) : '—'} icon={Code2} area="practice" note="language" />
+      </div>
+      {verdicts.length > 1 && (
+        <div className="isq-row" role="group" aria-label="Verdicts">
+          {verdicts.map((v) => {
+            const on = f.verdict.includes(v.verdict)
+            return (
+              <button
+                key={v.verdict}
+                type="button"
+                className="isq-chip"
+                data-tone={toneOf(v.verdict)}
+                aria-pressed={on}
+                onClick={() => onApply({ ...f, verdict: on ? f.verdict.filter((x) => x !== v.verdict) : [...f.verdict, v.verdict] })}
+              >
+                <span className="isq-dot" aria-hidden="true" />
+                {VERDICT_WORD[v.verdict] ?? v.verdict}
+                <span className="isq-count tnum">{v.count.toLocaleString('en-IN')}</span>
+              </button>
+            )
+          })}
+        </div>
       )}
     </div>
   )
