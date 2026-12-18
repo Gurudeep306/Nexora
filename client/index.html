@@ -83,8 +83,9 @@
           var q = new URLSearchParams(location.search).get('ink');
           if (staff && (q === '1' || q === '0')) sessionStorage.setItem('nexora:ink', q);
           var tab = staff ? sessionStorage.getItem('nexora:ink') : null;
-          ink = tab === '1' ? true : tab === '0' ? false : site === 'on' || (site === 'staff' && staff);
-        } catch (e) { /* storage blocked: today's look */ }
+          /* No cached value yet (a first visit): Nexora Ink, the site's look since the flip. */
+          ink = tab === '1' ? true : tab === '0' ? false : site === null || site === 'on' || (site === 'staff' && staff);
+        } catch (e) { ink = true; /* storage blocked: the site's look */ }
         if (ink) {
           d.setAttribute('data-ui', 'ink');
           /* Ink's icons and manifest (public/ink/, theme/inkIcons.ts keeps them in step later). */

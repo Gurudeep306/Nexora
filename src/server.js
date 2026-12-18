@@ -6932,6 +6932,8 @@ io.on("connection", (socket) => {
   await initDb();
   // Owner from OWNER_USERNAME, first-boot private mode (src/authz/access.js).
   await initAdminSystem();
+  // Nexora Ink for everyone, once (phase 13); Admin → Site keeps the way back.
+  await require("./authz/site-settings").flipInkOnce().catch((e) => console.error("[ink] flip:", e.message));
   // Admin-chosen AI providers and models (Admin → AI models).
   require("./ai/settings").startRefresh();
   // Our own code runners (Admin → Code runners) join the judge's chain.

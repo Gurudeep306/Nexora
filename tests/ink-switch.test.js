@@ -64,10 +64,10 @@ test.after(async () => {
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
-test('the switch is off by default and shown to every visitor', async () => {
+test('the switch is on by default (the flip, phase 13) and shown to every visitor', async () => {
   const r = await call('GET', '/api/site/status');
   assert.equal(r.status, 200);
-  assert.equal(r.body.ink, 'off');
+  assert.equal(r.body.ink, 'on');
 });
 
 test('only staff with site settings can turn it on; bad values are refused; it is audited', async () => {
