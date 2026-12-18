@@ -75,11 +75,30 @@ export function AuthFrame({ children, colophon = true }: { children: ReactNode; 
           {children}
         </div>
         {colophon && (
-          <aside className="ai-aside" aria-label="About">
-            <p>NexoraGuru — computer science, drawn one line at a time.</p>
-            <p>
-              {gateQuestions} GATE questions · {SITE_COUNTS.gate.all.papers} papers · {SITE_COUNTS.gate.all.from}–{SITE_COUNTS.gate.all.to}
-            </p>
+          <aside className="ai-aside" aria-label="About NexoraGuru">
+            {/* The real product, still (nothing moves on sign-in): GATE practice, in the page's mode. */}
+            <figure className="ai-show">
+              <img className="ai-show-img" data-for="dark" src="/landing/gate-ink-dark.webp" width={2400} height={1500} alt="" loading="lazy" decoding="async" />
+              <img className="ai-show-img" data-for="light" src="/landing/gate-ink-light.webp" width={2400} height={1500} alt="" loading="lazy" decoding="async" />
+              <figcaption className="sr-only">A GATE past question in NexoraGuru, with its answer checked and the solution open.</figcaption>
+            </figure>
+            <p className="ai-show-line">Computer science, drawn one line at a time.</p>
+            <ul className="ai-facts">
+              <li>
+                <span className="ai-fact-n">{gateQuestions}</span>
+                <span className="ai-fact-l">GATE questions with solutions</span>
+              </li>
+              <li>
+                <span className="ai-fact-n">{SITE_COUNTS.gate.all.papers}</span>
+                <span className="ai-fact-l">
+                  papers, {SITE_COUNTS.gate.all.from}–{SITE_COUNTS.gate.all.to}
+                </span>
+              </li>
+              <li>
+                <span className="ai-fact-n">{SITE_COUNTS.courses.subjects}</span>
+                <span className="ai-fact-l">subjects, every idea animated</span>
+              </li>
+            </ul>
             <AppLinks />
           </aside>
         )}
