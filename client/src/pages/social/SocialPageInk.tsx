@@ -132,6 +132,8 @@ export default function SocialPageInk() {
       {!(phone && chatting) && tab !== 'messages' && (
         <PageHeader title="Community" fact={facts.length ? facts.join(' · ') : undefined} primary={phone ? undefined : primary} large={phone} />
       )}
+      {/* Without the header the page still needs its one main heading. */}
+      {tab === 'messages' && <h1 className="sr-only">Messages</h1>}
       {!(phone && chatting) &&
         (phone ? (
           <>

@@ -214,16 +214,19 @@ export default function SavedPageInk() {
             )
           })}
         </nav>
-        <div className="svi-filters">
-          <input className="svi-search" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search saved" aria-label="Search saved" />
+        {/* Nothing to search or sort until something is saved (a query in the address keeps them). */}
+        {(total > 0 || draft) && (
+          <div className="svi-filters">
+            <input className="svi-search" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search saved" aria-label="Search saved" />
           <NativeSelect aria-label="Sort" size="sm" value={sort} onChange={(e) => setParam('sort', e.target.value === 'recent' ? null : e.target.value)}>
             {SORTS.map((s) => (
               <NativeSelectOption key={s.id} value={s.id}>
                 {s.label}
               </NativeSelectOption>
             ))}
-          </NativeSelect>
-        </div>
+            </NativeSelect>
+          </div>
+        )}
       </div>
 
       {data?.failed.map((k) => (

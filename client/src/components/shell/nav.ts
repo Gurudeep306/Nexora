@@ -300,7 +300,7 @@ const LEVELS: Level[] = [
   [/^\/messages\/?$/, () => [{ label: 'Messages' }]],
   [/^\/(?:profile|u)\/([^/]+)/, (m) => [{ label: decodeURIComponent(m[1]) }]],
   // Progress
-  [/^\/achievements\/?$/, () => [{ label: 'Achievements' }]],
+  [/^\/achievements\/?$/, () => [{ label: 'Milestones' }]],
   [/^\/milestones\/?$/, () => [{ label: 'Milestones' }]],
   [/^\/courses\/?$/, (_m, q) => (q.get('view') === 'ranks' ? [{ label: 'Ranks' }] : [])],
   [/^\/profile\/?$/, () => [{ label: 'Profile' }]],

@@ -11,18 +11,25 @@
   and share parts use it) and GET /api/profile/:username/summary (record,
   pins, calendar, milestones; src/routes/profile.js).
 */
-import { lazy, Suspense, useMemo, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
+import { ConfirmDialog } from '@/components/sc/confirm-dialog'
+import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/sc/dropdown-menu'
 import { PageHeader } from '@/components/page/PageHeader'
 import { BookTemplate } from '@/components/page/templates'
 import { FollowButton } from '@/components/social/feed/People'
-import type { ProfileResponse } from '@/components/social/feed/types'
+import { PostList, usePostList } from '@/components/social/feed/PostList'
+import { ReportDialog } from '@/components/social/feed/ReportDialog'
+import { errorText } from '@/components/social/feed/lib'
+import type { FeedPage, ProfileResponse } from '@/components/social/feed/types'
 import { useAuth } from '@/context/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
 import { LevelsDialog } from './LevelsDialog'
 import { ShareProfileInk } from './ShareProfileInk'
+import '@/components/social/feed/social.css'
+import '@/components/social/feed/feed-ink.css'
 import './profile-ink.css'
 
 const EditProfileSheet = lazy(() => import('@/components/profile/EditProfileSheet'))
@@ -97,9 +104,26 @@ export default function ProfileInk() {
   const { username: param } = useParams()
   const username = param ?? me
   const [params, setParams] = useSearchParams()
-  const tab = (params.get('tab') as 'overview' | 'activity' | 'milestones' | null) ?? 'overview'
+  const tab = (params.get('tab') as 'overview' | 'posts' | 'activity' | 'milestones' | null) ?? 'overview'
   const [editing, setEditing] = useState(false)
   const [sharing, setSharing] = useState(false)
+  const [reporting, setReporting] = useState(false)
+  const [confirmBlock, setConfirmBlock] = useState(false)
+  // Mute and block answer on the page in one line (errors inline, no toasts: 00-decisions).
+  const [said, setSaid] = useState<{ text: string; bad?: boolean } | null>(null)
+  const navigate = useNavigate()
+  // The sheets unmount as they close, so focus goes back by hand to the button that opened them.
+  const opener = useRef<HTMLElement | null>(null)
+  const openSheet = (which: 'edit' | 'share') => {
+    opener.current = document.activeElement as HTMLElement | null
+    if (which === 'edit') setEditing(true)
+    else setSharing(true)
+  }
+  const closeSheet = () => {
+    setEditing(false)
+    setSharing(false)
+    window.setTimeout(() => opener.current?.focus(), 0)
+  }
   const res = useApi(
     async () => {
       if (!username) return null
@@ -136,6 +160,17 @@ export default function ProfileInk() {
         </button>
       </p>
     )
+  const relate = async (target: string, kind: 'mute' | 'block', on: boolean) => {
+    try {
+      if (on) await api.put(`/api/social/${kind}/${encodeURIComponent(target)}`)
+      else await api.delete(`/api/social/${kind}/${encodeURIComponent(target)}`)
+      setSaid({ text: `${on ? (kind === 'mute' ? 'Muted' : 'Blocked') : kind === 'mute' ? 'Unmuted' : 'Unblocked'} @${target}.` })
+      load()
+    } catch (e) {
+      setSaid({ text: errorText(e, 'That didn’t work. Try again.'), bad: true })
+    }
+  }
+
   if (!who) return <BookTemplate.Skeleton />
 
   const p = who.profile
@@ -146,6 +181,7 @@ export default function ProfileInk() {
   const rec = sum?.record
   const tabs = [
     { label: 'Overview', to: '?tab=overview', current: tab === 'overview' },
+    ...(full ? [{ label: 'Posts', to: '?tab=posts', current: tab === 'posts' }] : []),
     ...(full ? [{ label: 'Activity', to: '?tab=activity', current: tab === 'activity' }] : []),
     ...(full ? [{ label: 'Milestones', to: '?tab=milestones', current: tab === 'milestones' }] : []),
   ]
@@ -169,20 +205,48 @@ export default function ProfileInk() {
           secondary={
             own ? (
               <span className="pfi-actions">
-                <Button variant="outline" onClick={() => setEditing(true)}>
+                <Button variant="outline" onClick={() => openSheet('edit')}>
                   Edit profile
                 </Button>
-                <Button variant="ghost" onClick={() => setSharing(true)}>
+                <Button variant="ghost" onClick={() => openSheet('share')}>
                   Share
                 </Button>
               </span>
             ) : (
-              <Button variant="ghost" onClick={() => setSharing(true)}>
-                Share
-              </Button>
+              <span className="pfi-actions">
+                {!who.relation.blockedByMe && !who.relation.blocksMe && (
+                  <Button variant="outline" onClick={() => navigate(`/social?tab=messages&peer=${encodeURIComponent(p.username)}`)}>
+                    Message
+                  </Button>
+                )}
+                <Button variant="ghost" onClick={() => openSheet('share')}>
+                  Share
+                </Button>
+              </span>
+            )
+          }
+          menu={
+            own ? undefined : (
+              <>
+                <DropdownMenuItem onClick={() => void relate(p.username, 'mute', !who.relation.muted)}>
+                  {who.relation.muted ? 'Unmute' : 'Mute'} @{p.username}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => (who.relation.blockedByMe ? void relate(p.username, 'block', false) : setConfirmBlock(true))}>
+                  {who.relation.blockedByMe ? 'Unblock' : 'Block'} @{p.username}
+                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" onClick={() => setReporting(true)}>
+                  Report profile
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+              </>
             )
           }
         />
+        {said && (
+          <p className={said.bad ? 'pfi-said pfi-said-bad' : 'pfi-said'} role={said.bad ? 'alert' : 'status'}>
+            {said.text}
+          </p>
+        )}
         {p.bio && <p className="pfi-bio">{p.bio}</p>}
         <p className="pfi-facts tnum">
           Joined {date(p.created_at)}
@@ -214,7 +278,7 @@ export default function ProfileInk() {
   )
 
   const rail = full && rec && (
-    <section className="pfi-record" aria-labelledby="pfi-record-h">
+    <section className="pfi-record" data-late={tab !== 'overview' || undefined} aria-labelledby="pfi-record-h">
       <h2 id="pfi-record-h" className="pfi-h">
         Record
       </h2>
@@ -253,6 +317,8 @@ export default function ProfileInk() {
     <BookTemplate header={head} rail={rail || undefined}>
       {!full ? (
         <p className="pfi-quiet">This profile is private.</p>
+      ) : tab === 'posts' ? (
+        <UserPostsInk username={p.username} name={own ? 'you' : name} own={own} />
       ) : tab === 'activity' ? (
         sum?.calendar && (
           <section aria-labelledby="pfi-act-h">
@@ -340,6 +406,15 @@ export default function ProfileInk() {
               </button>
             </section>
           )}
+          {!own && !sum?.pins?.length && !sum?.calendar?.days.length && !sum?.milestones?.earned && (
+            <p className="pfi-quiet">
+              Nothing pinned or solved yet.{' '}
+              <Link to="?tab=posts" className="pfi-link">
+                See {name}'s posts
+              </Link>
+              .
+            </p>
+          )}
           {own && !sum?.calendar?.days.length && (
             <p className="pfi-quiet">
               Start here:{' '}
@@ -351,10 +426,49 @@ export default function ProfileInk() {
           )}
         </>
       )}
+      {!own && (
+        <>
+          <ReportDialog open={reporting} onClose={() => setReporting(false)} contentType="profile" contentId={p.username} targetUser={p.username} />
+          <ConfirmDialog
+            open={confirmBlock}
+            onOpenChange={setConfirmBlock}
+            title={`Block @${p.username}?`}
+            description="They won't be able to see your posts, follow you or message you. Any follows between you are removed."
+            actionLabel="Block"
+            tone="danger"
+            onConfirm={() => relate(p.username, 'block', true)}
+          />
+        </>
+      )}
       <Suspense fallback={null}>
-        {editing && <EditProfileSheet open={editing} onClose={() => setEditing(false)} profile={p} onSaved={() => load()} />}
-        {sharing && <ShareProfileInk open={sharing} onClose={() => setSharing(false)} username={p.username} name={name} photo={photo} />}
+        {editing && <EditProfileSheet open={editing} onClose={closeSheet} profile={p} onSaved={() => load()} />}
+        {sharing && <ShareProfileInk open={sharing} onClose={closeSheet} username={p.username} name={name} photo={photo} />}
       </Suspense>
     </BookTemplate>
+  )
+}
+
+/** The member's own posts, newest first, as flat feed rows (GET /api/social/users/:username/posts). */
+function UserPostsInk({ username, name, own }: { username: string; name: string; own: boolean }) {
+  const list = usePostList((cursor) => api.get<FeedPage>(`/api/social/users/${encodeURIComponent(username)}/posts`, { query: { cursor } }), [username])
+  return (
+    <section className="fdi pfi-posts" aria-labelledby="pfi-posts-h">
+      <div className="fdi-col">
+        <h2 id="pfi-posts-h" className="pfi-h">
+          Posts
+        </h2>
+        <div role={list.items.length ? 'feed' : undefined} aria-label={list.items.length ? `Posts by ${name}` : undefined} aria-busy={list.items.length ? list.loading : undefined}>
+          <PostList
+            list={list}
+            empty={
+              <div className="fdi-empty">
+                <p>{own ? 'You haven’t posted yet.' : 'No posts yet.'}</p>
+                {own && <Button render={<Link to="/social?tab=feed" />}>New post</Button>}
+              </div>
+            }
+          />
+        </div>
+      </div>
+    </section>
   )
 }

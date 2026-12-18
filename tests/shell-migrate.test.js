@@ -125,6 +125,11 @@ test('the shell store: device and account parts are clamped; pins capped, unique
   assert.equal(s.recentAddress('/problems', '', []), null);
   assert.equal(s.recentAddress('/gate/pyqs', '?subject=os', [{ to: '/gate/pyqs?subject=os', title: 'x' }]), null);
   assert.equal(s.recentAddress('/gate/pyqs', '?subject=os', []), '/gate/pyqs?subject=os');
+  // Pages the frame always links to are never repeated as recents.
+  assert.equal(s.recentAddress('/explore', '', []), null);
+  assert.equal(s.recentAddress('/inbox', '', []), null);
+  assert.equal(s.recentAddress('/kit', '', []), null);
+  assert.equal(s.recentAddress('/achievements', '', []), '/achievements');
   // The staff look switch (?ink=1) is not part of an address (3.4).
   assert.equal(s.recentAddress('/hub', '?ink=1', []), null);
   assert.equal(s.recentAddress('/gate/pyqs', '?subject=os&ink=1', []), '/gate/pyqs?subject=os');

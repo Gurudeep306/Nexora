@@ -158,7 +158,9 @@ export function PageHeader({ title, titleText, fact, primary, secondary, menu, t
           </div>
           <div className="ph-actions">
             {secondary}
-            <MoreMenu menu={menu} printable={printable} title={plain} />
+            <span className="ph-more">
+              <MoreMenu menu={menu} printable={printable} title={plain} />
+            </span>
             {primary && <span className="ph-primary">{primary}</span>}
           </div>
         </div>
