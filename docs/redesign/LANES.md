@@ -101,7 +101,7 @@ changed only when an item moves between lanes.
 | T2, profile and gamification server and logic | C3 | done: #441, #444, #446 | |
 | T3, Live, video, Guru and voice server and logic | C3 | done: #440, #443, #448, #449, #488; #451 waits for the timing check (status/CI.md) | |
 | Phase 12d–f | C2 | 12d-1 done (#504); 12f 404 and error page done (#501); 12e with C2 | |
-| Phase 12d-2 and the 12f leftovers | C2 → C4 | 12d-2a done (#512); 12d-2b done (#516); 12d-2c Editor in this pull request; 12f leftovers in review (#517); 12d-2d Desktop app and `/download` next | |
+| Phase 12d-2 and the 12f leftovers | C2 → C4 | 12d-2a done (#512); 12d-2b done (#516); 12d-2c done (#521); 12f leftovers done (#517); 12d-2d Desktop app and `/download` in this pull request | |
 | Phase 13, the flip | C1 | owner's yes needed | |
 
 ---

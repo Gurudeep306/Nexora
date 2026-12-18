@@ -12,7 +12,8 @@ import type { ProfileUser } from '@/components/account/types'
 import { fetchSubmissionHistory } from '@/components/submissions/fetchHistory'
 import { useAuth } from '@/context/AuthContext'
 import { api, ApiError } from '@/lib/api'
-import { DESKTOP_DOWNLOADS, detectDesktopOs, inDesktopApp } from '@/lib/desktopApp'
+import { inDesktopApp } from '@/lib/desktopApp'
+import { GetTheApp } from '@/pages/download/GetTheApp'
 import { Row, RowsSkeleton, Section, SettingsProvider, useSettings } from './kit'
 import { AppearancePage } from './AppearancePage'
 import { ProfilePage } from './ProfilePage'
@@ -68,24 +69,20 @@ function Form({ children }: { children: ReactNode }) {
 }
 
 function DesktopPage() {
-  const os = detectDesktopOs()
-  if (inDesktopApp())
+  if (!inDesktopApp())
     return (
-      <Section id="app-download" title="Desktop app" line="You are using the app. It updates itself.">
-        <Row label="NexoraGuru for Mac and Windows" description="New versions install the next time the app starts." />
+      <Section id="app-download" title="Get the app" line="NexoraGuru for Mac and Windows. It updates itself.">
+        <div className="st-row st-row-block">
+          <GetTheApp headingLevel={3} />
+        </div>
       </Section>
     )
-  const order = os === 'windows' ? (['windows', 'mac'] as const) : (['mac', 'windows'] as const)
+  // In the app: its own menu (Mac) or tray icon (Windows) holds these; a page can't switch them.
   return (
-    <Section id="app-download" title="Get the app" line="NexoraGuru for Mac and Windows. It updates itself.">
-      {order.map((k, i) => (
-        <Row key={k} label={k === 'mac' ? 'Mac' : 'Windows'} description={i === 0 && os ? 'This computer' : undefined}>
-          <a className={i === 0 && os ? 'st-btn-primary' : 'st-btn-link'} href={DESKTOP_DOWNLOADS[k]}>
-            Download
-          </a>
-        </Row>
-      ))}
-      <Row label="Or keep using the site in your browser." />
+    <Section id="app-download" title="Desktop app" line="You’re using the app. It updates itself.">
+      <Row label="Check for updates" description="Mac: the NexoraGuru menu → Check for Updates. Windows: the tray icon → Check for updates. New versions install when you choose Restart now." />
+      <Row label="Open at login" description="Mac: the NexoraGuru menu → Open at Login. Windows: the tray icon → Open at login." />
+      <Row label="Open this page in your browser" description="Mac: File → Open This Page in the Browser (⇧⌘O). Windows: the tray icon." />
     </Section>
   )
 }
