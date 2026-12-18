@@ -55,3 +55,13 @@ assets, fonts or code: only the measured proportions.
   [CMU, 2026](https://www.cmu.edu/news/stories/archives/2026/may/design-tweaks-that-keep-students-learning)).
 - **Compact Home** (owner: "the homepage boxes are big"): shorter number
   cards, Start here kept to two lines, and launch tiles as one row each.
+
+## Round 3: the sweep (every page but Profile, which the owner is redoing)
+
+All 33 pages listed in Explore, plus Home, a subject, the daily question,
+Admin, Settings and the Motion lab, were captured in light and dark and
+compared side by side. All load with no errors and none shows Page not found.
+The animation tests pass (56).
+Fixed: lists drawn as bare rows on the page now sit on a card like everything
+else (GATE Lessons, Past questions, Tests, AI courses, Languages), and the
+Inbox header gets its tile.

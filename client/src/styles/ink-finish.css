@@ -161,3 +161,23 @@
   :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) :is(.qc-option, .qc-verdict, .qc-verdict-mark svg path) { animation: none !important; }
 }
 :root[data-ui='ink'][data-reduce-motion='on'] :is([data-gate-q], [data-check-q]) :is(.qc-option, .qc-verdict, .qc-verdict-mark svg path) { animation: none !important; }
+
+/* 10. Lists sit on a card, like everything else (the sweep, 2026-12-18): a list of rows straight on
+   the page read as unfinished next to the carded pages. Rows keep their hairlines inside. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(.pqi-table, .tsi-rows, .tpl-body > .lk-index, .lc-unit > .lk-index) {
+  padding: var(--s1) var(--s4);
+  border-radius: var(--r-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--r-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table :is(th, td):first-child { padding-inline-start: var(--s4); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table :is(th, td):last-child { padding-inline-end: var(--s4); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table tr:last-child > :is(th, td) { box-shadow: none; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(.tsi-rows, .tpl-body > .lk-index, .lc-unit > .lk-index) > li:last-child { box-shadow: none; }
