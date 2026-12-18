@@ -6,8 +6,8 @@
   until its own pull request (§C2); Ranks, Tutorials and Guided paths are
   §C3–§C5.
 
-  Members see the old Courses until the flip: CoursesPage picks this with
-  useInk().
+  Premium polish (docs/redesign/polish/research/courses-index.md): Continue
+  and Paths are cards, and the subjects are cards in a grid (CourseIndex).
 */
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -19,7 +19,10 @@ import { ErrorRow } from '@/components/page/ErrorRow'
 import { IndexTemplate } from '@/components/page/templates'
 import { Segmented } from '@/components/sc/segmented'
 import { Button } from '@/components/sc/button'
-import { IndexRow, useRowKeys } from '@/components/learn-kit'
+import { useRowKeys } from '@/components/learn-kit'
+import { Link } from 'react-router-dom'
+import { Icon } from '@/components/icon/Icon'
+import { ArrowRight } from '@/components/icon/lucide'
 import { LessonFinder } from '@/components/learn/LessonFinder'
 import { CourseIndex, CourseIndexSkeleton } from '@/components/courses/CourseIndex'
 import { useCourseProgress, useCourseTree, type CourseTree, type SubjectProgress } from '@/components/courses/tree'
@@ -95,6 +98,27 @@ export default function InkCourses() {
   )
 }
 
+/** One path (a GATE paper's subjects, or a guided path) as a card: its name, line, size and a bar. */
+function PathCard({ title, line, to, facts, share, pct, area }: { title: string; line?: string; to: string; facts: string; share: number | null; pct: string; area: 'gate' | 'learn' }) {
+  return (
+    <li className="cx-card" data-kind="path" data-area={area}>
+      <Link to={to} className="cx-card-link" data-lk-row-link="">
+        {title}
+      </Link>
+      {line && <span className="cx-card-line">{line}</span>}
+      <span className="cx-card-facts t-num">
+        {facts}
+        {share != null && ` · ${pct}`}
+      </span>
+      {share != null && (
+        <span className="cx-bar" aria-hidden>
+          <span style={{ inlineSize: `${Math.round(share * 1000) / 10}%` }} />
+        </span>
+      )}
+    </li>
+  )
+}
+
 function IndexView({
   tree,
   progress,
@@ -155,9 +179,19 @@ function IndexView({
           <h2 id="cx-continue" className="cx-h2">
             Continue
           </h2>
-          <ol ref={contRef} className="lk-index">
+          <ol ref={contRef} className="cx-cards" data-cols="3">
             {cont.map((c) => (
-              <IndexRow key={c.key} title={`${c.crumb} › ${c.title}`} to={c.to} facts={c.fact} state="current" />
+              <li key={c.key} className="cx-card" data-kind="continue">
+                <span className="cx-card-kicker">{c.crumb}</span>
+                <Link to={c.to} className="cx-card-link" data-lk-row-link="">
+                  {c.title}
+                </Link>
+                <span className="cx-card-facts t-num">{c.fact}</span>
+                <span className="cx-card-go" aria-hidden>
+                  Continue
+                  <Icon icon={ArrowRight} size={16} />
+                </span>
+              </li>
             ))}
           </ol>
         </section>
@@ -166,28 +200,32 @@ function IndexView({
         <h2 id="cx-paths" className="cx-h2">
           Paths
         </h2>
-        <ol ref={pathRef} className="lk-index">
+        <ol ref={pathRef} className="cx-cards" data-cols="3">
           {(tree.tracks ?? []).map((t) => {
             const c = trackCounts(t.subjects, tree.subjects, progress)
             return (
-              <IndexRow
+              <PathCard
                 key={t.id}
                 title={t.name}
                 line={t.line}
                 to={trackHref(t.id)}
-                facts={`${t.subjects.length} subjects${signedIn ? ` · ${percent(c.done, c.total)}` : ''}`}
-                state={signedIn ? (c.done >= c.total && c.total > 0 ? 'done' : c.done > 0 ? 'part' : 'none') : 'none'}
+                facts={`${t.subjects.length} subjects`}
+                share={signedIn ? (c.total ? c.done / c.total : 0) : null}
+                pct={percent(c.done, c.total)}
+                area="gate"
               />
             )
           })}
           {(paths.data ?? []).map((p) => (
-            <IndexRow
+            <PathCard
               key={p.id}
               title={p.title}
               line={p.description}
               to={`/courses?view=paths&path=${encodeURIComponent(p.id)}`}
-              facts={`${p.milestones.length} steps${signedIn ? ` · ${p.progress}%` : ''}`}
-              state={signedIn ? (p.progress >= 100 ? 'done' : p.progress > 0 ? 'part' : 'none') : 'none'}
+              facts={`${p.milestones.length} steps`}
+              share={signedIn ? Math.max(0, Math.min(1, p.progress / 100)) : null}
+              pct={`${Math.round(p.progress)}%`}
+              area="learn"
             />
           ))}
         </ol>

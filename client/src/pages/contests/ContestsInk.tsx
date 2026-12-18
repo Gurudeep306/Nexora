@@ -19,9 +19,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { EmptyState } from '@/components/sc/empty-state'
 import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
 import { Icon } from '@/components/icon/Icon'
-import { ArrowUpRight, Bell, BellRing, Ellipsis } from '@/components/icon/lucide'
+import { ArrowUpRight, Bell, BellRing, Ellipsis, Medal, TrendingUp, Trophy } from '@/components/icon/lucide'
 import { useAuth } from '@/context/AuthContext'
 import { useApi } from '@/hooks/useApi'
+import { StatCard } from '@/components/ink/premium'
+import type { Showcase } from '@/components/social/feed/types'
 import { api } from '@/lib/api'
 import { enablePush, pushSupported } from '@/lib/push'
 import { contestIcs } from '@/components/contests/contestUtils'
@@ -456,6 +458,7 @@ export default function ContestsInk() {
         ) : undefined
       }
     >
+      {user && <Record username={user.username} />}
       <div ref={listRef} className="ico-body">
         <p className="ico-note" role="status">
           {note}
@@ -464,5 +467,34 @@ export default function ContestsInk() {
       </div>
       <JoinCodeDialog open={joinOpen} onOpenChange={setJoinOpen} signedIn={!!user} />
     </IndexTemplate>
+  )
+}
+
+/**
+ * Your contest record at a glance (lane P-B; docs/redesign/polish/research/contests.md):
+ * the NexoraGuru rating after your rated contests (with its line), how many you have
+ * joined, and your best place, from your profile's data (GET /api/profiles/:u/showcase).
+ */
+function Record({ username }: { username: string }) {
+  const { data } = useApi(() => api.get<Showcase>(`/api/profiles/${encodeURIComponent(username)}/showcase`), [username], { cacheKey: `showcase:${username}` })
+  const st = data?.stats?.contests
+  const hist = data?.ratingHistory ?? []
+  if (!st || !st.joined) return null
+  const best = hist.length ? Math.min(...hist.map((h) => h.place)) : null
+  return (
+    <section className="ico-record" aria-label="Your contest record">
+      <StatCard
+        label="Your rating"
+        value={st.rating ?? 'Unrated'}
+        icon={TrendingUp}
+        area="practice"
+        trend={hist.length > 1 ? hist.map((h) => h.rating) : undefined}
+        trendLabel="Rating after each rated contest"
+        note={st.rating != null ? `best ${(st.best ?? st.rating).toLocaleString('en-IN')}` : 'after a contest with 2 or more people'}
+        to={`/u/${encodeURIComponent(username)}?tab=activity`}
+      />
+      <StatCard label="Contests" value={st.joined} icon={Trophy} area="practice" note={`${st.rated} rated`} />
+      <StatCard label="Best place" value={best ? `#${best}` : '—'} icon={Medal} area="practice" note={best ? `in ${hist.find((h) => h.place === best)?.title ?? 'a contest'}` : 'none rated yet'} />
+    </section>
   )
 }

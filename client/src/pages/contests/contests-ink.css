@@ -68,3 +68,7 @@
   :root[data-ui='ink'] .ico-when { grid-area: when; white-space: normal; }
   :root[data-ui='ink'] .ico-actions { grid-area: actions; min-inline-size: 0; }
 }
+
+/* Your contest record (lane P-B): the kit's StatCards in a row of three. */
+:root[data-ui='ink'] .ico-record { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin-block-end: var(--s5); }
+@media (max-width: 767.98px) { :root[data-ui='ink'] .ico-record { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } }
