@@ -70,5 +70,7 @@ test('the Ink Messages view has no page header and no second "New" button', () =
   assert.match(page, /tab !== 'messages' && \(\s*<PageHeader/)
   assert.doesNotMatch(page, /MessageTools/)
   const tab = fs.readFileSync(src('components/social/MessagesTab.tsx'), 'utf8')
-  assert.match(tab, /ink \? \(\s*<p className="chat-ink-none">/, 'Ink shows one muted line when no chat is open')
+  // No chat open: an illustrated panel; its "New message" shows only while there are no chats (the list has its own).
+  assert.match(tab, /ink \? \(\s*<div className="chat-ink-none">\s*<Illustrated/, 'Ink shows an illustrated panel when no chat is open')
+  assert.match(tab, /\{!conversations\.length && \(\s*<Button variant="primary" onClick=\{\(\) => setDialog\('new'\)\}>/)
 })
