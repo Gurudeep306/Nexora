@@ -746,3 +746,25 @@ button.el-option:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Nexora Ink ─────────────────────────────────────────────────────────────
+   The lesson's boxes (a prediction, the AI check, the check, a drill, the
+   placement offer), the code slice and the ask field are flat blocks on
+   --surface-1 with the Ink radius: no material, no shadow (the ui-solid class
+   that parts.tsx still sets is neutralised here). The old look is unchanged. */
+:root[data-ui='ink'] :is(.el-box, .el-slice, .el-banner) { border-radius: var(--r-sm); background-color: var(--surface-1); background-image: none; box-shadow: none; }
+:root[data-ui='ink'] .el-box { gap: var(--s3); margin-block: var(--s5); padding: var(--s5); }
+:root[data-ui='ink'] .el-box-h { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .el-banner { margin-block: var(--s2) var(--s5); padding: var(--s3) var(--s4); }
+:root[data-ui='ink'] .el-banner p { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .el-slice { padding: var(--s3); }
+:root[data-ui='ink'] .el-slice figcaption { color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .el-slice li { border-radius: var(--r-xs); }
+:root[data-ui='ink'] .el-slice li + li { border-top-color: var(--hair); }
+:root[data-ui='ink'] .el-slice-n { color: var(--text-2); font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .el-slice-code { color: var(--text); font-family: var(--font-code); }
+:root[data-ui='ink'] .el-slice-what { color: var(--text-2); font-family: var(--font-ui); }
+:root[data-ui='ink'] .el-ask-field { border-radius: var(--r-sm); background-color: var(--surface-1); background-image: none; box-shadow: inset 0 0 0 var(--hair-w) var(--edge); }
+:root[data-ui='ink'] .el-ask-field:focus-within { box-shadow: none; outline: 2px solid var(--link); outline-offset: 1px; }
+:root[data-ui='ink'] .el-ask-input { color: var(--text); }
+:root[data-ui='ink'] .el-ask-input::placeholder { color: var(--text-2); }

@@ -241,3 +241,6 @@
     transition: none;
   }
 }
+
+/* ── Nexora Ink: flat --surface-1 blocks with the Ink radius; no material or shadow. ── */
+:root[data-ui='ink'] .es-box { border-radius: var(--r-sm); background-color: var(--surface-1); background-image: none; box-shadow: none; }
