@@ -92,6 +92,13 @@ function StaffGroup({ rail, current, onNavigate }: { rail: boolean; current: str
       </DropdownMenu>
     )
   }
+  // Admin is always one click away for staff (the owner could not find it while the group was folded);
+  // the other staff tools fold under it.
+  const admin = items.find((i) => i.id === 'admin')
+  const rest = items.filter((i) => i.id !== 'admin')
+  const row = (i: (typeof items)[number]) => (
+    <SidebarItem key={i.id} kind="staff" dense to={i.to} label={i.label} icon={i.id === 'admin' ? 'admin' : undefined} current={current === `staff:${i.id}`} monogram={i.label.slice(0, 2)} onNavigate={onNavigate} />
+  )
   return (
     <Collapsible className="sb-group" data-group="staff" open={device.staffOpen} onOpenChange={(open) => setDevice({ staffOpen: open })}>
       <div className="sb-group-head">
@@ -100,11 +107,10 @@ function StaffGroup({ rail, current, onNavigate }: { rail: boolean; current: str
           <Icon icon={ChevronDown} size={16} className="sb-fold-chevron" />
         </CollapsibleTrigger>
       </div>
+      {admin && <ul className="sb-list" aria-label="Admin">{row(admin)}</ul>}
       <CollapsibleContent>
-        <ul className="sb-list" aria-label="Staff">
-          {items.map((i) => (
-            <SidebarItem key={i.id} kind="staff" dense to={i.to} label={i.label} current={current === `staff:${i.id}`} monogram={i.label.slice(0, 2)} onNavigate={onNavigate} />
-          ))}
+        <ul className="sb-list" aria-label="Staff tools">
+          {rest.map(row)}
         </ul>
       </CollapsibleContent>
     </Collapsible>
