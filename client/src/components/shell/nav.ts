@@ -119,6 +119,7 @@ export const AREAS: readonly Area[] = [
     owns: (p, q, v) =>
       under(p, '/analytics') ||
       under(p, '/achievements') ||
+      under(p, '/milestones') ||
       (p === '/courses' && q.get('view') === 'ranks') ||
       p === '/profile' ||
       p === '/profile/' ||
@@ -300,6 +301,7 @@ const LEVELS: Level[] = [
   [/^\/(?:profile|u)\/([^/]+)/, (m) => [{ label: decodeURIComponent(m[1]) }]],
   // Progress
   [/^\/achievements\/?$/, () => [{ label: 'Achievements' }]],
+  [/^\/milestones\/?$/, () => [{ label: 'Milestones' }]],
   [/^\/courses\/?$/, (_m, q) => (q.get('view') === 'ranks' ? [{ label: 'Ranks' }] : [])],
   [/^\/profile\/?$/, () => [{ label: 'Profile' }]],
 ]

@@ -95,4 +95,32 @@ export function Digest() {
   })
 }
 
-export const TEMPLATES = { ResetPassword, TestEmail, Digest }
+
+export function ConfirmEmail() {
+  return h(Layout, {
+    preview: 'Confirm {{email}} for @{{username}}',
+    why: 'You got this because @{{username}} asked to use this address. If it wasn’t you, ignore it: nothing changes.',
+    children: [
+      h(Heading, { as: 'h1', style: s.h1 }, 'Confirm your new email'),
+      h(Text, { style: s.p }, 'Hi {{username}}, confirm that NexoraGuru should use {{email}} for your account. The link works once, for {{hours}} hours.'),
+      h(Section, { style: { margin: '8px 0 24px' } }, h(Button, { href: '{{link}}', style: s.button }, 'Use this address')),
+      h(Text, { style: s.small }, 'Or paste this link:'),
+      h(Text, { style: s.code }, h(Link, { href: '{{link}}', style: { color: INK } }, '{{link}}')),
+    ],
+  })
+}
+
+export function EmailChanged() {
+  return h(Layout, {
+    preview: 'The email on @{{username}} was changed',
+    why: 'You got this because this was the email on @{{username}}. It gets no more email from NexoraGuru.',
+    children: [
+      h(Heading, { as: 'h1', style: s.h1 }, 'Your email was changed'),
+      h(Text, { style: s.p }, 'Hi {{username}}, the email on your NexoraGuru account is now {{masked}}. Password reset links go there from now on.'),
+      h(Text, { style: s.p }, 'If you didn’t do this, reset your password at once: on the sign-in page choose “Forgot password”, then tell us by replying to this email.'),
+      h(Section, { style: { margin: '8px 0 0' } }, h(Button, { href: '{{base}}/auth', style: s.button }, 'Go to sign-in')),
+    ],
+  })
+}
+
+export const TEMPLATES = { ResetPassword, TestEmail, Digest, ConfirmEmail, EmailChanged }
