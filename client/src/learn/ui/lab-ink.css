@@ -1,0 +1,49 @@
+/*
+  The languages course lab under Nexora Ink (docs/redesign/03-learn.md §I3).
+  Tokens only; every selector starts with :root[data-ui='ink'].
+*/
+:root[data-ui='ink'] .lab { margin: var(--s6) 0; padding: 0; min-inline-size: 0; }
+:root[data-ui='ink'] .lab-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); margin-block-end: var(--s2); font-family: var(--font-ui); font-size: var(--t-sm); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .lab-title { display: inline-flex; align-items: baseline; gap: var(--s2); color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .lab-edited { color: var(--text-3); font-weight: var(--w-regular); }
+:root[data-ui='ink'] .lab-langs { display: flex; flex-wrap: wrap; color: var(--text-3); }
+:root[data-ui='ink'] .lab-dot { white-space: pre; }
+:root[data-ui='ink'] .lab-lang { padding: 0; border: 0; background-color: transparent; color: var(--text-2); font: inherit; cursor: pointer; text-underline-offset: 3px; }
+:root[data-ui='ink'] .lab-lang:hover { color: var(--text); text-decoration: underline; }
+:root[data-ui='ink'] .lab-lang[aria-pressed='true'] { color: var(--text); font-weight: var(--w-label); text-decoration: underline; text-decoration-color: var(--stop); text-decoration-thickness: 2px; }
+
+:root[data-ui='ink'] .lab-code,
+:root[data-ui='ink'] .lab-text { margin: 0; padding: var(--s3) 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font-family: var(--font-code); font-size: var(--t-sm); line-height: var(--lh-sm); overflow-x: auto; }
+:root[data-ui='ink'] .lab-line,
+:root[data-ui='ink'] .lab-oline { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding-inline-end: var(--s4); white-space: pre; }
+:root[data-ui='ink'] .lab-ln,
+:root[data-ui='ink'] .lab-sign { padding-inline-end: var(--s3); color: var(--text-3); text-align: end; user-select: none; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .lab-line[data-mark] { background-color: color-mix(in oklab, var(--err) 8%, transparent); text-decoration: underline wavy var(--err); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+:root[data-ui='ink'] .lab-editor { border-radius: var(--r-sm); overflow: hidden; background-color: var(--surface-2); }
+
+:root[data-ui='ink'] .lab-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-block: var(--s2) var(--s3); }
+:root[data-ui='ink'] .lab-key { margin-inline-start: auto; color: var(--text-3); font-size: var(--t-cap); }
+
+:root[data-ui='ink'] .lab-stdin { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--s3); margin-block-end: var(--s3); font-size: var(--t-sm); color: var(--text-2); }
+:root[data-ui='ink'] .lab-stdin span { padding-block-start: var(--s2); font-family: var(--font-code); }
+:root[data-ui='ink'] .lab-stdin textarea { inline-size: 100%; padding: var(--s2) var(--s3); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font-family: var(--font-code); font-size: var(--t-sm); resize: vertical; }
+:root[data-ui='ink'] .lab-stdin textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+
+:root[data-ui='ink'] .lab-visual { margin-block-end: var(--s3); }
+:root[data-ui='ink'] .lab-out { display: grid; gap: var(--s2); }
+:root[data-ui='ink'] .lab-out-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+:root[data-ui='ink'] .lab-out-label { color: var(--text); font-size: var(--t-sm); font-weight: var(--w-label); }
+:root[data-ui='ink'] .lab-status { margin: 0; min-block-size: 0; color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .lab-status:empty { display: none; }
+:root[data-ui='ink'] .lab-status[data-tone='ok'] { color: var(--ok); }
+:root[data-ui='ink'] .lab-status[data-tone='err'] { color: var(--err); }
+:root[data-ui='ink'] .lab-diff .lab-oline[data-kind='del'] { background-color: color-mix(in oklab, var(--err) 6%, transparent); }
+:root[data-ui='ink'] .lab-diff .lab-oline[data-kind='add'] { background-color: color-mix(in oklab, var(--ok) 6%, transparent); }
+:root[data-ui='ink'] .lab-diff .lab-oline[data-kind='del'] .lab-sign { color: var(--err); }
+:root[data-ui='ink'] .lab-diff .lab-oline[data-kind='add'] .lab-sign { color: var(--ok); }
+:root[data-ui='ink'] .lab-diags { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s1); font-size: var(--t-sm); color: var(--text); }
+:root[data-ui='ink'] .lab-diag-line { font-family: var(--font-code); color: var(--err); }
+:root[data-ui='ink'] .lab-quiet { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+:root[data-ui='ink'] .lab-reveal { justify-self: start; padding: var(--s3) var(--s4); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text-2); font: inherit; font-size: var(--t-sm); cursor: pointer; text-align: start; transition: background-color var(--d-hover) var(--ease-hover); }
+:root[data-ui='ink'] .lab-reveal:hover { background-color: var(--surface-3); color: var(--text); }
+:root[data-ui='ink'] .lab-note { margin: var(--s3) 0 0; color: var(--text-2); font-size: var(--t-sm); }

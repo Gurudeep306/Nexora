@@ -12,7 +12,7 @@
   progressbar). The time-left strip sits at the bottom of the column. The
   pages keep their own data and give the frame its parts as slots.
 */
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
 import { Sheet, SheetContent, SheetTitle } from '@/components/sc/sheet'
@@ -74,13 +74,15 @@ export interface ReaderFrameProps {
 export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, timeLeft, place, phoneMenu, focus = false }: ReaderFrameProps) {
   const panels = useReaderPanels()
   const vp = useViewport()
-  const wide = useWideEnough()
+  const frame = useRef<HTMLDivElement>(null)
+  const room = useFrameWidth(frame)
   const [sheet, setSheet] = useState<'rail' | 'toc' | null>(null)
   const hidden = useHideOnScrollDown(vp === 'phone')
 
-  // Desktop below 1280 starts with the rail folded unless the person opened it here.
-  const railFolded = vp === 'desktop' && !wide ? true : panels.left || focus
-  const tocFolded = panels.right || focus
+  // The frame's own width decides (the site's sidebar takes room too): without room for the
+  // open rail, the column and "On this page", the rail folds; with less still, so does the outline.
+  const railFolded = room < ROOM_BOTH ? true : panels.left || focus
+  const tocFolded = room < ROOM_TOC ? true : panels.right || focus
   const sheets = vp === 'phone' || vp === 'tablet'
   const closeSheet = () => setSheet(null)
 
@@ -92,7 +94,7 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
   const tocPanel = toc ? <div className="rf-toc-inner">{toc}</div> : null
 
   return (
-    <div className="rf" data-vp={vp} data-focus={focus || undefined}>
+    <div ref={frame} className="rf" data-vp={vp} data-focus={focus || undefined}>
       <TopLine store={read} label="Read so far" />
 
       {vp === 'phone' && (
@@ -122,7 +124,7 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
                   variant="ghost"
                   size="icon-sm"
                   aria-label="Show the lesson list ["
-                  onClick={() => (sheets || (vp === 'desktop' && !wide) ? setSheet('rail') : panels.toggleLeft())}
+                  onClick={() => (sheets || room < ROOM_BOTH ? setSheet('rail') : panels.toggleLeft())}
                 >
                   <Icon icon={PanelLeftOpen} size={16} />
                 </Button>
@@ -151,7 +153,7 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
           <aside className="rf-toc" aria-label="On this page">
             {sheets || tocFolded ? (
               <div className="rf-fold">
-                <Button variant="ghost" size="icon-sm" aria-label="Show On this page ]" onClick={() => (sheets ? setSheet('toc') : panels.toggleRight())}>
+                <Button variant="ghost" size="icon-sm" aria-label="Show On this page ]" onClick={() => (sheets || room < ROOM_TOC ? setSheet('toc') : panels.toggleRight())}>
                   <Icon icon={PanelRightOpen} size={16} />
                 </Button>
                 <ReadSpine store={read} />
@@ -194,17 +196,22 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
   )
 }
 
-/** ≥1280px: room for the open rail beside the column and "On this page". */
-function useWideEnough(): boolean {
-  return useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia('(min-width: 1280px)')
-      m.addEventListener('change', cb)
-      return () => m.removeEventListener('change', cb)
-    },
-    () => window.matchMedia('(min-width: 1280px)').matches,
-    () => true,
-  )
+/** Frame widths (px) that fit the column (680) with the open rail (264), the outline (224), gaps and padding. */
+const ROOM_BOTH = 1260
+const ROOM_TOC = 1000
+
+/** The frame's own inline size, kept current with a ResizeObserver; wide until measured. */
+function useFrameWidth(ref: RefObject<HTMLDivElement | null>): number {
+  const [w, setW] = useState(Number.POSITIVE_INFINITY)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    setW(el.getBoundingClientRect().width)
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [ref])
+  return w
 }
 
 /** The phone strip hides while scrolling down and comes back on scroll up (§E20). */
