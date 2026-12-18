@@ -181,3 +181,9 @@
 :root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) { background-color: var(--area-tint); }
 :root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) .sb-label { font-weight: var(--w-label); }
 :root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) .sb-label::before { background-color: var(--area-solid); }
+
+/* 7. The ⌘K palette and the You sheet: each row's icon in its area colour; the selected palette row
+   is tinted with it (Raycast's coloured category icons on neutral chrome). */
+:root[data-ui='ink'] .pal-row[data-area] .nx-icon { color: var(--area-text); }
+:root[data-ui='ink'] .pal-row[data-area][data-selected='true'] { background-color: var(--area-tint); }
+:root[data-ui='ink'] .you-row .pm-tile { margin-inline-end: var(--s1); }

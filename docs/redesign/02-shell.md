@@ -857,10 +857,11 @@ Nothing in this file is paid.
   Raycast action panel — https://manual.raycast.com/action-panel; Linear):
   - **Open**: ⌘K / Ctrl+K anywhere, `/` when not typing, the sidebar search row, the phone Search
     icon. **The same key closes it** and focus returns to where it was.
-  - **Empty query = at most 8 rows** (task rule; `research/16` §16): Recent (≤3, from
-    `lib/recentSearches.ts`), On this page (≤3, the page's own `useVoiceAction` actions, ranked
-    first — context ranking), Go to (≤2, the most used areas by frecency). A ninth row is shown
-    half cut off when there is more, as a scroll cue.
+  - **Empty query** (changed by the owner's premium brief, 2026-12-18: nothing hidden; was "at
+    most 8 rows"): Recent (≤3, from `lib/recentSearches.ts`), On this page (≤3, the page's own
+    `useVoiceAction` actions, ranked first — context ranking), Go to (every area but the current
+    one) and More places (≤6: Explore, Inbox, Settings, past GATE questions, review, Engineering,
+    contests), each row's icon in its area colour. The list scrolls.
   - **Typing**: sources searched in parallel, each capped at 5, merged by score into **at most 8
     visible rows**; each group with more ends in a "More in Problems (23) ›" row that opens a
     nested page listing all of them (scrollable, virtualised with `@tanstack/react-virtual`,
@@ -941,7 +942,7 @@ Nothing in this file is paid.
      its lazy import at the new palette under the switch.
   5. Remove the theme entries (`THEMES`) from the ink palette (D39: Light/Dark only).
 - **Done when**:
-  - [ ] Empty palette shows ≤ 8 rows; typing shows ≤ 8 rows plus "More" rows.
+  - [ ] Empty palette shows every area and the most-used places; typing shows ≤ 8 rows plus "More" rows.
   - [ ] Every registry action with keys shows them; Log out appears only when typed.
   - [ ] Hinglish alias test cases pass; exam mode lists only exam-safe actions.
   - [ ] Opens with no animation; focus returns; axe 0 in light and dark; phone sheet at 360.
