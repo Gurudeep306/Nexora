@@ -2,6 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Scene3D, type SceneStep } from '../three/Scene3D'
 import { StageEl } from './elements'
 import { buildFrames, frameAt, validateStage, type StageSpec } from './spec'
+import { inkOn } from '@/lib/ink'
+import '../ai-ink.css'
+
+/* Nexora Ink: these parts take a3i-* classes (ai/ai-ink.css); the old look keeps its own. The page that shows them subscribes with useInk(). */
+const tx = (ink: string, old: string) => (inkOn() ? ink : old)
 
 /**
  * Nexora Stage: plays a scene written as data (spec.ts) in 2D and 3D.
@@ -35,9 +40,9 @@ export function Stage({ spec, className, before }: { spec: StageSpec; className?
 
   if (errors.length) {
     return (
-      <div role="alert" className="rounded-lg border border-state-error p-3 text-sm text-text-primary">
+      <div role="alert" className={tx('a3i-error', 'rounded-lg border border-state-error p-3 text-sm text-text-primary')}>
         <p className="m-0 font-semibold">This scene can’t be shown: {spec?.title ?? 'untitled'}</p>
-        <ul className="m-0 mt-1 list-disc pl-5 text-text-secondary">
+        <ul className={tx('a3i-error-list', 'm-0 mt-1 list-disc pl-5 text-text-secondary')}>
           {errors.slice(0, 8).map((e) => (
             <li key={e}>{e}</li>
           ))}

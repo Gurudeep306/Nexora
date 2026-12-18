@@ -39,6 +39,11 @@ import { LessonPlayer } from './player/LessonPlayer'
 import { browserStorage, deviceStore } from './player/store'
 import { SOURCES, SOURCE_IDS, isSource, rawText, storedKeyEvents, studioHref, verifyDue, type SourceId } from './studio/studioContent'
 import './studio/studio.css'
+import { inkOn, useInk } from '@/lib/ink'
+/* Nexora Ink: the boxes are flat blocks (studio.css rules under :root[data-ui='ink']); the old look keeps its ui-solid material.
+   The page root subscribes with useInk(), so every box re-renders when the switch flips. */
+const solid = (cls: string) => (inkOn() ? cls : `${cls} ui-solid`)
+
 
 /** Engine versions the studio can name without loading every engine (the lesson engines played in the page). */
 const VERSIONS: Record<string, string> = { sandbox: SANDBOX_VERSION, browser: BROWSER_VERSION }
@@ -46,6 +51,7 @@ const play = cachedPlayer(playInPage)
 const day = (d: Date) => d.toISOString().slice(0, 10)
 
 export default function EngineeringStudioPage() {
+  useInk()
   const { source, lesson } = useParams()
   const t = useMemo(() => translator('en'), [])
   if (isSource(source) && lesson) return <StudioLesson t={t} sourceId={source} path={lesson} />
@@ -109,7 +115,7 @@ function LessonTable({ t }: { t: Translator }) {
   }, [])
   const today = new Date()
   return (
-    <div className="es-box ui-solid">
+    <div className={solid('es-box')}>
       <Table scrollX>
         <TableHeader>
           <TableRow>
@@ -191,7 +197,7 @@ function Health({ t }: { t: Translator }) {
   const { report, errors } = state
   return (
     <div className="es-stack">
-      <section className="es-box ui-solid" aria-labelledby="es-health-h">
+      <section className={solid('es-box')} aria-labelledby="es-health-h">
         <h2 id="es-health-h" className="es-h">
           {t('eng.ui.studio.health.title')}
         </h2>
@@ -218,7 +224,7 @@ function Health({ t }: { t: Translator }) {
           <p className="es-muted">{t('eng.ui.studio.health.none')}</p>
         )}
       </section>
-      <section className="es-box ui-solid" aria-labelledby="es-errors-h">
+      <section className={solid('es-box')} aria-labelledby="es-errors-h">
         <h2 id="es-errors-h" className="es-h">
           {t('eng.ui.studio.errors.title')}
         </h2>
@@ -363,7 +369,7 @@ function TextTab({ t, sourceId, source, lesson }: { t: Translator; sourceId: Sou
   }
   return (
     <div className="es-stack">
-      <section className="es-box ui-solid" aria-labelledby="es-text-h">
+      <section className={solid('es-box')} aria-labelledby="es-text-h">
         <h2 id="es-text-h" className="es-h">
           {t('eng.ui.studio.text.title')}
         </h2>
@@ -429,7 +435,7 @@ function ChecksTab({ t, sourceId, lesson }: { t: Translator; sourceId: SourceId;
   }, [key, sourceId, lesson.id])
   const ready = state.key === key
   return (
-    <section className="es-box ui-solid" aria-labelledby="es-checks-h">
+    <section className={solid('es-box')} aria-labelledby="es-checks-h">
       <div className="es-bar">
         <h2 id="es-checks-h" className="es-h">
           {t('eng.ui.studio.checks.title')}
@@ -490,7 +496,7 @@ function EventsTab({ t, sourceId, source, lesson }: { t: Translator; sourceId: S
   const verdicts: SceneVerdict[] = state.stored ? compareScenes(state.stored.scenes, state.now) : []
   return (
     <div className="es-stack">
-      <section className="es-box ui-solid" aria-labelledby="es-events-h">
+      <section className={solid('es-box')} aria-labelledby="es-events-h">
         <h2 id="es-events-h" className="es-h">
           {t('eng.ui.studio.events.title')}
         </h2>
@@ -520,7 +526,7 @@ function EventsTab({ t, sourceId, source, lesson }: { t: Translator; sourceId: S
         )}
       </section>
       {Object.entries(state.now).map(([name, events]) => (
-        <details key={name} className="es-box ui-solid es-fold">
+        <details key={name} className={solid('es-box es-fold')}>
           <summary>
             <ChevronRight className="es-chev size-4" aria-hidden="true" />
             {t('eng.ui.studio.events.scene', { scene: name, n: events.length })}
