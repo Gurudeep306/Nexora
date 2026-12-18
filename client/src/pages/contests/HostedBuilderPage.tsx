@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowUp, BookOpen, Check, CircleAlert, Code2, Copy, FilePlus2, ListChecks, Pencil, Trash2 } from 'lucide-react'
 import { BackButton, Button, ConfirmDialog, ErrorState, Field, Input, LoadingBlock, Tabs, Textarea, useToast } from '@/components/ui'
 import { useAuth } from '@/context/AuthContext'
+import { useInk } from '@/lib/ink'
 import { api, ApiError } from '@/lib/api'
 import { ProblemFormModal } from '@/components/workshop/ProblemFormModal'
 import type { CustomProblem } from '@/components/workshop/types'
@@ -50,7 +51,7 @@ export function NewContestPage() {
   return error ? <ErrorState message={error} /> : <LoadingBlock rows={6} className="py-8" />
 }
 
-export default function HostedBuilderPage() {
+function ClassicBuilder() {
   const { id: idParam = '' } = useParams()
   const id = Number(idParam)
   const { user } = useAuth()
@@ -730,4 +731,18 @@ function ShareTab({ view, reload, onDeleted }: { view: ContestView; reload: () =
       />
     </section>
   )
+}
+
+const Ink = lazy(() => import('./BuilderInk'))
+
+/** Nexora Ink builds a contest in five sections with an outline and a sticky footer (04 §2.5.2); members keep this one until the flip. */
+export default function HostedBuilderPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <Ink />
+      </Suspense>
+    )
+  return <ClassicBuilder />
 }

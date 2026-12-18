@@ -50,6 +50,7 @@ test('letters, the friends filter, the caption and the freeze line', async () =>
   assert.equal(filterRows(rows, 'everyone', new Set(), null).length, 3)
   assert.equal(scoringCaption([{ idx: 0, kind: 'problem', marks: 100 }], 20), 'Ranked by marks, then penalty: minutes to each solve plus 20 for each wrong try before it.')
   assert.equal(scoringCaption([{ idx: 0, kind: 'gate', marks: 2 }], 20), 'Ranked by marks.')
+  assert.match(scoringCaption([{ idx: 0, kind: 'problem', marks: 100 }], 20, 'icpc'), /^Ranked by problems solved, then penalty/)
   assert.match(frozenLine(90), /^Results froze at minute 90\. Others/)
   assert.match(frozenLine(90, true), /as the host you see every result/)
   assert.equal(itemTitle('B', { idx: 1, kind: 'gate', marks: 2 }), 'B · Question · 2 marks')

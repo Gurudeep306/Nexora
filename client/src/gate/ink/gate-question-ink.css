@@ -81,7 +81,7 @@
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-actions { gap: var(--s4); }
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-text-action { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; }
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-text-action:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-timer { color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-timer { color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
 
 /* The solution reads like the reader: reading face, 68ch, no slab. */
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-solution { background: none; background-image: none; box-shadow: none; border: 1px solid transparent; padding-inline: 0; }
@@ -126,10 +126,10 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .qc-warn-note { padding-inline-start: var(--s3); box-shadow: inset 2px 0 0 var(--warn); }
 :root[data-ui='ink'] :is(.rf-prose, body) .qc-warn-note svg { color: var(--warn); }
 /* The paper credit under a solution: a quiet caption. */
-:root[data-ui='ink'] :is(.rf-prose, body) .qc-credit { margin-block-start: var(--s4); color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-credit { margin-block-start: var(--s4); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 /* Numbers: marks and review intervals, in the interface face with tabular digits. */
 :root[data-ui='ink'] :is(.rf-prose, body) .qc-num { font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
-:root[data-ui='ink'] :is(.rf-prose, body) .qc-num-quiet { color: var(--text-3); text-decoration: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-num-quiet { color: var(--text-2); text-decoration: none; }
 :root[data-ui='ink'] :is(.rf-prose, body) .qc-skel { block-size: 160px; border-radius: var(--r-sm); background-color: var(--surface-2); }
 /* The subject and topic in the masthead. */
 :root[data-ui='ink'] :is(.rf-prose, body) .qc-topic { min-inline-size: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
@@ -147,7 +147,7 @@
 
 /* ── A past-paper figure under Ink ────────────────────────────────────────── */
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-surface { border-radius: var(--r-sm); background-color: var(--surface-1); }
-:root[data-ui='ink'] :is(.rf-prose, body) .gfx-failed { padding-block: var(--s6); color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gfx-failed { padding-block: var(--s6); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-tool {
   display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0;
   border: 0; border-radius: var(--r-sm); background-color: var(--surface-3); color: var(--text-2); cursor: pointer;
@@ -157,7 +157,7 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-tool:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-caption {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin-block-start: var(--s2);
-  color: var(--text-3); font: var(--w-ui) var(--t-cap, var(--t-sm)) / var(--lh-sm) var(--font-ui);
+  color: var(--text-2); font: var(--w-ui) var(--t-cap, var(--t-sm)) / var(--lh-sm) var(--font-ui);
 }
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-label { color: var(--text-2); font-weight: var(--w-label); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-link { padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; cursor: pointer; }
