@@ -1,0 +1,34 @@
+/*
+  Admin → Authored problems under Nexora Ink (06 §F7). Prefix aup-: a
+  hairline table, status and solutions as a dot and words.
+*/
+:root[data-ui='ink'] .aup { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding-block-end: var(--s8); }
+:root[data-ui='ink'] .aup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .aup-sub, :root[data-ui='ink'] .aup-quiet, :root[data-ui='ink'] .aup-meta { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aup-meta { font-size: var(--t-cap); }
+:root[data-ui='ink'] .aup-block { display: block; }
+:root[data-ui='ink'] .aup-error { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aup-failed { display: grid; justify-items: start; gap: var(--s3); }
+:root[data-ui='ink'] .aup-failed p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aup-empty { display: grid; justify-items: start; gap: var(--s2); max-inline-size: 60ch; padding-block: var(--s5); color: var(--text-3); }
+:root[data-ui='ink'] .aup-empty > p:first-of-type { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aup-table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aup-table thead th { block-size: 36px; padding: 0 var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); text-align: start; font-weight: var(--w-label); }
+:root[data-ui='ink'] .aup-table :is(tbody th, td) { padding: var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); text-align: start; vertical-align: middle; font-weight: var(--w-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .aup-c-status { inline-size: 120px; }
+:root[data-ui='ink'] .aup-c-tests { inline-size: 100px; }
+:root[data-ui='ink'] .aup-c-pass { inline-size: 230px; }
+:root[data-ui='ink'] .aup-c-edit { inline-size: 140px; }
+:root[data-ui='ink'] .aup-open { padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; text-align: start; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aup-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .aup-open:focus-visible { outline: var(--focus-w, 2px) solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .aup-status { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text-2); }
+:root[data-ui='ink'] .aup-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .aup-status[data-tone='ok'] .aup-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .aup-status[data-tone='warn'] .aup-dot { background-color: var(--warn); }
+:root[data-ui='ink'] .aup-status[data-tone='err'] .aup-dot { background-color: var(--err); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .aup-wide { display: none; }
+  :root[data-ui='ink'] .aup-c-status { inline-size: 96px; }
+  :root[data-ui='ink'] .aup-c-pass { inline-size: 130px; }
+}

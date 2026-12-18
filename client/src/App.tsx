@@ -228,6 +228,18 @@ function SettingsRoute() {
   return <SettingsPage />
 }
 
+const DownloadPage = lazy(() => import('@/pages/download/DownloadPage'))
+
+/** /download: the app for Mac and Windows (06 E12). Under Nexora Ink only; otherwise the landing, whose sign-in panel offers the installers. */
+function DownloadRoute() {
+  if (!useInk()) return <Navigate to="/" replace />
+  return (
+    <Suspense fallback={null}>
+      <DownloadPage />
+    </Suspense>
+  )
+}
+
 /** /theme: the Theme Centre on the old look; under Nexora Ink, Settings → Appearance at this address (docs/redesign/06 E7). */
 function ThemeRoute() {
   const ink = useInk()
@@ -337,6 +349,7 @@ const router = createBrowserRouter(
       <Route path="/live/:code" element={<RequireAuth><LiveRoomPage /></RequireAuth>} />
       <Route path="/welcome" element={<RequireAuth><WelcomePage /></RequireAuth>} />
       <Route path="/" element={<LandingPage />} />
+      <Route path="/download" element={<DownloadRoute />} />
       {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
       <Route path="/motion-lab" element={<MotionLabRoute />} />
       <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
