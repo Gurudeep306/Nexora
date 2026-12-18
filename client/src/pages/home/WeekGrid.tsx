@@ -11,10 +11,10 @@ import { gridDays } from './homeData'
 
 const INK = [
   'var(--surface-2)',
-  'color-mix(in oklab, var(--text) 12%, var(--surface-2))',
-  'color-mix(in oklab, var(--text) 28%, var(--surface-2))',
-  'color-mix(in oklab, var(--text) 52%, var(--surface-2))',
-  'color-mix(in oklab, var(--text) 80%, var(--surface-2))',
+  'color-mix(in oklab, var(--area-solid) 30%, var(--surface-2))',
+  'color-mix(in oklab, var(--area-solid) 55%, var(--surface-2))',
+  'color-mix(in oklab, var(--area-solid) 80%, var(--surface-2))',
+  'var(--area-solid)',
 ]
 
 function dayName(date: string): string {
