@@ -1,0 +1,81 @@
+/*
+  The finish layer (owner's brief 2026-12-18: "make it look like Brilliant's level of goodness, don't
+  restructure"). Research: docs/redesign/polish/research/finish.md, measured from brilliant.org's
+  live pages (computed styles): a warm off-white page under white cards, a soft 2px edge instead of
+  a drop shadow, 16–20px corners, pill buttons with a 2px outline for the quiet ones, pill chips whose
+  chosen state is a tint and a 2px coloured edge, and a serif for the page's one big title. Only the
+  look changes: no page is restructured.
+
+  Scope: the app (the shell sets data-shell-sidebar on <html>; Admin sets data-shell-admin). The
+  landing and sign-in pages are their own work and stay as they are.
+*/
+
+/* 1. Ground and depth. */
+:root[data-ui='ink'][data-mode='light']:is([data-shell-sidebar], [data-shell-admin]) {
+  --bg: #F5F4F1;
+  --surface-2: #EFEEEA;
+  --hair: #E6E4DF;
+  --hover: rgb(40 36 30 / 0.05);
+  --shadow-1: 0 0 0 2px rgb(40 36 30 / 0.07), 0 1px 2px rgb(40 36 30 / 0.04);
+  --shadow-raise: 0 0 0 2px rgb(40 36 30 / 0.09), 0 4px 8px rgb(40 36 30 / 0.05), 0 16px 32px rgb(40 36 30 / 0.07);
+}
+:root[data-ui='ink'][data-mode='dark']:is([data-shell-sidebar], [data-shell-admin]) {
+  --shadow-1: 0 0 0 2px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --shadow-raise: 0 0 0 2px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px rgb(0 0 0 / 0.45);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) {
+  --r-sm: 10px;
+  --r-md: 16px;
+}
+
+/* 2. Cards take --r-md (16px above); no card sets its own larger corner (00-decisions §4). */
+
+/* 3. Buttons: pills. The quiet ones are outlined (2px), the main one is solid. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:not([data-variant='link']) {
+  border-radius: var(--r-full);
+  padding-inline: 18px;
+  font-weight: 600;
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button'][data-size='sm'] { padding-inline: 12px; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button'][data-size='lg'] { padding-inline: 24px; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:is([data-size='icon-sm'], [data-size='icon'], [data-size='icon-lg']) { padding: 0; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button'][data-variant='secondary'] {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--hair);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button'][data-variant='secondary']:not(:disabled, [aria-disabled='true']):hover {
+    box-shadow: inset 0 0 0 2px var(--edge);
+    background-color: var(--hover);
+  }
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button-group'] { border-radius: var(--r-full); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button-group'] > [data-slot='button'] { border-radius: 0; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button-group'] > [data-slot='button']:first-child { border-start-start-radius: var(--r-full); border-end-start-radius: var(--r-full); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button-group'] > [data-slot='button']:last-child { border-start-end-radius: var(--r-full); border-end-end-radius: var(--r-full); }
+
+/* 4. Chips and badges: pills; a chosen chip is a tint with a 2px edge in its colour. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='badge'] { border-radius: var(--r-full); padding-inline: 8px; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='toggle'] {
+  border-radius: var(--r-full);
+  padding-inline: 14px;
+  box-shadow: inset 0 0 0 2px var(--hair);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='toggle']:is([data-pressed], [aria-pressed='true']) {
+  background-color: var(--area-tint);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--area-solid);
+}
+
+/* 5. Fields: 12px corners and a 2px edge that turns to the link colour on focus. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']) {
+  border-radius: 12px;
+}
+
+/* 6. The page's one big title in the reading serif (Brilliant's display headings are serif);
+   everything else stays in the interface face. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(main h1:not(.sr-only), .ph-title, .aci-title) {
+  font-family: var(--font-read);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}

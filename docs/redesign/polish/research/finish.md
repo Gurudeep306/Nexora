@@ -1,0 +1,36 @@
+# The finish layer: research note (lane C2, 2026-12-18)
+
+The owner's brief: make the app look like Brilliant's level of finish ("look
+like that, don't restructure everything"; the landing page is separate work).
+The owner allowed brilliant.org on this environment's network so it could be
+studied directly.
+
+## Measured from brilliant.org (computed styles, 2026-12-18)
+
+| Part | Brilliant |
+|---|---|
+| Page | Warm off-white ground; white cards on it |
+| Cards | A soft 2px edge (`rgba(0,0,0,0.1)`), large corners, a lot of air |
+| Buttons | Pills (`border-radius: 54px`), 16px × 24px padding, weight 500–600; the quiet one has a 2px outline, the main one is solid |
+| Chips | Pills with a 2px outline; the chosen one is a light tint with a 2px coloured edge |
+| Type | A serif for the big display headings; a clean sans everywhere else |
+
+Supporting reading: the tactile, rounded button style in learning apps
+([Josh Comeau, 3D button](https://www.joshwcomeau.com/animation/3d-button/);
+[Duolingo's design system, unofficial](https://open-design.ai/systems/duolingo/)),
+and Linear's rule that navigation recedes
+([Linear](https://linear.app/now/behind-the-latest-design-refresh)).
+
+## What we changed (look only, `styles/ink-finish.css`)
+
+- Light: warm ground `#F5F4F1`, second surface `#EFEEEA`, hairline `#E6E4DF`.
+  Text contrast stays above 4.5:1 (`#636870` on the ground is 5.0:1).
+- Depth: cards get a soft 2px edge instead of a drop shadow, in both modes.
+- Corners: the tokens move to 10px small and 16px medium (cards); no rule sets a corner above them.
+- Buttons: pills, weight 600; secondary becomes outlined (2px).
+- Chips and badges: pills; a chosen toggle is its area's tint with a 2px edge.
+- The page's one big title is set in the reading serif (Newsreader).
+
+Scope: the app (`data-shell-sidebar` from the shell, `data-shell-admin` from
+Admin). Landing and sign-in are left as they are. We used no Brilliant
+assets, fonts or code: only the measured proportions.
