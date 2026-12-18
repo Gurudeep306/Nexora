@@ -55,7 +55,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { id: 'zoom', name: 'Enlarge figures and tables', what: 'Open any table, code block, equation, picture or diagram of a lesson on the whole screen; pinch, + and − to zoom, drag to move.', where: 'Any lesson → the corner of a table or figure (or Enter on it)', to: '/courses', icon: 'image', tags: 'zoom enlarge full screen pinch magnify', syn: 'zoom bada karo' },
       { id: 'highlights', name: 'Highlights and notes', what: 'Highlight lines in a lesson and write notes beside them.', where: 'Select text in a lesson', to: '/gate/notebook', icon: 'bookmark', syn: 'notes annotate highlighter', account: true },
       { id: 'videos', name: 'Video explanations', what: 'Record or watch short explanations beside each topic and question — camera, screen, whiteboard or iPad.', where: 'The “Explain” mark beside lesson headings', to: '/courses', icon: 'image', tags: 'record explain' },
-      { id: 'courses', name: 'Courses map', what: 'Every subject, chapter and lesson on one map, linked by what each needs first; finished chapters light up.', where: 'Courses', to: '/courses', icon: 'map', syn: 'syllabus map subjects' },
+      { id: 'courses', name: 'Courses map', what: 'Every subject as a card with your progress and next lesson, or all on one map linked by what each needs first; finished chapters light up.', where: 'Courses', to: '/courses', icon: 'map', syn: 'syllabus map subjects' },
       { id: 'nexus', name: 'Ranks', what: 'Your title track and the leaderboard: mastery grows as you finish lessons and solve.', where: 'Courses → Ranks', to: '/courses?view=ranks', icon: 'nexus' },
     ],
   },

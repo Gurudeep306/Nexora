@@ -1,28 +1,31 @@
 /*
-  CourseIndex — the contents page of the whole library under Nexora Ink
-  (docs/redesign/03-learn.md §C1): every subject grouped by stream, one
-  progress number each (lessons finished / lessons), the next lesson, and its
-  chapters one tap away. Rows with hairlines, never cards; ink and the link
-  colour only. GATE → Lessons reuses it later with `only` (§C6).
+  CourseIndex — the contents page of the whole library (docs/redesign/03-learn.md
+  §C1; premium polish in docs/redesign/polish/research/courses-index.md):
+  every subject grouped by stream, as solid cards in a grid. Each card has its
+  number, name, what it covers, its size and GATE questions, a small progress
+  ring with the share finished and the next lesson; its chapters fold open
+  inside the card.
 
-  Keys: j / k move between rows (useRowKeys), Enter opens, → / ← show or hide
-  a subject's chapters. Right click: Open, Open in new tab, Copy link, Show on
-  the map.
+  The whole card is one link (the "stretched link": the title link's ::after
+  covers the card), so it is one tab stop; the chapters toggle and the open
+  chapter rows sit above it. Keys: j / k move between cards (useRowKeys),
+  Enter opens, → / ← show or hide a subject's chapters. Right click: Open,
+  Open in new tab, Copy link, Show on the map.
 */
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/sc/context-menu'
 import { Icon } from '@/components/icon/Icon'
 import { ChevronRight } from '@/components/icon/lucide'
-import { IndexRow, useRowKeys } from '@/components/learn-kit'
+import { IndexRow, ProgressRing, useRowKeys } from '@/components/learn-kit'
 import './course-index.css'
 import { subjectPage, type CourseTree, type SubjectProgress, type TreeSubject } from '@/components/courses/tree'
-import { groupByStream, matchesStatus, nextLesson, pad2, stateOf, subjectCounts, subjectFacts, subjectLine, type StatusFilter } from '@/pages/courses/coursesData'
+import { groupByStream, matchesStatus, nextLesson, pad2, percent, stateOf, subjectCounts, subjectFacts, subjectLine, type StatusFilter } from '@/pages/courses/coursesData'
 
 export interface CourseIndexProps {
   tree: CourseTree
   progress: Record<string, SubjectProgress>
-  /** Signed out: no progress, no next lesson; rows show their size only. */
+  /** Signed out: no progress, no next lesson; cards show their size only. */
   signedOut?: boolean
   status?: StatusFilter
   /** Only these subjects (GATE → Lessons cuts the index to a paper). */
@@ -38,15 +41,17 @@ export function CourseIndex({ tree, progress, signedOut = false, status = 'all',
   const groups = groupByStream(subjects, tree.streams, (s) => signedOut || matchesStatus(stateOf(subjectCounts(s, progress[s.id])), status))
   return (
     <div ref={list} className="ci">
-      {groups.map(({ stream, subjects: rows }) => (
+      {groups.map(({ stream, subjects: cards }) => (
         <section key={stream.id} className="ci-stream" aria-labelledby={`ci-${stream.id}`}>
-          <h2 id={`ci-${stream.id}`} className="ci-stream-h">
-            {stream.name}
-          </h2>
-          {stream.line && <p className="ci-stream-line">{stream.line}</p>}
-          <ol className="lk-index ci-list">
-            {rows.map((s) => (
-              <SubjectRow key={s.id} n={number.get(s.id) ?? ''} subject={s} progress={progress[s.id]} signedOut={signedOut} />
+          <div className="ci-stream-head">
+            <h2 id={`ci-${stream.id}`} className="ci-stream-h">
+              {stream.name}
+            </h2>
+            {stream.line && <p className="ci-stream-line">{stream.line}</p>}
+          </div>
+          <ol className="ci-grid">
+            {cards.map((s) => (
+              <SubjectCard key={s.id} n={number.get(s.id) ?? ''} subject={s} progress={progress[s.id]} signedOut={signedOut} />
             ))}
           </ol>
         </section>
@@ -55,7 +60,7 @@ export function CourseIndex({ tree, progress, signedOut = false, status = 'all',
   )
 }
 
-function SubjectRow({ n, subject: s, progress: p, signedOut }: { n: string; subject: TreeSubject; progress?: SubjectProgress; signedOut: boolean }) {
+function SubjectCard({ n, subject: s, progress: p, signedOut }: { n: string; subject: TreeSubject; progress?: SubjectProgress; signedOut: boolean }) {
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const panel = useId()
@@ -76,56 +81,52 @@ function SubjectRow({ n, subject: s, progress: p, signedOut }: { n: string; subj
     }
   }
   const href = () => new URL(to, window.location.origin).href
+  const showRing = !signedOut && !s.soon && counts.total > 0
   return (
-    <li className="lk-row ci-item" data-variant="book" data-state={state} data-open={open || undefined}>
-      <div className="ci-head">
-        <ContextMenu>
-          <ContextMenuTrigger className="lk-row-menu-zone">
-            <Link to={to} className="lk-row-link ci-link" data-lk-row-link="" aria-describedby={factsId} onKeyDown={onKey}>
-              <span className="lk-row-n t-num" aria-hidden>
-                {n}
-              </span>
-              <span className="lk-row-main">
-                <span className="lk-row-title">{s.name}</span>
-                <span className="lk-row-line ci-line">{subjectLine(s)}</span>
-              </span>
-              <span className="ci-facts" id={factsId}>
-                <span className="ci-size">{signedOut ? `${counts.total} ${counts.unit}` : subjectFacts(s)}</span>
-                {next && <span className="ci-next">Next: {next.title}</span>}
-              </span>
-              {!signedOut && !s.soon && (
-                <span className="ci-count t-num" aria-label={countLabel}>
-                  {counts.done} / {counts.total}
-                  {counts.unit === 'chapters' && <span className="ci-unit"> chapters</span>}
-                </span>
-              )}
+    <li className="ci-card" data-state={state} data-open={open || undefined} data-soon={s.soon || undefined}>
+      <ContextMenu>
+        <ContextMenuTrigger className="ci-card-zone">
+          <div className="ci-card-top">
+            <span className="ci-n t-num" aria-hidden>
+              {n}
+            </span>
+            {showRing && (
+              <ProgressRing value={share} size={44} stroke={4} label={countLabel} className="ci-ring">
+                <span className="ci-ring-text">{percent(counts.done, counts.total)}</span>
+              </ProgressRing>
+            )}
+          </div>
+          <h3 className="ci-card-title">
+            <Link to={to} className="ci-link" data-lk-row-link="" aria-describedby={factsId} onKeyDown={onKey}>
+              {s.name}
             </Link>
-          </ContextMenuTrigger>
-          <ContextMenuContent>
-            <ContextMenuItem onClick={() => navigate(to)}>Open</ContextMenuItem>
-            <ContextMenuItem onClick={() => window.open(href(), '_blank', 'noopener')}>Open in new tab</ContextMenuItem>
-            <ContextMenuItem onClick={() => void navigator.clipboard?.writeText(href())}>Copy link</ContextMenuItem>
-            <ContextMenuSeparator />
-            <ContextMenuItem onClick={() => navigate(`/courses?view=map&focus=${encodeURIComponent(s.id)}`)}>Show on the map</ContextMenuItem>
-          </ContextMenuContent>
-        </ContextMenu>
-        {s.chapters.length > 0 && (
-          <button
-            type="button"
-            className="ci-toggle"
-            aria-expanded={open}
-            aria-controls={panel}
-            aria-label={`${open ? 'Hide' : 'Show'} the chapters of ${s.name}`}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <Icon icon={ChevronRight} size={16} className="ci-chev" />
-          </button>
-        )}
-      </div>
-      {!signedOut && !s.soon && (
-        <span className="ci-rule" aria-hidden>
-          <span style={{ inlineSize: `${Math.round(share * 1000) / 10}%` }} />
-        </span>
+          </h3>
+          <p className="ci-card-line">{subjectLine(s)}</p>
+          <p className="ci-card-facts t-num" id={factsId}>
+            <span className="ci-size">{subjectFacts(s)}</span>
+            {next && <span className="ci-next">Next: {next.title}</span>}
+          </p>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem onClick={() => navigate(to)}>Open</ContextMenuItem>
+          <ContextMenuItem onClick={() => window.open(href(), '_blank', 'noopener')}>Open in new tab</ContextMenuItem>
+          <ContextMenuItem onClick={() => void navigator.clipboard?.writeText(href())}>Copy link</ContextMenuItem>
+          <ContextMenuSeparator />
+          <ContextMenuItem onClick={() => navigate(`/courses?view=map&focus=${encodeURIComponent(s.id)}`)}>Show on the map</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+      {s.chapters.length > 0 && (
+        <button
+          type="button"
+          className="ci-toggle"
+          aria-expanded={open}
+          aria-controls={panel}
+          aria-label={`${open ? 'Hide' : 'Show'} the chapters of ${s.name}`}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <Icon icon={ChevronRight} size={16} className="ci-chev" />
+          <span aria-hidden>{open ? 'Hide chapters' : 'Chapters'}</span>
+        </button>
       )}
       {open && (
         <ol id={panel} className="lk-index ci-chapters" aria-label={`Chapters of ${s.name}`}>
@@ -153,25 +154,20 @@ function SubjectRow({ n, subject: s, progress: p, signedOut }: { n: string; subj
   )
 }
 
-/** Six row shapes under two group labels (§C1 loading state). */
+/** Two stream headings with three card shapes each (§C1 loading state). */
 export function CourseIndexSkeleton() {
   return (
     <div className="ci" aria-hidden>
       {[0, 1].map((g) => (
         <section key={g} className="ci-stream">
           <span className="lk-sk ci-sk-h" />
-          <ol className="lk-index ci-list">
+          <ol className="ci-grid">
             {[0, 1, 2].map((i) => (
-              <li key={i} className="lk-row" data-skeleton="">
-                <div className="lk-row-link">
-                  <span className="lk-row-n">
-                    <span className="lk-sk" style={{ inlineSize: 16, blockSize: 12 }} />
-                  </span>
-                  <span className="lk-row-main">
-                    <span className="lk-sk" style={{ inlineSize: '60%', blockSize: 16 }} />
-                    <span className="lk-sk" style={{ inlineSize: '40%', blockSize: 12 }} />
-                  </span>
-                </div>
+              <li key={i} className="ci-card" data-skeleton="">
+                <span className="lk-sk" style={{ inlineSize: 24, blockSize: 12 }} />
+                <span className="lk-sk" style={{ inlineSize: '70%', blockSize: 20 }} />
+                <span className="lk-sk" style={{ inlineSize: '90%', blockSize: 12 }} />
+                <span className="lk-sk" style={{ inlineSize: '50%', blockSize: 12 }} />
               </li>
             ))}
           </ol>
@@ -180,4 +176,3 @@ export function CourseIndexSkeleton() {
     </div>
   )
 }
-

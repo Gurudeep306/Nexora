@@ -463,7 +463,7 @@ from a range, since test files run in parallel and a clash fails the run.
   addresses only redirect (`Moved` in `App.tsx`, keeping `?query` and `#hash`);
   the AI and language courses stay under `/learn/ai-courses` and
   `/learn/languages`. The Nexus folded into Courses (2026-12): its tree is the
-  Courses map, its ranks the Courses "Ranks" tab (`components/courses/RanksPanel.tsx`);
+  Courses map, its ranks the Courses "Ranks" tab (`pages/courses/RanksView.tsx`);
   `/nexus` redirects there (`NexusMoved` in `App.tsx`). GATE (past papers,
   mocks, review) is a Dock icon and a nav item again (Dock settings v7 gives
   existing users the GATE pin in place of the old Nexus one).

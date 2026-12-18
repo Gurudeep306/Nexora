@@ -225,8 +225,8 @@
   "icons": 1
  },
  "client/src/components/courses/courses.css": {
-  "gradient": 6,
-  "radius": 13
+  "gradient": 5,
+  "radius": 11
  },
  "client/src/components/effects/FeatureFx.tsx": {
   "effects": 12
@@ -274,15 +274,6 @@
   "icons": 1,
   "radius": 5,
   "raw-colour": 1
- },
- "client/src/components/learn/PathJourney.tsx": {
-  "caps": 1,
-  "gradient": 1,
-  "icons": 1,
-  "radius": 3
- },
- "client/src/components/learn/PathsPanel.tsx": {
-  "icons": 1
  },
  "client/src/components/learn/TutorialContent.tsx": {
   "caps": 3,
@@ -357,13 +348,6 @@
  "client/src/components/nexus/SubjectsHub.tsx": {
   "icons": 1,
   "radius": 1
- },
- "client/src/components/nexus/TitleTrack.tsx": {
-  "icons": 1
- },
- "client/src/components/nexus/title-track.css": {
-  "radius": 1,
-  "texture": 5
  },
  "client/src/components/problems/AiProblemResults.tsx": {
   "icons": 1,
@@ -1033,7 +1017,7 @@
   "gradient": 3,
   "motion": 2,
   "radius": 6,
-  "texture": 35
+  "texture": 30
  },
  "client/src/learn/ui/Blocks.tsx": {
   "icons": 1
