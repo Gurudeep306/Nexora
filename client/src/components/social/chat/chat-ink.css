@@ -216,3 +216,54 @@
 @media (max-width: 479.98px) {
   :root[data-ui='ink'] .chat-app.is-ink .chat-find-count { min-inline-size: 0; }
 }
+
+/* ── The messenger, premium (owner, 2026-12-18: "redesign messages; the profile picture placed
+   properly, not too big"). Research: docs/redesign/polish/research/messages.md. One rounded card
+   holds the list and the chat; your bubbles are Community violet, theirs a soft grey; a run of
+   messages from one person keeps its avatar (28px) beside the first; dates are pills; the helper line
+   under the composer shows only while you type. Phones keep the full-bleed layout. ── */
+@media (min-width: 900px) {
+  :root[data-ui='ink'] .chat-app.is-ink {
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background-color: var(--surface-1);
+    box-shadow: var(--shadow-1);
+  }
+  :root[data-ui='ink'] .chat-app.is-ink .chat-side { border-inline-end: 0; box-shadow: inset -1px 0 0 var(--hair); background-color: color-mix(in oklab, var(--surface-2) 55%, var(--surface-1)); }
+  :root[data-ui='ink'] .chat-app.is-ink :is(.chat-thread, .chat-head) { background-color: var(--surface-1); }
+}
+:root[data-ui='ink'] .chat-row.is-open { background-color: var(--hue-violet-3); }
+:root[data-ui='ink'] .chat-row.is-open .chat-row-name { color: var(--text); }
+:root[data-ui='ink'] .chat-row-main > span > img { inline-size: 36px; block-size: 36px; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-head span > img { inline-size: 32px; block-size: 32px; }
+:root[data-ui='ink'] .chat-app.is-ink :is(.chat-row-main, .chat-head, .chat-avatar) > span > img { box-shadow: 0 0 0 1px var(--hair); }
+:root[data-ui='ink'] .chat-app.is-ink .chat-avatar,
+:root[data-ui='ink'] .chat-app.is-ink .chat-avatar-gap { inline-size: 28px; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-avatar img { inline-size: 28px; block-size: 28px; }
+
+/* Bubbles: rounder, yours in violet (white text, 5:1), a run tightens the sender's corner. */
+:root[data-ui='ink'] .chat-app.is-ink .chat-bubble { padding: 9px 14px; border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'][data-mode='dark'] .chat-app.is-ink .chat-bubble { background-color: var(--surface-3); }
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine .chat-bubble { background-color: var(--hue-violet-9); color: #fff; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine .chat-meta { color: rgb(255 255 255 / 0.78); }
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg:not(.is-mine):has(+ .chat-msg.is-grouped:not(.is-mine)) .chat-bubble,
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-grouped:not(.is-mine) .chat-bubble { border-end-start-radius: 6px; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-grouped:not(.is-mine) .chat-bubble { border-start-start-radius: 6px; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine:has(+ .chat-msg.is-grouped.is-mine) .chat-bubble,
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-grouped.is-mine .chat-bubble { border-end-end-radius: 6px; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-grouped.is-mine .chat-bubble { border-start-end-radius: 6px; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine :is(.chat-card, .chat-code, .chat-file, .chat-poll) { color: var(--text); }
+
+/* Dates are pills in the middle; the unread line is the area's colour. */
+:root[data-ui='ink'] .chat-app.is-ink .chat-day { display: flex; justify-content: center; margin-block: var(--s3); }
+:root[data-ui='ink'] .chat-app.is-ink .chat-day > span { padding: 2px 10px; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .chat-app.is-ink .chat-unread { color: var(--hue-violet-11); }
+:root[data-ui='ink'] .chat-app.is-ink .chat-unread::before { background: var(--hue-violet-9); opacity: 0.5; }
+
+/* Quieter chrome: the alerts notice is one small line; the composer's helper shows while typing. */
+:root[data-ui='ink'] .chat-alerts { padding: 6px var(--s2) 6px var(--s3); font-size: var(--t-cap); line-height: var(--lh-cap); }
+:root[data-ui='ink'] .chat-app.is-ink .chat-composer .chat-hint { display: none; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-composer:focus-within .chat-hint { display: block; }
+@media (min-width: 900px) {
+  :root[data-ui='ink'] .chat-app.is-ink .chat-composer { background-color: var(--surface-1); }
+}
