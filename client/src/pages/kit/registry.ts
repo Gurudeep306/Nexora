@@ -7,7 +7,7 @@ import * as O from './sections/overlays'
 import * as D from './sections/data'
 import * as T from './sections/content'
 import { FormsSection } from './sections/forms'
-import { PageHeaderSection, TemplatesSection } from './sections/patterns'
+import { PageHeaderSection, PremiumSection, TemplatesSection } from './sections/patterns'
 import * as L from './sections/learning'
 
 export const KIT_GROUPS = ['Foundations', 'Controls', 'Overlays', 'Data', 'Content', 'Patterns'] as const
@@ -73,6 +73,7 @@ export const KIT_SECTIONS: KitSectionDef[] = [
   { id: 'surface', title: 'Surface and rows', group: 'Content', Component: T.SurfaceSection },
   { id: 'forms', title: 'A full form', group: 'Patterns', Component: FormsSection },
   { id: 'page-header', title: 'Page header', group: 'Patterns', Component: PageHeaderSection },
+  { id: 'premium', title: 'Premium parts', group: 'Patterns', Component: PremiumSection },
   { id: 'templates', title: 'Page templates', group: 'Patterns', Component: TemplatesSection },
   { id: 'index-row', title: 'Index row', group: 'Patterns', Component: L.IndexRowSection },
   { id: 'state-glyph', title: 'State glyph', group: 'Patterns', Component: L.StateGlyphSection },
