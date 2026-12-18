@@ -126,6 +126,9 @@ const SETTINGS_DEFAULT = {
   penaltyMins: 20, // per wrong coding try before Accepted
   negativeMarking: true, // GATE rule for past-paper MCQs
   freezeMins: 0, // fixed-time contests: the scoreboard freezes for the last N minutes (0 = never)
+  scoring: "points", // points: marks, then penalty | icpc: problems solved, then penalty
+  lateJoin: true, // fixed-time contests: people may join after the start
+  joinScope: "code", // code: anyone with the code | friends: only the host's friends
 };
 
 function normalizeSettings(input = {}, prev = SETTINGS_DEFAULT) {
@@ -139,6 +142,9 @@ function normalizeSettings(input = {}, prev = SETTINGS_DEFAULT) {
   if ("penaltyMins" in i) s.penaltyMins = clamp(Math.round(num(i.penaltyMins, 20)), 0, 120);
   if ("negativeMarking" in i) s.negativeMarking = !!i.negativeMarking;
   if ("freezeMins" in i) s.freezeMins = clamp(Math.round(num(i.freezeMins, 0)), 0, 600);
+  if (["points", "icpc"].includes(i.scoring)) s.scoring = i.scoring;
+  if ("lateJoin" in i) s.lateJoin = !!i.lateJoin;
+  if (["code", "friends"].includes(i.joinScope)) s.joinScope = i.joinScope;
   return s;
 }
 
@@ -378,10 +384,14 @@ function standings(contest, items, entries, runs, responses, { freezeAt: frozen 
   const firstAt = new Map();
   for (const [idx, at] of solvedAt) if (!firstAt.has(idx) || at < firstAt.get(idx)) firstAt.set(idx, at);
   for (const [idx, at, cell] of solvedAt) if (at === firstAt.get(idx)) cell.first = true;
-  rows.sort((a, b) => b.marks - a.marks || a.penalty - b.penalty || a.timeUsedMs - b.timeUsedMs || a.username.localeCompare(b.username));
+  // Points: marks first. ICPC: problems solved (coding solved plus questions
+  // answered right) first, then penalty, then marks.
+  const icpc = (contest.settings || SETTINGS_DEFAULT).scoring === "icpc";
+  const score = (r) => (icpc ? r.solved + r.correct : r.marks);
+  rows.sort((a, b) => score(b) - score(a) || a.penalty - b.penalty || (icpc ? b.marks - a.marks : 0) || a.timeUsedMs - b.timeUsedMs || a.username.localeCompare(b.username));
   let rank = 0;
   rows.forEach((r, i) => {
-    if (i === 0 || r.marks !== rows[i - 1].marks || r.penalty !== rows[i - 1].penalty) rank = i + 1;
+    if (i === 0 || score(r) !== score(rows[i - 1]) || r.penalty !== rows[i - 1].penalty || (icpc && r.marks !== rows[i - 1].marks)) rank = i + 1;
     r.rank = rank;
   });
   return rows;

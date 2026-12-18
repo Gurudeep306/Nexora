@@ -53,7 +53,7 @@ interface Standings {
   items: StandingItem[]
   paperMarksHidden: boolean
   frozen: { at: number; minute: number; hidden: boolean } | null
-  scoring: { penaltyMins: number }
+  scoring: { penaltyMins: number; mode?: 'points' | 'icpc' }
 }
 interface Person {
   username: string
@@ -318,7 +318,7 @@ export default function ResultsInk() {
         {who === 'friends' && rows.length <= 1 && <p className="irs-quiet">None of your friends took part.</p>}
         <div className="irs-scroll" tabIndex={0} role="region" aria-label="Standings">
           <table className="irs-table" data-grid={!narrow || undefined}>
-            <caption className="irs-caption">{scoringCaption(d.items, d.scoring.penaltyMins)}</caption>
+            <caption className="irs-caption">{scoringCaption(d.items, d.scoring.penaltyMins, d.scoring.mode)}</caption>
             <thead>
               <tr>
                 <th scope="col" className="irs-rank">#</th>
