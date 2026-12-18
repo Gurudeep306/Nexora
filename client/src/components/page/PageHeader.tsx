@@ -2,8 +2,10 @@
   The page header (docs/redesign/02-shell.md §19): the same top on every
   page — the title (the page's one h1, the focus target after navigation),
   one fact, at most one primary action and the "⋯" menu, and the page's views
-  as tabs that change the address. No eyebrow, icon tile or subtitle
-  paragraph; the breadcrumb is in the top bar.
+  as tabs that change the address. Beside the title, the page's area icon in
+  a tile of its colour (the premium brief, 2026-12-18; a page icon as in
+  Notion and Linear), from the address unless `icon` says otherwise. No
+  eyebrow or subtitle paragraph; the breadcrumb is in the top bar.
 
   When the header scrolls away, a 44px compact bar stays under the top bar
   with the title, the primary action and the tabs if they fit (Linear's
@@ -32,6 +34,8 @@ import { shareFirst } from '@/components/share/share'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { MAX_PINS, cleanSearch, pin, unpin, useShell } from '@/components/shell/shellStore'
 import { cn } from '@/lib/utils'
+import { areaOf } from '@/components/shell/nav'
+import type { LineIconName } from '@/icons/line/data'
 
 export interface PageTab {
   label: string
@@ -57,6 +61,8 @@ export interface PageHeaderProps {
   printable?: boolean
   /** Phone: large title that the top bar takes over on scroll (02 §4). */
   large?: boolean
+  /** The tile beside the title: the area's icon by default, another line icon, or false for none. */
+  icon?: LineIconName | false
   className?: string
 }
 
@@ -132,8 +138,10 @@ function MoreMenu({ menu, printable, title }: { menu?: ReactNode; printable?: bo
   )
 }
 
-export function PageHeader({ title, titleText, fact, primary, secondary, menu, tabs, printable, large, className }: PageHeaderProps) {
+export function PageHeader({ title, titleText, fact, primary, secondary, menu, tabs, printable, large, className, icon }: PageHeaderProps) {
   const head = useRef<HTMLElement>(null)
+  const { pathname, search } = useLocation()
+  const glyph = icon === false ? null : (icon ?? areaOf(pathname, search)?.icon ?? null)
   const [compact, setCompact] = useState(false)
   const plain = titleText ?? textOf(title)
 
@@ -150,11 +158,18 @@ export function PageHeader({ title, titleText, fact, primary, secondary, menu, t
     <>
       <header ref={head} className={cn('ph', className)} data-ui="page-header" data-large={large || undefined}>
         <div className="ph-row">
-          <div className="ph-titles">
-            <h1 className="ph-title" tabIndex={-1} title={plain || undefined}>
-              {title}
-            </h1>
-            {fact && <p className="ph-fact">{fact}</p>}
+          <div className="ph-titles" data-tile={glyph ? '' : undefined}>
+            {glyph && (
+              <span className="pm-tile ph-tile" aria-hidden="true">
+                <Icon line={glyph} size={20} />
+              </span>
+            )}
+            <div className="ph-titles-text">
+              <h1 className="ph-title" tabIndex={-1} title={plain || undefined}>
+                {title}
+              </h1>
+              {fact && <p className="ph-fact">{fact}</p>}
+            </div>
           </div>
           <div className="ph-actions">
             {secondary}
