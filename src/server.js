@@ -2377,36 +2377,29 @@ app.get("/api/roadmap", async (req, res) => {
 
 /* ========== CONTESTS ========== */
 // Contest lists change rarely; cache them so every page view doesn't hit
-// Codeforces/CodeChef (they rate-limit) and one slow site can't break the page.
-let _contestCache = { at: 0, contests: null };
+// Codeforces/CodeChef/AtCoder (they rate-limit) and one slow site can't break
+// the page. A platform that gave nothing back is named in `failed`, so the
+// page can say "Couldn't reach CodeChef, showing the others".
+let _contestCache = { at: 0, contests: null, failed: [] };
 const CONTEST_TTL_MS = 10 * 60 * 1000;
+const CONTEST_SOURCES = [
+  ["Codeforces", fetchCodeforcesContests],
+  ["CodeChef", fetchCodechefContests],
+  ["AtCoder", fetchAtcoderContests],
+];
 app.get("/api/contests", async (req, res) => {
   try {
     if (_contestCache.contests && Date.now() - _contestCache.at < CONTEST_TTL_MS) {
-      return res.json({ ok: true, contests: _contestCache.contests, cached: true });
+      return res.json({ ok: true, contests: _contestCache.contests, failed: _contestCache.failed, cached: true });
     }
-    const [cfR, ccR] = await Promise.allSettled([
-      fetchCodeforcesContests(),
-      fetchCodechefContests(),
-    ]);
-    const cf = cfR.status === "fulfilled" ? cfR.value : [];
-    const cc = ccR.status === "fulfilled" ? ccR.value : [];
-    const all = [...cf, ...cc].sort((a, b) => {
-      const order = {
-        RUNNING: 0,
-        CODING: 0,
-        BEFORE: 1,
-        PENDING: 1,
-        FINISHED: 2,
-      };
-      return (
-        (order[a.phase] ?? 2) - (order[b.phase] ?? 2) ||
-        (a.startTime || 0) - (b.startTime || 0)
-      );
-    });
-    // Keep serving the last good list if both sources failed this time.
-    if (all.length) _contestCache = { at: Date.now(), contests: all };
-    res.json({ ok: true, contests: all.length ? all : _contestCache.contests || [] });
+    const results = await Promise.allSettled(CONTEST_SOURCES.map(([, fetchList]) => fetchList()));
+    const lists = results.map((r) => (r.status === "fulfilled" && Array.isArray(r.value) ? r.value : []));
+    const failed = CONTEST_SOURCES.filter((_, i) => !lists[i].length).map(([name]) => name);
+    const order = { RUNNING: 0, CODING: 0, BEFORE: 1, PENDING: 1, FINISHED: 2 };
+    const all = lists.flat().sort((a, b) => (order[a.phase] ?? 2) - (order[b.phase] ?? 2) || (a.startTime || 0) - (b.startTime || 0));
+    // Keep serving the last good list if every source failed this time.
+    if (all.length) _contestCache = { at: Date.now(), contests: all, failed };
+    res.json({ ok: true, contests: all.length ? all : _contestCache.contests || [], failed: all.length ? failed : _contestCache.contests ? _contestCache.failed : failed });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -5646,6 +5639,8 @@ app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel
 app.use(require("./routes/submissions").createSubmissionsRouter());
 // Saved: every saved thing in one list, and reminders (src/routes/saved.js).
 app.use(require("./routes/saved").createSavedRouter());
+// Contest reminders: the bell on an upcoming judge contest (src/routes/contest-reminders.js).
+app.use(require("./routes/contest-reminders").createContestRemindersRouter());
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Your own account: delete it (src/routes/me.js, src/account-delete.js).
@@ -7104,6 +7099,12 @@ io.on("connection", (socket) => {
   // member's are also tidied when they open their Inbox.
   if (process.env.NODE_ENV !== "test") {
     setInterval(() => require("./inbox").purgeCleared().catch((e) => console.warn("[inbox]", e.message)), 24 * 3600_000).unref?.();
+  }
+
+  // Contest reminders: a push 30 minutes before a contest the member asked about.
+  if (process.env.NODE_ENV !== "test") {
+    const push = require("./push");
+    require("./routes/contest-reminders").startReminderJob((u, payload) => push.sendTo(u, payload, { evenIfOnline: true }));
   }
 
   // The daily summary email, for members who turned it on (src/email-digest.js).

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { Suspense, lazy, useMemo, useState } from 'react'
+import { useInk } from '@/lib/ink'
 import { useTheme } from '@/context/ThemeContext'
 import { ContestRow } from '@/components/contests/ContestRow'
 import { LayoutGrid, RefreshCw } from 'lucide-react'
@@ -24,7 +25,7 @@ import { isJournalKit } from '@/theme/styles'
 
 type Bucket = 'all' | 'live' | 'upcoming' | 'past'
 
-export default function ContestsPage() {
+function ClassicContests() {
   // The Field Journal shows contests as a calendar list; other styles keep the cards.
   const journal = isJournalKit(useTheme().shown.style)
   const { user } = useAuth()
@@ -126,4 +127,18 @@ export default function ContestsPage() {
       )}
     </div>
   )
+}
+
+const Ink = lazy(() => import('./contests/ContestsInk'))
+
+/** Nexora Ink draws the list by day with reminders and Join with a code (04 §2.5.1); members keep this one until the flip. */
+export default function ContestsPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <Ink />
+      </Suspense>
+    )
+  return <ClassicContests />
 }
