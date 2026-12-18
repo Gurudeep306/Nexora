@@ -112,10 +112,13 @@ export function filterRows(rows: StandingRow[], who: Who, friends: Set<string>, 
 }
 
 /** The table's caption: the scoring rule in words. */
-export function scoringCaption(items: StandingItem[], penaltyMins: number): string {
-  // The server ranks by marks, then penalty, then time used (src/contests.js standings()).
-  if (!items.some((i) => isCoding(i.kind))) return 'Ranked by marks.'
-  return `Ranked by marks, then penalty: minutes to each solve plus ${penaltyMins} for each wrong try before it.`
+export function scoringCaption(items: StandingItem[], penaltyMins: number, mode: 'points' | 'icpc' = 'points'): string {
+  // As the server ranks (src/contests.js standings()).
+  const coding = items.some((i) => isCoding(i.kind))
+  const penalty = `minutes to each solve plus ${penaltyMins} for each wrong try before it`
+  if (mode === 'icpc') return coding ? `Ranked by problems solved, then penalty: ${penalty}.` : 'Ranked by questions answered right, then marks.'
+  if (!coding) return 'Ranked by marks.'
+  return `Ranked by marks, then penalty: ${penalty}.`
 }
 
 /** The frozen banner: "Scoreboard frozen at 1:30:00 — results after that show ?". */

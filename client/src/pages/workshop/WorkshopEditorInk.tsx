@@ -523,7 +523,9 @@ function Editor({ id }: { id: number }) {
           <Button
             onClick={async () => {
               await save()
-              navigate('/workshop?tab=yours')
+              // Opened from the contest builder: go back to its questions.
+              const from = params.get('contest')
+              navigate(from && /^\d+$/.test(from) ? `/contests/${from}/edit?section=questions` : '/workshop?tab=yours')
             }}
             disabled={!!blocker}
             title={blocker ?? undefined}
