@@ -2,9 +2,8 @@ import { lazy, Suspense, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Sidenote } from '@/components/reader/Sidenote'
 import { useScrollSync } from '@/components/reader/useScrollSync'
-import { CheckCircle2, ChevronRight, Code2 } from 'lucide-react'
+import { CheckCircle2, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { useInk } from '@/lib/ink'
 import './learn-ink.css'
 import '../algorithms'
 import { getAlgorithm } from '../engine/registry'
@@ -16,7 +15,7 @@ import type { Block, CalloutKind } from '../types'
 import { CodeTabs } from './CodeTabs'
 import { QuestionCard } from './QuestionCard'
 import { PythonBlock } from './PythonBlock'
-import { LabBlock } from './LabBlock'
+import { InkLabBlock as LabBlock } from './InkLabBlock'
 import { PL_LANGS, usePlLang, type PlLang } from '../content/languages/langs'
 import { AI_BOOKS } from '../content/ai/web.gen'
 
@@ -32,74 +31,42 @@ const CALLOUT: Record<CalloutKind, { label: string; tone?: 'accent' | 'warn' | '
   interview: { label: 'In interviews', tone: 'accent', side: true },
 }
 
-const DIFF: Record<Question['difficulty'], string> = { easy: 'text-state-success', medium: 'text-state-warning', hard: 'text-state-error' }
 
 function PracticeList({ ids, title, bank }: { ids: string[]; title?: string; bank: Map<string, Question> }) {
   const { items } = useProgress()
   const qs = ids.map((id) => bank.get(id)).filter((q): q is Question => !!q)
   const solved = qs.filter((q) => q.kind === 'code' && isDone(items[codeKey(q.slug)])).length
-  const ink = useInk()
-  // Ink: a titled list of hairline rows (03-learn IndexRow), state as a word and an icon, no card.
-  if (ink)
-    return (
-      <section className="lbi-practice" aria-label={title ?? 'Practice'}>
-        <p className="lbi-practice-head">
-          <span className="lbi-practice-title">{title ?? 'Practice'}</span>
-          <span className="lbi-num">
-            {solved} of {qs.length} solved
-          </span>
-        </p>
-        <ul className="lbi-rows">
-          {qs.map((q) => {
-            const done = q.kind === 'code' && isDone(items[codeKey(q.slug)])
-            return (
-              <li key={q.id}>
-                <Link to={q.kind === 'code' ? `/solve/learn/${q.slug}` : `#${q.id}`} className="lbi-row">
-                  <span className="lbi-row-main">
-                    <span className="lbi-row-title">{q.title}</span>
-                    <span className="lbi-row-sub">{q.prompt}</span>
-                  </span>
-                  <span className="lbi-row-fact">
-                    {done && <CheckCircle2 className="lbi-ok" aria-hidden="true" />}
-                    {done ? 'Solved · ' : ''}
-                    <span className="lbi-diff">{q.difficulty}</span>
-                  </span>
-                  <ChevronRight className="lbi-chev" aria-hidden="true" />
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
-    )
+  // A titled list of hairline rows (03-learn IndexRow), state as a word and an icon, no card.
   return (
-    <div className="card p-0">
-      <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-        <Code2 className="size-4 text-accent-brand" />
-        <p className="mb-0 flex-1 text-[14px] font-semibold text-text-primary">{title ?? 'Practice'}</p>
-        <span className="font-mono text-[11.5px] text-text-muted">
-          {solved}/{qs.length} solved
+    <section className="lbi-practice" aria-label={title ?? 'Practice'}>
+      <p className="lbi-practice-head">
+        <span className="lbi-practice-title">{title ?? 'Practice'}</span>
+        <span className="lbi-num">
+          {solved} of {qs.length} solved
         </span>
-      </div>
-      <ul className="divide-y divide-border">
+      </p>
+      <ul className="lbi-rows">
         {qs.map((q) => {
           const done = q.kind === 'code' && isDone(items[codeKey(q.slug)])
           return (
             <li key={q.id}>
-              <Link to={q.kind === 'code' ? `/solve/learn/${q.slug}` : `#${q.id}`} className="group flex items-center gap-3 px-4 py-2.5 !no-underline transition-colors hover:bg-bg-surface-2">
-                {done ? <CheckCircle2 className="size-4 shrink-0 text-state-success" /> : <span className="size-4 shrink-0 rounded-full border-2 border-border-strong" />}
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] font-medium text-text-primary">{q.title}</span>
-                  <span className="block truncate text-[12px] text-text-muted">{q.prompt}</span>
+              <Link to={q.kind === 'code' ? `/solve/learn/${q.slug}` : `#${q.id}`} className="lbi-row">
+                <span className="lbi-row-main">
+                  <span className="lbi-row-title">{q.title}</span>
+                  <span className="lbi-row-sub">{q.prompt}</span>
                 </span>
-                <span className={cn('text-[11px] font-semibold capitalize', DIFF[q.difficulty])}>{q.difficulty}</span>
-                <ChevronRight className="size-4 text-text-muted transition-transform group-hover:translate-x-0.5" />
+                <span className="lbi-row-fact">
+                  {done && <CheckCircle2 className="lbi-ok" aria-hidden="true" />}
+                  {done ? 'Solved · ' : ''}
+                  <span className="lbi-diff">{q.difficulty}</span>
+                </span>
+                <ChevronRight className="lbi-chev" aria-hidden="true" />
               </Link>
             </li>
           )
         })}
       </ul>
-    </div>
+    </section>
   )
 }
 
@@ -147,8 +114,6 @@ const Stage = lazy(() => import('@/ai/stage/Stage'))
 
 /** Renders one lesson block. */
 export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question> }) {
-  // Under Nexora Ink the few old text classes become Ink ones (lbi-* in learn-ink.css).
-  const ink = useInk()
   switch (b.t) {
     case 'md':
       return <Markdown md={b.md} />
@@ -160,7 +125,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
           <Suspense fallback={<div className="ai3d-view" aria-busy="true" aria-label={`Loading: ${b.scene.title}`} />}>
             <Stage spec={b.scene} />
           </Suspense>
-          {b.caption && <figcaption className={ink ? 'lbi-caption' : 'text-[13px] text-text-secondary'}>{b.caption}</figcaption>}
+          {b.caption && <figcaption className="lbi-caption">{b.caption}</figcaption>}
         </figure>
       )
     case 'code':
@@ -197,9 +162,9 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
               <tbody>
                 {b.rows.map((r, i) => (
                   <tr key={i}>
-                    <td className={ink ? 'lbi-strong' : 'text-text-primary'}>{r.op}</td>
-                    <td className={ink ? 'lbi-o' : 'font-mono whitespace-nowrap text-text-primary'}>{r.time}</td>
-                    {b.rows.some((x) => x.space) && <td className={ink ? 'lbi-o' : 'font-mono whitespace-nowrap'}>{r.space ?? ''}</td>}
+                    <td className="lbi-strong">{r.op}</td>
+                    <td className="lbi-o">{r.time}</td>
+                    {b.rows.some((x) => x.space) && <td className="lbi-o">{r.space ?? ''}</td>}
                     <td>{r.note ?? ''}</td>
                   </tr>
                 ))}
@@ -268,7 +233,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
               const book = BOOKS[it.book]
               return (
                 <li key={i}>
-                  <span className={ink ? 'lbi-strong' : 'font-semibold text-text-primary'}>
+                  <span className="lbi-strong">
                     {book ? (
                       <a href={book.url} target="_blank" rel="noreferrer">
                         {book.title}
@@ -277,8 +242,8 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
                       it.book
                     )}
                   </span>
-                  {book?.authors && <span className={ink ? 'lbi-quiet' : 'text-text-muted'}> · {book.authors}</span>}
-                  <span className={ink ? 'lbi-quiet' : 'text-text-secondary'}>, {it.where}. </span>
+                  {book?.authors && <span className="lbi-quiet"> · {book.authors}</span>}
+                  <span className="lbi-quiet">, {it.where}. </span>
                   <Markdown md={it.why} />
                 </li>
               )
@@ -291,7 +256,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
         <ol className="nx-steps">
           {b.items.map((s, i) => (
             <li key={i}>
-              <p className={ink ? 'lbi-step-title' : 'mb-0.5 font-semibold text-text-primary'}>{s.title}</p>
+              <p className="lbi-step-title">{s.title}</p>
               <Markdown md={s.md} />
             </li>
           ))}
@@ -304,7 +269,6 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
 function CompareTable({ title, rows }: { title?: string; rows: { aspect: string; cells: Partial<Record<PlLang, string>> }[] }) {
   const mine = usePlLang()
   const langs = PL_LANGS.filter((l) => rows.some((r) => r.cells[l.id] !== undefined)).sort((a, b) => Number(b.id === mine) - Number(a.id === mine))
-  const ink = useInk()
   return (
     <section className="nr-table pl-compare">
       {/* A section of the lesson (level 2 for screen readers, so the outline never skips a level); it keeps the smaller look. */}
@@ -328,12 +292,12 @@ function CompareTable({ title, rows }: { title?: string; rows: { aspect: string;
           <tbody>
             {rows.map((r, i) => (
               <tr key={i}>
-                <th scope="row" className={ink ? 'lbi-strong' : 'text-text-primary'}>
+                <th scope="row" className="lbi-strong">
                   {r.aspect}
                 </th>
                 {langs.map((l) => (
                   <td key={l.id} className={cn(l.id === mine && 'is-mine')}>
-                    {r.cells[l.id] !== undefined ? <Markdown md={r.cells[l.id]!} /> : <span className={ink ? 'lbi-quiet' : 'text-text-muted'}>—</span>}
+                    {r.cells[l.id] !== undefined ? <Markdown md={r.cells[l.id]!} /> : <span className="lbi-quiet">—</span>}
                   </td>
                 ))}
               </tr>

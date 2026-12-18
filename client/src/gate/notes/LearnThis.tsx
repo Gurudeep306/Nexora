@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen } from 'lucide-react'
-import { useInk } from '@/lib/ink'
 import { api } from '@/lib/api'
 import { NOTES_ROUTES } from './api'
 import { domId } from './render/ids'
@@ -20,7 +19,6 @@ type Teaching = { subject: string; subjectTitle?: string; lesson: string; title:
 
 export function LearnThis({ pyq, wrong }: { pyq: string; wrong?: boolean }) {
   const [items, setItems] = useState<Teaching[] | null>(null)
-  const ink = useInk()
   useEffect(() => {
     let live = true
     api
@@ -33,7 +31,7 @@ export function LearnThis({ pyq, wrong }: { pyq: string; wrong?: boolean }) {
   }, [pyq])
   if (!items?.length) return null
   return (
-    <section className={ink ? 'lt' : 'lt ui-solid'} aria-label={wrong ? 'Revise the lesson' : 'Learn this in a lesson'}>
+    <section className="lt" aria-label={wrong ? 'Revise the lesson' : 'Learn this in a lesson'}>
       <p className="lt-label">
         <BookOpen className="size-3.5" aria-hidden="true" /> {wrong ? 'Revise' : 'Learn this'}
       </p>

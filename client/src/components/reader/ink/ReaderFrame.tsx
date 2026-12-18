@@ -8,7 +8,8 @@
     phone      a 44px strip (Back · 3 / 24 · On this page · ⋯) that hides on scroll down,
                and bottom sheets for the lists
 
-  A 2px reading line runs along the top with the stop at its end (role
+  Every table, code block, display equation, picture and still diagram in the
+  column opens large (components/zoom). A 2px reading line runs along the top with the stop at its end (role
   progressbar). The time-left strip sits at the bottom of the column. The
   pages keep their own data and give the frame its parts as slots.
 */
@@ -22,6 +23,7 @@ import { Icon } from '@/components/icon/Icon'
 import { useViewport } from '@/components/shell/useViewport'
 import { useReaderPanels } from '../panels'
 import { useReadShare, type ReadStore } from './readStore'
+import { ZoomLayer } from '@/components/zoom/ZoomLayer'
 import './reader-ink.css'
 
 /** The 2px reading line at the top, with the stop at its end. */
@@ -76,6 +78,7 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
   const panels = useReaderPanels()
   const vp = useViewport()
   const frame = useRef<HTMLDivElement>(null)
+  const col = useRef<HTMLElement>(null)
   const room = useFrameWidth(frame)
   const [sheet, setSheet] = useState<'rail' | 'toc' | null>(null)
   const hidden = useHideOnScrollDown(vp === 'phone')
@@ -145,9 +148,11 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
         )}
 
         {/* The shell's <main> holds the page; the column is the lesson itself. */}
-        <article className="rf-col" data-focus={focus || undefined}>
+        <article ref={col} className="rf-col" data-focus={focus || undefined}>
           {children}
           {timeLeft && <div className="rf-timeleft">{timeLeft}</div>}
+          {/* Every table, code block, equation, picture and still diagram opens large. */}
+          <ZoomLayer root={col} />
         </article>
 
         {toc && vp !== 'phone' && (

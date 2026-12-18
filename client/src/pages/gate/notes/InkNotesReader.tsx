@@ -32,6 +32,8 @@ import { NotesContextProvider, Nodes, type NotesContext } from '@/gate/notes/ren
 import { domId } from '@/gate/notes/render/ids'
 import { langInfo, useNotesLang } from '@/gate/notes/lang'
 import type { ChapterSummary, Lesson, LessonPayload, PyqLink } from '@/gate/notes/types'
+// The notes blocks' own rules (tables, worked examples, definitions); the reader frame adds the Ink layer.
+import '@/gate/notes/notes.css'
 import { questionLink } from '@/gate/shell/links'
 import { useAuth } from '@/context/AuthContext'
 

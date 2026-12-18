@@ -1,0 +1,79 @@
+/* Zoom: "Enlarge" over a lesson's blocks and the full-screen viewer (components/zoom/ZoomLayer.tsx, ZoomViewer.tsx). */
+
+/* The layer: one positioned box over the reading column; only the buttons take pointers. */
+:root[data-ui='ink'] .rf-col { position: relative; }
+:root[data-ui='ink'] .zm-layer { position: absolute; inset: 0; pointer-events: none; z-index: var(--z-sticky); }
+
+/* A quiet filled button at the block's top corner, shown while the block is under the pointer or focused (always on touch). */
+:root[data-ui='ink'] .zm-open {
+  position: absolute; translate: calc(-100% - var(--s2)) var(--s2);
+  display: inline-flex; align-items: center; gap: var(--s1);
+  min-block-size: 28px; min-inline-size: 28px; padding-inline: var(--s1); justify-content: center;
+  border: 0; border-radius: var(--r-sm);
+  background-color: var(--surface-3); color: var(--text-2); box-shadow: var(--shadow-float);
+  cursor: zoom-in; pointer-events: auto;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--d-hover) var(--ease-hover), visibility 0s linear var(--d-hover), color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .zm-open[data-shown] { opacity: 1; visibility: visible; transition-delay: 0s; }
+:root[data-ui='ink'] .zm-open:hover { color: var(--text); }
+:root[data-ui='ink'] .zm-open:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); }
+/* Touch: a 44px target, still drawn small. */
+:root[data-ui='ink'] .zm-layer[data-touch] .zm-open { min-block-size: 32px; min-inline-size: 32px; opacity: 0.92; }
+:root[data-ui='ink'] .zm-layer[data-touch] .zm-open::after { content: ''; position: absolute; inset: -6px; }
+:root[data-ui='ink'] .zm-key { font: var(--w-ui) var(--t-cap) / 1 var(--font-ui); padding: 2px var(--s1); border-radius: var(--r-xs); background-color: var(--surface-1); color: var(--text-2); }
+/* An equation wider than its line scrolls in its own box instead of pushing the page sideways (ZoomLayer). */
+:root[data-ui='ink'] .rf-col .rf-wide-math { display: inline-block; max-inline-size: 100%; overflow: auto hidden; vertical-align: middle; }
+:root[data-ui='ink'] .rf-col .rf-wide-math:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); }
+/* A display equation inside another block (a check's answer) scrolls in its focusable wrapper, not on its own. */
+:root[data-ui='ink'] .rf-col .md-display > .katex-display { overflow: visible; }
+/* Pictures open on a click as well. */
+:root[data-ui='ink'] .rf-col img[data-zoom] { cursor: zoom-in; }
+:root[data-ui='ink'] [data-zoom]:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); }
+
+/* The viewer: the whole screen, a bar on top, the block in the middle. */
+:root[data-ui='ink'] .zm-scrim { position: fixed; inset: 0; z-index: var(--z-dialog); background-color: var(--scrim); transition: opacity var(--d-dialog) var(--ease-enter); }
+:root[data-ui='ink'] .zm-view {
+  position: fixed; inset: 0; z-index: var(--z-dialog);
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  background-color: var(--bg); color: var(--text); outline: 0;
+  transition: opacity var(--d-dialog) var(--ease-enter);
+}
+:root[data-ui='ink'] :is(.zm-view, .zm-scrim):is([data-starting-style], [data-ending-style]) { opacity: 0; }
+:root[data-ui='ink'] .zm-view[data-ending-style] { transition-duration: var(--d-dialog-out); transition-timing-function: var(--ease-leave); }
+:root[data-ui='ink'] .zm-bar {
+  display: flex; align-items: center; gap: var(--s3);
+  min-block-size: var(--topbar); padding-inline: var(--s4) var(--s2);
+  background-color: var(--surface-1); box-shadow: 0 var(--hair-w) 0 var(--hair);
+}
+:root[data-ui='ink'] .zm-title { flex: 1; min-inline-size: 0; margin: 0; font: var(--w-ui) var(--t-ui) / 1.3 var(--font-ui); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .zm-tools { display: flex; align-items: center; gap: var(--s1); flex: none; }
+:root[data-ui='ink'] .zm-pct { min-inline-size: 56px; justify-content: center; }
+:root[data-ui='ink'] .zm-stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+:root[data-ui='ink'] .zm-stage:active { cursor: grabbing; }
+:root[data-ui='ink'] .zm-stage:focus { outline: 0; }
+:root[data-ui='ink'] .zm-stage:focus-visible { outline: var(--focus-w) solid var(--text-2); outline-offset: calc(-1 * var(--focus-w) - 2px); }
+:root[data-ui='ink'] .zm-help-touch { display: none; }
+@media (hover: none) {
+  :root[data-ui='ink'] .zm-help-touch { display: inline; }
+  :root[data-ui='ink'] .zm-help-keys { display: none; }
+}
+:root[data-ui='ink'] .zm-holder { position: absolute; inset-block-start: 0; inset-inline-start: 0; transform-origin: 0 0; inline-size: max-content; visibility: hidden; }
+:root[data-ui='ink'] .zm-holder[data-ready] { visibility: visible; }
+:root[data-ui='ink'] .zm-holder[data-anim] { transition: transform 180ms var(--ease-move); }
+:root[data-ui='ink'] .zm-help { margin: 0; padding: var(--s2) var(--s4); text-align: center; font: var(--w-regular) var(--t-cap) / 1.4 var(--font-ui); color: var(--text-3); }
+
+/* The copy shows the whole block: no scrolling of its own, no width cap, no page margins. */
+:root[data-ui='ink'] .zm-holder > .zm-copy { margin: 0 !important; max-inline-size: none !important; inline-size: max-content; overflow: visible !important; }
+:root[data-ui='ink'] .zm-holder > .zm-copy :is(table, .katex-display, .katex) { max-inline-size: none; overflow: visible; }
+:root[data-ui='ink'] .zm-holder > .zm-copy:is(pre) { white-space: pre; }
+:root[data-ui='ink'] .zm-holder > img.zm-copy { inline-size: auto; block-size: auto; max-block-size: none; border-radius: var(--r-sm); }
+:root[data-ui='ink'] .zm-holder > .zm-copy a { pointer-events: none; }
+/* Drawn blocks get the page's ground so light and dark both read. */
+:root[data-ui='ink'] .zm-holder > .zm-copy:not(img) { padding: var(--s4); background-color: var(--surface-1); border-radius: var(--r-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] :is(.zm-open, .zm-view, .zm-scrim, .zm-holder) { transition: none !important; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] :is(.zm-open, .zm-view, .zm-scrim, .zm-holder) { transition: none !important; }
+@media print { :root[data-ui='ink'] .zm-layer { display: none; } }

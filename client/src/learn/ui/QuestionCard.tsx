@@ -21,7 +21,6 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { useInk } from '@/lib/ink'
 import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
 // Under Ink a lesson's check takes the question kit's Ink look (03-learn §A8), with notes lessons.
 import '@/gate/ink/gate-question-ink.css'
@@ -30,7 +29,6 @@ import { Markdown } from '../md'
 import { AnswerField, CheckButton, Masthead, OptionList, OptionRow, QuestionActions, QuestionCard as Card, QuestionHint, QuestionText, QuestionTitle, SolutionBlock, TextAction, Verdict } from '@/components/question/Question'
 import { codeKey, isDone, mark, qKey, useProgress } from '../progress'
 import { KIND_LABEL, type Question, type QuestionKind } from '../questions/types'
-import { Select } from '@/components/ui'
 
 const KIND_ICON: Record<QuestionKind, LucideIcon> = {
   mcq: CircleDot,
@@ -124,7 +122,6 @@ function splitBlanks(code: string): (string | number)[] {
  */
 export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?: number; /** Heading level of the title, to fit the page's outline. */ titleAs?: 'h2' | 'h3' | 'h4' }) {
   const { items } = useProgress()
-  const ink = useInk()
   const key = q.kind === 'code' ? codeKey(q.slug) : qKey(q.id)
   const state = items[key]
   const done = isDone(state)
@@ -240,7 +237,7 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
       tabIndex={-1}
       onKeyDown={onKey}
       className="scroll-mt-24 outline-none"
-      data-check-q={ink ? '' : undefined}
+      data-check-q=""
       masthead={
         <Masthead
           parts={[
@@ -257,11 +254,11 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
       }
       aside={
         done ? (
-          <span className={ink ? 'qc-done' : 'ed-ui-sm inline-flex items-center gap-1 text-state-success'}>
+          <span className="qc-done">
             <CheckCircle2 className="size-4" aria-hidden="true" /> {q.kind === 'code' ? 'Solved' : 'Done'}
           </span>
         ) : state ? (
-          <span className={ink ? 'qc-num qc-num-quiet' : 'ed-mono ed-muted text-[11px]'}>
+          <span className="qc-num qc-num-quiet">
             {state.attempts} attempt{state.attempts === 1 ? '' : 's'}
           </span>
         ) : null
@@ -273,12 +270,12 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
       </QuestionText>
 
       {q.kind === 'code' ? (
-        <div className={ink ? 'qc-code-row' : 'flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--ed-line)] pt-4'}>
+        <div className="qc-code-row">
           <span className="min-w-0 flex-1">
-            <span className={ink ? 'qc-code-title' : 'ed-ui block font-medium'}>Write and submit code</span>
-            <span className={ink ? 'qc-code-fact' : 'ed-caption ed-muted block'}>Judged on hidden tests · C++, Java, Python, JavaScript, C</span>
+            <span className="qc-code-title">Write and submit code</span>
+            <span className="qc-code-fact">Judged on hidden tests · C++, Java, Python, JavaScript, C</span>
           </span>
-          <Link to={`/solve/learn/${q.slug}`} className={ink ? 'qc-solve' : 'ed-btn ed-btn-clay'}>
+          <Link to={`/solve/learn/${q.slug}`} className="qc-solve">
             {done ? 'Open again' : 'Solve'} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
@@ -362,7 +359,7 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
                   data-state={show && order[i] === q.items[i] ? 'right' : locked && !result && order[i] !== q.items[i] ? 'wrong' : 'idle'}
                   className={cn('qc-option !cursor-default items-center', !locked && '!cursor-grab active:!cursor-grabbing')}
                 >
-                  {!locked && <GripVertical className={ink ? 'qc-grip' : 'size-4 shrink-0 text-text-muted'} aria-hidden="true" />}
+                  {!locked && <GripVertical className="qc-grip" aria-hidden="true" />}
                   <span className="qc-letter" aria-hidden="true">
                     {i + 1}
                   </span>
@@ -371,8 +368,8 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
                   </span>
                   {!locked && (
                     <span className="flex gap-0.5">
-                      <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => setOrder((o) => { const n = [...o]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; return n })} className={ink ? 'qc-icon-btn' : 'ed-icon-btn disabled:opacity-30'}><ArrowUp className="size-3.5" /></button>
-                      <button type="button" aria-label="Move down" disabled={i === order.length - 1} onClick={() => setOrder((o) => { const n = [...o]; [n[i + 1], n[i]] = [n[i], n[i + 1]]; return n })} className={ink ? 'qc-icon-btn' : 'ed-icon-btn disabled:opacity-30'}><ArrowDown className="size-3.5" /></button>
+                      <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => setOrder((o) => { const n = [...o]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; return n })} className="qc-icon-btn"><ArrowUp className="size-3.5" /></button>
+                      <button type="button" aria-label="Move down" disabled={i === order.length - 1} onClick={() => setOrder((o) => { const n = [...o]; [n[i + 1], n[i]] = [n[i], n[i + 1]]; return n })} className="qc-icon-btn"><ArrowDown className="size-3.5" /></button>
                     </span>
                   )}
                 </Reorder.Item>
@@ -427,38 +424,21 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
                     <span className="qc-option-text">
                       <Markdown md={l} className="[&_p]:!m-0" />
                     </span>
-                    <ArrowRight className={ink ? 'qc-grip hidden sm:block' : 'hidden size-4 shrink-0 text-text-muted sm:block'} aria-hidden="true" />
-                    {ink ? (
-                      <NativeSelect
-                        value={pairs[i]}
-                        disabled={locked}
-                        onChange={(e) => setPairs((p) => p.map((x, j) => (j === i ? e.target.value : x)))}
-                        className="w-full sm:w-auto sm:min-w-[170px]"
-                        aria-label={`Match for ${l}`}
-                      >
-                        <NativeSelectOption value="">Choose…</NativeSelectOption>
-                        {rightShuffled.map((r) => (
-                          <NativeSelectOption key={r} value={r}>
-                            {r}
-                          </NativeSelectOption>
-                        ))}
-                      </NativeSelect>
-                    ) : (
-                      <Select
-                        value={pairs[i]}
-                        disabled={locked}
-                        onChange={(e) => setPairs((p) => p.map((x, j) => (j === i ? e.target.value : x)))}
-                        className="q-select w-full font-mono sm:w-auto sm:min-w-[170px]"
-                        aria-label={`Match for ${l}`}
-                      >
-                        <option value="">Choose…</option>
-                        {rightShuffled.map((r) => (
-                          <option key={r} value={r}>
-                            {r}
-                          </option>
-                        ))}
-                      </Select>
-                    )}
+                    <ArrowRight className="qc-grip hidden sm:block" aria-hidden="true" />
+                    <NativeSelect
+                      value={pairs[i]}
+                      disabled={locked}
+                      onChange={(e) => setPairs((p) => p.map((x, j) => (j === i ? e.target.value : x)))}
+                      className="w-full sm:w-auto sm:min-w-[170px]"
+                      aria-label={`Match for ${l}`}
+                    >
+                      <NativeSelectOption value="">Choose…</NativeSelectOption>
+                      {rightShuffled.map((r) => (
+                        <NativeSelectOption key={r} value={r}>
+                          {r}
+                        </NativeSelectOption>
+                      ))}
+                    </NativeSelect>
                   </div>
                 )
               })}
@@ -469,9 +449,9 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
           <AnimatePresence initial={false}>
             {hint && q.hint && !show && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-                <div className={ink ? 'qc-hint-box' : 'flex gap-2.5 border-l-2 border-[var(--ed-line-strong)] pl-4'}>
-                  <Lightbulb className={ink ? 'qc-grip' : 'mt-1 size-4 shrink-0 text-text-muted'} aria-hidden="true" />
-                  <Markdown md={q.hint} className={ink ? 'qc-hint-text' : 'ed-body-sm'} />
+                <div className="qc-hint-box">
+                  <Lightbulb className="qc-grip" aria-hidden="true" />
+                  <Markdown md={q.hint} className="qc-hint-text" />
                 </div>
               </motion.div>
             )}
@@ -492,7 +472,7 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
                 detail={
                   show && !result ? (
                     <>
-                      Answer: <span className={ink ? 'qc-answer' : 'ed-mono ed-ink'}>{answerText(q)}</span>
+                      Answer: <span className="qc-answer">{answerText(q)}</span>
                     </>
                   ) : undefined
                 }
@@ -524,10 +504,9 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
 /** A row of array cells, optionally marked against the expected values. */
 function CellRow({ label, values, against }: { label: string; values: string[]; against?: string[] }) {
   const n = Math.max(values.length, against?.length ?? 0)
-  const ink = useInk()
   return (
     <div className="flex items-center gap-2">
-      <span className={ink ? 'qc-cell-label' : 'w-14 shrink-0 text-right text-[12px] font-medium text-text-muted'}>{label}</span>
+      <span className="qc-cell-label">{label}</span>
       <div className="flex gap-1">
         {Array.from({ length: n }, (_, i) => {
           const v = values[i]
@@ -535,7 +514,7 @@ function CellRow({ label, values, against }: { label: string; values: string[]; 
           return (
             <span key={i} className="flex flex-col items-center gap-0.5">
               <span className={cn('q-cell', v === undefined && 'q-cell-empty', ok === true && 'q-cell-right', ok === false && 'q-cell-wrong')}>{v ?? ''}</span>
-              <span className={ink ? 'qc-cell-index' : 'font-mono text-[9.5px] text-text-muted'}>{i}</span>
+              <span className="qc-cell-index">{i}</span>
             </span>
           )
         })}
