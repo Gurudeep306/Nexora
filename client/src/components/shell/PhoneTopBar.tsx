@@ -2,11 +2,12 @@
   The phone top bar (docs/redesign/02-shell.md §4, phone): on deep pages a
   "‹ Parent" back link (useSmartBack, as BackButton: the page you came from,
   else one level up) with the page title beside it, else the area name as the
-  title; on the right Search (⌘K as a full sheet), Ask, the bell, the timer
+  title; on the right Search (⌘K as a full sheet), Ask, Admin for staff, the bell, the timer
   while a block runs (minutes only), and the avatar that opens the You sheet.
   Every target is 44×44.
 */
 import type { RefObject } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
 import { useSite } from '@/context/SiteContext'
 import { openAssistantEvent } from '@/context/AgentContext'
@@ -22,7 +23,7 @@ import { usePageCrumbs } from './crumbsStore'
 
 export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youRef?: RefObject<HTMLButtonElement | null> }) {
   const { user } = useAuth()
-  const { featureOn } = useSite()
+  const { featureOn, isStaff } = useSite()
   const trail = usePageCrumbs({ username: user?.username ?? null })
   const back = useSmartBack()
   const timerOn = useFocus().phase !== 'idle'
@@ -52,6 +53,11 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
           <button type="button" className="tb-icon tb-touch" onClick={() => openAssistantEvent()} aria-label="Ask">
             <Icon line="ask" size={20} />
           </button>
+        )}
+        {isStaff && (
+          <Link to="/admin" className="tb-icon tb-touch" aria-label="Admin">
+            <Icon line="admin" size={20} />
+          </Link>
         )}
         <InboxBell touch />
         {user && (

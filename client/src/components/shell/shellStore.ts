@@ -65,7 +65,8 @@ export const DEFAULT_DEVICE: ShellDevice = {
   sidebarNarrow: 'rail',
   sidebarWidth: SIDEBAR_DEFAULT,
   shortcutsOpen: true,
-  staffOpen: true,
+  // Staff tools start folded (the premium polish: the member's own places come first); the choice is kept per device.
+  staffOpen: false,
   rightPanel: null,
   rightWidth: RIGHT_DEFAULT,
   askMode: 'dock',
@@ -84,7 +85,7 @@ export function sanitizeDevice(raw: unknown): ShellDevice {
     sidebarNarrow: r.sidebarNarrow === 'hidden' ? 'hidden' : 'rail',
     sidebarWidth: clampInt(r.sidebarWidth, SIDEBAR_MIN, SIDEBAR_MAX, SIDEBAR_DEFAULT),
     shortcutsOpen: bool(r.shortcutsOpen, true),
-    staffOpen: bool(r.staffOpen, true),
+    staffOpen: bool(r.staffOpen, false),
     rightPanel: r.rightPanel === 'ask' || r.rightPanel === 'inbox' || r.rightPanel === 'chat' ? r.rightPanel : null,
     rightWidth: clampInt(r.rightWidth, RIGHT_MIN, RIGHT_MAX, RIGHT_DEFAULT),
     askMode: r.askMode === 'float' ? 'float' : 'dock',

@@ -103,7 +103,9 @@ test('Dock recents seed this device’s recents with the same mapping', async ()
 test('the shell store: device and account parts are clamped; pins capped, unique, same-site', async () => {
   const s = await store();
   const d = s.sanitizeDevice({ sidebar: 'rail', sidebarWidth: 999, rightWidth: 10, rightPanel: 'nope', askMode: 'float' });
-  assert.deepEqual(d, { sidebar: 'rail', sidebarNarrow: 'rail', sidebarWidth: 320, shortcutsOpen: true, staffOpen: true, rightPanel: null, rightWidth: 360, askMode: 'float' });
+  // Staff tools start folded (premium polish, 2026-12-18); a device's own choice is kept.
+  assert.deepEqual(d, { sidebar: 'rail', sidebarNarrow: 'rail', sidebarWidth: 320, shortcutsOpen: true, staffOpen: false, rightPanel: null, rightWidth: 360, askMode: 'float' });
+  assert.equal(s.sanitizeDevice({ staffOpen: true }).staffOpen, true);
   assert.equal(s.sanitizeDevice(null).sidebarWidth, 248);
   // The narrow state ⌘\\ returns to: rail unless hidden was chosen (3.4).
   assert.equal(s.sanitizeDevice({ sidebarNarrow: 'hidden' }).sidebarNarrow, 'hidden');

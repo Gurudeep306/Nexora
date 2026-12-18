@@ -174,3 +174,10 @@
   :root[data-ui='ink'] :is(a, button).pm-card:active { transform: none; }
 }
 :root[data-ui='ink'][data-reduce-motion='on'] :is(a, button).pm-card { transition: none; }
+
+/* 6. The sidebar: each area's icon in its colour; the current item is tinted with it (Notion and
+   Linear colour their section icons; Raycast keeps the rest of the chrome neutral). */
+:root[data-ui='ink'] .sb-item[data-kind='area'] .nx-icon { color: var(--area-text); }
+:root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) { background-color: var(--area-tint); }
+:root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) .sb-label { font-weight: var(--w-label); }
+:root[data-ui='ink'] .sb-item[data-kind='area']:is([aria-current='page'], [data-owner]) .sb-label::before { background-color: var(--area-solid); }
