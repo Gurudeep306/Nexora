@@ -2,13 +2,20 @@ import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Hash } from 'lucide-react'
 import { api } from '@/lib/api'
+import { useInk } from '@/lib/ink'
+import HashtagPageInk from './HashtagPageInk'
 import { FeedEmpty, PostList, usePostList } from '@/components/social/feed/PostList'
 import { TrendingTags, WhoToFollow } from '@/components/social/feed/People'
 import type { FeedPage } from '@/components/social/feed/types'
 import '@/components/social/feed/social.css'
 
 /** Posts with a hashtag: /social/tag/:tag */
+/** Under Nexora Ink the page is HashtagPageInk (docs/redesign/05 §3.3–3.4). */
 export default function HashtagPage() {
+  return useInk() ? <HashtagPageInk /> : <ClassicHashtagPage />
+}
+
+function ClassicHashtagPage() {
   const tag = (useParams().tag ?? '').toLowerCase()
   const [stats, setStats] = useState<{ posts: number; people: number } | null>(null)
   const list = usePostList(async (cursor) => {
