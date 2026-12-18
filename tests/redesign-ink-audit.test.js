@@ -9,7 +9,9 @@ const read = (p) => fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 
 
 test('a profile under Ink keeps Posts, Message, Mute, Block and Report', () => {
   const s = read('pages/ink/ProfileInk.tsx')
-  assert.match(s, /label: 'Posts', to: '\?tab=posts'/, 'Posts tab')
+  // The Posts tab (it carries the post count) and the tab links built from each id.
+  assert.match(s, /\{ id: 'posts', label: `Posts/, 'Posts tab')
+  assert.match(s, /to=\{`\?tab=\$\{t\.id\}`\}/, 'tabs link to ?tab=<id>')
   assert.match(s, /\/api\/social\/users\/\$\{encodeURIComponent\(username\)\}\/posts/, 'Posts come from the member’s own list')
   assert.match(s, /tab=messages&peer=\$\{encodeURIComponent\(p\.username\)\}/, 'Message opens a chat with them')
   assert.match(s, /'Unmute' : 'Mute'/, 'Mute')
