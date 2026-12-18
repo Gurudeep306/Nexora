@@ -4,7 +4,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
 import { useDelayedFlag } from "@/lib/useDelayedFlag"
-import { useInk } from "@/lib/ink"
 import { inkButtonSize, inkButtonVariant } from "@/components/sc/ink-variants"
 import { KbdShortcut } from "@/components/sc/kbd"
 import { Spinner } from "@/components/sc/spinner"
@@ -76,7 +75,6 @@ function Button({
 }: ButtonProps) {
   const spinning = useDelayedFlag(loading)
   // Under Ink a disabled button stays focusable (aria-disabled) so a tooltip can say why (01 §11.0).
-  const ink = useInk()
   return (
     <ButtonPrimitive
       data-slot="button"
@@ -85,7 +83,7 @@ function Button({
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
       disabled={disabled}
-      focusableWhenDisabled={ink && disabled ? true : undefined}
+      focusableWhenDisabled={disabled ? true : undefined}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     >

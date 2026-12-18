@@ -1,28 +1,26 @@
 diff --git a/client/src/components/sc/select.tsx b/client/src/components/sc/select.tsx
-index 8a2cf00..ffad11b 100644
+index 8a2cf00..a73e2d9 100644
 --- a/client/src/components/sc/select.tsx
 +++ b/client/src/components/sc/select.tsx
-@@ -2,7 +2,8 @@
+@@ -2,7 +2,7 @@
  import * as React from "react"
  import { Select as SelectPrimitive } from "@base-ui/react/select"
  import { cn } from "@/lib/utils"
 -import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 +import { ChevronDownIcon, CheckIcon, ChevronUpIcon, ChevronsUpDownIcon } from "lucide-react"
-+import { useInk } from "@/lib/ink"
  
  const Select = SelectPrimitive.Root
  
-@@ -34,6 +35,9 @@ function SelectTrigger({
+@@ -34,6 +34,8 @@ function SelectTrigger({
  }: SelectPrimitive.Trigger.Props & {
    size?: "sm" | "default"
  }) {
 +  // Under Ink the trigger reads like a field, with chevrons-up-down (01 §11.4).
-+  const ink = useInk()
-+  const Chevron = ink ? ChevronsUpDownIcon : ChevronDownIcon
++  const Chevron = ChevronsUpDownIcon
    return (
      <SelectPrimitive.Trigger
        data-slot="select-trigger"
-@@ -47,7 +51,7 @@ function SelectTrigger({
+@@ -47,7 +49,7 @@ function SelectTrigger({
        {children}
        <SelectPrimitive.Icon
          render={
@@ -31,7 +29,7 @@ index 8a2cf00..ffad11b 100644
          }
        />
      </SelectPrimitive.Trigger>
-@@ -70,18 +74,20 @@ function SelectContent({
+@@ -70,18 +72,20 @@ function SelectContent({
    >) {
    return (
      <SelectPrimitive.Portal>

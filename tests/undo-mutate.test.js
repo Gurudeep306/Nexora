@@ -150,10 +150,11 @@ test('page states: the shared parts exist and reuse the kit', () => {
   // Errors are inline, never toasts.
   assert.doesNotMatch(read('components/page/ErrorRow.tsx'), /sonner|toast\(/);
   assert.doesNotMatch(read('lib/mutateCore.ts'), /sonner|toast\(/);
-  // The old parts render the new ones under the switch.
+  // The older ui parts render the new ones (Ink is the only look, 13b).
   const old = read('components/ui/EmptyState.tsx');
-  assert.match(old, /if \(ink\)\s*return \(\s*<Suspense fallback=\{null\}>\s*<Empty /);
-  assert.match(old, /if \(useInk\(\)\)\s*return \(\s*<Suspense fallback=\{.*\}>\s*<ErrorRow /);
+  assert.match(old, /return \(\s*<Suspense fallback=\{null\}>\s*<Empty /);
+  assert.match(old, /return \(\s*<Suspense fallback=\{.*\}>\s*<ErrorRow /);
+  assert.doesNotMatch(old, /useInk|isJournalKit/, 'no old-look branch is left');
   // ...loaded on demand, so they stay out of members' first load (budget.mjs).
   for (const part of ['Empty', 'ErrorRow', 'Skeletons']) assert.match(old, new RegExp(`lazy\\(\\(\\) => import\\('@/components/page/${part}'\\)`), part);
   // The kit's skeleton pulses without a shimmer gradient.

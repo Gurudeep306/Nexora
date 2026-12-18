@@ -3,8 +3,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "@/lib/utils"
-import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
-import { useInk } from "@/lib/ink"
+import { ChevronLeftIcon, MoreHorizontalIcon } from "lucide-react"
 import { collapseCrumbs } from "@/components/sc/data-rules"
 import {
   DropdownMenu,
@@ -86,7 +85,6 @@ function BreadcrumbSeparator({
   ...props
 }: React.ComponentProps<"li">) {
   // Nexora Ink (01 §11.29): a "/" glyph, not an icon (D21: fewer icons).
-  const ink = useInk()
   return (
     <li
       data-slot="breadcrumb-separator"
@@ -95,7 +93,7 @@ function BreadcrumbSeparator({
       className={cn("[&>svg]:size-3.5", className)}
       {...props}
     >
-      {children ?? (ink ? "/" : <ChevronRightIcon />)}
+      {children ?? "/"}
     </li>
   )
 }

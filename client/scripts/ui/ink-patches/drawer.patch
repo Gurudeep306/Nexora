@@ -1,16 +1,8 @@
 diff --git a/client/src/components/sc/drawer.tsx b/client/src/components/sc/drawer.tsx
-index 9514b45e..75f1e61f 100644
+index 9514b45..010f042 100644
 --- a/client/src/components/sc/drawer.tsx
 +++ b/client/src/components/sc/drawer.tsx
-@@ -2,6 +2,7 @@
- import * as React from "react"
- import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
- import { cn } from "@/lib/utils"
-+import { useInk } from "@/lib/ink"
- 
- type DrawerContextProps = {
-   hasSnapPoints: boolean
-@@ -24,17 +25,20 @@ function useDrawer() {
+@@ -24,7 +24,7 @@ function useDrawer() {
  
  function Drawer({
    modal = true,
@@ -19,13 +11,12 @@ index 9514b45e..75f1e61f 100644
    snapPoints,
    swipeDirection = "down",
    ...props
- }: DrawerPrimitive.Root.Props & {
+@@ -32,9 +32,11 @@ function Drawer({
    showSwipeHandle?: boolean
  }) {
-+  const ink = useInk()
    const hasSnapPoints = snapPoints != null && snapPoints.length > 0
 +  // Nexora Ink (01 §11.24): a bottom drawer shows its handle unless told not to.
-+  const handle = showSwipeHandle ?? (ink && swipeDirection === "down")
++  const handle = showSwipeHandle ?? swipeDirection === "down"
    const contextValue = React.useMemo(
 -    () => ({ hasSnapPoints, modal, showSwipeHandle, swipeDirection }),
 -    [hasSnapPoints, modal, showSwipeHandle, swipeDirection]

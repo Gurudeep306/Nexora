@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/sc/button"
 import { XIcon } from "lucide-react"
-import { useInk } from "@/lib/ink"
 import { isSubmitChord, phoneSheetNow, type DialogSize } from "@/components/sc/overlay-rules"
 
 /*
@@ -30,7 +29,6 @@ function Dialog({
    *  (01 §11.22). Turn off for dialogs with nothing to lose (a search field, instant settings). */
   guard?: boolean
 }) {
-  const ink = useInk()
   const dirty = React.useRef(false)
   const [asking, setAsking] = React.useState(false)
   const ownActions = React.useRef<DialogPrimitive.Root.Actions | null>(null)
@@ -55,7 +53,6 @@ function Dialog({
     details
   ) => {
     if (
-      ink &&
       guarded &&
       !open &&
       dirty.current &&
@@ -125,7 +122,6 @@ function DialogContent({
   /** Nexora Ink width: sm 440, md 560, lg 720 (01 §11.22). */
   size?: DialogSize
 }) {
-  const ink = useInk()
   const guard = React.useContext(DialogGuardContext)
   const popupRef = React.useRef<HTMLDivElement>(null)
   // Phones: focus the title so the keyboard does not pop up. Desktop keeps
@@ -142,14 +138,14 @@ function DialogContent({
         ref={popupRef}
         data-slot="dialog-content"
         data-size={size}
-        initialFocus={initialFocus ?? (ink && phoneSheetNow() ? phoneFocus : undefined)}
+        initialFocus={initialFocus ?? (phoneSheetNow() ? phoneFocus : undefined)}
         onInput={(e) => {
           if (guard && !guard.asking) guard.markDirty()
           onInput?.(e)
         }}
         onKeyDown={(e) => {
           onKeyDown?.(e)
-          if (!ink || e.defaultPrevented || !isSubmitChord(e)) return
+          if (e.defaultPrevented || !isSubmitChord(e)) return
           const form = (e.target as HTMLElement).closest?.("form") ??
             popupRef.current?.querySelector("form")
           if (form) {
@@ -164,7 +160,7 @@ function DialogContent({
         {...props}
       >
         {children}
-        {ink && guard?.asking && (
+        {guard?.asking && (
           <div data-slot="dialog-discard" role="alert">
             <span>Discard changes?</span>
             <Button variant="outline" size="sm" onClick={() => guard.setAsking(false)}>

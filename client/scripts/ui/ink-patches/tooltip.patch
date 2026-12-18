@@ -1,12 +1,10 @@
 diff --git a/client/src/components/sc/tooltip.tsx b/client/src/components/sc/tooltip.tsx
-index 94586266..4522a4e1 100644
+index 9458626..3db189f 100644
 --- a/client/src/components/sc/tooltip.tsx
 +++ b/client/src/components/sc/tooltip.tsx
-@@ -1,15 +1,25 @@
- // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
+@@ -2,14 +2,22 @@
  import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
  import { cn } from "@/lib/utils"
-+import { useInk } from "@/lib/ink"
  
 +/*
 +  Nexora Ink (01 §11.21): the first tooltip waits 400ms; a neighbour opened
@@ -19,30 +17,28 @@ index 94586266..4522a4e1 100644
 +  timeout,
    ...props
  }: TooltipPrimitive.Provider.Props) {
-+  const ink = useInk()
    return (
      <TooltipPrimitive.Provider
        data-slot="tooltip-provider"
 -      delay={delay}
-+      delay={delay ?? (ink ? 400 : 0)}
-+      closeDelay={closeDelay ?? (ink ? 0 : undefined)}
-+      timeout={timeout ?? (ink ? 300 : undefined)}
++      delay={delay ?? 400}
++      closeDelay={closeDelay ?? 0}
++      timeout={timeout ?? 300}
        {...props}
      />
    )
-@@ -19,14 +29,22 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
+@@ -19,14 +27,21 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
    return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
  }
  
 -function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
 -  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 +function TooltipTrigger({ delay, closeDelay, ...props }: TooltipPrimitive.Trigger.Props) {
-+  const ink = useInk()
 +  return (
 +    <TooltipPrimitive.Trigger
 +      data-slot="tooltip-trigger"
-+      delay={delay ?? (ink ? 400 : undefined)}
-+      closeDelay={closeDelay ?? (ink ? 0 : undefined)}
++      delay={delay ?? 400}
++      closeDelay={closeDelay ?? 0}
 +      {...props}
 +    />
 +  )
@@ -56,20 +52,13 @@ index 94586266..4522a4e1 100644
    align = "center",
    alignOffset = 0,
    children,
-@@ -36,19 +54,20 @@ function TooltipContent({
-     TooltipPrimitive.Positioner.Props,
-     "align" | "alignOffset" | "side" | "sideOffset"
-   >) {
-+  const ink = useInk()
-   return (
-     <TooltipPrimitive.Portal>
-       <TooltipPrimitive.Positioner
+@@ -42,13 +57,13 @@ function TooltipContent({
          align={align}
          alignOffset={alignOffset}
          side={side}
 -        sideOffset={sideOffset}
 -        className="isolate z-50"
-+        sideOffset={sideOffset ?? (ink ? 6 : 4)}
++        sideOffset={sideOffset ?? 6}
 +        className="ink-positioner isolate z-50"
        >
          <TooltipPrimitive.Popup

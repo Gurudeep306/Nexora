@@ -8,10 +8,8 @@ import type { editor } from 'monaco-editor'
 import { monaco } from '@/lib/monaco'
 import { useTheme } from '@/context/ThemeContext'
 import { oklchToHex } from './color'
-import { CODE_FONTS, DEFAULT_CODE_FONT, codeFontStack } from './fonts'
-import { modeTokens, type ModeTokens, type ThemeMode } from './palettes'
+import { type ModeTokens, type ThemeMode } from './palettes'
 import { INK_CODE, type InkMode } from './ink'
-import { useInk } from '@/lib/ink'
 
 export const APP_EDITOR_THEME = 'nexora-app'
 
@@ -132,21 +130,11 @@ export function buildMonacoTheme(t: ModeTokens, mode: ThemeMode): editor.IStanda
  * Pass `beforeMount` to <Editor> so the theme exists on first render.
  */
 export function useMonacoAppTheme() {
-  const { palette, mode, look } = useTheme()
-  const ink = useInk()
-  const data = useMemo(
-    () =>
-      ink
-        ? buildMonacoInkTheme(mode === 'dark' ? 'dark' : 'light')
-        : buildMonacoTheme(modeTokens(palette, mode, look.accent === 'theme' ? undefined : look.accent), mode),
-    [ink, palette, mode, look.accent],
-  )
-  const oldFont = CODE_FONTS.find((f) => f.id === look.codeFont) ?? CODE_FONTS.find((f) => f.id === DEFAULT_CODE_FONT)!
-  // Under Ink the code face is JetBrains Mono, no ligatures (01 §12.2 item 3).
-  const font = ink ? { family: 'JetBrains Mono Variable', ligatures: false } : oldFont
-  const fontFamily = ink
-    ? "'JetBrains Mono Variable', 'JetBrains Mono Variable Ink Fallback', ui-monospace, monospace"
-    : codeFontStack(oldFont)
+  const { mode } = useTheme()
+  const data = useMemo(() => buildMonacoInkTheme(mode === 'dark' ? 'dark' : 'light'), [mode])
+  // The code face is JetBrains Mono, no ligatures (01 §12.2 item 3).
+  const font = { family: 'JetBrains Mono Variable', ligatures: false }
+  const fontFamily = "'JetBrains Mono Variable', 'JetBrains Mono Variable Ink Fallback', ui-monospace, monospace"
 
   const define = useCallback(() => monaco.editor.defineTheme(APP_EDITOR_THEME, data), [data])
   useEffect(define, [define])

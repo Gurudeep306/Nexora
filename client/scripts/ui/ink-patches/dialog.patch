@@ -1,12 +1,11 @@
 diff --git a/client/src/components/sc/dialog.tsx b/client/src/components/sc/dialog.tsx
-index 4dd55460..69e963c4 100644
+index 4dd5546..b10e08b 100644
 --- a/client/src/components/sc/dialog.tsx
 +++ b/client/src/components/sc/dialog.tsx
-@@ -5,9 +5,82 @@ import { cn } from "@/lib/utils"
+@@ -5,9 +5,79 @@ import { cn } from "@/lib/utils"
  
  import { Button } from "@/components/sc/button"
  import { XIcon } from "lucide-react"
-+import { useInk } from "@/lib/ink"
 +import { isSubmitChord, phoneSheetNow, type DialogSize } from "@/components/sc/overlay-rules"
  
 -function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -33,7 +32,6 @@ index 4dd55460..69e963c4 100644
 +   *  (01 §11.22). Turn off for dialogs with nothing to lose (a search field, instant settings). */
 +  guard?: boolean
 +}) {
-+  const ink = useInk()
 +  const dirty = React.useRef(false)
 +  const [asking, setAsking] = React.useState(false)
 +  const ownActions = React.useRef<DialogPrimitive.Root.Actions | null>(null)
@@ -58,7 +56,6 @@ index 4dd55460..69e963c4 100644
 +    details
 +  ) => {
 +    if (
-+      ink &&
 +      guarded &&
 +      !open &&
 +      dirty.current &&
@@ -87,7 +84,7 @@ index 4dd55460..69e963c4 100644
  }
  
  function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-@@ -30,7 +103,7 @@ function DialogOverlay({
+@@ -30,7 +100,7 @@ function DialogOverlay({
      <DialogPrimitive.Backdrop
        data-slot="dialog-overlay"
        className={cn(
@@ -96,7 +93,7 @@ index 4dd55460..69e963c4 100644
          className
        )}
        {...props}
-@@ -42,22 +115,66 @@ function DialogContent({
+@@ -42,22 +112,65 @@ function DialogContent({
    className,
    children,
    showCloseButton = true,
@@ -110,7 +107,6 @@ index 4dd55460..69e963c4 100644
 +  /** Nexora Ink width: sm 440, md 560, lg 720 (01 §11.22). */
 +  size?: DialogSize
  }) {
-+  const ink = useInk()
 +  const guard = React.useContext(DialogGuardContext)
 +  const popupRef = React.useRef<HTMLDivElement>(null)
 +  // Phones: focus the title so the keyboard does not pop up. Desktop keeps
@@ -127,14 +123,14 @@ index 4dd55460..69e963c4 100644
 +        ref={popupRef}
          data-slot="dialog-content"
 +        data-size={size}
-+        initialFocus={initialFocus ?? (ink && phoneSheetNow() ? phoneFocus : undefined)}
++        initialFocus={initialFocus ?? (phoneSheetNow() ? phoneFocus : undefined)}
 +        onInput={(e) => {
 +          if (guard && !guard.asking) guard.markDirty()
 +          onInput?.(e)
 +        }}
 +        onKeyDown={(e) => {
 +          onKeyDown?.(e)
-+          if (!ink || e.defaultPrevented || !isSubmitChord(e)) return
++          if (e.defaultPrevented || !isSubmitChord(e)) return
 +          const form = (e.target as HTMLElement).closest?.("form") ??
 +            popupRef.current?.querySelector("form")
 +          if (form) {
@@ -150,7 +146,7 @@ index 4dd55460..69e963c4 100644
          {...props}
        >
          {children}
-+        {ink && guard?.asking && (
++        {guard?.asking && (
 +          <div data-slot="dialog-discard" role="alert">
 +            <span>Discard changes?</span>
 +            <Button variant="outline" size="sm" onClick={() => guard.setAsking(false)}>
@@ -164,7 +160,7 @@ index 4dd55460..69e963c4 100644
          {showCloseButton && (
            <DialogPrimitive.Close
              data-slot="dialog-close"
-@@ -89,6 +206,18 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+@@ -89,6 +202,18 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
    )
  }
  
@@ -183,7 +179,7 @@ index 4dd55460..69e963c4 100644
  function DialogFooter({
    className,
    showCloseButton = false,
-@@ -147,6 +276,7 @@ function DialogDescription({
+@@ -147,6 +272,7 @@ function DialogDescription({
  
  export {
    Dialog,

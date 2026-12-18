@@ -1,14 +1,13 @@
 diff --git a/client/src/components/sc/breadcrumb.tsx b/client/src/components/sc/breadcrumb.tsx
-index 5c823d7b..cd20dd9a 100644
+index 5c823d7..5d932df 100644
 --- a/client/src/components/sc/breadcrumb.tsx
 +++ b/client/src/components/sc/breadcrumb.tsx
-@@ -3,12 +3,20 @@ import * as React from "react"
+@@ -3,12 +3,19 @@ import * as React from "react"
  import { mergeProps } from "@base-ui/react/merge-props"
  import { useRender } from "@base-ui/react/use-render"
  import { cn } from "@/lib/utils"
 -import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
-+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
-+import { useInk } from "@/lib/ink"
++import { ChevronLeftIcon, MoreHorizontalIcon } from "lucide-react"
 +import { collapseCrumbs } from "@/components/sc/data-rules"
 +import {
 +  DropdownMenu,
@@ -25,27 +24,26 @@ index 5c823d7b..cd20dd9a 100644
        data-slot="breadcrumb"
        className={cn(className)}
        {...props}
-@@ -77,6 +85,8 @@ function BreadcrumbSeparator({
+@@ -77,6 +84,7 @@ function BreadcrumbSeparator({
    className,
    ...props
  }: React.ComponentProps<"li">) {
 +  // Nexora Ink (01 §11.29): a "/" glyph, not an icon (D21: fewer icons).
-+  const ink = useInk()
    return (
      <li
        data-slot="breadcrumb-separator"
-@@ -85,9 +95,7 @@ function BreadcrumbSeparator({
+@@ -85,9 +93,7 @@ function BreadcrumbSeparator({
        className={cn("[&>svg]:size-3.5", className)}
        {...props}
      >
 -      {children ?? (
 -        <ChevronRightIcon />
 -      )}
-+      {children ?? (ink ? "/" : <ChevronRightIcon />)}
++      {children ?? "/"}
      </li>
    )
  }
-@@ -114,7 +122,78 @@ function BreadcrumbEllipsis({
+@@ -114,7 +120,78 @@ function BreadcrumbEllipsis({
    )
  }
  

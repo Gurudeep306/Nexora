@@ -2,7 +2,6 @@
 import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "@/lib/utils"
-import { useInk } from "@/lib/ink"
 
 type DrawerContextProps = {
   hasSnapPoints: boolean
@@ -32,10 +31,9 @@ function Drawer({
 }: DrawerPrimitive.Root.Props & {
   showSwipeHandle?: boolean
 }) {
-  const ink = useInk()
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0
   // Nexora Ink (01 §11.24): a bottom drawer shows its handle unless told not to.
-  const handle = showSwipeHandle ?? (ink && swipeDirection === "down")
+  const handle = showSwipeHandle ?? swipeDirection === "down"
   const contextValue = React.useMemo(
     () => ({ hasSnapPoints, modal, showSwipeHandle: handle, swipeDirection }),
     [hasSnapPoints, modal, handle, swipeDirection]
