@@ -117,8 +117,9 @@ stops everything.
 What was taken from Brilliant (brilliant.org, studied live): warm off-white
 paper; a floating pill nav; a large serif headline; a chunky green pill button
 with a darker lip that presses down, beside a white one; proof chips under the
-buttons; a fan of white exercise cards stepping up to the right, each tilted in
-3D; a black segmented tab control; alternating feature rows on soft tinted
+buttons; a row of white exercise cards (first a fan tilted in 3D; on
+2026-12-18 the owner asked for them straight and moving, so they now stand level
+and glide in an endless row, each playing its lesson); a black segmented tab control; alternating feature rows on soft tinted
 panels; topic tabs; a dark closing band; a dark footer; and a sign-in that is
 one centred white card with pill fields and buttons.
 
