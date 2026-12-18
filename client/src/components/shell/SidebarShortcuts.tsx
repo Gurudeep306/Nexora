@@ -49,7 +49,16 @@ export function SidebarShortcuts({ rail, onNavigate }: { rail: boolean; onNaviga
   const pins = account.pins
   // Read through the same rule as when written, so older entries (an area page, the ?ink= switch) drop out.
   // The page you are on is not repeated as a recent: the list is where you were before.
-  const recents = [...new Set(recent.map((to) => recentAddress(...split(to), pins)).filter((to): to is string => !!to && to !== here && titleOf(to) !== NOT_FOUND))].slice(0, RECENT_SHOWN)
+  // Two addresses with the same name (a page and its ?tab= view) show once, and never beside a pin of that name.
+  const seenTitles = new Set(pins.map((p) => p.title))
+  const recents = [...new Set(recent.map((to) => recentAddress(...split(to), pins)).filter((to): to is string => !!to && to !== here && titleOf(to) !== NOT_FOUND))]
+    .filter((to) => {
+      const t = titleOf(to)
+      if (seenTitles.has(t)) return false
+      seenTitles.add(t)
+      return true
+    })
+    .slice(0, RECENT_SHOWN)
 
   if (rail) {
     if (!pins.length) return null
