@@ -190,7 +190,9 @@ export function InkShell() {
     {
       sidebar: () => toggle(true),
       'sidebar-bracket': () => {
-        if (!isReaderPath(pathname)) toggle(true)
+        // On a reading page [ belongs to the reader (it folds the lesson list).
+        if (isReaderPath(pathname)) return false
+        toggle(true)
       },
       sheet: () => openShortcuts(),
       // ⌘D mutes or unmutes the call you are in, from any page (02 §12).
