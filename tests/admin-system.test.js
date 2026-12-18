@@ -17,6 +17,8 @@ test("system, sign-out-all and export are guarded and audited", () => {
   // The export needs users.view, is audited, and never sits under /users/:username (which would swallow it).
   assert.match(src, /"\/api\/admin\/export\/users",\s*requirePerm\("users\.view"\)/);
   assert.match(src, /audit\(req, "users\.export"/);
+  // The services list (06 F15) needs analytics.view, like the health reading.
+  assert.match(src, /"\/api\/admin\/system\/services",\s*requirePerm\("analytics\.view"\)/);
 });
 
 test("the CSV cell rule quotes text and defuses spreadsheet formulas", () => {

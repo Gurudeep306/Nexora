@@ -21,6 +21,7 @@ import { AuditInk } from '@/components/admin/console/ink/AuditInk'
 import { SourcesSection } from '@/components/admin/SourcesSection'
 import { SourcesInk } from '@/components/admin/console/ink/SourcesInk'
 import { AuthoredSection } from '@/components/admin/AuthoredSection'
+import { AuthoredInk } from '@/components/admin/console/ink/AuthoredInk'
 import { AiSection } from '@/components/admin/AiSection'
 import { LiveSection } from '@/components/admin/LiveSection'
 import { VoiceSttSection } from '@/components/admin/VoiceSttSection'
@@ -31,7 +32,9 @@ import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
 import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
 import { StaffInk } from '@/components/admin/console/ink/StaffInk'
 import { SiteMapSection } from '@/components/admin/SiteMapSection'
+import { SiteMapInk } from '@/components/admin/console/ink/SiteMapInk'
 import { SystemSection } from '@/components/admin/SystemSection'
+import { SystemInk } from '@/components/admin/console/ink/SystemInk'
 import '@/components/admin/ai.css'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { useInk } from '@/lib/ink'
@@ -182,14 +185,16 @@ export default function AdminPage() {
           <DefaultStylePanel />
         </div>
       )}
-      {current?.id === 'sitemap' && <SiteMapSection />}
+      {current?.id === 'sitemap' && (ink ? <SiteMapInk /> : <SiteMapSection />)}
       {current?.id === 'ai' && <AiSection />}
       {current?.id === 'voice' && (ink ? <VoiceInk /> : <VoiceSttSection />)}
       {current?.id === 'live' && <LiveSection />}
       {current?.id === 'runners' && (ink ? <RunnersInk /> : <RunnersSection />)}
       {current?.id === 'sources' && (ink ? <SourcesInk /> : <SourcesSection />)}
-      {current?.id === 'authored' && <AuthoredSection />}
+      {current?.id === 'authored' && (ink ? <AuthoredInk /> : <AuthoredSection />)}
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
+      {current?.id === 'moderation' && <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />}
+      {current?.id === 'system' && (ink ? <SystemInk me={me} /> : <SystemSection me={me} />)}
       {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && <SystemSection me={me} />}
       {current?.id === 'audit' && (ink ? <AuditInk /> : <AuditSection me={me} />)}

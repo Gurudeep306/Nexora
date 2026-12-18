@@ -22,7 +22,10 @@ const MAX_STORED = 256 * 1024;
 const PRUNE_EVERY_MS = 10 * 60 * 1000;
 
 function createIdempotency({ get, run, me, now = Date.now, ttlMs = DAY_MS }) {
-  const pending = new Set();
+  // id → the first request's phase: "running" (its handler has not answered: a
+  // second one gets 409) or "saving" (answered; its answer is being stored: a
+  // second one waits for that, then gets the replay instead of a false 409).
+  const pending = new Map();
   let lastPrune = 0;
 
   function prune() {
@@ -42,15 +45,24 @@ function createIdempotency({ get, run, me, now = Date.now, ttlMs = DAY_MS }) {
     }
     const path = String(req.originalUrl || req.url || "").split("?")[0];
     const id = `${username}\n${key}`;
+    const first = pending.get(id);
+    if (first?.phase === "saving") {
+      await Promise.race([first.stored, new Promise((r) => setTimeout(r, 10_000))]);
+    } else if (first) {
+      return res.status(409).json({ ok: false, code: "idem_in_progress", error: "This change is still being saved." });
+    }
     if (pending.has(id)) {
       return res.status(409).json({ ok: false, code: "idem_in_progress", error: "This change is still being saved." });
     }
-    pending.add(id);
+    let markStored = () => {};
+    const entry = { phase: "running", stored: new Promise((r) => (markStored = r)) };
+    pending.set(id, entry);
     let released = false;
     const release = () => {
       if (!released) {
         released = true;
-        pending.delete(id);
+        if (pending.get(id) === entry) pending.delete(id);
+        markStored();
       }
     };
     try {
@@ -87,6 +99,7 @@ function createIdempotency({ get, run, me, now = Date.now, ttlMs = DAY_MS }) {
       const status = res.statusCode;
       const json = /json/i.test(String(res.get("Content-Type") || ""));
       if (status >= 500 || body === null || !json || body.length > MAX_STORED) return release();
+      entry.phase = "saving";
       run(
         "INSERT OR REPLACE INTO idem_keys(username, key, method, path, status, response, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
         [username, key, req.method, path, status, body, now()],
