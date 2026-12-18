@@ -58,6 +58,7 @@ const HostedContestPage = lazy(pageLoaders.HostedContestPage)
 const HostedPaperPage = lazy(pageLoaders.HostedPaperPage)
 const HostedResultsPage = lazy(pageLoaders.HostedResultsPage)
 const WorkshopPage = lazy(pageLoaders.WorkshopPage)
+const WorkshopEditorPage = lazy(() => pageLoaders.WorkshopPage().then((m) => ({ default: m.WorkshopEditorPage })))
 const CoursesPage = lazy(pageLoaders.CoursesPage)
 const AnalyticsPage = lazy(pageLoaders.AnalyticsPage)
 const AchievementsPage = lazy(pageLoaders.AchievementsPage)
@@ -369,6 +370,7 @@ const router = createBrowserRouter(
         <Route path="/contests/:id/paper" element={<HostedPaperPage />} />
         <Route path="/contests/:id/results" element={<HostedResultsPage />} />
         <Route path="/workshop" element={<WorkshopPage />} />
+        <Route path="/workshop/:id" element={<WorkshopEditorPage />} />
         {/* The Nexus folds into Courses: its tree is the Courses map, its ranks a Courses tab. */}
         <Route path="/nexus" element={<NexusMoved />} />
         <Route path="/courses" element={<CoursesPage />} />
