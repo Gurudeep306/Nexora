@@ -2,9 +2,10 @@
   The subject page under Nexora Ink (docs/redesign/03-learn.md §D; template
   T2 Book): a subject as a book. The header (title, one line, the "⋯" menu),
   the reading line with the one primary (Start or Continue), and the tabs
-  Lessons · Questions · Skills · Plan · Leaderboard, each at its own address
-  (?view=…; old names contents, board and ranks still open theirs). No chapter
-  web, rank seal or bloom above the tabs. A skill (/skill/<node>) is its own
+  Lessons · Map · Questions · Skills · Plan · Leaderboard, each at its own
+  address (?view=…; old names contents, board and ranks still open theirs).
+  The chapter web (what each chapter needs first) is the Map tab, never above
+  the tabs; no rank seal or bloom. A skill (/skill/<node>) is its own
   page (InkSkill, §F). Members see the old page until the flip.
 */
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
@@ -18,6 +19,7 @@ import { ChapterFold, ChapterFoldSkeleton, IndexRow, ReadingLine, useRowKeys } f
 import { useAgentPageContext } from '@/context/AgentContext'
 import { useVoiceAction } from '@/voice/actions/useVoiceAction'
 import { subjectHref } from '@/components/nexus/course'
+import { useCourseTree } from '@/components/courses/tree'
 import { QuestionBank } from '@/gate/notes/QuestionBank'
 import { useBook } from './useBook'
 import { useSubject, useSubjectRoute, type SubjectData } from './useSubject'
@@ -28,6 +30,8 @@ import { BoardTab } from './BoardTab'
 import './subject.css'
 
 const InkSkill = lazy(() => import('./InkSkill'))
+// The chapter web (Map tab) loads only when it is opened.
+const SubjectWeb = lazy(() => import('@/components/courses/SubjectWeb').then((m) => ({ default: m.SubjectWeb })))
 
 const TAB_KEY = (id: string) => `nx.subject.tab.${id}`
 function remembered(id: string): string | null {
@@ -58,7 +62,9 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   const location = useLocation()
   const navigate = useNavigate()
   const hasBook = isDsa || !!notesId
-  const offered = { lessons: hasBook, questions: !!notesId }
+  const tree = useCourseTree()
+  const webChapters = tree.data?.subjects.find((x) => x.id === subject)?.chapters.length ?? 0
+  const offered = { lessons: hasBook, questions: !!notesId, map: webChapters >= 2 }
   const view = new URLSearchParams(location.search).get('view')
   const tab = tabFrom(view, offered, remembered(subject))
   const book = useBook(isDsa, notesId)
@@ -106,7 +112,8 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   })
 
   // Wait for the notes list before drawing the tabs, so a subject never opens on the wrong one.
-  if (!nexus || !data.notesKnown) {
+  // ?view=map waits for the Courses tree too, so it never lands on another tab first.
+  if (!nexus || !data.notesKnown || (view === 'map' && tree.loading)) {
     if (data.error) {
       return (
         <div className="tpl tpl-book sj">
@@ -155,7 +162,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
       {notesId && <DropdownMenuItem onClick={() => go('questions')}>Search questions</DropdownMenuItem>}
       {hasPyq && <DropdownMenuItem onClick={() => navigate(`/gate/practice?subject=${encodeURIComponent(cluster!.gate!.pyq!)}`)}>Past GATE questions</DropdownMenuItem>}
       {isDsa && <DropdownMenuItem onClick={() => navigate('/problems')}>Practice problems</DropdownMenuItem>}
-      <DropdownMenuItem onClick={() => navigate('/courses?view=map')}>Show map</DropdownMenuItem>
+      <DropdownMenuItem onClick={() => (offered.map ? go('map') : navigate('/courses?view=map'))}>Show map</DropdownMenuItem>
       <DropdownMenuItem onClick={() => go('plan')}>Today's plan</DropdownMenuItem>
     </>
   )
@@ -174,6 +181,13 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
         <h2 className="sr-only">{TAB_LABEL[tab]}</h2>
         {tab === 'lessons' ? (
           <LessonsTab subject={subject} chapters={book.chapters} loading={book.loading} error={book.error} retry={book.retry} />
+        ) : tab === 'map' ? (
+          <div className="sj-map">
+            <p className="sj-map-lead">Each chapter after the ones it needs first. Open a chapter to start where you left off.</p>
+            <Suspense fallback={<p className="sj-map-lead">Drawing the chapters…</p>}>
+              <SubjectWeb subjectId={subject} />
+            </Suspense>
+          </div>
         ) : tab === 'questions' && notesId ? (
           <div className="sj-bank">
             <QuestionBank subject={notesId} />

@@ -64,7 +64,7 @@ export function SubjectWeb({ subjectId }: { subjectId: string }) {
     const done = lessonsDone(c)
     const state = cp >= 1 ? 'done' : cp > 0 ? 'going' : 'new'
     return (
-      <Link key={c.id} to={openAt(c)} className="sw-chapter ui-solid" data-state={state} style={style}>
+      <Link key={c.id} to={openAt(c)} className="sw-chapter ui-solid" data-state={state} style={style} title={c.title}>
         <span className="sr-only">Chapter </span>
         <span className="sw-n">{i + 1}</span>
         <span className="sr-only">: </span>

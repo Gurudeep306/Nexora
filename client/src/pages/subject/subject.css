@@ -49,3 +49,39 @@
 :root[data-ui='ink'] .sj-bank .qb { grid-template-columns: minmax(0, 1fr); }
 :root[data-ui='ink'] .sj-bank .qb-head h2 { font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); }
 :root[data-ui='ink'] .sj-bank .qb-filters { padding: 0; border-radius: 0; background-color: transparent; background-image: none; box-shadow: none; }
+
+/* Map tab: the chapter web (SubjectWeb) in the Ink look. Colour means state only:
+   no subject tone; a finished chapter's number is filled ink, one under way has an
+   ink ring, the rest a quiet outline. Nothing is faded, so every title keeps full contrast. */
+:root[data-ui='ink'] .sj-map { display: grid; gap: var(--s4); margin-block-start: var(--s2); }
+:root[data-ui='ink'] .sj-map-lead { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sj-map .sw { margin: 0; --cm-tone: var(--text); }
+:root[data-ui='ink'] .sj-map .sw-chapter {
+  border-radius: var(--r-md); background-color: var(--surface-1); color: var(--text);
+  box-shadow: inset 0 0 0 var(--hair-w) var(--hair); opacity: 1; transition: none;
+}
+:root[data-ui='ink'] .sj-map .sw-chapter:hover { background-color: var(--surface-2); box-shadow: inset 0 0 0 var(--hair-w) var(--edge); }
+:root[data-ui='ink'] .sj-map .sw-chapter:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* Family and weight only: on the drawn web the sizes follow each box's width (courses.css), so a long chain never overflows. */
+:root[data-ui='ink'] .sj-map .sw-title { font-family: var(--font-ui); font-weight: var(--w-label); }
+:root[data-ui='ink'] .sj-map .sw-meta { font-family: var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .sj-map .sw-n {
+  border-radius: var(--r-full); color: var(--text-2); font-family: var(--font-ui); font-weight: var(--w-label);
+  box-shadow: inset 0 0 0 1.5px var(--edge); background: none;
+}
+:root[data-ui='ink'] .sj-map .sw-chapter[data-state='going'] .sw-n { box-shadow: inset 0 0 0 1.5px var(--text); color: var(--text); }
+:root[data-ui='ink'] .sj-map .sw-chapter[data-state='done'] .sw-n { background: var(--text); color: var(--bg); box-shadow: none; }
+:root[data-ui='ink'] .sj-map .sw-bar { background: var(--hair); }
+:root[data-ui='ink'] .sj-map .sw-bar > span { background: var(--text); }
+:root[data-ui='ink'] .sj-map .sw-link { stroke: var(--edge); }
+:root[data-ui='ink'] .sj-map .sw-link.is-lit { stroke: var(--text-2); }
+:root[data-ui='ink'] .sj-map .sw-step + .sw-step::before { background: var(--edge); }
+/* Phone rows: two chapters side by side, so the number sits above the title and a long word ("Synchronisation") keeps whole. */
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .sj-map .sw-steps .sw-chapter { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: var(--s1); align-content: start; }
+  :root[data-ui='ink'] .sj-map .sw-steps .sw-n { grid-row: auto; inline-size: 22px; block-size: 22px; font-size: var(--t-cap); }
+  :root[data-ui='ink'] .sj-map .sw-steps .sw-title { font-size: var(--t-sm); line-height: var(--lh-sm); }
+  :root[data-ui='ink'] .sj-map .sw-steps .sw-meta { font-size: var(--t-cap); line-height: var(--lh-cap); }
+  :root[data-ui='ink'] .sj-map .sw-steps .sw-step:not([data-cols='2']) .sw-chapter { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--s3); align-content: center; }
+  :root[data-ui='ink'] .sj-map .sw-steps .sw-step:not([data-cols='2']) .sw-n { grid-row: 1 / 3; }
+}
