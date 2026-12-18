@@ -70,7 +70,7 @@ jobs:
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
 
       - name: Cache the Rust build
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -141,7 +141,7 @@ jobs:
         with:
           sparse-checkout: desktop/scripts
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: NexoraGuru-mac
           path: out
@@ -233,7 +233,7 @@ jobs:
             desktop/package-lock.json
 
       - name: Cache the Rust build
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -406,7 +406,7 @@ jobs:
         with:
           sparse-checkout: desktop/scripts
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: NexoraGuru-*
           path: out
