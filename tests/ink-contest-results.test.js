@@ -56,13 +56,17 @@ test('letters, the friends filter, the caption and the freeze line', async () =>
   assert.equal(itemTitle('B', { idx: 1, kind: 'gate', marks: 2 }), 'B · Question · 2 marks')
 })
 
-test('styles under the switch; the only colour is --err on wrong tries', () => {
+test('styles under the switch; colour only for state: solved green, the winners gold, --err only on wrong tries', () => {
   const css = fs.readFileSync(path.join(dir, 'results-ink.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
   for (const r of css.split('}').map((x) => x.trim()).filter((x) => x.includes('{'))) {
     const sel = r.slice(0, r.indexOf('{')).trim()
     for (const s of sel.split(',')) assert.match(s.trim(), /^:root\[data-ui='ink'\]/, s)
   }
-  assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|gradient|letter-spacing|text-transform|background:|--ok|--warn/)
+  // The premium polish (owner's brief 2026-12-18, docs/redesign/polish/PROMPTS.md) allows colour that
+  // means a state: --ok marks solved cells and --warn the winners' places; never raw colours.
+  assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|gradient|letter-spacing|text-transform|background:/)
+  assert.match(css, /\.irs-cell\[data-state='solved'\][^}]*var\(--ok\)/, 'solved cells are green')
+  assert.match(css, /\.irs-podium-card\[data-place='1'\][^}]*var\(--warn\)/, 'the winner is gold')
   // The link colour only draws focus rings.
   assert.doesNotMatch(css.replace(/outline: 2px solid var\(--link\)/g, ''), /--link/)
   assert.deepEqual(css.match(/var\(--err\)/g), ['var(--err)'])
