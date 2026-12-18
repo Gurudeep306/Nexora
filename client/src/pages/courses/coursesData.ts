@@ -84,9 +84,11 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString
 
 /** The header's one fact, computed from the tree, never typed. */
 export function summaryFact(subjects: IdxSubject[]): string {
-  const chapters = subjects.reduce((n, s) => n + s.chapters.length, 0)
-  const lessons = subjects.reduce((n, s) => n + s.lessons, 0)
-  return `${plural(subjects.length, 'subject')} · ${plural(chapters, 'chapter')} · ${plural(lessons, 'lesson')}, in teaching order.`
+  // Only what is written counts; the rest is said to be coming (owner, 2026-12-18: nothing made up).
+  const ready = subjects.filter((s) => !s.soon)
+  const lessons = ready.reduce((n, s) => n + s.lessons, 0)
+  const soon = subjects.length - ready.length
+  return `${plural(ready.length, 'subject')} ready · ${plural(lessons, 'lesson')}${soon ? ` · ${soon} more coming soon` : ''}.`
 }
 
 /** "7 chapters · 26 lessons · 392 GATE Qs" (or "Coming soon"). */

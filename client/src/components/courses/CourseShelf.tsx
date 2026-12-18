@@ -51,7 +51,11 @@ export function CourseShelf({ tree, progress, signedOut, status, filter }: { tre
       },
       { replace: true },
     )
-  const shown = families.filter((f) => current === 'all' || f.stream.id === current).map((f) => ({ ...f, subjects: f.subjects.filter(keep) })).filter((f) => f.subjects.length > 0)
+  // What you can read first; subjects still being written after them, marked Coming soon.
+  const shown = families
+    .filter((f) => current === 'all' || f.stream.id === current)
+    .map((f) => ({ ...f, subjects: f.subjects.filter(keep).sort((a, b) => Number(!!a.soon) - Number(!!b.soon)) }))
+    .filter((f) => f.subjects.length > 0)
 
   return (
     <div className="cs">
@@ -102,8 +106,14 @@ function Row({ s, p, signedOut, hue, gate }: { s: TreeSubject; p?: SubjectProgre
             {s.name}
             {gate && <span className="cs-badge">GATE</span>}
           </span>
-          <span className="cs-line">{SUBJECT_ROLES[s.id]?.line ?? subjectLine(s)}</span>
-          <span className="cs-facts t-num">{subjectFacts(s)}</span>
+          {s.soon ? (
+            <span className="cs-soon">Coming soon</span>
+          ) : (
+            <>
+              <span className="cs-line">{SUBJECT_ROLES[s.id]?.line ?? subjectLine(s)}</span>
+              <span className="cs-facts t-num">{subjectFacts(s)}</span>
+            </>
+          )}
         </span>
         {showRing && (
           <ProgressRing value={share} size={36} stroke={3} label={`${counts.done} of ${counts.total} ${counts.unit} finished`} className="cs-ring">
