@@ -401,31 +401,23 @@ Nothing in this file is paid.
     hover fill `--surface-2`; current item fill `--surface-2`, text and icon `--text`, plus the
     **here line** (below). Group labels `--text-3`, `--t-cap` 12/16, weight 500, sentence case,
     no tracking (D18).
-  - **The here line** (`HereLine.tsx`): under the current item's label, a 1.5px line in `--text`,
-    from the label's first letter to its last, 5px below the baseline, ending in the 6px `--stop`
-    dot centred on the line's right end, 2px gap. It is the mark's pen line marking "you are here"
-    (D1, D16). Draw it with two pseudo-elements (never with a `linear-gradient` trick: the
-    banned-list check flags any gradient, D14):
-
-    ```css
-    [data-ui="ink"] .sb-item[aria-current="page"] .sb-label { position: relative; }
-    [data-ui="ink"] .sb-item[aria-current="page"] .sb-label::after {
-      content: ""; position: absolute; left: 0; right: 8px; bottom: -3px;
-      height: 1.5px; background: var(--text); border-radius: 1px;
-    }
-    [data-ui="ink"] .sb-item[aria-current="page"] .sb-label::before {
-      content: ""; position: absolute; right: 0; bottom: calc(-3px - 2.25px);
-      width: 6px; height: 6px; border-radius: 50%; background: var(--stop);
-    }
-    ```
-
-    Windows High Contrast: add `forced-color-adjust: none` is **not** wanted; instead under
-    `@media (forced-colors: active)` the line uses `CanvasText` and the stop `Highlight`.
+  - **The pen line** (polish, 2026-12-18; research note `polish/research/sidebar.md`; this
+    replaces the first here line under the label): the current item takes its area's tint
+    (`--area-tint`), its glyph tile rises onto a card, and a 3px stroke in the area's colour is
+    drawn down the sidebar's left edge (240ms, top to bottom) ending in the `--stop` dot. Two
+    pseudo-elements on `.sb-item[aria-current="page"]` (`styles/ink-shell.css`); no gradient
+    (D14); still under reduced motion; under `@media (forced-colors: active)` the line uses
+    `CanvasText` and the stop `Highlight`. Areas, Explore and the staff rows carry their glyph on
+    a 24px tile in the area's colour (`.sb-tile`, `styles/ink-premium.css` §6).
+  - **The study card** (`SidebarToday.tsx`, expanded only): the streak, the level and the XP to
+    the next (hidden when "Show XP and levels" is off, D26) and **Continue**: the last learning
+    page left (Courses, GATE, Practice or Engineering). No request of its own. The account row
+    shows `@username`; the level lives in the card.
   - **Rail, 56px**: header shows only the mark (click = Home; the expand button appears on hover
     over the header). Search becomes a 40×32 icon button. Each item is a 40×32 button centred, icon
     16, tooltip to the right with the label and its `g` key (first tooltip after 400ms, neighbours
-    instantly — Vercel guidelines https://vercel.com/design/guidelines). Current item: `--surface-2`
-    fill and a 16px here line under the icon with the stop. Group labels become an 8px gap with a
+    instantly — Vercel guidelines https://vercel.com/design/guidelines). Current item: its area's tint
+    and the pen line at the rail's edge. Group labels become an 8px gap with a
     16px `--hair` rule. Shortcuts: pinned items show as their area icon (or a 2-letter monogram on
     `--surface-2`, radius 4) up to 5; recents hidden. Staff: one shield icon opening a menu.
     Account: the 28px avatar opening the same menu to the right.
@@ -544,11 +536,11 @@ Nothing in this file is paid.
   - Hide and peek: `transform: translateX(-100%) → 0`, 220ms `--ease-enter` in, 160ms out.
   - **Keyboard-triggered toggles (`⌘\`, `[`) do not animate** (Emil Kowalski —
     https://emilkowal.ski/ui/you-dont-need-animations).
-  - Hover fill: 150ms `ease` background only. The here line never moves.
+  - Hover fill: 150ms `ease` background only. The pen line is drawn once per move, never follows the pointer.
   - Reduced motion: all of the above become instant; peek appears with a 120ms fade.
 - **Accessibility**:
   - `<nav aria-label="Main">`; groups are `<ul>` with `aria-labelledby` their label.
-  - Current item: `aria-current="page"` on the link; the here line is decorative.
+  - Current item: `aria-current="page"` on the link; the pen line is decorative.
   - Rail: every icon button has an accessible name equal to its label (voice-names rule:
     `npm run voice:names`).
   - Collapse button: `aria-label="Collapse sidebar"` / "Expand sidebar", `aria-expanded`,

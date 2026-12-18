@@ -1,8 +1,8 @@
 /*
   The Nexora Ink sidebar (docs/redesign/02-shell.md §3; D24). Structure from
   shadcn/ui's sidebar-07 block (MIT, https://ui.shadcn.com/blocks/sidebar):
-  header, search, grouped menu, collapsible Shortcuts, footer with the
-  account; state lives in our shell store instead of a cookie, and our keymap
+  header, search, the study card (SidebarToday), grouped menu, collapsible
+  Shortcuts, footer with Explore, Admin for staff and the account; state lives in our shell store instead of a cookie, and our keymap
   owns the keys. Two drawn widths, expanded (200–320) and rail (56); "hidden"
   draws nothing, and the same panel floats over the page for peek and for the
   tablet overlay (InkShell decides).
@@ -27,6 +27,7 @@ import { SidebarNav } from './SidebarNav'
 import { SidebarShortcuts } from './SidebarShortcuts'
 import { SidebarAccount } from './SidebarAccount'
 import { SidebarResize } from './SidebarResize'
+import { SidebarToday } from './SidebarToday'
 import { PALETTE_KEYS, TOGGLE_KEYS } from './keyLabels'
 
 
@@ -69,8 +70,10 @@ function StaffGroup({ rail, current, onNavigate }: { rail: boolean; current: str
   if (!items.length) return null
   if (rail) {
     const trigger = (
-      <DropdownMenuTrigger className="sb-item" data-kind="staff" aria-label="Staff" aria-current={current?.startsWith('staff:') ? 'page' : undefined}>
-        <Icon line="admin" size={16} current={current?.startsWith('staff:')} />
+      <DropdownMenuTrigger className="sb-item" data-kind="staff" data-area="staff" aria-label="Staff" aria-current={current?.startsWith('staff:') ? 'page' : undefined}>
+        <span className="sb-tile" aria-hidden="true">
+          <Icon line="admin" size={16} current={current?.startsWith('staff:')} />
+        </span>
       </DropdownMenuTrigger>
     )
     return (
@@ -175,6 +178,7 @@ export function Sidebar({ mode, floating, onToggle, onNavigate }: SidebarProps) 
         <SearchRow rail={rail} />
       </div>
       <div className="sb-scroll" data-scroll="panel">
+        {!rail && <SidebarToday onNavigate={onNavigate} />}
         <SidebarNav rail={rail} onNavigate={onNavigate} />
         <SidebarShortcuts rail={rail} onNavigate={onNavigate} />
       </div>
