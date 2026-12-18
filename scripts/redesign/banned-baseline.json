@@ -1,6 +1,6 @@
 {
  "client/index.html": {
-  "colours": 4
+  "colours": 3
  },
  "client/src/ai/three/Scene3D.tsx": {
   "icons": 1
@@ -207,12 +207,6 @@
  },
  "client/src/components/auth/welcome.css": {
   "texture": 5
- },
- "client/src/components/brand/Logo.tsx": {
-  "colours": 1
- },
- "client/src/components/brand/traversal.ts": {
-  "colours": 1
  },
  "client/src/components/contests/ContestRow.tsx": {
   "icons": 1
@@ -519,9 +513,6 @@
  "client/src/components/profile/paper.ts": {
   "colours": 3
  },
- "client/src/components/profile/qrTag.ts": {
-  "colours": 1
- },
  "client/src/components/question/Question.tsx": {
   "icons": 1
  },
@@ -651,8 +642,7 @@
   "icons": 1
  },
  "client/src/components/sc/sheet.tsx": {
-  "blur": 2,
-  "icons": 1
+  "blur": 2
  },
  "client/src/components/sc/shine-border.tsx": {
   "effects": 1,
@@ -1178,33 +1168,19 @@
   "texture": 35
  },
  "client/src/learn/ui/Blocks.tsx": {
-  "icons": 1,
-  "radius": 1
+  "icons": 1
  },
  "client/src/learn/ui/CodeTabs.tsx": {
   "icons": 1
  },
- "client/src/learn/ui/LabBlock.tsx": {
-  "dashed": 1,
-  "icons": 1,
-  "radius": 1
- },
  "client/src/learn/ui/PlLangPicker.tsx": {
   "icons": 1
- },
- "client/src/learn/ui/PracticePage.tsx": {
-  "icons": 1,
-  "radius": 1
  },
  "client/src/learn/ui/PythonBlock.tsx": {
   "icons": 1
  },
  "client/src/learn/ui/QuestionCard.tsx": {
   "icons": 1
- },
- "client/src/learn/ui/TopicPage.tsx": {
-  "icons": 1,
-  "radius": 3
  },
  "client/src/live/live.css": {
   "caps": 2,
@@ -1460,9 +1436,6 @@
  },
  "client/src/pages/gate/gate-lessons.css": {
   "radius": 4
- },
- "client/src/pages/gate/notes/NotesLessonPage.tsx": {
-  "icons": 1
  },
  "client/src/pages/hand/hand.css": {
   "dashed": 2,

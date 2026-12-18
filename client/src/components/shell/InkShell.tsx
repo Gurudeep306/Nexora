@@ -42,7 +42,7 @@ import { UpdateBanner } from './feedback/UpdateBanner'
 import { getActiveCall } from '@/live/activeCall'
 import { TabBar } from './TabBar'
 import { YouSheet } from './YouSheet'
-import { focusMode, isReaderPath } from './nav'
+import { edgePeek, focusMode, isReaderPath } from './nav'
 import { getShell, setDevice, useShell } from './shellStore'
 import { useFinePointer, useViewport } from './useViewport'
 import { useKeys } from './keys/useKeys'
@@ -133,6 +133,8 @@ export function InkShell() {
   const columnMode: 'expanded' | 'rail' | 'hidden' =
     phone || focus !== 'none' ? 'hidden' : tablet ? (chosen === 'hidden' ? 'hidden' : 'rail') : chosen
   const canPeek = !phone && focus !== 'exam' && fine && columnMode === 'hidden'
+  // The hover strip at the left edge; reading pages keep that edge for their own lesson list.
+  const edgeStrip = canPeek && edgePeek(pathname)
 
   const toggle = useCallback(
     (fromKeys = false) => {
@@ -333,7 +335,7 @@ export function InkShell() {
             />
           </>
         )}
-        {canPeek && !peek && <div className="sb-peek-strip" aria-hidden="true" onPointerEnter={startPeek} onPointerLeave={holdPeek} />}
+        {edgeStrip && !peek && <div className="sb-peek-strip" aria-hidden="true" onPointerEnter={startPeek} onPointerLeave={holdPeek} />}
 
         <div className="ink-column">
           <SiteBanners />

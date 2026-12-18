@@ -471,6 +471,9 @@ Nothing in this file is paid.
     has "Sidebar: expand", "Sidebar: icons only", "Sidebar: hide".
   - On reader routes `[` and `]` belong to the reader's panels (`components/reader/panels.ts`);
     there only `⌘\` reaches the sidebar (and it peeks, since reading pages hide it).
+  - Reading pages keep the left screen edge for their own lesson list: there the 8px hover strip
+    is off (`edgePeek` in `nav.ts`; lane P-A, `polish/research/reader-zoom.md`) and the sidebar
+    opens from the top bar's "Show sidebar" button or `⌘\`. Solve keeps the strip.
   - **Remembered per device** (`nexora:shell` → `sidebar`, `sidebarWidth`): a laptop and a phone
     differ. First visit: expanded on desktop, rail on tablet.
   - **Resize**: drag the handle between 200 and 320px. Dragging below 160px snaps to the rail;

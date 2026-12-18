@@ -9,8 +9,6 @@ import { AnswerField, CheckButton, Masthead, OptionList, OptionRow, QuestionActi
 import type { PracticeQuestion } from '../types'
 import { Nodes, useNotesContext } from './NotesContent'
 import { markChecked } from '../progress'
-import { useInk } from '@/lib/ink'
-import { cn } from '@/lib/utils'
 // The question kit's Ink rules, shared with GATE's questions (scoped by data-check-q here).
 import '@/gate/ink/gate-question-ink.css'
 
@@ -57,7 +55,6 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
     else setPick(l)
   }
   const ctx = useNotesContext()
-  const ink = useInk()
   const check = () => {
     if (!hasPick) return
     setChecked(true)
@@ -151,7 +148,7 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
       {(showSolution || checked) && (
         <SolutionBlock open={showSolution} onToggle={setShowSolution}>
           <p className="m-0">
-            <span className={cn(ink ? 'qc-kicker' : 'ed-label ed-muted', 'mr-2')}>Idea</span>
+            <span className="qc-kicker mr-2">Idea</span>
             {q.concept}
           </p>
           <div className="mt-4">

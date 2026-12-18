@@ -418,6 +418,16 @@ export function focusMode(pathname: string): FocusMode {
   return 'none'
 }
 
+/**
+ * Whether the screen's left edge opens the hidden sidebar on hover. Reading
+ * pages keep their own lesson list along that edge, so there the edge stays
+ * the reader's: the sidebar opens from the top bar's button or ⌘\ instead
+ * (a hover strip there covered the lesson list).
+ */
+export function edgePeek(pathname: string): boolean {
+  return focusMode(pathname) === 'focus' && !isReaderPath(pathname)
+}
+
 /** A reading page: there "[" and "]" fold the reader's panels (components/reader/panels.ts isReaderRoute). */
 export function isReaderPath(pathname: string): boolean {
   if (/\/(practice|skill)(\/|$)/.test(pathname)) return false

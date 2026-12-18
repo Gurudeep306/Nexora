@@ -185,6 +185,18 @@ test('3.4: focus modes — readers, Solve and Engineering lessons peek; the exam
   }
 });
 
+test('the left-edge hover strip never covers a reader\'s own lesson list', async () => {
+  const { edgePeek } = await nav();
+  // Readers and Engineering lessons keep a lesson list on the left: the sidebar opens from the top bar or ⌘\ there.
+  for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/engineering/02-01-refresh-warning', '/engineering-preview']) {
+    assert.equal(edgePeek(p), false, p);
+  }
+  assert.equal(edgePeek('/solve/two-sum'), true);
+  for (const p of ['/hub', '/gate/cbt/x', '/courses/os']) assert.equal(edgePeek(p), false, p);
+  const shell = fs.readFileSync(path.join(SRC, 'components', 'shell', 'InkShell.tsx'), 'utf8');
+  assert.match(shell, /edgeStrip && !peek && <div className="sb-peek-strip"/);
+});
+
 test('settings pages have their own breadcrumb, named as the settings registry names them', async () => {
   const { crumbs, SETTINGS_TITLES } = await nav();
   const { SETTINGS_PAGES } = await import(pathToFileURL(path.join(SRC, 'pages', 'settings', 'registry.ts')).href);

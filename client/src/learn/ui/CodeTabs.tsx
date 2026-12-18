@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { useInk } from '@/lib/ink'
 import './learn-ink.css'
 import { CodeBlock } from '../md'
 import { LANGS, type Lang } from '../engine/types'
@@ -26,12 +24,11 @@ export function CodeTabs({ code, title, note }: { code: Partial<Record<Lang, str
   const [lang, setLang] = useState<Lang>(code[pref] ? pref : langs[0].id)
   const [copied, setCopied] = useState(false)
   const src = (code[lang] ?? '').replace(/^\n+|\s+$/g, '')
-  const ink = useInk()
 
   return (
-    <div className={ink ? 'lci' : 'card overflow-hidden p-0'}>
-      <div className={ink ? 'lci-head' : 'flex flex-wrap items-center gap-2 border-b border-border px-3 py-2'}>
-        {title && <p className={ink ? 'lci-title' : 'mr-auto mb-0 pl-1 text-[13px] font-semibold text-text-primary'}>{title}</p>}
+    <div className="lci">
+      <div className="lci-head">
+        {title && <p className="lci-title">{title}</p>}
         <div className="flex gap-0.5 overflow-x-auto [scrollbar-width:none]">
           {langs.map((l) => (
             <button
@@ -46,14 +43,7 @@ export function CodeTabs({ code, title, note }: { code: Partial<Record<Lang, str
                 }
               }}
               aria-pressed={lang === l.id}
-              className={
-                ink
-                  ? 'lci-tab'
-                  : cn(
-                      'shrink-0 cursor-pointer rounded-md px-2.5 py-1 text-[11.5px] font-medium transition-colors hover:!scale-100',
-                      lang === l.id ? 'bg-accent-brand/15 text-accent-brand' : 'text-text-muted hover:bg-bg-surface-3 hover:text-text-primary',
-                    )
-              }
+              className="lci-tab"
             >
               {l.label}
             </button>
@@ -66,17 +56,17 @@ export function CodeTabs({ code, title, note }: { code: Partial<Record<Lang, str
             setCopied(true)
             window.setTimeout(() => setCopied(false), 1400)
           }}
-          className={ink ? 'lci-copy' : 'flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11.5px] text-text-muted hover:!scale-100 hover:bg-bg-surface-3 hover:text-text-primary'}
+          className="lci-copy"
           aria-label="Copy code"
         >
-          {copied ? <Check className={ink ? 'lci-ok' : 'size-3.5 text-state-success'} /> : <Copy className="size-3.5" />}
+          {copied ? <Check className="lci-ok" /> : <Copy className="size-3.5" />}
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <div className={ink ? 'lci-body' : '[&_.md-pre]:rounded-none [&_.md-pre]:border-0'}>
+      <div className="lci-body">
         <CodeBlock code={src} lang={lang} />
       </div>
-      {note && <p className={ink ? 'lci-note' : 'mb-0 border-t border-border px-4 py-2 text-[12.5px] text-text-muted'}>{note}</p>}
+      {note && <p className="lci-note">{note}</p>}
     </div>
   )
 }

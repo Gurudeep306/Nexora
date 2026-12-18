@@ -8,7 +8,9 @@
 
   1. Every rule in the Ink style sheets is under :root[data-ui='ink'], so
      members (Ink off) see no change.
-  2. Every Ink class the components choose (`ink ? '…' : '…'`) has a rule.
+  2. Every Ink class the components use has a rule: those chosen with
+     `ink ? '…' : '…'` and, once a file keeps only the Ink side (phase 13b),
+     those written plainly.
 */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -62,14 +64,18 @@ test('every rule in the Ink sheets is under the Ink switch', () => {
 });
 
 test('every Ink class a component picks has a rule', () => {
-  const css = [...SHEETS, 'gate/notes/bank.css', 'styles/ink-kit.css'].map(read).join('\n');
+  const css = [...SHEETS, 'gate/notes/bank.css', 'styles/ink-kit.css', 'components/question/question.css'].map(read).join('\n');
   const missing = [];
   let seen = 0;
   for (const file of COMPONENTS) {
     const src = read(file);
-    // The Ink side of `ink ? 'a b' : …`, `inkUi ? 'a' : …`, and cn(ink ? 'a' : …).
-    for (const m of src.matchAll(/\b(?:ink|inkUi)\s*\?\s*'([^']+)'/g)) {
-      for (const cls of m[1].split(/\s+/)) {
+    const inkOnly = !/useInk\(\)/.test(src);
+    // The Ink side of `ink ? 'a b' : …`, `inkUi ? 'a' : …`, cn(ink ? 'a' : …), and every
+    // plain class string ("qc-done", 'lci-tab') in files that keep only the Ink side.
+    for (const m of src.matchAll(/(?:\b(?:ink|inkUi)\s*\?\s*'([^']+)'|className="([^"]+)"|className=\{cn\('([^']+)')/g)) {
+      const list = m[1] ?? (inkOnly ? (m[2] ?? m[3]) : undefined);
+      if (!list) continue;
+      for (const cls of list.split(/\s+/)) {
         if (!/^(qc|gsi|gfx|lt|ink|vzi|lci|lbi)(-|$)/.test(cls)) continue;
         seen++;
         if (!new RegExp(`\\.${cls.replace(/[-]/g, '\\-')}(?![\\w-])`).test(css)) missing.push(`${file}: ${cls}`);
@@ -80,15 +86,23 @@ test('every Ink class a component picks has a rule', () => {
   assert.deepEqual(missing, []);
 });
 
-test('the old look keeps its classes when Ink is off', () => {
+test('the old look keeps its classes when Ink is off, until its file keeps only the Ink side', () => {
   // Spot checks: the old class is still the other side of each choice.
   assert.match(read('components/question/Question.tsx'), /!ink && 'ed-btn', 'qc-check'/);
   assert.match(read('gate/QuestionView.tsx'), /ink \? 'qc-icon-btn' : 'ed-icon-btn'/);
   assert.match(read('gate/ReconstructedDiagram.tsx'), /inkUi \? 'gfx-surface' : 'rounded-xl ui-solid bg-bg-surface'/);
   assert.match(read('gate/solution/GateSolution.tsx'), /ink \? 'gsi-walk' : 'ed-feature/);
-  assert.match(read('learn/engine/FramePlayer.tsx'), /ink \? 'viz-player vzi outline-none' : 'viz-player card overflow-hidden p-0 outline-none'/);
-  assert.match(read('learn/ui/CodeTabs.tsx'), /ink \? 'lci' : 'card overflow-hidden p-0'/);
-  assert.match(read('learn/ui/QuestionCard.tsx'), /ink \? 'qc-solve' : 'ed-btn ed-btn-clay'/);
+  // The lesson reader keeps only the Ink side (lane P-A, phase 13b): no old classes, no switch.
+  for (const [file, ink, old] of [
+    ['learn/engine/FramePlayer.tsx', "'viz-player vzi outline-none'", 'viz-player card overflow-hidden'],
+    ['learn/ui/CodeTabs.tsx', 'className="lci"', 'card overflow-hidden p-0'],
+    ['learn/ui/QuestionCard.tsx', 'className="qc-solve"', 'ed-btn ed-btn-clay'],
+  ]) {
+    const src = read(file);
+    assert.ok(src.includes(ink), `${file} draws ${ink}`);
+    assert.ok(!src.includes(old), `${file} no longer carries the old ${old}`);
+    assert.doesNotMatch(src, /useInk\(\)/, `${file} no longer asks for the switch`);
+  }
 });
 
 test('small text in the Ink sheets is never the faintest grey', () => {
