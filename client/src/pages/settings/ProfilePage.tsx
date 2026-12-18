@@ -8,13 +8,18 @@
                "Save profile". Same API as Edit profile (PUT /api/profiles/me).
     Account    username with a live check and a confirm before renaming
                (PUT /api/user/profile, which already moves friends, messages
-               and history); the email the account has, read only (changing
-               it needs a server route: LANES §4).
+               and history); the email, with Change email… (the current
+               password, then a link to the new address when email is set up:
+               POST /api/user/email, src/email-change.js); and "Show points
+               and level" (the member setting showPoints).
 */
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from '@/components/sc/dialog'
+import { SwitchField } from '@/components/sc/switch'
+import { TextField } from '@/components/sc/text-field'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/sc/field'
 import { Input } from '@/components/sc/input'
 import { Textarea } from '@/components/sc/textarea'
@@ -24,7 +29,7 @@ import type { ProfileUser } from '@/components/account/types'
 import type { ProfileLink, ProfileResponse } from '@/components/social/feed/types'
 import { useAuth } from '@/context/AuthContext'
 import { api, ApiError } from '@/lib/api'
-import { Row, SavedLine, Section, useSaveState } from './kit'
+import { Row, SavedLine, Section, useSaveState, useSettings } from './kit'
 
 const NAME_MAX = 40
 const BIO_MAX = 280
@@ -285,10 +290,163 @@ function AccountSection({ user }: { user: ProfileUser }) {
           onConfirm={rename}
         />
       </form>
-      <Row id="email" label="Email" description={user.email ? 'Used to reset your password.' : 'No email on this account. Password reset links can’t reach you.'}>
-        <span className="st-muted">{user.email ?? 'None'}</span>
-      </Row>
+      <EmailRow user={user} />
+      <PointsRow />
     </Section>
+  )
+}
+
+type EmailState = { email: string | null; hasPassword: boolean; pending: { email: string; expiresAt: number } | null; emailOn: boolean }
+const EMAIL_BACK: Record<string, [ok: boolean, text: string]> = {
+  changed: [true, 'Your email is changed.'],
+  expired: [false, 'That link has expired or was already used. Ask for a new one.'],
+  taken: [false, 'Another account started using that email, so yours stayed the same.'],
+}
+
+/** The email, with Change email… (06 E2). */
+function EmailRow({ user }: { user: ProfileUser }) {
+  const { refresh } = useAuth()
+  const [params, setParams] = useSearchParams()
+  const [info, setInfo] = useState<EmailState | null>(null)
+  const [open, setOpen] = useState(false)
+  const load = () =>
+    api
+      .get<{ ok: true } & EmailState>('/api/user/email')
+      .then((r) => setInfo({ email: r.email, hasPassword: r.hasPassword, pending: r.pending, emailOn: r.emailOn }))
+      .catch(() => setInfo({ email: user.email ?? null, hasPassword: true, pending: null, emailOn: false }))
+  useEffect(() => {
+    void load()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  // Back from the link in the email: say how it went once, then clean the address.
+  useEffect(() => {
+    const back = params.get('email')
+    if (!back || !EMAIL_BACK[back]) return
+    const [ok, text] = EMAIL_BACK[back]
+    toast.event(text)
+    if (ok) void refresh()
+    const next = new URLSearchParams(params)
+    next.delete('email')
+    setParams(next, { replace: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const email = info?.email ?? user.email ?? null
+  const cancel = async () => {
+    try {
+      await api.delete('/api/user/email/pending')
+      toast.event('Change cancelled')
+      void load()
+    } catch (e) {
+      toast.event('Couldn’t cancel it', { description: errText(e, 'Try again.') })
+    }
+  }
+  return (
+    <Row
+      id="email"
+      label="Email"
+      description={
+        info?.pending ? (
+          <>
+            Waiting for you to open the link sent to {info.pending.email}.{' '}
+            <button type="button" className="st-link" onClick={() => void cancel()}>
+              Cancel
+            </button>
+          </>
+        ) : email ? (
+          'Used to reset your password.'
+        ) : (
+          'No email on this account. Password reset links can’t reach you.'
+        )
+      }
+    >
+      <span className="st-email">
+        <span className="st-muted">{email ?? 'None'}</span>
+        <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
+          {email ? 'Change email…' : 'Add email…'}
+        </Button>
+      </span>
+      {open && (
+        <EmailDialog
+          hasPassword={info?.hasPassword !== false}
+          emailOn={!!info?.emailOn}
+          onClose={() => setOpen(false)}
+          onDone={(r) => {
+            setOpen(false)
+            if (r.pending) toast.event('Check your new email', { description: `We sent a link to ${r.pending.email}. It works for 24 hours.` })
+            else {
+              toast.event('Email changed')
+              void refresh()
+            }
+            void load()
+          }}
+        />
+      )}
+    </Row>
+  )
+}
+
+function EmailDialog({ hasPassword, emailOn, onClose, onDone }: { hasPassword: boolean; emailOn: boolean; onClose: () => void; onDone: (r: { pending: EmailState['pending'] }) => void }) {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    setError(null)
+    try {
+      const r = await api.post<{ ok: true; email?: string; pending: EmailState['pending'] }>('/api/user/email', { email, ...(hasPassword ? { currentPassword: password } : {}) })
+      onDone({ pending: r.pending })
+    } catch (err) {
+      setError(errText(err, 'Couldn’t change it. Try again.'))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent size="sm">
+        <form onSubmit={submit} className="st-dialog-form">
+          <DialogTitle>Change email</DialogTitle>
+          <DialogDescription>
+            {emailOn ? 'We send a link to the new address; your email changes when you open it, and the old address is told.' : 'Your email changes at once.'}
+          </DialogDescription>
+          <TextField label="New email" type="email" autoComplete="email" value={email} onValueChange={setEmail} trimPaste required />
+          {hasPassword && <TextField label="Current password" type="password" autoComplete="current-password" value={password} onValueChange={setPassword} required />}
+          {error && (
+            <p className="st-error" role="alert">
+              {error}
+            </p>
+          )}
+          <DialogFooter>
+            <Button type="button" variant="ghost" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button type="submit" loading={busy} disabled={!email.trim() || (hasPassword && !password)}>
+              {emailOn ? 'Send link' : 'Change email'}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** "Show points and level" (04 §4.0): the quiet points line on your own Profile. */
+function PointsRow() {
+  const { settings, save } = useSettings()
+  const state = useSaveState()
+  if (!settings) return null
+  return (
+    <div id="points" className="st-row st-row-block">
+      <SwitchField
+        label="Show points and level"
+        description="The one line with your points and level on your own Profile. Only you see it."
+        checked={settings.showPoints !== '0'}
+        onCheckedChange={(v) => void state.run(() => save({ showPoints: v ? '1' : '0' }))}
+      />
+      <SavedLine state={state.state} />
+    </div>
   )
 }
 

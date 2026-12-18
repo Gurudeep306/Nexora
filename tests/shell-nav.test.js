@@ -85,6 +85,7 @@ test('the places light the right area', async () => {
     ['/profile/asha', '', 'progress'],
     ['/profile', '', 'progress'],
     ['/achievements', '', 'progress'],
+    ['/milestones', '', 'progress'],
     ['/analytics', '', 'progress'],
     ['/live', '', 'live'],
     ['/live/abc-def', '', null],
@@ -152,6 +153,7 @@ test('crumbs: examples, page crumbs, and titles', async () => {
   assert.deepEqual(labels(crumbs('/social', '?tab=feed')), ['Community', 'Feed']);
   assert.deepEqual(labels(crumbs('/social', '?tab=rooms')), ['Community', 'Rooms']);
   assert.deepEqual(labels(crumbs('/theme')), ['Settings', 'Appearance']);
+  assert.deepEqual(labels(crumbs('/milestones')), ['Progress', 'Milestones']);
   assert.deepEqual(labels(crumbs('/nowhere')), ['Page not found']);
   // A page names itself.
   assert.deepEqual(labels(mergeCrumbs(crumbs('/courses/os'), [{ label: 'Operating systems' }])), ['Courses', 'Operating systems']);
