@@ -51,6 +51,15 @@ void loadCodeFont(document.documentElement.dataset.codeFont ?? '')
 
 initFaviconFx()
 
+// The page-change animation (React's <ViewTransition> in the Ink shell) gives up
+// when a heavy page takes longer than the browser allows to draw; the page still
+// opens, only the fade is skipped. The browser reports that as an unhandled
+// error: it is not one, so it is not shown or reported.
+window.addEventListener('unhandledrejection', (e) => {
+  const r = e.reason
+  if (r instanceof DOMException && (r.name === 'TimeoutError' || r.name === 'AbortError' || r.name === 'InvalidStateError') && /transition/i.test(r.message)) e.preventDefault()
+})
+
 // The chosen theme tone and box material for each mode (Appearance).
 applyTone()
 applyMaterial()
