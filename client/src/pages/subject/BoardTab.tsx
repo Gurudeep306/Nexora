@@ -26,7 +26,7 @@ export function BoardTab({ subject }: { subject: string }) {
       </ol>
     )
   if (error && !data) return <ErrorRow message="Couldn't load the leaderboard." onRetry={refetch} />
-  if (!data?.rows.length) return <Empty title="No one ranked yet" description="Master a skill in this subject to appear here." />
+  if (!data?.rows.length) return <Empty title="No one ranked yet" description="Finish a lesson in this subject to appear here." />
   const meOff = data.me && !data.rows.some((r) => r.username === data.me!.username) ? data.me : null
   return (
     <div className="sj-board">

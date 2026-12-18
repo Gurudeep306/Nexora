@@ -68,7 +68,6 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
   const nexusId = NEXUS_OF[subject.id] ?? subject.id
   const structure = useNexusStructure()
   const cluster = structure?.clusters.find((c) => c.id === nexusId) ?? null
-  const skill = useMemo(() => cluster?.nodes.find((n) => n.ls?.includes(lesson.id)) ?? null, [cluster, lesson.id])
   const homeHref = cluster ? `/courses/${nexusId}` : NOTES_ROUTES.subject(subject.id)
   const prose = useRef<HTMLDivElement>(null)
   const { hash } = useLocation()
@@ -161,7 +160,6 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
         focus={focus.on}
         onFocus={focus.toggle}
         onCopy={copyLink}
-        skillHref={cluster ? (skill ? `/courses/${nexusId}/skill/${skill.id}?card=1` : `/courses/${nexusId}?view=contents`) : null}
         practiseHref={`/gate/practice?subject=${encodeURIComponent(subject.id)}`}
       />
     </div>
@@ -279,7 +277,7 @@ function LessonTimeLeft({ read, words, figures, checks, place }: { read: ReadSto
   return <TimeLeft facts={{ minutes: share >= 0.99 ? 0 : minutes, share, place: place ? { kind: 'section', ...place } : undefined }} />
 }
 
-function MoreMenu({ focus, onFocus, onCopy, skillHref, practiseHref }: { focus: boolean; onFocus: () => void; onCopy: () => void; skillHref: string | null; practiseHref: string }) {
+function MoreMenu({ focus, onFocus, onCopy, practiseHref }: { focus: boolean; onFocus: () => void; onCopy: () => void; practiseHref: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
@@ -291,7 +289,6 @@ function MoreMenu({ focus, onFocus, onCopy, skillHref, practiseHref }: { focus: 
         <DropdownMenuItem onClick={onCopy}>Copy link to this section</DropdownMenuItem>
         <DropdownMenuItem onClick={() => window.print()}>Print</DropdownMenuItem>
         <DropdownMenuSeparator />
-        {skillHref && <DropdownMenuItem render={<Link to={skillHref} />}>Open the skill this teaches</DropdownMenuItem>}
         <DropdownMenuItem render={<Link to={practiseHref} />}>Practise this subject</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

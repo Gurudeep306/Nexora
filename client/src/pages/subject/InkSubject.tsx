@@ -106,8 +106,8 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   }, [nodes])
 
   const go = (t: SubjectTab) => navigate({ search: tabSearch(t, location.search, offered) }, { replace: true })
-  useVoiceAction({ id: 'subject.lessons', title: 'Open the lessons', group: 'Subject', say: { en: ['open the lessons', 'show the lessons'], hi: ['लेसन खोलो'] }, risk: 'safe', run: () => go('lessons') })
-  useVoiceAction({ id: 'subject.skills', title: 'Open the skills', group: 'Subject', say: { en: ['open the skills', 'show the skills'], hi: ['स्किल्स खोलो'] }, risk: 'safe', run: () => go('skills') })
+  // One Lessons tab (the old "skills" words still open it).
+  useVoiceAction({ id: 'subject.lessons', title: 'Open the lessons', group: 'Subject', say: { en: ['open the lessons', 'show the lessons', 'open the skills', 'show the skills'], hi: ['लेसन खोलो', 'स्किल्स खोलो'] }, risk: 'safe', run: () => go(offered.lessons ? 'lessons' : 'skills') })
 
   useAgentPageContext({
     label: name || 'Subject',
@@ -153,22 +153,20 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
     <ReadingLine
       done={skills.mastered}
       total={skills.total}
-      unit="skills"
+      unit="lessons"
       next={skills.next?.name}
       to={skills.next ? subjectHref(subjRef, skills.next.id) : undefined}
       signedOut={!data.signedIn}
     />
   )
 
-  // The rail beside the chapters (GATE weight, skills); drawn under the progress card below 1024px.
+  // The rail beside the chapters (GATE weight); drawn under the progress card below 1024px.
   const rail =
     tab === 'lessons' && hasBook ? (
       <SubjectRail
         signedIn={data.signedIn}
         pyq={cluster?.gate?.pyq ?? null}
         exam={cluster?.gate?.syllabus === 'gate-da' ? 'DA' : 'CSE'}
-        skills={skills}
-        skillsTo={tabSearch('skills', location.search, offered) || location.pathname}
       />
     ) : undefined
 

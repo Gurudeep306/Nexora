@@ -51,7 +51,7 @@ export default function GateLessonsInk() {
 
   const Row = ({ r }: { r: (typeof rows)[number] }) => {
     const isOpen = open.has(r.s.id)
-    const unit = r.s.written ? `${r.finished} / ${r.total}` : `${r.finished} / ${r.total} skills`
+    const unit = r.s.written ? `${r.finished} / ${r.total}` : `${r.finished} / ${r.total} lessons`
     return (
       <Fragment>
         <tr className="lsi-subject" aria-level={1} aria-expanded={isOpen}>

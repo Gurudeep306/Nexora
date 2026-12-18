@@ -7,7 +7,10 @@
 // ───────────── Tabs (D0) ─────────────
 
 export type SubjectTab = 'lessons' | 'map' | 'questions' | 'skills' | 'plan' | 'leaderboard'
-export const SUBJECT_TABS: readonly SubjectTab[] = ['lessons', 'map', 'questions', 'skills', 'plan', 'leaderboard']
+/* One ladder (owner, 2026-12-18): subject → chapter → lesson → questions. A subject shows one Lessons tab:
+   its written lessons, or, while they are being written, its topic pages (the old "skills", tab id kept as
+   'skills' so saved addresses still work). The word "skill" is not shown to learners. */
+export const SUBJECT_TABS: readonly SubjectTab[] = ['lessons', 'skills', 'map', 'questions', 'plan', 'leaderboard']
 
 /** Old view names that still open their tab (D0 step 4): contents → skills; board and ranks → leaderboard. */
 const ALIASES: Record<string, SubjectTab> = { contents: 'skills', board: 'leaderboard', ranks: 'leaderboard' }
@@ -21,7 +24,7 @@ export interface TabsOffered {
 
 /** The tabs a subject shows: Lessons only with written lessons, Map only with a chapter web, Questions only with a question bank. */
 export function tabsFor(o: TabsOffered): SubjectTab[] {
-  return SUBJECT_TABS.filter((t) => (t === 'lessons' ? o.lessons : t === 'questions' ? o.questions : t === 'map' ? !!o.map : true))
+  return SUBJECT_TABS.filter((t) => (t === 'lessons' ? o.lessons : t === 'skills' ? !o.lessons : t === 'questions' ? o.questions : t === 'map' ? !!o.map : true))
 }
 
 /**
@@ -33,7 +36,9 @@ export function tabFrom(view: string | null | undefined, offered: TabsOffered, r
   const list = tabsFor(offered)
   const pick = (v: string | null | undefined): SubjectTab | null => {
     if (!v) return null
-    const t = v === 'tree' ? (offered.lessons ? 'lessons' : 'skills') : (ALIASES[v] ?? v)
+    const raw = ALIASES[v] ?? v
+    // Lessons and the topic list are the same tab under one name: either address opens whichever this subject has.
+    const t = v === 'tree' || raw === 'lessons' || raw === 'skills' ? (offered.lessons ? 'lessons' : 'skills') : raw
     return (list as string[]).includes(t) ? (t as SubjectTab) : null
   }
   return pick(view) ?? pick(remembered) ?? list[0]
@@ -52,7 +57,7 @@ export const TAB_LABEL: Record<SubjectTab, string> = {
   lessons: 'Lessons',
   map: 'Map',
   questions: 'Questions',
-  skills: 'Skills',
+  skills: 'Lessons',
   plan: 'Plan',
   leaderboard: 'Leaderboard',
 }
@@ -128,7 +133,7 @@ export function levelOf(s: { progress: number; completed: boolean }): { word: Le
 
 /** "18 of 24 skills are on the GATE syllabus" (D3). */
 export function gateLine(onGate: number, all: number): string {
-  return `${onGate} of ${all} skill${all === 1 ? ' is' : 's are'} on the GATE syllabus`
+  return `${onGate} of ${all} lesson${all === 1 ? ' is' : 's are'} on the GATE syllabus`
 }
 
 /**
@@ -139,7 +144,7 @@ export function movesLine(o: { dsa: boolean; target: number; solved: number; les
   if (o.completed) return null
   if (o.dsa) {
     const left = Math.max(0, o.target - o.solved)
-    return left > 0 ? `What moves it: solve ${left} more problem${left === 1 ? '' : 's'} in this skill.` : null
+    return left > 0 ? `What moves it: solve ${left} more problem${left === 1 ? '' : 's'} in this lesson.` : null
   }
   return o.lessonsLeft > 0 ? `What moves it: finish ${o.lessonsLeft} lesson${o.lessonsLeft === 1 ? '' : 's'} that teach${o.lessonsLeft === 1 ? 'es' : ''} it.` : null
 }

@@ -1,5 +1,6 @@
 /*
-  D3 Skills tab under Nexora Ink: a table of the subject's skills with honest
+  The Lessons tab of a subject whose lessons are still being written (the old D3 Skills tab; one ladder,
+  owner 2026-12-18): a table of the subject's topic pages with honest
   levels in words (Khan's Attempted · Familiar · Proficient · Mastered) and a
   four-segment ink meter. GATE syllabus · Complete course is a segmented
   control (?scope=gate); sort by order or by level. No rings, dials or zone
@@ -53,13 +54,13 @@ export function SkillsTab({
     <div className="sj-skills">
       <div className="sj-toolbar">
         {gate && <Segmented<Scope> label="Which course" value={scope} onValueChange={setScope} options={[{ value: 'gate', label: 'GATE syllabus' }, { value: 'all', label: 'Complete course' }]} />}
-        <Segmented<Sort> label="Sort skills" size="sm" value={sort} onValueChange={setSort} options={[{ value: 'order', label: 'In order' }, { value: 'level', label: 'By level' }]} />
+        <Segmented<Sort> label="Sort lessons" size="sm" value={sort} onValueChange={setSort} options={[{ value: 'order', label: 'In order' }, { value: 'level', label: 'By level' }]} />
       </div>
       {gate && <p className="sj-note t-num">{gateLine(gate.size, nodes.length)}</p>}
       <Table className="sj-table">
         <TableHeader>
           <TableRow>
-            <TableHead>Skill</TableHead>
+            <TableHead>Lesson</TableHead>
             <TableHead>Level</TableHead>
             <TableHead className="sj-hide-phone">Chapter</TableHead>
             <TableHead className="sj-hide-phone">Next</TableHead>

@@ -45,8 +45,8 @@ export function PlanTab({
     return studyPlan(planNodes, minutes, weight, new Date(`${today}T00:00:00Z`), PER_DAY, examDate ? new Date(`${examDate}T00:00:00Z`) : null)
   }, [nodes, insights, examDate, today])
 
-  if (!nodes.length) return <Empty title="No skills to plan" description="This subject has no skills yet." />
-  if (!plan.days.length) return <Empty kind="cleared" title="Everything planned is done" description="Every skill in this subject is mastered." />
+  if (!nodes.length) return <Empty title="No lessons to plan" description="This subject has no lessons yet." />
+  if (!plan.days.length) return <Empty kind="cleared" title="Everything planned is done" description="Every lesson in this subject is done." />
 
   const exportIcs = () => {
     const events = plan.days.map((d) => ({
