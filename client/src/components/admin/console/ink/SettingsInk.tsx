@@ -236,7 +236,7 @@ function GeneralTab({ data, refetch }: { data: Site; refetch: () => void }) {
       <Part id="set-ink-h" title="Nexora Ink" line="The new look, built in steps. Staff: only staff see it (open any page with ?ink=0 to compare). On: everyone sees it.">
         <Segmented<Ink>
           label="Nexora Ink"
-          value={(s.ui_ink ?? 'off') as Ink}
+          value={(s.ui_ink ?? 'on') as Ink}
           options={[
             { value: 'off', label: 'Off' },
             { value: 'staff', label: 'Staff' },

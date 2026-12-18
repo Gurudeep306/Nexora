@@ -74,7 +74,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       const next = await api.get<SiteStatus>('/api/site/status')
       setStatus(next)
       // The Nexora Ink switch: cached for the next first paint and applied now (lib/ink.ts).
-      syncInk(isInkMode(next.ink) ? next.ink : 'off', !!next.me?.isStaff)
+      syncInk(isInkMode(next.ink) ? next.ink : 'on', !!next.me?.isStaff)
       if (next.banned) setBan(next.banned)
     } catch {
       /* offline / server down — keep what we have */

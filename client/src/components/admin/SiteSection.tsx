@@ -270,7 +270,7 @@ export function SiteSettingsPanel() {
       >
         <div role="radiogroup" aria-label="Nexora Ink" className="grid grid-cols-3 gap-2">
           {INK_CHOICES.map((c) => {
-            const current = (s.ui_ink ?? 'off') === c.id
+            const current = (s.ui_ink ?? 'on') === c.id
             return (
               <button
                 key={c.id}
