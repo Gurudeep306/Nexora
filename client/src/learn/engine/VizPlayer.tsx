@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import { Play, Shuffle } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import { parsed } from './code'
 import { CodeLines, FramePlayer } from './FramePlayer'
 import { LANGS, type Algorithm, type Frame, type Inputs, type Lang } from './types'
@@ -76,6 +77,7 @@ export function VizPlayer({
   const [draft, setDraft] = useState<Record<string, string>>(defaults)
   const [applied, setApplied] = useState<Record<string, string>>(defaults)
   const [lang, setLangState] = useState<Lang>(readLang)
+  const ink = useInk()
 
   const parsedInputs = useMemo(() => parseInputs(algo, applied).inputs ?? null, [algo, applied])
   const { frames, error } = useMemo((): { frames: Frame[]; error?: string } => {
@@ -108,19 +110,20 @@ export function VizPlayer({
     >
       {algo.inputs.map((f) => (
         <label key={f.name} className={cn('flex min-w-0 flex-col gap-1', f.type === 'array' && 'flex-1 basis-48')}>
-          <span className="text-[12px] font-medium text-text-muted">{f.label}</span>
+          <span className={ink ? 'vzi-field-label' : 'text-[12px] font-medium text-text-muted'}>{f.label}</span>
           <input
             value={draft[f.name] ?? ''}
             onChange={(e) => setDraft((d) => ({ ...d, [f.name]: e.target.value }))}
             title={f.hint}
             spellCheck={false}
             inputMode={f.type === 'string' ? 'text' : 'numeric'}
-            className={cn('viz-input input-base !py-1.5 !text-[13px] font-mono', f.type === 'array' ? 'w-full' : 'w-20')}
+            className={cn(ink ? 'vzi-input' : 'viz-input input-base !py-1.5 !text-[13px] font-mono', f.type === 'array' ? 'w-full' : 'w-20')}
           />
         </label>
       ))}
       <div className="flex gap-2">
-        <button type="submit" className="btn-primary inline-flex items-center gap-1.5 !px-3.5 !py-1.5 !text-[12.5px]">
+        {/* Ink: Run is a secondary button; the lesson keeps its one primary (03-learn §G2). */}
+        <button type="submit" className={ink ? 'vzi-btn' : 'btn-primary inline-flex items-center gap-1.5 !px-3.5 !py-1.5 !text-[12.5px]'}>
           <Play className="size-3.5" /> Run
         </button>
         {algo.random && (
@@ -131,7 +134,7 @@ export function VizPlayer({
               setDraft(r)
               setApplied(r)
             }}
-            className="btn-secondary inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-[12.5px]"
+            className={ink ? 'vzi-btn vzi-btn-quiet' : 'btn-secondary inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-[12.5px]'}
             title="Random input"
           >
             <Shuffle className="size-3.5" /> Random
@@ -148,10 +151,11 @@ export function VizPlayer({
           key={l.id}
           type="button"
           onClick={() => setLang(l.id)}
-          className={cn('relative shrink-0 cursor-pointer rounded-md px-2.5 py-1 text-[11.5px] font-medium transition-colors hover:!scale-100', codeLang === l.id ? 'text-text-primary' : 'text-text-muted hover:text-text-primary')}
+          aria-pressed={codeLang === l.id}
+          className={ink ? 'vzi-tab' : cn('relative shrink-0 cursor-pointer rounded-md px-2.5 py-1 text-[11.5px] font-medium transition-colors hover:!scale-100', codeLang === l.id ? 'text-text-primary' : 'text-text-muted hover:text-text-primary')}
         >
-          {codeLang === l.id && <motion.span layoutId={`lt-${algo.id}`} className="viz-tab-on absolute inset-0 rounded-md" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
-          <span className="relative">{l.label}</span>
+          {!ink && codeLang === l.id && <motion.span layoutId={`lt-${algo.id}`} className="viz-tab-on absolute inset-0 rounded-md" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+          <span className={ink ? undefined : 'relative'}>{l.label}</span>
         </button>
       ))}
     </div>

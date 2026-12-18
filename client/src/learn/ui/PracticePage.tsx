@@ -9,6 +9,14 @@ import { KIND_LABEL, type Question, type QuestionKind } from '../questions/types
 import { QuestionCard } from './QuestionCard'
 import { useTopic } from './useTopic'
 import { topicBase } from '../content/courses'
+import { useInk } from '@/lib/ink'
+import { PageHeader as InkPageHeader } from '@/components/page/PageHeader'
+import { ErrorRow } from '@/components/page/ErrorRow'
+import { PageSkeleton } from '@/components/page/Skeletons'
+import { Empty } from '@/components/page/Empty'
+import { Segmented } from '@/components/sc/segmented'
+import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import './learn-ink.css'
 
 type Status = 'all' | 'todo' | 'done'
 
@@ -33,6 +41,7 @@ export default function PracticePage() {
   const [diff, setDiff] = useState<Question['difficulty'] | 'all'>('all')
   const [page, setPage] = useState<string>('all')
   const [status, setStatus] = useState<Status>('all')
+  const ink = useInk()
   useAgentPageContext({
     learnTopic: `${topic?.title ?? topicId ?? 'Topic'} · question bank`,
     filters: [kind !== 'all' && `kind ${kind}`, diff !== 'all' && `difficulty ${diff}`, page !== 'all' && `page ${page}`, status !== 'all' && status].filter(Boolean).join(', ') || undefined,
@@ -53,12 +62,82 @@ export default function PracticePage() {
   )
 
   if (!entry?.load) return <Navigate to="/courses" replace />
-  if (error) return <ErrorState message={error} />
-  if (!topic) return <LoadingBlock rows={8} />
+  if (error) return ink ? <ErrorRow message={`Couldn't open this question bank: ${error}`} onRetry={() => window.location.reload()} className="lbi-page" /> : <ErrorState message={error} />
+  if (!topic) return ink ? <PageSkeleton rows={8} className="lbi-page" /> : <LoadingBlock rows={8} />
 
   const kinds = [...new Set(topic.questions.map((q) => q.kind))]
   const total = topic.questions.length
   const done = topic.questions.filter(doneOf).length
+
+  // Nexora Ink: the page header (title, one fact; the breadcrumb goes back), one filter row
+  // from the kit, then the questions. Filters stay in the page; the list is the content.
+  if (ink)
+    return (
+      <div className="lbi-page lbi-bank">
+        <InkPageHeader title={`${topic.title}: question bank`} fact={`${total} questions · ${done} done`} />
+        <div className="lbi-filters" role="group" aria-label="Filter the questions">
+          <Segmented
+            size="sm"
+            label="Type"
+            value={kind}
+            onValueChange={setKind}
+            options={[{ value: 'all' as const, label: 'All types' }, ...kinds.map((k) => ({ value: k, label: KIND_LABEL[k] }))]}
+          />
+          <Segmented
+            size="sm"
+            label="Level"
+            value={diff}
+            onValueChange={setDiff}
+            options={[
+              { value: 'all', label: 'All levels' },
+              { value: 'easy', label: 'Easy' },
+              { value: 'medium', label: 'Medium' },
+              { value: 'hard', label: 'Hard' },
+            ]}
+          />
+          <Segmented
+            size="sm"
+            label="Status"
+            value={status}
+            onValueChange={setStatus}
+            options={[
+              { value: 'all', label: 'All' },
+              { value: 'todo', label: 'To do' },
+              { value: 'done', label: 'Done' },
+            ]}
+          />
+          <NativeSelect size="sm" value={page} onChange={(e) => setPage(e.target.value)} aria-label="Show questions from" className="lbi-page-pick">
+            <NativeSelectOption value="all">All pages</NativeSelectOption>
+            {topic.pages.map((p) => (
+              <NativeSelectOption key={p.id} value={p.id}>
+                {p.title}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+          <span className="lbi-num lbi-shown" aria-live="polite">
+            {list.length} shown
+          </span>
+        </div>
+        {list.length ? (
+          <div className="lbi-list">
+            {list.map((q, i) => (
+              <QuestionCard key={q.id} q={q} index={i + 1} titleAs="h2" />
+            ))}
+          </div>
+        ) : (
+          <Empty
+            kind="no-results"
+            title="No questions match these filters"
+            onClear={() => {
+              setKind('all')
+              setDiff('all')
+              setPage('all')
+              setStatus('all')
+            }}
+          />
+        )}
+      </div>
+    )
 
   return (
     <div className="mx-auto max-w-[900px]">

@@ -4,6 +4,8 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight, History, Maximize2, Minimize2, Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
+import './player-ink.css'
 import { tokenize } from './code'
 import type { Frame, Lang, Role, Structure } from './types'
 import { CallsView, OutputView, VarsView } from './views/Side'
@@ -24,6 +26,11 @@ import { ALIASES } from '@/voice/scene/resolve'
  * the legend, the code with its current line, the variables / call stack /
  * output beside it, play / pause / step / scrub / speed, the step log, marks
  * on the timeline, keyboard keys and full screen.
+ *
+ * Under Nexora Ink the same player takes the figure grammar (03-learn §G2):
+ * the drawing on the page with no card, a hairline, the title as a caption,
+ * quiet controls and the step sentence (vzi-* classes, player-ink.css). The
+ * old look keeps its classes.
  */
 
 
@@ -104,6 +111,7 @@ export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code' }: { lin
 /** The steps so far as a readable log; click one to jump there. */
 function TraceLog({ frames, idx, onPick }: { frames: Frame[]; idx: number; onPick: (i: number) => void }) {
   const box = useRef<HTMLOListElement>(null)
+  const ink = useInk()
   useEffect(() => {
     const el = box.current?.querySelector<HTMLElement>(`[data-i="${idx}"]`)
     if (el && box.current) box.current.scrollTo({ top: el.offsetTop - box.current.clientHeight + el.clientHeight + 8, behavior: 'smooth' })
@@ -115,9 +123,10 @@ function TraceLog({ frames, idx, onPick }: { frames: Frame[]; idx: number; onPic
           <button
             type="button"
             onClick={() => onPick(i)}
-            className={cn('flex w-full cursor-pointer gap-2 rounded-lg px-2 py-1 text-left text-[12px] leading-snug hover:!scale-100', i === idx ? 'bg-accent-brand/12 text-text-primary' : 'text-text-secondary hover:bg-bg-surface-3')}
+            aria-current={i === idx ? 'step' : undefined}
+            className={ink ? 'vzi-log-item' : cn('flex w-full cursor-pointer gap-2 rounded-lg px-2 py-1 text-left text-[12px] leading-snug hover:!scale-100', i === idx ? 'bg-accent-brand/12 text-text-primary' : 'text-text-secondary hover:bg-bg-surface-3')}
           >
-            <span className="w-6 shrink-0 text-right font-mono text-[10.5px] text-text-muted">{i + 1}</span>
+            <span className={ink ? 'vzi-log-no' : 'w-6 shrink-0 text-right font-mono text-[10.5px] text-text-muted'}>{i + 1}</span>
             <span>{f.note}</span>
           </button>
         </li>
@@ -199,6 +208,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
   const [speed, setSpeed] = useVizSpeed()
   const [focus, setFocus] = useState(false)
   const [log, setLog] = useState(false)
+  const ink = useInk()
   // The stage plays each change in beats; autoplay waits until it settles.
   const [settledAt, setSettledAt] = useState(-1)
   const motionFrames = useMemo(() => traceFrames(frames), [frames])
@@ -401,19 +411,22 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
-      className={cn('viz-player card overflow-hidden p-0 outline-none', focus && 'viz-focus', className)}
+      className={cn(ink ? 'viz-player vzi outline-none' : 'viz-player card overflow-hidden p-0 outline-none', focus && 'viz-focus', className)}
       data-voice-hit={voiceHit % 2 ? 'a' : voiceHit ? 'b' : undefined}
       aria-label={`Animation: ${title}`}
     >
       <div className="viz-head border-b border-border px-4 pt-3 pb-3">
         <div className="flex items-start gap-3">
-          <span className="viz-badge mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl">
-            <Sparkles className="size-4" />
-          </span>
+          {/* Ink: no icon tile and no eyebrow; the title reads as the figure's caption. */}
+          {!ink && (
+            <span className="viz-badge mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl">
+              <Sparkles className="size-4" />
+            </span>
+          )}
           <div className="min-w-0 flex-1">
-            <p className="mb-0 text-[12px] font-medium text-accent-brand">{kicker}</p>
-            <p className="mb-0 font-display text-[15.5px] leading-snug font-semibold text-text-primary">{title}</p>
-            {blurb && <div className="viz-blurb mt-0.5 mb-0 text-[12.5px] text-text-muted">{blurb}</div>}
+            {!ink && <p className="mb-0 text-[12px] font-medium text-accent-brand">{kicker}</p>}
+            <p className={ink ? 'vzi-title' : 'mb-0 font-display text-[15.5px] leading-snug font-semibold text-text-primary'}>{title}</p>
+            {blurb && <div className={ink ? 'viz-blurb vzi-blurb' : 'viz-blurb mt-0.5 mb-0 text-[12.5px] text-text-muted'}>{blurb}</div>}
           </div>
           <button type="button" onClick={() => setFocus((f) => !f)} className="viz-icon-btn" aria-label={focus ? 'Exit full screen' : 'Full screen'} title={focus ? 'Exit full screen (Esc)' : 'Full screen (F)'}>
             {focus ? <Minimize2 /> : <Maximize2 />}
@@ -431,7 +444,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
             ) : onStage.length ? (
               <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} />
             ) : frame ? (
-              <p className="text-center text-[13px] text-text-muted">Nothing made yet on this step.</p>
+              <p className={ink ? 'vzi-quiet' : 'text-center text-[13px] text-text-muted'}>Nothing made yet on this step.</p>
             ) : null}
           </div>
           {frame && (
@@ -440,7 +453,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
               <div className="flex gap-3">
                 <span className="viz-step-chip mt-0.5 shrink-0 font-mono">{at + 1}</span>
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.p key={at} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }} className="mb-0 min-h-[2.6em] flex-1 text-[14px] leading-relaxed text-text-primary">
+                  <motion.p key={at} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }} className={ink ? 'vzi-note-text' : 'mb-0 min-h-[2.6em] flex-1 text-[14px] leading-relaxed text-text-primary'}>
                     {frame.note}
                   </motion.p>
                 </AnimatePresence>
@@ -448,7 +461,7 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
               {roles.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 pl-10">
                   {roles.map((r) => (
-                    <span key={r} className="inline-flex items-center gap-1.5 text-[11px] text-text-muted">
+                    <span key={r} className={ink ? 'vzi-legend' : 'inline-flex items-center gap-1.5 text-[11px] text-text-muted'}>
                       <span className="nm-swatch" data-tone={ROLE_TONE[r]} /> {legend?.[r] ?? ROLE_LABEL[r]}
                     </span>
                   ))}
@@ -458,14 +471,14 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
           )}
           {waiting && frame && at < last && (
             <div className="viz-predict border-t border-border px-4 py-3" role="status">
-              <p className="mb-2 text-[13.5px] font-medium text-text-primary">What happens next? Say your guess — or tap to see.</p>
+              <p className={ink ? 'vzi-predict-q' : 'mb-2 text-[13.5px] font-medium text-text-primary'}>What happens next? Say your guess — or tap to see.</p>
               <div className="flex flex-wrap gap-2">
-                <button type="button" className="btn-primary !px-3 !py-1.5 !text-[12.5px]" onClick={reveal}>Show next step</button>
-                <button type="button" className="btn-secondary !px-3 !py-1.5 !text-[12.5px]" onClick={() => { setPredict(false); reveal() }}>Stop asking</button>
+                <button type="button" className={ink ? 'vzi-btn' : 'btn-primary !px-3 !py-1.5 !text-[12.5px]'} onClick={reveal}>Show next step</button>
+                <button type="button" className={ink ? 'vzi-btn vzi-btn-quiet' : 'btn-secondary !px-3 !py-1.5 !text-[12.5px]'} onClick={() => { setPredict(false); reveal() }}>Stop asking</button>
               </div>
             </div>
           )}
-          {footnote && <div className="viz-footnote border-t border-border px-4 py-2 text-[12px] text-text-muted">{footnote}</div>}
+          {footnote && <div className={ink ? 'viz-footnote vzi-foot' : 'viz-footnote border-t border-border px-4 py-2 text-[12px] text-text-muted'}>{footnote}</div>}
         </div>
 
         <div className="viz-side flex min-w-0 flex-col gap-3 p-3">
@@ -512,12 +525,12 @@ export function FramePlayer({ id, kicker = 'Visualizer', title, blurb, frames, e
             )}
             <input type="range" min={0} max={Math.max(0, last)} value={at} onChange={(e) => go(Number(e.target.value))} className="viz-scrub w-full" aria-label="Step" style={{ ['--pct' as string]: `${pct}%` }} />
           </div>
-          <span className="viz-count font-mono text-[11px] text-text-muted tabular-nums">
+          <span className={ink ? 'viz-count vzi-count' : 'viz-count font-mono text-[11px] text-text-muted tabular-nums'}>
             Step {frames.length ? at + 1 : 0} of {frames.length}
           </span>
           <div className="viz-tabs flex items-center gap-0.5 rounded-lg p-0.5" role="group" aria-label="Speed">
             {SPEEDS.map((s) => (
-              <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s} className={cn('cursor-pointer rounded-md px-1.5 py-0.5 font-mono text-[10.5px] hover:!scale-100', speed === s ? 'viz-tab-on text-text-primary' : 'text-text-muted hover:text-text-primary')}>
+              <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s} className={ink ? 'vzi-speed' : cn('cursor-pointer rounded-md px-1.5 py-0.5 font-mono text-[10.5px] hover:!scale-100', speed === s ? 'viz-tab-on text-text-primary' : 'text-text-muted hover:text-text-primary')}>
                 {s}×
               </button>
             ))}

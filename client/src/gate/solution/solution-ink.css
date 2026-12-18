@@ -12,8 +12,8 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-label { margin: 0 0 var(--s3); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-gap { margin-block-start: var(--s3); }
-:root[data-ui='ink'] :is(.rf-prose, body) .gsi-note { margin: var(--s4) 0 0; padding-block-start: var(--s3); box-shadow: inset 0 var(--hair-w) 0 var(--hair); color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] :is(.rf-prose, body) .gsi-caption { margin: var(--s3) 0 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-note { margin: var(--s4) 0 0; padding-block-start: var(--s3); box-shadow: inset 0 var(--hair-w) 0 var(--hair); color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-caption { margin: var(--s3) 0 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-strong { color: var(--text); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-given { margin-block-start: var(--s4); padding-inline-start: var(--s4); box-shadow: inset 2px 0 0 var(--hair); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-skel { border-radius: var(--r-sm); background-color: var(--surface-2); }
@@ -48,7 +48,7 @@
 /* The walkthrough: one block, the stage on --surface-2, steps as rows. */
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-walk { padding: var(--s5); border-radius: var(--r-sm); background-color: var(--surface-1); outline: none; }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-walk:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-:root[data-ui='ink'] :is(.rf-prose, body) .gsi-count { margin-block-end: var(--s3); color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] :is(.rf-prose, body) .gsi-count { margin-block-end: var(--s3); color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-stage { padding: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-static-fig { margin-block-end: var(--s5); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-step {
@@ -61,7 +61,7 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-step[aria-current='step'] { background-color: var(--surface-2); color: var(--text); box-shadow: inset 2px 0 0 var(--text); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-step-now { padding: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: inset 2px 0 0 var(--text); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-step-no {
-  inline-size: 1.75rem; flex-shrink: 0; color: var(--text-3);
+  inline-size: 1.75rem; flex-shrink: 0; color: var(--text-2);
   font: var(--w-label) var(--t-sm) / var(--lh-read) var(--font-ui); font-variant-numeric: tabular-nums;
 }
 :root[data-ui='ink'] :is(.rf-prose, body) .gsi-step-title { color: inherit; font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
