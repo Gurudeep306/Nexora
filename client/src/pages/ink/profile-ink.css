@@ -49,3 +49,9 @@
 :root[data-ui='ink'] .pfi-card-wait { background-color: var(--surface-2); }
 :root[data-ui='ink'] .pfi-card-svg { display: block; inline-size: 100%; block-size: auto; }
 :root[data-ui='ink'] .pfi-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-end: var(--s5); }
+/* Phones put the rail first; on Posts, Activity and Milestones the tab's own content leads and the Record follows. */
+@media (max-width: 1023.98px) {
+  :root[data-ui='ink'] .tpl-book-rail:has(.pfi-record[data-late]) { order: 1; }
+}
+:root[data-ui='ink'] .pfi-said { margin: 0 0 var(--s2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pfi-said-bad { color: var(--err); }

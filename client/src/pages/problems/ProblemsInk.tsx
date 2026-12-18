@@ -267,6 +267,7 @@ export default function ProblemsInk() {
     </span>
   ) : undefined
 
+  const emptyCatalogue = summary.data && summary.data.total === 0
   const header = (
     <PageHeader
       title="Problems"
@@ -276,14 +277,16 @@ export default function ProblemsInk() {
         { label: 'Sets', to: '/problems/sets' },
       ]}
       primary={
-        <Button variant="primary" onClick={() => void pick()} loading={picking} disabled={!total}>
-          Pick one for me
-        </Button>
+        // Nothing to pick from until a judge is switched on: no greyed-out button in its place.
+        emptyCatalogue ? undefined : (
+          <Button variant="primary" onClick={() => void pick()} loading={picking} disabled={!total}>
+            Pick one for me
+          </Button>
+        )
       }
     />
   )
 
-  const emptyCatalogue = summary.data && summary.data.total === 0
   if (emptyCatalogue) {
     return (
       <IndexTemplate header={header}>

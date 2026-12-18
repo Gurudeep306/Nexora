@@ -16,7 +16,7 @@ import { ChevronLeft } from '@/components/icon/lucide'
 import { InboxBell } from './inbox/InboxPanel'
 import { FocusTimer } from '@/components/layout/FocusTimer'
 import { openCommandPalette } from '@/components/layout/palette'
-import { useSmartBack } from '@/lib/backNav'
+import { shortPlace, useSmartBack } from '@/lib/backNav'
 import { useFocus } from '@/lib/focusTimer'
 import { usePageCrumbs } from './crumbsStore'
 
@@ -28,6 +28,10 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
   const timerOn = useFocus().phase !== 'idle'
   const deep = trail.length > 1
   const title = trail[trail.length - 1]?.label ?? 'NexoraGuru'
+  // The place's name shows only when it fits whole beside the title (about 11 letters at 360 px);
+  // otherwise the arrow alone, named by aria-label, so the title is never cut to one letter.
+  const place = shortPlace(back.label)
+  const showPlace = place.length + title.length <= 11
   const name = typeof user?.display_name === 'string' && user.display_name.trim() ? user.display_name : (user?.username ?? '')
 
   return (
@@ -35,7 +39,7 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
       {deep && back.target && (
         <button type="button" className="tb-back" onClick={back.go} aria-label={back.label}>
           <Icon icon={ChevronLeft} size={20} />
-          <span className="tb-back-label">{back.label.replace(/^Back to /, '')}</span>
+          {showPlace && <span className="tb-back-label">{place}</span>}
         </button>
       )}
       <span className="tb-phone-title">{title}</span>

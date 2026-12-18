@@ -31,7 +31,8 @@ function TopLine({ store, label }: { store: ReadStore; label: string }) {
   return (
     <div className="rf-line" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
       <span className="rf-line-ink" style={{ transform: `scaleX(${v})` }} />
-      <span className="rf-line-stop" style={{ insetInlineStart: `${v * 100}%` }} />
+      {/* The stop marks where the line ends; before any reading there is no line, so no lone dot. */}
+      {v > 0.005 && <span className="rf-line-stop" style={{ insetInlineStart: `${v * 100}%` }} />}
     </div>
   )
 }

@@ -27,7 +27,7 @@ import { useGateDaily, useGatePlan, useGateSummary, useQuestionsByIds, useReview
 import { generatePlan, type PlanTask } from '@/gate/insights/planner'
 import { usePlanInputs, readLocalPlan } from '@/gate/insights/planInputs'
 import { useSubjects } from '@/gate/insights/subjects'
-import { texToPlain } from '@/gate/texPlain'
+import { snippet } from '@/gate/insights/format'
 import { useApi } from '@/hooks/useApi'
 import './gate-home-ink.css'
 
@@ -143,7 +143,7 @@ function DailyCard() {
   const q = id ? qs.data?.[id] : undefined
   if (daily.error && !daily.data) return null
   // One plain line: TeX made plain, and the maths delimiters dropped.
-  const stem = q ? texToPlain(q.text).replace(/\$+/g, '').replace(/\s+/g, ' ').trim() : ''
+  const stem = q ? snippet(q.text, 180) : ''
   const yesterday = daily.data?.yesterday
   return (
     <section className="ghi-daily" aria-labelledby="ghi-daily-h">
@@ -157,7 +157,7 @@ function DailyCard() {
           </span>
         )}
       </h2>
-      {q ? <p className="ghi-daily-stem">{stem.length > 180 ? `${stem.slice(0, 177)}…` : stem}</p> : <p className="ghi-skel" aria-hidden="true" />}
+      {q ? <p className="ghi-daily-stem">{stem}</p> : <p className="ghi-skel" aria-hidden="true" />}
       <div className="ghi-daily-foot">
         {daily.data?.solvedToday ? <span className="ghi-quiet">Answered today.</span> : null}
         <Link to={GATE_ROUTES.daily} className="ghi-daily-go">
