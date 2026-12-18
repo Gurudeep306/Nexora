@@ -1,0 +1,86 @@
+/*
+  Admin → Live under Nexora Ink (docs/redesign/06 §F11; classes are liv- so
+  they never meet the older page's): link tabs, parts with a plain heading,
+  one comparison table, an ink bar chart with a solid --warn free line,
+  hairline rows, dots with words.
+*/
+:root[data-ui='ink'] .liv-ink { display: grid; gap: var(--s6); min-inline-size: 0; }
+:root[data-ui='ink'] .liv-tabs { margin-block-end: calc(var(--s2) * -1); }
+:root[data-ui='ink'] .liv-count { margin-inline-start: 6px; color: var(--text-3); font: var(--w-ui) var(--t-cap) / 1 var(--font-ui); }
+:root[data-ui='ink'] .liv-muted { margin: 0; color: var(--text-3); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .liv-skel { block-size: 200px; border-radius: var(--r-md); background-color: var(--surface-2); }
+
+:root[data-ui='ink'] .liv-part { display: grid; gap: var(--s3); min-inline-size: 0; justify-items: start; }
+:root[data-ui='ink'] .liv-part > * { max-inline-size: 100%; }
+:root[data-ui='ink'] .liv-part-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); inline-size: 100%; padding-block-end: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .liv-part-head > div { flex: 1 1 320px; min-inline-size: 0; }
+:root[data-ui='ink'] .liv-part-head h2 { margin: 0; color: var(--text); font: var(--w-h) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .liv-part-head p { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* The one note: a quiet filled strip, words first, the action after. */
+:root[data-ui='ink'] .liv-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); inline-size: 100%; padding: var(--s3) var(--s4); border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .liv-note p { flex: 1 1 300px; margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Stat strip. */
+:root[data-ui='ink'] .liv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: var(--s4); inline-size: 100%; margin: 0; }
+:root[data-ui='ink'] .liv-stats div { display: grid; gap: 2px; }
+:root[data-ui='ink'] .liv-stats dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .liv-stats dd { margin: 0; color: var(--text); font: var(--w-title) 28px / 1.15 var(--font-ui); }
+
+/* Tables: hairlines between rows only. */
+:root[data-ui='ink'] .liv-scroll { inline-size: 100%; overflow-x: auto; border-radius: var(--r-sm); }
+:root[data-ui='ink'] .liv-scroll:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] .liv-table { inline-size: 100%; border-collapse: collapse; color: var(--text); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .liv-table :is(th, td) { padding: var(--s2) var(--s3); border-block-end: 1px solid var(--hair); text-align: start; vertical-align: middle; }
+:root[data-ui='ink'] .liv-table thead :is(th, td) { color: var(--text-2); font-weight: var(--w-label); }
+:root[data-ui='ink'] .liv-table tbody th { font-weight: var(--w-label); }
+:root[data-ui='ink'] .liv-table tbody tr:last-child :is(th, td) { border-block-end: 0; }
+:root[data-ui='ink'] .liv-compare { min-inline-size: 620px; table-layout: fixed; }
+:root[data-ui='ink'] .liv-compare tbody th { inline-size: 150px; color: var(--text-2); }
+:root[data-ui='ink'] .liv-col-name { display: block; color: var(--text); }
+:root[data-ui='ink'] .liv-col-place { display: block; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .liv-rooms { min-inline-size: 760px; }
+:root[data-ui='ink'] .liv-rooms td:last-child { inline-size: 44px; text-align: end; }
+:root[data-ui='ink'] .liv-used { display: grid; gap: 6px; }
+:root[data-ui='ink'] .liv-meter { display: block; inline-size: 100%; max-inline-size: 160px; block-size: 6px; overflow: hidden; border-radius: var(--r-full); background-color: var(--surface-3); }
+:root[data-ui='ink'] .liv-meter span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--text); }
+:root[data-ui='ink'] .liv-meter span[data-high] { background-color: var(--warn); }
+:root[data-ui='ink'] .liv-foot { margin: 0; color: var(--text-3); font: var(--w-regular) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .liv-foot a, :root[data-ui='ink'] .liv-link { display: inline-flex; align-items: center; gap: 3px; color: var(--link); text-underline-offset: 3px; }
+
+:root[data-ui='ink'] .liv-chart { inline-size: 100%; block-size: 220px; }
+:root[data-ui='ink'] .liv-details { inline-size: 100%; }
+:root[data-ui='ink'] .liv-details summary { inline-size: fit-content; padding-block: var(--s1); color: var(--text-2); cursor: pointer; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .liv-details summary:hover { color: var(--text); }
+:root[data-ui='ink'] .liv-details summary:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); border-radius: var(--r-sm); }
+
+/* Rows, status dots. */
+:root[data-ui='ink'] .liv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 32px; align-items: center; gap: var(--s3); inline-size: 100%; min-block-size: 52px; padding-block: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .liv-row-main { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .liv-row-name { display: block; overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .liv-row-sub { display: block; overflow-wrap: anywhere; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .liv-empty-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); inline-size: 100%; }
+:root[data-ui='ink'] .liv-status { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .liv-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .liv-status[data-tone='ok'] .liv-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .liv-status[data-tone='warn'] .liv-dot { background-color: var(--warn); }
+:root[data-ui='ink'] .liv-status[data-tone='err'] .liv-dot { background-color: var(--err); }
+
+/* Rules. */
+:root[data-ui='ink'] .liv-order { display: flex; flex-wrap: wrap; gap: var(--s4); margin: 0; padding: 0; list-style: none; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .liv-order li { display: inline-flex; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .liv-mono { display: grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: var(--r-full); background-color: var(--surface-3); color: var(--text-2); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); }
+:root[data-ui='ink'] .liv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--s4); inline-size: 100%; }
+:root[data-ui='ink'] .liv-num { display: grid; gap: var(--s2); justify-items: start; min-inline-size: 0; }
+:root[data-ui='ink'] .liv-num > :first-child { inline-size: 100%; }
+:root[data-ui='ink'] .liv-switches { display: grid; gap: var(--s3); inline-size: 100%; max-inline-size: 640px; }
+:root[data-ui='ink'] .liv-form { display: grid; gap: var(--s3); }
+
+/* Test. */
+:root[data-ui='ink'] .liv-test-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .liv-steps { display: grid; gap: var(--s2); inline-size: 100%; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .liv-steps li { display: grid; gap: 2px; padding-block: var(--s1); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .liv-step-label { color: var(--text); }
+:root[data-ui='ink'] .liv-result { margin: 0; color: var(--err); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .liv-result[data-ok] { color: var(--ok); }
+:root[data-ui='ink'] :is(.liv-foot, .liv-link) svg { inline-size: 12px; block-size: 12px; }
