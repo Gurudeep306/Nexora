@@ -46,6 +46,7 @@ import { AiInk } from '@/components/admin/console/ink/AiInk'
 import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
 import { LiveInk } from '@/components/admin/console/ink/LiveInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
+import { SettingsInk } from '@/components/admin/console/ink/SettingsInk'
 import { VoiceInk } from '@/components/admin/console/ink/VoiceInk'
 import type { AdminMe } from '@/components/admin/types'
 
@@ -181,7 +182,8 @@ export default function AdminPage() {
       {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
       {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
       {current?.id === 'staff' && (ink ? <StaffInk /> : <StaffAccessSection />)}
-      {current?.id === 'site' && (
+      {current?.id === 'site' && ink && <SettingsInk />}
+      {current?.id === 'site' && !ink && (
         <div className="space-y-6">
           <SiteSettingsPanel />
           <EmailPanel />

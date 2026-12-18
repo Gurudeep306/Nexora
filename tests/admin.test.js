@@ -225,7 +225,11 @@ test('permission matrix: roles, rank and owner-only grants', async () => {
   const g = await call('PUT', `/api/admin/users/${BOB}/permissions`, c.owner, { grants: { 'site.settings': true } });
   assert.equal(g.status, 200, JSON.stringify(g.body));
   assert.ok(g.body.permissions.includes('site.settings'));
-  assert.equal((await call('GET', '/api/admin/site', c[BOB])).status, 200);
+  const site = await call('GET', '/api/admin/site', c[BOB])
+  assert.equal(site.status, 200);
+  // Settings → Integrations: what is set up elsewhere, as plain yes/no, never a key.
+  assert.deepEqual(Object.keys(site.body.integrations).sort(), ['github', 'google', 'push']);
+  for (const v of Object.values(site.body.integrations)) assert.equal(typeof v, 'boolean');
   // … and can take a default away.
   await call('PUT', `/api/admin/users/${BOB}/permissions`, c.owner, { grants: { 'audit.view': false } });
   assert.equal((await call('GET', '/api/admin/audit', c[BOB])).status, 403);
