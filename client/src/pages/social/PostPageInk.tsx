@@ -7,7 +7,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
-import { BackButton } from '@/components/ui'
 import { getShell } from '@/components/shell/shellStore'
 import { PostCard } from '@/components/social/feed/PostCard'
 import { ThreadInk, type ThreadHandle } from '@/components/social/feed/ThreadInk'
@@ -52,9 +51,6 @@ export default function PostPageInk() {
   return (
     <div className="fdi pti">
       <div className="fdi-col">
-        <div className="pti-back">
-          <BackButton />
-        </div>
         {error ? (
           <div className="pti-missing" role="status">
             <h1>This post was deleted or never existed.</h1>
