@@ -1,4 +1,5 @@
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, Suspense, lazy, useMemo, useState } from 'react'
+import { useInk } from '@/lib/ink'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, ChevronLeft, ChevronRight, RefreshCw, Search, X } from 'lucide-react'
 import {
@@ -25,7 +26,7 @@ import { fetchSubmissionHistory, parseSubmittedAt, type SubmissionRow } from '@/
 
 const PAGE_SIZE = 25
 
-export default function SubmissionsPage() {
+function ClassicSubmissionsPage() {
   const { data, loading, error, refetch } = useApi(() => fetchSubmissionHistory(), [])
   const [verdict, setVerdict] = useState('all')
   const [language, setLanguage] = useState('all')
@@ -316,4 +317,18 @@ export default function SubmissionsPage() {
       )}
     </div>
   )
+}
+
+const Ink = lazy(() => import('./submissions/SubmissionsInk'))
+
+/** Nexora Ink draws the list with filters, paging and the submission drawer (04 §2.4); members keep this one until the flip. */
+export default function SubmissionsPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <Ink />
+      </Suspense>
+    )
+  return <ClassicSubmissionsPage />
 }
