@@ -42,6 +42,7 @@ function InkInbox() {
       header={
         <PageHeader
           title="Inbox"
+          icon="inbox"
           fact={inbox.unread ? `${inbox.unread} unread` : 'All read'}
           secondary={
             !allRead && view !== 'cleared' ? (
