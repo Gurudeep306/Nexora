@@ -147,7 +147,7 @@
 :root[data-ui='ink'] .pm-stat-value { margin: 0; color: var(--text); font: var(--w-title) var(--t-num) / 1.1 var(--font-ui); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] .pm-stat-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-block-size: 24px; }
 :root[data-ui='ink'] .pm-stat-note { margin: 0; min-inline-size: 0; overflow: hidden; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); white-space: nowrap; text-overflow: ellipsis; }
-:root[data-ui='ink'] .pm-stat-meta { display: inline-flex; align-items: center; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .pm-stat-meta { display: inline-flex; flex: 1 1 auto; align-items: center; gap: var(--s2); min-inline-size: 0; max-inline-size: 100%; overflow: hidden; }
 :root[data-ui='ink'] .pm-delta { display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px; border-radius: var(--r-full); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] .pm-delta[data-dir='up'] { color: var(--ok); background-color: color-mix(in oklab, var(--ok) 14%, transparent); }
 :root[data-ui='ink'] .pm-delta[data-dir='down'] { color: var(--err); background-color: color-mix(in oklab, var(--err) 14%, transparent); }
