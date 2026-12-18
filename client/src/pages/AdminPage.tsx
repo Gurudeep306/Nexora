@@ -183,7 +183,7 @@ export default function AdminPage() {
       {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
       {current?.id === 'staff' && (ink ? <StaffInk /> : <StaffAccessSection />)}
       {current?.id === 'site' && ink && <SettingsInk />}
-      {current?.id === 'site' && !ink && (
+      {!ink && current?.id === 'site' && (
         <div className="space-y-6">
           <SiteSettingsPanel />
           <EmailPanel />
