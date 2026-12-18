@@ -182,16 +182,14 @@ export default function AdminPage() {
       {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
       {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
       {current?.id === 'staff' && (ink ? <StaffInk /> : <StaffAccessSection />)}
-      {current?.id === 'site' &&
-        (ink ? (
-          <SettingsInk />
-        ) : (
-          <div className="space-y-6">
-            <SiteSettingsPanel />
-            <EmailPanel />
-            <DefaultStylePanel />
-          </div>
-        ))}
+      {current?.id === 'site' && ink && <SettingsInk />}
+      {!ink && current?.id === 'site' && (
+        <div className="space-y-6">
+          <SiteSettingsPanel />
+          <EmailPanel />
+          <DefaultStylePanel />
+        </div>
+      )}
       {current?.id === 'sitemap' && (ink ? <SiteMapInk /> : <SiteMapSection />)}
       {current?.id === 'ai' && (ink ? <AiInk /> : <AiSection />)}
       {current?.id === 'voice' && (ink ? <VoiceInk /> : <VoiceSttSection />)}
