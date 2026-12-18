@@ -276,20 +276,20 @@ from a range, since test files run in parallel and a clash fails the run.
   (position, size, names, pins; `components/layout/dockStore.ts`, settings
   v5 moves an untouched old default to the short pin list). Build pages with
   the kit (`ed-*` classes, `data-ui` hooks, tokens, `components/sc`).
-- **Landing and sign-in** (owner's brief, 2026-12: simple, premium, true;
-  `pages/LandingPage.tsx` + `components/landing/home.css`, `pages/AuthPage.tsx`,
-  `pages/ResetPasswordPage.tsx` + `components/auth/AuthShell.tsx` and `auth.css`)
-  are built from Tailark's MIT marketing blocks (github.com/tailark/blocks:
-  "Dusk" hero, features, stats, FAQ, call to action and footer for the landing;
-  "Veil" login for sign-in), on the site's tokens and solid boxes with the box
-  material. One ink button (white on dark, black on light) per screen; Light
-  and Dark are the only choices; nothing follows the pointer. **Nothing moves
-  on the landing, sign-in or private-mode pages** (owner's call, 2026-12): the
-  hero and tour show still pictures of the real product in light and dark
-  (`client/public/landing/*.webp`, made by `node scripts/landing/capture.cjs`;
-  retake them when those screens change). Every
-  number and line must stay true (3,987 GATE questions from 54 papers,
-  1991–2026; 69 subject maps; 30+ judge languages): check before changing.
+- **Landing and sign-in** (`pages/landing/LandingInk.tsx`, `cards.tsx`,
+  `Backdrop.tsx`, `components/landing/ink/*.css`; `components/auth/ink/AuthFrame.tsx`
+  and `auth-ink.css`; the old look is `pages/LandingPage.tsx` and
+  `components/auth/AuthShell.tsx` until the flip). **Owner's pick, 2026-12-18:
+  Brilliant's style with rich motion** (research
+  `docs/redesign/polish/research/landing-signin.md`): warm paper, a floating pill
+  nav, a serif headline, a green pill button with a lip, a fan of live lesson
+  cards, tinted feature panels, and a living background (drifting light, sliding
+  dots, rising CS symbols). This lifts the one-colour and "nothing moves" rules
+  for these pages only; all motion is CSS, paused off screen, still under
+  reduced motion. Sign-in stays uncluttered: one white card, two resting
+  lesson cards on wide screens only. Every number and line must stay true
+  (3,987 GATE questions from 54 papers, 1991–2026; 66 subjects; 30+ judge
+  languages, all from `lib/siteCounts`): check before changing.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in
   `src/routes/auth.js` and `src/routes/admin.js`): a reset link carries a
   random token (only its hash is stored), works once, expires (30 minutes by
