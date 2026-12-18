@@ -124,18 +124,34 @@ from a range, since test files run in parallel and a clash fails the run.
 
 ## Design and UI conventions
 
-- **Nexora Ink is the site's look (flipped for everyone 2026-12-18, the
-  owner's yes; phase 13).** The site switch `ui_ink` (Admin → Site) is now
-  `on` by default; `src/authz/site-settings.js` `flipInkOnce` set it once at
-  the first boot after the flip, and Off stays the way back until the old
-  look is deleted (the rest of phase 13, in steps). Its plan is
+- **Nexora Ink is the site's only look (flipped 2026-12-18; the old look is
+  being deleted, phase 13b, the owner's call).** `useInk()` and `inkOn()`
+  always answer true and the first paint always sets `data-ui="ink"`; Admin
+  has no Off switch. When you touch a file with `useInk() ? New : Old`, keep
+  only New and delete the old component and its CSS (find what became
+  unreachable by following imports from `main.tsx`; a test or script may
+  still read a file, so check before deleting). Its plan is
   `docs/redesign/`: start with `README.md`; `00-decisions.md` is the ruling
   document and `07-build-order.md` the phases and the checklist every pull
   request passes; the owner's answers are in `OWNER-REVIEW.md`. Write every
-  new style under `:root[data-ui='ink']` and choose new pages with
-  `useInk()`. Don't build anything new for the old look; the rules below
-  describe it while it is still in the code, and where they disagree with
-  `00-decisions.md`, the Ink plan wins.
+  new style under `:root[data-ui='ink']`. The rules below about the Dock,
+  box materials, `FeatureFx`, the Field Journal kit and the old landing
+  files describe the old look still in the code; don't build on them.
+- **The premium polish (owner's brief, 2026-12-18: rich and premium, not
+  plain).** Plan, audit and the three lanes' prompts:
+  `docs/redesign/polish/PROMPTS.md`; research notes per page in
+  `docs/redesign/polish/research/` (deep research first, a note per page,
+  linked in the pull request). Build with the premium layer
+  (`styles/ink-premium.css`, shown at `/kit?section=premium`): every page has
+  an area colour (`components/ink/areas.ts`: Learn blue, GATE amber, Practice
+  jade, Community violet, Live ruby, Progress orange, Saved pink, Engineering
+  cyan; the shell writes `data-area` on the frame) read as `--area-tint`,
+  `--area-solid` and `--area-text`; cards are `.pm-card` in `.pm-grid`
+  (`data-cols`), and `components/ink/premium.tsx` gives `AreaTile`,
+  `StatCard` (number, change, plain-SVG sparkline) and `Section`. Every
+  area colour is contrast-tested in both modes (`tests/ink-premium.test.js`).
+  Never write a `[data-slot] + *` (or similar sibling) selector: it made
+  every Engineering lesson step lay out twice as slowly.
   The performance budget (`07-build-order.md` §4) is checked by
   `scripts/redesign/budget.mjs`: `npm run ink:budget` (first-load chunks
   against `scripts/redesign/budget-baseline.json`, in CI) and `npm run
