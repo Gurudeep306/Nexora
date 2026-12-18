@@ -2,7 +2,7 @@
   Labs, /engineering/labs (phase P30; PRESENTATION.md §5): the course's tools
   on their own. Each runs live: your own connection (the hub's panel), DNS
   looked up step by step from the root servers (P29), and the real shop the
-  lessons use, open in your own browser at /lab/checkout/. Tools still being
+  lessons use, open in your own browser at /lab/checkout/cart. Tools still being
   built are listed as coming, not hidden.
 */
 import { Link } from 'react-router-dom'
@@ -48,7 +48,7 @@ export default function LabsPage() {
             </Link>
           </li>
           <li>
-            <a href="/lab/checkout/" className="ep-row ep-row-link">
+            <a href="/lab/checkout/cart" className="ep-row ep-row-link">
               <span className="ep-state" aria-hidden="true">
                 <ShoppingCart className="size-4" />
               </span>
