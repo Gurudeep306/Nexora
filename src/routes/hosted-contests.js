@@ -580,14 +580,29 @@ function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
     const e = await C.entry(c.id, me());
     if (!host && !e) throw C.fail(403, "Join the contest first");
     const d = await data(c);
-    const rows = C.standings(c, d.items, d.entries, d.runs, d.responses);
+    // While frozen, others' late runs show as pending; the host sees everything.
+    const frozen = host ? null : C.freezeAt(c);
+    const rows = C.standings(c, d.items, d.entries, d.runs, d.responses, { freezeAt: frozen, self: me() });
     const visible = host || c.settings.standings === "live" || (c.settings.standings === "after" && C.phase(c) === "ended");
     const review = host || C.canReview(c, e);
     // Paper marks are hidden until people may review answers (they would give the key away).
     const strip = (r) => (review || r.username === me() ? r : { ...r, marks: r.marks - r.cells.filter((x) => !C.CODING.has(x.kind)).reduce((a, x) => a + x.marks, 0), cells: r.cells.map((x) => (C.CODING.has(x.kind) ? x : { idx: x.idx, kind: x.kind, attempted: x.attempted })) });
     const nm = await names(rows.map((r) => r.username));
     const out = (visible ? rows : rows.filter((r) => r.username === me())).map((r) => ({ ...strip(r), name: nm[r.username] || "" }));
-    res.json({ ok: true, visible, rows: out, items: d.items.map((i) => ({ idx: i.idx, kind: i.kind, marks: i.marks })), paperMarksHidden: !review });
+    const frozenAt = C.freezeAt(c);
+    res.json({
+      ok: true,
+      contest: summary(c),
+      host,
+      joined: !!e,
+      visible,
+      rows: out,
+      items: d.items.map((i) => ({ idx: i.idx, kind: i.kind, marks: i.marks })),
+      paperMarksHidden: !review,
+      // The freeze, for the banner: its minute from the start, and whether it hides anything from you.
+      frozen: frozenAt != null ? { at: frozenAt, minute: Math.floor((frozenAt - Date.parse(c.start_time)) / 60000), hidden: !host } : null,
+      scoring: { penaltyMins: c.settings.penaltyMins },
+    });
   }));
 
   async function hostData(req) {

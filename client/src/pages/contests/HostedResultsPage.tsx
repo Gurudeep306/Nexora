@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { Suspense, lazy, useMemo, useState } from 'react'
+import { useInk } from '@/lib/ink'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Download, RefreshCw } from 'lucide-react'
 import { BackButton, Button, EmptyState, ErrorState, LoadingBlock, SearchInput, Select, Tabs } from '@/components/ui'
@@ -44,7 +45,7 @@ type Person = {
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
 
-export default function HostedResultsPage() {
+function ClassicResults() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
@@ -402,4 +403,18 @@ function TimeTab({ data }: { data: Analysis }) {
       </div>
     </section>
   )
+}
+
+const Ink = lazy(() => import('./ResultsInk'))
+
+/** Nexora Ink draws standings for everyone who took part with DOMjudge-style cells (04 §2.5.4); members keep this one until the flip. */
+export default function HostedResultsPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <Ink />
+      </Suspense>
+    )
+  return <ClassicResults />
 }
