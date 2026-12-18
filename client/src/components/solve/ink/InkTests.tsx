@@ -119,9 +119,10 @@ function CaseRow({ label, active, result, onSelect }: { label: string; active: b
   const word = status === 'pass' ? 'passed' : status === 'fail' ? 'failed' : status === 'run' ? 'ran' : 'not run yet'
   return (
     <li>
-      <button type="button" className="svt-case" aria-current={active || undefined} onClick={onSelect} aria-label={`${label}, ${word}`}>
+      <button type="button" className="svt-case" aria-current={active || undefined} onClick={onSelect}>
         <StatusGlyph status={status} />
         <span className="svt-case-label">{label}</span>
+        <span className="sr-only">, {word}</span>
         {result?.timeMs != null && <span className="svt-case-ms">{Math.round(result.timeMs)} ms</span>}
       </button>
     </li>

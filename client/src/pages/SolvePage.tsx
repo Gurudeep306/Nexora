@@ -76,7 +76,7 @@ import { AiTestsPanel } from '@/components/solve/AiTestsPanel'
 import { AnalysisPanel } from '@/components/solve/AnalysisPanel'
 import { JourneyPanel } from '@/components/solve/journey/JourneyPanel'
 import { DryRunPanel } from '@/components/solve/dryrun/DryRunPanel'
-import { useInk } from '@/lib/ink'
+import { inkOn, useInk } from '@/lib/ink'
 import { sourceLabel } from '@/lib/sources'
 import { useRunHistory } from '@/components/solve/ink/runHistory'
 import type { CaseResult } from '@/components/solve/ink/InkTests'
@@ -518,14 +518,20 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
       const reaction = contestId ? null : resultFromVerdict(res.verdict, examplesOnly)
       if (reaction) teacherReact(reaction)
       if (learn && id) markLearn(codeKey(id), res.verdict === 'AC' ? 'solved' : 'attempted')
+      // Under Nexora Ink the verdict strip says it; no toast on top of it (04 §2.3.5).
+      const quiet = inkOn()
       if (res.verdict === 'AC') {
         celebrateFavicon()
-        if (examplesOnly) toast.success('Passed the examples', `${judgeOf(res.coverage!.judge)} full tests are not here${res.coverage!.pending ? ' yet' : ''}: see the Result tab.`)
+        if (quiet) {
+          /* the strip */
+        } else if (examplesOnly) toast.success('Passed the examples', `${judgeOf(res.coverage!.judge)} full tests are not here${res.coverage!.pending ? ' yet' : ''}: see the Result tab.`)
         else toast.success('Accepted!', xp ? `+${xp} XP awarded — nice solve.` : learn ? 'All tests pass — marked solved in your course.' : custom ? 'All workshop tests pass.' : 'Solved again — clean.')
         if (!custom) {
           void refresh()
           problemApi.refetch()
         }
+      } else if (quiet) {
+        if (part && part.passed > 0) void refresh()
       } else if (part && part.passed > 0) {
         toast.error(`Verdict: ${res.verdict}`, `${part.passed} of ${part.total} tests passed${xp ? ` · +${xp} XP for that` : ''}. Pass them all for the full ${part.ofXp} XP.`)
         void refresh()
@@ -1323,7 +1329,10 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
   if (ink && !arena) {
     // The latest Run or Submit, pinned over the console until closed.
     const latest = runHistory[0]
-    const verdict = running || submitting || !latest || closedVerdict === latest.id ? null : latest.words
+    const shownWords = running || submitting || !latest || closedVerdict === latest.id ? null : latest.words
+    // What the judge awarded, as one more fact (only what the server says: never a guess).
+    const xpGained = latest?.kind === 'submit' && judgeResult?.xp?.gainedXp ? judgeResult.xp.gainedXp : 0
+    const verdict = shownWords && xpGained ? { ...shownWords, facts: [...shownWords.facts, `+${xpGained} XP`], say: `${shownWords.say}, ${xpGained} XP` } : shownWords
     const acceptedForReal = !!judgeResult && judgeResult.verdict === 'AC' && !(judgeResult.coverage && !judgeResult.coverage.full) && latest?.kind === 'submit'
     // Per-case results for the Tests list: the judge's cases by label, then the last Run.
     const caseResults = new Map<number, CaseResult>()

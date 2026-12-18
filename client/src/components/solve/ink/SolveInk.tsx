@@ -17,7 +17,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useDefaultLayout, usePanelRef } from 'react-resizable-panels'
 import { Icon } from '@/components/icon/Icon'
-import { ChevronLeft, ChevronRight, LayoutPanelLeft, Maximize2, Minimize2, MoreHorizontal, Play, X } from '@/components/icon/lucide'
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, LayoutPanelLeft, Maximize2, Minimize2, MoreHorizontal, Play, X } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/sc/resizable'
 import { Segmented } from '@/components/sc/segmented'
@@ -149,7 +149,7 @@ export function SolveInk(p: SolveInkProps) {
 function Strip(p: SolveInkProps & { phone: boolean; preset: Preset; onPreset: (v: Preset) => void }) {
   return (
     <div className="sv-strip" role="toolbar" aria-label="Problem and code">
-      <BackButton />
+      {!p.phone && <BackButton />}
       <div className="sv-strip-title">
         <span className="sv-title" aria-hidden="true">
           {p.title}
@@ -375,7 +375,7 @@ function ConsolePane(p: SolveInkProps & { onZoom: (pane: InkPane) => void; zoome
           extra={
             !p.zoomed && (
               <Button variant="ghost" size="icon-xs" onClick={p.onFold} aria-label={p.folded ? 'Open the console' : 'Fold the console'} aria-expanded={!p.folded}>
-                <Icon icon={p.folded ? Maximize2 : Minimize2} size={16} aria-hidden="true" />
+                <Icon icon={p.folded ? ChevronUp : ChevronDown} size={16} aria-hidden="true" />
               </Button>
             )
           }
