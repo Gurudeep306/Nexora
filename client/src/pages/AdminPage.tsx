@@ -15,6 +15,7 @@ import { OverviewSection } from '@/components/admin/OverviewSection'
 import { UsersSection } from '@/components/admin/UsersSection'
 import { UserDrawer } from '@/components/admin/UserDrawer'
 import { AnnouncementsPanel, SiteSettingsPanel } from '@/components/admin/SiteSection'
+import { AnnouncementsInk } from '@/components/admin/console/ink/AnnouncementsInk'
 import { ModerationSection } from '@/components/admin/ModerationSection'
 import { AuditSection } from '@/components/admin/AuditSection'
 import { AuditInk } from '@/components/admin/console/ink/AuditInk'
@@ -45,6 +46,7 @@ import { AiInk } from '@/components/admin/console/ink/AiInk'
 import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
 import { LiveInk } from '@/components/admin/console/ink/LiveInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
+import { SettingsInk } from '@/components/admin/console/ink/SettingsInk'
 import { VoiceInk } from '@/components/admin/console/ink/VoiceInk'
 import type { AdminMe } from '@/components/admin/types'
 
@@ -180,7 +182,8 @@ export default function AdminPage() {
       {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
       {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
       {current?.id === 'staff' && (ink ? <StaffInk /> : <StaffAccessSection />)}
-      {current?.id === 'site' && (
+      {current?.id === 'site' && ink && <SettingsInk />}
+      {current?.id === 'site' && !ink && (
         <div className="space-y-6">
           <SiteSettingsPanel />
           <EmailPanel />
@@ -194,7 +197,7 @@ export default function AdminPage() {
       {current?.id === 'runners' && (ink ? <RunnersInk /> : <RunnersSection />)}
       {current?.id === 'sources' && (ink ? <SourcesInk /> : <SourcesSection />)}
       {current?.id === 'authored' && (ink ? <AuthoredInk /> : <AuthoredSection />)}
-      {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
+      {current?.id === 'announcements' && (ink ? <AnnouncementsInk me={me} /> : <AnnouncementsPanel me={me} />)}
       {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
       {current?.id === 'system' && (ink ? <SystemInk me={me} /> : <SystemSection me={me} />)}
       {current?.id === 'audit' && (ink ? <AuditInk /> : <AuditSection me={me} />)}

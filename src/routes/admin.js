@@ -1167,6 +1167,12 @@ function createAdminRouter(deps) {
         ownerSource: ownerSource(),
         allowlist,
         earlyAccess: early,
+        // What is set up outside this page, read-only (Settings → Integrations).
+        integrations: {
+          google: !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
+          github: !!(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET),
+          push: !!(await get("SELECT 1 AS x FROM site_settings WHERE key = 'push_vapid'").catch(() => null)),
+        },
       });
     }),
   );
@@ -1944,7 +1950,9 @@ function createAdminRouter(deps) {
     requirePerm("announcements.post"),
     h(async (_req, res) => {
       const rows = await all("SELECT * FROM announcements ORDER BY id DESC LIMIT 100");
-      res.json({ ok: true, announcements: rows.map(withTone) });
+      // Who a broadcast reaches: every account, so "Send to n members?" can say the real number.
+      const members = (await get(`SELECT COUNT(*) AS n FROM users u WHERE ${require("../members/hidden").notHiddenSql("u.username")}`).catch(() => null))?.n ?? null;
+      res.json({ ok: true, announcements: rows.map(withTone), members });
     }),
   );
 
