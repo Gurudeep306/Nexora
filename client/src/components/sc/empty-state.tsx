@@ -127,7 +127,9 @@ function EmptyState({
       role={alert && kind === "error" ? "alert" : undefined}
       className={cn("flex flex-col", align === "start" ? "items-start text-start" : "items-center text-center", className)}
     >
-      <Icon icon={glyph} size={glyphSize} data-slot="empty-state-glyph" aria-hidden="true" />
+      <span data-slot="empty-state-glyph" aria-hidden="true">
+        <Icon icon={glyph} size={glyphSize === 20 ? 24 : glyphSize} />
+      </span>
       <Heading data-slot="empty-state-title">{heading}</Heading>
       {body && <p data-slot="empty-state-description">{body}</p>}
       {kind === "no-results" && matches && matches.length > 0 && (
