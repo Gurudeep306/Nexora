@@ -8,14 +8,16 @@
   Data: GET /api/leaderboard?metric=&period=&scope= (src/leaderboard.js).
 */
 import { Link, useSearchParams } from 'react-router-dom'
-import { Trophy } from '@/components/icon/lucide'
 import { PersonAvatar } from '@/components/sc/avatar'
 import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
 import { Delayed } from '@/components/page/Delayed'
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
 import { avatarSrc } from '../types'
-import { Empty, LoadError, RowsSkeleton } from './FriendsTabInk'
+import { LoadError, RowsSkeleton } from './FriendsTabInk'
+import { Illustrated } from '@/components/page/Illustrated'
+import { Button } from '@/components/sc/button'
+import { SuggestedPeople } from './SuggestedPeople'
 import { METRICS, PERIODS, SCOPES, boardEmpty, boardQuery, pinYou, type Metric, type Period, type Scope } from './people'
 import './people-ink.css'
 
@@ -94,13 +96,17 @@ export function LeaderboardTabInk({ me, onFind }: { me: string; onFind: () => vo
       ) : (
         <Delayed loading={board.loading && !board.data} fallback={<RowsSkeleton rows={10} />}>
           {empty && (
-            <Empty icon={Trophy} text={empty}>
-              {scope === 'friends' && (
-                <button type="button" className="ppl-link" onClick={onFind}>
+            <>
+              <Illustrated scene="badge" title={empty} text="The board counts problems solved, lessons done and active days. Bring friends along, or solve a problem to move up.">
+                <Button variant="primary" render={<Link to="/problems" />}>
+                  Solve a problem
+                </Button>
+                <Button variant="secondary" onClick={onFind}>
                   Find people
-                </button>
-              )}
-            </Empty>
+                </Button>
+              </Illustrated>
+              <SuggestedPeople title="People to compete with" />
+            </>
           )}
           {!empty && (
             <table className="lbi-table">
