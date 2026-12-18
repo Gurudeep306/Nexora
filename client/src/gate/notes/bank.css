@@ -288,6 +288,14 @@
   background: color-mix(in oklab, var(--color-text-primary) 7%, transparent);
   text-decoration: none;
 }
+/* Under Nexora Ink: one --surface-1 block, quiet sentence-case label, section links as quiet text links. */
+:root[data-ui='ink'] :is(.rf-prose, body) .lt { margin-block-start: var(--s4); padding: var(--s4); border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .lt-label { gap: var(--s2); margin: 0 0 var(--s2); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .lt-lesson { color: var(--link); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .lt-subject { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .lt-blocks { gap: var(--s1) var(--s3); margin-block-start: var(--s1); }
+:root[data-ui='ink'] :is(.rf-prose, body) .lt-block { padding: 0; border-radius: 0; background: none; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .lt-block:hover, :root[data-ui='ink'] :is(.rf-prose, body) .lt-block:focus-visible { background: none; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .lt-block:hover,
 .lt-block:focus-visible {
   color: var(--color-text-primary);
