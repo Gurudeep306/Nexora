@@ -85,3 +85,9 @@
   :root[data-ui='ink'] .ci-card, :root[data-ui='ink'] .ci-chev { transition: none; }
 }
 :root[data-ui='ink'][data-reduce-motion='on'] :is(.ci-card, .ci-chev) { transition: none; }
+
+/* "Also": where a neighbouring subject covers similar ground, the card names it and why you'd go there
+   (components/courses/roles.ts). It sits above the card's whole-card link so each name is its own link. */
+:root[data-ui='ink'] .ci-card-see { position: relative; z-index: 1; margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ci-see-link { color: var(--text-2); font-weight: var(--w-label); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; }
+:root[data-ui='ink'] .ci-see-link:hover { color: var(--text); text-decoration-color: currentColor; }

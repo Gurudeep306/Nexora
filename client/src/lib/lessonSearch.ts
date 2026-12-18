@@ -234,7 +234,15 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
         .slice(0, n)
         .map((x) => x.h)
     }
-    return [...top(lessons, limit), ...top(subjects, Math.ceil(limit / 2)), ...top(skills, limit)]
+    // A skill named like a lesson in the same subject is the same idea twice ("Kinds of operating systems"):
+    // the lesson is listed, the skill is not.
+    const lessonHits = top(lessons, limit)
+    const lessonKeys = new Set(lessonHits.map((h) => `${h.label.trim().toLowerCase()}|${h.hint.split(' · ')[0]}`))
+    const skillHits = top(
+      skills.filter((x) => !lessonKeys.has(`${x.h.label.trim().toLowerCase()}|${x.h.hint}`)),
+      limit,
+    )
+    return [...lessonHits, ...top(subjects, Math.ceil(limit / 2)), ...skillHits]
   }, [q, enabled, structure, notes, limit, ai, eng])
 
   return { hits, loading, ready: !!structure }
