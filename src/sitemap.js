@@ -52,10 +52,10 @@ const PARTS = [
 
   { id: "social", label: "Social", pages: "^/social(/|$)", api: "^/api/(friends|messages|rooms|feed|social|chat)(/|$)", flag: "social", files: ["client/src/pages/SocialPage.tsx", "client/src/pages/social/", "client/src/components/social/", "src/routes/social.js", "src/routes/chat.js", "src/chat.js"] },
   // Social's sections are tabs in the address (/social?tab=messages).
-  { id: "social.friends", parent: "social", label: "Friends", pages: "^/social\\?(.*&)?tab=friends(&|$)", api: "^/api/friends(/|$)", files: ["client/src/components/social/FriendsTab.tsx"] },
+  { id: "social.friends", parent: "social", label: "Friends", pages: "^/social\\?(.*&)?tab=friends(&|$)", api: "^/api/friends(/|$)", files: ["client/src/components/social/people/FriendsTabInk.tsx"] },
   { id: "social.messages", parent: "social", label: "Messages", pages: "^/social\\?(.*&)?tab=messages(&|$)", api: "^/api/(chat|messages)(/|$)", files: ["client/src/components/social/MessagesTab.tsx", "client/src/components/social/chat/", "src/routes/chat.js", "src/chat.js"] },
   { id: "social.rooms", parent: "social", label: "Solve rooms", pages: "^/social\\?(.*&)?tab=rooms(&|$)", api: "^/api/rooms(/|$)", files: ["client/src/components/social/RoomsTab.tsx"] },
-  { id: "social.leaderboard", parent: "social", label: "Leaderboard", pages: "^/social\\?(.*&)?tab=leaderboard(&|$)", files: ["client/src/components/social/LeaderboardTab.tsx"] },
+  { id: "social.leaderboard", parent: "social", label: "Leaderboard", pages: "^/social\\?(.*&)?tab=leaderboard(&|$)", files: ["client/src/components/social/people/LeaderboardTabInk.tsx"] },
 
   { id: "ai_tutor", label: "AI tutor", api: "^/api/(agent|ai)(/|$)", flag: "ai_tutor", files: ["client/src/components/agent/", "src/routes/agent.js"] },
 

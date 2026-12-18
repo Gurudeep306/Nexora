@@ -7,7 +7,7 @@
 */
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { DoorOpen, Trash2 } from '@/components/icon/lucide'
+import { Trash2 } from '@/components/icon/lucide'
 import type { Socket } from 'socket.io-client'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
@@ -21,7 +21,8 @@ import { timeAgo } from '@/lib/utils'
 import { RoomView } from '../RoomsTab'
 import type { useRooms } from './useRooms'
 import type { Room } from '../types'
-import { Empty, LoadError, RowsSkeleton } from './FriendsTabInk'
+import { Illustrated } from '@/components/page/Illustrated'
+import { LoadError, RowsSkeleton } from './FriendsTabInk'
 import './people-ink.css'
 
 
@@ -74,7 +75,11 @@ export function RoomsTabInk({ me, socket, rooms, creating, onCreating }: { me: s
       ) : (
         <Delayed loading={rooms.loading && !rooms.data} fallback={<RowsSkeleton rows={4} />}>
           {list.length === 0 ? (
-            <Empty icon={DoorOpen} text="No open rooms. Start one and invite friends." />
+            <Illustrated scene="code" title="Solve one problem together" text="A room is a shared editor for one problem: everyone sees the code and the runs as they happen. Start one and invite friends.">
+              <Button variant="primary" onClick={() => onCreating(true)}>
+                New room
+              </Button>
+            </Illustrated>
           ) : (
             <ul className="ppl-list">
               {list.map((r) => {
