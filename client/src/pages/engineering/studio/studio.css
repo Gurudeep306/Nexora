@@ -71,6 +71,7 @@
 .es-box {
   display: grid;
   gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   padding: 16px;
   border-radius: 12px;

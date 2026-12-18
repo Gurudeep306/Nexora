@@ -110,7 +110,7 @@ function LessonTable({ t }: { t: Translator }) {
   const today = new Date()
   return (
     <div className="es-box ui-solid">
-      <Table>
+      <Table scrollX>
         <TableHeader>
           <TableRow>
             <TableHead>{t('eng.ui.studio.col.lesson')}</TableHead>
@@ -224,7 +224,7 @@ function Health({ t }: { t: Translator }) {
         </h2>
         <p className="es-muted">{t('eng.ui.studio.errors.about')}</p>
         {errors.length ? (
-          <Table>
+          <Table scrollX>
             <TableHeader>
               <TableRow>
                 <TableHead>{t('eng.ui.studio.col.where')}</TableHead>
