@@ -449,40 +449,10 @@
   "icons": 1,
   "radius": 3
  },
- "client/src/components/profile/LearningCard.tsx": {
-  "icons": 1
- },
- "client/src/components/profile/LevelRules.tsx": {
-  "icons": 1
- },
- "client/src/components/profile/Notebook.tsx": {
-  "dashed": 1,
-  "icons": 1,
-  "motion": 1
- },
- "client/src/components/profile/RankCard.tsx": {
-  "effects": 1,
-  "icons": 1
- },
- "client/src/components/profile/ShareProfileDialog.tsx": {
-  "icons": 1
- },
- "client/src/components/profile/Showcase.tsx": {
-  "icons": 1,
-  "radius": 6
- },
  "client/src/components/profile/covers.css": {
   "blur": 4,
   "radius": 1,
   "texture": 25
- },
- "client/src/components/profile/notebook.css": {
-  "gradient": 6,
-  "radius": 14,
-  "texture": 60
- },
- "client/src/components/profile/paper.ts": {
-  "colours": 3
  },
  "client/src/components/question/Question.tsx": {
   "icons": 1
@@ -1225,11 +1195,6 @@
  },
  "client/src/pages/ProblemsPage.tsx": {
   "icons": 1
- },
- "client/src/pages/ProfilePage.tsx": {
-  "effects": 3,
-  "icons": 1,
-  "radius": 7
  },
  "client/src/pages/ResetPasswordPage.tsx": {
   "icons": 1
