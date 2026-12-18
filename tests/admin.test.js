@@ -487,6 +487,9 @@ test('announcements carry a tone: old colours map to info, success or warning', 
   assert.equal(byBody['Pinned by owner'], 'info', 'the old default (brand) is info');
   const st = await call('GET', '/api/site/status', c[DAVE]);
   assert.ok(st.body.banners.every((b) => ['info', 'success', 'warning'].includes(b.tone)));
+  // The list says how many members a broadcast reaches (06 F8: "Send to n members?").
+  assert.equal(typeof list.body.members, 'number');
+  assert.ok(list.body.members >= 3, `members: ${list.body.members}`);
 });
 
 test('runner health: the hourly checks are listed per runner', async () => {
