@@ -14,6 +14,8 @@
   The rules live in gate/insights/report.ts (tested in tests/gate-report.test.js)
   and are stated on the page. The full charts stay on /gate/analytics.
 */
+import { useInk } from '@/lib/ink'
+import GateReportInk from './ink/GateReportInk'
 import { useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Skeleton } from '@/components/ui'
@@ -67,7 +69,12 @@ function Tag({ standing }: { standing: Standing }) {
   )
 }
 
+/** Nexora Ink (04 §3.8) or today's look, by the site switch. */
 export default function GateReportPage() {
+  return useInk() ? <GateReportInk /> : <GateReportOld />
+}
+
+function GateReportOld() {
   const [exam] = useGateExam()
   const summary = useGateSummary()
   const tests = useGateTests()

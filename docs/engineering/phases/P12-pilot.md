@@ -1,6 +1,6 @@
 # P12 — The pilot lesson (owner approval required)
 
-**Status:** not started. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
+**Status:** done (00-01 waits for lane B's ask 4, `HANDOFF.md` §4 and `RISKS.md` R52): lessons 02-01, 02-02, 02-03 and 00-00 are published. See "Where it stands" below. **Size:** L (estimate for one focused session: S about 1 week, M about 2–3 weeks, L about 4–6 weeks; past 1.5× the estimate, stop and ask the owner: cut, split or continue, `PREMORTEM.md` F1). **Branch:** `claude/eng-p12-pilot-<timestamp>`.
 **Pull request title:** `Engineering P12: The pilot lesson (owner approval required)`.
 
 ## Goal
@@ -53,6 +53,50 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Out of scope
 
 - Other lessons.
+
+## Where it stands (2026-12-16)
+
+- **Built:** the shop (`content/engineering/apps/shop/`, three server
+  versions), lesson 02-01 to the pilot document (`draft: true`), Module 2's
+  lab (part one: freshness, RFC 9111 §4.2) and placement check, the lab's
+  copy of the shop at `/lab/checkout/` for the real-browser step, and what
+  the lesson needed from the engines and the player (Browser 1.2.0's lost
+  answer, a scene's `entry`, glossary terms, the draft mark).
+- **Review notes resolved:** the opening describes the dialog instead of
+  quoting Chrome; `browsers-differ` says what S6 and the differential suite
+  measured (Firefox's real wording is quoted in the real-browser step); the
+  RFC sections were checked; the crawler claim is a general warning, with no
+  incident claimed.
+- **The AI check** shows a real answer from a free model (GPT-6 Luna through
+  Pollinations, 11 December 2026), unchanged. Asked for "production-ready"
+  code, the model added an idempotency key by itself, so the lesson uses the
+  quick prompt a beginner types and says so (`FEATURES.md`, Part C, 1). The
+  shop's `payments.js` and the scene's JSON order were shaped to run that
+  code as it is.
+- **The owner approved the bar** on 2026-12-11 after trying the lesson on
+  the site, and `draft` was removed: the lesson is public.
+- **Second reviews** (`LESSON-SPEC.md` §8, `HANDOFF.md` §1.5): run on
+  2026-12-16 for 00-00, 02-02 and 02-03 with a free model of another family
+  (Qwen on Groq's free tier), each finding checked against the RFCs before
+  it was applied (`OWNER-REVIEW.md`, Notes). 02-01, approved by the owner
+  on the site, had the author's review only.
+- **Step 5:** the outlines of 00-00, 00-01, 02-02 and 02-03 are in
+  `docs/engineering/modules/00.md` and `02.md`; the owner approved them on
+  2026-12-11. Lesson 00-00 is built, with Module 0's lab (`hops`) and
+  placement check, and stays a draft until the owner approves it. The
+  message view is built, and 02-02 is published (2026-12-16, under
+  `HANDOFF.md` §1.2, after its own correctness and completeness review;
+  Browser 1.3.0 adds the `raw` action and the HTTP/1.1 reader `core/h1.ts`,
+  and the player's "send your own" editor; "As built" in `modules/02.md`).
+  02-03 is published too (2026-12-16; the shop's address book,
+  `server-addresses.js`; "As built" in `modules/02.md`), and so is 00-00
+  (2026-12-16, after its review). 00-01 waits for lane B's ask 4: P29
+  records a visit, but no view or lesson scene draws it yet (`RISKS.md`
+  R52). The phase is marked done with that wait, as `HANDOFF.md` §1.3 does
+  for owner steps; lane A comes back to 00-01 when the ask is done. Before: 00-01's live DNS and TLS steps
+  need P29 (and spike S11), and until then it uses the Model replay.
+- **P29:** lesson 02-01 does not need the live probes (its real-browser step
+  uses the lab server from P05). Lesson 00-01, in step 5, does.
 
 ## Hand-off
 

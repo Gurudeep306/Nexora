@@ -13,9 +13,15 @@
     POST   /api/engineering/placement/:module        { answers } → { passed, correct, total, reasons }
     GET    /api/engineering/me/export                → all my learning data
     DELETE /api/engineering/me                       → { ok }
+    POST   /api/engineering/me/join                  a visitor's device progress → { joined } (graded again, once)
     POST   /api/engineering/labs/:module/submit      { files } → 202 { state: "queued" }
     GET    /api/engineering/labs/:module/result      → { state, score?, report? }
     POST   /api/engineering/lessons/:id/deeper       { problem, answer } → { correct }
+    GET    /api/engineering/repo?url=<github address> → a public repository's gzip tarball, streamed, never stored (P11, R24)
+    POST   /api/engineering/errors                   a failure on a device (anonymous) → 204
+    GET    /api/engineering/studio/check/:source/:id → { findings }          (staff)
+    GET    /api/engineering/studio/health            → { report, errors }    (staff)
+    POST   /api/engineering/studio/health            { report } with the health job's token → { ok }
 
   Grading and "what is still missing" come from one file the page uses too
   (client/src/engineering/lesson/rules.ts), so the on-device mode (RISKS.md
@@ -26,18 +32,22 @@
   RISKS.md R46). Go deeper answers are practice: checked with the same
   function the page uses (client/src/engineering/lesson/deeper.ts), recorded
   in eng_deeper, and never read by the Proof page or readiness.
-  Signed-in members only.
+  Signed-in members only, except the device error report (anonymous; P10)
+  and the studio (staff) and the health job (its token).
 */
 'use strict';
 
 const express = require('express');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { run, get, all, runBatch } = require('../db');
 const { requireAuthenticatedUser } = require('../middleware/auth');
 const { createJudge } = require('../engineering/judge');
 const ask = require('../engineering/ask');
+const repo = require('../engineering/repo');
+const rig = require('../engineering/rig');
 
 const ROOT = path.join(__dirname, '..', '..');
 const MAX_ANSWER_BYTES = 20 * 1024;
@@ -103,7 +113,7 @@ let rulesPromise = null;
 const lessonRules = () => (rulesPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/lesson/rules.ts')).href));
 
 /** The tables that hold a learner's Engineering data, for export and delete. */
-const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper', 'eng_ask'];
+const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper', 'eng_ask', 'eng_repo'];
 /** Columns never given back: a lab's seed picks its hidden variants (RISKS.md R46). */
 const HIDDEN_COLUMNS = { eng_labs: ['seed'] };
 /** Columns stored as JSON text, given back as JSON. */
@@ -165,12 +175,62 @@ function nodeEngines() {
   return enginesPromise;
 }
 
+/** The shared variant generator (client/src/engineering/variants/variants.ts), the same as the page's. */
+let variantsPromise = null;
+const variantsLib = () => (variantsPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/variants/variants.ts')).href));
+/** The blocks parser the page and the checker use. */
+let blocksPromise = null;
+const blocksLib = () => (blocksPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/lesson/blocks.ts')).href));
+
+/** Who a check seed names: a hash of the account, never the account itself (a seed reaches the page). */
+const seedWho = (user) => crypto.createHash('sha256').update(`eng-variant:${user}`).digest('hex').slice(0, 16);
+/** A device's own seed (CONTRACTS.md C7, join): its lesson, version, a device id and a try number. */
+const DEVICE_SEED = /^eng-check:([0-9]{2}-[0-9]{2}):v([0-9]{1,4}):([A-Za-z0-9_-]{1,64}):([0-9]{1,6})$/;
+
+/**
+ * A lesson's seeded variant (VALUE.md V2): its values and each question's
+ * right option, worked out by running the lesson's variants.ts with the
+ * engines in Node. The last few hundred are kept, since a variant may run
+ * the Sandbox several times.
+ */
+const variantCache = new Map();
+async function lessonVariant(found, seed) {
+  const key = `${found.lesson.id}:${found.lesson.version}:${seed}`;
+  if (variantCache.has(key)) return variantCache.get(key);
+  const work = (async () => {
+    const { makeVariant, hasVariants } = await variantsLib();
+    const { lesson, dir } = found;
+    if (!hasVariants(lesson.params, lesson.check)) return { seed, values: {}, answers: Object.fromEntries(lesson.check.map((q) => [q.id, q.answer])) };
+    const { parseBlocks } = await blocksLib();
+    const blocks = parseBlocks(fs.readFileSync(path.join(dir, 'en.md'), 'utf8')).blocks;
+    const file = path.join(dir, 'variants.ts');
+    const module = fs.existsSync(file) ? await import(pathToFileURL(file).href) : {};
+    const files = {};
+    for (const f of [...lesson.code, ...(lesson.support ?? [])]) if (fs.existsSync(path.join(dir, f))) files[f] = fs.readFileSync(path.join(dir, f), 'utf8');
+    return makeVariant({ params: lesson.params, questions: lesson.check, module, blocks, engines: await nodeEngines(), files, seed });
+  })();
+  variantCache.set(key, work);
+  work.catch(() => variantCache.delete(key));
+  if (variantCache.size > 500) variantCache.delete(variantCache.keys().next().value);
+  return work;
+}
+
 function createEngineeringRouter({
   contentDir = process.env.NODE_ENV === 'test' && process.env.ENG_CONTENT_DIR ? process.env.ENG_CONTENT_DIR : path.join(ROOT, 'content', 'engineering'),
   labsDir = process.env.NODE_ENV === 'test' && process.env.ENG_LABS_DIR ? process.env.ENG_LABS_DIR : path.join(ROOT, 'src', 'engineering', 'labs'),
   judge,
   /** The free providers "Ask about this" may use; Guru's free chain by default (tests pass a fake). */
   askProviders = () => require('../voice/guru').chain(),
+  /** How the Project map reaches GitHub's archive host (tests pass a fake; R24). */
+  repoFetch = (...a) => fetch(...a),
+  /** Requests a minute per learner: a refused or missing repository gives the day's share back, so this bounds how often GitHub is asked. */
+  repoPerMinute = 5,
+  /** The studio's second source of lessons: the fixture course the tests and the staff preview use. */
+  fixtureDir = path.join(ROOT, 'tests', 'fixtures', 'engineering', 'content'),
+  /** The third: a copy of the fixture lesson broken on purpose, which every check of the lesson runner must fail. */
+  brokenDir = path.join(ROOT, 'tests', 'fixtures', 'engineering', 'broken'),
+  /** Staff decide the studio routes (tests pass their own). */
+  isStaff = (req) => !!require('../middleware/auth').getSessionUser(req)?.username && require('../authz/permissions').hasAnyAdminPerm(req),
 } = {}) {
   const router = express.Router();
   const auth = requireAuthenticatedUser;
@@ -219,9 +279,14 @@ function createEngineeringRouter({
       if (!res.headersSent) res.status(500).json({ error: 'eng.ui.player.unavailable' });
     }
   };
+  /** A lesson a learner may use: a draft (waiting for the owner's approval, LESSON-SPEC.md §7) only for staff. */
+  const learnerLesson = (req, id) => {
+    const found = lessonsById().get(id);
+    return found && (!found.lesson.draft || isStaff(req)) ? found : null;
+  };
   /** The lesson named in the address, or a 404 already sent. */
   const lessonOf = (req, res) => {
-    const found = lessonsById().get(req.params.id);
+    const found = learnerLesson(req, req.params.id);
     if (!found) res.status(404).json({ error: 'eng.ui.player.unknown-lesson' });
     return found?.lesson ?? null;
   };
@@ -248,15 +313,35 @@ function createEngineeringRouter({
     res.json({ ok: true });
   }));
 
+  /** My check tries so far: each try gets a new variant. */
+  const checkTries = async (user, lessonId) => Number((await get('SELECT COUNT(*) AS n FROM eng_checks WHERE user_id = ? AND lesson_id = ?', [user, lessonId]))?.n ?? 0);
+  const checkSeedOf = (lesson, user, n) => `eng-check:${lesson.id}:v${lesson.version}:${seedWho(user)}:${n}`;
+
+  router.get('/api/engineering/lessons/:id/variant', auth, readLimit, safe('variant', async (req, res) => {
+    const lesson = lessonOf(req, res);
+    if (!lesson) return;
+    res.set('Cache-Control', 'no-store');
+    const user = req.sessionUser.username;
+    const n = await checkTries(user, lesson.id);
+    const seed = checkSeedOf(lesson, user, n);
+    const v = await lessonVariant(learnerLesson(req, lesson.id), seed);
+    res.json({ n, seed, values: v.values });
+  }));
+
   router.post('/api/engineering/lessons/:id/check', auth, answerLimit, json, safe('check', async (req, res) => {
     const lesson = lessonOf(req, res);
     if (!lesson) return;
     const { grade, answersSome } = await lessonRules();
     const answers = req.body?.answers;
     if (!lesson.check.length || !answersSome(lesson.check, answers)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
-    const g = grade(lesson.check, answers);
-    const kept = Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([id, r]) => [id, r.picked]));
     const user = req.sessionUser.username;
+    // Graded against the variant the page showed: the current try, or an earlier one of mine.
+    const tries = await checkTries(user, lesson.id);
+    const asked = req.body?.variant;
+    if (asked !== undefined && (!Number.isInteger(asked) || asked < 0 || asked > tries)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
+    const variant = await lessonVariant(learnerLesson(req, lesson.id), checkSeedOf(lesson, user, asked ?? tries));
+    const g = grade(lesson.check, answers, variant.answers);
+    const kept = Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([id, r]) => [id, r.picked]));
     await start(user, lesson);
     await run('INSERT INTO eng_checks (user_id, lesson_id, answers, score, at) VALUES (?, ?, ?, ?, ?)', [user, lesson.id, JSON.stringify(kept), g.correct / g.total, Date.now()]);
     res.json({ correct: g.correct, reasons: g.reasons });
@@ -315,6 +400,91 @@ function createEngineeringRouter({
     res.json(g);
   }));
 
+  /*
+    Try before signing up (PRESENTATION.md §4): a visitor's learning kept on
+    their device (the player's device store) joins their account once, when
+    they sign in. Nothing is trusted as sent: every answer is checked and
+    graded by the same rules as a live answer, a lesson becomes done only if
+    the server finds it earned, the first answer on the server still stands,
+    and sending the same data again adds nothing (rows already here are kept
+    once). The page then clears the device copy.
+  */
+  const joinJson = express.json({ limit: '512kb' });
+  router.post('/api/engineering/me/join', auth, dataLimit, joinJson, safe('join', async (req, res) => {
+    const { predictionValid, predictionRight, aiCheckValid, grade, answersSome, gradePlacement, missingParts, MAX_DRILL_CHARS } = await lessonRules();
+    const user = req.sessionUser.username;
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const lessons = body.lessons && typeof body.lessons === 'object' ? Object.entries(body.lessons).slice(0, 300) : [];
+    const placement = body.placement && typeof body.placement === 'object' ? Object.entries(body.placement).slice(0, 40) : [];
+    const now = Date.now();
+    // a time from the device: kept when it is a plausible past moment, else now
+    const when = (at) => (Number.isFinite(at) && at <= now && at > now - 2 * 365 * 24 * 3600 * 1000 ? Math.round(at) : now);
+    const out = { lessons: 0, done: 0, placement: 0 };
+    for (const [id, l] of lessons) {
+      const found = learnerLesson(req, id);
+      if (!found || !l || typeof l !== 'object') continue;
+      const lesson = found.lesson;
+      let joined = false;
+      for (const [stepId, option] of Object.entries(l.predictionAnswers || {}).slice(0, 50)) {
+        const step = lesson.steps.find((s) => s.id === stepId && s.kind === 'predict');
+        if (!step || !predictionValid(step, option)) continue;
+        await start(user, lesson);
+        const r = await run('INSERT OR IGNORE INTO eng_predictions (user_id, lesson_id, step, option, correct, at) VALUES (?, ?, ?, ?, ?, ?)', [user, lesson.id, step.id, String(option), predictionRight(step, option) ? 1 : 0, now]);
+        if (r?.changes) joined = true;
+      }
+      for (const [stepId, answer] of Object.entries(l.aiAnswers || {}).slice(0, 50)) {
+        const step = lesson.steps.find((s) => s.id === stepId && s.kind === 'ai-check');
+        if (!step || !aiCheckValid(step, answer)) continue;
+        await start(user, lesson);
+        const r = await run('INSERT OR IGNORE INTO eng_ai_checks (user_id, lesson_id, step, answer, correct, at) VALUES (?, ?, ?, ?, ?, ?)', [user, lesson.id, step.id, answer, answer === String(step.answer) ? 1 : 0, now]);
+        if (r?.changes) joined = true;
+      }
+      for (const c of (Array.isArray(l.checks) ? l.checks : []).slice(0, 20)) {
+        if (!lesson.check.length || !answersSome(lesson.check, c?.answers)) continue;
+        // a device's own variant (its seed names this lesson and version); without one, a seeded question has no right option
+        const m = typeof c.seed === 'string' ? DEVICE_SEED.exec(c.seed) : null;
+        const key = m && m[1] === lesson.id && Number(m[2]) === lesson.version ? (await lessonVariant(learnerLesson(req, lesson.id), c.seed)).answers : undefined;
+        const g = grade(lesson.check, c.answers, key);
+        const kept = JSON.stringify(Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([q, r]) => [q, r.picked])));
+        const at = when(c.at);
+        if (await get('SELECT 1 FROM eng_checks WHERE user_id = ? AND lesson_id = ? AND answers = ? AND at = ?', [user, lesson.id, kept, at])) continue;
+        await start(user, lesson);
+        await run('INSERT INTO eng_checks (user_id, lesson_id, answers, score, at) VALUES (?, ?, ?, ?, ?)', [user, lesson.id, kept, g.correct / g.total, at]);
+        joined = true;
+      }
+      for (const d of (Array.isArray(l.drillAnswers) ? l.drillAnswers : []).slice(0, 50)) {
+        const answer = typeof d?.answer === 'string' ? d.answer.trim() : '';
+        if (!lesson.drill.includes(d?.drill) || !answer || [...answer].length > MAX_DRILL_CHARS) continue;
+        const at = when(d.at);
+        if (await get('SELECT 1 FROM eng_drills WHERE user_id = ? AND lesson_id = ? AND drill = ? AND answer = ? AND at = ?', [user, lesson.id, d.drill, answer, at])) continue;
+        await start(user, lesson);
+        await run('INSERT INTO eng_drills (user_id, lesson_id, drill, answer, at) VALUES (?, ?, ?, ?, ?)', [user, lesson.id, d.drill, answer, at]);
+        joined = true;
+      }
+      if (joined) out.lessons++;
+      // done only when the server, with everything now joined, finds it earned
+      if (l.state === 'done' && !missingParts(lesson, await answeredIn(user, lesson.id)).length) {
+        await start(user, lesson);
+        const r = await run("UPDATE eng_progress SET state = 'done', version = ?, done_at = ? WHERE user_id = ? AND lesson_id = ? AND state <> 'done'", [lesson.version, when(l.doneAt), user, lesson.id]);
+        if (r?.changes) out.done++;
+      }
+    }
+    for (const [module, p] of placement) {
+      const pl = placementsByModule().get(module);
+      if (!pl) continue;
+      for (const tr of (Array.isArray(p?.tries) ? p.tries : []).slice(0, 10)) {
+        if (!answersSome(pl.questions, tr?.answers)) continue;
+        const g = gradePlacement(pl, tr.answers);
+        const kept = JSON.stringify(Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([q, r]) => [q, r.picked])));
+        const at = when(tr.at);
+        if (await get('SELECT 1 FROM eng_placement WHERE user_id = ? AND module = ? AND answers = ? AND at = ?', [user, pl.module, kept, at])) continue;
+        await run('INSERT INTO eng_placement (user_id, module, answers, score, passed, at) VALUES (?, ?, ?, ?, ?, ?)', [user, pl.module, kept, g.correct / g.total, g.passed ? 1 : 0, at]);
+        out.placement++;
+      }
+    }
+    res.json({ ok: true, joined: out });
+  }));
+
   router.get('/api/engineering/me/export', auth, dataLimit, safe('export', async (req, res) => {
     const user = req.sessionUser.username;
     const out = { kind: 'nexora-engineering-export', version: 1, exportedAt: new Date().toISOString(), tables: {} };
@@ -346,7 +516,7 @@ function createEngineeringRouter({
     return blocksOf.get(found.lesson.id);
   };
   router.post('/api/engineering/ask', auth, askLimit, json, safe('ask', async (req, res) => {
-    const found = lessonsById().get(req.body?.lesson);
+    const found = learnerLesson(req, req.body?.lesson);
     const snapshot = ask.validSnapshot(req.body, found?.lesson);
     if (!snapshot) return res.status(400).json({ error: 'eng.ui.ask.bad' });
     const user = req.sessionUser.username;
@@ -364,6 +534,26 @@ function createEngineeringRouter({
     res.json({ ...out, left: Math.max(0, limit - Number(used?.n) + (out.notice === 'eng.ui.ask.unavailable' ? 1 : 0)) });
   }));
 
+  // The Project map's "your own project" (P11, RISKS.md R24): a public GitHub
+  // repository streamed from GitHub's archive host, never stored. Only the
+  // owner and name are taken from the address; the server builds the one
+  // address it fetches. Counted first, and given back when nothing reached the learner.
+  const repoLimit = userLimiter(repoPerMinute, 60 * 1000);
+  router.get('/api/engineering/repo', auth, repoLimit, safe('repo', async (req, res) => {
+    const target = repo.parseRepoUrl(req.query.url);
+    if (!target) return res.status(400).json({ error: 'eng.ui.map.repo.address' });
+    const user = req.sessionUser.username;
+    const day = new Date().toISOString().slice(0, 10);
+    await run('INSERT INTO eng_repo (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1', [user, day]);
+    const used = await get('SELECT n FROM eng_repo WHERE user_id = ? AND day = ?', [user, day]);
+    if (Number(used?.n) > repo.DAILY) {
+      await run('UPDATE eng_repo SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]);
+      return res.status(429).json({ error: 'eng.ui.map.repo.share', limit: repo.DAILY });
+    }
+    // nothing reached the learner: the share is given back before the error answer goes out
+    await repo.streamArchive(target, res, { fetchImpl: repoFetch, beforeError: () => run('UPDATE eng_repo SET n = n - 1 WHERE user_id = ? AND day = ? AND n > 0', [user, day]) });
+  }));
+
   router.delete('/api/engineering/me', auth, dataLimit, safe('delete', async (req, res) => {
     const user = req.sessionUser.username;
     await runBatch(MY_TABLES.map((table) => [`DELETE FROM ${table} WHERE user_id = ?`, [user]]));
@@ -371,7 +561,7 @@ function createEngineeringRouter({
   }));
 
   router.post('/api/engineering/lessons/:id/deeper', auth, deeperLimit, json, async (req, res) => {
-    const found = lessonsById().get(req.params.id);
+    const found = learnerLesson(req, req.params.id);
     const problem = found?.lesson.deeper?.problems.find((p) => p.id === req.body?.problem);
     if (!problem) return res.status(400).json({ error: 'eng.ui.deeper.unknown' });
     const answer = req.body?.answer;
@@ -402,6 +592,71 @@ function createEngineeringRouter({
     }
     res.json({ correct });
   });
+
+  // ---------------------------------------------------------------- the quality rig (P10)
+
+  // A failure on a learner's device: anonymous counts only (rig.js says what is accepted).
+  const errorLimit = rig.ipLimiter(30, 60 * 1000);
+  const smallJson = express.json({ limit: '4kb' });
+  let fixtures = null;
+  const fixturesById = () => (fixtures ??= lessonIndex(fixtureDir));
+  router.post('/api/engineering/errors', errorLimit, smallJson, safe('errors', async (req, res) => {
+    const report = rig.validDeviceError(req.body);
+    if (!report || !(lessonsById().has(report.lesson) || fixturesById().has(report.lesson))) return res.status(400).json({ error: 'eng.ui.studio.bad-report' });
+    const day = new Date().toISOString().slice(0, 10);
+    // A flood of different reports in one day stops being stored, never the page.
+    const rows = await get('SELECT COUNT(*) AS c FROM eng_errors WHERE day = ?', [day]);
+    const frames = report.frames.join(' < ');
+    if (Number(rows?.c) >= 2000) {
+      await run('UPDATE eng_errors SET n = n + 1 WHERE day = ? AND lesson = ? AND step = ? AND engine = ? AND version = ? AND name = ? AND frames = ?', [day, report.lesson, report.step, report.engine, report.version, report.name, frames]);
+    } else {
+      await run(
+        `INSERT INTO eng_errors (day, lesson, step, engine, version, name, frames, n) VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+         ON CONFLICT(day, lesson, step, engine, version, name, frames) DO UPDATE SET n = n + 1`,
+        [day, report.lesson, report.step, report.engine, report.version, report.name, frames],
+      );
+    }
+    res.status(204).end();
+  }));
+
+  // The studio's API is staff only; everyone else gets the ordinary 404.
+  const staffOnly = (req, res, next) => (isStaff(req) ? next() : res.status(404).json({ error: 'eng.ui.player.unknown-lesson' }));
+  let broken = null;
+  const studioSources = () => ({
+    course: { dir: contentDir, lessons: lessonsById() },
+    fixture: { dir: fixtureDir, lessons: fixturesById() },
+    // It shares the fixture course's common files, so its findings are its own faults.
+    broken: { dir: fixtureDir, lessons: (broken ??= lessonIndex(brokenDir)) },
+  });
+  router.get('/api/engineering/studio/check/:source/:id', staffOnly, safe('studio-check', async (req, res) => {
+    const source = studioSources()[req.params.source];
+    const found = source?.lessons.get(req.params.id);
+    if (!found) return res.status(404).json({ error: 'eng.ui.player.unknown-lesson' });
+    const C = await import(pathToFileURL(path.join(ROOT, 'scripts/engineering/check.mjs')).href);
+    // Read fresh each time: the studio is where a lesson is being written.
+    const shared = C.loadShared(source.dir);
+    const findings = [...shared.problems, ...C.checkLesson(found.dir, shared), ...(await C.checkDeeperExamples(found.dir))];
+    res.json({ findings });
+  }));
+  router.get('/api/engineering/studio/health', staffOnly, safe('studio-health', async (req, res) => {
+    const last = await get('SELECT report FROM eng_health ORDER BY id DESC LIMIT 1');
+    const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+    const errors = await all(
+      `SELECT lesson, step, engine, version, name, frames, SUM(n) AS n, MAX(day) AS last FROM eng_errors WHERE day >= ?
+       GROUP BY lesson, step, engine, version, name, frames ORDER BY n DESC LIMIT 100`,
+      [since],
+    );
+    res.json({ report: last ? JSON.parse(last.report) : null, errors: errors.map((e) => ({ ...e, n: Number(e.n), frames: e.frames ? e.frames.split(' < ') : [] })) });
+  }));
+  router.post('/api/engineering/studio/health', express.json({ limit: '128kb' }), safe('studio-health-post', async (req, res) => {
+    if (!rig.healthTokenOk(req.get('authorization'))) return res.status(404).json({ error: 'eng.ui.player.unknown-lesson' });
+    const report = rig.validHealthReport(req.body?.report);
+    if (!report) return res.status(400).json({ error: 'eng.ui.studio.bad-report' });
+    await run('INSERT INTO eng_health (at, ok, report) VALUES (?, ?, ?)', [report.at, report.ok ? 1 : 0, JSON.stringify(report)]);
+    // A year of weekly reports is plenty.
+    await run('DELETE FROM eng_health WHERE id NOT IN (SELECT id FROM eng_health ORDER BY id DESC LIMIT 60)');
+    res.json({ ok: true });
+  }));
 
   return router;
 }

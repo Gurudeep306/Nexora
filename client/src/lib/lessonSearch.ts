@@ -77,7 +77,8 @@ let engIndex: EngIndex | null = null
 let engLoad: Promise<EngIndex> | null = null
 function loadEngIndex(): Promise<EngIndex> {
   engLoad ??= import('@/pages/engineering/player/courseContent').then(async ({ course }) => {
-    const all = course.lessons()
+    // a draft waits for the owner's approval: staff open it by its address, nobody finds it here
+    const all = course.lessons().filter((l) => !l.draft)
     const modules = [...new Set(all.map((l) => l.module))]
     const titles = Object.assign({}, ...(await Promise.all(modules.map((m) => course.titles(m, 'en')))))
     return (engIndex = {

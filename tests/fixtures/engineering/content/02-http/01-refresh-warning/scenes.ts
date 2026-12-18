@@ -7,3 +7,5 @@ const pay = { type: 'submit', selector: '#pay' } as const
 
 export const order = { views: ['browser', 'wire'], parts: ['postArrow', 'handler', 'reply'], actions: [cart, pay] }
 export const refresh = { views: ['browser', 'wire'], parts: [], actions: [cart, pay, { type: 'reload' } as const], at: 3 }
+// Be the system (P40): the learner answers shop.example's requests; the actions play one by one as they go on.
+export const serve = { views: ['browser', 'wire'], parts: [], play: 'server', actions: [cart, pay] }

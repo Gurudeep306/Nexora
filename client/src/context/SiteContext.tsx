@@ -3,6 +3,7 @@ import { api, SITE_ACCESS_EVENT } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import { useSocket } from '@/lib/socket'
 import { useToast } from '@/components/ui'
+import { isInkMode, syncInk } from '@/lib/ink'
 import { ALL_ON, featureForPath, type Announcement, type BlockedPart, type FeatureFlag, type SiteStatus } from '@/lib/site'
 
 /**
@@ -24,8 +25,6 @@ interface SiteValue {
   isOwner: boolean
   /** Holds any admin-panel permission (false while previewing as a member). */
   isStaff: boolean
-  /** Admins and the owner (not previewing): may see and open Hive. Nobody else ever sees it. */
-  mayHive: boolean
   can: (perm: string) => boolean
   featureOn: (flag: FeatureFlag | null) => boolean
   /** The Site map part this page belongs to, when this viewer can't use it. */
@@ -74,6 +73,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     try {
       const next = await api.get<SiteStatus>('/api/site/status')
       setStatus(next)
+      // The Nexora Ink switch: cached for the next first paint and applied now (lib/ink.ts).
+      syncInk(isInkMode(next.ink) ? next.ink : 'off', !!next.me?.isStaff)
       if (next.banned) setBan(next.banned)
     } catch {
       /* offline / server down — keep what we have */
@@ -171,7 +172,6 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       blocked: !!status && status.private && !status.allowed,
       isOwner,
       isStaff: !preview && !!me?.isStaff,
-      mayHive: !preview && !!me?.mayHive,
       can: (perm) => isOwner && !preview ? true : perms.has(perm),
       // The owner sees every section regardless of flags (unless previewing).
       featureOn: (flag) => !flag || flags[flag] !== false || (isOwner && !preview),

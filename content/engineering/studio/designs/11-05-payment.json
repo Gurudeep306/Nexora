@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "title": "A payment flow",
+  "seed": 1,
+  "blocks": [
+    {
+      "id": "users",
+      "type": "users",
+      "name": "Shoppers",
+      "settings": {
+        "perSecond": 30,
+        "writeShare": 60
+      }
+    },
+    {
+      "id": "dns",
+      "type": "dns",
+      "name": "DNS",
+      "settings": {}
+    },
+    {
+      "id": "lb",
+      "type": "balancer",
+      "name": "Load balancer",
+      "settings": {
+        "rateLimit": 300
+      }
+    },
+    {
+      "id": "order-a",
+      "type": "server",
+      "name": "Order service A",
+      "settings": {
+        "payments": true,
+        "idempotency": true,
+        "workers": 32
+      }
+    },
+    {
+      "id": "order-b",
+      "type": "server",
+      "name": "Order service B",
+      "settings": {
+        "payments": true,
+        "idempotency": true,
+        "workers": 32
+      }
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "name": "Orders database",
+      "settings": {
+        "standby": true
+      }
+    },
+    {
+      "id": "pay-lb",
+      "type": "balancer",
+      "name": "Payment balancer",
+      "settings": {
+        "rateLimit": 300
+      }
+    },
+    {
+      "id": "pay-a",
+      "type": "server",
+      "name": "Payment service A",
+      "settings": {
+        "payments": true,
+        "idempotency": true,
+        "serviceMs": 300,
+        "workers": 32
+      }
+    },
+    {
+      "id": "pay-b",
+      "type": "server",
+      "name": "Payment service B",
+      "settings": {
+        "payments": true,
+        "idempotency": true,
+        "serviceMs": 300,
+        "workers": 32
+      }
+    },
+    {
+      "id": "queue",
+      "type": "queue",
+      "name": "Email queue",
+      "settings": {
+        "consumers": 16,
+        "serviceMs": 200
+      }
+    },
+    {
+      "id": "mail",
+      "type": "server",
+      "name": "Email worker",
+      "settings": {}
+    }
+  ],
+  "links": [
+    {
+      "from": "users",
+      "to": "dns"
+    },
+    {
+      "from": "users",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "order-a"
+    },
+    {
+      "from": "lb",
+      "to": "order-b"
+    },
+    {
+      "from": "order-a",
+      "to": "db"
+    },
+    {
+      "from": "order-a",
+      "to": "pay-lb"
+    },
+    {
+      "from": "order-a",
+      "to": "queue"
+    },
+    {
+      "from": "order-b",
+      "to": "db"
+    },
+    {
+      "from": "order-b",
+      "to": "pay-lb"
+    },
+    {
+      "from": "order-b",
+      "to": "queue"
+    },
+    {
+      "from": "pay-lb",
+      "to": "pay-a"
+    },
+    {
+      "from": "pay-lb",
+      "to": "pay-b"
+    },
+    {
+      "from": "queue",
+      "to": "mail"
+    }
+  ],
+  "traffic": {
+    "pattern": "steady",
+    "seconds": 60
+  },
+  "failures": [
+    {
+      "atS": 30,
+      "kind": "slow",
+      "block": "pay-a",
+      "factor": 4,
+      "untilS": 40
+    }
+  ],
+  "method": {
+    "goals": "Take a shopper's money once for each order and record it. A payment must never be taken twice, and an order must never be marked paid without the money.",
+    "numbers": "About 30 requests a second at the busiest, more than half of them payments. The payment provider takes about 300 ms to answer.",
+    "api": "POST /orders/:id/pay with an Idempotency-Key header; the same key always returns the first answer.",
+    "data": "orders(id, total, state) and payments(key primary key, order_id, result). The key's row is written before the provider is called.",
+    "architecture": "A balancer, two order services, the orders database with a standby, two payment services behind their own balancer, and an email queue.",
+    "deep-dives": "Idempotency: a retry after a timeout carries the same key, finds the stored result and never calls the provider again.",
+    "failures": "The provider slowing down: requests time out after 2 seconds and are retried with the same key, so nothing is charged twice.",
+    "trade-offs": "Writing the key first costs one database write per payment but makes every retry safe."
+  },
+  "decisions": [
+    {
+      "choice": "An idempotency key on every payment",
+      "reason": "Retries after timeouts must never charge twice.",
+      "rejected": [
+        "No retries (lost payments on a timeout)",
+        "Retries without a key (double charges)"
+      ]
+    }
+  ]
+}

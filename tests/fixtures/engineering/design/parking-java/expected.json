@@ -1,0 +1,135 @@
+{
+  "classes": {
+    "Car": {
+      "kind": "class",
+      "file": "src/main/java/lot/Car.java",
+      "line": 3,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [
+        "-plate: String"
+      ],
+      "methods": [
+        "+Car",
+        "+plate",
+        "+size"
+      ]
+    },
+    "HourlyPricing": {
+      "kind": "class",
+      "file": "src/main/java/lot/HourlyPricing.java",
+      "line": 3,
+      "bases": [
+        "PricingPolicy"
+      ],
+      "fields": [
+        "-rate: int"
+      ],
+      "methods": [
+        "+HourlyPricing",
+        "+price"
+      ]
+    },
+    "ParkingLot": {
+      "kind": "class",
+      "file": "src/main/java/lot/ParkingLot.java",
+      "line": 8,
+      "fields": [
+        "-slots*: List<Slot>",
+        "-open*: Map<String, Ticket>",
+        "-pricing: PricingPolicy"
+      ],
+      "methods": [
+        "+ParkingLot",
+        "+park",
+        "+leave"
+      ]
+    },
+    "PricingPolicy": {
+      "kind": "interface",
+      "file": "src/main/java/lot/PricingPolicy.java",
+      "line": 3,
+      "fields": [],
+      "methods": [
+        "+abstract price"
+      ]
+    },
+    "Size": {
+      "kind": "enum",
+      "file": "src/main/java/lot/Size.java",
+      "line": 3,
+      "fields": [],
+      "methods": []
+    },
+    "Slot": {
+      "kind": "class",
+      "file": "src/main/java/lot/Slot.java",
+      "line": 3,
+      "fields": [
+        "~id: int",
+        "~size: Size",
+        "~holds: Vehicle"
+      ],
+      "methods": [
+        "~Slot",
+        "~fits"
+      ]
+    },
+    "Ticket": {
+      "kind": "record",
+      "file": "src/main/java/lot/Ticket.java",
+      "line": 3,
+      "fields": [
+        "-plate: String",
+        "-slot: Slot",
+        "-start: int"
+      ],
+      "methods": []
+    },
+    "Truck": {
+      "kind": "class",
+      "file": "src/main/java/lot/Truck.java",
+      "line": 3,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [
+        "-plate: String"
+      ],
+      "methods": [
+        "+Truck",
+        "+plate",
+        "+size"
+      ]
+    },
+    "Vehicle": {
+      "kind": "interface",
+      "file": "src/main/java/lot/Vehicle.java",
+      "line": 3,
+      "fields": [],
+      "methods": [
+        "+abstract plate",
+        "+abstract size"
+      ]
+    }
+  },
+  "relations": [
+    "Car implements Vehicle @3",
+    "Car uses Size via size @14",
+    "HourlyPricing implements PricingPolicy @3",
+    "HourlyPricing uses Vehicle via price @11",
+    "ParkingLot has PricingPolicy via pricing @11",
+    "ParkingLot has* Slot via slots @9",
+    "ParkingLot has* Ticket via open @10",
+    "ParkingLot uses Size via ParkingLot @15",
+    "ParkingLot uses Vehicle via park @18",
+    "PricingPolicy uses Vehicle via price @4",
+    "Slot has Size via size @5",
+    "Slot has Vehicle via holds @6",
+    "Ticket has Slot via slot @3",
+    "Truck implements Vehicle @3",
+    "Truck uses Size via size @14",
+    "Vehicle uses Size via size @6"
+  ]
+}

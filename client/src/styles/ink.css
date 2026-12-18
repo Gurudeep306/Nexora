@@ -1,0 +1,305 @@
+/*
+  Nexora Ink — every token that is not a colour (docs/redesign/01 §3.3,
+  00-decisions §3.3 and research/08 §4). The colours are generated from
+  src/theme/ink.ts into virtual:nexora-theme.css.
+
+  Everything here applies only under <html data-ui="ink"> (the ui_ink site
+  switch, lib/ink.ts), so today's look does not change for anyone who does not
+  have the switch on. Every selector starts with :root and the ink value.
+*/
+
+:root[data-ui='ink'] {
+  /* faces (D6–D9): the packages are imported in main.tsx; fallbacks from scripts/theme/ink-fallbacks.mjs */
+  --font-ui: 'Inter Variable', 'IBM Plex Sans Devanagari', 'Inter Variable Ink Fallback', system-ui, sans-serif;
+  --font-read: 'Newsreader Variable', 'Tiro Devanagari Hindi', 'Newsreader Variable Ink Fallback', 'Newsreader Variable Ink Fallback Times', 'Newsreader Variable Ink Fallback Noto', Georgia, serif;
+  --font-code: 'JetBrains Mono Variable', 'JetBrains Mono Variable Ink Fallback', ui-monospace, monospace;
+  --ui-features: 'cv05' 1, 'cv11' 1, 'ss03' 1;
+
+  /* grid (08 §2.1) */
+  --grid-cols: 4;
+  --grid-gutter: 16px;
+  --page-margin: 16px;
+  --content-max: 1280px;
+  --read-max: 680px;
+  --form-max: 640px;
+  --list-max: 1120px;
+  --table-max: 1440px;
+
+  /* space (D17) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 128px;
+
+  /* radii (D15) */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-full: 9999px;
+
+  /* lines (D16) */
+  --hair-w: 1px;
+  --ink-line: 1.5px;
+  --stop-size: 6px;
+  --stop-size-display: 8px;
+  --focus-w: 2px;
+  --focus-offset: 2px;
+
+  /* type (D18; fluid 360→1280, minor third → perfect fourth) */
+  --t-cap: 0.75rem;
+  --t-sm: clamp(0.8125rem, 0.78rem + 0.11vw, 0.875rem);
+  --t-ui: 1rem;
+  --t-read: clamp(1.0625rem, 1.04rem + 0.11vw, 1.125rem);
+  --t-h4: clamp(1.125rem, 1.05rem + 0.33vw, 1.3125rem);
+  --t-h3: clamp(1.25rem, 1.15rem + 0.43vw, 1.5rem);
+  --t-h2: clamp(1.4375rem, 1.3rem + 0.54vw, 1.75rem);
+  --t-h1: clamp(1.75rem, 1.5rem + 1.09vw, 2.375rem);
+  --t-display: clamp(2.125rem, 1.4rem + 3.26vw, 4rem);
+  --t-code: 0.875rem;
+  --lh-cap: 16px;
+  --lh-sm: 20px;
+  --lh-ui: 24px;
+  --lh-read: 1.667;
+  --lh-h4: 28px;
+  --lh-h3: 32px;
+  --lh-h2: 36px;
+  --lh-h1: 44px;
+  --lh-code: 22px;
+  --w-regular: 400;
+  --w-ui: 450;
+  --w-label: 500;
+  --w-h: 550;
+  --w-title: 600;
+  --track-h1: -0.02em;
+  --track-h3: -0.01em;
+
+  /* controls (05 §9.2, on the 4px grid) */
+  --ctl-sm: 28px;
+  --ctl-md: 36px;
+  --ctl-lg: 44px;
+  --touch: 44px;
+  --min-target: 24px;
+
+  /* shell (00 §3.3) */
+  --sidebar: 248px;
+  --rail: 56px;
+  --topbar: 48px;
+  --tabbar: 56px;
+
+  /* layers */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-shell: 20;
+  --z-dropdown: 40;
+  --z-sheet: 50;
+  --z-dialog: 60;
+  --z-toast: 70;
+  --z-tooltip: 80;
+  --z-palette: 90;
+
+  /* motion (D19, 00 §3.3) */
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-leave: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-hover: ease;
+  --d-press: 110ms;
+  --d-hover: 150ms;
+  --d-tooltip: 150ms;
+  --d-page: 160ms;
+  --d-menu: 220ms;
+  --d-menu-out: 160ms;
+  --d-dialog: 280ms;
+  --d-dialog-out: 200ms;
+  --d-sheet: 400ms;
+  --d-sheet-out: 300ms;
+  --d-max: 400ms;
+  --d-reduced: 120ms;
+  --press-scale: 0.97;
+  --enter-scale: 0.97;
+  --enter-rise: 6px;
+}
+@media (min-width: 640px) {
+  :root[data-ui='ink'] { --grid-cols: 8; --grid-gutter: 20px; --page-margin: 32px; }
+}
+@media (min-width: 1024px) {
+  :root[data-ui='ink'] { --grid-cols: 12; --grid-gutter: 24px; --page-margin: 48px; }
+}
+@media (min-width: 1440px) {
+  :root[data-ui='ink'] { --page-margin: 64px; }
+}
+@media (pointer: coarse) {
+  :root[data-ui='ink'] { --ctl-md: 44px; }
+}
+
+/* Type roles: no page writes sizes by hand (01 §3.3). At most three sizes per screen plus captions. */
+@layer components {
+  :root[data-ui='ink'] .t-display { font: 500 var(--t-display) / 1.08 var(--font-read); letter-spacing: -0.02em; font-style: normal; }
+  :root[data-ui='ink'] .t-h1 { font: var(--w-title) var(--t-h1) / var(--lh-h1) var(--font-ui); letter-spacing: var(--track-h1); }
+  :root[data-ui='ink'] .t-h1-read { font: 500 var(--t-h1) / var(--lh-h1) var(--font-read); letter-spacing: var(--track-h3); }
+  :root[data-ui='ink'] .t-h2 { font: var(--w-title) var(--t-h2) / var(--lh-h2) var(--font-ui); letter-spacing: var(--track-h1); }
+  :root[data-ui='ink'] .t-h3 { font: var(--w-h) var(--t-h3) / var(--lh-h3) var(--font-ui); letter-spacing: var(--track-h3); }
+  :root[data-ui='ink'] .t-h4 { font: var(--w-h) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+  :root[data-ui='ink'] .t-ui { font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+  :root[data-ui='ink'] .t-read { font: var(--w-regular) var(--t-read) / var(--lh-read) var(--font-read); }
+  :root[data-ui='ink'] .t-sm { font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+  :root[data-ui='ink'] .t-cap { font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); color: var(--text-3); }
+  :root[data-ui='ink'] .t-code { font: var(--w-regular) var(--t-code) / var(--lh-code) var(--font-code); font-variant-ligatures: none; }
+  :root[data-ui='ink'] .t-num { font-variant-numeric: tabular-nums; }
+}
+
+/* ───────────── Base (docs/redesign/01 §7) ───────────── */
+
+:root[data-ui='ink'] {
+  accent-color: var(--text);
+  caret-color: var(--text);
+  scrollbar-gutter: stable;
+}
+:root[data-ui='ink'] body {
+  font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui);
+  font-feature-settings: var(--ui-features);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color: var(--text);
+  background-color: var(--bg);
+}
+:root[data-ui='ink'] :is(code, kbd, samp, pre) { font-family: var(--font-code); font-variant-ligatures: none; }
+/* Hindi: the interface face and the reading face for Devanagari, with taller lines (D9) */
+:root[data-ui='ink'] :lang(hi) { font-family: 'IBM Plex Sans Devanagari', var(--font-ui); line-height: 1.6; }
+:root[data-ui='ink'] :is(.t-read, .reader, .nr-prose) :lang(hi) { font-family: 'Tiro Devanagari Hindi', var(--font-read); line-height: 1.8; }
+/* Appearance under Ink (Look v7, theme/look.ts; D39, 06 E6): text size, reading font, underlined links.
+   The v6 text-size rules in index.css are neutralised first. */
+:root[data-ui='ink'] { font-size: 100%; }
+:root[data-ui='ink'][data-ink-size='sm'] { font-size: 93.75%; }
+:root[data-ui='ink'][data-ink-size='lg'] { font-size: 112.5%; }
+:root[data-ui='ink'][data-reading-font='plain'] { --font-read: var(--font-ui); }
+:root[data-ui='ink'][data-underline-links='on'] a:not([data-nav]) { text-decoration-line: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Focus (D16): 2px link colour, 2px offset; an outline, so Windows High Contrast keeps it */
+:root[data-ui='ink'] :focus { outline: none; }
+:root[data-ui='ink'] :focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] :is(input, textarea, select, [role='combobox']):focus-visible { outline-offset: 1px; }
+/* inside a list or a menu the row shows focus with a fill, not a ring */
+:root[data-ui='ink'] [data-highlighted] { background-color: var(--hover); outline: none; }
+
+:root[data-ui='ink'] ::selection { background-color: var(--selection); color: var(--text); }
+
+:root[data-ui='ink'] :is(.scroll-panel, [data-scroll='panel']) {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--text) 24%, transparent) transparent;
+  overscroll-behavior: contain;
+}
+
+/* Text */
+:root[data-ui='ink'] :is(h1, h2, h3, h4, figcaption, .t-h1, .t-h2, .t-h3, .t-h4) { text-wrap: balance; }
+:root[data-ui='ink'] :is(p, li, dd, blockquote) { text-wrap: pretty; }
+:root[data-ui='ink'] :is(table, time, .t-num, [data-num]) { font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] :is(h1, h2, h3, [id]) { scroll-margin-top: calc(var(--topbar) + 16px); }
+
+/* Links: link colour, underline on hover; always underlined in reading text */
+:root[data-ui='ink'] :is(.t-read, .prose) a {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--link) 45%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+:root[data-ui='ink'] a[data-nav] { color: inherit; }
+
+/* Touch */
+:root[data-ui='ink'] :is(button, a, [role='button'], input, label) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* Every box keeps a transparent border so Windows High Contrast draws it (D12) */
+:root[data-ui='ink'] :is(.surface, .surface-2, .surface-3, [data-slot='card'], [data-slot='popover'], [data-slot='dialog-popup'], [data-slot='sheet-popup'], [data-slot='menu-popup'], [data-slot='tooltip-popup']) {
+  border: 1px solid transparent;
+}
+
+@media (forced-colors: active) {
+  :root[data-ui='ink'] :focus-visible { outline-color: Highlight; }
+  :root[data-ui='ink'] :is(.ink-stop, .ink-line) { forced-color-adjust: none; background-color: CanvasText; }
+  :root[data-ui='ink'] [aria-current='page'] { outline: 1px solid Highlight; }
+}
+
+/* More contrast (prefers-contrast: more) */
+@media (prefers-contrast: more) {
+  :root[data-ui='ink'] { --text-2: var(--text); --text-3: var(--text-2); --hair: var(--edge); --focus-w: 3px; }
+}
+
+/* A mode change never animates (ThemeContext sets data-theme-switching for one frame) */
+:root[data-ui='ink'][data-theme-switching] :is(*, *::before, *::after) { transition: none !important; }
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-ui='ink'] { overscroll-behavior: none; }
+}
+
+@media print {
+  :root[data-ui='ink'] { --bg: #fff; --surface-1: #fff; --surface-2: #fff; --text: #000; --text-2: #222; --text-3: #444; --shadow-1: none; color-scheme: light; }
+  :root[data-ui='ink'] [data-print='hide'] { display: none !important; }
+}
+
+/* ───────────── Motion (01 §8, D19) ───────────── */
+
+/* Page change: only the main column fades and rises 6px; the shell never moves.
+   React's <ViewTransition> (AppLayout) names the page "ink-page". */
+:root[data-ui='ink']::view-transition-group(*) { animation-duration: var(--d-page); animation-timing-function: var(--ease-enter); }
+:root[data-ui='ink']::view-transition-old(.ink-page) { animation: ink-fade-out 120ms var(--ease-leave) both; }
+:root[data-ui='ink']::view-transition-new(.ink-page) { animation: ink-rise-in var(--d-page) var(--ease-enter) both; }
+:root[data-ui='ink']::view-transition-group(sidebar),
+:root[data-ui='ink']::view-transition-group(topbar),
+:root[data-ui='ink']::view-transition-group(tabbar),
+:root[data-ui='ink']::view-transition-group(callpill),
+:root[data-ui='ink']::view-transition-group(aside) { animation: none; }
+/* Navigations started from the keyboard do not animate */
+:root[data-ui='ink']:active-view-transition-type(kbd)::view-transition-group(*),
+:root[data-ui='ink']:active-view-transition-type(kbd)::view-transition-old(*),
+:root[data-ui='ink']:active-view-transition-type(kbd)::view-transition-new(*) { animation: none; }
+@keyframes ink-fade-out { to { opacity: 0; } }
+@keyframes ink-rise-in { from { opacity: 0; transform: translateY(var(--enter-rise)); } }
+@keyframes ink-fade-in { from { opacity: 0; } }
+
+/* Shared moves of one object between pages (names given by the page plans) */
+:root[data-ui='ink']::view-transition-group(.vt-shared) { animation-duration: var(--d-menu); animation-timing-function: var(--ease-move); }
+
+/* Overlays (01 §10.4). Base UI sets data-starting-style / data-ending-style and --transform-origin. */
+:root[data-ui='ink'] .ink-pop { transform-origin: var(--transform-origin); transition: opacity var(--d-menu) var(--ease-enter), transform var(--d-menu) var(--ease-enter); }
+:root[data-ui='ink'] .ink-pop[data-starting-style] { opacity: 0; transform: scale(var(--enter-scale)); }
+:root[data-ui='ink'] .ink-pop[data-ending-style] { opacity: 0; transform: scale(var(--enter-scale)); transition-duration: var(--d-menu-out); transition-timing-function: var(--ease-leave); }
+:root[data-ui='ink'] .ink-dialog { transition: opacity var(--d-dialog) var(--ease-enter), transform var(--d-dialog) var(--ease-enter); }
+:root[data-ui='ink'] .ink-dialog:is([data-starting-style], [data-ending-style]) { opacity: 0; transform: scale(var(--enter-scale)); }
+:root[data-ui='ink'] .ink-dialog[data-ending-style] { transition-duration: var(--d-dialog-out); transition-timing-function: var(--ease-leave); }
+:root[data-ui='ink'] .ink-scrim { transition: opacity 200ms var(--ease-enter); }
+:root[data-ui='ink'] .ink-scrim:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+:root[data-ui='ink'] .ink-sheet-right { transition: transform var(--d-sheet) var(--ease-sheet); }
+:root[data-ui='ink'] .ink-sheet-right:is([data-starting-style], [data-ending-style]) { transform: translateX(100%); }
+:root[data-ui='ink'] .ink-sheet-right[data-ending-style] { transition-duration: var(--d-sheet-out); }
+:root[data-ui='ink'] .ink-sheet-bottom { transition: transform var(--d-sheet) var(--ease-sheet); }
+:root[data-ui='ink'] .ink-sheet-bottom:is([data-starting-style], [data-ending-style]) { transform: translateY(100%); }
+:root[data-ui='ink'] .ink-sheet-bottom[data-ending-style] { transition-duration: var(--d-sheet-out); }
+:root[data-ui='ink'] .ink-instant { transition: none !important; }
+
+/* Reduced motion: the OS setting, or Appearance → Reduce motion (data-reduce-motion="on") */
+:root[data-ui='ink'][data-reduce-motion='on'] { --enter-rise: 0px; --press-scale: 1; --enter-scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] { --enter-rise: 0px; --press-scale: 1; --enter-scale: 1; }
+  :root[data-ui='ink']::view-transition-group(*),
+  :root[data-ui='ink']::view-transition-old(*),
+  :root[data-ui='ink']::view-transition-new(*) { animation-duration: var(--d-reduced) !important; }
+  :root[data-ui='ink']::view-transition-new(.ink-page) { animation-name: ink-fade-in; }
+  :root[data-ui='ink'] :is(.ink-pop, .ink-dialog, .ink-sheet-right, .ink-sheet-bottom) { transition: opacity var(--d-reduced) linear !important; transform: none !important; }
+}
+:root[data-ui='ink'][data-reduce-motion='on']::view-transition-new(.ink-page) { animation-name: ink-fade-in; animation-duration: var(--d-reduced); }
+:root[data-ui='ink'][data-reduce-motion='on'] :is(.ink-pop, .ink-dialog, .ink-sheet-right, .ink-sheet-bottom) { transition: opacity var(--d-reduced) linear !important; transform: none !important; }
+
+/* ───────────── Icons (01 §6.1, D21) ───────────── */
+/* Every Lucide icon, however it was imported, draws at 1.5px on screen in the
+   text colour it inherits. */
+:root[data-ui='ink'] svg.lucide { stroke-width: 1.5; }
+:root[data-ui='ink'] svg.lucide :is(path, circle, rect, line, polyline, polygon, ellipse) { vector-effect: non-scaling-stroke; }

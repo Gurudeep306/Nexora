@@ -266,6 +266,26 @@ html[data-text-size='xl'] { font-size: 112.5%; }
   --color-syntax-type: var(--syn-type);
   --color-syntax-comment: var(--syn-comment);
 
+  /* Nexora Ink names (docs/redesign/01 §3.2): bg-surface-1, text-text-2,
+     text-link, bg-stop … Their values exist only under <html data-ui="ink">.
+     (primary, on-primary and selection keep their legacy meaning here; Ink
+     parts use var(--primary) and friends directly.) */
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-hair: var(--hair);
+  --color-edge: var(--edge);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-link: var(--link);
+  --color-on-link: var(--on-link);
+  --color-stop: var(--stop);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
+  --color-on-err: var(--on-err);
+  --color-stage: var(--stage);
+
   --shadow-sm: var(--elev-1);
   --shadow: var(--elev-1);
   --shadow-md: var(--elev-2);

@@ -8,34 +8,109 @@
     at       for a prediction: the story step it asks about; the stage stops
              just before it until the learner has answered
     host     the host the app answers on (default "shop.example")
+    entry    the code file the app starts from (default the first of
+             lesson.json's `code`): a fixed version of the server is its own
+             file (code/server-prg.js), so two scenes show two worlds
+    play     'server' for a "Be the system" step: the learner answers the
+             host's requests instead of its code (roles/, P40); the actions
+             are then played one by one as the learner goes on
+    compose  true for "send your own" (lesson 02-02): under the stage, the
+             scene's first request in an editor; each Send adds a `raw`
+             action, the learner's text sent exactly as written
+  machine  the toy machine's cells (Module 15, P42): the scene plays the
+             machine instead of a browser and a server, and its actions
+             are the machine's (step, run, set, encode, reset)
+
+    worlds   { b, view, labels }: two worlds side by side (FEATURES.md B2,
+             views/time/TwoWorlds.tsx): world A is the scene itself, world B
+             the same with its own `entry` (another version of the server)
+             and/or `actions`; `view` is the view they are compared in
+             ('wire', 'server' or 'browser'); `labels` are the keys of the two
+             names, the en.md blocks `label scene.<scene>.<key>`
+    knobs    what-if knobs of the scene's own (FEATURES.md B3): each
+             { id, label, values } (label: a `label scene.<scene>.<key>`
+             block, values: the first is the default); `vary(values)` gives
+             the actions for chosen values, and turning a knob plays the scene
+             again with them (views/knobs/KnobLab.tsx). `compare` is the view
+             the "compare" button lines the two runs up in (default 'wire')
 
   A scene with no actions shows its views with nothing played yet.
 */
-import type { StoryAction, StoryRecord, StoryRun } from '../views/time/story.ts'
-import { firstActions, playStory, storyRecord } from '../views/time/story.ts'
+import type { MachineAction } from '../engines/machine/core/engine.ts'
+import type { SceneStory, StoryAction, StoryRecord, StoryRun } from '../views/time/story.ts'
+import { firstActions, machineStory, playStory, storyRecord } from '../views/time/story.ts'
 import type { ViewId } from '../views/Stage.tsx'
 import type { LessonBundle } from './content.ts'
+import type { WorldView } from '../views/time/TwoWorlds.tsx'
+import type { KnobDef, KnobValue } from '../views/knobs/knobs.ts'
 
 export interface SceneDef {
   views: ViewId[]
   parts: string[]
-  actions?: StoryAction[]
+  actions?: StoryAction[] | MachineAction[]
   at?: number
   host?: string
+  entry?: string
+  play?: 'server'
+  compose?: boolean
+  machine?: (number | string)[]
+  worlds?: { b: { entry?: string; actions?: StoryAction[] }; view: WorldView; labels: [string, string] }
+  knobs?: { id: string; label: string; values: KnobValue[] }[]
+  vary?: (values: Record<string, KnobValue>) => StoryAction[]
+  compare?: WorldView
+}
+
+/** A word of a scene's own (the en.md block `label scene.<scene>.<key>`), else the key itself. */
+export function sceneLabel(bundle: LessonBundle, sceneName: string, key: string): string {
+  return bundle.blocks[`label scene.${sceneName}.${key}`]?.trim() || key
+}
+
+/** The two records of a "two worlds" scene: the scene itself, and the same with world B's entry and actions. */
+export function worldRecords(bundle: LessonBundle, scene: SceneDef): [SceneStory, SceneStory] {
+  const a = sceneRecord(bundle, scene)
+  const b = sceneRecord(bundle, { ...scene, entry: scene.worlds?.b.entry ?? scene.entry, actions: scene.worlds?.b.actions ?? scene.actions })
+  return [a, b]
+}
+
+/** A knob scene's knobs, named in the lesson's words (views/knobs/knobs.ts KnobDef). */
+export function sceneKnobs(bundle: LessonBundle, sceneName: string, scene: SceneDef): KnobDef[] {
+  return (scene.knobs ?? []).map((k) => ({ id: k.id, label: k.label, name: sceneLabel(bundle, sceneName, k.label), values: k.values }))
+}
+
+/** A knob scene's opening record, ready for the knob lab; null when the scene has no knobs or plays the toy machine. */
+export function knobRecord(bundle: LessonBundle, scene: SceneDef): StoryRecord | null {
+  if (!scene.vary || !scene.knobs?.length) return null
+  const record = variedRecord(sceneRecord(bundle, scene), scene)
+  return record.engine === 'browser' ? record : null
+}
+
+/** A knob scene's record with the actions its chosen values give (the defaults when none are chosen). */
+export function variedRecord(record: SceneStory, scene: SceneDef): SceneStory {
+  if (!scene.vary || !scene.knobs?.length || record.engine !== 'browser') return record
+  const values: Record<string, KnobValue> = {}
+  for (const k of scene.knobs) {
+    const v = record.knobs[k.id]
+    values[k.id] = v !== undefined && k.values.includes(v) ? v : k.values[0]!
+  }
+  return { ...record, actions: scene.vary(values) }
 }
 
 const base = (f: string) => f.split('/').pop()!
 
 /** The story record a scene plays: the lesson's code on its host, the scene's actions, seed 1. */
-export function sceneRecord(bundle: LessonBundle, scene: SceneDef): StoryRecord {
+export function sceneRecord(bundle: LessonBundle, scene: SceneDef): SceneStory {
+  if (scene.machine) return machineStory(scene.machine, (scene.actions ?? []) as MachineAction[])
   const files: Record<string, string> = {}
   for (const [path, text] of Object.entries(bundle.files)) files[base(path)] = text
-  const entry = base(bundle.lesson.code[0] ?? 'server.js')
-  return storyRecord({ files, entry, host: scene.host ?? 'shop.example' }, [...(scene.actions ?? [])])
+  const entry = base(scene.entry ?? bundle.lesson.code[0] ?? 'server.js')
+  // A played scene opens on its first action: the learner's answers and the rest follow as they go on (roles/RoleStage).
+  const story = (scene.actions ?? []) as StoryAction[]
+  const actions = scene.play === 'server' ? story.slice(0, 1) : [...story]
+  return storyRecord({ files, entry, host: scene.host ?? 'shop.example', ...(scene.play === 'server' ? { played: true } : {}) }, actions)
 }
 
 /** The record cut before the step a prediction asks about (the stage waits there until the answer). */
-export function beforeAnswer(record: StoryRecord, scene: SceneDef): StoryRecord {
+export function beforeAnswer<R extends SceneStory>(record: R, scene: SceneDef): R {
   return scene.at ? firstActions(record, scene.at - 1) : record
 }
 
@@ -46,7 +121,7 @@ export function openingStep(run: StoryRun, scene: SceneDef, answered: boolean): 
   return run.steps.length - 1
 }
 
-export type Player = (record: StoryRecord) => Promise<StoryRun>
+export type Player = (record: SceneStory) => Promise<StoryRun>
 
 /** Plays each record once (the same record always gives the same run, story.ts). */
 export function cachedPlayer(play: Player): Player {
@@ -64,7 +139,8 @@ export function cachedPlayer(play: Player): Player {
 }
 
 /** Plays a story in the page: the Browser model with the Sandbox's code in a worker. */
-export async function playInPage(record: StoryRecord): Promise<StoryRun> {
+export async function playInPage(record: SceneStory): Promise<StoryRun> {
+  if (record.engine === 'machine') return playStory(record, { sandbox: () => Promise.reject(new Error('the toy machine needs no server')) })
   const { Sandbox } = await import('../engines/sandbox/engine.ts')
   return playStory(record, { sandbox: (o) => Sandbox.app(o) })
 }

@@ -5,11 +5,16 @@ const { persistUpload } = require("../upload-store");
 const { isSetAvatar, normalizeAvatar } = require("../avatar-set");
 const { regenerateSession, sanitizeSessionUser } = require("../middleware/auth");
 const { renameUserEverywhere } = require("../user-rename");
-const { isOwnerName, mayEnterPrivateSite } = require("../authz/permissions");
+const { isOwnerName } = require("../authz/permissions");
 const { getSettings, privateModeActive } = require("../authz/site-settings");
-const { banPayload, loadUserAccess, privatePayload } = require("../authz/access");
-const { createResetToken, findResetToken, consumeResetToken, SELF_TTL, MIN_PASSWORD } = require("../password-reset");
-const { emailConfigured, sendEmail, resetEmail } = require("../email");
+const { banPayload } = require("../authz/access");
+const { createResetToken, findResetToken, consumeResetToken, SELF_TTL } = require("../password-reset");
+const { passwordProblem } = require("../pwned");
+const { notHiddenSql } = require("../members/hidden");
+const { finishSignIn, signInRefusal } = require("../auth-signin");
+const throttle = require("../login-throttle");
+const { emailConfigured, sendEmail, resetEmail, confirmEmailEmail, emailChangedEmail } = require("../email");
+const emailChange = require("../email-change");
 const { deployConfig } = require("../deploy-config");
 
 // Reset links always point at the site's own address (never the request's
@@ -62,7 +67,15 @@ function createAuthRouter(deps) {
     skipSuccessfulRequests: true,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { ok: false, error: "Too many sign-in attempts — try again in a few minutes." },
+    // The form counts down, so the answer says how long to wait (docs/redesign/06 B).
+    handler: (req, res, _next, options) => {
+      const reset = req.rateLimit?.resetTime ? new Date(req.rateLimit.resetTime).getTime() : Date.now() + options.windowMs;
+      res.status(options.statusCode).json({
+        ok: false,
+        error: "Too many sign-in attempts — try again in a few minutes.",
+        retryAfter: Math.max(1, Math.ceil((reset - Date.now()) / 1000)),
+      });
+    },
   });
   const registerLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -81,7 +94,27 @@ function createAuthRouter(deps) {
   // and a wrong password take about the same time.
   let dummyHashPromise = null;
   const dummyHash = () => (dummyHashPromise ||= hashPassword("nexora-dummy-password"));
-  const LOGIN_FAILED = "Incorrect username or password";
+  const LOGIN_FAILED = "That username or password didn't match.";
+
+  // The per-account wait (src/login-throttle.js): the same 429 shape as loginLimiter.
+  const tooMany = (res, seconds) => {
+    res.set("Retry-After", String(seconds));
+    return res.status(429).json({ ok: false, error: "Too many sign-in attempts — try again in a few minutes.", retryAfter: seconds });
+  };
+
+  // Up to two free usernames close to a taken one ("asha" → "asha_cs", "asha7"), for the sign-up form.
+  async function usernameSuggestions(name) {
+    const base = name.slice(0, 17);
+    const tries = [`${base}_cs`, `${base}7`, `${base}_dev`, `${base}_42`, `${base}_io`];
+    for (let n = 2; n < 100; n++) tries.push(`${base}${n}`);
+    const out = [];
+    for (const t of tries) {
+      if (out.length >= 2) break;
+      if (t.length > 20 || t.toLowerCase() === name.toLowerCase()) continue;
+      if (!(await findUsernameNoCase(t))) out.push(t);
+    }
+    return out;
+  }
 
   router.get("/api/auth/status", (req, res) => {
     const sessionUser = getSessionUser(req);
@@ -138,7 +171,8 @@ function createAuthRouter(deps) {
           });
       }
       const exists = await findUsernameNoCase(username);
-      res.json({ ok: true, available: !exists });
+      if (!exists) return res.json({ ok: true, available: true });
+      res.json({ ok: true, available: false, suggestions: await usernameSuggestions(username) });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }
@@ -219,14 +253,13 @@ function createAuthRouter(deps) {
       // A pending GitHub/Google login supplies the verified identity; otherwise
       // a password is required.
       const oauth = req.session?.oauthUser || null;
-      if (!oauth && (!password || typeof password !== "string" || password.length < 6)) {
-        return res.status(400).json({ ok: false, error: "Password must be at least 6 characters" });
+      if (!oauth) {
+        const problem = await passwordProblem(password);
+        if (problem) return res.status(400).json({ ok: false, error: problem });
       }
       if (oauth) {
-        const linked = await get("SELECT username FROM users WHERE auth_provider=? AND provider_id=?", [
-          oauth.provider,
-          String(oauth.providerId),
-        ]);
+        // Its first provider or one connected later (src/identities.js).
+        const linked = await require("../identities").findLinked(oauth.provider, oauth.providerId);
         if (linked) {
           return res.status(409).json({ ok: false, error: `This ${oauth.provider} account is already linked to @${linked.username}` });
         }
@@ -286,13 +319,25 @@ function createAuthRouter(deps) {
           .status(400)
           .json({ ok: false, error: "Username and password required" });
       }
-      const clean = username.replace(/[^a-zA-Z0-9_]/g, "");
-      const user = await get("SELECT * FROM users WHERE username=?", [clean]);
+      // A username, or the email on the account (the sign-in field says "Username or email").
+      const byEmail = username.includes("@");
+      const clean = byEmail ? username.trim().toLowerCase().slice(0, 254) : username.replace(/[^a-zA-Z0-9_]/g, "");
+      // Checked before anything else, for names that exist and names that don't alike.
+      const wait = await throttle.waitFor(clean);
+      if (wait) return tooMany(res, wait);
+      const failed = async () => {
+        const secs = await throttle.recordFailure(clean);
+        return secs ? tooMany(res, secs) : res.status(401).json({ ok: false, error: LOGIN_FAILED });
+      };
+      // An email that two accounts share signs neither in (the person uses the username instead).
+      const user = byEmail
+        ? await all("SELECT * FROM users WHERE lower(email)=? LIMIT 2", [clean]).then((rows) => (rows.length === 1 ? rows[0] : null))
+        : await get("SELECT * FROM users WHERE username=?", [clean]);
       // Same answer (and roughly the same time) for an unknown user and a
       // wrong password, so the form can't be used to probe for accounts.
       if (!user) {
         await verifyPassword(password, await dummyHash()).catch(() => false);
-        return res.status(401).json({ ok: false, error: LOGIN_FAILED });
+        return failed();
       }
 
       // Accounts created through GitHub/Google have no password: never let
@@ -304,32 +349,114 @@ function createAuthRouter(deps) {
         });
       }
       const valid = await verifyPassword(password, user.password_hash);
-      if (!valid)
-        return res.status(401).json({ ok: false, error: LOGIN_FAILED });
+      if (!valid) return failed();
+      await throttle.clearFailures(clean);
 
       // Banned / suspended accounts, and everyone without access while the
       // site is private, are turned away after the password check (so the
       // answer reveals nothing to someone who doesn't know the password).
-      const access = await loadUserAccess(user.username);
-      if (access?.ban) return res.status(403).json(banPayload(access.ban));
-      const site = await getSettings();
-      if (privateModeActive(site) && !mayEnterPrivateSite(access)) {
-        return res.status(403).json(privatePayload(site));
-      }
-
-      // Lazy migration: accounts from before the avatar set still hold an old
-      // generated/preset value; store their default set avatar on sign-in.
-      if (!isSetAvatar(user.avatar)) {
-        user.avatar = normalizeAvatar(user.avatar, user.username);
-        await run("UPDATE users SET avatar=? WHERE username=?", [user.avatar, user.username]).catch(() => {});
-      }
-
-      // New session id on sign-in (prevents session fixation).
-      await regenerateSession(req);
-      persistSessionUser(req, user);
-      res.json({ ok: true, user: sanitizeSessionUser(user) });
+      // The same final steps as a passkey sign-in (src/auth-signin.js).
+      await finishSignIn(req, res, user, { run, persistSessionUser, remember: req.body.remember !== false });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
+    }
+  });
+
+  /* ── Change email (docs/redesign/06 E2; src/email-change.js) ──────
+     The new address and, when the account has one, the current password.
+     With email set up the new address confirms through a one-time link
+     and the old one is told; without it the change happens at once. */
+  const emailLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { ok: false, error: "Too many attempts — try again in a few minutes." },
+  });
+  const confirmLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { ok: false, error: "Too many attempts — try again in a few minutes." },
+  });
+  const tellOldAddress = async (username, oldEmail, newEmail) => {
+    if (!oldEmail || oldEmail.toLowerCase() === newEmail || !(await emailConfigured())) return;
+    await sendEmail({ to: oldEmail, ...emailChangedEmail({ username, masked: emailChange.maskEmail(newEmail) }) }).catch((e) => console.error("[email change] notice failed:", e.message));
+  };
+
+  router.get("/api/user/email", requireAuthenticatedUser, async (req, res) => {
+    try {
+      const me = getSessionUser(req).username;
+      const row = await get("SELECT email, password_hash FROM users WHERE username=?", [me]);
+      res.json({ ok: true, email: row?.email || null, hasPassword: !!row?.password_hash, pending: await emailChange.pendingEmailChange(me), emailOn: await emailConfigured() });
+    } catch (e) {
+      res.status(500).json({ ok: false, error: errMessage(e) });
+    }
+  });
+
+  router.post("/api/user/email", requireAuthenticatedUser, emailLimiter, async (req, res) => {
+    try {
+      const me = getSessionUser(req).username;
+      const email = emailChange.cleanEmail(req.body?.email);
+      if (!email) return res.status(400).json({ ok: false, error: "That doesn't look like an email address." });
+      const user = await get("SELECT username, email, password_hash FROM users WHERE username=?", [me]);
+      if (!user) return res.status(404).json({ ok: false, error: "User not found" });
+      if (user.password_hash) {
+        const pw = req.body?.currentPassword;
+        if (!pw || typeof pw !== "string") return res.status(401).json({ ok: false, error: "Current password is required" });
+        if (!(await verifyPassword(pw, user.password_hash))) {
+          return res.status(401).json({ ok: false, error: "Current password is incorrect" });
+        }
+      }
+      if ((user.email || "").toLowerCase() === email) return res.status(400).json({ ok: false, error: "That is already your email." });
+      if (await emailChange.emailTaken(email, me)) return res.status(409).json({ ok: false, error: "Another account uses that email." });
+      if (await emailConfigured()) {
+        const { token, expiresAt } = await emailChange.createEmailChange(me, email);
+        const link = `${String(siteBase()).replace(/\/+$/, "")}/api/user/email/confirm/${token}`;
+        await sendEmail({ to: email, ...confirmEmailEmail({ username: me, email, link, hours: emailChange.TTL / 3600000 }) });
+        return res.json({ ok: true, pending: { email, expiresAt } });
+      }
+      await run("UPDATE users SET email=? WHERE username=?", [email, me]);
+      await emailChange.cancelEmailChange(me);
+      const fresh = await get("SELECT * FROM users WHERE username=?", [me]);
+      if (fresh) persistSessionUser(req, fresh);
+      res.json({ ok: true, email, pending: null });
+    } catch (e) {
+      res.status(500).json({ ok: false, error: errMessage(e) });
+    }
+  });
+
+  router.delete("/api/user/email/pending", requireAuthenticatedUser, async (req, res) => {
+    try {
+      await emailChange.cancelEmailChange(getSessionUser(req).username);
+      res.json({ ok: true });
+    } catch (e) {
+      res.status(500).json({ ok: false, error: errMessage(e) });
+    }
+  });
+
+  // The link in the confirmation email: the token is the key, so it works on
+  // any device, signed in or not (it passes private mode, src/authz/access.js).
+  router.get("/api/user/email/confirm/:token", confirmLimiter, async (req, res) => {
+    const done = (state) => res.redirect(302, `/settings/profile?email=${state}`);
+    try {
+      const row = await emailChange.consumeEmailChange(req.params.token);
+      if (!row) return done("expired");
+      if (await emailChange.emailTaken(row.email, row.username)) return done("taken");
+      const before = await get("SELECT email FROM users WHERE username=?", [row.username]);
+      if (!before) return done("expired");
+      await run("UPDATE users SET email=? WHERE username=?", [row.email, row.username]);
+      const me = getSessionUser(req);
+      if (me?.username === row.username) {
+        const fresh = await get("SELECT * FROM users WHERE username=?", [row.username]);
+        if (fresh) persistSessionUser(req, fresh);
+      }
+      await tellOldAddress(row.username, before.email, row.email);
+      done("changed");
+    } catch (e) {
+      console.error("[email change] confirm failed:", e.message);
+      done("expired");
     }
   });
 
@@ -386,9 +513,8 @@ function createAuthRouter(deps) {
   router.post("/api/user/reset", resetLimiter, async (req, res) => {
     try {
       const { token, password } = req.body || {};
-      if (typeof password !== "string" || password.length < MIN_PASSWORD || password.length > 200) {
-        return res.status(400).json({ ok: false, error: `Use a password of at least ${MIN_PASSWORD} characters` });
-      }
+      const problem = await passwordProblem(password);
+      if (problem) return res.status(400).json({ ok: false, error: problem });
       const row = await findResetToken(token);
       if (!row || !(await consumeResetToken(token))) {
         return res.status(400).json({ ok: false, error: "This link has expired or was already used. Ask for a new one." });
@@ -396,7 +522,13 @@ function createAuthRouter(deps) {
       await run("UPDATE users SET password_hash=? WHERE username=?", [await hashPassword(password), row.username]);
       // Every other device signs in again with the new password.
       await run("DELETE FROM sessions WHERE json_extract(sess, '$.user.username') = ?", [row.username]).catch(() => {});
-      res.json({ ok: true, username: row.username });
+      // The link proved access, so this device is signed in (docs/redesign/06 B5), through the same
+      // checks as any sign-in. A banned account, or anyone without access while the site is private,
+      // keeps the new password but is not signed in (signedIn: false).
+      const user = await get("SELECT * FROM users WHERE username=?", [row.username]);
+      await throttle.clearFailures(row.username);
+      if (!user || (await signInRefusal(user))) return res.json({ ok: true, username: row.username, signedIn: false });
+      await finishSignIn(req, res, user, { run, persistSessionUser, extra: { username: row.username, signedIn: true } });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }
@@ -430,14 +562,8 @@ function createAuthRouter(deps) {
           return res.status(404).json({ ok: false, error: "User not found" });
 
         if (password && typeof password === "string") {
-          if (password.length < 6) {
-            return res
-              .status(400)
-              .json({
-                ok: false,
-                error: "Password must be at least 6 characters",
-              });
-          }
+          const problem = await passwordProblem(password);
+          if (problem) return res.status(400).json({ ok: false, error: problem });
           if (user.password_hash) {
             if (!currentPassword) {
               return res
@@ -603,10 +729,12 @@ function createAuthRouter(deps) {
       const q = (req.query.q || "").trim();
       if (!q || q.length < 2) return res.json({ ok: true, users: [] });
       const users = await all(
-        "SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users WHERE username LIKE ? OR display_name LIKE ? LIMIT 20",
+        // The deleted-member placeholder is not a person and is never found (src/members/hidden.js).
+        `SELECT username, display_name, avatar, avatar_url, role, status, last_seen FROM users
+         WHERE (username LIKE ? OR display_name LIKE ?) AND ${notHiddenSql("username")} LIMIT 20`,
         [`%${q}%`, `%${q}%`],
       );
-      res.json({ ok: true, users });
+      res.json({ ok: true, users: await require("../member-privacy").scrubPresence(users, getSessionUser(req)?.username || null) });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }

@@ -3,6 +3,8 @@
   in a dense table, and the signed-in student always visible (pinned at the
   bottom when outside the shown rows).
 */
+import { useInk } from '@/lib/ink'
+import GateLeaderboardInk from './ink/GateLeaderboardInk'
 import { useState } from 'react'
 import { Avatar, Card, Skeleton } from '@/components/ui'
 import { Icon } from '@/components/icon/Icon'
@@ -23,7 +25,12 @@ const PERIODS: { id: Period; label: string }[] = [
   { id: 'all', label: 'All time' },
 ]
 
+/** Nexora Ink (04 §3.13) or today's look, by the site switch. */
 export default function GateLeaderboardPage() {
+  return useInk() ? <GateLeaderboardInk /> : <GateLeaderboardPageOld />
+}
+
+function GateLeaderboardPageOld() {
   const [exam] = useGateExam()
   const { user } = useAuth()
   const [period, setPeriod] = useState<Period>('week')

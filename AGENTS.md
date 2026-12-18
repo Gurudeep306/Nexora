@@ -1,8 +1,8 @@
 # Nexora — guide for every AI agent
 
 Read this before working in this repository. It is the shared context for every
-model that works here: Claude Code, Codex, Mistral Vibe, and every model Hive
-runs (its agents, its Copilot and its project chats). Keep it current: when you
+model that works here: Claude Code, Codex, Mistral Vibe and any other
+agent. Keep it current: when you
 learn something every future agent needs, add it here in the same pull request.
 
 ## What Nexora is
@@ -21,8 +21,6 @@ learning platform for Indian students. Every idea is animated step by step.
 - **Practice/Judge**: problems from Codeforces, CodeChef, AtCoder, LeetCode,
   SPOJ and Project Euler, judged in 30+ languages, with XP, streaks and the
   11-tier Rift levels from Bit to ∞ Overflow.
-- **Hive** (`/hive`, staff only): the team's multi-agent AI workspace, used to
-  build Nexora itself. See [Hive](#hive) below.
 
 ## How the owner wants work done
 
@@ -53,14 +51,12 @@ The owner is the founder. These preferences come from many sessions. Follow them
   green CI, then squash-merge. **Merging to `main` deploys the live site**:
   once CI passes, the "Deploy site" workflow ships it to the server in India
   (an Azure VM; the database is Turso in Mumbai). See `docs/deploy/SERVER.md`.
-  Render is suspended. Hive's always-on worker machines are separate (AWS).
+  Render is suspended.
 - No force-pushes. No rewriting someone else's history.
 - Never commit secrets (`.env`, keys, tokens). Never send the owner's or users'
   personal data (emails, names) to outside services.
 - Don't put model names or ids in commit messages, PR titles or code comments.
 - Never skip, disable or delete a test to get CI green. Fix the cause.
-- The Hive Copilot's permission to merge is an admin-only switch and is **off
-  by default**. Don't turn it on yourself.
 - Several free accounts per person at one provider, or sharing one person's
   plan across many people, breaks providers' terms. Don't build or suggest it.
   Each staff member can add their own keys, and paid plans can be connected
@@ -75,22 +71,21 @@ The owner is the founder. These preferences come from many sessions. Follow them
 
 | Path | What's there |
 |---|---|
-| `src/routes/` | API routers (auth, learn, gate, gate-me, gate-notes, hive, hive-v4, hive-ops, admin, social, …) |
+| `src/routes/` | API routers (auth, learn, gate, gate-me, gate-notes, admin, social, …) |
 | `src/gate/` | GATE grading, spaced-repetition review, figures |
 | `src/db.js`, `src/db-stores.js` | Database layer. Tables are split into stores (core, hive, files, cache, logs), each optionally its own database; no statement may touch two stores (`docs/ops/DATA_SPLIT.md`) |
 | `src/nexus/` | Nexus subjects, mastery and per-user cache (`invalidateNexusUser` on every progress write) |
 | `src/learn/` | Learn problems (`src/learn/problems/<topic>.json`) |
-| `src/hive/` | Hive: agents, router, keys, Copilot, Dispatcher, Drive, health, providers |
-| `client/src/pages/` | Site pages; `client/src/hive/` is the Hive app |
+| `src/vault.js` | Encryption for stored secrets (provider keys, tokens); see [Hive (moved out)](#hive-moved-out) |
+| `client/src/pages/` | Site pages |
 | `client/src/learn/` | Learn engine and course content (`AUTHORING.md` explains it) |
 | `client/src/viz/` | Animation player and scene schema |
 | `content/nexus/` | One JSON file per subject, plus streams, routes and hubs |
 | `content/gate-notes/`, `public/gate-fig/` | GATE notes and figures. The past-paper PDFs and third-party reference notes are in the private repo `Gurudeep306/Materials` (clone it next to this one; the GATE scripts find it there or via `GATE_PYQ_DIR`) |
 | `scripts/learn/` | Problem and solution build/verify pipeline |
-| `bridge/` | Hive bridge (runs Claude Code / Codex / Vibe on a worker machine) |
 | `deploy/` | Deploy configs; `deploy/model-farm/` serves open models on a GPU; `deploy/coder-model/` runs NexoraGuru's own small coding model on a free Oracle server (the Solve page's AI tests); `deploy/voice-server/` runs its own free Indian voices there (HeadTTS + Kokoro, exact lip shapes for the virtual teacher) |
 | `desktop/` | NexoraGuru for Mac and Windows (Tauri 2, one codebase): a built-in bridge serves the site's current pages (built-in copy offline) and passes data to the server with the sign-in kept in the app; self-updates from the `desktop` GitHub release. Built and install-tested on real Macs and Windows by `.github/workflows/desktop-apps.yml`. The sign-in page's side panel offers the installers in one small "Get the app" capsule (`AuthShell.tsx`, links in `lib/desktopApp.ts`; the visitor's computer first, hidden on phones and inside the app). Sign-in: Google and GitHub run in the browser (Google refuses app windows; GitHub's own "Continue with Google" and passkeys fail in them) and hand back a one-time pass (`src/app-handoff.js`, `POST /auth/app-pass`, `tests/app-handoff.test.js`). See `desktop/README.md` |
-| `docs/` | `docs/hive/GUIDE.md`, `docs/gate/*`, `docs/ui/*`, `docs/ops/*`; `docs/engineering/` is the Nexora Engineering plan (not built yet) |
+| `docs/` | `docs/gate/*`, `docs/ui/*`, `docs/ops/*`; `docs/engineering/` is the Nexora Engineering plan (not built yet) |
 | `tests/` | Server tests (`node --test`) |
 
 ## Commands
@@ -106,7 +101,6 @@ cd client && npx vite build                   # production build
 npm run notes:check                           # GATE notes integrity
 npm run nexus:check                           # Nexus subject files
 node scripts/gate/audit-render.mjs --solutions # GATE questions display cleanly
-node scripts/hive-demo.js                     # Hive demo with mock providers (login owner / owner123)
 ```
 
 Learn problems:
@@ -129,6 +123,38 @@ Server tests that start their own server get a free port from
 from a range, since test files run in parallel and a clash fails the run.
 
 ## Design and UI conventions
+
+- **Nexora Ink (in progress; owner approved 2026-12-17).** The final redesign
+  of the whole site is being built behind the site switch `ui_ink`
+  (`off` / `staff` / `on`, Admin → Site). Its plan is `docs/redesign/`: start
+  with `README.md`; `00-decisions.md` is the ruling document and
+  `07-build-order.md` the phases and the checklist every pull request passes;
+  the owner's answers are in `OWNER-REVIEW.md`. Lane C
+  (`docs/engineering/HANDOFF.md`) builds it. New look: write every new style
+  under `:root[data-ui='ink']` and choose new pages with `useInk()`; members
+  see today's look until the flip (phase 13, which needs the owner's yes).
+  Until then the rules below still hold for the old look; where they
+  disagree with `00-decisions.md`, the Ink plan wins for everything built
+  under the switch.
+  The performance budget (`07-build-order.md` §4) is checked by
+  `scripts/redesign/budget.mjs`: `npm run ink:budget` (first-load chunks
+  against `scripts/redesign/budget-baseline.json`, in CI) and `npm run
+  ink:vitals` (LCP, CLS and INP on the phone profile, switch off and on);
+  results in `docs/redesign/perf-budget.md`. No font preload: measured, it
+  delayed LCP.
+  The shell's foundations (phase 3.1–3.3, `docs/redesign/02-shell.md`): the
+  app runs on React Router's data router (`App.tsx`: `createBrowserRouter`
+  under one `Root`; `<ScrollRestoration>` keyed by `lib/scrollKeys.ts`, so a
+  `?query` change keeps the scroll). Change server data with `lib/mutate.ts`
+  (optimistic cache update, `Idempotency-Key`, rollback with an inline
+  `ErrorRow`, Undo); the server dedupes keyed writes (`src/idempotency.js`,
+  table `idem_keys` in the cache store). Empty, loading and error states come
+  from `components/page/` (`Empty`, `Delayed`, `Skeletons`, `ErrorRow`,
+  `Spinner`); toasts only through `components/shell/feedback/toast.ts`
+  (undo and background events; errors inline). Every place in the new shell
+  comes from `components/shell/nav.ts` (areas, `g` keys, Staff items,
+  `crumbs()`); shell state lives in `shellStore.ts` (`nexora:shell` per
+  device, settings key `ui_shell` per account, checked by `src/ui-shell.js`).
 
 - **The calm look (owner's choice, 2026-12) is the bar for every page.**
   Read `docs/ui/benchmark.md` (the quality bar and the gates) and
@@ -188,15 +214,6 @@ from a range, since test files run in parallel and a clash fails the run.
   `state-info`.
 - Light and dark themes must both work. Respect `prefers-reduced-motion`.
   Layouts must work at phone width with no horizontal scroll.
-- Hive screens are built from the Hive kit (`client/src/hive/kit/`) on the
-  site's own theme ("the desk", `docs/ui/hive-desk.md`; mark and boot screen
-  in `hive/HiveLogo.tsx` and `hive/HiveBoot.tsx`):
-  - `--hv-*` tokens
-  - `StatusPill`, `Row`/`RowList`, `DataTable`, `SegmentedControl`,
-    `Composer`, `StackedBars`/`Sparkline`, `Empty`
-  - a plain page header (title plus one short line)
-  - one primary button per page
-  - no raw ids shown to people
 
   No hexagons, honeycomb patterns, glow blobs or gradient text.
   `docs/ui-changes.md` has the full rules, the old-URL redirects and how the
@@ -209,13 +226,15 @@ from a range, since test files run in parallel and a clash fails the run.
   its own picture in every language. A new structure needs a fixture in
   `tests/fixtures/dryrun-structures/` and its expectation in
   `tests/dryrun-structures.test.js`. No step may have an empty stage.
-- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab` in dev). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar.
+- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab`: open in dev, staff only on the live site). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar. Under Nexora Ink the library draws the figure grammar (`motion/grammar.ts`, 03 §G): states `current`/`compared`/`visited`/`named`/…, at most one current, two compared, one named and one fault per frame (a ratchet in `tests/fixtures/motion-state-limits.json`; a new animation must keep the limits), and `MotionPlayer` becomes the frameless `Figure` shell.
 - **Premium look, site-wide (2026).** See `docs/ui/premium.md`:
   - The NexoraGuru mark is "One line": the N and G written by hand in one
-    line of ink with a shared stem, and a clay full stop where the pen stops
+    line of ink with a shared stem, and a vermilion full stop where the pen stops
     (`MARK_N`, `MARK_G`, `MARK_DOT` and `markSvg` in
     `client/src/components/brand/traversal.ts`). The ink takes the text colour;
-    the full stop is clay. It is drawn to be animated: `LogoMark interactive`
+    the full stop is vermilion (`MARK_STOP`: `#CE2C1D` on light grounds,
+    `#F75F4C` on dark; `var(--mark-stop)` in the page; owner's choice
+    2026-12-17, tested by `tests/brand-mark.test.js`). It is drawn to be animated: `LogoMark interactive`
     writes it once (top bar, landing, sign-in), `LogoMark write` writes it on
     mount, and `MarkLoader` keeps writing it (the page loader); the boot screen
     in `client/index.html` writes it in plain CSS. Don't add gradients, glows
@@ -234,7 +253,7 @@ from a range, since test files run in parallel and a clash fails the run.
   theme, Nexora "calm" (`client/src/theme/palettes.ts`, style `nexora` in
   `theme/styles.ts`), in light and dark (owner's choice, 2026-12: exactly two
   themes; only Light and Dark are offered, no System, and dark is the default). Each mode has two tones, chosen separately in Appearance → Theme (owner's choice, 2026-12): dark Indigo night (default) or Graphite, light Frost (default) or Paper (`TONES` in `palettes.ts`, Radix gray and sand, generated by `scripts/theme/radix-palette.mjs`; `theme/tone.ts` writes `data-tone-dark`/`data-tone-light`; checked with every accent by `tests/theme-contrast.test.js`). The legacy `midnight` palette id and hidden `studio` style resolve
-  to the same colours so saved looks and the Hive desk still work; retired
+  to the same colours so saved looks still work; retired
   looks migrate in `look.ts`. People can still choose an accent (`ACCENTS`)
   and a text ink (`INKS`), each checked for contrast by
   `tests/theme-contrast.test.js`, plus faces, text size and the Dock
@@ -272,8 +291,7 @@ from a range, since test files run in parallel and a clash fails the run.
   and shell rules under `[data-kit='journal']` in `theme/styles.css` (every
   theme sets `data-kit="journal"`; to branch in code use `isJournalKit()`).
   Clay is never text; one clay action per screen; no shadows, glows or
-  gradients. Hive wears the same look, dressed as "the desk" for a work tool
-  (`docs/ui/hive-desk.md`). See `docs/ui/field-journal.md`. Every animation there is a real lesson (binary search, round-robin,
+  gradients. See `docs/ui/field-journal.md`. Every animation there is a real lesson (binary search, round-robin,
   BFS) or shows real numbers. Copy stays true to the site: no invented stats.
 - **Notes and lessons** share one reader (`styles/reader.css`): a lesson list on
   the left and "On this page" on the right, each folding to a slim strip (the
@@ -352,6 +370,13 @@ from a range, since test files run in parallel and a clash fails the run.
   ("RTP extension ID reassignment") the link rebuilds itself from the side
   that started it (`mesh.ts`, unstick/rebuild); keep that. Large audiences need the video server (Cloudflare or LiveKit,
   Admin → Live); direct mode holds 5 devices.
+  Rooms have a name the host changes (`PATCH /api/live/rooms/:code`); a
+  lecture opens in `prelive` until the teacher's `POST …/golive`. In
+  `signal.js` hands queue by `raisedAt` (raising again goes last) and lower
+  themselves after the owner's own `spoke` ping (3 s, mic on); `caption` and
+  `laser` pass straight on to the room, never stored, each with its own
+  per-socket budget, and lecture viewers send neither. Tests start their
+  server with `tests/helpers/live-server.js`.
 - **Messages, alerts and invites**: chats live in Community → Messages
   (`/social?tab=messages`; `/messages` only redirects there). That view fits
   the window exactly (`useFitHeight` in `MessagesTab.tsx`) so only the chat
@@ -491,7 +516,12 @@ from a range, since test files run in parallel and a clash fails the run.
   off-topic and live-exam turns get a rule reply. It walks only free
   providers (Admin → AI models, `features.tutor` first) and fails over; if
   all fail it answers from the verified solution or says it can't, never
-  guesses. **Code by voice** (`voice/code/`, lane C, no AI): with a code
+  guesses. Hint mode (`mode: 'hint'`, `target: { kind, id }`, no text = next
+  rung) feeds the "Stuck?" strip: rungs given today are kept per member and
+  item (`src/voice/hints.js`, India's day; `GET /api/voice/guru/ladder`),
+  each named (Nudge … Verified solution), with cites only to our own lesson
+  sections from the notes' coverage map (`src/voice/cites.js`; never worked
+  examples or the "GATE questions" section). **Code by voice** (`voice/code/`, lane C, no AI): with a code
   editor in use the mic edits it — "line 12 pe jao", "rename i to j" (skips
   strings, comments and fields), "for loop 0 se n tak" (written in the
   editor's language), "read line 5", "read my code", "undo"; each edit is one
@@ -589,38 +619,24 @@ from a range, since test files run in parallel and a clash fails the run.
   never in this one.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
-## Hive
+## Hive (moved out)
 
-Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
-`docs/hive/GUIDE.md`, and what has been built is in `docs/hive/HISTORY.md`.
+Hive, the multi-agent AI workspace, is no longer part of Nexora. It runs as
+its own app from the `Gurudeep306/hivedev` repository; its guide and history
+moved there (`docs/hive/`). Nexora keeps only:
 
-- **Copilot**: the owner's chief of staff. Claude (on the owner's plan) leads:
-  it plans, starts sessions, gives work to the right agents, checks the
-  results and reports back. It can do anything the owner can do in Hive
-  through its tools. "Save Claude tokens" is on by default: other models do the
-  work, and a reviewer from a different model family checks it. Claude-only
-  areas (signature UI, shaders, architecture, final review) always go to Claude.
-- **Agents**: Claude Code, Codex and Mistral Vibe run on the always-on worker
-  machine `hive-worker` (AWS EC2) through the bridge, on the owner's plans.
-  API models are added as keys under Keys & limits: free sources, OpenRouter,
-  Groq, Gemini, the GPU farm, OneAIAPIKey and more. Only models that answered a
-  real test call are offered.
-- **Router**: picks the best model per kind of work, with quality first.
-  Hard engineering needs a high bar (normally Claude). Measured speed decides
-  between models of similar quality.
-- **Projects**: any GitHub repo, opened as a project with a brief written from
-  its code. Each project has its own chat. Machine agents get the repo cloned
-  onto their machine automatically.
-- **Context**: this file is given to every agent and every project chat. Shared
-  project memory (Hive → Memory) holds facts the team adds over time.
+- `src/vault.js`, the encryption for stored secrets (provider keys, tokens,
+  service credentials). Its key comes from `HIVE_SECRET`: the name is
+  historical, and changing it makes every stored secret unreadable.
+- The `hive` database store (`hive_*` tables), left in place so its data is
+  not lost. Nothing in Nexora reads or writes it.
 
 ## Where things stand
 
 - Done: the landing and login redesign; the DSA course chapters published so
   far; the GATE platform (practice, review, tests, notes, figures); Nexus;
-  Hive with the Copilot, Dispatcher, Judge, pipelines, automations, Drive,
-  health checks, budgets, subscriptions (Claude Code, Codex, Vibe), per-project
-  chat and the model farm.
+the model farm.
+  (Hive, built here earlier, now runs as its own app.)
 - **Voice tutor (built through Phase 3; Phases 4–6 planned):** "NexoraGuru Voice" — talk to the
   whole site in English, Hindi and Hinglish, Scene Voice (talk to the
   animations), Mirror Run (your spoken algorithm animated, bugs included), the
@@ -628,25 +644,107 @@ Hive is the staff-only multi-agent workspace at `/hive`. The full guide is
   lessons. The blueprint, defaults and phases are in `docs/voice/BLUEPRINT.md`,
   with the research in `docs/voice/research/`. Training data must not come
   from closed models' outputs (their terms forbid it).
+- **Programming languages course (being written):** `/learn/languages`, one
+  course for C, C++, Java, Python, JavaScript, Go and Rust (spec
+  `docs/languages/README.md`, order and status `docs/languages/CURRICULUM.md`,
+  41 topics in `curriculum.ts`). Every lab is compiled, run and compared byte
+  for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
+  course labs"; a lab that compiles with warnings fails). Written so far:
+  `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
 - **AI courses (planned, not built):** the plan, agent rules, notation, the
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
   `docs/ai-courses/AGENT_RULES.md`.
-- **Nexora Engineering (being built; no lesson published yet):** a course on how
+- **Nexora Engineering (being built; first lesson published):** a course on how
   software works end to end (a request through browser, network, server and
   database; systems, debugging, using AI well), taught with live,
   deterministic engines instead of videos. The whole plan is in
   `docs/engineering/`. Built so far: the engines, the views and the lesson
-  player (`client/src/engineering/`, `pages/engineering/`; `/engineering` says
-  "coming soon" until P12 publishes; staff see the fixture lesson at
-  `/engineering-preview`), the progress API (`src/routes/engineering.js`, done
+  player (`client/src/engineering/`, `pages/engineering/`; staff see the
+  fixture lesson at `/engineering-preview`), the hub `/engineering` (P30,
+  `pages/engineering/hub/`: the live panel on the visitor's own request, the
+  path of all 17 modules from `content/engineering/curriculum.json`, built by
+  `scripts/engineering/build-curriculum.mjs` from `CURRICULUM.md`), module
+  pages, interview practice and labs, open to everyone (`release.ts`) with a
+  menu item and a Dock pin; visitors without an account may try the hub, the
+  labs and lessons 00-00 and 00-01 (`guest.ts`, the same list in
+  `src/authz/access.js`), and their device progress joins their account on
+  sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done
   only when earned: every prediction, AI check, the check and one drill), and
   its place in Courses ("Nexora Engineering"), Explore and search, and
   "Ask about this" under the stage (answers from the engine record first, then
   Guru on free models with a Leak Guard and a daily share,
   `POST /api/engineering/ask`; stage controls are voice actions, and a spoken
-  question goes to the stage on screen, `voice/ask/active.ts`). Any agent
-  working on it:
+  question goes to the stage on screen, `voice/ask/active.ts`), and the
+  quality rig (P10): the staff lesson studio `/engineering-studio` (every
+  lesson: play, edit `en.md` with preview, checker findings, key events, the
+  weekly health report and learners' device errors), the lesson runner
+  `scripts/engineering/e2e/lesson-run.mjs` (every lesson in light, dark,
+  360 px and reduced motion: axe, errors, marked done, approved pictures in
+  `tests/engineering-shots/`, smoothness on the phone profile; CI job
+  "Engineering lessons in a browser"; a new or changed picture is approved
+  by committing it from the run's `engineering-pictures-<shard>` artifact; the job runs in four shards side by side, `lesson-run.mjs --shard i/4`), key
+  events per lesson (`key-events.json`; `key-events.mjs --update` after an
+  engine change, once the lesson is re-verified), a lesson broken on
+  purpose that every check must fail (`tests/fixtures/engineering/broken`,
+  never fix it), and the weekly `engineering-health.yml` (its report reaches
+  the studio when the `ENG_HEALTH_TOKEN` secret and server variable are set),
+  and the Project map (P11, `engines/map/`, README there): tree-sitter reads
+  a project's files (JS, TS, TSX, Python) into layers, imports and
+  cross-file calls, `impact` says what depends on a file, and `flow` places a
+  run's calls on the map (jsrun records parameters since 1.1.0); drawn by
+  Nexora Motion's `filemap` (`views/map/`, gallery `?section=map`), with a
+  public GitHub project read through `GET /api/engineering/repo` (RISKS R24),
+  and Be the system (P40, `engineering/roles/`, README there): the learner
+  plays the server (a played host in the Browser model waits for each
+  `respond`), the balancer or DNS server (sim's played parts) or the
+  database's scheduler; every answer is an action in the record, so a
+  role-play replays (a lesson step sets `play: 'server'`; gallery
+  `?section=roles`), and the Design Studio (P43, `engineering/studio/`,
+  README there; staff page `/engineering-design`): one method in eight
+  steps, ten blocks whose every number cites a source (`content/engineering/
+  studio/blocks.json`), a run through sim (curve traffic, kill, slow, cut
+  off, empty a cache; Little's law checked, results labelled Model), a
+  15-rule review, and export to a design document or the Module 14 spec;
+  the canvas is Nexora Motion's system kind laid out by ELK in a worker,
+  with traffic as moving dots (`traffic`). After a change that alters a
+  run, rebuild `node scripts/engineering/studio-records.mjs`. And the code
+  design view (P44, `views/CodeDesignView.tsx`, `views/SequenceView.tsx`,
+  gallery `?section=design`): a project's classes read from its code in six
+  languages (`ProjectMap.design()`), drawn by Nexora Motion's `classes` kind
+  (class and object cards, UML ends, ELK layout); jsrun 1.2.0 records
+  learner objects, fields and simulated threads (`nexora:threads`, races
+  found by field versions), so the classes come alive and a sequence writes
+  itself; five design checks (`design/smells.ts`) and the change footprint;
+  a Studio server block carries its code and opens it as its classes. After
+  a jsrun change, rebuild `node scripts/engineering/design-fixture.mjs`.
+  The pilot (P12): lesson 02-01 "Why does refreshing a payment page warn
+  you?" is built on the shop (`content/engineering/apps/shop/`, three
+  server versions; its copy at `/lab/checkout/` for the real-browser step),
+  with Module 2's lab and placement check, and is published
+  (`/engineering/02-01-refresh-warning`; the owner approved its bar on
+  2026-12-11, and every later lesson is held to it). A new lesson carries
+  `"draft": true` until the owner approves it: staff open it at its address;
+  everyone else gets "coming soon" and the API answers 404, and lists,
+  search and the Courses map leave it out (`LESSON-SPEC.md` §7). Lesson 02-02
+  "What is actually inside a request and a response?" is built as a draft.
+  Browser 1.3.0 adds the `raw` action (a request typed by hand, sent as
+  written; the site's HTTP/1.1 reader `core/h1.ts` refuses a broken one with
+  400/408/501/505, `http.reject`, rules `h1-*`), writes Accept and
+  Content-Length as the Fetch standard does, and a scene with `compose: true`
+  shows the "send your own" editor under the stage. Browser 1.2.0 adds
+  the lost answer (`fetch` with `lose: true`: `http.lost`, `fetch.fail`).
+  The message view (`views/message/`, view id `message`) writes one HTTP
+  exchange as HTTP/1.1 puts it on the wire, in labelled parts, for Module 2.
+  The live probes (P29; `engines/wire/README.md`): `/lab/net/dns` streams our
+  own iterative DNS lookup from the root servers, `/lab/net/ping` and
+  `/lab/net/panel` give the learner's own timings and what was negotiated, and
+  the TLS hello reader (`src/engineering/tls-hello.js`) sits behind Caddy's
+  layer-4 pass-through at `hello.lab.nexoraguru.in` (`deploy/lab-net/`, set up
+  by the owner's one command). The "Engineering live probes" workflow runs
+  them weekly against the real internet, three real browsers and the real
+  Caddy config; refresh `tests/fixtures/engineering/net/` from its log.
+  Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in
      `docs/engineering/phases/` (P00–P46). Before starting a phase, check the open pull requests so two sessions never build the same phase. Work is done one phase per pull

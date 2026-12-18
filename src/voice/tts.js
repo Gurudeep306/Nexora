@@ -20,7 +20,7 @@
 const crypto = require("crypto");
 const express = require("express");
 const { get, run } = require("../db");
-const { open, seal, last4 } = require("../hive/vault");
+const { open, seal, last4 } = require("../vault");
 const { toVoiceInput, hasDevanagari } = require("./hindi-ipa");
 
 const KEY = "voice_tts";

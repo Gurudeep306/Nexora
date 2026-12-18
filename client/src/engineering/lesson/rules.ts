@@ -30,6 +30,7 @@ export interface LessonStep {
 export interface Question {
   id: string
   options: string[]
+  /** an option, or "variant": worked out per seeded variant by the lesson's variants.ts (VALUE.md V2) */
   answer: string
 }
 
@@ -40,6 +41,8 @@ export interface Lesson {
   module: string
   version: number
   verified: string
+  /** waiting for the owner's approval: only staff can open it (LESSON-SPEC.md §7) */
+  draft?: boolean
   minutes: number
   labels: ('live' | 'recorded' | 'model')[]
   engines: Record<string, string>
@@ -52,6 +55,8 @@ export interface Lesson {
   glossary?: string[]
   misconceptions?: Record<string, string>
   deeper?: { sources: string[]; scene?: string; problems: DeeperProblem[] }
+  /** seeded variants (VALUE.md V2): each value's range */
+  params?: Record<string, { int: [number, number] } | { oneOf: (string | number)[] }>
 }
 
 /** placement.json: a module's "I already know this" check (CONTRACTS.md C6). */
@@ -98,16 +103,18 @@ export function aiCheckValid(step: LessonStep, answer: unknown): answer is strin
 }
 
 /** Grades questions shaped like a lesson's check: one reason per question, answered or not. */
-export function grade(questions: readonly Question[], answers: unknown): { correct: number; total: number; reasons: Record<string, Reason> } {
+export function grade(questions: readonly Question[], answers: unknown, key?: Readonly<Record<string, string>>): { correct: number; total: number; reasons: Record<string, Reason> } {
   const given = answers && typeof answers === 'object' && !Array.isArray(answers) ? (answers as Record<string, unknown>) : {}
   const reasons: Record<string, Reason> = {}
   let correct = 0
   for (const q of questions) {
     const v = given[q.id]
     const picked = typeof v === 'string' && q.options.includes(v) ? v : null
-    const right = picked === q.answer
+    // A seeded variant's own answers (VALUE.md V2); "variant" without them has no right option.
+    const answer = key?.[q.id] ?? q.answer
+    const right = picked !== null && picked === answer
     if (right) correct += 1
-    reasons[q.id] = { picked, answer: q.answer, correct: right, why: picked ? `${q.id}.${picked}.why` : null }
+    reasons[q.id] = { picked, answer, correct: right, why: picked ? `${q.id}.${picked}.why` : null }
   }
   return { correct, total: questions.length, reasons }
 }

@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "title": "An online judge",
+  "seed": 1,
+  "blocks": [
+    {
+      "id": "users",
+      "type": "users",
+      "name": "Students",
+      "settings": {
+        "perSecond": 40,
+        "writeShare": 30
+      }
+    },
+    {
+      "id": "dns",
+      "type": "dns",
+      "name": "DNS",
+      "settings": {}
+    },
+    {
+      "id": "lb",
+      "type": "balancer",
+      "name": "Load balancer",
+      "settings": {
+        "rateLimit": 400
+      }
+    },
+    {
+      "id": "api-a",
+      "type": "server",
+      "name": "Judge API A",
+      "settings": {}
+    },
+    {
+      "id": "api-b",
+      "type": "server",
+      "name": "Judge API B",
+      "settings": {}
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "name": "Submissions database",
+      "settings": {
+        "standby": true
+      }
+    },
+    {
+      "id": "queue",
+      "type": "queue",
+      "name": "Judging queue",
+      "settings": {
+        "consumers": 128,
+        "serviceMs": 1500,
+        "maxLength": 5000
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "users",
+      "to": "dns"
+    },
+    {
+      "from": "users",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "api-a"
+    },
+    {
+      "from": "lb",
+      "to": "api-b"
+    },
+    {
+      "from": "api-a",
+      "to": "db"
+    },
+    {
+      "from": "api-a",
+      "to": "queue"
+    },
+    {
+      "from": "api-b",
+      "to": "db"
+    },
+    {
+      "from": "api-b",
+      "to": "queue"
+    }
+  ],
+  "traffic": {
+    "pattern": "spike",
+    "seconds": 60
+  },
+  "failures": [],
+  "method": {
+    "goals": "Run each student's code on hidden tests and say Accepted or why not. Untrusted code must never reach the server, other students' code or the tests; every student gets a fair share in a contest.",
+    "numbers": "About 40 requests a second at the busiest, 12 of them submissions; judging one takes about 1.5 seconds.",
+    "api": "POST /submissions returns an id at once; GET /submissions/:id returns its verdict when ready.",
+    "data": "submissions(id, student, problem, code, verdict, at). Tests live apart from the API, readable only by the judges.",
+    "architecture": "A balancer, two API servers that store each submission and put it on a judging queue, and 64 judges working through the queue in sandboxes.",
+    "deep-dives": "Judging takes seconds, so it never happens while the request waits: the API answers with an id, and the student's page checks for the verdict.",
+    "failures": "A contest spike: submissions wait in the queue (bounded at 5,000) instead of timing out. An API server dying: the other takes over.",
+    "trade-offs": "Asynchronous judging means students wait a little for a verdict, but the site stays fast and fair under a spike."
+  },
+  "decisions": [
+    {
+      "choice": "Judge from a queue",
+      "reason": "Judging is slow and bursts in contests; a queue absorbs the burst.",
+      "rejected": [
+        "Judge inside the request (timeouts under load)"
+      ]
+    }
+  ]
+}

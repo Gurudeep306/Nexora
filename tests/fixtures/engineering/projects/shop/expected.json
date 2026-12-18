@@ -1,0 +1,34 @@
+{
+  "about": "Hand-checked answers for the shop (P11). calls lists only calls the map can join to a project function: [function, callee as written, file:function]. The route handlers are passed to app.get/app.post, not called, so server.js has no calls: the live flow finds those crossings while running.",
+  "files": {
+    "server.js": { "layer": "routes", "imports": [["nexora:server", null, "server"], ["./routes/cart.js", "routes/cart.js", "showCart"], ["./routes/orders.js", "routes/orders.js", "*"]], "exports": ["default"], "functions": [], "calls": [] },
+    "routes/cart.js": { "layer": "routes", "imports": [["../views/pages.js", "views/pages.js", "cartPage"]], "exports": ["showCart"], "functions": ["showCart"], "calls": [["showCart", "cartPage", "views/pages.js:cartPage"]] },
+    "routes/orders.js": { "layer": "routes", "imports": [["../services/orders.js", "services/orders.js", "placeOrder", "findOrder"], ["../views/pages.js", "views/pages.js", "orderPage"]], "exports": ["create", "show"], "functions": ["create", "show"], "calls": [["create", "placeOrder", "services/orders.js:placeOrder"], ["show", "findOrder", "services/orders.js:findOrder"], ["show", "orderPage", "views/pages.js:orderPage"]] },
+    "services/orders.js": { "layer": "services", "imports": [["../data/orders.js", "data/orders.js", "saveOrder", "loadOrder"], ["../lib/money.js", "lib/money.js", "toPaise"]], "exports": ["placeOrder", "findOrder"], "functions": ["placeOrder", "findOrder"], "calls": [["placeOrder", "saveOrder", "data/orders.js:saveOrder"], ["placeOrder", "toPaise", "lib/money.js:toPaise"], ["findOrder", "loadOrder", "data/orders.js:loadOrder"]] },
+    "data/orders.js": { "layer": "data", "imports": [["nexora:server", null, "store"]], "exports": ["saveOrder", "loadOrder"], "functions": ["saveOrder", "loadOrder"], "calls": [] },
+    "views/pages.js": { "layer": "pages", "imports": [["../lib/money.js", "lib/money.js", "rupees"]], "exports": ["cartPage", "orderPage"], "functions": ["cartPage", "orderPage"], "calls": [["orderPage", "rupees", "lib/money.js:rupees"]] },
+    "lib/money.js": { "layer": "shared", "imports": [], "exports": ["toPaise", "rupees"], "functions": ["toPaise", "rupees"], "calls": [] }
+  },
+  "impact": {
+    "lib/money.js": { "direct": ["services/orders.js", "views/pages.js"], "indirect": [["routes/cart.js", "views/pages.js", 2], ["routes/orders.js", "services/orders.js", 2], ["server.js", "routes/cart.js", 3]] },
+    "data/orders.js": { "direct": ["services/orders.js"], "indirect": [["routes/orders.js", "services/orders.js", 2], ["server.js", "routes/orders.js", 3]] },
+    "server.js": { "direct": [], "indirect": [] }
+  },
+  "flow": {
+    "about": "The three requests of requests.json, run in the Sandbox: each hop is [n, from file:function or null (the framework), to file:function, found, result]. Results are as jsrun records them.",
+    "hops": [
+      [1, null, "routes/cart.js:showCart", "running"],
+      [2, "routes/cart.js:showCart", "views/pages.js:cartPage", "code", "<h1>Cart</h1><ul><li>book</li></ul>"],
+      [3, null, "routes/orders.js:create", "running"],
+      [4, "routes/orders.js:create", "services/orders.js:placeOrder", "code"],
+      [5, "services/orders.js:placeOrder", "lib/money.js:toPaise", "code", 49900],
+      [6, "services/orders.js:placeOrder", "data/orders.js:saveOrder", "code"],
+      [7, null, "routes/orders.js:show", "running"],
+      [8, "routes/orders.js:show", "services/orders.js:findOrder", "code"],
+      [9, "services/orders.js:findOrder", "data/orders.js:loadOrder", "code"],
+      [10, "routes/orders.js:show", "views/pages.js:orderPage", "code", "<h1>Order 1</h1><p>book for ₹499.00</p>"],
+      [11, "views/pages.js:orderPage", "lib/money.js:rupees", "code", "₹499.00"]
+    ],
+    "args": { "5": [["price", "499"]], "11": [["paise", 49900]] }
+  }
+}

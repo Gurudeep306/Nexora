@@ -48,7 +48,7 @@ export interface EngineEvent {
 }
 
 /** The engines a run can belong to. */
-export type EngineName = 'sandbox' | 'browser' | 'db' | 'jsrun' | 'sim' | 'git' | 'map' | 'wire'
+export type EngineName = 'sandbox' | 'browser' | 'db' | 'jsrun' | 'sim' | 'git' | 'map' | 'wire' | 'machine'
 
 /** Everything needed to replay a run exactly. */
 export interface RunRecord {
@@ -206,6 +206,7 @@ export type MessageId = `eng.ui.${string}` | `eng.event.${string}` | `eng.rule.$
 export const ENGINEERING_API = [
   { method: 'GET', path: '/api/engineering/progress' },
   { method: 'POST', path: '/api/engineering/lessons/:id/predictions' },
+  { method: 'GET', path: '/api/engineering/lessons/:id/variant' },
   { method: 'POST', path: '/api/engineering/lessons/:id/check' },
   { method: 'POST', path: '/api/engineering/lessons/:id/ai-check' },
   { method: 'POST', path: '/api/engineering/lessons/:id/drill' },
@@ -214,6 +215,9 @@ export const ENGINEERING_API = [
   { method: 'POST', path: '/api/engineering/ask' },
   { method: 'GET', path: '/api/engineering/me/export' },
   { method: 'DELETE', path: '/api/engineering/me' },
+  { method: 'POST', path: '/api/engineering/me/join' },
+  { method: 'GET', path: '/api/engineering/daily' },
+  { method: 'POST', path: '/api/engineering/daily' },
   { method: 'POST', path: '/api/engineering/labs/:module/submit' },
   { method: 'GET', path: '/api/engineering/labs/:module/result' },
   { method: 'POST', path: '/api/engineering/lessons/:id/deeper' },
@@ -221,8 +225,30 @@ export const ENGINEERING_API = [
   { method: 'GET', path: '/api/engineering/studio/check/:source/:id' },
   { method: 'GET', path: '/api/engineering/studio/health' },
   { method: 'POST', path: '/api/engineering/studio/health' },
+  { method: 'GET', path: '/api/engineering/repo' },
 ] as const
 
+/** GET /api/engineering/lessons/:id/variant: my check's current seeded variant (C6). */
+export interface CheckVariant {
+  /** my check tries so far: each try gets a new variant */
+  n: number
+  seed: string
+  /** the values that fill the text ({name} in a block) */
+  values: Record<string, string | number>
+}
+/** GET /api/engineering/daily: today's incident in India, the same for everyone. */
+export interface DailyIncident {
+  /** YYYY-MM-DD, Asia/Kolkata */
+  day: string
+  case: string
+  version: number
+  /** the lesson whose code the case runs, and where "Learn why" goes */
+  lesson: string
+  values: Record<string, string | number>
+  minutes: number
+  answered?: { option: string; correct: boolean; answer: string }
+  streak?: { current: number; best: number; todayDone: boolean }
+}
 /** POST /api/engineering/errors: an engine or view failed on the learner's device. Anonymous; never the learner's code or answers. */
 export interface DeviceError {
   lesson: string

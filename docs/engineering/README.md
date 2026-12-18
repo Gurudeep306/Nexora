@@ -19,6 +19,8 @@ whatever is on screen, on request. No syntax tutorials and no HTML/CSS basics.
 
 | File | What it decides |
 |---|---|
+| `HANDOFF.md` | **The work split between agents**: which lane takes which phases, in what order, file ownership, the asks between lanes, and the owner's decisions that let agents merge and keep going without asking |
+| `OWNER-REVIEW.md` | What waits for the owner (steps only they can do) and what was shipped for review after the fact |
 | `START.md` | **How to start**: getting the plan onto `main`, the first three phases, the exact words to give a session, and when the owner will be asked for something |
 | `BLUEPRINT.md` | Purpose, who it is for, the outcome, the rules every lesson follows |
 | `IDEAS.md` | Every new idea, scored on value, novelty, fit, cost and risk; which were promoted into the plan and why the rest were not |

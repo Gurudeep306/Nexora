@@ -187,6 +187,47 @@ wptserve's Python handlers and a page that runs scripts, so CORS and
 navigation are checked by unit tests and by the differential suite in the
 three real browsers instead.
 
+**As built (P40, browser 1.1.0):** a host can be *played* (`played: [host]`):
+no code answers it. Each request to it emits `role.ask` and waits; the
+learner's answer is the `respond` action (status, headers, body), checked as
+a real browser would (a status outside 100–599 or a header name that is not
+a token is refused, rules `http-status-range` and `http-field-name`), and
+emits `role.answer`. An action out of turn emits `role.refuse`
+(`answerFirst`, `nothingAsked`). The answers are actions in the record, so a
+role-play replays like any run (`roles/`, `tests/engineering-roles.test.js`).
+
+**As built (P12, browser 1.2.0):** a page `fetch` action may carry `lose: true`:
+the request reaches the site and the site does its work, but the connection
+drops before the answer arrives. The engine emits `http.lost` (rule
+`http-idempotent-methods`, with the status the site answered) instead of
+`http.receive`, and the page's fetch ends in `fetch.fail` (a network error:
+no status, no body). The next request is ordinary, so a retry is a new
+request the site handles again. The pilot uses it to show why a retry after
+a lost answer makes a second order, and how an idempotency key stops it. The
+Wire view draws the lost answer cut, in the error colour.
+
+**As built (P12, browser 1.3.0):** the `raw` action (`{ type: 'raw', url,
+text }`) sends a request typed by hand, exactly as written, to the site at
+`url`, the way a terminal tool does: the browser adds nothing (no Host,
+User-Agent, cookies or cache) and the page and history stay as they were.
+The site's HTTP/1.1 layer (`core/h1.ts`, RFC 9112) reads the text first: the
+request line, the field lines, the Host field and the content's length
+(Content-Length in bytes, or chunked). A broken message never reaches the
+site's code: the engine emits `http.reject` (rules `h1-request-line`,
+`h1-version`, `h1-field-line`, `h1-host`, `h1-length`, `h1-transfer-coding`,
+`h1-incomplete`; `why` names the exact fault) and the answer is 400, 408,
+501 or 505 with `Connection: close`. Bytes after the end of the message are
+reported as `http.extra` (rule `h1-extra`: the next request on the
+connection). `http.send` carries the typed `start` line and `raw` text, so
+the message view shows the request as typed, even when it is broken.
+Lesson 02-02 uses it for "send your own".
+Browser 1.3.0 also writes the two fields every real browser sends that 1.2
+left out, as the Fetch standard sets them: `Accept` (the page's own, else
+`text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8` for a
+navigation and `*/*` for `fetch()`) and `Content-Length` (the content's
+length in bytes; `0` for a POST or PUT with none). Stored runs were
+re-recorded; nothing else changed.
+
 **Label:** Model ("how a browser works, following the standards; checked
 against Chrome, Firefox and Safari").
 
@@ -316,6 +357,22 @@ opens a pull request when a recording changes).
 **Label:** Live for the probes; Recorded ("a real connection, recorded on
 <date>") for packet captures.
 
+### As built (P29, 2026-12)
+
+The probes are built: `src/engineering/dns-message.js`, `lab-net.js`
+(`/lab/net/dns`, `/lab/net/ping`, `/lab/net/panel`) and `tls-hello.js`, with
+the page side in `client/src/engineering/engines/wire/` (its README says how
+each part works, is tested and is extended). The resolver streams C2 events
+(`dns.query`, `dns.answer`, `dns.fail`, `dns.done`); the page adds
+`tls.hello` and `net.timing`. "What if…" (cold DNS cache, a far server,
+HTTP/1.1, packet loss) is `engines/wire/core/whatif.ts`, each world B built
+from named rules with sources. The server's Caddy with the layer-4
+pass-through and the wildcard certificate is `deploy/lab-net/`, run for real
+weekly by the "Engineering live probes" workflow, which also runs the
+resolver against the real root servers and reads real browsers' hellos. The
+recorder, annotator and packet-capture player stay for the modules that need
+raw packets.
+
 ---
 
 ## 5. jsrun: JavaScript with every step recorded
@@ -377,6 +434,16 @@ Built in P03 (`client/src/engineering/engines/jsrun/`, with its README):
   to Node's;
 - 10,000 steps record in 164 ms on the phone profile.
 
+Version 1.2.0 (P44) adds learner objects and simulated threads: `obj.create`
+and `obj.field` (with `race` when a write lost another thread's update),
+`call.enter`/`call.exit` with the object a method runs on (`obj`), the
+calling object (`from`) and the thread, and `thread.switch`. A program that
+imports `nexora:threads` (`spawn`, `join`, `Lock`), or a run with the
+`threads` knob, runs its functions as threads that take turns between
+statements, drawn from the seed; test262 gives the same results in threads
+mode. TypeScript files run too: their types are stripped first by
+sucrase (spike S12), line for line. The README has each kind's data.
+
 **Label:** Live.
 
 ---
@@ -424,6 +491,31 @@ determinism check. Parts carry no default numbers: every number comes from
 the design (the Design Studio's blocks, P43, carry the cited ranges). Raft
 can leave out a rule on purpose to show what it protects. What the model
 leaves out is listed in `engines/sim/README.md`.
+
+**As built (P40, sim 1.1.0):** a balancer or a DNS part can be *played*
+(`played`): each request it gets asks the learner (`sim.ask`: where it goes,
+with each server's requests in progress; or how long the answer may be
+kept), and the run pauses until the `choose` action answers (`sim.choice`;
+a choice that is not on offer is `sim.refuse`). `auto` lets the part's own
+policy decide from there. The run is played again from zero with every
+choice so far, so it stays deterministic, and only the new events are
+emitted.
+
+**As built (P43, sim 1.2.0):** what the Design Studio needed.
+- A `curve` load: the rate at each time point with straight lines between
+  them (a daily curve, a spike), arrivals drawn as a Poisson process by
+  thinning (Lewis and Shedler); a run sends as many requests as the area
+  under the curve (checked within 5%).
+- A `flush` failure empties a cache or CDN: the next read of every key it
+  held is a miss.
+- Health checks on a balancer (`healthCheckUs`): a target that has been down
+  that long is left out until it is restored (all targets down: it tries
+  them anyway). The Studio sets it to the check interval times the failed
+  checks in a row the provider needs (`blocks.json`).
+The Studio turns a design into a sim design in `studio/design.ts` (`toSim`)
+and runs it through `simEngine().replay` only; its records are in the
+cross-browser determinism check (`tests/fixtures/engineering/studio-records.ts`,
+made by `scripts/engineering/studio-records.mjs`).
 
 **Label:** Model.
 
@@ -501,6 +593,22 @@ answers (every import, export and cross-file call); impact results on
 fixtures; the live flow for the shop matched against the Sandbox's events.
 
 **Label:** Live (read from the real files; the flow from the real run).
+
+**Built (P11):** `client/src/engineering/engines/map/` (its README says how
+it reads, joins calls, decides layers and places the flow), the view in
+`views/map/` and Nexora Motion's `filemap` kind. Layers: the nearest folder
+that names one decides, then the file's name, otherwise services. jsrun
+(1.1.0) records each call's parameters as `var.set` right after
+`call.enter`, which the flow shows as the arguments. `map.flow(events)`
+returns a new log (every source event kept, with `seqOf` from old to new
+seq) with the map's events placed after their causes, plus the numbered
+hops for the phone list.
+
+**Built (P44):** the design level, `ProjectMap.design()` in
+`engines/map/core/design.ts`, in JavaScript, TypeScript, TSX, Python, Java
+and C++, drawn by `views/CodeDesignView.tsx`; the live design is read from
+jsrun 1.2.0's object events by `design/live.ts`, and the design checks are in
+`design/smells.ts`.
 
 ## 9. App preview and export
 
@@ -641,3 +749,11 @@ the same one the machine shows. It is a model and says so (`BLUEPRINT.md`
 rule 3): it teaches what a processor and memory do, not any real processor's
 instruction set. Tests: every instruction, wrap-around, an endless loop
 stopped after a step limit, and identical events in every browser.
+
+**As built (P42):** an instruction is a number, 16 × what to do + which
+cell (`ifzero` is "jump if zero"; a cell from 128 up holds no instruction and
+stops the machine there), so a program and its numbers share the same
+memory. Besides stepping and running, the learner can put a number in a cell
+(past 255 it wraps, `machine.set`) and write text into the cells as UTF-8
+bytes (`machine.encode`, for 15-02), which the Bytes view draws. Files and
+events: `client/src/engineering/engines/machine/README.md`.

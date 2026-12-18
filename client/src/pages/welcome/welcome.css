@@ -1,0 +1,39 @@
+/* Welcome under Nexora Ink (docs/redesign/03-learn.md §B2). Tokens only; every rule under the Ink root. */
+
+:root[data-ui='ink'] .wlk { display: flex; flex-direction: column; gap: var(--s2); inline-size: 100%; max-inline-size: 560px; margin-inline: auto; padding: var(--s7) var(--s4) var(--s9); }
+:root[data-ui='ink'] .wlk-top { display: flex; justify-content: flex-end; }
+:root[data-ui='ink'] .wlk-skip { color: var(--text-2); font-size: var(--t-sm); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair); }
+:root[data-ui='ink'] .wlk-skip:hover { color: var(--text); text-decoration-color: currentColor; }
+:root[data-ui='ink'] .wlk-count { margin: var(--s4) 0 0; color: var(--text-3); font-size: var(--t-cap); line-height: var(--lh-cap); }
+:root[data-ui='ink'] .wlk-step { display: flex; flex-direction: column; gap: var(--s5); }
+:root[data-ui='ink'] .wlk-h1 { margin: 0; font: var(--w-title) var(--t-h1) / var(--lh-h1) var(--font-ui); color: var(--text); outline: none; }
+:root[data-ui='ink'] .wlk-lead { margin: 0; color: var(--text-2); }
+
+/* Reasons: 56px rows on hairlines; the group is one tab stop with arrows. */
+:root[data-ui='ink'] .wlk-choices { display: flex; flex-direction: column; gap: 0; }
+:root[data-ui='ink'] .wlk-choice { align-items: center; min-block-size: 56px; padding-block: var(--s2); gap: var(--s3); border-block-end: var(--hair-w) solid var(--hair); cursor: pointer; }
+:root[data-ui='ink'] .wlk-choice [data-slot='radio-choice-label'] { color: var(--text); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .wlk-choice [data-slot='radio-choice-description'] { color: var(--text-2); font-size: var(--t-sm); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .wlk-year { max-inline-size: 240px; }
+
+:root[data-ui='ink'] .wlk-picture { display: flex; align-items: center; gap: var(--s4); }
+:root[data-ui='ink'] .wlk-picture-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+:root[data-ui='ink'] .wlk-error { margin: 0; color: var(--err); font-size: var(--t-sm); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .wlk-note { margin: var(--s4) 0 0; color: var(--text-3); font-size: var(--t-sm); }
+
+:root[data-ui='ink'] .wlk-start { display: flex; flex-direction: column; gap: var(--s1); }
+:root[data-ui='ink'] .wlk-start-crumb { margin: 0; color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .wlk-start-title { margin: 0; font: var(--w-regular) var(--t-read) / var(--lh-read) var(--font-read); color: var(--text); }
+:root[data-ui='ink'] .wlk-start-size { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+:root[data-ui='ink'] .wlk-start-sk { display: block; block-size: 112px; }
+
+:root[data-ui='ink'] .wlk-actions { display: flex; justify-content: flex-end; gap: var(--s3); padding-block-start: var(--s2); }
+:root[data-ui='ink'] .wlk-actions-split { flex-direction: row-reverse; justify-content: flex-start; }
+
+/* Phone: one step per screen, the primary pinned to the bottom above the safe area. */
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .wlk { padding: var(--s4) var(--s4) calc(96px + env(safe-area-inset-bottom)); }
+  :root[data-ui='ink'] .wlk-actions { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: var(--z-sticky); flex-direction: column-reverse; padding: var(--s3) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom)); background-color: var(--bg); border-block-start: var(--hair-w) solid var(--hair); }
+  :root[data-ui='ink'] .wlk-actions-split { flex-direction: column; }
+  :root[data-ui='ink'] .wlk-actions [data-slot='button'] { inline-size: 100%; min-block-size: 56px; }
+}

@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "title": "A page of your links",
+  "seed": 1,
+  "blocks": [
+    {
+      "id": "users",
+      "type": "users",
+      "name": "Visitors",
+      "settings": {
+        "perSecond": 50,
+        "writeShare": 2
+      }
+    },
+    {
+      "id": "dns",
+      "type": "dns",
+      "name": "DNS",
+      "settings": {}
+    },
+    {
+      "id": "cdn",
+      "type": "cdn",
+      "name": "CDN",
+      "settings": {}
+    },
+    {
+      "id": "lb",
+      "type": "balancer",
+      "name": "Load balancer",
+      "settings": {
+        "rateLimit": 500
+      }
+    },
+    {
+      "id": "web-a",
+      "type": "server",
+      "name": "Web server A",
+      "settings": {}
+    },
+    {
+      "id": "web-b",
+      "type": "server",
+      "name": "Web server B",
+      "settings": {}
+    },
+    {
+      "id": "cache",
+      "type": "cache",
+      "name": "Cache",
+      "settings": {}
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "name": "Database",
+      "settings": {
+        "standby": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "users",
+      "to": "dns"
+    },
+    {
+      "from": "users",
+      "to": "cdn"
+    },
+    {
+      "from": "cdn",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "web-a"
+    },
+    {
+      "from": "lb",
+      "to": "web-b"
+    },
+    {
+      "from": "web-a",
+      "to": "cache"
+    },
+    {
+      "from": "web-b",
+      "to": "cache"
+    },
+    {
+      "from": "cache",
+      "to": "db"
+    }
+  ],
+  "traffic": {
+    "pattern": "steady",
+    "seconds": 60
+  },
+  "failures": [
+    {
+      "atS": 30,
+      "kind": "kill",
+      "block": "web-a"
+    }
+  ],
+  "method": {
+    "goals": "Show anyone a person's list of links, fast, on any phone. Let the owner change the list. Never show one person's links on another person's page, and never lose a list.",
+    "numbers": "About 50 page views a second at the busiest, and one change for every 50 views. Each list is a few kilobytes, so even a million lists fit in a few gigabytes.",
+    "api": "GET /:name returns the page. PUT /:name/links replaces the list (signed in, the owner only).",
+    "data": "One table: lists(name primary key, owner, links as JSON, updated_at). Reads go by name, so the name is the key; nothing needs to be split yet.",
+    "architecture": "DNS and a CDN in front, a managed load balancer, two small web servers, a cache of pages by name, and one database with a standby.",
+    "deep-dives": "The cache: a page is read 50 times for every change, so pages are cached for a minute and a change removes that page from the cache at once.",
+    "failures": "A web server dying: the balancer's health checks stop sending to it and the other serves everyone. The database dying: the standby takes over. The cache emptied: the database takes the reads for a minute.",
+    "trade-offs": "A minute-long cache can show an old list to other people for up to a minute after a change; that is fine for a links page."
+  },
+  "decisions": [
+    {
+      "choice": "Two web servers behind a managed load balancer",
+      "reason": "One server dying must not take the page down, and the balancer is run by the provider on several machines.",
+      "rejected": [
+        "One bigger server (a single point of failure)"
+      ]
+    },
+    {
+      "choice": "Cache pages for 60 seconds",
+      "reason": "Views outnumber changes 50 to 1; the cache answers most views without the database.",
+      "rejected": [
+        "No cache (every view reads the database)",
+        "A day-long cache (changes would take too long to show)"
+      ]
+    }
+  ]
+}

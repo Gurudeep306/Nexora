@@ -13,7 +13,7 @@ import type { Translator } from '../../i18n/t.ts'
 export const BROWSER_KINDS: ReadonlySet<string> = new Set([
   'nav.start', 'nav.error', 'form.submit', 'http.send', 'http.receive', 'redirect.follow', 'cookie.set', 'cookie.reject',
   'cache.hit', 'cache.miss', 'cache.revalidate', 'cache.bypass', 'cache.store', 'history.push', 'history.replace', 'history.traverse',
-  'page.load', 'reload.confirm', 'reload.answer', 'fetch.start', 'fetch.done', 'cors.preflight', 'cors.allow', 'cors.block',
+  'page.load', 'reload.confirm', 'reload.answer', 'fetch.start', 'fetch.done', 'fetch.fail', 'http.lost', 'cors.preflight', 'cors.allow', 'cors.block',
 ])
 
 export interface Changed {
@@ -36,7 +36,7 @@ export interface BrowserState {
   cookies: ({ name: string; value: string; domain: string; path: string; httpOnly: boolean; secure: boolean; sameSite: string } & Changed)[]
   refused: ({ name: string; rule: string } & Changed)[]
   cache: ({ url: string; stored: boolean; last: 'hit' | 'miss' | 'revalidate' | 'bypass' | 'store'; rule: string } & Changed)[]
-  fetches: ({ url: string; method: string; status: number | null; ok: boolean | null; blocked: string | null } & Changed)[]
+  fetches: ({ url: string; method: string; status: number | null; ok: boolean | null; blocked: string | null; lost?: boolean } & Changed)[]
   error: (Changed & { url: string; error: string }) | null
 }
 
@@ -125,8 +125,16 @@ export function browserState(events: readonly EngineEvent[], steps: readonly Ste
         break
       }
       case 'fetch.done': {
-        const f = [...st.fetches].reverse().find((x) => x.url === str(d.url) && x.ok === null)
+        // after a redirect the answer's address is the last hop's, so the latest open request is the one answered
+        const open = [...st.fetches].reverse()
+        const f = open.find((x) => x.url === str(d.url) && x.ok === null) ?? open.find((x) => x.ok === null)
         if (f) Object.assign(f, { status: Number(d.status), ok: !!d.ok, ...mark(e.seq) })
+        break
+      }
+      case 'fetch.fail': {
+        // the answer was lost on the way (a network error): page code gets no status
+        const f = [...st.fetches].reverse().find((x) => x.url === str(d.url) && x.ok === null)
+        if (f) Object.assign(f, { status: null, ok: false, lost: true, ...mark(e.seq) })
         break
       }
     }

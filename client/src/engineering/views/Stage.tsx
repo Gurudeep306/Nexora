@@ -33,18 +33,30 @@ import { stepList as wireSteps } from './wire/wire.ts'
 import { ServerView } from './server/ServerView.tsx'
 import { stepList as serverSteps } from './server/server.ts'
 import { BrowserWindow } from './browser/BrowserWindow.tsx'
+import { MessageView } from './message/MessageView.tsx'
+import { stepList as messageSteps } from './message/message.ts'
+import { DataView } from './data/DataView.tsx'
+import { stepList as dataSteps } from './data/data.ts'
 import { stepList as browserSteps } from './browser/state.ts'
 import { CodePane } from './code/CodePane.tsx'
 import { stepList as codeSteps } from './code/lines.ts'
+import { SequenceView, stepList as sequenceSteps } from './SequenceView.tsx'
+import { stepList as designSteps } from './design/scene.ts'
+import { LoadedDesign } from './design/LoadedDesign.tsx'
+import { MachineView } from './machine/MachineView.tsx'
+import { stepList as machineSteps } from './machine/machine.ts'
+import { BytesView } from './bytes/BytesView.tsx'
+import { stepList as bytesSteps } from './bytes/bytes.ts'
 import { WhyPanel } from './why/WhyPanel.tsx'
 import { Scrubber } from './time/Scrubber.tsx'
 import { CircleHelp } from '../adapters/icons.ts'
 import './views.css'
 
-export type ViewId = 'browser' | 'wire' | 'server' | 'code'
+/** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram; message: one HTTP exchange as written on the wire; data: what the server's stores hold; machine and bytes: the toy machine and the bytes it keeps (Module 15, P42). */
+export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence' | 'message' | 'data' | 'machine' | 'bytes'
 
 type Lines = (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => { seq: number; text: string }[]
-const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps }
+const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps, data: dataSteps, machine: machineSteps, bytes: bytesSteps }
 
 /**
  * What a page may do with a stage it shows (the lesson player's voice actions
@@ -116,6 +128,21 @@ function isTyping(el: EventTarget | null): boolean {
 
 const LABEL_ID: Record<Provenance, string> = { Live: 'eng.ui.label.live', Recorded: 'eng.ui.label.recorded', Model: 'eng.ui.label.model' }
 
+/** Each stage body's height as last laid out (a ResizeObserver reports it, so reading it never forces a layout). */
+const laidOut = new WeakMap<HTMLElement, number>()
+
+/** Keep the stage body at least as tall as it was last laid out (its height so far is its min-height). */
+function holdHeight(body: HTMLElement | null) {
+  const h = body ? laidOut.get(body) : undefined
+  if (!body || h === undefined) return
+  if (h > parseFloat(body.style.minHeight || '0')) body.style.minHeight = `${h}px`
+}
+
+/** Let the stage body take its content's own height again. */
+function releaseHeight(body: HTMLElement | null) {
+  if (body) body.style.minHeight = ''
+}
+
 export function Stage({ events, steps, views, provenance, lang, files, file, titles, initialStep = 0, onStep, initialShowcase = false, layout, label, initialSelected, initialWhy = false, onApi }: StageProps) {
   const t = useMemo(() => translator(lang), [lang])
   const mqPhone = useMedia('(max-width: 639px)')
@@ -146,14 +173,34 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
     return tabs[j] ?? null
   }, [wide, split, showcase, tabs, current])
 
+  // The stage keeps its height within a scene: it grows, never shrinks, so the
+  // lesson below it stops moving and a step change lays out only the stage
+  // (RISKS.md R54). The height comes from a ResizeObserver, so holding it
+  // never forces a layout.
+  const bodyRef = useRef<HTMLDivElement | null>(null)
   const setStep = useCallback(
     (s: number) => {
       const next = clamp(s)
+      holdHeight(bodyRef.current)
       setStepState(next)
       onStep?.(next)
     },
     [clamp, onStep],
   )
+
+  // A new story, another view or another width starts from the content's own height.
+  useLayoutEffect(() => {
+    const body = bodyRef.current
+    const reset = () => releaseHeight(body)
+    reset()
+    const ro = typeof ResizeObserver === 'undefined' || !body ? null : new ResizeObserver(([e]) => e && laidOut.set(body, e.borderBoxSize?.[0]?.blockSize ?? body.offsetHeight))
+    if (ro && body) ro.observe(body)
+    window.addEventListener('resize', reset)
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', reset)
+    }
+  }, [events, steps, current, partner, phone, wide, showcase])
 
   // Selecting an event from another step moves the story to it ("Show").
   const moveTo = useCallback(
@@ -201,6 +248,8 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
 
   const showcaseSpeed = showcase ? speed * 0.75 : speed
   const props: ViewProps = { events, steps, step, selected, onSelect: select, lang, reducedMotion }
+  // the design view reads the files once (a new object each render would read them again)
+  const designFiles = useMemo(() => ({ ...(files ?? {}) }), [files])
 
   const title = useMemo(() => {
     if (titles?.[step]) return titles[step]
@@ -272,8 +321,20 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         return <ServerView {...props} speed={showcaseSpeed} replay={replay} />
       case 'browser':
         return <BrowserWindow key={`b${replay}`} {...props} />
+      case 'message':
+        return <MessageView {...props} />
+      case 'data':
+        return <DataView {...props} />
       case 'code':
         return <CodePane {...props} files={files ?? {}} file={file} />
+      case 'design':
+        return <LoadedDesign files={designFiles} events={events} steps={steps} step={step} selected={selected} onSelect={select} lang={lang} label={label ? `${label}: ${t('eng.ui.view.design')}` : t('eng.ui.view.design')} layout={phone ? 'phone' : 'wide'} initialMode="running" />
+      case 'sequence':
+        return <SequenceView {...props} speed={showcaseSpeed} replay={replay} />
+      case 'machine':
+        return <MachineView {...props} speed={showcaseSpeed} replay={replay} />
+      case 'bytes':
+        return <BytesView {...props} speed={showcaseSpeed} replay={replay} />
     }
   }
   const nameOf = (v: ViewId) => t(`eng.ui.view.${v}`)
@@ -313,6 +374,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
       className="ev-stage"
       data-showcase={showcase || undefined}
       data-layout={phone ? 'phone' : wide ? 'wide' : 'normal'}
+      data-steps={total}
       tabIndex={0}
       role="region"
       aria-roledescription={t('eng.ui.stage.views')}
@@ -360,7 +422,7 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
       </div>
 
       <div className="ev-row" data-why={(whyOpen && !phone && !showcase) || undefined}>
-      <div className="ev-body" data-split={shown.length > 1 || undefined} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
+      <div ref={bodyRef} className="ev-body" data-split={shown.length > 1 || undefined} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
         {total === 0 ? (
           <p className="ev-empty">{t('eng.ui.stage.empty')}</p>
         ) : (

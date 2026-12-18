@@ -26,8 +26,12 @@ export const KINDS: Record<string, KindSpec> = {
   // jsrun (P03, ENGINES.md §5): JavaScript with every step recorded
   'code.line': { engine: 'jsrun', data: { step: 'integer', node: 'string' } },
   'var.set': { engine: 'jsrun', data: { name: 'string', value: 'unknown' } },
-  'call.enter': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer' } },
-  'call.exit': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer' } },
+  'call.enter': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer', cls: 'string?', obj: 'integer?', from: 'integer?', thread: 'integer?' } },
+  'call.exit': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer', obj: 'integer?', thread: 'integer?' } },
+  // the code design view (P44): learner objects and their fields, and simulated threads
+  'obj.create': { engine: 'jsrun', data: { obj: 'integer', cls: 'string', fields: 'object', thread: 'integer?' } },
+  'obj.field': { engine: 'jsrun', data: { obj: 'integer', field: 'string', value: 'unknown', thread: 'integer?', race: 'object?' } },
+  'thread.switch': { engine: 'jsrun', data: { thread: 'integer', from: 'integer?', reason: 'string' } },
   'stack': { engine: 'jsrun', data: { frames: 'array' } },
   'await.suspend': { engine: 'jsrun', data: { fn: 'string', call: 'integer', kind: 'string' } },
   'await.resume': { engine: 'jsrun', data: { fn: 'string', call: 'integer', value: 'unknown' } },
@@ -64,8 +68,11 @@ export const KINDS: Record<string, KindSpec> = {
   'nav.error': { engine: 'browser', data: { url: 'string', error: 'string' } },
   'form.submit': { engine: 'browser', data: { url: 'string', method: 'string', enctype: 'string', entries: 'array' } },
   'request.build': { engine: 'browser', data: { method: 'string', url: 'string', headers: 'array', body: 'string', cookies: 'array', left: 'array', sameSite: 'boolean' } },
-  'http.send': { engine: 'browser', data: { method: 'string', url: 'string', headers: 'array', body: 'string' } },
-  'http.receive': { engine: 'browser', data: { status: 'integer', url: 'string', headers: 'array', body: 'string', site: 'boolean' } },
+  'http.send': { engine: 'browser', data: { method: 'string', url: 'string', headers: 'array', body: 'string', start: 'string?', raw: 'string?' } },
+  'http.receive': { engine: 'browser', data: { status: 'integer', url: 'string', headers: 'array', body: 'string', site: 'boolean', by: 'string?', raw: 'boolean?' } },
+  'http.reject': { engine: 'browser', data: { url: 'string', status: 'integer', why: 'string', text: 'string?', promised: 'integer?', got: 'integer?' } },
+  'http.extra': { engine: 'browser', data: { url: 'string', bytes: 'integer', text: 'string' } },
+  'http.lost': { engine: 'browser', data: { method: 'string', url: 'string', status: 'integer' } },
   'redirect.follow': { engine: 'browser', data: { status: 'integer', from: 'string', to: 'string', method: 'string', nextMethod: 'string' } },
   'cookie.set': { engine: 'browser', data: { name: 'string', value: 'string', domain: 'string', path: 'string', expires: 'unknown', secure: 'boolean', httpOnly: 'boolean', sameSite: 'string', replaced: 'boolean' } },
   'cookie.reject': { engine: 'browser', data: { name: 'string', line: 'string' } },
@@ -80,12 +87,34 @@ export const KINDS: Record<string, KindSpec> = {
   'page.load': { engine: 'browser', data: { url: 'string', status: 'integer', title: 'string', links: 'array', forms: 'array' } },
   'reload.confirm': { engine: 'browser', data: { url: 'string', method: 'string' } },
   'reload.answer': { engine: 'browser', data: { resend: 'boolean' } },
+  // Be the system (P40): the learner plays a host
+  'role.ask': { engine: 'browser', data: { role: 'string', host: 'string', method: 'string', url: 'string', headers: 'array', body: 'string' } },
+  'role.answer': { engine: 'browser', data: { role: 'string', host: 'string', url: 'string', status: 'integer', headers: 'array', body: 'string' } },
+  'role.refuse': { engine: 'browser', data: { action: 'string', reason: 'string', url: 'string?', status: 'unknown?', name: 'string?' } },
   'time.advance': { engine: 'browser', data: { ms: 'number', now: 'integer' } },
   'fetch.start': { engine: 'browser', data: { url: 'string', method: 'string', credentials: 'string' } },
   'fetch.done': { engine: 'browser', data: { url: 'string', ok: 'boolean', status: 'integer', headers: 'array', body: 'string' } },
+  'fetch.fail': { engine: 'browser', data: { url: 'string', method: 'string', error: 'string' } },
   'cors.preflight': { engine: 'browser', data: { url: 'string', method: 'string', headers: 'array', cached: 'boolean', ok: 'boolean' } },
   'cors.allow': { engine: 'browser', data: { url: 'string' } },
   'cors.block': { engine: 'browser', data: { url: 'string', stage: 'string' } },
+
+  // wire (P29, ENGINES.md §4): the lab's live probes, your own connection
+  'dns.query': { engine: 'wire', data: { id: 'integer', server: 'string', serverName: 'string', zone: 'string', name: 'string', type: 'string', proto: 'string', depth: 'integer', bytes: 'integer', hex: 'string' } },
+  'dns.answer': { engine: 'wire', data: { id: 'integer', server: 'string', serverName: 'string', zone: 'string', depth: 'integer', proto: 'string', ms: 'number', bytes: 'integer', hex: 'string', rcode: 'string', aa: 'boolean', tc: 'boolean', outcome: 'string', answers: 'array', authority: 'array', additional: 'array', next: 'string?' } },
+  'dns.fail': { engine: 'wire', data: { server: 'string', serverName: 'string', zone: 'string', depth: 'integer', proto: 'string', ms: 'number', error: 'string' } },
+  'dns.done': { engine: 'wire', data: { name: 'string', type: 'string', ok: 'boolean', outcome: 'string', records: 'array', ms: 'number', queries: 'integer', error: 'string?' } },
+  'tls.hello': { engine: 'wire', data: { serverName: 'string?', versions: 'array', cipherSuites: 'array', groups: 'array', keyShares: 'array', alpn: 'array', ech: 'boolean', bytes: 'integer', tlsVersion: 'string?', cipher: 'string?', negotiatedAlpn: 'string?' } },
+  'net.timing': { engine: 'wire', data: { url: 'string', from: 'string', protocol: 'string', reused: 'boolean', dns: 'number', connect: 'number', tls: 'number', wait: 'number', download: 'number', total: 'number', bytes: 'integer' } },
+
+  // machine (P42, ENGINES.md §11): the toy machine of Module 15
+  'machine.start': { engine: 'machine', data: { cells: 'array', pc: 'integer', acc: 'integer' } },
+  'machine.step': { engine: 'machine', data: { pc: 'integer', value: 'integer', op: 'string', cell: 'integer', read: 'array', wrote: 'array', acc: 'integer', next: 'integer', wrapped: 'boolean' } },
+  'machine.print': { engine: 'machine', data: { value: 'integer', shown: 'array' } },
+  'machine.halt': { engine: 'machine', data: { reason: 'string', pc: 'integer', count: 'integer' } },
+  'machine.set': { engine: 'machine', data: { cell: 'integer', from: 'integer', to: 'integer', asked: 'integer', wrapped: 'boolean' } },
+  'machine.encode': { engine: 'machine', data: { text: 'string', cell: 'integer', chars: 'array', bytes: 'integer', fit: 'boolean' } },
+  'machine.reset': { engine: 'machine', data: { cells: 'array' } },
 
   // db (P16, ENGINES.md §3): NexoraDB, a teaching database following PostgreSQL
   'db.parse': { engine: 'db', data: { session: 'integer?', statements: 'integer', kinds: 'array' } },
@@ -121,6 +150,10 @@ export const KINDS: Record<string, KindSpec> = {
   'sim.span': { engine: 'sim', data: { id: 'integer', client: 'string', op: 'string', key: 'integer', start: 'integer', end: 'integer', status: 'string', attempts: 'integer', hops: 'array' } },
   'sim.sample': { engine: 'sim', data: { part: 'string', queue: 'integer', busy: 'integer', utilization: 'number', hits: 'integer', misses: 'integer', done: 'integer', errors: 'integer' } },
   'sim.failure': { engine: 'sim', data: { at: 'integer', kind: 'string', part: 'string?', a: 'string?', b: 'string?', factor: 'number?' } },
+  // Be the system (P40): the learner plays a balancer or a DNS server
+  'sim.ask': { engine: 'sim', data: { part: 'string', role: 'string', t: 'integer', request: 'integer', op: 'string?', key: 'integer?', targets: 'array?', client: 'string?', n: 'integer' } },
+  'sim.choice': { engine: 'sim', data: { part: 'string', role: 'string', request: 'integer', n: 'integer', target: 'string?', ttlUs: 'integer?', auto: 'boolean?' } },
+  'sim.refuse': { engine: 'sim', data: { action: 'string', reason: 'string', part: 'string?' } },
   'sim.report': { engine: 'sim', data: { until: 'integer', requests: 'integer', ok: 'integer', errors: 'integer', timeouts: 'integer', goodput: 'number', latencyUs: 'object', little: 'object', firstFailure: 'unknown', parts: 'object' } },
   'raft.role': { engine: 'sim', data: { node: 'integer', term: 'integer', role: 'string' } },
   'raft.vote': { engine: 'sim', data: { from: 'integer', to: 'integer', term: 'integer', granted: 'boolean' } },
@@ -144,6 +177,10 @@ export const KINDS: Record<string, KindSpec> = {
   'git.rebase': { engine: 'git', data: { onto: 'unknown', picked: 'array', done: 'boolean' } },
   'git.abort': { engine: 'git', data: { operation: 'string' } },
   'git.error': { engine: 'git', data: { code: 'string', data: 'object' } },
+  // map (P11, ENGINES.md §8): the Project map's live flow, placed on files and functions
+  'map.file.enter': { engine: 'map', data: { file: 'string', fn: 'string', from: 'string' } },
+  'map.file.exit': { engine: 'map', data: { file: 'string', fn: 'string', to: 'string' } },
+  'map.call': { engine: 'map', data: { file: 'string', fn: 'string', fromFile: 'string', fromFn: 'string', args: 'array', result: 'unknown', found: 'string' } },
 }
 
 /** The message id of a kind's step-list line. */

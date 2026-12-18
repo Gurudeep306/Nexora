@@ -1,0 +1,44 @@
+/* Community under Nexora Ink (docs/redesign/05 §2). */
+
+:root[data-ui='ink'] .soi { min-inline-size: 0; }
+:root[data-ui='ink'] .soi .ph-tabs.soi-nav,
+:root[data-ui='ink'] .soi .ph-tabs.soi-sub { margin-block: 0 var(--s5); }
+:root[data-ui='ink'] .soi .ph { margin-block-end: var(--s3); }
+:root[data-ui='ink'] .soi-n { margin-inline-start: 6px; color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .ph-tab[aria-current='page'] .soi-n { color: var(--text-2); }
+
+/* Phone: four segments that fit 360px (36px visual, 44px target). */
+:root[data-ui='ink'] .soi-seg {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px;
+  margin-block: 0 var(--s4); padding: 2px; border-radius: var(--r-sm); background-color: var(--surface-1);
+}
+:root[data-ui='ink'] .soi-seg-item {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  block-size: 36px; min-inline-size: 0; border-radius: calc(var(--r-sm) - 2px);
+  color: var(--text-2); text-decoration: none; font: var(--w-label) var(--t-sm) / 1 var(--font-ui); white-space: nowrap;
+}
+:root[data-ui='ink'] .soi-seg-item::before { content: ''; position: absolute; inset: -4px 0; }
+:root[data-ui='ink'] .soi-seg-item[aria-current='page'] { background-color: var(--surface-3); color: var(--text); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .soi-seg-n { color: var(--text-3); font: var(--w-ui) var(--t-cap) / 1 var(--font-ui); }
+:root[data-ui='ink'] .soi-sub { margin-block-start: 0; }
+
+:root[data-ui='ink'] .soi-offline {
+  display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s4);
+  color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .soi-line { margin: 0 0 var(--s4); color: var(--text-2); font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .soi-line a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phone: the page's one primary sits in a bar above the tab bar. */
+:root[data-ui='ink'] .soi-actionbar {
+  position: fixed; inset-inline: var(--s4); inset-block-end: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--s3)); z-index: var(--z-sticky);
+  display: flex; justify-content: flex-end;
+}
+
+:root[data-ui='ink'] .soi-column { display: grid; gap: var(--s4); max-inline-size: 640px; margin-inline: auto; }
+:root[data-ui='ink'] .soi-h2 { margin: 0 0 var(--s2); color: var(--text-3); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+
+/* An open chat on a phone takes the screen (no header, no segments). */
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .soi[data-chatting] { margin-block-start: calc(-1 * var(--s3)); }
+}

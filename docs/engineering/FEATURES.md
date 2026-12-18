@@ -155,6 +155,11 @@ then shows exactly which files, functions and tests the change touches, and a
 **change cost** (files and lines touched, tests broken). The learner sees the
 value of a design, not just hears it.
 
+Built so far (P44): `footprint(before, after)` in `design/smells.ts` counts
+the files, lines, classes and methods a change touched (and which already
+existed), and the code design view's Change mode lights them on the classes,
+before and after. The tests broken are counted by the lab that runs them.
+
 ### 12. Honest about what others already do
 
 Interactive system-design simulators already exist (for example Vetora,
@@ -245,7 +250,9 @@ The learner plays one part of the system while the rest runs for real: the
 server (choose the status, headers and body; the Nexora Browser reacts as a
 real browser would), the DNS resolver, the load balancer, the database
 deciding which transaction waits. Role-play has strong evidence for
-protocols (`IDEAS.md` N1). Built in phase P40.
+protocols (`IDEAS.md` N1). Built in phase P40 (`client/src/engineering/roles/`):
+the server, the balancer, the DNS server and the database's scheduler; a
+lesson step plays the server with `be-the-system` and `play: 'server'`.
 
 ### 16. Famous incidents, recreated
 
@@ -309,6 +316,28 @@ block, numbers with sources, a simulator checked against queueing theory
 (`ENGINES.md` §6), the review rules, exact replays, translation, and the path
 from a design to a running product.
 
+**As built (P43, 2026-12).** `/engineering-design` (staff only until P30),
+code in `client/src/engineering/studio/` (its README says how a design
+becomes a sim run and where the model is simpler), the canvas in
+`views/studio/StudioView.tsx`, the page in `pages/engineering/design/`.
+- Ten blocks (users, DNS, CDN, load balancer, server, cache, database, read
+  replica, queue, object storage) with 43 settings in `blocks.json`, each
+  with its default, range, unit and one of 32 cited sources; the panel shows
+  the source beside every number.
+- The canvas is Nexora Motion's system kind, laid out by ELK in a worker,
+  with each block's state per moment of the run and traffic drawn as dots
+  moving along the links (denser for a higher rate, red where requests are
+  turned away); on a phone it runs top to bottom.
+- Guided first: a small design with six steps that point at one thing each.
+- Run: steady, daily or spike traffic; kill, slow, cut off, empty a cache;
+  p50/p95/p99, errors, goodput, what broke first, cost, Little's law, and
+  the run before beside it.
+- The review: 15 rules, each naming its lesson and source.
+- Export: the design document (Markdown), the Module 14 starting spec
+  (JSON) and the design itself (canonical JSON, so it replays exactly).
+- Seven reference designs (11-00 and the six Module 11 systems) pass the
+  review with their own run.
+
 **Sources:**
 - System design interview frameworks (the common steps):
   https://interviewing.io/guides/system-design-interview/part-three,
@@ -346,6 +375,32 @@ inside one part of them. Built in phase P44; Module 13 is taught in it.
   stripped before jsrun runs them); a Java version of the same design is
   shown beside it, and learners' Java, C++ and Python projects are drawn
   from their code (not run).
+
+**As built (P44, 2026-12).** Reading in `engines/map/core/design.ts`
+(`ProjectMap.design()`, six languages), the live record in
+`design/live.ts` from jsrun 1.2.0's `obj.create`, `obj.field`,
+`call.enter`/`call.exit` (with `obj` and `from`) and `thread.switch`, the
+checks and the change footprint in `design/smells.ts`, the views in
+`views/CodeDesignView.tsx` and `views/SequenceView.tsx` (Nexora Motion's
+`classes` kind: class cards, object cards, UML ends). Seen at
+`/engineering-gallery?section=design`.
+- Three modes: Classes (ELK lays out the cards; a check lights what it
+  names, with why, how to fix, where and its lesson), Running (up to three
+  objects per class appear beside it with their field values; the latest call
+  is an arrow between object cards; a lost update is marked on the field and
+  said in words), Change (the footprint before and after, the files, classes,
+  methods and lines a requirement touched, so the split design visibly
+  touches less).
+- Threads: `import { spawn, join, Lock } from 'nexora:threads'`; threads take
+  turns between statements, drawn from the run's seed, so a race lands on the
+  same step every time.
+- Five checks: too many jobs (LCOM4-style groups, 13-03), a dependency cycle
+  (Tarjan, 13-01), a hub that keeps changing (fan-in × churn, 13-01), a
+  subclass breaking its parent's promise (Liskov, 13-03), a long chain
+  through other objects (Demeter, 13-01).
+- The zoom from the Design Studio: a server block carries its own code
+  (`Block.code`, at most 40 files and 200 KB) and opens it as its classes
+  ("See its classes" in the part's settings).
 
 ### 20. The shop's life story: one system, the whole course
 

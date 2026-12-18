@@ -11,10 +11,8 @@ export interface DockItem {
   /** Served by Express, not a client route. */
   external?: boolean
   action?: 'search'
-  /** Only staff and admins see it (Hive, the AI workspace). */
+  /** Only staff and admins see it. */
   staffOnly?: boolean
-  /** Hive: admins and the owner only — everyone else never sees it. */
-  hiveOnly?: boolean
 }
 
 // GATE (past papers, mocks, review) has its own icon; lessons are in Courses.
@@ -30,6 +28,7 @@ const ALL_DOCK_ITEMS: DockItem[] = [
   { id: 'nexus', label: 'Ranks', hue: 295, to: '/courses?view=ranks' },
   { id: 'learn', label: 'Courses', hue: 150, to: '/courses' },
   { id: 'gate', label: 'GATE', hue: 340, to: '/gate' },
+  { id: 'engineering', label: 'Engineering', hue: 195, to: '/engineering' },
   { id: 'pyqs', label: 'GATE PYQs', hue: 355, to: '/gate/pyqs' },
   { id: 'analytics', label: 'Analytics', hue: 210, to: '/analytics' },
   { id: 'social', label: 'Social', hue: 185, to: '/social' },
@@ -44,7 +43,6 @@ const ALL_DOCK_ITEMS: DockItem[] = [
   { id: 'look', label: 'Appearance', hue: 310, to: '/theme' },
   { id: 'settings', label: 'Settings', hue: 260, chroma: 0.02, to: '/settings' },
   { id: 'search', label: 'Search', hue: 260, chroma: 0.02, action: 'search' },
-  { id: 'hive', label: 'Hive', hue: 285, to: '/hive', staffOnly: true, hiveOnly: true },
 ]
 
 export const DOCK_ITEMS: DockItem[] = ALL_DOCK_ITEMS.filter((i) => !RETIRED_DOCK_IDS.has(i.id))
@@ -96,7 +94,9 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 
 export const DEFAULT_DOCK: DockPrefs = {
   // A short, calm default; everything else is one click away in the Dock's "…" menu.
-  pinned: ['hub', 'learn', 'gate', 'problems', 'contests', 'social'],
+  // Nexora Engineering is pinned for new members (docs/engineering/BLUEPRINT.md §6,
+  // decision 8); a Dock someone already has keeps its pins and finds it in "…".
+  pinned: ['hub', 'learn', 'engineering', 'gate', 'problems', 'contests', 'social'],
   // Magnification as in Magic UI / Motion Primitives docks (owner's pick, 2026-12).
   magnify: true,
   recents: true,
@@ -114,7 +114,7 @@ export function isDockFocusRoute(pathname: string): boolean {
   // A written lesson (/courses/<subject>/<lesson>, not a skill) reads without the Dock.
   if (/^\/courses\/(?!dsa\/)[^/]+\/(?!skill(\/|$))[^/_][^/]*\/?$/.test(pathname)) return true
   // An Engineering lesson and its staff preview read without the Dock too.
-  if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname)) return true
+  if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname) || /^\/engineering-studio\/(course|fixture|broken)\/[^/]+\/?$/.test(pathname)) return true
   return DOCK_FOCUS_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
 }
 

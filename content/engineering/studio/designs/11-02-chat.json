@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "title": "A chat app",
+  "seed": 1,
+  "blocks": [
+    {
+      "id": "users",
+      "type": "users",
+      "name": "People chatting",
+      "settings": {
+        "perSecond": 100,
+        "writeShare": 50
+      }
+    },
+    {
+      "id": "dns",
+      "type": "dns",
+      "name": "DNS",
+      "settings": {}
+    },
+    {
+      "id": "lb",
+      "type": "balancer",
+      "name": "Load balancer",
+      "settings": {
+        "rateLimit": 1000
+      }
+    },
+    {
+      "id": "chat-a",
+      "type": "server",
+      "name": "Chat server A",
+      "settings": {
+        "workers": 8,
+        "serviceMs": 15
+      }
+    },
+    {
+      "id": "chat-b",
+      "type": "server",
+      "name": "Chat server B",
+      "settings": {
+        "workers": 8,
+        "serviceMs": 15
+      }
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "name": "Messages database",
+      "settings": {
+        "standby": true,
+        "workers": 32,
+        "serviceMs": 5
+      }
+    },
+    {
+      "id": "queue",
+      "type": "queue",
+      "name": "Delivery queue",
+      "settings": {
+        "consumers": 8,
+        "serviceMs": 30
+      }
+    },
+    {
+      "id": "push",
+      "type": "server",
+      "name": "Delivery worker",
+      "settings": {
+        "workers": 16,
+        "serviceMs": 20
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "users",
+      "to": "dns"
+    },
+    {
+      "from": "users",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "chat-a"
+    },
+    {
+      "from": "lb",
+      "to": "chat-b"
+    },
+    {
+      "from": "chat-a",
+      "to": "db"
+    },
+    {
+      "from": "chat-a",
+      "to": "queue"
+    },
+    {
+      "from": "chat-b",
+      "to": "db"
+    },
+    {
+      "from": "chat-b",
+      "to": "queue"
+    },
+    {
+      "from": "queue",
+      "to": "push"
+    }
+  ],
+  "traffic": {
+    "pattern": "steady",
+    "seconds": 60
+  },
+  "failures": [
+    {
+      "atS": 30,
+      "kind": "kill",
+      "block": "chat-b"
+    }
+  ],
+  "method": {
+    "goals": "Deliver each message to everyone in the chat, in the order it was sent, including people who were offline. A message must never be lost once the sender sees it sent, and never shown to someone outside the chat.",
+    "numbers": "About 100 actions a second at the busiest, half of them new messages. A message is under 2 KB.",
+    "api": "POST /chats/:id/messages sends one; GET /chats/:id/messages?after=n reads what came after message n.",
+    "data": "messages(chat_id, seq, sender, text, sent_at), primary key (chat_id, seq): one sequence per chat keeps the order.",
+    "architecture": "A balancer, two chat servers that store each message and put it on a delivery queue, workers that deliver it, and the database with a standby.",
+    "deep-dives": "Order: the sequence number is given by the database when the message is stored, so every reader sees the same order. Offline people read from 'after n' when they come back.",
+    "failures": "A chat server dying: the other takes its traffic. The delivery workers falling behind: messages wait in the queue, stored, and arrive late but in order.",
+    "trade-offs": "Storing before delivering adds a few milliseconds to every message but means nothing is lost if delivery fails."
+  },
+  "decisions": [
+    {
+      "choice": "Store first, then deliver through a queue",
+      "reason": "A message the sender saw as sent is never lost, even if delivery fails.",
+      "rejected": [
+        "Deliver directly and store later (lost on a crash)"
+      ]
+    }
+  ]
+}

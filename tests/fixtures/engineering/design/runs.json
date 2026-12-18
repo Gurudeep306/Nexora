@@ -1,0 +1,2415 @@
+{
+ "parking": {
+  "files": {
+   "main.js": "class Vehicle {\n  constructor(plate) {\n    this.plate = plate\n  }\n}\n\nclass Car extends Vehicle {\n  size = 'small'\n}\n\nclass Slot {\n  constructor(id) {\n    this.id = id\n    this.holds = null\n  }\n\n  fits(vehicle) {\n    return this.holds === null && vehicle.size === 'small'\n  }\n}\n\nclass ParkingLot {\n  #slots = []\n\n  constructor(count) {\n    for (let i = 1; i <= count; i++) this.#slots.push(new Slot(i))\n  }\n\n  park(vehicle) {\n    const slot = this.#slots.find((s) => s.fits(vehicle))\n    slot.holds = vehicle\n    return slot.id\n  }\n}\n\nconst lot = new ParkingLot(2)\nconst car = new Car('KA-01')\nconsole.log(lot.park(car))\n"
+  },
+  "events": [
+   {
+    "seq": 0,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 0,
+     "node": "ClassDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 1,
+     "col": 1
+    }
+   },
+   {
+    "seq": 1,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 4,
+     "node": "ClassDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 1
+    }
+   },
+   {
+    "seq": 2,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 5,
+     "node": "ClassDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 11,
+     "col": 1
+    }
+   },
+   {
+    "seq": 3,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 14,
+     "node": "ClassDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 22,
+     "col": 1
+    }
+   },
+   {
+    "seq": 4,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 29,
+     "node": "VariableDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 36,
+     "col": 1
+    }
+   },
+   {
+    "seq": 5,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.create",
+    "data": {
+     "obj": 1,
+     "cls": "ParkingLot",
+     "fields": {}
+    },
+    "at": {
+     "file": "main.js",
+     "line": 36,
+     "col": 1
+    }
+   },
+   {
+    "seq": 6,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "#slots",
+     "value": {
+      "t": "array",
+      "length": 0,
+      "items": []
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 23,
+     "col": 3
+    }
+   },
+   {
+    "seq": 7,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "constructor",
+     "call": 1,
+     "depth": 0,
+     "cls": "ParkingLot",
+     "obj": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 25,
+     "col": 14
+    }
+   },
+   {
+    "seq": 8,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "count",
+     "value": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 25,
+     "col": 15
+    }
+   },
+   {
+    "seq": 9,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 16,
+     "node": "ForStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 26,
+     "col": 5
+    }
+   },
+   {
+    "seq": 10,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 26,
+     "col": 14
+    }
+   },
+   {
+    "seq": 11,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 19,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 26,
+     "col": 38
+    }
+   },
+   {
+    "seq": 12,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "constructor",
+     "call": 2,
+     "depth": 1,
+     "cls": "Slot",
+     "obj": 2,
+     "from": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 14
+    }
+   },
+   {
+    "seq": 13,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.create",
+    "data": {
+     "obj": 2,
+     "cls": "Slot",
+     "fields": {}
+    },
+    "at": {
+     "file": "main.js",
+     "line": 26,
+     "col": 38
+    }
+   },
+   {
+    "seq": 14,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "id",
+     "value": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 15
+    }
+   },
+   {
+    "seq": 15,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 7,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 5
+    }
+   },
+   {
+    "seq": 16,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.id",
+     "value": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 5
+    }
+   },
+   {
+    "seq": 17,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 2,
+     "field": "id",
+     "value": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 5
+    }
+   },
+   {
+    "seq": 18,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 9,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 14,
+     "col": 5
+    }
+   },
+   {
+    "seq": 19,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.holds",
+     "value": null
+    },
+    "at": {
+     "file": "main.js",
+     "line": 14,
+     "col": 5
+    }
+   },
+   {
+    "seq": 20,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 2,
+     "field": "holds",
+     "value": null
+    },
+    "at": {
+     "file": "main.js",
+     "line": 14,
+     "col": 5
+    }
+   },
+   {
+    "seq": 21,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "constructor",
+     "call": 2,
+     "depth": 1,
+     "obj": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 14
+    },
+    "cause": {
+     "event": 12
+    }
+   },
+   {
+    "seq": 22,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 26,
+     "col": 33
+    }
+   },
+   {
+    "seq": 23,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 19,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 26,
+     "col": 38
+    }
+   },
+   {
+    "seq": 24,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "constructor",
+     "call": 3,
+     "depth": 1,
+     "cls": "Slot",
+     "obj": 3,
+     "from": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 14
+    }
+   },
+   {
+    "seq": 25,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.create",
+    "data": {
+     "obj": 3,
+     "cls": "Slot",
+     "fields": {}
+    },
+    "at": {
+     "file": "main.js",
+     "line": 26,
+     "col": 38
+    }
+   },
+   {
+    "seq": 26,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "id",
+     "value": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 15
+    }
+   },
+   {
+    "seq": 27,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 7,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 5
+    }
+   },
+   {
+    "seq": 28,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.id",
+     "value": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 5
+    }
+   },
+   {
+    "seq": 29,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 3,
+     "field": "id",
+     "value": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 5
+    }
+   },
+   {
+    "seq": 30,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 9,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 14,
+     "col": 5
+    }
+   },
+   {
+    "seq": 31,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.holds",
+     "value": null
+    },
+    "at": {
+     "file": "main.js",
+     "line": 14,
+     "col": 5
+    }
+   },
+   {
+    "seq": 32,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 3,
+     "field": "holds",
+     "value": null
+    },
+    "at": {
+     "file": "main.js",
+     "line": 14,
+     "col": 5
+    }
+   },
+   {
+    "seq": 33,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "constructor",
+     "call": 3,
+     "depth": 1,
+     "obj": 3
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 14
+    },
+    "cause": {
+     "event": 24
+    }
+   },
+   {
+    "seq": 34,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 3
+    },
+    "at": {
+     "file": "main.js",
+     "line": 26,
+     "col": 33
+    }
+   },
+   {
+    "seq": 35,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "#slots",
+     "value": {
+      "t": "array",
+      "length": 2,
+      "items": [
+       {
+        "t": "ref",
+        "obj": 2,
+        "cls": "Slot"
+       },
+       {
+        "t": "ref",
+        "obj": 3,
+        "cls": "Slot"
+       }
+      ]
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 25,
+     "col": 14
+    }
+   },
+   {
+    "seq": 36,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "constructor",
+     "call": 1,
+     "depth": 0,
+     "obj": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 25,
+     "col": 14
+    },
+    "cause": {
+     "event": 7
+    }
+   },
+   {
+    "seq": 37,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "lot",
+     "value": {
+      "t": "object",
+      "props": {},
+      "keys": 0
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 36,
+     "col": 7
+    }
+   },
+   {
+    "seq": 38,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 31,
+     "node": "VariableDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 37,
+     "col": 1
+    }
+   },
+   {
+    "seq": 39,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "constructor",
+     "call": 4,
+     "depth": 0,
+     "cls": "Vehicle",
+     "obj": 4
+    },
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 14
+    }
+   },
+   {
+    "seq": 40,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.create",
+    "data": {
+     "obj": 4,
+     "cls": "Car",
+     "fields": {}
+    },
+    "at": {
+     "file": "main.js",
+     "line": 37,
+     "col": 1
+    }
+   },
+   {
+    "seq": 41,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "plate",
+     "value": "KA-01"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 15
+    }
+   },
+   {
+    "seq": 42,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 5
+    }
+   },
+   {
+    "seq": 43,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.plate",
+     "value": "KA-01"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 5
+    }
+   },
+   {
+    "seq": 44,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 4,
+     "field": "plate",
+     "value": "KA-01"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 5
+    }
+   },
+   {
+    "seq": 45,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "constructor",
+     "call": 4,
+     "depth": 0,
+     "obj": 4
+    },
+    "at": {
+     "file": "main.js",
+     "line": 2,
+     "col": 14
+    },
+    "cause": {
+     "event": 39
+    }
+   },
+   {
+    "seq": 46,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 4,
+     "field": "size",
+     "value": "small"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 8,
+     "col": 3
+    }
+   },
+   {
+    "seq": 47,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "car",
+     "value": {
+      "t": "object",
+      "props": {
+       "plate": "KA-01",
+       "size": "small"
+      },
+      "keys": 2
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 37,
+     "col": 7
+    }
+   },
+   {
+    "seq": 48,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 33,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 38,
+     "col": 1
+    }
+   },
+   {
+    "seq": 49,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "park",
+     "call": 5,
+     "depth": 0,
+     "cls": "ParkingLot",
+     "obj": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 29,
+     "col": 7
+    }
+   },
+   {
+    "seq": 50,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "vehicle",
+     "value": {
+      "t": "object",
+      "props": {
+       "plate": "KA-01",
+       "size": "small"
+      },
+      "keys": 2
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 29,
+     "col": 8
+    }
+   },
+   {
+    "seq": 51,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 21,
+     "node": "VariableDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 30,
+     "col": 5
+    }
+   },
+   {
+    "seq": 52,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "(anonymous)",
+     "call": 6,
+     "depth": 1,
+     "from": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 30,
+     "col": 35
+    }
+   },
+   {
+    "seq": 53,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "s",
+     "value": {
+      "t": "object",
+      "props": {
+       "id": 1,
+       "holds": null
+      },
+      "keys": 2
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 30,
+     "col": 36
+    }
+   },
+   {
+    "seq": 54,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "fits",
+     "call": 7,
+     "depth": 2,
+     "cls": "Slot",
+     "obj": 2,
+     "from": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 17,
+     "col": 7
+    }
+   },
+   {
+    "seq": 55,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "vehicle",
+     "value": {
+      "t": "object",
+      "props": {
+       "plate": "KA-01",
+       "size": "small"
+      },
+      "keys": 2
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 17,
+     "col": 8
+    }
+   },
+   {
+    "seq": 56,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 12,
+     "node": "ReturnStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 18,
+     "col": 5
+    }
+   },
+   {
+    "seq": 57,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "return",
+     "value": true
+    },
+    "at": {
+     "file": "main.js",
+     "line": 18,
+     "col": 5
+    }
+   },
+   {
+    "seq": 58,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "fits",
+     "call": 7,
+     "depth": 2,
+     "obj": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 17,
+     "col": 7
+    },
+    "cause": {
+     "event": 54
+    }
+   },
+   {
+    "seq": 59,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "return",
+     "value": true
+    },
+    "at": {
+     "file": "main.js",
+     "line": 30,
+     "col": 42
+    }
+   },
+   {
+    "seq": 60,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "(anonymous)",
+     "call": 6,
+     "depth": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 30,
+     "col": 35
+    },
+    "cause": {
+     "event": 52
+    }
+   },
+   {
+    "seq": 61,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "slot",
+     "value": {
+      "t": "object",
+      "props": {
+       "id": 1,
+       "holds": null
+      },
+      "keys": 2
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 30,
+     "col": 11
+    }
+   },
+   {
+    "seq": 62,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 25,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 31,
+     "col": 5
+    }
+   },
+   {
+    "seq": 63,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "slot.holds",
+     "value": {
+      "t": "ref",
+      "obj": 4,
+      "cls": "Car"
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 31,
+     "col": 5
+    }
+   },
+   {
+    "seq": 64,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 2,
+     "field": "holds",
+     "value": {
+      "t": "ref",
+      "obj": 4,
+      "cls": "Car"
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 31,
+     "col": 5
+    }
+   },
+   {
+    "seq": 65,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 27,
+     "node": "ReturnStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 32,
+     "col": 5
+    }
+   },
+   {
+    "seq": 66,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "return",
+     "value": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 32,
+     "col": 5
+    }
+   },
+   {
+    "seq": 67,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "park",
+     "call": 5,
+     "depth": 0,
+     "obj": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 29,
+     "col": 7
+    },
+    "cause": {
+     "event": 49
+    }
+   },
+   {
+    "seq": 68,
+    "action": 0,
+    "t": 0,
+    "kind": "console",
+    "data": {
+     "method": "log",
+     "text": "1"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 32,
+     "col": 5
+    }
+   }
+  ],
+  "steps": [
+   {
+    "from": 0,
+    "to": 5
+   },
+   {
+    "from": 6,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "to": 12
+   },
+   {
+    "from": 13,
+    "to": 13
+   },
+   {
+    "from": 14,
+    "to": 21
+   },
+   {
+    "from": 22,
+    "to": 24
+   },
+   {
+    "from": 25,
+    "to": 25
+   },
+   {
+    "from": 26,
+    "to": 33
+   },
+   {
+    "from": 34,
+    "to": 36
+   },
+   {
+    "from": 37,
+    "to": 39
+   },
+   {
+    "from": 40,
+    "to": 40
+   },
+   {
+    "from": 41,
+    "to": 45
+   },
+   {
+    "from": 46,
+    "to": 49
+   },
+   {
+    "from": 50,
+    "to": 54
+   },
+   {
+    "from": 55,
+    "to": 58
+   },
+   {
+    "from": 59,
+    "to": 67
+   },
+   {
+    "from": 68,
+    "to": 68
+   }
+  ]
+ },
+ "race": {
+  "files": {
+   "main.js": "import { spawn, join } from 'nexora:threads'\n\nclass Counter {\n  count = 0\n\n  add() {\n    this.count = this.count + 1\n  }\n}\n\nconst counter = new Counter()\nfunction work() {\n  for (let i = 0; i < 3; i++) counter.add()\n}\njoin(spawn(work), spawn(work))\nconsole.log(counter.count)\n"
+  },
+  "events": [
+   {
+    "seq": 0,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 0,
+     "node": "ClassDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 3,
+     "col": 1
+    }
+   },
+   {
+    "seq": 1,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 4,
+     "node": "VariableDeclaration"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 11,
+     "col": 1
+    }
+   },
+   {
+    "seq": 2,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.create",
+    "data": {
+     "obj": 1,
+     "cls": "Counter",
+     "fields": {}
+    },
+    "at": {
+     "file": "main.js",
+     "line": 11,
+     "col": 1
+    }
+   },
+   {
+    "seq": 3,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "count",
+     "value": 0
+    },
+    "at": {
+     "file": "main.js",
+     "line": 4,
+     "col": 3
+    }
+   },
+   {
+    "seq": 4,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "counter",
+     "value": {
+      "t": "object",
+      "props": {
+       "count": 0
+      },
+      "keys": 1
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 11,
+     "col": 7
+    }
+   },
+   {
+    "seq": 5,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 11,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 15,
+     "col": 1
+    }
+   },
+   {
+    "seq": 6,
+    "action": 0,
+    "t": 0,
+    "kind": "thread.switch",
+    "data": {
+     "thread": 1,
+     "from": 0,
+     "reason": "start"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 15,
+     "col": 1
+    }
+   },
+   {
+    "seq": 7,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "work",
+     "call": 1,
+     "depth": 0,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 1
+    }
+   },
+   {
+    "seq": 8,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 7,
+     "node": "ForStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 3
+    }
+   },
+   {
+    "seq": 9,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 0
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 12
+    }
+   },
+   {
+    "seq": 10,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 10,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 31
+    }
+   },
+   {
+    "seq": 11,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "add",
+     "call": 2,
+     "depth": 1,
+     "cls": "Counter",
+     "obj": 1,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    }
+   },
+   {
+    "seq": 12,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 13,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.count",
+     "value": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 14,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "count",
+     "value": 1,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 15,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "add",
+     "call": 2,
+     "depth": 1,
+     "obj": 1,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    },
+    "cause": {
+     "event": 11
+    }
+   },
+   {
+    "seq": 16,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 26
+    }
+   },
+   {
+    "seq": 17,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 10,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 31
+    }
+   },
+   {
+    "seq": 18,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "add",
+     "call": 3,
+     "depth": 1,
+     "cls": "Counter",
+     "obj": 1,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    }
+   },
+   {
+    "seq": 19,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 20,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.count",
+     "value": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 21,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "count",
+     "value": 2,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 22,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "add",
+     "call": 3,
+     "depth": 1,
+     "obj": 1,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    },
+    "cause": {
+     "event": 18
+    }
+   },
+   {
+    "seq": 23,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 26
+    }
+   },
+   {
+    "seq": 24,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 10,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 31
+    }
+   },
+   {
+    "seq": 25,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "add",
+     "call": 4,
+     "depth": 1,
+     "cls": "Counter",
+     "obj": 1,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    }
+   },
+   {
+    "seq": 26,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 27,
+    "action": 0,
+    "t": 0,
+    "kind": "thread.switch",
+    "data": {
+     "thread": 2,
+     "from": 1,
+     "reason": "start"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 28,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "work",
+     "call": 5,
+     "depth": 0,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 1
+    }
+   },
+   {
+    "seq": 29,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 7,
+     "node": "ForStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 3
+    }
+   },
+   {
+    "seq": 30,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 0
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 12
+    }
+   },
+   {
+    "seq": 31,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 10,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 31
+    }
+   },
+   {
+    "seq": 32,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "add",
+     "call": 6,
+     "depth": 1,
+     "cls": "Counter",
+     "obj": 1,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    }
+   },
+   {
+    "seq": 33,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 34,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.count",
+     "value": 3
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 35,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "count",
+     "value": 3,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 36,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "add",
+     "call": 6,
+     "depth": 1,
+     "obj": 1,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    },
+    "cause": {
+     "event": 32
+    }
+   },
+   {
+    "seq": 37,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 26
+    }
+   },
+   {
+    "seq": 38,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 10,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 31
+    }
+   },
+   {
+    "seq": 39,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "add",
+     "call": 7,
+     "depth": 1,
+     "cls": "Counter",
+     "obj": 1,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    }
+   },
+   {
+    "seq": 40,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 41,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.count",
+     "value": 4
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 42,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "count",
+     "value": 4,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 43,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "add",
+     "call": 7,
+     "depth": 1,
+     "obj": 1,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    },
+    "cause": {
+     "event": 39
+    }
+   },
+   {
+    "seq": 44,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 26
+    }
+   },
+   {
+    "seq": 45,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 10,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 31
+    }
+   },
+   {
+    "seq": 46,
+    "action": 0,
+    "t": 0,
+    "kind": "call.enter",
+    "data": {
+     "fn": "add",
+     "call": 8,
+     "depth": 1,
+     "cls": "Counter",
+     "obj": 1,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    }
+   },
+   {
+    "seq": 47,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 2,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 48,
+    "action": 0,
+    "t": 0,
+    "kind": "thread.switch",
+    "data": {
+     "thread": 1,
+     "from": 2,
+     "reason": "turn"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 49,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.count",
+     "value": 5
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 50,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "count",
+     "value": 5,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 51,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "add",
+     "call": 4,
+     "depth": 1,
+     "obj": 1,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    },
+    "cause": {
+     "event": 25
+    }
+   },
+   {
+    "seq": 52,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 3
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 26
+    }
+   },
+   {
+    "seq": 53,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "work",
+     "call": 1,
+     "depth": 0,
+     "thread": 1
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 1
+    },
+    "cause": {
+     "event": 7
+    }
+   },
+   {
+    "seq": 54,
+    "action": 0,
+    "t": 0,
+    "kind": "thread.switch",
+    "data": {
+     "thread": 2,
+     "from": 1,
+     "reason": "done"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 55,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "this.count",
+     "value": 5
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 56,
+    "action": 0,
+    "t": 0,
+    "kind": "obj.field",
+    "data": {
+     "obj": 1,
+     "field": "count",
+     "value": 5,
+     "thread": 2,
+     "race": {
+      "with": 1,
+      "read": 4,
+      "now": 5
+     }
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 57,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "add",
+     "call": 8,
+     "depth": 1,
+     "obj": 1,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 6,
+     "col": 6
+    },
+    "cause": {
+     "event": 46
+    }
+   },
+   {
+    "seq": 58,
+    "action": 0,
+    "t": 0,
+    "kind": "var.set",
+    "data": {
+     "name": "i",
+     "value": 3
+    },
+    "at": {
+     "file": "main.js",
+     "line": 13,
+     "col": 26
+    }
+   },
+   {
+    "seq": 59,
+    "action": 0,
+    "t": 0,
+    "kind": "call.exit",
+    "data": {
+     "fn": "work",
+     "call": 5,
+     "depth": 0,
+     "thread": 2
+    },
+    "at": {
+     "file": "main.js",
+     "line": 12,
+     "col": 1
+    },
+    "cause": {
+     "event": 28
+    }
+   },
+   {
+    "seq": 60,
+    "action": 0,
+    "t": 0,
+    "kind": "thread.switch",
+    "data": {
+     "thread": 0,
+     "from": 2,
+     "reason": "done"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 7,
+     "col": 5
+    }
+   },
+   {
+    "seq": 61,
+    "action": 0,
+    "t": 0,
+    "kind": "code.line",
+    "data": {
+     "step": 12,
+     "node": "ExpressionStatement"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 16,
+     "col": 1
+    }
+   },
+   {
+    "seq": 62,
+    "action": 0,
+    "t": 0,
+    "kind": "console",
+    "data": {
+     "method": "log",
+     "text": "5"
+    },
+    "at": {
+     "file": "main.js",
+     "line": 16,
+     "col": 1
+    }
+   }
+  ],
+  "steps": [
+   {
+    "from": 0,
+    "to": 2
+   },
+   {
+    "from": 3,
+    "to": 6
+   },
+   {
+    "from": 7,
+    "to": 11
+   },
+   {
+    "from": 12,
+    "to": 15
+   },
+   {
+    "from": 16,
+    "to": 18
+   },
+   {
+    "from": 19,
+    "to": 22
+   },
+   {
+    "from": 23,
+    "to": 25
+   },
+   {
+    "from": 26,
+    "to": 27
+   },
+   {
+    "from": 28,
+    "to": 32
+   },
+   {
+    "from": 33,
+    "to": 36
+   },
+   {
+    "from": 37,
+    "to": 39
+   },
+   {
+    "from": 40,
+    "to": 43
+   },
+   {
+    "from": 44,
+    "to": 46
+   },
+   {
+    "from": 47,
+    "to": 48
+   },
+   {
+    "from": 49,
+    "to": 51
+   },
+   {
+    "from": 52,
+    "to": 54
+   },
+   {
+    "from": 55,
+    "to": 57
+   },
+   {
+    "from": 58,
+    "to": 60
+   },
+   {
+    "from": 61,
+    "to": 62
+   }
+  ]
+ },
+ "change": {
+  "before": {
+   "lot.ts": "export class Lot {\n  private rate = 20\n\n  leave(hours: number, kind: string): number {\n    let fee = hours * this.rate\n    if (kind === 'truck') fee = fee * 2\n    return fee\n  }\n}\n",
+   "receipt.ts": "export class Receipt {\n  print(hours: number, kind: string): string {\n    const rate = kind === 'truck' ? 40 : 20\n    return `${hours} h at ${rate}`\n  }\n}\n"
+  },
+  "after": {
+   "lot.ts": "export class Lot {\n  private rate = 20\n\n  leave(hours: number, kind: string, weekend: boolean): number {\n    let fee = hours * this.rate\n    if (kind === 'truck') fee = fee * 2\n    if (weekend) fee = fee + 10\n    return fee\n  }\n}\n",
+   "receipt.ts": "export class Receipt {\n  print(hours: number, kind: string, weekend: boolean): string {\n    const rate = kind === 'truck' ? 40 : 20\n    return `${hours} h at ${rate}${weekend ? ' + 10 weekend' : ''}`\n  }\n}\n"
+  }
+ },
+ "changeSplit": {
+  "before": {
+   "lot.ts": "import type { Pricing } from './pricing.js'\n\nexport class Lot {\n  constructor(private pricing: Pricing) {}\n\n  leave(hours: number): number {\n    return this.pricing.price(hours)\n  }\n}\n",
+   "pricing.ts": "export interface Pricing {\n  price(hours: number): number\n  describe(hours: number): string\n}\n\nexport class Hourly implements Pricing {\n  constructor(private rate: number) {}\n\n  price(hours: number): number {\n    return hours * this.rate\n  }\n\n  describe(hours: number): string {\n    return `${hours} h at ${this.rate}`\n  }\n}\n",
+   "setup.ts": "import { Lot } from './lot.js'\nimport { Hourly } from './pricing.js'\n\nexport function lotFor(truck: boolean): Lot {\n  return new Lot(new Hourly(truck ? 40 : 20))\n}\n"
+  },
+  "after": {
+   "lot.ts": "import type { Pricing } from './pricing.js'\n\nexport class Lot {\n  constructor(private pricing: Pricing) {}\n\n  leave(hours: number): number {\n    return this.pricing.price(hours)\n  }\n}\n",
+   "pricing.ts": "export interface Pricing {\n  price(hours: number): number\n  describe(hours: number): string\n}\n\nexport class Hourly implements Pricing {\n  constructor(private rate: number) {}\n\n  price(hours: number): number {\n    return hours * this.rate\n  }\n\n  describe(hours: number): string {\n    return `${hours} h at ${this.rate}`\n  }\n}\n",
+   "setup.ts": "import { Lot } from './lot.js'\nimport { Hourly } from './pricing.js'\nimport { Weekend } from './weekend.js'\n\nexport function lotFor(truck: boolean, weekend: boolean): Lot {\n  const hourly = new Hourly(truck ? 40 : 20)\n  return new Lot(weekend ? new Weekend(hourly) : hourly)\n}\n",
+   "weekend.ts": "import type { Pricing } from './pricing.js'\n\nexport class Weekend implements Pricing {\n  constructor(private inner: Pricing) {}\n\n  price(hours: number): number {\n    return this.inner.price(hours) + 10\n  }\n\n  describe(hours: number): string {\n    return `${this.inner.describe(hours)} + 10 weekend`\n  }\n}\n"
+  }
+ },
+ "smells": {
+  "checkout.ts": "import { Shop } from './shop.js'\n\nexport class Checkout {\n  constructor(private shop: Shop) {}\n\n  buy(name: string, price: number): number {\n    this.shop.addItem(name, price)\n    return this.shop.total()\n  }\n}\n",
+  "reminders.ts": "import { Shop } from './shop.js'\n\nexport class Reminders {\n  constructor(private shop: Shop) {}\n\n  nudge(to: string): void {\n    this.shop.sendReminder(to)\n  }\n}\n",
+  "shop.ts": "export class Shop {\n  private items: string[] = []\n  private prices = new Map<string, number>()\n  private outbox: string[] = []\n  private sender = 'shop@example.test'\n\n  addItem(name: string, price: number): void {\n    this.items.push(name)\n    this.prices.set(name, price)\n  }\n\n  removeItem(name: string): void {\n    this.items = this.items.filter((x) => x !== name)\n  }\n\n  total(): number {\n    return this.items.reduce((s, x) => s + (this.prices.get(x) ?? 0), 0)\n  }\n\n  sendReceipt(to: string): void {\n    this.outbox.push(`${this.sender} → ${to}: receipt`)\n  }\n\n  sendReminder(to: string): void {\n    this.outbox.push(`${this.sender} → ${to}: reminder`)\n  }\n}\n",
+  "customer.ts": "import { Order } from './order.js'\n\nexport class Customer {\n  orders: Order[] = []\n\n  place(amount: number): Order {\n    const o = new Order(this, amount)\n    this.orders.push(o)\n    return o\n  }\n}\n",
+  "invoice.ts": "import type { Order } from './order.js'\n\nexport class Invoice {\n  constructor(readonly order: Order) {}\n}\n",
+  "order.ts": "import type { Customer } from './customer.js'\n\nexport class Order {\n  constructor(readonly customer: Customer, readonly amount: number) {}\n}\n"
+ }
+}

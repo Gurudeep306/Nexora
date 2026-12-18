@@ -1,0 +1,166 @@
+{
+ "note": "An address book run like lesson 02-03: save, a PATCH that changes the pin, a PUT that replaces the address, a second address, a delete (the Data view, views/data/).",
+ "events": [
+  {
+   "seq": 0,
+   "action": 0,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "POST",
+    "url": "/addresses",
+    "path": "/addresses",
+    "headers": [],
+    "body": ""
+   }
+  },
+  {
+   "seq": 1,
+   "action": 0,
+   "t": 0,
+   "kind": "db.insert",
+   "data": {
+    "store": "addresses",
+    "id": "1",
+    "row": {
+     "id": "1",
+     "name": "Asha Rao",
+     "line": "12 Lake Road",
+     "city": "Pune",
+     "pin": "411001",
+     "landmark": "Opposite the temple"
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "action": 0,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "PATCH",
+    "url": "/addresses/1",
+    "path": "/addresses/1",
+    "headers": [],
+    "body": ""
+   }
+  },
+  {
+   "seq": 3,
+   "action": 0,
+   "t": 0,
+   "kind": "db.get",
+   "data": {
+    "store": "addresses",
+    "id": "1",
+    "found": true
+   }
+  },
+  {
+   "seq": 4,
+   "action": 0,
+   "t": 0,
+   "kind": "db.update",
+   "data": {
+    "store": "addresses",
+    "id": "1",
+    "row": {
+     "id": "1",
+     "name": "Asha Rao",
+     "line": "12 Lake Road",
+     "city": "Pune",
+     "pin": "411038",
+     "landmark": "Opposite the temple"
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "action": 0,
+   "t": 0,
+   "kind": "http.request",
+   "data": {
+    "method": "PUT",
+    "url": "/addresses/1",
+    "path": "/addresses/1",
+    "headers": [],
+    "body": ""
+   }
+  },
+  {
+   "seq": 6,
+   "action": 0,
+   "t": 0,
+   "kind": "db.set",
+   "data": {
+    "store": "addresses",
+    "key": "1",
+    "row": {
+     "id": "1",
+     "pin": "411038"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "action": 0,
+   "t": 0,
+   "kind": "db.insert",
+   "data": {
+    "store": "addresses",
+    "id": "2",
+    "row": {
+     "id": "2",
+     "name": "Ravi",
+     "line": "A very long address line that will not fit into one narrow cell at all",
+     "city": "Hyderabad",
+     "pin": "500001",
+     "landmark": ""
+    }
+   }
+  },
+  {
+   "seq": 8,
+   "action": 0,
+   "t": 0,
+   "kind": "db.remove",
+   "data": {
+    "store": "addresses",
+    "id": "2",
+    "found": true
+   }
+  },
+  {
+   "seq": 9,
+   "action": 0,
+   "t": 0,
+   "kind": "db.list",
+   "data": {
+    "store": "sessions",
+    "count": 0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "from": 0,
+   "to": 1
+  },
+  {
+   "from": 2,
+   "to": 4
+  },
+  {
+   "from": 5,
+   "to": 6
+  },
+  {
+   "from": 7,
+   "to": 7
+  },
+  {
+   "from": 8,
+   "to": 9
+  }
+ ]
+}

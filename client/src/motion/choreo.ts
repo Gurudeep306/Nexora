@@ -18,6 +18,8 @@
 */
 import type { Block, Field, Frame, Tone } from './model.ts'
 import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
+import { easeEnter, easeExit, easeExpressive } from './bezier.ts'
+import { INK_BEATS, VALUE_FADE_MS, slideMs } from './grammar.ts'
 import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
 
 export const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -40,6 +42,8 @@ export interface Wire {
   toPin?: number
   flow?: boolean
   dashed?: boolean
+  traffic?: 1 | 2 | 3
+  ends?: { head?: 'triangle'; tail?: 'diamond' }
 }
 
 /** Every connector a frame draws: reference fields and links. */
@@ -61,7 +65,7 @@ export function wiresOf(f: Frame): Wire[] {
       }
   }
   for (const l of Object.values(f.links))
-    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed })
+    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed, traffic: l.traffic, ...(l.ends ? { ends: l.ends } : {}) })
   return out
 }
 
@@ -126,8 +130,8 @@ export function segmentHits(a: Pt, b: Pt, r: Rect): boolean {
 }
 
 /** Route every connector of a frame for the given block rectangles. */
-export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>): RoutedWire[] {
-  const obstacles: Rect[] = Object.values(rects)
+export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>, keepOff: Rect[] = []): RoutedWire[] {
+  const obstacles: Rect[] = [...Object.values(rects), ...keepOff]
   // Pointer tags are in the way too: arrows go round them, never under them.
   const placed = rects as Record<string, Placed>
   if (Object.values(placed).every((r) => 'tagSide' in r))
@@ -241,7 +245,8 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>)
       const loopSpace: Rect[] = []
       for (const l of wires) if (l.kind === 'link' && l.from === l.to && rects[l.from]) loopSpace.push({ x: rects[l.from].x - 8, y: rects[l.from].y - 44, w: rects[l.from].w + 16, h: 40 })
       // Through a state is far worse than through the room kept for a loop.
-      const cost = (pts: Pt[]) => blocksInWay.filter((r) => hits(pts, r)).length * 10 + loopSpace.filter((r) => hits(pts, r)).length
+      // A name kept clear (a band's name) costs less than a block, more than loop room.
+      const cost = (pts: Pt[]) => blocksInWay.filter((r) => hits(pts, r)).length * 10 + keepOff.filter((r) => hits(pts, r)).length * 3 + loopSpace.filter((r) => hits(pts, r)).length
       const base = two ? 14 : 0
       let path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base, w.directed)
       // Touching neighbours (a DP table): arc out so the arrow has room for its head.
@@ -580,13 +585,15 @@ const near = (a: Rect, b: Rect) => Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b
 const sameValues = (a: Field[], b: Field[]) => a.length === b.length && a.every((f, i) => f.value === b[i].value && f.key === b[i].key)
 
 /** Which beats a change needs, and where each sits in [0, 1]. */
-export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout): Beats {
+export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, opts: PlayOpts = {}): Beats {
   const wa = new Map(wiresOf(A).map((w) => [w.id, w]))
   const wb = new Map(wiresOf(B).map((w) => [w.id, w]))
   const pa = new Map(A.pointers.map((p) => [p.name, p]))
   let detach = false
   let move = false
   let attach = false
+  let blockMoved = false
+  let slide = 0
   for (const id of Object.keys(A.blocks)) if (!B.blocks[id]) detach = true
   for (const [id, w] of wa) {
     const v = wb.get(id)
@@ -608,21 +615,39 @@ export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout):
     }
     const ra = LA.blocks[id]
     const rb = LB.blocks[id]
-    if (ra && rb && !near(ra, rb)) move = true
+    if (ra && rb && !near(ra, rb)) {
+      move = true
+      blockMoved = true
+    }
     if (!sameValues(a.fields.filter((f) => !f.ref), b.fields.filter((f) => !f.ref))) attach = true
   }
   for (const p of B.pointers) {
     const q = pa.get(p.name)
     if (!q || (q.to === null) !== (p.to === null)) attach = true
-    else if (q.to !== p.to) move = true
+    else if (q.to !== p.to) {
+      move = true
+      const ra = q.to ? LA.blocks[q.to] : undefined
+      const rb = p.to ? LB.blocks[p.to] : undefined
+      if (ra && rb) slide = Math.max(slide, Math.hypot(rb.x - ra.x, rb.y - ra.y) / Math.max(1, Math.min(ra.w, rb.w)))
+    }
   }
   for (const q of A.pointers) if (!B.pointers.some((p) => p.name === q.name)) detach = true
   const parts: ['detach' | 'move' | 'attach', number][] = []
-  if (detach) parts.push(['detach', 340])
-  if (move) parts.push(['move', 560])
-  if (attach) parts.push(['attach', 460])
-  if (!parts.length) parts.push(['attach', 260])
-  const total = parts.reduce((s, p) => s + p[1], 0)
+  if (opts.ink) {
+    // 03 §G5: a pointer-only slide grows with distance; a swap is one ~1 s stage; each stage ≤ 1 s, the whole ≤ 3 s.
+    const moveMs = !blockMoved && slide > 0 ? slideMs(slide) : blockMoved && rowLanes(A, LA, B, LB).size ? INK_BEATS.swap : INK_BEATS.move
+    if (detach) parts.push(['detach', INK_BEATS.detach])
+    if (move) parts.push(['move', moveMs])
+    if (attach) parts.push(['attach', INK_BEATS.attach])
+    if (!parts.length) parts.push(['attach', INK_BEATS.valueOnly])
+    for (const p of parts) p[1] = Math.min(INK_BEATS.stageMax, p[1])
+  } else {
+    if (detach) parts.push(['detach', 340])
+    if (move) parts.push(['move', 560])
+    if (attach) parts.push(['attach', 460])
+    if (!parts.length) parts.push(['attach', 260])
+  }
+  const total = Math.min(opts.ink ? INK_BEATS.totalMax : Infinity, parts.reduce((s, p) => s + p[1], 0))
   const out: Beats = { detach: null, move: null, attach: null, ms: total }
   let at = 0
   parts.forEach(([name, ms], i) => {
@@ -634,6 +659,16 @@ export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout):
     at += ms
   })
   return out
+}
+
+/**
+ * How a change is played. `ink`: the Ink figure grammar's motion (docs/redesign/03
+ * §G5): Carbon's curves, no glow, no scale, a 4px rise on entering, opacity
+ * only on leaving, beats capped at 1 s each and 3 s in all. Off, the old look's
+ * motion is unchanged.
+ */
+export interface PlayOpts {
+  ink?: boolean
 }
 
 const phase = (span: [number, number] | null, t: number) => (span ? clamp01((t - span[0]) / (span[1] - span[0])) : t >= 1 ? 1 : 0)
@@ -968,11 +1003,27 @@ export function movePlan(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout): 
   return out
 }
 
+/** Ink: a leaving block fades in 180 ms and a new one enters in 240 ms (03 §G5), at the start of their beat. */
+const LEAVE_MS = 180
+const ENTER_MS = 240
+/** A beat's length in ms at 1×. */
+const beatMsOf = (beats: Beats) => (span: [number, number] | null) => (span ? (span[1] - span[0]) * beats.ms : 0)
+
+
 /** Everything to draw at time t of the change A → B (t = 1 is frame B at rest). */
-export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t: number, beats = planBeats(A, LA, B, LB), cache?: Map<string, RoutedWire[]>): Picture {
+export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t: number, beats?: Beats, cache?: Map<string, RoutedWire[]>, opts: PlayOpts = {}): Picture {
+  beats ??= planBeats(A, LA, B, LB, opts)
+  const beatMs = beatMsOf(beats)
+  const ink = !!opts.ink
+  // Blocks travel on the cubic in-out the move planner checks for collisions
+  // (research/12 §2.8 allows it beside Carbon's curve); pointer tags and rules
+  // slide on Carbon's expressive curve under Ink.
+  const moveEase = ease
+  const slideEase = ink ? easeExpressive : ease
   const d = phase(beats.detach, t)
   const mvRaw = phase(beats.move, t)
-  const mv = ease(mvRaw)
+  const mv = moveEase(mvRaw)
+  const sl = slideEase(mvRaw)
   const plan = beats.move ? movePlan(A, LA, B, LB) : null
   const lanes = beats.move ? rowLanes(A, LA, B, LB) : new Map<string, number>()
   const at = phase(beats.attach, t)
@@ -986,7 +1037,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     const rb = LB.blocks[id]
     if (a && b && ra && rb) {
       const tr = plan?.get(id)
-      const k = tr ? ease(clamp01((mvRaw - tr.win[0]) / (tr.win[1] - tr.win[0]))) : mv
+      const k = tr ? moveEase(clamp01((mvRaw - tr.win[0]) / (tr.win[1] - tr.win[0]))) : mv
       const pos = tr ? travelAt(ra, rb, mvRaw, tr) : null
       let x = pos ? pos.x : lerp(ra.x, rb.x, k)
       let y = pos ? pos.y : lerp(ra.y, rb.y, k)
@@ -1007,10 +1058,16 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
         const g = a.fields[i]
         if (!f.ref && (!g || g.value !== f.value)) changed.add(f.key)
       })
-      const swap = changed.size ? easeOut(at) : 1
+      // Ink: the value cross-fades over the first 180 ms of the attach beat (03 §G5).
+      const attachMs = beatMs(beats.attach)
+      const swap = !changed.size ? 1 : ink ? easeEnter(attachMs ? clamp01((at * attachMs) / VALUE_FADE_MS) : at) : easeOut(at)
       rects[id] = { ...rb, x, y, w, h }
       const seen = tr?.fade && beats.move ? (mvRaw < 0.5 ? 1 - 2 * mvRaw : 2 * mvRaw - 1) : 1
-      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: seen, scale: 1, swap, glow: changed.size ? Math.sin(Math.PI * at) : 0, changed })
+      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: seen, scale: 1, swap, glow: changed.size && !ink ? Math.sin(Math.PI * at) : 0, changed })
+    } else if (a && ra && !b && ink) {
+      // Ink: a block that leaves fades where it is (no drift, no shrink).
+      const k = easeExit(beatMs(beats.detach) ? clamp01((d * beatMs(beats.detach)) / LEAVE_MS) : d)
+      blocks.push({ id, block: a, x: ra.x, y: ra.y, w: ra.w, h: ra.h, opacity: 1 - k, scale: 1, swap: 1, glow: 0, changed: new Set() })
     } else if (a && ra && !b) {
       const k = easeOut(d)
       const [ex, ey] = ra.enter
@@ -1020,6 +1077,11 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       const [ex, ey] = rb.enter
       rects[id] = rb
       if (rb.grow) blocks.push({ id, block: b, x: rb.x, y: rb.y, w: Math.max(0.01, rb.w * ease(at)), h: rb.h, opacity: Math.min(1, at * 4), scale: 1, swap: 1, glow: 0, changed: new Set() })
+      // Ink: a new block fades in with a 4px rise (03 §G5).
+      else if (ink) {
+        const k = easeEnter(beatMs(beats.attach) ? clamp01((at * beatMs(beats.attach)) / ENTER_MS) : at)
+        blocks.push({ id, block: b, x: rb.x, y: rb.y + 4 * (1 - k), w: rb.w, h: rb.h, opacity: k, scale: 1, swap: 1, glow: 0, changed: new Set() })
+      }
       else blocks.push({ id, block: b, x: rb.x + ex * (1 - k), y: rb.y + ey * (1 - k), w: rb.w, h: rb.h, opacity: k, scale: 0.92 + 0.08 * k, swap: 1, glow: 0, changed: new Set() })
     }
   }
@@ -1045,7 +1107,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
   const key = atRest ? 'B' : mv <= 0 ? 'M0' : ''
   let routedB = key ? cache?.get(key) : undefined
   if (!routedB) {
-    routedB = routeWires(B, atRest ? [...keep, ...grow] : keep, rects)
+    routedB = routeWires(B, atRest ? [...keep, ...grow] : keep, rects, LB.clear)
     if (key) cache?.set(key, routedB)
   }
   for (const w of routedB) {
@@ -1060,7 +1122,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     }
   }
   if (d < 1 && gone.length) {
-    const routedA = cache?.get('A') ?? routeWires(A, wa, LA.blocks)
+    const routedA = cache?.get('A') ?? routeWires(A, wa, LA.blocks, LA.clear)
     cache?.set('A', routedA)
     for (const w of routedA)
       if (gone.some((g) => g.id === w.id)) {
@@ -1081,7 +1143,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     const s1 = sb.get(name)
     if (s0 && s1) {
       const same = q?.to === p?.to
-      const k = same ? 1 : mv || (beats.move ? 0 : 1)
+      const k = same ? 1 : sl || (beats.move ? 0 : 1)
       tags.push({ name, label: p!.label ?? name, tone: p!.tone, x: lerp(s0.x, s1.x, k), y: lerp(s0.y, s1.y, k), side: k < 0.5 ? s0.side : s1.side, opacity: 1, w: s1.w, at: s0.at !== undefined || s1.at !== undefined ? lerp(s0.at ?? s0.x, s1.at ?? s1.x, k) : undefined })
     } else if (s1) tags.push({ name, label: p!.label ?? name, tone: p!.tone, ...s1, opacity: easeOut(at) })
     else if (s0) tags.push({ name, label: q!.label ?? name, tone: q!.tone, ...s0, opacity: 1 - easeOut(d || at) })
@@ -1098,7 +1160,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
 
   const rules = LB.rules.map((r) => {
     const old = LA.rules.find((x) => x.id === r.id)
-    return old ? { ...r, x: lerp(old.x, r.x, mv || (beats.move ? 0 : 1)) } : r
+    return old ? { ...r, x: lerp(old.x, r.x, sl || (beats.move ? 0 : 1)) } : r
   })
 
   // A pointer moving between two connected blocks sends a dot along the connection.

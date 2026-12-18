@@ -343,6 +343,13 @@ job (`FEATURES.md`, Part A). A lesson not verified for 12 months is flagged
 on the staff page for review; Module 12 (AI), which changes fastest, is
 flagged after 6 months.
 
+**Built (P10).** The lesson studio's list (`/engineering-studio`, staff)
+shows each lesson's `verified` date and marks it "Check again" once it is
+due (12 months, 6 for Module 12). The weekly health job
+(`.github/workflows/engineering-health.yml`) runs every check on `main`,
+fetching each lesson's sources fresh, plays every lesson in a browser, sends
+the result to the studio's Health tab and opens an issue on failure (R51).
+
 ## R15. Learners under 18, and India's data protection law — open (owner and legal check)
 
 **Finding.** Under India's Digital Personal Data Protection Act, 2023, a
@@ -509,6 +516,14 @@ it was verified with; the lesson's end-to-end run compares its key events
 an engine change is never published without the lessons it affects being
 re-verified.
 
+**Built (P10).** Each lesson folder keeps `key-events.json`: every scene's
+events (kind, cause, place and data; no times) and the engine versions it
+was verified with. `scripts/engineering/e2e/key-events.mjs` plays the scenes
+in Node with the real engines and names the first event that differs; an
+engine that moved a minor or major release marks the lesson stale (a patch
+keeps every event). It runs in CI and in the weekly health job, and the
+studio's Key events tab plays the same comparison in the page.
+
 ## R23. The animation library is not yet ready for this course — settled
 
 **Finding.** Nexora Motion is a strong base (staged three-beat changes,
@@ -552,10 +567,19 @@ accepted, fetched only from GitHub's own archive host, with no redirects
 followed to anywhere else; a size limit (20 MB compressed), a time limit
 (20 s), a per-learner daily limit, and the archive streamed straight to the
 learner's browser, never stored. Everything else is refused with a plain
-message. Uploading a folder from the learner's own computer needs no server
+message. Because the archive is streamed, a size or time limit passed after
+the first bytes have gone out cuts the stream instead of changing the status
+(`CONTRACTS.md` C7); the browser checks the size too. Uploading a folder from the learner's own computer needs no server
 at all.
 
-## R25. Live network probes on our own server — open (spike S11)
+**Built (P11).** `src/engineering/repo.js` and `GET /api/engineering/repo`
+(10 a day per learner, 5 a minute, a refused or missing repository gives
+the day's share back; only a count per day is kept, never which repository),
+and `client/src/engineering/engines/map/repo.ts` in the browser (its own
+20 MB and 20 s count, a 120 MB limit on the unpacked size, source files
+only). Tested in `tests/engineering-repo.test.js` with a fake GitHub.
+
+## R25. Live network probes on our own server — settled (the server step waits for the owner)
 
 **Risk.** The live DNS resolver and the TLS hello reader (`FEATURES.md` B13)
 need our server to send DNS queries over UDP and to read TLS connections in
@@ -583,6 +607,38 @@ TLS version, cipher and ALPN) instead of the full hello, labelled. The resolver 
 them, limits rate per learner, never follows into private address ranges,
 and sends nothing but ordinary queries. If either check fails, that part uses
 the Model view built from the standards, labelled, and the rest stays live.
+
+**Built and measured (P29, 2026-12-16).**
+
+- Our resolver, run from a GitHub Actions runner against the real root
+  servers, resolved every test name (an answer, a CNAME across zones,
+  IPv6, NXDOMAIN, MX, TXT, HTTPS records, glueless delegations) in 3 to 6
+  questions and 70 to 470 ms; the root zone's DNSSEC keys came back over
+  UDP and TCP. So outgoing DNS from an ordinary cloud machine works; the
+  server's own check is the first step of `deploy/lab-net/setup.sh`, which
+  sets `LAB_NET_DNS=off` (the Model) if Azure blocks it.
+- Caddy built with caddy-l4 and caddy-dns/cloudflare, with
+  `deploy/lab-net/Caddyfile`, was run for real (`scripts/engineering/caddy-l4-check.mjs`,
+  also weekly in CI): `hello.lab` reached our reader unread (it read the
+  hello and finished the handshake with its own certificate), every other
+  name was served by Caddy with its own certificate as before, a probe name
+  answered only `/lab/net/ping`, and plain HTTP still redirected. Caddy's
+  layer-4 add-on runs as a listener wrapper on the same port 443, so no
+  other port is needed.
+- The reader parsed the real hellos of Chromium 159, Firefox 159 and WebKit
+  27.2 field by field (post-quantum X25519MLKEM768 shares from Chromium and
+  Firefox, GREASE, ECH placeholders).
+- `hello.lab`'s certificate is obtained by Caddy over port 80 (HTTP-01; the
+  TLS-ALPN challenge is off for that name, since port 443 passes it on) and
+  copied for the app by a timer; the app re-reads it when it changes.
+- The setup downloads the add-on build from Caddy's own build service
+  (caddyserver.com, built with xcaddy there) instead of compiling on the
+  1 GB server; it checks both add-ons are in the binary, keeps the packaged
+  Caddy aside with `dpkg-divert` (so apt never replaces ours), and rolls
+  everything back by itself if the site stops answering.
+- Until the owner runs it, the panel reports each probe's state honestly:
+  `dns` live (the lookup runs wherever outgoing DNS works), `hello` and
+  `fresh` off or `model`.
 
 ## R26. First-run experience and sign-up — open (owner's decision)
 
@@ -859,6 +915,22 @@ method's steps are the ones common to published system design guides,
 written in our own words; no other tool's text, diagrams or examples are
 copied.
 
+**Built (P43, 2026-12-10).** As decided, plus what building it showed:
+- A server in the Studio calls every block it links to on every request,
+  and some settings (rate limit, backups, standby, idempotency keys, a
+  queue's longest length, stored data) are read only by the review and the
+  cost. Both are said where the learner sees them (the settings panel marks
+  "Not simulated") and in `studio/README.md`.
+- A balancer without health checks kept sending to a killed server; sim
+  1.2.0 added health checks (a delay, not probes), so the Studio's kill
+  failures behave as real managed balancers do.
+- Free tiers change. The Oracle Always Free page lists 4 Arm cores and
+  24 GB; a 2026 report says new accounts get less. Prices carry the date
+  they were checked (`blocks.json` `checked`) and the Studio says "check
+  their current limits"; it never promises that a design runs free.
+- Before and after: every run after the first is shown beside the one
+  before it (served, errors, p99, cost).
+
 ## R44. Dense labelled figures in a longer language — watch
 
 **Finding (P01, 2026-12-08).** One existing figure, the DSA lesson
@@ -972,9 +1044,116 @@ the chains are shorter than they could be:
   stage that is visible (or was used in the last two minutes) before Guru's
   general tutor, so "why" on a lesson page is about the lesson.
 
+## R51. Proving every lesson works and looks right (P10 findings) — watch
+
+**Findings (P10, 2026-12-10).**
+- **The rig catches what it claims to.** A copy of the fixture lesson
+  broken on purpose (`tests/fixtures/engineering/broken`: a scene that
+  fails in a browser, a link with no name, a check answer that is not an
+  option, changed key events) must fail every kind of check; CI runs it
+  with `--expect-broken`. It found two real faults on its first run: a
+  scene that threw while being built took the whole lesson page down
+  instead of showing "This step couldn't run", and a device's error report
+  was refused while the site is private (it now carries the sign-in cookie;
+  the server still stores no one's name).
+- **Smoothness is measured as main-thread work, not frame gaps.** CI
+  machines have no graphics chip, so a frame that waits only on drawing says
+  nothing about a phone (R6). The runner traces each step change on the
+  phone profile (CPU 4× slower) and takes the longest main-thread task, five
+  runs in fresh tabs, judged by the median: a stray garbage collection
+  (up to 70 ms here) cannot fail a lesson, a slow step always does.
+  The phone is the same on every machine (2026-12-17): a fixed 4× made a
+  busy CI runner slower than the phone, and step 02-03 fix-1 failed at 34 ms
+  on some pull requests and passed on others. Each run now measures the
+  machine with Lighthouse's BenchmarkIndex and slows it to a mid-tier phone
+  (index 440, what Lighthouse's 4× makes of a high-end desktop), never more
+  than 4× (`benchmark-index.mjs`); the report prints the index and slowdown.
+- **Three fixes the measurement found.** A step change repainted the whole
+  5,700 px lesson page every frame; the stage now has its own layer and
+  layout (`views.css`). Steps off screen now skip style, layout and paint
+  (`content-visibility: auto`, `player.css`). The top bar's rolling search
+  hint laid out the whole page every 2.6 s on every page of the site; it is
+  now contained to its own line (`RotatingText.tsx`). A step change went
+  from 50–66 ms to about 22–30 ms of work on the phone profile (limit 32).
+- **Pictures are approved in pull requests.** They are taken in the pinned
+  Playwright image (`mcr.microsoft.com/playwright:v1.65.1-noble`) and
+  compared on a canvas in the page (no image package). A new picture fails
+  CI until it is reviewed and committed under `tests/engineering-shots/`
+  from the run's `engineering-pictures-<shard>` artifacts (the job runs in four shards). A browser or font update
+  in that image means approving the pictures again, in one pull request.
+- **A real phone run is still the owner's** (R6): the numbers here bound a
+  phone from one side only.
+
 ---
 
 <!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
+
+## R52. Lesson 00-01 has nothing to draw its hops with yet (lane A, 2026-12-16) — open
+
+**Finding.** The 00-01 outline (`modules/00.md`) plays a visit hop by hop
+(DNS, TCP, TLS, request, waiting, download, first paint), from the learner's
+own timings and, where a number is missing, from "the Model replay of the
+same hops". P29 now records a visit (`engines/wire`: `net.timing` from
+Resource Timing, `dns.*` from the lab's resolver, "What if" as the Model),
+but no view draws those events and the lesson player can only play a story
+on the Sandbox. So neither the Live steps nor the Model replay that
+`HANDOFF.md` A3 relies on can appear in a lesson yet; that is view and
+player work, which is lane B's.
+
+**What we do.** Lane A asked lane B for it (`HANDOFF.md` §4, ask 4). Until
+it lands, 00-01 is not built, and P12 is marked done with 00-01 waiting for
+that ask (`HANDOFF.md` §1.3's rule for owner steps, applied to a cross-lane
+ask), so lane A goes on to the next item and comes back to 00-01 when the ask
+is done.
+
+## R53. Module 15's lab asked for a program the toy machine cannot hold (lane A, 2026-12-17) — settled
+
+**Finding.** `UNIVERSITY.md` §4 asked Module 15's lab for "a program that
+adds 1 to 10, then one that finds the largest number". The toy machine
+(`ENGINES.md` §11) has 16 cells and eight instructions with no comparison.
+Finding the larger of two numbers then means counting both down until one
+reaches 0, and the shortest such program found needs about 22 cells (11
+instructions for the loop, two endings of three, and five numbers).
+Squeezing it in would need tricks a beginner should not meet in their first
+module (reusing an instruction's number as data).
+
+**What we do.** Part two of the lab became "multiply two numbers by adding"
+(`modules/15.md`): the same loop as part one, 15 cells, and a hidden test
+(16 × 16) that shows the overflow from 15-02. The plan files say so
+(`UNIVERSITY.md` §4). If a later module wants comparisons, the machine can
+gain a ninth instruction under a new engine version; Module 15 does not need
+it.
+
+## R54. A lesson's step changes sit near the smoothness limit on CI (lane B, 2026-12-17) — open
+
+**Finding.** The lesson runner's smoothness check (R51: the longest main-thread
+task per stage step on the phone profile, the CPU slowed 4 times, at most
+32 ms) failed twice on one pull request for lesson 02-03 (step `fix-1`, 32.8
+and 37.3 ms) and passed on others the same day. A trace shows where a step
+change goes: React re-rendering the stage (about 23 ms slowed down; the Stage,
+the Message view and the step bar, which formats its speed with `Intl` on every
+render), and one frame of layout and paint (12 to 21 ms of layout and up to
+25 ms of paint). The stage's height changes from step to step (the message's
+content is 32 px tall on one step and 90 px on the next), so the whole lesson
+page is laid out and painted again each time; the stage cannot be a size-bounded
+layout root while its height varies.
+
+**What we do.** Lane B lowers the cost in its own pull request after P30, each
+change measured with the runner's own trace: the stage keeps its height within
+a scene (it grows, never shrinks, so following content stops moving), the step
+bar keeps one number formatter, and the views skip re-rendering parts whose
+data did not change. The limit stays as it is; a failing run is re-run once
+only when other pull requests pass the same check that day.
+
+**Built (lane B, 2026-12-17).** The stage keeps its height within a scene
+(`views/Stage.tsx`: a ResizeObserver knows the body's height, and leaving a
+step holds it as the body's min-height, so nothing forces a layout; a new
+story, another view or another width lets it go), and the step bar keeps
+one number formatter per language. Measured with the runner's trace on
+02-03 `fix-1` (nine fresh pages each, the CPU slowed 4 times, a slower
+machine than CI): the step that shrank the stage went from 41 to 42 ms to
+25 to 31 ms; the other steps did not change. The views re-rendering less is
+left for when a lesson needs it.
 
 ## R45. Low-level design is usually asked in Java, but our live engine runs JavaScript — settled
 
@@ -983,13 +1162,29 @@ done in Java (or C++ and Python), and they lean on interfaces and types,
 which plain JavaScript lacks. jsrun runs JavaScript only.
 
 **Decision.** Module 13's lesson code is **TypeScript**, so interfaces and
-types are real; its types are stripped before jsrun runs it (spike S12 picks
-the tool). The same design in **Java** is shown beside each lesson's code,
+types are real; its types are stripped before jsrun runs it (spike S12 chose
+sucrase, which keeps every line where it was, `TECH.md` §6 item 7). The same design in **Java** is shown beside each lesson's code,
 read by the tree-sitter Java grammar, and the code design view draws both
 from their code, so they visibly have the same shape. Learners' own Java,
 C++ and Python projects are drawn from their code but not run in the
 browser; the view says so. Running them live would need a different engine
 per language, which is out of scope until the course is complete.
+
+**As built (P44, 2026-12).** The design reader covers JavaScript,
+TypeScript, TSX, Python, Java and C++, and the parking lot fixture gives the
+same classes and relationships in all of them
+(`tests/engineering-code-design-static.test.js`). Honest limits, said in the
+view or its README:
+- Only JavaScript and TypeScript run; the other languages are drawn, not run.
+- In threads mode, callbacks passed to built-ins (`map`, `forEach`, a sort
+  comparator) run to their end without switching threads.
+- The Running picture draws at most three objects per class; the "Objects
+  now" panel lists them all.
+- A field holding an array, map or plain object that changes in place is
+  compared again when a method on its object returns, so a change made
+  from outside a method shows at the next method's end.
+- Design checks are rules of thumb with their sources (LCOM4, Martin,
+  Liskov, Demeter, Tarjan, Tornhill's hotspots), never a grade.
 
 ## R46. Labs judged in the learner's browser can be faked — settled
 
@@ -1051,8 +1246,8 @@ versions.
 | S8 | web-tree-sitter grammars: size and parse speed on a 200-file project in the browser | Under 3 s on a mid-range laptop profile | Passed: 200 real files read in 2.0–2.6 s on the laptop profile (`TECH.md` §6 item 5) |
 | S9 | The pilot lesson's page and engines on a mid-range Android profile with throttled 4G: download size, time to interactive, memory | Budgets in `UX.md` §7 set from the numbers | Budgets set in `UX.md` §7 (R17); today's site frame misses them (R41) |
 | S10 | Licences of web-platform-tests, sqllogictest, test262 and the HTTP cache tests at their current versions; a first subset of each running against a stub engine | Recorded in `TECH.md` | Recorded in `TECH.md` §4 and §4b; first subsets run (results below); test262 found an instrumentation bug, fixed (R5) |
-| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded | Part a (outgoing DNS) and part b (Caddy layer 4, wildcard certificate, probes from phones) wait on the owner and the server (`evidence/p00/OWNER-STEPS.md` §4) |
-| S12 | Stripping TypeScript types in the browser before jsrun runs the code: candidate tools (TypeScript's own `transpileModule`, sucrase, esbuild-wasm), their licence, download size, speed on the phone profile, and that line numbers stay the same | One chosen, recorded in `TECH.md` §4, lines preserved | Not yet run (added 2026-12-09 for P44); a session runs it before P44 |
+| S11 | On the real server: outgoing DNS queries to a root server; Caddy with caddy-l4 passing `hello.lab.nexoraguru.in` to our code on port 443; a wildcard certificate for `*.probe.nexoraguru.in` through Cloudflare's DNS API; a fresh-connection probe from a phone on mobile data and from a college network (`RISKS.md` R25) | All work, or the fallback in R25 is chosen and recorded | Built and run for real off the server in P29 (R25: DNS from the root servers down, Caddy with caddy-l4 end to end, three browsers' hellos); on the server it is one script, `deploy/lab-net/setup.sh`, which waits for the owner (`OWNER-REVIEW.md`) |
+| S12 | Stripping TypeScript types in the browser before jsrun runs the code: candidate tools (TypeScript's own `transpileModule`, sucrase, esbuild-wasm), their licence, download size, speed on the phone profile, and that line numbers stay the same | One chosen, recorded in `TECH.md` §4, lines preserved | Done 2026-12-10: sucrase 3.35.1 (MIT) chosen. It keeps every line for all the TypeScript lessons use, weighs 39 KB brotli and strips a lesson file in 4 ms on the phone profile (`TECH.md` §6 item 7, `evidence/s12/README.md`) |
 
 ## Spike results (phase P00, 2026-12-08)
 

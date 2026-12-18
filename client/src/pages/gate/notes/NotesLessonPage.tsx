@@ -45,6 +45,10 @@ import { LectureButton } from '@/components/reader/LecturePlayer'
 import { langInfo, useNotesLang } from '@/gate/notes/lang'
 import { LessonHighlights } from '@/components/reader/LessonHighlights'
 import { useAuth } from '@/context/AuthContext'
+import { useInk } from '@/lib/ink'
+
+// Nexora Ink: the same lesson through the one reader frame (03-learn §E), in its own chunk.
+const InkNotesReader = lazy(() => import('./InkNotesReader'))
 
 const BLOCK_LABEL: Record<string, string> = {
   intuition: 'Intuition',
@@ -184,6 +188,7 @@ export default function NotesLessonPage() {
   const r = useLesson(subject, lesson, lang)
   const tree = useSubjectTree(subject)
   const data = r.data && r.data.lesson.id === lesson ? r.data : null
+  const ink = useInk()
 
   if (r.error && !data) {
     const missing = /404|unknown/i.test(r.error)
@@ -214,6 +219,12 @@ export default function NotesLessonPage() {
       <div className="mx-auto w-full max-w-3xl px-4 py-10 md:px-6" aria-busy="true" aria-label="Loading lesson">
         <LoadingBlock rows={8} />
       </div>
+    )
+  if (ink)
+    return (
+      <Suspense fallback={<LoadingBlock rows={8} />}>
+        <InkNotesReader data={data} chapters={tree.data?.chapters ?? null} />
+      </Suspense>
     )
   return <Reader data={data} chapters={tree.data?.chapters ?? null} />
 }
@@ -377,6 +388,12 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
                   <Link to={skill ? `/courses/${nexusId}/skill/${skill.id}?card=1` : `/courses/${nexusId}?view=contents`} className="nr-bar-link" title={skill ? `The skill this lesson teaches: ${skill.n}` : undefined}>
                     <Icon name="nexus" className="size-3.5" aria-hidden="true" /> {skill ? 'Skill' : 'Skills'}
                   </Link>
+                )}
+                {/* Hold the Skill link's room until the map arrives, so the bar does not wrap later and push the lesson down (CLS). */}
+                {!structure && (
+                  <span className="nr-bar-link invisible" aria-hidden="true">
+                    <Icon name="nexus" className="size-3.5" aria-hidden="true" /> Skill
+                  </span>
                 )}
                 <Link to={`/gate/practice?subject=${encodeURIComponent(subject.id)}`} className="nr-bar-link">
                   <Icon name="practice" className="size-3.5" aria-hidden="true" /> Practice

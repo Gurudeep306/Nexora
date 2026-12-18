@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "title": "A URL shortener",
+  "seed": 1,
+  "blocks": [
+    {
+      "id": "users",
+      "type": "users",
+      "name": "Visitors",
+      "settings": {
+        "perSecond": 200,
+        "writeShare": 5,
+        "skew": 1.1
+      }
+    },
+    {
+      "id": "dns",
+      "type": "dns",
+      "name": "DNS",
+      "settings": {}
+    },
+    {
+      "id": "cdn",
+      "type": "cdn",
+      "name": "CDN",
+      "settings": {
+        "ttlS": 86400
+      }
+    },
+    {
+      "id": "lb",
+      "type": "balancer",
+      "name": "Load balancer",
+      "settings": {
+        "rateLimit": 2000,
+        "policy": "least-connections"
+      }
+    },
+    {
+      "id": "api-a",
+      "type": "server",
+      "name": "Link server A",
+      "settings": {
+        "workers": 8,
+        "serviceMs": 10
+      }
+    },
+    {
+      "id": "api-b",
+      "type": "server",
+      "name": "Link server B",
+      "settings": {
+        "workers": 8,
+        "serviceMs": 10
+      }
+    },
+    {
+      "id": "cache",
+      "type": "cache",
+      "name": "Link cache",
+      "settings": {
+        "ttlS": 3600,
+        "capacity": 100000
+      }
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "name": "Links database",
+      "settings": {
+        "standby": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "users",
+      "to": "dns"
+    },
+    {
+      "from": "users",
+      "to": "cdn"
+    },
+    {
+      "from": "cdn",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "api-a"
+    },
+    {
+      "from": "lb",
+      "to": "api-b"
+    },
+    {
+      "from": "api-a",
+      "to": "cache"
+    },
+    {
+      "from": "api-b",
+      "to": "cache"
+    },
+    {
+      "from": "cache",
+      "to": "db"
+    }
+  ],
+  "traffic": {
+    "pattern": "steady",
+    "seconds": 60
+  },
+  "failures": [
+    {
+      "atS": 30,
+      "kind": "flush",
+      "block": "cache"
+    }
+  ],
+  "method": {
+    "goals": "Turn a long address into a short one, and send anyone who opens the short one to the long one. A short link must never point somewhere else later, and two long links must never get the same short one.",
+    "numbers": "About 200 opens a second at the busiest, and 1 new link for every 19 opens. A few links get most of the opens. Each link is under 1 KB.",
+    "api": "POST /links with the long address returns the short code. GET /:code answers 301 with Location set to the long address.",
+    "data": "links(code primary key, long_url, created_at). Codes are made from a counter in base 62, so they never repeat and need no check.",
+    "architecture": "DNS, a CDN that keeps redirects for a day, a balancer, two link servers, a cache of codes, and the database with a standby.",
+    "deep-dives": "Popular links: the CDN and the cache answer them, so the database sees mostly new links and rare codes. A code never changes, so caching it for long is safe.",
+    "failures": "A link server dying: the balancer moves its traffic. The cache emptied: the database takes every read until the cache fills again, which it can at this rate.",
+    "trade-offs": "Counter-based codes are short and never clash but can be guessed in order; random codes would hide that but need a check for clashes."
+  },
+  "decisions": [
+    {
+      "choice": "Codes from a counter in base 62",
+      "reason": "Never two links with one code, and no lookup before saving.",
+      "rejected": [
+        "Random codes (need a clash check)",
+        "A hash of the address (clashes, and the same address always gets the same code)"
+      ]
+    },
+    {
+      "choice": "Redirects kept by the CDN for a day",
+      "reason": "A code never changes, and a few links get most opens.",
+      "rejected": [
+        "No CDN (every open reaches our servers)"
+      ]
+    }
+  ]
+}

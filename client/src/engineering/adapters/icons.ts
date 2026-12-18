@@ -8,6 +8,7 @@
 export { AppWindow, Ban, Boxes, Database, FileCode, ListOrdered, MemoryStick, Server } from 'lucide-react'
 export {
   Check,
+  CircleAlert,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -15,6 +16,7 @@ export {
   Clock3,
   Code2,
   Cookie,
+  CornerDownLeft,
   History,
   Link2,
   Lock,
@@ -28,5 +30,8 @@ export {
   SlidersHorizontal,
   Columns2,
   X,
+  Plus,
+  Trash2,
+  Play,
 } from 'lucide-react'
 export type { LucideIcon as IconComponent } from 'lucide-react'

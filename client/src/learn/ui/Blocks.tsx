@@ -268,12 +268,17 @@ function CompareTable({ title, rows }: { title?: string; rows: { aspect: string;
   const langs = PL_LANGS.filter((l) => rows.some((r) => r.cells[l.id] !== undefined)).sort((a, b) => Number(b.id === mine) - Number(a.id === mine))
   return (
     <section className="nr-table pl-compare">
-      <h3 className="!mt-0">{title ?? 'In every language'}</h3>
+      {/* A section of the lesson (level 2 for screen readers, so the outline never skips a level); it keeps the smaller look. */}
+      <h3 className="!mt-0" role="heading" aria-level={2}>
+        {title ?? 'In every language'}
+      </h3>
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={title ?? 'In every language'}>
         <table>
           <thead>
             <tr>
-              <th />
+              <th scope="col">
+                <span className="sr-only">Aspect</span>
+              </th>
               {langs.map((l) => (
                 <th key={l.id} className={cn(l.id === mine && 'is-mine')} scope="col">
                   {l.label}

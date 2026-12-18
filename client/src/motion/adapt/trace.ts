@@ -44,7 +44,7 @@ export function fmt(v: Scalar | undefined): string {
 export const SIDE_KINDS = new Set<TStructure['kind']>(['vars', 'output', 'calls'])
 
 /** Is this structure drawn on the stage (data, or variables marked for the stage)? */
-export const onStageOf = (s: TStructure) => !SIDE_KINDS.has(s.kind) || (s.kind === 'vars' && !!s.onStage && Object.keys(s.vars).length > 0)
+export const onStageOf = (s: TStructure) => !SIDE_KINDS.has(s.kind) || (s.kind === 'vars' && !!s.onStage)
 
 interface Ctx {
   blocks: Record<string, Block>
@@ -87,7 +87,7 @@ function array(c: Ctx, s: Extract<TStructure, { kind: 'array' }>): MStructure {
     c.links[id] = { id, from, to, directed: true, label: a.label, tone: a.role ? tone(a.role) : 'active' }
   })
   const ranges: Region[] = (s.ranges ?? []).map((r, k) => ({ id: `${s.id}~r${r.label ?? k}`, r0: 0, r1: 0, c0: r.from, c1: r.to, tone: tone(r.role), label: r.label }))
-  return { id: s.id, kind: 'array', title: s.label, order, ranges }
+  return { id: s.id, kind: 'array', title: s.label, order, ranges, dense: s.dense }
 }
 
 function seq(c: Ctx, s: Extract<TStructure, { kind: 'stack' | 'queue' }>): MStructure {
@@ -307,7 +307,7 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
   const c: Ctx = { blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
   const structures: MStructure[] = []
   // The variables come first on the stage (where the line's effect shows), then the data.
-  for (const s of f.structures) if (s.kind === 'vars' && s.onStage && Object.keys(s.vars).length) structures.push(scope(c, s))
+  for (const s of f.structures) if (s.kind === 'vars' && s.onStage) structures.push(scope(c, s))
   for (const s of f.structures) {
     if (SIDE_KINDS.has(s.kind)) continue
     switch (s.kind) {

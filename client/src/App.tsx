@@ -1,17 +1,28 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { TEACHER_LIVE } from '@/voice/teacher/available'
 import { LegacyGateRedirect } from '@/gate/LegacyGateRedirect'
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
+import { createBrowserRouter, createRoutesFromElements, RouterProvider, ScrollRestoration, Route, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
+import { guestAllowed } from '@/pages/engineering/guest'
+// Only signed-out visitors on the Engineering try-out pages need this frame, and it brings the
+// lesson translations with it: loaded on demand, so it stays out of every member's first load.
+const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) => ({ default: m.GuestFrame })))
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
+import { BookmarksRoute, SavedRoute } from '@/pages/saved/SavedRoute'
 import { SiteGate } from '@/components/site/SiteGate'
 import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
-import { useQuickChat } from '@/components/social/chat/quick'
-import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, HiveRoute } from '@/components/admin/AdminRoute'
+import { quickChat, useQuickChat } from '@/components/social/chat/quick'
+import { createScrollKeyer } from '@/lib/scrollKeys'
+import { useInk } from '@/lib/ink'
+import { RouteFocus } from '@/components/shell/RouteFocus'
+import { PageTitle } from '@/components/shell/PageTitle'
+import { bindUndoNavigation } from '@/lib/undo'
+import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
+import { useSite } from '@/context/SiteContext'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -23,6 +34,15 @@ const LiveDevicePage = lazy(() => import('@/pages/live/LiveDevicePage'))
 const ExplainPadPage = lazy(() => import('@/pages/explain/ExplainPadPage'))
 const AuthPage = lazy(pageLoaders.AuthPage)
 const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'))
+// Nexora Ink sign-in (docs/redesign/06 B): written beside the old pages, chosen by the switch.
+const AuthInk = lazy(() => import('@/pages/auth/AuthInk'))
+const ResetInk = lazy(() => import('@/pages/auth/ResetInk'))
+function AuthRoute() {
+  return useInk() ? <AuthInk /> : <AuthPage />
+}
+function ResetRoute() {
+  return useInk() ? <ResetInk /> : <ResetPasswordPage />
+}
 const WelcomePage = lazy(pageLoaders.WelcomePage)
 const LandingPage = lazy(pageLoaders.LandingPage)
 const HubPage = lazy(pageLoaders.HubPage)
@@ -69,16 +89,19 @@ const ExplorePage = lazy(pageLoaders.ExplorePage)
 const SocialPostPage = lazy(pageLoaders.SocialPostPage)
 const SocialTagPage = lazy(pageLoaders.SocialTagPage)
 const SubmissionsPage = lazy(pageLoaders.SubmissionsPage)
-const BookmarksPage = lazy(pageLoaders.BookmarksPage)
+const InboxPage = lazy(pageLoaders.InboxPage)
 const ProfilePage = lazy(pageLoaders.ProfilePage)
 const SettingsPage = lazy(pageLoaders.SettingsPage)
 const ThemeCentrePage = lazy(pageLoaders.ThemeCentrePage)
 const TeacherStudio = lazy(pageLoaders.TeacherStudio)
 const AiLabPage = lazy(pageLoaders.AiLabPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
+// Nexora Ink kit gallery (docs/redesign/01 §14.5): staff only, always in Ink.
+const KitPage = lazy(pageLoaders.KitPage)
 // The call bar and the quick chat load only once there is a call or the chat is opened.
 const OngoingCall = lazy(() => import('@/components/live/OngoingCall').then((m) => ({ default: m.OngoingCall })))
 const QuickChat = lazy(() => import('@/components/social/chat/QuickChat').then((m) => ({ default: m.QuickChat })))
+const QuickChatInk = lazy(() => import('@/components/social/chat/QuickChatInk').then((m) => ({ default: m.QuickChatInk })))
 function CallGate() {
   const call = useActiveCall()
   return call ? (
@@ -90,16 +113,46 @@ function CallGate() {
 let quickChatUsed = false
 function QuickChatGate() {
   const { open } = useQuickChat()
+  const ink = useInk()
+  // ⌘⇧M / Ctrl+Shift+M opens or closes the quick chat from anywhere (Ink, 05 §9).
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'm') {
+        e.preventDefault()
+        quickChat.toggle()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink])
   // Once opened it stays mounted, so it can animate closed and keep its place.
   if (open) quickChatUsed = true
   return quickChatUsed ? (
-    <Suspense fallback={null}>
-      <QuickChat />
-    </Suspense>
+    <Suspense fallback={null}>{ink ? <QuickChatInk /> : <QuickChat />}</Suspense>
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
-const MotionLab = import.meta.env.DEV ? lazy(() => import('@/pages/motion/MotionLab')) : null
+const MotionLab = lazy(() => import('@/pages/motion/MotionLab'))
+
+/**
+ * /motion-lab: the Nexora Motion gallery. Open in development; on the live
+ * site for staff only (owner, 2026-12-17, OWNER-REVIEW #42), so the owner can
+ * review figures on a phone. Everyone else is told plainly, and the chunk is
+ * never downloaded.
+ */
+function MotionLabRoute() {
+  const { status, loading, isStaff } = useSite()
+  if (import.meta.env.DEV) return <MotionLab />
+  if (loading && !status) return null
+  if (!isStaff)
+    return (
+      <main className="grid min-h-screen place-items-center p-6 text-center">
+        <p>This page is for staff.</p>
+      </main>
+    )
+  return <MotionLab />
+}
 
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
@@ -159,10 +212,86 @@ function IdlePrefetch({ children }: { children: React.ReactNode }) {
 }
 
 /** The Appearance tab moved to the Theme Centre; keep old links working. */
+const SettingsInk = lazy(() => import('@/pages/settings/SettingsInk'))
+
 function SettingsRoute() {
   const { search } = useLocation()
-  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to="/theme" replace />
+  const ink = useInk()
+  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to={ink ? '/settings/appearance' : '/theme'} replace />
+  // Nexora Ink: one page per setting (docs/redesign/06 E0).
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <SettingsInk />
+      </Suspense>
+    )
   return <SettingsPage />
+}
+
+const DownloadPage = lazy(() => import('@/pages/download/DownloadPage'))
+
+/** /download: the app for Mac and Windows (06 E12). Under Nexora Ink only; otherwise the landing, whose sign-in panel offers the installers. */
+function DownloadRoute() {
+  if (!useInk()) return <Navigate to="/" replace />
+  return (
+    <Suspense fallback={null}>
+      <DownloadPage />
+    </Suspense>
+  )
+}
+
+/** /theme: the Theme Centre on the old look; under Nexora Ink, Settings → Appearance at this address (docs/redesign/06 E7). */
+function ThemeRoute() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <SettingsInk page="appearance" />
+      </Suspense>
+    )
+  return <ThemeCentrePage />
+}
+
+/**
+  The app's frame for members; for a visitor without an account, the
+  Engineering pages they may try first open in a light frame of their own
+  (pages/engineering/guest.ts, PRESENTATION.md §4); every other page asks
+  them to sign in.
+*/
+function AppOrGuest() {
+  const { user, loading } = useAuth()
+  const location = useLocation()
+  if (loading) return <PageLoader />
+  if (!user) {
+    if (guestAllowed(location.pathname))
+      return (
+        <Suspense fallback={<PageLoader />}>
+          <GuestFrame />
+        </Suspense>
+      )
+    return <Navigate to="/auth" state={{ from: location }} replace />
+  }
+  return (
+    <IdlePrefetch>
+      <AppLayout />
+    </IdlePrefetch>
+  )
+}
+
+/**
+ * An address no page knows. Signed in, the 404 sits inside the app frame; signed out, it shows on its
+ * own. It is never the sign-in page: that is only for real pages that need an account.
+ */
+function UnknownAddress() {
+  const { user, loading } = useAuth()
+  if (loading) return <PageLoader />
+  return user ? (
+    <IdlePrefetch>
+      <AppLayout />
+    </IdlePrefetch>
+  ) : (
+    <Outlet />
+  )
 }
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -173,10 +302,24 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
   return <IdlePrefetch>{children}</IdlePrefetch>
 }
 
-export default function App() {
+/*
+  The data router (docs/redesign/02-shell.md §21.4; React Router 7, MIT,
+  https://reactrouter.com/start/data/routing): the same routes as before, now
+  under one Root, so <ScrollRestoration> can bring Back and Forward to exactly
+  where you were. Root holds the global hosts that sat around the route list.
+*/
+const scrollKey = createScrollKeyer(typeof sessionStorage === 'undefined' ? null : sessionStorage)
+const getScrollKey = (loc: { key: string; pathname: string; hash: string }) => scrollKey(loc)
+
+function Root() {
+  const ink = useInk()
   return (
-    <BrowserRouter>
-      <SiteGate>
+    <SiteGate>
+      {/* Back and Forward land where you were; a new page starts at the top; a ?query change keeps the scroll. */}
+      <ScrollRestoration getKey={getScrollKey} />
+      {/* Nexora Ink: focus the new page's h1 and announce it; name the page in the tab. */}
+      {ink && <RouteFocus />}
+      {ink && <PageTitle />}
       {/* Incoming Live calls ring on any page. */}
       <CallRinger />
       {/* A call still going while you look at another page. */}
@@ -186,121 +329,148 @@ export default function App() {
       {/* The quick chat panel from the top bar, beside any page. */}
       <QuickChatGate />
       <Suspense fallback={<PageLoader />}>
-        <Routes>
-          <Route path="/auth" element={<AuthPage />} />
-          <Route path="/reset/:token" element={<ResetPasswordPage />} />
-          {/* Handwriting on a tablet or a phone: opened from a one-time link, no sign-in. */}
-          <Route path="/pad/:token" element={<PadPage />} />
-          <Route path="/snap/:token" element={<SnapPage />} />
-          <Route path="/notes-setup" element={<NotesSetupPage />} />
-          <Route path="/live/d/:token" element={<LiveDevicePage />} />
-          <Route path="/explain/pad/:token" element={<ExplainPadPage />} />
-          <Route path="/live/:code" element={<RequireAuth><LiveRoomPage /></RequireAuth>} />
-          <Route path="/welcome" element={<RequireAuth><WelcomePage /></RequireAuth>} />
-          <Route path="/" element={<LandingPage />} />
-          {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
-          {MotionLab && <Route path="/motion-lab" element={<MotionLab />} />}
-          <Route path="/hive/*" element={<RequireAuth><HiveRoute /></RequireAuth>} />
-          <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
-            <Route path="/hub" element={<HubPage />} />
-            <Route path="/problems" element={<ProblemsPage />} />
-            <Route path="/problems/sets" element={<ProblemSetsPage />} />
-            <Route path="/problems/sets/company/:company" element={<ProblemSetPage />} />
-            <Route path="/problems/sets/:id" element={<ProblemSetPage />} />
-            <Route path="/solve/custom/:id" element={<SolvePage custom />} />
-            <Route path="/solve/learn/:id" element={<SolvePage learn />} />
-            <Route path="/solve/:id" element={<SolvePage />} />
-            <Route path="/contests" element={<ContestsPage />} />
-            <Route path="/contests/new" element={<NewContestPage />} />
-            <Route path="/contests/c/:code" element={<HostedContestPage />} />
-            <Route path="/contests/:id/edit" element={<HostedBuilderPage />} />
-            <Route path="/contests/:id/paper" element={<HostedPaperPage />} />
-            <Route path="/contests/:id/results" element={<HostedResultsPage />} />
-            <Route path="/workshop" element={<WorkshopPage />} />
-            {/* The Nexus folds into Courses: its tree is the Courses map, its ranks a Courses tab. */}
-            <Route path="/nexus" element={<NexusMoved />} />
-            <Route path="/courses" element={<CoursesPage />} />
-            {/* Courses: a subject's home, its written lessons, its skills, and the DSA course. */}
-            <Route path="/courses/dsa/skill/:node" element={<SubjectPage />} />
-            <Route path="/courses/dsa/:topic/practice" element={<LearnPracticePage />} />
-            <Route path="/courses/dsa/:topic/:page?" element={<LearnTopicPage />} />
-            <Route path="/courses/:subject" element={<SubjectPage />} />
-            <Route path="/courses/:subject/skill/:node" element={<SubjectPage />} />
-            <Route path="/courses/:subject/:lesson" element={<NotesLessonPage />} />
-            <Route path="/analytics" element={<AnalyticsPage />} />
-            <Route path="/achievements" element={<AchievementsPage />} />
-            {/* AI Lab was retired; AI courses live under Learn. Keep old links working. */}
-            <Route path="/ailab/*" element={<Navigate to="/courses" replace />} />
-            <Route path="/learn" element={<LearnMoved />} />
-            {/* System Design was removed (2026-11): old links land on Courses. */}
-            <Route path="/learn/system-design/*" element={<Navigate to="/courses" replace />} />
-            <Route path="/learn/dsa/:topic/practice" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}/practice`} />} />
-            <Route path="/learn/dsa/:topic/:page?" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}${p.page ? `/${enc(p.page)}` : ''}`} />} />
-            <Route path="/learn/ai-courses" element={<AiCoursesPage />} />
-            <Route path="/learn/ai-courses/:course" element={<AiCoursesPage />} />
-            <Route path="/learn/ai-courses/:course/:topic/practice" element={<LearnPracticePage />} />
-            <Route path="/learn/ai-courses/:course/:topic/:page?" element={<LearnTopicPage />} />
-            <Route path="/learn/languages" element={<LanguagesCoursePage />} />
-            <Route path="/learn/languages/:topic/practice" element={<LearnPracticePage />} />
-            <Route path="/learn/languages/:topic/:page?" element={<LearnTopicPage />} />
-            <Route path="/learn/dsa" element={<Navigate to="/courses/dsa" replace />} />
-            <Route path="/learn/dsa/skill/:node" element={<Moved to={(p) => `/courses/dsa/skill/${enc(p.node!)}`} />} />
-            <Route path="/learn/:subject" element={<Moved to={(p) => `/courses/${enc(p.subject!)}`} />} />
-            <Route path="/learn/:subject/:node" element={<Moved to={(p) => `/courses/${enc(p.subject!)}/skill/${enc(p.node!)}`} />} />
-            <Route path="/gate" element={<LegacyGateRedirect><GateHomePage /></LegacyGateRedirect>} />
-            <Route path="/gate/practice" element={<GatePage />} />
-            <Route path="/gate/pyqs" element={<GatePyqsPage />} />
-            <Route path="/gate/report" element={<GateReportPage />} />
-            <Route path="/gate/lessons" element={<GateLessonsPage />} />
-            <Route path="/gate/subjects/:subject" element={<GateSubjectAlias />} />
-            <Route path="/gate/subjects/:subject/:node" element={<GateSubjectAlias />} />
-            {/* The GATE notes are Courses lessons now (their subject id is the course id). */}
-            <Route path="/gate/notes" element={<Navigate to="/courses" replace />} />
-            <Route path="/gate/notes/_fonts" element={<NotesFontsPage />} />
-            <Route path="/gate/notes/:subject" element={<Moved to={(p) => `/courses/${enc(p.subject!)}`} />} />
-            <Route path="/gate/notes/:subject/:lesson" element={<Moved to={(p) => `/courses/${enc(p.subject!)}/${enc(p.lesson!)}`} />} />
-            <Route path="/gate/review" element={<GateReviewPage />} />
-            <Route path="/gate/daily" element={<GateDailyPage />} />
-            <Route path="/gate/tests" element={<GateTestsPage />} />
-            <Route path="/gate/tests/:testId" element={<GateTestPage />} />
-            <Route path="/gate/analytics" element={<GateAnalyticsPage />} />
-            <Route path="/gate/syllabus" element={<GateSyllabusPage />} />
-            <Route path="/gate/planner" element={<GatePlannerPage />} />
-            <Route path="/gate/notebook" element={<GateNotebookPage />} />
-            <Route path="/gate/leaderboard" element={<GateLeaderboardPage />} />
-            <Route path="/gate/cbt" element={<GateCbtPage />} />
-            <Route path="/gate/cbt/:paperId" element={<GateCbtPage />} />
-            <Route path="/social" element={<SocialPage />} />
-            <Route path="/messages" element={<MessagesPage />} />
-            <Route path="/explore" element={<ExplorePage />} />
-            <Route path="/live" element={<LiveLobbyPage />} />
-            <Route path="/social/post/:id" element={<SocialPostPage />} />
-            <Route path="/social/tag/:tag" element={<SocialTagPage />} />
-            <Route path="/submissions" element={<SubmissionsPage />} />
-            <Route path="/bookmarks" element={<BookmarksPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/profile/:username" element={<ProfilePage />} />
-            <Route path="/u/:username" element={<ProfilePage />} />
-            <Route path="/settings" element={<SettingsRoute />} />
-            <Route path="/theme" element={<ThemeCentrePage />} />
-            {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
-            <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
-            <Route path="/ai-lab" element={<AiLabPage />} />
-            <Route path="/admin" element={<AdminRoute />} />
-            <Route path="/admin/problems/:id" element={<AuthorRoute />} />
-            <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
-            <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />
-            <Route path="/engineering-preview" element={<EngineeringPreviewRoute />} />
-            {/* Nexora Engineering (BLUEPRINT.md §5): one set of addresses under /engineering; Courses' address only redirects. */}
-            <Route path="/engineering" element={<EngineeringPage />} />
-            <Route path="/engineering/:slug" element={<EngineeringPage />} />
-            <Route path="/courses/engineering" element={<Moved to={() => '/engineering'} />} />
-            <Route path="/courses/engineering/*" element={<Moved to={(p) => `/engineering/${p['*'] ?? ''}`.replace(/\/$/, '')} />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
+        <Outlet />
       </Suspense>
-      </SiteGate>
-    </BrowserRouter>
+    </SiteGate>
   )
+}
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route element={<Root />}>
+      <Route path="/auth" element={<AuthRoute />} />
+      <Route path="/reset/:token" element={<ResetRoute />} />
+      {/* Handwriting on a tablet or a phone: opened from a one-time link, no sign-in. */}
+      <Route path="/pad/:token" element={<PadPage />} />
+      <Route path="/snap/:token" element={<SnapPage />} />
+      <Route path="/notes-setup" element={<NotesSetupPage />} />
+      <Route path="/live/d/:token" element={<LiveDevicePage />} />
+      <Route path="/explain/pad/:token" element={<ExplainPadPage />} />
+      <Route path="/live/:code" element={<RequireAuth><LiveRoomPage /></RequireAuth>} />
+      <Route path="/welcome" element={<RequireAuth><WelcomePage /></RequireAuth>} />
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/download" element={<DownloadRoute />} />
+      {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
+      <Route path="/motion-lab" element={<MotionLabRoute />} />
+      <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
+      <Route element={<AppOrGuest />}>
+        <Route path="/hub" element={<HubPage />} />
+        <Route path="/problems" element={<ProblemsPage />} />
+        <Route path="/problems/sets" element={<ProblemSetsPage />} />
+        <Route path="/problems/sets/company/:company" element={<ProblemSetPage />} />
+        <Route path="/problems/sets/:id" element={<ProblemSetPage />} />
+        <Route path="/solve/custom/:id" element={<SolvePage custom />} />
+        <Route path="/solve/learn/:id" element={<SolvePage learn />} />
+        <Route path="/solve/:id" element={<SolvePage />} />
+        <Route path="/contests" element={<ContestsPage />} />
+        <Route path="/contests/new" element={<NewContestPage />} />
+        <Route path="/contests/c/:code" element={<HostedContestPage />} />
+        <Route path="/contests/:id/edit" element={<HostedBuilderPage />} />
+        <Route path="/contests/:id/paper" element={<HostedPaperPage />} />
+        <Route path="/contests/:id/results" element={<HostedResultsPage />} />
+        <Route path="/workshop" element={<WorkshopPage />} />
+        {/* The Nexus folds into Courses: its tree is the Courses map, its ranks a Courses tab. */}
+        <Route path="/nexus" element={<NexusMoved />} />
+        <Route path="/courses" element={<CoursesPage />} />
+        {/* Courses: a subject's home, its written lessons, its skills, and the DSA course. */}
+        <Route path="/courses/dsa/skill/:node" element={<SubjectPage />} />
+        <Route path="/courses/dsa/:topic/practice" element={<LearnPracticePage />} />
+        <Route path="/courses/dsa/:topic/:page?" element={<LearnTopicPage />} />
+        <Route path="/courses/:subject" element={<SubjectPage />} />
+        <Route path="/courses/:subject/skill/:node" element={<SubjectPage />} />
+        <Route path="/courses/:subject/:lesson" element={<NotesLessonPage />} />
+        <Route path="/analytics" element={<AnalyticsPage />} />
+        <Route path="/achievements" element={<AchievementsPage />} />
+        <Route path="/milestones" element={<AchievementsPage />} />
+        {/* AI Lab was retired; AI courses live under Learn. Keep old links working. */}
+        <Route path="/ailab/*" element={<Navigate to="/courses" replace />} />
+        <Route path="/learn" element={<LearnMoved />} />
+        {/* System Design was removed (2026-11): old links land on Courses. */}
+        <Route path="/learn/system-design/*" element={<Navigate to="/courses" replace />} />
+        <Route path="/learn/dsa/:topic/practice" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}/practice`} />} />
+        <Route path="/learn/dsa/:topic/:page?" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}${p.page ? `/${enc(p.page)}` : ''}`} />} />
+        <Route path="/learn/ai-courses" element={<AiCoursesPage />} />
+        <Route path="/learn/ai-courses/:course" element={<AiCoursesPage />} />
+        <Route path="/learn/ai-courses/:course/:topic/practice" element={<LearnPracticePage />} />
+        <Route path="/learn/ai-courses/:course/:topic/:page?" element={<LearnTopicPage />} />
+        <Route path="/learn/languages" element={<LanguagesCoursePage />} />
+        <Route path="/learn/languages/:topic/practice" element={<LearnPracticePage />} />
+        <Route path="/learn/languages/:topic/:page?" element={<LearnTopicPage />} />
+        <Route path="/learn/dsa" element={<Navigate to="/courses/dsa" replace />} />
+        <Route path="/learn/dsa/skill/:node" element={<Moved to={(p) => `/courses/dsa/skill/${enc(p.node!)}`} />} />
+        <Route path="/learn/:subject" element={<Moved to={(p) => `/courses/${enc(p.subject!)}`} />} />
+        <Route path="/learn/:subject/:node" element={<Moved to={(p) => `/courses/${enc(p.subject!)}/skill/${enc(p.node!)}`} />} />
+        <Route path="/gate" element={<LegacyGateRedirect><GateHomePage /></LegacyGateRedirect>} />
+        <Route path="/gate/practice" element={<GatePage />} />
+        <Route path="/gate/pyqs" element={<GatePyqsPage />} />
+        <Route path="/gate/report" element={<GateReportPage />} />
+        <Route path="/gate/lessons" element={<GateLessonsPage />} />
+        <Route path="/gate/subjects/:subject" element={<GateSubjectAlias />} />
+        <Route path="/gate/subjects/:subject/:node" element={<GateSubjectAlias />} />
+        {/* The GATE notes are Courses lessons now (their subject id is the course id). */}
+        <Route path="/gate/notes" element={<Navigate to="/courses" replace />} />
+        <Route path="/gate/notes/_fonts" element={<NotesFontsPage />} />
+        <Route path="/gate/notes/:subject" element={<Moved to={(p) => `/courses/${enc(p.subject!)}`} />} />
+        <Route path="/gate/notes/:subject/:lesson" element={<Moved to={(p) => `/courses/${enc(p.subject!)}/${enc(p.lesson!)}`} />} />
+        <Route path="/gate/review" element={<GateReviewPage />} />
+        <Route path="/gate/daily" element={<GateDailyPage />} />
+        <Route path="/gate/tests" element={<GateTestsPage />} />
+        <Route path="/gate/tests/:testId" element={<GateTestPage />} />
+        <Route path="/gate/analytics" element={<GateAnalyticsPage />} />
+        <Route path="/gate/syllabus" element={<GateSyllabusPage />} />
+        <Route path="/gate/planner" element={<GatePlannerPage />} />
+        <Route path="/gate/notebook" element={<GateNotebookPage />} />
+        <Route path="/gate/leaderboard" element={<GateLeaderboardPage />} />
+        <Route path="/gate/cbt" element={<GateCbtPage />} />
+        <Route path="/gate/cbt/:paperId" element={<GateCbtPage />} />
+        <Route path="/social" element={<SocialPage />} />
+        <Route path="/messages" element={<MessagesPage />} />
+        <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/live" element={<LiveLobbyPage />} />
+        <Route path="/social/post/:id" element={<SocialPostPage />} />
+        <Route path="/social/tag/:tag" element={<SocialTagPage />} />
+        <Route path="/submissions" element={<SubmissionsPage />} />
+        <Route path="/bookmarks" element={<BookmarksRoute />} />
+        <Route path="/saved" element={<SavedRoute />} />
+        <Route path="/inbox" element={<InboxPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/profile/:username" element={<ProfilePage />} />
+        <Route path="/u/:username" element={<ProfilePage />} />
+        <Route path="/settings" element={<SettingsRoute />} />
+        <Route path="/settings/:page" element={<SettingsRoute />} />
+        <Route path="/theme" element={<ThemeRoute />} />
+        {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
+        <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
+        <Route path="/ai-lab" element={<AiLabPage />} />
+        <Route path="/admin" element={<AdminRoute />} />
+        <Route path="/admin/:section" element={<AdminRoute />} />
+        <Route path="/admin/:section/:record" element={<AdminRoute />} />
+        <Route path="/admin/problems/:id" element={<AuthorRoute />} />
+        <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
+        <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />
+        <Route path="/engineering-preview" element={<EngineeringPreviewRoute />} />
+        <Route path="/engineering-studio" element={<EngineeringStudioRoute />} />
+        <Route path="/engineering-design" element={<EngineeringDesignRoute />} />
+        <Route path="/engineering-studio/:source/:lesson" element={<EngineeringStudioRoute />} />
+        {/* Nexora Engineering (BLUEPRINT.md §5): one set of addresses under /engineering; Courses' address only redirects. */}
+        <Route path="/engineering" element={<EngineeringPage />} />
+        <Route path="/engineering/:slug" element={<EngineeringPage />} />
+        <Route path="/courses/engineering" element={<Moved to={() => '/engineering'} />} />
+        <Route path="/courses/engineering/*" element={<Moved to={(p) => `/engineering/${p['*'] ?? ''}`.replace(/\/$/, '')} />} />
+      </Route>
+      <Route element={<UnknownAddress />}>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Route>,
+  ),
+)
+
+// ⌘Z returns to the page an action happened on before taking it back (lib/undo.ts).
+bindUndoNavigation(
+  () => router.state.location.pathname + router.state.location.search,
+  (to) => router.navigate(to),
+)
+
+export default function App() {
+  return <RouterProvider router={router} />
 }

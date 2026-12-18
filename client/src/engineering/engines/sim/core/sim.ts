@@ -24,6 +24,13 @@ export type Load =
   | { type: 'poisson'; perSecond: number }
   | { type: 'constant'; intervalUs: number }
   | { type: 'closed'; users: number; thinkUs: Dist }
+  /**
+   * Traffic that changes over the run (a daily curve, a spike): the rate in
+   * requests per second at each time point, straight lines between them and
+   * the last rate held after. Arrivals are a Poisson process with that rate,
+   * drawn by thinning (Lewis and Shedler, 1979).
+   */
+  | { type: 'curve'; points: [atUs: number, perSecond: number][] }
 
 export type PartSpec =
   | {
@@ -44,7 +51,18 @@ export type PartSpec =
       /** the keys requests touch: how many, and a Zipf exponent (none: uniform) */
       keys?: { count: number; zipf?: number }
     }
-  | { id: string; kind: 'lb'; targets: string[]; policy: 'round-robin' | 'least-connections' | 'hash' }
+  | {
+      id: string
+      kind: 'lb'
+      targets: string[]
+      policy: 'round-robin' | 'least-connections' | 'hash'
+      /**
+       * Health checks: a target that has been down this long is taken out of
+       * the choice until it is back (detection delay: the check interval times
+       * the failed checks needed). None: the balancer never notices.
+       */
+      healthCheckUs?: number
+    }
   | {
       id: string
       kind: 'server'
@@ -78,6 +96,8 @@ export type Failure =
   | { at: number; kind: 'slow'; part: string; factor: number }
   | { at: number; kind: 'partition'; a: string; b: string }
   | { at: number; kind: 'restore'; part?: string; a?: string; b?: string }
+  /** a cache or CDN loses everything it holds (a restart, a flush); it keeps serving */
+  | { at: number; kind: 'flush'; part: string }
 
 // ---------------------------------------------------------------- what comes out
 
@@ -126,8 +146,20 @@ export interface Report {
   little: { L: number; lambda: number; W: number; relativeError: number }
   /** the first part to fail a request, and why */
   firstFailure: { at: number; part: string; reason: string } | null
+  /** Be the system: the run stopped here, waiting for the learner's choice */
+  paused?: Ask
   parts: Record<string, { served: number; refused: number; meanWaitUs: number; waitUs: { p50: number; p95: number; p99: number }; waitedShare: number; hits: number; misses: number; staleReads: number }>
 }
+
+/**
+ * Be the system (FEATURES.md 15): a played part asks instead of deciding.
+ * A balancer asks where each request goes; a DNS server asks how long its
+ * answer may be kept (its TTL).
+ */
+export type Ask =
+  | { part: string; role: 'lb'; t: number; request: number; op: 'read' | 'write'; key: number; targets: { id: string; inFlight: number }[] }
+  | { part: string; role: 'dns'; t: number; request: number; client: string }
+export type Choice = { target: string } | { ttlUs: number }
 
 export interface SimOptions {
   seed: number
@@ -137,6 +169,13 @@ export interface SimOptions {
   onSpan?: (s: Span) => void
   onSample?: (s: Sample) => void
   onFailure?: (f: Failure) => void
+  /** parts the learner plays (a balancer or a DNS server) */
+  played?: string[]
+  /**
+   * The learner's choice for a played part: a choice, 'auto' (the part decides
+   * as designed), or undefined, which stops the run there (Report.paused).
+   */
+  decide?: (ask: Ask) => Choice | 'auto' | undefined
 }
 
 // ---------------------------------------------------------------- the simulator
@@ -175,6 +214,8 @@ export function simulator(opts: SimOptions) {
   const links = new Map((opts.design.links ?? []).map((l) => [linkKey(l.a, l.b), l]))
   const partitioned = new Set<string>()
   const killed = new Set<string>()
+  /** when each killed part went down (for health checks) */
+  const downSince = new Map<string, number>()
   const slow = new Map<string, number>()
 
   // statistics per part
@@ -216,6 +257,17 @@ export function simulator(opts: SimOptions) {
   const cacheStore = new Map<string, Map<number, { until: number; used: number }>>()
   const dbVersions = new Map<string, Map<number, number>>()
   const dnsCache = new Map<string, number>()
+  const played = new Set(opts.played ?? [])
+  for (const id of played) if (!['lb', 'dns'].includes(specs.get(id)?.kind ?? '')) throw new Error(`"${id}" cannot be played: only a balancer (lb) or a DNS server can`)
+  let paused: Ask | undefined
+  /** what a played part decides, or undefined: stop the run here and wait */
+  const ask = (q: Ask): Choice | 'auto' | undefined => {
+    const c = opts.decide?.(q)
+    if (c === undefined) paused = q
+    return c
+  }
+  /** the TTL a played DNS server chose for one lookup */
+  const ttlChosen = new WeakMap<Req, number>()
 
   function handle(id: string, req: Req, reply: (s: Status) => void) {
     const p = specs.get(id)!
@@ -229,14 +281,25 @@ export function simulator(opts: SimOptions) {
     switch (p.kind) {
       case 'lb': {
         let target: string
-        if (p.policy === 'round-robin') {
-          const i = rr.get(id) ?? 0
-          rr.set(id, i + 1)
-          target = p.targets[i % p.targets.length]
-        } else if (p.policy === 'least-connections') {
-          // the fewest requests in flight; ties go to the first in the list
-          target = p.targets.reduce((best, t) => ((outstanding.get(t) ?? 0) < (outstanding.get(best) ?? 0) ? t : best), p.targets[0])
-        } else target = p.targets[req.key % p.targets.length]
+        const c = played.has(id) ? ask({ part: id, role: 'lb', t: now, request: req.id, op: req.op, key: req.key, targets: p.targets.map((t) => ({ id: t, inFlight: outstanding.get(t) ?? 0 })) }) : 'auto'
+        if (c === undefined) return
+        if (c !== 'auto' && 'target' in c) {
+          if (!p.targets.includes(c.target)) throw new Error(`"${c.target}" is not a target of "${id}"`)
+          target = c.target
+        } else {
+          // health checks take out targets that have been down long enough to notice (all of them down: try them anyway)
+          const hc = p.healthCheckUs
+          const live = hc === undefined ? p.targets : p.targets.filter((t) => !(downSince.has(t) && now - downSince.get(t)! >= hc))
+          const ts = live.length ? live : p.targets
+          if (p.policy === 'round-robin') {
+            const i = rr.get(id) ?? 0
+            rr.set(id, i + 1)
+            target = ts[i % ts.length]
+          } else if (p.policy === 'least-connections') {
+            // the fewest requests in flight; ties go to the first in the list
+            target = ts.reduce((best, t) => ((outstanding.get(t) ?? 0) < (outstanding.get(best) ?? 0) ? t : best), ts[0])
+          } else target = ts[req.key % ts.length]
+        }
         outstanding.set(target, (outstanding.get(target) ?? 0) + 1)
         s.served++
         return send(id, target, req, (res) => {
@@ -289,6 +352,14 @@ export function simulator(opts: SimOptions) {
         s.served++
         return at(now + draw(p.lookupUs, r), () => {
           hop.end = now
+          if (played.has(id)) {
+            const c = ask({ part: id, role: 'dns', t: now, request: req.id, client: req.client })
+            if (c === undefined) return
+            if (c !== 'auto' && 'ttlUs' in c) {
+              if (!Number.isSafeInteger(c.ttlUs) || c.ttlUs < 0) throw new Error('ttlUs: a whole number of microseconds, 0 or more')
+              ttlChosen.set(req, c.ttlUs)
+            }
+          }
           reply('ok')
         })
       }
@@ -473,7 +544,7 @@ export function simulator(opts: SimOptions) {
         const d = specs.get(c.dns) as Extract<PartSpec, { kind: 'dns' }>
         send(c.id, c.dns, thisTry, (res) => {
           if (res !== 'ok') return
-          dnsCache.set(c.id, now + d.ttlUs)
+          dnsCache.set(c.id, now + (ttlChosen.get(thisTry) ?? d.ttlUs))
           go()
         })
       } else go()
@@ -494,6 +565,32 @@ export function simulator(opts: SimOptions) {
       }
       return
     }
+    if (L.type === 'curve') {
+      const pts = L.points
+      if (!pts.length || pts.some(([t, v], i) => !(v >= 0) || !(t >= 0) || (i > 0 && t <= pts[i - 1][0]))) throw new Error('curve: points in time order, rates of zero or more')
+      const top = Math.max(...pts.map(([, v]) => v))
+      if (!(top > 0)) return
+      const rate = (t: number) => {
+        if (t <= pts[0][0]) return pts[0][1]
+        for (let i = 1; i < pts.length; i++) {
+          const [t1, v1] = pts[i]
+          if (t <= t1) {
+            const [t0, v0] = pts[i - 1]
+            return v0 + ((v1 - v0) * (t - t0)) / (t1 - t0)
+          }
+        }
+        return pts[pts.length - 1][1]
+      }
+      const cand = { exp: 1e6 / top }
+      const next = () => {
+        if (now >= until) return
+        // a candidate at the highest rate, kept with probability rate(now) / top
+        if (r.float() * top < rate(now)) startRequest(c, pickKey)
+        at(now + Math.max(1, draw(cand, r)), next)
+      }
+      at(now + Math.max(1, draw(cand, r)), next)
+      return
+    }
     const gap = L.type === 'poisson' ? { exp: 1e6 / L.perSecond } : { const: L.intervalUs }
     const arrive = () => {
       if (now >= until) return
@@ -512,12 +609,17 @@ export function simulator(opts: SimOptions) {
   }
 
   function applyFailure(f: Failure) {
-    if (f.kind === 'kill') killed.add(f.part)
+    if (f.kind === 'kill') {
+      killed.add(f.part)
+      if (!downSince.has(f.part)) downSince.set(f.part, now)
+    }
     else if (f.kind === 'slow') slow.set(f.part, f.factor)
     else if (f.kind === 'partition') partitioned.add(linkKey(f.a, f.b))
+    else if (f.kind === 'flush') cacheStore.get(f.part)?.clear()
     else {
       if (f.part) {
         killed.delete(f.part)
+        downSince.delete(f.part)
         slow.delete(f.part)
       }
       if (f.a && f.b) partitioned.delete(linkKey(f.a, f.b))
@@ -553,6 +655,7 @@ export function simulator(opts: SimOptions) {
       q.pop()
       now = e.at
       e.item()
+      if (paused) break
     }
     now = until
     countChange(0)
@@ -585,6 +688,7 @@ export function simulator(opts: SimOptions) {
       latencyUs: { p50: percentile(sorted, 50), p95: percentile(sorted, 95), p99: percentile(sorted, 99), mean: sorted.length ? sorted.reduce((a, b) => a + b, 0) / sorted.length : 0, max: sorted.at(-1) ?? 0 },
       little: { L, lambda: lambda * 1e6, W, relativeError: L ? Math.abs(L - lambda * W) / L : 0 },
       firstFailure,
+      ...(paused ? { paused } : {}),
       parts,
     }
   }

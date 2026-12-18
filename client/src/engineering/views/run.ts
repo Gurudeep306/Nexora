@@ -115,6 +115,9 @@ export function shownValue(v: unknown, depth = 0): string {
       if (depth > 0) return `Array(${Number(o.length ?? items.length)})`
       return `[${list(items.slice(0, 3).map((x) => shownValue(x, depth + 1)), Number(o.length ?? items.length) > 3)}]`
     }
+    case 'ref':
+      // a followed object (jsrun 1.2.0): its class and number, as the object cards name it
+      return `${String(o.cls)}#${Number(o.obj)}`
     case 'map':
       return `Map(${Number(o.size ?? 0)})`
     case 'set':

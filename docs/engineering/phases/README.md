@@ -28,6 +28,8 @@ it without asking what the project is.**
    result.
 8. When the phase's **Done when** list is complete, set it to **done** with
    the pull request link. The owner merges; never merge yourself.
+   (Work done under `docs/engineering/HANDOFF.md` follows its §1 instead:
+   the agent merges after green CI and checks the live site.)
 9. If you find that the plan is wrong or incomplete, stop, write the finding
    into `RISKS.md` and change the plan files first (with
    `node scripts/engineering/check-plan.mjs` passing), then continue.
@@ -139,9 +141,9 @@ For each module, in curriculum order:
 | [P07](P07-why-time.md) | The Why chain, time travel, two worlds and knobs | P06 | done | [Gurudeep306/Nexora#362](https://github.com/Gurudeep306/Nexora/pull/362) |
 | [P08](P08-player-and-site.md) | The lesson player, progress API and the course on the site | P02, P06, P28 | done | [Gurudeep306/Nexora#366](https://github.com/Gurudeep306/Nexora/pull/366) |
 | [P09](P09-ask-voice.md) | "Ask about this" and voice | P08 | done | [Gurudeep306/Nexora#368](https://github.com/Gurudeep306/Nexora/pull/368) |
-| [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | not started | — |
-| [P11](P11-project-map.md) | The Project map | P02, P06 | not started | — |
-| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | not started | — |
+| [P10](P10-quality-rig.md) | The quality rig and the lesson studio | P06, P08 | done | [Gurudeep306/Nexora#371](https://github.com/Gurudeep306/Nexora/pull/371) |
+| [P11](P11-project-map.md) | The Project map | P02, P06 | done | [Gurudeep306/Nexora#374](https://github.com/Gurudeep306/Nexora/pull/374) |
+| [P12](P12-pilot.md) | The pilot lesson (owner approval required) | P03, P04, P05, P06, P07, P08, P09, P10, P29, P46 | done (00-01 waits for lane B's ask 4, `HANDOFF.md` §4): 02-01 published (owner approved 2026-12-11); 02-02, 02-03 and 00-00 published 2026-12-16 | [#404](https://github.com/Gurudeep306/Nexora/pull/404), [#406](https://github.com/Gurudeep306/Nexora/pull/406), [#414](https://github.com/Gurudeep306/Nexora/pull/414) |
 | [P13](P13-module-2.md) | Module 2: HTTP in depth (the rest) | P12, P42 | not started | — |
 | [P14](P14-modules-0-and-1.md) | Modules 0 and 1: the whole path, and networks | P13, P29, P11 | not started | — |
 | [P15](P15-modules-3-to-5.md) | Modules 3, 4 and 5: APIs, inside the server, identity and security | P14 | not started | — |
@@ -159,20 +161,20 @@ For each module, in curriculum order:
 | [P32](P32-module-14.md) | Module 14: build anything, from an idea to a running product | P26, P31 | not started | — |
 | [P27](P27-proof-together.md) | Teach it back, the Proof page, and Study together | P12 | not started | — |
 | [P28](P28-design-prototype.md) | Design prototype: the look, approved before it is built | — | done (approved 2026-12-09; student interviews and usability check wait for the owner) | [Gurudeep306/Nexora#346](https://github.com/Gurudeep306/Nexora/pull/346) |
-| [P29](P29-live-probes.md) | Live probes: your own connection | P05 | not started | — |
-| [P30](P30-hub-and-presentation.md) | The hub, module pages, interview practice and the course on the site | P08, P28, P29 | not started | — |
+| [P29](P29-live-probes.md) | Live probes: your own connection | P05 | done (the server step waits for the owner: `OWNER-REVIEW.md`) | [Gurudeep306/Nexora#413](https://github.com/Gurudeep306/Nexora/pull/413) |
+| [P30](P30-hub-and-presentation.md) | The hub, module pages, interview practice and the course on the site | P08, P28, P29 | built and live (lane B); waits for the owner's approval on a computer, a phone and the desktop app, then the design prototype is removed | [Gurudeep306/Nexora#415](https://github.com/Gurudeep306/Nexora/pull/415), [Gurudeep306/Nexora#428](https://github.com/Gurudeep306/Nexora/pull/428), the landing (this pull request) |
 | [P31](P31-app-preview.md) | App preview and export | P04, P05 | done | [Gurudeep306/Nexora#357](https://github.com/Gurudeep306/Nexora/pull/357) |
-| [P33](P33-seeded-variants.md) | Seeded variants and the daily incident | P08, P12 | not started | — |
+| [P33](P33-seeded-variants.md) | Seeded variants and the daily incident | P08, P12 | in progress: seeded variants built; the daily incident next | contract [Gurudeep306/Nexora#478](https://github.com/Gurudeep306/Nexora/pull/478) |
 | [P34](P34-interview-simulator.md) | The interview simulator | P09, P20, P33 | not started | — |
 | [P35](P35-classroom.md) | The classroom: colleges and teachers | P27, P33 | not started | — |
 | [P36](P36-replay-proof.md) | Replayable proof and readiness by role | P27, P33 | not started | — |
 | [P37](P37-discovery-and-errata.md) | Discovery and mistakes: share pages, embeds, public concept pages, "Report a mistake" | P08, P30 | not started | — |
 | [P38](P38-xray-website.md) | X-ray any website | P29, P37 | not started | — |
 | [P39](P39-launch-readiness.md) | Launch readiness: hosting, capacity, rehearsal | P29, P30 | not started | — |
-| [P40](P40-be-the-system.md) | Be the system: the learner plays a part | P04, P05, P06 | not started | — |
+| [P40](P40-be-the-system.md) | Be the system: the learner plays a part | P04, P05, P06 | done | [Gurudeep306/Nexora#376](https://github.com/Gurudeep306/Nexora/pull/376) |
 | [P41](P41-next-best-step.md) | Your next best step: the adaptive path | P15, P33 | not started | — |
-| [P42](P42-module-15-from-zero.md) | Module 15: start from zero (studied first) | P12, P03, P06, P28 | not started | — |
-| [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | not started | — |
-| [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | not started | — |
+| [P42](P42-module-15-from-zero.md) | Module 15: start from zero (studied first) | P12, P03, P06, P28 | in progress (lane A): the toy machine, the Machine and Bytes views and machine scenes built; outline next | [Gurudeep306/Nexora#416](https://github.com/Gurudeep306/Nexora/pull/416) |
+| [P43](P43-design-studio.md) | The Design Studio: design anything, then run it | P19, P06, P07, P28 | done (the Studio's own screens wait for the owner's approval, step 1) | [Gurudeep306/Nexora#377](https://github.com/Gurudeep306/Nexora/pull/377) |
+| [P44](P44-code-design-view.md) | The code design view: low-level design made visible | P03, P06, P11, P28, S12 | done (the new pieces, class card, object card, call and thread lane, wait for the owner's approval, step 1) | [Gurudeep306/Nexora#379](https://github.com/Gurudeep306/Nexora/pull/379) |
 | [P45](P45-module-16.md) | Module 16: distributed systems | P20, P19, P43 | not started | — |
 | [P46](P46-university-bar.md) | The university bar: coverage map, deeper layer and labs | P02 | done (four proposed lessons, 04-09, 04-10, 06-13 and 09-12, wait for the owner) | [Gurudeep306/Nexora#360](https://github.com/Gurudeep306/Nexora/pull/360) |

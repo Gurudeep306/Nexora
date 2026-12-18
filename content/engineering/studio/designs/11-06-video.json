@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "title": "A video platform",
+  "seed": 1,
+  "blocks": [
+    {
+      "id": "viewers",
+      "type": "users",
+      "name": "Viewers",
+      "settings": {
+        "perSecond": 150,
+        "writeShare": 0,
+        "skew": 1.0
+      }
+    },
+    {
+      "id": "uploaders",
+      "type": "users",
+      "name": "Uploaders",
+      "settings": {
+        "perSecond": 1,
+        "writeShare": 100
+      }
+    },
+    {
+      "id": "dns",
+      "type": "dns",
+      "name": "DNS",
+      "settings": {}
+    },
+    {
+      "id": "cdn",
+      "type": "cdn",
+      "name": "CDN",
+      "settings": {
+        "ttlS": 86400,
+        "capacity": 100000
+      }
+    },
+    {
+      "id": "lb",
+      "type": "balancer",
+      "name": "Watch balancer",
+      "settings": {
+        "rateLimit": 2000
+      }
+    },
+    {
+      "id": "watch-a",
+      "type": "server",
+      "name": "Watch API A",
+      "settings": {}
+    },
+    {
+      "id": "watch-b",
+      "type": "server",
+      "name": "Watch API B",
+      "settings": {}
+    },
+    {
+      "id": "cache",
+      "type": "cache",
+      "name": "Video info cache",
+      "settings": {
+        "ttlS": 300,
+        "capacity": 50000
+      }
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "name": "Video database",
+      "settings": {
+        "standby": true
+      }
+    },
+    {
+      "id": "files",
+      "type": "storage",
+      "name": "Video storage",
+      "settings": {
+        "sizeGb": 5000
+      }
+    },
+    {
+      "id": "up-lb",
+      "type": "balancer",
+      "name": "Upload balancer",
+      "settings": {
+        "rateLimit": 50
+      }
+    },
+    {
+      "id": "up-a",
+      "type": "server",
+      "name": "Upload API A",
+      "settings": {}
+    },
+    {
+      "id": "up-b",
+      "type": "server",
+      "name": "Upload API B",
+      "settings": {}
+    },
+    {
+      "id": "queue",
+      "type": "queue",
+      "name": "Transcode queue",
+      "settings": {
+        "consumers": 64,
+        "serviceMs": 20000,
+        "maxLength": 1000
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "viewers",
+      "to": "dns"
+    },
+    {
+      "from": "viewers",
+      "to": "cdn"
+    },
+    {
+      "from": "cdn",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "watch-a"
+    },
+    {
+      "from": "lb",
+      "to": "watch-b"
+    },
+    {
+      "from": "watch-a",
+      "to": "cache"
+    },
+    {
+      "from": "watch-b",
+      "to": "cache"
+    },
+    {
+      "from": "cache",
+      "to": "db"
+    },
+    {
+      "from": "uploaders",
+      "to": "dns"
+    },
+    {
+      "from": "uploaders",
+      "to": "up-lb"
+    },
+    {
+      "from": "up-lb",
+      "to": "up-a"
+    },
+    {
+      "from": "up-lb",
+      "to": "up-b"
+    },
+    {
+      "from": "up-a",
+      "to": "files"
+    },
+    {
+      "from": "up-a",
+      "to": "queue"
+    },
+    {
+      "from": "up-b",
+      "to": "files"
+    },
+    {
+      "from": "up-b",
+      "to": "queue"
+    }
+  ],
+  "traffic": {
+    "pattern": "steady",
+    "seconds": 60
+  },
+  "failures": [
+    {
+      "atS": 30,
+      "kind": "kill",
+      "block": "watch-a"
+    }
+  ],
+  "method": {
+    "goals": "Let people upload videos and let anyone watch them smoothly on any connection. An upload must never be lost; a private video must never be shown to others.",
+    "numbers": "About 150 watch requests a second and 1 upload a second at the busiest. Making the versions of one video takes about 20 seconds.",
+    "api": "POST /videos starts an upload; GET /videos/:id returns the video's information and where to stream it from.",
+    "data": "videos(id, owner, title, state, versions) in the database; the video files themselves in object storage.",
+    "architecture": "Viewers through DNS and a CDN to the watch APIs, a cache and the database; uploads to their own APIs, which save the file and put a transcoding job on a queue.",
+    "deep-dives": "The CDN keeps the popular videos close to viewers; transcoding is slow, so it runs from a queue and never while anyone waits.",
+    "failures": "A watch API dying: its balancer moves traffic. A burst of uploads: jobs wait in the bounded queue.",
+    "trade-offs": "Several versions of every video cost storage but let every viewer stream at their connection's speed."
+  },
+  "decisions": [
+    {
+      "choice": "Transcode from a queue",
+      "reason": "It takes about 20 seconds per video.",
+      "rejected": [
+        "Transcode during the upload request"
+      ]
+    }
+  ]
+}

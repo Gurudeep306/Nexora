@@ -18,7 +18,7 @@ import { InterviewScreen } from './screens/InterviewScreen'
 import { BuildScreen } from './screens/BuildScreen'
 import { StatesScreen } from './screens/StatesScreen'
 import { DeeperScreen } from './screens/DeeperScreen'
-import './prototype.css'
+import '../ep.css'
 
 const SCREENS = [
   { id: 'hub', label: 'Hub', render: () => <Hub /> },

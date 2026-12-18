@@ -16,6 +16,25 @@
 */
 import type { PartKind, PartLoad } from './parts.tsx'
 import type { Block, Field, Frame, GateKind, InputSpec, Lesson, Link, Note, Pointer, Region, Structure, Tone } from './model.ts'
+import { storedTone } from './model.ts'
+
+/** A frame stores tones, never their figure-grammar aliases (`current` → `active`; model.ts TONE_ALIASES). */
+function storeTones(f: Frame): Frame {
+  for (const b of Object.values(f.blocks)) {
+    b.tone = storedTone(b.tone)
+    for (const fl of b.fields) if (fl.tone) fl.tone = storedTone(fl.tone)
+  }
+  for (const l of Object.values(f.links)) l.tone = storedTone(l.tone)
+  for (const p of f.pointers) p.tone = storedTone(p.tone)
+  for (const s of f.structures) {
+    for (const r of s.regions ?? []) r.tone = storedTone(r.tone)
+    for (const e of Object.values(s.edgeStyle ?? {})) if (e.tone) e.tone = storedTone(e.tone)
+    for (const i of s.intervals ?? []) i.tone = storedTone(i.tone)
+    for (const x of s.shade ?? []) x.tone = storedTone(x.tone)
+    for (const m of s.messages ?? []) m.tone = storedTone(m.tone)
+  }
+  return f
+}
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T
 const str = (v: unknown) => (v === null || v === undefined ? null : typeof v === 'number' ? v : String(v))
@@ -123,14 +142,14 @@ export class Motion {
   step(title: string, text?: string, extra: Omit<Note, 'title' | 'text'> = {}) {
     for (const s of this.structures) if (s.kind === 'list') syncListFloat(this, s)
     this.frames.push(
-      clone({
+      storeTones(clone({
         structures: this.structures,
         blocks: this.blocks,
         links: this.links,
         pointers: this.pointers,
         vars: this.vars,
         note: { title, text, ...extra },
-      }),
+      })),
     )
     return this
   }
@@ -293,6 +312,30 @@ export class Motion {
     stages.forEach((name, i) => this.addBlock({ id: ids[i], of: id, shape: 'cell', group: 'stage', fields: [{ key: 'v', value: name }] }))
     for (let i = 1; i < ids.length; i++) this.link(`${id}>${i}`, ids[i - 1], ids[i], { directed: true })
     return new PipelineApi(this, s)
+  }
+
+  /**
+   * A class diagram (UML): a card per class or object at a grid position
+   * (columns, rows; the code design view works them out with ELK), and the
+   * relations between them with UML's ends (`ClassesApi.relate`). Each column
+   * and row keeps the size of its largest card over the run, so cards never
+   * move; light a row or a call with tones.
+   */
+  classes(id: string, o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'classes', title: o.title, at: {} }
+    this.structures.push(s)
+    return new ClassesApi(this, s)
+  }
+
+  /**
+   * The Project map: a band per layer (`layers`, top to bottom), files as
+   * solid boxes in their band, imports as quiet lines between them. Light the
+   * live path with `FilemapApi.hop`, the dependents of a file with `mark`.
+   */
+  filemap(id: string, layers: { id: string; label: string }[], o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'filemap', title: o.title, textMode: 'wrap', layers: layers.map((l) => ({ ...l })), order: [], place: {} }
+    this.structures.push(s)
+    return new FilemapApi(this, s)
   }
 }
 
@@ -1217,6 +1260,169 @@ export class SystemApi {
   flow(a: string, b: string, tone: Tone | null = 'active') {
     const l = this.m.links[`${this.s.id}:${a}>${b}`]
     if (l) l.tone = tone ?? 'base'
+    return this
+  }
+
+  /**
+   * Traffic moving along a connection, drawn as dots travelling from `a` to
+   * `b` whose density is the rate (1 light, 2 steady, 3 heavy); 0 stops it.
+   * The connection takes `tone` while it carries traffic ('error' where the
+   * receiver turns requests away).
+   */
+  traffic(a: string, b: string, rate: 0 | 1 | 2 | 3, tone: Tone = 'active') {
+    const l = this.m.links[`${this.s.id}:${a}>${b}`]
+    if (!l) throw new Error(`System "${this.s.id}" has no connection ${a} > ${b}`)
+    if (rate) {
+      l.traffic = rate
+      l.tone = tone
+    } else {
+      delete l.traffic
+      l.tone = 'base'
+    }
+    return this
+  }
+}
+
+/* ----------------------------------------------------------------- filemap */
+
+export class FilemapApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** Add a file to a layer's band (after the files already there). Returns its block id. */
+  file(path: string, layer: string, o: { id?: string } = {}) {
+    if (!this.s.layers!.some((l) => l.id === layer)) throw new Error(`Project map "${this.s.id}" has no layer "${layer}"`)
+    const id = o.id ?? this.m.uid(`${this.s.id}_f`)
+    this.m.addBlock({ id, of: this.s.id, shape: 'cell', group: 'file', fields: [{ key: 'v', value: path }] })
+    this.s.order!.push(id)
+    this.s.place![id] = layer
+    return id
+  }
+
+  /** The import from one file to another, as a quiet line. Returns the link id. */
+  imports(from: string, to: string) {
+    const id = `${this.s.id}:${from}>${to}`
+    if (!this.m.links[id]) this.m.link(id, from, to, { directed: true, tone: 'muted' })
+    return id
+  }
+
+  /** A call crossing from one file to another on the live path: the line (made if there was no import) in `tone`, with its hop number. */
+  hop(from: string, to: string, n: number, tone: Tone = 'active') {
+    const id = this.imports(from, to)
+    const l = this.m.links[id]
+    l.tone = tone
+    l.label = String(n)
+    return id
+  }
+
+  /** Every line back to quiet, without numbers, and every file to its resting colour. */
+  rest() {
+    for (const l of Object.values(this.m.links)) {
+      if (!l.id.startsWith(`${this.s.id}:`)) continue
+      l.tone = 'muted'
+      delete l.label
+    }
+    for (const id of this.s.order!) if (id) this.m.block(id).tone = 'base'
+    return this
+  }
+}
+
+/* ----------------------------------------------------------------- classes */
+
+/** A row of a card: a field ('f') or a method ('m'), its words, its tone. */
+export interface CardRowSpec {
+  key: string
+  section: 'f' | 'm'
+  text: string
+  tone?: Tone
+}
+
+export class ClassesApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** A card (a class, an interface, an object) at grid position `at` (columns, rows). `kind` is the small line over its name («interface», «abstract»). Returns its id. */
+  card(id: string, name: string, rows: CardRowSpec[], at: [number, number], o: { kind?: string; group?: 'class' | 'object'; tone?: Tone } = {}) {
+    const fields: Block['fields'] = [{ key: 'name', value: name }]
+    if (o.kind) fields.push({ key: 'kind', value: o.kind })
+    for (const r of rows) fields.push({ key: `${r.section}:${r.key}`, value: r.text, ...(r.tone ? { tone: r.tone } : {}) })
+    this.m.addBlock({ id, of: this.s.id, shape: 'card', group: o.group ?? 'class', fields, ...(o.tone ? { tone: o.tone } : {}) })
+    this.s.at![id] = at
+    return id
+  }
+
+  /** Change a row's words and/or tone (a field's value changing, a method running). */
+  row(id: string, section: 'f' | 'm', key: string, change: { text?: string; tone?: Tone | null }) {
+    const b = this.m.block(id)
+    const k = `${section}:${key}`
+    let f = b.fields.find((x) => x.key === k)
+    if (!f) {
+      f = { key: k, value: change.text ?? '' }
+      // a new field goes after the other fields, before the methods
+      const at = section === 'f' ? b.fields.findIndex((x) => x.key.startsWith('m:')) : -1
+      if (at >= 0) b.fields.splice(at, 0, f)
+      else b.fields.push(f)
+    }
+    if (change.text !== undefined) f.value = change.text
+    if (change.tone === null) delete f.tone
+    else if (change.tone) f.tone = change.tone
+    return this
+  }
+
+  /** Every row of every card back to no tone. */
+  rest() {
+    for (const b of Object.values(this.m.blocks)) if (b.of === this.s.id) for (const f of b.fields) delete f.tone
+    return this
+  }
+
+  /**
+   * A relation between two cards, drawn as UML draws it: extends (a solid line
+   * to a hollow triangle), implements (dashed, to a hollow triangle), has (a
+   * hollow diamond at the whole, an arrow to the part; `label` names the field,
+   * "*" for many), uses (dashed, to an arrow). Returns the link id.
+   */
+  relate(from: string, to: string, kind: 'extends' | 'implements' | 'has' | 'uses', o: { label?: string; tone?: Tone } = {}) {
+    const id = `${this.s.id}:${kind}:${from}>${to}`
+    this.m.link(id, from, to, { directed: true, label: o.label, tone: o.tone ?? 'muted' })
+    const l = this.m.links[id]
+    if (kind === 'extends' || kind === 'implements') l.ends = { head: 'triangle' }
+    if (kind === 'has') l.ends = { tail: 'diamond' }
+    if (kind === 'implements' || kind === 'uses') l.dashed = true
+    return id
+  }
+
+  /** An object of a class: a dotted line from the object's card to its class's. */
+  instance(obj: string, cls: string) {
+    const id = `${this.s.id}:of:${obj}>${cls}`
+    this.m.link(id, obj, cls, { directed: false, tone: 'muted' })
+    this.m.links[id].dashed = true
+    return id
+  }
+
+  /** A call travelling from one card to another (a message), with its words and number; `null` removes it. */
+  call(from: string, to: string, label: string | null, tone: Tone = 'active') {
+    const id = `${this.s.id}:call:${from}>${to}`
+    if (label === null) {
+      delete this.m.links[id]
+      return id
+    }
+    if (!this.m.links[id]) this.m.link(id, from, to, { directed: true, tone, label })
+    else Object.assign(this.m.links[id], { tone, label })
+    return id
+  }
+
+  /** A relation link's tone (a change request lighting what it touches). */
+  tone(linkId: string, tone: Tone) {
+    const l = this.m.links[linkId]
+    if (l) l.tone = tone
     return this
   }
 }

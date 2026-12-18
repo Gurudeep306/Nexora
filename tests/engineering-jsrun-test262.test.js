@@ -25,3 +25,16 @@ test('the test262 subset gives identical results plain and instrumented', { time
   assert.equal(failing.length, 19, `the both-fail list changed: ${failing.join(', ')}`);
   assert.ok(failing.every((f) => /\/tco-|\/S11\.13\./.test(f)), `an unexpected test fails: ${failing.join(', ')}`);
 });
+
+// jsrun 1.2.0 (P44): threads mode turns functions into pausable generators, calls into hand-offs and
+// field writes into compute-pause-write. Forced on for every test, it must change no result either.
+test('the test262 subset gives identical results in threads mode', { timeout: 600000 }, async () => {
+  const t = await import(pathToFileURL(path.join(ROOT, 'scripts', 'engineering', 'test262.mjs')).href);
+  const differ = [];
+  for (const f of t.tests()) {
+    const a = await t.runOne(f, { instrument: false });
+    const b = await t.runOne(f, { instrument: true, threads: true });
+    if (a.pass !== b.pass) differ.push(`${path.relative(ROOT, f)}: plain ${a.pass ? 'pass' : a.why}, threads ${b.pass ? 'pass' : b.why}`);
+  }
+  assert.deepEqual(differ, [], 'threads mode never changes a result');
+});

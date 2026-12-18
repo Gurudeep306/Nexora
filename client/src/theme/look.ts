@@ -70,14 +70,6 @@ export const DEFAULT_LOOK: Look = {
   textSize: DEFAULT_TEXT_SIZE,
 }
 
-export function hiveLook(look: Look): Look {
-  return look
-}
-
-export function isHivePath(pathname: string): boolean {
-  return pathname === '/hive' || pathname.startsWith('/hive/')
-}
-
 export const LOOK_TABLES: LookTables = {
   styles: THEMES.map((s) => s.id),
   kits: Object.fromEntries(STYLES.filter((s) => s.kit).map((s) => [s.id, s.kit as string])),
@@ -167,4 +159,90 @@ export function lookAttributes(look: Look, mode: 'dark' | 'light'): Record<strin
     'data-drawings': 'off',
     'data-tab-style': look.tabStyle === 'theme' ? undefined : look.tabStyle,
   }
+}
+
+/* ───────────── Nexora Ink: Look v7 (docs/redesign/01 §4.2, 06 E6, D39) ─────────────
+   Under the ui_ink switch Appearance keeps five things: Light / Dark (the
+   appearance key, unchanged), text size, reading font, reduce motion and
+   underlined links. Everything else of v6 is dropped, never an error. The v6
+   look stays stored and in use for the old look until the flip. */
+
+export interface LookV7 {
+  v: 7
+  /** Small 15px · Default 16px · Large 18px root size (06 E6). */
+  textSize: 'sm' | 'md' | 'lg'
+  /** Book = Newsreader (default), Plain = Inter (D7). */
+  readFont: 'book' | 'plain'
+  reduceMotion: 'system' | 'on'
+  underlineLinks: boolean
+}
+
+export const LOOK_V7_KEY = 'nexora:look-ink'
+export const DEFAULT_LOOK_V7: LookV7 = { v: 7, textSize: 'md', readFont: 'book', reduceMotion: 'system', underlineLinks: false }
+
+/**
+ * Any saved look (v1–v7, or garbage) → a valid v7. Self-contained (no imports,
+ * no outer names), because the first-paint script in index.html runs its source.
+ * v6 and older: textSize small → sm, default → md, large and xl → lg (and the
+ * v1–v2 fontSize names); a sans reading face → plain, a serif or the theme's → book.
+ */
+export function sanitizeLookV7(raw: unknown): LookV7 {
+  const r: Record<string, unknown> = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {}
+  const s = (v: unknown) => (typeof v === 'string' ? v : '')
+  if (r.v === 7) {
+    const t = s(r.textSize)
+    return {
+      v: 7,
+      textSize: t === 'sm' || t === 'lg' ? t : 'md',
+      readFont: s(r.readFont) === 'plain' ? 'plain' : 'book',
+      reduceMotion: s(r.reduceMotion) === 'on' ? 'on' : 'system',
+      underlineLinks: r.underlineLinks === true,
+    }
+  }
+  const size = s(r.textSize) || ({ normal: 'default', comfortable: 'default', large: 'large', huge: 'xl' } as Record<string, string>)[s(r.fontSize)] || ''
+  const SANS = ['atkinson', 'lexend', 'plex', 'geist', 'inter-tight', 'manrope', 'figtree', 'jakarta', 'nunito', 'space-grotesk', 'sora', 'outfit', 'onest', 'hanken', 'instrument-sans', 'schibsted', 'red-hat', 'bricolage']
+  return {
+    v: 7,
+    textSize: size === 'small' ? 'sm' : size === 'large' || size === 'xl' ? 'lg' : 'md',
+    readFont: SANS.indexOf(s(r.readFont)) >= 0 ? 'plain' : 'book',
+    reduceMotion: 'system',
+    underlineLinks: false,
+  }
+}
+
+/** The <html> attributes for a v7 look under Nexora Ink (undefined = remove). */
+export function lookAttributesV7(look: LookV7): Record<string, string | undefined> {
+  return {
+    'data-ink-size': look.textSize === 'md' ? undefined : look.textSize,
+    'data-reading-font': look.readFont === 'plain' ? 'plain' : undefined,
+    'data-reduce-motion': look.reduceMotion === 'on' ? 'on' : undefined,
+    'data-underline-links': look.underlineLinks ? 'on' : undefined,
+  }
+}
+
+/**
+ * The account's `ui_look` value: the v6 look and the appearance, as before,
+ * plus Look v7 as `ink`. Both looks live side by side until the flip
+ * (docs/redesign/06 E6), so a device on the old look and one on Ink never
+ * wipe each other's choices.
+ */
+export function lookAccountValue(look: object, appearance: string, ink: LookV7): string {
+  return JSON.stringify({ ...look, appearance, ink })
+}
+
+/**
+ * The Ink look to apply from the account's saved `ui_look` (already parsed):
+ * its own `ink` field; else this device's v7 (`localRaw`, newer than an
+ * account that never had one); else migrated from the account's v6 look.
+ */
+export function inkLookFromAccount(saved: Record<string, unknown>, localRaw: string | null): LookV7 {
+  if (saved.ink && typeof saved.ink === 'object') return sanitizeLookV7(saved.ink)
+  if (localRaw) {
+    try {
+      return sanitizeLookV7(JSON.parse(localRaw))
+    } catch {
+      /* unreadable: migrate below */
+    }
+  }
+  return sanitizeLookV7(saved)
 }

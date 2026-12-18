@@ -58,6 +58,7 @@ export const pageLoaders = {
   SocialTagPage: () => import('@/pages/social/HashtagPage'),
   SubmissionsPage: () => import('@/pages/SubmissionsPage'),
   BookmarksPage: () => import('@/pages/BookmarksPage'),
+  InboxPage: () => import('@/components/shell/inbox/InboxPage'),
   ProfilePage: () => import('@/pages/ProfilePage'),
   SettingsPage: () => import('@/pages/SettingsPage'),
   WelcomePage: () => import('@/pages/WelcomePage'),
@@ -69,9 +70,11 @@ export const pageLoaders = {
   EngineeringPrototypePage: () => import('@/pages/engineering/prototype/EngineeringPrototypePage'),
   EngineeringGalleryPage: () => import('@/pages/engineering/gallery/EngineeringGalleryPage'),
   EngineeringPreviewPage: () => import('@/pages/engineering/preview/EngineeringPreviewPage'),
+  EngineeringStudioPage: () => import('@/pages/engineering/Studio'),
+  EngineeringDesignPage: () => import('@/pages/engineering/design/DesignStudioPage'),
   EngineeringPage: () => import('@/pages/engineering/EngineeringPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
-  HivePage: () => import('@/hive/HivePage'),
+  KitPage: () => import('@/pages/kit/KitPage'),
 } satisfies Record<string, Loader>
 
 /** First path segment → the chunk(s) that route renders. */
@@ -97,7 +100,6 @@ const BY_SEGMENT: Record<string, Loader[]> = {
   theme: [pageLoaders.ThemeCentrePage],
   auth: [pageLoaders.AuthPage],
   admin: [pageLoaders.AdminPage],
-  hive: [pageLoaders.HivePage],
   engineering: [pageLoaders.EngineeringPage],
 }
 
@@ -133,8 +135,6 @@ export function idlePrefetchCommonRoutes(): void {
       : (cb) => window.setTimeout(cb, 1500)
   const queue = [...COMMON_ROUTES]
   const next = () => {
-    // Hive is staff-only work: the learning pages aren't worth downloading there.
-    if (window.location.pathname.startsWith('/hive')) return
     const to = queue.shift()
     if (!to) return
     prefetchRoute(to)

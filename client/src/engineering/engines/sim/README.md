@@ -28,10 +28,10 @@ design (parts + links) ─► sim.ts: clients start requests ─► links (laten
 
 | Kind | What it does |
 |---|---|
-| `client` | starts requests: Poisson arrivals, a fixed interval, or closed-loop users with think time; timeouts, retries with backoff, DNS first, a share of writes, keys (uniform or Zipf) |
-| `lb` | round robin, least connections (fewest in flight), or by key (key modulo the targets) |
+| `client` | starts requests: Poisson arrivals, a rate that changes over the run (`curve`), a fixed interval, or closed-loop users with think time; timeouts, retries with backoff, DNS first, a share of writes, keys (uniform or Zipf) |
+| `lb` | round robin, least connections (fewest in flight), or by key (key modulo the targets); with `healthCheckUs`, targets down that long are left out |
 | `server` | workers, a queue (with an optional limit: beyond it, requests are refused), service time, then downstream calls in order while the worker waits |
-| `cache` / `cdn` | hits for a key it holds within its TTL; misses go to the origin; least-recently-used eviction at capacity; a write removes the key |
+| `cache` / `cdn` | hits for a key it holds within its TTL; misses go to the origin; least-recently-used eviction at capacity; a write removes the key; a `flush` failure empties it |
 | `dns` | answers after its lookup time; the client keeps the answer for the TTL |
 | `queue` | answers the producer once the message is stored; consumers work through the backlog, optionally passing each message on |
 | `db` | a primary (workers, service time, key versions) or a replica (reads served locally, writes passed to the primary, writes from the primary applied after the replication lag; a read of an older version counts as stale) |
@@ -113,7 +113,11 @@ or `'commit-old-terms'`), so a lesson can show what goes wrong without it.
 
 - A server holds its worker while its downstream calls run (a synchronous
   handler); there is no asynchronous server.
-- Load balancers have no health checks: they keep sending to a killed part.
+- Health checks are a delay, not probes: a balancer with `healthCheckUs`
+  leaves a target out once it has been down that long; one without keeps
+  sending to a killed part. A slow but living server is never taken out.
+- A `curve` load is straight lines between its points; a `flush` empties a
+  cache at once (no gradual eviction).
 - Hashing is key modulo the targets, not consistent hashing.
 - Raft has no membership changes, log compaction or snapshots, and clients
   send commands to the current leader directly.

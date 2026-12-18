@@ -1,6 +1,6 @@
 # P40 — Be the system: the learner plays a part
 
-**Status:** not started. **Branch:** `claude/eng-p40-be-the-system-<timestamp>`.
+**Status:** done. **Branch:** `claude/eng-p40-be-the-system-<timestamp>`.
 **Pull request title:** `Engineering P40: Be the system: the learner plays a part`.
 
 ## Goal
@@ -52,6 +52,28 @@ Where a provider is not built yet, build against a fake that follows `CONTRACTS.
 ## Out of scope
 
 - None.
+
+## Built
+
+- Browser 1.1.0: a played host asks (`role.ask`) and waits for the learner's
+  `respond`, checked by the rules `http-status-range` and `http-field-name`;
+  out-of-turn actions are refused (`role.refuse`). `story.ts` plays a story
+  with `played: true` (no Sandbox), and `SceneDef.play: 'server'` makes a
+  lesson step a role-play.
+- sim 1.1.0: a played balancer or DNS part asks (`sim.ask`) and pauses until
+  `choose`; `auto` hands back to the part's policy.
+- `client/src/engineering/roles/` (README there): the response builder
+  (presets, status, headers, body, what a real server would do differently),
+  `ServerRole`, `SystemRole` (balancer and DNS, with the run's measured
+  report), `DatabaseRole` (two sessions' statements run in the learner's
+  order on NexoraDB, waits and deadlocks shown).
+- The fixture lesson's step `be-1` (Module 2, the refresh warning) plays the
+  server in the lesson player; the gallery's "Be the system" section
+  (`?section=roles`) shows every role.
+- `tests/engineering-roles.test.js`: learner answers drive the Browser model
+  exactly as the Sandbox's do; cookies, redirects and the cache follow the
+  answers; refusals; replays are identical; the balancer by hand equals the
+  policy; DNS TTLs change how often it is asked; the database's waits.
 
 ## Hand-off
 

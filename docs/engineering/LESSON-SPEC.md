@@ -75,6 +75,7 @@ content/engineering/<module>/<lesson>/
   code/<file>.js     the lesson's code (comments in it are message ids, see §5)
   scenes.ts          scripts that drive the views (no prose)
   deeper.ts          run checks of the Go deeper problems, when any is checked by running
+  variants.ts        the check's seeded variants, when a check answer is "variant" (§6 rule 16)
 content/engineering/<module>/lab/
   lab.json           the module's lab: starter files, visible and hidden test ids, limits
   en.md              the task and one line per test (blocks "task" and "test <id>")
@@ -95,6 +96,7 @@ has none, and its schema is `scripts/engineering/lesson.schema.json`).
   "module": "02-http",
   "version": 1,                         // raised when the lesson changes meaningfully
   "verified": "2026-12-20",             // the last date every fact was checked against its source
+  "draft": true,                        // waiting for the owner's approval (§7): staff only, left out of lists and search
   "minutes": 25,                       // honest estimate including Explore
   "labels": ["live"],                  // live | recorded | model
   "engines": { "sandbox": "1.0", "browser": "1.0" },   // engine versions this lesson was verified with (RISKS.md R22)
@@ -168,7 +170,11 @@ export const sendBoth = scene({ views: ['browser', 'wire', 'server'], parts: ['p
 ```
 
 The checker reads these two lists without running the file; everything else
-in a scene belongs to the player (P08).
+in a scene belongs to the player (P08): `actions` (the Browser model's
+steps), `at` (the step a prediction asks about), `host`, `play: 'server'`
+for "Be the system", and `entry`, the code file the scene's app starts
+from (default the first of `code`), so a fixed version of the server is its
+own file and two scenes show two worlds.
 
 ### The language file (`en.md`)
 
@@ -319,9 +325,18 @@ Fails the build when any of these is false:
    3–12 questions, each answer one of its options) whose language files have
    the `placement` block, each question, and each option with its why.
 
+16. Seeded variants (`VALUE.md` V2, `CONTRACTS.md` C6): a check answer of
+   `"variant"` has its function in the lesson's `variants.ts`; 100 seeds
+   each give a solvable variant (every such question has exactly one right
+   option, worked out by the engines, and no two options of a question read
+   the same once the values are in); the same seed gives the same variant;
+   and every `{name}` the check's text uses is a value the variant has. The
+   tests draw 1,000 seeds (`tests/engineering-variants.test.js`).
+
 Rules 1–12 are enforced from P02 on; rules 13 and 14 since P46, which added
 the `deeper` part, the module `lab` and `coverage.json` to the format; rule
-15 since P08, which added the placement check.
+15 since P08, which added the placement check; rule 16 since P33, which
+added seeded variants.
 
 Problems in the shared files (`languages.json`, `rules.json`, the glossary,
 misconceptions, `superseded.json`) and in the interface words (every message
@@ -357,7 +372,12 @@ fails the check rather than passing silently.
    release.
 6. **Owner spot-check**: the owner tries any lesson they choose; their notes
    change this file when they change the bar.
-7. **Publish**, with `verified` set to the day the facts were checked.
+7. **Publish**, with `verified` set to the day the facts were checked. Until
+   then the lesson carries `"draft": true` in `lesson.json`: staff open it at
+   its address (with a "Draft" note) to try it on the site, a phone and the
+   desktop app, while everyone else gets "coming soon", the lesson API
+   answers 404, and the course list, search and the Courses map leave it
+   out. Publishing removes the field.
 
 ## 8. The quality gates (a lesson is published only when all pass)
 

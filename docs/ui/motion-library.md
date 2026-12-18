@@ -6,13 +6,52 @@ every arrow, draws it in the site's solid look (light and dark), and animates
 each change. Nobody positions a box, draws an arrow or times a movement by
 hand, and no page keeps its own drawing code.
 
-- Gallery (dev only): `npm run client:dev`, then `/motion-lab`.
+**Type inside figures (Nexora Ink, D8 as 03 §G1 reads it):** program tokens
+(values, indices, variable and pointer names, addresses) are data from code,
+so they are set in JetBrains Mono; every name or label written for people
+(box titles, captions, edge labels, step sentences, counters) is Inter.
+
+- Gallery: `npm run client:dev`, then `/motion-lab` (on the live site, staff only).
   - `?l=round-robin&step=5&theme=light`: one library lesson, one step, one mode.
   - `?topic=linked-lists&algo=ll-reverse`: a DSA lesson animation in its real player.
   - `?gate=cse-2007-cs-75`: a GATE solution. `?viz=dl/arithmetic-shift`: a notes figure.
     These two read files outside the client folder; screenshot scripts serve them
     to the page at `/lab-gate/<paper>.json` and `/lab-viz/<subject>/<name>.json`.
 - Tests: `tests/nexora-motion*.test.js` (see [Quality](#quality-what-the-tests-check)).
+
+## The Ink figure grammar (behind the `ui_ink` switch)
+
+Nexora Ink (docs/redesign/03 §G, D29, research/12) restyles the library
+itself, so every figure on the site changes at once when the switch is on;
+with it off, the solid look below draws and moves exactly as before.
+
+- **Tokens** (`motion.css`, under `:root[data-ui='ink']`): one ink at five
+  strengths (`--fig-ink` 92%, `--fig-line` 70%, `--fig-quiet` 45%,
+  `--fig-faint` 20%, `--fig-wash` 7% of `--text` on `--bg`), `--fig-accent`
+  (`--link`, one element per frame), `--fig-error`, `--fig-index` for small
+  text (`--text-3`; quiet and faint are never text). Strokes 1.25px (1.5 on
+  touch), 2px emphasis, 1px guides; radius 2 for data cells, 4 for named
+  boxes (`R_CELL`, `R_BOX` in `grammar.ts`). No shadows, rims or glows.
+- **States** (`grammar.ts`): write `current`, `compared`, `visited`, `named`,
+  `done`, `ghost`, `warn`, `error`, `group1`–`group3`; the old tone names
+  stay as aliases. Per frame at most one current, two compared, one named
+  and one error or warn. `tests/nexora-motion-grammar.test.js` holds every
+  run to a ratchet (`tests/fixtures/motion-state-limits.json`): a new run must
+  keep the limits, an old one may only improve. After fixing a lesson, run
+  `node scripts/motion/state-limits.cjs --write-baseline`.
+- **Motion** (`choreo.ts` with `{ ink: true }`, `bezier.ts`): Carbon's
+  curves, no glow or scale; leaving fades in place in 180 ms, entering fades
+  in 240 ms with a 4px rise, values cross-fade in 180 ms; a pointer slide
+  takes 320 ms + 70 ms a cell (at most 600), a swap one 1 s stage, each stage
+  at most 1 s. Paused or off-screen figures cut to the end.
+- **The Figure shell** (`Figure.tsx`, `Scrubber.tsx`, `CodePanel.tsx`,
+  `figure.css`): no card; the drawing on page paper, a hairline, the caption
+  "Fig. n.m", the controls with a tick scrubber (an ARIA slider), and the step
+  sentence underneath. `MotionPlayer` renders it under Ink. The reader will
+  number figures through `FigureNumberContext` (`figureNumber.ts`).
+- **Gallery**: `/motion-lab` under Ink shows the grammar sheet, every
+  structure kind (`gallery.ts` adds the kinds the lessons do not draw) and a
+  contact sheet of every step.
 
 ## The four ways an animation reaches the screen
 
@@ -77,6 +116,9 @@ Add the maker to `LESSONS` in `motion/lessons.ts` and the tests cover it.
 | `m.grid(id, values, { rowHeads?, colHeads? })` | K-map, DP table, matrix | `get`, `set`, `mark`, `corner`, `region`, `arrow` |
 | `m.timeline(id, { lanes? })` | Gantt chart | `bar`, `extend`, `clock` |
 | `m.circuit(id)` | logic circuit, wired pin to pin | `input`, `output`, `gate`, `wire`, `set`, `evaluate` |
+| `m.filemap(id, layers)` | a project's files in layer bands (the engineering Project map) | `file`, `imports`, `hop`, `rest` |
+| `m.system(id)` | machines on a grid, drawn with their insides and state (`parts.tsx`), joined by links | `part`, `load`, `connect`, `flow`, `traffic` (dots moving along a link, denser for a higher rate; still under reduced motion) |
+| `m.classes(id)` | a code design: class cards (kind line, name, fields, a rule, methods; rows wrap, never cut) on a grid of cells (`at: [col, row]`, columns and rows sized for the widest and tallest card over the run), and object cards with live field values | `card`, `row` (light one field or method row), `rest`, `relate` (UML ends: `extends` and `implements` a hollow triangle, `implements` and `uses` dashed, `has` a hollow diamond at the owner), `instance` (an object to its class, dashed), `call` (an arrow between object cards), `tone` |
 
 Shared verbs on `m`: `mark(ids, tone)`, `calm()`, `point(name, blockId, tone)`,
 `unpoint(name)`, `set({ var: value })` (the variables row), `link(...)`.
@@ -153,6 +195,10 @@ in stages):
   only the other is clear. Fixed-position graphs spread just enough that no
   two nodes touch.
 - Grids whose arrows carry labels leave a gap as wide as the widest label.
+- **Names kept clear**: a mark with `clear` (a file map's band name) is an
+  obstacle for every connector (`FrameLayout.clear`, passed to `routeWires`);
+  curved links pay for crossing one, and the rest check fails if a line still
+  runs over it.
 - Hit tests are exact (Liang–Barsky clipping, `segmentHits`), not sampled.
 
 ## Adding a new subject (ML, DL, anything)
@@ -260,4 +306,14 @@ light, dark and at 360 px.
   `NULL` is written out.
 - **Text** is measured and fitted: it shrinks to 12px, then trims with an
   ellipsis and a tooltip; in wrap mode it breaks into whole lines instead.
+- **Cards** (shape `card`, the `classes` kind): a class card has its kind
+  line (`«interface»`, `object`), its name, then its fields and methods under
+  a thin rule, in mono; a row lit by `row(…, { tone })` gets a quiet fill in
+  its tone. A card's width is its widest line within 132–300 px, rounded up so
+  the widest line never wraps by a fraction.
+- **UML ends** (`Link.ends`): a hollow triangle at the head for extends and
+  implements, a hollow diamond at the tail for has; filled with the stage, so
+  the line never shows through.
+- `MotionStage minWidth`: a wide picture on a phone is drawn at least this
+  wide, so its text stays readable, and scrolls inside its own box.
 - **Reduced motion** makes every change instant.

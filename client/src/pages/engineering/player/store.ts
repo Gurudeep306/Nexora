@@ -15,15 +15,31 @@
 import { api, ApiError } from '@/lib/api'
 import type { AiCheckAnswer, CheckAnswer, LessonProgress, PlacementAnswer, ProgressAnswer } from '@/engineering/contracts'
 import { aiCheckValid, answersSome, EMPTY, grade, gradePlacement, MAX_DRILL_CHARS, missingParts, predictionValid, type Lesson, type Placement } from '@/engineering/lesson/rules'
+import { checkSeed, type Values } from '@/engineering/variants/variants'
 
 export type CompleteAnswer = { ok: true } | { ok: false; missing: string[] }
+
+/** The check's seeded variant a store gives (VALUE.md V2): the try number and its seed; the server also sends the values. */
+export interface VariantRef {
+  n: number
+  seed: string
+  values?: Values
+}
+/** The variant a check was answered in; `answers` are its right options (the page works them out in the device mode). */
+export interface AnsweredVariant {
+  n: number
+  seed: string
+  answers?: Record<string, string>
+}
 
 export interface ProgressStore {
   /** 'server' or 'device' (where the answers are kept) */
   where: 'server' | 'device'
   progress(): Promise<ProgressAnswer>
   predict(lesson: Lesson, step: string, option: string | number): Promise<void>
-  check(lesson: Lesson, answers: Record<string, string>): Promise<CheckAnswer>
+  /** the check's current variant: each try gets a new one */
+  variant(lesson: Lesson): Promise<VariantRef>
+  check(lesson: Lesson, answers: Record<string, string>, variant?: AnsweredVariant): Promise<CheckAnswer>
   aiCheck(lesson: Lesson, step: string, answer: string): Promise<AiCheckAnswer>
   drill(lesson: Lesson, drill: string, answer: string): Promise<void>
   complete(lesson: Lesson): Promise<CompleteAnswer>
@@ -41,7 +57,8 @@ export function serverStore(): ProgressStore {
     where: 'server',
     progress: () => api.get<ProgressAnswer>(`${A}/progress`),
     predict: async (lesson, step, option) => void (await api.post(`${A}/lessons/${lesson.id}/predictions`, { step, option })),
-    check: (lesson, answers) => api.post<CheckAnswer>(`${A}/lessons/${lesson.id}/check`, { answers }),
+    variant: (lesson) => api.get<VariantRef>(`${A}/lessons/${lesson.id}/variant`),
+    check: (lesson, answers, variant) => api.post<CheckAnswer>(`${A}/lessons/${lesson.id}/check`, variant ? { answers, variant: variant.n } : { answers }),
     aiCheck: (lesson, step, answer) => api.post<AiCheckAnswer>(`${A}/lessons/${lesson.id}/ai-check`, { step, answer }),
     drill: async (lesson, drill, answer) => void (await api.post(`${A}/lessons/${lesson.id}/drill`, { drill, answer })),
     async complete(lesson) {
@@ -63,7 +80,9 @@ export function serverStore(): ProgressStore {
 /** What the device mode keeps: the same facts as the server's tables. */
 interface DeviceData {
   v: 1
-  lessons: Record<string, LessonProgress & { checks: { answers: Record<string, string>; score: number; at: number }[]; drillAnswers: { drill: string; answer: string; at: number }[]; predictionAnswers: Record<string, string>; aiAnswers: Record<string, string> }>
+  /** this device's own id in its check seeds (made on the first check of a lesson with variants) */
+  device?: string
+  lessons: Record<string, LessonProgress & { checks: { answers: Record<string, string>; score: number; at: number; seed?: string }[]; drillAnswers: { drill: string; answer: string; at: number }[]; predictionAnswers: Record<string, string>; aiAnswers: Record<string, string> }>
   placement: Record<string, { tries: { answers: Record<string, string>; score: number; passed: boolean; at: number }[] }>
 }
 
@@ -75,6 +94,12 @@ export interface KeyValue {
 }
 
 const fresh = (): DeviceData => ({ v: 1, lessons: {}, placement: {} })
+/** A random id for this device's check seeds: letters and digits only (CONTRACTS.md C7 takes [A-Za-z0-9_-]). */
+const deviceId = (): string => {
+  const bytes = new Uint8Array(8)
+  globalThis.crypto.getRandomValues(bytes)
+  return `d${[...bytes].map((b) => b.toString(16).padStart(2, '0')).join('')}`
+}
 const bad = () => new ApiError(400, 'eng.ui.player.bad-answer')
 
 /**
@@ -129,13 +154,22 @@ export function deviceStore(storage: KeyValue | null, key = 'eng.progress', now:
       }
       write(d)
     },
-    async check(lesson, answers) {
+    async variant(lesson) {
+      const d = read()
+      if (!d.device) {
+        d.device = deviceId()
+        write(d)
+      }
+      const n = d.lessons[lesson.id]?.checks.length ?? 0
+      return { n, seed: checkSeed(lesson.id, lesson.version, d.device, n) }
+    },
+    async check(lesson, answers, variant) {
       if (!lesson.check.length || !answersSome(lesson.check, answers)) throw bad()
-      const g = grade(lesson.check, answers)
+      const g = grade(lesson.check, answers, variant?.answers)
       const d = read()
       const l = lessonOf(d, lesson)
       const score = g.correct / g.total
-      l.checks.push({ answers: { ...answers }, score, at: now() })
+      l.checks.push({ answers: { ...answers }, score, at: now(), ...(variant ? { seed: variant.seed } : {}) })
       l.check = Math.max(l.check ?? 0, score)
       write(d)
       return { correct: g.correct, reasons: g.reasons }

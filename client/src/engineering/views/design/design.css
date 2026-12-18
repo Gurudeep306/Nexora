@@ -1,0 +1,192 @@
+/*
+  The code design view and the sequence view (P44): the picture and the
+  side panel side by side on wide screens, one column on phones; solid
+  boxes, the site's tokens, 44 px targets, the accent only for the current
+  item, the warning colour (with a word) for a design check.
+*/
+.cd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+.cd-main,
+.cd-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .cd[data-layout='wide'] .cd-main {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    align-items: start;
+  }
+  .cd[data-layout='wide'] .cd-foot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.cd-side {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.cd-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cd-modes .ev-btn[aria-pressed='true'] {
+  background-color: color-mix(in oklch, var(--color-accent-brand) 16%, var(--color-bg-surface));
+  color: var(--color-text-primary);
+}
+.cd-stage {
+  padding-top: 8px;
+  min-width: 0;
+}
+/* the diagram keeps its size and scrolls in its own box (never the page) */
+.cd-scroll {
+  max-height: min(70vh, 720px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+}
+.cd-scroll:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+.cd-title {
+  margin: 6px 4px 0;
+}
+.cd-card,
+.cd-panel {
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--ui-solid);
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.cd-panel-h {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.cd-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.cd-mono {
+  font-family: var(--font-mono);
+}
+.cd-quiet {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.cd-facts {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.cd-facts dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
+}
+.cd-facts dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+.cd-rows {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 13.5px;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+ul.cd-rows {
+  list-style: none;
+  padding-left: 0;
+}
+.cd-rows li[aria-current='true'] {
+  font-weight: 600;
+}
+.cd-list {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cd-item,
+.cd-finding,
+.cd-line {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-align: start;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  align-content: center;
+}
+.cd-line {
+  min-height: 36px;
+  padding: 4px 6px;
+  font-size: 13.5px;
+}
+.cd-item:hover,
+.cd-finding:hover,
+.cd-line:hover {
+  background-color: color-mix(in oklch, var(--color-text-primary) 6%, transparent);
+}
+.cd-item[aria-pressed='true'] {
+  background-color: color-mix(in oklch, var(--color-accent-brand) 14%, transparent);
+}
+.cd-finding[aria-pressed='true'] {
+  background-color: color-mix(in oklch, var(--color-state-warning) 16%, transparent);
+}
+.cd-item:focus-visible,
+.cd-finding:focus-visible,
+.cd-line:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 1px;
+}
+.cd-severity {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.cd-finding[data-severity='risk'] .cd-severity {
+  color: var(--color-state-error);
+}
+.cd-finding-title {
+  font-weight: 600;
+}
+.cd-finding-body {
+  display: grid;
+  gap: 6px;
+  padding: 4px 10px 10px;
+  font-size: 13.5px;
+  color: var(--color-text-primary);
+}
+.cd-finding-body p {
+  margin: 0;
+}
+.cd-lanes {
+  margin: 0;
+}

@@ -3,11 +3,35 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
-import { LOOK_TABLES, sanitizeLookWith } from './src/theme/look.ts'
+import { LOOK_TABLES, sanitizeLookV7, sanitizeLookWith } from './src/theme/look.ts'
 import { PALETTES } from './src/theme/palettes.ts'
 import { oklchToHex } from './src/theme/color.ts'
 import { buildThemeCss } from './src/theme/themeCss.ts'
+import { INK } from './src/theme/ink.ts'
 import { pagesHeaders, pagesRedirects } from './pages-files.ts'
+import { execFileSync } from 'node:child_process'
+
+/** This build's id (the commit, else the time): open tabs compare it with /version.json (02-shell.md §17). */
+const BUILD_ID = (() => {
+  const sha = process.env.GITHUB_SHA
+  if (sha) return sha.slice(0, 12)
+  try {
+    return execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+  } catch {
+    return `t${Date.now().toString(36)}`
+  }
+})()
+
+/** dist/version.json: the build an open tab should be on (served with no-store). */
+function versionFile(): Plugin {
+  return {
+    name: 'nexora-version-file',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: BUILD_ID }) + '\n' })
+    },
+  }
+}
 
 const THEME_CSS = 'virtual:nexora-theme.css'
 const RESOLVED_THEME_CSS = '\0' + THEME_CSS
@@ -34,7 +58,9 @@ function themeLayer(): Plugin {
       html
         .replace('/*__LOOK_TABLES__*/{}', JSON.stringify(LOOK_TABLES))
         .replace('/*__PALETTE_MODES__*/{}', JSON.stringify(modes))
-        .replace('/*__SANITIZE_LOOK__*/null', `(${sanitizeLookWith.toString()})`),
+        .replace('/*__SANITIZE_LOOK__*/null', `(${sanitizeLookWith.toString()})`)
+        .replace('/*__SANITIZE_LOOK_V7__*/null', `(${sanitizeLookV7.toString()})`)
+        .replace('/*__INK_BG__*/{}', JSON.stringify({ dark: INK.dark.bg, light: INK.light.bg })),
   }
 }
 
@@ -55,7 +81,8 @@ function pagesFiles(apiUrl: string | undefined): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), themeLayer(), pagesFiles(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL)],
+  plugins: [react(), tailwindcss(), themeLayer(), pagesFiles(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL), versionFile()],
+  define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
   resolve: {
     alias: [
       { find: '@', replacement: path.resolve(__dirname, './src') },

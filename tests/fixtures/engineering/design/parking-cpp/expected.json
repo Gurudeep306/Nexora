@@ -1,0 +1,136 @@
+{
+  "classes": {
+    "ParkingLot": {
+      "kind": "class",
+      "file": "src/lot.h",
+      "line": 8,
+      "fields": [
+        "-pricing_: PricingPolicy",
+        "-slots_*: std::vector<Slot>",
+        "-open_*: std::map<std::string, Ticket>"
+      ],
+      "methods": [
+        "+ParkingLot",
+        "+park",
+        "+leave"
+      ]
+    },
+    "HourlyPricing": {
+      "kind": "class",
+      "file": "src/pricing.h",
+      "line": 10,
+      "bases": [
+        "PricingPolicy"
+      ],
+      "fields": [
+        "-rate_: int"
+      ],
+      "methods": [
+        "+HourlyPricing",
+        "+price"
+      ]
+    },
+    "PricingPolicy": {
+      "kind": "interface",
+      "file": "src/pricing.h",
+      "line": 4,
+      "fields": [],
+      "methods": [
+        "+~PricingPolicy",
+        "+abstract price"
+      ]
+    },
+    "Slot": {
+      "kind": "struct",
+      "file": "src/slot.h",
+      "line": 4,
+      "fields": [
+        "+id: int",
+        "+size: Size",
+        "+holds: Vehicle"
+      ],
+      "methods": [
+        "+fits"
+      ]
+    },
+    "Ticket": {
+      "kind": "struct",
+      "file": "src/slot.h",
+      "line": 12,
+      "fields": [
+        "+plate: std::string",
+        "+slot: Slot",
+        "+start: int"
+      ],
+      "methods": []
+    },
+    "Car": {
+      "kind": "class",
+      "file": "src/vehicle.h",
+      "line": 13,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [
+        "-plate_: std::string"
+      ],
+      "methods": [
+        "+Car",
+        "+plate",
+        "+size"
+      ]
+    },
+    "Size": {
+      "kind": "enum",
+      "file": "src/vehicle.h",
+      "line": 4,
+      "fields": [],
+      "methods": []
+    },
+    "Truck": {
+      "kind": "class",
+      "file": "src/vehicle.h",
+      "line": 23,
+      "bases": [
+        "Vehicle"
+      ],
+      "fields": [
+        "-plate_: std::string"
+      ],
+      "methods": [
+        "+Truck",
+        "+plate",
+        "+size"
+      ]
+    },
+    "Vehicle": {
+      "kind": "interface",
+      "file": "src/vehicle.h",
+      "line": 6,
+      "fields": [],
+      "methods": [
+        "+~Vehicle",
+        "+abstract plate",
+        "+abstract size"
+      ]
+    }
+  },
+  "relations": [
+    "ParkingLot has PricingPolicy via pricing_ @15",
+    "ParkingLot has* Slot via slots_ @16",
+    "ParkingLot has* Ticket via open_ @17",
+    "ParkingLot uses Size via ParkingLot @4",
+    "ParkingLot uses Vehicle via park @11",
+    "HourlyPricing implements PricingPolicy @10",
+    "HourlyPricing uses Vehicle via price @13",
+    "PricingPolicy uses Vehicle via price @7",
+    "Slot has Size via size @6",
+    "Slot has Vehicle via holds @7",
+    "Ticket has Slot via slot @14",
+    "Car implements Vehicle @13",
+    "Car uses Size via size @17",
+    "Truck implements Vehicle @23",
+    "Truck uses Size via size @27",
+    "Vehicle uses Size via size @10"
+  ]
+}

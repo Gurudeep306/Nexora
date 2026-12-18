@@ -44,6 +44,15 @@ function offTopic(text) {
   return OFF_TOPIC.test(text) && !STUDY_WORDS.test(text);
 }
 
+/**
+ * The hint strip's next rung once the question has been tried (answered, or
+ * the problem solved): one step up, and the verified solution (6) is open.
+ */
+function hintStepAfterAttempt(hintsGiven, wantsSolution = false) {
+  if (wantsSolution) return 6;
+  return Math.max(1, Math.min(6, (Number(hintsGiven) || 0) + 1));
+}
+
 /** Where on the hint ladder (GURU_SPEC §4) the next reply should stand. */
 function ladderStep({ attempted, hintsGiven, wantsSolution }) {
   if (attempted && wantsSolution) return 6;
@@ -58,6 +67,10 @@ const LADDER_TEXT = {
   5: "PSEUDOCODE-LEVEL help: the structure of the solution in words, still without the final answer.",
   6: "the VERIFIED SOLUTION, explained step by step in plain speech, ending with the answer.",
 };
+
+/** The rung names (docs/voice/GURU_SPEC.md §4), shown above each hint in the strip. */
+const RUNG_TITLES = { 1: "Nudge", 2: "Question", 3: "Idea", 4: "Outline", 5: "Pseudocode", 6: "Verified solution" };
+const rungTitle = (step) => RUNG_TITLES[step] || null;
 
 const wantsSolutionRe = /\b(solution|answer batao|answer bata|show (me )?the (answer|solution)|solution dikhao|answer kya hai|final answer|explain the solution)\b/i;
 const stuckRe = /\b(stuck|hint|help|samajh nahi|nahi samjha|confused|kaise karu|how (do|to) (i )?start|next hint|aur hint)\b/i;
@@ -266,11 +279,13 @@ Rules you never break:
 - Encourage after mistakes, briefly. No flattery.`;
 
 /** The messages for one Guru turn. Pure. `talk`: a spoken conversation with the virtual teacher. */
-function buildMessages({ pageText, verified, step, examActive, lang, text, unsolved, persona = null, talk = false, history = [], memory = "" }) {
+function buildMessages({ pageText, verified, step, examActive, lang, text, unsolved, persona = null, talk = false, history = [], memory = "", hintMode = false }) {
   const turn = examActive
     ? "A timed exam is running: do not give hints or answers about the exam questions. Say you'll review it together after the test."
     : unsolved
       ? `The student has NOT solved this yet. Give ${LADDER_TEXT[Math.min(step, 5)]}`
+      : hintMode && step >= 1 && step <= 5
+        ? `The student has tried it and asked for the next hint. Give ${LADDER_TEXT[step]}`
       : step >= 6
         ? `The student has attempted it. Give ${LADDER_TEXT[6]}`
         : "Answer the doubt directly and briefly, using the verified material.";
@@ -332,7 +347,7 @@ function firstSentences(s, n = 3) {
  * { kind: "say", say, step, source } for a reply that needs no model, or
  * { kind: "ask", messages, step, unsolved, … } for one that does.
  */
-async function planGuru({ user, page = {}, text, hintsGiven = 0, lang = "en-IN", teacher = "", teacherName = "", talk = false, history = [], memory = "" }) {
+async function planGuru({ user, page = {}, text, hintsGiven = 0, lang = "en-IN", teacher = "", teacherName = "", talk = false, history = [], memory = "", hintMode = false }) {
   const persona = personaFor(teacher, teacherName);
   const username = user?.username || "";
   const question = String(text || "").trim().slice(0, 1200);
@@ -367,9 +382,15 @@ async function planGuru({ user, page = {}, text, hintsGiven = 0, lang = "en-IN",
   const hasTask = !!(p.gateQuestionId || p.problemId);
   const unsolved = hasTask && !answered;
   const wantsSolution = wantsSolutionRe.test(question);
-  const step = unsolved ? ladderStep({ attempted: false, hintsGiven: stuckRe.test(question) || wantsSolution ? hintsGiven : Math.max(0, hintsGiven - 1), wantsSolution }) : wantsSolution ? 6 : 0;
+  const step = unsolved
+    ? ladderStep({ attempted: false, hintsGiven: stuckRe.test(question) || wantsSolution || hintMode ? hintsGiven : Math.max(0, hintsGiven - 1), wantsSolution })
+    : hintMode && hasTask
+      ? hintStepAfterAttempt(hintsGiven, wantsSolution)
+      : wantsSolution
+        ? 6
+        : 0;
 
-  const messages = buildMessages({ pageText: ctx.text, verified, step, examActive: false, lang, text: question, unsolved, persona, talk, history, memory });
+  const messages = buildMessages({ pageText: ctx.text, verified, step, examActive: false, lang, text: question, unsolved, persona, talk, history, memory, hintMode });
   return { kind: "ask", messages, step, unsolved, answerKey, options, verified, hasTask, hinglish, persona, username };
 }
 
@@ -432,4 +453,4 @@ async function askGuru(args) {
   return { say: `${base} ${hasTask ? (hinglish ? "Tab tak question ko chhote examples pe try karo." : "तब तक छोटे उदाहरणों पर कोशिश करो।") : ""}`.trim(), step, source: "none" };
 }
 
-module.exports = { answerForm, askGuru, planGuru, localAllowed, leaks, ladderStep, buildMessages, freeTargets, offTopic, spoken, chain, personaFor, cleanHistory, FREE_KINDS };
+module.exports = { answerForm, askGuru, planGuru, localAllowed, leaks, ladderStep, hintStepAfterAttempt, rungTitle, RUNG_TITLES, buildMessages, freeTargets, offTopic, spoken, chain, personaFor, cleanHistory, FREE_KINDS };

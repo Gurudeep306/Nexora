@@ -1,0 +1,13 @@
+{
+  "module": "02-http",
+  "version": 1,
+  "pass": 0.8,
+  "questions": [
+    { "id": "q1", "options": ["a", "b", "c", "d"], "answer": "b" },
+    { "id": "q2", "options": ["a", "b", "c", "d"], "answer": "c" },
+    { "id": "q3", "options": ["a", "b", "c", "d"], "answer": "a" },
+    { "id": "q4", "options": ["a", "b", "c", "d"], "answer": "d" },
+    { "id": "q5", "options": ["a", "b", "c", "d"], "answer": "b" },
+    { "id": "q6", "options": ["a", "b", "c", "d"], "answer": "c" }
+  ]
+}

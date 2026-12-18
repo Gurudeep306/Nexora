@@ -1,0 +1,17 @@
+{
+  "about": "Hand-checked answers for the Python project (P11): absolute and relative imports, `from . import module`, an aliased name, packages (__init__.py is the module named after its folder), a class method called on an imported class, and a private helper. The view function is registered with add_url_rule, not called.",
+  "files": {
+    "wsgi.py": { "layer": "routes", "imports": [["app", "app/__init__.py", "create_app"]], "exports": ["application"], "functions": [], "calls": [["(top)", "create_app", "app/__init__.py:create_app"]] },
+    "app/__init__.py": { "layer": "routes", "imports": [["flask", null, "Flask"], [".views", "app/views/__init__.py", "register"]], "exports": ["create_app"], "functions": ["create_app"], "calls": [["create_app", "register", "app/views/__init__.py:register"]] },
+    "app/views/__init__.py": { "layer": "routes", "imports": [[".", "app/views/orders.py", "*"]], "exports": ["register"], "functions": ["register"], "calls": [] },
+    "app/views/orders.py": { "layer": "routes", "imports": [["flask", null, "jsonify"], ["..services.orders", "app/services/orders.py", "find_order"], ["..services", "app/services/pricing.py", "*"]], "exports": ["show"], "functions": ["show"], "calls": [["show", "find", "app/services/orders.py:find_order"], ["show", "pricing.total", "app/services/pricing.py:total"]] },
+    "app/services/__init__.py": { "layer": "services", "imports": [], "exports": [], "functions": [], "calls": [] },
+    "app/services/orders.py": { "layer": "services", "imports": [["app.models.order", "app/models/order.py", "Order"]], "exports": ["find_order"], "functions": ["find_order"], "calls": [["find_order", "Order.get", "app/models/order.py:Order.get"]] },
+    "app/services/pricing.py": { "layer": "services", "imports": [], "exports": ["TAX", "total"], "functions": ["total", "_with_tax"], "calls": [["total", "_with_tax", "app/services/pricing.py:_with_tax"]] },
+    "app/models/__init__.py": { "layer": "data", "imports": [], "exports": [], "functions": [], "calls": [] },
+    "app/models/order.py": { "layer": "data", "imports": [], "exports": ["Order"], "functions": ["Order.__init__", "Order.get"], "calls": [] }
+  },
+  "impact": {
+    "app/models/order.py": { "direct": ["app/services/orders.py"], "indirect": [["app/views/orders.py", "app/services/orders.py", 2], ["app/views/__init__.py", "app/views/orders.py", 3], ["app/__init__.py", "app/views/__init__.py", 4], ["wsgi.py", "app/__init__.py", 5]] }
+  }
+}

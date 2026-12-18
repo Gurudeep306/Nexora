@@ -29,8 +29,10 @@ export function RotatingText({
   // A hint only: the field carries its own label, so this stays out of the accessibility tree.
   if (items.length === 1 || still) return <span className={cn('block truncate', className)} aria-hidden="true">{items[0]}</span>
 
+  // contain: each swap lays out and paints only this one line, not the page
+  // around it (the lesson rig measured a whole-page layout every 2.6 s, P10).
   return (
-    <span className={cn('relative block h-[1.25em] w-full overflow-hidden', className)} aria-hidden="true">
+    <span className={cn('relative block h-[1.25em] w-full overflow-hidden [contain:content]', className)} aria-hidden="true">
       <AnimatePresence initial={false}>
         <motion.span
           key={items[i]}

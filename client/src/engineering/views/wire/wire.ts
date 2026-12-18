@@ -19,7 +19,7 @@ const reasonOf = (status: number, reason?: string) => statusText(status, reason)
 import { inStep, stepLines, type StepRange } from '../run.ts'
 
 /** The kinds the Wire draws (and lists for screen readers). */
-export const WIRE_KINDS: ReadonlySet<string> = new Set(['http.send', 'http.receive', 'cache.hit', 'cors.block', 'http.request', 'http.response', 'redirect.follow', 'fetch.start'])
+export const WIRE_KINDS: ReadonlySet<string> = new Set(['http.send', 'http.receive', 'http.lost', 'cache.hit', 'cors.block', 'http.request', 'http.response', 'redirect.follow', 'fetch.start'])
 
 interface Msg {
   /** the event this message is drawn for */
@@ -74,6 +74,9 @@ export function wireMessages(events: readonly EngineEvent[], t: Translator): { a
           request: false,
           blocked,
         })
+      } else if (e.kind === 'http.lost') {
+        // The site answered, but the answer never reached the browser: drawn cut, in the error colour.
+        msgs.push({ seq: e.seq, from: site(String(d.url)), to: BROWSER, text: t('eng.ui.wire.lost', { status: String(d.status) }), rest: 'error', request: false, blocked: true })
       } else if (e.kind === 'cache.hit') {
         msgs.push({ seq: e.seq, from: CACHE, to: BROWSER, text: t('eng.ui.wire.from-cache'), rest: 'done', request: false })
       }

@@ -4,13 +4,13 @@
   provider). Each device that turns alerts on stores a subscription here.
 
   The VAPID key pair is made once and kept in site_settings, the private key
-  sealed (src/hive/vault.js), so nothing has to be configured. An alert is
+  sealed (src/vault.js), so nothing has to be configured. An alert is
   sent only to someone with no open tab (their tab shows its own alert), and
   never with the message's code or attachments: the name and a short line.
 */
 const webpush = require("web-push");
 const { all, get, run } = require("./db");
-const { seal, open } = require("./hive/vault");
+const { seal, open } = require("./vault");
 
 const KEY = "push_vapid";
 let ready = null; // Promise<{ publicKey }>
@@ -79,9 +79,11 @@ async function unsubscribe(username, endpoint) {
 }
 
 /** Send one alert to every device of a user. Dead subscriptions are removed. */
-async function sendTo(username, payload, { evenIfOnline = false } = {}) {
+async function sendTo(username, payload, { evenIfOnline = false, type = null, from = null } = {}) {
   if (!username) return 0;
   if (!evenIfOnline && online().includes(username)) return 0;
+  // The member's choices: this kind of alert, and quiet hours (src/notify-prefs.js).
+  if (type && !(await require("./notify-prefs").shouldPush(username, type, { from }))) return 0;
   await init();
   const subs = await all("SELECT endpoint, keys FROM push_subscriptions WHERE username=?", [username]);
   let sent = 0;
@@ -101,13 +103,13 @@ async function sendTo(username, payload, { evenIfOnline = false } = {}) {
 function notifyMessage(username, { from, body, url, tag }) {
   const name = from?.name || from?.username || "Someone";
   const text = String(body || "").replace(/```[\s\S]*?```/g, "[code]").replace(/\s+/g, " ").trim().slice(0, 140) || "New message";
-  return sendTo(username, { title: name, body: text, url: url || "/social?tab=messages", tag: tag || `chat-${from?.username || ""}`, icon: "/apple-touch-icon.png" });
+  return sendTo(username, { title: name, body: text, url: url || "/social?tab=messages", tag: tag || `chat-${from?.username || ""}`, icon: "/apple-touch-icon.png" }, { type: "message", from: from?.username || null });
 }
 
 /** An incoming call: rings even when no tab is open. */
 function notifyCall(username, { from, title, code, mode }) {
   const name = from?.name || from?.username || "Someone";
-  return sendTo(username, { title: `${name} is calling`, body: `${mode === "voice" ? "Voice" : "Video"} call · ${title || "Live"}`, url: `/live/${code}?answer=1`, tag: `call-${code}`, urgency: "high", call: true, icon: "/apple-touch-icon.png" });
+  return sendTo(username, { title: `${name} is calling`, body: `${mode === "voice" ? "Voice" : "Video"} call · ${title || "Live"}`, url: `/live/${code}?answer=1`, tag: `call-${code}`, urgency: "high", call: true, icon: "/apple-touch-icon.png" }, { type: "call", from: from?.username || null });
 }
 
 /** Routes: the public key, and saving or removing this device's subscription. */

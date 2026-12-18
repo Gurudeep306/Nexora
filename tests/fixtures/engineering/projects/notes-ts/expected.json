@@ -1,0 +1,19 @@
+{
+  "about": "Hand-checked answers for the TypeScript and TSX project (P11): extension-less imports, an index file, a `.js` import naming a `.ts` file, type-only imports, re-exports (named, renamed and `export *`), a default class, methods called through `this` and through an object made with `new`, and a dynamic import. calls lists only calls joined to a project function.",
+  "files": {
+    "src/main.tsx": { "layer": "pages", "imports": [["./pages/NotesPage", "src/pages/NotesPage.tsx", "NotesPage"], ["./api", "src/api/index.ts", "start"]], "exports": ["default"], "functions": ["main", "render"], "calls": [["main", "start", "src/api/index.ts:start"], ["main", "render", "src/main.tsx:render"], ["main", "NotesPage", "src/pages/NotesPage.tsx:NotesPage"]] },
+    "src/pages/NotesPage.tsx": { "layer": "pages", "imports": [["../shared/types", "src/shared/types.ts", "Note"], ["../services", "src/services/index.ts", "listNotes"], ["../shared/format.js", "src/shared/format.ts", "*"]], "exports": ["NotesPage"], "functions": ["NotesPage", "row"], "calls": [["NotesPage", "listNotes", "src/services/notes.ts:listNotes"], ["NotesPage", "fmt.title", "src/shared/format.ts:title"], ["NotesPage", "row", "src/pages/NotesPage.tsx:row"], ["row", "fmt.short", "src/shared/format.ts:short"]] },
+    "src/api/index.ts": { "layer": "routes", "imports": [["../services/notes", "src/services/notes.ts", "addNote"], ["./admin", "src/api/admin.ts"]], "exports": ["start"], "functions": ["start"], "calls": [["start", "addNote", "src/services/notes.ts:addNote"]] },
+    "src/api/admin.ts": { "layer": "routes", "imports": [], "exports": ["audit"], "functions": ["audit"], "calls": [] },
+    "src/services/index.ts": { "layer": "services", "imports": [["./notes", "src/services/notes.ts", "listNotes", "addNote"], ["./search", "src/services/search.ts", "*"]], "exports": ["listNotes", "add", "*"], "functions": [], "calls": [] },
+    "src/services/notes.ts": { "layer": "services", "imports": [["../db/store", "src/db/store.ts", "default"], ["../shared/types", "src/shared/types.ts", "Note"]], "exports": ["listNotes", "addNote"], "functions": ["listNotes", "addNote"], "calls": [["listNotes", "store.all", "src/db/store.ts:NoteStore.all"], ["addNote", "store.put", "src/db/store.ts:NoteStore.put"], ["addNote", "store.next", "src/db/store.ts:NoteStore.next"]] },
+    "src/services/search.ts": { "layer": "services", "imports": [["./notes", "src/services/notes.ts", "listNotes"]], "exports": ["search"], "functions": ["search"], "calls": [["search", "listNotes", "src/services/notes.ts:listNotes"]] },
+    "src/db/store.ts": { "layer": "data", "imports": [["../shared/types", "src/shared/types.ts", "Note"]], "exports": ["default"], "functions": ["NoteStore.all", "NoteStore.put", "NoteStore.next", "NoteStore.count"], "calls": [["NoteStore.next", "this.count", "src/db/store.ts:NoteStore.count"]] },
+    "src/shared/types.ts": { "layer": "shared", "imports": [], "exports": ["Note"], "functions": [], "calls": [] },
+    "src/shared/format.ts": { "layer": "shared", "imports": [], "exports": ["title", "short"], "functions": ["title", "short"], "calls": [] }
+  },
+  "impact": {
+    "src/db/store.ts": { "direct": ["src/services/notes.ts"], "indirect": [["src/api/index.ts", "src/services/notes.ts", 2], ["src/services/index.ts", "src/services/notes.ts", 2], ["src/services/search.ts", "src/services/notes.ts", 2], ["src/main.tsx", "src/api/index.ts", 3], ["src/pages/NotesPage.tsx", "src/services/index.ts", 3]] },
+    "src/shared/format.ts": { "direct": ["src/pages/NotesPage.tsx"], "indirect": [["src/main.tsx", "src/pages/NotesPage.tsx", 2]] }
+  }
+}

@@ -1,0 +1,162 @@
+# Nexora Engineering's weekly health check (phase P10; LESSON-SPEC.md §8;
+# RISKS.md R14, R22). Browsers, engines and the sources lessons cite change
+# under us even when our code does not, so once a week every check runs on
+# main: the plan, every lesson against its sources (fetched fresh), the same
+# bytes in every browser, jsrun in every browser, the Browser model against
+# real browsers, the app preview frame, key events, every lesson played in a
+# browser with its pictures and smoothness, and the broken lesson failing.
+#
+# The result goes to the staff page (Lesson studio → Health) when the
+# ENG_HEALTH_TOKEN secret is set (the same value as the server's
+# ENG_HEALTH_TOKEN), and a failure opens an issue (or comments on the open one).
+name: Engineering health
+
+on:
+  schedule:
+    - cron: "17 21 * * 0" # Sunday 21:17 UTC (Monday 02:47 in India)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: engineering-health
+  cancel-in-progress: false
+
+env:
+  PUPPETEER_SKIP_DOWNLOAD: "1"
+  DISABLE_SCRAPER: "1"
+  DISABLE_PUPPETEER: "1"
+  PLAYWRIGHT_MODULE: ${{ github.workspace }}/.pw/node_modules/playwright
+
+jobs:
+  health:
+    name: Engineering health
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --prefix client --no-audit --no-fund
+      - run: npm install --prefix .pw --no-audit --no-fund playwright@1.65.1
+      - run: npm run build --prefix client
+
+      - id: plan
+        continue-on-error: true
+        run: node scripts/engineering/check-plan.mjs
+      - id: content
+        continue-on-error: true
+        run: node scripts/engineering/check.mjs
+      - id: determinism
+        continue-on-error: true
+        run: node scripts/engineering/determinism.mjs --require-all
+      - id: jsrun
+        continue-on-error: true
+        run: node scripts/engineering/jsrun-browser.mjs --require-all
+      - id: differential
+        continue-on-error: true
+        run: node scripts/engineering/differential/run.mjs --require-all
+      - id: preview
+        continue-on-error: true
+        run: node scripts/engineering/preview-browser.mjs --require-all
+      - id: keys
+        continue-on-error: true
+        run: |
+          node scripts/engineering/e2e/key-events.mjs
+          node scripts/engineering/e2e/key-events.mjs --content tests/fixtures/engineering/content
+      - id: lessons
+        continue-on-error: true
+        run: node scripts/engineering/e2e/lesson-run.mjs --serve --require-baselines --out e2e-out/lessons
+      - id: broken
+        continue-on-error: true
+        run: node scripts/engineering/e2e/lesson-run.mjs --serve --expect-broken --require-baselines --out e2e-out/broken
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: engineering-health
+          path: e2e-out
+          retention-days: 30
+
+      - name: Report
+        id: report
+        if: ${{ !cancelled() }}
+        env:
+          O_PLAN: ${{ steps.plan.outcome }}
+          O_CONTENT: ${{ steps.content.outcome }}
+          O_DETERMINISM: ${{ steps.determinism.outcome }}
+          O_JSRUN: ${{ steps.jsrun.outcome }}
+          O_DIFFERENTIAL: ${{ steps.differential.outcome }}
+          O_PREVIEW: ${{ steps.preview.outcome }}
+          O_KEYS: ${{ steps.keys.outcome }}
+          O_LESSONS: ${{ steps.lessons.outcome }}
+          O_BROKEN: ${{ steps.broken.outcome }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node -e '
+            const fs = require("node:fs")
+            const names = [["PLAN", "The plan"], ["CONTENT", "Lessons and their sources"], ["DETERMINISM", "Same bytes in every browser"], ["JSRUN", "jsrun in every browser"], ["DIFFERENTIAL", "The Browser model against real browsers"], ["PREVIEW", "The app preview frame"], ["KEYS", "Key events"], ["LESSONS", "Every lesson in a browser (pictures, smoothness)"], ["BROKEN", "The broken lesson fails every check"]]
+            const checks = names.map(([k, name]) => [name, process.env[`O_${k}`]]).map(([name, outcome]) => ({ name, ok: outcome === "success", ...(outcome === "success" ? {} : { detail: `step ${outcome}; see the run` }) }))
+            // The lesson runner says which lesson and which check; add the first failures.
+            const runner = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")).checks.filter((c) => !c.ok).slice(0, 8).map((c) => `${c.name}: ${String(c.detail ?? "").split("\n")[0]}`).join("\n") } catch { return "" } }
+            const lessons = runner("e2e-out/lessons/report.json")
+            const c = checks.find((x) => x.name.startsWith("Every lesson"))
+            if (!c.ok && lessons) c.detail = lessons.slice(0, 2000)
+            const report = { at: new Date().toISOString(), ok: checks.every((x) => x.ok), run: process.env.RUN, checks }
+            fs.writeFileSync("health.json", JSON.stringify({ report }))
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `ok=${report.ok}\n`)
+            for (const x of checks) console.log(`${x.ok ? "ok  " : "FAIL"} ${x.name}${x.detail ? `\n     ${x.detail.replace(/\n/g, "\n     ")}` : ""}`)
+          '
+
+      - name: Send it to the staff page
+        if: ${{ !cancelled() && steps.report.outcome == 'success' }}
+        env:
+          TOKEN: ${{ secrets.ENG_HEALTH_TOKEN }}
+          SITE: ${{ vars.ENG_HEALTH_SITE || 'https://nexoraguru.in' }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "ENG_HEALTH_TOKEN is not set: the staff page will not show this report."; exit 0; fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$SITE/api/engineering/studio/health" \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' --data-binary @health.json)
+          echo "The site answered $code"
+          test "$code" = 200
+
+      - name: Open an issue when something failed
+        if: ${{ !cancelled() && steps.report.outputs.ok == 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node -e '
+            const { report } = JSON.parse(require("node:fs").readFileSync("health.json", "utf8"))
+            const lines = report.checks.map((c) => `- ${c.ok ? "✅" : "❌"} ${c.name}${c.detail ? `\n\n  \`\`\`\n  ${c.detail.replace(/\n/g, "\n  ")}\n  \`\`\`` : ""}`)
+            const body = [`The weekly Engineering health check failed: ${process.env.RUN}`, "", ...lines, "", "Pictures and reports are in the run'"'"'s engineering-health artifact. See docs/engineering/LESSON-SPEC.md §8."].join("\n")
+            require("node:fs").writeFileSync("issue.json", JSON.stringify({ title: "Engineering health check failed", body, labels: ["engineering-health"] }))
+          '
+          repo="${GITHUB_REPOSITORY}"
+          open=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$repo/issues?state=open&labels=engineering-health&per_page=1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s);console.log(Array.isArray(a)&&a[0]?a[0].number:"")})')
+          if [ -n "$open" ]; then
+            node -e 'const j=JSON.parse(require("node:fs").readFileSync("issue.json","utf8"));require("node:fs").writeFileSync("comment.json",JSON.stringify({body:j.body}))'
+            curl -sS -f -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$repo/issues/$open/comments" --data-binary @comment.json > /dev/null
+            echo "Commented on issue #$open"
+          else
+            curl -sS -f -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$repo/issues" --data-binary @issue.json > /dev/null
+            echo "Opened an issue"
+          fi
+
+      - name: Fail the run when something failed
+        if: ${{ !cancelled() && steps.report.outputs.ok == 'false' }}
+        run: exit 1

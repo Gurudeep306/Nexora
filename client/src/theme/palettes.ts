@@ -182,7 +182,7 @@ export const PALETTES: Palette[] = [
     dark: NEXORA_DARK,
   },
   {
-    // Kept only so saved looks and the Hive desk resolve; same colours as Nexora.
+    // Kept only so saved looks resolve; same colours as Nexora.
     id: "midnight",
     name: "Midnight",
     category: "signature",

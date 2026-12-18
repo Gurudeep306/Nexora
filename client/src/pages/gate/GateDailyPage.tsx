@@ -6,7 +6,10 @@ import { useApi } from '@/hooks/useApi'
 import { Card, ErrorState, LoadingBlock } from '@/components/ui'
 import { Icon } from '@/components/icon/Icon'
 import { GateShell } from '@/gate/shell/GateShell'
-import { GATE_ROUTES, gateApi } from '@/gate/api'
+import { GATE_ROUTES, gateApi, type CommunityStats } from '@/gate/api'
+import { useInk } from '@/lib/ink'
+import { DailyFacts } from './ink/DailyFacts'
+import { dailyRecord } from '@/gate/ink/daily'
 import { QuestionView, type AttemptEvent } from '@/gate/QuestionView'
 import { addDays, todayISO, useQuestionProgress } from '@/gate/progress'
 import { fetchQuestions } from '@/gate/tests/testsData'
@@ -44,11 +47,11 @@ function hash(s: string) {
   return h >>> 0
 }
 
-async function loadDaily(): Promise<{ date: string; q: GateQuestion; solvedToday?: boolean }> {
+async function loadDaily(): Promise<{ date: string; q: GateQuestion; solvedToday?: boolean; stats?: CommunityStats }> {
   try {
     const d = await gateApi.daily()
     const [q] = await fetchQuestions([d.questionId])
-    if (q) return { date: d.date, q, solvedToday: d.solvedToday }
+    if (q) return { date: d.date, q, solvedToday: d.solvedToday, stats: d.stats }
   } catch {
     /* date-seeded pick below */
   }
@@ -83,7 +86,50 @@ function useCountdown() {
   return Math.max(0, Math.round((midnight.getTime() - now) / 1000))
 }
 
+/** Nexora Ink (04 §3.14) or today's look, by the site switch. */
 export default function GateDailyPage() {
+  return useInk() ? <GateDailyInk /> : <GateDailyOld />
+}
+
+/*
+  The question of the day under Nexora Ink: the question, then the facts
+  after answering (how members did, your record, this month), no flame,
+  streak headline or big countdown (D26).
+*/
+function GateDailyInk() {
+  const res = useApi(loadDaily, [], { cacheKey: `gate:daily:${todayISO()}` })
+  const [log, setLog] = useState<Log>(readLog)
+  const q = res.data?.q
+  const date = res.data?.date ?? todayISO()
+  const progress = useQuestionProgress(q?.id ?? '')
+  const today = log[date]
+  const solvedEarlier = !today && (res.data?.solvedToday || (progress.lastAt != null && todayISO(new Date(progress.lastAt)) === date && progress.outcome === 'correct'))
+  const done = !!today || !!solvedEarlier
+  const onAttempt = (e: AttemptEvent) => {
+    if (log[date]) return
+    const next = { ...log, [date]: { outcome: e.outcome, timeMs: e.timeMs, questionId: e.questionId } }
+    setLog(next)
+    writeLog(next)
+  }
+  const day = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+  return (
+    <GateShell title={`Question of the day · ${day}`} subtitle="One past question a day, the same for everyone.">
+      <div className="gdi">
+        {res.error ? (
+          <ErrorState message={res.error} onRetry={res.refetch} />
+        ) : !q ? (
+          <LoadingBlock rows={6} />
+        ) : (
+          <QuestionView key={q.id} q={q} mode="daily" keyboard reportToAssistant insights position="Question of the day" onAttempt={onAttempt} />
+        )}
+        {done && <DailyFacts date={date} today={today ?? (solvedEarlier ? { outcome: 'correct', timeMs: 0 } : undefined)} stats={res.data?.stats} log={log} run={dailyRecord(log)} />}
+        <p className="gdi-next">A new question comes every day at 5:30 am, India time.</p>
+      </div>
+    </GateShell>
+  )
+}
+
+function GateDailyOld() {
   const res = useApi(loadDaily, [], { cacheKey: `gate:daily:${todayISO()}` })
   const summary = useApi(() => gateApi.summary(), [], { cacheKey: 'gate:summary' })
   const [log, setLog] = useState<Log>(readLog)

@@ -38,7 +38,7 @@ export function tests() {
 }
 
 /** Runs one test once. Returns { pass, why }. */
-export async function runOne(file, { instrument }) {
+export async function runOne(file, { instrument, threads = false }) {
   const src = readFileSync(file, 'utf8')
   const { includes, flags, negative } = meta(src)
   const raw = flags.includes('raw')
@@ -52,7 +52,7 @@ export async function runOne(file, { instrument }) {
     engine: 'jsrun',
     engineVersion: '1.0.0',
     seed: 1,
-    knobs: { maxSteps: 2_000_000, maxMs: 20_000, instrument },
+    knobs: { maxSteps: 2_000_000, maxMs: 20_000, instrument, threads },
     actions: [],
     inputs: { entry: 'test.js', module: false, setup, files: { 'test.js': (strict ? '"use strict";\n' : '') + src } },
   })

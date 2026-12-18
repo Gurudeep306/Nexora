@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // npm run engineering:check: the course's content and source checker.
-// Fails when any of rules 1–14 of docs/engineering/LESSON-SPEC.md §6 is
+// Fails when any of rules 1–16 of docs/engineering/LESSON-SPEC.md §6 is
 // broken in any lesson under content/engineering/ (rules 13 and 14, the
 // university bar and coverage, joined in phase P46), and checks what every lesson shares
 // (languages, rules, glossary, misconceptions, superseded standards, the
@@ -190,7 +190,8 @@ export function checkLesson(dir, shared, { sources } = {}) {
     if (s.options && s.answer !== undefined && !s.options.includes(String(s.answer))) add(1, lessonFile, `step ${s.id}: the answer "${s.answer}" is not one of its options`)
     if (s.options && s.kind !== 'predict' && s.kind !== 'ai-check') add(1, lessonFile, `step ${s.id}: only predictions and AI checks have options`)
   }
-  for (const c of lesson.check) if (!c.options.includes(c.answer)) add(1, lessonFile, `check ${c.id}: the answer "${c.answer}" is not one of its options`)
+  for (const c of lesson.check) if (c.answer !== 'variant' && !c.options.includes(c.answer)) add(1, lessonFile, `check ${c.id}: the answer "${c.answer}" is not one of its options`)
+  if (lesson.check.some((c) => c.answer === 'variant') && !existsSync(join(dir, 'variants.ts'))) add(16, lessonFile, `a check answer is "variant", so the lesson needs its variants.ts`)
 
   const scenesFile = join(dir, 'scenes.ts')
   const scenes = readScenes(scenesFile)
@@ -464,6 +465,66 @@ export async function checkDeeperExamples(dir) {
   return problems
 }
 
+// ---------------------------------------------------------------- rule 16: seeded variants
+
+/** Seeds the checker draws per lesson (the tests draw 1,000). */
+export const VARIANT_SEEDS = 100
+
+/**
+ * Seeded variants (VALUE.md V2, CONTRACTS.md C6): every seed gives a
+ * solvable variant (each "variant" question has exactly one right option, and
+ * no two options read the same once filled), the same seed gives the same
+ * variant, and every {name} the check's text uses is a value the variant has.
+ */
+export async function checkVariants(dir, { seeds = VARIANT_SEEDS } = {}) {
+  const problems = []
+  const lessonFile = join(dir, 'lesson.json')
+  let lesson
+  try {
+    lesson = readJson(lessonFile)
+  } catch {
+    return problems // rule 1 reports it
+  }
+  const { hasVariants, makeVariant, namesIn, VARIANT } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/variants/variants.ts')).href)
+  if (!hasVariants(lesson.params, lesson.check)) return problems
+  const add = (message) => problems.push({ rule: 16, file: relative(ROOT, lessonFile), message })
+  const enFile = join(dir, 'en.md')
+  if (!existsSync(enFile)) return problems // rule 2 reports it
+  const blocks = parseBlocksDetailed(readFileSync(enFile, 'utf8')).blocks
+  let module = {}
+  if (existsSync(join(dir, 'variants.ts'))) {
+    try {
+      module = await import(pathToFileURL(join(dir, 'variants.ts')).href)
+    } catch (e) {
+      add(`variants.ts cannot be loaded (${e.message})`)
+      return problems
+    }
+  }
+  for (const q of lesson.check) if (q.answer === VARIANT && typeof module[q.id] !== 'function') add(`check ${q.id}: variants.ts exports no ${q.id}(values, engines, files)`)
+  if (problems.length) return problems
+  const files = {}
+  for (const f of [...lesson.code, ...(lesson.support ?? [])]) if (existsSync(join(dir, f))) files[f] = readFileSync(join(dir, f), 'utf8')
+  const make = async (seed) => makeVariant({ params: lesson.params, questions: lesson.check, module, blocks, engines: await deeperEngines(), files, seed })
+  const used = new Set()
+  for (const q of lesson.check) for (const [k, v] of Object.entries(blocks)) if (k === q.id || k.startsWith(`${q.id}.`)) for (const n of namesIn(v)) used.add(n)
+  for (let i = 0; i < seeds; i++) {
+    const seed = `check-seed:${i}`
+    let v
+    try {
+      v = await make(seed)
+    } catch (e) {
+      add(`seed "${seed}": ${e.message}`)
+      continue
+    }
+    if (i === 0) {
+      const again = await make(seed)
+      if (JSON.stringify(again) !== JSON.stringify(v)) add(`seed "${seed}" gave two different variants`)
+      for (const n of used) if (!(n in v.values)) add(`the check's text uses {${n}}, which no parameter or values() gives`)
+    }
+  }
+  return problems
+}
+
 // ---------------------------------------------------------------- rule 13: a lab in every module
 
 /** Names a TypeScript file exports (read, not run). */
@@ -705,10 +766,18 @@ export function sourceReader({ cacheDir = join(ROOT, '.cache/engineering-sources
     mkdirSync(cacheDir, { recursive: true })
     for (const url of urls) {
       if (read(url) !== null || pending.has(url)) continue
-      try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'nexora-engineering-check' } })
-        if (res.ok) writeFileSync(fileOf(url), await res.text())
-      } catch {}
+      // A site that is slow or briefly down must not fail every pull request: three tries, 2 s and 6 s apart.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) await new Promise((r) => setTimeout(r, attempt === 1 ? 2000 : 6000))
+        try {
+          const res = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'nexora-engineering-check' } })
+          if (res.ok) {
+            writeFileSync(fileOf(url), await res.text())
+            break
+          }
+          if (res.status < 500 && res.status !== 429) break // a 404 or 403 will not change on a retry
+        } catch {}
+      }
       pending.set(url, true)
     }
   }
@@ -766,6 +835,7 @@ export async function checkAll({ contentDir = join(ROOT, 'content/engineering'),
   }))
   for (const d of dirs) problems.push(...checkLesson(d, shared, { sources: reader }))
   for (const d of dirs) problems.push(...(await checkDeeperExamples(d)))
+  for (const d of dirs) problems.push(...(await checkVariants(d)))
   problems.push(...checkLabs(contentDir, { ...(labsDir ? { labsDir } : {}), languages: shared.languages }))
   problems.push(...checkPlacements(contentDir, { languages: shared.languages }))
   problems.push(...checkCoverage(contentDir))

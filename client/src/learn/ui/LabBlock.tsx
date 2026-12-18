@@ -7,6 +7,8 @@ import type { RunResult } from '@/components/solve/types'
 import { tokenize } from '../engine/code'
 import type { Lang } from '../engine/types'
 import { PL_LANGS, plInfo, usePlLang, type PlLang } from '../content/languages/langs'
+import { useInk } from '@/lib/ink'
+import { InkLabBlock } from './InkLabBlock'
 
 /*
  * A live example of the Programming Languages course (docs/languages/README.md):
@@ -44,7 +46,15 @@ function Highlighted({ code, lang }: { code: string; lang: PlLang }) {
 
 type Run = { state: 'idle' } | { state: 'running' } | { state: 'done'; res: RunResult; code: string } | { state: 'failed'; message: string }
 
-export function LabBlock({ code: programs, out, title, note, stdin = '' }: { code: Partial<Record<PlLang, string>>; out: Partial<Record<PlLang, string>>; title?: string; note?: string; stdin?: string }) {
+type LabProps = { code: Partial<Record<PlLang, string>>; out: Partial<Record<PlLang, string>>; title?: string; note?: string; stdin?: string }
+
+/** Nexora Ink draws the lab with the output diff (03-learn §I3); members keep this one until the flip. */
+export function LabBlock(props: LabProps) {
+  const ink = useInk()
+  return ink ? <InkLabBlock {...props} /> : <ClassicLabBlock {...props} />
+}
+
+function ClassicLabBlock({ code: programs, out, title, note, stdin = '' }: LabProps) {
   const chosen = usePlLang()
   const have = PL_LANGS.filter((l) => programs[l.id])
   // The reader's language when this example has it; another can be picked here without changing the course.

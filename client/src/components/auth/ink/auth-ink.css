@@ -1,0 +1,379 @@
+/*
+  Nexora Ink: the bare frame every sign-in screen sits on (docs/redesign/06 B0–B11).
+  Every rule is under :root[data-ui='ink']; members see the old sign-in until the flip.
+  No boxes, no grid, no glass: paper, one column, a ledger line per field.
+*/
+
+:root[data-ui='ink'] .ai-page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-feature-settings: var(--ui-features);
+  scroll-padding-bottom: 96px;
+}
+
+:root[data-ui='ink'] .ai-skip {
+  position: absolute;
+  inset-inline-start: var(--s4);
+  inset-block-start: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+  color: var(--text);
+  transform: translateY(-200%);
+}
+:root[data-ui='ink'] .ai-skip:focus-visible { transform: none; }
+
+/* Top row: the wordmark and the Light · Dark switch, nothing else. */
+:root[data-ui='ink'] .ai-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s5) var(--page-margin, 64px);
+}
+:root[data-ui='ink'] .ai-wordmark { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+:root[data-ui='ink'] .ai-modes { display: flex; gap: var(--s4); }
+:root[data-ui='ink'] .ai-mode {
+  position: relative;
+  padding: var(--s1) 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+:root[data-ui='ink'] .ai-mode[aria-checked='true'] { color: var(--text); }
+/* The current mode: an ink underline that ends in the stop (the nav motif). */
+:root[data-ui='ink'] .ai-mode[aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0 calc(var(--stop-size) + 2px);
+  inset-block-end: 0;
+  block-size: 1.5px;
+  background-color: var(--text);
+}
+:root[data-ui='ink'] .ai-mode[aria-checked='true']::before {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc((1.5px - var(--stop-size)) / 2);
+  inline-size: var(--stop-size);
+  block-size: var(--stop-size);
+  border-radius: var(--r-full);
+  background-color: var(--stop);
+}
+
+/* The body: the form column on the left, empty paper on the right. */
+:root[data-ui='ink'] .ai-body {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  column-gap: var(--s7);
+  align-items: start;
+  padding: 14vh var(--page-margin, 64px) var(--s7);
+  padding-inline-start: calc(var(--page-margin, 64px) + 8%);
+}
+:root[data-ui='ink'] .ai-col { position: relative; min-inline-size: 0; }
+:root[data-ui='ink'] .ai-aside {
+  align-self: end;
+  justify-self: end;
+  text-align: end;
+  font-size: var(--t-cap);
+  line-height: var(--lh-cap);
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .ai-aside p { margin: 0; }
+:root[data-ui='ink'] .ai-aside p + p { margin-block-start: var(--s1); }
+:root[data-ui='ink'] .ai-aside a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
+
+:root[data-ui='ink'] .ai-foot {
+  padding: var(--s5) var(--page-margin, 64px);
+  font-size: var(--t-cap);
+  line-height: var(--lh-cap);
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .ai-foot p { margin: 0; }
+
+/* The signature: the mark, and the connector that runs to the first field. */
+:root[data-ui='ink'] .ai-mark { display: block; inline-size: fit-content; color: var(--text); margin-block-end: var(--s5); }
+:root[data-ui='ink'] .ai-connector {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+:root[data-ui='ink'] .ai-connector path { fill: none; stroke: var(--hair); stroke-width: 1.5px; }
+:root[data-ui='ink'] .ai-sign path,
+:root[data-ui='ink'] .ai-connector[data-draw] path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ai-draw var(--draw-d, 380ms) cubic-bezier(0.65, 0, 0.35, 1) var(--draw-at, 0ms) forwards;
+}
+:root[data-ui='ink'] .ai-sign circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ai-stop 160ms var(--ease-enter) 820ms forwards; }
+@keyframes ai-draw { to { stroke-dashoffset: 0; } }
+@keyframes ai-stop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+/* Title: Newsreader, with the stop as its full stop. */
+:root[data-ui='ink'] .ai-title {
+  margin: 0;
+  font-family: var(--font-read);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  text-wrap: balance;
+}
+:root[data-ui='ink'] .ai-stop {
+  display: inline-block;
+  inline-size: var(--stop-size-display);
+  block-size: var(--stop-size-display);
+  margin-inline-start: 3px;
+  border-radius: var(--r-full);
+  background-color: var(--stop);
+  vertical-align: baseline;
+}
+:root[data-ui='ink'] .ai-stop[data-placed] { animation: ai-stop 160ms var(--ease-enter) both; }
+:root[data-ui='ink'] .ai-lead {
+  margin: var(--s2) 0 0;
+  font-size: var(--t-ui);
+  line-height: var(--lh-ui);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .ai-stack { display: grid; gap: var(--s2); margin-block-start: var(--s6); }
+:root[data-ui='ink'] .ai-form { display: grid; gap: var(--s5); }
+:root[data-ui='ink'] .ai-step { animation: ai-fade var(--d-page) var(--ease-enter) both; }
+@keyframes ai-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Provider buttons: equal size and weight (Google's parity rule; 06 B1.3). */
+:root[data-ui='ink'] .ai-provider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: #f2f2f2;
+  color: #1f1f1f;
+  font: 500 14px/20px var(--font-ui);
+  cursor: pointer;
+  transition: filter var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .ai-provider:hover { filter: brightness(0.97); }
+:root[data-ui='ink'] .ai-provider:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'][data-mode='dark'] .ai-provider,
+:root[data-ui='ink'].dark:not([data-mode]) .ai-provider {
+  background-color: #131314;
+  color: #e3e3e3;
+  box-shadow: inset 0 0 0 1px #8e918f;
+}
+:root[data-ui='ink'][data-mode='dark'] .ai-provider:hover,
+:root[data-ui='ink'].dark:not([data-mode]) .ai-provider:hover { filter: brightness(1.2); }
+:root[data-ui='ink'] .ai-provider-last { margin-inline-start: auto; font-size: var(--t-cap); color: inherit; opacity: 0.7; }
+
+/* "or": a hairline either side. */
+:root[data-ui='ink'] .ai-or {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-block: var(--s5);
+  font-size: var(--t-sm);
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .ai-or::before,
+:root[data-ui='ink'] .ai-or::after { content: ''; flex: 1; block-size: var(--hair-w); background-color: var(--hair); }
+
+/* The ledger field: a label above, the field drawn as one underline. */
+:root[data-ui='ink'] .ai-field { display: grid; gap: var(--s1); }
+:root[data-ui='ink'] .ai-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .ai-label { font-size: var(--t-sm); line-height: var(--lh-sm); font-weight: 500; color: var(--text-2); }
+:root[data-ui='ink'] .ai-line { position: relative; display: flex; align-items: center; border-block-end: 1px solid var(--edge); }
+:root[data-ui='ink'] .ai-line::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 1.5px;
+  background-color: var(--text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms var(--ease-enter);
+}
+:root[data-ui='ink'] .ai-line:focus-within::after { transform: scaleX(1); }
+:root[data-ui='ink'] .ai-line[data-invalid]::after { background-color: var(--err); transform: scaleX(1); }
+:root[data-ui='ink'] .ai-input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-ui);
+  outline: none;
+}
+:root[data-ui='ink'] .ai-input::placeholder { color: var(--text-3); }
+:root[data-ui='ink'] .ai-input[readonly] { color: var(--text-2); }
+:root[data-ui='ink'] .ai-eye {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+:root[data-ui='ink'] .ai-eye:hover { color: var(--text); background-color: var(--surface-2); }
+:root[data-ui='ink'] .ai-eye:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 0; }
+:root[data-ui='ink'] .ai-hint { margin: 0; font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--text-2); }
+:root[data-ui='ink'] .ai-hint[data-tone='ok'] { color: var(--ok); }
+:root[data-ui='ink'] .ai-hint[data-tone='err'] { color: var(--err); }
+:root[data-ui='ink'] .ai-hint .nx-icon { display: inline-block; vertical-align: -3px; margin-inline-end: var(--s1); }
+
+/* The account line in the password step: "asha · Change". */
+:root[data-ui='ink'] .ai-who { display: flex; align-items: baseline; gap: var(--s2); font-size: var(--t-ui); color: var(--text); }
+
+/* The remembered account row. */
+:root[data-ui='ink'] .ai-account {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  inline-size: 100%;
+  padding: var(--s3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+:root[data-ui='ink'] .ai-account:hover { background-color: var(--surface-3); }
+:root[data-ui='ink'] .ai-account:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] .ai-account-name { display: block; font-weight: 500; }
+:root[data-ui='ink'] .ai-account-sub { display: block; font-size: var(--t-sm); color: var(--text-2); }
+:root[data-ui='ink'] .ai-monogram {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--r-full);
+  background-color: var(--surface-3);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+}
+:root[data-ui='ink'] .ai-monogram img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+/* Check box row ("Stay signed in"). */
+:root[data-ui='ink'] .ai-check { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s2); align-items: start; font-size: var(--t-sm); }
+:root[data-ui='ink'] .ai-check input { inline-size: 18px; block-size: 18px; margin: 1px 0 0; accent-color: var(--primary); }
+:root[data-ui='ink'] .ai-check small { grid-column: 2; color: var(--text-2); font-size: var(--t-sm); }
+
+/* The one primary button. */
+:root[data-ui='ink'] .ai-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font: 500 var(--t-ui) / var(--lh-ui) var(--font-ui);
+  cursor: pointer;
+  transition: transform var(--d-press) var(--ease-hover), opacity var(--d-hover);
+}
+:root[data-ui='ink'] .ai-primary:active:not(:disabled) { transform: scale(var(--press-scale, 0.98)); }
+:root[data-ui='ink'] .ai-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+:root[data-ui='ink'] .ai-primary:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] .ai-spin { inline-size: 16px; block-size: 16px; border: 1.5px solid currentColor; border-inline-end-color: transparent; border-radius: var(--r-full); animation: ai-spin 700ms linear infinite; }
+@keyframes ai-spin { to { transform: rotate(1turn); } }
+
+/* Quiet text links under the button. */
+:root[data-ui='ink'] .ai-links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-block-start: var(--s4); font-size: var(--t-sm); }
+:root[data-ui='ink'] .ai-link {
+  padding: var(--s1) 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+:root[data-ui='ink'] .ai-link:hover { text-decoration-color: currentColor; }
+:root[data-ui='ink'] .ai-link:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; border-radius: 2px; }
+:root[data-ui='ink'] .ai-link:disabled { color: var(--text-3); cursor: default; text-decoration: none; }
+
+/* A Note: one quiet filled block for a fact that is not an error. */
+:root[data-ui='ink'] .ai-note {
+  display: flex;
+  gap: var(--s2);
+  margin-block-end: var(--s4);
+  padding: var(--s3);
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .ai-note .nx-icon { margin-block-start: 2px; }
+:root[data-ui='ink'] .ai-error { display: flex; gap: var(--s1); margin: 0; font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--err); }
+:root[data-ui='ink'] .ai-error .nx-icon { margin-block-start: 2px; }
+:root[data-ui='ink'] .ai-tnum { font-variant-numeric: tabular-nums; }
+
+/* Tablet: one centred column; the colophon under the footer. */
+@media (max-width: 1023px) {
+  :root[data-ui='ink'] .ai-top { padding: var(--s5) var(--s6); }
+  :root[data-ui='ink'] .ai-body { grid-template-columns: minmax(0, 400px); justify-content: center; padding: 10vh var(--s6) var(--s6); }
+  :root[data-ui='ink'] .ai-aside { justify-self: center; text-align: center; margin-block-start: var(--s7); }
+  :root[data-ui='ink'] .ai-foot { padding: var(--s5) var(--s6); text-align: center; }
+}
+
+/* Phone: 16px gutters (24 from 390), bigger targets, nothing beside the form. */
+@media (max-width: 639px) {
+  :root[data-ui='ink'] .ai-top { padding: var(--s4); }
+  :root[data-ui='ink'] .ai-body { padding: var(--s6) var(--s4) var(--s5); }
+  :root[data-ui='ink'] .ai-aside { display: none; }
+  :root[data-ui='ink'] .ai-foot { padding: var(--s4); text-align: start; }
+  :root[data-ui='ink'] .ai-title { font-size: 34px; line-height: 40px; }
+  :root[data-ui='ink'] .ai-provider { min-block-size: 48px; }
+  :root[data-ui='ink'] .ai-input { block-size: 52px; font-size: 17px; }
+  :root[data-ui='ink'] .ai-primary { min-block-size: 52px; }
+}
+@media (min-width: 390px) and (max-width: 639px) {
+  :root[data-ui='ink'] .ai-top,
+  :root[data-ui='ink'] .ai-foot { padding-inline: var(--s5); }
+  :root[data-ui='ink'] .ai-body { padding-inline: var(--s5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .ai-sign path,
+  :root[data-ui='ink'] .ai-connector[data-draw] path { animation: none; stroke-dashoffset: 0; }
+  :root[data-ui='ink'] .ai-sign circle,
+  :root[data-ui='ink'] .ai-stop[data-placed] { animation: none; opacity: 1; }
+  :root[data-ui='ink'] .ai-line::after { transition: none; }
+  :root[data-ui='ink'] .ai-step { animation-duration: 100ms; }
+  :root[data-ui='ink'] .ai-spin { animation-duration: 1.4s; }
+}
+:root[data-ui='ink'] .ai-label-row .ai-link { font-size: var(--t-sm); }

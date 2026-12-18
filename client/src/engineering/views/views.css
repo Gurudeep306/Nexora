@@ -14,24 +14,39 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   outline: none;
+  /* Its own layer, so a moving step repaints only the stage, never the whole
+     lesson page (measured on the phone profile, P10: a full-page repaint per
+     frame made step changes take 50-66 ms); and its own layout, so a step
+     change lays out the stage, not the 600 boxes around it. */
+  will-change: transform;
+  contain: layout;
 }
 .ev-stage:focus-visible {
   box-shadow: var(--ui-solid), 0 0 0 2px var(--color-accent-brand);
 }
 .ev-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 8px 10px 0;
   min-width: 0;
 }
+/* The tabs keep their full names: when they and the controls do not fit on
+   one line (three views on a phone), the controls wrap under them instead of
+   a tab being cut off behind a hidden scroll. */
 .ev-tabs {
   display: flex;
+  flex: 0 0 auto;
+  max-width: 100%;
   gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
   min-width: 0;
+}
+.ev-top > .ev-tabs + * {
+  margin-left: auto;
 }
 .ev-tabs button {
   flex: none;
@@ -870,4 +885,173 @@
 }
 .ev-row[data-why] > .ev-why {
   align-self: start;
+}
+
+/* The message view (docs/engineering/modules/02.md): an HTTP message in its four labelled parts, as written on the wire. */
+.ev-msg-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ev-msg-pill {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-app);
+  box-shadow: var(--ui-solid);
+  overflow-wrap: anywhere;
+}
+.ev-msg-pill[aria-pressed='true'] {
+  color: var(--color-text-primary);
+  background-color: color-mix(in oklch, var(--color-accent-brand) 12%, var(--color-bg-app));
+  box-shadow: var(--ui-solid), inset 0 0 0 1.5px var(--color-accent-brand);
+}
+.ev-msg[data-now='true'] {
+  animation: ev-glow 900ms ease-out 1;
+}
+.ev-msg-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  text-align: start;
+  border-radius: 8px;
+}
+.ev-msg-head small {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.ev-msg-head[aria-pressed='true'] small {
+  color: var(--color-accent-brand);
+}
+.ev-msg-part {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+}
+.ev-msg-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.ev-msg-start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.ev-msg-tok {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ev-msg-tok code,
+.ev-msg-fields code,
+.ev-msg-content {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.ev-msg-tok small {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+.ev-msg-start[data-tone='success'] .ev-msg-tok:nth-child(2) code {
+  color: var(--color-state-success);
+}
+.ev-msg-start[data-tone='error'] .ev-msg-tok:nth-child(2) code {
+  color: var(--color-state-error);
+}
+.ev-msg-fields {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ev-msg-fields b {
+  font-weight: 600;
+}
+.ev-msg-blank {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.ev-msg-content {
+  white-space: pre-wrap;
+  max-height: 12rem;
+  overflow: auto;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background-color: var(--color-bg-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-msg[data-now='true'] {
+    animation: none;
+  }
+}
+
+/* ---- the Data view (views/data/): what the server's stores hold ---- */
+.ev-data {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 4px 2px;
+}
+.ev-data-store {
+  min-width: 0;
+}
+.ev-data-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin: 0 0 4px;
+}
+.ev-data-scroll {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+.ev-data-scroll:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+.ev-data-empty {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.ev-data-cell {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.ev-data-mark {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ev-data tr[data-state='new'],
+.ev-data tr[data-state='changed'] {
+  background-color: color-mix(in oklch, var(--color-accent-brand) 10%, transparent);
+}
+.ev-data tr[data-state='new'] .ev-data-mark,
+.ev-data tr[data-state='changed'] .ev-data-mark {
+  color: var(--color-accent-brand);
+}
+.ev-data tr[data-state='removed'] {
+  background-color: color-mix(in oklch, var(--color-state-error) 10%, transparent);
+}
+.ev-data tr[data-state='removed'] .ev-data-cell {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+.ev-data tr[data-state='removed'] .ev-data-mark {
+  color: var(--color-state-error);
 }

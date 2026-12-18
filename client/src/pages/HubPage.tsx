@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Activity,
@@ -55,6 +55,12 @@ import '@/components/hub/hub-dashboard.css'
 import { Sprinkles } from '@/components/effects/Sprinkles'
 import { BlurFade } from '@/components/sc/blur-fade'
 import { FeatureFx } from '@/components/effects/FeatureFx'
+import { gateQuestions } from '@/lib/siteCounts'
+import { useInk } from '@/lib/ink'
+import { HomeSkeleton as InkHomeSkeleton } from './home/HomeSkeleton'
+
+// Nexora Ink (03 §B1): the new Home, loaded only when the switch is on.
+const InkHome = lazy(() => import('./home/InkHome'))
 
 type HubTab = 'for-you' | 'library' | 'activity' | 'workspaces'
 
@@ -83,6 +89,17 @@ function HomeSkeleton() {
 }
 
 export default function HubPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={<InkHomeSkeleton />}>
+        <InkHome />
+      </Suspense>
+    )
+  return <ClassicHub />
+}
+
+function ClassicHub() {
   const { user, refresh } = useAuth()
   const username = user?.username ?? ''
   const fullName = (typeof user?.display_name === 'string' && user.display_name) || username || 'there'
@@ -270,7 +287,7 @@ export default function HubPage() {
       live:
         daysToExam != null && daysToExam >= 0
           ? `${daysToExam} days until GATE${reviewDue ? ` · ${reviewDue} review due` : ''}`
-          : '3,987 past questions, timed CBT mocks, and analytics.',
+          : `${gateQuestions} past questions, timed CBT mocks, and analytics.`,
       links: [
         { label: 'PYQ Bank', to: '/gate/practice' },
         { label: 'CBT Mocks', to: '/gate/cbt' },

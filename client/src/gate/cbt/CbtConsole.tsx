@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, FileText, LayoutGrid, Maximize, Minimize, Send, User, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -27,9 +27,12 @@ import type { GateQuestion } from '../types'
  * without saving discards the change. Grading is the caller's job (onSubmit).
  */
 
-import { STATUS_LABEL, cbtOptions, clearCbtSaved, formatHms, hasValue, loadSaved, type CbtResponse, type CbtSection, type QuestionStatus, type Saved } from './cbtCore'
+import { useInk } from '@/lib/ink'
+import { readLook, writeLook, type CbtLook } from './classic'
+import './cbt-ink.css'
+import { STATUS_LABEL, SUBMIT_COLUMNS, cbtOptions, countStatuses, clearCbtSaved, formatHms, hasValue, loadSaved, logChange, type CbtResponse, type CbtSection, type LogEntry, type QuestionStatus, type Saved } from './cbtCore'
 
-export type { CbtResponse, CbtSection, QuestionStatus } from './cbtCore'
+export type { CbtResponse, CbtSection, QuestionStatus, Saved as CbtSaved } from './cbtCore'
 
 /* ── Palette status chip (shape + colour, like TCS iON) ─────────────────── */
 
@@ -47,7 +50,19 @@ const FILL: Record<QuestionStatus, string> = {
   'answered-marked': 'bg-state-info text-bg-app',
   'not-visited': 'bg-bg-surface-3 text-text-secondary border border-border',
 }
+/** Under Nexora Ink, the console's look (Calm or Classic); null under today's look. */
+const LookContext = createContext<CbtLook | null>(null)
+
 export function StatusChip({ status, children, className }: { status: QuestionStatus; children: ReactNode; className?: string }) {
+  const look = useContext(LookContext)
+  // Nexora Ink (04 §3.5.3): the chip is drawn by cbt-ink.css in the chosen look.
+  if (look)
+    return (
+      <span className={cn('cbt-chip', className)} data-status={status} data-look={look}>
+        {children}
+        {status === 'answered-marked' && <span className="cbt-chip-tick" aria-hidden="true" />}
+      </span>
+    )
   return (
     <span className={cn('relative inline-flex items-center justify-center font-mono text-[12px] font-semibold tabular-nums', SHAPE[status], FILL[status], className)}>
       {children}
@@ -72,12 +87,18 @@ export interface CbtConsoleProps {
   negativeMarking?: boolean
   onExit: () => void
   exitLabel?: string
-  /** Grade the attempt; throw to show the error with a retry. */
-  onSubmit: (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>) => Promise<void>
+  /** Grade the attempt; throw to show the error with a retry. `full` adds the statuses, the open question and the change log. */
+  onSubmit: (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>, full: Saved) => Promise<void>
+  /** Resume from this state (a server attempt) instead of this browser's copy; null starts fresh. */
+  resumeFrom?: Saved | null
+  /** Each saved state, 1.5 s after the last change (a server attempt mirrors it). */
+  onMirror?: (state: Saved) => void
   /** Extra lines at the top of the instructions. */
   intro?: ReactNode
   /** A fixed end (ms since 1970), e.g. a contest's: the clock never runs past it, reloads included. */
   deadline?: number
+  /** A full past paper or a custom test: picks the default look under Nexora Ink (Classic or Calm). */
+  kind?: 'paper' | 'test'
 }
 
 export function CbtConsole({
@@ -91,14 +112,28 @@ export function CbtConsole({
   negativeMarking = true,
   onExit,
   exitLabel = 'Back',
+  kind = 'test',
   onSubmit,
   intro,
   deadline,
+  resumeFrom,
+  onMirror,
 }: CbtConsoleProps) {
   const { user } = useAuth()
+  const ink = useInk()
+  const [look, setLookState] = useState<CbtLook>(() => readLook(kind))
+  const setLook = (l: CbtLook) => {
+    setLookState(l)
+    writeLook(kind, l)
+  }
+  const inkLook = ink ? look : null
   const [phase, setPhase] = useState<'instructions' | 'exam' | 'done'>('instructions')
   const [agreed, setAgreed] = useState(false)
-  const [resume, setResume] = useState<Saved | null>(() => loadSaved(storageKey))
+  const [resume, setResume] = useState<Saved | null>(() => (resumeFrom !== undefined ? resumeFrom : loadSaved(storageKey)))
+  // Every saved change (question, before, after, seconds in): the result page's "Changes" view.
+  const logRef = useRef<LogEntry[]>([])
+  const mirrorRef = useRef(onMirror)
+  mirrorRef.current = onMirror
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [responses, setResponses] = useState<Record<string, CbtResponse>>({})
@@ -144,6 +179,7 @@ export function CbtConsole({
   const begin = (from: Saved | null) => {
     const initial: Record<string, QuestionStatus> = {}
     questions.forEach((q, idx) => (initial[q.id] = idx === 0 ? 'not-answered' : 'not-visited'))
+    logRef.current = from?.log ?? []
     if (from) {
       const at = Math.min(from.currentIndex, questions.length - 1)
       setResponses(from.responses)
@@ -175,19 +211,33 @@ export function CbtConsole({
     return () => clearInterval(t)
   }, [running, timeUp, capped])
 
-  // Keep the attempt across an accidental reload.
+  // Keep the attempt across an accidental reload, and mirror it to the server when there is one.
+  // A steady beat, not a wait after the last change: the clock changes every second, so a
+  // 1.5 s debounce on it never fired and the attempt was never saved while it ran.
+  const latestRef = useRef<Saved | null>(null)
+  latestRef.current = running ? { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex, log: logRef.current } : null
   useEffect(() => {
     if (!running) return
-    const t = setTimeout(() => {
+    let lastKey = ''
+    let lastSentAt = 0
+    const t = setInterval(() => {
+      const s = latestRef.current
+      if (!s) return
       try {
-        const s: Saved = { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex }
         localStorage.setItem(storageKey, JSON.stringify(s))
       } catch {
-        /* ignore */
+        /* storage full or blocked: the server copy (if any) still goes */
+      }
+      // The server gets each change, and the time spent at least every 30 s.
+      const key = JSON.stringify([s.responses, s.statusMap, s.currentIndex, s.log?.length ?? 0])
+      if (key !== lastKey || Date.now() - lastSentAt > 30_000) {
+        lastKey = key
+        lastSentAt = Date.now()
+        mirrorRef.current?.(s)
       }
     }, 1500)
-    return () => clearTimeout(t)
-  }, [running, responses, statusMap, timeRemaining, timeSpent, currentIndex, storageKey])
+    return () => clearInterval(t)
+  }, [running, storageKey])
 
   // Warn before closing the tab mid-exam.
   useEffect(() => {
@@ -235,6 +285,7 @@ export function CbtConsole({
     const next = { ...responses }
     if (has) next[id] = draft as CbtResponse
     else delete next[id]
+    logRef.current = logChange(logRef.current, id, responses[id], has ? (draft as CbtResponse) : null, durationMinutes * 60 - timeRemaining)
     setResponses(next)
     setStatusMap((prev) => ({ ...prev, [id]: mark ? (has ? 'answered-marked' : 'marked-for-review') : has ? 'answered' : 'not-answered' }))
     if (currentIndex < questions.length - 1) visit(currentIndex + 1, next)
@@ -244,6 +295,7 @@ export function CbtConsole({
     if (!currentQuestion) return
     const id = currentQuestion.id
     setDraft(undefined)
+    logRef.current = logChange(logRef.current, id, responses[id], null, durationMinutes * 60 - timeRemaining)
     setResponses((prev) => {
       const next = { ...prev }
       delete next[id]
@@ -307,7 +359,7 @@ export function CbtConsole({
     setIsSubmitting(true)
     setSubmitError(null)
     try {
-      await onSubmit(responses, timeSpent)
+      await onSubmit(responses, timeSpent, { v: 1, responses, statusMap, timeRemaining, timeSpent, currentIndex, log: logRef.current })
       clearCbtSaved(storageKey)
       setResume(null)
       setPhase('done')
@@ -331,11 +383,7 @@ export function CbtConsole({
   }, [timeUp, running, isSubmitting])
 
   /* ── Counts ── */
-  const countsFor = (qs: GateQuestion[]) => {
-    const c: Record<QuestionStatus, number> = { answered: 0, 'not-answered': 0, 'not-visited': 0, 'marked-for-review': 0, 'answered-marked': 0 }
-    qs.forEach((q) => c[statusMap[q.id] || 'not-visited']++)
-    return c
-  }
+  const countsFor = (qs: GateQuestion[]) => countStatuses(qs.map((q) => q.id), statusMap)
   const counts = countsFor(questions)
   const bySection = useMemo(() => {
     const m = new Map<string, GateQuestion[]>()
@@ -362,7 +410,8 @@ export function CbtConsole({
 
   if (phase === 'instructions') {
     return createPortal(
-      <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary">
+      <LookContext.Provider value={inkLook}>
+      <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary" data-cbt data-look={inkLook ?? undefined}>
         <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-bg-surface px-4 sm:px-6">
           <button type="button" onClick={onExit} className="rounded-lg p-1.5 text-text-muted hover:bg-bg-surface-2 hover:text-text-primary" aria-label={exitLabel}>
             <ChevronLeft className="size-5" />
@@ -395,6 +444,33 @@ export function CbtConsole({
             </div>
             {intro}
             <InstructionsBody durationMinutes={durationMinutes} totalQuestions={questions.length} totalMarks={totalMarks} sections={sections} negativeMarking={negativeMarking} />
+            {ink && (
+              <fieldset className="cbt-looks">
+                <legend>The palette's look</legend>
+                {(
+                  [
+                    ['classic', 'Classic', 'The real GATE exam colours and shapes.'],
+                    ['calm', 'Calm', 'Each status by its shape, in ink.'],
+                  ] as const
+                ).map(([id, name, hint]) => (
+                  <label key={id} className="cbt-look">
+                    <input type="radio" name="cbt-look" value={id} checked={look === id} onChange={() => setLook(id)} />
+                    <span>
+                      <span className="cbt-look-name">{name}</span>
+                      <span className="cbt-look-hint">{hint}</span>
+                    </span>
+                    <span className="cbt-look-chips" aria-hidden="true">
+                      {(['answered', 'not-answered', 'marked-for-review', 'answered-marked', 'not-visited'] as QuestionStatus[]).map((st, i) => (
+                        <span key={st} className="cbt-chip" data-status={st} data-look={id}>
+                          {i + 1}
+                          {st === 'answered-marked' && <span className="cbt-chip-tick" />}
+                        </span>
+                      ))}
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
             <label className="flex items-start gap-2.5 rounded-xl ui-solid bg-bg-surface p-3 text-[13.5px]">
               <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-accent-brand)]" />
               <span>I have read and understood the instructions. I agree that the answer key and solutions are shown only after I submit.</span>
@@ -420,7 +496,8 @@ export function CbtConsole({
             </div>
           </div>
         </div>
-      </div>,
+      </div>
+      </LookContext.Provider>,
       document.body,
     )
   }
@@ -465,14 +542,14 @@ export function CbtConsole({
                 <StatusChip status={s} className="h-9 w-full">
                   {idx + 1}
                 </StatusChip>
-                <span className={cn('mt-0.5 h-0.5 w-5 rounded-full', cur ? 'bg-accent-brand' : 'bg-transparent')} />
+                <span className={cn('cbt-cur mt-0.5 h-0.5 w-5 rounded-full', cur ? 'bg-accent-brand' : 'bg-transparent')} data-on={cur || undefined} />
               </button>
             )
           })}
         </div>
       </div>
       <div className="border-t border-border p-3 lg:pr-16">
-        <button type="button" onClick={() => setShowSubmit(true)} className="btn-primary inline-flex w-full items-center justify-center gap-2 !py-2.5">
+        <button type="button" onClick={() => setShowSubmit(true)} className="cbt-submit btn-primary inline-flex w-full items-center justify-center gap-2 !py-2.5">
           <Send className="size-4" /> Submit
         </button>
       </div>
@@ -482,7 +559,8 @@ export function CbtConsole({
   const toolBtn = 'inline-flex h-9 items-center gap-1.5 rounded-lg ui-solid bg-bg-surface px-2.5 text-[12.5px] text-text-secondary hover:bg-bg-surface-2 hover:text-text-primary'
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary">
+    <LookContext.Provider value={inkLook}>
+    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary" data-cbt data-look={inkLook ?? undefined}>
       {/* Header */}
       <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-bg-surface px-2 sm:px-4">
         <button type="button" onClick={() => setShowExit(true)} className="rounded-lg p-1.5 text-text-muted hover:bg-bg-surface-2 hover:text-text-primary" aria-label="Leave" title="Leave">
@@ -708,10 +786,11 @@ export function CbtConsole({
               <thead>
                 <tr className="text-left text-[11.5px] text-text-muted">
                   <th className="py-1.5 pr-2 font-medium">Section</th>
-                  <th className="px-1 py-1.5 text-center font-medium">Answered</th>
-                  <th className="px-1 py-1.5 text-center font-medium">Not answered</th>
-                  <th className="px-1 py-1.5 text-center font-medium">Review</th>
-                  <th className="px-1 py-1.5 text-center font-medium">Not visited</th>
+                  {SUBMIT_COLUMNS.map((col) => (
+                    <th key={col.status} className="px-1 py-1.5 text-center font-medium">
+                      {col.label}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="font-mono">
@@ -720,16 +799,18 @@ export function CbtConsole({
                   return (
                     <tr key={sec.id} className="border-t border-border">
                       <td className="py-2 pr-2 font-sans">{sec.title}</td>
-                      <td className="text-center text-state-success">{c.answered + c['answered-marked']}</td>
-                      <td className="text-center text-state-error">{c['not-answered']}</td>
-                      <td className="text-center text-state-info">{c['marked-for-review'] + c['answered-marked']}</td>
-                      <td className="text-center text-text-muted">{c['not-visited']}</td>
+                      {SUBMIT_COLUMNS.map((col) => (
+                        <td key={col.status} className="text-center">
+                          {c[col.status]}
+                        </td>
+                      ))}
                     </tr>
                   )
                 })}
               </tbody>
             </table>
           </div>
+          <p className="text-[12.5px] text-text-muted">Questions answered and marked for review are evaluated.</p>
           {hasValue(draft) && currentQuestion && !hasValue(responses[currentQuestion.id]) && (
             <p className="rounded-lg border border-state-warning/40 bg-state-warning/10 px-3 py-2 text-[12.5px] text-text-primary">The response on question {qNo} isn’t saved yet and won’t be evaluated.</p>
           )}
@@ -770,7 +851,8 @@ export function CbtConsole({
           )}
         </div>
       )}
-    </div>,
+    </div>
+    </LookContext.Provider>,
     document.body,
   )
 }

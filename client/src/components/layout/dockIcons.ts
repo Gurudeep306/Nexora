@@ -12,6 +12,7 @@ export const DOCK_ICONS: Record<string, IconOrBrand> = {
   nexus: 'nexus',
   learn: 'learn',
   gate: 'gate',
+  engineering: 'route',
   pyqs: 'practice',
   analytics: 'analytics',
   social: 'social',
@@ -26,7 +27,6 @@ export const DOCK_ICONS: Record<string, IconOrBrand> = {
   look: 'palette',
   settings: 'settings',
   search: 'search',
-  hive: 'hive',
 }
 
 export function dockIconName(id: string): IconOrBrand {

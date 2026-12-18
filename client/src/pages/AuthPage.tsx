@@ -9,6 +9,8 @@ import { takeOAuthResult, useAuth } from '@/context/AuthContext'
 import { api, apiUrl, ApiError } from '@/lib/api'
 import { useSite } from '@/context/SiteContext'
 import { cn } from '@/lib/utils'
+import { MIN_PASSWORD, SHORT_MESSAGE, passwordTooShort } from '@/lib/password'
+import { forgetAccount, GitHubIcon, GoogleIcon, readAccount, readLast, rememberAccount, writeLast, type Provider, type Remembered } from '@/pages/auth/shared'
 
 /*
  * Sign in, create an account, and ask for a password reset link. The look is
@@ -19,48 +21,11 @@ import { cn } from '@/lib/utils'
  */
 
 type Mode = 'login' | 'register' | 'forgot'
-type Provider = 'github' | 'google'
-
 const EASE = [0.16, 1, 0.3, 1] as const
-const LAST_KEY = 'nexora:last-auth'
-
-function GitHubIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
-      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-    </svg>
-  )
-}
-
-function GoogleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
-      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.57 5.57 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
-      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24z" />
-      <path fill="#FBBC05" d="M5.27 14.29a7.12 7.12 0 0 1 0-4.58V6.62H1.29a11.99 11.99 0 0 0 0 10.76l3.98-3.09z" />
-      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.7 0 3.99 2.47 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z" />
-    </svg>
-  )
-}
-
-const readLast = (): string | null => {
-  try {
-    return localStorage.getItem(LAST_KEY)
-  } catch {
-    return null
-  }
-}
-const writeLast = (v: string) => {
-  try {
-    localStorage.setItem(LAST_KEY, v)
-  } catch {
-    /* private mode: nothing to remember */
-  }
-}
 
 /* ── password strength: four thin segments ─────────────────────────── */
 const RULES = [
-  { hint: 'use 8+ characters', test: (p: string) => p.length >= 8 },
+  { hint: 'use 12+ characters', test: (p: string) => p.length >= 12 },
   { hint: 'mix upper and lower case', test: (p: string) => /[a-z]/.test(p) && /[A-Z]/.test(p) },
   { hint: 'add a number', test: (p: string) => /\d/.test(p) },
   { hint: 'add a symbol', test: (p: string) => /[^A-Za-z0-9]/.test(p) },
@@ -69,8 +34,8 @@ const STRENGTH = ['Too short', 'Weak', 'Fair', 'Strong', 'Very strong']
 
 export function Strength({ password }: { password: string }) {
   const passed = RULES.filter((r) => r.test(password)).length
-  const score = password.length < 6 ? 0 : passed
-  const next = password.length < 6 ? { hint: 'at least 6 characters' } : RULES.find((r) => !r.test(password))
+  const score = passwordTooShort(password) ? 0 : passed
+  const next = passwordTooShort(password) ? { hint: `at least ${MIN_PASSWORD} characters` } : RULES.find((r) => !r.test(password))
   const tone = score <= 1 ? 'var(--color-state-error)' : score === 2 ? 'var(--color-state-warning)' : 'var(--color-state-success)'
   return (
     <div className="pt-2" aria-live="polite">
@@ -80,7 +45,7 @@ export function Strength({ password }: { password: string }) {
         ))}
       </div>
       <p className="m-0 mt-1.5 flex justify-between text-[12px] text-text-muted">
-        <span>{password ? STRENGTH[score] : 'At least 6 characters'}</span>
+        <span>{password ? STRENGTH[score] : `At least ${MIN_PASSWORD} characters`}</span>
         {password && next && score < 4 && <span>{next.hint}</span>}
       </p>
     </div>
@@ -144,32 +109,6 @@ export function ErrorLine({ error }: { error: string | null }) {
       )}
     </AnimatePresence>
   )
-}
-
-/* ── The last account used on this device (like an account chooser). ── */
-type Remembered = { username: string; name: string | null; avatar: string | null; avatarUrl: string | null }
-const ACCOUNT_KEY = 'nexora:last-account'
-function readAccount(): Remembered | null {
-  try {
-    const v = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || 'null')
-    return v && typeof v.username === 'string' ? v : null
-  } catch {
-    return null
-  }
-}
-function rememberAccount(a: Remembered) {
-  try {
-    localStorage.setItem(ACCOUNT_KEY, JSON.stringify(a))
-  } catch {
-    /* private mode */
-  }
-}
-function forgetAccount() {
-  try {
-    localStorage.removeItem(ACCOUNT_KEY)
-  } catch {
-    /* ignore */
-  }
 }
 
 /* ── Forgot password ────────────────────────────────────────────────── */
@@ -314,7 +253,7 @@ export default function AuthPage() {
   const canSubmit = useMemo(() => {
     if (!username.trim()) return false
     if (mode === 'register' && (availability === 'taken' || availability === 'invalid')) return false
-    if (needsPassword && password.length < (mode === 'register' ? 6 : 1)) return false
+    if (needsPassword && password.length < (mode === 'register' ? MIN_PASSWORD : 1)) return false
     return true
   }, [username, password, mode, availability, needsPassword])
 
@@ -339,7 +278,7 @@ export default function AuthPage() {
       if (!username.trim()) fail('Enter your username.')
       else if (mode === 'register' && availability === 'taken') fail('That username is taken. Try another.')
       else if (mode === 'register' && availability === 'invalid') fail('Usernames are 2–20 letters, numbers or underscores.')
-      else fail(mode === 'register' ? 'Use a password of at least 6 characters.' : 'Enter your password.')
+      else fail(mode === 'register' ? SHORT_MESSAGE : 'Enter your password.')
       return
     }
     setError(null)
@@ -388,7 +327,7 @@ export default function AuthPage() {
       : site.status && !site.status.registrationsOpen
         ? 'Sign-ups are by invitation. Use the name or email you were invited with.'
         : 'Free, with no card. One account for every lesson, problem and paper.'
-  const pwTooShort = mode === 'register' && needsPassword && pwTouched && password.length > 0 && password.length < 6
+  const pwTooShort = mode === 'register' && needsPassword && pwTouched && password.length > 0 && passwordTooShort(password)
   const hasOAuth = !oauthPending && providers && (providers.github || providers.google)
   const showAccount = mode === 'login' && !oauthPending && account && username.trim() !== account.username
 
@@ -602,7 +541,7 @@ export default function AuthPage() {
                 onKeyDown={(e) => setCapsOn(e.getModifierState?.('CapsLock') ?? false)}
                 onKeyUp={(e) => setCapsOn(e.getModifierState?.('CapsLock') ?? false)}
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                placeholder={mode === 'login' ? '••••••••' : 'At least 6 characters'}
+                placeholder={mode === 'login' ? '••••••••' : `At least ${MIN_PASSWORD} characters`}
                 aria-invalid={pwTooShort || undefined}
                 className="au-input"
                 required

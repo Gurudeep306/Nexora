@@ -12,6 +12,7 @@
 //      `feature_disabled` (the owner keeps access to everything).
 const { get, run } = require("../db");
 const { comingSoonHtml } = require("./coming-soon");
+const { serveMaintenance } = require("./maintenance");
 const sitemap = require("../sitemap");
 const {
   ACCESS_COLUMNS,
@@ -19,7 +20,6 @@ const {
   buildAccess,
   hasAnyAdminPerm,
   mayEnterPrivateSite,
-  mayUseHive,
 } = require("./permissions");
 const { getSettings, ownerSource, privateModeActive, setSetting, DEFAULT_PRIVATE_MESSAGE } = require("./site-settings");
 
@@ -41,13 +41,20 @@ const PUBLIC_API = new Set([
   "/api/user/check-username",
   "/api/user/forgot",
   "/api/user/reset",
+  // Passkey sign-in (src/routes/passkeys.js), like /api/user/login.
+  "/api/passkeys/login/options",
+  "/api/passkeys/login/verify",
   "/api/site/status",
+  // The weekly Engineering health job (GitHub, never signed in) posts its
+  // report with its own token; reading it stays staff only (src/routes/engineering.js).
+  "/api/engineering/studio/health",
+  // A device's crash report (src/client-errors.js): anonymous, small, rate limited, no personal data.
+  "/api/client-errors",
 ]);
 // Express routes case-insensitively and ignores trailing slashes, so compare
 // a canonical form (see src/middleware/authz.js).
 const canon = (p) => String(p || "/").replace(/\/{2,}/g, "/").replace(/\/+$/, "") || "/";
 const isApi = (p) => /^\/api(\/|$)/i.test(canon(p));
-// The Hive bridge authenticates with its own machine token (src/routes/hive.js).
 // A handwriting link (/pad, /snap) is opened on a tablet or phone that is not
 // signed in: its token stands for the member (src/routes/hand.js).
 const isHandDevice = (p) =>
@@ -60,7 +67,13 @@ const isLiveDevice = (p) => /^\/api\/live\/device\/[A-Za-z0-9_-]{20,64}$/.test(c
 const isExplainDevice = (p) => /^\/api\/explain\/device\/[A-Za-z0-9_-]{20,64}(\/videos(\/[A-Za-z0-9_-]{16,32}\/(data|finish))?)?$/.test(canon(p));
 // Checking a password reset link (src/routes/auth.js): the token is the key.
 const isResetCheck = (p) => /^\/api\/user\/reset\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
-const isPublicApi = (p) => isResetCheck(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase()) || (/^\/api\/hive-bridge\/(hello|poll|result|script|approve|setup\.sh)$/i.test(canon(p)) || /^\/api\/hive-mcp$/i.test(canon(p)));
+// Confirming a new email from the link in the email (src/email-change.js): the token is the key.
+const isEmailConfirm = (p) => /^\/api\/user\/email\/confirm\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
+const isPublicApi = (p) => isResetCheck(p) || isEmailConfirm(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
+// The Engineering pages a visitor may try without an account: the hub, the labs and
+// the first lessons (BLUEPRINT.md §6 decision 7). Kept identical to the client's list in
+// client/src/pages/engineering/guest.ts (tests/engineering-guest.test.js).
+const ENGINEERING_GUEST_PATH = /^\/engineering(\/(labs|00-0[01]-[a-z0-9-]+))?\/?$/;
 function isPublicPath(p) {
   if (isApi(p)) return isPublicApi(p);
   if (p === "/auth" || p.startsWith("/auth/")) return true; // sign-in page + OAuth
@@ -70,6 +83,7 @@ function isPublicPath(p) {
   if (/^\/live\/d\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet joining a Live room
   if (/^\/explain\/pad\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet recording an explanation
   if (p === "/lab" || p.startsWith("/lab/")) return true; // the Engineering lab (src/engineering/lab.js, RISKS.md R13)
+  if (ENGINEERING_GUEST_PATH.test(p)) return true; // try Engineering before signing up (client/src/pages/engineering/guest.ts)
   if (p.startsWith("/uploads/")) return false;
   // Static assets (scripts, styles, fonts, images, manifest) — not pages.
   return /\.(js|mjs|css|map|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|avif|ico|webmanifest|json|txt|wasm)$/i.test(p);
@@ -187,19 +201,20 @@ function createAccessControl() {
       res.set("Cache-Control", "no-store");
       if (isApi(p)) return res.status(403).json(privatePayload(settings));
       if (wantsHtml(req)) {
-        return res.status(403).type("html").send(comingSoonHtml({ message: settings.private_mode.message }));
+        return res.status(403).type("html").send(comingSoonHtml({ message: settings.private_mode.message, ink: settings.ui_ink === "on" }));
       }
       return res.status(403).type("text").send("NexoraGuru is private right now");
     }
+
+    // Full maintenance: a real 503 for everyone but staff (src/authz/maintenance.js).
+    if (settings.maintenance.full && !hasAnyAdminPerm(req) && serveMaintenance(req, res, settings.maintenance)) return;
 
     // Admin → Site map (src/sitemap.js): parts switched off, staff only or
     // coming soon. The older feature flags are the same switch.
     const part = isApi(p) && sitemap.partForApi(canon(p));
     if (part) {
       const mode = sitemap.effectiveModes(settings)[part.id];
-      const who = { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req), hive: mayUseHive(req) };
-      // Hive doesn't exist to anyone but admins and the owner: the plain 404.
-      if (sitemap.isHive(part) && !who.hive && !who.owner) return res.status(404).json({ ok: false, error: "API endpoint not found" });
+      const who = { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req) };
       if (!sitemap.allowed(mode, who, part)) {
         return res.status(403).json({
           ok: false,
@@ -284,6 +299,7 @@ module.exports = {
   featureFor,
   initAdminSystem,
   isPublicPath,
+  ENGINEERING_GUEST_PATH,
   loadUserAccess,
   privatePayload,
   socketAccess,

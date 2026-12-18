@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "title": "A first design: a small website",
+  "seed": 7,
+  "blocks": [
+    { "id": "users", "type": "users", "name": "Visitors", "settings": { "perSecond": 120, "timeoutMs": 2000 } },
+    { "id": "lb", "type": "balancer", "name": "Load balancer", "settings": { "managed": true } },
+    { "id": "web-a", "type": "server", "name": "Web server A", "settings": {} },
+    { "id": "web-b", "type": "server", "name": "Web server B", "settings": {} },
+    { "id": "db", "type": "database", "name": "Database", "settings": {} }
+  ],
+  "links": [
+    { "from": "users", "to": "lb" },
+    { "from": "lb", "to": "web-a" },
+    { "from": "lb", "to": "web-b" },
+    { "from": "web-a", "to": "db" },
+    { "from": "web-b", "to": "db" }
+  ],
+  "traffic": { "pattern": "steady", "seconds": 30 },
+  "failures": [],
+  "method": {},
+  "decisions": []
+}

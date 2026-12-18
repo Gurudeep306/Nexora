@@ -2,14 +2,23 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+/* Nexora Ink (01 §11.27): no outer box; rows 44 (comfortable) or 36 (compact);
+   no sideways scroll unless the page opts in with scrollX (the first column then sticks). */
+function Table({
+  className,
+  density,
+  scrollX,
+  ...props
+}: React.ComponentProps<"table"> & { density?: "comfortable" | "compact"; scrollX?: boolean }) {
   return (
     <div
       data-slot="table-container"
+      data-scroll-x={scrollX || undefined}
       className="relative w-full overflow-x-auto"
     >
       <table
         data-slot="table"
+        data-density={density}
         className={cn("w-full caption-bottom text-sm", className)}
         {...props}
       />
@@ -63,10 +72,11 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+function TableHead({ className, numeric, ...props }: React.ComponentProps<"th"> & { numeric?: boolean }) {
   return (
     <th
       data-slot="table-head"
+      data-numeric={numeric || undefined}
       className={cn(
         "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-ui-foreground [&:has([role=checkbox])]:pr-0",
         className
@@ -76,10 +86,11 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   )
 }
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+function TableCell({ className, numeric, ...props }: React.ComponentProps<"td"> & { numeric?: boolean }) {
   return (
     <td
       data-slot="table-cell"
+      data-numeric={numeric || undefined}
       className={cn(
         "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         className

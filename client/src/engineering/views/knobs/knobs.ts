@@ -18,6 +18,8 @@ export interface KnobDef {
   id: string
   /** message id of its name */
   label: string
+  /** its name already in the lesson's own words (a lesson's knob, from its `label` block); used instead of `label` */
+  name?: string
   /** the values a learner may choose, in order; the first is the default */
   values: readonly KnobValue[]
   /** how a number is shown */
@@ -36,6 +38,9 @@ export function knobValue(def: KnobDef, knobs: RunRecord['knobs']): KnobValue {
   return v !== undefined && def.values.includes(v) ? v : def.values[0]
 }
 
+/** A knob's name in words: the lesson's own, else its message. */
+export const knobName = (t: Translator, def: KnobDef): string => def.name ?? t(def.label)
+
 /** A value in words: "300 ms", "On", "Off", or the value itself. */
 export function valueText(t: Translator, def: KnobDef, v: KnobValue): string {
   if (typeof v === 'boolean') return v ? t('eng.ui.knobs.on') : t('eng.ui.knobs.off')
@@ -49,7 +54,7 @@ export function changedText(t: Translator, defs: readonly KnobDef[], before: Run
   for (const d of defs) {
     const a = knobValue(d, before)
     const b = knobValue(d, after)
-    if (a !== b) parts.push(`${t(d.label)}: ${valueText(t, d, b)}`)
+    if (a !== b) parts.push(`${knobName(t, d)}: ${valueText(t, d, b)}`)
   }
   return parts.join('; ')
 }

@@ -1,0 +1,58 @@
+# Nexora Ink kit pictures (docs/redesign/01 §14.4): every /kit section in a
+# real browser, in light, dark, 360 px, forced colours and more contrast;
+# axe, page errors, sideways scroll and the approved pictures in
+# tests/ink-shots/kit/. A new or changed picture is approved by committing it
+# from this run's "ink-pictures" artifact. Until the first set is approved,
+# a section without an approved picture is reported, not failed; add
+# --require-baselines once tests/ink-shots/kit/ holds the set.
+name: Ink kit pictures
+
+on:
+  pull_request:
+    paths:
+      - 'client/src/**'
+      - 'scripts/redesign/kit-shots.mjs'
+      - 'tests/ink-shots/**'
+      - '.github/workflows/ink-pictures.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ink-pictures-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    name: Ink kit in a browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --prefix client --no-audit --no-fund
+      - name: Playwright (the image's own version)
+        run: npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
+      - name: Build the site
+        run: npm run build --prefix client
+      - name: Every kit section, every set-up
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/redesign/kit-shots.mjs --serve --out e2e-out/kit
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ink-pictures
+          path: e2e-out
+          retention-days: 14

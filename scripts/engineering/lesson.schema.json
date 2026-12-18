@@ -46,6 +46,10 @@
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
       "description": "the last date every fact was checked against its source"
     },
+    "draft": {
+      "type": "boolean",
+      "description": "a lesson waiting for the owner's approval (LESSON-SPEC.md §7): only staff can open it, and it is left out of the course list, search and the Courses map until this field is removed"
+    },
     "minutes": {
       "type": "integer",
       "minimum": 1,

@@ -191,6 +191,8 @@ async function notify(realtime, recipient, actor, type, ref) {
       [recipient, actor, actor, recipient, recipient, actor],
     );
     if (skip) return;
+    // New activity on the same thing brings back anything snoozed about it (Inbox).
+    if (ref?.link) await require("./inbox").wakeOnActivity(recipient, { link: String(ref.link) });
     await run("INSERT INTO social_notifications(username, actor, type, post_id, comment_id, created_at, ref) VALUES(?,?,?,?,?,?,?)", [
       recipient,
       actor,

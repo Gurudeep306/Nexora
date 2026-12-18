@@ -16,8 +16,10 @@
 */
 import type { EngineEvent, RunRecord, SiteHandler } from '../../contracts.ts'
 import type { SandboxApp, SandboxOptions } from '../../engines/sandbox/engine.ts'
-import { nexoraBrowser, BROWSER_VERSION, type BrowserAction } from '../../engines/browser/core/browser.ts'
+import { nexoraBrowser, BROWSER_VERSION, type Asking, type BrowserAction } from '../../engines/browser/core/browser.ts'
 import { merger, stepsByAction } from '../merge.ts'
+import { machineEngine, MACHINE_VERSION, type MachineAction } from '../../engines/machine/core/engine.ts'
+import { assemble } from '../../engines/machine/core/machine.ts'
 import type { StepRange } from '../run.ts'
 
 /** One step of a story: a browser action, or several started together. */
@@ -30,6 +32,11 @@ export interface StoryInputs {
   entry: string
   /** the host the app answers on, e.g. "shop.example" */
   host: string
+  /**
+   * Be the system (P40): the learner plays the host. No code answers it; each
+   * request waits for a `respond` action in the record (roles/server.ts).
+   */
+  played?: boolean
 }
 
 /**
@@ -43,6 +50,36 @@ export interface StoryRecord extends RunRecord {
   actions: StoryAction[]
 }
 
+/**
+ * A story on the toy machine (Module 15, P42): no browser and no server, only
+ * the machine's 16 cells and the learner's steps. The cells may be written as
+ * a person reads them ('add 14') or as numbers.
+ */
+export interface MachineStoryRecord extends RunRecord {
+  engine: 'machine'
+  inputs: { cells: (number | string)[] }
+  actions: MachineAction[]
+}
+
+/** Either kind of story a lesson scene plays. */
+export type SceneStory = StoryRecord | MachineStoryRecord
+
+export function machineStory(cells: (number | string)[], actions: MachineAction[], knobs: RunRecord['knobs'] = {}): MachineStoryRecord {
+  return { engine: 'machine', engineVersion: MACHINE_VERSION, seed: 1, inputs: { cells: [...cells] }, knobs, actions: [...actions] }
+}
+
+/** The machine's cells as numbers ('add 14' → 62). */
+export const machineCells = (cells: readonly (number | string)[]): number[] => cells.map((c) => (typeof c === 'number' ? c : assemble([c])[0]))
+
+/** Plays a machine story: one story step per action, the machine's start being step 1. */
+export async function playMachine(record: MachineStoryRecord): Promise<StoryRun> {
+  const engine = machineEngine()
+  await engine.start({ ...record, inputs: { cells: machineCells(record.inputs.cells) } })
+  const events = [...engine.events()]
+  engine.stop()
+  return { files: {}, steps: stepsByAction(events), events }
+}
+
 export interface StoryDeps {
   sandbox(options: SandboxOptions): Promise<SandboxApp>
   /** other sites the story reaches (a test fake, another origin) */
@@ -53,6 +90,8 @@ export interface StoryRun {
   files: Record<string, string>
   steps: StepRange[]
   events: EngineEvent[]
+  /** a played host's request still waiting for the learner's answer */
+  asking?: Asking | null
 }
 
 /** A story record with its version filled in. */
@@ -66,14 +105,16 @@ export function withKnobs(record: StoryRecord, knobs: RunRecord['knobs']): Story
 }
 
 /** The same record cut after its first `n` actions (what the scrubber's "run to n" means). */
-export function firstActions(record: StoryRecord, n: number): StoryRecord {
+export function firstActions<R extends SceneStory>(record: R, n: number): R {
   return { ...record, actions: record.actions.slice(0, Math.max(0, n)) }
 }
 
 /** Play a story: start both engines from the record and play its actions in order. */
-export async function playStory(record: StoryRecord, deps: StoryDeps): Promise<StoryRun> {
-  const { files, entry, host } = record.inputs
-  const app = await deps.sandbox({ files, entry, seed: record.seed })
+export async function playStory(record: SceneStory, deps: StoryDeps): Promise<StoryRun> {
+  if (record.engine === 'machine') return playMachine(record)
+  const { files, entry, host, played } = record.inputs
+  // A played host has no app: the learner answers (Be the system).
+  const app = played ? null : await deps.sandbox({ files, entry, seed: record.seed })
   const run = merger()
   let action = 0
   // The browser's engine is built before its site handler can be called, so the handler reads it late.
@@ -81,11 +122,11 @@ export async function playStory(record: StoryRecord, deps: StoryDeps): Promise<S
   // The app is reached through this handler, so the server's events land between the browser's send and receive.
   const served: SiteHandler = async (req) => {
     if (box.browser) run.take('browser', box.browser.events(), action)
-    const res = await app.handler(req)
-    run.take('sandbox', app.events(), action)
+    const res = await app!.handler(req)
+    run.take('sandbox', app!.events(), action)
     return res
   }
-  const browser = nexoraBrowser({ sites: { ...(deps.sites ?? {}), [host]: served } })
+  const browser = nexoraBrowser({ sites: { ...(deps.sites ?? {}), ...(app ? { [host]: served } : {}) }, played: played ? [host] : [] })
   box.browser = browser
   await browser.start({ ...record, actions: [] })
   for (const step of record.actions) {
@@ -93,10 +134,11 @@ export async function playStory(record: StoryRecord, deps: StoryDeps): Promise<S
     await (Array.isArray(step) ? Promise.all(step.map((a) => browser.act(a))) : browser.act(step))
     run.take('browser', browser.events(), action)
   }
+  const asking = browser.state().asking
   browser.stop()
-  app.stop()
+  app?.stop()
   const events = run.events()
-  return { files: { ...files }, steps: stepsByAction(events), events }
+  return { files: { ...files }, steps: stepsByAction(events), events, ...(played ? { asking } : {}) }
 }
 
 /** The events of a run that belong to its first `n` actions (the scrubber's "state at step n"). */

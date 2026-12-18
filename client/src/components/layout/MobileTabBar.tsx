@@ -13,14 +13,14 @@ import { tStandard } from '@/lib/motion'
 export function MobileTabBar() {
   const { pathname } = useLocation()
   const dock = useDock()
-  const { pathOn, isStaff, mayHive } = useSite()
+  const { pathOn, isStaff } = useSite()
 
   if (isDockFocusRoute(pathname)) return null
 
   const pages = dock.pinned
     .map((id) => DOCK_BY_ID.get(id))
     .filter(
-      (i): i is DockItem => !!i && !!i.to && !i.external && !i.action && !i.to.includes('?') && (!i.staffOnly || isStaff) && (!i.hiveOnly || mayHive) && pathOn(i.to),
+      (i): i is DockItem => !!i && !!i.to && !i.external && !i.action && !i.to.includes('?') && (!i.staffOnly || isStaff) && pathOn(i.to),
     )
     .slice(0, 5)
   // Search is in the top bar on every page, so the bar holds pages only

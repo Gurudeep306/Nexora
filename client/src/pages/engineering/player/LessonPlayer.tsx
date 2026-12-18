@@ -26,6 +26,7 @@ import { LessonStage } from './LessonStage'
 import { line } from './text'
 import { AiCheckBox, CheckBox, CodeSlice, DrillBox, Md, PlacementPanel, PredictBox, PrivacyPanel, ProgressPanel, SourcesList } from './parts'
 import type { ProgressStore } from './store'
+import { useCheckVariant } from './checkVariant'
 import './player.css'
 
 export interface LessonPlayerProps {
@@ -40,6 +41,8 @@ export interface LessonPlayerProps {
   onChooseDevice?: (on: boolean) => void
   /** the staff preview: a note at the top, nothing sent */
   preview?: boolean
+  /** the studio and the lesson runner (P10): show this step's scene on the stage, whatever is scrolled into view */
+  pinStep?: string
 }
 
 const play = cachedPlayer(playInPage)
@@ -78,7 +81,7 @@ function download(name: string, data: unknown) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, onChooseDevice, preview }: LessonPlayerProps) {
+export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, onChooseDevice, preview, pinStep }: LessonPlayerProps) {
   const t = useMemo(() => translator(lang), [lang])
   const panels = useReaderPanels()
   const [loaded, setLoaded] = useState<{ key: string; bundle: LessonBundle | null; titles: Record<string, string>; placement: PlacementBundle | null; failed: boolean } | null>(null)
@@ -100,6 +103,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
   }, [source, lesson, lang, loadKey])
   const current = loaded?.key === loadKey ? loaded : null
   const bundle = current?.bundle ?? null
+  const checkVariant = useCheckVariant(store, bundle, deeperEngines)
   const titles = current?.titles ?? {}
   const placement = current?.placement ?? null
   const failed = !!current?.failed
@@ -124,7 +128,8 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
 
   const steps = lesson.steps
   const ids = useMemo(() => steps.map((s) => s.id), [steps])
-  const active = useScrollSpy(bundle ? ids : [])
+  const spied = useScrollSpy(bundle ? ids : [])
+  const active = pinStep && ids.includes(pinStep) ? pinStep : spied
   const names = useMemo(() => headings(steps, t), [steps, t])
   const mine = progress?.lessons[lesson.id] ?? null
   const expert = !!progress?.placement[lesson.module]?.passed
@@ -177,17 +182,36 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
         return (
           <>
             <Md text={blocks[s.id]} />
-            <CheckBox
-              t={t}
-              blocks={blocks}
-              lesson={lesson}
-              best={mine?.check ?? null}
-              onCheck={async (answers) => {
-                const r = await store.check(lesson, answers)
-                await refresh()
-                return r
-              }}
-            />
+            {checkVariant.varies && !checkVariant.variant ? (
+              <div className="el-box ui-solid">
+                {checkVariant.failed ? (
+                  <p className="el-note" role="alert">
+                    {t('eng.ui.check.variant-failed')}{' '}
+                    <Button type="button" variant="outline" size="sm" onClick={checkVariant.next}>
+                      {t('eng.ui.check.again')}
+                    </Button>
+                  </p>
+                ) : (
+                  <p className="el-note" role="status">
+                    {t('eng.ui.check.variant-loading')}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <CheckBox
+                t={t}
+                blocks={checkVariant.blocks}
+                lesson={lesson}
+                best={mine?.check ?? null}
+                varies={checkVariant.varies}
+                onAgain={checkVariant.next}
+                onCheck={async (answers) => {
+                  const r = await store.check(lesson, answers, checkVariant.variant ?? undefined)
+                  await refresh()
+                  return r
+                }}
+              />
+            )}
           </>
         )
       case 'drill':
@@ -250,7 +274,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
           {stageOpen ? t('eng.ui.stage.hide') : t('eng.ui.stage.show')}
         </Button>
       </div>
-      {stageOpen && <LessonStage t={t} lang={lang} bundle={bundle} sceneName={sceneStep.scene} waiting={sceneStep.kind === 'predict' && !answered(sceneStep)} play={play} label={`${t('eng.ui.stage.title')}: ${names[sceneStep.id]}`} guru={preview ? 'preview' : canChoose ? 'yes' : 'sign-in'} />}
+      {stageOpen && <LessonStage t={t} lang={lang} bundle={bundle} stepId={sceneStep.id} sceneName={sceneStep.scene} waiting={sceneStep.kind === 'predict' && !answered(sceneStep)} play={play} label={`${t('eng.ui.stage.title')}: ${names[sceneStep.id]}`} guru={preview ? 'preview' : canChoose ? 'yes' : 'sign-in'} />}
     </section>
   ) : null
 
@@ -281,6 +305,11 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
           {preview && (
             <p className="el-preview nr-bar" role="note">
               {t('eng.ui.player.preview')}
+            </p>
+          )}
+          {lesson.draft && !preview && (
+            <p className="el-preview nr-bar" role="note">
+              {t('eng.ui.player.draft')}
             </p>
           )}
           <header className="nr-head">

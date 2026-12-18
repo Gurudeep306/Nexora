@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, CalendarCheck, Check, Moon, RotateCcw, Sun, Timer, TrendingUp, X } from 'lucide-react'
@@ -7,9 +7,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { OAUTH_KEY, useAuth } from '@/context/AuthContext'
 import { useTheme } from '@/context/ThemeContext'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import '@/components/landing/landing.css'
 import '@/components/landing/home.css'
+import { FAQ } from '@/components/landing/faq'
+import { cseItShort, gateQuestions, lessons, lessonsChapters, subjects } from '@/lib/siteCounts'
 
 /*
  * The public landing page (owner's brief, 2026-12: simple, premium, true).
@@ -27,15 +30,16 @@ import '@/components/landing/home.css'
  * captured from the running site with scripts/landing/capture.cjs). Nothing
  * moves on this page.
  *
- * Every word and number is true to the site: 3,987 GATE questions from 54
- * papers (1991-2026, src/gate/questions.json), 69 subject maps
- * (content/nexus), a judge in 30+ languages. No testimonials or logos of
+ * Every word and number is true to the site: the counts come from
+ * lib/siteCounts (written by scripts/site/counts.mjs from the question bank,
+ * the Courses tree and the judge), each naming its scope. No testimonials or logos of
  * partners until real ones exist.
  */
 
 const CTA = 'Start learning free'
 const YEAR = new Date().getFullYear()
 const SIGNUP = '/auth?mode=register'
+const LandingInk = lazy(() => import('@/pages/landing/LandingInk'))
 
 const NAV = [
   { href: '#tour', label: 'Inside' },
@@ -54,13 +58,6 @@ const POINTS: { icon: ReactNode; lead: string; text: string }[] = [
   { icon: <TrendingUp />, lead: 'Eleven levels.', text: 'XP and streaks, from Bit to ∞ Overflow.' },
 ]
 
-const FAQ: { q: string; a: string }[] = [
-  { q: 'Is NexoraGuru free?', a: 'Yes. Lessons, problems, the judge and the GATE papers cost nothing, and signing up needs no card.' },
-  { q: 'Who is it for?', a: 'Anyone learning computer science in India: first-years meeting pointers for the first time, final-years preparing for placements, GATE aspirants, and contest regulars who want to understand what they already use.' },
-  { q: 'How much of GATE CSE is here?', a: '3,987 questions from 54 papers, 1991 to 2026, each with a checked solution and its figures, plus notes, practice, timed tests and spaced review.' },
-  { q: 'Which languages can I code in?', a: 'The judge runs more than 30. Course solutions come in C++, Java, Python, JavaScript and C.' },
-  { q: 'Does it work on a phone?', a: 'Yes. Nothing to install; everything runs in the browser. Lessons, practice and GATE work on a phone. Longer code is kinder on a laptop.' },
-]
 
 
 /* ───────────────────────── header (Tailark hero header) ───────────────────────── */
@@ -177,7 +174,7 @@ function Header() {
 /* ───────────────────────── hero (Tailark hero section one) ───────────────────────── */
 
 /** A real screen of the site, in the mode the visitor is looking at (both are loaded lazily but the hero). */
-function Shot({ name, alt, eager }: { name: 'reader' | 'gate' | 'map'; alt: string; eager?: boolean }) {
+function Shot({ name, alt, eager }: { name: 'reader' | 'gate' | 'map' | 'engineering'; alt: string; eager?: boolean }) {
   const common = { width: 2400, height: 1500, decoding: 'async' as const, loading: eager ? ('eager' as const) : ('lazy' as const), className: 'lh-shot-img' }
   return (
     <>
@@ -262,13 +259,13 @@ function Hero() {
 
 /* ───────────────────────── tour (Tailark content sections, image beside text) ───────────────────────── */
 
-const TOUR: { id: string; kicker: string; title: string; text: string; points: string[]; shot: 'reader' | 'gate' | 'map'; url: string; alt: string; link: [string, string] }[] = [
+const TOUR: { id: string; kicker: string; title: string; text: string; points: string[]; shot: 'reader' | 'gate' | 'map' | 'engineering'; url: string; alt: string; link: [string, string] }[] = [
   {
     id: 'gate',
     kicker: 'GATE CSE',
     title: 'Every past paper, every answer checked',
     text: 'Practise real questions by subject and topic, see the official key, and read a solution that shows the working.',
-    points: ['3,987 questions from 54 papers, 1991 to 2026', 'Timed tests in an exam-style console', 'Missed questions come back for review'],
+    points: [cseItShort, 'Timed tests in an exam-style console', 'Missed questions come back for review'],
     shot: 'gate',
     url: 'nexoraguru.in/gate/practice',
     alt: 'GATE practice: a 2023 question on CPU scheduling and starvation, with the three correct options marked and the solution below.',
@@ -279,11 +276,22 @@ const TOUR: { id: string; kicker: string; title: string; text: string; points: s
     kicker: 'Courses',
     title: 'One map of the whole subject',
     text: 'Every subject, chapter and lesson on one map, linked by what each needs first. Nothing is locked; your progress lights it up.',
-    points: ['1,394 lessons in 331 chapters', 'Written lessons with checks you answer as you read', 'Pick up where you stopped, on any device'],
+    points: [lessonsChapters, 'Written lessons with checks you answer as you read', 'Pick up where you stopped, on any device'],
     shot: 'map',
     url: 'nexoraguru.in/courses',
     alt: 'The Courses map: subjects such as Data Structures, Discrete Mathematics and Linear Algebra, joined by arrows to what they need first.',
     link: ['See all courses', '/courses'],
+  },
+  {
+    id: 'engineering',
+    kicker: 'Nexora Engineering',
+    title: 'How software works, shown live',
+    text: 'Follow one request from your browser to a server and back. The first page times your own visit, and the lessons run real engines you drive, not videos.',
+    points: ['Your own connection, timed as the page opens', 'Send, break and fix it yourself in every lesson', 'Try the first lessons without an account'],
+    shot: 'engineering',
+    url: 'nexoraguru.in/engineering',
+    alt: 'Nexora Engineering: the visit to the page timed live, step by step: the name looked up, the secure connection, the page asked for and drawn, then the path of modules.',
+    link: ['Open Nexora Engineering', '/engineering'],
   },
 ]
 
@@ -346,8 +354,8 @@ function Tour() {
 
 function Stats() {
   const items = [
-    ['3,987', 'past GATE questions, each with a checked solution'],
-    ['1,394', 'lessons across 65 subjects'],
+    [gateQuestions, 'past GATE questions (CSE, IT and DA), each with a checked solution'],
+    [lessons, `lessons across ${subjects}`],
     ['30+', 'languages on the judge'],
   ]
   return (
@@ -466,6 +474,7 @@ export default function LandingPage() {
   // Signed-in people normally go straight to the app; "/?preview" shows them the public page.
   const [params] = useSearchParams()
   const preview = params.has('preview')
+  const ink = useInk()
 
   if (!loading && user && !preview) return <Navigate to="/hub" replace />
   // GitHub/Google callbacks land on "/": send them on to finish sign-in.
@@ -476,6 +485,12 @@ export default function LandingPage() {
     /* storage blocked */
   }
   if (!preview && (oauthPending || oauthReturn)) return <Navigate to="/auth" replace />
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <LandingInk />
+      </Suspense>
+    )
 
   return (
     <div className="lh min-h-dvh bg-bg-app text-text-primary">

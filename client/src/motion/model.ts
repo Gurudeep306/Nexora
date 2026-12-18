@@ -12,8 +12,15 @@
 
 import type { PartKind, PartLoad } from './parts.tsx'
 
-/** What a block's colour means. Colour is only ever state (docs/ui/premium.md). */
-export type Tone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted' | 'cat1' | 'cat2' | 'cat3'
+/**
+ * What a block's colour means. Colour is only ever state (docs/ui/premium.md).
+ * Stored tones are the first row; `visited` and `named` came with the Ink
+ * figure grammar (docs/redesign/03 §G6). The figure-grammar state names
+ * (`current`, `compared`, …; `FigState` in grammar.ts) are accepted wherever a
+ * tone is and are stored as their tone when a step is recorded.
+ */
+export type StoredTone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted' | 'cat1' | 'cat2' | 'cat3' | 'visited' | 'named'
+export type Tone = StoredTone | 'untouched' | 'current' | 'compared' | 'ghost' | 'group1' | 'group2' | 'group3'
 
 /** A side of a box. */
 export type Side = 'left' | 'right' | 'top' | 'bottom'
@@ -32,8 +39,8 @@ export interface Field {
   tone?: Tone
 }
 
-/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis · part: a machine drawn with its insides (parts.tsx). */
-export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot' | 'part'
+/** record: data + references · cell: one value · circle: a node · bar: a timeline bar · gate: a logic gate · keys: several keys side by side (a B-tree node) · dot: a point on an axis · part: a machine drawn with its insides (parts.tsx) · card: a class or an object (its name, then a row per field, a rule, then a row per method; layout.ts `cardRows`). */
+export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'dot' | 'part' | 'card'
 
 /** Logic gate drawn by a 'gate' block. */
 export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
@@ -79,6 +86,10 @@ export interface Link {
   flow?: boolean
   /** Drawn dashed (an optional or implied relation). */
   dashed?: boolean
+  /** Traffic moving along it, drawn as dots travelling from `from` to `to`: 1 light, 2 steady, 3 heavy (density is the rate). Still under reduced motion. */
+  traffic?: 1 | 2 | 3
+  /** UML ends (class diagrams): a hollow triangle at `to` (extends, implements) in place of the arrowhead, a hollow diamond at `from` (the whole that has the part). */
+  ends?: { head?: 'triangle'; tail?: 'diamond' }
 }
 
 /** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
@@ -97,7 +108,7 @@ export interface Pointer {
  * `cell`s whose `caption` is the name and whose `under` says what the value
  * was before this step.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -125,7 +136,7 @@ export interface Structure {
   order?: (string | null)[]
   /** tree: children per block, [left, right] for a binary tree (null keeps the side). */
   children?: Record<string, (string | null)[]>
-  /** graph: positions in grid units (columns, rows). */
+  /** graph and classes: positions in grid units (columns, rows). Classes: each column is as wide, and each row as tall, as its largest card anywhere in the run, so nothing moves. */
   at?: Record<string, [number, number]>
   /** hash: chain head per bucket index. */
   chains?: (string | null)[]
@@ -194,6 +205,12 @@ export interface Structure {
    * A token keeps one lane for its whole life, so it only ever slides along it.
    */
   place?: Record<string, string>
+  /**
+   * filemap: the layer bands, top to bottom (pages, routes, services, data,
+   * shared). Each file's band is its `place` (file block id → layer id); its
+   * order inside the band is `order`. Imports are the frame's links.
+   */
+  layers?: { id: string; label: string }[]
   /** pipeline: the words over the line before the first stage and over the answered requests ("Waiting", "Answered"). */
   ends?: [string, string]
   /** list: records without a slot, shown floating under the row, beside the record they join. */
@@ -207,6 +224,8 @@ export interface Note {
   line?: number
   /** Short status line, e.g. "found at index 3". */
   result?: string
+  /** The step's id ("swap", "phase:merge"): a `phase:` id gets a long tick on the Ink scrubber (03 §G3). */
+  id?: string
 }
 
 export interface Frame {
@@ -250,8 +269,24 @@ export interface LessonMaker {
   make: (inputs: Record<string, string>) => Lesson
 }
 
-/** Tones; cat1–cat3 tell groups apart (K-map groups, sets) where no state applies. */
-export const TONES: Tone[] = ['base', 'active', 'focus', 'done', 'warn', 'error', 'muted', 'cat1', 'cat2', 'cat3']
+/** Stored tones; cat1–cat3 tell groups apart (K-map groups, sets) where no state applies. The old names stay for one release after the Ink flip (03 §G6). */
+export const TONES: StoredTone[] = ['base', 'active', 'focus', 'done', 'warn', 'error', 'muted', 'cat1', 'cat2', 'cat3', 'visited', 'named']
+
+/** The figure-grammar state names, as aliases of stored tones (docs/redesign/03 §G6 table). */
+export const TONE_ALIASES: Record<Exclude<Tone, StoredTone>, StoredTone> = {
+  untouched: 'base',
+  current: 'active',
+  compared: 'focus',
+  ghost: 'muted',
+  group1: 'cat1',
+  group2: 'cat2',
+  group3: 'cat3',
+}
+
+/** The stored tone for any tone or state name. */
+export function storedTone(t: Tone): StoredTone {
+  return (TONE_ALIASES as Record<string, StoredTone>)[t] ?? (t as StoredTone)
+}
 
 /** Parse "5, 2, 9" into numbers; throws a plain-language error. */
 export function parseNumbers(text: string, { min = 1, max = 10 } = {}): number[] {

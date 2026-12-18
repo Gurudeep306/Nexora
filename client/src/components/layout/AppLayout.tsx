@@ -20,14 +20,33 @@ import { PartOff, SectionOff } from '@/components/site/SectionOff'
 import { DUR, EASE_EMPHASIZED } from '@/lib/motion'
 import { useIdleReady } from '@/lib/idle'
 import { paletteIsMounted, queuePalette } from './palette'
+import { useInk } from '@/lib/ink'
+import { AppErrorBoundary } from '@/components/shell/feedback/PageError'
 
 // Not needed to draw a page: loaded as their own chunks once the browser is
 // idle (lib/idle.ts), so every page paints and answers sooner.
+// The Nexora Ink frame: only staff see it before the flip, so it stays out of everyone's first load.
+const InkShell = lazy(() => import('@/components/shell/InkShell').then((m) => ({ default: m.InkShell })))
+// The admin console has its own frame with nothing from the member app (06 F0).
+const AdminFrame = lazy(() => import('@/components/admin/console/ink/AdminFrame').then((m) => ({ default: m.AdminFrame })))
 const CommandPalette = lazy(() => import('./CommandPalette').then((m) => ({ default: m.CommandPalette })))
 const AgentPanel = lazy(() => import('./AgentPanel').then((m) => ({ default: m.AgentPanel })))
 const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) => ({ default: m.TeacherHost })))
 
 export function AppLayout() {
+  const ink = useInk()
+  const { pathname } = useLocation()
+  // Nexora Ink draws its own frame (docs/redesign/02-shell.md §2); the old body stays for everyone else until the flip.
+  if (ink)
+    return (
+      <AppErrorBoundary>
+        <Suspense fallback={null}>{pathname === '/admin' || pathname.startsWith('/admin/') ? <AdminFrame /> : <InkShell />}</Suspense>
+      </AppErrorBoundary>
+    )
+  return <OldLayout />
+}
+
+function OldLayout() {
   const location = useLocation()
   // Workspace pages (the solver) use the full width; everything else sits in a centred column.
   // Solving and reading use the whole window.
@@ -65,7 +84,7 @@ export function AppLayout() {
     }
   }, [wake])
 
-  // Start every page at the top.
+  // Start every page at the top (Nexora Ink's InkShell restores scroll instead, 02-shell.md §21.4).
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [location.pathname])

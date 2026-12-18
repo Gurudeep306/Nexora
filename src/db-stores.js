@@ -4,7 +4,8 @@
 //
 //   core   users, sessions, progress, submissions, problems, social, GATE …
 //          (everything a student's pages read and write; joined together a lot)
-//   hive   the staff AI workspace (hive_*): only ever used with each other
+//   hive   tables of the former Hive workspace (hive_*), kept so their data
+//          stays where it is; Hive now runs as its own app
 //   files  uploaded files and statement images, stored in chunks
 //   cache  data the server can always rebuild (translations, catalog snapshot).
 //          catalog_meta stays in core: triggers on problems bump it, and a
@@ -22,8 +23,8 @@
 const STORES = ['core', 'hive', 'files', 'cache', 'logs'];
 
 const FILES = new Set(['uploads', 'upload_chunks', 'statement_media', 'statement_media_chunks']);
-const CACHE = new Set(['translation_cache', 'catalog_snapshot']);
-const LOGS = new Set(['audit_log', 'code_replays']);
+const CACHE = new Set(['translation_cache', 'catalog_snapshot', 'idem_keys', 'login_fail']);
+const LOGS = new Set(['audit_log', 'code_replays', 'eng_errors', 'eng_health', 'client_errors', 'runner_checks', 'service_checks', 'vitals']);
 
 /** The store a table belongs to. */
 function storeOfTable(name) {

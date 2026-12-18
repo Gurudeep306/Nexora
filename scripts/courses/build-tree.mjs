@@ -61,6 +61,8 @@ function engineeringCourse() {
       const file = path.join(dir, mod, l, 'lesson.json')
       if (!fs.existsSync(file)) continue
       const lesson = JSON.parse(fs.readFileSync(file, 'utf8'))
+      // a draft waits for the owner's approval (docs/engineering/LESSON-SPEC.md §7)
+      if (lesson.draft) continue
       const en = fs.readFileSync(path.join(dir, mod, l, 'en.md'), 'utf8')
       const title = en.match(/^@@ title\s*\n+([^\n]+)/m)?.[1]?.trim() ?? lesson.slug
       lessons.push({ id: lesson.id, n: Number(lesson.id.slice(0, 2)), title, href: `/courses/engineering/${lesson.id}-${lesson.slug}`, minutes: lesson.minutes || undefined })

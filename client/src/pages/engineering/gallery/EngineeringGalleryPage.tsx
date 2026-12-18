@@ -7,16 +7,24 @@
   phone width and in the pseudo-language. The owner approves the parts and
   the first diagram of each kind here (VISUALS.md §7.2, §7.5).
 
+  P11 adds the Project map: the shop project read here by tree-sitter, its
+  live path from a stored run (tests/fixtures/engineering/map/shop-run.json,
+  made by scripts/engineering/map-fixture.mjs), "What breaks", the phone list
+  and a public GitHub project.
+
+  P40 adds "Be the system" (RolesSection.tsx): the learner plays the server,
+  the balancer, the DNS server and the database's scheduler.
+
   P07 adds the Why chain, time travel, two worlds and the what-if knobs
   (docs/engineering/phases/P07-why-time.md); the knobs play the story again
   with the real engines in this page.
 
-  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs) so
+  Each section has its own address (?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design|message|machine) so
   it can be reviewed and photographed on its own; ?mode=light|dark shows one
   mode only (the axe pass uses it).
 */
 import type { ReactNode } from 'react'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/ui'
 import { useTheme } from '@/context/ThemeContext'
@@ -30,12 +38,19 @@ import { PartIcon, PART_KINDS, PART_LOADS } from '@/motion/parts'
 import { TwoWorlds } from '@/engineering/views/time/TwoWorlds'
 import { KnobLab } from '@/engineering/views/knobs/KnobLab'
 import { STORY_KNOBS } from '@/engineering/views/knobs/knobs'
-import { playStory, type StoryRecord, type StoryRun } from '@/engineering/views/time/story'
+import { machineStory, playMachine, playStory, type StoryRecord, type StoryRun } from '@/engineering/views/time/story'
+import type { MachineAction } from '@/engineering/engines/machine/core/engine'
 import { Sandbox } from '@/engineering/engines/sandbox/engine'
 import pilotRun from '../../../../../tests/fixtures/engineering/events/pilot.json'
 import busyRun from '../../../../../tests/fixtures/engineering/events/busy.json'
 import noResendRun from '../../../../../tests/fixtures/engineering/events/pilot-no-resend.json'
 import slowRun from '../../../../../tests/fixtures/engineering/events/pilot-slow.json'
+import addressesRun from '../../../../../tests/fixtures/engineering/data/addresses.json'
+import shopMapRun from '../../../../../tests/fixtures/engineering/map/shop-run.json'
+import designRuns from '../../../../../tests/fixtures/engineering/design/runs.json'
+import { LoadedDesign } from '@/engineering/views/design/LoadedDesign'
+import { LoadedMap, RepoMap } from '@/engineering/views/map/LoadedMap'
+import { ServerPlay, BalancerPlay, DnsPlay, SchedulerPlay } from './RolesSection'
 import './gallery.css'
 
 interface Run {
@@ -47,6 +62,7 @@ interface Run {
 }
 const pilot = pilotRun as unknown as Run
 const busy = busyRun as unknown as Run
+const addresses = addressesRun as unknown as Run
 const noResend = noResendRun as unknown as Run
 const slow = slowRun as unknown as Run
 
@@ -62,7 +78,7 @@ const playHere = (record: StoryRecord): Promise<StoryRun> => playStory(record, {
 const seqOf = (r: Run, kind: string) => r.events.find((e) => e.kind === kind)?.seq ?? 0
 const stepOfSeq = (r: Run, seq: number) => Math.max(0, r.steps.findIndex((s) => seq >= s.from && seq <= s.to))
 const VIEWS: ViewId[] = ['browser', 'wire', 'server', 'code']
-const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs'] as const
+const SECTIONS = ['stage', 'states', 'parts', 'diagrams', 'why', 'time', 'worlds', 'knobs', 'map', 'roles', 'design', 'message', 'data', 'machine'] as const
 /** "Wide" examples are wide only where the window is: on a phone they follow the window like a lesson would. */
 const WIDE = typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1024px)').matches ? ('wide' as const) : undefined
 type Section = (typeof SECTIONS)[number]
@@ -110,6 +126,89 @@ function StageSection({ only }: { only: 'light' | 'dark' | null }) {
       </Case>
       <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
         <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} {...common} views={VIEWS} lang="pseudo" layout="phone" initialStep={4} />}</Modes>
+      </Case>
+    </>
+  )
+}
+
+/** The message view: a form POST and its answer, the request picker, a phone, the pseudo-language, and no request yet. */
+function MessageSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const common = { provenance: 'Recorded' as const, files: pilot.files, file: 'server.js', events: pilot.events, steps: pilot.steps }
+  return (
+    <>
+      <Case title={t('eng.ui.gallery.wide')}>
+        <Modes only={only} label={t('eng.ui.gallery.wide')}>{(label) => <Stage label={label} {...common} views={['message', 'wire']} lang="en" layout={WIDE} initialStep={1} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.phone')} phone>
+        <Modes only={only} label={t('eng.ui.gallery.phone')}>{(label) => <Stage label={label} {...common} views={['message', 'wire']} lang="en" layout="phone" initialStep={1} />}</Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} {...common} views={['message', 'wire']} lang="pseudo" layout="phone" initialStep={4} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.empty')}>
+        <Modes only={only} label={t('eng.ui.gallery.empty')}>{(label) => <Stage label={label} {...common} events={[]} steps={[]} views={['message']} lang="en" layout={WIDE} />}</Modes>
+      </Case>
+    </>
+  )
+}
+
+/** The Data view (lane A's ask 3): what the server's stores hold after each step. */
+function DataSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const common = { provenance: 'Recorded' as const, files: pilot.files, file: 'server.js', events: addresses.events, steps: addresses.steps }
+  return (
+    <>
+      <Case title={t('eng.ui.gallery.wide')}>
+        <Modes only={only} label={t('eng.ui.gallery.wide')}>{(label) => <Stage label={label} {...common} views={['data', 'server']} lang="en" layout={WIDE} initialStep={2} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.phone')} phone>
+        <Modes only={only} label={t('eng.ui.gallery.phone')}>{(label) => <Stage label={label} {...common} views={['data', 'server']} lang="en" layout="phone" initialStep={1} />}</Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} {...common} views={['data']} lang="pseudo" layout="phone" initialStep={4} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.empty')}>
+        <Modes only={only} label={t('eng.ui.gallery.empty')}>{(label) => <Stage label={label} {...common} events={[]} steps={[]} views={['data']} lang="en" layout={WIDE} />}</Modes>
+      </Case>
+    </>
+  )
+}
+
+/** The toy machine of Module 15 (P42): the sum of 3, 2, 1 one instruction at a time, an overflow, and a name as bytes. */
+const MACHINE_SUM = ['load 13', 'add 14', 'store 13', 'load 14', 'subtract 15', 'store 14', 'ifzero 8', 'jump 0', 'load 13', 'print', 'stop', 0, 0, 0, 3, 1]
+function useMachine(cells: (number | string)[], actions: MachineAction[]): StoryRun | null {
+  const [run, setRun] = useState<StoryRun | null>(null)
+  const key = JSON.stringify([cells, actions])
+  useEffect(() => {
+    let live = true
+    const [c, a] = JSON.parse(key) as [(number | string)[], MachineAction[]]
+    void playMachine(machineStory(c, a)).then((r) => live && setRun(r))
+    return () => {
+      live = false
+    }
+  }, [key])
+  return run
+}
+
+function MachineSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const sum = useMachine(MACHINE_SUM, Array.from({ length: 30 }, () => ({ type: 'step' as const })))
+  const bytes = useMachine([], [{ type: 'encode', text: 'Asha', cell: 0 }, { type: 'encode', text: 'आशा', cell: 0 }, { type: 'set', cell: 15, value: 300 }])
+  if (!sum || !bytes) return <p role="status">{t('eng.ui.stage.playing')}</p>
+  return (
+    <>
+      <Case title={t('eng.ui.gallery.wide')}>
+        <Modes only={only} label={t('eng.ui.gallery.wide')}>{(label) => <Stage label={label} events={sum.events} steps={sum.steps} views={['machine', 'bytes']} provenance="Model" lang="en" layout={WIDE} initialStep={3} />}</Modes>
+      </Case>
+      <Case title={t('eng.ui.gallery.phone')} phone>
+        <Modes only={only} label={t('eng.ui.gallery.phone')}>{(label) => <Stage label={label} events={sum.events} steps={sum.steps} views={['machine', 'bytes']} provenance="Model" lang="en" layout="phone" initialStep={sum.steps.length - 1} />}</Modes>
+      </Case>
+      <Case title={`${t('eng.ui.view.bytes')} · ${t('eng.ui.gallery.wide')}`}>
+        <Modes only={only} label={`${t('eng.ui.view.bytes')} · ${t('eng.ui.gallery.wide')}`}>{(label) => <Stage label={label} events={bytes.events} steps={bytes.steps} views={['bytes', 'machine']} provenance="Model" lang="en" layout={WIDE} initialStep={2} />}</Modes>
+      </Case>
+      <Case title={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`} phone>
+        <Modes only={only} label={`${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`}>{(label) => <Stage label={label} events={bytes.events} steps={bytes.steps} views={['bytes', 'machine']} provenance="Model" lang="pseudo" layout="phone" initialStep={3} />}</Modes>
       </Case>
     </>
   )
@@ -303,6 +402,96 @@ function KnobsSection({ only }: { only: 'light' | 'dark' | null }) {
   )
 }
 
+const shopMap = shopMapRun as unknown as { files: Record<string, string>; events: EngineEvent[] }
+
+function MapSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const flow = t('eng.ui.gallery.map-flow')
+  const impact = t('eng.ui.gallery.map-impact')
+  const phone = `${t('eng.ui.gallery.map')} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`
+  const repo = t('eng.ui.map.repo.title')
+  return (
+    <>
+      <Case title={flow}>
+        <Modes only={only} label={flow}>{(label) => <LoadedMap label={label} files={shopMap.files} events={shopMap.events} lang="en" layout={WIDE} initialStep={5} initialFile="services/orders.js" />}</Modes>
+      </Case>
+      <Case title={impact}>
+        <Modes only={only} label={impact}>{(label) => <LoadedMap label={label} files={shopMap.files} events={shopMap.events} lang="en" layout={WIDE} initialFile="lib/money.js" initialImpact />}</Modes>
+      </Case>
+      <Case title={phone} phone>
+        <Modes only={only} label={phone}>{(label) => <LoadedMap label={label} files={shopMap.files} events={shopMap.events} lang="pseudo" layout="phone" initialFile="routes/orders.js" initialImpact />}</Modes>
+      </Case>
+      <Case title={repo}>
+        <Modes only={only} label={repo}>{(label) => <RepoMap label={label} lang="en" layout={WIDE} />}</Modes>
+      </Case>
+    </>
+  )
+}
+
+type DesignRun = { files: Record<string, string>; events: EngineEvent[]; steps: { from: number; to: number }[] }
+const design = designRuns as unknown as { parking: DesignRun; race: DesignRun; change: { before: Record<string, string>; after: Record<string, string> }; changeSplit: { before: Record<string, string>; after: Record<string, string> }; smells: Record<string, string> }
+
+/** The code design view (P44): checks, the run alive, the race on two threads, and a change request on two designs. */
+function DesignSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const checks = t('eng.ui.gallery.design-checks')
+  const running = t('eng.ui.gallery.design-running')
+  const race = t('eng.ui.gallery.design-race')
+  const tangled = t('eng.ui.gallery.design-change-tangled')
+  const split = t('eng.ui.gallery.design-change-split')
+  const phone = `${running} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`
+  return (
+    <>
+      <Case title={checks}>
+        <Modes only={only} label={checks}>{(label) => <LoadedDesign label={label} files={design.smells} lang="en" layout={WIDE ? 'wide' : undefined} initialFinding={0} />}</Modes>
+      </Case>
+      <Case title={running}>
+        <Modes only={only} label={running}>{(label) => <LoadedDesign label={label} files={design.parking.files} events={design.parking.events} steps={design.parking.steps} lang="en" layout={WIDE ? 'wide' : undefined} initialMode="running" />}</Modes>
+      </Case>
+      <Case title={race}>
+        <Modes only={only} label={race}>{(label) => <Stage label={label} events={design.race.events} steps={design.race.steps} views={['sequence', 'design']} provenance="Live" lang="en" files={design.race.files} layout={WIDE} initialStep={design.race.steps.length - 1} />}</Modes>
+      </Case>
+      <Case title={tangled}>
+        <Modes only={only} label={tangled}>{(label) => <LoadedDesign label={label} files={design.change.after} change={design.change} lang="en" layout={WIDE ? 'wide' : undefined} initialMode="change" />}</Modes>
+      </Case>
+      <Case title={split}>
+        <Modes only={only} label={split}>{(label) => <LoadedDesign label={label} files={design.changeSplit.after} change={design.changeSplit} lang="en" layout={WIDE ? 'wide' : undefined} initialMode="change" />}</Modes>
+      </Case>
+      <Case title={phone} phone>
+        <Modes only={only} label={phone}>{(label) => <LoadedDesign label={label} files={design.parking.files} events={design.parking.events} steps={design.parking.steps} lang="pseudo" layout="phone" initialMode="running" />}</Modes>
+      </Case>
+    </>
+  )
+}
+
+function RolesSection({ only }: { only: 'light' | 'dark' | null }) {
+  const t = translator('en')
+  const server = t('eng.ui.gallery.role-server')
+  const phone = `${server} · ${t('eng.ui.gallery.pseudo')} · ${t('eng.ui.gallery.phone')}`
+  const lb = t('eng.ui.gallery.role-lb')
+  const dns = t('eng.ui.gallery.role-dns')
+  const db = t('eng.ui.gallery.role-db')
+  return (
+    <>
+      <Case title={server}>
+        <Modes only={only} label={server}>{(label) => <ServerPlay label={label} lang="en" layout={WIDE} />}</Modes>
+      </Case>
+      <Case title={phone} phone>
+        <Modes only={only} label={phone}>{(label) => <ServerPlay label={label} lang="pseudo" layout="phone" />}</Modes>
+      </Case>
+      <Case title={lb}>
+        <Modes only={only} label={lb}>{() => <BalancerPlay lang="en" />}</Modes>
+      </Case>
+      <Case title={dns}>
+        <Modes only={only} label={dns}>{() => <DnsPlay lang="en" />}</Modes>
+      </Case>
+      <Case title={db}>
+        <Modes only={only} label={db}>{() => <SchedulerPlay lang="en" />}</Modes>
+      </Case>
+    </>
+  )
+}
+
 export default function EngineeringGalleryPage() {
   const [params] = useSearchParams()
   const t = translator('en')
@@ -318,6 +507,12 @@ export default function EngineeringGalleryPage() {
     time: t('eng.ui.gallery.time'),
     worlds: t('eng.ui.gallery.worlds'),
     knobs: t('eng.ui.gallery.knobs'),
+    map: t('eng.ui.gallery.map'),
+    roles: t('eng.ui.gallery.roles'),
+    design: t('eng.ui.gallery.design'),
+    message: t('eng.ui.gallery.message'),
+    data: t('eng.ui.gallery.data'),
+    machine: t('eng.ui.gallery.machine'),
   }
   return (
     <div className="eg">
@@ -339,6 +534,12 @@ export default function EngineeringGalleryPage() {
         {section === 'time' && <TimeSection only={only} />}
         {section === 'worlds' && <WorldsSection only={only} />}
         {section === 'knobs' && <KnobsSection only={only} />}
+        {section === 'map' && <MapSection only={only} />}
+        {section === 'roles' && <RolesSection only={only} />}
+        {section === 'message' && <MessageSection only={only} />}
+        {section === 'data' && <DataSection only={only} />}
+        {section === 'design' && <DesignSection only={only} />}
+        {section === 'machine' && <MachineSection only={only} />}
       </section>
     </div>
   )

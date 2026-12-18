@@ -1,0 +1,82 @@
+diff --git a/client/src/components/sc/tooltip.tsx b/client/src/components/sc/tooltip.tsx
+index 94586266..4522a4e1 100644
+--- a/client/src/components/sc/tooltip.tsx
++++ b/client/src/components/sc/tooltip.tsx
+@@ -1,15 +1,25 @@
+ // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
+ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
+ import { cn } from "@/lib/utils"
++import { useInk } from "@/lib/ink"
+ 
++/*
++  Nexora Ink (01 §11.21): the first tooltip waits 400ms; a neighbour opened
++  within 300ms of the last one closing shows at once (Base UI's group timeout).
++*/
+ function TooltipProvider({
+-  delay = 0,
++  delay,
++  closeDelay,
++  timeout,
+   ...props
+ }: TooltipPrimitive.Provider.Props) {
++  const ink = useInk()
+   return (
+     <TooltipPrimitive.Provider
+       data-slot="tooltip-provider"
+-      delay={delay}
++      delay={delay ?? (ink ? 400 : 0)}
++      closeDelay={closeDelay ?? (ink ? 0 : undefined)}
++      timeout={timeout ?? (ink ? 300 : undefined)}
+       {...props}
+     />
+   )
+@@ -19,14 +29,22 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
+   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+ }
+ 
+-function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
+-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
++function TooltipTrigger({ delay, closeDelay, ...props }: TooltipPrimitive.Trigger.Props) {
++  const ink = useInk()
++  return (
++    <TooltipPrimitive.Trigger
++      data-slot="tooltip-trigger"
++      delay={delay ?? (ink ? 400 : undefined)}
++      closeDelay={closeDelay ?? (ink ? 0 : undefined)}
++      {...props}
++    />
++  )
+ }
+ 
+ function TooltipContent({
+   className,
+   side = "top",
+-  sideOffset = 4,
++  sideOffset,
+   align = "center",
+   alignOffset = 0,
+   children,
+@@ -36,19 +54,20 @@ function TooltipContent({
+     TooltipPrimitive.Positioner.Props,
+     "align" | "alignOffset" | "side" | "sideOffset"
+   >) {
++  const ink = useInk()
+   return (
+     <TooltipPrimitive.Portal>
+       <TooltipPrimitive.Positioner
+         align={align}
+         alignOffset={alignOffset}
+         side={side}
+-        sideOffset={sideOffset}
+-        className="isolate z-50"
++        sideOffset={sideOffset ?? (ink ? 6 : 4)}
++        className="ink-positioner isolate z-50"
+       >
+         <TooltipPrimitive.Popup
+           data-slot="tooltip-content"
+           className={cn(
+-            "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-ui-foreground px-3 py-1.5 text-xs text-ui-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
++            "ink-pop z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-ui-foreground px-3 py-1.5 text-xs text-ui-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+             className
+           )}
+           {...props}

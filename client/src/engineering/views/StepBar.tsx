@@ -25,14 +25,22 @@ export interface StepBarProps {
   onReplay(): void
   onShowcase(on: boolean): void
   onCode(open: boolean): void
+  /** Next as an ordinary button, where the screen's primary action is elsewhere (the Design Studio's Run). */
+  quietNext?: boolean
 }
+
+/** One number formatter per language: making one is costly, and the bar draws on every step (RISKS.md R54). */
+const FORMATS = new Map<string, Intl.NumberFormat>()
 
 /** "0.5×", "1×", "2×" in the learner's number format. */
 function speedText(lang: string, s: number): string {
-  return `${new Intl.NumberFormat(lang === 'pseudo' ? 'en' : lang).format(s)}×`
+  const locale = lang === 'pseudo' ? 'en' : lang
+  let f = FORMATS.get(locale)
+  if (!f) FORMATS.set(locale, (f = new Intl.NumberFormat(locale)))
+  return `${f.format(s)}×`
 }
 
-export function StepBar({ t, step, total, title, speed, showcase, codeButton, codeOpen, onStep, onSpeed, onReplay, onShowcase, onCode }: StepBarProps) {
+export function StepBar({ t, step, total, title, speed, showcase, codeButton, codeOpen, onStep, onSpeed, onReplay, onShowcase, onCode, quietNext }: StepBarProps) {
   const empty = total === 0
   const first = step <= 0
   const last = step >= total - 1
@@ -45,7 +53,7 @@ export function StepBar({ t, step, total, title, speed, showcase, codeButton, co
         <ChevronLeft aria-hidden="true" />
       </button>
       <span className="ev-count">{t('eng.ui.step-of', { step: empty ? 0 : step + 1, total })}</span>
-      <button type="button" className="ev-btn" data-primary="true" onClick={() => onStep(step + 1)} disabled={empty || last}>
+      <button type="button" className="ev-btn" data-primary={quietNext ? undefined : 'true'} onClick={() => onStep(step + 1)} disabled={empty || last}>
         {t('eng.ui.next-step')}
         <ChevronRight aria-hidden="true" />
       </button>

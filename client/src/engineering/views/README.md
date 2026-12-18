@@ -28,14 +28,18 @@ engines ──events──► merge.ts (one numbered list, per-action steps)
 | `run.ts` | Step ranges: `rangeOf` (clamped), `upTo`, `inStep`, `stepOf`, `requestAround`, `eventLine` |
 | `merge.ts` | `merger()` puts several engines' events in one order and renumbers causes; `stepsByAction` makes the story steps |
 | `grammar.ts` | The one visual grammar: actor icons, chips, state tones. Every view takes its look from here (a test checks) |
+| `data/` | The Data view (lane A's ask 3): what each of the server's stores holds after the step, from the Sandbox's `db.*` events; one table per store (shadcn/ui's table parts), rows marked New, Changed or Removed in words and colour; a wide table scrolls in its own box (`tests/engineering-data-view.test.js`, gallery `?section=data`) |
 | `wire/` | The Wire: `m.wire` from `http.send`/`http.receive`/`cache.hit`/`cors.block` (or the server's `http.request`/`http.response`). Scrolls inside its own box on long runs |
 | `server/` | The Server: `m.pipeline`, one token per request sliding through middleware, route, handler and stores |
+| `message/` | The message view: one HTTP exchange as HTTP/1.1 writes it on the wire (RFC 9112 §2–4), each message in four labelled parts (start line with its three words named, field lines, the empty line, the content with its length in bytes); a button per exchange so far picks which one is shown (it selects that request's event). `message.ts` is pure (`messageState`, `wireText`, `byteLength`, `fieldOf`); tests in `tests/engineering-message-view.test.js` |
 | `browser/` | The browser window: address bar, page, dialog, history, cookies, cache, page requests (`state.ts` is pure) |
 | `code/` | The Code pane (CodeMirror through `adapters/codemirror.ts`) and `lines.ts`: lines run per step, the line of an event, the event at a line |
 | `diagrams/` | The diagram kinds of VISUALS.md §7.3 recorded with Motion, their gallery samples, and `DiagramStage` |
 | `why/` | P07. `chain.ts`: an event's causes walked back to a line, a sourced rule or the learner's action; `WhyPanel.tsx`: the panel beside the stage (a sheet on phones) |
 | `time/` | P07. `story.ts`: a story as a `RunRecord` played on the real Browser model and Sandbox; `Scrubber.tsx`: the time scrubber; `worlds.ts` + `TwoWorlds.tsx`: two runs lined up, first difference marked |
 | `knobs/` | P07. `knobs.ts`: knob definitions (the Browser model's `latencyMs`, `laxByDefault`); `KnobLab.tsx`: turn a knob, the story plays again, compare with the first run |
+| `CodeDesignView.tsx`, `design/` | P44. The code design view (Nexora Motion's `classes` kind): Classes (a project's class cards and their four relationships, laid out by ELK; a design check lights what it names), Running (objects appear beside their class with live field values, the latest call drawn between object cards, a lost update marked on its field and in words), Change (a requirement's footprint before and after). `design/scene.ts` builds the frames; `design/LoadedDesign.tsx` reads files in the browser first; on a phone the picture keeps readable text and scrolls inside its box, following what each step lights |
+| `SequenceView.tsx`, `design/sequence.ts` | P44. The same run as a sequence: each message (new, call, return) written as it happens between objects, and, when the program has threads, a lane per thread on a timeline with the running one lit |
 
 The parts (server, cache, database…) are drawn by Nexora Motion itself:
 `client/src/motion/parts.tsx`, used as the `part` block shape and by
@@ -45,7 +49,7 @@ The parts (server, cache, database…) are drawn by Nexora Motion itself:
 
 `/engineering-gallery` (staff only): every view, part and diagram in every
 state, light and dark side by side, at phone width and in the
-pseudo-language. `?section=stage|states|parts|diagrams|why|time|worlds|knobs`, `&mode=light|dark`.
+pseudo-language. `?section=stage|states|parts|diagrams|why|time|worlds|knobs|map|roles|design|message`, `&mode=light|dark`.
 It draws the recorded runs in `tests/fixtures/engineering/events/`.
 
 ## Check it
@@ -54,6 +58,8 @@ It draws the recorded runs in `tests/fixtures/engineering/events/`.
 node --test tests/nexora-motion-engineering.test.js     # geometry, labels, unit tests
 node --test tests/engineering-why.test.js               # Why chains, scrub = run, two worlds, knobs
 node scripts/engineering/views-fixtures.mjs --check     # fixture runs up to date
+node --test tests/engineering-code-design-view.test.js  # P44: class, object and sequence pictures
+node scripts/engineering/design-fixture.mjs --check    # P44: the gallery's stored runs
 node scripts/engineering/gallery-check.cjs              # axe light/dark, 1280/360 px, keyboard
 ```
 
