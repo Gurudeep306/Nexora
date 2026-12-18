@@ -59,9 +59,9 @@ const PARTS = [
 
   { id: "ai_tutor", label: "AI tutor", api: "^/api/(agent|ai)(/|$)", flag: "ai_tutor", files: ["client/src/components/agent/", "src/routes/agent.js"] },
 
-  { id: "analytics", label: "Analytics", pages: "^/analytics(/|$)", api: "^/api/(performance|stats)(/|$)", files: ["client/src/pages/AnalyticsPage.tsx", "client/src/components/analytics/"] },
-  { id: "achievements", label: "Achievements", pages: "^/achievements(/|$)", files: ["client/src/pages/AchievementsPage.tsx", "client/src/components/achievements/"] },
-  { id: "bookmarks", label: "Bookmarks", pages: "^/bookmarks(/|$)", api: "^/api/bookmarks(/|$)", files: ["client/src/pages/BookmarksPage.tsx"] },
+  { id: "analytics", label: "Analytics", pages: "^/analytics(/|$)", api: "^/api/(performance|stats)(/|$)", files: ["client/src/pages/ink/AnalyticsInk.tsx", "src/analytics/summary.js", "src/routes/you.js"] },
+  { id: "achievements", label: "Milestones", pages: "^/(achievements|milestones)(/|$)", api: "^/api/milestones(/|$)", files: ["client/src/pages/ink/MilestonesInk.tsx", "src/milestones.js"] },
+  { id: "bookmarks", label: "Saved", pages: "^/(bookmarks|saved)(/|$)", api: "^/api/(bookmarks|saved)(/|$)", files: ["client/src/pages/saved/", "src/routes/saved.js"] },
   { id: "profiles", label: "Profiles", pages: "^/(u|profile)(/|$)", api: "^/api/profiles(/|$)", files: ["client/src/pages/ProfilePage.tsx", "client/src/components/profile/"] },
 
   // Always on: sign-in, settings, the look and Admin can't be switched off here.
