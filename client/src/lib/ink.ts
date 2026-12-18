@@ -1,6 +1,11 @@
 /*
   The Nexora Ink switch (docs/redesign/07-build-order.md §1, 01 §2.1).
 
+  Since phase 13b (the owner's call, 2026-12-18) Nexora Ink is the only look:
+  `inkOn()` and `useInk()` answer true and the first paint always sets
+  <html data-ui="ink">. What follows describes the old switch, kept until its
+  last callers go.
+
   The site setting `ui_ink` (Admin → Site) is `off`, `staff` or `on`. The
   first-paint script in index.html sets <html data-ui="ink"> before React runs,
   from (in this order):
@@ -11,7 +16,6 @@
   SiteContext refreshes the cache whenever /api/site/status answers and flips
   the attribute live (`syncInk`). Components only ever call `useInk()`.
 */
-import { useSyncExternalStore } from 'react'
 
 export type InkMode = 'off' | 'staff' | 'on'
 
@@ -30,32 +34,18 @@ export function inkWanted(site: InkMode, isStaff: boolean, tabOverride: '1' | '0
   return site === 'on' || (site === 'staff' && isStaff)
 }
 
-/** True when this tab shows Nexora Ink. Reads <html data-ui>, set before first paint. */
+/**
+ * True: Nexora Ink is the site's only look since the owner's call to delete
+ * the old one (phase 13b, 2026-12-18). Kept as a function while the old
+ * branches are taken out, page by page.
+ */
 export function inkOn(): boolean {
-  return typeof document !== 'undefined' && document.documentElement.dataset.ui === 'ink'
+  return true
 }
 
-const listeners = new Set<() => void>()
-let observer: MutationObserver | null = null
-
-function subscribe(cb: () => void): () => void {
-  listeners.add(cb)
-  if (!observer && typeof MutationObserver !== 'undefined') {
-    observer = new MutationObserver(() => listeners.forEach((l) => l()))
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ui'] })
-  }
-  return () => {
-    listeners.delete(cb)
-    if (!listeners.size && observer) {
-      observer.disconnect()
-      observer = null
-    }
-  }
-}
-
-/** Re-renders when the switch flips (Admin changes it, or a staff member uses ?ink=). */
+/** Always true (phase 13b): the old look is gone. Kept while its branches are removed. */
 export function useInk(): boolean {
-  return useSyncExternalStore(subscribe, inkOn, () => false)
+  return true
 }
 
 function read(store: Storage | undefined, key: string): string | null {
@@ -92,11 +82,10 @@ export function setInkAttribute(on: boolean) {
  * value and whether this person is staff for the next first paint, honours
  * ?ink=1 / ?ink=0 for staff, and applies the result now.
  */
-export function syncInk(site: InkMode, isStaff: boolean) {
-  write(globalThis.localStorage, INK_SITE_KEY, site)
-  write(globalThis.localStorage, INK_STAFF_KEY, isStaff ? '1' : null)
-  const q = new URLSearchParams(location.search).get('ink')
-  if (isStaff && (q === '1' || q === '0')) write(globalThis.sessionStorage, INK_SESSION_KEY, q)
-  if (!isStaff) write(globalThis.sessionStorage, INK_SESSION_KEY, null)
-  setInkAttribute(inkWanted(site, isStaff, isStaff ? tabOverride() : null))
+export function syncInk(_site?: InkMode, _isStaff?: boolean) {
+  // One look (phase 13b): forget the old switch's cache and per-tab override, and keep Ink on.
+  write(globalThis.localStorage, INK_SITE_KEY, null)
+  write(globalThis.localStorage, INK_STAFF_KEY, null)
+  write(globalThis.sessionStorage, INK_SESSION_KEY, null)
+  setInkAttribute(true)
 }
