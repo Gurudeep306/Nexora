@@ -1,15 +1,19 @@
 /*
-  Milestones under Nexora Ink (docs/redesign/04-practice-gate.md §4.1): a
-  typeset record of what you've done and the next few within reach. Plain
-  names, "3 / 5" progress, the date earned and "% of members" as rarity. No
-  XP, no lock tiles, no game names, no zero tiles (D26). Hidden milestones
-  are only counted until earned. Data: GET /api/profile/:me/milestones
-  (src/milestones.js).
+  Milestones (lane P-B; research: docs/redesign/polish/research/progress.md):
+  what you've earned and the next few within reach, as cards. Next: a
+  progress bar and "3 more to go"; Earned: a grid of badges with the date and
+  "% of members" as rarity (Duolingo's shelf, Apple Fitness awards); All:
+  grouped, the ones not earned yet dimmed with their progress. Plain names,
+  no XP, no lock tiles (D26); hidden milestones are only counted until
+  earned. Data: GET /api/profile/:me/milestones (src/milestones.js).
 */
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
 import { IndexTemplate } from '@/components/page/templates'
+import { Illustrated } from '@/components/page/Illustrated'
+import { Award } from '@/components/icon/lucide'
+import { Icon } from '@/components/icon/Icon'
 import { useAuth } from '@/context/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
@@ -50,23 +54,46 @@ const groupName = (g: string) => GROUP_NAME[g] ?? g.charAt(0).toUpperCase() + g.
 const date = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 const pct = (s: number | null) => (s == null ? null : s < 0.01 && s > 0 ? 'under 1% of members' : `${Math.round(s * 100)}% of members`)
 
-function Row({ it }: { it: Item }) {
+const nf = (v: number) => v.toLocaleString('en-IN')
+
+/** One milestone as a card: earned (a medal, the date) or on its way (a bar, what's left). */
+function Card({ it }: { it: Item }) {
   const share = pct(it.share)
+  const earned = !!it.earnedAt
+  const p = Math.round((it.progress / Math.max(1, it.target)) * 100)
   return (
-    <li className="msi-row">
-      <span className="msi-glyph" data-earned={it.earnedAt ? '' : undefined} aria-hidden="true" />
-      <span className="msi-name">{it.name}</span>
-      <span className="msi-progress tnum">
-        {it.earnedAt ? (
-          <>earned {date(it.earnedAt)}</>
-        ) : (
-          <span aria-label={`${it.progress} of ${it.target}`}>
-            {it.progress.toLocaleString('en-IN')} / {it.target.toLocaleString('en-IN')}
-          </span>
-        )}
+    <li className="msi-card" data-earned={earned || undefined}>
+      <span className="msi-medal" aria-hidden="true">
+        <Icon icon={Award} size={24} />
       </span>
-      <span className="msi-share tnum">{share ?? ''}</span>
+      <span className="msi-card-text">
+        <span className="msi-group-word">{groupName(it.group)}</span>
+        <span className="msi-name">{it.name}</span>
+        {earned ? (
+          <span className="msi-meta tnum">Earned {date(it.earnedAt!)}</span>
+        ) : (
+          <>
+            <span className="msi-bar" role="progressbar" aria-valuemin={0} aria-valuemax={it.target} aria-valuenow={it.progress} aria-label={`${it.name}: ${nf(it.progress)} of ${nf(it.target)}`}>
+              <span style={{ inlineSize: `${Math.max(p ? 3 : 0, p)}%` }} />
+            </span>
+            <span className="msi-meta tnum">
+              {nf(it.progress)} of {nf(it.target)} · {nf(it.remaining)} more to go
+            </span>
+          </>
+        )}
+        {share && <span className="msi-share tnum">{share}</span>}
+      </span>
     </li>
+  )
+}
+
+function Cards({ items }: { items: Item[] }) {
+  return (
+    <ul className="msi-cards">
+      {items.map((it) => (
+        <Card key={it.id} it={it} />
+      ))}
+    </ul>
   )
 }
 
@@ -81,13 +108,9 @@ function Grouped({ items }: { items: Item[] }) {
       {groups.map(([g, list]) => (
         <section key={g} className="msi-group" aria-labelledby={`msi-g-${g}`}>
           <h2 id={`msi-g-${g}`} className="msi-h">
-            {groupName(g)}
+            {groupName(g)} <span className="msi-h-count tnum">{list.filter((x) => x.earnedAt).length} of {list.length}</span>
           </h2>
-          <ul className="msi-list">
-            {list.map((it) => (
-              <Row key={it.id} it={it} />
-            ))}
-          </ul>
+          <Cards items={list} />
         </section>
       ))}
     </>
@@ -106,7 +129,6 @@ export default function MilestonesInk() {
   const list = tab === 'earned' ? d?.earned : tab === 'all' ? d?.all : d?.next
   return (
     <IndexTemplate
-      variant="narrow"
       header={
         <PageHeader
           title="Milestones"
@@ -138,20 +160,29 @@ export default function MilestonesInk() {
           Loading…
         </p>
       ) : !list?.length ? (
-        <div className="msi-empty">
-          <p className="msi-quiet">{tab === 'earned' ? 'Your first milestone is one solve away.' : 'Nothing here yet.'}</p>
-          <Link to="/problems" className="msi-link">
-            Open a problem
-          </Link>
-        </div>
-      ) : tab === 'next' ? (
-        <ul className="msi-list">
-          {list.map((it) => (
-            <Row key={it.id} it={it} />
-          ))}
-        </ul>
+        <Illustrated
+          scene="badge"
+          title={tab === 'earned' ? 'Your first badge is one solve away' : 'Nothing here yet'}
+          text="Milestones come from what you do: solving problems, coming back day after day, harder problems and other judges."
+          steps={[
+            { label: 'Open a problem', to: '/problems' },
+            { label: 'See what is next', to: '?tab=next' },
+          ]}
+        />
       ) : (
-        <Grouped items={list} />
+        <>
+          {tab !== 'all' && total > 0 && (
+            <div className="msi-summary">
+              <span className="msi-summary-bar" aria-hidden="true">
+                <span style={{ inlineSize: `${Math.round((d.counts.earned / total) * 100)}%` }} />
+              </span>
+              <span className="msi-quiet tnum">
+                {nf(d.counts.earned)} of {nf(total)} earned · {Math.round((d.counts.earned / total) * 100)}%
+              </span>
+            </div>
+          )}
+          {tab === 'all' ? <Grouped items={list} /> : <Cards items={list} />}
+        </>
       )}
       {d?.counts.hidden ? (
         <p className="msi-quiet msi-hidden">
