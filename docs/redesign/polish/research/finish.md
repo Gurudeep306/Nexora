@@ -34,3 +34,24 @@ and Linear's rule that navigation recedes
 Scope: the app (`data-shell-sidebar` from the shell, `data-shell-admin` from
 Admin). Landing and sign-in are left as they are. We used no Brilliant
 assets, fonts or code: only the measured proportions.
+
+## Round 2: further than the reference (owner: "improvise it way ahead")
+
+- **Subject art** (`components/ink/SubjectArt.tsx`): every subject gets its
+  own geometric picture, drawn in code from its id (12 compositions, turned and
+  mirrored by a hash, in three tones of its stream's hue). Brilliant's course
+  icons inspired it, but nothing is copied. Plain SVG, no gradients, hidden
+  from screen readers.
+- **Pressable**: the main button stands on a 2px edge and sinks onto it when
+  pressed. Link cards rise 2px under the pointer. Both stay still under
+  reduced motion.
+- **The answer moment** (GATE practice and lesson checks): options are white
+  rows with a 2px edge. A right answer fills green and settles with one small
+  pulse; a wrong pick turns red with a short nudge. The verdict is a tinted
+  card whose check mark draws itself. Icon and word always come with the
+  colour, following research on quiz feedback that shows both answers and
+  never uses colour alone
+  ([screensdesign](https://screensdesign.com/articles/mobile-quiz-wrong-answer-feedback-ux/);
+  [CMU, 2026](https://www.cmu.edu/news/stories/archives/2026/may/design-tweaks-that-keep-students-learning)).
+- **Compact Home** (owner: "the homepage boxes are big"): shorter number
+  cards, Start here kept to two lines, and launch tiles as one row each.

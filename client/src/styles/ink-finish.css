@@ -79,3 +79,85 @@
   font-weight: 560;
   letter-spacing: -0.015em;
 }
+
+/* 7. Things you can press feel pressable: the main button stands on a 2px edge of its own colour
+   and sinks onto it when pressed; link cards rise 2px under the pointer. Still under reduced motion. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:is([data-variant='primary'], [data-variant='danger-solid']) {
+  box-shadow: 0 2px 0 0 color-mix(in oklab, currentColor 18%, var(--primary)), 0 1px 3px rgb(0 0 0 / 0.12);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:is([data-variant='primary'], [data-variant='danger-solid']):not(:disabled, [aria-disabled='true']):active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 0 transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(a.pm-card, button.pm-card, .cx-card, .ci-card, .adi-pulse-card) {
+    transition: box-shadow var(--d-hover) var(--ease-hover), transform var(--d-hover) var(--ease-hover), background-color var(--d-hover) var(--ease-hover);
+  }
+  :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(a.pm-card, button.pm-card, .cx-card, .ci-card, .adi-pulse-card):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-raise);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] :is(a.pm-card, button.pm-card, .cx-card, .ci-card, .adi-pulse-card):hover,
+  :root[data-ui='ink'] [data-slot='button']:active { transform: none !important; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] :is(a.pm-card, button.pm-card, .cx-card, .ci-card, .adi-pulse-card):hover,
+:root[data-ui='ink'][data-reduce-motion='on'] [data-slot='button']:active { transform: none !important; }
+
+/* 8. Subject pictures (components/ink/SubjectArt.tsx) take the place of the bare number. */
+:root[data-ui='ink'] .sa { display: block; flex: none; }
+:root[data-ui='ink'] .ci-card-top:has(.ci-art) .ci-n { display: none; }
+
+/* 9. The answer moment (GATE practice and every lesson check; components/question). Options are
+   white rows with a 2px edge; a right answer fills with green and settles with one small pulse, a
+   wrong pick turns red with a short nudge, and the verdict is a tinted card with its mark in a
+   filled circle. Icon and word always come with the colour; nothing moves under reduced motion. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option {
+  border-radius: var(--r-md);
+  background-color: var(--surface-1);
+  box-shadow: inset 0 0 0 2px var(--hair);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option:hover:not(:disabled) {
+  background-color: var(--surface-1);
+  box-shadow: inset 0 0 0 2px var(--edge);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option.is-on {
+  background-color: var(--hue-blue-3);
+  box-shadow: inset 0 0 0 2px var(--link);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option[data-state='right'] {
+  background-color: var(--hue-jade-3);
+  box-shadow: inset 0 0 0 2px var(--ok);
+  animation: qc-settle 320ms var(--ease-enter);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option[data-state='wrong'] {
+  background-color: var(--hue-ruby-3);
+  box-shadow: inset 0 0 0 2px var(--err);
+  animation: qc-nudge 300ms var(--ease-enter);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option[data-state='missed'] { background-color: var(--hue-jade-3); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option[data-state='dim'] { background-color: var(--surface-1); opacity: 0.72; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict {
+  display: grid; gap: var(--s1); padding: var(--s3) var(--s4); border: 0; border-radius: var(--r-md);
+  background-color: var(--surface-2);
+  animation: qc-rise 240ms var(--ease-enter);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='right'] { background-color: var(--hue-jade-3); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='wrong'] { background-color: var(--hue-ruby-3); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict-line { display: flex; align-items: center; gap: var(--s2); margin: 0; font-weight: var(--w-label); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict-mark:not(:empty) {
+  display: inline-grid; place-items: center; flex: none; inline-size: 24px; block-size: 24px; border-radius: var(--r-full);
+  background-color: var(--text-3); color: var(--bg);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='right'] .qc-verdict-mark { background-color: var(--ok); color: var(--bg); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='wrong'] .qc-verdict-mark { background-color: var(--err); color: var(--bg); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='right'] .qc-verdict-mark svg path { stroke-dasharray: 24; animation: qc-draw 360ms var(--ease-enter) 80ms backwards; }
+@keyframes qc-settle { 40% { transform: scale(1.012); } }
+@keyframes qc-nudge { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-1px); } }
+@keyframes qc-rise { from { opacity: 0; transform: translateY(4px); } }
+@keyframes qc-draw { from { stroke-dashoffset: 24; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) :is(.qc-option, .qc-verdict, .qc-verdict-mark svg path) { animation: none !important; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] :is([data-gate-q], [data-check-q]) :is(.qc-option, .qc-verdict, .qc-verdict-mark svg path) { animation: none !important; }
