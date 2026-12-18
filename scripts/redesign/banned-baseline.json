@@ -361,15 +361,6 @@
   "gradient": 1,
   "radius": 5
  },
- "client/src/components/nexus/CourseLesson.tsx": {
-  "dashed": 1,
-  "icons": 1,
-  "radius": 2
- },
- "client/src/components/nexus/NexusPalette.tsx": {
-  "icons": 1,
-  "radius": 1
- },
  "client/src/components/nexus/NodeContent.tsx": {
   "blur": 2,
   "caps": 1,
@@ -388,30 +379,12 @@
   "motion": 1,
   "radius": 2
  },
- "client/src/components/nexus/SubjectBook.tsx": {
-  "icons": 1
- },
- "client/src/components/nexus/SubjectContents.tsx": {
-  "icons": 1
- },
- "client/src/components/nexus/SubjectExtras.tsx": {
-  "icons": 1
- },
  "client/src/components/nexus/SubjectsHub.tsx": {
   "icons": 1,
   "radius": 1
  },
  "client/src/components/nexus/TitleTrack.tsx": {
   "icons": 1
- },
- "client/src/components/nexus/extras.tsx": {
-  "blur": 2,
-  "icons": 1,
-  "radius": 5
- },
- "client/src/components/nexus/subject-contents.css": {
-  "radius": 3,
-  "texture": 10
  },
  "client/src/components/nexus/title-track.css": {
   "radius": 1,
@@ -1188,11 +1161,6 @@
   "blur": 1,
   "icons": 2,
   "radius": 4
- },
- "client/src/pages/SubjectPage.tsx": {
-  "blur": 2,
-  "icons": 1,
-  "radius": 2
  },
  "client/src/pages/SubmissionsPage.tsx": {
   "icons": 1

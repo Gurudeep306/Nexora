@@ -854,6 +854,7 @@ Index   Map   Ranks   Tutorials   Guided paths                   ← underline t
 - **Data and API**: `useNotesSubjects`, `useNotesProgress`, DSA syllabus `learn/content/dsa/syllabus`.
 - **Build steps**: rewrite `SubjectBook.tsx` on `ChapterFold` + `IndexRow`; delete the "Start reading" slab (the ReadingLine does that job) and `subject-contents.css` rules it used.
 - **Done when**: no slab inside the tab; DSA and notes subjects look identical.
+- **Premium polish (lane P-A, 2026-12-18; research `polish/research/subject-pages.md`)**: the Lessons tab now opens on the progress card (`pages/subject/SubjectHero.tsx`: a ring with the percentage, lessons and chapters done, hours left, the next lesson and the one primary, Continue or Start) and the book template's rail (In GATE: marks a paper over the last five papers from `GET /api/gate/trends`, the last ten years as a line, your accuracy and a link to the past questions; Skills: mastered of total). The rail sits beside the chapters from 1360px and under the progress card below that. Chapters are solid cards with their lessons and time and a thin bar (`ChapterFold` `facts`, `meter`). The reading line stays on the other tabs. The old page (`ClassicSubject`, `SubjectBook.tsx`, `SubjectContents.tsx`, `SubjectExtras.tsx`, `NexusPalette.tsx`, `CourseLesson.tsx`, `nexus/extras.tsx`, `subject-contents.css`) is deleted.
 
 ### D2. Questions tab (`?view=questions`)
 

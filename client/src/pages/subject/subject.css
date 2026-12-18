@@ -85,3 +85,64 @@
   :root[data-ui='ink'] .sj-map .sw-steps .sw-step:not([data-cols='2']) .sw-chapter { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--s3); align-content: center; }
   :root[data-ui='ink'] .sj-map .sw-steps .sw-step:not([data-cols='2']) .sw-n { grid-row: 1 / 3; }
 }
+
+/* The hero (SubjectHero.tsx): your progress and the next lesson, beside the subject's weight in GATE.
+   Two solid cards (the kit's pm-card); one column on phones and tablets. */
+:root[data-ui='ink'] .sj-hero { margin-block-end: var(--s6); }
+:root[data-ui='ink'] .sj-rail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+/* The rail sits beside the chapters only from 1360px (beside the sidebar the chapters need their 760px). Narrower,
+   the template would put it above everything: there it is drawn again under the progress card (.sj-rail-inline). */
+:root[data-ui='ink'] .sj-rail-inline { display: none; }
+@media (max-width: 1359.98px) {
+  :root[data-ui='ink'] .sj .tpl-book-grid:has(> .tpl-book-rail > .sj-rail) { grid-template-columns: minmax(0, 1fr); }
+  :root[data-ui='ink'] .sj .tpl-book-rail:has(> .sj-rail) { display: none; }
+  :root[data-ui='ink'] .sj-rail-inline { display: block; margin-block-end: var(--s6); }
+}
+@media (min-width: 640px) and (max-width: 1359.98px) { :root[data-ui='ink'] .sj-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:root[data-ui='ink'] .sj-progress { gap: var(--s5); }
+:root[data-ui='ink'] .sj-progress-top { display: flex; align-items: center; gap: var(--s5); min-inline-size: 0; }
+:root[data-ui='ink'] .sj-progress-text { display: grid; gap: var(--s1); min-inline-size: 0; }
+:root[data-ui='ink'] .sj-progress-big { margin: 0; color: var(--text); font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); letter-spacing: -0.01em; }
+:root[data-ui='ink'] .sj-progress-note { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sj-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); padding-block-start: var(--s4); border-block-start: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .sj-next-text { display: grid; gap: 2px; flex: 1 1 18rem; min-inline-size: 0; }
+:root[data-ui='ink'] .sj-next-kicker { margin: 0; overflow: hidden; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .sj-next-title { margin: 0; color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .sj-next-n { margin-inline-end: var(--s1); color: var(--text-3); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .sj-next-facts { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sj-next-done { margin: 0; padding-block-start: var(--s4); border-block-start: var(--hair-w) solid var(--hair); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sj-gate { align-content: start; }
+:root[data-ui='ink'] .sj-gate .pm-stat-label { color: var(--area-text); }
+:root[data-ui='ink'] .sj-gate-big { margin: 0; color: var(--text); font: var(--w-title) var(--t-num) / 1.1 var(--font-ui); letter-spacing: -0.02em; }
+:root[data-ui='ink'] .sj-gate-unit { color: var(--text-2); font-weight: var(--w-ui); font-size: var(--t-ui); }
+:root[data-ui='ink'] .sj-gate-trend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+:root[data-ui='ink'] .sj-gate-trend .pm-spark { color: var(--area-solid); }
+:root[data-ui='ink'] .sj-gate-note { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sj-gate-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); padding-block-start: var(--s3); border-block-start: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .sj-gate-mine { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sj-gate-link { display: inline-flex; align-items: center; gap: var(--s1); color: var(--link); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] a.sj-gate-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] a.sj-gate-link:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); border-radius: var(--r-xs); }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .sj-progress-top { gap: var(--s4); }
+  :root[data-ui='ink'] .sj-progress .lk-ring { inline-size: 80px !important; block-size: 80px !important; }
+  :root[data-ui='ink'] .sj-progress .lk-ring svg { inline-size: 80px; block-size: 80px; }
+  :root[data-ui='ink'] .sj-next [data-slot='button'] { flex: 1 1 100%; }
+}
+
+/* The chapters as cards: each fold is a solid card; its head shows the lessons and time, a count and a thin bar. */
+:root[data-ui='ink'] .sj-book { gap: var(--s3); max-inline-size: none; }
+:root[data-ui='ink'] .sj-book .lk-fold { border: 0; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .sj-book .lk-fold-trigger { display: grid; grid-template-columns: 16px 2ch minmax(0, 1fr) auto; column-gap: var(--s3); row-gap: var(--s2); align-items: center; min-block-size: 64px; padding: var(--s4) var(--s5); border-radius: var(--r-md); }
+:root[data-ui='ink'] .sj-book .lk-fold-n { color: var(--text-2); font-size: var(--t-ui); text-align: end; }
+:root[data-ui='ink'] .sj-book .lk-fold-title { display: grid; gap: 2px; font-size: var(--t-h4); line-height: var(--lh-h4); }
+:root[data-ui='ink'] .lk-fold-facts { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lk-fold-meter { position: relative; display: block; grid-column: 3 / -1; block-size: 4px; overflow: hidden; border-radius: var(--r-full); background-color: var(--hair); }
+:root[data-ui='ink'] .lk-fold-meter > span { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: inherit; background-color: var(--area-solid); }
+:root[data-ui='ink'] .sj-book .lk-fold[data-writing] { background-color: transparent; box-shadow: inset 0 0 0 var(--hair-w) var(--hair); }
+:root[data-ui='ink'] .sj-book .lk-fold-panel { padding-inline: var(--s5); }
+:root[data-ui='ink'] .sj-book .lk-fold-panel > .lk-index { padding-block-end: var(--s3); border-block-start: var(--hair-w) solid var(--hair); }
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .sj-book .lk-fold-trigger { column-gap: var(--s2); padding: var(--s3) var(--s4); }
+  :root[data-ui='ink'] .sj-book .lk-fold-panel { padding-inline: var(--s3); }
+}

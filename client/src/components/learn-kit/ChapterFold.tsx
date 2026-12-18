@@ -27,11 +27,15 @@ export interface ChapterFoldProps {
   current?: boolean
   /** No lesson written yet: "Being written". */
   writing?: boolean
+  /** A short line under the title ("7 lessons · about 10 h"). */
+  facts?: string
+  /** Draw a thin bar filled to the share done (chapter cards on the subject page). */
+  meter?: boolean
   children: ReactNode
   className?: string
 }
 
-export function ChapterFold({ subject, id, n, title, done, total, current = false, writing = false, children, className }: ChapterFoldProps) {
+export function ChapterFold({ subject, id, n, title, done, total, current = false, writing = false, facts, meter = false, children, className }: ChapterFoldProps) {
   const [open, setOpen] = useState(() => readFolds(subject)[id] ?? chapterOpenByDefault(done, total, current))
   const panel = useId()
   const toggle = (next: boolean) => {
@@ -49,7 +53,10 @@ export function ChapterFold({ subject, id, n, title, done, total, current = fals
               {n}
             </span>
           )}
-          <span className="lk-fold-title">{title}</span>
+          <span className="lk-fold-title">
+            {title}
+            {facts && <span className="lk-fold-facts t-num">{facts}</span>}
+          </span>
           <span className="lk-fold-count t-num">
             {writing ? (
               'Being written'
@@ -60,6 +67,11 @@ export function ChapterFold({ subject, id, n, title, done, total, current = fals
               </>
             )}
           </span>
+          {meter && !writing && total > 0 && (
+            <span className="lk-fold-meter" aria-hidden="true">
+              <span style={{ inlineSize: `${Math.round((done / total) * 100)}%` }} />
+            </span>
+          )}
         </CollapsibleTrigger>
       </h3>
       <CollapsibleContent id={panel} className="lk-fold-panel">
