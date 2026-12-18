@@ -344,6 +344,13 @@
   :root[data-ui='ink'] .ph { margin-block: var(--s4) var(--s5); }
   :root[data-ui='ink'] .ph-title { font-size: 1.75rem; line-height: 36px; }
   :root[data-ui='ink'] .ph-compact-anchor { display: none; }
+  /* "⋯" stays beside the title; any other action takes the line below, at its own width. */
+  /* The title and ⋯ share the first line; the page's buttons sit together on the next. */
+  :root[data-ui='ink'] .ph-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s3) var(--s2); }
+  :root[data-ui='ink'] .ph-actions { display: contents; }
+  :root[data-ui='ink'] .ph-titles { order: 0; flex: 1 1 calc(100% - var(--touch) - var(--s2)); min-inline-size: 0; }
+  :root[data-ui='ink'] .ph-more { order: 1; flex: none; padding-block-start: 2px; }
+  :root[data-ui='ink'] .ph-actions > :not(.ph-more) { order: 2; flex: none; max-inline-size: 100%; }
 }
 @media print { :root[data-ui='ink'] .ph-compact-anchor, :root[data-ui='ink'] .ph-actions { display: none !important; } }
 
@@ -418,8 +425,8 @@
 /* ── Phone: top bar, tab bar, You sheet (§4, §5) ───────────────────────── */
 
 :root[data-ui='ink'] .tb-phone { padding-block-start: env(safe-area-inset-top); block-size: calc(var(--topbar) + env(safe-area-inset-top)); padding-inline: var(--s2) var(--s1); gap: var(--s1); }
-:root[data-ui='ink'] .tb-back { display: inline-flex; align-items: center; gap: 2px; flex: none; max-inline-size: 40%; min-block-size: var(--touch); padding-inline: var(--s1) var(--s2); border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
-:root[data-ui='ink'] .tb-back-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .tb-back { display: inline-flex; align-items: center; gap: 2px; flex: none; min-inline-size: var(--touch); max-inline-size: 40%; min-block-size: var(--touch); padding-inline: var(--s1) var(--s2); border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
+:root[data-ui='ink'] .tb-back-label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :root[data-ui='ink'] .tb-phone-title { flex: 1 1 auto; min-inline-size: 0; padding-inline-start: var(--s2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); }
 :root[data-ui='ink'] .tb-back + .tb-phone-title { padding-inline-start: 0; }
 :root[data-ui='ink'] .tb-touch { inline-size: var(--touch); block-size: var(--touch); }

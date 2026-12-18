@@ -14,6 +14,8 @@
 :root[data-ui='ink'] .pqi-browse { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); justify-items: start; }
 :root[data-ui='ink'] .pqi-browse > :not(:first-child) { justify-self: stretch; }
 :root[data-ui='ink'] .pqi-table { overflow-x: auto; }
+/* Long subject names wrap so the counts and actions stay on screen. */
+:root[data-ui='ink'] .pqi-table td:first-child { white-space: normal; }
 :root[data-ui='ink'] .pqi-num { text-align: end; white-space: nowrap; }
 :root[data-ui='ink'] .pqi-name { color: var(--text); text-decoration: none; font-weight: var(--w-label); }
 :root[data-ui='ink'] .pqi-name:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -28,5 +30,6 @@
 }
 :root[data-ui='ink'] .pqi-primary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 @media (max-width: 767.98px) {
-  :root[data-ui='ink'] .pqi-table :is(th, td):nth-child(3) { display: none; }
+  /* Phones keep the subject, its count and the two actions; Tried and Right live in the Report. */
+  :root[data-ui='ink'] .pqi-table :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
 }

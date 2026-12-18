@@ -95,6 +95,8 @@ export function snippet(text: string | undefined, max = 140): string {
   if (!text) return ''
   const t = text
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    // List markers at the start of a line are layout, not words.
+    .replace(/^[ \t]*(?:[-+]|\d+[.)])[ \t]+/gm, '')
     // Braces from maths are real (a set); park them while stray markup braces go.
     .replace(/\$\$?([^$]*)\$\$?/g, (_, tex: string) =>
       texToPlain(tex)
