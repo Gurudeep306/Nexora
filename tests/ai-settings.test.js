@@ -101,6 +101,9 @@ test('only the owner (site.settings) sees AI settings', async () => {
   assert.ok(r.body.presets.some((p) => p.kind === 'groq'));
   assert.ok(r.body.features.some((f) => f.id === 'coach'));
   assert.equal(r.body.active, 'none');
+  // Today's use and the real budget default, for the Ink page's strip and hint.
+  assert.deepEqual(r.body.today, { tokens: 0, people: 0 });
+  assert.equal(r.body.budget.serverDefault, 200000);
   // AI is off until something is configured.
   assert.equal((await call('GET', '/api/agent/status', owner)).body.configured, false);
 });

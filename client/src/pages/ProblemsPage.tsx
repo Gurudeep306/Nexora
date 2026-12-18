@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { useInk } from '@/lib/ink'
+import { IndexTemplate as InkIndexTemplate } from '@/components/page/templates'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Dices, ListChecks } from 'lucide-react'
 import {
@@ -37,7 +39,7 @@ import '@/components/problems/problems.css'
 
 const PAGE_SIZE = 50
 
-export default function ProblemsPage() {
+function ClassicProblems() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { user } = useAuth()
   const username = user?.username ?? ''
@@ -369,4 +371,18 @@ export default function ProblemsPage() {
       </div>
     </div>
   )
+}
+
+const ProblemsInk = lazy(() => import('./problems/ProblemsInk'))
+
+/** Problems: Nexora Ink (04 §2.1) or today's look, by the site switch. */
+export default function ProblemsPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={<InkIndexTemplate.Skeleton />}>
+        <ProblemsInk />
+      </Suspense>
+    )
+  return <ClassicProblems />
 }

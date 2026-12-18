@@ -10,6 +10,7 @@ export type SettingsPageId =
   | 'privacy'
   | 'appearance'
   | 'learning'
+  | 'editor'
   | 'voice'
   | 'judges'
   | 'desktop'
@@ -29,7 +30,8 @@ export const SETTINGS_PAGES: SettingsPageDef[] = [
   { id: 'notifications', title: 'Notifications', line: 'Choose what reaches you, and when.', group: 'Account' },
   { id: 'privacy', title: 'Privacy', line: 'Who sees you, and who can reach you.', group: 'Account' },
   { id: 'appearance', title: 'Appearance', line: 'Light or dark, text size, reading font, motion and links.', group: 'App' },
-  { id: 'learning', title: 'Learning and editor', line: 'Your daily goal, GATE paper, shortcuts and the code editor.', group: 'App' },
+  { id: 'learning', title: 'Learning', line: 'Your daily goal, your GATE paper and keyboard shortcuts.', group: 'App' },
+  { id: 'editor', title: 'Editor', line: 'How the code editor looks and behaves.', group: 'App' },
   { id: 'voice', title: 'Voice and Guru', line: 'The voice that reads to you, and Guru on this device.', group: 'App' },
   { id: 'judges', title: 'Judge accounts', line: 'Link your accounts on other judges and bring in what you solved.', group: 'App' },
   { id: 'desktop', title: 'Desktop app', line: 'NexoraGuru for Mac and Windows.', group: 'App' },
@@ -72,7 +74,11 @@ export const SETTINGS_ROWS: SettingsRow[] = [
   { id: 'goal', page: 'learning', title: 'Daily goal', keywords: ['daily goal', 'goal', 'target', 'problems a day'] },
   { id: 'gate-paper', page: 'learning', title: 'GATE paper', keywords: ['gate', 'cse', 'da', 'paper', 'exam'] },
   { id: 'single-keys', page: 'learning', title: 'Single-key shortcuts', keywords: ['keyboard', 'shortcuts', 'keys', 'hotkeys'] },
-  { id: 'editor', page: 'learning', title: 'Code editor', keywords: ['editor', 'code font size', 'tab size', 'word wrap', 'minimap', 'brackets'] },
+  { id: 'font-size', page: 'editor', title: 'Code font size', keywords: ['editor', 'code font size', 'font size', 'code size'] },
+  { id: 'tab-size', page: 'editor', title: 'Tab size', keywords: ['tab', 'indent', 'spaces'] },
+  { id: 'word-wrap', page: 'editor', title: 'Word wrap', keywords: ['wrap', 'long lines'] },
+  { id: 'minimap', page: 'editor', title: 'Minimap', keywords: ['minimap', 'map'] },
+  { id: 'brackets', page: 'editor', title: 'Bracket colours', keywords: ['brackets', 'bracket colors', 'pairs'] },
   { id: 'voice', page: 'voice', title: 'Voice', keywords: ['voice', 'read aloud', 'kokoro', 'speech'] },
   { id: 'judges', page: 'judges', title: 'Linked judges', keywords: ['codeforces', 'codechef', 'atcoder', 'leetcode', 'spoj', 'handle', 'platforms'] },
   { id: 'app-download', page: 'desktop', title: 'Get the app', keywords: ['mac', 'windows', 'download', 'desktop'] },

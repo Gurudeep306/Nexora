@@ -12,6 +12,8 @@ import { Send, X } from 'lucide-react'
 import { Avatar } from '@/components/ui'
 import { useAuth } from '@/context/AuthContext'
 import { api } from '@/lib/api'
+import { useInk } from '@/lib/ink'
+import { alertLine, alertText, pushAlert } from './chat/alertText'
 import { useSocket } from '@/lib/socket'
 import { refreshPush } from '@/lib/push'
 import { openConversation } from './chat/focus'
@@ -19,6 +21,7 @@ import { messagesHref, onMessagesScreen, openChat } from './chat/quick'
 import { alertSoundOn } from './chat/sound'
 import type { Conversation, Message, People } from './chat/types'
 import './chat/alerts.css'
+import './chat/alerts-ink.css'
 
 interface Alert {
   key: number
@@ -28,10 +31,12 @@ interface Alert {
   username: string
   person: People[string] | undefined
   text: string
+  count: number
   at: number
 }
 
-const MAX = 3
+/** How long a card stays when nobody is looking at it (paused on hover and focus). */
+const STAY_MS = 6000
 /** A short, soft two-note chime (no file to download). */
 function chime() {
   try {
@@ -55,14 +60,6 @@ function chime() {
   }
 }
 
-function previewOf(m: Message): string {
-  if (m.deleted) return 'Message deleted'
-  if (m.attachment) return m.attachment.kind === 'image' ? 'Photo' : m.attachment.kind === 'audio' ? 'Voice note' : `File: ${m.attachment.name}`
-  if (m.share) return `Shared: ${m.share.title || m.share.type}`
-  if (m.poll) return `Poll: ${m.poll.question ?? ''}`.trim()
-  return m.body.replace(/```[\s\S]*?```/g, '[code]').replace(/\s+/g, ' ').trim()
-}
-
 export function MessageAlerts() {
   const { user } = useAuth()
   const me = user?.username ?? ''
@@ -72,8 +69,11 @@ export function MessageAlerts() {
   const [alerts, setAlerts] = useState<Alert[]>([])
   const convs = useRef(new Map<number, { conv: Conversation; people: People; at: number }>())
   const key = useRef(0)
-  // Cards someone is replying to stay until they send or close them.
-  const held = useRef(new Set<number>())
+  const ink = useInk()
+  const shown = useRef<Alert[]>([])
+  useEffect(() => {
+    shown.current = alerts
+  }, [alerts])
 
   // Alerts already on for this device: keep the server's copy fresh.
   useEffect(() => {
@@ -108,7 +108,7 @@ export function MessageAlerts() {
       const person = v.people[message.username]
       const name = person?.display_name || message.username
       const group = v.conv.kind === 'group' ? v.conv.title || 'Group' : null
-      const text = previewOf(message)
+      const text = alertText(message)
       if (document.visibilityState !== 'visible') {
         // In the background: the browser's notification (the service worker's
         // push covers a closed site; this covers an open but hidden tab).
@@ -121,12 +121,10 @@ export function MessageAlerts() {
         }
         return
       }
-      if (alertSoundOn()) chime()
-      const a: Alert = { key: ++key.current, convId: message.conversationId, title: name, group, username: message.username, person, text, at: Date.now() }
-      setAlerts((cur) => [a, ...cur.filter((x) => x.convId !== a.convId)].slice(0, MAX))
-      window.setTimeout(() => {
-        if (!held.current.has(a.key)) dismiss(a.key)
-      }, 7000)
+      // One chime per burst: a chat that already has a card stays quiet.
+      if (alertSoundOn() && !shown.current.some((x) => x.convId === message.conversationId)) chime()
+      const a: Alert = { key: ++key.current, convId: message.conversationId, title: name, group, username: message.username, person, text, count: 1, at: Date.now() }
+      setAlerts((cur) => pushAlert(cur, a))
     }
     socket.on('chat:message', on)
     return () => {
@@ -134,10 +132,25 @@ export function MessageAlerts() {
     }
   }, [socket, me, info])
 
+  const onMessages = onMessagesScreen(location)
+  // Alt+N (Ink) moves focus to the newest card's reply, Esc on a card dismisses it (05 §10).
+  const region = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!ink || onMessages) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.code === 'KeyN' && shown.current.length) {
+        e.preventDefault()
+        region.current?.querySelector<HTMLElement>('.ma-card [data-reply], .ma-card .ma-open')?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink, onMessages])
+
   // On the Messages screen the list itself shows what is new.
-  if (!me || onMessagesScreen(location)) return null
+  if (!me || onMessages) return null
   return (
-    <div className="ma" role="log" aria-live="polite" aria-label="New messages">
+    <div ref={region} className="ma" role="log" aria-live="polite" aria-label="New messages">
       <AnimatePresence initial={false}>
         {alerts.map((a) => (
           <motion.div key={a.key} layout initial={{ opacity: 0, y: -10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, x: 24 }} transition={{ duration: 0.18 }}>
@@ -149,7 +162,7 @@ export function MessageAlerts() {
               }}
               onClose={() => dismiss(a.key)}
               onSent={() => dismiss(a.key)}
-              onHold={() => held.current.add(a.key)}
+              ink={ink}
             />
           </motion.div>
         ))}
@@ -158,9 +171,20 @@ export function MessageAlerts() {
   )
 }
 
-function AlertCard({ a, onOpen, onClose, onSent, onHold }: { a: Alert; onOpen: () => void; onClose: () => void; onSent: () => void; onHold: () => void }) {
+function AlertCard({ a, onOpen, onClose, onSent, ink }: { a: Alert; onOpen: () => void; onClose: () => void; onSent: () => void; ink: boolean }) {
   const [reply, setReply] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [hover, setHover] = useState(false)
+  const [focused, setFocused] = useState(false)
+  // A card leaves after a while, but never while it is pointed at, focused or being answered.
+  const paused = hover || focused || reply !== null
+  useEffect(() => {
+    if (paused) return
+    const t = window.setTimeout(onClose, STAY_MS)
+    return () => window.clearTimeout(t)
+    // a.key changes when the same chat sends again, which restarts the wait
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paused, a.key])
   const send = async () => {
     const body = (reply ?? '').trim()
     if (!body) return
@@ -173,7 +197,21 @@ function AlertCard({ a, onOpen, onClose, onSent, onHold }: { a: Alert; onOpen: (
     }
   }
   return (
-    <div className="ma-card">
+    <div
+      className="ma-card"
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.stopPropagation()
+          onClose()
+        }
+      }}
+    >
       <button type="button" className="ma-open" onClick={onOpen} aria-label={`Open the chat with ${a.title}`}>
         <Avatar src={a.person?.avatar_url ?? undefined} avatar={a.person?.avatar ?? undefined} name={a.title} seed={a.username} size="md" />
         <span className="ma-text">
@@ -181,7 +219,7 @@ function AlertCard({ a, onOpen, onClose, onSent, onHold }: { a: Alert; onOpen: (
             {a.title}
             {a.group && <span className="ma-group"> · {a.group}</span>}
           </span>
-          <span className="ma-body">{a.text}</span>
+          <span className="ma-body">{ink ? alertLine(a) : a.text}</span>
         </span>
       </button>
       <button type="button" className="ma-x" onClick={onClose} aria-label="Dismiss">
@@ -189,14 +227,7 @@ function AlertCard({ a, onOpen, onClose, onSent, onHold }: { a: Alert; onOpen: (
       </button>
       {reply === null ? (
         <div className="ma-acts">
-          <button
-            type="button"
-            className="ma-act"
-            onClick={() => {
-              onHold()
-              setReply('')
-            }}
-          >
+          <button type="button" className="ma-act" data-reply="" onClick={() => setReply('')}>
             Reply
           </button>
           <button type="button" className="ma-act" onClick={onOpen}>

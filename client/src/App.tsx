@@ -10,11 +10,12 @@ const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) 
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
+import { BookmarksRoute, SavedRoute } from '@/pages/saved/SavedRoute'
 import { SiteGate } from '@/components/site/SiteGate'
 import { CallRinger } from '@/components/live/CallRinger'
 import { useActiveCall } from '@/live/activeCall'
 import { MessageAlerts } from '@/components/social/MessageAlerts'
-import { useQuickChat } from '@/components/social/chat/quick'
+import { quickChat, useQuickChat } from '@/components/social/chat/quick'
 import { createScrollKeyer } from '@/lib/scrollKeys'
 import { useInk } from '@/lib/ink'
 import { RouteFocus } from '@/components/shell/RouteFocus'
@@ -88,7 +89,6 @@ const ExplorePage = lazy(pageLoaders.ExplorePage)
 const SocialPostPage = lazy(pageLoaders.SocialPostPage)
 const SocialTagPage = lazy(pageLoaders.SocialTagPage)
 const SubmissionsPage = lazy(pageLoaders.SubmissionsPage)
-const BookmarksPage = lazy(pageLoaders.BookmarksPage)
 const InboxPage = lazy(pageLoaders.InboxPage)
 const ProfilePage = lazy(pageLoaders.ProfilePage)
 const SettingsPage = lazy(pageLoaders.SettingsPage)
@@ -101,6 +101,7 @@ const KitPage = lazy(pageLoaders.KitPage)
 // The call bar and the quick chat load only once there is a call or the chat is opened.
 const OngoingCall = lazy(() => import('@/components/live/OngoingCall').then((m) => ({ default: m.OngoingCall })))
 const QuickChat = lazy(() => import('@/components/social/chat/QuickChat').then((m) => ({ default: m.QuickChat })))
+const QuickChatInk = lazy(() => import('@/components/social/chat/QuickChatInk').then((m) => ({ default: m.QuickChatInk })))
 function CallGate() {
   const call = useActiveCall()
   return call ? (
@@ -112,12 +113,23 @@ function CallGate() {
 let quickChatUsed = false
 function QuickChatGate() {
   const { open } = useQuickChat()
+  const ink = useInk()
+  // ⌘⇧M / Ctrl+Shift+M opens or closes the quick chat from anywhere (Ink, 05 §9).
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'm') {
+        e.preventDefault()
+        quickChat.toggle()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink])
   // Once opened it stays mounted, so it can animate closed and keep its place.
   if (open) quickChatUsed = true
   return quickChatUsed ? (
-    <Suspense fallback={null}>
-      <QuickChat />
-    </Suspense>
+    <Suspense fallback={null}>{ink ? <QuickChatInk /> : <QuickChat />}</Suspense>
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
@@ -214,6 +226,18 @@ function SettingsRoute() {
       </Suspense>
     )
   return <SettingsPage />
+}
+
+const DownloadPage = lazy(() => import('@/pages/download/DownloadPage'))
+
+/** /download: the app for Mac and Windows (06 E12). Under Nexora Ink only; otherwise the landing, whose sign-in panel offers the installers. */
+function DownloadRoute() {
+  if (!useInk()) return <Navigate to="/" replace />
+  return (
+    <Suspense fallback={null}>
+      <DownloadPage />
+    </Suspense>
+  )
 }
 
 /** /theme: the Theme Centre on the old look; under Nexora Ink, Settings → Appearance at this address (docs/redesign/06 E7). */
@@ -325,6 +349,7 @@ const router = createBrowserRouter(
       <Route path="/live/:code" element={<RequireAuth><LiveRoomPage /></RequireAuth>} />
       <Route path="/welcome" element={<RequireAuth><WelcomePage /></RequireAuth>} />
       <Route path="/" element={<LandingPage />} />
+      <Route path="/download" element={<DownloadRoute />} />
       {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
       <Route path="/motion-lab" element={<MotionLabRoute />} />
       <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
@@ -405,7 +430,8 @@ const router = createBrowserRouter(
         <Route path="/social/post/:id" element={<SocialPostPage />} />
         <Route path="/social/tag/:tag" element={<SocialTagPage />} />
         <Route path="/submissions" element={<SubmissionsPage />} />
-        <Route path="/bookmarks" element={<BookmarksPage />} />
+        <Route path="/bookmarks" element={<BookmarksRoute />} />
+        <Route path="/saved" element={<SavedRoute />} />
         <Route path="/inbox" element={<InboxPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/profile/:username" element={<ProfilePage />} />

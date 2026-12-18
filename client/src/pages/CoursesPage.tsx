@@ -5,6 +5,8 @@
   is the default on phones and one tap away everywhere.
 */
 import { lazy, Suspense, useEffect, useMemo } from 'react'
+import { useInk } from '@/lib/ink'
+import { IndexTemplate } from '@/components/page/templates'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ErrorState, LoadingBlock, PageHeader, Tabs } from '@/components/ui'
 import { TutorialsPanel } from '@/components/learn/TutorialsPanel'
@@ -17,6 +19,8 @@ import { useGateExam } from '@/gate/shell/examStore'
 
 // React Flow and the map load as their own chunk, only when the map is shown.
 const CourseMap = lazy(() => import('@/components/courses/CourseMap'))
+// Courses under Nexora Ink (docs/redesign/03-learn.md §C): its own chunk, only for the new look.
+const InkCourses = lazy(() => import('./courses/InkCourses'))
 
 const pct = (n: number) => `${Math.round(n * 100)}%`
 
@@ -63,6 +67,17 @@ function CourseList({ tree, progress, only }: { tree: CourseTree; progress: Reco
 }
 
 export default function CoursesPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={<IndexTemplate.Skeleton />}>
+        <InkCourses />
+      </Suspense>
+    )
+  return <ClassicCourses />
+}
+
+function ClassicCourses() {
   const tree = useCourseTree()
   const progress = useCourseProgress(tree.data ?? null)
   const [params, setParams] = useSearchParams()

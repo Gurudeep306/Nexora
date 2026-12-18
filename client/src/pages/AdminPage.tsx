@@ -17,23 +17,35 @@ import { UserDrawer } from '@/components/admin/UserDrawer'
 import { AnnouncementsPanel, SiteSettingsPanel } from '@/components/admin/SiteSection'
 import { ModerationSection } from '@/components/admin/ModerationSection'
 import { AuditSection } from '@/components/admin/AuditSection'
+import { AuditInk } from '@/components/admin/console/ink/AuditInk'
 import { SourcesSection } from '@/components/admin/SourcesSection'
+import { SourcesInk } from '@/components/admin/console/ink/SourcesInk'
 import { AuthoredSection } from '@/components/admin/AuthoredSection'
+import { AuthoredInk } from '@/components/admin/console/ink/AuthoredInk'
 import { AiSection } from '@/components/admin/AiSection'
 import { LiveSection } from '@/components/admin/LiveSection'
 import { VoiceSttSection } from '@/components/admin/VoiceSttSection'
 import { RunnersSection } from '@/components/admin/RunnersSection'
+import { RunnersInk } from '@/components/admin/console/ink/RunnersInk'
 import { EmailPanel } from '@/components/admin/EmailPanel'
 import { DefaultStylePanel } from '@/components/admin/DefaultStylePanel'
 import { StaffAccessSection } from '@/components/admin/StaffAccessSection'
+import { StaffInk } from '@/components/admin/console/ink/StaffInk'
 import { SiteMapSection } from '@/components/admin/SiteMapSection'
+import { SiteMapInk } from '@/components/admin/console/ink/SiteMapInk'
 import { SystemSection } from '@/components/admin/SystemSection'
+import { SystemInk } from '@/components/admin/console/ink/SystemInk'
 import '@/components/admin/ai.css'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { useInk } from '@/lib/ink'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
 import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
+import { AiInk } from '@/components/admin/console/ink/AiInk'
+import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
+import { LiveInk } from '@/components/admin/console/ink/LiveInk'
+import { UsersInk } from '@/components/admin/console/ink/UsersInk'
+import { VoiceInk } from '@/components/admin/console/ink/VoiceInk'
 import type { AdminMe } from '@/components/admin/types'
 
 type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'system' | 'audit'
@@ -166,8 +178,8 @@ export default function AdminPage() {
   const sections = (
     <>
       {current?.id === 'overview' && (ink ? <DashboardInk key={revision} onOpenUser={setUser} onGo={go} /> : <OverviewSection key={revision} onOpenUser={setUser} onGo={go} />)}
-      {current?.id === 'users' && <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />}
-      {current?.id === 'staff' && <StaffAccessSection />}
+      {current?.id === 'users' && (ink ? <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} /> : <UsersSection onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />)}
+      {current?.id === 'staff' && (ink ? <StaffInk /> : <StaffAccessSection />)}
       {current?.id === 'site' && (
         <div className="space-y-6">
           <SiteSettingsPanel />
@@ -175,17 +187,17 @@ export default function AdminPage() {
           <DefaultStylePanel />
         </div>
       )}
-      {current?.id === 'sitemap' && <SiteMapSection />}
-      {current?.id === 'ai' && <AiSection />}
-      {current?.id === 'voice' && <VoiceSttSection />}
-      {current?.id === 'live' && <LiveSection />}
-      {current?.id === 'runners' && <RunnersSection />}
-      {current?.id === 'sources' && <SourcesSection />}
-      {current?.id === 'authored' && <AuthoredSection />}
+      {current?.id === 'sitemap' && (ink ? <SiteMapInk /> : <SiteMapSection />)}
+      {current?.id === 'ai' && (ink ? <AiInk /> : <AiSection />)}
+      {current?.id === 'voice' && (ink ? <VoiceInk /> : <VoiceSttSection />)}
+      {current?.id === 'live' && (ink ? <LiveInk /> : <LiveSection />)}
+      {current?.id === 'runners' && (ink ? <RunnersInk /> : <RunnersSection />)}
+      {current?.id === 'sources' && (ink ? <SourcesInk /> : <SourcesSection />)}
+      {current?.id === 'authored' && (ink ? <AuthoredInk /> : <AuthoredSection />)}
       {current?.id === 'announcements' && <AnnouncementsPanel me={me} />}
-      {current?.id === 'moderation' && <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />}
-      {current?.id === 'system' && <SystemSection me={me} />}
-      {current?.id === 'audit' && <AuditSection me={me} />}
+      {current?.id === 'moderation' && (ink ? <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} /> : <ModerationSection me={me} onOpenUser={setUser} onChanged={refetch} />)}
+      {current?.id === 'system' && (ink ? <SystemInk me={me} /> : <SystemSection me={me} />)}
+      {current?.id === 'audit' && (ink ? <AuditInk /> : <AuditSection me={me} />)}
       {levelOf('users') !== 'none' && <UserDrawer username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />}
     </>
   )

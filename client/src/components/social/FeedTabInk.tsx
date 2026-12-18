@@ -2,27 +2,30 @@
   The Feed under Nexora Ink (docs/redesign/05 §3.1): one 640px column of
   flat, hairline-separated posts and a 300px rail on wide screens. A
   segmented Following | Explore | Saved control sits above the composer
-  row (Saved moves to the Saved page in 11-7). Rail blocks with nothing to
+  row (Saved opens the Saved page's Posts tab, 05 §12). Rail blocks with nothing to
   show are not drawn. New posts from people you follow raise one ink pill
   instead of moving what you're reading.
 
   The data hooks are the old Feed's (usePostList, the socket's
-  social:post); the posts themselves are PostCard, flattened by
-  feed-ink.css until PostRowInk replaces it.
+  social:post); the posts themselves are PostCard, which draws its Ink
+  row (action order, hover cards, "Show fewer like this") under useInk()
+  and is flattened by feed-ink.css. Keys: feed/feedInk.ts.
 */
-import { useCallback, useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowUp, Compass, UserPlus } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import { api } from '@/lib/api'
 import { useSocket } from '@/lib/socket'
 import { useViewport } from '@/components/shell/useViewport'
+import { getShell } from '@/components/shell/shellStore'
+import { feedKey, isTyping, stepPost } from './feed/feedInk'
 import { Composer } from './feed/Composer'
 import { PostList, usePostList } from './feed/PostList'
 import { FollowButton, SocialSearch, UserRow } from './feed/People'
 import type { FeedPage, SocialUser } from './feed/types'
-import { tagPath } from './feed/types'
+import { postPath, tagPath } from './feed/types'
 import './feed/social.css'
 import './feed/feed-ink.css'
 
@@ -96,6 +99,7 @@ function PeopleToFollow() {
 
 export function FeedTabInk({ me }: { me: string }) {
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
   const viewport = useViewport()
   const wide = viewport === 'wide' || viewport === 'desktop'
   const asked = params.get('view')
@@ -133,6 +137,43 @@ export function FeedTabInk({ me }: { me: string }) {
     window.scrollTo({ top: 0 })
   }, [refresh])
 
+  // j/k move between posts, l like, s save, r reply, o/Enter open, n new
+  // post (05 §3.1). Single keys follow Settings → Keyboard.
+  const feedRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || !getShell().account.singleKeys) return
+      const act = feedKey(e, isTyping(document.activeElement))
+      const root = feedRef.current
+      if (!act || !root) return
+      const posts = Array.from(root.querySelectorAll<HTMLElement>('article[data-post]'))
+      const here = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('article[data-post]') ?? null
+      const cur = here ? posts.indexOf(here) : -1
+      if (act === 'new') {
+        const box = document.querySelector<HTMLTextAreaElement>('.fdi-composer textarea')
+        if (!box) return
+        e.preventDefault()
+        box.focus()
+        return
+      }
+      if (act === 'next' || act === 'prev') {
+        const i = stepPost(cur, posts.length, act === 'next' ? 1 : -1)
+        if (i < 0) return
+        e.preventDefault()
+        posts[i].focus()
+        posts[i].scrollIntoView({ block: 'nearest' })
+        return
+      }
+      // The rest act on the post that has focus; Enter on a button inside it stays the button's.
+      if (!here || (e.key === 'Enter' && document.activeElement !== here)) return
+      e.preventDefault()
+      if (act === 'open') navigate(postPath(Number(here.dataset.post)))
+      else here.querySelector<HTMLButtonElement>(`[data-act="${act}"]`)?.click()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [navigate])
+
   const empty =
     view === 'following' ? (
       <Empty
@@ -155,7 +196,7 @@ export function FeedTabInk({ me }: { me: string }) {
       <div className="fdi-col">
         <div className="fdi-seg" role="group" aria-label="Which posts">
           {VIEWS.map((v) => (
-            <button key={v.id} type="button" className="fdi-seg-item" aria-pressed={view === v.id} onClick={() => (view === v.id ? void refresh() : setView(v.id))}>
+            <button key={v.id} type="button" className="fdi-seg-item" aria-pressed={view === v.id} onClick={() => (v.id === 'saved' ? navigate('/saved?tab=posts') : view === v.id ? void refresh() : setView(v.id))}>
               {v.label}
             </button>
           ))}
@@ -180,8 +221,8 @@ export function FeedTabInk({ me }: { me: string }) {
             </button>
           </div>
         )}
-        <div role="feed" aria-busy={list.loading} aria-label={VIEWS.find((v) => v.id === view)?.label}>
-          <PostList list={list} empty={empty} />
+        <div ref={feedRef} role="feed" aria-busy={list.loading} aria-label={VIEWS.find((v) => v.id === view)?.label}>
+          <PostList list={list} empty={empty} explore={view === 'explore'} />
         </div>
       </div>
       {wide && (

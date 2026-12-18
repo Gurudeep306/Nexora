@@ -46,6 +46,8 @@ test("checker modes: exact, tokens, float, unordered, case, and a checker progra
 test("a draft: outputs from the reference solution, the five-solution check, and publishing", async () => {
   const p = await a.create({ title: "Double it", statement: "Read $n$ and print $2n$, please.", tests: [{ input: "3", output: "", sample: true }, { input: "5", output: "" }] }, "staff");
   assert.equal(p.status, "draft");
+  const fresh = (await a.list()).find((x) => x.id === p.id);
+  assert.deepEqual([fresh.passing, fresh.checkCurrent, fresh.checking], [null, false, false], "never checked");
   await assert.rejects(a.verify(p.id, { judge, runner, by: "staff" }), /has no output yet/);
 
   for (const l of a.LANGS) p.data.solutions[l] = `solution in ${l}`;
@@ -64,10 +66,15 @@ test("a draft: outputs from the reference solution, the five-solution check, and
   assert.equal(v.langs.java.ok, false);
   assert.equal(v.langs.java.failedTest, 1);
   assert.equal(v.langs.cpp.ok, true);
+  // The list says how many languages passed, and that this check is current (06 F7).
+  let listed = (await a.list()).find((x) => x.id === p.id);
+  assert.deepEqual([listed.passing, listed.languages, listed.checkCurrent, listed.checking, listed.verified], [4, 5, true, false, false]);
 
   d.solutions.java = "solution in java";
   await a.save(p.id, d, "staff");
   assert.equal((await a.load(p.id)).verify.current, false, "a change makes the last check stale");
+  listed = (await a.list()).find((x) => x.id === p.id);
+  assert.deepEqual([listed.passing, listed.checkCurrent], [4, false], "the list knows the check is stale");
   await a.verify(p.id, { judge, runner, by: "staff" });
   v = (await waitJob(p.id)).result;
   assert.equal(v.ok, true);

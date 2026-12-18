@@ -118,7 +118,7 @@ The eight areas (`research/02` §1.2; D24):
 | People | Community | `/social` | `g m` (messages: `g m` opens `/social?tab=messages`) | `/social*`, `/messages`, `/profile/<someone else>`, `/u/*` |
 | People | Live | `/live` | `g l` | `/live` (rooms open outside the shell) |
 | You | Progress | `/analytics` | `g y` | `/analytics`, `/achievements`, `/courses?view=ranks`, `/profile` (own) |
-| You | Saved | `/bookmarks` | `g b` | `/bookmarks` |
+| You | Saved | `/saved` (05 §12; `/bookmarks` opens its Problems tab) | `g b` | `/bookmarks`, `/saved` |
 
 Outside the eight:
 
