@@ -132,6 +132,41 @@ function Overview({ d, onRefresh }: { d: LiveState; onRefresh: () => void }) {
   const months = monthRows(d);
   const maxGb = Math.max(d.monthlyGb || cfFree, ...months.map((m) => m.gb), 1);
   const line = (d.monthlyGb || cfFree) / maxGb;
+  // The comparison's rows: one per fact, a cell per service (Cloudflare, LiveKit, Direct).
+  const facts: { label: string; cells: ReactNode[] }[] = [
+    { label: "Status", cells: cols.map((c) => <Status key={c.k} {...c.status} />) },
+    {
+      label: "Free amount",
+      cells: [`${num(cfFree)} GB a month`, `About ${num(d.limits.livekit.freeMinutes)} minutes a month`, "Always free"],
+    },
+    {
+      label: "Your limit",
+      cells: [
+        d.monthlyGb ? `${num(d.monthlyGb)} GB, then the next` : "None",
+        d.livekitMinutes ? `${num(d.livekitMinutes)} minutes, then Direct` : "None",
+        "—",
+      ],
+    },
+    {
+      label: "Used this month",
+      cells: [
+        <span key="cf">
+          <span className="tnum">{gb(d.usage.bytes)} GB</span>
+          <Meter value={share(d.usage.bytes, cfFree * 1e9)} label="Cloudflare free traffic used" />
+        </span>,
+        <span key="sfu">
+          <span className="tnum">{num(d.minutes.sfu)} minutes</span>
+          <Meter value={share(d.minutes.sfu, d.limits.livekit.freeMinutes)} label="LiveKit free minutes used" />
+        </span>,
+        <span key="mesh" className="tnum">
+          {num(d.minutes.mesh)} minutes
+        </span>,
+      ],
+    },
+    { label: "Beyond free", cells: [`$${d.limits.cloudflare.pricePerGb} per GB`, "Paid plans only", "Free"] },
+    { label: "People at once", cells: [`${num(d.maxPeople)} a room`, `${num(d.limits.livekit.concurrent)} in all`, `${num(d.limits.direct.devices)} a room`] },
+  ]
+
   return (
     <div className="lvk-ink">
       <div className="lvk-note" role="note">
@@ -180,8 +215,10 @@ function Overview({ d, onRefresh }: { d: LiveState; onRefresh: () => void }) {
         title="The three services"
         line="New rooms try them in this order; past a limit they move to the next one."
       >
+        {/* Wide screens: one table, the services side by side. Phones: one card per
+            service (Supabase's and Shopify's pattern; docs/redesign/polish/research/admin.md). */}
         <div
-          className="lvk-tablewrap"
+          className="lvk-tablewrap lvk-wide"
           tabIndex={0}
           role="region"
           aria-label="The three services, side by side"
@@ -199,69 +236,34 @@ function Overview({ d, onRefresh }: { d: LiveState; onRefresh: () => void }) {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">Status</th>
-                {cols.map((c) => (
-                  <td key={c.k}>
-                    <Status {...c.status} />
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">Free amount</th>
-                <td>{num(cfFree)} GB a month</td>
-                <td>
-                  About {num(d.limits.livekit.freeMinutes)} minutes a month
-                </td>
-                <td>Always free</td>
-              </tr>
-              <tr>
-                <th scope="row">Your limit</th>
-                <td>
-                  {d.monthlyGb
-                    ? `${num(d.monthlyGb)} GB, then the next`
-                    : "None"}
-                </td>
-                <td>
-                  {d.livekitMinutes
-                    ? `${num(d.livekitMinutes)} minutes, then Direct`
-                    : "None"}
-                </td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <th scope="row">Used this month</th>
-                <td>
-                  <span className="tnum">{gb(d.usage.bytes)} GB</span>
-                  <Meter
-                    value={share(d.usage.bytes, cfFree * 1e9)}
-                    label="Cloudflare free traffic used"
-                  />
-                </td>
-                <td>
-                  <span className="tnum">{num(d.minutes.sfu)} minutes</span>
-                  <Meter
-                    value={share(d.minutes.sfu, d.limits.livekit.freeMinutes)}
-                    label="LiveKit free minutes used"
-                  />
-                </td>
-                <td className="tnum">{num(d.minutes.mesh)} minutes</td>
-              </tr>
-              <tr>
-                <th scope="row">Beyond free</th>
-                <td>${d.limits.cloudflare.pricePerGb} per GB</td>
-                <td>Paid plans only</td>
-                <td>Free</td>
-              </tr>
-              <tr>
-                <th scope="row">People at once</th>
-                <td>{num(d.maxPeople)} a room</td>
-                <td>{num(d.limits.livekit.concurrent)} in all</td>
-                <td>{num(d.limits.direct.devices)} a room</td>
-              </tr>
+              {facts.map((f) => (
+                <tr key={f.label}>
+                  <th scope="row">{f.label}</th>
+                  {f.cells.map((cell, i) => (
+                    <td key={i}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
+        <ul className="lvk-cards">
+          {cols.map((c, i) => (
+            <li key={c.k} className="lvk-card">
+              <h3 className="lvk-card-h">
+                {KIND_NAME[c.k]} <span className="lvk-sub">{placeOf(d.provider, c.k)}</span>
+              </h3>
+              <dl className="lvk-card-dl">
+                {facts.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.cells[i]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
         <p className="lvk-muted">
           Estimates from what devices report; each service's own dashboard and
           bill are the final word. Plans change: see{" "}

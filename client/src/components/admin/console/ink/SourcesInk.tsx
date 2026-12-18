@@ -182,7 +182,9 @@ function SourcesTable() {
         <thead>
           <tr>
             <th scope="col">Judge</th>
-            <th scope="col">Status</th>
+            <th scope="col" className="spi-statcol">
+              Status
+            </th>
             <th scope="col" className="spi-num spi-wide">
               Problems
             </th>
@@ -211,13 +213,22 @@ function SourcesTable() {
                   </button>
                   {s.label !== s.name && <span className="spi-meta"> {s.name}</span>}
                   {s.kind !== 'stdin' && <span className="spi-meta spi-block">{KIND_LABEL[s.kind]}</span>}
+                  {/* Phones: the status sits under the name (its own column is hidden). */}
+                  <span className="spi-phone">
+                    <Dot tone={st.tone}>{st.text}</Dot>
+                    {s.lastError && !s.running && (
+                      <button type="button" className="spi-link spi-block" onClick={() => setOpen(s.id)}>
+                        View log
+                      </button>
+                    )}
+                  </span>
                   {rowError?.id === s.id && (
                     <span className="spi-error spi-block" role="alert">
                       {rowError.text}
                     </span>
                   )}
                 </th>
-                <td>
+                <td className="spi-statcol">
                   <Dot tone={st.tone}>{st.text}</Dot>
                   {s.lastError && !s.running && (
                     <button type="button" className="spi-link spi-block" onClick={() => setOpen(s.id)}>

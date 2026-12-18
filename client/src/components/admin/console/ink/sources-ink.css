@@ -54,3 +54,10 @@
   :root[data-ui='ink'] .spi-wide { display: none; }
 }
 :root[data-ui='ink'] .spi-link.spi-block { display: flex; margin-block-start: 2px; }
+
+/* Phones: each judge reads as a card: name, kind and status, then the switch and menu. */
+:root[data-ui='ink'] .spi-phone { display: none; }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .spi-table .spi-statcol { display: none; }
+  :root[data-ui='ink'] .spi-phone { display: block; margin-block-start: var(--s1); }
+}

@@ -131,18 +131,18 @@ PARTS.push(...subjectParts());
    choices are "team" (visible: whoever has the permission) and "owner only"
    (hidden). ──────────────────────────────────────────────────────────── */
 const ADMIN_FILES = {
-  overview: ["client/src/components/admin/OverviewSection.tsx"],
-  users: ["client/src/components/admin/UsersSection.tsx", "client/src/components/admin/UserDrawer.tsx"],
-  staff: ["client/src/components/admin/StaffAccessSection.tsx", "src/authz/sections.js"],
-  moderation: ["client/src/components/admin/ModerationSection.tsx", "src/authz/content.js"],
-  site: ["client/src/components/admin/SiteSection.tsx", "src/authz/site-settings.js"],
-  sitemap: ["client/src/components/admin/SiteMapSection.tsx", "src/sitemap.js"],
-  ai: ["client/src/components/admin/AiSection.tsx", "src/ai/"],
-  runners: ["client/src/components/admin/RunnersSection.tsx", "client/src/components/admin/CompilersPanels.tsx", "src/runners.js"],
-  sources: ["client/src/components/admin/SourcesSection.tsx", "src/routes/sources.js", "src/sources/"],
-  authored: ["client/src/components/admin/AuthoredSection.tsx", "client/src/pages/AuthorProblemPage.tsx", "src/routes/authoring.js", "src/authoring.js"],
-  announcements: ["client/src/components/admin/SiteSection.tsx"],
-  audit: ["client/src/components/admin/AuditSection.tsx"],
+  overview: ["client/src/components/admin/console/ink/DashboardInk.tsx"],
+  users: ["client/src/components/admin/console/ink/UsersInk.tsx", "client/src/components/admin/UserDrawer.tsx"],
+  staff: ["client/src/components/admin/console/ink/StaffInk.tsx", "src/authz/sections.js"],
+  moderation: ["client/src/components/admin/console/ink/ModerationInk.tsx", "src/authz/content.js"],
+  site: ["client/src/components/admin/console/ink/SettingsInk.tsx", "src/authz/site-settings.js"],
+  sitemap: ["client/src/components/admin/console/ink/SiteMapInk.tsx", "src/sitemap.js"],
+  ai: ["client/src/components/admin/console/ink/AiInk.tsx", "src/ai/"],
+  runners: ["client/src/components/admin/console/ink/RunnersInk.tsx", "src/runners.js"],
+  sources: ["client/src/components/admin/console/ink/SourcesInk.tsx", "src/routes/sources.js", "src/sources/"],
+  authored: ["client/src/components/admin/console/ink/AuthoredInk.tsx", "client/src/pages/AuthorProblemPage.tsx", "src/routes/authoring.js", "src/authoring.js"],
+  announcements: ["client/src/components/admin/console/ink/AnnouncementsInk.tsx"],
+  audit: ["client/src/components/admin/console/ink/AuditInk.tsx"],
 };
 // /admin/<section> ("site" is /admin/settings); the Dashboard is /admin itself.
 const ADMIN_SLUG = (id) => (id === "overview" ? "/?(\\?(?![^#]*section=)|$)" : `/${id === "site" ? "settings" : id}(/|\\?|$)`);
