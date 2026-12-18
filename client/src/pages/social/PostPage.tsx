@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Card, EmptyState } from '@/components/ui'
 import { api } from '@/lib/api'
+import { useInk } from '@/lib/ink'
+import PostPageInk from './PostPageInk'
 import { PostCard } from '@/components/social/feed/PostCard'
 import { PostSkeleton } from '@/components/social/feed/PostList'
 import { TrendingTags, WhoToFollow } from '@/components/social/feed/People'
@@ -9,7 +11,12 @@ import { errorText } from '@/components/social/feed/lib'
 import type { Post } from '@/components/social/feed/types'
 
 /** A single post with its full comment thread: /social/post/:id */
+/** Under Nexora Ink the page is PostPageInk (docs/redesign/05 §3.3–3.4). */
 export default function PostPage() {
+  return useInk() ? <PostPageInk /> : <ClassicPostPage />
+}
+
+function ClassicPostPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [post, setPost] = useState<Post | null>(null)

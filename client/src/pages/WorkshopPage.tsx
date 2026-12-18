@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
+import { useInk } from '@/lib/ink'
 import { motion } from 'motion/react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Hammer, Plus, Pencil, Trash2, Trophy, Play } from 'lucide-react'
 import {
   Badge,
@@ -28,7 +29,7 @@ type Tab = 'problems' | 'contests'
 
 const STUDIO_KPI_CLS = 'rounded-[10px] ui-solid bg-bg-surface'
 
-export default function WorkshopPage() {
+function ClassicWorkshop() {
   const { user } = useAuth()
   const me = user?.username ?? ''
   const toast = useToast()
@@ -270,5 +271,31 @@ export default function WorkshopPage() {
         loading={busy}
       />
     </div>
+  )
+}
+
+const Ink = lazy(() => import('./workshop/WorkshopInk'))
+const InkEditor = lazy(() => import('./workshop/WorkshopEditorInk'))
+
+/** Nexora Ink draws the Workshop as a table with checks (04 §2.6); members keep this one until the flip. */
+export default function WorkshopPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={null}>
+        <Ink />
+      </Suspense>
+    )
+  return <ClassicWorkshop />
+}
+
+/** /workshop/:id is the Ink problem editor; the old look edits in its pop-up on /workshop. */
+export function WorkshopEditorPage() {
+  const ink = useInk()
+  if (!ink) return <Navigate to="/workshop" replace />
+  return (
+    <Suspense fallback={null}>
+      <InkEditor />
+    </Suspense>
   )
 }

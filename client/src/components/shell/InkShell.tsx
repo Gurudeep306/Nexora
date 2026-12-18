@@ -11,6 +11,7 @@
   Engineering lessons) hide the sidebar but let it peek; the exam console
   hides every part of the shell (D43).
 */
+import { pageKey } from '@/lib/pageKey'
 import { addTransitionType, lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { PrintFooter } from './PrintFooter'
@@ -288,8 +289,8 @@ export function InkShell() {
 
   const page = (
     <ViewTransition default="none" enter="ink-page" exit="ink-page" update="ink-page">
-      <div key={pathname} className="ink-page-root">
-        <PageErrorBoundary key={pathname}>
+      <div key={pageKey(pathname)} className="ink-page-root">
+        <PageErrorBoundary key={pageKey(pathname)}>
           {sectionOff ? <SectionOff flag={sectionOff} /> : partOff ? <PartOff part={partOff} /> : <Outlet />}
         </PageErrorBoundary>
       </div>

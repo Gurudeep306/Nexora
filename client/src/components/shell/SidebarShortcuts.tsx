@@ -23,6 +23,9 @@ function split(to: string): [string, string] {
   return i < 0 ? [to, ''] : [to.slice(0, i), to.slice(i)]
 }
 
+/** An address the breadcrumb model does not know (a mistyped or retired page) is never offered again. */
+const NOT_FOUND = 'Page not found'
+
 /** The page's own name from the breadcrumb model, for a recent address. */
 function titleOf(to: string): string {
   const [p, q] = split(to)
@@ -46,7 +49,7 @@ export function SidebarShortcuts({ rail, onNavigate }: { rail: boolean; onNaviga
   const pins = account.pins
   // Read through the same rule as when written, so older entries (an area page, the ?ink= switch) drop out.
   // The page you are on is not repeated as a recent: the list is where you were before.
-  const recents = [...new Set(recent.map((to) => recentAddress(...split(to), pins)).filter((to): to is string => !!to && to !== here))].slice(0, RECENT_SHOWN)
+  const recents = [...new Set(recent.map((to) => recentAddress(...split(to), pins)).filter((to): to is string => !!to && to !== here && titleOf(to) !== NOT_FOUND))].slice(0, RECENT_SHOWN)
 
   if (rail) {
     if (!pins.length) return null
