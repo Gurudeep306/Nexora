@@ -301,6 +301,17 @@ from a range, since test files run in parallel and a clash fails the run.
   an account exists. Links use `PUBLIC_URL`/`APP_URL`, never the Host header.
   `/reset/<token>` and the reset APIs pass private mode. Tests:
   `tests/password-reset.test.js`.
+- **Profile** (`pages/ink/ProfileInk.tsx`, `profile-ink.css`; research
+  `docs/redesign/polish/research/profile.md`, owner's ask 2026-12-18): in the
+  landing's Brilliant look, with coloured tiles and moving parts allowed here.
+  The picture wears an animated frame (`components/profile/frames.tsx`, list in
+  `frameIds.ts` and `FRAMES` in `src/routes/social.js`, column
+  `social_profiles.frame`, default comet), and the default cover ("auto") is
+  one of the live "Ideas" covers (`coverIdeas.ts`, tested in
+  `tests/cover-frames.test.js`) that runs a real algorithm and says so. The
+  picture set is in `client/public/avatars/` (`lib/avatar.ts` and
+  `src/avatar-set.js` must list the same ids; credits
+  `docs/brand/avatars/CREDITS.md`).
 - **The Field Journal kit** carries the landing look into the app (the
   Field Journal *theme* itself was retired in 2026-11; Himalaya is now the
   default): the shared `ed-*` classes in `styles/journal.css`, kit

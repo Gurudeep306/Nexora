@@ -92,3 +92,58 @@ state ("No rated contests yet") wherever data is missing. A private profile
 - GATE accuracy sits among the key numbers, since most members prepare for
   GATE, not only for coding contests.
 - Every chart has a table; ranks are words, not only colours.
+
+## Round two (owner, 2026-12-18): "way way premium", a new picture set, a dynamic picture and cover
+
+The owner found the first Ink profile plain, the grey cover boring and the
+pictures dated, and asked for a premium look in the landing's Brilliant
+style, a new set of profile pictures, and a picture and cover that move.
+
+What the references do:
+
+- **Discord** (avatar decorations and profile effects): an animated frame
+  drawn around the round picture, chosen from a set, and an effect that plays
+  over the banner. The picture itself stays the member's own. This is the
+  model for our frames.
+- **X / Twitter, LinkedIn, Peerlist**: a wide banner with the round picture
+  overlapping its lower edge, name and handle under it, actions on the right.
+- **GitHub**: the year heatmap and pinned items; **Duolingo**: coloured
+  stat tiles (streak in orange, a week of dots) that read at a glance.
+- **DiceBear** (dicebear.com): open avatar styles with published licences,
+  used for the new picture set.
+
+What we built:
+
+1. **New picture set** (72 new, 104 in all), in five styles made with
+   DiceBear 9.4.3: Sketch (Lorelei, CC0, the new default), Warm (Toon Head,
+   CC BY 4.0, Johan Melin), Line (Notionists, CC0), Pop (Personas, CC BY 4.0,
+   Draftbit) and Abstract (Shapes, CC0), each on one of seven soft grounds.
+   Credits in `docs/brand/avatars/CREDITS.md`; the old Portraits and Clay
+   stay, so nobody loses the picture they chose.
+2. **Animated frames** (`components/profile/frames.tsx`, saved as
+   `social_profiles.frame`): Comet (a light chasing round the ring), Orbit,
+   Pulse, Code ring (`while (alive) { learn(); build(); share(); }` going
+   round), Halo, or the level ring only; drawn in the member's accent, around
+   the level ring, picked in Edit profile with live previews. Comet is the
+   default.
+3. **Live covers, "Ideas"** (`coverIdeas.ts`, `IdeaCovers.tsx`): eight
+   pictures that really run: breadth-first search spreading level by level,
+   insertion sort moving its bars, a root-to-leaf walk, a grid path filling,
+   columns counting in binary, sine waves, orbits and a constellation. A
+   line on the cover says what is running ("Insertion sort · comparison 10
+   of 286"), true to the frame on screen. Seeded by the username, so every
+   profile is its own; a profile that never chose a cover gets one of them
+   ("Yours"), replacing the old grey band. The sixteen paper-cut scenes stay.
+4. **Header**: one card; a 288 px cover, the picture in its frame and level
+   ring over the cover's edge with a level medal, the name in the reading
+   serif with a role chip, bio, facts as chips, and a strip with followers,
+   following, posts and the level bar ("800 XP to level 2").
+5. **Key numbers** as coloured tiles (solved in jade with the difficulty
+   split, streak in orange with the last seven days as dots, rating in blue,
+   GATE accuracy in violet with a bar), each with its icon; section headings
+   carry a small coloured icon; badges are coloured medals.
+
+Motion follows the site's lag rule: covers step through React state at
+0.45 s only while on screen and the tab is visible, frames are CSS
+transform/opacity, and both stand still under reduced motion (a cover then
+shows one telling frame).

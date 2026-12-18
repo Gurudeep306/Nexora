@@ -8,11 +8,19 @@ import { errorText, uploadImage } from '@/components/social/feed/lib'
 import { RichText } from '@/components/social/feed/RichText'
 import type { AccentKey, ProfileLink, PublicProfile } from '@/components/social/feed/types'
 import { ACCENTS, COVERS, COVER_IDS, CoverArt, coverId } from './covers'
+import { autoIdea } from './coverIdeas'
+import { ProfileFrame } from './frames'
+import { FRAMES, FRAME_IDS, frameId } from './frameIds'
+
+const COVER_GROUPS = [
+  { title: 'Ideas', ids: COVER_IDS.filter((id) => COVERS[id]!.kind === 'auto' || COVERS[id]!.kind === 'idea') },
+  { title: 'Scenes', ids: COVER_IDS.filter((id) => COVERS[id]!.kind === 'scene' || COVERS[id]!.kind === 'plain') },
+]
 import { AvatarChooser, type Picture } from '@/components/account/AvatarChooser'
 import { formatAvatar, resolveAvatarId } from '@/lib/avatar'
 import { useAuth } from '@/context/AuthContext'
 
-type Draft = Pick<PublicProfile, 'display_name' | 'bio' | 'pronouns' | 'location' | 'website' | 'links' | 'cover' | 'accent' | 'visibility'>
+type Draft = Pick<PublicProfile, 'display_name' | 'bio' | 'pronouns' | 'location' | 'website' | 'links' | 'cover' | 'frame' | 'accent' | 'visibility'>
 
 /** "Edit profile" sheet with a live preview of the header. */
 export default function EditProfileSheet({ open, onClose, profile, onSaved }: { open: boolean; onClose: () => void; profile: PublicProfile; onSaved: () => void }) {
@@ -24,7 +32,8 @@ export default function EditProfileSheet({ open, onClose, profile, onSaved }: { 
     location: profile.location,
     website: profile.website,
     links: profile.links.length ? profile.links : [],
-    cover: profile.cover?.startsWith('/uploads/') ? profile.cover : coverId(profile.cover ?? 'plain'),
+    cover: profile.cover?.startsWith('/uploads/') ? profile.cover : coverId(profile.cover ?? 'auto'),
+    frame: frameId(profile.frame),
     accent: profile.accent,
     visibility: profile.visibility,
   })
@@ -80,29 +89,60 @@ export default function EditProfileSheet({ open, onClose, profile, onSaved }: { 
             <AvatarChooser username={profile.username} value={pic} onChange={setPic} onBusy={setPicBusy} />
           </Group>
 
-          <Group title="Cover">
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-              {COVER_IDS.map((id) => (
+          <Group title="Frame">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6" role="radiogroup" aria-label="Frame around your picture">
+              {FRAME_IDS.map((f) => (
                 <button
-                  key={id}
+                  key={f}
                   type="button"
-                  onClick={() => set('cover', id)}
-                  aria-pressed={d.cover === id}
-                  aria-label={`${COVERS[id].label} cover`}
-                  className={cn('relative h-14 cursor-pointer overflow-hidden rounded-lg border-2 transition-transform hover:scale-[1.03]', d.cover === id ? 'border-accent-brand' : 'border-transparent')}
+                  role="radio"
+                  aria-checked={d.frame === f}
+                  onClick={() => set('frame', f)}
+                  className={cn('grid cursor-pointer justify-items-center gap-1.5 rounded-lg border-2 px-1 pt-3 pb-2 transition-colors hover:bg-bg-surface-2', d.frame === f ? 'border-accent-brand bg-bg-surface-2' : 'border-transparent')}
                 >
-                  <CoverArt cover={id} seed={profile.username} accent={d.accent} className="!absolute inset-0" still />
-                  <span className="absolute bottom-1 left-1 rounded-[3px] ui-solid bg-bg-surface px-1 text-[10px] leading-4 font-semibold text-text-primary">{COVERS[id].label}</span>
-                  {d.cover === id && <Check className="absolute top-1 right-1 size-4 rounded-full bg-bg-surface p-0.5 text-text-primary" />}
+                  <ProfileFrame frame={f} size={44} color={accent}>
+                    <Avatar seed={profile.username} avatar={formatAvatar(pic.avatar)} src={pic.photo} name={name} size="lg" ring={false} className="[&>*:first-child]:!size-11" />
+                  </ProfileFrame>
+                  <span className="text-center text-xs leading-4 font-medium text-text-primary">{FRAMES[f]}</span>
                 </button>
               ))}
             </div>
+            <p className="mt-1.5 text-xs text-text-muted">It moves gently around your picture, in your accent colour. It stays still if your device asks for less motion.</p>
+          </Group>
+
+          <Group title="Cover">
+            {COVER_GROUPS.map((g) => (
+              <div key={g.title} className="mb-3">
+                <p className="mb-1.5 text-xs font-medium text-text-secondary">{g.title}</p>
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                  {g.ids.map((id) => {
+                    const label = id === 'auto' ? `Yours · ${COVERS[autoIdea(profile.username)]!.label}` : COVERS[id]!.label
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => set('cover', id)}
+                        aria-pressed={d.cover === id}
+                        className={cn('relative h-14 cursor-pointer overflow-hidden rounded-lg border-2 transition-transform hover:scale-[1.03]', d.cover === id ? 'border-accent-brand' : 'border-transparent')}
+                      >
+                        <CoverArt cover={id} seed={profile.username} accent={d.accent} className="!absolute inset-0" still />
+                        <span className="absolute bottom-1 left-1 rounded-[3px] ui-solid bg-bg-surface px-1 text-[10px] leading-4 font-semibold text-text-primary">
+                          {label}
+                          <span className="sr-only"> cover</span>
+                        </span>
+                        {d.cover === id && <Check className="absolute top-1 right-1 size-4 rounded-full bg-bg-surface p-0.5 text-text-primary" />}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
             <input ref={file} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => void upload(e.target.files?.[0]).then(() => (e.target.value = ''))} />
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
               <Button variant="subtle" size="sm" onClick={() => file.current?.click()} disabled={uploading}>
                 {uploading ? <Loader2 className="animate-spin" /> : <ImagePlus />} Upload your own
               </Button>
-              <span className="text-xs text-text-muted">Each cover is drawn from your username, so yours is one of a kind.</span>
+              <span className="text-xs text-text-muted">Every cover is drawn from your username, so yours is one of a kind.</span>
             </div>
           </Group>
 
@@ -193,10 +233,12 @@ export default function EditProfileSheet({ open, onClose, profile, onSaved }: { 
         <div className="order-1 lg:order-2">
           <p className="mb-2 text-[13px] font-medium text-text-muted">Live preview</p>
           <div className="sticky top-0 overflow-hidden rounded-xl ui-solid bg-bg-surface">
-            <CoverArt cover={d.cover} seed={profile.username} accent={d.accent} className="h-24" />
+            <CoverArt cover={d.cover} seed={profile.username} accent={d.accent} className="h-28" />
             <div className="px-4 pb-4">
-              <div className="-mt-8 inline-flex rounded-2xl border border-border-strong bg-bg-surface p-[3px] shadow-sm">
-                <Avatar seed={profile.username} avatar={formatAvatar(pic.avatar)} src={pic.photo} name={name} size="xl" ring={false} className="pf-avatar [&>*:first-child]:!size-14 [&>*:first-child]:!rounded-xl" />
+              <div className="-mt-9 inline-flex rounded-full bg-bg-surface p-1">
+                <ProfileFrame frame={d.frame} size={64} color={accent}>
+                  <Avatar seed={profile.username} avatar={formatAvatar(pic.avatar)} src={pic.photo} name={name} size="2xl" ring={false} />
+                </ProfileFrame>
               </div>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                 <span className="font-display text-base font-semibold text-text-primary">{name}</span>
