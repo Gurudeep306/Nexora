@@ -3,7 +3,6 @@ import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon, ChevronsUpDownIcon } from "lucide-react"
-import { useInk } from "@/lib/ink"
 
 const Select = SelectPrimitive.Root
 
@@ -36,8 +35,7 @@ function SelectTrigger({
   size?: "sm" | "default"
 }) {
   // Under Ink the trigger reads like a field, with chevrons-up-down (01 §11.4).
-  const ink = useInk()
-  const Chevron = ink ? ChevronsUpDownIcon : ChevronDownIcon
+  const Chevron = ChevronsUpDownIcon
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"

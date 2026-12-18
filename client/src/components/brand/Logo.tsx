@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { cn } from '@/lib/utils'
-import { useInk } from '@/lib/ink'
 import { MARK_DOT, MARK_G, MARK_N, markWeight } from './traversal'
 import './mark.css'
 
@@ -176,14 +175,8 @@ export function LogoMark({
 
 /** The mark writing itself on a loop, with one quiet line beneath: the page loader. */
 export function MarkLoader({ size = 64, label = 'Loading' }: { size?: number; label?: string }) {
-  const ink = useInk()
-  if (ink) return <InkLoader label={label} />
-  return (
-    <div className="grid justify-items-center gap-4" role="status">
-      <LogoMark size={size} loop />
-      <span className="font-serif text-[15px] text-text-muted italic">{label}…</span>
-    </div>
-  )
+  void size
+  return <InkLoader label={label} />
 }
 
 /**

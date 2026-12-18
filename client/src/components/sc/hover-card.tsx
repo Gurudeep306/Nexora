@@ -1,7 +1,6 @@
 // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
 import { cn } from "@/lib/utils"
-import { useInk } from "@/lib/ink"
 
 function HoverCard({ ...props }: PreviewCardPrimitive.Root.Props) {
   return <PreviewCardPrimitive.Root data-slot="hover-card" {...props} />
@@ -9,12 +8,11 @@ function HoverCard({ ...props }: PreviewCardPrimitive.Root.Props) {
 
 // Nexora Ink (01 §11.20): opens after 500ms of rest, closes 150ms after leaving.
 function HoverCardTrigger({ delay, closeDelay, ...props }: PreviewCardPrimitive.Trigger.Props) {
-  const ink = useInk()
   return (
     <PreviewCardPrimitive.Trigger
       data-slot="hover-card-trigger"
-      delay={delay ?? (ink ? 500 : undefined)}
-      closeDelay={closeDelay ?? (ink ? 150 : undefined)}
+      delay={delay ?? 500}
+      closeDelay={closeDelay ?? 150}
       {...props}
     />
   )

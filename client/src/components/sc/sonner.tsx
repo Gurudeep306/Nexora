@@ -1,10 +1,9 @@
 // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
 import { useEffect, useSyncExternalStore } from "react"
-import { useInk } from "@/lib/ink"
 import { onUndoKey } from "@/lib/undo"
 import { TOAST_MS } from "@/components/sc/overlay-rules"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { CircleCheckIcon, OctagonXIcon } from "lucide-react"
 
 function readMode(): "light" | "dark" {
   return document.documentElement.getAttribute("data-mode") === "dark" ? "dark" : "light"
@@ -80,51 +79,7 @@ function InkToaster(props: ToasterProps) {
   )
 }
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const ink = useInk()
-  return ink ? <InkToaster {...props} /> : <OldToaster {...props} />
-}
-
-const OldToaster = ({ ...props }: ToasterProps) => {
-  const theme = useSyncExternalStore(subscribeMode, readMode, () => "light")
-
-  return (
-    <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
-      icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
-      }}
-      style={
-        {
-          "--normal-bg": "var(--ui-popover)",
-          "--normal-text": "var(--ui-popover-foreground)",
-          "--normal-border": "var(--ui-border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
-      toastOptions={{
-        classNames: {
-          toast: "cn-toast",
-        },
-      }}
-      {...props}
-    />
-  )
-}
+/** Nexora Ink is the only look (13b): the Ink toaster. */
+const Toaster = InkToaster
 
 export { Toaster }

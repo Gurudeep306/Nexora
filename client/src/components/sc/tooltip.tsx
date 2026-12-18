@@ -1,7 +1,6 @@
 // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "@/lib/utils"
-import { useInk } from "@/lib/ink"
 
 /*
   Nexora Ink (01 §11.21): the first tooltip waits 400ms; a neighbour opened
@@ -13,13 +12,12 @@ function TooltipProvider({
   timeout,
   ...props
 }: TooltipPrimitive.Provider.Props) {
-  const ink = useInk()
   return (
     <TooltipPrimitive.Provider
       data-slot="tooltip-provider"
-      delay={delay ?? (ink ? 400 : 0)}
-      closeDelay={closeDelay ?? (ink ? 0 : undefined)}
-      timeout={timeout ?? (ink ? 300 : undefined)}
+      delay={delay ?? 400}
+      closeDelay={closeDelay ?? 0}
+      timeout={timeout ?? 300}
       {...props}
     />
   )
@@ -30,12 +28,11 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
 }
 
 function TooltipTrigger({ delay, closeDelay, ...props }: TooltipPrimitive.Trigger.Props) {
-  const ink = useInk()
   return (
     <TooltipPrimitive.Trigger
       data-slot="tooltip-trigger"
-      delay={delay ?? (ink ? 400 : undefined)}
-      closeDelay={closeDelay ?? (ink ? 0 : undefined)}
+      delay={delay ?? 400}
+      closeDelay={closeDelay ?? 0}
       {...props}
     />
   )
@@ -54,14 +51,13 @@ function TooltipContent({
     TooltipPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
-  const ink = useInk()
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
         side={side}
-        sideOffset={sideOffset ?? (ink ? 6 : 4)}
+        sideOffset={sideOffset ?? 6}
         className="ink-positioner isolate z-50"
       >
         <TooltipPrimitive.Popup
