@@ -207,12 +207,9 @@ export default function SavedPageInk() {
                 replace
                 className="ph-tab"
                 aria-current={tab === t.id ? 'page' : undefined}
-                aria-label={`${t.label}, ${n}`}
               >
-                {t.label}
-                <span className="svi-n tnum" aria-hidden="true">
-                  {n}
-                </span>
+                {t.label}{' '}
+                <span className="svi-n tnum">{n}</span>
               </Link>
             )
           })}

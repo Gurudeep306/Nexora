@@ -153,6 +153,7 @@ test('crumbs: examples, page crumbs, and titles', async () => {
   assert.deepEqual(labels(crumbs('/social', '?tab=rooms')), ['Community', 'Rooms']);
   assert.deepEqual(labels(crumbs('/theme')), ['Settings', 'Appearance']);
   assert.deepEqual(labels(crumbs('/nowhere')), ['Page not found']);
+  assert.deepEqual(labels(crumbs('/engineering/labs')), ['Courses', 'Engineering', 'Labs']);
   // A page names itself.
   assert.deepEqual(labels(mergeCrumbs(crumbs('/courses/os'), [{ label: 'Operating systems' }])), ['Courses', 'Operating systems']);
   assert.deepEqual(labels(mergeCrumbs(crumbs('/hub'), [{ label: 'Ignored area swap' }])), ['Home', 'Ignored area swap']);
