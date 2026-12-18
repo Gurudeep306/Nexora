@@ -112,10 +112,8 @@ export function StaffInk() {
 
       {others.length === 0 ? (
         <div className="sti-empty">
+          {/* One "Add staff member" per page: the header already has it. */}
           <p>Only you have staff access.</p>
-          <Button variant="outline" onClick={() => setAdding(true)}>
-            Add staff member
-          </Button>
         </div>
       ) : null}
 

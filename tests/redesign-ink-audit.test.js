@@ -53,3 +53,34 @@ test('pages that have nothing to act on hide the action', () => {
   // Messages hides the page header to fit the chat, but the page keeps its one h1.
   assert.match(read('pages/social/SocialPageInk.tsx'), /tab === 'messages' && <h1 className="sr-only">Messages<\/h1>/)
 })
+
+// The last full-site pass (2026-12-18).
+test('Staff access has one "Add staff member" and a quiet Access header', () => {
+  const s = read('components/admin/console/ink/StaffInk.tsx')
+  assert.equal((s.match(/Add staff member</g) || []).length, 1, 'only the header button')
+  const css = read('components/admin/console/ink/staff-ink.css')
+  assert.match(css, /td\.sti-c-access \{ color: var\(--text\); \}/)
+  assert.doesNotMatch(css, /\.sti-c-access \{[^}]*!important/)
+})
+
+test('GATE Lessons counts skills as done of total', () => {
+  assert.match(read('pages/gate/ink/GateLessonsInk.tsx'), /`\$\{r\.finished\} \/ \$\{r\.total\} skills`/)
+})
+
+test('Settings never reopens Danger zone by itself', () => {
+  const s = read('pages/settings/SettingsInk.tsx')
+  assert.match(s, /page && page !== 'danger'/)
+  assert.match(s, /last && last !== 'danger' && PAGE_IDS\.has\(last\)/)
+})
+
+test('phone GATE pages: whole words in question tables, one-line action bar', () => {
+  assert.match(read('components/question/question.css'), /\.qc-text \.md-table-wrap :is\(th, td\) \{\s*overflow-wrap: normal;/)
+  const css = read('gate/ink/gate-ink.css')
+  assert.match(css, /\.gfi-actionbar > \* \{ flex: 1; min-inline-size: 0; \}/)
+  assert.match(css, /\.gfi-label \{[^}]*text-overflow: ellipsis/)
+  assert.match(read('pages/gate/ink/pyqs-ink.css'), /\.pqi-primary \{\s*display: inline-flex; align-items: center; justify-content: center;/)
+})
+
+test('the editor preview measures again once its font arrives', () => {
+  assert.match(read('pages/settings/EditorPreview.tsx'), /document\.fonts\?\.ready\.then\(\(\) => view\.requestMeasure\(\)\)/)
+})

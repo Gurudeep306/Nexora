@@ -226,6 +226,10 @@
       color var(--dur-base) var(--ease-standard),
       background-color var(--dur-base) var(--ease-standard);
   }
+  /* A table in a question keeps whole words; its wrapper scrolls sideways instead. */
+  .qc-text .md-table-wrap :is(th, td) {
+    overflow-wrap: normal;
+  }
   .qc-option-text {
     flex: 1;
     min-width: 0;

@@ -59,7 +59,7 @@
     display: flex; align-items: center; block-size: 48px; padding-inline: var(--s4);
     background-color: var(--bg); box-shadow: inset 0 var(--hair-w) 0 var(--hair);
   }
-  :root[data-ui='ink'] .gfi-actionbar > * { flex: 1; }
+  :root[data-ui='ink'] .gfi-actionbar > * { flex: 1; min-inline-size: 0; }
   :root[data-ui='ink'] .gfi-actionbar :is(a, button) { inline-size: 100%; }
 }
 
@@ -78,3 +78,5 @@
   :root[data-ui='ink'] .gfi-nav { padding-inline-end: var(--s4); }
 }
 :root[data-ui='ink'] .gfi-actionbar :is(a, button) { min-inline-size: 0; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A long label (a lesson title) ends in an ellipsis: the button is a flex box, so the text sits in its own span. */
+:root[data-ui='ink'] .gfi-label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

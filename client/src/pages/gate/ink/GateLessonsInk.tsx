@@ -51,7 +51,7 @@ export default function GateLessonsInk() {
 
   const Row = ({ r }: { r: (typeof rows)[number] }) => {
     const isOpen = open.has(r.s.id)
-    const unit = r.s.written ? `${r.finished} / ${r.total}` : `${r.total} skills`
+    const unit = r.s.written ? `${r.finished} / ${r.total}` : `${r.finished} / ${r.total} skills`
     return (
       <Fragment>
         <tr className="lsi-subject" aria-level={1} aria-expanded={isOpen}>
@@ -149,7 +149,7 @@ export default function GateLessonsInk() {
   )
 
   return (
-    <GateFrame title="Lessons" fact={fact} primary={next ? <Button render={<Link to={next.href} />}>{`${view?.resume ? 'Continue' : 'Start'}: ${next.title}`}</Button> : undefined}>
+    <GateFrame title="Lessons" fact={fact} primary={next ? <Button render={<Link to={next.href} />}><span className="gfi-label">{`${view?.resume ? 'Continue' : 'Start'}: ${next.title}`}</span></Button> : undefined}>
       <div className="lsi">
         <Segmented
           label="View"
