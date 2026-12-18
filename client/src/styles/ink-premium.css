@@ -242,6 +242,12 @@
 :root[data-ui='ink'][data-reduce-motion='on'] .sb-today-fill { transition: none; }
 :root[data-ui='ink'][data-reduce-motion='on'] .sb-today-go:hover .sb-today-arrow { transform: none; }
 
+/* 7. The ⌘K palette and the You sheet: each row's icon in its area colour; the selected palette row
+   is tinted with it (Raycast's coloured category icons on neutral chrome). */
+:root[data-ui='ink'] .pal-row[data-area] .nx-icon { color: var(--area-text); }
+:root[data-ui='ink'] .pal-row[data-area][data-selected='true'] { background-color: var(--area-tint); }
+:root[data-ui='ink'] .you-row .pm-tile { margin-inline-end: var(--s1); }
+
 /* 8. The page header: the area's icon in a tile beside the title (components/page/PageHeader.tsx). */
 :root[data-ui='ink'] .ph-titles[data-tile] { display: flex; align-items: flex-start; gap: var(--s4); }
 :root[data-ui='ink'] .ph-titles-text { min-inline-size: 0; }
@@ -250,3 +256,24 @@
   :root[data-ui='ink'] .ph-titles[data-tile] { gap: var(--s3); }
   :root[data-ui='ink'] .ph-tile { --pm-tile: 36px; border-radius: var(--r-sm); }
 }
+
+/* 6b. Sidebar tools (research note sidebar.md, round 2): "New" beside search, the light/dark switch in
+   the header, live rooms counted on Live with a beating dot, review cards counted on GATE. */
+:root[data-ui='ink'] .sb[data-mode='expanded'] .sb-search-wrap { display: flex; align-items: center; gap: var(--s1); }
+:root[data-ui='ink'] .sb[data-mode='expanded'] .sb-search { flex: 1 1 auto; min-inline-size: 0; }
+:root[data-ui='ink'] .sb-new {
+  display: inline-grid; place-items: center; flex: none; inline-size: 32px; block-size: 32px; padding: 0; border: 0; border-radius: var(--r-sm);
+  background-color: var(--surface-2); color: var(--text-2); cursor: pointer;
+  transition: background-color var(--d-hover) var(--ease-hover), color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'][data-mode='light'] .sb-new { background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .sb-new:hover,
+:root[data-ui='ink'] .sb-new[data-popup-open] { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .sb-new:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .sb-new-menu { min-inline-size: 232px; }
+:root[data-ui='ink'] .sb-count[data-live] { display: inline-flex; align-items: center; gap: 4px; }
+:root[data-ui='ink'] .sb-live,
+:root[data-ui='ink'] .sb-dot[data-live] { inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--hue-ruby-9); animation: sb-beat 1.6s ease-in-out infinite; }
+@keyframes sb-beat { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] :is(.sb-live, .sb-dot[data-live]) { animation: none; } }
+:root[data-ui='ink'][data-reduce-motion='on'] :is(.sb-live, .sb-dot[data-live]) { animation: none; }

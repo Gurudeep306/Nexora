@@ -385,6 +385,9 @@ const router = createBrowserRouter(
         <Route path="/learn" element={<LearnMoved />} />
         {/* System Design was removed (2026-11): old links land on Courses. */}
         <Route path="/learn/system-design/*" element={<Navigate to="/courses" replace />} />
+        {/* The area names people type: Practice lives at /problems, Progress at /analytics. */}
+        <Route path="/practice" element={<Moved to={() => '/problems'} />} />
+        <Route path="/progress" element={<Moved to={() => '/analytics'} />} />
         <Route path="/learn/dsa/:topic/practice" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}/practice`} />} />
         <Route path="/learn/dsa/:topic/:page?" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}${p.page ? `/${enc(p.page)}` : ''}`} />} />
         <Route path="/learn/ai-courses" element={<AiCoursesPage />} />

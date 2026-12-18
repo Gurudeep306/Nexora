@@ -13,7 +13,8 @@ test('the dashboard says what its numbers are: "last 30 days" counts are the 30-
   assert.doesNotMatch(s, /t\.submissions/, 'the all-time count is never shown as 30 days')
   // Every card is a toggle for the chart, and its sparkline can't take focus.
   assert.match(s, /aria-pressed=\{pick === m\.id\}/)
-  assert.match(s, /className="adi-spark" aria-hidden="true" inert/)
+  // The sparkline is the kit's plain SVG with no label, so it is hidden from screen readers and holds no focusable part.
+  assert.match(s, /<Sparkline values=\{m\.series\} width=\{\d+\} height=\{\d+\} \/>/)
   // Find a member opens Users with the search filled.
   assert.match(s, /\$\{adminPath\('users'\)\}\?q=\$\{encodeURIComponent\(v\)\}/)
   const css = read('components/admin/console/ink/dashboard-ink.css')

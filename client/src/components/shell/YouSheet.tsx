@@ -12,6 +12,7 @@ import { PersonAvatar } from '@/components/sc/avatar'
 import { Segmented } from '@/components/sc/segmented'
 import { SwitchField } from '@/components/sc/switch'
 import { Icon } from '@/components/icon/Icon'
+import { areaHue } from '@/components/ink/areas'
 import { ChevronRight } from '@/components/icon/lucide'
 import { tierFor } from '@/components/ui/RankGlyph'
 import { useAuth } from '@/context/AuthContext'
@@ -25,8 +26,12 @@ import { SidebarShortcuts } from './SidebarShortcuts'
 function Row({ to, label, icon, onGo }: { to: string; label: string; icon?: LineIconName; onGo: () => void }) {
   return (
     <li>
-      <Link to={to} className="you-row" onClick={onGo}>
-        {icon && <Icon line={icon} size={20} />}
+      <Link to={to} className="you-row" onClick={onGo} data-area={areaHue(to.split('?')[0])}>
+        {icon && (
+          <span className="pm-tile" data-size="sm" aria-hidden="true">
+            <Icon line={icon} size={16} />
+          </span>
+        )}
         <span className="you-row-label">{label}</span>
         <Icon icon={ChevronRight} size={16} className="you-row-chevron" />
       </Link>

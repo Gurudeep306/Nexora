@@ -4,7 +4,9 @@
   problems, GATE questions, people and actions, by name, alias or a spoken
   phrase (Hinglish too), that teaches its own shortcuts.
 
-  Empty: at most 8 rows — Recent (3), On this page (3), Go to (2). Typing:
+  Empty (the premium brief, 2026-12-18: nothing hidden): Recent (3), On this
+  page (3), Go to (every area but this one) and More places (Explore, past
+  questions, review, inbox, settings), each row's icon in its area colour. Typing:
   every source searched at once, at most 8 rows by score, a "More in …" row
   for a group with more (a nested page lists them all), and "Ask Guru" last.
   Nested pages: Theme, Sidebar, Start focus timer, Go to GATE, More. Rare or
@@ -34,6 +36,7 @@ import { FEATURE_GROUPS } from '@/pages/explore/features'
 import { paletteMounted, paletteQueued, takePaletteQuery } from '@/components/layout/palette'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { AREAS, PLACES, focusMode, staffItems, areaOf } from '../nav'
+import { areaHue } from '@/components/ink/areas'
 import { cleanSearch, pin, setAccount, setDevice, unpin, useShell, MAX_PINS } from '../shellStore'
 import { reloadToUpdate, useUpdate } from '../feedback/UpdateBanner'
 import { useViewport } from '../useViewport'
@@ -114,6 +117,14 @@ function useRemote<T>(path: string, key: string, query: string, enabled: boolean
 
 interface GateQ { id: string; text?: string; exam?: string; year?: number; number?: string }
 interface Person { username: string; display_name?: string | null }
+
+/** Places worth one tap from the empty palette that are not areas (true addresses; Explore lists every feature). */
+const EXTRA_PLACES: { label: string; to: string; icon: LineIconName }[] = [
+  { label: 'Past GATE questions', to: '/gate/pyqs', icon: 'gate' },
+  { label: 'Review queue', to: '/gate/review', icon: 'review' },
+  { label: 'Engineering', to: '/engineering', icon: 'courses' },
+  { label: 'Contests', to: '/contests', icon: 'practice' },
+]
 
 export function Palette() {
   const [open, setOpen] = useState(paletteQueued)
@@ -290,11 +301,16 @@ export function Palette() {
         .slice(0, 3)
         .map((r) => ({ id: `recent:${r.kind}:${'to' in r ? r.to : ''}`, source: 'recent', label: 'label' in r ? r.label : '', icon: 'to' in r ? areaOf(r.to.split('?')[0], r.to.split('?')[1])?.icon : undefined, run: () => 'to' in r && go(r.to) }))
       const current = areaOf(pathname, search)?.id
-      const goTo = places.filter((p) => p.id.startsWith('place:') && !p.id.startsWith('place:staff') && p.id !== `place:${current}` && AREAS.some((a) => `place:${a.id}` === p.id)).slice(0, 2)
+      const goTo = places.filter((p) => p.id !== `place:${current}` && AREAS.some((a) => `place:${a.id}` === p.id))
+      const morePlaces: Item[] = [
+        ...places.filter((p) => p.id.startsWith('place:') && !p.id.startsWith('place:staff') && !AREAS.some((a) => `place:${a.id}` === p.id)),
+        ...EXTRA_PLACES.filter((x) => pathOn(x.to)).map((x): Item => ({ id: `extra:${x.to}`, source: 'place', label: x.label, icon: x.icon, to: x.to, run: () => go(x.to, { kind: 'page', label: x.label }) })),
+      ].filter((p, i, all) => p.to !== pathname && all.findIndex((o) => o.label === p.label) === i)
       groups = [
         { key: 'recent', title: 'Recent', rows: rank(recentItems, ''), more: 0 },
         { key: 'page', title: 'On this page', rows: rank(pageActions, '').slice(0, 3), more: 0 },
         { key: 'go', title: 'Go to', rows: rank(goTo, ''), more: 0 },
+        { key: 'more-places', title: 'More places', rows: rank(morePlaces, '').slice(0, 6), more: 0 },
       ].filter((g) => g.rows.length)
     } else {
       // A sentence the voice matcher understands runs its command: that row comes first ("Run: …").
@@ -380,7 +396,7 @@ export function Palette() {
       <span className="pal-hint">{it.hint}</span>
     ) : null
     return (
-      <CommandItem key={it.id} value={it.id} onSelect={() => it.run()} className="pal-row" keywords={[it.label]}>
+      <CommandItem key={it.id} value={it.id} onSelect={() => it.run()} className="pal-row" keywords={[it.label]} data-area={it.to ? areaHue(it.to.split('?')[0]) : undefined}>
         {it.icon ? <Icon line={it.icon} size={16} /> : <span className="pal-noicon" aria-hidden="true" />}
         <span className="pal-label">
           {r.score === 100 && it.source !== 'place' && <span className="pal-run">Run: </span>}

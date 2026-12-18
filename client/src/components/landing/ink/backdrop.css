@@ -1,0 +1,82 @@
+/*
+  The living background (pages/landing/Backdrop.tsx). Transforms and opacity only;
+  paused unless [data-play]; still under reduced motion.
+*/
+:root[data-ui='ink'] .bd {
+  --bd-ink: #16171a;
+  --bd-a: 0.55;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+:root[data-ui='ink'][data-mode='dark'] .bd,
+:root[data-ui='ink'].dark:not([data-mode]) .bd { --bd-ink: #f2f2f3; --bd-a: 0.32; }
+:root[data-ui='ink'] .bd * { animation-play-state: paused; }
+:root[data-ui='ink'] .bd[data-play] * { animation-play-state: running; }
+
+/* 1. Soft light in the card tones, each drifting on its own loop. */
+:root[data-ui='ink'] .bd-light { position: absolute; inset: 0; opacity: var(--bd-a); }
+:root[data-ui='ink'] .bd-light span {
+  position: absolute;
+  inline-size: 62vmax;
+  block-size: 62vmax;
+  border-radius: 50%; /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  will-change: transform;
+}
+:root[data-ui='ink'] .bd-light [data-c='1'] { left: -18vmax; top: -24vmax; background: radial-gradient(closest-side, rgb(64 125 240 / 0.55), transparent); animation: bd-a 26s ease-in-out infinite alternate; } /* ink-allow gradient: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+:root[data-ui='ink'] .bd-light [data-c='2'] { right: -20vmax; top: -16vmax; background: radial-gradient(closest-side, rgb(20 170 115 / 0.45), transparent); animation: bd-b 31s ease-in-out infinite alternate; } /* ink-allow gradient: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+:root[data-ui='ink'] .bd-light [data-c='3'] { left: 18%; bottom: -40vmax; background: radial-gradient(closest-side, rgb(240 150 40 / 0.42), transparent); animation: bd-c 29s ease-in-out infinite alternate; } /* ink-allow gradient: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+:root[data-ui='ink'] .bd-light [data-c='4'] { right: 6%; bottom: -34vmax; background: radial-gradient(closest-side, rgb(130 90 230 / 0.45), transparent); animation: bd-d 34s ease-in-out infinite alternate; } /* ink-allow gradient: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+@keyframes bd-a { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
+@keyframes bd-b { to { transform: translate(-16vmax, 12vmax) scale(0.9); } }
+@keyframes bd-c { to { transform: translate(12vmax, -14vmax) scale(1.1); } }
+@keyframes bd-d { to { transform: translate(-12vmax, -10vmax) scale(1.2); } }
+
+/* 2. The dot field, sliding one tile at a time (an oversized layer, so no seams). */
+:root[data-ui='ink'] .bd-dots {
+  position: absolute;
+  inset: -28px;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--bd-ink) 24%, transparent) 1px, transparent 1.6px); /* ink-allow gradient: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 80%); /* ink-allow gradient: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 80%); /* ink-allow gradient: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  animation: bd-slide 6s linear infinite;
+  will-change: transform;
+}
+@keyframes bd-slide { to { transform: translate(28px, 28px); } }
+
+/* 3. Symbols rising at the sides, fading in and out. */
+:root[data-ui='ink'] .bd-glyphs span {
+  position: absolute;
+  left: var(--x);
+  bottom: -40px;
+  font-family: var(--font-code);
+  font-size: var(--s);
+  font-weight: 500;
+  color: var(--bd-ink);
+  white-space: nowrap;
+  opacity: 0;
+  animation: bd-rise var(--d) linear infinite;
+  animation-delay: calc(var(--k) * -2.7s);
+  will-change: transform, opacity;
+}
+@keyframes bd-rise {
+  0% { transform: translateY(0) rotate(-6deg); opacity: 0; }
+  12% { opacity: 0.16; }
+  80% { opacity: 0.16; }
+  100% { transform: translateY(-110vh) rotate(8deg); opacity: 0; }
+}
+:root[data-ui='ink'][data-mode='dark'] .bd-glyphs span,
+:root[data-ui='ink'].dark:not([data-mode]) .bd-glyphs span { color: #c7c9ff; }
+
+@media (max-width: 760px) {
+  :root[data-ui='ink'] .bd-glyphs span:nth-child(n + 4):nth-child(-n + 7),
+  :root[data-ui='ink'] .bd-glyphs span:nth-child(n + 11) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .bd * { animation: none !important; }
+  :root[data-ui='ink'] .bd-glyphs span { opacity: 0.1; bottom: auto; top: calc(10% + var(--k) * 6%); }
+}

@@ -44,3 +44,16 @@ only.
 
 Dark and light at 1440 and 1280, the icon rail, a phone (the sidebar becomes
 the tab bar and You sheet), axe on the shell, and the site crawl.
+
+## Round 2: tools, still uncluttered (owner: "add features, not cluttered")
+
+| Tool | Why | Source |
+|---|---|---|
+| **New** (+ beside search): start a study room, take a timed test, write a post, open the notebook, start a focus timer | One create menu instead of hunting page by page | Linear's and Notion's create button; Atlassian's research on finding frequent actions |
+| **Light / dark** switch in the header | The most-changed setting, one click | Apple HIG: let people change appearance where they are |
+| **Live now** on Live: the number of rooms live, with a beating dot | Shows what is happening, not just a place | Linear's counts and dots |
+| **Review due** on GATE as a number, not a dot | The number says how much work is waiting | — |
+
+Each tool shows only what the person may open. The live count refreshes when
+the tab comes back and every two minutes while it is shown. The dot stays
+still under reduced motion.
