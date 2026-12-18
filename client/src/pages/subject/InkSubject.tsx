@@ -6,7 +6,9 @@
   address (?view=…; old names contents, board and ranks still open theirs).
   The chapter web (what each chapter needs first) is the Map tab, never above
   the tabs; no rank seal or bloom. A skill (/skill/<node>) is its own
-  page (InkSkill, §F). Members see the old page until the flip.
+  page (InkSkill, §F). The Lessons tab opens on the hero (SubjectHero: your
+  progress ring, the next lesson, the subject's weight in GATE) and the
+  chapters as cards (docs/redesign/polish/research/subject-pages.md).
 */
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
@@ -23,7 +25,8 @@ import { useCourseTree } from '@/components/courses/tree'
 import { QuestionBank } from '@/gate/notes/QuestionBank'
 import { useBook } from './useBook'
 import { useSubject, useSubjectRoute, type SubjectData } from './useSubject'
-import { bookLine, lessonFacts, lessonState, nextLesson, tabFrom, tabSearch, tabsFor, TAB_LABEL, type BookChapter, type SubjectTab } from './subjectData'
+import { bookLine, chapterFacts, lessonFacts, lessonState, nextLesson, tabFrom, tabSearch, tabsFor, TAB_LABEL, type BookChapter, type SubjectTab } from './subjectData'
+import { SubjectHero, SubjectRail } from './SubjectHero'
 import { SkillsTab } from './SkillsTab'
 import { PlanTab } from './PlanTab'
 import { BoardTab } from './BoardTab'
@@ -157,6 +160,18 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
     />
   )
 
+  // The rail beside the chapters (GATE weight, skills); drawn under the progress card below 1024px.
+  const rail =
+    tab === 'lessons' && hasBook ? (
+      <SubjectRail
+        signedIn={data.signedIn}
+        pyq={cluster?.gate?.pyq ?? null}
+        exam={cluster?.gate?.syllabus === 'gate-da' ? 'DA' : 'CSE'}
+        skills={skills}
+        skillsTo={tabSearch('skills', location.search, offered) || location.pathname}
+      />
+    ) : undefined
+
   const menu = (
     <>
       {notesId && <DropdownMenuItem onClick={() => go('questions')}>Search questions</DropdownMenuItem>}
@@ -170,17 +185,22 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   return (
     <BookTemplate
       className="sj"
+      rail={rail}
       header={
         <>
           <PageHeader title={name} fact={firstLine || undefined} menu={menu} tabs={tabs} />
-          {reading}
+          {tab !== 'lessons' && reading}
         </>
       }
     >
       <div ref={panel} tabIndex={-1} className="sj-panel" role="region" aria-label={TAB_LABEL[tab]}>
         <h2 className="sr-only">{TAB_LABEL[tab]}</h2>
         {tab === 'lessons' ? (
-          <LessonsTab subject={subject} chapters={book.chapters} loading={book.loading} error={book.error} retry={book.retry} />
+          <>
+            {!book.loading && !book.error && book.chapters.length > 0 && <SubjectHero chapters={book.chapters} signedIn={data.signedIn} />}
+            {rail && <div className="sj-rail-inline">{rail}</div>}
+            <LessonsTab subject={subject} chapters={book.chapters} loading={book.loading} error={book.error} retry={book.retry} />
+          </>
         ) : tab === 'map' ? (
           <div className="sj-map">
             <p className="sj-map-lead">Each chapter after the ones it needs first. Open a chapter to start where you left off.</p>
@@ -218,7 +238,7 @@ function LessonsTab({ subject, chapters, loading, error, retry }: { subject: str
         const done = open.filter((l) => l.done).length
         const current = !!next && c.lessons.some((l) => l.id === next.id)
         return (
-          <ChapterFold key={c.id} subject={`subject:${subject}`} id={c.id} n={String(c.n)} title={c.title} done={done} total={open.length} current={current} writing={!open.length}>
+          <ChapterFold key={c.id} subject={`subject:${subject}`} id={c.id} n={String(c.n)} title={c.title} done={done} total={open.length} current={current} writing={!open.length} facts={chapterFacts(c)} meter>
             <ol className="lk-index">
               {c.lessons.map((l, i) => {
                 const state = lessonState(l, next)
