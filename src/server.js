@@ -5635,6 +5635,8 @@ app.use(adminApi.router);
 
 /* ── Social network + public profiles: /api/social/*, /api/profiles/* ── */
 app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel, calcStreak }).router);
+// Submissions: every judged run, filtered and paged; one run's detail and note (src/routes/submissions.js).
+app.use(require("./routes/submissions").createSubmissionsRouter());
 // Saved: every saved thing in one list, and reminders (src/routes/saved.js).
 app.use(require("./routes/saved").createSavedRouter());
 // Contest reminders: the bell on an upcoming judge contest (src/routes/contest-reminders.js).

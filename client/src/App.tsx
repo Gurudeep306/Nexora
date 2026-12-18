@@ -429,7 +429,7 @@ const router = createBrowserRouter(
         <Route path="/live" element={<LiveLobbyPage />} />
         <Route path="/social/post/:id" element={<SocialPostPage />} />
         <Route path="/social/tag/:tag" element={<SocialTagPage />} />
-        <Route path="/submissions" element={<SubmissionsPage />} />
+        <Route path="/submissions/:id?" element={<SubmissionsPage />} />
         <Route path="/bookmarks" element={<BookmarksRoute />} />
         <Route path="/saved" element={<SavedRoute />} />
         <Route path="/inbox" element={<InboxPage />} />
