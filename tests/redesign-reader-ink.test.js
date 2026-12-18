@@ -2,7 +2,9 @@
   Nexora Ink in the notes reader (docs/redesign/03-learn.md §A8, part A of the
   last redesign pass): a lesson's practice questions, the past GATE questions
   in it, their figures and worked solutions take Ink classes when Ink is on
-  and keep their old classes when it is off.
+  and keep their old classes when it is off. Part B adds the DSA lessons: the
+  trace player (also the dry run), code tabs, lesson blocks, checks and the
+  question bank.
 
   1. Every rule in the Ink style sheets is under :root[data-ui='ink'], so
      members (Ink off) see no change.
@@ -16,7 +18,7 @@ const path = require('node:path');
 const SRC = path.join(__dirname, '..', 'client', 'src');
 const read = (p) => fs.readFileSync(path.join(SRC, p), 'utf8');
 
-const SHEETS = ['gate/solution/solution-ink.css', 'gate/ink/gate-question-ink.css'];
+const SHEETS = ['gate/solution/solution-ink.css', 'gate/ink/gate-question-ink.css', 'learn/engine/player-ink.css', 'learn/ui/learn-ink.css'];
 const COMPONENTS = [
   'components/question/Question.tsx',
   'gate/QuestionView.tsx',
@@ -26,6 +28,13 @@ const COMPONENTS = [
   'gate/notes/render/PracticeEmbed.tsx',
   'gate/notes/LearnThis.tsx',
   'components/ui/BackButton.tsx',
+  'learn/engine/FramePlayer.tsx',
+  'learn/engine/VizPlayer.tsx',
+  'learn/ui/Blocks.tsx',
+  'learn/ui/CodeTabs.tsx',
+  'learn/ui/QuestionCard.tsx',
+  'learn/ui/PracticePage.tsx',
+  'learn/ui/TopicPage.tsx',
 ];
 
 /** The selectors of every rule in a sheet (comments dropped; @media blocks opened). */
@@ -61,13 +70,13 @@ test('every Ink class a component picks has a rule', () => {
     // The Ink side of `ink ? 'a b' : …`, `inkUi ? 'a' : …`, and cn(ink ? 'a' : …).
     for (const m of src.matchAll(/\b(?:ink|inkUi)\s*\?\s*'([^']+)'/g)) {
       for (const cls of m[1].split(/\s+/)) {
-        if (!/^(qc|gsi|gfx|lt|ink)-/.test(cls)) continue;
+        if (!/^(qc|gsi|gfx|lt|ink|vzi|lci|lbi)(-|$)/.test(cls)) continue;
         seen++;
         if (!new RegExp(`\\.${cls.replace(/[-]/g, '\\-')}(?![\\w-])`).test(css)) missing.push(`${file}: ${cls}`);
       }
     }
   }
-  assert.ok(seen >= 30, `the Ink choices were found (${seen})`);
+  assert.ok(seen >= 80, `the Ink choices were found (${seen})`);
   assert.deepEqual(missing, []);
 });
 
@@ -77,4 +86,16 @@ test('the old look keeps its classes when Ink is off', () => {
   assert.match(read('gate/QuestionView.tsx'), /ink \? 'qc-icon-btn' : 'ed-icon-btn'/);
   assert.match(read('gate/ReconstructedDiagram.tsx'), /inkUi \? 'gfx-surface' : 'rounded-xl ui-solid bg-bg-surface'/);
   assert.match(read('gate/solution/GateSolution.tsx'), /ink \? 'gsi-walk' : 'ed-feature/);
+  assert.match(read('learn/engine/FramePlayer.tsx'), /ink \? 'viz-player vzi outline-none' : 'viz-player card overflow-hidden p-0 outline-none'/);
+  assert.match(read('learn/ui/CodeTabs.tsx'), /ink \? 'lci' : 'card overflow-hidden p-0'/);
+  assert.match(read('learn/ui/QuestionCard.tsx'), /ink \? 'qc-solve' : 'ed-btn ed-btn-clay'/);
+});
+
+test('small text in the Ink sheets is never the faintest grey', () => {
+  // --text-3 fails 4.5:1 for small text on light paper (axe found 3.77:1): text uses --text-2.
+  for (const sheet of SHEETS) {
+    for (const line of read(sheet).split('\n')) {
+      if (/(?<![-\w])color: var\(--text-3\)/.test(line)) assert.match(line, /\.(lbi-chev|qc-grip)\b/, `${sheet}: ${line.trim().slice(0, 90)}`);
+    }
+  }
 });

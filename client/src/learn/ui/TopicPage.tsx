@@ -20,6 +20,10 @@ import { useTopic } from './useTopic'
 import { useDomOutline, useScrollSpy } from '@/components/reader/outlineSpy'
 import { useAuth } from '@/context/AuthContext'
 import { useInk } from '@/lib/ink'
+import { PageHeader } from '@/components/page/PageHeader'
+import { ErrorRow } from '@/components/page/ErrorRow'
+import { PageSkeleton } from '@/components/page/Skeletons'
+import './learn-ink.css'
 
 const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => ({ default: m.ExplainVideos })))
 const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) => ({ default: m.SectionExplain })))
@@ -82,11 +86,11 @@ export default function TopicPage() {
 
   if (!entry) return <Navigate to="/courses" replace />
   if (!entry.load) return <BeingWritten title={entry.title} blurb={entry.blurb} back={base} />
-  if (error) return <ErrorState message={error} />
-  if (!topic || !page) return <LoadingBlock rows={8} />
+  if (error) return ink ? <ErrorRow message={`Couldn't open this chapter: ${error}`} onRetry={() => window.location.reload()} className="lbi-page" /> : <ErrorState message={error} />
+  if (!topic || !page) return ink ? <PageSkeleton rows={8} className="lbi-page" /> : <LoadingBlock rows={8} />
   if (ink)
     return (
-      <Suspense fallback={<LoadingBlock rows={8} />}>
+      <Suspense fallback={<PageSkeleton rows={8} className="lbi-page" />}>
         <InkTopicReader key={topic.id} topic={topic} pageIndex={pageIndex} />
       </Suspense>
     )
@@ -329,6 +333,24 @@ const ROMAN: [number, string][] = [[50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], 
  *  than sending the reader somewhere else without a word. */
 function BeingWritten({ title, blurb, back }: { title: string; blurb?: string; back: string }) {
   const course = back.replace(/\/[^/]*$/, '') || '/courses'
+  const ink = useInk()
+  // Ink: the page header (title, one fact), the blurb as the lead, one sentence and two plain links.
+  if (ink)
+    return (
+      <div className="lbi-page">
+        <PageHeader title={title} fact="Being written" />
+        {blurb && <p className="lbi-lead">{blurb}</p>}
+        <p className="lbi-body">This chapter is on the syllabus but its lessons are not out yet. The written chapters are ready to read now.</p>
+        <p className="lbi-links">
+          <Link to={course} className="lbi-link">
+            See the chapters that are ready
+          </Link>
+          <Link to="/problems" className="lbi-link">
+            Practise problems
+          </Link>
+        </p>
+      </div>
+    )
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6">
       <p className="text-sm text-text-muted">Being written</p>
