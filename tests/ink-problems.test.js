@@ -102,7 +102,9 @@ test('the Ink pages are their own chunks behind useInk()', () => {
   for (const [page, ink] of [['ProblemsPage', 'ProblemsInk'], ['ProblemSetsPage', 'ProblemSetsInk'], ['ProblemSetPage', 'ProblemSetInk']]) {
     const src = fs.readFileSync(path.join(CLIENT, 'pages', `${page}.tsx`), 'utf8');
     assert.match(src, new RegExp(`lazy\\(\\(\\) => import\\('\\./problems/${ink}'\\)\\)`), page);
-    assert.match(src, /useInk\(\)/, page);
+    // Problems has one look since lane P-B removed its old side; the sets pages still choose.
+    if (page === 'ProblemsPage') assert.doesNotMatch(src, /useInk|ClassicProblems/, page);
+    else assert.match(src, /useInk\(\)/, page);
   }
   // Every rule in the new CSS sits under the Ink switch.
   for (const f of [path.join(CLIENT, 'pages', 'problems', 'problems-ink.css'), path.join(CLIENT, 'components', 'ink', 'practice.css')]) {
