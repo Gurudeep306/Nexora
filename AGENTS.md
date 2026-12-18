@@ -282,11 +282,12 @@ from a range, since test files run in parallel and a clash fails the run.
   `components/auth/AuthShell.tsx` until the flip). **Owner's pick, 2026-12-18:
   Brilliant's style with rich motion** (research
   `docs/redesign/polish/research/landing-signin.md`): warm paper, a floating pill
-  nav, a serif headline, a green pill button with a lip, a fan of live lesson
-  cards, tinted feature panels, and a living background (drifting light, sliding
+  nav, a serif headline, a green pill button with a lip, a gliding row of live
+  lesson cards (straight, never tilted: owner, 2026-12-18), tinted feature panels, and a living background (drifting light, sliding
   dots, rising CS symbols). This lifts the one-colour and "nothing moves" rules
-  for these pages only; all motion is CSS, paused off screen, still under
-  reduced motion. Sign-in stays uncluttered: one white card, two resting
+  for these pages only; all motion is CSS and paused off screen. Under reduced
+  motion the big movement stops (the row, floating, the background) but each
+  card's small lesson keeps playing inside its box (the owner wants it alive). Sign-in stays uncluttered: one white card, two resting
   lesson cards on wide screens only. Every number and line must stay true
   (3,987 GATE questions from 54 papers, 1991–2026; 66 subjects; 30+ judge
   languages, all from `lib/siteCounts`): check before changing.
