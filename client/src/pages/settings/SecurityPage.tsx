@@ -6,12 +6,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@/components/sc/button'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
-import { PasswordForm } from '@/components/account/PasswordForm'
-import type { ProfileUser } from '@/components/account/types'
+import { TextField } from '@/components/sc/text-field'
+import type { ProfileUser, UpdateProfileResponse } from '@/components/account/types'
+import { useAuth } from '@/context/AuthContext'
+import { SHORT_MESSAGE, passwordTooShort } from '@/lib/password'
 import { api, ApiError } from '@/lib/api'
 import { createPasskey, passkeysAvailable } from '@/lib/passkeys'
 import { inDesktopApp } from '@/lib/desktopApp'
-import { ago, Note, Row, RowsSkeleton, Section } from './kit'
+import { ago, Note, Row, RowsSkeleton, SavedLine, Section, useSaveState } from './kit'
 
 const errText = (e: unknown, fallback: string) => (e instanceof ApiError ? e.message : fallback)
 
@@ -338,13 +340,72 @@ function Activity() {
   )
 }
 
+/** Set or change the password: the fields in the kit, every problem said under the field it belongs to. */
+function PasswordInk({ user }: { user: ProfileUser }) {
+  const { refresh } = useAuth()
+  const hasPassword = user.auth_provider === 'manual'
+  const [current, setCurrent] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [problem, setProblem] = useState<{ field: 'current' | 'password' | 'confirm' | 'form'; text: string } | null>(null)
+  const saved = useSaveState()
+
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    setProblem(null)
+    if (hasPassword && !current) return setProblem({ field: 'current', text: 'Enter your current password.' })
+    if (passwordTooShort(password)) return setProblem({ field: 'password', text: SHORT_MESSAGE })
+    if (password !== confirm) return setProblem({ field: 'confirm', text: 'The two new passwords are different.' })
+    void saved.run(async () => {
+      try {
+        const res = await api.put<UpdateProfileResponse>('/api/user/profile', { currentUsername: user.username, password, currentPassword: current || undefined })
+        if (!res?.ok) throw new Error('rejected')
+        await refresh()
+        setCurrent('')
+        setPassword('')
+        setConfirm('')
+        return true
+      } catch (err) {
+        const text = errText(err, 'Couldn’t change the password. Try again.')
+        setProblem({ field: err instanceof ApiError && err.status === 401 ? 'current' : 'form', text })
+        return false
+      }
+    })
+  }
+
+  const at = (f: 'current' | 'password' | 'confirm') => (problem?.field === f ? problem.text : undefined)
+  return (
+    <form className="st-form-ink" onSubmit={onSubmit} noValidate>
+      {!hasPassword && <p className="st-row-desc">You sign in with Google or GitHub. Set a password to sign in with your username as well.</p>}
+      {hasPassword && <TextField label="Current password" type="password" autoComplete="current-password" value={current} onValueChange={setCurrent} error={at('current')} />}
+      <TextField label="New password" type="password" autoComplete="new-password" value={password} onValueChange={setPassword} error={at('password')} description="A long phrase is stronger than symbols." />
+      <TextField label="Confirm new password" type="password" autoComplete="new-password" value={confirm} onValueChange={setConfirm} error={at('confirm')} />
+      {problem?.field === 'form' && (
+        <p className="st-row-desc st-danger-text" role="alert">
+          {problem.text}
+        </p>
+      )}
+      <div className="st-form-foot">
+        {saved.state === 'saved' ? (
+          <p className="st-saved" aria-live="polite" data-state="saved">
+            Password changed.
+          </p>
+        ) : (
+          saved.state === 'saving' && <SavedLine state="saving" />
+        )}
+        <Button type="submit" variant="primary" size="sm" loading={saved.state === 'saving'}>
+          {hasPassword ? 'Change password' : 'Set password'}
+        </Button>
+      </div>
+    </form>
+  )
+}
+
 export default function SecurityPage({ user }: { user: ProfileUser }) {
   return (
     <>
       <Section id="password" title="Password" line="At least 8 characters. We check it against known leaked passwords.">
-        <div className="st-form">
-          <PasswordForm user={user} />
-        </div>
+        <PasswordInk user={user} />
       </Section>
       <Passkeys />
       <Connected />

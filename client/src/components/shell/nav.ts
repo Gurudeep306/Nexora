@@ -290,6 +290,7 @@ const LEVELS: Level[] = [
   [/^\/learn\/languages\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Languages', to: '/learn/languages' }, ...[m[1], m[2]].filter(Boolean).map((s) => ({ label: humanize(s) }))]],
   [/^\/learn\/languages\/?$/, () => [{ label: 'Languages' }]],
   [/^\/learn\/(.+)$/, (m) => [{ label: humanize(m[1].split('/').pop() ?? m[1]) }]],
+  [/^\/engineering\/labs\/?$/, () => [{ label: 'Engineering', to: '/engineering' }, { label: 'Labs' }]],
   [/^\/engineering\/([^/]+)/, (m) => [{ label: 'Engineering', to: '/engineering' }, { label: humanize(m[1]) }]],
   [/^\/engineering\/?$/, () => [{ label: 'Engineering' }]],
   // Community

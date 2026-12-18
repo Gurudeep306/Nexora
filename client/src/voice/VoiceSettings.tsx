@@ -81,8 +81,8 @@ export function VoiceSettings() {
   )
 }
 
-/** Which voice reads answers (docs/voice/STEP1_EARS_DESIGN.md §S8). */
-function VoicePicker() {
+/** The voices that can read answers and the Kokoro download (shared by the old card and Settings under Ink). */
+export function useVoiceEngines() {
   const { user } = useAuth()
   const [prefs, setPrefs] = useVoicePrefs(user?.username)
   const [natural, setNatural] = useState<{ available: boolean; voices: Record<string, { id: string; label: string }[]> } | null>(null)
@@ -106,6 +106,12 @@ function VoicePicker() {
     }
   }
   const sample = prefs.lang === 'hi-IN' ? 'नमस्ते! मैं आपके सवालों के जवाब ऐसे पढ़ूँगी।' : 'Hi! This is how I will read your answers. Mid ko update karo, then check the loop.'
+  return { prefs, setPrefs, natural, voices, kokoro, download, sample }
+}
+
+/** Which voice reads answers (docs/voice/STEP1_EARS_DESIGN.md §S8). */
+function VoicePicker() {
+  const { prefs, setPrefs, natural, voices, kokoro, download, sample } = useVoiceEngines()
   return (
     <fieldset className="vc-field">
       <legend>Voice</legend>
@@ -166,8 +172,8 @@ function VoicePicker() {
 /** Guru on this device (docs/voice/BLUEPRINT.md §4.6): download once, answer here, private. */
 const size = (mb: number) => (mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${mb} MB`)
 
-/** `who`: the teacher's name, when shown in the teacher's settings (her own brain). */
-export function OnDevice({ who, male = false }: { who?: string; male?: boolean } = {}) {
+/** Guru's download on this device: its state, one line to show, and the two actions. */
+export function useOnDevice() {
   const { user } = useAuth()
   const [prefs, setPrefs] = useVoicePrefs(user?.username)
   const brain = useBrain()
@@ -213,6 +219,12 @@ export function OnDevice({ who, male = false }: { who?: string; male?: boolean }
               : tier === null && info
                 ? unsupportedWhy(info)
                 : ''
+  return { prefs, brain, tier, info, busy, start, remove, line, size: tier ? size(info ? downloadMb(tier, info) : tier.mb) : null }
+}
+
+/** `who`: the teacher's name, when shown in the teacher's settings (her own brain). */
+export function OnDevice({ who, male = false }: { who?: string; male?: boolean } = {}) {
+  const { prefs, brain, tier, info, busy, start, remove, line } = useOnDevice()
   return (
     <fieldset className="vc-field">
       <legend>{who ? `${who}’s own brain` : 'Guru on this device'}</legend>

@@ -298,18 +298,21 @@
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 550;
+  /* The words stay text colour (state colours on their own tint fall under
+     4.5:1 in light); the dot carries the state. */
   background: color-mix(in oklab, var(--color-state-success) 14%, transparent);
-  color: var(--color-state-success);
+  color: var(--color-text-primary);
+  --ac-dot: var(--color-state-success);
 }
 .ac-status[data-state='private'] {
   background: color-mix(in oklab, var(--color-state-warning) 14%, transparent);
-  color: var(--color-state-warning);
+  --ac-dot: var(--color-state-warning);
 }
 .ac-status i {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: currentColor;
+  background: var(--ac-dot);
 }
 .ac-head {
   margin-bottom: 20px;
