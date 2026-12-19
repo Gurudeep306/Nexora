@@ -13,6 +13,11 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # 0.x: a minor version can break. 0.27 no longer loads the grammars of
+      # tree-sitter-wasms 0.1.13, and the dry run stopped reading C (2026-12-19).
+      # Upgrade it by hand, together with the grammars.
+      - dependency-name: "web-tree-sitter"
+        update-types: ["version-update:semver-minor"]
   - package-ecosystem: npm
     directory: /client
     schedule:
