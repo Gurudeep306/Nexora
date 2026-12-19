@@ -41,7 +41,7 @@ function createYouRouter({ all, get, requireAuthenticatedUser }) {
         ),
         // A year and a bit covers 4w, year and the previous period; "all" reads everything (capped).
         all(
-          `SELECT s.submitted_at AS at, s.verdict, p.tags
+          `SELECT s.submitted_at AS at, s.verdict, s.language, p.tags
            FROM submissions s JOIN problems p ON p.id = s.problem_rowid
            WHERE s.username = ? ${period === "all" ? "" : "AND s.submitted_at >= date('now', '-800 days')"}
            ORDER BY s.submitted_at DESC LIMIT 50000`,

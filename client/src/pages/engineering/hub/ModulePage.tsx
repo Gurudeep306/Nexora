@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Circle, CircleCheck, CircleDashed, CircleDot } from 'lucide-react'
 import { BackButton } from '@/components/ui'
+import { useInk } from '@/lib/ink'
 import { Button } from '@/components/sc/button'
 import type { PlacementBundle } from '@/engineering/lesson/content'
 import { course } from '../player/courseContent'
@@ -22,6 +23,8 @@ import '../ep.css'
 const STATE_ICON = { done: CircleCheck, going: CircleDot, new: Circle, coming: CircleDashed } as const
 
 export default function ModulePage({ id }: { id: string }) {
+  // Under Nexora Ink the breadcrumb and the phone top bar go back; no in-page Back.
+  const ink = useInk()
   const { t, stations, store, setProgress, progress } = useCourse()
   const station = stations.find((s) => s.module.id === id) as Station
   const [placement, setPlacement] = useState<PlacementBundle | null>(null)
@@ -40,9 +43,11 @@ export default function ModulePage({ id }: { id: string }) {
 
   return (
     <div className="ep mx-auto w-full max-w-6xl px-4 pt-6">
-      <div>
-        <BackButton />
-      </div>
+      {!ink && (
+        <div>
+          <BackButton />
+        </div>
+      )}
       <header className="grid gap-2">
         <p className="ep-kicker">
           {t('eng.ui.module.kicker', { n: m.n })}

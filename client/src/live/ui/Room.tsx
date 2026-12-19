@@ -254,8 +254,17 @@ export function Room({ session, s, onLeft }: { session: LiveSession; s: LiveStat
             </h1>
             <p className="lv-top-sub">
               <span className="lv-dot-live" aria-hidden="true" />
-              <span>{lecture ? 'Live lecture' : s.room?.isCall ? 'Call' : voice ? 'Voice room' : 'Study room'}</span>
-              <span aria-hidden="true">·</span>
+              {/* The kind, unless the room is simply named after it (no "Study room · Study room"). */}
+              {(() => {
+                const kind = lecture ? 'Live lecture' : s.room?.isCall ? 'Call' : voice ? 'Voice room' : 'Study room'
+                if (kind.toLowerCase() === (s.room?.title ?? '').trim().toLowerCase()) return null
+                return (
+                  <>
+                    <span>{kind}</span>
+                    <span aria-hidden="true">·</span>
+                  </>
+                )
+              })()}
               <span>{lecture ? `${watching} watching` : `${people} ${people === 1 ? 'person' : 'people'}`}</span>
               <span aria-hidden="true" className="max-sm:hidden">
                 ·

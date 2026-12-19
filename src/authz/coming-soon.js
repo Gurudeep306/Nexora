@@ -12,7 +12,59 @@ const esc = (s) =>
 const N = "M6.6 25.4V6.9L16.1 25.4";
 const G = "M26 11.2C25.2 8.4 22.9 6.9 20.2 6.9H16.1V25.4H21.2C24.2 25.4 26 23.5 26 20.7V17.4H21.4";
 
-function comingSoonHtml({ message = "", signInHref = "/auth?owner=1" } = {}) {
+// Nexora Ink (docs/redesign/05 B9): blue-black ink on paper, the mark written
+// once at 64 px (N, then G, then the vermilion stop) and then still, "Coming
+// soon." with the stop, the admin's line and one quiet way in.
+function inkHtml({ message, signInHref }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>NexoraGuru · Coming soon</title>
+<style>
+html, body { margin: 0; }
+.cs { --bg: #f9fafb; --ink: #151922; --ink-2: #4a5160; --stop: #ce2c1d; --link: #1d4ed8; min-height: 100dvh; display: grid; place-items: center; padding: 2rem 1rem; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+@media (prefers-color-scheme: dark) { .cs { --bg: #0d0e12; --ink: #e8e9ec; --ink-2: #a3a8b4; --stop: #f75f4c; --link: #8fb0ff; } }
+.cs-stack { display: grid; justify-items: center; gap: 1rem; text-align: center; max-width: 30rem; }
+.cs-soon { margin: 0.75rem 0 0; font-family: 'Newsreader Variable', Newsreader, Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -0.01em; }
+.cs-soon span { color: var(--stop); }
+.cs-note { margin: 0; font-family: 'Newsreader Variable', Newsreader, Georgia, serif; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); }
+.cs-way { margin: 0.75rem 0 0; font-size: 14px; color: var(--ink-2); }
+.cs-way a { color: var(--link); text-underline-offset: 3px; }
+.cs-way a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+.cs-mark { width: 64px; height: 64px; overflow: visible; }
+.cs-mark path { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+.cs-n { animation: cs-w .38s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.cs-g { animation: cs-w .44s cubic-bezier(0.65, 0, 0.35, 1) .38s both; }
+.cs-dot { fill: var(--stop); transform-origin: 21.4px 17.4px; animation: cs-dot .16s ease-out .82s both; }
+@keyframes cs-w { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes cs-dot { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .cs-n, .cs-g, .cs-dot { animation: none; } }
+</style>
+</head>
+<body>
+<main class="cs">
+  <div class="cs-stack">
+    <svg class="cs-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="cs-n" pathLength="1" d="${N}"/><path class="cs-g" pathLength="1" d="${G}"/>
+      </g>
+      <circle class="cs-dot" cx="21.4" cy="17.4" r="2.1"/>
+    </svg>
+    <h1 class="cs-soon">Coming soon<span aria-hidden="true">.</span></h1>
+    ${message ? `<p class="cs-note">${esc(message)}</p>` : ""}
+    <p class="cs-way">Have an invite? <a href="${esc(signInHref)}">Sign in</a></p>
+  </div>
+</main>
+</body>
+</html>`;
+}
+
+function comingSoonHtml({ message = "", signInHref = "/auth?owner=1", ink = false } = {}) {
+  if (ink) return inkHtml({ message, signInHref });
   return `<!doctype html>
 <html lang="en">
 <head>

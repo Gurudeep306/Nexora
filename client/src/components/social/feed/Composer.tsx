@@ -41,16 +41,19 @@ export function Composer({
   autoFocus,
   compact,
   placeholder = 'Share what you learned today…',
+  initial,
 }: {
   onPosted: (post: Post) => void
   quote?: Post | null
   autoFocus?: boolean
   compact?: boolean
   placeholder?: string
+  /** Text to start with (a topic's "New post": "#graphs "), used when there is no draft. */
+  initial?: string
 }) {
   const { user } = useAuth()
   const toast = useToast()
-  const [body, setBody] = useState(() => (quote ? '' : readDraft()))
+  const [body, setBody] = useState(() => (quote ? '' : readDraft() || initial || ''))
   const [images, setImages] = useState<string[]>([])
   const [uploading, setUploading] = useState(0)
   const [code, setCode] = useState<{ lang: string; source: string } | null>(null)

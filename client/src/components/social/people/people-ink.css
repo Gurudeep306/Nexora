@@ -1,0 +1,115 @@
+/*
+  Community's People sections under Nexora Ink (docs/redesign/05 §1.4–§1.6,
+  §4–§6): row R1 (56px, avatar 40, hairline inset to the text), E1 empties,
+  L1 skeleton rows, the leaderboard table with the vermilion stop.
+*/
+:root[data-ui='ink'] .ppl { min-inline-size: 0; max-inline-size: 880px; }
+:root[data-ui='ink'] .ppl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); margin-block: 0 var(--s3); }
+:root[data-ui='ink'] .ppl-head .ph-tabs { margin: 0; }
+:root[data-ui='ink'] .ppl-fact { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Row R1 */
+:root[data-ui='ink'] .ppl-list { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .ppl-row {
+  position: relative; display: flex; align-items: center; gap: var(--s3);
+  min-block-size: 56px; padding: var(--s2) var(--s4); border-radius: var(--r-sm);
+}
+:root[data-ui='ink'] .ppl-row + .ppl-row::before {
+  content: ''; position: absolute; inset-block-start: 0; inset-inline: calc(var(--s4) + 40px + var(--s3)) var(--s4);
+  border-block-start: 1px solid var(--hair);
+}
+:root[data-ui='ink'] .ppl-row:hover, :root[data-ui='ink'] .ppl-row:focus-within { background-color: var(--surface-2); }
+:root[data-ui='ink'] .ppl-row:hover::before, :root[data-ui='ink'] .ppl-row:hover + .ppl-row::before { border-color: transparent; }
+:root[data-ui='ink'] .ppl-row-dense { min-block-size: 48px; padding-inline: var(--s2); }
+:root[data-ui='ink'] .ppl-row-dense + .ppl-row-dense::before { inset-inline-start: calc(var(--s2) + 32px + var(--s3)); }
+
+:root[data-ui='ink'] .ppl-av { position: relative; flex: none; display: inline-flex; }
+:root[data-ui='ink'] .ppl-dot {
+  position: absolute; inset-inline-end: 0; inset-block-end: 0; inline-size: 8px; block-size: 8px;
+  border-radius: var(--r-full); background-color: var(--ok); box-shadow: 0 0 0 2px var(--bg);
+}
+:root[data-ui='ink'] .ppl-row:hover .ppl-dot { box-shadow: 0 0 0 2px var(--surface-2); }
+:root[data-ui='ink'] .ppl-text { display: grid; flex: 1; min-inline-size: 0; }
+:root[data-ui='ink'] .ppl-name {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); text-decoration: none;
+  font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] a.ppl-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ppl-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ppl-state-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .ppl-state { color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+
+/* Row actions: quiet until the row is hovered or focused (always on for touch). */
+:root[data-ui='ink'] .ppl-acts { display: inline-flex; flex: none; align-items: center; gap: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-ui='ink'] .ppl-acts:not(.ppl-acts-on) { opacity: 0; }
+  :root[data-ui='ink'] .ppl-row:hover .ppl-acts, :root[data-ui='ink'] .ppl-row:focus-within .ppl-acts,
+  :root[data-ui='ink'] .ppl-acts:has([aria-expanded='true']) { opacity: 1; }
+}
+
+/* E1 empty, L1 loading, X1 error */
+:root[data-ui='ink'] .ppl-empty {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: var(--s2) var(--s3);
+  padding-block: var(--s6); color: var(--text-2); font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui);
+}
+:root[data-ui='ink'] .ppl-empty > svg { color: var(--text-3); }
+:root[data-ui='ink'] .ppl-empty p { margin: 0; }
+:root[data-ui='ink'] .ppl-empty > :nth-child(n + 3) { grid-column: 2; }
+:root[data-ui='ink'] .ppl-link { padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; }
+:root[data-ui='ink'] .ppl-error { display: flex; align-items: center; gap: var(--s2); margin: 0; padding-block: var(--s4); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .ppl-skel-av { flex: none; inline-size: 40px; block-size: 40px; border-radius: var(--r-full); background-color: var(--surface-2); }
+:root[data-ui='ink'] .ppl-skel-line { flex: 1; max-inline-size: 240px; block-size: 12px; border-radius: var(--r-xs); background-color: var(--surface-2); }
+
+/* Dialogs */
+:root[data-ui='ink'] .ppl-form { display: grid; gap: var(--s4); }
+:root[data-ui='ink'] .ppl-field { display: grid; gap: var(--s2); }
+:root[data-ui='ink'] .ppl-find { display: grid; gap: var(--s2); min-block-size: 120px; margin-block-start: var(--s3); }
+:root[data-ui='ink'] .ppl-find-h { margin: 0; color: var(--text-3); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .ppl-find-none { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Leaderboard */
+:root[data-ui='ink'] .lbi-controls { display: flex; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .lbi-controls select { inline-size: auto; }
+:root[data-ui='ink'] .lbi-scope { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-sm); background-color: var(--surface-1); }
+:root[data-ui='ink'] .lbi-scope-item {
+  block-size: 28px; padding-inline: var(--s3); border: 0; border-radius: calc(var(--r-sm) - 2px); background: none;
+  color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); cursor: pointer;
+}
+:root[data-ui='ink'] .lbi-scope-item[aria-checked='true'] { background-color: var(--surface-3); color: var(--text); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .lbi-scope-item:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+
+:root[data-ui='ink'] .lbi-table { inline-size: 100%; border-collapse: collapse; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lbi-table th {
+  padding: var(--s2) var(--s3); text-align: start; color: var(--text-3);
+  font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); border-block-end: 1px solid var(--hair);
+}
+:root[data-ui='ink'] .lbi-table td { padding: var(--s2) var(--s3); border-block-end: 1px solid var(--hair); color: var(--text); }
+:root[data-ui='ink'] .lbi-table tbody tr:last-child td { border-block-end: 0; }
+:root[data-ui='ink'] .lbi-rank { position: relative; inline-size: 64px; color: var(--text-3); }
+:root[data-ui='ink'] td.lbi-rank[data-top] { color: var(--text); }
+:root[data-ui='ink'] .lbi-num { inline-size: 96px; text-align: end !important; }
+:root[data-ui='ink'] .lbi-person { display: flex; align-items: center; gap: var(--s2); min-inline-size: 0; color: inherit; text-decoration: none; }
+:root[data-ui='ink'] .lbi-person:hover .lbi-name { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .lbi-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--w-label); }
+:root[data-ui='ink'] .lbi-handle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); }
+:root[data-ui='ink'] .lbi-row[data-mine] td { background-color: var(--selection); }
+:root[data-ui='ink'] .lbi-stop {
+  position: absolute; inset-inline-start: 0; inset-block-start: 50%; translate: 0 -50%;
+  inline-size: var(--stop-size, 6px); block-size: var(--stop-size, 6px); border-radius: var(--r-full); background-color: var(--stop);
+}
+:root[data-ui='ink'] .lbi-row[data-pinned] td { position: sticky; inset-block-end: 0; border-block-start: 1px solid var(--hair); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .lbi-handle { display: none; }
+  :root[data-ui='ink'] .lbi-rank { inline-size: 48px; }
+  :root[data-ui='ink'] .lbi-num { inline-size: 64px; }
+  :root[data-ui='ink'] .lbi-row[data-pinned] td { inset-block-end: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
+}
+
+/* People you may know, as cards (SuggestedPeople.tsx; lane P-B). */
+:root[data-ui='ink'] .ppl-suggest { margin-block-start: var(--s6); }
+:root[data-ui='ink'] .ppl-suggest-h { margin: 0 0 var(--s3); color: var(--text); font: var(--w-h) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .ppl-suggest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .ppl-suggest-card { display: grid; justify-items: center; gap: var(--s2); padding: var(--s5) var(--s4); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); text-align: center; min-inline-size: 0; }
+:root[data-ui='ink'] .ppl-suggest-name { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-decoration: none; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .ppl-suggest-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ppl-suggest-why { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }

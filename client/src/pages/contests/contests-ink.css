@@ -1,0 +1,74 @@
+/*
+  Contests under Nexora Ink (docs/redesign/04-practice-gate.md §2.5.1).
+  Tokens only; every selector starts with :root[data-ui='ink']. No mono, no
+  outlined live box: the live contest is a 6px dot and the word "Live".
+*/
+:root[data-ui='ink'] .ico-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); min-inline-size: 0; }
+:root[data-ui='ink'] .ico-filter { display: inline-flex; min-inline-size: 0; }
+:root[data-ui='ink'] .ico-quiet { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+:root[data-ui='ink'] .ico-note { margin: 0; color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .ico-note:empty { display: none; }
+:root[data-ui='ink'] .ico-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); min-inline-size: 0; }
+
+:root[data-ui='ink'] .ico-day-group { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; }
+:root[data-ui='ink'] .ico-day-head {
+  position: sticky; inset-block-start: var(--topbar); z-index: 1;
+  margin: 0; padding: var(--s2) 0; background-color: var(--bg);
+  color: var(--text); font-size: var(--t-sm); line-height: var(--lh-sm); font-weight: var(--w-label);
+  border-block-end: var(--hair-w) solid var(--hair);
+}
+:root[data-ui='ink'] .ico-list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+
+:root[data-ui='ink'] .ico-row {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; align-items: center; gap: var(--s4);
+  min-block-size: 56px; padding: var(--s2) var(--s2); border-radius: var(--r-sm);
+  transition: background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .ico-row + .ico-row { border-block-start: var(--hair-w) solid var(--hair); border-start-start-radius: 0; border-start-end-radius: 0; }
+:root[data-ui='ink'] .ico-row:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .ico-row[data-kind='hosted'] { grid-template-columns: minmax(0, 1fr) auto auto; }
+
+:root[data-ui='ink'] .ico-date { display: grid; justify-items: center; line-height: 1.1; color: var(--text); }
+:root[data-ui='ink'] .ico-day { font-size: var(--t-h4); font-weight: var(--w-title); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .ico-wday { font-size: var(--t-cap); color: var(--text-3); }
+
+:root[data-ui='ink'] .ico-main { display: grid; gap: 2px; min-inline-size: 0; }
+:root[data-ui='ink'] .ico-name {
+  display: inline-flex; align-items: center; gap: var(--s2); min-inline-size: 0;
+  color: var(--text); font-size: var(--t-ui); font-weight: var(--w-ui); text-decoration: none; overflow-wrap: anywhere;
+  border-radius: var(--r-xs);
+}
+:root[data-ui='ink'] a.ico-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ico-name:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .ico-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--link); }
+:root[data-ui='ink'] .ico-meta { color: var(--text-2); font-size: var(--t-sm); }
+
+:root[data-ui='ink'] .ico-when { color: var(--text-2); font-size: var(--t-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:root[data-ui='ink'] .ico-when[data-live] { color: var(--link); }
+:root[data-ui='ink'] .ico-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--s1); min-inline-size: 72px; }
+:root[data-ui='ink'] .ico-actions [data-on] { color: var(--link); }
+
+:root[data-ui='ink'] .ico-skel { min-block-size: 56px; background-color: var(--surface-1); }
+:root[data-ui='ink'] .ico-skel + .ico-skel { margin-block-start: var(--s1); }
+:root[data-ui='ink'] .ico-none { display: grid; gap: var(--s3); justify-items: start; max-inline-size: 480px; padding: var(--s5) 0; color: var(--text); }
+:root[data-ui='ink'] .ico-none p { margin: 0; }
+
+/* Join with a code */
+:root[data-ui='ink'] .ico-join { display: grid; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .ico-scan-btn { justify-self: start; }
+:root[data-ui='ink'] .ico-scan { display: grid; gap: var(--s2); justify-items: start; }
+:root[data-ui='ink'] .ico-video { inline-size: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-sm); background-color: var(--surface-2); }
+
+/* Phones: the time goes under the name; the row's action stays visible. */
+@media (max-width: 767px) {
+  :root[data-ui='ink'] .ico-row { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: 'date main actions' 'date when actions'; row-gap: 2px; column-gap: var(--s3); }
+  :root[data-ui='ink'] .ico-row[data-kind='hosted'] { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'main actions' 'when actions'; }
+  :root[data-ui='ink'] .ico-date { grid-area: date; }
+  :root[data-ui='ink'] .ico-main { grid-area: main; }
+  :root[data-ui='ink'] .ico-when { grid-area: when; white-space: normal; }
+  :root[data-ui='ink'] .ico-actions { grid-area: actions; min-inline-size: 0; }
+}
+
+/* Your contest record (lane P-B): the kit's StatCards in a row of three. */
+:root[data-ui='ink'] .ico-record { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin-block-end: var(--s5); }
+@media (max-width: 767.98px) { :root[data-ui='ink'] .ico-record { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } }

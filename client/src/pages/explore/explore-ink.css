@@ -1,0 +1,52 @@
+/* Explore under Nexora Ink (the premium brief; docs/redesign/polish/research/explore.md). Tokens only; every rule under the Ink root. */
+
+:root[data-ui='ink'] .xpk .tpl-body { display: flex; flex-direction: column; gap: var(--s5); }
+:root[data-ui='ink'] .xpk-search { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+:root[data-ui='ink'] .xpk-search-field { inline-size: 100%; max-inline-size: 560px; }
+:root[data-ui='ink'] .xpk-count { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+
+/* Category chips: one per group in its colour, with its count. They scroll sideways on a phone, never the page. */
+:root[data-ui='ink'] .xpk-chips { display: flex; gap: var(--s2); overflow-x: auto; padding-block: var(--s1); scrollbar-width: none; }
+:root[data-ui='ink'] .xpk-chips::-webkit-scrollbar { display: none; }
+:root[data-ui='ink'] .xpk-chip {
+  display: inline-flex; flex: none; align-items: center; gap: var(--s2); block-size: 36px; padding-inline: var(--s3);
+  border: 0; border-radius: var(--r-full); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+  color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer;
+}
+:root[data-ui='ink'] .xpk-chip:hover { color: var(--text); }
+:root[data-ui='ink'] .xpk-chip:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .xpk-chip[aria-pressed='true'] { background-color: var(--area-tint); color: var(--area-text); box-shadow: inset 0 0 0 1.5px var(--area-solid); }
+:root[data-ui='ink'] .xpk-chip-dot { inline-size: 8px; block-size: 8px; border-radius: var(--r-full); background-color: var(--area-solid); }
+:root[data-ui='ink'] .xpk-chip-n { color: var(--text-3); }
+:root[data-ui='ink'] .xpk-chip[aria-pressed='true'] .xpk-chip-n { color: inherit; }
+
+/* Groups. */
+:root[data-ui='ink'] .xpk-body { display: flex; flex-direction: column; gap: var(--s7); }
+:root[data-ui='ink'] .xpk-group { display: flex; flex-direction: column; gap: var(--s4); scroll-margin-block-start: 64px; }
+:root[data-ui='ink'] .xpk-group-head { display: grid; gap: var(--s1); }
+:root[data-ui='ink'] .xpk-h2 { display: flex; align-items: center; gap: var(--s3); margin: 0; font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .xpk-group-dot { flex: none; inline-size: 10px; block-size: 10px; border-radius: var(--r-full); background-color: var(--area-solid); }
+:root[data-ui='ink'] .xpk-group-n { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .xpk-group-line { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Feature cards. */
+:root[data-ui='ink'] .xpk-grid { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .xpk-grid > li { display: grid; }
+:root[data-ui='ink'] .xpk-card { align-content: start; gap: var(--s2); padding: var(--s4) var(--s5); }
+:root[data-ui='ink'] .xpk-card-big { gap: var(--s2); padding: var(--s5); }
+:root[data-ui='ink'] .xpk-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-block-end: var(--s1); }
+:root[data-ui='ink'] .xpk-card-name { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .xpk-card:hover .xpk-card-name { color: var(--area-text); }
+:root[data-ui='ink'] .xpk-card-what { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .xpk-card-where { margin-block-start: auto; padding-block-start: var(--s1); color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .xpk-new { padding: 1px 8px; border-radius: var(--r-full); background-color: var(--area-tint); color: var(--area-text); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .xpk mark { border-radius: var(--r-xs); background-color: var(--selection); color: inherit; }
+
+:root[data-ui='ink'] .xpk-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); color: var(--text-2); }
+:root[data-ui='ink'] .xpk-empty p { margin: 0; }
+
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .xpk-card { padding: var(--s4); }
+  :root[data-ui='ink'] .xpk-body { gap: var(--s6); }
+  :root[data-ui='ink'] .xpk-card-what { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+}

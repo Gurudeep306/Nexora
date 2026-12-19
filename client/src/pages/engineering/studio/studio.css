@@ -71,6 +71,7 @@
 .es-box {
   display: grid;
   gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   padding: 16px;
   border-radius: 12px;
@@ -240,3 +241,6 @@
     transition: none;
   }
 }
+
+/* ── Nexora Ink: flat --surface-1 blocks with the Ink radius; no material or shadow. ── */
+:root[data-ui='ink'] .es-box { border-radius: var(--r-sm); background-color: var(--surface-1); background-image: none; box-shadow: none; }

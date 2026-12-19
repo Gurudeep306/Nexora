@@ -1,38 +1,96 @@
 <!doctype html>
-<!-- Shown by the app (src/bridge.rs) during "Sign in with Google": in the app
-     window while the browser does the sign-in, and in the browser at the end. -->
+<!-- Shown by the app (src/bridge.rs) during "Sign in with Google/GitHub": in the
+     app window while the browser does the sign-in, and in the browser at the
+     end. Nexora Ink's bare page (docs/redesign/06 §B0, §B11): the wordmark, one
+     centred column, a serif title with the vermilion stop, one ink button, text
+     links. Light and dark follow the computer. Everything is inline: the page
+     works with no network. Texts are fixed in Rust; no user data reaches it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NexoraGuru · {{TITLE}}</title>
 <style>
-  :root { color-scheme: dark; --bg: #111113; --surface: #1a1b1f; --text: #ededef; --muted: #a1a1aa; --ink-btn: #ededef; --ink-btn-text: #111113; }
-  @media (prefers-color-scheme: light) {
-    :root { color-scheme: light; --bg: #f7f8fa; --surface: #ffffff; --text: #18181b; --muted: #52525b; --ink-btn: #18181b; --ink-btn-text: #ffffff; }
+  :root {
+    color-scheme: light;
+    --bg: #F9FAFB; --text: #151922; --text-2: #4B5160; --hair: #E3E5EA;
+    --primary: #151922; --on-primary: #FFFFFF; --link: #2F54C9; --stop: #CE2C1D;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0D0E12; --text: #E8E9EC; --text-2: #A9ADB8; --hair: #23262E;
+      --primary: #E8E9EC; --on-primary: #0D0E12; --link: #8DA4F3; --stop: #F75F4C;
+    }
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body { display: grid; place-items: center; background: var(--bg); color: var(--text);
-         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; padding: 16px; }
-  main { width: min(420px, 100%); padding: 32px; border-radius: 16px; background: var(--surface);
-         box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px -12px rgb(0 0 0 / 0.25); }
-  svg { width: 44px; height: 44px; border-radius: 10px; display: block; }
-  h1 { margin: 20px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
-  p { margin: 0; color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .actions a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 10px;
-               font-weight: 600; text-decoration: none; color: var(--text); }
-  .actions a.primary { background: var(--ink-btn); color: var(--ink-btn-text); }
-  .actions a:focus-visible { outline: 2px solid #6e8bff; outline-offset: 2px; }
+  html, body { min-height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 400 16px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "cv05", "cv11", "ss03";
+  }
+  header { display: flex; align-items: center; gap: 8px; padding: 20px 24px; font-weight: 600; font-size: 15px; }
+  header svg { width: 24px; height: 24px; color: var(--text); }
+  main { display: grid; place-items: center; min-height: calc(100vh - 64px); padding: 24px 16px 64px; }
+  .col { width: min(400px, 100%); }
+  h1 {
+    margin: 0 0 12px;
+    font: 500 30px/1.2 "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+    letter-spacing: -0.01em;
+  }
+  h1 .stop { display: inline-block; width: 8px; height: 8px; margin-left: 3px; border-radius: 50%; background: var(--stop); vertical-align: baseline; }
+  p { margin: 0; color: var(--text-2); }
+  .note { margin-top: 16px; font-variant-numeric: tabular-nums; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px; }
+  .actions a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .actions a.primary {
+    display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 8px;
+    background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none;
+  }
+  .actions a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { .actions a.primary { transition: opacity 150ms ease-out; } .actions a.primary:hover { opacity: 0.88; } }
 </style>
 </head>
-<body>
+<body data-wait="{{WAIT}}" data-close="{{CLOSE}}">
+<header>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6.6 25.4V6.9L16.1 25.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 11.2C25.2 8.4 22.9 6.9 20.2 6.9H16.1V25.4H21.2C24.2 25.4 26 23.5 26 20.7V17.4H21.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.4" cy="17.4" r="2.11" fill="var(--stop)"/></svg>
+  <span>NexoraGuru</span>
+</header>
 <main>
-  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#0D0E12"/><g transform="translate(16 16) scale(0.78) translate(-16 -16)"><path d="M6.6 25.4V6.9L16.1 25.4" fill="none" stroke="#E8E9EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 11.2C25.2 8.4 22.9 6.9 20.2 6.9H16.1V25.4H21.2C24.2 25.4 26 23.5 26 20.7V17.4H21.4" fill="none" stroke="#E8E9EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.4" cy="17.4" r="2.11" fill="#F75F4C"/></g></svg>
-  <h1>{{TITLE}}</h1>
-  <p>{{TEXT}}</p>
-  <div class="actions">{{ACTIONS}}</div>
+  <div class="col">
+    <h1>{{TITLE}}<span class="stop" aria-hidden="true"></span></h1>
+    <p>{{TEXT}}</p>
+    <p class="note" id="note" aria-live="polite">{{NOTE}}</p>
+    <div class="actions">{{ACTIONS}}</div>
+  </div>
 </main>
+<script>
+  // Waiting in the app: count down the time this window keeps waiting, then say so.
+  (function () {
+    var left = Number(document.body.getAttribute('data-wait')) || 0;
+    var note = document.getElementById('note');
+    if (left > 0 && note) {
+      var show = function () {
+        var m = Math.floor(left / 60), s = left % 60;
+        note.textContent = 'This window waits for ' + m + ':' + (s < 10 ? '0' : '') + s + '.';
+      };
+      show();
+      var t = setInterval(function () {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(t);
+          note.textContent = 'The sign-in timed out. Open the browser again to start over.';
+          return;
+        }
+        // Read out only each quarter minute, so a screen reader isn't flooded.
+        note.setAttribute('aria-live', left % 15 === 0 ? 'polite' : 'off');
+        show();
+      }, 1000);
+    }
+    // Signed in from the browser: try to close the tab after 3 s; keep the text if the browser says no.
+    if (document.body.getAttribute('data-close') === '1') setTimeout(function () { try { window.close(); } catch (e) {} }, 3000);
+  })();
+</script>
 </body>
 </html>

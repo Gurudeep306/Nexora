@@ -1,0 +1,54 @@
+/* Saved under Nexora Ink (docs/redesign/05 §12): one 880px list, R1 rows with a quiet kind glyph. */
+:root[data-ui='ink'] .svi { max-inline-size: 880px; min-inline-size: 0; }
+:root[data-ui='ink'] .svi-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4); margin-block: 0 var(--s3); }
+:root[data-ui='ink'] .svi-tabs { margin: 0; min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
+:root[data-ui='ink'] .svi-n { margin-inline-start: 6px; color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .svi-filters { display: flex; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .svi-filters select { inline-size: auto; }
+:root[data-ui='ink'] .svi-search {
+  inline-size: 200px; block-size: 28px; padding-inline: var(--s3); border: 0; border-radius: var(--r-sm);
+  background-color: var(--surface-1); color: var(--text); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .svi-search::placeholder { color: var(--text-3); }
+:root[data-ui='ink'] .svi-search:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+
+:root[data-ui='ink'] .svi-list { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .svi-row { position: relative; display: flex; align-items: center; border-radius: var(--r-sm); }
+:root[data-ui='ink'] .svi-row + .svi-row::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: calc(var(--s3) + 32px + var(--s3)) var(--s3); border-block-start: 1px solid var(--hair); }
+:root[data-ui='ink'] .svi-row:is(:hover, :focus-within) { background-color: var(--surface-2); }
+:root[data-ui='ink'] .svi-row:is(:hover, :focus-within)::before, :root[data-ui='ink'] .svi-row:is(:hover, :focus-within) + .svi-row::before { border-color: transparent; }
+:root[data-ui='ink'] .svi-link { display: flex; flex: 1; align-items: center; gap: var(--s3); min-inline-size: 0; min-block-size: 56px; padding: var(--s2) var(--s3); color: inherit; text-decoration: none; border-radius: var(--r-sm); }
+:root[data-ui='ink'] .svi-link:focus-visible { outline: none; }
+:root[data-ui='ink'] .svi-row:has(.svi-link:focus-visible) { outline: var(--focus-w) solid var(--link); outline-offset: calc(-1 * var(--focus-w)); }
+:root[data-ui='ink'] .svi-glyph { display: grid; flex: none; place-items: center; inline-size: 32px; block-size: 32px; border-radius: var(--r-sm); background-color: var(--surface-1); color: var(--text-2); }
+:root[data-ui='ink'] .svi-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .svi-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .svi-fact { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .svi-acts { display: inline-flex; flex: none; gap: 2px; padding-inline-end: var(--s2); }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-ui='ink'] .svi-acts { opacity: 0; }
+  :root[data-ui='ink'] .svi-row:is(:hover, :focus-within) .svi-acts, :root[data-ui='ink'] .svi-acts:has([aria-expanded='true']) { opacity: 1; }
+}
+:root[data-ui='ink'] .svi-skel span { display: block; inline-size: 60%; block-size: 12px; margin: 22px var(--s3); border-radius: var(--r-xs); background-color: var(--surface-2); }
+:root[data-ui='ink'] .svi-empty { display: flex; align-items: center; gap: var(--s3); padding-block: var(--s6); color: var(--text-2); font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .svi-empty > svg { flex: none; color: var(--text-3); }
+:root[data-ui='ink'] .svi-empty p { margin: 0; }
+:root[data-ui='ink'] .svi-error { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .svi-more { margin-block-start: var(--s4); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .svi-filters { inline-size: 100%; }
+  :root[data-ui='ink'] .svi-search { flex: 1; inline-size: auto; min-inline-size: 0; }
+}
+
+/* The empty page: what you can save, each a first step (docs/redesign/polish/research/progress.md). */
+:root[data-ui='ink'] .svi-kinds { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); inline-size: min(100%, 640px); margin: var(--s2) 0 0; padding: 0; list-style: none; text-align: start; }
+@media (min-width: 640px) { :root[data-ui='ink'] .svi-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:root[data-ui='ink'] .svi-kind {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'g n' 'g w'; gap: 0 var(--s3); align-items: center;
+  padding: var(--s3) var(--s4); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); color: var(--text-2); text-decoration: none;
+}
+:root[data-ui='ink'] .svi-kind > svg { grid-area: g; color: var(--area-text); }
+:root[data-ui='ink'] .svi-kind:hover { background-color: var(--surface-2); }
+:root[data-ui='ink'] .svi-kind:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .svi-kind-name { grid-area: n; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .svi-kind-where { grid-area: w; font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }

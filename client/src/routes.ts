@@ -13,7 +13,7 @@ import { prefetchSubject } from '@/components/nexus/subjectTree'
 type Loader = () => Promise<unknown>
 
 export const pageLoaders = {
-  AuthPage: () => import('@/pages/AuthPage'),
+  AuthPage: () => import('@/pages/auth/AuthInk'),
   LandingPage: () => import('@/pages/LandingPage'),
   HubPage: () => import('@/pages/HubPage'),
   ProblemsPage: () => import('@/pages/ProblemsPage'),
@@ -57,7 +57,8 @@ export const pageLoaders = {
   SocialPostPage: () => import('@/pages/social/PostPage'),
   SocialTagPage: () => import('@/pages/social/HashtagPage'),
   SubmissionsPage: () => import('@/pages/SubmissionsPage'),
-  BookmarksPage: () => import('@/pages/BookmarksPage'),
+  SavedPage: () => import('@/pages/saved/SavedPageInk'),
+  InboxPage: () => import('@/components/shell/inbox/InboxPage'),
   ProfilePage: () => import('@/pages/ProfilePage'),
   SettingsPage: () => import('@/pages/SettingsPage'),
   WelcomePage: () => import('@/pages/WelcomePage'),
@@ -73,6 +74,7 @@ export const pageLoaders = {
   EngineeringDesignPage: () => import('@/pages/engineering/design/DesignStudioPage'),
   EngineeringPage: () => import('@/pages/engineering/EngineeringPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
+  KitPage: () => import('@/pages/kit/KitPage'),
 } satisfies Record<string, Loader>
 
 /** First path segment → the chunk(s) that route renders. */
@@ -91,7 +93,8 @@ const BY_SEGMENT: Record<string, Loader[]> = {
   gate: [pageLoaders.GateHomePage, pageLoaders.GatePage, pageLoaders.SubjectPage],
   social: [pageLoaders.SocialPage],
   submissions: [pageLoaders.SubmissionsPage],
-  bookmarks: [pageLoaders.BookmarksPage],
+  bookmarks: [pageLoaders.SavedPage],
+  saved: [pageLoaders.SavedPage],
   profile: [pageLoaders.ProfilePage],
   u: [pageLoaders.ProfilePage],
   settings: [pageLoaders.SettingsPage],

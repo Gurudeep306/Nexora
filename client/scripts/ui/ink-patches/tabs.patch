@@ -1,0 +1,67 @@
+diff --git a/client/src/components/sc/tabs.tsx b/client/src/components/sc/tabs.tsx
+index 34b2328..eeae1d4 100644
+--- a/client/src/components/sc/tabs.tsx
++++ b/client/src/components/sc/tabs.tsx
+@@ -1,6 +1,9 @@
+ // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
+ import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
+ import { cva, type VariantProps } from "class-variance-authority"
++import { useEffect, useRef, type ReactNode } from "react"
++import { mergeProps } from "@base-ui/react/merge-props"
++import { useRender } from "@base-ui/react/use-render"
+ import { cn } from "@/lib/utils"
+ 
+ function Tabs({
+@@ -77,4 +80,51 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
+   )
+ }
+ 
+-export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
++/** A count after a tab's label: "Questions 128" (01 §11.16). */
++function TabCount({ children }: { children: ReactNode }) {
++  return <span data-slot="tab-count">{children}</span>
++}
++
++/*
++  Tabs that change the URL (01 §11.16): real links in a <nav>, the current one
++  with aria-current="page", so ⌘-click opens a tab and the address holds the
++  state. On a phone the row scrolls sideways inside itself and the current tab
++  is scrolled into view (the list scrolls, never the page).
++*/
++function TabsNav({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
++  const list = useRef<HTMLDivElement>(null)
++  useEffect(() => {
++    const el = list.current
++    const cur = el?.querySelector<HTMLElement>('[aria-current="page"]')
++    if (!el || !cur) return
++    const left = cur.offsetLeft - el.offsetLeft
++    if (left < el.scrollLeft || left + cur.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollLeft = left - 16
++  })
++  return (
++    <nav data-slot="tabs-nav" aria-label={label} className={className}>
++      <div ref={list} data-slot="tabs-nav-list">
++        {children}
++      </div>
++    </nav>
++  )
++}
++
++/** One link tab. Pass your router's link through `render`, e.g. render={<Link to="/x" />}. */
++function TabsNavLink({
++  current = false,
++  render,
++  className,
++  ...props
++}: useRender.ComponentProps<"a"> & { current?: boolean }) {
++  return useRender({
++    defaultTagName: "a",
++    render,
++    props: mergeProps<"a">(
++      { className: cn("inline-flex items-center gap-1.5", className), "aria-current": current ? "page" : undefined },
++      props
++    ),
++    state: { slot: "tabs-nav-link", current },
++  })
++}
++
++export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants, TabCount, TabsNav, TabsNavLink }

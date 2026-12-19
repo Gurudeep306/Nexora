@@ -1,0 +1,155 @@
+/* Nexora Ink system pages (docs/redesign/06 Part D): the bare frame, one 560px column. */
+:root[data-ui='ink'] .sx {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+:root[data-ui='ink'] .sx :focus-visible {
+  outline: var(--focus-w) solid var(--link);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--r-xs);
+}
+:root[data-ui='ink'] .sx-col {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(560px + 2 * var(--s4));
+  margin: 0 auto;
+  padding: 10vh var(--s4) var(--s9);
+}
+:root[data-ui='ink'] .sx-mark {
+  display: block;
+  color: var(--text);
+  overflow: visible;
+}
+:root[data-ui='ink'] .sx-stop {
+  fill: var(--stop);
+}
+:root[data-ui='ink'] .sx-code {
+  margin: var(--s6) 0 0;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .sx-title {
+  margin: var(--s2) 0 0;
+  font: 500 clamp(2rem, 1.5rem + 2vw, 3rem) / 1.1 var(--font-read);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+:root[data-ui='ink'] .sx-line {
+  margin: var(--s4) 0 0;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+:root[data-ui='ink'] .sx-line code {
+  font-family: var(--font-code);
+  font-size: var(--t-code);
+  color: var(--text);
+}
+:root[data-ui='ink'] .sx-label {
+  display: block;
+  margin: 0 0 var(--s2);
+  font-size: var(--t-sm);
+  font-weight: var(--w-label);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .sx-meant {
+  margin-top: var(--s7);
+}
+:root[data-ui='ink'] .sx ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:root[data-ui='ink'] .sx li + li {
+  border-top: 1px solid var(--hair);
+}
+:root[data-ui='ink'] .sx-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  padding: var(--s3) var(--s2);
+  margin-inline: calc(-1 * var(--s2));
+  border-radius: var(--r-xs);
+  color: var(--text);
+  text-decoration: none;
+}
+:root[data-ui='ink'] .sx-row:hover {
+  background: var(--surface-2);
+}
+:root[data-ui='ink'] .sx-row-label {
+  font-weight: var(--w-label);
+}
+:root[data-ui='ink'] .sx-row-hint {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-sm);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root[data-ui='ink'] .sx-search {
+  margin-top: var(--s7);
+}
+:root[data-ui='ink'] .sx-search input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--ctl-lg);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  background: none;
+  font: inherit;
+  color: var(--text);
+}
+:root[data-ui='ink'] .sx-search input::placeholder {
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .sx-search input:focus-visible {
+  outline: none;
+  border-bottom: 2px solid var(--link);
+  border-radius: 0;
+}
+:root[data-ui='ink'] .sx-empty {
+  margin: var(--s3) 0 0;
+  font-size: var(--t-sm);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .sx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s5);
+  margin-top: var(--s7);
+}
+:root[data-ui='ink'] .sx-btn {
+  display: inline-flex;
+  align-items: center;
+  height: var(--ctl-lg);
+  padding-inline: var(--s5);
+  border-radius: var(--r-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: var(--w-label);
+  text-decoration: none;
+}
+:root[data-ui='ink'] .sx-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root[data-ui='ink'] button.sx-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+:root[data-ui='ink'] button.sx-link:disabled { color: var(--text-3); cursor: progress; }
+:root[data-ui='ink'] .sx-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--text-2);
+}

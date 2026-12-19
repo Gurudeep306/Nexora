@@ -4,10 +4,14 @@ import { assetUrl } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import type { AccentKey } from '@/components/social/feed/types'
 import { BALLOON, BLOSSOM, CAMEL, FISH, H, W, WARLI_BODY, WARLI_LIMBS, aurora, backwaters, balloons, cosmos, desert, dusk, forest, himalaya, lighthouse, lotus, ocean, reef, sakura, skyline, teaHills, warli } from './coverArt'
+import { STILL_TICK, autoIdea, ideaCaption, type IdeaId } from './coverIdeas'
+import { IdeaCover } from './IdeaCovers'
 import './covers.css'
 
 /*
- * Profile covers: twelve paper-cut scenes, our own artwork, each with its own
+ * Profile covers: eight "Ideas" (IdeaCovers.tsx: a graph search, a tree,
+ * sorting, waves, a grid path, orbits, binary, a night sky; a new profile gets
+ * one of them by name) and sixteen paper-cut scenes, our own artwork, each with its own
  * hand-picked palette (covers.css) and drawn from the profile's username
  * (coverArt.ts), so every profile has its own version. The scenes carry their
  * own colours, so they look the same in every theme, light or dark.
@@ -16,11 +20,18 @@ import './covers.css'
  * with reduced motion (or `still`, the swatches in Edit profile) it stays put.
  */
 
-type Scene = { kind: 'scene'; label: string }
-type Plain = { kind: 'plain'; label: string }
+type Kind = 'auto' | 'idea' | 'scene' | 'plain'
 
-export const COVERS: Record<string, Scene | Plain> = {
-  plain: { kind: 'plain', label: 'Plain' },
+export const COVERS: Record<string, { kind: Kind; label: string }> = {
+  auto: { kind: 'auto', label: 'Yours' },
+  network: { kind: 'idea', label: 'Network' },
+  branches: { kind: 'idea', label: 'Branches' },
+  sorting: { kind: 'idea', label: 'Sorting' },
+  signal: { kind: 'idea', label: 'Signal' },
+  paths: { kind: 'idea', label: 'Paths' },
+  orbits: { kind: 'idea', label: 'Orbits' },
+  bits: { kind: 'idea', label: 'Bits' },
+  night: { kind: 'idea', label: 'Night sky' },
   dusk: { kind: 'scene', label: 'Dusk' },
   ocean: { kind: 'scene', label: 'Ocean' },
   sakura: { kind: 'scene', label: 'Sakura' },
@@ -37,11 +48,14 @@ export const COVERS: Record<string, Scene | Plain> = {
   lighthouse: { kind: 'scene', label: 'Lighthouse' },
   reef: { kind: 'scene', label: 'Reef' },
   aurora: { kind: 'scene', label: 'Aurora' },
+  none: { kind: 'plain', label: 'Plain' },
 }
 export const COVER_IDS = Object.keys(COVERS)
 
 /** Covers saved before this set existed show the closest new one. */
 const LEGACY: Record<string, string> = {
+  // The old grey default: almost nobody chose it, saving the form wrote it.
+  plain: 'auto',
   waves: 'ocean',
   bauhaus: 'balloons',
   circuit: 'skyline',
@@ -66,7 +80,7 @@ const LEGACY: Record<string, string> = {
   graphite: 'skyline',
   matrix: 'skyline',
 }
-export const coverId = (cover: string) => (COVERS[cover] ? cover : (LEGACY[cover] ?? 'plain'))
+export const coverId = (cover: string) => (COVERS[cover] ? cover : (LEGACY[cover] ?? 'auto'))
 
 const T = {
   brand: 'var(--color-accent-brand)',
@@ -103,10 +117,30 @@ const SCENES: Record<string, (p: { seed: string }) => ReactNode> = {
   aurora: ({ seed }) => <Aurora seed={seed} />,
 }
 
-export function CoverArt({ cover, className, still, seed = 'nexora', accent }: { cover: string; className?: string; still?: boolean; seed?: string; accent?: AccentKey }) {
+export function CoverArt({
+  cover,
+  className,
+  still,
+  seed = 'nexora',
+  accent,
+  caption,
+}: {
+  cover: string
+  className?: string
+  still?: boolean
+  seed?: string
+  accent?: AccentKey
+  /** Show a line saying what an Ideas cover is running (the profile header). */
+  caption?: boolean
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const onScreen = useOnScreen(ref, !still && !reduce)
+  const picked = coverId(cover)
+  const id = picked === 'auto' ? autoIdea(seed) : picked
+  const c = COVERS[id] ?? COVERS.none!
+  const run = !still && !reduce && onScreen
+  const tick = useTicker(run && c.kind === 'idea')
   if (cover.startsWith('/uploads/')) {
     return (
       <div className={cn('cv relative overflow-hidden', className)} data-cover="image">
@@ -114,15 +148,32 @@ export function CoverArt({ cover, className, still, seed = 'nexora', accent }: {
       </div>
     )
   }
-  const id = coverId(cover)
-  const c = COVERS[id]
-  const run = !still && !reduce && onScreen
+  const shown = still || reduce ? STILL_TICK : tick
   const style: Record<string, string> = { '--cv-hi': ACCENTS[accent ?? 'brand']?.color ?? T.brand }
   return (
-    <div ref={ref} className={cn('cv relative overflow-hidden', className)} style={style as CSSProperties} data-cover={id} data-kind={c.kind} data-run={run ? '' : undefined} aria-hidden="true">
-      {SCENES[id]?.({ seed })}
+    <div ref={ref} className={cn('cv relative overflow-hidden', className)} style={style as CSSProperties} data-cover={id} data-kind={c.kind} data-run={run ? '' : undefined}>
+      <div className="absolute inset-0" aria-hidden="true">
+        {c.kind === 'idea' ? <IdeaCover id={id as IdeaId} seed={seed} tick={shown} /> : SCENES[id]?.({ seed })}
+      </div>
+      {caption && c.kind === 'idea' && (
+        <p className="cv-caption">
+          <span className="cv-caption-dot" data-live={run ? '' : undefined} aria-hidden="true" />
+          {ideaCaption(id as IdeaId, seed, shown)}
+        </p>
+      )}
     </div>
   )
+}
+
+/** A step count that moves every 0.45 s while `on`, and holds where it was otherwise. */
+function useTicker(on: boolean) {
+  const [tick, setTick] = useState(0)
+  useEffect(() => {
+    if (!on) return
+    const t = window.setInterval(() => setTick((n) => n + 1), 450)
+    return () => window.clearInterval(t)
+  }, [on])
+  return tick
 }
 
 function useOnScreen(ref: React.RefObject<HTMLElement | null>, watch: boolean) {

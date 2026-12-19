@@ -1,0 +1,385 @@
+/*
+  Nexora Ink: the bare frame every sign-in screen sits on (docs/redesign/06 B0–B11).
+  Every rule is under :root[data-ui='ink']; members see the old sign-in until the flip.
+  The landing's look (owner's pick 2026-12-18): warm paper with a drifting dot field,
+  one white card, filled fields, pill buttons and the green call to action with a lip
+  (docs/redesign/polish/research/landing-signin.md).
+*/
+
+:root[data-ui='ink'] .ai-page {
+  --lp-bg: #f7f6f2;
+  --lp-card: #fff;
+  --lp-ink: #16171a;
+  --lp-hair: rgb(22 23 26 / 0.1);
+  --lp-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 2px 8px rgb(0 0 0 / 0.04), 0 28px 56px -24px rgb(0 0 0 / 0.2);
+  --lp-green: #15803d;
+  --lp-green-hi: #168a42;
+  --lp-lip: #0d5a2a;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--lp-bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-feature-settings: var(--ui-features);
+  scroll-padding-bottom: 96px;
+  overflow-x: clip;
+}
+:root[data-ui='ink'][data-mode='dark'] .ai-page,
+:root[data-ui='ink'].dark:not([data-mode]) .ai-page {
+  --lp-bg: #111214;
+  --lp-card: #1c1d21;
+  --lp-ink: #f2f2f3;
+  --lp-hair: rgb(255 255 255 / 0.1);
+  --lp-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 28px 56px -24px rgb(0 0 0 / 0.7);
+}
+
+:root[data-ui='ink'] .ai-skip {
+  position: absolute;
+  inset-inline-start: var(--s4);
+  inset-block-start: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-full);
+  background-color: var(--lp-card);
+  color: var(--text);
+  transform: translateY(-200%);
+}
+:root[data-ui='ink'] .ai-skip:focus-visible { transform: none; }
+
+/* Top row: the wordmark and the Light · Dark switch, nothing else. */
+:root[data-ui='ink'] .ai-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: 20px clamp(20px, 5vw, 48px);
+}
+/* The living background is pages/landing/Backdrop.tsx (backdrop.css). */
+:root[data-ui='ink'] .ai-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; font-size: 17px; letter-spacing: -0.015em; }
+:root[data-ui='ink'] .ai-modes { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-full); background-color: var(--lp-hair); }
+:root[data-ui='ink'] .ai-mode { padding: 0 12px; min-block-size: 32px; border: 0; border-radius: var(--r-full); background: none; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+:root[data-ui='ink'] .ai-mode[aria-checked='true'] { background-color: var(--lp-card); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+:root[data-ui='ink'] .ai-mode:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+
+/* The body: one white card in the middle. */
+:root[data-ui='ink'] .ai-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 448px);
+  justify-content: center;
+  align-content: start;
+  padding: clamp(24px, 6vh, 72px) var(--s5) var(--s7);
+}
+:root[data-ui='ink'] .ai-col {
+  position: relative;
+  z-index: 1;
+  min-inline-size: 0;
+  padding: 44px 44px 36px;
+  border-radius: 28px; /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  background-color: var(--lp-card);
+  box-shadow: var(--lp-shadow);
+  animation: ai-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ai-rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* Two lesson cards either side, standing straight and floating, each playing its lesson; wide screens only. */
+:root[data-ui='ink'] .ai-decor { display: none; }
+@media (min-width: 1120px) {
+  :root[data-ui='ink'] .ai-decor { display: block; position: absolute; inset: 0; pointer-events: none; }
+  :root[data-ui='ink'] .ai-decor-l,
+  :root[data-ui='ink'] .ai-decor-r { position: absolute; top: clamp(80px, 16vh, 160px); }
+  :root[data-ui='ink'] .ai-decor-l { right: calc(50% + 300px); }
+  :root[data-ui='ink'] .ai-decor-r { left: calc(50% + 300px); top: clamp(200px, 32vh, 300px); }
+  :root[data-ui='ink'] .ai-decor .lc { pointer-events: none; }
+  :root[data-ui='ink'] .ai-decor[data-play] .ai-decor-l .lc { animation: ai-bob-l 7s ease-in-out infinite; }
+  :root[data-ui='ink'] .ai-decor[data-play] .ai-decor-r .lc { animation: ai-bob-r 7s -3.5s ease-in-out infinite; }
+}
+@keyframes ai-bob-l { 50% { transform: translateY(-14px); } }
+@keyframes ai-bob-r { 50% { transform: translateY(-14px); } }
+
+:root[data-ui='ink'] .ai-foot {
+  display: grid;
+  gap: 4px;
+  padding: var(--s5) var(--s5) var(--s6);
+  text-align: center;
+  font-size: var(--t-cap);
+  line-height: var(--lh-cap);
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .ai-foot p { margin: 0; }
+:root[data-ui='ink'] .ai-foot a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The signature: the mark, written once. */
+:root[data-ui='ink'] .ai-mark { display: block; inline-size: fit-content; margin: 0 auto var(--s5); color: var(--text); }
+:root[data-ui='ink'] .ai-sign path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ai-draw var(--draw-d, 380ms) cubic-bezier(0.65, 0, 0.35, 1) var(--draw-at, 0ms) forwards;
+}
+:root[data-ui='ink'] .ai-sign circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ai-stop 160ms var(--ease-enter) 820ms forwards; }
+@keyframes ai-draw { to { stroke-dashoffset: 0; } }
+@keyframes ai-stop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+/* Title: Newsreader, with the stop as its full stop. */
+:root[data-ui='ink'] .ai-title {
+  margin: 0;
+  font-family: var(--font-read);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-align: center;
+  text-wrap: balance;
+}
+:root[data-ui='ink'] .ai-stop {
+  display: inline-block;
+  inline-size: var(--stop-size-display);
+  block-size: var(--stop-size-display);
+  margin-inline-start: 3px;
+  border-radius: var(--r-full);
+  background-color: var(--stop);
+  vertical-align: baseline;
+}
+:root[data-ui='ink'] .ai-stop[data-placed] { animation: ai-stop 160ms var(--ease-enter) both; }
+:root[data-ui='ink'] .ai-lead {
+  margin: var(--s2) 0 0;
+  text-align: center;
+  font-size: var(--t-ui);
+  line-height: var(--lh-ui);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .ai-stack { display: grid; gap: var(--s2); margin-block-start: var(--s6); }
+:root[data-ui='ink'] .ai-form { display: grid; gap: var(--s5); }
+:root[data-ui='ink'] .ai-step { animation: ai-fade var(--d-page) var(--ease-enter) both; }
+@keyframes ai-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Provider buttons: equal size and weight (Google's parity rule; 06 B1.3). */
+:root[data-ui='ink'] .ai-provider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r-full);
+  background-color: #fff;
+  color: #1f1f1f;
+  box-shadow: inset 0 0 0 1px #747775;
+  font: 500 14px/20px var(--font-ui);
+  cursor: pointer;
+  transition: filter var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .ai-provider:hover { filter: brightness(0.97); }
+:root[data-ui='ink'] .ai-provider:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'][data-mode='dark'] .ai-provider,
+:root[data-ui='ink'].dark:not([data-mode]) .ai-provider {
+  background-color: #131314;
+  color: #e3e3e3;
+  box-shadow: inset 0 0 0 1px #8e918f;
+}
+:root[data-ui='ink'][data-mode='dark'] .ai-provider:hover,
+:root[data-ui='ink'].dark:not([data-mode]) .ai-provider:hover { filter: brightness(1.2); }
+:root[data-ui='ink'] .ai-provider-last { margin-inline-start: auto; font-size: var(--t-cap); color: inherit; opacity: 0.7; }
+
+/* "or": a hairline either side. */
+:root[data-ui='ink'] .ai-or {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-block: var(--s5);
+  font-size: var(--t-sm);
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .ai-or::before,
+:root[data-ui='ink'] .ai-or::after { content: ''; flex: 1; block-size: var(--hair-w); background-color: var(--hair); }
+
+/* The field: a filled box with a label above (Vercel, Resend, Clerk); a clear ring on focus. */
+:root[data-ui='ink'] .ai-field { display: grid; gap: 6px; }
+:root[data-ui='ink'] .ai-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .ai-label { font-size: var(--t-sm); line-height: var(--lh-sm); font-weight: 500; color: var(--text-2); }
+:root[data-ui='ink'] .ai-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  padding-inline: 16px 4px;
+  border-radius: 14px; /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  background-color: var(--lp-bg);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  transition: box-shadow 150ms var(--ease-enter), background-color 150ms var(--ease-enter);
+}
+:root[data-ui='ink'] .ai-line:hover { box-shadow: inset 0 0 0 1px var(--edge); }
+:root[data-ui='ink'] .ai-line:focus-within {
+  background-color: var(--lp-card);
+  box-shadow: inset 0 0 0 1.5px var(--text), 0 0 0 4px color-mix(in oklab, var(--link) 22%, transparent);
+}
+:root[data-ui='ink'] .ai-line[data-invalid] { box-shadow: inset 0 0 0 1.5px var(--err), 0 0 0 4px color-mix(in oklab, var(--err) 16%, transparent); }
+:root[data-ui='ink'] .ai-input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-ui);
+  outline: none;
+}
+:root[data-ui='ink'] .ai-input::placeholder { color: var(--text-3); }
+:root[data-ui='ink'] .ai-input[readonly] { color: var(--text-2); }
+:root[data-ui='ink'] .ai-eye {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+:root[data-ui='ink'] .ai-eye:hover { color: var(--text); background-color: var(--lp-hair); }
+:root[data-ui='ink'] .ai-eye:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 0; }
+:root[data-ui='ink'] .ai-hint { margin: 0; font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--text-2); }
+:root[data-ui='ink'] .ai-hint[data-tone='ok'] { color: var(--ok); }
+:root[data-ui='ink'] .ai-hint[data-tone='err'] { color: var(--err); }
+:root[data-ui='ink'] .ai-hint .nx-icon { display: inline-block; vertical-align: -3px; margin-inline-end: var(--s1); }
+
+/* The account line in the password step: "asha · Change". */
+:root[data-ui='ink'] .ai-who { display: flex; align-items: baseline; gap: var(--s2); font-size: var(--t-ui); color: var(--text); }
+
+/* The remembered account row. */
+:root[data-ui='ink'] .ai-account {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  inline-size: 100%;
+  padding: var(--s3);
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--lp-bg);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+:root[data-ui='ink'] .ai-account:hover { background-color: var(--surface-3); }
+:root[data-ui='ink'] .ai-account:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] .ai-account-name { display: block; font-weight: 500; }
+:root[data-ui='ink'] .ai-account-sub { display: block; font-size: var(--t-sm); color: var(--text-2); }
+:root[data-ui='ink'] .ai-monogram {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--r-full);
+  background-color: var(--surface-3);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+}
+:root[data-ui='ink'] .ai-monogram img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+/* Check box row ("Stay signed in"). */
+:root[data-ui='ink'] .ai-check { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s2); align-items: start; font-size: var(--t-sm); }
+:root[data-ui='ink'] .ai-check input { inline-size: 18px; block-size: 18px; margin: 1px 0 0; accent-color: var(--primary); }
+:root[data-ui='ink'] .ai-check small { grid-column: 2; color: var(--text-2); font-size: var(--t-sm); }
+
+/* The one primary button. */
+:root[data-ui='ink'] .ai-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  inline-size: 100%;
+  min-block-size: 50px;
+  margin-block-end: 4px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--r-full);
+  background-color: var(--lp-green);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--lp-lip);
+  font: 600 16px / 1 var(--font-ui);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 160ms ease;
+}
+:root[data-ui='ink'] .ai-primary:hover:not(:disabled) { background-color: var(--lp-green-hi); }
+:root[data-ui='ink'] .ai-primary:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--lp-lip); }
+:root[data-ui='ink'] .ai-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+:root[data-ui='ink'] .ai-primary:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] .ai-spin { inline-size: 16px; block-size: 16px; border: 1.5px solid currentColor; border-inline-end-color: transparent; border-radius: var(--r-full); animation: ai-spin 700ms linear infinite; }
+@keyframes ai-spin { to { transform: rotate(1turn); } }
+
+/* Quiet text links under the button. */
+:root[data-ui='ink'] .ai-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); margin-block-start: var(--s5); font-size: var(--t-sm); }
+:root[data-ui='ink'] .ai-link {
+  padding: var(--s1) 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+:root[data-ui='ink'] .ai-link:hover { text-decoration-color: currentColor; }
+:root[data-ui='ink'] .ai-link:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; border-radius: 2px; }
+:root[data-ui='ink'] .ai-link:disabled { color: var(--text-3); cursor: default; text-decoration: none; }
+
+/* A Note: one quiet filled block for a fact that is not an error. */
+:root[data-ui='ink'] .ai-note {
+  display: flex;
+  gap: var(--s2);
+  margin-block-end: var(--s4);
+  padding: var(--s3);
+  border-radius: var(--r-sm);
+  background-color: var(--lp-bg);
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .ai-note .nx-icon { margin-block-start: 2px; }
+:root[data-ui='ink'] .ai-error { display: flex; gap: var(--s1); margin: 0; font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--err); }
+:root[data-ui='ink'] .ai-error .nx-icon { margin-block-start: 2px; }
+:root[data-ui='ink'] .ai-tnum { font-variant-numeric: tabular-nums; }
+
+/* Phone: no card, the column fills the screen; 16px gutters (24 from 390), bigger targets. */
+@media (max-width: 639px) {
+  :root[data-ui='ink'] .ai-top { padding: var(--s4); }
+  :root[data-ui='ink'] .ai-body { padding: var(--s5) var(--s4) var(--s5); }
+  :root[data-ui='ink'] .ai-col { padding: 32px 20px 24px; border-radius: 24px; } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  :root[data-ui='ink'] .ai-foot { padding: var(--s4); }
+  :root[data-ui='ink'] .ai-title { font-size: 30px; line-height: 36px; }
+  :root[data-ui='ink'] .ai-input { font-size: 17px; }
+}
+@media (min-width: 390px) and (max-width: 639px) {
+  :root[data-ui='ink'] .ai-top,
+  :root[data-ui='ink'] .ai-foot { padding-inline: var(--s5); }
+  :root[data-ui='ink'] .ai-body { padding-inline: var(--s5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .ai-col,
+  :root[data-ui='ink'] .ai-decor .lc { animation: none !important; }
+  :root[data-ui='ink'] .ai-sign path { animation: none; stroke-dashoffset: 0; }
+  :root[data-ui='ink'] .ai-sign circle,
+  :root[data-ui='ink'] .ai-stop[data-placed] { animation: none; opacity: 1; }
+  :root[data-ui='ink'] .ai-line { transition: none; }
+  :root[data-ui='ink'] .ai-step { animation-duration: 100ms; }
+  :root[data-ui='ink'] .ai-spin { animation-duration: 1.4s; }
+}
+:root[data-ui='ink'] .ai-label-row .ai-link { font-size: var(--t-sm); }
+@media (max-width: 639px) {
+  :root[data-ui='ink'] .ai-app { display: none; }
+}

@@ -19,6 +19,7 @@
 import { forwardRef, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
 import { ArrowRight, Check, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import './question.css'
 import { useFitMaths } from './useFitMaths'
 
@@ -81,7 +82,8 @@ export function Masthead({ parts }: { parts: ReactNode[] }) {
 
 export function QuestionTitle({ children, as = 'h3' }: { children: ReactNode; as?: 'h2' | 'h3' | 'h4' }) {
   const Tag = as
-  return <Tag className="qc-title ed-serif">{children}</Tag>
+  const ink = useInk()
+  return <Tag className={cn('qc-title', !ink && 'ed-serif')}>{children}</Tag>
 }
 
 export function QuestionText({ children, className }: { children: ReactNode; className?: string }) {
@@ -185,8 +187,10 @@ export function QuestionActions({ children, timer }: { children: ReactNode; time
 
 /** The one clay action on the card. */
 export function CheckButton({ children = 'Check', className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {
+  // Under Nexora Ink the button is drawn by the question kit's Ink rules (gate/ink/gate-question-ink.css).
+  const ink = useInk()
   return (
-    <button type="button" className={cn('ed-btn qc-check', className)} {...rest}>
+    <button type="button" className={cn(!ink && 'ed-btn', 'qc-check', className)} {...rest}>
       {children}
     </button>
   )
@@ -243,10 +247,12 @@ export function SolutionBlock({
     onToggle?.(v)
   }
   const id = useId()
+  const ink = useInk()
   return (
-    <section className="qc-solution" aria-labelledby={`${id}-k`}>
+    // A group, not a region: a lesson holds many solutions, and regions must have unique names.
+    <div role="group" className="qc-solution" aria-labelledby={`${id}-k`}>
       <div className="qc-solution-head">
-        <p id={`${id}-k`} className="ed-label ed-muted m-0">
+        <p id={`${id}-k`} className={cn(ink ? 'qc-kicker' : 'ed-label ed-muted', 'm-0')}>
           {kicker}
         </p>
         <button type="button" className="qc-text-action" aria-expanded={open} aria-controls={`${id}-b`} onClick={() => set(!open)}>
@@ -257,18 +263,19 @@ export function SolutionBlock({
         {children}
         {credit && <p className="qc-credit">{credit}</p>}
       </div>
-    </section>
+    </div>
   )
 }
 
 /** Steps numbered in roman italic. */
 const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx']
 export function SolutionSteps({ steps }: { steps: ReactNode[] }) {
+  const ink = useInk()
   return (
     <ol className="qc-steps">
       {steps.map((s, i) => (
         <li key={i}>
-          <span className="qc-step-no ed-serif-numeral" aria-hidden="true">
+          <span className={cn('qc-step-no', !ink && 'ed-serif-numeral')} aria-hidden="true">
             {ROMAN[i] ?? i + 1}
           </span>
           <div className="qc-step-body">{s}</div>

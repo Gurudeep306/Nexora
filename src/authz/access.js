@@ -50,6 +50,8 @@ const PUBLIC_API = new Set([
   "/api/engineering/studio/health",
   // The daily incident: anyone may read today's case; answering needs an account (src/routes/engineering.js).
   "/api/engineering/daily",
+  // A device's crash report (src/client-errors.js): anonymous, small, rate limited, no personal data.
+  "/api/client-errors",
 ]);
 // Express routes case-insensitively and ignores trailing slashes, so compare
 // a canonical form (see src/middleware/authz.js).
@@ -67,7 +69,9 @@ const isLiveDevice = (p) => /^\/api\/live\/device\/[A-Za-z0-9_-]{20,64}$/.test(c
 const isExplainDevice = (p) => /^\/api\/explain\/device\/[A-Za-z0-9_-]{20,64}(\/videos(\/[A-Za-z0-9_-]{16,32}\/(data|finish))?)?$/.test(canon(p));
 // Checking a password reset link (src/routes/auth.js): the token is the key.
 const isResetCheck = (p) => /^\/api\/user\/reset\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
-const isPublicApi = (p) => isResetCheck(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
+// Confirming a new email from the link in the email (src/email-change.js): the token is the key.
+const isEmailConfirm = (p) => /^\/api\/user\/email\/confirm\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
+const isPublicApi = (p) => isResetCheck(p) || isEmailConfirm(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
 // The Engineering pages a visitor may try without an account: the hub, the labs and
 // the first lessons (BLUEPRINT.md §6 decision 7). Kept identical to the client's list in
 // client/src/pages/engineering/guest.ts (tests/engineering-guest.test.js).
@@ -199,7 +203,7 @@ function createAccessControl() {
       res.set("Cache-Control", "no-store");
       if (isApi(p)) return res.status(403).json(privatePayload(settings));
       if (wantsHtml(req)) {
-        return res.status(403).type("html").send(comingSoonHtml({ message: settings.private_mode.message }));
+        return res.status(403).type("html").send(comingSoonHtml({ message: settings.private_mode.message, ink: settings.ui_ink === "on" }));
       }
       return res.status(403).type("text").send("NexoraGuru is private right now");
     }

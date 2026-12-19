@@ -28,7 +28,7 @@ const ALL_DOCK_ITEMS: DockItem[] = [
   { id: 'nexus', label: 'Ranks', hue: 295, to: '/courses?view=ranks' },
   { id: 'learn', label: 'Courses', hue: 150, to: '/courses' },
   { id: 'gate', label: 'GATE', hue: 340, to: '/gate' },
-  { id: 'engineering', label: 'Engineering', hue: 195, to: '/engineering' },
+  { id: 'engineering', label: 'How Software Works', hue: 195, to: '/engineering' },
   { id: 'pyqs', label: 'GATE PYQs', hue: 355, to: '/gate/pyqs' },
   { id: 'analytics', label: 'Analytics', hue: 210, to: '/analytics' },
   { id: 'social', label: 'Social', hue: 185, to: '/social' },

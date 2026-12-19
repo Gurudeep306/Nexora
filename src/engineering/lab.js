@@ -162,7 +162,7 @@ function createLab(options = {}) {
   router.use(rateLimit({ windowMs: opts.rate.windowMs, max: opts.rate.max, standardHeaders: true, legacyHeaders: false, message: 'Too many lab requests. Wait a minute.' }));
   router.use(express.raw({ type: () => true, limit: opts.maxBodyBytes }));
   router.get('/', (req, res) => {
-    res.set('Cache-Control', 'no-store').type('text/plain').send(`The Nexora Engineering lab. Apps: ${[...apps.keys()].sort().join(', ') || 'none'}.`);
+    res.set('Cache-Control', 'no-store').type('text/plain').send(`The How Software Works lab. Apps: ${[...apps.keys()].sort().join(', ') || 'none'}.`);
   });
   router.all(/^\/([a-z0-9-]{1,32})(\/.*)?$/, async (req, res) => {
     await loading;

@@ -12,6 +12,7 @@ import { ChevronLeft, ChevronRight, CircleCheck, PanelLeftClose, PanelLeftOpen, 
 import { Button } from '@/components/sc/button'
 import { LoadingBlock } from '@/components/ui'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import { useReaderPanels } from '@/components/reader/panels'
 import { useScrollSpy, type OutlineItem } from '@/components/reader/outlineSpy'
 import { Outline } from '@/components/reader/Outline'
@@ -83,6 +84,8 @@ function download(name: string, data: unknown) {
 
 export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, onChooseDevice, preview, pinStep }: LessonPlayerProps) {
   const t = useMemo(() => translator(lang), [lang])
+  // Under Nexora Ink the boxes are flat blocks drawn by player.css; the old material class is left off.
+  const ink = useInk()
   const panels = useReaderPanels()
   const [loaded, setLoaded] = useState<{ key: string; bundle: LessonBundle | null; titles: Record<string, string>; placement: PlacementBundle | null; failed: boolean } | null>(null)
   const [progress, setProgress] = useState<ProgressAnswer | null>(null)
@@ -183,7 +186,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
           <>
             <Md text={blocks[s.id]} />
             {checkVariant.varies && !checkVariant.variant ? (
-              <div className="el-box ui-solid">
+              <div className={ink ? 'el-box' : 'el-box ui-solid'}>
                 {checkVariant.failed ? (
                   <p className="el-note" role="alert">
                     {t('eng.ui.check.variant-failed')}{' '}
@@ -349,7 +352,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
               </div>
             ) : expert ? (
               <div className="nr-prose el-prose">
-                <div className="el-banner ui-solid">
+                <div className={ink ? 'el-banner' : 'el-banner ui-solid'}>
                   <p>{t('eng.ui.placement.expert')}</p>
                   <Button variant="outline" className="el-touch" aria-pressed={showWorked} onClick={() => setShowWorked((v) => !v)}>
                     {showWorked ? t('eng.ui.placement.fold-worked') : t('eng.ui.placement.show-worked')}
@@ -358,7 +361,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
               </div>
             ) : (
               <div className="nr-prose el-prose">
-                <div className="el-banner ui-solid">
+                <div className={ink ? 'el-banner' : 'el-banner ui-solid'}>
                   <p>{t('eng.ui.placement.offer')}</p>
                   <Button variant="outline" className="el-touch" onClick={() => setPlacementOpen(true)}>
                     {t('eng.ui.placement.take')}

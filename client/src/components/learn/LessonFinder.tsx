@@ -33,9 +33,9 @@ export function LessonFinder({ className }: { className?: string }) {
       onSelect={() => setQ('')}
       loading={loading}
       openOnFocus={false}
-      placeholder="Find a lesson, subject or skill"
-      emptyText="No lesson, subject or skill matches. Try a shorter word."
-      aria-label="Find a lesson, subject or skill"
+      placeholder="Find a lesson or subject"
+      emptyText="No lesson or subject matches. Try a shorter word."
+      aria-label="Find a lesson or subject"
       containerClassName={className}
       className="!h-12 !text-[17px]"
     />

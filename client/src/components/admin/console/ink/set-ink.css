@@ -1,0 +1,67 @@
+/*
+  Admin → Settings under Nexora Ink (docs/redesign/06 §F9; classes are set-
+  so they never meet the older page's): link tabs, parts with a plain
+  heading, segmented choices that save at once, hairline rows.
+*/
+:root[data-ui='ink'] .set-ink { display: grid; gap: var(--s6); min-inline-size: 0; }
+:root[data-ui='ink'] .set-tabs { margin-block-end: calc(var(--s2) * -1); }
+:root[data-ui='ink'] .set-muted { margin: 0; color: var(--text-3); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .set-warn { margin: 0; color: var(--warn); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .set-skel { block-size: 160px; border-radius: var(--r-md); background-color: var(--surface-2); }
+
+:root[data-ui='ink'] .set-part { display: grid; gap: var(--s3); min-inline-size: 0; justify-items: start; }
+:root[data-ui='ink'] .set-part > * { max-inline-size: 100%; }
+:root[data-ui='ink'] .set-part-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); inline-size: 100%; padding-block-end: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .set-part-head > div { flex: 1 1 320px; min-inline-size: 0; }
+:root[data-ui='ink'] .set-part-head h2 { margin: 0; color: var(--text); font: var(--w-h) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .set-part-head p { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+:root[data-ui='ink'] .set-form { display: grid; gap: var(--s3); inline-size: 100%; max-inline-size: 640px; }
+:root[data-ui='ink'] .set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--s3); }
+:root[data-ui='ink'] .set-inline { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s2); inline-size: 100%; max-inline-size: 640px; }
+:root[data-ui='ink'] .set-grow { flex: 1 1 260px; }
+:root[data-ui='ink'] .set-narrow { max-inline-size: 200px; }
+:root[data-ui='ink'] .set-field { display: grid; gap: var(--s1); min-inline-size: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .set-field-row { display: flex; justify-content: space-between; gap: var(--s2); }
+:root[data-ui='ink'] .set-field-row .tnum { color: var(--text-3); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .set-field-row .tnum[data-warn] { color: var(--warn); }
+:root[data-ui='ink'] .set-field :is(input, textarea) {
+  min-inline-size: 0; padding: 0 var(--s3); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text);
+  font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .set-field input { block-size: 36px; }
+:root[data-ui='ink'] .set-field textarea { padding-block: var(--s2); resize: vertical; }
+:root[data-ui='ink'] .set-field :is(input, textarea)::placeholder { color: var(--text-3); }
+:root[data-ui='ink'] .set-field :is(input, textarea):focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: 0; }
+:root[data-ui='ink'] .set-link { display: inline-flex; align-items: center; gap: 4px; color: var(--link); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-underline-offset: 3px; }
+:root[data-ui='ink'] .set-switch { inline-size: 100%; max-inline-size: 640px; }
+:root[data-ui='ink'] .set-label { padding: 0; margin-block-end: var(--s1); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .set-sealed { display: flex; align-items: center; gap: var(--s2); min-block-size: 36px; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Choice cards (Email service). */
+:root[data-ui='ink'] .set-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: var(--s2); margin: 0; padding: 0; border: 0; }
+:root[data-ui='ink'] .set-choices legend { grid-column: 1 / -1; }
+:root[data-ui='ink'] .set-choice { position: relative; display: grid; gap: 2px; padding: var(--s2) var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); cursor: pointer; }
+:root[data-ui='ink'] .set-choice:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .set-choice[data-on] { box-shadow: inset 0 0 0 var(--focus-w) var(--text); }
+:root[data-ui='ink'] .set-choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+:root[data-ui='ink'] .set-choice:has(input:focus-visible) { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); }
+:root[data-ui='ink'] .set-choice-name { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .set-choice-sub { color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+
+/* Rows and status. */
+:root[data-ui='ink'] .set-rows { inline-size: 100%; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .set-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 32px; align-items: center; gap: var(--s3); min-block-size: 52px; padding-block: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .set-row-plain { grid-template-columns: minmax(0, 1fr) auto; }
+:root[data-ui='ink'] .set-row-main { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .set-row-name { overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .set-row-sub { overflow: hidden; color: var(--text-3); text-overflow: ellipsis; white-space: nowrap; font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .set-mono { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: var(--r-full); background-color: var(--surface-3); color: var(--text-2); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); }
+:root[data-ui='ink'] .set-status { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); text-align: end; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .set-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .set-status[data-tone='ok'] .set-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .set-status[data-tone='warn'] .set-dot { background-color: var(--warn); }
+@media (max-width: 639px) {
+  :root[data-ui='ink'] .set-row-plain { grid-template-columns: minmax(0, 1fr); }
+  :root[data-ui='ink'] .set-row-plain .set-status { text-align: start; }
+}
