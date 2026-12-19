@@ -1,0 +1,394 @@
+/*
+  The Live room in Nexora Ink (docs/redesign/05-social-live-ai.md §13, §16–§19;
+  research note docs/redesign/polish/research/live.md). A layer over live.css:
+
+  - The stage and the control row sit on near-black (#0B0C0F) in both modes, as
+    Meet, FaceTime, Zoom and Teams keep video (§13, D32). Only the top bar and the
+    side panel follow the page's light or dark mode.
+  - The control bar is one floating dark bar: 44 px icon buttons with tooltips
+    (their names stay for screen readers), mic and camera "off" shown by an
+    inverted light fill rather than colour, and Leave the only colour on it (§17).
+  - Tiles: radius 8, a dark scrim name label (no paper tag, no Host chip),
+    speaking as a light inset ring, never a glow (§16).
+  - The panel's tabs are icons; the open one shows its name (§19).
+
+  Everything is under :root[data-ui='ink'] and outside @layer, so it wins over
+  live.css without !important.
+*/
+:root[data-ui='ink'] .lv-room {
+  --lv-stage: #0b0c0f;
+  --lv-bar: #14161a;
+  --lv-btn: #1b1d22;
+  --lv-btn-hover: #23262b;
+  --lv-ink: #eceef2;
+  --lv-ink-2: #a9aeb8;
+  --lv-scrim: rgb(11 12 15 / 0.72);
+  --lv-r: 8px;
+}
+
+/* ── Top bar: page surface, the back arrow, the room's name and its state ── */
+:root[data-ui='ink'] .lv-room .lv-top {
+  min-block-size: 56px;
+  padding-block: 8px;
+  background-color: var(--surface-1);
+  border-bottom: var(--hair-w, 1px) solid var(--hair);
+}
+:root[data-ui='ink'] .lv-room .lv-top-mark {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--r-full);
+  box-shadow: none;
+  background: none;
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .lv-room .lv-top-mark:hover {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+:root[data-ui='ink'] .lv-room .lv-top-mark:focus-visible {
+  outline: var(--focus-w) solid var(--link);
+  outline-offset: 2px;
+}
+:root[data-ui='ink'] .lv-room .lv-title {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+:root[data-ui='ink'] .lv-room .lv-top-sub {
+  font-size: 12.5px;
+  letter-spacing: 0;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-ui='ink'] .lv-room .lv-code-chip {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ── The stage: near-black in both modes, tiles radius 8 with an 8 px gap ── */
+:root[data-ui='ink'] .lv-room .lv-stage-wrap,
+:root[data-ui='ink'] .lv-room .lv-controls {
+  background: var(--lv-stage);
+}
+:root[data-ui='ink'] .lv-room .lv-tile {
+  --lv-mat: #16181d;
+  border-radius: var(--lv-r);
+  outline: none;
+}
+:root[data-ui='ink'] .lv-room .lv-tile.is-empty:not(.is-screen) {
+  background: #16181d;
+  color: var(--lv-ink);
+}
+:root[data-ui='ink'] .lv-room .lv-tile.is-speaking {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgb(236 238 242 / 0.9);
+  transition: box-shadow 120ms ease-out;
+}
+:root[data-ui='ink'] .lv-room .lv-avatar-ring.is-on {
+  box-shadow: 0 0 0 3px rgb(236 238 242 / 0.85);
+}
+
+/* The name label: a small dark scrim in the corner. */
+:root[data-ui='ink'] .lv-room .lv-name {
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--lv-scrim);
+  background-image: none;
+  box-shadow: none;
+  color: var(--lv-ink);
+}
+:root[data-ui='ink'] .lv-room .lv-name .text-state-error {
+  color: #ff8b8b;
+}
+:root[data-ui='ink'] .lv-room .lv-hand,
+:root[data-ui='ink'] .lv-room .lv-weak {
+  background: var(--lv-scrim);
+  color: var(--lv-ink);
+  box-shadow: none;
+  border-radius: 4px;
+}
+:root[data-ui='ink'] .lv-room .lv-mini {
+  background: var(--lv-scrim);
+  color: var(--lv-ink);
+  border-color: transparent;
+}
+
+/* ── Control bar: one floating dark bar of 44 px icon buttons ── */
+:root[data-ui='ink'] .lv-room .lv-controls {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 8px 12px calc(14px + env(safe-area-inset-bottom));
+  border-top: 0;
+}
+:root[data-ui='ink'] .lv-room .lv-island {
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--lv-bar);
+  background-image: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--lv-r);
+  border: 0;
+  background: var(--lv-btn);
+  color: var(--lv-ink);
+  box-shadow: none;
+  grid-template-rows: none;
+  transition:
+    background-color 110ms ease,
+    transform 110ms ease;
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl:hover {
+  background: var(--lv-btn-hover);
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl:active {
+  transform: scale(0.96);
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl:focus-visible,
+:root[data-ui='ink'] .lv-room .lv-caret:focus-visible {
+  outline: 2px solid #87b3f4;
+  outline-offset: 2px;
+}
+/* Mic or camera off: the fill inverts, so the state reads by shape and fill, not colour. */
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl.is-off {
+  background: var(--lv-ink);
+  color: var(--lv-stage);
+}
+/* Toggled on (hand up, chat open, sharing): a light ring. */
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl.is-on {
+  background: var(--lv-btn-hover);
+  box-shadow: inset 0 0 0 1.5px rgb(236 238 242 / 0.75);
+}
+/* Leave: the only colour on the stage, with its word. */
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl.is-leave {
+  inline-size: auto;
+  margin-inline-start: 10px;
+  padding: 0 16px;
+  grid-auto-flow: column;
+  gap: 8px;
+  background: #ce2c31;
+  color: #fff;
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl.is-leave:hover {
+  background: #b42328;
+}
+/* Names are for screen readers and tooltips; Leave keeps its word. */
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-ctrl.is-leave .lv-ctrl-label {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  overflow: visible;
+  clip: auto;
+  font: 600 14px / 1 var(--font-ui);
+}
+/* Device caret: a slim button joined to the right of mic and camera. */
+:root[data-ui='ink'] .lv-room .lv-split {
+  gap: 2px;
+}
+:root[data-ui='ink'] .lv-room .lv-split .lv-ctrl {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-caret {
+  position: static;
+  inline-size: 20px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 0 var(--lv-r) var(--lv-r) 0;
+  background: var(--lv-btn);
+  color: var(--lv-ink-2);
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-caret:hover {
+  background: var(--lv-btn-hover);
+  color: var(--lv-ink);
+}
+:root[data-ui='ink'] .lv-room .lv-island .lv-badge {
+  top: -4px;
+  right: -4px;
+}
+:root[data-ui='ink'] .lv-room .lv-watch-note {
+  color: var(--lv-ink-2);
+}
+@media (max-width: 420px) {
+  :root[data-ui='ink'] .lv-room .lv-island {
+    gap: 4px;
+    padding: 5px;
+  }
+  :root[data-ui='ink'] .lv-room .lv-island .lv-ctrl {
+    inline-size: 42px;
+    block-size: 42px;
+  }
+  :root[data-ui='ink'] .lv-room .lv-island .lv-caret {
+    block-size: 42px;
+    inline-size: 16px;
+  }
+  :root[data-ui='ink'] .lv-room .lv-island .lv-ctrl.is-leave {
+    margin-inline-start: 4px;
+    padding: 0 12px;
+  }
+  :root[data-ui='ink'] .lv-room .lv-island .lv-ctrl.is-leave .lv-ctrl-label {
+    display: none;
+  }
+}
+
+/* ── Side panel: page surface, icon tabs (the open one named) ── */
+:root[data-ui='ink'] .lv-room .lv-panel {
+  background-color: var(--surface-1);
+}
+:root[data-ui='ink'] .lv-room .lv-tabs {
+  gap: 4px;
+}
+:root[data-ui='ink'] .lv-room .lv-tab {
+  min-block-size: 32px;
+  min-inline-size: 32px;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: var(--r-sm, 6px);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .lv-room .lv-tab:hover {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+:root[data-ui='ink'] .lv-room .lv-tab.is-on {
+  background-color: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
+:root[data-ui='ink'] .lv-room .lv-tab.is-on::after {
+  content: none;
+}
+:root[data-ui='ink'] .lv-room .lv-tab:focus-visible {
+  outline: var(--focus-w) solid var(--link);
+  outline-offset: 1px;
+}
+:root[data-ui='ink'] .lv-room .lv-tab-n {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 15px;
+  height: 15px;
+  font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .lv-room .lv-island .lv-ctrl,
+  :root[data-ui='ink'] .lv-room .lv-tile.is-speaking {
+    transition: none;
+  }
+  :root[data-ui='ink'] .lv-room .lv-island .lv-ctrl:active {
+    transform: none;
+  }
+}
+
+/* ── Alone in the room: the invite card in the middle, your camera floating small ── */
+:root[data-ui='ink'] .lv-room .lv-alone {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+:root[data-ui='ink'] .lv-room .lv-alone .lv-invite {
+  inline-size: min(100%, 520px);
+  gap: 24px;
+  padding: 28px;
+  border: 0;
+  border-radius: 16px; /* ink-allow radius: the room's one invite card */
+  background: #16181d;
+  color: var(--lv-ink);
+}
+:root[data-ui='ink'] .lv-room .lv-alone .ed-label {
+  color: var(--lv-ink-2);
+  font-size: 13px;
+}
+:root[data-ui='ink'] .lv-room .lv-alone .lv-invite-title {
+  font-family: var(--font-read);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  color: var(--lv-ink);
+}
+:root[data-ui='ink'] .lv-room .lv-invite-code {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-ui='ink'] .lv-room .lv-alone .lv-chip-btn {
+  min-block-size: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--lv-btn-hover);
+  color: var(--lv-ink);
+  box-shadow: none;
+}
+:root[data-ui='ink'] .lv-room .lv-alone .lv-chip-btn:hover {
+  background: #2c3036;
+}
+:root[data-ui='ink'] .lv-room .lv-alone .lv-chip-btn.is-primary {
+  background: var(--lv-ink);
+  color: var(--lv-stage);
+}
+:root[data-ui='ink'] .lv-room .lv-alone .lv-chip-btn.is-primary:hover {
+  background: #fff;
+}
+:root[data-ui='ink'] .lv-room .lv-alone .lv-invite-qr svg {
+  inline-size: 132px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+}
+:root[data-ui='ink'] .lv-room .lv-alone .lv-invite-qr figcaption {
+  color: var(--lv-ink-2);
+}
+:root[data-ui='ink'] .lv-room .lv-selfview {
+  position: absolute;
+  inset-inline-end: 12px;
+  inset-block-end: 12px;
+  inline-size: 240px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--lv-r);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+:root[data-ui='ink'] .lv-room .lv-selfview .lv-name {
+  font-size: 11.5px;
+  padding: 2px 6px;
+}
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .lv-room .lv-alone .lv-invite {
+    padding: 20px;
+    gap: 16px;
+  }
+  :root[data-ui='ink'] .lv-room .lv-alone .lv-invite-title {
+    font-size: 22px;
+  }
+  :root[data-ui='ink'] .lv-room .lv-selfview {
+    inline-size: 112px;
+    aspect-ratio: 3 / 4;
+    inset-inline-end: 8px;
+    inset-block-end: 8px;
+  }
+  :root[data-ui='ink'] .lv-room .lv-selfview .lv-name {
+    display: none;
+  }
+}

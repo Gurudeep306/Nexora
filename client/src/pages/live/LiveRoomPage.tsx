@@ -15,6 +15,7 @@ import { Room } from '@/live/ui/Room'
 import { ringback } from '@/live/ring'
 import { getActiveCall, setActiveCall } from '@/live/activeCall'
 import '@/live/live.css'
+import '@/live/live-ink.css'
 
 export default function LiveRoomPage() {
   const { code = '' } = useParams()
