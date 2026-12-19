@@ -306,6 +306,8 @@ const LEVELS: Level[] = [
   [/^\/profile\/?$/, () => [{ label: 'Profile' }]],
 ]
 
+/** Admin sections' names (client/src/pages/AdminPage.tsx), by their address slug. */
+const ADMIN_TITLES: Record<string, string> = { users: 'Users', staff: 'Staff access', moderation: 'Moderation', sources: 'Problem sources', authored: 'Authored problems', announcements: 'Announcements', settings: 'Settings', sitemap: 'Site map', live: 'Live', runners: 'Code runners', ai: 'AI models', voice: 'Voice recognition', system: 'Server health', audit: 'Audit log' }
 /** Settings pages' names (pages/settings/registry.ts; tests/shell-nav.test.js keeps the two equal). */
 export const SETTINGS_TITLES: Record<string, string> = {
   profile: 'Profile',
@@ -341,6 +343,7 @@ const OUTSIDE: [RegExp, (m: RegExpExecArray) => Crumb[]][] = [
   [/^\/teacher\/?$/, () => [{ label: 'Settings', to: '/settings' }, { label: 'Teacher studio' }]],
   [/^\/admin\/problems\/([^/]+)/, (m) => [{ label: 'Admin', to: '/admin' }, { label: `Problem ${decodeURIComponent(m[1])}` }]],
   [/^\/admin\/?$/, () => [{ label: 'Admin' }]],
+  [/^\/admin\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Admin', to: '/admin' }, { label: ADMIN_TITLES[m[1]] ?? humanize(m[1]), to: m[2] ? `/admin/${m[1]}` : undefined }, ...(m[2] ? [{ label: decodeURIComponent(m[2]) }] : [])]],
   [/^\/kit\/?$/, () => [{ label: 'Kit gallery' }]],
   [/^\/ai-lab\/?$/, () => [{ label: 'AI lab' }]],
   [/^\/engineering-studio(?:\/([^/]+)\/([^/]+))?/, (m) => [{ label: 'Engineering studio', to: m[1] ? '/engineering-studio' : undefined }, ...(m[2] ? [{ label: humanize(m[2]) }] : [])]],

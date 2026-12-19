@@ -20,6 +20,10 @@ export interface Part {
   adminSection: boolean
   pages: string | null
   api: string | null
+  /** One plain line: what the part is now and what its old addresses do. */
+  note?: string | null
+  /** A real address that opens the part. */
+  href?: string | null
   mode: Mode
   effective: Mode
   files: FileInfo[]
@@ -40,11 +44,12 @@ export const WORD: Record<Mode, string> = { visible: 'Everyone', staff: 'Staff',
 
 /** The areas the top-level parts are grouped into, in this order. */
 export const AREAS: { title: string; ids: string[] }[] = [
-  { title: 'Learning', ids: ['learn', 'nexus', 'gate'] },
+  { title: 'Learning', ids: ['learn', 'engineering', 'nexus', 'gate'] },
   { title: 'Practice and contests', ids: ['practice', 'contests'] },
-  { title: 'Community', ids: ['social', 'profiles'] },
-  { title: 'Your space', ids: ['hub', 'analytics', 'achievements', 'bookmarks', 'ai_tutor', 'settings', 'auth'] },
-  { title: 'Admin', ids: ['admin'] },
+  { title: 'Community', ids: ['social', 'live', 'explain', 'profiles'] },
+  { title: 'Your space', ids: ['hub', 'explore', 'inbox', 'analytics', 'achievements', 'bookmarks', 'ai_tutor', 'voice', 'settings'] },
+  { title: 'Outside the app', ids: ['landing', 'download', 'auth'] },
+  { title: 'Admin', ids: ['admin', 'staff_pages'] },
 ]
 
 /** How open a mode is: a part inside another can't be more open than it. */
@@ -64,7 +69,50 @@ export function stateText(p: Pick<Part, 'core' | 'adminSection' | 'mode' | 'effe
   return WORD[p.effective]
 }
 
-/** "^/(learn/dsa|solve/learn)(/|$)" → "/learn/dsa, /solve/learn" (readable, not exact). */
+/** Drop every `(?!…)` look-ahead, nested groups and all. */
+function dropLookaheads(re: string): string {
+  let out = ''
+  for (let i = 0; i < re.length; i++) {
+    if (re.startsWith('(?!', i)) {
+      let depth = 0
+      for (; i < re.length; i++) {
+        if (re[i] === '\\') i++
+        else if (re[i] === '(') depth++
+        else if (re[i] === ')' && --depth === 0) break
+      }
+      continue
+    }
+    out += re[i]
+  }
+  return out
+}
+
+/** Every spelling of a pattern with groups of plain alternatives: "/(a|b)/c" → ["/a/c", "/b/c"]. */
+function expand(body: string): string[] {
+  const open = body.indexOf('(')
+  if (open < 0) return [body]
+  let depth = 0
+  let close = -1
+  const alts: string[] = []
+  let start = open + 1
+  for (let i = open; i < body.length; i++) {
+    if (body[i] === '(') depth++
+    else if (body[i] === ')' && --depth === 0) {
+      close = i
+      break
+    } else if (body[i] === '|' && depth === 1) {
+      alts.push(body.slice(start, i))
+      start = i + 1
+    }
+  }
+  if (close < 0) return [body]
+  alts.push(body.slice(start, close))
+  const head = body.slice(0, open)
+  const tail = body.slice(close + 1)
+  return alts.flatMap((a) => expand(head + a + tail))
+}
+
+/** "^/(learn/dsa|solve/learn)(/|$)" → "/learn/dsa, /solve/learn" (readable, not exact; "*" is any one name). */
 export function readablePaths(re: string | null): string | null {
   if (!re) return null
   if (re.startsWith('^/admin/?(')) return '/admin'
@@ -72,13 +120,21 @@ export function readablePaths(re: string | null): string | null {
   if (admin) return `/admin/${admin[1]}`
   if (re.includes('section=')) return `/admin · ${/section=([a-z-]+)/.exec(re)?.[1] ?? ''}`
   if (re.includes('tab=')) return `/social · ${/tab=([a-z-]+)/.exec(re)?.[1] ?? ''} tab`
-  const body = re.replace(/^\^/, '').split('(/|$)').join('').replace(/\(\?![^)]*\)/g, '').replace(/\\/g, '')
-  const g = /\(([^()]+)\)/.exec(body)
-  if (!g) return body
-  return g[1]
-    .split('|')
-    .map((x) => body.slice(0, g.index) + x + body.slice(g.index + g[0].length))
-    .join(', ')
+  const body = dropLookaheads(re.replace(/^\^/, ''))
+    .split('(/|$)')
+    .join('')
+    .split('(&|$)')
+    .join('')
+    .split('\\?(.*&)?')
+    .join('?')
+    .replace(/\[\^[^\]]*\]\+/g, '*')
+    .replace(/\\d\+/g, '*')
+  const seen = new Set<string>()
+  for (const x of expand(body)) {
+    const clean = x.replace(/\/\?\$?$/, '').replace(/\$$/, '').replace(/\\/g, '') || '/'
+    seen.add(clean)
+  }
+  return [...seen].join(', ')
 }
 
 /**
