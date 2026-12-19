@@ -21,3 +21,21 @@ looking and clean as possible; remove all wasteful and repeating parts."
 
 Same references as the Courses note (`courses-redesign.md`): Brilliant's one
 calm row per course, NN/g on progressive disclosure.
+
+## Report on cards (2026-12-19)
+
+The Report's summary was bare rows on the page with a small dot per subject and
+an underlined "Practise 10" on every line, and subjects between 55% and 75%
+were not shown at all. Now, in the finish layer's language:
+
+- Four number tiles at the top (answered, right, net marks, average time
+  against GATE's pace), the same numbers the Charts view lists.
+- Each section is a card with a toned icon tile, a count and one plain line
+  that states its rule (from `gate/insights/report.ts`: strong at 75% or more,
+  needs work under 55%, judged after 5 answers).
+- Order follows what to do next: Needs work, Where the next marks are, Recent
+  mistakes, then Strong, the new Steady (55–75%) and Too early to tell.
+- Accuracy is a filled bar in the section's tone with the members' median as
+  a tick (when 30 or more members answered), named for screen readers.
+- Actions are quiet outlined pills; the header's Practise 10 stays the one
+  primary. "Too early to tell" subjects are chips that open their practice.
