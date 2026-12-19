@@ -13,7 +13,7 @@ import { Button } from '@/components/sc/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
 import { BulkBar } from '@/components/ink/BulkBar'
 import { useInboxBody } from './InboxPanel'
-import { pageView, selectIds } from './inboxPage'
+import { pageView, selectIds } from './inboxPageRules'
 import { snoozeChoices } from './useInbox'
 
 function InkInbox() {

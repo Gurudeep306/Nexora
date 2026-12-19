@@ -8,7 +8,7 @@ import { Button } from '@/components/sc/button'
 import { Icon } from '@/components/icon/Icon'
 import { ChevronDown, ChevronUp, X } from '@/components/icon/lucide'
 import { SearchInput } from '@/components/ui'
-import { findLabel } from './chatFind'
+import { findLabel } from './chatFindRules'
 
 export function ChatFind({
   q,

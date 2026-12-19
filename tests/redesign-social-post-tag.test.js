@@ -7,7 +7,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const src = (p) => path.join(__dirname, '..', 'client', 'src', p)
-const load = () => import(src('components/social/feed/threadInk.ts'))
+const load = () => import(src('components/social/feed/threadData.ts'))
 const read = (p) => fs.readFileSync(src(p), 'utf8')
 const c = (id, parent_id = null, extra = {}) => ({ id, parent_id, created_at: id, likes: 0, tombstone: null, ...extra })
 
