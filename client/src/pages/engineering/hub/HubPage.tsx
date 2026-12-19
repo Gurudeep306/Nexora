@@ -6,7 +6,7 @@
   published), "Continue" for someone returning.
 */
 import { Link } from 'react-router-dom'
-import { ArrowRight, CircleCheck, FlaskConical, Hammer, MessagesSquare } from 'lucide-react'
+import { ArrowRight, CalendarCheck, CircleCheck, FlaskConical, Hammer, MessagesSquare } from 'lucide-react'
 import { Button } from '@/components/sc/button'
 import type { Translator } from '@/engineering/i18n/t'
 import { engineeringHref } from '../href'
@@ -71,6 +71,7 @@ export default function HubPage() {
           <ContinueBox t={t} next={next} />
           <nav className="ep-box grid gap-1 !p-2" aria-label={t('eng.ui.hub.more')}>
             {[
+              { to: engineeringHref({ module: 'daily' }), icon: CalendarCheck, label: t('eng.ui.daily.title'), sub: t('eng.ui.hub.daily.sub') },
               { to: engineeringHref({ module: 'interview' }), icon: MessagesSquare, label: t('eng.ui.hub.interview'), sub: t('eng.ui.hub.interview.sub') },
               { to: engineeringHref({ module: '14-build' }), icon: Hammer, label: t('eng.ui.hub.build'), sub: t('eng.ui.hub.build.sub') },
               { to: engineeringHref({ module: 'labs' }), icon: FlaskConical, label: t('eng.ui.hub.labs'), sub: t('eng.ui.hub.labs.sub') },

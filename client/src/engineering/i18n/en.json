@@ -1404,5 +1404,22 @@
   "eng.ui.gallery.machine": "Toy machine",
   "eng.ui.check.variant": "Your own version: the numbers in some questions are yours, and each try gets new ones.",
   "eng.ui.check.variant-loading": "Preparing your check…",
-  "eng.ui.check.variant-failed": "Your check couldn't be prepared."
+  "eng.ui.check.variant-failed": "Your check couldn't be prepared.",
+  "eng.ui.daily.title": "Today's incident",
+  "eng.ui.daily.lead": "One short case a day, the same for everyone. Its numbers change every day, and its answer comes from running the shop, not from a key.",
+  "eng.ui.daily.failed": "Today's incident couldn't be loaded. Try again in a moment.",
+  "eng.ui.daily.when": "{day} · about {minutes, plural, one {# minute} other {# minutes}}",
+  "eng.ui.daily.options": "Your answer",
+  "eng.ui.daily.answer": "Answer",
+  "eng.ui.daily.send-failed": "Your answer couldn't be sent. Try again.",
+  "eng.ui.daily.sign-in": "Sign in to answer",
+  "eng.ui.daily.explain": "What to remember",
+  "eng.ui.daily.streak": "Streak: {current, plural, one {# day} other {# days}} · best {best, plural, one {# day} other {# days}}",
+  "eng.ui.daily.xp": "+{xp, number} XP",
+  "eng.ui.daily.tomorrow": "A new case comes at midnight, India time.",
+  "eng.ui.daily.learn": "Learn why in the lesson",
+  "eng.ui.daily.none": "There is no incident today.",
+  "eng.ui.daily.bad-answer": "That answer isn't for today's incident.",
+  "eng.ui.daily.answered": "You have already answered today's incident.",
+  "eng.ui.hub.daily.sub": "One short case a day, with a streak"
 }

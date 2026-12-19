@@ -783,6 +783,15 @@ the model farm.
   by the owner's one command). The "Engineering live probes" workflow runs
   them weekly against the real internet, three real browsers and the real
   Caddy config; refresh `tests/fixtures/engineering/net/` from its log.
+  Seeded variants (P33, `client/src/engineering/variants/`): a check
+  question answered `"variant"` is worked out per learner by the lesson's
+  `variants.ts`, which runs the engines (02-01's c7 is the example); the same
+  seed gives the same variant in the browser and on the server, each check
+  try gets a new one, and the checker's rule 16 draws 100 seeds (the tests
+  1,000). The daily incident (`/engineering/daily`, cases in
+  `content/engineering/daily/`) is one case a day for everyone, the day
+  being India's date; answering needs an account, once a day, and a right
+  answer adds 10 XP through a trigger on `eng_daily`.
   Any agent working on it:
   1. Reads `docs/engineering/README.md`, `START.md` and
      `phases/README.md` first, then only its own phase file in
