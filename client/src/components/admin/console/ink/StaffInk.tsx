@@ -16,6 +16,7 @@
   The server checks every request (src/authz/sections.js); this page only
   sets choices. API: /api/admin/staff-access* (unchanged). Words in ./staff.ts.
 */
+import { personPicture } from '@/lib/avatar'
 import { useEffect, useMemo, useState } from 'react'
 import { Ellipsis, Plus } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
@@ -144,7 +145,7 @@ export function StaffInk() {
               <tr key={p.username}>
                 <td>
                   <span className="sti-member">
-                    <PersonAvatar name={name} src={p.avatar_url} size="sm" decorative />
+                    <PersonAvatar name={name} src={personPicture(p)} size="sm" decorative />
                     <span className="sti-member-text">
                       <span className="sti-name">
                         {name}
@@ -265,7 +266,7 @@ function AddDialog({ open, onOpenChange, onPick }: { open: boolean; onOpenChange
               {shown.map((u) => (
                 <li key={u.username}>
                   <button type="button" className="sti-pick" onClick={() => onPick(u.username, u.role)}>
-                    <PersonAvatar name={u.display_name || u.username} src={u.avatar_url} size="xs" decorative />
+                    <PersonAvatar name={u.display_name || u.username} src={personPicture(u)} size="xs" decorative />
                     <span className="sti-name">{u.display_name || u.username}</span>
                     <span className="sti-meta">
                       @{u.username} · {ROLE_WORD[u.role] ?? u.role}

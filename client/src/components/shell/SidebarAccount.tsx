@@ -7,6 +7,7 @@
   Ported from components/layout/UserMenu.tsx; "Avatar studio" and
   "Achievements" are gone (D22; Achievements is a tab of Progress).
 */
+import { personPicture } from '@/lib/avatar'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
 import { useSite } from '@/context/SiteContext'
@@ -49,7 +50,7 @@ export function SidebarAccount({ rail }: { rail: boolean }) {
   const timer = useFocus()
   if (!user) return null
   const name = displayName(user)
-  const photo = typeof user.avatar_url === 'string' ? user.avatar_url : null
+  const photo = personPicture(user)
   const os = inDesktopApp() ? null : detectDesktopOs()
 
   const trigger = (
