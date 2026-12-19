@@ -76,3 +76,18 @@
 :root[data-ui='ink'] .gdi-sq[data-state='wrong']::after { content: ''; position: absolute; inset-inline: 2px; inset-block-end: 2px; block-size: 2px; background-color: var(--err); }
 :root[data-ui='ink'] .gdi-share { justify-self: start; background: none; cursor: pointer; }
 :root[data-ui='ink'] .gdi-next { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Today's list and the side panels sit on cards, like the rest of the site (the sweep, 2026-12-19). */
+:root[data-ui='ink'] .ghi-rows { padding: var(--s1) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .ghi-rows > li:last-child { box-shadow: none; }
+:root[data-ui='ink'] .ghi-row-label { font-weight: var(--w-label); }
+:root[data-ui='ink'] .ghi-rail { gap: var(--s3); }
+:root[data-ui='ink'] .ghi-rail > section,
+:root[data-ui='ink'] .ghi-rail > section:first-child { gap: var(--s2); padding: var(--s4) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .ghi-rail-line { font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .ghi-day { inline-size: 14px; block-size: 14px; border-radius: 4px; }
+:root[data-ui='ink'] .ghi-daily { border-radius: var(--r-md); }
+/* The day's question, maths and all, clipped to about five lines; pictures wait for the full question. */
+:root[data-ui='ink'] .ghi-daily-md { max-block-size: 9.5em; overflow: hidden; }
+:root[data-ui='ink'] .ghi-daily-md :is(img, figure) { display: none; }
+:root[data-ui='ink'] .ghi-daily-md p { margin-block: 0 var(--s2); }

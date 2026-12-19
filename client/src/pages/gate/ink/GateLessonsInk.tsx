@@ -49,7 +49,7 @@ export default function GateLessonsInk() {
     const unit = r.s.written ? `${r.finished} / ${r.total}` : `${r.finished} / ${r.total} lessons`
     return (
       <li className="lsr">
-        <SubjectArt id={r.s.id} size={44} className="lsr-art" />
+        <SubjectArt id={r.s.id} hue="amber" size={44} className="lsr-art" />
         <div className="lsr-text">
           <Link to={subjectPage(r.s.id)} className="lsr-name">
             {r.s.name}

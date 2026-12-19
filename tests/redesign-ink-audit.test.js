@@ -46,9 +46,12 @@ test('GATE past questions by subject fit a phone', () => {
   assert.match(css, /\.pqr-acts \{ grid-column: 2; \}/)
 })
 
-test('GATE home previews the question of the day as plain words', () => {
+test('GATE home previews the question of the day as it really reads, never as raw markup', () => {
+  // A plain-text preview turned matrices into "bmatrix2&0&…" (found 2026-12-19); the preview now renders
+  // the question with the same Markdown + KaTeX as the question page, clipped to a few lines.
   const s = read('pages/gate/ink/GateHomeInk.tsx')
-  assert.match(s, /snippet\(q\.text, 180\)/)
+  assert.match(s, /<div className="ghi-daily-stem ghi-daily-md">\s*<Markdown md=\{q\.text\} \/>/)
+  assert.match(read('pages/gate/ink/gate-home-ink.css'), /\.ghi-daily-md \{ max-block-size: 9\.5em; overflow: hidden; \}/)
 })
 
 test('pages that have nothing to act on hide the action', () => {

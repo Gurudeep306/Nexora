@@ -47,3 +47,4 @@
   :root[data-ui='ink'] .pqr-art { inline-size: 32px; block-size: 32px; }
   :root[data-ui='ink'] .pqr-acts { grid-column: 2; }
 }
+:root[data-ui='ink'] .pqr-text { grid-template-columns: minmax(0, 1fr); }

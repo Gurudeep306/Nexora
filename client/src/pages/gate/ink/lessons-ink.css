@@ -52,3 +52,6 @@
   :root[data-ui='ink'] .lsr-art { inline-size: 36px; block-size: 36px; }
   :root[data-ui='ink'] .lsr-pyq { grid-column: 2; justify-items: start; }
 }
+/* The text column never grows past its row (a long next lesson is cut with an ellipsis instead). */
+:root[data-ui='ink'] .lsr-text { grid-template-columns: minmax(0, 1fr); }
+:root[data-ui='ink'] .lsr-next { min-inline-size: 0; max-inline-size: 100%; }

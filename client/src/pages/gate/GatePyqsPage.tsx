@@ -395,7 +395,7 @@ function InkSubjects() {
         const tried = st?.attempted ?? 0
         return (
           <li key={s.id} className="pqr">
-            <SubjectArt id={s.id} size={40} className="pqr-art" />
+            <SubjectArt id={s.id} hue="amber" size={40} className="pqr-art" />
             <div className="pqr-text">
               <Link to={practiceLink({ exam, subject: s.id })} className="pqr-name">
                 {s.name}
