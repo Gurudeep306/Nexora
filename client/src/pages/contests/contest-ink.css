@@ -1,0 +1,81 @@
+/* One hosted contest (ContestInk.tsx; lane P-B, docs/redesign/polish/research/contests.md).
+   Solid cards, the Practice area colour, state colours only with their words. */
+:root[data-ui='ink'] .hci-card { padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); min-inline-size: 0; }
+:root[data-ui='ink'] .hci-h { margin: 0 0 var(--s3); color: var(--text); font: var(--w-h) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .hci-quiet { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hci-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hci-error { margin: 0 0 var(--s3); color: var(--err); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hci-note { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-sm); background-color: var(--area-tint); color: var(--area-text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hci-actions { display: inline-flex; flex-wrap: wrap; gap: var(--s2); }
+:root[data-ui='ink'] .hci-section { margin-block-start: var(--s7); }
+:root[data-ui='ink'] .hci-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .hci-desc { margin-block: 0 var(--s3); }
+
+/* The facts line under the title. */
+:root[data-ui='ink'] .hci-facts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+:root[data-ui='ink'] .hci-pill { display: inline-flex; align-items: center; block-size: 22px; padding-inline: var(--s2); border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); }
+:root[data-ui='ink'] .hci-pill[data-phase='live'] { background-color: var(--area-tint); color: var(--area-text); }
+
+/* Join */
+:root[data-ui='ink'] .hci-join { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .hci-join-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s3); }
+:root[data-ui='ink'] .hci-field { display: grid; gap: var(--s1); flex: 1 1 220px; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* The clock and the three numbers. */
+:root[data-ui='ink'] .hci-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+@media (min-width: 1024px) { :root[data-ui='ink'] .hci-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5); } }
+:root[data-ui='ink'] .hci-clock { display: grid; align-content: center; gap: var(--s2); }
+:root[data-ui='ink'] .hci-clock-label { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hci-clock-time { margin: 0; color: var(--text); font: var(--w-title) 2.75rem / 1 var(--font-ui); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+:root[data-ui='ink'] .hci-clock-word { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hci-clock-bar { display: block; block-size: 6px; margin-block-start: var(--s2); border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
+:root[data-ui='ink'] .hci-clock-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--area-solid); }
+:root[data-ui='ink'] .hci-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+@media (max-width: 639.98px) {
+  /* Phones: the three numbers stay one row, compact (no tiles, smaller type). */
+  :root[data-ui='ink'] .hci-stats { gap: var(--s2); }
+  :root[data-ui='ink'] .hci-stats .pm-card { padding: var(--s3); }
+  :root[data-ui='ink'] .hci-stats .pm-tile { display: none; }
+  :root[data-ui='ink'] .hci-stats .pm-stat-value { font-size: var(--t-h3); }
+  :root[data-ui='ink'] .hci-stats .pm-stat-note { white-space: normal; }
+  :root[data-ui='ink'] .hci-clock-time { font-size: 2.25rem; }
+}
+
+/* Problems as cards: the letter tile, the title, marks and difficulty, your state, the button. */
+:root[data-ui='ink'] .hci-items { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .hci-item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--s4);
+  padding: var(--s4) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink'] .hci-letter { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: var(--r-sm); background-color: var(--area-tint); color: var(--area-text); font: var(--w-title) var(--t-h4) / 1 var(--font-ui); }
+:root[data-ui='ink'] .hci-item[data-tone='ok'] .hci-letter { background-color: color-mix(in oklab, var(--ok) 18%, var(--surface-1)); color: var(--ok); }
+:root[data-ui='ink'] .hci-item-text { display: grid; gap: 2px; min-inline-size: 0; }
+:root[data-ui='ink'] .hci-item-title { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-decoration: none; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .hci-item-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .hci-item-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s3); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hci-state { font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); white-space: nowrap; }
+:root[data-ui='ink'] .hci-state[data-tone='ok'] { color: var(--ok); }
+:root[data-ui='ink'] .hci-state[data-tone='err'] { color: var(--err); }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .hci-item { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4); }
+  :root[data-ui='ink'] .hci-state { grid-column: 2; grid-row: 2; }
+}
+:root[data-ui='ink'] .hci-paper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .hci-paper-title { margin: 0 0 var(--s1); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+
+/* Standings: the top eight and yours; the first three get their place in colour. */
+:root[data-ui='ink'] .hci-table-wrap { padding: 0; overflow-x: auto; }
+:root[data-ui='ink'] .hci-table { inline-size: 100%; border-collapse: collapse; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hci-table :is(th, td) { padding: var(--s3) var(--s4); text-align: start; color: var(--text); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .hci-table thead th { color: var(--text-2); font-weight: var(--w-label); }
+:root[data-ui='ink'] .hci-table tbody th { font-weight: var(--w-ui); }
+:root[data-ui='ink'] .hci-table tr:last-child :is(th, td) { box-shadow: none; }
+:root[data-ui='ink'] .hci-table .num { text-align: end; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .hci-table tr[data-me] :is(th, td) { background-color: var(--area-tint); }
+:root[data-ui='ink'] .hci-rank { display: inline-grid; place-items: center; min-inline-size: 28px; block-size: 28px; border-radius: var(--r-full); }
+:root[data-ui='ink'] .hci-table tr[data-podium='1'] .hci-rank { background-color: color-mix(in oklab, var(--warn) 22%, var(--surface-1)); color: var(--warn); font-weight: var(--w-title); }
+:root[data-ui='ink'] .hci-table tr[data-podium='2'] .hci-rank { background-color: var(--surface-2); font-weight: var(--w-title); }
+:root[data-ui='ink'] .hci-table tr[data-podium='3'] .hci-rank { background-color: color-mix(in oklab, var(--err) 14%, var(--surface-1)); color: var(--err); font-weight: var(--w-title); }
+:root[data-ui='ink'] .hci-person { color: inherit; text-decoration: none; }
+:root[data-ui='ink'] .hci-person:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 479.98px) { :root[data-ui='ink'] .hci-wide { display: none; } }

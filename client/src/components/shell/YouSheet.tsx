@@ -5,6 +5,7 @@
   disturb, Admin for staff, and Sign out last. A Base UI Drawer from the
   bottom (D35), opened by the avatar in the top bar or ?sheet=you.
 */
+import { personPicture } from '@/lib/avatar'
 import type { RefObject } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/sc/drawer'
@@ -12,6 +13,7 @@ import { PersonAvatar } from '@/components/sc/avatar'
 import { Segmented } from '@/components/sc/segmented'
 import { SwitchField } from '@/components/sc/switch'
 import { Icon } from '@/components/icon/Icon'
+import { areaHue } from '@/components/ink/areas'
 import { ChevronRight } from '@/components/icon/lucide'
 import { tierFor } from '@/components/ui/RankGlyph'
 import { useAuth } from '@/context/AuthContext'
@@ -25,8 +27,12 @@ import { SidebarShortcuts } from './SidebarShortcuts'
 function Row({ to, label, icon, onGo }: { to: string; label: string; icon?: LineIconName; onGo: () => void }) {
   return (
     <li>
-      <Link to={to} className="you-row" onClick={onGo}>
-        {icon && <Icon line={icon} size={20} />}
+      <Link to={to} className="you-row" onClick={onGo} data-area={areaHue(to.split('?')[0])}>
+        {icon && (
+          <span className="pm-tile" data-size="sm" aria-hidden="true">
+            <Icon line={icon} size={16} />
+          </span>
+        )}
         <span className="you-row-label">{label}</span>
         <Icon icon={ChevronRight} size={16} className="you-row-chevron" />
       </Link>
@@ -50,7 +56,7 @@ export function YouSheet({ open, onOpenChange, returnFocus }: { open: boolean; o
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="you-sheet" finalFocus={returnFocus}>
         <div className="you-head">
-          <PersonAvatar name={name} src={typeof user.avatar_url === 'string' ? user.avatar_url : null} id={user.id ?? user.username} size="lg" decorative />
+          <PersonAvatar name={name} src={personPicture(user)} id={user.id ?? user.username} size="lg" decorative />
           <div className="you-head-text">
             <DrawerTitle className="you-name">{name}</DrawerTitle>
             {account.showLevel && <span className="you-level">Level {level} · {tierFor(level).name}</span>}

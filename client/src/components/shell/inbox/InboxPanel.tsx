@@ -10,6 +10,7 @@ import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DropdownMenuCheckboxItem, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator } from '@/components/sc/dropdown-menu'
 import { Skeleton } from '@/components/sc/skeleton'
+import { Empty } from '@/components/page/Empty'
 import { Icon } from '@/components/icon/Icon'
 import { useAuth } from '@/context/AuthContext'
 import { api } from '@/lib/api'
@@ -184,9 +185,12 @@ export function useInboxBody({
             ))}
           </div>
         ) : inbox.groups.length === 0 ? (
-          <p className="ib-empty">
-            {filter === 'snoozed' ? 'Nothing snoozed.' : filter === 'cleared' ? 'Nothing done in the last 30 days.' : tab === 'priority' ? "You're all caught up." : 'Replies, mentions and invites will show here.'}
-          </p>
+          <Empty
+            inPanel
+            kind={tab === 'priority' && filter === 'none' ? 'cleared' : 'first-use'}
+            title={filter === 'snoozed' ? 'Nothing snoozed.' : filter === 'cleared' ? 'Nothing done in the last 30 days.' : tab === 'priority' ? "You're all caught up." : 'Nothing here yet.'}
+            description={filter !== 'none' ? undefined : tab === 'priority' ? 'Replies, mentions and invites that need you will show here.' : 'Replies, mentions and invites will show here.'}
+          />
         ) : (
           <InboxList groups={inbox.groups} view={view} dense={dense} onNavigate={onNavigate} selection={selection} onTriage={(rows, action, until) => inbox.triage(rows, action, { until })} />
         )}

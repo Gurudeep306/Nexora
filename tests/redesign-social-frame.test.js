@@ -37,6 +37,8 @@ test('?tab=notifications goes to /inbox, keeping the rest of the address', () =>
   const page = fs.readFileSync(src('pages/social/SocialPageInk.tsx'), 'utf8')
   assert.match(page, /if \(requested === 'notifications'\)/)
   assert.match(page, /<Navigate to=\{`\/inbox\$\{q \? `\?\$\{q\}` : ''\}\$\{hash\}`\} replace \/>/)
-  // The old look is untouched: SocialPage only hands over under the switch.
-  assert.match(fs.readFileSync(src('pages/SocialPage.tsx'), 'utf8'), /if \(useInk\(\)\)/)
+  // One look since lane P-B removed the old side: SocialPage only loads the Ink page.
+  const route = fs.readFileSync(src('pages/SocialPage.tsx'), 'utf8')
+  assert.match(route, /lazy\(\(\) => import\('@\/pages\/social\/SocialPageInk'\)\)/)
+  assert.doesNotMatch(route, /useInk|FeedTab|FriendsTab/)
 })

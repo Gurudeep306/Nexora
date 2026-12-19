@@ -17,6 +17,7 @@ import { Button } from '@/components/sc/button'
 import { DataTable, dataColumns } from '@/components/sc/data-table'
 import { DropdownMenuItem } from '@/components/sc/dropdown-menu'
 import { EmptyState } from '@/components/sc/empty-state'
+import { Illustrated } from '@/components/page/Illustrated'
 import { CountLine } from '@/components/ink/CountLine'
 import { useViewport } from '@/components/shell/useViewport'
 import { useAuth } from '@/context/AuthContext'
@@ -185,7 +186,7 @@ export default function WorkshopInk() {
     ) : hosted.loading && !hosted.data ? (
       <ul className="iws-list" aria-busy="true" aria-label="Loading your contests"><li className="iws-skel" /><li className="iws-skel" /></ul>
     ) : !hosting.length ? (
-      <EmptyState align="start" glyphSize={20} title="No contests yet" description="Use your problems in a contest for friends or a class." action={<Button variant="secondary" render={<Link to="/contests/new" />}>New contest</Button>} />
+      <Illustrated scene="people" title="Host your first contest" text="Use your problems, judge problems and GATE questions in a contest for friends or a class, with a live scoreboard." steps={[{ label: 'New contest', to: '/contests/new' }]} />
     ) : (
       <ul className="iws-list">
         {hosting.map((c) => (
@@ -203,7 +204,15 @@ export default function WorkshopInk() {
     body = !me ? (
       <EmptyState align="start" glyphSize={20} title="Sign in to write problems" description="Write a problem with a statement, samples and hidden tests, then use it in your contests." action={<Button variant="secondary" render={<Link to="/auth?next=/workshop" />}>Sign in</Button>} />
     ) : !problems.loading && !problems.error && !yours.length ? (
-      <EmptyState align="start" glyphSize={20} title="Write a problem with a statement, samples and hidden tests" description="It checks itself as you write, and you can use it in your contests." />
+      <Illustrated
+        scene="code"
+        title="Write your first problem"
+        text="A statement, samples and hidden tests. It checks itself as you write (statement, samples, tests, limits, editorial), and you can use it in your contests."
+        steps={[
+          { label: 'New problem', to: '/workshop/new' },
+          { label: "See everyone's problems", to: '/workshop?tab=everyone' },
+        ]}
+      />
     ) : (
       <DataTable
         id="workshop-yours"

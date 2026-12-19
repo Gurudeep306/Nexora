@@ -39,14 +39,19 @@ test('the phone top bar names the place only when it fits whole', () => {
 })
 
 test('GATE past questions by subject fit a phone', () => {
+  // One row per subject since the sweep (2026-12-19): the text column can shrink, and on a phone the
+  // actions drop under the name instead of squeezing it.
   const css = read('pages/gate/ink/pyqs-ink.css')
-  assert.match(css, /\.pqi-table td:first-child \{ white-space: normal; \}/)
-  assert.match(css, /:nth-child\(3\), :nth-child\(4\)\) \{ display: none; \}/)
+  assert.match(css, /\.pqr \{ display: grid; grid-template-columns: 40px minmax\(0, 1fr\) auto;/)
+  assert.match(css, /\.pqr-acts \{ grid-column: 2; \}/)
 })
 
-test('GATE home previews the question of the day as plain words', () => {
+test('GATE home previews the question of the day as it really reads, never as raw markup', () => {
+  // A plain-text preview turned matrices into "bmatrix2&0&…" (found 2026-12-19); the preview now renders
+  // the question with the same Markdown + KaTeX as the question page, clipped to a few lines.
   const s = read('pages/gate/ink/GateHomeInk.tsx')
-  assert.match(s, /snippet\(q\.text, 180\)/)
+  assert.match(s, /<div className="ghi-daily-stem ghi-daily-md">\s*<Markdown md=\{q\.text\} \/>/)
+  assert.match(read('pages/gate/ink/gate-home-ink.css'), /\.ghi-daily-md \{ max-block-size: 9\.5em; overflow: hidden; \}/)
 })
 
 test('pages that have nothing to act on hide the action', () => {
@@ -65,8 +70,9 @@ test('Staff access has one "Add staff member" and a quiet Access header', () => 
   assert.doesNotMatch(css, /\.sti-c-access \{[^}]*!important/)
 })
 
-test('GATE Lessons counts skills as done of total', () => {
-  assert.match(read('pages/gate/ink/GateLessonsInk.tsx'), /`\$\{r\.finished\} \/ \$\{r\.total\} skills`/)
+// One ladder (owner, 2026-12-18): what was counted as skills is counted as lessons.
+test('GATE Lessons counts lessons as done of total', () => {
+  assert.match(read('pages/gate/ink/GateLessonsInk.tsx'), /`\$\{r\.finished\} \/ \$\{r\.total\} lessons`/)
 })
 
 test('Settings never reopens Danger zone by itself', () => {

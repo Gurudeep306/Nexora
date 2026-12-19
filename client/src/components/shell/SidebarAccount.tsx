@@ -1,12 +1,13 @@
 /*
   The account row and its menu (docs/redesign/02-shell.md §3): the person's
-  monogram or photo, name, and "Level 4 · Byte" (hidden when "Show XP and
-  levels" is off, D26). The menu opens upward: Profile, Settings,
+  monogram or photo, name and @username (the level moved to the study card
+  above, SidebarToday). The menu opens upward: Profile, Settings,
   Appearance (Light / Dark, D39), Keyboard shortcuts, Do not disturb, Get the
   app (computers only, never inside the app), staff items, then Sign out.
   Ported from components/layout/UserMenu.tsx; "Avatar studio" and
   "Achievements" are gone (D22; Achievements is a tab of Progress).
 */
+import { personPicture } from '@/lib/avatar'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
 import { useSite } from '@/context/SiteContext'
@@ -31,7 +32,6 @@ import { PersonAvatar } from '@/components/sc/avatar'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/sc/tooltip'
 import { Icon } from '@/components/icon/Icon'
 import { ChevronsUpDown } from '@/components/icon/lucide'
-import { tierFor } from '@/components/ui/RankGlyph'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
 import { DESKTOP_DOWNLOADS, detectDesktopOs, inDesktopApp } from '@/lib/desktopApp'
 import { PLANS, focus, useFocus } from '@/lib/focusTimer'
@@ -50,9 +50,7 @@ export function SidebarAccount({ rail }: { rail: boolean }) {
   const timer = useFocus()
   if (!user) return null
   const name = displayName(user)
-  const level = Number(user.level) || 1
-  const levelLine = account.showLevel ? `Level ${level} · ${tierFor(level).name}` : null
-  const photo = typeof user.avatar_url === 'string' ? user.avatar_url : null
+  const photo = personPicture(user)
   const os = inDesktopApp() ? null : detectDesktopOs()
 
   const trigger = (
@@ -64,7 +62,7 @@ export function SidebarAccount({ rail }: { rail: boolean }) {
         <>
           <span className="sb-account-text">
             <span className="sb-account-name">{name}</span>
-            <span className="sb-account-line">{account.dnd ? 'Do not disturb' : levelLine}</span>
+            <span className="sb-account-line">{account.dnd ? 'Do not disturb' : `@${user.username}`}</span>
           </span>
           <Icon icon={ChevronsUpDown} size={16} className="sb-account-chevron" />
         </>

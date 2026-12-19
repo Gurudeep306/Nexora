@@ -17,6 +17,7 @@
   A fair daily share per student; repeated sentences come from a small cache.
   Nothing a student says is sent here; only the site's own answer text.
 */
+const { limitKey } = require("../rate-paths");
 const crypto = require("crypto");
 const express = require("express");
 const { get, run } = require("../db");
@@ -331,7 +332,7 @@ function createTtsRouter({ requireAuthenticatedUser, isTrustedOrigin, loadSttCon
   const router = express.Router();
   const trusted = (req, res, next) => (isTrustedOrigin && !isTrustedOrigin(req) ? res.status(403).json({ ok: false, error: "Untrusted origin" }) : next());
   // A long answer is a few sentences; 90 a minute is generous for one student.
-  const limiter = rateLimit({ windowMs: 60e3, max: 90, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => req.sessionUser?.username || req.ip });
+  const limiter = rateLimit({ windowMs: 60e3, max: 90, standardHeaders: true, legacyHeaders: false, keyGenerator: limitKey });
   router.get("/api/voice/tts/status", requireAuthenticatedUser, async (_req, res) => {
     res.json({ ok: true, ...(await statusView(loadSttConfig)) });
   });

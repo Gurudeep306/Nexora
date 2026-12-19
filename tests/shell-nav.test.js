@@ -148,6 +148,8 @@ test('crumbs: examples, page crumbs, and titles', async () => {
   assert.deepEqual(crumbs('/gate/tests/abc'), [{ label: 'GATE', to: '/gate' }, { label: 'Tests', to: '/gate/tests' }, { label: 'ABC' }]);
   assert.deepEqual(labels(crumbs('/courses/os/process-states')), ['Courses', 'OS', 'Process states']);
   assert.deepEqual(labels(crumbs('/courses/dsa/graphs/bfs')), ['Courses', 'DSA', 'Graphs', 'BFS']);
+  assert.deepEqual(labels(crumbs('/admin/sitemap')), ['Admin', 'Site map'], 'an Admin section has its name, not "Page not found"');
+  assert.deepEqual(crumbs('/admin/users/ada'), [{ label: 'Admin', to: '/admin' }, { label: 'Users', to: '/admin/users' }, { label: 'ada' }]);
   assert.deepEqual(labels(crumbs('/courses', '?view=ranks')), ['Progress', 'Ranks']);
   assert.deepEqual(labels(crumbs('/social', '?tab=messages')), ['Community', 'Messages']);
   assert.deepEqual(labels(crumbs('/social', '?tab=feed')), ['Community', 'Feed']);
@@ -155,7 +157,7 @@ test('crumbs: examples, page crumbs, and titles', async () => {
   assert.deepEqual(labels(crumbs('/theme')), ['Settings', 'Appearance']);
   assert.deepEqual(labels(crumbs('/milestones')), ['Progress', 'Milestones']);
   assert.deepEqual(labels(crumbs('/nowhere')), ['Page not found']);
-  assert.deepEqual(labels(crumbs('/engineering/labs')), ['Courses', 'Engineering', 'Labs']);
+  assert.deepEqual(labels(crumbs('/engineering/labs')), ['Courses', 'How Software Works', 'Labs']);
   assert.deepEqual(labels(crumbs('/achievements')), ['Progress', 'Milestones']);
   // A page names itself.
   assert.deepEqual(labels(mergeCrumbs(crumbs('/courses/os'), [{ label: 'Operating systems' }])), ['Courses', 'Operating systems']);

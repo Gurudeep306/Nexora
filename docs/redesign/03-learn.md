@@ -635,6 +635,7 @@ Index   Map   Ranks   Tutorials   Guided paths                   ← underline t
   ```
   Subject title: Newsreader 500 `--t-h4` (D7 allows lesson/course titles in the book face). Number `tnum` `--text-3`. A chevron button at the row's end expands chapters inline (`ChapterFold` list of chapter rows with "4 / 9"), Joy of React's "Show all lessons" idea (https://courses.joshwcomeau.com/joy-of-react).
 - **Parts**: `IndexRow` (`variant="book"`), `ChapterFold`, `HoverPreview` on subject titles (chapters list + "Open"), `SegmentedControl` filter row: `All · In progress · Not started · Finished` (Base UI `ToggleGroup`, `components/sc/toggle-group.tsx`).
+- **Premium polish (lane P-A, 2026-12-18; research `polish/research/courses-index.md`)**: subjects are now solid cards in 1/2/3 columns (640/1180px): number, a small progress ring (`learn-kit/ProgressRing`), the title in the book face as one stretched link, the chapters line, size and "Next: …"; "Chapters" folds the chapter list inside the card. Continue (at most 3) and Paths are cards too, Paths with a thin bar. The old look (`ClassicCourses`, `TutorialsPanel`, `PathsPanel`, `PathJourney`, `RanksPanel`, `WebLeaderboard`, `TitleTrack`, the `.cl-*` rules, and the classic AI-courses and languages pages) is deleted.
 - **Features**:
   - Filter in URL (`?status=going`), remembered per device (`nx.courses.status`).
   - Paths rows link to the path page (C5); GATE rows link to `/gate/lessons?exam=CSE|DA`.

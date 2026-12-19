@@ -336,11 +336,24 @@ test('profiles: the picture is saved with Edit profile', async () => {
 });
 
 test('profiles: the drawn covers, and the old names still work', async () => {
-  for (const cover of ['dusk', 'sakura', 'warli', 'himalaya', 'reef', 'aurora', 'life', 'waves', 'topography', 'nebula', 'plain']) {
+  // A profile that never chose a cover gets "auto" (an Ideas cover drawn from the name).
+  assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.cover, 'auto');
+  for (const cover of ['auto', 'none', 'network', 'branches', 'sorting', 'signal', 'paths', 'orbits', 'bits', 'night', 'dusk', 'sakura', 'warli', 'himalaya', 'reef', 'aurora', 'life', 'waves', 'topography', 'nebula', 'plain']) {
     ok(await call('PUT', '/api/profiles/me', c[FAY], { cover }), cover);
     assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.cover, cover);
   }
   assert.equal((await call('PUT', '/api/profiles/me', c[FAY], { cover: 'not-a-cover' })).status, 400);
+});
+
+test('profiles: the animated picture frame', async () => {
+  assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.frame, 'comet', 'comet until one is chosen');
+  for (const frame of ['orbit', 'pulse', 'code', 'ring', 'comet', 'halo']) {
+    ok(await call('PUT', '/api/profiles/me', c[FAY], { frame }), frame);
+    assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.frame, frame);
+  }
+  ok(await call('PUT', '/api/profiles/me', c[FAY], { bio: 'kept' }));
+  assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.frame, 'halo', 'other edits keep it');
+  assert.equal((await call('PUT', '/api/profiles/me', c[FAY], { frame: 'sparkles' })).status, 400);
 });
 
 test('profiles: editing, validation, pins and the showcase', async () => {

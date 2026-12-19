@@ -99,7 +99,7 @@ export function chipsFor(s: PageSummary): string[] {
     case 'problems':
       return ['Recommend a problem for me', 'Find me an easy DP problem', 'What do these filters mean?']
     case 'nexus':
-      return ['What should I learn next?', 'Explain this zone', 'Which problems train this skill?']
+      return ['What should I learn next?', 'Explain this zone', 'Which problems train this?']
     case 'analytics':
     case 'profile':
       return ['How am I doing this week?', 'What are my weak topics?', 'Plan my next week']

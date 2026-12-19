@@ -2,7 +2,8 @@
   Admin → Dashboard under Nexora Ink (docs/redesign/06 F2). Answers "Is
   NexoraGuru healthy and growing, and does anything need me?":
 
-    1. Needs you   one line of links, or "Nothing needs you."
+    1. Needs you   the status board: reports, server errors, signed in now,
+                   joined this week; each card opens its section
     2. Quick       find a member, and the four jobs people come here for
     3. KPI cards   members · active today · code judged · GATE answers, each
                    with its 30-day sparkline and the change on the week before
@@ -21,7 +22,9 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import NumberFlow from '@number-flow/react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { Activity, Flag, Megaphone, Search } from '@/components/icon/lucide'
+import { Activity, AlertTriangle, CheckCircle2, ChevronRight, Code2, Flag, GraduationCap, Megaphone, Search, Settings, UserPlus, Users, Wifi, Zap, type LucideIcon } from '@/components/icon/lucide'
+import { AreaTile, Sparkline } from '@/components/ink/premium'
+import type { AreaHue } from '@/components/ink/areas'
 import { Icon } from '@/components/icon/Icon'
 import { adminPath } from '../addresses'
 import { Avatar } from '@/components/ui'
@@ -46,23 +49,46 @@ function Retry({ what, onRetry }: { what: string; onRetry: () => void }) {
   )
 }
 
-function NeedsYou({ t, onGo }: { t: Overview['totals']; onGo: (id: string) => void }) {
-  const items: { label: string; to: string }[] = []
-  if (t.open_reports > 0) items.push({ label: `${formatNumber(t.open_reports)} ${t.open_reports === 1 ? 'report' : 'reports'} waiting`, to: 'moderation' })
-  if (t.errors24h > 0) items.push({ label: `${formatNumber(t.errors24h)} server ${t.errors24h === 1 ? 'error' : 'errors'} today`, to: 'system' })
-  if (!items.length) return <p className="adi-needs adi-needs--calm">Nothing needs you.</p>
+/** The status board: four things an admin checks first, each a card that opens its section (06 F2 "Needs you"). */
+function Pulse({ data, onGo, can }: { data: Overview; onGo: (id: string) => void; can: (id: string) => boolean }) {
+  const t = data.totals
+  const online = data.online?.length ?? t.online
+  type Card = { id: string; label: string; n: number | null; icon: LucideIcon; area: AreaHue; to: string; state: 'ok' | 'warn' | 'info'; line: string }
+  const all: Card[] = [
+    { id: 'reports', label: 'Reports waiting', n: t.open_reports, icon: Flag, area: 'community', to: 'moderation', state: t.open_reports > 0 ? 'warn' : 'ok', line: t.open_reports > 0 ? 'Review them in Moderation' : 'All clear' },
+    { id: 'errors', label: 'Server errors today', n: t.errors24h, icon: AlertTriangle, area: 'progress', to: 'system', state: t.errors24h > 0 ? 'warn' : 'ok', line: t.errors24h > 0 ? 'See them in Server health' : 'All clear' },
+    { id: 'online', label: 'Signed in now', n: online ?? null, icon: Wifi, area: 'practice', to: 'users', state: 'info', line: `${formatNumber(t.wau)} active this week` },
+    { id: 'joined', label: 'Joined this week', n: t.signups7, icon: UserPlus, area: 'learn', to: 'users', state: 'info', line: `${formatNumber(t.users)} ${t.users === 1 ? "member" : "members"} in all` },
+  ]
+  const cards = all.filter((c) => can(c.to))
+  const needs = cards.filter((c) => c.state === 'warn').length
   return (
-    <p className="adi-needs">
-      <span className="adi-needs-dot" aria-hidden="true" />
-      {items.map((it, i) => (
-        <span key={it.to}>
-          {i > 0 && <span className="adi-sep"> · </span>}
-          <button type="button" className="adi-linkbtn" onClick={() => onGo(it.to)}>
-            {it.label}
-          </button>
+    <section className="adi-pulse" aria-labelledby="adi-pulse-h">
+      <h2 id="adi-pulse-h" className="adi-pulse-h">
+        <span className="adi-pulse-mark" data-state={needs ? 'warn' : 'ok'} aria-hidden="true">
+          <Icon icon={needs ? AlertTriangle : CheckCircle2} size={16} />
         </span>
-      ))}
-    </p>
+        {needs ? `${needs} ${needs === 1 ? 'thing needs' : 'things need'} you` : 'Nothing needs you'}
+      </h2>
+      <ul className="adi-pulse-grid">
+        {cards.map((c) => (
+          <li key={c.id}>
+            <button type="button" className="adi-pulse-card" data-area={c.area} data-state={c.state} onClick={() => onGo(c.to)}>
+              <span className="adi-pulse-top">
+                <AreaTile icon={c.icon} area={c.area} size="sm" />
+                <span className="adi-pulse-label">{c.label}</span>
+                <Icon icon={ChevronRight} size={16} className="adi-pulse-go" />
+              </span>
+              <span className="adi-pulse-n tnum">{c.n == null ? '—' : formatNumber(c.n)}</span>
+              <span className="adi-pulse-line" data-state={c.state}>
+                {c.state !== 'info' && <span className="adi-pulse-dot" aria-hidden="true" />}
+                {c.line}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -75,6 +101,8 @@ interface Metric {
   series: number[]
   /** What one point of the chart is. */
   unit: string
+  icon: LucideIcon
+  area: AreaHue
 }
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + (b || 0), 0)
@@ -92,24 +120,11 @@ function weekChange(series: number[], mean = false): { text: string; trend: 'up'
 function metricsOf(data: Overview): Metric[] {
   const t = data.totals
   return [
-    { id: 'members', label: 'Members', value: t.users, foot: `${formatNumber(t.signups7)} joined this week`, series: data.series.signups, unit: 'Sign-ups' },
-    { id: 'active', label: 'Active today', value: t.dau, foot: `${formatNumber(t.wau)} this week`, series: data.series.dau, unit: 'Active members' },
-    { id: 'judged', label: 'Code judged', value: sum(data.series.submissions), foot: 'last 30 days', series: data.series.submissions, unit: 'Runs judged' },
-    { id: 'gate', label: 'GATE answers', value: sum(data.series.gate), foot: 'last 30 days', series: data.series.gate, unit: 'GATE answers' },
+    { id: 'members', label: 'Members', value: t.users, foot: `${formatNumber(t.signups7)} joined this week`, series: data.series.signups, unit: 'Sign-ups', icon: Users, area: 'community' },
+    { id: 'active', label: 'Active today', value: t.dau, foot: `${formatNumber(t.wau)} this week`, series: data.series.dau, unit: 'Active members', icon: Zap, area: 'practice' },
+    { id: 'judged', label: 'Code judged', value: sum(data.series.submissions), foot: 'last 30 days', series: data.series.submissions, unit: 'Runs judged', icon: Code2, area: 'engineering' },
+    { id: 'gate', label: 'GATE answers', value: sum(data.series.gate), foot: 'last 30 days', series: data.series.gate, unit: 'GATE answers', icon: GraduationCap, area: 'gate' },
   ]
-}
-
-function Spark({ series }: { series: number[] }) {
-  const data = series.map((v, i) => ({ i, v }))
-  return (
-    <div className="adi-spark" aria-hidden="true" inert>
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 2, right: 0, bottom: 0, left: 0 }} accessibilityLayer={false}>
-          <Area type="monotone" dataKey="v" stroke="var(--link)" strokeWidth={1.5} fill="var(--link)" fillOpacity={0.1} isAnimationActive={false} />
-        </AreaChart>
-      </ResponsiveContainer>
-    </div>
-  )
 }
 
 function Cards({ metrics, pick, onPick }: { metrics: Metric[]; pick: MetricId; onPick: (m: MetricId) => void }) {
@@ -118,14 +133,19 @@ function Cards({ metrics, pick, onPick }: { metrics: Metric[]; pick: MetricId; o
       {metrics.map((m) => {
         const ch = weekChange(m.series, m.id === 'active')
         return (
-          <button key={m.id} type="button" className="adi-card" aria-pressed={pick === m.id} onClick={() => onPick(m.id)}>
-            <span className="adi-card-label">{m.label}</span>
+          <button key={m.id} type="button" className="adi-card" data-area={m.area} aria-pressed={pick === m.id} onClick={() => onPick(m.id)}>
+            <span className="adi-card-top">
+              <AreaTile icon={m.icon} area={m.area} size="sm" />
+              <span className="adi-card-label">{m.label}</span>
+            </span>
             <NumberFlow value={m.value} className="adi-card-n" />
             <span className="adi-card-trend" data-trend={ch.trend}>
               {ch.text}
             </span>
-            <span className="adi-card-foot">{m.foot}</span>
-            <Spark series={m.series} />
+            <span className="adi-card-bottom">
+              <span className="adi-card-foot">{m.foot}</span>
+              <Sparkline values={m.series} width={80} height={28} />
+            </span>
           </button>
         )
       })}
@@ -133,7 +153,7 @@ function Cards({ metrics, pick, onPick }: { metrics: Metric[]; pick: MetricId; o
   )
 }
 
-function Quick({ onGo, reports }: { onGo: (id: string) => void; reports: number }) {
+function Quick({ onGo, reports, can }: { onGo: (id: string) => void; reports: number; can: (id: string) => boolean }) {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
   const find = (e: FormEvent) => {
@@ -154,15 +174,26 @@ function Quick({ onGo, reports }: { onGo: (id: string) => void; reports: number 
         </button>
       </form>
       <div className="adi-actions">
-        <button type="button" className="adi-action" onClick={() => onGo('moderation')}>
-          <Icon icon={Flag} size={16} /> Review reports{reports > 0 ? ` (${formatNumber(reports)})` : ''}
-        </button>
-        <button type="button" className="adi-action" onClick={() => onGo('announcements')}>
-          <Icon icon={Megaphone} size={16} /> Post an announcement
-        </button>
-        <button type="button" className="adi-action" onClick={() => onGo('system')}>
-          <Icon icon={Activity} size={16} /> Server health
-        </button>
+        {can('moderation') && (
+          <button type="button" className="adi-action" data-area="community" onClick={() => onGo('moderation')}>
+            <span className="adi-action-tile" aria-hidden="true"><Icon icon={Flag} size={16} /></span> Review reports{reports > 0 ? ` (${formatNumber(reports)})` : ''}
+          </button>
+        )}
+        {can('announcements') && (
+          <button type="button" className="adi-action" data-area="learn" onClick={() => onGo('announcements')}>
+            <span className="adi-action-tile" aria-hidden="true"><Icon icon={Megaphone} size={16} /></span> Post an announcement
+          </button>
+        )}
+        {can('system') && (
+          <button type="button" className="adi-action" data-area="progress" onClick={() => onGo('system')}>
+            <span className="adi-action-tile" aria-hidden="true"><Icon icon={Activity} size={16} /></span> Server health
+          </button>
+        )}
+        {can('site') && (
+          <button type="button" className="adi-action" data-area="practice" onClick={() => onGo('site')}>
+            <span className="adi-action-tile" aria-hidden="true"><Icon icon={Settings} size={16} /></span> Site settings
+          </button>
+        )}
       </div>
     </section>
   )
@@ -370,7 +401,7 @@ function Speed({ onGo }: { onGo: (id: string) => void }) {
   )
 }
 
-export function DashboardInk({ onOpenUser, onGo }: { onOpenUser: (u: string) => void; onGo: (id: string) => void }) {
+export function DashboardInk({ onOpenUser, onGo, can = () => true }: { onOpenUser: (u: string) => void; onGo: (id: string) => void; /** Whether this staff member may open a section (cards and actions for others are left out). */ can?: (id: string) => boolean }) {
   const { data, error, refetch } = useApi(() => api.get<Overview>('/api/admin/overview'), [], { cacheKey: 'admin:overview' })
   const [pick, setPick] = useState<MetricId>('active')
   if (error && !data) return <Retry what="the dashboard" onRetry={refetch} />
@@ -387,8 +418,8 @@ export function DashboardInk({ onOpenUser, onGo }: { onOpenUser: (u: string) => 
   const metric = metrics.find((m) => m.id === pick) ?? metrics[0]!
   return (
     <div className="adi">
-      <NeedsYou t={t} onGo={onGo} />
-      <Quick onGo={onGo} reports={t.open_reports} />
+      <Pulse data={data} onGo={onGo} can={can} />
+      <Quick onGo={onGo} reports={t.open_reports} can={can} />
       <Cards metrics={metrics} pick={metric.id} onPick={setPick} />
       <Chart key={metric.id} days={data.days} metric={metric} />
       <div className="adi-two">

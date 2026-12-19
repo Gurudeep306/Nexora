@@ -190,7 +190,9 @@ export function InkShell() {
     {
       sidebar: () => toggle(true),
       'sidebar-bracket': () => {
-        if (!isReaderPath(pathname)) toggle(true)
+        // On a reading page [ belongs to the reader (it folds the lesson list).
+        if (isReaderPath(pathname)) return false
+        toggle(true)
       },
       sheet: () => openShortcuts(),
       // ⌘D mutes or unmutes the call you are in, from any page (02 §12).
@@ -290,8 +292,12 @@ export function InkShell() {
   const panelCol = device.rightPanel && panelMode === 'dock' && focus !== 'exam' ? `var(--rp-live, ${device.rightWidth}px)` : '0px'
   const spacer = columnMode === 'expanded' ? `${device.sidebarWidth}px` : columnMode === 'rail' ? '56px' : '0px'
 
+  // No page-change animation into or on a reading page: the browser would lay out the whole lesson
+  // (hundreds of formulas and figures) inside the animation, freezing the old page for seconds and,
+  // on slow phones, aborting with "DOM update timed out" (crawl, 2026-12-19).
+  const fade = isReaderPath(pathname) ? 'none' : 'ink-page'
   const page = (
-    <ViewTransition default="none" enter="ink-page" exit="ink-page" update="ink-page">
+    <ViewTransition default="none" enter={fade} exit={fade} update={fade}>
       <div key={pageKey(pathname)} className="ink-page-root">
         <PageErrorBoundary key={pageKey(pathname)}>
           {sectionOff ? <SectionOff flag={sectionOff} /> : partOff ? <PartOff part={partOff} /> : <Outlet />}

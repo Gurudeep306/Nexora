@@ -2,6 +2,7 @@
 import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cn } from "@/lib/utils"
+import { personPicture } from "@/lib/avatar"
 import { initials, monogramTone } from "@/components/sc/monogram"
 
 function Avatar({
@@ -119,10 +120,12 @@ function PersonAvatar({
   decorative?: boolean
   className?: string
 }) {
+  // A stored "set:<id>" becomes its picture here, so no list can send it to the browser raw.
+  const pic = src ? personPicture({ avatar: src }) : null
   const a11y = decorative ? { "aria-hidden": true as const } : { role: "img", "aria-label": name.trim() || "No name" }
   return (
     <Avatar size={size} className={className} data-tone={monogramTone(id ?? name)} {...a11y}>
-      {src && <AvatarImage src={src} alt="" loading="lazy" decoding="async" />}
+      {pic && <AvatarImage src={pic} alt="" loading="lazy" decoding="async" />}
       <AvatarFallback data-slot="avatar-monogram">{initials(name)}</AvatarFallback>
     </Avatar>
   )

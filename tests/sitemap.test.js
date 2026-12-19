@@ -103,7 +103,9 @@ test('every part has a page or an API, valid patterns, and only real files', () 
 
 test('a child is never more open than its parent; old flags still count', () => {
   const eff = sitemap.effectiveModes({ site_parts: { gate: 'soon', 'gate.notes': 'visible', contests: 'staff' }, feature_flags: { social: false } });
-  assert.equal(eff['gate.notes'], 'soon');
+  // Written lessons live in Courses now (/courses/<subject>/<lesson>), so they follow Courses, not GATE.
+  assert.equal(eff['gate.notes'], 'visible');
+  assert.equal(sitemap.effectiveModes({ site_parts: { learn: 'staff' } })['gate.notes'], 'staff');
   assert.equal(eff['gate.tests'], 'soon');
   assert.equal(eff.contests, 'staff');
   assert.equal(eff.social, 'hidden', 'a flag switched off reads as hidden');
@@ -112,6 +114,31 @@ test('a child is never more open than its parent; old flags still count', () => 
   assert.equal(sitemap.partForApi('/api/gate/notes/x').id, 'gate.notes', 'the most specific part');
   assert.equal(sitemap.partForApi('/api/hosted/mine').id, 'contests.hosted', 'the most specific part');
   assert.equal(sitemap.partForApi('/api/user/login'), null);
+  // Live study rooms are their own part: hiding Contests (and its older LiveClass API) leaves them open.
+  assert.equal(sitemap.partForApi('/api/live/rooms/abc').id, 'live');
+  assert.equal(sitemap.partForApi('/api/live/classes/3').id, 'contests.live');
+  assert.equal(sitemap.effectiveModes({ site_parts: { contests: 'hidden' } }).live, 'visible');
+  assert.equal(sitemap.partForApi('/api/admin/live/config').id, 'admin.live');
+});
+
+test('each part names a real address that it covers, and subjects are described truthfully', () => {
+  for (const p of sitemap.PARTS) {
+    if (!p.href) continue;
+    assert.match(p.href, /^\/[^\s]*$/, `${p.id}: href is an address`);
+    if (p.pages) assert.ok(new RegExp(p.pages, 'i').test(p.href), `${p.id}: ${p.href} is one of its own pages`);
+  }
+  for (const p of sitemap.PARTS.filter((x) => /^learn\.[a-z0-9-]+$/.test(x.id) && x.id !== 'learn.dsa' && x.files[0]?.startsWith('content/nexus/'))) {
+    const subject = p.id.slice('learn.'.length);
+    const written = fs.existsSync(path.join(ROOT, `content/gate-notes/${subject}/_meta.json`));
+    assert.equal(/^Written lessons/.test(p.note), written, `${p.id}: ${p.note}`);
+  }
+  // Old addresses still covered: /practice, /progress, /messages and the skill addresses.
+  const covers = (id, url) => assert.ok(new RegExp(sitemap.BY_ID.get(id).pages, 'i').test(url), `${id} covers ${url}`);
+  covers('practice', '/practice');
+  covers('analytics', '/progress');
+  covers('social.messages', '/messages');
+  covers('learn', '/courses/os/skill/os-threads');
+  covers('auth', '/reset/abc');
 });
 
 test.before(async () => {

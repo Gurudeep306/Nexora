@@ -29,7 +29,7 @@ const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ defa
 
 export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolean; onShowSidebar: () => void }) {
   const { user } = useAuth()
-  const { featureOn } = useSite()
+  const { featureOn, isStaff } = useSite()
   // The timer shows only while a block runs (D25); it is started from ⌘K or the account menu.
   const timerOn = useFocus().phase !== 'idle'
   // A hairline under the bar once the page has scrolled (no tween).
@@ -79,6 +79,13 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
         <Suspense fallback={<span className="tb-slot" aria-hidden="true" />}>
           <VoiceButton />
         </Suspense>
+        {/* Admin is named, not just an icon: the owner could not find it as a bare key (2026-12-19). */}
+        {isStaff && (
+          <Link to="/admin" className="tb-ask" {...prefetchIntent('/admin')}>
+            <Icon line="admin" size={16} />
+            Admin
+          </Link>
+        )}
         <InboxBell />
         {user && timerOn && <FocusTimer />}
       </div>

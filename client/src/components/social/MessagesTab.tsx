@@ -12,6 +12,8 @@ import { AlertsRow, ChatRow, ListHead, ListSkeleton } from './chat/ChatListInk'
 import { usePush } from './chat/usePush'
 import { Thread } from './chat/Thread'
 import { JoinDialog, NewChatDialog, SavedDialog, SettingsDialog } from './chat/dialogs'
+import { Illustrated } from '@/components/page/Illustrated'
+import { Button } from '@/components/sc/button'
 import { listTime, nameOf, otherOf, previewText, titleOf, type Conversation, type Message, type People, type Preview } from './chat/types'
 import './chat/chat.css'
 import './chat/chat-ink.css'
@@ -527,7 +529,20 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
             onJump={(id) => open(openId, id)}
           />
         ) : ink ? (
-          <p className="chat-ink-none">{conversations.length ? 'Select a chat' : 'Your chats will show here.'}</p>
+          <div className="chat-ink-none">
+            <Illustrated
+              scene="people"
+              title={conversations.length ? 'Pick a chat' : 'Your messages'}
+              text="Talk one to one or in study groups. Share problems, solutions, contests and GATE questions, and run code right in the chat."
+            >
+              {/* The list has its own "new" button; this one is the first step only while there are no chats. */}
+              {!conversations.length && (
+                <Button variant="primary" onClick={() => setDialog('new')}>
+                  New message
+                </Button>
+              )}
+            </Illustrated>
+          </div>
         ) : (
           <div className="chat-empty">
             <p className="ed-h3 m-0">Your messages</p>

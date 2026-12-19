@@ -1,0 +1,183 @@
+/*
+  The finish layer (owner's brief 2026-12-18: "make it look like Brilliant's level of goodness, don't
+  restructure"). Research: docs/redesign/polish/research/finish.md, measured from brilliant.org's
+  live pages (computed styles): a warm off-white page under white cards, a soft 2px edge instead of
+  a drop shadow, 16–20px corners, pill buttons with a 2px outline for the quiet ones, pill chips whose
+  chosen state is a tint and a 2px coloured edge, and a serif for the page's one big title. Only the
+  look changes: no page is restructured.
+
+  Scope: the app (the shell sets data-shell-sidebar on <html>; Admin sets data-shell-admin). The
+  landing and sign-in pages are their own work and stay as they are.
+*/
+
+/* 1. Ground and depth. */
+:root[data-ui='ink'][data-mode='light']:is([data-shell-sidebar], [data-shell-admin]) {
+  --bg: #F5F4F1;
+  --surface-2: #EFEEEA;
+  --hair: #E6E4DF;
+  --hover: rgb(40 36 30 / 0.05);
+  --shadow-1: 0 0 0 2px rgb(40 36 30 / 0.07), 0 1px 2px rgb(40 36 30 / 0.04);
+  --shadow-raise: 0 0 0 2px rgb(40 36 30 / 0.09), 0 4px 8px rgb(40 36 30 / 0.05), 0 16px 32px rgb(40 36 30 / 0.07);
+}
+:root[data-ui='ink'][data-mode='dark']:is([data-shell-sidebar], [data-shell-admin]) {
+  --shadow-1: 0 0 0 2px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --shadow-raise: 0 0 0 2px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px rgb(0 0 0 / 0.45);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) {
+  --r-sm: 10px;
+  --r-md: 16px;
+}
+
+/* 2. Cards take --r-md (16px above); no card sets its own larger corner (00-decisions §4). */
+
+/* 3. Buttons: pills. The quiet ones are outlined (2px), the main one is solid. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:not([data-variant='link']) {
+  border-radius: var(--r-full);
+  padding-inline: 18px;
+  font-weight: 600;
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button'][data-size='sm'] { padding-inline: 12px; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button'][data-size='lg'] { padding-inline: 24px; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:is([data-size='icon-sm'], [data-size='icon'], [data-size='icon-lg']) { padding: 0; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button'][data-variant='secondary'] {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--hair);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button'][data-variant='secondary']:not(:disabled, [aria-disabled='true']):hover {
+    box-shadow: inset 0 0 0 2px var(--edge);
+    background-color: var(--hover);
+  }
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button-group'] { border-radius: var(--r-full); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button-group'] > [data-slot='button'] { border-radius: 0; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button-group'] > [data-slot='button']:first-child { border-start-start-radius: var(--r-full); border-end-start-radius: var(--r-full); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button-group'] > [data-slot='button']:last-child { border-start-end-radius: var(--r-full); border-end-end-radius: var(--r-full); }
+
+/* 4. Chips and badges: pills; a chosen chip is a tint with a 2px edge in its colour. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='badge'] { border-radius: var(--r-full); padding-inline: 8px; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='toggle'] {
+  border-radius: var(--r-full);
+  padding-inline: 14px;
+  box-shadow: inset 0 0 0 2px var(--hair);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='toggle']:is([data-pressed], [aria-pressed='true']) {
+  background-color: var(--area-tint);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--area-solid);
+}
+
+/* 5. Fields: 12px corners and a 2px edge that turns to the link colour on focus. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']) {
+  border-radius: 12px;
+}
+
+/* 6. The page's one big title in the reading serif (Brilliant's display headings are serif);
+   everything else stays in the interface face. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(main h1:not(.sr-only), .ph-title, .aci-title) {
+  font-family: var(--font-read);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+
+/* 7. Things you can press feel pressable: the main button stands on a 2px edge of its own colour
+   and sinks onto it when pressed; link cards rise 2px under the pointer. Still under reduced motion. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:is([data-variant='primary'], [data-variant='danger-solid']) {
+  box-shadow: 0 2px 0 0 color-mix(in oklab, currentColor 18%, var(--primary)), 0 1px 3px rgb(0 0 0 / 0.12);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:is([data-variant='primary'], [data-variant='danger-solid']):not(:disabled, [aria-disabled='true']):active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 0 transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(a.pm-card, button.pm-card, .cx-card, .ci-card, .adi-pulse-card) {
+    transition: box-shadow var(--d-hover) var(--ease-hover), transform var(--d-hover) var(--ease-hover), background-color var(--d-hover) var(--ease-hover);
+  }
+  :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(a.pm-card, button.pm-card, .cx-card, .ci-card, .adi-pulse-card):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-raise);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] :is(a.pm-card, button.pm-card, .cx-card, .ci-card, .adi-pulse-card):hover,
+  :root[data-ui='ink'] [data-slot='button']:active { transform: none !important; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] :is(a.pm-card, button.pm-card, .cx-card, .ci-card, .adi-pulse-card):hover,
+:root[data-ui='ink'][data-reduce-motion='on'] [data-slot='button']:active { transform: none !important; }
+
+/* 8. Subject pictures (components/ink/SubjectArt.tsx) take the place of the bare number. */
+:root[data-ui='ink'] .sa { display: block; flex: none; }
+:root[data-ui='ink'] .ci-card-top:has(.ci-art) .ci-n { display: none; }
+
+/* 9. The answer moment (GATE practice and every lesson check; components/question). Options are
+   white rows with a 2px edge; a right answer fills with green and settles with one small pulse, a
+   wrong pick turns red with a short nudge, and the verdict is a tinted card with its mark in a
+   filled circle. Icon and word always come with the colour; nothing moves under reduced motion. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option {
+  border-radius: var(--r-md);
+  background-color: var(--surface-1);
+  box-shadow: inset 0 0 0 2px var(--hair);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option:hover:not(:disabled) {
+  background-color: var(--surface-1);
+  box-shadow: inset 0 0 0 2px var(--edge);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option.is-on {
+  background-color: var(--hue-blue-3);
+  box-shadow: inset 0 0 0 2px var(--link);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option[data-state='right'] {
+  background-color: var(--hue-jade-3);
+  box-shadow: inset 0 0 0 2px var(--ok);
+  animation: qc-settle 320ms var(--ease-enter);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option[data-state='wrong'] {
+  background-color: var(--hue-ruby-3);
+  box-shadow: inset 0 0 0 2px var(--err);
+  animation: qc-nudge 300ms var(--ease-enter);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option[data-state='missed'] { background-color: var(--hue-jade-3); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-option[data-state='dim'] { background-color: var(--surface-1); opacity: 0.72; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict {
+  display: grid; gap: var(--s1); padding: var(--s3) var(--s4); border: 0; border-radius: var(--r-md);
+  background-color: var(--surface-2);
+  animation: qc-rise 240ms var(--ease-enter);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='right'] { background-color: var(--hue-jade-3); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='wrong'] { background-color: var(--hue-ruby-3); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict-line { display: flex; align-items: center; gap: var(--s2); margin: 0; font-weight: var(--w-label); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict-mark:not(:empty) {
+  display: inline-grid; place-items: center; flex: none; inline-size: 24px; block-size: 24px; border-radius: var(--r-full);
+  background-color: var(--text-3); color: var(--bg);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='right'] .qc-verdict-mark { background-color: var(--ok); color: var(--bg); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='wrong'] .qc-verdict-mark { background-color: var(--err); color: var(--bg); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) .qc-verdict[data-tone='right'] .qc-verdict-mark svg path { stroke-dasharray: 24; animation: qc-draw 360ms var(--ease-enter) 80ms backwards; }
+@keyframes qc-settle { 40% { transform: scale(1.012); } }
+@keyframes qc-nudge { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-1px); } }
+@keyframes qc-rise { from { opacity: 0; transform: translateY(4px); } }
+@keyframes qc-draw { from { stroke-dashoffset: 24; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) :is(.qc-option, .qc-verdict, .qc-verdict-mark svg path) { animation: none !important; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] :is([data-gate-q], [data-check-q]) :is(.qc-option, .qc-verdict, .qc-verdict-mark svg path) { animation: none !important; }
+
+/* 10. Lists sit on a card, like everything else (the sweep, 2026-12-18): a list of rows straight on
+   the page read as unfinished next to the carded pages. Rows keep their hairlines inside. */
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(.pqi-table, .tsi-rows, .tpl-body > .lk-index, .lc-unit > .lk-index) {
+  padding: var(--s1) var(--s4);
+  border-radius: var(--r-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--r-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table :is(th, td):first-child { padding-inline-start: var(--s4); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table :is(th, td):last-child { padding-inline-end: var(--s4); }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table tr:last-child > :is(th, td) { box-shadow: none; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(.tsi-rows, .tpl-body > .lk-index, .lc-unit > .lk-index) > li:last-child { box-shadow: none; }

@@ -290,9 +290,9 @@ const LEVELS: Level[] = [
   [/^\/learn\/languages\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Languages', to: '/learn/languages' }, ...[m[1], m[2]].filter(Boolean).map((s) => ({ label: humanize(s) }))]],
   [/^\/learn\/languages\/?$/, () => [{ label: 'Languages' }]],
   [/^\/learn\/(.+)$/, (m) => [{ label: humanize(m[1].split('/').pop() ?? m[1]) }]],
-  [/^\/engineering\/labs\/?$/, () => [{ label: 'Engineering', to: '/engineering' }, { label: 'Labs' }]],
-  [/^\/engineering\/([^/]+)/, (m) => [{ label: 'Engineering', to: '/engineering' }, { label: humanize(m[1]) }]],
-  [/^\/engineering\/?$/, () => [{ label: 'Engineering' }]],
+  [/^\/engineering\/labs\/?$/, () => [{ label: 'How Software Works', to: '/engineering' }, { label: 'Labs' }]],
+  [/^\/engineering\/([^/]+)/, (m) => [{ label: 'How Software Works', to: '/engineering' }, { label: humanize(m[1]) }]],
+  [/^\/engineering\/?$/, () => [{ label: 'How Software Works' }]],
   // Community
   [/^\/social\/post\/([^/]+)/, () => [{ label: 'Post' }]],
   [/^\/social\/tag\/([^/]+)/, (m) => [{ label: `#${decodeURIComponent(m[1])}` }]],
@@ -306,6 +306,8 @@ const LEVELS: Level[] = [
   [/^\/profile\/?$/, () => [{ label: 'Profile' }]],
 ]
 
+/** Admin sections' names (client/src/pages/AdminPage.tsx), by their address slug. */
+const ADMIN_TITLES: Record<string, string> = { users: 'Users', staff: 'Staff access', moderation: 'Moderation', sources: 'Problem sources', authored: 'Authored problems', announcements: 'Announcements', settings: 'Settings', sitemap: 'Site map', live: 'Live', runners: 'Code runners', ai: 'AI models', voice: 'Voice recognition', system: 'Server health', audit: 'Audit log' }
 /** Settings pages' names (pages/settings/registry.ts; tests/shell-nav.test.js keeps the two equal). */
 export const SETTINGS_TITLES: Record<string, string> = {
   profile: 'Profile',
@@ -324,6 +326,15 @@ export const SETTINGS_TITLES: Record<string, string> = {
 
 /* Pages outside the eight areas: their own first crumb. */
 const OUTSIDE: [RegExp, (m: RegExpExecArray) => Crumb[]][] = [
+  // Pages outside the app frame: each needs a real name, or its tab reads "Page not found".
+  [/^\/$/, () => [{ label: 'Computer science, drawn one line at a time' }]],
+  [/^\/auth\/?$/, () => [{ label: 'Sign in' }]],
+  [/^\/reset(?:\/|$)/, () => [{ label: 'Choose a new password' }]],
+  [/^\/download\/?$/, () => [{ label: 'Get the app' }]],
+  [/^\/pad(?:\/|$)/, () => [{ label: 'Writing pad' }]],
+  [/^\/snap(?:\/|$)/, () => [{ label: 'Photo of your working' }]],
+  [/^\/explain\/pad(?:\/|$)/, () => [{ label: 'Explain on your tablet' }]],
+  [/^\/live\/d\//, () => [{ label: 'Tablet for a live room' }]],
   [/^\/explore\/?$/, () => [{ label: 'Explore' }]],
   [/^\/inbox\/?$/, () => [{ label: 'Inbox' }]],
   [/^\/settings\/?$/, () => [{ label: 'Settings' }]],
@@ -332,6 +343,7 @@ const OUTSIDE: [RegExp, (m: RegExpExecArray) => Crumb[]][] = [
   [/^\/teacher\/?$/, () => [{ label: 'Settings', to: '/settings' }, { label: 'Teacher studio' }]],
   [/^\/admin\/problems\/([^/]+)/, (m) => [{ label: 'Admin', to: '/admin' }, { label: `Problem ${decodeURIComponent(m[1])}` }]],
   [/^\/admin\/?$/, () => [{ label: 'Admin' }]],
+  [/^\/admin\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Admin', to: '/admin' }, { label: ADMIN_TITLES[m[1]] ?? humanize(m[1]), to: m[2] ? `/admin/${m[1]}` : undefined }, ...(m[2] ? [{ label: decodeURIComponent(m[2]) }] : [])]],
   [/^\/kit\/?$/, () => [{ label: 'Kit gallery' }]],
   [/^\/ai-lab\/?$/, () => [{ label: 'AI lab' }]],
   [/^\/engineering-studio(?:\/([^/]+)\/([^/]+))?/, (m) => [{ label: 'Engineering studio', to: m[1] ? '/engineering-studio' : undefined }, ...(m[2] ? [{ label: humanize(m[2]) }] : [])]],

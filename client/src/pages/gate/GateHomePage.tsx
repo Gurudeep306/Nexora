@@ -408,7 +408,7 @@ function SyllabusLedger({ summary, loading }: { summary: GateSummary | null; loa
                       Read
                     </Link>
                   ) : (
-                    <span className="gh-syl-link is-soon" title="Notes are being written; the skill tree and PYQs are ready">
+                    <span className="gh-syl-link is-soon" title="Notes are being written; the topics and past questions are ready">
                       Notes soon
                     </span>
                   )}

@@ -10,6 +10,10 @@
   drawer and a four-item bar at the bottom. It holds no data of its own:
   AdminPage passes the sections the person may open.
 
+  Each group has its colour (GROUP_AREA): section glyphs sit on tiles in it,
+  and the open section is tinted with the pen line at the edge, as in the
+  member sidebar (docs/redesign/polish/research/admin-console.md).
+
   Keys: ⌘K / Ctrl+K Find, [ folds, g d / g u / g m / g a go to Dashboard,
   Users, Moderation and Audit log.
 */
@@ -18,6 +22,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Bell, ChevronsLeft, ChevronsRight, Download, Ellipsis, LayoutDashboard, Menu, Search, Settings, Users, Flag, type LucideIcon } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Avatar } from '@/components/ui'
+import { personPicture } from '@/lib/avatar'
 import { LogoMark } from '@/components/brand/Logo'
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/sc/command'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
@@ -48,6 +53,8 @@ export type SiteState = 'public' | 'private' | 'maintenance'
 const FOLD_KEY = 'nexora:admin:sidebar'
 const STATE_WORD: Record<SiteState, string> = { public: 'Public', private: 'Private', maintenance: 'Maintenance' }
 const GO_KEYS: Record<string, string> = { d: 'overview', u: 'users', m: 'moderation', a: 'audit' }
+/** Each group's colour, from the site's area scale (styles/ink-premium.css): People violet, Content blue, Site jade, AI cyan, System orange. */
+const GROUP_AREA: Record<string, string> = { overview: 'home', people: 'community', content: 'learn', site: 'practice', ai: 'engineering', system: 'progress' }
 
 function readFold(): boolean | null {
   try {
@@ -111,7 +118,10 @@ export function InkConsole({
   children: ReactNode
 }) {
   const navigate = useNavigate()
-  const { logout } = useAuth()
+  const { logout, user } = useAuth()
+  // The member's own picture, the same as in the site's sidebar.
+  const myPicture = user?.username === me.username ? personPicture(user) : null
+  const myAvatar = user?.username === me.username && typeof user.avatar === 'string' ? user.avatar : null
   const phone = useMedia('(max-width: 639px)')
   const tablet = useMedia('(min-width: 640px) and (max-width: 1023px)')
   const [chosen, setChosen] = useState<boolean | null>(readFold)
@@ -202,7 +212,7 @@ export function InkConsole({
   const nav = (rail: boolean) => (
     <nav aria-label="Admin" className="aci-groups" ref={rail === compact ? listRef : undefined}>
       {groups.map((g) => (
-        <div key={g.id} className="aci-group">
+        <div key={g.id} className="aci-group" data-area={GROUP_AREA[g.id] ?? 'staff'}>
           {rail ? <hr className="aci-group-gap" aria-hidden="true" /> : <p className="aci-group-label">{g.label}</p>}
           <ul>
             {g.items.map((it) => {
@@ -221,7 +231,9 @@ export function InkConsole({
                       go(it.id)
                     }}
                   >
-                    <Icon icon={it.icon} size={20} className="aci-item-icon" />
+                    <span className="aci-tile" aria-hidden="true">
+                      <Icon icon={it.icon} size={16} className="aci-item-icon" />
+                    </span>
                     {!rail && <span className="aci-item-label">{it.label}</span>}
                     {!!it.badge && (rail ? <span className="aci-dot" aria-hidden="true" /> : <span className="aci-count">{it.badge}</span>)}
                   </a>
@@ -260,7 +272,7 @@ export function InkConsole({
       {nav(rail)}
       <div className="aci-foot">
         <div className="aci-me" title={rail ? `@${me.username} · ${roleWord(me)}` : undefined}>
-          <Avatar seed={me.username} name={me.username} size="sm" />
+          <Avatar seed={me.username} name={me.username} src={myPicture} avatar={myAvatar} size="sm" />
           {!rail && (
             <span className="aci-me-text">
               <span className="aci-me-name">@{me.username}</span>
@@ -343,7 +355,7 @@ export function InkConsole({
           )}
           <DropdownMenu>
             <DropdownMenuTrigger className="aci-icon aci-avatar" aria-label="Your account">
-              <Avatar seed={me.username} name={me.username} size="sm" />
+              <Avatar seed={me.username} name={me.username} src={myPicture} avatar={myAvatar} size="sm" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="aci-menu">
               <DropdownMenuItem onClick={() => navigate('/profile')}>Profile</DropdownMenuItem>

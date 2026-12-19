@@ -1,8 +1,10 @@
 /*
   One sidebar row (docs/redesign/02-shell.md §3): a real link (⌘-click and
-  middle-click open new tabs), a Nexora Line icon, the label, and on the right
-  a count, an unread dot or the hover "Unpin" button. The current item gets
-  the surface-2 fill, the filled icon and the here line with the stop.
+  middle-click open new tabs), a Nexora Line icon (on an area-coloured tile for
+  areas, places and staff rows), the label, and on the right a count, an
+  unread dot or the hover "Unpin" button. The current item gets its area's
+  tint, the filled icon and the pen line: a stroke drawn down the left edge
+  that ends in the vermilion stop (the mark's own full stop).
   In the rail it is a 40×32 icon button with its label and `g` key in a
   tooltip. Right-click opens the item's menu: open in a new tab, copy link,
   pin or unpin, and for areas "Go to … (g x)".
@@ -34,6 +36,10 @@ export interface SidebarItemProps {
   /** Recents are in the second text colour. */
   quiet?: boolean
   count?: number
+  /** What the count means, read aloud (default "N unread"). */
+  countLabel?: string
+  /** The count is of things happening now (Live): a small beating dot before it. */
+  live?: boolean
   /** An unread dot (6px ink), with its tooltip line. */
   dot?: string
   /** The `g` key (areas and places). */
@@ -50,13 +56,21 @@ function copyLink(to: string) {
   void navigator.clipboard?.writeText(new URL(to, window.location.origin).href)
 }
 
-export function SidebarItem({ to, label, icon, monogram, current, owner, rail, dense, quiet, count, dot, go, kind, pinIndex, off, onNavigate }: SidebarItemProps) {
+export function SidebarItem({ to, label, icon, monogram, current, owner, rail, dense, quiet, count, countLabel, live, dot, go, kind, pinIndex, off, onNavigate }: SidebarItemProps) {
   const { account } = useShell()
   const navigate = useNavigate()
   const pins = account.pins
   const pinned = pins.some((p) => p.to === to)
+  // Areas, places and staff rows carry their glyph on a small tile in the area's colour (styles/ink-premium.css §6).
+  const tiled = kind === 'area' || kind === 'place' || kind === 'staff'
   const glyph = icon ? (
-    <Icon line={icon} current={current} size={16} />
+    tiled ? (
+      <span className="sb-tile" aria-hidden="true">
+        <Icon line={icon} current={current} size={16} />
+      </span>
+    ) : (
+      <Icon line={icon} current={current} size={16} />
+    )
   ) : (
     <span data-slot="sb-monogram" aria-hidden="true">
       {monogram}
@@ -76,7 +90,7 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
       data-owner={owner || undefined}
       aria-current={current ? 'page' : undefined}
       aria-label={rail ? label : undefined}
-      aria-description={off ? 'Off for now' : dot}
+      aria-description={off ? 'Off for now' : (dot ?? (rail && countText ? (countLabel ?? `${countText} unread`) : undefined))}
       aria-keyshortcuts={go ? `G ${go.toUpperCase()}` : undefined}
       onClick={onNavigate}
       {...prefetchIntent(to)}
@@ -84,11 +98,13 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
       {glyph}
       {!rail && <span className="sb-label">{label}</span>}
       {!rail && countText && (
-        <span className="sb-count" aria-label={`${countText} unread`}>
+        <span className="sb-count" data-live={live || undefined} aria-label={countLabel ?? `${countText} unread`}>
+          {live && <span className="sb-live" aria-hidden="true" />}
           {countText}
         </span>
       )}
       {(rail || !countText) && dot && <span className="sb-dot" aria-hidden="true" />}
+      {rail && countText && <span className="sb-dot" data-live={live || undefined} aria-hidden="true" />}
     </Link>
   )
 
@@ -97,7 +113,7 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
       <TooltipTrigger render={link} />
       <TooltipContent side="right">
         {label}
-        {countText ? ` · ${countText}` : ''}
+        {countText ? ` · ${countLabel ?? `${countText} unread`}` : ''}
         {go && (
           <Kbd>
             G {go.toUpperCase()}

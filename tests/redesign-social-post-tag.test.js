@@ -52,8 +52,9 @@ test('topic facts and the lesson link only on an exact match', async () => {
 })
 
 test('wired under the switch; one API each; no native confirm; Delete has Undo', () => {
-  assert.match(read('pages/social/PostPage.tsx'), /return useInk\(\) \? <PostPageInk \/> : <ClassicPostPage \/>/)
-  assert.match(read('pages/social/HashtagPage.tsx'), /return useInk\(\) \? <HashtagPageInk \/> : <ClassicHashtagPage \/>/)
+  // One look since lane P-B: each page is its Ink page.
+  assert.match(read('pages/social/PostPage.tsx'), /export \{ default \} from '\.\/PostPageInk'/)
+  assert.match(read('pages/social/HashtagPage.tsx'), /export \{ default \} from '\.\/HashtagPageInk'/)
   const thread = read('components/social/feed/ThreadInk.tsx')
   assert.match(thread, /\/api\/social\/posts\/\$\{postId\}\/comments`, \{ query: \{ sort \} \}/)
   assert.match(thread, /toast\.undo\('Reply deleted'/)

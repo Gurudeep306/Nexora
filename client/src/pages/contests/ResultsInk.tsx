@@ -316,6 +316,8 @@ export default function ResultsInk() {
         {!d.visible && <p className="irs-banner">The host shows the standings {c.settings.standings === 'after' ? 'after the contest ends' : 'only to themselves'}. Here is your own row.</p>}
         {d.frozen && <p className="irs-banner">{frozenLine(d.frozen.minute, !d.frozen.hidden)}</p>}
         {who === 'friends' && rows.length <= 1 && <p className="irs-quiet">None of your friends took part.</p>}
+        {d.visible && who === 'everyone' && <Podium rows={d.rows} coding={coding} me={me} />}
+        {d.visible && coding && <ProblemStats items={d.items} rows={d.rows} />}
         <div className="irs-scroll" tabIndex={0} role="region" aria-label="Standings">
           <table className="irs-table" data-grid={!narrow || undefined}>
             <caption className="irs-caption">{scoringCaption(d.items, d.scoring.penaltyMins, d.scoring.mode)}</caption>
@@ -387,3 +389,65 @@ export default function ResultsInk() {
   )
 }
 
+
+/**
+ * The first three as cards (Codeforces and Kaggle leaderboards put the winners
+ * first): place, name, solved or marks, penalty. Their places are words too.
+ */
+function Podium({ rows, coding, me }: { rows: StandingRow[]; coding: boolean; me: string | null }) {
+  const top = rows.filter((r) => r.rank <= 3).slice(0, 3)
+  if (top.length < 2) return null
+  const place = ['First', 'Second', 'Third']
+  return (
+    <ol className="irs-podium" aria-label="The top three">
+      {top.map((r) => (
+        <li key={r.username} className="irs-podium-card" data-place={r.rank}>
+          <span className="irs-podium-place">{place[r.rank - 1]}</span>
+          <Link to={`/u/${encodeURIComponent(r.username)}`} className="irs-podium-name">
+            {r.username === me ? 'You' : r.name || r.username}
+          </Link>
+          <span className="irs-podium-facts t-num">{coding ? `${r.solved} solved · penalty ${r.penalty}` : `${r.marks} marks`}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/** Per problem: how many solved it of how many tried, and who solved it first (AtCoder's and Codeforces' problem stats). */
+function ProblemStats({ items, rows }: { items: StandingItem[]; rows: StandingRow[] }) {
+  const stats = items
+    .map((it, i) => {
+      if (!isCoding(it.kind)) return null
+      const cells = rows.map((r) => ({ r, c: r.cells.find((x) => x.idx === it.idx) }))
+      const solved = cells.filter((x) => x.c?.solved).length
+      const tried = cells.filter((x) => x.c?.solved || (x.c?.tries ?? 0) > 0).length
+      const first = cells.find((x) => x.c?.solved && x.c.first)?.r
+      return { key: it.idx, letter: letterOf(i), solved, tried, first }
+    })
+    .filter((x): x is NonNullable<typeof x> => !!x)
+  if (!stats.length) return null
+  const people = rows.length || 1
+  return (
+    <ul className="irs-stats" aria-label="Problem statistics">
+      {stats.map((s) => (
+        <li key={s.key} className="irs-stat">
+          <span className="irs-stat-letter" aria-hidden="true">
+            {s.letter}
+          </span>
+          <span className="irs-stat-text">
+            <span className="irs-stat-n t-num">
+              <span className="sr-only">Problem {s.letter}: </span>
+              {s.solved} of {people} solved
+            </span>
+            <span className="irs-stat-bar" aria-hidden="true">
+              <span style={{ inlineSize: `${Math.round((s.solved / people) * 100)}%` }} />
+            </span>
+            <span className="irs-stat-sub t-num">
+              {s.tried} tried{s.first ? ` · first: ${s.first.name || s.first.username}` : ''}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}

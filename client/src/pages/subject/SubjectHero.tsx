@@ -39,11 +39,10 @@ export function SubjectHero({ chapters, signedIn }: { chapters: BookChapter[]; s
 }
 
 /** The rail beside the chapters: the subject's weight in GATE (when it has past questions) and its skills. */
-export function SubjectRail({ signedIn, pyq, exam, skills, skillsTo }: { signedIn: boolean; pyq: string | null; exam: GateExam; skills: { mastered: number; total: number }; skillsTo: string }) {
+export function SubjectRail({ signedIn, pyq, exam }: { signedIn: boolean; pyq: string | null; exam: GateExam }) {
   return (
     <div className="sj-rail">
       {pyq && <GateCard pyq={pyq} exam={exam} signedIn={signedIn} />}
-      {skills.total > 0 && <SkillsCard {...skills} to={skillsTo} />}
     </div>
   )
 }
@@ -151,21 +150,3 @@ function GateCard({ pyq, exam, signedIn }: { pyq: string; exam: GateExam; signed
   )
 }
 
-function SkillsCard({ mastered, total, to }: { mastered: number; total: number; to: string }) {
-  return (
-    <Link className="pm-card sj-gate sj-skills" data-area="learn" to={to}>
-      <p className="pm-stat-label">Skills</p>
-      <p className="sj-gate-big">
-        <span className="t-num">
-          {mastered} of {total}
-        </span>{' '}
-        <span className="sj-gate-unit">mastered</span>
-      </p>
-      <p className="sj-gate-note">Skills move as you finish lessons and solve problems.</p>
-      <span className="sj-gate-link" aria-hidden="true">
-        See the skills
-        <Icon icon={ArrowRight} size={16} />
-      </span>
-    </Link>
-  )
-}

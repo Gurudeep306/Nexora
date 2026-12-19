@@ -142,6 +142,8 @@ export interface PublicProfile {
   created_at: string
   last_seen: string | null
   cover: string
+  /** The animated frame around the picture (components/profile/frames.tsx). */
+  frame?: string
   accent: AccentKey
   location: string
   pronouns: string

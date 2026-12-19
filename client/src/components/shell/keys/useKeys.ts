@@ -9,7 +9,7 @@ import { useEffect, useRef } from 'react'
 import { tinykeys } from 'tinykeys'
 import { activeBindings, isTyping } from './keymap'
 
-export type KeyHandlers = Partial<Record<string, (e: KeyboardEvent) => void>>
+export type KeyHandlers = Partial<Record<string, (e: KeyboardEvent) => void | boolean>>
 
 export function useKeys(handlers: KeyHandlers, opts: { singleKeys: boolean; exam: boolean; staff: boolean }) {
   // Handlers change every render; the listener reads the latest through a ref.
@@ -27,8 +27,9 @@ export function useKeys(handlers: KeyHandlers, opts: { singleKeys: boolean; exam
           const run = latest.current[b.id]
           if (!run || e.defaultPrevented) return
           if (b.single && isTyping(e.target)) return
+          // A handler that returns false leaves the key to the page (the reader's [ on reading pages).
+          if (run(e) === false) return
           e.preventDefault()
-          run(e)
         }
       }
     }
