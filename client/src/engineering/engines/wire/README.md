@@ -16,12 +16,15 @@ labelled **Model**.
 | `engines/wire/core/timing.ts` | A Resource Timing entry → DNS, TCP, TLS, waiting and download (`net.timing`); the fresh-connection names |
 | `engines/wire/core/sse.ts` | Reads the lookup's event stream, in any pieces |
 | `engines/wire/core/whatif.ts` | "What if…": world B from the learner's world A, by named rules (`content/engineering/rules.json`) |
+| `engines/wire/core/visit.ts` | A visit as `net.hop` events (one per hop), the Model visit worked out by the protocols' rules (the knobs), the Model lookup from the standards, and a lookup cut into story steps (lane A's ask 4, lesson 00-01) |
 | `engines/wire/live.ts` | The page's calls: `panel()`, `measure()`, `lookup()`, `readHello()`; the desktop app path (R34) |
 | `deploy/lab-net/` | The server's Caddy with the layer-4 pass-through and the wildcard certificate; `setup.sh`, `rollback.sh` |
 
 Events (C2, registered in `engines/kinds.ts`): `dns.query`, `dns.answer`,
-`dns.fail`, `dns.done` from the resolver; `tls.hello` and `net.timing` from the
-page helpers. Their step-list lines are `eng.event.*` in `i18n/en.json`.
+`dns.fail`, `dns.done` from the resolver; `tls.hello`, `net.timing` and
+`net.hop` from the page helpers. A lesson scene plays a visit or a lookup with
+`visit` or `dns` (`lesson/scene.ts`, `pages/engineering/player/VisitStage.tsx`),
+and the Wire view draws both. Their step-list lines are `eng.event.*` in `i18n/en.json`.
 
 ## How it is tested
 

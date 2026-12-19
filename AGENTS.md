@@ -287,8 +287,16 @@ from a range, since test files run in parallel and a clash fails the run.
   dots, rising CS symbols). This lifts the one-colour and "nothing moves" rules
   for these pages only; all motion is CSS and paused off screen. Under reduced
   motion the big movement stops (the row, floating, the background) but each
-  card's small lesson keeps playing inside its box (the owner wants it alive). Sign-in stays uncluttered: one white card, two resting
-  lesson cards on wide screens only. Every number and line must stay true
+  card's small lesson keeps playing inside its box (the owner wants it alive). Sign-in (owner, 2026-12-19): one centred white card and
+  no other boxes. Behind it, the drifting light and dots plus a very dim field
+  of equations, code and small sketches (array, tree, graph, growth plot,
+  matrix) that keep writing themselves around the form and fading
+  (`components/auth/ink/EquationField.tsx`, one canvas at 30 fps, clear of the
+  form, one Pause in the corner; the landing's rising symbols are hidden here).
+  The page is one screen and never scrolls (`100svh`, spacing shrinks with
+  height; on sign-up the mark, lead and footer step aside on short screens).
+  Google and GitHub stay full width, one under the other. Guarded by
+  `tests/signin-live.test.js`. Every number and line must stay true
   (3,987 GATE questions from 54 papers, 1991–2026; 66 subjects; 30+ judge
   languages, all from `lib/siteCounts`): check before changing.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in

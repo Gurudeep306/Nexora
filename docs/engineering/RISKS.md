@@ -1088,7 +1088,7 @@ the chains are shorter than they could be:
 
 <!-- Risks 41 and 42 are added by phase P00's pull request (#343). -->
 
-## R52. Lesson 00-01 has nothing to draw its hops with yet (lane A, 2026-12-16) — open
+## R52. Lesson 00-01 has nothing to draw its hops with yet (lane A, 2026-12-16) — settled (lane B built it, 2026-12-17)
 
 **Finding.** The 00-01 outline (`modules/00.md`) plays a visit hop by hop
 (DNS, TCP, TLS, request, waiting, download, first paint), from the learner's
@@ -1105,6 +1105,14 @@ it lands, 00-01 is not built, and P12 is marked done with 00-01 waiting for
 that ask (`HANDOFF.md` §1.3's rule for owner steps, applied to a cross-lane
 ask), so lane A goes on to the next item and comes back to 00-01 when the ask
 is done.
+
+**Built (lane B, 2026-12-17).** Scenes can now play a visit or a lookup
+(`HANDOFF.md` §4, ask 4): `visit: 'own'` (Live, with the Model replay and a
+line saying why when the browser gives no timings), `visit: 'model'` (the
+knobs), and `dns` (our lab's live lookup, the Model walk from the standards
+when it cannot run). The Wire view draws both. Model scenes are in the key
+events; in the lesson runner live scenes play their Model so pictures stay
+the same. 00-01 can be written.
 
 ## R53. Module 15's lab asked for a program the toy machine cannot hold (lane A, 2026-12-17) — settled
 
