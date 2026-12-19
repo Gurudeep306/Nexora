@@ -106,23 +106,6 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
     return { mastered, total: nodes.length, next }
   }, [nodes])
 
-  // One ladder (owner, 2026-12-18): a subject whose lessons are still being written shows its topic pages as
-  // the same chapters and lessons, with the same progress card, as a written one.
-  const topicChapters = useMemo<BookChapter[]>(() => {
-    const zoneName = new Map(nexus?.zones.map((z) => [z.level, z.name]) ?? [])
-    const out: BookChapter[] = []
-    for (const n of nodes) {
-      const title = zoneName.get(n.zone) ?? 'Lessons'
-      let ch = out[out.length - 1]
-      if (!ch || ch.title !== title) {
-        ch = { id: `z${n.zone}-${out.length}`, n: out.length + 1, title, lessons: [] }
-        out.push(ch)
-      }
-      ch.lessons.push({ id: n.id, title: n.name, href: `${subjectHref({ id: subject, engine: isDsa ? 'dsa' : null }, n.id)}?card=1`, done: !!n.completed, started: n.progress > 0 })
-    }
-    return out
-  }, [nodes, nexus?.zones, subject, isDsa])
-
   const go = (t: SubjectTab) => navigate({ search: tabSearch(t, location.search, offered) }, { replace: true })
   // One Lessons tab (the old "skills" words still open it).
   useVoiceAction({ id: 'subject.lessons', title: 'Open the lessons', group: 'Subject', say: { en: ['open the lessons', 'show the lessons', 'open the skills', 'show the skills'], hi: ['लेसन खोलो', 'स्किल्स खोलो'] }, risk: 'safe', run: () => go(offered.lessons ? 'lessons' : 'skills') })
@@ -230,7 +213,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
       header={
         <>
           <PageHeader title={name} fact={firstLine || undefined} menu={menu} tabs={tabs} />
-          {tab !== 'lessons' && tab !== 'skills' && reading}
+          {tab !== 'lessons' && reading}
         </>
       }
     >
@@ -253,11 +236,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
           <div className="sj-bank">
             <QuestionBank subject={notesId} />
           </div>
-        ) : tab === 'skills' ? (
-          <>
-            {topicChapters.length > 0 && <SubjectHero chapters={topicChapters} signedIn={data.signedIn} />}
-            <LessonsTab subject={subject} chapters={topicChapters} loading={false} error={null} retry={() => {}} />
-          </>
+
         ) : tab === 'plan' ? (
           <PlanTab subject={subject} name={name} subjRef={subjRef} nodes={nodes} insights={data.insights} examDate={data.examDate} signedIn={data.signedIn} />
         ) : (
