@@ -33,7 +33,7 @@ export const PATH: Station[] = [
   { module: 7, slug: '07-scale', title: 'Speed and scale', done: 0 },
   { module: 9, slug: '09-shipping', title: 'Shipping software', done: 0 },
   { module: 10, slug: '10-devices', title: 'Apps on devices', done: 0 },
-  { module: 11, slug: '11-design', title: 'System design', done: 0 },
+  { module: 11, slug: '11-design', title: 'Designing real systems', done: 0 },
   { module: 12, slug: '12-ai', title: 'Building with AI', done: 0 },
   { module: 13, slug: '13-code', title: 'Designing and testing code', done: 0 },
   { module: 14, slug: '14-build', title: 'Build anything', done: 0 },

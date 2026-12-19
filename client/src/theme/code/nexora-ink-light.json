@@ -1,0 +1,133 @@
+{
+  "name": "nexora-ink-light",
+  "displayName": "Nexora Ink paper",
+  "type": "light",
+  "colors": {
+    "editor.background": "#FFFFFF",
+    "editor.foreground": "#151922",
+    "editor.lineHighlightBackground": "#F4F5F6",
+    "editor.selectionBackground": "#DDE8FD",
+    "editorCursor.foreground": "#151922",
+    "editorLineNumber.foreground": "#636870",
+    "editorLineNumber.activeForeground": "#151922",
+    "editorIndentGuide.background1": "#E0E1E4",
+    "editorIndentGuide.activeBackground1": "#82858A",
+    "editorBracketMatch.border": "#82858A",
+    "editor.findMatchBackground": "#2855AD48",
+    "editor.findMatchHighlightBackground": "#2855AD24",
+    "editorError.foreground": "#BA2840",
+    "editorWarning.foreground": "#976213",
+    "editorInfo.foreground": "#2855AD"
+  },
+  "tokenColors": [
+    {
+      "settings": {
+        "foreground": "#151922"
+      }
+    },
+    {
+      "scope": [
+        "variable",
+        "entity.name.variable",
+        "support.type",
+        "entity.name.type.parameter",
+        "variable.other.property",
+        "meta.type"
+      ],
+      "settings": {
+        "foreground": "#151922",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": [
+        "entity.name.function",
+        "entity.name.type",
+        "entity.name.class",
+        "entity.name.struct",
+        "entity.name.enum",
+        "entity.name.interface",
+        "entity.name.namespace",
+        "meta.definition.function entity.name",
+        "meta.definition.variable"
+      ],
+      "settings": {
+        "foreground": "#151922",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": [
+        "keyword",
+        "storage",
+        "storage.type",
+        "storage.modifier",
+        "keyword.control",
+        "keyword.operator.new",
+        "keyword.operator.expression",
+        "keyword.operator.word",
+        "variable.language",
+        "support.type.primitive",
+        "support.type.builtin"
+      ],
+      "settings": {
+        "foreground": "#494D56",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": [
+        "punctuation",
+        "meta.brace",
+        "keyword.operator",
+        "delimiter",
+        "meta.delimiter",
+        "punctuation.separator",
+        "punctuation.terminator"
+      ],
+      "settings": {
+        "foreground": "#636870",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": [
+        "comment",
+        "punctuation.definition.comment",
+        "comment.block.documentation"
+      ],
+      "settings": {
+        "foreground": "#636870",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "string",
+        "string.quoted",
+        "string.template",
+        "string.regexp",
+        "constant.numeric",
+        "constant.language",
+        "constant.character",
+        "constant.other",
+        "punctuation.definition.string"
+      ],
+      "settings": {
+        "foreground": "#2E6B33",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": [
+        "invalid",
+        "invalid.illegal",
+        "invalid.deprecated"
+      ],
+      "settings": {
+        "foreground": "#BA2840",
+        "fontStyle": "underline"
+      }
+    }
+  ]
+}

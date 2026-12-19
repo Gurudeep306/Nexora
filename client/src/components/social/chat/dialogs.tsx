@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Check, Copy, Link2, Loader2, Plus, Trash2, X } from 'lucide-react'
 import { Avatar, Button, Modal, SearchInput, useToast } from '@/components/ui'
@@ -445,6 +445,31 @@ export function InfoDialog({
   onChanged: () => void
   onLeft: () => void
 }) {
+  return (
+    <Modal open={open} onClose={onClose} title={conv.kind === 'group' ? 'Group details' : 'Conversation details'} size="lg">
+      <InfoBody conv={conv} onClose={onClose} me={me} people={people} onChanged={onChanged} onLeft={onLeft} />
+    </Modal>
+  )
+}
+
+export function InfoBody({
+  conv,
+  onClose,
+  children,
+  me,
+  people,
+  onChanged,
+  onLeft,
+}: {
+  conv: Conversation
+  onClose: () => void
+  /** Shown under who the chat is with (the details panel's shared items). */
+  children?: ReactNode
+  me: string
+  people: People
+  onChanged: () => void
+  onLeft: () => void
+}) {
   const toast = useToast()
   const navigate = useNavigate()
   const [title, setTitle] = useState(conv.title ?? '')
@@ -465,8 +490,7 @@ export function InfoDialog({
   }
   const link = conv.inviteToken ? `${window.location.origin}/social?tab=messages&join=${conv.inviteToken}` : null
   return (
-    <Modal open={open} onClose={onClose} title={conv.kind === 'group' ? 'Group details' : 'Conversation details'} size="lg">
-      <div className="space-y-5">
+      <div className="chat-info space-y-5">
         {conv.kind === 'group' ? (
           manager ? (
             <form
@@ -496,7 +520,7 @@ export function InfoDialog({
           )
         ) : (
           other && (
-            <div className="flex items-center gap-3">
+            <div className="chat-info-person flex items-center gap-3">
               <Avatar seed={other} avatar={people[other]?.avatar} src={people[other]?.avatar_url} name={nameOf(people, other)} />
               <div className="min-w-0">
                 <p className="m-0 font-medium text-text-primary">{nameOf(people, other)}</p>
@@ -508,6 +532,8 @@ export function InfoDialog({
             </div>
           )
         )}
+
+        {children}
 
         <label className="author-check">
           <input type="checkbox" checked={conv.muted} onChange={(e) => void act(() => api.put(`/api/chat/conversations/${conv.id}/mute`, { muted: e.target.checked }))} /> Mute (no unread count; @mentions still show)
@@ -640,7 +666,6 @@ export function InfoDialog({
           )}
         </div>
       </div>
-    </Modal>
   )
 }
 

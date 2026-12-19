@@ -74,9 +74,11 @@ function midframes(mods, frames, width, name, opts = {}) {
   const view = camera(mods, frames, lays);
   for (let i = 1; i < frames.length; i++) {
     const A = frames[i - 1], B = frames[i];
-    const beats = C.planBeats(A, lays[i - 1], B, lays[i]);
+    // opts.ink: play the change with the Ink figure grammar's motion (docs/redesign/03 §G5).
+    const play = opts.ink ? { ink: true } : {};
+    const beats = C.planBeats(A, lays[i - 1], B, lays[i], play);
     for (const t of T_SAMPLES) {
-      const p = C.picture(A, lays[i - 1], B, lays[i], t, beats);
+      const p = C.picture(A, lays[i - 1], B, lays[i], t, beats, undefined, play);
       const where = `${name} step ${i} at t=${t} (${width}px)`;
       const seen = p.blocks.filter((d) => d.opacity > 0.5 && d.w > 1);
       const moving = seen.filter((d) => {
@@ -220,6 +222,9 @@ async function loadRuns(which = ['library', 'dsa', 'gate']) {
   if (which.includes('library')) {
     const X = await src('motion/lessons.ts');
     for (const m of X.LESSONS) runs.push({ set: 'library', id: m.id, frames: m.make(Object.fromEntries((m.inputs ?? []).map((i) => [i.key, i.value]))).frames });
+    // The motion lab's examples of the kinds the lessons do not draw (motion/gallery.ts).
+    const K = await src('motion/gallery.ts');
+    for (const ex of K.KIND_EXAMPLES) runs.push({ set: 'library', id: ex.id, frames: ex.lesson().frames });
   }
   if (which.includes('dsa')) {
     const T = await src('motion/adapt/trace.ts');

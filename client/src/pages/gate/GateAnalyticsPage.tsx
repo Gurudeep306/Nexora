@@ -9,6 +9,8 @@
   Aggregates by subject/topic/type/year are all-time (labelled as such);
   the trend, KPIs over the range and the test history follow the filter.
 */
+import { useInk } from '@/lib/ink'
+import { Navigate } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card, Select, Skeleton } from '@/components/ui'
@@ -80,7 +82,12 @@ function buildTrend(s: GateSummary | null, tests: GateTest[], range: Range): Tre
   }))
 }
 
+/** Under Nexora Ink the charts are Report's second view (04 §3.8). */
 export default function GateAnalyticsPage() {
+  return useInk() ? <Navigate to="/gate/report?view=charts" replace /> : <GateAnalyticsPageOld />
+}
+
+function GateAnalyticsPageOld() {
   const [exam] = useGateExam()
   const summary = useGateSummary()
   const testsQ = useGateTests()

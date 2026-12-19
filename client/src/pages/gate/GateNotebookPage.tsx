@@ -5,6 +5,8 @@
     Notes       searchable, rendered markdown, linked to the question
     Mistakes    last attempt wrong, newest first, by subject → retest
 */
+import { useInk } from '@/lib/ink'
+import GateNotebookInk from './ink/GateNotebookInk'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button, Card, ConfirmDialog, Input, SearchInput, Skeleton, Tabs, useToast } from '@/components/ui'
@@ -28,7 +30,12 @@ import { shortSubject } from '@/gate/insights/subjects'
 
 type Tab = 'bookmarks' | 'notes' | 'highlights' | 'handwritten' | 'videos' | 'mistakes'
 
+/** Nexora Ink (04 §3.11) or today's look, by the site switch. */
 export default function GateNotebookPage() {
+  return useInk() ? <GateNotebookInk /> : <GateNotebookOld />
+}
+
+function GateNotebookOld() {
   const [params, setParams] = useSearchParams()
   const tab = (['bookmarks', 'notes', 'highlights', 'handwritten', 'videos', 'mistakes'].includes(params.get('tab') ?? '') ? params.get('tab') : 'bookmarks') as Tab
   const progress = useGateProgressAll()

@@ -379,3 +379,8 @@
   outline: 2px solid var(--color-accent-brand);
   outline-offset: 2px;
 }
+
+/* ── Nexora Ink: flat --surface-1 blocks with the Ink radius; no material or shadow. ── */
+:root[data-ui='ink'] :is(.sd-open, .sd-guide, .sd-card) { border-radius: var(--r-sm); background-color: var(--surface-1); background-image: none; box-shadow: none; color: var(--text); }
+:root[data-ui='ink'] .sd-card[data-severity='risk'] { box-shadow: inset 2px 0 0 var(--err); }
+:root[data-ui='ink'] .sd-card[data-severity='warning'] { box-shadow: inset 2px 0 0 var(--warn); }

@@ -1,11 +1,10 @@
-import type { ReactElement, ReactNode } from 'react'
-import { cn } from '@/lib/utils'
-import { useTheme } from '@/context/ThemeContext'
+import { lazy, Suspense, type ReactElement, type ReactNode } from 'react'
 import './loading.css'
-import { Skeleton } from './Progress'
-import { IconBadge, type IconName } from '@/components/icon/Icon'
-import { isJournalKit } from '@/theme/styles'
-import { LogoMark } from '@/components/brand/Logo'
+import { type IconName } from '@/components/icon/Icon'
+// Nexora Ink parts load on demand: members see the old look until the flip, so they stay out of the first load.
+const Empty = lazy(() => import('@/components/page/Empty').then((m) => ({ default: m.Empty })))
+const ErrorRow = lazy(() => import('@/components/page/ErrorRow').then((m) => ({ default: m.ErrorRow })))
+const RowsSkeleton = lazy(() => import('@/components/page/Skeletons').then((m) => ({ default: m.RowsSkeleton })))
 
 export function EmptyState({
   icon,
@@ -21,69 +20,32 @@ export function EmptyState({
   action?: ReactNode
   className?: string
 }) {
-  // Under the journal kit (every NexoraGuru theme) an empty page is a brand
-  // moment: the mark writes itself once, then a serif line says what's next.
-  if (isJournalKit(useTheme().shown.style))
-    return (
-      <div data-ui="empty" className={cn('flex flex-col items-center justify-center px-6 py-14 text-center', className)}>
-        <LogoMark size={40} write className="text-text-primary" />
-        <p data-ui="empty-title" className="ed-serif mt-5 mb-0 text-[22px] leading-snug text-text-primary text-balance">
-          {title}
-        </p>
-        {description && <p className="mx-auto mt-2 mb-0 max-w-md text-[14px] leading-relaxed text-text-secondary text-pretty">{description}</p>}
-        {action && <div className="mt-6">{action}</div>}
-      </div>
-    )
+  // Nexora Ink (02-shell.md §21.1): the page's empty state, same props; the
+  // old glyph names are left out (one quiet glyph per kind).
+  void icon
   return (
-    <div data-ui="empty" className={cn('flex flex-col items-center justify-center px-6 py-14 text-center animate-fade-in', className)}>
-      {/* A quiet, neutral well around the glyph: no blurred colour blob. */}
-      {typeof icon === 'string' ? (
-        <IconBadge name={icon} box="lg" tone="neutral" />
-      ) : icon && (
-        <div className="flex size-12 items-center justify-center rounded-[var(--radius-control)] border border-border bg-bg-surface-2 text-text-secondary shadow-[inset_0_1px_0_var(--specular)] [&_svg]:size-5">
-          {icon}
-        </div>
-      )}
-      <p data-ui="empty-title" className="mt-4 mb-0 font-display text-[15px] font-semibold tracking-[-0.01em] text-text-primary">{title}</p>
-      {description && <p className="mx-auto mt-1.5 mb-0 max-w-sm text-[13px] leading-relaxed text-text-secondary text-pretty">{description}</p>}
-      {action && <div className="mt-5">{action}</div>}
-    </div>
+    <Suspense fallback={null}>
+      <Empty kind="first-use" title={title} description={description} action={action} className={className} />
+    </Suspense>
   )
 }
 
-const ROW_WIDTHS = [62, 48, 71, 39, 56, 66, 44, 58]
-
 export function LoadingBlock({ rows = 4, className }: { rows?: number; className?: string }) {
-  // The journal style writes ruled lines instead of grey blocks.
-  if (isJournalKit(useTheme().shown.style))
-    return (
-      <div className={cn('lb-rows', className)} role="status" aria-label="Loading">
-        {Array.from({ length: rows }).map((_, i) => (
-          <span key={i} className="lb-row block" style={{ '--lb-w': `${ROW_WIDTHS[i % ROW_WIDTHS.length]}%`, '--lb-d': `${i * 0.18}s` } as React.CSSProperties} />
-        ))}
-      </div>
-    )
+  // Nexora Ink: flat rows that pulse (02-shell.md §21.1).
   return (
-    <div className={cn('space-y-3', className)} aria-busy="true" aria-label="Loading">
-      {Array.from({ length: rows }).map((_, i) => (
-        <Skeleton key={i} className="h-12 w-full" />
-      ))}
+    <div className={className} role="status" aria-label="Loading">
+      <Suspense fallback={null}>
+        <RowsSkeleton rows={rows} />
+      </Suspense>
     </div>
   )
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  // Nexora Ink: the inline error row (02-shell.md §21.1).
   return (
-    <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
-      <p className="mb-0 text-sm text-error">{message}</p>
-      {onRetry && (
-        <button
-          onClick={onRetry}
-          className="cursor-pointer rounded-[var(--radius-control)] ui-solid px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-text-primary/5"
-        >
-          Retry
-        </button>
-      )}
-    </div>
+    <Suspense fallback={<p className="mb-0 text-sm text-error">{message}</p>}>
+      <ErrorRow message={message} onRetry={onRetry} />
+    </Suspense>
   )
 }

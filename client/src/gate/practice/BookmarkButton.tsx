@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bookmark, ChevronDown, FolderPlus, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui'
 import { createCollection, loadCollections, setBookmark, toggleBookmark, useQuestionProgress, type LocalCollection } from '../progress'
 
@@ -14,6 +15,7 @@ export function BookmarkButton({ questionId }: { questionId: string }) {
   const [cols, setCols] = useState<LocalCollection[] | null>(null)
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
+  const ink = useInk()
   const mine = p.collections ?? []
 
   const toggleIn = (id: string) => {
@@ -40,7 +42,7 @@ export function BookmarkButton({ questionId }: { questionId: string }) {
         type="button"
         onClick={() => toggleBookmark(questionId)}
         aria-pressed={on}
-        className={cn('rounded-l-lg p-1.5 transition-colors', on ? 'text-state-warning' : 'text-text-muted hover:bg-bg-surface-2 hover:text-text-primary')}
+        className={ink ? 'qc-icon-btn' : cn('rounded-l-lg p-1.5 transition-colors', on ? 'text-state-warning' : 'text-text-muted hover:bg-bg-surface-2 hover:text-text-primary')}
         title={on ? 'Remove bookmark (B)' : 'Bookmark (B)'}
         aria-label={on ? 'Remove bookmark' : 'Bookmark question'}
       >
@@ -52,7 +54,7 @@ export function BookmarkButton({ questionId }: { questionId: string }) {
         }}
       >
         <PopoverTrigger asChild>
-          <button type="button" className="inline-flex min-h-7 min-w-6 items-center justify-center rounded-r-lg py-1.5 pr-1 text-text-muted hover:bg-bg-surface-2 hover:text-text-primary" aria-label="Add to a collection" title="Collections">
+          <button type="button" className={ink ? 'qc-icon-btn qc-icon-btn-narrow' : 'inline-flex min-h-7 min-w-6 items-center justify-center rounded-r-lg py-1.5 pr-1 text-text-muted hover:bg-bg-surface-2 hover:text-text-primary'} aria-label="Add to a collection" title="Collections">
             <ChevronDown className="size-3.5" />
           </button>
         </PopoverTrigger>

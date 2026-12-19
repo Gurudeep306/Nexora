@@ -17,6 +17,7 @@ import { ArrowUp } from 'lucide-react'
 import { Button } from '@/components/sc/button'
 import { PromptInput, PromptInputActions, PromptInputTextarea } from '@/components/sc/prompt-input'
 import { api, ApiError } from '@/lib/api'
+import { useInk } from '@/lib/ink'
 import { registerAsker, touchAsker } from '@/voice/ask/active'
 import type { Translator } from '@/engineering/i18n/t'
 import type { AskAnswer, EngineEvent } from '@/engineering/contracts'
@@ -47,6 +48,7 @@ export interface StageAskProps {
 }
 
 export function StageAsk({ t, lang, lesson, stage, events, files, guru, title }: StageAskProps) {
+  const ink = useInk()
   const [question, setQuestion] = useState('')
   const [busy, setBusy] = useState(false)
   const [answer, setAnswer] = useState<Answer | null>(null)
@@ -112,11 +114,11 @@ export function StageAsk({ t, lang, lesson, stage, events, files, guru, title }:
       <p id={`${id}-h`} className="el-ask-h">
         {t('eng.ui.ask.title')}
       </p>
-      <PromptInput className="el-ask-field ui-solid" value={question} onValueChange={setQuestion} onSubmit={submit} isLoading={busy} maxHeight={160}>
+      <PromptInput className={ink ? 'el-ask-field' : 'el-ask-field ui-solid'} value={question} onValueChange={setQuestion} onSubmit={submit} isLoading={busy} maxHeight={160}>
         <label htmlFor={`${id}-q`} className="sr-only">
           {t('eng.ui.ask.label')}
         </label>
-        <PromptInputTextarea id={`${id}-q`} className="text-text-primary placeholder:text-text-muted" placeholder={t('eng.ui.ask.placeholder')} maxLength={MAX_QUESTION} />
+        <PromptInputTextarea id={`${id}-q`} className={ink ? 'el-ask-input' : 'text-text-primary placeholder:text-text-muted'} placeholder={t('eng.ui.ask.placeholder')} maxLength={MAX_QUESTION} />
         <PromptInputActions className="el-ask-actions">
           <span className="el-ask-note">{t('eng.ui.ask.hint')}</span>
           <Button type="button" size="icon" className="el-ask-send" onClick={submit} disabled={busy || !question.trim()} aria-label={t('eng.ui.ask.send')} title={t('eng.ui.ask.send')}>

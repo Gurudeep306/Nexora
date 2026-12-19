@@ -393,7 +393,7 @@ app.use(
     origin: corsOrigin(DEPLOY),
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "Idempotency-Key"],
   }),
 );
 
@@ -408,16 +408,19 @@ app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: false, limit: "2mb" }));
 
 /* ── Rate Limiters ── */
-// Global limiter — 300 req/min per IP
+const { isLimitedPath, limitKey, authKey } = require("./rate-paths");
+// Global limiter — 300 API requests a minute per IP. Only the API counts: one page load
+// fetches about 240 of the site's own script files (hashed, never changing), so counting
+// them locked people out after two refreshes (2026-12-19).
 const globalLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 300,
   standardHeaders: true,
   legacyHeaders: false,
   message: { ok: false, error: "Too many requests — please slow down." },
-  skip: (req) => !IS_PROD, // only in production
+  skip: (req) => !IS_PROD || !isLimitedPath(req.path), // only in production, only the API
+  keyGenerator: limitKey, // each signed-in member counts as themselves, not their shared address
 });
-app.use(globalLimiter);
 
 // Strict limiter for auth endpoints — 10 req/min
 const authLimiter = rateLimit({
@@ -429,6 +432,7 @@ const authLimiter = rateLimit({
     ok: false,
     error: "Too many auth attempts — try again in a minute.",
   },
+  keyGenerator: authKey, // per address and account typed: classmates on one Wi-Fi don't block each other
 });
 
 // Judge limiter — 30 submissions/min per IP
@@ -441,6 +445,7 @@ const judgeLimiter = rateLimit({
     ok: false,
     error: "Submission rate limit reached — wait a moment.",
   },
+  keyGenerator: limitKey,
 });
 
 // AI limiter — 20 req/min per IP
@@ -450,6 +455,7 @@ const aiLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { ok: false, error: "AI rate limit reached — please wait." },
+  keyGenerator: limitKey,
 });
 
 /* ── Session & Passport ── */
@@ -482,6 +488,8 @@ const sessionMiddleware = session({
 app.use(sessionMiddleware);
 app.use(passport.initialize());
 app.use(passport.session());
+// After the session is read, so a signed-in member is counted as themselves (src/rate-paths.js).
+app.use(globalLimiter);
 // Settings → Devices: when each signed-in session was last used (src/devices.js).
 app.use(require("./devices").touchLastSeen);
 // Roles, permissions, bans, private mode and feature flags for every request
@@ -505,6 +513,9 @@ if (process.env.DB_QUERY_STATS === "1") {
 }
 // Enforce who-can-do-what on every /api route (see src/middleware/authz.js).
 app.use(authz());
+// Nexora Ink: a write sent again with the same Idempotency-Key is done once
+// (src/idempotency.js, lib/mutate.ts). It must run before every API router.
+app.use("/api", require("./idempotency").createIdempotency({ get, run, me }));
 
 passport.serializeUser((user, done) => done(null, user));
 passport.deserializeUser((obj, done) => done(null, obj));
@@ -794,9 +805,10 @@ if (HAS_CLIENT_BUILD) {
       index: "index.html",
       // index.html names the current build's files: always check it, so a deploy
       // shows on the next load. Hashed build files never change: cache them for good.
+      // version.json is never cached: open tabs compare it with their build (src/static-headers.js).
       setHeaders(res, filePath) {
-        if (filePath.endsWith("index.html")) res.setHeader("Cache-Control", "no-cache");
-        else if (filePath.includes(`${path.sep}assets${path.sep}`)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        const rule = require("./static-headers").clientCacheControl(filePath);
+        if (rule) res.setHeader("Cache-Control", rule);
       },
     }),
   );
@@ -988,7 +1000,7 @@ async function userProgressMap(ids) {
 /**
  * The Problems page's overview: how many problems each platform has, how many
  * sit in each difficulty band (the same bands as the difficulty badge:
- * easy < 1200, medium < 1600, hard 1600+) and how many of those the signed-in
+ * easy < 1200, medium < 1900, hard 1900+, src/difficulty.js) and how many of those the signed-in
  * member has solved, the most common topics, and one problem of the day (the
  * same for everyone on a given date in India, picked from the rated 800–1600
  * problems). Counts come from the in-memory catalog; only this member's
@@ -999,7 +1011,7 @@ app.get("/api/problems/summary", async (req, res) => {
     const catalog = await getCatalog();
     const exclude = await require("./sources").disabledPlatforms();
     const open = filterIndices(catalog, { exclude });
-    const band = (r) => (!(r > 0) ? "unrated" : r < 1200 ? "easy" : r < 1600 ? "medium" : "hard");
+    const band = require("./difficulty").bandOf;
     const platforms = new Map();
     const bands = { easy: { total: 0, solved: 0 }, medium: { total: 0, solved: 0 }, hard: { total: 0, solved: 0 }, unrated: { total: 0, solved: 0 } };
     const topicCount = new Map();
@@ -2373,36 +2385,29 @@ app.get("/api/roadmap", async (req, res) => {
 
 /* ========== CONTESTS ========== */
 // Contest lists change rarely; cache them so every page view doesn't hit
-// Codeforces/CodeChef (they rate-limit) and one slow site can't break the page.
-let _contestCache = { at: 0, contests: null };
+// Codeforces/CodeChef/AtCoder (they rate-limit) and one slow site can't break
+// the page. A platform that gave nothing back is named in `failed`, so the
+// page can say "Couldn't reach CodeChef, showing the others".
+let _contestCache = { at: 0, contests: null, failed: [] };
 const CONTEST_TTL_MS = 10 * 60 * 1000;
+const CONTEST_SOURCES = [
+  ["Codeforces", fetchCodeforcesContests],
+  ["CodeChef", fetchCodechefContests],
+  ["AtCoder", fetchAtcoderContests],
+];
 app.get("/api/contests", async (req, res) => {
   try {
     if (_contestCache.contests && Date.now() - _contestCache.at < CONTEST_TTL_MS) {
-      return res.json({ ok: true, contests: _contestCache.contests, cached: true });
+      return res.json({ ok: true, contests: _contestCache.contests, failed: _contestCache.failed, cached: true });
     }
-    const [cfR, ccR] = await Promise.allSettled([
-      fetchCodeforcesContests(),
-      fetchCodechefContests(),
-    ]);
-    const cf = cfR.status === "fulfilled" ? cfR.value : [];
-    const cc = ccR.status === "fulfilled" ? ccR.value : [];
-    const all = [...cf, ...cc].sort((a, b) => {
-      const order = {
-        RUNNING: 0,
-        CODING: 0,
-        BEFORE: 1,
-        PENDING: 1,
-        FINISHED: 2,
-      };
-      return (
-        (order[a.phase] ?? 2) - (order[b.phase] ?? 2) ||
-        (a.startTime || 0) - (b.startTime || 0)
-      );
-    });
-    // Keep serving the last good list if both sources failed this time.
-    if (all.length) _contestCache = { at: Date.now(), contests: all };
-    res.json({ ok: true, contests: all.length ? all : _contestCache.contests || [] });
+    const results = await Promise.allSettled(CONTEST_SOURCES.map(([, fetchList]) => fetchList()));
+    const lists = results.map((r) => (r.status === "fulfilled" && Array.isArray(r.value) ? r.value : []));
+    const failed = CONTEST_SOURCES.filter((_, i) => !lists[i].length).map(([name]) => name);
+    const order = { RUNNING: 0, CODING: 0, BEFORE: 1, PENDING: 1, FINISHED: 2 };
+    const all = lists.flat().sort((a, b) => (order[a.phase] ?? 2) - (order[b.phase] ?? 2) || (a.startTime || 0) - (b.startTime || 0));
+    // Keep serving the last good list if every source failed this time.
+    if (all.length) _contestCache = { at: Date.now(), contests: all, failed };
+    res.json({ ok: true, contests: all.length ? all : _contestCache.contests || [], failed: all.length ? failed : _contestCache.contests ? _contestCache.failed : failed });
   } catch (e) {
     res.status(500).json({ ok: false, error: errMessage(e) });
   }
@@ -2430,8 +2435,20 @@ app.get("/api/settings", async (req, res) => {
 app.post("/api/settings", async (req, res) => {
   try {
     // Personal settings only (handles, layout…); keys/values are size-capped.
-    for (const [key, value] of Object.entries(req.body || {}).slice(0, 50)) {
+    for (const [key, posted] of Object.entries(req.body || {}).slice(0, 50)) {
       if (!/^[a-z0-9_]{1,64}$/i.test(key) || key.startsWith("stmt_") || key === "last_sync") continue;
+      let value = posted;
+      // The Nexora Ink shell's settings keep only their known fields (src/ui-shell.js).
+      if (key === "ui_shell") {
+        value = require("./ui-shell").uiShellValue(posted);
+        if (value === null) return res.status(400).json({ ok: false, error: "ui_shell must be a JSON object" });
+      }
+      // What the member is here for and their GATE year (Welcome, src/member-focus.js).
+      if (key === "focus" || key === "gate_year") {
+        const { focusValue, gateYearValue } = require("./member-focus");
+        value = key === "focus" ? focusValue(posted) : gateYearValue(posted);
+        if (value === null) return res.status(400).json({ ok: false, error: key === "focus" ? "Choose one of the listed reasons" : "Choose a GATE year from the list" });
+      }
       // A Codeforces handle imports that account's solves (/api/sync-solved),
       // so one handle can be linked to only one Nexora account.
       if (key === "cf_handle" && String(value).trim()) {
@@ -5626,8 +5643,12 @@ app.use(adminApi.router);
 
 /* ── Social network + public profiles: /api/social/*, /api/profiles/* ── */
 app.use(createSocialRouter({ all, get, run, realtime, isTrustedOrigin, calcLevel, calcStreak }).router);
+// Submissions: every judged run, filtered and paged; one run's detail and note (src/routes/submissions.js).
+app.use(require("./routes/submissions").createSubmissionsRouter());
 // Saved: every saved thing in one list, and reminders (src/routes/saved.js).
 app.use(require("./routes/saved").createSavedRouter());
+// Contest reminders: the bell on an upcoming judge contest (src/routes/contest-reminders.js).
+app.use(require("./routes/contest-reminders").createContestRemindersRouter());
 // Messages: direct and group conversations (src/chat.js, src/routes/chat.js).
 app.use(require("./push").createPushRouter({ requireAuthenticatedUser, isTrustedOrigin }));
 // Your own account: delete it (src/routes/me.js, src/account-delete.js).
@@ -5638,6 +5659,8 @@ app.use(require("./routes/reading").createReadingRouter({ requireAuthenticatedUs
    Each lane mounts its new routers inside its own block, just above its "end"
    line, so pull requests from different lanes never edit the same lines. */
 // Lane C1 routers:
+// Errors from members' devices, reported by the Ink error boundaries (docs/redesign/02-shell.md §15).
+app.use(require("./client-errors").createClientErrorsRouter({ get, run }));
 // (end of lane C1)
 // Lane C2 routers:
 // Real-user speed: Core Web Vitals from a sample of page views (src/vitals.js, Admin → Server health).
@@ -5682,7 +5705,7 @@ app.get("/api/friends/:username", async (req, res) => {
     const u = req.params.username;
     const friends = await all(
       `
-      SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified, u.status, u.last_seen, f.created_at as friends_since
+      SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified, u.status, u.last_seen, f.created_at as friends_since, f.id as friendship_id
       FROM friendships f JOIN users u ON (CASE WHEN f.from_user=? THEN f.to_user ELSE f.from_user END) = u.username
       WHERE (f.from_user=? OR f.to_user=?) AND f.status='accepted'`,
       [u, u, u],
@@ -6917,11 +6940,14 @@ io.on("connection", (socket) => {
   await initDb();
   // Owner from OWNER_USERNAME, first-boot private mode (src/authz/access.js).
   await initAdminSystem();
+  // Nexora Ink for everyone, once (phase 13); Admin → Site keeps the way back.
+  await require("./authz/site-settings").flipInkOnce().catch((e) => console.error("[ink] flip:", e.message));
   // Admin-chosen AI providers and models (Admin → AI models).
   require("./ai/settings").startRefresh();
   // Our own code runners (Admin → Code runners) join the judge's chain.
   require("./runners").startRefresh();
   require("./runner-checks").startHourly();
+  require("./service-checks").startHourly();
   require("./piston").setExtraServers(require("./runners").judgeServers);
   require("./judge0").setServers(require("./runners").judge0Servers);
   // Public runners turned on/off and their compiler versions, kept up to date
@@ -6984,6 +7010,13 @@ io.on("connection", (socket) => {
       `[${new Date().toISOString()}] ${req.method} ${req.path} → ${status}:`,
       err.message,
     );
+    // A page (not an API call) that broke gets the plain error page (src/error-page.js).
+    if (status >= 500 && !res.headersSent && req.method === "GET" && !req.path.startsWith("/api/") && /text\/html/.test(req.headers.accept || "")) {
+      const { errorHtml, newRef } = require("./error-page");
+      const ref = newRef();
+      console.error(`  reference ${ref}`);
+      return res.status(status).set("Cache-Control", "no-store").type("html").send(errorHtml({ ref }));
+    }
     res.status(status).json({
       ok: false,
       error: status < 500 ? err.message : "Internal server error",
@@ -7076,6 +7109,12 @@ io.on("connection", (socket) => {
   // member's are also tidied when they open their Inbox.
   if (process.env.NODE_ENV !== "test") {
     setInterval(() => require("./inbox").purgeCleared().catch((e) => console.warn("[inbox]", e.message)), 24 * 3600_000).unref?.();
+  }
+
+  // Contest reminders: a push 30 minutes before a contest the member asked about.
+  if (process.env.NODE_ENV !== "test") {
+    const push = require("./push");
+    require("./routes/contest-reminders").startReminderJob((u, payload) => push.sendTo(u, payload, { evenIfOnline: true }));
   }
 
   // The daily summary email, for members who turned it on (src/email-digest.js).

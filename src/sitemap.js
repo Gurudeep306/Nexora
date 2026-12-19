@@ -18,56 +18,77 @@
 const MODES = ["visible", "staff", "soon", "hidden"];
 const STRICT = { visible: 0, soon: 1, staff: 2, hidden: 3 };
 
-/** id, label, parent, page paths (regex source), API paths (regex source), flag, files. */
+/**
+ * id, label, parent, page paths (regex source), API paths (regex source),
+ * flag, files; `note` is one plain line for Admin (what the part is now, what
+ * its old addresses do); `href` is one real address that opens it.
+ */
 const PARTS = [
-  { id: "hub", label: "Home", pages: "^/hub(/|$)", core: true, files: ["client/src/pages/HubPage.tsx", "client/src/components/hub/"] },
+  { id: "landing", label: "Front page", pages: "^/$", core: true, href: "/", note: "The page visitors see first. Open to everyone, signed in or not.", files: ["client/src/pages/LandingPage.tsx", "client/src/pages/landing/"] },
+  { id: "download", label: "Get the app", pages: "^/download(/|$)", core: true, href: "/download", note: "The Mac and Windows app's download page. Open to everyone.", files: ["client/src/pages/download/", "desktop/README.md"] },
+  { id: "hub", label: "Home", pages: "^/hub(/|$)", core: true, href: "/hub", files: ["client/src/pages/HubPage.tsx", "client/src/components/hub/"] },
+  { id: "explore", label: "Explore", pages: "^/explore(/|$)", href: "/explore", note: "Every feature on one page, with a search.", files: ["client/src/pages/explore/"] },
+  { id: "inbox", label: "Inbox", pages: "^/inbox(/|$)", href: "/inbox", note: "Notifications: replies, friends, reviews due.", files: ["client/src/components/shell/inbox/"] },
 
-  { id: "learn", label: "Courses", pages: "^/(learn|courses)(/|$)", api: "^/api/(learn|learning|courses)(/|$)", flag: "learn", files: ["client/src/pages/CoursesPage.tsx", "client/src/components/courses/", "client/src/pages/SubjectPage.tsx", "client/src/learn/", "src/routes/learn.js", "src/routes/learning.js", "src/learn/"] },
-  { id: "learn.dsa", parent: "learn", label: "DSA course", pages: "^/(learn/dsa|solve/learn)(/|$)", api: "^/api/learn/problems(/|$)", files: ["client/src/learn/content/", "client/src/learn/algorithms/", "client/src/learn/engine/", "src/learn/problems/", "scripts/learn/"] },
+  { id: "learn", label: "Courses", pages: "^/(learn|courses)(/|$)", api: "^/api/(learn|learning|courses)(/|$)", flag: "learn", href: "/courses", note: "Every subject → chapter → lesson. A subject has one Lessons tab: its written lessons, or its topic pages while those are being written. Skills are no longer shown; an old /courses/<subject>/skill/<node> address opens the lesson (or the subject). /learn/… addresses only redirect here.", files: ["client/src/pages/CoursesPage.tsx", "client/src/pages/courses/", "client/src/components/courses/", "client/src/pages/SubjectPage.tsx", "client/src/pages/subject/", "client/src/learn/", "src/routes/courses.js", "content/courses/", "src/routes/learn.js", "src/routes/learning.js", "src/learn/"] },
+  { id: "learn.dsa", parent: "learn", label: "DSA course", pages: "^/(courses/dsa|learn/dsa|solve/learn)(/|$)", api: "^/api/learn/problems(/|$)", href: "/courses/dsa", note: "The flagship course: written chapters, animations and problems in five languages.", files: ["client/src/learn/content/dsa/", "client/src/learn/algorithms/", "client/src/learn/engine/", "client/src/learn/ui/", "src/learn/problems/", "scripts/learn/"] },
+  // Written lessons (the old GATE notes). The id stays gate.notes so choices already made keep working.
+  { id: "gate.notes", parent: "learn", label: "Written lessons", pages: "^/(gate/notes(/|$)|courses/(?!dsa/)[^/]+/(?!skill(/|$))[^/?#]+/?$)", api: "^/api/gate/notes(/|$)", flag: "notes", href: "/courses/dl/place-value", note: "Lessons read in the notes reader (/courses/<subject>/<lesson>), with Focus reading, highlights and checks. Written so far: Digital Logic, Operating Systems, Discrete Maths. /gate/notes/… only redirects.", files: ["client/src/pages/gate/notes/", "client/src/components/reader/", "src/routes/gate-notes.js", "content/gate-notes/"] },
+  { id: "learn.languages_course", parent: "learn", label: "Programming languages course", pages: "^/learn/languages(/|$)", href: "/learn/languages", note: "C, C++, Java, Python, JavaScript, Go and Rust side by side; topics are being written one at a time.", files: ["client/src/pages/LanguagesCoursePage.tsx", "client/src/learn/content/languages/"] },
+  { id: "learn.ai_courses", parent: "learn", label: "AI courses", pages: "^/learn/ai-courses(/|$)", href: "/learn/ai-courses", note: "Planned; the page lists what is coming.", files: ["client/src/pages/AiCoursesPage.tsx", "client/src/learn/content/ai/"] },
 
-  { id: "nexus", label: "Nexus", pages: "^/nexus(/|$)", api: "^/api/nexus(/|$)", flag: "nexus", files: ["client/src/components/courses/RanksPanel.tsx", "client/src/components/nexus/", "src/nexus/", "content/nexus/"] },
+  { id: "engineering", label: "Nexora Engineering", pages: "^/engineering(/|$)", api: "^/api/engineering(/|$)", href: "/engineering", note: "How software works end to end, run live. Visitors without an account may try the hub, the labs and the first two lessons. A lesson marked draft is staff only; everyone else sees “coming soon”. /courses/engineering only redirects here.", files: ["client/src/pages/engineering/", "client/src/engineering/", "src/routes/engineering.js", "content/engineering/"] },
 
-  { id: "gate", label: "GATE CSE", pages: "^/gate(/|$)", api: "^/api/gate(/|$)", flag: "gate", files: ["client/src/pages/GatePage.tsx", "client/src/pages/gate/GateHomePage.tsx", "client/src/gate/", "src/routes/gate.js", "src/routes/gate-me.js", "src/gate/"] },
-  { id: "gate.pyqs", parent: "gate", label: "Past questions", pages: "^/gate/pyqs(/|$)", files: ["client/src/pages/gate/GatePyqsPage.tsx", "client/src/gate/insights/pyqs.css"] },
-  { id: "gate.report", parent: "gate", label: "Your report", pages: "^/gate/report(/|$)", files: ["client/src/pages/gate/GateReportPage.tsx", "client/src/gate/insights/report.ts", "client/src/gate/insights/report.css"] },
-  { id: "gate.practice", parent: "gate", label: "Practice", pages: "^/gate/(practice|subjects)(/|$)", files: ["client/src/gate/practice/", "client/src/gate/QuestionView.tsx"] },
-  { id: "gate.notes", parent: "gate", label: "Notes", pages: "^/(gate/notes(/|$)|courses/(?!dsa/)[^/]+/(?!skill(/|$))[^/?#]+/?$)", api: "^/api/gate/notes(/|$)", flag: "notes", files: ["client/src/pages/gate/notes/", "src/routes/gate-notes.js", "content/gate-notes/"] },
-  { id: "gate.tests", parent: "gate", label: "Mock tests", pages: "^/gate/(tests|cbt)(/|$)", api: "^/api/gate/tests(/|$)", files: ["client/src/pages/gate/GateTestsPage.tsx", "client/src/pages/gate/GateTestPage.tsx", "client/src/pages/GateCbtPage.tsx", "client/src/gate/cbt/"] },
-  { id: "gate.review", parent: "gate", label: "Review queue", pages: "^/gate/review(/|$)", files: ["client/src/pages/gate/GateReviewPage.tsx"] },
-  { id: "gate.daily", parent: "gate", label: "Daily question", pages: "^/gate/daily(/|$)", api: "^/api/gate/daily(/|$)", files: ["client/src/pages/gate/GateDailyPage.tsx"] },
-  { id: "gate.leaderboard", parent: "gate", label: "Leaderboard", pages: "^/gate/leaderboard(/|$)", api: "^/api/gate/leaderboard(/|$)", files: ["client/src/pages/gate/GateLeaderboardPage.tsx"] },
-  { id: "gate.planner", parent: "gate", label: "Planner", pages: "^/gate/planner(/|$)", files: ["client/src/pages/gate/GatePlannerPage.tsx"] },
-  { id: "gate.notebook", parent: "gate", label: "Notebook", pages: "^/gate/notebook(/|$)", files: ["client/src/pages/gate/GateNotebookPage.tsx"] },
-  { id: "gate.analytics", parent: "gate", label: "GATE analytics", pages: "^/gate/analytics(/|$)", files: ["client/src/pages/gate/GateAnalyticsPage.tsx", "client/src/gate/insights/"] },
-  { id: "gate.syllabus", parent: "gate", label: "Syllabus", pages: "^/gate/syllabus(/|$)", files: ["client/src/pages/gate/GateSyllabusPage.tsx"] },
+  { id: "nexus", label: "Ranks and mastery", pages: "^/(nexus(/|$)|courses\\?(.*&)?view=ranks(&|$))", api: "^/api/nexus(/|$)", flag: "nexus", href: "/courses?view=ranks", note: "Mastery counted on the server from lessons finished and questions solved, shown as the Courses Ranks tab. /nexus only redirects to Courses.", files: ["client/src/pages/courses/RanksView.tsx", "client/src/components/nexus/", "src/nexus/", "content/nexus/"] },
 
-  { id: "practice", label: "Problems", pages: "^/(problems(/|$)|solve/(?!learn/))", api: "^/api/(problems|problem-statement)(/|$)", flag: "practice", files: ["client/src/pages/ProblemsPage.tsx", "client/src/pages/SolvePage.tsx", "client/src/components/problems/", "client/src/components/solve/", "src/sources/"] },
-  { id: "practice.workshop", parent: "practice", label: "Workshop", pages: "^/workshop(/|$)", api: "^/api/forge(/|$)", flag: "workshop", files: ["client/src/pages/WorkshopPage.tsx", "client/src/components/workshop/", "src/routes/forge.js"] },
-  { id: "practice.sets", parent: "practice", label: "Problem sets", pages: "^/problems/sets(/|$)", api: "^/api/problem-sets(-for)?(/|$)", files: ["client/src/pages/ProblemSetsPage.tsx", "client/src/pages/ProblemSetPage.tsx", "src/routes/problem-sets.js", "content/problem-sets/"] },
-  { id: "practice.submissions", parent: "practice", label: "Submissions", pages: "^/submissions(/|$)", files: ["client/src/pages/SubmissionsPage.tsx", "client/src/components/submissions/"] },
+  { id: "gate", label: "GATE CSE", pages: "^/gate(/|$)", api: "^/api/gate(/|$)", flag: "gate", href: "/gate", files: ["client/src/pages/GatePage.tsx", "client/src/pages/gate/GateHomePage.tsx", "client/src/gate/", "src/routes/gate.js", "src/routes/gate-me.js", "src/routes/gate-papers.js", "src/gate/"] },
+  { id: "gate.pyqs", parent: "gate", label: "Past questions", pages: "^/gate/pyqs(/|$)", href: "/gate/pyqs", files: ["client/src/pages/gate/GatePyqsPage.tsx", "client/src/gate/insights/pyqs.css"] },
+  { id: "gate.lessons", parent: "gate", label: "Lessons by paper", pages: "^/gate/lessons(/|$)", href: "/gate/lessons", note: "The chosen paper's subjects with progress and the next lesson; its Map view is the Courses map cut to that paper.", files: ["client/src/pages/gate/GateLessonsPage.tsx", "client/src/components/courses/subsetTree.ts", "content/courses/tracks.json"] },
+  { id: "gate.report", parent: "gate", label: "Your report", pages: "^/gate/report(/|$)", href: "/gate/report", files: ["client/src/pages/gate/GateReportPage.tsx", "client/src/gate/insights/report.ts", "client/src/gate/insights/report.css"] },
+  { id: "gate.practice", parent: "gate", label: "Practice", pages: "^/gate/(practice|subjects)(/|$)", href: "/gate/practice", files: ["client/src/gate/practice/", "client/src/gate/QuestionView.tsx"] },
+  { id: "gate.hand", parent: "gate", label: "Handwritten working", pages: "^/(pad|snap|notes-setup)(/|$)", api: "^/api/hand(/|$)", href: "/notes-setup", note: "Solutions written on a tablet, snapped with a phone or sent from iPad Notes. /pad and /snap open from a one-time link without signing in.", files: ["client/src/pages/hand/", "client/src/components/hand/", "src/routes/hand.js"] },
+  { id: "gate.tests", parent: "gate", label: "Mock tests", pages: "^/gate/(tests|cbt)(/|$)", api: "^/api/gate/tests(/|$)", href: "/gate/tests", files: ["client/src/pages/gate/GateTestsPage.tsx", "client/src/pages/gate/GateTestPage.tsx", "client/src/pages/GateCbtPage.tsx", "client/src/gate/cbt/"] },
+  { id: "gate.review", parent: "gate", label: "Review queue", pages: "^/gate/review(/|$)", href: "/gate/review", files: ["client/src/pages/gate/GateReviewPage.tsx"] },
+  { id: "gate.daily", parent: "gate", label: "Daily question", pages: "^/gate/daily(/|$)", api: "^/api/gate/daily(/|$)", href: "/gate/daily", files: ["client/src/pages/gate/GateDailyPage.tsx"] },
+  { id: "gate.leaderboard", parent: "gate", label: "Leaderboard", pages: "^/gate/leaderboard(/|$)", api: "^/api/gate/leaderboard(/|$)", href: "/gate/leaderboard", files: ["client/src/pages/gate/GateLeaderboardPage.tsx"] },
+  { id: "gate.planner", parent: "gate", label: "Planner", pages: "^/gate/planner(/|$)", href: "/gate/planner", files: ["client/src/pages/gate/GatePlannerPage.tsx"] },
+  { id: "gate.notebook", parent: "gate", label: "Notebook", pages: "^/gate/notebook(/|$)", href: "/gate/notebook", files: ["client/src/pages/gate/GateNotebookPage.tsx"] },
+  { id: "gate.analytics", parent: "gate", label: "GATE analytics", pages: "^/gate/analytics(/|$)", href: "/gate/analytics", files: ["client/src/pages/gate/GateAnalyticsPage.tsx", "client/src/gate/insights/"] },
+  { id: "gate.syllabus", parent: "gate", label: "Syllabus", pages: "^/gate/syllabus(/|$)", href: "/gate/syllabus", files: ["client/src/pages/gate/GateSyllabusPage.tsx"] },
 
-  { id: "contests", label: "Contests", pages: "^/contests(/|$)", api: "^/api/(contests|live|hosted)(/|$)", flag: "contests", files: ["client/src/pages/ContestsPage.tsx", "client/src/pages/contests/", "client/src/components/contests/", "src/routes/hosted-contests.js", "src/routes/live.js", "src/contests.js"] },
-  { id: "contests.hosted", parent: "contests", label: "Make your own contest", pages: "^/contests/(new|c/|\\d+/)", api: "^/api/hosted(/|$)", files: ["client/src/pages/contests/", "client/src/components/contests/hosted/", "src/routes/hosted-contests.js", "src/contests.js"] },
-  { id: "contests.live", parent: "contests", label: "Live classes", api: "^/api/live(/|$)", files: ["src/routes/live.js"] },
+  { id: "practice", label: "Problems", pages: "^/(problems(/|$)|practice(/|$)|solve/(?!learn/))", api: "^/api/(problems|problem-statement)(/|$)", flag: "practice", href: "/problems", note: "/practice only redirects to /problems.", files: ["client/src/pages/ProblemsPage.tsx", "client/src/pages/SolvePage.tsx", "client/src/components/problems/", "client/src/components/solve/", "src/sources/"] },
+  { id: "practice.workshop", parent: "practice", label: "Workshop", pages: "^/workshop(/|$)", api: "^/api/forge(/|$)", flag: "workshop", href: "/workshop", files: ["client/src/pages/WorkshopPage.tsx", "client/src/components/workshop/", "src/routes/forge.js"] },
+  { id: "practice.sets", parent: "practice", label: "Problem sets", pages: "^/problems/sets(/|$)", api: "^/api/problem-sets(-for)?(/|$)", href: "/problems/sets", files: ["client/src/pages/ProblemSetsPage.tsx", "client/src/pages/ProblemSetPage.tsx", "src/routes/problem-sets.js", "content/problem-sets/"] },
+  { id: "practice.submissions", parent: "practice", label: "Submissions", pages: "^/submissions(/|$)", api: "^/api/submissions(/|$)", href: "/submissions", files: ["client/src/pages/SubmissionsPage.tsx", "client/src/components/submissions/", "src/routes/submissions.js"] },
 
-  { id: "social", label: "Social", pages: "^/social(/|$)", api: "^/api/(friends|messages|rooms|feed|social|chat)(/|$)", flag: "social", files: ["client/src/pages/SocialPage.tsx", "client/src/pages/social/", "client/src/components/social/", "src/routes/social.js", "src/routes/chat.js", "src/chat.js"] },
-  // Social's sections are tabs in the address (/social?tab=messages).
-  { id: "social.friends", parent: "social", label: "Friends", pages: "^/social\\?(.*&)?tab=friends(&|$)", api: "^/api/friends(/|$)", files: ["client/src/components/social/FriendsTab.tsx"] },
-  { id: "social.messages", parent: "social", label: "Messages", pages: "^/social\\?(.*&)?tab=messages(&|$)", api: "^/api/(chat|messages)(/|$)", files: ["client/src/components/social/MessagesTab.tsx", "client/src/components/social/chat/", "src/routes/chat.js", "src/chat.js"] },
-  { id: "social.rooms", parent: "social", label: "Solve rooms", pages: "^/social\\?(.*&)?tab=rooms(&|$)", api: "^/api/rooms(/|$)", files: ["client/src/components/social/RoomsTab.tsx"] },
-  { id: "social.leaderboard", parent: "social", label: "Leaderboard", pages: "^/social\\?(.*&)?tab=leaderboard(&|$)", files: ["client/src/components/social/LeaderboardTab.tsx"] },
+  { id: "contests", label: "Contests", pages: "^/contests(/|$)", api: "^/api/(contests|hosted|live/classes)(/|$)", flag: "contests", href: "/contests", files: ["client/src/pages/ContestsPage.tsx", "client/src/pages/contests/", "client/src/components/contests/", "src/routes/hosted-contests.js", "src/routes/contest-reminders.js", "src/routes/live.js", "src/contests.js"] },
+  { id: "contests.hosted", parent: "contests", label: "Make your own contest", pages: "^/contests/(new|c/|\\d+/)", api: "^/api/hosted(/|$)", href: "/contests/new", files: ["client/src/pages/contests/", "client/src/components/contests/hosted/", "src/routes/hosted-contests.js", "src/contests.js"] },
+  { id: "contests.live", parent: "contests", label: "Live classes (older API)", api: "^/api/live/classes(/|$)", note: "The older LiveClass API (/api/live/classes). Study rooms and calls are Live, a part of their own.", files: ["src/routes/live.js"] },
+
+  { id: "social", label: "Community", pages: "^/social(/|$)", api: "^/api/(friends|messages|rooms|feed|social|chat)(/|$)", flag: "social", href: "/social", files: ["client/src/pages/SocialPage.tsx", "client/src/pages/social/", "client/src/components/social/", "src/routes/social.js", "src/routes/chat.js", "src/chat.js"] },
+  // Community's sections are tabs in the address (/social?tab=messages).
+  { id: "social.friends", parent: "social", label: "Friends", pages: "^/social\\?(.*&)?tab=friends(&|$)", api: "^/api/friends(/|$)", href: "/social?tab=friends", files: ["client/src/components/social/people/FriendsTabInk.tsx"] },
+  { id: "social.messages", parent: "social", label: "Messages", pages: "^/(messages(/|$)|social\\?(.*&)?tab=messages(&|$))", api: "^/api/(chat|messages)(/|$)", href: "/social?tab=messages", note: "One messenger in Community; /messages only redirects here. The quick chat beside any page and the message pop-ups use the same chats.", files: ["client/src/pages/MessagesPage.tsx", "client/src/components/social/MessagesTab.tsx", "client/src/components/social/chat/", "client/src/components/social/MessageAlerts.tsx", "src/routes/chat.js", "src/chat.js", "src/push.js"] },
+  { id: "social.rooms", parent: "social", label: "Solve rooms", pages: "^/social\\?(.*&)?tab=rooms(&|$)", api: "^/api/rooms(/|$)", href: "/social?tab=rooms", files: ["client/src/components/social/RoomsTab.tsx"] },
+  { id: "social.leaderboard", parent: "social", label: "Leaderboard", pages: "^/social\\?(.*&)?tab=leaderboard(&|$)", href: "/social?tab=leaderboard", files: ["client/src/components/social/people/LeaderboardTabInk.tsx"] },
+  { id: "social.posts", parent: "social", label: "Posts and tags", pages: "^/social/(post|tag)/", note: "A single post (/social/post/<id>) and a tag's posts (/social/tag/<tag>).", files: ["client/src/pages/social/PostPageInk.tsx", "client/src/pages/social/HashtagPageInk.tsx"] },
+
+  { id: "live", label: "Live", pages: "^/live(/|$)", api: "^/api/live(?!/classes)(/|$)", href: "/live", note: "Study rooms, calls and live lectures. A tablet joins by QR at /live/d/<token> without signing in. How media travels is set in Admin → Live.", files: ["client/src/pages/live/", "client/src/live/", "client/src/components/live/", "src/routes/live-rooms.js", "src/live/"] },
+  { id: "explain", label: "Video explanations", pages: "^/explain/pad(/|$)", api: "^/api/explain(/|$)", note: "Videos members record under questions and lessons. The iPad pad (/explain/pad/<token>) opens from a one-time link without signing in.", files: ["client/src/explain/", "client/src/pages/explain/", "src/routes/explain.js"] },
 
   { id: "ai_tutor", label: "AI tutor", api: "^/api/(agent|ai)(/|$)", flag: "ai_tutor", files: ["client/src/components/agent/", "src/routes/agent.js"] },
+  { id: "voice", label: "Voice and Guru", pages: "^/teacher(/|$)", api: "^/api/voice(/|$)", note: "Talk to the site, the Guru tutor, Scene Voice and code by voice. Speech-to-text services are set in Admin → Voice recognition.", files: ["client/src/voice/", "src/routes/voice.js", "src/voice/"] },
 
-  { id: "analytics", label: "Analytics", pages: "^/analytics(/|$)", api: "^/api/(performance|stats)(/|$)", files: ["client/src/pages/AnalyticsPage.tsx", "client/src/components/analytics/"] },
-  { id: "achievements", label: "Achievements", pages: "^/achievements(/|$)", files: ["client/src/pages/AchievementsPage.tsx", "client/src/components/achievements/"] },
-  { id: "bookmarks", label: "Bookmarks", pages: "^/bookmarks(/|$)", api: "^/api/bookmarks(/|$)", files: ["client/src/pages/BookmarksPage.tsx"] },
-  { id: "profiles", label: "Profiles", pages: "^/(u|profile)(/|$)", api: "^/api/profiles(/|$)", files: ["client/src/pages/ProfilePage.tsx", "client/src/components/profile/"] },
+  { id: "analytics", label: "Analytics", pages: "^/(analytics|progress)(/|$)", api: "^/api/(performance|stats|analytics)(/|$)", href: "/analytics", note: "/progress only redirects here.", files: ["client/src/pages/AnalyticsPage.tsx", "client/src/pages/ink/AnalyticsInk.tsx", "src/analytics/summary.js", "src/routes/you.js"] },
+  { id: "achievements", label: "Milestones", pages: "^/(achievements|milestones)(/|$)", api: "^/api/milestones(/|$)", href: "/milestones", files: ["client/src/pages/AchievementsPage.tsx", "client/src/pages/ink/MilestonesInk.tsx", "src/milestones.js"] },
+  { id: "bookmarks", label: "Saved", pages: "^/(bookmarks|saved)(/|$)", api: "^/api/(bookmarks|saved)(/|$)", href: "/saved", files: ["client/src/pages/saved/", "src/routes/saved.js"] },
+  { id: "profiles", label: "Profiles", pages: "^/(u|profile)(/|$)", api: "^/api/profiles(/|$)", href: "/profile", files: ["client/src/pages/ProfilePage.tsx", "client/src/pages/ink/ProfileInk.tsx", "client/src/components/profile/"] },
 
   // Always on: sign-in, settings, the look and Admin can't be switched off here.
-  { id: "settings", label: "Settings and Appearance", pages: "^/(settings|theme)(/|$)", core: true, files: ["client/src/pages/SettingsPage.tsx", "client/src/pages/ThemeCentrePage.tsx", "client/src/components/account/", "client/src/components/look/"] },
-  { id: "auth", label: "Sign-in and sign-up", pages: "^/(auth|welcome)(/|$)", core: true, files: ["client/src/pages/AuthPage.tsx", "client/src/pages/WelcomePage.tsx", "src/routes/auth.js"] },
-  { id: "admin", label: "Admin", pages: "^/admin(/|$)", core: true, files: ["client/src/pages/AdminPage.tsx", "client/src/components/admin/", "src/routes/admin.js", "src/authz/"] },
+  { id: "settings", label: "Settings and Appearance", pages: "^/(settings|theme)(/|$)", core: true, href: "/settings", files: ["client/src/pages/SettingsPage.tsx", "client/src/pages/settings/", "client/src/pages/ThemeCentrePage.tsx", "client/src/components/account/", "client/src/components/look/"] },
+  { id: "auth", label: "Sign-in, sign-up and password reset", pages: "^/(auth|welcome|reset)(/|$)", core: true, href: "/auth", note: "Sign in (/auth), a reset link (/reset/<token>) and the first-run welcome. Open while the site is in private mode.", files: ["client/src/pages/auth/AuthInk.tsx", "client/src/pages/auth/ResetInk.tsx", "client/src/pages/WelcomePage.tsx", "src/routes/auth.js", "src/password-reset.js"] },
+  { id: "staff_pages", label: "Staff pages", pages: "^/(kit|motion-lab|engineering-(studio|design|preview|gallery|prototype))(/|$)", core: true, href: "/kit", note: "The kit gallery, the animation gallery and the Engineering studios. Staff permissions guard them; this map does not.", files: ["client/src/pages/kit/", "client/src/motion/", "client/src/components/admin/AdminRoute.tsx"] },
+  { id: "admin", label: "Admin", pages: "^/admin(/|$)", core: true, href: "/admin", note: "In the sidebar for every staff member. Each section below is open to staff with its permission (Admin → Staff access), or to the owner alone.", files: ["client/src/pages/AdminPage.tsx", "client/src/components/admin/", "src/routes/admin.js", "src/authz/"] },
 ];
 
 /* ── One part per subject, read from the content itself, so a new subject
@@ -97,14 +118,26 @@ function subjectParts() {
   } catch {
     /* no notes folder */
   }
-  // Learn subjects: content/nexus/<id>.json (the DSA course is its own part above).
+  // Courses subjects: content/nexus/<id>.json (the DSA course is its own part
+  // above).
   try {
     for (const f of fs.readdirSync(path.join(ROOT, "content/nexus")).sort()) {
       const id = f.replace(/\.json$/, "");
       if (!f.endsWith(".json") || !SLUG.test(id) || id === "dsa") continue;
       const subj = readJson(`content/nexus/${f}`);
       if (!subj || typeof subj.name !== "string") continue;
-      out.push({ id: `learn.${id}`, parent: "learn", label: subj.name, order: subj.order ?? 999, pages: `^/learn/${id}(/|$)`, api: `^/api/nexus/[a-z-]+/${id}(/|$)`, files: [`content/nexus/${f}`] });
+      const written = fs.existsSync(path.join(ROOT, `content/gate-notes/${id}/_meta.json`));
+      out.push({
+        id: `learn.${id}`,
+        parent: "learn",
+        label: subj.name,
+        order: subj.order ?? 999,
+        pages: `^/(courses|learn)/${id}(/|$)`,
+        api: `^/api/nexus/[a-z-]+/${id}(/|$)`,
+        href: `/courses/${id}`,
+        note: written ? "Written lessons (see Written lessons)." : "No written lessons yet: its Lessons tab lists the subject's topic pages.",
+        files: [`content/nexus/${f}`],
+      });
     }
   } catch {
     /* no subjects folder */
@@ -117,7 +150,7 @@ function subjectParts() {
       const id = m[1];
       const files = [`client/src/learn/content/dsa/${id}/`];
       if (fs.existsSync(path.join(ROOT, `src/learn/problems/${id}.json`))) files.push(`src/learn/problems/${id}.json`);
-      out.push({ id: `learn.dsa.${id}`, parent: "learn.dsa", label: m[2].replace(/\\'/g, "'"), order: order++, pages: `^/learn/dsa/(${id}|skill/${id})(/|$)`, files });
+      out.push({ id: `learn.dsa.${id}`, parent: "learn.dsa", label: m[2].replace(/\\'/g, "'"), order: order++, pages: `^/(courses|learn)/dsa/(${id}|skill/${id})(/|$)`, href: `/courses/dsa/${id}`, files });
     }
   } catch {
     /* no syllabus */
@@ -131,18 +164,29 @@ PARTS.push(...subjectParts());
    choices are "team" (visible: whoever has the permission) and "owner only"
    (hidden). ──────────────────────────────────────────────────────────── */
 const ADMIN_FILES = {
-  overview: ["client/src/components/admin/OverviewSection.tsx"],
-  users: ["client/src/components/admin/UsersSection.tsx", "client/src/components/admin/UserDrawer.tsx"],
-  staff: ["client/src/components/admin/StaffAccessSection.tsx", "src/authz/sections.js"],
-  moderation: ["client/src/components/admin/ModerationSection.tsx", "src/authz/content.js"],
-  site: ["client/src/components/admin/SiteSection.tsx", "src/authz/site-settings.js"],
-  sitemap: ["client/src/components/admin/SiteMapSection.tsx", "src/sitemap.js"],
-  ai: ["client/src/components/admin/AiSection.tsx", "src/ai/"],
-  runners: ["client/src/components/admin/RunnersSection.tsx", "client/src/components/admin/CompilersPanels.tsx", "src/runners.js"],
-  sources: ["client/src/components/admin/SourcesSection.tsx", "src/routes/sources.js", "src/sources/"],
-  authored: ["client/src/components/admin/AuthoredSection.tsx", "client/src/pages/AuthorProblemPage.tsx", "src/routes/authoring.js", "src/authoring.js"],
-  announcements: ["client/src/components/admin/SiteSection.tsx"],
-  audit: ["client/src/components/admin/AuditSection.tsx"],
+  overview: ["client/src/components/admin/console/ink/DashboardInk.tsx"],
+  users: ["client/src/components/admin/console/ink/UsersInk.tsx", "client/src/components/admin/UserDrawer.tsx"],
+  staff: ["client/src/components/admin/console/ink/StaffInk.tsx", "src/authz/sections.js"],
+  moderation: ["client/src/components/admin/console/ink/ModerationInk.tsx", "src/authz/content.js"],
+  site: ["client/src/components/admin/console/ink/SettingsInk.tsx", "src/authz/site-settings.js"],
+  sitemap: ["client/src/components/admin/console/ink/SiteMapInk.tsx", "src/sitemap.js"],
+  ai: ["client/src/components/admin/console/ink/AiInk.tsx", "src/ai/"],
+  runners: ["client/src/components/admin/console/ink/RunnersInk.tsx", "src/runners.js"],
+  sources: ["client/src/components/admin/console/ink/SourcesInk.tsx", "src/routes/sources.js", "src/sources/"],
+  authored: ["client/src/components/admin/console/ink/AuthoredInk.tsx", "client/src/pages/AuthorProblemPage.tsx", "src/routes/authoring.js", "src/authoring.js"],
+  announcements: ["client/src/components/admin/console/ink/AnnouncementsInk.tsx"],
+  audit: ["client/src/components/admin/console/ink/AuditInk.tsx"],
+  live: ["client/src/components/admin/console/ink/LiveInk.tsx", "src/live/config.js"],
+  voice: ["client/src/components/admin/console/ink/VoiceInk.tsx", "src/voice/stt.js"],
+  system: ["client/src/components/admin/console/ink/SystemInk.tsx"],
+};
+// The names the console shows (client/src/pages/AdminPage.tsx), where they differ from src/authz/sections.js.
+const ADMIN_LABEL = { overview: "Dashboard", site: "Settings", authored: "Authored problems" };
+const ADMIN_NOTE = {
+  overview: "The status board: what needs you first, the key numbers and the last 30 days.",
+  live: "How study rooms and calls connect, and the monthly video limit.",
+  voice: "Speech-to-text services for Indian speech, used in turn within their free limits.",
+  system: "The server and database right now; signing everyone out is the owner's alone.",
 };
 // /admin/<section> ("site" is /admin/settings); the Dashboard is /admin itself.
 const ADMIN_SLUG = (id) => (id === "overview" ? "/?(\\?(?![^#]*section=)|$)" : `/${id === "site" ? "settings" : id}(/|\\?|$)`);
@@ -152,13 +196,19 @@ const ADMIN_SLUG = (id) => (id === "overview" ? "/?(\\?(?![^#]*section=)|$)" : `
     ...SECTIONS.slice(0, 2),
     { id: "staff", label: "Staff access", paths: [/^\/api\/admin\/staff-access(\/|$)/] },
     ...SECTIONS.slice(2),
+    // Sections the console has that src/authz/sections.js does not list (their routes need site.settings, ai.manage or analytics.view).
+    { id: "live", label: "Live", paths: [/^\/api\/admin\/live(\/|$)/] },
+    { id: "voice", label: "Voice recognition", paths: [/^\/api\/admin\/voice-(stt|tts)(\/|$)/] },
+    { id: "system", label: "Server health", paths: [/^\/api\/admin\/system(\/|$)/] },
   ];
   for (const sec of list) {
     PARTS.push({
       id: `admin.${sec.id}`,
       parent: "admin",
-      label: sec.label,
+      label: ADMIN_LABEL[sec.id] || sec.label,
       adminSection: true,
+      href: sec.id === "overview" ? "/admin" : `/admin/${sec.id === "site" ? "settings" : sec.id}`,
+      note: ADMIN_NOTE[sec.id],
       // Its own address (client/src/components/admin/console/addresses.ts) or an old ?section= link.
       pages: `^/admin${ADMIN_SLUG(sec.id)}|^/admin\\?(.*&)?section=${sec.id}(&|$)`,
       api: sec.paths.map((re) => `(?:${re.source})`).join("|"),

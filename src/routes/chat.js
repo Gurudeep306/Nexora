@@ -216,7 +216,11 @@ function createChatRouter({ realtime, isTrustedOrigin, catalog, gate }) {
 
   router.get("/api/chat/conversations", h(async (req, res) => res.json({ ok: true, ...(await chat.listFor(me(req))) })));
   router.get("/api/chat/unread", h(async (req, res) => res.json({ ok: true, ...(await chat.unread(me(req))) })));
-  router.get("/api/chat/search", h(async (req, res) => res.json({ ok: true, ...(await chat.search(me(req), req.query.q)) })));
+  // ?c=<conversation id> searches one chat (its ⌘F search); without it, all of yours.
+  router.get("/api/chat/search", h(async (req, res) => {
+    const c = Number(req.query.c);
+    res.json({ ok: true, ...(await chat.search(me(req), req.query.q, { conversationId: Number.isInteger(c) && c > 0 ? c : null })) });
+  }));
 
   router.post("/api/chat/dm", h(async (req, res) => {
     const id = await chat.openDm(me(req), String(req.body?.username || ""));

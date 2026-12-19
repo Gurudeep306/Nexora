@@ -943,7 +943,7 @@
     {
       "n": 11,
       "id": "11-design",
-      "title": "System design",
+      "title": "Designing real systems",
       "purpose": "Put it all together, and defend every decision under load and failure.",
       "lessons": [
         {

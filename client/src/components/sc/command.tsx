@@ -47,18 +47,21 @@ function CommandDialog({
   children: React.ReactNode
 }) {
   return (
-    <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
+    // A search box has nothing to lose: Escape always closes (no "Discard changes?").
+    <Dialog guard={false} {...props}>
       <DialogContent
+        data-command=""
         className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
+          "ink-instant top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
           className
         )}
         showCloseButton={showCloseButton}
       >
+        {/* Inside the popup: outside it, the hidden title sat in the page with no landmark (axe "region"). */}
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
         {children}
       </DialogContent>
     </Dialog>
@@ -182,8 +185,20 @@ function CommandShortcut({
   )
 }
 
+/** Nexora Ink (01 §11.26): the palette's hint row, e.g. "↵ open · ⌘↵ new tab · esc close". */
+function CommandFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="command-footer"
+      className={cn("flex items-center gap-3 px-3 py-2 text-xs text-ui-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
 export {
   Command,
+  CommandFooter,
   CommandDialog,
   CommandInput,
   CommandList,

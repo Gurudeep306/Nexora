@@ -1,6 +1,7 @@
 // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "@/lib/utils"
+import { ProgressRule } from "@/components/ink/ProgressRule"
 
 function Progress({
   className,
@@ -8,18 +9,16 @@ function Progress({
   value,
   ...props
 }: ProgressPrimitive.Root.Props) {
+  // Nexora Ink (01 §11.31): every bar is the progress rule (components/ink/ProgressRule).
+  void children
   return (
-    <ProgressPrimitive.Root
-      value={value}
-      data-slot="progress"
-      className={cn("flex flex-wrap gap-3", className)}
-      {...props}
-    >
-      {children}
-      <ProgressTrack>
-        <ProgressIndicator />
-      </ProgressTrack>
-    </ProgressPrimitive.Root>
+    <ProgressRule
+      value={value ?? 0}
+      max={props.max ?? 100}
+      indeterminate={value == null}
+      label={props["aria-label"]}
+      className={typeof className === "string" ? className : undefined}
+    />
   )
 }
 

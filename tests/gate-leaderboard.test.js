@@ -133,4 +133,45 @@ test('leaderboard API: boards, scopes and the rule', async () => {
   };
   walk(week.body);
   for (const s of strings) assert.ok(!/\s/.test(s), `no sentences in the answer: "${s}"`);
+  // Settings → Privacy "Show me on leaderboards: off" (06 E5): gone from the
+  // boards at once, for everyone; you still see your own row, with no rank.
+  assert.equal((await post('/api/settings', cookie, { show_on_boards: '0' })).ok, true);
+  const hidden = await board('?period=week');
+  assert.deepEqual(hidden.body.rows.map((r) => r.username), ['crammer', friendly]);
+  assert.equal(hidden.body.eligible, 2);
+  assert.equal(hidden.body.you.rank, null);
+  assert.equal(hidden.body.you.offBoards, true);
+  assert.ok(!(await board('?scope=friends')).body.rows.some((r) => r.username === me));
+  assert.ok(!(await board('?period=week', false)).body.rows.some((r) => r.username === me));
+});
+
+test('rankBoard: the deleted-member account is never ranked, in any board or scope', () => {
+  const row = (username, score) => ({ username, attempted: LEADERBOARD_MIN_ANSWERS + 5, correct: 10, score, activeDays: 30 });
+  const rows = [row('deleted-member', 999), row('a', 50), row('b', 40)];
+  for (const board of ['marks', 'consistent']) {
+    const out = rankBoard(rows, { board });
+    assert.deepEqual(out.rows.map((r) => r.username).sort(), ['a', 'b']);
+    assert.equal(out.eligible, 2);
+  }
+  const scoped = rankBoard(rows, { members: new Set(['deleted-member', 'a']), you: 'a' });
+  assert.deepEqual(scoped.rows.map((r) => r.username), ['a']);
+  assert.equal(scoped.you.rank, 1);
+});
+
+test('rankBoard: members who left the boards (Settings → Privacy) are never ranked; they see their own row as off the boards', () => {
+  const row = (username, score) => ({ username, attempted: LEADERBOARD_MIN_ANSWERS + 5, correct: 10, score, activeDays: 30 });
+  const rows = [row('quiet', 999), row('a', 50), row('b', 40)];
+  const off = new Set(['quiet']);
+  for (const board of ['marks', 'consistent']) {
+    const out = rankBoard(rows, { board, off, you: 'a' });
+    assert.deepEqual(out.rows.map((r) => r.username), ['a', 'b']);
+    assert.equal(out.eligible, 2);
+    assert.equal(out.you.rank, 1);
+  }
+  const own = rankBoard(rows, { off, you: 'quiet' });
+  assert.equal(own.you.rank, null);
+  assert.equal(own.you.offBoards, true);
+  assert.equal(own.you.score, 999);
+  const friends = rankBoard(rows, { off, members: new Set(['quiet', 'b']), you: 'b' });
+  assert.deepEqual(friends.rows.map((r) => r.username), ['b']);
 });

@@ -109,6 +109,14 @@ jobs:
       # cache that the offline test in tests/engineering-check.test.js reads.
       - name: Engineering plan
         run: node scripts/engineering/check-plan.mjs
+      # The cited sources' text, kept between runs: a source site that is briefly
+      # down no longer fails the check once it has been read (rule 9 reads this cache).
+      - name: Engineering sources cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/engineering-sources
+          key: engineering-sources-${{ hashFiles('content/engineering/**/lesson.json') }}
+          restore-keys: engineering-sources-
       - name: Engineering content (npm run engineering:check)
         run: npm run engineering:check
       - name: Tests (incl. cloud-database end-to-end)

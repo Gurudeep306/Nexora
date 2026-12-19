@@ -40,6 +40,8 @@ export interface Conversation {
   lastReadId: number
   muted: boolean
   request: boolean
+  /** Archived by me: out of the list until a new message or I bring it back. */
+  archived?: boolean
   inviteToken?: string | null
   lastMessageAt?: string
   members: Member[]

@@ -142,3 +142,18 @@ test('rewriting keeps outside links and protocol-relative paths as they are', ()
   assert.equal(out.body.toString(), '<a href="/lab/shop/a">x</a><a href="//cdn.example/x">y</a><a href="https://e.example/">z</a><form action=\'/lab/shop/f\'>');
   assert.equal(out.headers[2][1], String(out.body.length));
 });
+
+test('every lab link on the Labs page opens an address its app serves', () => {
+  // The Labs page once linked to /lab/checkout/, which the shop doesn't serve (it has /cart and /orders): a 404.
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+  const page = fs.readFileSync(path.join(root, 'client/src/pages/engineering/hub/LabsPage.tsx'), 'utf8');
+  const links = [...page.matchAll(/href="\/lab\/([a-z0-9-]+)(\/[^"]*)"/g)].filter((m) => m[1] !== 'net');
+  assert.ok(links.length >= 1, 'the Labs page links to a lab app');
+  for (const [, app, where] of links) {
+    const server = fs.readFileSync(path.join(root, 'content/engineering/lab-apps', app, 'server.js'), 'utf8');
+    const served = [...server.matchAll(/app\.get\('([^']+)'/g)].map((m) => m[1]);
+    assert.ok(served.includes(where), `/lab/${app}${where} is served (the app serves ${served.join(', ')})`);
+  }
+});

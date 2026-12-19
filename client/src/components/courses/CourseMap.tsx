@@ -78,7 +78,7 @@ const SubjectBox = memo(function SubjectBox({ data, selected }: NodeProps<Subjec
       </div>
       <div className="cm-status">
         {s.soon
-          ? `${s.chapters.length} modules · coming soon`
+          ? 'Coming soon'
           : state === 'new'
           ? `${s.chapters.length} chapters · ${s.pyqs ? `${s.pyqs} GATE questions` : `${s.lessons} lessons`}`
           : `${doneChapters} of ${s.chapters.length} chapters · ${pct(progress?.done ?? 0)}`}
