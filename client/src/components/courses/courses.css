@@ -309,74 +309,6 @@
   }
 }
 
-/* ── list view ─────────────────────────────────────────────────────────── */
-.cl-stream + .cl-stream {
-  margin-top: 28px;
-}
-.cl-stream h2 {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  margin: 0 0 10px;
-}
-.cl-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 12px;
-}
-.cl-subject {
-  border-radius: 16px;
-  padding: 14px 16px;
-  background-color: var(--color-bg-surface);
-}
-.cl-subject[data-state='new'] {
-  opacity: 0.78;
-}
-.cl-subject-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.cl-subject-head a {
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-.cl-subject-head > span {
-  flex: none;
-  white-space: nowrap;
-}
-.cl-chapters {
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 4px;
-}
-.cl-chapters li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--color-text-secondary);
-}
-.cl-chapters li[data-done] {
-  color: var(--color-text-primary);
-}
-.cl-dot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1.5px var(--cl-tone, var(--color-accent-brand));
-}
-.cl-chapters li[data-going] .cl-dot {
-  background: linear-gradient(90deg, var(--cl-tone, var(--color-accent-brand)) 50%, transparent 50%);
-}
-.cl-chapters li[data-done] .cl-dot {
-  background: var(--cl-tone, var(--color-accent-brand));
-}
-
 /* ── a subject's own web, full size (SubjectWeb) ───────────────────────── */
 .sw {
   margin: 0 0 28px;
@@ -528,6 +460,9 @@
   align-items: center;
   gap: 8px 14px;
   margin: 0 0 18px;
+}
+.ct-wait {
+  min-height: 16px; /* the current lesson's dot, the trail's tallest part */
 }
 .ct-chapter {
   font-size: 13px;

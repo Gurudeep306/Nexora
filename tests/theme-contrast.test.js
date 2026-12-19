@@ -222,3 +222,93 @@ test('Nexora Ink: the generated CSS defines every token in both modes, only unde
     }
   }
 });
+
+test('Nexora Ink: sanitizeLookV7 migrates every saved look (01 §4.2, 06 E6)', async () => {
+  const { sanitizeLookV7, lookAttributesV7, DEFAULT_LOOK, DEFAULT_LOOK_V7 } = await theme('look.ts');
+  const D = { v: 7, textSize: 'md', readFont: 'book', reduceMotion: 'system', underlineLinks: false };
+  assert.deepEqual(DEFAULT_LOOK_V7, D);
+  // garbage never throws
+  for (const g of [null, undefined, [], 'x', 42, { v: 'seven' }]) assert.deepEqual(sanitizeLookV7(g), D, JSON.stringify(g));
+  // today's v6 default
+  assert.deepEqual(sanitizeLookV7(DEFAULT_LOOK), D);
+  // a v6 look with every retired key set: only size and reading font carry over
+  const v6 = { ...DEFAULT_LOOK, textSize: 'xl', readFont: 'lexend', accent: 'jade', ink: 'soft', uiFont: 'sora', headingFont: 'fraunces', corners: 'round', tabStyle: 'pill', iconSet: 'phosphor', codeFont: 'fira', solutionFont: 'kalam', drawings: 'on' };
+  assert.deepEqual(sanitizeLookV7(v6), { ...D, textSize: 'lg', readFont: 'plain' });
+  assert.equal(sanitizeLookV7({ ...DEFAULT_LOOK, textSize: 'small' }).textSize, 'sm');
+  assert.equal(sanitizeLookV7({ ...DEFAULT_LOOK, textSize: 'large' }).textSize, 'lg');
+  assert.equal(sanitizeLookV7({ ...DEFAULT_LOOK, readFont: 'newsreader' }).readFont, 'book');
+  assert.equal(sanitizeLookV7({ ...DEFAULT_LOOK, readFont: 'theme' }).readFont, 'book');
+  // a v3 look with the old fontSize names
+  assert.equal(sanitizeLookV7({ v: 3, fontSize: 'huge', theme: 'midnight' }).textSize, 'lg');
+  assert.equal(sanitizeLookV7({ v: 3, fontSize: 'normal' }).textSize, 'md');
+  // a v7 look keeps its choices; bad values fall back
+  const own = { v: 7, textSize: 'sm', readFont: 'plain', reduceMotion: 'on', underlineLinks: true };
+  assert.deepEqual(sanitizeLookV7(own), own);
+  assert.deepEqual(sanitizeLookV7({ v: 7, textSize: 'huge', readFont: 'comic', reduceMotion: 'yes', underlineLinks: 'true' }), D);
+  // attributes: only what differs from the default is written
+  assert.deepEqual(lookAttributesV7(D), { 'data-ink-size': undefined, 'data-reading-font': undefined, 'data-reduce-motion': undefined, 'data-underline-links': undefined });
+  assert.deepEqual(lookAttributesV7(own), { 'data-ink-size': 'sm', 'data-reading-font': 'plain', 'data-reduce-motion': 'on', 'data-underline-links': 'on' });
+  // the first-paint script runs the function's own source: it must not reach outside itself
+  const src = sanitizeLookV7.toString();
+  const fn = new Function(`return (${src})`)();
+  assert.deepEqual(fn(v6), sanitizeLookV7(v6));
+});
+
+test('Nexora Ink code theme: every token colour passes 4.5:1, at most four colours plus error (01 §12)', async () => {
+  const { INK, INK_CODE } = await inkModule();
+  const { contrast, hexToOklch } = await colorModule();
+  const c = (a, b) => contrast(hexToOklch(a), hexToOklch(b));
+  const { buildAll } = await import(pathToFileURL(path.join(__dirname, '..', 'client', 'scripts', 'theme', 'build-code-themes.mjs')).href);
+  const built = await buildAll();
+  const fs = await import('node:fs');
+  const failures = [];
+  for (const mode of ['dark', 'light']) {
+    const k = INK[mode];
+    const code = INK_CODE[mode];
+    for (const role of ['text', 'keyword', 'quiet', 'constant', 'invalid']) {
+      for (const [name, bg] of [['bg', k.bg], ['surface-1', k.surface1], ['surface-2', k.surface2], ['current line', code.currentLine]]) {
+        const r = c(code[role], bg);
+        if (r < 4.5) failures.push(`${mode} ${role} on ${name}: ${r.toFixed(2)}`);
+      }
+    }
+    const file = path.join(__dirname, '..', 'client', 'src', 'theme', 'code', `nexora-ink-${mode}.json`);
+    assert.equal(fs.readFileSync(file, 'utf8'), built[mode], `${mode} JSON is stale: run node client/scripts/theme/build-code-themes.mjs`);
+    const json = JSON.parse(built[mode]);
+    const hues = new Set(json.tokenColors.map((t) => t.settings.foreground.toUpperCase()));
+    hues.delete(code.invalid.toUpperCase());
+    assert.ok(hues.size <= 4, `${mode}: ${hues.size} token colours (${[...hues].join(', ')}), at most 4 plus error`);
+  }
+  assert.deepEqual(failures, []);
+});
+
+/* ─────────────── Nexora Ink figure grammar (docs/redesign/03 §G1) ─────────────── */
+
+test('Nexora Ink figures: --fig-line passes 3:1 on the page (WCAG 1.4.11); figure text uses --fig-index at 4.5:1', async () => {
+  const { INK } = await inkModule();
+  const { contrast, hexToOklch, mixOklab } = await colorModule();
+  const fs = require('node:fs');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'motion', 'motion.css'), 'utf8');
+  // The ramp as written in motion.css: color-mix(in oklab, var(--text) N%, var(--bg)).
+  const pct = (name) => Number(css.match(new RegExp(`${name}:\\s*color-mix\\(in oklab, var\\(--text\\) (\\d+)%, var\\(--bg\\)\\)`))[1]);
+  const ramp = { ink: pct('--fig-ink'), line: pct('--fig-line'), quiet: pct('--fig-quiet'), faint: pct('--fig-faint'), wash: pct('--fig-wash') };
+  assert.deepEqual(ramp, { ink: 92, line: 70, quiet: 45, faint: 20, wash: 7 }, 'the five strengths of 03 §G1');
+  assert.match(css, /--fig-index:\s*var\(--text-3\)/);
+  for (const mode of ['dark', 'light']) {
+    const t = INK[mode];
+    // color-mix(in oklab, text p%, bg): mixOklab takes the share of its first colour.
+    const mix = (p) => mixOklab(hexToOklch(t.text), hexToOklch(t.bg), p / 100);
+    const bg = hexToOklch(t.bg);
+    assert.ok(contrast(mix(ramp.line), bg) >= 3, `${mode} --fig-line on --bg: ${contrast(mix(ramp.line), bg).toFixed(2)}`);
+    assert.ok(contrast(mix(ramp.ink), bg) >= 4.5, `${mode} --fig-ink on --bg`);
+    // Text on a current (ink-filled) cell is the paper colour.
+    assert.ok(contrast(bg, mix(ramp.ink)) >= 4.5, `${mode} paper text on --fig-ink`);
+    assert.ok(contrast(hexToOklch(t.text3), bg) >= 4.5, `${mode} --fig-index (text-3) on --bg`);
+    assert.ok(contrast(hexToOklch(t.text3), mix(ramp.wash)) >= 4.5, `${mode} --fig-index on --fig-wash`);
+    assert.ok(contrast(hexToOklch(t.link), bg) >= 3, `${mode} --fig-accent on --bg`);
+  }
+  // Quiet and faint are for strokes and fills only, never text: no figure text rule may use them as fill.
+  const inkPart = css.slice(css.indexOf('Nexora Ink: the figure grammar'));
+  for (const m of inkPart.matchAll(/\{[^}]*\}/g)) {
+    if (/font:/.test(m[0])) assert.doesNotMatch(m[0], /fill:\s*var\(--fig-(?:quiet|faint)\)/, `text drawn in quiet or faint: ${m[0]}`);
+  }
+});

@@ -1,0 +1,56 @@
+/*
+  Admin → Staff access under Nexora Ink (06 §F4). Prefix sti-: a hairline
+  table, roles as plain words, the matrix in a side sheet with a segmented
+  None / View / Change per section, grouped like the sidebar.
+*/
+:root[data-ui='ink'] .sti { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding-block-end: var(--s8); }
+:root[data-ui='ink'] .sti-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .sti-sub { margin: 0; max-inline-size: 60ch; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-quiet, :root[data-ui='ink'] .sti-meta { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-block { display: block; }
+:root[data-ui='ink'] .sti-error { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-failed, :root[data-ui='ink'] .sti-empty { display: grid; justify-items: start; gap: var(--s3); }
+:root[data-ui='ink'] .sti-failed p, :root[data-ui='ink'] .sti-empty p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-note { margin: 0; padding: var(--s3) var(--s4); border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* The table */
+:root[data-ui='ink'] .sti-table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-table th { block-size: 36px; padding: 0 var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); text-align: start; font-weight: var(--w-label); }
+:root[data-ui='ink'] .sti-table td { block-size: 56px; padding: var(--s2) var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); vertical-align: middle; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .sti-c-role { inline-size: 110px; }
+:root[data-ui='ink'] .sti-c-access { inline-size: 124px; }
+:root[data-ui='ink'] td.sti-c-access { color: var(--text); }
+:root[data-ui='ink'] .sti-c-last { inline-size: 170px; }
+:root[data-ui='ink'] .sti-c-more { inline-size: 52px; text-align: end !important; }
+:root[data-ui='ink'] .sti-member { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .sti-member-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .sti-name { overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .sti-you { color: var(--text-2); font-weight: var(--w-ui); }
+
+/* The add dialog */
+:root[data-ui='ink'] .sti-form { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .sti-found { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .sti-pick { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--s3); inline-size: 100%; padding: var(--s2); border: 0; border-radius: var(--r-sm); background: none; text-align: start; cursor: pointer; }
+:root[data-ui='ink'] .sti-pick > :first-child { grid-row: span 2; }
+:root[data-ui='ink'] .sti-pick:hover { background-color: var(--surface-2); }
+:root[data-ui='ink'] :is(.sti-pick, .sti-link):focus-visible { outline: var(--focus-w, 2px) solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+
+/* The sheet and the matrix */
+:root[data-ui='ink'] .sti-sheet-body { display: grid; gap: var(--s6); }
+:root[data-ui='ink'] .sti-sec { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .sti-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-row { display: flex; flex-wrap: wrap; gap: var(--s3); }
+:root[data-ui='ink'] .sti-switchrow { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+:root[data-ui='ink'] .sti-group { display: grid; }
+:root[data-ui='ink'] .sti-group-h { margin: var(--s3) 0 var(--s1); color: var(--text-3); font: var(--w-label) var(--t-cap) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-cell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); padding-block: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .sti-cell-name { min-inline-size: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .sti-link { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: inherit; }
+
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .sti-wide { display: none; }
+  :root[data-ui='ink'] .sti-c-role { inline-size: 90px; }
+  :root[data-ui='ink'] .sti-c-access { display: none; }
+  :root[data-ui='ink'] .sti-c-more { inline-size: 48px; }
+}

@@ -1,0 +1,99 @@
+/* The Feed under Nexora Ink (docs/redesign/05 §3.1): flat rows, no boxes
+   in boxes; the only box in a post is its linked object tile. */
+
+:root[data-ui='ink'] .fdi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); max-inline-size: 640px; margin-inline: auto; }
+:root[data-ui='ink'] .fdi[data-rail] { grid-template-columns: minmax(0, 640px) 300px; max-inline-size: 988px; }
+:root[data-ui='ink'] .fdi-col { min-inline-size: 0; }
+
+/* Following | Explore | Saved: a segmented control, 32 tall. */
+:root[data-ui='ink'] .fdi-seg {
+  display: inline-grid; grid-auto-flow: column; gap: 2px; margin-block-end: var(--s4);
+  padding: 2px; border-radius: var(--r-sm); background-color: var(--surface-1);
+}
+:root[data-ui='ink'] .fdi-seg-item {
+  block-size: 28px; padding-inline: var(--s3); border: 0; border-radius: calc(var(--r-sm) - 2px);
+  background: none; color: var(--text-2); cursor: pointer; font: var(--w-label) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .fdi-seg-item:hover { color: var(--text); }
+:root[data-ui='ink'] .fdi-seg-item[aria-pressed='true'] { background-color: var(--surface-3); color: var(--text); box-shadow: var(--shadow-1); }
+@media (pointer: coarse) {
+  :root[data-ui='ink'] .fdi-seg-item { block-size: 40px; }
+}
+
+/* The composer row: no box, a hairline below. */
+:root[data-ui='ink'] .fdi-composer { padding-block: var(--s3) var(--s4); box-shadow: inset 0 -1px 0 var(--hair); }
+
+/* Posts: flat, hairline-separated rows (PostCard until PostRowInk replaces it). */
+:root[data-ui='ink'] .fdi [role='feed'] > .space-y-3 > * + * { margin-block-start: 0; }
+:root[data-ui='ink'] .fdi .so-post.card {
+  border: 0; border-radius: 0; box-shadow: inset 0 -1px 0 var(--hair);
+  background-color: transparent; background-image: none;
+  padding-inline: 0; padding-block: var(--s4) var(--s2);
+}
+:root[data-ui='ink'] .fdi .so-post.card:hover { background-color: transparent; }
+:root[data-ui='ink'] .fdi .so-post .card,
+:root[data-ui='ink'] .fdi .so-post .ui-solid { border-radius: var(--r-sm); box-shadow: none; background-color: var(--surface-2); background-image: none; }
+
+/* Empty: no box, left-aligned, one sentence and one action. */
+:root[data-ui='ink'] .fdi-empty { display: grid; justify-items: start; gap: var(--s3); padding-block: var(--s6); color: var(--text-2); font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .fdi-empty p { margin: 0; }
+:root[data-ui='ink'] .fdi [role='feed'] > .card { border: 0; box-shadow: none; background: transparent; padding: 0; }
+
+/* New posts: the only floating thing, an ink pill. */
+:root[data-ui='ink'] .fdi-fresh-anchor { position: sticky; inset-block-start: calc(var(--topbar) + var(--s3)); z-index: var(--z-sticky); block-size: 0; display: flex; justify-content: center; }
+:root[data-ui='ink'] .fdi-fresh {
+  display: inline-flex; align-items: center; gap: 6px; block-size: 32px; padding-inline: var(--s4);
+  border: 0; border-radius: var(--r-full); background-color: var(--primary); color: var(--on-primary);
+  font: var(--w-label) var(--t-sm) / 1 var(--font-ui); cursor: pointer; box-shadow: var(--shadow-float);
+  animation: fdi-drop 150ms var(--ease-enter);
+}
+@keyframes fdi-drop { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .fdi-fresh { animation: none; }
+}
+
+/* The rail: plain blocks, no boxes. */
+:root[data-ui='ink'] .fdi-rail { display: grid; align-content: start; gap: var(--s6); position: sticky; inset-block-start: calc(var(--topbar) + var(--s4)); }
+:root[data-ui='ink'] .fdi-rail .card { border: 0; box-shadow: none; background: transparent; padding: 0; }
+:root[data-ui='ink'] .fdi-rail-h { margin: 0 0 var(--s2); color: var(--text-3); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .fdi-topics { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .fdi-topics a {
+  display: flex; justify-content: space-between; gap: var(--s3); padding-block: 6px;
+  color: var(--text); text-decoration: none; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .fdi-topics a:hover { color: var(--link); }
+:root[data-ui='ink'] .fdi-topics a span:last-child { color: var(--text-3); }
+:root[data-ui='ink'] .fdi-find { display: inline-flex; align-items: center; gap: 6px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Post rows (PostCard under useInk): a post takes focus for j/k; the
+   action row is Reply, Like, Repost, Save, Share in --text-2. Liked and
+   saved are personal marks, filled in --text, never red or accent. */
+:root[data-ui='ink'] .fdi .so-post[data-post] { outline: none; }
+:root[data-ui='ink'] .fdi .so-post[data-post]:focus-visible { box-shadow: inset 0 -1px 0 var(--hair), inset var(--focus-w) 0 0 var(--link); }
+:root[data-ui='ink'] .so-acts-ink .so-act { block-size: 32px; min-inline-size: 32px; border-radius: var(--r-sm); color: var(--text-2); background: none; }
+:root[data-ui='ink'] .so-acts-ink .so-act svg { inline-size: 16px; block-size: 16px; }
+:root[data-ui='ink'] .so-acts-ink .so-act span { color: var(--text-3); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .so-acts-ink .so-act:hover { color: var(--text); background-color: var(--hover); }
+:root[data-ui='ink'] .so-acts-ink .so-act[aria-pressed='true'],
+:root[data-ui='ink'] .so-acts-ink .so-act[data-on] { color: var(--text); }
+:root[data-ui='ink'] .so-acts-ink .so-act:active svg { transform: scale(0.92); transition: transform 110ms var(--ease-enter); }
+@media (pointer: coarse) {
+  :root[data-ui='ink'] .so-acts-ink .so-act { block-size: 44px; min-inline-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .so-acts-ink .so-act:active svg { transform: none; }
+}
+
+/* The author hover card. */
+:root[data-ui='ink'] .fdi-hc { display: grid; gap: var(--s3); inline-size: 272px; padding: var(--s4); }
+:root[data-ui='ink'] .fdi-hc-top { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .fdi-hc-id { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .fdi-hc-name { overflow: hidden; color: var(--text); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .fdi-hc-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .fdi-hc-handle { overflow: hidden; color: var(--text-3); text-overflow: ellipsis; white-space: nowrap; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .fdi-hc-line { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .fdi-hc-acts { display: flex; gap: var(--s2); }
+
+/* The author's name is the row's title, not a link-coloured word. */
+:root[data-ui='ink'] .fdi .so-post header a.font-semibold { color: var(--text); text-decoration: none; font-weight: var(--w-label); }
+:root[data-ui='ink'] .fdi .so-post header a.font-semibold:hover { text-decoration: underline; text-underline-offset: 3px; }

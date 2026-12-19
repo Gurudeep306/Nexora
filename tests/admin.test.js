@@ -132,7 +132,8 @@ test('private mode turns ON at the first boot with the owner account', async () 
   const page = await call('GET', '/hub', null, null, { Accept: 'text/html' });
   assert.equal(page.status, 403);
   assert.match(page.text, /coming soon/i);
-  assert.match(page.text, /Owner &amp; staff sign in/);
+  // A way in for the owner, staff and invited people (old look: "Owner & staff sign in"; Ink: "Have an invite? Sign in").
+  assert.match(page.text, /<a [^>]*href="\/auth[^"]*"[^>]*>(?:Owner &amp; staff sign in|Sign in)/);
   const auth = await call('GET', '/auth', null, null, { Accept: 'text/html' });
   assert.notEqual(auth.status, 403, 'the sign-in page still loads');
   const status = await call('GET', '/api/site/status');
@@ -225,7 +226,11 @@ test('permission matrix: roles, rank and owner-only grants', async () => {
   const g = await call('PUT', `/api/admin/users/${BOB}/permissions`, c.owner, { grants: { 'site.settings': true } });
   assert.equal(g.status, 200, JSON.stringify(g.body));
   assert.ok(g.body.permissions.includes('site.settings'));
-  assert.equal((await call('GET', '/api/admin/site', c[BOB])).status, 200);
+  const site = await call('GET', '/api/admin/site', c[BOB])
+  assert.equal(site.status, 200);
+  // Settings → Integrations: what is set up elsewhere, as plain yes/no, never a key.
+  assert.deepEqual(Object.keys(site.body.integrations).sort(), ['github', 'google', 'push']);
+  for (const v of Object.values(site.body.integrations)) assert.equal(typeof v, 'boolean');
   // … and can take a default away.
   await call('PUT', `/api/admin/users/${BOB}/permissions`, c.owner, { grants: { 'audit.view': false } });
   assert.equal((await call('GET', '/api/admin/audit', c[BOB])).status, 403);
@@ -335,6 +340,38 @@ test('reports queue: report, remove, restore', async () => {
   assert.equal(st.body.notices[0].reason, 'Be kind');
 });
 
+test('reports context: every report, the author record, staff notes and the reason filter', async () => {
+  const m = await call('POST', '/api/messages', c[DAVE], { from: DAVE, to: BOB, content: 'more rude words' });
+  const id = m.body.message.id;
+  assert.equal((await call('POST', '/api/reports', c[BOB], { content_type: 'message', content_id: id, reason: 'spam', details: 'again' })).status, 200);
+  const q = await call('GET', '/api/admin/reports?reason=spam', c[CARL]);
+  assert.equal(q.status, 200);
+  assert.ok(q.body.reports.length >= 1 && q.body.reports.every((r) => r.reason === 'spam'), 'reason filter');
+  assert.ok(q.body.reasons.includes('harassment') && q.body.reasons.includes('spam'));
+  assert.equal(typeof q.body.last_resolved_at, 'number', 'an earlier report was resolved');
+  assert.equal((await call('GET', '/api/admin/reports?reason=' + encodeURIComponent("x' OR 1=1"), c[CARL])).body.reports.length > 0, true, 'a bad reason is ignored, not injected');
+  const report = q.body.reports.find((r) => String(r.content_id) === String(id));
+
+  const ctx = await call('GET', `/api/admin/reports/${report.id}/context`, c[CARL]);
+  assert.equal(ctx.status, 200, JSON.stringify(ctx.body));
+  assert.equal(ctx.body.reports.length, 1);
+  assert.equal(ctx.body.reports[0].reporter, BOB);
+  assert.equal(ctx.body.author.username, DAVE);
+  assert.ok(ctx.body.author.prior_reports >= 1, 'the earlier message report counts');
+  assert.ok(ctx.body.author.prior_removals >= 1, 'it was removed');
+  assert.ok(ctx.body.author.warnings >= 1);
+  assert.deepEqual(ctx.body.notes, []);
+
+  assert.equal((await call('POST', `/api/admin/reports/${report.id}/notes`, c[CARL], { body: '' })).status, 400);
+  const n = await call('POST', `/api/admin/reports/${report.id}/notes`, c[CARL], { body: 'Second time this week.' });
+  assert.equal(n.status, 200, JSON.stringify(n.body));
+  assert.equal(n.body.note.author, CARL);
+  assert.equal((await call('GET', `/api/admin/reports/${report.id}/context`, c[CARL])).body.notes[0].body, 'Second time this week.');
+  assert.equal((await call('GET', `/api/admin/reports/${report.id}/context`, c.erin)).status, 404, 'members cannot read it');
+  assert.equal((await call('POST', `/api/admin/reports/${report.id}/notes`, c.erin, { body: 'x' })).status, 404);
+  assert.equal((await call('GET', '/api/admin/reports/999999/context', c[CARL])).status, 404);
+});
+
 test('announcements: banner + broadcast; pinning is owner-only', async () => {
   const b = await call('POST', '/api/admin/announcements', c[BOB], { kind: 'banner', body: 'Contest on Sunday', link: '/contests', color: 'info', hours: 24 });
   assert.equal(b.status, 200, JSON.stringify(b.body));
@@ -401,6 +438,72 @@ test('user search, filters and detail', async () => {
   assert.equal(d.body.canAct, true);
 });
 
+test('the users export follows the list filters and stays defused', async () => {
+  sql('UPDATE users SET display_name = ? WHERE username = ?', '=HYPERLINK("x")', DAVE);
+  const mods = await call('GET', '/api/admin/export/users?role=moderator', c.owner);
+  assert.equal(mods.status, 200);
+  const lines = mods.text.trim().split('\r\n');
+  assert.equal(lines[0], 'username,display_name,email,role,verified,joined,last_seen');
+  assert.deepEqual(lines.slice(1).map((l) => JSON.parse(l.split(',')[0])), [CARL], 'only the filtered rows');
+  const dave = await call('GET', `/api/admin/export/users?q=${DAVE}`, c.owner);
+  assert.ok(dave.text.includes(`"'=HYPERLINK(""x"")"`), 'formulas still defused');
+  const everyone = await call('GET', '/api/admin/export/users', c.owner);
+  assert.ok(everyone.text.trim().split('\r\n').length > 4, 'no filter: every member');
+  const audit = await call('GET', '/api/admin/audit?action=users.export&limit=5', c.owner);
+  const [all3, daves, modsLog] = audit.body.entries;
+  assert.equal(all3.after.filter, undefined, 'an export of everyone has no filter');
+  assert.deepEqual(daves.after.filter, { q: DAVE }, 'a filtered export is recorded with its filter');
+  assert.deepEqual(modsLog.after.filter, { role: 'moderator' });
+});
+
+test('audit log: date range filters and a CSV export that is itself audited', async () => {
+  const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+  const future = await call('GET', `/api/admin/audit?from=${day(1)}`, c.owner);
+  assert.equal(future.body.entries.length, 0);
+  const past = await call('GET', `/api/admin/audit?to=${day(-1)}`, c.owner);
+  assert.equal(past.body.entries.length, 0);
+  const today = await call('GET', `/api/admin/audit?from=${day(0)}&to=${day(0)}&limit=200`, c.owner);
+  assert.ok(today.body.entries.length > 5);
+  const ms = await call('GET', `/api/admin/audit?from=${Date.now() + 60000}`, c.owner);
+  assert.equal(ms.body.entries.length, 0, 'a time in milliseconds works too');
+
+  const csv = await call('GET', `/api/admin/audit/export?actor=${CARL}`, c.owner);
+  assert.equal(csv.status, 200);
+  assert.match(csv.headers.get('content-type'), /text\/csv/);
+  const rows = csv.text.trim().split('\r\n');
+  assert.equal(rows[0], 'id,time,actor,actor_role,action,target_type,target,before,after');
+  assert.ok(rows.length > 1 && rows.slice(1).every((r) => r.split(',')[2] === `"${CARL}"`));
+  const bobs = await call('GET', '/api/admin/audit/export', c[BOB]);
+  const bobRows = bobs.text.trim().split('\r\n').slice(1);
+  assert.ok(bobRows.length > 0 && bobRows.every((r) => r.split(',')[2] !== `"${OWNER}"`), "an admin's export leaves out the owner's actions");
+  const logged = await call('GET', '/api/admin/audit?action=audit.export', c.owner);
+  assert.ok(logged.body.entries.length >= 2);
+});
+
+test('announcements carry a tone: old colours map to info, success or warning', async () => {
+  const w = await call('POST', '/api/admin/announcements', c[BOB], { body: 'Judge is slow today', tone: 'warning' });
+  assert.equal(w.status, 200, JSON.stringify(w.body));
+  assert.equal(w.body.announcement.tone, 'warning');
+  const old = await call('POST', '/api/admin/announcements', c[BOB], { body: 'Old red banner', color: 'danger' });
+  assert.equal(old.body.announcement.tone, 'warning');
+  const list = await call('GET', '/api/admin/announcements', c[BOB]);
+  const byBody = Object.fromEntries(list.body.announcements.map((a) => [a.body, a.tone]));
+  assert.equal(byBody['Contest on Sunday'], 'info');
+  assert.equal(byBody['Pinned by owner'], 'info', 'the old default (brand) is info');
+  const st = await call('GET', '/api/site/status', c[DAVE]);
+  assert.ok(st.body.banners.every((b) => ['info', 'success', 'warning'].includes(b.tone)));
+  // The list says how many members a broadcast reaches (06 F8: "Send to n members?").
+  assert.equal(typeof list.body.members, 'number');
+  assert.ok(list.body.members >= 3, `members: ${list.body.members}`);
+});
+
+test('runner health: the hourly checks are listed per runner', async () => {
+  const r = await call('GET', '/api/admin/runners/checks', c.owner);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.ok(Array.isArray(r.body.runners));
+  assert.equal((await call('GET', '/api/admin/runners/checks', c[DAVE])).status, 404);
+});
+
 test('only the owner deletes accounts, with type-to-confirm', async () => {
   assert.equal((await call('DELETE', `/api/admin/users/${ERIN}`, c[BOB], { confirm: ERIN })).status, 403);
   assert.equal((await call('DELETE', `/api/admin/users/${ERIN}`, c.owner, { confirm: 'wrong' })).status, 400);
@@ -450,8 +553,11 @@ test('client: /admin is gated before its chunk loads, and admin UI is staff-only
   const routes = read('routes.ts');
   const common = routes.match(/COMMON_ROUTES = \[([^\]]*)\]/)[1];
   assert.doesNotMatch(common, /admin/);
-  // Menu / palette entries require staff (and disappear in "view as member").
-  assert.match(read('components/layout/UserMenu.tsx'), /isStaff &&/);
+  // Menu / palette entries require staff (and disappear in "view as member"). Ink is the only
+  // look (13b): the You sheet's Admin row, and the palette's staff places.
+  assert.match(read('components/shell/YouSheet.tsx'), /isStaff && <Row to="\/admin"/);
+  assert.match(read('components/shell/palette/Palette.tsx'), /staffItems\(isStaff, previewAsMember/);
+  assert.match(read('components/shell/palette/Palette.tsx'), /p\.staffOnly && !isStaff/);
   // Search (top bar and palette) builds its page list in one place.
   const sources = read('components/layout/searchSources.ts');
   assert.match(sources, /isStaff \? \[\{ \.\.\.ADMIN_ITEM/);
@@ -460,9 +566,8 @@ test('client: /admin is gated before its chunk loads, and admin UI is staff-only
   assert.match(sources, /pathOn\(i\.to\)/);
   assert.match(read('context/SiteContext.tsx'), /pathOn: \(path\) => \{[\s\S]*featureForPath\(path[\s\S]*blockedFor\(path\)/);
   // Hive runs as its own app now: no menu item, search entry, Dock item or route here.
-  for (const file of ['components/layout/searchSources.ts', 'components/layout/UserMenu.tsx', 'components/layout/Deck.tsx', 'components/layout/dockStore.ts', 'components/admin/AdminRoute.tsx', 'App.tsx', 'routes.ts', 'config/nav.ts', 'context/SiteContext.tsx']) {
+  for (const file of ['components/layout/searchSources.ts', 'components/shell/YouSheet.tsx', 'components/shell/nav.ts', 'components/shell/palette/Palette.tsx', 'components/layout/dockStore.ts', 'components/admin/AdminRoute.tsx', 'App.tsx', 'routes.ts', 'config/nav.ts', 'context/SiteContext.tsx']) {
     assert.doesNotMatch(read(file), /mayHive|HIVE_ITEM|hiveOnly|HiveRoute|['"]\/hive/, `${file} still points at Hive`);
   }
-  assert.match(read('components/layout/CommandPalette.tsx'), /usePageEntries\(\)/);
   assert.match(read('context/SiteContext.tsx'), /isStaff: !preview/);
 });

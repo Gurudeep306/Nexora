@@ -5,7 +5,8 @@
   gate/insights/planner.ts). The plan regenerates live as settings change; Save
   stores it on the server (and in this browser as a fallback).
 */
-import { useMemo, useState } from 'react'
+import { lazy, useMemo, useState } from 'react'
+import { useInk } from '@/lib/ink'
 import { Link } from 'react-router-dom'
 import { Button, Skeleton, useToast } from '@/components/ui'
 import { Icon } from '@/components/icon/Icon'
@@ -21,6 +22,8 @@ import { generatePlan, type PlanTask, type PlanWeek } from '@/gate/insights/plan
 import { DEFAULT_PLAN, usePlanInputs, useStudyPlan, writeLocalPlan } from '@/gate/insights/planInputs'
 import { shortSubject } from '@/gate/insights/subjects'
 
+const GatePlannerInk = lazy(() => import('./ink/GatePlannerInk'))
+
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const PRIORITIES = [
   { id: '0', label: 'Skip' },
@@ -31,7 +34,12 @@ const PRIORITIES = [
 
 const fmtDate = (k: string, o: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) => parseDay(k).toLocaleDateString(undefined, o)
 
+/** Nexora Ink (04 §3.10) or today's look, by the site switch. */
 export default function GatePlannerPage() {
+  return useInk() ? <GatePlannerInk /> : <GatePlannerOld />
+}
+
+function GatePlannerOld() {
   const [exam] = useGateExam()
   const toast = useToast()
   const stored = useStudyPlan()

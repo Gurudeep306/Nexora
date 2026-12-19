@@ -327,9 +327,6 @@
 }
 
 /* The PYQ count pill keeps its light text on the accent. */
-.notes-root .notes-prose .notes-pyqs > summary strong {
-  color: var(--notes-paper);
-}
 
 /* Maths symbols in headings and box titles (⊕, ∀, ∃, ≡, ⊤, ⊥, ⊢, ⊨ …)
    come from KaTeX's text face, the same one the formulas use: the heading

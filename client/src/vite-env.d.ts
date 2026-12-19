@@ -11,3 +11,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+/** This build's id, set by vite.config.ts (docs/redesign/02-shell.md §17). */
+declare const __BUILD_ID__: string

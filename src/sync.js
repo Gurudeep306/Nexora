@@ -73,7 +73,7 @@ async function fetchCodechefContests() {
 
 async function fetchAtcoderContests() {
   try {
-    const res = await fetch('https://kenkoooo.com/atcoder/resources/contests.json');
+    const res = await fetch('https://kenkoooo.com/atcoder/resources/contests.json', { timeout: 8000 });
     const data = await res.json();
     // Sort by start time descending, take recent 50
     data.sort((a, b) => b.start_epoch_second - a.start_epoch_second);

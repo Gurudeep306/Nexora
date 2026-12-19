@@ -377,6 +377,8 @@ async function people(names) {
   const list = [...new Set(names)].filter(Boolean);
   if (!list.length) return {};
   const rows = await all(`SELECT username, display_name, avatar, avatar_url, status, last_seen FROM users WHERE username IN (${ph(list.length)})`, list);
+  // Settings → Privacy: "Show when I'm online" off reads as offline to everyone (src/member-privacy.js).
+  await require("./member-privacy").scrubPresence(rows);
   return Object.fromEntries(rows.map((r) => [r.username, r]));
 }
 
@@ -818,16 +820,22 @@ async function unread(me) {
 }
 
 /** Messages I can see that contain the words. */
-async function search(me, q) {
+/**
+ * Messages you can see that contain `q`, newest first. With `conversationId`
+ * (the open chat's own search, ⌘F, 05 §8.5) only that chat is searched and up
+ * to 200 hits come back, so "3 of 12" counts them all.
+ */
+async function search(me, q, { conversationId = null } = {}) {
   await init();
   const text = String(q || "").trim().slice(0, 80);
   if (text.length < 2) return { results: [] };
   const like = `%${text.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+  const inOne = Number.isInteger(conversationId) && conversationId > 0;
   const rows = await all(
     `SELECT cm.* FROM chat_messages cm JOIN chat_members m ON m.conversation_id = cm.conversation_id AND m.username = ?
-     WHERE cm.deleted = 0 AND cm.kind = 'text' AND (cm.body LIKE ? ESCAPE '\\' OR cm.attachment LIKE ? ESCAPE '\\' OR json_extract(cm.share, '$.title') LIKE ? ESCAPE '\\')
-     ORDER BY cm.id DESC LIMIT 40`,
-    [me, like, like, like],
+     WHERE cm.deleted = 0 AND cm.kind = 'text' AND (cm.body LIKE ? ESCAPE '\\' OR cm.attachment LIKE ? ESCAPE '\\' OR json_extract(cm.share, '$.title') LIKE ? ESCAPE '\\')${inOne ? " AND cm.conversation_id = ?" : ""}
+     ORDER BY cm.id DESC LIMIT ${inOne ? 200 : 40}`,
+    inOne ? [me, like, like, like, conversationId] : [me, like, like, like],
   );
   return { results: rows.map((r) => ({ conversationId: r.conversation_id, ...preview(r) })) };
 }

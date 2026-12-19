@@ -40,6 +40,7 @@
 const express = require('express');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { run, get, all, runBatch } = require('../db');
 const { requireAuthenticatedUser } = require('../middleware/auth');
@@ -174,6 +175,46 @@ function nodeEngines() {
   return enginesPromise;
 }
 
+/** The shared variant generator (client/src/engineering/variants/variants.ts), the same as the page's. */
+let variantsPromise = null;
+const variantsLib = () => (variantsPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/variants/variants.ts')).href));
+/** The blocks parser the page and the checker use. */
+let blocksPromise = null;
+const blocksLib = () => (blocksPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/lesson/blocks.ts')).href));
+
+/** Who a check seed names: a hash of the account, never the account itself (a seed reaches the page). */
+const seedWho = (user) => crypto.createHash('sha256').update(`eng-variant:${user}`).digest('hex').slice(0, 16);
+/** A device's own seed (CONTRACTS.md C7, join): its lesson, version, a device id and a try number. */
+const DEVICE_SEED = /^eng-check:([0-9]{2}-[0-9]{2}):v([0-9]{1,4}):([A-Za-z0-9_-]{1,64}):([0-9]{1,6})$/;
+
+/**
+ * A lesson's seeded variant (VALUE.md V2): its values and each question's
+ * right option, worked out by running the lesson's variants.ts with the
+ * engines in Node. The last few hundred are kept, since a variant may run
+ * the Sandbox several times.
+ */
+const variantCache = new Map();
+async function lessonVariant(found, seed) {
+  const key = `${found.lesson.id}:${found.lesson.version}:${seed}`;
+  if (variantCache.has(key)) return variantCache.get(key);
+  const work = (async () => {
+    const { makeVariant, hasVariants } = await variantsLib();
+    const { lesson, dir } = found;
+    if (!hasVariants(lesson.params, lesson.check)) return { seed, values: {}, answers: Object.fromEntries(lesson.check.map((q) => [q.id, q.answer])) };
+    const { parseBlocks } = await blocksLib();
+    const blocks = parseBlocks(fs.readFileSync(path.join(dir, 'en.md'), 'utf8')).blocks;
+    const file = path.join(dir, 'variants.ts');
+    const module = fs.existsSync(file) ? await import(pathToFileURL(file).href) : {};
+    const files = {};
+    for (const f of [...lesson.code, ...(lesson.support ?? [])]) if (fs.existsSync(path.join(dir, f))) files[f] = fs.readFileSync(path.join(dir, f), 'utf8');
+    return makeVariant({ params: lesson.params, questions: lesson.check, module, blocks, engines: await nodeEngines(), files, seed });
+  })();
+  variantCache.set(key, work);
+  work.catch(() => variantCache.delete(key));
+  if (variantCache.size > 500) variantCache.delete(variantCache.keys().next().value);
+  return work;
+}
+
 function createEngineeringRouter({
   contentDir = process.env.NODE_ENV === 'test' && process.env.ENG_CONTENT_DIR ? process.env.ENG_CONTENT_DIR : path.join(ROOT, 'content', 'engineering'),
   labsDir = process.env.NODE_ENV === 'test' && process.env.ENG_LABS_DIR ? process.env.ENG_LABS_DIR : path.join(ROOT, 'src', 'engineering', 'labs'),
@@ -272,15 +313,35 @@ function createEngineeringRouter({
     res.json({ ok: true });
   }));
 
+  /** My check tries so far: each try gets a new variant. */
+  const checkTries = async (user, lessonId) => Number((await get('SELECT COUNT(*) AS n FROM eng_checks WHERE user_id = ? AND lesson_id = ?', [user, lessonId]))?.n ?? 0);
+  const checkSeedOf = (lesson, user, n) => `eng-check:${lesson.id}:v${lesson.version}:${seedWho(user)}:${n}`;
+
+  router.get('/api/engineering/lessons/:id/variant', auth, readLimit, safe('variant', async (req, res) => {
+    const lesson = lessonOf(req, res);
+    if (!lesson) return;
+    res.set('Cache-Control', 'no-store');
+    const user = req.sessionUser.username;
+    const n = await checkTries(user, lesson.id);
+    const seed = checkSeedOf(lesson, user, n);
+    const v = await lessonVariant(learnerLesson(req, lesson.id), seed);
+    res.json({ n, seed, values: v.values });
+  }));
+
   router.post('/api/engineering/lessons/:id/check', auth, answerLimit, json, safe('check', async (req, res) => {
     const lesson = lessonOf(req, res);
     if (!lesson) return;
     const { grade, answersSome } = await lessonRules();
     const answers = req.body?.answers;
     if (!lesson.check.length || !answersSome(lesson.check, answers)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
-    const g = grade(lesson.check, answers);
-    const kept = Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([id, r]) => [id, r.picked]));
     const user = req.sessionUser.username;
+    // Graded against the variant the page showed: the current try, or an earlier one of mine.
+    const tries = await checkTries(user, lesson.id);
+    const asked = req.body?.variant;
+    if (asked !== undefined && (!Number.isInteger(asked) || asked < 0 || asked > tries)) return res.status(400).json({ error: 'eng.ui.player.bad-answer' });
+    const variant = await lessonVariant(learnerLesson(req, lesson.id), checkSeedOf(lesson, user, asked ?? tries));
+    const g = grade(lesson.check, answers, variant.answers);
+    const kept = Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([id, r]) => [id, r.picked]));
     await start(user, lesson);
     await run('INSERT INTO eng_checks (user_id, lesson_id, answers, score, at) VALUES (?, ?, ?, ?, ?)', [user, lesson.id, JSON.stringify(kept), g.correct / g.total, Date.now()]);
     res.json({ correct: g.correct, reasons: g.reasons });
@@ -380,7 +441,10 @@ function createEngineeringRouter({
       }
       for (const c of (Array.isArray(l.checks) ? l.checks : []).slice(0, 20)) {
         if (!lesson.check.length || !answersSome(lesson.check, c?.answers)) continue;
-        const g = grade(lesson.check, c.answers);
+        // a device's own variant (its seed names this lesson and version); without one, a seeded question has no right option
+        const m = typeof c.seed === 'string' ? DEVICE_SEED.exec(c.seed) : null;
+        const key = m && m[1] === lesson.id && Number(m[2]) === lesson.version ? (await lessonVariant(learnerLesson(req, lesson.id), c.seed)).answers : undefined;
+        const g = grade(lesson.check, c.answers, key);
         const kept = JSON.stringify(Object.fromEntries(Object.entries(g.reasons).filter(([, r]) => r.picked).map(([q, r]) => [q, r.picked])));
         const at = when(c.at);
         if (await get('SELECT 1 FROM eng_checks WHERE user_id = ? AND lesson_id = ? AND answers = ? AND at = ?', [user, lesson.id, kept, at])) continue;

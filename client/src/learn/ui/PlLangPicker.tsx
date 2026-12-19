@@ -1,29 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Code2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { PL_LANGS, plInfo, setPlLang, usePlLang, usePlLangChoice, type PlLang } from '../content/languages/langs'
+import { PL_LANGS, plInfo, setPlLang, usePlLang, type PlLang } from '../content/languages/langs'
 
 /*
  * The Programming Languages course's one choice: the language every page
- * speaks (docs/languages/README.md). Cards on the course home, a small menu in
- * a lesson's header. Remembered on this device.
+ * speaks (docs/languages/README.md): a small menu in a lesson's header. Remembered on this device.
  */
-
-/** Course home: every language as a card, the chosen one marked. */
-export function PlLangCards({ covers }: { covers?: (l: PlLang) => number }) {
-  const choice = usePlLangChoice()
-  return (
-    <div className="pl-cards" role="radiogroup" aria-label="Your language">
-      {PL_LANGS.map((l) => (
-        <button key={l.id} type="button" role="radio" aria-checked={choice === l.id} className={cn('pl-card', choice === l.id && 'is-on')} onClick={() => setPlLang(l.id)}>
-          <span className="pl-card-name">{l.label}</span>
-          <span className="pl-card-blurb">{l.blurb}</span>
-          {covers && <span className="pl-card-n">{covers(l.id)} topics</span>}
-        </button>
-      ))}
-    </div>
-  )
-}
 
 /** A lesson's header: the language, changeable without leaving the page. */
 export function PlLangMenu({ langs }: { langs?: PlLang[] | null }) {

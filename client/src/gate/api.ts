@@ -147,6 +147,8 @@ export interface TestConfig {
   difficulty?: [number, number]
   /** Prefer questions the user hasn't attempted / got wrong. */
   focus?: 'any' | 'unseen' | 'mistakes' | 'weak'
+  /** The builder's "From": keeps only these questions (focus only puts them first). */
+  source?: 'all' | 'unseen' | 'mistakes' | 'weak'
   count: number
   durationMin: number
   negativeMarking?: boolean
@@ -267,7 +269,19 @@ export interface Collection {
   id: string
   name: string
   color?: string
+  /** Items of every kind. */
   count: number
+  /** Items per kind (questions always listed). */
+  kinds?: Partial<Record<CollectionItemKind, number>>
+}
+
+export type CollectionItemKind = 'question' | 'note' | 'highlight' | 'hand' | 'video'
+/** `ref`: a question id (question, note), a highlight id, a handwritten solution id or a video id. */
+export interface CollectionItem {
+  kind: CollectionItemKind
+  ref: string
+  /** Null for questions (saved through bookmarks). */
+  addedAt: number | null
 }
 
 export interface StudyPlan {
@@ -285,6 +299,23 @@ export interface StudyPlan {
   blocks?: Record<string, { done?: boolean; movedTo?: string }> | null
 }
 
+/** Members' numbers for one question; rightShare and medianSeconds are null under 20 members. */
+export interface CommunityStats {
+  members: number
+  rightShare: number | null
+  medianSeconds: number | null
+}
+
+/** GET /api/gate/medians: members' median share right (0–1), only groups with 30 members. */
+export interface MembersMedians {
+  exam: 'CSE' | 'DA' | null
+  minMembers: number
+  computedAt: number
+  subjects: Record<string, { members: number; rightShare: number }>
+  /** Keyed "subject/topic". */
+  topics: Record<string, { members: number; rightShare: number }>
+}
+
 export interface LeaderboardRow {
   username: string
   displayName?: string
@@ -294,6 +325,27 @@ export interface LeaderboardRow {
   accuracy: number
   score: number
   rank: number
+  /** Days with a graded answer in the period. */
+  activeDays?: number
+}
+
+export interface LeaderboardResponse {
+  ok: true
+  board: 'marks' | 'consistent'
+  /** "90d" on the consistent board. */
+  period: 'week' | 'month' | 'all' | '90d'
+  scope: 'everyone' | 'friends' | 'college'
+  /** Members appear with minAnswers graded answers (consistent: over `days`). */
+  rule: { minAnswers: number; days?: number }
+  /** Members ranked in this scope. */
+  eligible: number
+  rows: LeaderboardRow[]
+  /** Your row, signed in: rank null and `needed` answers when not yet on the board. */
+  you?: Omit<LeaderboardRow, 'rank'> & { rank: number | null; eligible: boolean; needed?: number }
+  /** Ranked only (the older page). */
+  me?: LeaderboardRow
+  /** College scope: false until profiles carry a college. */
+  collegeSet?: boolean
 }
 
 export interface TrendsData {
@@ -327,6 +379,14 @@ export const gateApi = {
   setBookmark: (questionId: string, on: boolean, collections?: string[]) =>
     api.put<{ ok: true }>(`/api/gate/me/bookmarks/${encodeURIComponent(questionId)}`, { on, collections }),
   collections: () => api.get<{ ok: true; collections: Collection[] }>('/api/gate/me/collections'),
+  collectionItems: (id: string) =>
+    api.get<{ ok: true; items: CollectionItem[] }>(`/api/gate/me/collections/${encodeURIComponent(id)}/items`),
+  addToCollection: (id: string, kind: CollectionItemKind, ref: string) =>
+    api.post<{ ok: true }>(`/api/gate/me/collections/${encodeURIComponent(id)}/items`, { kind, ref }),
+  removeFromCollection: (id: string, kind: CollectionItemKind, ref: string) =>
+    api.delete<{ ok: true }>(
+      `/api/gate/me/collections/${encodeURIComponent(id)}/items?kind=${kind}&ref=${encodeURIComponent(ref)}`,
+    ),
   createCollection: (name: string, color?: string) =>
     api.post<{ ok: true; collection: Collection }>('/api/gate/me/collections', { name, color }),
   deleteCollection: (id: string) => api.delete<{ ok: true }>(`/api/gate/me/collections/${encodeURIComponent(id)}`),
@@ -362,10 +422,24 @@ export const gateApi = {
     api.get<{ ok: true; ids: string[] }>(`/api/gate/questions/${encodeURIComponent(questionId)}/similar`),
 
   /** Daily challenge: one question per day, the same for everyone (public). */
-  daily: () => api.get<{ ok: true; date: string; questionId: string; solvedToday?: boolean }>('/api/gate/daily'),
+  daily: () =>
+    api.get<{
+      ok: true
+      date: string
+      questionId: string
+      solvedToday?: boolean
+      stats: CommunityStats
+      yesterday?: { date: string; questionId: string; members: number; rightShare: number | null }
+    }>('/api/gate/daily'),
+  /** Members' medians per subject and topic (public, hourly). */
+  medians: (exam?: 'CSE' | 'DA') =>
+    api.get<{ ok: true } & MembersMedians>(`/api/gate/medians${exam ? `?exam=${exam}` : ''}`),
 
   /** Custom / sectional tests. */
   createTest: (config: TestConfig) => api.post<{ ok: true; test: GateTest }>('/api/gate/tests', config),
+  /** How many questions the builder's filters and source leave (count and time not needed). */
+  previewTest: (config: Partial<TestConfig>) =>
+    api.post<{ ok: true; matching: number; oneMark: number; twoMark: number }>('/api/gate/tests/preview', config),
   test: (id: string) => api.get<{ ok: true; test: GateTest }>(`/api/gate/tests/${encodeURIComponent(id)}`),
   submitTest: (
     id: string,
@@ -400,8 +474,13 @@ export const gateApi = {
   savePlan: (plan: StudyPlan) => api.put<{ ok: true; plan: StudyPlan }>('/api/gate/me/plan', plan),
 
   /** Leaderboard (public): period = week | month | all. */
-  leaderboard: (period: 'week' | 'month' | 'all' = 'week') =>
-    api.get<{ ok: true; rows: LeaderboardRow[]; me?: LeaderboardRow }>(`/api/gate/leaderboard?period=${period}`),
+  leaderboard: (
+    period: 'week' | 'month' | 'all' = 'week',
+    opts: { board?: 'marks' | 'consistent'; scope?: 'everyone' | 'friends' | 'college' } = {},
+  ) =>
+    api.get<LeaderboardResponse>(
+      `/api/gate/leaderboard?period=${period}${opts.board ? `&board=${opts.board}` : ''}${opts.scope ? `&scope=${opts.scope}` : ''}`,
+    ),
 
   /** Subject weightage trends over the years (public, computed from the bank). */
   trends: (exam: 'CSE' | 'DA' = 'CSE') => api.get<{ ok: true; trends: TrendsData }>(`/api/gate/trends?exam=${exam}`),

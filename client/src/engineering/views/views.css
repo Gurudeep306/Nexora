@@ -362,6 +362,10 @@
   gap: 6px;
   align-content: start;
   min-width: 0;
+  /* Each panel lays out on its own: a step that changes one panel's text does not
+     re-lay its neighbours (measured on the phone profile: about a fifth less
+     main-thread work per stage step on lesson 02-02's message panels). */
+  contain: layout style;
 }
 .ev-panel-title {
   font-size: 13px;
@@ -997,4 +1001,61 @@
   .ev-msg[data-now='true'] {
     animation: none;
   }
+}
+
+/* ---- the Data view (views/data/): what the server's stores hold ---- */
+.ev-data {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 4px 2px;
+}
+.ev-data-store {
+  min-width: 0;
+}
+.ev-data-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin: 0 0 4px;
+}
+.ev-data-scroll {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+.ev-data-scroll:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+.ev-data-empty {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.ev-data-cell {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.ev-data-mark {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ev-data tr[data-state='new'],
+.ev-data tr[data-state='changed'] {
+  background-color: color-mix(in oklch, var(--color-accent-brand) 10%, transparent);
+}
+.ev-data tr[data-state='new'] .ev-data-mark,
+.ev-data tr[data-state='changed'] .ev-data-mark {
+  color: var(--color-accent-brand);
+}
+.ev-data tr[data-state='removed'] {
+  background-color: color-mix(in oklch, var(--color-state-error) 10%, transparent);
+}
+.ev-data tr[data-state='removed'] .ev-data-cell {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+.ev-data tr[data-state='removed'] .ev-data-mark {
+  color: var(--color-state-error);
 }

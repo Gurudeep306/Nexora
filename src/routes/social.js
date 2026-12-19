@@ -24,12 +24,15 @@ const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const rateLimit = require("express-rate-limit");
+const { notHiddenSql } = require("../members/hidden");
 const { errMessage } = require("../http-error");
 const { getSessionUser } = require("../middleware/auth");
 const { can } = require("../authz/permissions");
 const content = require("../authz/content");
 const { persistUpload } = require("../upload-store");
 const { isSetAvatar } = require("../avatar-set");
+// "Private profile" (Lane C3, src/routes/profile.js); loaded when first used.
+const hiddenFromViewer = (...args) => require("./profile").hiddenFromViewer(...args);
 const { getCatalog, byId: catalogById } = require("../problem-catalog");
 const { sharedCache } = require("../shared-cache");
 const inbox = require("../inbox");
@@ -60,6 +63,8 @@ const CODE_LANGS = new Set(["cpp", "c", "python", "java", "javascript", "typescr
 // Profile covers (client/src/components/profile/covers.tsx). The old ids stay
 // valid: covers saved before show the closest new one.
 const COVER_PRESETS = new Set([
+  // "auto" draws one of the Ideas covers from the username (the default); "none" is a plain band.
+  "auto", "none", "network", "branches", "sorting", "signal", "paths", "orbits", "bits", "night",
   "plain", "dusk", "ocean", "sakura", "tea", "desert", "forest", "skyline", "cosmos", "warli",
   "himalaya", "backwaters", "balloons", "lotus", "lighthouse", "reef", "aurora",
   // Older names, shown as the closest new cover.
@@ -67,6 +72,8 @@ const COVER_PRESETS = new Set([
   "wiggle", "autumn", "kiwi", "lines-in-motion", "aurora", "nebula", "ember", "lagoon", "orchid", "graphite", "matrix", "dawn",
 ]);
 const ACCENTS = new Set(["brand", "info", "success", "warning", "danger"]);
+// Animated frames around the profile picture (client/src/components/profile/frames.tsx).
+const FRAMES = new Set(["comet", "orbit", "pulse", "code", "halo", "ring"]);
 const NAME_RE = /^[A-Za-z0-9_]{1,40}$/;
 const TAG_RE = /(^|[^\w&/#])#([A-Za-z][A-Za-z0-9_]{1,39})/g;
 const MENTION_RE = /(^|[^\w@/])@([A-Za-z0-9_]{2,40})/g;
@@ -101,6 +108,7 @@ const intParam = (v, dflt = 0) => {
   const n = Number.parseInt(v, 10);
   return Number.isFinite(n) && n >= 0 ? n : dflt;
 };
+const { bandOf } = require("../difficulty");
 const parseJson = (v, dflt = null) => {
   if (v == null || v === "") return dflt;
   try {
@@ -120,6 +128,43 @@ const mentionsOf = (text) => {
   for (const m of String(text || "").matchAll(MENTION_RE)) out.add(m[2]);
   return [...out].slice(0, 10);
 };
+
+/** A linked judge's saved rating history (stats_json.history: [{ at, rating, name }]), oldest first. */
+function ratingHistoryOf(statsJson) {
+  const list = parseJson(statsJson, {})?.history;
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((h) => h && Number.isFinite(Number(h.rating)) && Number.isFinite(Number(h.at)))
+    .map((h) => ({ at: Number(h.at), rating: Math.round(Number(h.rating)), name: String(h.name || "").slice(0, 120) }))
+    .sort((a, b) => a.at - b.at)
+    .slice(-200);
+}
+
+/**
+ * Subject strengths for the profile: Courses mastery per subject (nexus_scores.subjects,
+ * the Ranks tab's numbers), strongest first, with the rank word (Novice … Master).
+ */
+function profileSubjects(subjectsJson) {
+  const map = parseJson(subjectsJson, {}) || {};
+  const ids = Object.keys(map).filter((id) => Number(map[id]) > 0);
+  if (!ids.length) return [];
+  const { TIERS, tierFor } = require("../nexus/ranks");
+  let reg = null;
+  try {
+    reg = require("../nexus/subjects").loadRegistry(require("../nexus/dsa-nodes").NEXUS_NODES);
+  } catch {
+    reg = null;
+  }
+  return ids
+    .filter((id) => !reg || reg.subjects.has(id))
+    .map((id) => {
+      const meta = reg?.subjects.get(id)?.meta;
+      const progress = Math.max(0, Math.min(100, Math.round(Number(map[id]) || 0)));
+      return { id, name: meta?.name || id.toUpperCase(), short: meta?.short || null, progress, tier: TIERS[tierFor(progress)] };
+    })
+    .sort((a, b) => b.progress - a.progress || a.name.localeCompare(b.name))
+    .slice(0, 8);
+}
 
 function createSocialRouter(deps) {
   const { all, get, run, realtime, isTrustedOrigin, calcLevel, calcStreak } = deps;
@@ -1037,6 +1082,31 @@ function createSocialRouter(deps) {
 
   const commentAuthorCols = "u.display_name, u.avatar, u.avatar_url, u.role, u.verified";
 
+  /**
+   * ?sort=top|new on a post's replies (docs/redesign/05, post page): top-level replies by likes
+   * (then oldest first) or newest first; replies under a reply keep their order, each run right
+   * after its parent. Without ?sort the order stays oldest first.
+   */
+  function sortThreads(list, sort) {
+    const kids = new Map();
+    const ids = new Set(list.map((c) => c.id));
+    const roots = [];
+    for (const c of list) {
+      if (c.parent_id != null && ids.has(c.parent_id)) {
+        if (!kids.has(c.parent_id)) kids.set(c.parent_id, []);
+        kids.get(c.parent_id).push(c);
+      } else roots.push(c);
+    }
+    roots.sort(sort === "top" ? (a, b) => (b.likes || 0) - (a.likes || 0) || a.id - b.id : (a, b) => b.id - a.id);
+    const out = [];
+    const walk = (c) => {
+      out.push(c);
+      for (const k of kids.get(c.id) || []) walk(k);
+    };
+    roots.forEach(walk);
+    return out;
+  }
+
   router.get(
     "/api/social/posts/:id/comments",
     h(async (req, res) => {
@@ -1073,7 +1143,8 @@ function createSocialRouter(deps) {
           edited_at: r.edited_at || null,
         });
       }
-      res.json({ ok: true, comments: out });
+      const sort = req.query.sort === "top" || req.query.sort === "new" ? req.query.sort : null;
+      res.json({ ok: true, comments: sort ? sortThreads(out, sort) : out, sort: sort || "old" });
     }),
   );
 
@@ -1322,7 +1393,8 @@ function createSocialRouter(deps) {
     {
       const exclude = `c.username <> ?
         AND NOT EXISTS (SELECT 1 FROM social_follows f WHERE f.follower = ? AND f.followee = c.username)
-        AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = c.username) OR (b.blocker = c.username AND b.blocked = ?))`;
+        AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = c.username) OR (b.blocker = c.username AND b.blocked = ?))
+        AND ${notHiddenSql("c.username")}`;
       const ex = [u, u, u, u];
       const myCats = await all(
         `SELECT pb.category, COUNT(*) AS n FROM progress pr JOIN problems pb ON pb.id = pr.problem_rowid
@@ -1389,6 +1461,7 @@ function createSocialRouter(deps) {
           `SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.role, u.verified,
              (SELECT COUNT(*) FROM social_follows f WHERE f.followee = u.username AND f.status = 'accepted') AS followers
            FROM users u WHERE (u.username LIKE ? ESCAPE '\\' OR u.display_name LIKE ? ESCAPE '\\')
+             AND ${notHiddenSql("u.username")}
              AND NOT EXISTS (SELECT 1 FROM social_blocks b WHERE (b.blocker = ? AND b.blocked = u.username) OR (b.blocker = u.username AND b.blocked = ?))
            ORDER BY (u.username = ?) DESC, followers DESC LIMIT 8`,
           [like, like, v, v, q],
@@ -1566,7 +1639,7 @@ function createSocialRouter(deps) {
   async function profileCard(req, username) {
     const row = await get(
       `SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.bio, u.status, u.role, u.verified, u.team_title, u.created_at, u.last_seen,
-         sp.cover, sp.accent, sp.location, sp.pronouns, sp.website, sp.links, sp.visibility, sp.pinned,
+         sp.cover, sp.frame, sp.accent, sp.location, sp.pronouns, sp.website, sp.links, sp.visibility, sp.pinned,
          (SELECT COUNT(*) FROM social_follows f WHERE f.followee = u.username AND f.status = 'accepted') AS followers,
          (SELECT COUNT(*) FROM social_follows f WHERE f.follower = u.username AND f.status = 'accepted') AS following,
          (SELECT COUNT(*) FROM social_posts p WHERE p.username = u.username AND p.deleted = 0 AND p.kind <> 'repost') AS posts,
@@ -1587,6 +1660,10 @@ function createSocialRouter(deps) {
       const viewer = me(req);
       const rel = await relation(viewer, row.username);
       const visible = await canSee(req, row.username, rel);
+      // A private profile shows others the basics only: never when they were last here.
+      const privateToViewer = await hiddenFromViewer({ get }, req, row.username);
+      // Settings → Privacy: "Show when I'm online" off reads as offline (src/member-privacy.js).
+      await require("../member-privacy").scrubPresence([row], viewer);
       res.json({
         ok: true,
         profile: {
@@ -1601,8 +1678,9 @@ function createSocialRouter(deps) {
           // Staff only: the job title the owner gave them (Admin → Staff access).
           team_title: (row.role && row.role !== "member") || row.team_title ? row.team_title || null : null,
           created_at: row.created_at,
-          last_seen: visible ? row.last_seen : null,
-          cover: row.cover || "plain",
+          last_seen: visible && !privateToViewer ? row.last_seen : null,
+          cover: row.cover || "auto",
+          frame: FRAMES.has(row.frame) ? row.frame : "comet",
           accent: row.accent || "brand",
           location: row.location || "",
           pronouns: row.pronouns || "",
@@ -1624,13 +1702,14 @@ function createSocialRouter(deps) {
       if (!NAME_RE.test(name)) return res.status(404).json({ ok: false, error: "User not found" });
       const user = await get("SELECT username, xp_override, solved_override FROM users WHERE username = ?", [name]);
       if (!user) return res.status(404).json({ ok: false, error: "User not found" });
-      if (!(await canSee(req, user.username))) return res.json({ ok: true, locked: true });
+      // Followers-only to a stranger, or a "Private profile" (src/routes/profile.js): the locked answer.
+      if (!(await canSee(req, user.username)) || (await hiddenFromViewer({ get }, req, user.username))) return res.json({ ok: true, locked: true });
       const u = user.username;
       const since = new Date(Date.now() - 371 * DAY).toISOString().slice(0, 10);
       // This user's progress is read ONCE (by index) and joined with the
       // in-memory problem catalog for the totals, difficulty split, topics
       // and recent solves (was four passes over progress + a lookup per row).
-      const [progRows, catalog, heat, gate, gateTests, contests, langs, achievements, prof, recentPosts, feed, streak, linked] = await Promise.all([
+      const [progRows, catalog, heat, gate, gateTests, contests, langs, achievements, prof, recentPosts, feed, streak, linked, nexusRow] = await Promise.all([
         all("SELECT problem_rowid, status, solved_at, xp_earned FROM progress WHERE username = ?", [u]),
         getCatalog(),
         all(
@@ -1648,10 +1727,11 @@ function createSocialRouter(deps) {
           [u],
         ).catch(() => null),
         all(
-          `SELECT cp.contest_id, cp.score,
+          `SELECT cp.contest_id, cp.score, cc.title, cc.start_time,
              (SELECT COUNT(*) FROM contest_participants c2 WHERE c2.contest_id = cp.contest_id AND c2.score > cp.score) AS better,
              (SELECT COUNT(*) FROM contest_participants c3 WHERE c3.contest_id = cp.contest_id) AS total
-           FROM contest_participants cp WHERE cp.username = ? ORDER BY cp.id LIMIT 200`,
+           FROM contest_participants cp LEFT JOIN custom_contests cc ON cc.id = cp.contest_id
+           WHERE cp.username = ? ORDER BY cp.id LIMIT 200`,
           [u],
         ).catch(() => []),
         all(
@@ -1677,10 +1757,12 @@ function createSocialRouter(deps) {
         calcStreak(u),
         // Verified judge accounts only (the owner proved them; handles are public on the judges).
         all(
-          `SELECT platform, handle, rating, max_rating, rank, solved, last_import FROM linked_accounts
+          `SELECT platform, handle, rating, max_rating, rank, solved, last_import, stats_json FROM linked_accounts
            WHERE username = ? AND verified_at IS NOT NULL ORDER BY platform`,
           [u],
         ).catch(() => []),
+        // Courses mastery per subject (the numbers Courses → Ranks shows), saved on their own visits.
+        get("SELECT subjects FROM nexus_scores WHERE username = ?", [u]).catch(() => null),
       ]);
       const totals = { xp: 0, solved: 0, attempted: progRows.length };
       const solvedRows = [];
@@ -1694,7 +1776,7 @@ function createSocialRouter(deps) {
       const diffCount = new Map();
       for (const { pb } of solvedRows) {
         const rt = pb.rating;
-        const d = rt == null || rt === 0 ? "unrated" : rt < 1200 ? "easy" : rt < 1800 ? "medium" : "hard";
+        const d = bandOf(rt);
         diffCount.set(d, (diffCount.get(d) || 0) + 1);
       }
       const diff = [...diffCount.entries()].map(([d, n]) => ({ d, n }));
@@ -1726,13 +1808,20 @@ function createSocialRouter(deps) {
 
       // House contest rating: everyone starts at 1200; each contest with ≥2
       // players moves it by up to ±100 depending on where you finished.
+      // ratingHistory: the same rule, contest by contest in the order they ran
+      // (the total doesn't depend on the order), for the profile's graph.
       let rating = 1200;
       let rated = 0;
-      for (const c of contests) {
+      const ratingHistory = [];
+      const byStart = contests.slice().sort((a, b) => String(a.start_time || "").localeCompare(String(b.start_time || "")));
+      for (const c of byStart) {
         if (c.total < 2) continue;
         rated++;
-        rating += Math.round(100 * (1 - (2 * c.better) / (c.total - 1)));
+        const change = Math.round(100 * (1 - (2 * c.better) / (c.total - 1)));
+        rating += change;
+        ratingHistory.push({ at: Date.parse(c.start_time) || null, title: c.title || "A contest", rating, change, place: c.better + 1, of: c.total, link: `/contests/${c.contest_id}` });
       }
+      const subjects = profileSubjects(nexusRow?.subjects);
 
       const pins = (parseJson(prof?.pinned, []) || []).slice(0, 3);
       const pinnedPostIds = pins.filter((p) => p.type === "post").map((p) => Number(p.id));
@@ -1768,7 +1857,7 @@ function createSocialRouter(deps) {
           streak: { current: streak.current, best: streak.best },
           difficulty: byDiff,
           gate: { attempted: gate?.n || 0, correct: gate?.c || 0, accuracy: gate?.n ? Math.round((100 * (gate.c || 0)) / gate.n) : null, tests: gateTests?.n || 0, best_score: gateTests?.best ?? null, best_percentile: gateTests?.pct ?? null },
-          contests: { joined: contests.length, rated, rating: rated ? rating : null },
+          contests: { joined: contests.length, rated, rating: rated ? rating : null, best: rated ? Math.max(...ratingHistory.map((r) => r.rating)) : null },
         },
         heatmap: heat.map((d) => ({ date: d.date, count: (d.s || 0) + (d.g || 0), solved: d.s || 0, gate: d.g || 0, xp: d.xp || 0 })),
         topics,
@@ -1776,7 +1865,18 @@ function createSocialRouter(deps) {
         achievements,
         pinned,
         timeline,
-        linked: linked.map((l) => ({ platform: l.platform, handle: l.handle, rating: l.rating ?? null, max_rating: l.max_rating ?? null, rank: l.rank || null, solved: l.solved ?? null, last_import: l.last_import ?? null })),
+        linked: linked.map((l) => ({
+          platform: l.platform,
+          handle: l.handle,
+          rating: l.rating ?? null,
+          max_rating: l.max_rating ?? null,
+          rank: l.rank || null,
+          solved: l.solved ?? null,
+          last_import: l.last_import ?? null,
+          history: ratingHistoryOf(l.stats_json),
+        })),
+        ratingHistory,
+        subjects,
       });
     }),
   );
@@ -1790,6 +1890,7 @@ function createSocialRouter(deps) {
       const cur = (await get("SELECT * FROM social_profiles WHERE username = ?", [u])) || {};
       const next = {
         cover: cur.cover || null,
+        frame: cur.frame || null,
         accent: cur.accent || null,
         location: cur.location || "",
         pronouns: cur.pronouns || "",
@@ -1802,6 +1903,10 @@ function createSocialRouter(deps) {
         const c = String(b.cover || "");
         if (!COVER_PRESETS.has(c) && !UPLOAD_URL_RE.test(c)) bad("Pick a cover preset or upload an image");
         next.cover = c;
+      }
+      if (b.frame !== undefined) {
+        if (!FRAMES.has(b.frame)) bad("Pick one of the frames");
+        next.frame = b.frame;
       }
       if (b.accent !== undefined) {
         if (!ACCENTS.has(b.accent)) bad("Unknown accent");
@@ -1867,12 +1972,12 @@ function createSocialRouter(deps) {
         if (req.session?.user) req.session.user = { ...req.session.user, avatar, avatar_url: photo };
       }
       await run(
-        `INSERT INTO social_profiles(username, cover, accent, location, pronouns, website, links, visibility, pinned, updated_at)
-         VALUES(?,?,?,?,?,?,?,?,?,?)
-         ON CONFLICT(username) DO UPDATE SET cover=excluded.cover, accent=excluded.accent, location=excluded.location,
+        `INSERT INTO social_profiles(username, cover, frame, accent, location, pronouns, website, links, visibility, pinned, updated_at)
+         VALUES(?,?,?,?,?,?,?,?,?,?,?)
+         ON CONFLICT(username) DO UPDATE SET cover=excluded.cover, frame=excluded.frame, accent=excluded.accent, location=excluded.location,
            pronouns=excluded.pronouns, website=excluded.website, links=excluded.links, visibility=excluded.visibility,
            pinned=excluded.pinned, updated_at=excluded.updated_at`,
-        [u, next.cover, next.accent, next.location, next.pronouns, next.website, next.links, next.visibility, next.pinned, Date.now()],
+        [u, next.cover, next.frame, next.accent, next.location, next.pronouns, next.website, next.links, next.visibility, next.pinned, Date.now()],
       );
       // Going public lets everyone who asked in.
       if (next.visibility === "public" && cur.visibility === "followers") {
@@ -1895,4 +2000,4 @@ const SOCIAL_USER_COLUMNS = [
   ["social_notifications", "username"], ["social_notifications", "actor"], ["social_profiles", "username"],
 ];
 
-module.exports = { createSocialRouter, SOCIAL_USER_COLUMNS, hashtagsOf, mentionsOf };
+module.exports = { createSocialRouter, SOCIAL_USER_COLUMNS, hashtagsOf, mentionsOf, ratingHistoryOf, profileSubjects };

@@ -24,7 +24,7 @@ function useDrawer() {
 
 function Drawer({
   modal = true,
-  showSwipeHandle = false,
+  showSwipeHandle,
   snapPoints,
   swipeDirection = "down",
   ...props
@@ -32,9 +32,11 @@ function Drawer({
   showSwipeHandle?: boolean
 }) {
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0
+  // Nexora Ink (01 §11.24): a bottom drawer shows its handle unless told not to.
+  const handle = showSwipeHandle ?? swipeDirection === "down"
   const contextValue = React.useMemo(
-    () => ({ hasSnapPoints, modal, showSwipeHandle, swipeDirection }),
-    [hasSnapPoints, modal, showSwipeHandle, swipeDirection]
+    () => ({ hasSnapPoints, modal, showSwipeHandle: handle, swipeDirection }),
+    [hasSnapPoints, modal, handle, swipeDirection]
   )
 
   return (

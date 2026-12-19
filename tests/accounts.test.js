@@ -25,7 +25,10 @@ function net(routes) {
 }
 
 test.before(async () => {
+  // The real schema: connecting GitHub also records a sign-in identity (src/identities.js).
+  await require("../src/db").initDb();
   await accounts.init();
+  for (const u of ["gus", "hal"]) await run("INSERT OR IGNORE INTO users(username, created_at) VALUES(?, ?)", [u, Date.now()]);
 });
 test.after(() => accounts.setFetch(null));
 
@@ -232,6 +235,7 @@ test("GitHub: connected through OAuth only; the token is used once and revoked; 
   const stored = await require("../src/db").get("SELECT token, stats_json FROM linked_accounts WHERE username='gus' AND platform='github'");
   assert.equal(stored.token, null);
   assert.ok(!stored.stats_json.includes("gho_test"), "the token is never stored");
+  assert.equal((await require("../src/identities").findLinked("github", 1))?.username, "gus", "the connected GitHub signs in to gus");
   const r = await accounts.importSolved("gus", "github", { catalog: [], markSolved: async () => 0 });
   assert.deepEqual([r.account.stats.repos, r.account.stats.followers, r.account.stats.contributions], [13, 31, 140], "refresh updates public numbers, keeps contributions");
   // One GitHub account, one Nexora account.
@@ -245,4 +249,22 @@ test("GitHub: connected through OAuth only; the token is used once and revoked; 
   assert.equal(prog.get("codechef_rated_1800").p, 1);
   assert.equal(prog.has("github_solved_10"), false, "GitHub has no solve tiers");
   assert.deepEqual(prog.get("multi_judge"), { p: 1, t: 3 }, "GitHub isn't a judge");
+});
+
+test('imports save the judge rating history for the profile graph, and keep the old one when the call fails', async () => {
+  const catalog = [];
+  net([
+    ['https://codeforces.com/api/user.info', () => json({ status: 'OK', result: [{ handle: 'tourist', rating: 3710, maxRating: 4000 }] })],
+    ['https://codeforces.com/api/user.status', () => json({ status: 'OK', result: [] })],
+    ['https://codeforces.com/api/user.rating', () => json({ status: 'OK', result: [{ contestName: 'Round B', ratingUpdateTimeSeconds: 20, newRating: 1600 }, { contestName: 'Round A', ratingUpdateTimeSeconds: 10, newRating: 1500 }] })],
+  ]);
+  let r = await accounts.importSolved('asha', 'codeforces', { catalog, markSolved: async () => 0 });
+  assert.deepEqual(r.account.stats.history, [{ at: 10000, rating: 1500, name: 'Round A' }, { at: 20000, rating: 1600, name: 'Round B' }]);
+  net([
+    ['https://codeforces.com/api/user.info', () => json({ status: 'OK', result: [{ handle: 'tourist', rating: 3710, maxRating: 4000 }] })],
+    ['https://codeforces.com/api/user.status', () => json({ status: 'OK', result: [] })],
+  ]);
+  r = await accounts.importSolved('asha', 'codeforces', { catalog, markSolved: async () => 0 });
+  assert.equal(r.account.stats.history.length, 2, 'a failed history call keeps the saved one');
+  assert.deepEqual(accounts.historyPoints([{ at: 0, rating: 5 }, { at: 5, rating: 'x' }, { at: 9, rating: 1234.6, name: 'n' }]), [{ at: 9, rating: 1235, name: 'n' }]);
 });

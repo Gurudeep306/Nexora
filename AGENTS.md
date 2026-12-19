@@ -124,18 +124,53 @@ from a range, since test files run in parallel and a clash fails the run.
 
 ## Design and UI conventions
 
-- **Nexora Ink (in progress; owner approved 2026-12-17).** The final redesign
-  of the whole site is being built behind the site switch `ui_ink`
-  (`off` / `staff` / `on`, Admin → Site). Its plan is `docs/redesign/`: start
-  with `README.md`; `00-decisions.md` is the ruling document and
-  `07-build-order.md` the phases and the checklist every pull request passes;
-  the owner's answers are in `OWNER-REVIEW.md`. Lane C
-  (`docs/engineering/HANDOFF.md`) builds it. New look: write every new style
-  under `:root[data-ui='ink']` and choose new pages with `useInk()`; members
-  see today's look until the flip (phase 13, which needs the owner's yes).
-  Until then the rules below still hold for the old look; where they
-  disagree with `00-decisions.md`, the Ink plan wins for everything built
-  under the switch.
+- **Nexora Ink is the site's only look (flipped 2026-12-18; the old look is
+  being deleted, phase 13b, the owner's call).** `useInk()` and `inkOn()`
+  always answer true and the first paint always sets `data-ui="ink"`; Admin
+  has no Off switch. When you touch a file with `useInk() ? New : Old`, keep
+  only New and delete the old component and its CSS (find what became
+  unreachable by following imports from `main.tsx`; a test or script may
+  still read a file, so check before deleting). Its plan is
+  `docs/redesign/`: start with `README.md`; `00-decisions.md` is the ruling
+  document and `07-build-order.md` the phases and the checklist every pull
+  request passes; the owner's answers are in `OWNER-REVIEW.md`. Write every
+  new style under `:root[data-ui='ink']`. The rules below about the Dock,
+  box materials, `FeatureFx`, the Field Journal kit and the old landing
+  files describe the old look still in the code; don't build on them.
+- **The premium polish (owner's brief, 2026-12-18: rich and premium, not
+  plain).** Plan, audit and the three lanes' prompts:
+  `docs/redesign/polish/PROMPTS.md`; research notes per page in
+  `docs/redesign/polish/research/` (deep research first, a note per page,
+  linked in the pull request). Build with the premium layer
+  (`styles/ink-premium.css`, shown at `/kit?section=premium`): every page has
+  an area colour (`components/ink/areas.ts`: Learn blue, GATE amber, Practice
+  jade, Community violet, Live ruby, Progress orange, Saved pink, Engineering
+  cyan; the shell writes `data-area` on the frame) read as `--area-tint`,
+  `--area-solid` and `--area-text`; cards are `.pm-card` in `.pm-grid`
+  (`data-cols`), and `components/ink/premium.tsx` gives `AreaTile`,
+  `StatCard` (number, change, plain-SVG sparkline) and `Section`. Every
+  area colour is contrast-tested in both modes (`tests/ink-premium.test.js`).
+  Never write a `[data-slot] + *` (or similar sibling) selector: it made
+  every Engineering lesson step lay out twice as slowly.
+  The performance budget (`07-build-order.md` §4) is checked by
+  `scripts/redesign/budget.mjs`: `npm run ink:budget` (first-load chunks
+  against `scripts/redesign/budget-baseline.json`, in CI) and `npm run
+  ink:vitals` (LCP, CLS and INP on the phone profile, switch off and on);
+  results in `docs/redesign/perf-budget.md`. No font preload: measured, it
+  delayed LCP.
+  The shell's foundations (phase 3.1–3.3, `docs/redesign/02-shell.md`): the
+  app runs on React Router's data router (`App.tsx`: `createBrowserRouter`
+  under one `Root`; `<ScrollRestoration>` keyed by `lib/scrollKeys.ts`, so a
+  `?query` change keeps the scroll). Change server data with `lib/mutate.ts`
+  (optimistic cache update, `Idempotency-Key`, rollback with an inline
+  `ErrorRow`, Undo); the server dedupes keyed writes (`src/idempotency.js`,
+  table `idem_keys` in the cache store). Empty, loading and error states come
+  from `components/page/` (`Empty`, `Delayed`, `Skeletons`, `ErrorRow`,
+  `Spinner`); toasts only through `components/shell/feedback/toast.ts`
+  (undo and background events; errors inline). Every place in the new shell
+  comes from `components/shell/nav.ts` (areas, `g` keys, Staff items,
+  `crumbs()`); shell state lives in `shellStore.ts` (`nexora:shell` per
+  device, settings key `ui_shell` per account, checked by `src/ui-shell.js`).
 
 - **The calm look (owner's choice, 2026-12) is the bar for every page.**
   Read `docs/ui/benchmark.md` (the quality bar and the gates) and
@@ -207,13 +242,15 @@ from a range, since test files run in parallel and a clash fails the run.
   its own picture in every language. A new structure needs a fixture in
   `tests/fixtures/dryrun-structures/` and its expectation in
   `tests/dryrun-structures.test.js`. No step may have an empty stage.
-- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab` in dev). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar.
+- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab`: open in dev, staff only on the live site). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar. Under Nexora Ink the library draws the figure grammar (`motion/grammar.ts`, 03 §G): states `current`/`compared`/`visited`/`named`/…, at most one current, two compared, one named and one fault per frame (a ratchet in `tests/fixtures/motion-state-limits.json`; a new animation must keep the limits), and `MotionPlayer` becomes the frameless `Figure` shell.
 - **Premium look, site-wide (2026).** See `docs/ui/premium.md`:
   - The NexoraGuru mark is "One line": the N and G written by hand in one
-    line of ink with a shared stem, and a clay full stop where the pen stops
+    line of ink with a shared stem, and a vermilion full stop where the pen stops
     (`MARK_N`, `MARK_G`, `MARK_DOT` and `markSvg` in
     `client/src/components/brand/traversal.ts`). The ink takes the text colour;
-    the full stop is clay. It is drawn to be animated: `LogoMark interactive`
+    the full stop is vermilion (`MARK_STOP`: `#CE2C1D` on light grounds,
+    `#F75F4C` on dark; `var(--mark-stop)` in the page; owner's choice
+    2026-12-17, tested by `tests/brand-mark.test.js`). It is drawn to be animated: `LogoMark interactive`
     writes it once (top bar, landing, sign-in), `LogoMark write` writes it on
     mount, and `MarkLoader` keeps writing it (the page loader); the boot screen
     in `client/index.html` writes it in plain CSS. Don't add gradients, glows
@@ -239,20 +276,21 @@ from a range, since test files run in parallel and a clash fails the run.
   (position, size, names, pins; `components/layout/dockStore.ts`, settings
   v5 moves an untouched old default to the short pin list). Build pages with
   the kit (`ed-*` classes, `data-ui` hooks, tokens, `components/sc`).
-- **Landing and sign-in** (owner's brief, 2026-12: simple, premium, true;
-  `pages/LandingPage.tsx` + `components/landing/home.css`, `pages/AuthPage.tsx`,
-  `pages/ResetPasswordPage.tsx` + `components/auth/AuthShell.tsx` and `auth.css`)
-  are built from Tailark's MIT marketing blocks (github.com/tailark/blocks:
-  "Dusk" hero, features, stats, FAQ, call to action and footer for the landing;
-  "Veil" login for sign-in), on the site's tokens and solid boxes with the box
-  material. One ink button (white on dark, black on light) per screen; Light
-  and Dark are the only choices; nothing follows the pointer. **Nothing moves
-  on the landing, sign-in or private-mode pages** (owner's call, 2026-12): the
-  hero and tour show still pictures of the real product in light and dark
-  (`client/public/landing/*.webp`, made by `node scripts/landing/capture.cjs`;
-  retake them when those screens change). Every
-  number and line must stay true (3,987 GATE questions from 54 papers,
-  1991–2026; 69 subject maps; 30+ judge languages): check before changing.
+- **Landing and sign-in** (`pages/landing/LandingInk.tsx`, `cards.tsx`,
+  `Backdrop.tsx`, `components/landing/ink/*.css`; `components/auth/ink/AuthFrame.tsx`
+  and `auth-ink.css`; the old look is `pages/LandingPage.tsx` and
+  `components/auth/AuthShell.tsx` until the flip). **Owner's pick, 2026-12-18:
+  Brilliant's style with rich motion** (research
+  `docs/redesign/polish/research/landing-signin.md`): warm paper, a floating pill
+  nav, a serif headline, a green pill button with a lip, a gliding row of live
+  lesson cards (straight, never tilted: owner, 2026-12-18), tinted feature panels, and a living background (drifting light, sliding
+  dots, rising CS symbols). This lifts the one-colour and "nothing moves" rules
+  for these pages only; all motion is CSS and paused off screen. Under reduced
+  motion the big movement stops (the row, floating, the background) but each
+  card's small lesson keeps playing inside its box (the owner wants it alive). Sign-in stays uncluttered: one white card, two resting
+  lesson cards on wide screens only. Every number and line must stay true
+  (3,987 GATE questions from 54 papers, 1991–2026; 66 subjects; 30+ judge
+  languages, all from `lib/siteCounts`): check before changing.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in
   `src/routes/auth.js` and `src/routes/admin.js`): a reset link carries a
   random token (only its hash is stored), works once, expires (30 minutes by
@@ -264,6 +302,17 @@ from a range, since test files run in parallel and a clash fails the run.
   an account exists. Links use `PUBLIC_URL`/`APP_URL`, never the Host header.
   `/reset/<token>` and the reset APIs pass private mode. Tests:
   `tests/password-reset.test.js`.
+- **Profile** (`pages/ink/ProfileInk.tsx`, `profile-ink.css`; research
+  `docs/redesign/polish/research/profile.md`, owner's ask 2026-12-18): in the
+  landing's Brilliant look, with coloured tiles and moving parts allowed here.
+  The picture wears an animated frame (`components/profile/frames.tsx`, list in
+  `frameIds.ts` and `FRAMES` in `src/routes/social.js`, column
+  `social_profiles.frame`, default comet), and the default cover ("auto") is
+  one of the live "Ideas" covers (`coverIdeas.ts`, tested in
+  `tests/cover-frames.test.js`) that runs a real algorithm and says so. The
+  picture set is in `client/public/avatars/` (`lib/avatar.ts` and
+  `src/avatar-set.js` must list the same ids; credits
+  `docs/brand/avatars/CREDITS.md`).
 - **The Field Journal kit** carries the landing look into the app (the
   Field Journal *theme* itself was retired in 2026-11; Himalaya is now the
   default): the shared `ed-*` classes in `styles/journal.css`, kit
@@ -310,7 +359,7 @@ from a range, since test files run in parallel and a clash fails the run.
   shared code pad kept in step with Yjs); calls ring friends from Messages.
   A poll takes its own column (or a row under the people on narrow screens),
   never covering a tile. **Admin → Live** (`src/live/config.js`,
-  `components/admin/LiveSection.tsx`) chooses how media travels: Cloudflare
+  `components/admin/console/ink/LiveInk.tsx`) chooses how media travels: Cloudflare
   Realtime SFU (`client/src/live/cf.ts`; our server passes the browser's
   offers on over the socket with the sealed app token, so it never reaches a
   browser; 1,000 GB a month free), LiveKit (keys there or `LIVEKIT_*`,
@@ -349,6 +398,13 @@ from a range, since test files run in parallel and a clash fails the run.
   ("RTP extension ID reassignment") the link rebuilds itself from the side
   that started it (`mesh.ts`, unstick/rebuild); keep that. Large audiences need the video server (Cloudflare or LiveKit,
   Admin → Live); direct mode holds 5 devices.
+  Rooms have a name the host changes (`PATCH /api/live/rooms/:code`); a
+  lecture opens in `prelive` until the teacher's `POST …/golive`. In
+  `signal.js` hands queue by `raisedAt` (raising again goes last) and lower
+  themselves after the owner's own `spoke` ping (3 s, mic on); `caption` and
+  `laser` pass straight on to the room, never stored, each with its own
+  per-socket budget, and lecture viewers send neither. Tests start their
+  server with `tests/helpers/live-server.js`.
 - **Messages, alerts and invites**: chats live in Community → Messages
   (`/social?tab=messages`; `/messages` only redirects there). That view fits
   the window exactly (`useFitHeight` in `MessagesTab.tsx`) so only the chat
@@ -435,7 +491,7 @@ from a range, since test files run in parallel and a clash fails the run.
   addresses only redirect (`Moved` in `App.tsx`, keeping `?query` and `#hash`);
   the AI and language courses stay under `/learn/ai-courses` and
   `/learn/languages`. The Nexus folded into Courses (2026-12): its tree is the
-  Courses map, its ranks the Courses "Ranks" tab (`components/courses/RanksPanel.tsx`);
+  Courses map, its ranks the Courses "Ranks" tab (`pages/courses/RanksView.tsx`);
   `/nexus` redirects there (`NexusMoved` in `App.tsx`). GATE (past papers,
   mocks, review) is a Dock icon and a nav item again (Dock settings v7 gives
   existing users the GATE pin in place of the old Nexus one).
@@ -488,7 +544,12 @@ from a range, since test files run in parallel and a clash fails the run.
   off-topic and live-exam turns get a rule reply. It walks only free
   providers (Admin → AI models, `features.tutor` first) and fails over; if
   all fail it answers from the verified solution or says it can't, never
-  guesses. **Code by voice** (`voice/code/`, lane C, no AI): with a code
+  guesses. Hint mode (`mode: 'hint'`, `target: { kind, id }`, no text = next
+  rung) feeds the "Stuck?" strip: rungs given today are kept per member and
+  item (`src/voice/hints.js`, India's day; `GET /api/voice/guru/ladder`),
+  each named (Nudge … Verified solution), with cites only to our own lesson
+  sections from the notes' coverage map (`src/voice/cites.js`; never worked
+  examples or the "GATE questions" section). **Code by voice** (`voice/code/`, lane C, no AI): with a code
   editor in use the mic edits it — "line 12 pe jao", "rename i to j" (skips
   strings, comments and fields), "for loop 0 se n tak" (written in the
   editor's language), "read line 5", "read my code", "undo"; each edit is one
@@ -528,7 +589,7 @@ from a range, since test files run in parallel and a clash fails the run.
   stay on the server. The voice feature never calls a paid service
   (`tests/voice-zero-spend.test.js`).
 - **Voice recognition** (Admin → Voice recognition, `src/voice/stt.js`,
-  `components/admin/VoiceSttSection.tsx`, client `voice/capture.ts` used by
+  `components/admin/console/ink/VoiceInk.tsx`, client `voice/capture.ts` used by
   `listenOnce` in `voice/speech.ts`): a chain of speech-to-text services for
   Indian speech (default order Sarvam, Google, ElevenLabs Scribe, Groq Whisper,
   Deepgram, Azure, plus any Whisper-compatible server), each with its free
@@ -622,7 +683,10 @@ the model farm.
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
   `docs/ai-courses/AGENT_RULES.md`.
-- **Nexora Engineering (being built; first lesson published):** a course on how
+- **Nexora Engineering (being built; first lesson published):** shown to
+  learners as **"How Software Works"** (line: "From one request to designing
+  whole systems"; its Module 11 is "Designing real systems"); every id, file
+  name, API route and `/engineering` address keeps the old name. A course on how
   software works end to end (a request through browser, network, server and
   database; systems, debugging, using AI well), taught with live,
   deterministic engines instead of videos. The whole plan is in
@@ -638,7 +702,7 @@ the model farm.
   `src/authz/access.js`), and their device progress joins their account on
   sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done
   only when earned: every prediction, AI check, the check and one drill), and
-  its place in Courses ("Nexora Engineering"), Explore and search, and
+  its place in Courses ("How Software Works"), Explore and search, and
   "Ask about this" under the stage (answers from the engine record first, then
   Guru on free models with a Leak Guard and a daily share,
   `POST /api/engineering/ask`; stage controls are voice actions, and a spoken

@@ -339,7 +339,7 @@ function Invite({ code, compact }: { code: string; compact: boolean }) {
   const qr = useMemo(() => {
     const c = themeQrColors()
     const m = encodeQr(url, 'Q')
-    return qrArt(m, { quiet: 2, ink: c.ink, paper: c.paper, eye: c.accent, centre: m.length >= 33 ? 7 : 5, mark: markSvg({ id: 'lvinvite', ink: c.ink, clay: c.accent }) })
+    return qrArt(m, { quiet: 2, ink: c.ink, paper: c.paper, eye: c.accent, centre: m.length >= 33 ? 7 : 5, mark: markSvg({ id: 'lvinvite', ink: c.ink }) })
   }, [url])
   return (
     <div className="lv-invite">

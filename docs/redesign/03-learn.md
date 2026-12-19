@@ -635,6 +635,7 @@ Index   Map   Ranks   Tutorials   Guided paths                   ← underline t
   ```
   Subject title: Newsreader 500 `--t-h4` (D7 allows lesson/course titles in the book face). Number `tnum` `--text-3`. A chevron button at the row's end expands chapters inline (`ChapterFold` list of chapter rows with "4 / 9"), Joy of React's "Show all lessons" idea (https://courses.joshwcomeau.com/joy-of-react).
 - **Parts**: `IndexRow` (`variant="book"`), `ChapterFold`, `HoverPreview` on subject titles (chapters list + "Open"), `SegmentedControl` filter row: `All · In progress · Not started · Finished` (Base UI `ToggleGroup`, `components/sc/toggle-group.tsx`).
+- **Premium polish (lane P-A, 2026-12-18; research `polish/research/courses-index.md`)**: subjects are now solid cards in 1/2/3 columns (640/1180px): number, a small progress ring (`learn-kit/ProgressRing`), the title in the book face as one stretched link, the chapters line, size and "Next: …"; "Chapters" folds the chapter list inside the card. Continue (at most 3) and Paths are cards too, Paths with a thin bar. The old look (`ClassicCourses`, `TutorialsPanel`, `PathsPanel`, `PathJourney`, `RanksPanel`, `WebLeaderboard`, `TitleTrack`, the `.cl-*` rules, and the classic AI-courses and languages pages) is deleted.
 - **Features**:
   - Filter in URL (`?status=going`), remembered per device (`nx.courses.status`).
   - Paths rows link to the path page (C5); GATE rows link to `/gate/lessons?exam=CSE|DA`.
@@ -798,9 +799,10 @@ Index   Map   Ranks   Tutorials   Guided paths                   ← underline t
   one line
   12 of 36 lessons · next: Process states
   [            Continue            ]   (sticky bottom bar once scrolled off)
-  Lessons  Questions  Skills  Plan  Leaderb…  ⟩ (scrolls sideways, edge fade 24px)
+  Lessons  Map  Questions  Skills  Plan  Leaderb…  ⟩ (scrolls sideways, edge fade 24px)
   ```
-  ⋯ menu: Search questions, Past GATE questions, Practice problems (DSA), Show map, Today's plan, Share, Copy link.
+  ⋯ menu: Search questions, Past GATE questions, Practice problems (DSA), Show map (opens the Map tab), Today's plan, Share, Copy link.
+  **Map tab** (owner's ask, 2026-12-18): the subject's chapter web (`SubjectWeb`, real prerequisite links, progress per chapter, each chapter opens at its next lesson) in the Ink look, as its own tab after Lessons, offered when the subject has two or more chapters. It never sits above the tabs; on a phone it is drawn as rows top to bottom.
 - **Parts**: top-bar breadcrumb (shell); `PageHeader` with `title`, `line`, `ReadingLine` slot; `Tabs` underline; `DropdownMenu`; `Sheet` (description, map).
 - **Features**:
   - **Deep links show their tab**: on load with `?view=`, scroll so the tab bar sits under the top bar and move focus to the tab panel (`research/15` §6). Tab change replaces the URL (no history step).
@@ -825,7 +827,7 @@ Index   Map   Ranks   Tutorials   Guided paths                   ← underline t
 - **Build steps**:
   1. Branch `redesign/learn-subject`.
   2. Split `SubjectPage.tsx` into `pages/subject/SubjectPage.tsx` (frame), `LessonsTab.tsx`, `QuestionsTab.tsx`, `SkillsTab.tsx`, `PlanTab.tsx`, `BoardTab.tsx`, `SkillPage.tsx` (§F). Keep the data hooks.
-  3. Delete the in-page `<nav aria-label="Where you are">` crumbs, the rank seal block, `HistorySpark` here, and `<SubjectWeb>`; delete `components/courses/SubjectWeb.tsx`, `ChapterTrail.tsx`, `MiniWeb.tsx` when nothing imports them.
+  3. Delete the in-page `<nav aria-label="Where you are">` crumbs, the rank seal block, `HistorySpark` here, and `<SubjectWeb>` above the tabs (it moves to the Map tab); delete `ChapterTrail.tsx` and `MiniWeb.tsx` when nothing imports them.
   4. Rename tab ids: `contents` → `skills` (`?view=contents` stays as an alias), `board` → `leaderboard` (alias `board`, `ranks`).
 - **Done when**: `/courses/os?view=questions` opens with the Questions tab in view and focused; no web above the tabs; no dial; axe 0; light/dark/360.
 
@@ -853,6 +855,7 @@ Index   Map   Ranks   Tutorials   Guided paths                   ← underline t
 - **Data and API**: `useNotesSubjects`, `useNotesProgress`, DSA syllabus `learn/content/dsa/syllabus`.
 - **Build steps**: rewrite `SubjectBook.tsx` on `ChapterFold` + `IndexRow`; delete the "Start reading" slab (the ReadingLine does that job) and `subject-contents.css` rules it used.
 - **Done when**: no slab inside the tab; DSA and notes subjects look identical.
+- **Premium polish (lane P-A, 2026-12-18; research `polish/research/subject-pages.md`)**: the Lessons tab now opens on the progress card (`pages/subject/SubjectHero.tsx`: a ring with the percentage, lessons and chapters done, hours left, the next lesson and the one primary, Continue or Start) and the book template's rail (In GATE: marks a paper over the last five papers from `GET /api/gate/trends`, the last ten years as a line, your accuracy and a link to the past questions; Skills: mastered of total). The rail sits beside the chapters from 1360px and under the progress card below that. Chapters are solid cards with their lessons and time and a thin bar (`ChapterFold` `facts`, `meter`). The reading line stays on the other tabs. The old page (`ClassicSubject`, `SubjectBook.tsx`, `SubjectContents.tsx`, `SubjectExtras.tsx`, `NexusPalette.tsx`, `CourseLesson.tsx`, `nexus/extras.tsx`, `subject-contents.css`) is deleted.
 
 ### D2. Questions tab (`?view=questions`)
 

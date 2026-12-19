@@ -1,0 +1,53 @@
+/* Welcome under Nexora Ink (docs/redesign/03-learn.md §B2). Tokens only; every rule under the Ink root. */
+
+:root[data-ui='ink'] .wlk { display: flex; flex-direction: column; gap: var(--s2); inline-size: 100%; max-inline-size: 720px; margin-inline: auto; padding: var(--s7) var(--s4) var(--s9); }
+:root[data-ui='ink'] .wlk-top { display: flex; justify-content: flex-end; }
+:root[data-ui='ink'] .wlk-skip { color: var(--text-2); font-size: var(--t-sm); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair); }
+:root[data-ui='ink'] .wlk-skip:hover { color: var(--text); text-decoration-color: currentColor; }
+:root[data-ui='ink'] .wlk-count { margin: var(--s4) 0 0; color: var(--text-3); font-size: var(--t-cap); line-height: var(--lh-cap); }
+:root[data-ui='ink'] .wlk-step { display: flex; flex-direction: column; gap: var(--s5); }
+:root[data-ui='ink'] .wlk-h1 { margin: 0; font: var(--w-title) var(--t-h1) / var(--lh-h1) var(--font-ui); color: var(--text); outline: none; }
+:root[data-ui='ink'] .wlk-lead { margin: 0; color: var(--text-2); }
+
+/* Reasons as cards, each in its area's colour; the chosen one is tinted with a ring (the premium brief,
+   2026-12-18; choice cards as in Duolingo's and Brilliant's first-run). The group is one tab stop with arrows. */
+:root[data-ui='ink'] .wlk-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+:root[data-ui='ink'] .wlk-choice {
+  align-items: center; min-block-size: 64px; padding: var(--s3) var(--s4); gap: var(--s3); cursor: pointer;
+  border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+  transition: box-shadow var(--d-hover) var(--ease-hover), background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .wlk-choice:hover { box-shadow: var(--shadow-raise); }
+:root[data-ui='ink'] .wlk-choice:has([data-checked]) { background-color: var(--area-tint); box-shadow: inset 0 0 0 1.5px var(--area-solid), var(--shadow-1); }
+:root[data-ui='ink'] .wlk-choice:has([data-checked]) [data-slot='radio-choice-label'] { color: var(--area-text); }
+:root[data-ui='ink'] .wlk-c-gate { --area-tint: var(--hue-amber-3); --area-solid: var(--hue-amber-9); --area-text: var(--hue-amber-11); }
+:root[data-ui='ink'] .wlk-c-practice { --area-tint: var(--hue-jade-3); --area-solid: var(--hue-jade-9); --area-text: var(--hue-jade-11); }
+:root[data-ui='ink'] .wlk-c-learn { --area-tint: var(--hue-blue-3); --area-solid: var(--hue-blue-9); --area-text: var(--hue-blue-11); }
+:root[data-ui='ink'] .wlk-c-live { --area-tint: var(--hue-ruby-3); --area-solid: var(--hue-ruby-9); --area-text: var(--hue-ruby-11); }
+@media (min-width: 641px) { :root[data-ui='ink'] .wlk-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .wlk-choice { transition: none; } }
+:root[data-ui='ink'] .wlk-choice [data-slot='radio-choice-label'] { color: var(--text); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .wlk-choice [data-slot='radio-choice-description'] { color: var(--text-2); font-size: var(--t-sm); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .wlk-year { max-inline-size: 240px; }
+
+:root[data-ui='ink'] .wlk-picture { display: flex; align-items: center; gap: var(--s4); }
+:root[data-ui='ink'] .wlk-picture-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+:root[data-ui='ink'] .wlk-error { margin: 0; color: var(--err); font-size: var(--t-sm); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .wlk-note { margin: var(--s4) 0 0; color: var(--text-3); font-size: var(--t-sm); }
+
+:root[data-ui='ink'] .wlk-start { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s5); border-radius: var(--r-md); background-color: color-mix(in oklab, var(--hue-blue-3) 55%, var(--surface-1)); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .wlk-start-crumb { margin: 0; color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .wlk-start-title { margin: 0; font: var(--w-regular) var(--t-read) / var(--lh-read) var(--font-read); color: var(--text); }
+:root[data-ui='ink'] .wlk-start-size { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+:root[data-ui='ink'] .wlk-start-sk { display: block; block-size: 112px; }
+
+:root[data-ui='ink'] .wlk-actions { display: flex; justify-content: flex-end; gap: var(--s3); padding-block-start: var(--s2); }
+:root[data-ui='ink'] .wlk-actions-split { flex-direction: row-reverse; justify-content: flex-start; }
+
+/* Phone: one step per screen, the primary pinned to the bottom above the safe area. */
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .wlk { padding: var(--s4) var(--s4) calc(96px + env(safe-area-inset-bottom)); }
+  :root[data-ui='ink'] .wlk-actions { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: var(--z-sticky); flex-direction: column-reverse; padding: var(--s3) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom)); background-color: var(--bg); border-block-start: var(--hair-w) solid var(--hair); }
+  :root[data-ui='ink'] .wlk-actions-split { flex-direction: column; }
+  :root[data-ui='ink'] .wlk-actions [data-slot='button'] { inline-size: 100%; min-block-size: 56px; }
+}

@@ -198,7 +198,11 @@ export function PreJoin({ room, onJoin, busy }: { room: LiveRoom; onJoin: (c: Jo
       </div>
 
       <div className="lv-pre-info">
-        <p className="ed-label m-0">{room.isCall ? (voice ? 'Voice call' : 'Video call') : voice ? 'Voice room' : 'Study room'}</p>
+        {/* The kind above the name, unless the room is simply named after it. */}
+        {(() => {
+          const kind = room.isCall ? (voice ? 'Voice call' : 'Video call') : voice ? 'Voice room' : 'Study room'
+          return kind.toLowerCase() === room.title.trim().toLowerCase() ? null : <p className="ed-label m-0">{kind}</p>
+        })()}
         <h1 className="lv-pre-title">{room.title}</h1>
         {room.about && <p className="lv-pre-about">About {room.about.title}</p>}
         <div className="lv-pre-who">

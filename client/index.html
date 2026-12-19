@@ -21,7 +21,7 @@
     <meta property="og:image" content="https://nexoraguru.in/brand/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The NexoraGuru mark, the letters N and G joined in one line with a full stop, beside the words: Learn by watching it run." />
+    <meta property="og:image:alt" content="NexoraGuru: the N and G written in one line of ink, ending in a red full stop." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="NexoraGuru — Learn computer science, step by step" />
     <meta name="twitter:description" content="DSA practice, interactive lessons, GATE CSE &amp; DA prep, contests and an AI tutor — from first step to exam day." />
@@ -74,18 +74,33 @@
         /* Personal choices on top of the theme (v6); 'theme' = none. */
         var own = { 'data-ink': look.ink, 'data-ui-font': look.uiFont, 'data-heading-font': look.headingFont, 'data-read-font': look.readFont, 'data-corners': look.corners };
         for (var a in own) { if (own[a] && own[a] !== 'theme') d.setAttribute(a, own[a]); else d.removeAttribute(a); }
-        /* Nexora Ink (docs/redesign/07 §1; lib/ink.ts inkWanted is the same rule):
-           the site switch cached by SiteContext, or a staff member's ?ink=1 / ?ink=0 for this tab. */
-        var ink = false;
-        try {
-          var site = localStorage.getItem('nexora:ink-site');
-          var staff = localStorage.getItem('nexora:ink-staff') === '1';
-          var q = new URLSearchParams(location.search).get('ink');
-          if (staff && (q === '1' || q === '0')) sessionStorage.setItem('nexora:ink', q);
-          var tab = staff ? sessionStorage.getItem('nexora:ink') : null;
-          ink = tab === '1' ? true : tab === '0' ? false : site === 'on' || (site === 'staff' && staff);
-        } catch (e) { /* storage blocked: today's look */ }
-        if (ink) d.setAttribute('data-ui', 'ink');
+        /* Nexora Ink is the only look (phase 13b): every visitor starts in it. */
+        var ink = true;
+        try { localStorage.removeItem('nexora:ink-site'); localStorage.removeItem('nexora:ink-staff'); sessionStorage.removeItem('nexora:ink'); } catch (e) {}
+        if (ink) {
+          d.setAttribute('data-ui', 'ink');
+          /* Ink's icons and manifest (public/ink/, theme/inkIcons.ts keeps them in step later). */
+          [['link[rel="icon"][type="image/svg+xml"]', '/ink/icon.svg'], ['link[rel="icon"]:not([type])', '/ink/favicon.ico'], ['link[rel="apple-touch-icon"]', '/ink/apple-touch-icon.png'], ['link[rel="manifest"]', '/ink/manifest.webmanifest']].forEach(function (x) {
+            var l = document.querySelector(x[0]);
+            if (l) { l.setAttribute('data-old-href', l.getAttribute('href') || ''); l.setAttribute('href', x[1]); if (l.hasAttribute('sizes')) { l.setAttribute('data-old-sizes', l.getAttribute('sizes')); l.setAttribute('sizes', '32x32'); } }
+          });
+          /* Look v7 (theme/look.ts sanitizeLookV7): its own key, else migrated from the v6 look. */
+          var v7 = null;
+          try {
+            var sanitize7 = /*__SANITIZE_LOOK_V7__*/null;
+            var raw7 = JSON.parse(localStorage.getItem('nexora:look-ink') || 'null');
+            if (sanitize7) v7 = sanitize7(raw7 || raw);
+          } catch (e) {}
+          if (v7) {
+            if (v7.textSize !== 'md') d.setAttribute('data-ink-size', v7.textSize);
+            if (v7.readFont === 'plain') d.setAttribute('data-reading-font', 'plain');
+            if (v7.reduceMotion === 'on') d.setAttribute('data-reduce-motion', 'on');
+            if (v7.underlineLinks) d.setAttribute('data-underline-links', 'on');
+          }
+          /* No font preload: on the phone profile it took bandwidth from the app's
+             first script and made LCP ~400 ms later, while the metric-matched
+             fallbacks already keep the swap from moving text (docs/redesign/perf-budget.md). */
+        }
         var INK_BG = /*__INK_BG__*/{};
         var color = ink ? INK_BG[mode] : modes[mode === 'dark' ? 0 : 1];
         var meta = document.querySelector('meta[name="theme-color"]');
@@ -96,7 +111,7 @@
   <body>
     <div id="root">
       <!-- Shown until the app renders (React replaces it): the mark writing
-           itself, N then G, ending on the clay full stop; light or dark. -->
+           itself, N then G, ending on the vermilion full stop; light or dark. -->
       <style>
         .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #f0eee6; color: #141413; }
         [data-mode='dark'] .boot { background: #1a1917; color: #f0eee6; }
@@ -104,19 +119,31 @@
         .boot path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
         .boot .bn { animation: boot-n 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
         .boot .bg { animation: boot-g 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-        .boot circle { fill: #d97757; transform-origin: 21.4px 17.4px; animation: boot-dot 2.4s ease infinite; }
+        .boot circle { fill: #ce2c1d; transform-origin: 21.4px 17.4px; animation: boot-dot 2.4s ease infinite; }
         @keyframes boot-n { 0% { stroke-dashoffset: 1.05; } 25% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
         @keyframes boot-g { 0%, 30% { stroke-dashoffset: 1.05; } 60% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
         @keyframes boot-dot { 0%, 58% { transform: scale(0); } 66% { transform: scale(1.35); } 72%, 80% { transform: scale(1); opacity: 1; } 95%, 100% { transform: scale(1); opacity: 0; } }
         /* Nexora Ink: blue-black ink on paper, the vermilion stop (docs/redesign/01 §4.4). */
         [data-ui='ink'] .boot { background: #f9fafb; color: #151922; }
         [data-ui='ink'][data-mode='dark'] .boot { background: #0d0e12; color: #e8e9ec; }
-        [data-ui='ink'] .boot circle { fill: #ce2c1d; }
-        [data-ui='ink'][data-mode='dark'] .boot circle { fill: #f75f4c; }
-        @media (prefers-reduced-motion: reduce) { .boot path, .boot circle { animation: none; stroke-dashoffset: 0; transform: none; } }
+        [data-mode='dark'] .boot circle { fill: #f75f4c; }
+        /* Under Ink the mark writes once at 48 px (N 0-380 ms, G 380-820, the stop
+           820-980) and stays still; only a load slower than 2.4 s starts the loop
+           and says "Loading" (docs/redesign/05 A2). */
+        .boot-wait { display: none; }
+        [data-ui='ink'] .boot svg { width: 48px; height: 48px; }
+        [data-ui='ink'] .boot .bn { animation: boot-w .38s cubic-bezier(0.65, 0, 0.35, 1) both, boot-n 2.4s cubic-bezier(0.65, 0, 0.35, 1) 3s infinite; }
+        [data-ui='ink'] .boot .bg { animation: boot-w .44s cubic-bezier(0.65, 0, 0.35, 1) .38s both, boot-g 2.4s cubic-bezier(0.65, 0, 0.35, 1) 3s infinite; }
+        [data-ui='ink'] .boot circle { animation: boot-s .16s ease-out .82s both, boot-dot 2.4s ease 3s infinite; }
+        [data-ui='ink'] .boot-wait { display: block; position: absolute; top: calc(50% + 40px); left: 0; right: 0; text-align: center; font: 14px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; opacity: 0; animation: boot-f .3s ease 2.4s forwards; }
+        @keyframes boot-w { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+        @keyframes boot-s { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes boot-f { to { opacity: 0.7; } }
+        @media (prefers-reduced-motion: reduce) { .boot path, .boot circle, [data-ui='ink'] .boot path, [data-ui='ink'] .boot circle { animation: none; stroke-dashoffset: 0; transform: none; } }
       </style>
       <div class="boot" role="status" aria-label="Loading NexoraGuru">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path class="bn" pathLength="1" d="M6.6 25.4V6.9L16.1 25.4"/><path class="bg" pathLength="1" d="M26 11.2C25.2 8.4 22.9 6.9 20.2 6.9H16.1V25.4H21.2C24.2 25.4 26 23.5 26 20.7V17.4H21.4"/><circle cx="21.4" cy="17.4" r="2.1"/></svg>
+        <span class="boot-wait" aria-hidden="true">Loading…</span>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

@@ -1,6 +1,7 @@
 // Hosted contests (src/contests.js): build, share, join, sit, mark and analyse.
 // Anyone signed in can host. The host (or staff with contests.manage) edits
 // and sees every answer; people taking part see what the rules allow.
+const { limitKey } = require("../rate-paths");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -24,7 +25,7 @@ function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
       if (!e.status) console.error("[contests]", e);
     }
   };
-  const writeLimiter = rateLimit({ windowMs: 60_000, max: 120, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => me() || req.ip });
+  const writeLimiter = rateLimit({ windowMs: 60_000, max: 120, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => (me() ? `u:${me()}` : limitKey(req)) });
   const isStaff = (req) => can(req, "contests.manage");
   const isHost = (req, c) => c.creator === me() || isStaff(req);
 
@@ -408,6 +409,45 @@ function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
     res.json({ ok: true });
   }));
 
+  /** Accepted friends, either way round. */
+  async function friends(a, b) {
+    if (!a || !b) return false;
+    const r = await get("SELECT 1 AS ok FROM friendships WHERE status='accepted' AND ((from_user=? AND to_user=?) OR (from_user=? AND to_user=?))", [a, b, b, a]);
+    return !!r;
+  }
+
+  // A running contest: the host may give everyone more time, or end it now.
+  router.post("/api/hosted/:id(\\d+)/extend", writeLimiter, h(async (req, res) => {
+    const { contest: c } = await mustHost(req, req.params.id);
+    const add = Math.round(Number(req.body?.minutes) || 15);
+    if (!(add >= 1 && add <= 600)) throw C.fail(400, "Extend by 1 to 600 minutes");
+    const ph = C.phase(c);
+    if (ph === "draft" || ph === "ended") throw C.fail(409, "Only a published contest that has not ended can be extended");
+    if (c.settings.mode === "window") {
+      const end = new Date(C.closesAt(c) + add * 60000).toISOString();
+      await run("UPDATE custom_contests SET settings=?, updated_at=? WHERE id=?", [JSON.stringify(C.normalizeSettings({ endTime: end }, c.settings)), new Date().toISOString(), c.id]);
+    } else {
+      const d = Number(c.duration_mins) + add;
+      if (d > C.MAX_DURATION) throw C.fail(400, "A contest can last at most 7 days");
+      await run("UPDATE custom_contests SET duration_mins=?, updated_at=? WHERE id=?", [d, new Date().toISOString(), c.id]);
+    }
+    res.json({ ok: true });
+  }));
+
+  router.post("/api/hosted/:id(\\d+)/end", writeLimiter, h(async (req, res) => {
+    const { contest: c } = await mustHost(req, req.params.id);
+    if (C.phase(c) !== "live") throw C.fail(409, "Only a running contest can be ended");
+    const now = Date.now();
+    if (c.settings.mode === "window") {
+      await run("UPDATE custom_contests SET settings=?, updated_at=? WHERE id=?", [JSON.stringify(C.normalizeSettings({ endTime: new Date(now).toISOString() }, c.settings)), new Date().toISOString(), c.id]);
+    } else {
+      // The whole minutes that have passed: it closes now (or a moment ago).
+      const d = Math.max(1, Math.floor((now - Date.parse(c.start_time)) / 60000));
+      await run("UPDATE custom_contests SET duration_mins=?, updated_at=? WHERE id=?", [d, new Date().toISOString(), c.id]);
+    }
+    res.json({ ok: true });
+  }));
+
   router.post("/api/hosted/:id(\\d+)/unpublish", writeLimiter, h(async (req, res) => {
     const { contest: c } = await mustHost(req, req.params.id);
     const n = await get("SELECT COUNT(*) AS n FROM contest_participants WHERE contest_id=?", [c.id]);
@@ -445,13 +485,15 @@ function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
     });
   }));
 
-  const joinLimiter = rateLimit({ windowMs: 15 * 60_000, max: 20, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => me() || req.ip });
+  const joinLimiter = rateLimit({ windowMs: 15 * 60_000, max: 20, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => (me() ? `u:${me()}` : limitKey(req)) });
   router.post("/api/hosted/code/:code/join", joinLimiter, h(async (req, res) => {
     const x = await C.byCode(req.params.code);
     if (!x || x.contest.status === "draft") throw C.fail(404, "No contest has that code");
     const c = x.contest;
     if (await C.entry(c.id, me())) return res.json({ ok: true, id: c.id });
     if (C.phase(c) === "ended") throw C.fail(409, "This contest has ended");
+    if (c.settings.mode === "fixed" && !c.settings.lateJoin && C.phase(c) === "live") throw C.fail(409, "This contest has started and the host closed late joining");
+    if (c.settings.joinScope === "friends" && !(await friends(c.creator, me()))) throw C.fail(403, "Only the host's friends can join this contest");
     const needs = c.settings.access === "password" || (!!x.passwordHash && c.settings.access !== "link");
     if (needs) {
       const pass = String(req.body?.password || "");
@@ -580,14 +622,29 @@ function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
     const e = await C.entry(c.id, me());
     if (!host && !e) throw C.fail(403, "Join the contest first");
     const d = await data(c);
-    const rows = C.standings(c, d.items, d.entries, d.runs, d.responses);
+    // While frozen, others' late runs show as pending; the host sees everything.
+    const frozen = host ? null : C.freezeAt(c);
+    const rows = C.standings(c, d.items, d.entries, d.runs, d.responses, { freezeAt: frozen, self: me() });
     const visible = host || c.settings.standings === "live" || (c.settings.standings === "after" && C.phase(c) === "ended");
     const review = host || C.canReview(c, e);
     // Paper marks are hidden until people may review answers (they would give the key away).
     const strip = (r) => (review || r.username === me() ? r : { ...r, marks: r.marks - r.cells.filter((x) => !C.CODING.has(x.kind)).reduce((a, x) => a + x.marks, 0), cells: r.cells.map((x) => (C.CODING.has(x.kind) ? x : { idx: x.idx, kind: x.kind, attempted: x.attempted })) });
     const nm = await names(rows.map((r) => r.username));
     const out = (visible ? rows : rows.filter((r) => r.username === me())).map((r) => ({ ...strip(r), name: nm[r.username] || "" }));
-    res.json({ ok: true, visible, rows: out, items: d.items.map((i) => ({ idx: i.idx, kind: i.kind, marks: i.marks })), paperMarksHidden: !review });
+    const frozenAt = C.freezeAt(c);
+    res.json({
+      ok: true,
+      contest: summary(c),
+      host,
+      joined: !!e,
+      visible,
+      rows: out,
+      items: d.items.map((i) => ({ idx: i.idx, kind: i.kind, marks: i.marks })),
+      paperMarksHidden: !review,
+      // The freeze, for the banner: its minute from the start, and whether it hides anything from you.
+      frozen: frozenAt != null ? { at: frozenAt, minute: Math.floor((frozenAt - Date.parse(c.start_time)) / 60000), hidden: !host } : null,
+      scoring: { penaltyMins: c.settings.penaltyMins, mode: c.settings.scoring },
+    });
   }));
 
   async function hostData(req) {

@@ -100,7 +100,7 @@ test('every kind merges into one list, most recently saved first', async () => {
   assert.match(by.problem.fact, /Codeforces · 1000 · Unsolved/);
   assert.match(by.problem.link, /^\/solve\/\d+$/);
   assert.equal(by.gate.title, 'GATE 2024 set 1 · Q1');
-  assert.match(by.gate.fact, /Wrong last time/);
+  assert.match(by.gate.fact, /^General Aptitude · Wrong last time$/, 'the subject by its name, not its code');
   assert.equal(by.gate.link, '/gate/practice?ids=cse-2024-1-ga-1');
   assert.equal(by.lesson.link, '/courses/dl/place-value');
   assert.match(by.lesson.fact, /Digital Logic · 35% read/);

@@ -64,10 +64,10 @@ test.after(async () => {
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
-test('the switch is off by default and shown to every visitor', async () => {
+test('the switch is on by default (the flip, phase 13) and shown to every visitor', async () => {
   const r = await call('GET', '/api/site/status');
   assert.equal(r.status, 200);
-  assert.equal(r.body.ink, 'off');
+  assert.equal(r.body.ink, 'on');
 });
 
 test('only staff with site settings can turn it on; bad values are refused; it is audited', async () => {
@@ -120,7 +120,9 @@ test('the first-paint script follows the same rule and never uses a bare [data-u
   assert.match(html, /setAttribute\('data-ui', 'ink'\)/);
   assert.match(html, /\/\*__INK_BG__\*\/\{\}/);
   const css = ['ink.css', 'ink-bridge.css'].map((f) => fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'styles', f), 'utf8')).join('\n');
-  const rules = css.replace(/\/\*[\s\S]*?\*\//g, '').match(/[^{}]+\{/g) || [];
+  // keyframe bodies (from / to / 40%) are not selectors
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+  const rules = bare.match(/[^{}]+\{/g) || [];
   for (const r of rules) {
     if (/^\s*@/.test(r)) continue;
     // split on top-level commas only (not inside :is(…))

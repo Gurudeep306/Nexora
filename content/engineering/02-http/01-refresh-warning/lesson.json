@@ -294,6 +294,16 @@
         "d"
       ],
       "answer": "b"
+    },
+    {
+      "id": "c7",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "variant"
     }
   ],
   "drill": [
@@ -412,5 +422,20 @@
         "level": "hard"
       }
     ]
+  },
+  "params": {
+    "item": {
+      "oneOf": [
+        "book",
+        "pen",
+        "lamp"
+      ]
+    },
+    "refreshes": {
+      "int": [
+        2,
+        5
+      ]
+    }
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { cn } from '@/lib/utils'
 import { MARK_DOT, MARK_G, MARK_N, markWeight } from './traversal'
+import './mark.css'
 
 /**
  * NexoraGuru brand components.
@@ -8,7 +9,7 @@ import { MARK_DOT, MARK_G, MARK_N, markWeight } from './traversal'
  *   <Logo />                                   the mark
  *   <Logo variant="lockup" size={28} />        mark + "NexoraGuru" wordmark
  *
- * The mark is the NG written by hand in one line of ink, with a clay full
+ * The mark is the NG written by hand in one line of ink, with a vermilion full
  * stop where the pen stops (geometry in ./traversal.ts). The ink follows the
  * text colour in every theme. `interactive` writes it once the first time the
  * page shows it; `loop` keeps writing it (MarkLoader, the page loader) over a
@@ -21,7 +22,7 @@ const inout = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2,
 const clamp = (t: number) => Math.max(0, Math.min(1, t))
 
 /**
- * Write the mark: the pen (the clay nib) writes the N, lifts in a small hop,
+ * Write the mark: the pen writes the N, lifts in a small hop,
  * writes the G in one sweep, and presses the full stop. `loop` lifts the ink
  * again and rewrites it (the loaders); otherwise it plays once. Driven by one
  * requestAnimationFrame loop on refs (React never re-renders per frame).
@@ -166,7 +167,7 @@ export function LogoMark({
         )}
         <path ref={nRef} d={MARK_N} fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" style={hidden} />
         <path ref={gRef} d={MARK_G} fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" style={hidden} />
-        <circle ref={dotRef} cx={MARK_DOT[0]} cy={MARK_DOT[1]} r={r} fill="var(--ed-clay, #D97757)" style={play ? { opacity: 0 } : undefined} />
+        <circle ref={dotRef} cx={MARK_DOT[0]} cy={MARK_DOT[1]} r={r} fill="var(--mark-stop)" style={play ? { opacity: 0 } : undefined} />
       </svg>
     </span>
   )
@@ -174,10 +175,26 @@ export function LogoMark({
 
 /** The mark writing itself on a loop, with one quiet line beneath: the page loader. */
 export function MarkLoader({ size = 64, label = 'Loading' }: { size?: number; label?: string }) {
+  void size
+  return <InkLoader label={label} />
+}
+
+/**
+ * Nexora Ink's loader (docs/redesign/05 A2): the mark writes once at 48 px and
+ * stays still; only a wait longer than 2.4 s starts the loop and says so.
+ */
+function InkLoader({ label }: { label: string }) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const t = window.setTimeout(() => setSlow(true), 2400)
+    return () => window.clearTimeout(t)
+  }, [])
   return (
-    <div className="grid justify-items-center gap-4" role="status">
-      <LogoMark size={size} loop />
-      <span className="font-serif text-[15px] text-text-muted italic">{label}…</span>
+    <div className="grid justify-items-center gap-3" role="status" aria-label={`${label}…`}>
+      <LogoMark size={48} write loop={slow} />
+      <span className="text-[length:var(--t-sm)] text-[color:var(--text-3)]" style={{ visibility: slow ? 'visible' : 'hidden' }} aria-hidden="true">
+        {label}…
+      </span>
     </div>
   )
 }
