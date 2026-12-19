@@ -11,6 +11,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import { tinykeys } from 'tinykeys'
 import { Button } from '@/components/sc/button'
+import { Icon } from '@/components/icon/Icon'
+import { CalendarClock, CalendarDays, CircleCheck, Brain, Sunrise, type LucideIcon } from '@/components/icon/lucide'
 import { ChartFrame } from '@/components/sc/chart-frame'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/sc/popover'
 import { Slider } from '@/components/sc/slider'
@@ -272,6 +274,20 @@ function Session({ ids, advanced, onDone }: { ids: string[]; advanced: boolean; 
   )
 }
 
+/** A key number on a toned tile. */
+function Tile({ label, value, note, tone, icon }: { label: string; value: string; note?: string; tone: string; icon: LucideIcon }) {
+  return (
+    <div className="rvi-tile" data-tone={tone}>
+      <span className="rvi-icon" aria-hidden="true">
+        <Icon icon={icon} size={16} />
+      </span>
+      <p className="rvi-tile-label">{label}</p>
+      <p className="rvi-tile-value tnum">{value}</p>
+      {note && <p className="rvi-tile-note">{note}</p>}
+    </div>
+  )
+}
+
 export default function GateReviewInk() {
   const { user } = useAuth()
   const [params, setParams] = useSearchParams()
@@ -284,8 +300,10 @@ export default function GateReviewInk() {
   const d = res.data
   const ids = useMemo(() => d?.due ?? [], [d])
 
-  const forecast = useMemo(() => next14(d?.upcoming ?? {}, today), [d, today])
+  // The server's list starts tomorrow; today's bar is what is due now.
+  const forecast = useMemo(() => next14({ ...(d?.upcoming ?? {}), [today]: d?.dueCount ?? 0 }, today), [d, today])
   const tomorrow = forecast[1]?.due ?? 0
+  const total14 = forecast.reduce((a, x) => a + x.due, 0)
   const due = d?.dueCount ?? 0
   const minutes = Math.max(1, Math.round((Math.min(due, d?.available ?? due) * 30) / 60))
   const start = () => setParams({ session: '1' })
@@ -335,7 +353,10 @@ export default function GateReviewInk() {
       <div className="rvi">
         {res.error && !d && <ErrorRow message="Your review queue couldn't load." onRetry={res.refetch} />}
         {finished && (
-          <div className="rvi-done" role="status">
+          <div className="rvi-done rvi-card" data-tone="jade" role="status">
+            <span className="rvi-icon" aria-hidden="true">
+              <Icon icon={CircleCheck} size={16} />
+            </span>
             <p>
               {finished.reviewed} reviewed
               {finished.forgotten ? ` · ${finished.forgotten} forgotten ${finished.forgotten === 1 ? 'comes' : 'come'} back tomorrow` : ''}.
@@ -352,51 +373,78 @@ export default function GateReviewInk() {
             </button>
           </div>
         )}
+        {d && (
+          <div className="rvi-tiles">
+            <Tile label="Due today" value={String(due)} note={due ? `about ${minutes} min` : 'all caught up'} tone={due ? 'amber' : 'jade'} icon={due ? CalendarClock : CircleCheck} />
+            <Tile label="Tomorrow" value={String(tomorrow)} note={tomorrow === 1 ? 'question' : 'questions'} tone="blue" icon={Sunrise} />
+            <Tile label="Next 14 days" value={String(total14)} note="in all" tone="violet" icon={CalendarDays} />
+            {r && r.share != null && (
+              <Tile label="Recall" value={`${Math.round(r.share * 100)}%`} note={`target ${Math.round((d.settings?.retention ?? 0.9) * 100)}%`} tone="indigo" icon={Brain} />
+            )}
+          </div>
+        )}
         {user && d && !due && !finished && (
-          <div className="rvi-empty">
-            <p>{d.retention?.answered ? 'Nothing to review right now.' : 'Questions you get wrong come back here on the right day.'}</p>
+          <section className="rvi-card rvi-how" aria-labelledby="rvi-how">
+            <h2 id="rvi-how" className="rvi-h">
+              {d.retention?.answered ? 'Nothing to review right now' : 'How review works'}
+            </h2>
+            <ol className="rvi-steps">
+              <li>
+                <span className="rvi-step-n" aria-hidden="true">1</span>
+                <span>Get a question wrong and it comes back here tomorrow.</span>
+              </li>
+              <li>
+                <span className="rvi-step-n" aria-hidden="true">2</span>
+                <span>Get it right and it comes back later: 1, 3 or 6 days the first time, by how sure you were.</span>
+              </li>
+              <li>
+                <span className="rvi-step-n" aria-hidden="true">3</span>
+                <span>Each time you remember it, the gap before it comes back grows.</span>
+              </li>
+            </ol>
             <Button variant="outline" render={<Link to={`${GATE_ROUTES.practice}?status=unseen`} />}>
               Practise new questions
             </Button>
-          </div>
+          </section>
         )}
         {d && (
-          <ChartFrame
-            as="h2"
-            title="Next 14 days"
-            summary={`Questions due each day for the next 14 days: ${forecast.reduce((a, x) => a + x.due, 0)} in all.`}
-            table={{
-              columns: [
-                { key: 'label', label: 'Day' },
-                { key: 'due', label: 'Due', numeric: true },
-              ],
-              rows: forecast.map((x) => ({ label: x.label, due: x.due })),
-            }}
-          >
-            <ResponsiveContainer width="100%" height={160}>
-              <BarChart data={forecast} margin={{ top: 4, right: 0, bottom: 0, left: -24 }}>
-                <CartesianGrid vertical={false} stroke="var(--hair)" />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={TICK} interval="preserveStartEnd" minTickGap={12} />
-                <YAxis tickLine={false} axisLine={false} width={48} tick={TICK} allowDecimals={false} tickCount={4} />
-                <Bar dataKey="due" radius={[2, 2, 0, 0]} isAnimationActive={false}>
-                  {forecast.map((x, k) => (
-                    <Cell key={x.day} className={k === 0 ? 'rvi-bar-now' : 'rvi-bar'} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </ChartFrame>
-        )}
-        {d && (
-          <dl className="rvi-facts tnum">
-            {r && r.share != null && (
-              <div>
-                <dt>Recall</dt>
-                <dd>
-                  You recall {Math.round(r.share * 100)}% · target {Math.round((d.settings?.retention ?? 0.9) * 100)}%
-                </dd>
-              </div>
+          <section className="rvi-card">
+            {total14 > 0 ? (
+              <ChartFrame
+                as="h2"
+                title="Next 14 days"
+                summary={`Questions due each day for the next 14 days: ${total14} in all.`}
+                table={{
+                  columns: [
+                    { key: 'label', label: 'Day' },
+                    { key: 'due', label: 'Due', numeric: true },
+                  ],
+                  rows: forecast.map((x) => ({ label: x.label, due: x.due })),
+                }}
+              >
+                <ResponsiveContainer width="100%" height={160}>
+                  <BarChart data={forecast} margin={{ top: 4, right: 0, bottom: 0, left: -24 }}>
+                    <CartesianGrid vertical={false} stroke="var(--hair)" />
+                    <XAxis dataKey="label" tickLine={false} axisLine={false} tick={TICK} interval="preserveStartEnd" minTickGap={12} />
+                    <YAxis tickLine={false} axisLine={false} width={48} tick={TICK} allowDecimals={false} tickCount={4} />
+                    <Bar dataKey="due" radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                      {forecast.map((x, k) => (
+                        <Cell key={x.day} className={k === 0 ? 'rvi-bar-now' : 'rvi-bar'} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </ChartFrame>
+            ) : (
+              <>
+                <h2 className="rvi-h">Next 14 days</h2>
+                <p className="rvi-quiet">Nothing is scheduled yet. Questions join the calendar as you answer them.</p>
+              </>
             )}
+          </section>
+        )}
+        {d && (
+          <dl className="rvi-facts rvi-card tnum">
             {d.today && (d.today.reviewed > 0 || d.today.forgotten > 0) && (
               <div>
                 <dt>Today</dt>
