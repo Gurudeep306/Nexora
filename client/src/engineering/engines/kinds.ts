@@ -25,6 +25,9 @@ export interface KindSpec {
 export const KINDS: Record<string, KindSpec> = {
   // jsrun (P03, ENGINES.md §5): JavaScript with every step recorded
   'code.line': { engine: 'jsrun', data: { step: 'integer', node: 'string' } },
+  // jsrun 1.3.0 (lesson 15-03): how the entry file was read before it ran (knob `read`, core/read.ts)
+  'code.words': { engine: 'jsrun', data: { file: 'string', words: 'array' } },
+  'code.tree': { engine: 'jsrun', data: { file: 'string', trees: 'array' } },
   'var.set': { engine: 'jsrun', data: { name: 'string', value: 'unknown' } },
   'call.enter': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer', cls: 'string?', obj: 'integer?', from: 'integer?', thread: 'integer?' } },
   'call.exit': { engine: 'jsrun', data: { fn: 'string', call: 'integer', depth: 'integer', obj: 'integer?', thread: 'integer?' } },

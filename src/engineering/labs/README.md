@@ -7,10 +7,16 @@ it anywhere else). The lab's other half, which the browser may load, is
 `content/engineering/<module>/lab/` (`lab.json`, the starter files, `en.md`
 and `visible.ts`; `docs/engineering/LESSON-SPEC.md` §3).
 
-No module has a lab yet: each module's phase writes its own. A complete
-working example is the fixture lab the tests use:
-`tests/fixtures/engineering/content/02-http/lab/` with its hidden tests in
-`tests/fixtures/engineering-labs/02-http.js`.
+Each module's phase writes its own. A complete working example is the
+fixture lab the tests use: `tests/fixtures/engineering/content/02-http/lab/`
+with its hidden tests in `tests/fixtures/engineering-labs/02-http.js`.
+
+**Labs that are not code.** Only the learner's JavaScript files (`.js`,
+`.mjs`, `.ts`) are loaded into jsrun; every test, hidden or visible, also
+gets the learner's files as text (`run({ call, variant, files })` here,
+`(call, files)` in `lab/visible.ts`). Module 15's lab (`15-from-zero.js`)
+uses that: its programs are plain text for the toy machine, read with
+`readProgram` and run with `runProgram` (`engines/machine/`), never as code.
 
 ## The shape
 

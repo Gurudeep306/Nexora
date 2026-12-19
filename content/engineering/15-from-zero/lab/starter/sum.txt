@@ -1,0 +1,11 @@
+# Part one: add up 1 to n.
+# Before your program runs, n is put in cell 14 (n is from 1 to 22).
+# Show 1 + 2 + ... + n once, then stop.
+#
+# Write one cell per line, starting at cell 0: a plain number,
+# or an instruction with its cell, such as "load 14".
+# The words: load (take), store (put in), add, subtract (take away),
+# jump (go to), ifzero (if 0 go to), print (show), stop.
+# Anything after # is a note for you, not a cell.
+
+stop

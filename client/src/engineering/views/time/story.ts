@@ -20,6 +20,7 @@ import { nexoraBrowser, BROWSER_VERSION, type Asking, type BrowserAction } from 
 import { merger, stepsByAction } from '../merge.ts'
 import { machineEngine, MACHINE_VERSION, type MachineAction } from '../../engines/machine/core/engine.ts'
 import { assemble } from '../../engines/machine/core/machine.ts'
+import { JSRUN_VERSION } from '../../engines/jsrun/version.ts'
 import type { StepRange } from '../run.ts'
 
 /** One step of a story: a browser action, or several started together. */
@@ -61,8 +62,54 @@ export interface MachineStoryRecord extends RunRecord {
   actions: MachineAction[]
 }
 
-/** Either kind of story a lesson scene plays. */
-export type SceneStory = StoryRecord | MachineStoryRecord
+/**
+ * A story of one small program (Module 15, lesson 15-03): jsrun reads it
+ * (its words, then its tree) and runs it, with nothing else on the stage.
+ * `steps` cuts the story after that many steps (a prediction's pause).
+ */
+export interface ProgramStoryRecord extends RunRecord {
+  engine: 'jsrun'
+  inputs: { files: Record<string, string>; entry: string; module: false; steps?: number }
+  actions: []
+}
+
+/** Every kind of story a lesson scene plays. */
+export type SceneStory = StoryRecord | MachineStoryRecord | ProgramStoryRecord
+
+/** The file a program story keeps its program in. */
+export const PROGRAM_FILE = 'main.js'
+
+export function programStory(source: string): ProgramStoryRecord {
+  return { engine: 'jsrun', engineVersion: JSRUN_VERSION, seed: 1, inputs: { files: { [PROGRAM_FILE]: source }, entry: PROGRAM_FILE, module: false }, knobs: { read: true }, actions: [] }
+}
+
+/**
+ * A program's story steps: reading its words, building its tree (or the
+ * SyntaxError that stopped the reader), then a step for each statement run
+ * and one more where a function of the program is called, so that what a
+ * line works out before the call is its own step. Events keep their order;
+ * only `action` (the story step, from 1) is given to them here.
+ */
+export function programSteps(events: readonly EngineEvent[]): EngineEvent[] {
+  let action = 0
+  return events.map((e) => {
+    if (e.kind === 'code.words' || e.kind === 'code.tree' || e.kind === 'code.line' || e.kind === 'call.enter' || action === 0 || (e.kind === 'error' && events[e.seq - 1]?.kind === 'code.words')) action += 1
+    return { ...e, action }
+  })
+}
+
+/** Plays a program story: jsrun with its reading recorded, then the steps it ran. */
+export async function playProgram(record: ProgramStoryRecord): Promise<StoryRun> {
+  // loaded only when a program plays (QuickJS is large)
+  const { jsrun } = await import('../../engines/jsrun/host.ts')
+  const engine = jsrun()
+  await engine.start({ ...record, inputs: { files: record.inputs.files, entry: record.inputs.entry, module: false } })
+  let events = programSteps(engine.events())
+  engine.stop()
+  const cut = record.inputs.steps
+  if (cut !== undefined) events = events.filter((e) => e.action <= cut)
+  return { files: { ...record.inputs.files }, steps: stepsByAction(events), events }
+}
 
 export function machineStory(cells: (number | string)[], actions: MachineAction[], knobs: RunRecord['knobs'] = {}): MachineStoryRecord {
   return { engine: 'machine', engineVersion: MACHINE_VERSION, seed: 1, inputs: { cells: [...cells] }, knobs, actions: [...actions] }
@@ -106,12 +153,15 @@ export function withKnobs(record: StoryRecord, knobs: RunRecord['knobs']): Story
 
 /** The same record cut after its first `n` actions (what the scrubber's "run to n" means). */
 export function firstActions<R extends SceneStory>(record: R, n: number): R {
+  // a program has no learner actions: its story is cut after n steps
+  if (record.engine === 'jsrun') return { ...record, inputs: { ...record.inputs, steps: Math.max(0, n) } }
   return { ...record, actions: record.actions.slice(0, Math.max(0, n)) }
 }
 
 /** Play a story: start both engines from the record and play its actions in order. */
 export async function playStory(record: SceneStory, deps: StoryDeps): Promise<StoryRun> {
   if (record.engine === 'machine') return playMachine(record)
+  if (record.engine === 'jsrun') return playProgram(record)
   const { files, entry, host, played } = record.inputs
   // A played host has no app: the learner answers (Be the system).
   const app = played ? null : await deps.sandbox({ files, entry, seed: record.seed })

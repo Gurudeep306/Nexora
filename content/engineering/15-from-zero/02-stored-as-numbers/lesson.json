@@ -1,0 +1,311 @@
+{
+  "id": "15-02",
+  "slug": "stored-as-numbers",
+  "module": "15-from-zero",
+  "version": 1,
+  "draft": true,
+  "verified": "2026-12-17",
+  "minutes": 20,
+  "labels": [
+    "model"
+  ],
+  "engines": {
+    "machine": "1.0"
+  },
+  "code": [],
+  "steps": [
+    {
+      "id": "question",
+      "kind": "question",
+      "scene": "asha"
+    },
+    {
+      "id": "explore-1",
+      "kind": "explore",
+      "scene": "nameAsha"
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "scene": "ashaBothAsk",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "explain-bytes",
+      "kind": "explain",
+      "scene": "ashaBoth",
+      "worked": true
+    },
+    {
+      "id": "explore-2",
+      "kind": "explore",
+      "scene": "shades"
+    },
+    {
+      "id": "explain-pictures",
+      "kind": "explain",
+      "scene": "shades"
+    },
+    {
+      "id": "explain-overflow",
+      "kind": "explain",
+      "scene": "addRun",
+      "worked": true
+    },
+    {
+      "id": "predict-2",
+      "kind": "predict",
+      "scene": "bigAsk",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "explain-wrap",
+      "kind": "explain",
+      "scene": "bigAll"
+    },
+    {
+      "id": "break-1",
+      "kind": "break",
+      "scene": "tooLong"
+    },
+    {
+      "id": "utf8-patterns",
+      "kind": "indepth",
+      "scene": "ashaBoth"
+    },
+    {
+      "id": "ai-check",
+      "kind": "ai-check",
+      "scene": "namaste",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "scene": "shades"
+    },
+    {
+      "id": "check",
+      "kind": "check"
+    },
+    {
+      "id": "drill",
+      "kind": "drill"
+    },
+    {
+      "id": "sources",
+      "kind": "sources"
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "c2",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "c3",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "c4",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "c5",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "c6",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "a"
+    }
+  ],
+  "drill": [
+    "d1",
+    "d2",
+    "d3"
+  ],
+  "sources": [
+    {
+      "id": "rfc3629",
+      "url": "https://www.rfc-editor.org/rfc/rfc3629.txt"
+    },
+    {
+      "id": "utf8-wiki",
+      "url": "https://en.wikipedia.org/wiki/UTF-8"
+    },
+    {
+      "id": "devanagari-block",
+      "url": "https://en.wikipedia.org/wiki/Devanagari_(Unicode_block)"
+    },
+    {
+      "id": "emoticons-block",
+      "url": "https://en.wikipedia.org/wiki/Emoticons_(Unicode_block)"
+    },
+    {
+      "id": "ascii-wiki",
+      "url": "https://en.wikipedia.org/wiki/ASCII"
+    },
+    {
+      "id": "rgb-wiki",
+      "url": "https://en.wikipedia.org/wiki/RGB_color_model"
+    },
+    {
+      "id": "overflow-wiki",
+      "url": "https://en.wikipedia.org/wiki/Integer_overflow"
+    },
+    {
+      "id": "nand2tetris-2",
+      "url": "https://www.nand2tetris.org/project02"
+    }
+  ],
+  "glossary": [
+    "bit",
+    "byte",
+    "unicode",
+    "utf-8",
+    "overflow",
+    "pixel"
+  ],
+  "misconceptions": {
+    "predict-1.a": "one-byte-per-letter",
+    "predict-1.b": "two-bytes-for-hindi",
+    "predict-1.d": "same-word-same-bytes",
+    "predict-2.a": "numbers-stop-at-max",
+    "predict-2.c": "cells-grow",
+    "predict-2.d": "computer-refuses-big-numbers"
+  },
+  "deeper": {
+    "sources": [
+      "rfc3629",
+      "nand2tetris-2",
+      "utf8-wiki"
+    ],
+    "problems": [
+      {
+        "id": "p1",
+        "level": "routine",
+        "check": {
+          "type": "run",
+          "engine": "machine",
+          "export": "aaBytes"
+        },
+        "examples": {
+          "pass": [
+            "224 164 134",
+            "224, 164, 134"
+          ],
+          "fail": [
+            "2310",
+            "224 164",
+            "134 164 224",
+            "U+0906",
+            ""
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "level": "harder",
+        "check": {
+          "type": "run",
+          "engine": "machine",
+          "export": "showHi"
+        },
+        "examples": {
+          "pass": [
+            "load 5\nprint\nload 6\nprint\nstop\n72\n105",
+            "load 6\nprint\nadd 7\nprint\nstop\n0\n72\n33"
+          ],
+          "fail": [
+            "load 5\nprint\nload 6\nprint\njump 0\n72\n105",
+            "load 5\nprint\nstop\n0\n0\n72",
+            "Hi",
+            ""
+          ]
+        }
+      },
+      {
+        "id": "p3",
+        "level": "hard",
+        "check": {
+          "type": "run",
+          "engine": "machine",
+          "export": "largestPoint"
+        },
+        "examples": {
+          "pass": [
+            "1114111",
+            "1,114,111",
+            "U+10FFFF",
+            "0x10ffff"
+          ],
+          "fail": [
+            "2097151",
+            "U+1FFFFF",
+            "65535",
+            "4294967295",
+            ""
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -32,8 +32,8 @@ cell is kept as 44. After cell 15 comes cell 0.
 
 | File | What it does |
 |---|---|
-| `core/machine.ts` | the machine itself: `decode`, `encode`, `assemble` ("add 14" → 62), `tick` (one instruction) |
-| `core/engine.ts` | `machineEngine()`, the Engine (C2), `machineRecord()`, and `utf8()` (RFC 3629) for text written into the cells |
+| `core/machine.ts` | the machine itself: `decode`, `encode`, `assemble` ("add 14" → 62), `tick` (one instruction), and `readProgram`, which reads a program as a learner writes it (one cell per line, notes after `#`; a `ProgramError` names the line) |
+| `core/engine.ts` | `machineEngine()`, the Engine (C2), `machineRecord()`, `runProgram()` (a whole run with some cells set first: what it showed, why and where it halted, its steps; the Module 15 lab and Go deeper checks use it), and `utf8()` (RFC 3629) for text written into the cells |
 
 ## As an engine
 
@@ -48,8 +48,13 @@ cell is kept as 44. After cell 15 comes cell 0.
 
 A lesson scene plays it with `machine: [...]` in `scenes.ts`
 (`lesson/scene.ts`): the cells as numbers or as words (`'add 14'`), and the
-machine's actions. The Machine view (`views/machine/`) and the Bytes view
-(`views/bytes/`) draw it; the gallery shows both (`?section=machine`).
+machine's actions, and `type: true` adds a box for the learner's own text
+(lesson 15-02). The Machine view (`views/machine/`), the Bytes view
+(`views/bytes/`) and the Picture view (`views/picture/`: the cells as a grey
+picture and, in threes, as colours) draw it; the gallery shows them
+(`?section=machine`). The Bytes view lists a run that writes text by its
+characters (the bytes of each and their bits, a byte to a line, so the
+table fits a phone), and any other run by the 16 cells.
 
 ## Tests
 

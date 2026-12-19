@@ -86,5 +86,69 @@
   "merge-patch": {
     "term": "JSON merge patch",
     "definition": "A patch format (RFC 7396, media type application/merge-patch+json) that looks like the resource: fields it names are set, a field set to null is removed, and every other field is kept."
+  },
+  "processor": {
+    "term": "processor",
+    "definition": "The part of a computer that runs a program: it looks at the instruction it is on, does it, and moves to the next, over and over. Also called the CPU (central processing unit)."
+  },
+  "memory": {
+    "term": "memory",
+    "definition": "Numbered cells, each holding one number, that the processor reads and writes while a program runs. A program and its data sit in memory together."
+  },
+  "instruction": {
+    "term": "instruction",
+    "definition": "A number in memory that tells the processor one small thing to do, such as add a cell's number or go to another cell."
+  },
+  "program": {
+    "term": "program",
+    "definition": "A list of instructions in memory that the processor carries out one at a time."
+  },
+  "bit": {
+    "term": "bit",
+    "definition": "The smallest piece a computer keeps: a single 0 or 1."
+  },
+  "byte": {
+    "term": "byte",
+    "definition": "Eight bits, which can hold a whole number from 0 to 255. Memory is counted in bytes."
+  },
+  "unicode": {
+    "term": "Unicode",
+    "definition": "The standard that gives every character in every writing system its own number, such as U+0906 for आ."
+  },
+  "utf-8": {
+    "term": "UTF-8",
+    "definition": "The usual way to write a Unicode number as bytes: one byte for the 128 ASCII characters, and two, three or four bytes for the rest."
+  },
+  "overflow": {
+    "term": "overflow",
+    "definition": "What happens when a result is too big for the space it is kept in: the bits that do not fit are lost, so 256 in one byte becomes 0."
+  },
+  "pixel": {
+    "term": "pixel",
+    "definition": "One dot of a picture, kept as numbers: one for a shade of grey, or three for red, green and blue."
+  },
+  "source-code": {
+    "term": "source code",
+    "definition": "A program as a person writes it: text in a programming language, which a compiler or an interpreter reads before anything runs."
+  },
+  "parse": {
+    "term": "parse",
+    "definition": "To group a program's words into a tree by the language's grammar, showing what belongs to what. A program that breaks the grammar cannot be parsed."
+  },
+  "interpreter": {
+    "term": "interpreter",
+    "definition": "A program that runs another program itself, part by part, without first making a separate program for the processor."
+  },
+  "compiler": {
+    "term": "compiler",
+    "definition": "A program that translates a whole program, before it runs, into another program, usually machine code the processor can run on its own."
+  },
+  "syntax-error": {
+    "term": "syntax error",
+    "definition": "A mistake that breaks a language's grammar, so the program cannot be read. Found before the program runs."
+  },
+  "runtime-error": {
+    "term": "runtime error",
+    "definition": "A mistake found only when a statement runs and cannot be done, such as using a name that has no value."
   }
 }

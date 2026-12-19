@@ -96,6 +96,11 @@ pictures the library plays three beats, skipping any with nothing to do:
    values cross-fade and glow once, signals flow down wires, groups and new
    labels fade in.
 
+A step that fills a table at once stays light on a phone (VISUALS.md §6.5):
+when more than `BULK_BLOCKS` (8) blocks arrive in one step, they arrive a row
+at a time, top to bottom, over the attach beat (`enterDelays`,
+`ENTER_SPREAD`). Each box costs the browser a layout when it first appears.
+
 To show it: `<MotionPlayer lesson={lesson} />` (with controls, code and text), or
 `<MotionStage frames={lesson.frames} index={i} label="…" />` inside your own player.
 Give a lesson **inputs** by exporting a `LessonMaker` (`inputs` plus `make(inputs)`);
@@ -113,7 +118,7 @@ Add the maker to `LESSONS` in `motion/lessons.ts` and the tests cover it.
 | `m.stack(id, values)` / `m.queue(id, values)` | open tray / row with a front | `push`, `pop`, `top` / `enqueue`, `dequeue`, `front` |
 | `m.hash(id, buckets)` | bucket column with chains | `insert`, `chain`, `bucket` |
 | `m.table(id, columns, rows)` | relation, process table, page table | `add`, `remove`, `get`, `set`, `mark`, `order`, `row` |
-| `m.grid(id, values, { rowHeads?, colHeads? })` | K-map, DP table, matrix | `get`, `set`, `mark`, `corner`, `region`, `arrow` |
+| `m.grid(id, values, { rowHeads?, colHeads? })` | K-map, DP table, matrix, a picture's pixels | `get`, `set`, `mark`, `corner`, `region`, `arrow`, `paint` (a pixel's own colour, `#rrggbb`, drawn inside the cell with its value readable on it: the one colour that is data, not state) |
 | `m.timeline(id, { lanes? })` | Gantt chart | `bar`, `extend`, `clock` |
 | `m.circuit(id)` | logic circuit, wired pin to pin | `input`, `output`, `gate`, `wire`, `set`, `evaluate` |
 | `m.filemap(id, layers)` | a project's files in layer bands (the engineering Project map) | `file`, `imports`, `hop`, `rest` |
@@ -145,6 +150,9 @@ A structure's `textMode` decides what happens to a value too long for its box:
   lines, so a label is never cut. Use it for teaching labels and anything
   that will be translated. Every block of that kind keeps the height the
   longest value in the run needs (`Metrics.lines`).
+  A structure's `wrapMax` sets the longest line (px, default 196): a wide
+  table that must fit a phone takes more lines instead (the Bytes view
+  puts one byte's bits to a line).
 
 `wrapLines(text, size, max)` and `lineHeight(size)` (layout.ts) are the same
 functions the stage draws with, so a test can check exactly what a learner

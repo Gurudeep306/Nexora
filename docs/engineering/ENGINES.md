@@ -405,7 +405,10 @@ run.stop()                                       // ends the Worker at once
 ```
 
 As an engine (`CONTRACTS.md` C2) its record holds `inputs: { files, entry,
-module?, hostModules?, setup? }`, `knobs: { maxSteps?, maxMs? }` and the seed.
+module?, hostModules?, setup? }`, `knobs: { maxSteps?, maxMs?, read? }` and the seed.
+With `read` (1.3.0, lesson 15-03) the entry file's reading is recorded before
+it runs: `code.words` (each token and its kind) and `code.tree` (each
+top-level statement as the parser groups it), from `core/read.ts`.
 
 **Events** (registered in `engines/kinds.ts`): `code.line` (each statement,
 at its line) and `var.set` (each value a statement stores, captured on its
@@ -414,7 +417,8 @@ with an error or a limit); `await.suspend` / `await.resume` (an await or yield
 leaving the stack and coming back); `task.queue` / `task.run` /
 `timer.set` / `timer.clear`; `microtask.queue` / `microtask.run`;
 `promise.state` (a learner `new Promise` created and settled) and
-`promise.then`; `console`, `error`, `limit.hit`. The engine's README lists
+`promise.then`; `console`, `error`, `limit.hit`; with `read`, `code.words`
+and `code.tree` first. The engine's README lists
 each kind's data and what is not recorded (the settling of promises made by
 async functions and built-ins, unhandled rejections, and anything inside
 `with`).

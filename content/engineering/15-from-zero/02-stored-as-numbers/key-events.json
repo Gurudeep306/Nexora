@@ -1,0 +1,1141 @@
+{
+ "lesson": "15-02",
+ "engines": {
+  "machine": "1.0"
+ },
+ "scenes": {
+  "addRun": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      30,
+      63,
+      45,
+      112,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      250,
+      10
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.step",
+    "data": {
+     "pc": 0,
+     "value": 30,
+     "op": "load",
+     "cell": 14,
+     "read": [
+      {
+       "cell": 14,
+       "value": 250
+      }
+     ],
+     "wrote": [
+      {
+       "at": "acc",
+       "from": 0,
+       "to": 250
+      }
+     ],
+     "acc": 250,
+     "next": 1,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 2,
+    "action": 2,
+    "kind": "machine.step",
+    "data": {
+     "pc": 1,
+     "value": 63,
+     "op": "add",
+     "cell": 15,
+     "read": [
+      {
+       "cell": 15,
+       "value": 10
+      }
+     ],
+     "wrote": [
+      {
+       "at": "acc",
+       "from": 250,
+       "to": 4
+      }
+     ],
+     "acc": 4,
+     "next": 2,
+     "wrapped": true
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "machine.step",
+    "data": {
+     "pc": 2,
+     "value": 45,
+     "op": "store",
+     "cell": 13,
+     "read": [],
+     "wrote": [
+      {
+       "at": 13,
+       "from": 0,
+       "to": 4
+      }
+     ],
+     "acc": 4,
+     "next": 3,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 4,
+    "action": 4,
+    "kind": "machine.step",
+    "data": {
+     "pc": 3,
+     "value": 112,
+     "op": "print",
+     "cell": -1,
+     "read": [],
+     "wrote": [],
+     "acc": 4,
+     "next": 4,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 5,
+    "action": 4,
+    "kind": "machine.print",
+    "cause": {
+     "event": 4
+    },
+    "data": {
+     "value": 4,
+     "shown": [
+      4
+     ]
+    }
+   },
+   {
+    "seq": 6,
+    "action": 5,
+    "kind": "machine.step",
+    "data": {
+     "pc": 4,
+     "value": 0,
+     "op": "stop",
+     "cell": -1,
+     "read": [],
+     "wrote": [],
+     "acc": 4,
+     "next": 4,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 7,
+    "action": 5,
+    "kind": "machine.halt",
+    "cause": {
+     "event": 6
+    },
+    "data": {
+     "reason": "stop",
+     "pc": 4,
+     "count": 5
+    }
+   }
+  ],
+  "asha": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.encode",
+    "data": {
+     "text": "Asha",
+     "cell": 0,
+     "chars": [
+      {
+       "text": "A",
+       "point": 65,
+       "bytes": [
+        65
+       ]
+      },
+      {
+       "text": "s",
+       "point": 115,
+       "bytes": [
+        115
+       ]
+      },
+      {
+       "text": "h",
+       "point": 104,
+       "bytes": [
+        104
+       ]
+      },
+      {
+       "text": "a",
+       "point": 97,
+       "bytes": [
+        97
+       ]
+      }
+     ],
+     "bytes": 4,
+     "fit": true
+    }
+   }
+  ],
+  "ashaBoth": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.encode",
+    "data": {
+     "text": "Asha",
+     "cell": 0,
+     "chars": [
+      {
+       "text": "A",
+       "point": 65,
+       "bytes": [
+        65
+       ]
+      },
+      {
+       "text": "s",
+       "point": 115,
+       "bytes": [
+        115
+       ]
+      },
+      {
+       "text": "h",
+       "point": 104,
+       "bytes": [
+        104
+       ]
+      },
+      {
+       "text": "a",
+       "point": 97,
+       "bytes": [
+        97
+       ]
+      }
+     ],
+     "bytes": 4,
+     "fit": true
+    }
+   },
+   {
+    "seq": 2,
+    "action": 2,
+    "kind": "machine.encode",
+    "data": {
+     "text": "आशा",
+     "cell": 0,
+     "chars": [
+      {
+       "text": "आ",
+       "point": 2310,
+       "bytes": [
+        224,
+        164,
+        134
+       ]
+      },
+      {
+       "text": "श",
+       "point": 2358,
+       "bytes": [
+        224,
+        164,
+        182
+       ]
+      },
+      {
+       "text": "ा",
+       "point": 2366,
+       "bytes": [
+        224,
+        164,
+        190
+       ]
+      }
+     ],
+     "bytes": 9,
+     "fit": true
+    }
+   }
+  ],
+  "ashaBothAsk": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.encode",
+    "data": {
+     "text": "Asha",
+     "cell": 0,
+     "chars": [
+      {
+       "text": "A",
+       "point": 65,
+       "bytes": [
+        65
+       ]
+      },
+      {
+       "text": "s",
+       "point": 115,
+       "bytes": [
+        115
+       ]
+      },
+      {
+       "text": "h",
+       "point": 104,
+       "bytes": [
+        104
+       ]
+      },
+      {
+       "text": "a",
+       "point": 97,
+       "bytes": [
+        97
+       ]
+      }
+     ],
+     "bytes": 4,
+     "fit": true
+    }
+   },
+   {
+    "seq": 2,
+    "action": 2,
+    "kind": "machine.encode",
+    "data": {
+     "text": "आशा",
+     "cell": 0,
+     "chars": [
+      {
+       "text": "आ",
+       "point": 2310,
+       "bytes": [
+        224,
+        164,
+        134
+       ]
+      },
+      {
+       "text": "श",
+       "point": 2358,
+       "bytes": [
+        224,
+        164,
+        182
+       ]
+      },
+      {
+       "text": "ा",
+       "point": 2366,
+       "bytes": [
+        224,
+        164,
+        190
+       ]
+      }
+     ],
+     "bytes": 9,
+     "fit": true
+    }
+   }
+  ],
+  "bigAll": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      30,
+      63,
+      45,
+      112,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      250,
+      10
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.step",
+    "data": {
+     "pc": 0,
+     "value": 30,
+     "op": "load",
+     "cell": 14,
+     "read": [
+      {
+       "cell": 14,
+       "value": 250
+      }
+     ],
+     "wrote": [
+      {
+       "at": "acc",
+       "from": 0,
+       "to": 250
+      }
+     ],
+     "acc": 250,
+     "next": 1,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 2,
+    "action": 2,
+    "kind": "machine.step",
+    "data": {
+     "pc": 1,
+     "value": 63,
+     "op": "add",
+     "cell": 15,
+     "read": [
+      {
+       "cell": 15,
+       "value": 10
+      }
+     ],
+     "wrote": [
+      {
+       "at": "acc",
+       "from": 250,
+       "to": 4
+      }
+     ],
+     "acc": 4,
+     "next": 2,
+     "wrapped": true
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "machine.step",
+    "data": {
+     "pc": 2,
+     "value": 45,
+     "op": "store",
+     "cell": 13,
+     "read": [],
+     "wrote": [
+      {
+       "at": 13,
+       "from": 0,
+       "to": 4
+      }
+     ],
+     "acc": 4,
+     "next": 3,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 4,
+    "action": 4,
+    "kind": "machine.step",
+    "data": {
+     "pc": 3,
+     "value": 112,
+     "op": "print",
+     "cell": -1,
+     "read": [],
+     "wrote": [],
+     "acc": 4,
+     "next": 4,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 5,
+    "action": 4,
+    "kind": "machine.print",
+    "cause": {
+     "event": 4
+    },
+    "data": {
+     "value": 4,
+     "shown": [
+      4
+     ]
+    }
+   },
+   {
+    "seq": 6,
+    "action": 5,
+    "kind": "machine.step",
+    "data": {
+     "pc": 4,
+     "value": 0,
+     "op": "stop",
+     "cell": -1,
+     "read": [],
+     "wrote": [],
+     "acc": 4,
+     "next": 4,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 7,
+    "action": 5,
+    "kind": "machine.halt",
+    "cause": {
+     "event": 6
+    },
+    "data": {
+     "reason": "stop",
+     "pc": 4,
+     "count": 5
+    }
+   },
+   {
+    "seq": 8,
+    "action": 6,
+    "kind": "machine.set",
+    "data": {
+     "cell": 13,
+     "from": 4,
+     "to": 44,
+     "asked": 300,
+     "wrapped": true
+    }
+   }
+  ],
+  "bigAsk": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      30,
+      63,
+      45,
+      112,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      250,
+      10
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.step",
+    "data": {
+     "pc": 0,
+     "value": 30,
+     "op": "load",
+     "cell": 14,
+     "read": [
+      {
+       "cell": 14,
+       "value": 250
+      }
+     ],
+     "wrote": [
+      {
+       "at": "acc",
+       "from": 0,
+       "to": 250
+      }
+     ],
+     "acc": 250,
+     "next": 1,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 2,
+    "action": 2,
+    "kind": "machine.step",
+    "data": {
+     "pc": 1,
+     "value": 63,
+     "op": "add",
+     "cell": 15,
+     "read": [
+      {
+       "cell": 15,
+       "value": 10
+      }
+     ],
+     "wrote": [
+      {
+       "at": "acc",
+       "from": 250,
+       "to": 4
+      }
+     ],
+     "acc": 4,
+     "next": 2,
+     "wrapped": true
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "machine.step",
+    "data": {
+     "pc": 2,
+     "value": 45,
+     "op": "store",
+     "cell": 13,
+     "read": [],
+     "wrote": [
+      {
+       "at": 13,
+       "from": 0,
+       "to": 4
+      }
+     ],
+     "acc": 4,
+     "next": 3,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 4,
+    "action": 4,
+    "kind": "machine.step",
+    "data": {
+     "pc": 3,
+     "value": 112,
+     "op": "print",
+     "cell": -1,
+     "read": [],
+     "wrote": [],
+     "acc": 4,
+     "next": 4,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 5,
+    "action": 4,
+    "kind": "machine.print",
+    "cause": {
+     "event": 4
+    },
+    "data": {
+     "value": 4,
+     "shown": [
+      4
+     ]
+    }
+   },
+   {
+    "seq": 6,
+    "action": 5,
+    "kind": "machine.step",
+    "data": {
+     "pc": 4,
+     "value": 0,
+     "op": "stop",
+     "cell": -1,
+     "read": [],
+     "wrote": [],
+     "acc": 4,
+     "next": 4,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 7,
+    "action": 5,
+    "kind": "machine.halt",
+    "cause": {
+     "event": 6
+    },
+    "data": {
+     "reason": "stop",
+     "pc": 4,
+     "count": 5
+    }
+   },
+   {
+    "seq": 8,
+    "action": 6,
+    "kind": "machine.set",
+    "data": {
+     "cell": 13,
+     "from": 4,
+     "to": 44,
+     "asked": 300,
+     "wrapped": true
+    }
+   }
+  ],
+  "namaste": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.encode",
+    "data": {
+     "text": "नमस्ते",
+     "cell": 0,
+     "chars": [
+      {
+       "text": "न",
+       "point": 2344,
+       "bytes": [
+        224,
+        164,
+        168
+       ]
+      },
+      {
+       "text": "म",
+       "point": 2350,
+       "bytes": [
+        224,
+        164,
+        174
+       ]
+      },
+      {
+       "text": "स",
+       "point": 2360,
+       "bytes": [
+        224,
+        164,
+        184
+       ]
+      },
+      {
+       "text": "्",
+       "point": 2381,
+       "bytes": [
+        224,
+        165,
+        141
+       ]
+      },
+      {
+       "text": "त",
+       "point": 2340,
+       "bytes": [
+        224,
+        164,
+        164
+       ]
+      },
+      {
+       "text": "े",
+       "point": 2375,
+       "bytes": [
+        224,
+        165,
+        135
+       ]
+      }
+     ],
+     "bytes": 18,
+     "fit": false
+    }
+   }
+  ],
+  "nameAsha": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.encode",
+    "data": {
+     "text": "Asha",
+     "cell": 0,
+     "chars": [
+      {
+       "text": "A",
+       "point": 65,
+       "bytes": [
+        65
+       ]
+      },
+      {
+       "text": "s",
+       "point": 115,
+       "bytes": [
+        115
+       ]
+      },
+      {
+       "text": "h",
+       "point": 104,
+       "bytes": [
+        104
+       ]
+      },
+      {
+       "text": "a",
+       "point": 97,
+       "bytes": [
+        97
+       ]
+      }
+     ],
+     "bytes": 4,
+     "fit": true
+    }
+   }
+  ],
+  "shades": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      0,
+      17,
+      34,
+      51,
+      68,
+      85,
+      102,
+      119,
+      136,
+      153,
+      170,
+      187,
+      204,
+      221,
+      238,
+      255
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.set",
+    "data": {
+     "cell": 0,
+     "from": 0,
+     "to": 255,
+     "asked": 255,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 2,
+    "action": 2,
+    "kind": "machine.set",
+    "data": {
+     "cell": 1,
+     "from": 17,
+     "to": 128,
+     "asked": 128,
+     "wrapped": false
+    }
+   },
+   {
+    "seq": 3,
+    "action": 3,
+    "kind": "machine.set",
+    "data": {
+     "cell": 2,
+     "from": 34,
+     "to": 0,
+     "asked": 0,
+     "wrapped": false
+    }
+   }
+  ],
+  "tooLong": [
+   {
+    "seq": 0,
+    "action": 0,
+    "kind": "machine.start",
+    "data": {
+     "cells": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "pc": 0,
+     "acc": 0
+    }
+   },
+   {
+    "seq": 1,
+    "action": 1,
+    "kind": "machine.encode",
+    "data": {
+     "text": "प्रिया",
+     "cell": 0,
+     "chars": [
+      {
+       "text": "प",
+       "point": 2346,
+       "bytes": [
+        224,
+        164,
+        170
+       ]
+      },
+      {
+       "text": "्",
+       "point": 2381,
+       "bytes": [
+        224,
+        165,
+        141
+       ]
+      },
+      {
+       "text": "र",
+       "point": 2352,
+       "bytes": [
+        224,
+        164,
+        176
+       ]
+      },
+      {
+       "text": "ि",
+       "point": 2367,
+       "bytes": [
+        224,
+        164,
+        191
+       ]
+      },
+      {
+       "text": "य",
+       "point": 2351,
+       "bytes": [
+        224,
+        164,
+        175
+       ]
+      },
+      {
+       "text": "ा",
+       "point": 2366,
+       "bytes": [
+        224,
+        164,
+        190
+       ]
+      }
+     ],
+     "bytes": 18,
+     "fit": false
+    }
+   }
+  ]
+ }
+}

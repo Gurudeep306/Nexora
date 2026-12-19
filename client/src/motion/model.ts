@@ -70,6 +70,12 @@ export interface Block {
   part?: PartKind
   /** Parts: its state, drawn as shape and colour (idle, busy, overloaded, failed). */
   load?: PartLoad
+  /**
+   * Cells: a pixel's own colour ("#rrggbb"), drawn inside the cell. It is the
+   * data being taught (a picture kept as numbers), the one colour here that
+   * is not a state; the tone still lights the cell's edge.
+   */
+  paint?: string
 }
 
 /** A drawn connection that is not a reference field: tree child, graph edge, chain link. */
@@ -130,6 +136,8 @@ export interface Structure {
   title?: string
   /** How values that are too long for their box are shown: `fit` (the default) shrinks to 12 px, then trims with an ellipsis; `wrap` breaks them at word boundaries and the box grows, so a label is always whole (teaching labels, translations). */
   textMode?: 'fit' | 'wrap'
+  /** In wrap mode, the longest a line may be (px; default WRAP_MAX in layout.ts). Narrower makes a wide table fit a phone: its long values take more lines instead. */
+  wrapMax?: number
   /** list: the first block. tree: the root. */
   root?: string | null
   /** array/stack/queue/hash: block ids in slot order (null = empty slot). */

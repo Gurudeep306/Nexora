@@ -1,7 +1,8 @@
 /*
   Running a lab's visible tests in the page (UNIVERSITY.md §4, RISKS.md R46):
-  the learner's files run in jsrun's Worker, each test calls their exports,
-  and the result is feedback only. The pass that counts is judged on the
+  the learner's code files run in jsrun's Worker, each test calls their
+  exports (or reads the files themselves: a toy machine program is plain
+  text, not code), and the result is feedback only. The pass that counts is judged on the
   server against hidden variants (src/engineering/judge.js), which reads a
   call's return value the same way (returnValueOf).
 */
@@ -9,7 +10,11 @@ import type { EngineEvent } from '../contracts.ts'
 import { JsRun } from '../engines/jsrun/client.ts'
 
 export type Call = (module: string, exportName: string, args: unknown[]) => Promise<unknown>
-export type VisibleTest = (call: Call) => Promise<boolean>
+export type VisibleTest = (call: Call, files: Readonly<Record<string, string>>) => Promise<boolean>
+
+/** The learner's files that are JavaScript modules, the only ones jsrun loads. */
+export const codeFiles = (files: Readonly<Record<string, string>>): Record<string, string> =>
+  Object.fromEntries(Object.entries(files).filter(([name]) => /\.(m?js|ts)$/.test(name)))
 
 export class LabStop extends Error {
   readonly kind: 'limit' | 'error'
@@ -56,7 +61,8 @@ export async function runVisible(
 ): Promise<VisibleResult[]> {
   const out: VisibleResult[] = []
   for (const [id, test] of Object.entries(tests)) {
-    const run = JsRun.start({ files: { ...files, [HARNESS]: harnessSource(Object.keys(files)) }, entry: HARNESS, maxSteps: limits.steps, maxMs: limits.ms })
+    const code = codeFiles(files)
+    const run = JsRun.start({ files: { ...code, [HARNESS]: harnessSource(Object.keys(code)) }, entry: HARNESS, maxSteps: limits.steps, maxMs: limits.ms })
     try {
       const started = await run.done
       const bad = started.find((e) => e.kind === 'limit.hit' || e.kind === 'error')
@@ -74,7 +80,7 @@ export async function runVisible(
         if (!out.ok) throw new LabStop('error')
         return out.v
       }
-      out.push({ id, pass: await test(call) })
+      out.push({ id, pass: await test(call, files) })
     } catch (e) {
       out.push({ id, pass: false, ...(e instanceof LabStop ? { stop: e.kind } : { stop: 'error' as const }) })
     } finally {

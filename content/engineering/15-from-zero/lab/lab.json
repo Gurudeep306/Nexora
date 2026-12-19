@@ -1,0 +1,12 @@
+{
+  "module": "15-from-zero",
+  "version": 1,
+  "engines": { "machine": "1.0" },
+  "starter": ["starter/sum.txt", "starter/multiply.txt"],
+  "visible": ["sum-of-ten", "three-times-four"],
+  "hidden": {
+    "tests": ["sum-of-one", "sum-any", "sum-largest", "multiply-any", "multiply-by-one", "multiply-largest", "multiply-past-255"],
+    "variants": 5
+  },
+  "limits": { "steps": 1000, "ms": 2000, "files": 2, "bytes": 4000 }
+}

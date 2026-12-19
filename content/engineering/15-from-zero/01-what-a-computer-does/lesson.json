@@ -1,0 +1,281 @@
+{
+  "id": "15-01",
+  "slug": "what-a-computer-does",
+  "module": "15-from-zero",
+  "version": 1,
+  "draft": true,
+  "verified": "2026-12-17",
+  "minutes": 20,
+  "labels": [
+    "model"
+  ],
+  "engines": {
+    "machine": "1.0"
+  },
+  "code": [],
+  "steps": [
+    {
+      "id": "question",
+      "kind": "question",
+      "scene": "sumSteps"
+    },
+    {
+      "id": "explore-1",
+      "kind": "explore",
+      "scene": "sumSteps"
+    },
+    {
+      "id": "explain-loop",
+      "kind": "explain",
+      "scene": "sumSteps",
+      "worked": true
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "scene": "sumAgainAsk",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "explain-again",
+      "kind": "explain",
+      "scene": "sumAgain"
+    },
+    {
+      "id": "explore-2",
+      "kind": "explore",
+      "scene": "sumBytes"
+    },
+    {
+      "id": "explain-numbers",
+      "kind": "explain",
+      "scene": "sumBytes",
+      "worked": true
+    },
+    {
+      "id": "predict-2",
+      "kind": "predict",
+      "scene": "foreverAsk",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "explain-limit",
+      "kind": "explain",
+      "scene": "foreverAll"
+    },
+    {
+      "id": "break-1",
+      "kind": "break",
+      "scene": "countBroken"
+    },
+    {
+      "id": "fix-1",
+      "kind": "explain",
+      "scene": "countFixed"
+    },
+    {
+      "id": "real-processors",
+      "kind": "indepth",
+      "scene": "sumSteps"
+    },
+    {
+      "id": "ai-check",
+      "kind": "ai-check",
+      "scene": "foreverAll",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "mistakes",
+      "kind": "mistakes",
+      "scene": "sumSteps"
+    },
+    {
+      "id": "check",
+      "kind": "check"
+    },
+    {
+      "id": "drill",
+      "kind": "drill"
+    },
+    {
+      "id": "sources",
+      "kind": "sources"
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "c2",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "c3",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "c4",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "c5",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "c6",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": "b"
+    }
+  ],
+  "drill": [
+    "d1",
+    "d2",
+    "d3"
+  ],
+  "sources": [
+    {
+      "id": "nand2tetris-4",
+      "url": "https://www.nand2tetris.org/project04"
+    },
+    {
+      "id": "nand2tetris-5",
+      "url": "https://www.nand2tetris.org/project05"
+    },
+    {
+      "id": "edvac-wiki",
+      "url": "https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC"
+    },
+    {
+      "id": "stored-program",
+      "url": "https://en.wikipedia.org/wiki/Stored-program_computer"
+    },
+    {
+      "id": "ips",
+      "url": "https://en.wikipedia.org/wiki/Instructions_per_second"
+    }
+  ],
+  "glossary": [
+    "processor",
+    "memory",
+    "instruction",
+    "program"
+  ],
+  "misconceptions": {
+    "predict-1.a": "program-remembers-answer",
+    "predict-1.c": "computer-shows-last-number",
+    "predict-1.d": "program-must-be-rewritten",
+    "predict-2.a": "computer-knows-when-done",
+    "predict-2.c": "computer-knows-when-done",
+    "predict-2.d": "program-remembers-answer"
+  },
+  "deeper": {
+    "sources": [
+      "nand2tetris-4",
+      "nand2tetris-5",
+      "edvac-wiki"
+    ],
+    "problems": [
+      {
+        "id": "p1",
+        "level": "routine",
+        "check": {
+          "type": "value",
+          "answer": 57
+        },
+        "examples": {
+          "pass": [
+            57,
+            "57"
+          ],
+          "fail": [
+            39,
+            93,
+            "add 9",
+            3
+          ]
+        }
+      },
+      {
+        "id": "p2",
+        "level": "harder",
+        "check": {
+          "type": "run",
+          "engine": "machine",
+          "export": "countUp"
+        },
+        "examples": {
+          "pass": [
+            "load 13\nadd 14\nstore 13\nprint\nload 15\nsubtract 14\nstore 15\nifzero 9\njump 0\nstop\n0\n0\n0\n0\n1\n9",
+            "load 12\nadd 13\nstore 12\nprint\nsubtract 14\nifzero 8\nload 12\njump 1\nstop\n0\n0\n0\n0\n1\n9"
+          ],
+          "fail": [
+            "load 13\nadd 14\nstore 13\nprint\njump 0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n1",
+            "load 13\nadd 14\nstore 13\nprint\nload 15\nsubtract 14\nstore 15\nifzero 9\njump 0\nstop\n0\n0\n0\n0\n1\n8",
+            "count to 9",
+            "",
+            42
+          ]
+        }
+      },
+      {
+        "id": "p3",
+        "level": "hard"
+      }
+    ]
+  }
+}

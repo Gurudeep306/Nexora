@@ -196,3 +196,35 @@ test('inputs: bad values give a plain-language error', () => {
   const ok = X.bubbleSort.make({ a: '3, 2, 1' });
   assert.match(ok.frames[ok.frames.length - 1].note.result, /1, 2, 3/);
 });
+
+test('many blocks arriving at once come a row at a time, top to bottom', () => {
+  const m = R.motion({ id: 'bulk-rows', eyebrow: '', title: '' });
+  const T = m.table('t', ['a', 'b', 'c', 'd'], []);
+  m.step('empty');
+  for (let i = 0; i < 6; i++) T.add([`a${i}`, `b${i}`, `c${i}`, `d${i}`], undefined, `r${i}`);
+  m.step('filled');
+  const lesson = m.done();
+  const met = L.measureLesson(lesson);
+  const [LA, LB] = lesson.frames.map((f) => L.layoutFrame(f, met, 880));
+  const [A, B] = lesson.frames;
+  const delays = C.enterDelays(LA, LB);
+  assert.ok(delays && delays.size === 24 && 24 > C.BULK_BLOCKS, 'each of the 24 new cells has its start');
+  const ys = [...delays.keys()].map((id) => [LB.blocks[id].y, delays.get(id)]).sort((p, q) => p[0] - q[0]);
+  for (let i = 1; i < ys.length; i++) assert.ok(ys[i][1] >= ys[i - 1][1], 'a lower row never starts before a higher one');
+  assert.equal(Math.max(...delays.values()), C.ENTER_SPREAD);
+  // early on, only the first rows are drawn; at rest every one is, exactly as frame B
+  const early = C.picture(A, LA, B, LB, 0.55).blocks.filter((d) => !A.blocks[d.id]).length;
+  const rest = C.picture(A, LA, B, LB, 1).blocks.filter((d) => !A.blocks[d.id]).length;
+  assert.ok(early < 24, `${early} new cells drawn early`);
+  assert.equal(rest, 24);
+  // a few new blocks still arrive together
+  const s = R.motion({ id: 'few-rows', eyebrow: '', title: '' });
+  const U = s.table('t', ['a', 'b'], []);
+  s.step('empty');
+  U.add(['x', 'y']);
+  s.step('one');
+  const few = s.done();
+  const fm = L.measureLesson(few);
+  const [FA, FB] = few.frames.map((f) => L.layoutFrame(f, fm, 880));
+  assert.equal(C.enterDelays(FA, FB), null);
+});

@@ -21,5 +21,21 @@
   "patch-is-idempotent": "PATCH is idempotent, so sending the same PATCH twice can never change more than once.",
   "put-means-update": "PUT means \"update the fields I send\", and fields left out are kept.",
   "put-needs-every-field": "A server refuses a PUT that leaves out some of the resource's fields.",
-  "put-adds-a-copy": "PUT saves a new copy next to the old resource, as POST to a collection does."
+  "put-adds-a-copy": "PUT saves a new copy next to the old resource, as POST to a collection does.",
+  "program-remembers-answer": "A program that has run once keeps its old answer, so changing its numbers does not change what it shows.",
+  "computer-shows-last-number": "The screen shows whatever number was changed last, not what the program says to show.",
+  "program-must-be-rewritten": "After a program's numbers change, the program has to be written again before it can run.",
+  "computer-knows-when-done": "A computer understands what its program is for, so it knows when the work is done and stops by itself.",
+  "one-byte-per-letter": "Every letter takes one byte, in any language.",
+  "two-bytes-for-hindi": "Letters outside English take two bytes each.",
+  "numbers-stop-at-max": "A number too big for its space is kept as the biggest number that fits.",
+  "cells-grow": "A memory cell grows to hold whatever number is put in it.",
+  "computer-refuses-big-numbers": "A computer always stops with an error when a number is too big.",
+  "same-word-same-bytes": "A word takes the same number of bytes whatever script it is written in.",
+  "function-runs-before-its-input": "A function starts first and works out what it was given inside itself.",
+  "code-runs-left-to-right": "A line of code is worked out left to right, in the order its words are written.",
+  "code-runs-top-to-bottom": "A program runs its lines from top to bottom, so a function's lines run where they are written.",
+  "names-checked-before-run": "A language checks that every name has a value before it runs any line.",
+  "missing-value-is-zero": "A name that was never given a value counts as 0.",
+  "computer-guesses-meaning": "A computer works out what you meant when a name is misspelled."
 }

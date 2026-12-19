@@ -65,6 +65,8 @@ source ──► core/instrument.ts ──► QuickJS (WebAssembly, plain build)
 | Kind | Data | When |
 |---|---|---|
 | `code.line` | `step`, `node` | a statement is about to run (`at`: its file, line, column) |
+| `code.words` | `file`, `words` | knob `read` (1.3.0): before the entry file runs, its words in order, each `{ text, kind, line, col }` (`kind`: keyword, name, number, text or symbol; `core/read.ts`) |
+| `code.tree` | `file`, `trees` | knob `read`: then each top-level statement as the parser groups it, `{ label, kind, line, value?, op?, children }`; a program that breaks the grammar records `error` (SyntaxError) here instead, before any line runs |
 | `var.set` | `name`, `value` | a variable, field or element is given a value; `name: 'return'` for a return value; a function's parameters, right after its `call.enter` (1.1.0; their sites are numbered after the whole program, so every other site keeps its number) |
 | `call.enter` / `call.exit` | `fn`, `call`, `depth`; since 1.2.0 also `cls`, `obj` (the object the method runs on), `from` (the calling object) and `thread` | a function is entered and left (exit's cause is the entry) |
 | `obj.create` | `obj`, `cls`, `fields`, `thread?` | a learner object is first seen as `this` (1.2.0): numbered in order, its most derived class, its fields then |

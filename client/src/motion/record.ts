@@ -957,6 +957,15 @@ export class GridApi {
     return this
   }
 
+  /** Paint the cell with a pixel's own colour ("#rrggbb"), or clear it (null): a picture kept as numbers. */
+  paint(r: number, c: number, colour: string | null) {
+    const b = this.m.block(this.at(r, c))
+    if (colour === null) delete b.paint
+    else if (/^#[0-9a-f]{6}$/i.test(colour)) b.paint = colour.toLowerCase()
+    else throw new Error(`paint: "${colour}" is not a colour written #rrggbb`)
+    return this
+  }
+
   /** A small mark in the cell's corner (a DP direction ↖ ↑ ←, a K-map minterm number). */
   corner(r: number, c: number, text: string | null) {
     const b = this.m.block(this.at(r, c))

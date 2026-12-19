@@ -44,19 +44,25 @@ import { SequenceView, stepList as sequenceSteps } from './SequenceView.tsx'
 import { stepList as designSteps } from './design/scene.ts'
 import { LoadedDesign } from './design/LoadedDesign.tsx'
 import { MachineView } from './machine/MachineView.tsx'
-import { stepList as machineSteps } from './machine/machine.ts'
+import { stepList as machineSteps, stepTitle as machineTitle } from './machine/machine.ts'
 import { BytesView } from './bytes/BytesView.tsx'
 import { stepList as bytesSteps } from './bytes/bytes.ts'
+import { ReadView } from './read/ReadView.tsx'
+import { stepList as readSteps, stepTitle as readTitle } from './read/read.ts'
+import { PictureView } from './picture/PictureView.tsx'
+import { stepList as pictureSteps } from './picture/picture.ts'
 import { WhyPanel } from './why/WhyPanel.tsx'
 import { Scrubber } from './time/Scrubber.tsx'
 import { CircleHelp } from '../adapters/icons.ts'
 import './views.css'
 
-/** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram; message: one HTTP exchange as written on the wire; data: what the server's stores hold; machine and bytes: the toy machine and the bytes it keeps (Module 15, P42). */
-export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence' | 'message' | 'data' | 'machine' | 'bytes'
+/** design: the code design view of the lesson's files, running with the story (P44); sequence: its calls as a sequence diagram; message: one HTTP exchange as written on the wire; data: what the server's stores hold; machine, bytes and picture: the toy machine, the bytes it keeps and its cells read as a picture (Module 15, P42); read: a program read as words, then as its tree, then run (lesson 15-03). */
+export type ViewId = 'browser' | 'wire' | 'server' | 'code' | 'design' | 'sequence' | 'message' | 'data' | 'machine' | 'bytes' | 'picture' | 'read'
 
 type Lines = (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => { seq: number; text: string }[]
-const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps, data: dataSteps, machine: machineSteps, bytes: bytesSteps }
+const LINES: Record<ViewId, Lines> = { browser: browserSteps, wire: wireSteps, server: serverSteps, code: codeSteps, design: designSteps, sequence: sequenceSteps, message: messageSteps, data: dataSteps, machine: machineSteps, bytes: bytesSteps, picture: pictureSteps, read: readSteps }
+/** A view's own title for a step, where its first event would mislead (a toy machine run of many instructions is titled by how it ended). */
+const TITLES: Partial<Record<ViewId, (events: readonly EngineEvent[], steps: readonly StepRange[], step: number, t: Translator) => string | null>> = { machine: machineTitle, bytes: machineTitle, picture: machineTitle, read: readTitle }
 
 /**
  * What a page may do with a stage it shows (the lesson player's voice actions
@@ -253,10 +259,14 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
 
   const title = useMemo(() => {
     if (titles?.[step]) return titles[step]
+    for (const v of views) {
+      const own = TITLES[v]?.(events, steps, step, t)
+      if (own) return own
+    }
     const r = rangeOf(steps, step)
     const e = r ? events[r.from] : undefined
     return e ? eventLine(t, e) : t('eng.ui.stage.empty')
-  }, [titles, step, steps, events, t])
+  }, [titles, views, step, steps, events, t])
 
   // The polite announcement: the step and its title.
   const announce = total ? `${t('eng.ui.step-of', { step: step + 1, total })}. ${title}` : t('eng.ui.stage.empty')
@@ -335,6 +345,10 @@ export function Stage({ events, steps, views, provenance, lang, files, file, tit
         return <MachineView {...props} speed={showcaseSpeed} replay={replay} />
       case 'bytes':
         return <BytesView {...props} speed={showcaseSpeed} replay={replay} />
+      case 'picture':
+        return <PictureView {...props} speed={showcaseSpeed} replay={replay} />
+      case 'read':
+        return <ReadView {...props} speed={showcaseSpeed} replay={replay} />
     }
   }
   const nameOf = (v: ViewId) => t(`eng.ui.view.${v}`)

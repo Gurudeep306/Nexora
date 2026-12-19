@@ -79,7 +79,8 @@
           "sim",
           "git",
           "map",
-          "wire"
+          "wire",
+          "machine"
         ]
       },
       "additionalProperties": {
@@ -571,7 +572,8 @@
                 "sim",
                 "git",
                 "map",
-                "wire"
+                "wire",
+                "machine"
               ]
             },
             "export": {
