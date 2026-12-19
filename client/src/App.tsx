@@ -90,7 +90,6 @@ const SocialTagPage = lazy(pageLoaders.SocialTagPage)
 const SubmissionsPage = lazy(pageLoaders.SubmissionsPage)
 const InboxPage = lazy(pageLoaders.InboxPage)
 const ProfilePage = lazy(pageLoaders.ProfilePage)
-const SettingsPage = lazy(pageLoaders.SettingsPage)
 const ThemeCentrePage = lazy(pageLoaders.ThemeCentrePage)
 const TeacherStudio = lazy(pageLoaders.TeacherStudio)
 const AiLabPage = lazy(pageLoaders.AiLabPage)
@@ -215,16 +214,13 @@ const SettingsInk = lazy(() => import('@/pages/settings/SettingsInk'))
 
 function SettingsRoute() {
   const { search } = useLocation()
-  const ink = useInk()
-  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to={ink ? '/settings/appearance' : '/theme'} replace />
-  // Nexora Ink: one page per setting (docs/redesign/06 E0).
-  if (ink)
-    return (
-      <Suspense fallback={null}>
-        <SettingsInk />
-      </Suspense>
-    )
-  return <SettingsPage />
+  if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to="/settings/appearance" replace />
+  // One page per setting (docs/redesign/06 E0); the old one-page Settings is gone.
+  return (
+    <Suspense fallback={null}>
+      <SettingsInk />
+    </Suspense>
+  )
 }
 
 const DownloadPage = lazy(() => import('@/pages/download/DownloadPage'))

@@ -24,6 +24,8 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/sc
 import { Input } from '@/components/sc/input'
 import { Textarea } from '@/components/sc/textarea'
 import { PersonAvatar } from '@/components/sc/avatar'
+import { AvatarPicker } from '@/components/account/AvatarPicker'
+import { formatAvatar, isAvatarId, personPicture } from '@/lib/avatar'
 import { toast } from '@/components/shell/feedback/toast'
 import type { ProfileUser } from '@/components/account/types'
 import type { ProfileLink, ProfileResponse } from '@/components/social/feed/types'
@@ -64,7 +66,12 @@ function PictureSection({ user }: { user: ProfileUser }) {
   const input = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [choosing, setChoosing] = useState(false)
   const name = user.display_name || user.username
+  const setId = (() => {
+    const m = /^set:([a-z]+)$/.exec(user.avatar ?? '')
+    return m && isAvatarId(m[1]) ? m[1] : null
+  })()
   const setPhoto = async (url: string) => {
     await api.put('/api/profiles/me', { avatar_url: url })
     await refresh().catch(() => {})
@@ -101,10 +108,14 @@ function PictureSection({ user }: { user: ProfileUser }) {
   }
   return (
     <Section id="picture" title="Picture" line="Shown beside your name across the site.">
-      <Row label={<PersonAvatar name={name} src={user.avatar_url} id={user.username} size="xl" />} error={error}>
+      {/* The picture people see: the uploaded photo, else the one chosen from the set (personPicture). */}
+      <Row label={<PersonAvatar name={name} src={personPicture(user)} id={user.username} size="xl" />} error={error}>
         <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => void upload(e.target.files?.[0])} />
         <Button variant="secondary" size="sm" loading={busy} onClick={() => input.current?.click()}>
           {user.avatar_url ? 'Change photo' : 'Upload a photo'}
+        </Button>
+        <Button variant="ghost" size="sm" disabled={busy} aria-expanded={choosing} onClick={() => setChoosing((v) => !v)}>
+          {choosing ? 'Close the pictures' : 'Choose a picture'}
         </Button>
         {user.avatar_url && (
           <Button variant="ghost" size="sm" disabled={busy} onClick={remove}>
@@ -112,6 +123,24 @@ function PictureSection({ user }: { user: ProfileUser }) {
           </Button>
         )}
       </Row>
+      {choosing && (
+        <AvatarPicker
+          className="st-avatar-picker"
+          value={setId}
+          onChange={(id) => {
+            const before = { avatar: user.avatar ?? '', avatar_url: user.avatar_url ?? '' }
+            setError(null)
+            // A set picture replaces an uploaded photo; Undo puts both back.
+            void api
+              .put('/api/profiles/me', { avatar: formatAvatar(id), avatar_url: '' })
+              .then(() => refresh().catch(() => {}))
+              .then(
+                () => toast.undo('Picture changed', { undo: () => api.put('/api/profiles/me', before).then(() => refresh().catch(() => {})).catch(() => setError('Couldn’t put the old picture back.')) }),
+                (e) => setError(errText(e, 'Couldn’t change the picture. Try again.')),
+              )
+          }}
+        />
+      )}
     </Section>
   )
 }

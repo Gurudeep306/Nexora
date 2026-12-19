@@ -1,10 +1,10 @@
 /* Nexora Ink settings (docs/redesign/06 E0). Every rule sits under the switch. */
 :root[data-ui='ink'] .st {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 224px minmax(0, 1fr);
   gap: var(--s8);
   align-items: start;
-  max-width: calc(200px + var(--s8) + 720px);
+  max-width: calc(224px + var(--s8) + 720px);
   padding-block: var(--s6) var(--s9);
   color: var(--text);
   font-family: var(--font-ui);
@@ -545,3 +545,91 @@
 :root[data-ui='ink'] #email.st-row { flex-wrap: wrap; }
 :root[data-ui='ink'] #email .st-row-text { flex: 1 1 220px; }
 :root[data-ui='ink'] #email .st-row-ctl { flex: 1 1 260px; display: flex; justify-content: flex-end; }
+
+/* The list of pages with an icon each (premium polish, research note
+   docs/redesign/polish/research/settings.md). Wide screens: icon and name.
+   Phones, on the first screen: grouped rows on a filled surface with the
+   page's one line and an arrow, like a phone's own settings. */
+:root[data-ui='ink'] .st-nav-item {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s3);
+}
+:root[data-ui='ink'] .st-nav-ico {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .st-nav-item[aria-current='page'] .st-nav-ico {
+  background: var(--surface-1);
+  color: var(--text);
+}
+:root[data-ui='ink'] .st-nav-item[data-page='danger'] .st-nav-ico {
+  color: var(--err);
+}
+:root[data-ui='ink'] .st-nav-text {
+  display: grid;
+  min-inline-size: 0;
+  flex: 1;
+}
+:root[data-ui='ink'] .st-nav-line,
+:root[data-ui='ink'] .st-nav-go {
+  display: none;
+}
+@media (max-width: 767px) {
+  :root[data-ui='ink'] .st[data-page='list'] .st-nav-list {
+    overflow: hidden;
+    border-radius: 14px; /* ink-allow radius: grouped settings rows, like a phone's own */
+    background: var(--surface-1);
+    box-shadow: 0 0 0 1px var(--hair);
+  }
+  :root[data-ui='ink'] .st[data-page='list'] .st-nav-list > li + li {
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+  :root[data-ui='ink'] .st[data-page='list'] .st-nav-item {
+    min-height: 60px;
+    padding: 10px 14px;
+    border-radius: 0;
+    color: var(--text);
+  }
+  :root[data-ui='ink'] .st[data-page='list'] .st-nav-ico {
+    inline-size: 32px;
+    block-size: 32px;
+  }
+  :root[data-ui='ink'] .st[data-page='list'] .st-nav-name {
+    font-weight: 500;
+  }
+  :root[data-ui='ink'] .st[data-page='list'] .st-nav-line {
+    display: block;
+    overflow: hidden;
+    color: var(--text-2);
+    font-size: var(--t-sm);
+    line-height: var(--lh-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :root[data-ui='ink'] .st[data-page='list'] .st-nav-go {
+    display: block;
+    flex: none;
+    color: var(--text-3);
+  }
+  :root[data-ui='ink'] .st[data-page='list'] .st-nav-group {
+    margin: var(--s5) 0 var(--s2) var(--s1);
+  }
+}
+
+/* Settings → Profile → Choose a picture: the set, under the picture row. */
+:root[data-ui='ink'] .st-avatar-picker {
+  padding-block: var(--s4);
+  box-shadow: inset 0 1px 0 var(--hair);
+}
+:root[data-ui='ink'] .st-nav-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
