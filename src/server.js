@@ -408,7 +408,7 @@ app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: false, limit: "2mb" }));
 
 /* ── Rate Limiters ── */
-const { isLimitedPath } = require("./rate-paths");
+const { isLimitedPath, limitKey, authKey } = require("./rate-paths");
 // Global limiter — 300 API requests a minute per IP. Only the API counts: one page load
 // fetches about 240 of the site's own script files (hashed, never changing), so counting
 // them locked people out after two refreshes (2026-12-19).
@@ -419,8 +419,8 @@ const globalLimiter = rateLimit({
   legacyHeaders: false,
   message: { ok: false, error: "Too many requests — please slow down." },
   skip: (req) => !IS_PROD || !isLimitedPath(req.path), // only in production, only the API
+  keyGenerator: limitKey, // each signed-in member counts as themselves, not their shared address
 });
-app.use(globalLimiter);
 
 // Strict limiter for auth endpoints — 10 req/min
 const authLimiter = rateLimit({
@@ -432,6 +432,7 @@ const authLimiter = rateLimit({
     ok: false,
     error: "Too many auth attempts — try again in a minute.",
   },
+  keyGenerator: authKey, // per address and account typed: classmates on one Wi-Fi don't block each other
 });
 
 // Judge limiter — 30 submissions/min per IP
@@ -444,6 +445,7 @@ const judgeLimiter = rateLimit({
     ok: false,
     error: "Submission rate limit reached — wait a moment.",
   },
+  keyGenerator: limitKey,
 });
 
 // AI limiter — 20 req/min per IP
@@ -453,6 +455,7 @@ const aiLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { ok: false, error: "AI rate limit reached — please wait." },
+  keyGenerator: limitKey,
 });
 
 /* ── Session & Passport ── */
@@ -485,6 +488,8 @@ const sessionMiddleware = session({
 app.use(sessionMiddleware);
 app.use(passport.initialize());
 app.use(passport.session());
+// After the session is read, so a signed-in member is counted as themselves (src/rate-paths.js).
+app.use(globalLimiter);
 // Settings → Devices: when each signed-in session was last used (src/devices.js).
 app.use(require("./devices").touchLastSeen);
 // Roles, permissions, bans, private mode and feature flags for every request

@@ -16,6 +16,7 @@
   - Keys are sealed at rest (src/vault) and never sent back to a browser.
   - Audio is never stored.
 */
+const { limitKey } = require("../rate-paths");
 const { all, get, run } = require("../db");
 const { seal, open } = require("../vault");
 const { normalise } = require("./normalise");
@@ -795,7 +796,7 @@ function createSttRouter({ requireAuthenticatedUser, isTrustedOrigin }) {
   const { requirePerm } = require("../authz/permissions");
   const router = express.Router();
   const trusted = (req, res, next) => (isTrustedOrigin && !isTrustedOrigin(req) ? res.status(403).json({ ok: false, error: "Untrusted origin" }) : next());
-  const limiter = rateLimit({ windowMs: 60e3, max: 40, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => req.sessionUser?.username || req.ip });
+  const limiter = rateLimit({ windowMs: 60e3, max: 40, standardHeaders: true, legacyHeaders: false, keyGenerator: limitKey });
 
   // Is there any server ear at all? (The mic records audio only then.)
   router.get("/api/voice/stt/status", requireAuthenticatedUser, async (_req, res) => {

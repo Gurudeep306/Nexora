@@ -1,6 +1,7 @@
 // Hosted contests (src/contests.js): build, share, join, sit, mark and analyse.
 // Anyone signed in can host. The host (or staff with contests.manage) edits
 // and sees every answer; people taking part see what the rules allow.
+const { limitKey } = require("../rate-paths");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -24,7 +25,7 @@ function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
       if (!e.status) console.error("[contests]", e);
     }
   };
-  const writeLimiter = rateLimit({ windowMs: 60_000, max: 120, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => me() || req.ip });
+  const writeLimiter = rateLimit({ windowMs: 60_000, max: 120, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => (me() ? `u:${me()}` : limitKey(req)) });
   const isStaff = (req) => can(req, "contests.manage");
   const isHost = (req, c) => c.creator === me() || isStaff(req);
 
@@ -484,7 +485,7 @@ function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
     });
   }));
 
-  const joinLimiter = rateLimit({ windowMs: 15 * 60_000, max: 20, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => me() || req.ip });
+  const joinLimiter = rateLimit({ windowMs: 15 * 60_000, max: 20, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => (me() ? `u:${me()}` : limitKey(req)) });
   router.post("/api/hosted/code/:code/join", joinLimiter, h(async (req, res) => {
     const x = await C.byCode(req.params.code);
     if (!x || x.contest.status === "draft") throw C.fail(404, "No contest has that code");
