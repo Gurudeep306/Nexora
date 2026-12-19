@@ -160,3 +160,10 @@
 :root[data-ui='ink'] .cs-row[data-soon] .cs-link { min-block-size: 72px; opacity: 1; background-color: transparent; box-shadow: inset 0 0 0 2px var(--hair); }
 :root[data-ui='ink'] .cs-row[data-soon] .cs-name { color: var(--text-2); font-weight: var(--w-label); }
 :root[data-ui='ink'] .cs-row[data-soon] .cs-art { opacity: 0.55; }
+
+/* Phone: the families scroll sideways in one row instead of wrapping to five (the sweep, 2026-12-19). */
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .cs-pills { contain: inline-size; flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--s4)); padding-inline: var(--s4); padding-block-end: var(--s1); scrollbar-width: none; overscroll-behavior-x: contain; }
+  :root[data-ui='ink'] .cs-pills::-webkit-scrollbar { display: none; }
+  :root[data-ui='ink'] .cs-pills > * { flex: none; }
+}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Loader2 } from 'lucide-react'
-import { Button, Card, EmptyState, ErrorState, Skeleton } from '@/components/ui'
+import { Button, EmptyState, ErrorState, Skeleton } from '@/components/ui'
 import { errorText } from './lib'
 import { PostCard } from './PostCard'
 import type { FeedItem, FeedPage, Post } from './types'
@@ -109,7 +109,7 @@ export function PostList({ list, empty, pinnedIds, explore }: { list: PostListSt
     )
   }
   if (list.error && !list.items.length) return <ErrorState message={list.error} onRetry={() => void list.refresh()} />
-  if (!list.items.length) return <Card>{empty}</Card>
+  if (!list.items.length) return <div className="pm-card">{empty}</div>
 
   return (
     <div className="space-y-3">

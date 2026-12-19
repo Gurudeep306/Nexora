@@ -11,6 +11,7 @@
   row (action order, hover cards, "Show fewer like this") under useInk()
   and is flattened by feed-ink.css. Keys: feed/feedInk.ts.
 */
+import { Illustrated } from '@/components/page/Illustrated'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowUp, Compass, UserPlus } from '@/components/icon/lucide'
@@ -37,12 +38,12 @@ const VIEWS: { id: View; label: string }[] = [
 ]
 const API_TAB: Record<View, string> = { following: 'home', explore: 'explore', saved: 'saved' }
 
-function Empty({ text, action }: { text: string; action?: React.ReactNode }) {
+/** An empty feed: the site's illustrated empty state (Saved, Analytics, Live use the same). */
+function Empty({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {
   return (
-    <div className="fdi-empty">
-      <p>{text}</p>
+    <Illustrated scene="people" as="h3" title={title} text={text}>
       {action}
-    </div>
+    </Illustrated>
   )
 }
 
@@ -179,6 +180,7 @@ export function FeedTabInk({ me }: { me: string }) {
   const empty =
     view === 'following' ? (
       <Empty
+        title="Your feed is quiet"
         text="Follow people or topics to fill this."
         action={
           <Button variant="outline" size="sm" onClick={() => setView('explore')}>
@@ -188,9 +190,9 @@ export function FeedTabInk({ me }: { me: string }) {
         }
       />
     ) : view === 'explore' ? (
-      <Empty text="Nothing new this week. Be the first to share what you learned." />
+      <Empty title="Nothing new this week" text="Be the first to share what you learned." />
     ) : (
-      <Empty text="Nothing saved yet. Save a post with its bookmark to keep it here." />
+      <Empty title="Nothing saved yet" text="Save a post with its bookmark to keep it here." />
     )
 
   return (

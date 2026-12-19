@@ -192,7 +192,7 @@ function JoinWithCode() {
             setCode(e.target.value)
             setErr(null)
           }}
-          placeholder="Have a code? Type it or paste the link"
+          placeholder="Room code or link"
           autoComplete="off"
           spellCheck={false}
           aria-invalid={!!err}
