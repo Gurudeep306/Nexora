@@ -1368,6 +1368,9 @@ async function initSocialTables() {
   // Inbox triage (src/inbox.js): snoozed until a time, cleared (kept 30 days).
   await run("ALTER TABLE social_notifications ADD COLUMN snoozed_until INTEGER").catch(() => {});
   await run("ALTER TABLE social_notifications ADD COLUMN cleared_at INTEGER").catch(() => {});
+  // Doubts (2026-12-19): a post asked as a question; its asker marks the reply that solved it.
+  await run("ALTER TABLE social_posts ADD COLUMN doubt INTEGER NOT NULL DEFAULT 0").catch(() => {});
+  await run("ALTER TABLE social_posts ADD COLUMN solved_comment_id INTEGER").catch(() => {});
 }
 
 /* ===== Owner / admin system (src/authz/*, src/routes/admin.js) =====

@@ -4,6 +4,7 @@
   held at the bottom of the column. `r` writes a reply (when single-key
   shortcuts are on); Esc goes back. Not found: one sentence and Back to Feed.
 */
+import { useAuth } from '@/context/AuthContext'
 import { BackLink } from '@/components/social/BackLink'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -22,6 +23,19 @@ export default function PostPageInk() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [post, setPost] = useState<Post | null>(null)
+  const { user } = useAuth()
+  const [solveError, setSolveError] = useState<string | null>(null)
+  // The doubt's asker marks (or clears) the reply that solved it.
+  const solve = async (commentId: number | null) => {
+    if (!post) return
+    setSolveError(null)
+    try {
+      const r = await api.post<{ post: Post }>(`/api/social/posts/${post.id}/solved`, { comment_id: commentId })
+      setPost(r.post)
+    } catch (e) {
+      setSolveError(e instanceof Error ? e.message : "Couldn't mark the answer")
+    }
+  }
   const [error, setError] = useState<string | null>(null)
   const thread = useRef<ThreadHandle>(null)
 
@@ -71,11 +85,18 @@ export default function PostPageInk() {
           <>
             <h1 className="sr-only">Post by {displayName(post.author)}</h1>
             <PostCard post={post} expanded bare onChange={setPost} onRemove={() => navigate('/social')} onReply={() => thread.current?.focusBox()} />
+            {solveError && (
+              <p className="pti-problem" role="alert">
+                {solveError}
+              </p>
+            )}
             <ThreadInk
               ref={thread}
               postId={post.id}
               postAuthor={displayName(post.author)}
               onCount={(d) => setPost((p) => (p ? { ...p, counts: { ...p.counts, comments: Math.max(0, p.counts.comments + d) } } : p))}
+              solvedId={post.doubt ? (post.solved_comment_id ?? null) : null}
+              onSolve={post.doubt && user?.username === post.author.username ? (commentId) => void solve(commentId) : undefined}
             />
           </>
         )}

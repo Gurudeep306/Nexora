@@ -284,6 +284,11 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
                   · edited
                 </span>
               )}
+              {post.doubt && (
+                <span className="so-doubt" data-solved={post.solved_comment_id ? '' : undefined}>
+                  {post.solved_comment_id ? 'Solved' : 'Doubt'}
+                </span>
+              )}
             </div>
             <Menu modal={!ink}>
               <MenuTrigger asChild>

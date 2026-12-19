@@ -438,7 +438,13 @@ from a range, since test files run in parallel and a clash fails the run.
 - **Community** (`pages/SocialPage.tsx`, `social-page.css`) is laid out like a
   social app: a side menu on wide screens (profile, sections with badges,
   Live rooms, New post), section chips on a phone; no theme scene behind it
-  or Messages.
+  or Messages. Posts, the composer and the feed's rail are premium cards
+  (`feed-ink.css`). **Doubts**: a post asked as a doubt (`social_posts.doubt`);
+  its asker marks the reply that solved it (`solved_comment_id`,
+  `POST /api/social/posts/:id/solved`), shown as Solved; Feed → Doubts lists
+  them, Open or All (`GET /api/social/doubts`; `tests/social-doubts.test.js`).
+  Underscores inside words are never italics in chats or posts
+  (`tests/rich-text-underscores.test.js`).
 - **Video explanations** (`src/routes/explain.js`, `client/src/explain/`): under
   GATE questions, notes lessons and DSA lessons, and beside every subtopic
   (h2) of a lesson (`SectionExplain`: an "Explain" mark placed into the
