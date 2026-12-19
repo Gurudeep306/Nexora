@@ -293,6 +293,9 @@
 :root[data-ui='ink'] .li-topic-list a svg { color: var(--tc); transition: transform 180ms ease; }
 :root[data-ui='ink'] .li-topic-list a:hover { transform: translateY(-3px); }
 :root[data-ui='ink'] .li-topic-list a:hover svg { transform: translateX(3px); }
+:root[data-ui='ink'] .li-topic-list a[data-soon] { box-shadow: 0 1px 0 color-mix(in oklab, var(--tc) 14%, transparent); color: var(--lp-ink-2); font-weight: 500; }
+:root[data-ui='ink'] .li-topic-list a[data-soon]:hover { transform: none; }
+:root[data-ui='ink'] .li-soon { padding: 2px 8px; border-radius: 99px; background-color: color-mix(in oklab, var(--tc) 12%, transparent); color: var(--lp-ink-2); font-size: 12px; font-weight: 600; } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
 
 /* India: four tiles. */
 :root[data-ui='ink'] .li-india { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }

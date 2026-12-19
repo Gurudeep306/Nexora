@@ -12,11 +12,19 @@ const TREE = path.join(__dirname, "..", "..", "content", "courses", "_tree.json"
  * A subject with no written lesson yet is served as "coming soon" with no
  * chapters or lessons (owner, 2026-12-18: "which subjects are not written,
  * just put there coming soon, no fake chapters, nothing"). Its past GATE
- * questions (real) stay. The DSA course counts as written.
+ * questions (real) stay. The DSA course counts as written. A ready subject
+ * keeps only its written chapters.
  */
 function onlyWritten(tree) {
   for (const s of tree.subjects || []) {
-    if (s.id === "dsa" || s.written > 0) continue;
+    if (s.id === "dsa" || s.written > 0) {
+      // A ready subject shows only its written chapters; the rest are still being written.
+      if (s.id !== "dsa") {
+        s.chapters = (s.chapters || []).filter((c) => c.written);
+        s.lessons = s.chapters.reduce((n, c) => n + (c.lessons || []).length, 0);
+      }
+      continue;
+    }
     s.soon = true;
     s.chapters = [];
     s.lessons = 0;

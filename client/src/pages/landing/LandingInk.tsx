@@ -29,6 +29,8 @@ const SIGNUP = '/auth?mode=register'
 const SAMPLE_LESSON = '/engineering/02-01-refresh-warning'
 const G = SITE_COUNTS.gate.all
 const C = SITE_COUNTS.courses
+// Subjects with written lessons; the rest say Soon (owner, 2026-12-18: nothing made up).
+const READY = new Set<string>(C.readyIds)
 const LANGS = `${Math.floor(SITE_COUNTS.judge.languages / 10) * 10}+`
 
 const NAV = [
@@ -507,7 +509,7 @@ function Topics() {
           <Stop />
         </h2>
         <p className="li-sub">
-          {C.subjects} subjects in {C.chapters} chapters, linked by what each one needs first. Nothing is locked.
+          {C.ready} courses written so far, {C.chapters} chapters and every one open. {C.subjects - C.ready} more subjects are on the way.
         </p>
       </div>
       <div className="li-tabs" role="tablist" aria-label="Topics">
@@ -535,15 +537,15 @@ function Topics() {
         <ul className="li-topic-list">
           {t.subjects.map(([n, id], i) => (
             <li key={id} style={{ ['--i' as string]: i }}>
-              <Link to={`/courses/${id}`}>
+              <Link to={`/courses/${id}`} data-soon={READY.has(id) ? undefined : ''}>
                 {n}
-                <Icon icon={ArrowRight} size={16} />
+                {READY.has(id) ? <Icon icon={ArrowRight} size={16} /> : <span className="li-soon">Soon</span>}
               </Link>
             </li>
           ))}
         </ul>
         <Link to="/courses" className="li-btn2">
-          See all {C.subjects} subjects
+          See the courses
         </Link>
       </div>
     </section>
