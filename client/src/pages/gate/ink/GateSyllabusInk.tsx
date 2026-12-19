@@ -179,7 +179,15 @@ export default function GateSyllabusInk() {
                             <span aria-hidden="true">{isOpen ? '▾' : '▸'}</span> {s.name}
                           </button>
                         </th>
-                        <td className="syi-num">{marks(s.avg)}</td>
+                        <td className="syi-num">
+                          {/* The weight once, in its own column (the sweep, 2026-12-19: the side chart repeated it). */}
+                          <span className="syi-marks">
+                            <span className="syi-w-bar" aria-hidden="true">
+                              <span style={{ inlineSize: `${maxAvg ? (s.avg / maxAvg) * 100 : 0}%` }} />
+                            </span>
+                            <span className="tnum">{marks(s.avg)}</span>
+                          </span>
+                        </td>
                         <td className="syi-num syi-wide">{s.pyqs.toLocaleString('en-IN')}</td>
                         <td className="syi-num syi-wide">{s.attempted || '–'}</td>
                         <td className="syi-num">{s.right != null && s.attempted >= 3 ? `${s.right}%` : '–'}</td>
@@ -219,26 +227,6 @@ export default function GateSyllabusInk() {
             ))}
           </p>
         </div>
-        {rows.some((s) => s.avg > 0) && (
-          <aside className="syi-weights" aria-labelledby="syi-w-h">
-            <h2 id="syi-w-h" className="syi-h">
-              Marks a paper <span className="syi-quiet">(last 5 years)</span>
-            </h2>
-            <ul>
-              {rows
-                .filter((s) => s.avg > 0)
-                .map((s) => (
-                  <li key={s.id}>
-                    <span className="syi-w-name">{s.name}</span>
-                    <span className="syi-w-bar" aria-hidden="true">
-                      <span style={{ inlineSize: `${(s.avg / maxAvg) * 100}%` }} />
-                    </span>
-                    <span className="syi-w-n tnum">{marks(s.avg)}</span>
-                  </li>
-                ))}
-            </ul>
-          </aside>
-        )}
       </div>
     </GateFrame>
   )

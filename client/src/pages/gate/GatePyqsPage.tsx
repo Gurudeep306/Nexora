@@ -13,6 +13,7 @@
   work, too early to tell). Numbers come from the question bank (counts) and
   the student's own summary and progress; nothing is guessed.
 */
+import { SubjectArt } from '@/components/ink/SubjectArt'
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
@@ -32,7 +33,6 @@ import type { GatePaper } from '@/gate/types'
 import '@/gate/insights/pyqs.css'
 import { useInk } from '@/lib/ink'
 import { Segmented as InkSegmented } from '@/components/sc/segmented'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/sc/table'
 import './ink/pyqs-ink.css'
 
 type Way = 'subject' | 'paper' | 'kind'
@@ -388,47 +388,35 @@ function InkSubjects() {
   const subjects = list.filter((s) => (facets.data?.subject[s.id] ?? 0) > 0 || !facets.data)
   if (!subjects.length) return <p className="pqi-quiet">Loading subjects…</p>
   return (
-    <div className="pqi-table">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Subject</TableHead>
-            <TableHead className="pqi-num">Questions</TableHead>
-            <TableHead className="pqi-num">Tried</TableHead>
-            <TableHead className="pqi-num">Right</TableHead>
-            <TableHead>
-              <span className="sr-only">Actions</span>
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {subjects.map((s) => {
-            const st = stat.get(s.id)
-            const tried = st?.attempted ?? 0
-            return (
-              <TableRow key={s.id}>
-                <TableCell>
-                  <Link to={practiceLink({ exam, subject: s.id })} className="pqi-name">
-                    {s.name}
-                  </Link>
-                </TableCell>
-                <TableCell className="pqi-num tnum">{n(facets.data?.subject[s.id] ?? 0)}</TableCell>
-                <TableCell className="pqi-num tnum">{tried ? n(tried) : '—'}</TableCell>
-                <TableCell className="pqi-num tnum">{tried ? `${Math.round(rightShare(st) * 100)}%` : '—'}</TableCell>
-                <TableCell className="pqi-acts">
-                  <Link to={practiceLink({ exam, subject: s.id })} className="pqi-act">
-                    Practise
-                  </Link>
-                  <Link to={testLink({ exam, subject: s.id, preset: 'sectional' })} className="pqi-act">
-                    Test
-                  </Link>
-                </TableCell>
-              </TableRow>
-            )
-          })}
-        </TableBody>
-      </Table>
-    </div>
+    // One row per subject, as on Courses and GATE Lessons (the sweep, 2026-12-19).
+    <ul className="pqr-list" aria-label="Past questions by subject">
+      {subjects.map((s) => {
+        const st = stat.get(s.id)
+        const tried = st?.attempted ?? 0
+        return (
+          <li key={s.id} className="pqr">
+            <SubjectArt id={s.id} size={40} className="pqr-art" />
+            <div className="pqr-text">
+              <Link to={practiceLink({ exam, subject: s.id })} className="pqr-name">
+                {s.name}
+              </Link>
+              <span className="pqr-facts tnum">
+                {n(facets.data?.subject[s.id] ?? 0)} questions
+                {tried ? ` · ${n(tried)} tried · ${Math.round(rightShare(st) * 100)}% right` : ' · not tried yet'}
+              </span>
+            </div>
+            <div className="pqr-acts">
+              <Link to={practiceLink({ exam, subject: s.id })} className="pqr-act" data-main="">
+                Practise
+              </Link>
+              <Link to={testLink({ exam, subject: s.id, preset: 'sectional' })} className="pqr-act">
+                Test
+              </Link>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
