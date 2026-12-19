@@ -163,3 +163,74 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-link { padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; cursor: pointer; }
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-alt { max-inline-size: 68ch; margin-block-start: var(--s1); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* ── Practice polish (2026-12-19), in the finish layer's language (styles/ink-finish.css) ──
+   The subject and topic sit on their own line under the paper line; the timer sits with the
+   bookmark; Check and Next are pills that stand on an edge; the confidence choices are pill chips
+   that say when the question comes back; the panels under a question have no dashed edges. */
+:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-path {
+  display: block; flex-basis: 100%; min-inline-size: 0; margin-block-start: 2px;
+  color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-path a { color: var(--link); text-decoration: none; }
+:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-path a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-path-sep { margin-inline: 6px; color: var(--text-2); }
+:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-timer-top {
+  display: inline-flex; align-items: center; gap: 4px; margin-inline-end: var(--s2); padding: 4px 10px;
+  border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2);
+}
+
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) :is(.qc-check, .qc-next) {
+  min-block-size: 44px; padding-inline: 24px; border-radius: var(--r-full);
+  box-shadow: 0 2px 0 0 color-mix(in oklab, currentColor 18%, var(--primary)), 0 1px 3px rgb(0 0 0 / 0.12);
+  transition: transform var(--d-hover) var(--ease-hover), box-shadow var(--d-hover) var(--ease-hover), opacity var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) :is(.qc-check, .qc-next):not(:disabled):active {
+  transform: translateY(2px); box-shadow: 0 0 0 0 transparent;
+}
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is([data-gate-q], [data-check-q]) :is(.qc-check, .qc-next):disabled { box-shadow: none; }
+:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-next-note { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* How sure were you: three pill chips; the chosen one is a tint with a 2px edge. */
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-conf { gap: var(--s2); }
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-conf .qc-conf-ask { margin-inline-end: var(--s2); color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-conf .qc-text-action {
+  display: inline-flex; align-items: baseline; gap: 6px; min-block-size: 36px; padding: 8px 14px;
+  border-radius: var(--r-full); box-shadow: inset 0 0 0 2px var(--hair); background-color: transparent;
+  color: var(--text); font-weight: var(--w-label); text-decoration: none;
+  transition: box-shadow var(--d-hover) var(--ease-hover), background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-conf .qc-text-action:hover { box-shadow: inset 0 0 0 2px var(--edge); background-color: var(--hover, var(--surface-2)); text-decoration: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-conf .qc-text-action[aria-pressed='true'] {
+  background-color: var(--hue-jade-3, var(--surface-2)); box-shadow: inset 0 0 0 2px var(--ok); text-decoration: none;
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-conf .qc-text-action:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] :is(.rf-prose, body) .qc-conf .qc-num-quiet { font-weight: var(--w-ui); }
+
+/* Handwritten working and video explanations under a GATE question: the add button is a quiet
+   outlined pill (Check or Next stays the one primary) and the empty states are filled wells. */
+:root[data-ui='ink'] [data-gate-q] .hs-add {
+  border: 0; border-radius: var(--r-full); padding: 8px 16px; background: transparent;
+  box-shadow: inset 0 0 0 2px var(--hair); color: var(--text); font: var(--w-label) var(--t-sm) / 1.2 var(--font-ui);
+}
+:root[data-ui='ink'] [data-gate-q] .hs-add:hover { box-shadow: inset 0 0 0 2px var(--edge); background-color: var(--hover, var(--surface-2)); }
+:root[data-ui='ink'] [data-gate-q] :is(.hs-empty, .ex-empty) {
+  border: 0; border-radius: var(--r-md); background-color: var(--surface-2); box-shadow: none;
+}
+:root[data-ui='ink'] [data-gate-q] :is(.hs-empty, .ex-empty):hover { background-color: var(--hover, var(--surface-2)); box-shadow: inset 0 0 0 2px var(--hair); }
+
+/* The solution's head is a filled bar: "Solution" and the action to open or fold it. */
+:root[data-ui='ink'] [data-gate-q] .qc-solution-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: 10px 16px; border-radius: var(--r-md); background-color: var(--surface-2);
+}
+:root[data-ui='ink'] [data-gate-q] .qc-solution-head .qc-kicker { color: var(--text); }
+:root[data-ui='ink'] [data-gate-q] .qc-solution-head .qc-text-action { color: var(--link); font-weight: var(--w-label); }
+
+/* Phone: the paper line keeps the full width; the timer and the icons take the row under it. */
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] [data-gate-q] .qc-masthead { flex-wrap: wrap; row-gap: var(--s2); }
+  :root[data-ui='ink'] [data-gate-q] .qc-masthead-line { flex-basis: 100%; }
+  :root[data-ui='ink'] [data-gate-q] .qc-masthead-aside { flex-basis: 100%; justify-content: flex-start; }
+  :root[data-ui='ink'] [data-gate-q] .qc-masthead-aside .qc-timer-top { margin-inline-start: 0; }
+}

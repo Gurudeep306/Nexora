@@ -3,7 +3,7 @@ import { prefetchOn } from '@/components/hand/api'
 import { liveApi } from '@/live/api'
 import { AnimatePresence, motion } from 'motion/react'
 import { Link, useNavigate } from 'react-router-dom'
-import { AlertTriangle, ExternalLink, Link2, PenLine, Trophy, Users } from 'lucide-react'
+import { AlertTriangle, Clock, ExternalLink, Link2, PenLine, Trophy, Users } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { AddToContest } from '@/components/contests/hosted/Pickers'
 import { cn } from '@/lib/utils'
@@ -14,7 +14,7 @@ import { AnswerField, CheckButton, Masthead, NextQuestion, OptionList, OptionRow
 import { ReconstructedDiagram } from './ReconstructedDiagram'
 import { TYPE_LABEL, TYPE_SHORT, paperLabel, qLabel, type GateQuestion } from './types'
 import { teacherReact } from '@/voice/teacher/store'
-import { fmtInterval, recordAttempt, releaseAttempt, scheduleLocal, setConfidence, toggleBookmark, useQuestionProgress, type Outcome } from './progress'
+import { fmtInterval, fmtIntervalLong, marksText, recordAttempt, releaseAttempt, scheduleLocal, setConfidence, toggleBookmark, useQuestionProgress, type Outcome } from './progress'
 import { checkIsCorrect, formatKey, hasOptions, isKeyOption, isSelfCheck, tfOptions, type Pick } from './answers'
 import { solutionToText, useGateSolution } from './solution/useGateSolution'
 import { fmtClock, useQuestionTimer } from './useQuestionTimer'
@@ -298,29 +298,40 @@ export function QuestionView({
       <QuestionCard
         id={q.id}
         masthead={
-          <Masthead
-            parts={[
-              <span key="p">{paperLabel(q)}</span>,
-              <strong key="q">{qLabel(q)}</strong>,
-              q.marks != null ? `${q.marks} mark${q.marks === 1 ? '' : 's'}` : null,
-              <abbr key="t" title={TYPE_LABEL[q.type]} className="no-underline">
-                {TYPE_SHORT[q.type]}
-              </abbr>,
-              <span key="s">
-                <Link to={practiceHref}>{subjectName ?? q.subject.toUpperCase()}</Link>
-                {topicName && q.topic && (
-                  <>
-                    {' / '}
-                    <Link to={`${practiceHref}&topic=${encodeURIComponent(q.topic)}`}>{topicName}</Link>
-                  </>
-                )}
-              </span>,
-              position ? <span key="pos">{position}</span> : null,
-            ]}
-          />
+          <>
+            <Masthead
+              parts={[
+                <span key="p">{paperLabel(q)}</span>,
+                <strong key="q">{qLabel(q)}</strong>,
+                q.marks != null ? `${q.marks} mark${q.marks === 1 ? '' : 's'}` : null,
+                <abbr key="t" title={TYPE_LABEL[q.type]} className="no-underline">
+                  {TYPE_SHORT[q.type]}
+                </abbr>,
+                position ? <span key="pos">{position}</span> : null,
+              ]}
+            />
+            {/* The subject and topic on their own line, so a long topic never breaks the line above. */}
+            <span className="qc-path">
+              <Link to={practiceHref}>{subjectName ?? q.subject.toUpperCase()}</Link>
+              {topicName && q.topic && (
+                <>
+                  <span className="qc-path-sep" aria-hidden="true">
+                    /
+                  </span>
+                  <Link to={`${practiceHref}&topic=${encodeURIComponent(q.topic)}`}>{topicName}</Link>
+                </>
+              )}
+            </span>
+          </>
         }
         aside={
           <>
+            {!compact && showTimer && (
+              <span className="qc-timer qc-timer-top" role="timer" aria-label={`Time on question ${clock}`} title={answered ? 'Time you took' : 'Time on this question (pauses when you switch tabs)'}>
+                <Clock className="size-3.5" aria-hidden="true" />
+                {clock}
+              </span>
+            )}
             <OutcomeDot outcome={progress.outcome} className="mr-1" />
             <BookmarkButton questionId={q.id} />
             {contestable && (
@@ -404,7 +415,7 @@ export function QuestionView({
             focus={!review}
             detail={
               <span className={ink ? 'qc-num' : 'ed-mono text-[12px]'}>
-                {isUserCorrect ? `+${q.marks ?? 1}` : hasPick ? negative : '0'} marks
+                {marksText(isUserCorrect ? `+${q.marks ?? 1}` : hasPick ? negative : '0')}
               </span>
             }
           >
@@ -440,8 +451,8 @@ export function QuestionView({
 
         {/* Confidence (feeds spaced repetition) */}
         {outcome === 'correct' && !review && !gradeLater && (
-          <div className={cn(ink ? 'qc-quiet' : 'ed-ui-sm ed-ink-2', 'flex flex-wrap items-center gap-x-5 gap-y-2')} role="group" aria-label="How sure were you?">
-            <span>How sure were you?</span>
+          <div className={cn(ink ? 'qc-quiet qc-conf' : 'ed-ui-sm ed-ink-2', 'flex flex-wrap items-center gap-x-5 gap-y-2')} role="group" aria-label="How sure were you?">
+            <span className="qc-conf-ask">How sure were you?</span>
             {CONFIDENCE.map(({ c, label, hint }) => {
               const days = scheduleLocal(reviewBefore, 'correct', c).intervalDays
               return (
@@ -452,7 +463,10 @@ export function QuestionView({
                   title={`${hint}: next review in ${days} day${days === 1 ? '' : 's'} (key ${c})`}
                   className={cn(conf === c && (ink ? 'qc-on' : 'font-semibold !text-[var(--ed-ink)] !decoration-current'))}
                 >
-                  {label} <span className={ink ? 'qc-num qc-num-quiet' : 'ed-mono ed-muted text-[11px] no-underline'}>{fmtInterval(days)}</span>
+                  {label}{' '}
+                  <span className={ink ? 'qc-num qc-num-quiet' : 'ed-mono ed-muted text-[11px] no-underline'}>
+                    {ink ? `· back in ${fmtIntervalLong(days)}` : fmtInterval(days)}
+                  </span>
                 </TextAction>
               )
             })}
@@ -461,15 +475,7 @@ export function QuestionView({
 
         {/* Actions */}
         {!compact && (
-          <QuestionActions
-            timer={
-              showTimer ? (
-                <span role="timer" aria-label={`Time on question ${clock}`} title={answered ? 'Time you took' : 'Time on this question (pauses when you switch tabs)'}>
-                  {clock}
-                </span>
-              ) : undefined
-            }
-          >
+          <QuestionActions>
             {!hasChecked && (
               <CheckButton onClick={handleCheckPractice} disabled={!selfCheck && !hasPick} title={selfCheck ? 'Show the answer key' : 'Check your answer (Enter)'}>
                 {selfCheck ? 'Show answer' : 'Check'}
@@ -532,7 +538,7 @@ export function QuestionView({
               (outcome === 'wrong' || outcome === 'revealed') && !review && mode !== 'test'
                 ? 'Back in your review queue tomorrow'
                 : nextDays != null && !review && mode !== 'test'
-                  ? `Back in ${fmtInterval(nextDays)}`
+                  ? `Back for review in ${fmtIntervalLong(nextDays)}`
                   : undefined
             }
           />
