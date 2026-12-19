@@ -1,11 +1,12 @@
 diff --git a/client/src/components/sc/avatar.tsx b/client/src/components/sc/avatar.tsx
-index af6ef91..5f949b6 100644
+index af6ef91..88fbe52 100644
 --- a/client/src/components/sc/avatar.tsx
 +++ b/client/src/components/sc/avatar.tsx
-@@ -2,13 +2,15 @@
+@@ -2,13 +2,16 @@
  import * as React from "react"
  import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
  import { cn } from "@/lib/utils"
++import { personPicture } from "@/lib/avatar"
 +import { initials, monogramTone } from "@/components/sc/monogram"
  
  function Avatar({
@@ -19,7 +20,7 @@ index af6ef91..5f949b6 100644
  }) {
    return (
      <AvatarPrimitive.Root
-@@ -97,7 +99,37 @@ function AvatarGroupCount({
+@@ -97,7 +100,39 @@ function AvatarGroupCount({
    )
  }
  
@@ -43,10 +44,12 @@ index af6ef91..5f949b6 100644
 +  decorative?: boolean
 +  className?: string
 +}) {
++  // A stored "set:<id>" becomes its picture here, so no list can send it to the browser raw.
++  const pic = src ? personPicture({ avatar: src }) : null
 +  const a11y = decorative ? { "aria-hidden": true as const } : { role: "img", "aria-label": name.trim() || "No name" }
 +  return (
 +    <Avatar size={size} className={className} data-tone={monogramTone(id ?? name)} {...a11y}>
-+      {src && <AvatarImage src={src} alt="" loading="lazy" decoding="async" />}
++      {pic && <AvatarImage src={pic} alt="" loading="lazy" decoding="async" />}
 +      <AvatarFallback data-slot="avatar-monogram">{initials(name)}</AvatarFallback>
 +    </Avatar>
 +  )
