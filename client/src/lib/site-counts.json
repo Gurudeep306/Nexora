@@ -26,6 +26,13 @@
   "courses": {
     "subjects": 66,
     "ready": 5,
+    "readyIds": [
+      "dsa",
+      "dl",
+      "os",
+      "dm",
+      "engineering"
+    ],
     "chapters": 25,
     "lessons": 116,
     "scope": "written lessons on the Courses map (src/routes/courses.js serves the same)"

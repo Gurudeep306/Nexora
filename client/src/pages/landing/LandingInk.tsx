@@ -29,6 +29,8 @@ const SIGNUP = '/auth?mode=register'
 const SAMPLE_LESSON = '/engineering/02-01-refresh-warning'
 const G = SITE_COUNTS.gate.all
 const C = SITE_COUNTS.courses
+// Subjects with written lessons; the rest say Soon (owner, 2026-12-18: nothing made up).
+const READY = new Set<string>(C.readyIds)
 const LANGS = `${Math.floor(SITE_COUNTS.judge.languages / 10) * 10}+`
 
 const NAV = [
@@ -535,9 +537,9 @@ function Topics() {
         <ul className="li-topic-list">
           {t.subjects.map(([n, id], i) => (
             <li key={id} style={{ ['--i' as string]: i }}>
-              <Link to={`/courses/${id}`}>
+              <Link to={`/courses/${id}`} data-soon={READY.has(id) ? undefined : ''}>
                 {n}
-                <Icon icon={ArrowRight} size={16} />
+                {READY.has(id) ? <Icon icon={ArrowRight} size={16} /> : <span className="li-soon">Soon</span>}
               </Link>
             </li>
           ))}

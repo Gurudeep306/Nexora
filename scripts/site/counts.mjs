@@ -41,6 +41,7 @@ export function computeCounts() {
       // Only what is written is counted (owner, 2026-12-18: nothing made up); the rest is coming soon.
       subjects: tree.subjects.length,
       ready: ready.length,
+      readyIds: ready.map((s) => s.id),
       chapters: written.length,
       lessons: written.reduce((n, c) => n + (c.lessons || []).length, 0),
       scope: 'written lessons on the Courses map (src/routes/courses.js serves the same)',
