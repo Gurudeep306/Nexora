@@ -104,7 +104,7 @@ test('export: the same product, exported as a folder, answers every request as t
   assert.deepEqual(JSON.parse(files['schema.json']), { stores: [{ name: 'notes', key: 'id' }] });
   assert.deepEqual(storesOf(project.files), ['notes']);
   assert.equal(JSON.parse(files['package.json']).name, 'my-notes');
-  assert.match(files['README.md'], /^# My Notes\n\nExported from Nexora Engineering on 2026-12-09\./);
+  assert.match(files['README.md'], /^# My Notes\n\nExported from How Software Works \(NexoraGuru\) on 2026-12-09\./);
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nexora-export-'));
   for (const [p, src] of Object.entries(files)) {

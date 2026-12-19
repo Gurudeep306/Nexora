@@ -174,7 +174,7 @@ export const LAUNCH: readonly LaunchTile[] = [
   { id: 'notebook', title: 'Notebook', line: 'Your notes, highlights and saved questions', to: '/gate/notebook', area: 'gate' },
   { id: 'problems', title: 'Problems', line: 'Codeforces, CodeChef, AtCoder, LeetCode and more', to: '/problems', area: 'practice' },
   { id: 'contests', title: 'Contests', line: 'Upcoming rounds, and host your own', to: '/contests', area: 'practice' },
-  { id: 'engineering', title: 'Engineering', line: 'How software works, live on your connection', to: '/engineering', area: 'engineering' },
+  { id: 'engineering', title: 'How Software Works', line: 'From one request to designing whole systems', to: '/engineering', area: 'engineering' },
   { id: 'live', title: 'Live', line: 'Study rooms, calls and lectures', to: '/live', area: 'live' },
   { id: 'community', title: 'Community', line: 'Posts, friends and messages', to: '/social', area: 'community' },
   { id: 'explore', title: 'Explore', line: 'Every feature in one place', to: '/explore', area: 'home' },

@@ -143,7 +143,7 @@
 :root[data-ui='ink'] .li-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--lp-ink-2); }
 :root[data-ui='ink'] .li-badges li { padding: 6px 14px; border-radius: 99px; background-color: var(--lp-card); box-shadow: 0 0 0 1px var(--lp-hair); } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
 :root[data-ui='ink'] .li-badges strong { color: var(--lp-ink); font-weight: 650; font-variant-numeric: tabular-nums; }
-:root[data-ui='ink'] .li-hero .lc-fan { margin-block-start: 56px; }
+:root[data-ui='ink'] .li-hero .lc-row { margin-block-start: 40px; margin-inline: calc(-1 * var(--li-pad)); }
 
 /* Sections. */
 :root[data-ui='ink'] .li-section { padding-block: 112px 0; }
@@ -271,11 +271,14 @@
 :root[data-ui='ink'] .gm { position: relative; inline-size: 100%; block-size: 340px; }
 :root[data-ui='ink'] .gm-card { position: absolute; top: 50%; left: 50%; transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 :root[data-ui='ink'] .gm .lc { inline-size: 200px; block-size: 252px; pointer-events: none; }
-:root[data-ui='ink'] .gm-back { transform: translate(-50%, -50%) translateX(-150px) rotate(-9deg) scale(0.9); }
-:root[data-ui='ink'] .gm-mid { transform: translate(-50%, -50%) translateX(150px) rotate(8deg) scale(0.9); }
+:root[data-ui='ink'] .gm-back { transform: translate(-50%, -50%) translate(-120px, -18px) scale(0.86); }
+:root[data-ui='ink'] .gm-mid { transform: translate(-50%, -50%) translate(120px, -18px) scale(0.86); }
 :root[data-ui='ink'] .gm-front { transform: translate(-50%, -50%) translateY(-6px); z-index: 1; }
-:root[data-ui='ink'] .li-panel:hover .gm-back { transform: translate(-50%, -50%) translateX(-172px) rotate(-12deg) scale(0.9); }
-:root[data-ui='ink'] .li-panel:hover .gm-mid { transform: translate(-50%, -50%) translateX(172px) rotate(11deg) scale(0.9); }
+:root[data-ui='ink'] .gm[data-play] .gm-card .lc { animation: li-bob-l 6s ease-in-out infinite; }
+:root[data-ui='ink'] .gm[data-play] .gm-mid .lc { animation-delay: -2s; }
+:root[data-ui='ink'] .gm[data-play] .gm-front .lc { animation-delay: -4s; }
+:root[data-ui='ink'] .li-panel:hover .gm-back { transform: translate(-50%, -50%) translate(-140px, -24px) scale(0.86); }
+:root[data-ui='ink'] .li-panel:hover .gm-mid { transform: translate(-50%, -50%) translate(140px, -24px) scale(0.86); }
 :root[data-ui='ink'] .li-panel:hover .gm-front { transform: translate(-50%, -50%) translateY(-14px) scale(1.03); }
 
 /* Topics: subjects as pills that rise in when the tab changes. */
@@ -340,12 +343,10 @@
 :root[data-ui='ink'] .li-close-text p { margin: 0; font-size: 18px; color: #c4c6cc; }
 :root[data-ui='ink'] .li-close-card { display: grid; justify-items: center; }
 :root[data-ui='ink'] .li-close-card .lc { pointer-events: none; }
-:root[data-ui='ink'] .li-close-l .lc { transform: rotate(-8deg); }
-:root[data-ui='ink'] .li-close-r .lc { transform: rotate(7deg); }
 :root[data-ui='ink'] .li-close[data-play] .li-close-l .lc { animation: li-bob-l 7s ease-in-out infinite; }
 :root[data-ui='ink'] .li-close[data-play] .li-close-r .lc { animation: li-bob-r 7s -3.5s ease-in-out infinite; }
-@keyframes li-bob-l { 50% { transform: rotate(-6deg) translateY(-10px); } }
-@keyframes li-bob-r { 50% { transform: rotate(9deg) translateY(-10px); } }
+@keyframes li-bob-l { 50% { transform: translateY(-12px); } }
+@keyframes li-bob-r { 50% { transform: translateY(-12px); } }
 
 /* Footer: dark. */
 :root[data-ui='ink'] .li-foot { padding-block: 72px 32px; background-color: #0e0f11; color: #c4c6cc; }
@@ -420,18 +421,13 @@
   }
 }
 @keyframes li-rise { from { opacity: 0; transform: translateY(32px); } }
-@keyframes li-rise-l { from { opacity: 0; transform: translateX(48px) rotate(1.5deg); } }
-@keyframes li-rise-r { from { opacity: 0; transform: translateX(-48px) rotate(-1.5deg); } }
+@keyframes li-rise-l { from { opacity: 0; transform: translateX(48px); } }
+@keyframes li-rise-r { from { opacity: 0; transform: translateX(-48px); } }
 
-/* Medium screens: the fan shrinks as one picture. */
-@media (max-width: 1240px) {
-  :root[data-ui='ink'] .li-hero .lc-fan { scale: 0.82; margin-block: 24px -40px; }
-}
 @media (max-width: 1020px) {
   :root[data-ui='ink'] .li { --li-pad: 32px; }
   :root[data-ui='ink'] .li-nav-links { display: none; }
   :root[data-ui='ink'] .li-menu { display: grid; }
-  :root[data-ui='ink'] .li-hero .lc-fan { scale: 0.6; margin-block: 0 -110px; }
   :root[data-ui='ink'] .li-stage-grid,
   :root[data-ui='ink'] .li-row,
   :root[data-ui='ink'] .li-faq { grid-template-columns: minmax(0, 1fr); gap: 36px; }
@@ -442,10 +438,7 @@
   :root[data-ui='ink'] .li-close-card { display: none; }
   :root[data-ui='ink'] .li-foot-top { grid-template-columns: minmax(0, 1fr); }
 }
-@media (min-width: 761px) and (max-width: 880px) {
-  :root[data-ui='ink'] .li-hero .lc-fan { scale: 0.54; margin-block: 0 -130px; }
-}
-/* Phones: the cards become a row you swipe. */
+/* Phones: one column; the card row keeps gliding. */
 @media (max-width: 760px) {
   :root[data-ui='ink'] .li { --li-pad: 20px; }
   :root[data-ui='ink'] .li-nav { padding-inline: 10px; top: 8px; margin-block-start: 8px; }
@@ -455,12 +448,9 @@
   :root[data-ui='ink'] .li-hero { padding-block: 56px 8px; }
   :root[data-ui='ink'] .li-deck { font-size: 18px; }
   :root[data-ui='ink'] .li-actions { display: grid; inline-size: 100%; }
-  :root[data-ui='ink'] .li-hero .lc-fan {
-    scale: none; margin: 40px 0 0; justify-content: flex-start; align-items: stretch; block-size: auto; perspective: none;
-    overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 20px 28px; scroll-padding-inline: 20px; scrollbar-width: none;
-  }
-  :root[data-ui='ink'] .li-hero .lc-slot { flex: none; margin-inline: 0 12px; transform: none; scroll-snap-align: start; animation-name: li-up; }
-  :root[data-ui='ink'] .li-hero .lc-slot .lc { transform: none; animation: none; }
+  :root[data-ui='ink'] .li-hero .lc-row { margin-block-start: 28px; padding-block: 16px 28px; }
+  :root[data-ui='ink'] .li-hero .lc-track { gap: 14px; animation-duration: 55s; }
+  :root[data-ui='ink'] .li-hero .lc-row .lc { inline-size: 188px; block-size: 236px; }
   :root[data-ui='ink'] .li-section,
   :root[data-ui='ink'] .li-row-sec { padding-block-start: 80px; }
   :root[data-ui='ink'] .li-stage,
@@ -469,8 +459,8 @@
   :root[data-ui='ink'] .li-tabs { margin-inline: 0; }
   :root[data-ui='ink'] .li-tab { padding: 0 16px; font-size: 14px; }
   :root[data-ui='ink'] .gm { block-size: 300px; }
-  :root[data-ui='ink'] .gm-back { transform: translate(-50%, -50%) translateX(-80px) rotate(-9deg) scale(0.82); }
-  :root[data-ui='ink'] .gm-mid { transform: translate(-50%, -50%) translateX(80px) rotate(8deg) scale(0.82); }
+  :root[data-ui='ink'] .gm-back { transform: translate(-50%, -50%) translate(-70px, -14px) scale(0.8); }
+  :root[data-ui='ink'] .gm-mid { transform: translate(-50%, -50%) translate(70px, -14px) scale(0.8); }
   :root[data-ui='ink'] .rm-row { grid-template-columns: minmax(0, 1fr) 3em; }
   :root[data-ui='ink'] .rm-bar { grid-column: 1 / -1; grid-row: 2; }
   :root[data-ui='ink'] .li-india { grid-template-columns: minmax(0, 1fr); }
@@ -485,6 +475,6 @@
 
 /* Reduced motion: every picture shows its finished state, nothing drifts or flies in. */
 @media (prefers-reduced-motion: reduce) {
-  :root[data-ui='ink'] .li *,
-  :root[data-ui='ink'] .li *::before { animation: none !important; transition: none !important; }
+  :root[data-ui='ink'] .li :not(.lc-art, .lc-art *),
+  :root[data-ui='ink'] .li :not(.lc-art, .lc-art *)::before { animation: none !important; transition: none !important; }
 }

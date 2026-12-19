@@ -392,8 +392,9 @@ function CodeMock() {
 }
 
 function GateMock() {
+  const [ref, on] = useOnScreen<HTMLDivElement>()
   return (
-    <div className="gm" aria-hidden="true">
+    <div ref={ref} className="gm" data-play={on || undefined} aria-hidden="true">
       <div className="gm-card gm-back">
         <LessonCard to="/gate/pyqs" tone="sky" subject="Operating Systems" ask="Round robin, quantum 2. Who runs at t = 6?" tabIndex={-1}>
           <ArtRr />

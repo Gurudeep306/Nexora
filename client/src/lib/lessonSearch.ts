@@ -104,7 +104,7 @@ function useEngIndex(enabled: boolean): EngIndex | null {
   return ix
 }
 /** The course itself, found by its name or what it teaches. */
-const ENGINEERING = { label: 'Nexora Engineering', hint: 'How software works, end to end', words: ['nexora engineering', 'software engineering', 'how software works', 'engineering'] }
+const ENGINEERING = { label: 'How Software Works', hint: 'From one request to designing whole systems', words: ['how software works', 'system design', 'systems design', 'nexora engineering', 'software engineering', 'engineering'] }
 
 let structureLoad: Promise<NexusWebStructure | null> | null = null
 /** The Nexus map: this browser's copy, else fetched once. */
@@ -194,7 +194,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
     }
     for (const l of eng?.lessons ?? []) {
       const r = matchRank(l.title, q)
-      if (r >= 0) lessons.push({ r, h: { id: `eng:${l.id}`, kind: 'lesson', label: l.title, hint: `Nexora Engineering · ${l.module}`, to: l.to } })
+      if (r >= 0) lessons.push({ r, h: { id: `eng:${l.id}`, kind: 'lesson', label: l.title, hint: `How Software Works · ${l.module}`, to: l.to } })
     }
     if (notes.q === q) {
       for (const n of notes.results) {

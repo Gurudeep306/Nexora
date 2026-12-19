@@ -39,44 +39,34 @@
 :root[data-ui='ink'][data-mode='dark'] .lc[data-tone],
 :root[data-ui='ink'].dark:not([data-mode]) .lc[data-tone] { --t: color-mix(in oklab, var(--c0) 16%, #17181c); --c: color-mix(in oklab, var(--c0) 70%, #fff); }
 
-/* The fan: seven slots stepping up to the right, each card turned in 3D; they rise in one by one,
-   then float. Hover or focus faces a card forward and lifts it. */
-:root[data-ui='ink'] .lc-fan {
-  --step: 168px;
+/* The row: straight cards gliding left in an endless loop (two copies, the track moves
+   half its width). Hover or focus stops it; a card lifts under the pointer. */
+:root[data-ui='ink'] .lc-row {
   position: relative;
+  overflow: hidden;
+  padding-block: 28px 44px;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); /* ink-allow gradient: fades the moving row in and out at the edges */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); /* ink-allow gradient: fades the moving row in and out at the edges */
+}
+:root[data-ui='ink'] .lc-track {
   display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  block-size: 330px;
-  perspective: 1400px;
-}
-:root[data-ui='ink'] .lc-slot {
-  position: relative;
-  margin-inline: -6px;
-  transform: translateY(calc(var(--i) * -12px));
-  animation: lc-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(120ms + var(--i) * 80ms);
-}
-:root[data-ui='ink'] .lc-slot .lc {
-  transform: rotateY(-22deg) rotateZ(-5deg);
-  animation: lc-float 7s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -1s);
+  gap: 20px;
+  inline-size: max-content;
+  animation: lc-marquee 70s linear infinite;
   animation-play-state: paused;
 }
-:root[data-ui='ink'] .lc-fan[data-play] .lc-slot .lc { animation-play-state: running; }
-:root[data-ui='ink'] .lc-slot:hover,
-:root[data-ui='ink'] .lc-slot:focus-within { z-index: 2; }
-:root[data-ui='ink'] .lc-slot .lc:hover,
-:root[data-ui='ink'] .lc-slot .lc:focus-visible {
-  animation: none;
-  transform: rotateY(0) rotateZ(0) translateY(-18px) scale(1.08);
+:root[data-ui='ink'] .lc-row[data-play] .lc-track { animation-play-state: running; }
+:root[data-ui='ink'] .lc-row:hover .lc-track,
+:root[data-ui='ink'] .lc-row:focus-within .lc-track { animation-play-state: paused; }
+@keyframes lc-marquee { to { transform: translateX(calc(-50% - 10px)); } }
+:root[data-ui='ink'] .lc-slot { flex: none; animation: lc-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(100ms + var(--i) * 70ms); }
+:root[data-ui='ink'] .lc-row .lc { inline-size: 204px; block-size: 252px; }
+:root[data-ui='ink'] .lc-row .lc:hover,
+:root[data-ui='ink'] .lc-row .lc:focus-visible {
+  transform: translateY(-10px);
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 30px 60px -16px rgb(0 0 0 / 0.3);
 }
-@keyframes lc-in { from { opacity: 0; transform: translateY(calc(var(--i) * -12px + 70px)); } to { opacity: 1; transform: translateY(calc(var(--i) * -12px)); } }
-@keyframes lc-float {
-  0%, 100% { transform: rotateY(-22deg) rotateZ(-5deg) translateY(0); }
-  50% { transform: rotateY(-22deg) rotateZ(-5deg) translateY(-8px); }
-}
+@keyframes lc-in { from { opacity: 0; transform: translateY(40px); } }
 
 /* Every drawing pauses with its fan or frame (data-play on an ancestor). */
 :root[data-ui='ink'] .lc-art * { animation-play-state: paused; }
@@ -165,14 +155,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-ui='ink'] .lc-slot,
-  :root[data-ui='ink'] .lc-slot .lc,
-  :root[data-ui='ink'] .lc-art * { animation: none !important; }
+  :root[data-ui='ink'] .lc-track { animation: none !important; }
+  :root[data-ui='ink'] .lc-row { overflow-x: auto; scrollbar-width: none; }
+  :root[data-ui='ink'] .lc-slot[data-copy] { display: none; }
   :root[data-ui='ink'] .lc { transition: none; }
-  :root[data-ui='ink'] .a-search-mid { left: calc(6 * 19px); box-shadow: 0 0 0 2px #0c8a5f; }
-  :root[data-ui='ink'] .a-bfs-n circle { fill: var(--c); }
-  :root[data-ui='ink'] .a-bfs-n text { fill: #fff; }
-  :root[data-ui='ink'] .a-stack-out { opacity: 1; }
-  :root[data-ui='ink'] .a-q-o[data-ok] { box-shadow: inset 0 0 0 1.5px #0c8a5f; }
-  :root[data-ui='ink'] .a-q-o[data-ok] .a-q-dot { background-color: #0c8a5f; }
-  :root[data-ui='ink'] .a-gate-a, :root[data-ui='ink'] .a-gate-b, :root[data-ui='ink'] .a-gate-y { stroke: var(--c); }
+  /* The small lessons inside the cards keep playing: they move a few pixels inside their own box. */
 }

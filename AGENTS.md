@@ -282,11 +282,12 @@ from a range, since test files run in parallel and a clash fails the run.
   `components/auth/AuthShell.tsx` until the flip). **Owner's pick, 2026-12-18:
   Brilliant's style with rich motion** (research
   `docs/redesign/polish/research/landing-signin.md`): warm paper, a floating pill
-  nav, a serif headline, a green pill button with a lip, a fan of live lesson
-  cards, tinted feature panels, and a living background (drifting light, sliding
+  nav, a serif headline, a green pill button with a lip, a gliding row of live
+  lesson cards (straight, never tilted: owner, 2026-12-18), tinted feature panels, and a living background (drifting light, sliding
   dots, rising CS symbols). This lifts the one-colour and "nothing moves" rules
-  for these pages only; all motion is CSS, paused off screen, still under
-  reduced motion. Sign-in stays uncluttered: one white card, two resting
+  for these pages only; all motion is CSS and paused off screen. Under reduced
+  motion the big movement stops (the row, floating, the background) but each
+  card's small lesson keeps playing inside its box (the owner wants it alive). Sign-in stays uncluttered: one white card, two resting
   lesson cards on wide screens only. Every number and line must stay true
   (3,987 GATE questions from 54 papers, 1991–2026; 66 subjects; 30+ judge
   languages, all from `lib/siteCounts`): check before changing.
@@ -301,6 +302,17 @@ from a range, since test files run in parallel and a clash fails the run.
   an account exists. Links use `PUBLIC_URL`/`APP_URL`, never the Host header.
   `/reset/<token>` and the reset APIs pass private mode. Tests:
   `tests/password-reset.test.js`.
+- **Profile** (`pages/ink/ProfileInk.tsx`, `profile-ink.css`; research
+  `docs/redesign/polish/research/profile.md`, owner's ask 2026-12-18): in the
+  landing's Brilliant look, with coloured tiles and moving parts allowed here.
+  The picture wears an animated frame (`components/profile/frames.tsx`, list in
+  `frameIds.ts` and `FRAMES` in `src/routes/social.js`, column
+  `social_profiles.frame`, default comet), and the default cover ("auto") is
+  one of the live "Ideas" covers (`coverIdeas.ts`, tested in
+  `tests/cover-frames.test.js`) that runs a real algorithm and says so. The
+  picture set is in `client/public/avatars/` (`lib/avatar.ts` and
+  `src/avatar-set.js` must list the same ids; credits
+  `docs/brand/avatars/CREDITS.md`).
 - **The Field Journal kit** carries the landing look into the app (the
   Field Journal *theme* itself was retired in 2026-11; Himalaya is now the
   default): the shared `ed-*` classes in `styles/journal.css`, kit
@@ -671,7 +683,10 @@ the model farm.
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
   `docs/ai-courses/AGENT_RULES.md`.
-- **Nexora Engineering (being built; first lesson published):** a course on how
+- **Nexora Engineering (being built; first lesson published):** shown to
+  learners as **"How Software Works"** (line: "From one request to designing
+  whole systems"; its Module 11 is "Designing real systems"); every id, file
+  name, API route and `/engineering` address keeps the old name. A course on how
   software works end to end (a request through browser, network, server and
   database; systems, debugging, using AI well), taught with live,
   deterministic engines instead of videos. The whole plan is in
@@ -687,7 +702,7 @@ the model farm.
   `src/authz/access.js`), and their device progress joins their account on
   sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done
   only when earned: every prediction, AI check, the check and one drill), and
-  its place in Courses ("Nexora Engineering"), Explore and search, and
+  its place in Courses ("How Software Works"), Explore and search, and
   "Ask about this" under the stage (answers from the engine record first, then
   Guru on free models with a Leak Guard and a daily share,
   `POST /api/engineering/ask`; stage controls are voice actions, and a spoken
