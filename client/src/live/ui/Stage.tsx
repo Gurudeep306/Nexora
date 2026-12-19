@@ -159,13 +159,17 @@ export function Stage({ session, s, layout, pinned, onPin }: { session: LiveSess
   // empty bands sit above and below (plan 05 §16). The shape stays between 3:4
   // and 2:1 so a face is never squeezed into a sliver.
   if (mode === 'gallery' && !alone && main.length > 0) {
-    const cols = Math.max(1, box.cols)
-    const rows = Math.ceil(main.length / cols)
-    let tw = (areaW - 10 * (cols - 1)) / cols
-    let th = (areaH - 10 * (rows - 1)) / rows
-    if (tw / th > 2) tw = th * 2
-    if (tw / th < 0.75) th = tw / 0.75
-    if (tw > 0 && th > 0) box = { cols, tw: Math.floor(tw), th: Math.floor(th) }
+    // Try every column count and keep the one with the biggest tiles.
+    let best = { cols: box.cols, tw: 0, th: 0 }
+    for (let cols = 1; cols <= main.length; cols++) {
+      const rows = Math.ceil(main.length / cols)
+      let tw = (areaW - 10 * (cols - 1)) / cols
+      let th = (areaH - 10 * (rows - 1)) / rows
+      if (tw / th > 2) tw = th * 2
+      if (tw / th < 0.75) th = tw / 0.75
+      if (tw > 0 && th > 0 && tw * th > best.tw * best.th) best = { cols, tw: Math.floor(tw), th: Math.floor(th) }
+    }
+    if (best.tw > 0) box = best
   }
   // Upright tablet or phone: a wide screen leaves empty bands above and below.
   // The screen goes to the top at full width and the people fill the rest as

@@ -32,6 +32,7 @@ test('panel tabs are icons with names, and Invite is not a standing tab', () => 
 
 test('gallery tiles fill the stage between 3:4 and 2:1', () => {
   assert.match(stage, /if \(mode === 'gallery' && !alone && main\.length > 0\)/)
+  assert.match(stage, /tw \* th > best\.tw \* best\.th/)
   assert.match(stage, /if \(tw \/ th > 2\) tw = th \* 2/)
   assert.match(stage, /if \(tw \/ th < 0\.75\) th = tw \/ 0\.75/)
 })
