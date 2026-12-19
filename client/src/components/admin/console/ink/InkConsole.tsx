@@ -22,6 +22,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Bell, ChevronsLeft, ChevronsRight, Download, Ellipsis, LayoutDashboard, Menu, Search, Settings, Users, Flag, type LucideIcon } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Avatar } from '@/components/ui'
+import { personPicture } from '@/lib/avatar'
 import { LogoMark } from '@/components/brand/Logo'
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/sc/command'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
@@ -117,7 +118,10 @@ export function InkConsole({
   children: ReactNode
 }) {
   const navigate = useNavigate()
-  const { logout } = useAuth()
+  const { logout, user } = useAuth()
+  // The member's own picture, the same as in the site's sidebar.
+  const myPicture = user?.username === me.username ? personPicture(user) : null
+  const myAvatar = user?.username === me.username && typeof user.avatar === 'string' ? user.avatar : null
   const phone = useMedia('(max-width: 639px)')
   const tablet = useMedia('(min-width: 640px) and (max-width: 1023px)')
   const [chosen, setChosen] = useState<boolean | null>(readFold)
@@ -268,7 +272,7 @@ export function InkConsole({
       {nav(rail)}
       <div className="aci-foot">
         <div className="aci-me" title={rail ? `@${me.username} · ${roleWord(me)}` : undefined}>
-          <Avatar seed={me.username} name={me.username} size="sm" />
+          <Avatar seed={me.username} name={me.username} src={myPicture} avatar={myAvatar} size="sm" />
           {!rail && (
             <span className="aci-me-text">
               <span className="aci-me-name">@{me.username}</span>
@@ -351,7 +355,7 @@ export function InkConsole({
           )}
           <DropdownMenu>
             <DropdownMenuTrigger className="aci-icon aci-avatar" aria-label="Your account">
-              <Avatar seed={me.username} name={me.username} size="sm" />
+              <Avatar seed={me.username} name={me.username} src={myPicture} avatar={myAvatar} size="sm" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="aci-menu">
               <DropdownMenuItem onClick={() => navigate('/profile')}>Profile</DropdownMenuItem>
