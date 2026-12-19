@@ -301,3 +301,11 @@
   color: var(--color-text-primary);
   background: color-mix(in oklab, var(--color-accent-brand) 16%, transparent);
 }
+
+/* Nexora Ink (the sweep, 2026-12-19): the count in the interface face, and one box per question,
+   not three. The question card inside draws its own box, so the list item is only its label above. */
+:root[data-ui='ink'] .qb-count { font-family: var(--font-ui); font-size: var(--t-sm); color: var(--text-3); }
+:root[data-ui='ink'] .qb-list { gap: var(--s6); }
+:root[data-ui='ink'] .qb-item { gap: var(--s2); padding: 0; border: 0; border-radius: 0; background-color: transparent; background-image: none; box-shadow: none; }
+:root[data-ui='ink'] .qb-item:hover { border-color: transparent; }
+:root[data-ui='ink'] .qb-meta { font-size: var(--t-sm); color: var(--text-3); }
