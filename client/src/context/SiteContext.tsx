@@ -69,18 +69,32 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [dismissed, setDismissed] = useState<Set<string>>(() => readSet(DISMISS_KEY))
   const [ban, setBan] = useState<SiteStatus['banned']>(null)
 
-  const refresh = useCallback(async () => {
+  // A failed status call (offline, a busy server, a rate limit) is tried again with a growing wait,
+  // so staff never lose Admin because one early request failed (2026-12-19).
+  const retry = useRef<{ timer: number | null; wait: number }>({ timer: null, wait: 0 })
+  const refresh = useCallback(async function run(): Promise<void> {
+    if (retry.current.timer != null) {
+      window.clearTimeout(retry.current.timer)
+      retry.current.timer = null
+    }
     try {
       const next = await api.get<SiteStatus>('/api/site/status')
+      retry.current.wait = 0
       setStatus(next)
       // The Nexora Ink switch: cached for the next first paint and applied now (lib/ink.ts).
       syncInk(isInkMode(next.ink) ? next.ink : 'on', !!next.me?.isStaff)
       if (next.banned) setBan(next.banned)
     } catch {
-      /* offline / server down — keep what we have */
+      // Offline or server busy: keep what we have and ask again soon (5 s, 10 s, 20 s … up to a minute).
+      const wait = Math.min(60_000, retry.current.wait ? retry.current.wait * 2 : 5_000)
+      retry.current.wait = wait
+      retry.current.timer = window.setTimeout(() => void run(), wait)
     } finally {
       setLoading(false)
     }
+  }, [])
+  useEffect(() => () => {
+    if (retry.current.timer != null) window.clearTimeout(retry.current.timer)
   }, [])
 
   const username = user?.username ?? null

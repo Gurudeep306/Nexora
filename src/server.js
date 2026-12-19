@@ -408,14 +408,17 @@ app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: false, limit: "2mb" }));
 
 /* ── Rate Limiters ── */
-// Global limiter — 300 req/min per IP
+const { isLimitedPath } = require("./rate-paths");
+// Global limiter — 300 API requests a minute per IP. Only the API counts: one page load
+// fetches about 240 of the site's own script files (hashed, never changing), so counting
+// them locked people out after two refreshes (2026-12-19).
 const globalLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 300,
   standardHeaders: true,
   legacyHeaders: false,
   message: { ok: false, error: "Too many requests — please slow down." },
-  skip: (req) => !IS_PROD, // only in production
+  skip: (req) => !IS_PROD || !isLimitedPath(req.path), // only in production, only the API
 });
 app.use(globalLimiter);
 
