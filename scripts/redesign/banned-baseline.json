@@ -1,6 +1,6 @@
 {
  "client/index.html": {
-  "colours": 4
+  "colours": 3
  },
  "client/src/ai/three/Scene3D.tsx": {
   "icons": 1
@@ -42,45 +42,6 @@
  "client/src/components/account/ProfileForm.tsx": {
   "icons": 1
  },
- "client/src/components/achievements/AchievementCard.tsx": {
-  "caps": 1,
-  "icons": 1
- },
- "client/src/components/achievements/seals.css": {
-  "radius": 2,
-  "texture": 15
- },
- "client/src/components/admin/AiSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/AuditSection.tsx": {
-  "blur": 2,
-  "radius": 1
- },
- "client/src/components/admin/AuthoredSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/CompilersPanels.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/DefaultStylePanel.tsx": {
-  "glow": 1,
-  "icons": 1,
-  "motion": 1,
-  "raw-colour": 1
- },
- "client/src/components/admin/LiveSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/OverviewSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/RunnersSection.tsx": {
-  "icons": 1
- },
- "client/src/components/admin/SiteSection.tsx": {
-  "radius": 4
- },
  "client/src/components/admin/SourceBackfill.tsx": {
   "icons": 1,
   "radius": 2
@@ -91,26 +52,11 @@
  "client/src/components/admin/SourceTopics.tsx": {
   "icons": 1
  },
- "client/src/components/admin/SourcesSection.tsx": {
-  "icons": 1,
-  "radius": 2
- },
- "client/src/components/admin/SystemSection.tsx": {
-  "icons": 1
- },
  "client/src/components/admin/UserDrawer.tsx": {
   "blur": 2,
   "gradient": 3,
   "radius": 6,
   "raw-colour": 1
- },
- "client/src/components/admin/UsersSection.tsx": {
-  "blur": 4,
-  "icons": 1,
-  "radius": 2
- },
- "client/src/components/admin/VoiceSttSection.tsx": {
-  "icons": 1
  },
  "client/src/components/admin/ai.css": {
   "dashed": 1,
@@ -119,12 +65,6 @@
  },
  "client/src/components/admin/author.css": {
   "texture": 25
- },
- "client/src/components/admin/console/AdminShell.tsx": {
-  "icons": 2
- },
- "client/src/components/admin/console/console.css": {
-  "radius": 10
  },
  "client/src/components/admin/desk.css": {
   "caps": 2,
@@ -172,47 +112,9 @@
   "radius": 2,
   "texture": 30
  },
- "client/src/components/analytics/BestsPanel.tsx": {
-  "caps": 1,
-  "icons": 1,
-  "motion": 1
- },
- "client/src/components/analytics/ChartCard.tsx": {
-  "caps": 1,
-  "radius": 1
- },
  "client/src/components/analytics/Charts.tsx": {
   "caps": 1,
   "radius": 1
- },
- "client/src/components/analytics/InsightLists.tsx": {
-  "icons": 1,
-  "motion": 1,
-  "radius": 1
- },
- "client/src/components/analytics/SkillCharts.tsx": {
-  "icons": 1
- },
- "client/src/components/analytics/WeaknessPanel.tsx": {
-  "icons": 1,
-  "motion": 1
- },
- "client/src/components/auth/AuthShell.tsx": {
-  "icons": 1
- },
- "client/src/components/auth/auth.css": {
-  "gradient": 6,
-  "radius": 8,
-  "texture": 5
- },
- "client/src/components/auth/welcome.css": {
-  "texture": 5
- },
- "client/src/components/brand/Logo.tsx": {
-  "colours": 1
- },
- "client/src/components/brand/traversal.ts": {
-  "colours": 1
  },
  "client/src/components/contests/ContestRow.tsx": {
   "icons": 1
@@ -242,8 +144,8 @@
   "icons": 1
  },
  "client/src/components/courses/courses.css": {
-  "gradient": 6,
-  "radius": 13
+  "gradient": 5,
+  "radius": 11
  },
  "client/src/components/effects/FeatureFx.tsx": {
   "effects": 12
@@ -258,10 +160,6 @@
   "dashed": 2,
   "radius": 1,
   "texture": 70
- },
- "client/src/components/hub/hub-dashboard.css": {
-  "radius": 6,
-  "texture": 25
  },
  "client/src/components/icon/Icon.tsx": {
   "icons": 1
@@ -287,28 +185,7 @@
  "client/src/components/icon/packs/types.tsx": {
   "icons": 1
  },
- "client/src/components/landing/home.css": {
-  "blur": 5,
-  "gradient": 7,
-  "radius": 9,
-  "texture": 10
- },
- "client/src/components/landing/landing.css": {
-  "blur": 4,
-  "dashed": 1,
-  "gradient": 4,
-  "radius": 1,
-  "texture": 20
- },
  "client/src/components/layout/AgentPanel.tsx": {
-  "icons": 1,
-  "radius": 2
- },
- "client/src/components/layout/CommandPalette.tsx": {
-  "blur": 2,
-  "icons": 1
- },
- "client/src/components/layout/Deck.tsx": {
   "icons": 1,
   "radius": 2
  },
@@ -316,23 +193,6 @@
   "icons": 1,
   "radius": 5,
   "raw-colour": 1
- },
- "client/src/components/layout/Notifications.tsx": {
-  "icons": 1,
-  "radius": 7
- },
- "client/src/components/layout/Topbar.tsx": {
-  "effects": 2,
-  "icons": 1
- },
- "client/src/components/learn/PathJourney.tsx": {
-  "caps": 1,
-  "gradient": 1,
-  "icons": 1,
-  "radius": 3
- },
- "client/src/components/learn/PathsPanel.tsx": {
-  "icons": 1
  },
  "client/src/components/learn/TutorialContent.tsx": {
   "caps": 3,
@@ -364,11 +224,6 @@
   "icons": 1,
   "radius": 1
  },
- "client/src/components/look/LookPopover.tsx": {
-  "glow": 1,
-  "icons": 1,
-  "radius": 1
- },
  "client/src/components/look/MakeItYours.tsx": {
   "icons": 1
  },
@@ -387,22 +242,9 @@
   "icons": 1,
   "radius": 2
  },
- "client/src/components/look/look-popover.css": {
-  "gradient": 1,
-  "radius": 3
- },
  "client/src/components/look/make-it-yours.css": {
   "gradient": 1,
   "radius": 5
- },
- "client/src/components/nexus/CourseLesson.tsx": {
-  "dashed": 1,
-  "icons": 1,
-  "radius": 2
- },
- "client/src/components/nexus/NexusPalette.tsx": {
-  "icons": 1,
-  "radius": 1
  },
  "client/src/components/nexus/NodeContent.tsx": {
   "blur": 2,
@@ -422,34 +264,9 @@
   "motion": 1,
   "radius": 2
  },
- "client/src/components/nexus/SubjectBook.tsx": {
-  "icons": 1
- },
- "client/src/components/nexus/SubjectContents.tsx": {
-  "icons": 1
- },
- "client/src/components/nexus/SubjectExtras.tsx": {
-  "icons": 1
- },
  "client/src/components/nexus/SubjectsHub.tsx": {
   "icons": 1,
   "radius": 1
- },
- "client/src/components/nexus/TitleTrack.tsx": {
-  "icons": 1
- },
- "client/src/components/nexus/extras.tsx": {
-  "blur": 2,
-  "icons": 1,
-  "radius": 5
- },
- "client/src/components/nexus/subject-contents.css": {
-  "radius": 3,
-  "texture": 10
- },
- "client/src/components/nexus/title-track.css": {
-  "radius": 1,
-  "texture": 5
  },
  "client/src/components/problems/AiProblemResults.tsx": {
   "icons": 1,
@@ -484,43 +301,10 @@
   "icons": 1,
   "radius": 3
  },
- "client/src/components/profile/LearningCard.tsx": {
-  "icons": 1
- },
- "client/src/components/profile/LevelRules.tsx": {
-  "icons": 1
- },
- "client/src/components/profile/Notebook.tsx": {
-  "dashed": 1,
-  "icons": 1,
-  "motion": 1
- },
- "client/src/components/profile/RankCard.tsx": {
-  "effects": 1,
-  "icons": 1
- },
- "client/src/components/profile/ShareProfileDialog.tsx": {
-  "icons": 1
- },
- "client/src/components/profile/Showcase.tsx": {
-  "icons": 1,
-  "radius": 6
- },
  "client/src/components/profile/covers.css": {
   "blur": 4,
   "radius": 1,
   "texture": 25
- },
- "client/src/components/profile/notebook.css": {
-  "gradient": 6,
-  "radius": 14,
-  "texture": 60
- },
- "client/src/components/profile/paper.ts": {
-  "colours": 3
- },
- "client/src/components/profile/qrTag.ts": {
-  "colours": 1
  },
  "client/src/components/question/Question.tsx": {
   "icons": 1
@@ -554,10 +338,6 @@
  "client/src/components/sc/badge.tsx": {
   "motion": 1,
   "radius": 1
- },
- "client/src/components/sc/blur-fade.tsx": {
-  "blur": 2,
-  "effects": 1
  },
  "client/src/components/sc/border-beam.tsx": {
   "effects": 1,
@@ -651,8 +431,7 @@
   "icons": 1
  },
  "client/src/components/sc/sheet.tsx": {
-  "blur": 2,
-  "icons": 1
+  "blur": 2
  },
  "client/src/components/sc/shine-border.tsx": {
   "effects": 1,
@@ -667,9 +446,6 @@
   "radius": 2
  },
  "client/src/components/sc/sonner.tsx": {
-  "icons": 1
- },
- "client/src/components/sc/spinner.tsx": {
   "icons": 1
  },
  "client/src/components/sc/steps.tsx": {
@@ -775,9 +551,6 @@
  },
  "client/src/components/social/chat/page.css": {
   "texture": 10
- },
- "client/src/components/social/feed/BellActivity.tsx": {
-  "radius": 1
  },
  "client/src/components/social/feed/CodeBlock.tsx": {
   "icons": 1,
@@ -908,22 +681,7 @@
   "dashed": 1,
   "icons": 1
  },
- "client/src/components/today/Bookshelf.tsx": {
-  "icons": 1
- },
  "client/src/components/today/Discover.tsx": {
-  "icons": 1
- },
- "client/src/components/today/ForYou.tsx": {
-  "icons": 1
- },
- "client/src/components/today/Spotlight.tsx": {
-  "icons": 1
- },
- "client/src/components/today/Today.tsx": {
-  "icons": 1
- },
- "client/src/components/today/YourPath.tsx": {
   "icons": 1
  },
  "client/src/components/today/today.css": {
@@ -976,9 +734,6 @@
  "client/src/components/ui/Tabs.tsx": {
   "gradient": 2,
   "radius": 1
- },
- "client/src/components/ui/Toast.tsx": {
-  "icons": 1
  },
  "client/src/components/ui/index.ts": {
   "effects": 4
@@ -1114,7 +869,7 @@
   "dashed": 6,
   "gradient": 1,
   "radius": 4,
-  "texture": 165
+  "texture": 155
  },
  "client/src/gate/notes/prefs.ts": {
   "fonts": 5
@@ -1175,36 +930,22 @@
   "gradient": 3,
   "motion": 2,
   "radius": 6,
-  "texture": 35
+  "texture": 30
  },
  "client/src/learn/ui/Blocks.tsx": {
-  "icons": 1,
-  "radius": 1
+  "icons": 1
  },
  "client/src/learn/ui/CodeTabs.tsx": {
   "icons": 1
  },
- "client/src/learn/ui/LabBlock.tsx": {
-  "dashed": 1,
-  "icons": 1,
-  "radius": 1
- },
  "client/src/learn/ui/PlLangPicker.tsx": {
   "icons": 1
- },
- "client/src/learn/ui/PracticePage.tsx": {
-  "icons": 1,
-  "radius": 1
  },
  "client/src/learn/ui/PythonBlock.tsx": {
   "icons": 1
  },
  "client/src/learn/ui/QuestionCard.tsx": {
   "icons": 1
- },
- "client/src/learn/ui/TopicPage.tsx": {
-  "icons": 1,
-  "radius": 3
  },
  "client/src/live/live.css": {
   "caps": 2,
@@ -1243,24 +984,7 @@
  "client/src/motion/motion.css": {
   "glow": 4
  },
- "client/src/pages/AchievementsPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/AdminPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/AnalyticsPage.tsx": {
-  "caps": 1,
-  "icons": 1
- },
- "client/src/pages/AuthPage.tsx": {
-  "icons": 1,
-  "radius": 1
- },
  "client/src/pages/AuthorProblemPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/BookmarksPage.tsx": {
   "icons": 1
  },
  "client/src/pages/ContestsPage.tsx": {
@@ -1273,14 +997,6 @@
  "client/src/pages/GatePage.tsx": {
   "icons": 1
  },
- "client/src/pages/HubPage.tsx": {
-  "effects": 9,
-  "icons": 1
- },
- "client/src/pages/LandingPage.tsx": {
-  "icons": 1,
-  "radius": 3
- },
  "client/src/pages/ProblemSetPage.tsx": {
   "icons": 1,
   "radius": 4
@@ -1289,14 +1005,6 @@
   "icons": 1
  },
  "client/src/pages/ProblemsPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/ProfilePage.tsx": {
-  "effects": 3,
-  "icons": 1,
-  "radius": 7
- },
- "client/src/pages/ResetPasswordPage.tsx": {
   "icons": 1
  },
  "client/src/pages/SettingsPage.tsx": {
@@ -1310,11 +1018,6 @@
   "icons": 2,
   "radius": 4
  },
- "client/src/pages/SubjectPage.tsx": {
-  "blur": 2,
-  "icons": 1,
-  "radius": 2
- },
  "client/src/pages/SubmissionsPage.tsx": {
   "icons": 1
  },
@@ -1324,9 +1027,6 @@
   "motion": 2,
   "radius": 8,
   "raw-colour": 8
- },
- "client/src/pages/WelcomePage.tsx": {
-  "icons": 1
  },
  "client/src/pages/WorkshopPage.tsx": {
   "icons": 1
@@ -1414,13 +1114,6 @@
  "client/src/pages/explain/ExplainPadPage.tsx": {
   "icons": 1
  },
- "client/src/pages/explore/ExplorePage.tsx": {
-  "icons": 1
- },
- "client/src/pages/explore/explore.css": {
-  "blur": 4,
-  "texture": 15
- },
  "client/src/pages/gate/GateAnalyticsPage.tsx": {
   "radius": 4
  },
@@ -1460,9 +1153,6 @@
  },
  "client/src/pages/gate/gate-lessons.css": {
   "radius": 4
- },
- "client/src/pages/gate/notes/NotesLessonPage.tsx": {
-  "icons": 1
  },
  "client/src/pages/hand/hand.css": {
   "dashed": 2,

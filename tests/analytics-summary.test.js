@@ -91,3 +91,35 @@ test('a quiet period with old work is not "empty", and says so plainly', () => {
   assert.equal(one.sentence, 'This year: 1 solve.', 'no "mostly" from a single solve');
   assert.equal(summarize({}, { period: 'nonsense', today: TODAY }).period, '4w');
 });
+
+test('where attempts go, languages and the hour of accepted runs (India time), from the period only', () => {
+  const run = (at, verdict, language) => ({ at, verdict, language, tags: '[]' })
+  const s = summarize(
+    {
+      submissions: [
+        run('2026-12-16T03:40:00Z', 'AC', 'cpp'), // 09:10 IST
+        run('2026-12-16 15:00:00', 'AC', 'Python'), // 20:30 IST (no zone: UTC)
+        run('2026-12-15T15:10:00Z', 'WA', 'cpp'),
+        run('2026-12-14T15:10:00Z', 'TLE', 'cpp'),
+        run('2026-12-14T15:10:00Z', 'PENDING', 'java'),
+        run('2026-10-01T10:00:00Z', 'AC', 'go'), // outside 4 weeks
+      ],
+    },
+    { period: '4w', today: TODAY },
+  )
+  assert.deepEqual(s.byVerdict, [
+    { verdict: 'AC', count: 2 },
+    { verdict: 'WA', count: 1 },
+    { verdict: 'TLE', count: 1 },
+    { verdict: 'other', count: 1 },
+  ])
+  assert.deepEqual(s.byLanguage, [
+    { language: 'cpp', runs: 3, accepted: 1 },
+    { language: 'java', runs: 1, accepted: 0 },
+    { language: 'python', runs: 1, accepted: 1 },
+  ])
+  assert.equal(s.byHour.length, 24)
+  assert.equal(s.byHour[9].accepted, 1)
+  assert.equal(s.byHour[20].accepted, 1)
+  assert.equal(s.byHour.reduce((n, h) => n + h.accepted, 0), 2)
+})

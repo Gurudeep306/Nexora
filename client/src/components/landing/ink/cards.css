@@ -1,0 +1,163 @@
+/*
+  Lesson cards (pages/landing/cards.tsx): white cards on the warm page, each one real
+  idea moving by CSS keyframes. Colours: one accent per card (owner's Brilliant pick,
+  2026-12-18, lifts the one-colour rule for the landing and sign-in only).
+*/
+:root[data-ui='ink'] .lc {
+  --c0: #3b82f6;
+  --t0: #e8f0fe;
+  --c: var(--c0);
+  --t: var(--t0);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  inline-size: 184px;
+  block-size: 232px;
+  padding: 16px 16px 14px;
+  box-sizing: border-box;
+  border-radius: 22px; /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  background-color: var(--lp-card, #fff);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 2px 6px rgb(0 0 0 / 0.04), 0 18px 40px -12px rgb(0 0 0 / 0.16);
+  color: var(--lp-ink, #111);
+  text-decoration: none;
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-ui='ink'][data-mode='dark'] .lc,
+:root[data-ui='ink'].dark:not([data-mode]) .lc { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 22px 44px -12px rgb(0 0 0 / 0.6); }
+:root[data-ui='ink'] .lc:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+:root[data-ui='ink'] .lc-subject { font-size: 11px; line-height: 14px; font-weight: 600; color: var(--c); }
+:root[data-ui='ink'] .lc-ask { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--lp-ink, #111); text-wrap: pretty; }
+:root[data-ui='ink'] .lc-art { flex: 1; display: grid; place-items: center; margin: 6px -4px 0; border-radius: 14px; background-color: var(--t); overflow: hidden; } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+:root[data-ui='ink'] .lc[data-tone='blue'] { --c0: #2257c9; --t0: #e8f0fe; }
+:root[data-ui='ink'] .lc[data-tone='amber'] { --c0: #a65400; --t0: #fdf1dc; }
+:root[data-ui='ink'] .lc[data-tone='rose'] { --c0: #c11f47; --t0: #fde8ee; }
+:root[data-ui='ink'] .lc[data-tone='jade'] { --c0: #0a7a54; --t0: #e1f5ec; }
+:root[data-ui='ink'] .lc[data-tone='violet'] { --c0: #6339cc; --t0: #efe9fd; }
+:root[data-ui='ink'] .lc[data-tone='sky'] { --c0: #08709c; --t0: #e1f3fa; }
+:root[data-ui='ink'] .lc[data-tone='orange'] { --c0: #b84a06; --t0: #fdeee2; }
+:root[data-ui='ink'][data-mode='dark'] .lc[data-tone],
+:root[data-ui='ink'].dark:not([data-mode]) .lc[data-tone] { --t: color-mix(in oklab, var(--c0) 16%, #17181c); --c: color-mix(in oklab, var(--c0) 70%, #fff); }
+
+/* The row: straight cards gliding left in an endless loop (two copies, the track moves
+   half its width). Hover or focus stops it; a card lifts under the pointer. */
+:root[data-ui='ink'] .lc-row {
+  position: relative;
+  overflow: hidden;
+  padding-block: 28px 44px;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); /* ink-allow gradient: fades the moving row in and out at the edges */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); /* ink-allow gradient: fades the moving row in and out at the edges */
+}
+:root[data-ui='ink'] .lc-track {
+  display: flex;
+  gap: 20px;
+  inline-size: max-content;
+  animation: lc-marquee 70s linear infinite;
+  animation-play-state: paused;
+}
+:root[data-ui='ink'] .lc-row[data-play] .lc-track { animation-play-state: running; }
+:root[data-ui='ink'] .lc-row:hover .lc-track,
+:root[data-ui='ink'] .lc-row:focus-within .lc-track { animation-play-state: paused; }
+@keyframes lc-marquee { to { transform: translateX(calc(-50% - 10px)); } }
+:root[data-ui='ink'] .lc-slot { flex: none; animation: lc-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(100ms + var(--i) * 70ms); }
+:root[data-ui='ink'] .lc-row .lc { inline-size: 204px; block-size: 252px; }
+:root[data-ui='ink'] .lc-row .lc:hover,
+:root[data-ui='ink'] .lc-row .lc:focus-visible {
+  transform: translateY(-10px);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 30px 60px -16px rgb(0 0 0 / 0.3);
+}
+@keyframes lc-in { from { opacity: 0; transform: translateY(40px); } }
+
+/* Every drawing pauses with its fan or frame (data-play on an ancestor). */
+:root[data-ui='ink'] .lc-art * { animation-play-state: paused; }
+:root[data-ui='ink'] [data-play] .lc-art * { animation-play-state: running; }
+
+/* 1. Binary search */
+:root[data-ui='ink'] .a-search { position: relative; display: grid; grid-template-columns: repeat(8, 17px); gap: 2px; }
+:root[data-ui='ink'] .a-search-c { display: grid; place-items: center; block-size: 24px; border-radius: 5px; background-color: var(--lp-card, #fff); font-size: 10px; font-weight: 600; color: var(--lp-ink, #111); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .a-search-c[data-d='1'] { animation: s-dim1 6s infinite; }
+:root[data-ui='ink'] .a-search-c[data-d='2'] { animation: s-dim2 6s infinite; }
+:root[data-ui='ink'] .a-search-mid { position: absolute; inset-block: -3px; inline-size: 19px; margin-inline-start: -1px; border-radius: 6px; box-shadow: 0 0 0 2px var(--c); animation: s-mid 6s infinite; }
+@keyframes s-mid {
+  0%, 30% { left: calc(3 * 19px); box-shadow: 0 0 0 2px var(--c); }
+  36%, 60% { left: calc(5 * 19px); box-shadow: 0 0 0 2px var(--c); }
+  66%, 92% { left: calc(6 * 19px); box-shadow: 0 0 0 2px #0c8a5f, 0 0 0 5px rgb(12 138 95 / 0.25); }
+  100% { left: calc(3 * 19px); }
+}
+@keyframes s-dim1 { 0%, 30% { opacity: 1; } 36%, 92% { opacity: 0.25; } 100% { opacity: 1; } }
+@keyframes s-dim2 { 0%, 60% { opacity: 1; } 66%, 92% { opacity: 0.25; } 100% { opacity: 1; } }
+
+/* 2. Stack */
+:root[data-ui='ink'] .a-stack { position: relative; inline-size: 64px; block-size: 96px; }
+:root[data-ui='ink'] .a-stack-well { position: absolute; inset: 14px 0 0; border: 2.5px solid var(--c); border-block-start: 0; border-radius: 0 0 10px 10px; opacity: 0.5; }
+:root[data-ui='ink'] .a-stack-b { position: absolute; inset-inline: 6px; block-size: 22px; display: grid; place-items: center; border-radius: 6px; background-color: var(--c); color: #fff; font-size: 12px; font-weight: 700; }
+:root[data-ui='ink'] .a-stack-b[data-i='0'] { bottom: 4px; animation: st-0 6s infinite; }
+:root[data-ui='ink'] .a-stack-b[data-i='1'] { bottom: 28px; animation: st-1 6s infinite; }
+:root[data-ui='ink'] .a-stack-b[data-i='2'] { bottom: 52px; animation: st-2 6s infinite; }
+:root[data-ui='ink'] .a-stack-out { position: absolute; inset-inline-start: 50%; top: -6px; transform: translateX(-50%); white-space: nowrap; padding: 1px 7px; border-radius: 99px; background-color: var(--lp-card, #fff); color: var(--c); font-size: 10px; font-weight: 700; animation: st-out 6s infinite; } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+@keyframes st-0 { 0% { transform: translateY(-80px); opacity: 0; } 10%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes st-1 { 0%, 18% { transform: translateY(-60px); opacity: 0; } 28%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes st-2 { 0%, 36% { transform: translateY(-40px); opacity: 0; } 46%, 60% { transform: none; opacity: 1; } 72%, 100% { transform: translateY(-46px); opacity: 0; } }
+@keyframes st-out { 0%, 64% { opacity: 0; } 72%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 3. BFS */
+:root[data-ui='ink'] .a-bfs { inline-size: 128px; block-size: auto; overflow: visible; }
+:root[data-ui='ink'] .a-bfs-e { stroke: color-mix(in oklab, var(--c) 35%, transparent); stroke-width: 2; animation: bfs-e 6s infinite; animation-delay: calc(var(--l) * 0.9s - 0.9s); }
+:root[data-ui='ink'] .a-bfs-n circle { fill: var(--lp-card, #fff); stroke: var(--c); stroke-width: 2; animation: bfs-n 6s infinite; animation-delay: calc(var(--l) * 0.9s); }
+:root[data-ui='ink'] .a-bfs-n text { font-size: 8px; font-weight: 700; fill: var(--lp-ink, #111); animation: bfs-t 6s infinite; animation-delay: calc(var(--l) * 0.9s); }
+@keyframes bfs-n { 0%, 4% { fill: var(--lp-card, #fff); } 10%, 70% { fill: var(--c); } 80%, 100% { fill: var(--lp-card, #fff); } }
+@keyframes bfs-t { 0%, 4% { fill: var(--lp-ink, #111); } 10%, 70% { fill: #fff; } 80%, 100% { fill: var(--lp-ink, #111); } }
+@keyframes bfs-e { 0%, 4% { stroke: color-mix(in oklab, var(--c) 35%, transparent); } 10%, 70% { stroke: var(--c); } 80%, 100% { stroke: color-mix(in oklab, var(--c) 35%, transparent); } }
+
+/* 4. Bubble sort: bar 2 (the tallest) bubbles to the end, the others step left. */
+:root[data-ui='ink'] .a-sort { position: relative; inline-size: 120px; block-size: 84px; }
+:root[data-ui='ink'] .a-sort-b { position: absolute; bottom: 0; inline-size: 16px; block-size: var(--h); left: calc(var(--k) * 20px + 2px); border-radius: 5px 5px 3px 3px; background-color: color-mix(in oklab, var(--c) 45%, var(--lp-card, #fff)); }
+:root[data-ui='ink'] .a-sort-b[data-k='2'] { background-color: var(--c); animation: so-big 6s infinite; }
+:root[data-ui='ink'] .a-sort-b[data-k='3'] { animation: so-3 6s infinite; }
+:root[data-ui='ink'] .a-sort-b[data-k='4'] { animation: so-4 6s infinite; }
+:root[data-ui='ink'] .a-sort-b[data-k='5'] { animation: so-5 6s infinite; }
+@keyframes so-big { 0%, 15% { left: 42px; } 25%, 40% { left: 62px; } 50%, 65% { left: 82px; } 75%, 92% { left: 102px; } 100% { left: 42px; } }
+@keyframes so-3 { 0%, 15% { left: 62px; } 25%, 92% { left: 42px; } 100% { left: 62px; } }
+@keyframes so-4 { 0%, 40% { left: 82px; } 50%, 92% { left: 62px; } 100% { left: 82px; } }
+@keyframes so-5 { 0%, 65% { left: 102px; } 75%, 92% { left: 82px; } 100% { left: 102px; } }
+
+/* 5. AND gate: A is 1 for the first half, B for the middle half, Y only where both are. */
+:root[data-ui='ink'] .a-gate { inline-size: 132px; block-size: auto; }
+:root[data-ui='ink'] .a-gate-w { stroke: color-mix(in oklab, var(--c) 30%, var(--lp-card, #fff)); stroke-width: 4; stroke-linecap: round; }
+:root[data-ui='ink'] .a-gate-body { fill: var(--lp-card, #fff); stroke: var(--c); stroke-width: 2.5; }
+:root[data-ui='ink'] .a-gate-a { animation: g-a 4s infinite steps(1); }
+:root[data-ui='ink'] .a-gate-b { animation: g-b 4s infinite steps(1); }
+:root[data-ui='ink'] .a-gate-y { animation: g-y 4s infinite steps(1); }
+:root[data-ui='ink'] .a-gate-t { font-size: 9px; font-weight: 700; fill: var(--c); }
+:root[data-ui='ink'] .a-gate-l { font-size: 9px; font-weight: 700; fill: var(--c); text-anchor: middle; }
+@keyframes g-a { 0% { stroke: var(--c); } 50% { stroke: color-mix(in oklab, var(--c) 30%, var(--lp-card, #fff)); } }
+@keyframes g-b { 0% { stroke: color-mix(in oklab, var(--c) 30%, var(--lp-card, #fff)); } 25% { stroke: var(--c); } 75% { stroke: color-mix(in oklab, var(--c) 30%, var(--lp-card, #fff)); } }
+@keyframes g-y { 0% { stroke: color-mix(in oklab, var(--c) 30%, var(--lp-card, #fff)); } 25% { stroke: var(--c); } 50% { stroke: color-mix(in oklab, var(--c) 30%, var(--lp-card, #fff)); } }
+
+/* 6. Round robin */
+:root[data-ui='ink'] .a-rr { display: grid; gap: 4px; inline-size: 140px; }
+:root[data-ui='ink'] .a-rr-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+:root[data-ui='ink'] .a-rr-s { display: grid; place-items: center; block-size: 28px; border-radius: 5px; color: #fff; font-size: 10px; font-weight: 700; transform-origin: left; animation: rr 5s infinite; animation-delay: calc(var(--k) * 0.55s); }
+:root[data-ui='ink'] .a-rr-s[data-p='P1'] { background-color: #2f6fe0; }
+:root[data-ui='ink'] .a-rr-s[data-p='P2'] { background-color: #a65400; }
+:root[data-ui='ink'] .a-rr-s[data-p='P3'] { background-color: #0a7a54; }
+:root[data-ui='ink'] .a-rr-axis { display: flex; justify-content: space-between; font-size: 8px; color: color-mix(in oklab, var(--lp-ink, #111) 72%, transparent); font-variant-numeric: tabular-nums; }
+@keyframes rr { 0% { transform: scaleX(0); opacity: 0; } 10%, 78% { transform: none; opacity: 1; } 92%, 100% { transform: none; opacity: 0; } }
+
+/* 7. GATE question */
+:root[data-ui='ink'] .a-q { display: grid; gap: 5px; inline-size: 140px; }
+:root[data-ui='ink'] .a-q-o { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 7px; background-color: var(--lp-card, #fff); font-size: 9.5px; font-weight: 600; color: var(--lp-ink, #111); }
+:root[data-ui='ink'] .a-q-dot { flex: none; inline-size: 9px; block-size: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--lp-ink, #111) 35%, transparent); } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+:root[data-ui='ink'] .a-q-o[data-ok] { animation: q-ok 5s infinite; animation-delay: calc(var(--k) * 0.35s); }
+:root[data-ui='ink'] .a-q-o[data-ok] .a-q-dot { animation: q-dot 5s infinite; animation-delay: calc(var(--k) * 0.35s); }
+@keyframes q-ok { 0%, 30% { box-shadow: none; } 38%, 88% { box-shadow: inset 0 0 0 1.5px #0c8a5f; background-color: color-mix(in oklab, #0c8a5f 12%, var(--lp-card, #fff)); } 100% { box-shadow: none; } }
+@keyframes q-dot { 0%, 30% { background-color: transparent; } 38%, 88% { background-color: #0c8a5f; box-shadow: none; } 100% { background-color: transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .lc-slot,
+  :root[data-ui='ink'] .lc-track { animation: none !important; }
+  :root[data-ui='ink'] .lc-row { overflow-x: auto; scrollbar-width: none; }
+  :root[data-ui='ink'] .lc-slot[data-copy] { display: none; }
+  :root[data-ui='ink'] .lc { transition: none; }
+  /* The small lessons inside the cards keep playing: they move a few pixels inside their own box. */
+}

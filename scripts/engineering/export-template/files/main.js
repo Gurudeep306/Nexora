@@ -1,5 +1,5 @@
 // Runs this project with Node: the pages in public/ and the server in server.js.
-// Exported from Nexora Engineering. `npm start`, then open http://localhost:3000
+// Exported from How Software Works (NexoraGuru). `npm start`, then open http://localhost:3000
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'

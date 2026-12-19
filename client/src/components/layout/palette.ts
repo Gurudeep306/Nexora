@@ -24,4 +24,18 @@ export function paletteMounted() {
 export function queuePalette() {
   if (!mounted) queued = true
 }
+
+let queuedQuery: string | null = null
+/** Open the palette already searching (?k=<query>, 02-shell.md §21.6), even before it has loaded. */
+export function openPaletteWithQuery(q: string) {
+  queuedQuery = q
+  if (!mounted) queued = true
+  window.dispatchEvent(new CustomEvent('nexora:palette', { detail: { q } }))
+}
+/** The query waiting for the palette, read once when it mounts. */
+export function takePaletteQuery(): string | null {
+  const q = queuedQuery
+  queuedQuery = null
+  return q
+}
 export const paletteIsMounted = () => mounted

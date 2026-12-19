@@ -180,7 +180,6 @@ export function DryRunPanel({ code, language, cases, initialCase = 0, onJumpToLi
     <div className="p-3">
       <FramePlayer
         id="dryrun"
-        kicker="Dry run"
         title={`Your code on ${current.label}`}
         blurb={blurb}
         frames={frames}

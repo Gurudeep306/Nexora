@@ -125,6 +125,10 @@ const SETTINGS_DEFAULT = {
   review: "after_end", // after_finish | after_end: when answers and solutions show
   penaltyMins: 20, // per wrong coding try before Accepted
   negativeMarking: true, // GATE rule for past-paper MCQs
+  freezeMins: 0, // fixed-time contests: the scoreboard freezes for the last N minutes (0 = never)
+  scoring: "points", // points: marks, then penalty | icpc: problems solved, then penalty
+  lateJoin: true, // fixed-time contests: people may join after the start
+  joinScope: "code", // code: anyone with the code | friends: only the host's friends
 };
 
 function normalizeSettings(input = {}, prev = SETTINGS_DEFAULT) {
@@ -137,6 +141,10 @@ function normalizeSettings(input = {}, prev = SETTINGS_DEFAULT) {
   if (["after_finish", "after_end"].includes(i.review)) s.review = i.review;
   if ("penaltyMins" in i) s.penaltyMins = clamp(Math.round(num(i.penaltyMins, 20)), 0, 120);
   if ("negativeMarking" in i) s.negativeMarking = !!i.negativeMarking;
+  if ("freezeMins" in i) s.freezeMins = clamp(Math.round(num(i.freezeMins, 0)), 0, 600);
+  if (["points", "icpc"].includes(i.scoring)) s.scoring = i.scoring;
+  if ("lateJoin" in i) s.lateJoin = !!i.lateJoin;
+  if (["code", "friends"].includes(i.joinScope)) s.joinScope = i.joinScope;
   return s;
 }
 
@@ -170,6 +178,18 @@ function personWindow(c, entry, now = Date.now()) {
   const to = Math.min(closesAt(c), entry?.finished_at || Infinity);
   if (now < from) return { from, to, state: "not_started" };
   return { from, to, state: now < to ? "running" : "finished" };
+}
+
+/**
+ * When the scoreboard froze, or null. Only fixed-time contests freeze (in a
+ * window contest everyone's clock differs), only while live: at the end
+ * every result shows (DOMjudge's freeze, without a separate release step).
+ */
+function freezeAt(c, now = Date.now()) {
+  const s = c.settings || SETTINGS_DEFAULT;
+  if (s.mode !== "fixed" || !(s.freezeMins > 0) || phase(c, now) !== "live") return null;
+  const at = Math.max(startMs(c), closesAt(c) - s.freezeMins * 60000);
+  return now >= at ? at : null;
 }
 
 /** May this person see answers and solutions now? */
@@ -297,13 +317,19 @@ function codingResult(runs, from) {
 /**
  * The standings: marks (coding marks for each solve + paper marks), then the
  * smaller penalty (minutes to each solve + penaltyMins per wrong try before it).
+ *
+ * Coding cells carry DOMjudge's states: `first` on the earliest solve of a
+ * problem, and while the board is frozen (`freezeAt`) every run at or after
+ * it is hidden from the result and counted in `pending`, for everyone but
+ * `self` (people always see their own results).
  */
-function standings(contest, items, entries, runs, responses) {
+function standings(contest, items, entries, runs, responses, { freezeAt: frozen = null, self = null } = {}) {
   const pen = (contest.settings || SETTINGS_DEFAULT).penaltyMins;
   const byUser = new Map(entries.map((e) => [e.username, { entry: e, runs: new Map(), resp: new Map() }]));
   for (const r of runs) byUser.get(r.username)?.runs.set(r.item_idx, [...(byUser.get(r.username).runs.get(r.item_idx) || []), r]);
   for (const r of responses) byUser.get(r.username)?.resp.set(r.item_idx, r);
   const rows = [];
+  const solvedAt = []; // [item idx, time, cell] of every shown solve, for the first-solve mark
   for (const [username, u] of byUser) {
     const w = personWindow(contest, u.entry);
     const cells = [];
@@ -315,13 +341,18 @@ function standings(contest, items, entries, runs, responses) {
     let skipped = 0;
     for (const it of items) {
       if (CODING.has(it.kind)) {
-        const res = codingResult((u.runs.get(it.idx) || []).sort((a, b) => a.at - b.at), w.from ?? startMs(contest));
+        const mine = (u.runs.get(it.idx) || []).sort((a, b) => a.at - b.at);
+        const shown = frozen != null && username !== self ? mine.filter((r) => r.at < frozen) : mine;
+        const res = codingResult(shown, w.from ?? startMs(contest));
+        const pending = mine.length - shown.length;
         if (res.solved) {
           marks += it.marks;
           penalty += res.minutes + pen * res.wrong;
           solved++;
         }
-        cells.push({ idx: it.idx, kind: it.kind, marks: res.solved ? it.marks : 0, solved: res.solved, tries: res.tries, minutes: res.minutes });
+        cells.push({ idx: it.idx, kind: it.kind, marks: res.solved ? it.marks : 0, solved: res.solved, tries: res.tries, minutes: res.minutes, ...(pending ? { pending } : {}) });
+        // By time since the person began, so a window contest compares fairly.
+        if (res.solved) solvedAt.push([it.idx, res.at - (w.from ?? startMs(contest)), cells[cells.length - 1]]);
       } else {
         const r = u.resp.get(it.idx);
         const m = r ? Number(r.marks) : 0;
@@ -349,10 +380,18 @@ function standings(contest, items, entries, runs, responses) {
       state: w.state,
     });
   }
-  rows.sort((a, b) => b.marks - a.marks || a.penalty - b.penalty || a.timeUsedMs - b.timeUsedMs || a.username.localeCompare(b.username));
+  // The first solve of each problem (ties share it).
+  const firstAt = new Map();
+  for (const [idx, at] of solvedAt) if (!firstAt.has(idx) || at < firstAt.get(idx)) firstAt.set(idx, at);
+  for (const [idx, at, cell] of solvedAt) if (at === firstAt.get(idx)) cell.first = true;
+  // Points: marks first. ICPC: problems solved (coding solved plus questions
+  // answered right) first, then penalty, then marks.
+  const icpc = (contest.settings || SETTINGS_DEFAULT).scoring === "icpc";
+  const score = (r) => (icpc ? r.solved + r.correct : r.marks);
+  rows.sort((a, b) => score(b) - score(a) || a.penalty - b.penalty || (icpc ? b.marks - a.marks : 0) || a.timeUsedMs - b.timeUsedMs || a.username.localeCompare(b.username));
   let rank = 0;
   rows.forEach((r, i) => {
-    if (i === 0 || r.marks !== rows[i - 1].marks || r.penalty !== rows[i - 1].penalty) rank = i + 1;
+    if (i === 0 || score(r) !== score(rows[i - 1]) || r.penalty !== rows[i - 1].penalty || (icpc && r.marks !== rows[i - 1].marks)) rank = i + 1;
     r.rank = rank;
   });
   return rows;
@@ -566,6 +605,7 @@ module.exports = {
   SETTINGS_DEFAULT,
   init,
   normalizeSettings,
+  freezeAt,
   phase,
   personWindow,
   closesAt,

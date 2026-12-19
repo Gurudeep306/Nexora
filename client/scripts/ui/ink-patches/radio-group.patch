@@ -1,0 +1,44 @@
+diff --git a/client/src/components/sc/radio-group.tsx b/client/src/components/sc/radio-group.tsx
+index ab9689d..0905f26 100644
+--- a/client/src/components/sc/radio-group.tsx
++++ b/client/src/components/sc/radio-group.tsx
+@@ -1,4 +1,5 @@
+ // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
++import type * as React from "react"
+ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
+ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
+ import { cn } from "@/lib/utils"
+@@ -33,4 +34,32 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
+   )
+ }
+ 
+-export { RadioGroup, RadioGroupItem }
++/**
++ * A choice row (01 §11.7): label and description, the whole row is the target,
++ * the chosen row is filled with --selection. Use inside a RadioGroup.
++ */
++function RadioChoice({
++  value,
++  label,
++  description,
++  disabled,
++  className,
++}: {
++  value: string
++  label: React.ReactNode
++  description?: React.ReactNode
++  disabled?: boolean
++  className?: string
++}) {
++  return (
++    <label data-slot="radio-choice" data-disabled={disabled || undefined} className={cn("flex items-start gap-2", className)}>
++      <RadioGroupItem value={value} disabled={disabled} />
++      <span data-slot="radio-choice-text" className="flex flex-col">
++        <span data-slot="radio-choice-label">{label}</span>
++        {description && <span data-slot="radio-choice-description">{description}</span>}
++      </span>
++    </label>
++  )
++}
++
++export { RadioGroup, RadioGroupItem, RadioChoice }

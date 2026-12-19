@@ -87,7 +87,7 @@ export function PostSkeleton() {
   )
 }
 
-export function PostList({ list, empty, pinnedIds }: { list: PostListState; empty: ReactNode; pinnedIds?: Set<number> }) {
+export function PostList({ list, empty, pinnedIds, explore }: { list: PostListState; empty: ReactNode; pinnedIds?: Set<number>; explore?: boolean }) {
   const sentinel = useRef<HTMLDivElement>(null)
   const { loadMore, next } = list
 
@@ -124,6 +124,7 @@ export function PostList({ list, empty, pinnedIds }: { list: PostListState; empt
               onRemove={list.remove}
               onCreated={list.prepend}
               onHideAuthor={list.hideAuthor}
+              explore={explore}
             />
           </motion.div>
         ))}

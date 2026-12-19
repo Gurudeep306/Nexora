@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { setOpenConversation } from './focus'
-import { ArrowDown, ArrowLeft, Info, Loader2, Phone, Pin, Video } from 'lucide-react'
+import { DetailsPanel } from './DetailsPanel'
+import { ArrowDown, ArrowLeft, Info, Loader2, Phone, Pin, Search, Video } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import type { Socket } from 'socket.io-client'
 import { Avatar, Button, useToast } from '@/components/ui'
@@ -9,6 +10,8 @@ import { cn } from '@/lib/utils'
 import { liveApi } from '@/live/api'
 import { Composer, type ComposerHandle } from './Composer'
 import { MessageItem, type MessageActions } from './MessageItem'
+import { ChatFind } from './ChatFind'
+import { isFindKey, stepFind } from './chatFind'
 import { ForwardDialog, ImageViewer, InfoDialog, PinsDialog, PollDialog, ReportDialog, ShareDialog } from './dialogs'
 import { dayLabel, nameOf, otherOf, titleOf, type Attachment, type Conversation, type Member, type Message, type People, type ShareType } from './types'
 
@@ -27,6 +30,8 @@ export function Thread({
   onBack,
   onChanged,
   onLeft,
+  ink = false,
+  onJump,
 }: {
   convId: number
   me: string
@@ -37,6 +42,10 @@ export function Thread({
   onBack: () => void
   onChanged: () => void
   onLeft: () => void
+  /** Nexora Ink: details as a side panel (DetailsPanel) instead of a dialog. */
+  ink?: boolean
+  /** Open this chat at one message (from the details panel's shared items). */
+  onJump?: (messageId: number) => void
 }) {
   const toast = useToast()
   // While this conversation is on screen, its messages need no pop-up alert.
@@ -62,6 +71,57 @@ export function Thread({
   const [atBottom, setAtBottom] = useState(true)
   const [dragging, setDragging] = useState(false)
   const [dialog, setDialog] = useState<null | 'info' | 'pins' | 'share' | 'poll'>(null)
+  // Ctrl+I (⌘I) shows or hides the details panel (Ink, 05 §8.6).
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'i') {
+        e.preventDefault()
+        setDialog((d) => (d === 'info' ? null : 'info'))
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink])
+  // Search inside this chat (Ink, ⌘F, 05 §8.5): hits newest first; `at` is the one on screen.
+  const [find, setFind] = useState<{ q: string; hits: number[]; at: number; busy: boolean; error: string | null } | null>(null)
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if (!isFindKey(e)) return
+      e.preventDefault()
+      // Pressed again while open: back to the field (the bar focuses itself when it opens).
+      setFind((f) => f ?? { q: '', hits: [], at: -1, busy: false, error: null })
+      document.querySelector<HTMLInputElement>('.chat-find input')?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink])
+  // A different chat closes the search.
+  useEffect(() => setFind(null), [convId])
+  // The latest jump (the actions are rebuilt every render; the search's answer arrives later).
+  const jumpRef = useRef<(id: number) => void>(() => {})
+  const findQ = find?.q ?? null
+  useEffect(() => {
+    const text = findQ?.trim() ?? ''
+    if (text.length < 2) return
+    let live = true
+    const t = setTimeout(() => {
+      api
+        .get<{ results: { id: number }[] }>(`/api/chat/search?q=${encodeURIComponent(text)}&c=${convId}`)
+        .then((r) => {
+          if (!live) return
+          const hits = r.results.map((x) => x.id)
+          setFind((f) => f && { ...f, hits, at: hits.length ? 0 : -1, busy: false })
+          if (hits.length) jumpRef.current(hits[0])
+        })
+        .catch((e) => live && setFind((f) => f && { ...f, hits: [], at: -1, busy: false, error: e instanceof ApiError ? e.message : "Couldn't search this chat" }))
+    }, 250)
+    return () => {
+      live = false
+      clearTimeout(t)
+    }
+  }, [findQ, convId])
   const [forwarding, setForwarding] = useState<Message | null>(null)
   const [reporting, setReporting] = useState<Message | null>(null)
   const [image, setImage] = useState<{ url: string; alt: string } | null>(null)
@@ -384,6 +444,23 @@ export function Thread({
     },
     image: (url, alt) => setImage({ url, alt }),
   }
+  useLayoutEffect(() => {
+    jumpRef.current = actions.jump
+  })
+  const findQuery = (q: string) => {
+    const short = q.trim().length < 2
+    setFind((f) => f && { ...f, q, busy: !short, error: null, ...(short ? { hits: [], at: -1 } : {}) })
+  }
+  const findStep = (dir: 1 | -1) => {
+    if (!find) return
+    const at = stepFind(find.at, find.hits.length, dir)
+    setFind({ ...find, at })
+    if (at >= 0) actions.jump(find.hits[at])
+  }
+  const closeFind = () => {
+    setFind(null)
+    scroller.current?.focus()
+  }
 
   if (loading && !conv) return <div className="chat-thread chat-center"><Loader2 className="size-5 animate-spin text-text-muted" aria-label="Loading" /></div>
   if (loadError || !conv) return <div className="chat-thread chat-center"><p className="text-[13px] text-text-secondary">{loadError ?? 'Not found'}</p></div>
@@ -425,9 +502,12 @@ export function Thread({
           : ''
   const inviter = conv.request ? (messages.find((m) => m.username !== me)?.username ?? null) : null
 
+  const detailsOpen = ink && dialog === 'info'
   return (
+    <>
     <section
       className={cn('chat-thread', dragging && 'is-dragging')}
+      data-details={detailsOpen || undefined}
       aria-label={`Conversation with ${titleOf(conv, me, allPeople)}`}
       onDragOver={(e) => {
         if ([...e.dataTransfer.types].includes('Files')) {
@@ -468,14 +548,22 @@ export function Thread({
               </button>
             </>
           )}
-          <button type="button" className="chat-act" aria-label="Pinned messages" onClick={() => setDialog('pins')}>
-            <Pin className="size-4" aria-hidden="true" />
-          </button>
-          <button type="button" className="chat-act" aria-label="Details" onClick={() => setDialog('info')}>
+          {!ink && (
+            <button type="button" className="chat-act" aria-label="Pinned messages" onClick={() => setDialog('pins')}>
+              <Pin className="size-4" aria-hidden="true" />
+            </button>
+          )}
+          {ink && (
+            <button type="button" className="chat-act" aria-label="Search in this chat" title="Search in this chat (Ctrl+F)" aria-expanded={!!find} onClick={() => (find ? closeFind() : setFind({ q: '', hits: [], at: -1, busy: false, error: null }))}>
+              <Search className="size-4" aria-hidden="true" />
+            </button>
+          )}
+          <button type="button" className="chat-act" aria-label="Details" aria-expanded={ink ? detailsOpen : undefined} title={ink ? 'Details (Ctrl+I)' : undefined} onClick={() => setDialog(detailsOpen ? null : 'info')}>
             <Info className="size-4" aria-hidden="true" />
           </button>
         </span>
       </header>
+      {ink && find && <ChatFind q={find.q} onQ={findQuery} index={find.at} count={find.hits.length} busy={find.busy} error={find.error} onStep={findStep} onClose={closeFind} />}
 
       <div ref={scroller} className="chat-scroll" onScroll={onScroll} role="log" aria-label="Messages" aria-live="polite" aria-relevant="additions" tabIndex={0}>
         {more.older && (
@@ -575,7 +663,7 @@ export function Thread({
         />
       )}
 
-      <InfoDialog key={`${dialog === 'info'}-${conv.title}-${conv.description}`} conv={conv} open={dialog === 'info'} onClose={() => setDialog(null)} me={me} people={allPeople} onChanged={() => void loadConv().then(onChanged).catch(() => onLeft())} onLeft={onLeft} />
+      {!ink && <InfoDialog key={`${dialog === 'info'}-${conv.title}-${conv.description}`} conv={conv} open={dialog === 'info'} onClose={() => setDialog(null)} me={me} people={allPeople} onChanged={() => void loadConv().then(onChanged).catch(() => onLeft())} onLeft={onLeft} />}
       <PinsDialog conv={conv} open={dialog === 'pins'} onClose={() => setDialog(null)} me={me} people={allPeople} actions={actions} />
       <ShareDialog open={dialog === 'share'} onClose={() => setDialog(null)} onPick={(share) => send({ body: '', attachment: null, share })} />
       <PollDialog
@@ -596,6 +684,20 @@ export function Thread({
       <ReportDialog message={reporting} onClose={() => setReporting(null)} />
       <ImageViewer image={image} onClose={() => setImage(null)} />
     </section>
+    {detailsOpen && (
+      <DetailsPanel
+        key={`${conv.id}-${conv.title}-${conv.description}`}
+        conv={conv}
+        me={me}
+        people={allPeople}
+        onClose={() => setDialog(null)}
+        onChanged={() => void loadConv().then(onChanged).catch(() => onLeft())}
+        onLeft={onLeft}
+        onJump={(id) => onJump?.(id)}
+        onPins={() => setDialog('pins')}
+      />
+    )}
+    </>
   )
 }
 

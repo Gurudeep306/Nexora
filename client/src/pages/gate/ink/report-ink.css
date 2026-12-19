@@ -1,0 +1,39 @@
+/* Report under Nexora Ink (04 §3.8). */
+:root[data-ui='ink'] .rpi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); max-inline-size: 960px; padding-block-end: var(--s9); }
+:root[data-ui='ink'] .rpi-toggle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .rpi-h { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rpi-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .rpi-head .rpi-h { margin: 0; }
+:root[data-ui='ink'] .rpi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rpi-link { color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); white-space: nowrap; }
+:root[data-ui='ink'] .rpi-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .rpi-rows { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .rpi-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 7rem 3.5rem 160px auto; align-items: center; gap: var(--s4);
+  min-block-size: 48px; box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair);
+}
+:root[data-ui='ink'] .rpi-row-2 { grid-template-columns: minmax(0, 1fr) auto auto; }
+:root[data-ui='ink'] .rpi-name { min-inline-size: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rpi-sub { color: var(--text-2); font-size: var(--t-sm); }
+:root[data-ui='ink'] .rpi-n { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-align: end; }
+:root[data-ui='ink'] .rpi-strip { display: block; overflow: visible; }
+:root[data-ui='ink'] .rpi-track { stroke: var(--hair); stroke-width: 1; }
+:root[data-ui='ink'] .rpi-median { stroke: var(--text-3); stroke-width: 1; }
+:root[data-ui='ink'] .rpi-you { fill: var(--text); }
+:root[data-ui='ink'] .rpi-you-warn { fill: var(--warn); }
+:root[data-ui='ink'] .rpi-bar { fill: color-mix(in oklab, var(--text-3) 60%, transparent); }
+:root[data-ui='ink'] .rpi-bar-now { fill: var(--link); }
+:root[data-ui='ink'] .rpi-num { text-align: end; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .rpi-acc-h { inline-size: 32%; }
+:root[data-ui='ink'] .rpi-acc { display: flex; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .rpi-acc-n { flex: none; inline-size: 4ch; text-align: end; }
+:root[data-ui='ink'] .rpi-acc-bar { flex: 1; min-inline-size: 32px; block-size: 4px; border-radius: 2px; background-color: var(--surface-2); overflow: hidden; }
+:root[data-ui='ink'] .rpi-acc-bar > span { display: block; block-size: 100%; background-color: var(--text-2); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .rpi-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s2); padding-block: var(--s3); }
+  :root[data-ui='ink'] .rpi-row > .rpi-answers { display: none; }
+  :root[data-ui='ink'] .rpi-row > .rpi-strip { grid-column: 1; inline-size: 100%; max-inline-size: 160px; }
+  :root[data-ui='ink'] .rpi-row-2 > .rpi-n { grid-column: 1; text-align: start; }
+  :root[data-ui='ink'] .rpi-wide, :root[data-ui='ink'] .rpi-acc-bar { display: none; }
+}
+:root[data-ui='ink'] .rpi [data-slot='table-cell']:first-child { white-space: normal; }

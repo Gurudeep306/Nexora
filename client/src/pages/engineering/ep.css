@@ -765,3 +765,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ── Nexora Ink: the live panel's text (hub/LivePanel.tsx picks these only under Ink). ── */
+:root[data-ui='ink'] .ep-i-note { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ep-i-hop-name { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ep-i-strong { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .ep-i-h3 { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ep-i-label { color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }

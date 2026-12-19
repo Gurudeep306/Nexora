@@ -1,0 +1,82 @@
+/*
+  Contest results under Nexora Ink (docs/redesign/04-practice-gate.md §2.5.4).
+  Tokens only; every selector starts with :root[data-ui='ink']. The cells
+  follow DOMjudge's five states by shape, monochrome; the only colour is
+  --err on a wrong try.
+*/
+:root[data-ui='ink'] .irs-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-inline-size: 0; }
+:root[data-ui='ink'] .irs-page > .ph { margin-block-end: 0; } /* the page grid's gap spaces it; the header's own margin doubled it */
+:root[data-ui='ink'] .irs-quiet { margin: 0; color: var(--text-3); font-size: var(--t-sm); }
+:root[data-ui='ink'] .irs-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
+:root[data-ui='ink'] .irs-switch { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text); font-size: var(--t-sm); }
+:root[data-ui='ink'] .irs-banner { margin: 0; padding: var(--s2) var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font-size: var(--t-sm); }
+
+:root[data-ui='ink'] .irs-scroll { overflow-x: auto; min-inline-size: 0; border-radius: var(--r-sm); }
+:root[data-ui='ink'] .irs-scroll:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .irs-table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--t-sm); color: var(--text); }
+:root[data-ui='ink'] .irs-caption { caption-side: bottom; padding-block-start: var(--s2); color: var(--text-3); font-size: var(--t-cap); text-align: start; }
+:root[data-ui='ink'] .irs-table th, :root[data-ui='ink'] .irs-table td { padding: var(--s1) var(--s2); border-block-end: var(--hair-w) solid var(--hair); text-align: start; vertical-align: middle; background-color: var(--bg); }
+:root[data-ui='ink'] .irs-table thead th { color: var(--text-2); font-weight: var(--w-label); white-space: nowrap; }
+:root[data-ui='ink'] .irs-rank { inline-size: 40px; color: var(--text-2); }
+:root[data-ui='ink'] .irs-num { text-align: end; white-space: nowrap; }
+:root[data-ui='ink'] .irs-table th.irs-num, :root[data-ui='ink'] .irs-table td.irs-num { text-align: end; }
+:root[data-ui='ink'] .irs-name { min-inline-size: 140px; font-weight: var(--w-regular); }
+:root[data-ui='ink'] .irs-name > span:first-child, :root[data-ui='ink'] .irs-name-btn { display: block; color: var(--text); }
+:root[data-ui='ink'] .irs-handle { display: block; color: var(--text-3); font-size: var(--t-cap); }
+:root[data-ui='ink'] .irs-name-btn { padding: 0; border: 0; background-color: transparent; font: inherit; text-align: start; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair); }
+:root[data-ui='ink'] .irs-name-btn:hover { text-decoration-color: currentColor; }
+:root[data-ui='ink'] .irs-name-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .irs-table tr[data-me] > * { background-color: var(--selection); }
+:root[data-ui='ink'] .irs-pinned tr > * { border-block-end: 2px solid var(--hair); }
+:root[data-ui='ink'] .irs-letter-h { inline-size: 56px; text-align: center; }
+:root[data-ui='ink'] .irs-table th.irs-letter-h { text-align: center; }
+:root[data-ui='ink'] .irs-cellwrap { padding: 2px; text-align: center; }
+
+/* The five cell states. */
+:root[data-ui='ink'] .irs-cell {
+  position: relative; display: inline-grid; place-items: center;
+  inline-size: 56px; block-size: 36px; border-radius: var(--r-xs);
+  font-variant-numeric: tabular-nums; font-size: var(--t-sm); white-space: nowrap;
+}
+:root[data-ui='ink'] .irs-cell[data-state='solved'] { background-color: color-mix(in oklab, var(--ok) 12%, var(--surface-1)); color: color-mix(in oklab, var(--ok) 75%, var(--text)); font-weight: var(--w-label); }
+/* First to solve: the solid colour, with the notch (shape still says it, not only colour). */
+:root[data-ui='ink'] .irs-cell[data-state='first'] { background-color: var(--ok); color: var(--bg); font-weight: var(--w-label); }
+:root[data-ui='ink'] .irs-cell[data-state='first'] { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+:root[data-ui='ink'] .irs-cell[data-state='wrong'] { color: var(--err); }
+:root[data-ui='ink'] .irs-cell[data-state='pending'] { background-color: var(--surface-2); color: var(--text); }
+:root[data-ui='ink'] .irs-cell[data-state='marks'] { color: var(--text); }
+:root[data-ui='ink'] .irs-cell[data-state='answered'] { color: var(--text-2); }
+
+/* The grid on narrow screens: rank and name stay while the cells scroll. */
+:root[data-ui='ink'] .irs-table[data-grid] .irs-rank { position: sticky; inset-inline-start: 0; z-index: 1; }
+:root[data-ui='ink'] .irs-table[data-grid] .irs-name { position: sticky; inset-inline-start: 40px; z-index: 1; }
+
+/* A person's breakdown */
+:root[data-ui='ink'] .irs-yours { display: grid; gap: var(--s3); max-inline-size: 720px; }
+:root[data-ui='ink'] .irs-break { display: grid; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .irs-break-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s2); padding: var(--s2) 0; border-block-end: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .irs-letter { color: var(--text-2); font-weight: var(--w-label); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .irs-break-main { display: grid; gap: 2px; min-inline-size: 0; }
+:root[data-ui='ink'] .irs-break-title { color: var(--text); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .irs-runs { display: flex; flex-wrap: wrap; gap: var(--s1); margin-block-start: var(--s1); }
+:root[data-ui='ink'] .irs-run { padding: 0 var(--s1); border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text-2); font-size: var(--t-cap); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .irs-run[data-ok] { color: var(--text); font-weight: var(--w-label); }
+
+/* The top three and per-problem stats (lane P-B; docs/redesign/polish/research/contests.md). */
+:root[data-ui='ink'] .irs-podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--s3); margin: 0 0 var(--s4); padding: 0; list-style: none; }
+:root[data-ui='ink'] .irs-podium-card { display: grid; gap: 2px; padding: var(--s4) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); min-inline-size: 0; }
+:root[data-ui='ink'] .irs-podium-card[data-place='1'] { box-shadow: var(--shadow-1), inset 0 3px 0 var(--warn); }
+:root[data-ui='ink'] .irs-podium-card[data-place='2'] { box-shadow: var(--shadow-1), inset 0 3px 0 var(--text-3); }
+:root[data-ui='ink'] .irs-podium-card[data-place='3'] { box-shadow: var(--shadow-1), inset 0 3px 0 color-mix(in oklab, var(--warn) 55%, var(--text-2)); }
+:root[data-ui='ink'] .irs-podium-place { color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .irs-podium-name { color: var(--text); font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); text-decoration: none; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .irs-podium-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .irs-podium-facts { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .irs-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s3); margin: 0 0 var(--s5); padding: 0; list-style: none; }
+:root[data-ui='ink'] .irs-stat { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); min-inline-size: 0; }
+:root[data-ui='ink'] .irs-stat-letter { flex: none; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--r-sm); background-color: var(--area-tint); color: var(--area-text); font: var(--w-title) var(--t-ui) / 1 var(--font-ui); }
+:root[data-ui='ink'] .irs-stat-text { display: grid; gap: 4px; flex: 1; min-inline-size: 0; }
+:root[data-ui='ink'] .irs-stat-n { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .irs-stat-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .irs-stat-bar { display: block; block-size: 4px; border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
+:root[data-ui='ink'] .irs-stat-bar > span { display: block; block-size: 100%; background-color: var(--area-solid); }

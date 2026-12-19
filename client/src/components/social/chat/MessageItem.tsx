@@ -313,7 +313,7 @@ export const MessageItem = memo(function MessageItem({
   }
   return (
     <li ref={rowRef} id={`msg-${m.id}`} onClick={pick} className={cn('chat-msg', mine && 'is-mine', grouped && 'is-grouped', highlight && 'is-highlight', picked && 'is-picked')}>
-      {!mine && conv.kind === 'group' && (grouped ? <span className="chat-avatar-gap" aria-hidden="true" /> : <Avatar size="sm" seed={m.username} avatar={people[m.username]?.avatar} src={people[m.username]?.avatar_url} name={nameOf(people, m.username)} className="chat-avatar" />)}
+      {!mine && (grouped ? <span className="chat-avatar-gap" aria-hidden="true" /> : <Avatar size="sm" seed={m.username} avatar={people[m.username]?.avatar} src={people[m.username]?.avatar_url} name={nameOf(people, m.username)} className="chat-avatar" />)}
       <div className="chat-col">
         {!mine && conv.kind === 'group' && !grouped && <p className="chat-author">{nameOf(people, m.username)}</p>}
         <div className={cn('chat-bubble', m.deleted && 'is-deleted', m.failed && 'is-failed')}>

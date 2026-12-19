@@ -27,14 +27,8 @@ export function BackButton({
 }) {
   const smart = useSmartBack()
   const name = label ?? (to || onClick ? 'Back' : smart.label)
-  const cls = cn(
-    'group/back inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border/70 text-text-secondary select-none',
-    'transition-[background-color,border-color,color] duration-150 ease-out outline-none motion-reduce:transition-none',
-    'hover:border-border hover:bg-bg-surface-2 hover:text-text-primary active:bg-bg-surface-3',
-    'focus-visible:ring-2 focus-visible:ring-accent-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-app)]',
-    size === 'sm' ? 'size-8' : 'size-9',
-    className,
-  )
+  // Under Nexora Ink: a quiet icon button with no edge (ink-kit.css, .ink-back).
+  const cls = cn('ink-back', size === 'sm' && 'ink-back-sm', className)
   const glyph = (
     <ArrowLeft
       aria-hidden="true"
