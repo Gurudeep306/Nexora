@@ -32,6 +32,7 @@ import { teacherReact } from '@/voice/teacher/store'
 import { resultFromVerdict } from '@/voice/teacher/reactions'
 import { agentTask, aiErrorText, plainAiText } from '@/lib/agent'
 import { useAgentContext, useAgentPageContext } from '@/context/AgentContext'
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import { sanitizeHtml } from '@/lib/sanitize'
 import type { ReplayEvent } from '@/components/submissions/replay'
 import {
@@ -641,6 +642,8 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
     if (runResult) return `Run: ${runResult.verdict}${runResult.verdict !== 'OK' ? `\n${lastError}` : ''}`.slice(0, 1500)
     return undefined
   }, [judgeResult, runResult, lastError])
+  // The trail names the problem, not its address ("Cx c sum n").
+  useCrumbs(problem?.title ? [{ label: problem.title }] : null)
   useAgentPageContext({
     problemId: id,
     title: problem?.title,
