@@ -168,7 +168,7 @@ export const avatarName = (id: AvatarId) => `${id.charAt(0).toUpperCase()}${id.s
 export const avatarSetUrl = (id: AvatarId) => `${import.meta.env.BASE_URL}avatars/${id}.svg`
 
 /** True for values that are an image location (an uploaded photo), not a set id. */
-export const isImageUrl = (v: string | null | undefined): v is string => !!v && /^(https?:|data:|\/)/.test(v)
+export const isImageUrl = (v: string | null | undefined): v is string => !!v && /^(https?:|data:|blob:|\/)/.test(v)
 
 /**
  * The picture to show for a person, the same everywhere on the site (owner, 2026-12-19: "make sure the
