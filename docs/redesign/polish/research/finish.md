@@ -65,3 +65,24 @@ The animation tests pass (56).
 Fixed: lists drawn as bare rows on the page now sit on a card like everything
 else (GATE Lessons, Past questions, Tests, AI courses, Languages), and the
 Inbox header gets its tile.
+
+## Round 4: GATE practice in the finish layer (2026-12-19)
+
+Measured on the practice page in light, dark and at 390 px, then fixed to the
+rules above (no new direction):
+
+- The subject and topic take their own line under the paper line, so a long
+  topic no longer breaks the line with a stray dot; on phones the timer and
+  icons take the row under it.
+- The timer sits with the bookmark as a small filled pill, not alone at the
+  end of the action row.
+- Check and Next question are pills that stand on an edge and sink when
+  pressed, like the main button everywhere else.
+- "How sure were you?" is three pill chips that say when the question comes
+  back ("Guessed · back in 1 day"); the note by Next says "Back for review in
+  3 days" in the interface face, not code type. "+1 mark" is singular.
+- Handwritten working's add button is a quiet outlined pill, so Check or Next
+  stays the one primary; the empty states of handwritten working and video
+  explanations are filled wells instead of dashed boxes.
+- The folded solution is a filled bar ("Solution · Read the reasoning").
+- Similar questions: no code type, "Set 1", "2 marks", two whole lines.

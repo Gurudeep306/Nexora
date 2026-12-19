@@ -54,23 +54,23 @@ export function SimilarStrip({ q, className }: { q: GateQuestion; className?: st
       </h3>
       <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1">
         {res.loading && !res.data
-          ? [0, 1, 2].map((i) => <div key={i} className="h-[92px] w-60 shrink-0 animate-pulse rounded-xl bg-bg-surface-2" />)
+          ? [0, 1, 2].map((i) => <div key={i} className="min-h-[92px] w-60 shrink-0 animate-pulse rounded-xl bg-bg-surface-2" />)
           : list.map((x, k) => (
               <Link
                 key={x.id}
                 to={`${GATE_ROUTES.practice}?ids=${ids}&i=${k + 1}`}
-                className="card card-interactive flex h-[92px] w-60 shrink-0 snap-start flex-col gap-1 !p-3"
+                className="card card-interactive flex min-h-[92px] w-60 shrink-0 snap-start flex-col gap-1.5 !p-3"
               >
                 <span className="flex items-center gap-1.5 text-[11.5px] text-text-muted">
-                  <span className="font-mono font-semibold text-text-primary">
+                  <span className="font-semibold text-text-primary tabular-nums">
                     {x.exam} {x.year}
-                    {x.set ? `·${x.set}` : ''}
+                    {x.set ? ` · Set ${x.set}` : ''}
                   </span>
                   <span>{TYPE_SHORT[x.type]}</span>
-                  {x.marks != null && <span>· {x.marks}m</span>}
+                  {x.marks != null && <span>· {x.marks} mark{x.marks === 1 ? '' : 's'}</span>}
                   <OutcomeDot outcome={progress[x.id]?.outcome} className="ml-auto" />
                 </span>
-                <span className="line-clamp-3 text-[12px] leading-snug text-text-secondary">{snippet(x.text, 140)}</span>
+                <span className="line-clamp-2 text-[12.5px] leading-snug text-text-secondary">{snippet(x.text, 140)}</span>
               </Link>
             ))}
       </div>

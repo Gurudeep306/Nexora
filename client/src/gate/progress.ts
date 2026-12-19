@@ -94,6 +94,20 @@ export function fmtInterval(days: number) {
   return `${Math.round(days / 30)}mo`
 }
 
+/** The same interval in words, for sentences: "1 day", "3 days", "2 weeks", "3 months". */
+export function fmtIntervalLong(days: number) {
+  const unit = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
+  if (days < 14) return unit(Math.max(1, Math.round(days)), 'day')
+  if (days < 60) return unit(Math.round(days / 7), 'week')
+  return unit(Math.round(days / 30), 'month')
+}
+
+/** A signed mark count with its word: "+1 mark", "+2 marks", "−0.33 marks", "0 marks". */
+export function marksText(signed: string) {
+  const n = Math.abs(Number(signed.replace('−', '-')))
+  return `${signed} mark${n === 1 ? '' : 's'}`
+}
+
 /* ── State ── */
 let user: string | null = null
 let state: Store = {}
