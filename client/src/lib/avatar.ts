@@ -169,3 +169,17 @@ export const avatarSetUrl = (id: AvatarId) => `${import.meta.env.BASE_URL}avatar
 
 /** True for values that are an image location (an uploaded photo), not a set id. */
 export const isImageUrl = (v: string | null | undefined): v is string => !!v && /^(https?:|data:|\/)/.test(v)
+
+/**
+ * The picture to show for a person, the same everywhere on the site (owner, 2026-12-19: "make sure the
+ * profile info is present across the website"): their uploaded photo, else the set picture they chose,
+ * else null (the caller draws their initials).
+ */
+export function personPicture(u: { avatar_url?: unknown; avatar?: unknown } | null | undefined): string | null {
+  const url = typeof u?.avatar_url === 'string' ? u.avatar_url : null
+  if (isImageUrl(url)) return url
+  const avatar = typeof u?.avatar === 'string' ? u.avatar : null
+  if (isImageUrl(avatar)) return avatar
+  const m = /^set:([a-z]+)$/.exec(avatar ?? '')
+  return m && isAvatarId(m[1]) ? avatarSetUrl(m[1]) : null
+}

@@ -5,6 +5,7 @@
   disturb, Admin for staff, and Sign out last. A Base UI Drawer from the
   bottom (D35), opened by the avatar in the top bar or ?sheet=you.
 */
+import { personPicture } from '@/lib/avatar'
 import type { RefObject } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/sc/drawer'
@@ -55,7 +56,7 @@ export function YouSheet({ open, onOpenChange, returnFocus }: { open: boolean; o
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="you-sheet" finalFocus={returnFocus}>
         <div className="you-head">
-          <PersonAvatar name={name} src={typeof user.avatar_url === 'string' ? user.avatar_url : null} id={user.id ?? user.username} size="lg" decorative />
+          <PersonAvatar name={name} src={personPicture(user)} id={user.id ?? user.username} size="lg" decorative />
           <div className="you-head-text">
             <DrawerTitle className="you-name">{name}</DrawerTitle>
             {account.showLevel && <span className="you-level">Level {level} · {tierFor(level).name}</span>}

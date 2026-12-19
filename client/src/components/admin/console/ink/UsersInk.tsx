@@ -9,6 +9,7 @@
   sheet uses, so every guard and audit entry still applies. j/k move,
   Enter opens the member, e exports.
 */
+import { personPicture } from '@/lib/avatar'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Check, ChevronDown, ChevronUp, Ellipsis, ListFilter, X } from '@/components/icon/lucide'
@@ -323,7 +324,7 @@ export function UsersInk({ onOpenUser, revision, me, onChanged }: { onOpenUser: 
                     </td>
                     <td className="usr-c-member">
                       <span className="usr-member">
-                        <PersonAvatar name={name} src={u.avatar_url} id={u.username} size="sm" decorative />
+                        <PersonAvatar name={name} src={personPicture(u)} id={u.username} size="sm" decorative />
                         <span className="usr-member-text">
                           <button type="button" className="usr-name" onClick={(e) => (e.stopPropagation(), onOpenUser(u.username))}>
                             {name}

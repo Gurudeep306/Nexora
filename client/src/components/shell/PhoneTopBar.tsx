@@ -6,6 +6,7 @@
   while a block runs (minutes only), and the avatar that opens the You sheet.
   Every target is 44×44.
 */
+import { personPicture } from '@/lib/avatar'
 import type { RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
@@ -63,7 +64,7 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
         {user && (
           // Named by its hidden text, not aria-label: the monogram's initials are a picture of the person, not a label (WCAG 2.5.3).
           <button ref={youRef} type="button" className="tb-icon tb-touch" onClick={onOpenYou} aria-haspopup="dialog">
-            <PersonAvatar name={name} src={typeof user.avatar_url === 'string' ? user.avatar_url : null} id={user.id ?? user.username} size="sm" decorative />
+            <PersonAvatar name={name} src={personPicture(user)} id={user.id ?? user.username} size="sm" decorative />
             <span className="sr-only">You: account and more</span>
           </button>
         )}

@@ -15,6 +15,7 @@
   Same API as the older thread: /api/social/posts/:id/comments (?sort=top|new),
   /api/social/comments/:id (PATCH, DELETE, like).
 */
+import { personPicture } from '@/lib/avatar'
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Ellipsis, Heart } from '@/components/icon/lucide'
@@ -242,7 +243,7 @@ function Reply({ c, small, flash, me, onReply, onChange, onDelete }: { c: Commen
   return (
     <article id={`reply-${c.id}`} className="pti-reply" data-small={small ? '' : undefined} data-flash={flash ? '' : undefined} aria-label={`Reply from ${name}`}>
       <Link to={profilePath(c.author.username)} className="pti-avatar" tabIndex={-1} aria-hidden="true">
-        <PersonAvatar name={name} src={c.author.avatar_url} id={c.author.username} size={small ? 'xs' : 'sm'} decorative />
+        <PersonAvatar name={name} src={personPicture(c.author)} id={c.author.username} size={small ? 'xs' : 'sm'} decorative />
       </Link>
       <div className="pti-main">
         <p className="pti-line">
@@ -363,7 +364,7 @@ const ReplyBox = forwardRef<HTMLTextAreaElement, { label: string; initial: strin
         </p>
       )}
       <div className="pti-box-row">
-        {user && <PersonAvatar name={String(user.display_name || user.username)} src={typeof user.avatar_url === 'string' ? user.avatar_url : null} id={user.username} size="sm" decorative />}
+        {user && <PersonAvatar name={String(user.display_name || user.username)} src={personPicture(user)} id={user.username} size="sm" decorative />}
         <textarea
           ref={ref}
           aria-label={label}

@@ -5,6 +5,7 @@
   (GET /api/social/suggestions); hidden when there is no one to suggest.
   Shown where a Community section would otherwise be one grey line.
 */
+import { personPicture } from '@/lib/avatar'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PersonAvatar } from '@/components/sc/avatar'
@@ -37,7 +38,7 @@ export function SuggestedPeople({ title = 'People you may know', limit = 6 }: { 
           const name = u.display_name || u.username
           return (
             <li key={u.username} className="ppl-suggest-card">
-              <PersonAvatar name={name} src={u.avatar_url || null} id={u.username} size="lg" decorative />
+              <PersonAvatar name={name} src={personPicture(u)} id={u.username} size="lg" decorative />
               <Link to={`/u/${encodeURIComponent(u.username)}`} className="ppl-suggest-name">
                 {name}
               </Link>

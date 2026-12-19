@@ -1,3 +1,4 @@
+import { personPicture } from '@/lib/avatar'
 /** Shared API shapes for the social domain (bound to /api/friends, /api/messages, /api/rooms, /api/leaderboard). */
 
 export interface Friend {
@@ -97,7 +98,7 @@ export type LeaderboardType = 'xp' | 'solved' | 'streak'
 export function avatarSrc(
   u: { avatar_url?: string | null; avatar?: string | null } | null | undefined,
 ): string | undefined {
-  return u?.avatar_url ?? undefined
+  return personPicture(u) ?? undefined
 }
 
 /** GET /api/feed/:username — own + accepted friends' activity, newest first (max 50) */
