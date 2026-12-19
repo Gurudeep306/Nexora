@@ -115,7 +115,10 @@ const pattern = (p) => p.replace(/\/\d+(?=\/|$)/g, '/:n').split('/').map((s, i) 
       const main = document.querySelector('main')?.getBoundingClientRect()
       if (main) {
         const floating = [...document.querySelectorAll('body *')].filter((el) => {
-          if (getComputedStyle(el).position !== 'fixed' || !vis(el)) return false
+          const cs = getComputedStyle(el)
+          if (cs.position !== 'fixed' || !vis(el)) return false
+          // Visually hidden on purpose (Base UI's slider input is clipped to nothing): not floating over anything.
+          if (/inset\(50%\)/.test(cs.clipPath) || cs.clip === 'rect(0px, 0px, 0px, 0px)') return false
           if (el.closest("[role='dialog'], [role='alertdialog'], [data-sonner-toaster], [data-shell], header, nav, [role='status']")) return false
           const b = el.getBoundingClientRect()
           return b.width < innerWidth && b.left < main.right && b.right > main.left && b.top < main.bottom && b.bottom > main.top

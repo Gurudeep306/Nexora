@@ -205,6 +205,7 @@ export default function WorkshopInk() {
       <EmptyState align="start" glyphSize={20} title="Sign in to write problems" description="Write a problem with a statement, samples and hidden tests, then use it in your contests." action={<Button variant="secondary" render={<Link to="/auth?next=/workshop" />}>Sign in</Button>} />
     ) : !problems.loading && !problems.error && !yours.length ? (
       <Illustrated
+        quiet
         scene="code"
         title="Write your first problem"
         text="A statement, samples and hidden tests. It checks itself as you write (statement, samples, tests, limits, editorial), and you can use it in your contests."
