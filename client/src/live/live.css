@@ -2812,3 +2812,14 @@
     }
   }
 }
+
+/* Nexora Ink (2026-12-19): the interface face for numbers, names and buttons (mono only for room codes
+   people type), digits of even width, and no corner ticks on the preview plate. Outside the layer so it
+   wins over the rules above. */
+:root[data-ui='ink'] :is(.lv-elapsed, .lv-pager-n, .lv-hand-n, .lv-check-val, .lv-poll-letter, .lv-poll-pct, .lv-timer-left) {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+:root[data-ui='ink'] .lv-code-chip { font-family: var(--font-ui); font-size: var(--t-sm); letter-spacing: 0; }
+:root[data-ui='ink'] .lv-tick { display: none; }
