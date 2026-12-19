@@ -42,3 +42,6 @@
 :root[data-ui='ink'] .syi-glyph-ring { fill: none; stroke: currentColor; stroke-width: 1.25; }
 :root[data-ui='ink'] .syi-glyph-fill { fill: currentColor; }
 :root[data-ui='ink'] .syi-key > span { display: inline-flex; align-items: center; gap: var(--s1); }
+/* The marks a paper, once, with its bar in the cell (the sweep, 2026-12-19). */
+:root[data-ui='ink'] .syi-marks { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--s2); }
+:root[data-ui='ink'] .syi-marks .syi-w-bar { inline-size: 64px; }
