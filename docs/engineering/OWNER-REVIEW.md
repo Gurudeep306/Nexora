@@ -66,6 +66,7 @@ Lessons, outlines, designs and views shipped under `HANDOFF.md` §1.2.
 
 | Date | Lane | What (with link) | What to look at |
 |---|---|---|---|
+| 2026-12-17 | B | Lessons can play a visit hop by hop and the lab's DNS lookup on the Wire (lane A's ask 4, for lesson 00-01) | Signed in as staff, open https://nexoraguru.in/engineering-gallery?section=visit in light and dark and on a phone |
 | 2026-12-17 | B | Seeded variants (P33): each learner's check has their own numbers, and lesson 02-01's check gains a seventh question, c7, whose answer the Sandbox works out by running the lesson's first server | Open https://nexoraguru.in/engineering/02-01-refresh-warning, go to the check: c7 names an item and a number of refreshes that are yours; after "Try again" they change. The other six questions are as you approved them |
 | 2026-12-17 | B | A new lesson view, "Data": what the server's stores hold after each step (lane A's ask 3) | Signed in as staff, open https://nexoraguru.in/engineering-gallery?section=data in light and dark and on a phone |
 | 2026-12-17 | B | Lessons can show two worlds side by side and knobs of their own (lane A's ask 2, for 02-03) | Seen in lessons once lane A uses them; the parts themselves are in the gallery's "Two worlds" and "What-if knobs" |
