@@ -10,6 +10,7 @@
   progress ring, the next lesson, the subject's weight in GATE) and the
   chapters as cards (docs/redesign/polish/research/subject-pages.md).
 */
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -99,6 +100,8 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   }, [nexus, data.notesKnown])
 
   const name = nexus?.subject?.name ?? cluster?.name ?? ''
+  // The trail names the subject in full ("Courses › Discrete Mathematics", not "DM").
+  useCrumbs(name ? [{ label: name }] : null)
   const nodes = useMemo(() => nexus?.nodes ?? [], [nexus])
   const skills = useMemo(() => {
     const mastered = nodes.filter((n) => n.completed).length
