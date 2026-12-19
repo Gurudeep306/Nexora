@@ -19,20 +19,31 @@ const loadClient = () => import(pathToFileURL(path.join(ROOT, 'client', 'src', '
 test('client and server list the same avatars in the same order', async () => {
   const client = await loadClient();
   assert.deepEqual(client.AVATAR_SET.map((a) => a.id), server.AVATAR_SET_IDS);
-  assert.equal(server.AVATAR_SET_IDS.length, 32);
-  assert.deepEqual(client.AVATAR_SET.filter((a) => a.group === 'portraits').map((a) => a.id), server.PORTRAIT_IDS);
-  assert.deepEqual(client.AVATAR_SET.filter((a) => a.group === 'clay').map((a) => a.id), server.CLAY_IDS);
-  assert.equal(new Set(server.AVATAR_SET_IDS).size, 32, 'ids are unique');
+  // The 2026-12 set (72 in five groups) and the earlier 32, kept for saved choices.
+  assert.equal(server.AVATAR_SET_IDS.length, 104);
+  const groups = { sketch: server.SKETCH_IDS, warm: server.WARM_IDS, line: server.LINE_IDS, pop: server.POP_IDS, abstract: server.ABSTRACT_IDS, portraits: server.PORTRAIT_IDS, clay: server.CLAY_IDS };
+  for (const [g, ids] of Object.entries(groups)) assert.deepEqual(client.AVATAR_SET.filter((a) => a.group === g).map((a) => a.id), ids, g);
+  assert.deepEqual(client.AVATAR_GROUPS.map((g) => g.id), Object.keys(groups), 'every group has a tab, new ones first');
+  assert.equal(new Set(server.AVATAR_SET_IDS).size, 104, 'ids are unique');
 });
 
 test('every avatar ships as a clean, small static SVG and nothing else is in the folder', () => {
   const files = fs.readdirSync(PUB).filter((f) => f.endsWith('.svg')).sort();
   assert.deepEqual(files, server.AVATAR_SET_IDS.map((id) => `${id}.svg`).sort());
+  const drawn = new Set(server.NEW_IDS.map((id) => `${id}.svg`));
   for (const f of files) {
     const svg = fs.readFileSync(path.join(PUB, f), 'utf8');
-    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 64 64">/, f);
-    assert.doesNotMatch(svg, /<script|<image|href="http|on[a-z]+=/i, f);
-    assert.ok(svg.length < 6000, `${f} is ${svg.length} bytes`);
+    assert.doesNotMatch(svg, /<script|<image|<foreignObject|href="http|on[a-z]+=/i, f);
+    if (drawn.has(f)) {
+      // DiceBear output: square, no fixed size (it scales), and its licence carried in the file.
+      assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 (\d+) \1"/, f);
+      assert.doesNotMatch(svg.slice(0, 200), /\s(width|height)="/, f);
+      assert.match(svg, /<dcterms:license[^>]*>https:\/\/creativecommons\.org\/(publicdomain\/zero|licenses\/by)\/[^<]+<\/dcterms:license>/, `${f} names its licence`);
+      assert.ok(svg.length < 24000, `${f} is ${svg.length} bytes`);
+    } else {
+      assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 64 64">/, f);
+      assert.ok(svg.length < 6000, `${f} is ${svg.length} bytes`);
+    }
   }
 });
 
@@ -44,10 +55,10 @@ test('client and server pick the same default for every username', async () => {
   }
   // Case-insensitive, like usernames themselves.
   assert.equal(server.defaultAvatar('GuruDeep'), server.defaultAvatar('gurudeep'));
-  // Defaults are portraits, spread over all 16 rather than piling onto a few.
+  // Defaults come from the Sketch group, spread over all 16 rather than piling onto a few.
   const used = new Set(Array.from({ length: 400 }, (_, i) => server.defaultAvatar(`user${i}`)));
   assert.equal(used.size, 16);
-  for (const v of used) assert.ok(server.PORTRAIT_IDS.includes(v.slice(4)), v);
+  for (const v of used) assert.ok(server.SKETCH_IDS.includes(v.slice(4)), v);
 });
 
 test('old values resolve to the username default; set values are kept', async () => {

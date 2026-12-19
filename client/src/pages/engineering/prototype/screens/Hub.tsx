@@ -16,7 +16,7 @@ export function Hub() {
   return (
     <div className="grid gap-6">
       <header className="grid gap-2">
-        <p className="ep-kicker">Nexora Engineering</p>
+        <p className="ep-kicker">How Software Works</p>
         <h2 className="ep-title">How software really works, shown live on your own connection.</h2>
       </header>
 

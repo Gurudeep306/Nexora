@@ -85,7 +85,7 @@
 }
 @keyframes ai-rise { from { opacity: 0; transform: translateY(16px); } }
 
-/* Two lesson cards either side, tilted and floating; wide screens only. */
+/* Two lesson cards either side, standing straight and floating, each playing its lesson; wide screens only. */
 :root[data-ui='ink'] .ai-decor { display: none; }
 @media (min-width: 1120px) {
   :root[data-ui='ink'] .ai-decor { display: block; position: absolute; inset: 0; pointer-events: none; }
@@ -94,13 +94,11 @@
   :root[data-ui='ink'] .ai-decor-l { right: calc(50% + 300px); }
   :root[data-ui='ink'] .ai-decor-r { left: calc(50% + 300px); top: clamp(200px, 32vh, 300px); }
   :root[data-ui='ink'] .ai-decor .lc { pointer-events: none; }
-  :root[data-ui='ink'] .ai-decor-l .lc { transform: rotate(-8deg); }
-  :root[data-ui='ink'] .ai-decor-r .lc { transform: rotate(7deg); }
   :root[data-ui='ink'] .ai-decor[data-play] .ai-decor-l .lc { animation: ai-bob-l 7s ease-in-out infinite; }
   :root[data-ui='ink'] .ai-decor[data-play] .ai-decor-r .lc { animation: ai-bob-r 7s -3.5s ease-in-out infinite; }
 }
-@keyframes ai-bob-l { 50% { transform: rotate(-6deg) translateY(-10px); } }
-@keyframes ai-bob-r { 50% { transform: rotate(9deg) translateY(-10px); } }
+@keyframes ai-bob-l { 50% { transform: translateY(-14px); } }
+@keyframes ai-bob-r { 50% { transform: translateY(-14px); } }
 
 :root[data-ui='ink'] .ai-foot {
   display: grid;
@@ -373,8 +371,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-ui='ink'] .ai-col,
-  :root[data-ui='ink'] .ai-decor .lc,
-  :root[data-ui='ink'] .ai-decor .lc-art * { animation: none !important; }
+  :root[data-ui='ink'] .ai-decor .lc { animation: none !important; }
   :root[data-ui='ink'] .ai-sign path { animation: none; stroke-dashoffset: 0; }
   :root[data-ui='ink'] .ai-sign circle,
   :root[data-ui='ink'] .ai-stop[data-placed] { animation: none; opacity: 1; }

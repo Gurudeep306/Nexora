@@ -10,6 +10,8 @@ import { Link } from 'react-router-dom'
 import { ActivityCalendar } from 'react-activity-calendar'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { ChartFrame } from '@/components/sc/chart-frame'
+import { Icon } from '@/components/icon/Icon'
+import { Trophy, type LucideIcon } from '@/components/icon/lucide'
 import { Segmented } from '@/components/sc/segmented'
 import type { Showcase } from '@/components/social/feed/types'
 import { dayText, iso, yearDays, type Series } from './data'
@@ -50,14 +52,65 @@ export function LevelRing({ share, size, children, label }: { share: number | nu
 
 /* ── Key numbers ──────────────────────────────────────────────────────────── */
 
-export function Kpi({ label, value, sub, children }: { label: string; value: ReactNode; sub?: ReactNode; children?: ReactNode }) {
+export type Tone = 'jade' | 'orange' | 'blue' | 'violet' | 'pink' | 'amber' | 'cyan'
+
+/** A key number on its own coloured tile: an icon, the label, the number, a line under it and an optional picture. */
+export function Kpi({ label, value, sub, children, tone, icon }: { label: string; value: ReactNode; sub?: ReactNode; children?: ReactNode; tone: Tone; icon: LucideIcon }) {
   return (
-    <div className="pfx-kpi">
-      <p className="pfx-kpi-label">{label}</p>
+    <div className="pfx-kpi" data-tone={tone}>
+      <div className="pfx-kpi-top">
+        <span className="pfx-kpi-icon" aria-hidden="true">
+          <Icon icon={icon} size={20} />
+        </span>
+        <p className="pfx-kpi-label">{label}</p>
+      </div>
       <p className="pfx-kpi-value tnum">{value}</p>
       {sub && <p className="pfx-kpi-sub tnum">{sub}</p>}
       {children}
     </div>
+  )
+}
+
+/** A section heading's small coloured icon. */
+export function HeadIcon({ icon, tone }: { icon: LucideIcon; tone: Tone }) {
+  return (
+    <span className="pfx-h-icon" data-tone={tone} aria-hidden="true">
+      <Icon icon={icon} size={16} />
+    </span>
+  )
+}
+
+/** The last seven days as dots (filled = something done that day), named for screen readers. */
+export function WeekDots({ heat }: { heat: NonNullable<Showcase['heatmap']> }) {
+  const [now] = useState(() => Date.now())
+  const by = new Map(heat.map((h) => [h.date, h.count]))
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const t = now - (6 - i) * 86_400_000
+    const d = new Date(t)
+    return { key: iso(t), on: (by.get(iso(t)) ?? 0) > 0, short: d.toLocaleDateString('en-IN', { weekday: 'narrow' }), long: d.toLocaleDateString('en-IN', { weekday: 'long' }) }
+  })
+  const done = days.filter((d) => d.on).length
+  return (
+    <ol className="pfx-week" aria-label={`Active on ${done} of the last 7 days`}>
+      {days.map((d) => (
+        <li key={d.key} data-on={d.on ? '' : undefined} title={`${d.long}: ${d.on ? 'active' : 'nothing yet'}`}>
+          <span className="pfx-week-dot" aria-hidden="true" />
+          <span className="pfx-week-day" aria-hidden="true">
+            {d.short}
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/** A share (0–100) as a short bar. */
+export function Meter({ value, label }: { value: number; label: string }) {
+  const v = Math.max(0, Math.min(100, value))
+  return (
+    <span className="pfx-meter" role="img" aria-label={label}>
+      <span style={{ inlineSize: `${v}%` }} />
+    </span>
   )
 }
 
@@ -185,6 +238,7 @@ export function RatingGraph({ series, own }: { series: Series[]; own: boolean })
     return (
       <section className="pfx-card pfx-empty-card" aria-labelledby="pfx-rating-h">
         <h2 id="pfx-rating-h" className="pfx-h">
+          <HeadIcon icon={Trophy} tone="blue" />
           Contest rating
         </h2>
         <p className="pfx-quiet">{own ? 'No rated contests yet. Your graph starts with your first contest that has two or more players.' : 'No rated contests yet.'}</p>

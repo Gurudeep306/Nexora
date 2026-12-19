@@ -1,6 +1,6 @@
 /*
-  The landing's lesson cards (owner's pick 2026-12-18: Brilliant's fan of real exercise
-  cards under the headline, with rich motion). Each card is one real idea from a
+  The landing's lesson cards (owner's pick 2026-12-18: Brilliant's real exercise cards
+  under the headline, with rich motion; standing straight in a moving row). Each card is one real idea from a
   NexoraGuru course, drawn in SVG/HTML and moved by CSS keyframes only (no script per
   frame: the lag rule). A card plays while it is on screen and stops off screen; under
   reduced motion each shows its finished picture. Every card links to its subject.
@@ -187,18 +187,27 @@ const CARDS: { to: string; tone: string; subject: string; ask: string; Art: () =
   { to: '/gate/pyqs', tone: 'orange', subject: 'GATE CSE · Operating Systems', ask: 'Which can cause starvation?', Art: ArtGateQ },
 ]
 
-/** The fan under the headline: seven cards stepping up to the right, each tilted in 3D. */
+/**
+ * The row under the headline (owner, 2026-12-18: straight cards, everything moving):
+ * the seven cards stand level and glide slowly left in an endless loop, each playing
+ * its lesson. Hover or focus stops the row; the second copy is only for the loop
+ * (hidden from screen readers, out of the tab order). Off screen everything pauses.
+ */
 export function CardFan() {
   const [ref, on] = useOnScreen<HTMLDivElement>()
   return (
-    <div ref={ref} className="lc-fan" data-play={on || undefined} role="group" aria-label="Lessons you can open">
-      {CARDS.map(({ Art, ...c }, k) => (
-        <div key={k} className="lc-slot" style={{ ['--i' as string]: k }}>
-          <LessonCard {...c}>
-            <Art />
-          </LessonCard>
-        </div>
-      ))}
+    <div ref={ref} className="lc-row" data-play={on || undefined} role="group" aria-label="Lessons you can open">
+      <div className="lc-track">
+        {[0, 1].map((copy) =>
+          CARDS.map(({ Art, ...c }, k) => (
+            <div key={`${copy}-${k}`} className="lc-slot" data-copy={copy || undefined} aria-hidden={copy ? true : undefined} style={{ ['--i' as string]: k }}>
+              <LessonCard {...c} tabIndex={copy ? -1 : undefined}>
+                <Art />
+              </LessonCard>
+            </div>
+          )),
+        )}
+      </div>
     </div>
   )
 }

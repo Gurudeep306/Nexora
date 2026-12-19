@@ -63,6 +63,8 @@ const CODE_LANGS = new Set(["cpp", "c", "python", "java", "javascript", "typescr
 // Profile covers (client/src/components/profile/covers.tsx). The old ids stay
 // valid: covers saved before show the closest new one.
 const COVER_PRESETS = new Set([
+  // "auto" draws one of the Ideas covers from the username (the default); "none" is a plain band.
+  "auto", "none", "network", "branches", "sorting", "signal", "paths", "orbits", "bits", "night",
   "plain", "dusk", "ocean", "sakura", "tea", "desert", "forest", "skyline", "cosmos", "warli",
   "himalaya", "backwaters", "balloons", "lotus", "lighthouse", "reef", "aurora",
   // Older names, shown as the closest new cover.
@@ -70,6 +72,8 @@ const COVER_PRESETS = new Set([
   "wiggle", "autumn", "kiwi", "lines-in-motion", "aurora", "nebula", "ember", "lagoon", "orchid", "graphite", "matrix", "dawn",
 ]);
 const ACCENTS = new Set(["brand", "info", "success", "warning", "danger"]);
+// Animated frames around the profile picture (client/src/components/profile/frames.tsx).
+const FRAMES = new Set(["comet", "orbit", "pulse", "code", "halo", "ring"]);
 const NAME_RE = /^[A-Za-z0-9_]{1,40}$/;
 const TAG_RE = /(^|[^\w&/#])#([A-Za-z][A-Za-z0-9_]{1,39})/g;
 const MENTION_RE = /(^|[^\w@/])@([A-Za-z0-9_]{2,40})/g;
@@ -1635,7 +1639,7 @@ function createSocialRouter(deps) {
   async function profileCard(req, username) {
     const row = await get(
       `SELECT u.username, u.display_name, u.avatar, u.avatar_url, u.bio, u.status, u.role, u.verified, u.team_title, u.created_at, u.last_seen,
-         sp.cover, sp.accent, sp.location, sp.pronouns, sp.website, sp.links, sp.visibility, sp.pinned,
+         sp.cover, sp.frame, sp.accent, sp.location, sp.pronouns, sp.website, sp.links, sp.visibility, sp.pinned,
          (SELECT COUNT(*) FROM social_follows f WHERE f.followee = u.username AND f.status = 'accepted') AS followers,
          (SELECT COUNT(*) FROM social_follows f WHERE f.follower = u.username AND f.status = 'accepted') AS following,
          (SELECT COUNT(*) FROM social_posts p WHERE p.username = u.username AND p.deleted = 0 AND p.kind <> 'repost') AS posts,
@@ -1675,7 +1679,8 @@ function createSocialRouter(deps) {
           team_title: (row.role && row.role !== "member") || row.team_title ? row.team_title || null : null,
           created_at: row.created_at,
           last_seen: visible && !privateToViewer ? row.last_seen : null,
-          cover: row.cover || "plain",
+          cover: row.cover || "auto",
+          frame: FRAMES.has(row.frame) ? row.frame : "comet",
           accent: row.accent || "brand",
           location: row.location || "",
           pronouns: row.pronouns || "",
@@ -1885,6 +1890,7 @@ function createSocialRouter(deps) {
       const cur = (await get("SELECT * FROM social_profiles WHERE username = ?", [u])) || {};
       const next = {
         cover: cur.cover || null,
+        frame: cur.frame || null,
         accent: cur.accent || null,
         location: cur.location || "",
         pronouns: cur.pronouns || "",
@@ -1897,6 +1903,10 @@ function createSocialRouter(deps) {
         const c = String(b.cover || "");
         if (!COVER_PRESETS.has(c) && !UPLOAD_URL_RE.test(c)) bad("Pick a cover preset or upload an image");
         next.cover = c;
+      }
+      if (b.frame !== undefined) {
+        if (!FRAMES.has(b.frame)) bad("Pick one of the frames");
+        next.frame = b.frame;
       }
       if (b.accent !== undefined) {
         if (!ACCENTS.has(b.accent)) bad("Unknown accent");
@@ -1962,12 +1972,12 @@ function createSocialRouter(deps) {
         if (req.session?.user) req.session.user = { ...req.session.user, avatar, avatar_url: photo };
       }
       await run(
-        `INSERT INTO social_profiles(username, cover, accent, location, pronouns, website, links, visibility, pinned, updated_at)
-         VALUES(?,?,?,?,?,?,?,?,?,?)
-         ON CONFLICT(username) DO UPDATE SET cover=excluded.cover, accent=excluded.accent, location=excluded.location,
+        `INSERT INTO social_profiles(username, cover, frame, accent, location, pronouns, website, links, visibility, pinned, updated_at)
+         VALUES(?,?,?,?,?,?,?,?,?,?,?)
+         ON CONFLICT(username) DO UPDATE SET cover=excluded.cover, frame=excluded.frame, accent=excluded.accent, location=excluded.location,
            pronouns=excluded.pronouns, website=excluded.website, links=excluded.links, visibility=excluded.visibility,
            pinned=excluded.pinned, updated_at=excluded.updated_at`,
-        [u, next.cover, next.accent, next.location, next.pronouns, next.website, next.links, next.visibility, next.pinned, Date.now()],
+        [u, next.cover, next.frame, next.accent, next.location, next.pronouns, next.website, next.links, next.visibility, next.pinned, Date.now()],
       );
       // Going public lets everyone who asked in.
       if (next.visibility === "public" && cur.visibility === "followers") {
