@@ -267,3 +267,16 @@
 @media (min-width: 900px) {
   :root[data-ui='ink'] .chat-app.is-ink .chat-composer { background-color: var(--surface-1); }
 }
+
+/* Nothing in a chat scrolls sideways (owner, 2026-12-19: "the messages box is scrolling rightwards").
+   The hover actions of your own message opened past the bubble's right edge, outside the list, so
+   the whole list scrolled sideways. They now open inwards from the bubble's edge, and the list
+   clips sideways as a safety net (a wide code block scrolls inside its own box). */
+:root[data-ui='ink'] .chat-app.is-ink .chat-scroll { overflow-x: clip; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine .chat-actions { left: auto; right: 0; }
+:root[data-ui='ink'] .chat-app.is-ink :is(.chat-bubble, .chat-code, .chat-card) { min-inline-size: 0; max-inline-size: 100%; }
+:root[data-ui='ink'] .chat-app.is-ink .chat-bubble { overflow-wrap: anywhere; }
+/* The time in your own bubble: the bubble's own white text, readable at small size in both modes
+   (axe colour contrast, 2026-12-19; 78% white on violet was under 4.5:1). */
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine .chat-bubble .chat-meta,
+:root[data-ui='ink'] .chat-app.is-ink .chat-msg.is-mine .chat-bubble .chat-meta time { color: inherit; opacity: 1; }

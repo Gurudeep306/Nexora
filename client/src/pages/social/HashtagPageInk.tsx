@@ -5,6 +5,7 @@
   when the tag names a subject or lesson exactly, then the posts as flat
   rows, newest first. No posts: one sentence and New post.
 */
+import { BackLink } from '@/components/social/BackLink'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -56,6 +57,7 @@ export default function HashtagPageInk() {
   return (
     <div className="fdi pti">
       <div className="fdi-col">
+        <BackLink />
         <PageHeader
           title={`#${tag}`}
           fact={tagFacts(stats) || undefined}

@@ -104,6 +104,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { id: 'lecture', name: 'Live lectures', what: 'You teach — from your tablet’s board — and many watch, chat and raise a hand.', where: 'Live → Start a room or lecture → Live lecture', to: '/live', icon: 'users', tags: 'broadcast stream teach', account: true },
       { id: 'invite', name: 'Invite to a call', what: 'Friends online get a ring; others get the link. Share by WhatsApp, Telegram or QR.', where: 'In a room → Invite', to: '/live', icon: 'user-plus', account: true },
       { id: 'community', name: 'Community', what: 'Posts, friends, solve rooms and the leaderboard.', where: 'Community', to: '/social', icon: 'social' },
+      { id: 'doubts', name: 'Doubts', what: 'Ask a question for everyone to answer; you mark the reply that solved it, and it shows as Solved. Open doubts are one tap away for anyone who wants to help.', where: 'Community → Feed → Doubts', to: '/social?tab=feed&view=doubts', icon: 'social', tags: 'doubt question ask answer solved help', syn: 'doubt sawal question puchho', account: true },
     ],
   },
   {

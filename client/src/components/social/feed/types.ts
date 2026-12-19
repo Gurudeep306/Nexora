@@ -46,6 +46,9 @@ export interface Post {
   edited_at: number | null
   featured: boolean
   removed: boolean
+  /** Asked as a doubt; solved_comment_id is the reply its asker marked as the answer. */
+  doubt?: boolean
+  solved_comment_id?: number | null
   counts: { likes: number; comments: number; reposts: number }
   me: { liked: boolean; bookmarked: boolean; reposted: boolean }
 }
@@ -89,6 +92,7 @@ export type NotificationType =
   | 'repost'
   | 'quote'
   | 'comment_like'
+  | 'solved'
   | 'invite_solve'
   | 'invite_solved'
   | 'room_invite'

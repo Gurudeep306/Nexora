@@ -97,3 +97,69 @@
 /* The author's name is the row's title, not a link-coloured word. */
 :root[data-ui='ink'] .fdi .so-post header a.font-semibold { color: var(--text); text-decoration: none; font-weight: var(--w-label); }
 :root[data-ui='ink'] .fdi .so-post header a.font-semibold:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───── Premium feed (owner, 2026-12-19: "very premium"; research docs/redesign/polish/research/community.md).
+   Posts and the composer become cards in the premium layer's language (pm-card: surface-1, radius,
+   the solid shadow, a slight lift on hover); the rail's blocks become cards; poll options are filled
+   bars. Replaces the flat rows above. ───── */
+:root[data-ui='ink'] .fdi { gap: var(--s6); }
+:root[data-ui='ink'] .fdi[data-rail] { grid-template-columns: minmax(0, 680px) 320px; max-inline-size: 1032px; }
+:root[data-ui='ink'] .fdi-composer {
+  margin-block-end: var(--s4); padding: var(--s4) var(--s5);
+  border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink'] .fdi [role='feed'] > .space-y-3 { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .fdi .so-post.card {
+  padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+  transition: box-shadow var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .fdi .so-post.card:hover { background-color: var(--surface-1); box-shadow: var(--shadow-raise); }
+:root[data-ui='ink'] .fdi .so-post[data-post]:focus-visible { box-shadow: var(--shadow-1), 0 0 0 var(--focus-w) var(--link); }
+:root[data-ui='ink'] .fdi .so-post .card,
+:root[data-ui='ink'] .fdi .so-post .ui-solid { background-color: var(--surface-2); }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .fdi .so-post.card { padding: var(--s4); }
+  :root[data-ui='ink'] .fdi-composer { padding: var(--s3) var(--s4); }
+}
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .fdi .so-post.card { transition: none; } }
+
+/* Poll: options are quiet filled bars; the leading answer is tinted in the area colour. */
+:root[data-ui='ink'] .so-poll { display: grid; gap: var(--s2); }
+:root[data-ui='ink'] .so-poll-opt {
+  min-block-size: 40px; border: 0; border-radius: var(--r-sm);
+  background-color: var(--surface-2); color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .so-poll-opt:hover { background-color: var(--area-tint, var(--hover)); color: var(--area-text, var(--text)); }
+:root[data-ui='ink'] .so-poll-opt:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .so-poll-res { min-block-size: 40px; border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: none; display: grid; align-items: center; }
+:root[data-ui='ink'] .so-poll-res > span:first-child { background-color: color-mix(in oklab, var(--text) 8%, transparent); }
+:root[data-ui='ink'] .so-poll-res[data-top] > span:first-child { background-color: var(--area-tint); }
+:root[data-ui='ink'] .so-poll-pct { font-family: var(--font-ui); }
+:root[data-ui='ink'] .so-poll-foot { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+
+/* The rail: each block a card. */
+:root[data-ui='ink'] .fdi-rail { gap: var(--s4); }
+:root[data-ui='ink'] .fdi-card { padding: var(--s4) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .fdi-card .fdi-rail-h { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); margin-block-end: var(--s3); }
+:root[data-ui='ink'] .fdi-rail-p { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .fdi-rail-p a { color: var(--link); }
+:root[data-ui='ink'] .fdi-topics a { padding-block: var(--s2); border-radius: var(--r-xs); }
+:root[data-ui='ink'] .fdi-live { display: grid; gap: var(--s1); list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .fdi-live a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2);
+  min-block-size: 36px; padding-inline: var(--s2); border-radius: var(--r-sm); color: var(--text); text-decoration: none;
+  font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .fdi-live a:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .fdi-live-dot { inline-size: 8px; block-size: 8px; border-radius: var(--r-full); background-color: var(--ok); }
+:root[data-ui='ink'] .fdi-live-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .fdi-live-n { color: var(--text-3); }
+
+/* Doubts: a chip after the time, "Doubt" in Community violet, "Solved" in the success colour. */
+:root[data-ui='ink'] .so-doubt {
+  display: inline-flex; align-items: center; block-size: 22px; padding-inline: var(--s2); border-radius: var(--r-full);
+  background-color: var(--area-tint); color: var(--area-text); font: var(--w-label) var(--t-cap) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .so-doubt[data-solved] { background-color: color-mix(in oklab, var(--ok) 16%, transparent); color: var(--text); }
+/* Doubts: Open | All under the view switch. */
+:root[data-ui='ink'] .fdi-seg-sub { margin-inline-start: var(--s3); }

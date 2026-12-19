@@ -284,6 +284,11 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
                   · edited
                 </span>
               )}
+              {post.doubt && (
+                <span className="so-doubt" data-solved={post.solved_comment_id ? '' : undefined}>
+                  {post.solved_comment_id ? 'Solved' : 'Doubt'}
+                </span>
+              )}
             </div>
             <Menu modal={!ink}>
               <MenuTrigger asChild>
@@ -603,11 +608,11 @@ function PollView({ poll, onVote }: { poll: NonNullable<Post['poll']>; onVote: (
   const left = poll.closes_at ? poll.closes_at - Date.now() : 0
   const leftText = poll.closed ? 'Final results' : left > 86400000 ? `${Math.ceil(left / 86400000)} days left` : left > 3600000 ? `${Math.ceil(left / 3600000)} hours left` : `${Math.max(1, Math.ceil(left / 60000))} minutes left`
   return (
-    <div className="space-y-1.5" onClick={(e) => e.stopPropagation()}>
+    <div className="so-poll space-y-1.5" onClick={(e) => e.stopPropagation()}>
       {poll.options.map((o, i) => {
         const pct = poll.total ? Math.round((o.votes / poll.total) * 100) : 0
         return showResults ? (
-          <div key={i} className="relative overflow-hidden rounded-lg ui-solid px-3 py-2 text-sm bg-bg-surface">
+          <div key={i} className="so-poll-res relative overflow-hidden rounded-lg ui-solid px-3 py-2 text-sm bg-bg-surface" data-top={(o.votes === max && max > 0) || undefined}>
             <motion.span
               className={cn('absolute inset-y-0 left-0', o.votes === max && max > 0 ? 'bg-accent-brand/20' : 'bg-bg-surface-3')}
               initial={{ width: 0 }}
@@ -618,16 +623,16 @@ function PollView({ poll, onVote }: { poll: NonNullable<Post['poll']>; onVote: (
               <span className={cn('text-text-primary', o.votes === max && max > 0 && 'font-semibold')}>
                 {o.text} {poll.my_vote === i && <span className="text-accent-brand">✓</span>}
               </span>
-              <span className="font-mono text-xs text-text-secondary tabular-nums">{pct}%</span>
+              <span className="so-poll-pct text-xs text-text-secondary tabular-nums">{pct}%</span>
             </span>
           </div>
         ) : (
-          <button key={i} type="button" onClick={() => onVote(i)} className="block w-full cursor-pointer rounded-lg border border-accent-brand/35 px-3 py-2 text-left text-sm font-medium text-accent-brand transition-colors hover:bg-accent-brand/10">
+          <button key={i} type="button" onClick={() => onVote(i)} className="so-poll-opt block w-full cursor-pointer rounded-lg border border-accent-brand/35 px-3 py-2 text-left text-sm font-medium text-accent-brand transition-colors hover:bg-accent-brand/10">
             {o.text}
           </button>
         )
       })}
-      <p className="text-xs text-text-muted">
+      <p className="so-poll-foot text-xs text-text-muted">
         {poll.total} {poll.total === 1 ? 'vote' : 'votes'} · {leftText}
       </p>
     </div>

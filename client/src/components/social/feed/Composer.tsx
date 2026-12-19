@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { BarChart3, Code2, ImagePlus, Loader2, Plus, Sparkles, Trash2, X } from 'lucide-react'
+import { BarChart3, CircleHelp, Code2, ImagePlus, Loader2, Plus, Sparkles, Trash2, X } from 'lucide-react'
 import { Avatar, Button, Popover, PopoverContent, PopoverTrigger, Select, useToast } from '@/components/ui'
 import { UserBadges } from '@/components/shared/UserBadges'
 import { Icon, type IconName } from '@/components/icon/Icon'
@@ -42,6 +42,7 @@ export function Composer({
   compact,
   placeholder = 'Share what you learned today…',
   initial,
+  asDoubt,
 }: {
   onPosted: (post: Post) => void
   quote?: Post | null
@@ -50,6 +51,8 @@ export function Composer({
   placeholder?: string
   /** Text to start with (a topic's "New post": "#graphs "), used when there is no draft. */
   initial?: string
+  /** Start as a doubt (the feed's Doubts view). */
+  asDoubt?: boolean
 }) {
   const { user } = useAuth()
   const toast = useToast()
@@ -58,6 +61,8 @@ export function Composer({
   const [uploading, setUploading] = useState(0)
   const [code, setCode] = useState<{ lang: string; source: string } | null>(null)
   const [poll, setPoll] = useState<{ options: string[]; hours: number } | null>(null)
+  // Ask as a doubt: others reply, and you mark the reply that solved it (2026-12-19).
+  const [doubt, setDoubt] = useState(!!asDoubt)
   const [share, setShare] = useState<ShareRef | null>(null)
   const [busy, setBusy] = useState(false)
   const [focused, setFocused] = useState(!!autoFocus)
@@ -141,6 +146,7 @@ export function Composer({
         code: code?.source.trim() ? code : undefined,
         images,
         poll: poll ? { options: poll.options.map((o) => o.trim()).filter(Boolean), hours: poll.hours } : undefined,
+        doubt: doubt || undefined,
         share: share ? { type: share.type, id: share.id } : undefined,
         quote_of: quote?.id,
       })
@@ -148,6 +154,7 @@ export function Composer({
       setImages([])
       setCode(null)
       setPoll(null)
+      setDoubt(false)
       setShare(null)
       writeDraft('')
       onPosted(res.post)
@@ -180,7 +187,7 @@ export function Composer({
               if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) void submit()
               if (e.key === 'Escape') setMention(null)
             }}
-            placeholder={quote ? 'Add your take…' : placeholder}
+            placeholder={quote ? 'Add your take…' : doubt ? 'Your doubt: the question, and what you tried…' : placeholder}
             rows={expanded ? 3 : 1}
             className="w-full resize-none border-0 bg-transparent px-1 py-1.5 text-[15px] leading-relaxed text-text-primary outline-none placeholder:text-text-muted"
           />
@@ -340,7 +347,10 @@ export function Composer({
               <ToolButton label="Add code snippet" active={!!code} onClick={() => setCode(code ? null : { lang: 'cpp', source: '' })}>
                 <Code2 />
               </ToolButton>
-              <ToolButton label="Add poll" active={!!poll} disabled={!!images.length} onClick={() => setPoll(poll ? null : { options: ['', ''], hours: 24 })}>
+              <ToolButton label="Ask as a doubt" active={doubt} disabled={!!poll} onClick={() => setDoubt(!doubt)}>
+                <CircleHelp />
+              </ToolButton>
+              <ToolButton label="Add poll" active={!!poll} disabled={!!images.length || doubt} onClick={() => setPoll(poll ? null : { options: ['', ''], hours: 24 })}>
                 <BarChart3 />
               </ToolButton>
               {!quote && <SharePicker onPick={setShare} active={!!share} />}

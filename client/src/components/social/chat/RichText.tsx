@@ -96,7 +96,7 @@ export function CodeBlock({ code, lang }: { code: string; lang: string }) {
   )
 }
 
-const INLINE = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(~~[^~\n]+~~)|(\*[^*\s][^*\n]*\*|_[^_\s][^_\n]*_)|(https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?])|((?:^|(?<=[^A-Za-z0-9_]))@[A-Za-z0-9_.-]{2,40}(?<![.-]))/g
+const INLINE = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(~~[^~\n]+~~)|(\*[^*\s][^*\n]*\*|(?<![A-Za-z0-9_])_[^_\s][^_\n]*?_(?![A-Za-z0-9_]))|(https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?])|((?:^|(?<=[^A-Za-z0-9_]))@[A-Za-z0-9_.-]{2,40}(?<![.-]))/g
 
 function inline(text: string, me: string, key: string): ReactNode[] {
   const out: ReactNode[] = []

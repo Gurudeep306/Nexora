@@ -18,7 +18,7 @@
 import { personPicture } from '@/lib/avatar'
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Ellipsis, Heart } from '@/components/icon/lucide'
+import { CircleCheck, Ellipsis, Heart } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { PersonAvatar } from '@/components/sc/avatar'
 import { Button } from '@/components/sc/button'
@@ -37,9 +37,18 @@ import { displayName, profilePath } from './types'
 
 export type ThreadHandle = { focusBox: () => void }
 
-type Props = { postId: number; postAuthor: string; locked?: boolean; onCount?: (delta: number) => void }
+type Props = {
+  postId: number
+  postAuthor: string
+  locked?: boolean
+  onCount?: (delta: number) => void
+  /** A doubt's answer: the reply its asker marked (shown first, with an Answer mark). */
+  solvedId?: number | null
+  /** Given only to the doubt's asker: mark a reply as the answer, or clear it (null). */
+  onSolve?: (commentId: number | null) => void
+}
 
-export const ThreadInk = forwardRef<ThreadHandle, Props>(function ThreadInk({ postId, postAuthor, locked, onCount }, ref) {
+export const ThreadInk = forwardRef<ThreadHandle, Props>(function ThreadInk({ postId, postAuthor, locked, onCount, solvedId, onSolve }, ref) {
   const [params, setParams] = useSearchParams()
   const sort = sortFrom(params.get('sort'))
   const target = replyTarget(params.get('reply'))
@@ -159,9 +168,10 @@ export const ThreadInk = forwardRef<ThreadHandle, Props>(function ThreadInk({ po
         <p className="pti-muted">{locked ? 'Replies are off.' : 'No replies yet. Say what you think.'}</p>
       ) : (
         <ul className="pti-list">
-          {groups.map(({ root, replies }) => (
-            <li key={root.id} className="pti-group" data-run={replies.length > 0 ? '' : undefined}>
-              <Reply c={root} flash={flash === root.id} me={me} onReply={locked ? undefined : () => answer(root)} onChange={update} onDelete={() => remove(root)} />
+          {[...groups].sort((a, b) => Number(b.root.id === solvedId) - Number(a.root.id === solvedId)).map(({ root, replies }) => (
+            <li key={root.id} className="pti-group" data-run={replies.length > 0 ? '' : undefined} data-answer={root.id === solvedId ? '' : undefined}>
+              {root.id === solvedId && <p className="pti-answer">Answer · marked by the asker</p>}
+              <Reply c={root} flash={flash === root.id} me={me} onReply={locked ? undefined : () => answer(root)} onChange={update} onDelete={() => remove(root)} solved={root.id === solvedId} onSolve={onSolve ? () => onSolve(root.id === solvedId ? null : root.id) : undefined} />
               {replies.length > 0 && (
                 <ul className="pti-replies">
                   {replies.map((r) => (
@@ -190,7 +200,7 @@ export const ThreadInk = forwardRef<ThreadHandle, Props>(function ThreadInk({ po
   )
 })
 
-function Reply({ c, small, flash, me, onReply, onChange, onDelete }: { c: Comment; small?: boolean; flash: boolean; me: string; onReply?: () => void; onChange: (c: Comment) => void; onDelete: () => void }) {
+function Reply({ c, small, flash, me, onReply, onChange, onDelete, solved, onSolve }: { c: Comment; small?: boolean; flash: boolean; me: string; onReply?: () => void; onChange: (c: Comment) => void; onDelete: () => void; solved?: boolean; onSolve?: () => void }) {
   const { canModerate } = useSocialPerms()
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(c.body)
@@ -286,6 +296,12 @@ function Reply({ c, small, flash, me, onReply, onChange, onDelete }: { c: Commen
           {onReply && (
             <button type="button" className="pti-act" onClick={onReply}>
               Reply
+            </button>
+          )}
+          {onSolve && (
+            <button type="button" className="pti-act pti-solve" aria-pressed={!!solved} onClick={onSolve}>
+              <Icon icon={CircleCheck} size={16} />
+              <span>{solved ? 'Answer' : 'Mark as answer'}</span>
             </button>
           )}
           <DropdownMenu>

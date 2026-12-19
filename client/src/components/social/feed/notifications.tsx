@@ -13,6 +13,7 @@ import { displayName, postPath, profilePath } from './types'
 export const NOTIF_META: Record<NotificationType, { icon: typeof Heart; cls: string; verb: (many: boolean) => string }> = {
   like: { icon: Heart, cls: 'bg-state-error/12 text-state-error', verb: () => 'liked your post' },
   comment_like: { icon: Heart, cls: 'bg-state-error/12 text-state-error', verb: () => 'liked your comment' },
+  solved: { icon: CircleCheckBig, cls: 'bg-state-success/12 text-state-success', verb: () => 'marked your reply as the answer' },
   comment: { icon: MessageCircle, cls: 'bg-state-info/12 text-state-info', verb: () => 'commented on your post' },
   reply: { icon: Reply, cls: 'bg-state-info/12 text-state-info', verb: () => 'replied to your comment' },
   mention: { icon: AtSign, cls: 'bg-accent-brand/12 text-accent-brand', verb: () => 'mentioned you' },
