@@ -39,3 +39,15 @@ were not shown at all. Now, in the finish layer's language:
   a tick (when 30 or more members answered), named for screen readers.
 - Actions are quiet outlined pills; the header's Practise 10 stays the one
   primary. "Too early to tell" subjects are chips that open their practice.
+
+## Leaderboard on cards (2026-12)
+
+- Member pictures now come from `PersonAvatar`, so a chosen picture from the
+  set (`set:<id>`) shows on the board, not only uploaded photos.
+- "Your standing" card first: rank of how many, marks or active days,
+  answered and right, and how many more graded answers put you on the board.
+- The top three stand on a podium (first in the middle on wide screens, a
+  list on phones), each with a coloured place pill and base edge; the rest of
+  the table sits on one finish-layer card with your row tinted and edged.
+- Checked: axe 0 on every board, period and scope at 1440 and 390, light and
+  dark; no sideways scroll.
