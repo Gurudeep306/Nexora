@@ -57,3 +57,13 @@ test('Leave is readable: white on its red is at least 4.5:1', () => {
   const bg = block.match(/background: (#[0-9a-f]{6})/i)[1]
   assert.ok(1.05 / (lum(bg) + 0.05) >= 4.5, `white on ${bg}`)
 })
+
+test('before you join: a way back to Live, the preview named, and "Join with voice only"', () => {
+  const pre = read('live/ui/PreJoin.tsx')
+  assert.match(pre, /<Link to="\/live" className="lv-pre-back" aria-label="Back to Live">/)
+  assert.match(pre, /aria-label="Your camera preview"/)
+  assert.match(pre, /onClick=\{\(\) => join\(true\)\}/)
+  // Voice only stops the camera and never hands it to the room.
+  assert.match(pre, /if \(voiceOnly\) tracks\.current\.cam\?\.stop\(\)/)
+  assert.match(pre, /const withCam = cam && !voice && !voiceOnly/)
+})

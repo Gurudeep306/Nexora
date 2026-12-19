@@ -392,3 +392,126 @@
     display: none;
   }
 }
+
+/* ── Before you join (plan 05 §15): the preview on the stage's near-black, the same
+      dark buttons as the room's bar, a way back, and "Join with voice only" ── */
+:root[data-ui='ink'] .lv-pre {
+  --lv-stage: #0b0c0f;
+  --lv-btn: #1b1d22;
+  --lv-btn-hover: #23262b;
+  --lv-ink: #eceef2;
+  position: relative;
+}
+:root[data-ui='ink'] .lv-pre-back {
+  position: absolute;
+  inset-block-start: -44px;
+  inset-inline-start: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 32px;
+  padding: 0 10px 0 6px;
+  border-radius: var(--r-full);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+:root[data-ui='ink'] .lv-pre-back:hover {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+:root[data-ui='ink'] .lv-pre-back:focus-visible {
+  outline: var(--focus-w) solid var(--link);
+  outline-offset: 2px;
+}
+:root[data-ui='ink'] .lv-pre .lv-plate {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+:root[data-ui='ink'] .lv-pre-video {
+  --lv-mat: var(--lv-stage);
+  border-radius: 12px; /* ink-allow radius: the preview, like the room's stage */
+  background: var(--lv-stage);
+  color: var(--lv-ink);
+}
+:root[data-ui='ink'] .lv-pre-bar {
+  bottom: 16px;
+  gap: 8px;
+}
+:root[data-ui='ink'] .lv-pre-bar .lv-ctrl {
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--lv-btn);
+  color: var(--lv-ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+:root[data-ui='ink'] .lv-pre-bar .lv-ctrl:hover {
+  background: var(--lv-btn-hover);
+}
+:root[data-ui='ink'] .lv-pre-bar .lv-ctrl.is-off {
+  background: var(--lv-ink);
+  color: var(--lv-stage);
+}
+:root[data-ui='ink'] .lv-pre-bar .lv-ctrl:focus-visible {
+  outline: 2px solid #87b3f4;
+  outline-offset: 2px;
+}
+:root[data-ui='ink'] .lv-pre .lv-meter {
+  block-size: 4px;
+  gap: 2px;
+}
+:root[data-ui='ink'] .lv-pre .lv-meter-bar {
+  border-radius: 1px;
+  background: var(--hair);
+}
+:root[data-ui='ink'] .lv-pre .lv-meter-bar.is-on {
+  background: var(--ok);
+}
+:root[data-ui='ink'] .lv-pre-title {
+  font-family: var(--font-read);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+:root[data-ui='ink'] .lv-pre-note {
+  border: 0;
+  box-shadow: none;
+  background: var(--surface-2);
+  border-radius: var(--r-sm, 8px);
+  color: var(--text-2);
+  font-size: 13px;
+}
+:root[data-ui='ink'] .lv-pre .lv-join {
+  block-size: 48px;
+  border-radius: var(--r-full);
+}
+:root[data-ui='ink'] .lv-join-voice {
+  justify-self: center;
+  min-block-size: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--link);
+  font: 500 14px / 1 var(--font-ui);
+  cursor: pointer;
+}
+:root[data-ui='ink'] .lv-join-voice:hover {
+  background-color: var(--surface-2);
+}
+:root[data-ui='ink'] .lv-join-voice:focus-visible {
+  outline: var(--focus-w) solid var(--link);
+  outline-offset: 2px;
+}
+@media (max-width: 820px) {
+  :root[data-ui='ink'] .lv-pre-back {
+    position: static;
+    justify-self: start;
+    margin-block-end: -8px;
+  }
+}

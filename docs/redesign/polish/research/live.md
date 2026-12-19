@@ -53,6 +53,15 @@ and LiveKit's grid table (already ported in `live/layout.ts`, Apache-2.0).
 
 Checked in a two-person room with fake cameras at 1440×900 (dark and light) and
 390×844: axe 0 in the alone, two-people and chat states, no sideways scroll.
-Guard: `tests/live-room-ink.test.js`. Still to do from 12a: the pre-join's new
-layout (§15), People groups and host menus (§19), the share sheet and phone
+Guard: `tests/live-room-ink.test.js`.
+
+**Before you join (§15)**, next pull request: a way back ("← Live"; before, the
+page was a dead end without the browser's Back), the preview on the stage's
+near-black with the room bar's dark 44 px buttons (off = inverted), a slim level
+line, the room's name in the reading serif, a round Join button, and **Join with
+voice only** (the camera is stopped, never handed to the room; Meet's green room,
+https://support.google.com/meet/answer/10409699). axe 0 in light, dark and at
+390 px.
+
+Still to do from 12a: People groups and host menus (§19), the share sheet and phone
 "More" sheet (§17), captions display, recording for everyone (§20).
