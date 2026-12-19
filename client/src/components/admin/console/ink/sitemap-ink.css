@@ -32,6 +32,7 @@
 :root[data-ui='ink'] .smi-name-text { display: grid; min-inline-size: 0; }
 :root[data-ui='ink'] .smi-label { color: var(--text); font-weight: var(--w-label); }
 :root[data-ui='ink'] .smi-path { overflow: hidden; color: var(--text-2); text-overflow: ellipsis; white-space: nowrap; font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-code); }
+:root[data-ui='ink'] .smi-note { max-inline-size: 64ch; margin-block-start: 2px; color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-ui); }
 
 /* Who sees it: muted words for Everyone; the control on hover, focus, or when it isn't Everyone */
 :root[data-ui='ink'] .smi-c-who { color: var(--text-3); }

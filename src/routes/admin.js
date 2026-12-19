@@ -440,6 +440,8 @@ function createAdminRouter(deps) {
           adminSection: !!p.adminSection,
           pages: p.pages || null,
           api: p.api || null,
+          note: p.note || null,
+          href: p.href || null,
           mode: chosen[p.id],
           effective: effective[p.id],
           files: p.files.map(fileInfo),
