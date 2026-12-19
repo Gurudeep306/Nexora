@@ -31,13 +31,14 @@ import { postPath, tagPath } from './feed/types'
 import './feed/social.css'
 import './feed/feed-ink.css'
 
-type View = 'following' | 'explore' | 'saved'
+type View = 'following' | 'explore' | 'doubts' | 'saved'
 const VIEWS: { id: View; label: string }[] = [
   { id: 'following', label: 'Following' },
   { id: 'explore', label: 'Explore' },
+  { id: 'doubts', label: 'Doubts' },
   { id: 'saved', label: 'Saved' },
 ]
-const API_TAB: Record<View, string> = { following: 'home', explore: 'explore', saved: 'saved' }
+const API_TAB: Record<View, string> = { following: 'home', explore: 'explore', doubts: 'doubts', saved: 'saved' }
 
 /** An empty feed: the site's illustrated empty state (Saved, Analytics, Live use the same). */
 function Empty({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {
@@ -143,7 +144,9 @@ export function FeedTabInk({ me }: { me: string }) {
   const viewport = useViewport()
   const wide = viewport === 'wide' || viewport === 'desktop'
   const asked = params.get('view')
-  const view: View = asked === 'explore' || asked === 'saved' ? asked : 'following'
+  const view: View = asked === 'explore' || asked === 'saved' || asked === 'doubts' ? asked : 'following'
+  // Doubts: the open ones first (not solved yet); "All" shows solved ones too.
+  const openOnly = params.get('open') !== '0'
   const setView = (v: View) => {
     const next = new URLSearchParams(params)
     next.set('tab', 'feed')
@@ -153,8 +156,13 @@ export function FeedTabInk({ me }: { me: string }) {
   }
 
   const list = usePostList(
-    (cursor) => (view === 'saved' ? api.get<FeedPage>('/api/social/bookmarks') : api.get<FeedPage>('/api/social/feed', { query: { tab: API_TAB[view], cursor } })),
-    [view, me],
+    (cursor) =>
+      view === 'saved'
+        ? api.get<FeedPage>('/api/social/bookmarks')
+        : view === 'doubts'
+          ? api.get<FeedPage>('/api/social/doubts', { query: { open: openOnly ? '1' : undefined, cursor } })
+          : api.get<FeedPage>('/api/social/feed', { query: { tab: API_TAB[view], cursor } }),
+    [view, me, openOnly],
   )
 
   // Followers' new posts raise one pill; the list never moves under the reader.
@@ -228,6 +236,8 @@ export function FeedTabInk({ me }: { me: string }) {
       />
     ) : view === 'explore' ? (
       <Empty title="Nothing new this week" text="Be the first to share what you learned." />
+    ) : view === 'doubts' ? (
+      <Empty title={openOnly ? 'No open doubts' : 'No doubts yet'} text="Ask yours with the question mark in the box above; whoever answers helps everyone who wonders the same." />
     ) : (
       <Empty title="Nothing saved yet" text="Save a post with its bookmark to keep it here." />
     )
@@ -242,15 +252,40 @@ export function FeedTabInk({ me }: { me: string }) {
             </button>
           ))}
         </div>
+        {view === 'doubts' && (
+          <div className="fdi-seg fdi-seg-sub" role="group" aria-label="Which doubts">
+            {[
+              ['1', 'Open'],
+              ['0', 'All'],
+            ].map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                className="fdi-seg-item"
+                aria-pressed={(v === '1') === openOnly}
+                onClick={() => {
+                  const next = new URLSearchParams(params)
+                  if (v === '1') next.delete('open')
+                  else next.set('open', '0')
+                  setParams(next, { replace: true })
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         {view !== 'saved' && (
           <div className="fdi-composer">
             <Composer
+              key={view === 'doubts' ? 'doubt' : 'post'}
               compact
+              asDoubt={view === 'doubts'}
               initial={compose}
               autoFocus={!!compose}
               placeholder="Share what you learned…"
               onPosted={(p) => {
-                if (view === 'following') list.prepend(p)
+                if (view === 'following' || (view === 'doubts' && p.doubt)) list.prepend(p)
                 else setView('following')
               }}
             />

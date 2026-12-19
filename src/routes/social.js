@@ -372,6 +372,9 @@ function createSocialRouter(deps) {
         edited_at: r.edited_at || null,
         featured: !!r.featured_at,
         removed: !!r.removed,
+        // Doubts: asked as a question; solved_comment_id is the reply its asker marked as solving it.
+        doubt: !!r.doubt,
+        solved_comment_id: r.doubt ? r.solved_comment_id || null : null,
         counts: { likes: r.like_count, comments: r.comment_count, reposts: r.repost_count },
         me: { liked: liked.has(r.id), bookmarked: marked.has(r.id), reposted: reposted.has(r.id) },
       };
@@ -608,11 +611,15 @@ function createSocialRouter(deps) {
         if (!q || q.kind === "repost") bad("That post can't be quoted", 404);
       }
       if (!body && !code && !images.length && !share) bad("Write something first");
+      // A doubt is a question in words; a poll is its own kind of question.
+      const doubt = b.doubt === true;
+      if (doubt && !body) bad("Write your doubt in words");
+      if (doubt && poll) bad("A doubt can't also be a poll");
       const now = Date.now();
       const r = await run(
-        `INSERT INTO social_posts(username, kind, body, code, code_lang, images, poll, share, quote_of, created_at)
-         VALUES(?,?,?,?,?,?,?,?,?,?)`,
-        [u, "post", body, code || null, codeLang, images.length ? JSON.stringify(images) : null, poll ? JSON.stringify(poll) : null, share ? JSON.stringify(share) : null, quoteOf, now],
+        `INSERT INTO social_posts(username, kind, body, code, code_lang, images, poll, share, quote_of, doubt, created_at)
+         VALUES(?,?,?,?,?,?,?,?,?,?,?)`,
+        [u, "post", body, code || null, codeLang, images.length ? JSON.stringify(images) : null, poll ? JSON.stringify(poll) : null, share ? JSON.stringify(share) : null, quoteOf, doubt ? 1 : 0, now],
       );
       const id = r.lastID;
       await indexTags(id, body, now);
@@ -642,6 +649,30 @@ function createSocialRouter(deps) {
     if (row.username !== me(req)) bad("You can only change your own posts", 403);
     return row;
   }
+
+  /**
+   * Mark the reply that solved a doubt, or clear it (comment_id null). Only the doubt's asker may;
+   * the reply must be on this post and not deleted. The reply's writer is told.
+   */
+  router.post(
+    "/api/social/posts/:id/solved",
+    requireMe,
+    h(async (req, res) => {
+      const id = intParam(req.params.id, 0);
+      const row = await ownPost(req, id);
+      if (!row.doubt) bad("Only a doubt can be marked solved");
+      const raw = req.body?.comment_id;
+      let commentId = null;
+      if (raw != null) {
+        commentId = intParam(raw, 0);
+        const c = await get("SELECT id, username FROM social_comments WHERE id = ? AND post_id = ? AND deleted = 0", [commentId, id]);
+        if (!c) bad("That reply isn't on this doubt", 404);
+        if (c.username !== row.username && row.solved_comment_id !== commentId) await notify(c.username, row.username, "solved", { post_id: id, comment_id: commentId });
+      }
+      await run("UPDATE social_posts SET solved_comment_id = ? WHERE id = ?", [commentId, id]);
+      res.json({ ok: true, post: await loadOne(req, id) });
+    }),
+  );
 
   router.patch(
     "/api/social/posts/:id",
@@ -987,6 +1018,26 @@ function createSocialRouter(deps) {
     h(async (req, res) => {
       const rows = await all("SELECT tag, created_at FROM social_tag_follows WHERE username = ? ORDER BY created_at DESC LIMIT ?", [me(req), TAG_FOLLOW_MAX]);
       res.json({ ok: true, tags: rows.map((r) => r.tag) });
+    }),
+  );
+
+  /** Doubts, newest first; ?open=1 keeps the ones not solved yet. Everyone's public doubts. */
+  router.get(
+    "/api/social/doubts",
+    requireMe,
+    h(async (req, res) => {
+      const before = intParam(req.query.cursor, 0);
+      const open = req.query.open === "1";
+      const vis = visibleSql(me(req), isMod(req), { mutes: true, publicOnly: true });
+      const rows = await all(
+        `SELECT ${POST_COLS} ${FEED_FROM}
+         WHERE p.doubt = 1 AND p.kind <> 'repost' ${open ? "AND p.solved_comment_id IS NULL" : ""} AND ${vis.sql} ${before ? "AND p.id < ?" : ""}
+         ORDER BY p.id DESC LIMIT ?`,
+        [...vis.args, ...(before ? [before] : []), PAGE + 1],
+      );
+      const more = rows.length > PAGE;
+      const page = rows.slice(0, PAGE);
+      res.json({ ok: true, items: await hydrate(page, req), next: more ? String(page[page.length - 1].id) : null });
     }),
   );
 

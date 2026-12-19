@@ -97,7 +97,11 @@ whenever I click something the back is not happening."
 - "← Back to Community" on post and hashtag pages (hidden on phones, where the top bar has it).
 - The sideways scroll, the italics, the double arrow and the section name fixed.
 
-### Next
+### Doubts (built in the next pull request)
 
-Doubts: ask a question as a doubt, the asker marks the reply that solved it, a Solved badge
-on the post and an "Open doubts" filter.
+Ask a post as a doubt (the question mark in the composer); replies come as usual; the asker
+marks the reply that solved it ("Mark as answer"), which moves first with an Answer mark and
+tells its writer; the post shows Doubt, then Solved; Feed → Doubts lists them, Open (not solved)
+or All. Server: `social_posts.doubt` and `solved_comment_id`, `POST /api/social/posts/:id/solved`
+(the asker only; the reply must be on that doubt), `GET /api/social/doubts?open=1`; tested in
+`tests/social-doubts.test.js`.

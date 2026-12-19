@@ -154,3 +154,12 @@
 :root[data-ui='ink'] .fdi-live-dot { inline-size: 8px; block-size: 8px; border-radius: var(--r-full); background-color: var(--ok); }
 :root[data-ui='ink'] .fdi-live-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :root[data-ui='ink'] .fdi-live-n { color: var(--text-3); }
+
+/* Doubts: a chip after the time, "Doubt" in Community violet, "Solved" in the success colour. */
+:root[data-ui='ink'] .so-doubt {
+  display: inline-flex; align-items: center; block-size: 22px; padding-inline: var(--s2); border-radius: var(--r-full);
+  background-color: var(--area-tint); color: var(--area-text); font: var(--w-label) var(--t-cap) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .so-doubt[data-solved] { background-color: color-mix(in oklab, var(--ok) 16%, transparent); color: var(--text); }
+/* Doubts: Open | All under the view switch. */
+:root[data-ui='ink'] .fdi-seg-sub { margin-inline-start: var(--s3); }

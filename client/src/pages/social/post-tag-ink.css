@@ -86,3 +86,9 @@
   /* Above the phone tab bar. */
   :root[data-ui='ink'] .pti-box { inset-block-end: var(--tabbar-h, 0px); }
 }
+
+/* A doubt's answer: first, marked, on a light success tint (the asker's choice). */
+:root[data-ui='ink'] .pti-group[data-answer] { padding: var(--s3); margin-inline: calc(-1 * var(--s3)); border-radius: var(--r-md); background-color: color-mix(in oklab, var(--ok) 9%, transparent); }
+:root[data-ui='ink'] .pti-answer { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .pti-solve[aria-pressed='true'] { color: var(--text); }
+:root[data-ui='ink'] .pti-solve[aria-pressed='true'] svg { color: var(--ok); }
