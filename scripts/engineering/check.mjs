@@ -525,6 +525,87 @@ export async function checkVariants(dir, { seeds = VARIANT_SEEDS } = {}) {
   return problems
 }
 
+/**
+ * The daily incidents (CONTRACTS.md C6): content/engineering/daily/<id>/ has
+ * case.json, en.md with its blocks, and variants.ts when its answer is
+ * "variant"; the lesson it runs exists; and a hundred days' seeds each give a
+ * solvable case with every {name} filled.
+ */
+export async function checkDailies(contentDir, { seeds = VARIANT_SEEDS } = {}) {
+  const problems = []
+  const root = join(contentDir, 'daily')
+  if (!existsSync(root)) return problems
+  const { makeVariant, namesIn, fill, VARIANT } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/variants/variants.ts')).href)
+  const { caseBlocks, dailyQuestion, dailySeed } = await import(pathToFileURL(join(ROOT, 'client/src/engineering/variants/daily.ts')).href)
+  const lessons = new Map(lessonDirs(contentDir).flatMap((d) => {
+    try {
+      const l = readJson(join(d, 'lesson.json'))
+      return [[l.id, { lesson: l, dir: d }]]
+    } catch {
+      return []
+    }
+  }))
+  for (const id of readdirSync(root)) {
+    const dir = join(root, id)
+    if (!statSync(dir).isDirectory()) continue
+    const file = join(dir, 'case.json')
+    const add = (message) => problems.push({ rule: 16, file: relative(ROOT, existsSync(file) ? file : dir), message })
+    if (!existsSync(file)) {
+      add('a daily incident needs its case.json')
+      continue
+    }
+    let c
+    try {
+      c = readJson(file)
+    } catch (e) {
+      add(`case.json does not parse (${e.message})`)
+      continue
+    }
+    if (c.id !== id) add(`its id "${c.id}" is not its folder's name`)
+    if (!Number.isInteger(c.version) || c.version < 1) add('version must be a whole number from 1')
+    if (!Number.isInteger(c.minutes) || c.minutes < 1 || c.minutes > 10) add('minutes must be 1 to 10: a daily incident is short')
+    if (!Array.isArray(c.options) || c.options.length < 2 || new Set(c.options).size !== c.options.length) add('options must be two or more, each once')
+    if (c.answer !== VARIANT && !c.options?.includes(c.answer)) add(`the answer "${c.answer}" is not one of its options`)
+    const found = lessons.get(c.lesson)
+    if (!found) add(`lesson "${c.lesson}" does not exist`)
+    else if (found.lesson.module !== c.module) add(`module "${c.module}" is not lesson ${c.lesson}'s module`)
+    const en = join(dir, 'en.md')
+    if (!existsSync(en)) {
+      add('a daily incident needs its en.md')
+      continue
+    }
+    const parsed = parseBlocksDetailed(readFileSync(en, 'utf8'))
+    for (const p of parsed.problems) add(`en.md: ${p.message}`)
+    const want = ['title', 'case', ...(c.options ?? []).flatMap((o) => [o, `${o}.why`]), 'explain']
+    for (const k of want) if (!parsed.blocks[k]) add(`en.md has no "${k}" block`)
+    for (const k of Object.keys(parsed.blocks)) if (!want.includes(k)) add(`en.md has a block "${k}" that a daily incident does not use`)
+    if (problems.some((p) => p.file.includes(`daily/${id}`)) || !found) continue
+    let mod = {}
+    if (existsSync(join(dir, 'variants.ts'))) mod = await import(pathToFileURL(join(dir, 'variants.ts')).href)
+    if (c.answer === VARIANT && typeof mod.answer !== 'function') {
+      add('its answer is "variant", so variants.ts must export answer(values, engines, files)')
+      continue
+    }
+    const files = {}
+    for (const f of [...found.lesson.code, ...(found.lesson.support ?? [])]) if (existsSync(join(found.dir, f))) files[f] = readFileSync(join(found.dir, f), 'utf8')
+    const blocks = caseBlocks(c, parsed.blocks)
+    const used = new Set(Object.values(parsed.blocks).flatMap((t) => namesIn(t)))
+    for (let i = 0; i < seeds; i++) {
+      const day = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10)
+      let v
+      try {
+        v = await makeVariant({ params: c.params, questions: [dailyQuestion(c)], module: { values: mod.values, answer: mod.answer }, blocks, engines: await deeperEngines(), files, seed: dailySeed(day) })
+      } catch (e) {
+        add(`day ${day}: ${e.message}`)
+        continue
+      }
+      if (i === 0) for (const n of used) if (!(n in v.values)) add(`its text uses {${n}}, which no parameter or values() gives`)
+      if (i === 0 && fill(parsed.blocks.title, v.values).includes('{')) add('its title is not filled')
+    }
+  }
+  return problems
+}
+
 // ---------------------------------------------------------------- rule 13: a lab in every module
 
 /** Names a TypeScript file exports (read, not run). */
@@ -836,6 +917,7 @@ export async function checkAll({ contentDir = join(ROOT, 'content/engineering'),
   for (const d of dirs) problems.push(...checkLesson(d, shared, { sources: reader }))
   for (const d of dirs) problems.push(...(await checkDeeperExamples(d)))
   for (const d of dirs) problems.push(...(await checkVariants(d)))
+  problems.push(...(await checkDailies(contentDir)))
   problems.push(...checkLabs(contentDir, { ...(labsDir ? { labsDir } : {}), languages: shared.languages }))
   problems.push(...checkPlacements(contentDir, { languages: shared.languages }))
   problems.push(...checkCoverage(contentDir))

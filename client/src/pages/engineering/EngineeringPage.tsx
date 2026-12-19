@@ -1,7 +1,8 @@
 /*
   Nexora Engineering on the site (BLUEPRINT.md §5): /engineering (the hub),
   /engineering/<nn>-<slug> (a module), /engineering/interview,
-  /engineering/labs and /engineering/<id>-<slug> (a lesson). A published
+  /engineering/labs, /engineering/daily (the daily incident, P33) and
+  /engineering/<id>-<slug> (a lesson). A published
   lesson opens in the reader (LessonPlayer). The hub and the pages around
   the lessons (phase P30, hub/) open to staff now and to everyone at
   Release 1 (release.ts); until then everyone else sees "coming soon". A lesson marked `draft` opens for staff only,
@@ -29,6 +30,7 @@ const HubPage = lazy(() => import('./hub/HubPage'))
 const ModulePage = lazy(() => import('./hub/ModulePage'))
 const InterviewPage = lazy(() => import('./hub/InterviewPage'))
 const LabsPage = lazy(() => import('./hub/LabsPage'))
+const Daily = lazy(() => import('./Daily'))
 
 const LANG = 'en'
 
@@ -93,13 +95,13 @@ export default function EngineeringPage() {
   const found = slug ? course.find(slug) : null
   // the pages around the lessons (P30): open to everyone (release.ts), to staff when it is off
   if (!found && (HUB_OPEN || isStaff)) {
-    const page = !slug ? <HubPage /> : slug === 'interview' ? <InterviewPage /> : slug === 'labs' ? <LabsPage /> : moduleOf(PLAN, slug) ? <ModulePage id={slug} /> : null
+    const page = !slug ? <HubPage /> : slug === 'interview' ? <InterviewPage /> : slug === 'labs' ? <LabsPage /> : slug === 'daily' ? <Daily /> : moduleOf(PLAN, slug) ? <ModulePage id={slug} /> : null
     if (page) return wrap(<Suspense fallback={null}>{page}</Suspense>)
   }
   // A draft waits for the owner's approval (LESSON-SPEC.md §7): staff open it, everyone else sees "coming soon".
   const lesson = found && (!found.draft || isStaff) ? found : null
   // A module address (02-http) is "coming soon" until it is published; anything else unknown is missing.
-  if (!lesson) return <ComingSoon missing={!!slug && !/^([0-9]{2}-[a-z][a-z0-9-]*|interview|labs)$/.test(slug)} />
+  if (!lesson) return <ComingSoon missing={!!slug && !/^([0-9]{2}-[a-z][a-z0-9-]*|interview|labs|daily)$/.test(slug)} />
   return wrap(
     <LessonPlayer
       source={course}

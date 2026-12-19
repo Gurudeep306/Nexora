@@ -180,10 +180,13 @@ test('the addresses a visitor may try are the same on the page and the server', 
   const { ENGINEERING_GUEST_PATH, guestAllowed } = await import(pathToFileURL(path.join(ROOT, 'client/src/pages/engineering/guest.ts')).href);
   const access = require('../src/authz/access');
   assert.equal(access.ENGINEERING_GUEST_PATH.source, ENGINEERING_GUEST_PATH.source);
-  for (const p of ['/engineering', '/engineering/', '/engineering/labs', '/engineering/00-00-words', '/engineering/00-01-enter'])
+  for (const p of ['/engineering', '/engineering/', '/engineering/labs', '/engineering/daily', '/engineering/00-00-words', '/engineering/00-01-enter'])
     assert.ok(guestAllowed(p) && access.isPublicPath(p), p);
   // the page's own private-mode screen lets the same addresses through
   assert.match(fs.readFileSync(path.join(ROOT, 'client/src/components/site/SiteGate.tsx'), 'utf8'), /\|\| guestAllowed\(pathname\)/);
   for (const p of ['/engineering/02-01-refresh-warning', '/engineering/02-http', '/engineering/interview', '/engineering-studio', '/engineering/labs/x', '/hub'])
     assert.ok(!guestAllowed(p) && !access.isPublicPath(p), p);
+  // today's daily incident can be read without an account; answering it needs one (the route checks)
+  assert.ok(access.isPublicPath('/api/engineering/daily'));
+  assert.ok(!access.isPublicPath('/api/engineering/progress'));
 });

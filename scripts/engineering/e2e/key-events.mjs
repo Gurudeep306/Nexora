@@ -64,8 +64,14 @@ export async function playLesson(dir) {
   for (const name of Object.keys(mod).sort()) {
     const scene = mod[name]
     if (!scene || typeof scene !== 'object' || !Array.isArray(scene.views)) continue
+    // a Model visit replays exactly, so it is checked like a story; a live visit or lookup cannot be replayed (VisitStage)
+    if (scene.visit === 'model') {
+      const V = await load('engines/wire/core/visit.ts')
+      scenes[name] = V.visitEvents(V.modelTiming(scene.model), 'nexoraguru.in').map(K.keyEvent)
+      continue
+    }
     // a scene with nothing played shows its views empty; a program scene (lesson 15-03) plays its program, with no actions
-    if (!scene.actions?.length && scene.program === undefined) {
+    if (scene.visit || scene.dns || (!scene.actions?.length && scene.program === undefined)) {
       scenes[name] = []
       continue
     }

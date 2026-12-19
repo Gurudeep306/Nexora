@@ -85,7 +85,7 @@ function Failed({ t, show }: { t: Translator; show: boolean }) {
 }
 
 /** The reason under an option once it is answered. */
-function Why({ t, blocks, id, option, right }: { t: Translator; blocks: Blocks; id: string; option: string; right: boolean }) {
+export function Why({ t, blocks, id, option, right }: { t: Translator; blocks: Blocks; id: string; option: string; right: boolean }) {
   return (
     <div className={cn('el-why', right ? 'is-right' : 'is-wrong')}>
       <p className="el-why-mark">

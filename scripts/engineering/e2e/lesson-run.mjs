@@ -182,6 +182,8 @@ async function signedIn(browser, server, setup) {
     try {
       localStorage.setItem('nexora:appearance', mode)
     } catch {}
+    // live scenes (a visit, a lookup) play their Model here, so every picture is the same on every run
+    window.__ENG_MODEL_ONLY__ = true
   }, setup.mode)
   return ctx
 }

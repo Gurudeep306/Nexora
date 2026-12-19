@@ -108,6 +108,7 @@ export const KINDS: Record<string, KindSpec> = {
   'dns.fail': { engine: 'wire', data: { server: 'string', serverName: 'string', zone: 'string', depth: 'integer', proto: 'string', ms: 'number', error: 'string' } },
   'dns.done': { engine: 'wire', data: { name: 'string', type: 'string', ok: 'boolean', outcome: 'string', records: 'array', ms: 'number', queries: 'integer', error: 'string?' } },
   'tls.hello': { engine: 'wire', data: { serverName: 'string?', versions: 'array', cipherSuites: 'array', groups: 'array', keyShares: 'array', alpn: 'array', ech: 'boolean', bytes: 'integer', tlsVersion: 'string?', cipher: 'string?', negotiatedAlpn: 'string?' } },
+  'net.hop': { engine: 'wire', data: { hop: 'string', ms: 'number', host: 'string', kept: 'boolean' } },
   'net.timing': { engine: 'wire', data: { url: 'string', from: 'string', protocol: 'string', reused: 'boolean', dns: 'number', connect: 'number', tls: 'number', wait: 'number', download: 'number', total: 'number', bytes: 'integer' } },
 
   // machine (P42, ENGINES.md §11): the toy machine of Module 15

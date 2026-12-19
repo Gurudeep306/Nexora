@@ -48,6 +48,8 @@ const PUBLIC_API = new Set([
   // The weekly Engineering health job (GitHub, never signed in) posts its
   // report with its own token; reading it stays staff only (src/routes/engineering.js).
   "/api/engineering/studio/health",
+  // The daily incident: anyone may read today's case; answering needs an account (src/routes/engineering.js).
+  "/api/engineering/daily",
   // A device's crash report (src/client-errors.js): anonymous, small, rate limited, no personal data.
   "/api/client-errors",
 ]);
@@ -73,7 +75,7 @@ const isPublicApi = (p) => isResetCheck(p) || isEmailConfirm(p) || isHandDevice(
 // The Engineering pages a visitor may try without an account: the hub, the labs and
 // the first lessons (BLUEPRINT.md §6 decision 7). Kept identical to the client's list in
 // client/src/pages/engineering/guest.ts (tests/engineering-guest.test.js).
-const ENGINEERING_GUEST_PATH = /^\/engineering(\/(labs|00-0[01]-[a-z0-9-]+))?\/?$/;
+const ENGINEERING_GUEST_PATH = /^\/engineering(\/(labs|daily|00-0[01]-[a-z0-9-]+))?\/?$/;
 function isPublicPath(p) {
   if (isApi(p)) return isPublicApi(p);
   if (p === "/auth" || p.startsWith("/auth/")) return true; // sign-in page + OAuth
