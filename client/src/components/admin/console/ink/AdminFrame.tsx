@@ -5,6 +5,7 @@
   (InkConsole) is drawn by AdminPage; the problem editor gets a slim bar back
   to Authored problems.
 */
+import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { LookSync } from '@/components/look/LookSync'
 import { RouteProgress } from '@/components/layout/RouteProgress'
@@ -16,6 +17,14 @@ import './console-ink.css'
 export function AdminFrame() {
   const { pathname } = useLocation()
   const editor = pathname.startsWith('/admin/problems/')
+  // The app's finish layer reads this (styles/ink-finish.css), as it reads the member shell's data-shell-sidebar.
+  useLayoutEffect(() => {
+    const html = document.documentElement
+    html.dataset.shellAdmin = ''
+    return () => {
+      delete html.dataset.shellAdmin
+    }
+  }, [])
   return (
     <>
       <LookSync />

@@ -56,6 +56,8 @@ export default function InkSkill({ subject, node: nodeId, data }: { subject: str
 
   if (!nexus) return data.error ? <ErrorRow message={`Couldn't load this skill. ${data.error}`} onRetry={data.refetch} /> : <SubjectSkeleton />
   if (!node) return <Navigate to={subjectHref({ id: subject, engine: isDsa ? 'dsa' : null })} replace />
+  // A subject with nothing written yet has no lesson pages: its page says Coming soon (owner, 2026-12-18).
+  if (!isDsa && !data.notesId) return <Navigate to={subjectHref({ id: subject, engine: null })} replace />
 
   // A skill with written lessons opens the first unfinished one in the reader (unless the card is asked for).
   const readable = lessons.filter((l) => l.readable)

@@ -66,14 +66,22 @@ export default function GateLessonsInk() {
             )}
           </th>
           <td className="lsi-done">
-            <span className="tnum">{unit}</span>
-            <span className="lsi-line" aria-hidden="true">
-              <span style={{ inlineSize: pct(r.done) }} />
-            </span>
+            {r.s.soon ? (
+              <span className="lsi-soon">Coming soon</span>
+            ) : (
+              <>
+                <span className="tnum">{unit}</span>
+                <span className="lsi-line" aria-hidden="true">
+                  <span style={{ inlineSize: pct(r.done) }} />
+                </span>
+              </>
+            )}
           </td>
-          <td className="lsi-num lsi-wide">{r.chapters.length}</td>
+          <td className="lsi-num lsi-wide">{r.s.soon ? '–' : r.chapters.length}</td>
           <td className="lsi-next lsi-wide">
-            {r.next ? (
+            {r.s.soon ? (
+              <span className="lsi-quiet">Lessons are being written</span>
+            ) : r.next ? (
               <Link to={r.next.href} className="lsi-link" title={r.next.title}>
                 {r.next.title}
               </Link>

@@ -40,8 +40,12 @@ test('one progress number per subject: written lessons finished, else chapters m
 
 test('the header fact and row facts come from the real tree', async () => {
   const { summaryFact, subjectFacts, subjectLine, groupByStream, percent } = await load();
-  const lessons = tree.subjects.reduce((n, s) => n + s.lessons, 0);
-  assert.match(summaryFact(tree.subjects), new RegExp(`^${tree.subjects.length} subjects · \\d+ chapters · ${lessons.toLocaleString('en-IN')} lessons, in teaching order\\.$`));
+  // As the server sends it: a subject with nothing written is coming soon (owner, 2026-12-18); only what is written is counted.
+  const served = require('../src/routes/courses.js').onlyWritten(JSON.parse(JSON.stringify(tree)));
+  const ready = served.subjects.filter((s) => !s.soon);
+  const lessons = ready.reduce((n, s) => n + s.lessons, 0);
+  const soon = served.subjects.length - ready.length;
+  assert.equal(summaryFact(served.subjects), `${ready.length} subjects ready · ${lessons.toLocaleString('en-IN')} lessons${soon ? ` · ${soon} more coming soon` : ''}.`);
   for (const s of tree.subjects) {
     assert.ok(subjectFacts(s).length > 0, s.id);
     if (s.chapters.length) assert.ok(subjectLine(s).startsWith(s.chapters[0].title), s.id);

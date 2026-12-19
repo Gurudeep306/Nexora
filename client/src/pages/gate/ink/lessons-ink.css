@@ -28,3 +28,4 @@
   :root[data-ui='ink'] .lsi-next-sub { display: block; margin-block-start: 2px; padding-inline-start: 1.5em; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 }
 @media (min-width: 768px) { :root[data-ui='ink'] .lsi-next-sub { display: none; } }
+:root[data-ui='ink'] .lsi-soon { display: inline-block; padding: 1px 10px; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }

@@ -85,3 +85,19 @@
   :root[data-ui='ink'] .home-tile .pm-tile { margin-block-end: var(--s1); }
   :root[data-ui='ink'] .home-tile-line { font-size: var(--t-cap); line-height: var(--lh-cap); }
 }
+
+/* Compact (owner, 2026-12-18: "the homepage boxes are big"): the numbers sit in short cards, Start
+   here keeps two lines, and each launch tile is one row (its tile beside its name). Wide screens only;
+   phones keep the rules above. */
+@media (min-width: 640px) {
+  :root[data-ui='ink'] .home-stats-row .pm-card { gap: var(--s2); padding: var(--s4) var(--s5); }
+  :root[data-ui='ink'] .home-stats-row .pm-stat-value { font-size: var(--t-h2); line-height: var(--lh-h2); }
+  :root[data-ui='ink'] .home-continue { gap: var(--s3); padding: var(--s5); min-block-size: 0; }
+  :root[data-ui='ink'] .home-continue-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--t-ui); line-height: var(--lh-ui); }
+  :root[data-ui='ink'] .home-continue-sk { block-size: 168px; }
+  :root[data-ui='ink'] .home-tile { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s3); row-gap: 2px; align-items: center; padding: var(--s3) var(--s4); }
+  :root[data-ui='ink'] .home-tile .pm-tile { grid-row: span 2; margin: 0; --pm-tile: 40px; border-radius: var(--r-sm); }
+  :root[data-ui='ink'] .home-tile-line { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  :root[data-ui='ink'] .home-sk-stat { block-size: 108px; }
+  :root[data-ui='ink'] .home-sk-tile { block-size: 72px; }
+}

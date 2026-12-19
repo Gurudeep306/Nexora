@@ -11,7 +11,7 @@
   chapters as cards (docs/redesign/polish/research/subject-pages.md).
 */
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
 import { SubjectSkeleton } from './SubjectSkeleton'
 import { BookTemplate } from '@/components/page/templates'
@@ -27,7 +27,6 @@ import { useBook } from './useBook'
 import { useSubject, useSubjectRoute, type SubjectData } from './useSubject'
 import { bookLine, chapterFacts, lessonFacts, lessonState, nextLesson, tabFrom, tabSearch, tabsFor, TAB_LABEL, type BookChapter, type SubjectTab } from './subjectData'
 import { SubjectHero, SubjectRail } from './SubjectHero'
-import { SkillsTab } from './SkillsTab'
 import { PlanTab } from './PlanTab'
 import { BoardTab } from './BoardTab'
 import './subject.css'
@@ -59,6 +58,8 @@ export default function InkSubject() {
   return <SubjectBook subject={subject} data={data} />
 }
 
+
+const firstLineOf = (d: string) => d.split(/(?<=\.)\s/)[0] ?? ''
 
 function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) {
   const { nexus, cluster, isDsa, notesId } = data
@@ -125,6 +126,31 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
       )
     }
     return <SubjectSkeleton />
+  }
+
+  // Nothing written yet: the page says so and shows nothing made up (owner, 2026-12-18). Its past GATE
+  // questions are real, so they stay one click away.
+  if (!hasBook) {
+    const pyq = cluster?.gate?.pyq ?? null
+    return (
+      <BookTemplate className="sj" header={<PageHeader title={name} fact={firstLineOf(nexus.subject?.description ?? '') || undefined} />}>
+        <div className="pm-card sj-soon" data-area="learn">
+          <span className="sj-soon-badge">Coming soon</span>
+          <p className="sj-soon-title">The lessons for {name} are being written.</p>
+          <p className="sj-soon-line">They will appear here, chapter by chapter, as each one is finished.</p>
+          <div className="sj-soon-acts">
+            {pyq && (
+              <Link to={`/gate/practice?subject=${encodeURIComponent(pyq)}`} className="sj-soon-link">
+                Practise its past GATE questions
+              </Link>
+            )}
+            <Link to="/courses" className="sj-soon-link">
+              See the courses that are ready
+            </Link>
+          </div>
+        </div>
+      </BookTemplate>
+    )
   }
 
   const tabs = tabsFor(offered).map((t) => ({ label: TAB_LABEL[t], to: tabSearch(t, location.search, offered) || location.pathname, current: t === tab }))
@@ -210,8 +236,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
           <div className="sj-bank">
             <QuestionBank subject={notesId} />
           </div>
-        ) : tab === 'skills' ? (
-          <SkillsTab subject={subject} subjRef={subjRef} nodes={nodes} zones={nexus.zones} gate={cluster?.gate?.syllabus ? new Set((cluster.nodes ?? []).filter((n) => n.g).map((n) => n.id)) : null} />
+
         ) : tab === 'plan' ? (
           <PlanTab subject={subject} name={name} subjRef={subjRef} nodes={nodes} insights={data.insights} examDate={data.examDate} signedIn={data.signedIn} />
         ) : (

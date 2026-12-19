@@ -12,6 +12,7 @@
   Enter opens, → / ← show or hide a subject's chapters. Right click: Open,
   Open in new tab, Copy link, Show on the map.
 */
+import { SubjectArt, hueFor, type ArtHue } from '@/components/ink/SubjectArt'
 import { SUBJECT_ROLES } from './roles'
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -52,7 +53,7 @@ export function CourseIndex({ tree, progress, signedOut = false, status = 'all',
           </div>
           <ol className="ci-grid">
             {cards.map((s) => (
-              <SubjectCard key={s.id} n={number.get(s.id) ?? ''} subject={s} progress={progress[s.id]} signedOut={signedOut} />
+              <SubjectCard key={s.id} n={number.get(s.id) ?? ''} subject={s} progress={progress[s.id]} signedOut={signedOut} hue={hueFor(stream.id)} />
             ))}
           </ol>
         </section>
@@ -61,7 +62,7 @@ export function CourseIndex({ tree, progress, signedOut = false, status = 'all',
   )
 }
 
-function SubjectCard({ n, subject: s, progress: p, signedOut }: { n: string; subject: TreeSubject; progress?: SubjectProgress; signedOut: boolean }) {
+function SubjectCard({ n, subject: s, progress: p, signedOut, hue }: { n: string; subject: TreeSubject; progress?: SubjectProgress; signedOut: boolean; hue: ArtHue }) {
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const panel = useId()
@@ -88,6 +89,7 @@ function SubjectCard({ n, subject: s, progress: p, signedOut }: { n: string; sub
       <ContextMenu>
         <ContextMenuTrigger className="ci-card-zone">
           <div className="ci-card-top">
+            <SubjectArt id={s.id} hue={hue} size={52} className="ci-art" />
             <span className="ci-n t-num" aria-hidden>
               {n}
             </span>
