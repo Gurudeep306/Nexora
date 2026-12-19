@@ -1,0 +1,94 @@
+/*
+  Admin → Users under Nexora Ink (docs/redesign/06 §F3): one toolbar line,
+  filter chips, a full-width table with hairline rows, a status dot and
+  words (no outlined chips, no mono), dates in tabular figures. On a phone
+  the table becomes an entity list: avatar, name, one meta line.
+*/
+:root[data-ui='ink'] .usr { display: grid; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .usr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .usr-search { flex: 1 1 260px; min-inline-size: 0; max-inline-size: 420px; }
+:root[data-ui='ink'] .usr-count { margin-inline-start: auto; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+:root[data-ui='ink'] .usr-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .usr-chip {
+  display: inline-flex; align-items: center; gap: 2px; min-block-size: 28px; padding-inline: var(--s2) 2px; border-radius: var(--r-sm);
+  background-color: var(--surface-2); color: var(--text); font: var(--w-label) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .usr-chip-x { display: inline-grid; place-items: center; inline-size: 24px; block-size: 24px; border: 0; border-radius: var(--r-xs); background: none; color: var(--text-3); cursor: pointer; }
+:root[data-ui='ink'] .usr-chip-x:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .usr-clear { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .usr-note { margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .usr-error { margin: 0; padding-block: var(--s4); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+
+:root[data-ui='ink'] .usr-tablewrap { min-inline-size: 0; }
+:root[data-ui='ink'] .usr-table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .usr-table th {
+  position: sticky; inset-block-start: 0; z-index: 1; block-size: 36px; padding: 0 var(--s3); border-block-end: 1px solid var(--hair);
+  background-color: var(--bg); color: var(--text-2); text-align: start; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .usr-table td { block-size: 52px; padding: var(--s2) var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); vertical-align: middle; }
+:root[data-ui='ink'] .usr-c-check { inline-size: 44px; }
+:root[data-ui='ink'] .usr-c-role { inline-size: 120px; }
+:root[data-ui='ink'] .usr-c-status { inline-size: 220px; }
+:root[data-ui='ink'] .usr-c-date { inline-size: 130px; }
+:root[data-ui='ink'] .usr-row { cursor: pointer; }
+:root[data-ui='ink'] .usr-row:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .usr-row[data-picked] { background-color: var(--surface-2); }
+:root[data-ui='ink'] .usr-row[data-cursor], :root[data-ui='ink'] .usr-row:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: calc(var(--focus-w) * -1); }
+:root[data-ui='ink'] .usr-check { inline-size: 16px; block-size: 16px; accent-color: var(--text); cursor: pointer; }
+:root[data-ui='ink'] .usr-member { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .usr-member-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .usr-name {
+  justify-self: start; max-inline-size: 100%; overflow: hidden; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer;
+  text-align: start; text-overflow: ellipsis; white-space: nowrap; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .usr-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .usr-handle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .usr-phone-meta { display: none; }
+:root[data-ui='ink'] .usr-c-role { color: var(--text); }
+:root[data-ui='ink'] .usr-status { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
+:root[data-ui='ink'] .usr-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .usr-status[data-tone='ok'] .usr-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .usr-status[data-tone='warn'] .usr-dot { background-color: var(--warn); }
+:root[data-ui='ink'] .usr-status[data-tone='err'] .usr-dot { background-color: var(--err); }
+:root[data-ui='ink'] .usr-verified { color: var(--text-3); }
+:root[data-ui='ink'] .usr-sort {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: inherit;
+}
+:root[data-ui='ink'] .usr-sort:hover { color: var(--text); }
+:root[data-ui='ink'] th[aria-sort] .usr-sort { color: var(--text); }
+
+:root[data-ui='ink'] .usr-skel td { padding-block: var(--s3); }
+:root[data-ui='ink'] .usr-skel td:last-child { display: flex; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .usr-skel-av { flex: none; inline-size: 24px; block-size: 24px; border-radius: var(--r-full); background-color: var(--surface-2); }
+:root[data-ui='ink'] .usr-skel-line { display: block; block-size: 10px; border-radius: var(--r-xs); background-color: var(--surface-2); }
+
+:root[data-ui='ink'] .usr-empty { display: grid; justify-items: start; gap: var(--s3); padding-block: var(--s6); color: var(--text-2); font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .usr-empty p { margin: 0; }
+:root[data-ui='ink'] .usr-pager { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); padding-block: var(--s3); color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+:root[data-ui='ink'] .usr-radios { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .usr-radios label { display: flex; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .usr-radios input { accent-color: var(--text); }
+:root[data-ui='ink'] .usr-form { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .usr-field { display: grid; gap: var(--s1); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .usr-field :is(input, select) {
+  block-size: 36px; padding: 0 var(--s3); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text);
+  font: var(--w-regular) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .usr-field :is(input, select):focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: 0; }
+
+/* Below 900 px: dates go; below 640 px: an entity list (avatar, name, one meta line). */
+@media (max-width: 899px) {
+  :root[data-ui='ink'] .usr-c-date { display: none; }
+}
+@media (max-width: 639px) {
+  :root[data-ui='ink'] .usr-c-role, :root[data-ui='ink'] .usr-c-status { display: none; }
+  :root[data-ui='ink'] .usr-phone-meta { display: block; color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+  :root[data-ui='ink'] .usr-email { display: none; }
+  :root[data-ui='ink'] .usr-table td { block-size: 60px; }
+  :root[data-ui='ink'] .usr-search { flex-basis: 100%; max-inline-size: none; }
+}
+
+/* The shared search field's clear button is 22 px; Ink's targets are at least 24 px (WCAG 2.5.8). */
+:root[data-ui='ink'] .usr-search .search-field-clear { inline-size: 24px; block-size: 24px; }

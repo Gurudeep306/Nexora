@@ -10,6 +10,7 @@
   Do not add or change a colour without the owner's yes in 00-decisions.md.
 */
 import { formatOklch, hexToOklch } from './color.ts'
+import fallbacks from './inkFallbacks.json' with { type: 'json' }
 
 export type InkMode = 'dark' | 'light'
 
@@ -105,9 +106,64 @@ export const INK_DERIVED: Record<InkMode, Record<string, string>> = {
   },
 }
 
-/** The `:root[data-ui='ink'][data-mode=…]` colour blocks, written into the generated theme CSS. */
+/**
+ * The code theme "Nexora Ink" (01 §12.1, D30): four token colours per mode
+ * (text, keyword grey, quiet grey, one constant colour), definitions bold,
+ * comments italic, red only for invalid code. Shiki, Monaco, CodeMirror and
+ * xterm all read this one table (`scripts/theme/build-code-themes.mjs`).
+ * Values follow Alabaster (MIT, Nikita Prokopov) and Vesper (MIT, Rauno Freiberg).
+ */
+export interface InkCode {
+  text: string
+  keyword: string
+  quiet: string
+  constant: string
+  invalid: string
+  /** Editor chrome (01 §12.1 second table). */
+  background: string
+  currentLine: string
+  selection: string
+  lineNumber: string
+  lineNumberActive: string
+  indent: string
+  indentActive: string
+  bracket: string
+  findMatch: string
+  findCurrent: string
+  warn: string
+  info: string
+  stepBar: string
+}
+
+export const INK_CODE: Record<InkMode, InkCode> = {
+  dark: {
+    text: INK.dark.text, keyword: INK.dark.text2, quiet: INK.dark.text3, constant: '#A9CC9B', invalid: INK.dark.err,
+    background: INK.dark.surface1, currentLine: '#1E2024', selection: INK.dark.selection,
+    lineNumber: INK.dark.text3, lineNumberActive: INK.dark.text,
+    indent: INK.dark.hair, indentActive: INK.dark.edge, bracket: INK.dark.edge,
+    findMatch: '#87B3F438', findCurrent: '#87B3F466',
+    warn: INK.dark.warn, info: INK.dark.link, stepBar: INK.dark.link,
+  },
+  light: {
+    text: INK.light.text, keyword: INK.light.text2, quiet: INK.light.text3, constant: '#2E6B33', invalid: INK.light.err,
+    background: INK.light.surface1, currentLine: '#F4F5F6', selection: INK.light.selection,
+    lineNumber: INK.light.text3, lineNumberActive: INK.light.text,
+    indent: INK.light.hair, indentActive: INK.light.edge, bracket: INK.light.edge,
+    findMatch: '#2855AD24', findCurrent: '#2855AD48',
+    warn: INK.light.warn, info: INK.light.link, stepBar: INK.light.link,
+  },
+}
+
+export interface InkFallback { family: string; local: string[]; size: number; ascent: number; descent: number; lineGap: number }
+/** Metric-matched local fallbacks for the Ink faces (scripts/theme/ink-fallbacks.mjs). */
+export const INK_FALLBACKS: InkFallback[] = fallbacks
+
+/** The `:root[data-ui='ink'][data-mode=…]` colour blocks and the fallback faces, written into the generated theme CSS. */
 export function buildInkCss(): string {
   const out: string[] = []
+  for (const f of INK_FALLBACKS) {
+    out.push(`@font-face{font-family:'${f.family}';src:${f.local.map((l) => `local('${l}')`).join(',')};size-adjust:${f.size}%;ascent-override:${f.ascent}%;descent-override:${f.descent}%;line-gap-override:${f.lineGap}%}`)
+  }
   for (const mode of ['dark', 'light'] as const) {
     const c = INK[mode]
     const vars = (Object.keys(INK_VAR) as (keyof InkColours)[]).map((k) => `${INK_VAR[k]}:${inkOklch(c[k])}`)

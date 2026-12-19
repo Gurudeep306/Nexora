@@ -460,7 +460,7 @@ fixes the layout. `isJournalKit()` returns `false` under ink.
 3. Boot loader under ink: background `#0D0E12` dark / `#F9FAFB` light, ink `#E8E9EC` / `#151922`, the
    dot `#F75F4C` / `#CE2C1D` (replacing `#d97757`), and the animation runs **once** (no `infinite`;
    see 9.4), keeping the same N-then-G order.
-4. Add `<link rel="preload">` for the two above-the-fold font files (5.4).
+4. ~~Add `<link rel="preload">` for the two above-the-fold font files (5.4).~~ Measured and dropped in 1h (5.4).
 
 ---
 
@@ -522,13 +522,17 @@ for ink faces. Check in the 1c pull request: Lighthouse CLS on `/` and `/courses
 
 ### 5.4 Preload and subsets
 
-- Preload only the two faces above the fold: Inter (Latin) and Newsreader (Latin, opsz) on reading
-  routes. In `index.html`: `<link rel="preload" as="font" type="font/woff2" crossorigin href="…">`;
-  get the hashed URL from a tiny Vite plugin (`fontPreload()` in `vite.config.ts`) that finds the
-  emitted `inter-latin-*-normal.woff2` in the bundle and injects the tag.
-- The Devanagari files load only when Devanagari text is on the page: fontsource splits files by
-  `unicode-range`, so the browser fetches them only when a Devanagari character renders. Check in
-  DevTools that an English page downloads no Devanagari file.
+- **No font preload** (changed in 1h, measured in `perf-budget.md`). 1c preloaded Inter's Latin file;
+  on the phone profile it took bandwidth from the app's first script and made LCP about 400 ms later
+  on `/`, `/auth` and `/hub`, because every page's largest paint waits for that script. The
+  metric-matched fallbacks (5.3) already keep the swap from moving text, once they name fonts that
+  phones and Linux have (Roboto, Liberation, Noto Serif; `client/scripts/theme/ink-fallbacks.mjs`).
+- The Devanagari files load only when Devanagari text is on the page. fontsource's single-subset
+  files (`devanagari-400.css`) carry **no** `unicode-range`, so the browser took them as a fallback
+  for any character the faces before them lack and downloaded them on most pages; the faces are
+  declared in `client/src/styles/ink-devanagari.css` with the Devanagari range instead
+  (`tests/ink-fonts.test.js`). `node scripts/redesign/budget.mjs vitals --serve --detail` lists the
+  fonts each page downloads.
 - `font-display: swap` (fontsource default). Never `block`.
 
 ### 5.5 Base text settings (in `styles/ink.css`)

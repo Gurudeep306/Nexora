@@ -169,6 +169,15 @@ test('pins are capped at 6 and must be your own', async () => {
   assert.deepEqual(seen.body.pins.map((p) => p.id), pids.slice(0, 6), 'order kept');
 });
 
+test('pin candidates: only your own solves, newest first; signed in only', async () => {
+  const r = await call('GET', '/api/profile/pins/candidates', c.asha);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.max, 6);
+  const ids = r.body.candidates.filter((x) => x.type === 'problem').map((x) => x.id);
+  assert.deepEqual(ids.sort(), pids.slice(0, 8).sort(), "Asha's eight solves, never Ben's");
+  assert.equal((await call('GET', '/api/profile/pins/candidates', null)).status, 401);
+});
+
 test('a public profile shows its Record, calendar and milestones; points only to its owner', async () => {
   const other = (await call('GET', `/api/profile/${ASHA}/summary`, c.ben)).body;
   assert.equal(other.access, 'full');

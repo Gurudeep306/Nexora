@@ -8,6 +8,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Lesson, LessonMaker } from './model.ts'
 import { MotionStage } from './MotionStage.tsx'
+import { Figure } from './Figure.tsx'
+import { useInk } from '../lib/ink.ts'
 import './motion.css'
 
 const SPEEDS = [0.5, 1, 1.5, 2]
@@ -27,9 +29,68 @@ export interface PlayerProps {
   start?: number
   /** Stage only: no explanation column (for small embeds). */
   compact?: boolean
+  /** Under Nexora Ink: the figure's number ("3.2"); the reader numbers figures itself. */
+  number?: string
 }
 
-export function MotionPlayer({ lesson: given, maker, start = 0, compact }: PlayerProps) {
+/**
+ * Under Nexora Ink every player is the Figure shell (docs/redesign/03 §G2):
+ * same props, same maker inputs, one chrome. Off, the solid-look player below.
+ */
+export function MotionPlayer(props: PlayerProps) {
+  const ink = useInk()
+  return ink ? <InkPlayer {...props} /> : <SolidPlayer {...props} />
+}
+
+function useMakerLesson(given: Lesson | undefined, maker: LessonMaker | undefined) {
+  const [inputs, setInputs] = useState<Record<string, string>>(() => Object.fromEntries((maker?.inputs ?? []).map((i) => [i.key, i.value])))
+  const [draft, setDraft] = useState(inputs)
+  const [error, setError] = useState('')
+  const lesson = useMemo(() => {
+    if (given) return given
+    try {
+      return maker!.make(inputs)
+    } catch {
+      return maker!.make(Object.fromEntries((maker!.inputs ?? []).map((i) => [i.key, i.value])))
+    }
+  }, [given, maker, inputs])
+  const run = () => {
+    try {
+      maker!.make(draft)
+      setError('')
+      setInputs(draft)
+    } catch (e) {
+      setError((e as Error).message)
+    }
+  }
+  return { lesson, draft, setDraft, error, run }
+}
+
+function InkPlayer({ lesson: given, maker, start = 0, number }: PlayerProps) {
+  const { lesson, draft, setDraft, error, run } = useMakerLesson(given, maker)
+  const inputs = maker?.inputs?.length ? (
+    <form
+      className="nm-inputs"
+      onSubmit={(e) => {
+        e.preventDefault()
+        run()
+      }}
+    >
+      {maker.inputs.map((i) => (
+        <label key={i.key} className="nm-field">
+          {i.label}
+          <input className="nm-input" value={draft[i.key] ?? ''} inputMode={i.kind === 'text' ? 'text' : 'decimal'} onChange={(e) => setDraft({ ...draft, [i.key]: e.target.value })} aria-describedby={i.hint ? `${lesson.id}-${i.key}-hint` : undefined} />
+          {i.hint && <span id={`${lesson.id}-${i.key}-hint`} className="fig-hint">{i.hint}</span>}
+        </label>
+      ))}
+      <button className="nm-btn" type="submit">Run</button>
+      {error && <p className="nm-error" role="alert">{error}</p>}
+    </form>
+  ) : undefined
+  return <Figure lesson={lesson} start={start} number={number} inputs={inputs} />
+}
+
+function SolidPlayer({ lesson: given, maker, start = 0, compact }: PlayerProps) {
   const [inputs, setInputs] = useState<Record<string, string>>(() => Object.fromEntries((maker?.inputs ?? []).map((i) => [i.key, i.value])))
   const [draft, setDraft] = useState(inputs)
   const [error, setError] = useState('')

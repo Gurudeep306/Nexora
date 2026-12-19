@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import { useInk } from '@/lib/ink'
+import { IndexTemplate as InkIndexTemplate } from '@/components/page/templates'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Building2, Heart, Lock, Plus } from 'lucide-react'
 import { BackButton, Button, Card, CardContent, EmptyState, ErrorState, LoadingBlock, PageHeader, Progress, SearchInput, Tabs } from '@/components/ui'
@@ -22,7 +24,7 @@ const TABS: { id: SetTab; label: string; hint: string }[] = [
  * famous series, company lists (sourced, or reported by people here), and
  * your own. Every number on a card is real: problems in it, how many you solved.
  */
-export default function ProblemSetsPage() {
+function ClassicProblemSets() {
   const [params, setParams] = useSearchParams()
   const { user } = useAuth()
   const DEFAULT_TAB: SetTab = 'series'
@@ -176,4 +178,18 @@ function SetCardView({ s }: { s: SetCard }) {
       </Card>
     </Link>
   )
+}
+
+const ProblemSetsInk = lazy(() => import('./problems/ProblemSetsInk'))
+
+/** Problem sets: Nexora Ink (04 §2.2) or today's look, by the site switch. */
+export default function ProblemSetsPage() {
+  const ink = useInk()
+  if (ink)
+    return (
+      <Suspense fallback={<InkIndexTemplate.Skeleton />}>
+        <ProblemSetsInk />
+      </Suspense>
+    )
+  return <ClassicProblemSets />
 }

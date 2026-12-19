@@ -71,8 +71,8 @@ function engineeringCourse() {
   lessons.sort((a, b) => a.id.localeCompare(b.id))
   return {
     id: 'engineering',
-    name: 'Nexora Engineering',
-    short: 'How software works, end to end',
+    name: 'How Software Works',
+    short: 'From one request to designing whole systems',
     stream: 'software-engineering',
     color: '#0891b2',
     order: 42,

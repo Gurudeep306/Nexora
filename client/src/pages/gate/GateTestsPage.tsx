@@ -1,3 +1,5 @@
+import { useInk } from '@/lib/ink'
+import GateTestsInk from './ink/GateTestsInk'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
@@ -92,7 +94,12 @@ function Field({ label, children, hint }: { label: string; children: ReactNode; 
   )
 }
 
+/** Nexora Ink (04 §3.4) or today's look, by the site switch. */
 export default function GateTestsPage() {
+  return useInk() ? <GateTestsInk /> : <GateTestsOld />
+}
+
+function GateTestsOld() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const meta = useApi<GateMeta>(() => api.get<GateMeta>('/api/gate/meta'), [], { cacheKey: 'gate:meta' })

@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import { createPortal } from 'react-dom'
 import { Contrast, Maximize2, Minus, Plus, RotateCcw, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import type { GateFigure } from './types'
 import './gate.css'
+import './ink/gate-question-ink.css'
 
 /**
  * Question figures.
@@ -110,6 +112,8 @@ function FigureFrame({
   const [failed, setFailed] = useState(false)
   const src = figureSrc(f, source)
   const isDraft = source === 'draft'
+  // Nexora Ink draws the frame with its own classes (gate/ink/gate-question-ink.css).
+  const inkUi = useInk()
 
   // Scans are small (median ~570 px): show them a little larger than 1:1 so
   // labels are legible, but never so large they blur, and cap tall figures.
@@ -126,7 +130,7 @@ function FigureFrame({
 
   return (
     <figure className="gate-fig m-0" data-ink={isDraft ? 'original' : ink}>
-      <div className="gate-fig-surface group relative overflow-hidden rounded-xl ui-solid bg-bg-surface">
+      <div className={cn('gate-fig-surface group relative overflow-hidden', inkUi ? 'gfx-surface' : 'rounded-xl ui-solid bg-bg-surface')}>
         <button
           type="button"
           onClick={onOpen}
@@ -134,7 +138,7 @@ function FigureFrame({
           aria-label={`Enlarge ${label.toLowerCase()}`}
         >
           {failed ? (
-            <span className="py-8 text-[13px] text-text-muted">Figure could not be loaded.</span>
+            <span className={inkUi ? 'gfx-failed' : 'py-8 text-[13px] text-text-muted'}>Figure could not be loaded.</span>
           ) : (
             <img
               src={src}
@@ -157,7 +161,7 @@ function FigureFrame({
               title={ink === 'adaptive' ? 'Show the original scan' : 'Match the theme'}
               aria-label={ink === 'adaptive' ? 'Show the original scan' : 'Match the theme'}
               aria-pressed={ink === 'original'}
-              className="rounded-lg border border-border bg-bg-surface/90 p-1.5 text-text-secondary shadow-sm backdrop-blur hover:text-text-primary"
+              className={inkUi ? 'gfx-tool' : 'rounded-lg border border-border bg-bg-surface/90 p-1.5 text-text-secondary shadow-sm backdrop-blur hover:text-text-primary'}
             >
               <Contrast className="size-3.5" />
             </button>
@@ -167,17 +171,17 @@ function FigureFrame({
             onClick={onOpen}
             title="Enlarge"
             aria-label="Enlarge"
-            className="rounded-lg border border-border bg-bg-surface/90 p-1.5 text-text-secondary shadow-sm backdrop-blur hover:text-text-primary"
+            className={inkUi ? 'gfx-tool' : 'rounded-lg border border-border bg-bg-surface/90 p-1.5 text-text-secondary shadow-sm backdrop-blur hover:text-text-primary'}
           >
             <Maximize2 className="size-3.5" />
           </button>
         </div>
       </div>
-      <figcaption className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-text-muted">
-        <span className="font-semibold text-text-secondary">{label}</span>
+      <figcaption className={inkUi ? 'gfx-caption' : 'mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-text-muted'}>
+        <span className={inkUi ? 'gfx-label' : 'font-semibold text-text-secondary'}>{label}</span>
         {isDraft && <span className="text-state-warning">Unverified redraw — may not match the paper</span>}
         {f.alt && (
-          <button type="button" onClick={() => setShowAlt((s) => !s)} className="underline-offset-2 hover:text-text-primary hover:underline" aria-expanded={showAlt}>
+          <button type="button" onClick={() => setShowAlt((s) => !s)} className={inkUi ? 'gfx-link' : 'underline-offset-2 hover:text-text-primary hover:underline'} aria-expanded={showAlt}>
             {showAlt ? 'Hide description' : 'Describe'}
           </button>
         )}
@@ -185,13 +189,13 @@ function FigureFrame({
           <button
             type="button"
             onClick={() => setSource(isDraft ? 'figure' : 'draft')}
-            className="underline-offset-2 hover:text-text-primary hover:underline"
+            className={inkUi ? 'gfx-link' : 'underline-offset-2 hover:text-text-primary hover:underline'}
           >
             {isDraft ? 'Show official figure' : 'Show redraw (draft)'}
           </button>
         )}
       </figcaption>
-      {showAlt && f.alt && <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-text-secondary">{f.alt}</p>}
+      {showAlt && f.alt && <p className={inkUi ? 'gfx-alt' : 'mt-1 max-w-2xl text-[12.5px] leading-relaxed text-text-secondary'}>{f.alt}</p>}
     </figure>
   )
 }

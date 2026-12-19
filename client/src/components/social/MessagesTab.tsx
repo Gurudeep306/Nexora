@@ -5,10 +5,18 @@ import type { Socket } from 'socket.io-client'
 import { Avatar, SearchInput, useToast } from '@/components/ui'
 import { api, ApiError } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import { toastUndo } from '@/lib/undo'
+import { chatDraftKey, useDrafts } from '@/lib/useDraft'
+import { filterChats, filterTabs, nextUnread, rowPreview, stepChat, type ChatFilter } from './chat/chatList'
+import { AlertsRow, ChatRow, ListHead, ListSkeleton } from './chat/ChatListInk'
+import { usePush } from './chat/usePush'
 import { Thread } from './chat/Thread'
 import { JoinDialog, NewChatDialog, SavedDialog, SettingsDialog } from './chat/dialogs'
+import { Illustrated } from '@/components/page/Illustrated'
+import { Button } from '@/components/sc/button'
 import { listTime, nameOf, otherOf, previewText, titleOf, type Conversation, type Message, type People, type Preview } from './chat/types'
 import './chat/chat.css'
+import './chat/chat-ink.css'
 
 /*
   Messages: direct conversations and groups (src/chat.js). A list on the
@@ -34,6 +42,8 @@ interface Props {
   nav?: ChatNav
   /** Called with the open conversation (the quick chat remembers it). */
   onOpenChange?: (id: number | null) => void
+  /** Nexora Ink: the full-window chat of 05 §8 (list header menu, details panel, drafts). */
+  ink?: boolean
 }
 
 /** Make the chat exactly fill the window below where it starts, above the tab bar or Dock. */
@@ -49,7 +59,7 @@ function useFitHeight(ref: React.RefObject<HTMLDivElement | null>, on: boolean, 
       // bottom Dock (its room is --dock-bottom, index.css). The Dock floats
       // above the edge and slides in after load, so it is not measured.
       let reserve = 12
-      const tabbar = document.querySelector<HTMLElement>('.tabbar')
+      const tabbar = document.querySelector<HTMLElement>('.tabbar, .ink-tabbar')
       if (tabbar && getComputedStyle(tabbar).display !== 'none') {
         const r = tabbar.getBoundingClientRect()
         if (r.height > 0) reserve = Math.max(reserve, window.innerHeight - r.top + 8)
@@ -76,10 +86,10 @@ function useFitHeight(ref: React.RefObject<HTMLDivElement | null>, on: boolean, 
   }, [on, ...deps])
 }
 
-type Filter = 'all' | 'unread' | 'groups' | 'requests'
+type Filter = ChatFilter
 type Hit = Preview & { conversationId: number }
 
-export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: Props) {
+export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, ink = false }: Props) {
   const toast = useToast()
   const [urlParams, setParams] = useSearchParams()
   const params = useMemo(() => (nav ? { get: nav.get } : urlParams), [nav, urlParams])
@@ -129,10 +139,12 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
     },
     [nav, urlParams, setParams],
   )
+  // ?c=<chat>&m=<message> (05 §8.5): a found message opens its chat at that message, and the link can be shared.
   const open = useCallback((id: number | null, at?: number) => {
     setFocus(at ? { id: at, n: Date.now() } : null)
-    setParam({ c: id ? String(id) : null, peer: null })
+    setParam({ c: id ? String(id) : null, peer: null, m: at ? String(at) : null })
   }, [setParam])
+  const urlMessage = Number(params.get('m')) || null
 
   const load = useCallback(async () => {
     try {
@@ -241,7 +253,15 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
 
   const hits = q.trim().length >= 2 ? found : null
   const requests = conversations.filter((c) => c.request)
+  const draftsByKey = useDrafts(ink ? conversations.map((c) => chatDraftKey(c.id)) : [])
+  const drafts = useMemo(() => Object.fromEntries(conversations.map((c) => [c.id, draftsByKey[chatDraftKey(c.id)] ?? ''])), [conversations, draftsByKey])
+  const push = usePush()
+  const inkTabs = ink ? filterTabs(conversations, drafts) : []
+  // A tab that empties (the last draft sent, nothing archived) falls back to All.
+  const inkFilter: Filter = ink && !inkTabs.some((t) => t.id === filter) ? 'all' : filter
+  const inkShown = useMemo(() => (ink ? filterChats(conversations, inkFilter, q, (c) => titleOf(c, me, people), drafts) : []), [ink, conversations, inkFilter, q, me, people, drafts])
   const shown = useMemo(() => {
+    if (ink) return inkShown
     const text = q.trim().toLowerCase()
     return conversations.filter((c) => {
       if (filter === 'requests' ? !c.request : c.request) return false
@@ -250,7 +270,67 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
       if (text && !titleOf(c, me, people).toLowerCase().includes(text) && !c.members.some((m) => m.username.toLowerCase().includes(text))) return false
       return true
     })
-  }, [conversations, filter, q, me, people])
+  }, [ink, inkShown, conversations, filter, q, me, people])
+
+  // Keyboard (Ink, 05 §8.6): Alt+N new chat, Alt+↑/↓ the chat above or below,
+  // Alt+Shift+↓ the next chat with unread messages.
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if (!e.altKey || e.metaKey || e.ctrlKey) return
+      let id: number | null = null
+      if (e.code === 'KeyN' && !e.shiftKey) {
+        e.preventDefault()
+        setDialog('new')
+        return
+      }
+      if (e.key === 'ArrowDown' && e.shiftKey) id = nextUnread(shown, openId)
+      else if (e.key === 'ArrowDown') id = stepChat(shown, openId, 1)
+      else if (e.key === 'ArrowUp' && !e.shiftKey) id = stepChat(shown, openId, -1)
+      else return
+      e.preventDefault()
+      if (id) open(id)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink, shown, openId, open])
+
+  const patchConv = useCallback((id: number, patch: Partial<Conversation>) => setConversations((cs) => cs.map((c) => (c.id === id ? { ...c, ...patch } : c))), [])
+  const markRead = useCallback(
+    (c: Conversation) => {
+      patchConv(c.id, { unread: 0 })
+      api.put(`/api/chat/conversations/${c.id}/read`, { upTo: c.last?.id }).catch(() => refresh())
+    },
+    [patchConv, refresh],
+  )
+  const mute = useCallback(
+    (c: Conversation, muted: boolean) => {
+      patchConv(c.id, { muted })
+      api
+        .put(`/api/chat/conversations/${c.id}/mute`, { muted })
+        .then(() => toast.success(muted ? 'Muted' : 'Unmuted'))
+        .catch((e) => {
+          patchConv(c.id, { muted: !muted })
+          toast.error(e instanceof ApiError ? e.message : 'Could not change that')
+        })
+    },
+    [patchConv, toast],
+  )
+  // Archive is undoable: the row leaves at once and the server hears when the toast ends.
+  const archive = useCallback(
+    (c: Conversation, archived: boolean) => {
+      patchConv(c.id, { archived })
+      if (archived && c.id === openId) open(null)
+      toastUndo(archived ? `Archived ${titleOf(c, me, people)}` : `${titleOf(c, me, people)} is back in your chats`, () => patchConv(c.id, { archived: !archived }), {
+        commit: () =>
+          api.patch(`/api/chat/conversations/${c.id}`, { archived }).catch((e) => {
+            patchConv(c.id, { archived: !archived })
+            toast.error(e instanceof ApiError ? e.message : 'Could not change that')
+          }),
+      })
+    },
+    [patchConv, openId, open, me, people, toast],
+  )
 
   // Inside the quick chat's own region the list is a section, not a page landmark.
   const Side = compact ? 'section' : 'aside'
@@ -263,8 +343,26 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
   ]
 
   return (
-    <div ref={appRef} className={cn('chat-app', openId && 'has-open', compact && 'is-compact')}>
+    <div ref={appRef} className={cn('chat-app', openId && 'has-open', compact && 'is-compact', ink && 'is-ink')}>
       <Side className="chat-side" aria-label="Conversations">
+        {ink ? (
+          <>
+            <ListHead onNew={() => setDialog('new')} onSettings={() => setDialog('settings')} push={push} />
+            <div className="chat-ink-search">
+              <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Search people and messages" aria-label="Search people and messages" />
+            </div>
+            <AlertsRow push={push} />
+            <div className="chat-ink-filters" role="tablist" aria-label="Show">
+              {inkTabs.map((f) => (
+                <button key={f.id} type="button" role="tab" aria-selected={inkFilter === f.id} className="chat-ink-filter" onClick={() => setFilter(f.id)}>
+                  {f.label}
+                  {!!f.n && <span className="chat-ink-filter-n tnum">{f.n}</span>}
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+        <>
         <div className="chat-side-head">
           <h2 className="chat-side-title m-0 text-[17px] font-semibold text-text-primary">Messages</h2>
           <span className="ml-auto flex items-center gap-0.5">
@@ -290,8 +388,12 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
             </button>
           ))}
         </div>
+        </>
+        )}
         <div className="chat-side-list">
-          {loading ? (
+          {ink && loading ? (
+            <ListSkeleton />
+          ) : loading ? (
             <div className="chat-center py-8">
               <Loader2 className="size-5 animate-spin text-text-muted" aria-label="Loading" />
             </div>
@@ -305,10 +407,42 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
           ) : (
             <>
               {shown.length === 0 && !hits?.length && (
-                <p className="px-4 py-6 text-[13px] text-text-secondary">
-                  {filter === 'requests' ? 'No message requests.' : q ? 'No conversations match.' : 'No conversations yet. Start one with New.'}
+                <p className={ink ? 'chat-ink-empty' : 'px-4 py-6 text-[13px] text-text-secondary'}>
+                  {ink
+                    ? q
+                      ? 'No chats match.'
+                      : inkFilter === 'requests'
+                        ? 'No message requests.'
+                        : inkFilter === 'unread'
+                          ? 'You’re all caught up.'
+                          : inkFilter === 'groups'
+                            ? 'No groups yet.'
+                            : 'No chats yet. Start one.'
+                    : filter === 'requests'
+                      ? 'No message requests.'
+                      : q
+                        ? 'No conversations match.'
+                        : 'No conversations yet. Start one with New.'}
                 </p>
               )}
+              {ink ? (
+                <ul className="chat-rows" aria-label="Chats">
+                  {shown.map((c) => (
+                    <ChatRow
+                      key={c.id}
+                      c={c}
+                      me={me}
+                      people={people}
+                      open={c.id === openId}
+                      preview={rowPreview({ c, me, typing: typing[c.id] ?? [], draft: drafts[c.id], last: previewText(c.last, me, people, c.kind === 'group'), name: (u) => nameOf(people, u) })}
+                      onOpen={() => open(c.id)}
+                      onMarkRead={() => markRead(c)}
+                      onMute={(m) => mute(c, m)}
+                      onArchive={(a) => archive(c, a)}
+                    />
+                  ))}
+                </ul>
+              ) : (
               <ul className="chat-convs">
                 {shown.map((c) => {
                   const other = otherOf(c, me)
@@ -344,6 +478,7 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
                   )
                 })}
               </ul>
+              )}
               {hits && hits.length > 0 && (
                 <section aria-label="Messages found" className="pb-3">
                   <h3 className="chat-side-sub">Messages</h3>
@@ -382,7 +517,7 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
             me={me}
             people={people}
             socket={socket}
-            focus={focus}
+            focus={focus ?? (urlMessage ? { id: urlMessage, n: 0 } : null)}
             conversations={conversations}
             onBack={() => open(null)}
             onChanged={refresh}
@@ -390,7 +525,24 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange }: 
               open(null)
               void load()
             }}
+            ink={ink}
+            onJump={(id) => open(openId, id)}
           />
+        ) : ink ? (
+          <div className="chat-ink-none">
+            <Illustrated
+              scene="people"
+              title={conversations.length ? 'Pick a chat' : 'Your messages'}
+              text="Talk one to one or in study groups. Share problems, solutions, contests and GATE questions, and run code right in the chat."
+            >
+              {/* The list has its own "new" button; this one is the first step only while there are no chats. */}
+              {!conversations.length && (
+                <Button variant="primary" onClick={() => setDialog('new')}>
+                  New message
+                </Button>
+              )}
+            </Illustrated>
+          </div>
         ) : (
           <div className="chat-empty">
             <p className="ed-h3 m-0">Your messages</p>

@@ -237,10 +237,10 @@
 .cv-ribbon-2 { fill: var(--r2); opacity: 0.3; }
 
 /* Subtle luminance step-down so cover art stays harmonious with Nexora surfaces. */
-[data-mode='dark'] .cv .cv-svg {
+[data-mode='dark'] .cv:not([data-kind='idea']) .cv-svg {
   filter: brightness(0.78) saturate(0.88);
 }
-[data-mode='light'] .cv .cv-svg {
+[data-mode='light'] .cv:not([data-kind='idea']) .cv-svg {
   filter: saturate(0.92);
 }
 
@@ -382,6 +382,67 @@
   15% { opacity: 0.7; }
   to { transform: translateY(-190px); opacity: 0; }
 }
+
+/* ── Ideas (IdeaCovers.tsx): one soft ground, a quiet line colour, one strong
+   colour for the idea itself (--a), and white nodes. ─────────────────────── */
+.cv[data-kind='idea'] { --w: #ffffff; }
+.cv[data-cover='network'] { --g: #e7efff; --b: #b9cdf6; --a: #2257c9; }
+.cv[data-cover='branches'] { --g: #ddf4e9; --b: #a9dcc3; --a: #0a7a54; }
+.cv[data-cover='sorting'] { --g: #fdf0d9; --b: #f3cf95; --a: #b45f06; --c: #e5484d; }
+.cv[data-cover='signal'] { --g: #eee8fd; --b: #c9b8f6; --a: #6339cc; }
+.cv[data-cover='paths'] { --g: #dff2fa; --b: #b5def0; --a: #08709c; --w: #f4fbfe; }
+.cv[data-cover='orbits'] { --g: #fde7ed; --b: #f3b7c7; --a: #c11f47; --c: #f59e0b; }
+.cv[data-cover='bits'] { --g: #fdebdd; --b: #f7c9a6; --a: #c2410c; --w: #fff8f2; }
+.cv[data-cover='night'] { --g: #141a36; --b: #3a4377; --a: #f5c451; --star: #e8ecff; --sun: #f6efd2; }
+/* In dark, the Ideas get their own night palettes (no dimming filter: a filter repaints every frame). */
+[data-mode='dark'] .cv[data-cover='network'] { --g: #121d38; --b: #2d4580; --a: #6c9bff; --w: #1b2a50; }
+[data-mode='dark'] .cv[data-cover='branches'] { --g: #0f2a21; --b: #24604a; --a: #3fd49a; --w: #143829; }
+[data-mode='dark'] .cv[data-cover='sorting'] { --g: #241a0c; --b: #5e431c; --a: #f0a640; --c: #ff6b6b; }
+[data-mode='dark'] .cv[data-cover='signal'] { --g: #1c1636; --b: #4b3a88; --a: #a98bff; }
+[data-mode='dark'] .cv[data-cover='paths'] { --g: #0c2633; --b: #1f5770; --a: #3cc3f0; --w: #10303f; }
+[data-mode='dark'] .cv[data-cover='orbits'] { --g: #2a1220; --b: #6e2a47; --a: #ff6b94; --c: #fbbf24; }
+[data-mode='dark'] .cv[data-cover='bits'] { --g: #2a170b; --b: #6f3a1a; --a: #fb8a3c; --w: #331d10; }
+.cv-ground { fill: var(--g); }
+.cv-i-edge { stroke: var(--b); stroke-width: 3; stroke-linecap: round; }
+.cv-i-edge.cv-i-on { stroke: var(--a); stroke-width: 3.5; }
+.cv-i-node { fill: var(--w); stroke: var(--b); stroke-width: 2.5; }
+.cv-i-lit { fill: var(--a); stroke: none; }
+.cv-i-bar.cv-i-rest { fill: var(--b); }
+.cv-i-bar.cv-i-sorted { fill: var(--a); }
+.cv-i-bar.cv-i-compare { fill: var(--c); }
+.cv-i-wave { fill: none; stroke-width: 3; stroke-linecap: round; transform-box: view-box; }
+.cv-i-w0 { stroke: var(--a); stroke-width: 3.5; }
+.cv-i-w1 { stroke: var(--b); }
+.cv-i-w2 { stroke: color-mix(in srgb, var(--b) 70%, var(--g)); }
+.cv-i-w3 { stroke: color-mix(in srgb, var(--b) 45%, var(--g)); }
+.cv-i-stem { stroke: var(--a); stroke-width: 1.5; opacity: 0.35; }
+.cv-i-cell.cv-i-s1 { fill: var(--w); }
+.cv-i-cell.cv-i-s2 { fill: var(--b); }
+.cv-i-ring { fill: none; stroke: var(--b); stroke-width: 2.5; }
+.cv-i-planet { fill: var(--a); }
+.cv-i-planet2 { fill: var(--c); }
+.cv-i-bit { fill: var(--b); font: 700 18px/1 'Inter Variable', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.cv-i-bit-on { fill: #fff; }
+.cv-svg :is(.cv-pulse, .cv-bob, .cv-trace) { transform-box: fill-box; transform-origin: center; }
+.cv-svg .cv-spin { transform-box: view-box; }
+
+.cv[data-run] .cv-pulse { animation: cv-pulse 3.6s ease-in-out infinite; }
+@keyframes cv-pulse {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.28); }
+  28% { transform: scale(1); }
+}
+.cv[data-run] .cv-bob { animation: cv-bob-i 1.6s ease-in-out infinite alternate; }
+@keyframes cv-bob-i { to { transform: translateY(-10px); } }
+.cv[data-run] .cv-scroll { animation: cv-scroll linear infinite; }
+.cv[data-run] .cv-trace { animation: cv-trace 6s ease-in-out infinite both; }
+@keyframes cv-trace {
+  0% { opacity: 0.25; }
+  10%, 80% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+.cv[data-run] .cv-spin { animation: cv-spin linear infinite; }
+@keyframes cv-spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .cv * {
@@ -530,3 +591,23 @@
   letter-spacing: 0.01em;
   color: var(--color-text-secondary);
 }
+
+/* Ideas, live (IdeaCovers.tsx): the step that just happened pops, bars slide to their new place. */
+.cv-svg :is(.cv-pop, .cv-fade) { transform-box: fill-box; transform-origin: center; }
+.cv[data-run] .cv-pop { animation: cv-pop 450ms cubic-bezier(.2, .8, .2, 1.4); }
+@keyframes cv-pop { from { transform: scale(0.4); } }
+.cv-slide { transition: transform 380ms cubic-bezier(.3, .7, .2, 1), fill 200ms ease; }
+.cv-fade { transition: fill 300ms ease; }
+.cv[data-run] .cv-draw { stroke-dasharray: 1; animation: cv-draw 9s ease-in-out infinite; }
+@keyframes cv-draw { 0% { stroke-dashoffset: 1; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.cv-caption {
+  position: absolute; inset-block-end: 12px; inset-inline-start: 12px; display: inline-flex; align-items: center; gap: 8px; max-inline-size: calc(100% - 24px);
+  margin: 0; padding: 6px 12px; border-radius: 9999px; background-color: rgb(255 255 255 / 0.9); color: #16171a; /* ink-allow radius: owner's Brilliant look for the profile, 2026-12-18 */
+  font: 600 13px / 1.2 'Inter Variable', system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.cv[data-cover='night'] .cv-caption { background-color: rgb(20 26 54 / 0.85); color: #e8ecff; }
+.cv-caption-dot { flex: none; inline-size: 8px; block-size: 8px; border-radius: 50%; background-color: #9aa0a6; } /* ink-allow radius: a status dot */
+.cv-caption-dot[data-live] { background-color: #16a34a; animation: cv-live 1.6s ease-in-out infinite; }
+@keyframes cv-live { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .cv-slide, .cv-fade { transition: none; } .cv-caption-dot { animation: none !important; } }

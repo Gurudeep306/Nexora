@@ -54,7 +54,7 @@ weeks, while members never see a broken mix.
 | 12d | Settings pages, Appearance reduced, saved-look migration | 06 | 3 |
 | 12e | Admin console: own frame and every section | 06 | 3 |
 | 12f | System pages (404/500/503), emails (React Email), OG images, favicons, PWA manifest, desktop window, print styles | 06 | 4 |
-| 13 | **The flip**: default `on`, delete the old look (components, CSS, effects, materials, Dock, tones, fonts, icon packs, `lenis`), final crawl, AGENTS.md rewritten for Nexora Ink | all | owner's yes |
+| 13 | **The flip** (owner's yes 2026-12-18; 13a, the default `on` and a one-time switch to `on`, shipped first, with Off kept as the way back): default `on`, delete the old look (components, CSS, effects, materials, Dock, tones, fonts, icon packs, `lenis`), final crawl, AGENTS.md rewritten for Nexora Ink | all | owner's yes |
 
 Phases 6–12 can run in any order after 3. Work through them top to bottom unless the owner asks otherwise.
 
@@ -104,7 +104,10 @@ Then:
   - LCP ≤ 2.0s on the phone profile;
   - CLS ≤ 0.05;
   - no new chunk over 150 kB gzip on first load.
-  Measure with the crawl and Lighthouse.
+  Measure with `scripts/redesign/budget.mjs` (1h): `npm run ink:budget` checks the first-load chunks
+  against `scripts/redesign/budget-baseline.json` (CI, client job); `npm run ink:vitals` measures LCP,
+  CLS and INP on the phone profile with the switch off and on (`--detail` names what each points at).
+  The numbers and what they mean: `perf-budget.md`.
 - **Both modes and phone width on every change.**
 - **Don't fight the rest of the team.** The engineering lanes A and B (`docs/engineering/HANDOFF.md`)
   keep building lessons and features. Shared components change under the switch, so their pages pick

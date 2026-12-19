@@ -106,3 +106,104 @@ test('conversation mode: the chosen teacher speaks by name, remembers the talk, 
   assert.match(plain[0].content, /You are Guru/);
   assert.ok(!plain.some((m) => /spoken conversation/.test(m.content)));
 });
+
+/* ── The "Stuck?" strip (docs/redesign/05-social-live-ai.md §31) ── */
+
+test('hint strip: rung names, and after an attempt the ladder opens up to the verified solution', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map(G.rungTitle), ['Nudge', 'Question', 'Idea', 'Outline', 'Pseudocode', 'Verified solution']);
+  assert.equal(G.rungTitle(0), null);
+  assert.equal(G.hintStepAfterAttempt(0), 1);
+  assert.equal(G.hintStepAfterAttempt(4), 5);
+  assert.equal(G.hintStepAfterAttempt(5), 6);
+  assert.equal(G.hintStepAfterAttempt(9), 6);
+  assert.equal(G.hintStepAfterAttempt(1, true), 6);
+  // After an attempt, a hint-mode turn asks for that rung, not a direct answer.
+  const m = G.buildMessages({ step: 3, examActive: false, lang: 'en-IN', text: 'next hint', unsolved: false, hintMode: true }).map((x) => x.content).join('\n');
+  assert.match(m, /the IDEA/);
+  assert.match(G.buildMessages({ step: 3, examActive: false, lang: 'en-IN', text: 'why', unsolved: false }).map((x) => x.content).join('\n'), /Answer the doubt directly/);
+});
+
+test('hint strip: targets are checked, and days are India\'s', () => {
+  const H = require('../src/voice/hints');
+  const exists = { gateExists: (id) => id === 'cse-2023-cs-22', learnExists: (id) => id === 'two-sum' };
+  assert.deepEqual(H.cleanTarget({ kind: 'gate', id: 'cse-2023-cs-22' }, exists), { kind: 'gate', id: 'cse-2023-cs-22', item: 'gate:cse-2023-cs-22', page: { gateQuestionId: 'cse-2023-cs-22', path: '/gate/practice' } });
+  assert.equal(H.cleanTarget({ kind: 'gate', id: 'cse-1999-x' }, exists), null, 'unknown question');
+  assert.equal(H.cleanTarget({ kind: 'problem', id: '12a' }, exists), null);
+  assert.equal(H.cleanTarget({ kind: 'problem', id: 42 }, exists).item, '42');
+  assert.equal(H.cleanTarget({ kind: 'learn', id: 'two-sum' }, exists).page.path, '/solve/learn/two-sum');
+  assert.equal(H.cleanTarget({ kind: 'learn', id: 'Two Sum' }, exists), null);
+  assert.equal(H.cleanTarget({ kind: 'exam', id: 'x' }, exists), null);
+  assert.equal(H.cleanTarget(null, exists), null);
+  // 20:00 UTC on 17 Dec is already 18 Dec in India.
+  assert.equal(H.istDay(Date.UTC(2026, 11, 17, 20, 0)), '2026-12-18');
+  assert.equal(H.istDay(Date.UTC(2026, 11, 17, 18, 0)), '2026-12-17');
+  assert.equal(H.isRung({ step: 2, source: 'groq' }), true);
+  assert.equal(H.isRung({ step: 2, source: 'guard' }), true);
+  assert.equal(H.isRung({ step: 0, source: 'rule' }), false);
+  assert.equal(H.isRung({ step: 3, source: 'none' }), false);
+});
+
+test('cites only point to real, published NexoraGuru lesson sections', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { citesForGate } = require('../src/voice/cites');
+  const notes = require('../src/routes/gate-notes').loadGateNotes();
+  const ROOT = path.join(__dirname, '..');
+  // Every lesson's markdown source: id → its "## " headings and status.
+  const lessons = new Map();
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.md')) {
+        const src = fs.readFileSync(p, 'utf8');
+        const id = src.match(/^id:\s*(\S+)/m)?.[1];
+        const subject = src.match(/^subject:\s*(\S+)/m)?.[1];
+        if (id && subject) lessons.set(`${subject}/${id}`, { status: src.match(/^status:\s*(\S+)/m)?.[1], headings: [...src.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim()) });
+      }
+    }
+  };
+  walk(path.join(ROOT, 'content', 'gate-notes'));
+  let checked = 0;
+  const ids = Object.values(notes.coverage).flatMap((c) => Object.keys(c.byPyq || {}));
+  assert.ok(ids.length > 100, 'the coverage map is loaded');
+  for (const id of ids) {
+    const cites = citesForGate(notes, id);
+    assert.ok(cites.length <= 3);
+    for (const c of cites) {
+      const l = lessons.get(`${c.subject}/${c.lesson}`);
+      assert.ok(l, `${id}: ${c.subject}/${c.lesson} is a lesson in content/`);
+      assert.equal(l.status, 'published', `${id}: ${c.lesson} is published`);
+      assert.ok(l.headings.includes(c.headingTitle), `${id}: "${c.headingTitle}" is a section of ${c.lesson}`);
+      assert.equal(c.href, `/courses/${c.subject}/${c.lesson}#n-${c.heading}`);
+      assert.ok(!/https?:/.test(JSON.stringify(c)), 'no outside links');
+      assert.ok(!/^gate-questions/.test(c.heading), 'never the section that lists the questions themselves');
+      assert.ok(c.quote.length > 0 && c.quote.length <= 160);
+      checked++;
+    }
+  }
+  assert.ok(checked > 100, `checked ${checked} cites`);
+  assert.deepEqual(citesForGate(notes, 'not-a-question'), []);
+});
+
+test('hint strip (client): meter, source labels and the ladder kept in order', async () => {
+  const path = require('node:path');
+  const { pathToFileURL } = require('node:url');
+  const S = await import(pathToFileURL(path.join(__dirname, '..', 'client', 'src', 'voice', 'hints', 'strip.ts')).href);
+  assert.deepEqual(S.meter([]), { filled: [false, false, false, false, false, false], current: 0, label: 'No hints yet' });
+  const m = S.meter([{ step: 1 }, { step: 3 }, { step: 2 }]);
+  assert.equal(m.current, 3);
+  assert.equal(m.label, 'Hint 3 of 6');
+  assert.deepEqual(m.filled, [true, true, true, false, false, false]);
+  const cite = { subject: 'dl', subjectTitle: 'Digital Logic', lesson: 'x', lessonTitle: 'X', heading: 'h', headingTitle: 'H', quote: 'q', href: '/courses/dl/x#n-h' };
+  assert.equal(S.sourceLabel('verified', []), 'From the verified solution');
+  assert.equal(S.sourceLabel('env', []), 'Not from a NexoraGuru lesson');
+  assert.equal(S.sourceLabel('env', [cite]), null);
+  assert.equal(S.sourceLabel('rule', []), null);
+  const reply = (step, title, source = 'env') => ({ ok: true, say: `h${step}`, step, source, title, cites: [], rungs: step });
+  let rungs = S.addRung([], reply(2, 'Question'), 1);
+  rungs = S.addRung(rungs, reply(1, 'Nudge'), 2);
+  rungs = S.addRung(rungs, reply(2, 'Question', 'guard'), 3);
+  assert.deepEqual(rungs.map((r) => [r.step, r.source]), [[1, 'env'], [2, 'guard']]);
+  assert.equal(S.addRung(rungs, reply(0, null, 'rule')).length, 2, 'a test-time rule reply is not a rung');
+});

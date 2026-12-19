@@ -31,7 +31,7 @@ export function LearnThis({ pyq, wrong }: { pyq: string; wrong?: boolean }) {
   }, [pyq])
   if (!items?.length) return null
   return (
-    <section className="lt ui-solid" aria-label={wrong ? 'Revise the lesson' : 'Learn this in a lesson'}>
+    <section className="lt" aria-label={wrong ? 'Revise the lesson' : 'Learn this in a lesson'}>
       <p className="lt-label">
         <BookOpen className="size-3.5" aria-hidden="true" /> {wrong ? 'Revise' : 'Learn this'}
       </p>
@@ -44,7 +44,8 @@ export function LearnThis({ pyq, wrong }: { pyq: string; wrong?: boolean }) {
             {t.subjectTitle && <span className="lt-subject"> · {t.subjectTitle}</span>}
             {t.blocks.length > 0 && (
               <span className="lt-blocks">
-                {t.blocks.slice(0, 4).map((b) => (
+                {/* Only sections with a title: a link must have words, and internal names ("viz") mean nothing to a reader. */}
+                {t.blocks.filter((b) => b.title?.trim()).slice(0, 4).map((b) => (
                   <Link key={b.id} to={`${NOTES_ROUTES.lesson(t.subject, t.lesson)}#${domId(b.id)}`} className="lt-block">
                     {b.title}
                   </Link>

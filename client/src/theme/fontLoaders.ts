@@ -79,18 +79,9 @@ export const SOLUTION_FONT_LOADERS: Record<string, Loader> = {
     ]),
 }
 
-const started = new Map<string, Promise<unknown>>()
 
-function load(key: string, loader: Loader | undefined): Promise<unknown> {
-  if (!loader) return Promise.resolve()
-  let p = started.get(key)
-  if (!p) {
-    p = loader().catch(() => started.delete(key))
-    started.set(key, p)
-  }
-  return p
-}
-
-export const loadUiFont = (id: string) => load(`ui:${id}`, UI_FONT_LOADERS[id] ?? DISPLAY_FONT_LOADERS[id])
-export const loadCodeFont = (id: string) => load(`code:${id}`, CODE_FONT_LOADERS[id])
-export const loadSolutionFont = (id: string) => load(`solution:${id}`, SOLUTION_FONT_LOADERS[id])
+// Nexora Ink uses only its five faces (docs/redesign/01 §5), all imported in
+// main.tsx: the old look's pickable fonts are never fetched.
+export const loadUiFont = (_id: string) => Promise.resolve()
+export const loadCodeFont = (_id: string) => Promise.resolve()
+export const loadSolutionFont = (_id: string) => Promise.resolve()

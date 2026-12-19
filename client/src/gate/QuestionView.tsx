@@ -7,6 +7,7 @@ import { AlertTriangle, ExternalLink, Link2, PenLine, Trophy, Users } from 'luci
 import { useAuth } from '@/context/AuthContext'
 import { AddToContest } from '@/components/contests/hosted/Pickers'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import { useAgentPageContext } from '@/context/AgentContext'
 import { Inline, Markdown } from '@/learn/md'
 import { AnswerField, CheckButton, Masthead, NextQuestion, OptionList, OptionRow, QuestionActions, QuestionCard, QuestionHint, QuestionText, SolutionBlock, TextAction, Verdict, type OptionState } from '@/components/question/Question'
@@ -25,6 +26,7 @@ import { SimilarStrip } from './practice/SimilarStrip'
 import { RelatedQuestions } from './notes/RelatedQuestions'
 import { LearnThis } from './notes/LearnThis'
 
+import './ink/gate-question-ink.css'
 const GateSolution = lazy(() => import('./solution/GateSolution'))
 const HandSolutions = lazy(() => import('@/components/hand/HandSolutions').then((m) => ({ default: m.HandSolutions })))
 const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => ({ default: m.ExplainVideos })))
@@ -33,9 +35,10 @@ const MembersHandwriting = lazy(() => import('@/components/hand/HandSolutions').
 /* ── Small pieces ───────────────────────────────────────────────────────── */
 
 export function SubjectChip({ subject, topic, name, topicName }: { subject: string; topic?: string; name?: string; topicName?: string }) {
+  const ink = useInk()
   return (
-    <span className="min-w-0 text-[12px] leading-snug text-text-muted" title={topicName || topic}>
-      <span className="font-medium text-text-secondary">{name ?? subject.toUpperCase()}</span>
+    <span className={ink ? 'qc-topic' : 'min-w-0 text-[12px] leading-snug text-text-muted'} title={topicName || topic}>
+      <span className={ink ? 'qc-topic-subject' : 'font-medium text-text-secondary'}>{name ?? subject.toUpperCase()}</span>
       {topicName && <> · {topicName}</>}
     </span>
   )
@@ -88,6 +91,7 @@ export function QuestionView({
   onAttempt,
   onRated,
   onNext,
+  gradeLater = false,
 }: {
   q: GateQuestion
   subjectName?: string
@@ -113,8 +117,11 @@ export function QuestionView({
   onRated?: (c: 1 | 2 | 3) => void
   /** Enter after answering moves on (review / daily flows). */
   onNext?: () => void
+  /** The page grades recall itself (Ink review, 04 §3.7): hide the confidence row and hold a right answer until setGrade. */
+  gradeLater?: boolean
 }) {
   const review = initialPick !== undefined
+  const ink = useInk()
   const [showSolution, setShowSolution] = useState(initialShowSolution)
   const [handSignal, setHandSignal] = useState(0)
   const [userPick, setUserPick] = useState<Pick>(initialPick)
@@ -168,20 +175,21 @@ export function QuestionView({
     const timeMs = Math.round(timer.read())
     setMyTime(timeMs)
     setOutcome(o)
-    recordAttempt({ questionId: q.id, response: response ?? null, timeMs, mode, outcome: o, ...extra }, { hold: o === 'correct' })
+    recordAttempt({ questionId: q.id, response: response ?? null, timeMs, mode, outcome: o, ...extra }, { hold: o === 'correct', holdMs: gradeLater ? 10 * 60_000 : undefined })
     onAttempt?.({ questionId: q.id, outcome: o, timeMs })
     // A teacher on screen reacts to the grade; never in a test.
     if (mode !== 'test' && (o === 'correct' || o === 'wrong' || o === 'partial')) teacherReact(o === 'wrong' ? 'incorrect' : o)
   }
 
   // Leaving the question: send a held attempt; an ungraded self-check counts as seen.
-  const pending = useRef({ selfOpen: false, recorded: false, mode })
+  const pending = useRef({ selfOpen: false, recorded: false, mode, gradeLater })
   useEffect(() => {
-    pending.current = { selfOpen: hasChecked && selfCheck && !review, recorded: outcome !== null, mode }
+    pending.current = { selfOpen: hasChecked && selfCheck && !review, recorded: outcome !== null, mode, gradeLater }
   })
   useEffect(
     () => () => {
-      releaseAttempt(q.id)
+      // With gradeLater the page sends the held answer with its grade (setGrade), so undo can still change it.
+      if (!pending.current.gradeLater) releaseAttempt(q.id)
       const p = pending.current
       if (p.selfOpen && !p.recorded) recordAttempt({ questionId: q.id, response: null, timeMs: 0, mode: p.mode, outcome: 'revealed', revealed: true })
     },
@@ -238,7 +246,7 @@ export function QuestionView({
       const t = e.target as HTMLElement | null
       if (t && (t.closest('input, textarea, select, [contenteditable="true"]') || t.closest('[role="dialog"]'))) return
       const k = e.key
-      if (outcome === 'correct' && /^[1-3]$/.test(k)) {
+      if (outcome === 'correct' && /^[1-3]$/.test(k) && !gradeLater) {
         e.preventDefault()
         rate(Number(k) as 1 | 2 | 3)
         return
@@ -260,7 +268,7 @@ export function QuestionView({
       } else if ((k === 'n' || k === 'N') && insights) {
         e.preventDefault()
         note.current?.focus()
-      } else if ((k === 'c' || k === 'C') && outcome === 'correct') {
+      } else if ((k === 'c' || k === 'C') && outcome === 'correct' && !gradeLater) {
         e.preventDefault()
         rate(conf === null ? 2 : (((conf % 3) + 1) as 1 | 2 | 3))
       }
@@ -270,7 +278,7 @@ export function QuestionView({
   })
 
   const negative = q.type === 'MCQ' && q.marks ? `−${(q.marks / 3).toFixed(2)}` : '0'
-  const showTimer = !review && !compact
+  const showTimer = !review && !compact && !gradeLater
   const clock = fmtClock(answered && myTime != null ? myTime / 1000 : timer.seconds)
   const keyText = formatKey(q)
   const practiceHref = `/gate/practice?subject=${encodeURIComponent(q.subject)}`
@@ -286,7 +294,7 @@ export function QuestionView({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-gate-q>
       <QuestionCard
         id={q.id}
         masthead={
@@ -316,13 +324,13 @@ export function QuestionView({
             <OutcomeDot outcome={progress.outcome} className="mr-1" />
             <BookmarkButton questionId={q.id} />
             {contestable && (
-              <button type="button" onClick={() => setToContest(true)} className="ed-icon-btn" title="Add to a contest" aria-label="Add to a contest">
+              <button type="button" onClick={() => setToContest(true)} className={ink ? 'qc-icon-btn' : 'ed-icon-btn'} title="Add to a contest" aria-label="Add to a contest">
                 <Trophy className="size-4" />
               </button>
             )}
             {contestable && toContest && <AddToContest open onClose={() => setToContest(false)} kind="gate" refId={q.id} title={`${paperLabel(q)}, ${qLabel(q)}`} />}
             {onOpen && (
-              <button type="button" onClick={onOpen} className="ed-icon-btn" title="Open in practice" aria-label="Open in practice">
+              <button type="button" onClick={onOpen} className={ink ? 'qc-icon-btn' : 'ed-icon-btn'} title="Open in practice" aria-label="Open in practice">
                 <Link2 className="size-4" />
               </button>
             )}
@@ -395,7 +403,7 @@ export function QuestionView({
             tone={isUserCorrect ? 'right' : !hasPick ? 'neutral' : 'wrong'}
             focus={!review}
             detail={
-              <span className="ed-mono text-[12px]">
+              <span className={ink ? 'qc-num' : 'ed-mono text-[12px]'}>
                 {isUserCorrect ? `+${q.marks ?? 1}` : hasPick ? negative : '0'} marks
               </span>
             }
@@ -412,12 +420,12 @@ export function QuestionView({
 
         {hasChecked && selfCheck && (
           <div className="qc-verdict" data-tone="neutral" role="status">
-            <p className="ed-label ed-muted m-0">Answer key</p>
+            <p className={cn(ink ? 'qc-kicker' : 'ed-label ed-muted', 'm-0')}>Answer key</p>
             <div className="qc-text mt-2">
               <Markdown md={keyText} className="[&_p]:!m-0" />
             </div>
             {!review && (
-              <p className="ed-ui-sm ed-ink-2 mt-3 mb-0 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <p className={cn(ink ? 'qc-quiet' : 'ed-ui-sm ed-ink-2', 'mt-3 mb-0 flex flex-wrap items-center gap-x-4 gap-y-1')}>
                 Did you get it?
                 <TextAction disabled={selfGrade !== null} aria-pressed={selfGrade === true} onClick={() => grade(true)} className={cn(selfGrade === true && 'font-semibold')}>
                   Yes
@@ -431,8 +439,8 @@ export function QuestionView({
         )}
 
         {/* Confidence (feeds spaced repetition) */}
-        {outcome === 'correct' && !review && (
-          <div className="ed-ui-sm ed-ink-2 flex flex-wrap items-center gap-x-5 gap-y-2" role="group" aria-label="How sure were you?">
+        {outcome === 'correct' && !review && !gradeLater && (
+          <div className={cn(ink ? 'qc-quiet' : 'ed-ui-sm ed-ink-2', 'flex flex-wrap items-center gap-x-5 gap-y-2')} role="group" aria-label="How sure were you?">
             <span>How sure were you?</span>
             {CONFIDENCE.map(({ c, label, hint }) => {
               const days = scheduleLocal(reviewBefore, 'correct', c).intervalDays
@@ -442,9 +450,9 @@ export function QuestionView({
                   onClick={() => rate(c)}
                   aria-pressed={conf === c}
                   title={`${hint}: next review in ${days} day${days === 1 ? '' : 's'} (key ${c})`}
-                  className={cn(conf === c && 'font-semibold !text-[var(--ed-ink)] !decoration-current')}
+                  className={cn(conf === c && (ink ? 'qc-on' : 'font-semibold !text-[var(--ed-ink)] !decoration-current'))}
                 >
-                  {label} <span className="ed-mono ed-muted text-[11px] no-underline">{fmtInterval(days)}</span>
+                  {label} <span className={ink ? 'qc-num qc-num-quiet' : 'ed-mono ed-muted text-[11px] no-underline'}>{fmtInterval(days)}</span>
                 </TextAction>
               )
             })}
@@ -495,7 +503,7 @@ export function QuestionView({
             <AnimatePresence initial={false}>
               {showSolution && (
                 <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
-                  <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-bg-surface-2" />}>
+                  <Suspense fallback={<div className={ink ? 'qc-skel' : 'h-40 animate-pulse rounded-2xl bg-bg-surface-2'} />}>
                     <GateSolution q={q} state={solution} />
                   </Suspense>
                   {mode !== 'test' && <LearnThis pyq={q.id} wrong={outcome === 'wrong'} />}
@@ -506,7 +514,7 @@ export function QuestionView({
                     </Suspense>
                   )}
                   {q.reviewNote && (
-                    <p className="ed-ui-sm ed-ink-2 mt-4 mb-0 flex items-start gap-2 border-l-2 border-state-warning pl-3">
+                    <p className={cn(ink ? 'qc-quiet qc-warn-note' : 'ed-ui-sm ed-ink-2 border-l-2 border-state-warning pl-3', 'mt-4 mb-0 flex items-start gap-2')}>
                       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-state-warning" aria-hidden="true" />
                       <span><Inline text={q.reviewNote} /></span>
                     </p>

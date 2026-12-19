@@ -338,11 +338,30 @@ function Questions({
 }
 
 /** The lesson's check: any score counts toward done; the reasons are the lesson. */
-export function CheckBox({ t, blocks, lesson, best, onCheck }: { t: Translator; blocks: Blocks; lesson: Lesson; best: number | null; onCheck: (answers: Record<string, string>) => Promise<CheckAnswer> }) {
+export function CheckBox({
+  t,
+  blocks,
+  lesson,
+  best,
+  onCheck,
+  varies = false,
+  onAgain,
+}: {
+  t: Translator
+  blocks: Blocks
+  lesson: Lesson
+  best: number | null
+  onCheck: (answers: Record<string, string>) => Promise<CheckAnswer>
+  /** the check is a seeded variant: each try gets new values (VALUE.md V2) */
+  varies?: boolean
+  /** after a try, before the next one (a new variant) */
+  onAgain?: () => void
+}) {
   const [result, setResult] = useState<CheckAnswer | null>(null)
   const total = lesson.check.length
   return (
     <div className="el-box ui-solid">
+      {varies && <p className="el-note">{t('eng.ui.check.variant')}</p>}
       <Questions
         t={t}
         blocks={blocks}
@@ -350,7 +369,10 @@ export function CheckBox({ t, blocks, lesson, best, onCheck }: { t: Translator; 
         submitLabel={t('eng.ui.check.submit')}
         onSubmit={async (answers) => setResult(await onCheck(answers))}
         result={result}
-        onAgain={() => setResult(null)}
+        onAgain={() => {
+          setResult(null)
+          onAgain?.()
+        }}
         status={result ? t('eng.ui.check.score', { correct: result.correct, total }) : best !== null ? t('eng.ui.check.best', { correct: Math.round(best * total), total }) : null}
       />
     </div>
