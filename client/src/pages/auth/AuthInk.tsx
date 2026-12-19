@@ -449,7 +449,7 @@ export default function AuthInk() {
         <Signature to={firstLine} />
         <AuthTitle>{oauthStep ? 'Almost there' : 'Make an account'}</AuthTitle>
         <p className="ai-lead">
-          {oauthStep ? `Connected with ${viaName}. Choose your username.` : closed ? 'New accounts are paused right now.' : inviteOnly ? 'Sign-ups are by invitation. Use the name or email you were invited with.' : 'Free, no card. One account for every lesson, problem and paper.'}
+          {oauthStep ? `Connected with ${viaName}. Choose your username.` : closed ? 'New accounts are paused right now.' : inviteOnly ? 'Sign-ups are by invitation. Use the name or email you were invited with.' : 'Free, no card. One account for everything.'}
         </p>
         {closed ? (
           <div className="ai-stack">
@@ -477,11 +477,11 @@ export default function AuthInk() {
               </Field>
               {!oauthStep && (
                 <>
-                  <Field id="new-email" label="Email" invalid={error?.field === 'email'} hint={fieldError('email') ?? <Hint>For password resets. Never shown to anyone.</Hint>}>
-                    <input id="new-email" name="email" type="email" className="ai-input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} />
+                  <Field id="new-email" label="Email" aside={<span className="ai-aside" id="new-email-note">For resets only, never shown</span>} invalid={error?.field === 'email'} hint={fieldError('email')}>
+                    <input id="new-email" name="email" type="email" className="ai-input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} aria-describedby="new-email-note" />
                   </Field>
-                  <Field id="new-password" label="Password" invalid={error?.field === 'password'} hint={fieldError('password') ?? <Hint>{MIN_PASSWORD} or more characters. A short sentence works well.</Hint>}>
-                    <input ref={passwordRef} id="new-password" name="password" type={showPw ? 'text' : 'password'} className="ai-input" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" maxLength={200} {...{ passwordrules: `minlength: ${MIN_PASSWORD}; maxlength: 200;` }} aria-invalid={error?.field === 'password' || undefined} />
+                  <Field id="new-password" label="Password" aside={<span className="ai-aside" id="new-password-note">{MIN_PASSWORD} or more characters</span>} invalid={error?.field === 'password'} hint={fieldError('password')}>
+                    <input ref={passwordRef} id="new-password" name="password" type={showPw ? 'text' : 'password'} className="ai-input" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" aria-describedby="new-password-note" maxLength={200} {...{ passwordrules: `minlength: ${MIN_PASSWORD}; maxlength: 200;` }} aria-invalid={error?.field === 'password' || undefined} />
                     <EyeButton shown={showPw} onToggle={() => setShowPw((v) => !v)} />
                   </Field>
                 </>

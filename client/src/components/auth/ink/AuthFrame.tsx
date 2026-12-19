@@ -2,9 +2,13 @@
   Nexora Ink: the bare frame of every sign-in screen (docs/redesign/06 B0).
   In the landing's look (owner's pick 2026-12-18, Brilliant's style; research in
   docs/redesign/polish/research/landing-signin.md): warm paper, the wordmark top
-  left, Light · Dark top right, one centred white card, and on wide screens two of
-  the landing's live lesson cards resting either side, out of the way. One footer
-  line. Nothing else: no sidebar, top bar, ⌘K, Ask or mic.
+  left, Light · Dark top right, one centred white card. Either side, on wide
+  screens, a lesson card floats and keeps changing: five real lessons in turn, each
+  writing its working line by line (owner's ask 2026-12-19: never static, minimal,
+  the equations dynamic; LiveLesson.tsx). Narrow screens get one slim strip with
+  the newest line under the card. The page is one screen tall and never scrolls
+  (docs/redesign/polish/research/signin-motion.md). One footer line. Nothing
+  else: no sidebar, top bar, ⌘K, Ask or mic.
 */
 import { useEffect, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
@@ -14,10 +18,10 @@ import { LogoMark } from '@/components/brand/Logo'
 import { DESKTOP_DOWNLOADS, detectDesktopOs, inDesktopApp, type DesktopOs } from '@/lib/desktopApp'
 import { Icon } from '@/components/icon/Icon'
 import { CircleAlert, Info } from '@/components/icon/lucide'
-import { ArtBfs, ArtSearch, LessonCard } from '@/pages/landing/cards'
-import { useOnScreen } from '@/pages/landing/useOnScreen'
 import { Backdrop } from '@/pages/landing/Backdrop'
+import { LessonStrip, LessonsPause, LiveLesson, LESSON_NAMES } from './LiveLesson'
 import './auth-ink.css'
+import './live-lesson.css'
 
 const SIGNED_KEY = 'nexora:signed'
 
@@ -63,26 +67,25 @@ function AppLinks() {
   )
 }
 
-/** Two of the landing's lesson cards, resting either side of the form on wide screens. */
-function Decor() {
-  const [ref, on] = useOnScreen<HTMLDivElement>()
+/** Two lesson cards floating either side of the form on wide screens, each always playing. */
+function Decor({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
   return (
-    <div ref={ref} className="ai-decor" data-play={on || undefined} aria-hidden="true">
+    <div className="ai-decor">
+      <p className="sr-only">Short lessons play beside the form: {LESSON_NAMES.join(', ')}, each with its working.</p>
       <div className="ai-decor-l">
-        <LessonCard to="/courses/dsa" tone="blue" subject="Algorithms" ask="Find 42. How many looks does it take?" tabIndex={-1}>
-          <ArtSearch />
-        </LessonCard>
+        <LiveLesson start={0} paused={paused} side="l" />
       </div>
       <div className="ai-decor-r">
-        <LessonCard to="/courses/algo" tone="jade" subject="Graphs" ask="Which nodes does BFS visit second?" tabIndex={-1}>
-          <ArtBfs />
-        </LessonCard>
+        <LiveLesson start={2} paused={paused} side="r" />
+        <LessonsPause paused={paused} onToggle={onToggle} />
       </div>
     </div>
   )
 }
 
 export function AuthFrame({ children, colophon = true }: { children: ReactNode; colophon?: boolean }) {
+  const [paused, setPaused] = useState(false)
+  const toggle = () => setPaused((p) => !p)
   return (
     <div className="ai-page">
       <Backdrop />
@@ -97,10 +100,16 @@ export function AuthFrame({ children, colophon = true }: { children: ReactNode; 
         <ModeSwitch />
       </header>
       <main className="ai-body">
-        {colophon && <Decor />}
+        {colophon && <Decor paused={paused} onToggle={toggle} />}
         <div className="ai-col" id="ai-form">
           {children}
         </div>
+        {colophon && (
+          <div className="ai-strip">
+            <LessonStrip paused={paused} />
+            <LessonsPause paused={paused} onToggle={toggle} />
+          </div>
+        )}
       </main>
       <footer className="ai-foot">
         <p>Passwords are stored hashed. Reset links work once and expire in 30 minutes.</p>

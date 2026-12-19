@@ -3,7 +3,10 @@
   Every rule is under :root[data-ui='ink']; members see the old sign-in until the flip.
   The landing's look (owner's pick 2026-12-18): warm paper with a drifting dot field,
   one white card, filled fields, pill buttons and the green call to action with a lip
-  (docs/redesign/polish/research/landing-signin.md).
+  (docs/redesign/polish/research/landing-signin.md). Owner's ask 2026-12-19: the
+  lesson cards beside the form never stand still (live-lesson.css), and the page is one
+  screen with no scrolling: the page is exactly one viewport tall (svh) and the spacing
+  shrinks with the height (docs/redesign/polish/research/signin-motion.md).
 */
 
 :root[data-ui='ink'] .ai-page {
@@ -17,16 +20,16 @@
   --lp-lip: #0d5a2a;
   position: relative;
   isolation: isolate;
-  min-height: 100dvh;
+  block-size: 100vh;
+  block-size: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-columns: minmax(0, 1fr);
   background-color: var(--lp-bg);
   color: var(--text);
   font-family: var(--font-ui);
   font-feature-settings: var(--ui-features);
-  scroll-padding-bottom: 96px;
-  overflow-x: clip;
+  overflow: hidden;
 }
 :root[data-ui='ink'][data-mode='dark'] .ai-page,
 :root[data-ui='ink'].dark:not([data-mode]) .ai-page {
@@ -55,7 +58,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s4);
-  padding: 20px clamp(20px, 5vw, 48px);
+  padding: clamp(10px, 2.4vh, 20px) clamp(20px, 5vw, 48px);
 }
 /* The living background is pages/landing/Backdrop.tsx (backdrop.css). */
 :root[data-ui='ink'] .ai-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; font-size: 17px; letter-spacing: -0.015em; }
@@ -68,16 +71,21 @@
 :root[data-ui='ink'] .ai-body {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 448px);
+  grid-template-columns: minmax(0, 464px);
   justify-content: center;
-  align-content: start;
-  padding: clamp(24px, 6vh, 72px) var(--s5) var(--s7);
+  align-content: safe center;
+  min-block-size: 0;
+  padding: clamp(4px, 1.5vh, 16px) var(--s5);
+  /* Only if a screen is truly too short (a phone keyboard, 200% zoom) does this area scroll; the page never does. */
+  overflow-y: auto;
+  scrollbar-width: none;
 }
+:root[data-ui='ink'] .ai-body::-webkit-scrollbar { display: none; }
 :root[data-ui='ink'] .ai-col {
   position: relative;
   z-index: 1;
   min-inline-size: 0;
-  padding: 44px 44px 36px;
+  padding: clamp(22px, 4.6vh, 44px) clamp(24px, 3vw, 44px) clamp(20px, 3.8vh, 36px);
   border-radius: 28px; /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
   background-color: var(--lp-card);
   box-shadow: var(--lp-shadow);
@@ -85,25 +93,27 @@
 }
 @keyframes ai-rise { from { opacity: 0; transform: translateY(16px); } }
 
-/* Two lesson cards either side, standing straight and floating, each playing its lesson; wide screens only. */
+/* Two live lesson cards either side, floating, always changing; wide screens only (live-lesson.css). */
 :root[data-ui='ink'] .ai-decor { display: none; }
-@media (min-width: 1120px) {
+@media (min-width: 1120px) and (min-height: 560px) {
   :root[data-ui='ink'] .ai-decor { display: block; position: absolute; inset: 0; pointer-events: none; }
   :root[data-ui='ink'] .ai-decor-l,
-  :root[data-ui='ink'] .ai-decor-r { position: absolute; top: clamp(80px, 16vh, 160px); }
-  :root[data-ui='ink'] .ai-decor-l { right: calc(50% + 300px); }
-  :root[data-ui='ink'] .ai-decor-r { left: calc(50% + 300px); top: clamp(200px, 32vh, 300px); }
-  :root[data-ui='ink'] .ai-decor .lc { pointer-events: none; }
-  :root[data-ui='ink'] .ai-decor[data-play] .ai-decor-l .lc { animation: ai-bob-l 7s ease-in-out infinite; }
-  :root[data-ui='ink'] .ai-decor[data-play] .ai-decor-r .lc { animation: ai-bob-r 7s -3.5s ease-in-out infinite; }
+  :root[data-ui='ink'] .ai-decor-r { position: absolute; display: grid; justify-items: end; gap: 10px; }
+  :root[data-ui='ink'] .ai-decor-l { right: calc(50% + 264px); top: clamp(8px, 7%, 72px); }
+  :root[data-ui='ink'] .ai-decor-r { left: calc(50% + 264px); bottom: clamp(8px, 7%, 72px); }
+  :root[data-ui='ink'] .ai-decor .ll-pause { pointer-events: auto; }
 }
-@keyframes ai-bob-l { 50% { transform: translateY(-14px); } }
-@keyframes ai-bob-r { 50% { transform: translateY(-14px); } }
+/* Narrow screens: one slim strip under the card, when there is room for it. */
+:root[data-ui='ink'] .ai-strip { display: none; }
+@media (max-width: 1119.98px) and (min-height: 820px) {
+  :root[data-ui='ink'] .ai-strip { display: flex; align-items: center; gap: var(--s2); margin-block-start: clamp(10px, 2vh, 20px); min-inline-size: 0; }
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-strip { display: none; }
+}
 
 :root[data-ui='ink'] .ai-foot {
   display: grid;
-  gap: 4px;
-  padding: var(--s5) var(--s5) var(--s6);
+  gap: 2px;
+  padding: clamp(6px, 1.6vh, 16px) var(--s5) clamp(8px, 2vh, 20px);
   text-align: center;
   font-size: var(--t-cap);
   line-height: var(--lh-cap);
@@ -113,7 +123,9 @@
 :root[data-ui='ink'] .ai-foot a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
 
 /* The signature: the mark, written once. */
-:root[data-ui='ink'] .ai-mark { display: block; inline-size: fit-content; margin: 0 auto var(--s5); color: var(--text); }
+:root[data-ui='ink'] .ai-mark { display: block; inline-size: fit-content; margin: 0 auto clamp(8px, 2vh, 20px); color: var(--text); }
+/* Short screens: the wordmark is already at the top, so the mark steps aside for the form. */
+@media (max-height: 820px) { :root[data-ui='ink'] .ai-mark { display: none; } }
 :root[data-ui='ink'] .ai-sign path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -152,8 +164,8 @@
   line-height: var(--lh-ui);
   color: var(--text-2);
 }
-:root[data-ui='ink'] .ai-stack { display: grid; gap: var(--s2); margin-block-start: var(--s6); }
-:root[data-ui='ink'] .ai-form { display: grid; gap: var(--s5); }
+:root[data-ui='ink'] .ai-stack { display: grid; gap: var(--s2); margin-block-start: clamp(14px, 3.2vh, 32px); }
+:root[data-ui='ink'] .ai-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 2.2vh, 20px); }
 :root[data-ui='ink'] .ai-step { animation: ai-fade var(--d-page) var(--ease-enter) both; }
 @keyframes ai-fade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -192,7 +204,7 @@
   display: flex;
   align-items: center;
   gap: var(--s3);
-  margin-block: var(--s5);
+  margin-block: clamp(10px, 2.2vh, 20px);
   font-size: var(--t-sm);
   color: var(--text-3);
 }
@@ -321,7 +333,7 @@
 @keyframes ai-spin { to { transform: rotate(1turn); } }
 
 /* Quiet text links under the button. */
-:root[data-ui='ink'] .ai-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); margin-block-start: var(--s5); font-size: var(--t-sm); }
+:root[data-ui='ink'] .ai-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); margin-block-start: clamp(8px, 2vh, 20px); font-size: var(--t-sm); }
 :root[data-ui='ink'] .ai-link {
   padding: var(--s1) 0;
   border: 0;
@@ -356,10 +368,10 @@
 
 /* Phone: no card, the column fills the screen; 16px gutters (24 from 390), bigger targets. */
 @media (max-width: 639px) {
-  :root[data-ui='ink'] .ai-top { padding: var(--s4); }
-  :root[data-ui='ink'] .ai-body { padding: var(--s5) var(--s4) var(--s5); }
-  :root[data-ui='ink'] .ai-col { padding: 32px 20px 24px; border-radius: 24px; } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
-  :root[data-ui='ink'] .ai-foot { padding: var(--s4); }
+  :root[data-ui='ink'] .ai-top { padding: 10px var(--s4); }
+  :root[data-ui='ink'] .ai-body { padding: 4px var(--s3); }
+  :root[data-ui='ink'] .ai-col { padding: clamp(18px, 3.6vh, 32px) 18px clamp(16px, 3vh, 24px); border-radius: 24px; } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  :root[data-ui='ink'] .ai-foot { padding: 6px var(--s4) 10px; }
   :root[data-ui='ink'] .ai-title { font-size: 30px; line-height: 36px; }
   :root[data-ui='ink'] .ai-input { font-size: 17px; }
 }
@@ -369,9 +381,17 @@
   :root[data-ui='ink'] .ai-body { padding-inline: var(--s5); }
 }
 
+@media (max-height: 760px) {
+  :root[data-ui='ink'] .ai-input { block-size: 44px; }
+  :root[data-ui='ink'] .ai-provider { min-block-size: 44px; }
+  :root[data-ui='ink'] .ai-primary { min-block-size: 46px; }
+  :root[data-ui='ink'] .ai-field { gap: 4px; }
+  :root[data-ui='ink'] .ai-title { font-size: 30px; line-height: 36px; }
+  :root[data-ui='ink'] .ai-lead { margin-block-start: 4px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :root[data-ui='ink'] .ai-col,
-  :root[data-ui='ink'] .ai-decor .lc { animation: none !important; }
+  :root[data-ui='ink'] .ai-col { animation: none !important; }
   :root[data-ui='ink'] .ai-sign path { animation: none; stroke-dashoffset: 0; }
   :root[data-ui='ink'] .ai-sign circle,
   :root[data-ui='ink'] .ai-stop[data-placed] { animation: none; opacity: 1; }
@@ -383,3 +403,27 @@
 @media (max-width: 639px) {
   :root[data-ui='ink'] .ai-app { display: none; }
 }
+/* A short note beside a field's label ("8 or more characters"), so no line is spent under the field. */
+:root[data-ui='ink'] .ai-aside { font-size: var(--t-cap); line-height: var(--lh-cap); color: var(--text-2); text-align: end; }
+/* Sign-up has the most fields: the mark steps aside on it, and on short phones the lead and the footer line too. */
+:root[data-ui='ink'] .ai-page:has(#new-email) .ai-mark { display: none; }
+@media (max-width: 639px) and (max-height: 760px) {
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-lead,
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-foot { display: none; }
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-or { margin-block: 8px; }
+}
+@media (max-height: 800px) {
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-lead { display: none; }
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-stack { margin-block-start: clamp(10px, 2vh, 16px); }
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-or { margin-block: 8px; }
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-form { gap: 10px; }
+  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-foot { display: none; }
+}
+/* Wide screens: the footer is one line. */
+@media (min-width: 1024px) {
+  :root[data-ui='ink'] .ai-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; }
+}
+:root[data-ui='ink'] .ai-field { grid-template-columns: minmax(0, 1fr); }
+:root[data-ui='ink'] .ai-label-row { flex-wrap: wrap; }
+/* The sign-in page never scrolls, so it keeps no room for a scroll bar (the app reserves one elsewhere). */
+:root[data-ui='ink']:has(.ai-page) { scrollbar-gutter: auto; overflow: hidden; }

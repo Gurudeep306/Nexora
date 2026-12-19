@@ -1,0 +1,100 @@
+/* The sign-in page's live lesson cards (LiveLesson.tsx). Minimal and premium: a white
+   card like the form's, one tinted stage whose colour follows the lesson, the working in
+   the reading serif writing itself line by line. Transform, opacity and clip only; it
+   floats gently, and everything is still under reduced motion. */
+:root[data-ui='ink'] .ll {
+  --ll-tint: var(--hue-blue-3);
+  --ll-solid: var(--hue-blue-9);
+  --ll-text: var(--hue-blue-11);
+  display: grid;
+  gap: 12px;
+  inline-size: clamp(250px, 21vw, 316px);
+  padding: 14px 14px 12px;
+  border-radius: 24px; /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  background-color: var(--lp-card, var(--surface-1));
+  box-shadow: var(--lp-shadow);
+  animation: ll-float 9s ease-in-out infinite;
+}
+:root[data-ui='ink'] .ll[data-side='r'] { animation-delay: -4.5s; }
+@keyframes ll-float { 50% { transform: translateY(-10px); } }
+:root[data-ui='ink'] .ll[data-tone='jade'], :root[data-ui='ink'] .ll-strip[data-tone='jade'] { --ll-tint: var(--hue-jade-3); --ll-solid: var(--hue-jade-9); --ll-text: var(--hue-jade-11); }
+:root[data-ui='ink'] .ll[data-tone='violet'], :root[data-ui='ink'] .ll-strip[data-tone='violet'] { --ll-tint: var(--hue-violet-3); --ll-solid: var(--hue-violet-9); --ll-text: var(--hue-violet-11); }
+:root[data-ui='ink'] .ll[data-tone='amber'], :root[data-ui='ink'] .ll-strip[data-tone='amber'] { --ll-tint: var(--hue-amber-3); --ll-solid: var(--hue-amber-9); --ll-text: var(--hue-amber-11); }
+:root[data-ui='ink'] .ll[data-tone='ruby'], :root[data-ui='ink'] .ll-strip[data-tone='ruby'] { --ll-tint: var(--hue-ruby-3); --ll-solid: var(--hue-ruby-9); --ll-text: var(--hue-ruby-11); }
+
+/* Head: a dot in the lesson's colour, its name, and the step. */
+:root[data-ui='ink'] .ll-head-row { display: flex; align-items: center; gap: 8px; padding-inline: 4px; }
+:root[data-ui='ink'] .ll-dot { inline-size: 8px; block-size: 8px; border-radius: var(--r-full); background-color: var(--ll-solid); transition: background-color 700ms ease; }
+:root[data-ui='ink'] .ll-name { margin: 0; color: var(--text); font: 600 13px / 1.3 var(--font-ui); animation: ll-fade 600ms ease both; }
+:root[data-ui='ink'] .ll-step { margin-inline-start: auto; color: var(--text-2); font: 500 12px / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* The stage: the picture on the lesson's tint, then what happened, then the working. */
+:root[data-ui='ink'] .ll-stage { display: grid; gap: 10px; animation: ll-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ll-in { from { opacity: 0; transform: translateY(8px); } }
+:root[data-ui='ink'] .ll-art { padding: 12px 10px 6px; border-radius: 16px; background-color: var(--ll-tint); transition: background-color 700ms ease; } /* ink-allow radius: owner's Brilliant look for landing and sign-in */
+:root[data-ui='ink'] .ll-svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; font-family: var(--font-ui); }
+:root[data-ui='ink'] .ll-say { margin: 0; padding-inline: 4px; min-block-size: 2.9em; color: var(--text-2); font: 500 13px / 1.45 var(--font-ui); animation: ll-fade 500ms ease both; }
+@keyframes ll-fade { from { opacity: 0; } }
+
+/* The working: earlier lines quiet, the newest written in from the left. Four lines kept, so the card never jumps. */
+:root[data-ui='ink'] .ll-eqs { display: grid; gap: 0; min-block-size: calc(4 * 1.45em); align-content: start; padding-inline: 4px; font-size: 17px; }
+:root[data-ui='ink'] .ll-eq { margin: 0; color: var(--text-2); font: italic 400 17px / 1.45 var(--font-read); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root[data-ui='ink'] .ll-eq[data-latest] { color: var(--text); animation: ll-write 900ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes ll-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+:root[data-ui='ink'] .ll-eq sup, :root[data-ui='ink'] .ll-eq sub, :root[data-ui='ink'] .ll-strip sup { font-size: 0.7em; }
+
+/* Progress through the five lessons. */
+:root[data-ui='ink'] .ll-bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding-inline: 4px; }
+:root[data-ui='ink'] .ll-seg { display: block; block-size: 3px; border-radius: 2px; background-color: var(--lp-hair, var(--hair)); overflow: hidden; }
+:root[data-ui='ink'] .ll-seg > span { display: block; block-size: 100%; background-color: var(--ll-solid); transition: inline-size 600ms ease; }
+
+/* Drawings */
+:root[data-ui='ink'] .ll-cell rect { fill: var(--lp-card, var(--surface-1)); stroke: color-mix(in oklab, var(--ll-text) 22%, transparent); stroke-width: 1; transition: fill 400ms ease, opacity 400ms ease, stroke 400ms ease; }
+:root[data-ui='ink'] .ll-cell text { fill: var(--text); font-size: 12px; font-weight: 600; text-anchor: middle; transition: opacity 400ms ease; }
+:root[data-ui='ink'] .ll-cell[data-out] rect, :root[data-ui='ink'] .ll-cell[data-out] text { opacity: 0.32; }
+:root[data-ui='ink'] .ll-cell[data-at] rect { stroke: var(--ll-solid); stroke-width: 2; }
+:root[data-ui='ink'] .ll-cell[data-from] rect { stroke: color-mix(in oklab, var(--ll-solid) 55%, transparent); stroke-dasharray: 3 3; }
+:root[data-ui='ink'] .ll-cell[data-found] rect { fill: var(--ll-solid); }
+:root[data-ui='ink'] .ll-cell[data-found] text { fill: #fff; }
+:root[data-ui='ink'] .ll-idx { fill: var(--text-2) !important; font-size: 10px !important; font-weight: 500 !important; }
+:root[data-ui='ink'] .ll-ptr { transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1); }
+:root[data-ui='ink'] .ll-ptr path { fill: var(--ll-solid); }
+:root[data-ui='ink'] .ll-ptr text { fill: var(--ll-text); font-size: 11px; font-weight: 600; text-anchor: middle; }
+:root[data-ui='ink'] .ll-edge { stroke: color-mix(in oklab, var(--text) 20%, transparent); stroke-width: 1.5; transition: stroke 500ms ease; }
+:root[data-ui='ink'] .ll-edge[data-on] { stroke: var(--ll-solid); }
+:root[data-ui='ink'] .ll-node circle { fill: var(--lp-card, var(--surface-1)); stroke: color-mix(in oklab, var(--ll-text) 30%, transparent); stroke-width: 1.5; transition: fill 500ms ease, stroke 500ms ease; }
+:root[data-ui='ink'] .ll-node text { fill: var(--text); font-size: 11px; font-weight: 600; text-anchor: middle; transition: fill 500ms ease; }
+:root[data-ui='ink'] .ll-node[data-seen] circle { fill: var(--ll-solid); stroke: var(--ll-solid); }
+:root[data-ui='ink'] .ll-node[data-seen] text { fill: #fff; }
+:root[data-ui='ink'] .ll-node[data-now] circle { stroke: var(--text); stroke-width: 2.5; }
+:root[data-ui='ink'] .ll-bar { transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1); }
+:root[data-ui='ink'] .ll-bar rect { fill: var(--ll-solid); opacity: 0.85; }
+:root[data-ui='ink'] .ll-bar text { fill: var(--text-2); font-size: 10px; font-weight: 600; text-anchor: middle; }
+:root[data-ui='ink'] .ll-head { fill: var(--text-2); font-size: 12px; font-weight: 600; text-anchor: middle; }
+:root[data-ui='ink'] .ll-row rect { fill: var(--lp-card, var(--surface-1)); transition: fill 400ms ease; }
+:root[data-ui='ink'] .ll-row text { fill: var(--text); font-size: 12px; font-weight: 600; text-anchor: middle; }
+:root[data-ui='ink'] .ll-row[data-on] rect { fill: color-mix(in oklab, var(--ll-solid) 30%, var(--lp-card, var(--surface-1))); }
+:root[data-ui='ink'] .ll-row .ll-f { fill: var(--ll-text); }
+
+/* One Pause for every lesson (WCAG 2.2.2): under the right card, or beside the strip. */
+:root[data-ui='ink'] .ll-pause {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: 32px; block-size: 32px; border: 0; border-radius: var(--r-full);
+  background-color: var(--lp-card, var(--surface-1)); color: var(--text-2); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); cursor: pointer;
+}
+:root[data-ui='ink'] .ll-pause:hover { color: var(--text); }
+:root[data-ui='ink'] .ll-pause:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+
+/* Narrow screens: one slim strip with the newest line of working. */
+:root[data-ui='ink'] .ll-strip {
+  --ll-tint: var(--hue-blue-3); --ll-solid: var(--hue-blue-9); --ll-text: var(--hue-blue-11);
+  display: flex; align-items: baseline; gap: 10px; flex: 1; min-inline-size: 0;
+  padding: 8px 16px; border-radius: var(--r-full); background-color: var(--ll-tint); transition: background-color 700ms ease;
+  overflow: hidden; white-space: nowrap;
+}
+:root[data-ui='ink'] .ll-strip-name { flex: none; color: var(--ll-text); font: 600 12px / 1 var(--font-ui); }
+:root[data-ui='ink'] .ll-strip-eq { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font: italic 400 16px / 1.4 var(--font-read); animation: ll-write 900ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .ll, :root[data-ui='ink'] .ll *, :root[data-ui='ink'] .ll-strip, :root[data-ui='ink'] .ll-strip * { animation: none !important; transition: none !important; }
+}
