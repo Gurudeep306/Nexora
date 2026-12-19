@@ -11,13 +11,13 @@ const c = counts.courses
 
 /** "3,987" */
 export const gateQuestions = fmt(g.questions)
-/** "1,398" */
+/** Lessons in written chapters, e.g. "116" */
 export const lessons = fmt(c.lessons)
-/** "1,398 lessons across 66 subjects" */
-export const lessonsLine = `${fmt(c.lessons)} lessons across ${c.subjects} subjects`
-/** "1,398 lessons in 348 chapters" */
+/** "116 lessons across 5 courses" */
+export const lessonsLine = `${fmt(c.lessons)} lessons across ${c.ready} courses`
+/** "116 lessons in 25 chapters" */
 export const lessonsChapters = `${fmt(c.lessons)} lessons in ${c.chapters} chapters`
-/** "66 subjects" */
+/** "66 subjects" (5 ready, the rest coming soon) */
 export const subjects = `${c.subjects} subjects`
 
 const ci = counts.gate.cseIt

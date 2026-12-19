@@ -1,0 +1,76 @@
+/*
+  Admin → Server health under Nexora Ink (06 §F15). Prefix hli-: one strip
+  of facts, description lists, status as a dot and words, 24-hour trackers,
+  two budget meters, plain tables, and the danger zone last.
+*/
+:root[data-ui='ink'] .hli { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); padding-block-end: var(--s8); }
+:root[data-ui='ink'] .hli-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .hli-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-h4) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-sub { margin: 0; max-inline-size: 68ch; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-note { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-error { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-name { margin: 0; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-failed { display: grid; justify-items: start; gap: var(--s3); }
+:root[data-ui='ink'] .hli-failed p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+
+/* The strip */
+:root[data-ui='ink'] .hli-strip-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .hli-strip { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); margin: 0; }
+:root[data-ui='ink'] .hli-strip div { display: grid; gap: 2px; }
+:root[data-ui='ink'] .hli-strip dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-strip dd { margin: 0; }
+:root[data-ui='ink'] .hli-v { color: var(--text); font: var(--w-label) var(--t-h4) / var(--lh-sm) var(--font-ui); }
+
+/* Description list */
+:root[data-ui='ink'] .hli-kv { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
+:root[data-ui='ink'] .hli-kv div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--s3); padding-block: var(--s2); border-block-end: 1px solid var(--hair); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-kv dt { color: var(--text-2); }
+:root[data-ui='ink'] .hli-kv dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+
+/* Services */
+:root[data-ui='ink'] .hli-list { list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .hli-svc { display: grid; grid-template-columns: 10rem minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s4); padding-block: var(--s3); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .hli-svc .hli-name { font-weight: var(--w-label); color: var(--text); font-size: var(--t-sm); }
+:root[data-ui='ink'] .hli-status { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .hli-status[data-tone='ok'] .hli-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .hli-status[data-tone='warn'] .hli-dot { background-color: var(--warn); }
+:root[data-ui='ink'] .hli-status[data-tone='err'] .hli-dot { background-color: var(--err); }
+:root[data-ui='ink'] .hli-tracker { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); justify-content: flex-end; }
+:root[data-ui='ink'] .hli-bars { display: inline-flex; gap: 2px; }
+:root[data-ui='ink'] .hli-bar { inline-size: 5px; block-size: 18px; border-radius: 2px; background-color: color-mix(in oklab, var(--text-3) 60%, transparent); }
+:root[data-ui='ink'] .hli-bar[data-none] { background-color: color-mix(in oklab, var(--text-3) 30%, transparent); }
+:root[data-ui='ink'] .hli-bar[data-tone='ok'] { background-color: var(--ok); }
+:root[data-ui='ink'] .hli-bar[data-tone='warn'] { background-color: var(--warn); }
+:root[data-ui='ink'] .hli-bar[data-tone='err'] { background-color: var(--err); }
+
+/* Budget meters: a hairline track and an ink fill; the state is a word */
+:root[data-ui='ink'] .hli-meter { display: grid; gap: var(--s1); }
+:root[data-ui='ink'] .hli-meter-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-track { block-size: 4px; border-radius: 2px; background-color: var(--hair); overflow: hidden; }
+:root[data-ui='ink'] .hli-track > span { display: block; block-size: 100%; background-color: var(--text); }
+:root[data-ui='ink'] .hli-meter[data-state='near'] .hli-track > span { background-color: var(--warn); }
+:root[data-ui='ink'] .hli-meter[data-state='over'] .hli-track > span { background-color: var(--err); }
+
+/* Tables and disclosures */
+:root[data-ui='ink'] .hli-details > summary { display: inline-flex; min-block-size: 36px; align-items: center; color: var(--text); cursor: pointer; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-details > summary:focus-visible { outline: var(--focus-w, 2px) solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .hli-table { inline-size: 100%; border-collapse: collapse; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-table :is(th, td) { padding: var(--s2); border-block-end: 1px solid var(--hair); color: var(--text-2); text-align: start; vertical-align: top; }
+:root[data-ui='ink'] .hli-table thead th { font-weight: var(--w-label); white-space: nowrap; }
+:root[data-ui='ink'] .hli-table tbody th { color: var(--text); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .hli-num { text-align: end !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:root[data-ui='ink'] .hli-sql { color: var(--text); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-code); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .hli-vital { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+
+/* Danger zone */
+:root[data-ui='ink'] .hli-danger-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s4); border-radius: var(--r-sm); background-color: var(--surface-2); }
+:root[data-ui='ink'] .hli-danger-row .hli-danger-btn[data-slot='button'] { color: var(--err); }
+
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .hli-kv div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  :root[data-ui='ink'] .hli-svc { grid-template-columns: minmax(0, 1fr); }
+  :root[data-ui='ink'] .hli-tracker { justify-content: flex-start; }
+  :root[data-ui='ink'] .hli-wide { display: none; }
+}

@@ -12,6 +12,7 @@ import { ChevronLeft, ChevronRight, CircleCheck, PanelLeftClose, PanelLeftOpen, 
 import { Button } from '@/components/sc/button'
 import { LoadingBlock } from '@/components/ui'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import { useReaderPanels } from '@/components/reader/panels'
 import { useScrollSpy, type OutlineItem } from '@/components/reader/outlineSpy'
 import { Outline } from '@/components/reader/Outline'
@@ -26,6 +27,7 @@ import { LessonStage } from './LessonStage'
 import { line } from './text'
 import { AiCheckBox, CheckBox, CodeSlice, DrillBox, Md, PlacementPanel, PredictBox, PrivacyPanel, ProgressPanel, SourcesList } from './parts'
 import type { ProgressStore } from './store'
+import { useCheckVariant } from './checkVariant'
 import './player.css'
 
 export interface LessonPlayerProps {
@@ -82,6 +84,8 @@ function download(name: string, data: unknown) {
 
 export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, onChooseDevice, preview, pinStep }: LessonPlayerProps) {
   const t = useMemo(() => translator(lang), [lang])
+  // Under Nexora Ink the boxes are flat blocks drawn by player.css; the old material class is left off.
+  const ink = useInk()
   const panels = useReaderPanels()
   const [loaded, setLoaded] = useState<{ key: string; bundle: LessonBundle | null; titles: Record<string, string>; placement: PlacementBundle | null; failed: boolean } | null>(null)
   const [progress, setProgress] = useState<ProgressAnswer | null>(null)
@@ -102,6 +106,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
   }, [source, lesson, lang, loadKey])
   const current = loaded?.key === loadKey ? loaded : null
   const bundle = current?.bundle ?? null
+  const checkVariant = useCheckVariant(store, bundle, deeperEngines)
   const titles = current?.titles ?? {}
   const placement = current?.placement ?? null
   const failed = !!current?.failed
@@ -180,17 +185,36 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
         return (
           <>
             <Md text={blocks[s.id]} />
-            <CheckBox
-              t={t}
-              blocks={blocks}
-              lesson={lesson}
-              best={mine?.check ?? null}
-              onCheck={async (answers) => {
-                const r = await store.check(lesson, answers)
-                await refresh()
-                return r
-              }}
-            />
+            {checkVariant.varies && !checkVariant.variant ? (
+              <div className={ink ? 'el-box' : 'el-box ui-solid'}>
+                {checkVariant.failed ? (
+                  <p className="el-note" role="alert">
+                    {t('eng.ui.check.variant-failed')}{' '}
+                    <Button type="button" variant="outline" size="sm" onClick={checkVariant.next}>
+                      {t('eng.ui.check.again')}
+                    </Button>
+                  </p>
+                ) : (
+                  <p className="el-note" role="status">
+                    {t('eng.ui.check.variant-loading')}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <CheckBox
+                t={t}
+                blocks={checkVariant.blocks}
+                lesson={lesson}
+                best={mine?.check ?? null}
+                varies={checkVariant.varies}
+                onAgain={checkVariant.next}
+                onCheck={async (answers) => {
+                  const r = await store.check(lesson, answers, checkVariant.variant ?? undefined)
+                  await refresh()
+                  return r
+                }}
+              />
+            )}
           </>
         )
       case 'drill':
@@ -328,7 +352,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
               </div>
             ) : expert ? (
               <div className="nr-prose el-prose">
-                <div className="el-banner ui-solid">
+                <div className={ink ? 'el-banner' : 'el-banner ui-solid'}>
                   <p>{t('eng.ui.placement.expert')}</p>
                   <Button variant="outline" className="el-touch" aria-pressed={showWorked} onClick={() => setShowWorked((v) => !v)}>
                     {showWorked ? t('eng.ui.placement.fold-worked') : t('eng.ui.placement.show-worked')}
@@ -337,7 +361,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
               </div>
             ) : (
               <div className="nr-prose el-prose">
-                <div className="el-banner ui-solid">
+                <div className={ink ? 'el-banner' : 'el-banner ui-solid'}>
                   <p>{t('eng.ui.placement.offer')}</p>
                   <Button variant="outline" className="el-touch" onClick={() => setPlacementOpen(true)}>
                     {t('eng.ui.placement.take')}

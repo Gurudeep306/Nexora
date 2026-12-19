@@ -10,6 +10,7 @@ import type { Frame } from './model.ts'
 import { layoutRun, measureFrames, union, type FrameLayout } from './layout.ts'
 import { picture, planBeats, routeWires, tagRect, tagSpots, wiresOf, type RoutedWire } from './choreo.ts'
 import { Stage } from './Stage.tsx'
+import { useInk } from '../lib/ink.ts'
 import './motion.css'
 
 export function usePrefersReduced() {
@@ -58,11 +59,30 @@ export interface MotionStageProps {
   onPick?: (id: string) => void
   /** Change this number to play the change into the current index again ("Replay this step"). */
   replay?: number
+  /** Cut to each step without playing the change (Pause all figures, 03 §G2). */
+  paused?: boolean
 }
 
-export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, minWidth, className, selected, onPick, replay = 0 }: MotionStageProps) {
-  const reduced = usePrefersReduced()
+/** Is the element on screen? Changes off screen cut to their end (no animation frames spent there). */
+function useOnScreen(ref: React.RefObject<HTMLElement | null>) {
+  const [on, setOn] = useState(true)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver((es) => setOn(es.some((e) => e.isIntersecting)))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref])
+  return on
+}
+
+export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, minWidth, className, selected, onPick, replay = 0, paused = false }: MotionStageProps) {
+  const ink = useInk()
   const [wrapRef, width] = useWidth<HTMLDivElement>()
+  const onScreen = useOnScreen(wrapRef)
+  // Under Ink a paused or off-screen figure cuts too (03 §G2, G5); the old look keeps its behaviour.
+  const reduced = usePrefersReduced() || (ink && (paused || !onScreen))
+  const play = useMemo(() => ({ ink }), [ink])
   const n = frames.length
   const step = Math.max(0, Math.min(n - 1, index))
   const [from, setFrom] = useState(step)
@@ -115,7 +135,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
       return
     }
     setFrom(prev)
-    const ms = planBeats(frames[prev], layouts[prev], frames[step], layouts[step]).ms / speed
+    const ms = planBeats(frames[prev], layouts[prev], frames[step], layouts[step], play).ms / speed
     const t0 = performance.now()
     setT(0)
     const tick = (now: number) => {
@@ -125,7 +145,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
       else settled.current?.(step)
     }
     raf.current = requestAnimationFrame(tick)
-  }, [step, shown, reduced, layouts, frames, speed])
+  }, [step, shown, reduced, layouts, frames, speed, play])
 
   // Replay: play the change from the step before into this one again.
   const replayed = useRef(replay)
@@ -136,7 +156,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
     if (shown < 1 || reduced || !layouts.length) return
     const prev = shown - 1
     setFrom(prev)
-    const ms = planBeats(frames[prev], layouts[prev], frames[shown], layouts[shown]).ms / speed
+    const ms = planBeats(frames[prev], layouts[prev], frames[shown], layouts[shown], play).ms / speed
     const t0 = performance.now()
     setT(0)
     const tick = (now: number) => {
@@ -146,7 +166,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
       else settled.current?.(shown)
     }
     raf.current = requestAnimationFrame(tick)
-  }, [replay, shown, reduced, layouts, frames, speed])
+  }, [replay, shown, reduced, layouts, frames, speed, play])
 
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
   // New frames (a new input) are at rest at once.
@@ -154,16 +174,16 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
     settled.current?.(Math.max(0, Math.min(frames.length - 1, index)))
   }, [frames]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const cache = useMemo(() => new Map<string, RoutedWire[]>(), [frames, W, from, shown]) // eslint-disable-line react-hooks/exhaustive-deps
+  const cache = useMemo(() => new Map<string, RoutedWire[]>(), [frames, W, from, shown, ink]) // eslint-disable-line react-hooks/exhaustive-deps
   const pic = useMemo(() => {
     if (!layouts.length || !frames[shown]) return null
     const f = Math.min(from, n - 1)
-    return picture(frames[f], layouts[f], frames[shown], layouts[shown], f === shown ? 1 : t, undefined, cache)
-  }, [layouts, frames, from, shown, t, cache, n])
+    return picture(frames[f], layouts[f], frames[shown], layouts[shown], f === shown ? 1 : t, undefined, cache, play)
+  }, [layouts, frames, from, shown, t, cache, n, play])
 
   return (
     <div ref={wrapRef} className={`nm nm-embed${className ? ` ${className}` : ''}`} style={{ display: 'flex', justifyContent: 'center', minWidth: minWidth ? minWidth + 4 : 0 }}>
-      {pic && <Stage pic={pic} view={view} label={label} selected={selected} onPick={onPick} />}
+      {pic && <Stage pic={pic} view={view} label={label} selected={selected} onPick={onPick} ink={ink} />}
     </div>
   )
 }

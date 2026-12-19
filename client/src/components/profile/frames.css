@@ -1,0 +1,31 @@
+/* Animated frames around a profile picture (frames.tsx). Transform and opacity only; on screen only; still under reduced motion. */
+.pff { position: relative; display: inline-grid; place-items: center; flex: none; }
+.pff-svg { position: absolute; pointer-events: none; overflow: visible; }
+.pff-svg :is(.pff-spin) { transform-box: view-box; transform-origin: 50% 50%; }
+.pff-svg .pff-wave { transform-box: view-box; transform-origin: 50% 50%; }
+.pff-arc { fill: none; stroke: var(--fr); stroke-linecap: round; }
+.pff-head { fill: var(--fr); }
+.pff-track { fill: none; stroke: color-mix(in oklab, var(--fr) 34%, transparent); stroke-width: 2; }
+.pff-dot { fill: var(--fr); }
+.pff-wave { fill: none; stroke: var(--fr); stroke-width: 3; opacity: 0; }
+.pff-code { fill: var(--fr); font-family: ui-monospace, 'JetBrains Mono', monospace; font-weight: 700; }
+.pff-bead { fill: var(--fr); opacity: 0.3; }
+
+.pff[data-play] .pff-spin { animation: pff-spin 3.2s linear infinite; }
+.pff[data-play][data-frame='orbit'] .pff-spin,
+.pff[data-play][data-frame='code'] .pff-spin { animation-timing-function: linear; }
+@keyframes pff-spin { to { transform: rotate(360deg); } }
+.pff[data-play] .pff-wave { animation: pff-wave 2.7s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes pff-wave { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.22); opacity: 0; } }
+/* With motion off, a pulse frame shows one soft ring. */
+.pff:not([data-play]) .pff-wave:first-child { opacity: 0.45; transform: scale(1.08); }
+.pff[data-play] .pff-bead { animation: pff-bead 2.4s ease-in-out infinite; }
+@keyframes pff-bead { 0%, 100% { opacity: 0.25; } 20% { opacity: 1; } }
+
+/* The picture itself breathes a little while its frame plays. */
+.pff[data-play] > :first-child { animation: pff-breathe 6s ease-in-out infinite; }
+@keyframes pff-breathe { 50% { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pff * { animation: none !important; }
+}

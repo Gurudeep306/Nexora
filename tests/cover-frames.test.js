@@ -55,3 +55,55 @@ test('cover scenes: seeded, varied and on the canvas', async () => {
   }
   for (const s of A.cosmos('asha').stars) assert.ok(s.x >= 0 && s.x <= 800 && s.y >= 0 && s.y <= 200);
 });
+
+// The "Ideas" covers (client/src/components/profile/coverIdeas.ts): seeded,
+// true to their idea, and on the 800 × 200 canvas.
+test('ideas covers: seeded, true to the idea and on the canvas', async () => {
+  const I = await import(path.join(__dirname, '..', 'client', 'src', 'components', 'profile', 'coverIdeas.ts'));
+  const names = ['asha', 'ravi', 'vowner', 'x', 'a_very_long_username_2026'];
+  const on = (x, y, what) => assert.ok(x >= -1 && x <= I.W + 1 && y >= -1 && y <= I.H + 1, `${what} at ${x},${y}`);
+  for (const n of names) {
+    for (const id of I.IDEA_IDS) assert.deepEqual(I[id](n), I[id](n), `${id} is the same for ${n}`);
+    assert.ok(I.IDEA_IDS.includes(I.autoIdea(n)));
+
+    // Network: lit nodes are exactly a breadth-first search, levels one apart along lit edges.
+    const g = I.network(n);
+    for (const v of g.nodes) on(v.x, v.y, 'node');
+    assert.equal(g.nodes.filter((v) => v.d === 0).length, 1);
+    for (const e of g.edges) if (e.lit) assert.equal(Math.abs(g.nodes[e.a].d - g.nodes[e.b].d), 1);
+    for (const v of g.nodes) if (v.d > 0) assert.ok(g.edges.some((e) => (e.a === g.nodes.indexOf(v) || e.b === g.nodes.indexOf(v)) && g.nodes[e.a === g.nodes.indexOf(v) ? e.b : e.a].d === v.d - 1), 'every lit node has a parent');
+
+    // Branches: the lit nodes form one path from the root to a leaf.
+    const t = I.branches(n);
+    const lit = t.nodes.filter((v) => v.on).sort((a, b) => a.level - b.level);
+    lit.forEach((v, i) => assert.equal(v.level, i));
+    for (let i = 1; i < lit.length; i++) assert.equal(lit[i].id >> 1, lit[i - 1].id);
+    const last = lit[lit.length - 1];
+    assert.ok(!t.nodes.some((v) => v.id >> 1 === last.id), 'the path ends at a leaf');
+    for (const v of t.nodes) on(v.x, v.y, 'tree node');
+
+    // Sorting: the sorted part is in order.
+    const s = I.sorting(n);
+    const head = s.bars.slice(0, s.done).map((b) => b.h);
+    assert.deepEqual(head, [...head].sort((a, b) => a - b));
+    for (const b of s.bars) on(b.x + b.w, b.y, 'bar');
+
+    // Paths: one monotone path from the top-left cell to the bottom-right one.
+    const p = I.paths(n);
+    const steps = p.cells.filter((c) => c.k >= 0).sort((a, b) => a.k - b.k);
+    assert.equal(steps.length, p.length);
+    for (let i = 1; i < steps.length; i++) {
+      const dx = steps[i].x - steps[i - 1].x, dy = steps[i].y - steps[i - 1].y;
+      assert.ok((dx > 0 && dy === 0) || (dx === 0 && dy > 0), 'right or down');
+    }
+    for (const c of p.cells) on(c.x + c.size, c.y + c.size, 'cell');
+
+    // Bits: each column is the next number in binary.
+    const b = I.bits(n);
+    const cols = new Map();
+    for (const x of b.tiles) cols.set(x.c, (cols.get(x.c) ?? '') + (x.on ? '1' : '0'));
+    for (const [c, word] of cols) assert.equal(parseInt(word, 2), (b.start + c) % 16);
+    for (const x of b.tiles) on(x.x + x.size, x.y + x.size, 'bit');
+  }
+  assert.ok(new Set(names.map(I.autoIdea)).size > 1, 'different names get different covers');
+});

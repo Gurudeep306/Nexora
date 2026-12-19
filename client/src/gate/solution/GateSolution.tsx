@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 import { Markdown } from '@/learn/md'
 import { Icon, type IconName } from '@/components/icon/Icon'
 import type { GateQuestion } from '../types'
@@ -11,9 +12,13 @@ import { useGateSolution, type GateSolutionState } from './useGateSolution'
 import { useTheme } from '@/context/ThemeContext'
 import { loadSolutionFont } from '@/theme/fontLoaders'
 import './solution-font.css'
+import './solution-ink.css'
 
 /*
   The worked-solution panel for one GATE question.
+
+  Under Nexora Ink every part takes its own gsi-* classes (solution-ink.css);
+  the old look keeps its classes unchanged until the switch.
 
   v2 solutions: answer card → approach → step-by-step walkthrough synced with
   an animation canvas (split view when the container is wide, stacked on
@@ -31,13 +36,14 @@ export function GateSolution({ q, state }: { q: GateQuestion; state?: GateSoluti
     void loadSolutionFont(look.solutionFont)
   }, [look.solutionFont])
   const s = state ?? own
+  const ink = useInk()
   if (s.loading && !s.data) return <SolutionSkeleton />
   if (s.error && !s.data)
     return (
       <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-text-secondary">
+        <div className={ink ? 'gsi-error' : 'flex flex-wrap items-center justify-between gap-3 text-[13px] text-text-secondary'} role={ink ? 'alert' : undefined}>
           <span>Couldn't load the solution: {s.error}</span>
-          <button type="button" onClick={s.refetch} className="btn-secondary !px-3 !py-1.5 !text-[12.5px]">
+          <button type="button" onClick={s.refetch} className={ink ? 'gsi-btn' : 'btn-secondary !px-3 !py-1.5 !text-[12.5px]'}>
             Retry
           </button>
         </div>
@@ -47,7 +53,7 @@ export function GateSolution({ q, state }: { q: GateQuestion; state?: GateSoluti
   if (!d || d.format === 'none')
     return (
       <Panel>
-        <p className="text-[13.5px] text-text-muted">No worked solution has been written for this question yet.</p>
+        <p className={ink ? 'gsi-quiet' : 'text-[13.5px] text-text-muted'}>No worked solution has been written for this question yet.</p>
       </Panel>
     )
   if (d.format === 'legacy') return <LegacySolution text={d.legacy} />
@@ -60,12 +66,14 @@ export default GateSolution
 
 /* Sections are separated by hairlines, not boxed (the journal reads like a page). */
 function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={cn('mt-4 border-t border-[var(--ed-line)] pt-5', className)}>{children}</section>
+  const ink = useInk()
+  return <section className={cn(ink ? 'gsi-panel' : 'mt-4 border-t border-[var(--ed-line)] pt-5', className)}>{children}</section>
 }
 
 /** A label above a section. Words, not colour: the icon and tone are kept for the API only. */
 function Eyebrow({ children }: { icon?: IconName; children: ReactNode; tone?: string }) {
-  return <p className="ed-label ed-muted mt-0 mb-3">{children}</p>
+  const ink = useInk()
+  return <p className={ink ? 'gsi-label' : 'ed-label ed-muted mt-0 mb-3'}>{children}</p>
 }
 
 const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx']
@@ -84,23 +92,26 @@ function Prose({ md, size = 14, title, className }: { md: string; size?: keyof t
 }
 
 function SolutionSkeleton() {
+  const ink = useInk()
+  const bar = ink ? 'gsi-skel' : 'rounded-xl bg-bg-surface-2'
   return (
     <Panel>
       <div className="animate-pulse space-y-3" aria-label="Loading solution">
-        <div className="h-16 rounded-xl bg-bg-surface-2" />
-        <div className="h-4 w-2/3 rounded bg-bg-surface-2" />
-        <div className="h-48 rounded-xl bg-bg-surface-2" />
+        <div className={cn('h-16', bar)} />
+        <div className={cn('h-4 w-2/3', bar)} />
+        <div className={cn('h-48', bar)} />
       </div>
     </Panel>
   )
 }
 
 function LegacySolution({ text }: { text: string }) {
+  const ink = useInk()
   return (
     <Panel>
       <Eyebrow icon="book">Worked solution</Eyebrow>
       <Prose md={text} size={14.5} />
-      <p className="mt-4 border-t border-border pt-3 text-[12px] text-text-muted">An animated, step-by-step walkthrough for this question is on its way.</p>
+      <p className={ink ? 'gsi-note' : 'mt-4 border-t border-border pt-3 text-[12px] text-text-muted'}>An animated, step-by-step walkthrough for this question is on its way.</p>
     </Panel>
   )
 }
@@ -111,6 +122,7 @@ function SolutionV2({ q, sol }: { q: GateQuestion; sol: Solution }) {
   const frames = useMemo(() => stepFrames(sol), [sol])
   const animated = isAnimated(frames)
   const staticFrame = !animated ? (frames.find(Boolean) ?? null) : null
+  const ink = useInk()
   return (
     <div className="@container mt-4 space-y-4">
       <AnswerCard q={q} sol={sol} />
@@ -118,10 +130,10 @@ function SolutionV2({ q, sol }: { q: GateQuestion; sol: Solution }) {
         <Eyebrow icon="target" tone="text-accent-brand">
           Approach
         </Eyebrow>
-        <Prose md={sol.approach} size={14.5} className="!text-text-primary" />
-        {sol.concepts.length > 0 && <p className="ed-caption ed-muted mt-3 mb-0">Ideas used: {sol.concepts.join(' · ')}</p>}
+        <Prose md={sol.approach} size={14.5} className={ink ? 'gsi-strong' : '!text-text-primary'} />
+        {sol.concepts.length > 0 && <p className={ink ? 'gsi-caption' : 'ed-caption ed-muted mt-3 mb-0'}>Ideas used: {sol.concepts.join(' · ')}</p>}
         {sol.given && (
-          <div className="mt-4 border-l-2 border-[var(--ed-line-strong)] pl-4">
+          <div className={ink ? 'gsi-given' : 'mt-4 border-l-2 border-[var(--ed-line-strong)] pl-4'}>
             <Eyebrow icon="list">Given</Eyebrow>
             <Prose md={sol.given} />
           </div>
@@ -137,17 +149,18 @@ function SolutionV2({ q, sol }: { q: GateQuestion; sol: Solution }) {
 function AnswerCard({ q, sol }: { q: GateQuestion; sol: Solution }) {
   const a = sol.answer
   const official = q.answerSource === 'official'
+  const ink = useInk()
   return (
-    <section className="border-l-2 border-state-success pl-4">
-      <p className="ed-label ed-muted mt-0 mb-2">Answer</p>
-      <Markdown md={a.value} className="ed-serif !text-[1.25rem] !leading-snug !text-text-primary [&_p]:!m-0 [&_strong]:!text-text-primary" />
-      <p className={cn('ed-caption mt-2 mb-0 inline-flex items-center gap-1.5', a.matchesKey ? 'text-state-success' : 'text-state-warning')}>
+    <section className={ink ? 'gsi-answer' : 'border-l-2 border-state-success pl-4'}>
+      <p className={ink ? 'gsi-label' : 'ed-label ed-muted mt-0 mb-2'}>Answer</p>
+      <Markdown md={a.value} className={ink ? 'gsi-answer-value' : 'ed-serif !text-[1.25rem] !leading-snug !text-text-primary [&_p]:!m-0 [&_strong]:!text-text-primary'} />
+      <p className={ink ? cn('gsi-match', !a.matchesKey && 'gsi-match-warn') : cn('ed-caption mt-2 mb-0 inline-flex items-center gap-1.5', a.matchesKey ? 'text-state-success' : 'text-state-warning')}>
         <Icon name={a.matchesKey ? 'check' : 'warning'} size={13} />
         {a.matchesKey ? (official ? 'Matches the official key' : 'Matches the answer key') : 'Differs from the stored key'}
       </p>
       {!a.matchesKey && a.keyNote && (
-        <div className="ed-ui-sm ed-ink-2 mt-3">
-          <Markdown md={a.keyNote} className="!text-[13px]" />
+        <div className={ink ? 'gsi-quiet gsi-gap' : 'ed-ui-sm ed-ink-2 mt-3'}>
+          <Markdown md={a.keyNote} className={ink ? undefined : '!text-[13px]'} />
         </div>
       )}
     </section>
@@ -219,18 +232,19 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
   }
 
   const step = sol.steps[active]
+  const ink = useInk()
   return (
     <section
       tabIndex={0}
       onKeyDown={onKey}
       aria-label="Step-by-step walkthrough. Use left and right arrow keys to move between steps, space to play or pause."
-      className="ed-feature p-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ed-focus)] sm:p-6"
+      className={ink ? 'gsi-walk' : 'ed-feature p-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ed-focus)] sm:p-6'}
     >
       <div className="mb-3 flex items-center justify-between gap-2 px-1">
         <Eyebrow icon="sparkles" tone="text-accent-brand">
           Step-by-step
         </Eyebrow>
-        <span className="mb-2 font-mono text-[11.5px] font-semibold text-text-muted">
+        <span className={ink ? 'gsi-count' : 'mb-2 font-mono text-[11.5px] font-semibold text-text-muted'}>
           {active + 1} / {n}
         </span>
       </div>
@@ -238,7 +252,7 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
         {/* Canvas (first on phones, right column on wide screens) */}
         <div className="min-w-0 @3xl:order-2">
           <div className="@3xl:sticky @3xl:top-4">
-            <div className="rounded-2xl border border-[var(--ed-line)] bg-[var(--ed-card)] p-3 sm:p-4">
+            <div className={ink ? 'gsi-stage' : 'rounded-2xl border border-[var(--ed-line)] bg-[var(--ed-card)] p-3 sm:p-4'}>
               <div className="min-h-[9rem]">{frame && <SceneCanvas frame={frame} frames={frames} index={frames[active] ? active : frames.findIndex(Boolean)} />}</div>
             </div>
             <Controls
@@ -268,7 +282,7 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
             {/* Phones: the active step's explanation sits under the canvas. */}
             <div className="mt-3 @3xl:hidden">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={active} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="rounded-xl border border-accent-brand/40 bg-accent-brand/5 p-3">
+                <motion.div key={active} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className={ink ? 'gsi-step-now' : 'rounded-xl border border-accent-brand/40 bg-accent-brand/5 p-3'}>
                   <StepHeader i={active} title={step.title} active />
                   <Prose md={step.body} className="mt-2" />
                 </motion.div>
@@ -295,10 +309,14 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
                   go(i)
                 }}
                 aria-current={i === active ? 'step' : undefined}
-                className={cn(
-                  'w-full cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,opacity] duration-200',
-                  i === active ? 'border-accent-brand/60 bg-accent-brand/[0.07] shadow-sm' : 'border-border/60 bg-bg-surface-2/30 opacity-80 hover:border-border hover:opacity-100',
-                )}
+                className={
+                  ink
+                    ? 'gsi-step'
+                    : cn(
+                        'w-full cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,opacity] duration-200',
+                        i === active ? 'border-accent-brand/60 bg-accent-brand/[0.07] shadow-sm' : 'border-border/60 bg-bg-surface-2/30 opacity-80 hover:border-border hover:opacity-100',
+                      )
+                }
               >
                 <StepHeader i={i} title={s.title} active={i === active} done={i < active} />
                 <div className="hidden @3xl:block">
@@ -314,15 +332,16 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
 }
 
 function StepHeader({ i, title, active, done }: { i: number; title: string; active?: boolean; done?: boolean }) {
+  const ink = useInk()
   return (
     <div className="flex items-start gap-2.5">
       <span
-        className={cn('ed-serif-numeral w-7 shrink-0 text-[1.125rem] leading-[1.4] transition-colors', active ? 'text-text-primary' : done ? 'text-text-secondary' : 'text-text-muted')}
+        className={ink ? 'gsi-step-no' : cn('ed-serif-numeral w-7 shrink-0 text-[1.125rem] leading-[1.4] transition-colors', active ? 'text-text-primary' : done ? 'text-text-secondary' : 'text-text-muted')}
         aria-label={`Step ${i + 1}`}
       >
-        {roman(i)}
+        {ink ? i + 1 : roman(i)}
       </span>
-      <span className={cn('text-[14px] font-semibold leading-snug', active ? 'text-text-primary' : 'text-text-secondary')}>
+      <span className={ink ? 'gsi-step-title' : cn('text-[14px] font-semibold leading-snug', active ? 'text-text-primary' : 'text-text-secondary')}>
         <Prose md={title} title className="[&_p]:!m-0 !text-inherit" />
       </span>
     </div>
@@ -341,7 +360,8 @@ function Controls(p: {
   onSpeed: () => void
   onSeek: (i: number) => void
 }) {
-  const btn = 'flex size-9 items-center justify-center rounded-xl ui-solid bg-bg-surface-2 text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary disabled:opacity-40 disabled:hover:border-border cursor-pointer disabled:cursor-default'
+  const ink = useInk()
+  const btn = ink ? 'gsi-tool' : 'flex size-9 items-center justify-center rounded-xl ui-solid bg-bg-surface-2 text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary disabled:opacity-40 disabled:hover:border-border cursor-pointer disabled:cursor-default'
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
       <button type="button" className={btn} onClick={p.onRestart} title="Restart" aria-label="Restart">
@@ -353,7 +373,7 @@ function Controls(p: {
       <button
         type="button"
         onClick={p.onPlay}
-        className="flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-accent-brand px-3.5 text-[13px] font-bold text-on-accent-brand shadow-sm transition-colors hover:bg-accent-brand-hover"
+        className={ink ? 'gsi-play' : 'flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-accent-brand px-3.5 text-[13px] font-bold text-on-accent-brand shadow-sm transition-colors hover:bg-accent-brand-hover'}
         title="Play / pause (space)"
         aria-label={p.playing ? 'Pause' : 'Play'}
       >
@@ -373,15 +393,17 @@ function Controls(p: {
             className="group flex h-6 flex-1 cursor-pointer items-center"
           >
             <span
-              className={cn(
-                'h-1.5 w-full rounded-full transition-colors duration-300 group-hover:h-2',
-                i < p.active ? 'bg-accent-brand/55' : i === p.active ? 'bg-accent-brand' : 'bg-bg-surface-3',
-              )}
+              data-state={i < p.active ? 'done' : i === p.active ? 'now' : 'next'}
+              className={
+                ink
+                  ? 'gsi-seg'
+                  : cn('h-1.5 w-full rounded-full transition-colors duration-300 group-hover:h-2', i < p.active ? 'bg-accent-brand/55' : i === p.active ? 'bg-accent-brand' : 'bg-bg-surface-3')
+              }
             />
           </button>
         ))}
       </div>
-      <button type="button" onClick={p.onSpeed} className={cn(btn, 'w-auto px-2.5 font-mono text-[12px] font-bold')} title="Playback speed" aria-label={`Speed ${p.speed}×`}>
+      <button type="button" onClick={p.onSpeed} className={ink ? 'gsi-tool gsi-tool-wide' : cn(btn, 'w-auto px-2.5 font-mono text-[12px] font-bold')} title="Playback speed" aria-label={`Speed ${p.speed}×`}>
         {p.speed}×
       </button>
     </div>
@@ -391,14 +413,15 @@ function Controls(p: {
 /* ── Static steps ────────────────────────────────────────────────────────── */
 
 function StaticSteps({ sol, frame }: { sol: Solution; frame: Frame | null }) {
+  const ink = useInk()
   return (
     <Panel className="!mt-0">
       <Eyebrow icon="list" tone="text-accent-brand">
         Step-by-step
       </Eyebrow>
       {frame && (
-        <div className="ed-feature mb-5 p-4 sm:p-6">
-          <div className="rounded-2xl border border-[var(--ed-line)] bg-[var(--ed-card)] p-3 sm:p-4">
+        <div className={ink ? 'gsi-static-fig' : 'ed-feature mb-5 p-4 sm:p-6'}>
+          <div className={ink ? 'gsi-stage' : 'rounded-2xl border border-[var(--ed-line)] bg-[var(--ed-card)] p-3 sm:p-4'}>
             <SceneCanvas frame={frame} />
           </div>
         </div>
@@ -406,11 +429,11 @@ function StaticSteps({ sol, frame }: { sol: Solution; frame: Frame | null }) {
       <ol className="m-0 list-none space-y-5 p-0">
         {sol.steps.map((s, i) => (
           <li key={i} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-2">
-            <span className="ed-serif-numeral text-[1.125rem] leading-[1.4] text-text-muted" aria-label={`Step ${i + 1}`}>
-              {roman(i)}
+            <span className={ink ? 'gsi-step-no' : 'ed-serif-numeral text-[1.125rem] leading-[1.4] text-text-muted'} aria-label={`Step ${i + 1}`}>
+              {ink ? i + 1 : roman(i)}
             </span>
             <div className="min-w-0">
-              <div className="text-[14px] font-semibold text-text-primary">
+              <div className={ink ? 'gsi-step-title' : 'text-[14px] font-semibold text-text-primary'}>
                 <Prose md={s.title} title className="[&_p]:!m-0 !text-inherit" />
               </div>
               <Prose md={s.body} className="mt-1.5" />
@@ -427,23 +450,32 @@ function StaticSteps({ sol, frame }: { sol: Solution; frame: Frame | null }) {
 function OptionAnalysis({ q, sol }: { q: GateQuestion; sol: Solution }) {
   const text = new Map(q.options.map((o) => [o.l, o.t]))
   const list = [...sol.optionAnalysis!].sort((x, y) => Number(y.correct) - Number(x.correct))
+  const ink = useInk()
   return (
     <Panel className="!mt-0">
       <Eyebrow>Why the others are wrong</Eyebrow>
-      <ul className="m-0 list-none border-t border-[var(--ed-line)] p-0">
+      <ul className={ink ? 'gsi-options' : 'm-0 list-none border-t border-[var(--ed-line)] p-0'}>
         {list.map((o) => (
-          <li key={o.option} className={cn('relative flex items-start gap-3 border-b border-[var(--ed-line)] py-3 pr-1 pl-3', o.correct && 'shadow-[inset_2px_0_0_var(--color-state-success)]')}>
+          <li
+            key={o.option}
+            data-right={o.correct || undefined}
+            className={ink ? 'gsi-option' : cn('relative flex items-start gap-3 border-b border-[var(--ed-line)] py-3 pr-1 pl-3', o.correct && 'shadow-[inset_2px_0_0_var(--color-state-success)]')}
+          >
             <span
-              className={cn(
-                'inline-grid size-7 shrink-0 place-items-center rounded-full border font-mono text-[12px]',
-                o.correct ? 'border-state-success bg-state-success text-[var(--ed-card)]' : 'border-[var(--ed-line-strong)] text-text-secondary',
-              )}
+              className={
+                ink
+                  ? 'gsi-letter'
+                  : cn(
+                      'inline-grid size-7 shrink-0 place-items-center rounded-full border font-mono text-[12px]',
+                      o.correct ? 'border-state-success bg-state-success text-[var(--ed-card)]' : 'border-[var(--ed-line-strong)] text-text-secondary',
+                    )
+              }
             >
               {o.option}
             </span>
             <div className="min-w-0 flex-1">
-              {text.get(o.option) && <Markdown md={text.get(o.option)!} className="ed-serif !text-[1rem] !text-text-primary [&_p]:!m-0" />}
-              <div className={cn('mt-1 flex items-start gap-1.5 text-[13px]', o.correct ? 'text-state-success' : 'text-text-secondary')}>
+              {text.get(o.option) && <Markdown md={text.get(o.option)!} className={ink ? 'gsi-option-text' : 'ed-serif !text-[1rem] !text-text-primary [&_p]:!m-0'} />}
+              <div className={ink ? 'gsi-why' : cn('mt-1 flex items-start gap-1.5 text-[13px]', o.correct ? 'text-state-success' : 'text-text-secondary')}>
                 <Icon name={o.correct ? 'check' : 'x'} size={14} className="mt-0.5 shrink-0" />
                 <span className="sr-only">{o.correct ? 'Correct:' : 'Wrong:'}</span>
                 <Prose md={o.reason} size={13} className="!text-inherit [&_p]:!m-0" />
@@ -457,6 +489,7 @@ function OptionAnalysis({ q, sol }: { q: GateQuestion; sol: Solution }) {
 }
 
 function Extras({ sol }: { sol: Solution }) {
+  const ink = useInk()
   if (!sol.shortcut && !sol.pitfalls?.length && !sol.verification) return null
   return (
     <div className="grid gap-3 @3xl:grid-cols-2">
@@ -483,8 +516,8 @@ function Extras({ sol }: { sol: Solution }) {
           </Eyebrow>
           <ul className="space-y-1.5">
             {sol.pitfalls.map((p, i) => (
-              <li key={i} className="flex items-start gap-2 text-[14px] text-text-secondary">
-                <span className="mt-[0.7em] h-px w-3 shrink-0 bg-[var(--ed-line-strong)]" aria-hidden="true" />
+              <li key={i} className={ink ? 'gsi-pitfall' : 'flex items-start gap-2 text-[14px] text-text-secondary'}>
+                <span className={ink ? 'gsi-dash' : 'mt-[0.7em] h-px w-3 shrink-0 bg-[var(--ed-line-strong)]'} aria-hidden="true" />
                 <Prose md={p} className="[&_p]:!m-0" />
               </li>
             ))}

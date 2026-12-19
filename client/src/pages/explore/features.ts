@@ -2,7 +2,12 @@
   Everything NexoraGuru can do, in one list (the Explore page). Each entry
   says in one line what it does and where it lives, and links straight there.
   Keep it true: only features that exist, at the address they really have.
+  Numbers come from lib/siteCounts, never typed in.
 */
+import { gateQuestions, SITE_COUNTS } from '@/lib/siteCounts'
+
+const allGate = SITE_COUNTS.gate.all
+
 export interface Feature {
   id: string
   name: string
@@ -12,9 +17,18 @@ export interface Feature {
   icon: string
   /** Search words beyond the name. */
   tags?: string
+  /** Other words people use for it, English or Hinglish (voice → mic, Guru). */
+  syn?: string
+  /** When it was added (YYYY-MM-DD): shown as "New" for 30 days. */
+  added?: string
+  /** Needs an account: signed-out visitors are sent to sign in first. */
+  account?: true
   /** Opens the voice mic instead of a page. */
   action?: 'voice'
 }
+
+/** The six rows Explore shows first (owner's answer 45, 2026-12-17). */
+export const MOST_USED: string[] = ['courses', 'gate-practice', 'problems', 'live-room', 'messages', 'gate-review']
 
 export interface FeatureGroup {
   id: string
@@ -31,16 +45,17 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       { id: 'dsa', name: 'DSA course', what: 'Chapters with animations, proofs and problems with editorials in five languages.', where: 'Courses → Data Structures & Algorithms', to: '/courses/dsa', icon: 'learn', tags: 'arrays graphs trees dp' },
       { id: 'languages', name: 'Programming languages', what: 'One course for C, C++, Java, Python, JavaScript, Go and Rust: pick your language and every example runs in it.', where: 'Learn → Programming languages', to: '/learn/languages', icon: 'learn', tags: 'c cpp java python javascript go rust syntax variables' },
-      { id: 'subjects', name: 'CS subjects', what: 'Lessons for every subject, with a map of its chapters, a plan and a leaderboard.', where: 'Courses → pick a subject', to: '/courses', icon: 'book' },
+      { id: 'subjects', name: 'CS subjects', what: 'Lessons for every subject: your progress, the next lesson, how many marks it carries in GATE, a map of its chapters, a plan and a leaderboard.', where: 'Courses → pick a subject', to: '/courses', icon: 'book', syn: 'notes lessons chapters padhai' },
       { id: 'ai-courses', name: 'AI courses', what: 'From school maths to how big models are built.', where: 'Courses → AI courses', to: '/learn/ai-courses', icon: 'brain' },
-      { id: 'engineering', name: 'Nexora Engineering', what: 'How software works end to end: your own request hop by hop, then the browser, the network, the server and the database, each run live as you read.', where: 'Engineering (menu, Dock, Courses)', to: '/engineering', icon: 'route', tags: 'software engineering http web server database system design dns tls request' },
-      { id: 'engineering-labs', name: 'Engineering labs', what: 'Look up any domain name step by step from the root servers, time your own connection, and use the shop the HTTP lessons run on.', where: 'Engineering → Labs', to: '/engineering/labs', icon: 'globe', tags: 'dns lookup root server tls timing lab network' },
-      { id: 'engineering-interview', name: 'Engineering interview practice', what: 'Every interview drill from the Engineering lessons, the ones you have not answered first.', where: 'Engineering → Interview practice', to: '/engineering/interview', icon: 'chat', tags: 'interview practice http dns system design questions' },
+      { id: 'engineering', name: 'How Software Works', what: 'From one request to designing whole systems: your own request hop by hop, then the browser, the network, the server and the database, each run live as you read.', where: 'How Software Works (menu, Dock, Courses)', to: '/engineering', icon: 'route', tags: 'software engineering http web server database system design dns tls request', syn: 'nexora engineering engineering system design systems design' },
+      { id: 'engineering-labs', name: 'How Software Works labs', what: 'Look up any domain name step by step from the root servers, time your own connection, and use the shop the HTTP lessons run on.', where: 'How Software Works → Labs', to: '/engineering/labs', icon: 'globe', tags: 'dns lookup root server tls timing lab network' },
+      { id: 'engineering-interview', name: 'Interview practice: how software works', what: 'Every interview drill from the How Software Works lessons, the ones you have not answered first.', where: 'How Software Works → Interview practice', to: '/engineering/interview', icon: 'chat', tags: 'interview practice http dns system design questions' },
       { id: 'mirror', name: 'Mirror Run', what: 'Say your approach; it runs beside the lesson’s animation and shows the first step that differs.', where: 'Under any lesson animation', to: '/courses/dsa', icon: 'route', tags: 'voice pseudocode approach' },
       { id: 'listen', name: 'Listen to a lesson', what: 'Lessons read aloud, the spoken word underlined as it goes.', where: 'Any notes or lesson page → Listen', to: '/courses', icon: 'monitor', tags: 'read aloud audio' },
-      { id: 'highlights', name: 'Highlights and notes', what: 'Highlight lines in a lesson and write notes beside them.', where: 'Select text in a lesson', to: '/gate/notebook', icon: 'bookmark' },
+      { id: 'zoom', name: 'Enlarge figures and tables', what: 'Open any table, code block, equation, picture or diagram of a lesson on the whole screen; pinch, + and − to zoom, drag to move.', where: 'Any lesson → the corner of a table or figure (or Enter on it)', to: '/courses', icon: 'image', tags: 'zoom enlarge full screen pinch magnify', syn: 'zoom bada karo' },
+      { id: 'highlights', name: 'Highlights and notes', what: 'Highlight lines in a lesson and write notes beside them.', where: 'Select text in a lesson', to: '/gate/notebook', icon: 'bookmark', syn: 'notes annotate highlighter', account: true },
       { id: 'videos', name: 'Video explanations', what: 'Record or watch short explanations beside each topic and question — camera, screen, whiteboard or iPad.', where: 'The “Explain” mark beside lesson headings', to: '/courses', icon: 'image', tags: 'record explain' },
-      { id: 'courses', name: 'Courses map', what: 'Every subject, chapter and lesson on one map, linked by what each needs first; finished chapters light up.', where: 'Courses', to: '/courses', icon: 'map' },
+      { id: 'courses', name: 'Courses map', what: 'Every subject as a card with your progress and next lesson, or all on one map linked by what each needs first; finished chapters light up.', where: 'Courses', to: '/courses', icon: 'map', syn: 'syllabus map subjects' },
       { id: 'nexus', name: 'Ranks', what: 'Your title track and the leaderboard: mastery grows as you finish lessons and solve.', where: 'Courses → Ranks', to: '/courses?view=ranks', icon: 'nexus' },
     ],
   },
@@ -49,16 +64,16 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     title: 'Practice and code',
     line: 'Problems from every judge, checked in 30+ languages.',
     items: [
-      { id: 'problems', name: 'Problems', what: 'Codeforces, CodeChef, AtCoder, LeetCode, SPOJ and more, with filters and sets.', where: 'Problems', to: '/problems', icon: 'problems' },
+      { id: 'problems', name: 'Problems', what: 'Codeforces, CodeChef, AtCoder, LeetCode, SPOJ and more, with filters and sets.', where: 'Problems', to: '/problems', icon: 'problems', syn: 'questions coding practice sawal' },
       { id: 'ai-tests', name: 'AI tests (10+ per problem)', what: 'Made automatically when a problem opens: the examples, corner cases and checked AI tests.', where: 'Solve page → Tests', to: '/problems', icon: 'sparkles', tags: 'testcases generate' },
       { id: 'benchmark', name: 'The benchmark', what: 'A fixed set of 10–12 trusted tests decides “solved”; passing some earns that share.', where: 'Solve page → Submit', to: '/problems', icon: 'target' },
-      { id: 'dryrun', name: 'Dry run', what: 'Watch your own code run step by step, with every variable — and an AI that explains any step.', where: 'Solve page → Dry run (Alt+D)', to: '/problems', icon: 'activity', tags: 'trace debug step' },
+      { id: 'dryrun', name: 'Dry run', what: 'Watch your own code run step by step, with every variable — and an AI that explains any step.', where: 'Solve page → Dry run (Alt+D)', to: '/problems', icon: 'activity', tags: 'trace debug step', syn: 'dry run debugger visualise visualize' },
       { id: 'howitruns', name: 'How it runs', what: 'Your code read, checked, turned into real machine instructions and run.', where: 'Solve page → How it runs', to: '/problems', icon: 'terminal', tags: 'compiler assembly' },
       { id: 'build', name: 'Build mode', what: '“Translate to Python” any time; other changes after Accepted, checked on the examples.', where: 'Solve page → the mic', to: '/problems', icon: 'wand', tags: 'voice translate' },
       { id: 'explainback', name: 'Explain it back', what: 'Explain your accepted solution; a pass counts towards your Nexus mastery.', where: 'Solve page → after Accepted', to: '/problems', icon: 'medal' },
       { id: 'contests', name: 'Contests', what: 'Upcoming contests from every judge, and your own hosted contests.', where: 'Contests', to: '/contests', icon: 'contests' },
-      { id: 'workshop', name: 'Workshop', what: 'Write your own problems with tests, and share them.', where: 'Workshop', to: '/workshop', icon: 'workshop' },
-      { id: 'analytics', name: 'Analytics', what: 'Your progress, ratings, weak topics and streaks.', where: 'Analytics', to: '/analytics', icon: 'analytics' },
+      { id: 'workshop', name: 'Workshop', what: 'Write your own problems with tests, and share them.', where: 'Workshop', to: '/workshop', icon: 'workshop', account: true },
+      { id: 'analytics', name: 'Analytics', what: 'Your progress, ratings, weak topics and streaks.', where: 'Analytics', to: '/analytics', icon: 'analytics', account: true },
     ],
   },
   {
@@ -66,15 +81,15 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     title: 'GATE CSE',
     line: 'Past papers with verified solutions, notes and a real exam console.',
     items: [
-      { id: 'gate-practice', name: 'Practice past papers', what: 'Every PYQ with a verified solution and figures.', where: 'GATE → Practice', to: '/gate/practice', icon: 'gate' },
+      { id: 'gate-practice', name: 'GATE past questions', what: `${gateQuestions} questions from ${allGate.papers} papers, ${allGate.from}–${allGate.to}, with verified solutions and figures.`, where: 'GATE → Past questions', to: '/gate/pyqs', icon: 'gate', tags: 'pyq practice papers', syn: 'pyqs previous year questions purane sawal' },
       { id: 'gate-notes', name: 'GATE lessons', what: 'Every subject on your paper, chapter by chapter, with the next lesson and its past questions.', where: 'GATE → Lessons', to: '/gate/lessons', icon: 'book', tags: 'notes chapters syllabus' },
       { id: 'question-bank', name: 'Question bank', what: 'Every worked example, practice question and past GATE question of a subject, searchable in one place.', where: 'A subject page → Questions (Operating Systems, Digital Logic…)', to: '/courses/os?view=questions', icon: 'search', tags: 'examples pyq search database' },
       { id: 'related-questions', name: 'Related questions', what: 'Under every question: worked examples, practice and past GATE questions on the same idea.', where: 'Under any question → Related questions', to: '/gate/practice', icon: 'route', tags: 'similar linked pyq examples' },
-      { id: 'gate-tests', name: 'Timed tests', what: 'Mock papers in an exam console like the real one — even answer by voice.', where: 'GATE → Tests', to: '/gate/tests', icon: 'timer', tags: 'cbt mock exam' },
-      { id: 'gate-review', name: 'Review queue', what: 'Spaced repetition brings back what you are about to forget.', where: 'GATE → Review', to: '/gate/review', icon: 'clock' },
+      { id: 'gate-tests', name: 'Timed tests', what: 'Mock papers in an exam console like the real one — even answer by voice.', where: 'GATE → Tests', to: '/gate/tests', icon: 'timer', tags: 'cbt mock exam', syn: 'mock test exam cbt' },
+      { id: 'gate-review', name: 'Review queue', what: 'Spaced repetition brings back what you are about to forget.', where: 'GATE → Review', to: '/gate/review', icon: 'clock', syn: 'spaced repetition flashcards revise revision', account: true },
       { id: 'gate-daily', name: 'Daily question', what: 'One question a day to keep the streak.', where: 'GATE → Daily', to: '/gate/daily', icon: 'calendar' },
       { id: 'handwritten', name: 'Handwritten solutions', what: 'Write on a tablet or snap your paper with a phone — no sign-in on the device.', where: 'Under any GATE practice question', to: '/gate/practice', icon: 'image', tags: 'tablet phone paper' },
-      { id: 'gate-plan', name: 'Study planner', what: 'A week-by-week plan from your exam date and weak spots.', where: 'GATE → Planner', to: '/gate/planner', icon: 'route' },
+      { id: 'gate-plan', name: 'Study planner', what: 'A week-by-week plan from your exam date and weak spots.', where: 'GATE → Planner', to: '/gate/planner', icon: 'route', account: true },
     ],
   },
   {
@@ -82,10 +97,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     title: 'Together',
     line: 'Study with friends, live or in chat.',
     items: [
-      { id: 'messages', name: 'Messages', what: 'Chats and groups; share problems, code and questions. Alerts like a phone, even with the site closed.', where: 'The chat icon in the top bar, or Community → Messages', to: '/social?tab=messages', icon: 'messages', tags: 'chat dm notifications' },
-      { id: 'live-room', name: 'Study rooms and calls', what: 'Video or voice, several screens, a whiteboard, polls, a shared timer and code pad.', where: 'Live → Start a room', to: '/live', icon: 'live', tags: 'video call zoom' },
-      { id: 'lecture', name: 'Live lectures', what: 'You teach — from your tablet’s board — and many watch, chat and raise a hand.', where: 'Live → Start a room or lecture → Live lecture', to: '/live', icon: 'users', tags: 'broadcast stream teach' },
-      { id: 'invite', name: 'Invite to a call', what: 'Friends online get a ring; others get the link. Share by WhatsApp, Telegram or QR.', where: 'In a room → Invite', to: '/live', icon: 'user-plus' },
+      { id: 'inbox', name: 'Inbox', what: 'Replies, mentions, invites and missed calls in one list: mark read, snooze until later, or mark done; select several to do them at once.', where: 'The inbox icon in the top bar, or Community → Inbox', to: '/inbox', icon: 'inbox', tags: 'notifications alerts mentions replies snooze', syn: 'notifications alerts bell', account: true },
+      { id: 'messages', name: 'Messages', what: 'Chats and groups; share problems, code and questions. Alerts like a phone, even with the site closed.', where: 'The chat icon in the top bar, or Community → Messages', to: '/social?tab=messages', icon: 'messages', tags: 'chat dm notifications', syn: 'chat dm inbox baat', account: true },
+      { id: 'live-room', name: 'Study rooms and calls', what: 'Video or voice, several screens, a whiteboard, polls, a shared timer and code pad.', where: 'Live → Start a room', to: '/live', icon: 'live', tags: 'video call zoom', syn: 'video call meet room whiteboard', account: true },
+      { id: 'lecture', name: 'Live lectures', what: 'You teach — from your tablet’s board — and many watch, chat and raise a hand.', where: 'Live → Start a room or lecture → Live lecture', to: '/live', icon: 'users', tags: 'broadcast stream teach', account: true },
+      { id: 'invite', name: 'Invite to a call', what: 'Friends online get a ring; others get the link. Share by WhatsApp, Telegram or QR.', where: 'In a room → Invite', to: '/live', icon: 'user-plus', account: true },
       { id: 'community', name: 'Community', what: 'Posts, friends, solve rooms and the leaderboard.', where: 'Community', to: '/social', icon: 'social' },
     ],
   },
@@ -94,9 +110,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     title: 'AI and voice',
     line: 'Talk to the site in English, Hindi or Hinglish.',
     items: [
-      { id: 'voice', name: 'Voice commands', what: '“Notes kholo”, “dark mode”, “run” — the site does it. Alt+M opens the mic anywhere.', where: 'The mic in the top bar', to: '', icon: 'sparkles', action: 'voice', tags: 'mic speak hindi' },
+      { id: 'voice', name: 'Voice commands', what: '“Notes kholo”, “dark mode”, “run” — the site does it. Alt+M opens the mic anywhere.', where: 'The mic in the top bar', to: '', icon: 'sparkles', action: 'voice', tags: 'mic speak hindi', syn: 'mic microphone bolo speak hindi hinglish' },
       { id: 'scene', name: 'Talk to animations', what: '“Swap pe ruko”, “why did i become 4”, “what if sorted” — answers come from the real steps.', where: 'With an animation on screen, press the mic', to: '/courses/dsa', icon: 'activity' },
-      { id: 'guru', name: 'Guru, the tutor', what: 'Ask a doubt aloud: hints that climb step by step, never the answer before you try.', where: 'Press the mic and ask', to: '', icon: 'bot', action: 'voice', tags: 'doubt hint' },
+      { id: 'guru', name: 'Guru, the tutor', what: 'Ask a doubt aloud: hints that climb step by step, never the answer before you try.', where: 'Press the mic and ask', to: '', icon: 'bot', action: 'voice', tags: 'doubt hint', syn: 'doubt tutor hint help ask mic' },
       { id: 'guru-device', name: 'Guru on your device', what: 'Download Guru once and it answers on your own laptop: private, free, quick on a weak connection. Needs a browser that can use the graphics chip.', where: 'Settings → Voice → Guru on this device', to: '/settings', icon: 'bot', tags: 'offline private download local model' },
       { id: 'assistant', name: 'AI assistant', what: 'Ask about anything on the page you are on.', where: 'The sparkle button (⌘J)', to: '', icon: 'sparkles' },
     ],
@@ -106,10 +122,32 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     title: 'Make it yours',
     line: 'Your look, your Dock, your profile.',
     items: [
-      { id: 'themes', name: 'Twelve themes', what: 'Himalaya, Sakura, Kerala and more — plus your own accent, fonts and text size.', where: 'Appearance', to: '/theme', icon: 'palette' },
-      { id: 'dock', name: 'Your Dock', what: 'Choose what is in it, where it sits and how big it is.', where: 'Dock → … → Customize Dock', to: '/settings', icon: 'sliders' },
-      { id: 'profile', name: 'Profile and achievements', what: 'Your levels, badges, solved problems and a shareable card.', where: 'Profile', to: '/profile', icon: 'profile' },
-      { id: 'bookmarks', name: 'Bookmarks and submissions', what: 'Everything you saved and every solution you sent.', where: 'Bookmarks', to: '/bookmarks', icon: 'bookmarks' },
+      { id: 'themes', name: 'Light and dark', what: 'One calm look in light and dark, with your own accent, text ink, faces and text size.', where: 'Appearance', to: '/theme', icon: 'palette', syn: 'theme dark mode light mode font size' },
+      { id: 'dock', name: 'Your Dock', what: 'Choose what is in it, where it sits and how big it is.', where: 'Dock → … → Customize Dock', to: '/settings', icon: 'sliders', account: true },
+      { id: 'profile', name: 'Profile and achievements', what: 'Your levels, badges, solved problems and a shareable card.', where: 'Profile', to: '/profile', icon: 'profile', account: true },
+      {
+        id: 'profile-rating',
+        name: 'Contest rating graph',
+        what: 'Your rating after every NexoraGuru contest, plus your Codeforces and AtCoder history once linked.',
+        where: 'Profile → Overview',
+        to: '/profile',
+        icon: 'profile',
+        tags: 'rating history graph codeforces atcoder contests heatmap subject strengths',
+        added: '2026-12-18',
+        account: true,
+      },
+      {
+        id: 'profile-pins',
+        name: 'Pin to your profile',
+        what: 'Choose up to six solved problems, sets or videos to show first.',
+        where: 'Profile → Pinned → Choose pins',
+        to: '/profile',
+        icon: 'profile',
+        tags: 'pinned showcase',
+        added: '2026-12-18',
+        account: true,
+      },
+      { id: 'bookmarks', name: 'Saved', what: 'Everything you saved in one list: problems, GATE questions, lessons, posts and messages, with reminders.', where: 'Saved (menu, under You)', to: '/saved', icon: 'bookmarks', tags: 'bookmarks saved later remind', syn: 'bookmarks saved later', account: true },
     ],
   },
 ]

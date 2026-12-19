@@ -104,7 +104,7 @@ function useEngIndex(enabled: boolean): EngIndex | null {
   return ix
 }
 /** The course itself, found by its name or what it teaches. */
-const ENGINEERING = { label: 'Nexora Engineering', hint: 'How software works, end to end', words: ['nexora engineering', 'software engineering', 'how software works', 'engineering'] }
+const ENGINEERING = { label: 'How Software Works', hint: 'From one request to designing whole systems', words: ['how software works', 'system design', 'systems design', 'nexora engineering', 'software engineering', 'engineering'] }
 
 let structureLoad: Promise<NexusWebStructure | null> | null = null
 /** The Nexus map: this browser's copy, else fetched once. */
@@ -194,7 +194,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
     }
     for (const l of eng?.lessons ?? []) {
       const r = matchRank(l.title, q)
-      if (r >= 0) lessons.push({ r, h: { id: `eng:${l.id}`, kind: 'lesson', label: l.title, hint: `Nexora Engineering · ${l.module}`, to: l.to } })
+      if (r >= 0) lessons.push({ r, h: { id: `eng:${l.id}`, kind: 'lesson', label: l.title, hint: `How Software Works · ${l.module}`, to: l.to } })
     }
     if (notes.q === q) {
       for (const n of notes.results) {
@@ -219,10 +219,8 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
     for (const c of clusters) {
       const r = Math.min(...[matchRank(nameOf(c), q), matchRank(c.short, q)].map((x) => (x < 0 ? 99 : x)))
       if (r < 99) subjects.push({ r, h: { id: `subject:${c.id}`, kind: 'subject', label: nameOf(c), hint: c.short, to: subjectHref(c) } })
-      for (const n of c.nodes) {
-        const nr = matchRank(n.n, q)
-        if (nr >= 0) skills.push({ r: nr, h: { id: `skill:${c.id}/${n.id}`, kind: 'skill', label: n.n, hint: nameOf(c), to: subjectHref(c, n.id) } })
-      }
+      // One ladder (owner, 2026-12-18): subjects are searched by their written lessons only; a subject with
+      // nothing written is found by its name and opens on Coming soon.
     }
     const er = Math.min(...ENGINEERING.words.map((w) => matchRank(w, q)).map((x) => (x < 0 ? 99 : x)))
     if (er < 99) subjects.push({ r: er, h: { id: 'subject:engineering', kind: 'subject', label: ENGINEERING.label, hint: ENGINEERING.hint, to: engineeringHref() } })
@@ -234,7 +232,15 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
         .slice(0, n)
         .map((x) => x.h)
     }
-    return [...top(lessons, limit), ...top(subjects, Math.ceil(limit / 2)), ...top(skills, limit)]
+    // A skill named like a lesson in the same subject is the same idea twice ("Kinds of operating systems"):
+    // the lesson is listed, the skill is not.
+    const lessonHits = top(lessons, limit)
+    const lessonKeys = new Set(lessonHits.map((h) => `${h.label.trim().toLowerCase()}|${h.hint.split(' · ')[0]}`))
+    const skillHits = top(
+      skills.filter((x) => !lessonKeys.has(`${x.h.label.trim().toLowerCase()}|${x.h.hint}`)),
+      limit,
+    )
+    return [...lessonHits, ...top(subjects, Math.ceil(limit / 2)), ...skillHits]
   }, [q, enabled, structure, notes, limit, ai, eng])
 
   return { hits, loading, ready: !!structure }

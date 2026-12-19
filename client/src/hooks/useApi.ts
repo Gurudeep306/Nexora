@@ -38,6 +38,22 @@ function readCache<T>(key: string | undefined): T | null {
   return hit.data as T
 }
 
+/* Writers outside a hook (lib/mutate.ts) change a cached response; mounted hooks
+   with the same key take the new value at once. */
+const watchers = new Map<string, Set<(data: unknown) => void>>()
+
+/** The cached response for `key`, or null. */
+export function readApiCache<T>(key: string): T | null {
+  return readCache<T>(key)
+}
+
+/** Replaces the cached response for `key` (null drops it) and updates every mounted useApi with that key. */
+export function writeApiCache<T>(key: string, data: T | null): void {
+  if (data === null) cache.delete(key)
+  else cache.set(key, { data, at: Date.now() })
+  watchers.get(key)?.forEach((w) => w(data))
+}
+
 /** Run fetcher once per key at a time (shared by prefetch and mounted hooks). */
 function fetchShared<T>(key: string | undefined, fetcher: () => Promise<T>): Promise<T> {
   if (!key) return fetcher()
@@ -132,6 +148,21 @@ export function useApi<T>(
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [skip, cacheKey, ...deps],
   )
+
+  // lib/mutate.ts writes to the cache: show its value at once.
+  useEffect(() => {
+    if (!cacheKey || skip) return
+    const watch = (data: unknown) => {
+      if (mounted.current) setState((s) => ({ ...s, data: data as T | null, loading: false, error: null }))
+    }
+    let set = watchers.get(cacheKey)
+    if (!set) watchers.set(cacheKey, (set = new Set()))
+    set.add(watch)
+    return () => {
+      set.delete(watch)
+      if (!set.size) watchers.delete(cacheKey)
+    }
+  }, [cacheKey, skip])
 
   // Mount / deps change: serve from cache if possible and revalidate silently.
   useEffect(() => run(true), [run])

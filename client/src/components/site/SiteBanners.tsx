@@ -17,7 +17,8 @@ const TONE: Record<Announcement['color'], string> = {
   danger: 'var(--color-state-error)',
 }
 
-function Bar({
+/** One site bar. Exported so Admin → Announcements previews the real thing (06 F8). */
+export function BannerBar({
   tone,
   icon,
   variant,
@@ -96,19 +97,19 @@ export function SiteBanners() {
     <>
       <AnimatePresence initial={false}>
         {status?.maintenance?.full && (
-          <Bar key="maint-full" tone="danger" icon="wrench" variant="maintenance" action={<OpenLink href="/admin?section=site" label="Turn off" />}>
+          <BannerBar key="maint-full" tone="danger" icon="wrench" variant="maintenance" action={<OpenLink href="/admin?section=site" label="Turn off" />}>
             <span className="font-semibold">Full maintenance is on</span>
             <span className="text-text-secondary"> · only staff can use the site{status.maintenance.backBy ? `; members see “Back by ${istTime(status.maintenance.backBy)}”` : ''}</span>
-          </Bar>
+          </BannerBar>
         )}
         {status?.maintenance && !status.maintenance.full && (
-          <Bar key="maint" tone="warning" icon="wrench" variant="maintenance">
+          <BannerBar key="maint" tone="warning" icon="wrench" variant="maintenance">
             <span className="font-semibold">Maintenance in progress</span>
             {status.maintenance.message ? <span className="text-text-secondary"> · {status.maintenance.message}</span> : null}
-          </Bar>
+          </BannerBar>
         )}
         {status?.notices.map((n) => (
-          <Bar
+          <BannerBar
             key={`n${n.id}`}
             tone="danger"
             icon="flag"
@@ -128,14 +129,14 @@ export function SiteBanners() {
           >
             <span className="font-semibold">Warning from the moderators</span>
             <span className="text-text-secondary"> · {n.reason}</span>
-          </Bar>
+          </BannerBar>
         ))}
         {banners.map((b) => (
-          <Bar key={`a${b.id}`} tone={b.color} icon={b.pinned ? 'crown' : 'bell'} onDismiss={b.pinned ? undefined : () => dismiss(`a:${b.id}`)}>
+          <BannerBar key={`a${b.id}`} tone={b.color} icon={b.pinned ? 'crown' : 'bell'} onDismiss={b.pinned ? undefined : () => dismiss(`a:${b.id}`)}>
             {b.title && <span className="mr-1.5 font-semibold">{b.title}</span>}
             <span className={b.title ? 'text-text-secondary' : undefined}>{b.body}</span>
             {b.link && <OpenLink href={b.link} />}
-          </Bar>
+          </BannerBar>
         ))}
       </AnimatePresence>
 

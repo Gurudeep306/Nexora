@@ -25,7 +25,12 @@ import './theme/themes.css'
 import './theme/personal.css'
 // Nexora Ink (docs/redesign): tokens, then the bridge that points old names at them. Both apply only under <html data-ui="ink">.
 import './styles/ink.css'
+import './styles/ink-kit.css'
+import './styles/ink-shell.css'
 import './styles/ink-bridge.css'
+import './styles/ink-premium.css' // the premium layer: colour per area, depth, type, kit parts (docs/redesign/polish)
+import './styles/ink-finish.css' // the finish layer: warm ground, soft 2px edges, pills, serif titles (polish/research/finish.md)
+import './styles/print.css'
 import { loadCodeFont, loadUiFont } from './theme/fontLoaders'
 import App from './App'
 import { AuthProvider } from './context/AuthContext'
@@ -47,6 +52,15 @@ void loadUiFont(document.documentElement.dataset.font ?? '')
 void loadCodeFont(document.documentElement.dataset.codeFont ?? '')
 
 initFaviconFx()
+
+// The page-change animation (React's <ViewTransition> in the Ink shell) gives up
+// when a heavy page takes longer than the browser allows to draw; the page still
+// opens, only the fade is skipped. The browser reports that as an unhandled
+// error: it is not one, so it is not shown or reported.
+window.addEventListener('unhandledrejection', (e) => {
+  const r = e.reason
+  if (r instanceof DOMException && (r.name === 'TimeoutError' || r.name === 'AbortError' || r.name === 'InvalidStateError') && /transition/i.test(r.message)) e.preventDefault()
+})
 
 // The chosen theme tone and box material for each mode (Appearance).
 applyTone()

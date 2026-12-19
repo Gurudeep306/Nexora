@@ -96,6 +96,20 @@ test('a direct message with a share card built by the server', async () => {
   assert.equal(unread.body.total, 2);
 });
 
+test('search: ?c= looks in one chat only, and only one you are in', async () => {
+  const dm = await call('POST', '/api/chat/dm', a, { username: B });
+  await call('POST', `/api/chat/conversations/${dm.body.id}/messages`, a, { body: 'needle-in-chat one' });
+  const all = await call('GET', `/api/chat/search?q=needle-in-chat`, a);
+  assert.equal(all.status, 200);
+  assert.ok(all.body.results.length >= 1);
+  const one = await call('GET', `/api/chat/search?q=needle-in-chat&c=${dm.body.id}`, a);
+  assert.ok(one.body.results.length >= 1 && one.body.results.every((r) => r.conversationId === dm.body.id));
+  const outsider = await call('GET', `/api/chat/search?q=needle-in-chat&c=${dm.body.id}`, c);
+  assert.equal(outsider.body.results.length, 0, 'an outsider finds nothing');
+  const junk = await call('GET', `/api/chat/search?q=needle-in-chat&c=abc`, a);
+  assert.equal(junk.status, 200, 'a bad chat id searches every chat of yours');
+});
+
 test('uploads are checked by their bytes', async () => {
   const png = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8cfc0f01f0005000201a5ad9c5c0000000049454e44ae426082', 'hex');
   const ok = await upload(a, png, 'dot.png', 'image/png');

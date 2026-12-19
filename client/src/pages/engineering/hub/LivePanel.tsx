@@ -18,6 +18,11 @@ import { SCENARIOS, whatIf } from '@/engineering/engines/wire/core/whatif'
 import { lookup, measure, panel as readPanel, readHello, type HelloData, type Panel } from '@/engineering/engines/wire/live'
 import { inDesktopApp } from '@/lib/desktopApp'
 import { visitOf, type Hop, type HopId, type Visit } from './visit'
+import { inkOn, useInk } from '@/lib/ink'
+
+/* Nexora Ink: text takes the ep-i-* classes (ep.css, under :root[data-ui='ink']); the old look keeps its own.
+   Each panel subscribes with useInk(), so it re-renders when the switch flips. */
+const tx = (ink: string, old: string) => (inkOn() ? ink : old)
 
 const ICONS: Record<HopId, typeof User> = { you: User, dns: Search, connect: Lock, http: AppWindow, drawn: Paintbrush }
 
@@ -35,6 +40,7 @@ function pageVisit(tlsVersion: string | null): Visit | null {
 const fmt = (ms: number | null | undefined) => (ms == null ? '' : ms < 10 ? `${ms.toFixed(1)} ms` : `${Math.round(ms)} ms`)
 
 export function LivePanel({ t, primary }: { t: Translator; primary: ReactNode }) {
+  useInk()
   const [info, setInfo] = useState<Panel | null>(null)
   const [visit, setVisit] = useState<{ v: Visit; timing: NetTiming | null; fresh: boolean } | null>(null)
   const [failed, setFailed] = useState(false)
@@ -102,7 +108,7 @@ export function LivePanel({ t, primary }: { t: Translator; primary: ReactNode })
       <p className="ep-sample mt-1">{source || t('eng.ui.hub.live.measuring')}</p>
 
       {failed && !v ? (
-        <p className="mt-3 text-[14px] text-text-secondary" role="status">
+        <p className={tx('ep-i-note mt-3', 'mt-3 text-[14px] text-text-secondary')} role="status">
           {t('eng.ui.hub.live.failed')}
         </p>
       ) : !v ? (
@@ -123,7 +129,7 @@ export function LivePanel({ t, primary }: { t: Translator; primary: ReactNode })
                       <Icon className="size-4.5" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[15px] font-semibold text-text-primary">{hopName(t, h)}</span>
+                      <span className={tx('ep-i-hop-name block', 'block text-[15px] font-semibold text-text-primary')}>{hopName(t, h)}</span>
                       <span className="ep-hop-detail block">{t(`eng.ui.hub.hop.${h.id}.line`)}</span>
                     </span>
                     <span className="ep-hop-ms">{fmt(h.ms)}</span>
@@ -134,7 +140,7 @@ export function LivePanel({ t, primary }: { t: Translator; primary: ReactNode })
           </ol>
           {hop && (
             <div className="ep-hop-why" aria-live="polite">
-              <strong className="text-text-primary">{hopName(t, hop)}.</strong> {hopWhy(t, hop, v)}
+              <strong className={tx('ep-i-strong', 'text-text-primary')}>{hopName(t, hop)}.</strong> {hopWhy(t, hop, v)}
             </div>
           )}
           {v.reused && <p className="ep-hop-why">{t('eng.ui.hub.live.reused')}</p>}
@@ -202,6 +208,7 @@ function hopWhy(t: Translator, h: Hop, v: Visit): string {
 /* ---------------------------------------------------------------- What if… */
 
 function WhatIfPanel({ t, timing, tlsVersion }: { t: Translator; timing: NetTiming; tlsVersion: string | null }) {
+  useInk()
   const [lookupMs, setLookupMs] = useState<number | undefined>(undefined)
   const [lookingUp, setLookingUp] = useState(false)
   const worlds = useMemo(() => SCENARIOS.map((s) => whatIf(s, { a: timing, tlsVersion, lookupMs })), [timing, tlsVersion, lookupMs])
@@ -227,7 +234,7 @@ function WhatIfPanel({ t, timing, tlsVersion }: { t: Translator; timing: NetTimi
   return (
     <div className="ep-sub mt-4" aria-label={t('eng.ui.hub.whatif.title')}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-[15px] font-semibold text-text-primary">{t('eng.ui.hub.whatif.title')}</h3>
+        <h3 className={tx('ep-i-h3', 'text-[15px] font-semibold text-text-primary')}>{t('eng.ui.hub.whatif.title')}</h3>
         <span className="ep-label" data-kind="model">
           <i aria-hidden="true" />
           {t('eng.ui.label.model')}
@@ -265,6 +272,7 @@ function WhatIfPanel({ t, timing, tlsVersion }: { t: Translator; timing: NetTimi
 /* ------------------------------------------------------------ the TLS hello */
 
 function HelloPanel({ t, info }: { t: Translator; info: Panel }) {
+  useInk()
   const [hello, setHello] = useState<HelloData | null>(null)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
@@ -279,7 +287,7 @@ function HelloPanel({ t, info }: { t: Translator; info: Panel }) {
   const c = info.connection
   return (
     <div className="ep-sub mt-4" aria-label={t('eng.ui.hub.hello.title')}>
-      <h3 className="text-[15px] font-semibold text-text-primary">{t('eng.ui.hub.hello.title')}</h3>
+      <h3 className={tx('ep-i-h3', 'text-[15px] font-semibold text-text-primary')}>{t('eng.ui.hub.hello.title')}</h3>
       {info.probes.hello === 'caddy' ? (
         <>
           <p className="ep-sample mt-1">{t('eng.ui.hub.hello.caddy')}</p>
@@ -290,7 +298,7 @@ function HelloPanel({ t, info }: { t: Translator; info: Panel }) {
           </dl>
         </>
       ) : failed ? (
-        <p className="mt-2 text-[14px] text-text-secondary">{t('eng.ui.hub.hello.failed')}</p>
+        <p className={tx('ep-i-note mt-2', 'mt-2 text-[14px] text-text-secondary')}>{t('eng.ui.hub.hello.failed')}</p>
       ) : !hello ? (
         <p className="ep-sample mt-1" aria-busy="true">
           {t('eng.ui.hub.hello.reading')}
@@ -327,6 +335,7 @@ function Fact({ k, v }: { k: string; v: string | null | undefined }) {
 
 /** The live lookup as a list of what happened, line by line (each line is its event's step-list sentence). */
 export function DnsLookup({ t, defaultName, level = 3 }: { t: Translator; defaultName: string; level?: 2 | 3 }) {
+  useInk()
   const H = level === 2 ? 'h2' : 'h3'
   const [name, setName] = useState(defaultName)
   const [type, setType] = useState('A')
@@ -353,7 +362,7 @@ export function DnsLookup({ t, defaultName, level = 3 }: { t: Translator; defaul
   return (
     <div className="ep-sub mt-4" aria-label={t('eng.ui.hub.dns.title')}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <H className={level === 2 ? 'ep-h2' : 'text-[15px] font-semibold text-text-primary'}>{t('eng.ui.hub.dns.title')}</H>
+        <H className={level === 2 ? 'ep-h2' : tx('ep-i-h3', 'text-[15px] font-semibold text-text-primary')}>{t('eng.ui.hub.dns.title')}</H>
         <span className="ep-label">
           <i aria-hidden="true" />
           {t('eng.ui.label.live')}
@@ -368,11 +377,11 @@ export function DnsLookup({ t, defaultName, level = 3 }: { t: Translator; defaul
         }}
       >
         <label className="grid min-w-0 gap-1">
-          <span className="text-[13px] text-text-muted">{t('eng.ui.hub.dns.name')}</span>
+          <span className={tx('ep-i-label', 'text-[13px] text-text-muted')}>{t('eng.ui.hub.dns.name')}</span>
           <input className="ep-input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" spellCheck={false} inputMode="url" maxLength={253} />
         </label>
         <label className="grid gap-1">
-          <span className="text-[13px] text-text-muted">{t('eng.ui.hub.dns.type')}</span>
+          <span className={tx('ep-i-label', 'text-[13px] text-text-muted')}>{t('eng.ui.hub.dns.type')}</span>
           <select className="ep-input" value={type} onChange={(e) => setType(e.target.value)}>
             {['A', 'AAAA', 'NS', 'CNAME', 'MX', 'TXT', 'SOA', 'CAA', 'HTTPS'].map((x) => (
               <option key={x}>{x}</option>
@@ -384,7 +393,7 @@ export function DnsLookup({ t, defaultName, level = 3 }: { t: Translator; defaul
         </Button>
       </form>
       {error && (
-        <p className="mt-3 text-[14px] text-text-secondary" role="alert">
+        <p className={tx('ep-i-note mt-3', 'mt-3 text-[14px] text-text-secondary')} role="alert">
           {error}
         </p>
       )}
