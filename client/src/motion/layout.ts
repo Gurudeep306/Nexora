@@ -150,7 +150,9 @@ export function textWidth(text: string, size: number, mono = true, weight = 600)
   }
   let w: number
   if (ctx) {
-    const family = mono ? "'JetBrains Mono Variable', ui-monospace, monospace" : "'Geist Variable', system-ui, sans-serif"
+    // Measure in the face the labels are drawn in: Nexora Ink draws them in Inter (--font-ui);
+    // measuring in Geist loaded a second font and sized boxes for the wrong one.
+    const family = mono ? "'JetBrains Mono Variable', ui-monospace, monospace" : "'Inter Variable', system-ui, sans-serif"
     ctx.font = `${weight} ${size}px ${family}`
     w = ctx.measureText(text).width
   } else {

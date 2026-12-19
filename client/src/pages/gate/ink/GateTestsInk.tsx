@@ -210,7 +210,8 @@ export default function GateTestsInk() {
                       const left = o && mine.data ? o.endsAt - mine.data.now : 0
                       const label = mixed ? paperName(p) : p.set ? `Set ${p.set}` : 'Sit'
                       return o ? (
-                        <Button key={p.id} size="sm" render={<Link to={`${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`} />}>
+                        // A sitting left open is secondary too: the page keeps one primary, "Build a test".
+                        <Button key={p.id} size="sm" variant="secondary" data-open render={<Link to={`${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`} />}>
                           {o.overdue || left <= 0 ? 'Finish' : `Resume ${label === 'Sit' ? '' : label} · ${clock(left)}`}
                         </Button>
                       ) : (

@@ -94,7 +94,8 @@ export interface Step {
   to: string
 }
 
-export function Illustrated({ scene, title, text, steps = [], children, as: H = 'h2' }: { scene: Scene; title: string; text?: ReactNode; steps?: Step[]; children?: ReactNode; as?: 'h2' | 'h3' }) {
+/** `quiet`: the page's header already holds its one primary button, so every step here is secondary. */
+export function Illustrated({ scene, title, text, steps = [], children, as: H = 'h2', quiet = false }: { scene: Scene; title: string; text?: ReactNode; steps?: Step[]; children?: ReactNode; as?: 'h2' | 'h3'; quiet?: boolean }) {
   const [first, ...more] = steps
   return (
     <div className="ilx">
@@ -103,7 +104,11 @@ export function Illustrated({ scene, title, text, steps = [], children, as: H = 
       {text && <p className="ilx-text">{text}</p>}
       {(first || children) && (
         <div className="ilx-steps">
-          {first && <Button render={<Link to={first.to} />}>{first.label}</Button>}
+          {first && (
+            <Button variant={quiet ? 'secondary' : undefined} render={<Link to={first.to} />}>
+              {first.label}
+            </Button>
+          )}
           {more.slice(0, 2).map((s) => (
             <Button key={s.to} variant="outline" render={<Link to={s.to} />}>
               {s.label}
