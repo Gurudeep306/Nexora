@@ -11,6 +11,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
 import { SearchInput } from '@/components/ui'
+import { Icon } from '@/components/icon/Icon'
+import { Bookmark, CircleX, Highlighter, LayoutList, PenLine, PencilRuler, Video, type LucideIcon } from '@/components/icon/lucide'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { handApi } from '@/components/hand/api'
 import { MyVideos } from '@/explain/MyVideos'
@@ -37,6 +39,18 @@ const EMPTY: Record<Kind | 'all', string> = {
   video: '',
   mistake: 'Questions you get wrong collect here.',
 }
+/** Each kind's icon, colour and singular word, so a mixed list reads at a glance (never colour alone). */
+const LOOK: Record<Kind, { icon: LucideIcon; tone: string; one: string }> = {
+  saved: { icon: Bookmark, tone: 'blue', one: 'Saved' },
+  note: { icon: PenLine, tone: 'violet', one: 'Note' },
+  highlight: { icon: Highlighter, tone: 'amber', one: 'Highlight' },
+  hand: { icon: PencilRuler, tone: 'jade', one: 'Handwritten' },
+  video: { icon: Video, tone: 'indigo', one: 'Video' },
+  mistake: { icon: CircleX, tone: 'ruby', one: 'Mistake' },
+}
+/** A note's text without Markdown's marks, for the one-line preview. */
+const plain = (t: string) => t.replace(/\*\*|__|`/g, '').replace(/^#{1,6}\s+/gm, '')
+
 /** The open-item pane needs room: 04 §3.11 says 1280px, but beside the sidebar that leaves the list too narrow, so 1440px. */
 const WIDE = '(min-width: 1440px)'
 function useWide() {
@@ -146,6 +160,25 @@ export default function GateNotebookInk() {
             <ErrorRow message="Your notebook couldn't load." onRetry={notes.refetch} />
           ) : loading ? (
             <p className="nbi-quiet">Loading your notebook…</p>
+          ) : shown.length === 0 && !query && !collection && !kind ? (
+            <section className="nbi-empty" aria-labelledby="nbi-empty-h">
+              <h2 id="nbi-empty-h" className="nbi-empty-h">
+                {EMPTY.all}
+              </h2>
+              <ul className="nbi-empty-kinds">
+                {KINDS.filter((k) => EMPTY[k]).map((k) => (
+                  <li key={k} data-tone={LOOK[k].tone}>
+                    <span className="nbi-tile" aria-hidden="true">
+                      <Icon icon={LOOK[k].icon} size={16} />
+                    </span>
+                    <span>
+                      <strong>{LABEL[k]}</strong>
+                      <span className="nbi-quiet">{EMPTY[k]}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ) : shown.length === 0 ? (
             <p className="nbi-quiet">{query ? `Nothing matches “${query}”.` : collection ? 'This collection is empty. Add items from their menu.' : EMPTY[kind ?? 'all']}</p>
           ) : (
@@ -193,10 +226,17 @@ function Rail({
       setError("Couldn't make the collection. Try again.")
     }
   }
-  const item = (label: string, n: number | undefined, current: boolean, patch: Record<string, string | null>) => (
+  const item = (label: string, n: number | undefined, current: boolean, patch: Record<string, string | null>, look?: { icon: LucideIcon; tone: string }) => (
     <li key={label}>
       <button type="button" className="nbi-kind" aria-current={current ? 'true' : undefined} onClick={() => onPick(patch)}>
-        <span>{label}</span>
+        <span className="nbi-kind-label">
+          {look && (
+            <span className="nbi-kind-icon" data-tone={look.tone} aria-hidden="true">
+              <Icon icon={look.icon} size={16} />
+            </span>
+          )}
+          {label}
+        </span>
         {n != null && n > 0 && <span className="nbi-n tnum">{n}</span>}
       </button>
     </li>
@@ -204,8 +244,8 @@ function Rail({
   return (
     <nav className="nbi-rail" aria-label="Notebook">
       <ul>
-        {item('All', counts.all, !kind && !collection, { kind: null, collection: null })}
-        {KINDS.map((k) => item(LABEL[k], counts[k], kind === k && !collection, { kind: k, collection: null }))}
+        {item('All', counts.all, !kind && !collection, { kind: null, collection: null }, { icon: LayoutList, tone: 'gray' })}
+        {KINDS.map((k) => item(LABEL[k], counts[k], kind === k && !collection, { kind: k, collection: null }, LOOK[k]))}
       </ul>
       <p className="nbi-rail-h">Collections</p>
       <ul>
@@ -272,11 +312,15 @@ function Row({ r, wide, selected, onOpen, collections }: { r: NoteRow; wide: boo
   const body = (
     <>
       <span className="nbi-meta">
-        <span className="nbi-kind-word">{KIND_LABEL[r.kind]}</span> · {r.source}
+        <span className="nbi-chip" data-tone={LOOK[r.kind].tone}>
+          <Icon icon={LOOK[r.kind].icon} size={16} />
+          {LOOK[r.kind].one}
+        </span>
+        <span className="nbi-source">{r.source}</span>
         <span className="nbi-date tnum">{day(r.at)}</span>
       </span>
       {r.image && <img src={r.image} alt="" className="nbi-thumb" loading="lazy" />}
-      <span className={r.kind === 'highlight' ? 'nbi-text nbi-quote' : 'nbi-text'}>{r.text}</span>
+      <span className={r.kind === 'highlight' ? 'nbi-text nbi-quote' : 'nbi-text'}>{r.kind === 'note' ? plain(r.text) : r.text}</span>
       {r.note && <span className="nbi-mine">{r.note}</span>}
     </>
   )
@@ -312,7 +356,7 @@ function Pane({ r, collections, onClose }: { r: NoteRow; collections: Collection
         </button>
       </div>
       {r.image && <img src={r.image} alt={`Handwritten page for ${r.source}`} className="nbi-pane-img" />}
-      <p className={r.kind === 'highlight' ? 'nbi-pane-text nbi-quote' : 'nbi-pane-text'}>{r.text}</p>
+      <p className={r.kind === 'highlight' ? 'nbi-pane-text nbi-quote' : 'nbi-pane-text'}>{r.kind === 'note' ? plain(r.text) : r.text}</p>
       {r.note && (
         <p className="nbi-pane-note">
           <span className="nbi-meta">Your note</span>

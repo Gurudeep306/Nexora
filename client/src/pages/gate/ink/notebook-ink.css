@@ -54,3 +54,41 @@
   :root[data-ui='ink'] .nbi-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   :root[data-ui='ink'] .nbi-actions { padding: 0 var(--s2) var(--s3); }
 }
+
+/* ── Kinds you can tell apart, the list on a card, a helpful empty page (2026-12-19) ──
+   Each kind has an icon, a colour and its word (never colour alone); the finish layer's card. */
+:root[data-ui='ink'] .nbi [data-tone='blue'] { --nt-tint: var(--hue-blue-3); --nt-text: var(--hue-blue-11); }
+:root[data-ui='ink'] .nbi [data-tone='violet'] { --nt-tint: var(--hue-violet-3); --nt-text: var(--hue-violet-11); }
+:root[data-ui='ink'] .nbi [data-tone='amber'] { --nt-tint: var(--hue-amber-3); --nt-text: var(--hue-amber-11); }
+:root[data-ui='ink'] .nbi [data-tone='jade'] { --nt-tint: var(--hue-jade-3); --nt-text: var(--hue-jade-11); }
+:root[data-ui='ink'] .nbi [data-tone='indigo'] { --nt-tint: var(--hue-indigo-3); --nt-text: var(--hue-indigo-11); }
+:root[data-ui='ink'] .nbi [data-tone='ruby'] { --nt-tint: var(--hue-ruby-3); --nt-text: var(--hue-ruby-11); }
+:root[data-ui='ink'] .nbi [data-tone='gray'] { --nt-tint: var(--surface-2); --nt-text: var(--text-2); }
+:root[data-ui='ink'] .nbi-kind-label { display: inline-flex; align-items: center; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .nbi-kind-icon { display: inline-grid; place-items: center; inline-size: 26px; block-size: 26px; border-radius: var(--r-sm); background-color: var(--nt-tint); color: var(--nt-text); }
+:root[data-ui='ink'] .nbi-n { color: var(--text-2); font-weight: var(--w-ui); }
+
+:root[data-ui='ink'] .nbi-rows { padding: var(--s1) var(--s3); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .nbi-row { box-shadow: none; }
+:root[data-ui='ink'] .nbi-row + .nbi-row { box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
+:root[data-ui='ink'] .nbi-row[aria-current='true'] { border-radius: var(--r-sm); }
+:root[data-ui='ink'] .nbi-open { gap: var(--s2); padding: var(--s3) var(--s2); }
+:root[data-ui='ink'] .nbi-meta { align-items: center; }
+:root[data-ui='ink'] .nbi-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: var(--r-full);
+  background-color: var(--nt-tint); color: var(--nt-text); font: var(--w-label) var(--t-cap, 0.75rem) / 1.5 var(--font-ui);
+}
+:root[data-ui='ink'] .nbi-chip svg { inline-size: 13px; block-size: 13px; }
+:root[data-ui='ink'] .nbi-source { color: var(--text-2); }
+:root[data-ui='ink'] .nbi-date { color: var(--text-2); }
+
+:root[data-ui='ink'] .nbi-empty { display: grid; gap: var(--s4); padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .nbi-empty-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .nbi-empty-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); list-style: none; margin: 0; padding: 0; }
+:root[data-ui='ink'] .nbi-empty-kinds li { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); }
+:root[data-ui='ink'] .nbi-empty-kinds strong { display: block; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .nbi-tile { flex: none; display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: var(--r-sm); background-color: var(--nt-tint); color: var(--nt-text); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .nbi-rows { padding-inline: var(--s2); }
+  :root[data-ui='ink'] .nbi-empty { padding: var(--s4); }
+}
