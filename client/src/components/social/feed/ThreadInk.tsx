@@ -11,7 +11,7 @@
   line from the parent's avatar, drawn only while there is a run. Like,
   Reply, and ⋯ (Edit, Delete with Undo, Report, moderator Remove/Restore).
   `?reply=<id>` scrolls to that reply and marks it for 1.5 s; `?sort=` keeps
-  Top or Newest in the address. The words come from ./threadInk.ts (tested).
+  Top or Newest in the address. The words come from ./threadData.ts (tested).
   Same API as the older thread: /api/social/posts/:id/comments (?sort=top|new),
   /api/social/comments/:id (PATCH, DELETE, like).
 */
@@ -31,7 +31,7 @@ import { timeAgo } from '@/lib/utils'
 import { ReportDialog } from './ReportDialog'
 import { RichText } from './RichText'
 import { errorText, useSocialPerms } from './lib'
-import { liveCount, replyPrefix, replyTarget, repliesHeading, sortFrom, threads, type Sort } from './threadInk'
+import { liveCount, replyPrefix, replyTarget, repliesHeading, sortFrom, threads, type Sort } from './threadData'
 import type { Comment } from './types'
 import { displayName, profilePath } from './types'
 

@@ -11,7 +11,7 @@ import { liveApi } from '@/live/api'
 import { Composer, type ComposerHandle } from './Composer'
 import { MessageItem, type MessageActions } from './MessageItem'
 import { ChatFind } from './ChatFind'
-import { isFindKey, stepFind } from './chatFind'
+import { isFindKey, stepFind } from './chatFindRules'
 import { ForwardDialog, ImageViewer, InfoDialog, PinsDialog, PollDialog, ReportDialog, ShareDialog } from './dialogs'
 import { dayLabel, nameOf, otherOf, titleOf, type Attachment, type Conversation, type Member, type Message, type People, type ShareType } from './types'
 
