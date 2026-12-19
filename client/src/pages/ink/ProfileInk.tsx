@@ -15,7 +15,7 @@
 */
 import { lazy, Suspense, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Activity as ActivityIcon, Award, CalendarDays, Globe, GraduationCap, History, Medal, Tags, Camera, CircleCheck, Flame, ImagePlus, Link2, MapPin, Pencil, Pin as PinIcon, Share2, Target, Trophy } from '@/components/icon/lucide'
+import { Activity as ActivityIcon, Award, CalendarDays, Globe, GraduationCap, History, Medal, MoreHorizontal, Tags, Camera, CircleCheck, Flame, ImagePlus, Link2, MapPin, Pencil, Pin as PinIcon, Share2, Target, Trophy } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
@@ -252,7 +252,9 @@ export default function ProfileInk() {
                 Share
               </Button>
               <DropdownMenu>
-                <DropdownMenuTrigger render={<Button variant="ghost" aria-label={`More for @${p.username}`} />}>More</DropdownMenuTrigger>
+                <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={`More for @${p.username}`} title="More" />}>
+                  <Icon icon={MoreHorizontal} size={20} />
+                </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem onClick={() => void relate('mute', !rel.muted)}>
                     {rel.muted ? 'Unmute' : 'Mute'} @{p.username}
