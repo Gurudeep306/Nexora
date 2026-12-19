@@ -99,6 +99,12 @@
   :root[data-ui='ink'] .sj-rail-inline { display: block; margin-block-end: var(--s6); }
 }
 @media (min-width: 640px) and (max-width: 1359.98px) { :root[data-ui='ink'] .sj-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* One card alone takes the whole row, laid out sideways, so no half-empty row is left (the sweep, 2026-12-19). */
+@media (min-width: 640px) and (max-width: 1359.98px) {
+  :root[data-ui='ink'] .sj-rail:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  :root[data-ui='ink'] .sj-rail > .sj-gate:only-child { grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: var(--s6); }
+  :root[data-ui='ink'] .sj-rail > .sj-gate:only-child > :not(.sj-gate-big, .sj-gate-trend) { grid-column: 1 / -1; }
+}
 :root[data-ui='ink'] .sj-progress { gap: var(--s5); }
 :root[data-ui='ink'] .sj-progress-top { display: flex; align-items: center; gap: var(--s5); min-inline-size: 0; }
 :root[data-ui='ink'] .sj-progress-text { display: grid; gap: var(--s1); min-inline-size: 0; }
