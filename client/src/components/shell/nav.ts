@@ -290,9 +290,9 @@ const LEVELS: Level[] = [
   [/^\/learn\/languages\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Languages', to: '/learn/languages' }, ...[m[1], m[2]].filter(Boolean).map((s) => ({ label: humanize(s) }))]],
   [/^\/learn\/languages\/?$/, () => [{ label: 'Languages' }]],
   [/^\/learn\/(.+)$/, (m) => [{ label: humanize(m[1].split('/').pop() ?? m[1]) }]],
-  [/^\/engineering\/labs\/?$/, () => [{ label: 'Engineering', to: '/engineering' }, { label: 'Labs' }]],
-  [/^\/engineering\/([^/]+)/, (m) => [{ label: 'Engineering', to: '/engineering' }, { label: humanize(m[1]) }]],
-  [/^\/engineering\/?$/, () => [{ label: 'Engineering' }]],
+  [/^\/engineering\/labs\/?$/, () => [{ label: 'How Software Works', to: '/engineering' }, { label: 'Labs' }]],
+  [/^\/engineering\/([^/]+)/, (m) => [{ label: 'How Software Works', to: '/engineering' }, { label: humanize(m[1]) }]],
+  [/^\/engineering\/?$/, () => [{ label: 'How Software Works' }]],
   // Community
   [/^\/social\/post\/([^/]+)/, () => [{ label: 'Post' }]],
   [/^\/social\/tag\/([^/]+)/, (m) => [{ label: `#${decodeURIComponent(m[1])}` }]],

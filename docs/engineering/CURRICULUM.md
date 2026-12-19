@@ -230,7 +230,7 @@ computer.
 | 10-04 | Web, native or cross-platform? | The same app as a web page, a desktop app and a phone app, what each layer does (Model) | Native vs cross-platform vs web |
 | 10-05 | How does a notification reach a closed app? | Push services, tokens and delivery (Model) | Push notifications |
 
-## Module 11 — System design
+## Module 11 — Designing real systems
 
 **Purpose:** put it all together, and defend every decision under load and
 failure.
