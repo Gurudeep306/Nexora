@@ -123,7 +123,7 @@ export const AVATAR_SET = [
 export type AvatarId = (typeof AVATAR_SET)[number]['id']
 
 const IDS = new Set<string>(AVATAR_SET.map((a) => a.id))
-const isAvatarId = (v: string): v is AvatarId => IDS.has(v)
+export const isAvatarId = (v: string): v is AvatarId => IDS.has(v)
 
 /** FNV-1a over the lower-cased username. Must match src/avatar-set.js. */
 function hash(str: string): number {

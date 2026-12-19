@@ -23,7 +23,24 @@ import { JudgesPage } from './JudgesPage'
 import { OLD_TABS, PAGE_IDS, SETTINGS_PAGES, searchSettings, type SettingsPageId } from './registry'
 import SecurityPage from './SecurityPage'
 import { NotificationsPage, PrivacyPage } from './ChoicesPages'
+import { Bell, ChevronRight, Code2, Download, EyeOff, GraduationCap, Link2, Mic, Monitor, Palette, ShieldCheck, TriangleAlert, UserRound, type LucideIcon } from '@/components/icon/lucide'
 import './settings-ink.css'
+
+/** One quiet icon per page, so the list is quick to scan (a phone's own settings do the same). */
+const PAGE_ICON: Record<SettingsPageId, LucideIcon> = {
+  profile: UserRound,
+  security: ShieldCheck,
+  notifications: Bell,
+  privacy: EyeOff,
+  appearance: Palette,
+  learning: GraduationCap,
+  editor: Code2,
+  voice: Mic,
+  judges: Link2,
+  desktop: Monitor,
+  data: Download,
+  danger: TriangleAlert,
+}
 
 const VoicePage = lazy(() => import('./VoicePage'))
 const LAST_KEY = 'nexora:settings-last'
@@ -319,8 +336,18 @@ function Nav({ current }: { current: SettingsPageId | null }) {
             <ul className="st-nav-list">
               {SETTINGS_PAGES.filter((p) => p.group === g).map((p) => (
                 <li key={p.id}>
-                  <Link to={`/settings/${p.id}`} className="st-nav-item" aria-current={current === p.id ? 'page' : undefined}>
-                    {p.title}
+                  <Link to={`/settings/${p.id}`} className="st-nav-item" data-page={p.id} aria-current={current === p.id ? 'page' : undefined}>
+                    <span className="st-nav-ico" aria-hidden="true">
+                      {(() => {
+                        const Ico = PAGE_ICON[p.id]
+                        return <Ico size={16} strokeWidth={1.75} />
+                      })()}
+                    </span>
+                    <span className="st-nav-text">
+                      <span className="st-nav-name">{p.title}</span>
+                      <span className="st-nav-line">{p.line}</span>
+                    </span>
+                    <ChevronRight className="st-nav-go" size={16} aria-hidden="true" />
                   </Link>
                 </li>
               ))}
