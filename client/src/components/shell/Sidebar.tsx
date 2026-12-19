@@ -1,8 +1,8 @@
 /*
   The Nexora Ink sidebar (docs/redesign/02-shell.md §3; D24). Structure from
   shadcn/ui's sidebar-07 block (MIT, https://ui.shadcn.com/blocks/sidebar):
-  header, search, grouped menu, collapsible Shortcuts, footer with the
-  account; state lives in our shell store instead of a cookie, and our keymap
+  header, search, the study card (SidebarToday), grouped menu, collapsible
+  Shortcuts, footer with Explore, Admin for staff and the account; state lives in our shell store instead of a cookie, and our keymap
   owns the keys. Two drawn widths, expanded (200–320) and rail (56); "hidden"
   draws nothing, and the same panel floats over the page for peek and for the
   tablet overlay (InkShell decides).
@@ -17,8 +17,12 @@ import { announce } from '@/lib/announce'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/sc/tooltip'
 import { Kbd } from '@/components/sc/kbd'
 import { Icon } from '@/components/icon/Icon'
-import { ChevronDown, PanelLeftClose, PanelLeftOpen } from '@/components/icon/lucide'
+import { ChevronDown, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun } from '@/components/icon/lucide'
 import { useSite } from '@/context/SiteContext'
+import { useTheme } from '@/context/ThemeContext'
+import { DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/sc/dropdown-menu'
+import { PLANS, focus as focusTimer, useFocus } from '@/lib/focusTimer'
+import { useNavigate } from 'react-router-dom'
 import { openCommandPalette } from '@/components/layout/palette'
 import { litItem, staffItems } from './nav'
 import { setDevice, useShell, type SidebarMode } from './shellStore'
@@ -27,6 +31,7 @@ import { SidebarNav } from './SidebarNav'
 import { SidebarShortcuts } from './SidebarShortcuts'
 import { SidebarAccount } from './SidebarAccount'
 import { SidebarResize } from './SidebarResize'
+import { SidebarToday } from './SidebarToday'
 import { PALETTE_KEYS, TOGGLE_KEYS } from './keyLabels'
 
 
@@ -62,6 +67,76 @@ function SearchRow({ rail }: { rail: boolean }) {
   )
 }
 
+/** "New": the things people start, one click from any page (Linear's and Notion's create menu). Only places the person can open. */
+function NewMenu({ onNavigate }: { onNavigate?: () => void }) {
+  const navigate = useNavigate()
+  const { pathOn } = useSite()
+  const timer = useFocus()
+  const go = (to: string) => {
+    navigate(to)
+    onNavigate?.()
+  }
+  const items = [
+    { to: '/live', label: 'Start a study room' },
+    { to: '/gate/tests', label: 'Take a timed test' },
+    { to: '/social', label: 'Write a post' },
+    { to: '/gate/notebook', label: 'Open your notebook' },
+  ].filter((i) => pathOn(i.to))
+  return (
+    <DropdownMenu>
+      <Tooltip>
+        <TooltipTrigger render={<DropdownMenuTrigger className="sb-new" aria-label="New" />}>
+          <Icon icon={Plus} size={16} />
+        </TooltipTrigger>
+        <TooltipContent side="right">New</TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent side="bottom" align="end" className="sb-new-menu">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Start something</DropdownMenuLabel>
+          {items.map((i) => (
+            <DropdownMenuItem key={i.to} onClick={() => go(i.to)}>
+              {i.label}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger disabled={timer.phase !== 'idle'}>{timer.phase === 'idle' ? 'Focus timer' : 'Focus timer is running'}</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            {PLANS.map((p) => (
+              <DropdownMenuItem
+                key={p.id}
+                onClick={() => {
+                  focusTimer.setPlan(p.id)
+                  focusTimer.start()
+                  announce(`Focus timer started: ${p.focus} minutes`)
+                }}
+              >
+                {p.focus} minutes, then {p.rest} off
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+/** Light or dark in one click (the two modes, D39); the full choice stays in Appearance. */
+function ModeButton() {
+  const { mode, setAppearance } = useTheme()
+  const next = mode === 'dark' ? 'light' : 'dark'
+  const label = next === 'light' ? 'Switch to light' : 'Switch to dark'
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<button type="button" className="sb-toggle" aria-label={label} onClick={() => setAppearance(next)} />}>
+        <Icon icon={next === 'light' ? Sun : Moon} size={16} />
+      </TooltipTrigger>
+      <TooltipContent side="right">{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
 function StaffGroup({ rail, current, onNavigate }: { rail: boolean; current: string | null; onNavigate?: () => void }) {
   const { isStaff, previewAsMember } = useSite()
   const { device } = useShell()
@@ -69,8 +144,10 @@ function StaffGroup({ rail, current, onNavigate }: { rail: boolean; current: str
   if (!items.length) return null
   if (rail) {
     const trigger = (
-      <DropdownMenuTrigger className="sb-item" data-kind="staff" aria-label="Staff" aria-current={current?.startsWith('staff:') ? 'page' : undefined}>
-        <Icon line="admin" size={16} current={current?.startsWith('staff:')} />
+      <DropdownMenuTrigger className="sb-item" data-kind="staff" data-area="staff" aria-label="Staff" aria-current={current?.startsWith('staff:') ? 'page' : undefined}>
+        <span className="sb-tile" aria-hidden="true">
+          <Icon line="admin" size={16} current={current?.startsWith('staff:')} />
+        </span>
       </DropdownMenuTrigger>
     )
     return (
@@ -89,6 +166,13 @@ function StaffGroup({ rail, current, onNavigate }: { rail: boolean; current: str
       </DropdownMenu>
     )
   }
+  // Admin is always one click away for staff (the owner could not find it while the group was folded);
+  // the other staff tools fold under it.
+  const admin = items.find((i) => i.id === 'admin')
+  const rest = items.filter((i) => i.id !== 'admin')
+  const row = (i: (typeof items)[number]) => (
+    <SidebarItem key={i.id} kind="staff" dense to={i.to} label={i.label} icon={i.id === 'admin' ? 'admin' : undefined} current={current === `staff:${i.id}`} monogram={i.label.slice(0, 2)} onNavigate={onNavigate} />
+  )
   return (
     <Collapsible className="sb-group" data-group="staff" open={device.staffOpen} onOpenChange={(open) => setDevice({ staffOpen: open })}>
       <div className="sb-group-head">
@@ -97,11 +181,10 @@ function StaffGroup({ rail, current, onNavigate }: { rail: boolean; current: str
           <Icon icon={ChevronDown} size={16} className="sb-fold-chevron" />
         </CollapsibleTrigger>
       </div>
+      {admin && <ul className="sb-list" aria-label="Admin">{row(admin)}</ul>}
       <CollapsibleContent>
-        <ul className="sb-list" aria-label="Staff">
-          {items.map((i) => (
-            <SidebarItem key={i.id} kind="staff" dense to={i.to} label={i.label} current={current === `staff:${i.id}`} monogram={i.label.slice(0, 2)} onNavigate={onNavigate} />
-          ))}
+        <ul className="sb-list" aria-label="Staff tools">
+          {rest.map(row)}
         </ul>
       </CollapsibleContent>
     </Collapsible>
@@ -153,6 +236,7 @@ export function Sidebar({ mode, floating, onToggle, onNavigate }: SidebarProps) 
           <LogoMark size={20} />
           {!rail && <span className="sb-brand-name">NexoraGuru</span>}
         </Link>
+        {!rail && <ModeButton />}
         <Tooltip>
           <TooltipTrigger render={toggle} />
           <TooltipContent side="right">
@@ -173,8 +257,10 @@ export function Sidebar({ mode, floating, onToggle, onNavigate }: SidebarProps) 
       </ContextMenu>
       <div className="sb-search-wrap">
         <SearchRow rail={rail} />
+        {!rail && <NewMenu onNavigate={onNavigate} />}
       </div>
       <div className="sb-scroll" data-scroll="panel">
+        {!rail && <SidebarToday onNavigate={onNavigate} />}
         <SidebarNav rail={rail} onNavigate={onNavigate} />
         <SidebarShortcuts rail={rail} onNavigate={onNavigate} />
       </div>

@@ -14,6 +14,8 @@ import { Ellipsis, MessageSquare, Phone, UserRound, Users } from '@/components/i
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import { PersonAvatar } from '@/components/sc/avatar'
+import { Illustrated } from '@/components/page/Illustrated'
+import { SuggestedPeople } from './SuggestedPeople'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
 import { Delayed } from '@/components/page/Delayed'
 import { api } from '@/lib/api'
@@ -191,7 +193,14 @@ export function FriendsTabInk({ me, socket, onFind }: { me: string; socket: Sock
         <Delayed loading={loading} fallback={<RowsSkeleton />}>
           {view === 'friends' &&
             (friends.length === 0 ? (
-              <Empty icon={Users} text="No friends yet. Find people you study with." />
+              <>
+                <Illustrated scene="people" title="Study with friends" text="Friends see when you're online, can message you and join your rooms. Find classmates by name, or follow someone below.">
+                  <Button variant="primary" onClick={onFind}>
+                    Find people
+                  </Button>
+                </Illustrated>
+                <SuggestedPeople />
+              </>
             ) : (
               <ul className="ppl-list">
                 {friends.map((f) => {

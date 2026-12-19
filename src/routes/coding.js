@@ -96,7 +96,34 @@ function createCodingRouter({ get, run = null, me, aiLimiter, judgeLimiter }) {
 
   // Generation takes a minute or two (AI + sandbox runs), so the reply streams
   // progress lines (NDJSON) and ends with the result.
-  router.post("/api/ai/testgen", aiLimiter, judgeLimiter, async (req, res) => {
+  // A set someone already made is handed over before any limit: reading it uses no AI and runs
+  // no code, so opening problems never counts against those limits (2026-12-19).
+  const savedTests = async (req, res, next) => {
+    try {
+      const key = keyOf(req.body || {});
+      if (!key || !run || req.body?.fresh) return next();
+      const ctx = await problemContext(req.body || {});
+      if (!ctx.statement || ctx.statement.length < 20) return next();
+      await cacheInit();
+      const hit = await get("SELECT tests, stats, created_at FROM ai_test_sets WHERE problem_key=?", [key]).catch(() => null);
+      if (!hit) return next();
+      let tests = JSON.parse(hit.tests || "[]");
+      // Sets saved before the examples were included get them in front.
+      if (!tests.some((t) => t.confidence === "official")) {
+        const ex = ctx.samples.map((x, i) => ({ size: "sample", input: String(x.input).endsWith("\n") ? String(x.input) : `${x.input}\n`, expected: String(x.output), confidence: "official", label: `Example ${i + 1}` }));
+        tests = [...ex, ...tests];
+      }
+      // A saved set that is too small is made again rather than handed on.
+      if (tests.length < MIN_TOTAL) return next();
+      res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
+      res.write(`${JSON.stringify({ type: "done", ok: true, tests, stats: { ...JSON.parse(hit.stats || "{}"), cached: true, cachedAt: hit.created_at }, multipleAnswers: manyAnswers(ctx.statement) })}\n`);
+      return res.end();
+    } catch {
+      return next();
+    }
+  };
+
+  router.post("/api/ai/testgen", savedTests, aiLimiter, judgeLimiter, async (req, res) => {
     const user = req.session?.user;
     try {
       const ctx = await problemContext(req.body || {});
@@ -106,22 +133,6 @@ function createCodingRouter({ get, run = null, me, aiLimiter, judgeLimiter }) {
       const ctrl = new AbortController();
       res.on("close", () => ctrl.abort());
       const key = keyOf(req.body || {});
-      // Someone already generated tests for this problem: hand them over at once.
-      if (key && run && !req.body?.fresh) {
-        await cacheInit();
-        const hit = await get("SELECT tests, stats, created_at FROM ai_test_sets WHERE problem_key=?", [key]).catch(() => null);
-        let tests = hit ? JSON.parse(hit.tests || "[]") : [];
-        // Sets saved before the examples were included get them in front.
-        if (hit && !tests.some((t) => t.confidence === "official")) {
-          const ex = ctx.samples.map((x, i) => ({ size: "sample", input: String(x.input).endsWith("\n") ? String(x.input) : `${x.input}\n`, expected: String(x.output), confidence: "official", label: `Example ${i + 1}` }));
-          tests = [...ex, ...tests];
-        }
-        // A saved set that is too small is made again rather than handed on.
-        if (hit && tests.length >= MIN_TOTAL) {
-          send({ type: "done", ok: true, tests, stats: { ...JSON.parse(hit.stats || "{}"), cached: true, cachedAt: hit.created_at }, multipleAnswers: manyAnswers(ctx.statement) });
-          return res.end();
-        }
-      }
       const ask = (mode, input) => runTask(mode, input, { user, signal: ctrl.signal });
       const result = await generateTests(ctx, {
         count: Math.max(4, Math.min(60, Number(req.body?.count) || 24)),

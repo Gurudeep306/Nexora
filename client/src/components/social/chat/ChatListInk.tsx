@@ -129,7 +129,6 @@ export function ChatRow({
         type="button"
         aria-current={open ? 'true' : undefined}
         className="chat-row-main"
-        aria-label={`${title}${unread ? `, ${unread} unread` : ''}${c.muted ? ', muted' : ''}: ${preview.text}`}
         onClick={onOpen}
       >
         {other ? (
@@ -139,15 +138,29 @@ export function ChatRow({
             {(c.title || 'G').slice(0, 1).toLocaleUpperCase()}
           </span>
         )}
-        <span className="chat-row-text" aria-hidden="true">
+        {/* The visible words are the button's name (WCAG 2.5.3); the icons' meaning is added for screen readers. */}
+        <span className="chat-row-text">
           <span className="chat-row-top">
             <span className="chat-row-name">{title}</span>
+            <span className="sr-only">, </span>
             <span className="chat-row-time tnum">{listTime(c.last?.createdAt ?? c.lastMessageAt)}</span>
+            <span className="sr-only">: </span>
           </span>
           <span className="chat-row-bottom">
             <span className={cn('chat-row-preview', `is-${preview.tone}`)}>{preview.text}</span>
-            {c.muted && <Icon icon={BellOff} size={16} className="chat-row-muted" />}
-            {unread > 0 && <span className="chat-row-count tnum">{unread > 99 ? '99+' : unread}</span>}
+            {c.muted && (
+              <>
+                <Icon icon={BellOff} size={16} className="chat-row-muted" />
+                <span className="sr-only">, muted</span>
+              </>
+            )}
+            {unread > 0 && (
+              <>
+                <span className="sr-only">, </span>
+                <span className="chat-row-count tnum">{unread > 99 ? '99+' : unread}</span>
+                <span className="sr-only"> unread</span>
+              </>
+            )}
           </span>
         </span>
       </button>

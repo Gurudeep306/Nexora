@@ -104,3 +104,12 @@
   :root[data-ui='ink'] .lbi-num { inline-size: 64px; }
   :root[data-ui='ink'] .lbi-row[data-pinned] td { inset-block-end: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
 }
+
+/* People you may know, as cards (SuggestedPeople.tsx; lane P-B). */
+:root[data-ui='ink'] .ppl-suggest { margin-block-start: var(--s6); }
+:root[data-ui='ink'] .ppl-suggest-h { margin: 0 0 var(--s3); color: var(--text); font: var(--w-h) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .ppl-suggest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .ppl-suggest-card { display: grid; justify-items: center; gap: var(--s2); padding: var(--s5) var(--s4); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); text-align: center; min-inline-size: 0; }
+:root[data-ui='ink'] .ppl-suggest-name { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-decoration: none; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .ppl-suggest-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ppl-suggest-why { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }

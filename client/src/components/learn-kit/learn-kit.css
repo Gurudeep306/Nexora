@@ -199,3 +199,12 @@
 :root[data-ui='ink'] .lk-meter { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; }
 :root[data-ui='ink'] .lk-meter-seg { inline-size: 12px; block-size: 6px; border: 1px solid transparent; border-radius: 1px; background-color: var(--hair); }
 :root[data-ui='ink'] .lk-meter-seg[data-on] { background-color: var(--text); }
+
+/* ProgressRing (ProgressRing.tsx): the track in hairline grey, the arc in the page's area colour. */
+:root[data-ui='ink'] .lk-ring { position: relative; display: inline-grid; place-items: center; flex: none; }
+:root[data-ui='ink'] .lk-ring svg { position: absolute; inset: 0; rotate: -90deg; }
+:root[data-ui='ink'] .lk-ring-track { stroke: var(--hair); }
+:root[data-ui='ink'] .lk-ring-fill { stroke: var(--area-solid); transition: stroke-dashoffset var(--d-page) var(--ease-move); }
+:root[data-ui='ink'] .lk-ring-label { position: relative; color: var(--text); font: var(--w-title) var(--t-h4) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .lk-ring-fill { transition: none; } }
+:root[data-ui='ink'][data-reduce-motion='on'] .lk-ring-fill { transition: none; }

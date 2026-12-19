@@ -12,7 +12,6 @@ import { ExamInsight, Flashcards, MasteryMeter, NodeNotes, TestOut, TimeChip, Un
 import { confidence, unlockPath } from './insights'
 import { useAgentContext } from '@/context/AgentContext'
 import { useToast } from '@/components/ui'
-import { usePhone } from './extras'
 import type { CrossLink, NexusNode } from './types'
 
 /*
@@ -608,4 +607,16 @@ export function NodeSheet({ open, onClose, label, children }: { open: boolean; o
     </AnimatePresence>,
     document.body,
   )
+}
+
+/** Is this a phone-width screen (bottom sheets, thumb controls)? */
+function usePhone() {
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)')
+    const on = () => setPhone(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  return phone
 }

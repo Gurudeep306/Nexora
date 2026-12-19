@@ -145,3 +145,68 @@ export function lastWeekSum(counts: Map<string, number>, now: Date): number {
   }
   return sum
 }
+
+/**
+ * Totals per week for the last `weeks` weeks (Monday first, oldest first),
+ * the current week up to today: the stat cards' sparklines.
+ */
+export function weekSeries(counts: Map<string, number>, weeks: number, now: Date): number[] {
+  const days = gridDays(counts, weeks, now)
+  const out: number[] = []
+  for (let i = 0; i < days.length; i += 7) out.push(days.slice(i, i + 7).reduce((s, d) => s + d.count, 0))
+  return out
+}
+
+/** Every main part of the site, so Home shows it all (the owner's brief: nothing hidden). True names and addresses only. */
+export interface LaunchTile {
+  id: string
+  title: string
+  line: string
+  to: string
+  area: 'home' | 'learn' | 'gate' | 'practice' | 'community' | 'live' | 'progress' | 'engineering'
+}
+export const LAUNCH: readonly LaunchTile[] = [
+  { id: 'courses', title: 'Courses', line: 'Every subject, chapter and lesson on one map', to: '/courses', area: 'learn' },
+  { id: 'gate', title: 'GATE', line: 'Your plan, practice and progress for GATE', to: '/gate', area: 'gate' },
+  { id: 'pyqs', title: 'Past questions', line: 'GATE papers from 1991 to 2026, with solutions', to: '/gate/pyqs', area: 'gate' },
+  { id: 'tests', title: 'Mock tests', line: 'Timed papers in the exam console', to: '/gate/tests', area: 'gate' },
+  { id: 'review', title: 'Review', line: 'Spaced repetition brings back what you forget', to: '/gate/review', area: 'gate' },
+  { id: 'notebook', title: 'Notebook', line: 'Your notes, highlights and saved questions', to: '/gate/notebook', area: 'gate' },
+  { id: 'problems', title: 'Problems', line: 'Codeforces, CodeChef, AtCoder, LeetCode and more', to: '/problems', area: 'practice' },
+  { id: 'contests', title: 'Contests', line: 'Upcoming rounds, and host your own', to: '/contests', area: 'practice' },
+  { id: 'engineering', title: 'How Software Works', line: 'From one request to designing whole systems', to: '/engineering', area: 'engineering' },
+  { id: 'live', title: 'Live', line: 'Study rooms, calls and lectures', to: '/live', area: 'live' },
+  { id: 'community', title: 'Community', line: 'Posts, friends and messages', to: '/social', area: 'community' },
+  { id: 'explore', title: 'Explore', line: 'Every feature in one place', to: '/explore', area: 'home' },
+]
+
+export interface ContestLike {
+  name: string
+  platform: string
+  url?: string
+  startTime?: number | null
+  phase?: string
+}
+
+/** The next contests that have not started, soonest first. `startTime` is in seconds or milliseconds. */
+export function nextContests<T extends ContestLike>(list: readonly T[] | null | undefined, now: Date, n = 3): T[] {
+  const ms = (t: number) => (t < 1e12 ? t * 1000 : t)
+  return (list ?? [])
+    .filter((c) => typeof c.startTime === 'number' && ms(c.startTime) > now.getTime() && (!c.phase || c.phase === 'BEFORE' || c.phase === 'upcoming'))
+    .sort((a, b) => ms(a.startTime as number) - ms(b.startTime as number))
+    .slice(0, n)
+}
+
+/** "in 3 h", "tomorrow 20:00", "Sat 20:00": when a contest starts, said simply (IST is the member's own clock). */
+export function startsLine(startTime: number, now: Date): string {
+  const t = new Date(startTime < 1e12 ? startTime * 1000 : startTime)
+  const mins = Math.round((t.getTime() - now.getTime()) / 60000)
+  const hhmm = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`
+  if (mins < 60) return `in ${Math.max(1, mins)} min`
+  if (mins < 6 * 60) return `in ${Math.round(mins / 60)} h`
+  const days = Math.round((Date.parse(`${dayKey(t)}T00:00:00`) - Date.parse(`${dayKey(now)}T00:00:00`)) / DAY)
+  if (days === 0) return `today ${hhmm}`
+  if (days === 1) return `tomorrow ${hhmm}`
+  if (days < 7) return `${WEEKDAYS[t.getDay()]} ${hhmm}`
+  return `${t.getDate()} ${MONTHS[t.getMonth()]} ${hhmm}`
+}

@@ -6,8 +6,7 @@
   Snooze, Done. Outside Nexora Ink it goes to today's notifications tab.
 */
 import { useCallback, useState } from 'react'
-import { Navigate, useSearchParams } from 'react-router-dom'
-import { useInk } from '@/lib/ink'
+import { useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
 import { LedgerTemplate } from '@/components/page/templates'
 import { Button } from '@/components/sc/button'
@@ -43,6 +42,7 @@ function InkInbox() {
       header={
         <PageHeader
           title="Inbox"
+          icon="inbox"
           fact={inbox.unread ? `${inbox.unread} unread` : 'All read'}
           secondary={
             !allRead && view !== 'cleared' ? (
@@ -91,6 +91,5 @@ function InkInbox() {
 }
 
 export default function InboxPage() {
-  if (!useInk()) return <Navigate to="/social?tab=notifications" replace />
   return <InkInbox />
 }

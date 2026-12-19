@@ -6,8 +6,8 @@
   until its own pull request (§C2); Ranks, Tutorials and Guided paths are
   §C3–§C5.
 
-  Members see the old Courses until the flip: CoursesPage picks this with
-  useInk().
+  Premium polish (docs/redesign/polish/research/courses-index.md): Continue
+  and Paths are cards, and the subjects are cards in a grid (CourseIndex).
 */
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -19,13 +19,16 @@ import { ErrorRow } from '@/components/page/ErrorRow'
 import { IndexTemplate } from '@/components/page/templates'
 import { Segmented } from '@/components/sc/segmented'
 import { Button } from '@/components/sc/button'
-import { IndexRow, useRowKeys } from '@/components/learn-kit'
+import { useRowKeys } from '@/components/learn-kit'
+import { Link } from 'react-router-dom'
+import { Icon } from '@/components/icon/Icon'
+import { ArrowRight } from '@/components/icon/lucide'
 import { LessonFinder } from '@/components/learn/LessonFinder'
-import { CourseIndex, CourseIndexSkeleton } from '@/components/courses/CourseIndex'
+import { CourseIndexSkeleton } from '@/components/courses/CourseIndex'
+import { CourseShelf } from '@/components/courses/CourseShelf'
 import { useCourseProgress, useCourseTree, type CourseTree, type SubjectProgress } from '@/components/courses/tree'
 import { useGateExam } from '@/gate/shell/examStore'
-import type { ForgePath } from '@/components/learn/types'
-import { STATUS_FILTERS, STATUS_KEY, VIEWS, continueRows, matchesStatus, percent, stateOf, subjectCounts, statusFrom, summaryFact, trackCounts, trackHref, viewFrom, type Position, type StatusFilter } from './coursesData'
+import { STATUS_FILTERS, STATUS_KEY, VIEWS, continueRows, matchesStatus, stateOf, subjectCounts, statusFrom, summaryFact, viewFrom, type Position, type StatusFilter } from './coursesData'
 import './courses-ink.css'
 
 const CourseMap = lazy(() => import('@/components/courses/CourseMap'))
@@ -132,13 +135,8 @@ function IndexView({
     cacheKey: 'reading:recent',
   })
   const cont = useMemo(() => continueRows(positions.data?.positions ?? [], tree.subjects), [positions.data, tree.subjects])
-  const paths = useApi<ForgePath[]>(() => api.get<{ ok: boolean; paths: ForgePath[] }>('/api/forge/paths').then((r) => r.paths ?? []), [], {
-    cacheKey: 'forge:paths',
-  })
   const contRef = useRef<HTMLOListElement>(null)
-  const pathRef = useRef<HTMLOListElement>(null)
   useRowKeys(contRef)
-  useRowKeys(pathRef)
 
   // Does any subject pass the filter? (The index hides empty streams itself.)
   const anyShown = !signedIn || tree.subjects.some((s) => matchesStatus(stateOf(subjectCounts(s, progress[s.id])), status))
@@ -155,49 +153,26 @@ function IndexView({
           <h2 id="cx-continue" className="cx-h2">
             Continue
           </h2>
-          <ol ref={contRef} className="lk-index">
+          <ol ref={contRef} className="cx-cards" data-cols="3">
             {cont.map((c) => (
-              <IndexRow key={c.key} title={`${c.crumb} › ${c.title}`} to={c.to} facts={c.fact} state="current" />
+              <li key={c.key} className="cx-card" data-kind="continue">
+                <span className="cx-card-kicker">{c.crumb}</span>
+                <Link to={c.to} className="cx-card-link" data-lk-row-link="">
+                  {c.title}
+                </Link>
+                <span className="cx-card-facts t-num">{c.fact}</span>
+                <span className="cx-card-go" aria-hidden>
+                  Continue
+                  <Icon icon={ArrowRight} size={16} />
+                </span>
+              </li>
             ))}
           </ol>
         </section>
       )}
-      <section className="cx-group" aria-labelledby="cx-paths">
-        <h2 id="cx-paths" className="cx-h2">
-          Paths
-        </h2>
-        <ol ref={pathRef} className="lk-index">
-          {(tree.tracks ?? []).map((t) => {
-            const c = trackCounts(t.subjects, tree.subjects, progress)
-            return (
-              <IndexRow
-                key={t.id}
-                title={t.name}
-                line={t.line}
-                to={trackHref(t.id)}
-                facts={`${t.subjects.length} subjects${signedIn ? ` · ${percent(c.done, c.total)}` : ''}`}
-                state={signedIn ? (c.done >= c.total && c.total > 0 ? 'done' : c.done > 0 ? 'part' : 'none') : 'none'}
-              />
-            )
-          })}
-          {(paths.data ?? []).map((p) => (
-            <IndexRow
-              key={p.id}
-              title={p.title}
-              line={p.description}
-              to={`/courses?view=paths&path=${encodeURIComponent(p.id)}`}
-              facts={`${p.milestones.length} steps${signedIn ? ` · ${p.progress}%` : ''}`}
-              state={signedIn ? (p.progress >= 100 ? 'done' : p.progress > 0 ? 'part' : 'none') : 'none'}
-            />
-          ))}
-        </ol>
-      </section>
-      <div className="cx-subjects-head">
-        <h2 className="cx-h2 sr-only">Subjects</h2>
-        {signedIn && <Segmented label="Show subjects" size="sm" value={status} onValueChange={setStatus} options={STATUS_FILTERS} />}
-      </div>
+      <h2 className="cx-h2 sr-only">Subjects</h2>
       {anyShown ? (
-        <CourseIndex tree={tree} progress={progress} signedOut={!signedIn} status={signedIn ? status : 'all'} />
+        <CourseShelf tree={tree} progress={progress} signedOut={!signedIn} status={signedIn ? status : 'all'} filter={signedIn ? <Segmented label="Show subjects" size="sm" value={status} onValueChange={setStatus} options={STATUS_FILTERS} /> : undefined} />
       ) : (
         <p className="cx-empty">
           {status === 'going' ? 'No subjects in progress yet. Start one from the list.' : status === 'done' ? 'No subjects finished yet.' : 'Every subject has been started.'}{' '}

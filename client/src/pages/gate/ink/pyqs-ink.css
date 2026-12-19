@@ -13,7 +13,7 @@
 :root[data-ui='ink'] .pqi-view-n { color: var(--text-2); }
 :root[data-ui='ink'] .pqi-browse { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); justify-items: start; }
 :root[data-ui='ink'] .pqi-browse > :not(:first-child) { justify-self: stretch; }
-:root[data-ui='ink'] .pqi-table { overflow-x: auto; }
+/* Long subject names wrap so the counts and actions stay on screen. */
 :root[data-ui='ink'] .pqi-num { text-align: end; white-space: nowrap; }
 :root[data-ui='ink'] .pqi-name { color: var(--text); text-decoration: none; font-weight: var(--w-label); }
 :root[data-ui='ink'] .pqi-name:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -23,10 +23,28 @@
 :root[data-ui='ink'] :is(.pqi-name, .pqi-act):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
 /* The one primary: an ink button (D5). */
 :root[data-ui='ink'] .pqi-primary {
-  display: inline-flex; align-items: center; min-block-size: 36px; padding-inline: var(--s4); border-radius: var(--r-sm);
+  display: inline-flex; align-items: center; justify-content: center; min-block-size: 36px; padding-inline: var(--s4); border-radius: var(--r-sm);
   background-color: var(--primary); color: var(--on-primary); text-decoration: none; font: var(--w-label) var(--t-sm) / 1 var(--font-ui);
 }
 :root[data-ui='ink'] .pqi-primary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 @media (max-width: 767.98px) {
-  :root[data-ui='ink'] .pqi-table :is(th, td):nth-child(3) { display: none; }
+  /* Phones keep the subject, its count and the two actions; Tried and Right live in the Report. */
 }
+/* By subject: one row per subject (the sweep, 2026-12-19). */
+:root[data-ui='ink'] .pqr-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; max-inline-size: 960px; }
+:root[data-ui='ink'] .pqr { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--s4); min-block-size: 76px; padding: var(--s3) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .pqr-text { display: grid; gap: 2px; min-inline-size: 0; }
+:root[data-ui='ink'] .pqr-name { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .pqr-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .pqr-facts { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .pqr-acts { display: flex; gap: var(--s2); }
+:root[data-ui='ink'] .pqr-act { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 var(--s4); border-radius: var(--r-full); box-shadow: inset 0 0 0 2px var(--hair); color: var(--text); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .pqr-act:hover { box-shadow: inset 0 0 0 2px var(--edge); }
+:root[data-ui='ink'] .pqr-act[data-main] { background-color: var(--hue-amber-3); box-shadow: inset 0 0 0 2px var(--hue-amber-9); }
+:root[data-ui='ink'] .pqr-act:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .pqr { grid-template-columns: 32px minmax(0, 1fr); padding: var(--s3) var(--s4); }
+  :root[data-ui='ink'] .pqr-art { inline-size: 32px; block-size: 32px; }
+  :root[data-ui='ink'] .pqr-acts { grid-column: 2; }
+}
+:root[data-ui='ink'] .pqr-text { grid-template-columns: minmax(0, 1fr); }

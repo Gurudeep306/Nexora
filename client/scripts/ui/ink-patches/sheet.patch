@@ -1,14 +1,13 @@
 diff --git a/client/src/components/sc/sheet.tsx b/client/src/components/sc/sheet.tsx
-index d71b517c..d7383eba 100644
+index d71b517..4591508 100644
 --- a/client/src/components/sc/sheet.tsx
 +++ b/client/src/components/sc/sheet.tsx
-@@ -4,10 +4,43 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
+@@ -4,10 +4,42 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
  import { cn } from "@/lib/utils"
  
  import { Button } from "@/components/sc/button"
 -import { XIcon } from "lucide-react"
 +import { XIcon, PanelRightCloseIcon } from "@/components/icon/lucide"
-+import { useInk } from "@/lib/ink"
 +import {
 +  SHEET_STEP,
 +  SHEET_WIDTHS,
@@ -49,7 +48,7 @@ index d71b517c..d7383eba 100644
  }
  
  function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
-@@ -27,7 +60,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
+@@ -27,7 +59,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
      <SheetPrimitive.Backdrop
        data-slot="sheet-overlay"
        className={cn(
@@ -58,7 +57,7 @@ index d71b517c..d7383eba 100644
          className
        )}
        {...props}
-@@ -35,50 +68,238 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
+@@ -35,50 +67,237 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
    )
  }
  
@@ -166,7 +165,6 @@ index d71b517c..d7383eba 100644
 +  /** Non-modal sheets only: a "Minimise" button folds the sheet to a 40px strip. */
 +  minimise?: { label: string; icon?: React.ReactNode }
  }) {
-+  const ink = useInk()
 +  const modal = React.useContext(SheetModalContext)
 +  const [width, setWidth] = useStoredWidth(resizeId, SHEET_WIDTHS[size])
 +  const [folded, setFolded] = React.useState(false)
@@ -175,7 +173,7 @@ index d71b517c..d7383eba 100644
 +
 +  // F6 moves focus between the page and a non-modal sheet (01 §11.24).
 +  React.useEffect(() => {
-+    if (!ink || modal) return
++    if (modal) return
 +    const onKey = (e: KeyboardEvent) => {
 +      if (e.key !== "F6" || e.altKey || e.metaKey || e.ctrlKey) return
 +      const popup = popupRef.current
@@ -205,11 +203,11 @@ index d71b517c..d7383eba 100644
 +    }
 +    window.addEventListener("keydown", onKey)
 +    return () => window.removeEventListener("keydown", onKey)
-+  }, [ink, modal, folded])
++  }, [modal, folded])
 +
 +  const sideSheet = side === "right" || side === "left"
 +  const motion = side === "right" ? "ink-sheet-right" : side === "bottom" ? "ink-sheet-bottom" : undefined
-+  const canFold = ink && !modal && Boolean(minimise)
++  const canFold = !modal && Boolean(minimise)
    return (
      <SheetPortal>
 -      <SheetOverlay />
@@ -222,7 +220,7 @@ index d71b517c..d7383eba 100644
 +        data-modal={modal ? undefined : "false"}
 +        data-folded={folded ? "" : undefined}
 +        style={
-+          ink && sideSheet
++          sideSheet
 +            ? ({ ...style, "--sheet-w": `${width}px` } as React.CSSProperties)
 +            : style
 +        }
@@ -290,7 +288,7 @@ index d71b517c..d7383eba 100644
 +          )}
 +        </div>
 +        {/* last in the DOM so opening focuses the content, not the grip */}
-+        {ink && resizeId && side === "right" && !folded && (
++        {resizeId && side === "right" && !folded && (
 +          <SheetResizable id={resizeId} width={width} onWidthChange={setWidth} />
          )}
        </SheetPrimitive.Popup>
@@ -313,7 +311,7 @@ index d71b517c..d7383eba 100644
  function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
    return (
      <div
-@@ -127,6 +348,8 @@ function SheetDescription({
+@@ -127,6 +346,8 @@ function SheetDescription({
  
  export {
    Sheet,

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { setOpenConversation } from './focus'
 import { DetailsPanel } from './DetailsPanel'
-import { ArrowDown, ArrowLeft, Info, Loader2, Phone, Pin, Video } from 'lucide-react'
+import { ArrowDown, ArrowLeft, Info, Loader2, Phone, Pin, Search, Video } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import type { Socket } from 'socket.io-client'
 import { Avatar, Button, useToast } from '@/components/ui'
@@ -10,6 +10,8 @@ import { cn } from '@/lib/utils'
 import { liveApi } from '@/live/api'
 import { Composer, type ComposerHandle } from './Composer'
 import { MessageItem, type MessageActions } from './MessageItem'
+import { ChatFind } from './ChatFind'
+import { isFindKey, stepFind } from './chatFind'
 import { ForwardDialog, ImageViewer, InfoDialog, PinsDialog, PollDialog, ReportDialog, ShareDialog } from './dialogs'
 import { dayLabel, nameOf, otherOf, titleOf, type Attachment, type Conversation, type Member, type Message, type People, type ShareType } from './types'
 
@@ -81,6 +83,45 @@ export function Thread({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [ink])
+  // Search inside this chat (Ink, ⌘F, 05 §8.5): hits newest first; `at` is the one on screen.
+  const [find, setFind] = useState<{ q: string; hits: number[]; at: number; busy: boolean; error: string | null } | null>(null)
+  useEffect(() => {
+    if (!ink) return
+    const onKey = (e: KeyboardEvent) => {
+      if (!isFindKey(e)) return
+      e.preventDefault()
+      // Pressed again while open: back to the field (the bar focuses itself when it opens).
+      setFind((f) => f ?? { q: '', hits: [], at: -1, busy: false, error: null })
+      document.querySelector<HTMLInputElement>('.chat-find input')?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ink])
+  // A different chat closes the search.
+  useEffect(() => setFind(null), [convId])
+  // The latest jump (the actions are rebuilt every render; the search's answer arrives later).
+  const jumpRef = useRef<(id: number) => void>(() => {})
+  const findQ = find?.q ?? null
+  useEffect(() => {
+    const text = findQ?.trim() ?? ''
+    if (text.length < 2) return
+    let live = true
+    const t = setTimeout(() => {
+      api
+        .get<{ results: { id: number }[] }>(`/api/chat/search?q=${encodeURIComponent(text)}&c=${convId}`)
+        .then((r) => {
+          if (!live) return
+          const hits = r.results.map((x) => x.id)
+          setFind((f) => f && { ...f, hits, at: hits.length ? 0 : -1, busy: false })
+          if (hits.length) jumpRef.current(hits[0])
+        })
+        .catch((e) => live && setFind((f) => f && { ...f, hits: [], at: -1, busy: false, error: e instanceof ApiError ? e.message : "Couldn't search this chat" }))
+    }, 250)
+    return () => {
+      live = false
+      clearTimeout(t)
+    }
+  }, [findQ, convId])
   const [forwarding, setForwarding] = useState<Message | null>(null)
   const [reporting, setReporting] = useState<Message | null>(null)
   const [image, setImage] = useState<{ url: string; alt: string } | null>(null)
@@ -403,6 +444,23 @@ export function Thread({
     },
     image: (url, alt) => setImage({ url, alt }),
   }
+  useLayoutEffect(() => {
+    jumpRef.current = actions.jump
+  })
+  const findQuery = (q: string) => {
+    const short = q.trim().length < 2
+    setFind((f) => f && { ...f, q, busy: !short, error: null, ...(short ? { hits: [], at: -1 } : {}) })
+  }
+  const findStep = (dir: 1 | -1) => {
+    if (!find) return
+    const at = stepFind(find.at, find.hits.length, dir)
+    setFind({ ...find, at })
+    if (at >= 0) actions.jump(find.hits[at])
+  }
+  const closeFind = () => {
+    setFind(null)
+    scroller.current?.focus()
+  }
 
   if (loading && !conv) return <div className="chat-thread chat-center"><Loader2 className="size-5 animate-spin text-text-muted" aria-label="Loading" /></div>
   if (loadError || !conv) return <div className="chat-thread chat-center"><p className="text-[13px] text-text-secondary">{loadError ?? 'Not found'}</p></div>
@@ -495,11 +553,17 @@ export function Thread({
               <Pin className="size-4" aria-hidden="true" />
             </button>
           )}
+          {ink && (
+            <button type="button" className="chat-act" aria-label="Search in this chat" title="Search in this chat (Ctrl+F)" aria-expanded={!!find} onClick={() => (find ? closeFind() : setFind({ q: '', hits: [], at: -1, busy: false, error: null }))}>
+              <Search className="size-4" aria-hidden="true" />
+            </button>
+          )}
           <button type="button" className="chat-act" aria-label="Details" aria-expanded={ink ? detailsOpen : undefined} title={ink ? 'Details (Ctrl+I)' : undefined} onClick={() => setDialog(detailsOpen ? null : 'info')}>
             <Info className="size-4" aria-hidden="true" />
           </button>
         </span>
       </header>
+      {ink && find && <ChatFind q={find.q} onQ={findQuery} index={find.at} count={find.hits.length} busy={find.busy} error={find.error} onStep={findStep} onClose={closeFind} />}
 
       <div ref={scroller} className="chat-scroll" onScroll={onScroll} role="log" aria-label="Messages" aria-live="polite" aria-relevant="additions" tabIndex={0}>
         {more.older && (

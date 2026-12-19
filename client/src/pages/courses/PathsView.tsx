@@ -12,9 +12,10 @@ import { api } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
 import { ErrorRow } from '@/components/page/ErrorRow'
-import { IndexRow, IndexRowSkeleton, StateGlyph, readingLine, useRowKeys } from '@/components/learn-kit'
+import { IndexRowSkeleton, StateGlyph, readingLine, useRowKeys } from '@/components/learn-kit'
 import type { ForgePath, ForgeTopicStatus } from '@/components/learn/types'
-import { pathFacts } from './coursesData'
+import { pathFacts, percent, trackCounts, trackHref } from './coursesData'
+import { useCourseProgress, useCourseTree } from '@/components/courses/tree'
 
 const glyph = (s: ForgeTopicStatus) => (s === 'completed' ? 'done' : s === 'in-progress' ? 'part' : 'none')
 
@@ -23,6 +24,8 @@ export default function PathsView() {
   const [params] = useSearchParams()
   const list = useRef<HTMLOListElement>(null)
   useRowKeys(list)
+  const tree = useCourseTree()
+  const progress = useCourseProgress(tree.data ?? null)
   const res = useApi<ForgePath[]>(() => api.get<{ ok: boolean; paths: ForgePath[] }>('/api/forge/paths').then((r) => r.paths ?? []), [], {
     cacheKey: 'forge:paths',
   })
@@ -39,23 +42,71 @@ export default function PathsView() {
       </ol>
     )
   if (res.error && !res.data) return <ErrorRow message="Couldn't load the guided paths." onRetry={res.refetch} />
-  if (!res.data?.length) return <p className="cx-empty">No guided paths yet.</p>
+  const tracks = tree.data?.tracks ?? []
   return (
-    <ol ref={list} className="lk-index">
-      {res.data.map((p, i) => (
-        <IndexRow
-          key={p.id}
-          n={String(i + 1)}
-          title={p.title}
-          line={p.description}
-          facts={user ? pathFacts(p.milestones.length, p.totalTopics, p.completedTopics) : `${p.milestones.length} steps · ${p.totalTopics} topics`}
-          state={!user ? 'none' : p.completedTopics >= p.totalTopics && p.totalTopics > 0 ? 'done' : p.completedTopics + p.inProgressTopics > 0 ? 'part' : 'none'}
-          to={`/courses?view=paths&path=${encodeURIComponent(p.id)}`}
-        />
-      ))}
-    </ol>
+    <div className="cx-index">
+      {tracks.length > 0 && (
+        <section className="cx-group" aria-labelledby="cx-gate-paths">
+          <h2 id="cx-gate-paths" className="cx-h2">
+            GATE papers
+          </h2>
+          <ol className="cx-cards" data-cols="3">
+            {tracks.map((t) => {
+              const c = trackCounts(t.subjects, tree.data!.subjects, progress)
+              return <PathCard key={t.id} title={t.name} line={t.line} to={trackHref(t.id)} facts={`${t.subjects.length} subjects`} share={user ? (c.total ? c.done / c.total : 0) : null} pct={percent(c.done, c.total)} area="gate" />
+            })}
+          </ol>
+        </section>
+      )}
+      <section className="cx-group" aria-labelledby="cx-guided">
+        <h2 id="cx-guided" className="cx-h2">
+          Guided paths
+        </h2>
+        {!res.data?.length ? (
+          <p className="cx-empty">No guided paths yet.</p>
+        ) : (
+          <ol ref={list} className="cx-cards" data-cols="3">
+            {res.data.map((p) => (
+              <PathCard
+                key={p.id}
+                title={p.title}
+                line={p.description}
+                to={`/courses?view=paths&path=${encodeURIComponent(p.id)}`}
+                facts={user ? pathFacts(p.milestones.length, p.totalTopics, p.completedTopics) : `${p.milestones.length} steps · ${p.totalTopics} topics`}
+                share={user ? Math.max(0, Math.min(1, p.progress / 100)) : null}
+                pct={`${Math.round(p.progress)}%`}
+                area="learn"
+              />
+            ))}
+          </ol>
+        )}
+      </section>
+    </div>
   )
 }
+
+/** One path (a GATE paper's subjects, or a guided path) as a card: its name, line, size and a bar. */
+function PathCard({ title, line, to, facts, share, pct, area }: { title: string; line?: string; to: string; facts: string; share: number | null; pct: string; area: 'gate' | 'learn' }) {
+  return (
+    <li className="cx-card" data-kind="path" data-area={area}>
+      <Link to={to} className="cx-card-link" data-lk-row-link="">
+        {title}
+      </Link>
+      {line && <span className="cx-card-line">{line}</span>}
+      <span className="cx-card-facts t-num">
+        {facts}
+        {share != null && ` · ${pct}`}
+      </span>
+      {share != null && (
+        <span className="cx-bar" aria-hidden>
+          <span style={{ inlineSize: `${Math.round(share * 1000) / 10}%` }} />
+        </span>
+      )}
+    </li>
+  )
+}
+
+
 
 function PathPage({ path, signedIn, onChanged }: { path: ForgePath; signedIn: boolean; onChanged: () => void }) {
   const [overrides, setOverrides] = useState<Record<string, ForgeTopicStatus>>({})

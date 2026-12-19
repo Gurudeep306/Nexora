@@ -103,7 +103,9 @@ test('Dock recents seed this device’s recents with the same mapping', async ()
 test('the shell store: device and account parts are clamped; pins capped, unique, same-site', async () => {
   const s = await store();
   const d = s.sanitizeDevice({ sidebar: 'rail', sidebarWidth: 999, rightWidth: 10, rightPanel: 'nope', askMode: 'float' });
-  assert.deepEqual(d, { sidebar: 'rail', sidebarNarrow: 'rail', sidebarWidth: 320, shortcutsOpen: true, staffOpen: true, rightPanel: null, rightWidth: 360, askMode: 'float' });
+  // Staff tools start folded (premium polish, 2026-12-18); a device's own choice is kept.
+  assert.deepEqual(d, { sidebar: 'rail', sidebarNarrow: 'rail', sidebarWidth: 320, shortcutsOpen: true, staffOpen: false, rightPanel: null, rightWidth: 360, askMode: 'float' });
+  assert.equal(s.sanitizeDevice({ staffOpen: true }).staffOpen, true);
   assert.equal(s.sanitizeDevice(null).sidebarWidth, 248);
   // The narrow state ⌘\\ returns to: rail unless hidden was chosen (3.4).
   assert.equal(s.sanitizeDevice({ sidebarNarrow: 'hidden' }).sidebarNarrow, 'hidden');
@@ -125,6 +127,11 @@ test('the shell store: device and account parts are clamped; pins capped, unique
   assert.equal(s.recentAddress('/problems', '', []), null);
   assert.equal(s.recentAddress('/gate/pyqs', '?subject=os', [{ to: '/gate/pyqs?subject=os', title: 'x' }]), null);
   assert.equal(s.recentAddress('/gate/pyqs', '?subject=os', []), '/gate/pyqs?subject=os');
+  // Pages the frame always links to are never repeated as recents.
+  assert.equal(s.recentAddress('/explore', '', []), null);
+  assert.equal(s.recentAddress('/inbox', '', []), null);
+  assert.equal(s.recentAddress('/kit', '', []), null);
+  assert.equal(s.recentAddress('/achievements', '', []), '/achievements');
   // The staff look switch (?ink=1) is not part of an address (3.4).
   assert.equal(s.recentAddress('/hub', '?ink=1', []), null);
   assert.equal(s.recentAddress('/gate/pyqs', '?subject=os&ink=1', []), '/gate/pyqs?subject=os');

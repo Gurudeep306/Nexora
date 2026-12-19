@@ -18,11 +18,11 @@
   holds to every choice. Words and the tree in ./sitemap.ts (tested).
 */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronRight, Ellipsis } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
 import { Segmented } from '@/components/sc/segmented'
 import { SearchInput } from '@/components/ui'
 import { useSite } from '@/context/SiteContext'
@@ -239,6 +239,7 @@ export function SiteMapInk() {
                       <span className="smi-name-text">
                         <span className="smi-label">{p.label}</span>
                         <code className="smi-path">{pages ?? 'No pages · works behind the scenes'}</code>
+                        {p.note && <span className="smi-note">{p.note}</span>}
                       </span>
                     </span>
                   </td>
@@ -276,21 +277,35 @@ export function SiteMapInk() {
                         <Icon icon={Ellipsis} size={16} />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        {p.files.length > 0 && <DropdownMenuLabel>Open code on GitHub</DropdownMenuLabel>}
-                        {p.files.map((f) => (
-                          <DropdownMenuItem key={f.path} render={<a href={f.url} target="_blank" rel="noreferrer" />}>
-                            {f.path}
-                            {f.kind === 'folder' && f.files != null ? ` · ${f.files} files` : ''}
-                            {!f.exists ? ' · not on this server' : ''} ↗
-                          </DropdownMenuItem>
-                        ))}
+                        {p.href && (
+                          <>
+                            <DropdownMenuItem render={<Link to={p.href} />}>Open the page</DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                          </>
+                        )}
+                        {p.files.length > 0 && (
+                          <DropdownMenuGroup>
+                            <DropdownMenuLabel>Open code on GitHub</DropdownMenuLabel>
+                            {p.files.map((f) => (
+                              <DropdownMenuItem key={f.path} render={<a href={f.url} target="_blank" rel="noreferrer" />}>
+                                {f.path}
+                                {f.kind === 'folder' && f.files != null ? ` · ${f.files} files` : ''}
+                                {!f.exists ? ' · not on this server' : ''} ↗
+                              </DropdownMenuItem>
+                            ))}
+                          </DropdownMenuGroup>
+                        )}
                         {pages && (
                           <>
                             {p.files.length > 0 && <DropdownMenuSeparator />}
                             <DropdownMenuItem onClick={() => void navigator.clipboard?.writeText(pages)}>Copy path</DropdownMenuItem>
                           </>
                         )}
-                        {!pages && p.files.length === 0 && <DropdownMenuLabel>No pages or code listed</DropdownMenuLabel>}
+                        {!pages && !p.href && p.files.length === 0 && (
+                          <DropdownMenuGroup>
+                            <DropdownMenuLabel>No pages or code listed</DropdownMenuLabel>
+                          </DropdownMenuGroup>
+                        )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </td>

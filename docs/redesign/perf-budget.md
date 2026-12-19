@@ -24,6 +24,13 @@ the comparison between columns is what counts. Medians of 3 runs, 2026-12-17.
 
 No new first-load chunk. Phase 1 adds about 8 kB (the Ink tokens, base CSS, bridge and icons).
 
+**Baseline moved, 2026-12-18.** By then the Ink phases merged since phase 1 (the shell, Community,
+Settings, Solve, Contests, Workshop and the audit fixes) had grown `main.js` from 328.5 to 343.5 kB
+gzip: exactly the 15 kB allowance (+15,360 bytes on main). Builds then passed or failed by a few
+bytes of chunk names. The baseline was set to main's own measure (`main.js` 351,745 bytes,
+`main.css` 123,612 bytes) by the DSA lessons pull request, which itself makes `main.js` 10 bytes
+smaller; the next 15 kB is measured from here.
+
 ## Phase 1's regressions, found and fixed
 
 | What | Measured | Fix |

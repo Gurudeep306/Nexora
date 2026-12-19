@@ -1,41 +1,103 @@
-/* Home under Nexora Ink (docs/redesign/03-learn.md §B1). Tokens only; every rule under the Ink root. */
+/* Home under Nexora Ink (the premium brief; docs/redesign/polish/research/home.md). Tokens only; every rule under the Ink root. */
 
 :root[data-ui='ink'] .home .tpl-body { display: flex; flex-direction: column; gap: var(--s7); }
-:root[data-ui='ink'] .home-section { display: flex; flex-direction: column; gap: var(--s3); min-inline-size: 0; }
 :root[data-ui='ink'] .home-h2 { margin: 0; font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .home-h3 { margin: 0; flex: 1 1 auto; min-inline-size: 0; font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); color: var(--text); }
 :root[data-ui='ink'] .home-quiet { margin: 0; font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--text-3); }
 :root[data-ui='ink'] .home-date { color: var(--text-3); }
-:root[data-ui='ink'] .home-date[data-soon] { color: var(--text); }
+:root[data-ui='ink'] .home-date[data-soon] { color: var(--hue-amber-11); font-weight: var(--w-label); }
+:root[data-ui='ink'] .home-link { flex: none; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .home-link:hover { color: var(--text); }
 
-/* Continue: the page's one solid surface. */
-:root[data-ui='ink'] .home-continue { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s6); min-block-size: 168px; }
-:root[data-ui='ink'] .home-crumb { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); margin: 0; font-weight: var(--w-ui); color: var(--text); }
-:root[data-ui='ink'] .home-crumb-fact { color: var(--text-3); }
+/* Continue (wide) beside Today (narrow); one column on phones and tablets. */
+:root[data-ui='ink'] .home-lead { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { :root[data-ui='ink'] .home-lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
+
+:root[data-ui='ink'] .home-continue { gap: var(--s4); padding: var(--s6); min-block-size: 200px; align-content: start; background-color: color-mix(in oklab, var(--area-tint) 55%, var(--surface-1)); }
+:root[data-ui='ink'] .home-continue-top { display: flex; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .home-continue-top .home-h2 { flex: 1 1 auto; }
+:root[data-ui='ink'] .home-kbd { flex: none; padding: 1px 7px; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text-3); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-code); }
+:root[data-ui='ink'] .home-crumb { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); margin: 0; font: var(--w-label) var(--t-h4) / var(--lh-h4) var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .home-crumb-fact { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .home-continue-line { margin: 0; font: var(--w-regular) var(--t-read) / var(--lh-read) var(--font-read); color: var(--text-2); }
 :root[data-ui='ink'] .home-also { margin: 0; padding-block-start: var(--s3); border-block-start: var(--hair-w) solid var(--hair); color: var(--text-3); }
 :root[data-ui='ink'] .home-also a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in oklab, var(--link) 45%, transparent); }
 :root[data-ui='ink'] .home-also a:hover { text-decoration-color: currentColor; }
 
-/* Today: rows done today are ticked and quiet. */
-:root[data-ui='ink'] .home-done .lk-row-title { color: var(--text-3); font-weight: var(--w-regular); }
+/* Today: one card per thing due, in its area's colour; done ones go quiet. */
+:root[data-ui='ink'] .home-today { display: grid; gap: var(--s3); align-content: start; }
+:root[data-ui='ink'] .home-today-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .home-today-card { display: flex; align-items: center; gap: var(--s3); padding: var(--s4); }
+:root[data-ui='ink'] .home-today-text { display: grid; flex: 1 1 auto; min-inline-size: 0; }
+:root[data-ui='ink'] .home-today-title { overflow: hidden; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-ui) var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .home-today-facts { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .home-today-go { display: inline-flex; flex: none; color: var(--text-3); }
+:root[data-ui='ink'] .home-today-card[data-done] .home-today-title { color: var(--text-3); font-weight: var(--w-regular); }
+:root[data-ui='ink'] .home-today-card[data-done] .pm-tile { background-color: color-mix(in oklab, var(--ok) 14%, transparent); color: var(--ok); }
 
-/* Your week: the grid, then its facts (7 | 5 columns). */
-:root[data-ui='ink'] .home-week { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); align-items: start; }
-:root[data-ui='ink'] .home-grid { overflow-x: auto; color: var(--text-3); }
+/* Everything on NexoraGuru: a tile for each part of the site. */
+:root[data-ui='ink'] .home-launch { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .home-launch > li { display: grid; }
+:root[data-ui='ink'] .home-tile { align-content: start; gap: var(--s2); padding: var(--s5); }
+:root[data-ui='ink'] .home-tile .pm-tile { margin-block-end: var(--s2); }
+:root[data-ui='ink'] .home-tile-title { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .home-tile-line { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .home-tile:hover .home-tile-title { color: var(--area-text); }
+
+/* Panels: a head with a tile, a title and a link; rows inside. */
+:root[data-ui='ink'] .home-panel-head { display: flex; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .home-rows { display: grid; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .home-row { display: grid; gap: 2px; padding: var(--s3) var(--s2); margin-inline: calc(-1 * var(--s2)); border-radius: var(--r-sm); color: inherit; text-decoration: none; }
+:root[data-ui='ink'] .home-row:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .home-row:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 0; }
+:root[data-ui='ink'] .home-rows > li + li .home-row { box-shadow: inset 0 var(--hair-w) 0 var(--hair); border-radius: 0; }
+:root[data-ui='ink'] .home-row-title { overflow: hidden; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-ui) var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .home-row-facts { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Your activity. */
+:root[data-ui='ink'] .home-week { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .home-grid { overflow-x: auto; color: var(--area-solid); }
 :root[data-ui='ink'] .home-grid svg text { fill: var(--text-3); }
-:root[data-ui='ink'] .home-stats { display: flex; flex-direction: column; margin: 0; }
-:root[data-ui='ink'] .home-stats > div { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s2); border-block-end: var(--hair-w) solid var(--hair); }
-:root[data-ui='ink'] .home-stats dt { color: var(--text-2); font-size: var(--t-sm); }
-:root[data-ui='ink'] .home-stats dd { margin: 0; color: var(--text); font-weight: var(--w-ui); }
 
 /* Loading: the same heights as the page, so nothing shifts. */
-:root[data-ui='ink'] .home-continue-sk { display: block; block-size: 168px; margin-block-start: var(--s7); border-radius: var(--r-sm); }
-:root[data-ui='ink'] .home-sk-rows { display: flex; flex-direction: column; gap: var(--s3); margin-block-start: var(--s7); }
-:root[data-ui='ink'] .home-sk-row { display: block; block-size: 56px; }
+:root[data-ui='ink'] .home-continue-sk { display: block; block-size: 200px; border-radius: var(--r-md); }
+:root[data-ui='ink'] .home-sk-rows { display: flex; flex-direction: column; gap: var(--s3); padding-block-start: 44px; }
+:root[data-ui='ink'] .home-sk-row { display: block; block-size: 72px; border-radius: var(--r-md); }
+:root[data-ui='ink'] .home-sk-stat { display: block; block-size: 128px; border-radius: var(--r-md); }
+:root[data-ui='ink'] .home-sk-tile { display: block; block-size: 132px; border-radius: var(--r-md); }
 
 @media (max-width: 640px) {
   :root[data-ui='ink'] .home .tpl-body { gap: var(--s6); }
-  :root[data-ui='ink'] .home-continue { padding: var(--s4); min-block-size: 0; }
+  :root[data-ui='ink'] .home-continue { padding: var(--s5); min-block-size: 0; }
   :root[data-ui='ink'] .home-continue-sk { block-size: 150px; }
-  :root[data-ui='ink'] .home-week { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  :root[data-ui='ink'] .home-sk-stat { block-size: 112px; }
+  :root[data-ui='ink'] .home-sk-tile { block-size: 120px; }
+  :root[data-ui='ink'] .home-kbd { display: none; }
+  /* Phones: two columns, so the numbers and every tile fit in a few screens. */
+  :root[data-ui='ink'] .home-stats-row .pm-grid,
+  :root[data-ui='ink'] .home-launch { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+  :root[data-ui='ink'] .home-stats-row .pm-card { gap: var(--s2); padding: var(--s4); }
+  :root[data-ui='ink'] .home-stats-row .pm-stat-value { font-size: var(--t-h2); }
+  :root[data-ui='ink'] .home-stats-row .pm-stat-foot { flex-wrap: wrap; }
+  :root[data-ui='ink'] .home-stats-row .pm-spark { display: none; }
+  :root[data-ui='ink'] .home-stats-row .pm-stat-note { white-space: normal; }
+  :root[data-ui='ink'] .home-tile { gap: var(--s1); padding: var(--s4); }
+  :root[data-ui='ink'] .home-tile .pm-tile { margin-block-end: var(--s1); }
+  :root[data-ui='ink'] .home-tile-line { font-size: var(--t-cap); line-height: var(--lh-cap); }
+}
+
+/* Compact (owner, 2026-12-18: "the homepage boxes are big"): the numbers sit in short cards, Start
+   here keeps two lines, and each launch tile is one row (its tile beside its name). Wide screens only;
+   phones keep the rules above. */
+@media (min-width: 640px) {
+  :root[data-ui='ink'] .home-stats-row .pm-card { gap: var(--s2); padding: var(--s4) var(--s5); }
+  :root[data-ui='ink'] .home-stats-row .pm-stat-value { font-size: var(--t-h2); line-height: var(--lh-h2); }
+  :root[data-ui='ink'] .home-continue { gap: var(--s3); padding: var(--s5); min-block-size: 0; }
+  :root[data-ui='ink'] .home-continue-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--t-ui); line-height: var(--lh-ui); }
+  :root[data-ui='ink'] .home-continue-sk { block-size: 168px; }
+  :root[data-ui='ink'] .home-tile { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s3); row-gap: 2px; align-items: center; padding: var(--s3) var(--s4); }
+  :root[data-ui='ink'] .home-tile .pm-tile { grid-row: span 2; margin: 0; --pm-tile: 40px; border-radius: var(--r-sm); }
+  :root[data-ui='ink'] .home-tile-line { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  :root[data-ui='ink'] .home-sk-stat { block-size: 108px; }
+  :root[data-ui='ink'] .home-sk-tile { block-size: 72px; }
 }

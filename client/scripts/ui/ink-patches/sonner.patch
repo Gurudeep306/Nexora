@@ -1,21 +1,25 @@
 diff --git a/client/src/components/sc/sonner.tsx b/client/src/components/sc/sonner.tsx
-index b7dcc25..5e7baff 100644
+index b7dcc25..1c6241f 100644
 --- a/client/src/components/sc/sonner.tsx
 +++ b/client/src/components/sc/sonner.tsx
-@@ -1,5 +1,8 @@
+@@ -1,7 +1,9 @@
  // Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.
 -import { useSyncExternalStore } from "react"
 +import { useEffect, useSyncExternalStore } from "react"
-+import { useInk } from "@/lib/ink"
 +import { onUndoKey } from "@/lib/undo"
 +import { TOAST_MS } from "@/components/sc/overlay-rules"
  import { Toaster as Sonner, type ToasterProps } from "sonner"
- import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
++import { CircleCheckIcon, OctagonXIcon } from "lucide-react"
  
-@@ -12,7 +15,77 @@ function subscribeMode(cb: () => void) {
+ function readMode(): "light" | "dark" {
+   return document.documentElement.getAttribute("data-mode") === "dark" ? "dark" : "light"
+@@ -12,41 +14,64 @@ function subscribeMode(cb: () => void) {
    return () => mo.disconnect()
  }
  
+-const Toaster = ({ ...props }: ToasterProps) => {
+-  const theme = useSyncExternalStore(subscribeMode, readMode, () => "light")
 +const NARROW_QUERY = "(max-width: 639px)"
 +function readNarrow(): boolean {
 +  return window.matchMedia?.(NARROW_QUERY).matches ?? false
@@ -25,7 +29,7 @@ index b7dcc25..5e7baff 100644
 +  mq?.addEventListener("change", cb)
 +  return () => mq?.removeEventListener("change", cb)
 +}
-+
+ 
 +/*
 +  Nexora Ink toasts (01 §11.25): Sonner in unstyled mode with the kit's classes
 +  (styles/ink-kit.css). Bottom right on wide screens, top centre on phones
@@ -42,9 +46,10 @@ index b7dcc25..5e7baff 100644
 +    window.addEventListener("keydown", onUndoKey)
 +    return () => window.removeEventListener("keydown", onUndoKey)
 +  }, [named])
-+  return (
-+    <Sonner
-+      theme={theme as ToasterProps["theme"]}
+   return (
+     <Sonner
+       theme={theme as ToasterProps["theme"]}
+-      className="toaster group"
 +      className="ink-toaster"
 +      position={narrow ? "top-center" : "bottom-right"}
 +      offset={{ bottom: "calc(var(--dock-bottom, 0px) + 24px)", right: 24, top: 16, left: 16 }}
@@ -55,16 +60,40 @@ index b7dcc25..5e7baff 100644
 +      duration={TOAST_MS.info}
 +      closeButton
 +      containerAriaLabel="Notifications (F8)"
-+      icons={{
+       icons={{
+-        success: (
+-          <CircleCheckIcon className="size-4" />
+-        ),
+-        info: (
+-          <InfoIcon className="size-4" />
+-        ),
+-        warning: (
+-          <TriangleAlertIcon className="size-4" />
+-        ),
+-        error: (
+-          <OctagonXIcon className="size-4" />
+-        ),
+-        loading: (
+-          <Loader2Icon className="size-4 animate-spin" />
+-        ),
 +        success: <CircleCheckIcon className="ink-toast-state" data-state="ok" />,
 +        error: <OctagonXIcon className="ink-toast-state" data-state="err" />,
 +        info: null,
 +        warning: null,
 +        loading: null,
-+      }}
-+      toastOptions={{
+       }}
+-      style={
+-        {
+-          "--normal-bg": "var(--ui-popover)",
+-          "--normal-text": "var(--ui-popover-foreground)",
+-          "--normal-border": "var(--ui-border)",
+-          "--border-radius": "var(--radius)",
+-        } as React.CSSProperties
+-      }
+       toastOptions={{
 +        unstyled: true,
-+        classNames: {
+         classNames: {
+-          toast: "cn-toast",
 +          toast: "ink-toast",
 +          content: "ink-toast-content",
 +          title: "ink-toast-title",
@@ -74,19 +103,14 @@ index b7dcc25..5e7baff 100644
 +          cancelButton: "ink-toast-cancel",
 +          closeButton: "ink-toast-close",
 +          error: "ink-toast-error",
-+        },
-+      }}
-+      {...props}
-+    />
-+  )
-+}
-+
- const Toaster = ({ ...props }: ToasterProps) => {
-+  const ink = useInk()
-+  return ink ? <InkToaster {...props} /> : <OldToaster {...props} />
-+}
-+
-+const OldToaster = ({ ...props }: ToasterProps) => {
-   const theme = useSyncExternalStore(subscribeMode, readMode, () => "light")
+         },
+       }}
+       {...props}
+@@ -54,4 +79,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
+   )
+ }
  
-   return (
++/** Nexora Ink is the only look (13b): the Ink toaster. */
++const Toaster = InkToaster
++
+ export { Toaster }

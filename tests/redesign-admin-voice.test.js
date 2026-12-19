@@ -86,7 +86,7 @@ test('the page: Ink under the switch, the consent sentence and the terms note wh
   assert.match(page, /This device&rsquo;s own recognition/)
   assert.ok(!/<select/.test(page), 'no native select')
   const admin = fs.readFileSync(src('pages/AdminPage.tsx'), 'utf8')
-  assert.match(admin, /current\?\.id === 'voice' && \(ink \? <VoiceInk \/> : <VoiceSttSection \/>\)/)
+  assert.match(admin, /current\?\.id === 'voice' && <VoiceInk \/>/)
   const kit = fs.readFileSync(src('styles/ink-kit.css'), 'utf8')
   assert.match(kit, /\[data-slot='switch-thumb'\]\[data-slot\] \{ translate: none; \}/, 'the switch thumb stays inside its track')
 })

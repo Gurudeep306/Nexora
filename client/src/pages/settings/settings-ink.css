@@ -535,3 +535,13 @@
     padding-inline: var(--s4);
   }
 }
+
+/* Settings → Profile: the email with Change email…, and its dialog (06 E2). */
+:root[data-ui='ink'] .st-email { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s3); min-inline-size: 0; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .st-link { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .st-link:focus-visible { outline: var(--focus-w) solid var(--text); outline-offset: var(--focus-offset); border-radius: var(--r-sm); }
+:root[data-ui='ink'] .st-dialog-form { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .st-error { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] #email.st-row { flex-wrap: wrap; }
+:root[data-ui='ink'] #email .st-row-text { flex: 1 1 220px; }
+:root[data-ui='ink'] #email .st-row-ctl { flex: 1 1 260px; display: flex; justify-content: flex-end; }

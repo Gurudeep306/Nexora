@@ -19,6 +19,11 @@ import { XOR, lerpNet, pass, predict, train } from '../engine/mlp'
 import { cell, conv2d, KERNELS, SEVEN } from '../engine/conv'
 import { IRIS, IRIS_SPECIES } from '../data/iris'
 import { Mat } from './studio'
+import { inkOn } from '@/lib/ink'
+import '../ai-ink.css'
+
+/* Nexora Ink: these parts take a3i-* classes (ai/ai-ink.css); the old look keeps its own. The page that shows them subscribes with useInk(). */
+const tx = (ink: string, old: string) => (inkOn() ? ink : old)
 
 /** A number for display; rounds a tiny negative to 0 instead of showing "−0.000". */
 const fmt = (v: number, d = 3) => (Math.abs(v) >= 1000 ? v.toExponential(2) : (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d))
@@ -43,9 +48,9 @@ function Bead({ at, color, r = 0.09 }: { at: V3; color: string; r?: number }) {
 function Chips<T extends string | number>({ label, items, value, onChange }: { label: string; items: { id: T; name: string }[]; value: T; onChange: (v: T) => void }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={label}>
-      <span className="mr-1 text-[12.5px] text-text-muted">{label}</span>
+      <span className={tx('a3i-label', 'mr-1 text-[12.5px] text-text-muted')}>{label}</span>
       {items.map((x) => (
-        <button key={String(x.id)} type="button" aria-pressed={x.id === value} onClick={() => onChange(x.id)} className={`rounded-full border px-3 py-1 text-[13px] transition-colors ${x.id === value ? 'border-text-primary text-text-primary' : 'border-border text-text-secondary hover:border-border-strong'}`}>
+        <button key={String(x.id)} type="button" aria-pressed={x.id === value} onClick={() => onChange(x.id)} className={tx('a3i-chip', `rounded-full border px-3 py-1 text-[13px] transition-colors ${x.id === value ? 'border-text-primary text-text-primary' : 'border-border text-text-secondary hover:border-border-strong'}`)}>
           {x.name}
         </button>
       ))}
@@ -101,14 +106,14 @@ export function OptimizerRace() {
           setStart(null)
         }}
       />
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-text-secondary">
+      <div className={tx('a3i-row', 'flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-text-secondary')}>
         <label className="inline-flex items-center gap-2">
           Learning rate × {lrMul.toFixed(2)}
           <input type="range" min={0.25} max={2} step={0.25} value={lrMul} onChange={(e) => setLrMul(Number(e.target.value))} className="ai3d-scrub" />
         </label>
         <span>Click anywhere on the surface to start the three balls there.</span>
         {start && (
-          <button type="button" className="underline underline-offset-[3px] hover:text-text-primary" onClick={() => setStart(null)}>
+          <button type="button" className={tx('a3i-link', 'underline underline-offset-[3px] hover:text-text-primary')} onClick={() => setStart(null)}>
             Back to the first start
           </button>
         )}
@@ -602,7 +607,7 @@ export function Gaussian2D() {
 export function Legend({ items }: { items: [string, 'ink' | 'info' | 'accent'][] }) {
   const cls = { ink: 'bg-text-primary', info: 'bg-state-info', accent: 'bg-accent-brand' }
   return (
-    <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[13px] text-text-secondary">
+    <ul className={tx('a3i-legend', 'm-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[13px] text-text-secondary')}>
       {items.map(([name, c]) => (
         <li key={name} className="inline-flex items-center gap-1.5">
           <span aria-hidden="true" className={`inline-block size-2.5 rounded-full ${cls[c]}`} />

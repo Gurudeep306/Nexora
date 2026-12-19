@@ -64,6 +64,11 @@ import catalogJson from '../../../../../content/engineering/studio/blocks.json'
 import guideJson from '../../../../../content/engineering/studio/guide/en.json'
 import guidedJson from '../../../../../content/engineering/studio/guide/guided-en.json'
 import './design.css'
+import { inkOn, useInk } from '@/lib/ink'
+/* Nexora Ink: the boxes are flat blocks (design.css rules under :root[data-ui='ink']); the old look keeps its ui-solid material.
+   The page root subscribes with useInk(), so every box re-renders when the switch flips. */
+const solid = (cls: string) => (inkOn() ? cls : `${cls} ui-solid`)
+
 
 const cat = catalogJson as unknown as Catalog
 const guide = guideJson as unknown as { cards: Record<MethodStep, { write: string; lessons: string[]; example: string }> }
@@ -123,6 +128,7 @@ function download(name: string, text: string, type: string) {
 const fileName = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design'
 
 export default function DesignStudioPage() {
+  useInk()
   const t = useMemo(() => translator('en'), [])
   const [params, setParams] = useSearchParams()
   const tab: Tab = (TABS as readonly string[]).includes(params.get('tab') ?? '') ? (params.get('tab') as Tab) : 'method'
@@ -256,7 +262,7 @@ function OpenBar({ t, onOpen }: { t: Translator; onOpen: (d: StudioDesign, guide
     }
   }
   return (
-    <form className="sd-open ui-solid" onSubmit={submit}>
+    <form className={solid('sd-open')} onSubmit={submit}>
       <label className="sd-field">
         <span className="sd-label">{t('eng.ui.design.open.title')}</span>
         <NativeSelect aria-label={t('eng.ui.design.open.title')} className="sd-select" value={choice} onChange={(e) => setChoice(e.target.value)}>
@@ -289,7 +295,7 @@ function GuideCard({ t, step, design, onStep }: { t: Translator; step: number; d
   const users = design.blocks.find((b) => b.type === 'users')
   const values = users ? { rate: value(cat, users, 'perSecond') as number, timeout: value(cat, users, 'timeoutMs') as number } : { rate: 0, timeout: 0 }
   return (
-    <section className="sd-guide ui-solid" aria-labelledby="sd-guide-h">
+    <section className={solid('sd-guide')} aria-labelledby="sd-guide-h">
       <h2 id="sd-guide-h" className="sd-h">
         {t('eng.ui.design.guide.title')}
       </h2>
@@ -329,7 +335,7 @@ function MethodTab({ t, design, setDesign }: { t: Translator; design: StudioDesi
           const example = REFERENCES[card.example]
           const id = `sd-step-${s}`
           return (
-            <li key={s} className="sd-card ui-solid">
+            <li key={s} className={solid('sd-card')}>
               <h2 className="sd-h" id={id}>
                 {i + 1}. {t(`eng.ui.design.step.${s}.title`)}
               </h2>
@@ -471,7 +477,7 @@ function BuildTab({ t, design, setDesign, selected, setSelected, issues }: { t: 
     <div className="sd-tab-body sd-build">
       <div className="sd-col">
         {issues.length > 0 && (
-          <section className="sd-card sd-problems ui-solid" aria-labelledby="sd-problems-h">
+          <section className={solid('sd-card sd-problems')} aria-labelledby="sd-problems-h">
             <h2 className="sd-h" id="sd-problems-h">
               {t('eng.ui.design.build.problems')}
             </h2>
@@ -482,7 +488,7 @@ function BuildTab({ t, design, setDesign, selected, setSelected, issues }: { t: 
             </ul>
           </section>
         )}
-        <section className="sd-card ui-solid" aria-labelledby="sd-add-h">
+        <section className={solid('sd-card')} aria-labelledby="sd-add-h">
           <h2 className="sd-h" id="sd-add-h">
             {t('eng.ui.design.build.add')}
           </h2>
@@ -506,7 +512,7 @@ function BuildTab({ t, design, setDesign, selected, setSelected, issues }: { t: 
             </Button>
           </form>
         </section>
-        <section className="sd-card ui-solid" aria-labelledby="sd-parts-h">
+        <section className={solid('sd-card')} aria-labelledby="sd-parts-h">
           <h2 className="sd-h" id="sd-parts-h">
             {t('eng.ui.design.build.parts')}
           </h2>
@@ -539,7 +545,7 @@ function BuildTab({ t, design, setDesign, selected, setSelected, issues }: { t: 
             ))}
           </ul>
         </section>
-        <section className="sd-card ui-solid" aria-labelledby="sd-link-h">
+        <section className={solid('sd-card')} aria-labelledby="sd-link-h">
           <h2 className="sd-h" id="sd-link-h">
             {t('eng.ui.design.build.link')}
           </h2>
@@ -591,7 +597,7 @@ function BuildTab({ t, design, setDesign, selected, setSelected, issues }: { t: 
         </section>
       </div>
       <div className="sd-col">
-        {block ? <Settings t={t} block={block} setDesign={setDesign} /> : <p className="sd-card sd-meta ui-solid">{t('eng.ui.design.build.none-chosen')}</p>}
+        {block ? <Settings t={t} block={block} setDesign={setDesign} /> : <p className={solid('sd-card sd-meta')}>{t('eng.ui.design.build.none-chosen')}</p>}
       </div>
     </div>
   )
@@ -614,7 +620,7 @@ function Settings({ t, block, setDesign }: { t: Translator; block: Block; setDes
       else b.settings[k] = v
     })
   return (
-    <section className="sd-card ui-solid" aria-labelledby="sd-settings-h">
+    <section className={solid('sd-card')} aria-labelledby="sd-settings-h">
       <h2 className="sd-h" id="sd-settings-h">
         {t('eng.ui.design.build.settings', { name: block.name })}
       </h2>
@@ -778,7 +784,7 @@ function RunTab({ t, design, setDesign, run, stale, previous, running, canRun, o
   return (
     <div className="sd-tab-body sd-build">
       <div className="sd-col">
-        <section className="sd-card ui-solid" aria-labelledby="sd-traffic-h">
+        <section className={solid('sd-card')} aria-labelledby="sd-traffic-h">
           <h2 className="sd-h" id="sd-traffic-h">
             {t('eng.ui.design.run.pattern')}
           </h2>
@@ -885,7 +891,7 @@ function Failures({ t, design, setDesign, nameOf }: { t: Translator; design: Stu
     setUntil('')
   }
   return (
-    <section className="sd-card ui-solid" aria-labelledby="sd-fail-h">
+    <section className={solid('sd-card')} aria-labelledby="sd-fail-h">
       <h2 className="sd-h" id="sd-fail-h">
         {t('eng.ui.design.run.failures')}
       </h2>
@@ -973,7 +979,7 @@ function Failures({ t, design, setDesign, nameOf }: { t: Translator; design: Stu
 function Results({ t, design, run, stale, previous, nameOf }: { t: Translator; design: StudioDesign; run: StudioRun | null; stale: boolean; previous: StudioRun | null; nameOf: (id: string) => string }) {
   if (!run)
     return (
-      <section className="sd-card ui-solid" aria-labelledby="sd-results-h">
+      <section className={solid('sd-card')} aria-labelledby="sd-results-h">
         <h2 className="sd-h" id="sd-results-h">
           {t('eng.ui.design.run.results')}
         </h2>
@@ -983,7 +989,7 @@ function Results({ t, design, run, stale, previous, nameOf }: { t: Translator; d
   const r = run.report
   const goodput = Math.round((r.ok / Math.max(1, design.traffic.seconds)) * 10) / 10
   return (
-    <section className="sd-card ui-solid" aria-labelledby="sd-results-h" aria-live="polite">
+    <section className={solid('sd-card')} aria-labelledby="sd-results-h" aria-live="polite">
       <h2 className="sd-h" id="sd-results-h">
         {t('eng.ui.design.run.results')} <Badge variant="secondary">{t('eng.ui.label.model')}</Badge>
       </h2>
@@ -1066,7 +1072,7 @@ function ReviewTab({ t, findings, ran, blocked, onPick }: { t: Translator; findi
           const rule = ruleOf(f.rule)
           const src = cat.sources[rule.source]
           return (
-            <li key={`${f.rule}-${i}`} className="sd-card ui-solid" data-severity={rule.severity}>
+            <li key={`${f.rule}-${i}`} className={solid('sd-card')} data-severity={rule.severity}>
               <h3 className="sd-h3">
                 <Badge variant={rule.severity === 'risk' ? 'destructive' : 'secondary'}>{t(`eng.ui.design.review.${rule.severity}`)}</Badge> {t(`eng.ui.design.rule.${f.rule}.title`, f.values)}
               </h3>

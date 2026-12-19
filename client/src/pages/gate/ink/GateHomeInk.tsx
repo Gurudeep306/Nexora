@@ -18,7 +18,6 @@ import { Button } from '@/components/sc/button'
 import { useAuth } from '@/context/AuthContext'
 import { GATE_ROUTES, gateApi, type GateSummary, type StudyPlan } from '@/gate/api'
 import { GateFrame } from '@/gate/ink/GateFrame'
-import { countdownLine } from '@/gate/ink/countdown'
 import { planBlockId, suggestedSubjects, weekFacts } from '@/gate/ink/home'
 import { indiaToday } from '@/gate/examSchedule'
 import { useGateExam } from '@/gate/shell/examStore'
@@ -27,7 +26,7 @@ import { useGateDaily, useGatePlan, useGateSummary, useQuestionsByIds, useReview
 import { generatePlan, type PlanTask } from '@/gate/insights/planner'
 import { usePlanInputs, readLocalPlan } from '@/gate/insights/planInputs'
 import { useSubjects } from '@/gate/insights/subjects'
-import { texToPlain } from '@/gate/texPlain'
+import { Markdown } from '@/learn/md'
 import { useApi } from '@/hooks/useApi'
 import './gate-home-ink.css'
 
@@ -143,7 +142,6 @@ function DailyCard() {
   const q = id ? qs.data?.[id] : undefined
   if (daily.error && !daily.data) return null
   // One plain line: TeX made plain, and the maths delimiters dropped.
-  const stem = q ? texToPlain(q.text).replace(/\$+/g, '').replace(/\s+/g, ' ').trim() : ''
   const yesterday = daily.data?.yesterday
   return (
     <section className="ghi-daily" aria-labelledby="ghi-daily-h">
@@ -157,7 +155,15 @@ function DailyCard() {
           </span>
         )}
       </h2>
-      {q ? <p className="ghi-daily-stem">{stem.length > 180 ? `${stem.slice(0, 177)}…` : stem}</p> : <p className="ghi-skel" aria-hidden="true" />}
+      {/* The question as it really reads, maths included (a plain-text preview turned matrices into
+          "bmatrix2&0&…"); clipped to a few lines, the full question is one click away. */}
+      {q ? (
+        <div className="ghi-daily-stem ghi-daily-md">
+          <Markdown md={q.text} />
+        </div>
+      ) : (
+        <p className="ghi-skel" aria-hidden="true" />
+      )}
       <div className="ghi-daily-foot">
         {daily.data?.solvedToday ? <span className="ghi-quiet">Answered today.</span> : null}
         <Link to={GATE_ROUTES.daily} className="ghi-daily-go">
@@ -197,19 +203,12 @@ function ContinueRow() {
   )
 }
 
-function Rail({ summary, plan, nextMock }: { summary: GateSummary | null; plan: StudyPlan | null; nextMock: string | null }) {
+function Rail({ summary, nextMock }: { summary: GateSummary | null; nextMock: string | null }) {
   const today = indiaToday()
   const week = weekFacts(summary?.activity, today)
-  const line = countdownLine(plan)
   return (
-    <aside className="ghi-rail" aria-label="Exam, this week and the next test">
-      <section>
-        <h2 className="ghi-h4">Exam</h2>
-        <p className="ghi-rail-line tnum">{line.kind === 'unset' ? 'No date yet' : line.text}</p>
-        <Link to={GATE_ROUTES.planner} className="ghi-link">
-          {line.kind === 'unset' ? 'Set your exam date' : 'Change'}
-        </Link>
-      </section>
+    <aside className="ghi-rail" aria-label="This week and the next test">
+      {/* The exam date lives once, in the GATE bar's countdown (it also offers the official date). */}
       <section>
         <h2 className="ghi-h4">This week</h2>
         <p className="ghi-rail-line tnum">Active {week.activeDays} of 7 days</p>
@@ -298,7 +297,7 @@ export default function GateHomeInk() {
           <DailyCard />
           <ContinueRow />
         </div>
-        <Rail summary={s} plan={plan} nextMock={today.nextMock} />
+        <Rail summary={s} nextMock={today.nextMock} />
       </div>
     </GateFrame>
   )

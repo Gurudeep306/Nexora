@@ -95,17 +95,13 @@ test('App uses the data router with ScrollRestoration, and every old route is st
   }
 });
 
-test('the old scroll-to-top effect is off under Ink only', () => {
-  // Since 3.4 Ink draws its own frame: AppLayout hands over to InkShell, whose page changes
-  // restore scroll (the router's ScrollRestoration); only the old body jumps to the top.
-  // The admin console has its own Ink frame (06 F0), which doesn't jump either.
+test('no frame jumps a page to the top: scroll is restored by the router', () => {
+  // Ink is the only look (13b): AppLayout hands over to InkShell, or to the admin console's own
+  // frame (06 F0), and neither jumps to the top; page changes restore scroll (ScrollRestoration).
   const layout = read('components/layout/AppLayout.tsx');
-  assert.match(layout, /const ink = useInk\(\)/);
-  assert.match(layout, /if \(ink\)\s*return \(\s*<AppErrorBoundary>\s*<Suspense fallback=\{null\}>\{[^}]*\? <AdminFrame \/> : <InkShell \/>\}/);
-  assert.doesNotMatch(read('components/admin/console/ink/AdminFrame.tsx'), /window\.scrollTo\(\{ top: 0/);
-  // The frame loads on demand, so members (old look until the flip) don't download it.
+  assert.match(layout, /<AppErrorBoundary>\s*<Suspense fallback=\{null\}>\{[^}]*\? <AdminFrame \/> : <InkShell \/>\}/);
+  // The frame loads on demand, as its own chunk.
   assert.match(layout, /const InkShell = lazy\(\(\) => import\('@\/components\/shell\/InkShell'\)/);
-  assert.match(layout, /window\.scrollTo\(\{ top: 0/);
-  const shell = read('components/shell/InkShell.tsx');
-  assert.doesNotMatch(shell, /window\.scrollTo\(\{ top: 0/);
+  for (const f of ['components/layout/AppLayout.tsx', 'components/shell/InkShell.tsx', 'components/admin/console/ink/AdminFrame.tsx'])
+    assert.doesNotMatch(read(f), /window\.scrollTo\(\{ top: 0/, `${f} jumps to the top`);
 });

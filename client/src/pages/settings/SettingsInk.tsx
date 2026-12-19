@@ -4,7 +4,7 @@
   list first on phones (like a phone's own settings). The old one-page forms
   keep their API calls and move into the page they belong to.
 */
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
@@ -25,7 +25,7 @@ import SecurityPage from './SecurityPage'
 import { NotificationsPage, PrivacyPage } from './ChoicesPages'
 import './settings-ink.css'
 
-const VoiceSettings = lazy(() => import('@/voice/VoiceSettings').then((m) => ({ default: m.VoiceSettings })))
+const VoicePage = lazy(() => import('./VoicePage'))
 const LAST_KEY = 'nexora:settings-last'
 const PHONE = '(max-width: 767px)'
 
@@ -61,11 +61,6 @@ function useProfileUser(): ProfileUser | null {
       created_at: str(user.created_at) ?? nowIso,
     }
   }, [user, nowIso])
-}
-
-/** Voice still shows its old form inside a plain wrapper until 12c rebuilds it (05). */
-function Form({ children }: { children: ReactNode }) {
-  return <div className="st-form">{children}</div>
 }
 
 function DesktopPage() {
@@ -249,13 +244,9 @@ function Body({ page, user }: { page: SettingsPageId; user: ProfileUser }) {
       return <EditorSettings />
     case 'voice':
       return (
-        <Section id="voice" title="Voice" line="The voice that reads lessons to you, and Guru on this device.">
-          <Form>
-            <Suspense fallback={<RowsSkeleton rows={3} />}>
-              <VoiceSettings />
-            </Suspense>
-          </Form>
-        </Section>
+        <Suspense fallback={<RowsSkeleton rows={3} />}>
+          <VoicePage />
+        </Suspense>
       )
     case 'judges':
       return <JudgesPage />
@@ -385,7 +376,8 @@ export default function SettingsInk({ page: fixed }: { page?: SettingsPageId } =
   const page = raw && PAGE_IDS.has(raw) ? (raw as SettingsPageId) : null
   useRowFocus(page)
   useEffect(() => {
-    if (page)
+    // Danger zone is never reopened by itself: a bare /settings (or a redirect to it) opens a safe page.
+    if (page && page !== 'danger')
       try {
         localStorage.setItem(LAST_KEY, page)
       } catch {
@@ -407,7 +399,7 @@ export default function SettingsInk({ page: fixed }: { page?: SettingsPageId } =
     } catch {
       /* storage blocked */
     }
-    return <Navigate to={`/settings/${last && PAGE_IDS.has(last) ? last : 'profile'}`} replace />
+    return <Navigate to={`/settings/${last && last !== 'danger' && PAGE_IDS.has(last) ? last : 'profile'}`} replace />
   }
 
   const def = page ? SETTINGS_PAGES.find((p) => p.id === page)! : null

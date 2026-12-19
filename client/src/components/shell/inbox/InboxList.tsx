@@ -8,6 +8,7 @@
   (⇧x a range) for the bulk bar. Rows that leave the list
   close the gap at once; Undo puts them back.
 */
+import { personPicture } from '@/lib/avatar'
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PersonAvatar } from '@/components/sc/avatar'
@@ -80,7 +81,7 @@ function Row({ g, view, active, onTriage, onOpen, dense, selected, onSelect }: {
             <Icon line={glyph ?? 'inbox'} size={16} />
           </span>
         ) : (
-          <PersonAvatar name={name} src={actor.avatar_url ?? null} id={actor.username} size="sm" decorative />
+          <PersonAvatar name={name} src={personPicture(actor)} id={actor.username} size="sm" decorative />
         )}
         <span className="ib-text">
           <span className="ib-sentence">

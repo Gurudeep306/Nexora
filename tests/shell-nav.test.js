@@ -85,6 +85,7 @@ test('the places light the right area', async () => {
     ['/profile/asha', '', 'progress'],
     ['/profile', '', 'progress'],
     ['/achievements', '', 'progress'],
+    ['/milestones', '', 'progress'],
     ['/analytics', '', 'progress'],
     ['/live', '', 'live'],
     ['/live/abc-def', '', null],
@@ -147,12 +148,17 @@ test('crumbs: examples, page crumbs, and titles', async () => {
   assert.deepEqual(crumbs('/gate/tests/abc'), [{ label: 'GATE', to: '/gate' }, { label: 'Tests', to: '/gate/tests' }, { label: 'ABC' }]);
   assert.deepEqual(labels(crumbs('/courses/os/process-states')), ['Courses', 'OS', 'Process states']);
   assert.deepEqual(labels(crumbs('/courses/dsa/graphs/bfs')), ['Courses', 'DSA', 'Graphs', 'BFS']);
+  assert.deepEqual(labels(crumbs('/admin/sitemap')), ['Admin', 'Site map'], 'an Admin section has its name, not "Page not found"');
+  assert.deepEqual(crumbs('/admin/users/ada'), [{ label: 'Admin', to: '/admin' }, { label: 'Users', to: '/admin/users' }, { label: 'ada' }]);
   assert.deepEqual(labels(crumbs('/courses', '?view=ranks')), ['Progress', 'Ranks']);
   assert.deepEqual(labels(crumbs('/social', '?tab=messages')), ['Community', 'Messages']);
   assert.deepEqual(labels(crumbs('/social', '?tab=feed')), ['Community', 'Feed']);
   assert.deepEqual(labels(crumbs('/social', '?tab=rooms')), ['Community', 'Rooms']);
   assert.deepEqual(labels(crumbs('/theme')), ['Settings', 'Appearance']);
+  assert.deepEqual(labels(crumbs('/milestones')), ['Progress', 'Milestones']);
   assert.deepEqual(labels(crumbs('/nowhere')), ['Page not found']);
+  assert.deepEqual(labels(crumbs('/engineering/labs')), ['Courses', 'How Software Works', 'Labs']);
+  assert.deepEqual(labels(crumbs('/achievements')), ['Progress', 'Milestones']);
   // A page names itself.
   assert.deepEqual(labels(mergeCrumbs(crumbs('/courses/os'), [{ label: 'Operating systems' }])), ['Courses', 'Operating systems']);
   assert.deepEqual(labels(mergeCrumbs(crumbs('/hub'), [{ label: 'Ignored area swap' }])), ['Home', 'Ignored area swap']);
@@ -179,6 +185,18 @@ test('3.4: focus modes — readers, Solve and Engineering lessons peek; the exam
   for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/courses/os/skill/x', '/courses/dsa/arrays/practice', '/engineering/02-01-refresh-warning', '/engineering-preview', '/hub', '/courses/os', '/solve/x']) {
     assert.equal(isReaderPath(p), isReaderRoute(p), p);
   }
+});
+
+test('the left-edge hover strip never covers a reader\'s own lesson list', async () => {
+  const { edgePeek } = await nav();
+  // Readers and Engineering lessons keep a lesson list on the left: the sidebar opens from the top bar or ⌘\ there.
+  for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/engineering/02-01-refresh-warning', '/engineering-preview']) {
+    assert.equal(edgePeek(p), false, p);
+  }
+  assert.equal(edgePeek('/solve/two-sum'), true);
+  for (const p of ['/hub', '/gate/cbt/x', '/courses/os']) assert.equal(edgePeek(p), false, p);
+  const shell = fs.readFileSync(path.join(SRC, 'components', 'shell', 'InkShell.tsx'), 'utf8');
+  assert.match(shell, /edgeStrip && !peek && <div className="sb-peek-strip"/);
 });
 
 test('settings pages have their own breadcrumb, named as the settings registry names them', async () => {

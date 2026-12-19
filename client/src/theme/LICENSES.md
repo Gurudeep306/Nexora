@@ -10,5 +10,5 @@ keywords dimmer than names, one hue for constants. No code was copied.
 
 ## Shiki
 
-`shiki` and `@shikijs/transformers` 4.6.1, © Pine Wu and Anthony Fu, MIT License.
+`shiki` 4.6.1, © Pine Wu and Anthony Fu, MIT License.
 https://github.com/shikijs/shiki

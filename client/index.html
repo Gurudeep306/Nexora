@@ -74,17 +74,9 @@
         /* Personal choices on top of the theme (v6); 'theme' = none. */
         var own = { 'data-ink': look.ink, 'data-ui-font': look.uiFont, 'data-heading-font': look.headingFont, 'data-read-font': look.readFont, 'data-corners': look.corners };
         for (var a in own) { if (own[a] && own[a] !== 'theme') d.setAttribute(a, own[a]); else d.removeAttribute(a); }
-        /* Nexora Ink (docs/redesign/07 §1; lib/ink.ts inkWanted is the same rule):
-           the site switch cached by SiteContext, or a staff member's ?ink=1 / ?ink=0 for this tab. */
-        var ink = false;
-        try {
-          var site = localStorage.getItem('nexora:ink-site');
-          var staff = localStorage.getItem('nexora:ink-staff') === '1';
-          var q = new URLSearchParams(location.search).get('ink');
-          if (staff && (q === '1' || q === '0')) sessionStorage.setItem('nexora:ink', q);
-          var tab = staff ? sessionStorage.getItem('nexora:ink') : null;
-          ink = tab === '1' ? true : tab === '0' ? false : site === 'on' || (site === 'staff' && staff);
-        } catch (e) { /* storage blocked: today's look */ }
+        /* Nexora Ink is the only look (phase 13b): every visitor starts in it. */
+        var ink = true;
+        try { localStorage.removeItem('nexora:ink-site'); localStorage.removeItem('nexora:ink-staff'); sessionStorage.removeItem('nexora:ink'); } catch (e) {}
         if (ink) {
           d.setAttribute('data-ui', 'ink');
           /* Ink's icons and manifest (public/ink/, theme/inkIcons.ts keeps them in step later). */

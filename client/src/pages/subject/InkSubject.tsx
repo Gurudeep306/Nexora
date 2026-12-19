@@ -2,13 +2,17 @@
   The subject page under Nexora Ink (docs/redesign/03-learn.md §D; template
   T2 Book): a subject as a book. The header (title, one line, the "⋯" menu),
   the reading line with the one primary (Start or Continue), and the tabs
-  Lessons · Questions · Skills · Plan · Leaderboard, each at its own address
-  (?view=…; old names contents, board and ranks still open theirs). No chapter
-  web, rank seal or bloom above the tabs. A skill (/skill/<node>) is its own
-  page (InkSkill, §F). Members see the old page until the flip.
+  Lessons · Map · Questions · Skills · Plan · Leaderboard, each at its own
+  address (?view=…; old names contents, board and ranks still open theirs).
+  The chapter web (what each chapter needs first) is the Map tab, never above
+  the tabs; no rank seal or bloom. A skill (/skill/<node>) is its own
+  page (InkSkill, §F). The Lessons tab opens on the hero (SubjectHero: your
+  progress ring, the next lesson, the subject's weight in GATE) and the
+  chapters as cards (docs/redesign/polish/research/subject-pages.md).
 */
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
 import { SubjectSkeleton } from './SubjectSkeleton'
 import { BookTemplate } from '@/components/page/templates'
@@ -18,16 +22,19 @@ import { ChapterFold, ChapterFoldSkeleton, IndexRow, ReadingLine, useRowKeys } f
 import { useAgentPageContext } from '@/context/AgentContext'
 import { useVoiceAction } from '@/voice/actions/useVoiceAction'
 import { subjectHref } from '@/components/nexus/course'
+import { useCourseTree } from '@/components/courses/tree'
 import { QuestionBank } from '@/gate/notes/QuestionBank'
 import { useBook } from './useBook'
 import { useSubject, useSubjectRoute, type SubjectData } from './useSubject'
-import { bookLine, lessonFacts, lessonState, nextLesson, tabFrom, tabSearch, tabsFor, TAB_LABEL, type BookChapter, type SubjectTab } from './subjectData'
-import { SkillsTab } from './SkillsTab'
+import { bookLine, chapterFacts, lessonFacts, lessonState, nextLesson, tabFrom, tabSearch, tabsFor, TAB_LABEL, type BookChapter, type SubjectTab } from './subjectData'
+import { SubjectHero, SubjectRail } from './SubjectHero'
 import { PlanTab } from './PlanTab'
 import { BoardTab } from './BoardTab'
 import './subject.css'
 
 const InkSkill = lazy(() => import('./InkSkill'))
+// The chapter web (Map tab) loads only when it is opened.
+const SubjectWeb = lazy(() => import('@/components/courses/SubjectWeb').then((m) => ({ default: m.SubjectWeb })))
 
 const TAB_KEY = (id: string) => `nx.subject.tab.${id}`
 function remembered(id: string): string | null {
@@ -53,12 +60,16 @@ export default function InkSubject() {
 }
 
 
+const firstLineOf = (d: string) => d.split(/(?<=\.)\s/)[0] ?? ''
+
 function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) {
   const { nexus, cluster, isDsa, notesId } = data
   const location = useLocation()
   const navigate = useNavigate()
   const hasBook = isDsa || !!notesId
-  const offered = { lessons: hasBook, questions: !!notesId }
+  const tree = useCourseTree()
+  const webChapters = tree.data?.subjects.find((x) => x.id === subject)?.chapters.length ?? 0
+  const offered = { lessons: hasBook, questions: !!notesId, map: webChapters >= 2 }
   const view = new URLSearchParams(location.search).get('view')
   const tab = tabFrom(view, offered, remembered(subject))
   const book = useBook(isDsa, notesId)
@@ -89,6 +100,8 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   }, [nexus, data.notesKnown])
 
   const name = nexus?.subject?.name ?? cluster?.name ?? ''
+  // The trail names the subject in full ("Courses › Discrete Mathematics", not "DM").
+  useCrumbs(name ? [{ label: name }] : null)
   const nodes = useMemo(() => nexus?.nodes ?? [], [nexus])
   const skills = useMemo(() => {
     const mastered = nodes.filter((n) => n.completed).length
@@ -97,8 +110,8 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   }, [nodes])
 
   const go = (t: SubjectTab) => navigate({ search: tabSearch(t, location.search, offered) }, { replace: true })
-  useVoiceAction({ id: 'subject.lessons', title: 'Open the lessons', group: 'Subject', say: { en: ['open the lessons', 'show the lessons'], hi: ['लेसन खोलो'] }, risk: 'safe', run: () => go('lessons') })
-  useVoiceAction({ id: 'subject.skills', title: 'Open the skills', group: 'Subject', say: { en: ['open the skills', 'show the skills'], hi: ['स्किल्स खोलो'] }, risk: 'safe', run: () => go('skills') })
+  // One Lessons tab (the old "skills" words still open it).
+  useVoiceAction({ id: 'subject.lessons', title: 'Open the lessons', group: 'Subject', say: { en: ['open the lessons', 'show the lessons', 'open the skills', 'show the skills'], hi: ['लेसन खोलो', 'स्किल्स खोलो'] }, risk: 'safe', run: () => go(offered.lessons ? 'lessons' : 'skills') })
 
   useAgentPageContext({
     label: name || 'Subject',
@@ -106,7 +119,8 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   })
 
   // Wait for the notes list before drawing the tabs, so a subject never opens on the wrong one.
-  if (!nexus || !data.notesKnown) {
+  // ?view=map waits for the Courses tree too, so it never lands on another tab first.
+  if (!nexus || !data.notesKnown || (view === 'map' && tree.loading)) {
     if (data.error) {
       return (
         <div className="tpl tpl-book sj">
@@ -115,6 +129,31 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
       )
     }
     return <SubjectSkeleton />
+  }
+
+  // Nothing written yet: the page says so and shows nothing made up (owner, 2026-12-18). Its past GATE
+  // questions are real, so they stay one click away.
+  if (!hasBook) {
+    const pyq = cluster?.gate?.pyq ?? null
+    return (
+      <BookTemplate className="sj" header={<PageHeader title={name} fact={firstLineOf(nexus.subject?.description ?? '') || undefined} />}>
+        <div className="pm-card sj-soon" data-area="learn">
+          <span className="sj-soon-badge">Coming soon</span>
+          <p className="sj-soon-title">The lessons for {name} are being written.</p>
+          <p className="sj-soon-line">They will appear here, chapter by chapter, as each one is finished.</p>
+          <div className="sj-soon-acts">
+            {pyq && (
+              <Link to={`/gate/practice?subject=${encodeURIComponent(pyq)}`} className="sj-soon-link">
+                Practise its past GATE questions
+              </Link>
+            )}
+            <Link to="/courses" className="sj-soon-link">
+              See the courses that are ready
+            </Link>
+          </div>
+        </div>
+      </BookTemplate>
+    )
   }
 
   const tabs = tabsFor(offered).map((t) => ({ label: TAB_LABEL[t], to: tabSearch(t, location.search, offered) || location.pathname, current: t === tab }))
@@ -143,19 +182,29 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
     <ReadingLine
       done={skills.mastered}
       total={skills.total}
-      unit="skills"
+      unit="lessons"
       next={skills.next?.name}
       to={skills.next ? subjectHref(subjRef, skills.next.id) : undefined}
       signedOut={!data.signedIn}
     />
   )
 
+  // The rail beside the chapters (GATE weight); drawn under the progress card below 1024px.
+  const rail =
+    tab === 'lessons' && hasBook ? (
+      <SubjectRail
+        signedIn={data.signedIn}
+        pyq={cluster?.gate?.pyq ?? null}
+        exam={cluster?.gate?.syllabus === 'gate-da' ? 'DA' : 'CSE'}
+      />
+    ) : undefined
+
   const menu = (
     <>
       {notesId && <DropdownMenuItem onClick={() => go('questions')}>Search questions</DropdownMenuItem>}
       {hasPyq && <DropdownMenuItem onClick={() => navigate(`/gate/practice?subject=${encodeURIComponent(cluster!.gate!.pyq!)}`)}>Past GATE questions</DropdownMenuItem>}
       {isDsa && <DropdownMenuItem onClick={() => navigate('/problems')}>Practice problems</DropdownMenuItem>}
-      <DropdownMenuItem onClick={() => navigate('/courses?view=map')}>Show map</DropdownMenuItem>
+      <DropdownMenuItem onClick={() => (offered.map ? go('map') : navigate('/courses?view=map'))}>Show map</DropdownMenuItem>
       <DropdownMenuItem onClick={() => go('plan')}>Today's plan</DropdownMenuItem>
     </>
   )
@@ -163,23 +212,34 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   return (
     <BookTemplate
       className="sj"
+      rail={rail}
       header={
         <>
           <PageHeader title={name} fact={firstLine || undefined} menu={menu} tabs={tabs} />
-          {reading}
+          {tab !== 'lessons' && reading}
         </>
       }
     >
       <div ref={panel} tabIndex={-1} className="sj-panel" role="region" aria-label={TAB_LABEL[tab]}>
         <h2 className="sr-only">{TAB_LABEL[tab]}</h2>
         {tab === 'lessons' ? (
-          <LessonsTab subject={subject} chapters={book.chapters} loading={book.loading} error={book.error} retry={book.retry} />
+          <>
+            {!book.loading && !book.error && book.chapters.length > 0 && <SubjectHero chapters={book.chapters} signedIn={data.signedIn} />}
+            {rail && <div className="sj-rail-inline">{rail}</div>}
+            <LessonsTab subject={subject} chapters={book.chapters} loading={book.loading} error={book.error} retry={book.retry} />
+          </>
+        ) : tab === 'map' ? (
+          <div className="sj-map">
+            <p className="sj-map-lead">Each chapter after the ones it needs first. Open a chapter to start where you left off.</p>
+            <Suspense fallback={<p className="sj-map-lead">Drawing the chapters…</p>}>
+              <SubjectWeb subjectId={subject} />
+            </Suspense>
+          </div>
         ) : tab === 'questions' && notesId ? (
           <div className="sj-bank">
             <QuestionBank subject={notesId} />
           </div>
-        ) : tab === 'skills' ? (
-          <SkillsTab subject={subject} subjRef={subjRef} nodes={nodes} zones={nexus.zones} gate={cluster?.gate?.syllabus ? new Set((cluster.nodes ?? []).filter((n) => n.g).map((n) => n.id)) : null} />
+
         ) : tab === 'plan' ? (
           <PlanTab subject={subject} name={name} subjRef={subjRef} nodes={nodes} insights={data.insights} examDate={data.examDate} signedIn={data.signedIn} />
         ) : (
@@ -204,7 +264,7 @@ function LessonsTab({ subject, chapters, loading, error, retry }: { subject: str
         const done = open.filter((l) => l.done).length
         const current = !!next && c.lessons.some((l) => l.id === next.id)
         return (
-          <ChapterFold key={c.id} subject={`subject:${subject}`} id={c.id} n={String(c.n)} title={c.title} done={done} total={open.length} current={current} writing={!open.length}>
+          <ChapterFold key={c.id} subject={`subject:${subject}`} id={c.id} n={String(c.n)} title={c.title} done={done} total={open.length} current={current} writing={!open.length} facts={chapterFacts(c)} meter>
             <ol className="lk-index">
               {c.lessons.map((l, i) => {
                 const state = lessonState(l, next)

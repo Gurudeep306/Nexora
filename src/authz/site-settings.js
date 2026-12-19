@@ -97,8 +97,9 @@ function build(raw) {
     // The design style new visitors see until they pick their own (Admin → Site).
     default_style: typeof raw.default_style === "string" && /^[a-z-]{2,40}$/.test(raw.default_style) ? raw.default_style : null,
     theme_config: objectAt(raw, "theme_config"),
-    // The Nexora Ink redesign switch (docs/redesign/07 §1): off, staff (staff see it) or on.
-    ui_ink: raw.ui_ink === "staff" || raw.ui_ink === "on" ? raw.ui_ink : "off",
+    // The Nexora Ink switch (docs/redesign/07 §1): on (everyone; the default since the
+    // flip, phase 13), staff (staff only) or off (today's old look, the way back).
+    ui_ink: raw.ui_ink === "staff" || raw.ui_ink === "off" ? raw.ui_ink : "on",
     // The iCloud link of the NexoraGuru Shortcut for the iPad Notes app
     // (Admin → Site; docs/hand/NOTES_SHORTCUT.md). NOTES_SHORTCUT_URL is the fallback.
     notes_shortcut_url: NOTES_SHORTCUT_RE.test(String(raw.notes_shortcut_url || "")) ? raw.notes_shortcut_url : null,
@@ -128,6 +129,21 @@ async function setSetting(key, value, by = null) {
 }
 
 /**
+ * The flip (docs/redesign/07 phase 13, the owner's yes on 2026-12-18): once, at
+ * the first boot after it ships, the site switch goes to `on` for everyone,
+ * whatever it was. A marker row keeps it to that one time, so a later choice in
+ * Admin → Site (Off is the way back) is never undone by a restart.
+ */
+const INK_FLIP_MARK = "ui_ink_flip_2026_12";
+async function flipInkOnce() {
+  const done = await all("SELECT 1 AS d FROM site_settings WHERE key = ?", [INK_FLIP_MARK]);
+  if (done.length) return false;
+  await setSetting("ui_ink", "on", "system:flip");
+  await run("INSERT OR IGNORE INTO site_settings(key, value, updated_by, updated_at) VALUES(?, 'true', 'system:flip', ?)", [INK_FLIP_MARK, Date.now()]);
+  return true;
+}
+
+/**
  * Private mode only applies when there is an owner who can still get in.
  * SITE_PRIVATE=1 (e.g. on a staging copy) keeps the site private regardless of
  * the stored setting, even before the owner's account exists there; the owner's
@@ -139,6 +155,7 @@ function privateModeActive(settings) {
 }
 
 module.exports = {
+  flipInkOnce,
   NOTES_SHORTCUT_RE,
   CACHE_TTL_MS,
   DEFAULT_PRIVATE_MESSAGE,

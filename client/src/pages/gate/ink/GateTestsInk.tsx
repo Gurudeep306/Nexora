@@ -181,36 +181,48 @@ export default function GateTestsInk() {
           {meta.error && !meta.data ? (
             <ErrorRow message="The papers couldn't load." onRetry={meta.refetch} />
           ) : (
-            byYear.map(([year, papers]) => (
-              <div key={year} className="tsi-year" role="group" aria-labelledby={`tsi-y-${year}`}>
-                <h3 id={`tsi-y-${year}`} className="tsi-year-h tnum">
-                  {year}
-                </h3>
-                <ul className="tsi-rows">
-                  {papers.map((p) => {
-                    const s = stats.get(p.id)
-                    const o = open.get(p.id)
-                    const left = o && mine.data ? o.endsAt - mine.data.now : 0
-                    return (
-                      <li key={p.id} className="tsi-row">
-                        <span className="tsi-name">{paperName(p)}</span>
-                        <span className="tsi-line tnum">
-                          {p.count} questions
-                          {s ? ` · Best ${score(s.best.score)} / 100 · Last ${day(s.last.submittedAt)}` : ''}
-                        </span>
-                        {o ? (
-                          <Button render={<Link to={`${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`} />}>{o.overdue || left <= 0 ? 'Finish and see the result' : `Resume · ${clock(left)} left`}</Button>
-                        ) : (
-                          <Button variant="outline" render={<Link to={`${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`} />} aria-label={`Sit GATE ${p.exam} ${p.year}${p.set ? ` Set ${p.set}` : ''}`}>
-                            Sit
-                          </Button>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))
+            // One card per year (the sweep, 2026-12-19: a card per paper made 5,700 px of near-identical rows):
+            // the year, the question count, and a button per set; a paper you started shows Resume instead.
+            <ul className="tsi-years">
+              {byYear.map(([year, papers]) => (
+                <li key={year} className="tsi-ycard" aria-labelledby={`tsi-y-${year}`}>
+                  <h3 id={`tsi-y-${year}`} className="tsi-ycard-year tnum">
+                    {year}
+                  </h3>
+                  <p className="tsi-ycard-line tnum">
+                    {new Set(papers.map((p) => p.exam)).size > 1
+                      ? `${papers.map((p) => paperName(p)).join(' and ')} papers`
+                      : `${papers.length > 1 ? `${papers.length} sets · ` : ''}${papers[0]?.count} questions${papers.length > 1 ? ' each' : ''}`}
+                  </p>
+                  {papers.some((p) => stats.get(p.id)) && (
+                    <p className="tsi-ycard-best tnum">
+                      {papers
+                        .filter((p) => stats.get(p.id))
+                        .map((p) => `${p.set ? `Set ${p.set}: ` : ''}best ${score(stats.get(p.id)!.best.score)} / 100`)
+                        .join(' · ')}
+                    </p>
+                  )}
+                  <div className="tsi-ycard-acts">
+                    {papers.map((p, _i, all) => {
+                      // A year with both CSE and IT papers names the exam on each button.
+                      const mixed = new Set(all.map((x) => x.exam)).size > 1
+                      const o = open.get(p.id)
+                      const left = o && mine.data ? o.endsAt - mine.data.now : 0
+                      const label = mixed ? paperName(p) : p.set ? `Set ${p.set}` : 'Sit'
+                      return o ? (
+                        <Button key={p.id} size="sm" render={<Link to={`${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`} />}>
+                          {o.overdue || left <= 0 ? 'Finish' : `Resume ${label === 'Sit' ? '' : label} · ${clock(left)}`}
+                        </Button>
+                      ) : (
+                        <Button key={p.id} size="sm" variant="secondary" render={<Link to={`${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`} />} aria-label={`Sit GATE ${p.exam} ${p.year}${p.set ? ` Set ${p.set}` : ''}`}>
+                          {label}
+                        </Button>
+                      )
+                    })}
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
 

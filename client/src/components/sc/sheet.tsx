@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/sc/button"
 import { XIcon, PanelRightCloseIcon } from "@/components/icon/lucide"
-import { useInk } from "@/lib/ink"
 import {
   SHEET_STEP,
   SHEET_WIDTHS,
@@ -172,7 +171,6 @@ function SheetContent({
   /** Non-modal sheets only: a "Minimise" button folds the sheet to a 40px strip. */
   minimise?: { label: string; icon?: React.ReactNode }
 }) {
-  const ink = useInk()
   const modal = React.useContext(SheetModalContext)
   const [width, setWidth] = useStoredWidth(resizeId, SHEET_WIDTHS[size])
   const [folded, setFolded] = React.useState(false)
@@ -181,7 +179,7 @@ function SheetContent({
 
   // F6 moves focus between the page and a non-modal sheet (01 §11.24).
   React.useEffect(() => {
-    if (!ink || modal) return
+    if (modal) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "F6" || e.altKey || e.metaKey || e.ctrlKey) return
       const popup = popupRef.current
@@ -211,11 +209,11 @@ function SheetContent({
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [ink, modal, folded])
+  }, [modal, folded])
 
   const sideSheet = side === "right" || side === "left"
   const motion = side === "right" ? "ink-sheet-right" : side === "bottom" ? "ink-sheet-bottom" : undefined
-  const canFold = ink && !modal && Boolean(minimise)
+  const canFold = !modal && Boolean(minimise)
   return (
     <SheetPortal>
       {modal && <SheetOverlay />}
@@ -227,7 +225,7 @@ function SheetContent({
         data-modal={modal ? undefined : "false"}
         data-folded={folded ? "" : undefined}
         style={
-          ink && sideSheet
+          sideSheet
             ? ({ ...style, "--sheet-w": `${width}px` } as React.CSSProperties)
             : style
         }
@@ -280,7 +278,7 @@ function SheetContent({
           )}
         </div>
         {/* last in the DOM so opening focuses the content, not the grip */}
-        {ink && resizeId && side === "right" && !folded && (
+        {resizeId && side === "right" && !folded && (
           <SheetResizable id={resizeId} width={width} onWidthChange={setWidth} />
         )}
       </SheetPrimitive.Popup>

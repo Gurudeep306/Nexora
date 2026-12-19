@@ -59,7 +59,7 @@ test("the features list says only true things", () => {
   assert.doesNotMatch(FEATURES, /\b3,987\b|\b54 papers\b/, "counts come from lib/siteCounts");
 });
 
-test("Explore's styles are Ink only, tokens only, nothing banned; no icon tiles or cards", () => {
+test("Explore's styles are Ink only, tokens only, nothing banned; none of the old look's cards", () => {
   const css = fs.readFileSync(path.join(DIR, "explore-ink.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const selectors = [...css.matchAll(/(?:^|[{}])\s*([^{}]+?)\s*\{/g)].map((m) => m[1].trim()).filter((s) => !s.startsWith("@"));
   assert.ok(selectors.length > 10);
@@ -67,4 +67,15 @@ test("Explore's styles are Ink only, tokens only, nothing banned; no icon tiles 
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|gradient|blur\(|letter-spacing|uppercase|font-family:\s*var\(--font-mono/i);
   const page = fs.readFileSync(path.join(DIR, "InkExplore.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   assert.doesNotMatch(page, /xp-card|icon-badge|IconFrame|<Card\b/);
+});
+
+test("each group has an area colour, and a category chip shows one group", async () => {
+  const { GROUP_AREA, inGroup } = await load();
+  const ids = [...FEATURES.matchAll(/^    id: '([a-z-]+)',$/gm)].map((m) => m[1]);
+  assert.ok(ids.length >= 6);
+  for (const id of ids) assert.ok(GROUP_AREA[id], `group ${id} has an area colour`);
+  const groups = ids.map((id) => ({ id }));
+  assert.deepEqual(inGroup(groups, "gate").map((g) => g.id), ["gate"]);
+  assert.equal(inGroup(groups, null).length, ids.length);
+  assert.equal(inGroup(groups, "nope").length, ids.length, "an unknown chip shows everything");
 });

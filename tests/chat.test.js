@@ -193,3 +193,17 @@ test("share cards from our own links, attachments only from our uploads, reports
   assert.equal(row.target_user, "ana");
   assert.match(row.snapshot, /solve\/12/);
 });
+
+test("search inside one chat (⌘F): only that chat, newest first, and never someone else's", async () => {
+  const one = await chat.openDm("ben", "ana");
+  const two = await chat.openDm("cy", "ana");
+  const a = await chat.send("ana", one, { body: "find-me first" }, noShare);
+  const b = await chat.send("ben", one, { body: "and find-me again" }, noShare);
+  await chat.send("cy", two, { body: "find-me in another chat" }, noShare);
+  const hits = (await chat.search("ana", "find-me", { conversationId: one })).results;
+  assert.deepEqual(hits.map((h) => h.id), [b.id, a.id], "only this chat, newest first");
+  assert.ok(hits.every((h) => h.conversationId === one));
+  assert.equal((await chat.search("ana", "find-me")).results.length, 3, "without a chat id, every chat of yours");
+  assert.equal((await chat.search("eve", "find-me", { conversationId: one })).results.length, 0, "a chat you're not in finds nothing");
+  assert.equal((await chat.search("ana", "f", { conversationId: one })).results.length, 0, "two letters at least");
+});

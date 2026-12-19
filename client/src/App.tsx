@@ -32,16 +32,14 @@ const LiveLobbyPage = lazy(() => import('@/pages/live/LiveLobbyPage'))
 const LiveRoomPage = lazy(() => import('@/pages/live/LiveRoomPage'))
 const LiveDevicePage = lazy(() => import('@/pages/live/LiveDevicePage'))
 const ExplainPadPage = lazy(() => import('@/pages/explain/ExplainPadPage'))
-const AuthPage = lazy(pageLoaders.AuthPage)
-const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'))
 // Nexora Ink sign-in (docs/redesign/06 B): written beside the old pages, chosen by the switch.
-const AuthInk = lazy(() => import('@/pages/auth/AuthInk'))
+const AuthInk = lazy(pageLoaders.AuthPage)
 const ResetInk = lazy(() => import('@/pages/auth/ResetInk'))
 function AuthRoute() {
-  return useInk() ? <AuthInk /> : <AuthPage />
+  return <AuthInk />
 }
 function ResetRoute() {
-  return useInk() ? <ResetInk /> : <ResetPasswordPage />
+  return <ResetInk />
 }
 const WelcomePage = lazy(pageLoaders.WelcomePage)
 const LandingPage = lazy(pageLoaders.LandingPage)
@@ -58,6 +56,7 @@ const HostedContestPage = lazy(pageLoaders.HostedContestPage)
 const HostedPaperPage = lazy(pageLoaders.HostedPaperPage)
 const HostedResultsPage = lazy(pageLoaders.HostedResultsPage)
 const WorkshopPage = lazy(pageLoaders.WorkshopPage)
+const WorkshopEditorPage = lazy(() => pageLoaders.WorkshopPage().then((m) => ({ default: m.WorkshopEditorPage })))
 const CoursesPage = lazy(pageLoaders.CoursesPage)
 const AnalyticsPage = lazy(pageLoaders.AnalyticsPage)
 const AchievementsPage = lazy(pageLoaders.AchievementsPage)
@@ -232,7 +231,6 @@ const DownloadPage = lazy(() => import('@/pages/download/DownloadPage'))
 
 /** /download: the app for Mac and Windows (06 E12). Under Nexora Ink only; otherwise the landing, whose sign-in panel offers the installers. */
 function DownloadRoute() {
-  if (!useInk()) return <Navigate to="/" replace />
   return (
     <Suspense fallback={null}>
       <DownloadPage />
@@ -312,14 +310,13 @@ const scrollKey = createScrollKeyer(typeof sessionStorage === 'undefined' ? null
 const getScrollKey = (loc: { key: string; pathname: string; hash: string }) => scrollKey(loc)
 
 function Root() {
-  const ink = useInk()
   return (
     <SiteGate>
       {/* Back and Forward land where you were; a new page starts at the top; a ?query change keeps the scroll. */}
       <ScrollRestoration getKey={getScrollKey} />
       {/* Nexora Ink: focus the new page's h1 and announce it; name the page in the tab. */}
-      {ink && <RouteFocus />}
-      {ink && <PageTitle />}
+      <RouteFocus />
+      <PageTitle />
       {/* Incoming Live calls ring on any page. */}
       <CallRinger />
       {/* A call still going while you look at another page. */}
@@ -369,6 +366,7 @@ const router = createBrowserRouter(
         <Route path="/contests/:id/paper" element={<HostedPaperPage />} />
         <Route path="/contests/:id/results" element={<HostedResultsPage />} />
         <Route path="/workshop" element={<WorkshopPage />} />
+        <Route path="/workshop/:id" element={<WorkshopEditorPage />} />
         {/* The Nexus folds into Courses: its tree is the Courses map, its ranks a Courses tab. */}
         <Route path="/nexus" element={<NexusMoved />} />
         <Route path="/courses" element={<CoursesPage />} />
@@ -387,6 +385,9 @@ const router = createBrowserRouter(
         <Route path="/learn" element={<LearnMoved />} />
         {/* System Design was removed (2026-11): old links land on Courses. */}
         <Route path="/learn/system-design/*" element={<Navigate to="/courses" replace />} />
+        {/* The area names people type: Practice lives at /problems, Progress at /analytics. */}
+        <Route path="/practice" element={<Moved to={() => '/problems'} />} />
+        <Route path="/progress" element={<Moved to={() => '/analytics'} />} />
         <Route path="/learn/dsa/:topic/practice" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}/practice`} />} />
         <Route path="/learn/dsa/:topic/:page?" element={<Moved to={(p) => `/courses/dsa/${enc(p.topic!)}${p.page ? `/${enc(p.page)}` : ''}`} />} />
         <Route path="/learn/ai-courses" element={<AiCoursesPage />} />
@@ -429,7 +430,7 @@ const router = createBrowserRouter(
         <Route path="/live" element={<LiveLobbyPage />} />
         <Route path="/social/post/:id" element={<SocialPostPage />} />
         <Route path="/social/tag/:tag" element={<SocialTagPage />} />
-        <Route path="/submissions" element={<SubmissionsPage />} />
+        <Route path="/submissions/:id?" element={<SubmissionsPage />} />
         <Route path="/bookmarks" element={<BookmarksRoute />} />
         <Route path="/saved" element={<SavedRoute />} />
         <Route path="/inbox" element={<InboxPage />} />

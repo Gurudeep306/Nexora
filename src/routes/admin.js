@@ -440,6 +440,8 @@ function createAdminRouter(deps) {
           adminSection: !!p.adminSection,
           pages: p.pages || null,
           api: p.api || null,
+          note: p.note || null,
+          href: p.href || null,
           mode: chosen[p.id],
           effective: effective[p.id],
           files: p.files.map(fileInfo),
@@ -1167,6 +1169,12 @@ function createAdminRouter(deps) {
         ownerSource: ownerSource(),
         allowlist,
         earlyAccess: early,
+        // What is set up outside this page, read-only (Settings → Integrations).
+        integrations: {
+          google: !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
+          github: !!(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET),
+          push: !!(await get("SELECT 1 AS x FROM site_settings WHERE key = 'push_vapid'").catch(() => null)),
+        },
       });
     }),
   );
@@ -1564,7 +1572,10 @@ function createAdminRouter(deps) {
       providers: c.providers.map(ai.publicProvider),
       slots: c.slots,
       assignments: c.features,
-      budget: { dailyTokens: c.budget?.dailyTokens ?? null },
+      budget: { dailyTokens: c.budget?.dailyTokens ?? null, serverDefault: Number(process.env.AI_DAILY_TOKENS) > 0 ? Number(process.env.AI_DAILY_TOKENS) : 200000 },
+      today: await get("SELECT COALESCE(SUM(tokens), 0) AS tokens, COUNT(DISTINCT username) AS people FROM ai_usage WHERE day = ?", [day(0)])
+        .then((r) => ({ tokens: Number(r?.tokens || 0), people: Number(r?.people || 0) }))
+        .catch(() => ({ tokens: 0, people: 0 })),
       env: { configured: !!String(process.env.GROQ_API_KEY || "").trim(), models: envModels() },
       active: ai.configuredInAdmin() ? "admin" : String(process.env.GROQ_API_KEY || "").trim() ? "env" : "none",
     };
@@ -1941,7 +1952,9 @@ function createAdminRouter(deps) {
     requirePerm("announcements.post"),
     h(async (_req, res) => {
       const rows = await all("SELECT * FROM announcements ORDER BY id DESC LIMIT 100");
-      res.json({ ok: true, announcements: rows.map(withTone) });
+      // Who a broadcast reaches: every account, so "Send to n members?" can say the real number.
+      const members = (await get(`SELECT COUNT(*) AS n FROM users u WHERE ${require("../members/hidden").notHiddenSql("u.username")}`).catch(() => null))?.n ?? null;
+      res.json({ ok: true, announcements: rows.map(withTone), members });
     }),
   );
 

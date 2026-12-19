@@ -55,7 +55,7 @@ test('the bulk summary names who failed and why', () => {
 
 test('the page is chosen under Ink and uses no banned icon import', () => {
   const page = fs.readFileSync(path.join(root, 'client/src/pages/AdminPage.tsx'), 'utf8')
-  assert.match(page, /ink \? <UsersInk/)
+  assert.match(page, /current\?\.id === 'users' && <UsersInk/)
   const src = fs.readFileSync(path.join(root, 'client/src/components/admin/console/ink/UsersInk.tsx'), 'utf8')
   assert.doesNotMatch(src, /from 'lucide-react'/)
   // Bulk actions go through the per-member endpoints, so guards and the audit log apply.

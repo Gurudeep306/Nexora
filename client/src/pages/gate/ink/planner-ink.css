@@ -27,7 +27,20 @@
 :root[data-ui='ink'] .pli-saved[data-state='error'] { color: var(--err); }
 :root[data-ui='ink'] .pli-phone-bar { display: flex; align-items: center; gap: var(--s3); }
 :root[data-ui='ink'] .pli-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s2); }
-@media (max-width: 1439.98px) { :root[data-ui='ink'] .pli-week { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Seven columns only where each day gets room for its tasks; otherwise the week is seven rows, the day on the
+   left and its tasks beside it, so no word breaks in a narrow column (the sweep, 2026-12-19). */
+@media (max-width: 1799.98px) {
+  :root[data-ui='ink'] .pli-week { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  :root[data-ui='ink'] .pli-week > .pli-day { grid-template-columns: 9rem repeat(auto-fill, minmax(14rem, 1fr)); align-items: start; gap: 0 var(--s3); min-block-size: 0; padding: var(--s3); border-radius: 0; box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+  :root[data-ui='ink'] .pli-week > .pli-day[data-today] { border-radius: var(--r-sm); box-shadow: none; }
+  :root[data-ui='ink'] .pli-week > .pli-day > .pli-day-h { grid-column: 1; grid-row: 1 / span 6; }
+  :root[data-ui='ink'] .pli-week > .pli-day > .pli-carried { grid-column: 2 / -1; }
+  :root[data-ui='ink'] .pli-week > .pli-day > :not(.pli-day-h) { margin-block-end: var(--s2); }
+}
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .pli-week > .pli-day { grid-template-columns: minmax(0, 1fr); }
+  :root[data-ui='ink'] .pli-week > .pli-day > .pli-day-h { grid-row: auto; }
+}
 :root[data-ui='ink'] .pli-day { display: grid; align-content: start; gap: var(--s2); min-inline-size: 0; min-block-size: 120px; padding: var(--s2); border: 1px solid transparent; border-radius: var(--r-sm); }
 :root[data-ui='ink'] .pli-day[data-today] { background-color: var(--surface-2); }
 :root[data-ui='ink'] .pli-day-h { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }

@@ -18,6 +18,7 @@ import { Button } from '@/components/sc/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
 import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
 import { Delayed } from '@/components/page/Delayed'
+import { Illustrated } from '@/components/page/Illustrated'
 import { useAuth } from '@/context/AuthContext'
 import { api } from '@/lib/api'
 import { toastUndo } from '@/lib/undo'
@@ -54,6 +55,15 @@ function unsave(item: SavedItem, me: string) {
 }
 
 const keyOf = (x: SavedItem) => `${x.kind}:${x.id}`
+const KIND_PLURAL: Record<Kind, string> = { problem: 'problems', gate: 'GATE questions', lesson: 'lessons', post: 'posts', message: 'messages' }
+/** Where each kind is saved from: the empty page's first steps. */
+const SAVE_FROM: { kind: Kind; name: string; where: string; to: string }[] = [
+  { kind: 'problem', name: 'Problems', where: 'The bookmark on a problem', to: '/problems' },
+  { kind: 'gate', name: 'GATE questions', where: 'The bookmark on a past question', to: '/gate/pyqs' },
+  { kind: 'lesson', name: 'Lessons', where: 'The bookmark in a lesson', to: '/courses' },
+  { kind: 'post', name: 'Posts', where: 'Save on a Community post', to: '/social' },
+  { kind: 'message', name: 'Messages', where: 'Save on a chat message', to: '/social?tab=messages' },
+]
 
 export default function SavedPageInk() {
   const { user } = useAuth()
@@ -207,26 +217,26 @@ export default function SavedPageInk() {
                 replace
                 className="ph-tab"
                 aria-current={tab === t.id ? 'page' : undefined}
-                aria-label={`${t.label}, ${n}`}
               >
-                {t.label}
-                <span className="svi-n tnum" aria-hidden="true">
-                  {n}
-                </span>
+                {t.label}{' '}
+                <span className="svi-n tnum">{n}</span>
               </Link>
             )
           })}
         </nav>
-        <div className="svi-filters">
-          <input className="svi-search" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search saved" aria-label="Search saved" />
+        {/* Nothing to search or sort until something is saved (a query in the address keeps them). */}
+        {(total > 0 || draft) && (
+          <div className="svi-filters">
+            <input className="svi-search" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search saved" aria-label="Search saved" />
           <NativeSelect aria-label="Sort" size="sm" value={sort} onChange={(e) => setParam('sort', e.target.value === 'recent' ? null : e.target.value)}>
             {SORTS.map((s) => (
               <NativeSelectOption key={s.id} value={s.id}>
                 {s.label}
               </NativeSelectOption>
             ))}
-          </NativeSelect>
-        </div>
+            </NativeSelect>
+          </div>
+        )}
       </div>
 
       {data?.failed.map((k) => (
@@ -259,10 +269,30 @@ export default function SavedPageInk() {
           }
         >
           {items.length === 0 ? (
-            <div className="svi-empty">
-              <Icon icon={Bookmark} size={16} />
-              <p>{q ? `Nothing saved matches ‘${q}’.` : 'Nothing saved yet. Use the bookmark on any problem, question or lesson.'}</p>
-            </div>
+            q ? (
+              <div className="svi-empty">
+                <Icon icon={Bookmark} size={16} />
+                <p>{`Nothing saved matches ‘${q}’.`}</p>
+              </div>
+            ) : (
+              <Illustrated
+                scene="saved"
+                title={tab === 'all' ? 'Nothing saved yet' : `No ${KIND_PLURAL[tab as Kind] ?? 'items'} saved yet`}
+                text="Press the bookmark on anything you want to come back to. It all lands here, in one list you can search, sort and set reminders on."
+              >
+                <ul className="svi-kinds" aria-label="What you can save">
+                  {SAVE_FROM.map((k) => (
+                    <li key={k.kind}>
+                      <Link to={k.to} className="svi-kind">
+                        <Icon icon={GLYPH[k.kind]} size={20} />
+                        <span className="svi-kind-name">{k.name}</span>
+                        <span className="svi-kind-where">{k.where}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Illustrated>
+            )
           ) : (
             <>
               <ul ref={listRef} className="svi-list" onKeyDown={onKey} aria-label="Saved">

@@ -8,12 +8,14 @@
     phone      a 44px strip (Back · 3 / 24 · On this page · ⋯) that hides on scroll down,
                and bottom sheets for the lists
 
-  A 2px reading line runs along the top with the stop at its end (role
+  Every table, code block, display equation, picture and still diagram in the
+  column opens large (components/zoom). A 2px reading line runs along the top with the stop at its end (role
   progressbar). The time-left strip sits at the bottom of the column. The
   pages keep their own data and give the frame its parts as slots.
 */
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen } from '@/components/icon/lucide'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen } from '@/components/icon/lucide'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/sc/tooltip'
 import { Button } from '@/components/sc/button'
 import { Sheet, SheetContent, SheetTitle } from '@/components/sc/sheet'
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/sc/drawer'
@@ -22,6 +24,7 @@ import { Icon } from '@/components/icon/Icon'
 import { useViewport } from '@/components/shell/useViewport'
 import { useReaderPanels } from '../panels'
 import { useReadShare, type ReadStore } from './readStore'
+import { ZoomLayer } from '@/components/zoom/ZoomLayer'
 import './reader-ink.css'
 
 /** The 2px reading line at the top, with the stop at its end. */
@@ -31,7 +34,8 @@ function TopLine({ store, label }: { store: ReadStore; label: string }) {
   return (
     <div className="rf-line" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
       <span className="rf-line-ink" style={{ transform: `scaleX(${v})` }} />
-      <span className="rf-line-stop" style={{ insetInlineStart: `${v * 100}%` }} />
+      {/* The stop marks where the line ends; before any reading there is no line, so no lone dot. */}
+      {v > 0.005 && <span className="rf-line-stop" style={{ insetInlineStart: `${v * 100}%` }} />}
     </div>
   )
 }
@@ -74,13 +78,16 @@ export interface ReaderFrameProps {
 export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, timeLeft, place, phoneMenu, focus = false }: ReaderFrameProps) {
   const panels = useReaderPanels()
   const vp = useViewport()
-  const wide = useWideEnough()
+  const frame = useRef<HTMLDivElement>(null)
+  const col = useRef<HTMLElement>(null)
+  const room = useFrameWidth(frame)
   const [sheet, setSheet] = useState<'rail' | 'toc' | null>(null)
   const hidden = useHideOnScrollDown(vp === 'phone')
 
-  // Desktop below 1280 starts with the rail folded unless the person opened it here.
-  const railFolded = vp === 'desktop' && !wide ? true : panels.left || focus
-  const tocFolded = panels.right || focus
+  // The frame's own width decides (the site's sidebar takes room too): without room for the
+  // open rail, the column and "On this page", the rail folds; with less still, so does the outline.
+  const railFolded = room < ROOM_BOTH ? true : panels.left || focus
+  const tocFolded = room < ROOM_TOC ? true : panels.right || focus
   const sheets = vp === 'phone' || vp === 'tablet'
   const closeSheet = () => setSheet(null)
 
@@ -92,7 +99,7 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
   const tocPanel = toc ? <div className="rf-toc-inner">{toc}</div> : null
 
   return (
-    <div className="rf" data-vp={vp} data-focus={focus || undefined}>
+    <div ref={frame} className="rf" data-vp={vp} data-focus={focus || undefined}>
       <TopLine store={read} label="Read so far" />
 
       {vp === 'phone' && (
@@ -113,7 +120,7 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
         </div>
       )}
 
-      <div className="rf-grid" data-rail={sheets ? 'sheet' : railFolded ? 'folded' : 'open'} data-toc={!toc ? 'none' : sheets ? 'sheet' : tocFolded ? 'folded' : 'open'}>
+      <div className="rf-grid" data-width={panels.width} data-rail={sheets ? 'sheet' : railFolded ? 'folded' : 'open'} data-toc={!toc ? 'none' : sheets ? 'sheet' : tocFolded ? 'folded' : 'open'}>
         {vp !== 'phone' && (
           <aside className="rf-rail">
             {sheets || railFolded ? (
@@ -122,7 +129,7 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
                   variant="ghost"
                   size="icon-sm"
                   aria-label="Show the lesson list ["
-                  onClick={() => (sheets || (vp === 'desktop' && !wide) ? setSheet('rail') : panels.toggleLeft())}
+                  onClick={() => (sheets || room < ROOM_BOTH ? setSheet('rail') : panels.toggleLeft())}
                 >
                   <Icon icon={PanelLeftOpen} size={16} />
                 </Button>
@@ -142,16 +149,30 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
         )}
 
         {/* The shell's <main> holds the page; the column is the lesson itself. */}
-        <article className="rf-col" data-focus={focus || undefined}>
+        <article ref={col} className="rf-col" data-focus={focus || undefined}>
+          {!sheets && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button variant="ghost" size="icon-sm" className="rf-focus-btn" aria-pressed={railFolded && tocFolded} aria-label={railFolded && tocFolded ? 'Show both side panels' : 'Focus reading: fold both side panels'} aria-keyshortcuts="Backslash" onClick={panels.toggleFocus} />
+                }
+              >
+                <Icon icon={railFolded && tocFolded ? Minimize2 : Maximize2} size={16} />
+              </TooltipTrigger>
+              <TooltipContent side="left">{railFolded && tocFolded ? 'Show both side panels' : 'Focus reading'} <kbd className="rf-kbd">{'\\'}</kbd></TooltipContent>
+            </Tooltip>
+          )}
           {children}
           {timeLeft && <div className="rf-timeleft">{timeLeft}</div>}
+          {/* Every table, code block, equation, picture and still diagram opens large. */}
+          <ZoomLayer root={col} />
         </article>
 
         {toc && vp !== 'phone' && (
           <aside className="rf-toc" aria-label="On this page">
             {sheets || tocFolded ? (
               <div className="rf-fold">
-                <Button variant="ghost" size="icon-sm" aria-label="Show On this page ]" onClick={() => (sheets ? setSheet('toc') : panels.toggleRight())}>
+                <Button variant="ghost" size="icon-sm" aria-label="Show On this page ]" onClick={() => (sheets || room < ROOM_TOC ? setSheet('toc') : panels.toggleRight())}>
                   <Icon icon={PanelRightOpen} size={16} />
                 </Button>
                 <ReadSpine store={read} />
@@ -194,17 +215,22 @@ export function ReaderFrame({ railLabel, rail, railPlace, toc, children, read, t
   )
 }
 
-/** ≥1280px: room for the open rail beside the column and "On this page". */
-function useWideEnough(): boolean {
-  return useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia('(min-width: 1280px)')
-      m.addEventListener('change', cb)
-      return () => m.removeEventListener('change', cb)
-    },
-    () => window.matchMedia('(min-width: 1280px)').matches,
-    () => true,
-  )
+/** Frame widths (px) that fit the column (680) with the open rail (264), the outline (224), gaps and padding. */
+const ROOM_BOTH = 1260
+const ROOM_TOC = 1000
+
+/** The frame's own inline size, kept current with a ResizeObserver; wide until measured. */
+function useFrameWidth(ref: RefObject<HTMLDivElement | null>): number {
+  const [w, setW] = useState(Number.POSITIVE_INFINITY)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    setW(el.getBoundingClientRect().width)
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [ref])
+  return w
 }
 
 /** The phone strip hides while scrolling down and comes back on scroll up (§E20). */

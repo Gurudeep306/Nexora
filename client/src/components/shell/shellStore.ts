@@ -11,7 +11,7 @@
   that are not one of the eight areas or a pin. Every storage call is in try/catch.
 */
 import { useSyncExternalStore } from 'react'
-import { areaOf } from './nav.ts'
+import { PLACES, STAFF_ITEMS, areaOf } from './nav.ts'
 
 export type SidebarMode = 'expanded' | 'rail' | 'hidden'
 export type RightPanel = 'ask' | 'inbox' | 'chat'
@@ -65,7 +65,8 @@ export const DEFAULT_DEVICE: ShellDevice = {
   sidebarNarrow: 'rail',
   sidebarWidth: SIDEBAR_DEFAULT,
   shortcutsOpen: true,
-  staffOpen: true,
+  // Staff tools start folded (the premium polish: the member's own places come first); the choice is kept per device.
+  staffOpen: false,
   rightPanel: null,
   rightWidth: RIGHT_DEFAULT,
   askMode: 'dock',
@@ -84,7 +85,7 @@ export function sanitizeDevice(raw: unknown): ShellDevice {
     sidebarNarrow: r.sidebarNarrow === 'hidden' ? 'hidden' : 'rail',
     sidebarWidth: clampInt(r.sidebarWidth, SIDEBAR_MIN, SIDEBAR_MAX, SIDEBAR_DEFAULT),
     shortcutsOpen: bool(r.shortcutsOpen, true),
-    staffOpen: bool(r.staffOpen, true),
+    staffOpen: bool(r.staffOpen, false),
     rightPanel: r.rightPanel === 'ask' || r.rightPanel === 'inbox' || r.rightPanel === 'chat' ? r.rightPanel : null,
     rightWidth: clampInt(r.rightWidth, RIGHT_MIN, RIGHT_MAX, RIGHT_DEFAULT),
     askMode: r.askMode === 'float' ? 'float' : 'dock',
@@ -235,6 +236,8 @@ export function recentAddress(pathname: string, rawSearch: string, pins: Pin[]):
   const area = areaOf(pathname, search)
   if (area && (pathname === area.to || pathname === `${area.to}/`) && !search) return null
   if (pins.some((p) => p.to === to)) return null
+  // Pages the frame always links to (Explore in the sidebar, Inbox in the top bar, the staff tools) are never repeated as recents.
+  if (!search && [...PLACES.filter((p) => p.id === 'explore' || p.id === 'inbox'), ...STAFF_ITEMS].some((p) => p.to === pathname)) return null
   return to
 }
 

@@ -178,31 +178,32 @@
 }
 :root[data-ui='ink'] .sb-item:is(:hover, [aria-current='page']) [data-slot='sb-monogram'] { background-color: var(--surface-3); }
 
-/* The here line: the pen line under the current label, ending in the stop (D1, D16). */
-:root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label { overflow: visible; }
-:root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label::after {
-  content: ''; position: absolute; inset-inline: 0 8px; inset-block-end: -3px;
-  block-size: var(--ink-line); border-radius: 1px; background-color: var(--text);
+/* The pen line: the current item is marked by a stroke drawn down the sidebar's left edge in the
+   area's colour, ending in the vermilion stop, the way the mark is written (D1, D16; research note
+   docs/redesign/polish/research/sidebar.md). It is drawn again on every move, top to bottom. */
+:root[data-ui='ink'] .sb-item[aria-current='page'] { position: relative; }
+:root[data-ui='ink'] .sb-item[aria-current='page']::before {
+  content: ''; position: absolute; inset-block: 7px; inset-inline-start: calc(-1 * var(--s2));
+  inline-size: 3px; border-start-end-radius: 2px; border-end-end-radius: 2px;
+  background-color: var(--area-solid, var(--text)); transform-origin: top;
+  animation: sb-pen 240ms var(--ease-enter) backwards;
 }
-:root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label::before {
-  content: ''; position: absolute; inset-inline-end: 0; inset-block-end: calc(-3px - 2.25px);
+:root[data-ui='ink'] .sb-item[aria-current='page']::after {
+  content: ''; position: absolute; inset-block-end: calc(7px - var(--stop-size) - 1.5px); inset-inline-start: calc(-1 * var(--s2) - 0.75px);
   inline-size: var(--stop-size); block-size: var(--stop-size); border-radius: var(--r-full); background-color: var(--stop); /* the stop (D1) */
+  animation: sb-stop 160ms var(--ease-enter) 200ms backwards;
 }
-/* In the rail the here line sits under the icon, 16px wide. */
-:root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page'] { position: relative; }
-:root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page']::after {
-  content: ''; position: absolute; inset-block-end: 4px; inset-inline-start: calc(50% - 10px);
-  inline-size: 12px; block-size: var(--ink-line); border-radius: 1px; background-color: var(--text);
+@keyframes sb-pen { from { transform: scaleY(0); } }
+@keyframes sb-stop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .sb-item[aria-current='page']::before,
+  :root[data-ui='ink'] .sb-item[aria-current='page']::after { animation: none; }
 }
-:root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page']::before {
-  content: ''; position: absolute; inset-block-end: calc(4px - 2.25px); inset-inline-start: calc(50% + 4px);
-  inline-size: var(--stop-size); block-size: var(--stop-size); border-radius: var(--r-full); background-color: var(--stop); /* the stop (D1) */
-}
+:root[data-ui='ink']:is([data-reduce-motion='on'], [data-shell-instant]) .sb-item[aria-current='page']::before,
+:root[data-ui='ink']:is([data-reduce-motion='on'], [data-shell-instant]) .sb-item[aria-current='page']::after { animation: none; }
 @media (forced-colors: active) {
-  :root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label::after,
-  :root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page']::after { background-color: CanvasText; }
-  :root[data-ui='ink'] .sb-item[aria-current='page'] .sb-label::before,
-  :root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[aria-current='page']::before { background-color: Highlight; }
+  :root[data-ui='ink'] .sb-item[aria-current='page']::before { background-color: CanvasText; }
+  :root[data-ui='ink'] .sb-item[aria-current='page']::after { background-color: Highlight; }
 }
 
 /* Hover on a pin shows Unpin where the count would be. */
@@ -285,6 +286,8 @@
   font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer;
 }
 :root[data-ui='ink'] .tb-ask:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] a.tb-ask { padding-inline: var(--s2); text-decoration: none; }
+:root[data-ui='ink'] a.tb-ask:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
 
 /* ── Page header (§19) ──────────────────────────────────────────────────── */
 
@@ -344,6 +347,13 @@
   :root[data-ui='ink'] .ph { margin-block: var(--s4) var(--s5); }
   :root[data-ui='ink'] .ph-title { font-size: 1.75rem; line-height: 36px; }
   :root[data-ui='ink'] .ph-compact-anchor { display: none; }
+  /* "⋯" stays beside the title; any other action takes the line below, at its own width. */
+  /* The title and ⋯ share the first line; the page's buttons sit together on the next. */
+  :root[data-ui='ink'] .ph-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s3) var(--s2); }
+  :root[data-ui='ink'] .ph-actions { display: contents; }
+  :root[data-ui='ink'] .ph-titles { order: 0; flex: 1 1 calc(100% - var(--touch) - var(--s2)); min-inline-size: 0; }
+  :root[data-ui='ink'] .ph-more { order: 1; flex: none; padding-block-start: 2px; }
+  :root[data-ui='ink'] .ph-actions > :not(.ph-more) { order: 2; flex: none; max-inline-size: 100%; }
 }
 @media print { :root[data-ui='ink'] .ph-compact-anchor, :root[data-ui='ink'] .ph-actions { display: none !important; } }
 
@@ -418,8 +428,8 @@
 /* ── Phone: top bar, tab bar, You sheet (§4, §5) ───────────────────────── */
 
 :root[data-ui='ink'] .tb-phone { padding-block-start: env(safe-area-inset-top); block-size: calc(var(--topbar) + env(safe-area-inset-top)); padding-inline: var(--s2) var(--s1); gap: var(--s1); }
-:root[data-ui='ink'] .tb-back { display: inline-flex; align-items: center; gap: 2px; flex: none; max-inline-size: 40%; min-block-size: var(--touch); padding-inline: var(--s1) var(--s2); border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
-:root[data-ui='ink'] .tb-back-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .tb-back { display: inline-flex; align-items: center; gap: 2px; flex: none; min-inline-size: var(--touch); max-inline-size: 40%; min-block-size: var(--touch); padding-inline: var(--s1) var(--s2); border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
+:root[data-ui='ink'] .tb-back-label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :root[data-ui='ink'] .tb-phone-title { flex: 1 1 auto; min-inline-size: 0; padding-inline-start: var(--s2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); }
 :root[data-ui='ink'] .tb-back + .tb-phone-title { padding-inline-start: 0; }
 :root[data-ui='ink'] .tb-touch { inline-size: var(--touch); block-size: var(--touch); }

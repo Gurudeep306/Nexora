@@ -104,6 +104,12 @@ export function placeName(path: string): string {
   return m.label && m.label !== 'NexoraGuru' ? m.label : 'the previous page'
 }
 
+/** "Back to the DSA course" → "DSA course": the bar has room for a name, not a sentence. */
+export function shortPlace(label: string) {
+  const s = label.replace(/^Back to /, '').replace(/^the /, '')
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
 /** Keep the trail in step with the router. Mount once, in the app shell. */
 export function useTrailRecorder() {
   const { pathname } = useLocation()

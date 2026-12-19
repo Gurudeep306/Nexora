@@ -84,6 +84,11 @@ test("GET /api/courses/tree serves the file with a cache tag", async () => {
     assert.equal(r.status, 200);
     const body = await r.json();
     assert.equal(body.subjects.length, tree.subjects.length);
+    // A subject with nothing written is served as coming soon, with no chapters (owner, 2026-12-18).
+    for (const s of body.subjects) {
+      if (s.id === "dsa" || s.written > 0) assert.ok(s.chapters.length > 0, `${s.id} keeps its chapters`);
+      else assert.deepEqual([s.soon, s.chapters.length, s.lessons], [true, 0, 0], `${s.id} is coming soon`);
+    }
     const again = await fetch(`http://127.0.0.1:${port}/api/courses/tree`, { headers: { "If-None-Match": r.headers.get("etag") } });
     assert.equal(again.status, 304);
   } finally {

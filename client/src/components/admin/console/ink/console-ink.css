@@ -89,26 +89,50 @@
 :root[data-ui='ink'] .aci-group:first-child .aci-group-label { margin-block-start: var(--s1); }
 
 :root[data-ui='ink'] .aci-item {
-  position: relative; display: flex; align-items: center; gap: var(--s2);
-  block-size: 32px; padding-inline: var(--s2); border-radius: var(--r-sm);
+  position: relative; display: flex; align-items: center; gap: 10px;
+  block-size: 36px; padding-inline: 6px var(--s2); border-radius: var(--r-sm);
   color: var(--text-2); text-decoration: none; font: var(--w-ui) var(--t-sm) / 1 var(--font-ui);
+  transition: background-color var(--d-hover) var(--ease-hover);
 }
 :root[data-ui='ink'] .aci-item:hover { background-color: var(--hover); color: var(--text); }
-:root[data-ui='ink'] .aci-item[aria-current='page'] { background-color: var(--surface-2); color: var(--text); }
-/* The ink line on the left, ending in the stop (01 §3). */
+/* Each section's glyph on a tile in its group's colour; the open one is tinted and its tile raised. */
+:root[data-ui='ink'] .aci-tile {
+  display: inline-grid; place-items: center; flex: none; inline-size: 24px; block-size: 24px; border-radius: 7px;
+  background-color: var(--area-tint); color: var(--area-text);
+}
+:root[data-ui='ink'] .aci-tile .aci-item-icon { color: inherit; }
+:root[data-ui='ink'] .aci-item[aria-current='page'] { background-color: var(--area-tint); color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .aci-item[aria-current='page'] .aci-tile { background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'][data-mode='light'] .aci-item[aria-current='page'] .aci-tile { background-color: #fff; }
+/* The pen line at the edge in the group's colour, ending in the stop (01 §3; drawn once per move). */
 :root[data-ui='ink'] .aci-item[aria-current='page']::before {
-  content: ''; position: absolute; inset-inline-start: 0; inset-block: 7px;
-  inline-size: var(--ink-line); border-radius: var(--r-full); background-color: var(--text);
+  content: ''; position: absolute; inset-inline-start: calc(-1 * var(--s3)); inset-block: 7px;
+  inline-size: 3px; border-start-end-radius: 2px; border-end-end-radius: 2px; background-color: var(--area-solid);
+  transform-origin: top; animation: aci-pen 240ms var(--ease-enter) backwards;
 }
 :root[data-ui='ink'] .aci-item[aria-current='page']::after {
-  content: ''; position: absolute; inset-inline-start: calc(var(--ink-line) / 2 - var(--stop-size) / 2); inset-block-end: 4px;
+  content: ''; position: absolute; inset-inline-start: calc(-1 * var(--s3) - 0.75px); inset-block-end: calc(7px - var(--stop-size) - 1.5px);
   inline-size: var(--stop-size); block-size: var(--stop-size); border-radius: var(--r-full); background-color: var(--stop);
+  animation: aci-stop 160ms var(--ease-enter) 200ms backwards;
 }
-:root[data-ui='ink'] .aci-item-icon { color: var(--text-2); }
-:root[data-ui='ink'] .aci-item[aria-current='page'] .aci-item-icon { color: var(--text); }
+@keyframes aci-pen { from { transform: scaleY(0); } }
+@keyframes aci-stop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .aci-item[aria-current='page']::before,
+  :root[data-ui='ink'] .aci-item[aria-current='page']::after { animation: none; }
+}
+:root[data-ui='ink'][data-reduce-motion='on'] .aci-item[aria-current='page']::before,
+:root[data-ui='ink'][data-reduce-motion='on'] .aci-item[aria-current='page']::after { animation: none; }
+@media (forced-colors: active) {
+  :root[data-ui='ink'] .aci-item[aria-current='page']::before { background-color: CanvasText; }
+  :root[data-ui='ink'] .aci-item[aria-current='page']::after { background-color: Highlight; }
+}
 :root[data-ui='ink'] .aci-item-label { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:root[data-ui='ink'] .aci-count { font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-2); }
-:root[data-ui='ink'] .aci-dot { position: absolute; inset-block-start: 6px; inset-inline-end: 8px; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--stop); }
+:root[data-ui='ink'] .aci-count {
+  min-inline-size: 20px; block-size: 20px; padding-inline: 6px; border-radius: var(--r-full);
+  background-color: var(--area-tint); color: var(--area-text); font: var(--w-label) var(--t-cap) / 20px var(--font-ui); font-variant-numeric: tabular-nums; text-align: center;
+}
+:root[data-ui='ink'] .aci-dot { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--stop); }
 :root[data-ui='ink'] .aci[data-folded]:not([data-peek]) .aci-side .aci-item { justify-content: center; padding: 0; }
 :root[data-ui='ink'] .aci[data-folded]:not([data-peek]) .aci-side .aci-groups { padding-inline: var(--s2); }
 
@@ -235,3 +259,6 @@
 @media (max-width: 639px) {
   :root[data-ui='ink'] .aci-editor-top, :root[data-ui='ink'] .aci-editor-main { padding-inline: var(--s4); }
 }
+/* In the folded rail the list's padding is narrower: the pen line still sits on the edge. */
+:root[data-ui='ink'] .aci[data-folded]:not([data-peek]) .aci-side .aci-item[aria-current='page']::before { inset-inline-start: calc(-1 * var(--s2)); }
+:root[data-ui='ink'] .aci[data-folded]:not([data-peek]) .aci-side .aci-item[aria-current='page']::after { inset-inline-start: calc(-1 * var(--s2) - 0.75px); }

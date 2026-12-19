@@ -1352,6 +1352,8 @@ async function initSocialTables() {
   // What a notification points at when it isn't a post (an "invite to solve"):
   // JSON { link, title }, a path on this site and the problem's name.
   await run("ALTER TABLE social_notifications ADD COLUMN ref TEXT").catch(() => {});
+  // The animated frame around a profile picture (client components/profile/frames.tsx).
+  await run("ALTER TABLE social_profiles ADD COLUMN frame TEXT").catch(() => {});
   // Inbox triage (src/inbox.js): snoozed until a time, cleared (kept 30 days).
   await run("ALTER TABLE social_notifications ADD COLUMN snoozed_until INTEGER").catch(() => {});
   await run("ALTER TABLE social_notifications ADD COLUMN cleared_at INTEGER").catch(() => {});
@@ -1410,6 +1412,17 @@ async function initAdminTables() {
       used_at INTEGER
     )`],
     ["CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(username)"],
+    // Changing the account's email (src/email-change.js): the new address confirms
+    // through a link; only a hash of its token is kept.
+    [`CREATE TABLE IF NOT EXISTS email_changes (
+      token_hash TEXT PRIMARY KEY,
+      username TEXT NOT NULL,
+      email TEXT NOT NULL,
+      created_at INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL,
+      used_at INTEGER
+    )`],
+    ["CREATE INDEX IF NOT EXISTS idx_email_changes_user ON email_changes(username)"],
     // Passkeys (src/routes/passkeys.js): WebAuthn credentials. Only the public key is kept.
     [`CREATE TABLE IF NOT EXISTS passkeys (
       id TEXT PRIMARY KEY,

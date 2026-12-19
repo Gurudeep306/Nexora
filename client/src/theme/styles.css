@@ -838,7 +838,7 @@
 [data-kit='journal'] .nr-figure:has(.viz-player) > :not(.nr-figure-label, .nr-figure-caption) {
   margin-inline: 0;
 }
-[data-kit='journal'] .nr-figure .viz-player:not(.viz-focus) .viz-head :is(.viz-badge, p, .viz-blurb) {
+[data-kit='journal'] .nr-figure .viz-player:not(.viz-focus) .viz-head :is(p, .viz-blurb) {
   display: none;
 }
 /* Full screen moves up into the plate's header line instead of a row of its own. */
@@ -869,11 +869,6 @@
 }
 [data-kit='journal'] .viz-head .text-accent-brand {
   color: var(--color-text-muted);
-}
-[data-kit='journal'] .viz-badge {
-  background: none;
-  color: var(--color-text-secondary);
-  box-shadow: inset 0 0 0 1px var(--color-border);
 }
 [data-kit='journal'] .viz-stage {
   background: var(--color-bg-app);

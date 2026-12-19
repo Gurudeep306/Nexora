@@ -132,6 +132,8 @@ export default function SocialPageInk() {
       {!(phone && chatting) && tab !== 'messages' && (
         <PageHeader title="Community" fact={facts.length ? facts.join(' · ') : undefined} primary={phone ? undefined : primary} large={phone} />
       )}
+      {/* Without the header the page still needs its one main heading. */}
+      {tab === 'messages' && <h1 className="sr-only">Messages</h1>}
       {!(phone && chatting) &&
         (phone ? (
           <>
@@ -144,9 +146,16 @@ export default function SocialPageInk() {
                   ['people', 'People', `/social?tab=${PEOPLE.find((p) => on(p.id))?.id ?? 'friends'}`, 0],
                 ] as const
               ).map(([id, label, to, n]) => (
-                <Link key={id} to={to} className="soi-seg-item" aria-current={segment === id ? 'page' : undefined} aria-label={n ? `${label}, ${count(n)} unread` : undefined}>
+                <Link key={id} to={to} className="soi-seg-item" aria-current={segment === id ? 'page' : undefined}>
                   {label}
-                  {n > 0 && <span className="soi-seg-n tnum" aria-hidden="true">{count(n)}</span>}
+                  {/* The count is read with its word (the name holds the visible text: axe label-content-name-mismatch). */}
+                  {n > 0 && (
+                    <>
+                      {' '}
+                      <span className="soi-seg-n tnum">{count(n)}</span>
+                      <span className="sr-only"> unread</span>
+                    </>
+                  )}
                 </Link>
               ))}
             </nav>
@@ -165,12 +174,14 @@ export default function SocialPageInk() {
             {visible.map((s) => {
               const n = badge[s.id] ?? 0
               return (
-                <Link key={s.id} to={sectionHref(s.id)} className="ph-tab" aria-current={tab === s.id ? 'page' : undefined} aria-label={n ? `${s.label}, ${count(n)} unread` : undefined}>
+                <Link key={s.id} to={sectionHref(s.id)} className="ph-tab" aria-current={tab === s.id ? 'page' : undefined}>
                   {s.label}
                   {n > 0 && (
-                    <span className="soi-n tnum" aria-hidden="true">
-                      {count(n)}
-                    </span>
+                    <>
+                      {' '}
+                      <span className="soi-n tnum">{count(n)}</span>
+                      <span className="sr-only"> unread</span>
+                    </>
                   )}
                 </Link>
               )

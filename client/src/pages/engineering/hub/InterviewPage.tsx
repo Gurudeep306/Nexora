@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CircleCheck, MessagesSquare } from 'lucide-react'
 import { BackButton } from '@/components/ui'
+import { useInk } from '@/lib/ink'
 import type { Lesson } from '@/engineering/lesson/rules'
 import { engineeringHref } from '../href'
 import { course } from '../player/courseContent'
@@ -25,6 +26,8 @@ interface Drill {
 }
 
 export default function InterviewPage() {
+  // Under Nexora Ink the breadcrumb and the phone top bar go back; no in-page Back.
+  const ink = useInk()
   const { t, stations, progress, loading } = useCourse()
   const [drills, setDrills] = useState<Drill[] | null>(null)
   useEffect(() => {
@@ -56,9 +59,11 @@ export default function InterviewPage() {
   const again = drills?.filter((d) => d.done) ?? []
   return (
     <div className="ep mx-auto w-full max-w-4xl px-4 pt-6">
-      <div>
-        <BackButton />
-      </div>
+      {!ink && (
+        <div>
+          <BackButton />
+        </div>
+      )}
       <header className="grid gap-2">
         <p className="ep-kicker">{t('eng.ui.home.title')}</p>
         <h1 className="ep-title">{t('eng.ui.hub.interview')}</h1>

@@ -1,0 +1,13 @@
+YOUR EMAIL WAS CHANGED
+
+Hi {{username}}, the email on your NexoraGuru account is now {{masked}}. Password reset links go there from now on.
+
+If you didn’t do this, reset your password at once: on the sign-in page choose “Forgot password”, then tell us by replying to this email.
+
+Go to sign-in {{base}}/auth
+
+----------------------------------------
+
+You got this because this was the email on @{{username}}. It gets no more email from NexoraGuru.
+
+NexoraGuru · Made in India

@@ -11,6 +11,7 @@
   Engineering lessons) hide the sidebar but let it peek; the exam console
   hides every part of the shell (D43).
 */
+import { pageKey } from '@/lib/pageKey'
 import { addTransitionType, lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { PrintFooter } from './PrintFooter'
@@ -41,7 +42,8 @@ import { UpdateBanner } from './feedback/UpdateBanner'
 import { getActiveCall } from '@/live/activeCall'
 import { TabBar } from './TabBar'
 import { YouSheet } from './YouSheet'
-import { focusMode, isReaderPath } from './nav'
+import { edgePeek, focusMode, isReaderPath } from './nav'
+import { areaHue } from '@/components/ink/areas'
 import { getShell, setDevice, useShell } from './shellStore'
 import { useFinePointer, useViewport } from './useViewport'
 import { useKeys } from './keys/useKeys'
@@ -132,6 +134,8 @@ export function InkShell() {
   const columnMode: 'expanded' | 'rail' | 'hidden' =
     phone || focus !== 'none' ? 'hidden' : tablet ? (chosen === 'hidden' ? 'hidden' : 'rail') : chosen
   const canPeek = !phone && focus !== 'exam' && fine && columnMode === 'hidden'
+  // The hover strip at the left edge; reading pages keep that edge for their own lesson list.
+  const edgeStrip = canPeek && edgePeek(pathname)
 
   const toggle = useCallback(
     (fromKeys = false) => {
@@ -186,7 +190,9 @@ export function InkShell() {
     {
       sidebar: () => toggle(true),
       'sidebar-bracket': () => {
-        if (!isReaderPath(pathname)) toggle(true)
+        // On a reading page [ belongs to the reader (it folds the lesson list).
+        if (isReaderPath(pathname)) return false
+        toggle(true)
       },
       sheet: () => openShortcuts(),
       // ⌘D mutes or unmutes the call you are in, from any page (02 §12).
@@ -286,10 +292,14 @@ export function InkShell() {
   const panelCol = device.rightPanel && panelMode === 'dock' && focus !== 'exam' ? `var(--rp-live, ${device.rightWidth}px)` : '0px'
   const spacer = columnMode === 'expanded' ? `${device.sidebarWidth}px` : columnMode === 'rail' ? '56px' : '0px'
 
+  // No page-change animation into or on a reading page: the browser would lay out the whole lesson
+  // (hundreds of formulas and figures) inside the animation, freezing the old page for seconds and,
+  // on slow phones, aborting with "DOM update timed out" (crawl, 2026-12-19).
+  const fade = isReaderPath(pathname) ? 'none' : 'ink-page'
   const page = (
-    <ViewTransition default="none" enter="ink-page" exit="ink-page" update="ink-page">
-      <div key={pathname} className="ink-page-root">
-        <PageErrorBoundary key={pathname}>
+    <ViewTransition default="none" enter={fade} exit={fade} update={fade}>
+      <div key={pageKey(pathname)} className="ink-page-root">
+        <PageErrorBoundary key={pageKey(pathname)}>
           {sectionOff ? <SectionOff flag={sectionOff} /> : partOff ? <PartOff part={partOff} /> : <Outlet />}
         </PageErrorBoundary>
       </div>
@@ -314,7 +324,7 @@ export function InkShell() {
       )}
       <ShortcutSheet />
 
-      <div className="ink-shell" data-focus={focus} style={{ ['--sb-w' as string]: spacer, ['--rp-col' as string]: panelCol }}>
+      <div className="ink-shell" data-focus={focus} data-area={areaHue(pathname)} style={{ ['--sb-w' as string]: spacer, ['--rp-col' as string]: panelCol }}>
         {focus !== 'exam' && !phone && columnMode !== 'hidden' && (
           <Sidebar mode={columnMode === 'rail' ? 'rail' : 'expanded'} onToggle={() => toggle(false)} />
         )}
@@ -332,7 +342,7 @@ export function InkShell() {
             />
           </>
         )}
-        {canPeek && !peek && <div className="sb-peek-strip" aria-hidden="true" onPointerEnter={startPeek} onPointerLeave={holdPeek} />}
+        {edgeStrip && !peek && <div className="sb-peek-strip" aria-hidden="true" onPointerEnter={startPeek} onPointerLeave={holdPeek} />}
 
         <div className="ink-column">
           <SiteBanners />

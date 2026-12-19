@@ -48,3 +48,10 @@
 /* Until the kit's sheet sits above its own backdrop (LANES §4 ask to C1): lift this sheet and drop the backdrop's blur. */
 :root[data-ui='ink'] [data-slot='sheet-content'].tbi { z-index: calc(var(--z-dialog) + 1); }
 :root[data-ui='ink'] [data-slot='sheet-overlay']:has(+ .tbi) { backdrop-filter: none; -webkit-backdrop-filter: none; } /* ink-allow blur: turns the backdrop's blur off */
+/* Past papers: one card per year, a button per set (the sweep, 2026-12-19). */
+:root[data-ui='ink'] .tsi-years { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s3); margin: var(--s3) 0 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .tsi-ycard { display: grid; align-content: start; gap: var(--s1); padding: var(--s4); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .tsi-ycard-year { margin: 0; color: var(--text); font: var(--w-title) var(--t-h3, 1.5rem) / 1.1 var(--font-read); }
+:root[data-ui='ink'] .tsi-ycard-line, :root[data-ui='ink'] .tsi-ycard-best { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tsi-ycard-best { color: var(--ok); }
+:root[data-ui='ink'] .tsi-ycard-acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin-block-start: var(--s3); }

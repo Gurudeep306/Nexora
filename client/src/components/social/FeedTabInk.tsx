@@ -99,6 +99,8 @@ function PeopleToFollow() {
 
 export function FeedTabInk({ me }: { me: string }) {
   const [params, setParams] = useSearchParams()
+  // ?compose=<text>: a topic's "New post" starts the composer with its tag (05 §3.4).
+  const compose = (params.get('compose') ?? '').slice(0, 200) || undefined
   const navigate = useNavigate()
   const viewport = useViewport()
   const wide = viewport === 'wide' || viewport === 'desktop'
@@ -205,6 +207,8 @@ export function FeedTabInk({ me }: { me: string }) {
           <div className="fdi-composer">
             <Composer
               compact
+              initial={compose}
+              autoFocus={!!compose}
               placeholder="Share what you learned…"
               onPosted={(p) => {
                 if (view === 'following') list.prepend(p)
@@ -221,7 +225,7 @@ export function FeedTabInk({ me }: { me: string }) {
             </button>
           </div>
         )}
-        <div ref={feedRef} role="feed" aria-busy={list.loading} aria-label={VIEWS.find((v) => v.id === view)?.label}>
+        <div ref={feedRef} role={list.items.length ? 'feed' : undefined} aria-busy={list.items.length ? list.loading : undefined} aria-label={list.items.length ? VIEWS.find((v) => v.id === view)?.label : undefined}>
           <PostList list={list} empty={empty} explore={view === 'explore'} />
         </div>
       </div>
