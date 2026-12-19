@@ -40,6 +40,8 @@ export interface Tray extends Rect {
   id: string
   /** Open side of the tray, if any (a stack is open at the top). */
   open?: 'top'
+  /** A named group (a scope's frame): the Ink grammar keeps its outline and drops every other tray (03 §G6 item 7). */
+  named?: boolean
 }
 
 /** Small mono text placed by a structure (table and grid headers, time ticks). */
@@ -1362,7 +1364,7 @@ const scope: Builder = (s, f, m, width) => {
     widest = Math.max(widest, x - gap + pad)
   }
   const h = 2 * pad + (row + 1) * rowH - 4
-  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w: widest, h }], w: widest, h }
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w: widest, h, named: true }], w: widest, h }
 }
 
 /** Text between structures: an operator between matrices. */

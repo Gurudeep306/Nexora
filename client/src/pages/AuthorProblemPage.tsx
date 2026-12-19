@@ -14,6 +14,7 @@ import { CHEATSHEETS } from '@/lib/cheatsheets'
 import { useApi } from '@/hooks/useApi'
 import { api, ApiError } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import { useInk } from '@/lib/ink'
 
 const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) => ({ default: m.CodeEditor })))
 
@@ -81,6 +82,8 @@ const size = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).t
 export default function AuthorProblemPage() {
   const { id = '' } = useParams()
   const toast = useToast()
+  // Under Ink the breadcrumb and the phone top bar go back (docs/redesign/02-shell.md).
+  const ink = useInk()
   const [params, setParams] = useSearchParams()
   const tab = (TABS.some((t) => t.id === params.get('tab')) ? params.get('tab') : 'statement') as TabId
   const setTab = (t: string) => setParams((p) => (p.set('tab', t), p), { replace: true })
@@ -216,7 +219,7 @@ export default function AuthorProblemPage() {
   const checked = !!meta.verify?.ok && meta.verify.current
   return (
     <div className="author pb-16">
-      <BackButton />
+      {!ink && <BackButton />}
       <header className="author-head">
         <div className="min-w-0">
           <h1 className="ed-title author-title">{draft.title || 'Untitled problem'}</h1>

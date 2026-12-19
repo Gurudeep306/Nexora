@@ -6,12 +6,19 @@ import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import { LabelHost } from './portal'
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Minus, Pause, Play, Plus, RotateCcw, Video } from 'lucide-react'
-import { Button } from '@/components/ui'
+import { Button as OldButton } from '@/components/ui'
+import { Button as KitButton } from '@/components/sc/button'
+import { useInk } from '@/lib/ink'
 import { cn } from '@/lib/utils'
 import { hasWebGL, usePalette3D, useReducedMotion, type Palette3D } from './theme3d'
 import { Studio } from './studio'
 import type { V3 } from './coords'
 import './scene3d.css'
+
+/** The kit's button under Nexora Ink, the old one otherwise (the same variants and sizes: ghost, outline, sm, icon-sm). */
+function Button(props: { variant: 'ghost' | 'outline'; size: 'sm' | 'icon-sm'; onClick: () => void; disabled?: boolean; 'aria-label'?: string; 'aria-pressed'?: boolean; children: React.ReactNode }) {
+  return useInk() ? <KitButton {...props} /> : <OldButton {...props} />
+}
 
 /*
  * The frame for every 3D scene in the AI courses, built on what the best

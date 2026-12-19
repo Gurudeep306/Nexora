@@ -1,0 +1,57 @@
+/* GATE Lessons under Nexora Ink (04 §3.12). */
+:root[data-ui='ink'] .lsi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding-block-end: var(--s9); }
+:root[data-ui='ink'] .lsi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lsi-h { margin: var(--s5) 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lsi-table { inline-size: 100%; border-collapse: collapse; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lsi-table :is(th, td) { padding: var(--s2); text-align: start; box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .lsi-table thead th { color: var(--text-2); font-weight: var(--w-ui); white-space: nowrap; }
+:root[data-ui='ink'] .lsi-table tbody th { font-weight: var(--w-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .lsi-subject > * { block-size: 52px; }
+:root[data-ui='ink'] .lsi-chapter > * { block-size: 40px; color: var(--text-2); }
+:root[data-ui='ink'] .lsi-chapter > th { padding-inline-start: calc(var(--s2) + 1.5em); }
+:root[data-ui='ink'] .lsi-ch-n { display: inline-block; min-inline-size: 1.5em; color: var(--text-3); }
+:root[data-ui='ink'] .lsi-num { text-align: end !important; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .lsi-toggle { display: inline-flex; gap: var(--s2); align-items: baseline; padding: 0; border: 0; background: none; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-align: start; cursor: pointer; }
+:root[data-ui='ink'] .lsi-toggle > span { inline-size: 1em; color: var(--text-2); }
+:root[data-ui='ink'] .lsi-done { inline-size: 9rem; white-space: nowrap; }
+:root[data-ui='ink'] .lsi-done > .tnum { display: inline-block; min-inline-size: 4.5em; }
+:root[data-ui='ink'] .lsi-line { display: inline-block; vertical-align: middle; inline-size: 3.5rem; block-size: 2px; margin-inline-start: var(--s2); background-color: var(--hair); }
+:root[data-ui='ink'] .lsi-line > span { display: block; block-size: 100%; background-color: var(--text); }
+:root[data-ui='ink'] .lsi-next { max-inline-size: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .lsi-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; }
+:root[data-ui='ink'] .lsi-link:hover { text-decoration-color: currentColor; }
+:root[data-ui='ink'] :is(.lsi-link, .lsi-toggle):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .lsi-wide { display: none; }
+  :root[data-ui='ink'] .lsi-done { inline-size: auto; text-align: end !important; }
+  :root[data-ui='ink'] .lsi-line { display: none; }
+  :root[data-ui='ink'] .lsi-next-sub { display: block; margin-block-start: 2px; padding-inline-start: 1.5em; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+}
+@media (min-width: 768px) { :root[data-ui='ink'] .lsi-next-sub { display: none; } }
+:root[data-ui='ink'] .lsi-soon { justify-self: start; display: inline-block; padding: 1px 10px; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+
+/* One row per subject (the sweep, 2026-12-19), the same shape as the Courses shelf. */
+:root[data-ui='ink'] .lsr-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; max-inline-size: 960px; }
+:root[data-ui='ink'] .lsr {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: var(--s4);
+  min-block-size: 84px; padding: var(--s3) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink'] .lsr-text { display: grid; gap: 4px; min-inline-size: 0; }
+:root[data-ui='ink'] .lsr-name { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .lsr-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .lsr-progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lsr-bar { display: block; overflow: hidden; inline-size: 96px; block-size: 6px; border-radius: var(--r-full); background-color: var(--surface-2); }
+:root[data-ui='ink'] .lsr-bar > span { display: block; block-size: 100%; min-inline-size: 2px; border-radius: inherit; background-color: var(--hue-amber-9); }
+:root[data-ui='ink'] .lsr-next { overflow: hidden; color: var(--text-2); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .lsr-next:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .lsr-pyq { display: grid; justify-items: end; color: var(--text); font: var(--w-title) var(--t-ui) / 1.1 var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .lsr-pyq span { color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .lsr-pyq:hover span { color: var(--link); }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .lsr { grid-template-columns: 36px minmax(0, 1fr); padding: var(--s3) var(--s4); }
+  :root[data-ui='ink'] .lsr-art { inline-size: 36px; block-size: 36px; }
+  :root[data-ui='ink'] .lsr-pyq { grid-column: 2; justify-items: start; }
+}
+/* The text column never grows past its row (a long next lesson is cut with an ellipsis instead). */
+:root[data-ui='ink'] .lsr-text { grid-template-columns: minmax(0, 1fr); }
+:root[data-ui='ink'] .lsr-next { min-inline-size: 0; max-inline-size: 100%; }

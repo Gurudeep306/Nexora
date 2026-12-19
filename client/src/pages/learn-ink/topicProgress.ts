@@ -1,0 +1,55 @@
+/*
+  Topic progress for the course lists under Ink (03-learn §I1, §J): pages read
+  per topic from the learn progress items ("page:<topic>/<page>"), a topic's
+  state, the course's reading line and its next topic. Pure: no React and no
+  "@/" imports (tests/ink-course-lists.test.js loads it directly).
+*/
+export type TopicStateName = 'none' | 'part' | 'done'
+
+/** Pages read in a topic, from the done progress keys. */
+export function pagesRead(doneKeys: Iterable<string>, topic: string): number {
+  const prefix = `page:${topic}/`
+  let n = 0
+  for (const k of doneKeys) if (k.startsWith(prefix)) n++
+  return n
+}
+
+export function topicState(read: number, pages: number | undefined): TopicStateName {
+  if (!pages || read <= 0) return 'none'
+  return read >= pages ? 'done' : 'part'
+}
+
+export interface ListTopic {
+  id: string
+  title: string
+  /** Pages when written; undefined while being written. */
+  pages?: number
+  /** False when the topic isn't taught in the chosen language. */
+  applies?: boolean
+}
+
+/** Done, total (written, applying topics) and the first one not finished. */
+export function courseLine(topics: readonly ListTopic[], read: (id: string) => number): { done: number; total: number; next?: ListTopic } {
+  const open = topics.filter((t) => t.pages && t.applies !== false)
+  let done = 0
+  let next: ListTopic | undefined
+  for (const t of open) {
+    if (topicState(read(t.id), t.pages) === 'done') done++
+    else if (!next) next = t
+  }
+  return { done, total: open.length, next }
+}
+
+/** "Needs" shows only the prerequisites not yet finished (§J). */
+export function openNeeds(needs: readonly string[], finished: (id: string) => boolean): string[] {
+  return needs.filter((id) => !finished(id))
+}
+
+/** "01", "12": the course's topic numbers. */
+export const two = (n: number) => String(n).padStart(2, '0')
+
+/** Words in a query all appear in the text (case-blind). */
+export function matchesAll(text: string, q: string): boolean {
+  const hay = text.toLowerCase()
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w))
+}

@@ -1,0 +1,66 @@
+/*
+  Admin → Site map under Nexora Ink (06 §F10). Prefix smi-: a treegrid
+  with hairline rows, paths in the code face, "Everyone" as muted words and
+  the control on hover or focus (always on touch screens), area headings.
+*/
+:root[data-ui='ink'] .smi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding-block-end: var(--s8); min-inline-size: 0; }
+:root[data-ui='ink'] .smi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-failed { display: grid; justify-items: start; gap: var(--s3); }
+:root[data-ui='ink'] .smi-failed p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-key > summary { display: inline-flex; min-block-size: 32px; align-items: center; color: var(--text); cursor: pointer; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-key > summary:focus-visible { outline: var(--focus-w, 2px) solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .smi-key dl { display: grid; gap: var(--s1); margin: var(--s2) 0; }
+:root[data-ui='ink'] .smi-key dl div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-key dt { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .smi-key dd { margin: 0; color: var(--text-2); }
+:root[data-ui='ink'] .smi-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+:root[data-ui='ink'] .smi-search { flex: 1 1 240px; min-inline-size: 0; max-inline-size: 380px; }
+:root[data-ui='ink'] .smi-bar-end { display: inline-flex; gap: var(--s1); margin-inline-start: auto; }
+
+/* The treegrid */
+:root[data-ui='ink'] .smi-table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-table thead th { block-size: 36px; padding: 0 var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); text-align: start; font-weight: var(--w-label); }
+:root[data-ui='ink'] .smi-table td { padding: var(--s2) var(--s3); border-block-end: 1px solid var(--hair); vertical-align: middle; }
+:root[data-ui='ink'] .smi-c-who { inline-size: 380px; }
+:root[data-ui='ink'] .smi-c-more { inline-size: 52px; text-align: end; }
+:root[data-ui='ink'] .smi-area td { padding-block: var(--s5) var(--s1); border-block-end: 0; color: var(--text-3); font: var(--w-label) var(--t-cap) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-row:focus-visible { outline: var(--focus-w, 2px) solid var(--text); outline-offset: calc(var(--focus-w, 2px) * -1); }
+:root[data-ui='ink'] .smi-row:hover { background-color: var(--surface-2); }
+:root[data-ui='ink'] .smi-name { display: flex; align-items: flex-start; gap: var(--s1); min-inline-size: 0; }
+:root[data-ui='ink'] .smi-twist { display: inline-grid; flex: none; place-items: center; inline-size: 24px; block-size: 24px; padding: 0; border: 0; border-radius: var(--r-xs); background: none; color: var(--text-2); cursor: pointer; }
+:root[data-ui='ink'] .smi-twist:hover { color: var(--text); }
+:root[data-ui='ink'] .smi-name-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .smi-label { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .smi-path { overflow: hidden; color: var(--text-2); text-overflow: ellipsis; white-space: nowrap; font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-code); }
+:root[data-ui='ink'] .smi-note { max-inline-size: 64ch; margin-block-start: 2px; color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-ui); }
+
+/* Who sees it: muted words for Everyone; the control on hover, focus, or when it isn't Everyone */
+:root[data-ui='ink'] .smi-c-who { color: var(--text-3); }
+:root[data-ui='ink'] .smi-row[data-open] .smi-c-who { color: var(--text); }
+:root[data-ui='ink'] .smi-control { display: none; }
+:root[data-ui='ink'] .smi-row:is(:hover, :focus-within, [data-open]) .smi-control { display: grid; justify-items: start; gap: var(--s1); }
+:root[data-ui='ink'] .smi-row:is(:hover, :focus-within, [data-open]) .smi-state { display: none; }
+@media (hover: none) {
+  :root[data-ui='ink'] .smi-control { display: grid; justify-items: start; gap: var(--s1); }
+  :root[data-ui='ink'] .smi-state { display: none; }
+}
+:root[data-ui='ink'] .smi-reason { display: none; color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-row:is(:hover, :focus-within) .smi-reason { display: block; }
+:root[data-ui='ink'] .smi-saved { display: block; color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-error { display: block; color: var(--err); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .smi-link { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; text-decoration: underline; font: inherit; }
+
+@media (max-width: 1023.98px) {
+  :root[data-ui='ink'] .smi-c-who { inline-size: 300px; }
+}
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .smi-table, :root[data-ui='ink'] .smi-table tbody { display: block; }
+  :root[data-ui='ink'] .smi-table thead { display: none; }
+  :root[data-ui='ink'] .smi-row { display: grid; grid-template-columns: minmax(0, 1fr) 52px; border-block-end: 1px solid var(--hair); }
+  :root[data-ui='ink'] .smi-row td { display: block; border: 0; }
+  :root[data-ui='ink'] .smi-row td:first-child { grid-column: 1; }
+  :root[data-ui='ink'] .smi-row .smi-c-who { grid-column: 1 / -1; grid-row: 2; inline-size: auto; padding-block-start: 0; padding-inline-start: calc(var(--s3) + 24px); }
+  :root[data-ui='ink'] .smi-row .smi-c-more { grid-column: 2; grid-row: 1; inline-size: auto; }
+  :root[data-ui='ink'] .smi-area { display: block; }
+  :root[data-ui='ink'] .smi-area td { display: block; }
+}

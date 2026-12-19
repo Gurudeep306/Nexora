@@ -1,0 +1,104 @@
+/*
+  Nexora Ink 3.12 (docs/redesign/02-shell.md §15): device error reports.
+  Anonymous (they pass private mode), small, rate limited, one row per
+  reference per day, and nothing personal: no username, no query string,
+  only the browser family.
+*/
+const { freePort } = require('./helpers/free-port');
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { DatabaseSync } = require('node:sqlite');
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nexora-client-errors-'));
+const DB = path.join(tmp, 'test.db');
+let base;
+let proc;
+let log = '';
+
+async function waitFor(url) {
+  for (let i = 0; i < 200; i++) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return;
+    } catch {
+      /* not up yet */
+    }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  throw new Error(`server did not start:\n${log}`);
+}
+
+test.before(async () => {
+  const port = await freePort();
+  base = `http://127.0.0.1:${port}`;
+  proc = spawn(process.execPath, ['src/server.js'], {
+    cwd: path.join(__dirname, '..'),
+    env: { ...process.env, PORT: String(port), NODE_ENV: 'test', DB_PATH: DB, OWNER_USERNAME: 'owner1', DISABLE_PUPPETEER: '1', DISABLE_SCRAPER: '1' },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  proc.stdout.on('data', (d) => { log += d; });
+  proc.stderr.on('data', (d) => { log += d; });
+  await waitFor(`${base}/api/health`);
+});
+test.after(async () => {
+  if (proc) {
+    const done = new Promise((r) => proc.once('exit', r));
+    proc.kill('SIGKILL');
+    await done;
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+const send = (body, ua = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36') =>
+  fetch(`${base}/api/client-errors`, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': ua }, body: JSON.stringify(body) });
+const rows = () => {
+  const db = new DatabaseSync(DB, { timeout: 10000 });
+  try { return db.prepare('SELECT * FROM client_errors ORDER BY ref').all(); } finally { db.close(); }
+};
+
+test('a report is stored once per reference, counted, with no query string and only the browser family', async () => {
+  const report = { ref: 'NG-ABC123', route: '/gate/pyqs?q=my+search#x', message: 'Cannot read properties of undefined', stack: 'at Page (x.js:1:2)', build: 'abc1234', kind: 'page' };
+  assert.equal((await send(report)).status, 204, 'anonymous: no sign-in needed');
+  assert.equal((await send(report)).status, 204);
+  const r = rows();
+  assert.equal(r.length, 1, 'one row per reference');
+  assert.equal(r[0].n, 2, 'counted');
+  assert.equal(r[0].route, '/gate/pyqs', 'the query and fragment are dropped');
+  assert.equal(r[0].ua, 'Chrome 131', 'browser family only');
+  assert.ok(!Object.keys(r[0]).some((k) => /user|name|ip/i.test(k)), 'no username or IP column');
+});
+
+test('a broken link reported from the 404 is kept as kind "link"', async () => {
+  const report = { ref: 'NG-LINK01', route: '/coursez/os?from=x', message: 'Broken link from /hub', kind: 'link' };
+  assert.equal((await send(report)).status, 204);
+  const r = rows().find((x) => x.ref === 'NG-LINK01');
+  assert.equal(r.kind, 'link');
+  assert.equal(r.route, '/coursez/os', 'the missing address, without its query');
+  assert.equal(r.message, 'Broken link from /hub');
+  assert.equal((await send({ ...report, ref: 'NG-LINK02', kind: 'other' })).status, 204);
+  assert.equal(rows().find((x) => x.ref === 'NG-LINK02').kind, 'page', 'an unknown kind is stored as a page error');
+});
+
+test('bad reports are refused and long ones cut', async () => {
+  assert.equal((await send({ ref: 'nope', route: '/x', message: 'm' })).status, 400, 'reference format');
+  assert.equal((await send({ ref: 'NG-ZZZZ99', route: 'https://evil.example/', message: 'm' })).status, 400, 'a site path only');
+  assert.equal((await send({ ref: 'NG-ZZZZ98', route: '/x', message: '' })).status, 400, 'needs a message');
+  assert.equal((await send({ ref: 'NG-LONG01', route: '/x', message: 'm'.repeat(1000), stack: 's'.repeat(1900) })).status, 204);
+  const long = rows().find((x) => x.ref === 'NG-LONG01');
+  assert.equal(long.message.length, 300);
+  const big = await fetch(`${base}/api/client-errors`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ref: 'NG-BIG001', route: '/x', message: 'm', stack: 'x'.repeat(10_000) }) });
+  assert.equal(big.status, 413, 'body over 6 kB refused');
+});
+
+test('it is rate limited per device', async () => {
+  let limited = false;
+  for (let i = 0; i < 25; i++) {
+    const r = await send({ ref: `NG-RATE${String(i).padStart(2, '0')}`, route: '/x', message: 'm' });
+    if (r.status === 429) limited = true;
+  }
+  assert.ok(limited, 'more than 20 a minute gets 429');
+});

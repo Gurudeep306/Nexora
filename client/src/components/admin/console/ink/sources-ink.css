@@ -1,0 +1,63 @@
+/*
+  Admin → Problem sources under Nexora Ink (06 §F6). Prefix spi-: one strip
+  line, link tabs, a hairline table, status as a dot and words, the details
+  in a side sheet.
+*/
+:root[data-ui='ink'] .spi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding-block-end: var(--s8); }
+:root[data-ui='ink'] .spi-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .spi-strip { margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-failed { display: grid; justify-items: start; gap: var(--s3); }
+:root[data-ui='ink'] .spi-failed p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-meta { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-error { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .spi-block { display: block; }
+:root[data-ui='ink'] .spi-link { display: inline-flex; align-items: center; gap: var(--s1); padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] :is(.spi-link, .spi-open):focus-visible { outline: var(--focus-w, 2px) solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+
+/* The table */
+:root[data-ui='ink'] .spi-table { inline-size: 100%; border-collapse: collapse; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-table :is(th, td) { padding: var(--s3) var(--s2); border-block-end: 1px solid var(--hair); color: var(--text-2); text-align: start; vertical-align: middle; }
+:root[data-ui='ink'] .spi-table thead th { block-size: 36px; padding-block: 0; font-weight: var(--w-label); white-space: nowrap; }
+:root[data-ui='ink'] .spi-table tbody th { font-weight: var(--w-ui); }
+:root[data-ui='ink'] .spi-table tr[data-off] .spi-open { color: var(--text-2); }
+:root[data-ui='ink'] .spi-open { padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; text-align: start; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .spi-num { text-align: end !important; font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .spi-on { inline-size: 3.5rem; text-align: end !important; }
+:root[data-ui='ink'] .spi-more { inline-size: 2.75rem; text-align: end !important; }
+
+/* Status: a 6px dot and words */
+:root[data-ui='ink'] .spi-status { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .spi-status[data-tone='ok'] .spi-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .spi-status[data-tone='warn'] .spi-dot { background-color: var(--warn); }
+:root[data-ui='ink'] .spi-status[data-tone='err'] .spi-dot { background-color: var(--err); }
+
+/* The sheet */
+:root[data-ui='ink'] .spi-sheet-body { display: grid; gap: var(--s6); }
+:root[data-ui='ink'] .spi-sec { display: grid; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .spi-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .spi-between { justify-content: space-between; }
+:root[data-ui='ink'] .spi-switchrow { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-block-size: 44px; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-test { display: grid; gap: var(--s2); }
+:root[data-ui='ink'] .spi-line { margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-k { margin-inline-end: var(--s2); font-weight: var(--w-label); }
+:root[data-ui='ink'] .spi-preview { display: -webkit-box; margin: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .spi-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+:root[data-ui='ink'] .spi-samples figure { display: grid; gap: var(--s1); margin: 0; min-inline-size: 0; }
+:root[data-ui='ink'] .spi-samples pre { max-block-size: 9rem; margin: 0; padding: var(--s2) var(--s3); overflow: auto; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-code); }
+:root[data-ui='ink'] .spi-samples pre:focus-visible { outline: var(--focus-w, 2px) solid var(--link); outline-offset: 2px; }
+
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .spi-wide { display: none; }
+}
+:root[data-ui='ink'] .spi-link.spi-block { display: flex; margin-block-start: 2px; }
+
+/* Phones: each judge reads as a card: name, kind and status, then the switch and menu. */
+:root[data-ui='ink'] .spi-phone { display: none; }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .spi-table .spi-statcol { display: none; }
+  :root[data-ui='ink'] .spi-phone { display: block; margin-block-start: var(--s1); }
+}

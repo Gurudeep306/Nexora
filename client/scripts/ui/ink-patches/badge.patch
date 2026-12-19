@@ -1,0 +1,31 @@
+diff --git a/client/src/components/sc/badge.tsx b/client/src/components/sc/badge.tsx
+index a35e0c3..ebcc5cc 100644
+--- a/client/src/components/sc/badge.tsx
++++ b/client/src/components/sc/badge.tsx
+@@ -3,6 +3,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
+ import { useRender } from "@base-ui/react/use-render"
+ import { cva, type VariantProps } from "class-variance-authority"
+ import { cn } from "@/lib/utils"
++import { inkBadgeVariant } from "@/components/sc/ink-variants"
+ 
+ const badgeVariants = cva(
+   "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ui-ring focus-visible:ring-[3px] focus-visible:ring-ui-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive/20 dark:aria-invalid:ring-ui-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
+@@ -19,6 +20,9 @@ const badgeVariants = cva(
+         ghost:
+           "hover:bg-ui-muted hover:text-ui-muted-foreground dark:hover:bg-ui-muted/50",
+         link: "text-ui-primary underline-offset-4 hover:underline",
++        // Nexora Ink names (01 §11.15); under ink the look comes from styles/ink-kit.css
++        neutral: "bg-ui-secondary text-ui-secondary-foreground",
++        count: "min-w-[18px] bg-ui-primary text-ui-primary-foreground tabular-nums",
+       },
+     },
+     defaultVariants: {
+@@ -44,7 +48,7 @@ function Badge({
+     render,
+     state: {
+       slot: "badge",
+-      variant,
++      variant: inkBadgeVariant(variant),
+     },
+   })
+ }

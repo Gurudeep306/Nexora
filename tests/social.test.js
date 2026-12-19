@@ -336,11 +336,24 @@ test('profiles: the picture is saved with Edit profile', async () => {
 });
 
 test('profiles: the drawn covers, and the old names still work', async () => {
-  for (const cover of ['dusk', 'sakura', 'warli', 'himalaya', 'reef', 'aurora', 'life', 'waves', 'topography', 'nebula', 'plain']) {
+  // A profile that never chose a cover gets "auto" (an Ideas cover drawn from the name).
+  assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.cover, 'auto');
+  for (const cover of ['auto', 'none', 'network', 'branches', 'sorting', 'signal', 'paths', 'orbits', 'bits', 'night', 'dusk', 'sakura', 'warli', 'himalaya', 'reef', 'aurora', 'life', 'waves', 'topography', 'nebula', 'plain']) {
     ok(await call('PUT', '/api/profiles/me', c[FAY], { cover }), cover);
     assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.cover, cover);
   }
   assert.equal((await call('PUT', '/api/profiles/me', c[FAY], { cover: 'not-a-cover' })).status, 400);
+});
+
+test('profiles: the animated picture frame', async () => {
+  assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.frame, 'comet', 'comet until one is chosen');
+  for (const frame of ['orbit', 'pulse', 'code', 'ring', 'comet', 'halo']) {
+    ok(await call('PUT', '/api/profiles/me', c[FAY], { frame }), frame);
+    assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.frame, frame);
+  }
+  ok(await call('PUT', '/api/profiles/me', c[FAY], { bio: 'kept' }));
+  assert.equal((await call('GET', `/api/profiles/${FAY}`, c[DAN])).body.profile.frame, 'halo', 'other edits keep it');
+  assert.equal((await call('PUT', '/api/profiles/me', c[FAY], { frame: 'sparkles' })).status, 400);
 });
 
 test('profiles: editing, validation, pins and the showcase', async () => {
@@ -385,6 +398,10 @@ test('friends list includes uploaded avatar URLs', async () => {
   ok(await call('POST', '/api/friends/accept', c[DAN], { id: pending.body.incoming[0].id }));
   const friends = await call('GET', `/api/friends/${DAN}`, c[DAN]);
   assert.ok('avatar_url' in friends.body.friends[0], 'avatar_url returned');
+  // The Ink Friends list unfriends by this id; only the two friends may use it.
+  const fid = friends.body.friends[0].friendship_id;
+  assert.equal(typeof fid, 'number', 'friendship_id returned');
+  assert.equal((await call('DELETE', `/api/friends/${fid}`, c[EVE])).status, 403);
 });
 
 test('the social feature flag switches the API off', async () => {
@@ -410,4 +427,31 @@ test('showcase: lists verified judge accounts only (the Bridge)', async () => {
   ok(r);
   assert.deepEqual(r.body.linked.map((l) => [l.platform, l.handle, l.rating, l.solved]), [['codeforces', 'ana_cf', 1500, 300]]);
   assert.ok(!JSON.stringify(r.body.linked).includes('nexora-secret'), 'proof tokens never leave the server');
+});
+
+test('showcase: rating history (house contests and judges) and subject strengths, from real rows only', async () => {
+  const { DatabaseSync } = require('node:sqlite');
+  const db = new DatabaseSync(DB, { timeout: 10000 });
+  try {
+    const hist = JSON.stringify({ history: [{ at: 2000, rating: 1400, name: 'Round 2' }, { at: 1000, rating: 1350, name: 'Round 1' }, { at: 'x', rating: 1 }] });
+    db.prepare('UPDATE linked_accounts SET stats_json = ? WHERE username = ? AND platform = ?').run(hist, ANA, 'codeforces');
+    const contest = (title, start) => Number(db.prepare("INSERT INTO custom_contests(creator, title, contest_code, password_hash, start_time) VALUES(?,?,?,?,?)").run(BEN, title, `pb${title}${Date.now()}`, 'x', start).lastInsertRowid);
+    const late = contest('Late', '2026-02-01T10:00:00Z');
+    const early = contest('Early', '2026-01-01T10:00:00Z');
+    const join = (id, u, score) => db.prepare('INSERT INTO contest_participants(contest_id, username, score) VALUES(?,?,?)').run(id, u, score);
+    join(early, ANA, 50); join(early, BEN, 10); join(early, DAN, 5); // ANA first of 3: +100
+    join(late, ANA, 1); join(late, BEN, 9); // ANA second of 2: -100
+    db.exec(`CREATE TABLE IF NOT EXISTS nexus_scores (username TEXT PRIMARY KEY, web_xp INTEGER NOT NULL DEFAULT 0, web_solved INTEGER NOT NULL DEFAULT 0, web_level INTEGER NOT NULL DEFAULT 1, subjects TEXT NOT NULL DEFAULT '{}', week TEXT, week_base_xp INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL)`);
+    db.prepare('INSERT OR REPLACE INTO nexus_scores(username, subjects, updated_at) VALUES(?,?,?)').run(ANA, JSON.stringify({ os: 62, dbms: 10, toc: 0, nosuch: 90 }), Date.now());
+  } finally {
+    db.close();
+  }
+  const r = await call('GET', `/api/profiles/${ANA}/showcase`, c[BEN]);
+  ok(r);
+  assert.deepEqual(r.body.ratingHistory.map((h) => [h.title, h.rating, h.change, h.place, h.of]), [['Early', 1300, 100, 1, 3], ['Late', 1200, -100, 2, 2]], 'in the order the contests ran');
+  assert.equal(r.body.stats.contests.rating, 1200);
+  assert.equal(r.body.stats.contests.best, 1300);
+  const cf = r.body.linked.find((l) => l.platform === 'codeforces');
+  assert.deepEqual(cf.history.map((h) => h.rating), [1350, 1400], 'oldest first, bad points dropped');
+  assert.deepEqual(r.body.subjects.map((s) => [s.id, s.progress, s.tier]), [['os', 62, 'Expert'], ['dbms', 10, 'Novice']], 'known subjects with progress, strongest first');
 });

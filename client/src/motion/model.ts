@@ -12,8 +12,15 @@
 
 import type { PartKind, PartLoad } from './parts.tsx'
 
-/** What a block's colour means. Colour is only ever state (docs/ui/premium.md). */
-export type Tone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted' | 'cat1' | 'cat2' | 'cat3'
+/**
+ * What a block's colour means. Colour is only ever state (docs/ui/premium.md).
+ * Stored tones are the first row; `visited` and `named` came with the Ink
+ * figure grammar (docs/redesign/03 §G6). The figure-grammar state names
+ * (`current`, `compared`, …; `FigState` in grammar.ts) are accepted wherever a
+ * tone is and are stored as their tone when a step is recorded.
+ */
+export type StoredTone = 'base' | 'active' | 'focus' | 'done' | 'warn' | 'error' | 'muted' | 'cat1' | 'cat2' | 'cat3' | 'visited' | 'named'
+export type Tone = StoredTone | 'untouched' | 'current' | 'compared' | 'ghost' | 'group1' | 'group2' | 'group3'
 
 /** A side of a box. */
 export type Side = 'left' | 'right' | 'top' | 'bottom'
@@ -225,6 +232,8 @@ export interface Note {
   line?: number
   /** Short status line, e.g. "found at index 3". */
   result?: string
+  /** The step's id ("swap", "phase:merge"): a `phase:` id gets a long tick on the Ink scrubber (03 §G3). */
+  id?: string
 }
 
 export interface Frame {
@@ -268,8 +277,24 @@ export interface LessonMaker {
   make: (inputs: Record<string, string>) => Lesson
 }
 
-/** Tones; cat1–cat3 tell groups apart (K-map groups, sets) where no state applies. */
-export const TONES: Tone[] = ['base', 'active', 'focus', 'done', 'warn', 'error', 'muted', 'cat1', 'cat2', 'cat3']
+/** Stored tones; cat1–cat3 tell groups apart (K-map groups, sets) where no state applies. The old names stay for one release after the Ink flip (03 §G6). */
+export const TONES: StoredTone[] = ['base', 'active', 'focus', 'done', 'warn', 'error', 'muted', 'cat1', 'cat2', 'cat3', 'visited', 'named']
+
+/** The figure-grammar state names, as aliases of stored tones (docs/redesign/03 §G6 table). */
+export const TONE_ALIASES: Record<Exclude<Tone, StoredTone>, StoredTone> = {
+  untouched: 'base',
+  current: 'active',
+  compared: 'focus',
+  ghost: 'muted',
+  group1: 'cat1',
+  group2: 'cat2',
+  group3: 'cat3',
+}
+
+/** The stored tone for any tone or state name. */
+export function storedTone(t: Tone): StoredTone {
+  return (TONE_ALIASES as Record<string, StoredTone>)[t] ?? (t as StoredTone)
+}
 
 /** Parse "5, 2, 9" into numbers; throws a plain-language error. */
 export function parseNumbers(text: string, { min = 1, max = 10 } = {}): number[] {

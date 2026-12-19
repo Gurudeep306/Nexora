@@ -10,7 +10,9 @@
 */
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, CheckCircle2, Mic, Play, Square } from 'lucide-react'
-import { Button } from '@/components/ui'
+import { Button as OldButton } from '@/components/ui'
+import { Button as KitButton } from '@/components/sc/button'
+import { useInk } from '@/lib/ink'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import type { Frame, Inputs } from '@/learn/engine/types'
@@ -22,6 +24,12 @@ import { activeScene, sceneById } from '../scene/active'
 import { runPseudo, type Env } from './pseudo'
 import { compareRuns, type Verdict } from './compare'
 import './mirror.css'
+
+/** The kit's button under Nexora Ink, the old one otherwise (same props: size, variant, loading). */
+function Button(props: { size: 'sm'; variant: 'secondary' | 'ghost'; onClick: () => void; loading?: boolean; disabled?: boolean; 'aria-pressed'?: boolean; children: React.ReactNode }) {
+  const ink = useInk()
+  return ink ? <KitButton {...props} /> : <OldButton {...props} />
+}
 
 const PLACEHOLDER = `lo ← 0; hi ← n − 1
 while lo ≤ hi

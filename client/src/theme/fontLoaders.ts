@@ -4,7 +4,6 @@
   downloads just the subsets the page actually uses. The defaults (Geist,
   JetBrains Mono) are bundled in main.tsx and need no loader.
 */
-import { inkOn } from '@/lib/ink'
 type Loader = () => Promise<unknown>
 
 export const UI_FONT_LOADERS: Record<string, Loader> = {
@@ -80,20 +79,9 @@ export const SOLUTION_FONT_LOADERS: Record<string, Loader> = {
     ]),
 }
 
-const started = new Map<string, Promise<unknown>>()
 
-function load(key: string, loader: Loader | undefined): Promise<unknown> {
-  if (!loader) return Promise.resolve()
-  let p = started.get(key)
-  if (!p) {
-    p = loader().catch(() => started.delete(key))
-    started.set(key, p)
-  }
-  return p
-}
-
-// Under Nexora Ink only its five faces are used (docs/redesign/01 §5), so the
-// old look's pickable fonts are never fetched there.
-export const loadUiFont = (id: string) => (inkOn() ? Promise.resolve() : load(`ui:${id}`, UI_FONT_LOADERS[id] ?? DISPLAY_FONT_LOADERS[id]))
-export const loadCodeFont = (id: string) => (inkOn() ? Promise.resolve() : load(`code:${id}`, CODE_FONT_LOADERS[id]))
-export const loadSolutionFont = (id: string) => (inkOn() ? Promise.resolve() : load(`solution:${id}`, SOLUTION_FONT_LOADERS[id]))
+// Nexora Ink uses only its five faces (docs/redesign/01 §5), all imported in
+// main.tsx: the old look's pickable fonts are never fetched.
+export const loadUiFont = (_id: string) => Promise.resolve()
+export const loadCodeFont = (_id: string) => Promise.resolve()
+export const loadSolutionFont = (_id: string) => Promise.resolve()

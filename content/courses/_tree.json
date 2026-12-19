@@ -8466,16 +8466,16 @@
   },
   {
    "id": "engineering",
-   "name": "Nexora Engineering",
-   "short": "How software works, end to end",
+   "name": "How Software Works",
+   "short": "From one request to designing whole systems",
    "stream": "software-engineering",
    "color": "#0891b2",
    "at": [
     2460,
     2534
    ],
-   "lessons": 7,
-   "written": 3,
+   "lessons": 4,
+   "written": 2,
    "size": {
     "w": 4636,
     "h": 130
@@ -8550,27 +8550,8 @@
     {
      "id": "module-15",
      "title": "Start from zero",
-     "written": true,
-     "lessons": [
-      {
-       "id": "15-01",
-       "title": "What does a computer actually do?",
-       "href": "/courses/engineering/15-01-what-a-computer-does",
-       "minutes": 20
-      },
-      {
-       "id": "15-02",
-       "title": "How is everything stored as numbers?",
-       "href": "/courses/engineering/15-02-stored-as-numbers",
-       "minutes": 20
-      },
-      {
-       "id": "15-03",
-       "title": "What is a program, and how does code become something running?",
-       "href": "/courses/engineering/15-03-what-is-a-program",
-       "minutes": 25
-      }
-     ],
+     "written": false,
+     "lessons": [],
      "at": [
       126,
       65
@@ -8714,7 +8695,7 @@
     },
     {
      "id": "module-11",
-     "title": "System design",
+     "title": "Designing real systems",
      "written": false,
      "lessons": [],
      "at": [

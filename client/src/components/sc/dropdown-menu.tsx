@@ -3,6 +3,7 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "@/lib/utils"
 import { ChevronRightIcon, CheckIcon } from "lucide-react"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/sc/tooltip"
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
@@ -28,10 +29,16 @@ function DropdownMenuContent({
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  // Nexora Ink (01 §11.17): on phones the top-level menu opens as a bottom
+  // sheet over a scrim; submenus stay beside their item.
+  const isSub = (props as { "data-slot"?: string })["data-slot"] === "dropdown-menu-sub-content"
   return (
     <MenuPrimitive.Portal>
+      {!isSub && (
+        <MenuPrimitive.Backdrop data-slot="dropdown-menu-backdrop" className="ink-scrim hidden" />
+      )}
       <MenuPrimitive.Positioner
-        className="isolate z-50 outline-none"
+        className="ink-positioner isolate z-50 outline-none"
         align={align}
         alignOffset={alignOffset}
         side={side}
@@ -39,7 +46,7 @@ function DropdownMenuContent({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
-          className={cn("z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-ui-popover p-1 text-ui-popover-foreground shadow-md shadow-(--ui-elev-2) duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+          className={cn("ink-pop z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-ui-popover p-1 text-ui-popover-foreground shadow-md shadow-(--ui-elev-2) duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95", className )}
           {...props}
         />
       </MenuPrimitive.Positioner>
@@ -75,11 +82,33 @@ function DropdownMenuItem({
   className,
   inset,
   variant = "default",
+  reason,
   ...props
 }: MenuPrimitive.Item.Props & {
   inset?: boolean
   variant?: "default" | "destructive"
+  /** Why a disabled item can't be used; shown in a tooltip beside it (01 §11.17). */
+  reason?: string
 }) {
+  if (props.disabled && reason) {
+    return (
+      <Tooltip>
+        <TooltipTrigger
+          data-slot="dropdown-menu-item"
+          render={
+            <DropdownMenuItem
+              className={className}
+              inset={inset}
+              variant={variant}
+              aria-description={reason}
+              {...props}
+            />
+          }
+        />
+        <TooltipContent side="right">{reason}</TooltipContent>
+      </Tooltip>
+    )
+  }
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"

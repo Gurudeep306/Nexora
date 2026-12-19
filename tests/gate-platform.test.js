@@ -231,7 +231,7 @@ test('bookmarks, collections and notes are private to each user', async () => {
   assert.equal((await call('DELETE', `/api/gate/me/collections/${cid}`, bob)).status, 404);
 
   const ac = (await call('GET', '/api/gate/me/collections', alice)).body.collections;
-  assert.deepEqual(ac, [{ id: cid, name: 'Tricky', color: '#f80', count: 1 }]);
+  assert.deepEqual(ac, [{ id: cid, name: 'Tricky', color: '#f80', count: 1, kinds: { question: 1 } }]);
   assert.deepEqual((await call('GET', '/api/gate/me/collections', bob)).body.collections, []);
 
   const n = await call('PUT', `/api/gate/me/notes/${MCQ.id}`, alice, { text: '**remember** the base case' });
@@ -350,15 +350,17 @@ test('daily challenge is deterministic and reports solvedToday when signed in', 
   assert.equal((await call('GET', '/api/gate/daily', bob)).body.solvedToday, false);
 });
 
-test('leaderboard ranks by positive marks in the period', async () => {
+test('leaderboard lists members with 20 graded answers; you always get your row', async () => {
+  // Ranking and eligibility in depth: tests/gate-leaderboard.test.js.
   await call('POST', '/api/gate/attempts', bob, { questionId: MCQ.id, response: wrongLetter(MCQ.answer), timeMs: 1000, mode: 'practice' });
   const lb = (await call('GET', '/api/gate/leaderboard?period=week', bob)).body;
   assert.equal(lb.ok, true);
-  assert.equal(lb.rows[0].username, `ga${stamp}`);
-  assert.equal(lb.rows[0].rank, 1);
-  assert.ok(lb.rows[0].score > 0);
-  assert.ok(lb.me && lb.me.username === `gb${stamp}`);
-  assert.equal((await call('GET', '/api/gate/leaderboard?period=all')).body.me, undefined);
+  assert.equal(lb.rule.minAnswers, 20);
+  assert.ok(!lb.rows.some((r) => r.username === `gb${stamp}`), 'a few answers are not enough to appear');
+  assert.equal(lb.you.username, `gb${stamp}`);
+  assert.equal(lb.you.eligible, false);
+  assert.ok(lb.you.needed > 0 && lb.you.needed < 20);
+  assert.equal((await call('GET', '/api/gate/leaderboard?period=all')).body.you, undefined);
 });
 
 test('question stats, similar questions, trends and plan', async () => {

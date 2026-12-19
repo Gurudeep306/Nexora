@@ -69,6 +69,12 @@ const codeforces = {
     if (d.status !== "OK" || !u) throw Object.assign(new Error("Codeforces didn't recognise that handle"), { status: 404 });
     return { handle: u.handle, rating: u.rating ?? null, maxRating: u.maxRating ?? null, rank: u.rank || null, maxRank: u.maxRank || null };
   },
+  /** Rated contests, oldest first: the profile's rating graph (official API: user.rating). */
+  async history(handle) {
+    const d = await getJson(`https://codeforces.com/api/user.rating?handle=${encodeURIComponent(handle)}`);
+    if (d.status !== "OK") return [];
+    return (d.result || []).map((r) => ({ at: (r.ratingUpdateTimeSeconds || 0) * 1000, rating: r.newRating, name: r.contestName || "" }));
+  },
   /** Every accepted problem: ids like "1850G", with the problem's rating when known. */
   async solved(handle) {
     const d = await getJson(`https://codeforces.com/api/user.status?handle=${encodeURIComponent(handle)}`, { signal: AbortSignal.timeout(60000) });
@@ -105,6 +111,11 @@ const atcoder = {
     const rated = (Array.isArray(hist) ? hist : []).filter((h) => h.IsRated);
     const last = rated[rated.length - 1];
     return { handle, rating: last ? last.NewRating : null, maxRating: rated.length ? Math.max(...rated.map((h) => h.NewRating)) : null, rank: null, maxRank: null };
+  },
+  /** Rated contests, oldest first (AtCoder's own history JSON). */
+  async history(handle) {
+    const hist = await getJson(`https://atcoder.jp/users/${encodeURIComponent(handle)}/history/json`);
+    return (Array.isArray(hist) ? hist : []).filter((h) => h.IsRated).map((h) => ({ at: Date.parse(h.EndTime) || 0, rating: h.NewRating, name: h.ContestName || "" }));
   },
   /** AtCoder Problems serves submissions 500 at a time, oldest first. */
   async solved(handle) {
@@ -451,7 +462,12 @@ async function importSolved(username, platform, { catalog, markSolved }) {
   if (!row.verified_at) throw bad("Verify the account first — imports only come from accounts you've proved are yours", 403);
   if (p.oauth) return { added: 0, matched: 0, total: 0, account: await githubRefresh(username) };
   try {
-    const [prof, res] = await Promise.all([p.profile(row.handle).catch(() => null), p.solved(row.handle)]);
+    const [prof, res, hist] = await Promise.all([
+      p.profile(row.handle).catch(() => null),
+      p.solved(row.handle),
+      // The rating graph on the profile; a judge without one (or a failed call) keeps the last saved history.
+      p.history ? p.history(row.handle).catch(() => null) : null,
+    ]);
     // Match against Nexora's catalogue for this platform.
     const ids = new Map();
     for (const c of catalog) {
@@ -471,7 +487,15 @@ async function importSolved(username, platform, { catalog, markSolved }) {
     const total = res.complete ? res.problems.length : res.total;
     const byRating = {};
     for (const s of res.problems) if (s.rating) byRating[s.rating] = (byRating[s.rating] || 0) + 1;
-    const stats = { complete: res.complete, byDifficulty: res.byDifficulty || null, byRating: Object.keys(byRating).length ? byRating : null, matched: matched.length };
+    const kept = (() => {
+      try {
+        return JSON.parse(row.stats_json || "{}").history || null;
+      } catch {
+        return null;
+      }
+    })();
+    const history = Array.isArray(hist) ? historyPoints(hist) : kept;
+    const stats = { complete: res.complete, byDifficulty: res.byDifficulty || null, byRating: Object.keys(byRating).length ? byRating : null, matched: matched.length, ...(history ? { history } : {}) };
     await run(
       `UPDATE linked_accounts SET solved=?, imported=?, last_import=?, last_error=NULL, stats_json=?, rating=COALESCE(?, rating), max_rating=COALESCE(?, max_rating), rank=COALESCE(?, rank) WHERE username=? AND platform=?`,
       [total, matched.length, Date.now(), JSON.stringify(stats), prof?.rating ?? null, prof?.maxRating ?? null, prof?.rank ?? null, username, platform],
@@ -481,6 +505,15 @@ async function importSolved(username, platform, { catalog, markSolved }) {
     await run("UPDATE linked_accounts SET last_error=? WHERE username=? AND platform=?", [String(e.message).slice(0, 300), username, platform]).catch(() => {});
     throw e;
   }
+}
+
+/** Clean rating points for storage: numbers only, oldest first, the last 200. */
+function historyPoints(list) {
+  return list
+    .filter((h) => h && Number.isFinite(Number(h.rating)) && Number(h.at) > 0)
+    .map((h) => ({ at: Number(h.at), rating: Math.round(Number(h.rating)), name: String(h.name || "").slice(0, 120) }))
+    .sort((a, b) => a.at - b.at)
+    .slice(-200);
 }
 
 /* ── Badges ──────────────────────────────────────────────────────────────── */
@@ -535,4 +568,4 @@ function badgeProgress(accounts) {
   return out;
 }
 
-module.exports = { PLATFORMS, CF_VERIFY, CHALLENGE_MS, setFetch, list, start, check, unlink, importSolved, badgeDefs, badgeProgress, atcoderAffiliation, codechefProfile, githubAuthorizeUrl, githubLink, githubRefresh, init };
+module.exports = { historyPoints, PLATFORMS, CF_VERIFY, CHALLENGE_MS, setFetch, list, start, check, unlink, importSolved, badgeDefs, badgeProgress, atcoderAffiliation, codechefProfile, githubAuthorizeUrl, githubLink, githubRefresh, init };

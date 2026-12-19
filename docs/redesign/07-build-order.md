@@ -54,7 +54,7 @@ weeks, while members never see a broken mix.
 | 12d | Settings pages, Appearance reduced, saved-look migration | 06 | 3 |
 | 12e | Admin console: own frame and every section | 06 | 3 |
 | 12f | System pages (404/500/503), emails (React Email), OG images, favicons, PWA manifest, desktop window, print styles | 06 | 4 |
-| 13 | **The flip**: default `on`, delete the old look (components, CSS, effects, materials, Dock, tones, fonts, icon packs, `lenis`), final crawl, AGENTS.md rewritten for Nexora Ink | all | owner's yes |
+| 13 | **The flip** (owner's yes 2026-12-18; 13a, the default `on` and a one-time switch to `on`, shipped first, with Off kept as the way back): default `on`, delete the old look (components, CSS, effects, materials, Dock, tones, fonts, icon packs, `lenis`), final crawl, AGENTS.md rewritten for Nexora Ink | all | owner's yes |
 
 Phases 6–12 can run in any order after 3. Work through them top to bottom unless the owner asks otherwise.
 

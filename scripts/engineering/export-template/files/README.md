@@ -1,6 +1,6 @@
 # {{name}}
 
-Exported from Nexora Engineering on {{date}}. It runs anywhere Node.js 22 or
+Exported from How Software Works (NexoraGuru) on {{date}}. It runs anywhere Node.js 22 or
 newer runs, with nothing to install.
 
 ## Run it on your computer

@@ -1,0 +1,83 @@
+/*
+  /live in Nexora Ink (research: docs/redesign/polish/research/live.md). Start tiles in the Live colour,
+  join with a code beside them (Google Meet's start page), then room cards. Area colour comes from the
+  shell's data-area (ruby for Live) as --area-tint / --area-solid / --area-text.
+*/
+:root[data-ui='ink'] .lvx { display: grid; gap: var(--s6); padding-block-end: var(--s10); }
+:root[data-ui='ink'] .lvx .ph { margin-block-end: 0; }
+
+/* Start or join */
+:root[data-ui='ink'] .lvx-start { display: grid; gap: var(--s4); }
+:root[data-ui='ink'] .lvx-quick { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { :root[data-ui='ink'] .lvx-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { :root[data-ui='ink'] .lvx-quick { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+:root[data-ui='ink'] .lvx-quick > li { display: grid; }
+:root[data-ui='ink'] .lvx-tile { align-content: start; gap: var(--s2); inline-size: 100%; min-block-size: 132px; padding: var(--s4) var(--s5); font: inherit; }
+:root[data-ui='ink'] .lvx-tile .pm-tile { margin-block-end: var(--s1); }
+:root[data-ui='ink'] .lvx-tile-title { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .lvx-tile-line { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lvx-tile:disabled { cursor: progress; opacity: 0.7; }
+:root[data-ui='ink'] .lvx-tile-more .pm-tile { background-color: var(--surface-2); color: var(--text-2); }
+
+:root[data-ui='ink'] .lvx-join { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+:root[data-ui='ink'] .lvx-join-field {
+  display: flex; flex: 1 1 18rem; align-items: center; gap: var(--s2); max-inline-size: 30rem; min-block-size: 40px; padding-inline: var(--s3);
+  border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1), inset 0 0 0 var(--hair-w) var(--hair); color: var(--text-3);
+}
+:root[data-ui='ink'] .lvx-join-field:focus-within { box-shadow: var(--shadow-1), inset 0 0 0 var(--focus-w) var(--link); }
+:root[data-ui='ink'] .lvx-join-field input { flex: 1; min-inline-size: 0; border: 0; outline: 0; background-color: transparent; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .lvx-join-field input::placeholder { color: var(--text-3); }
+:root[data-ui='ink'] .lvx-error { flex-basis: 100%; margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Room cards */
+:root[data-ui='ink'] .lvx-rooms { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .lvx-rooms > li { display: grid; }
+:root[data-ui='ink'] .lvx-room { align-content: start; gap: var(--s2); }
+:root[data-ui='ink'] .lvx-room[data-ended] { opacity: 0.75; }
+:root[data-ui='ink'] .lvx-room-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .lvx-room-kind { display: inline-flex; align-items: center; gap: var(--s1); padding: 2px var(--s2); border-radius: var(--r-xs); background-color: var(--area-tint); color: var(--area-text); font: var(--w-label) var(--t-cap) / 1.4 var(--font-ui); }
+:root[data-ui='ink'] .lvx-room-live { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .lvx-dot { inline-size: 8px; block-size: 8px; border-radius: var(--r-full); background-color: var(--ok); }
+:root[data-ui='ink'] .lvx-room-when { color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lvx-room-title { overflow: hidden; color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .lvx-room-about { overflow: hidden; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .lvx-room-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-block-start: var(--s2); }
+:root[data-ui='ink'] .lvx-faces { display: flex; }
+:root[data-ui='ink'] .lvx-faces > * + * { margin-inline-start: calc(-1 * var(--s2)); }
+:root[data-ui='ink'] .lvx-faces > * { box-shadow: 0 0 0 2px var(--surface-1); border-radius: var(--r-full); }
+:root[data-ui='ink'] .lvx-room-go { display: inline-flex; align-items: center; gap: var(--s1); color: var(--link); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lvx-room-wait { min-block-size: 132px; background-color: var(--surface-2); box-shadow: none; }
+:root[data-ui='ink'] .lvx-empty { padding: var(--s6); }
+:root[data-ui='ink'] .lvx-foot { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Start a room (dialog) */
+:root[data-ui='ink'] .lvx-form { display: grid; gap: var(--s5); }
+:root[data-ui='ink'] .lvx-field { display: grid; gap: var(--s2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+:root[data-ui='ink'] .lvx-label { padding: 0; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lvx-input {
+  min-block-size: 40px; padding-inline: var(--s3); border: 0; border-radius: var(--r-sm); outline: 0;
+  background-color: var(--surface-1); box-shadow: inset 0 0 0 var(--hair-w) var(--hair); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui);
+}
+:root[data-ui='ink'] .lvx-input:focus-visible { box-shadow: inset 0 0 0 var(--focus-w) var(--link); }
+:root[data-ui='ink'] .lvx-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+:root[data-ui='ink'] .lvx-choices[data-row] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root[data-ui='ink'] .lvx-choice {
+  display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3); border-radius: var(--r-sm); cursor: pointer;
+  background-color: var(--surface-1); box-shadow: inset 0 0 0 var(--hair-w) var(--hair); color: var(--text-2);
+}
+:root[data-ui='ink'] .lvx-choice > span { display: grid; gap: 2px; }
+:root[data-ui='ink'] .lvx-choice svg { margin-block-start: 2px; }
+:root[data-ui='ink'] .lvx-choice:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .lvx-choice[data-on] { background-color: var(--area-tint); box-shadow: inset 0 0 0 var(--focus-w) var(--area-solid); color: var(--area-text); }
+:root[data-ui='ink'] .lvx-choice:has(input:focus-visible) { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .lvx-choice-label { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .lvx-choice-hint { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lvx-submit { justify-self: stretch; }
+
+/* Phone: the start tiles become compact rows, icon beside the words, so Live now stays in reach. */
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .lvx-tile { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--s3); row-gap: 0; min-block-size: 0; padding: var(--s3) var(--s4); }
+  :root[data-ui='ink'] .lvx-tile .pm-tile { grid-row: 1 / span 2; margin: 0; }
+  :root[data-ui='ink'] .lvx-tile-title, :root[data-ui='ink'] .lvx-tile-line { grid-column: 2; }
+  :root[data-ui='ink'] .lvx-quick { gap: var(--s2); }
+}

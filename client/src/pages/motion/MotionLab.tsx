@@ -1,6 +1,9 @@
 /*
-  Development-only gallery of Nexora Motion lessons (mounted at /motion-lab
-  under `npm run dev`; no sign-in or server needed).
+  The gallery of Nexora Motion lessons at /motion-lab: in development with no
+  sign-in or server, and on the live site for staff (owner, 2026-12-17;
+  App.tsx MotionLabRoute). Under Nexora Ink it is the grammar lab
+  (MotionLabInk.tsx); the query forms below still open single figures for
+  screenshots.
 
     /motion-lab                    every lesson
     /motion-lab?l=bubble-sort      one lesson
@@ -9,6 +12,8 @@
     /motion-lab?topic=linked-lists&algo=ll-reverse   a DSA lesson animation in its real player
 */
 import { useEffect } from 'react'
+import { useInk } from '@/lib/ink'
+import MotionLabInk from './MotionLabInk'
 import { LESSONS } from '@/motion/lessons'
 import { MotionPlayer } from '@/motion/Player'
 import { useTopic } from '@/learn/ui/useTopic'
@@ -69,6 +74,7 @@ function TraceLab({ topic, algo }: { topic: string; algo: string }) {
 }
 
 export default function MotionLab() {
+  const ink = useInk()
   const q = new URLSearchParams(location.search)
   const only = q.get('l')
   const step = Number(q.get('step') ?? 0)
@@ -96,6 +102,7 @@ export default function MotionLab() {
       </main>
     )
   const algo = q.get('algo')
+  if (ink && !algo && !only) return <MotionLabInk />
   if (algo)
     return (
       <main style={{ minHeight: '100vh', background: 'var(--color-bg-app)', padding: 'clamp(12px, 3vw, 32px)' }}>

@@ -4,6 +4,7 @@
 //                                          activity calendar, latest milestones
 //   GET /api/profile/:username/milestones  earned milestones (yours: all of them)
 //   GET /api/profile/:username/card        the share card's data
+//   GET /api/profile/pins/candidates       what you may pin (your solves, sets, Workshop problems, videos)
 //   PUT /api/profile/pins                  { pins: [{ type, id }] } — yours, ≤ 6
 //   PUT /api/profile/privacy               { private: true|false } — yours
 //
@@ -146,7 +147,7 @@ function createProfileRouter({ all, get, run, requireAuthenticatedUser, isTruste
         maxPins: view.MAX_PINS,
         calendar: cal,
         lastWeek: activeInLast(cal.days.map((d) => d.date), 7),
-        milestones: { earned: earned.length, latest: earned.slice(0, 4) },
+        milestones: { earned: earned.length, latest: earned.slice(0, 8) },
       });
     }),
   );
@@ -184,6 +185,32 @@ function createProfileRouter({ all, get, run, requireAuthenticatedUser, isTruste
           levels,
           days: days.map((d) => ({ date: d.date, solved: d.problems_solved })),
         }),
+      });
+    }),
+  );
+
+  // What you can pin: your latest solves, your sets, your Workshop problems and public videos.
+  router.get(
+    "/api/profile/pins/candidates",
+    requireAuthenticatedUser,
+    h(async (req, res) => {
+      const u = me();
+      const safe = (sql, args) => all(sql, args).catch(() => []); // a feature's table may not exist yet
+      const [problems, sets, workshop, videos] = await Promise.all([
+        safe(
+          `SELECT p.id, p.title, p.platform AS detail FROM progress pr JOIN problems p ON p.id = pr.problem_rowid
+           WHERE pr.username = ? AND pr.status = 'solved' ORDER BY pr.solved_at DESC LIMIT 40`,
+          [u],
+        ),
+        safe("SELECT id, title FROM problem_sets WHERE owner = ? ORDER BY id DESC LIMIT 20", [u]),
+        safe("SELECT id, title FROM custom_problems WHERE creator = ? ORDER BY id DESC LIMIT 20", [u]),
+        safe("SELECT id, title FROM explain_videos WHERE username = ? AND status = 'ready' AND visibility = 'public' ORDER BY created_at DESC LIMIT 20", [u]),
+      ]);
+      const row = (type) => (r) => ({ type, id: String(r.id), title: r.title || "Untitled", ...(r.detail ? { detail: r.detail } : {}) });
+      res.json({
+        ok: true,
+        max: view.MAX_PINS,
+        candidates: [...problems.map(row("problem")), ...sets.map(row("set")), ...workshop.map(row("workshop")), ...videos.map(row("video"))],
       });
     }),
   );

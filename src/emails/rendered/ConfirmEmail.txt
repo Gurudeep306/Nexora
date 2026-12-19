@@ -1,0 +1,15 @@
+CONFIRM YOUR NEW EMAIL
+
+Hi {{username}}, confirm that NexoraGuru should use {{email}} for your account. The link works once, for {{hours}} hours.
+
+Use this address {{link}}
+
+Or paste this link:
+
+{{link}}
+
+----------------------------------------
+
+You got this because @{{username}} asked to use this address. If it wasn’t you, ignore it: nothing changes.
+
+NexoraGuru · Made in India

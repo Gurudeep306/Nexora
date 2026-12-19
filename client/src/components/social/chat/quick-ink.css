@@ -1,0 +1,38 @@
+/*
+  The quick chat under Nexora Ink (docs/redesign/05 §9). Docked 400 px on the
+  right at ≥1280 px with the page reflowing beside it; a floating 400×640
+  card below that, or when the AI panel already holds the right edge.
+*/
+:root[data-ui='ink'] .qci {
+  position: fixed; z-index: var(--z-panel); display: flex; flex-direction: column; overflow: hidden;
+  background-color: var(--surface-1); color: var(--text); outline: none;
+  animation: qci-in 220ms var(--ease-enter);
+}
+@keyframes qci-in { from { opacity: 0; transform: translateX(16px); } }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .qci { animation: sb-fade-in var(--d-reduced) ease; } }
+:root[data-ui='ink'][data-reduce-motion='on'] .qci { animation: sb-fade-in var(--d-reduced) ease; }
+
+:root[data-ui='ink'] .qci[data-mode='dock'] { inset-block: 0; inset-inline-end: 0; inline-size: 400px; box-shadow: inset var(--hair-w) 0 0 var(--hair); }
+:root[data-ui='ink'] .qci[data-mode='float'],
+:root[data-ui='ink']:has(.rp[data-mode='dock']) .qci[data-mode='dock'] {
+  inset-block: auto 16px; inset-inline: auto 16px; inline-size: 400px; block-size: min(640px, calc(100dvh - 80px));
+  border-radius: 12px; background-color: var(--surface-3); box-shadow: var(--shadow-float);
+}
+/* The page reflows beside the docked panel (never covered). */
+:root[data-ui='ink'][data-quick-chat='dock']:not(:has(.rp[data-mode='dock'])) .ink-shell { padding-inline-end: 400px; }
+
+:root[data-ui='ink'] .qci-head { display: flex; align-items: center; gap: var(--s1); flex: none; block-size: 48px; padding-inline: var(--s4) var(--s2); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .qci-title { margin: 0 auto 0 0; color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .qci-body { flex: 1 1 auto; min-block-size: 0; display: flex; flex-direction: column; }
+:root[data-ui='ink'] .qci-body > .chat-app { flex: 1 1 auto; }
+
+/* Inside the panel the Ink chat is one column: the list, or the open chat. */
+:root[data-ui='ink'] .chat-app.is-ink.is-compact { grid-template-columns: minmax(0, 1fr); block-size: 100%; }
+:root[data-ui='ink'] .chat-app.is-ink.is-compact.has-open .chat-side,
+:root[data-ui='ink'] .chat-app.is-ink.is-compact:not(.has-open) .chat-main { display: none; }
+:root[data-ui='ink'] .chat-app.is-ink.is-compact .chat-side { border-inline-end: 0; background-color: transparent; }
+:root[data-ui='ink'] .chat-app.is-ink.is-compact .chat-details { display: none; }
+:root[data-ui='ink'] .qci .chat-hint { display: none; }
+
+/* The page chip in the composer. */
+:root[data-ui='ink'] .chat-page-chip { border-radius: var(--r-sm); background-color: var(--surface-2); }

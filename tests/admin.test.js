@@ -132,7 +132,8 @@ test('private mode turns ON at the first boot with the owner account', async () 
   const page = await call('GET', '/hub', null, null, { Accept: 'text/html' });
   assert.equal(page.status, 403);
   assert.match(page.text, /coming soon/i);
-  assert.match(page.text, /Owner &amp; staff sign in/);
+  // A way in for the owner, staff and invited people (old look: "Owner & staff sign in"; Ink: "Have an invite? Sign in").
+  assert.match(page.text, /<a [^>]*href="\/auth[^"]*"[^>]*>(?:Owner &amp; staff sign in|Sign in)/);
   const auth = await call('GET', '/auth', null, null, { Accept: 'text/html' });
   assert.notEqual(auth.status, 403, 'the sign-in page still loads');
   const status = await call('GET', '/api/site/status');
@@ -225,7 +226,11 @@ test('permission matrix: roles, rank and owner-only grants', async () => {
   const g = await call('PUT', `/api/admin/users/${BOB}/permissions`, c.owner, { grants: { 'site.settings': true } });
   assert.equal(g.status, 200, JSON.stringify(g.body));
   assert.ok(g.body.permissions.includes('site.settings'));
-  assert.equal((await call('GET', '/api/admin/site', c[BOB])).status, 200);
+  const site = await call('GET', '/api/admin/site', c[BOB])
+  assert.equal(site.status, 200);
+  // Settings → Integrations: what is set up elsewhere, as plain yes/no, never a key.
+  assert.deepEqual(Object.keys(site.body.integrations).sort(), ['github', 'google', 'push']);
+  for (const v of Object.values(site.body.integrations)) assert.equal(typeof v, 'boolean');
   // … and can take a default away.
   await call('PUT', `/api/admin/users/${BOB}/permissions`, c.owner, { grants: { 'audit.view': false } });
   assert.equal((await call('GET', '/api/admin/audit', c[BOB])).status, 403);
@@ -333,6 +338,38 @@ test('reports queue: report, remove, restore', async () => {
   assert.equal(warn.status, 200);
   const st = await call('GET', '/api/site/status', c[DAVE]);
   assert.equal(st.body.notices[0].reason, 'Be kind');
+});
+
+test('reports context: every report, the author record, staff notes and the reason filter', async () => {
+  const m = await call('POST', '/api/messages', c[DAVE], { from: DAVE, to: BOB, content: 'more rude words' });
+  const id = m.body.message.id;
+  assert.equal((await call('POST', '/api/reports', c[BOB], { content_type: 'message', content_id: id, reason: 'spam', details: 'again' })).status, 200);
+  const q = await call('GET', '/api/admin/reports?reason=spam', c[CARL]);
+  assert.equal(q.status, 200);
+  assert.ok(q.body.reports.length >= 1 && q.body.reports.every((r) => r.reason === 'spam'), 'reason filter');
+  assert.ok(q.body.reasons.includes('harassment') && q.body.reasons.includes('spam'));
+  assert.equal(typeof q.body.last_resolved_at, 'number', 'an earlier report was resolved');
+  assert.equal((await call('GET', '/api/admin/reports?reason=' + encodeURIComponent("x' OR 1=1"), c[CARL])).body.reports.length > 0, true, 'a bad reason is ignored, not injected');
+  const report = q.body.reports.find((r) => String(r.content_id) === String(id));
+
+  const ctx = await call('GET', `/api/admin/reports/${report.id}/context`, c[CARL]);
+  assert.equal(ctx.status, 200, JSON.stringify(ctx.body));
+  assert.equal(ctx.body.reports.length, 1);
+  assert.equal(ctx.body.reports[0].reporter, BOB);
+  assert.equal(ctx.body.author.username, DAVE);
+  assert.ok(ctx.body.author.prior_reports >= 1, 'the earlier message report counts');
+  assert.ok(ctx.body.author.prior_removals >= 1, 'it was removed');
+  assert.ok(ctx.body.author.warnings >= 1);
+  assert.deepEqual(ctx.body.notes, []);
+
+  assert.equal((await call('POST', `/api/admin/reports/${report.id}/notes`, c[CARL], { body: '' })).status, 400);
+  const n = await call('POST', `/api/admin/reports/${report.id}/notes`, c[CARL], { body: 'Second time this week.' });
+  assert.equal(n.status, 200, JSON.stringify(n.body));
+  assert.equal(n.body.note.author, CARL);
+  assert.equal((await call('GET', `/api/admin/reports/${report.id}/context`, c[CARL])).body.notes[0].body, 'Second time this week.');
+  assert.equal((await call('GET', `/api/admin/reports/${report.id}/context`, c.erin)).status, 404, 'members cannot read it');
+  assert.equal((await call('POST', `/api/admin/reports/${report.id}/notes`, c.erin, { body: 'x' })).status, 404);
+  assert.equal((await call('GET', '/api/admin/reports/999999/context', c[CARL])).status, 404);
 });
 
 test('announcements: banner + broadcast; pinning is owner-only', async () => {
@@ -455,6 +492,9 @@ test('announcements carry a tone: old colours map to info, success or warning', 
   assert.equal(byBody['Pinned by owner'], 'info', 'the old default (brand) is info');
   const st = await call('GET', '/api/site/status', c[DAVE]);
   assert.ok(st.body.banners.every((b) => ['info', 'success', 'warning'].includes(b.tone)));
+  // The list says how many members a broadcast reaches (06 F8: "Send to n members?").
+  assert.equal(typeof list.body.members, 'number');
+  assert.ok(list.body.members >= 3, `members: ${list.body.members}`);
 });
 
 test('runner health: the hourly checks are listed per runner', async () => {
@@ -513,8 +553,11 @@ test('client: /admin is gated before its chunk loads, and admin UI is staff-only
   const routes = read('routes.ts');
   const common = routes.match(/COMMON_ROUTES = \[([^\]]*)\]/)[1];
   assert.doesNotMatch(common, /admin/);
-  // Menu / palette entries require staff (and disappear in "view as member").
-  assert.match(read('components/layout/UserMenu.tsx'), /isStaff &&/);
+  // Menu / palette entries require staff (and disappear in "view as member"). Ink is the only
+  // look (13b): the You sheet's Admin row, and the palette's staff places.
+  assert.match(read('components/shell/YouSheet.tsx'), /isStaff && <Row to="\/admin"/);
+  assert.match(read('components/shell/palette/Palette.tsx'), /staffItems\(isStaff, previewAsMember/);
+  assert.match(read('components/shell/palette/Palette.tsx'), /p\.staffOnly && !isStaff/);
   // Search (top bar and palette) builds its page list in one place.
   const sources = read('components/layout/searchSources.ts');
   assert.match(sources, /isStaff \? \[\{ \.\.\.ADMIN_ITEM/);
@@ -523,9 +566,8 @@ test('client: /admin is gated before its chunk loads, and admin UI is staff-only
   assert.match(sources, /pathOn\(i\.to\)/);
   assert.match(read('context/SiteContext.tsx'), /pathOn: \(path\) => \{[\s\S]*featureForPath\(path[\s\S]*blockedFor\(path\)/);
   // Hive runs as its own app now: no menu item, search entry, Dock item or route here.
-  for (const file of ['components/layout/searchSources.ts', 'components/layout/UserMenu.tsx', 'components/layout/Deck.tsx', 'components/layout/dockStore.ts', 'components/admin/AdminRoute.tsx', 'App.tsx', 'routes.ts', 'config/nav.ts', 'context/SiteContext.tsx']) {
+  for (const file of ['components/layout/searchSources.ts', 'components/shell/YouSheet.tsx', 'components/shell/nav.ts', 'components/shell/palette/Palette.tsx', 'components/layout/dockStore.ts', 'components/admin/AdminRoute.tsx', 'App.tsx', 'routes.ts', 'config/nav.ts', 'context/SiteContext.tsx']) {
     assert.doesNotMatch(read(file), /mayHive|HIVE_ITEM|hiveOnly|HiveRoute|['"]\/hive/, `${file} still points at Hive`);
   }
-  assert.match(read('components/layout/CommandPalette.tsx'), /usePageEntries\(\)/);
   assert.match(read('context/SiteContext.tsx'), /isStaff: !preview/);
 });

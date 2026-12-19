@@ -75,6 +75,7 @@ content/engineering/<module>/<lesson>/
   code/<file>.js     the lesson's code (comments in it are message ids, see §5)
   scenes.ts          scripts that drive the views (no prose)
   deeper.ts          run checks of the Go deeper problems, when any is checked by running
+  variants.ts        the check's seeded variants, when a check answer is "variant" (§6 rule 16)
 content/engineering/<module>/lab/
   lab.json           the module's lab: starter files, visible and hidden test ids, limits
   en.md              the task and one line per test (blocks "task" and "test <id>")
@@ -324,9 +325,18 @@ Fails the build when any of these is false:
    3–12 questions, each answer one of its options) whose language files have
    the `placement` block, each question, and each option with its why.
 
+16. Seeded variants (`VALUE.md` V2, `CONTRACTS.md` C6): a check answer of
+   `"variant"` has its function in the lesson's `variants.ts`; 100 seeds
+   each give a solvable variant (every such question has exactly one right
+   option, worked out by the engines, and no two options of a question read
+   the same once the values are in); the same seed gives the same variant;
+   and every `{name}` the check's text uses is a value the variant has. The
+   tests draw 1,000 seeds (`tests/engineering-variants.test.js`).
+
 Rules 1–12 are enforced from P02 on; rules 13 and 14 since P46, which added
 the `deeper` part, the module `lab` and `coverage.json` to the format; rule
-15 since P08, which added the placement check.
+15 since P08, which added the placement check; rule 16 since P33, which
+added seeded variants.
 
 Problems in the shared files (`languages.json`, `rules.json`, the glossary,
 misconceptions, `superseded.json`) and in the interface words (every message
