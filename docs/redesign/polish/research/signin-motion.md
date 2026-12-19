@@ -3,8 +3,9 @@
 Owner's ask (2026-12-19): the sign-in page should not be "static, just two
 boxes"; it should change continuously, look very minimal and premium, with the
 equations under the lessons dynamic; it must not scroll ("one complete page");
-keep the look it had (one centred card, cards either side), made richer; keep
-Google and GitHub as they were.
+keep the look it had (one centred card), made richer; keep Google and GitHub as
+they were. Then: "remove these boxes and keep more equations in the background
+itself, very dim and very premium; more variety, very dynamic".
 
 ## What the research said
 
@@ -14,10 +15,12 @@ Google and GitHub as they were.
   https://ui.aceternity.com/blocks/login-and-signup-sections/premium-auth-split;
   21st.dev auth blocks, https://21st.dev/@shadcn/components/auth-1.md;
   examples in https://eleken.co/blog-posts/login-page-examples).
-- An animated side should teach or show the product, not decorate
+- Motion beside a form should show the product, not decorate
   (https://superdesign.dev/library/playful-split-layout-login,
-  https://www.mockplus.com/blog/post/split-screen-web-design). Ours plays real
-  lessons with true numbers.
+  https://www.mockplus.com/blog/post/split-screen-web-design). Ours writes real
+  computer-science results, every line true.
+- Many small moving pieces are cheapest on one canvas, not as page elements
+  (the site's own measurement of its old speck canvas).
 - One screen on phones: size the page with `svh` (the height with the browser's
   bars showing), with a `vh` fallback; `dvh` changes as the bars move and ignores
   the keyboard
@@ -29,16 +32,18 @@ Google and GitHub as they were.
 
 ## What was built
 
-- `components/auth/ink/LiveLesson.tsx` and `live-lesson.css`: a white card with a
-  tinted stage. Five lessons in turn (binary search, BFS, merge sort, DP
-  Fibonacci, Boolean algebra); each step moves the picture, says what happened,
-  and writes the next line of the derivation (T(n) = T(n/2) + 1 … O(log n)).
-  The left card starts at binary search, the right at merge sort. One Pause
-  stops both. They stop while the tab is hidden or the card is off screen. Under
-  reduced motion nothing slides or floats, but the steps still change (the
-  owner wants it alive).
-- Narrow screens (under 1120 px, at least 820 px tall): one slim strip under the
-  card with the lesson's name and its newest line.
+- `components/auth/ink/EquationField.tsx`: one canvas behind the page. About
+  one piece per 52,000 px² (5 to 22) appears around the form, never over it or
+  the top row: equations in the reading serif (recurrences, graph identities,
+  Boolean algebra, probability, Amdahl and Little's laws, automata), lines of
+  code in the code face, and small sketches that draw themselves (a sorted array
+  with a pointer, a tree, a graph, n / n log n / n² growing, a matrix). Each
+  writes in from the left with a thin pen line, rests, drifts up 14 px and
+  fades; another appears elsewhere, never a copy of one on screen. Ink at 12%
+  (14% in dark), about one in five in a lesson tone. 30 frames a second, stops
+  while the tab is hidden or the Pause in the corner is pressed. Under reduced
+  motion nothing slides or wipes; pieces only fade, slowly. The landing's rising
+  symbols are hidden on this page; the drifting light and dots stay.
 - One screen: `.ai-page` is `100svh` and hides overflow; spacing uses
   `clamp(…vh…)`; on short screens the mark steps aside (the wordmark is at the
   top already) and controls are 44 px. Sign-up, the tallest step, also moves

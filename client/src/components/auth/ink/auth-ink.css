@@ -93,22 +93,20 @@
 }
 @keyframes ai-rise { from { opacity: 0; transform: translateY(16px); } }
 
-/* Two live lesson cards either side, floating, always changing; wide screens only (live-lesson.css). */
-:root[data-ui='ink'] .ai-decor { display: none; }
-@media (min-width: 1120px) and (min-height: 560px) {
-  :root[data-ui='ink'] .ai-decor { display: block; position: absolute; inset: 0; pointer-events: none; }
-  :root[data-ui='ink'] .ai-decor-l,
-  :root[data-ui='ink'] .ai-decor-r { position: absolute; display: grid; justify-items: end; gap: 10px; }
-  :root[data-ui='ink'] .ai-decor-l { right: calc(50% + 264px); top: clamp(8px, 7%, 72px); }
-  :root[data-ui='ink'] .ai-decor-r { left: calc(50% + 264px); bottom: clamp(8px, 7%, 72px); }
-  :root[data-ui='ink'] .ai-decor .ll-pause { pointer-events: auto; }
+/* The background's dim field of equations (EquationField.tsx), under the page's content.
+   The landing's rising symbols are left out here: the equations take their place. */
+:root[data-ui='ink'] .ai-eqfield { position: absolute; inset: 0; z-index: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
+:root[data-ui='ink'] .ai-page .bd-glyphs { display: none; }
+:root[data-ui='ink'] .ai-top, :root[data-ui='ink'] .ai-body, :root[data-ui='ink'] .ai-foot { position: relative; z-index: 1; }
+/* One quiet Pause for the moving background (WCAG 2.2.2), bottom right. */
+:root[data-ui='ink'] .ai-pause {
+  position: absolute; z-index: 2; inset-inline-end: 16px; inset-block-end: 14px;
+  display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; border: 0; border-radius: var(--r-full);
+  background-color: color-mix(in oklab, var(--lp-card) 80%, transparent); color: var(--text-2); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1); cursor: pointer;
 }
-/* Narrow screens: one slim strip under the card, when there is room for it. */
-:root[data-ui='ink'] .ai-strip { display: none; }
-@media (max-width: 1119.98px) and (min-height: 820px) {
-  :root[data-ui='ink'] .ai-strip { display: flex; align-items: center; gap: var(--s2); margin-block-start: clamp(10px, 2vh, 20px); min-inline-size: 0; }
-  :root[data-ui='ink'] .ai-page:has(#new-email) .ai-strip { display: none; }
-}
+:root[data-ui='ink'] .ai-pause:hover { color: var(--text); background-color: var(--lp-card); }
+:root[data-ui='ink'] .ai-pause:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+@media (max-width: 639px) { :root[data-ui='ink'] .ai-pause { inset-inline-end: 10px; inset-block-end: 8px; inline-size: 28px; block-size: 28px; } }
 
 :root[data-ui='ink'] .ai-foot {
   display: grid;

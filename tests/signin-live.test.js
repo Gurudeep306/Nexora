@@ -1,5 +1,5 @@
 // The sign-in page (owner, 2026-12-19): never static, one screen with no scrolling,
-// the centred card with live lesson cards beside it, providers full width.
+// the centred card alone over a dim, moving field of equations, providers full width.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 const read = (p) => readFileSync(new URL(`../client/src/${p}`, import.meta.url), 'utf8')
 const frame = read('components/auth/ink/AuthFrame.tsx')
 const css = read('components/auth/ink/auth-ink.css')
-const live = read('components/auth/ink/LiveLesson.tsx')
+const field = read('components/auth/ink/EquationField.tsx')
 const auth = read('pages/auth/AuthInk.tsx')
 
 test('the page is one screen tall and does not scroll', () => {
@@ -17,18 +17,19 @@ test('the page is one screen tall and does not scroll', () => {
   assert.doesNotMatch(page, /min-height: 100dvh/)
 })
 
-test('two live lesson cards play beside the form, with one pause', () => {
-  assert.equal((frame.match(/<LiveLesson /g) || []).length, 2)
-  assert.match(frame, /<LessonStrip /)
-  assert.match(frame, /<LessonsPause /)
-  assert.doesNotMatch(frame, /LessonCard|ArtSearch|ArtBfs/)
+test('no boxes beside the form: a dim field of equations behind it, with a pause', () => {
+  assert.match(frame, /<EquationField /)
+  assert.match(frame, /className="ai-pause"/)
+  assert.doesNotMatch(frame, /LiveLesson|LessonCard|ArtSearch|ArtBfs|ai-decor/)
 })
 
-test('every lesson writes a line of working on each step', () => {
-  const frames = live.match(/\{ say: '[^']+', eq: </g) || []
-  assert.ok(frames.length >= 18, `expected the lessons' frames, found ${frames.length}`)
-  assert.match(live, /visibilitychange/)
-  assert.match(live, /IntersectionObserver/)
+test('the field is varied, true, keeps clear of the form and stops when hidden', () => {
+  const eqs = field.slice(field.indexOf('const EQS'), field.indexOf('const CODE')).match(/'[^']+'/g) || []
+  assert.ok(eqs.length >= 30, `expected many equations, found ${eqs.length}`)
+  for (const k of ['array', 'tree', 'graph', 'plot', 'matrix']) assert.match(field, new RegExp(`'${k}'`))
+  assert.match(frame, /avoid="\.ai-col/)
+  assert.match(field, /visibilitychange/)
+  assert.match(field, /prefers-reduced-motion/)
 })
 
 test('Google and GitHub stay full width, one under the other', () => {

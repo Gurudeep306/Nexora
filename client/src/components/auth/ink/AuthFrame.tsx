@@ -2,11 +2,11 @@
   Nexora Ink: the bare frame of every sign-in screen (docs/redesign/06 B0).
   In the landing's look (owner's pick 2026-12-18, Brilliant's style; research in
   docs/redesign/polish/research/landing-signin.md): warm paper, the wordmark top
-  left, Light · Dark top right, one centred white card. Either side, on wide
-  screens, a lesson card floats and keeps changing: five real lessons in turn, each
-  writing its working line by line (owner's ask 2026-12-19: never static, minimal,
-  the equations dynamic; LiveLesson.tsx). Narrow screens get one slim strip with
-  the newest line under the card. The page is one screen tall and never scrolls
+  left, Light · Dark top right, one centred white card. Behind it, no boxes: the
+  drifting light and dots, and a dim field of equations, code and small sketches
+  that keep writing themselves around the form (owner's ask 2026-12-19: very dim,
+  very premium, varied and always moving; EquationField.tsx). One small Pause in
+  the corner. The page is one screen tall and never scrolls
   (docs/redesign/polish/research/signin-motion.md). One footer line. Nothing
   else: no sidebar, top bar, ⌘K, Ask or mic.
 */
@@ -17,11 +17,10 @@ import { MARK_DOT, MARK_G, MARK_N } from '@/components/brand/traversal'
 import { LogoMark } from '@/components/brand/Logo'
 import { DESKTOP_DOWNLOADS, detectDesktopOs, inDesktopApp, type DesktopOs } from '@/lib/desktopApp'
 import { Icon } from '@/components/icon/Icon'
-import { CircleAlert, Info } from '@/components/icon/lucide'
+import { CircleAlert, Info, Pause, Play } from '@/components/icon/lucide'
 import { Backdrop } from '@/pages/landing/Backdrop'
-import { LessonStrip, LessonsPause, LiveLesson, LESSON_NAMES } from './LiveLesson'
+import { EquationField } from './EquationField'
 import './auth-ink.css'
-import './live-lesson.css'
 
 const SIGNED_KEY = 'nexora:signed'
 
@@ -67,28 +66,13 @@ function AppLinks() {
   )
 }
 
-/** Two lesson cards floating either side of the form on wide screens, each always playing. */
-function Decor({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
-  return (
-    <div className="ai-decor">
-      <p className="sr-only">Short lessons play beside the form: {LESSON_NAMES.join(', ')}, each with its working.</p>
-      <div className="ai-decor-l">
-        <LiveLesson start={0} paused={paused} side="l" />
-      </div>
-      <div className="ai-decor-r">
-        <LiveLesson start={2} paused={paused} side="r" />
-        <LessonsPause paused={paused} onToggle={onToggle} />
-      </div>
-    </div>
-  )
-}
-
 export function AuthFrame({ children, colophon = true }: { children: ReactNode; colophon?: boolean }) {
   const [paused, setPaused] = useState(false)
   const toggle = () => setPaused((p) => !p)
   return (
     <div className="ai-page">
       <Backdrop />
+      {colophon && <EquationField paused={paused} avoid=".ai-col, .ai-top > *, .ai-foot > *" />}
       <a className="ai-skip" href="#ai-form">
         Skip to sign-in
       </a>
@@ -100,21 +84,20 @@ export function AuthFrame({ children, colophon = true }: { children: ReactNode; 
         <ModeSwitch />
       </header>
       <main className="ai-body">
-        {colophon && <Decor paused={paused} onToggle={toggle} />}
         <div className="ai-col" id="ai-form">
           {children}
         </div>
-        {colophon && (
-          <div className="ai-strip">
-            <LessonStrip paused={paused} />
-            <LessonsPause paused={paused} onToggle={toggle} />
-          </div>
-        )}
+
       </main>
       <footer className="ai-foot">
         <p>Passwords are stored hashed. Reset links work once and expire in 30 minutes.</p>
         {colophon && <AppLinks />}
       </footer>
+      {colophon && (
+        <button type="button" className="ai-pause" onClick={toggle} aria-pressed={paused} aria-label={paused ? 'Play the background' : 'Pause the background'}>
+          <Icon icon={paused ? Play : Pause} size={16} />
+        </button>
+      )}
     </div>
   )
 }
