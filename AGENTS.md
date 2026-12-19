@@ -683,7 +683,10 @@ the model farm.
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
   `docs/ai-courses/AGENT_RULES.md`.
-- **Nexora Engineering (being built; first lesson published):** a course on how
+- **Nexora Engineering (being built; first lesson published):** shown to
+  learners as **"How Software Works"** (line: "From one request to designing
+  whole systems"; its Module 11 is "Designing real systems"); every id, file
+  name, API route and `/engineering` address keeps the old name. A course on how
   software works end to end (a request through browser, network, server and
   database; systems, debugging, using AI well), taught with live,
   deterministic engines instead of videos. The whole plan is in
@@ -699,7 +702,7 @@ the model farm.
   `src/authz/access.js`), and their device progress joins their account on
   sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done
   only when earned: every prediction, AI check, the check and one drill), and
-  its place in Courses ("Nexora Engineering"), Explore and search, and
+  its place in Courses ("How Software Works"), Explore and search, and
   "Ask about this" under the stage (answers from the engine record first, then
   Guru on free models with a Leak Guard and a daily share,
   `POST /api/engineering/ask`; stage controls are voice actions, and a spoken

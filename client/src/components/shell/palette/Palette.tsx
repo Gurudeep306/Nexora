@@ -122,7 +122,7 @@ interface Person { username: string; display_name?: string | null }
 const EXTRA_PLACES: { label: string; to: string; icon: LineIconName }[] = [
   { label: 'Past GATE questions', to: '/gate/pyqs', icon: 'gate' },
   { label: 'Review queue', to: '/gate/review', icon: 'review' },
-  { label: 'Engineering', to: '/engineering', icon: 'courses' },
+  { label: 'How Software Works', to: '/engineering', icon: 'courses' },
   { label: 'Contests', to: '/contests', icon: 'practice' },
 ]
 
