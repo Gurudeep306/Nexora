@@ -53,7 +53,7 @@ jobs:
       # The server's Caddy config (deploy/lab-net/Caddyfile), run for real with
       # the same add-ons setup.sh installs: the layer-4 pass-through for
       # hello.lab and the probe names, checked end to end.
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
           cache: false

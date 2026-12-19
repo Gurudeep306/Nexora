@@ -112,7 +112,7 @@ jobs:
       # The cited sources' text, kept between runs: a source site that is briefly
       # down no longer fails the check once it has been read (rule 9 reads this cache).
       - name: Engineering sources cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/engineering-sources
           key: engineering-sources-${{ hashFiles('content/engineering/**/lesson.json') }}
