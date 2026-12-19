@@ -506,7 +506,7 @@ function Topics() {
           <Stop />
         </h2>
         <p className="li-sub">
-          {C.subjects} subjects in {C.chapters} chapters, linked by what each one needs first. Nothing is locked.
+          {C.ready} courses written so far, {C.chapters} chapters and every one open. {C.subjects - C.ready} more subjects are on the way.
         </p>
       </div>
       <div className="li-tabs" role="tablist" aria-label="Topics">
@@ -542,7 +542,7 @@ function Topics() {
           ))}
         </ul>
         <Link to="/courses" className="li-btn2">
-          See all {C.subjects} subjects
+          See the courses
         </Link>
       </div>
     </section>
