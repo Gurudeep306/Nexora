@@ -155,6 +155,18 @@ export function Stage({ session, s, layout, pinned, onPin }: { session: LiveSess
           ? 16 / 10
           : 16 / 9
   let box = fit(Math.max(1, main.length + (alone ? 1 : 0)), areaW, areaH, aspect)
+  // The gallery grows its tiles to fill the stage (videos crop to cover), so no
+  // empty bands sit above and below (plan 05 §16). The shape stays between 3:4
+  // and 2:1 so a face is never squeezed into a sliver.
+  if (mode === 'gallery' && !alone && main.length > 0) {
+    const cols = Math.max(1, box.cols)
+    const rows = Math.ceil(main.length / cols)
+    let tw = (areaW - 10 * (cols - 1)) / cols
+    let th = (areaH - 10 * (rows - 1)) / rows
+    if (tw / th > 2) tw = th * 2
+    if (tw / th < 0.75) th = tw / 0.75
+    if (tw > 0 && th > 0) box = { cols, tw: Math.floor(tw), th: Math.floor(th) }
+  }
   // Upright tablet or phone: a wide screen leaves empty bands above and below.
   // The screen goes to the top at full width and the people fill the rest as
   // a grid, so no part of the window is wasted.
@@ -174,6 +186,21 @@ export function Stage({ session, s, layout, pinned, onPin }: { session: LiveSess
     }
   }
 
+  // Alone: the invitation fills the middle and your own camera floats small in
+  // the corner (plan 05 §16, §21), not a half-and-half split.
+  if (alone) {
+    return (
+      <div ref={ref} className="lv-stage lv-alone" data-mode="alone">
+        <Invite code={session.code} compact={size.h < 420 || size.w < 520} />
+        {main.map((t) => (
+          <div key={t.key} className="lv-selfview">
+            <Tile t={t} s={s} session={session} pinned={pinned === t.key} onPin={onPin} onAspect={onAspect} />
+          </div>
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div ref={ref} className={cn('lv-stage', side ? 'is-side' : 'is-bottom', peopleGrid && 'is-stacked')} data-mode={mode}>
       <div className="lv-main" style={{ width: areaW, height: mainH }}>
@@ -182,7 +209,6 @@ export function Stage({ session, s, layout, pinned, onPin }: { session: LiveSess
           {main.map((t) => (
             <Tile key={t.key} t={t} s={s} session={session} pinned={pinned === t.key} onPin={onPin} onAspect={onAspect} big />
           ))}
-          {alone && <Invite code={session.code} compact={box.th < 300} />}
         </div>
         {pages > 1 && (
           <div className="lv-pager">
@@ -287,8 +313,8 @@ function Tile({ t, s, session, pinned, onPin, onAspect, big = false }: { t: Tile
         <span className="lv-name">
           {t.screen && <KindIcon className="size-3.5 shrink-0" aria-hidden="true" />}
           {!t.screen && !p.mic && <MicOff className="size-3.5 shrink-0 text-state-error" aria-label="Mic off" />}
-          {!t.screen && p.mic && (
-            <span role="img" className={cn('lv-voice', speaking && 'is-on')} aria-label={speaking ? 'Speaking' : 'Mic on'}>
+          {!t.screen && p.mic && speaking && (
+            <span role="img" className="lv-voice is-on" aria-label="Speaking">
               <i />
               <i />
               <i />
@@ -296,7 +322,6 @@ function Tile({ t, s, session, pinned, onPin, onAspect, big = false }: { t: Tile
           )}
           {spot && <Star className="size-3.5 shrink-0" aria-label="In the spotlight" />}
           <span className="truncate">{label}</span>
-          {!t.screen && p.role !== 'member' && <span className="lv-role">{p.role === 'host' ? 'Host' : 'Co-host'}</span>}
         </span>
       </div>
       {selfScreen && (
@@ -346,7 +371,7 @@ function Invite({ code, compact }: { code: string; compact: boolean }) {
       <div className="lv-invite-text">
         <p className="ed-label m-0">Waiting for others</p>
         <p className="lv-invite-title">Invite your study group</p>
-        <p className="lv-invite-code" aria-label={`Room code ${code.split('').join(' ')}`}>
+        <p className="lv-invite-code" aria-label={`Room code ${code.split('').join(' ')}`} translate="no">
           {code}
         </p>
         <button type="button" className="lv-chip-btn" onClick={() => void navigator.clipboard?.writeText(url).then(() => toast.success('Link copied', 'Send it to your group.'))}>

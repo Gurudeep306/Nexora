@@ -43,9 +43,8 @@ import { ChatPanel, PeoplePanel, SettingsPanel, TabletPanel } from './Panels'
 import { InvitePanel } from './Invite'
 import { PollCard, QuestionPanel, TimerPill, ToolsPanel } from './Tools'
 import { Board, type BoardHandle } from './Board'
-import { LogoMark } from '@/components/brand/Logo'
 import { listDevices } from '../devices'
-import { ChevronUp, MonitorX } from 'lucide-react'
+import { ArrowLeft, ChevronUp, FileQuestion, MonitorX } from 'lucide-react'
 
 // The shared code pad brings Monaco: loaded only when someone opens it.
 const CodePad = lazy(() => import('./CodePad'))
@@ -243,8 +242,8 @@ export function Room({ session, s, onLeft }: { session: LiveSession; s: LiveStat
     <div className={cn('lv-room', panel && 'has-panel')}>
       <header className="lv-top">
         <div className="lv-top-title">
-          <Link to="/live" className="lv-top-mark" aria-label="NexoraGuru Live" title="Back to Live (the room keeps going)">
-            <LogoMark size={26} />
+          <Link to="/live" className="lv-top-mark" aria-label="Back to Live (the call keeps going)" title="Back to Live (the call keeps going)">
+            <ArrowLeft className="size-5" aria-hidden="true" />
           </Link>
           <div className="min-w-0">
             {/* One line: the site's headings balance-wrap, which a room's top bar has no room for. */}
@@ -389,18 +388,20 @@ export function Room({ session, s, onLeft }: { session: LiveSession; s: LiveStat
               <div className="lv-tabs" role="tablist" aria-label="Panel">
                 {(
                   [
-                    ['chat', 'Chat', s.unread],
-                    ['people', 'People', host ? s.waiting.length : 0],
-                    ['invite', 'Invite', 0],
-                    ...(s.room?.about ? ([['question', 'Question', 0]] as const) : []),
-                    ['tools', 'Tools', s.codeNew ? 1 : 0],
-                    ...(panel === 'tablet' ? ([['tablet', 'Tablet', 0]] as const) : []),
-                    ['settings', 'Settings', 0],
+                    ['chat', 'Chat', s.unread, MessageSquare],
+                    ['people', 'People', host ? s.waiting.length : 0, Users],
+                    ...(panel === 'invite' ? ([['invite', 'Invite', 0, UserPlus]] as const) : []),
+                    ...(s.room?.about ? ([['question', 'Question', 0, FileQuestion]] as const) : []),
+                    ['tools', 'Tools', s.codeNew ? 1 : 0, Wrench],
+                    ...(panel === 'tablet' ? ([['tablet', 'Tablet', 0, Tablet]] as const) : []),
+                    ['settings', 'Settings', 0, Settings],
                   ] as const
-                ).map(([id, label, n]) => (
-                  <button key={id} type="button" role="tab" aria-selected={panel === id} className={cn('lv-tab', panel === id && 'is-on')} onClick={() => setPanel(id)}>
-                    {label}
-                    {n > 0 && panel !== id && <span className="lv-tab-n">{n}</span>}
+                ).map(([id, label, n, Icon]) => (
+                  // Icon tabs, the open one with its name: nothing is cut short at any width (plan 05 §19).
+                  <button key={id} type="button" role="tab" aria-selected={panel === id} aria-label={n > 0 && panel !== id ? `${label}, ${n} new` : label} title={label} className={cn('lv-tab', panel === id && 'is-on')} onClick={() => setPanel(id)}>
+                    <Icon className="size-4" aria-hidden="true" />
+                    {panel === id && <span>{label}</span>}
+                    {n > 0 && panel !== id && <span className="lv-tab-n" aria-hidden="true">{n}</span>}
                   </button>
                 ))}
               </div>
@@ -428,12 +429,7 @@ export function Room({ session, s, onLeft }: { session: LiveSession; s: LiveStat
       </main>
 
       <section className="lv-controls" aria-label="Room controls">
-        <div className="lv-ctrl-left max-lg:hidden">
-          <span className="lv-people-n">
-            <Users className="size-4" aria-hidden="true" /> {people}
-          </span>
-        </div>
-        <div className="lv-ctrl-center lv-island" role="toolbar" aria-label="Controls">
+        <div className="lv-ctrl-center lv-island" role="toolbar" aria-label="Call controls">
           {viewer && (
             <span className="lv-watch-note">
               <Eye className="size-4" aria-hidden="true" /> Watching · raise your hand to ask
@@ -595,13 +591,10 @@ export function Room({ session, s, onLeft }: { session: LiveSession; s: LiveStat
               )}
             </MenuContent>
           </Menu>
-          <button type="button" className="lv-ctrl is-leave" onClick={() => (s.self?.role === 'host' ? setLeaving(true) : leave())} aria-label="Leave the room" title="Leave">
+          <button type="button" className="lv-ctrl is-leave" onClick={() => (s.self?.role === 'host' ? setLeaving(true) : leave())} aria-label="Leave call" title="Leave">
             <PhoneOff className="size-5" aria-hidden="true" />
             <span className="lv-ctrl-label">Leave</span>
           </button>
-        </div>
-        <div className="lv-ctrl-right max-lg:hidden">
-          {s.transport === 'mesh' && <span className="lv-hint">Small room</span>}
         </div>
       </section>
 
