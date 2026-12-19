@@ -4,7 +4,8 @@
   room, so the camera does not restart.
 */
 import { useEffect, useRef, useState } from 'react'
-import { Mic, MicOff, Video, VideoOff, Users, Lock } from 'lucide-react'
+import { ArrowLeft, Mic, MicOff, Video, VideoOff, Users, Lock } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Avatar } from '@/components/ui'
 import { useAuth } from '@/context/AuthContext'
 import { cn } from '@/lib/utils'
@@ -128,10 +129,12 @@ export function PreJoin({ room, onJoin, busy }: { room: LiveRoom; onJoin: (c: Jo
     savePrefs(p)
   }
 
-  const join = () => {
+  const join = (voiceOnly = false) => {
     handed.current = true
     if (!mic) tracks.current.mic?.stop()
-    onJoin({ mic, cam: cam && !voice, micTrack: mic ? tracks.current.mic : null, camTrack: cam ? tracks.current.cam : null })
+    if (voiceOnly) tracks.current.cam?.stop()
+    const withCam = cam && !voice && !voiceOnly
+    onJoin({ mic, cam: withCam, micTrack: mic ? tracks.current.mic : null, camTrack: withCam ? tracks.current.cam : null })
   }
 
   const shownLevel = mic && micT ? level : 0
@@ -140,12 +143,15 @@ export function PreJoin({ room, onJoin, busy }: { room: LiveRoom; onJoin: (c: Jo
   const knock = room.enter === 'knock'
   return (
     <div className="lv-pre">
+      <Link to="/live" className="lv-pre-back" aria-label="Back to Live">
+        <ArrowLeft className="size-4" aria-hidden="true" /> Live
+      </Link>
       <div className="lv-pre-preview lv-plate">
         <span className="lv-tick is-tl" aria-hidden="true" />
         <span className="lv-tick is-tr" aria-hidden="true" />
         <span className="lv-tick is-bl" aria-hidden="true" />
         <span className="lv-tick is-br" aria-hidden="true" />
-        <div className={cn('lv-pre-video', !shownCam && 'is-empty')}>
+        <div className={cn('lv-pre-video', !shownCam && 'is-empty')} aria-label="Your camera preview" role="group">
           {shownCam ? (
             <video ref={video} autoPlay playsInline muted className={cn('lv-video is-cam', prefs.mirror && 'is-mirror')} />
           ) : (
@@ -252,9 +258,14 @@ export function PreJoin({ room, onJoin, busy }: { room: LiveRoom; onJoin: (c: Jo
             <Lock className="size-4 shrink-0" aria-hidden="true" /> {room.locked ? 'The room is locked.' : 'This room is for invited people.'} The host will let you in.
           </p>
         )}
-        <button type="button" className="lv-join" onClick={join} disabled={busy}>
+        <button type="button" className="lv-join" onClick={() => join()} disabled={busy}>
           {busy ? 'Joining…' : knock ? 'Ask to join' : 'Join now'}
         </button>
+        {!voice && cam && !busy && (
+          <button type="button" className="lv-join-voice" onClick={() => join(true)}>
+            {knock ? 'Ask with voice only' : 'Join with voice only'}
+          </button>
+        )}
         <p className="lv-hint">
           Host: {room.hostInfo?.name ?? room.host}.<span className="max-md:hidden"> Keys in the room: M mic, V video, H hand, C chat.</span>
         </p>
