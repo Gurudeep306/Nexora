@@ -79,13 +79,12 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
         <Suspense fallback={<span className="tb-slot" aria-hidden="true" />}>
           <VoiceButton />
         </Suspense>
+        {/* Admin is named, not just an icon: the owner could not find it as a bare key (2026-12-19). */}
         {isStaff && (
-          <Tooltip>
-            <TooltipTrigger render={<Link to="/admin" className="tb-icon" aria-label="Admin" {...prefetchIntent('/admin')} />}>
-              <Icon line="admin" size={16} />
-            </TooltipTrigger>
-            <TooltipContent side="bottom">Admin</TooltipContent>
-          </Tooltip>
+          <Link to="/admin" className="tb-ask" {...prefetchIntent('/admin')}>
+            <Icon line="admin" size={16} />
+            Admin
+          </Link>
         )}
         <InboxBell />
         {user && timerOn && <FocusTimer />}
