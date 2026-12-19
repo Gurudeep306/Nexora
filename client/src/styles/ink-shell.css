@@ -286,6 +286,8 @@
   font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer;
 }
 :root[data-ui='ink'] .tb-ask:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] a.tb-ask { padding-inline: var(--s2); text-decoration: none; }
+:root[data-ui='ink'] a.tb-ask:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
 
 /* ── Page header (§19) ──────────────────────────────────────────────────── */
 
