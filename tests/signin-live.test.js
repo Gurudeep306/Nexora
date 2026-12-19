@@ -28,6 +28,9 @@ test('the field is varied, true, keeps clear of the form and stops when hidden',
   assert.ok(eqs.length >= 30, `expected many equations, found ${eqs.length}`)
   for (const k of ['array', 'tree', 'graph', 'plot', 'matrix']) assert.match(field, new RegExp(`'${k}'`))
   assert.match(frame, /avoid="\.ai-col/)
+  // The form can grow after pieces are placed (buttons load late): pieces it reaches fade out.
+  assert.match(field, /lastCheck/)
+  assert.match(field, /p\.life = Math\.min\(p\.life/)
   assert.match(field, /visibilitychange/)
   assert.match(field, /prefers-reduced-motion/)
 })

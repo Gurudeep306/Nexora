@@ -113,6 +113,7 @@ export function EquationField({ paused = false, avoid }: { paused?: boolean; avo
     let pieces: Piece[] = []
     let raf = 0
     let last = 0
+    let lastCheck = 0
     let visible = document.visibilityState === 'visible'
     let onScreen = true
     const serif = () => getComputedStyle(host).getPropertyValue('--font-read').trim() || 'Georgia, serif'
@@ -361,6 +362,16 @@ export function EquationField({ paused = false, avoid }: { paused?: boolean; avo
       const still = reduced.matches
       const base = dark ? 0.14 : 0.12
       pieces = pieces.filter((p) => now - p.born < p.life)
+      // The form can grow after pieces were placed (the sign-in buttons load, a step changes):
+      // any piece it now reaches fades out at once.
+      if (now - lastCheck > 400) {
+        lastCheck = now
+        const boxes = blocked()
+        for (const p of pieces) {
+          const box = { x: p.x, y: p.y - 14, w: p.w, h: p.h + 30 }
+          if (boxes.some((b) => hits(box, b))) p.life = Math.min(p.life, Math.max(0, now - p.born) + 500)
+        }
+      }
       fill(now, false)
       for (const p of pieces) {
         const age = now - p.born
