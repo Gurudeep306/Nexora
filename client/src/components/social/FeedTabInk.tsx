@@ -11,6 +11,8 @@
   row (action order, hover cards, "Show fewer like this") under useInk()
   and is flattened by feed-ink.css. Keys: feed/feedInk.ts.
 */
+import { Illustrated } from '@/components/page/Illustrated'
+import type { LiveRoom } from '@/live/api'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowUp, Compass, UserPlus } from '@/components/icon/lucide'
@@ -37,12 +39,12 @@ const VIEWS: { id: View; label: string }[] = [
 ]
 const API_TAB: Record<View, string> = { following: 'home', explore: 'explore', saved: 'saved' }
 
-function Empty({ text, action }: { text: string; action?: React.ReactNode }) {
+/** An empty feed: the site's illustrated empty state (Saved, Analytics, Live use the same). */
+function Empty({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {
   return (
-    <div className="fdi-empty">
-      <p>{text}</p>
+    <Illustrated scene="people" as="h3" title={title} text={text}>
       {action}
-    </div>
+    </Illustrated>
   )
 }
 
@@ -57,7 +59,7 @@ function TopicsRail() {
   }, [])
   if (!tags?.length) return null
   return (
-    <section className="fdi-rail-block" aria-labelledby="fdi-topics">
+    <section className="fdi-rail-block fdi-card" aria-labelledby="fdi-topics">
       <h2 id="fdi-topics" className="fdi-rail-h">
         Topics this week
       </h2>
@@ -75,7 +77,43 @@ function TopicsRail() {
   )
 }
 
-/** People to follow (Explore only), three rows; not drawn when empty. */
+/** Rooms people are studying in right now, one tap to join; else a way to start one (2026-12-19). */
+function LiveNowRail() {
+  const [rooms, setRooms] = useState<LiveRoom[] | null>(null)
+  useEffect(() => {
+    api
+      .get<{ live?: LiveRoom[] }>('/api/live/rooms')
+      .then((r) => setRooms(r.live ?? []))
+      .catch(() => setRooms([]))
+  }, [])
+  if (!rooms) return null
+  return (
+    <section className="fdi-rail-block fdi-card" aria-labelledby="fdi-live">
+      <h2 id="fdi-live" className="fdi-rail-h">
+        Live rooms now
+      </h2>
+      {rooms.length ? (
+        <ul className="fdi-live">
+          {rooms.slice(0, 3).map((r) => (
+            <li key={r.code}>
+              <Link to={`/live/${r.code}`}>
+                <span className="fdi-live-dot" aria-hidden="true" />
+                <span className="fdi-live-name">{r.title}</span>
+                <span className="fdi-live-n tnum">{r.people ?? 0} in</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="fdi-rail-p">
+          No open rooms right now. <Link to="/live">Start one</Link> and study together.
+        </p>
+      )}
+    </section>
+  )
+}
+
+/** People to follow, three rows; not drawn when empty. */
 function PeopleToFollow() {
   const [users, setUsers] = useState<(SocialUser & { reason: string })[] | null>(null)
   useEffect(() => {
@@ -86,7 +124,7 @@ function PeopleToFollow() {
   }, [])
   if (!users?.length) return null
   return (
-    <section className="fdi-rail-block" aria-labelledby="fdi-people">
+    <section className="fdi-rail-block fdi-card" aria-labelledby="fdi-people">
       <h2 id="fdi-people" className="fdi-rail-h">
         People to follow
       </h2>
@@ -179,6 +217,7 @@ export function FeedTabInk({ me }: { me: string }) {
   const empty =
     view === 'following' ? (
       <Empty
+        title="Your feed is quiet"
         text="Follow people or topics to fill this."
         action={
           <Button variant="outline" size="sm" onClick={() => setView('explore')}>
@@ -188,9 +227,9 @@ export function FeedTabInk({ me }: { me: string }) {
         }
       />
     ) : view === 'explore' ? (
-      <Empty text="Nothing new this week. Be the first to share what you learned." />
+      <Empty title="Nothing new this week" text="Be the first to share what you learned." />
     ) : (
-      <Empty text="Nothing saved yet. Save a post with its bookmark to keep it here." />
+      <Empty title="Nothing saved yet" text="Save a post with its bookmark to keep it here." />
     )
 
   return (
@@ -232,8 +271,9 @@ export function FeedTabInk({ me }: { me: string }) {
       {wide && (
         <aside className="fdi-rail" aria-label="Discover">
           <SocialSearch />
+          <LiveNowRail />
           <TopicsRail />
-          {view === 'explore' && <PeopleToFollow />}
+          <PeopleToFollow />
           {view === 'following' && !list.loading && list.items.length === 0 && (
             <Link to="/social?tab=search" className="fdi-find">
               <Icon icon={UserPlus} size={16} />
