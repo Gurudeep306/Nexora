@@ -24,6 +24,7 @@ import { engineeringHref } from './href'
 import { joinDeviceProgress, type Joined } from './player/join'
 import { HUB_OPEN } from './release'
 import { moduleOf, PLAN } from './hub/curriculum'
+import { useCrumbs } from '@/components/shell/crumbsStore'
 
 const HubPage = lazy(() => import('./hub/HubPage'))
 const ModulePage = lazy(() => import('./hub/ModulePage'))
@@ -91,6 +92,19 @@ export default function EngineeringPage() {
     </div>
   )
   const found = slug ? course.find(slug) : null
+  // The trail names the module and the lesson ("HTTP in depth › Why does refreshing a payment page warn
+  // you?"), not the address ("02 01 refresh warning").
+  const lessonId = slug?.match(/^(\d{2}-\d{2})-/)?.[1]
+  const mod = slug ? (moduleOf(PLAN, slug) ?? (lessonId ? PLAN.modules.find((m) => m.lessons.some((l) => l.id === lessonId)) ?? null : null)) : null
+  const planned = lessonId && mod ? mod.lessons.find((l) => l.id === lessonId) : null
+  useCrumbs(
+    mod
+      ? [
+          { label: 'How Software Works', to: '/engineering' },
+          ...(planned ? [{ label: mod.title, to: `/engineering/${mod.id}` }, { label: planned.question }] : [{ label: mod.title }]),
+        ]
+      : null,
+  )
   // the pages around the lessons (P30): open to everyone (release.ts), to staff when it is off
   if (!found && (HUB_OPEN || isStaff)) {
     const page = !slug ? <HubPage /> : slug === 'interview' ? <InterviewPage /> : slug === 'labs' ? <LabsPage /> : moduleOf(PLAN, slug) ? <ModulePage id={slug} /> : null
