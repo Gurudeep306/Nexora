@@ -1,0 +1,11 @@
+/* "← Back to Community" on a post or a hashtag page (components/social/BackLink.tsx). */
+:root[data-ui='ink'] .sbk {
+  display: inline-flex; align-items: center; gap: var(--s2); justify-self: start; inline-size: fit-content;
+  min-block-size: 32px; margin-block-end: var(--s3); padding: 0 var(--s3) 0 var(--s2);
+  border: 0; border-radius: var(--r-sm); background-color: transparent; color: var(--text-2);
+  font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer;
+}
+:root[data-ui='ink'] .sbk:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .sbk:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+/* On a phone the top bar already shows "‹ Back" (PhoneTopBar, under 768 px): no second one. */
+@media (max-width: 767.98px) { :root[data-ui='ink'] .sbk { display: none; } }

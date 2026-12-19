@@ -3,7 +3,7 @@
   page header (title, one fact, one primary) and a row of section links under
   it — Feed · Inbox · Messages · Friends · Rooms · Leaderboard — each its own
   address and history step. On a phone the sections are four segments that
-  fit 360px (Feed · Inbox · Chats · People); People holds Friends, Rooms and
+  fit 360px (Feed · Inbox · Messages · People); People holds Friends, Rooms and
   the Leaderboard as a second row. Inbox is its own page (/inbox), so its
   section is a link there, and ?tab=notifications goes there too.
 
@@ -142,7 +142,7 @@ export default function SocialPageInk() {
                 [
                   ['feed', 'Feed', '/social?tab=feed', 0],
                   ['inbox', 'Inbox', '/inbox', unread],
-                  ['messages', 'Chats', '/social?tab=messages', chatUnread],
+                  ['messages', 'Messages', '/social?tab=messages', chatUnread],
                   ['people', 'People', `/social?tab=${PEOPLE.find((p) => on(p.id))?.id ?? 'friends'}`, 0],
                 ] as const
               ).map(([id, label, to, n]) => (

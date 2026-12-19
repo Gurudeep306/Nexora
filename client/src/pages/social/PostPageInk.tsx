@@ -4,6 +4,7 @@
   held at the bottom of the column. `r` writes a reply (when single-key
   shortcuts are on); Esc goes back. Not found: one sentence and Back to Feed.
 */
+import { BackLink } from '@/components/social/BackLink'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
@@ -51,6 +52,7 @@ export default function PostPageInk() {
   return (
     <div className="fdi pti">
       <div className="fdi-col">
+        <BackLink />
         {error ? (
           <div className="pti-missing" role="status">
             <h1>This post was deleted or never existed.</h1>

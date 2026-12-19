@@ -42,3 +42,4 @@
 @media (max-width: 767.98px) {
   :root[data-ui='ink'] .soi[data-chatting] { margin-block-start: calc(-1 * var(--s3)); }
 }
+

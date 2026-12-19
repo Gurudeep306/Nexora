@@ -6,6 +6,7 @@
   while a block runs (minutes only), and the avatar that opens the You sheet.
   Every target is 44×44.
 */
+import { useLocation } from 'react-router-dom'
 import { personPicture } from '@/lib/avatar'
 import type { RefObject } from 'react'
 import { Link } from 'react-router-dom'
@@ -28,7 +29,11 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
   const trail = usePageCrumbs({ username: user?.username ?? null })
   const back = useSmartBack()
   const timerOn = useFocus().phase !== 'idle'
-  const deep = trail.length > 1
+  // An open chat has its own back arrow in its header (it closes the chat), so the top bar's would be a
+  // second arrow beside it (owner, 2026-12-19).
+  const { pathname, search } = useLocation()
+  const inChat = pathname === '/social' && /[?&]c=/.test(search)
+  const deep = trail.length > 1 && !inChat
   const title = trail[trail.length - 1]?.label ?? 'NexoraGuru'
   // The place's name shows only when it fits whole beside the title (about 11 letters at 360 px);
   // otherwise the arrow alone, named by aria-label, so the title is never cut to one letter.
