@@ -1163,6 +1163,9 @@ async function initDb() {
  * triggers keep one row per user in step with every write, whoever makes it,
  * so the leaderboard reads ~2 rows per user instead. The first boot with the
  * triggers fills the table once from the existing rows. */
+/** XP for a right answer to the daily incident (CONTRACTS.md C7). */
+const ENG_DAILY_XP = 10;
+
 async function initUserStats() {
   const done = await get("SELECT v FROM catalog_meta WHERE k = 'user_stats'").catch(() => null);
   const bump = (user, xp, solved, days) => [
@@ -1201,6 +1204,14 @@ async function initUserStats() {
     [`CREATE TRIGGER IF NOT EXISTS trg_user_stats_da_upd AFTER UPDATE OF username, problems_solved ON daily_activity BEGIN
       ${daSub("OLD")}
       ${daAdd("NEW")}
+    END`],
+    // The daily incident's XP (eng_daily is made earlier, in initEngineeringTables).
+    [`CREATE TRIGGER IF NOT EXISTS trg_user_stats_eng_daily_ins AFTER INSERT ON eng_daily WHEN NEW.correct = 1 BEGIN
+      INSERT INTO user_stats(username) SELECT NEW.user_id WHERE NOT EXISTS (SELECT 1 FROM user_stats WHERE username = NEW.user_id);
+      UPDATE user_stats SET xp = xp + ${ENG_DAILY_XP} WHERE username = NEW.user_id;
+    END`],
+    [`CREATE TRIGGER IF NOT EXISTS trg_user_stats_eng_daily_del AFTER DELETE ON eng_daily WHEN OLD.correct = 1 BEGIN
+      UPDATE user_stats SET xp = MAX(0, xp - ${ENG_DAILY_XP}) WHERE username = OLD.user_id;
     END`],
     // One-time fill (same batch as the triggers, before any request).
     ...(done
@@ -1648,6 +1659,19 @@ async function initEngineeringTables() {
       user_id TEXT NOT NULL,
       day TEXT NOT NULL,
       n INTEGER NOT NULL,
+      PRIMARY KEY (user_id, day)
+    )`],
+    // The daily incident (P33, VALUE.md V2): one answer a day per learner. A
+    // right answer adds 10 XP to the site's XP, kept by triggers made with
+    // user_stats (initUserStats), so deleting my learning data takes it back.
+    [`CREATE TABLE IF NOT EXISTS eng_daily (
+      user_id TEXT NOT NULL,
+      day TEXT NOT NULL,
+      case_id TEXT NOT NULL,
+      version INTEGER NOT NULL,
+      option TEXT NOT NULL,
+      correct INTEGER NOT NULL,
+      at INTEGER NOT NULL,
       PRIMARY KEY (user_id, day)
     )`],
     // The Project map's "your own project" (P11, RISKS.md R24): only a count per learner per day, never which repository.

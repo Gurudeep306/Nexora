@@ -1,0 +1,29 @@
+{
+  "id": "refresh-after-prg",
+  "version": 1,
+  "module": "02-http",
+  "lesson": "02-01",
+  "params": {
+    "item": {
+      "oneOf": [
+        "book",
+        "pen",
+        "lamp"
+      ]
+    },
+    "refreshes": {
+      "int": [
+        2,
+        6
+      ]
+    }
+  },
+  "options": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "answer": "variant",
+  "minutes": 3
+}

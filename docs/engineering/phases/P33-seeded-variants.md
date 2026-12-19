@@ -1,6 +1,6 @@
 # P33 — Seeded variants and the daily incident
 
-**Status:** in progress (seeded variants built; the daily incident next). **Branch:** `claude/eng-p33-seeded-variants-<timestamp>`.
+**Status:** done. **Branch:** `claude/eng-p33-seeded-variants-<timestamp>`.
 **Pull request title:** `Engineering P33: Seeded variants and the daily incident`.
 
 ## Goal
@@ -73,8 +73,27 @@ Seeded variants (steps 1–3), built:
   `tests/engineering-variants.test.js` (1,000 seeds, the same seed twice,
   refusals, the server and the device store).
 
-Still to do: step 4, the daily incident (`/engineering/daily`, its cases,
-the streak and the XP).
+The daily incident (step 4), built:
+
+- `/engineering/daily` (`client/src/pages/engineering/Daily.tsx`): today's
+  case, the same for everyone; the day is the date in India
+  (`variants/daily.ts`: `indiaDay`, `dailyCaseOf`, `dailySeed`). Anyone may
+  read it (the address and `GET /api/engineering/daily` pass private mode);
+  answering needs an account, once a day, today's case only. After answering:
+  why each answer is right or wrong, what to remember, the streak, and a link
+  to the lesson. It is on the hub ("Today's incident") and in Explore.
+- Four cases in `content/engineering/daily/`, each run on lesson 02-01's shop
+  (`daily/shop.ts`): a retry with the same idempotency key, retries without
+  one, refreshing after Post/Redirect/Get, and a payment with no key. Every
+  answer is what the server does in the Sandbox.
+- `eng_daily`, with triggers that add 10 XP to the site's `user_stats` for a
+  right answer and take it back when the learner deletes their data; the
+  streak counts days answered, like the daily GATE question.
+- The checker's rule 16 covers the cases (files, blocks, 100 days each), and
+  `scripts/engineering/variants-check.mjs --seeds <n>` runs the same checks
+  as deep as asked (1,000 seeds by default);
+  `tests/engineering-daily.test.js` (the India day, the case per day, 1,000
+  days per case, the routes, XP and the streak).
 
 ## Out of scope
 

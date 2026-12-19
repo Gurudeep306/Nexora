@@ -43,7 +43,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { run, get, all, runBatch } = require('../db');
-const { requireAuthenticatedUser } = require('../middleware/auth');
+const { requireAuthenticatedUser, getSessionUser } = require('../middleware/auth');
 const { createJudge } = require('../engineering/judge');
 const ask = require('../engineering/ask');
 const repo = require('../engineering/repo');
@@ -113,7 +113,7 @@ let rulesPromise = null;
 const lessonRules = () => (rulesPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/lesson/rules.ts')).href));
 
 /** The tables that hold a learner's Engineering data, for export and delete. */
-const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper', 'eng_ask', 'eng_repo'];
+const MY_TABLES = ['eng_progress', 'eng_predictions', 'eng_checks', 'eng_ai_checks', 'eng_drills', 'eng_placement', 'eng_labs', 'eng_deeper', 'eng_daily', 'eng_ask', 'eng_repo'];
 /** Columns never given back: a lab's seed picks its hidden variants (RISKS.md R46). */
 const HIDDEN_COLUMNS = { eng_labs: ['seed'] };
 /** Columns stored as JSON text, given back as JSON. */
@@ -208,6 +208,52 @@ async function lessonVariant(found, seed) {
     const files = {};
     for (const f of [...lesson.code, ...(lesson.support ?? [])]) if (fs.existsSync(path.join(dir, f))) files[f] = fs.readFileSync(path.join(dir, f), 'utf8');
     return makeVariant({ params: lesson.params, questions: lesson.check, module, blocks, engines: await nodeEngines(), files, seed });
+  })();
+  variantCache.set(key, work);
+  work.catch(() => variantCache.delete(key));
+  if (variantCache.size > 500) variantCache.delete(variantCache.keys().next().value);
+  return work;
+}
+
+/** The daily incident's shared helpers (client/src/engineering/variants/daily.ts), the same as the page's. */
+let dailyPromise = null;
+const dailyLib = () => (dailyPromise ??= import(pathToFileURL(path.join(ROOT, 'client/src/engineering/variants/daily.ts')).href));
+
+/** Every daily incident: <content>/daily/<id>/case.json (CONTRACTS.md C6). */
+function dailyIndex(contentDir) {
+  const out = new Map();
+  const root = path.join(contentDir, 'daily');
+  if (!fs.existsSync(root)) return out;
+  for (const id of fs.readdirSync(root)) {
+    const file = path.join(root, id, 'case.json');
+    if (!fs.existsSync(file)) continue;
+    try {
+      const c = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (c.id === id) out.set(id, { case: c, dir: path.join(root, id) });
+    } catch {
+      // a broken case fails npm run engineering:check; it is skipped here
+    }
+  }
+  return out;
+}
+
+/** A daily incident's variant for a day: its values and right option, from the case's variants.ts and its lesson's files. */
+async function dailyVariant(found, lessonFound, seed) {
+  const key = `daily:${found.case.id}:${found.case.version}:${seed}`;
+  if (variantCache.has(key)) return variantCache.get(key);
+  const work = (async () => {
+    const { makeVariant } = await variantsLib();
+    const { caseBlocks, dailyQuestion } = await dailyLib();
+    const { parseBlocks } = await blocksLib();
+    const c = found.case;
+    const blocks = caseBlocks(c, parseBlocks(fs.readFileSync(path.join(found.dir, 'en.md'), 'utf8')).blocks);
+    const file = path.join(found.dir, 'variants.ts');
+    const mod = fs.existsSync(file) ? await import(pathToFileURL(file).href) : {};
+    const files = {};
+    const { lesson, dir } = lessonFound;
+    for (const f of [...lesson.code, ...(lesson.support ?? [])]) if (fs.existsSync(path.join(dir, f))) files[f] = fs.readFileSync(path.join(dir, f), 'utf8');
+    const v = await makeVariant({ params: c.params, questions: [dailyQuestion(c)], module: { values: mod.values, answer: mod.answer }, blocks, engines: await nodeEngines(), files, seed });
+    return { seed: v.seed, values: v.values, answer: v.answers.answer };
   })();
   variantCache.set(key, work);
   work.catch(() => variantCache.delete(key));
@@ -600,6 +646,62 @@ function createEngineeringRouter({
   const smallJson = express.json({ limit: '4kb' });
   let fixtures = null;
   const fixturesById = () => (fixtures ??= lessonIndex(fixtureDir));
+  /*
+    The daily incident (VALUE.md V2, CONTRACTS.md C7): one short case a day,
+    the same for everyone, the day being the date in India. Anyone may read
+    it; answering needs an account, once a day, and a right answer adds XP.
+  */
+  let dailies = null;
+  const dailyById = () => (dailies ??= dailyIndex(contentDir));
+  /** Today's case, among those whose lesson is published. */
+  const today = async () => {
+    const { indiaDay, dailyCaseOf, dailySeed } = await dailyLib();
+    const day = indiaDay(Date.now());
+    const open = [...dailyById().entries()].filter(([, d]) => {
+      const l = lessonsById().get(d.case.lesson);
+      return l && !l.lesson.draft;
+    });
+    const id = dailyCaseOf(day, open.map(([i]) => i));
+    if (!id) return null;
+    const found = dailyById().get(id);
+    return { day, found, lessonFound: lessonsById().get(found.case.lesson), seed: dailySeed(day) };
+  };
+  const dailyStreak = async (user, day) => {
+    const { streakFromDays } = require('./gate-me');
+    const rows = await all('SELECT day FROM eng_daily WHERE user_id = ? ORDER BY day DESC LIMIT 400', [user]);
+    return streakFromDays(rows.map((r) => r.day), day);
+  };
+
+  router.get('/api/engineering/daily', errorLimit, safe('daily', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const t = await today();
+    if (!t) return res.status(404).json({ error: 'eng.ui.daily.none' });
+    const c = t.found.case;
+    const v = await dailyVariant(t.found, t.lessonFound, t.seed);
+    const out = { day: t.day, case: c.id, version: c.version, lesson: c.lesson, values: v.values, minutes: c.minutes };
+    const user = getSessionUser(req)?.username;
+    if (user) {
+      const row = await get('SELECT option, correct FROM eng_daily WHERE user_id = ? AND day = ?', [user, t.day]);
+      if (row) out.answered = { option: row.option, correct: !!row.correct, answer: v.answer };
+      out.streak = await dailyStreak(user, t.day);
+    }
+    res.json(out);
+  }));
+
+  router.post('/api/engineering/daily', auth, answerLimit, json, safe('daily-answer', async (req, res) => {
+    const t = await today();
+    if (!t) return res.status(404).json({ error: 'eng.ui.daily.none' });
+    const c = t.found.case;
+    const option = req.body?.option;
+    if (req.body?.day !== t.day || typeof option !== 'string' || !c.options.includes(option)) return res.status(400).json({ error: 'eng.ui.daily.bad-answer' });
+    const user = req.sessionUser.username;
+    const v = await dailyVariant(t.found, t.lessonFound, t.seed);
+    const correct = option === v.answer;
+    const r = await run('INSERT OR IGNORE INTO eng_daily (user_id, day, case_id, version, option, correct, at) VALUES (?, ?, ?, ?, ?, ?, ?)', [user, t.day, c.id, c.version, option, correct ? 1 : 0, Date.now()]);
+    if (!r?.changes) return res.status(409).json({ error: 'eng.ui.daily.answered' });
+    res.json({ correct, answer: v.answer, streak: await dailyStreak(user, t.day) });
+  }));
+
   router.post('/api/engineering/errors', errorLimit, smallJson, safe('errors', async (req, res) => {
     const report = rig.validDeviceError(req.body);
     if (!report || !(lessonsById().has(report.lesson) || fixturesById().has(report.lesson))) return res.status(400).json({ error: 'eng.ui.studio.bad-report' });

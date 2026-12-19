@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 
 let m;
 test.before(async () => {
-  m = await import('../client/src/components/social/chat/chatFind.ts');
+  m = await import('../client/src/components/social/chat/chatFindRules.ts');
 });
 
 test('Enter goes older, Shift+Enter newer, and both wrap', () => {

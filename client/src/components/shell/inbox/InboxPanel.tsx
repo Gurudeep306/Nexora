@@ -20,7 +20,7 @@ import { RightPanel } from '../panels/RightPanel'
 import { setDevice, useShell } from '../shellStore'
 import { InboxList } from './InboxList'
 import { useInbox, type InboxView } from './useInbox'
-import { PAGE_VIEWS } from './inboxPage'
+import { PAGE_VIEWS } from './inboxPageRules'
 
 const DENSE_KEY = 'nexora:inbox-dense'
 

@@ -19,7 +19,7 @@ const reasonOf = (status: number, reason?: string) => statusText(status, reason)
 import { inStep, stepLines, type StepRange } from '../run.ts'
 
 /** The kinds the Wire draws (and lists for screen readers). */
-export const WIRE_KINDS: ReadonlySet<string> = new Set(['http.send', 'http.receive', 'http.lost', 'cache.hit', 'cors.block', 'http.request', 'http.response', 'redirect.follow', 'fetch.start'])
+export const WIRE_KINDS: ReadonlySet<string> = new Set(['http.send', 'http.receive', 'http.lost', 'cache.hit', 'cors.block', 'http.request', 'http.response', 'redirect.follow', 'fetch.start', 'net.hop', 'dns.query', 'dns.answer', 'dns.fail', 'dns.done'])
 
 interface Msg {
   /** the event this message is drawn for */
@@ -39,6 +39,9 @@ const CACHE = '@cache'
 
 /** Every message of the whole run, in order (the layout reserves room for all of them from the start). */
 export function wireMessages(events: readonly EngineEvent[], t: Translator): { actors: string[]; names: Record<string, string>; msgs: Msg[] } {
+  // A visit hop by hop (engines/wire/core/visit.ts) or the lab's DNS lookup (lab-net.js): their own conversations.
+  if (events.some((e) => e.kind === 'net.hop')) return visitMessages(events, t)
+  if (events.some((e) => e.kind === 'dns.query')) return lookupMessages(events, t)
   const hasBrowser = events.some((e) => e.kind === 'http.send' || e.kind === 'cache.hit')
   const msgs: Msg[] = []
   const actors: string[] = [BROWSER]
@@ -92,6 +95,55 @@ export function wireMessages(events: readonly EngineEvent[], t: Translator): { a
   if (actors.includes(CACHE)) {
     actors.splice(actors.indexOf(CACHE), 1)
     actors.splice(1, 0, CACHE)
+  }
+  return { actors, names, msgs }
+}
+
+const RESOLVER = '@resolver'
+const ms = (v: unknown) => `${Math.round(Number(v) * 10) / 10} ms`
+
+/**
+  A visit (net.hop events): the browser, the DNS resolver and the site. A hop
+  that took no time because something was kept (a cached address, an open
+  connection) sends nothing, so it draws nothing; its step-list line says why.
+*/
+function visitMessages(events: readonly EngineEvent[], t: Translator): { actors: string[]; names: Record<string, string>; msgs: Msg[] } {
+  const host = String((events.find((e) => e.kind === 'net.hop')?.data as Record<string, unknown> | undefined)?.host ?? '')
+  const actors = [BROWSER, RESOLVER, host]
+  const names: Record<string, string> = { [BROWSER]: t('eng.ui.view.browser'), [RESOLVER]: t('eng.ui.wire.resolver'), [host]: host }
+  const msgs: Msg[] = []
+  for (const e of events) {
+    if (e.kind !== 'net.hop') continue
+    const d = e.data as { hop: string; ms: number; kept: boolean }
+    if (d.kept || d.hop === 'paint') continue
+    const text = `${t(`eng.ui.wire.hop.${d.hop}`)} · ${ms(d.ms)}`
+    if (d.hop === 'dns') msgs.push({ seq: e.seq, from: BROWSER, to: RESOLVER, text, rest: 'done', request: true })
+    else if (d.hop === 'download') msgs.push({ seq: e.seq, from: host, to: BROWSER, text, rest: 'done', request: false })
+    else msgs.push({ seq: e.seq, from: BROWSER, to: host, text, rest: d.hop === 'wait' ? 'base' : 'done', request: true })
+  }
+  return { actors, names, msgs }
+}
+
+/** The lab's lookup (dns.* events): our lab and each name server it asked, in order. */
+function lookupMessages(events: readonly EngineEvent[], t: Translator): { actors: string[]; names: Record<string, string>; msgs: Msg[] } {
+  const LAB = '@lab'
+  const actors = [LAB]
+  const names: Record<string, string> = { [LAB]: t('eng.ui.wire.lab') }
+  const server = (d: Record<string, unknown>) => {
+    const k = `ns:${d.serverName}`
+    if (!actors.includes(k)) actors.push(k)
+    names[k] = String(d.serverName)
+    return k
+  }
+  const msgs: Msg[] = []
+  for (const e of events) {
+    const d = e.data as Record<string, unknown>
+    if (e.kind === 'dns.query') msgs.push({ seq: e.seq, from: LAB, to: server(d), text: `${d.name} ${d.type}?`, rest: 'base', request: true })
+    else if (e.kind === 'dns.answer') {
+      const o = String(d.outcome)
+      const rest = o === 'answer' ? 'done' : o === 'nxdomain' || o === 'refused' ? 'error' : 'base'
+      msgs.push({ seq: e.seq, from: server(d), to: LAB, text: `${t(`eng.ui.wire.dns.${o}`, { next: String(d.next ?? '') })} · ${ms(d.ms)}`, rest, request: false })
+    } else if (e.kind === 'dns.fail') msgs.push({ seq: e.seq, from: server(d), to: LAB, text: t('eng.ui.wire.dns.fail'), rest: 'error', request: false, blocked: true })
   }
   return { actors, names, msgs }
 }

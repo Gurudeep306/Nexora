@@ -26,8 +26,8 @@ export interface TimingEntry {
   encodedBodySize: number
 }
 
-/** Where a measurement was made: the learner's browser, or the NexoraGuru desktop app's window (RISKS.md R34). */
-export type MeasuredFrom = 'browser' | 'app'
+/** Where a measurement was made: the learner's browser, the NexoraGuru desktop app's window (RISKS.md R34), or the Model (worked out, not measured: visit.ts). */
+export type MeasuredFrom = 'browser' | 'app' | 'model'
 
 /** A net.timing event's data (engines/kinds.ts). Milliseconds, to a tenth. */
 export interface NetTiming {

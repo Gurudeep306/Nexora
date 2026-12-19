@@ -6,7 +6,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const src = (p) => path.join(__dirname, '..', 'client', 'src', p)
-const load = () => import(src('components/shell/inbox/inboxPage.ts'))
+const load = () => import(src('components/shell/inbox/inboxPageRules.ts'))
 
 test('the view comes from the address, Priority by default', async () => {
   const { pageView, PAGE_VIEWS } = await load()

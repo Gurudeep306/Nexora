@@ -14,6 +14,8 @@
   action (the text exactly as typed) to the record, which plays again, so
   the message view shows the server's answer to the learner's message.
 
+  A visit or lookup scene (visit, dns; lesson 00-01) plays the learner's own
+  visit or our lab's live lookup instead of a story (VisitStage.tsx).
   A "two worlds" scene (worlds) shows the scene beside world B, its other
   version, once the moment in question is answered; a knob scene (knobs,
   vary) opens the knob lab, where each turn plays the scene again with the
@@ -41,6 +43,7 @@ import { exchangesOf, wireText } from '@/engineering/views/message/message'
 import { Compose } from './Compose'
 import { StageAsk, type StageAskProps } from './StageAsk'
 import { useStageVoice } from './stageVoice'
+import { VisitStage } from './VisitStage'
 
 const NO_MOVES: BrowserAction[] = []
 
@@ -72,7 +75,31 @@ class ViewBoundary extends Component<{ t: Translator; onError: (e: unknown) => v
   }
 }
 
-export function LessonStage({ t, lang, bundle, stepId, sceneName, waiting, play, label, guru }: { t: Translator; lang: string; bundle: LessonBundle; stepId: string; sceneName: string; waiting: boolean; play: Player; label: string; guru: StageAskProps['guru'] }) {
+type StageProps = { t: Translator; lang: string; bundle: LessonBundle; stepId: string; sceneName: string; waiting: boolean; play: Player; label: string; guru: StageAskProps['guru'] }
+
+/** A visit or lookup scene plays something real (VisitStage.tsx); every other scene, a story on the Sandbox. */
+export function LessonStage(props: StageProps) {
+  const scene: SceneDef | undefined = props.bundle.scenes[props.sceneName]
+  if (scene && (scene.visit || scene.dns)) {
+    const { t, lang, bundle, stepId, sceneName, label, guru } = props
+    return (
+      <VisitStage
+        key={`${bundle.lesson.id}:${sceneName}`}
+        t={t}
+        lang={lang}
+        scene={scene}
+        sceneKey={`${bundle.lesson.id}:${sceneName}`}
+        label={label}
+        lesson={bundle.lesson.id}
+        guru={guru}
+        onFail={(e) => reportDeviceError(deviceError(e, { lesson: bundle.lesson.id, step: stepId, engine: 'wire', version: VIEWS_VERSION }))}
+      />
+    )
+  }
+  return <StoryStage {...props} />
+}
+
+function StoryStage({ t, lang, bundle, stepId, sceneName, waiting, play, label, guru }: StageProps) {
   // The stage's handle: its voice actions and "Ask about this" drive and read it.
   const [stage, setStage] = useState<StageApi | null>(null)
   useStageVoice(t, stage)

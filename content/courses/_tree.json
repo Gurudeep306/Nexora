@@ -13,7 +13,7 @@
  },
  "size": {
   "w": 2968,
-  "h": 2788
+  "h": 2692.5
  },
  "links": [
   [
@@ -442,7 +442,7 @@
    "x": 1000,
    "y": 1140,
    "w": 1208,
-   "h": 910,
+   "h": 814.5,
    "members": 12
   },
   {
@@ -451,7 +451,7 @@
    "line": "Building for people: web pages, servers, frameworks and mobile apps.",
    "hue": "#10b981",
    "x": 40,
-   "y": 2106,
+   "y": 2010.5,
    "w": 904,
    "h": 575,
    "members": 7
@@ -462,7 +462,7 @@
    "line": "Keeping systems and data safe: cryptography, attacks, defences and blockchains.",
    "hue": "#ef4444",
    "x": 1000,
-   "y": 2106,
+   "y": 2010.5,
    "w": 600,
    "h": 374,
    "members": 3
@@ -473,7 +473,7 @@
    "line": "Beyond the core: complexity, contests, graphics, games and quantum computing.",
    "hue": "#a78bfa",
    "x": 1656,
-   "y": 2106,
+   "y": 2010.5,
    "w": 600,
    "h": 642,
    "members": 5
@@ -484,7 +484,7 @@
    "line": "Building software that lasts: design patterns, testing, APIs and services.",
    "hue": "#14b8a6",
    "x": 2312,
-   "y": 2106,
+   "y": 2010.5,
    "w": 600,
    "h": 508,
    "members": 4
@@ -4493,7 +4493,7 @@
    "color": "#7c3aed",
    "at": [
     1452,
-    1903
+    1635
    ],
    "lessons": 23,
    "written": 0,
@@ -4725,7 +4725,7 @@
    "color": "#06b6d4",
    "at": [
     188,
-    2400
+    2304.5
    ],
    "lessons": 24,
    "written": 0,
@@ -4946,7 +4946,7 @@
    "color": "#10b981",
    "at": [
     492,
-    2534
+    2438.5
    ],
    "lessons": 22,
    "written": 0,
@@ -7044,7 +7044,7 @@
    "color": "#f59e0b",
    "at": [
     1804,
-    2534
+    2438.5
    ],
    "lessons": 21,
    "written": 0,
@@ -7448,7 +7448,7 @@
    "color": "#8b5cf6",
    "at": [
     2460,
-    2400
+    2304.5
    ],
    "lessons": 22,
    "written": 0,
@@ -7655,7 +7655,7 @@
    "color": "#0ea5e9",
    "at": [
     2764,
-    2400
+    2304.5
    ],
    "lessons": 21,
    "written": 0,
@@ -8069,7 +8069,7 @@
    "color": "#14b8a6",
    "at": [
     2460,
-    2266
+    2170.5
    ],
    "lessons": 20,
    "written": 0,
@@ -8472,7 +8472,7 @@
    "color": "#0891b2",
    "at": [
     2460,
-    2534
+    2438.5
    ],
    "lessons": 4,
    "written": 2,
@@ -8753,7 +8753,7 @@
    "color": "#7c3aed",
    "at": [
     1756,
-    1970
+    1568
    ],
    "lessons": 21,
    "written": 0,
@@ -8955,7 +8955,7 @@
    "color": "#2563eb",
    "at": [
     1756,
-    1836
+    1702
    ],
    "lessons": 20,
    "written": 0,
@@ -9015,7 +9015,7 @@
      "zone": 1,
      "at": [
       126,
-      75
+      130
      ]
     },
     {
@@ -9079,7 +9079,7 @@
      "zone": 3,
      "at": [
       400,
-      65
+      75
      ]
     },
     {
@@ -9111,7 +9111,7 @@
      "zone": 4,
      "at": [
       674,
-      175
+      65
      ]
     },
     {
@@ -9143,7 +9143,7 @@
      "zone": 5,
      "at": [
       674,
-      65
+      185
      ]
     }
    ]
@@ -9156,7 +9156,7 @@
    "color": "#9333ea",
    "at": [
     1756,
-    1663.5
+    1874.5
    ],
    "lessons": 20,
    "written": 0,
@@ -9353,7 +9353,7 @@
    "color": "#db2777",
    "at": [
     2060,
-    1970
+    1568
    ],
    "lessons": 21,
    "written": 0,
@@ -9559,7 +9559,7 @@
    "color": "#4f46e5",
    "at": [
     1452,
-    1769
+    1797.5
    ],
    "lessons": 20,
    "written": 0,
@@ -9756,7 +9756,7 @@
    "color": "#ea580c",
    "at": [
     2060,
-    1730.5
+    1836
    ],
    "lessons": 21,
    "written": 0,
@@ -11169,7 +11169,7 @@
    "color": "#ca8a04",
    "at": [
     1804,
-    2266
+    2170.5
    ],
    "lessons": 21,
    "written": 0,
@@ -11940,7 +11940,7 @@
    "color": "#6d28d9",
    "at": [
     1804,
-    2668
+    2572.5
    ],
    "lessons": 21,
    "written": 0,
@@ -12146,7 +12146,7 @@
    "color": "#f43f5e",
    "at": [
     1804,
-    2400
+    2304.5
    ],
    "lessons": 23,
    "written": 0,
@@ -12550,7 +12550,7 @@
    "color": "#f97316",
    "at": [
     2108,
-    2400
+    2304.5
    ],
    "lessons": 24,
    "written": 0,
@@ -12767,7 +12767,7 @@
    "color": "#ec4899",
    "at": [
     188,
-    2266
+    2170.5
    ],
    "lessons": 22,
    "written": 0,
@@ -12978,7 +12978,7 @@
    "color": "#06b6d4",
    "at": [
     492,
-    2266
+    2170.5
    ],
    "lessons": 20,
    "written": 0,
@@ -13175,7 +13175,7 @@
    "color": "#059669",
    "at": [
     492,
-    2400
+    2304.5
    ],
    "lessons": 20,
    "written": 0,
@@ -13376,7 +13376,7 @@
    "color": "#22c55e",
    "at": [
     796,
-    2467
+    2505.5
    ],
    "lessons": 22,
    "written": 0,
@@ -13583,7 +13583,7 @@
    "color": "#dc2626",
    "at": [
     1452,
-    2266
+    2170.5
    ],
    "lessons": 19,
    "written": 0,
@@ -13783,7 +13783,7 @@
    "color": "#7c3aed",
    "at": [
     1148,
-    2333
+    2237.5
    ],
    "lessons": 22,
    "written": 0,
@@ -13990,7 +13990,7 @@
    "color": "#3b82f6",
    "at": [
     796,
-    2601
+    2371.5
    ],
    "lessons": 23,
    "written": 0,
@@ -14202,7 +14202,7 @@
    "color": "#ca8a04",
    "at": [
     1452,
-    2400
+    2304.5
    ],
    "lessons": 19,
    "written": 0,

@@ -57,6 +57,22 @@ async function entryFor(url: string): Promise<PerformanceResourceTiming | null> 
 }
 
 /**
+  This page's own load as the browser measured it (Navigation Timing), with
+  its first contentful paint in ms after the answer ended; null when the
+  browser gives no entry, or in the desktop app, whose page comes from its
+  local bridge (R34: measure() instead).
+*/
+export function pageTiming(): { timing: NetTiming; firstPaint: number | null; host: string } | null {
+  if (inDesktopApp()) return null
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  if (!nav) return null
+  const timing = phasesOf(nav as unknown as TimingEntry, 'browser')
+  if (!timing) return null
+  const fcp = performance.getEntriesByName('first-contentful-paint')[0]
+  return { timing, firstPaint: fcp ? Math.max(0, fcp.startTime - nav.responseEnd) : null, host: window.location.hostname }
+}
+
+/**
   Time one real request to the lab. `fresh` asks a never-used name under
   probe.nexoraguru.in (only when the panel says fresh is live). The URL gets
   a unique query so no cache answers it.
