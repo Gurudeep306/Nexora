@@ -1,6 +1,9 @@
 /* Admin → Jobs under Nexora Ink (JobsInk.tsx); the same vocabulary as Admin → Live (lvk-ink.css). */
-:root[data-ui='ink'] .jbk { display: grid; gap: var(--s6); min-inline-size: 0; }
+:root[data-ui='ink'] .jbk { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); min-inline-size: 0; }
 :root[data-ui='ink'] .jbk-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .jbk-top > nav { flex: 1 1 auto; min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
+:root[data-ui='ink'] .jbk-top > nav::-webkit-scrollbar { display: none; }
+:root[data-ui='ink'] .jbk-top > button { flex: none; }
 :root[data-ui='ink'] .jbk-skel { block-size: 220px; border-radius: var(--r-md); background-color: var(--surface-2); }
 :root[data-ui='ink'] .jbk-muted { margin: 0; color: var(--text-3); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .jbk-error { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
@@ -32,14 +35,14 @@
 :root[data-ui='ink'] .jbk-status[data-tone='ok'] .jbk-dot { background-color: var(--ok); }
 :root[data-ui='ink'] .jbk-status[data-tone='err'] .jbk-dot { background-color: var(--err); }
 
-:root[data-ui='ink'] .jbk-tablewrap { min-inline-size: 0; overflow-x: auto; }
+:root[data-ui='ink'] .jbk-tablewrap { position: relative; min-inline-size: 0; overflow-x: auto; }
 :root[data-ui='ink'] .jbk-tablewrap:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .jbk-table { inline-size: 100%; min-inline-size: 720px; border-collapse: collapse; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .jbk-table thead th { padding: 0 var(--s3) var(--s2) 0; color: var(--text-3); text-align: start; font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
 :root[data-ui='ink'] .jbk-table tbody :is(th, td) { padding: var(--s3) var(--s3) var(--s3) 0; border-block-start: var(--hair-w) solid var(--hair); color: var(--text); text-align: start; vertical-align: top; font-weight: var(--w-ui); }
 :root[data-ui='ink'] .jbk-table tbody th a { color: var(--text); font-weight: var(--w-label); text-decoration: none; }
 :root[data-ui='ink'] .jbk-table tbody th a:hover { color: var(--link); }
-:root[data-ui='ink'] .jbk-table tr[data-hidden] { opacity: 0.6; }
+:root[data-ui='ink'] .jbk-table tr[data-hidden] :is(th, td) { background-color: color-mix(in oklab, var(--surface-2) 60%, transparent); }
 :root[data-ui='ink'] .jbk-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s2); }
 
 :root[data-ui='ink'] .jbk-cards { display: grid; margin: 0; padding: 0; list-style: none; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }

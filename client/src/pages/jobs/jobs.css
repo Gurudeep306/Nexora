@@ -33,9 +33,9 @@
 }
 :root[data-ui='ink'] .jb-chip svg { inline-size: 13px; block-size: 13px; }
 :root[data-ui='ink'] .jb-chip[data-tone='area'] { background-color: var(--area-tint); color: var(--area-text); }
-:root[data-ui='ink'] .jb-chip[data-tone='ok'] { background-color: color-mix(in oklab, var(--ok) 14%, transparent); color: var(--ok); }
-:root[data-ui='ink'] .jb-chip[data-tone='warn'] { background-color: color-mix(in oklab, var(--warn) 15%, transparent); color: var(--warn); }
-:root[data-ui='ink'] .jb-chip[data-tone='err'] { background-color: color-mix(in oklab, var(--err) 13%, transparent); color: var(--err); }
+:root[data-ui='ink'] .jb-chip[data-tone='ok'] { background-color: color-mix(in oklab, var(--ok) 14%, transparent); color: color-mix(in oklab, var(--ok) 72%, var(--text)); }
+:root[data-ui='ink'] .jb-chip[data-tone='warn'] { background-color: color-mix(in oklab, var(--warn) 15%, transparent); color: color-mix(in oklab, var(--warn) 72%, var(--text)); }
+:root[data-ui='ink'] .jb-chip[data-tone='err'] { background-color: color-mix(in oklab, var(--err) 13%, transparent); color: color-mix(in oklab, var(--err) 72%, var(--text)); }
 
 /* ── Page widths: centred, never hugging the left ─────────────────────── */
 :root[data-ui='ink'] .jbx { inline-size: 100%; max-inline-size: 1120px; margin-inline: auto; }

@@ -84,7 +84,7 @@ export default function JobPage() {
     return (
       <div className="jbx jb-page">
         {gone ? (
-          <Illustrated scene="saved" title="This opening isn't here" text="It may have been removed by the company, or the link is wrong.">
+          <Illustrated as="h1" scene="saved" title="This opening isn't here" text="It may have been removed by the company, or the link is wrong.">
             <Link className="jb-open-full" to="/jobs">
               See open roles
             </Link>
