@@ -322,7 +322,9 @@ from a range, since test files run in parallel and a clash fails the run.
   frames or accents (the saved columns stay; `components/profile/covers.tsx`,
   `frames.tsx` and the cover files are now unused by the page). The picture
   set is in `client/public/avatars/` (`lib/avatar.ts` and `src/avatar-set.js`
-  must list the same ids; credits `docs/brand/avatars/CREDITS.md`).
+  must list the same ids; credits `docs/brand/avatars/CREDITS.md`). The picker
+  offers one group, **Studio** (32 black line portraits, Notionists, CC0), which
+  is also everyone's default; older groups are `retired` (hidden, still valid).
 - **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
   inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
   corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New

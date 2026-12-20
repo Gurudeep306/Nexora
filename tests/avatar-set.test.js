@@ -19,12 +19,14 @@ const loadClient = () => import(pathToFileURL(path.join(ROOT, 'client', 'src', '
 test('client and server list the same avatars in the same order', async () => {
   const client = await loadClient();
   assert.deepEqual(client.AVATAR_SET.map((a) => a.id), server.AVATAR_SET_IDS);
-  // The 2026-12 set (72 in five groups) and the earlier 32, kept for saved choices.
-  assert.equal(server.AVATAR_SET_IDS.length, 104);
-  const groups = { sketch: server.SKETCH_IDS, warm: server.WARM_IDS, line: server.LINE_IDS, pop: server.POP_IDS, abstract: server.ABSTRACT_IDS, portraits: server.PORTRAIT_IDS, clay: server.CLAY_IDS };
+  // Studio (32, the one offered), the 2026-12 set (72 in five groups) and the earlier 32, kept for saved choices.
+  assert.equal(server.AVATAR_SET_IDS.length, 136);
+  const groups = { studio: server.STUDIO_IDS, sketch: server.SKETCH_IDS, warm: server.WARM_IDS, line: server.LINE_IDS, pop: server.POP_IDS, abstract: server.ABSTRACT_IDS, portraits: server.PORTRAIT_IDS, clay: server.CLAY_IDS };
   for (const [g, ids] of Object.entries(groups)) assert.deepEqual(client.AVATAR_SET.filter((a) => a.group === g).map((a) => a.id), ids, g);
   assert.deepEqual(client.AVATAR_GROUPS.map((g) => g.id), Object.keys(groups), 'every group has a tab, new ones first');
-  assert.equal(new Set(server.AVATAR_SET_IDS).size, 104, 'ids are unique');
+  assert.equal(new Set(server.AVATAR_SET_IDS).size, 136, 'ids are unique');
+  // The picker offers Studio only; the rest stay valid for saved choices.
+  assert.deepEqual(client.AVATAR_GROUPS.filter((g) => !g.retired).map((g) => g.id), ['studio']);
 });
 
 test('every avatar ships as a clean, small static SVG and nothing else is in the folder', () => {
@@ -55,10 +57,10 @@ test('client and server pick the same default for every username', async () => {
   }
   // Case-insensitive, like usernames themselves.
   assert.equal(server.defaultAvatar('GuruDeep'), server.defaultAvatar('gurudeep'));
-  // Defaults come from the Sketch group, spread over all 16 rather than piling onto a few.
-  const used = new Set(Array.from({ length: 400 }, (_, i) => server.defaultAvatar(`user${i}`)));
-  assert.equal(used.size, 16);
-  for (const v of used) assert.ok(server.SKETCH_IDS.includes(v.slice(4)), v);
+  // Defaults come from the Studio group, spread over all 32 rather than piling onto a few.
+  const used = new Set(Array.from({ length: 800 }, (_, i) => server.defaultAvatar(`user${i}`)));
+  assert.equal(used.size, 32);
+  for (const v of used) assert.ok(server.STUDIO_IDS.includes(v.slice(4)), v);
 });
 
 test('old values resolve to the username default; set values are kept', async () => {
