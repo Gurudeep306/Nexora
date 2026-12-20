@@ -207,3 +207,17 @@ https://bestjobsearchapps.com/articles/en/teal-vs-huntr-vs-simplify-best-by-use-
 Bots: about 1 message/second per chat, 20 messages/minute in a group (and,
 in practice, a channel), about 30 messages/second across chats; 429 with
 `retry_after` when over. https://core.telegram.org/bots/faq
+
+## 13. Security
+
+- pdf.js CVE-2024-4367: a crafted PDF could run script when `isEvalSupported`
+  was on (the default) in versions up to 4.1.392; fixed in 4.2.67 by removing
+  eval. https://github.com/advisories/GHSA-wgrm-67xf-hhpq
+- SSRF: allowlists first; reject odd IP encodings; DNS rebinding beats checks
+  that resolve the name separately from the connection, so check and pin the
+  address actually connected to.
+  https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html ,
+  https://infosecwriteups.com/bypassing-ssrf-protections-a-10-000-lesson-from-slack-6cff022a44a6
+- Prompt injection (OWASP LLM01:2025), including indirect injection through
+  documents the model reads; defences are layered (fixed output, least
+  privilege, checks outside the model). https://genai.owasp.org/llmrisk/llm01-prompt-injection/

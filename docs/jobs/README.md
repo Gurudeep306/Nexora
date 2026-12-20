@@ -3,7 +3,7 @@
 Status: **planned, not built.** This file is the spec for the Jobs feature in a
 new **Career** area. Read it before any work on Jobs. The research behind each
 choice, with sources, is in [`research.md`](research.md). The owner's decisions
-are in §1; questions still open for the owner are in §17.
+are in §1; questions still open for the owner are in §18.
 
 Jobs is one place where a CSE student finds every real opening (companies,
 startups, PSUs, government), sees at once whether they are eligible and how
@@ -30,7 +30,8 @@ official site, and tracks every application until the result.
 14. [Data model](#14-data-model)
 15. [Measuring accuracy](#15-measuring-accuracy)
 16. [Build phases](#16-build-phases)
-17. [Open questions for the owner](#17-open-questions-for-the-owner)
+17. [Security and privacy](#17-security-and-privacy)
+18. [Open questions for the owner](#18-open-questions-for-the-owner)
 
 ---
 
@@ -99,7 +100,7 @@ built behind a flag and not shown until the owner turns it on.
    model server, or gets text with the name, email, phone, address and links
    removed first, and only after the student agrees (§8.4, §11).
 4. **Free.** No paid data feeds, no paid parsers. Where the only good option
-   costs money, the spec says so (§11, §17).
+   costs money, the spec says so (§11, §18).
 5. **Polite fetching.** Respect `robots.txt`, one request at a time per host,
    conditional requests (ETag / If-Modified-Since), a named bot with a contact
    page (`NexoraGuruBot/1.0 (+https://nexoraguru.in/bot)`), back off on 429.
@@ -735,7 +736,7 @@ The mail is read, the result kept, and the mail itself deleted within 24 hours.
 
 If Jobs grows and the owner decides to pay for the yearly assessment, the
 same reader can run on Gmail's API with the narrowest scope. Not planned
-until the owner decides (§17).
+until the owner decides (§18).
 
 ---
 
@@ -1071,12 +1072,195 @@ crawl, screenshots in light, dark and 360 px), in this order.
 | J14 | Resume score and tips; scanned-resume OCR |
 | J15 | **Hidden, behind a flag**: company-specific mock online assessments. A timed test on a company page that follows that company's real assessment pattern (topics, difficulty, time), drawn from Nexora's Practice bank. Patterns come only from evidence we can cite (the company's own published process, or many students' reports), never invented. Built and tested, shown only when the owner turns the flag on. |
 
-Each step updates this file and, when it adds something people should find,
+Each step also meets its rows in §17 (security and privacy), with the tests
+named there. Each step updates this file and, when it adds something people should find,
 `pages/explore/features.ts`.
 
 ---
 
-## 17. Open questions for the owner
+## 17. Security and privacy
+
+Jobs handles the most sensitive data on Nexora (resumes, marks, phone
+numbers, mail) and fetches content from thousands of outside sites. Every
+item below is a requirement of the step that builds it, with a test where a
+test is possible. A step is not done until its rows here pass. Before Jobs is
+switched on for everyone, an outside-style review is run on it (§17.11).
+
+### 17.1 Threat model (what we defend against)
+
+| Who | Wants to | Main defences |
+|---|---|---|
+| A stranger on the internet | Read someone's resume, marks or tracker | Ownership check on every row, random ids, no public listing of files (§17.4) |
+| A malicious job page, PDF or feed | Run script in students' browsers, attack our server through the fetcher, steer the AI | Sanitising, CSP, SSRF guard, sandboxed parsing, AI output checks (§17.2, §17.3, §17.7) |
+| A malicious resume upload | Crash or take over the parser, plant script | Type and size checks, parsing in workers with limits, no rendering of the file as HTML (§17.10) |
+| A forged email | Move a student's application to Selected or Rejected | Per-student secret address, DKIM/SPF/DMARC checks, suggestions with Undo (§17.6) |
+| A scammer | Get a fake job in front of students | Only registered companies and official sources, trust score, staff hold (§5.7, §5.8) |
+| A curious staff member | Browse students' resumes | Role-based access, no resume access for staff, audit log (§17.8) |
+| A data breach | Steal personal data in bulk | Encryption of sensitive fields, minimal data, short retention (§17.5) |
+
+### 17.2 Fetching outside sites (the crawler)
+
+- **SSRF guard.** Every outbound request goes through one function,
+  `src/jobs/net.js`:
+  - only `https:` (and `http:` only to upgrade), ports 443 and 80;
+  - the host is resolved once and **the resolved address is checked and
+    pinned** for the connection (a custom `lookup` on the agent), so DNS
+    rebinding can't swap in an internal address after the check;
+  - private, loopback, link-local, carrier-grade NAT, multicast and cloud
+    metadata ranges are refused (IPv4 and IPv6, including IPv4-mapped IPv6
+    and odd encodings like `0x7f.1`, `2130706433`);
+  - redirects are followed by hand, at most 5, and each hop is checked again;
+  - timeouts (connect 5 s, total 20 s), a size cap (5 MB for pages, 20 MB
+    for notice PDFs), and decompression capped (no gzip bombs).
+  Tests: `tests/jobs-net.test.js` tries each bad address form and a rebinding
+  resolver.
+- **Only registered hosts** are fetched on a schedule: each company's ATS
+  host and careers domain, each body's notices page. A student pasting a
+  link (tracker "add from link") only triggers a fetch when the host is a
+  known ATS or a registered company; any other link is stored as text.
+- The fetcher runs with **no access to secrets** it doesn't need, and never
+  sends cookies or our own credentials to outside hosts.
+- **Parsing outside data**: JSON with a size cap; XML (Personio) with entity
+  expansion and external entities **off** (no XXE, no billion-laughs); HTML
+  through a parser, never regular expressions on raw HTML for security.
+
+### 17.3 Untrusted content on our pages
+
+- **Job descriptions and notices** are cleaned on the server with an
+  allowlist sanitiser (tags: headings, p, lists, b, i, a, table parts, br;
+  attributes: `href` only, `https:`/`mailto:` only), cleaned **again** in
+  the browser with DOMPurify before insertion, and never inserted with
+  `dangerouslySetInnerHTML` without that. Links get `rel="noopener
+  noreferrer nofollow ugc"` and open in a new tab.
+- **Apply links** are shown with their domain and must match the company's
+  registered domain or a known ATS host; any other is held (§5.7). Our own
+  redirects never take a free URL parameter (no open redirect).
+- **Logos**: SVGs are sanitised (no script, no `foreignObject`, no event
+  attributes, no outside references) or converted to PNG; all logos are
+  served from our domain with their real `Content-Type`, `X-Content-Type-Options:
+  nosniff` and a `default-src 'none'; sandbox` CSP (as `src/server.js` already
+  does for raw files).
+- **The site's CSP** (helmet in `src/server.js`) stays strict: no inline
+  scripts added for Jobs, `img-src` adds only the logo fallback host,
+  `frame-src` adds nothing.
+- **JSON-LD** we publish is built with `JSON.stringify` and `<` escaped, so
+  a job title can't close the script tag.
+
+### 17.4 Accounts and access
+
+- Every Jobs API checks that the signed-in member owns the row
+  (`user_id = me`) in the SQL itself, not after loading. Tests try another
+  member's tracker, resume, profile, search and mail link ids and expect 404.
+- Ids for resumes and files are random (not counting numbers), and files are
+  served only through an authenticated route with
+  `Content-Disposition: attachment`, never from a public folder.
+- Writes need the site's existing CSRF and same-site cookie rules, and use
+  `Idempotency-Key`.
+- **Rate limits** (per member and per IP, `src/rate-paths.js`): uploads
+  10/hour, parses 20/day, reports 20/day, feed 120/min, admin actions
+  logged and limited.
+- Guests can read the public feed only; nothing personal is ever in a
+  public answer. The applied count is shown only at ≥ 5.
+
+### 17.5 Personal data
+
+- **Collect the minimum.** The parsed profile keeps what matching needs.
+  No date of birth unless a PSU rule needs age (then year only, and only if
+  the student adds it), no caste category unless the student chooses to
+  add it for relaxation checks (stored encrypted, never shown to anyone),
+  no photo, no Aadhaar or other ID numbers (the parser drops them if found).
+- **Encryption.** Phone, email from resumes, category and the per-student
+  mail address are sealed with `src/vault.js` (AES-256-GCM). Resume files
+  are encrypted before they are written to the files store (per-file key,
+  sealed by the vault).
+- **Retention.** A deleted resume is deleted with its file and parsed data
+  at once; backups age it out within 30 days. Forwarded mails are deleted
+  within 24 hours of reading; only the result (kind, company, confidence)
+  is kept. Fetch logs keep no personal data.
+- **Consent and control (DPDP).** A plain notice before upload and before
+  mail setup; separate yes/no for AI help on the resume; one place
+  (Settings → Privacy → Jobs) to see, download (JSON + the files) and delete
+  everything Jobs holds; withdrawal stops processing at once. Account
+  deletion (`src/account-delete.js`) removes all Jobs data.
+- **Breaches**: the incident steps (who to tell, the Data Protection Board
+  and affected students without delay) are written in
+  `docs/ops/` with the Jobs data listed.
+
+### 17.6 Mail (phase 2)
+
+- Each student's forwarding address has a **long random part** (128 bits),
+  can be rotated in one tap, and is never shown to anyone else.
+- A mail is accepted only if: it arrives at a live address, its **DKIM**
+  signature passes for the sender's domain (or SPF and DMARC pass), and
+  Gmail's or Outlook's forwarding headers show it came through the
+  student's own mailbox. Others are dropped.
+- Mails are parsed in a worker with size limits; attachments are never
+  opened or stored; links in mails are never followed.
+- A mail can only **suggest** a stage (with Undo); the "apply
+  automatically" option still shows every move and keeps Undo for 7 days.
+  A mail can never add a new company to the tracker.
+
+### 17.7 AI safety
+
+- Job texts, notices, resumes and mails are **untrusted input** to the
+  model (indirect prompt injection is OWASP's top LLM risk). So the model
+  only extracts: fixed JSON schema, no tools, no browsing, no actions.
+- Every value it returns must be **found word for word** in the input
+  (§5.8); anything else is dropped. Its output never decides trust,
+  publishing or a tracker move by itself.
+- Personal details are removed before any text reaches a model that is not
+  ours (§8.3); the redaction has its own tests (names, Indian phone
+  formats, emails, addresses, profile links).
+- Per-member daily AI budgets reuse Admin → AI models' `budget`.
+
+### 17.8 Staff and admin
+
+- A new `jobs` staff role for the review queue and sources; only the owner
+  can grant it. Staff see openings and companies, **not** students' resumes
+  or trackers. A student's resume is visible to staff only when the student
+  reports a parsing problem and shares it in that report.
+- Every staff action (publish, reject, merge, source switch) is written to
+  `audit_log` with who, what and when.
+- Admin pages need a recent sign-in (re-check after 12 hours) and, for the
+  owner, the existing passkey sign-in.
+
+### 17.9 Secrets
+
+- The Telegram bot token, board API keys, the logo client id and the mail
+  worker's shared secret are sealed in `site_settings` through the vault,
+  set in Admin, shown only as the last four characters, and never logged.
+- The mail worker → server call is signed (HMAC over body and timestamp,
+  5-minute window, each message id accepted once).
+
+### 17.10 Dependencies and parsers
+
+- PDF parsing uses pdf.js versions with the CVE-2024-4367 fix (≥ 4.2.67;
+  the client has 4.10.38, `unpdf` bundles 6.x) and `isEvalSupported: false`
+  anyway. In the browser it runs in a Web Worker; on the server in a
+  worker thread with a time limit (10 s) and memory cap.
+- DOCX is read as a zip with limits (total uncompressed size, file count,
+  no path traversal) and its XML with entities off.
+- New packages are pinned, licence-checked, and watched by Dependabot
+  (already on) and `npm audit` in CI.
+
+### 17.11 Testing it
+
+- Unit tests for each guard above (`tests/jobs-security.test.js`):
+  SSRF forms, sanitiser bypass strings (the OWASP XSS filter evasion list),
+  SVG with script, XXE and billion-laughs XML, zip bombs, oversized PDFs,
+  forged mails without DKIM, another member's ids, rate limits.
+- A fuzz run of the resume parser and JD cleaner over malformed files.
+- Before launch: `/security-review` on every Jobs pull request, and a full
+  review against the OWASP ASVS level 2 checklist for the Jobs routes, with
+  findings fixed before the switch is turned on.
+
+No system is guaranteed to have zero vulnerabilities; this plan is built so
+that each kind of attack has at least two defences, every guard is tested,
+and anything found later can be fixed in one place.
+
+---
+
+## 18. Open questions for the owner
 
 1. **Gmail sign-in vs forwarding** (§11). Recommended: the free forwarding
    filter. Gmail sign-in needs a paid yearly security assessment.
