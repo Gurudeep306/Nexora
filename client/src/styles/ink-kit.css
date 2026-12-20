@@ -1398,7 +1398,7 @@
 }
 
 /* ───────────── 11.40 Surface, rows, card, item, scroll area, resizable, collapsible ───────────── */
-:root[data-ui='ink'] :is([data-slot='surface'], .surface, [data-slot='card']) { padding: var(--s5); border: 1px solid transparent; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); color: var(--text); }
+:root[data-ui='ink'] :is([data-slot='surface'], .surface, [data-slot='card']) { padding: var(--card-pad, 20px); border: 1px solid transparent; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); color: var(--text); }
 :root[data-ui='ink'] :is([data-slot='surface'][data-well], .surface-2) { background-color: var(--surface-2); box-shadow: none; }
 :root[data-ui='ink'] [data-slot='card'] { gap: var(--s4); }
 :root[data-ui='ink'] [data-slot='card-title'] { font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); }

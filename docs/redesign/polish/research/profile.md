@@ -147,3 +147,24 @@ Motion follows the site's lag rule: covers step through React state at
 0.45 s only while on screen and the tab is visible, frames are CSS
 transform/opacity, and both stand still under reduced motion (a cover then
 shows one telling frame).
+
+## Second pass (owner's ask, 2026-12-20)
+
+The owner found the first version "very unuseful and not premium at all" and
+asked for "most premium, with no fancy things", with smaller boxes. Sources:
+GitHub's profile (identity in a side column, pinned grid of up to six, a year
+contribution graph; [GitHub Docs](https://docs.github.com/en/enterprise-server@3.21/account-and-profile/concepts/contributions-on-your-profile)),
+shadcn/ui profile blocks ([shadcnblocks user profile](https://www.shadcnblocks.com/blocks/user-profile),
+[ReUI profile](https://reui.io/blocks/application/profile/profile-1)): neutral
+cards with 16–24px inside space, underline tabs, and one number per stat cell.
+
+What changed:
+
+1. No cover band, animated frame, level ring, medal or coloured tiles.
+   The picture is a plain circle; the level is one thin bar in the side column.
+2. The four key numbers sit in one card split by hairlines, not four tinted tiles.
+3. Headings are plain text (no icon tiles); badges use a neutral mark.
+4. On someone else's profile, empty sections (subjects, badges, pins, rating) are
+   left out. On your own, "Set up your profile" lists what is left (bio, first
+   solve, first GATE answer, pins), each one tap away; it hides once all are done.
+5. The rating graph shows only when there is a rating to draw.

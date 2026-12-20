@@ -1,12 +1,13 @@
 /**
  * The NexoraGuru avatar set, shipped as static SVGs in client/public/avatars/<id>.svg.
- * The 2026-12 set comes first: 72 pictures in five groups (Sketch, Warm, Line, Pop,
- * Abstract) drawn with DiceBear from openly licensed styles and hand-picked
- * (docs/brand/avatars/src/build-dicebear.mjs, credits in docs/brand/avatars/CREDITS.md).
- * The earlier 32 (Portraits and Clay; docs/brand/avatars/src/) stay, so saved choices
- * keep working. A choice is stored in `users.avatar` as "set:<id>". Anything else
- * resolves to a deterministic default picked from the username out of the Sketch
- * group, so every user always has a picture and it is the same on every device.
+ * Studio comes first (owner, 2026-12-20: "a top quality, decent set"): 32 black line
+ * portraits in one style on quiet neutral grounds, the only group the picker offers.
+ * The earlier groups (Sketch, Warm, Line, Pop, Abstract, Portraits, Clay) are `retired`:
+ * hidden from the picker but kept, so saved choices keep working. All DiceBear groups are
+ * built by docs/brand/avatars/src/build-dicebear.mjs (credits docs/brand/avatars/CREDITS.md).
+ * A choice is stored in `users.avatar` as "set:<id>". Anything else resolves to a
+ * deterministic default picked from the username out of Studio, so every user always has
+ * a picture and it is the same on every device.
  *
  * Keep AVATAR_SET in sync with src/avatar-set.js (the server's copy used for
  * validation and the lazy migration); tests/avatar-set.test.js checks both
@@ -14,6 +15,38 @@
  */
 
 export const AVATAR_SET = [
+  { id: 'aanya', group: 'studio' },
+  { id: 'advik', group: 'studio' },
+  { id: 'bhumi', group: 'studio' },
+  { id: 'chirag', group: 'studio' },
+  { id: 'esha', group: 'studio' },
+  { id: 'darsh', group: 'studio' },
+  { id: 'inaya', group: 'studio' },
+  { id: 'faiz', group: 'studio' },
+  { id: 'gargi', group: 'studio' },
+  { id: 'hiren', group: 'studio' },
+  { id: 'kashvi', group: 'studio' },
+  { id: 'jatin', group: 'studio' },
+  { id: 'mahi', group: 'studio' },
+  { id: 'lakshya', group: 'studio' },
+  { id: 'yamini', group: 'studio' },
+  { id: 'naveen', group: 'studio' },
+  { id: 'oviya', group: 'studio' },
+  { id: 'parth', group: 'studio' },
+  { id: 'rhea', group: 'studio' },
+  { id: 'samar', group: 'studio' },
+  { id: 'alina', group: 'studio' },
+  { id: 'ujjwal', group: 'studio' },
+  { id: 'trisha', group: 'studio' },
+  { id: 'wasim', group: 'studio' },
+  { id: 'vani', group: 'studio' },
+  { id: 'zubin', group: 'studio' },
+  { id: 'bina', group: 'studio' },
+  { id: 'aryan', group: 'studio' },
+  { id: 'ekta', group: 'studio' },
+  { id: 'devansh', group: 'studio' },
+  { id: 'latika', group: 'studio' },
+  { id: 'kunal', group: 'studio' },
   { id: 'aarav', group: 'sketch' },
   { id: 'aditi', group: 'sketch' },
   { id: 'akash', group: 'sketch' },
@@ -136,17 +169,18 @@ function hash(str: string): number {
 }
 
 export const AVATAR_GROUPS = [
-  { id: 'sketch', name: 'Sketch' },
-  { id: 'warm', name: 'Warm' },
-  { id: 'line', name: 'Line' },
-  { id: 'pop', name: 'Pop' },
-  { id: 'abstract', name: 'Abstract' },
-  { id: 'portraits', name: 'Portraits' },
-  { id: 'clay', name: 'Clay' },
+  { id: 'studio', name: 'Studio', retired: false },
+  { id: 'sketch', name: 'Sketch', retired: true },
+  { id: 'warm', name: 'Warm', retired: true },
+  { id: 'line', name: 'Line', retired: true },
+  { id: 'pop', name: 'Pop', retired: true },
+  { id: 'abstract', name: 'Abstract', retired: true },
+  { id: 'portraits', name: 'Portraits', retired: true },
+  { id: 'clay', name: 'Clay', retired: true },
 ] as const
 
-/** New accounts get a Sketch picture (the first group), picked from the username. */
-const DEFAULT_POOL = AVATAR_SET.filter((a) => a.group === 'sketch')
+/** New accounts get a Studio picture (the first group), picked from the username. */
+const DEFAULT_POOL = AVATAR_SET.filter((a) => a.group === 'studio')
 
 /** The avatar a user gets until they pick one. */
 export function defaultAvatarId(seed: string | null | undefined): AvatarId {
