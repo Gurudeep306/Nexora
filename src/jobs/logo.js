@@ -5,8 +5,9 @@
 //   1. the company's own site: an SVG icon it declares, or its
 //      apple-touch-icon / largest icon when at least 96 px (a 16 px favicon
 //      looks blurred in the 64 px tile, so it is never used);
+//   0. a full-colour logo kept in the repository (svgl, MIT; content/jobs/logos),
 //   2. its brand mark from Simple Icons (CC0; content/jobs/brand-icons.json,
-//      built by scripts/jobs/build-brand-icons.mjs, exact matches checked by
+//      built by scripts/jobs/build-logos.mjs, exact matches checked by
 //      hand), drawn in the brand's own colour;
 // Fetched through the guarded network layer, checked by its first bytes
 // (raster images only; an SVG only when it has no script, event handler, link
@@ -37,9 +38,20 @@ function brandIcons() {
   return brand;
 }
 
+const LOCAL = path.join(__dirname, '../../content/jobs/logos');
+const domainOf = (c) => String(c?.domain || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+
+/** A full-colour logo kept in the repository (svgl, built by scripts/jobs/build-logos.mjs), or null. */
+function localLogo(company) {
+  const d = domainOf(company);
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return null;
+  const file = path.join(LOCAL, `${d}.svg`);
+  return fs.existsSync(file) ? { file, type: 'image/svg+xml', age: 0 } : null;
+}
+
 /** The company's Simple Icons mark as an SVG in its brand colour (a near-white brand colour is drawn in ink). */
-function brandSvg(id) {
-  const icon = brandIcons()[id];
+function brandSvg(company) {
+  const icon = brandIcons()[domainOf(typeof company === 'string' ? { domain: company } : company)];
   if (!icon || !/^[0-9A-F]{6}$/i.test(icon.hex) || !/^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(icon.path)) return null;
   const n = parseInt(icon.hex, 16);
   const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
@@ -110,14 +122,14 @@ function iconLinks(html, base) {
     out.push({ href, score });
   });
   out.sort((a, b) => b.score - a.score);
-  const more = [new URL('/apple-touch-icon.png', base).toString(), new URL('/favicon.ico', base).toString()];
+  const more = ['/favicon.svg', '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png', '/favicon.ico'].map((p) => new URL(p, base).toString());
   return [...new Set([...out.map((x) => x.href), ...more])];
 }
 
 async function fetchLogo(company) {
   const fromSite = await siteIcon(company).catch(() => null);
   if (fromSite) return fromSite;
-  const mark = brandSvg(company.id);
+  const mark = brandSvg(company);
   if (mark) return { body: mark, type: 'image/svg+xml', from: 'simple-icons' };
   return null;
 }
@@ -132,7 +144,7 @@ async function siteIcon(company) {
     const page = await getText(base, { maxBytes: 1.5 * 1024 * 1024, timeoutMs: 12000 });
     links = iconLinks(page.text, page.url || base);
   } catch { /* try the usual address only */ }
-  for (const href of links.slice(0, 5)) {
+  for (const href of links.slice(0, 7)) {
     try {
       const r = await getBuffer(href, { maxBytes: MAX_BYTES, timeoutMs: 12000 });
       const type = sniff(r.body);
@@ -152,6 +164,8 @@ async function siteIcon(company) {
 
 /** { file, type } for the company's logo, fetching it when missing or old; null when there is none. */
 async function logoFor(company) {
+  const local = localLogo(company);
+  if (local) return local;
   const have = cached(company.id);
   if (have && have.age < FRESH_MS) return have;
   const lastFail = failed.get(company.id);
@@ -169,4 +183,4 @@ async function logoFor(company) {
   return { file, type: got.type, age: 0 };
 }
 
-module.exports = { logoFor, sniff, safeSvg, iconLinks, pixelWidth, brandSvg };
+module.exports = { logoFor, sniff, safeSvg, iconLinks, pixelWidth, brandSvg, localLogo };

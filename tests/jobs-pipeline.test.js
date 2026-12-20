@@ -80,10 +80,13 @@ test('logo checks: sizes, safe SVG, brand marks', () => {
   assert.equal(logo.pixelWidth(ico, 'image/x-icon'), 16);
   assert.equal(logo.safeSvg(Buffer.from('<svg><script>x</script></svg>')), false);
   assert.equal(logo.safeSvg(Buffer.from('<svg><path d="M0 0h1"/></svg>')), true);
-  const mark = String(logo.brandSvg('stripe'));
+  const mark = String(logo.brandSvg({ domain: 'stripe.com' }));
   assert.match(mark, /^<svg [^>]*viewBox="0 0 24 24"[^>]*><title>Stripe<\/title><path fill="#[0-9A-F]{6}" d="[^"<>]+"\/><\/svg>$/i);
   assert.equal(logo.safeSvg(Buffer.from(mark)), true);
-  assert.equal(logo.brandSvg('glance'), null, 'the hand-checked exception stays out');
+  assert.equal(logo.brandSvg({ domain: 'glance.com' }), null, 'the hand-checked exception stays out');
+  const local = logo.localLogo({ domain: 'www.vercel.com' });
+  assert.ok(local && logo.safeSvg(fs.readFileSync(local.file)), 'a kept full-colour logo is served and safe');
+  assert.equal(logo.localLogo({ domain: '../../etc/passwd' }), null);
 });
 
 /* ── Pipeline and feed ──────────────────────────────────────────────────── */

@@ -1,0 +1,1077 @@
+{
+ "_about": "Full-colour logos from svgl (MIT, https://github.com/pheralb/svgl at 69f2cee92685f6e933ac7b1d9c9ba81c56568ca2), matched by the company's own domain. Built by scripts/jobs/build-logos.mjs. Trademarks of their owners; used only to name the company.",
+ "logos": {
+  "devin.ai": {
+   "title": "Devin",
+   "source": "svgl"
+  },
+  "affinity.studio": {
+   "title": "Affinity",
+   "source": "svgl"
+  },
+  "attio.com": {
+   "title": "Attio",
+   "source": "svgl"
+  },
+  "plausible.io": {
+   "title": "Plausible Analytics",
+   "source": "svgl"
+  },
+  "zaia.app": {
+   "title": "Zaia Endless",
+   "source": "svgl"
+  },
+  "langchain.com": {
+   "title": "LangChain",
+   "source": "svgl"
+  },
+  "granola.ai": {
+   "title": "Granola",
+   "source": "svgl"
+  },
+  "nvidia.com": {
+   "title": "NVIDIA",
+   "source": "svgl"
+  },
+  "kimi.ai": {
+   "title": "Kimi",
+   "source": "svgl"
+  },
+  "perspective.co": {
+   "title": "Perspective",
+   "source": "svgl"
+  },
+  "inngest.com": {
+   "title": "Inngest",
+   "source": "svgl"
+  },
+  "paypal.com": {
+   "title": "PayPal",
+   "source": "svgl"
+  },
+  "milanote.com": {
+   "title": "Milanote",
+   "source": "svgl"
+  },
+  "together.ai": {
+   "title": "Together AI",
+   "source": "svgl"
+  },
+  "suno.com": {
+   "title": "Suno",
+   "source": "svgl"
+  },
+  "groq.com": {
+   "title": "Groq",
+   "source": "svgl"
+  },
+  "cohere.com": {
+   "title": "Cohere",
+   "source": "svgl"
+  },
+  "ollama.com": {
+   "title": "Ollama",
+   "source": "svgl"
+  },
+  "cisco.com": {
+   "title": "Cisco",
+   "source": "svgl"
+  },
+  "apollo.io": {
+   "title": "Apollo.io",
+   "source": "svgl"
+  },
+  "mercadolibre.com": {
+   "title": "Mercado Libre",
+   "source": "svgl"
+  },
+  "mercadopago.com": {
+   "title": "Mercado Pago",
+   "source": "svgl"
+  },
+  "basewell.com": {
+   "title": "Basewell",
+   "source": "svgl"
+  },
+  "discord.com": {
+   "title": "Discord",
+   "source": "svgl"
+  },
+  "locofy.ai": {
+   "title": "Locofy",
+   "source": "svgl"
+  },
+  "runwayml.com": {
+   "title": "Runway",
+   "source": "svgl"
+  },
+  "strapi.io": {
+   "title": "Strapi",
+   "source": "svgl"
+  },
+  "figma.com": {
+   "title": "Figma",
+   "source": "svgl"
+  },
+  "spotify.com": {
+   "title": "Spotify",
+   "source": "svgl"
+  },
+  "workos.com": {
+   "title": "WorkOS",
+   "source": "svgl"
+  },
+  "getpostman.com": {
+   "title": "Postman",
+   "source": "svgl"
+  },
+  "opensea.io": {
+   "title": "OpenSea",
+   "source": "svgl"
+  },
+  "algolia.com": {
+   "title": "Algolia",
+   "source": "svgl"
+  },
+  "wakatime.com": {
+   "title": "WakaTime",
+   "source": "svgl"
+  },
+  "framer.com": {
+   "title": "Framer",
+   "source": "svgl"
+  },
+  "linkedin.com": {
+   "title": "LinkedIn",
+   "source": "svgl"
+  },
+  "netlify.com": {
+   "title": "Netlify",
+   "source": "svgl"
+  },
+  "mongodb.com": {
+   "title": "MongoDB",
+   "source": "svgl"
+  },
+  "payloadcms.com": {
+   "title": "Payload CMS",
+   "source": "svgl"
+  },
+  "fly.io": {
+   "title": "Fly",
+   "source": "svgl"
+  },
+  "learnthisacademy.com": {
+   "title": "LearnThis",
+   "source": "svgl"
+  },
+  "rapidapi.com": {
+   "title": "Rapid API",
+   "source": "svgl"
+  },
+  "buildship.com": {
+   "title": "BuildShip",
+   "source": "svgl"
+  },
+  "twilio.com": {
+   "title": "Twilio",
+   "source": "svgl"
+  },
+  "arc.dev": {
+   "title": "Arc",
+   "source": "svgl"
+  },
+  "coinbase.com": {
+   "title": "Coinbase",
+   "source": "svgl"
+  },
+  "authy.com": {
+   "title": "Authy",
+   "source": "svgl"
+  },
+  "github.com": {
+   "title": "GitHub",
+   "source": "svgl"
+  },
+  "railway.app": {
+   "title": "Railway",
+   "source": "svgl"
+  },
+  "twitch.tv": {
+   "title": "Twitch",
+   "source": "svgl"
+  },
+  "godaddy.com": {
+   "title": "GoDaddy",
+   "source": "svgl"
+  },
+  "udemy.com": {
+   "title": "Udemy",
+   "source": "svgl"
+  },
+  "grok.com": {
+   "title": "Grok",
+   "source": "svgl"
+  },
+  "gitlab.com": {
+   "title": "GitLab",
+   "source": "svgl"
+  },
+  "prisma.io": {
+   "title": "Prisma",
+   "source": "svgl"
+  },
+  "platzi.com": {
+   "title": "Platzi",
+   "source": "svgl"
+  },
+  "coursera.org": {
+   "title": "Coursera",
+   "source": "svgl"
+  },
+  "udacity.com": {
+   "title": "Udacity",
+   "source": "svgl"
+  },
+  "kubernetes.io": {
+   "title": "Kubernetes",
+   "source": "svgl"
+  },
+  "docker.com": {
+   "title": "Docker",
+   "source": "svgl"
+  },
+  "microsoft.com": {
+   "title": "Microsoft",
+   "source": "svgl"
+  },
+  "heroku.com": {
+   "title": "Heroku",
+   "source": "svgl"
+  },
+  "jetbrains.com": {
+   "title": "JetBrains",
+   "source": "svgl"
+  },
+  "planetscale.com": {
+   "title": "PlanetScale",
+   "source": "svgl"
+  },
+  "atlassian.com": {
+   "title": "Atlassian",
+   "source": "svgl"
+  },
+  "expo.dev": {
+   "title": "Expo",
+   "source": "svgl"
+  },
+  "auth0.com": {
+   "title": "Auth0",
+   "source": "svgl"
+  },
+  "authjs.dev": {
+   "title": "Auth.js",
+   "source": "svgl"
+  },
+  "git-scm.com": {
+   "title": "Git",
+   "source": "svgl"
+  },
+  "hostgator.com": {
+   "title": "Hostgator",
+   "source": "svgl"
+  },
+  "mysql.com": {
+   "title": "MySQL",
+   "source": "svgl"
+  },
+  "spinnaker.io": {
+   "title": "Spinnaker",
+   "source": "svgl"
+  },
+  "swagger.io": {
+   "title": "Swagger",
+   "source": "svgl"
+  },
+  "typeorm.io": {
+   "title": "TypeORM",
+   "source": "svgl"
+  },
+  "unity.com": {
+   "title": "Unity",
+   "source": "svgl"
+  },
+  "pocketbase.io": {
+   "title": "Pocketbase",
+   "source": "svgl"
+  },
+  "open-bootcamp.com": {
+   "title": "OpenBootcamp",
+   "source": "svgl"
+  },
+  "digitalocean.com": {
+   "title": "Digital Ocean",
+   "source": "svgl"
+  },
+  "apple.com": {
+   "title": "Apple",
+   "source": "svgl"
+  },
+  "builder.io": {
+   "title": "Builder",
+   "source": "svgl"
+  },
+  "surrealdb.com": {
+   "title": "Surrealdb",
+   "source": "svgl"
+  },
+  "upstash.com": {
+   "title": "Upstash",
+   "source": "svgl"
+  },
+  "storyblok.com": {
+   "title": "Storyblok",
+   "source": "svgl"
+  },
+  "cloudflare.com": {
+   "title": "Cloudflare",
+   "source": "svgl"
+  },
+  "cloudinary.com": {
+   "title": "Cloudinary",
+   "source": "svgl"
+  },
+  "hcaptcha.com": {
+   "title": "hCaptcha",
+   "source": "svgl"
+  },
+  "appwrite.io": {
+   "title": "Appwrite",
+   "source": "svgl"
+  },
+  "loom.com": {
+   "title": "Loom",
+   "source": "svgl"
+  },
+  "hulu.com": {
+   "title": "Hulu",
+   "source": "svgl"
+  },
+  "stackblitz.com": {
+   "title": "Stackblitz",
+   "source": "svgl"
+  },
+  "binance.com": {
+   "title": "Binance",
+   "source": "svgl"
+  },
+  "messenger.com": {
+   "title": "Messenger",
+   "source": "svgl"
+  },
+  "nhost.io": {
+   "title": "NHost",
+   "source": "svgl"
+  },
+  "medusajs.com": {
+   "title": "Medusa",
+   "source": "svgl"
+  },
+  "elementor.com": {
+   "title": "Elementor",
+   "source": "svgl"
+  },
+  "kick.com": {
+   "title": "Kick",
+   "source": "svgl"
+  },
+  "primevideo.com": {
+   "title": "Prime video",
+   "source": "svgl"
+  },
+  "trustwallet.com": {
+   "title": "Trust Wallet",
+   "source": "svgl"
+  },
+  "infojobs.net": {
+   "title": "Infojobs",
+   "source": "svgl"
+  },
+  "linear.app": {
+   "title": "Linear",
+   "source": "svgl"
+  },
+  "codesandbox.io": {
+   "title": "Codesandbox",
+   "source": "svgl"
+  },
+  "obsidian.md": {
+   "title": "Obsidian",
+   "source": "svgl"
+  },
+  "openai.com": {
+   "title": "OpenAI",
+   "source": "svgl"
+  },
+  "threads.net": {
+   "title": "Threads",
+   "source": "svgl"
+  },
+  "pulumi.com": {
+   "title": "Pulumi",
+   "source": "svgl"
+  },
+  "codium.ai": {
+   "title": "Codium",
+   "source": "svgl"
+  },
+  "volta.net": {
+   "title": "Volta",
+   "source": "svgl"
+  },
+  "solana.com": {
+   "title": "Solana",
+   "source": "svgl"
+  },
+  "chain.link": {
+   "title": "Link",
+   "source": "svgl"
+  },
+  "polygon.technology": {
+   "title": "Polygon",
+   "source": "svgl"
+  },
+  "tether.to": {
+   "title": "Tether",
+   "source": "svgl"
+  },
+  "x.com": {
+   "title": "X (formerly Twitter)",
+   "source": "svgl"
+  },
+  "adobe.com": {
+   "title": "Adobe",
+   "source": "svgl"
+  },
+  "canva.com": {
+   "title": "Canva",
+   "source": "svgl"
+  },
+  "vk.com": {
+   "title": "VK",
+   "source": "svgl"
+  },
+  "hoppscotch.com": {
+   "title": "Hoppscotch",
+   "source": "svgl"
+  },
+  "salesforce.com": {
+   "title": "Salesforce",
+   "source": "svgl"
+  },
+  "unrealengine.com": {
+   "title": "Unreal Engine",
+   "source": "svgl"
+  },
+  "datadoghq.com": {
+   "title": "Datadog",
+   "source": "svgl"
+  },
+  "tron.network": {
+   "title": "Tron",
+   "source": "svgl"
+  },
+  "randevum.co": {
+   "title": "Randevum",
+   "source": "svgl"
+  },
+  "beacon.com": {
+   "title": "Beacon",
+   "source": "svgl"
+  },
+  "stately.ai": {
+   "title": "Stately.ai",
+   "source": "svgl"
+  },
+  "hashnode.com": {
+   "title": "Hashnode",
+   "source": "svgl"
+  },
+  "rowy.io": {
+   "title": "Rowy",
+   "source": "svgl"
+  },
+  "cal.com": {
+   "title": "Cal.com",
+   "source": "svgl"
+  },
+  "patreon.com": {
+   "title": "Patreon",
+   "source": "svgl"
+  },
+  "peerlist.io": {
+   "title": "Peerlist",
+   "source": "svgl"
+  },
+  "producthunt.com": {
+   "title": "Product Hunt",
+   "source": "svgl"
+  },
+  "warp.dev": {
+   "title": "Warp",
+   "source": "svgl"
+  },
+  "documenso.com": {
+   "title": "Documenso",
+   "source": "svgl"
+  },
+  "instatus.com": {
+   "title": "Instatus",
+   "source": "svgl"
+  },
+  "front.com": {
+   "title": "Front",
+   "source": "svgl"
+  },
+  "zeabur.com": {
+   "title": "Zeabur",
+   "source": "svgl"
+  },
+  "metamask.io": {
+   "title": "MetaMask",
+   "source": "svgl"
+  },
+  "put.io": {
+   "title": "putio",
+   "source": "svgl"
+  },
+  "pinterest.com": {
+   "title": "Pinterest",
+   "source": "svgl"
+  },
+  "reflex.dev": {
+   "title": "Reflex",
+   "source": "svgl"
+  },
+  "axure.com": {
+   "title": "Axure",
+   "source": "svgl"
+  },
+  "penpot.app": {
+   "title": "Penpot",
+   "source": "svgl"
+  },
+  "sketch.com": {
+   "title": "Sketch",
+   "source": "svgl"
+  },
+  "monkeytype.com": {
+   "title": "Monkeytype",
+   "source": "svgl"
+  },
+  "shopify.com": {
+   "title": "Shopify",
+   "source": "svgl"
+  },
+  "webflow.com": {
+   "title": "Webflow",
+   "source": "svgl"
+  },
+  "sky.com": {
+   "title": "sky",
+   "source": "svgl"
+  },
+  "airbnb.com": {
+   "title": "Airbnb",
+   "source": "svgl"
+  },
+  "uber.com": {
+   "title": "Uber",
+   "source": "svgl"
+  },
+  "slack.com": {
+   "title": "Slack",
+   "source": "svgl"
+  },
+  "snapchat.com": {
+   "title": "Snapchat",
+   "source": "svgl"
+  },
+  "ebay.com": {
+   "title": "Ebay",
+   "source": "svgl"
+  },
+  "ibm.com": {
+   "title": "IBM",
+   "source": "svgl"
+  },
+  "trustpilot.com": {
+   "title": "TrustPilot",
+   "source": "svgl"
+  },
+  "raycast.com": {
+   "title": "Raycast",
+   "source": "svgl"
+  },
+  "playstation.com": {
+   "title": "PlayStation",
+   "source": "svgl"
+  },
+  "xbox.com": {
+   "title": "Xbox",
+   "source": "svgl"
+  },
+  "perplexity.ai": {
+   "title": "Perplexity AI",
+   "source": "svgl"
+  },
+  "directus.io": {
+   "title": "Directus",
+   "source": "svgl"
+  },
+  "epicgames.com": {
+   "title": "Epic Games",
+   "source": "svgl"
+  },
+  "tabby.sh": {
+   "title": "Tabby",
+   "source": "svgl"
+  },
+  "1password.com": {
+   "title": "1Password",
+   "source": "svgl"
+  },
+  "qt.io": {
+   "title": "Qt",
+   "source": "svgl"
+  },
+  "bitwarden.com": {
+   "title": "Bitwarden",
+   "source": "svgl"
+  },
+  "voicemod.net": {
+   "title": "Voicemod",
+   "source": "svgl"
+  },
+  "neovim.io": {
+   "title": "Neovim",
+   "source": "svgl"
+  },
+  "pitch.com": {
+   "title": "Pitch",
+   "source": "svgl"
+  },
+  "gradio.app": {
+   "title": "Gradio",
+   "source": "svgl"
+  },
+  "stability.ai": {
+   "title": "Stability AI",
+   "source": "svgl"
+  },
+  "android.com": {
+   "title": "Android",
+   "source": "svgl"
+  },
+  "sentry.io": {
+   "title": "Sentry",
+   "source": "svgl"
+  },
+  "grafana.com": {
+   "title": "Grafana",
+   "source": "svgl"
+  },
+  "notion.so": {
+   "title": "Notion",
+   "source": "svgl"
+  },
+  "midday.ai": {
+   "title": "Midday",
+   "source": "svgl"
+  },
+  "replicate.com": {
+   "title": "Replicate",
+   "source": "svgl"
+  },
+  "web.dev": {
+   "title": "Web.dev",
+   "source": "svgl"
+  },
+  "obsproject.com": {
+   "title": "OBS",
+   "source": "svgl"
+  },
+  "stackoverflow.com": {
+   "title": "Stack Overflow",
+   "source": "svgl"
+  },
+  "tiktok.com": {
+   "title": "TikTok",
+   "source": "svgl"
+  },
+  "lemonsqueezy.com": {
+   "title": "Lemon Squeezy",
+   "source": "svgl"
+  },
+  "asana.com": {
+   "title": "Asana",
+   "source": "svgl"
+  },
+  "upleveled.io": {
+   "title": "UpLeveled",
+   "source": "svgl"
+  },
+  "zoom.us": {
+   "title": "Zoom",
+   "source": "svgl"
+  },
+  "tina.io": {
+   "title": "Tina",
+   "source": "svgl"
+  },
+  "mistral.ai": {
+   "title": "Mistral AI",
+   "source": "svgl"
+  },
+  "manifest.build": {
+   "title": "Manifest",
+   "source": "svgl"
+  },
+  "supabase.com": {
+   "title": "Supabase",
+   "source": "svgl"
+  },
+  "hume.ai": {
+   "title": "Hume AI",
+   "source": "svgl"
+  },
+  "resend.com": {
+   "title": "Resend",
+   "source": "svgl"
+  },
+  "layers.to": {
+   "title": "Layers",
+   "source": "svgl"
+  },
+  "poper.ai": {
+   "title": "Poper",
+   "source": "svgl"
+  },
+  "dub.co": {
+   "title": "Dub",
+   "source": "svgl"
+  },
+  "turso.tech": {
+   "title": "Turso",
+   "source": "svgl"
+  },
+  "rela.dev": {
+   "title": "RelaGit",
+   "source": "svgl"
+  },
+  "ygeeker.com": {
+   "title": "YGeeker",
+   "source": "svgl"
+  },
+  "apidog.com": {
+   "title": "Apidog",
+   "source": "svgl"
+  },
+  "bento.me": {
+   "title": "Bento",
+   "source": "svgl"
+  },
+  "leapwallet.io": {
+   "title": "Leap Wallet",
+   "source": "svgl"
+  },
+  "raspberrypi.com": {
+   "title": "Raspberry PI",
+   "source": "svgl"
+  },
+  "carrd.co": {
+   "title": "Carrd",
+   "source": "svgl"
+  },
+  "claude.ai": {
+   "title": "Claude AI",
+   "source": "svgl"
+  },
+  "unocss.dev": {
+   "title": "UnoCSS",
+   "source": "svgl"
+  },
+  "blueskyweb.xyz": {
+   "title": "Bluesky",
+   "source": "svgl"
+  },
+  "zed.dev": {
+   "title": "Zed",
+   "source": "svgl"
+  },
+  "polar.sh": {
+   "title": "Polar",
+   "source": "svgl"
+  },
+  "soundcloud.com": {
+   "title": "SoundCloud",
+   "source": "svgl"
+  },
+  "posthog.com": {
+   "title": "PostHog",
+   "source": "svgl"
+  },
+  "lottielab.com": {
+   "title": "Lottielab",
+   "source": "svgl"
+  },
+  "deepseek.com": {
+   "title": "DeepSeek",
+   "source": "svgl"
+  },
+  "dropbox.com": {
+   "title": "Dropbox",
+   "source": "svgl"
+  },
+  "vercel.com": {
+   "title": "Vercel",
+   "source": "svgl"
+  },
+  "vscodium.com": {
+   "title": "VSCodium",
+   "source": "svgl"
+  },
+  "inflection.ai": {
+   "title": "Inflection AI",
+   "source": "svgl"
+  },
+  "anthropic.com": {
+   "title": "Anthropic",
+   "source": "svgl"
+  },
+  "replit.com": {
+   "title": "Replit",
+   "source": "svgl"
+  },
+  "designali.in": {
+   "title": "Designali",
+   "source": "svgl"
+  },
+  "buymeacoffee.com": {
+   "title": "Buy Me a Coffee",
+   "source": "svgl"
+  },
+  "convex.dev": {
+   "title": "Convex",
+   "source": "svgl"
+  },
+  "clerk.com": {
+   "title": "Clerk",
+   "source": "svgl"
+  },
+  "cpanel.net": {
+   "title": "cPanel",
+   "source": "svgl"
+  },
+  "lovable.dev": {
+   "title": "Lovable",
+   "source": "svgl"
+  },
+  "getmocha.com": {
+   "title": "Mocha",
+   "source": "svgl"
+  },
+  "openrouter.ai": {
+   "title": "OpenRouter",
+   "source": "svgl"
+  },
+  "zulip.com": {
+   "title": "Zulip",
+   "source": "svgl"
+  },
+  "plainsignal.com": {
+   "title": "PlainSignal",
+   "source": "svgl"
+  },
+  "heptabase.com": {
+   "title": "Heptabase",
+   "source": "svgl"
+  },
+  "n8n.io": {
+   "title": "n8n",
+   "source": "svgl"
+  },
+  "ahrefs.com": {
+   "title": "Ahrefs",
+   "source": "svgl"
+  },
+  "intelloai.com": {
+   "title": "Intello",
+   "source": "svgl"
+  },
+  "kilocode.ai": {
+   "title": "Kilo Code",
+   "source": "svgl"
+  },
+  "cursor.com": {
+   "title": "Cursor",
+   "source": "svgl"
+  },
+  "lottiefiles.com": {
+   "title": "LottieFiles",
+   "source": "svgl"
+  },
+  "mintlify.com": {
+   "title": "Mintlify",
+   "source": "svgl"
+  },
+  "qdrant.tech": {
+   "title": "Qdrant",
+   "source": "svgl"
+  },
+  "travelperk.com": {
+   "title": "TravelPerk",
+   "source": "svgl"
+  },
+  "sanity.io": {
+   "title": "Sanity",
+   "source": "svgl"
+  },
+  "paper.design": {
+   "title": "Paper",
+   "source": "svgl"
+  },
+  "dodopayments.com": {
+   "title": "Dodo Payments",
+   "source": "svgl"
+  },
+  "formance.com": {
+   "title": "Formance",
+   "source": "svgl"
+  },
+  "bklit.com": {
+   "title": "Bklit",
+   "source": "svgl"
+  },
+  "goil.app": {
+   "title": "Goil",
+   "source": "svgl"
+  },
+  "tembo.io": {
+   "title": "Tembo",
+   "source": "svgl"
+  },
+  "firecrawl.dev": {
+   "title": "Firecrawl",
+   "source": "svgl"
+  },
+  "abacatepay.com": {
+   "title": "AbacatePay",
+   "source": "svgl"
+  },
+  "hotmart.com": {
+   "title": "Hotmart",
+   "source": "svgl"
+  },
+  "midjourney.com": {
+   "title": "Midjourney",
+   "source": "svgl"
+  },
+  "manus.ai": {
+   "title": "Manus",
+   "source": "svgl"
+  },
+  "glideapps.com": {
+   "title": "Glide",
+   "source": "svgl"
+  },
+  "vlt.sh": {
+   "title": "vlt",
+   "source": "svgl"
+  },
+  "opencode.ai": {
+   "title": "OpenCode",
+   "source": "svgl"
+  },
+  "openclaw.ai": {
+   "title": "OpenClaw",
+   "source": "svgl"
+  },
+  "render.com": {
+   "title": "Render",
+   "source": "svgl"
+  },
+  "xata.io": {
+   "title": "Xata",
+   "source": "svgl"
+  },
+  "stripe.com": {
+   "title": "Stripe",
+   "source": "svgl"
+  },
+  "interfere.com": {
+   "title": "Interfere",
+   "source": "svgl"
+  },
+  "orshot.com": {
+   "title": "Orshot",
+   "source": "svgl"
+  },
+  "conductor.build": {
+   "title": "Conductor",
+   "source": "svgl"
+  },
+  "leedlime.com": {
+   "title": "Leedlime",
+   "source": "svgl"
+  },
+  "runframe.io": {
+   "title": "Runframe",
+   "source": "svgl"
+  },
+  "photopea.com": {
+   "title": "Photopea",
+   "source": "svgl"
+  },
+  "trello.com": {
+   "title": "Trello",
+   "source": "svgl"
+  },
+  "clickup.com": {
+   "title": "ClickUp",
+   "source": "svgl"
+  },
+  "postqued.com": {
+   "title": "Postqued",
+   "source": "svgl"
+  },
+  "grida.co": {
+   "title": "Grida",
+   "source": "svgl"
+  },
+  "depot.dev": {
+   "title": "Depot",
+   "source": "svgl"
+  },
+  "retain.so": {
+   "title": "Retain",
+   "source": "svgl"
+  },
+  "typesafe.ai": {
+   "title": "TypeSafe AI",
+   "source": "svgl"
+  },
+  "cockroachlabs.com": {
+   "title": "Cockroach Labs",
+   "source": "svgl"
+  },
+  "logbrew.co": {
+   "title": "LogBrew",
+   "source": "svgl"
+  },
+  "amux.ai": {
+   "title": "Amux AI",
+   "source": "svgl"
+  }
+ }
+}

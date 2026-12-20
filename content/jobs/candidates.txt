@@ -995,3 +995,207 @@ Aptos Labs | aptoslabs.com
 Solana Labs | solanalabs.com
 Uniswap Labs | uniswap.org
 OpenSea | opensea.io
+# Added 2026-12-20 from svgl’s list of tech companies and their websites (MIT, github.com/pheralb/svgl); a company joins Jobs only when its own job feed confirms it.
+Devin | devin.ai
+Affinity | affinity.studio
+Attio | attio.com
+Plausible Analytics | plausible.io
+Zaia Endless | zaia.app
+Granola | granola.ai
+Kimi | kimi.ai
+Perspective | perspective.co
+Mattermost | mattermost.com
+Inngest | inngest.com
+Mulesoft | mulesoft.com
+Milanote | milanote.com
+Suno | suno.com
+Ollama | ollama.com
+Apollo.io | apollo.io
+Mercado Pago | mercadopago.com
+Basewell | basewell.com
+Locofy | locofy.ai
+Whop | whop.com
+WakaTime | wakatime.com
+Payload CMS | payloadcms.com
+LearnThis | learnthisacademy.com
+Rapid API | rapidapi.com
+BuildShip | buildship.com
+Arc | arc.dev
+Authy | authy.com
+Docusaurus | docusaurus.io
+Grok | grok.com
+Prisma | prisma.io
+Platzi | platzi.com
+Udacity | udacity.com
+Kubernetes | kubernetes.io
+Heroku | heroku.com
+Expo | expo.dev
+Auth.js | authjs.dev
+Git | git-scm.com
+Hostgator | hostgator.com
+MySQL | mysql.com
+Spinnaker | spinnaker.io
+Swagger | swagger.io
+TypeORM | typeorm.io
+Pocketbase | pocketbase.io
+OpenBootcamp | open-bootcamp.com
+Disney+ | disneyplus.com
+Builder | builder.io
+Surrealdb | surrealdb.com
+Upstash | upstash.com
+hCaptcha | hcaptcha.com
+Appwrite | appwrite.io
+Hulu | hulu.com
+Stackblitz | stackblitz.com
+Messenger | messenger.com
+NHost | nhost.io
+Medusa | medusajs.com
+Elementor | elementor.com
+Kick | kick.com
+Prime video | primevideo.com
+Trust Wallet | trustwallet.com
+Infojobs | infojobs.net
+Codesandbox | codesandbox.io
+Skype | skype.com
+Obsidian | obsidian.md
+Threads | threads.net
+Instagram | instagram.com
+Pulumi | pulumi.com
+Codium | codium.ai
+Volta | volta.net
+Solana | solana.com
+Dogecoin | dogecoin.com
+Link | chain.link
+Tether | tether.to
+X (formerly Twitter) | x.com
+VK | vk.com
+Hoppscotch | hoppscotch.com
+Unreal Engine | unrealengine.com
+Tron | tron.network
+Randevum | randevum.co
+Beacon | beacon.com
+Stately.ai | stately.ai
+Hashnode | hashnode.com
+Rowy | rowy.io
+Cal.com | cal.com
+Patreon | patreon.com
+Peerlist | peerlist.io
+Product Hunt | producthunt.com
+Warp | warp.dev
+Documenso | documenso.com
+Instatus | instatus.com
+Front | front.com
+Axiom | axiom.co
+Zeabur | zeabur.com
+MetaMask | metamask.io
+putio | put.io
+Reflex | reflex.dev
+Axure | axure.com
+Penpot | penpot.app
+Sketch | sketch.com
+Ubuntu | ubuntu.com
+Monkeytype | monkeytype.com
+sky | sky.com
+Snapchat | snapchat.com
+TrustPilot | trustpilot.com
+Raycast | raycast.com
+Flow Launcher | flowlauncher.com
+Hack The Box | hackthebox.com
+Procure | procure.biz
+PlayStation | playstation.com
+Xbox | xbox.com
+Directus | directus.io
+Pnpm | pnpm.io
+Tabby | tabby.sh
+Qt | qt.io
+Voicemod | voicemod.net
+Neovim | neovim.io
+Pitch | pitch.com
+Gradio | gradio.app
+Stability AI | stability.ai
+Android | android.com
+Midday | midday.ai
+Web.dev | web.dev
+TIDAL | tidal.com
+OBS | obsproject.com
+Stack Overflow | stackoverflow.com
+TikTok | tiktok.com
+Ngrok | ngrok.com
+Lemon Squeezy | lemonsqueezy.com
+UpLeveled | upleveled.io
+Tina | tina.io
+Raindrop.io | raindrop.io
+Manifest | manifest.build
+Hume AI | hume.ai
+Resend | resend.com
+Layers | layers.to
+Poper | poper.ai
+Dub | dub.co
+Turso | turso.tech
+RelaGit | rela.dev
+YGeeker | ygeeker.com
+Todoist | todoist.com
+Apidog | apidog.com
+Bento | bento.me
+Leap Wallet | leapwallet.io
+Raspberry PI | raspberrypi.com
+Carrd | carrd.co
+Claude AI | claude.ai
+UnoCSS | unocss.dev
+Bluesky | blueskyweb.xyz
+Zed | zed.dev
+Polar | polar.sh
+SoundCloud | soundcloud.com
+Lottielab | lottielab.com
+DeepSeek | deepseek.com
+Open WebUI | openwebui.com
+VSCodium | vscodium.com
+Designali | designali.in
+Buy Me a Coffee | buymeacoffee.com
+Dingocoin | dingocoin.com
+Convex | convex.dev
+cPanel | cpanel.net
+Lovable | lovable.dev
+Mocha | getmocha.com
+OpenRouter | openrouter.ai
+Zulip | zulip.com
+PlainSignal | plainsignal.com
+Heptabase | heptabase.com
+n8n | n8n.io
+Ahrefs | ahrefs.com
+Intello | intelloai.com
+Kilo Code | kilocode.ai
+LottieFiles | lottiefiles.com
+Mintlify | mintlify.com
+Qdrant | qdrant.tech
+TravelPerk | travelperk.com
+Paper | paper.design
+Dodo Payments | dodopayments.com
+Formance | formance.com
+Bklit | bklit.com
+Goil | goil.app
+Tembo | tembo.io
+Firecrawl | firecrawl.dev
+AbacatePay | abacatepay.com
+Hotmart | hotmart.com
+Midjourney | midjourney.com
+Manus | manus.ai
+Glide | glideapps.com
+vlt | vlt.sh
+OpenCode | opencode.ai
+OpenClaw | openclaw.ai
+Xata | xata.io
+Interfere | interfere.com
+Orshot | orshot.com
+Conductor | conductor.build
+Leedlime | leedlime.com
+Runframe | runframe.io
+Photopea | photopea.com
+Trello | trello.com
+Postqued | postqued.com
+Grida | grida.co
+Depot | depot.dev
+Retain | retain.so
+TypeSafe AI | typesafe.ai
+LogBrew | logbrew.co
+Amux AI | amux.ai

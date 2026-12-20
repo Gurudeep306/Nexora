@@ -1336,7 +1336,7 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   `/jobs/psu` redirects) are built too. Routes are in `App.tsx` and `routes.ts`.
 - **Logos** (`src/jobs/logo.js`): the company's own sharp icon (SVG or 96 px or
   more), else its brand mark from Simple Icons (CC0; `content/jobs/brand-icons.json`,
-  built by `scripts/jobs/build-brand-icons.mjs`, exact matches only, checked by
+  built by `scripts/jobs/build-logos.mjs`, exact matches only, checked by
   hand in `brand-icons-overrides.json`). With no logo the API answers 204 and
   the page shows a letter tile.
 - **Reader fixes**: typed bullets become lists, capitalised lines become
