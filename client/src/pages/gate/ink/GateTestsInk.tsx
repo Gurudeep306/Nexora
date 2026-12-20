@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { tinykeys } from 'tinykeys'
 import { Button } from '@/components/sc/button'
-import { NativeSelect } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/sc/table'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { isTyping } from '@/components/shell/keys/keymap'
@@ -142,13 +142,13 @@ export default function GateTestsInk() {
                   {s.pick && subjects.length > 0 && (
                     <>
                       {' · '}
-                      <NativeSelect aria-label="Subject for the sectional test" value={sectionalId} onChange={(e) => setSectional(e.target.value)} className="tsi-select">
+                      <Dropdown aria-label="Subject for the sectional test" value={sectionalId} onChange={(e) => setSectional(e.target.value)} className="tsi-select">
                         {subjects.map((o) => (
                           <option key={o.value} value={o.value}>
                             {o.label}
                           </option>
                         ))}
-                      </NativeSelect>
+                      </Dropdown>
                     </>
                   )}
                 </span>

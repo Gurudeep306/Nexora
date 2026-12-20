@@ -17,7 +17,7 @@ import { Button } from '@/components/sc/button'
 import { DataTable, dataColumns } from '@/components/sc/data-table'
 import { DropdownMenuItem } from '@/components/sc/dropdown-menu'
 import { EmptyState } from '@/components/sc/empty-state'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/sc/popover'
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from '@/components/sc/sheet'
 import { Switch } from '@/components/sc/switch'
@@ -351,44 +351,44 @@ function FilterForm({ f, now, facets, onChange }: { f: SubFilters; now: Date; fa
     <div className="isb-form">
       <label className="isb-field">
         <span>Verdict</span>
-        <NativeSelect value="" onChange={(e) => onChange({ ...f, verdict: add(f.verdict, e.target.value) })}>
-          <NativeSelectOption value="">{f.verdict.length ? 'Add another verdict' : 'Any verdict'}</NativeSelectOption>
+        <Dropdown value="" onChange={(e) => onChange({ ...f, verdict: add(f.verdict, e.target.value) })}>
+          <option value="">{f.verdict.length ? 'Add another verdict' : 'Any verdict'}</option>
           {VERDICT_ORDER.filter((v) => !f.verdict.includes(v)).map((v) => (
-            <NativeSelectOption key={v} value={v}>
+            <option key={v} value={v}>
               {VERDICT_WORD[v]}
-            </NativeSelectOption>
+            </option>
           ))}
-        </NativeSelect>
+        </Dropdown>
       </label>
       <label className="isb-field">
         <span>Language</span>
-        <NativeSelect value="" onChange={(e) => onChange({ ...f, lang: add(f.lang, e.target.value) })}>
-          <NativeSelectOption value="">{f.lang.length ? 'Add another language' : 'Any language'}</NativeSelectOption>
+        <Dropdown value="" onChange={(e) => onChange({ ...f, lang: add(f.lang, e.target.value) })}>
+          <option value="">{f.lang.length ? 'Add another language' : 'Any language'}</option>
           {(facets?.languages ?? [])
             .filter((l) => !f.lang.includes(l.value))
             .map((l) => (
-              <NativeSelectOption key={l.value} value={l.value}>
+              <option key={l.value} value={l.value}>
                 {langLabel(l.value)} ({l.count})
-              </NativeSelectOption>
+              </option>
             ))}
-        </NativeSelect>
+        </Dropdown>
       </label>
       <label className="isb-field">
         <span>Problem source</span>
-        <NativeSelect value="" onChange={(e) => onChange({ ...f, source: add(f.source, e.target.value) })}>
-          <NativeSelectOption value="">{f.source.length ? 'Add another source' : 'Every source'}</NativeSelectOption>
+        <Dropdown value="" onChange={(e) => onChange({ ...f, source: add(f.source, e.target.value) })}>
+          <option value="">{f.source.length ? 'Add another source' : 'Every source'}</option>
           {(facets?.sources ?? [])
             .filter((s) => !f.source.includes(s.value))
             .map((s) => (
-              <NativeSelectOption key={s.value} value={s.value}>
+              <option key={s.value} value={s.value}>
                 {s.value} ({s.count})
-              </NativeSelectOption>
+              </option>
             ))}
-        </NativeSelect>
+        </Dropdown>
       </label>
       <label className="isb-field">
         <span>Date</span>
-        <NativeSelect
+        <Dropdown
           value={range}
           onChange={(e) => {
             const r = ranges.find((x) => x.id === e.target.value)
@@ -397,14 +397,14 @@ function FilterForm({ f, now, facets, onChange }: { f: SubFilters; now: Date; fa
             else onChange({ ...f, from: '', to: '' })
           }}
         >
-          <NativeSelectOption value="">Any time</NativeSelectOption>
+          <option value="">Any time</option>
           {ranges.map((r) => (
-            <NativeSelectOption key={r.id} value={r.id}>
+            <option key={r.id} value={r.id}>
               {r.label}
-            </NativeSelectOption>
+            </option>
           ))}
-          <NativeSelectOption value="custom">Choose dates…</NativeSelectOption>
-        </NativeSelect>
+          <option value="custom">Choose dates…</option>
+        </Dropdown>
       </label>
       {range === 'custom' && (
         <div className="isb-dates">

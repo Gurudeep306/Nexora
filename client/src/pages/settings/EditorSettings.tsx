@@ -10,7 +10,7 @@
 */
 import { lazy, Suspense, useState } from 'react'
 import { SwitchField } from '@/components/sc/switch'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { useTheme } from '@/context/ThemeContext'
 import { Row, SavedLine, Section, useSaveState, useSettings } from './kit'
 import { flag } from './prefs'
@@ -40,13 +40,13 @@ function Select({ id, label, value, options, onChange }: { id: string; label: st
   const sid = `st-${id}`
   return (
     <Row id={id} label={label} htmlFor={sid}>
-      <NativeSelect id={sid} value={value} onChange={(e) => onChange(e.target.value)}>
+      <Dropdown id={sid} value={value} onChange={(e) => onChange(e.target.value)}>
         {(options.some((o) => o.value === value) ? options : [...options, { value, label: value }]).map((o) => (
-          <NativeSelectOption key={o.value} value={o.value}>
+          <option key={o.value} value={o.value}>
             {o.label}
-          </NativeSelectOption>
+          </option>
         ))}
-      </NativeSelect>
+      </Dropdown>
     </Row>
   )
 }

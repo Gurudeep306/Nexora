@@ -18,7 +18,7 @@ import { Button } from '@/components/sc/button'
 import { DataTable, dataColumns } from '@/components/sc/data-table'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/sc/dropdown-menu'
 import { EmptyState } from '@/components/sc/empty-state'
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/sc/popover'
 import { SearchInput, useToast } from '@/components/ui'
 import { isTyping } from '@/components/shell/keys/keymap'
@@ -347,20 +347,20 @@ export default function ProblemsInk() {
         <div className="ipb-form">
           <label className="ipb-field">
             <span>Sort by</span>
-            <NativeSelect value={f.sort} onChange={(e) => apply({ ...f, sort: e.target.value as SortKey })}>
+            <Dropdown value={f.sort} onChange={(e) => apply({ ...f, sort: e.target.value as SortKey })}>
               {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
-                <NativeSelectOption key={k} value={k}>
+                <option key={k} value={k}>
                   {SORT_LABEL[k]}
-                </NativeSelectOption>
+                </option>
               ))}
-            </NativeSelect>
+            </Dropdown>
           </label>
           <label className="ipb-field">
             <span>Order</span>
-            <NativeSelect value={f.dir} onChange={(e) => apply({ ...f, dir: e.target.value === 'desc' ? 'desc' : 'asc' })}>
-              <NativeSelectOption value="asc">{f.sort === 'rating' ? 'Easiest first' : 'A to Z'}</NativeSelectOption>
-              <NativeSelectOption value="desc">{f.sort === 'rating' ? 'Hardest first' : 'Z to A'}</NativeSelectOption>
-            </NativeSelect>
+            <Dropdown value={f.dir} onChange={(e) => apply({ ...f, dir: e.target.value === 'desc' ? 'desc' : 'asc' })}>
+              <option value="asc">{f.sort === 'rating' ? 'Easiest first' : 'A to Z'}</option>
+              <option value="desc">{f.sort === 'rating' ? 'Hardest first' : 'Z to A'}</option>
+            </Dropdown>
           </label>
         </div>
       </PopoverContent>
@@ -458,71 +458,71 @@ function FilterForm({ f, sources, signedIn, onChange }: { f: ProblemFilters; sou
         <legend>Difficulty</legend>
         <label className="ipb-field">
           <span>From</span>
-          <NativeSelect value={f.min ?? ''} onChange={(e) => onChange({ ...f, min: num(e.target.value) })}>
-            <NativeSelectOption value="">Any</NativeSelectOption>
+          <Dropdown value={f.min ?? ''} onChange={(e) => onChange({ ...f, min: num(e.target.value) })}>
+            <option value="">Any</option>
             {RATING_CHOICES.map((r) => (
-              <NativeSelectOption key={r} value={r}>
+              <option key={r} value={r}>
                 {r}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </label>
         <label className="ipb-field">
           <span>To</span>
-          <NativeSelect value={f.max ?? ''} onChange={(e) => onChange({ ...f, max: num(e.target.value) })}>
-            <NativeSelectOption value="">Any</NativeSelectOption>
+          <Dropdown value={f.max ?? ''} onChange={(e) => onChange({ ...f, max: num(e.target.value) })}>
+            <option value="">Any</option>
             {RATING_CHOICES.map((r) => (
-              <NativeSelectOption key={r} value={r}>
+              <option key={r} value={r}>
                 {r}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </label>
       </fieldset>
       {signedIn && (
         <label className="ipb-field">
           <span>Status</span>
-          <NativeSelect value={f.status} onChange={(e) => onChange({ ...f, status: e.target.value as StatusFilter })}>
-            <NativeSelectOption value="">Any</NativeSelectOption>
+          <Dropdown value={f.status} onChange={(e) => onChange({ ...f, status: e.target.value as StatusFilter })}>
+            <option value="">Any</option>
             {(Object.keys(STATUS_LABEL) as Exclude<StatusFilter, ''>[]).map((s) => (
-              <NativeSelectOption key={s} value={s}>
+              <option key={s} value={s}>
                 {STATUS_LABEL[s]}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </label>
       )}
       <label className="ipb-field">
         <span>Judge</span>
-        <NativeSelect value={f.platform} onChange={(e) => onChange({ ...f, platform: e.target.value })}>
-          <NativeSelectOption value="">Every judge</NativeSelectOption>
+        <Dropdown value={f.platform} onChange={(e) => onChange({ ...f, platform: e.target.value })}>
+          <option value="">Every judge</option>
           {sources.map((s) => (
-            <NativeSelectOption key={s.id} value={s.id}>
+            <option key={s.id} value={s.id}>
               {s.label}
-            </NativeSelectOption>
+            </option>
           ))}
-        </NativeSelect>
+        </Dropdown>
       </label>
       <label className="ipb-field">
         <span>Add a topic</span>
-        <NativeSelect
+        <Dropdown
           value=""
           onChange={(e) => {
             const t = e.target.value
             if (t && !f.topics.includes(t)) onChange({ ...f, topics: [...f.topics, t] })
           }}
         >
-          <NativeSelectOption value="">Choose a topic</NativeSelectOption>
+          <option value="">Choose a topic</option>
           {TOPIC_GROUPS.map((g) => (
-            <NativeSelectOptGroup key={g} label={g}>
+            <optgroup key={g} label={g}>
               {TOPICS.filter((t) => t.group === g && !f.topics.includes(t.id)).map((t) => (
-                <NativeSelectOption key={t.id} value={t.id}>
+                <option key={t.id} value={t.id}>
                   {t.label}
-                </NativeSelectOption>
+                </option>
               ))}
-            </NativeSelectOptGroup>
+            </optgroup>
           ))}
-        </NativeSelect>
+        </Dropdown>
       </label>
       {hasFilters({ ...f, q: '' }) && (
         <Button variant="ghost" size="sm" onClick={() => onChange({ ...clearFilters(f), q: f.q })}>

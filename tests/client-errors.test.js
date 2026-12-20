@@ -94,6 +94,32 @@ test('bad reports are refused and long ones cut', async () => {
   assert.equal(big.status, 413, 'body over 6 kB refused');
 });
 
+test('admins read the reports in Server health: grouped by failure, found by reference, never for members', async () => {
+  const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15';
+  for (const ref of ['NG-GRP001', 'NG-GRP002']) {
+    assert.equal((await send({ ref, route: '/gate', message: 'TypeError: undefined is not an object', stack: 'at GateHomeInk', build: 'b1', kind: 'page' }, ua)).status, 204);
+  }
+  assert.ok([401, 403, 404].includes((await fetch(`${base}/api/admin/client-errors`)).status), 'signed out: refused');
+
+  const origin = { 'content-type': 'application/json', Origin: base };
+  const reg = await fetch(`${base}/api/user/register`, { method: 'POST', headers: origin, body: JSON.stringify({ username: 'owner1', password: 'owner-pass-123' }) });
+  assert.ok(reg.ok, `owner account: ${reg.status}`);
+  const cookie = reg.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+  const list = await (await fetch(`${base}/api/admin/client-errors`, { headers: { cookie } })).json();
+  assert.equal(list.ok, true);
+  const gate = list.errors.find((e) => e.route === '/gate' && e.message.startsWith('TypeError: undefined'));
+  assert.ok(gate, 'the failure is listed');
+  assert.equal(gate.times, 2, 'the same failure counted together');
+  assert.deepEqual([...gate.refs].sort(), ['NG-GRP001', 'NG-GRP002']);
+  assert.equal(gate.ua, 'Safari 18');
+  assert.equal(gate.stack, 'at GateHomeInk');
+  assert.ok(!list.errors.some((e) => e.kind === 'link'), 'broken-link reports are not crashes');
+
+  const one = await (await fetch(`${base}/api/admin/client-errors?ref=ng-grp002`, { headers: { cookie } })).json();
+  assert.equal(one.errors.length, 1);
+  assert.deepEqual(one.errors[0].refs, ['NG-GRP002'], 'a reference finds its own report');
+});
+
 test('it is rate limited per device', async () => {
   let limited = false;
   for (let i = 0; i < 25; i++) {
@@ -101,4 +127,10 @@ test('it is rate limited per device', async () => {
     if (r.status === 429) limited = true;
   }
   assert.ok(limited, 'more than 20 a minute gets 429');
+});
+
+test('a build file that is not there is a 404, never the page', async () => {
+  const r = await fetch(`${base}/assets/GateHomePage-0ld0ld.js`);
+  assert.equal(r.status, 404);
+  assert.match(r.headers.get('content-type') ?? '', /text\/plain/);
 });

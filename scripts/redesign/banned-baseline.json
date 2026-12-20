@@ -19,28 +19,7 @@
  },
  "client/src/components/account/AvatarPicker.tsx": {
   "icons": 1,
-  "radius": 3
- },
- "client/src/components/account/DangerZone.tsx": {
-  "icons": 1
- },
- "client/src/components/account/HandlesForm.tsx": {
-  "icons": 1
- },
- "client/src/components/account/LinkedAccounts.tsx": {
-  "icons": 1
- },
- "client/src/components/account/PasswordForm.tsx": {
-  "icons": 1
- },
- "client/src/components/account/PictureCard.tsx": {
-  "icons": 1
- },
- "client/src/components/account/PreferencesForm.tsx": {
-  "icons": 1
- },
- "client/src/components/account/ProfileForm.tsx": {
-  "icons": 1
+  "radius": 1
  },
  "client/src/components/admin/SourceBackfill.tsx": {
   "icons": 1,
@@ -116,23 +95,10 @@
   "caps": 1,
   "radius": 1
  },
- "client/src/components/contests/ContestRow.tsx": {
-  "icons": 1
- },
- "client/src/components/contests/PlatformContestCard.tsx": {
-  "caps": 1,
-  "icons": 1
- },
  "client/src/components/contests/hosted/ContestBar.tsx": {
   "icons": 1
  },
- "client/src/components/contests/hosted/HostedSection.tsx": {
-  "icons": 1
- },
  "client/src/components/contests/hosted/Pickers.tsx": {
-  "icons": 1
- },
- "client/src/components/contests/hosted/QuestionEditor.tsx": {
   "icons": 1
  },
  "client/src/components/contests/hosted/hosted.css": {
@@ -268,18 +234,7 @@
   "icons": 1,
   "radius": 1
  },
- "client/src/components/problems/AiProblemResults.tsx": {
-  "icons": 1,
-  "motion": 1
- },
  "client/src/components/problems/Pagination.tsx": {
-  "icons": 1
- },
- "client/src/components/problems/ProblemFilters.tsx": {
-  "icons": 1,
-  "radius": 2
- },
- "client/src/components/problems/ProblemTable.tsx": {
   "icons": 1
  },
  "client/src/components/problems/ProblemsOverview.tsx": {
@@ -298,8 +253,7 @@
  },
  "client/src/components/profile/EditProfileSheet.tsx": {
   "blur": 1,
-  "icons": 1,
-  "radius": 3
+  "icons": 1
  },
  "client/src/components/profile/covers.css": {
   "blur": 4,
@@ -494,21 +448,9 @@
   "dashed": 1,
   "texture": 10
  },
- "client/src/components/social/FeedTab.tsx": {
-  "blur": 2,
-  "icons": 1,
-  "radius": 1
- },
- "client/src/components/social/FriendsTab.tsx": {
-  "icons": 1
- },
  "client/src/components/social/InviteToSolve.tsx": {
   "icons": 1,
   "radius": 3
- },
- "client/src/components/social/LeaderboardTab.tsx": {
-  "caps": 1,
-  "icons": 1
  },
  "client/src/components/social/MessageAlerts.tsx": {
   "icons": 1
@@ -618,10 +560,6 @@
   "icons": 1,
   "radius": 2
  },
- "client/src/components/solve/ResultsPanel.tsx": {
-  "icons": 1,
-  "radius": 2
- },
  "client/src/components/solve/SolutionTab.tsx": {
   "icons": 1,
   "radius": 1
@@ -639,12 +577,6 @@
   "icons": 1
  },
  "client/src/components/solve/TranslateBar.tsx": {
-  "icons": 1
- },
- "client/src/components/solve/VerdictBanner.tsx": {
-  "blur": 2,
-  "caps": 1,
-  "effects": 3,
   "icons": 1
  },
  "client/src/components/solve/dryrun/DryRunPanel.tsx": {
@@ -676,10 +608,6 @@
   "glow": 1,
   "icons": 1,
   "radius": 2
- },
- "client/src/components/submissions/SubmissionDetails.tsx": {
-  "dashed": 1,
-  "icons": 1
  },
  "client/src/components/today/Discover.tsx": {
   "icons": 1
@@ -728,18 +656,12 @@
   "effects": 1,
   "icons": 1
  },
- "client/src/components/ui/Select.tsx": {
-  "icons": 1
- },
  "client/src/components/ui/Tabs.tsx": {
   "gradient": 2,
   "radius": 1
  },
  "client/src/components/ui/index.ts": {
   "effects": 4
- },
- "client/src/components/workshop/ProblemFormModal.tsx": {
-  "icons": 1
  },
  "client/src/engineering/adapters/icons.ts": {
   "icons": 3
@@ -796,9 +718,6 @@
  },
  "client/src/gate/GateCbtExam.tsx": {
   "radius": 1
- },
- "client/src/gate/GateCustomSelect.tsx": {
-  "icons": 1
  },
  "client/src/gate/GateFilterStudio.tsx": {
   "icons": 1,
@@ -938,9 +857,6 @@
  "client/src/learn/ui/CodeTabs.tsx": {
   "icons": 1
  },
- "client/src/learn/ui/PlLangPicker.tsx": {
-  "icons": 1
- },
  "client/src/learn/ui/PythonBlock.tsx": {
   "icons": 1
  },
@@ -987,9 +903,6 @@
  "client/src/pages/AuthorProblemPage.tsx": {
   "icons": 1
  },
- "client/src/pages/ContestsPage.tsx": {
-  "icons": 1
- },
  "client/src/pages/GateCbtPage.tsx": {
   "caps": 1,
   "icons": 1
@@ -1004,22 +917,9 @@
  "client/src/pages/ProblemSetsPage.tsx": {
   "icons": 1
  },
- "client/src/pages/ProblemsPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/SettingsPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/SocialPage.tsx": {
-  "icons": 1
- },
  "client/src/pages/SolvePage.tsx": {
-  "blur": 1,
   "icons": 2,
-  "radius": 4
- },
- "client/src/pages/SubmissionsPage.tsx": {
-  "icons": 1
+  "radius": 1
  },
  "client/src/pages/ThemeCentrePage.tsx": {
   "glow": 2,
@@ -1028,19 +928,7 @@
   "radius": 8,
   "raw-colour": 8
  },
- "client/src/pages/WorkshopPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/contests/HostedBuilderPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/contests/HostedContestPage.tsx": {
-  "icons": 1
- },
  "client/src/pages/contests/HostedPaperPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/contests/HostedResultsPage.tsx": {
   "icons": 1
  },
  "client/src/pages/engineering/Studio.tsx": {
@@ -1173,12 +1061,6 @@
   "radius": 1,
   "texture": 15
  },
- "client/src/pages/social/HashtagPage.tsx": {
-  "blur": 1,
-  "gradient": 2,
-  "icons": 1,
-  "radius": 1
- },
  "client/src/styles/box-textures.css": {
   "gradient": 22,
   "texture": 112
@@ -1219,7 +1101,7 @@
   "texture": 6
  },
  "client/src/theme/material.ts": {
-  "texture": 6
+  "texture": 4
  },
  "client/src/theme/materialLayers.ts": {
   "gradient": 6,

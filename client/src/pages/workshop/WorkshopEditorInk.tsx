@@ -17,7 +17,7 @@ import { Button } from '@/components/sc/button'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
 import { DropdownMenuItem } from '@/components/sc/dropdown-menu'
 import { EmptyState } from '@/components/sc/empty-state'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { TextField } from '@/components/sc/text-field'
 import { Textarea } from '@/components/sc/textarea'
 import { Icon } from '@/components/icon/Icon'
@@ -466,14 +466,14 @@ function Editor({ id }: { id: number }) {
         {vp === 'phone' ? (
           <label className="iws-section-pick">
             <span className="iws-label">Section</span>
-            <NativeSelect value={section} onChange={(e) => go(e.target.value as Section)}>
+            <Dropdown value={section} onChange={(e) => go(e.target.value as Section)}>
               {SECTIONS.map((s) => (
-                <NativeSelectOption key={s} value={s}>
+                <option key={s} value={s}>
                   {CHECK_LABEL[s]}
                   {checkOf(s).state === 'ok' ? ' · done' : checkOf(s).state === 'bad' ? ' · needs attention' : ''}
-                </NativeSelectOption>
+                </option>
               ))}
-            </NativeSelect>
+            </Dropdown>
           </label>
         ) : (
           <nav className="iws-outline" aria-label="Parts of the problem">

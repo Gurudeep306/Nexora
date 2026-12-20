@@ -12,6 +12,7 @@ import { api } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import { disablePush, enablePush, pushState, type PushState } from '@/lib/push'
 import { Note, Row, RowsSkeleton, SavedLine, Section, useSaveState, useSettings } from './kit'
+import { Dropdown } from '@/components/sc/dropdown'
 
 const TYPES: { id: string; label: string; on: boolean }[] = [
   { id: 'message', label: 'Messages', on: true },
@@ -95,17 +96,17 @@ export function NotificationsPage() {
         </div>
         {quietOn && (
           <Row label="From and to" description={`In your time zone (${tz}).`}>
-            <select className="st-select" aria-label="Quiet from" value={settings.quiet_from || '22:00'} onChange={(e) => saveQuiet({ quiet_from: e.target.value })}>
+            <Dropdown aria-label="Quiet from" value={settings.quiet_from || '22:00'} onChange={(e) => saveQuiet({ quiet_from: e.target.value })}>
               {TIMES.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
+            </Dropdown>
             <span className="st-muted">to</span>
-            <select className="st-select" aria-label="Quiet to" value={settings.quiet_to || '07:00'} onChange={(e) => saveQuiet({ quiet_to: e.target.value })}>
+            <Dropdown aria-label="Quiet to" value={settings.quiet_to || '07:00'} onChange={(e) => saveQuiet({ quiet_to: e.target.value })}>
               {TIMES.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
+            </Dropdown>
           </Row>
         )}
         <SavedLine state={quiet.state} />

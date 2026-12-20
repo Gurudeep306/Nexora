@@ -40,6 +40,7 @@ import { areaHue } from '@/components/ink/areas'
 import { cleanSearch, pin, setAccount, setDevice, unpin, useShell, MAX_PINS } from '../shellStore'
 import { reloadToUpdate, useUpdate } from '../feedback/UpdateBanner'
 import { useViewport } from '../useViewport'
+import { openCustomize } from '../customize'
 
 // Phones have no mic in the top bar: it sits in this sheet's input (02 §4, §6).
 const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ default: m.VoiceButton })))
@@ -345,6 +346,7 @@ export function Palette() {
               { id: 'sb:expanded', source: 'action', label: 'Expanded', run: () => (setDevice({ sidebar: 'expanded' }), close()) },
               { id: 'sb:rail', source: 'action', label: 'Icons only', run: () => (setDevice({ sidebar: 'rail', sidebarNarrow: 'rail' }), close()) },
               { id: 'sb:hidden', source: 'action', label: 'Hidden', run: () => (setDevice({ sidebar: 'hidden', sidebarNarrow: 'hidden' }), close()) },
+              { id: 'sb:customize', source: 'action', label: 'Customize sidebar…', keywords: ['hide', 'show', 'places', 'badges', 'dot', 'count'], run: () => (close(), openCustomize()) },
             ]
           : page.id === 'timer'
             ? PLANS.map((p) => ({ id: `timer:${p.id}`, source: 'action' as const, label: `${p.focus} minutes, then ${p.rest} off`, run: () => (focusTimer.setPlan(p.id), focusTimer.start(), close()) }))

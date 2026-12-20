@@ -7,6 +7,9 @@
                latency, and a 24-hour tracker (GET /api/admin/system/services)
     Database   the free plan's budget as two meters, the "projected from" caveat,
                and the top queries in a disclosure table
+    Device errors pages that broke on members' devices: reference, page,
+               message and stack, the same failure counted together
+               (GET /api/admin/client-errors; find one NG-… reference)
     Real users p75 INP, LCP and CLS for 7 days per device and per route, and the
                slowest interactions (GET /api/admin/vitals)
     Danger     owner only: Sign everyone out, after typing the phrase
@@ -17,6 +20,7 @@ import { useState } from 'react'
 import { RefreshCw } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
+import { Input } from '@/components/sc/input'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
 import { useApi } from '@/hooks/useApi'
 import { api, ApiError } from '@/lib/api'
@@ -130,6 +134,7 @@ export function SystemInk({ me }: { me: AdminMe }) {
       )}
       <Services />
       <Budget />
+      <DeviceErrors />
       <RealUsers />
       {me.isOwner && <Danger onDone={() => void sys.refetch()} />}
     </div>
@@ -259,6 +264,92 @@ function Vital({ metric, m }: { metric: Metric; m: Measure }) {
       <span className="tnum">{vitalText(metric, m)}</span>
       {m.n > 0 && <Dot tone={r.tone}>{r.word}</Dot>}
     </span>
+  )
+}
+
+type DeviceError = { kind: string; route: string; message: string; stack: string; build: string; ua: string; times: number; refs: string[]; lastAt: number }
+const KIND: Record<string, string> = { page: 'Page', app: 'Whole app', chunk: 'Old version', panel: 'Panel' }
+
+function DeviceErrors() {
+  const [find, setFind] = useState('')
+  const [ref, setRef] = useState('')
+  const { data, error, refetch } = useApi(
+    () => api.get<{ days: number; errors: DeviceError[] }>('/api/admin/client-errors', { query: ref ? { ref } : { days: 7 } }),
+    [ref],
+  )
+  return (
+    <section className="hli-sec" aria-labelledby="hli-errors">
+      <h2 id="hli-errors" className="hli-h">
+        Device errors
+      </h2>
+      <p className="hli-sub">Pages that broke on members' devices in the last 7 days. A member's reference (NG-…) finds their report.</p>
+      <form
+        className="hli-find"
+        onSubmit={(e) => {
+          e.preventDefault()
+          setRef(find.trim().toUpperCase())
+        }}
+      >
+        <label htmlFor="hli-ref" className="sr-only">
+          Reference
+        </label>
+        <Input id="hli-ref" className="hli-ref" value={find} onChange={(e) => setFind(e.target.value)} placeholder="NG-…" spellCheck={false} autoComplete="off" />
+        <Button type="submit" variant="outline" size="sm">
+          Find
+        </Button>
+        {ref && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setFind('')
+              setRef('')
+            }}
+          >
+            Show all
+          </Button>
+        )}
+      </form>
+      {error && !data ? (
+        <Failed what="Device errors" onRetry={() => void refetch()} />
+      ) : !data ? (
+        <p className="hli-quiet">Loading…</p>
+      ) : data.errors.length === 0 ? (
+        <p className="hli-quiet">{ref ? `No report with the reference ${ref}.` : 'No errors in the last 7 days.'}</p>
+      ) : (
+        <ul className="hli-errors">
+          {data.errors.map((e) => (
+            <li key={`${e.kind}:${e.route}:${e.message}`}>
+              <details className="hli-details">
+                <summary>
+                  <code className="hli-sql">{e.route}</code> {e.message}
+                  <span className="hli-note tnum">
+                    {' '}
+                    · {KIND[e.kind] ?? e.kind} · {n(e.times)} {e.times === 1 ? 'time' : 'times'} · last {clock(new Date(e.lastAt).toISOString())}
+                  </span>
+                </summary>
+                <dl className="hli-kv">
+                  <div>
+                    <dt>References</dt>
+                    <dd>{e.refs.slice(0, 8).join(', ')}</dd>
+                  </div>
+                  <div>
+                    <dt>Browser</dt>
+                    <dd>{e.ua || 'Unknown'}</dd>
+                  </div>
+                  <div>
+                    <dt>Build</dt>
+                    <dd>{e.build || 'Unknown'}</dd>
+                  </div>
+                </dl>
+                {e.stack && <pre className="hli-stack">{e.stack}</pre>}
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }
 

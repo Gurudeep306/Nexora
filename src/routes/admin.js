@@ -2360,6 +2360,17 @@ function createAdminRouter(deps) {
     }),
   );
 
+  // What broke on members' devices (src/client-errors.js): the page's reference (NG-…), the route,
+  // the message and the stack. ?ref=NG-… finds one reference; ?days= (1–30, default 7).
+  router.get(
+    "/api/admin/client-errors",
+    requirePerm("analytics.view"),
+    h(async (req, res) => {
+      const { listClientErrors } = require("../client-errors");
+      res.json({ ok: true, ...(await listClientErrors({ all }, { days: req.query.days, ref: req.query.ref })) });
+    }),
+  );
+
   // The services behind the site, checked now, with each one's last 24 hours (src/service-checks.js).
   router.get(
     "/api/admin/system/services",
