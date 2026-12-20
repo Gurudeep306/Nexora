@@ -89,13 +89,14 @@ export function whereLine(where: string): string {
 }
 
 /** Each group's area colour (components/ink/areas.ts names; kept as plain strings so this file stays import-free). */
-export const GROUP_AREA: Record<string, 'learn' | 'practice' | 'gate' | 'community' | 'engineering' | 'progress'> = {
+export const GROUP_AREA: Record<string, 'learn' | 'practice' | 'gate' | 'community' | 'engineering' | 'progress' | 'career'> = {
   learn: 'learn',
   code: 'practice',
   gate: 'gate',
   together: 'community',
   ai: 'engineering',
   you: 'progress',
+  career: 'career',
 }
 
 /** The groups shown for a category chip: all of them, or the one named (an unknown name shows all). */
