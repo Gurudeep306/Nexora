@@ -1,0 +1,2386 @@
+{
+ "_about": "Built by scripts/jobs/build-companies.mjs from scripts/jobs/probe-result.json and companies-overrides.json. Do not edit by hand.",
+ "built": "2026-12-20",
+ "companies": [
+  {
+   "id": "1password",
+   "name": "1Password",
+   "domain": "1password.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "1password"
+    }
+   ],
+   "seen": {
+    "jobs": 62,
+    "india": 0
+   }
+  },
+  {
+   "id": "abhibus",
+   "name": "AbhiBus",
+   "domain": "abhibus.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "abhibus"
+    }
+   ],
+   "seen": {
+    "jobs": 3,
+    "india": 3
+   }
+  },
+  {
+   "id": "adobe",
+   "name": "Adobe",
+   "domain": "adobe.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "adobe.wd5.myworkdayjobs.com",
+     "tenant": "adobe",
+     "site": "external_experienced"
+    }
+   ]
+  },
+  {
+   "id": "adyen",
+   "name": "Adyen",
+   "domain": "adyen.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "adyen"
+    }
+   ],
+   "seen": {
+    "jobs": 207,
+    "india": 2
+   }
+  },
+  {
+   "id": "affirm",
+   "name": "Affirm",
+   "domain": "affirm.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "affirm"
+    }
+   ],
+   "seen": {
+    "jobs": 218,
+    "india": 0
+   }
+  },
+  {
+   "id": "agoda",
+   "name": "Agoda",
+   "domain": "agoda.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "agoda"
+    }
+   ],
+   "seen": {
+    "jobs": 300,
+    "india": 7
+   }
+  },
+  {
+   "id": "airbnb",
+   "name": "Airbnb",
+   "domain": "airbnb.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "airbnb"
+    }
+   ],
+   "seen": {
+    "jobs": 190,
+    "india": 7
+   }
+  },
+  {
+   "id": "airbyte",
+   "name": "Airbyte",
+   "domain": "airbyte.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "airbyte"
+    }
+   ],
+   "seen": {
+    "jobs": 10,
+    "india": 0
+   }
+  },
+  {
+   "id": "airtable",
+   "name": "Airtable",
+   "domain": "airtable.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "airtable"
+    }
+   ],
+   "seen": {
+    "jobs": 11,
+    "india": 0
+   }
+  },
+  {
+   "id": "airwallex",
+   "name": "Airwallex",
+   "domain": "airwallex.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "airwallex"
+    }
+   ],
+   "seen": {
+    "jobs": 521,
+    "india": 15
+   }
+  },
+  {
+   "id": "alchemy",
+   "name": "Alchemy",
+   "domain": "alchemy.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "alchemy"
+    }
+   ],
+   "seen": {
+    "jobs": 14,
+    "india": 0
+   }
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "domain": "amazon.jobs",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "amazon",
+     "countries": [
+      "IND"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anchorage",
+   "name": "Anchorage",
+   "domain": "anchorage.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "anchorage"
+    }
+   ],
+   "seen": {
+    "jobs": 10,
+    "india": 0
+   }
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "domain": "anthropic.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "anthropic"
+    }
+   ],
+   "seen": {
+    "jobs": 725,
+    "india": 8
+   }
+  },
+  {
+   "id": "arista-networks",
+   "name": "Arista Networks",
+   "domain": "arista.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "aristanetworks"
+    }
+   ],
+   "seen": {
+    "jobs": 224,
+    "india": 11
+   }
+  },
+  {
+   "id": "asana",
+   "name": "Asana",
+   "domain": "asana.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "asana"
+    }
+   ],
+   "seen": {
+    "jobs": 116,
+    "india": 0
+   }
+  },
+  {
+   "id": "atlan",
+   "name": "Atlan",
+   "domain": "atlan.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "atlan"
+    }
+   ],
+   "seen": {
+    "jobs": 9,
+    "india": 5
+   }
+  },
+  {
+   "id": "binance",
+   "name": "Binance",
+   "domain": "binance.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "binance"
+    },
+    {
+     "kind": "lever",
+     "slug": "binance"
+    },
+    {
+     "kind": "smartrecruiters",
+     "slug": "binance"
+    }
+   ],
+   "seen": {
+    "jobs": 239,
+    "india": 2
+   }
+  },
+  {
+   "id": "block",
+   "name": "Block",
+   "domain": "block.xyz",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "block"
+    }
+   ],
+   "seen": {
+    "jobs": 178,
+    "india": 0
+   }
+  },
+  {
+   "id": "brex",
+   "name": "Brex",
+   "domain": "brex.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "brex"
+    }
+   ],
+   "seen": {
+    "jobs": 278,
+    "india": 0
+   }
+  },
+  {
+   "id": "bureau",
+   "name": "Bureau",
+   "domain": "bureau.id",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "bureau"
+    }
+   ],
+   "seen": {
+    "jobs": 19,
+    "india": 18
+   }
+  },
+  {
+   "id": "bybit",
+   "name": "Bybit",
+   "domain": "bybit.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "bybit"
+    }
+   ],
+   "seen": {
+    "jobs": 170,
+    "india": 0
+   }
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "domain": "canva.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "canva"
+    }
+   ],
+   "seen": {
+    "jobs": 39,
+    "india": 0
+   }
+  },
+  {
+   "id": "captain-fresh",
+   "name": "Captain Fresh",
+   "domain": "captainfresh.in",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "captainfresh"
+    }
+   ],
+   "seen": {
+    "jobs": 4,
+    "india": 4
+   }
+  },
+  {
+   "id": "careem",
+   "name": "Careem",
+   "domain": "careem.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "careem"
+    }
+   ],
+   "seen": {
+    "jobs": 7,
+    "india": 0
+   }
+  },
+  {
+   "id": "cars24",
+   "name": "Cars24",
+   "domain": "cars24.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "cars24"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 1
+   }
+  },
+  {
+   "id": "chime",
+   "name": "Chime",
+   "domain": "chime.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "chime"
+    }
+   ],
+   "seen": {
+    "jobs": 76,
+    "india": 0
+   }
+  },
+  {
+   "id": "clickhouse",
+   "name": "ClickHouse",
+   "domain": "clickhouse.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "clickhouse"
+    }
+   ],
+   "seen": {
+    "jobs": 227,
+    "india": 9
+   }
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare",
+   "domain": "cloudflare.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "cloudflare"
+    }
+   ],
+   "seen": {
+    "jobs": 560,
+    "india": 0
+   }
+  },
+  {
+   "id": "cockroach-labs",
+   "name": "Cockroach Labs",
+   "domain": "cockroachlabs.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "cockroachlabs"
+    }
+   ],
+   "seen": {
+    "jobs": 7,
+    "india": 0
+   }
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "domain": "cohere.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "cohere"
+    }
+   ],
+   "seen": {
+    "jobs": 135,
+    "india": 0
+   }
+  },
+  {
+   "id": "coinbase",
+   "name": "Coinbase",
+   "domain": "coinbase.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "coinbase"
+    }
+   ],
+   "seen": {
+    "jobs": 221,
+    "india": 5
+   }
+  },
+  {
+   "id": "commvault",
+   "name": "Commvault",
+   "domain": "commvault.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "commvault"
+    }
+   ],
+   "seen": {
+    "jobs": 55,
+    "india": 10
+   }
+  },
+  {
+   "id": "consensys",
+   "name": "Consensys",
+   "domain": "consensys.io",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "consensys"
+    }
+   ],
+   "seen": {
+    "jobs": 3,
+    "india": 0
+   }
+  },
+  {
+   "id": "coupa",
+   "name": "Coupa",
+   "domain": "coupa.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "coupa"
+    }
+   ],
+   "seen": {
+    "jobs": 40,
+    "india": 7
+   }
+  },
+  {
+   "id": "cred",
+   "name": "CRED",
+   "domain": "cred.club",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "cred"
+    }
+   ],
+   "seen": {
+    "jobs": 14,
+    "india": 14
+   }
+  },
+  {
+   "id": "databricks",
+   "name": "Databricks",
+   "domain": "databricks.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "databricks"
+    }
+   ],
+   "seen": {
+    "jobs": 744,
+    "india": 47
+   }
+  },
+  {
+   "id": "datadog",
+   "name": "Datadog",
+   "domain": "datadoghq.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "datadog"
+    }
+   ],
+   "seen": {
+    "jobs": 392,
+    "india": 6
+   }
+  },
+  {
+   "id": "delivery-hero",
+   "name": "Delivery Hero",
+   "domain": "deliveryhero.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "deliveryhero"
+    }
+   ],
+   "seen": {
+    "jobs": 801,
+    "india": 0
+   }
+  },
+  {
+   "id": "discord",
+   "name": "Discord",
+   "domain": "discord.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "discord"
+    }
+   ],
+   "seen": {
+    "jobs": 23,
+    "india": 0
+   }
+  },
+  {
+   "id": "drivetrain",
+   "name": "Drivetrain",
+   "domain": "drivetrain.ai",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "drivetrain"
+    }
+   ],
+   "seen": {
+    "jobs": 37,
+    "india": 24
+   }
+  },
+  {
+   "id": "dropbox",
+   "name": "Dropbox",
+   "domain": "dropbox.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "dropbox"
+    }
+   ],
+   "seen": {
+    "jobs": 78,
+    "india": 0
+   }
+  },
+  {
+   "id": "druva",
+   "name": "Druva",
+   "domain": "druva.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "druva"
+    }
+   ],
+   "seen": {
+    "jobs": 18,
+    "india": 7
+   }
+  },
+  {
+   "id": "duolingo",
+   "name": "Duolingo",
+   "domain": "duolingo.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "duolingo"
+    }
+   ],
+   "seen": {
+    "jobs": 61,
+    "india": 1
+   }
+  },
+  {
+   "id": "elastic",
+   "name": "Elastic",
+   "domain": "elastic.co",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "elastic"
+    }
+   ],
+   "seen": {
+    "jobs": 323,
+    "india": 10
+   }
+  },
+  {
+   "id": "epic-games",
+   "name": "Epic Games",
+   "domain": "epicgames.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "epicgames"
+    }
+   ],
+   "seen": {
+    "jobs": 105,
+    "india": 0
+   }
+  },
+  {
+   "id": "eternal",
+   "name": "Eternal (Zomato)",
+   "domain": "eternal.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "eternal"
+    }
+   ],
+   "seen": {
+    "jobs": 4,
+    "india": 0
+   }
+  },
+  {
+   "id": "fampay",
+   "name": "Fampay",
+   "domain": "fampay.in",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "fampay"
+    }
+   ],
+   "seen": {
+    "jobs": 9,
+    "india": 9
+   }
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "domain": "figma.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "figma"
+    }
+   ],
+   "seen": {
+    "jobs": 152,
+    "india": 2
+   }
+  },
+  {
+   "id": "fireblocks",
+   "name": "Fireblocks",
+   "domain": "fireblocks.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "fireblocks"
+    }
+   ],
+   "seen": {
+    "jobs": 37,
+    "india": 0
+   }
+  },
+  {
+   "id": "fivetran",
+   "name": "Fivetran",
+   "domain": "fivetran.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "fivetran"
+    }
+   ],
+   "seen": {
+    "jobs": 168,
+    "india": 23
+   }
+  },
+  {
+   "id": "freshworks",
+   "name": "Freshworks",
+   "domain": "freshworks.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "freshworks"
+    }
+   ],
+   "seen": {
+    "jobs": 116,
+    "india": 21
+   }
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "domain": "gemini.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "gemini"
+    }
+   ],
+   "seen": {
+    "jobs": 5,
+    "india": 0
+   }
+  },
+  {
+   "id": "gitlab",
+   "name": "GitLab",
+   "domain": "gitlab.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "gitlab"
+    }
+   ],
+   "seen": {
+    "jobs": 228,
+    "india": 15
+   }
+  },
+  {
+   "id": "glance",
+   "name": "Glance",
+   "domain": "glance.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "glance"
+    }
+   ],
+   "seen": {
+    "jobs": 25,
+    "india": 12
+   }
+  },
+  {
+   "id": "gocardless",
+   "name": "GoCardless",
+   "domain": "gocardless.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "gocardless"
+    }
+   ],
+   "seen": {
+    "jobs": 27,
+    "india": 0
+   }
+  },
+  {
+   "id": "grab",
+   "name": "Grab",
+   "domain": "grab.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "grab"
+    }
+   ],
+   "seen": {
+    "jobs": 415,
+    "india": 3
+   }
+  },
+  {
+   "id": "grafana-labs",
+   "name": "Grafana Labs",
+   "domain": "grafana.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "grafanalabs"
+    }
+   ],
+   "seen": {
+    "jobs": 104,
+    "india": 0
+   }
+  },
+  {
+   "id": "graviton-research-capital",
+   "name": "Graviton Research Capital",
+   "domain": "gravitontrading.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "gravitonresearchcapital"
+    },
+    {
+     "kind": "smartrecruiters",
+     "slug": "graviton"
+    }
+   ],
+   "seen": {
+    "jobs": 23,
+    "india": 11
+   }
+  },
+  {
+   "id": "groww",
+   "name": "Groww",
+   "domain": "groww.in",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "groww"
+    }
+   ],
+   "seen": {
+    "jobs": 10,
+    "india": 10
+   }
+  },
+  {
+   "id": "gusto",
+   "name": "Gusto",
+   "domain": "gusto.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "gusto"
+    }
+   ],
+   "seen": {
+    "jobs": 82,
+    "india": 0
+   }
+  },
+  {
+   "id": "hp",
+   "name": "HP",
+   "domain": "hp.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "hp"
+    }
+   ],
+   "seen": {
+    "jobs": 26,
+    "india": 0
+   }
+  },
+  {
+   "id": "hudson-river-trading",
+   "name": "Hudson River Trading",
+   "domain": "hudsonrivertrading.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "wehrtyou"
+    }
+   ],
+   "seen": {
+    "jobs": 81,
+    "india": 2
+   }
+  },
+  {
+   "id": "illumio",
+   "name": "Illumio",
+   "domain": "illumio.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "illumio"
+    }
+   ],
+   "seen": {
+    "jobs": 95,
+    "india": 0
+   }
+  },
+  {
+   "id": "imc-trading",
+   "name": "IMC Trading",
+   "domain": "imc.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "imc"
+    }
+   ],
+   "seen": {
+    "jobs": 135,
+    "india": 15
+   }
+  },
+  {
+   "id": "inmobi",
+   "name": "InMobi",
+   "domain": "inmobi.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "inmobi"
+    }
+   ],
+   "seen": {
+    "jobs": 56,
+    "india": 34
+   }
+  },
+  {
+   "id": "instacart",
+   "name": "Instacart",
+   "domain": "instacart.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "instacart"
+    }
+   ],
+   "seen": {
+    "jobs": 82,
+    "india": 0
+   }
+  },
+  {
+   "id": "intel",
+   "name": "Intel",
+   "domain": "intel.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "intel.wd1.myworkdayjobs.com",
+     "tenant": "intel",
+     "site": "External"
+    }
+   ],
+   "verify": true
+  },
+  {
+   "id": "ixigo",
+   "name": "Ixigo",
+   "domain": "ixigo.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "ixigo"
+    }
+   ],
+   "seen": {
+    "jobs": 10,
+    "india": 10
+   }
+  },
+  {
+   "id": "jane-street",
+   "name": "Jane Street",
+   "domain": "janestreet.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "janestreet"
+    }
+   ],
+   "seen": {
+    "jobs": 214,
+    "india": 0
+   }
+  },
+  {
+   "id": "jump-trading",
+   "name": "Jump Trading",
+   "domain": "jumptrading.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "jumptrading"
+    }
+   ],
+   "seen": {
+    "jobs": 57,
+    "india": 3
+   }
+  },
+  {
+   "id": "khan-academy",
+   "name": "Khan Academy",
+   "domain": "khanacademy.org",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "khanacademy"
+    }
+   ],
+   "seen": {
+    "jobs": 5,
+    "india": 0
+   }
+  },
+  {
+   "id": "kong",
+   "name": "Kong",
+   "domain": "konghq.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "kong"
+    }
+   ],
+   "seen": {
+    "jobs": 131,
+    "india": 12
+   }
+  },
+  {
+   "id": "lalamove",
+   "name": "Lalamove",
+   "domain": "lalamove.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "lalamove"
+    }
+   ],
+   "seen": {
+    "jobs": 136,
+    "india": 0
+   }
+  },
+  {
+   "id": "lendingkart",
+   "name": "Lendingkart",
+   "domain": "lendingkart.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "lendingkart"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 1
+   }
+  },
+  {
+   "id": "loop-health",
+   "name": "Loop Health",
+   "domain": "loophealth.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "loophealth"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 1
+   }
+  },
+  {
+   "id": "lyft",
+   "name": "Lyft",
+   "domain": "lyft.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "lyft"
+    }
+   ],
+   "seen": {
+    "jobs": 141,
+    "india": 0
+   }
+  },
+  {
+   "id": "mastercard",
+   "name": "Mastercard",
+   "domain": "mastercard.com",
+   "kind": "fintech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "mastercard.wd1.myworkdayjobs.com",
+     "tenant": "mastercard",
+     "site": "CorporateCareers"
+    }
+   ],
+   "verify": true
+  },
+  {
+   "id": "media-net",
+   "name": "Media.net",
+   "domain": "media.net",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "medianet"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 0
+   }
+  },
+  {
+   "id": "meesho",
+   "name": "Meesho",
+   "domain": "meesho.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "meesho"
+    }
+   ],
+   "seen": {
+    "jobs": 64,
+    "india": 64
+   }
+  },
+  {
+   "id": "mindtickle",
+   "name": "MindTickle",
+   "domain": "mindtickle.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "mindtickle"
+    },
+    {
+     "kind": "smartrecruiters",
+     "slug": "mindtickle"
+    }
+   ],
+   "seen": {
+    "jobs": 29,
+    "india": 26
+   }
+  },
+  {
+   "id": "mollie",
+   "name": "Mollie",
+   "domain": "mollie.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "mollie"
+    }
+   ],
+   "seen": {
+    "jobs": 41,
+    "india": 0
+   }
+  },
+  {
+   "id": "mongodb",
+   "name": "MongoDB",
+   "domain": "mongodb.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "mongodb"
+    }
+   ],
+   "seen": {
+    "jobs": 455,
+    "india": 88
+   }
+  },
+  {
+   "id": "monzo",
+   "name": "Monzo",
+   "domain": "monzo.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "monzo"
+    }
+   ],
+   "seen": {
+    "jobs": 58,
+    "india": 0
+   }
+  },
+  {
+   "id": "netlify",
+   "name": "Netlify",
+   "domain": "netlify.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "netlify"
+    }
+   ],
+   "seen": {
+    "jobs": 2,
+    "india": 0
+   }
+  },
+  {
+   "id": "netskope",
+   "name": "Netskope",
+   "domain": "netskope.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "netskope"
+    },
+    {
+     "kind": "smartrecruiters",
+     "slug": "netskope"
+    }
+   ],
+   "seen": {
+    "jobs": 140,
+    "india": 17
+   }
+  },
+  {
+   "id": "new-relic",
+   "name": "New Relic",
+   "domain": "newrelic.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "newrelic"
+    },
+    {
+     "kind": "smartrecruiters",
+     "slug": "newrelic"
+    }
+   ],
+   "seen": {
+    "jobs": 44,
+    "india": 9
+   }
+  },
+  {
+   "id": "ninja-van",
+   "name": "Ninja Van",
+   "domain": "ninjavan.co",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "ninjavan"
+    }
+   ],
+   "seen": {
+    "jobs": 121,
+    "india": 0
+   }
+  },
+  {
+   "id": "nium",
+   "name": "Nium",
+   "domain": "nium.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "nium"
+    }
+   ],
+   "seen": {
+    "jobs": 40,
+    "india": 15
+   }
+  },
+  {
+   "id": "nobroker",
+   "name": "NoBroker",
+   "domain": "nobroker.in",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "nobroker"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 1
+   }
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "domain": "notion.so",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "notion"
+    }
+   ],
+   "seen": {
+    "jobs": 172,
+    "india": 1
+   }
+  },
+  {
+   "id": "nubank",
+   "name": "Nubank",
+   "domain": "nubank.com.br",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "nubank"
+    }
+   ],
+   "seen": {
+    "jobs": 91,
+    "india": 0
+   }
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "domain": "nvidia.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "nvidia.wd5.myworkdayjobs.com",
+     "tenant": "nvidia",
+     "site": "NVIDIAExternalCareerSite"
+    }
+   ],
+   "verify": true
+  },
+  {
+   "id": "observe-ai",
+   "name": "Observe.AI",
+   "domain": "observe.ai",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "observeai"
+    }
+   ],
+   "seen": {
+    "jobs": 7,
+    "india": 3
+   }
+  },
+  {
+   "id": "okta",
+   "name": "Okta",
+   "domain": "okta.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "okta"
+    }
+   ],
+   "seen": {
+    "jobs": 330,
+    "india": 94
+   }
+  },
+  {
+   "id": "okx",
+   "name": "OKX",
+   "domain": "okx.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "okx"
+    }
+   ],
+   "seen": {
+    "jobs": 412,
+    "india": 0
+   }
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "domain": "openai.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "openai"
+    }
+   ],
+   "seen": {
+    "jobs": 904,
+    "india": 12
+   }
+  },
+  {
+   "id": "paddle",
+   "name": "Paddle",
+   "domain": "paddle.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "paddle"
+    }
+   ],
+   "seen": {
+    "jobs": 8,
+    "india": 0
+   }
+  },
+  {
+   "id": "pagerduty",
+   "name": "PagerDuty",
+   "domain": "pagerduty.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "pagerduty"
+    }
+   ],
+   "seen": {
+    "jobs": 43,
+    "india": 0
+   }
+  },
+  {
+   "id": "paxos",
+   "name": "Paxos",
+   "domain": "paxos.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "paxos"
+    }
+   ],
+   "seen": {
+    "jobs": 26,
+    "india": 1
+   }
+  },
+  {
+   "id": "payoneer",
+   "name": "Payoneer",
+   "domain": "payoneer.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "payoneer"
+    }
+   ],
+   "seen": {
+    "jobs": 96,
+    "india": 32
+   }
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "domain": "paypal.com",
+   "kind": "fintech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "paypal.wd1.myworkdayjobs.com",
+     "tenant": "paypal",
+     "site": "jobs"
+    }
+   ],
+   "verify": true
+  },
+  {
+   "id": "paytm",
+   "name": "Paytm",
+   "domain": "paytm.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "paytm"
+    },
+    {
+     "kind": "lever",
+     "slug": "paytmpayments"
+    }
+   ],
+   "seen": {
+    "jobs": 1372,
+    "india": 1368
+   }
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "domain": "perplexity.ai",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "perplexity"
+    }
+   ],
+   "seen": {
+    "jobs": 152,
+    "india": 0
+   }
+  },
+  {
+   "id": "pinterest",
+   "name": "Pinterest",
+   "domain": "pinterest.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "pinterest"
+    }
+   ],
+   "seen": {
+    "jobs": 129,
+    "india": 0
+   }
+  },
+  {
+   "id": "plaid",
+   "name": "Plaid",
+   "domain": "plaid.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "plaid"
+    }
+   ],
+   "seen": {
+    "jobs": 129,
+    "india": 0
+   }
+  },
+  {
+   "id": "planetscale",
+   "name": "PlanetScale",
+   "domain": "planetscale.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "planetscale"
+    }
+   ],
+   "seen": {
+    "jobs": 4,
+    "india": 0
+   }
+  },
+  {
+   "id": "pocket-fm",
+   "name": "Pocket FM",
+   "domain": "pocketfm.com",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "pocketfm"
+    }
+   ],
+   "seen": {
+    "jobs": 10,
+    "india": 2
+   }
+  },
+  {
+   "id": "ramp",
+   "name": "Ramp",
+   "domain": "ramp.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "ramp"
+    }
+   ],
+   "seen": {
+    "jobs": 183,
+    "india": 0
+   }
+  },
+  {
+   "id": "rebel-foods",
+   "name": "Rebel Foods",
+   "domain": "rebelfoods.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "rebelfoods"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 0
+   }
+  },
+  {
+   "id": "reddit",
+   "name": "Reddit",
+   "domain": "reddit.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "reddit"
+    }
+   ],
+   "seen": {
+    "jobs": 175,
+    "india": 0
+   }
+  },
+  {
+   "id": "redis",
+   "name": "Redis",
+   "domain": "redis.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "redis"
+    }
+   ],
+   "seen": {
+    "jobs": 24,
+    "india": 2
+   }
+  },
+  {
+   "id": "riot-games",
+   "name": "Riot Games",
+   "domain": "riotgames.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "riotgames"
+    }
+   ],
+   "seen": {
+    "jobs": 191,
+    "india": 0
+   }
+  },
+  {
+   "id": "ripple",
+   "name": "Ripple",
+   "domain": "ripple.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "ripple"
+    }
+   ],
+   "seen": {
+    "jobs": 99,
+    "india": 0
+   }
+  },
+  {
+   "id": "robinhood",
+   "name": "Robinhood",
+   "domain": "robinhood.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "robinhood"
+    }
+   ],
+   "seen": {
+    "jobs": 215,
+    "india": 0
+   }
+  },
+  {
+   "id": "roblox",
+   "name": "Roblox",
+   "domain": "roblox.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "roblox"
+    }
+   ],
+   "seen": {
+    "jobs": 257,
+    "india": 17
+   }
+  },
+  {
+   "id": "rubrik",
+   "name": "Rubrik",
+   "domain": "rubrik.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "rubrik"
+    }
+   ],
+   "seen": {
+    "jobs": 241,
+    "india": 40
+   }
+  },
+  {
+   "id": "salesforce",
+   "name": "Salesforce",
+   "domain": "salesforce.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "salesforce.wd12.myworkdayjobs.com",
+     "tenant": "salesforce",
+     "site": "External_Career_Site"
+    }
+   ]
+  },
+  {
+   "id": "samsara",
+   "name": "Samsara",
+   "domain": "samsara.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "samsara"
+    }
+   ],
+   "seen": {
+    "jobs": 308,
+    "india": 5
+   }
+  },
+  {
+   "id": "sarvam-ai",
+   "name": "Sarvam AI",
+   "domain": "sarvam.ai",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "sarvam"
+    }
+   ],
+   "seen": {
+    "jobs": 45,
+    "india": 45
+   }
+  },
+  {
+   "id": "scale-ai",
+   "name": "Scale AI",
+   "domain": "scale.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "scaleai"
+    }
+   ],
+   "seen": {
+    "jobs": 152,
+    "india": 1
+   }
+  },
+  {
+   "id": "servicenow",
+   "name": "ServiceNow",
+   "domain": "servicenow.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "servicenow"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 0
+   }
+  },
+  {
+   "id": "sigmoid",
+   "name": "Sigmoid",
+   "domain": "sigmoid.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "sigmoid"
+    }
+   ],
+   "seen": {
+    "jobs": 47,
+    "india": 43
+   }
+  },
+  {
+   "id": "smartsheet",
+   "name": "Smartsheet",
+   "domain": "smartsheet.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "smartsheet"
+    }
+   ],
+   "seen": {
+    "jobs": 80,
+    "india": 29
+   }
+  },
+  {
+   "id": "snowflake",
+   "name": "Snowflake",
+   "domain": "snowflake.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "snowflake"
+    }
+   ],
+   "seen": {
+    "jobs": 404,
+    "india": 11
+   }
+  },
+  {
+   "id": "snyk",
+   "name": "Snyk",
+   "domain": "snyk.io",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "snyk"
+    }
+   ],
+   "seen": {
+    "jobs": 37,
+    "india": 0
+   }
+  },
+  {
+   "id": "spotdraft",
+   "name": "SpotDraft",
+   "domain": "spotdraft.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "spotdraft"
+    }
+   ],
+   "seen": {
+    "jobs": 10,
+    "india": 7
+   }
+  },
+  {
+   "id": "starburst",
+   "name": "Starburst",
+   "domain": "starburst.io",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "starburst"
+    }
+   ],
+   "seen": {
+    "jobs": 31,
+    "india": 4
+   }
+  },
+  {
+   "id": "stripe",
+   "name": "Stripe",
+   "domain": "stripe.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "stripe"
+    }
+   ],
+   "seen": {
+    "jobs": 740,
+    "india": 47
+   }
+  },
+  {
+   "id": "sumo-logic",
+   "name": "Sumo Logic",
+   "domain": "sumologic.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "sumologic"
+    }
+   ],
+   "seen": {
+    "jobs": 25,
+    "india": 10
+   }
+  },
+  {
+   "id": "supabase",
+   "name": "Supabase",
+   "domain": "supabase.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "supabase"
+    }
+   ],
+   "seen": {
+    "jobs": 83,
+    "india": 0
+   }
+  },
+  {
+   "id": "swiggy",
+   "name": "Swiggy",
+   "domain": "swiggy.in",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "swiggy"
+    }
+   ],
+   "seen": {
+    "jobs": 138,
+    "india": 100
+   }
+  },
+  {
+   "id": "tekion",
+   "name": "Tekion",
+   "domain": "tekion.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "tekion"
+    }
+   ],
+   "seen": {
+    "jobs": 55,
+    "india": 31
+   }
+  },
+  {
+   "id": "temporal",
+   "name": "Temporal",
+   "domain": "temporal.io",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "temporal"
+    }
+   ],
+   "seen": {
+    "jobs": 103,
+    "india": 2
+   }
+  },
+  {
+   "id": "thoughtworks",
+   "name": "Thoughtworks",
+   "domain": "thoughtworks.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "thoughtworks"
+    }
+   ],
+   "seen": {
+    "jobs": 54,
+    "india": 1
+   }
+  },
+  {
+   "id": "toast",
+   "name": "Toast",
+   "domain": "toasttab.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "toast"
+    }
+   ],
+   "seen": {
+    "jobs": 306,
+    "india": 11
+   }
+  },
+  {
+   "id": "tower-research-capital",
+   "name": "Tower Research Capital",
+   "domain": "tower-research.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "towerresearchcapital"
+    }
+   ],
+   "seen": {
+    "jobs": 89,
+    "india": 12
+   }
+  },
+  {
+   "id": "truelayer",
+   "name": "TrueLayer",
+   "domain": "truelayer.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "truelayer"
+    }
+   ],
+   "seen": {
+    "jobs": 4,
+    "india": 0
+   }
+  },
+  {
+   "id": "turtlemint",
+   "name": "Turtlemint",
+   "domain": "turtlemint.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "turtlemint"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 1
+   }
+  },
+  {
+   "id": "twilio",
+   "name": "Twilio",
+   "domain": "twilio.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "twilio"
+    }
+   ],
+   "seen": {
+    "jobs": 103,
+    "india": 10
+   }
+  },
+  {
+   "id": "uber-freight",
+   "name": "Uber Freight",
+   "domain": "uberfreight.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "uberfreight"
+    }
+   ],
+   "seen": {
+    "jobs": 92,
+    "india": 0
+   }
+  },
+  {
+   "id": "unacademy",
+   "name": "Unacademy",
+   "domain": "unacademy.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "unacademy"
+    }
+   ],
+   "seen": {
+    "jobs": 3,
+    "india": 3
+   }
+  },
+  {
+   "id": "upstox",
+   "name": "Upstox",
+   "domain": "upstox.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "upstox"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 1
+   }
+  },
+  {
+   "id": "vegrow",
+   "name": "Vegrow",
+   "domain": "vegrow.in",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "vegrow"
+    }
+   ],
+   "seen": {
+    "jobs": 7,
+    "india": 7
+   }
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "domain": "vercel.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "vercel"
+    }
+   ],
+   "seen": {
+    "jobs": 81,
+    "india": 0
+   }
+  },
+  {
+   "id": "walmart-global-tech",
+   "name": "Walmart Global Tech",
+   "domain": "walmart.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "walmart.wd5.myworkdayjobs.com",
+     "tenant": "walmart",
+     "site": "WalmartExternal"
+    }
+   ],
+   "verify": true
+  },
+  {
+   "id": "wealthsimple",
+   "name": "Wealthsimple",
+   "domain": "wealthsimple.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "wealthsimple"
+    }
+   ],
+   "seen": {
+    "jobs": 21,
+    "india": 0
+   }
+  },
+  {
+   "id": "webflow",
+   "name": "Webflow",
+   "domain": "webflow.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "webflow"
+    }
+   ],
+   "seen": {
+    "jobs": 19,
+    "india": 0
+   }
+  },
+  {
+   "id": "whatfix",
+   "name": "Whatfix",
+   "domain": "whatfix.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "whatfix"
+    }
+   ],
+   "seen": {
+    "jobs": 1,
+    "india": 1
+   }
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "domain": "wise.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "wise"
+    }
+   ],
+   "seen": {
+    "jobs": 320,
+    "india": 7
+   }
+  },
+  {
+   "id": "worldquant",
+   "name": "WorldQuant",
+   "domain": "worldquant.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "worldquant"
+    }
+   ],
+   "seen": {
+    "jobs": 79,
+    "india": 7
+   }
+  },
+  {
+   "id": "yugabyte",
+   "name": "Yugabyte",
+   "domain": "yugabyte.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "yugabyte"
+    }
+   ],
+   "seen": {
+    "jobs": 21,
+    "india": 5
+   }
+  },
+  {
+   "id": "zapier",
+   "name": "Zapier",
+   "domain": "zapier.com",
+   "ats": [
+    {
+     "kind": "ashby",
+     "slug": "zapier"
+    }
+   ],
+   "seen": {
+    "jobs": 2,
+    "india": 1
+   }
+  },
+  {
+   "id": "zeta",
+   "name": "Zeta",
+   "domain": "zeta.tech",
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "zeta"
+    }
+   ],
+   "seen": {
+    "jobs": 32,
+    "india": 26
+   }
+  },
+  {
+   "id": "zeta-global",
+   "name": "Zeta Global",
+   "domain": "zetaglobal.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "zetaglobal"
+    }
+   ],
+   "seen": {
+    "jobs": 93,
+    "india": 33
+   }
+  },
+  {
+   "id": "zscaler",
+   "name": "Zscaler",
+   "domain": "zscaler.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "zscaler"
+    }
+   ],
+   "seen": {
+    "jobs": 343,
+    "india": 77
+   }
+  },
+  {
+   "id": "zuora",
+   "name": "Zuora",
+   "domain": "zuora.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "zuora"
+    }
+   ],
+   "seen": {
+    "jobs": 44,
+    "india": 8
+   }
+  }
+ ]
+}

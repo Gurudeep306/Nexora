@@ -11,6 +11,7 @@ export type LineIconName =
   | 'get-app'
   | 'home'
   | 'inbox'
+  | 'jobs'
   | 'live'
   | 'messages'
   | 'mic'
@@ -110,6 +111,14 @@ export const LINE_ICONS: Record<LineIconName, LineGlyph> = {
       'M21 13.5H16L14.5 16H9.5L8 13.5H3L6 5.5A2 2 0 0 1 7.9 4.2H16.1A2 2 0 0 1 18 5.5L21 13.5V18A2 2 0 0 1 19 20H5A2 2 0 0 1 3 18V13.5'
     ],
     counter: 'M3 13.5H8L9.5 16H14.5L16 13.5H21V18A2 2 0 0 1 19 20H5A2 2 0 0 1 3 18Z'
+  },
+  jobs: {
+    paths: [
+      'M4.5 7.5H19.5A1.5 1.5 0 0 1 21 9V18.5A1.5 1.5 0 0 1 19.5 20H4.5A1.5 1.5 0 0 1 3 18.5V9A1.5 1.5 0 0 1 4.5 7.5Z',
+      'M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4H13.5A1.5 1.5 0 0 1 15 5.5V7.5',
+      'M3 12.5H21'
+    ],
+    counter: 'M4.5 7.5H19.5A1.5 1.5 0 0 1 21 9V12.5H3V9A1.5 1.5 0 0 1 4.5 7.5Z'
   },
   live: {
     paths: [

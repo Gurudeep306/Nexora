@@ -1,0 +1,587 @@
+# One company per line: Name | domain | extra slugs (comma separated, optional)
+# Used by probe-ats.mjs to find each company's public job board. A company only
+# enters content/jobs/companies.json after its board is found AND its identity
+# checked (the board names the company or links its domain).
+Razorpay | razorpay.com
+Zerodha | zerodha.com
+CRED | cred.club | dreamplug,cred-club
+Swiggy | swiggy.in
+Zomato | zomato.com | eternal
+Flipkart | flipkart.com
+PhonePe | phonepe.com
+Paytm | paytm.com
+Meesho | meesho.com
+Groww | groww.in | groww
+Zepto | zeptonow.com | zepto
+Ola | olacabs.com | ola,olaelectric,ola-electric
+Ola Electric | olaelectric.com | olaelectric
+Myntra | myntra.com
+Nykaa | nykaa.com
+Dream11 | dream11.com | dreamsports,dream-sports
+Dream Sports | dreamsports.group | dreamsports
+Unacademy | unacademy.com
+upGrad | upgrad.com
+PhysicsWallah | pw.live | physicswallah
+BYJU'S | byjus.com | byjus
+Vedantu | vedantu.com
+Freshworks | freshworks.com
+Zoho | zoho.com
+Postman | postman.com
+BrowserStack | browserstack.com
+Chargebee | chargebee.com
+Druva | druva.com
+InMobi | inmobi.com
+Glance | glance.com
+ShareChat | sharechat.com | mohalla-tech,sharechat
+Dailyhunt | dailyhunt.in | verse,versemedia
+Lenskart | lenskart.com
+Urban Company | urbancompany.com | urbancompany,urban-company
+PolicyBazaar | policybazaar.com | pbfintech
+Cars24 | cars24.com
+Spinny | spinny.com
+OYO | oyorooms.com | oyo
+MakeMyTrip | makemytrip.com
+Ixigo | ixigo.com
+Rapido | rapido.bike | rapido
+BigBasket | bigbasket.com
+Blinkit | blinkit.com
+Delhivery | delhivery.com
+Shiprocket | shiprocket.in
+Rivigo | rivigo.com
+Udaan | udaan.com
+Jupiter | jupiter.money | jupiter-money,jupitermoney
+Fi | fi.money | epifi,fi-money
+Slice | sliceit.com | slice,sliceit
+Navi | navi.com
+Upstox | upstox.com
+Dhan | dhan.co | raise
+Smallcase | smallcase.com
+INDmoney | indmoney.com | finzoom
+Juspay | juspay.in
+Cashfree | cashfree.com | cashfreepayments,cashfree-payments
+PayU | payu.in | payu
+Pine Labs | pinelabs.com | pinelabs
+BharatPe | bharatpe.com
+MobiKwik | mobikwik.com
+Acko | acko.com
+Digit Insurance | godigit.com | godigit
+Turtlemint | turtlemint.com
+Zeta | zeta.tech | zeta
+M2P Fintech | m2pfintech.com | m2p
+Perfios | perfios.com
+Setu | setu.co
+Open | open.money | openfinancial,open-money
+Khatabook | khatabook.com
+OkCredit | okcredit.in
+Instamojo | instamojo.com
+Darwinbox | darwinbox.com
+Leadsquared | leadsquared.com
+Whatfix | whatfix.com
+Hasura | hasura.io
+Innovaccer | innovaccer.com
+Icertis | icertis.com
+MindTickle | mindtickle.com
+Capillary Technologies | capillarytech.com | capillary
+Netcore Cloud | netcorecloud.com | netcore
+MoEngage | moengage.com
+CleverTap | clevertap.com
+WebEngage | webengage.com
+Yellow.ai | yellow.ai | yellowai
+Haptik | haptik.ai
+Uniphore | uniphore.com
+Gupshup | gupshup.io
+Exotel | exotel.com
+Ozonetel | ozonetel.com
+Kissflow | kissflow.com
+Zluri | zluri.com
+Rocketlane | rocketlane.com
+Atlan | atlan.com
+SpotDraft | spotdraft.com
+Sprinklr | sprinklr.com
+Freshdesk | freshdesk.com | freshworks
+Ninjacart | ninjacart.com
+DeHaat | agrevolution.in | dehaat
+Pocket FM | pocketfm.com | pocketfm
+Kuku FM | kukufm.com | kukufm
+Eloelo | eloelo.in
+Games24x7 | games24x7.com
+MPL | mpl.live | mpl,mobilepremierleague
+Nazara | nazara.com
+Zupee | zupee.com
+WinZO | winzogames.com | winzo
+Rupeek | rupeek.com
+Lendingkart | lendingkart.com
+Kissht | kissht.com
+KreditBee | kreditbee.in
+Moneyview | moneyview.in
+Fampay | fampay.in
+Paytm Money | paytmmoney.com
+Ather Energy | atherenergy.com | ather,atherenergy
+Ultraviolette | ultraviolette.com
+Tata 1mg | 1mg.com | tata1mg,1mg
+PharmEasy | pharmeasy.in
+Practo | practo.com
+HealthifyMe | healthifyme.com
+Cult.fit | cult.fit | cultfit,curefit
+Pristyn Care | pristyncare.com | pristyncare
+Innovaccer India | innovaccer.com
+Mfine | mfine.co
+Eka Care | eka.care | ekacare
+Licious | licious.in
+Country Delight | countrydelight.in | countrydelight
+Rebel Foods | rebelfoods.com | rebelfoods
+Swiggy Instamart | swiggy.in
+Housing.com | housing.com
+NoBroker | nobroker.in
+Square Yards | squareyards.com
+Livspace | livspace.com
+Pepperfry | pepperfry.com
+Purplle | purplle.com
+Mamaearth | honasa.in | honasa,mamaearth
+boAt | boat-lifestyle.com | boat
+Noise | gonoise.com | noise
+Classplus | classplus.co
+Scaler | scaler.com | interviewbit,scaler
+Masai School | masaischool.com | masai
+Simplilearn | simplilearn.com
+Great Learning | greatlearning.in | greatlearning
+Eruditus | eruditus.com
+Emeritus | emeritus.org
+LEAD School | leadschool.in | lead
+Toppr | toppr.com
+Testbook | testbook.com
+Adda247 | adda247.com
+Internshala | internshala.com
+Apna | apna.co
+Naukri | naukri.com | infoedge
+Info Edge | infoedge.in | infoedge
+Zeta Suite | zeta.tech
+Tekion | tekion.com
+Rippling | rippling.com
+Gojek | gojek.com
+Grab | grab.com
+Sea | sea.com
+Shopee | shopee.com
+Agoda | agoda.com
+Booking.com | booking.com | booking
+Expedia | expediagroup.com | expedia
+Airbnb | airbnb.com
+Uber | uber.com
+Lyft | lyft.com
+Stripe | stripe.com
+Plaid | plaid.com
+Coinbase | coinbase.com
+Robinhood | robinhood.com
+Brex | brex.com
+Ramp | ramp.com
+Chime | chime.com
+Affirm | affirm.com
+Klarna | klarna.com
+Wise | wise.com | transferwise
+Revolut | revolut.com
+Monzo | monzo.com
+Adyen | adyen.com
+Checkout.com | checkout.com | checkoutcom
+Databricks | databricks.com
+Snowflake | snowflake.com
+Confluent | confluent.io
+MongoDB | mongodb.com
+Elastic | elastic.co
+Cloudflare | cloudflare.com
+Datadog | datadoghq.com | datadog
+HashiCorp | hashicorp.com
+GitLab | gitlab.com
+GitHub | github.com
+Atlassian | atlassian.com
+Twilio | twilio.com
+Okta | okta.com
+Zscaler | zscaler.com
+CrowdStrike | crowdstrike.com
+Palo Alto Networks | paloaltonetworks.com
+Fortinet | fortinet.com
+Rubrik | rubrik.com
+Cohesity | cohesity.com
+Nutanix | nutanix.com
+NetApp | netapp.com
+Pure Storage | purestorage.com | purestorage
+Arista Networks | arista.com | arista
+Juniper Networks | juniper.net | juniper
+Samsara | samsara.com
+Figma | figma.com
+Notion | notion.so | notion
+Canva | canva.com
+Discord | discord.com
+Reddit | reddit.com
+Pinterest | pinterest.com
+Snap | snap.com
+Dropbox | dropbox.com
+Box | box.com
+Zoom | zoom.us | zoom
+Slack | slack.com
+Asana | asana.com
+Airtable | airtable.com
+Webflow | webflow.com
+Vercel | vercel.com
+Netlify | netlify.com
+Supabase | supabase.com
+PlanetScale | planetscale.com
+Neon | neon.tech
+Retool | retool.com
+Zapier | zapier.com
+Intercom | intercom.com
+Zendesk | zendesk.com
+HubSpot | hubspot.com
+Freshworks US | freshworks.com
+DoorDash | doordash.com
+Instacart | instacart.com
+Coursera | coursera.org
+Duolingo | duolingo.com
+Khan Academy | khanacademy.org | khanacademy
+Grammarly | grammarly.com
+Scale AI | scale.com | scaleai
+OpenAI | openai.com
+Anthropic | anthropic.com
+Cohere | cohere.com
+Mistral AI | mistral.ai | mistral
+Perplexity | perplexity.ai | perplexity
+Hugging Face | huggingface.co | huggingface
+Sarvam AI | sarvam.ai | sarvam
+Krutrim | olakrutrim.com | krutrim
+Observe.AI | observe.ai | observeai
+SigTuple | sigtuple.com
+Qure.ai | qure.ai | qure
+Niramai | niramai.com
+Mad Street Den | madstreetden.com | vue
+Fractal Analytics | fractal.ai | fractal
+Mu Sigma | mu-sigma.com | musigma
+Tiger Analytics | tigeranalytics.com
+LatentView | latentview.com
+Tredence | tredence.com
+Sigmoid | sigmoid.com
+Quantiphi | quantiphi.com
+Thoughtworks | thoughtworks.com
+Publicis Sapient | publicissapient.com
+EPAM | epam.com
+Globant | globant.com
+GlobalLogic | globallogic.com
+Nagarro | nagarro.com
+Persistent Systems | persistent.com | persistent
+Zensar | zensar.com
+Mphasis | mphasis.com
+Coforge | coforge.com
+Hexaware | hexaware.com
+Sasken | sasken.com
+Tata Elxsi | tataelxsi.com
+KPIT | kpit.com
+L&T Technology Services | ltts.com | ltts
+Cyient | cyient.com
+Birlasoft | birlasoft.com
+Happiest Minds | happiestminds.com
+Infosys | infosys.com
+TCS | tcs.com
+Wipro | wipro.com
+HCLTech | hcltech.com
+Tech Mahindra | techmahindra.com
+LTIMindtree | ltimindtree.com
+Accenture | accenture.com
+Capgemini | capgemini.com
+Cognizant | cognizant.com
+Deloitte | deloitte.com
+EY | ey.com
+KPMG | kpmg.com
+PwC | pwc.com
+IBM | ibm.com
+Oracle | oracle.com
+SAP | sap.com
+Microsoft | microsoft.com
+Google | google.com
+Amazon | amazon.com
+Apple | apple.com
+Meta | meta.com
+Netflix | netflix.com
+Nvidia | nvidia.com
+Intel | intel.com
+AMD | amd.com
+Qualcomm | qualcomm.com
+Texas Instruments | ti.com
+Samsung | samsung.com
+LinkedIn | linkedin.com
+Salesforce | salesforce.com
+Adobe | adobe.com
+Intuit | intuit.com
+VMware | vmware.com
+Broadcom | broadcom.com
+Cisco | cisco.com
+Dell | dell.com
+HP | hp.com
+Walmart Global Tech | walmart.com | walmart
+Target | target.com
+Lowe's | lowes.com | lowes
+Visa | visa.com
+Mastercard | mastercard.com
+PayPal | paypal.com
+American Express | americanexpress.com | amex
+Goldman Sachs | goldmansachs.com
+JPMorgan Chase | jpmorganchase.com | jpmorgan
+Morgan Stanley | morganstanley.com
+Barclays | barclays.com
+Deutsche Bank | db.com | deutschebank
+Wells Fargo | wellsfargo.com
+Citi | citi.com
+HSBC | hsbc.com
+Standard Chartered | sc.com | standardchartered
+UBS | ubs.com
+BNY | bny.com
+Tower Research Capital | tower-research.com | towerresearchcapital
+Jane Street | janestreet.com
+Citadel | citadel.com
+Citadel Securities | citadelsecurities.com
+DE Shaw | deshaw.com | deshaw
+Two Sigma | twosigma.com
+Optiver | optiver.com
+IMC Trading | imc.com | imc
+Hudson River Trading | hudsonrivertrading.com | hrt,wehrtyou
+Jump Trading | jumptrading.com
+Graviton Research Capital | gravitontrading.com | graviton
+Quadeye | quadeye.com
+AlphaGrep | alphagrep.com
+Squarepoint | squarepoint-capital.com | squarepoint
+Millennium | mlp.com | millennium
+WorldQuant | worldquant.com
+Arcesium | arcesium.com
+Sprinklr India | sprinklr.com
+Nutanix India | nutanix.com
+Gameskraft | gameskraft.com
+Paytm Payments | paytm.com
+Media.net | media.net | medianet
+Directi | directi.com
+Zeta Global | zetaglobal.com
+Mindtree | mindtree.com
+ThoughtSpot | thoughtspot.com
+Harness | harness.io
+Sumo Logic | sumologic.com
+New Relic | newrelic.com
+Dynatrace | dynatrace.com
+Splunk | splunk.com
+PagerDuty | pagerduty.com
+Grafana Labs | grafana.com | grafanalabs
+Fivetran | fivetran.com
+dbt Labs | getdbt.com | dbtlabsinc,dbtlabs
+Airbyte | airbyte.com
+Starburst | starburst.io
+ClickHouse | clickhouse.com
+Redis | redis.com | redis
+Couchbase | couchbase.com
+Cockroach Labs | cockroachlabs.com | cockroachlabs
+Yugabyte | yugabyte.com
+Temporal | temporal.io
+Kong | konghq.com | kong
+Postman India | postman.com
+Smartsheet | smartsheet.com
+Coupa | coupa.com
+Workday | workday.com
+ServiceNow | servicenow.com
+Autodesk | autodesk.com
+Synopsys | synopsys.com
+Cadence | cadence.com
+Siemens | siemens.com
+Bosch | bosch.com
+Honeywell | honeywell.com
+Philips | philips.com
+GE Healthcare | gehealthcare.com
+Shell | shell.com
+Uber India | uber.com
+Swiggy Tech | swiggy.in
+Thoughtworks India | thoughtworks.com
+Nium | nium.com
+Airwallex | airwallex.com
+Rapyd | rapyd.net
+Payoneer | payoneer.com
+Bolt | bolt.com
+Gusto | gusto.com
+Deel | deel.com
+Remote | remote.com
+Oyster | oysterhr.com
+Toast | toasttab.com | toast
+Square | squareup.com | block
+Block | block.xyz | block
+Cash App | cash.app | block
+Wealthsimple | wealthsimple.com
+Nubank | nubank.com.br | nubank
+Mercado Libre | mercadolibre.com | mercadolibre
+Rakuten | rakuten.com
+Mercari | mercari.com
+LINE | linecorp.com | line
+Paidy | paidy.com
+SmartNews | smartnews.com
+Careem | careem.com
+Talabat | talabat.com
+Noon | noon.com
+Delivery Hero | deliveryhero.com
+Zalando | zalando.com
+Spotify | spotify.com
+King | king.com
+Unity | unity.com
+Epic Games | epicgames.com
+Riot Games | riotgames.com
+Roblox | roblox.com
+Electronic Arts | ea.com
+Ubisoft | ubisoft.com
+Zynga | zynga.com
+MoonFrog | moonfroglabs.com | moonfrog
+Junglee Games | jungleegames.com
+Hike | hike.in
+Josh | myjosh.in | josh,versemedia
+Moj | mojapp.in | sharechat
+InShorts | inshorts.com
+Pratilipi | pratilipi.com
+Koo | kooapp.com | koo
+Paper Boat | paperboatapps.com
+Cleartrip | cleartrip.com
+EaseMyTrip | easemytrip.com
+Yatra | yatra.com
+RedBus | redbus.in
+AbhiBus | abhibus.com
+Chalo | chalo.com
+Yulu | yulu.bike
+Bounce | bounceshare.com | bounce
+Drivetrain | drivetrain.ai
+Sprinto | sprinto.com
+Scrut | scrut.io
+Signzy | signzy.com
+IDfy | idfy.com
+HyperVerge | hyperverge.co | hyperverge
+Bureau | bureau.id
+Fyle | fylehq.com | fyle
+Vymo | getvymo.com | vymo
+Mindtickle India | mindtickle.com
+Exponent Energy | exponent.energy | exponentenergy
+Log9 | log9materials.com | log9
+Agnikul | agnikul.in
+Skyroot | skyroot.in
+Pixxel | pixxel.space | pixxel
+Dhruva Space | dhruvaspace.com
+Zeptonow | zeptonow.com
+Juspay Tech | juspay.in
+Plum | plumhq.com | plum
+Even Healthcare | even.in | even
+Onsurity | onsurity.com
+Loop Health | loophealth.com | loop
+Kotak Mahindra Bank | kotak.com | kotak
+HDFC Bank | hdfcbank.com | hdfc
+ICICI Bank | icicibank.com | icici
+Axis Bank | axisbank.com | axis
+Yes Bank | yesbank.in
+IDFC First Bank | idfcfirstbank.com | idfcfirst
+Bajaj Finserv | bajajfinserv.in | bajaj
+Jio | jio.com | jioplatforms
+Airtel | airtel.in | airtel
+Reliance | ril.com | reliance
+Tata Digital | tatadigital.com
+Tata Neu | tataneu.com
+Tata Consumer | tataconsumer.com
+Mahindra | mahindra.com
+Maruti Suzuki | marutisuzuki.com
+Hero MotoCorp | heromotocorp.com
+TVS Motor | tvsmotor.com
+Ashok Leyland | ashokleyland.com
+Asian Paints | asianpaints.com
+Hindustan Unilever | hul.co.in | unilever
+ITC | itcportal.com | itc
+Nestle | nestle.com
+P&G | pg.com | pg
+Myntra Tech | myntra.com
+Uber Freight | uberfreight.com
+Rubrik India | rubrik.com
+Salesforce India | salesforce.com
+Commvault | commvault.com
+Veritas | veritas.com
+Informatica | informatica.com
+Tibco | tibco.com
+Teradata | teradata.com
+Cloudera | cloudera.com
+Qualys | qualys.com
+Tenable | tenable.com
+Rapid7 | rapid7.com
+SentinelOne | sentinelone.com
+Netskope | netskope.com
+Illumio | illumio.com
+Snyk | snyk.io
+Wiz | wiz.io
+1Password | 1password.com | 1password
+Auth0 | auth0.com
+Sumsub | sumsub.com
+Chainalysis | chainalysis.com
+Polygon | polygon.technology | polygon,polygonlabs
+CoinDCX | coindcx.com
+CoinSwitch | coinswitch.co
+WazirX | wazirx.com
+Mudrex | mudrex.com
+Biconomy | biconomy.io
+Alchemy | alchemy.com
+Consensys | consensys.io | consensys
+Ripple | ripple.com
+Kraken | kraken.com
+Binance | binance.com
+OKX | okx.com
+Bybit | bybit.com
+Gemini | gemini.com
+Circle | circle.com
+Fireblocks | fireblocks.com
+Anchorage | anchorage.com
+Paxos | paxos.com
+Nansen | nansen.ai
+Dune | dune.com
+TrueLayer | truelayer.com
+GoCardless | gocardless.com
+Mollie | mollie.com
+Paddle | paddle.com
+Chargebee US | chargebee.com
+Zuora | zuora.com
+Recurly | recurly.com
+Freshworks Chennai | freshworks.com
+Zoho Chennai | zoho.com
+Ideas2IT | ideas2it.com
+Kaleyra | kaleyra.com
+Infibeam | infibeam.com
+Nucleus Software | nucleussoftware.com
+Newgen Software | newgensoft.com | newgen
+Intellect Design | intellectdesign.com | intellect
+Ramco Systems | ramco.com
+Tally Solutions | tallysolutions.com | tally
+Saankhya Labs | saankhyalabs.com
+Tejas Networks | tejasnetworks.com
+Sterlite Technologies | stl.tech | stl
+MapmyIndia | mapmyindia.com | mapmyindia
+Ninja Van | ninjavan.co | ninjavan
+Lalamove | lalamove.com
+Porter | porter.in
+BlackBuck | blackbuck.com
+Vahan | vahan.co
+Zetwerk | zetwerk.com
+OfBusiness | ofbusiness.com
+Moglix | moglix.com
+Infra.Market | infra.market | inframarket
+Jumbotail | jumbotail.com
+ElasticRun | elastic.run | elasticrun
+Captain Fresh | captainfresh.in | captainfresh
+Arzooo | arzooo.com
+Bizongo | bizongo.com
+Vegrow | vegrow.in
+Jar | myjar.app | jar
+Stable Money | stablemoney.in | stablemoney
+Kuvera | kuvera.in
+Scripbox | scripbox.com
+ET Money | etmoney.com
+Sensibull | sensibull.com
+Streak | streak.tech
+Tickertape | tickertape.in
+Kite | zerodha.com
+Angel One | angelone.in | angelone,angelbroking
+5paisa | 5paisa.com
+Motilal Oswal | motilaloswal.com
+ICICI Securities | icicisecurities.com
+NSE | nseindia.com | nse
+BSE | bseindia.com | bse
+CDSL | cdslindia.com | cdsl
+NPCI | npci.org.in | npci

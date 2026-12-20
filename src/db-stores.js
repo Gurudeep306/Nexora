@@ -23,8 +23,8 @@
 const STORES = ['core', 'hive', 'files', 'cache', 'logs'];
 
 const FILES = new Set(['uploads', 'upload_chunks', 'statement_media', 'statement_media_chunks']);
-const CACHE = new Set(['translation_cache', 'catalog_snapshot', 'idem_keys', 'login_fail']);
-const LOGS = new Set(['audit_log', 'code_replays', 'eng_errors', 'eng_health', 'client_errors', 'runner_checks', 'service_checks', 'vitals']);
+const CACHE = new Set(['translation_cache', 'catalog_snapshot', 'idem_keys', 'login_fail', 'jobs_fetch_cache']);
+const LOGS = new Set(['audit_log', 'code_replays', 'eng_errors', 'eng_health', 'client_errors', 'runner_checks', 'service_checks', 'vitals', 'jobs_runs']);
 
 /** The store a table belongs to. */
 function storeOfTable(name) {

@@ -1,0 +1,4576 @@
+{
+ "Zerodha": {
+  "domain": "zerodha.com",
+  "found": [],
+  "at": "2026-12-20T19:51:09.250Z"
+ },
+ "Swiggy": {
+  "domain": "swiggy.in",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "swiggy",
+    "jobs": 138,
+    "india": 100,
+    "confirmed": true,
+    "seenName": "SWIGGY"
+   }
+  ],
+  "at": "2026-12-20T19:51:09.406Z"
+ },
+ "Razorpay": {
+  "domain": "razorpay.com",
+  "found": [],
+  "at": "2026-12-20T19:51:09.606Z"
+ },
+ "PhonePe": {
+  "domain": "phonepe.com",
+  "found": [],
+  "at": "2026-12-20T19:51:10.284Z"
+ },
+ "Flipkart": {
+  "domain": "flipkart.com",
+  "found": [],
+  "at": "2026-12-20T19:51:10.295Z"
+ },
+ "Zomato": {
+  "domain": "zomato.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "eternal",
+    "jobs": 4,
+    "india": 0,
+    "confirmed": false
+   }
+  ],
+  "at": "2026-12-20T19:51:10.956Z"
+ },
+ "Paytm": {
+  "domain": "paytm.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "paytm",
+    "jobs": 188,
+    "india": 184,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:11.341Z"
+ },
+ "Groww": {
+  "domain": "groww.in",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "groww",
+    "jobs": 10,
+    "india": 10,
+    "confirmed": true,
+    "seenName": "Groww"
+   }
+  ],
+  "at": "2026-12-20T19:51:11.559Z"
+ },
+ "Zepto": {
+  "domain": "zeptonow.com",
+  "found": [],
+  "at": "2026-12-20T19:51:13.067Z"
+ },
+ "Meesho": {
+  "domain": "meesho.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "meesho",
+    "jobs": 64,
+    "india": 64,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:13.868Z"
+ },
+ "Ola": {
+  "domain": "olacabs.com",
+  "found": [],
+  "at": "2026-12-20T19:51:14.036Z"
+ },
+ "Myntra": {
+  "domain": "myntra.com",
+  "found": [],
+  "at": "2026-12-20T19:51:14.457Z"
+ },
+ "Nykaa": {
+  "domain": "nykaa.com",
+  "found": [],
+  "at": "2026-12-20T19:51:14.709Z"
+ },
+ "Dream Sports": {
+  "domain": "dreamsports.group",
+  "found": [],
+  "at": "2026-12-20T19:51:15.858Z"
+ },
+ "Unacademy": {
+  "domain": "unacademy.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "unacademy",
+    "jobs": 3,
+    "india": 3,
+    "confirmed": true,
+    "seenName": "Unacademy"
+   }
+  ],
+  "at": "2026-12-20T19:51:16.469Z"
+ },
+ "Dream11": {
+  "domain": "dream11.com",
+  "found": [],
+  "at": "2026-12-20T19:51:16.762Z"
+ },
+ "upGrad": {
+  "domain": "upgrad.com",
+  "found": [],
+  "at": "2026-12-20T19:51:18.143Z"
+ },
+ "PhysicsWallah": {
+  "domain": "pw.live",
+  "found": [],
+  "at": "2026-12-20T19:51:18.207Z"
+ },
+ "Vedantu": {
+  "domain": "vedantu.com",
+  "found": [],
+  "at": "2026-12-20T19:51:18.788Z"
+ },
+ "CRED": {
+  "domain": "cred.club",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "cred",
+    "jobs": 14,
+    "india": 14,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:19.201Z"
+ },
+ "BYJU'S": {
+  "domain": "byjus.com",
+  "found": [],
+  "at": "2026-12-20T19:51:19.252Z"
+ },
+ "Freshworks": {
+  "domain": "freshworks.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "freshworks",
+    "jobs": 116,
+    "india": 21,
+    "confirmed": true,
+    "seenName": "Freshworks"
+   }
+  ],
+  "at": "2026-12-20T19:51:19.435Z"
+ },
+ "Postman": {
+  "domain": "postman.com",
+  "found": [],
+  "at": "2026-12-20T19:51:19.851Z"
+ },
+ "Zoho": {
+  "domain": "zoho.com",
+  "found": [],
+  "at": "2026-12-20T19:51:19.872Z"
+ },
+ "BrowserStack": {
+  "domain": "browserstack.com",
+  "found": [],
+  "at": "2026-12-20T19:51:20.101Z"
+ },
+ "Chargebee": {
+  "domain": "chargebee.com",
+  "found": [],
+  "at": "2026-12-20T19:51:20.465Z"
+ },
+ "Druva": {
+  "domain": "druva.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "druva",
+    "jobs": 18,
+    "india": 7,
+    "confirmed": true,
+    "seenName": "Druva"
+   }
+  ],
+  "at": "2026-12-20T19:51:20.475Z"
+ },
+ "InMobi": {
+  "domain": "inmobi.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "inmobi",
+    "jobs": 56,
+    "india": 34,
+    "confirmed": true,
+    "seenName": "InMobi "
+   }
+  ],
+  "at": "2026-12-20T19:51:20.726Z"
+ },
+ "Glance": {
+  "domain": "glance.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "glance",
+    "jobs": 25,
+    "india": 12,
+    "confirmed": true,
+    "seenName": "Glance"
+   }
+  ],
+  "at": "2026-12-20T19:51:21.058Z"
+ },
+ "ShareChat": {
+  "domain": "sharechat.com",
+  "found": [],
+  "at": "2026-12-20T19:51:21.568Z"
+ },
+ "Lenskart": {
+  "domain": "lenskart.com",
+  "found": [],
+  "at": "2026-12-20T19:51:21.631Z"
+ },
+ "Ola Electric": {
+  "domain": "olaelectric.com",
+  "found": [],
+  "at": "2026-12-20T19:51:22.141Z"
+ },
+ "Dailyhunt": {
+  "domain": "dailyhunt.in",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "verse",
+    "jobs": 6,
+    "india": 0,
+    "confirmed": false,
+    "seenName": "Verse"
+   }
+  ],
+  "at": "2026-12-20T19:51:22.291Z"
+ },
+ "Urban Company": {
+  "domain": "urbancompany.com",
+  "found": [],
+  "at": "2026-12-20T19:51:22.643Z"
+ },
+ "Cars24": {
+  "domain": "cars24.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "cars24",
+    "jobs": 1,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "Cars24"
+   }
+  ],
+  "at": "2026-12-20T19:51:22.861Z"
+ },
+ "PolicyBazaar": {
+  "domain": "policybazaar.com",
+  "found": [],
+  "at": "2026-12-20T19:51:23.029Z"
+ },
+ "Spinny": {
+  "domain": "spinny.com",
+  "found": [],
+  "at": "2026-12-20T19:51:23.153Z"
+ },
+ "MakeMyTrip": {
+  "domain": "makemytrip.com",
+  "found": [],
+  "at": "2026-12-20T19:51:23.485Z"
+ },
+ "OYO": {
+  "domain": "oyorooms.com",
+  "found": [],
+  "at": "2026-12-20T19:51:23.737Z"
+ },
+ "Rapido": {
+  "domain": "rapido.bike",
+  "found": [],
+  "at": "2026-12-20T19:51:23.738Z"
+ },
+ "BigBasket": {
+  "domain": "bigbasket.com",
+  "found": [],
+  "at": "2026-12-20T19:51:24.310Z"
+ },
+ "Ixigo": {
+  "domain": "ixigo.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "ixigo",
+    "jobs": 10,
+    "india": 10,
+    "confirmed": true,
+    "seenName": "ixigo"
+   }
+  ],
+  "at": "2026-12-20T19:51:24.390Z"
+ },
+ "Blinkit": {
+  "domain": "blinkit.com",
+  "found": [],
+  "at": "2026-12-20T19:51:24.404Z"
+ },
+ "Rivigo": {
+  "domain": "rivigo.com",
+  "found": [],
+  "at": "2026-12-20T19:51:25.000Z"
+ },
+ "Udaan": {
+  "domain": "udaan.com",
+  "found": [],
+  "at": "2026-12-20T19:51:25.033Z"
+ },
+ "Shiprocket": {
+  "domain": "shiprocket.in",
+  "found": [],
+  "at": "2026-12-20T19:51:25.135Z"
+ },
+ "Slice": {
+  "domain": "sliceit.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "slice",
+    "jobs": 8,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Slice"
+   }
+  ],
+  "at": "2026-12-20T19:51:26.102Z"
+ },
+ "Jupiter": {
+  "domain": "jupiter.money",
+  "found": [],
+  "at": "2026-12-20T19:51:26.456Z"
+ },
+ "Fi": {
+  "domain": "fi.money",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "fi",
+    "jobs": 5,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:26.649Z"
+ },
+ "Delhivery": {
+  "domain": "delhivery.com",
+  "found": [],
+  "at": "2026-12-20T19:51:26.743Z"
+ },
+ "Upstox": {
+  "domain": "upstox.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "upstox",
+    "jobs": 1,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "upstox"
+   }
+  ],
+  "at": "2026-12-20T19:51:27.074Z"
+ },
+ "Smallcase": {
+  "domain": "smallcase.com",
+  "found": [],
+  "at": "2026-12-20T19:51:27.347Z"
+ },
+ "Dhan": {
+  "domain": "dhan.co",
+  "found": [],
+  "at": "2026-12-20T19:51:27.699Z"
+ },
+ "Juspay": {
+  "domain": "juspay.in",
+  "found": [],
+  "at": "2026-12-20T19:51:27.923Z"
+ },
+ "INDmoney": {
+  "domain": "indmoney.com",
+  "found": [],
+  "at": "2026-12-20T19:51:28.132Z"
+ },
+ "PayU": {
+  "domain": "payu.in",
+  "found": [],
+  "at": "2026-12-20T19:51:28.922Z"
+ },
+ "Cashfree": {
+  "domain": "cashfree.com",
+  "found": [],
+  "at": "2026-12-20T19:51:29.310Z"
+ },
+ "Pine Labs": {
+  "domain": "pinelabs.com",
+  "found": [],
+  "at": "2026-12-20T19:51:29.428Z"
+ },
+ "BharatPe": {
+  "domain": "bharatpe.com",
+  "found": [],
+  "at": "2026-12-20T19:51:29.569Z"
+ },
+ "MobiKwik": {
+  "domain": "mobikwik.com",
+  "found": [],
+  "at": "2026-12-20T19:51:29.903Z"
+ },
+ "Acko": {
+  "domain": "acko.com",
+  "found": [],
+  "at": "2026-12-20T19:51:30.030Z"
+ },
+ "Navi": {
+  "domain": "navi.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "navi",
+    "jobs": 5,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:30.092Z"
+ },
+ "Turtlemint": {
+  "domain": "turtlemint.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "turtlemint",
+    "jobs": 1,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "Turtlemint"
+   }
+  ],
+  "at": "2026-12-20T19:51:30.506Z"
+ },
+ "Perfios": {
+  "domain": "perfios.com",
+  "found": [],
+  "at": "2026-12-20T19:51:31.091Z"
+ },
+ "Digit Insurance": {
+  "domain": "godigit.com",
+  "found": [],
+  "at": "2026-12-20T19:51:31.450Z"
+ },
+ "Zeta": {
+  "domain": "zeta.tech",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "zeta",
+    "jobs": 32,
+    "india": 26,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:31.571Z"
+ },
+ "Setu": {
+  "domain": "setu.co",
+  "found": [],
+  "at": "2026-12-20T19:51:31.693Z"
+ },
+ "M2P Fintech": {
+  "domain": "m2pfintech.com",
+  "found": [],
+  "at": "2026-12-20T19:51:32.106Z"
+ },
+ "OkCredit": {
+  "domain": "okcredit.in",
+  "found": [],
+  "at": "2026-12-20T19:51:32.288Z"
+ },
+ "Instamojo": {
+  "domain": "instamojo.com",
+  "found": [],
+  "at": "2026-12-20T19:51:32.683Z"
+ },
+ "Khatabook": {
+  "domain": "khatabook.com",
+  "found": [],
+  "at": "2026-12-20T19:51:32.759Z"
+ },
+ "Darwinbox": {
+  "domain": "darwinbox.com",
+  "found": [],
+  "at": "2026-12-20T19:51:33.187Z"
+ },
+ "Leadsquared": {
+  "domain": "leadsquared.com",
+  "found": [],
+  "at": "2026-12-20T19:51:33.298Z"
+ },
+ "Whatfix": {
+  "domain": "whatfix.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "whatfix",
+    "jobs": 1,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "Whatfix"
+   }
+  ],
+  "at": "2026-12-20T19:51:33.444Z"
+ },
+ "Open": {
+  "domain": "open.money",
+  "found": [],
+  "at": "2026-12-20T19:51:33.633Z"
+ },
+ "Innovaccer": {
+  "domain": "innovaccer.com",
+  "found": [],
+  "at": "2026-12-20T19:51:33.880Z"
+ },
+ "Hasura": {
+  "domain": "hasura.io",
+  "found": [],
+  "at": "2026-12-20T19:51:34.145Z"
+ },
+ "Icertis": {
+  "domain": "icertis.com",
+  "found": [],
+  "at": "2026-12-20T19:51:34.301Z"
+ },
+ "MindTickle": {
+  "domain": "mindtickle.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "mindtickle",
+    "jobs": 18,
+    "india": 17,
+    "confirmed": true
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "mindtickle",
+    "jobs": 11,
+    "india": 9,
+    "confirmed": true,
+    "seenName": "MindTickle"
+   }
+  ],
+  "at": "2026-12-20T19:51:34.353Z"
+ },
+ "MoEngage": {
+  "domain": "moengage.com",
+  "found": [],
+  "at": "2026-12-20T19:51:34.897Z"
+ },
+ "CleverTap": {
+  "domain": "clevertap.com",
+  "found": [],
+  "at": "2026-12-20T19:51:34.926Z"
+ },
+ "WebEngage": {
+  "domain": "webengage.com",
+  "found": [],
+  "at": "2026-12-20T19:51:35.787Z"
+ },
+ "Capillary Technologies": {
+  "domain": "capillarytech.com",
+  "found": [],
+  "at": "2026-12-20T19:51:35.898Z"
+ },
+ "Netcore Cloud": {
+  "domain": "netcorecloud.com",
+  "found": [],
+  "at": "2026-12-20T19:51:36.011Z"
+ },
+ "Haptik": {
+  "domain": "haptik.ai",
+  "found": [],
+  "at": "2026-12-20T19:51:36.364Z"
+ },
+ "Uniphore": {
+  "domain": "uniphore.com",
+  "found": [],
+  "at": "2026-12-20T19:51:36.489Z"
+ },
+ "Gupshup": {
+  "domain": "gupshup.io",
+  "found": [],
+  "at": "2026-12-20T19:51:36.576Z"
+ },
+ "Yellow.ai": {
+  "domain": "yellow.ai",
+  "found": [],
+  "at": "2026-12-20T19:51:36.662Z"
+ },
+ "Exotel": {
+  "domain": "exotel.com",
+  "found": [],
+  "at": "2026-12-20T19:51:36.960Z"
+ },
+ "Ozonetel": {
+  "domain": "ozonetel.com",
+  "found": [],
+  "at": "2026-12-20T19:51:37.081Z"
+ },
+ "Kissflow": {
+  "domain": "kissflow.com",
+  "found": [],
+  "at": "2026-12-20T19:51:37.160Z"
+ },
+ "Zluri": {
+  "domain": "zluri.com",
+  "found": [],
+  "at": "2026-12-20T19:51:37.323Z"
+ },
+ "Rocketlane": {
+  "domain": "rocketlane.com",
+  "found": [],
+  "at": "2026-12-20T19:51:37.559Z"
+ },
+ "Atlan": {
+  "domain": "atlan.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "atlan",
+    "jobs": 9,
+    "india": 5,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:37.693Z"
+ },
+ "SpotDraft": {
+  "domain": "spotdraft.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "spotdraft",
+    "jobs": 10,
+    "india": 7,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:37.781Z"
+ },
+ "Sprinklr": {
+  "domain": "sprinklr.com",
+  "found": [],
+  "at": "2026-12-20T19:51:37.905Z"
+ },
+ "Ninjacart": {
+  "domain": "ninjacart.com",
+  "found": [],
+  "at": "2026-12-20T19:51:38.289Z"
+ },
+ "Freshdesk": {
+  "domain": "freshdesk.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "freshworks",
+    "jobs": 116,
+    "india": 21,
+    "confirmed": false,
+    "seenName": "Freshworks"
+   }
+  ],
+  "at": "2026-12-20T19:51:38.670Z"
+ },
+ "Pocket FM": {
+  "domain": "pocketfm.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "pocketfm",
+    "jobs": 10,
+    "india": 2,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:38.959Z"
+ },
+ "DeHaat": {
+  "domain": "agrevolution.in",
+  "found": [],
+  "at": "2026-12-20T19:51:39.005Z"
+ },
+ "Eloelo": {
+  "domain": "eloelo.in",
+  "found": [],
+  "at": "2026-12-20T19:51:39.242Z"
+ },
+ "Games24x7": {
+  "domain": "games24x7.com",
+  "found": [],
+  "at": "2026-12-20T19:51:39.522Z"
+ },
+ "Kuku FM": {
+  "domain": "kukufm.com",
+  "found": [],
+  "at": "2026-12-20T19:51:39.650Z"
+ },
+ "Nazara": {
+  "domain": "nazara.com",
+  "found": [],
+  "at": "2026-12-20T19:51:39.928Z"
+ },
+ "Zupee": {
+  "domain": "zupee.com",
+  "found": [],
+  "at": "2026-12-20T19:51:40.125Z"
+ },
+ "MPL": {
+  "domain": "mpl.live",
+  "found": [],
+  "at": "2026-12-20T19:51:40.189Z"
+ },
+ "Rupeek": {
+  "domain": "rupeek.com",
+  "found": [],
+  "at": "2026-12-20T19:51:40.673Z"
+ },
+ "WinZO": {
+  "domain": "winzogames.com",
+  "found": [],
+  "at": "2026-12-20T19:51:40.757Z"
+ },
+ "Lendingkart": {
+  "domain": "lendingkart.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "lendingkart",
+    "jobs": 1,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "Lendingkart"
+   }
+  ],
+  "at": "2026-12-20T19:51:40.798Z"
+ },
+ "Kissht": {
+  "domain": "kissht.com",
+  "found": [],
+  "at": "2026-12-20T19:51:41.049Z"
+ },
+ "KreditBee": {
+  "domain": "kreditbee.in",
+  "found": [],
+  "at": "2026-12-20T19:51:41.256Z"
+ },
+ "Moneyview": {
+  "domain": "moneyview.in",
+  "found": [],
+  "at": "2026-12-20T19:51:41.327Z"
+ },
+ "Fampay": {
+  "domain": "fampay.in",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "fampay",
+    "jobs": 9,
+    "india": 9,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:41.513Z"
+ },
+ "Paytm Money": {
+  "domain": "paytmmoney.com",
+  "found": [],
+  "at": "2026-12-20T19:51:42.126Z"
+ },
+ "Ultraviolette": {
+  "domain": "ultraviolette.com",
+  "found": [],
+  "at": "2026-12-20T19:51:42.368Z"
+ },
+ "PharmEasy": {
+  "domain": "pharmeasy.in",
+  "found": [],
+  "at": "2026-12-20T19:51:42.744Z"
+ },
+ "Ather Energy": {
+  "domain": "atherenergy.com",
+  "found": [],
+  "at": "2026-12-20T19:51:43.207Z"
+ },
+ "Practo": {
+  "domain": "practo.com",
+  "found": [],
+  "at": "2026-12-20T19:51:43.256Z"
+ },
+ "HealthifyMe": {
+  "domain": "healthifyme.com",
+  "found": [],
+  "at": "2026-12-20T19:51:43.398Z"
+ },
+ "Tata 1mg": {
+  "domain": "1mg.com",
+  "found": [],
+  "at": "2026-12-20T19:51:43.621Z"
+ },
+ "Mfine": {
+  "domain": "mfine.co",
+  "found": [],
+  "at": "2026-12-20T19:51:44.198Z"
+ },
+ "Pristyn Care": {
+  "domain": "pristyncare.com",
+  "found": [],
+  "at": "2026-12-20T19:51:44.290Z"
+ },
+ "Innovaccer India": {
+  "domain": "innovaccer.com",
+  "found": [],
+  "at": "2026-12-20T19:51:44.877Z"
+ },
+ "Licious": {
+  "domain": "licious.in",
+  "found": [],
+  "at": "2026-12-20T19:51:44.904Z"
+ },
+ "Eka Care": {
+  "domain": "eka.care",
+  "found": [],
+  "at": "2026-12-20T19:51:45.749Z"
+ },
+ "Country Delight": {
+  "domain": "countrydelight.in",
+  "found": [],
+  "at": "2026-12-20T19:51:45.922Z"
+ },
+ "Rebel Foods": {
+  "domain": "rebelfoods.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "rebelfoods",
+    "jobs": 1,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Rebelfoods"
+   }
+  ],
+  "at": "2026-12-20T19:51:46.135Z"
+ },
+ "Cult.fit": {
+  "domain": "cult.fit",
+  "found": [],
+  "at": "2026-12-20T19:51:46.348Z"
+ },
+ "NoBroker": {
+  "domain": "nobroker.in",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "nobroker",
+    "jobs": 1,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "NoBroker"
+   }
+  ],
+  "at": "2026-12-20T19:51:46.887Z"
+ },
+ "Swiggy Instamart": {
+  "domain": "swiggy.in",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "swiggy",
+    "jobs": 138,
+    "india": 100,
+    "confirmed": true,
+    "seenName": "SWIGGY"
+   }
+  ],
+  "at": "2026-12-20T19:51:47.341Z"
+ },
+ "Housing.com": {
+  "domain": "housing.com",
+  "found": [],
+  "at": "2026-12-20T19:51:47.433Z"
+ },
+ "Livspace": {
+  "domain": "livspace.com",
+  "found": [],
+  "at": "2026-12-20T19:51:47.464Z"
+ },
+ "Square Yards": {
+  "domain": "squareyards.com",
+  "found": [],
+  "at": "2026-12-20T19:51:47.852Z"
+ },
+ "Pepperfry": {
+  "domain": "pepperfry.com",
+  "found": [],
+  "at": "2026-12-20T19:51:47.957Z"
+ },
+ "Purplle": {
+  "domain": "purplle.com",
+  "found": [],
+  "at": "2026-12-20T19:51:48.138Z"
+ },
+ "Mamaearth": {
+  "domain": "honasa.in",
+  "found": [],
+  "at": "2026-12-20T19:51:48.512Z"
+ },
+ "Classplus": {
+  "domain": "classplus.co",
+  "found": [],
+  "at": "2026-12-20T19:51:48.706Z"
+ },
+ "boAt": {
+  "domain": "boat-lifestyle.com",
+  "found": [],
+  "at": "2026-12-20T19:51:48.887Z"
+ },
+ "Noise": {
+  "domain": "gonoise.com",
+  "found": [],
+  "at": "2026-12-20T19:51:48.977Z"
+ },
+ "Simplilearn": {
+  "domain": "simplilearn.com",
+  "found": [],
+  "at": "2026-12-20T19:51:49.562Z"
+ },
+ "Scaler": {
+  "domain": "scaler.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "scaler",
+    "jobs": 3,
+    "india": 0,
+    "confirmed": true
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "interviewbit",
+    "jobs": 1,
+    "india": 1,
+    "confirmed": false,
+    "seenName": "InterviewBit"
+   }
+  ],
+  "at": "2026-12-20T19:51:49.636Z"
+ },
+ "Great Learning": {
+  "domain": "greatlearning.in",
+  "found": [],
+  "at": "2026-12-20T19:51:50.025Z"
+ },
+ "Eruditus": {
+  "domain": "eruditus.com",
+  "found": [],
+  "at": "2026-12-20T19:51:50.150Z"
+ },
+ "Masai School": {
+  "domain": "masaischool.com",
+  "found": [],
+  "at": "2026-12-20T19:51:50.284Z"
+ },
+ "Emeritus": {
+  "domain": "emeritus.org",
+  "found": [],
+  "at": "2026-12-20T19:51:50.439Z"
+ },
+ "Toppr": {
+  "domain": "toppr.com",
+  "found": [],
+  "at": "2026-12-20T19:51:50.719Z"
+ },
+ "Testbook": {
+  "domain": "testbook.com",
+  "found": [],
+  "at": "2026-12-20T19:51:50.878Z"
+ },
+ "Adda247": {
+  "domain": "adda247.com",
+  "found": [],
+  "at": "2026-12-20T19:51:51.138Z"
+ },
+ "Internshala": {
+  "domain": "internshala.com",
+  "found": [],
+  "at": "2026-12-20T19:51:51.468Z"
+ },
+ "Apna": {
+  "domain": "apna.co",
+  "found": [],
+  "at": "2026-12-20T19:51:51.619Z"
+ },
+ "LEAD School": {
+  "domain": "leadschool.in",
+  "found": [],
+  "at": "2026-12-20T19:51:52.056Z"
+ },
+ "Naukri": {
+  "domain": "naukri.com",
+  "found": [],
+  "at": "2026-12-20T19:51:52.308Z"
+ },
+ "Info Edge": {
+  "domain": "infoedge.in",
+  "found": [],
+  "at": "2026-12-20T19:51:52.659Z"
+ },
+ "Tekion": {
+  "domain": "tekion.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "tekion",
+    "jobs": 55,
+    "india": 31,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:52.690Z"
+ },
+ "Gojek": {
+  "domain": "gojek.com",
+  "found": [],
+  "at": "2026-12-20T19:51:53.236Z"
+ },
+ "Grab": {
+  "domain": "grab.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "grab",
+    "jobs": 415,
+    "india": 3,
+    "confirmed": true,
+    "seenName": "Grab"
+   }
+  ],
+  "at": "2026-12-20T19:51:53.380Z"
+ },
+ "Zeta Suite": {
+  "domain": "zeta.tech",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "zeta",
+    "jobs": 32,
+    "india": 26,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:53.581Z"
+ },
+ "Rippling": {
+  "domain": "rippling.com",
+  "found": [],
+  "at": "2026-12-20T19:51:53.631Z"
+ },
+ "Sea": {
+  "domain": "sea.com",
+  "found": [],
+  "at": "2026-12-20T19:51:53.792Z"
+ },
+ "Shopee": {
+  "domain": "shopee.com",
+  "found": [],
+  "at": "2026-12-20T19:51:53.957Z"
+ },
+ "Agoda": {
+  "domain": "agoda.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "agoda",
+    "jobs": 300,
+    "india": 7,
+    "confirmed": true,
+    "seenName": "Agoda"
+   }
+  ],
+  "at": "2026-12-20T19:51:54.181Z"
+ },
+ "Uber": {
+  "domain": "uber.com",
+  "found": [],
+  "at": "2026-12-20T19:51:54.787Z"
+ },
+ "Expedia": {
+  "domain": "expediagroup.com",
+  "found": [],
+  "at": "2026-12-20T19:51:54.874Z"
+ },
+ "Booking.com": {
+  "domain": "booking.com",
+  "found": [],
+  "at": "2026-12-20T19:51:55.101Z"
+ },
+ "Airbnb": {
+  "domain": "airbnb.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "airbnb",
+    "jobs": 190,
+    "india": 7,
+    "confirmed": true,
+    "seenName": "Airbnb"
+   }
+  ],
+  "at": "2026-12-20T19:51:55.245Z"
+ },
+ "Stripe": {
+  "domain": "stripe.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "stripe",
+    "jobs": 740,
+    "india": 47,
+    "confirmed": true,
+    "seenName": "Stripe"
+   }
+  ],
+  "at": "2026-12-20T19:51:55.673Z"
+ },
+ "Lyft": {
+  "domain": "lyft.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "lyft",
+    "jobs": 141,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Lyft"
+   }
+  ],
+  "at": "2026-12-20T19:51:55.697Z"
+ },
+ "Plaid": {
+  "domain": "plaid.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "plaid",
+    "jobs": 129,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:55.934Z"
+ },
+ "Coinbase": {
+  "domain": "coinbase.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "coinbase",
+    "jobs": 221,
+    "india": 5,
+    "confirmed": true,
+    "seenName": "Coinbase"
+   }
+  ],
+  "at": "2026-12-20T19:51:55.949Z"
+ },
+ "Brex": {
+  "domain": "brex.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "brex",
+    "jobs": 278,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Brex"
+   }
+  ],
+  "at": "2026-12-20T19:51:56.497Z"
+ },
+ "Robinhood": {
+  "domain": "robinhood.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "robinhood",
+    "jobs": 215,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Robinhood"
+   }
+  ],
+  "at": "2026-12-20T19:51:56.639Z"
+ },
+ "Ramp": {
+  "domain": "ramp.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "ramp",
+    "jobs": 1,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "RAMP"
+   },
+   {
+    "system": "ashby",
+    "slug": "ramp",
+    "jobs": 183,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:56.907Z"
+ },
+ "Affirm": {
+  "domain": "affirm.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "affirm",
+    "jobs": 218,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Affirm"
+   }
+  ],
+  "at": "2026-12-20T19:51:57.248Z"
+ },
+ "Chime": {
+  "domain": "chime.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "chime",
+    "jobs": 76,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Chime Financial, Inc"
+   }
+  ],
+  "at": "2026-12-20T19:51:57.788Z"
+ },
+ "Revolut": {
+  "domain": "revolut.com",
+  "found": [],
+  "at": "2026-12-20T19:51:58.092Z"
+ },
+ "Klarna": {
+  "domain": "klarna.com",
+  "found": [],
+  "at": "2026-12-20T19:51:58.362Z"
+ },
+ "Monzo": {
+  "domain": "monzo.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "monzo",
+    "jobs": 58,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Monzo"
+   }
+  ],
+  "at": "2026-12-20T19:51:58.525Z"
+ },
+ "Wise": {
+  "domain": "wise.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "wise",
+    "jobs": 17,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Wise Worksite Field Sales "
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "wise",
+    "jobs": 320,
+    "india": 7,
+    "confirmed": true,
+    "seenName": "Wise"
+   }
+  ],
+  "at": "2026-12-20T19:51:58.584Z"
+ },
+ "Adyen": {
+  "domain": "adyen.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "adyen",
+    "jobs": 207,
+    "india": 2,
+    "confirmed": true,
+    "seenName": "Adyen"
+   }
+  ],
+  "at": "2026-12-20T19:51:58.910Z"
+ },
+ "Databricks": {
+  "domain": "databricks.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "databricks",
+    "jobs": 744,
+    "india": 47,
+    "confirmed": true,
+    "seenName": "Databricks"
+   }
+  ],
+  "at": "2026-12-20T19:51:59.279Z"
+ },
+ "Snowflake": {
+  "domain": "snowflake.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "snowflake",
+    "jobs": 404,
+    "india": 11,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:51:59.398Z"
+ },
+ "MongoDB": {
+  "domain": "mongodb.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "mongodb",
+    "jobs": 455,
+    "india": 88,
+    "confirmed": true,
+    "seenName": "MongoDB"
+   }
+  ],
+  "at": "2026-12-20T19:51:59.944Z"
+ },
+ "Confluent": {
+  "domain": "confluent.io",
+  "found": [],
+  "at": "2026-12-20T19:52:00.052Z"
+ },
+ "Checkout.com": {
+  "domain": "checkout.com",
+  "found": [],
+  "at": "2026-12-20T19:52:00.412Z"
+ },
+ "Cloudflare": {
+  "domain": "cloudflare.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "cloudflare",
+    "jobs": 560,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Cloudflare"
+   }
+  ],
+  "at": "2026-12-20T19:52:00.577Z"
+ },
+ "Elastic": {
+  "domain": "elastic.co",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "elastic",
+    "jobs": 323,
+    "india": 10,
+    "confirmed": true,
+    "seenName": "Elastic"
+   }
+  ],
+  "at": "2026-12-20T19:52:00.796Z"
+ },
+ "HashiCorp": {
+  "domain": "hashicorp.com",
+  "found": [],
+  "at": "2026-12-20T19:52:00.985Z"
+ },
+ "GitHub": {
+  "domain": "github.com",
+  "found": [],
+  "at": "2026-12-20T19:52:01.376Z"
+ },
+ "GitLab": {
+  "domain": "gitlab.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "gitlab",
+    "jobs": 228,
+    "india": 15,
+    "confirmed": true,
+    "seenName": "GitLab"
+   }
+  ],
+  "at": "2026-12-20T19:52:01.489Z"
+ },
+ "Datadog": {
+  "domain": "datadoghq.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "datadog",
+    "jobs": 392,
+    "india": 6,
+    "confirmed": true,
+    "seenName": "Datadog"
+   }
+  ],
+  "at": "2026-12-20T19:52:01.567Z"
+ },
+ "Atlassian": {
+  "domain": "atlassian.com",
+  "found": [],
+  "at": "2026-12-20T19:52:01.586Z"
+ },
+ "Twilio": {
+  "domain": "twilio.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "twilio",
+    "jobs": 103,
+    "india": 10,
+    "confirmed": true,
+    "seenName": "Twilio"
+   }
+  ],
+  "at": "2026-12-20T19:52:02.032Z"
+ },
+ "CrowdStrike": {
+  "domain": "crowdstrike.com",
+  "found": [],
+  "at": "2026-12-20T19:52:02.170Z"
+ },
+ "Okta": {
+  "domain": "okta.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "okta",
+    "jobs": 330,
+    "india": 94,
+    "confirmed": true,
+    "seenName": "Okta"
+   }
+  ],
+  "at": "2026-12-20T19:52:02.232Z"
+ },
+ "Zscaler": {
+  "domain": "zscaler.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "zscaler",
+    "jobs": 343,
+    "india": 77,
+    "confirmed": true,
+    "seenName": "Zscaler"
+   }
+  ],
+  "at": "2026-12-20T19:52:02.647Z"
+ },
+ "Rubrik": {
+  "domain": "rubrik.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "rubrik",
+    "jobs": 241,
+    "india": 40,
+    "confirmed": true,
+    "seenName": "Rubrik Job Board"
+   }
+  ],
+  "at": "2026-12-20T19:52:02.890Z"
+ },
+ "Cohesity": {
+  "domain": "cohesity.com",
+  "found": [],
+  "at": "2026-12-20T19:52:03.251Z"
+ },
+ "Nutanix": {
+  "domain": "nutanix.com",
+  "found": [],
+  "at": "2026-12-20T19:52:03.465Z"
+ },
+ "NetApp": {
+  "domain": "netapp.com",
+  "found": [],
+  "at": "2026-12-20T19:52:04.085Z"
+ },
+ "Pure Storage": {
+  "domain": "purestorage.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "purestorage",
+    "jobs": 469,
+    "india": 72,
+    "confirmed": false,
+    "seenName": "Everpure"
+   }
+  ],
+  "at": "2026-12-20T19:52:05.088Z"
+ },
+ "Arista Networks": {
+  "domain": "arista.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "aristanetworks",
+    "jobs": 224,
+    "india": 11,
+    "confirmed": true,
+    "seenName": "Arista Networks"
+   }
+  ],
+  "at": "2026-12-20T19:52:05.330Z"
+ },
+ "Samsara": {
+  "domain": "samsara.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "samsara",
+    "jobs": 308,
+    "india": 5,
+    "confirmed": true,
+    "seenName": "Samsara"
+   }
+  ],
+  "at": "2026-12-20T19:52:05.948Z"
+ },
+ "Juniper Networks": {
+  "domain": "juniper.net",
+  "found": [],
+  "at": "2026-12-20T19:52:06.727Z"
+ },
+ "Figma": {
+  "domain": "figma.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "figma",
+    "jobs": 152,
+    "india": 2,
+    "confirmed": true,
+    "seenName": "Figma"
+   }
+  ],
+  "at": "2026-12-20T19:52:16.118Z"
+ },
+ "Fortinet": {
+  "domain": "fortinet.com",
+  "found": [],
+  "at": "2026-12-20T19:52:16.175Z"
+ },
+ "Discord": {
+  "domain": "discord.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "discord",
+    "jobs": 23,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Discord"
+   }
+  ],
+  "at": "2026-12-20T19:52:17.030Z"
+ },
+ "Canva": {
+  "domain": "canva.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "canva",
+    "jobs": 39,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Canva"
+   }
+  ],
+  "at": "2026-12-20T19:52:17.115Z"
+ },
+ "Reddit": {
+  "domain": "reddit.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "reddit",
+    "jobs": 175,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Reddit"
+   }
+  ],
+  "at": "2026-12-20T19:52:17.705Z"
+ },
+ "Pinterest": {
+  "domain": "pinterest.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "pinterest",
+    "jobs": 129,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Pinterest"
+   }
+  ],
+  "at": "2026-12-20T19:52:17.795Z"
+ },
+ "Snap": {
+  "domain": "snap.com",
+  "found": [],
+  "at": "2026-12-20T19:52:18.288Z"
+ },
+ "Notion": {
+  "domain": "notion.so",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "notion",
+    "jobs": 172,
+    "india": 1,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:18.346Z"
+ },
+ "Dropbox": {
+  "domain": "dropbox.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "dropbox",
+    "jobs": 78,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Dropbox"
+   }
+  ],
+  "at": "2026-12-20T19:52:18.709Z"
+ },
+ "Box": {
+  "domain": "box.com",
+  "found": [],
+  "at": "2026-12-20T19:52:18.897Z"
+ },
+ "Zoom": {
+  "domain": "zoom.us",
+  "found": [],
+  "at": "2026-12-20T19:52:19.230Z"
+ },
+ "Slack": {
+  "domain": "slack.com",
+  "found": [],
+  "at": "2026-12-20T19:52:19.325Z"
+ },
+ "Asana": {
+  "domain": "asana.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "asana",
+    "jobs": 116,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Asana"
+   }
+  ],
+  "at": "2026-12-20T19:52:19.879Z"
+ },
+ "Airtable": {
+  "domain": "airtable.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "airtable",
+    "jobs": 11,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Airtable"
+   }
+  ],
+  "at": "2026-12-20T19:52:19.940Z"
+ },
+ "Webflow": {
+  "domain": "webflow.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "webflow",
+    "jobs": 19,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:20.380Z"
+ },
+ "Vercel": {
+  "domain": "vercel.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "vercel",
+    "jobs": 81,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Vercel"
+   }
+  ],
+  "at": "2026-12-20T19:52:20.460Z"
+ },
+ "Netlify": {
+  "domain": "netlify.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "netlify",
+    "jobs": 2,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Netlify"
+   }
+  ],
+  "at": "2026-12-20T19:52:20.577Z"
+ },
+ "Supabase": {
+  "domain": "supabase.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "supabase",
+    "jobs": 83,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:21.051Z"
+ },
+ "PlanetScale": {
+  "domain": "planetscale.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "planetscale",
+    "jobs": 4,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "PlanetScale"
+   }
+  ],
+  "at": "2026-12-20T19:52:21.111Z"
+ },
+ "Neon": {
+  "domain": "neon.tech",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "neon",
+    "jobs": 6,
+    "india": 0,
+    "confirmed": true
+   },
+   {
+    "system": "ashby",
+    "slug": "neon",
+    "jobs": 1,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:21.165Z"
+ },
+ "Palo Alto Networks": {
+  "domain": "paloaltonetworks.com",
+  "found": [],
+  "at": "2026-12-20T19:52:21.533Z"
+ },
+ "Retool": {
+  "domain": "retool.com",
+  "found": [],
+  "at": "2026-12-20T19:52:21.619Z"
+ },
+ "Zapier": {
+  "domain": "zapier.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "zapier",
+    "jobs": 2,
+    "india": 1,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:21.685Z"
+ },
+ "Intercom": {
+  "domain": "intercom.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "intercom",
+    "jobs": 160,
+    "india": 0,
+    "confirmed": false,
+    "seenName": "Fin"
+   }
+  ],
+  "at": "2026-12-20T19:52:21.779Z"
+ },
+ "Zendesk": {
+  "domain": "zendesk.com",
+  "found": [],
+  "at": "2026-12-20T19:52:22.123Z"
+ },
+ "HubSpot": {
+  "domain": "hubspot.com",
+  "found": [],
+  "at": "2026-12-20T19:52:22.235Z"
+ },
+ "DoorDash": {
+  "domain": "doordash.com",
+  "found": [],
+  "at": "2026-12-20T19:52:22.361Z"
+ },
+ "Instacart": {
+  "domain": "instacart.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "instacart",
+    "jobs": 82,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Instacart"
+   }
+  ],
+  "at": "2026-12-20T19:52:22.718Z"
+ },
+ "Coursera": {
+  "domain": "coursera.org",
+  "found": [],
+  "at": "2026-12-20T19:52:22.819Z"
+ },
+ "Duolingo": {
+  "domain": "duolingo.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "duolingo",
+    "jobs": 61,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "Duolingo"
+   }
+  ],
+  "at": "2026-12-20T19:52:23.054Z"
+ },
+ "Freshworks US": {
+  "domain": "freshworks.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "freshworks",
+    "jobs": 116,
+    "india": 21,
+    "confirmed": true,
+    "seenName": "Freshworks"
+   }
+  ],
+  "at": "2026-12-20T19:52:23.522Z"
+ },
+ "Khan Academy": {
+  "domain": "khanacademy.org",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "khanacademy",
+    "jobs": 5,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Khan Academy"
+   }
+  ],
+  "at": "2026-12-20T19:52:23.697Z"
+ },
+ "Grammarly": {
+  "domain": "grammarly.com",
+  "found": [],
+  "at": "2026-12-20T19:52:23.707Z"
+ },
+ "OpenAI": {
+  "domain": "openai.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "openai",
+    "jobs": 904,
+    "india": 12,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:24.344Z"
+ },
+ "Anthropic": {
+  "domain": "anthropic.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "anthropic",
+    "jobs": 725,
+    "india": 8,
+    "confirmed": true,
+    "seenName": "Anthropic"
+   }
+  ],
+  "at": "2026-12-20T19:52:24.427Z"
+ },
+ "Cohere": {
+  "domain": "cohere.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "cohere",
+    "jobs": 135,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:24.676Z"
+ },
+ "Scale AI": {
+  "domain": "scale.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "scaleai",
+    "jobs": 152,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "Scale AI"
+   }
+  ],
+  "at": "2026-12-20T19:52:24.791Z"
+ },
+ "Perplexity": {
+  "domain": "perplexity.ai",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "perplexity",
+    "jobs": 152,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:25.073Z"
+ },
+ "Hugging Face": {
+  "domain": "huggingface.co",
+  "found": [],
+  "at": "2026-12-20T19:52:25.724Z"
+ },
+ "Mistral AI": {
+  "domain": "mistral.ai",
+  "found": [],
+  "at": "2026-12-20T19:52:25.987Z"
+ },
+ "Krutrim": {
+  "domain": "olakrutrim.com",
+  "found": [],
+  "at": "2026-12-20T19:52:26.093Z"
+ },
+ "SigTuple": {
+  "domain": "sigtuple.com",
+  "found": [],
+  "at": "2026-12-20T19:52:26.574Z"
+ },
+ "Niramai": {
+  "domain": "niramai.com",
+  "found": [],
+  "at": "2026-12-20T19:52:27.242Z"
+ },
+ "Observe.AI": {
+  "domain": "observe.ai",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "observeai",
+    "jobs": 7,
+    "india": 3,
+    "confirmed": true,
+    "seenName": "Observe.AI"
+   }
+  ],
+  "at": "2026-12-20T19:52:27.327Z"
+ },
+ "Sarvam AI": {
+  "domain": "sarvam.ai",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "sarvam",
+    "jobs": 45,
+    "india": 45,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:28.137Z"
+ },
+ "Qure.ai": {
+  "domain": "qure.ai",
+  "found": [],
+  "at": "2026-12-20T19:52:28.345Z"
+ },
+ "Fractal Analytics": {
+  "domain": "fractal.ai",
+  "found": [],
+  "at": "2026-12-20T19:52:28.780Z"
+ },
+ "Mad Street Den": {
+  "domain": "madstreetden.com",
+  "found": [],
+  "at": "2026-12-20T19:52:29.037Z"
+ },
+ "Mu Sigma": {
+  "domain": "mu-sigma.com",
+  "found": [],
+  "at": "2026-12-20T19:52:29.166Z"
+ },
+ "LatentView": {
+  "domain": "latentview.com",
+  "found": [],
+  "at": "2026-12-20T19:52:29.357Z"
+ },
+ "Tredence": {
+  "domain": "tredence.com",
+  "found": [],
+  "at": "2026-12-20T19:52:29.619Z"
+ },
+ "Sigmoid": {
+  "domain": "sigmoid.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "sigmoid",
+    "jobs": 47,
+    "india": 43,
+    "confirmed": true,
+    "seenName": "Sigmoid"
+   }
+  ],
+  "at": "2026-12-20T19:52:29.748Z"
+ },
+ "Thoughtworks": {
+  "domain": "thoughtworks.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "thoughtworks",
+    "jobs": 54,
+    "india": 1,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:30.254Z"
+ },
+ "Publicis Sapient": {
+  "domain": "publicissapient.com",
+  "found": [],
+  "at": "2026-12-20T19:52:30.835Z"
+ },
+ "Tiger Analytics": {
+  "domain": "tigeranalytics.com",
+  "found": [],
+  "at": "2026-12-20T19:52:31.051Z"
+ },
+ "EPAM": {
+  "domain": "epam.com",
+  "found": [],
+  "at": "2026-12-20T19:52:31.226Z"
+ },
+ "Globant": {
+  "domain": "globant.com",
+  "found": [],
+  "at": "2026-12-20T19:52:31.406Z"
+ },
+ "Quantiphi": {
+  "domain": "quantiphi.com",
+  "found": [],
+  "at": "2026-12-20T19:52:31.456Z"
+ },
+ "GlobalLogic": {
+  "domain": "globallogic.com",
+  "found": [],
+  "at": "2026-12-20T19:52:31.651Z"
+ },
+ "Nagarro": {
+  "domain": "nagarro.com",
+  "found": [],
+  "at": "2026-12-20T19:52:31.800Z"
+ },
+ "Mphasis": {
+  "domain": "mphasis.com",
+  "found": [],
+  "at": "2026-12-20T19:52:32.246Z"
+ },
+ "Coforge": {
+  "domain": "coforge.com",
+  "found": [],
+  "at": "2026-12-20T19:52:32.453Z"
+ },
+ "Hexaware": {
+  "domain": "hexaware.com",
+  "found": [],
+  "at": "2026-12-20T19:52:32.819Z"
+ },
+ "Sasken": {
+  "domain": "sasken.com",
+  "found": [],
+  "at": "2026-12-20T19:52:33.060Z"
+ },
+ "Persistent Systems": {
+  "domain": "persistent.com",
+  "found": [],
+  "at": "2026-12-20T19:52:33.178Z"
+ },
+ "KPIT": {
+  "domain": "kpit.com",
+  "found": [],
+  "at": "2026-12-20T19:52:33.670Z"
+ },
+ "Tata Elxsi": {
+  "domain": "tataelxsi.com",
+  "found": [],
+  "at": "2026-12-20T19:52:33.867Z"
+ },
+ "Cyient": {
+  "domain": "cyient.com",
+  "found": [],
+  "at": "2026-12-20T19:52:34.247Z"
+ },
+ "Birlasoft": {
+  "domain": "birlasoft.com",
+  "found": [],
+  "at": "2026-12-20T19:52:34.581Z"
+ },
+ "L&T Technology Services": {
+  "domain": "ltts.com",
+  "found": [],
+  "at": "2026-12-20T19:52:34.970Z"
+ },
+ "Infosys": {
+  "domain": "infosys.com",
+  "found": [],
+  "at": "2026-12-20T19:52:35.151Z"
+ },
+ "Happiest Minds": {
+  "domain": "happiestminds.com",
+  "found": [],
+  "at": "2026-12-20T19:52:35.315Z"
+ },
+ "TCS": {
+  "domain": "tcs.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "tcs",
+    "jobs": 96,
+    "india": 0,
+    "confirmed": false,
+    "seenName": "Thornbury Community Services"
+   }
+  ],
+  "at": "2026-12-20T19:52:35.644Z"
+ },
+ "Wipro": {
+  "domain": "wipro.com",
+  "found": [],
+  "at": "2026-12-20T19:52:35.736Z"
+ },
+ "HCLTech": {
+  "domain": "hcltech.com",
+  "found": [],
+  "at": "2026-12-20T19:52:35.893Z"
+ },
+ "Zensar": {
+  "domain": "zensar.com",
+  "found": [],
+  "at": "2026-12-20T19:52:36.187Z"
+ },
+ "LTIMindtree": {
+  "domain": "ltimindtree.com",
+  "found": [],
+  "at": "2026-12-20T19:52:36.322Z"
+ },
+ "Accenture": {
+  "domain": "accenture.com",
+  "found": [],
+  "at": "2026-12-20T19:52:36.602Z"
+ },
+ "Capgemini": {
+  "domain": "capgemini.com",
+  "found": [],
+  "at": "2026-12-20T19:52:36.756Z"
+ },
+ "Cognizant": {
+  "domain": "cognizant.com",
+  "found": [],
+  "at": "2026-12-20T19:52:37.099Z"
+ },
+ "Tech Mahindra": {
+  "domain": "techmahindra.com",
+  "found": [],
+  "at": "2026-12-20T19:52:37.163Z"
+ },
+ "EY": {
+  "domain": "ey.com",
+  "found": [],
+  "at": "2026-12-20T19:52:37.373Z"
+ },
+ "Deloitte": {
+  "domain": "deloitte.com",
+  "found": [],
+  "at": "2026-12-20T19:52:37.480Z"
+ },
+ "KPMG": {
+  "domain": "kpmg.com",
+  "found": [],
+  "at": "2026-12-20T19:52:37.694Z"
+ },
+ "PwC": {
+  "domain": "pwc.com",
+  "found": [],
+  "at": "2026-12-20T19:52:37.732Z"
+ },
+ "IBM": {
+  "domain": "ibm.com",
+  "found": [],
+  "at": "2026-12-20T19:52:37.941Z"
+ },
+ "Oracle": {
+  "domain": "oracle.com",
+  "found": [],
+  "at": "2026-12-20T19:52:38.071Z"
+ },
+ "SAP": {
+  "domain": "sap.com",
+  "found": [],
+  "at": "2026-12-20T19:52:38.258Z"
+ },
+ "Microsoft": {
+  "domain": "microsoft.com",
+  "found": [],
+  "at": "2026-12-20T19:52:38.310Z"
+ },
+ "Google": {
+  "domain": "google.com",
+  "found": [],
+  "at": "2026-12-20T19:52:38.512Z"
+ },
+ "Amazon": {
+  "domain": "amazon.com",
+  "found": [],
+  "at": "2026-12-20T19:52:38.682Z"
+ },
+ "Meta": {
+  "domain": "meta.com",
+  "found": [],
+  "at": "2026-12-20T19:52:38.878Z"
+ },
+ "Apple": {
+  "domain": "apple.com",
+  "found": [],
+  "at": "2026-12-20T19:52:38.918Z"
+ },
+ "Netflix": {
+  "domain": "netflix.com",
+  "found": [],
+  "at": "2026-12-20T19:52:39.111Z"
+ },
+ "Nvidia": {
+  "domain": "nvidia.com",
+  "found": [],
+  "at": "2026-12-20T19:52:39.273Z"
+ },
+ "AMD": {
+  "domain": "amd.com",
+  "found": [],
+  "at": "2026-12-20T19:52:39.492Z"
+ },
+ "Intel": {
+  "domain": "intel.com",
+  "found": [],
+  "at": "2026-12-20T19:52:39.594Z"
+ },
+ "Qualcomm": {
+  "domain": "qualcomm.com",
+  "found": [],
+  "at": "2026-12-20T19:52:39.726Z"
+ },
+ "Samsung": {
+  "domain": "samsung.com",
+  "found": [],
+  "at": "2026-12-20T19:52:40.065Z"
+ },
+ "LinkedIn": {
+  "domain": "linkedin.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "linkedin",
+    "jobs": 23,
+    "india": 14,
+    "confirmed": false
+   }
+  ],
+  "at": "2026-12-20T19:52:40.220Z"
+ },
+ "Salesforce": {
+  "domain": "salesforce.com",
+  "found": [],
+  "at": "2026-12-20T19:52:40.289Z"
+ },
+ "Adobe": {
+  "domain": "adobe.com",
+  "found": [],
+  "at": "2026-12-20T19:52:40.653Z"
+ },
+ "VMware": {
+  "domain": "vmware.com",
+  "found": [],
+  "at": "2026-12-20T19:52:40.885Z"
+ },
+ "Texas Instruments": {
+  "domain": "ti.com",
+  "found": [],
+  "at": "2026-12-20T19:52:40.990Z"
+ },
+ "Broadcom": {
+  "domain": "broadcom.com",
+  "found": [],
+  "at": "2026-12-20T19:52:41.236Z"
+ },
+ "Intuit": {
+  "domain": "intuit.com",
+  "found": [],
+  "at": "2026-12-20T19:52:41.268Z"
+ },
+ "Dell": {
+  "domain": "dell.com",
+  "found": [],
+  "at": "2026-12-20T19:52:41.691Z"
+ },
+ "Cisco": {
+  "domain": "cisco.com",
+  "found": [],
+  "at": "2026-12-20T19:52:41.722Z"
+ },
+ "HP": {
+  "domain": "hp.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "hp",
+    "jobs": 26,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "HP"
+   }
+  ],
+  "at": "2026-12-20T19:52:41.830Z"
+ },
+ "Target": {
+  "domain": "target.com",
+  "found": [],
+  "at": "2026-12-20T19:52:42.285Z"
+ },
+ "Visa": {
+  "domain": "visa.com",
+  "found": [],
+  "at": "2026-12-20T19:52:42.552Z"
+ },
+ "Mastercard": {
+  "domain": "mastercard.com",
+  "found": [],
+  "at": "2026-12-20T19:52:43.019Z"
+ },
+ "Lowe's": {
+  "domain": "lowes.com",
+  "found": [],
+  "at": "2026-12-20T19:52:43.331Z"
+ },
+ "PayPal": {
+  "domain": "paypal.com",
+  "found": [],
+  "at": "2026-12-20T19:52:43.435Z"
+ },
+ "Walmart Global Tech": {
+  "domain": "walmart.com",
+  "found": [],
+  "at": "2026-12-20T19:52:43.544Z"
+ },
+ "Goldman Sachs": {
+  "domain": "goldmansachs.com",
+  "found": [],
+  "at": "2026-12-20T19:52:44.357Z"
+ },
+ "American Express": {
+  "domain": "americanexpress.com",
+  "found": [],
+  "at": "2026-12-20T19:52:44.483Z"
+ },
+ "Morgan Stanley": {
+  "domain": "morganstanley.com",
+  "found": [],
+  "at": "2026-12-20T19:52:44.609Z"
+ },
+ "Barclays": {
+  "domain": "barclays.com",
+  "found": [],
+  "at": "2026-12-20T19:52:44.948Z"
+ },
+ "JPMorgan Chase": {
+  "domain": "jpmorganchase.com",
+  "found": [],
+  "at": "2026-12-20T19:52:45.256Z"
+ },
+ "Citi": {
+  "domain": "citi.com",
+  "found": [],
+  "at": "2026-12-20T19:52:45.527Z"
+ },
+ "Wells Fargo": {
+  "domain": "wellsfargo.com",
+  "found": [],
+  "at": "2026-12-20T19:52:45.631Z"
+ },
+ "HSBC": {
+  "domain": "hsbc.com",
+  "found": [],
+  "at": "2026-12-20T19:52:45.827Z"
+ },
+ "Deutsche Bank": {
+  "domain": "db.com",
+  "found": [],
+  "at": "2026-12-20T19:52:46.202Z"
+ },
+ "UBS": {
+  "domain": "ubs.com",
+  "found": [],
+  "at": "2026-12-20T19:52:46.279Z"
+ },
+ "BNY": {
+  "domain": "bny.com",
+  "found": [],
+  "at": "2026-12-20T19:52:46.701Z"
+ },
+ "Standard Chartered": {
+  "domain": "sc.com",
+  "found": [],
+  "at": "2026-12-20T19:52:47.121Z"
+ },
+ "Citadel": {
+  "domain": "citadel.com",
+  "found": [],
+  "at": "2026-12-20T19:52:47.342Z"
+ },
+ "Jane Street": {
+  "domain": "janestreet.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "janestreet",
+    "jobs": 214,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Jane Street"
+   }
+  ],
+  "at": "2026-12-20T19:52:47.462Z"
+ },
+ "Citadel Securities": {
+  "domain": "citadelsecurities.com",
+  "found": [],
+  "at": "2026-12-20T19:52:48.135Z"
+ },
+ "Tower Research Capital": {
+  "domain": "tower-research.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "towerresearchcapital",
+    "jobs": 89,
+    "india": 12,
+    "confirmed": true,
+    "seenName": "Tower Research Capital"
+   }
+  ],
+  "at": "2026-12-20T19:52:48.165Z"
+ },
+ "DE Shaw": {
+  "domain": "deshaw.com",
+  "found": [],
+  "at": "2026-12-20T19:52:48.415Z"
+ },
+ "Optiver": {
+  "domain": "optiver.com",
+  "found": [],
+  "at": "2026-12-20T19:52:48.718Z"
+ },
+ "Two Sigma": {
+  "domain": "twosigma.com",
+  "found": [],
+  "at": "2026-12-20T19:52:48.719Z"
+ },
+ "Jump Trading": {
+  "domain": "jumptrading.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "jumptrading",
+    "jobs": 57,
+    "india": 3,
+    "confirmed": true,
+    "seenName": "Jump Trading"
+   }
+  ],
+  "at": "2026-12-20T19:52:49.757Z"
+ },
+ "IMC Trading": {
+  "domain": "imc.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "imc",
+    "jobs": 135,
+    "india": 15,
+    "confirmed": true,
+    "seenName": "IMC"
+   }
+  ],
+  "at": "2026-12-20T19:52:50.263Z"
+ },
+ "Quadeye": {
+  "domain": "quadeye.com",
+  "found": [],
+  "at": "2026-12-20T19:52:50.341Z"
+ },
+ "Hudson River Trading": {
+  "domain": "hudsonrivertrading.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "wehrtyou",
+    "jobs": 81,
+    "india": 2,
+    "confirmed": true,
+    "seenName": "Hudson River Trading"
+   }
+  ],
+  "at": "2026-12-20T19:52:50.722Z"
+ },
+ "AlphaGrep": {
+  "domain": "alphagrep.com",
+  "found": [],
+  "at": "2026-12-20T19:52:50.839Z"
+ },
+ "Graviton Research Capital": {
+  "domain": "gravitontrading.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "gravitonresearchcapital",
+    "jobs": 21,
+    "india": 11,
+    "confirmed": true,
+    "seenName": "Graviton Research Capital LLP"
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "graviton",
+    "jobs": 2,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Graviton"
+   }
+  ],
+  "at": "2026-12-20T19:52:50.988Z"
+ },
+ "Squarepoint": {
+  "domain": "squarepoint-capital.com",
+  "found": [],
+  "at": "2026-12-20T19:52:51.351Z"
+ },
+ "WorldQuant": {
+  "domain": "worldquant.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "worldquant",
+    "jobs": 79,
+    "india": 7,
+    "confirmed": true,
+    "seenName": "WorldQuant"
+   }
+  ],
+  "at": "2026-12-20T19:52:51.439Z"
+ },
+ "Arcesium": {
+  "domain": "arcesium.com",
+  "found": [],
+  "at": "2026-12-20T19:52:51.583Z"
+ },
+ "Millennium": {
+  "domain": "mlp.com",
+  "found": [],
+  "at": "2026-12-20T19:52:51.793Z"
+ },
+ "Gameskraft": {
+  "domain": "gameskraft.com",
+  "found": [],
+  "at": "2026-12-20T19:52:52.494Z"
+ },
+ "Sprinklr India": {
+  "domain": "sprinklr.com",
+  "found": [],
+  "at": "2026-12-20T19:52:53.104Z"
+ },
+ "Media.net": {
+  "domain": "media.net",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "medianet",
+    "jobs": 1,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "medianet"
+   }
+  ],
+  "at": "2026-12-20T19:52:53.814Z"
+ },
+ "Directi": {
+  "domain": "directi.com",
+  "found": [],
+  "at": "2026-12-20T19:52:54.001Z"
+ },
+ "Mindtree": {
+  "domain": "mindtree.com",
+  "found": [],
+  "at": "2026-12-20T19:52:54.713Z"
+ },
+ "Nutanix India": {
+  "domain": "nutanix.com",
+  "found": [],
+  "at": "2026-12-20T19:52:54.908Z"
+ },
+ "Zeta Global": {
+  "domain": "zetaglobal.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "zetaglobal",
+    "jobs": 93,
+    "india": 33,
+    "confirmed": true,
+    "seenName": "Zeta Global"
+   }
+  ],
+  "at": "2026-12-20T19:52:55.028Z"
+ },
+ "ThoughtSpot": {
+  "domain": "thoughtspot.com",
+  "found": [],
+  "at": "2026-12-20T19:52:55.291Z"
+ },
+ "Harness": {
+  "domain": "harness.io",
+  "found": [],
+  "at": "2026-12-20T19:52:55.534Z"
+ },
+ "Paytm Payments": {
+  "domain": "paytm.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "paytmpayments",
+    "jobs": 1184,
+    "india": 1184,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:55.571Z"
+ },
+ "Sumo Logic": {
+  "domain": "sumologic.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "sumologic",
+    "jobs": 25,
+    "india": 10,
+    "confirmed": true,
+    "seenName": "Sumo Logic"
+   }
+  ],
+  "at": "2026-12-20T19:52:55.992Z"
+ },
+ "Dynatrace": {
+  "domain": "dynatrace.com",
+  "found": [],
+  "at": "2026-12-20T19:52:56.107Z"
+ },
+ "New Relic": {
+  "domain": "newrelic.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "newrelic",
+    "jobs": 41,
+    "india": 9,
+    "confirmed": true,
+    "seenName": "New Relic"
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "newrelic",
+    "jobs": 3,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "New Relic"
+   }
+  ],
+  "at": "2026-12-20T19:52:56.232Z"
+ },
+ "Splunk": {
+  "domain": "splunk.com",
+  "found": [],
+  "at": "2026-12-20T19:52:56.418Z"
+ },
+ "PagerDuty": {
+  "domain": "pagerduty.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "pagerduty",
+    "jobs": 43,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "PagerDuty"
+   }
+  ],
+  "at": "2026-12-20T19:52:56.597Z"
+ },
+ "Fivetran": {
+  "domain": "fivetran.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "fivetran",
+    "jobs": 168,
+    "india": 23,
+    "confirmed": true,
+    "seenName": "Fivetran "
+   }
+  ],
+  "at": "2026-12-20T19:52:56.844Z"
+ },
+ "Airbyte": {
+  "domain": "airbyte.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "airbyte",
+    "jobs": 10,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:57.189Z"
+ },
+ "Starburst": {
+  "domain": "starburst.io",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "starburst",
+    "jobs": 31,
+    "india": 4,
+    "confirmed": true,
+    "seenName": "Starburst"
+   }
+  ],
+  "at": "2026-12-20T19:52:57.460Z"
+ },
+ "Grafana Labs": {
+  "domain": "grafana.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "grafanalabs",
+    "jobs": 104,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Grafana Labs"
+   }
+  ],
+  "at": "2026-12-20T19:52:57.819Z"
+ },
+ "Redis": {
+  "domain": "redis.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "redis",
+    "jobs": 24,
+    "india": 2,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:58.054Z"
+ },
+ "ClickHouse": {
+  "domain": "clickhouse.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "clickhouse",
+    "jobs": 227,
+    "india": 9,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:58.100Z"
+ },
+ "Couchbase": {
+  "domain": "couchbase.com",
+  "found": [],
+  "at": "2026-12-20T19:52:58.458Z"
+ },
+ "Yugabyte": {
+  "domain": "yugabyte.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "yugabyte",
+    "jobs": 21,
+    "india": 5,
+    "confirmed": true,
+    "seenName": "YugabyteDB"
+   }
+  ],
+  "at": "2026-12-20T19:52:58.690Z"
+ },
+ "Cockroach Labs": {
+  "domain": "cockroachlabs.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "cockroachlabs",
+    "jobs": 7,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Cockroach Labs"
+   }
+  ],
+  "at": "2026-12-20T19:52:59.035Z"
+ },
+ "Temporal": {
+  "domain": "temporal.io",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "temporal",
+    "jobs": 103,
+    "india": 2,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:59.116Z"
+ },
+ "Kong": {
+  "domain": "konghq.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "kong",
+    "jobs": 131,
+    "india": 12,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:52:59.728Z"
+ },
+ "dbt Labs": {
+  "domain": "getdbt.com",
+  "found": [],
+  "at": "2026-12-20T19:53:00.255Z"
+ },
+ "Coupa": {
+  "domain": "coupa.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "coupa",
+    "jobs": 40,
+    "india": 7,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:00.395Z"
+ },
+ "Workday": {
+  "domain": "workday.com",
+  "found": [],
+  "at": "2026-12-20T19:53:00.833Z"
+ },
+ "Postman India": {
+  "domain": "postman.com",
+  "found": [],
+  "at": "2026-12-20T19:53:01.155Z"
+ },
+ "Smartsheet": {
+  "domain": "smartsheet.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "smartsheet",
+    "jobs": 80,
+    "india": 29,
+    "confirmed": true,
+    "seenName": "Smartsheet"
+   }
+  ],
+  "at": "2026-12-20T19:53:01.293Z"
+ },
+ "Autodesk": {
+  "domain": "autodesk.com",
+  "found": [],
+  "at": "2026-12-20T19:53:01.413Z"
+ },
+ "ServiceNow": {
+  "domain": "servicenow.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "servicenow",
+    "jobs": 1,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "ServiceNow"
+   }
+  ],
+  "at": "2026-12-20T19:53:01.485Z"
+ },
+ "Synopsys": {
+  "domain": "synopsys.com",
+  "found": [],
+  "at": "2026-12-20T19:53:01.765Z"
+ },
+ "Cadence": {
+  "domain": "cadence.com",
+  "found": [],
+  "at": "2026-12-20T19:53:01.960Z"
+ },
+ "Siemens": {
+  "domain": "siemens.com",
+  "found": [],
+  "at": "2026-12-20T19:53:01.987Z"
+ },
+ "Honeywell": {
+  "domain": "honeywell.com",
+  "found": [],
+  "at": "2026-12-20T19:53:02.349Z"
+ },
+ "Shell": {
+  "domain": "shell.com",
+  "found": [],
+  "at": "2026-12-20T19:53:02.922Z"
+ },
+ "GE Healthcare": {
+  "domain": "gehealthcare.com",
+  "found": [],
+  "at": "2026-12-20T19:53:02.992Z"
+ },
+ "Philips": {
+  "domain": "philips.com",
+  "found": [],
+  "at": "2026-12-20T19:53:03.049Z"
+ },
+ "Uber India": {
+  "domain": "uber.com",
+  "found": [],
+  "at": "2026-12-20T19:53:04.525Z"
+ },
+ "Nium": {
+  "domain": "nium.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "nium",
+    "jobs": 40,
+    "india": 15,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:05.247Z"
+ },
+ "Airwallex": {
+  "domain": "airwallex.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "airwallex",
+    "jobs": 521,
+    "india": 15,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:06.247Z"
+ },
+ "Bosch": {
+  "domain": "bosch.com",
+  "found": [],
+  "at": "2026-12-20T19:53:13.261Z"
+ },
+ "Rapyd": {
+  "domain": "rapyd.net",
+  "found": [],
+  "at": "2026-12-20T19:53:13.517Z"
+ },
+ "Swiggy Tech": {
+  "domain": "swiggy.in",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "swiggy",
+    "jobs": 138,
+    "india": 100,
+    "confirmed": true,
+    "seenName": "SWIGGY"
+   }
+  ],
+  "at": "2026-12-20T19:53:13.866Z"
+ },
+ "Bolt": {
+  "domain": "bolt.com",
+  "found": [],
+  "at": "2026-12-20T19:53:14.366Z"
+ },
+ "Gusto": {
+  "domain": "gusto.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "gusto",
+    "jobs": 82,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Gusto, Inc."
+   }
+  ],
+  "at": "2026-12-20T19:53:14.459Z"
+ },
+ "Remote": {
+  "domain": "remote.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "remote",
+    "jobs": 2,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "General Assembly Remote Jobs "
+   }
+  ],
+  "at": "2026-12-20T19:53:15.060Z"
+ },
+ "Deel": {
+  "domain": "deel.com",
+  "found": [],
+  "at": "2026-12-20T19:53:15.101Z"
+ },
+ "Toast": {
+  "domain": "toasttab.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "toast",
+    "jobs": 306,
+    "india": 11,
+    "confirmed": true,
+    "seenName": "Toast"
+   }
+  ],
+  "at": "2026-12-20T19:53:16.369Z"
+ },
+ "Thoughtworks India": {
+  "domain": "thoughtworks.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "thoughtworks",
+    "jobs": 54,
+    "india": 1,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:16.480Z"
+ },
+ "Block": {
+  "domain": "block.xyz",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "block",
+    "jobs": 178,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Block"
+   }
+  ],
+  "at": "2026-12-20T19:53:17.088Z"
+ },
+ "Oyster": {
+  "domain": "oysterhr.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "oyster",
+    "jobs": 15,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:17.571Z"
+ },
+ "Square": {
+  "domain": "squareup.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "block",
+    "jobs": 178,
+    "india": 0,
+    "confirmed": false,
+    "seenName": "Block"
+   }
+  ],
+  "at": "2026-12-20T19:53:17.898Z"
+ },
+ "Wealthsimple": {
+  "domain": "wealthsimple.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "wealthsimple",
+    "jobs": 21,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:18.193Z"
+ },
+ "Nubank": {
+  "domain": "nubank.com.br",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "nubank",
+    "jobs": 91,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:18.759Z"
+ },
+ "Payoneer": {
+  "domain": "payoneer.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "payoneer",
+    "jobs": 96,
+    "india": 32,
+    "confirmed": true,
+    "seenName": "Payoneer"
+   }
+  ],
+  "at": "2026-12-20T19:53:19.095Z"
+ },
+ "Cash App": {
+  "domain": "cash.app",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "block",
+    "jobs": 178,
+    "india": 0,
+    "confirmed": false,
+    "seenName": "Block"
+   }
+  ],
+  "at": "2026-12-20T19:53:19.346Z"
+ },
+ "Rakuten": {
+  "domain": "rakuten.com",
+  "found": [],
+  "at": "2026-12-20T19:53:19.408Z"
+ },
+ "Mercari": {
+  "domain": "mercari.com",
+  "found": [],
+  "at": "2026-12-20T19:53:19.698Z"
+ },
+ "Mercado Libre": {
+  "domain": "mercadolibre.com",
+  "found": [],
+  "at": "2026-12-20T19:53:20.003Z"
+ },
+ "Paidy": {
+  "domain": "paidy.com",
+  "found": [],
+  "at": "2026-12-20T19:53:20.078Z"
+ },
+ "LINE": {
+  "domain": "linecorp.com",
+  "found": [],
+  "at": "2026-12-20T19:53:20.405Z"
+ },
+ "SmartNews": {
+  "domain": "smartnews.com",
+  "found": [],
+  "at": "2026-12-20T19:53:20.570Z"
+ },
+ "Careem": {
+  "domain": "careem.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "careem",
+    "jobs": 7,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Careem"
+   }
+  ],
+  "at": "2026-12-20T19:53:20.601Z"
+ },
+ "Talabat": {
+  "domain": "talabat.com",
+  "found": [],
+  "at": "2026-12-20T19:53:20.651Z"
+ },
+ "Noon": {
+  "domain": "noon.com",
+  "found": [],
+  "at": "2026-12-20T19:53:20.984Z"
+ },
+ "Spotify": {
+  "domain": "spotify.com",
+  "found": [],
+  "at": "2026-12-20T19:53:21.237Z"
+ },
+ "Zalando": {
+  "domain": "zalando.com",
+  "found": [],
+  "at": "2026-12-20T19:53:21.427Z"
+ },
+ "King": {
+  "domain": "king.com",
+  "found": [],
+  "at": "2026-12-20T19:53:21.561Z"
+ },
+ "Unity": {
+  "domain": "unity.com",
+  "found": [],
+  "at": "2026-12-20T19:53:21.808Z"
+ },
+ "Roblox": {
+  "domain": "roblox.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "roblox",
+    "jobs": 257,
+    "india": 17,
+    "confirmed": true,
+    "seenName": "Roblox"
+   }
+  ],
+  "at": "2026-12-20T19:53:22.454Z"
+ },
+ "Epic Games": {
+  "domain": "epicgames.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "epicgames",
+    "jobs": 105,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Epic Games"
+   }
+  ],
+  "at": "2026-12-20T19:53:22.462Z"
+ },
+ "Riot Games": {
+  "domain": "riotgames.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "riotgames",
+    "jobs": 191,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Riot Games"
+   }
+  ],
+  "at": "2026-12-20T19:53:23.240Z"
+ },
+ "Ubisoft": {
+  "domain": "ubisoft.com",
+  "found": [],
+  "at": "2026-12-20T19:53:23.290Z"
+ },
+ "Zynga": {
+  "domain": "zynga.com",
+  "found": [],
+  "at": "2026-12-20T19:53:23.827Z"
+ },
+ "MoonFrog": {
+  "domain": "moonfroglabs.com",
+  "found": [],
+  "at": "2026-12-20T19:53:24.474Z"
+ },
+ "Electronic Arts": {
+  "domain": "ea.com",
+  "found": [],
+  "at": "2026-12-20T19:53:24.567Z"
+ },
+ "Junglee Games": {
+  "domain": "jungleegames.com",
+  "found": [],
+  "at": "2026-12-20T19:53:24.959Z"
+ },
+ "Hike": {
+  "domain": "hike.in",
+  "found": [],
+  "at": "2026-12-20T19:53:25.082Z"
+ },
+ "InShorts": {
+  "domain": "inshorts.com",
+  "found": [],
+  "at": "2026-12-20T19:53:25.707Z"
+ },
+ "Josh": {
+  "domain": "myjosh.in",
+  "found": [],
+  "at": "2026-12-20T19:53:26.031Z"
+ },
+ "Pratilipi": {
+  "domain": "pratilipi.com",
+  "found": [],
+  "at": "2026-12-20T19:53:26.317Z"
+ },
+ "Moj": {
+  "domain": "mojapp.in",
+  "found": [],
+  "at": "2026-12-20T19:53:26.636Z"
+ },
+ "Koo": {
+  "domain": "kooapp.com",
+  "found": [],
+  "at": "2026-12-20T19:53:27.068Z"
+ },
+ "Cleartrip": {
+  "domain": "cleartrip.com",
+  "found": [],
+  "at": "2026-12-20T19:53:27.207Z"
+ },
+ "EaseMyTrip": {
+  "domain": "easemytrip.com",
+  "found": [],
+  "at": "2026-12-20T19:53:27.701Z"
+ },
+ "Paper Boat": {
+  "domain": "paperboatapps.com",
+  "found": [],
+  "at": "2026-12-20T19:53:28.029Z"
+ },
+ "Yatra": {
+  "domain": "yatra.com",
+  "found": [],
+  "at": "2026-12-20T19:53:28.081Z"
+ },
+ "RedBus": {
+  "domain": "redbus.in",
+  "found": [],
+  "at": "2026-12-20T19:53:28.331Z"
+ },
+ "Delivery Hero": {
+  "domain": "deliveryhero.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "deliveryhero",
+    "jobs": 801,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Delivery Hero"
+   }
+  ],
+  "at": "2026-12-20T19:53:28.415Z"
+ },
+ "Chalo": {
+  "domain": "chalo.com",
+  "found": [],
+  "at": "2026-12-20T19:53:28.673Z"
+ },
+ "AbhiBus": {
+  "domain": "abhibus.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "abhibus",
+    "jobs": 3,
+    "india": 3,
+    "confirmed": true,
+    "seenName": "AbhiBus"
+   }
+  ],
+  "at": "2026-12-20T19:53:28.752Z"
+ },
+ "Yulu": {
+  "domain": "yulu.bike",
+  "found": [],
+  "at": "2026-12-20T19:53:28.912Z"
+ },
+ "Drivetrain": {
+  "domain": "drivetrain.ai",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "drivetrain",
+    "jobs": 37,
+    "india": 24,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:29.287Z"
+ },
+ "Sprinto": {
+  "domain": "sprinto.com",
+  "found": [],
+  "at": "2026-12-20T19:53:29.383Z"
+ },
+ "Scrut": {
+  "domain": "scrut.io",
+  "found": [],
+  "at": "2026-12-20T19:53:29.562Z"
+ },
+ "Signzy": {
+  "domain": "signzy.com",
+  "found": [],
+  "at": "2026-12-20T19:53:29.894Z"
+ },
+ "IDfy": {
+  "domain": "idfy.com",
+  "found": [],
+  "at": "2026-12-20T19:53:30.011Z"
+ },
+ "HyperVerge": {
+  "domain": "hyperverge.co",
+  "found": [],
+  "at": "2026-12-20T19:53:30.152Z"
+ },
+ "Bounce": {
+  "domain": "bounceshare.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "bounce",
+    "jobs": 10,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:30.411Z"
+ },
+ "Bureau": {
+  "domain": "bureau.id",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "bureau",
+    "jobs": 19,
+    "india": 18,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:30.798Z"
+ },
+ "Fyle": {
+  "domain": "fylehq.com",
+  "found": [],
+  "at": "2026-12-20T19:53:31.082Z"
+ },
+ "Vymo": {
+  "domain": "getvymo.com",
+  "found": [],
+  "at": "2026-12-20T19:53:31.440Z"
+ },
+ "Mindtickle India": {
+  "domain": "mindtickle.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "mindtickle",
+    "jobs": 18,
+    "india": 17,
+    "confirmed": false
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "mindtickle",
+    "jobs": 11,
+    "india": 9,
+    "confirmed": true,
+    "seenName": "MindTickle"
+   }
+  ],
+  "at": "2026-12-20T19:53:32.014Z"
+ },
+ "Log9": {
+  "domain": "log9materials.com",
+  "found": [],
+  "at": "2026-12-20T19:53:32.191Z"
+ },
+ "Agnikul": {
+  "domain": "agnikul.in",
+  "found": [],
+  "at": "2026-12-20T19:53:32.332Z"
+ },
+ "Exponent Energy": {
+  "domain": "exponent.energy",
+  "found": [],
+  "at": "2026-12-20T19:53:32.497Z"
+ },
+ "Skyroot": {
+  "domain": "skyroot.in",
+  "found": [],
+  "at": "2026-12-20T19:53:32.643Z"
+ },
+ "Pixxel": {
+  "domain": "pixxel.space",
+  "found": [],
+  "at": "2026-12-20T19:53:32.801Z"
+ },
+ "Zeptonow": {
+  "domain": "zeptonow.com",
+  "found": [],
+  "at": "2026-12-20T19:53:33.127Z"
+ },
+ "Dhruva Space": {
+  "domain": "dhruvaspace.com",
+  "found": [],
+  "at": "2026-12-20T19:53:33.405Z"
+ },
+ "Plum": {
+  "domain": "plumhq.com",
+  "found": [],
+  "at": "2026-12-20T19:53:33.826Z"
+ },
+ "Onsurity": {
+  "domain": "onsurity.com",
+  "found": [],
+  "at": "2026-12-20T19:53:34.004Z"
+ },
+ "Juspay Tech": {
+  "domain": "juspay.in",
+  "found": [],
+  "at": "2026-12-20T19:53:34.354Z"
+ },
+ "Even Healthcare": {
+  "domain": "even.in",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "even",
+    "jobs": 6,
+    "india": 0,
+    "confirmed": false
+   }
+  ],
+  "at": "2026-12-20T19:53:34.706Z"
+ },
+ "Loop Health": {
+  "domain": "loophealth.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "loophealth",
+    "jobs": 1,
+    "india": 1,
+    "confirmed": true,
+    "seenName": "Loop Health"
+   }
+  ],
+  "at": "2026-12-20T19:53:35.515Z"
+ },
+ "HDFC Bank": {
+  "domain": "hdfcbank.com",
+  "found": [],
+  "at": "2026-12-20T19:53:36.146Z"
+ },
+ "Kotak Mahindra Bank": {
+  "domain": "kotak.com",
+  "found": [],
+  "at": "2026-12-20T19:53:36.247Z"
+ },
+ "Yes Bank": {
+  "domain": "yesbank.in",
+  "found": [],
+  "at": "2026-12-20T19:53:37.527Z"
+ },
+ "IDFC First Bank": {
+  "domain": "idfcfirstbank.com",
+  "found": [],
+  "at": "2026-12-20T19:53:37.780Z"
+ },
+ "Axis Bank": {
+  "domain": "axisbank.com",
+  "found": [],
+  "at": "2026-12-20T19:53:37.808Z"
+ },
+ "Airtel": {
+  "domain": "airtel.in",
+  "found": [],
+  "at": "2026-12-20T19:53:38.728Z"
+ },
+ "Bajaj Finserv": {
+  "domain": "bajajfinserv.in",
+  "found": [],
+  "at": "2026-12-20T19:53:39.046Z"
+ },
+ "Jio": {
+  "domain": "jio.com",
+  "found": [],
+  "at": "2026-12-20T19:53:39.080Z"
+ },
+ "Reliance": {
+  "domain": "ril.com",
+  "found": [],
+  "at": "2026-12-20T19:53:39.917Z"
+ },
+ "ICICI Bank": {
+  "domain": "icicibank.com",
+  "found": [],
+  "at": "2026-12-20T19:53:40.038Z"
+ },
+ "Tata Neu": {
+  "domain": "tataneu.com",
+  "found": [],
+  "at": "2026-12-20T19:53:40.138Z"
+ },
+ "Mahindra": {
+  "domain": "mahindra.com",
+  "found": [],
+  "at": "2026-12-20T19:53:40.620Z"
+ },
+ "Tata Consumer": {
+  "domain": "tataconsumer.com",
+  "found": [],
+  "at": "2026-12-20T19:53:41.123Z"
+ },
+ "Maruti Suzuki": {
+  "domain": "marutisuzuki.com",
+  "found": [],
+  "at": "2026-12-20T19:53:41.676Z"
+ },
+ "Tata Digital": {
+  "domain": "tatadigital.com",
+  "found": [],
+  "at": "2026-12-20T19:53:41.734Z"
+ },
+ "Hero MotoCorp": {
+  "domain": "heromotocorp.com",
+  "found": [],
+  "at": "2026-12-20T19:53:41.961Z"
+ },
+ "TVS Motor": {
+  "domain": "tvsmotor.com",
+  "found": [],
+  "at": "2026-12-20T19:53:42.249Z"
+ },
+ "Asian Paints": {
+  "domain": "asianpaints.com",
+  "found": [],
+  "at": "2026-12-20T19:53:43.020Z"
+ },
+ "ITC": {
+  "domain": "itcportal.com",
+  "found": [],
+  "at": "2026-12-20T19:53:43.343Z"
+ },
+ "Nestle": {
+  "domain": "nestle.com",
+  "found": [],
+  "at": "2026-12-20T19:53:43.638Z"
+ },
+ "Hindustan Unilever": {
+  "domain": "hul.co.in",
+  "found": [],
+  "at": "2026-12-20T19:53:44.066Z"
+ },
+ "P&G": {
+  "domain": "pg.com",
+  "found": [],
+  "at": "2026-12-20T19:53:44.351Z"
+ },
+ "Uber Freight": {
+  "domain": "uberfreight.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "uberfreight",
+    "jobs": 92,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Uber Freight"
+   }
+  ],
+  "at": "2026-12-20T19:53:45.034Z"
+ },
+ "Ashok Leyland": {
+  "domain": "ashokleyland.com",
+  "found": [],
+  "at": "2026-12-20T19:53:45.450Z"
+ },
+ "Myntra Tech": {
+  "domain": "myntra.com",
+  "found": [],
+  "at": "2026-12-20T19:53:45.633Z"
+ },
+ "Rubrik India": {
+  "domain": "rubrik.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "rubrik",
+    "jobs": 241,
+    "india": 40,
+    "confirmed": true,
+    "seenName": "Rubrik Job Board"
+   }
+  ],
+  "at": "2026-12-20T19:53:45.899Z"
+ },
+ "Commvault": {
+  "domain": "commvault.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "commvault",
+    "jobs": 55,
+    "india": 10,
+    "confirmed": true,
+    "seenName": "Commvault"
+   }
+  ],
+  "at": "2026-12-20T19:53:46.032Z"
+ },
+ "Veritas": {
+  "domain": "veritas.com",
+  "found": [],
+  "at": "2026-12-20T19:53:46.240Z"
+ },
+ "Informatica": {
+  "domain": "informatica.com",
+  "found": [],
+  "at": "2026-12-20T19:53:46.502Z"
+ },
+ "Tibco": {
+  "domain": "tibco.com",
+  "found": [],
+  "at": "2026-12-20T19:53:46.613Z"
+ },
+ "Teradata": {
+  "domain": "teradata.com",
+  "found": [],
+  "at": "2026-12-20T19:53:46.825Z"
+ },
+ "Salesforce India": {
+  "domain": "salesforce.com",
+  "found": [],
+  "at": "2026-12-20T19:53:46.943Z"
+ },
+ "Cloudera": {
+  "domain": "cloudera.com",
+  "found": [],
+  "at": "2026-12-20T19:53:47.079Z"
+ },
+ "Qualys": {
+  "domain": "qualys.com",
+  "found": [],
+  "at": "2026-12-20T19:53:47.225Z"
+ },
+ "Tenable": {
+  "domain": "tenable.com",
+  "found": [],
+  "at": "2026-12-20T19:53:47.401Z"
+ },
+ "Rapid7": {
+  "domain": "rapid7.com",
+  "found": [],
+  "at": "2026-12-20T19:53:47.574Z"
+ },
+ "SentinelOne": {
+  "domain": "sentinelone.com",
+  "found": [],
+  "at": "2026-12-20T19:53:47.679Z"
+ },
+ "Netskope": {
+  "domain": "netskope.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "netskope",
+    "jobs": 132,
+    "india": 15,
+    "confirmed": true,
+    "seenName": "Netskope"
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "netskope",
+    "jobs": 8,
+    "india": 2,
+    "confirmed": true,
+    "seenName": "Netskope"
+   }
+  ],
+  "at": "2026-12-20T19:53:47.844Z"
+ },
+ "Illumio": {
+  "domain": "illumio.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "illumio",
+    "jobs": 95,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:48.051Z"
+ },
+ "Wiz": {
+  "domain": "wiz.io",
+  "found": [],
+  "at": "2026-12-20T19:53:48.274Z"
+ },
+ "Snyk": {
+  "domain": "snyk.io",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "snyk",
+    "jobs": 37,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:48.344Z"
+ },
+ "1Password": {
+  "domain": "1password.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "1password",
+    "jobs": 62,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:48.458Z"
+ },
+ "Auth0": {
+  "domain": "auth0.com",
+  "found": [],
+  "at": "2026-12-20T19:53:48.645Z"
+ },
+ "Sumsub": {
+  "domain": "sumsub.com",
+  "found": [],
+  "at": "2026-12-20T19:53:48.912Z"
+ },
+ "Chainalysis": {
+  "domain": "chainalysis.com",
+  "found": [],
+  "at": "2026-12-20T19:53:48.933Z"
+ },
+ "CoinDCX": {
+  "domain": "coindcx.com",
+  "found": [],
+  "at": "2026-12-20T19:53:49.303Z"
+ },
+ "Polygon": {
+  "domain": "polygon.technology",
+  "found": [],
+  "at": "2026-12-20T19:53:49.445Z"
+ },
+ "CoinSwitch": {
+  "domain": "coinswitch.co",
+  "found": [],
+  "at": "2026-12-20T19:53:49.569Z"
+ },
+ "WazirX": {
+  "domain": "wazirx.com",
+  "found": [],
+  "at": "2026-12-20T19:53:49.804Z"
+ },
+ "Biconomy": {
+  "domain": "biconomy.io",
+  "found": [],
+  "at": "2026-12-20T19:53:50.025Z"
+ },
+ "Alchemy": {
+  "domain": "alchemy.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "alchemy",
+    "jobs": 14,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:50.198Z"
+ },
+ "Consensys": {
+  "domain": "consensys.io",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "consensys",
+    "jobs": 9,
+    "india": 0,
+    "confirmed": false,
+    "seenName": "MetaMask"
+   },
+   {
+    "system": "ashby",
+    "slug": "consensys",
+    "jobs": 3,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:50.379Z"
+ },
+ "Ripple": {
+  "domain": "ripple.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "ripple",
+    "jobs": 99,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Ripple "
+   }
+  ],
+  "at": "2026-12-20T19:53:50.617Z"
+ },
+ "Kraken": {
+  "domain": "kraken.com",
+  "found": [],
+  "at": "2026-12-20T19:53:50.827Z"
+ },
+ "Mudrex": {
+  "domain": "mudrex.com",
+  "found": [],
+  "at": "2026-12-20T19:53:50.989Z"
+ },
+ "Binance": {
+  "domain": "binance.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "binance",
+    "jobs": 231,
+    "india": 2,
+    "confirmed": true,
+    "seenName": "Binance"
+   },
+   {
+    "system": "lever",
+    "slug": "binance",
+    "jobs": 4,
+    "india": 0,
+    "confirmed": true
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "binance",
+    "jobs": 4,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Binance"
+   }
+  ],
+  "at": "2026-12-20T19:53:51.030Z"
+ },
+ "OKX": {
+  "domain": "okx.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "okx",
+    "jobs": 412,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "OKX"
+   }
+  ],
+  "at": "2026-12-20T19:53:51.239Z"
+ },
+ "Bybit": {
+  "domain": "bybit.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "bybit",
+    "jobs": 170,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Bybit"
+   }
+  ],
+  "at": "2026-12-20T19:53:51.427Z"
+ },
+ "Gemini": {
+  "domain": "gemini.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "gemini",
+    "jobs": 5,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Gemini"
+   }
+  ],
+  "at": "2026-12-20T19:53:51.567Z"
+ },
+ "Circle": {
+  "domain": "circle.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "circle",
+    "jobs": 4,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:51.655Z"
+ },
+ "Fireblocks": {
+  "domain": "fireblocks.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "fireblocks",
+    "jobs": 37,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Fireblocks"
+   }
+  ],
+  "at": "2026-12-20T19:53:52.127Z"
+ },
+ "Nansen": {
+  "domain": "nansen.ai",
+  "found": [],
+  "at": "2026-12-20T19:53:52.250Z"
+ },
+ "Paxos": {
+  "domain": "paxos.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "paxos",
+    "jobs": 26,
+    "india": 1,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:52.597Z"
+ },
+ "Dune": {
+  "domain": "dune.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "dune",
+    "jobs": 1,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:52.760Z"
+ },
+ "TrueLayer": {
+  "domain": "truelayer.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "truelayer",
+    "jobs": 4,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:52.852Z"
+ },
+ "Anchorage": {
+  "domain": "anchorage.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "anchorage",
+    "jobs": 10,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:52.927Z"
+ },
+ "GoCardless": {
+  "domain": "gocardless.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "gocardless",
+    "jobs": 27,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "GoCardless"
+   }
+  ],
+  "at": "2026-12-20T19:53:53.179Z"
+ },
+ "Paddle": {
+  "domain": "paddle.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "paddle",
+    "jobs": 8,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:53.463Z"
+ },
+ "Zuora": {
+  "domain": "zuora.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "zuora",
+    "jobs": 44,
+    "india": 8,
+    "confirmed": true,
+    "seenName": "Zuora"
+   }
+  ],
+  "at": "2026-12-20T19:53:53.751Z"
+ },
+ "Mollie": {
+  "domain": "mollie.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "mollie",
+    "jobs": 41,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:53.998Z"
+ },
+ "Recurly": {
+  "domain": "recurly.com",
+  "found": [],
+  "at": "2026-12-20T19:53:54.060Z"
+ },
+ "Ideas2IT": {
+  "domain": "ideas2it.com",
+  "found": [],
+  "at": "2026-12-20T19:53:54.677Z"
+ },
+ "Chargebee US": {
+  "domain": "chargebee.com",
+  "found": [],
+  "at": "2026-12-20T19:53:54.776Z"
+ },
+ "Kaleyra": {
+  "domain": "kaleyra.com",
+  "found": [],
+  "at": "2026-12-20T19:53:55.267Z"
+ },
+ "Infibeam": {
+  "domain": "infibeam.com",
+  "found": [],
+  "at": "2026-12-20T19:53:55.368Z"
+ },
+ "Freshworks Chennai": {
+  "domain": "freshworks.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "freshworks",
+    "jobs": 116,
+    "india": 21,
+    "confirmed": true,
+    "seenName": "Freshworks"
+   }
+  ],
+  "at": "2026-12-20T19:53:55.624Z"
+ },
+ "Nucleus Software": {
+  "domain": "nucleussoftware.com",
+  "found": [],
+  "at": "2026-12-20T19:53:56.596Z"
+ },
+ "Zoho Chennai": {
+  "domain": "zoho.com",
+  "found": [],
+  "at": "2026-12-20T19:53:56.687Z"
+ },
+ "Newgen Software": {
+  "domain": "newgensoft.com",
+  "found": [],
+  "at": "2026-12-20T19:53:57.314Z"
+ },
+ "Intellect Design": {
+  "domain": "intellectdesign.com",
+  "found": [],
+  "at": "2026-12-20T19:53:57.449Z"
+ },
+ "Tally Solutions": {
+  "domain": "tallysolutions.com",
+  "found": [],
+  "at": "2026-12-20T19:53:58.301Z"
+ },
+ "Ramco Systems": {
+  "domain": "ramco.com",
+  "found": [],
+  "at": "2026-12-20T19:53:58.442Z"
+ },
+ "Saankhya Labs": {
+  "domain": "saankhyalabs.com",
+  "found": [],
+  "at": "2026-12-20T19:53:58.892Z"
+ },
+ "MapmyIndia": {
+  "domain": "mapmyindia.com",
+  "found": [],
+  "at": "2026-12-20T19:53:59.042Z"
+ },
+ "Tejas Networks": {
+  "domain": "tejasnetworks.com",
+  "found": [],
+  "at": "2026-12-20T19:53:59.285Z"
+ },
+ "Lalamove": {
+  "domain": "lalamove.com",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "lalamove",
+    "jobs": 136,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:59.775Z"
+ },
+ "Porter": {
+  "domain": "porter.in",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "porter",
+    "jobs": 10,
+    "india": 0,
+    "confirmed": true,
+    "seenName": "Porter Works"
+   },
+   {
+    "system": "lever",
+    "slug": "porter",
+    "jobs": 2,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:53:59.894Z"
+ },
+ "Sterlite Technologies": {
+  "domain": "stl.tech",
+  "found": [],
+  "at": "2026-12-20T19:54:00.109Z"
+ },
+ "Ninja Van": {
+  "domain": "ninjavan.co",
+  "found": [
+   {
+    "system": "lever",
+    "slug": "ninjavan",
+    "jobs": 121,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:54:00.197Z"
+ },
+ "BlackBuck": {
+  "domain": "blackbuck.com",
+  "found": [],
+  "at": "2026-12-20T19:54:00.362Z"
+ },
+ "Vahan": {
+  "domain": "vahan.co",
+  "found": [],
+  "at": "2026-12-20T19:54:00.510Z"
+ },
+ "OfBusiness": {
+  "domain": "ofbusiness.com",
+  "found": [],
+  "at": "2026-12-20T19:54:00.788Z"
+ },
+ "Moglix": {
+  "domain": "moglix.com",
+  "found": [],
+  "at": "2026-12-20T19:54:00.957Z"
+ },
+ "Zetwerk": {
+  "domain": "zetwerk.com",
+  "found": [],
+  "at": "2026-12-20T19:54:00.980Z"
+ },
+ "Jumbotail": {
+  "domain": "jumbotail.com",
+  "found": [],
+  "at": "2026-12-20T19:54:01.382Z"
+ },
+ "Captain Fresh": {
+  "domain": "captainfresh.in",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "captainfresh",
+    "jobs": 4,
+    "india": 4,
+    "confirmed": true,
+    "seenName": "Captain Fresh"
+   }
+  ],
+  "at": "2026-12-20T19:54:01.908Z"
+ },
+ "Arzooo": {
+  "domain": "arzooo.com",
+  "found": [],
+  "at": "2026-12-20T19:54:02.072Z"
+ },
+ "Infra.Market": {
+  "domain": "infra.market",
+  "found": [],
+  "at": "2026-12-20T19:54:02.119Z"
+ },
+ "ElasticRun": {
+  "domain": "elastic.run",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "elastic",
+    "jobs": 323,
+    "india": 10,
+    "confirmed": true,
+    "seenName": "Elastic"
+   }
+  ],
+  "at": "2026-12-20T19:54:02.132Z"
+ },
+ "Vegrow": {
+  "domain": "vegrow.in",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "vegrow",
+    "jobs": 7,
+    "india": 7,
+    "confirmed": true,
+    "seenName": "Vegrow"
+   }
+  ],
+  "at": "2026-12-20T19:54:02.730Z"
+ },
+ "Kuvera": {
+  "domain": "kuvera.in",
+  "found": [],
+  "at": "2026-12-20T19:54:03.320Z"
+ },
+ "Jar": {
+  "domain": "myjar.app",
+  "found": [],
+  "at": "2026-12-20T19:54:03.892Z"
+ },
+ "Scripbox": {
+  "domain": "scripbox.com",
+  "found": [],
+  "at": "2026-12-20T19:54:03.946Z"
+ },
+ "Sensibull": {
+  "domain": "sensibull.com",
+  "found": [],
+  "at": "2026-12-20T19:54:04.549Z"
+ },
+ "ET Money": {
+  "domain": "etmoney.com",
+  "found": [],
+  "at": "2026-12-20T19:54:05.007Z"
+ },
+ "Streak": {
+  "domain": "streak.tech",
+  "found": [],
+  "at": "2026-12-20T19:54:05.161Z"
+ },
+ "Tickertape": {
+  "domain": "tickertape.in",
+  "found": [],
+  "at": "2026-12-20T19:54:05.599Z"
+ },
+ "Bizongo": {
+  "domain": "bizongo.com",
+  "found": [],
+  "at": "2026-12-20T19:54:06.039Z"
+ },
+ "Kite": {
+  "domain": "zerodha.com",
+  "found": [
+   {
+    "system": "ashby",
+    "slug": "kite",
+    "jobs": 6,
+    "india": 0,
+    "confirmed": true
+   }
+  ],
+  "at": "2026-12-20T19:54:06.133Z"
+ },
+ "Stable Money": {
+  "domain": "stablemoney.in",
+  "found": [],
+  "at": "2026-12-20T19:54:06.353Z"
+ },
+ "Angel One": {
+  "domain": "angelone.in",
+  "found": [],
+  "at": "2026-12-20T19:54:07.125Z"
+ },
+ "Motilal Oswal": {
+  "domain": "motilaloswal.com",
+  "found": [],
+  "at": "2026-12-20T19:54:07.190Z"
+ },
+ "ICICI Securities": {
+  "domain": "icicisecurities.com",
+  "found": [],
+  "at": "2026-12-20T19:54:07.374Z"
+ },
+ "NSE": {
+  "domain": "nseindia.com",
+  "found": [],
+  "at": "2026-12-20T19:54:08.150Z"
+ },
+ "CDSL": {
+  "domain": "cdslindia.com",
+  "found": [],
+  "at": "2026-12-20T19:54:08.499Z"
+ },
+ "BSE": {
+  "domain": "bseindia.com",
+  "found": [],
+  "at": "2026-12-20T19:54:08.597Z"
+ },
+ "NPCI": {
+  "domain": "npci.org.in",
+  "found": [],
+  "at": "2026-12-20T19:54:08.753Z"
+ },
+ "5paisa": {
+  "domain": "5paisa.com",
+  "found": [],
+  "at": "2026-12-20T19:54:16.934Z"
+ }
+}

@@ -1276,3 +1276,80 @@ and anything found later can be fixed in one place.
    the five picks; left out for now. Bring them back?
 7. **Who reviews flagged listings** (the staff review queue): the owner, or
    staff with a new `jobs` role?
+
+---
+
+## 19. Progress and next steps (updated 2026-12-20)
+
+Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
+
+### Done (server)
+
+- **Readers** (`src/jobs/sources/`): Greenhouse, Lever, Ashby, SmartRecruiters,
+  Workable, Recruitee, Personio, Workday (list + detail), amazon.jobs, and the
+  boards Remote OK, Jobicy, Himalayas (Arbeitnow and Adzuna off until their
+  terms are agreed).
+- **Safe network layer** (`src/jobs/net.js`): SSRF guard (blocked addresses,
+  pinned DNS, checked redirects), size and time caps, ETag requests.
+- **Cleaning and reading** (`text.js`, `normalize.js`, `skills.js` with
+  `content/jobs/skills.json`, `cse.js`): sanitised JD split into standard
+  sections with no word lost; places, work mode, type, level, experience, pay
+  (only stated pay, rupees per year for the CTC filter); CSE filter with a
+  review queue for unsure titles.
+- **Trust, duplicates, storing** (`trust.js`, `dedupe.js`, `pipeline.js`):
+  trust score with reasons, joining by external id → requisition id → title +
+  place + MinHash ≥ 0.85, versions on change, closing only after two
+  successful fetches miss an opening.
+- **Fetcher** (`run.js`): source registry, company sync from
+  `content/jobs/companies.json`, hourly spread, backoff, board listings from
+  unknown companies wait in `jobs_pending_companies`. Started from
+  `src/server.js` outside tests (`DISABLE_JOBS=1` turns it off).
+- **Tables** (`schema.js`), with `jobs_fetch_cache` in the cache store and
+  `jobs_runs` in the logs store (`src/db-stores.js`, `docs/ops/DATA_SPLIT.md`);
+  `jobs_tracker` for the tracker.
+- **Company list**: `scripts/jobs/probe-ats.mjs` checked 583 candidates live;
+  `scripts/jobs/build-companies.mjs` + `content/jobs/companies-overrides.json`
+  (hand drops, adds, merges) → 157 companies, 164 feeds. A test fill gave
+  about 5,000+ CSE openings (Amazon alone 551 in India).
+- **API** (`src/routes/jobs.js`, registered in `src/server.js`): feed with every
+  filter and disjunctive counts (`src/jobs/feed.js`, in-memory index), opening,
+  companies, company page with timeline, stats, logo proxy (`src/jobs/logo.js`),
+  tracker, reports, Admin endpoints; permission `jobs.manage`.
+- **Shell**: Jobs is a ninth area (`nav.ts`, `g j`, group You), teal area colour
+  (`areas.ts`, `ink-premium.css`, contrast-tested), briefcase line icon;
+  `tests/shell-nav.test.js` and `tests/ink-premium.test.js` updated and passing.
+- **Client**: `client/src/pages/jobs/jobsData.ts` (types, filters ⇄ address,
+  helpers). The pages themselves are not written yet.
+
+### Left for Phase 1
+
+1. Pages (most important, premium UI): `/jobs` feed (filter rail with counts,
+   list, live preview, keyboard j/k/o/s, phone bottom sheet), `/jobs/<id>-<slug>`
+   opening (facts grid with quotes, structured JD, "View as posted", trust
+   line, sources and credits, versions, similar), `/jobs/companies`, company
+   page with hiring timeline, `/jobs/tracker`; routes in `App.tsx` and
+   `routes.ts` inside `AppOrGuest`; breadcrumbs are already in `nav.ts`.
+2. Admin → Jobs section (sources on/off, company health and Run now, review
+   queue, pending board companies, reports); add `jobs` to `ADMIN_TITLES`.
+3. PSU and government notice watcher (§6) with the staff queue and `/jobs/psu`.
+4. Explore entry (`pages/explore/features.ts`) and the research note
+   `docs/redesign/polish/research/jobs.md`.
+5. Tests: offline fixtures in `tests/fixtures/jobs/` (Greenhouse, Ashby,
+   SmartRecruiters, Workday samples), tests for net (SSRF), text (no word
+   lost, sanitiser), normalize, cse, skills, dedupe, pipeline (close after two
+   misses), feed filters, routes (permissions, tracker); then `npm test`,
+   client `tsc -b`, `oxlint`, `vite build`, site crawl, screenshots light/dark/360 px.
+6. More companies toward 500+: more candidates and slugs, more Workday
+   tenants, Indian companies with their own portals (TCS, Infosys, Wipro,
+   Flipkart, PhonePe, Razorpay…) need careers-site readers.
+
+### Blockers and notes
+
+- **Network in the build container**: most `*.myworkdayjobs.com` hosts are
+  refused by the session allowlist and the allowed ones answer 429 there, so
+  Workday tenants for NVIDIA, Intel, Mastercard, PayPal and Walmart are listed
+  with `verify: true` and go live only after their first successful fetch on
+  the real server. Salesforce and Adobe were checked.
+- In the container, Node needs `NODE_USE_ENV_PROXY=1` and the jobs network
+  layer `JOBS_VIA_PROXY=1` (dev only).
+- `client/package-lock.json` has an unrelated local change: never commit it.

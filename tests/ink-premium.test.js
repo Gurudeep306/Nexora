@@ -27,6 +27,8 @@ test('every page gets the area colour of the part of the site it is in', async (
     '/social': 'community',
     '/live': 'live',
     '/achievements': 'progress',
+    '/jobs': 'career',
+    '/jobs/companies/stripe': 'career',
     '/engineering': 'engineering',
     '/engineering/02-01-refresh-warning': 'engineering',
     '/lab/checkout/cart': 'engineering',

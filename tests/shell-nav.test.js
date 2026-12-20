@@ -26,7 +26,7 @@ function routes() {
   return out;
 }
 
-test('the eight areas, in order, with the plan’s addresses and keys', async () => {
+test('the nine areas, in order, with the plan’s addresses and keys', async () => {
   const { AREAS } = await nav();
   assert.deepEqual(
     AREAS.map((a) => [a.id, a.to, a.go, a.group]),
@@ -37,6 +37,7 @@ test('the eight areas, in order, with the plan’s addresses and keys', async ()
       ['practice', '/problems', 'p', 'Learn'],
       ['community', '/social', 'm', 'People'],
       ['live', '/live', 'l', 'People'],
+      ['career', '/jobs', 'j', 'You'],
       ['progress', '/analytics', 'y', 'You'],
       ['saved', '/saved', 'b', 'You'],
     ],

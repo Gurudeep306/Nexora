@@ -10,7 +10,7 @@
 */
 import { areaOf } from '../shell/nav.ts'
 
-export type AreaHue = 'home' | 'learn' | 'gate' | 'practice' | 'community' | 'live' | 'progress' | 'saved' | 'engineering' | 'staff'
+export type AreaHue = 'home' | 'learn' | 'gate' | 'practice' | 'community' | 'live' | 'career' | 'progress' | 'saved' | 'engineering' | 'staff'
 
 /** The Radix Colors scale each area uses (values in styles/ink-premium.css). */
 export const AREA_SCALE: Record<AreaHue, string> = {
@@ -20,6 +20,7 @@ export const AREA_SCALE: Record<AreaHue, string> = {
   practice: 'jade',
   community: 'violet',
   live: 'ruby',
+  career: 'teal',
   progress: 'orange',
   saved: 'pink',
   engineering: 'cyan',
@@ -43,6 +44,8 @@ export function areaHue(pathname: string): AreaHue {
       return 'community'
     case 'live':
       return 'live'
+    case 'career':
+      return 'career'
     case 'progress':
       return 'progress'
     case 'saved':

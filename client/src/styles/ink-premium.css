@@ -17,7 +17,7 @@
   Every selector starts with :root[data-ui='ink'].
 */
 
-/* 1. The scales (Radix Colors dark and light, steps 3 / 9 / 11). In light, six step-11 values are a few
+/* 1. The scales (Radix Colors dark and light, steps 3 / 9 / 11). In light, seven step-11 values are a few
    percent darker than Radix so text reads at 4.5:1 on our grey card too (tests/ink-premium.test.js). */
 :root[data-ui='ink'][data-mode='dark'] {
   --hue-indigo-3: #182449; --hue-indigo-9: #3E63DD; --hue-indigo-11: #9EB1FF;
@@ -28,6 +28,7 @@
   --hue-ruby-3: #3A141E; --hue-ruby-9: #E54666; --hue-ruby-11: #FF949D;
   --hue-orange-3: #331E0B; --hue-orange-9: #F76B15; --hue-orange-11: #FF801F;
   --hue-cyan-3: #082C36; --hue-cyan-9: #00A2C7; --hue-cyan-11: #4CCCE6;
+  --hue-teal-3: #0D2D2A; --hue-teal-9: #12A594; --hue-teal-11: #0BD8B6;
   --hue-pink-3: #37172F; --hue-pink-9: #D6409F; --hue-pink-11: #FF8DCC;
 }
 :root[data-ui='ink'][data-mode='light'] {
@@ -39,6 +40,7 @@
   --hue-ruby-3: #FEEAED; --hue-ruby-9: #E54666; --hue-ruby-11: #CA244D;
   --hue-orange-3: #FFEFD6; --hue-orange-9: #F76B15; --hue-orange-11: #BA4700;
   --hue-cyan-3: #DEF7F9; --hue-cyan-9: #00A2C7; --hue-cyan-11: #0F768F;
+  --hue-teal-3: #E0F8F3; --hue-teal-9: #12A594; --hue-teal-11: #007A69;
   --hue-pink-3: #FCE5F3; --hue-pink-9: #D6409F; --hue-pink-11: #BC2886;
 }
 
@@ -53,6 +55,7 @@
 :root[data-ui='ink'] [data-area='live'] { --area-tint: var(--hue-ruby-3); --area-solid: var(--hue-ruby-9); --area-text: var(--hue-ruby-11); }
 :root[data-ui='ink'] [data-area='progress'] { --area-tint: var(--hue-orange-3); --area-solid: var(--hue-orange-9); --area-text: var(--hue-orange-11); }
 :root[data-ui='ink'] [data-area='saved'] { --area-tint: var(--hue-pink-3); --area-solid: var(--hue-pink-9); --area-text: var(--hue-pink-11); }
+:root[data-ui='ink'] [data-area='career'] { --area-tint: var(--hue-teal-3); --area-solid: var(--hue-teal-9); --area-text: var(--hue-teal-11); }
 :root[data-ui='ink'] [data-area='engineering'] { --area-tint: var(--hue-cyan-3); --area-solid: var(--hue-cyan-9); --area-text: var(--hue-cyan-11); }
 
 /* 2. Depth. */

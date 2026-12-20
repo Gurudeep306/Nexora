@@ -6438,6 +6438,8 @@ app.use(createGateNotesRouter());
 // Nexora Engineering: labs judged on the server and Go deeper answers
 // (docs/engineering/CONTRACTS.md C7; P08 adds the rest of the API).
 app.use(require("./routes/engineering").createEngineeringRouter());
+// Jobs: CSE openings from companies' own job feeds, PSUs and job boards (docs/jobs/README.md)
+app.use(require("./routes/jobs").createJobsRouter());
 // Handwritten solutions: tablet pad, phone photos, uploads
 app.use(require("./routes/hand").createHandRouter());
 // Live: study rooms and calls (video, voice, screens, tablets). The socket side
@@ -7125,6 +7127,11 @@ io.on("connection", (socket) => {
     const sourcesTick = () => require("./sources").autoSyncDue().catch((e) => console.warn("[sources] auto sync:", e.message));
     setTimeout(sourcesTick, 5 * 60_000).unref?.();
     setInterval(sourcesTick, 60 * 60_000).unref?.();
+  }
+
+  // Jobs: every company's job feed about once an hour, spread over the hour (src/jobs/run.js).
+  if (process.env.NODE_ENV !== "test" && process.env.DISABLE_SCRAPER !== "1" && process.env.DISABLE_JOBS !== "1") {
+    require("./jobs/run").startJobsFetcher();
   }
 })();
 

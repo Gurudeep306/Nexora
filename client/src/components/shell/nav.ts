@@ -11,7 +11,7 @@
 */
 import type { LineIconName } from '@/icons/line/data'
 
-export type AreaId = 'home' | 'courses' | 'gate' | 'practice' | 'community' | 'live' | 'progress' | 'saved'
+export type AreaId = 'home' | 'courses' | 'gate' | 'practice' | 'community' | 'live' | 'career' | 'progress' | 'saved'
 export type NavGroup = 'none' | 'Learn' | 'People' | 'You'
 
 /** Who is looking: lets "/profile/<me>" light Progress and "/profile/<someone>" Community. */
@@ -45,7 +45,7 @@ const otherProfile = (path: string, viewer?: NavViewer) => {
   return !viewer?.username || name.toLowerCase() !== viewer.username.toLowerCase()
 }
 
-/** The eight areas, in sidebar order (research/02 §1.2). */
+/** The nine areas, in sidebar order (research/02 §1.2; Jobs joined in docs/jobs/README.md §13). */
 export const AREAS: readonly Area[] = [
   {
     id: 'home',
@@ -108,6 +108,16 @@ export const AREAS: readonly Area[] = [
     // Rooms (/live/<code>) open outside the shell.
     owns: (p) => p === '/live' || p === '/live/',
     say: { en: ['live', 'live rooms', 'study rooms'], hi: ['live kholo'] },
+  },
+  {
+    id: 'career',
+    label: 'Jobs',
+    to: '/jobs',
+    icon: 'jobs',
+    group: 'You',
+    go: 'j',
+    owns: (p) => under(p, '/jobs'),
+    say: { en: ['jobs', 'job openings', 'careers', 'internships', 'psu jobs'], hi: ['naukri dikhao', 'jobs kholo'] },
   },
   {
     id: 'progress',
@@ -299,6 +309,12 @@ const LEVELS: Level[] = [
   [/^\/social\/?$/, (_m, q) => { const t = q.get('tab'); return t ? [{ label: SOCIAL_TABS[t] ?? humanize(t) }] : [] }],
   [/^\/messages\/?$/, () => [{ label: 'Messages' }]],
   [/^\/(?:profile|u)\/([^/]+)/, (m) => [{ label: decodeURIComponent(m[1]) }]],
+  // Jobs
+  [/^\/jobs\/companies\/([^/]+)/, (m) => [{ label: 'Companies', to: '/jobs/companies' }, { label: humanize(m[1]) }]],
+  [/^\/jobs\/companies\/?$/, () => [{ label: 'Companies' }]],
+  [/^\/jobs\/tracker\/?$/, () => [{ label: 'Tracker' }]],
+  [/^\/jobs\/psu\/?$/, () => [{ label: 'PSU and government' }]],
+  [/^\/jobs\/(\d+)(?:-[^/]*)?\/?$/, () => [{ label: 'Opening' }]],
   // Progress
   [/^\/achievements\/?$/, () => [{ label: 'Milestones' }]],
   [/^\/milestones\/?$/, () => [{ label: 'Milestones' }]],
