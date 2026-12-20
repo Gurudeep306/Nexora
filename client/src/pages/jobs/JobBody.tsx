@@ -8,9 +8,9 @@
   exactly as written (a heading of theirs that differs is kept beside ours).
   "As posted" shows the original order. Nothing is reworded or dropped.
 */
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, BadgeCheck, Bookmark, BookmarkCheck, ChevronDown, Flag, History, Share2, ShieldCheck } from '@/components/icon/lucide'
+import { ArrowUpRight, BadgeCheck, Bookmark, BookmarkCheck, Briefcase, Building2, ChevronDown, Flag, GraduationCap, History, IndianRupee, Layers, ListChecks, MapPin, Route, Scale, Send, Share2, ShieldCheck, Sparkles, Target, type LucideIcon } from '@/components/icon/lucide'
 import { sanitizeHtml } from '@/lib/sanitize'
 import { Chip, CompanyLogo, closesWords, fmtDate } from './parts'
 import { WORKPLACE_LABEL, agoWords, closingSoon, companyHref, expText, hostOf, isNew, type JobDetail, type JobSection, type TrackState } from './jobsData'
@@ -204,11 +204,66 @@ export function ApplyPanel({ data, track, onSave, onShare, onReport, saving }: {
 
 /* ── The description ────────────────────────────────────────────────────── */
 
+// A quiet icon per kind of section, so a long description can be scanned.
+const SECTION_ICON: Partial<Record<string, LucideIcon>> = {
+  role: Briefcase,
+  do: ListChecks,
+  need: Target,
+  nice: Sparkles,
+  stack: Layers,
+  eligibility: GraduationCap,
+  pay: IndianRupee,
+  location: MapPin,
+  process: Route,
+  apply: Send,
+  company: Building2,
+  legal: Scale,
+}
+
+/** The section on screen, for the jump bar (one observer, no scroll listener). */
+function useCurrentSection(anchors: string[], on: boolean): string | null {
+  const [current, setCurrent] = useState<string | null>(anchors[0] ?? null)
+  const seen = useRef(new Map<string, boolean>())
+  useEffect(() => {
+    if (!on || typeof IntersectionObserver === 'undefined') return
+    const m = seen.current
+    m.clear()
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) m.set(e.target.id, e.isIntersecting)
+        const first = anchors.find((a) => m.get(a))
+        if (first) setCurrent(first)
+      },
+      { rootMargin: '-120px 0px -55% 0px' },
+    )
+    for (const a of anchors) {
+      const el = document.getElementById(a)
+      if (el) io.observe(el)
+    }
+    return () => io.disconnect()
+  }, [anchors, on])
+  return current
+}
+
 export function Description({ data }: { data: JobDetail }) {
   const o = data.opening
   const [asPosted, setAsPosted] = useState(false)
   const sections = useMemo(() => orderedSections(o.sections), [o.sections])
   const cleanHtml = useMemo(() => sanitizeHtml(o.html || ''), [o.html])
+  const organised = !asPosted && sections.length > 0
+  // The jump bar lists the named sections (the overview needs no link).
+  const jumps = useMemo(() => sections.filter((s) => s.id !== 'intro'), [sections])
+  const anchors = useMemo(() => jumps.map((s) => s.anchor), [jumps])
+  const current = useCurrentSection(anchors, organised && jumps.length >= 3)
+  // Keep the current part visible inside the bar (scrolls the bar only, never the page).
+  const bar = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const nav = bar.current
+    const el = nav?.querySelector<HTMLElement>('[aria-current]')
+    if (!nav || !el) return
+    const left = el.offsetLeft - nav.offsetLeft
+    if (left < nav.scrollLeft || left + el.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: Math.max(0, left - 24) })
+  }, [current])
   return (
     <section className="jo-desc" aria-labelledby="jo-desc-h">
       <div className="jo-desc-top">
@@ -226,20 +281,43 @@ export function Description({ data }: { data: JobDetail }) {
           </div>
         )}
       </div>
-      {asPosted || !sections.length ? (
-        <div className="jo-prose" dangerouslySetInnerHTML={{ __html: cleanHtml }} />
+      {organised && jumps.length >= 3 && (
+        <nav
+          ref={bar}
+          className="jo-jump"
+          aria-label="Parts of the description"
+        >
+          {jumps.map((s) => (
+            <a key={s.anchor} href={`#${s.anchor}`} aria-current={current === s.anchor ? 'location' : undefined}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+      )}
+      {!organised ? (
+        <div className="jo-prose jo-card" dangerouslySetInnerHTML={{ __html: cleanHtml }} />
       ) : (
-        sections.map((s) => (
-          <section key={s.anchor} id={s.anchor} className="jo-sec" data-kind={s.id}>
-            {s.id !== 'intro' && (
-              <h3 className="jo-h3">
-                {s.label}
-                {s.heading && s.id !== 'other' && s.heading.toLowerCase() !== s.label.toLowerCase() && <span className="jo-orig">as “{s.heading}”</span>}
-              </h3>
-            )}
-            <div className="jo-prose" dangerouslySetInnerHTML={{ __html: sanitizeHtml(s.html) }} />
-          </section>
-        ))
+        <div className="jo-secs">
+          {sections.map((s) => {
+            const Ico = SECTION_ICON[s.id]
+            return (
+              <section key={s.anchor} id={s.anchor} className="jo-sec" data-kind={s.id}>
+                {s.id !== 'intro' && (
+                  <h3 className="jo-h3">
+                    <span className="jo-ico" aria-hidden="true">
+                      {Ico ? <Ico /> : <span className="jo-ico-dot" />}
+                    </span>
+                    <span className="jo-h3-text">
+                      {s.label}
+                      {s.heading && s.id !== 'other' && s.heading.toLowerCase() !== s.label.toLowerCase() && <span className="jo-orig">as “{s.heading}”</span>}
+                    </span>
+                  </h3>
+                )}
+                <div className="jo-prose" dangerouslySetInnerHTML={{ __html: sanitizeHtml(s.html) }} />
+              </section>
+            )
+          })}
+        </div>
       )}
       {o.url && (
         <a className="jo-orig-link" href={o.url} target="_blank" rel="noopener noreferrer nofollow">

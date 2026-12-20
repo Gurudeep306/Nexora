@@ -172,6 +172,9 @@ async function updateOpening(row, o, at) {
     `UPDATE jobs_openings SET ${sets.map((c) => `${c} = ?`).join(', ')}, last_seen = ?, last_checked = ?, missing_runs = 0, status = 'open', closed_at = NULL, version = version + 1, updated_at = ? WHERE id = ?`,
     [...sets.map((c) => o[c] ?? null), at, at, at, row.id],
   );
+  // The company changed a posting staff had corrected: its new version shows,
+  // and the correction is marked for staff to look at again (src/jobs/edit.js).
+  await require('./edit').markStale(row.id, at);
   return true;
 }
 

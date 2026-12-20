@@ -16,6 +16,8 @@ import { Button } from '@/components/sc/button'
 import { useCrumbs } from '@/components/shell/crumbsStore'
 import { useViewport } from '@/components/shell/useViewport'
 import { useApi } from '@/hooks/useApi'
+import { useSite } from '@/context/SiteContext'
+import { Pencil } from '@/components/icon/lucide'
 import { ApplyButton, ApplyPanel, Description, Hero, Highlights, TrustLine, Versions } from './JobBody'
 import { JobRow } from './parts'
 import { jobsApi } from './jobsApi'
@@ -61,6 +63,7 @@ export default function JobPage() {
   const id = Number(slug.split('-')[0]) || 0
   const d = useApi(() => jobsApi.opening(id), [id], { cacheKey: `jobs:opening:${id}` })
   const tracker = useTracker()
+  const site = useSite()
   const navigate = useNavigate()
   const vp = useViewport()
   const wide = vp === 'desktop' || vp === 'wide'
@@ -108,6 +111,7 @@ export default function JobPage() {
     )
   }
 
+  const canEdit = site.can('jobs.manage')
   const saved = tracker.states[o.id] ?? null
   const toggleSave = () => {
     if (!tracker.signedIn) return navigate(`/login?next=${encodeURIComponent(jobHref(o.id, o.title))}`)
@@ -126,6 +130,14 @@ export default function JobPage() {
       <div className="jo-grid">
         <div className="jo-main">
           <TrustLine data={d.data} />
+          {canEdit && (
+            <p className="jo-staff">
+              <Link className="jo-staff-link" to={`/admin/jobs?tab=edit&id=${o.id}`}>
+                <Pencil aria-hidden="true" /> Edit this opening
+              </Link>
+              <span>Staff only. The company's version is kept.</span>
+            </p>
+          )}
           <Description data={d.data} />
           {o.appliedCount != null && <p className="jo-note">{o.appliedCount} Nexora students marked this as applied.</p>}
           <Versions data={d.data} />

@@ -12,6 +12,10 @@
      The light-background version is kept (our logo tile is white in both
      modes). Saved to content/jobs/logos/<domain>.svg after the same safety
      check the server uses (no script, handlers, outside links or entities).
+  1b. SVG Logos (https://github.com/gilbarbara/logos, CC0-1.0, at a pinned
+     commit): full-colour logos, each listed with the company's website,
+     matched the same way as svgl, for companies svgl does not have. The
+     square "-icon" version is kept when there is one (it fills the tile).
   2. Simple Icons (CC0-1.0, the simple-icons npm package): one-colour brand
      marks, matched by the company's exact name or domain name, checked by hand
      where Simple Icons' source is not the company's own site
@@ -31,6 +35,8 @@ const { safeSvg } = require(path.join(root, 'src/jobs/logo.js'))
 const SVGL_SHA = '69f2cee92685f6e933ac7b1d9c9ba81c56568ca2'
 const SVGL = `https://raw.githubusercontent.com/pheralb/svgl/${SVGL_SHA}`
 const OUT = path.join(root, 'content/jobs/logos')
+const SVGLOGOS_SHA = '875d71c5a8e4aa90a33f8b3ea15b8945de9cc183'
+const SVGLOGOS = `https://raw.githubusercontent.com/gilbarbara/logos/${SVGLOGOS_SHA}`
 
 /* ── The companies ─────────────────────────────────────────────────────── */
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8')
@@ -88,6 +94,38 @@ async function svgl() {
   return { entries: entries.length, got }
 }
 
+/* ── 1b. SVG Logos, full colour, for companies svgl lacks ──────────────── */
+// Checked by hand: entries whose logo is a product's, not the company's.
+const SVGLOGOS_SKIP = new Set([
+  'elastic.co', // the Elasticsearch product mark, not Elastic's company logo
+])
+async function svgLogos(have) {
+  const list = await (await fetch(`${SVGLOGOS}/logos.json`)).json()
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const pick = new Map()
+  for (const e of list) {
+    const domain = hostRoot(e.url || '')
+    const name = companies.get(domain)
+    if (!name || have[domain] || SVGLOGOS_SKIP.has(domain) || !Array.isArray(e.files) || !e.files.length) continue
+    const exact = norm(e.name) === norm(name) || norm(e.name) === norm(domain.split('.')[0])
+    const close = norm(name).startsWith(norm(e.name)) || norm(e.name).startsWith(norm(name))
+    if (!exact && !close) continue
+    const file = e.files.find((f) => /-icon\.svg$/.test(f)) || e.files[0]
+    const prev = pick.get(domain)
+    if (!prev || (exact && !prev.exact)) pick.set(domain, { title: e.name, file, exact })
+  }
+  const got = {}
+  for (const [domain, e] of pick) {
+    const res = await fetch(`${SVGLOGOS}/logos/${e.file}`)
+    if (!res.ok) continue
+    const buf = Buffer.from(await res.arrayBuffer())
+    if (buf.length > 80 * 1024 || !/^\s*(<\?xml[^>]*>\s*)?<svg\b/i.test(buf.toString('utf8')) || !safeSvg(buf)) continue
+    fs.writeFileSync(path.join(OUT, `${domain}.svg`), buf)
+    got[domain] = { title: e.title, source: 'svg-logos' }
+  }
+  return got
+}
+
 /* ── 2. Simple Icons, one colour ───────────────────────────────────────── */
 function simpleIcons() {
   const si = require('simple-icons')
@@ -110,7 +148,8 @@ function simpleIcons() {
   return out
 }
 
-const { entries, got } = await svgl()
+const { entries, got: fromSvgl } = await svgl()
+const got = { ...fromSvgl, ...(await svgLogos(fromSvgl)) }
 const marks = simpleIcons()
 fs.writeFileSync(
   path.join(root, 'content/jobs/brand-icons.json'),
@@ -118,7 +157,7 @@ fs.writeFileSync(
 )
 fs.writeFileSync(
   path.join(OUT, '_index.json'),
-  `${JSON.stringify({ _about: `Full-colour logos from svgl (MIT, https://github.com/pheralb/svgl at ${SVGL_SHA}), matched by the company's own domain. Built by scripts/jobs/build-logos.mjs. Trademarks of their owners; used only to name the company.`, logos: got }, null, 1)}\n`,
+  `${JSON.stringify({ _about: `Full-colour logos from svgl (MIT, https://github.com/pheralb/svgl at ${SVGL_SHA}) and SVG Logos (CC0-1.0, https://github.com/gilbarbara/logos at ${SVGLOGOS_SHA}), matched by the company's own domain. Built by scripts/jobs/build-logos.mjs. Trademarks of their owners; used only to name the company.`, logos: got }, null, 1)}\n`,
 )
 const covered = new Set([...Object.keys(got), ...Object.keys(marks)])
-console.log(`companies ${companies.size} · svgl ${Object.keys(got).length} of ${entries} · Simple Icons ${Object.keys(marks).length} · covered ${covered.size}`)
+console.log(`companies ${companies.size} · svgl ${Object.keys(fromSvgl).length} of ${entries} · SVG Logos ${Object.keys(got).length - Object.keys(fromSvgl).length} · Simple Icons ${Object.keys(marks).length} · covered ${covered.size}`)

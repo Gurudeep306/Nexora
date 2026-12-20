@@ -403,7 +403,11 @@
 :root[data-ui='ink'] .jk-col { display: grid; align-content: start; gap: var(--s2); min-block-size: 200px; padding: var(--s3); border-radius: var(--r-md); background-color: var(--surface-2); scroll-snap-align: start; }
 :root[data-ui='ink'] .jk-col-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 var(--s1); color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .jk-col-head span { color: var(--text-3); font-variant-numeric: tabular-nums; }
-:root[data-ui='ink'] .jk-card { gap: var(--s2); padding: var(--s3); }
+:root[data-ui='ink'] .jk-card { gap: var(--s2); padding: var(--s3); cursor: grab; }
+:root[data-ui='ink'] .jk-card[data-dragging] { opacity: .55; cursor: grabbing; }
+:root[data-ui='ink'] .jk-col { transition: box-shadow 120ms ease, background-color 120ms ease; }
+:root[data-ui='ink'] .jk-col[data-over] { background-color: var(--area-tint, var(--surface-2)); box-shadow: inset 0 0 0 2px var(--area-solid, var(--hair)); }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jk-col { transition: none; } }
 :root[data-ui='ink'] .jk-card-top { display: flex; align-items: center; gap: var(--s2); min-inline-size: 0; }
 :root[data-ui='ink'] .jk-card-title { color: var(--text); font: var(--w-title) var(--t-sm) / 1.35 var(--font-ui); text-decoration: none; }
 :root[data-ui='ink'] .jk-card-title:hover { color: var(--link); }
@@ -445,3 +449,87 @@
 :root[data-ui='ink'] .jb-picks button:hover { background-color: var(--hover); color: var(--text); }
 :root[data-ui='ink'] .jb-picks button:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 1px; }
 @media (max-width: 767.98px) { :root[data-ui='ink'] .jb-picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } :root[data-ui='ink'] .jb-picks > * { flex: none; } }
+
+/* ── The description, premium pass (2026-12-20, owner: "more premium") ──────
+   A jump bar of the parts (sticky, the part on screen marked), a quiet icon
+   tile per part, a lead paragraph, check marks on duty and requirement
+   lists, the hiring process as a numbered timeline and facts tables as a
+   solid card. Colour only marks: the area tint for the current part and the
+   list marks. */
+:root[data-ui='ink'] .jo-desc { gap: var(--s5); }
+:root[data-ui='ink'] .jo-jump {
+  position: sticky; inset-block-start: calc(var(--topbar, 56px) + var(--s2)); z-index: 2;
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--s2) * -1);
+  padding: 4px; border-radius: var(--r-full); background-color: var(--surface-1);
+  box-shadow: var(--shadow-float, var(--shadow-1));
+}
+:root[data-ui='ink'] .jo-jump::-webkit-scrollbar { display: none; }
+:root[data-ui='ink'] .jo-jump a {
+  flex: none; padding: 6px 12px; border-radius: var(--r-full); color: var(--text-2); text-decoration: none; white-space: nowrap;
+  font: var(--w-label) var(--t-cap) / 1.2 var(--font-ui); transition: background-color 140ms ease, color 140ms ease;
+}
+:root[data-ui='ink'] .jo-jump a:hover { color: var(--text); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jo-jump a[aria-current] { color: var(--area-text, var(--text)); background-color: var(--area-tint, var(--surface-2)); }
+:root[data-ui='ink'] .jo-jump a:focus-visible { outline: 2px solid var(--focus, var(--link)); outline-offset: 1px; }
+:root[data-ui='ink'] .jo-secs { display: grid; }
+:root[data-ui='ink'] .jo-secs > .jo-sec { padding-block: var(--s5); }
+:root[data-ui='ink'] .jo-secs > .jo-sec:first-child { padding-block-start: 0; }
+:root[data-ui='ink'] .jo-secs > .jo-sec + .jo-sec { border-block-start: var(--hair-w, 1px) solid var(--hair); }
+:root[data-ui='ink'] .jo-h3 { align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .jo-h3-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .jo-ico {
+  display: inline-grid; place-items: center; flex: none; inline-size: 30px; block-size: 30px; border-radius: 9px;
+  background-color: var(--surface-2); color: var(--text-2);
+}
+:root[data-ui='ink'] .jo-ico svg { inline-size: 16px; block-size: 16px; }
+:root[data-ui='ink'] .jo-ico-dot { inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .jo-sec .jo-prose { padding-inline-start: calc(30px + var(--s3)); }
+:root[data-ui='ink'] .jo-sec[data-kind='intro'] .jo-prose { padding-inline-start: 0; color: var(--text); font-size: 1.125rem; line-height: 1.7; }
+@media (max-width: 560px) { :root[data-ui='ink'] .jo-sec .jo-prose { padding-inline-start: 0; } }
+/* Check marks on what you'll do, what they want and nice to have. */
+:root[data-ui='ink'] .jo-sec:is([data-kind='do'], [data-kind='need'], [data-kind='nice'], [data-kind='eligibility']) .jo-prose ul { list-style: none; padding-inline-start: 0; }
+:root[data-ui='ink'] .jo-sec:is([data-kind='do'], [data-kind='need'], [data-kind='nice'], [data-kind='eligibility']) .jo-prose ul > li { position: relative; padding-inline-start: 28px; }
+:root[data-ui='ink'] .jo-sec:is([data-kind='do'], [data-kind='need'], [data-kind='nice'], [data-kind='eligibility']) .jo-prose ul > li::before {
+  content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 0.32em; inline-size: 18px; block-size: 18px; border-radius: 6px;
+  background-color: var(--area-tint, var(--surface-2));
+}
+:root[data-ui='ink'] .jo-sec:is([data-kind='do'], [data-kind='need'], [data-kind='nice'], [data-kind='eligibility']) .jo-prose ul > li::after {
+  content: ''; position: absolute; inset-inline-start: 4px; inset-block-start: calc(0.32em + 4px); inline-size: 10px; block-size: 10px;
+  background-color: var(--area-text, var(--text-2));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root[data-ui='ink'] .jo-sec[data-kind='nice'] .jo-prose ul > li::before { background-color: var(--surface-2); }
+:root[data-ui='ink'] .jo-sec[data-kind='nice'] .jo-prose ul > li::after { background-color: var(--text-3); }
+/* The hiring process as a numbered timeline. */
+:root[data-ui='ink'] .jo-sec[data-kind='process'] .jo-prose :is(ol, ul) { list-style: none; padding-inline-start: 0; counter-reset: jo-step; }
+:root[data-ui='ink'] .jo-sec[data-kind='process'] .jo-prose :is(ol, ul) > li { position: relative; counter-increment: jo-step; padding: 2px 0 var(--s3) 40px; }
+:root[data-ui='ink'] .jo-sec[data-kind='process'] .jo-prose :is(ol, ul) > li + li { margin-block-start: 0; }
+:root[data-ui='ink'] .jo-sec[data-kind='process'] .jo-prose :is(ol, ul) > li::before {
+  content: counter(jo-step); position: absolute; inset-inline-start: 0; inset-block-start: 0; display: grid; place-items: center;
+  inline-size: 26px; block-size: 26px; border-radius: var(--r-full); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+  color: var(--text); font: var(--w-title) var(--t-cap) / 1 var(--font-ui); font-variant-numeric: tabular-nums;
+}
+:root[data-ui='ink'] .jo-sec[data-kind='process'] .jo-prose :is(ol, ul) > li:not(:last-child)::after {
+  content: ''; position: absolute; inset-inline-start: 12.5px; inset-block: 30px 2px; inline-size: 1px; background-color: var(--hair);
+}
+:root[data-ui='ink'] .jo-sec[data-kind='process'] .jo-prose :is(ol, ul) > li:last-child { padding-block-end: 0; }
+/* Facts tables (eligibility, pay, place) as one solid card. */
+:root[data-ui='ink'] .jo-prose table { display: table; inline-size: 100%; border-radius: var(--r-md); overflow: hidden; background-color: var(--surface-1); box-shadow: var(--shadow-1); border-collapse: separate; border-spacing: 0; }
+:root[data-ui='ink'] .jo-prose :is(th, td) { padding: var(--s3) var(--s4); }
+:root[data-ui='ink'] .jo-prose tr:last-child > :is(th, td) { border-block-end: 0; }
+:root[data-ui='ink'] .jo-prose th { inline-size: 1%; color: var(--text-3); font-weight: var(--w-label); }
+@media (max-width: 560px) {
+  :root[data-ui='ink'] .jo-prose table, :root[data-ui='ink'] .jo-prose tbody, :root[data-ui='ink'] .jo-prose tr { display: block; }
+  :root[data-ui='ink'] .jo-prose tr { padding: var(--s3) var(--s4); border-block-end: var(--hair-w, 1px) solid var(--hair); }
+  :root[data-ui='ink'] .jo-prose tr:last-child { border-block-end: 0; }
+  :root[data-ui='ink'] .jo-prose :is(th, td) { display: block; padding: 0; border: 0; inline-size: auto; white-space: normal; }
+}
+/* "As posted" reads as one calm card. */
+:root[data-ui='ink'] .jo-card { max-inline-size: none; padding: var(--card-pad, 20px); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jo-jump a { transition: none; } }
+/* Staff only: a quiet way into the editor from the opening itself. */
+:root[data-ui='ink'] .jo-staff { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .jo-staff-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .jo-staff-link:hover { background-color: var(--surface-3, var(--surface-2)); }
+:root[data-ui='ink'] .jo-staff-link svg { inline-size: 14px; block-size: 14px; }

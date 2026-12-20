@@ -8,6 +8,13 @@
     GET  /api/jobs/companies/:id          → { company, openings, timeline }
     GET  /api/jobs/stats                  → { openings, india, companies, lastRun, sources }
     GET  /api/jobs/logo/:companyId        → the company's icon (our copy) | 404
+    GET  /api/jobs/admin/logos            → logo coverage (staff)
+    POST /api/jobs/admin/companies/:id/logo   (image bytes) → staff logo saved in the database
+    DELETE /api/jobs/admin/companies/:id/logo → back to automatic logos
+    GET  /api/jobs/admin/edits            → staff corrections
+    GET  /api/jobs/admin/openings/:id/edit → the editor's form
+    POST /api/jobs/admin/openings/:id/edit[/preview] { fields, note } | { action: 'restore' }
+    POST /api/jobs/admin/logos/prefetch   → fetch missing logos now (staff)
 
   Signed in:
     GET    /api/jobs/me/tracker           → { items }
@@ -246,7 +253,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       }
       res.set({
         'Content-Type': logo.type,
-        'Cache-Control': 'public, max-age=604800',
+        'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
         'X-Content-Type-Options': 'nosniff',
         'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox",
         'Cross-Origin-Resource-Policy': 'same-origin',
@@ -345,12 +352,15 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
   router.get('/api/jobs/admin/overview', staff, async (req, res, next) => {
     try {
       const sources = await all('SELECT * FROM jobs_sources ORDER BY tier, id');
-      const companies = await all('SELECT id, name, domain, ats_kind, state, last_run, last_ok, last_error, error_streak, open_count, india_count, due_at FROM jobs_companies ORDER BY error_streak DESC, name');
+      const companies = await all('SELECT id, name, domain, ats_kind, state, logo_source, logo_checked_at, last_run, last_ok, last_error, error_streak, open_count, india_count, due_at FROM jobs_companies ORDER BY error_streak DESC, name');
       const runs = await all('SELECT * FROM jobs_runs ORDER BY id DESC LIMIT 60');
       const queue = await get("SELECT SUM(review_state = 'cse') AS cse, SUM(review_state = 'trust') AS trust FROM jobs_openings WHERE status = 'open'");
       const pending = await get("SELECT COUNT(*) AS n FROM jobs_pending_companies WHERE decided IS NULL");
       const reports = await get('SELECT COUNT(*) AS n FROM jobs_reports WHERE resolved_at IS NULL');
       const totals = await get("SELECT COUNT(*) AS open, SUM(in_india) AS india FROM jobs_openings WHERE status = 'open' AND review_state IN ('none','approved')");
+      // has_logo: a logo staff uploaded, one kept in the repository, or one fetched (src/jobs/logo.js).
+      const { localLogo } = require('../jobs/logo');
+      for (const c of companies) c.has_logo = ['staff', 'site', 'wikidata', 'simple-icons', 'repo'].includes(c.logo_source) || !!localLogo(c) ? 1 : 0;
       res.json({ sources, companies, runs, queue, pending: pending?.n || 0, reports: reports?.n || 0, totals });
     } catch (e) { next(e); }
   });
@@ -383,6 +393,66 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       feed.invalidate();
       await audit(req, 'jobs.company.state', c.id, { state });
       res.json({ ok: true });
+    } catch (e) { next(e); }
+  });
+
+  // A logo staff chose for a company: saved in the database under that company
+  // and shown instead of any fetched one (src/jobs/logo.js).
+  router.post('/api/jobs/admin/companies/:id/logo', staff, express.raw({ type: () => true, limit: '320kb' }), async (req, res, next) => {
+    try {
+      if (!companyIdOk(req.params.id)) return res.status(404).json({ error: 'Not found' });
+      const r = await require('../jobs/logo').saveStaffLogo(req.params.id, req.body);
+      if (r.error) return res.status(400).json({ error: r.error });
+      await audit(req, 'jobs.company.logo', req.params.id, { type: r.type, bytes: req.body.length });
+      res.json({ ok: true, at: r.at });
+    } catch (e) { next(e); }
+  });
+  router.delete('/api/jobs/admin/companies/:id/logo', staff, async (req, res, next) => {
+    try {
+      if (!companyIdOk(req.params.id)) return res.status(404).json({ error: 'Not found' });
+      const r = await require('../jobs/logo').removeStaffLogo(req.params.id);
+      if (r.error) return res.status(400).json({ error: r.error });
+      await audit(req, 'jobs.company.logo.remove', req.params.id);
+      res.json({ ok: true });
+    } catch (e) { next(e); }
+  });
+
+  // Staff corrections of an opening (src/jobs/edit.js): any opening, from a
+  // feed or added by hand; the company's version is kept and can be restored.
+  const E = () => require('../jobs/edit');
+  const openingIdOk = (v) => /^\d{1,12}$/.test(String(v));
+  router.get('/api/jobs/admin/edits', staff, async (req, res, next) => {
+    try { res.json({ edits: await E().list(), types: require('../jobs/manual').TYPES }); } catch (e) { next(e); }
+  });
+  router.get('/api/jobs/admin/openings/:id/edit', staff, async (req, res, next) => {
+    try {
+      if (!openingIdOk(req.params.id)) return res.status(404).json({ error: 'Not found' });
+      const d = await E().load(Number(req.params.id));
+      if (!d) return res.status(404).json({ error: 'Not found' });
+      res.json({ ...d, types: require('../jobs/manual').TYPES });
+    } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/openings/:id/edit/preview', staff, express.json({ limit: '96kb' }), async (req, res, next) => {
+    try {
+      if (!openingIdOk(req.params.id)) return res.status(404).json({ error: 'Not found' });
+      const r = await E().preview(Number(req.params.id), req.body || {});
+      res.status(r.ok ? 200 : 400).json(r);
+    } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/openings/:id/edit', staff, express.json({ limit: '96kb' }), async (req, res, next) => {
+    try {
+      if (!openingIdOk(req.params.id)) return res.status(404).json({ error: 'Not found' });
+      const id = Number(req.params.id);
+      if (req.body?.action === 'restore') {
+        const r = await E().restore(id, who(req));
+        if (!r.ok) return res.status(400).json(r);
+        await audit(req, 'jobs.opening.restore', String(id));
+        return res.json(r);
+      }
+      const r = await E().save(id, req.body || {}, who(req));
+      if (!r.ok) return res.status(400).json(r);
+      await audit(req, 'jobs.opening.edit', String(id), { changed: r.changed });
+      res.json(r);
     } catch (e) { next(e); }
   });
 
@@ -499,6 +569,21 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
     try {
       res.json(await require('../jobs/notices').listNotices({ state: ['new', 'published', 'rejected'].includes(req.query.state) ? req.query.state : 'new' }));
     } catch (e) { next(e); }
+  });
+
+  // Logos: how many companies have one, and fetch the missing ones now (src/jobs/logo.js).
+  router.get('/api/jobs/admin/logos', staff, async (req, res, next) => {
+    try { res.json(await require('../jobs/logo').coverage()); } catch (e) { next(e); }
+  });
+  let logoBusy = false;
+  router.post('/api/jobs/admin/logos/prefetch', staff, async (req, res, next) => {
+    if (logoBusy) return res.status(409).json({ error: 'Logos are being fetched already. Try again in a minute.' });
+    logoBusy = true;
+    try {
+      const result = await require('../jobs/logo').prefetch({ limit: 60, concurrency: 4 });
+      await audit(req, 'jobs.logos.prefetch', 'all');
+      res.json({ ok: true, result, coverage: await require('../jobs/logo').coverage() });
+    } catch (e) { next(e); } finally { logoBusy = false; }
   });
 
   router.post('/api/jobs/admin/notices/run', staff, async (req, res, next) => {

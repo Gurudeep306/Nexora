@@ -82,6 +82,10 @@ export default function JobsTrackerPage() {
   const tracker = useTracker()
   const [items, setItems] = useState<TrackerItem[]>([])
   const [err, setErr] = useState<string | null>(null)
+  // Board drag and drop (the browser's own HTML drag events). The stage menu on
+  // each card stays the keyboard and touch way to move it.
+  const [dragId, setDragId] = useState<number | null>(null)
+  const [over, setOver] = useState<TrackState | null>(null)
   useEffect(() => {
     if (list.data && user) {
       setItems(list.data.items)
@@ -185,12 +189,48 @@ export default function JobsTrackerPage() {
           {BOARD.map((s) => {
             const col = items.filter((i) => i.state === s || (s === 'offer' && i.state === 'joined') || (s === 'rejected' && i.state === 'withdrawn'))
             return (
-              <section key={s} className="jk-col" aria-label={TRACK_LABEL[s]}>
+              <section
+                key={s}
+                className="jk-col"
+                aria-label={TRACK_LABEL[s]}
+                data-over={over === s || undefined}
+                onDragOver={(e) => {
+                  if (!dragId) return
+                  e.preventDefault()
+                  e.dataTransfer.dropEffect = 'move'
+                  if (over !== s) setOver(s)
+                }}
+                onDragLeave={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver((o) => (o === s ? null : o))
+                }}
+                onDrop={(e) => {
+                  e.preventDefault()
+                  const it = items.find((x) => x.id === dragId)
+                  setOver(null)
+                  setDragId(null)
+                  // Dropping on the column it already sits in changes nothing.
+                  if (it && !col.includes(it)) void change(it, s)
+                }}
+              >
                 <h2 className="jk-col-head">
                   {TRACK_LABEL[s]} <span>{col.length}</span>
                 </h2>
                 {col.map((i) => (
-                  <div key={i.id} className="jk-card pm-card">
+                  <div
+                    key={i.id}
+                    className="jk-card pm-card"
+                    draggable
+                    data-dragging={dragId === i.id || undefined}
+                    onDragStart={(e) => {
+                      e.dataTransfer.effectAllowed = 'move'
+                      e.dataTransfer.setData('text/plain', String(i.id))
+                      setDragId(i.id)
+                    }}
+                    onDragEnd={() => {
+                      setDragId(null)
+                      setOver(null)
+                    }}
+                  >
                     <div className="jk-card-top">
                       <CompanyLogo id={i.company.id} name={i.company.name} size="sm" />
                       <span className="jb-row-co">{i.company.name}</span>

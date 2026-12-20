@@ -1350,11 +1350,64 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   JSON-LD. `/jobs/companies`, the company page with its hiring timeline, the
   tracker (list or board) and `/jobs?kind=psu,govt` (tab "PSU and government";
   `/jobs/psu` redirects) are built too. Routes are in `App.tsx` and `routes.ts`.
-- **Logos** (`src/jobs/logo.js`): the company's own sharp icon (SVG or 96 px or
-  more), else its brand mark from Simple Icons (CC0; `content/jobs/brand-icons.json`,
-  built by `scripts/jobs/build-logos.mjs`, exact matches only, checked by
-  hand in `brand-icons-overrides.json`). With no logo the API answers 204 and
-  the page shows a letter tile.
+- **Logos** (`src/jobs/logo.js`), best first: a full-colour logo kept in the
+  repository (`content/jobs/logos/`, 373 files: svgl, MIT, and SVG Logos,
+  CC0, matched by the company's own domain, checked by hand; product marks
+  such as Elasticsearch's are skipped in `build-logos.mjs`); the company's own
+  sharp icon (SVG or 96 px or more); the logo Wikidata records for it (a free
+  file on Wikimedia Commons, used only when Wikidata's official website is the
+  company's own domain; `src/jobs/logo-wikidata.js`); its brand mark from
+  Simple Icons (CC0; `content/jobs/brand-icons.json`, exact matches only,
+  checked by hand in `brand-icons-overrides.json`). All built by
+  `scripts/jobs/build-logos.mjs` (523 of the 1,247 known companies covered
+  before any fetch). **Fetched ahead of time** (2026-12-20): each hourly run
+  fetches about 40 companies' logos, never-checked companies with open
+  openings first, then copies older than 30 days, and ones with none again
+  after three days (`prefetch()`). Each logo is kept on disk for serving and
+  in the database (`jobs_logos`, files store), so a new server or a lost disk
+  gets every logo back without asking any site. Admin → Jobs → Overview shows
+  the count by source and has **Fetch missing now**. With no logo the API
+  answers 204 and the page shows a letter tile. Tests:
+  `tests/jobs-logo-store.test.js`, `tests/jobs-logo-wikidata.test.js`. In
+  the build container company sites and Wikidata are blocked, so only the
+  repository logos and brand marks were checked live there (77 of the 157
+  registry companies); the rest fill in on the real server.
+- **Logos staff choose** (Admin → Jobs → Companies, owner's ask, 2026-12-20):
+  each company row shows its logo with Upload (Replace, Remove), and a
+  "Without a logo" filter lists the companies still showing initials. Add
+  opening has an optional logo field for the chosen company, saved with the
+  opening. The image is checked on the server (PNG, JPEG, WebP, GIF or an SVG
+  with no scripts or outside links; 300 KB at most; at least 96 px wide),
+  saved in `jobs_logos` under that company with source `staff`, shown instead
+  of every automatic source and never fetched over. Remove goes back to the
+  automatic sources. Audited (`jobs.company.logo`).
+- **Staff corrections of an opening** (`src/jobs/edit.js`, Admin → Jobs →
+  Edit opening, owner's ask, 2026-12-20): any opening, from a feed or added by
+  hand. Edit is offered in Review, Reports, Added by hand, the list of
+  corrections and on the opening's own page (staff only). Staff correct the
+  title, description, places, job type, work mode, pay quote, Apply by date
+  or Apply link, with a short note saying why. This is the one exception to
+  §5.8's "the employer's words are never changed", and it stays honest: the
+  edit is read again by the feed's reader (`pipeline.shape`), students see
+  "Details corrected by Nexora staff on <date>; the company's own version is
+  kept" among the trust reasons, the company's version is kept whole
+  (`jobs_staff_edits.original`) and in the version history, and **Restore**
+  puts it back. The opening keeps the company's content hash, so the next
+  fetch of an unchanged posting keeps the correction; when the company changes
+  the posting, their new version shows and the correction is marked "look
+  again" (`markStale` from `pipeline.updateOpening`). Audited
+  (`jobs.opening.edit`, `jobs.opening.restore`). Tests:
+  `tests/jobs-edit.test.js`.
+- **The description, premium pass** (owner, 2026-12-20): a sticky jump bar of
+  the parts with the part on screen marked, a quiet icon tile per part, the
+  overview as a lead paragraph, check marks on duty and requirement lists,
+  the hiring process as a numbered timeline, facts tables as one solid card
+  (stacked on phones) and "As posted" as one calm card.
+- **Tracker board drag and drop** (2026-12-20): cards move between stage
+  columns by dragging (the browser's own drag events; no library, since a new
+  package would change the lockfile); the stage menu on each card stays the
+  keyboard and touch way. The feed groups Newest by day (Today, This week,
+  Earlier) when there is more than one group.
 - **Reader fixes**: typed bullets become lists, capitalised lines become
   headings (no word lost); IT and computer apprenticeships are kept; a job
   listed twice in one feed is joined; the company page counts India correctly.
@@ -1379,7 +1432,11 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
 ### Left
 
 1. Indian companies with their own portals (TCS, Infosys, Wipro, Flipkart,
-   PhonePe…) need careers-site readers, one at a time, each checked live.
+   PhonePe…) need careers-site readers, one at a time, each checked live
+   against the portal's terms. Not built here: those hosts are blocked in the
+   build container, so a reader could not be checked against the real page
+   (§5.8 forbids guessing its shape). A portal whose terms forbid automated
+   reading is skipped and listed here with the reason.
 2. Resumes, eligibility and match (phase 2 in §16), alerts and saved searches.
 3. Owner review of the feed and the opening page (J4) before more pages.
 

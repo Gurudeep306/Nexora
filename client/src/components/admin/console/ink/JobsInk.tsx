@@ -22,14 +22,16 @@ import { api } from '@/lib/api'
 import { ago } from '../../format'
 import { jobHref, companyHref } from '@/pages/jobs/jobsData'
 import { AddOpeningTab } from './JobsAddInk'
+import { EditOpeningTab } from './JobsEditInk'
+import { CompanyLogoControl } from './JobsLogoInk'
 import './jobs-admin-ink.css'
 
-const TABS = ['overview', 'companies', 'add', 'review', 'notices', 'pending', 'reports'] as const
+const TABS = ['overview', 'companies', 'add', 'edit', 'review', 'notices', 'pending', 'reports'] as const
 type Tab = (typeof TABS)[number]
-const TAB_NAME: Record<Tab, string> = { overview: 'Overview', companies: 'Companies', add: 'Add opening', review: 'Review', notices: 'PSU notices', pending: 'Board companies', reports: 'Reports' }
+const TAB_NAME: Record<Tab, string> = { overview: 'Overview', companies: 'Companies', add: 'Add opening', edit: 'Edit opening', review: 'Review', notices: 'PSU notices', pending: 'Board companies', reports: 'Reports' }
 
 interface Source { id: string; label: string; tier: number; enabled: number; last_run: string | null; last_ok: string | null; last_count: number | null; last_error: string | null; terms_note: string | null }
-interface Company { id: string; name: string; domain: string | null; ats_kind: string; state: string; last_run: string | null; last_ok: string | null; last_error: string | null; error_streak: number; open_count: number; india_count: number }
+interface Company { id: string; name: string; domain: string | null; ats_kind: string; state: string; last_run: string | null; last_ok: string | null; last_error: string | null; error_streak: number; open_count: number; india_count: number; logo_source?: string | null; has_logo?: number }
 interface RunRow { id: number; at: string; source_id: string; company_id: string | null; ok: number; seen: number | null; added: number | null; closed: number | null; ms: number | null; error: string | null }
 interface Overview { sources: Source[]; companies: Company[]; runs: RunRow[]; queue: { cse: number | null; trust: number | null } | null; pending: number; reports: number; totals: { open: number; india: number | null } | null }
 interface Held { id: number; title: string; company_id: string; company: string | null; review_state: string; cse_reason: string | null; trust: number; trust_reasons: { text: string; points: number }[]; department: string | null; apply_url: string; first_seen: string }
@@ -84,6 +86,48 @@ function useAct(after: () => void) {
   return { busy, error, act }
 }
 
+interface LogoCoverage { total: number; repo: number; site: number; wiki: number; mark: number; none: number; waiting: number; stored: number; missing: string[] }
+
+/** How many companies show a logo, and a button to fetch the missing ones now. */
+function LogosPart() {
+  const cov = useApi(() => api.get<LogoCoverage>('/api/jobs/admin/logos'), [])
+  const [last, setLast] = useState<string | null>(null)
+  const { busy, error, act } = useAct(() => cov.refetch())
+  const c = cov.data
+  const have = c ? c.repo + c.site + c.wiki + c.mark : 0
+  const fetchNow = () =>
+    act('logos', async () => {
+      const r = await api.post<{ result: { checked: number; got: number; none: number; repo: number } }>('/api/jobs/admin/logos/prefetch', {})
+      setLast(`Checked ${nf.format(r.result.checked)}: ${nf.format(r.result.got)} found, ${nf.format(r.result.repo)} already in the repository, ${nf.format(r.result.none)} with none.`)
+    })
+  return (
+    <Part
+      title="Logos"
+      line="Fetched ahead of time and saved in the database, about 40 an hour: the company's own site first, then Wikidata's logo when its official website is the company's domain, then its brand mark. Companies without one show their initials."
+      action={
+        <Button size="sm" variant="outline" disabled={busy === 'logos' || !c} onClick={() => void fetchNow()}>
+          {busy === 'logos' ? 'Fetching…' : 'Fetch missing now'}
+        </Button>
+      }
+    >
+      {error && <p className="jbk-error" role="alert">{error}</p>}
+      {last && <p className="jbk-ok" role="status">{last}</p>}
+      {c && (
+        <dl className="jbk-stats">
+          <div><dt>With a logo</dt><dd>{nf.format(have)} <small>of {nf.format(c.total)}</small></dd></div>
+          <div><dt>In the repository</dt><dd>{nf.format(c.repo)}</dd></div>
+          <div><dt>From their site</dt><dd>{nf.format(c.site)}</dd></div>
+          <div><dt>From Wikidata</dt><dd>{nf.format(c.wiki)}</dd></div>
+          <div><dt>Brand mark</dt><dd>{nf.format(c.mark)}</dd></div>
+          <div><dt>Saved in database</dt><dd>{nf.format(c.stored)}</dd></div>
+          <div><dt>Not checked yet</dt><dd>{nf.format(c.waiting)}</dd></div>
+          <div><dt>None found</dt><dd data-warn={c.none > 0 || undefined}>{nf.format(c.none)}</dd></div>
+        </dl>
+      )}
+    </Part>
+  )
+}
+
 function OverviewTab({ d, refetch }: { d: Overview; refetch: () => void }) {
   const { busy, error, act } = useAct(refetch)
   const broken = d.companies.filter((c) => c.state === 'broken' || c.error_streak >= 3).length
@@ -128,6 +172,7 @@ function OverviewTab({ d, refetch }: { d: Overview; refetch: () => void }) {
           ))}
         </ul>
       </Part>
+      <LogosPart />
       <Part title="Last runs" line="Each read of one company's feed: what it saw, added and closed.">
         <div className="jbk-tablewrap" tabIndex={0}>
           <table className="jbk-table">
@@ -156,17 +201,32 @@ function OverviewTab({ d, refetch }: { d: Overview; refetch: () => void }) {
 function CompaniesTab({ d, refetch }: { d: Overview; refetch: () => void }) {
   const { busy, error, act } = useAct(refetch)
   const [q, setQ] = useState('')
+  const [noLogo, setNoLogo] = useState(false)
   const [result, setResult] = useState<Record<string, string>>({})
+  const missing = d.companies.filter((c) => c.state !== 'hidden' && !c.has_logo).length
   const rows = useMemo(() => {
     const t = q.trim().toLowerCase()
-    return d.companies.filter((c) => !t || c.name.toLowerCase().includes(t) || c.id.includes(t) || (c.domain ?? '').includes(t))
-  }, [d.companies, q])
+    return d.companies.filter(
+      (c) => (!t || c.name.toLowerCase().includes(t) || c.id.includes(t) || (c.domain ?? '').includes(t)) && (!noLogo || (!c.has_logo && c.state !== 'hidden')),
+    )
+  }, [d.companies, q, noLogo])
   return (
-    <Part title="Companies" line="Failing feeds first. Run now reads one company at once; Hide takes it off the site without losing its records." action={<Input className="jbk-find" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a company" aria-label="Find a company" />}>
+    <Part
+      title="Companies"
+      line="Failing feeds first. Run now reads one company at once; Hide takes it off the site without losing its records. Upload sets a company's logo (saved in the database, shown instead of any fetched one)."
+      action={
+        <span className="jbk-find-row">
+          <Button size="sm" variant={noLogo ? 'default' : 'outline'} aria-pressed={noLogo} onClick={() => setNoLogo((x) => !x)}>
+            Without a logo <TabCount>{nf.format(missing)}</TabCount>
+          </Button>
+          <Input className="jbk-find" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a company" aria-label="Find a company" />
+        </span>
+      }
+    >
       {error && <p className="jbk-error" role="alert">{error}</p>}
       <div className="jbk-tablewrap" tabIndex={0}>
         <table className="jbk-table">
-          <thead><tr><th>Company</th><th>Feeds</th><th>Health</th><th>Open</th><th>India</th><th>Last good read</th><th><span className="sr-only">Actions</span></th></tr></thead>
+          <thead><tr><th>Company</th><th>Logo</th><th>Feeds</th><th>Health</th><th>Open</th><th>India</th><th>Last good read</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {rows.map((c) => (
               <tr key={c.id} data-hidden={c.state === 'hidden' || undefined}>
@@ -174,6 +234,9 @@ function CompaniesTab({ d, refetch }: { d: Overview; refetch: () => void }) {
                   <Link to={companyHref(c.id)}>{c.name}</Link>
                   <span className="jbk-sub">{c.domain}</span>
                 </th>
+                <td>
+                  <CompanyLogoControl id={c.id} name={c.name} source={c.logo_source ?? null} onChange={refetch} />
+                </td>
                 <td>{c.ats_kind || '—'}</td>
                 <td>
                   {c.state === 'hidden' ? (
@@ -238,6 +301,7 @@ function ReviewTab({ onChange }: { onChange: () => void }) {
               </div>
               <div className="jbk-acts">
                 <a className="jbk-link" href={o.apply_url} target="_blank" rel="noopener noreferrer nofollow">Source <ExternalLink aria-hidden="true" /></a>
+                <Button size="sm" variant="ghost" render={<Link to={`?tab=edit&id=${o.id}`} />}>Edit</Button>
                 <Button size="sm" disabled={!!busy} onClick={() => void act(`a${o.id}`, () => api.post(`/api/jobs/admin/review/${o.id}`, { decision: 'approve' }))}>Approve</Button>
                 <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void act(`r${o.id}`, () => api.post(`/api/jobs/admin/review/${o.id}`, { decision: 'reject' }))}>Reject</Button>
               </div>
@@ -389,6 +453,7 @@ function ReportsTab({ onChange }: { onChange: () => void }) {
                 <span className="jbk-why">{REASON[r.reason] ?? r.reason}{r.note ? `: “${r.note}”` : ''}</span>
               </div>
               <div className="jbk-acts">
+                <Button size="sm" variant="ghost" render={<Link to={`?tab=edit&id=${r.opening_id}`} />}>Edit</Button>
                 <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void act(`res${r.id}`, () => api.post(`/api/jobs/admin/reports/${r.id}`, { action: 'resolve' }))}>Resolve</Button>
                 <Button size="sm" variant="destructive" disabled={!!busy} onClick={() => void act(`cl${r.id}`, () => api.post(`/api/jobs/admin/reports/${r.id}`, { action: 'close-opening' }))}>Close the opening</Button>
               </div>
@@ -432,6 +497,8 @@ export function JobsInk() {
         <CompaniesTab d={d.data} refetch={d.refetch} />
       ) : tab === 'add' ? (
         <AddOpeningTab onChange={d.refetch} />
+      ) : tab === 'edit' ? (
+        <EditOpeningTab onChange={d.refetch} />
       ) : tab === 'review' ? (
         <ReviewTab onChange={d.refetch} />
       ) : tab === 'notices' ? (

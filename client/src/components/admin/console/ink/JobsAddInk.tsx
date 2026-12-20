@@ -21,6 +21,7 @@ import { useApi } from '@/hooks/useApi'
 import { api, ApiError } from '@/lib/api'
 import { ago } from '../../format'
 import { jobHref } from '@/pages/jobs/jobsData'
+import { LOGO_ACCEPT, LogoThumb, uploadCompanyLogo } from './JobsLogoInk'
 
 interface Co { id: string; name: string; domain: string | null; kind: string | null }
 interface Row { id: number; companyId: string; company: string | null; title: string; status: string; closesAt: string | null; reviewState: string; pageUrl: string; addedBy: string; addedAt: string; checkedBy: string; checkedAt: string; checkBy: string }
@@ -172,6 +173,7 @@ function ManualList({ refresh }: { refresh: number }) {
                   <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void act(`ok:${r.id}`, { action: 'confirm', checkBy: dayAhead(14) }, r.id)}>
                     Still on the page
                   </Button>
+                  <Button size="sm" variant="ghost" render={<Link to={`?tab=edit&id=${r.id}`} />}>Edit</Button>
                   {open && (
                     <Button size="sm" variant="ghost" disabled={!!busy} onClick={() => void act(`close:${r.id}`, { action: 'close' }, r.id)}>
                       Close
@@ -196,6 +198,9 @@ export function AddOpeningTab({ onChange }: { onChange: () => void }) {
   const [busy, setBusy] = useState<'preview' | 'add' | null>(null)
   const [done, setDone] = useState<{ id: number; title: string; held: boolean; updated: boolean } | null>(null)
   const [refresh, setRefresh] = useState(0)
+  const [logo, setLogo] = useState<File | null>(null)
+  const [logoNote, setLogoNote] = useState<string | null>(null)
+  const logoInput = useRef<HTMLInputElement>(null)
 
   const body = useMemo(
     () => ({ ...f, companyId: company?.id ?? '', places: f.places.split('\n').map((s) => s.trim()).filter(Boolean) }),
@@ -217,6 +222,18 @@ export function AddOpeningTab({ onChange }: { onChange: () => void }) {
       } else {
         const r = await api.post<{ ok: true; id: number; held: boolean; updated: boolean }>('/api/jobs/admin/manual', body)
         setDone({ id: r.id, title: f.title, held: r.held, updated: r.updated })
+        // The optional logo is saved for the company after the opening is in.
+        setLogoNote(null)
+        if (logo && company) {
+          try {
+            await uploadCompanyLogo(company.id, logo)
+            setLogoNote(`Logo saved for ${company.name}.`)
+          } catch (le) {
+            setLogoNote(`The opening is added, but the logo wasn't saved: ${(le as Error).message}`)
+          }
+        }
+        setLogo(null)
+        if (logoInput.current) logoInput.current.value = ''
         setF({ ...EMPTY, checkBy: dayAhead(14) })
         setCompany(null)
         setPreview(null)
@@ -248,6 +265,7 @@ export function AddOpeningTab({ onChange }: { onChange: () => void }) {
             {done.held ? '. It waits in Review because the reader wasn’t sure it is a CSE role.' : '. It is in the feed now.'}
           </p>
         )}
+        {logoNote && <p className={logoNote.startsWith('Logo saved') ? 'jbk-ok' : 'jbk-warn'} role="status">{logoNote}</p>}
         {errors.form && <p className="jbk-error" role="alert">{errors.form}</p>}
         <form
           className="jbk-form"
@@ -258,6 +276,23 @@ export function AddOpeningTab({ onChange }: { onChange: () => void }) {
           }}
         >
           <CompanyPicker value={company} onPick={setCompany} error={err('companyId')} />
+          {company && (
+            <Field>
+              <FieldLabel htmlFor="jbk-logo">Company logo (optional)</FieldLabel>
+              <span className="jbk-logoctl">
+                <LogoThumb key={company.id} id={company.id} name={company.name} />
+                <input
+                  ref={logoInput}
+                  id="jbk-logo"
+                  className="jbk-file"
+                  type="file"
+                  accept={LOGO_ACCEPT}
+                  onChange={(e) => setLogo(e.target.files?.[0] ?? null)}
+                />
+              </span>
+              <FieldDescription>Only if the company has no logo yet or it is wrong. PNG, JPEG, WebP or SVG from the company's own site, at least 96 px wide, 300 KB at most. Saved for the company with the opening.</FieldDescription>
+            </Field>
+          )}
           <Field data-invalid={!!err('title') || undefined}>
             <FieldLabel htmlFor="jbk-title">Title</FieldLabel>
             <Input id="jbk-title" value={f.title} onChange={set('title')} placeholder="As the page writes it" maxLength={200} />

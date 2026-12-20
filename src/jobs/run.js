@@ -280,6 +280,8 @@ async function tick({ maxCompanies = 12 } = {}) {
     await require('./discover').maybeStep().catch((e) => console.warn('[jobs] discovery failed:', e.message));
     // Openings staff added by hand: closed at their Apply by or check-by date (src/jobs/manual.js).
     await require('./manual').closeExpired().catch((e) => console.warn('[jobs] manual sweep failed:', e.message));
+    // Logos fetched ahead of time and kept in the database (src/jobs/logo.js).
+    if (process.env.JOBS_LOGO_PREFETCH !== '0') await require('./logo').prefetch({ limit: 40 }).catch((e) => console.warn('[jobs] logo prefetch failed:', e.message));
     // PSU and government notices: every body's notices page, about once an hour.
     await require('./notices').watchAll().catch((e) => console.warn('[jobs] notices failed:', e.message));
     if (results.length) require('./feed').invalidate();

@@ -1,5 +1,5 @@
 {
- "_about": "Full-colour logos from svgl (MIT, https://github.com/pheralb/svgl at 69f2cee92685f6e933ac7b1d9c9ba81c56568ca2), matched by the company's own domain. Built by scripts/jobs/build-logos.mjs. Trademarks of their owners; used only to name the company.",
+ "_about": "Full-colour logos from svgl (MIT, https://github.com/pheralb/svgl at 69f2cee92685f6e933ac7b1d9c9ba81c56568ca2) and SVG Logos (CC0-1.0, https://github.com/gilbarbara/logos at 875d71c5a8e4aa90a33f8b3ea15b8945de9cc183), matched by the company's own domain. Built by scripts/jobs/build-logos.mjs. Trademarks of their owners; used only to name the company.",
  "logos": {
   "devin.ai": {
    "title": "Devin",
@@ -1072,6 +1072,426 @@
   "amux.ai": {
    "title": "Amux AI",
    "source": "svgl"
+  },
+  "adyen.com": {
+   "title": "Adyen",
+   "source": "svg-logos"
+  },
+  "aerospike.com": {
+   "title": "Aerospike",
+   "source": "svg-logos"
+  },
+  "airbyte.com": {
+   "title": "Airbyte",
+   "source": "svg-logos"
+  },
+  "airtable.com": {
+   "title": "Airtable",
+   "source": "svg-logos"
+  },
+  "akamai.com": {
+   "title": "Akamai",
+   "source": "svg-logos"
+  },
+  "amd.com": {
+   "title": "AMD",
+   "source": "svg-logos"
+  },
+  "americanexpress.com": {
+   "title": "American Express",
+   "source": "svg-logos"
+  },
+  "amplitude.com": {
+   "title": "Amplitude",
+   "source": "svg-logos"
+  },
+  "applitools.com": {
+   "title": "Applitools",
+   "source": "svg-logos"
+  },
+  "arm.com": {
+   "title": "Arm",
+   "source": "svg-logos"
+  },
+  "astronomer.io": {
+   "title": "Astronomer",
+   "source": "svg-logos"
+  },
+  "baseten.co": {
+   "title": "Baseten",
+   "source": "svg-logos"
+  },
+  "box.com": {
+   "title": "box",
+   "source": "svg-logos"
+  },
+  "braze.com": {
+   "title": "Braze",
+   "source": "svg-logos"
+  },
+  "broadcom.com": {
+   "title": "Broadcom",
+   "source": "svg-logos"
+  },
+  "browserstack.com": {
+   "title": "BrowserStack",
+   "source": "svg-logos"
+  },
+  "buildkite.com": {
+   "title": "Buildkite",
+   "source": "svg-logos"
+  },
+  "chargebee.com": {
+   "title": "Chargebee",
+   "source": "svg-logos"
+  },
+  "circleci.com": {
+   "title": "CircleCI",
+   "source": "svg-logos"
+  },
+  "clickhouse.com": {
+   "title": "ClickHouse",
+   "source": "svg-logos"
+  },
+  "coda.io": {
+   "title": "Coda",
+   "source": "svg-logos"
+  },
+  "contentful.com": {
+   "title": "Contentful",
+   "source": "svg-logos"
+  },
+  "coreweave.com": {
+   "title": "CoreWeave",
+   "source": "svg-logos"
+  },
+  "couchbase.com": {
+   "title": "Couchbase",
+   "source": "svg-logos"
+  },
+  "daily.co": {
+   "title": "Daily",
+   "source": "svg-logos"
+  },
+  "databricks.com": {
+   "title": "Databricks",
+   "source": "svg-logos"
+  },
+  "getdbt.com": {
+   "title": "dbt",
+   "source": "svg-logos"
+  },
+  "docusaurus.io": {
+   "title": "Docusaurus",
+   "source": "svg-logos"
+  },
+  "dynatrace.com": {
+   "title": "Dynatrace",
+   "source": "svg-logos"
+  },
+  "elevenlabs.io": {
+   "title": "ElevenLabs",
+   "source": "svg-logos"
+  },
+  "fastly.com": {
+   "title": "Fastly",
+   "source": "svg-logos"
+  },
+  "fireworks.ai": {
+   "title": "Fireworks",
+   "source": "svg-logos"
+  },
+  "google.com": {
+   "title": "Google",
+   "source": "svg-logos"
+  },
+  "pay.google.com": {
+   "title": "Google Pay",
+   "source": "svg-logos"
+  },
+  "grammarly.com": {
+   "title": "Grammarly",
+   "source": "svg-logos"
+  },
+  "gusto.com": {
+   "title": "Gusto",
+   "source": "svg-logos"
+  },
+  "harness.io": {
+   "title": "Harness",
+   "source": "svg-logos"
+  },
+  "hashicorp.com": {
+   "title": "HashiCorp",
+   "source": "svg-logos"
+  },
+  "hasura.io": {
+   "title": "Hasura",
+   "source": "svg-logos"
+  },
+  "hubspot.com": {
+   "title": "Hubspot",
+   "source": "svg-logos"
+  },
+  "huggingface.co": {
+   "title": "Hugging Face",
+   "source": "svg-logos"
+  },
+  "incident.io": {
+   "title": "Incident",
+   "source": "svg-logos"
+  },
+  "instagram.com": {
+   "title": "Instagram",
+   "source": "svg-logos"
+  },
+  "intel.com": {
+   "title": "Intel",
+   "source": "svg-logos"
+  },
+  "jfrog.com": {
+   "title": "JFrog",
+   "source": "svg-logos"
+  },
+  "katalon.com": {
+   "title": "Katalon",
+   "source": "svg-logos"
+  },
+  "khanacademy.org": {
+   "title": "Khan Academy",
+   "source": "svg-logos"
+  },
+  "konghq.com": {
+   "title": "Kong",
+   "source": "svg-logos"
+  },
+  "launchdarkly.com": {
+   "title": "LaunchDarkly",
+   "source": "svg-logos"
+  },
+  "lightstep.com": {
+   "title": "Lightstep",
+   "source": "svg-logos"
+  },
+  "livekit.io": {
+   "title": "LiveKit",
+   "source": "svg-logos"
+  },
+  "llamaindex.ai": {
+   "title": "LlamaIndex",
+   "source": "svg-logos"
+  },
+  "looker.com": {
+   "title": "Looker",
+   "source": "svg-logos"
+  },
+  "mastercard.com": {
+   "title": "Mastercard",
+   "source": "svg-logos"
+  },
+  "meta.com": {
+   "title": "Meta",
+   "source": "svg-logos"
+  },
+  "micron.com": {
+   "title": "Micron",
+   "source": "svg-logos"
+  },
+  "miro.com": {
+   "title": "Miro",
+   "source": "svg-logos"
+  },
+  "mixpanel.com": {
+   "title": "Mixpanel",
+   "source": "svg-logos"
+  },
+  "monday.com": {
+   "title": "Monday",
+   "source": "svg-logos"
+  },
+  "mozilla.org": {
+   "title": "Mozilla",
+   "source": "svg-logos"
+  },
+  "neo4j.com": {
+   "title": "Neo4j",
+   "source": "svg-logos"
+  },
+  "neon.tech": {
+   "title": "Neon",
+   "source": "svg-logos"
+  },
+  "netflix.com": {
+   "title": "Netflix",
+   "source": "svg-logos"
+  },
+  "newrelic.com": {
+   "title": "New Relic",
+   "source": "svg-logos"
+  },
+  "ngrok.com": {
+   "title": "ngrok",
+   "source": "svg-logos"
+  },
+  "okta.com": {
+   "title": "Okta",
+   "source": "svg-logos"
+  },
+  "opsgenie.com": {
+   "title": "OpsGenie",
+   "source": "svg-logos"
+  },
+  "oracle.com": {
+   "title": "Oracle",
+   "source": "svg-logos"
+  },
+  "pagerduty.com": {
+   "title": "PagerDuty",
+   "source": "svg-logos"
+  },
+  "pinecone.io": {
+   "title": "Pinecone",
+   "source": "svg-logos"
+  },
+  "pnpm.io": {
+   "title": "pnPM",
+   "source": "svg-logos"
+  },
+  "pusher.com": {
+   "title": "Pusher",
+   "source": "svg-logos"
+  },
+  "qualcomm.com": {
+   "title": "Qualcomm",
+   "source": "svg-logos"
+  },
+  "reddit.com": {
+   "title": "Reddit",
+   "source": "svg-logos"
+  },
+  "redhat.com": {
+   "title": "RedHat",
+   "source": "svg-logos"
+  },
+  "retool.com": {
+   "title": "Retool",
+   "source": "svg-logos"
+  },
+  "samsung.com": {
+   "title": "Samsung",
+   "source": "svg-logos"
+  },
+  "sap.com": {
+   "title": "SAP",
+   "source": "svg-logos"
+  },
+  "saucelabs.com": {
+   "title": "Sauce Labs",
+   "source": "svg-logos"
+  },
+  "scale.com": {
+   "title": "Scale AI",
+   "source": "svg-logos"
+  },
+  "segment.com": {
+   "title": "Segment",
+   "source": "svg-logos"
+  },
+  "singlestore.com": {
+   "title": "SingleStore",
+   "source": "svg-logos"
+  },
+  "snowflake.com": {
+   "title": "snowflake",
+   "source": "svg-logos"
+  },
+  "snyk.io": {
+   "title": "Snyk",
+   "source": "svg-logos"
+  },
+  "sourcegraph.com": {
+   "title": "Sourcegraph",
+   "source": "svg-logos"
+  },
+  "splunk.com": {
+   "title": "Splunk",
+   "source": "svg-logos"
+  },
+  "squareup.com": {
+   "title": "Square",
+   "source": "svg-logos"
+  },
+  "squarespace.com": {
+   "title": "Squarespace",
+   "source": "svg-logos"
+  },
+  "stytch.com": {
+   "title": "Stytch",
+   "source": "svg-logos"
+  },
+  "suse.com": {
+   "title": "Suse",
+   "source": "svg-logos"
+  },
+  "tableau.com": {
+   "title": "Tableau",
+   "source": "svg-logos"
+  },
+  "temporal.io": {
+   "title": "Temporal",
+   "source": "svg-logos"
+  },
+  "tidal.com": {
+   "title": "Tidal",
+   "source": "svg-logos"
+  },
+  "ubuntu.com": {
+   "title": "ubuntu",
+   "source": "svg-logos"
+  },
+  "upwork.com": {
+   "title": "Upwork",
+   "source": "svg-logos"
+  },
+  "visa.com": {
+   "title": "Visa",
+   "source": "svg-logos"
+  },
+  "vmware.com": {
+   "title": "VMware",
+   "source": "svg-logos"
+  },
+  "vwo.com": {
+   "title": "VWO",
+   "source": "svg-logos"
+  },
+  "weaviate.io": {
+   "title": "Weaviate",
+   "source": "svg-logos"
+  },
+  "wandb.ai": {
+   "title": "Weights & Biases",
+   "source": "svg-logos"
+  },
+  "wix.com": {
+   "title": "Wix",
+   "source": "svg-logos"
+  },
+  "yugabyte.com": {
+   "title": "YugabyteDB",
+   "source": "svg-logos"
+  },
+  "zapier.com": {
+   "title": "Zapier",
+   "source": "svg-logos"
+  },
+  "zendesk.com": {
+   "title": "Zendesk",
+   "source": "svg-logos"
+  },
+  "zoho.com": {
+   "title": "Zoho",
+   "source": "svg-logos"
   }
  }
 }
