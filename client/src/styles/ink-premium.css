@@ -256,9 +256,13 @@
 :root[data-ui='ink'] .ph-titles[data-tile] { display: flex; align-items: flex-start; gap: var(--s4); }
 :root[data-ui='ink'] .ph-titles-text { min-inline-size: 0; }
 :root[data-ui='ink'] .ph-tile { --pm-tile: 48px; margin-block-start: 2px; }
+/* A subject's own picture takes the tile's place (SubjectArt draws its own tile). */
+:root[data-ui='ink'] .ph-art { display: block; flex: none; inline-size: 56px; block-size: 56px; margin-block-start: 2px; }
+:root[data-ui='ink'] .ph-art > svg { display: block; inline-size: 100%; block-size: 100%; }
 @media (max-width: 639.98px) {
   :root[data-ui='ink'] .ph-titles[data-tile] { gap: var(--s3); }
   :root[data-ui='ink'] .ph-tile { --pm-tile: 36px; border-radius: var(--r-sm); }
+  :root[data-ui='ink'] .ph-art { inline-size: 40px; block-size: 40px; }
 }
 
 /* 6b. Sidebar tools (research note sidebar.md, round 2): "New" beside search, the light/dark switch in

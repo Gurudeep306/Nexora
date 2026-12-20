@@ -26,6 +26,7 @@ import { ErrorRow } from '@/components/page/ErrorRow'
 import { IndexTemplate } from '@/components/page/templates'
 import { ReadingLine } from '@/components/learn-kit'
 import { AreaTile, Section, StatCard } from '@/components/ink/premium'
+import { SubjectArt, hueFor } from '@/components/ink/SubjectArt'
 import { Icon } from '@/components/icon/Icon'
 import type { AreaHue } from '@/components/ink/areas'
 import type { PlatformContest } from '@/components/contests/types'
@@ -265,7 +266,12 @@ export default function InkHome() {
         <section aria-labelledby="home-continue-h" className="home-continue-wrap" data-area="learn">
           <div className="pm-card home-continue">
             <div className="home-continue-top">
-              <AreaTile icon={BookOpen} area="learn" />
+              {/* The subject's own picture when there is one to continue (or DSA to start); else the area's tile. */}
+              {cont?.subjectId || (!cont && first) ? (
+                <SubjectArt id={cont?.subjectId ?? 'dsa'} hue={hueFor(cont?.stream ?? 'core-cs')} size={40} className="home-art" />
+              ) : (
+                <AreaTile icon={BookOpen} area="learn" />
+              )}
               <h2 id="home-continue-h" className="home-h2">
                 {cont ? 'Continue learning' : 'Start here'}
               </h2>
