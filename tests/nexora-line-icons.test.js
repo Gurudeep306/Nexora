@@ -1,4 +1,4 @@
-// Nexora Line icons (docs/redesign/01 §6.5–6.8): 24 masters and their
+// Nexora Line icons (docs/redesign/01 §6.5–6.8): 25 masters and their
 // "-current" twins, linted as drawings, and the generated data kept in step.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -30,7 +30,7 @@ function points(d) {
   return out
 }
 
-test('there are exactly the 24 icons, each with a current twin', () => {
+test('there are exactly the 25 icons, each with a current twin', () => {
   const files = readdirSync(DIR).filter((f) => f.endsWith('.svg')).sort()
   assert.deepEqual(files, NAMES.flatMap((n) => [`${n}.svg`, `${n}-current.svg`]).sort())
 })
