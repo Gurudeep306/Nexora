@@ -47,7 +47,7 @@
 :root[data-ui='ink'] .lvx-faces > * { box-shadow: 0 0 0 2px var(--surface-1); border-radius: var(--r-full); }
 :root[data-ui='ink'] .lvx-room-go { display: inline-flex; align-items: center; gap: var(--s1); color: var(--link); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .lvx-room-wait { min-block-size: 132px; background-color: var(--surface-2); box-shadow: none; }
-:root[data-ui='ink'] .lvx-empty { padding: var(--s6); }
+:root[data-ui='ink'] .lvx-empty { padding: var(--card-pad); }
 :root[data-ui='ink'] .lvx-foot { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 
 /* Start a room (dialog) */

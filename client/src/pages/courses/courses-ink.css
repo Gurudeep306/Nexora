@@ -82,7 +82,7 @@
   flex-direction: column;
   gap: var(--s2);
   min-inline-size: 0;
-  padding: var(--s5);
+  padding: var(--card-pad);
   border-radius: var(--r-md);
   background-color: var(--surface-1);
   box-shadow: var(--shadow-1);

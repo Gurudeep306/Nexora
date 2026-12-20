@@ -33,7 +33,7 @@
 :root[data-ui='ink'] .xpk-grid { margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] .xpk-grid > li { display: grid; }
 :root[data-ui='ink'] .xpk-card { align-content: start; gap: var(--s2); padding: var(--s4) var(--s5); }
-:root[data-ui='ink'] .xpk-card-big { gap: var(--s2); padding: var(--s5); }
+:root[data-ui='ink'] .xpk-card-big { gap: var(--s2); padding: var(--card-pad); }
 :root[data-ui='ink'] .xpk-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-block-end: var(--s1); }
 :root[data-ui='ink'] .xpk-card-name { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); }
 :root[data-ui='ink'] .xpk-card:hover .xpk-card-name { color: var(--area-text); }

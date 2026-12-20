@@ -110,7 +110,7 @@
 }
 :root[data-ui='ink'] .fdi [role='feed'] > .space-y-3 { display: grid; gap: var(--s3); }
 :root[data-ui='ink'] .fdi .so-post.card {
-  padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+  padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
   transition: box-shadow var(--d-hover) var(--ease-hover);
 }
 :root[data-ui='ink'] .fdi .so-post.card:hover { background-color: var(--surface-1); box-shadow: var(--shadow-raise); }

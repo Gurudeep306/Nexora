@@ -311,16 +311,22 @@ from a range, since test files run in parallel and a clash fails the run.
   `/reset/<token>` and the reset APIs pass private mode. Tests:
   `tests/password-reset.test.js`.
 - **Profile** (`pages/ink/ProfileInk.tsx`, `profile-ink.css`; research
-  `docs/redesign/polish/research/profile.md`, owner's ask 2026-12-18): in the
-  landing's Brilliant look, with coloured tiles and moving parts allowed here.
-  The picture wears an animated frame (`components/profile/frames.tsx`, list in
-  `frameIds.ts` and `FRAMES` in `src/routes/social.js`, column
-  `social_profiles.frame`, default comet), and the default cover ("auto") is
-  one of the live "Ideas" covers (`coverIdeas.ts`, tested in
-  `tests/cover-frames.test.js`) that runs a real algorithm and says so. The
-  picture set is in `client/public/avatars/` (`lib/avatar.ts` and
-  `src/avatar-set.js` must list the same ids; credits
-  `docs/brand/avatars/CREDITS.md`).
+  `docs/redesign/polish/research/profile.md`). Owner's ask, 2026-12-20, which
+  replaces the colourful 2026-12-18 version: "most premium, with no fancy
+  things", and useful. Laid out like GitHub's profile: the member in a side
+  column (a still picture, name, bio, followers, facts, the level as one thin
+  bar), the sections under underline tabs. Neutral cards, colour only for state
+  and links; no cover, no animated frame, no coloured tiles. An empty section is
+  left out on someone else's profile; your own shows a short "Set up your
+  profile" list until each step is done. Edit profile no longer offers covers,
+  frames or accents (the saved columns stay; `components/profile/covers.tsx`,
+  `frames.tsx` and the cover files are now unused by the page). The picture
+  set is in `client/public/avatars/` (`lib/avatar.ts` and `src/avatar-set.js`
+  must list the same ids; credits `docs/brand/avatars/CREDITS.md`).
+- **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
+  inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
+  corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New
+  cards use `var(--card-pad)`, never `--s5`/`--s6` padding or a larger corner.
 - **The Field Journal kit** carries the landing look into the app (the
   Field Journal *theme* itself was retired in 2026-11; Himalaya is now the
   default): the shared `ed-*` classes in `styles/journal.css`, kit

@@ -44,7 +44,7 @@
 @media (pointer: coarse) { :root[data-ui='ink'] .ghi-check { inline-size: 24px; block-size: 24px; } }
 
 /* The question of the day: the one filled surface in the column. */
-:root[data-ui='ink'] .ghi-daily { display: grid; gap: var(--s3); padding: var(--s5); border: 1px solid transparent; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .ghi-daily { display: grid; gap: var(--s3); padding: var(--card-pad); border: 1px solid transparent; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
 :root[data-ui='ink'] .ghi-daily .ghi-h { margin: 0; }
 :root[data-ui='ink'] .ghi-daily-stem { margin: 0; color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
 :root[data-ui='ink'] .ghi-daily-foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--s3); }
