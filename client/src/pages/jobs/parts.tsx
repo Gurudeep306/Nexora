@@ -6,7 +6,7 @@
 */
 import { memo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Bookmark, BookmarkCheck, BriefcaseBusiness, CalendarClock, GraduationCap, Laptop, MapPin, Wallet } from '@/components/icon/lucide'
+import { Bookmark, BookmarkCheck, BriefcaseBusiness, ChevronRight, CalendarClock, GraduationCap, Laptop, MapPin, Wallet } from '@/components/icon/lucide'
 import { initials, monogramTone } from '@/components/sc/monogram'
 import { cn } from '@/lib/utils'
 import { logoUrl } from './jobsApi'
@@ -147,6 +147,7 @@ export const JobRow = memo(function JobRow({ job, saved, onSave, index, hideComp
           <BookmarkCheck className="jb-item-saved" aria-label="Saved" />
         ) : null}
       </div>
+      <ChevronRight className="jb-item-go" aria-hidden="true" />
     </div>
   )
 })

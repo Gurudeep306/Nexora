@@ -48,6 +48,15 @@ const SORTS: { value: Sort | ''; label: string }[] = [
   { value: 'pay', label: 'Highest pay' },
   { value: 'exp', label: 'Least experience' },
 ]
+/** The searches students make most, one tap each. */
+const PICKS: { label: string; set: Partial<JobFilters> }[] = [
+  { label: 'Internships', set: { type: ['internship'] } },
+  { label: 'Freshers', set: { exp: '0-1' } },
+  { label: 'Remote', set: { workplace: ['remote'] } },
+  { label: 'Pay stated', set: { payStated: true } },
+  { label: 'Closing this week', set: { closing: 7 } },
+  { label: 'Posted today', set: { posted: 1 } },
+]
 const WHERE: { value: Where; label: string }[] = [
   { value: 'india', label: 'In India' },
   { value: 'abroad', label: 'Abroad' },
@@ -211,6 +220,17 @@ export default function JobsFeedPage() {
         />
         {!phone && whereSelect}
       </div>
+
+      {applied.length === 0 && !f.q && (
+        <nav className="jb-picks" aria-label="Quick picks">
+          <span>Quick picks</span>
+          {PICKS.map((p) => (
+            <button key={p.label} type="button" onClick={() => apply({ ...f, ...p.set })}>
+              {p.label}
+            </button>
+          ))}
+        </nav>
+      )}
 
       {phone ? (
         <div className="jb-phone-tools">

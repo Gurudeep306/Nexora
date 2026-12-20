@@ -89,6 +89,7 @@ export function Hero({ data }: { data: JobDetail }) {
             </Chip>
           )}
           {o.version > 1 && <Chip title="The company changed this opening after we first saw it.">Updated</Chip>}
+          {o.closesAt && <span className="jo-when">Posted {agoWords(o.postedAt || o.firstSeen)}</span>}
         </div>
       </div>
     </header>
@@ -170,6 +171,21 @@ export function ApplyPanel({ data, track, onSave, onShare, onReport, saving }: {
         </dl>
         <p className="jo-note">Only what the posting states. Nothing is estimated.</p>
       </div>
+      {data.company && (
+        <div className="jo-company">
+          <div className="jo-company-top">
+            <CompanyLogo id={data.company.id} name={data.company.name} />
+            <span className="jo-company-name">
+              {data.company.name}
+              {data.company.hq && <span>{data.company.hq}</span>}
+            </span>
+          </div>
+          {data.company.about && <p>{data.company.about}</p>}
+          <Link className="jo-more" to={companyHref(data.company.id)}>
+            {data.company.open_count > 1 ? `All ${data.company.open_count} open roles` : 'About this company'}
+          </Link>
+        </div>
+      )}
       {o.skills.length > 0 && (
         <div className="jo-panel-skills">
           <p className="jo-panel-h">Skills it asks for</p>
