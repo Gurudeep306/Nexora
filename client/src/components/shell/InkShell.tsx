@@ -105,6 +105,14 @@ export function InkShell() {
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [panelParam, paletteParam, keysParam])
+  // The Inbox as a phone or tablet sheet covers the whole page, so it is never brought back on a new
+  // page or a reload (a remembered sheet trapped people in the Inbox; owner, 2026-12-20). Docked or
+  // floating beside the page it stays remembered. ?panel=inbox still opens it.
+  const sheetMode = usePanelMode() === 'sheet'
+  useEffect(() => {
+    if (sheetMode && !panelParam && getShell().device.rightPanel === 'inbox') setDevice({ rightPanel: null })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, sheetMode])
   const setYouOpen = useCallback(
     (open: boolean) =>
       setParams(
