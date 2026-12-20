@@ -61,11 +61,11 @@
 }
 /* Rows: hairlines between them; the first and last take the list's corners. */
 :root[data-ui='ink'] .wlk-card[data-kind='row'] + .wlk-card[data-kind='row']::before { content: ''; position: absolute; inset-inline: 66px 16px; inset-block-start: 0; block-size: var(--hair-w); background-color: var(--lp-hair); }
-:root[data-ui='ink'] .wlk-card[data-kind='row']:first-child { border-start-start-radius: 16px; border-start-end-radius: 16px; }
-:root[data-ui='ink'] .wlk-card[data-kind='row']:last-child { border-end-start-radius: 16px; border-end-end-radius: 16px; }
+:root[data-ui='ink'] .wlk-card[data-kind='row']:first-child { border-start-start-radius: 16px; border-start-end-radius: 16px; } /* ink-allow radius: the sign-in frame's fields, owner's Brilliant look 2026-12-18 */
+:root[data-ui='ink'] .wlk-card[data-kind='row']:last-child { border-end-start-radius: 16px; border-end-end-radius: 16px; } /* ink-allow radius: the sign-in frame's fields, owner's Brilliant look 2026-12-18 */
 :root[data-ui='ink'] .wlk-card[data-kind='row']:hover { background-color: color-mix(in oklab, var(--lp-card) 55%, transparent); }
 :root[data-ui='ink'] .wlk-card[data-kind='row'][data-checked] {
-  z-index: 1; border-radius: 14px; background-color: var(--lp-card);
+  z-index: 1; border-radius: 14px; background-color: var(--lp-card); /* ink-allow radius: the sign-in frame's fields, owner's Brilliant look 2026-12-18 */
   box-shadow: inset 0 0 0 1.5px var(--text), 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 20px -12px rgb(0 0 0 / 0.3);
 }
 /* A chosen row hides the hairlines on either side of it. */
@@ -86,7 +86,7 @@
 :root[data-ui='ink'] .wlk-card:active { transform: scale(0.995); }
 
 :root[data-ui='ink'] .wlk-card-icon {
-  display: inline-grid; place-items: center; flex: none; inline-size: 38px; block-size: 38px; border-radius: 10px;
+  display: inline-grid; place-items: center; flex: none; inline-size: 38px; block-size: 38px; border-radius: 10px; /* ink-allow radius: the sign-in frame's fields, owner's Brilliant look 2026-12-18 */
   background-color: var(--lp-card); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--lp-hair), 0 1px 1px rgb(0 0 0 / 0.04);
   transition: color 160ms var(--ease-hover), background-color 160ms var(--ease-hover);
 }
@@ -164,7 +164,7 @@
 :root[data-ui='ink'] .wlk-start-crumb { font-size: var(--t-cap); color: var(--text-2); font-weight: 600; }
 :root[data-ui='ink'] .wlk-start-title { font: 500 20px / 26px var(--font-read); }
 :root[data-ui='ink'] .wlk-start-size { font-size: var(--t-sm); color: var(--text-2); }
-:root[data-ui='ink'] .wlk-start-go { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; flex: none; border-radius: 10px; background-color: var(--lp-card); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--lp-hair); }
+:root[data-ui='ink'] .wlk-start-go { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; flex: none; border-radius: 10px; background-color: var(--lp-card); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--lp-hair); } /* ink-allow radius: the sign-in frame's fields, owner's Brilliant look 2026-12-18 */
 :root[data-ui='ink'] .wlk-start-sk { block-size: 84px; cursor: default; background-color: var(--lp-bg); box-shadow: inset 0 0 0 1px var(--lp-hair); animation: wlk-pulse 1.4s ease-in-out infinite; }
 @keyframes wlk-pulse { 50% { opacity: 0.6; } }
 
