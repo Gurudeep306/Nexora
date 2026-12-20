@@ -42,7 +42,7 @@ export function SidebarGlide({ scrollRef, rail }: { scrollRef: RefObject<HTMLDiv
         const h = sub ? 14 : 18
         setSpot((prev) => ({
           moving: !!prev,
-          x: line ? line.left - box.left - 1 : r.left - box.left - 6,
+          x: line ? line.left - box.left - 1 : r.left - box.left - 5,
           y: r.top - box.top + scroll.scrollTop + (r.height - h) / 2,
           h,
           area: el.closest<HTMLElement>('[data-area]')?.dataset.area ?? null,
