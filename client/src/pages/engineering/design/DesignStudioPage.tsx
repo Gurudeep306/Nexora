@@ -27,7 +27,7 @@ import { PageHeader } from '@/components/ui'
 import { Badge } from '@/components/sc/badge'
 import { Button } from '@/components/sc/button'
 import { Input } from '@/components/sc/input'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Switch } from '@/components/sc/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/sc/tabs'
 import { Textarea } from '@/components/sc/textarea'
@@ -265,15 +265,15 @@ function OpenBar({ t, onOpen }: { t: Translator; onOpen: (d: StudioDesign, guide
     <form className={solid('sd-open')} onSubmit={submit}>
       <label className="sd-field">
         <span className="sd-label">{t('eng.ui.design.open.title')}</span>
-        <NativeSelect aria-label={t('eng.ui.design.open.title')} className="sd-select" value={choice} onChange={(e) => setChoice(e.target.value)}>
-          <NativeSelectOption value="guided">{t('eng.ui.design.open.guided')}</NativeSelectOption>
-          <NativeSelectOption value="empty">{t('eng.ui.design.open.empty')}</NativeSelectOption>
+        <Dropdown aria-label={t('eng.ui.design.open.title')} className="sd-select" value={choice} onChange={(e) => setChoice(e.target.value)}>
+          <option value="guided">{t('eng.ui.design.open.guided')}</option>
+          <option value="empty">{t('eng.ui.design.open.empty')}</option>
           {Object.entries(REFERENCES).map(([id, d]) => (
-            <NativeSelectOption key={id} value={id}>
+            <option key={id} value={id}>
               {d.title}
-            </NativeSelectOption>
+            </option>
           ))}
-        </NativeSelect>
+        </Dropdown>
       </label>
       <Button type="submit" variant="secondary" className="el-touch">
         {t('eng.ui.design.open.load')}
@@ -495,13 +495,13 @@ function BuildTab({ t, design, setDesign, selected, setSelected, issues }: { t: 
           <form className="sd-form" onSubmit={add}>
             <label className="sd-field">
               <span className="sd-label">{t('eng.ui.design.build.kind')}</span>
-              <NativeSelect aria-label={t('eng.ui.design.build.kind')} className="sd-select" value={type} onChange={(e) => setType(e.target.value as BlockType)}>
+              <Dropdown aria-label={t('eng.ui.design.build.kind')} className="sd-select" value={type} onChange={(e) => setType(e.target.value as BlockType)}>
                 {BLOCK_TYPES.map((k) => (
-                  <NativeSelectOption key={k} value={k}>
+                  <option key={k} value={k}>
                     {t(`eng.ui.design.block.${k}`)}
-                  </NativeSelectOption>
+                  </option>
                 ))}
-              </NativeSelect>
+              </Dropdown>
             </label>
             <label className="sd-field">
               <span className="sd-label">{t('eng.ui.design.build.name')}</span>
@@ -552,23 +552,23 @@ function BuildTab({ t, design, setDesign, selected, setSelected, issues }: { t: 
           <form className="sd-form sd-form-row" onSubmit={link}>
             <label className="sd-field">
               <span className="sd-label">{t('eng.ui.design.build.from')}</span>
-              <NativeSelect aria-label={t('eng.ui.design.build.from')} className="sd-select" value={from} onChange={(e) => setFrom(e.target.value)}>
+              <Dropdown aria-label={t('eng.ui.design.build.from')} className="sd-select" value={from} onChange={(e) => setFrom(e.target.value)}>
                 {design.blocks.map((b) => (
-                  <NativeSelectOption key={b.id} value={b.id}>
+                  <option key={b.id} value={b.id}>
                     {b.name}
-                  </NativeSelectOption>
+                  </option>
                 ))}
-              </NativeSelect>
+              </Dropdown>
             </label>
             <label className="sd-field">
               <span className="sd-label">{t('eng.ui.design.build.to')}</span>
-              <NativeSelect aria-label={t('eng.ui.design.build.to')} className="sd-select" value={to} onChange={(e) => setTo(e.target.value)}>
+              <Dropdown aria-label={t('eng.ui.design.build.to')} className="sd-select" value={to} onChange={(e) => setTo(e.target.value)}>
                 {design.blocks.map((b) => (
-                  <NativeSelectOption key={b.id} value={b.id}>
+                  <option key={b.id} value={b.id}>
                     {b.name}
-                  </NativeSelectOption>
+                  </option>
                 ))}
-              </NativeSelect>
+              </Dropdown>
             </label>
             <Button type="submit" variant="secondary" className="el-touch" disabled={!from || !to || from === to}>
               {t('eng.ui.design.build.link-button')}
@@ -654,13 +654,13 @@ function Settings({ t, block, setDesign }: { t: Translator; block: Block; setDes
                 <label className="sd-field" htmlFor={id}>
                   <span className="sd-label">{t(settingMessage(k))}</span>
                   {s.kind === 'choice' ? (
-                    <NativeSelect aria-label={t(settingMessage(k))} id={id} className="sd-select" value={String(v)} aria-describedby={`${id}-d`} onChange={(e) => set(k, e.target.value)}>
+                    <Dropdown aria-label={t(settingMessage(k))} id={id} className="sd-select" value={String(v)} aria-describedby={`${id}-d`} onChange={(e) => set(k, e.target.value)}>
                       {s.options.map((o) => (
-                        <NativeSelectOption key={o} value={o}>
+                        <option key={o} value={o}>
                           {t(`eng.ui.design.option.${o}`)}
-                        </NativeSelectOption>
+                        </option>
                       ))}
-                    </NativeSelect>
+                    </Dropdown>
                   ) : (
                     <Input
                       id={id}
@@ -791,7 +791,7 @@ function RunTab({ t, design, setDesign, run, stale, previous, running, canRun, o
           <div className="sd-form sd-form-row">
             <label className="sd-field">
               <span className="sd-label">{t('eng.ui.design.run.pattern')}</span>
-              <NativeSelect
+              <Dropdown
                 aria-label={t('eng.ui.design.run.pattern')}
                 className="sd-select"
                 value={design.traffic.pattern}
@@ -803,11 +803,11 @@ function RunTab({ t, design, setDesign, run, stale, previous, running, canRun, o
                 }}
               >
                 {PATTERNS.map((p) => (
-                  <NativeSelectOption key={p} value={p}>
+                  <option key={p} value={p}>
                     {t(`eng.ui.design.pattern.${p}`)}
-                  </NativeSelectOption>
+                  </option>
                 ))}
-              </NativeSelect>
+              </Dropdown>
             </label>
             <label className="sd-field">
               <span className="sd-label">{t('eng.ui.design.run.seconds')}</span>
@@ -920,36 +920,36 @@ function Failures({ t, design, setDesign, nameOf }: { t: Translator; design: Stu
       <form className="sd-form" onSubmit={add}>
         <label className="sd-field">
           <span className="sd-label">{t('eng.ui.design.run.failure-kind')}</span>
-          <NativeSelect aria-label={t('eng.ui.design.run.failure-kind')} className="sd-select" value={kind} onChange={(e) => setKind(e.target.value as StudioFailure['kind'])}>
+          <Dropdown aria-label={t('eng.ui.design.run.failure-kind')} className="sd-select" value={kind} onChange={(e) => setKind(e.target.value as StudioFailure['kind'])}>
             {FAILURE_KINDS.map((k) => (
-              <NativeSelectOption key={k} value={k}>
+              <option key={k} value={k}>
                 {t(`eng.ui.design.failure.${k}`)}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </label>
         <label className="sd-field">
           <span className="sd-label">{t('eng.ui.design.run.failure-block')}</span>
-          <NativeSelect aria-label={t('eng.ui.design.run.failure-block')} className="sd-select" value={blockId} onChange={(e) => setBlock(e.target.value)}>
+          <Dropdown aria-label={t('eng.ui.design.run.failure-block')} className="sd-select" value={blockId} onChange={(e) => setBlock(e.target.value)}>
             {targets.map((b) => (
-              <NativeSelectOption key={b.id} value={b.id}>
+              <option key={b.id} value={b.id}>
                 {b.name}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </label>
         {kind === 'partition' && (
           <label className="sd-field">
             <span className="sd-label">{t('eng.ui.design.run.failure-other')}</span>
-            <NativeSelect aria-label={t('eng.ui.design.run.failure-other')} className="sd-select" value={otherId} onChange={(e) => setOther(e.target.value)}>
+            <Dropdown aria-label={t('eng.ui.design.run.failure-other')} className="sd-select" value={otherId} onChange={(e) => setOther(e.target.value)}>
               {design.blocks
                 .filter((b) => b.id !== blockId)
                 .map((b) => (
-                  <NativeSelectOption key={b.id} value={b.id}>
+                  <option key={b.id} value={b.id}>
                     {b.name}
-                  </NativeSelectOption>
+                  </option>
                 ))}
-            </NativeSelect>
+            </Dropdown>
           </label>
         )}
         {kind === 'slow' && (

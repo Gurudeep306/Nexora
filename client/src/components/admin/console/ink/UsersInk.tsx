@@ -36,6 +36,7 @@ import { formatNumber } from '@/lib/utils'
 import type { AdminMe, AdminUserRow } from '../../types'
 import { FILTER_FIELDS, activeFilters, bulkSummary, filtersFrom, queryString, seenLabel, statusOf, toQuery, type FilterField, type Sort, type UserFilters } from './users'
 import './users-ink.css'
+import { Dropdown } from '@/components/sc/dropdown'
 
 const PAGE = 25
 const ROLE_WORD: Record<string, string> = { owner: 'Owner', admin: 'Admin', moderator: 'Moderator', teacher: 'Teacher', member: 'Member' }
@@ -486,11 +487,11 @@ function SuspendDialog({ open, onOpenChange, count, onSuspend }: { open: boolean
         >
           <label className="usr-field">
             <span>For</span>
-            <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+            <Dropdown value={days} onChange={(e) => setDays(Number(e.target.value))}>
               <option value={1}>1 day</option>
               <option value={7}>7 days</option>
               <option value={30}>30 days</option>
-            </select>
+            </Dropdown>
           </label>
           <label className="usr-field">
             <span>Reason (they see this)</span>

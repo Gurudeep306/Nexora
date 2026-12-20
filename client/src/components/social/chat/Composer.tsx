@@ -2,7 +2,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useSta
 import { BarChart3, Code2, DoorOpen, Link2, Loader2, Mic, Paperclip, Plus, Send, Share2, Square, Trash2, X } from 'lucide-react'
 import type { Socket } from 'socket.io-client'
 import { useToast } from '@/components/ui'
-import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/Menu'
+import { ActionMenu } from '@/components/sc/dropdown'
 import { api, ApiError } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { chatDraftKey, readDraft, writeDraft } from '@/lib/useDraft'
@@ -302,37 +302,30 @@ export const Composer = forwardRef<
       ) : (
         <div className="chat-composer-row">
           {!editing && (
-            <Menu>
-              <MenuTrigger asChild>
+            <ActionMenu
+              align="start"
+              side="top"
+              trigger={
                 <button type="button" className="chat-act" aria-label="Add">
                   <Plus className="size-5" aria-hidden="true" />
                 </button>
-              </MenuTrigger>
-              <MenuContent align="start" side="top">
-                <MenuItem onSelect={() => fileInput.current?.click()}>
-                  <Paperclip className="size-4" /> A file or picture
-                </MenuItem>
-                <MenuItem onSelect={onShare}>
-                  <Share2 className="size-4" /> A problem, solution, contest or GATE question
-                </MenuItem>
-                {conv.kind === 'group' && (
-                  <MenuItem onSelect={onPoll}>
-                    <BarChart3 className="size-4" /> A poll
-                  </MenuItem>
-                )}
-                <MenuItem onSelect={onSolveTogether}>
-                  <DoorOpen className="size-4" /> Solve together (a solve room)
-                </MenuItem>
-                <MenuItem
-                  onSelect={() => {
+              }
+              items={[
+                { key: 'file', icon: <Paperclip />, label: 'A file or picture', onSelect: () => fileInput.current?.click() },
+                { key: 'share', icon: <Share2 />, label: 'A problem, solution, contest or GATE question', onSelect: onShare },
+                conv.kind === 'group' && { key: 'poll', icon: <BarChart3 />, label: 'A poll', onSelect: onPoll },
+                { key: 'room', icon: <DoorOpen />, label: 'Solve together', description: 'Opens a solve room', onSelect: onSolveTogether },
+                {
+                  key: 'code',
+                  icon: <Code2 />,
+                  label: 'A code block',
+                  onSelect: () => {
                     setText((t) => `${t}${t && !t.endsWith('\n') ? '\n' : ''}\`\`\`cpp\n\n\`\`\``)
                     requestAnimationFrame(() => area.current?.focus())
-                  }}
-                >
-                  <Code2 className="size-4" /> A code block
-                </MenuItem>
-              </MenuContent>
-            </Menu>
+                  },
+                },
+              ]}
+            />
           )}
           <input ref={fileInput} type="file" className="sr-only" tabIndex={-1} aria-hidden="true" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,.txt,.md,.c,.h,.cpp,.hpp,.cc,.py,.java,.js,.ts,.go,.rs,.kt,.cs,.rb,.php,.swift,.json,.csv,.sql,.sh,.in,.out,.log" onChange={(e) => e.target.files && void addFiles([...e.target.files]).finally(() => { if (fileInput.current) fileInput.current.value = '' })} />
           <label className="sr-only" htmlFor={`chat-box-${conv.id}`}>

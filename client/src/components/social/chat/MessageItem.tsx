@@ -18,7 +18,8 @@ import {
   Trash2,
 } from 'lucide-react'
 import { Avatar } from '@/components/ui'
-import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Popover, PopoverContent, PopoverTrigger } from '@/components/ui/Menu'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/Menu'
+import { ActionMenu } from '@/components/sc/dropdown'
 import { api, assetUrl } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { CodeBlock, RichText } from './RichText'
@@ -386,49 +387,23 @@ export const MessageItem = memo(function MessageItem({
             <button type="button" className="chat-act" aria-label="Reply" onClick={() => actions.reply(m)}>
               <CornerUpLeft className="size-4" aria-hidden="true" />
             </button>
-            <Menu>
-              <MenuTrigger asChild>
+            <ActionMenu
+              trigger={
                 <button type="button" className="chat-act" aria-label="More">
                   <MoreHorizontal className="size-4" aria-hidden="true" />
                 </button>
-              </MenuTrigger>
-              <MenuContent>
-                {m.body && (
-                  <MenuItem onSelect={() => void navigator.clipboard?.writeText(m.body)}>
-                    <Copy className="size-4" /> Copy text
-                  </MenuItem>
-                )}
-                {mine && m.kind === 'text' && (
-                  <MenuItem onSelect={() => actions.edit(m)}>
-                    <Pencil className="size-4" /> Edit
-                  </MenuItem>
-                )}
-                {m.kind === 'text' && (
-                  <MenuItem onSelect={() => actions.forward(m)}>
-                    <Forward className="size-4" /> Forward
-                  </MenuItem>
-                )}
-                <MenuItem onSelect={() => actions.save(m)}>
-                  {saved ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />} {saved ? 'Remove from saved' : 'Save'}
-                </MenuItem>
-                {canPin && (
-                  <MenuItem onSelect={() => actions.pin(m)}>
-                    {m.pinnedAt ? <PinOff className="size-4" /> : <Pin className="size-4" />} {m.pinnedAt ? 'Unpin' : 'Pin'}
-                  </MenuItem>
-                )}
-                {(!mine || canDelete) && <MenuSeparator />}
-                {!mine && (
-                  <MenuItem onSelect={() => actions.report(m)}>
-                    <Flag className="size-4" /> Report
-                  </MenuItem>
-                )}
-                {canDelete && (
-                  <MenuItem onSelect={() => actions.remove(m)} className="text-state-error">
-                    <Trash2 className="size-4" /> Delete
-                  </MenuItem>
-                )}
-              </MenuContent>
-            </Menu>
+              }
+              items={[
+                !!m.body && { key: 'copy', icon: <Copy />, label: 'Copy text', onSelect: () => void navigator.clipboard?.writeText(m.body) },
+                mine && m.kind === 'text' && { key: 'edit', icon: <Pencil />, label: 'Edit', onSelect: () => actions.edit(m) },
+                m.kind === 'text' && { key: 'forward', icon: <Forward />, label: 'Forward', onSelect: () => actions.forward(m) },
+                { key: 'save', icon: saved ? <BookmarkCheck /> : <Bookmark />, label: saved ? 'Remove from saved' : 'Save', onSelect: () => actions.save(m) },
+                canPin && { key: 'pin', icon: m.pinnedAt ? <PinOff /> : <Pin />, label: m.pinnedAt ? 'Unpin' : 'Pin', onSelect: () => actions.pin(m) },
+                (!mine || canDelete) && { kind: 'separator', key: 'sep' },
+                !mine && { key: 'report', icon: <Flag />, label: 'Report', onSelect: () => actions.report(m) },
+                canDelete && { key: 'delete', icon: <Trash2 />, label: 'Delete', danger: true, onSelect: () => actions.remove(m) },
+              ]}
+            />
           </div>
         )}
       </div>

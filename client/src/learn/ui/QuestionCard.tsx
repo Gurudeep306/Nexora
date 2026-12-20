@@ -21,7 +21,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 // Under Ink a lesson's check takes the question kit's Ink look (03-learn §A8), with notes lessons.
 import '@/gate/ink/gate-question-ink.css'
 import './learn-ink.css'
@@ -425,20 +425,20 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
                       <Markdown md={l} className="[&_p]:!m-0" />
                     </span>
                     <ArrowRight className="qc-grip hidden sm:block" aria-hidden="true" />
-                    <NativeSelect
+                    <Dropdown
                       value={pairs[i]}
                       disabled={locked}
                       onChange={(e) => setPairs((p) => p.map((x, j) => (j === i ? e.target.value : x)))}
                       className="w-full sm:w-auto sm:min-w-[170px]"
                       aria-label={`Match for ${l}`}
                     >
-                      <NativeSelectOption value="">Choose…</NativeSelectOption>
+                      <option value="">Choose…</option>
                       {rightShuffled.map((r) => (
-                        <NativeSelectOption key={r} value={r}>
+                        <option key={r} value={r}>
                           {r}
-                        </NativeSelectOption>
+                        </option>
                       ))}
-                    </NativeSelect>
+                    </Dropdown>
                   </div>
                 )
               })}

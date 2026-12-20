@@ -7,7 +7,7 @@
 import { Volume2 } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { RadioChoice, RadioGroup } from '@/components/sc/radio-group'
 import { Segmented } from '@/components/sc/segmented'
 import { SwitchField } from '@/components/sc/switch'
@@ -109,14 +109,14 @@ function Engines() {
       </div>
       {natural?.available && (prefs.engine === 'natural' || prefs.engine === 'auto') && voices.length > 0 && (
         <Row id="voice-name" label="Natural voice" htmlFor="st-voice-name">
-          <NativeSelect id="st-voice-name" value={prefs.voice && voices.some((v) => v.id === prefs.voice) ? prefs.voice : ''} onChange={(e) => setPrefs({ voice: e.target.value })}>
-            <NativeSelectOption value="">{voices[0].label} (default)</NativeSelectOption>
+          <Dropdown id="st-voice-name" value={prefs.voice && voices.some((v) => v.id === prefs.voice) ? prefs.voice : ''} onChange={(e) => setPrefs({ voice: e.target.value })}>
+            <option value="">{voices[0].label} (default)</option>
             {voices.slice(1).map((v) => (
-              <NativeSelectOption key={v.id} value={v.id}>
+              <option key={v.id} value={v.id}>
                 {v.label}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </Row>
       )}
       {!kokoroReady && (

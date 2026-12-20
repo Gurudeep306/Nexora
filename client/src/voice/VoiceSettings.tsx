@@ -12,6 +12,7 @@ import { KOKORO_MB, loadKokoro, naturalVoices, speak } from './speak'
 import { deviceInfo, removeBrain, startBrain, useBrain } from './brain/brain'
 import { downloadMb, pickTier, unsupportedWhy, type DeviceInfo, type Tier } from './brain/tiers'
 import './voice.css'
+import { Dropdown } from '@/components/sc/dropdown'
 
 export function VoiceSettings() {
   const { user } = useAuth()
@@ -129,14 +130,14 @@ function VoicePicker() {
       {natural?.available && (prefs.engine === 'natural' || prefs.engine === 'auto') && voices.length > 0 && (
         <label className="vc-select">
           <span>Voice</span>
-          <select value={prefs.voice && voices.some((v) => v.id === prefs.voice) ? prefs.voice : ''} onChange={(e) => setPrefs({ voice: e.target.value })}>
+          <Dropdown value={prefs.voice && voices.some((v) => v.id === prefs.voice) ? prefs.voice : ''} onChange={(e) => setPrefs({ voice: e.target.value })}>
             <option value="">{voices[0].label} (default)</option>
             {voices.slice(1).map((v) => (
               <option key={v.id} value={v.id}>
                 {v.label}
               </option>
             ))}
-          </select>
+          </Dropdown>
         </label>
       )}
       <label>

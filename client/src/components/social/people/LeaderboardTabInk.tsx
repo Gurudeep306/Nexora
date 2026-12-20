@@ -9,7 +9,7 @@
 */
 import { Link, useSearchParams } from 'react-router-dom'
 import { PersonAvatar } from '@/components/sc/avatar'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Delayed } from '@/components/page/Delayed'
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
@@ -74,13 +74,13 @@ export function LeaderboardTabInk({ me, onFind }: { me: string; onFind: () => vo
           ))}
         </nav>
         <div className="lbi-controls">
-          <NativeSelect aria-label="Period" value={period} onChange={(e) => set('period', e.target.value as Period)} size="sm">
+          <Dropdown aria-label="Period" value={period} onChange={(e) => set('period', e.target.value as Period)} size="sm">
             {PERIODS.map((p) => (
-              <NativeSelectOption key={p.id} value={p.id}>
+              <option key={p.id} value={p.id}>
                 {p.label}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
           <div className="lbi-scope" role="radiogroup" aria-label="Who">
             {SCOPES.map((s) => (
               <button key={s.id} type="button" role="radio" aria-checked={scope === s.id} className="lbi-scope-item" onClick={() => set('scope', s.id)}>

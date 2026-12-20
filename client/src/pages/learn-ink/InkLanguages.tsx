@@ -12,7 +12,7 @@ import { useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
 import { IndexTemplate } from '@/components/page/templates'
 import { Segmented } from '@/components/sc/segmented'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { SearchInput } from '@/components/ui'
 import { IndexRow, ReadingLine } from '@/components/learn-kit'
 import { useViewport } from '@/components/shell/useViewport'
@@ -76,13 +76,13 @@ export default function InkLanguages() {
     >
       <div className="lc-lang">
         {vp === 'phone' ? (
-          <NativeSelect aria-label="Language" value={lang} onChange={(e) => isPlLang(e.target.value) && choose(e.target.value)}>
+          <Dropdown aria-label="Language" value={lang} onChange={(e) => isPlLang(e.target.value) && choose(e.target.value)}>
             {PL_LANGS.map((l) => (
-              <NativeSelectOption key={l.id} value={l.id}>
+              <option key={l.id} value={l.id}>
                 {l.label}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         ) : (
           <Segmented label="Language" value={lang} onValueChange={choose} options={PL_LANGS.map((l) => ({ value: l.id, label: l.label, content: l.label }))} />
         )}

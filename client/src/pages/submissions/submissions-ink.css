@@ -12,7 +12,7 @@
 :root[data-ui='ink'] .isb-pop { inline-size: min(20rem, calc(100vw - 2 * var(--s4))); }
 :root[data-ui='ink'] .isb-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 :root[data-ui='ink'] .isb-field { display: grid; gap: var(--s1); min-inline-size: 0; font-size: var(--t-sm); color: var(--text-2); }
-:root[data-ui='ink'] .isb-field [data-slot='native-select-wrapper'] { inline-size: 100%; }
+:root[data-ui='ink'] .isb-field [data-slot='dropdown'] { inline-size: 100%; }
 :root[data-ui='ink'] .isb-dates { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); }
 :root[data-ui='ink'] .isb-date { block-size: 32px; padding: 0 var(--s2); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: inherit; font-size: var(--t-sm); }
 :root[data-ui='ink'] .isb-date:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }

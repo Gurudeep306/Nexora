@@ -15,6 +15,7 @@ import { useApi } from '@/hooks/useApi'
 import { api, ApiError } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { useInk } from '@/lib/ink'
+import { Dropdown } from '@/components/sc/dropdown'
 
 const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) => ({ default: m.CodeEditor })))
 
@@ -472,14 +473,14 @@ function TestsTab({ draft, update, startJob, job }: { draft: Draft; update: Upd;
         <div className="flex flex-wrap items-end gap-3">
           <label className="ai-field">
             Solution
-            <select className="ai-select" value={refLang} onChange={(e) => setRefLang(e.target.value as L)}>
+            <Dropdown value={refLang} onChange={(e) => setRefLang(e.target.value as L)}>
               {LANGS.map((l) => (
                 <option key={l} value={l}>
                   {LANG_NAME[l]}
                   {draft.solutions[l].trim() ? '' : ' (not written yet)'}
                 </option>
               ))}
-            </select>
+            </Dropdown>
           </label>
           <button type="button" className="ai-btn" onClick={() => void startJob('generate', { refLang, makeTests: false })} disabled={!noOutput || !draft.solutions[refLang].trim()}>
             Make {noOutput || 'no'} {noOutput === 1 ? 'output' : 'outputs'}
@@ -492,13 +493,13 @@ function TestsTab({ draft, update, startJob, job }: { draft: Draft; update: Upd;
         <div className="mb-3 flex flex-wrap items-end gap-3">
           <label className="ai-field">
             Language
-            <select className="ai-select" value={draft.generator.lang} onChange={(e) => update((d) => ({ ...d, generator: { ...d.generator, lang: e.target.value as L } }))}>
+            <Dropdown value={draft.generator.lang} onChange={(e) => update((d) => ({ ...d, generator: { ...d.generator, lang: e.target.value as L } }))}>
               {LANGS.map((l) => (
                 <option key={l} value={l}>
                   {LANG_NAME[l]}
                 </option>
               ))}
-            </select>
+            </Dropdown>
           </label>
           <label className="ai-field">
             How many tests
@@ -601,10 +602,10 @@ function CheckerTab({ draft, update }: { draft: Draft; update: Upd }) {
             </p>
             <label className="ai-field max-w-xs">
               Language
-              <select className="ai-select" value={c.lang} onChange={(e) => setChecker({ lang: e.target.value as 'python' | 'cpp' })}>
+              <Dropdown value={c.lang} onChange={(e) => setChecker({ lang: e.target.value as 'python' | 'cpp' })}>
                 <option value="python">Python</option>
                 <option value="cpp">C++</option>
-              </select>
+              </Dropdown>
             </label>
             <Editor value={c.code} language={c.lang} onChange={(code) => setChecker({ code })} height="18rem" />
           </div>

@@ -14,7 +14,7 @@ import { useApi } from '@/hooks/useApi'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/components/sc/button'
 import { RadioGroup, RadioChoice } from '@/components/sc/radio-group'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Field, FieldDescription, FieldLabel } from '@/components/sc/field'
 import { Input } from '@/components/sc/input'
 import { PersonAvatar } from '@/components/sc/avatar'
@@ -249,13 +249,13 @@ function StepGoal(p: {
       {gate && (
         <Field className="wlk-year">
           <FieldLabel htmlFor="wlk-year">Which GATE?</FieldLabel>
-          <NativeSelect id="wlk-year" value={p.year} onChange={(e) => p.setYear(e.target.value)}>
+          <Dropdown id="wlk-year" value={p.year} onChange={(e) => p.setYear(e.target.value)}>
             {p.years.map((y) => (
-              <NativeSelectOption key={y} value={String(y)}>
+              <option key={y} value={String(y)}>
                 GATE {y}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </Field>
       )}
       {p.error && (
