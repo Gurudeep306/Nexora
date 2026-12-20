@@ -6,7 +6,7 @@
 */
 :root[data-ui='ink'] .ghi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
 @media (min-width: 1280px) {
-  :root[data-ui='ink'] .ghi { grid-template-columns: minmax(0, 720px) 320px; gap: var(--s8); }
+  :root[data-ui='ink'] .ghi { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s8); }
 }
 :root[data-ui='ink'] .ghi-main { display: grid; gap: var(--s6); align-content: start; min-inline-size: 0; }
 

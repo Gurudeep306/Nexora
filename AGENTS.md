@@ -224,6 +224,13 @@ from a range, since test files run in parallel and a clash fails the run.
 - Grids that hold one column on phones need `grid-template-columns:
   minmax(0, 1fr)`; an auto column grows to its widest child and makes the
   page scroll sideways.
+- **No page sits to one side (owner, 2026-12-20).** A page column with a max
+  width is centred: the shell gives every block put straight in the frame
+  `margin-inline: auto`, and a body under a full-width bar (GATE, Community)
+  fills that bar's width. Never give a page column a max width that leaves it
+  at the left with an empty band on the right; after layout changes run
+  `node scripts/site/left-shift.cjs` (local server, signed in as the owner;
+  research `docs/redesign/polish/research/left-shift.md`).
 - Use the site's design tokens, not raw colours: `bg-bg-app`, `bg-bg-surface`,
   `text-text-primary`, `text-text-secondary`, `text-text-muted`,
   `accent-brand`, `state-success`, `state-warning`, `state-error` and
