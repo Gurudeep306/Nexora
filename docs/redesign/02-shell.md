@@ -1504,13 +1504,15 @@ builds the **bell, the panel, the row, the triage actions and the API**, which t
     a full reload; only "Reload page" reloads.
   - **Chunk load failure** (`vite:preloadError` event, or an error whose message matches
     "Failed to fetch dynamically imported module"): show "NexoraGuru was updated. Reload to get
-    the new version." with "Reload" as the primary, and reload automatically **once** per session
-    if the user had not interacted for 10s (guard key `nexora:chunk-reload` in sessionStorage).
+    the new version." with "Reload" as the primary, and reload to the new version automatically
+    at once, at most once in two minutes (`reloadForNewVersion`; guard key `nexora:chunk-reload`
+    in sessionStorage holds the last time). A missing `/assets/*` file is a 404 (never the page),
+    and each deploy keeps the previous builds' files for 14 days, so old tabs rarely get here.
   - **Report**: errors post (deduplicated per reference) to a new `POST /api/client-errors`
     modelled on `POST /api/engineering/errors` in `src/routes/engineering.js` (anonymous,
-    rate-limited, small JSON: route, message, stack first 2 KB, build id, user agent family; no
-    personal data, no page content); stored in the **logs** store; listed later in Admin → Server
-    health (phase 12e). Test `tests/client-errors.test.js` (rate limit, size limit, no auth needed,
+    rate-limited, small JSON: route, message, stack first 2 KB with the component stack, build id,
+    user agent family; no personal data, no page content); stored in the **logs** store; listed in
+    Admin → Server health → Device errors (`GET /api/admin/client-errors`, `?ref=NG-…` finds one). Test `tests/client-errors.test.js` (rate limit, size limit, no auth needed,
     no username stored).
   - Section-level boundaries: panels (§8), the palette and each right-panel content get their own
     small boundary so a Guru crash never takes the page down (shows `ErrorRow` in the panel).

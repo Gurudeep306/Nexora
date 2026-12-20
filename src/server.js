@@ -6990,6 +6990,12 @@ io.on("connection", (socket) => {
         .status(404)
         .json({ ok: false, error: "API endpoint not found" });
     }
+    // A build file that is not there (an old tab asking for the previous version's
+    // file) is a real 404: sent as the page instead, the browser refuses it as a
+    // module with a confusing MIME error, and a stylesheet silently fails to apply.
+    if (req.path.startsWith("/assets/")) {
+      return res.status(404).set("Cache-Control", "no-store").type("text/plain").send("Not found");
+    }
     // SPA fallback — new React client owns client-side routes; fall back to
     // the legacy SPA when no client build exists. Never served from a stale cache.
     res.setHeader("Cache-Control", "no-cache");

@@ -74,3 +74,11 @@
   :root[data-ui='ink'] .hli-tracker { justify-content: flex-start; }
   :root[data-ui='ink'] .hli-wide { display: none; }
 }
+
+/* Device errors */
+:root[data-ui='ink'] .hli-find { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-block-end: var(--s3); }
+:root[data-ui='ink'] .hli-find .hli-ref { inline-size: 14rem; max-inline-size: 100%; }
+:root[data-ui='ink'] .hli-errors { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .hli-errors > li { padding-block: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .hli-errors .hli-details > summary { display: block; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .hli-stack { overflow-x: auto; max-block-size: 16rem; margin: var(--s2) 0 0; padding: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text-2); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-code); white-space: pre; }
