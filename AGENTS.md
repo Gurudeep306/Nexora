@@ -325,6 +325,13 @@ from a range, since test files run in parallel and a clash fails the run.
   must list the same ids; credits `docs/brand/avatars/CREDITS.md`). The picker
   offers one group, **Studio** (32 black line portraits, Notionists, CC0), which
   is also everyone's default; older groups are `retired` (hidden, still valid).
+- **The sidebar** (`components/shell/Sidebar*.tsx`, owner's ask 2026-12-20 "way more premium,
+  better features"; plan `docs/redesign/02-shell.md` §3, research
+  `docs/redesign/polish/research/sidebar.md`): areas fold their own pages open under them
+  (`AREA_PAGES` in `nav.ts`; never repeat the area's own address; GATE's list must equal the
+  GATE bar's after Home, `tests/shell-nav.test.js`), the rail shows them in a flyout, the
+  marker glides (`SidebarGlide.tsx`), and Customize sidebar keeps `hiddenAreas`, `badges` and
+  `showToday` in `ui_shell` (client `shellStore.ts` and server `src/ui-shell.js` must agree).
 - **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
   inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
   corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New

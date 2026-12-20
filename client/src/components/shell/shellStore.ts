@@ -11,7 +11,7 @@
   that are not one of the eight areas or a pin. Every storage call is in try/catch.
 */
 import { useSyncExternalStore } from 'react'
-import { PLACES, STAFF_ITEMS, areaOf } from './nav.ts'
+import { HIDEABLE_AREAS, PLACES, STAFF_ITEMS, areaOf, type AreaId } from './nav.ts'
 
 export type SidebarMode = 'expanded' | 'rail' | 'hidden'
 export type RightPanel = 'ask' | 'inbox' | 'chat'
@@ -24,6 +24,8 @@ export interface ShellDevice {
   sidebarWidth: number
   shortcutsOpen: boolean
   staffOpen: boolean
+  /** An area's pages folded open (true) or shut (false) by hand; unset follows "open where you are". */
+  areasOpen: Partial<Record<AreaId, boolean>>
   rightPanel: RightPanel | null
   rightWidth: number
   askMode: 'dock' | 'float'
@@ -41,6 +43,12 @@ export interface ShellAccount {
   singleKeys: boolean
   showLevel: boolean
   dnd: boolean
+  /** Areas the person took out of the sidebar (Customize sidebar); they wait under "More". */
+  hiddenAreas: AreaId[]
+  /** How news shows on an area: the number, or a quiet dot (Linear). */
+  badges: 'count' | 'dot'
+  /** The study card at the top of the sidebar. */
+  showToday: boolean
   /** The Dock's pins were carried over once (migrateDock.ts); never again. */
   dockMigrated: boolean
 }
@@ -67,12 +75,13 @@ export const DEFAULT_DEVICE: ShellDevice = {
   shortcutsOpen: true,
   // Staff tools start folded (the premium polish: the member's own places come first); the choice is kept per device.
   staffOpen: false,
+  areasOpen: {},
   rightPanel: null,
   rightWidth: RIGHT_DEFAULT,
   askMode: 'dock',
 }
 
-export const DEFAULT_ACCOUNT: ShellAccount = { pins: [], singleKeys: true, showLevel: true, dnd: false, dockMigrated: false }
+export const DEFAULT_ACCOUNT: ShellAccount = { pins: [], singleKeys: true, showLevel: true, dnd: false, hiddenAreas: [], badges: 'count', showToday: true, dockMigrated: false }
 
 const obj = (raw: unknown): Record<string, unknown> => (raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {})
 const bool = (v: unknown, d: boolean) => (typeof v === 'boolean' ? v : d)
@@ -86,10 +95,24 @@ export function sanitizeDevice(raw: unknown): ShellDevice {
     sidebarWidth: clampInt(r.sidebarWidth, SIDEBAR_MIN, SIDEBAR_MAX, SIDEBAR_DEFAULT),
     shortcutsOpen: bool(r.shortcutsOpen, true),
     staffOpen: bool(r.staffOpen, false),
+    areasOpen: sanitizeAreasOpen(r.areasOpen),
     rightPanel: r.rightPanel === 'ask' || r.rightPanel === 'inbox' || r.rightPanel === 'chat' ? r.rightPanel : null,
     rightWidth: clampInt(r.rightWidth, RIGHT_MIN, RIGHT_MAX, RIGHT_DEFAULT),
     askMode: r.askMode === 'float' ? 'float' : 'dock',
   }
+}
+
+function sanitizeAreasOpen(raw: unknown): Partial<Record<AreaId, boolean>> {
+  const r = obj(raw)
+  const out: Partial<Record<AreaId, boolean>> = {}
+  for (const id of ['home', ...HIDEABLE_AREAS] as AreaId[]) if (typeof r[id] === 'boolean') out[id] = r[id] as boolean
+  return out
+}
+
+/** Known hideable areas, once each, in sidebar order. */
+export function sanitizeHiddenAreas(raw: unknown): AreaId[] {
+  if (!Array.isArray(raw)) return []
+  return HIDEABLE_AREAS.filter((id) => raw.includes(id))
 }
 
 /** A same-site address: starts with one "/", no scheme, no line breaks. */
@@ -121,6 +144,9 @@ export function sanitizeAccount(raw: unknown): ShellAccount {
     singleKeys: bool(r.singleKeys, true),
     showLevel: bool(r.showLevel, true),
     dnd: bool(r.dnd, false),
+    hiddenAreas: sanitizeHiddenAreas(r.hiddenAreas),
+    badges: r.badges === 'dot' ? 'dot' : 'count',
+    showToday: bool(r.showToday, true),
     dockMigrated: bool(r.dockMigrated, false),
   }
 }

@@ -7,18 +7,24 @@
   that ends in the vermilion stop (the mark's own full stop).
   In the rail it is a 40×32 icon button with its label and `g` key in a
   tooltip. Right-click opens the item's menu: open in a new tab, copy link,
-  pin or unpin, and for areas "Go to … (g x)".
+  pin or unpin, and for areas "Go to … (g x)" and "Hide from sidebar".
+  An area with pages of its own carries a fold chevron and its pages under it
+  (`sub`); in the rail those pages open in a flyout beside the icon instead
+  (`flyout`, the Atlassian and Supabase rail pattern), so nothing is lost when
+  the sidebar is folded.
 */
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/sc/tooltip'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/sc/hover-card'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from '@/components/sc/context-menu'
 import { Kbd } from '@/components/sc/kbd'
 import { Icon } from '@/components/icon/Icon'
-import { X } from '@/components/icon/lucide'
+import { ChevronRight, X } from '@/components/icon/lucide'
 import type { LineIconName } from '@/icons/line/data'
 import { prefetchIntent } from '@/lib/prefetchIntent'
-import { MAX_PINS, pin as pinPage, reorderPins, unpin, useShell } from './shellStore'
+import { MAX_PINS, pin as pinPage, reorderPins, setAccount, unpin, useShell } from './shellStore'
+import type { AreaId } from './nav'
 import { areaHue } from '@/components/ink/areas'
 
 export interface SidebarItemProps {
@@ -50,13 +56,21 @@ export interface SidebarItemProps {
   /** Off for now (a pinned page an admin switched off). */
   off?: boolean
   onNavigate?: () => void
+  /** The fold chevron for an area's own pages (expanded sidebar). */
+  fold?: { open: boolean; onToggle: () => void; controls: string }
+  /** The area's pages, drawn under the row (expanded sidebar). */
+  sub?: ReactNode
+  /** The area's pages in a flyout beside the icon (rail). */
+  flyout?: ReactNode
+  /** An area the person may take out of the sidebar (right-click → Hide from sidebar). */
+  hideId?: AreaId
 }
 
 function copyLink(to: string) {
   void navigator.clipboard?.writeText(new URL(to, window.location.origin).href)
 }
 
-export function SidebarItem({ to, label, icon, monogram, current, owner, rail, dense, quiet, count, countLabel, live, dot, go, kind, pinIndex, off, onNavigate }: SidebarItemProps) {
+export function SidebarItem({ to, label, icon, monogram, current, owner, rail, dense, quiet, count, countLabel, live, dot, go, kind, pinIndex, off, onNavigate, fold, sub, flyout, hideId }: SidebarItemProps) {
   const { account } = useShell()
   const navigate = useNavigate()
   const pins = account.pins
@@ -88,6 +102,7 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
       data-quiet={quiet || undefined}
       data-off={off || undefined}
       data-owner={owner || undefined}
+      data-fold={fold ? true : undefined}
       aria-current={current ? 'page' : undefined}
       aria-label={rail ? label : undefined}
       aria-description={off ? 'Off for now' : (dot ?? (rail && countText ? (countLabel ?? `${countText} unread`) : undefined))}
@@ -104,11 +119,28 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
         </span>
       )}
       {(rail || !countText) && dot && <span className="sb-dot" aria-hidden="true" />}
+      {!rail && go && !countText && !dot && (
+        <kbd className="sb-key" aria-hidden="true">
+          G {go.toUpperCase()}
+        </kbd>
+      )}
       {rail && countText && <span className="sb-dot" data-live={live || undefined} aria-hidden="true" />}
     </Link>
   )
 
-  const withTooltip: ReactNode = rail ? (
+  const withTooltip: ReactNode = rail && flyout ? (
+    <HoverCard>
+      <HoverCardTrigger delay={120} closeDelay={200} render={link} />
+      <HoverCardContent side="right" align="start" sideOffset={10} alignOffset={-6} className="sb-flyout">
+        <div className="sb-flyout-head">
+          <span>{label}</span>
+          {go && <Kbd>G {go.toUpperCase()}</Kbd>}
+        </div>
+        {countText && <div className="sb-flyout-note">{countLabel ?? `${countText} unread`}</div>}
+        {flyout}
+      </HoverCardContent>
+    </HoverCard>
+  ) : rail ? (
     <Tooltip>
       <TooltipTrigger render={link} />
       <TooltipContent side="right">
@@ -136,6 +168,18 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
       <ContextMenu>
         <ContextMenuTrigger className="sb-row">
           {withTooltip}
+          {fold && !rail && (
+            <button
+              type="button"
+              className="sb-fold-btn"
+              aria-expanded={fold.open}
+              aria-controls={fold.controls}
+              aria-label={`${fold.open ? 'Hide' : 'Show'} ${label} pages`}
+              onClick={fold.onToggle}
+            >
+              <Icon icon={ChevronRight} size={16} />
+            </button>
+          )}
           {kind === 'pin' && !rail && (
             <button type="button" className="sb-unpin" aria-label={`Unpin ${label}`} onClick={() => unpin(to)}>
               <Icon icon={X} size={16} />
@@ -154,6 +198,12 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
           )}
           <ContextMenuItem onClick={() => window.open(to, '_blank', 'noopener')}>Open in new tab</ContextMenuItem>
           <ContextMenuItem onClick={() => copyLink(to)}>Copy link</ContextMenuItem>
+          {hideId && (
+            <>
+              <ContextMenuSeparator />
+              <ContextMenuItem onClick={() => setAccount({ hiddenAreas: [...account.hiddenAreas, hideId] })}>Hide from sidebar</ContextMenuItem>
+            </>
+          )}
           {canPin && (
             <>
               <ContextMenuSeparator />
@@ -178,6 +228,7 @@ export function SidebarItem({ to, label, icon, monogram, current, owner, rail, d
           )}
         </ContextMenuContent>
       </ContextMenu>
+      {!rail && sub}
     </li>
   )
 }

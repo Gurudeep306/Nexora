@@ -140,6 +140,90 @@ export const AREAS: readonly Area[] = [
 
 export const AREA_BY_ID: ReadonlyMap<AreaId, Area> = new Map(AREAS.map((a) => [a.id, a]))
 
+/**
+  An area's own pages, shown under it in the sidebar (folded open on the area
+  you are in) and in the icon rail's flyout. Nesting stays one level deep
+  (Atlassian's and the SaaS UI research: never bury daily pages). The area's
+  own page is its row, so it is never repeated here. GATE's list is the GATE
+  bar's own after Home (gate/shell/nav.ts GATE_NAV; tests/shell-nav.test.js
+  keeps them equal); Community's is its section row (pages/social/sections.ts).
+*/
+export interface SubPage {
+  id: string
+  label: string
+  to: string
+  /** Paths that light this page (the page and everything under it); the longest match wins. */
+  paths: string[]
+  /** Lit only when the address carries this query value (Community's ?tab=). */
+  query?: [string, string]
+  /** Only this exact path, never what is under it (GATE Home). */
+  exact?: boolean
+}
+
+export const AREA_PAGES: Partial<Record<AreaId, readonly SubPage[]>> = {
+  courses: [
+    { id: 'dsa', label: 'DSA', to: '/courses/dsa', paths: ['/courses/dsa'] },
+    { id: 'engineering', label: 'How Software Works', to: '/engineering', paths: ['/engineering'] },
+    { id: 'languages', label: 'Languages', to: '/learn/languages', paths: ['/learn/languages'] },
+    { id: 'ai', label: 'AI courses', to: '/learn/ai-courses', paths: ['/learn/ai-courses'] },
+  ],
+  gate: [
+    { id: 'pyqs', label: 'Past questions', to: '/gate/pyqs', paths: ['/gate/pyqs', '/gate/practice'] },
+    { id: 'tests', label: 'Tests', to: '/gate/tests', paths: ['/gate/tests', '/gate/cbt'] },
+    { id: 'review', label: 'Review', to: '/gate/review', paths: ['/gate/review'] },
+    { id: 'report', label: 'Report', to: '/gate/report', paths: ['/gate/report', '/gate/analytics'] },
+    { id: 'syllabus', label: 'Syllabus', to: '/gate/syllabus', paths: ['/gate/syllabus'] },
+    { id: 'planner', label: 'Planner', to: '/gate/planner', paths: ['/gate/planner'] },
+    { id: 'notebook', label: 'Notebook', to: '/gate/notebook', paths: ['/gate/notebook'] },
+    { id: 'notes', label: 'Lessons', to: '/gate/lessons', paths: ['/gate/lessons'] },
+    { id: 'leaderboard', label: 'Leaderboard', to: '/gate/leaderboard', paths: ['/gate/leaderboard'] },
+  ],
+  practice: [
+    { id: 'sets', label: 'Problem sets', to: '/problems/sets', paths: ['/problems/sets'] },
+    { id: 'contests', label: 'Contests', to: '/contests', paths: ['/contests'] },
+    { id: 'workshop', label: 'Workshop', to: '/workshop', paths: ['/workshop'] },
+    { id: 'submissions', label: 'Submissions', to: '/submissions', paths: ['/submissions'] },
+  ],
+  community: [
+    { id: 'feed', label: 'Feed', to: '/social?tab=feed', paths: ['/social'], query: ['tab', 'feed'] },
+    { id: 'messages', label: 'Messages', to: '/social?tab=messages', paths: ['/social', '/messages'], query: ['tab', 'messages'] },
+    { id: 'friends', label: 'Friends', to: '/social?tab=friends', paths: ['/social'], query: ['tab', 'friends'] },
+    { id: 'rooms', label: 'Rooms', to: '/social?tab=rooms', paths: ['/social'], query: ['tab', 'rooms'] },
+    { id: 'leaderboard', label: 'Leaderboard', to: '/social?tab=leaderboard', paths: ['/social'], query: ['tab', 'leaderboard'] },
+  ],
+  progress: [
+    { id: 'achievements', label: 'Achievements', to: '/achievements', paths: ['/achievements', '/milestones'] },
+    { id: 'ranks', label: 'Ranks', to: '/courses?view=ranks', paths: ['/courses'], query: ['view', 'ranks'], exact: true },
+    { id: 'profile', label: 'Your profile', to: '/profile', paths: ['/profile'], exact: true },
+  ],
+}
+
+/** The page under an area lit for an address, or null (the area itself stays the marker). */
+export function subPageOf(area: AreaId, pathname: string, search?: string | URLSearchParams): SubPage | null {
+  const pages = AREA_PAGES[area]
+  if (!pages) return null
+  const q = params(search)
+  const path = pathname.replace(/\/+$/, '') || '/'
+  let best: SubPage | null = null
+  let bestLen = -1
+  for (const page of pages) {
+    if (page.query && q.get(page.query[0]) !== page.query[1]) continue
+    for (const base of page.paths) {
+      const hit = page.exact ? path === base : under(path, base)
+      // A query match is more specific than a bare path of the same length.
+      const len = base.length + (page.query ? 0.5 : 0)
+      if (hit && len > bestLen) {
+        best = page
+        bestLen = len
+      }
+    }
+  }
+  return best
+}
+
+/** Areas a person may hide from the sidebar (Linear's personalised sidebar). Home always stays. */
+export const HIDEABLE_AREAS: readonly AreaId[] = AREAS.filter((a) => a.id !== 'home').map((a) => a.id)
+
 /** Places outside the eight areas that still have a `g` key (§1.4). */
 export interface Place {
   id: 'explore' | 'inbox' | 'settings' | 'admin' | 'review'

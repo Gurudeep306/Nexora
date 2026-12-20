@@ -9,11 +9,18 @@
 //   singleKeys    single-letter shortcuts on (default true)
 //   showLevel     the level line on the profile (default true)
 //   dnd           do not disturb (default false)
+//   hiddenAreas   areas taken out of the sidebar (Customize sidebar); known
+//                 ids only, Home never, in sidebar order
+//   badges        "count" (default) or "dot": how news shows on an area
+//   showToday     the study card at the top of the sidebar (default true)
 //   dockMigrated  the Dock's places were carried over once (default false)
 
 const MAX_PINS = 7;
 const PIN_TO_MAX = 300;
 const PIN_TITLE_MAX = 80;
+
+// The sidebar's areas a person may hide, in order (client nav.ts HIDEABLE_AREAS).
+const HIDEABLE_AREAS = ["courses", "gate", "practice", "community", "live", "progress", "saved"];
 
 const obj = (raw) => (raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {});
 const bool = (v, d) => (typeof v === "boolean" ? v : d);
@@ -44,6 +51,9 @@ function sanitizeUiShell(raw) {
     singleKeys: bool(r.singleKeys, true),
     showLevel: bool(r.showLevel, true),
     dnd: bool(r.dnd, false),
+    hiddenAreas: Array.isArray(r.hiddenAreas) ? HIDEABLE_AREAS.filter((id) => r.hiddenAreas.includes(id)) : [],
+    badges: r.badges === "dot" ? "dot" : "count",
+    showToday: bool(r.showToday, true),
     dockMigrated: bool(r.dockMigrated, false),
   };
 }
