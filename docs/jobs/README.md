@@ -1,6 +1,6 @@
 # Jobs: the plan
 
-Status: **planned, not built.** This file is the spec for the Jobs feature in a
+Status: **phase 1 built on pull request 660 (not merged); see §19.** This file is the spec for the Jobs feature in a
 new **Career** area. Read it before any work on Jobs. The research behind each
 choice, with sources, is in [`research.md`](research.md). The owner's decisions
 are in §1; questions still open for the owner are in §18.
@@ -1321,27 +1321,49 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
 - **Client**: `client/src/pages/jobs/jobsData.ts` (types, filters ⇄ address,
   helpers). The pages themselves are not written yet.
 
-### Left for Phase 1
+### Done (pages, admin, notices, tests; 2026-12-20, second pass)
 
-1. Pages (most important, premium UI): `/jobs` feed (filter rail with counts,
-   list, live preview, keyboard j/k/o/s, phone bottom sheet), `/jobs/<id>-<slug>`
-   opening (facts grid with quotes, structured JD, "View as posted", trust
-   line, sources and credits, versions, similar), `/jobs/companies`, company
-   page with hiring timeline, `/jobs/tracker`; routes in `App.tsx` and
-   `routes.ts` inside `AppOrGuest`; breadcrumbs are already in `nav.ts`.
-2. Admin → Jobs section (sources on/off, company health and Run now, review
-   queue, pending board companies, reports); add `jobs` to `ADMIN_TITLES`.
-3. PSU and government notice watcher (§6) with the staff queue and `/jobs/psu`.
-4. Explore entry (`pages/explore/features.ts`) and the research note
-   `docs/redesign/polish/research/jobs.md`.
-5. Tests: offline fixtures in `tests/fixtures/jobs/` (Greenhouse, Ashby,
-   SmartRecruiters, Workday samples), tests for net (SSRF), text (no word
-   lost, sanitiser), normalize, cse, skills, dedupe, pipeline (close after two
-   misses), feed filters, routes (permissions, tracker); then `npm test`,
-   client `tsc -b`, `oxlint`, `vite build`, site crawl, screenshots light/dark/360 px.
-6. More companies toward 500+: more candidates and slugs, more Workday
-   tenants, Indian companies with their own portals (TCS, Infosys, Wipro,
-   Flipkart, PhonePe, Razorpay…) need careers-site readers.
+- **Pages** (`client/src/pages/jobs/`, research `docs/redesign/polish/research/jobs.md`):
+  `/jobs` is one centred column with a search, filter pills with counts
+  (`FilterBar.tsx`; the phone uses a bottom sheet, `FilterRail.tsx`) and rows
+  showing highlights (pay when stated, experience, type, work mode, last date).
+  The description and Apply are only on the opening's own page `/jobs/<id>-<slug>`:
+  a hero, a highlights strip, the trust line with sources, the description in
+  reading order ("As posted" switch), and a sticky panel with Apply, Save,
+  Share, Report and every fact with its quote. The page also carries JobPosting
+  JSON-LD. `/jobs/companies`, the company page with its hiring timeline, the
+  tracker (list or board) and `/jobs?kind=psu,govt` (tab "PSU and government";
+  `/jobs/psu` redirects) are built too. Routes are in `App.tsx` and `routes.ts`.
+- **Logos** (`src/jobs/logo.js`): the company's own sharp icon (SVG or 96 px or
+  more), else its brand mark from Simple Icons (CC0; `content/jobs/brand-icons.json`,
+  built by `scripts/jobs/build-brand-icons.mjs`, exact matches only, checked by
+  hand in `brand-icons-overrides.json`). With no logo the API answers 204 and
+  the page shows a letter tile.
+- **Reader fixes**: typed bullets become lists, capitalised lines become
+  headings (no word lost); IT and computer apprenticeships are kept; a job
+  listed twice in one feed is joined; the company page counts India correctly.
+- **Admin → Jobs** (`components/admin/console/ink/JobsInk.tsx`): sources,
+  company health with Run now and Hide, review, PSU notices, board companies
+  and reports.
+- **PSU and government notices** (`src/jobs/notices.js`,
+  `content/jobs/notice-bodies.json`, 20 bodies): pages are read hourly. Only CSE
+  recruitment links on the body's own domain are kept, facts are read from the
+  PDF, and a notice is published only by staff.
+- **Discovery** (`src/jobs/discover.js`): on the live server, a few candidates'
+  feeds are checked every 10 minutes from `content/jobs/candidates.txt` (992
+  names). A company joins only when its board confirms it.
+- **Explore** has a Jobs group. **Tests** are offline:
+  `tests/jobs-pipeline.test.js`, `jobs-readers`, `jobs-routes`, `jobs-notices`
+  and `jobs-discover`, with samples in `tests/fixtures/jobs/`. Local data comes
+  from `scripts/jobs/dev-seed.cjs`, which loads made-up `.example` companies
+  through the real pipeline.
+
+### Left
+
+1. Indian companies with their own portals (TCS, Infosys, Wipro, Flipkart,
+   PhonePe…) need careers-site readers, one at a time, each checked live.
+2. Resumes, eligibility and match (phase 2 in §16), alerts and saved searches.
+3. Owner review of the feed and the opening page (J4) before more pages.
 
 ### Blockers and notes
 
