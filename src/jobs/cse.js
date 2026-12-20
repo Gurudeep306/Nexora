@@ -24,7 +24,7 @@ const FIELDS = [
   ['quant', 'Quant and trading tech', /\b(quantitative developer|quant developer|quant(itative)? (researcher|analyst|trader)|algorithmic trading|low latency|trading systems|hft)/i],
   ['research', 'Research', /\b(research (engineer|intern)|scientist\b(?!.*(sales|marketing)))/i],
   ['fullstack', 'Full stack', /\b(full[- ]?stack)/i],
-  ['software', 'Software engineering', /\b(software|sde|swe|developer|programmer|engineer(ing)? (i|ii|iii|1|2|3)\b|member of technical staff|mts\b|coder|application engineer|solutions? engineer|technical (lead|architect)|tech lead|architect|engineering manager|cto|blockchain|smart contract|web3|salesforce developer|sap (abap|developer|consultant)|servicenow developer|it (officer|engineer|analyst|support)|scientist[- ]?b|scientist\/engineer|executive trainee.*(cs|it|computer|information technology))/i],
+  ['software', 'Software engineering', /\b(software|sde|swe|developer|programmer|engineer(ing)? (i|ii|iii|1|2|3)\b|member of technical staff|mts\b|coder|application engineer|solutions? engineer|technical (lead|architect)|tech lead|architect|engineering manager|cto|blockchain|smart contract|web3|salesforce developer|sap (abap|developer|consultant)|servicenow developer|it (officer|engineer|analyst|support)|scientist[- ]?b|scientist\/engineer|executive trainee.*(cs|it|computer|information technology)|(apprentice|apprenticeship|trainee|intern)\b.*\b(it|cse|computer|software|programming|information technology)\b|\b(it|cse|computer|software)\s+(apprentice|trainee|intern)|\bcopa\b|programming assistant)/i],
 ];
 
 // Titles that are never CSE roles here, even with a tech word in them.

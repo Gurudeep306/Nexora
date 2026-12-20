@@ -85,6 +85,11 @@ const NotesFontsPage = lazy(pageLoaders.NotesFontsPage)
 const SocialPage = lazy(pageLoaders.SocialPage)
 const MessagesPage = lazy(pageLoaders.MessagesPage)
 const ExplorePage = lazy(pageLoaders.ExplorePage)
+const JobsFeedPage = lazy(pageLoaders.JobsFeedPage)
+const JobPage = lazy(pageLoaders.JobPage)
+const JobsCompaniesPage = lazy(pageLoaders.JobsCompaniesPage)
+const JobsCompanyPage = lazy(pageLoaders.JobsCompanyPage)
+const JobsTrackerPage = lazy(pageLoaders.JobsTrackerPage)
 const SocialPostPage = lazy(pageLoaders.SocialPostPage)
 const SocialTagPage = lazy(pageLoaders.SocialTagPage)
 const SubmissionsPage = lazy(pageLoaders.SubmissionsPage)
@@ -423,6 +428,11 @@ const router = createBrowserRouter(
         <Route path="/social" element={<SocialPage />} />
         <Route path="/messages" element={<MessagesPage />} />
         <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/jobs" element={<JobsFeedPage />} />
+        <Route path="/jobs/companies" element={<JobsCompaniesPage />} />
+        <Route path="/jobs/companies/:id" element={<JobsCompanyPage />} />
+        <Route path="/jobs/tracker" element={<JobsTrackerPage />} />
+        <Route path="/jobs/:slug" element={<JobPage />} />
         <Route path="/live" element={<LiveLobbyPage />} />
         <Route path="/social/post/:id" element={<SocialPostPage />} />
         <Route path="/social/tag/:tag" element={<SocialTagPage />} />

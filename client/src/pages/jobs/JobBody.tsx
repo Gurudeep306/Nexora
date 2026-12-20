@@ -1,0 +1,343 @@
+/*
+  Jobs: the parts of an opening's own page (docs/jobs/README.md §13.3).
+
+  The description is the heart of it. It is shown in a fixed order a student
+  reads best (the role, what you'll do, what they want, nice to have, stack,
+  eligibility, pay, place, process, how to apply, the company, legal notes),
+  each part under one clear heading, with real lists and the employer's words
+  exactly as written (a heading of theirs that differs is kept beside ours).
+  "As posted" shows the original order. Nothing is reworded or dropped.
+*/
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, BadgeCheck, Bookmark, BookmarkCheck, ChevronDown, Flag, History, Share2, ShieldCheck } from '@/components/icon/lucide'
+import { sanitizeHtml } from '@/lib/sanitize'
+import { Chip, CompanyLogo, closesWords, fmtDate } from './parts'
+import { WORKPLACE_LABEL, agoWords, closingSoon, companyHref, expText, hostOf, isNew, type JobDetail, type JobSection, type TrackState } from './jobsData'
+
+const ORDER = ['intro', 'role', 'do', 'need', 'nice', 'stack', 'eligibility', 'pay', 'location', 'process', 'apply', 'company', 'legal']
+
+/** The sections in reading order; a section we could not name stays right after the one it followed. */
+export function orderedSections(list: JobSection[]): (JobSection & { label: string; anchor: string })[] {
+  let last = 0
+  const ranked = list
+    .filter((s) => s.html.trim())
+    .map((s, i) => {
+      const r = ORDER.indexOf(s.id)
+      const rank = r >= 0 ? r : last + 0.5
+      if (r >= 0) last = r
+      return { s, rank, i }
+    })
+    .sort((a, b) => a.rank - b.rank || a.i - b.i)
+  return ranked.map(({ s }, n) => ({
+    ...s,
+    label: s.id === 'other' ? s.heading || 'More' : s.id === 'intro' ? 'Overview' : s.title,
+    anchor: `jd-${n}`,
+  }))
+}
+
+function placesText(o: JobDetail['opening']): string {
+  const list = o.places.map((p) => (p.remote ? `Remote${p.country && p.country !== 'IN' ? ` (${p.country})` : ''}` : p.city || p.text))
+  const uniq = [...new Set(list.filter(Boolean))]
+  return uniq.length ? uniq.join(', ') : o.workplace === 'remote' ? 'Remote' : ''
+}
+
+/** "Apply on Kestrel Pay's site": the button names where it goes. */
+export function ApplyButton({ url, company, block }: { url: string; company?: string; block?: boolean }) {
+  const host = hostOf(url)
+  return (
+    <a className="jb-apply" data-block={block || undefined} href={url} target="_blank" rel="noopener noreferrer nofollow" title={`Opens ${host || 'the company site'} in a new tab`}>
+      <span className="jb-apply-label">
+        Apply on {company ? `${company}'s site` : host}
+        <ArrowUpRight aria-hidden="true" />
+      </span>
+      {host && <span className="jb-apply-host">{host}</span>}
+    </a>
+  )
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+
+export function Hero({ data }: { data: JobDetail }) {
+  const o = data.opening
+  const closed = o.status === 'closed'
+  const where = placesText(o)
+  const mode = o.workplace && o.workplace !== 'onsite' && !where.toLowerCase().includes(o.workplace) ? WORKPLACE_LABEL[o.workplace] : null
+  const line = [where, mode, o.typeLabel && o.type !== 'fulltime' ? o.typeLabel : null].filter(Boolean)
+  return (
+    <header className="jo-hero">
+      <CompanyLogo id={data.company?.id ?? 'x'} name={data.company?.name ?? o.title} size="lg" />
+      <div className="jo-hero-text">
+        {data.company && (
+          <Link className="jo-co" to={companyHref(data.company.id)}>
+            {data.company.name}
+          </Link>
+        )}
+        <h1 className="jo-title">{o.title}</h1>
+        {line.length > 0 && <p className="jo-line">{line.map((x) => <span key={x as string}>{x}</span>)}</p>}
+        <div className="jo-chips">
+          {closed ? (
+            <Chip tone="err">Closed{o.closedAt ? ` on ${fmtDate(o.closedAt)}` : ''}</Chip>
+          ) : closingSoon(o.closesAt) ? (
+            <Chip tone="warn">{closesWords(o.closesAt)}</Chip>
+          ) : isNew({ firstSeen: o.firstSeen }) ? (
+            <Chip tone="area">New</Chip>
+          ) : null}
+          {o.trust >= 80 && (
+            <Chip tone="ok" title={o.trustReasons.map((r) => r.text).join(' · ')}>
+              <BadgeCheck aria-hidden="true" /> From the company's own listing
+            </Chip>
+          )}
+          {o.version > 1 && <Chip title="The company changed this opening after we first saw it.">Updated</Chip>}
+        </div>
+      </div>
+    </header>
+  )
+}
+
+/* ── Highlights (the strip under the hero) ─────────────────────────────── */
+
+export function Highlights({ data }: { data: JobDetail }) {
+  const o = data.opening
+  const items = [
+    o.pay?.text ? { k: 'Pay', v: o.pay.text, q: o.pay.quote } : null,
+    o.exp ? { k: 'Experience', v: expText(o.exp), q: o.exp.quote } : o.levelLabel ? { k: 'Level', v: o.levelLabel, q: null } : null,
+    o.typeLabel ? { k: 'Job type', v: o.typeLabel, q: null } : null,
+    o.closesAt ? { k: 'Apply by', v: fmtDate(o.closesAt, true), q: null } : o.postedAt ? { k: 'Posted', v: fmtDate(o.postedAt, true), q: null } : null,
+  ].filter(Boolean) as { k: string; v: string | null; q: string | null | undefined }[]
+  if (!items.length) return null
+  return (
+    <dl className="jo-hl">
+      {items.map((x) => (
+        <div key={x.k} title={x.q ? `“${x.q}”` : undefined}>
+          <dt>{x.k}</dt>
+          <dd>{x.v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/* ── The side panel: Apply, save, facts ────────────────────────────────── */
+
+export function ApplyPanel({ data, track, onSave, onShare, onReport, saving }: { data: JobDetail; track: TrackState | null; onSave: () => void; onShare: () => void; onReport: () => void; saving?: boolean }) {
+  const o = data.opening
+  const facts = [
+    { k: 'Experience', v: o.exp ? expText(o.exp) : null, q: o.exp?.quote },
+    { k: 'Pay', v: o.pay?.text ?? null, q: o.pay?.quote },
+    { k: 'Level', v: o.levelLabel },
+    { k: 'Job type', v: o.typeLabel },
+    { k: 'Work mode', v: o.workplace ? WORKPLACE_LABEL[o.workplace] ?? o.workplace : null },
+    { k: 'Locations', v: placesText(o) || null },
+    { k: 'Team', v: o.department },
+    { k: 'Field', v: o.fieldLabel },
+    { k: 'Posted', v: o.postedAt ? fmtDate(o.postedAt, true) : null },
+    { k: 'Last date', v: o.closesAt ? fmtDate(o.closesAt, true) : null },
+    { k: 'Job id', v: o.reqId },
+  ].filter((x) => x.v)
+  const Saved = track ? BookmarkCheck : Bookmark
+  return (
+    <aside className="jo-panel" aria-label="Apply and key facts">
+      <div className="jo-panel-card">
+        {o.status === 'closed' ? (
+          <p className="jo-closed">This opening has closed. It stays here so old links still explain what it was.</p>
+        ) : (
+          <ApplyButton url={o.applyUrl} company={data.company?.name} block />
+        )}
+        <div className="jo-panel-acts">
+          <button type="button" className="jo-act" data-on={track || undefined} aria-pressed={!!track} disabled={saving} onClick={onSave}>
+            <Saved aria-hidden="true" />
+            {track ? 'Saved' : 'Save'}
+          </button>
+          <button type="button" className="jo-act" onClick={onShare}>
+            <Share2 aria-hidden="true" />
+            Share
+          </button>
+          <button type="button" className="jo-act is-icon" onClick={onReport} aria-label="Report a problem" title="Report a problem">
+            <Flag aria-hidden="true" />
+          </button>
+        </div>
+        <dl className="jo-facts" id={`jb-facts-${o.id}`}>
+          {facts.map((x) => (
+            <div key={x.k}>
+              <dt>{x.k}</dt>
+              <dd>
+                {x.v}
+                {x.q && <q>{x.q}</q>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="jo-note">Only what the posting states. Nothing is estimated.</p>
+      </div>
+      {o.skills.length > 0 && (
+        <div className="jo-panel-skills">
+          <p className="jo-panel-h">Skills it asks for</p>
+          <ul className="jb-skills">
+            {o.skills.map((s) => (
+              <li key={s.id} title={s.quote ? `“${s.quote}”` : undefined}>
+                <Link to={`/jobs?skills=${encodeURIComponent(s.id)}`}>{s.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </aside>
+  )
+}
+
+/* ── The description ────────────────────────────────────────────────────── */
+
+export function Description({ data }: { data: JobDetail }) {
+  const o = data.opening
+  const [asPosted, setAsPosted] = useState(false)
+  const sections = useMemo(() => orderedSections(o.sections), [o.sections])
+  const cleanHtml = useMemo(() => sanitizeHtml(o.html || ''), [o.html])
+  return (
+    <section className="jo-desc" aria-labelledby="jo-desc-h">
+      <div className="jo-desc-top">
+        <h2 id="jo-desc-h" className="jo-h2">
+          About this role
+        </h2>
+        {sections.length > 1 && (
+          <div className="jb-seg" role="group" aria-label="How to show the description">
+            <button type="button" aria-pressed={!asPosted} onClick={() => setAsPosted(false)}>
+              Organised
+            </button>
+            <button type="button" aria-pressed={asPosted} onClick={() => setAsPosted(true)}>
+              As posted
+            </button>
+          </div>
+        )}
+      </div>
+      {asPosted || !sections.length ? (
+        <div className="jo-prose" dangerouslySetInnerHTML={{ __html: cleanHtml }} />
+      ) : (
+        sections.map((s) => (
+          <section key={s.anchor} id={s.anchor} className="jo-sec" data-kind={s.id}>
+            {s.id !== 'intro' && (
+              <h3 className="jo-h3">
+                {s.label}
+                {s.heading && s.id !== 'other' && s.heading.toLowerCase() !== s.label.toLowerCase() && <span className="jo-orig">as “{s.heading}”</span>}
+              </h3>
+            )}
+            <div className="jo-prose" dangerouslySetInnerHTML={{ __html: sanitizeHtml(s.html) }} />
+          </section>
+        ))
+      )}
+      {o.url && (
+        <a className="jo-orig-link" href={o.url} target="_blank" rel="noopener noreferrer nofollow">
+          Read the original on {hostOf(o.url)} <ArrowUpRight aria-hidden="true" />
+        </a>
+      )}
+    </section>
+  )
+}
+
+/* ── Trust, sources, changes ────────────────────────────────────────────── */
+
+export function TrustLine({ data }: { data: JobDetail }) {
+  const o = data.opening
+  const source = data.sources.find((s) => s.tier <= 2) ?? data.sources[0]
+  const [open, setOpen] = useState(false)
+  const name = data.company?.name ?? 'the company'
+  const from = source ? (source.tier <= 1 ? `From ${name}'s own job feed (${source.label})` : source.tier === 2 ? `From ${name}'s careers site` : `Listed on ${source.label}`) : 'Source not recorded'
+  return (
+    <div className="jo-trust">
+      <button type="button" className="jo-trust-line" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <ShieldCheck aria-hidden="true" />
+        <span>
+          {from} · first seen {fmtDate(o.firstSeen)} · checked {agoWords(o.lastChecked)}
+        </span>
+        <ChevronDown className="jo-trust-chev" aria-hidden="true" />
+      </button>
+      {open && (
+        <ul className="jo-trust-why">
+          {o.trustReasons.map((r) => (
+            <li key={r.id} data-sign={r.points > 0 ? 'plus' : r.points < 0 ? 'minus' : 'zero'}>
+              {r.text}
+            </li>
+          ))}
+          <li data-sign="zero">We check about once an hour. An opening is marked closed only after two checks in a row no longer find it.</li>
+          {data.sources.map((s) => (
+            <li key={s.id} data-sign="zero">
+              {s.label}: seen {fmtDate(s.firstSeen)} to {fmtDate(s.lastSeen)}
+              {s.url && (
+                <>
+                  {' · '}
+                  <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">
+                    open
+                  </a>
+                </>
+              )}
+              {s.credit && (
+                <>
+                  {' · '}
+                  <a href={s.credit.url} target="_blank" rel="noopener noreferrer">
+                    {s.credit.text}
+                  </a>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+const FIELD_NAMES: Record<string, string> = {
+  title: 'Title',
+  places: 'Locations',
+  pay_min: 'Pay (from)',
+  pay_max: 'Pay (up to)',
+  exp_min: 'Experience (from)',
+  exp_max: 'Experience (up to)',
+  closes_at: 'Last date',
+  apply_url: 'Apply link',
+  type: 'Job type',
+  workplace: 'Work mode',
+}
+
+function show(v: unknown): string {
+  if (v == null || v === '') return 'not stated'
+  if (typeof v === 'string' && v.startsWith('[')) {
+    try {
+      return (JSON.parse(v) as { city?: string; text?: string }[]).map((p) => p.city || p.text).join(', ')
+    } catch {
+      return v
+    }
+  }
+  if (typeof v === 'string' && /^\d{4}-\d\d-\d\dT/.test(v)) return fmtDate(v, true)
+  return String(v)
+}
+
+export function Versions({ data }: { data: JobDetail }) {
+  if (!data.versions.length) return null
+  return (
+    <section className="jo-block" aria-labelledby="jo-ver">
+      <h2 id="jo-ver" className="jo-h2">
+        <History aria-hidden="true" /> What changed
+      </h2>
+      <ol className="jo-versions">
+        {data.versions.map((v) => {
+          const keys = Object.keys(v.fields)
+          return (
+            <li key={v.version}>
+              <span className="jo-ver-when">{fmtDate(v.changedAt, true)}</span>
+              <span className="jo-ver-what">
+                {keys.length
+                  ? keys.map((k) => (
+                      <span key={k}>
+                        {FIELD_NAMES[k] ?? k}: <s>{show(v.fields[k].was)}</s> → {show(v.fields[k].now)}
+                      </span>
+                    ))
+                  : 'The description’s wording changed.'}
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}

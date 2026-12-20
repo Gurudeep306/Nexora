@@ -18,7 +18,7 @@ import {
 import { Demo, KitSection, Note } from '../kit'
 import { AreaTile, Section, StatCard } from '@/components/ink/premium'
 import { AREA_SCALE, type AreaHue } from '@/components/ink/areas'
-import { BookOpen, CalendarCheck, Code, Flame, GraduationCap, Radio, Server, Star, Trophy, Users } from '@/components/icon/lucide'
+import { BookOpen, Briefcase, CalendarCheck, Code, Flame, GraduationCap, Radio, Server, Star, Trophy, Users } from '@/components/icon/lucide'
 import { Empty } from '@/components/page/Empty'
 
 const LESSONS = ['Why binary search halves the range', 'Lower and upper bound', 'Search on the answer', 'Rotated arrays', 'Peak finding', 'Binary search on reals']
@@ -144,6 +144,7 @@ const AREA_ICON: Record<AreaHue, typeof BookOpen> = {
   practice: Code,
   community: Users,
   live: Radio,
+  career: Briefcase,
   progress: Trophy,
   saved: Star,
   engineering: Server,

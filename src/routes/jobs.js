@@ -204,7 +204,9 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const c = await get("SELECT id, name, domain, kind, hq, about, careers_url, ats_kind, state, last_ok, open_count, india_count FROM jobs_companies WHERE id = ? AND state <> 'hidden'", [req.params.id]);
       if (!c) return res.status(404).json({ error: 'Not found' });
       const { rows } = await feed.index();
-      const openings = rows.filter((r) => r.company_id === c.id).sort((a, b) => b.when - a.when).map(feed.card);
+      const mine = rows.filter((r) => r.company_id === c.id).sort((a, b) => b.when - a.when);
+      const openings = mine.map(feed.card);
+      const inIndia = feed.parseFilters({});
       // Hiring timeline (§13.6): openings we first saw, by month, from our own records only.
       const timeline = await all(
         `SELECT substr(first_seen, 1, 7) AS month, COUNT(*) AS opened, SUM(CASE WHEN in_india = 1 THEN 1 ELSE 0 END) AS india
@@ -219,7 +221,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
         timeline,
         facts: {
           open: openings.length,
-          india: openings.filter((o) => o.places.length).length,
+          india: mine.filter((r) => feed.matches(r, inIndia)).length,
           closedLast30: closedRecent?.n || 0,
           medianAgeDays: ages.length ? Math.round(ages[Math.floor(ages.length / 2)]) : null,
           since: timeline[0]?.month || null,
@@ -235,8 +237,9 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (!c) return res.status(404).end();
       const logo = await require('../jobs/logo').logoFor(c);
       if (!logo) {
+        // No logo yet: 204, so the page draws the initials without a failed request in the console.
         res.set('Cache-Control', 'public, max-age=86400');
-        return res.status(404).end();
+        return res.status(204).end();
       }
       res.set({
         'Content-Type': logo.type,

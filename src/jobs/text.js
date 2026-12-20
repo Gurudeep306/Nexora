@@ -82,6 +82,7 @@ function sanitize(html) {
     }
     if ((want === 'td' || want === 'th') && /^\d{1,2}$/.test(attrs.colspan || '')) el.attribs.colspan = attrs.colspan;
   }
+  typedBullets($);
   let out = $('#jr').first().html() || '';
   out = out
     .replace(/(&nbsp;|\u00a0)+/g, ' ')
@@ -90,6 +91,48 @@ function sanitize(html) {
     .replace(/<(strong|em|u)>\s*<\/\1>/gi, '')
     .trim();
   return out;
+}
+
+// Lines typed with "•", "-", "*", "▪", "◦" or "→" in front, two or more in a
+// row inside one paragraph, become a real list. The words stay as they are;
+// only the typed bullet character goes (it is formatting, not a word).
+const BULLET = /^\s*(?:[•·▪◦●○■□➢➤►▶→*]|-(?=\s)|–(?=\s))\s*/;
+function typedBullets($) {
+  $('p').each((_, el) => {
+    const $el = $(el);
+    const html = $el.html() || '';
+    const lines = html.split(/<br\s*\/?>/i);
+    const text = (h) => cheerio.load(`<i>${h}</i>`, null, false).root().text();
+    const marked = lines.map((l) => BULLET.test(text(l)));
+    if (marked.filter(Boolean).length < 2) return;
+    // Leading unmarked lines stay a paragraph; each bullet run becomes a list.
+    let out = '';
+    let list = [];
+    const flushList = () => {
+      if (list.length) out += `<ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+      list = [];
+    };
+    let para = [];
+    const flushPara = () => {
+      const t = para.join('<br>').trim();
+      if (t) out += `<p>${t}</p>`;
+      para = [];
+    };
+    lines.forEach((l, i) => {
+      if (marked[i]) {
+        flushPara();
+        list.push(l.replace(/^((?:\s|<[^>]+>)*)\s*(?:[•·▪◦●○■□➢➤►▶→*]|-(?=\s)|–(?=\s))\s*/, '$1').trim());
+      } else if (list.length && !text(l).trim()) {
+        // a blank line inside a list run
+      } else {
+        flushList();
+        para.push(l);
+      }
+    });
+    flushList();
+    flushPara();
+    $el.replaceWith(out);
+  });
 }
 
 // Greenhouse's `content` is HTML escaped once: "&lt;p&gt;".
@@ -148,6 +191,9 @@ function structure(safeHtml) {
     if (!text || text.length > 90) return false;
     const strongText = $el.find('strong').text().trim();
     if (strongText && strongText.length >= text.length - 2) return true;
+    // A standalone line in capitals ("JOB DESCRIPTION", "QUALIFICATIONS").
+    const letters = text.replace(/[^\p{L}]/gu, '');
+    if (letters.length >= 4 && letters === letters.toUpperCase() && letters !== letters.toLowerCase() && text.split(/\s+/).length <= 6) return true;
     return /[:：]$/.test(text) && text.split(/\s+/).length <= 9;
   };
   for (const el of body.contents().toArray()) {

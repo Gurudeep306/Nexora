@@ -1,13 +1,18 @@
 // Jobs: company logos from the company's own website (docs/jobs/README.md §7.4).
 //
 // Logo services that allowed bulk use have closed (Clearbit, 2025) or forbid
-// caching (logo.dev, Brandfetch), so the logo is the icon the company's own
-// site declares: its apple-touch-icon or largest <link rel="icon">, else
-// /favicon.ico. Fetched through the guarded network layer, checked by its
-// first bytes (raster images only; an SVG only when it has no script, event
-// handler, link or foreign object), kept on disk for 30 days and served from
-// our own address, so a visitor's browser never contacts the company or a
-// third party. No logo → the page draws the company's initials.
+// caching (logo.dev, Brandfetch), so the logo comes, best first, from:
+//   1. the company's own site: an SVG icon it declares, or its
+//      apple-touch-icon / largest icon when at least 96 px (a 16 px favicon
+//      looks blurred in the 64 px tile, so it is never used);
+//   2. its brand mark from Simple Icons (CC0; content/jobs/brand-icons.json,
+//      built by scripts/jobs/build-brand-icons.mjs, exact matches checked by
+//      hand), drawn in the brand's own colour;
+// Fetched through the guarded network layer, checked by its first bytes
+// (raster images only; an SVG only when it has no script, event handler, link
+// or foreign object), kept on disk for 30 days and served from our own
+// address, so a visitor's browser never contacts the company or a third
+// party. No logo → the page draws the company's initials.
 'use strict';
 
 const fs = require('fs');
@@ -22,6 +27,41 @@ const FRESH_MS = 30 * 86400e3;
 const FAILED_MS = 3 * 86400e3;
 
 const failed = new Map(); // id → time of the last failure
+const MIN_PX = 96;
+
+let brand = null;
+function brandIcons() {
+  if (!brand) {
+    try { brand = JSON.parse(fs.readFileSync(path.join(__dirname, '../../content/jobs/brand-icons.json'), 'utf8')).icons || {}; } catch { brand = {}; }
+  }
+  return brand;
+}
+
+/** The company's Simple Icons mark as an SVG in its brand colour (a near-white brand colour is drawn in ink). */
+function brandSvg(id) {
+  const icon = brandIcons()[id];
+  if (!icon || !/^[0-9A-F]{6}$/i.test(icon.hex) || !/^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(icon.path)) return null;
+  const n = parseInt(icon.hex, 16);
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  const fill = lum > 0.85 ? '#111111' : `#${icon.hex}`;
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img"><title>${icon.title.replace(/[<&>"]/g, '')}</title><path fill="${fill}" d="${icon.path}"/></svg>`);
+}
+
+/** Width in pixels of a PNG, an ICO's largest picture, a GIF or WebP; null when unknown (JPEG, SVG). */
+function pixelWidth(buf, type) {
+  try {
+    if (type === 'image/png') return buf.readUInt32BE(16);
+    if (type === 'image/gif') return buf.readUInt16LE(6);
+    if (type === 'image/x-icon') {
+      const count = buf.readUInt16LE(4);
+      let max = 0;
+      for (let i = 0; i < Math.min(count, 32); i++) max = Math.max(max, buf[6 + i * 16] || 256);
+      return max;
+    }
+    if (type === 'image/webp' && buf.slice(12, 16).toString('ascii') === 'VP8X') return 1 + buf.readUIntLE(24, 3);
+  } catch { /* unknown */ }
+  return null;
+}
 
 function sniff(buf) {
   if (buf.length < 4) return null;
@@ -70,25 +110,40 @@ function iconLinks(html, base) {
     out.push({ href, score });
   });
   out.sort((a, b) => b.score - a.score);
-  out.push({ href: new URL('/favicon.ico', base).toString(), score: 0 });
-  return out.map((x) => x.href);
+  const more = [new URL('/apple-touch-icon.png', base).toString(), new URL('/favicon.ico', base).toString()];
+  return [...new Set([...out.map((x) => x.href), ...more])];
 }
 
 async function fetchLogo(company) {
-  if (!company.domain) return null;
+  const fromSite = await siteIcon(company).catch(() => null);
+  if (fromSite) return fromSite;
+  const mark = brandSvg(company.id);
+  if (mark) return { body: mark, type: 'image/svg+xml', from: 'simple-icons' };
+  return null;
+}
+
+/** A sharp icon from the company's own site, or null. */
+async function siteIcon(company) {
+  // Reserved names (RFC 2606) never resolve: no request for them.
+  if (!company.domain || /\.(example|test|invalid|localhost)$/i.test(company.domain)) return null;
   const base = `https://${company.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '')}/`;
-  let links = [new URL('/favicon.ico', base).toString()];
+  let links = [new URL('/apple-touch-icon.png', base).toString()];
   try {
     const page = await getText(base, { maxBytes: 1.5 * 1024 * 1024, timeoutMs: 12000 });
     links = iconLinks(page.text, page.url || base);
-  } catch { /* fall back to /favicon.ico */ }
-  for (const href of links.slice(0, 4)) {
+  } catch { /* try the usual address only */ }
+  for (const href of links.slice(0, 5)) {
     try {
       const r = await getBuffer(href, { maxBytes: MAX_BYTES, timeoutMs: 12000 });
       const type = sniff(r.body);
-      if (!type) continue;
-      if (type === 'image/svg+xml' && !safeSvg(r.body)) continue;
-      if (r.body.length < 100) continue;
+      if (!type || r.body.length < 100) continue;
+      if (type === 'image/svg+xml') {
+        if (!safeSvg(r.body)) continue;
+      } else {
+        const w = pixelWidth(r.body, type);
+        if (w != null && w < MIN_PX) continue;
+        if (w == null && type !== 'image/jpeg') continue;
+      }
       return { body: r.body, type, from: href };
     } catch { /* next candidate */ }
   }
@@ -114,4 +169,4 @@ async function logoFor(company) {
   return { file, type: got.type, age: 0 };
 }
 
-module.exports = { logoFor, sniff, safeSvg, iconLinks };
+module.exports = { logoFor, sniff, safeSvg, iconLinks, pixelWidth, brandSvg };

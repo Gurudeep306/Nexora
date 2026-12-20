@@ -108,6 +108,16 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
+    id: 'career',
+    title: 'Jobs',
+    line: 'Real CSE openings from company job feeds, checked every hour.',
+    items: [
+      { id: 'jobs', name: 'Jobs', what: 'Internships, apprenticeships, fresher and experienced roles in India, remote and abroad, read from the companies’ own job feeds. Filter by type, experience, city, pay and more; each opening has its full description and the official Apply link.', where: 'Jobs in the sidebar', to: '/jobs', icon: 'jobs', tags: 'jobs internship apprentice fresher placement career openings hiring', syn: 'naukri job internship placement company vacancy' },
+      { id: 'jobs-companies', name: 'Companies hiring', what: 'Every company we read, with its open CSE roles and a hiring timeline of the months it opened them.', where: 'Jobs → Companies', to: '/jobs/companies', icon: 'jobs', tags: 'companies hiring timeline', syn: 'company list hiring kaun' },
+      { id: 'jobs-tracker', name: 'Application tracker', what: 'Save openings and follow each one from applied to offer, as a list or a board.', where: 'Jobs → My tracker', to: '/jobs/tracker', icon: 'jobs', tags: 'tracker applied interview offer', syn: 'application track status', account: true },
+    ],
+  },
+  {
     id: 'ai',
     title: 'AI and voice',
     line: 'Talk to the site in English, Hindi or Hinglish.',

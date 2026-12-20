@@ -1,0 +1,232 @@
+/*
+  /jobs/<id>-<slug> — one opening (docs/jobs/README.md §13.3). The full
+  description in standard sections beside a sticky "On this page", the facts,
+  the trust line with every source, what changed, and more openings from the
+  company and like it. On a phone: one column with Apply fixed at the bottom.
+  The page publishes JobPosting structured data with the official apply link.
+*/
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { ErrorRow } from '@/components/page/ErrorRow'
+import { Illustrated } from '@/components/page/Illustrated'
+import { BoxSkeleton, TextSkeleton } from '@/components/page/Skeletons'
+import { ShareSheet } from '@/components/share/ShareSheet'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/sc/dialog'
+import { Button } from '@/components/sc/button'
+import { useCrumbs } from '@/components/shell/crumbsStore'
+import { useViewport } from '@/components/shell/useViewport'
+import { useApi } from '@/hooks/useApi'
+import { ApplyButton, ApplyPanel, Description, Hero, Highlights, TrustLine, Versions } from './JobBody'
+import { JobRow } from './parts'
+import { jobsApi } from './jobsApi'
+import { useTracker } from './useTracker'
+import { companyHref, jobHref, type JobDetail } from './jobsData'
+import './jobs.css'
+
+const REASONS: { id: string; label: string }[] = [
+  { id: 'closed', label: 'It has closed' },
+  { id: 'wrong-details', label: 'Some details are wrong' },
+  { id: 'not-cse', label: "It isn't a computer science role" },
+  { id: 'duplicate', label: "It's listed twice" },
+  { id: 'fake', label: 'It looks fake or unsafe' },
+  { id: 'other', label: 'Something else' },
+]
+
+function jsonLd(d: JobDetail): string {
+  const o = d.opening
+  const data: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: o.title,
+    description: o.html,
+    datePosted: o.postedAt || o.firstSeen,
+    hiringOrganization: { '@type': 'Organization', name: d.company?.name, sameAs: d.company?.domain ? `https://${d.company.domain}` : undefined },
+    jobLocation: o.places
+      .filter((p) => !p.remote)
+      .slice(0, 10)
+      .map((p) => ({ '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: p.city || p.text, addressRegion: p.state || undefined, addressCountry: p.country || undefined } })),
+    directApply: false,
+    url: o.applyUrl,
+  }
+  if (o.closesAt) data.validThrough = o.closesAt
+  if (o.workplace === 'remote') data.jobLocationType = 'TELECOMMUTE'
+  if (o.type) data.employmentType = { fulltime: 'FULL_TIME', internship: 'INTERN', contract: 'CONTRACTOR', parttime: 'PART_TIME', apprentice: 'OTHER' }[o.type]
+  if (o.pay && (o.pay.min || o.pay.max)) data.baseSalary = { '@type': 'MonetaryAmount', currency: o.pay.currency, value: { '@type': 'QuantitativeValue', minValue: o.pay.min ?? undefined, maxValue: o.pay.max ?? undefined, unitText: o.pay.period.toUpperCase() } }
+  // "<" can't close the script tag inside a JSON string.
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}
+
+export default function JobPage() {
+  const { slug = '' } = useParams()
+  const id = Number(slug.split('-')[0]) || 0
+  const d = useApi(() => jobsApi.opening(id), [id], { cacheKey: `jobs:opening:${id}` })
+  const tracker = useTracker()
+  const navigate = useNavigate()
+  const vp = useViewport()
+  const wide = vp === 'desktop' || vp === 'wide'
+  const [share, setShare] = useState(false)
+  const [report, setReport] = useState(false)
+  const o = d.data?.opening
+
+  useCrumbs(o ? [{ label: 'Openings', to: '/jobs' }, ...(d.data?.company ? [{ label: d.data.company.name, to: companyHref(d.data.company.id) }] : []), { label: o.title }] : null)
+
+  // The address always carries the title's slug.
+  useEffect(() => {
+    if (o && `/jobs/${slug}` !== jobHref(o.id, o.title)) navigate(jobHref(o.id, o.title), { replace: true })
+  }, [o, slug, navigate])
+  useEffect(() => {
+    if (o) document.title = `${o.title} at ${d.data?.company?.name ?? ''} · Jobs · NexoraGuru`
+  }, [o, d.data])
+
+
+  if (d.error && !d.data) {
+    const gone = /not found/i.test(d.error)
+    return (
+      <div className="jbx jb-page">
+        {gone ? (
+          <Illustrated scene="saved" title="This opening isn't here" text="It may have been removed by the company, or the link is wrong.">
+            <Link className="jb-open-full" to="/jobs">
+              See open roles
+            </Link>
+          </Illustrated>
+        ) : (
+          <ErrorRow message="Couldn't load this opening." onRetry={d.refetch} />
+        )}
+      </div>
+    )
+  }
+  if (!d.data || !o) {
+    return (
+      <div className="jbx jb-page" aria-busy="true">
+        <div className="jb-page-grid">
+          <div className="jb-page-main">
+            <BoxSkeleton className="h-28" />
+            <TextSkeleton lines={10} className="pt-6" />
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  const saved = tracker.states[o.id] ?? null
+  const toggleSave = () => {
+    if (!tracker.signedIn) return navigate(`/login?next=${encodeURIComponent(jobHref(o.id, o.title))}`)
+    void tracker.set(o.id, saved ? null : 'saved').catch(() => {})
+  }
+  // Under 1024 px the panel follows the description, so Apply stays fixed at the bottom instead.
+  const docked = !wide && o.status === 'open'
+  const others = d.data.similar.filter((s) => s.company.id === d.data!.company?.id)
+  const alike = d.data.similar.filter((s) => s.company.id !== d.data!.company?.id)
+
+  return (
+    <div className="jbx jo" data-vp={vp} data-docked={docked || undefined} data-closed={o.status === 'closed' || undefined}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(d.data) }} />
+      <Hero data={d.data} />
+      <Highlights data={d.data} />
+      <div className="jo-grid">
+        <div className="jo-main">
+          <TrustLine data={d.data} />
+          <Description data={d.data} />
+          {o.appliedCount != null && <p className="jo-note">{o.appliedCount} Nexora students marked this as applied.</p>}
+          <Versions data={d.data} />
+          {others.length > 0 && (
+            <section className="jo-block" aria-labelledby="jo-more-co">
+              <h2 id="jo-more-co" className="jo-h2">
+                More at {d.data.company?.name}
+              </h2>
+              <div className="jb-items">
+                {others.map((s) => (
+                  <JobRow key={s.id} job={s} saved={!!tracker.states[s.id]} hideCompany />
+                ))}
+              </div>
+              {d.data.company && (
+                <Link className="jo-more" to={companyHref(d.data.company.id)}>
+                  All {d.data.company.open_count} openings at {d.data.company.name}
+                </Link>
+              )}
+            </section>
+          )}
+          {alike.length > 0 && (
+            <section className="jo-block" aria-labelledby="jo-more-like">
+              <h2 id="jo-more-like" className="jo-h2">
+                Openings like this
+              </h2>
+              <div className="jb-items">
+                {alike.map((s) => (
+                  <JobRow key={s.id} job={s} saved={!!tracker.states[s.id]} />
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+        <ApplyPanel data={d.data} track={saved} onSave={toggleSave} onShare={() => setShare(true)} onReport={() => setReport(true)} />
+      </div>
+
+      {docked && (
+        <div className="jo-dock">
+          <ApplyButton url={o.applyUrl} company={d.data.company?.name} block />
+        </div>
+      )}
+
+      <Dialog open={share} onOpenChange={setShare}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Share this opening</DialogTitle>
+          </DialogHeader>
+          <DialogBody>
+            <ShareSheet url={`${window.location.origin}${jobHref(o.id, o.title)}`} title={o.title} text={`${o.title} at ${d.data.company?.name ?? ''}`} qrTitle="Scan to open" />
+          </DialogBody>
+        </DialogContent>
+      </Dialog>
+      <ReportDialog id={o.id} open={report} onOpenChange={setReport} signedIn={tracker.signedIn} />
+    </div>
+  )
+}
+
+function ReportDialog({ id, open, onOpenChange, signedIn }: { id: number; open: boolean; onOpenChange: (v: boolean) => void; signedIn: boolean }) {
+  const [reason, setReason] = useState('')
+  const [note, setNote] = useState('')
+  const [state, setState] = useState<'idle' | 'busy' | 'done' | string>('idle')
+  const send = async () => {
+    setState('busy')
+    try {
+      await jobsApi.report(id, reason, note.trim() || undefined)
+      setState('done')
+    } catch (e) {
+      setState(`Couldn't send it. ${(e as Error).message}`)
+    }
+  }
+  return (
+    <Dialog open={open} onOpenChange={(v) => { onOpenChange(v); if (!v) setState('idle') }}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Report a problem</DialogTitle>
+          <DialogDescription>Staff check every report and fix or remove the opening.</DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          {!signedIn ? (
+            <p className="jb-note">Sign in to report a problem.</p>
+          ) : state === 'done' ? (
+            <p className="jb-note">Thank you. Staff will check it.</p>
+          ) : (
+            <div className="jb-report">
+              <div role="radiogroup" aria-label="What's wrong" className="jb-report-list">
+                {REASONS.map((r) => (
+                  <button key={r.id} type="button" role="radio" aria-checked={reason === r.id} className="jf-opt" data-radio onClick={() => setReason(r.id)}>
+                    <span className="jf-box" aria-hidden="true" />
+                    <span className="jf-label">{r.label}</span>
+                  </button>
+                ))}
+              </div>
+              <textarea className="jb-textarea" rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Anything that helps (optional)" aria-label="Details" />
+              {state !== 'idle' && state !== 'busy' && <ErrorRow message={state} compact />}
+              <Button onClick={send} disabled={!reason || state === 'busy'}>
+                {state === 'busy' ? 'Sending…' : 'Send report'}
+              </Button>
+            </div>
+          )}
+        </DialogBody>
+      </DialogContent>
+    </Dialog>
+  )
+}

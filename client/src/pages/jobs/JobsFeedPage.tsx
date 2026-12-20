@@ -1,0 +1,298 @@
+/*
+  /jobs — the feed (docs/jobs/README.md §13.2; research:
+  docs/redesign/polish/research/jobs.md). One calm reading column, the way
+  the best job boards for engineers lay it out: a search, a row of filter
+  pills, and the openings as clean rows, each with the highlights a student
+  scans for (pay when stated, experience, type, work mode, last date). The
+  description and Apply live on each opening's own page. Everything is in the
+  address (?type=internship&city=pune), so any view can be shared. Keys: j/k
+  move, o or Enter opens, s saves, / finds (single keys follow Settings →
+  Keyboard). Phones: filters in a bottom sheet whose button shows the count.
+*/
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { SlidersHorizontal, X } from '@/components/icon/lucide'
+import { PageHeader, type PageTab } from '@/components/page/PageHeader'
+import { ErrorRow } from '@/components/page/ErrorRow'
+import { Illustrated } from '@/components/page/Illustrated'
+import { SearchInput } from '@/components/ui'
+import { Skeleton } from '@/components/sc/skeleton'
+import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from '@/components/sc/drawer'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/sc/select'
+import { useViewport } from '@/components/shell/useViewport'
+import { getShell } from '@/components/shell/shellStore'
+import { isTyping } from '@/components/shell/keys/keymap'
+import { useApi } from '@/hooks/useApi'
+import { FilterBar } from './FilterBar'
+import { FilterRail } from './FilterRail'
+import { JobRow } from './parts'
+import { jobsApi } from './jobsApi'
+import { useTracker } from './useTracker'
+import { agoWords, clearFilters, fmtCount, fromParams, jobHref, tokens, toParams, type FeedResponse, type JobCard, type JobFilters, type Sort, type Where } from './jobsData'
+import './jobs.css'
+
+const PAGE = 30
+
+export const JOBS_TABS = (here: 'feed' | 'companies' | 'tracker'): PageTab[] => [
+  { label: 'Openings', to: '/jobs', current: here === 'feed' },
+  { label: 'Companies', to: '/jobs/companies', current: here === 'companies' },
+  { label: 'My tracker', to: '/jobs/tracker', current: here === 'tracker' },
+]
+
+const SORTS: { value: Sort | ''; label: string }[] = [
+  { value: '', label: 'Newest' },
+  { value: 'relevance', label: 'Best match' },
+  { value: 'closing', label: 'Last date' },
+  { value: 'pay', label: 'Highest pay' },
+  { value: 'exp', label: 'Least experience' },
+]
+const WHERE: { value: Where; label: string }[] = [
+  { value: 'india', label: 'In India' },
+  { value: 'abroad', label: 'Abroad' },
+  { value: 'world', label: 'Everywhere' },
+]
+
+/** The feed's data: the first page with counts, then more pages as you scroll. */
+function useFeed(f: JobFilters) {
+  const key = toParams(f).toString()
+  const first = useApi(() => jobsApi.feed(f, 0, PAGE), [key], { cacheKey: `jobs:feed:${key}` })
+  const [more, setMore] = useState<{ key: string; items: JobCard[] }>({ key, items: [] })
+  const [loadingMore, setLoadingMore] = useState(false)
+  const items = useMemo(() => [...(first.data?.items ?? []), ...(more.key === key ? more.items : [])], [first.data, more, key])
+  const total = first.data?.total ?? 0
+  const loadMore = useCallback(async () => {
+    if (loadingMore || items.length >= total) return
+    setLoadingMore(true)
+    try {
+      const r: FeedResponse = await jobsApi.feed(f, items.length, PAGE, false)
+      setMore((m) => ({ key, items: [...(m.key === key ? m.items : []), ...r.items] }))
+    } finally {
+      setLoadingMore(false)
+    }
+  }, [f, items.length, key, loadingMore, total])
+  return { ...first, items, total, facets: first.data?.facets, loadMore, loadingMore }
+}
+
+export default function JobsFeedPage() {
+  const [params, setParams] = useSearchParams()
+  const f = useMemo(() => fromParams(params), [params])
+  const feed = useFeed(f)
+  const stats = useApi(() => jobsApi.stats(), [], { cacheKey: 'jobs:stats' })
+  const vp = useViewport()
+  const phone = vp === 'phone'
+  const navigate = useNavigate()
+  const tracker = useTracker()
+  const [sheet, setSheet] = useState(false)
+  const [query, setQuery] = useState(f.q)
+  const searchRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+
+  const apply = useCallback((next: JobFilters) => setParams(toParams(next, params), { replace: true }), [params, setParams])
+
+  // Typing waits for a short pause before asking again.
+  useEffect(() => setQuery(f.q), [f.q])
+  useEffect(() => {
+    if (query === f.q) return
+    const t = window.setTimeout(() => apply({ ...f, q: query }), 260)
+    return () => window.clearTimeout(t)
+  }, [query, f, apply])
+
+  const save = useCallback(
+    (job: JobCard) => {
+      if (!tracker.signedIn) {
+        navigate(`/login?next=${encodeURIComponent(jobHref(job.id, job.title))}`)
+        return
+      }
+      void tracker.set(job.id, tracker.states[job.id] ? null : 'saved').catch(() => {})
+    },
+    [navigate, tracker],
+  )
+
+  // Keys move focus between rows (single keys follow Settings → Keyboard, never while typing).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
+      if (isTyping(e.target) || !getShell().account.singleKeys) return
+      const rows = Array.from(listRef.current?.querySelectorAll<HTMLElement>('.jb-item') ?? [])
+      const here = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('.jb-item') ?? null
+      const i = here ? rows.indexOf(here) : -1
+      const focusRow = (r?: HTMLElement) => {
+        const link = r?.querySelector<HTMLAnchorElement>('.jb-item-link')
+        if (!link || !r) return
+        e.preventDefault()
+        link.focus()
+        r.scrollIntoView({ block: 'nearest' })
+      }
+      if (e.key === 'j') {
+        focusRow(rows[Math.min(rows.length - 1, i + 1)])
+        if (i + 1 >= rows.length - 4) void feed.loadMore()
+      } else if (e.key === 'k') focusRow(rows[Math.max(0, i - 1)])
+      else if (e.key === '/') {
+        e.preventDefault()
+        searchRef.current?.focus()
+      } else if (e.key === 'f' && phone) {
+        e.preventDefault()
+        setSheet(true)
+      } else if (here && e.key === 'o') {
+        e.preventDefault()
+        here.querySelector<HTMLAnchorElement>('.jb-item-link')?.click()
+      } else if (here && e.key === 's') {
+        e.preventDefault()
+        here.querySelector<HTMLButtonElement>('.jb-item-save')?.click()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [feed, phone])
+
+  // More rows as the end of the list comes near.
+  const endRef = useRef<HTMLDivElement>(null)
+  const { loadMore } = feed
+  useEffect(() => {
+    const el = endRef.current
+    if (!el) return
+    const io = new IntersectionObserver((es) => es.some((x) => x.isIntersecting) && void loadMore(), { rootMargin: '800px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [loadMore, feed.items.length])
+
+  const applied = tokens(f, feed.facets)
+  const fact = stats.data ? `${fmtCount(stats.data.india)} openings in India from ${fmtCount(stats.data.companies)} companies · checked ${agoWords(stats.data.lastRun)}` : undefined
+  const clearAll = () => apply(clearFilters(f))
+  const sortSelect = (
+    <div className="jb-sort">
+      <span aria-hidden="true">Sort</span>
+      <Select value={f.sort} onValueChange={(v) => apply({ ...f, sort: (v as Sort | '') ?? '' })}>
+        <SelectTrigger className="jb-select is-bare" aria-label="Sort openings">
+          <SelectValue>{SORTS.find((s) => s.value === f.sort)?.label ?? 'Newest'}</SelectValue>
+        </SelectTrigger>
+        <SelectContent align="end">
+          {SORTS.map((s) => (
+            <SelectItem key={s.value || 'new'} value={s.value}>
+              {s.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  )
+  const whereSelect = (
+        <Select value={f.where} onValueChange={(v) => apply({ ...f, where: (v as Where) ?? 'india', city: [], country: [] })}>
+      <SelectTrigger className="jb-select" aria-label="Where">
+        <SelectValue>{WHERE.find((w) => w.value === f.where)?.label}</SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        {WHERE.map((w) => (
+          <SelectItem key={w.value} value={w.value}>
+            {w.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+
+  return (
+    <div className="jbx jb-feed">
+      <PageHeader title="Jobs" fact={fact} tabs={JOBS_TABS('feed')} />
+
+      <div className="jb-find">
+        <SearchInput
+          ref={searchRef}
+          containerClassName="jb-search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onClear={() => setQuery('')}
+          placeholder="Search roles, companies or skills"
+          aria-label="Search openings"
+          shortcut="/"
+        />
+        {!phone && whereSelect}
+      </div>
+
+      {phone ? (
+        <div className="jb-phone-tools">
+          <button type="button" className="jp-pill" data-on={applied.length > 0 || undefined} onClick={() => setSheet(true)}>
+            <SlidersHorizontal aria-hidden="true" />
+            <span>Filters{applied.length ? ` · ${applied.length}` : ''}</span>
+          </button>
+          {whereSelect}
+          {sortSelect}
+          {applied.map((t) => (
+            <button key={t.key} type="button" className="jb-token" onClick={() => apply(t.clear(f))} aria-label={`Remove filter ${t.label}`}>
+              {t.label}
+              <X aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      ) : (
+        <FilterBar f={f} facets={feed.facets} onChange={apply} onClearAll={clearAll} active={applied.length} />
+      )}
+
+      <div className="jb-list" ref={listRef}>
+        <div className="jb-list-head">
+          <span className="jb-list-count" aria-live="polite">
+            {feed.loading && !feed.data ? 'Finding openings…' : `${fmtCount(feed.total)} ${feed.total === 1 ? 'opening' : 'openings'}`}
+          </span>
+          {!phone && sortSelect}
+        </div>
+
+        {feed.error && !feed.data ? (
+          <ErrorRow message="Couldn't load openings." onRetry={feed.refetch} />
+        ) : feed.loading && !feed.data ? (
+          <div className="jb-items" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, i) => (
+              <div key={i} className="jb-item is-skeleton">
+                <Skeleton data-shape="box" className="jb-logo" />
+                <div className="jb-item-main">
+                  <Skeleton data-shape="line" className="h-4" style={{ inlineSize: `${62 - (i % 3) * 10}%` }} />
+                  <Skeleton data-shape="line" className="h-3" style={{ inlineSize: '34%' }} />
+                  <Skeleton data-shape="line" className="h-3" style={{ inlineSize: `${48 - (i % 2) * 8}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : feed.items.length === 0 ? (
+          <Illustrated
+            scene="saved"
+            title="No openings match all of these"
+            text={applied.length ? 'Remove a filter, or look Everywhere instead of only in India.' : f.q ? 'Try a shorter search, or a skill such as React.' : 'Openings are checked about once an hour.'}
+          />
+        ) : (
+          <div className="jb-items" role="list" aria-label="Openings">
+            {feed.items.map((job, i) => (
+              <div role="listitem" key={job.id}>
+                <JobRow job={job} index={i} saved={!!tracker.states[job.id]} onSave={save} />
+              </div>
+            ))}
+          </div>
+        )}
+        <div ref={endRef} className="jb-end">
+          {feed.loadingMore ? 'Loading more…' : feed.items.length && feed.items.length >= feed.total && feed.total > 8 ? `That's all ${fmtCount(feed.total)}.` : ''}
+        </div>
+      </div>
+
+      {phone && (
+        <Drawer open={sheet} onOpenChange={setSheet}>
+          <DrawerContent className="jb-sheet">
+            <DrawerHeader>
+              <DrawerTitle>Filters</DrawerTitle>
+            </DrawerHeader>
+            <div className="jb-sheet-body">
+              <FilterRail f={f} facets={feed.facets} onChange={apply} />
+            </div>
+            <DrawerFooter className="jb-sheet-foot">
+              {applied.length > 0 && (
+                <button type="button" className="jb-clear" onClick={clearAll}>
+                  Clear all
+                </button>
+              )}
+              <button type="button" className="jb-sheet-go" onClick={() => setSheet(false)}>
+                {feed.loading ? 'Counting…' : `Show ${fmtCount(feed.total)} ${feed.total === 1 ? 'opening' : 'openings'}`}
+              </button>
+            </DrawerFooter>
+          </DrawerContent>
+        </Drawer>
+      )}
+    </div>
+  )
+}
