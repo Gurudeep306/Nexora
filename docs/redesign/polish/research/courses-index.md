@@ -58,3 +58,16 @@ branches, the classic panels and their CSS).
 
 Screenshots at 1440, 1024, 768 and 360 px in light and dark, signed in with
 progress and without; axe 0 violations, no sideways scroll, no page errors.
+
+## Continue bars and a quiet "Coming soon" grid (2026-12)
+
+- Continue cards name the chapter the lesson sits in and draw a reading bar
+  for the share already read (`ContinueRow.share`, `place`; tested in
+  `tests/ink-courses.test.js`).
+- In each family, subjects you can read stay full rows; subjects still being
+  written move to one "Coming soon" grid of small tiles after them (name,
+  GATE mark, still a link to the subject page). Most of the 66 subjects are
+  still being written, so the page no longer reads as a wall of empty rows.
+- The Continue cards share the shelf's 880 px width, so the page is one column.
+- Checked: axe 0 on /courses (Core CS, All, Mathematics) at 1440 and 390,
+  light and dark; no sideways scroll.

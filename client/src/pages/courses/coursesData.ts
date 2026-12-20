@@ -128,9 +128,10 @@ export const pad2 = (n: number) => String(n).padStart(2, '0')
 /* ── Continue (saved reading positions, 03 §E14) ─────────────────────────── */
 
 export interface Position { key: string; frac?: number; at?: string | number }
-export interface ContinueRow { key: string; crumb: string; title: string; to: string; fact: string }
+export interface ContinueRow { key: string; crumb: string; title: string; to: string; fact: string; /** Share of the lesson read, 0–1. */ share: number; /** The chapter it sits in, when known. */ place?: string }
 
 /** "40% read" from a saved position's share of the lesson scrolled. */
+const shareOf = (frac?: number) => (frac && frac > 0 ? Math.min(0.99, frac) : 0)
 const readFact = (frac?: number) => (frac && frac > 0 ? `${Math.min(99, Math.round(frac * 100))}% read` : 'Just opened')
 
 /**
@@ -150,16 +151,18 @@ export function continueRows(positions: Position[], subjects: IdxSubject[], max 
     if (kind === 'notes') {
       const s = subjects.find((x) => x.id === a)
       const href = `/courses/${a}/${b}`
-      const lesson = s?.chapters.flatMap((c) => c.lessons).find((l) => l.href === href)
-      if (s && lesson) {
-        row = { key: pos.key, crumb: s.name, title: lesson.title, to: href, fact: readFact(pos.frac) }
+      const ch = s?.chapters.find((c) => c.lessons.some((l) => l.href === href))
+      const lesson = ch?.lessons.find((l) => l.href === href)
+      if (s && ch && lesson) {
+        row = { key: pos.key, crumb: s.name, title: lesson.title, to: href, fact: readFact(pos.frac), share: shareOf(pos.frac), place: ch.title }
       }
     } else {
       // A DSA lesson is a topic of pages: /courses/dsa/<topic>/<page>.
       const s = subjects.find((x) => x.id === 'dsa')
-      const topic = s?.chapters.flatMap((c) => c.lessons).find((l) => l.href === `/courses/dsa/${a}`)
-      if (s && topic) {
-        row = { key: pos.key, crumb: s.name, title: topic.title, to: `/courses/dsa/${a}/${b}`, fact: readFact(pos.frac) }
+      const ch = s?.chapters.find((c) => c.lessons.some((l) => l.href === `/courses/dsa/${a}`))
+      const topic = ch?.lessons.find((l) => l.href === `/courses/dsa/${a}`)
+      if (s && ch && topic) {
+        row = { key: pos.key, crumb: s.name, title: topic.title, to: `/courses/dsa/${a}/${b}`, fact: readFact(pos.frac), share: shareOf(pos.frac), place: ch.title }
       }
     }
     if (row && !seen.has(row.to)) {

@@ -160,3 +160,29 @@
 :root[data-ui='ink'] .cs-row[data-soon] .cs-link { min-block-size: 72px; opacity: 1; background-color: transparent; box-shadow: inset 0 0 0 2px var(--hair); }
 :root[data-ui='ink'] .cs-row[data-soon] .cs-name { color: var(--text-2); font-weight: var(--w-label); }
 :root[data-ui='ink'] .cs-row[data-soon] .cs-art { opacity: 0.55; }
+
+/* Continue cards carry the chapter and a reading bar (finish layer). */
+:root[data-ui='ink'] .cx-card[data-kind='continue'] .cx-card-line { -webkit-line-clamp: 1; }
+:root[data-ui='ink'] .cx-card-read { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s3); margin-block-start: auto; }
+:root[data-ui='ink'] .cx-card-read .cx-bar { block-size: 6px; background-color: var(--surface-2); }
+:root[data-ui='ink'] .cx-card-read .cx-bar > span { background-color: var(--hue-blue-9); }
+:root[data-ui='ink'] .cx-card-read .cx-card-facts { margin: 0; color: var(--text-2); }
+
+/* Subjects still being written: one quiet grid of small tiles after the ready rows. */
+:root[data-ui='ink'] .cs-soon-block { display: grid; gap: var(--s3); margin-block-start: var(--s2); }
+:root[data-ui='ink'] .cs-soon-h { display: flex; align-items: center; gap: var(--s2); margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .cs-soon-h .t-num { padding: 0 8px; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .cs-soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .cs-tile {
+  display: flex; align-items: center; gap: var(--s3); min-block-size: 52px; padding: var(--s2) var(--s3); border-radius: var(--r-sm);
+  background-color: var(--surface-2); color: var(--text-2); text-decoration: none;
+  transition: background-color var(--d-hover) var(--ease-hover), color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .cs-tile:hover { background-color: var(--surface-1); box-shadow: var(--shadow-1); color: var(--text); }
+:root[data-ui='ink'] .cs-tile:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .cs-tile-art { flex: none; opacity: 0.7; }
+:root[data-ui='ink'] .cs-tile-name { flex: 1; min-inline-size: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+@media (max-width: 639.98px) { :root[data-ui='ink'] .cs-soon-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* The Continue cards share the shelf's width, so the page reads as one column. */
+:root[data-ui='ink'] .cx-index > .cx-group { max-inline-size: 880px; }

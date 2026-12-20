@@ -79,15 +79,42 @@ export function CourseShelf({ tree, progress, signedOut, status, filter }: { tre
               </h2>
               {stream.line && <p className="cs-family-line">{stream.line}</p>}
             </div>
-            <ul className="cs-rows">
-              {subjects.map((s) => (
-                <Row key={s.id} s={s} p={progress[s.id]} signedOut={signedOut} hue={hueFor(stream.id)} gate={gate.has(s.id)} />
-              ))}
-            </ul>
+            {subjects.some((s) => !s.soon) && (
+              <ul className="cs-rows">
+                {subjects
+                  .filter((s) => !s.soon)
+                  .map((s) => (
+                    <Row key={s.id} s={s} p={progress[s.id]} signedOut={signedOut} hue={hueFor(stream.id)} gate={gate.has(s.id)} />
+                  ))}
+              </ul>
+            )}
+            {subjects.some((s) => s.soon) && <SoonGrid subjects={subjects.filter((s) => s.soon)} hue={hueFor(stream.id)} gate={gate} />}
           </section>
         ))}
         {!shown.length && <p className="cx-empty">No subjects match this filter.</p>}
       </div>
+    </div>
+  )
+}
+
+/** Subjects still being written: small tiles after the ones you can read, so the list stays about what is ready. */
+function SoonGrid({ subjects, hue, gate }: { subjects: TreeSubject[]; hue: ReturnType<typeof hueFor>; gate: Set<string> }) {
+  return (
+    <div className="cs-soon-block">
+      <p className="cs-soon-h">
+        Coming soon <span className="t-num">{subjects.length}</span>
+      </p>
+      <ul className="cs-soon-grid">
+        {subjects.map((s) => (
+          <li key={s.id}>
+            <Link to={subjectPage(s.id)} className="cs-tile" data-lk-row-link="">
+              <SubjectArt id={s.id} hue={hue} size={32} className="cs-tile-art" />
+              <span className="cs-tile-name">{s.name}</span>
+              {gate.has(s.id) && <span className="cs-badge">GATE</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
