@@ -158,6 +158,13 @@ jobs:
           rm -rf client/dist.prev
           [ -d client/dist ] && mv client/dist client/dist.prev
           mv /tmp/nexora-dist-new/dist client/dist
+          # Tabs opened before this deploy still ask for the old build's files when
+          # they open another page: keep the previous builds' hashed files (names never
+          # clash) for 14 days, so those pages still open instead of failing.
+          if [ -d client/dist.prev/assets ]; then
+            cp -an client/dist.prev/assets/. client/dist/assets/ || true
+            find client/dist/assets -type f -mtime +14 -delete || true
+          fi
           reload "$SHA"
 
           if healthy "$SHA"; then
