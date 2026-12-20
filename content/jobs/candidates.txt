@@ -3,19 +3,19 @@
 # enters content/jobs/companies.json after its board is found AND its identity
 # checked (the board names the company or links its domain).
 Razorpay | razorpay.com
-Zerodha | zerodha.com
+Zerodha | zerodha.com | kite
 CRED | cred.club | dreamplug,cred-club
-Swiggy | swiggy.in
+Swiggy | swiggy.in | swiggyinstamart,swiggytech
 Zomato | zomato.com | eternal
 Flipkart | flipkart.com
 PhonePe | phonepe.com
-Paytm | paytm.com
+Paytm | paytm.com | paytmpayments
 Meesho | meesho.com
 Groww | groww.in | groww
-Zepto | zeptonow.com | zepto
+Zepto | zeptonow.com | zepto,zeptonow
 Ola | olacabs.com | ola,olaelectric,ola-electric
 Ola Electric | olaelectric.com | olaelectric
-Myntra | myntra.com
+Myntra | myntra.com | myntratech
 Nykaa | nykaa.com
 Dream11 | dream11.com | dreamsports,dream-sports
 Dream Sports | dreamsports.group | dreamsports
@@ -24,11 +24,11 @@ upGrad | upgrad.com
 PhysicsWallah | pw.live | physicswallah
 BYJU'S | byjus.com | byjus
 Vedantu | vedantu.com
-Freshworks | freshworks.com
-Zoho | zoho.com
-Postman | postman.com
+Freshworks | freshworks.com | freshworksus,freshworkschennai
+Zoho | zoho.com | zohochennai
+Postman | postman.com | postmanindia
 BrowserStack | browserstack.com
-Chargebee | chargebee.com
+Chargebee | chargebee.com | chargebeeus
 Druva | druva.com
 InMobi | inmobi.com
 Glance | glance.com
@@ -57,7 +57,7 @@ Upstox | upstox.com
 Dhan | dhan.co | raise
 Smallcase | smallcase.com
 INDmoney | indmoney.com | finzoom
-Juspay | juspay.in
+Juspay | juspay.in | juspaytech
 Cashfree | cashfree.com | cashfreepayments,cashfree-payments
 PayU | payu.in | payu
 Pine Labs | pinelabs.com | pinelabs
@@ -66,7 +66,7 @@ MobiKwik | mobikwik.com
 Acko | acko.com
 Digit Insurance | godigit.com | godigit
 Turtlemint | turtlemint.com
-Zeta | zeta.tech | zeta
+Zeta | zeta.tech | zeta,zetasuite
 M2P Fintech | m2pfintech.com | m2p
 Perfios | perfios.com
 Setu | setu.co
@@ -78,9 +78,9 @@ Darwinbox | darwinbox.com
 Leadsquared | leadsquared.com
 Whatfix | whatfix.com
 Hasura | hasura.io
-Innovaccer | innovaccer.com
+Innovaccer | innovaccer.com | innovaccerindia
 Icertis | icertis.com
-MindTickle | mindtickle.com
+MindTickle | mindtickle.com | mindtickleindia
 Capillary Technologies | capillarytech.com | capillary
 Netcore Cloud | netcorecloud.com | netcore
 MoEngage | moengage.com
@@ -97,7 +97,7 @@ Zluri | zluri.com
 Rocketlane | rocketlane.com
 Atlan | atlan.com
 SpotDraft | spotdraft.com
-Sprinklr | sprinklr.com
+Sprinklr | sprinklr.com | sprinklrindia
 Freshdesk | freshdesk.com | freshworks
 Ninjacart | ninjacart.com
 DeHaat | agrevolution.in | dehaat
@@ -124,13 +124,11 @@ Practo | practo.com
 HealthifyMe | healthifyme.com
 Cult.fit | cult.fit | cultfit,curefit
 Pristyn Care | pristyncare.com | pristyncare
-Innovaccer India | innovaccer.com
 Mfine | mfine.co
 Eka Care | eka.care | ekacare
 Licious | licious.in
 Country Delight | countrydelight.in | countrydelight
 Rebel Foods | rebelfoods.com | rebelfoods
-Swiggy Instamart | swiggy.in
 Housing.com | housing.com
 NoBroker | nobroker.in
 Square Yards | squareyards.com
@@ -155,7 +153,6 @@ Internshala | internshala.com
 Apna | apna.co
 Naukri | naukri.com | infoedge
 Info Edge | infoedge.in | infoedge
-Zeta Suite | zeta.tech
 Tekion | tekion.com
 Rippling | rippling.com
 Gojek | gojek.com
@@ -166,7 +163,7 @@ Agoda | agoda.com
 Booking.com | booking.com | booking
 Expedia | expediagroup.com | expedia
 Airbnb | airbnb.com
-Uber | uber.com
+Uber | uber.com | uberindia
 Lyft | lyft.com
 Stripe | stripe.com
 Plaid | plaid.com
@@ -199,9 +196,9 @@ Zscaler | zscaler.com
 CrowdStrike | crowdstrike.com
 Palo Alto Networks | paloaltonetworks.com
 Fortinet | fortinet.com
-Rubrik | rubrik.com
+Rubrik | rubrik.com | rubrikindia
 Cohesity | cohesity.com
-Nutanix | nutanix.com
+Nutanix | nutanix.com | nutanixindia
 NetApp | netapp.com
 Pure Storage | purestorage.com | purestorage
 Arista Networks | arista.com | arista
@@ -231,7 +228,6 @@ Zapier | zapier.com
 Intercom | intercom.com
 Zendesk | zendesk.com
 HubSpot | hubspot.com
-Freshworks US | freshworks.com
 DoorDash | doordash.com
 Instacart | instacart.com
 Coursera | coursera.org
@@ -259,7 +255,7 @@ LatentView | latentview.com
 Tredence | tredence.com
 Sigmoid | sigmoid.com
 Quantiphi | quantiphi.com
-Thoughtworks | thoughtworks.com
+Thoughtworks | thoughtworks.com | thoughtworksindia
 Publicis Sapient | publicissapient.com
 EPAM | epam.com
 Globant | globant.com
@@ -306,7 +302,7 @@ Qualcomm | qualcomm.com
 Texas Instruments | ti.com
 Samsung | samsung.com
 LinkedIn | linkedin.com
-Salesforce | salesforce.com
+Salesforce | salesforce.com | salesforceindia
 Adobe | adobe.com
 Intuit | intuit.com
 VMware | vmware.com
@@ -349,10 +345,7 @@ Squarepoint | squarepoint-capital.com | squarepoint
 Millennium | mlp.com | millennium
 WorldQuant | worldquant.com
 Arcesium | arcesium.com
-Sprinklr India | sprinklr.com
-Nutanix India | nutanix.com
 Gameskraft | gameskraft.com
-Paytm Payments | paytm.com
 Media.net | media.net | medianet
 Directi | directi.com
 Zeta Global | zetaglobal.com
@@ -376,7 +369,6 @@ Cockroach Labs | cockroachlabs.com | cockroachlabs
 Yugabyte | yugabyte.com
 Temporal | temporal.io
 Kong | konghq.com | kong
-Postman India | postman.com
 Smartsheet | smartsheet.com
 Coupa | coupa.com
 Workday | workday.com
@@ -390,9 +382,6 @@ Honeywell | honeywell.com
 Philips | philips.com
 GE Healthcare | gehealthcare.com
 Shell | shell.com
-Uber India | uber.com
-Swiggy Tech | swiggy.in
-Thoughtworks India | thoughtworks.com
 Nium | nium.com
 Airwallex | airwallex.com
 Rapyd | rapyd.net
@@ -454,15 +443,12 @@ HyperVerge | hyperverge.co | hyperverge
 Bureau | bureau.id
 Fyle | fylehq.com | fyle
 Vymo | getvymo.com | vymo
-Mindtickle India | mindtickle.com
 Exponent Energy | exponent.energy | exponentenergy
 Log9 | log9materials.com | log9
 Agnikul | agnikul.in
 Skyroot | skyroot.in
 Pixxel | pixxel.space | pixxel
 Dhruva Space | dhruvaspace.com
-Zeptonow | zeptonow.com
-Juspay Tech | juspay.in
 Plum | plumhq.com | plum
 Even Healthcare | even.in | even
 Onsurity | onsurity.com
@@ -490,10 +476,7 @@ Hindustan Unilever | hul.co.in | unilever
 ITC | itcportal.com | itc
 Nestle | nestle.com
 P&G | pg.com | pg
-Myntra Tech | myntra.com
 Uber Freight | uberfreight.com
-Rubrik India | rubrik.com
-Salesforce India | salesforce.com
 Commvault | commvault.com
 Veritas | veritas.com
 Informatica | informatica.com
@@ -536,11 +519,8 @@ TrueLayer | truelayer.com
 GoCardless | gocardless.com
 Mollie | mollie.com
 Paddle | paddle.com
-Chargebee US | chargebee.com
 Zuora | zuora.com
 Recurly | recurly.com
-Freshworks Chennai | freshworks.com
-Zoho Chennai | zoho.com
 Ideas2IT | ideas2it.com
 Kaleyra | kaleyra.com
 Infibeam | infibeam.com
@@ -576,7 +556,6 @@ ET Money | etmoney.com
 Sensibull | sensibull.com
 Streak | streak.tech
 Tickertape | tickertape.in
-Kite | zerodha.com
 Angel One | angelone.in | angelone,angelbroking
 5paisa | 5paisa.com
 Motilal Oswal | motilaloswal.com
@@ -977,7 +956,6 @@ Truecaller | truecaller.com
 Zoho Corp | zohocorp.com
 Facilio | facilio.com
 Agrim | agrim.in
-Swiggy Minis | swiggy.com | swiggy
 Wingify VWO | vwo.com
 Highspot | highspot.com
 Seismic | seismic.com
@@ -1199,3 +1177,59 @@ Retain | retain.so
 TypeSafe AI | typesafe.ai
 LogBrew | logbrew.co
 Amux AI | amux.ai
+# Added 2026-12-20: more Indian startups, global product companies, GCCs, AI, fintech, devtools, security, gaming, trading (discovery confirms each before it joins)
+InsuranceDekho | insurancedekho.com
+BluSmart | blu-smart.com
+FreshToHome | freshtohome.com
+JioHotstar | jiohotstar.com
+Leverage Edu | leverageedu.com
+Keka | keka.com
+Zenoti | zenoti.com
+Amagi | amagi.com
+Polestar Solutions | polestarllp.com
+Rockstar Games | rockstargames.com
+Activision Blizzard | activisionblizzard.com
+Krafton | krafton.com
+Supercell | supercell.com
+Flow Traders | flowtraders.com
+Da Vinci Trading | davincitrading.com
+Maven Securities | mavensecurities.com
+Samsung Semiconductor | semiconductor.samsung.com
+Siemens EDA | eda.sw.siemens.com
+Securonix | securonix.com
+Sequretek | sequretek.com
+Innefu Labs | innefu.com
+Dremio | dremio.com
+McKinsey & Company | mckinsey.com
+Boston Consulting Group | bcg.com
+Bain & Company | bain.com
+Ikea | ikea.com
+BMW | bmwgroup.com
+Maersk | maersk.com
+Trivago | trivago.com
+ByteDance | bytedance.com
+Tencent | tencent.com
+Alibaba | alibabagroup.com
+Yahoo | yahooinc.com
+Chewy | chewy.com
+Chegg | chegg.com
+Wikimedia Foundation | wikimediafoundation.org
+Equinix | equinix.com
+Yotta Data Services | yotta.com
+E2E Networks | e2enetworks.com
+Sify Technologies | sifytechnologies.com
+Netradyne | netradyne.com
+Shadowfax | shadowfax.in
+Ajio | ajio.com
+Paytm Insider | insider.in
+Sony LIV | sonyliv.com
+Eros Now | erosnow.com
+Wynk Music | wynk.in
+Chingari | chingari.io
+Eightfold AI | eightfold.ai
+WorkIndia | workindia.in
+Uplers | uplers.com
+Tata Advanced Systems | tataadvancedsystems.com
+Bharat Electronics | bel-india.in
+Centre for Development of Advanced Computing | cdac.in
+National Informatics Centre | nic.in

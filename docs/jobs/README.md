@@ -1366,8 +1366,10 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   recruitment links on the body's own domain are kept, facts are read from the
   PDF, and a notice is published only by staff.
 - **Discovery** (`src/jobs/discover.js`): on the live server, a few candidates'
-  feeds are checked every 10 minutes from `content/jobs/candidates.txt` (992
-  names). A company joins only when its board confirms it.
+  feeds are checked every 10 minutes from `content/jobs/candidates.txt` (1,228
+  names, no repeated name or domain: a company's variant names are kept as
+  extra board names on its one line). A company joins only when its board
+  confirms it.
 - **Explore** has a Jobs group. **Tests** are offline:
   `tests/jobs-pipeline.test.js`, `jobs-readers`, `jobs-routes`, `jobs-notices`
   and `jobs-discover`, with samples in `tests/fixtures/jobs/`. Local data comes
