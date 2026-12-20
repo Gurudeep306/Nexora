@@ -470,6 +470,31 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
 
   /* ── PSU and government notices (§6) ─────────────────────────────────── */
 
+  // Openings added by hand (src/jobs/manual.js): staff only, like every admin route.
+  const manual = () => require('../jobs/manual');
+  const who = (req) => getSessionUser(req)?.username || 'staff';
+  router.get('/api/jobs/admin/manual', staff, async (req, res, next) => {
+    try { res.json({ openings: await manual().list(), types: manual().TYPES, maxCheckDays: manual().MAX_CHECK_DAYS }); } catch (e) { next(e); }
+  });
+  router.get('/api/jobs/admin/manual/companies', staff, async (req, res, next) => {
+    try { res.json({ companies: await manual().searchCompanies(req.query.q) }); } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/manual/preview', staff, express.json({ limit: '96kb' }), async (req, res, next) => {
+    try { const r = await manual().preview(req.body || {}); res.status(r.ok ? 200 : 400).json(r); } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/manual', staff, express.json({ limit: '96kb' }), async (req, res, next) => {
+    try { const r = await manual().add(req.body || {}, who(req)); res.status(r.ok ? 200 : 400).json(r); } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/manual/:id', staff, express.json({ limit: '4kb' }), async (req, res, next) => {
+    try {
+      const id = idParam(req.params.id);
+      if (!id) return res.status(404).json({ error: 'Not found' });
+      const action = req.body?.action;
+      const r = action === 'confirm' ? await manual().confirm(id, req.body.checkBy, who(req)) : action === 'close' ? await manual().close(id, who(req)) : { ok: false, error: 'Unknown action' };
+      res.status(r.ok ? 200 : r.error === 'Not found' ? 404 : 400).json(r);
+    } catch (e) { next(e); }
+  });
+
   router.get('/api/jobs/admin/notices', staff, async (req, res, next) => {
     try {
       res.json(await require('../jobs/notices').listNotices({ state: ['new', 'published', 'rejected'].includes(req.query.state) ? req.query.state : 'new' }));

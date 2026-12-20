@@ -254,4 +254,4 @@ async function storeRun(company, source, shaped, { at = nowIso(), keep = [] } = 
   return counts;
 }
 
-module.exports = { shape, quickCheck, storeRun, cityKey, MISSING_TO_CLOSE };
+module.exports = { shape, quickCheck, storeRun, cityKey, MISSING_TO_CLOSE, COLS };

@@ -59,3 +59,22 @@
 :root[data-ui='ink'] .jbk-facts dt { color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
 :root[data-ui='ink'] .jbk-facts dd { margin: 0; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .jbk-table tbody th > a { color: var(--text); font-weight: var(--w-label); text-decoration: none; }
+
+/* Add opening (JobsAddInk.tsx): a calm form on one solid surface. */
+:root[data-ui='ink'] .jbk-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .jbk-form-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+@media (min-width: 720px) { :root[data-ui='ink'] .jbk-form-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:root[data-ui='ink'] .jbk-form-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding-block-start: var(--s2); }
+:root[data-ui='ink'] .jbk-search { position: relative; }
+:root[data-ui='ink'] .jbk-search > svg { position: absolute; inset-block-start: 50%; inset-inline-start: var(--s3); inline-size: 16px; block-size: 16px; color: var(--text-3); transform: translateY(-50%); pointer-events: none; }
+:root[data-ui='ink'] .jbk-search input { padding-inline-start: calc(var(--s3) + 24px); }
+:root[data-ui='ink'] .jbk-results { display: grid; margin: 0; padding: var(--s1); list-style: none; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-float); }
+:root[data-ui='ink'] .jbk-result { display: grid; gap: 2px; padding: var(--s2) var(--s3); border-radius: var(--r-sm); cursor: pointer; }
+:root[data-ui='ink'] .jbk-result[data-active] { background-color: var(--hover); }
+:root[data-ui='ink'] .jbk-picked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jbk-picked .jbk-sub { flex: 1 1 auto; }
+:root[data-ui='ink'] .jbk-preview { display: grid; gap: var(--s3); padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .jbk-preview h3 { margin: 0; color: var(--text); font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); text-wrap: balance; }
+:root[data-ui='ink'] .jbk-ok { margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-warn { margin: 0; color: color-mix(in oklab, var(--warn) 72%, var(--text)); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-link svg { display: inline; inline-size: 12px; block-size: 12px; vertical-align: -1px; }

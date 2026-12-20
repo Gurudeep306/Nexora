@@ -5,7 +5,8 @@
   hide or show), Review (openings held because the CSE check or trust was
   unsure: approve or reject), Board companies (companies job boards named
   that we don't know yet: confirm with their website, or reject) and Reports
-  (from students: resolve, or close the opening). Everything calls
+  (from students: resolve, or close the opening), and Add opening (an
+  opening no feed carries, filled in by hand from the company's page). Everything calls
   /api/jobs/admin/*; the server checks jobs.manage and audits each action.
   Errors stay where they happened.
 */
@@ -20,11 +21,12 @@ import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
 import { ago } from '../../format'
 import { jobHref, companyHref } from '@/pages/jobs/jobsData'
+import { AddOpeningTab } from './JobsAddInk'
 import './jobs-admin-ink.css'
 
-const TABS = ['overview', 'companies', 'review', 'notices', 'pending', 'reports'] as const
+const TABS = ['overview', 'companies', 'add', 'review', 'notices', 'pending', 'reports'] as const
 type Tab = (typeof TABS)[number]
-const TAB_NAME: Record<Tab, string> = { overview: 'Overview', companies: 'Companies', review: 'Review', notices: 'PSU notices', pending: 'Board companies', reports: 'Reports' }
+const TAB_NAME: Record<Tab, string> = { overview: 'Overview', companies: 'Companies', add: 'Add opening', review: 'Review', notices: 'PSU notices', pending: 'Board companies', reports: 'Reports' }
 
 interface Source { id: string; label: string; tier: number; enabled: number; last_run: string | null; last_ok: string | null; last_count: number | null; last_error: string | null; terms_note: string | null }
 interface Company { id: string; name: string; domain: string | null; ats_kind: string; state: string; last_run: string | null; last_ok: string | null; last_error: string | null; error_streak: number; open_count: number; india_count: number }
@@ -428,6 +430,8 @@ export function JobsInk() {
         <OverviewTab d={d.data} refetch={d.refetch} />
       ) : tab === 'companies' ? (
         <CompaniesTab d={d.data} refetch={d.refetch} />
+      ) : tab === 'add' ? (
+        <AddOpeningTab onChange={d.refetch} />
       ) : tab === 'review' ? (
         <ReviewTab onChange={d.refetch} />
       ) : tab === 'notices' ? (

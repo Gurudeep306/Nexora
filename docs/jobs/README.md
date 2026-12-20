@@ -1285,6 +1285,22 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
 
 ### Done (server)
 
+- **Openings added by hand** (`src/jobs/manual.js`, Admin → Jobs → Add
+  opening, staff only, 2026-12-20): for a role on a company's own site that no
+  feed carries. Staff search the registry for the company (only registry
+  companies, never hidden ones), then fill in the title, the opening's page
+  and Apply link (both on the company's own domain or its job system, https),
+  the places, the job type and work mode from lists, the description pasted
+  word for word, optional pay (refused unless the description contains those
+  exact words), the page's own Apply by date, and a **check-by date** at most
+  30 days ahead. Preview runs the same reader as the feeds (`pipeline.shape`:
+  CSE check, places, pay, experience, skills, trust "From <company>'s careers
+  site"), so a doubtful CSE verdict waits in Review. The posting date is
+  never asked or guessed. An opening leaves the feed at its Apply by or
+  check-by date unless someone confirms it is still on the page ("Still on
+  the page" moves the date); Close removes it. Who added, checked and closed
+  each one is stored (`jobs_manual`). Tests: `tests/jobs-manual.test.js`,
+  and the staff-only check in `tests/jobs-routes.test.js`.
 - **Readers** (`src/jobs/sources/`): Greenhouse, Lever, Ashby, SmartRecruiters,
   Workable, Recruitee, Personio, Workday (list + detail), amazon.jobs, and the
   boards Remote OK, Jobicy, Himalayas (Arbeitnow and Adzuna off until their
