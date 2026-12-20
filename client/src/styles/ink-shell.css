@@ -36,6 +36,11 @@
 :root[data-ui='ink'] [data-ui='gate-bar'] { inset-block-start: var(--topbar); margin-inline: calc(-1 * var(--page-margin)); padding-inline: var(--page-margin); }
 :root[data-ui='ink'] .ink-main[data-focus='exam'] [data-ui='gate-bar'] { inset-block-start: 0; }
 :root[data-ui='ink'] .ink-page-root { inline-size: 100%; max-inline-size: 1320px; margin-inline: auto; }
+/* A page's own column never hugs the left (owner, 2026-12-20: pages "shifted to one side"). Any block a
+   page puts straight in the frame with a max width of its own sits in the middle; zero specificity, so a
+   page that sets its own side margins (edge-to-edge bars, the stage) keeps them. Checked by
+   scripts/site/left-shift.cjs. */
+:where(:root[data-ui='ink'] .ink-page-root > *) { margin-inline: auto; }
 :root[data-ui='ink'] .ink-main[data-focus='focus'] .ink-page-root,
 :root[data-ui='ink'] .ink-main[data-focus='exam'] .ink-page-root { max-inline-size: none; }
 @media (min-width: 768px) { :root[data-ui='ink'] .ink-shell { --page-margin: 32px; } }

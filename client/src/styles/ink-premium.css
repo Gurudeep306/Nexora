@@ -129,6 +129,8 @@
 :root[data-ui='ink'] .pm-card {
   position: relative;
   display: grid;
+  /* One column that never grows past the card: a long nowrap note used to push the sparkline out of it. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s3);
   min-inline-size: 0;
   padding: var(--card-pad);
