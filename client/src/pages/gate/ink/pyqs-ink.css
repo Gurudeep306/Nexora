@@ -31,7 +31,7 @@
   /* Phones keep the subject, its count and the two actions; Tried and Right live in the Report. */
 }
 /* By subject: one row per subject (the sweep, 2026-12-19). */
-:root[data-ui='ink'] .pqr-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; max-inline-size: 960px; }
+:root[data-ui='ink'] .pqr-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; max-inline-size: none; } /* fills the GATE bar's width (no left shift, 2026-12-20) */
 :root[data-ui='ink'] .pqr { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--s4); min-block-size: 76px; padding: var(--s3) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
 :root[data-ui='ink'] .pqr-text { display: grid; gap: 2px; min-inline-size: 0; }
 :root[data-ui='ink'] .pqr-name { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); text-decoration: none; }

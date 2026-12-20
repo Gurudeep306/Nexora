@@ -44,6 +44,8 @@ const ALLOW = [
   [/^\/(contests|submissions)/, 'P'], // an empty state's paragraph, left-aligned inside a full-width card
   [/^\/(courses|learn)\//, '.qc-field'], // a check question's answer field
   [/^\/motion-lab/, 'svg'], // gallery figures at their own size
+  [/^\/(courses|learn)\//, '.lk-end'], // a lesson's end card keeps the reading measure of the text above it
+  [/.*/, '.qc-text'], // a question's text keeps its reading measure inside a full-width body
 ]
 
 ;(async () => {
@@ -78,7 +80,9 @@ const ALLOW = [
           const parent = el.parentElement
           if (!parent) continue
           const pcs = getComputedStyle(parent)
-          if (pcs.display.includes('grid') || (pcs.display.includes('flex') && pcs.flexDirection.startsWith('row'))) continue
+          if (pcs.display.includes('flex') && pcs.flexDirection.startsWith('row')) continue
+          // in a grid, only a one-column grid's items can hug the left of their column
+          if (pcs.display.includes('grid') && (pcs.gridTemplateColumns.trim().split(/\s+/).length > 1 || /center|end/.test(cs.justifySelf) || /center|end/.test(pcs.justifyItems))) continue
           if (box.width < 200 || box.height < 40 || cs.textAlign === 'center') continue
           const pb = parent.getBoundingClientRect()
           const left = box.left - (pb.left + parseFloat(pcs.paddingLeft))

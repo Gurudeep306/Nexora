@@ -22,6 +22,8 @@ Found (before the fix):
 | GATE Daily question (`.gdi`) | the body, 760 px | 560 px |
 | GATE Home (`.ghi`) | a 720 + 320 px grid packed to the left | 216 px |
 | Community Friends, Rooms, Leaderboard (`.ppl`) | the body, 880 px, under full-width tabs | 440 px |
+| Courses → Browse (`.cs-family`, `.cs-bar`) | the subject list, 880 px, under full-width tabs | 240 px |
+| GATE Past questions, Lessons (`.pqr-list`, `.lsr-list`) | the list, 960 px | 360 px |
 
 At 1440 px the same pages already showed 100–240 px of empty space on the
 right only. Phones were fine (chip rows scroll on purpose).
@@ -62,7 +64,7 @@ and aligning the header with the content.
    Review, Report, Leaderboard and the Daily question line up with the title
    and the tab bar above them. GATE Home's main column grows with the page and
    the rail stays on the right edge.
-3. **Community's people tabs** fill the column like the tabs above them.
+3. **Community's people tabs, the Courses list, and GATE's Past questions and Lessons lists** fill the column like the tabs above them.
 4. **The check stays**: `node scripts/site/left-shift.cjs` (against a local
    server, like the site crawl) exits 1 when a page sits to the left again.
 
