@@ -18,6 +18,7 @@ import { passkeysAvailable, signInWithPasskey, startConditional } from '@/lib/pa
 import { Icon } from '@/components/icon/Icon'
 import { Check, Eye, EyeOff } from '@/components/icon/lucide'
 import { AuthFrame, AuthTitle, Countdown, FormError, Note, PrimaryButton, Signature, useSecondsLeft, clock } from '@/components/auth/ink/AuthFrame'
+import { emailTypo, passwordScore, SCORE_WORDS } from './signupChecks'
 import { forgetAccount, GitHubIcon, GoogleIcon, readAccount, readLast, rememberUser, safeNext, writeLast, type Provider, type Remembered } from './shared'
 
 type Step = 'account' | 'password' | 'signup' | 'oauthUsername' | 'forgot' | 'forgotSent' | 'paused'
@@ -71,6 +72,24 @@ function Hint({ id, tone, children }: { id?: string; tone?: 'ok' | 'err'; childr
     <p className="ai-hint" id={id} data-tone={tone}>
       {children}
     </p>
+  )
+}
+
+/** Four bars and a word under a new password; the server still checks it against leaked passwords. */
+function StrengthMeter({ password }: { password: string }) {
+  const score = passwordScore(password, MIN_PASSWORD)
+  return (
+    <div className="ai-meter" data-score={score}>
+      <span className="ai-meter-bars" aria-hidden="true">
+        {[1, 2, 3, 4].map((i) => (
+          <span key={i} data-on={i <= score || undefined} />
+        ))}
+      </span>
+      <span className="ai-meter-word" aria-live="polite">
+        {score === 0 ? `${MIN_PASSWORD - password.length} more character${MIN_PASSWORD - password.length === 1 ? '' : 's'}` : SCORE_WORDS[score]}
+        {score > 0 && score < 3 && <span className="ai-meter-tip"> · a longer phrase is stronger</span>}
+      </span>
+    </div>
   )
 }
 
@@ -419,6 +438,7 @@ export default function AuthInk() {
     )
   } else if (step === 'signup' || step === 'oauthUsername') {
     const oauthStep = step === 'oauthUsername'
+    const typo = emailTypo(email)
     const viaName = oauthPending?.provider === 'google' ? 'Google' : 'GitHub'
     const closed = !oauthStep && signupsClosed
     const nameHint =
@@ -477,10 +497,18 @@ export default function AuthInk() {
               </Field>
               {!oauthStep && (
                 <>
-                  <Field id="new-email" label="Email" aside={<span className="ai-aside" id="new-email-note">For resets only, never shown</span>} invalid={error?.field === 'email'} hint={fieldError('email')}>
+                  <Field id="new-email" label="Email" aside={<span className="ai-aside" id="new-email-note">For resets only, never shown</span>} invalid={error?.field === 'email'} hint={fieldError('email') ?? (typo && (
+                    <Hint>
+                      Did you mean{' '}
+                      <button type="button" className="ai-link" onClick={() => setEmail(typo)}>
+                        {typo}
+                      </button>
+                      ?
+                    </Hint>
+                  ))}>
                     <input id="new-email" name="email" type="email" className="ai-input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} aria-describedby="new-email-note" />
                   </Field>
-                  <Field id="new-password" label="Password" aside={<span className="ai-aside" id="new-password-note">{MIN_PASSWORD} or more characters</span>} invalid={error?.field === 'password'} hint={fieldError('password')}>
+                  <Field id="new-password" label="Password" aside={<span className="ai-aside" id="new-password-note">{MIN_PASSWORD} or more characters</span>} invalid={error?.field === 'password'} hint={fieldError('password') ?? (password && <StrengthMeter password={password} />)}>
                     <input ref={passwordRef} id="new-password" name="password" type={showPw ? 'text' : 'password'} className="ai-input" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" aria-describedby="new-password-note" maxLength={200} {...{ passwordrules: `minlength: ${MIN_PASSWORD}; maxlength: 200;` }} aria-invalid={error?.field === 'password' || undefined} />
                     <EyeButton shown={showPw} onToggle={() => setShowPw((v) => !v)} />
                   </Field>

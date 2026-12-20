@@ -44,6 +44,8 @@ test("the client offers exactly the server's values, and the rules of the steps"
   assert.deepEqual(w.gateYears(new Date(2027, 0, 10)), [2027, 2028, 2029], "before February the coming exam is this year's");
   for (const y of w.gateYears(new Date(2026, 11, 17))) assert.equal(gateYearValue(String(y), new Date(2026, 11, 17)), String(y));
   assert.equal(w.stepFrom("2"), 2);
+  assert.equal(w.stepFrom("4"), 4, "four steps: goal, pace, profile, plan");
+  assert.equal(w.STEP_NAMES.length, w.STEP_COUNT);
   assert.equal(w.stepFrom("9"), 1);
   assert.equal(w.stepFrom(null), 1);
   assert.equal(w.nameProblem(""), null, "a name is optional");
@@ -51,6 +53,20 @@ test("the client offers exactly the server's values, and the rules of the steps"
   assert.equal(w.nameProblem("x".repeat(41)), "Use 1–40 characters.");
   assert.deepEqual(w.fitPhoto(2048, 1024), { w: 512, h: 256 });
   assert.deepEqual(w.fitPhoto(300, 200), { w: 300, h: 200 }, "never enlarged");
+});
+
+test("the daily goal offers only values Settings → Learning offers, and the plan reads the answers back", async () => {
+  const w = await welcome();
+  const settingsOptions = ["1", "2", "3", "5", "8", "10"]; // client/src/pages/settings/LearningPage.tsx
+  for (const c of w.PACE_CHOICES) assert.ok(settingsOptions.includes(c.value), c.value);
+  assert.ok(w.isPace(w.DEFAULT_PACE));
+  assert.equal(w.isPace("7"), false);
+  assert.equal(w.examFor("gate-cse"), "CSE");
+  assert.equal(w.examFor("gate-da"), "DA");
+  assert.equal(w.examFor("dsa"), null);
+  assert.equal(w.goalLine("gate-cse", "2027"), "GATE CSE 2027");
+  assert.equal(w.goalLine("dsa", "2027"), "Placements and DSA");
+  assert.equal(w.goalLine(null, "2027"), null);
 });
 
 test("the first lesson follows what the member came for", async () => {

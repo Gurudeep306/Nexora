@@ -1,30 +1,85 @@
 /*
-  Welcome under Nexora Ink (docs/redesign/03-learn.md §B2, T6 Flow): in under
-  a minute, learn why the member came, set their name and picture, and send
-  them to their first lesson. Three steps, one 560px column; each step is a
-  history entry (`?step=2`), saves on Continue, and can be skipped (Esc).
-  Personalise content, not looks: no theme picker, pronouns or bio here.
+  Welcome under Nexora Ink (docs/redesign/03-learn.md §B2, T6 Flow): the first
+  minute after making an account. It sits in the sign-in page's own frame (the
+  warm paper, the wordmark, one card), so sign-up → Welcome → the first lesson
+  reads as one flow instead of a jump to a bare page (owner, 2026-12-20).
 
-  Members see the old Welcome until the flip: WelcomePage picks this with useInk().
+  Four steps, each a history entry (`?step=2`), saved on Continue, skippable
+  (Esc or Skip), with Back:
+    1 Goal     what the member is here for (`focus`, GATE members `gate_year`;
+               GATE members also get the GATE paper store set, gate/shell/examStore)
+    2 Pace     problems a day (`daily_goal`, the setting Home counts)
+    3 Profile  name, and a picture from the Studio set or a photo
+    4 Plan     their answers read back, and the first lesson to open
+
+  The pattern follows the onboarding research (Mobbin's study of 1,460 flows:
+  a progress bar from the start with named stages, a few personal questions,
+  a "mirror" of the answers and a plan built from them). Personalise content,
+  not looks: no theme picker, pronouns or bio here. Choice cards are Base UI
+  radios (one tab stop, arrows move), and the number keys pick a card.
 */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Radio as RadioPrimitive } from '@base-ui/react/radio'
+import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group'
 import { api, ApiError } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
 import { useAuth } from '@/context/AuthContext'
-import { Button } from '@/components/sc/button'
-import { RadioGroup, RadioChoice } from '@/components/sc/radio-group'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
-import { Field, FieldDescription, FieldLabel } from '@/components/sc/field'
-import { Input } from '@/components/sc/input'
-import { PersonAvatar } from '@/components/sc/avatar'
-import { Card } from '@/components/sc/card'
-import { Skeleton } from '@/components/sc/skeleton'
-import { FOCUS_CHOICES, PHOTO_MAX_BYTES, fitPhoto, gateYears, isFocus, nameProblem, startFor, stepFrom, type CourseTree, type Focus } from './welcomeData'
+import { useGateExam } from '@/gate/shell/examStore'
+import { AVATAR_SET, avatarName, avatarSetUrl, formatAvatar, isImageUrl, resolveAvatarId, type AvatarId } from '@/lib/avatar'
+import { AuthFrame, AuthTitle, FormError, PrimaryButton } from '@/components/auth/ink/AuthFrame'
+import { Icon } from '@/components/icon/Icon'
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  ChevronLeft,
+  Code2,
+  Coffee,
+  Flame,
+  GraduationCap,
+  Presentation,
+  Sparkles,
+  Target,
+  Upload,
+  Zap,
+  type LucideIcon,
+} from '@/components/icon/lucide'
+import {
+  DEFAULT_PACE,
+  FOCUS_CHOICES,
+  PACE_CHOICES,
+  PHOTO_MAX_BYTES,
+  STEP_COUNT,
+  STEP_NAMES,
+  examFor,
+  fitPhoto,
+  gateYears,
+  goalLine,
+  isFocus,
+  isPace,
+  nameProblem,
+  startFor,
+  stepFrom,
+  type CourseTree,
+  type Focus,
+  type Step,
+} from './welcomeData'
 import './welcome.css'
 
-/** Each reason's area colour (styles/ink-premium.css hues): GATE amber, placements jade, CS blue, teaching ruby. */
-const CHOICE_AREA: Record<string, string> = { 'gate-cse': 'gate', 'gate-da': 'gate', dsa: 'practice', cs: 'learn', teach: 'live' }
+/** Each reason's icon and area colour (styles/ink-premium.css hues): GATE amber, placements jade, CS blue, teaching ruby. */
+const CHOICE_LOOK: Record<Focus, { icon: LucideIcon; area: string }> = {
+  'gate-cse': { icon: GraduationCap, area: 'gate' },
+  'gate-da': { icon: Sparkles, area: 'gate' },
+  dsa: { icon: Code2, area: 'practice' },
+  cs: { icon: BookOpen, area: 'learn' },
+  teach: { icon: Presentation, area: 'live' },
+}
+const PACE_ICON: Record<string, LucideIcon> = { '1': Coffee, '3': Target, '5': Flame, '8': Zap }
+
+/** The Studio pictures the picker offers (the only group not retired). */
+const STUDIO = AVATAR_SET.filter((a) => a.group === 'studio').map((a) => a.id as AvatarId)
+const FIRST_FEW = 10
 
 const PENDING_KEY = 'nx.welcome.pending'
 
@@ -84,6 +139,7 @@ export default function InkWelcome() {
   const step = stepFrom(params.get('step'))
   const next = (location.state as { next?: string } | null)?.next || '/hub'
   const username = user?.username ?? ''
+  const [, setExam] = useGateExam()
 
   const settingsApi = useApi<{ settings: Record<string, string> }>(() => api.get('/api/settings'), [], { cacheKey: 'settings' })
   const saved = settingsApi.data?.settings
@@ -91,13 +147,18 @@ export default function InkWelcome() {
   // Already onboarded: the same flow, filled in ("Change what you're here for").
   const [focusChoice, setFocus] = useState<Focus | null>(null)
   const [yearChoice, setYear] = useState<string | null>(null)
+  const [paceChoice, setPace] = useState<string | null>(null)
   const focus = focusChoice ?? (isFocus(saved?.focus) ? saved.focus : null)
   const year = yearChoice ?? (saved?.gate_year && years.includes(Number(saved.gate_year)) ? saved.gate_year : String(years[0]))
+  const pace = paceChoice ?? (isPace(saved?.daily_goal) ? saved.daily_goal : DEFAULT_PACE)
   const [name, setName] = useState(() => (user?.display_name && user.display_name !== username ? String(user.display_name) : ''))
-  const [photo, setPhoto] = useState<string | null>(() => (typeof user?.avatar_url === 'string' && user.avatar_url ? user.avatar_url : null))
+  const [photo, setPhoto] = useState<string | null>(() => (isImageUrl(user?.avatar_url as string | null) ? (user?.avatar_url as string) : null))
+  const [avatar, setAvatar] = useState<AvatarId>(() => resolveAvatarId(user?.avatar as string | null, username))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
+  // Which way the steps slide: forward from the right, back from the left.
+  const [dir, setDir] = useState<'fwd' | 'back'>('fwd')
 
   useEffect(() => {
     if (navigator.onLine) flushPending()
@@ -106,18 +167,24 @@ export default function InkWelcome() {
   }, [])
 
   const go = useCallback(
-    (n: 1 | 2 | 3) => {
+    (n: Step) => {
       setError(null)
+      setDir(n > step ? 'fwd' : 'back')
       navigate({ search: `?step=${n}` }, { state: location.state })
     },
-    [navigate, location.state],
+    [navigate, location.state, step],
   )
+  const back = () => {
+    setError(null)
+    setDir('back')
+    navigate(-1)
+  }
   const skip = useCallback(() => navigate(next, { replace: true }), [navigate, next])
 
   // The step's title takes focus so it is announced; Esc skips.
-  const h1 = useRef<HTMLHeadingElement>(null)
+  const h1 = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    h1.current?.focus()
+    h1.current?.querySelector('h1')?.focus()
   }, [step])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -128,11 +195,13 @@ export default function InkWelcome() {
   }, [skip])
 
   const submitGoal = async () => {
-    if (!focus) return go(2)
+    if (!focus) return setError('Pick the one closest to you. You can change it later.')
     setBusy(true)
     try {
       const where = await saveSettings(focus.startsWith('gate-') ? { focus, gate_year: year } : { focus })
-      setNote(where === 'device' ? 'Saved on this device' : null)
+      const exam = examFor(focus)
+      if (exam) setExam(exam)
+      setNote(where === 'device' ? 'Saved on this device. It will reach your account when you are back online.' : null)
       go(2)
     } catch (e) {
       setError(e instanceof ApiError ? e.message : 'Could not save. Try again.')
@@ -141,13 +210,11 @@ export default function InkWelcome() {
     }
   }
 
-  const submitName = async () => {
-    const problem = nameProblem(name)
-    if (problem) return setError(problem)
+  const submitPace = async () => {
     setBusy(true)
     try {
-      await api.put('/api/profiles/me', { ...(name.trim() ? { display_name: name.trim() } : {}), avatar_url: photo ?? '' })
-      await refresh()
+      const where = await saveSettings({ daily_goal: pace })
+      if (where === 'device') setNote('Saved on this device. It will reach your account when you are back online.')
       go(3)
     } catch (e) {
       setError(e instanceof ApiError ? e.message : 'Could not save. Try again.')
@@ -156,129 +223,235 @@ export default function InkWelcome() {
     }
   }
 
+  const submitProfile = async () => {
+    const problem = nameProblem(name)
+    if (problem) return setError(problem)
+    setBusy(true)
+    try {
+      await api.put('/api/profiles/me', { ...(name.trim() ? { display_name: name.trim() } : {}), avatar: formatAvatar(avatar), avatar_url: photo ?? '' })
+      await refresh()
+      go(4)
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : 'Could not save. Try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const first = name.trim().split(/\s+/)[0] || username
+
   return (
-    <main className="wlk">
-      <div className="wlk-top">
-        <a
-          href={next}
-          className="wlk-skip"
-          onClick={(e) => {
-            e.preventDefault()
-            skip()
-          }}
-        >
-          Skip
-        </a>
+    <AuthFrame wide colophon={false} skip="Skip to the questions" foot={<p>Everything here can be changed later in Settings.</p>}>
+      <div className="wlk" data-step={step}>
+        <header className="wlk-head">
+          {step > 1 ? (
+            <button type="button" className="wlk-back" onClick={back} aria-label="Back to the last step">
+              <Icon icon={ChevronLeft} size={16} />
+              <span>Back</span>
+            </button>
+          ) : (
+            <span />
+          )}
+          {step < STEP_COUNT && (
+            <a
+              href={next}
+              className="wlk-skip"
+              onClick={(e) => {
+                e.preventDefault()
+                skip()
+              }}
+            >
+              Skip for now
+            </a>
+          )}
+        </header>
+        <Progress step={step} />
+        <div key={step} className="wlk-step" data-dir={dir} ref={h1}>
+          {step === 1 && <StepGoal focus={focus} setFocus={(f) => (setFocus(f), setError(null))} year={year} setYear={setYear} years={years} busy={busy} error={error} onSubmit={submitGoal} />}
+          {step === 2 && <StepPace focus={focus} pace={pace} setPace={setPace} busy={busy} error={error} onSubmit={submitPace} />}
+          {step === 3 && (
+            <StepProfile
+              username={username}
+              name={name}
+              setName={(v) => {
+                setName(v)
+                setError(null)
+              }}
+              photo={photo}
+              setPhoto={setPhoto}
+              avatar={avatar}
+              setAvatar={setAvatar}
+              busy={busy}
+              error={error}
+              onSubmit={submitProfile}
+            />
+          )}
+          {step === 4 && <StepPlan first={first} focus={focus} year={year} pace={pace} photo={photo} avatar={avatar} name={name.trim() || username} next={next} edit={go} />}
+        </div>
+        {note && (
+          <p className="wlk-note" role="status">
+            {note}
+          </p>
+        )}
       </div>
-      <p id="wlk-count" className="wlk-count t-num">
-        {step} of 3
-      </p>
-      {step === 1 && (
-        <StepGoal h1={h1} focus={focus} setFocus={setFocus} year={year} setYear={setYear} years={years} busy={busy} error={error} onSubmit={submitGoal} />
-      )}
-      {step === 2 && (
-        <StepName
-          h1={h1}
-          username={username}
-          name={name}
-          setName={(v) => {
-            setName(v)
-            setError(null)
-          }}
-          photo={photo}
-          setPhoto={setPhoto}
-          busy={busy}
-          error={error}
-          onSubmit={submitName}
-        />
-      )}
-      {step === 3 && <StepStart h1={h1} focus={focus} next={next} />}
-      {note && (
-        <p className="wlk-note" role="status">
-          {note}
-        </p>
-      )}
-    </main>
+    </AuthFrame>
   )
 }
 
-type H1 = React.RefObject<HTMLHeadingElement | null>
-
-function Title({ h1, children }: { h1: H1; children: React.ReactNode }) {
+/** The named stages; done ones are filled, the current one fills as you arrive. */
+function Progress({ step }: { step: Step }) {
   return (
-    <h1 ref={h1} tabIndex={-1} className="wlk-h1" aria-describedby="wlk-count">
-      {children}
-    </h1>
+    <div className="wlk-progress">
+      <div className="wlk-bars" role="progressbar" aria-label="Setup" aria-valuemin={1} aria-valuemax={STEP_COUNT} aria-valuenow={step} aria-valuetext={`Step ${step} of ${STEP_COUNT}: ${STEP_NAMES[step - 1]}`}>
+        {STEP_NAMES.map((n, i) => (
+          <span key={n} className="wlk-bar" data-state={i + 1 < step ? 'done' : i + 1 === step ? 'now' : undefined} />
+        ))}
+      </div>
+      <ol className="wlk-stages" aria-hidden="true">
+        {STEP_NAMES.map((n, i) => (
+          <li key={n} data-state={i + 1 < step ? 'done' : i + 1 === step ? 'now' : undefined}>
+            {n}
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
-function StepGoal(p: {
-  h1: H1
-  focus: Focus | null
-  setFocus: (f: Focus) => void
-  year: string
-  setYear: (y: string) => void
-  years: number[]
-  busy: boolean
-  error: string | null
-  onSubmit: () => void
-}) {
-  const gate = p.focus === 'gate-cse' || p.focus === 'gate-da'
+function Heading({ title, lead }: { title: ReactNode; lead?: ReactNode }) {
+  return (
+    <div className="wlk-heading">
+      <AuthTitle>{title}</AuthTitle>
+      {lead && <p className="ai-lead">{lead}</p>}
+    </div>
+  )
+}
+
+/** One choice card: an icon tile, the title and a line, and a check when chosen. A Base UI radio. */
+function ChoiceCard({ value, icon, title, hint, area, index }: { value: string; icon: LucideIcon; title: string; hint: string; area?: string; index: number }) {
+  return (
+    <RadioPrimitive.Root value={value} className="wlk-card" data-area={area}>
+      <span className="wlk-card-icon" aria-hidden="true">
+        <Icon icon={icon} size={20} />
+      </span>
+      <span className="wlk-card-text">
+        <span className="wlk-card-title">{title}</span>
+        <span className="wlk-card-hint">{hint}</span>
+      </span>
+      <span className="wlk-card-key" aria-hidden="true">
+        {index + 1}
+      </span>
+      <RadioPrimitive.Indicator className="wlk-card-check" keepMounted>
+        <Icon icon={Check} size={16} />
+      </RadioPrimitive.Indicator>
+    </RadioPrimitive.Root>
+  )
+}
+
+/** A form step: Enter on a card continues; the number keys pick a card (1–9), unless typing in a field. */
+function StepForm({ onSubmit, pick, children }: { onSubmit: () => void; pick?: (i: number) => void; children: ReactNode }) {
   return (
     <form
-      className="wlk-step"
+      className="wlk-form"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault()
-        p.onSubmit()
+        onSubmit()
       }}
       onKeyDown={(e) => {
-        // The choices are buttons (Base UI radios), so Enter on one submits by hand.
-        if (e.key === 'Enter' && (e.target as HTMLElement).getAttribute('role') === 'radio') {
+        const t = e.target as HTMLElement
+        if (e.key === 'Enter' && t.getAttribute('role') === 'radio') {
           e.preventDefault()
           e.currentTarget.requestSubmit()
+          return
+        }
+        if (pick && /^[1-9]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && t.tagName !== 'INPUT' && t.tagName !== 'SELECT') {
+          e.preventDefault()
+          pick(Number(e.key) - 1)
         }
       }}
     >
-      <Title h1={p.h1}>What are you here for?</Title>
-      <p className="wlk-lead">We'll order your home around it. You can change it later in Settings.</p>
-      <RadioGroup className="wlk-choices" aria-label="What are you here for?" value={p.focus ?? ''} onValueChange={(v) => isFocus(v) && p.setFocus(v)}>
-        {FOCUS_CHOICES.map((c) => (
-          <RadioChoice key={c.id} value={c.id} label={c.title} description={c.hint} className={`wlk-choice wlk-c-${CHOICE_AREA[c.id] ?? 'home'}`} />
-        ))}
-      </RadioGroup>
-      {gate && (
-        <Field className="wlk-year">
-          <FieldLabel htmlFor="wlk-year">Which GATE?</FieldLabel>
-          <NativeSelect id="wlk-year" value={p.year} onChange={(e) => p.setYear(e.target.value)}>
-            {p.years.map((y) => (
-              <NativeSelectOption key={y} value={String(y)}>
-                GATE {y}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </Field>
-      )}
-      {p.error && (
-        <p className="wlk-error" role="alert">
-          {p.error}
-        </p>
-      )}
-      <div className="wlk-actions">
-        <Button type="submit" variant="primary" size="lg" loading={p.busy}>
-          Continue
-        </Button>
-      </div>
+      {children}
     </form>
   )
 }
 
-function StepName(p: {
-  h1: H1
+function StepGoal(p: { focus: Focus | null; setFocus: (f: Focus) => void; year: string; setYear: (y: string) => void; years: number[]; busy: boolean; error: string | null; onSubmit: () => void }) {
+  const gate = p.focus === 'gate-cse' || p.focus === 'gate-da'
+  const group = useRef<HTMLDivElement>(null)
+  return (
+    <StepForm
+      onSubmit={p.onSubmit}
+      pick={(i) => {
+        const c = FOCUS_CHOICES[i]
+        if (!c) return
+        p.setFocus(c.id)
+        group.current?.querySelectorAll<HTMLElement>('[role=radio]')[i]?.focus()
+      }}
+    >
+      <Heading title="What brings you here" lead="We'll shape your home and your first lesson around it." />
+      <RadioGroupPrimitive ref={group} className="wlk-cards" aria-label="What brings you here" value={p.focus ?? ''} onValueChange={(v) => isFocus(v) && p.setFocus(v)}>
+        {FOCUS_CHOICES.map((c, i) => (
+          <ChoiceCard key={c.id} index={i} value={c.id} icon={CHOICE_LOOK[c.id].icon} area={CHOICE_LOOK[c.id].area} title={c.title} hint={c.hint} />
+        ))}
+      </RadioGroupPrimitive>
+      {gate && (
+        <div className="wlk-year">
+          <span className="wlk-year-label" id="wlk-year-label">
+            Which GATE are you writing?
+          </span>
+          <RadioGroupPrimitive className="wlk-pills" aria-labelledby="wlk-year-label" value={p.year} onValueChange={(v) => p.setYear(String(v))}>
+            {p.years.map((y) => (
+              <RadioPrimitive.Root key={y} value={String(y)} className="wlk-pill">
+                GATE {y}
+              </RadioPrimitive.Root>
+            ))}
+          </RadioGroupPrimitive>
+        </div>
+      )}
+      {p.error && <FormError>{p.error}</FormError>}
+      <PrimaryButton busy={p.busy} disabled={p.busy}>
+        Continue <Icon icon={ArrowRight} size={16} />
+      </PrimaryButton>
+    </StepForm>
+  )
+}
+
+function StepPace(p: { focus: Focus | null; pace: string; setPace: (v: string) => void; busy: boolean; error: string | null; onSubmit: () => void }) {
+  const group = useRef<HTMLDivElement>(null)
+  const lead = p.focus?.startsWith('gate-') ? 'A small daily habit beats a weekend rush before GATE. Home keeps count.' : 'A small daily habit beats a weekend rush. Home keeps count.'
+  return (
+    <StepForm
+      onSubmit={p.onSubmit}
+      pick={(i) => {
+        const c = PACE_CHOICES[i]
+        if (!c) return
+        p.setPace(c.value)
+        group.current?.querySelectorAll<HTMLElement>('[role=radio]')[i]?.focus()
+      }}
+    >
+      <Heading title="Pick a daily goal" lead={lead} />
+      <RadioGroupPrimitive ref={group} className="wlk-cards" data-cols="2" aria-label="Daily goal" value={p.pace} onValueChange={(v) => p.setPace(String(v))}>
+        {PACE_CHOICES.map((c, i) => (
+          <ChoiceCard key={c.value} index={i} value={c.value} icon={PACE_ICON[c.value] ?? Target} area="progress" title={c.title} hint={c.hint} />
+        ))}
+      </RadioGroupPrimitive>
+      {p.error && <FormError>{p.error}</FormError>}
+      <PrimaryButton busy={p.busy} disabled={p.busy}>
+        Continue <Icon icon={ArrowRight} size={16} />
+      </PrimaryButton>
+    </StepForm>
+  )
+}
+
+function StepProfile(p: {
   username: string
   name: string
   setName: (v: string) => void
   photo: string | null
   setPhoto: (v: string | null) => void
+  avatar: AvatarId
+  setAvatar: (v: AvatarId) => void
   busy: boolean
   error: string | null
   onSubmit: () => void
@@ -287,6 +460,7 @@ function StepName(p: {
   const [uploading, setUploading] = useState(false)
   const [photoError, setPhotoError] = useState<string | null>(null)
   const [lastFile, setLastFile] = useState<File | null>(null)
+  const [all, setAll] = useState(false)
 
   const upload = async (file: File) => {
     setLastFile(file)
@@ -308,37 +482,78 @@ function StepName(p: {
     }
   }
 
+  // The chosen picture always shows in the first row, so "fewer" never hides the choice.
+  const few = STUDIO.slice(0, FIRST_FEW)
+  const shown = all ? STUDIO : few.includes(p.avatar) ? few : [p.avatar, ...few.slice(0, FIRST_FEW - 1)]
   const problem = nameProblem(p.name)
+  const display = p.name.trim() || p.username
   return (
-    <form
-      className="wlk-step"
-      onSubmit={(e) => {
-        e.preventDefault()
-        p.onSubmit()
-      }}
-    >
-      <Title h1={p.h1}>Your name and picture</Title>
-      <Field data-invalid={!!problem || undefined}>
-        <FieldLabel htmlFor="wlk-name">Display name</FieldLabel>
-        <Input id="wlk-name" value={p.name} autoComplete="name" maxLength={60} aria-invalid={!!problem || undefined} aria-describedby={problem ? 'wlk-name-err' : 'wlk-name-hint'} onChange={(e) => p.setName(e.target.value)} />
-        {problem ? (
-          <p id="wlk-name-err" className="wlk-error">
-            {problem}
-          </p>
-        ) : (
-          <FieldDescription id="wlk-name-hint">Shown on your profile and in rooms. Leave it empty to use your initials.</FieldDescription>
-        )}
-      </Field>
-      <div className="wlk-picture">
-        <PersonAvatar name={p.name.trim() || p.username} src={p.photo} id={p.username} size="xl" />
-        <div className="wlk-picture-actions">
-          <Button type="button" variant="secondary" loading={uploading} onClick={() => input.current?.click()}>
-            {p.photo ? 'Use another photo' : 'Upload a photo'}
-          </Button>
+    <StepForm onSubmit={p.onSubmit}>
+      <Heading title="Make it yours" lead="How you'll show up in rooms, on leaderboards and in Community." />
+      <div className="wlk-me">
+        <span className="wlk-me-pic">
+          <img src={p.photo ?? avatarSetUrl(p.avatar)} alt="" />
+        </span>
+        <span className="wlk-me-text">
+          <span className="wlk-me-name">{display}</span>
+          <span className="wlk-me-user">@{p.username}</span>
+        </span>
+      </div>
+      <div className="ai-field">
+        <div className="ai-label-row">
+          <label htmlFor="wlk-name" className="ai-label">
+            Display name
+          </label>
+          <span className="ai-aside">Optional</span>
+        </div>
+        <div className="ai-line" data-invalid={problem ? true : undefined}>
+          <input
+            id="wlk-name"
+            className="ai-input"
+            value={p.name}
+            placeholder={p.username}
+            autoComplete="name"
+            maxLength={60}
+            aria-invalid={!!problem || undefined}
+            aria-describedby={problem ? 'wlk-name-err' : undefined}
+            onChange={(e) => p.setName(e.target.value)}
+          />
+        </div>
+        {problem && <FormError id="wlk-name-err">{problem}</FormError>}
+      </div>
+      <fieldset className="wlk-pics">
+        <legend className="ai-label">Picture</legend>
+        <RadioGroupPrimitive
+          className="wlk-pic-grid"
+          aria-label="Choose a picture"
+          value={p.photo ? '' : p.avatar}
+          onValueChange={(v) => {
+            p.setAvatar(v as AvatarId)
+            p.setPhoto(null)
+          }}
+        >
+          {shown.map((id) => (
+            <RadioPrimitive.Root key={id} value={id} className="wlk-pic" aria-label={avatarName(id)} title={avatarName(id)}>
+              <img src={avatarSetUrl(id)} alt="" loading="lazy" decoding="async" draggable={false} />
+            </RadioPrimitive.Root>
+          ))}
+        </RadioGroupPrimitive>
+        <div className="wlk-pic-actions">
+          <button type="button" className="ai-link" onClick={() => setAll((v) => !v)} aria-expanded={all}>
+            {all ? 'Show fewer' : `See all ${STUDIO.length}`}
+          </button>
+          <span aria-hidden="true">·</span>
+          <button type="button" className="ai-link wlk-upload" onClick={() => input.current?.click()} disabled={uploading}>
+            <Icon icon={Upload} size={16} />
+            {uploading ? 'Uploading…' : p.photo ? 'Use another photo' : 'Upload a photo'}
+          </button>
           {p.photo && (
-            <Button type="button" variant="link" onClick={() => p.setPhoto(null)}>
-              Keep the initials
-            </Button>
+            <>
+              <span aria-hidden="true">·</span>
+              <button type="button" className="ai-link" onClick={() => p.setPhoto(null)}>
+                Remove photo
+              </button>
+            </>
           )}
           <input
             ref={input}
@@ -352,59 +567,92 @@ function StepName(p: {
             }}
           />
         </div>
-      </div>
+      </fieldset>
       {photoError && (
-        <p className="wlk-error" role="alert">
+        <FormError>
           {photoError}{' '}
           {lastFile && photoError.startsWith("Couldn't") && (
-            <Button type="button" variant="link" onClick={() => void upload(lastFile)}>
+            <button type="button" className="ai-link" onClick={() => void upload(lastFile)}>
               Retry
-            </Button>
+            </button>
           )}
-        </p>
+        </FormError>
       )}
-      {p.error && !problem && (
-        <p className="wlk-error" role="alert">
-          {p.error}
-        </p>
-      )}
-      <div className="wlk-actions">
-        <Button type="submit" variant="primary" size="lg" loading={p.busy} disabled={uploading}>
-          Continue
-        </Button>
-      </div>
-    </form>
+      {p.error && !problem && <FormError>{p.error}</FormError>}
+      <PrimaryButton busy={p.busy} disabled={p.busy || uploading}>
+        Continue <Icon icon={ArrowRight} size={16} />
+      </PrimaryButton>
+    </StepForm>
   )
 }
 
-function StepStart({ h1, focus, next }: { h1: H1; focus: Focus | null; next: string }) {
+/** The plan: the answers read back (each with Change), and the first lesson. */
+function StepPlan({ first, focus, year, pace, photo, avatar, name, next, edit }: { first: string; focus: Focus | null; year: string; pace: string; photo: string | null; avatar: AvatarId; name: string; next: string; edit: (s: Step) => void }) {
   const navigate = useNavigate()
   const tree = useApi<CourseTree>(() => api.get('/api/courses/tree'), [], { cacheKey: 'courses:tree' })
   const start = startFor(focus, tree.data)
+  const goal = goalLine(focus, year)
+  const paceLine = PACE_CHOICES.find((c) => c.value === pace)
   return (
-    <div className="wlk-step">
-      <Title h1={h1}>Start here</Title>
+    <div className="wlk-form">
+      <span className="wlk-done" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+      <Heading title={`You're all set, ${first}`} lead="Here's your plan. Change anything with one tap." />
+      <dl className="wlk-summary">
+        <SummaryRow label="Goal" value={goal ?? 'Exploring everything'} onChange={() => edit(1)} />
+        <SummaryRow label="Daily goal" value={paceLine ? `${paceLine.title} · ${paceLine.hint}` : `${pace} a day`} onChange={() => edit(2)} />
+        <SummaryRow
+          label="Profile"
+          value={
+            <span className="wlk-sum-me">
+              <img src={photo ?? avatarSetUrl(avatar)} alt="" />
+              {name}
+            </span>
+          }
+          onChange={() => edit(3)}
+        />
+      </dl>
       {tree.loading && !tree.data ? (
-        <Skeleton className="wlk-start-sk" />
+        <div className="wlk-start wlk-start-sk" aria-busy="true" aria-label="Finding your first lesson" />
       ) : start ? (
-        <Card className="wlk-start">
-          <p className="wlk-start-crumb">{start.subject}</p>
-          <p className="wlk-start-title">{start.title}</p>
-          {start.size && <p className="wlk-start-size t-num">{start.size}</p>}
-        </Card>
-      ) : (
-        <p className="wlk-lead">Your home has every course, in teaching order.</p>
+        <div className="wlk-start">
+          <span className="wlk-start-text">
+            <span className="wlk-start-crumb">Start here · {start.subject}</span>
+            <span className="wlk-start-title">{start.title}</span>
+            {start.size && <span className="wlk-start-size">{start.size}</span>}
+          </span>
+          <span className="wlk-start-go" aria-hidden="true">
+            <Icon icon={BookOpen} size={20} />
+          </span>
+        </div>
+      ) : null}
+      <PrimaryButton type="button" onClick={() => navigate(start ? start.to : next, { replace: true })}>
+        {start ? start.action : next === '/hub' ? 'Go to Home' : 'Back to where you were'} <Icon icon={ArrowRight} size={16} />
+      </PrimaryButton>
+      {start && (
+        <div className="ai-links">
+          <button type="button" className="ai-link" onClick={() => navigate(next, { replace: true })}>
+            {next === '/hub' ? 'Go to Home instead' : 'Back to where you were'}
+          </button>
+        </div>
       )}
-      <div className="wlk-actions wlk-actions-split">
-        {start && (
-          <Button variant="primary" size="lg" onClick={() => navigate(start.to, { replace: true })}>
-            {start.action}
-          </Button>
-        )}
-        <Button variant={start ? 'ghost' : 'primary'} size="lg" onClick={() => navigate(next, { replace: true })}>
-          {next === '/hub' ? 'Go to Home' : 'Back to where you were'}
-        </Button>
-      </div>
+    </div>
+  )
+}
+
+function SummaryRow({ label, value, onChange }: { label: string; value: ReactNode; onChange: () => void }) {
+  return (
+    <div className="wlk-sum-row">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+      <dd className="wlk-sum-edit">
+        <button type="button" className="ai-link" onClick={onChange} aria-label={`Change ${label.toLowerCase()}`}>
+          Change
+        </button>
+      </dd>
     </div>
   )
 }

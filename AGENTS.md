@@ -299,6 +299,17 @@ from a range, since test files run in parallel and a clash fails the run.
   `tests/signin-live.test.js`. Every number and line must stay true
   (3,987 GATE questions from 54 papers, 1991–2026; 66 subjects; 30+ judge
   languages, all from `lib/siteCounts`): check before changing.
+- **Welcome** (`/welcome`, `pages/welcome/InkWelcome.tsx`, `welcome.css`, rules
+  in `welcomeData.ts`; owner, 2026-12-20: the way in must read as one flow). It
+  opens after sign-up in the sign-in page's own frame (`AuthFrame wide`), with
+  four named steps on a progress bar: Goal (`focus`, `gate_year`, and the GATE
+  paper store), Pace (`daily_goal`, the setting Home counts and Settings →
+  Learning offers), Profile (name, a Studio picture or a photo) and Plan (the
+  answers read back with Change, and the first lesson). Choice cards are Base UI
+  radios; the number keys pick one. Sign-up adds a "Did you mean …?" email
+  check and a strength meter (`pages/auth/signupChecks.ts`, tested by
+  `tests/signup-checks.test.js`); the meter never says a password is safe,
+  because only the server checks leaked ones.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in
   `src/routes/auth.js` and `src/routes/admin.js`): a reset link carries a
   random token (only its hash is stored), works once, expires (30 minutes by
