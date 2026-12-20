@@ -25,6 +25,9 @@
     POST /api/jobs/admin/pending          { source, name, decision, companyId? } → { ok }
     GET  /api/jobs/admin/reports          → open reports
     POST /api/jobs/admin/reports/:id      { action: 'resolve'|'close-opening' } → { ok }
+    GET  /api/jobs/admin/notices?state    → PSU and government notices waiting (or decided), with each body's watch state
+    POST /api/jobs/admin/notices/run      → read every body's notices page now
+    POST /api/jobs/admin/notices/:id      { decision, title?, closesAt? } → { ok, openingId? }
 */
 'use strict';
 
@@ -463,6 +466,48 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       await audit(req, `jobs.report.${req.body?.action === 'close-opening' ? 'close' : 'resolve'}`, r.opening_id);
       res.json({ ok: true });
     } catch (e) { next(e); }
+  });
+
+  /* ── PSU and government notices (§6) ─────────────────────────────────── */
+
+  router.get('/api/jobs/admin/notices', staff, async (req, res, next) => {
+    try {
+      res.json(await require('../jobs/notices').listNotices({ state: ['new', 'published', 'rejected'].includes(req.query.state) ? req.query.state : 'new' }));
+    } catch (e) { next(e); }
+  });
+
+  router.post('/api/jobs/admin/notices/run', staff, async (req, res, next) => {
+    try {
+      const results = await require('../jobs/notices').watchAll({ force: true });
+      await audit(req, 'jobs.notices.run', 'all');
+      res.json({ ok: true, results });
+    } catch (e) { next(e); }
+  });
+
+  router.post('/api/jobs/admin/notices/:id', staff, express.json({ limit: '8kb' }), async (req, res, next) => {
+    try {
+      const id = String(req.params.id || '');
+      if (!/^[a-f0-9]{32}$/.test(id)) return res.status(404).json({ error: 'Not found' });
+      const n = await get('SELECT id, state FROM jobs_notices WHERE id = ?', [id]);
+      if (!n) return res.status(404).json({ error: 'Not found' });
+      if (n.state !== 'new') return res.status(409).json({ error: 'Already decided.' });
+      const who = getSessionUser(req).username;
+      if (req.body?.decision === 'reject') {
+        await run("UPDATE jobs_notices SET state = 'rejected', decided_by = ?, decided_at = ?, note = ? WHERE id = ?", [who, new Date().toISOString(), req.body.note ? String(req.body.note).slice(0, 500) : null, id]);
+        await audit(req, 'jobs.notice.reject', id);
+        return res.json({ ok: true });
+      }
+      if (req.body?.decision !== 'approve') return res.status(400).json({ error: 'Choose approve or reject.' });
+      const closesAt = req.body.closesAt ? String(req.body.closesAt) : null;
+      if (closesAt && !Number.isFinite(Date.parse(closesAt))) return res.status(400).json({ error: 'The last date is not a date.' });
+      const openingId = await require('../jobs/notices').publishNotice(id, { title: req.body.title ? String(req.body.title) : null, closesAt }, who);
+      feed.invalidate();
+      await audit(req, 'jobs.notice.publish', id, { openingId });
+      res.json({ ok: true, openingId });
+    } catch (e) {
+      if (/not on the body|no longer on the list/.test(e.message)) return res.status(400).json({ error: e.message });
+      next(e);
+    }
   });
 
   return router;

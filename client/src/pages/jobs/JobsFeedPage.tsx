@@ -33,8 +33,10 @@ import './jobs.css'
 
 const PAGE = 30
 
-export const JOBS_TABS = (here: 'feed' | 'companies' | 'tracker'): PageTab[] => [
+export const PSU_PARAMS = 'kind=psu,govt'
+export const JOBS_TABS = (here: 'feed' | 'psu' | 'companies' | 'tracker'): PageTab[] => [
   { label: 'Openings', to: '/jobs', current: here === 'feed' },
+  { label: 'PSU and government', to: `/jobs?${PSU_PARAMS}`, current: here === 'psu' },
   { label: 'Companies', to: '/jobs/companies', current: here === 'companies' },
   { label: 'My tracker', to: '/jobs/tracker', current: here === 'tracker' },
 ]
@@ -156,6 +158,7 @@ export default function JobsFeedPage() {
     return () => io.disconnect()
   }, [loadMore, feed.items.length])
 
+  const psu = f.kind.length > 0 && f.kind.every((k) => k === 'psu' || k === 'govt')
   const applied = tokens(f, feed.facets)
   const fact = stats.data ? `${fmtCount(stats.data.india)} openings in India from ${fmtCount(stats.data.companies)} companies · checked ${agoWords(stats.data.lastRun)}` : undefined
   const clearAll = () => apply(clearFilters(f))
@@ -193,7 +196,7 @@ export default function JobsFeedPage() {
 
   return (
     <div className="jbx jb-feed">
-      <PageHeader title="Jobs" fact={fact} tabs={JOBS_TABS('feed')} />
+      <PageHeader title="Jobs" fact={fact} tabs={JOBS_TABS(psu ? 'psu' : 'feed')} />
 
       <div className="jb-find">
         <SearchInput

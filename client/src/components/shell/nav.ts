@@ -323,7 +323,7 @@ const LEVELS: Level[] = [
 ]
 
 /** Admin sections' names (client/src/pages/AdminPage.tsx), by their address slug. */
-const ADMIN_TITLES: Record<string, string> = { users: 'Users', staff: 'Staff access', moderation: 'Moderation', sources: 'Problem sources', authored: 'Authored problems', announcements: 'Announcements', settings: 'Settings', sitemap: 'Site map', live: 'Live', runners: 'Code runners', ai: 'AI models', voice: 'Voice recognition', system: 'Server health', audit: 'Audit log' }
+const ADMIN_TITLES: Record<string, string> = { users: 'Users', staff: 'Staff access', moderation: 'Moderation', sources: 'Problem sources', authored: 'Authored problems', announcements: 'Announcements', jobs: 'Jobs', settings: 'Settings', sitemap: 'Site map', live: 'Live', runners: 'Code runners', ai: 'AI models', voice: 'Voice recognition', system: 'Server health', audit: 'Audit log' }
 /** Settings pages' names (pages/settings/registry.ts; tests/shell-nav.test.js keeps the two equal). */
 export const SETTINGS_TITLES: Record<string, string> = {
   profile: 'Profile',

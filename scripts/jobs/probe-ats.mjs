@@ -3,7 +3,7 @@
 //
 //   node scripts/jobs/probe-ats.mjs [--only name] [--out file]
 //
-// Reads scripts/jobs/candidates.txt, tries each job system's public feed with
+// Reads content/jobs/candidates.txt, tries each job system's public feed with
 // the likely slugs, and writes what it found to scripts/jobs/probe-result.json:
 // the system, the slug, how many jobs, how many in India, and whether the
 // board's own data confirms it is that company (Greenhouse names the company;
@@ -22,7 +22,7 @@ const out = opt('--out') || path.join(here, 'probe-result.json');
 const UA = 'NexoraGuruBot/1.0 (+https://nexoraguru.in/bot)';
 const INDIA = /\b(india|bengaluru|bangalore|mumbai|pune|hyderabad|chennai|gurgaon|gurugram|noida|delhi|kolkata|ahmedabad|jaipur|kochi|coimbatore|indore|chandigarh|thiruvananthapuram|trivandrum|mysore|mysuru|vadodara|nagpur|bhubaneswar|lucknow|surat|visakhapatnam|goa)\b/i;
 
-const lines = fs.readFileSync(path.join(here, 'candidates.txt'), 'utf8').split('\n')
+const lines = fs.readFileSync(path.join(here, '../../content/jobs/candidates.txt'), 'utf8').split('\n')
   .filter((l) => l.trim() && !l.startsWith('#'))
   .map((l) => {
     const [name, domain, extra] = l.split('|').map((s) => (s || '').trim());

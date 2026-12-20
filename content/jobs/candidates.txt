@@ -585,3 +585,413 @@ NSE | nseindia.com | nse
 BSE | bseindia.com | bse
 CDSL | cdslindia.com | cdsl
 NPCI | npci.org.in | npci
+# Added 2026-12-20 (more global product companies, Indian startups and tech centres, AI, finance, services); found and confirmed by src/jobs/discover.js on the live server.
+Shopify | shopify.com
+SingleStore | singlestore.com
+Hightouch | hightouch.com
+Census | getcensus.com
+Segment | segment.com
+Amplitude | amplitude.com
+Mixpanel | mixpanel.com
+Heap | heap.io
+PostHog | posthog.com
+LaunchDarkly | launchdarkly.com
+Split | split.io
+Statsig | statsig.com
+Sentry | sentry.io
+Chronosphere | chronosphere.io
+Honeycomb | honeycomb.io
+Lightstep | lightstep.com
+Cribl | cribl.io
+Observe | observeinc.com
+CircleCI | circleci.com
+Buildkite | buildkite.com
+JFrog | jfrog.com
+Sonatype | sonatype.com
+Semgrep | semgrep.dev
+Lacework | lacework.com
+Orca Security | orca.security
+Abnormal Security | abnormalsecurity.com
+Arctic Wolf | arcticwolf.com
+Tanium | tanium.com
+Bitwarden | bitwarden.com
+Clerk | clerk.com
+WorkOS | workos.com
+Stytch | stytch.com
+Render | render.com
+Fly.io | fly.io | flyio
+Railway | railway.app
+Coda | coda.io
+Miro | miro.com
+Loom | loom.com
+Calendly | calendly.com
+Framer | framer.com
+Linear | linear.app
+Monday.com | monday.com | mondaycom
+ClickUp | clickup.com
+DocuSign | docusign.com
+Gong | gong.io
+Outreach | outreach.io
+Lattice | lattice.com
+Culture Amp | cultureamp.com
+Mercury | mercury.com
+Weights & Biases | wandb.ai | wandb
+Anyscale | anyscale.com
+Pinecone | pinecone.io
+Weaviate | weaviate.io
+Runway | runwayml.com
+ElevenLabs | elevenlabs.io
+Replit | replit.com
+Sourcegraph | sourcegraph.com
+DigitalOcean | digitalocean.com
+Fastly | fastly.com
+Akamai | akamai.com
+Udemy | udemy.com
+Niantic | nianticlabs.com
+Niyo | goniyo.com
+Ditto Insurance | joinditto.in
+OneCard | getonecard.app | fpltech
+Uni Cards | uni.club
+Decentro | decentro.tech
+Vyapar | vyaparapp.in
+Dukaan | mydukaan.io
+Ecom Express | ecomexpress.in
+Dunzo | dunzo.com
+CarDekho | cardekho.com
+Droom | droom.in
+Goibibo | goibibo.com
+Zostel | zostel.com
+BookMyShow | bookmyshow.com
+Sugar Cosmetics | sugarcosmetics.com
+FirstCry | firstcry.com
+Urban Ladder | urbanladder.com
+Innov8 | innov8.work
+Teachmint | teachmint.com
+Cuemath | cuemath.com
+Leap Scholar | leapscholar.com
+JioSaavn | jiosaavn.com
+Gaana | gaana.com
+Hotstar | hotstar.com | disneyhotstar
+ZEE5 | zee5.com
+MX Player | mxplayer.in
+Rooter | rooter.gg
+Loco | loco.gg
+CureBay | curebay.com
+Postman Labs | getpostman.com
+Leena AI | leena.ai | leenaai
+CloudSEK | cloudsek.com
+Cyble | cyble.com
+Securden | securden.com
+Appknox | appknox.com
+Astra Security | getastra.com
+Seqrite | seqrite.com
+Quick Heal | quickheal.com
+Toplyne | toplyne.io
+Kapture CX | kapture.cx
+Wingify | wingify.com | vwo
+Hevo Data | hevodata.com
+Tokopedia | tokopedia.com
+Traveloka | traveloka.com
+Carousell | carousell.com
+Xendit | xendit.co
+Western Digital | westerndigital.com
+Seagate | seagate.com
+Micron | micron.com
+Arm | arm.com
+Analog Devices | analog.com
+NXP Semiconductors | nxp.com
+Infineon | infineon.com
+Marvell | marvell.com
+MediaTek | mediatek.com
+HPE | hpe.com
+Lenovo | lenovo.com
+Home Depot | homedepot.com
+eBay | ebay.com
+Etsy | etsy.com
+Wayfair | wayfair.com
+Zillow | zillow.com
+Yelp | yelp.com
+Nextdoor | nextdoor.com
+Dropbox Sign | hellosign.com
+Squarespace | squarespace.com
+Wix | wix.com
+GoDaddy | godaddy.com
+Automattic | automattic.com
+Mozilla | mozilla.org
+Canonical | canonical.com
+Red Hat | redhat.com
+SUSE | suse.com
+Docker | docker.com
+Tyk | tyk.io
+Algolia | algolia.com
+Contentful | contentful.com
+Sanity | sanity.io
+Strapi | strapi.io
+Storyblok | storyblok.com
+Braze | braze.com
+Iterable | iterable.com
+Klaviyo | klaviyo.com
+Attentive | attentive.com
+Twitch | twitch.tv
+Peloton | onepeloton.com
+Marqeta | marqeta.com
+Toptal | toptal.com
+Turing | turing.com
+Upwork | upwork.com
+Fiverr | fiverr.com
+Gitpod | gitpod.io
+Coder | coder.com
+JetBrains | jetbrains.com
+Tabnine | tabnine.com
+Codeium | codeium.com
+Cursor | cursor.com | anysphere
+Cognition | cognition.ai
+Glean | glean.com
+Writer | writer.com
+Jasper | jasper.ai
+Character.AI | character.ai | characterai
+Inflection AI | inflection.ai
+Adept | adept.ai
+Together AI | together.ai | togetherai
+Modal | modal.com
+Replicate | replicate.com
+Baseten | baseten.co
+Fireworks AI | fireworks.ai
+Groq | groq.com
+Cerebras | cerebras.net
+SambaNova | sambanova.ai
+Lambda | lambdalabs.com | lambda
+CoreWeave | coreweave.com
+Crusoe | crusoe.ai
+Vast Data | vastdata.com
+DataRobot | datarobot.com
+H2O.ai | h2o.ai | h2oai
+Dataiku | dataiku.com
+Alteryx | alteryx.com
+Tableau | tableau.com
+Sigma Computing | sigmacomputing.com
+Hex | hex.tech
+Mode Analytics | mode.com
+Looker | looker.com
+Collibra | collibra.com
+Alation | alation.com
+Monte Carlo | montecarlodata.com
+Great Expectations | greatexpectations.io
+Prefect | prefect.io
+Dagster Labs | dagster.io
+Astronomer | astronomer.io
+Materialize | materialize.com
+Imply | imply.io
+Timescale | timescale.com
+InfluxData | influxdata.com
+Neo4j | neo4j.com
+DataStax | datastax.com
+ScyllaDB | scylladb.com
+Aerospike | aerospike.com
+Redpanda | redpanda.com
+StreamNative | streamnative.io
+Ably | ably.com
+Pusher | pusher.com
+Stream | getstream.io
+Sendbird | sendbird.com
+Agora | agora.io
+100ms | 100ms.live
+LiveKit | livekit.io
+Daily | daily.co
+Mux | mux.com
+Cloudinary | cloudinary.com
+imgix | imgix.com
+LambdaTest | lambdatest.com
+Sauce Labs | saucelabs.com
+Testsigma | testsigma.com
+Katalon | katalon.com
+Tricentis | tricentis.com
+Applitools | applitools.com
+Checkly | checklyhq.com
+Opsgenie | opsgenie.com
+incident.io | incident.io | incidentio
+FireHydrant | firehydrant.com
+Rootly | rootly.com
+Endava | endava.com
+Quess | quesscorp.com
+Sonata Software | sonata-software.com
+Mastek | mastek.com
+Tata Communications | tatacommunications.com
+Vodafone Idea | myvi.in
+Reliance Retail | relianceretail.com
+Tesco Technology | tesco.com | tesco
+Sainsbury's Tech | sainsburys.co.uk | sainsburys
+Continental | continental.com
+Mercedes-Benz R&D India | mercedes-benz.com | mercedesbenz
+Volvo Group | volvogroup.com
+Ericsson | ericsson.com
+Nokia | nokia.com
+Schneider Electric | se.com
+ABB | abb.com
+Rolls-Royce | rolls-royce.com
+Airbus | airbus.com
+Boeing | boeing.com
+Caterpillar | caterpillar.com
+John Deere | deere.com
+Expedia India | expedia.com | expedia
+Booking Holdings | bookingholdings.com
+Trellix | trellix.com
+McAfee | mcafee.com
+Gen Digital | gendigital.com
+Sophos | sophos.com
+Trend Micro | trendmicro.com
+Check Point | checkpoint.com
+Imperva | imperva.com
+Thales | thalesgroup.com
+Gramener | gramener.com
+Affine | affine.ai
+ZS Associates | zs.com
+Course5 Intelligence | course5i.com
+EXL | exlservice.com
+WNS | wns.com
+Genpact | genpact.com
+Flock | flock.com
+DRW | drw.com
+Akuna Capital | akunacapital.com
+Virtu Financial | virtu.com
+NK Securities | nksecurities.com
+iRage | irage.in
+Bloomberg | bloomberg.com
+Refinitiv | lseg.com | lseg
+MSCI | msci.com
+S&P Global | spglobal.com
+Morningstar | morningstar.com
+BlackRock | blackrock.com
+Fidelity | fidelity.com
+Vanguard | vanguard.com
+State Street | statestreet.com
+Northern Trust | northerntrust.com
+Nomura | nomura.com
+BNP Paribas | bnpparibas.com
+Societe Generale | societegenerale.com
+Ironclad | ironcladapp.com
+Vanta | vanta.com
+Drata | drata.com
+Secureframe | secureframe.com
+Tines | tines.com
+Torq | torq.io
+Chainguard | chainguard.dev
+Socket | socket.dev
+Aikido Security | aikido.dev
+Huntress | huntress.com
+Expel | expel.com
+Red Canary | redcanary.com
+Material Security | material.security
+Island | island.io
+Cyera | cyera.io
+Axonius | axonius.com
+Snorkel AI | snorkel.ai
+Labelbox | labelbox.com
+Unstructured | unstructured.io
+LangChain | langchain.com
+LlamaIndex | llamaindex.ai
+Vellum | vellum.ai
+Humanloop | humanloop.com
+Arize AI | arize.com
+Fiddler AI | fiddler.ai
+Galileo | rungalileo.io
+Hebbia | hebbia.ai
+Harvey | harvey.ai
+Sierra | sierra.ai
+Decagon | decagon.ai
+Mercor | mercor.com
+Abridge | abridge.com
+Ambience Healthcare | ambiencehealthcare.com
+Tempus | tempus.com
+Benchling | benchling.com
+Flatiron Health | flatiron.com
+Oscar Health | hioscar.com | oscar
+Ro | ro.co
+Hims & Hers | forhims.com | hims
+Zocdoc | zocdoc.com
+Komodo Health | komodohealth.com
+Veeva Systems | veeva.com
+Doximity | doximity.com
+Cedar | cedar.com
+Headway | headway.co
+Spring Health | springhealth.com
+Lyra Health | lyrahealth.com
+Calm | calm.com
+Headspace | headspace.com
+Noom | noom.com
+Whoop | whoop.com
+Oura | ouraring.com
+Strava | strava.com
+AllTrails | alltrails.com
+Faire | faire.com
+Flexport | flexport.com
+Motive | gomotive.com
+Project44 | project44.com
+Convoy | convoy.com
+Anduril | anduril.com
+Shield AI | shield.ai
+Palantir | palantir.com
+SpaceX | spacex.com
+Rocket Lab | rocketlabusa.com
+Planet | planet.com
+Relativity Space | relativityspace.com
+Zipline | flyzipline.com
+Skydio | skydio.com
+Waymo | waymo.com
+Cruise | getcruise.com
+Aurora | aurora.tech
+Nuro | nuro.ai
+Zoox | zoox.com
+Applied Intuition | appliedintuition.com
+Wayve | wayve.ai
+Rivian | rivian.com
+Lucid Motors | lucidmotors.com
+Tesla | tesla.com
+Figure AI | figure.ai
+Agility Robotics | agilityrobotics.com
+Boston Dynamics | bostondynamics.com
+Covariant | covariant.ai
+Physical Intelligence | physicalintelligence.company
+Skild AI | skild.ai
+Digantara | digantara.co.in
+ideaForge | ideaforgetech.com
+Tonbo Imaging | tonboimaging.com
+CityMall | citymall.live
+DealShare | dealshare.in
+Instahyre | instahyre.com
+Cutshort | cutshort.io
+Wellfound | wellfound.com
+Zomato Hyperpure | hyperpure.com
+EatClub | eatclub.in
+Magicpin | magicpin.in
+Simpl | getsimpl.com
+LazyPay | lazypay.in
+Amazon Pay India | amazonpay.in
+Google Pay India | pay.google.com
+Junio | junio.in
+Kotak Securities | kotaksecurities.com
+Paisabazaar | paisabazaar.com
+BankBazaar | bankbazaar.com
+Neo Wealth | neowealth.in
+Truecaller | truecaller.com
+Zoho Corp | zohocorp.com
+Facilio | facilio.com
+Agrim | agrim.in
+Swiggy Minis | swiggy.com | swiggy
+Wingify VWO | vwo.com
+Highspot | highspot.com
+Seismic | seismic.com
+Anaplan | anaplan.com
+Blackline | blackline.com
+Avalara | avalara.com
+Bill.com | bill.com | billcom
+Expensify | expensify.com
+Navan | navan.com | tripactions
+Carta | carta.com
+AngelList | angellist.com
+Pilot | pilot.com
+Bench | bench.co
+Aptos Labs | aptoslabs.com
+Solana Labs | solanalabs.com
+Uniswap Labs | uniswap.org
+OpenSea | opensea.io

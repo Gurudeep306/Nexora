@@ -13,7 +13,7 @@ import { Check, ChevronDown } from '@/components/icon/lucide'
 import type { Facets, FacetValue, JobFilters } from './jobsData'
 import { fmtCount } from './jobsData'
 
-type ListKey = 'type' | 'level' | 'workplace' | 'city' | 'field' | 'company' | 'skills' | 'country'
+type ListKey = 'type' | 'level' | 'workplace' | 'city' | 'field' | 'company' | 'kind' | 'skills' | 'country'
 
 export function Group({ title, count, children, open: openAtFirst = true }: { title: string; count?: number; children: ReactNode; open?: boolean }) {
   const [open, setOpen] = useState(openAtFirst)
@@ -135,6 +135,7 @@ export function FilterRail({ f, facets, onChange }: FilterRailProps) {
           ))}
         </div>
       </Group>
+      <ListGroup title="Employer type" values={facets.kind ?? []} chosen={f.kind} onToggle={toggle('kind')} open={false} />
       <ListGroup title="Company" values={facets.company} chosen={f.company} onToggle={toggle('company')} find="Find a company" open={false} />
       <ListGroup title="Skills" values={facets.skills} chosen={f.skills} onToggle={toggle('skills')} find="Find a skill" open={false} top={10} />
       <Group title="Source" count={f.source === 'own' ? 1 : 0} open={false}>

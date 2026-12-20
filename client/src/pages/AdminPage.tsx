@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { Activity, Bell, Bot, Code2, Database, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from '@/components/icon/lucide'
+import { Activity, Bell, Bot, Briefcase, Code2, Database, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from '@/components/icon/lucide'
 import '@/components/site/brand.css'
 import '@/components/admin/desk.css'
 import { MarkLoader } from '@/components/brand/Logo'
@@ -30,9 +30,10 @@ import { LiveInk } from '@/components/admin/console/ink/LiveInk'
 import { UsersInk } from '@/components/admin/console/ink/UsersInk'
 import { SettingsInk } from '@/components/admin/console/ink/SettingsInk'
 import { VoiceInk } from '@/components/admin/console/ink/VoiceInk'
+import { JobsInk } from '@/components/admin/console/ink/JobsInk'
 import type { AdminMe } from '@/components/admin/types'
 
-type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'system' | 'audit'
+type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'jobs' | 'system' | 'audit'
 
 /* The console's sections, grouped as in Shadcn Admin's sidebar (MIT). Each has
    the permission that opens it; the server decides the final level per person. */
@@ -68,6 +69,7 @@ const SECTIONS: { id: string; group: string; items: SectionDef[] }[] = [
     items: [
       { id: 'sources', label: 'Problem sources', icon: Database, perm: 'problems.manage', blurb: 'Which judges problems come from, kept in sync and tested live.', sentence: 'The judges problems come from, kept in sync and tested live.', width: 'default' },
       { id: 'authored', label: 'Authored problems', icon: Code2, perm: 'problems.author', blurb: 'Coding problems we write ourselves: statement, tests, checker, editorial and solutions in five languages.', sentence: 'Problems we write ourselves, with tests, a checker and five solutions.', width: 'default' },
+      { id: 'jobs', label: 'Jobs', icon: Briefcase, perm: 'jobs.manage', blurb: 'Where openings come from, each company feed’s health, the review queue, board companies and reports.', sentence: 'Where openings come from, feed health, the review queue and reports.', width: 'full' },
       { id: 'announcements', label: 'Announcements', icon: Bell, perm: 'announcements.post', blurb: 'The bar above every page, and notifications to everyone.', sentence: 'The bar above every page, and notifications to everyone.', width: 'default' },
     ],
   },
@@ -162,6 +164,7 @@ export default function AdminPage() {
       {current?.id === 'ai' && <AiInk />}
       {current?.id === 'voice' && <VoiceInk />}
       {current?.id === 'live' && <LiveInk />}
+      {current?.id === 'jobs' && <JobsInk />}
       {current?.id === 'runners' && <RunnersInk />}
       {current?.id === 'sources' && <SourcesInk />}
       {current?.id === 'authored' && <AuthoredInk />}

@@ -18,7 +18,7 @@ const probe = JSON.parse(fs.readFileSync(path.join(here, 'probe-result.json'), '
 const over = JSON.parse(fs.readFileSync(path.join(root, 'content/jobs/companies-overrides.json'), 'utf8'));
 
 const domains = new Map();
-for (const l of fs.readFileSync(path.join(here, 'candidates.txt'), 'utf8').split('\n')) {
+for (const l of fs.readFileSync(path.join(here, '../../content/jobs/candidates.txt'), 'utf8').split('\n')) {
   if (!l.trim() || l.startsWith('#')) continue;
   const [name, domain] = l.split('|').map((s) => (s || '').trim());
   domains.set(name, domain);

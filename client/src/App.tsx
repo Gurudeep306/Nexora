@@ -429,6 +429,7 @@ const router = createBrowserRouter(
         <Route path="/messages" element={<MessagesPage />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/jobs" element={<JobsFeedPage />} />
+        <Route path="/jobs/psu" element={<Navigate to="/jobs?kind=psu,govt" replace />} />
         <Route path="/jobs/companies" element={<JobsCompaniesPage />} />
         <Route path="/jobs/companies/:id" element={<JobsCompanyPage />} />
         <Route path="/jobs/tracker" element={<JobsTrackerPage />} />

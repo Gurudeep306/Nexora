@@ -18,6 +18,7 @@ let loading = null;
 
 const LEVEL_LABELS = { internship: 'Internship', entry: 'Entry level / fresher', junior: 'Junior', mid: 'Mid level', senior: 'Senior', lead: 'Lead / staff / principal', manager: 'Manager', director: 'Director and above' };
 const TYPE_LABELS = { fulltime: 'Full time', internship: 'Internship', contract: 'Contract', parttime: 'Part time', apprentice: 'Apprenticeship' };
+const KIND_LABELS = { psu: 'PSU', govt: 'Government', startup: 'Startup', product: 'Product company', enterprise: 'Enterprise', service: 'IT services', studio: 'Studio', trading: 'Trading firm' };
 const WORKPLACE_LABELS = { onsite: 'On-site', hybrid: 'Hybrid', remote: 'Remote' };
 
 const splitCsv = (s) => String(s || '').split(',').filter(Boolean);
@@ -89,6 +90,7 @@ function parseFilters(q = {}) {
     level: list(q.level).filter((v) => LEVEL_LABELS[v]),
     field: list(q.field).filter((v) => FIELD_LABELS[v]),
     company: list(q.company),
+    kind: list(q.kind),
     skills: list(q.skills),
     expFrom: numOr(q.exp_from),
     expTo: numOr(q.exp_to),
@@ -119,6 +121,7 @@ const TESTS = {
   level: (r, f) => !f.level.length || f.level.includes(r.level || ''),
   field: (r, f) => !f.field.length || f.field.includes(r.field || ''),
   company: (r, f) => !f.company.length || f.company.includes(r.company_id),
+  kind: (r, f) => !f.kind.length || f.kind.includes(String(r.company.kind || '')),
   skills: (r, f) => !f.skills.length || f.skills.every((s) => r.skills.some((x) => x.id === s)),
   exp: (r, f) => {
     if (f.expFrom == null && f.expTo == null) return !f.expStated || r.exp_min != null;
@@ -190,6 +193,7 @@ function facets(rows, f, companies) {
   const lv = tally(sub('level'), (r) => r.level);
   for (const x of out.level) x.count = lv.get(x.value) || 0;
   out.field = byCount(tally(sub('field'), (r) => r.field), (v) => FIELD_LABELS[v] || v);
+  out.kind = byCount(tally(sub('kind'), (r) => r.company.kind), (v) => KIND_LABELS[v] || v);
   out.company = byCount(tally(sub('company'), (r) => r.company_id), (v) => companies.get(v)?.name || v, 400);
   const skillName = new Map();
   for (const r of rows) for (const s of r.skills) skillName.set(s.id, s.name);
@@ -274,4 +278,7 @@ async function search(query = {}, { limit = 30, offset = 0, withFacets = true } 
   };
 }
 
-module.exports = { index, invalidate, search, parseFilters, matches, card, payText, LEVEL_LABELS, TYPE_LABELS, WORKPLACE_LABELS };
+/** Rebuild the index now and wait for it (tests, and right after staff publish). */
+const reload = () => load();
+
+module.exports = { index, invalidate, reload, search, parseFilters, matches, card, payText, LEVEL_LABELS, TYPE_LABELS, WORKPLACE_LABELS };

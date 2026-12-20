@@ -40,6 +40,7 @@ export interface Facets {
   level: FacetValue[]
   field: FacetValue[]
   company: FacetValue[]
+  kind: FacetValue[]
   skills: FacetValue[]
   country: FacetValue[]
   exp: (FacetValue & { from: number; to: number })[]
@@ -182,6 +183,7 @@ export interface JobFilters {
   level: string[]
   field: string[]
   company: string[]
+  kind: string[]
   skills: string[]
   exp: string // "0-1", "1-3", … or ''
   expStated: boolean
@@ -193,7 +195,7 @@ export interface JobFilters {
   sort: Sort | ''
 }
 
-const LISTS = ['city', 'country', 'workplace', 'type', 'level', 'field', 'company', 'skills'] as const
+const LISTS = ['city', 'country', 'workplace', 'type', 'level', 'field', 'company', 'kind', 'skills'] as const
 type ListKey = (typeof LISTS)[number]
 
 const csv = (v: string | null) => (v ? v.split(',').map((s) => s.trim()).filter(Boolean) : [])
@@ -212,6 +214,7 @@ export function fromParams(p: URLSearchParams): JobFilters {
     level: csv(p.get('level')),
     field: csv(p.get('field')),
     company: csv(p.get('company')),
+    kind: csv(p.get('kind')),
     skills: csv(p.get('skills')),
     exp: /^\d+-\d+$/.test(p.get('exp') ?? '') ? p.get('exp')! : '',
     expStated: p.get('exp_stated') === '1',

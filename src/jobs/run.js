@@ -33,6 +33,7 @@ const SOURCES = [
     terms_note: 'Public job-board feed the job system publishes for showing a company\'s openings on other sites.',
   })),
   { id: 'workday', kind: 'workday', tier: 2, label: 'Workday careers site', reader: ats.workday, enabled: 1, terms_note: 'The JSON the company\'s own careers page loads; read gently, one request at a time.' },
+  { id: 'notice', kind: 'notice', tier: 3, label: 'Official notice', reader: null, enabled: 1, terms_note: 'Recruitment notices from PSU and government bodies’ own sites (content/jobs/notice-bodies.json); each is checked by staff before it shows.' },
   { id: 'amazon', kind: 'amazon', tier: 2, label: 'amazon.jobs', reader: careers.amazon, enabled: 1, terms_note: 'The JSON amazon.jobs search loads; read gently.' },
   ...['remoteok', 'jobicy', 'himalayas', 'arbeitnow', 'adzuna'].map((k) => ({
     id: k, kind: k, tier: 4, label: boards[k].label, reader: boards[k], board: true,
@@ -275,6 +276,10 @@ async function tick({ maxCompanies = 12 } = {}) {
       if (row.last_run && Date.now() - Date.parse(row.last_run) < BOARD_EVERY) continue;
       results.push(await runBoard(s));
     }
+    // More companies: a few candidates' job feeds checked, about 24 an hour (src/jobs/discover.js).
+    await require('./discover').maybeStep().catch((e) => console.warn('[jobs] discovery failed:', e.message));
+    // PSU and government notices: every body's notices page, about once an hour.
+    await require('./notices').watchAll().catch((e) => console.warn('[jobs] notices failed:', e.message));
     if (results.length) require('./feed').invalidate();
     return { companies: due.length, results };
   } finally {
