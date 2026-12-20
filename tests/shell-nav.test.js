@@ -207,3 +207,72 @@ test('settings pages have their own breadcrumb, named as the settings registry n
     assert.deepEqual(crumbs(`/settings/${p.id}`).map((c) => c.label), ['Settings', p.title]);
   }
 });
+
+/* ── Sidebar round 3: an area's own pages (nav.ts AREA_PAGES) ───────────── */
+
+test('every area page is a real route, lights only inside its own area, and never repeats the area row', async () => {
+  const { AREAS, AREA_PAGES, areaOf } = await nav();
+  const patterns = routes().filter(({ route }) => route !== '*').map(({ route }) =>
+    new RegExp(`^${route.replace(/\/\*$/, '(?:/.*)?').replace(/\/:\w+\?/g, '(?:/[^/]+)?').replace(/:\w+/g, '[^/]+')}/?$`),
+  );
+  const isRoute = (p) => patterns.some((re) => re.test(p));
+  for (const [id, pages] of Object.entries(AREA_PAGES)) {
+    const area = AREAS.find((a) => a.id === id);
+    assert.ok(area, id);
+    const ids = new Set();
+    for (const p of pages) {
+      assert.ok(!ids.has(p.id), `${id}: ${p.id} once`);
+      ids.add(p.id);
+      assert.notEqual(p.to, area.to, `${id}: ${p.label} repeats the area row`);
+      const [pathname, query] = p.to.split('?');
+      assert.ok(isRoute(pathname), `${p.to} is a route in App.tsx`);
+      assert.equal(areaOf(pathname, query ? `?${query}` : '')?.id, id, `${p.to} belongs to ${id}`);
+      assert.ok(p.label && p.label[0] === p.label[0].toUpperCase(), `${p.label} is sentence case`);
+    }
+  }
+});
+
+test('the page under an area lit for an address', async () => {
+  const { subPageOf } = await nav();
+  const cases = [
+    ['gate', '/gate/pyqs', '', 'pyqs'],
+    ['gate', '/gate/practice', '?subject=os', 'pyqs'],
+    ['gate', '/gate/cbt/abc', '', 'tests'],
+    ['gate', '/gate/analytics', '', 'report'],
+    ['gate', '/gate', '', null],
+    ['gate', '/gate/daily', '', null],
+    ['courses', '/courses/dsa/arrays/2', '', 'dsa'],
+    ['courses', '/courses/os/process-states', '', null],
+    ['courses', '/engineering/02-01-refresh-warning', '', 'engineering'],
+    ['practice', '/problems/sets/abc', '', 'sets'],
+    ['practice', '/solve/123', '', null],
+    ['community', '/social', '?tab=messages', 'messages'],
+    ['community', '/messages', '', null],
+    ['community', '/social', '', null],
+    ['progress', '/courses', '?view=ranks', 'ranks'],
+    ['progress', '/milestones', '', 'achievements'],
+    ['home', '/hub', '', null],
+  ];
+  for (const [area, p, q, want] of cases) assert.equal(subPageOf(area, p, q)?.id ?? null, want, `${p}${q}`);
+});
+
+test('GATE’s pages in the sidebar are the GATE bar’s, after Home', async () => {
+  const { AREA_PAGES } = await nav();
+  const bar = fs.readFileSync(path.join(SRC, 'gate', 'shell', 'nav.ts'), 'utf8');
+  const routes = fs.readFileSync(path.join(SRC, 'gate', 'api.ts'), 'utf8');
+  const ROUTES = Object.fromEntries([...routes.matchAll(/^\s+(\w+): '(\/gate[^']*)',?$/gm)].map((m) => [m[1], m[2]]));
+  const items = [...bar.matchAll(/\{ id: '(\w+)', label: '([^']+)', to: GATE_ROUTES\.(\w+)/g)].map((m) => ({ id: m[1], label: m[2], to: ROUTES[m[3]] }));
+  assert.ok(items.length >= 8, 'the GATE bar was read');
+  assert.deepEqual(
+    AREA_PAGES.gate.map((p) => ({ id: p.id, label: p.label, to: p.to })),
+    items.filter((i) => i.id !== 'home'),
+  );
+});
+
+test('the areas a person may hide are the same on the server', async () => {
+  const { HIDEABLE_AREAS } = await nav();
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'ui-shell.js'), 'utf8');
+  const server = JSON.parse(/const HIDEABLE_AREAS = (\[[^\]]+\])/.exec(src)[1]);
+  assert.deepEqual([...HIDEABLE_AREAS], server);
+  assert.ok(!HIDEABLE_AREAS.includes('home'), 'Home always stays');
+});

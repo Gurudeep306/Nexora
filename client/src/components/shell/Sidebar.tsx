@@ -6,18 +6,23 @@
   owns the keys. Two drawn widths, expanded (200–320) and rail (56); "hidden"
   draws nothing, and the same panel floats over the page for peek and for the
   tablet overlay (InkShell decides).
+  The 2026-12-20 redesign (research note docs/redesign/polish/research/sidebar.md,
+  round 3): each area folds its own pages open under it, the icon rail opens
+  them in a flyout, the "you are here" marker glides between items
+  (SidebarGlide), and Customize sidebar lets each person hide places, choose a
+  number or a dot for news and turn the study card off.
 */
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { LogoMark } from '@/components/brand/Logo'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/sc/collapsible'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
-import { ContextMenu, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuTrigger } from '@/components/sc/context-menu'
+import { ContextMenu, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/sc/context-menu'
 import { announce } from '@/lib/announce'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/sc/tooltip'
 import { Kbd } from '@/components/sc/kbd'
 import { Icon } from '@/components/icon/Icon'
-import { ChevronDown, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun } from '@/components/icon/lucide'
+import { ChevronDown, Moon, PanelLeftClose, PanelLeftOpen, Plus, SlidersHorizontal, Sun } from '@/components/icon/lucide'
 import { useSite } from '@/context/SiteContext'
 import { useTheme } from '@/context/ThemeContext'
 import { DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/sc/dropdown-menu'
@@ -33,6 +38,8 @@ import { SidebarAccount } from './SidebarAccount'
 import { SidebarResize } from './SidebarResize'
 import { SidebarToday } from './SidebarToday'
 import { PALETTE_KEYS, TOGGLE_KEYS } from './keyLabels'
+import { SidebarGlide } from './SidebarGlide'
+import { openCustomize } from './customize'
 
 
 export interface SidebarProps {
@@ -132,7 +139,19 @@ function ModeButton() {
       <TooltipTrigger render={<button type="button" className="sb-toggle" aria-label={label} onClick={() => setAppearance(next)} />}>
         <Icon icon={next === 'light' ? Sun : Moon} size={16} />
       </TooltipTrigger>
-      <TooltipContent side="right">{label}</TooltipContent>
+      <TooltipContent side="bottom">{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** Customize sidebar, one click from the header (Linear keeps it in the item menu too). */
+function CustomizeButton() {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<button type="button" className="sb-toggle" aria-label="Customize sidebar" aria-haspopup="dialog" onClick={openCustomize} />}>
+        <Icon icon={SlidersHorizontal} size={16} />
+      </TooltipTrigger>
+      <TooltipContent side="bottom">Customize sidebar</TooltipContent>
     </Tooltip>
   )
 }
@@ -193,8 +212,9 @@ function StaffGroup({ rail, current, onNavigate }: { rail: boolean; current: str
 
 export function Sidebar({ mode, floating, onToggle, onNavigate }: SidebarProps) {
   const { pathname, search } = useLocation()
-  const { device } = useShell()
+  const { device, account } = useShell()
   const { previewAsMember, setPreviewAsMember } = useSite()
+  const scrollRef = useRef<HTMLDivElement>(null)
   const [liveWidth, setLiveWidth] = useState<number | null>(null)
   const rail = mode === 'rail'
   const current = litItem(pathname, search)
@@ -237,6 +257,7 @@ export function Sidebar({ mode, floating, onToggle, onNavigate }: SidebarProps) 
           {!rail && <span className="sb-brand-name">NexoraGuru</span>}
         </Link>
         {!rail && <ModeButton />}
+        {!rail && <CustomizeButton />}
         <Tooltip>
           <TooltipTrigger render={toggle} />
           <TooltipContent side="right">
@@ -253,22 +274,29 @@ export function Sidebar({ mode, floating, onToggle, onNavigate }: SidebarProps) 
               <ContextMenuRadioItem value="hidden">Hidden</ContextMenuRadioItem>
             </ContextMenuRadioGroup>
           </ContextMenuGroup>
+          <ContextMenuSeparator />
+          <ContextMenuItem onClick={openCustomize}>Customize sidebar…</ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
       <div className="sb-search-wrap">
         <SearchRow rail={rail} />
         {!rail && <NewMenu onNavigate={onNavigate} />}
       </div>
-      <div className="sb-scroll" data-scroll="panel">
-        {!rail && <SidebarToday onNavigate={onNavigate} />}
+      <div className="sb-scroll" data-scroll="panel" ref={scrollRef}>
+        <SidebarGlide scrollRef={scrollRef} rail={rail} />
+        {!rail && account.showToday && <SidebarToday onNavigate={onNavigate} />}
         <SidebarNav rail={rail} onNavigate={onNavigate} />
         <SidebarShortcuts rail={rail} onNavigate={onNavigate} />
+        {/* Explore and the staff tools close the list, so the footer holds only the account and the list gets the room. */}
+        <div className="sb-group" data-group="discover">
+          {rail && <div className="sb-rule" role="presentation" />}
+          <ul className="sb-list" aria-label="Discover">
+            <SidebarItem kind="place" to="/explore" label="Explore" icon="explore" go="e" rail={rail} current={current === 'explore'} onNavigate={onNavigate} />
+          </ul>
+        </div>
+        <StaffGroup rail={rail} current={current} onNavigate={onNavigate} />
       </div>
       <div className="sb-foot">
-        <ul className="sb-list" aria-label="More">
-          <SidebarItem kind="place" to="/explore" label="Explore" icon="explore" go="e" rail={rail} current={current === 'explore'} onNavigate={onNavigate} />
-        </ul>
-        <StaffGroup rail={rail} current={current} onNavigate={onNavigate} />
         {previewAsMember && !rail && (
           <div className="sb-preview">
             Viewing as member

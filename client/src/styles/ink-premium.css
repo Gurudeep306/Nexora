@@ -246,6 +246,115 @@
 :root[data-ui='ink'][data-reduce-motion='on'] .sb-today-fill { transition: none; }
 :root[data-ui='ink'][data-reduce-motion='on'] .sb-today-go:hover .sb-today-arrow { transform: none; }
 
+/* 6b. The sidebar, round 3 (2026-12-20; research note polish/research/sidebar.md): an area's pages
+   fold open under it on a guide line (shadcn/ui SidebarMenuSub, MIT: mx-3.5 border-l px-2.5, h-7
+   rows), the rail opens them in a flyout, the marker glides (components/shell/SidebarGlide.tsx), a
+   fold chevron and the row's `g` keys on hover (Linear), and a quieter study card. */
+:root[data-ui='ink'] .sb-scroll { position: relative; }
+/* The glide replaces the still pen line for everything in the scrolling middle. */
+:root[data-ui='ink'] .sb-scroll .sb-item[aria-current='page']::before,
+:root[data-ui='ink'] .sb-scroll .sb-item[aria-current='page']::after { content: none; }
+:root[data-ui='ink'] .sb-glide {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0; z-index: 1; inline-size: 3px;
+  border-radius: var(--r-full); background-color: var(--area-solid, var(--text)); pointer-events: none;
+}
+:root[data-ui='ink'] .sb-glide::after { /* the stop (D1), where the pen lifts */
+  content: ''; position: absolute; inset-block-start: calc(100% + 2px); inset-inline-start: calc(50% - var(--stop-size) / 2);
+  inline-size: var(--stop-size); block-size: var(--stop-size); border-radius: var(--r-full); background-color: var(--stop);
+}
+:root[data-ui='ink'] .sb-glide[data-moving] { transition: transform 320ms var(--ease-enter), block-size 200ms var(--ease-enter); }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .sb-glide[data-moving] { transition: none; } }
+:root[data-ui='ink']:is([data-reduce-motion='on'], [data-shell-instant]) .sb-glide[data-moving] { transition: none; }
+@media (forced-colors: active) {
+  :root[data-ui='ink'] .sb-glide { background-color: CanvasText; }
+  :root[data-ui='ink'] .sb-glide::after { background-color: Highlight; }
+}
+
+/* The fold chevron sits at the row's end; the count moves in to make room. */
+:root[data-ui='ink'] .sb-item[data-fold] { padding-inline-end: 32px; }
+:root[data-ui='ink'] .sb-fold-btn {
+  position: absolute; inset-block: 0; inset-inline-end: 6px; margin-block: auto; display: inline-grid; place-items: center;
+  inline-size: 24px; block-size: 24px; border: 0; border-radius: var(--r-xs); background: none; color: var(--text-3); cursor: pointer;
+  transition: background-color var(--d-hover) var(--ease-hover), color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .sb-fold-btn:hover { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .sb-fold-btn .nx-icon { transition: transform var(--d-hover) var(--ease-enter); }
+:root[data-ui='ink'] .sb-fold-btn[aria-expanded='true'] .nx-icon { transform: rotate(90deg); }
+:root[data-ui='ink'] .sb-fold-btn:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+/* The `g` key of a row, shown while the pointer rests on it (Linear's hover hints). */
+:root[data-ui='ink'] .sb-key {
+  flex: none; margin-inline-start: auto; padding: 0 4px; border-radius: var(--r-xs); background-color: var(--surface-3, var(--hover));
+  color: var(--text-3); font: var(--w-label) 10px / 16px var(--font-ui); letter-spacing: 0.02em; opacity: 0;
+  transition: opacity var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .sb-row:hover .sb-key { opacity: 1; }
+@media (hover: none) { :root[data-ui='ink'] .sb-key { display: none; } }
+
+/* An area's pages on the guide line. */
+:root[data-ui='ink'] .sb-sub {
+  display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 17px; padding: 2px 0 2px 9px; list-style: none;
+  box-shadow: inset var(--hair-w) 0 0 var(--edge, var(--hair));
+  animation: sb-sub-in 180ms var(--ease-enter);
+}
+@keyframes sb-sub-in { from { opacity: 0; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .sb-sub { animation: none; } }
+:root[data-ui='ink']:is([data-reduce-motion='on'], [data-shell-instant]) .sb-sub { animation: none; }
+:root[data-ui='ink'] .sb-sub-item {
+  display: flex; align-items: center; block-size: 30px; padding-inline: 10px; border-radius: var(--r-sm);
+  color: var(--text-2); text-decoration: none; transition: background-color var(--d-hover) var(--ease-hover), color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .sb-sub-item:hover { background-color: var(--surface-2); color: var(--text); }
+:root[data-ui='ink'] .sb-sub-item[aria-current='page'] { background-color: var(--area-tint); color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .sb-sub-item:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+/* With a page under it marked, the area row keeps a lighter tint so the eye lands on the page. */
+:root[data-ui='ink'] .sb-item[data-owner][data-fold] { background-color: transparent; }
+:root[data-ui='ink'] .sb-item[data-owner][data-fold]:hover { background-color: var(--surface-2); }
+:root[data-ui='ink'] .sb-item[data-owner][data-fold] .sb-tile { background-color: var(--area-tint); box-shadow: none; }
+:root[data-ui='ink'][data-mode='light'] .sb-item[data-owner][data-fold] .sb-tile { background-color: var(--area-tint); }
+:root[data-ui='ink'] .sb-item[data-owner][data-fold] .sb-label { color: var(--text); }
+
+/* The rail's flyout: the area's name, its key and its pages. */
+:root[data-ui='ink'] .sb-flyout { inline-size: 228px; padding: 6px; }
+:root[data-ui='ink'] .sb-flyout-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: 6px 8px 4px;
+  color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .sb-flyout-note { padding: 0 8px 4px; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .sb-flyout-list { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .sb-flyout-list .sb-sub-item { block-size: 32px; padding-inline: 8px; }
+
+/* More (hidden places) and Customize sidebar. */
+:root[data-ui='ink'] .sb-item[data-kind='more'] { gap: 10px; block-size: 36px; padding-inline: 6px var(--s2); }
+:root[data-ui='ink'] .sb[data-mode='rail'] .sb-item[data-kind='more'] { inline-size: 40px; block-size: 40px; padding: 0; }
+:root[data-ui='ink'] .sb-item[data-kind='more'] .sb-tile { background-color: var(--surface-2); color: var(--text-2); }
+:root[data-ui='ink'] .sb-item[data-kind='more']:hover .sb-tile { background-color: var(--surface-3, var(--hover)); }
+:root[data-ui='ink'] .sb-more-menu { min-inline-size: 232px; }
+:root[data-ui='ink'] .sb-custom-sec + .sb-custom-sec { margin-block-start: var(--s5); }
+:root[data-ui='ink'] .sb-custom-h { margin: 0 0 var(--s2); color: var(--text-2); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .sb-custom-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .sb-custom-row { display: flex; align-items: center; gap: 10px; min-block-size: 40px; padding: 4px 6px; border-radius: var(--r-sm); }
+:root[data-ui='ink'] .sb-custom-row:hover { background-color: var(--surface-2); }
+:root[data-ui='ink'] .sb-custom-label { display: grid; flex: 1 1 auto; min-inline-size: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); cursor: pointer; }
+:root[data-ui='ink'] .sb-custom-note { color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+
+/* A quieter study card: tighter, a thinner level bar. */
+:root[data-ui='ink'] .sb-today { gap: 10px; margin: 2px 0 var(--s3); padding: 10px; }
+:root[data-ui='ink'] .sb-today-flame { inline-size: 28px; block-size: 28px; border-radius: 7px; }
+:root[data-ui='ink'] .sb-today-level { gap: 5px; }
+:root[data-ui='ink'] .sb-today-bar { block-size: 4px; }
+:root[data-ui='ink'] .sb-today-fill { min-inline-size: 4px; }
+:root[data-ui='ink'] .sb-today-go { margin: 0 -4px -4px; padding: 5px 6px; }
+:root[data-ui='ink'] .sb-today-go .sb-tile { inline-size: 24px; block-size: 24px; }
+:root[data-ui='ink'] .sb-today-go:hover { background-color: color-mix(in oklch, var(--area-tint), var(--text) 6%); }
+
+/* Group labels line up with the row text, not the tile; the footer breathes. */
+:root[data-ui='ink'] .sb-group { margin-block-start: var(--s3); }
+:root[data-ui='ink'] .sb-group[data-group='none'] { margin-block-start: 0; }
+:root[data-ui='ink'] .sb-foot { gap: 2px; padding: 6px var(--s2) var(--s2); }
+:root[data-ui='ink'] .sb-foot .sb-group { margin-block-start: 2px; }
+:root[data-ui='ink'] .sb-account { border-radius: var(--r-md); }
+
 /* 7. The ⌘K palette and the You sheet: each row's icon in its area colour; the selected palette row
    is tinted with it (Raycast's coloured category icons on neutral chrome). */
 :root[data-ui='ink'] .pal-row[data-area] .nx-icon { color: var(--area-text); }
