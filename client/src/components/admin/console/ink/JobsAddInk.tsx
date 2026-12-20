@@ -14,7 +14,7 @@ import { ExternalLink, Search, X } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/sc/field'
 import { Input } from '@/components/sc/input'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Textarea } from '@/components/sc/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/sc/toggle-group'
 import { useApi } from '@/hooks/useApi'
@@ -320,12 +320,12 @@ export function AddOpeningTab({ onChange }: { onChange: () => void }) {
           <div className="jbk-form-two">
             <Field data-invalid={!!err('type') || undefined}>
               <FieldLabel htmlFor="jbk-type">Job type</FieldLabel>
-              <NativeSelect id="jbk-type" value={f.type} onChange={set('type')}>
-                <NativeSelectOption value="">Not stated on the page</NativeSelectOption>
+              <Dropdown id="jbk-type" value={f.type} onChange={set('type')}>
+                <option value="">Not stated on the page</option>
                 {TYPES.map((t) => (
-                  <NativeSelectOption key={t} value={t}>{t}</NativeSelectOption>
+                  <option key={t} value={t}>{t}</option>
                 ))}
-              </NativeSelect>
+              </Dropdown>
               {err('type') && <FieldError>{err('type')}</FieldError>}
             </Field>
             <Field data-invalid={!!err('workplace') || undefined}>

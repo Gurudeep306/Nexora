@@ -15,7 +15,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/sc/field'
 import { Input } from '@/components/sc/input'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Textarea } from '@/components/sc/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/sc/toggle-group'
 import { useApi } from '@/hooks/useApi'
@@ -153,12 +153,12 @@ function Editor({ id, onDone }: { id: number; onDone: () => void }) {
         <div className="jbk-form-two">
           <Field data-invalid={!!err('type') || undefined}>
             <FieldLabel htmlFor="jbe-type">Job type</FieldLabel>
-            <NativeSelect id="jbe-type" value={form.type} onChange={set('type')}>
-              <NativeSelectOption value="">Not stated</NativeSelectOption>
+            <Dropdown id="jbe-type" value={form.type} onChange={set('type')}>
+              <option value="">Not stated</option>
               {d.types.map((t) => (
-                <NativeSelectOption key={t} value={t}>{t}</NativeSelectOption>
+                <option key={t} value={t}>{t}</option>
               ))}
-            </NativeSelect>
+            </Dropdown>
             {err('type') && <FieldError>{err('type')}</FieldError>}
           </Field>
           <Field data-invalid={!!err('workplace') || undefined}>
