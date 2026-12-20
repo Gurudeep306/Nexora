@@ -32,17 +32,12 @@ import { Icon } from '@/components/icon/Icon'
 import {
   ArrowRight,
   BookOpen,
-  Check,
   ChevronLeft,
   Code2,
-  Coffee,
-  Flame,
   GraduationCap,
   Presentation,
   Sparkles,
-  Target,
   Upload,
-  Zap,
   type LucideIcon,
 } from '@/components/icon/lucide'
 import {
@@ -67,15 +62,14 @@ import {
 } from './welcomeData'
 import './welcome.css'
 
-/** Each reason's icon and area colour (styles/ink-premium.css hues): GATE amber, placements jade, CS blue, teaching ruby. */
-const CHOICE_LOOK: Record<Focus, { icon: LucideIcon; area: string }> = {
-  'gate-cse': { icon: GraduationCap, area: 'gate' },
-  'gate-da': { icon: Sparkles, area: 'gate' },
-  dsa: { icon: Code2, area: 'practice' },
-  cs: { icon: BookOpen, area: 'learn' },
-  teach: { icon: Presentation, area: 'live' },
+/** Each reason's icon, in the quiet container (neutral tile, grey glyph): colour is kept for the chosen answer. */
+const CHOICE_LOOK: Record<Focus, { icon: LucideIcon }> = {
+  'gate-cse': { icon: GraduationCap },
+  'gate-da': { icon: Sparkles },
+  dsa: { icon: Code2 },
+  cs: { icon: BookOpen },
+  teach: { icon: Presentation },
 }
-const PACE_ICON: Record<string, LucideIcon> = { '1': Coffee, '3': Target, '5': Flame, '8': Zap }
 
 /** The Studio pictures the picker offers (the only group not retired). */
 const STUDIO = AVATAR_SET.filter((a) => a.group === 'studio').map((a) => a.id as AvatarId)
@@ -327,23 +321,31 @@ function Heading({ title, lead }: { title: ReactNode; lead?: ReactNode }) {
   )
 }
 
-/** One choice card: an icon tile, the title and a line, and a check when chosen. A Base UI radio. */
-function ChoiceCard({ value, icon, title, hint, area, index }: { value: string; icon: LucideIcon; title: string; hint: string; area?: string; index: number }) {
+/**
+ * One choice: an icon in a quiet tile, the title and a line, and a radio at the end. After
+ * coss ui's (formerly Origin UI, MIT) radio cards comp-160 and comp-166: a neutral surface whose
+ * chosen state is an ink ring and a filled radio, never a colour per answer. `row` items join into
+ * one stacked list (comp-166); `tile` items stand alone in a grid (comp-163). A Base UI radio.
+ */
+function ChoiceCard({ value, icon, figure, title, hint, kind = 'row' }: { value: string; icon?: LucideIcon; figure?: string; title: string; hint: string; kind?: 'row' | 'tile' }) {
   return (
-    <RadioPrimitive.Root value={value} className="wlk-card" data-area={area}>
-      <span className="wlk-card-icon" aria-hidden="true">
-        <Icon icon={icon} size={20} />
-      </span>
+    <RadioPrimitive.Root value={value} className="wlk-card" data-kind={kind}>
+      {figure ? (
+        <span className="wlk-card-figure" aria-hidden="true">
+          {figure}
+        </span>
+      ) : icon ? (
+        <span className="wlk-card-icon" aria-hidden="true">
+          <Icon icon={icon} size={20} />
+        </span>
+      ) : null}
       <span className="wlk-card-text">
         <span className="wlk-card-title">{title}</span>
         <span className="wlk-card-hint">{hint}</span>
       </span>
-      <span className="wlk-card-key" aria-hidden="true">
-        {index + 1}
+      <span className="wlk-radio" aria-hidden="true">
+        <RadioPrimitive.Indicator className="wlk-radio-dot" />
       </span>
-      <RadioPrimitive.Indicator className="wlk-card-check" keepMounted>
-        <Icon icon={Check} size={16} />
-      </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
   )
 }
@@ -390,9 +392,9 @@ function StepGoal(p: { focus: Focus | null; setFocus: (f: Focus) => void; year: 
       }}
     >
       <Heading title="What brings you here" lead="We'll shape your home and your first lesson around it." />
-      <RadioGroupPrimitive ref={group} className="wlk-cards" aria-label="What brings you here" value={p.focus ?? ''} onValueChange={(v) => isFocus(v) && p.setFocus(v)}>
-        {FOCUS_CHOICES.map((c, i) => (
-          <ChoiceCard key={c.id} index={i} value={c.id} icon={CHOICE_LOOK[c.id].icon} area={CHOICE_LOOK[c.id].area} title={c.title} hint={c.hint} />
+      <RadioGroupPrimitive ref={group} className="wlk-list" aria-label="What brings you here" value={p.focus ?? ''} onValueChange={(v) => isFocus(v) && p.setFocus(v)}>
+        {FOCUS_CHOICES.map((c) => (
+          <ChoiceCard key={c.id} value={c.id} icon={CHOICE_LOOK[c.id].icon} title={c.title} hint={c.hint} />
         ))}
       </RadioGroupPrimitive>
       {gate && (
@@ -419,7 +421,7 @@ function StepGoal(p: { focus: Focus | null; setFocus: (f: Focus) => void; year: 
 
 function StepPace(p: { focus: Focus | null; pace: string; setPace: (v: string) => void; busy: boolean; error: string | null; onSubmit: () => void }) {
   const group = useRef<HTMLDivElement>(null)
-  const lead = p.focus?.startsWith('gate-') ? 'A small daily habit beats a weekend rush before GATE. Home keeps count.' : 'A small daily habit beats a weekend rush. Home keeps count.'
+  const lead = p.focus?.startsWith('gate-') ? 'A small daily habit beats a rush before GATE. Home keeps count.' : 'A small daily habit beats a weekend rush. Home keeps count.'
   return (
     <StepForm
       onSubmit={p.onSubmit}
@@ -431,9 +433,9 @@ function StepPace(p: { focus: Focus | null; pace: string; setPace: (v: string) =
       }}
     >
       <Heading title="Pick a daily goal" lead={lead} />
-      <RadioGroupPrimitive ref={group} className="wlk-cards" data-cols="2" aria-label="Daily goal" value={p.pace} onValueChange={(v) => p.setPace(String(v))}>
-        {PACE_CHOICES.map((c, i) => (
-          <ChoiceCard key={c.value} index={i} value={c.value} icon={PACE_ICON[c.value] ?? Target} area="progress" title={c.title} hint={c.hint} />
+      <RadioGroupPrimitive ref={group} className="wlk-tiles" aria-label="Daily goal" value={p.pace} onValueChange={(v) => p.setPace(String(v))}>
+        {PACE_CHOICES.map((c) => (
+          <ChoiceCard key={c.value} kind="tile" value={c.value} figure={c.value} title={c.title} hint={c.value === '1' ? 'problem a day' : 'problems a day'} />
         ))}
       </RadioGroupPrimitive>
       {p.error && <FormError>{p.error}</FormError>}

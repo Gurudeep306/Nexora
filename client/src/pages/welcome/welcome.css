@@ -28,7 +28,7 @@
 :root[data-ui='ink'] .wlk-progress { display: grid; gap: 8px; }
 :root[data-ui='ink'] .wlk-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 :root[data-ui='ink'] .wlk-bar { position: relative; block-size: 4px; border-radius: var(--r-full); background-color: var(--lp-hair); overflow: hidden; }
-:root[data-ui='ink'] .wlk-bar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background-color: var(--lp-green); transform: scaleX(0); transform-origin: left; }
+:root[data-ui='ink'] .wlk-bar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background-color: var(--text); transform: scaleX(0); transform-origin: left; }
 :root[data-ui='ink'] .wlk-bar[data-state='done']::after { transform: none; }
 :root[data-ui='ink'] .wlk-bar[data-state='now']::after { transform: none; animation: wlk-fill 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes wlk-fill { from { transform: scaleX(0); } }
@@ -46,43 +46,66 @@
 :root[data-ui='ink'] .wlk-heading { margin-block-end: 2px; }
 :root[data-ui='ink'] .wlk-heading .ai-title { outline: none; font-size: 30px; line-height: 36px; }
 
-/* Choice cards: a quiet surface; the chosen one takes its area's tint, a ring and a check. */
-:root[data-ui='ink'] .wlk-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-/* Reasons are one list (five rows, no orphan); the four paces sit two by two. */
-@media (min-width: 560px) { :root[data-ui='ink'] .wlk-cards[data-cols='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Choices, after coss ui's radio cards (formerly Origin UI, MIT; comp-160, 163 and 166): a neutral
+   surface with a hairline, an icon in the quiet container, a radio at the end. The chosen one is raised
+   onto the card colour with an ink ring and a filled radio; no colour per answer (owner, 2026-12-20:
+   premium means calm). Reasons join into one stacked list; the paces are four tiles. */
+:root[data-ui='ink'] .wlk-list { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 16px; /* ink-allow radius: the sign-in frame's fields, owner's Brilliant look 2026-12-18 */ background-color: var(--lp-bg); box-shadow: inset 0 0 0 1px var(--lp-hair); }
+:root[data-ui='ink'] .wlk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 560px) { :root[data-ui='ink'] .wlk-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
 :root[data-ui='ink'] .wlk-card {
-  position: relative; display: flex; align-items: center; gap: 12px; inline-size: 100%; min-block-size: 56px;
-  padding: 8px 44px 8px 8px; border: 0; border-radius: 14px; /* ink-allow radius: the sign-in frame's fields, owner's Brilliant look 2026-12-18 */
-  background-color: var(--lp-bg); box-shadow: inset 0 0 0 1px var(--lp-hair); color: var(--text); font: inherit; text-align: start; cursor: pointer;
-  transition: box-shadow 160ms var(--ease-hover), background-color 160ms var(--ease-hover), transform 120ms ease;
+  position: relative; display: flex; align-items: center; gap: 14px; inline-size: 100%; min-block-size: 64px;
+  padding: 12px 16px 12px 12px; border: 0; border-radius: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer;
+  transition: background-color 160ms var(--ease-hover), box-shadow 160ms var(--ease-hover);
 }
-:root[data-ui='ink'] .wlk-card:hover { box-shadow: inset 0 0 0 1px var(--edge), 0 6px 16px -10px rgb(0 0 0 / 0.25); }
-:root[data-ui='ink'] .wlk-card:active { transform: scale(0.99); }
-:root[data-ui='ink'] .wlk-card:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
-:root[data-ui='ink'] .wlk-card[data-checked] { background-color: color-mix(in oklab, var(--area-tint, var(--lp-bg)) 70%, var(--lp-card)); box-shadow: inset 0 0 0 1.5px var(--area-solid, var(--text)); }
+/* Rows: hairlines between them; the first and last take the list's corners. */
+:root[data-ui='ink'] .wlk-card[data-kind='row'] + .wlk-card[data-kind='row']::before { content: ''; position: absolute; inset-inline: 66px 16px; inset-block-start: 0; block-size: var(--hair-w); background-color: var(--lp-hair); }
+:root[data-ui='ink'] .wlk-card[data-kind='row']:first-child { border-start-start-radius: 16px; border-start-end-radius: 16px; }
+:root[data-ui='ink'] .wlk-card[data-kind='row']:last-child { border-end-start-radius: 16px; border-end-end-radius: 16px; }
+:root[data-ui='ink'] .wlk-card[data-kind='row']:hover { background-color: color-mix(in oklab, var(--lp-card) 55%, transparent); }
+:root[data-ui='ink'] .wlk-card[data-kind='row'][data-checked] {
+  z-index: 1; border-radius: 14px; background-color: var(--lp-card);
+  box-shadow: inset 0 0 0 1.5px var(--text), 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 20px -12px rgb(0 0 0 / 0.3);
+}
+/* A chosen row hides the hairlines on either side of it. */
+:root[data-ui='ink'] .wlk-card[data-checked]::before,
+:root[data-ui='ink'] .wlk-card[data-checked] + .wlk-card::before { opacity: 0; }
+
+/* Tiles: icon on top, centred; the radio sits in the corner. */
+:root[data-ui='ink'] .wlk-card[data-kind='tile'] {
+  flex-direction: column; justify-content: center; gap: 8px; min-block-size: 136px; padding: 18px 12px 16px; text-align: center;
+  border-radius: 16px; /* ink-allow radius: the sign-in frame's fields */ background-color: var(--lp-bg); box-shadow: inset 0 0 0 1px var(--lp-hair);
+}
+:root[data-ui='ink'] .wlk-card[data-kind='tile']:hover { box-shadow: inset 0 0 0 1px var(--edge); }
+:root[data-ui='ink'] .wlk-card[data-kind='tile'][data-checked] { background-color: var(--lp-card); box-shadow: inset 0 0 0 1.5px var(--text), 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 20px -12px rgb(0 0 0 / 0.3); }
+:root[data-ui='ink'] .wlk-card[data-kind='tile'] .wlk-radio { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; }
+:root[data-ui='ink'] .wlk-card[data-kind='tile'] .wlk-card-text { justify-items: center; }
+
+:root[data-ui='ink'] .wlk-card:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; z-index: 2; }
+:root[data-ui='ink'] .wlk-card:active { transform: scale(0.995); }
+
 :root[data-ui='ink'] .wlk-card-icon {
-  display: inline-grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px; border-radius: 10px;
-  background-color: var(--lp-card); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--lp-hair);
-  transition: background-color 160ms var(--ease-hover), color 160ms var(--ease-hover);
+  display: inline-grid; place-items: center; flex: none; inline-size: 38px; block-size: 38px; border-radius: 10px;
+  background-color: var(--lp-card); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--lp-hair), 0 1px 1px rgb(0 0 0 / 0.04);
+  transition: color 160ms var(--ease-hover), background-color 160ms var(--ease-hover);
 }
-:root[data-ui='ink'] .wlk-card[data-checked] .wlk-card-icon { background-color: var(--area-solid, var(--text)); color: #fff; box-shadow: none; }
-:root[data-ui='ink'] .wlk-card-text { display: grid; gap: 2px; min-inline-size: 0; }
-:root[data-ui='ink'] .wlk-card-title { font-weight: 600; font-size: var(--t-ui); line-height: var(--lh-ui); }
-:root[data-ui='ink'] .wlk-card[data-checked] .wlk-card-title { color: var(--area-text, var(--text)); }
+:root[data-ui='ink'] .wlk-card[data-checked] .wlk-card-icon { background-color: var(--text); color: var(--lp-card); box-shadow: none; }
+:root[data-ui='ink'] .wlk-card[data-kind='tile'] .wlk-card-hint { font-size: var(--t-cap); line-height: var(--lh-cap); white-space: nowrap; }
+:root[data-ui='ink'] .wlk-card-figure { font: 500 40px / 1 var(--font-read); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--text-2); transition: color 160ms var(--ease-hover); }
+:root[data-ui='ink'] .wlk-card[data-checked] .wlk-card-figure { color: var(--text); }
+:root[data-ui='ink'] .wlk-card-text { display: grid; gap: 1px; flex: 1; min-inline-size: 0; }
+:root[data-ui='ink'] .wlk-card-title { font-weight: 600; font-size: var(--t-ui); line-height: var(--lh-ui); letter-spacing: -0.005em; }
 :root[data-ui='ink'] .wlk-card-hint { font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--text-2); }
-/* The number key that picks the card, shown only with a mouse (keyboards are what use it). */
-:root[data-ui='ink'] .wlk-card-key {
-  position: absolute; inset-block-start: calc(50% - 9px); inset-inline-end: 12px; display: none; min-inline-size: 18px; padding: 0 4px;
-  border-radius: 5px; box-shadow: inset 0 0 0 1px var(--lp-hair); color: var(--text-3); font: 500 11px / 18px var(--font-ui); text-align: center;
+
+/* The radio: a ring that fills with ink when chosen (the dot is the card colour). */
+:root[data-ui='ink'] .wlk-radio {
+  display: inline-grid; place-items: center; flex: none; inline-size: 20px; block-size: 20px; border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1.5px var(--edge); transition: box-shadow 160ms var(--ease-hover), background-color 160ms var(--ease-hover);
 }
-@media (pointer: fine) { :root[data-ui='ink'] .wlk-card-key { display: block; } }
-:root[data-ui='ink'] .wlk-card[data-checked] .wlk-card-key { display: none; }
-:root[data-ui='ink'] .wlk-card-check {
-  position: absolute; inset-block-start: calc(50% - 11px); inset-inline-end: 12px; display: inline-grid; place-items: center;
-  inline-size: 22px; block-size: 22px; border-radius: var(--r-full); background-color: var(--area-solid, var(--text)); color: #fff;
-  opacity: 0; transform: scale(0.6); transition: opacity 160ms var(--ease-enter), transform 200ms cubic-bezier(0.3, 1.4, 0.6, 1);
-}
-:root[data-ui='ink'] .wlk-card-check[data-checked] { opacity: 1; transform: none; }
+:root[data-ui='ink'] .wlk-card[data-checked] .wlk-radio { background-color: var(--text); box-shadow: none; }
+:root[data-ui='ink'] .wlk-radio-dot { inline-size: 8px; block-size: 8px; border-radius: var(--r-full); background-color: var(--lp-card); animation: wlk-dot 200ms cubic-bezier(0.3, 1.3, 0.6, 1) both; }
+@keyframes wlk-dot { from { transform: scale(0); } }
 
 /* The GATE year as pills. */
 :root[data-ui='ink'] .wlk-year { display: grid; gap: 8px; animation: ai-fade 240ms var(--ease-enter) both; }
@@ -134,14 +157,14 @@
 :root[data-ui='ink'] .wlk-sum-me img { inline-size: 24px; block-size: 24px; border-radius: var(--r-full); }
 :root[data-ui='ink'] .wlk-start {
   display: flex; align-items: center; gap: 12px; inline-size: 100%; padding: 14px 16px; border: 0; border-radius: 14px; /* ink-allow radius: the sign-in frame's fields */
-  background-color: color-mix(in oklab, var(--hue-blue-3) 70%, var(--lp-card)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hue-blue-9) 30%, transparent);
+  background-color: var(--lp-bg); box-shadow: inset 0 0 0 1px var(--lp-hair);
   color: var(--text);
 }
 :root[data-ui='ink'] .wlk-start-text { display: grid; gap: 2px; flex: 1; min-inline-size: 0; }
-:root[data-ui='ink'] .wlk-start-crumb { font-size: var(--t-cap); color: var(--hue-blue-11); font-weight: 600; }
+:root[data-ui='ink'] .wlk-start-crumb { font-size: var(--t-cap); color: var(--text-2); font-weight: 600; }
 :root[data-ui='ink'] .wlk-start-title { font: 500 20px / 26px var(--font-read); }
 :root[data-ui='ink'] .wlk-start-size { font-size: var(--t-sm); color: var(--text-2); }
-:root[data-ui='ink'] .wlk-start-go { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; flex: none; border-radius: 10px; background-color: var(--lp-card); color: var(--hue-blue-11); }
+:root[data-ui='ink'] .wlk-start-go { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; flex: none; border-radius: 10px; background-color: var(--lp-card); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--lp-hair); }
 :root[data-ui='ink'] .wlk-start-sk { block-size: 84px; cursor: default; background-color: var(--lp-bg); box-shadow: inset 0 0 0 1px var(--lp-hair); animation: wlk-pulse 1.4s ease-in-out infinite; }
 @keyframes wlk-pulse { 50% { opacity: 0.6; } }
 
@@ -153,7 +176,8 @@
 @media (max-height: 860px), (max-width: 559px) {
   :root[data-ui='ink'] .wlk-card-hint { font-size: var(--t-cap); line-height: var(--lh-cap); }
   :root[data-ui='ink'] .wlk, :root[data-ui='ink'] .wlk-form { gap: 12px; }
-  :root[data-ui='ink'] .wlk-card { min-block-size: 58px; padding-block: 9px; }
+  :root[data-ui='ink'] .wlk-card[data-kind='row'] { min-block-size: 56px; padding-block: 9px; }
+  :root[data-ui='ink'] .wlk-card[data-kind='tile'] { min-block-size: 112px; padding-block: 14px 12px; }
   :root[data-ui='ink'] .wlk-card-icon { inline-size: 34px; block-size: 34px; }
   :root[data-ui='ink'] .wlk-heading .ai-title { font-size: 26px; line-height: 32px; }
   :root[data-ui='ink'] .wlk-done { inline-size: 44px; block-size: 44px; }
@@ -170,8 +194,10 @@
   :root[data-ui='ink'] .wlk-start-sk { animation: none; }
   :root[data-ui='ink'] .wlk-done path { animation: none; stroke-dashoffset: 0; }
   :root[data-ui='ink'] .wlk-card,
-  :root[data-ui='ink'] .wlk-card-check,
-  :root[data-ui='ink'] .wlk-pic,
+  :root[data-ui='ink'] .wlk-card-icon,
+  :root[data-ui='ink'] .wlk-radio,
+  :root[data-ui='ink'] .wlk-pic { transition: none; }
+  :root[data-ui='ink'] .wlk-radio-dot { animation: none; }
   :root[data-ui='ink'] .wlk-card:active,
   :root[data-ui='ink'] .wlk-pic:hover { transform: none; }
 }

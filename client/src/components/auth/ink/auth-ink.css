@@ -82,10 +82,13 @@
 }
 :root[data-ui='ink'] .ai-body::-webkit-scrollbar { display: none; }
 :root[data-ui='ink'] .ai-col {
+  --col-pt: clamp(22px, 4.6vh, 44px);
+  --col-px: clamp(24px, 3vw, 44px);
+  --col-pb: clamp(20px, 3.8vh, 36px);
   position: relative;
   z-index: 1;
   min-inline-size: 0;
-  padding: clamp(22px, 4.6vh, 44px) clamp(24px, 3vw, 44px) clamp(20px, 3.8vh, 36px);
+  padding: var(--col-pt) var(--col-px) var(--col-pb);
   border-radius: 28px; /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
   background-color: var(--lp-card);
   box-shadow: var(--lp-shadow);
@@ -227,7 +230,8 @@
 :root[data-ui='ink'] .ai-line:hover { box-shadow: inset 0 0 0 1px var(--edge); }
 :root[data-ui='ink'] .ai-line:focus-within {
   background-color: var(--lp-card);
-  box-shadow: inset 0 0 0 1.5px var(--text), 0 0 0 4px color-mix(in oklab, var(--link) 22%, transparent);
+  /* An ink ring and a soft neutral halo (Vercel's and Linear's fields): calmer than a blue glow, still 3:1. */
+  box-shadow: inset 0 0 0 1.5px var(--text), 0 0 0 4px color-mix(in oklab, var(--text) 10%, transparent);
 }
 :root[data-ui='ink'] .ai-line[data-invalid] { box-shadow: inset 0 0 0 1.5px var(--err), 0 0 0 4px color-mix(in oklab, var(--err) 16%, transparent); }
 :root[data-ui='ink'] .ai-input {
@@ -368,7 +372,7 @@
 @media (max-width: 639px) {
   :root[data-ui='ink'] .ai-top { padding: 10px var(--s4); }
   :root[data-ui='ink'] .ai-body { padding: 4px var(--s3); }
-  :root[data-ui='ink'] .ai-col { padding: clamp(18px, 3.6vh, 32px) 18px clamp(16px, 3vh, 24px); border-radius: 24px; } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
+  :root[data-ui='ink'] .ai-col { --col-pt: clamp(18px, 3.6vh, 32px); --col-px: 18px; --col-pb: clamp(16px, 3vh, 24px); border-radius: 24px; } /* ink-allow radius: owner's Brilliant look for landing and sign-in, 2026-12-18 */
   :root[data-ui='ink'] .ai-foot { padding: 6px var(--s4) 10px; }
   :root[data-ui='ink'] .ai-title { font-size: 30px; line-height: 36px; }
   :root[data-ui='ink'] .ai-input { font-size: 17px; }
@@ -435,3 +439,25 @@
 :root[data-ui='ink'] .ai-meter[data-score='4'] [data-on] { background-color: var(--lp-green); }
 :root[data-ui='ink'] .ai-meter-tip { color: var(--text-3); }
 @media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .ai-meter-bars span { transition: none; } }
+
+/* The card's foot (Stripe's sign-in): the way to the other form in a quiet band across the bottom edge. */
+:root[data-ui='ink'] .ai-cardfoot {
+  margin: clamp(16px, 3vh, 28px) calc(-1 * var(--col-px)) calc(-1 * var(--col-pb));
+  padding: clamp(12px, 2vh, 16px) var(--col-px);
+  border-block-start: var(--hair-w) solid var(--lp-hair);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background-color: color-mix(in oklab, var(--lp-bg) 70%, var(--lp-card));
+  text-align: center;
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-2);
+}
+:root[data-ui='ink'] .ai-col:has(.ai-cardfoot) { overflow: hidden; }
+:root[data-ui='ink'] .ai-link-strong { font-weight: 600; }
+/* Light: a hairline keeps the white card crisp on the warm paper. */
+:root[data-ui='ink']:not([data-mode='dark']) .ai-col { box-shadow: inset 0 0 0 1px rgb(22 23 26 / 0.06), var(--lp-shadow); }
+/* "Available": inside the username field, so a free name costs no line. */
+:root[data-ui='ink'] .ai-free { display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 10px; font-size: var(--t-cap); font-weight: 500; color: var(--ok); animation: ai-fade 200ms var(--ease-enter) both; }
+/* Sign-up is the tallest form: below 940px tall its lead steps aside so the card's foot stays in view. */
+@media (max-height: 940px) { :root[data-ui='ink'] .ai-page:has(#new-email) .ai-lead { display: none; } :root[data-ui='ink'] .ai-page:has(#new-email) .ai-stack { margin-block-start: clamp(12px, 2.4vh, 20px); } }

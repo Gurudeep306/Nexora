@@ -93,6 +93,11 @@ function StrengthMeter({ password }: { password: string }) {
   )
 }
 
+/** The card's foot: the way to the other form, in a quiet band across the card's bottom edge (Stripe's sign-in). */
+function CardFoot({ children }: { children: ReactNode }) {
+  return <p className="ai-cardfoot">{children}</p>
+}
+
 function EyeButton({ shown, onToggle }: { shown: boolean; onToggle: () => void }) {
   const label = shown ? 'Hide password' : 'Show password'
   return (
@@ -443,10 +448,7 @@ export default function AuthInk() {
     const closed = !oauthStep && signupsClosed
     const nameHint =
       availability === 'free' ? (
-        <Hint tone="ok">
-          <Icon icon={Check} size={16} />
-          {name} is free
-        </Hint>
+        <span className="sr-only">{name} is free</span>
       ) : availability === 'taken' ? (
         <Hint tone="err">
           {name} is taken.
@@ -494,6 +496,12 @@ export default function AuthInk() {
             <form className={`ai-form${!oauthStep && showProviders ? '' : ' ai-stack'}`} onSubmit={submitSignup} noValidate>
               <Field id="new-username" label="Username" lineRef={firstLine} invalid={availability === 'taken' || error?.field === 'account'} hint={<div aria-live="polite">{fieldError('account') ?? nameHint}</div>}>
                 <input ref={accountRef} id="new-username" name="username" className="ai-input" value={account} onChange={(e) => setAccount(e.target.value.replace(/\s/g, ''))} autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={20} aria-invalid={availability === 'taken' || availability === 'invalid' || undefined} />
+                {availability === 'free' && (
+                  <span className="ai-free" title={`${name} is free`} aria-hidden="true">
+                    <Icon icon={Check} size={16} />
+                    Available
+                  </span>
+                )}
               </Field>
               {!oauthStep && (
                 <>
@@ -521,20 +529,20 @@ export default function AuthInk() {
               </PrimaryButton>
               {offlineLine}
             </form>
-            <div className="ai-links">
-              {oauthStep ? (
+            {oauthStep ? (
+              <div className="ai-links">
                 <button type="button" className="ai-link" onClick={() => void api.post('/api/auth/logout').then(() => window.location.reload())}>
                   Use a different account
                 </button>
-              ) : (
-                <span>
-                  Already have an account?{' '}
-                  <button type="button" className="ai-link" onClick={() => go('account')}>
-                    Sign in
-                  </button>
-                </span>
-              )}
-            </div>
+              </div>
+            ) : (
+              <CardFoot>
+                Already have an account?{' '}
+                <button type="button" className="ai-link ai-link-strong" onClick={() => go('account')}>
+                  Sign in
+                </button>
+              </CardFoot>
+            )}
           </>
         )}
       </div>
@@ -697,12 +705,15 @@ export default function AuthInk() {
               Use another account
             </button>
           )}
-          {!signupsClosed && (
-            <button type="button" className="ai-link" onClick={() => go('signup')}>
+        </div>
+        {!signupsClosed && (
+          <CardFoot>
+            New to NexoraGuru?{' '}
+            <button type="button" className="ai-link ai-link-strong" onClick={() => go('signup')}>
               Create an account
             </button>
-          )}
-        </div>
+          </CardFoot>
+        )}
       </div>
     )
   }
