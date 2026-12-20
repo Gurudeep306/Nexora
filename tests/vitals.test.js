@@ -87,14 +87,16 @@ test('the summary gives p75 per route and device, the site overall and the slowe
 });
 
 test('the daily cap stops a flood', async () => {
-  const day = Date.UTC(2026, 11, 20, 9);
+  // A fixed day long past: the file's other tests report "today", and a full cap on
+  // the real date would drop their rows (this test once used 2026-12-20 and failed on it).
+  const day = Date.UTC(2020, 0, 15, 9);
   const orig = vitals.DAILY_CAP;
   assert.ok(orig >= 10000);
   // Fill to just under the cap with one statement, then see only the room left is used.
   const { run } = require('../src/db');
   await run(
     `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ?)
-     INSERT INTO vitals(day, at, route, metric, value, device) SELECT '2026-12-20', ?, '/x', 'LCP', 1, 'mobile' FROM n`,
+     INSERT INTO vitals(day, at, route, metric, value, device) SELECT '2020-01-15', ?, '/x', 'LCP', 1, 'mobile' FROM n`,
     [orig - 2, day],
   );
   const rows = Array.from({ length: 5 }, () => ({ route: '/x', device: 'mobile', metric: 'LCP', value: 1, target: null }));
