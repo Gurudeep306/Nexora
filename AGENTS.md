@@ -305,8 +305,13 @@ from a range, since test files run in parallel and a clash fails the run.
   four named steps on a progress bar: Goal (`focus`, `gate_year`, and the GATE
   paper store), Pace (`daily_goal`, the setting Home counts and Settings →
   Learning offers), Profile (name, a Studio picture or a photo) and Plan (the
-  answers read back with Change, and the first lesson). Choice cards are Base UI
-  radios; the number keys pick one. Sign-up adds a "Did you mean …?" email
+  answers read back with Change, and the first lesson). Owner, 2026-12-21: the
+  coloured cards did not read premium, so choices are calm and neutral (coss
+  ui's radio cards, MIT): reasons in one stacked list with a radio at the end,
+  the daily goal as number tiles, the chosen one raised with an ink ring; no
+  colour per answer. They are Base UI radios; the number keys pick one.
+  Sign-in and sign-up put the way to the other form in a band across the
+  card's foot (Stripe's sign-in). Sign-up adds a "Did you mean …?" email
   check and a strength meter (`pages/auth/signupChecks.ts`, tested by
   `tests/signup-checks.test.js`); the meter never says a password is safe,
   because only the server checks leaked ones.
