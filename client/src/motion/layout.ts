@@ -250,6 +250,8 @@ export interface Metrics {
   heads?: Record<string, number>
   /** Trees with a caption under some node somewhere in the run (their levels keep that spacing). */
   notes?: Record<string, boolean>
+  /** Titled structures whose cells carry a caption above them in some frame (the title keeps room for it all run). */
+  captioned?: Record<string, boolean>
   /** Grids: the widest gap between cells any frame of the run needs (for its arrows and their labels). */
   gaps?: Record<string, number>
   /** graph: the widest label on an arrow between two nodes of one row, over the whole run (the columns keep room for it). */
@@ -366,6 +368,9 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
   const notes: Record<string, boolean> = {}
   const gaps: Record<string, number> = {}
   for (const f of lesson.frames) for (const s of f.structures) if (s.kind === 'grid') gaps[s.id] = Math.max(gaps[s.id] ?? 0, gridGap(s, f))
+  const captioned: Record<string, boolean> = {}
+  for (const f of lesson.frames)
+    for (const b of Object.values(f.blocks)) if (b.caption && b.of) captioned[b.of] = true
   const edgeLabels: Record<string, number> = {}
   for (const f of lesson.frames)
     for (const s of f.structures) {
@@ -455,7 +460,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         g.rows[r] = Math.max(g.rows[r] ?? 0, z.h)
       }
     }
-  return { data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
+  return { data, cap, tmax, reach, tall, heads, notes, gaps, captioned, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
@@ -498,6 +503,17 @@ export const refWidth = REF_W
 
 const TAG_BAND = 34
 const TITLE_H = 26
+/** Extra room under a title for the captions drawn above a structure's cells. */
+const CAPTION_ROOM = 16
+/**
+ * Room above a structure for its title. Cells that carry a caption over them
+ * (an address) get their own line under the title, or the two are drawn on top
+ * of each other. Variables (scope) already size their boxes around their names.
+ */
+function headOf(s: { id: string; kind: string; title?: string }, m: { captioned?: Record<string, boolean> }) {
+  if (!s.title) return 0
+  return TITLE_H + (s.kind !== 'scope' && m.captioned?.[s.id] ? CAPTION_ROOM : 0)
+}
 
 interface Built {
   blocks: Placed[]
@@ -1396,7 +1412,7 @@ export function planSlots(frames: Frame[], m: Metrics, width: number): Slots {
       const built = BUILDERS[s.kind](s, f, m, width)
       if (!built.blocks.length && !built.trays.length && !built.marks?.length && !built.lines?.length) continue
       here.add(s.id)
-      const head = s.title ? TITLE_H : 0
+      const head = headOf(s, m)
       const had = size.get(s.id)
       size.set(s.id, { w: Math.max(had?.w ?? 0, built.w), h: Math.max(had?.h ?? 0, built.h + head) })
       let at = order.indexOf(s.id)
@@ -1496,7 +1512,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
   for (const s of f.structures) {
     const built = BUILDERS[s.kind](s, f, m, width)
     if (!built.blocks.length && !built.trays.length && !built.marks?.length && !built.lines?.length) continue
-    const head = s.title ? TITLE_H : 0
+    const head = headOf(s, m)
     const slot = slots?.get(s.id)
     if (slot) {
       // Fixed for the run: the slot's corner, and its row's height for centring.
