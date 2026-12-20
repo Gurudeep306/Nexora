@@ -221,6 +221,16 @@ from a range, since test files run in parallel and a clash fails the run.
   `client/src/styles/nexora-ui.css`) because the older code already uses
   `accent` and `secondary` with other meanings. What to fix next per page:
   `docs/ui/audit-2026-12.md`.
+- **Every dropdown uses the dropdown pack** (`components/sc/dropdown.tsx`,
+  rules in `dropdown-rules.ts`, styles `styles/ink-dropdown.css`, gallery
+  `/kit?section=dropdowns`; owner's ask, 2026-12-20): `Dropdown` to choose a
+  value (takes `<option>` children or `options` with icon, description, hint
+  and group; `onChange` gives `e.target.value`; a search field above 12
+  options), `ActionMenu`/`MoreMenu` for actions from data, `PickMenu` for a
+  toolbar picker. The old `components/ui` `Select` and `Menu*` names are thin
+  wrappers over it. Never write a plain `<select>` or a hand-built menu;
+  `tests/dropdown-pack.test.js` lists the few places a native list stays
+  (full-screen players and the live call's stage).
 - Grids that hold one column on phones need `grid-template-columns:
   minmax(0, 1fr)`; an auto column grows to its widest child and makes the
   page scroll sideways.

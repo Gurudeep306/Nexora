@@ -10,7 +10,7 @@ import { ErrorRow } from '@/components/page/ErrorRow'
 import { PageSkeleton } from '@/components/page/Skeletons'
 import { Empty } from '@/components/page/Empty'
 import { Segmented } from '@/components/sc/segmented'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import './learn-ink.css'
 
 type Status = 'all' | 'todo' | 'done'
@@ -87,14 +87,14 @@ export default function PracticePage() {
             { value: 'done', label: 'Done' },
           ]}
         />
-        <NativeSelect size="sm" value={page} onChange={(e) => setPage(e.target.value)} aria-label="Show questions from" className="lbi-page-pick">
-          <NativeSelectOption value="all">All pages</NativeSelectOption>
+        <Dropdown size="sm" value={page} onChange={(e) => setPage(e.target.value)} aria-label="Show questions from" className="lbi-page-pick">
+          <option value="all">All pages</option>
           {topic.pages.map((p) => (
-            <NativeSelectOption key={p.id} value={p.id}>
+            <option key={p.id} value={p.id}>
               {p.title}
-            </NativeSelectOption>
+            </option>
           ))}
-        </NativeSelect>
+        </Dropdown>
         <span className="lbi-num lbi-shown" aria-live="polite">
           {list.length} shown
         </span>

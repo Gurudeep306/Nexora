@@ -13,7 +13,7 @@ import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/sc/dialog'
 import { TextField } from '@/components/sc/text-field'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Delayed } from '@/components/page/Delayed'
 import { api, ApiError } from '@/lib/api'
 import { toastUndo } from '@/lib/undo'
@@ -167,13 +167,13 @@ function NewRoomDialog({ me, open, onOpenChange, onCreated }: { me: string; open
           <TextField label="Problem number" description="Optional. The problem you'll solve together." value={problemId} onValueChange={(v) => setProblemId(v.replace(/\D/g, ''))} inputMode="numeric" />
           <label className="ppl-field">
             <span className="ink-field-label">Up to</span>
-            <NativeSelect value={max} onChange={(e) => setMax(e.target.value)}>
+            <Dropdown value={max} onChange={(e) => setMax(e.target.value)}>
               {[2, 3, 4, 5, 6, 8, 10].map((n) => (
-                <NativeSelectOption key={n} value={n}>
+                <option key={n} value={n}>
                   {n} people
-                </NativeSelectOption>
+                </option>
               ))}
-            </NativeSelect>
+            </Dropdown>
           </label>
         </form>
         <DialogFooter>

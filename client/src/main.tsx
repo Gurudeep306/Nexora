@@ -26,6 +26,7 @@ import './theme/personal.css'
 // Nexora Ink (docs/redesign): tokens, then the bridge that points old names at them. Both apply only under <html data-ui="ink">.
 import './styles/ink.css'
 import './styles/ink-kit.css'
+import './styles/ink-dropdown.css' // the dropdown pack (components/sc/dropdown.tsx)
 import './styles/ink-shell.css'
 import './styles/ink-bridge.css'
 import './styles/ink-premium.css' // the premium layer: colour per area, depth, type, kit parts (docs/redesign/polish)

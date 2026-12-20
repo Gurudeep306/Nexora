@@ -250,6 +250,7 @@ export function GateFilterStudio({
           options={paperOptions}
           icon={<FileText className="size-3.5" />}
           placeholder="All papers"
+          aria-label="Paper"
           searchable
         />
         <GateCustomSelect
@@ -259,9 +260,10 @@ export function GateFilterStudio({
           options={subjectOptions}
           icon={<Layers className="size-3.5" />}
           placeholder="All subjects"
+          aria-label="Subject"
           searchable
         />
-        <GateCustomSelect className="min-w-0 basis-36 sm:w-40" value={f.sort} onChange={(v) => setParam('sort', v === 'year-desc' ? null : v)} options={SORT_OPTIONS} icon={<ArrowUpDown className="size-3.5" />} align="right" />
+        <GateCustomSelect className="min-w-0 basis-36 sm:w-40" value={f.sort} onChange={(v) => setParam('sort', v === 'year-desc' ? null : v)} options={SORT_OPTIONS} icon={<ArrowUpDown className="size-3.5" />} align="right" aria-label="Sort" />
         <button
           type="button"
           onClick={() => setMore((m) => !m)}

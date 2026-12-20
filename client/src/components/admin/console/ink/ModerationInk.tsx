@@ -35,6 +35,7 @@ import { ago } from '../../format'
 import type { AdminMe, Report } from '../../types'
 import { STATUSES, insightLines, modChips, modFiltersFrom, modParams, nextAfter, reasonLabel, reportedBy, type AuthorRecord, type ModFilters } from './moderation'
 import './moderation-ink.css'
+import { Dropdown } from '@/components/sc/dropdown'
 
 interface ReportContext {
   reports: { id: number; reporter: string; reason: string; details: string; status: string; created_at: number }[]
@@ -507,11 +508,11 @@ function ReasonDialog({
           {withDays && (
             <label className="mod-field">
               <span>For</span>
-              <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+              <Dropdown value={days} onChange={(e) => setDays(Number(e.target.value))}>
                 <option value={1}>1 day</option>
                 <option value={7}>7 days</option>
                 <option value={30}>30 days</option>
-              </select>
+              </Dropdown>
             </label>
           )}
           <label className="mod-field">

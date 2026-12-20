@@ -16,7 +16,7 @@ import { Button } from '@/components/sc/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/sc/collapsible'
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/sc/drawer'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Segmented } from '@/components/sc/segmented'
 import { Slider } from '@/components/sc/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/sc/toggle-group'
@@ -75,7 +75,7 @@ function ExamField({ plan, paper, disabled, onChange }: { plan: StudyPlan; paper
       <label htmlFor="pli-exam" className="pli-label">
         Exam
       </label>
-      <NativeSelect
+      <Dropdown
         id="pli-exam"
         value={choice}
         disabled={disabled}
@@ -91,37 +91,37 @@ function ExamField({ plan, paper, disabled, onChange }: { plan: StudyPlan; paper
         }}
       >
         {sittings.map((s) => (
-          <NativeSelectOption key={s.id} value={s.id}>
+          <option key={s.id} value={s.id}>
             {s.id} · {dayLabel(s.date)}, {s.shift}
-          </NativeSelectOption>
+          </option>
         ))}
-        <NativeSelectOption value="other">Another date</NativeSelectOption>
-        <NativeSelectOption value="none">No date yet (a 12-week plan)</NativeSelectOption>
-      </NativeSelect>
+        <option value="other">Another date</option>
+        <option value="none">No date yet (a 12-week plan)</option>
+      </Dropdown>
       {choice === 'other' && plan.examDate && (
         <fieldset className="pli-date" disabled={disabled}>
           <legend className="sr-only">Exam date</legend>
-          <NativeSelect aria-label="Day" value={d} onChange={(e) => setDate(y, m, e.target.value)}>
+          <Dropdown aria-label="Day" value={d} onChange={(e) => setDate(y, m, e.target.value)}>
             {Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0')).map((v) => (
-              <NativeSelectOption key={v} value={v}>
+              <option key={v} value={v}>
                 {Number(v)}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
-          <NativeSelect aria-label="Month" value={m} onChange={(e) => setDate(y, e.target.value, d)}>
+          </Dropdown>
+          <Dropdown aria-label="Month" value={m} onChange={(e) => setDate(y, e.target.value, d)}>
             {MONTHS.map((name, i) => (
-              <NativeSelectOption key={name} value={String(i + 1).padStart(2, '0')}>
+              <option key={name} value={String(i + 1).padStart(2, '0')}>
                 {name}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
-          <NativeSelect aria-label="Year" value={y} onChange={(e) => setDate(e.target.value, m, d)}>
+          </Dropdown>
+          <Dropdown aria-label="Year" value={y} onChange={(e) => setDate(e.target.value, m, d)}>
             {[year, year + 1, year + 2].map((v) => (
-              <NativeSelectOption key={v} value={String(v)}>
+              <option key={v} value={String(v)}>
                 {v}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </fieldset>
       )}
     </div>

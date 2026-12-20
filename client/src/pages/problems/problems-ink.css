@@ -18,7 +18,7 @@
 :root[data-ui='ink'] .ipb-range { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); margin: 0; padding: 0; border: 0; min-width: 0; }
 :root[data-ui='ink'] .ipb-range legend { grid-column: 1 / -1; padding: 0; margin-bottom: var(--s1); font-size: var(--t-sm); font-weight: var(--w-title); color: var(--text); }
 :root[data-ui='ink'] .ipb-field { display: grid; gap: var(--s1); min-width: 0; font-size: var(--t-sm); color: var(--text-2); }
-:root[data-ui='ink'] .ipb-field [data-slot='native-select-wrapper'] { width: 100%; }
+:root[data-ui='ink'] .ipb-field [data-slot='dropdown'] { width: 100%; }
 
 /* ── the table's cells ── */
 :root[data-ui='ink'] .ipb-src { color: var(--text-3); font-size: var(--t-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }

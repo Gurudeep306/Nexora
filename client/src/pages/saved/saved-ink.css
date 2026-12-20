@@ -4,7 +4,7 @@
 :root[data-ui='ink'] .svi-tabs { margin: 0; min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
 :root[data-ui='ink'] .svi-n { margin-inline-start: 6px; color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
 :root[data-ui='ink'] .svi-filters { display: flex; align-items: center; gap: var(--s2); }
-:root[data-ui='ink'] .svi-filters select { inline-size: auto; }
+:root[data-ui='ink'] .svi-filters .dd-root { inline-size: auto; }
 :root[data-ui='ink'] .svi-search {
   inline-size: 200px; block-size: 28px; padding-inline: var(--s3); border: 0; border-radius: var(--r-sm);
   background-color: var(--surface-1); color: var(--text); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui);
