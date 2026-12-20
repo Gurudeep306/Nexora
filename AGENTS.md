@@ -701,6 +701,12 @@ the model farm.
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). Written so far:
   `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+- **Jobs (planned, not built):** a Career area with verified CSE openings
+  (company job feeds, career pages, PSU and government notices) checked
+  hourly, eligibility and an explained match, a resume parser and a
+  tracker. The spec is `docs/jobs/README.md` (research and sources in
+  `docs/jobs/research.md`); its data quality rules (§5.8) are binding:
+  nothing guessed, every fact sourced, only sources whose terms allow it.
 - **AI courses (planned, not built):** the plan, agent rules, notation, the
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows

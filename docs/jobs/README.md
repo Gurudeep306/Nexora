@@ -1,0 +1,1094 @@
+# Jobs: the plan
+
+Status: **planned, not built.** This file is the spec for the Jobs feature in a
+new **Career** area. Read it before any work on Jobs. The research behind each
+choice, with sources, is in [`research.md`](research.md). The owner's decisions
+are in §1; questions still open for the owner are in §17.
+
+Jobs is one place where a CSE student finds every real opening (companies,
+startups, PSUs, government), sees at once whether they are eligible and how
+well their resume fits, closes the gaps with Nexora lessons, applies on the
+official site, and tracks every application until the result.
+
+---
+
+## Contents
+
+1. [Decisions already made](#1-decisions-already-made)
+2. [What makes it the best](#2-what-makes-it-the-best)
+3. [Rules that are never broken](#3-rules-that-are-never-broken)
+4. [Getting openings: sources](#4-getting-openings-sources)
+5. [Getting openings: the pipeline](#5-getting-openings-the-pipeline)
+6. [PSU and government notices](#6-psu-and-government-notices)
+7. [The company list (500+) and logos](#7-the-company-list-500-and-logos)
+8. [Resumes](#8-resumes)
+9. [Eligibility, match and gaps](#9-eligibility-match-and-gaps)
+10. [The tracker](#10-the-tracker)
+11. [Status from email (phase 2)](#11-status-from-email-phase-2)
+12. [Alerts and the Telegram channel](#12-alerts-and-the-telegram-channel)
+13. [Pages and UI](#13-pages-and-ui)
+14. [Data model](#14-data-model)
+15. [Measuring accuracy](#15-measuring-accuracy)
+16. [Build phases](#16-build-phases)
+17. [Open questions for the owner](#17-open-questions-for-the-owner)
+
+---
+
+## 1. Decisions already made
+
+From the owner, 2026-12-20:
+
+| Topic | Decision |
+|---|---|
+| Name and place | "Jobs", in a new **Career** area of the sidebar. Free for everyone. |
+| Scope | **CSE only**: software, data, ML, security, infra, IT and CSE posts in PSUs and government. Every level: internships, fresher, experienced. India, remote and abroad. |
+| Sources | Official sources first (company job feeds, career pages, PSU and government notices) plus job boards that allow it. |
+| Freshness | Checked every hour. Listings publish by themselves; doubtful ones are flagged for staff; closed ones move to an archive. |
+| Feed | A list with a side preview. Openings you are eligible for come first. All filters, plus saved searches that alert you. |
+| Opening page | The facts, the skills needed (linked to Nexora lessons), how many students applied (a count only), discussions, and Apply that opens the official site. |
+| Companies | 500+ companies worldwide, each with a page and its real logo. |
+| Resume | Several versions. Read by our own non-AI parser plus AI. The student checks the result on one screen before it is saved to their editable profile. |
+| Match | A score per opening, the missing skills, and the Nexora lessons that close each gap. |
+| Tracker | Four stages: **Saved, Applied, Selected, Rejected**. A list, with a board toggle. |
+| Phase 2 | Status from email with undo, Telegram alerts, discussions, a resume score with tips. |
+
+---
+
+## 2. What makes it the best
+
+Every job site has the same problems: **dead, ghost or fake listings**, **"am
+I even eligible?"**, **PSU notices buried in PDFs on other sites**, **no idea
+when a company hires**, and **applications lost across ten sites**. Telegram
+job channels are fast but unverified and full of scams.
+
+The owner chose five things that make Jobs better than all of them
+(2026-12-20). Every phase is judged against them:
+
+| # | Problem | What others do | What Nexora does |
+|---|---|---|---|
+| 1 | Ghost, dead and fake listings (studies put ghost jobs at 18–30% of all postings, research §6) | LinkedIn closes a listing after 6 months; Naukri and Telegram channels never check. | **Verified and fresh.** Read straight from the company's own job system or the body's own notice, every hour. When the company takes a role down, it leaves our feed within the hour. Every opening shows where it came from and "Checked 12 min ago on the company's site". Apply links must be on the company's own domain or its job system; anything doubtful is held for a person (§5.7, §5.8). |
+| 2 | "Am I eligible, and do I fit?" | You read a 20-page PDF; a vague "match %". | **Eligibility and an explained match.** Degree, branch, batch year, CGPA or %, backlogs, GATE paper and score, age with category relaxation: Eligible, Not eligible (with the exact rule and the quote it came from) or Check. The match shows which required skills you have, which are missing, and the Nexora lessons that teach each gap (§9). |
+| 3 | PSU and private jobs live apart | Separate sites, separate PDFs. | **One feed.** PSUs, government (NIC, ISRO, CERT-In…) and companies together, with GATE paper, cut-offs and past years beside the PSU ones, linked to GATE prep (§6). |
+| 4 | No sense of timing | Nothing. | **Hiring timelines** from our own archive: "Atlassian opened graduate roles in August in 2025 and 2026". Follow a company and be told the day it opens. Predictions only from ≥ 2 years of our own data, and labelled as such (§13.6). |
+| 5 | Applications scattered | Spreadsheets. | **Tracking with no effort.** Apply on Nexora asks "Did you apply?" on return (one tap), saved openings remind you before the last date, and result mails can move a card with Undo (phase 2, §10, §11). |
+
+Not chosen (2026-12-20), so not planned: a shortlist-odds estimate, live JD
+change alerts as a feature of their own, one-click resume tailoring, a batch
+season dashboard, Nexora-verified skill proof on applications, interview
+counts. (JD changes are still tracked as data, §5.8, because the page must
+show the current text.)
+
+Later and hidden: **company-specific mock online assessments** (§16, J15),
+built behind a flag and not shown until the owner turns it on.
+
+## 3. Rules that are never broken
+
+1. **Use only sources we are allowed to use.** Public job feeds that the job
+   systems publish for exactly this, company career pages that allow crawling,
+   official government notices, and job boards whose API terms allow showing
+   their listings (with their credit line). **Never** LinkedIn, Naukri,
+   Indeed, Glassdoor, foundit, Internshala, Wellfound, Instahyre or Unstop:
+   their terms forbid copying their listings. Never Telegram job channels or
+   "sarkari result" style sites: they are not official. Every source has its
+   terms checked and the date recorded in the source registry before it is
+   switched on (§4.6).
+2. **Apply always opens the official site.** We never take applications or
+   pretend to be the employer.
+3. **Students' personal data never goes to an outside service** (AGENTS.md).
+   Resumes and emails are personal data. Any AI step on them runs on our own
+   model server, or gets text with the name, email, phone, address and links
+   removed first, and only after the student agrees (§8.4, §11).
+4. **Free.** No paid data feeds, no paid parsers. Where the only good option
+   costs money, the spec says so (§11, §17).
+5. **Polite fetching.** Respect `robots.txt`, one request at a time per host,
+   conditional requests (ETag / If-Modified-Since), a named bot with a contact
+   page (`NexoraGuruBot/1.0 (+https://nexoraguru.in/bot)`), back off on 429.
+6. **True numbers only.** Every count on a page comes from the database.
+   "500+ companies" is written only once 500 are live.
+7. **India's data law.** The DPDP Act 2023 and its 2025 Rules: a clear notice
+   before a resume upload or mail connection, consent that can be withdrawn
+   in one tap, deletion on request, and only the data the feature needs.
+
+---
+
+## 4. Getting openings: sources
+
+Sources come in four tiers, best first. A company is read from the best tier
+it has.
+
+### 4.1 Tier 1: job systems' public feeds (most companies)
+
+Most companies post jobs through an applicant tracking system (ATS). The big
+ones publish a public, read-only JSON feed of a company's open jobs, made for
+companies' own careers pages and for job sites. These are exact (the company's
+own data), fresh (the moment a role is taken down it disappears) and cheap.
+
+| ATS | Feed (per company slug) | Notes |
+|---|---|---|
+| Greenhouse | `GET boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true` | Whole board in one answer, `updated_at` per job, offices, departments. No key for reads. |
+| Lever | `GET api.lever.co/v0/postings/{slug}?mode=json` (EU: `api.eu.lever.co`) | Lever's docs say published postings are public and may be read by third parties. Has `workplaceType`, `salaryRange`, `country`. Page with `skip`/`limit`. |
+| Ashby | `GET api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true` | Whole board, `isRemote`, compensation when the company publishes it. |
+| SmartRecruiters | `GET api.smartrecruiters.com/v1/companies/{id}/postings` | Docs mention an API key; check unauthenticated access before relying on it. |
+| Workable | `apply.workable.com/api/v3/accounts/{slug}/jobs` | Listing lacks full description; fetch each job. |
+| Recruitee | `{slug}.recruitee.com/api/offers/` | Full offers. |
+| Personio | `{slug}.jobs.personio.de/xml` | XML feed. |
+| Workday | `{tenant}.wd{n}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` (POST, paged) | The feed the careers page itself calls; not a published API. Slow, rate limited, max ~2,000 per search: fetch gently, and only for companies with no better source. |
+| Others to check per company | Zoho Recruit, Darwinbox, Keka, Freshteam, iCIMS, Oracle Taleo/ORC, SuccessFactors, Eightfold | Many Indian companies use these. Each gets an adapter only once at least 10 of our companies need it. |
+
+Each adapter is one file, `src/jobs/sources/<ats>.js`, with the same shape:
+
+```js
+module.exports = {
+  kind: "greenhouse",
+  // Does this slug have a board? Used by the ATS detector (§7.2).
+  async probe(slug) {},
+  // Every open job for one company: [{ externalId, title, url, applyUrl,
+  //   locations, department, updatedAt, descriptionHtml, salary, raw }]
+  async list(company, { etag, lastModified }) {},
+};
+```
+
+### 4.2 Tier 2: company career pages with structured data
+
+Companies with their own careers site often mark each job with schema.org
+`JobPosting` data (JSON-LD), because Google for Jobs reads it. It has the
+title, `datePosted`, `validThrough`, `hiringOrganization`, `jobLocation`,
+`employmentType`, `baseSalary`, `educationRequirements`, `experienceRequirements`,
+`skills` and `directApply`. Google requires the markup to match the visible
+page and to be removed or expired when the job closes, so it is reliable.
+
+The Tier 2 reader: find job pages from the site's sitemap (or the careers
+page's links), fetch each with a conditional request, read the JSON-LD, and
+fall back to the page text only for fields it lacks. It runs only where
+`robots.txt` allows.
+
+### 4.3 Tier 3: official PSU and government notices
+
+See §6. Notices are HTML lists and PDFs on `*.gov.in`, `*.nic.in` and the
+PSU's own domain.
+
+### 4.4 Tier 4: job boards that allow it
+
+Only to fill gaps (mostly remote and abroad), always with the board's credit
+line and link, never as the main source. Candidates (terms to be checked and
+recorded before switching on; research §3):
+
+| Board | What it adds | Conditions found |
+|---|---|---|
+| Arbeitnow | Europe and remote tech jobs | Free API, no key. |
+| Remote OK | Remote tech jobs | Name and link Remote OK as the source with a followed link; no logo. |
+| Himalayas | Remote jobs | Name and link Himalayas; don't pass on to other job sites. |
+| Jobicy | Remote jobs | Credit Jobicy with a link. |
+| Adzuna | India and 15+ countries | Free tier for publishing their listings with a "Jobs by Adzuna" badge; commercial use needs their agreement. Ask them first. |
+| Remotive | Remote | Reportedly forbids republishing: **not used** unless they agree in writing. |
+
+A board listing that duplicates an official one is merged into it (§5.5) and
+the official link wins.
+
+### 4.5 What we never use
+
+LinkedIn, Naukri, Indeed, Glassdoor, foundit (Monster), Internshala,
+Wellfound, Instahyre, Unstop, Cutshort, Telegram channels, aggregator blogs
+and "sarkari" sites. Reasons: their terms forbid it, they are not the
+official source, or both. (A US court found that hiQ breached LinkedIn's user
+agreement by scraping it, and the case ended with a judgment and a ban; see
+research §2.)
+
+### 4.6 The source registry
+
+Every source is a row an admin can see and switch (Admin → Jobs → Sources),
+like the problem sources in `src/sources/index.js`:
+
+`id, kind, tier, enabled, terms_url, terms_checked_at, terms_note, credit_line,
+min_interval_min, last_run, last_ok, last_count, last_added, last_closed,
+last_error, error_streak`
+
+A source can't be switched on with an empty `terms_checked_at`.
+
+---
+
+## 5. Getting openings: the pipeline
+
+```
+ schedule ─► fetch ─► normalise ─► CSE filter ─► enrich ─► dedupe ─► trust ─► publish
+ (hourly)   (adapter)  (fields)    (keep/drop)   (skills,   (merge)   (score)  (feed,
+                                                  eligibility)                  alerts)
+```
+
+All of it runs on the main server (Azure VM in India), in the background, like
+`sources.autoSyncDue` in `src/server.js`. It can later move to its own worker
+process without changes, because it only talks to the database.
+
+### 5.1 Schedule
+
+- Every company is due once an hour. The scheduler spreads them over the hour
+  (company id hash → minute), so 500 companies is ~9 a minute, not 500 at once.
+- At most one request in flight per host, 4 hosts at a time overall.
+- Conditional requests; a `304 Not Modified` costs nothing downstream.
+- On error: retry with backoff (1, 4, 16 min), then wait for the next hour.
+  After 24 failed hours, Admin → Jobs shows the source in red. **A failed fetch
+  never closes openings** (§5.6).
+- Turso bills every write, so a run writes only openings that are new or whose
+  content hash changed (same trick as `src/sources/index.js`).
+
+### 5.2 Normalise
+
+Each raw posting becomes the same fields (`jobs_openings`, §14):
+
+- **Title**: cleaned (`SDE-1 | Backend | Bangalore` → title "Software Development
+  Engineer I", team "Backend", location "Bengaluru"). Title dictionary in
+  `content/jobs/titles.json`.
+- **Level**: internship, fresher (0–1 years), junior, mid, senior, lead,
+  from the title (Intern, SDE I/II/III, Senior, Staff, Principal), the
+  experience line ("0-2 years", "2025/2026 batch") and the ATS field when it has one.
+- **Type**: full-time, internship, contract, apprenticeship, PPO internship.
+- **Location**: city, state, country, plus remote / hybrid / on-site. City
+  names matched against GeoNames `cities15000` (CC BY 4.0, stored in
+  `content/jobs/places.json`), with Indian aliases (Bangalore/Bengaluru,
+  Gurgaon/Gurugram, Bombay/Mumbai). "Remote (India)" keeps the country limit.
+- **Pay**: min, max, currency, period. Reads "₹12–18 LPA", "12 LPA",
+  "$120k–150k", "Level 10 (₹56,100–₹1,77,500)". Shown only when the source
+  states it. Never guessed.
+- **Dates**: posted (source), first seen (us), last date to apply
+  (`validThrough`, notice last date), last checked.
+- **Description**: the source HTML, cleaned to a safe subset
+  (same sanitiser as posts), plus a plain-text copy for search.
+
+### 5.3 CSE filter
+
+Most companies post sales, HR and operations roles too; only CSE roles are
+kept. Three steps, cheapest first:
+
+1. **Title rules** (`content/jobs/cse-titles.json`): keep (software, SDE,
+   developer, engineer + {backend, frontend, data, ML, platform, security,
+   DevOps, SRE, QA/SDET, mobile, embedded software, firmware}, data
+   scientist, analyst with SQL/Python, IT officer, Scientist B (CS),
+   Executive Trainee (CS/IT)…); drop (sales, account executive, recruiter,
+   HR, finance, legal, marketing, customer support…).
+2. **Department and skill density**: if the title is unclear, keep when the
+   department is engineering/technology or the description names ≥ 3 skills
+   from the CSE skill list (§9.3).
+3. **Doubtful** ones (e.g. "Solutions Consultant", "Product Analyst") go to a
+   small classifier: a free model through Admin → AI models with the
+   posting text only (no personal data, so this is allowed). Its answer and
+   reason are stored; low confidence goes to the staff review queue.
+
+The filter's accuracy is measured on the gold set (§15).
+
+### 5.4 Enrich
+
+- **Skills**: required vs preferred, from the description sections
+  ("Requirements", "Must have", "Nice to have", "Bonus") using the skill
+  dictionary (§9.3). Each skill keeps the sentence it came from, shown on hover.
+- **Eligibility**: degree (B.E./B.Tech, M.Tech, MCA, B.Sc, any graduate),
+  branches (CSE, IT, ECE, "circuit branches"), graduation years ("2026 batch",
+  "graduating in 2027"), minimum CGPA or %, backlog rule, GATE paper and year,
+  age limit and category relaxations, citizenship / work authorisation
+  ("must be authorised to work in the US"). Each rule is stored as data
+  (`jobs_rules`, §14) with the sentence it came from. Rules come from a
+  rule reader (patterns for the common Indian phrasings, tested in
+  `tests/jobs-eligibility.test.js`) and, for what it misses, the free model
+  with the posting text. A rule we are not sure about is marked `unsure`
+  and shown as "Check" instead of guessed.
+- **Experience**: min and max years.
+
+### 5.5 Dedupe
+
+The same role appears on several sources (an ATS feed, the company's site,
+a board), and companies repost the same role.
+
+1. **Exact**: `(source, external_id)` is unique; an update replaces in place.
+2. **Same company, same role**: block by company, then compare normalised
+   title + location + requisition id. Same requisition id = same opening.
+3. **Near-duplicates**: MinHash over 5-word shingles of the description,
+   with LSH to find candidates, then exact Jaccard ≥ 0.85 and the same
+   normalised title → one opening with several sources.
+4. The **canonical** source is the most official one (Tier 1 > 2 > 3 > 4); its
+   apply link is the one shown. Merges are recorded (`jobs_opening_sources`),
+   never deleted, and staff can split a wrong merge.
+
+Several locations of one role stay one opening with a location list (a filter
+for Bengaluru still finds it).
+
+### 5.6 Freshness and closing
+
+States: `open`, `closing` (last date within 3 days), `closed`, `archived`.
+
+- An opening is **closed** when it is missing from **two successful** fetches
+  of its source in a row, or its last date has passed, or its apply link
+  answers 404/410 twice (checked daily for Tier 2 and 4).
+- A failed fetch, a timeout or an empty answer from a board that usually has
+  jobs (a sudden drop of more than 50%) **never** closes anything; it raises
+  an alert instead.
+- Closed openings leave the feed at once and move to the archive after 7
+  days. The archive is kept forever: it powers hiring timelines (§13.6) and
+  "past roles" on company pages.
+- A reopened role (same external id comes back) reopens the same opening.
+- Every opening shows **"Checked N min ago"** and the source ("from the
+  company's Greenhouse board").
+
+### 5.7 Trust: catching fake and doubtful listings
+
+Tier 1 and Tier 3 are the employer's own systems, so fakes are rare there.
+Tier 2 and Tier 4 are checked harder. Each opening gets a trust score from
+signals; at or above 80 it publishes, 50–79 publishes with staff flag, below
+50 is held for staff.
+
+| Signal | Effect |
+|---|---|
+| Apply link on the company's registered domain or its ATS | + |
+| Source is Tier 1 or Tier 3 | + |
+| Apply link on another domain, a URL shortener, a form builder or a messenger | − − |
+| Asks for a fee: "registration fee", "security deposit", "training fee", "document verification charge" (English and Hindi) | hold |
+| Contact is a free mail address (gmail, yahoo…) for a company that has its own domain | − − |
+| WhatsApp/Telegram number, "DM to apply" | − − |
+| Pay far above the role's usual range, "no interview", "100% placement" | − |
+| Company not in our registry | hold (Tier 4 only) |
+| PSU/government notice not hosted on that body's own domain | hold |
+
+The phrase lists live in `content/jobs/trust.json` and are tested. Students
+can report a listing; three reports hide it until staff look (same as video
+explanations).
+
+### 5.8 Data quality rules: nothing fake, nothing guessed
+
+The owner's rule for Jobs: **nothing on these pages may be fake, invented or
+out of date**. These rules are enforced in code and tests, not by care alone.
+
+1. **Every fact has a source.** Each stored field keeps where it came from
+   (source id, URL, the quote or JSON path, fetched at). The page can show
+   the source of any fact; a fact without one is not shown.
+2. **Never fill a gap with a guess.** No estimated pay, no "typical"
+   eligibility, no inferred experience, no AI-written company blurbs. If the
+   source doesn't say it, the page doesn't either. AI may only *find* a value
+   in the source text, and its answer is kept only when the quoted text is
+   found word for word in the source (§5.4).
+3. **The employer's words are never changed.** Cleaning removes formatting
+   only; a test checks that the words of the source survive (§13.3). Titles
+   are normalised for search and filters, but the page shows the employer's
+   own title.
+4. **Only live openings in the feed.** An opening is shown as open only
+   while its source last listed it within 2 hours (Tier 1), or its notice's
+   last date hasn't passed (Tier 3), or its page answered within 24 hours
+   (Tier 2, 4). Otherwise it shows "Checking…" or leaves the feed, per §5.6.
+5. **Only real companies.** A company enters the registry with its official
+   domain, checked by a person once, and every opening must belong to a
+   registered company. Tier 4 listings from unknown employers are held.
+6. **Changes are kept.** Each change to an opening's text or facts is a new
+   version (`jobs_opening_versions`), so "Updated 14 Dec" and "What changed"
+   are exact, and a later dispute can be checked.
+7. **Counts are real.** "500+ companies", "1,240 open roles", "38 students
+   applied" are live database counts (like `lib/siteCounts`), never
+   rounded up, and hidden when too small to be meaningful.
+8. **People check what machines doubt.** Anything below the trust or
+   confidence bars goes to the staff review queue with the source beside the
+   extracted fields; the reviewer accepts, fixes or rejects, and the fix is
+   recorded so the rules can learn from it.
+9. **Mistakes are fixed fast and in the open.** "Report a problem" on every
+   opening and company; reports reach the queue at once; a corrected
+   opening shows "Corrected on …".
+10. **Accuracy is measured** on gold sets and shown in Admin (§15). A
+    release that lowers any bar fails CI.
+
+---
+
+## 6. PSU and government notices
+
+These matter most to Nexora's GATE students and are the hardest to get right,
+so they get their own reader and a human check.
+
+### 6.1 Who to watch (CSE-relevant recruiters)
+
+Each is a registry row with its official careers page. The list is checked
+against the bodies' own sites when it is built; recruitment rules change
+every year (several PSUs moved from GATE to their own tests), so the page
+shows the **current year's notice**, never last year's rule.
+
+- **Through GATE CS (historically or currently)**: NTPC, POWERGRID, GAIL,
+  NPCIL, ONGC, IOCL, BHEL, BEL, ECIL, NLC India, HPCL, BPCL, Coal India,
+  AAI (Junior Executive IT), NIC (Scientist B), CERT-In (Scientist B),
+  NIELIT, MeitY bodies, BARC (OCES/DGFS).
+- **Own exams for CSE**: ISRO (ICRB Scientist/Engineer SC, CS), DRDO
+  (CEPTAM, RAC), C-DAC, C-DOT, CDAC-ACTS, SAMEER, Indian Navy and Army
+  technical entries, bank IT officers (IBPS SO IT, SBI SO), RBI IT posts,
+  state PSCs' IT posts, Railways (CRIS).
+
+### 6.2 The notice reader
+
+1. **Watch** each body's notices page every hour: fetch, keep only the list
+   of links and titles, hash it. A changed hash means a new notice.
+2. **Pick** new links whose title mentions recruitment, advertisement,
+   engagement, Executive Trainee, Scientist, Engineer, IT, Computer.
+3. **Read** the PDF with `unpdf` (already a server dependency; the GATE PDF
+   reader `src/sources/pdf-statement.js` shows how lines and sections are
+   rebuilt from positioned text). Scanned PDFs (no text layer) go straight
+   to staff.
+4. **Extract** advert number, posts and disciplines (keep only if CS/IT/CSE
+   or "any engineering" is named), vacancies by category, GATE paper and
+   year, qualifying marks, age limit and relaxations, fee and exemptions,
+   pay level, opening and closing dates, selection steps, official apply
+   link. Rules first (these notices are very regular), the free model for
+   gaps (public document, no personal data).
+5. **Check**: dates must parse and be in order, the apply link must be on
+   the body's domain, the PDF must come from the body's domain. All pass →
+   publish. Anything else → staff queue with the PDF beside the fields.
+6. **Show** on the opening: the original PDF link, the vacancy table, the
+   cut-offs and the number of posts from earlier years (from our archive and
+   the bodies' published results), and links to Nexora's GATE CS prep.
+
+Because there are only tens of such notices a month, a one-tap staff check on
+anything unusual keeps them close to 100% right.
+
+---
+
+## 7. The company list (500+) and logos
+
+### 7.1 The registry
+
+`content/jobs/companies.json`, one entry per company, checked by
+`tests/jobs-companies.test.js`:
+
+```json
+{
+  "id": "razorpay",
+  "name": "Razorpay",
+  "domain": "razorpay.com",
+  "kind": "startup",               // product, startup, service, bank-fintech, faang, psu, government, research
+  "hq": "IN",
+  "india": ["Bengaluru"],
+  "ats": { "kind": "lever", "slug": "razorpay", "checkedAt": "2026-12-21" },
+  "careers": "https://razorpay.com/jobs/",
+  "about": "…one plain line…",
+  "size": "1000-5000",
+  "founded": 2014,
+  "tags": ["fintech", "payments"]
+}
+```
+
+(The ATS of each company above is an example; the detector fills the real one.)
+
+Target groups, built in this order (each counted only when live):
+
+1. Product companies hiring CSE in India (FAANG-scale, big product, SaaS).
+2. Indian startups and unicorns (fintech, commerce, SaaS, AI).
+3. Service and consulting (TCS, Infosys, Wipro, HCLTech, Tech Mahindra,
+   Accenture, Capgemini, Cognizant, LTIMindtree…), many on Workday or their
+   own portals.
+4. Banks, fintech and trading firms with tech roles.
+5. PSUs and government bodies (§6.1).
+6. Global remote-first and abroad (US, EU, Singapore, Japan, Gulf) that hire
+   from India or sponsor visas.
+
+### 7.2 The ATS detector
+
+`scripts/jobs/detect-ats.mjs <domain>`: opens the careers page, looks for
+links to known ATS hosts (`boards.greenhouse.io`, `jobs.lever.co`,
+`jobs.ashbyhq.com`, `myworkdayjobs.com`, `apply.workable.com`,
+`*.recruitee.com`, `*.jobs.personio.de`, `careers.smartrecruiters.com`,
+`zohorecruit`, `darwinbox`, `keka`…), then probes each adapter's `probe(slug)`
+with likely slugs. It writes the result into the registry with the date.
+A weekly job re-runs it for companies whose feed failed or went empty
+(companies switch ATS).
+
+### 7.3 Logos
+
+The owner asked for real logos from a logo service, stored on our side.
+What the terms allow:
+
+- **Clearbit's free logo URL shut down in December 2025.**
+- **Logo.dev**: free tier needs a visible "Logos provided by Logo.dev" link
+  for commercial use, and its fair-use rules forbid bulk downloading and
+  proxying.
+- **Brandfetch**: free, no credit line, but hotlink only; caching needs a
+  custom deal.
+
+So storing 500 logos from either service breaks their terms. The plan:
+
+1. **The company's own icon, from its own site** (the `apple-touch-icon`,
+   the SVG/PNG icon in its web manifest, or `og:logo`), fetched once and
+   stored in the files store, re-checked monthly. This is the company's own
+   published mark, at no cost and without a third party.
+2. **Simple Icons** (CC0 SVGs, 3,000+ brands, many tech companies) for a
+   clean single-colour mark where it has one, drawn in the brand colour it
+   lists.
+3. **Brandfetch hotlink** as a fallback for the rest, with our client id, as
+   their terms allow. Their image is loaded by the browser, so the student's
+   browser contacts Brandfetch; that is disclosed in the privacy page.
+4. A neutral tile with the company's initial if all fail.
+
+Logos are trademarks: shown only to identify the company, never altered,
+never implying endorsement (a line on the Jobs about page says so).
+
+---
+
+## 8. Resumes
+
+### 8.1 Upload and versions
+
+- PDF or DOCX, up to 5 MB, up to 10 versions per student, each with a name
+  ("SDE", "Data", "PSU biodata") and one marked default.
+- The file goes to the **files** store (chunks, like uploads); the parsed
+  result goes to `jobs_resumes` (core). The student can download or delete
+  any version; delete removes the file and the parsed data.
+- Before upload, a short notice: what is read, why, who sees it (no one but
+  the student; staff only if they report a parsing problem), how to delete.
+
+### 8.2 The non-AI parser (runs first, always)
+
+Built on the approach of OpenResume's parser (open source, runs in the
+browser on pdf.js), extended for Indian resumes. The file is parsed **in the
+student's browser** first (the client already ships `pdfjs-dist`), so the
+resume text need not leave the device for the non-AI result; the server
+repeats it with `unpdf` to confirm and for DOCX (via the document XML).
+
+1. **Text with positions**: every text item with x, y, width, font size, bold.
+2. **Layout**: detect columns (a vertical gap shared by most lines) and read
+   each column top to bottom; join items into lines by y; lines into blocks
+   by gaps.
+3. **Sections**: a line is a heading when it is short, bold or larger or all
+   caps, and matches the heading dictionary (Education, Academic Details,
+   Experience, Internships, Projects, Technical Skills, Achievements,
+   Positions of Responsibility, Certifications, Publications, Coursework,
+   Extra-curricular…; in `content/jobs/resume-headings.json`).
+4. **Fields**, each with a confidence:
+   - Contact: email, phone (Indian formats +91, 10 digits), city, links
+     (LinkedIn, GitHub, LeetCode, Codeforces, CodeChef, portfolio).
+   - Education rows: institute, degree, branch, start–end years, and the
+     score with its **scale**: "CGPA 8.72/10", "8.72 CGPA", "SGPA",
+     "GPA 3.6/4", "87.4%", class 10 and 12 boards with percentage. The scale
+     is never guessed: a bare "8.7" under a B.Tech line is read as /10 only
+     when no % sign and value ≤ 10.
+   - Experience: company, role, dates (every Indian and global date form:
+     "May'24", "05/2024", "May 2024 – Present"), location, bullet points.
+   - Projects: name, link, tech stack (from the skill dictionary), bullets,
+     dates.
+   - Skills: grouped lists ("Languages:", "Frameworks:"), plus skills found
+     in bullets.
+   - Achievements: ranks (JEE, GATE AIR, contest ranks), ratings (Codeforces
+     1650, LeetCode Knight), hackathons.
+5. **Cross-checks**: dates in order, one degree per education row, CGPA in
+   range for its scale, email and phone valid.
+
+### 8.3 The AI parser (runs second, when allowed)
+
+- Sees the **same text with personal details removed** (name, email, phone,
+  address, profile links replaced by placeholders) and returns the same JSON
+  shape with a short quote from the text for every value.
+- Runs on Nexora's **own model server** (the model farm or the free Oracle
+  coder server) when it is up. Using an outside free provider instead needs
+  the student's explicit "yes" on the upload screen, and still gets only the
+  redacted text. If neither is available, the non-AI result stands alone.
+- Its output is checked: every value must appear in the text (the quote is
+  found), dates parse, scores fit their scale. A value that fails is dropped.
+
+### 8.4 Merging and the review screen
+
+- Per field: when both agree, high confidence. When they disagree, the
+  value whose quote is found and that passes the checks wins; a tie shows
+  both to the student.
+- **The review screen**: the resume on the left (page images from pdf.js),
+  the parsed fields on the right; hovering a field highlights where it came
+  from. Low-confidence fields are marked "Please check". Nothing is saved
+  until the student presses Save.
+- Saved data fills the **profile's career section** (`pages/ink/ProfileInk.tsx`
+  gains a Career tab: education, experience, projects, skills, links),
+  editable any time, and private by default. The student chooses which parts
+  are public on their profile.
+
+### 8.5 Accuracy target
+
+Measured on the resume gold set (§15): contact, education and scores ≥ 98%
+field accuracy; experience and projects ≥ 93%; skills recall ≥ 95%. Published
+research puts layout-aware AI pipelines around 0.95 field-level F1; ours adds
+the student's own review, so what is saved is what they confirmed.
+
+### 8.6 Later (phase 2)
+
+- Scanned resumes: OCR in the browser (Tesseract.js) before the same parser.
+- **Resume score and tips**: plain checks (one page for freshers, a number in
+  each bullet, links that work, skills that match openings you saved), plus a
+  tailored version per opening that only reorders and highlights, never invents.
+
+---
+
+## 9. Eligibility, match and gaps
+
+### 9.1 Eligibility (hard rules)
+
+For each opening's rules (§5.4) against the student's profile:
+
+- **Eligible**: every rule passes.
+- **Not eligible**: shows the first failing rule in words ("Needs CGPA 7.5;
+  your profile has 7.1", "For 2026 graduates; you graduate in 2027").
+- **Check**: a rule we couldn't read, or the profile lacks the field ("Add
+  your graduation year").
+
+The feed sorts Eligible first (owner's choice), then by match.
+
+### 9.2 Match score (0–100, explained)
+
+```
+score = 60 × required-skill coverage
+      + 15 × preferred-skill coverage
+      + 15 × experience fit (years within range = 1, each year short −0.25)
+      + 10 × preference fit (location / remote / type the student chose)
+```
+
+Skill coverage counts partial credit through the skill graph (knowing
+Next.js gives part of React; React gives part of JavaScript). Weights are
+in `content/jobs/match.json` and tuned on the gold set (§15). The opening page
+shows each part, never just a number.
+
+### 9.3 The skill dictionary
+
+`content/jobs/skills.json`: ~1,500 CSE skills with aliases ("JS",
+"Javascript", "ECMAScript"; "k8s"), a parent ("Django" → "Python",
+"Web frameworks"), and the Nexora places that teach it. Seeded from ESCO's
+ICT skills (CC BY 4.0) and O*NET's technology skills (CC BY 4.0), cut to CSE,
+with credits. Matching is whole-word and case-aware ("Go" the language only
+in a skills context; "C" only as a listed item). Tested on the gold set.
+
+### 9.4 Gaps to Nexora lessons
+
+- Each skill maps to Nexora places: Courses subjects and lessons
+  (`content/courses/_tree.json`), DSA chapters, Engineering modules, GATE
+  subjects, language course topics, problem tags
+  (`content/jobs/skill-map.json`). A test checks the map against the real
+  tree so it never links a lesson that doesn't exist, and a skill with no
+  Nexora lesson shows no link rather than a loosely related one.
+- A gap shows "Learn it on Nexora: <lesson>, <lesson>". The score is
+  computed from the student's profile, so it changes only when the profile
+  does.
+
+---
+
+## 10. The tracker
+
+- **Stages** (owner's choice): Saved → Applied → Selected / Rejected.
+- **Timeline events** inside Applied, without extra stages: online test,
+  interview round N, HR, offer, each with a date and a note (private to the
+  student).
+- **Adding**: Save from the feed; Apply opens the official site in a new tab
+  and, on return, asks "Did you apply?" (one tap → Applied). Openings from
+  outside Nexora can be added by pasting their link (read through the same
+  adapters when the host is known).
+- **Views**: a list (default, sortable) and a board (drag between stages,
+  keyboard moves too). Reminders: "Last date tomorrow" for Saved, "No news
+  for 3 weeks" nudges for Applied.
+- **Applied count on openings** (owner's choice: the count only): "38 Nexora
+  students applied", from trackers at stage Applied or later, shown only
+  when ≥ 5 so no one can be singled out. Never names.
+- Every change is through `lib/mutate.ts` (optimistic, Idempotency-Key, Undo).
+
+---
+
+## 11. Status from email (phase 2)
+
+The owner wants status to move by itself when students allow it, or to be
+set by hand.
+
+### 11.1 The honest constraint
+
+Reading Gmail through Google's API needs a **restricted scope** (even
+`gmail.metadata` is restricted). Every app that stores or processes that data
+on its servers must pass Google's verification **and a yearly CASA security
+assessment by an approved lab**. Reported costs run from about $500 to
+$4,500 a year (more if a full penetration test is required), and it takes
+weeks. Microsoft's Outlook API (Graph `Mail.Read`) has no such fee but
+needs publisher verification for a multi-tenant app, and college mail admins
+may block consent.
+
+### 11.2 The free way (recommended for phase 2): forward only job mails
+
+Each student gets a private address, `<random>@in.nexoraguru.in`. On the
+Connect screen we show the exact steps for a **Gmail filter** (and an Outlook
+rule) that forwards **only** mails from the companies they applied to, or with
+words like "application", "interview", "assessment", "offer". So:
+
+- Nothing else in their mailbox is ever seen; they choose the filter, and
+  can stop it any time in Gmail.
+- No Google verification and no yearly fee.
+- Gmail sends a confirmation code to the forwarding address; we show that
+  code to the student on the Connect screen, so setup is one copy-paste.
+
+Inbound mail is received by Cloudflare Email Routing → an Email Worker (free
+tier) that posts it to our server, or by a small SMTP receiver on the VM.
+The mail is read, the result kept, and the mail itself deleted within 24 hours.
+
+### 11.3 Reading a mail
+
+1. Match the sender's domain (and ATS sender domains like
+   `greenhouse-mail.io`, `hire.lever.co`, `ashbyhq.com`) to a company in the
+   student's tracker.
+2. Classify: received, online test, interview invite, rejected, offer, other.
+   Rules first (common phrasings: "we will not be moving forward",
+   "unfortunately", "pleased to offer", "next steps", "assessment link");
+   then the model on our own server for the rest, with the student's details
+   removed.
+3. **Never move a stage silently.** A suggestion appears ("Looks like
+   Swiggy rejected this. Move to Rejected?") with Undo; when the student turns
+   on "Apply automatically", it moves and shows Undo for 7 days.
+4. Precision first: a mail is only acted on at ≥ 0.95 confidence on the
+   gold set; otherwise it is shown as "New mail from Swiggy" with no move.
+
+### 11.4 Gmail sign-in later
+
+If Jobs grows and the owner decides to pay for the yearly assessment, the
+same reader can run on Gmail's API with the narrowest scope. Not planned
+until the owner decides (§17).
+
+---
+
+## 12. Alerts and the Telegram channel
+
+- **Saved searches**: any filter set can be saved and alert by push (the free
+  Web Push in `src/push.js`), the daily email digest (`src/email-digest.js`)
+  and in-app. Matched every hour after the fetch run.
+- **Follow a company**: alert the day it posts a CSE role.
+- **Last-date reminders** for Saved openings.
+- **Nexora Jobs on Telegram** (phase 2): a public channel the owner creates,
+  with our bot as admin. New openings that pass trust ≥ 80 are posted in
+  batches (Telegram limits bots to about 20 messages a minute in a group or
+  channel), one message per opening: title, company, eligibility line, last
+  date, a link to the Nexora page (not straight to the apply link, so the
+  "Checked … ago" and trust info are seen). Separate channels for PSU/govt and
+  internships if volume needs it. Later, a personal bot that sends a student
+  their own saved-search matches after they link it from Settings.
+
+---
+
+## 13. Pages and UI
+
+The Career area joins the shell's areas (`components/shell/nav.ts` `AREAS`,
+`g j` to go there, voice "open jobs" / "naukri dikhao"), with its own area
+colour (proposed Radix **teal**, added to `components/ink/areas.ts` and
+contrast-tested in `tests/ink-premium.test.js`). Everything is Nexora Ink and
+the premium kit (`pm-card`, `StatCard`, `Section`), built from researched
+published components per AGENTS.md, light and dark, 360 px with no sideways
+scroll, keyboard and reduced motion. Each page gets a research note in
+`docs/redesign/polish/research/` before it is built.
+
+| Address | Page |
+|---|---|
+| `/jobs` | **Feed**: search, filter rail (left), list (middle), preview (right). On a phone: list, then the opening full screen. |
+| `/jobs/<id>-<slug>` | **Opening** |
+| `/jobs/companies`, `/jobs/companies/<id>` | Company directory and **company page** |
+| `/jobs/tracker` | **Tracker** (list / board) |
+| `/jobs/resume` | **Resumes**: versions, upload, review screen |
+| `/jobs/alerts` | Saved searches, followed companies, Telegram link |
+| `/jobs/psu` | A view of the feed preset to PSU and government, with the GATE calendar |
+| Admin → Jobs | Sources, companies, review queue, merges, accuracy, reports |
+
+Addresses are built by one helper (`jobHref`), like `subjectHref`.
+
+### 13.1 Look and feel: premium and professional
+
+The bar is the best product pages (Linear, Stripe, GitHub), not job boards.
+Rules for every Jobs page:
+
+- **Calm and dense with facts, never cluttered.** Neutral `pm-card`s on the
+  page, colour only for the area accent, the one primary button and state
+  (Eligible jade, Not eligible ruby, Check amber, Closing soon amber). No
+  badges for decoration, no "HOT", no stars, no emoji, no gradients.
+- **Type does the work.** Titles in the reading face at the size of a
+  lesson heading; facts in a two-column definition grid (label muted, value
+  primary); numbers in tabular figures so lists line up.
+- **Logos** sit in a fixed 40 px rounded tile (24 px in lists) with the
+  same inner padding, on a neutral ground in both modes, so a white logo
+  never vanishes in light mode and a black one never vanishes in dark. SVG
+  first; raster logos only at 2× size or larger; never stretched.
+- **Every state designed**: loading skeletons shaped like the real rows
+  (`components/page/Skeletons`), an empty feed that says what to change
+  ("No internships in Pune this week. Try remote, or follow 5 companies"),
+  errors inline with Retry (`ErrorRow`), and closed openings shown greyed
+  with "Closed on 12 Dec" when reached from an old link.
+- **Speed is part of quality**: the feed answers in < 200 ms on the server
+  (indexes on status, posted, company, type, level, country; facets cached
+  for 5 min), the list is virtualised past 100 rows, the preview loads with
+  the row's data at once and fills the rest. It must stay inside the
+  performance budget (`npm run ink:budget`).
+- **Motion explains, never decorates**: the preview slides in from the list
+  (≤ 180 ms), a tracker card moves to its new column; nothing moves under
+  reduced motion.
+- **Phones are first-class**: filters in a bottom sheet with the count of
+  results on its button, the opening page in one column with Apply fixed at
+  the bottom, no sideways scroll at 360 px.
+- **Words**: sentence case, plain, true. "Apply on Razorpay's site", not
+  "Apply now!". Every number on a page comes from the database.
+- Each page is designed from researched, published components (shadcn/ui
+  blocks, Radix, coss ui…) with the source and licence named in the pull
+  request, screenshots in light, dark and 360 px, and the owner approves
+  the look of the feed and the opening page before the rest is built (J4).
+
+### 13.2 Feed
+
+- Search box (ledger-line style) over title, company, skills; ⌘K finds
+  companies and openings too (`lib/lessonSearch.ts` index gains them).
+- Filters: type (internship / full-time / PSU / govt), level, experience
+  years, location (city, country, remote, hybrid), pay (only openings that
+  state it), company kind, company, skills, eligible only, match ≥ N,
+  posted within, last date within, GATE required, batch year, source tier.
+  Filters live in the address (`?type=intern&loc=bengaluru`) so any view can
+  be shared or saved. Each filter value shows its count; a value with 0
+  results is shown disabled, never hidden, so the filter list doesn't jump.
+- Sort: Eligible first then match (default), newest, closing soonest, pay.
+- Each row, two lines: logo · **title** · company · eligibility chip on the
+  first; location · level · pay if stated · "Closes in 2 days" or "New" ·
+  "Checked 12 min ago" on the second. The match score sits at the right as a
+  number with a thin bar.
+- Preview (right, wide screens): the opening page's header, fit and key
+  facts, with Save and Apply; "Open full page" for the rest. Keyboard: `j`/`k`
+  move, `s` saves, `o` opens, `a` applies.
+
+### 13.3 The opening page and the job description
+
+The job description is the heart of the page. Most sites dump the
+employer's HTML as is: walls of text, broken bullets, a dozen fonts. Jobs
+shows **every part of it, in full, in one consistent structure**, without
+changing a word.
+
+**How the description is structured** (in the pipeline, `src/jobs/jd.js`):
+
+1. Clean the source HTML to a safe subset (headings, paragraphs, lists,
+   bold, italics, links, tables); drop inline styles, fonts, colours, empty
+   elements, tracking pixels and "Apply now" buttons that duplicate ours.
+   Fix the common breakages: bullets typed as "•" or "-" become real lists,
+   lines in ALL CAPS or ending in ":" that stand alone become headings,
+   `&nbsp;` runs and double line breaks collapse.
+2. **Split into sections** by its headings, and map each heading to a
+   standard section with a heading dictionary
+   (`content/jobs/jd-headings.json`, tested):
+   About the company · About the role · What you'll do · What we're looking
+   for (required) · Nice to have · Tech stack · Eligibility · Pay and
+   benefits · Location and work mode · Hiring process · How to apply ·
+   Other. A heading we don't recognise keeps its own words under Other, in
+   its original place. **Nothing is dropped or reworded**; the original
+   heading is kept beside the standard one where they differ.
+3. Keep the **original** too: a "View as posted" switch shows the cleaned
+   source exactly in its own order, and a link opens it on the company's
+   site.
+4. The pipeline tests: every word of the source's text appears in the
+   structured version (a test compares the word multisets), and the gold
+   set checks the section mapping (≥ 97%).
+
+**The page, top to bottom**:
+
+1. **Header**: logo, title, company (links to its page), location(s), work
+   mode, type, level, pay if stated, posted date and last date to apply.
+   **Apply on <company>'s site** (the one primary button; it shows the
+   destination domain), Save, Share (the existing ShareSheet).
+2. **Your fit** (signed in): eligibility with the failing or unsure rule and
+   the quote it came from; the match score with its four parts; required
+   and nice-to-have skills as two lists, each skill marked have / missing,
+   and under each missing one the Nexora lessons that teach it. Signed out:
+   "Sign in to check your eligibility" in the same space, so the layout
+   doesn't jump.
+3. **Key facts**: a definition grid of everything the source states, each
+   with its source: experience, education, branches, batch, CGPA or %,
+   GATE paper, age, pay, bond or service agreement, locations, openings
+   count, last date. A fact the source doesn't state is **left out**, never
+   shown as "Not disclosed" guesses or filled from elsewhere.
+4. **On this page**: a small contents list of the description's sections
+   (sticky on wide screens, like the lesson reader's "On this page").
+5. **The description**, section by section, in the reading face at reading
+   width (`--nr-col`), lists as real lists, tables as tables, skills named in
+   the text subtly underlined with a hover card (have / missing / where to
+   learn).
+6. **For PSU and government**: the vacancy table by category (UR, EWS, OBC,
+   SC, ST, PwBD), GATE paper and qualifying marks, age limits and
+   relaxations, fee and exemptions, pay level and scale, selection steps
+   with dates, important dates as a timeline, past cut-offs, and the
+   **original notice PDF** (opens in the browser's viewer, with the page
+   our figure came from).
+7. **Trust line**: "From Razorpay's Lever board · First seen 3 Dec · Checked
+   12 min ago", and if the description changed since first seen, "Updated
+   14 Dec" with a "What changed" link that shows the old and new text side
+   by side. "Report a problem".
+8. **Students**: "38 Nexora students applied" (≥ 5 only); discussion in
+   phase 2.
+9. **More**: this company's other open CSE roles, and similar openings.
+
+The page publishes `JobPosting` JSON-LD for search engines with the official
+apply link, so Google may show the opening and send students to Nexora.
+
+### 13.4 Company page
+
+Header with logo, name, one-line about, size, founded, headquarters and
+Indian offices, website, Follow. Then open CSE roles (same rows as the
+feed), the hiring timeline (§13.6), past roles from the archive by year, and
+for PSUs the recruitment history (notices, posts and cut-offs per year).
+Discussion in phase 2. Facts about the company come only from the company
+itself or public registries, each with its source; nothing is estimated.
+
+### 13.5 Tracker
+
+List with columns stage, opening, company, applied on, last update, next
+step; the board toggle; a side panel with the timeline and notes. An opening
+that closes while Saved shows "Closed before you applied".
+
+### 13.6 Hiring timeline
+
+From the archive: for each company, the months it opened internship and
+graduate roles in past years, drawn as a 12-month strip per year (Nexora
+Motion's `timeline` kind, so it follows the figure grammar). "Usually opens
+in August" is written only from ≥ 2 years of our own data, and the page says
+it is based on what Nexora saw. Before that, it shows only the years we have.
+
+---
+
+## 14. Data model
+
+Tables in the **core** store unless noted (no statement joins two stores,
+`docs/ops/DATA_SPLIT.md`). Created in `src/jobs/schema.js`.
+
+```
+jobs_sources          id, kind, tier, enabled, terms_url, terms_checked_at, terms_note,
+                      credit_line, min_interval_min, last_run, last_ok, last_count,
+                      last_added, last_closed, last_error, error_streak
+jobs_companies        id, name, domain, kind, hq, about, size, founded, careers_url,
+                      ats_kind, ats_slug, ats_checked_at, logo_upload_id, logo_source,
+                      tags (json), followers, updated_at
+jobs_openings         id, company_id, title, title_norm, team, level, type,
+                      locations (json), remote, country_codes (json),
+                      pay_min, pay_max, pay_currency, pay_period,
+                      exp_min, exp_max, posted_at, first_seen, last_seen, last_checked,
+                      closes_at, status, trust, trust_reasons (json),
+                      apply_url, canonical_source, description_html, description_text,
+                      content_hash, minhash (blob), is_psu, gate_paper, notice_pdf_url,
+                      review_state, created_at, updated_at
+jobs_opening_versions opening_id, version, changed_at, fields (json), description_html,
+                      content_hash          (every change kept, §5.8)
+jobs_opening_sources  opening_id, source_id, external_id, url, first_seen, last_seen
+                      UNIQUE(source_id, external_id)
+jobs_skills           opening_id, skill_id, required (0/1), quote
+jobs_rules            opening_id, kind (degree|branch|batch|cgpa|percent|backlogs|gate|age|
+                      citizenship|other), op, value (json), quote, unsure (0/1)
+jobs_resumes          id, user_id, name, is_default, upload_id, parsed (json),
+                      parser_version, confidence (json), consent_ai (0/1),
+                      created_at, updated_at
+jobs_profile          user_id, education (json), experience (json), projects (json),
+                      skills (json), links (json), prefs (json), public_parts (json),
+                      updated_at
+jobs_tracker          id, user_id, opening_id NULL, external_url NULL, title, company_id,
+                      stage, applied_at, next_step, notes, resume_id, updated_at
+jobs_tracker_events   id, tracker_id, kind, at, note, source (manual|mail|apply)
+jobs_saved_searches   id, user_id, name, query (json), channels (json), last_sent_at
+jobs_follows          user_id, company_id
+jobs_reports          opening_id, user_id, reason, at
+jobs_mail_links       user_id, address, verified_at, auto_apply (0/1), created_at   (phase 2)
+jobs_mail_events      id, user_id, tracker_id, sender_domain, kind, confidence,
+                      suggested_stage, decided (accepted|undone|ignored), at  (phase 2;
+                      no mail body stored)
+```
+
+Other stores:
+
+- **cache**: `jobs_fetch_cache` (source, url, etag, last_modified, body hash)
+  and the raw answer of the last fetch per company, for debugging; rebuildable.
+- **logs**: `jobs_runs` (each fetch: source, company, status, counts, ms),
+  `jobs_trust_log`.
+- **files**: resume files and logos (through the existing uploads chunks).
+
+### 14.1 APIs (in `src/routes/jobs.js`)
+
+```
+GET  /api/jobs                     feed (filters in query), sorted eligible → match
+GET  /api/jobs/:id                 opening + fit for the signed-in student
+GET  /api/jobs/companies[/:id]
+GET  /api/jobs/facets              counts for filters
+POST /api/jobs/:id/report
+GET|POST|PATCH|DELETE /api/jobs/tracker[/:id]        (Idempotency-Key)
+POST /api/jobs/tracker/:id/events
+GET|POST|DELETE /api/jobs/resumes[/:id]   POST /api/jobs/resumes/:id/parse
+GET|PUT /api/jobs/profile
+GET|POST|DELETE /api/jobs/searches[/:id]   POST|DELETE /api/jobs/follow/:companyId
+admin: /api/admin/jobs/sources, /companies, /review, /merges, /accuracy
+```
+
+Guests may browse the feed and openings (good for search engines: each
+opening page carries its own `JobPosting` JSON-LD pointing to the official
+apply link, `directApply: false`); fit, tracker and resumes need an account.
+
+---
+
+## 15. Measuring accuracy
+
+"Most accurate" is measured, not claimed. Admin → Jobs → Accuracy shows each
+number, and CI runs the fixtures.
+
+| Gold set | Size | Measures | Bar |
+|---|---|---|---|
+| Openings (hand-labelled, across all tiers and 50+ companies) | 300 | CSE filter precision/recall; level, type, location, pay, experience, eligibility rules, skills | filter precision ≥ 98%, recall ≥ 95%; each field ≥ 95% |
+| PSU notices (past 3 years) | 60 | every extracted field vs the PDF | ≥ 99% after staff check, ≥ 90% before |
+| Duplicates (pairs) | 500 | merge precision / recall | precision ≥ 99% (a wrong merge is worse than a missed one) |
+| Resumes (students' with consent, plus synthetic made from templates; Indian formats, one and two columns) | 150 | field accuracy per §8.5 | §8.5 |
+| Result mails (anonymised) | 300 | classifier precision per kind | ≥ 95% precision for rejected/offer |
+| Fake listings (from scam reports and the EMSCAD research set, adapted) | 200 | trust hold rate | ≥ 95% held |
+
+Live health, checked hourly: share of companies fetched OK in the last 24 h
+(≥ 98%), median "last checked" age (≤ 60 min), openings closed by the
+source within 2 hours of disappearing, apply links that work (≥ 99% on a
+daily sample), staff queue size.
+
+Fixtures for every adapter (`tests/fixtures/jobs/<ats>/*.json`) keep tests
+offline; a weekly workflow (like "Engineering live probes") checks the real
+feeds and opens an issue when a format changes.
+
+---
+
+## 16. Build phases
+
+One pull request per step, each finished fully (tests, typecheck, build, site
+crawl, screenshots in light, dark and 360 px), in this order.
+
+**Phase 1: the feed** (Career area live)
+
+| Step | What | Done when |
+|---|---|---|
+| J1 | Schema, source registry, the scheduler, Greenhouse/Lever/Ashby adapters with fixtures | 50 companies fetched hourly on staging; tests pass offline |
+| J2 | Normaliser, CSE filter, dedupe, closing rules, trust score | gold-set bars for filter and merge met |
+| J3 | Company registry to 200, ATS detector, logos (§7.3), more adapters (SmartRecruiters, Workable, Recruitee, Personio, Workday) | 200 companies live, each with a logo |
+| J4 | Feed, opening page with the structured job description (§13.3), company page (guest view), Admin → Jobs | site crawl clean; JD word test passes; owner approves the look |
+| J5 | PSU and government reader with the staff queue; `/jobs/psu` | every current CSE PSU notice on the site, PSU gold set met |
+| J6 | Tier 2 JSON-LD reader; Tier 4 boards whose terms are confirmed | 500+ companies live (the number on the page is real) |
+
+**Phase 2: you and the jobs**
+
+| Step | What |
+|---|---|
+| J7 | Resume upload, both parsers, review screen, profile Career tab |
+| J8 | Skill dictionary, eligibility, match score, gaps to lessons |
+| J9 | Tracker (list + board), Apply → "Did you apply?", counts on openings |
+| J10 | Saved searches, follows, alerts (push, digest, in-app); hiring timelines on company pages (archive kept since J1) |
+
+**Phase 3: the rest of the owner's phase 2**
+
+| Step | What |
+|---|---|
+| J11 | Status from email by forwarding (§11.2), with suggestions and Undo |
+| J12 | Telegram channel posting; personal bot |
+| J13 | Discussions on openings and companies (Community posts with a `job_id` or `company_id`) |
+| J14 | Resume score and tips; scanned-resume OCR |
+| J15 | **Hidden, behind a flag**: company-specific mock online assessments. A timed test on a company page that follows that company's real assessment pattern (topics, difficulty, time), drawn from Nexora's Practice bank. Patterns come only from evidence we can cite (the company's own published process, or many students' reports), never invented. Built and tested, shown only when the owner turns the flag on. |
+
+Each step updates this file and, when it adds something people should find,
+`pages/explore/features.ts`.
+
+---
+
+## 17. Open questions for the owner
+
+1. **Gmail sign-in vs forwarding** (§11). Recommended: the free forwarding
+   filter. Gmail sign-in needs a paid yearly security assessment.
+2. **Logos** (§7.3): the plan above (company's own icon, Simple Icons,
+   Brandfetch hotlink) instead of storing logos from a logo service, whose
+   terms don't allow it. OK?
+3. **AI on resumes** (§8.3): our own model server first; an outside free
+   provider only with the student's yes and on redacted text. OK?
+4. **Adzuna**: ask them for permission to show their India listings (they
+   require an agreement for commercial use)?
+5. **Telegram channel name** and who owns it.
+6. **Interview experiences** were in the first phase-2 list but not among
+   the five picks; left out for now. Bring them back?
+7. **Who reviews flagged listings** (the staff review queue): the owner, or
+   staff with a new `jobs` role?
