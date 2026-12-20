@@ -256,7 +256,7 @@ export default function InkHome() {
             area="progress"
             to="/profile"
           />
-          <StatCard label="Problems solved" value={stats?.solved ?? 0} note="per week, last 8 weeks" trend={solvedWeeks} trendLabel={`Problems solved per week, last 8 weeks: ${solvedWeeks.join(', ')}`} icon={Code} area="practice" to="/submissions" />
+          <StatCard label="Problems solved" value={stats?.solved ?? 0} note="per week" trend={solvedWeeks} trendLabel={`Problems solved per week, last 8 weeks: ${solvedWeeks.join(', ')}`} icon={Code} area="practice" to="/submissions" />
           <StatCard label="Lesson pages read" value={weekPages} note="this week" trend={pagesWeeks} trendLabel={`Lesson pages read per week, last 8 weeks: ${pagesWeeks.join(', ')}`} icon={BookOpen} area="learn" to="/courses" />
         </div>
       </section>
