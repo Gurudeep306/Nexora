@@ -16,7 +16,7 @@ import { useAuth } from '@/context/AuthContext'
 import { api } from '@/lib/api'
 import { useSocket } from '@/lib/socket'
 import { useChatUnread } from '@/components/social/useChatUnread'
-import { RightPanel } from '../panels/RightPanel'
+import { RightPanel, usePanelMode } from '../panels/RightPanel'
 import { setDevice, useShell } from '../shellStore'
 import { InboxList } from './InboxList'
 import { useInbox, type InboxView } from './useInbox'
@@ -210,7 +210,11 @@ export function InboxPanel() {
 }
 
 function InboxPanelOpen({ onClose }: { onClose: () => void }) {
-  const { body, menu } = useInboxBody({})
+  // Opening a notification leaves the Inbox when it covers the page (a phone or tablet sheet, or
+  // floating): the page you chose comes to the front (owner, 2026-12-20: "can't go out of the inbox").
+  // Docked beside the page it stays, as the triage column.
+  const mode = usePanelMode()
+  const { body, menu } = useInboxBody({ onNavigate: mode === 'dock' ? undefined : onClose })
   return (
     <RightPanel open onClose={onClose} title="Inbox" menu={menu}>
       {body}
