@@ -57,3 +57,25 @@ the tab bar and You sheet), axe on the shell, and the site crawl.
 Each tool shows only what the person may open. The live count refreshes when
 the tab comes back and every two minutes while it is shown. The dot stays
 still under reduced motion.
+
+## Round 3: "way more premium, with better features" (owner, 2026-12-20)
+
+The owner still found the sidebar plain and hard to use: every area was one
+row, so GATE's ten sections, Practice's contests and Community's sections
+needed a page load first; the footer (Explore, Staff, Admin, account) took a
+fifth of the height; the pen line sat on the window's very edge and read as a
+rendering fault.
+
+| Source | What it teaches | What we took |
+|---|---|---|
+| [SaaS UI, sidebar navigation UX patterns](https://www.saasui.design/blog/saas-sidebar-navigation-ux-patterns) | One or two levels of nesting at most; mark the open parent when a child is active; a strong active marker that still shows in the icon rail; remember the collapse | Each area folds its own pages open under it (one level), the area keeps a tint when a page under it is marked |
+| [shadcn/ui Sidebar, `SidebarMenuSub`](https://ui.shadcn.com/docs/components/base/sidebar) (MIT; our generated copy is `components/sc/sidebar.tsx`) | Sub-items on a left guide line: `mx-3.5 border-l px-2.5`, rows `h-7` | `.sb-sub` and `.sb-sub-item` use the same geometry (17px in, 9px pad, 30px rows) in our tokens |
+| [Atlassian's new navigation](https://www.atlassian.com/blog/design/designing-atlassians-new-navigation), Supabase's rail | A folded rail opens a flyout with the section's pages on hover | Rail icons with pages open a flyout (Base UI preview card): name, `g` key, news, pages |
+| [Linear, personalised sidebar](https://linear.app/changelog/2024-12-18-personalized-sidebar) | Hide what you don't use behind "More"; choose a count or a dot; right-click or "Customize sidebar" | Customize sidebar (header button, header menu, "More", item menu → Hide), kept with the account (`ui_shell`) |
+| [Vercel's dashboard navigation](https://vercel.com/changelog/dashboard-navigation-redesign-rollout) | Navigation moved into one resizable, hideable sidebar with consistent sections | Kept our three widths; Explore and Staff moved into the list so the footer is only the account |
+| Fluent 2 navigation view (Windows 11) | A short pill marker that slides from the old item to the new | `SidebarGlide.tsx`: one marker in the area's colour ending in the vermilion stop, gliding between rows (one transform; instant under reduced motion) |
+| Linear's hover hints | The shortcut shows when you rest on a row | `G C`, `G G`… appear on hover (hidden on touch) |
+
+Checked in dark and light at 1440 and 1280, the icon rail with a flyout,
+Customize sidebar with a hidden place under More, the glide mid-move, and a
+390 px phone (no sideways scroll; the phone keeps its tab bar).

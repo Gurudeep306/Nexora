@@ -5,6 +5,7 @@ import * as F from './sections/foundations'
 import * as C from './sections/controls'
 import * as O from './sections/overlays'
 import * as D from './sections/data'
+import * as DD from './sections/dropdowns'
 import * as T from './sections/content'
 import { FormsSection } from './sections/forms'
 import { PageHeaderSection, PremiumSection, TemplatesSection } from './sections/patterns'
@@ -35,6 +36,7 @@ export const KIT_SECTIONS: KitSectionDef[] = [
   { id: 'textarea', title: 'Textarea', group: 'Controls', Component: C.TextareaSection },
   { id: 'select', title: 'Select', group: 'Controls', Component: C.SelectSection },
   { id: 'combobox', title: 'Combobox', group: 'Controls', Component: C.ComboboxSection },
+  { id: 'dropdowns', title: 'Dropdowns', group: 'Controls', Component: DD.DropdownSection },
   { id: 'checkbox', title: 'Checkbox', group: 'Controls', Component: C.CheckboxSection },
   { id: 'radio', title: 'Radio group', group: 'Controls', Component: C.RadioSection },
   { id: 'switch', title: 'Switch', group: 'Controls', Component: C.SwitchSection },

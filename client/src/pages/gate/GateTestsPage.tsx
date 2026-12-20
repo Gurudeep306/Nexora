@@ -306,7 +306,7 @@ function GateTestsOld() {
                       )
                     })}
                   </div>
-                  <GateCustomSelect className="w-full sm:max-w-xs" value={paper} onChange={setPaper} options={paperOptions} placeholder="Any paper" searchable />
+                  <GateCustomSelect className="w-full sm:max-w-xs" value={paper} onChange={setPaper} options={paperOptions} placeholder="Any paper" aria-label="Paper" searchable />
                 </Field>
               </div>
 

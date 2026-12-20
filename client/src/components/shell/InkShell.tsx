@@ -34,6 +34,7 @@ import { prefersReducedMotion } from '@/lib/inkMotion'
 import { ShellSync } from './ShellSync'
 import { PageTitle } from './PageTitle'
 import { Sidebar } from './Sidebar'
+import { CustomizeHost } from './CustomizeHost'
 import { TopBar } from './TopBar'
 import { PhoneTopBar } from './PhoneTopBar'
 import { CallCapsule } from './call/CallCapsule'
@@ -322,6 +323,7 @@ export function InkShell() {
       <LookSync />
       <DockSync />
       <ShellSync />
+      <CustomizeHost />
       <PageTitle />
       <GlobalActions />
       <RouteProgress />

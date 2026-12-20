@@ -10,7 +10,7 @@ import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
 import { IndexTemplate } from '@/components/page/templates'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { SearchInput } from '@/components/ui'
 import { IndexRow, ReadingLine } from '@/components/learn-kit'
 import { useAuth } from '@/context/AuthContext'
@@ -121,13 +121,13 @@ function CoursePage({ courseId }: { courseId: string }) {
         header={<PageHeader title={course.title} fact={`Course ${COURSE_NO.get(course.id)} of ${AI_COURSES.length} · ${written} of ${ids.length} topics written`} />}
       >
         <div className="lc-switch">
-          <NativeSelect aria-label="Course" value={courseId} onChange={(e) => navigate(`/learn/ai-courses/${e.target.value}`)}>
+          <Dropdown aria-label="Course" value={courseId} onChange={(e) => navigate(`/learn/ai-courses/${e.target.value}`)}>
             {AI_COURSES.map((c) => (
-              <NativeSelectOption key={c.id} value={c.id}>
+              <option key={c.id} value={c.id}>
                 {COURSE_NO.get(c.id)}. {c.title}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </div>
         <p className="lc-blurb">{course.blurb}</p>
         {written > 0 ? (

@@ -221,6 +221,16 @@ from a range, since test files run in parallel and a clash fails the run.
   `client/src/styles/nexora-ui.css`) because the older code already uses
   `accent` and `secondary` with other meanings. What to fix next per page:
   `docs/ui/audit-2026-12.md`.
+- **Every dropdown uses the dropdown pack** (`components/sc/dropdown.tsx`,
+  rules in `dropdown-rules.ts`, styles `styles/ink-dropdown.css`, gallery
+  `/kit?section=dropdowns`; owner's ask, 2026-12-20): `Dropdown` to choose a
+  value (takes `<option>` children or `options` with icon, description, hint
+  and group; `onChange` gives `e.target.value`; a search field above 12
+  options), `ActionMenu`/`MoreMenu` for actions from data, `PickMenu` for a
+  toolbar picker. The old `components/ui` `Select` and `Menu*` names are thin
+  wrappers over it. Never write a plain `<select>` or a hand-built menu;
+  `tests/dropdown-pack.test.js` lists the few places a native list stays
+  (full-screen players and the live call's stage).
 - Grids that hold one column on phones need `grid-template-columns:
   minmax(0, 1fr)`; an auto column grows to its widest child and makes the
   page scroll sideways.
@@ -341,6 +351,13 @@ from a range, since test files run in parallel and a clash fails the run.
   must list the same ids; credits `docs/brand/avatars/CREDITS.md`). The picker
   offers one group, **Studio** (32 black line portraits, Notionists, CC0), which
   is also everyone's default; older groups are `retired` (hidden, still valid).
+- **The sidebar** (`components/shell/Sidebar*.tsx`, owner's ask 2026-12-20 "way more premium,
+  better features"; plan `docs/redesign/02-shell.md` §3, research
+  `docs/redesign/polish/research/sidebar.md`): areas fold their own pages open under them
+  (`AREA_PAGES` in `nav.ts`; never repeat the area's own address; GATE's list must equal the
+  GATE bar's after Home, `tests/shell-nav.test.js`), the rail shows them in a flyout, the
+  marker glides (`SidebarGlide.tsx`), and Customize sidebar keeps `hiddenAreas`, `badges` and
+  `showToday` in `ui_shell` (client `shellStore.ts` and server `src/ui-shell.js` must agree).
 - **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
   inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
   corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New

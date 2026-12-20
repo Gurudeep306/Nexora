@@ -104,8 +104,10 @@ test('the shell store: device and account parts are clamped; pins capped, unique
   const s = await store();
   const d = s.sanitizeDevice({ sidebar: 'rail', sidebarWidth: 999, rightWidth: 10, rightPanel: 'nope', askMode: 'float' });
   // Staff tools start folded (premium polish, 2026-12-18); a device's own choice is kept.
-  assert.deepEqual(d, { sidebar: 'rail', sidebarNarrow: 'rail', sidebarWidth: 320, shortcutsOpen: true, staffOpen: false, rightPanel: null, rightWidth: 360, askMode: 'float' });
+  assert.deepEqual(d, { sidebar: 'rail', sidebarNarrow: 'rail', sidebarWidth: 320, shortcutsOpen: true, staffOpen: false, areasOpen: {}, rightPanel: null, rightWidth: 360, askMode: 'float' });
   assert.equal(s.sanitizeDevice({ staffOpen: true }).staffOpen, true);
+  // An area's pages folded by hand: known areas, true or false only (sidebar round 3).
+  assert.deepEqual(s.sanitizeDevice({ areasOpen: { gate: false, courses: true, nope: true, live: 'yes' } }).areasOpen, { gate: false, courses: true });
   assert.equal(s.sanitizeDevice(null).sidebarWidth, 248);
   // The narrow state ⌘\\ returns to: rail unless hidden was chosen (3.4).
   assert.equal(s.sanitizeDevice({ sidebarNarrow: 'hidden' }).sidebarNarrow, 'hidden');
@@ -150,11 +152,15 @@ test('the server keeps the same fields as the client', async () => {
     {},
     { pins: [{ to: '/a', title: '  A  ' }, { to: 'javascript:alert(1)' }], singleKeys: false, showLevel: 'no', dnd: true, dockMigrated: true, extra: 'dropped' },
     { pins: Array.from({ length: 9 }, (_, i) => ({ to: `/x/${i}`, title: 'T'.repeat(100) })) },
+    // Customize sidebar: known areas only, never Home, in sidebar order; a count or a dot; the study card.
+    { hiddenAreas: ['saved', 'home', 'gate', 'nope', 'gate', 3], badges: 'dot', showToday: false },
+    { hiddenAreas: 'gate', badges: 'loud', showToday: 'no' },
   ];
   for (const raw of samples) assert.deepEqual(sanitizeUiShell(raw), s.sanitizeAccount(raw), JSON.stringify(raw));
   assert.equal(uiShellValue('not json'), null);
   assert.equal(uiShellValue('[1,2]'), null);
-  assert.deepEqual(JSON.parse(uiShellValue('{"dnd":true,"hack":1}')), { pins: [], singleKeys: true, showLevel: true, dnd: true, dockMigrated: false });
+  assert.deepEqual(JSON.parse(uiShellValue('{"dnd":true,"hack":1}')), { pins: [], singleKeys: true, showLevel: true, dnd: true, hiddenAreas: [], badges: 'count', showToday: true, dockMigrated: false });
+  assert.deepEqual(sanitizeUiShell({ hiddenAreas: ['saved', 'home', 'gate'] }).hiddenAreas, ['gate', 'saved']);
 });
 
 /* ── POST /api/settings with ui_shell, on a real server ─────────────────── */
@@ -199,7 +205,7 @@ test('POST /api/settings checks ui_shell and is idempotent with a key', async ()
   const ok = await post({ ui_shell: JSON.stringify({ pins: [{ to: '/contests', title: 'Contests' }, { to: '//x.example' }], dnd: true, junk: 'x' }) });
   assert.equal(ok.status, 200);
   const got = await (await fetch(`${base}/api/settings`, { headers: { Cookie: cookie } })).json();
-  assert.deepEqual(JSON.parse(got.settings.ui_shell), { pins: [{ to: '/contests', title: 'Contests' }], singleKeys: true, showLevel: true, dnd: true, dockMigrated: false });
+  assert.deepEqual(JSON.parse(got.settings.ui_shell), { pins: [{ to: '/contests', title: 'Contests' }], singleKeys: true, showLevel: true, dnd: true, hiddenAreas: [], badges: 'count', showToday: true, dockMigrated: false });
   // The idempotency middleware (3.2) on a real route: the second send is a replay.
   const a = await post({ ui_shell_probe: '1' }, { 'Idempotency-Key': 'shell-probe-0001' });
   const b = await post({ ui_shell_probe: '2' }, { 'Idempotency-Key': 'shell-probe-0001' });

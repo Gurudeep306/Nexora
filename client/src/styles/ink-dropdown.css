@@ -1,0 +1,131 @@
+/*
+  Nexora Ink: the dropdown pack's own parts (components/sc/dropdown.tsx).
+  The field look of the trigger, the popup surface, rows, the phone sheet and
+  motion come from the kit (styles/ink-kit.css 11.4, 11.5, 11.17); this file
+  adds what the pack brings on top:
+
+  - triggers that size to their value, with a leading glyph and a quiet prefix
+    ("Sort  Newest"), and a "quiet" toolbar variant;
+  - rows with a glyph, a second line, and a trailing hint (Vercel Geist's
+    prefix and suffix; Linear's shortcuts on the right);
+  - a search field pinned to the top of long lists;
+  - the compact picker button (PickMenu).
+
+  Every selector starts with :root[data-ui='ink'].
+*/
+
+/* ── the trigger ── */
+:root[data-ui='ink'] .dd-root { display: inline-flex; min-inline-size: 0; max-inline-size: 100%; vertical-align: middle; }
+:root[data-ui='ink'] .dd-root > .dd-trigger { inline-size: 100%; }
+:root[data-ui='ink'] .dd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  text-align: start;
+  white-space: nowrap;
+  user-select: none;
+}
+:root[data-ui='ink'] .dd-trigger[data-size='sm'] { block-size: var(--ctl-sm); padding-inline: var(--s2) 6px; font-size: 13px; }
+:root[data-ui='ink'] .dd-trigger:is([data-popup-open], [aria-expanded='true']) { box-shadow: inset 0 0 0 1px var(--text-3); }
+:root[data-ui='ink'] .dd-trigger:is(:disabled, [data-disabled]) { opacity: 0.45; }
+:root[data-ui='ink'] .dd-trigger .dd-value { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+:root[data-ui='ink'] .dd-trigger .dd-placeholder { color: var(--text-3); }
+:root[data-ui='ink'] .dd-trigger .dd-prefix { flex: none; color: var(--text-3); }
+:root[data-ui='ink'] .dd-trigger .dd-icon { color: var(--text-2); }
+:root[data-ui='ink'] .dd-chevron { flex: none; inline-size: 16px; block-size: 16px; margin-inline-start: auto; color: var(--text-3); transition: color var(--d-hover) var(--ease-hover); }
+:root[data-ui='ink'] .dd-trigger:is([data-popup-open], [aria-expanded='true']) .dd-chevron { color: var(--text); }
+/* quiet: for toolbars and filter rows; no fill until hovered or open */
+:root[data-ui='ink'] .dd-trigger[data-variant='quiet'] { background-color: transparent; box-shadow: none; }
+:root[data-ui='ink'] .dd-trigger[data-variant='quiet']:is(:hover, [data-popup-open], [aria-expanded='true']) { background-color: var(--hover); box-shadow: none; }
+
+/* ── rows (Dropdown, ActionMenu, PickMenu) ── */
+:root[data-ui='ink'] .dd-item { display: flex; }
+:root[data-ui='ink'] .dd-row { display: flex; flex: 1 1 auto; align-items: center; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .dd-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; inline-size: 16px; block-size: 16px; color: var(--text-2); }
+:root[data-ui='ink'] .dd-icon > svg { inline-size: 16px; block-size: 16px; }
+:root[data-ui='ink'] .dd-text { display: flex; flex: 1 1 auto; flex-direction: column; min-inline-size: 0; }
+:root[data-ui='ink'] .dd-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-ui='ink'] .dd-desc { font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); color: var(--text-3); white-space: normal; }
+:root[data-ui='ink'] .dd-hint { flex: none; margin-inline-start: auto; padding-inline-start: var(--s3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-3); }
+:root[data-ui='ink'] .dd-ext { flex: none; inline-size: 14px !important; block-size: 14px !important; margin-inline-start: auto; color: var(--text-3) !important; }
+/* a row with a second line grows and keeps its glyph on the first line */
+:root[data-ui='ink'] .dd-item:has(.dd-desc) { align-items: flex-start; padding-block: 6px; }
+:root[data-ui='ink'] .dd-item:has(.dd-desc) :is(.dd-row, .dd-icon) { align-items: flex-start; }
+:root[data-ui='ink'] .dd-item:has(.dd-desc) .dd-icon { margin-block-start: 2px; }
+:root[data-ui='ink'] .dd-item:has(.dd-desc) .dd-check { inset-block-start: 8px; }
+/* the chosen row reads stronger, never in colour (01 §11.4) */
+:root[data-ui='ink'] .dd-item:is([data-selected], [aria-selected='true'], [aria-checked='true']) .dd-label { font-weight: var(--w-label); }
+:root[data-ui='ink'] .dd-item[data-disabled] .dd-hint { color: var(--text-3); }
+/* the check sits at the end of the row */
+:root[data-ui='ink'] .dd-check { position: absolute; inset-inline-end: var(--s2); display: flex; inline-size: 16px; block-size: 16px; align-items: center; justify-content: center; color: var(--text); }
+:root[data-ui='ink'] .dd-check > svg { inline-size: 16px; block-size: 16px; }
+/* the check stays in the row (so the row's own layout never shifts) and shows only on the chosen one */
+:root[data-ui='ink'] .dd-item:not([data-selected], [aria-selected='true']) > .dd-check { visibility: hidden; }
+/* rows with a hint leave room for the check */
+:root[data-ui='ink'] [data-slot='select-item'].dd-item { padding-inline-end: calc(var(--s2) + 16px + var(--s2)); }
+
+/* ── the popup ── */
+:root[data-ui='ink'] [data-dropdown][data-slot='select-content'] { min-inline-size: max(180px, var(--anchor-width, 0px)); max-inline-size: min(360px, calc(100vw - 16px)); }
+:root[data-ui='ink'] [data-dropdown][data-slot='select-content']:has(.dd-desc) { min-inline-size: max(260px, var(--anchor-width, 0px)); }
+:root[data-ui='ink'] [data-dropdown][data-slot='dropdown-menu-content'] { min-inline-size: max(200px, var(--anchor-width, 0px)); }
+
+/* ── search inside long lists ── */
+:root[data-ui='ink'] [data-dropdown][data-search] { display: flex; flex-direction: column; padding: 0; overflow: hidden; max-block-size: min(400px, var(--available-height)); }
+:root[data-ui='ink'] .dd-search {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s2);
+  block-size: 40px;
+  padding-inline: var(--s3);
+  border-block-end: var(--hair-w) solid var(--hair);
+  color: var(--text-3);
+}
+:root[data-ui='ink'] .dd-search > svg { flex: none; inline-size: 16px; block-size: 16px; }
+:root[data-ui='ink'] .dd-search-input { flex: 1 1 auto; min-inline-size: 0; block-size: 100%; border: 0; background: none; color: var(--text); font: var(--w-regular) 14px / 20px var(--font-ui); outline: none; }
+:root[data-ui='ink'] .dd-search-input::placeholder { color: var(--text-3); opacity: 1; }
+:root[data-ui='ink'] .dd-list { flex: 1 1 auto; min-block-size: 0; padding: var(--s1); overflow-y: auto; overscroll-behavior: contain; }
+:root[data-ui='ink'] [data-dropdown][data-search] [data-slot='combobox-empty']:not(:empty) { padding: var(--s3); }
+@media (pointer: coarse) {
+  :root[data-ui='ink'] .dd-search-input { font-size: 16px; }
+  :root[data-ui='ink'] .dd-search { block-size: 48px; }
+}
+@media (max-width: 639px) and (pointer: coarse) {
+  :root[data-ui='ink'] [data-dropdown][data-search] { padding: 0 0 env(safe-area-inset-bottom); max-block-size: 70dvh; }
+  /* the phone sheet spans the screen, whatever the desktop width limit */
+  :root[data-ui='ink'] [data-dropdown]:is([data-slot='select-content'], [data-slot='dropdown-menu-content']) { min-inline-size: 0; max-inline-size: none; }
+}
+
+/* ── PickMenu: the compact picker button ── */
+:root[data-ui='ink'] .dd-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  block-size: var(--ctl-sm);
+  min-inline-size: var(--ctl-sm);
+  padding-inline: var(--s2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: transparent;
+  color: var(--text-2);
+  font: var(--w-ui) 13px / 20px var(--font-ui);
+  white-space: nowrap;
+  transition: background-color var(--d-hover) var(--ease-hover), color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .dd-pick[data-compact] { justify-content: center; padding-inline: 6px; }
+:root[data-ui='ink'] .dd-pick:is(:hover, [data-popup-open]) { background-color: var(--hover); color: var(--text); }
+:root[data-ui='ink'] .dd-pick[data-active] { color: var(--text); }
+:root[data-ui='ink'] .dd-pick:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 1px; }
+:root[data-ui='ink'] .dd-pick .dd-icon { color: inherit; }
+:root[data-ui='ink'] .dd-pick .dd-short { font-weight: var(--w-label); }
+@media (pointer: coarse) {
+  :root[data-ui='ink'] .dd-pick { block-size: 40px; min-inline-size: 40px; }
+}
+
+/* ── layering: the pack's lists float above dialogs, sheets and the teacher
+   (a dropdown inside a dialog must not open behind it) ── */
+:root[data-ui='ink'] .ink-positioner:has(> [data-dropdown]) { z-index: calc(var(--z-dialog) + 5) !important; }
+:root[data-ui='ink'] :is([data-slot='select-backdrop'], [data-slot='dropdown-menu-backdrop']):has(+ .ink-positioner > [data-dropdown]) { z-index: calc(var(--z-dialog) + 4) !important; }

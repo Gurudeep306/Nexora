@@ -9,7 +9,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/components/sc/button'
 import { Checkbox } from '@/components/sc/checkbox'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { RadioGroup, RadioGroupItem } from '@/components/sc/radio-group'
 import { Input } from '@/components/sc/input'
 import { TextField } from '@/components/sc/text-field'
@@ -136,13 +136,13 @@ export function QuestionEditorInk({
       <div className="ibd-q-row">
         <label className="ibd-field">
           <span className="ibd-label">Kind of answer</span>
-          <NativeSelect value={q.type} onChange={(e) => setType(e.target.value as QType)}>
+          <Dropdown value={q.type} onChange={(e) => setType(e.target.value as QType)}>
             {(Object.keys(TYPE_LABEL) as QType[]).map((t) => (
-              <NativeSelectOption key={t} value={t}>
+              <option key={t} value={t}>
                 {t} · {TYPE_LABEL[t]}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </Dropdown>
         </label>
         <TextField label="Marks" type="number" inputMode="decimal" value={String(q.marks)} onValueChange={(v) => change({ marks: Math.max(0.25, Math.min(100, Number(v) || 1)) })} />
         <TextField label="Wrong answer loses" type="number" inputMode="decimal" value={String(q.negative)} onValueChange={(v) => change({ negative: Math.max(0, Math.min(q.marks, Number(v) || 0)) })} />

@@ -16,7 +16,7 @@ import { Icon } from '@/components/icon/Icon'
 import { PageHeader } from '@/components/page/PageHeader'
 import { Button } from '@/components/sc/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Delayed } from '@/components/page/Delayed'
 import { Illustrated } from '@/components/page/Illustrated'
 import { useAuth } from '@/context/AuthContext'
@@ -228,13 +228,13 @@ export default function SavedPageInk() {
         {(total > 0 || draft) && (
           <div className="svi-filters">
             <input className="svi-search" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search saved" aria-label="Search saved" />
-          <NativeSelect aria-label="Sort" size="sm" value={sort} onChange={(e) => setParam('sort', e.target.value === 'recent' ? null : e.target.value)}>
+          <Dropdown aria-label="Sort" size="sm" value={sort} onChange={(e) => setParam('sort', e.target.value === 'recent' ? null : e.target.value)}>
             {SORTS.map((s) => (
-              <NativeSelectOption key={s.id} value={s.id}>
+              <option key={s.id} value={s.id}>
                 {s.label}
-              </NativeSelectOption>
+              </option>
             ))}
-            </NativeSelect>
+            </Dropdown>
           </div>
         )}
       </div>

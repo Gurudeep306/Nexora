@@ -22,7 +22,7 @@ import { ConfirmDialog } from '@/components/sc/confirm-dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
 import { EmptyState } from '@/components/sc/empty-state'
 import { Input } from '@/components/sc/input'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { RadioChoice, RadioGroup } from '@/components/sc/radio-group'
 import { Segmented } from '@/components/sc/segmented'
 import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/sc/sheet'
@@ -321,14 +321,14 @@ export default function BuilderInk() {
         {vp === 'phone' ? (
           <label className="ibd-field">
             <span className="ibd-label">Section</span>
-            <NativeSelect value={section} onChange={(e) => go(e.target.value as Section)}>
+            <Dropdown value={section} onChange={(e) => go(e.target.value as Section)}>
               {SECTIONS.map((s) => (
-                <NativeSelectOption key={s} value={s}>
+                <option key={s} value={s}>
                   {SECTION_LABEL[s]}
                   {checks[s].state === 'bad' ? ' · needs attention' : checks[s].state === 'ok' ? ' · done' : ''}
-                </NativeSelectOption>
+                </option>
               ))}
-            </NativeSelect>
+            </Dropdown>
           </label>
         ) : (
           <nav className="ibd-outline" aria-label="Parts of the contest">

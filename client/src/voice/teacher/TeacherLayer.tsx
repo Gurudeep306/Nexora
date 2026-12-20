@@ -35,6 +35,7 @@ import { countResult, reactionFor } from './reactions'
 import { pixelRatio, polish } from './look'
 import { getTeacher, onTeacherMove, onTeacherPoint, onTeacherReact, setTeacher, teacherMove, useTeacher, type Move, type PointAt, type Side } from './store'
 import { teacherModel, teacherPortrait, UNNAMED, type TeacherInfo } from './teachers'
+import { ActionMenu } from '@/components/sc/dropdown'
 import './teacher.css'
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -175,68 +176,19 @@ interface MenuItem {
   run: () => void
 }
 
-/** Everything else she can do, in one small menu above her bar (arrow keys move, Escape closes). */
+/** Everything else she can do, in one small menu above her bar (the dropdown pack: arrows, type-ahead, Escape). */
 function TeacherMenu({ name, items }: { name: string; items: MenuItem[] }) {
-  const [open, setOpen] = useState(false)
-  const btn = useRef<HTMLButtonElement>(null)
-  const list = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()
-    const away = (e: PointerEvent) => {
-      if (!list.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(false)
-    }
-    document.addEventListener('pointerdown', away, true)
-    return () => document.removeEventListener('pointerdown', away, true)
-  }, [open])
-  const onKey = (e: React.KeyboardEvent) => {
-    const all = [...(list.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]') ?? [])]
-    const i = all.indexOf(document.activeElement as HTMLButtonElement)
-    const go = e.key === 'ArrowDown' ? (i + 1) % all.length : e.key === 'ArrowUp' ? (i - 1 + all.length) % all.length : e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : -1
-    if (go >= 0) {
-      e.preventDefault()
-      all[go]?.focus()
-    } else if (e.key === 'Escape' || e.key === 'Tab') {
-      if (e.key === 'Escape') e.preventDefault()
-      setOpen(false)
-      btn.current?.focus()
-    }
-  }
   return (
-    <>
-      <button
-        ref={btn}
-        type="button"
-        className="tch-btn"
-        data-on={open ? '' : undefined}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-label={`More with ${name}`}
-        title="More"
-        onClick={() => setOpen((v) => !v)}
-      >
-        <MoreHorizontal aria-hidden="true" />
-      </button>
-      {open && (
-        <div ref={list} className="tch-menu" role="menu" aria-label={`More with ${name}`} onKeyDown={onKey}>
-          {items.map((it) => (
-            <button
-              key={it.id}
-              type="button"
-              role="menuitem"
-              tabIndex={-1}
-              onClick={() => {
-                setOpen(false)
-                it.run()
-              }}
-            >
-              <it.icon aria-hidden="true" />
-              {it.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </>
+    <ActionMenu
+      side="top"
+      title={`More with ${name}`}
+      trigger={
+        <button type="button" className="tch-btn" aria-label={`More with ${name}`} title="More">
+          <MoreHorizontal aria-hidden="true" />
+        </button>
+      }
+      items={items.map((it) => ({ key: it.id, label: it.label, icon: <it.icon />, onSelect: it.run }))}
+    />
   )
 }
 
