@@ -41,6 +41,28 @@ export const JOBS_TABS = (here: 'feed' | 'psu' | 'companies' | 'tracker'): PageT
   { label: 'My tracker', to: '/jobs/tracker', current: here === 'tracker' },
 ]
 
+/** Newest first reads best in day groups: Today, This week, Earlier (by the posting date, else first seen). Other sorts stay one list. */
+function dayGroups<T extends { postedAt: string | null; firstSeen: string }>(items: T[], byDay: boolean): { label: string; items: { job: T; i: number }[] }[] {
+  const all = items.map((job, i) => ({ job, i }))
+  if (!byDay) return [{ label: '', items: all }]
+  const start = new Date()
+  start.setHours(0, 0, 0, 0)
+  const today = start.getTime()
+  const week = today - 6 * 86400e3
+  const groups = [
+    { label: 'Today', items: [] as { job: T; i: number }[] },
+    { label: 'This week', items: [] as { job: T; i: number }[] },
+    { label: 'Earlier', items: [] as { job: T; i: number }[] },
+  ]
+  for (const x of all) {
+    const t = Date.parse(x.job.postedAt || x.job.firstSeen)
+    groups[t >= today ? 0 : t >= week ? 1 : 2].items.push(x)
+  }
+  const kept = groups.filter((g) => g.items.length)
+  // One group alone needs no heading.
+  return kept.length === 1 ? [{ label: '', items: kept[0].items }] : kept
+}
+
 const SORTS: { value: Sort | ''; label: string }[] = [
   { value: '', label: 'Newest' },
   { value: 'relevance', label: 'Best match' },
@@ -281,13 +303,18 @@ export default function JobsFeedPage() {
             text={applied.length ? 'Remove a filter, or look Everywhere instead of only in India.' : f.q ? 'Try a shorter search, or a skill such as React.' : 'Openings are checked about once an hour.'}
           />
         ) : (
-          <div className="jb-items" role="list" aria-label="Openings">
-            {feed.items.map((job, i) => (
-              <div role="listitem" key={job.id}>
-                <JobRow job={job} index={i} saved={!!tracker.states[job.id]} onSave={save} />
+          dayGroups(feed.items, !f.sort).map((g) => (
+            <section key={g.label || 'all'} className="jb-day" aria-label={g.label || undefined}>
+              {g.label && <h2 className="jb-day-head">{g.label}</h2>}
+              <div className="jb-items" role="list" aria-label={g.label ? `Openings posted ${g.label.toLowerCase()}` : 'Openings'}>
+                {g.items.map(({ job, i }) => (
+                  <div role="listitem" key={job.id}>
+                    <JobRow job={job} index={i} saved={!!tracker.states[job.id]} onSave={save} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </section>
+          ))
         )}
         <div ref={endRef} className="jb-end">
           {feed.loadingMore ? 'Loading more…' : feed.items.length && feed.items.length >= feed.total && feed.total > 8 ? `That's all ${fmtCount(feed.total)}.` : ''}

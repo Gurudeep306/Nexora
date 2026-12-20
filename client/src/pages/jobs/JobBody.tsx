@@ -42,13 +42,13 @@ function placesText(o: JobDetail['opening']): string {
   return uniq.length ? uniq.join(', ') : o.workplace === 'remote' ? 'Remote' : ''
 }
 
-/** "Apply on Kestrel Pay's site": the button names where it goes. */
+/** "Apply", with the destination host under it: the button names where it goes. */
 export function ApplyButton({ url, company, block }: { url: string; company?: string; block?: boolean }) {
   const host = hostOf(url)
   return (
     <a className="jb-apply" data-block={block || undefined} href={url} target="_blank" rel="noopener noreferrer nofollow" title={`Opens ${host || 'the company site'} in a new tab`}>
       <span className="jb-apply-label">
-        Apply on {company ? `${company}'s site` : host}
+        {host ? 'Apply' : `Apply on ${company ? `${company}'s site` : 'the company site'}`}
         <ArrowUpRight aria-hidden="true" />
       </span>
       {host && <span className="jb-apply-host">{host}</span>}

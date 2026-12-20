@@ -126,6 +126,9 @@
 /* One surface; rows divided by hairlines; generous space. */
 :root[data-ui='ink'] .jb-items { display: grid; overflow: hidden; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
 :root[data-ui='ink'] .jb-items > * + * { border-block-start: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .jb-day { display: grid; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .jb-day + .jb-day { margin-block-start: var(--s4); }
+:root[data-ui='ink'] .jb-day-head { margin: 0; padding-inline: var(--s1); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .jb-item {
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--s4);
   padding: 20px 36px 20px 24px; transition: background-color var(--d-hover, 120ms) var(--ease-hover, ease);
