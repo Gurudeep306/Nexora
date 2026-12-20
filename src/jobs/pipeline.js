@@ -202,7 +202,9 @@ async function storeRun(company, source, shaped, { at = nowIso(), keep = [] } = 
     let id = byExternal.get(ext);
     let row = id ? byId.get(id) || (await get('SELECT id, content_hash FROM jobs_openings WHERE id = ?', [id])) : null;
     if (!row) {
-      const dup = findDuplicate(o, open.filter((x) => !seenIds.has(x.id)));
+      // Openings already seen in this run count too: one feed often lists a job
+      // twice (once per city, or a repost with the same requisition id).
+      const dup = findDuplicate(o, open);
       if (dup) {
         id = dup.row.id;
         counts.joined++;
