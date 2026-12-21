@@ -101,7 +101,7 @@ test('sets: sections in order, Continue, progress and the company index', async 
 test('the Ink pages are their own chunks behind useInk()', () => {
   for (const [page, ink] of [['ProblemsPage', 'ProblemsInk'], ['ProblemSetsPage', 'ProblemSetsInk'], ['ProblemSetPage', 'ProblemSetInk']]) {
     const src = fs.readFileSync(path.join(CLIENT, 'pages', `${page}.tsx`), 'utf8');
-    assert.match(src, new RegExp(`lazy\\(\\(\\) => import\\('\\./problems/${ink}'\\)\\)`), page);
+    assert.match(src, new RegExp(`(?:lazy|pageLazy)\\(\\(\\) => import\\('\\./problems/${ink}'\\)[,)]`), page);
     // Problems has one look since lane P-B removed its old side; the sets pages still choose.
     if (page === 'ProblemsPage') assert.doesNotMatch(src, /useInk|ClassicProblems/, page);
     else assert.match(src, /useInk\(\)/, page);

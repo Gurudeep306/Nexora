@@ -3,7 +3,7 @@
    only; rows come from the learn kit, the subject index from
    components/courses/course-index.css. */
 
-:root[data-ui='ink'] .cx-finder { inline-size: min(18rem, 100%); }
+:root[data-ui='ink'] .cx-finder { inline-size: 18rem; max-inline-size: 100%; } /* a plain width, so the header does not wrap until the font arrives */
 :root[data-ui='ink'] .cx-index { display: flex; flex-direction: column; gap: var(--s8); }
 :root[data-ui='ink'] .cx-group { display: flex; flex-direction: column; gap: var(--s2); }
 :root[data-ui='ink'] .cx-h2 { margin: 0; font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
