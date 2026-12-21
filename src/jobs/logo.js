@@ -37,6 +37,20 @@ const FAILED_MS = 3 * 86400e3;
 
 const failed = new Map(); // id → time of the last failure
 const MIN_PX = 96;
+const SMALL_PX = 48; // the last resort from a company's own site
+// When the rules for finding a logo improve, companies left without one are
+// tried again at once instead of after three days (2: small icons and the
+// usual icon addresses, 2026-12-21).
+const RULES_VERSION = 2;
+let rulesChecked = false;
+async function applyNewRules() {
+  if (rulesChecked) return;
+  rulesChecked = true;
+  const row = await get("SELECT value FROM jobs_settings WHERE key = 'logo_rules_v'").catch(() => null);
+  if (Number(row?.value) >= RULES_VERSION) return;
+  await run("UPDATE jobs_companies SET logo_checked_at = NULL WHERE logo_source = 'none'").catch(() => {});
+  await run("INSERT INTO jobs_settings (key, value) VALUES ('logo_rules_v', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", [String(RULES_VERSION)]).catch(() => {});
+}
 
 let brand = null;
 function brandIcons() {
@@ -162,12 +176,17 @@ async function siteIcon(company) {
   // Reserved names (RFC 2606) never resolve: no request for them.
   if (!company.domain || /\.(example|test|invalid|localhost)$/i.test(company.domain)) return null;
   const base = `https://${company.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '')}/`;
-  let links = [new URL('/apple-touch-icon.png', base).toString()];
+  // The usual icon addresses, tried after what the page itself declares (and
+  // alone when the home page refuses readers, as amazon.com does).
+  const usual = ['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png', '/favicon.svg', '/android-chrome-192x192.png', '/icon-192.png', '/favicon.png'].map((x) => new URL(x, base).toString());
+  let links = usual;
   try {
     const page = await getText(base, { maxBytes: 1.5 * 1024 * 1024, timeoutMs: 12000 });
-    links = iconLinks(page.text, page.url || base);
-  } catch { /* try the usual address only */ }
-  for (const href of links.slice(0, 7)) {
+    links = [...new Set([...iconLinks(page.text, page.url || base).slice(0, 7), ...usual])];
+  } catch { /* the usual addresses only */ }
+  // A small icon is kept as a last resort: a 48–95 px logo reads better than initials.
+  let small = null;
+  for (const href of links.slice(0, 12)) {
     try {
       const r = await getBuffer(href, { maxBytes: MAX_BYTES, timeoutMs: 12000 });
       const type = sniff(r.body);
@@ -176,13 +195,16 @@ async function siteIcon(company) {
         if (!safeSvg(r.body)) continue;
       } else {
         const w = pixelWidth(r.body, type);
-        if (w != null && w < MIN_PX) continue;
         if (w == null && type !== 'image/jpeg') continue;
+        if (w != null && w < MIN_PX) {
+          if (w >= SMALL_PX && (!small || w > small.w)) small = { body: r.body, type, from: href, w };
+          continue;
+        }
       }
       return { body: r.body, type, from: href };
     } catch { /* next candidate */ }
   }
-  return null;
+  return small ? { body: small.body, type: small.type, from: small.from } : null;
 }
 
 /* ── The database copy ──────────────────────────────────────────────── */
@@ -355,6 +377,7 @@ async function logoFor(company) {
  */
 async function prefetch({ limit = 40, concurrency = 3, now = Date.now() } = {}) {
   await ensureTable();
+  await applyNewRules();
   const old = new Date(now - FRESH_MS).toISOString();
   const retry = new Date(now - FAILED_MS).toISOString();
   const rows = await all(
