@@ -314,7 +314,7 @@ async function runBoard(source) {
 const SLOT_MS = 20e3;
 const HOUSEKEEPING_MS = 10 * 60e3;
 // Requests at once per job system (one company = one slot of its system).
-const HOST_LIMIT = { greenhouse: 2, lever: 2, ashby: 2, smartrecruiters: 2, workable: 2, recruitee: 2, personio: 2, workday: 1, amazon: 1 };
+const HOST_LIMIT = { greenhouse: 2, lever: 2, ashby: 2, smartrecruiters: 2, workable: 2, recruitee: 2, personio: 2, workday: 1, amazon: 1, phenom: 1, google: 1, pages: 1 };
 const DEFAULTS = { paused: '0', base_minutes: '60', concurrency: '8' };
 
 const running = new Map(); // company id → { id, name, kind, since }
