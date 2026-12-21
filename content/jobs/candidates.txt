@@ -1282,3 +1282,53 @@ Doubtnut | doubtnut.com
 Embibe | embibe.com
 Tricog | tricog.com
 HackerRank | hackerrank.com
+Visa | visa.com | visa
+ServiceNow | servicenow.com | servicenow
+Bosch | bosch.com | boschgroup,bosch
+Publicis Sapient | publicissapient.com | publicisgroupe,publicissapient
+Nagarro | nagarro.com
+Experian | experian.com
+Nielsen | nielsen.com | nielseniq,nielsen
+Ubisoft | ubisoft.com
+Infogain | infogain.com
+Mphasis | mphasis.com
+Zensar | zensar.com | zensartechnologies
+Persistent Systems | persistent.com | persistentsystems,persistent
+Coforge | coforge.com
+Hexaware | hexaware.com | hexawaretechnologies
+Tata Elxsi | tataelxsi.com
+KPIT | kpit.com | kpittechnologies
+Cyient | cyient.com
+Siemens | siemens.com
+Philips | philips.com
+Schneider Electric | se.com | schneiderelectric
+Honeywell | honeywell.com
+GE Healthcare | gehealthcare.com
+Synopsys | synopsys.com
+Cadence | cadence.com | cadencedesignsystems
+Micron | micron.com | microntechnology
+AMD | amd.com
+Arm | arm.com
+Infineon | infineon.com
+NXP | nxp.com | nxpsemiconductors
+Texas Instruments | ti.com | texasinstruments
+Analog Devices | analog.com | analogdevices
+Marvell | marvell.com | marvelltechnology
+Juniper Networks | juniper.net | junipernetworks
+VMware | vmware.com
+Dell | dell.com | delltechnologies
+Lenovo | lenovo.com
+Ciena | ciena.com
+Ericsson | ericsson.com
+Nokia | nokia.com
+Amdocs | amdocs.com
+Optum | optum.com | unitedhealthgroup
+American Express | americanexpress.com | amex
+Barclays | barclays.com
+Deutsche Bank | db.com | deutschebank
+HSBC | hsbc.com
+Wells Fargo | wellsfargo.com
+Fidelity | fidelity.com | fidelityinvestments
+State Street | statestreet.com
+Societe Generale | societegenerale.com | societegenerale
+BNY | bny.com | bnymellon
