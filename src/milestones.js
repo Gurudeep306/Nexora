@@ -156,16 +156,36 @@ function buildMilestones(rows, shares, { own = true, nextCount = 5 } = {}) {
   }
   const open = visible.filter((i) => !i.earnedAt);
   // Closest first: most of the way there, then fewest left, then the most common.
-  const next = open
+  // At the same distance, milestones earned here come before ones that need a
+  // rating on another judge, so a new member's "Next" is not five outside ratings.
+  const away = (i) => (i.group === "elsewhere" ? 1 : 0);
+  const order = new Map(open.map((i, n) => [i, n]));
+  const ranked = open
     .slice()
     .sort(
       (a, b) =>
         b.progress / b.target - a.progress / a.target ||
+        away(a) - away(b) ||
         a.remaining - b.remaining ||
         (b.share ?? 0) - (a.share ?? 0) ||
-        a.name.localeCompare(b.name),
-    )
-    .slice(0, nextCount);
+        // Then the catalogue's own order, which runs from first steps to the hardest.
+        order.get(a) - order.get(b),
+    );
+  // At most two from one group while others are open, so "Next" is a mix
+  // (a first solve, a streak, a lesson) rather than four rating steps in a row.
+  const picked = new Set();
+  const perGroup = {};
+  for (const i of ranked) {
+    if (picked.size >= nextCount) break;
+    if ((perGroup[i.group] || 0) >= 2) continue;
+    picked.add(i);
+    perGroup[i.group] = (perGroup[i.group] || 0) + 1;
+  }
+  for (const i of ranked) {
+    if (picked.size >= nextCount) break;
+    picked.add(i);
+  }
+  const next = ranked.filter((i) => picked.has(i));
   const groups = {};
   for (const i of visible) {
     const g = (groups[i.group] ||= { group: i.group, total: 0, earned: 0 });

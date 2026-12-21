@@ -126,3 +126,29 @@ test('seedMilestoneNames fills plain names and the hidden flags once', async () 
   await m.seedMilestoneNames({ all, run });
   assert.equal(writes, 0, 'nothing rewritten on the next boot');
 });
+
+test('"Next" puts milestones earned here before outside ratings at the same distance', () => {
+  const rows = [
+    row('cf_1400', { category: 'platforms', target: 1, progress: 0 }),
+    row('gh', { category: 'platforms', target: 1, progress: 0 }),
+    row('solve_10', { target: 10, progress: 0 }),
+    row('streak_3', { category: 'streak', target: 3, progress: 0 }),
+  ];
+  const v = m.buildMilestones(rows, null, { nextCount: 2 });
+  assert.deepEqual(v.next.map((i) => i.id).sort(), ['solve_10', 'streak_3']);
+});
+
+test('"Next" mixes groups: at most two from one group while others are open', () => {
+  const rows = [
+    row('r1', { category: 'rating', target: 1 }),
+    row('r2', { category: 'rating', target: 1 }),
+    row('r3', { category: 'rating', target: 1 }),
+    row('r4', { category: 'rating', target: 1 }),
+    row('first', { category: 'milestone', target: 1 }),
+    row('s10', { target: 10 }),
+  ];
+  const v = m.buildMilestones(rows, null);
+  assert.equal(v.next.length, 5);
+  assert.equal(v.next.filter((i) => i.group === 'rating').length, 3);
+  assert.ok(v.next.some((i) => i.id === 'first') && v.next.some((i) => i.id === 's10'));
+});
