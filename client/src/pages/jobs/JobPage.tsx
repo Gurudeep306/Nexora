@@ -5,7 +5,7 @@
   company and like it. On a phone: one column with Apply fixed at the bottom.
   The page publishes JobPosting structured data with the official apply link.
 */
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { Illustrated } from '@/components/page/Illustrated'
@@ -17,13 +17,16 @@ import { useCrumbs } from '@/components/shell/crumbsStore'
 import { useViewport } from '@/components/shell/useViewport'
 import { useApi } from '@/hooks/useApi'
 import { useSite } from '@/context/SiteContext'
-import { Pencil } from '@/components/icon/lucide'
+import { Pencil, Send } from '@/components/icon/lucide'
 import { ApplyButton, ApplyPanel, Description, Hero, Highlights, TrustLine, Versions } from './JobBody'
 import { JobRow } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
 import { companyHref, jobHref, type JobDetail } from './jobsData'
 import './jobs.css'
+
+// Staff only: loaded when staff open it, so the page stays light for everyone else.
+const PostJobDialog = lazy(() => import('@/components/admin/console/ink/TelegramPost').then((m) => ({ default: m.PostJobDialog })))
 
 const REASONS: { id: string; label: string }[] = [
   { id: 'closed', label: 'It has closed' },
@@ -69,6 +72,7 @@ export default function JobPage() {
   const wide = vp === 'desktop' || vp === 'wide'
   const [share, setShare] = useState(false)
   const [report, setReport] = useState(false)
+  const [tg, setTg] = useState(false)
   const o = d.data?.opening
 
   useCrumbs(o ? [{ label: 'Openings', to: '/jobs' }, ...(d.data?.company ? [{ label: d.data.company.name, to: companyHref(d.data.company.id) }] : []), { label: o.title }] : null)
@@ -135,7 +139,12 @@ export default function JobPage() {
               <Link className="jo-staff-link" to={`/admin/jobs?tab=edit&id=${o.id}`}>
                 <Pencil aria-hidden="true" /> Edit this opening
               </Link>
-              <span>Staff only. The company's version is kept.</span>
+              {o.status === 'open' && (
+                <button type="button" className="jo-staff-link" onClick={() => setTg(true)}>
+                  <Send aria-hidden="true" /> Post to Telegram
+                </button>
+              )}
+              <span>Staff only.</span>
             </p>
           )}
           <Description data={d.data} />
@@ -191,6 +200,11 @@ export default function JobPage() {
         </DialogContent>
       </Dialog>
       <ReportDialog id={o.id} open={report} onOpenChange={setReport} signedIn={tracker.signedIn} />
+      {canEdit && tg && (
+        <Suspense fallback={null}>
+          <PostJobDialog id={o.id} open={tg} onOpenChange={setTg} />
+        </Suspense>
+      )}
     </div>
   )
 }

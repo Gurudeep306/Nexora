@@ -121,7 +121,12 @@ test('posts only what is new since it was switched on, a few at a time, the rest
   // Each job is a picture (the card) with the details as its caption, and buttons.
   assert.equal(tg.sent()[0].method, 'sendPhoto');
   assert.ok(tg.sent()[0].body.photo instanceof Blob && tg.sent()[0].body.photo.size > 5000, 'the card is a real PNG');
-  assert.deepEqual(tg.sent()[0].body.reply_markup.inline_keyboard.flat().map((b) => b.text), ['Apply on NexoraGuru', 'Share', 'More jobs']);
+  // Apply goes straight to the company's own page; the details page needs no sign-in.
+  const keys = tg.sent()[0].body.reply_markup.inline_keyboard;
+  assert.deepEqual(keys.flat().map((b) => b.text), ['Apply now', 'Full details', 'Share', 'More jobs']);
+  assert.match(keys[0][0].url, /^https:\/\/boards\.greenhouse\.io\/acme\/jobs\/n4$/);
+  // Pay the employer did not state is said plainly, never guessed.
+  assert.match(texts[0], /<b>CTC:<\/b> Not disclosed by the company/);
   assert.match(texts[0], /#Bengaluru/);
   assert.match(texts[3], /3 more new tech jobs in India/);
   const all3 = texts.join('\n');
@@ -266,6 +271,31 @@ test('"Post now" works while automatic posting is off', async () => {
   const tg = fakeTelegram();
   const r = await T.step({ force: true, fetchImpl: tg.fetchImpl, gapMs: 0 });
   assert.notEqual(r.skipped, 'off');
+});
+
+test('the owner\'s own filters choose what automatic posting sends, and every run is logged', async () => {
+  const o = (over) => ({ title: 'Backend Engineer', company: 'Acme', places: JSON.stringify([{ city: 'Pune', country: 'IN' }]), skills: '[]', ...over });
+  assert.equal(T.passesFilters(o({ exp_min: 0 }), { exp: ['0-1'] }), true);
+  assert.equal(T.passesFilters(o({ exp_min: null, level: 'entry' }), { exp: ['0-1'] }), true, 'a fresher role with no years stated counts as fresher');
+  assert.equal(T.passesFilters(o({ exp_min: 4 }), { exp: ['0-1', '1-3'] }), false);
+  assert.equal(T.passesFilters(o({ exp_min: 6 }), { exp: ['5+'] }), true);
+  assert.equal(T.passesFilters(o({}), { payOnly: true }), false);
+  assert.equal(T.passesFilters(o({ pay_inr_max: 1.2e6 }), { ctcMin: 10 }), true);
+  assert.equal(T.passesFilters(o({ pay_inr_max: 6e5 }), { ctcMin: 10 }), false);
+  assert.equal(T.passesFilters(o({ workplace: 'remote' }), { workplaces: ['hybrid'] }), false);
+  assert.equal(T.passesFilters(o({}), { cities: ['pune'] }), true);
+  assert.equal(T.passesFilters(o({}), { cities: ['delhi'] }), false);
+  assert.equal(T.passesFilters(o({ skills: JSON.stringify([{ name: 'Golang' }]) }), { include: ['golang'] }), true);
+  assert.equal(T.passesFilters(o({ title: 'Senior Backend Engineer' }), { exclude: ['senior'] }), false);
+  // Saved from Admin, cleaned.
+  const v = await T.save({ exp: ['0-1', 'bogus'], ctcMin: 6, include: 'Python, Go ,  ', exclude: ['Senior'], workplaces: ['remote', 'mars'] }, 'owner');
+  assert.deepEqual([v.exp, v.ctcMin, v.include, v.exclude, v.workplaces], [['0-1'], 6, ['python', 'go'], ['senior'], ['remote']]);
+  await T.save({ exp: [], ctcMin: 0, include: [], exclude: [], workplaces: [], enabled: true }, 'owner');
+  await T.step({ fetchImpl: fakeTelegram().fetchImpl, gapMs: 0 });
+  const st = await T.status();
+  assert.ok(st.runs.length >= 1, 'each run is in the activity');
+  assert.ok(st.runs[0].note || st.runs[0].posted >= 0);
+  assert.ok(st.lastAutoAt && st.nextAutoAt);
 });
 
 test.after(async () => {

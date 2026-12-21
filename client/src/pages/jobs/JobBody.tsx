@@ -103,7 +103,8 @@ export function Highlights({ data }: { data: JobDetail }) {
   const items = [
     o.pay?.text ? { k: 'Pay', v: o.pay.text, q: o.pay.quote } : null,
     o.exp ? { k: 'Experience', v: expText(o.exp), q: o.exp.quote } : o.levelLabel ? { k: 'Level', v: o.levelLabel, q: null } : null,
-    o.typeLabel ? { k: 'Job type', v: o.typeLabel, q: null } : null,
+    // "Internship" once, not as both level and type: show where instead.
+    o.typeLabel && !(!o.exp && o.levelLabel === o.typeLabel) ? { k: 'Job type', v: o.typeLabel, q: null } : placesText(o) ? { k: 'Location', v: placesText(o), q: null } : null,
     o.closesAt ? { k: 'Apply by', v: fmtDate(o.closesAt, true), q: null } : o.postedAt ? { k: 'Posted', v: fmtDate(o.postedAt, true), q: null } : null,
   ].filter(Boolean) as { k: string; v: string | null; q: string | null | undefined }[]
   if (!items.length) return null
@@ -127,7 +128,7 @@ export function ApplyPanel({ data, track, onSave, onShare, onReport, saving }: {
     { k: 'Experience', v: o.exp ? expText(o.exp) : null, q: o.exp?.quote },
     { k: 'Pay', v: o.pay?.text ?? null, q: o.pay?.quote },
     { k: 'Level', v: o.levelLabel },
-    { k: 'Job type', v: o.typeLabel },
+    { k: 'Job type', v: o.typeLabel && o.typeLabel !== o.levelLabel ? o.typeLabel : null },
     { k: 'Work mode', v: o.workplace ? WORKPLACE_LABEL[o.workplace] ?? o.workplace : null },
     { k: 'Locations', v: placesText(o) || null },
     { k: 'Team', v: o.department },

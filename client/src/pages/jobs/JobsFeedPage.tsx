@@ -339,7 +339,8 @@ export default function JobsFeedPage() {
             text={applied.length ? 'Remove a filter, or look Everywhere instead of only in India.' : f.q ? 'Try a shorter search, or a skill such as React.' : 'Openings are checked about once an hour.'}
           />
         ) : (
-          (f.sort ? dayGroups(feed.items, f.sort === 'new') : stepGroups(feed.items)).map((g) => (
+          // A search with no order chosen is sorted by best match on the server: one list, no level steps.
+          (f.sort || f.q ? dayGroups(feed.items, f.sort === 'new') : stepGroups(feed.items)).map((g) => (
             <section key={`${g.label}-${g.items[0]?.i ?? 0}`} className="jb-day" aria-label={g.label || undefined}>
               {g.label && <h2 className="jb-day-head">{g.label}</h2>}
               <div className="jb-items" role="list" aria-label={g.label ? (f.sort === 'new' ? `Openings posted ${g.label.toLowerCase()}` : g.label) : 'Openings'}>

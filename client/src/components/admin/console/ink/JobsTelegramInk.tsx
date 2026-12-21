@@ -17,13 +17,12 @@
   Dialog, ConfirmDialog, Dropdown, Input, SearchInput, Segmented, SwitchField,
   ToggleGroup.
 */
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { CalendarClock, ExternalLink, Eye, Send, Trash2, X } from '@/components/icon/lucide'
+import { CalendarClock, ExternalLink, Eye, RefreshCw, Send, Trash2, X } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
 import { Checkbox } from '@/components/sc/checkbox'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
-import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/sc/dialog'
 import { Dropdown } from '@/components/sc/dropdown'
 import { Input } from '@/components/sc/input'
 import { Segmented } from '@/components/sc/segmented'
@@ -31,10 +30,11 @@ import { SwitchField } from '@/components/sc/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/components/sc/toggle-group'
 import { SearchInput } from '@/components/ui/Input'
 import { useApi } from '@/hooks/useApi'
-import { api, apiUrl } from '@/lib/api'
+import { api } from '@/lib/api'
 import { ago } from '../../format'
 import { jobHref } from '@/pages/jobs/jobsData'
 import { LogoThumb } from './JobsLogoInk'
+import { PostPreview, soon, when } from './TelegramPost'
 
 interface TgStatus {
   enabled: boolean
@@ -55,12 +55,24 @@ interface TgStatus {
   markClosed: boolean
   lastError: string | null
   lastErrorAt: string | null
-  options: { families: { id: string; label: string }[]; levels: string[] }
+  options: { families: { id: string; label: string }[]; levels: string[]; exp: string[]; workplaces: string[] }
   today: number
   waiting: number
   digestAt: string | null
   recent: { opening_id: number; at: string; kind: 'post' | 'manual' | 'digest'; mode: 'photo' | 'text' | null; closed_at: string | null; deleted_at: string | null; message_id: number | null; by_user: string | null; title: string | null; company: string | null }[]
   queue: { id: number; opening_id: number; send_at: string; state: 'waiting' | 'failed'; error: string | null; added_by: string | null; title: string | null; company: string | null }[]
+  exp: string[]
+  payOnly: boolean
+  ctcMin: number
+  workplaces: string[]
+  cities: string[]
+  include: string[]
+  exclude: string[]
+  newAll: number
+  runs: { id: number; at: string; trigger: 'auto' | 'now'; found: number; matched: number; posted: number; digest: number; closed: number; note: string | null }[]
+  next: { id: number; title: string; company: string; exp: string; pay: string | null; place: string }[]
+  lastAutoAt: string | null
+  nextAutoAt: string | null
 }
 
 interface PickItem {
@@ -76,14 +88,6 @@ interface PickItem {
   closesAt: string | null
   posted: string | null
   queued: string | null
-}
-
-interface Preview {
-  id: number
-  style: 'card' | 'text'
-  caption: string
-  buttons: { text: string; url: string }[][]
-  visible: boolean
 }
 
 type View = 'send' | 'queue' | 'auto' | 'bot'
@@ -107,6 +111,9 @@ const EVERY = [
   { v: 60, label: 'One every hour' },
   { v: 120, label: 'One every 2 hours' },
 ]
+const EXP_LABEL: Record<string, string> = { '0-1': 'Fresher (0–1 year)', '1-3': '1–3 years', '3-5': '3–5 years', '5+': '5+ years' }
+const WORK_LABEL: Record<string, string> = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' }
+const CTC_MIN = [0, 3, 6, 10, 15, 20, 30, 50]
 const PER_RUN = [2, 4, 6, 10, 15]
 const PER_DAY = [10, 20, 40, 80, 150]
 const DIGEST = [
@@ -117,101 +124,6 @@ const DIGEST = [
   { v: 12, label: 'Twice a day' },
   { v: 24, label: 'Once a day' },
 ]
-
-const when = (iso: string) =>
-  new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' })
-
-/** A local date-time for <input type="datetime-local">, an hour from now, on the quarter hour. */
-function soon(): string {
-  const d = new Date(Date.now() + 3600e3)
-  d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15, 0, 0)
-  const p = (n: number) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
-}
-
-/** Telegram's HTML (b, s, i, a only; written by our server with every value escaped) as React. */
-function TgText({ html }: { html: string }) {
-  const decode = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
-  const parts: ReactNode[] = []
-  const re = /<(b|s|i)>([\s\S]*?)<\/\1>|<a href="([^"]*)">([\s\S]*?)<\/a>/g
-  let last = 0
-  let m: RegExpExecArray | null
-  let k = 0
-  while ((m = re.exec(html))) {
-    if (m.index > last) parts.push(decode(html.slice(last, m.index)))
-    if (m[1] === 'b') parts.push(<strong key={k++}>{decode(m[2])}</strong>)
-    else if (m[1] === 's') parts.push(<s key={k++}>{decode(m[2])}</s>)
-    else if (m[1] === 'i') parts.push(<em key={k++}>{decode(m[2])}</em>)
-    else parts.push(<a key={k++} href={decode(m[3])} target="_blank" rel="noreferrer">{decode(m[4])}</a>)
-    last = m.index + m[0].length
-  }
-  if (last < html.length) parts.push(decode(html.slice(last)))
-  // Hashtags look like Telegram's.
-  return (
-    <>
-      {parts.map((p, i) =>
-        typeof p === 'string' ? (
-          <Fragment key={`t${i}`}>{p.split(/(#[A-Za-z][A-Za-z0-9_]*)/g).map((x, j) => (x.startsWith('#') ? <span key={j} className="jbt-tag">{x}</span> : x))}</Fragment>
-        ) : (
-          p
-        ),
-      )}
-    </>
-  )
-}
-
-/** The picture card, faded in once drawn (the server draws it on request). */
-function CardImage({ id }: { id: number }) {
-  const [loaded, setLoaded] = useState(false)
-  return (
-    <div className="jbt-bubble-img" data-loaded={loaded || undefined}>
-      <img src={apiUrl(`/api/jobs/admin/telegram/card/${id}.png`)} alt="The job's picture card" width={1200} height={630} onLoad={() => setLoaded(true)} />
-    </div>
-  )
-}
-
-/** One post as it will look in the channel. */
-function PostPreview({ id, onClose }: { id: number | null; onClose: () => void }) {
-  const pv = useApi(() => (id ? api.get<Preview>(`/api/jobs/admin/telegram/preview/${id}`) : Promise.resolve(null)), [id])
-  return (
-    <Dialog open={id != null} onOpenChange={(o) => !o && onClose()} guard={false}>
-      <DialogContent size="md" className="jbt-preview-dialog">
-        <DialogHeader>
-          <DialogTitle>Post preview</DialogTitle>
-          <DialogDescription>What the channel will show for this job.</DialogDescription>
-        </DialogHeader>
-        <DialogBody>
-          {pv.error ? (
-            <p className="jbk-error" role="alert">{pv.error}</p>
-          ) : !pv.data ? (
-            <div className="jbk-skel" />
-          ) : (
-            <div className="jbt-bubble-wrap">
-              {!pv.data.visible && <p className="jbk-error">This job is no longer open on the site, so it won't be sent.</p>}
-              <div className="jbt-bubble">
-                {pv.data.style === 'card' && <CardImage key={pv.data.id} id={pv.data.id} />}
-                <div className="jbt-bubble-text">
-                  <TgText html={pv.data.caption} />
-                </div>
-              </div>
-              <div className="jbt-bubble-btns">
-                {pv.data.buttons.map((row, i) => (
-                  <div key={i}>
-                    {row.map((b) => (
-                      <a key={b.text} href={b.url} target="_blank" rel="noreferrer">
-                        {b.text} <ExternalLink aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </DialogBody>
-      </DialogContent>
-    </Dialog>
-  )
-}
 
 /* ── Send jobs ───────────────────────────────────────────────────────────── */
 
@@ -550,15 +462,110 @@ function QueueView({ s, act, busy }: { s: TgStatus; act: (key: string, body: obj
 
 /* ── Automatic ───────────────────────────────────────────────────────────── */
 
+/** Words typed with commas, saved on Enter or Save. */
+function WordsField({ id, label, hint, value, onSave, busy }: { id: string; label: string; hint: string; value: string[]; onSave: (v: string) => void; busy: boolean }) {
+  const [text, setText] = useState<string | null>(null)
+  const shown = text ?? value.join(', ')
+  const dirty = text != null && text !== value.join(', ')
+  return (
+    <div className="jbf-field">
+      <label htmlFor={id}>{label}</label>
+      <div className="jbt-words">
+        <Input
+          id={id}
+          value={shown}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && dirty) {
+              e.preventDefault()
+              onSave(shown)
+              setText(null)
+            }
+          }}
+          placeholder={hint}
+          aria-describedby={`${id}-h`}
+          autoComplete="off"
+        />
+        <Button size="sm" variant="outline" disabled={!dirty || busy} onClick={() => { onSave(shown); setText(null) }}>Save</Button>
+      </div>
+      <small id={`${id}-h`} className="jbk-sub">Separate with commas. Empty means any.</small>
+    </div>
+  )
+}
+
+/** What automatic posting did, run by run, and what it posts next. */
+function Activity({ s }: { s: TgStatus }) {
+  const line = (r: TgStatus['runs'][number]) => {
+    const did = [
+      r.posted ? `posted ${r.posted}` : '',
+      r.digest ? `round-up of ${r.digest}` : '',
+      r.closed ? `${r.closed} marked closed` : '',
+    ].filter(Boolean).join(' · ')
+    return did || r.note || 'Nothing to post.'
+  }
+  return (
+    <section className="jbk-part" aria-labelledby="jbt-act-h">
+      <div className="jbk-part-head">
+        <div>
+          <h2 id="jbt-act-h">Activity</h2>
+          <p>
+            {s.enabled
+              ? `Checks for new jobs every 10 minutes. ${s.lastAutoAt ? `Last check ${ago(s.lastAutoAt)}` : 'First check within 10 minutes'}${s.nextAutoAt && Date.parse(s.nextAutoAt) > Date.now() ? `, next at ${when(s.nextAutoAt)}` : ''}.`
+              : 'Automatic posting is off. Turn it on below to post new jobs by themselves.'}
+          </p>
+        </div>
+      </div>
+      <div className="jbt-act">
+        <div className="jbt-act-col">
+          <h3 className="jbt-h3">Next to post <span className="jbk-sub jbt-inline">{nf.format(s.waiting)} new {s.waiting === 1 ? 'job matches' : 'jobs match'} your filters{s.newAll > s.waiting ? ` (${nf.format(s.newAll - s.waiting)} more left out by them)` : ''}</span></h3>
+          {s.next.length === 0 ? (
+            <p className="jbt-empty">Nothing new yet. New jobs appear here as the fetcher finds them, about every hour per company.</p>
+          ) : (
+            <ul className="jbt-rows">
+              {s.next.map((x) => (
+                <li key={x.id}>
+                  <div className="jbt-row-main">
+                    <a className="jbt-row-title" href={jobHref(x.id, x.title)} target="_blank" rel="noreferrer">{x.title}</a>
+                    <span className="jbk-sub">{[x.company, x.exp, x.pay, x.place].filter(Boolean).join(' · ')}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="jbt-act-col">
+          <h3 className="jbt-h3">Recent runs</h3>
+          {s.runs.length === 0 ? (
+            <p className="jbt-empty">No runs yet.</p>
+          ) : (
+            <ol className="jbt-runs">
+              {s.runs.map((r) => (
+                <li key={r.id} data-did={r.posted || r.digest ? '' : undefined}>
+                  <span className="jbt-run-time">{when(r.at)}</span>
+                  <span className="jbt-run-what">
+                    {line(r)}
+                    {r.trigger === 'now' && <span className="jbt-chip">Post now</span>}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function AutoView({ s, save, busy }: { s: TgStatus; save: (key: string, body: object) => Promise<boolean>; busy: string | null }) {
   const toggleList = (list: string[], all: string[]) => (list.length === 0 || list.length === all.length ? [] : list)
   return (
     <>
+      <Activity s={s} />
       <section className="jbk-part" aria-labelledby="jbt-auto-h">
         <div className="jbk-part-head">
           <div>
-            <h2 id="jbt-auto-h">Automatic posting</h2>
-            <p>Every 10 minutes, new openings the site shows are posted by themselves. Nothing older than when you switch it on, and never one job twice.</p>
+            <h2 id="jbt-auto-h">Automatic posting and its filters</h2>
+            <p>Every 10 minutes, new jobs the site shows that match these filters are posted by themselves. Nothing older than when you switch it on, and never one job twice.</p>
           </div>
         </div>
         <SwitchField
@@ -592,6 +599,38 @@ function AutoView({ s, save, busy }: { s: TgStatus; save: (key: string, body: ob
               <ToggleGroupItem key={l} value={l} variant="outline" size="sm">{LEVEL_LABEL[l] ?? l}</ToggleGroupItem>
             ))}
           </ToggleGroup>
+        </div>
+        <div className="jbt-row">
+          <span id="jbt-exp" className="jbt-label">Experience <small>(none chosen means all)</small></span>
+          <ToggleGroup multiple aria-labelledby="jbt-exp" value={s.exp} onValueChange={(v: string[]) => void save('exp', { exp: v.length === s.options.exp.length ? [] : v })} className="jbt-toggles">
+            {s.options.exp.map((b) => (
+              <ToggleGroupItem key={b} value={b} variant="outline" size="sm">{EXP_LABEL[b] ?? b}</ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+        <div className="jbt-row">
+          <span id="jbt-wp" className="jbt-label">Work mode <small>(none chosen means all)</small></span>
+          <ToggleGroup multiple aria-labelledby="jbt-wp" value={s.workplaces} onValueChange={(v: string[]) => void save('workplaces', { workplaces: v.length === s.options.workplaces.length ? [] : v })} className="jbt-toggles">
+            {s.options.workplaces.map((w) => (
+              <ToggleGroupItem key={w} value={w} variant="outline" size="sm">{WORK_LABEL[w] ?? w}</ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+        <SwitchField className="jbt-switch" label="Only jobs that state pay" description="Leaves out jobs whose company gives no CTC or stipend." checked={s.payOnly} disabled={!!busy} onCheckedChange={(v: boolean) => void save('payOnly', { payOnly: v })} />
+        <div className="jbt-three">
+          <label className="jbf-field">
+            <span>Minimum CTC</span>
+            <Dropdown value={String(s.ctcMin)} onChange={(e) => void save('ctcMin', { ctcMin: Number(e.target.value) })} aria-label="Minimum CTC">
+              {CTC_MIN.map((n) => (
+                <option key={n} value={String(n)}>{n ? `${n}+ LPA (stated in rupees)` : 'Any CTC'}</option>
+              ))}
+            </Dropdown>
+          </label>
+        </div>
+        <div className="jbk-form-two">
+          <WordsField id="jbt-cities" label="Cities" hint="Bengaluru, Hyderabad, Pune" value={s.cities} busy={!!busy} onSave={(v) => void save('cities', { cities: v })} />
+          <WordsField id="jbt-inc" label="Must mention one of" hint="python, react, data" value={s.include} busy={!!busy} onSave={(v) => void save('include', { include: v })} />
+          <WordsField id="jbt-exc" label="Leave out titles with" hint="senior, principal, director" value={s.exclude} busy={!!busy} onSave={(v) => void save('exclude', { exclude: v })} />
         </div>
         <div className="jbt-three">
           <label className="jbf-field">
@@ -784,6 +823,25 @@ export function TelegramTab() {
                   Open channel <ExternalLink aria-hidden="true" />
                 </Button>
               )}
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={!!busy}
+                onClick={async () => {
+                  setBusy('fetch')
+                  setError(null)
+                  try {
+                    await api.post('/api/jobs/admin/fetch', { action: 'all' })
+                    setNote('Fetching every company now. New jobs show up within a few minutes; see the progress in Fetching.')
+                  } catch (e) {
+                    setError((e as Error).message || 'Could not start fetching.')
+                  } finally {
+                    setBusy(null)
+                  }
+                }}
+              >
+                <RefreshCw aria-hidden="true" /> {busy === 'fetch' ? 'Starting…' : 'Fetch all jobs now'}
+              </Button>
               <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void act('test', { action: 'test' }, 'Test post sent. Check the channel.')}>
                 {busy === 'test' ? 'Sending…' : 'Send a test post'}
               </Button>
@@ -812,7 +870,7 @@ export function TelegramTab() {
             <div><dt>Posted today</dt><dd>{nf.format(s.today)}</dd></div>
             <div><dt>Waiting to send</dt><dd>{nf.format(waiting)}</dd></div>
             <div><dt>New, for automatic</dt><dd>{nf.format(s.waiting)}</dd></div>
-            <div><dt>Automatic</dt><dd className="jbf-small">{s.enabled ? `On · up to ${s.perDay} a day` : 'Off'}</dd></div>
+            <div><dt>Automatic</dt><dd className="jbf-small">{s.enabled ? (s.lastAutoAt ? `On · checked ${ago(s.lastAutoAt)}` : 'On · first check soon') : 'Off'}</dd></div>
           </dl>
         )}
         {s.lastError && (

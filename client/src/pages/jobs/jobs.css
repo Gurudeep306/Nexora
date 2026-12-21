@@ -530,7 +530,7 @@
 @media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jo-jump a { transition: none; } }
 /* Staff only: a quiet way into the editor from the opening itself. */
 :root[data-ui='ink'] .jo-staff { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
-:root[data-ui='ink'] .jo-staff-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .jo-staff-link { border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); text-decoration: none; }
 :root[data-ui='ink'] .jo-staff-link:hover { background-color: var(--surface-3, var(--surface-2)); }
 :root[data-ui='ink'] .jo-staff-link svg { inline-size: 14px; block-size: 14px; }
 
@@ -588,3 +588,20 @@
 :root[data-ui='ink'] .jb-list[data-updating] .jb-items { opacity: 0.55; transition: opacity 120ms ease 80ms; pointer-events: none; }
 :root[data-ui='ink'] .jb-list .jb-items { transition: opacity 120ms ease; }
 @media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jb-list .jb-items { transition: none; } }
+/* Visitors without an account (JobsGuestFrame.tsx) */
+:root[data-ui='ink'] .jgf { min-block-size: 100dvh; background-color: var(--bg); }
+:root[data-ui='ink'] .jgf-bar { position: sticky; inset-block-start: 0; z-index: 20; display: flex; align-items: center; gap: var(--s4); max-inline-size: 1200px; margin-inline: auto; padding: var(--s3) var(--s4); background-color: var(--bg); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .jgf-brand { display: inline-flex; align-items: center; gap: var(--s2); min-block-size: 44px; color: var(--text); text-decoration: none; font: var(--w-title) var(--t-ui) / 1 var(--font-ui); }
+:root[data-ui='ink'] .jgf-sub { color: var(--text-3); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .jgf-nav { display: flex; gap: var(--s1); margin-inline-start: auto; }
+:root[data-ui='ink'] .jgf-nav a { display: inline-flex; align-items: center; min-block-size: 36px; padding-inline: var(--s3); border-radius: var(--r-sm); color: var(--text-2); text-decoration: none; font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .jgf-nav a:hover { color: var(--text); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jgf-nav a[aria-current='page'] { color: var(--text); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jgf-main { max-inline-size: 1200px; margin-inline: auto; padding: var(--s5) var(--s4) var(--s8); }
+:root[data-ui='ink'] .jgf-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); max-inline-size: 1200px; margin-inline: auto; padding: var(--s5) var(--s4) var(--s8); color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
+:root[data-ui='ink'] .jgf-foot a { color: var(--link); }
+@media (max-width: 560px) {
+  :root[data-ui='ink'] .jgf-bar { gap: var(--s2); padding-inline: var(--s3); }
+  :root[data-ui='ink'] .jgf-brand-text { display: none; }
+  :root[data-ui='ink'] .jgf-nav a { padding-inline: var(--s2); }
+}

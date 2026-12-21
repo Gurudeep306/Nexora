@@ -181,3 +181,21 @@
 @media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jbt-bubble-img img, :root[data-ui='ink'] .jbt-picks > li { transition: none; } }
 /* On phones the admin's bottom bar is fixed: the send bar stays above it. */
 :root[data-ui='ink'] .aci:has(.aci-tabs) .jbt-bar { inset-block-end: calc(var(--s3) + 56px + env(safe-area-inset-bottom)); }
+/* Telegram: filters, activity, one job's post */
+:root[data-ui='ink'] .jbt-words { display: flex; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .jbt-words > :first-child { flex: 1 1 auto; min-inline-size: 0; }
+:root[data-ui='ink'] .jbt-inline { display: inline; margin-inline-start: var(--s2); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .jbt-act { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+@media (min-width: 900px) { :root[data-ui='ink'] .jbt-act { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+:root[data-ui='ink'] .jbt-act-col { display: grid; align-content: start; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .jbt-runs { display: grid; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .jbt-runs > li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--s3); padding: var(--s2) 0; border-block-end: var(--hair-w) solid var(--hair); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbt-runs > li:last-child { border-block-end: 0; }
+:root[data-ui='ink'] .jbt-run-time { color: var(--text-3); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .jbt-run-what { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text-2); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .jbt-runs > li[data-did] .jbt-run-what { color: var(--text); }
+:root[data-ui='ink'] .jbt-post { display: grid; gap: var(--s3); }
+:root[data-ui='ink'] .jbt-post-state { margin: 0; padding: var(--s2) var(--s3); border-radius: var(--r-sm, 8px); background-color: var(--surface-2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbt-post-opts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+@media (max-width: 480px) { :root[data-ui='ink'] .jbt-runs > li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+:root[data-ui='ink'] .jbt-post-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }

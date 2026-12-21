@@ -53,7 +53,17 @@ const DEFAULTS = {
   hashtags: true,
   // Edit a post to say "Closed" once its opening closes.
   markClosed: true,
+  // The owner's filters for automatic posts (Admin → Jobs → Telegram → Automatic).
+  exp: [], // bands: '0-1' (fresher), '1-3', '3-5', '5+'
+  payOnly: false, // only openings that state pay
+  ctcMin: 0, // lakhs a year; 0 = any (needs a stated rupee CTC)
+  workplaces: [], // 'remote' | 'hybrid' | 'onsite'
+  cities: [], // city names, any of them
+  include: [], // words: the title, company or skills must have one
+  exclude: [], // words: none of them in the title
 };
+const EXP_BANDS = { '0-1': [0, 1], '1-3': [1, 3], '3-5': [3, 5], '5+': [5, 99] };
+const WORKPLACES = ['remote', 'hybrid', 'onsite'];
 
 let busy = false;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -98,11 +108,20 @@ function publicView(c) {
     style: c.style === 'text' ? 'text' : 'card',
     hashtags: c.hashtags !== false,
     markClosed: c.markClosed !== false,
+    exp: c.exp || [],
+    payOnly: !!c.payOnly,
+    ctcMin: Number(c.ctcMin) || 0,
+    workplaces: c.workplaces || [],
+    cities: c.cities || [],
+    include: c.include || [],
+    exclude: c.exclude || [],
     lastError: c.lastError || null,
     lastErrorAt: c.lastErrorAt || null,
     options: {
       families: TECH_FAMILIES.map((id) => ({ id, label: FAMILY_LABELS[id] || id })),
       levels: LEVELS,
+      exp: Object.keys(EXP_BANDS),
+      workplaces: WORKPLACES,
     },
   };
 }
@@ -203,6 +222,15 @@ async function save(body = {}, by = null, opts = {}) {
   if (body.perRun != null) next.perRun = clampInt(body.perRun, 1, 15, DEFAULTS.perRun);
   if (body.perDay != null) next.perDay = clampInt(body.perDay, 1, 200, DEFAULTS.perDay);
   if (body.digestHours != null) next.digestHours = clampInt(body.digestHours, 0, 24, DEFAULTS.digestHours);
+  const words = (v) => [...new Set((Array.isArray(v) ? v : String(v || '').split(','))
+    .map((w) => String(w).replace(/\s+/g, ' ').trim().toLowerCase()).filter((w) => w.length >= 2 && w.length <= 40))].slice(0, 30);
+  if (Array.isArray(body.exp)) next.exp = body.exp.map(String).filter((b) => EXP_BANDS[b]);
+  if (body.payOnly != null) next.payOnly = !!body.payOnly;
+  if (body.ctcMin != null) next.ctcMin = clampInt(body.ctcMin, 0, 200, 0);
+  if (Array.isArray(body.workplaces)) next.workplaces = body.workplaces.map(String).filter((w) => WORKPLACES.includes(w));
+  if (body.cities != null) next.cities = words(body.cities);
+  if (body.include != null) next.include = words(body.include);
+  if (body.exclude != null) next.exclude = words(body.exclude);
   if (body.style != null) next.style = body.style === 'text' ? 'text' : 'card';
   if (body.hashtags != null) next.hashtags = !!body.hashtags;
   if (body.markClosed != null) next.markClosed = !!body.markClosed;
@@ -245,6 +273,27 @@ async function ensureTables() {
     error TEXT
   )`);
   await run('CREATE INDEX IF NOT EXISTS idx_jobs_telegram_queue_due ON jobs_telegram_queue(state, send_at)');
+  // Every automatic run, so staff see what it did and why (Admin → Telegram → Automatic).
+  await run(`CREATE TABLE IF NOT EXISTS jobs_telegram_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    at TEXT NOT NULL,
+    trigger TEXT NOT NULL,
+    found INTEGER NOT NULL DEFAULT 0,
+    matched INTEGER NOT NULL DEFAULT 0,
+    posted INTEGER NOT NULL DEFAULT 0,
+    digest INTEGER NOT NULL DEFAULT 0,
+    closed INTEGER NOT NULL DEFAULT 0,
+    note TEXT
+  )`);
+}
+
+/** One line in the automatic posting's activity. */
+async function logRun(r) {
+  await run(
+    'INSERT INTO jobs_telegram_runs (at, trigger, found, matched, posted, digest, closed, note) VALUES (?,?,?,?,?,?,?,?)',
+    [r.at, r.trigger, r.found || 0, r.matched || 0, r.posted || 0, r.digest || 0, r.closed || 0, r.note ? String(r.note).slice(0, 300) : null],
+  );
+  await run('DELETE FROM jobs_telegram_runs WHERE at < ?', [new Date(Date.parse(r.at) - 14 * 86400e3).toISOString()]);
 }
 
 async function setting(key) {
@@ -269,6 +318,7 @@ const indiaDay = (ms = Date.now()) => new Date(ms + 5.5 * 3600e3).toISOString().
 
 const OPENING_COLS = `o.id, o.title, o.title_key, o.company_id, c.name AS company, c.kind AS company_kind, o.places, o.in_india, o.remote,
   o.workplace, o.level, o.type, o.family, o.pay_min, o.pay_max, o.pay_currency, o.pay_period, o.pay_quote, o.exp_min, o.exp_max,
+  o.pay_inr_min, o.pay_inr_max, o.apply_url, o.url,
   o.closes_at, o.first_seen, o.posted_at, o.source_id, o.skills, o.status, o.review_state, o.flags, o.flag_review, c.state AS company_state, c.domain AS company_domain`;
 
 /** Openings by id, with their company (one jobs-store statement). */
@@ -293,7 +343,7 @@ function visible(o, now = Date.now()) {
 
 /* ── Choosing what to post automatically ────────────────────────────────── */
 
-async function candidates(c, now = Date.now()) {
+async function candidates(c, now = Date.now(), { withAll = false } = {}) {
   await ensureTables();
   let floor = await setting('tg_floor');
   // The jobs file is new (or was rebuilt): start from now, never flood.
@@ -318,20 +368,51 @@ async function candidates(c, now = Date.now()) {
     where.push(`(o.source_id = 'notice' OR o.level IN (${c.levels.map(() => '?').join(',')}))`);
     args.push(...c.levels);
   }
-  return all(
+  const rows = await all(
     `SELECT ${OPENING_COLS}
        FROM jobs_openings o
        JOIN jobs_companies c ON c.id = o.company_id
        LEFT JOIN jobs_telegram_sent s ON s.opening_id = o.id
       WHERE ${where.join(' AND ')}
-      ORDER BY o.id DESC LIMIT 400`,
+      ORDER BY o.id DESC LIMIT 600`,
     args,
   );
+  return withAll ? { rows: rows.filter((o) => passesFilters(o, c)), all: rows.length } : rows.filter((o) => passesFilters(o, c));
+}
+
+/** The owner's own filters (experience, pay, CTC, work mode, cities, words). */
+function passesFilters(o, c) {
+  if ((c.exp || []).length) {
+    const fresherByLevel = o.exp_min == null && (o.level === 'internship' || o.level === 'entry' || o.type === 'internship');
+    const ok = c.exp.some((b) => {
+      const [from, to] = EXP_BANDS[b] || [];
+      if (from == null) return false;
+      if (o.exp_min == null) return b === '0-1' && fresherByLevel;
+      // As the site's filter: an opening sits in the band of the least experience it asks.
+      return from <= 0 ? o.exp_min <= to : o.exp_min > from && o.exp_min <= to;
+    });
+    if (!ok) return false;
+  }
+  if (c.payOnly && o.pay_min == null && o.pay_max == null && !o.pay_quote) return false;
+  if (Number(c.ctcMin) > 0) {
+    const top = o.pay_inr_max ?? o.pay_inr_min;
+    if (top == null || top < Number(c.ctcMin) * 1e5) return false;
+  }
+  if ((c.workplaces || []).length && !c.workplaces.includes(o.workplace || (o.remote ? 'remote' : ''))) return false;
+  if ((c.cities || []).length) {
+    const names = placeList(o).map((p) => p.toLowerCase());
+    if (!c.cities.some((city) => names.some((n) => n.includes(city)))) return false;
+  }
+  const skills = parse(o.skills, []).map((x) => String(x?.name || '').toLowerCase());
+  const hay = `${o.title} ${o.company} ${skills.join(' ')}`.toLowerCase();
+  if ((c.include || []).length && !c.include.some((w) => hay.includes(w))) return false;
+  if ((c.exclude || []).length && c.exclude.some((w) => String(o.title).toLowerCase().includes(w))) return false;
+  return true;
 }
 
 /* ── What a post says ───────────────────────────────────────────────────── */
 
-const KIND = { psu: 'PSU', govt: 'Government', startup: 'Startup', product: 'Product company', enterprise: 'Enterprise', service: 'IT services', studio: 'Studio', trading: 'Trading firm' };
+const KIND = { psu: 'PSU', govt: 'Government', 'big-tech': 'Big tech', startup: 'Startup', product: 'Product company', enterprise: 'Enterprise', fintech: 'Fintech', service: 'IT services', services: 'IT services and consulting', studio: 'Studio', trading: 'Trading firm' };
 const FAMILY_SHORT = { software: 'Software', data: 'Data and AI', it: 'IT and cloud', hardware: 'Hardware' };
 const FAMILY_TAG = { software: 'Software', data: 'DataAI', it: 'Cloud', hardware: 'Hardware' };
 const TYPE = { fulltime: 'Full time', internship: 'Internship', contract: 'Contract', parttime: 'Part time', apprentice: 'Apprenticeship' };
@@ -343,6 +424,8 @@ function parse(json, d) {
 
 function placeList(o) {
   const places = parse(o.places, []);
+  // An opening in India names its Indian cities first (the channel is read in India).
+  if (o.in_india) places.sort((a, b) => (b?.country === 'IN') - (a?.country === 'IN'));
   return [...new Set(places.map((p) => (p.remote ? 'Remote' : p.city || p.text)).filter(Boolean))];
 }
 
@@ -396,7 +479,7 @@ const dateText = (iso, year = true) => {
 };
 
 const jobUrl = (o) => `${siteBase()}/jobs/${o.id}`;
-const tagWord = (s) => String(s || '').normalize('NFKD').replace(/[^A-Za-z0-9]+(.)?/g, (_m, ch) => (ch ? ch.toUpperCase() : '')).replace(/^[^A-Za-z]+/, '').slice(0, 28);
+const tagWord = (s) => String(s || '').normalize('NFKD').replace(/[^A-Za-z0-9]+(.)?/g, (_m, ch) => (ch ? ch.toUpperCase() : '')).slice(0, 28);
 
 /** The hashtags readers search the channel by. */
 function hashtags(o) {
@@ -408,7 +491,8 @@ function hashtags(o) {
   if (city) tags.push(tagWord(city));
   if (FAMILY_TAG[o.family]) tags.push(FAMILY_TAG[o.family]);
   if (o.company) tags.push(tagWord(o.company));
-  return [...new Set(tags.filter((t) => t && t.length > 1))].slice(0, 6).map((t) => `#${t}`);
+  // A hashtag needs a letter in it ("#100ms" works, "#2026" would not).
+  return [...new Set(tags.filter((t) => t && t.length > 1 && /[A-Za-z]/.test(t)))].slice(0, 6).map((t) => `#${t}`);
 }
 
 /** The picture's content. */
@@ -416,8 +500,7 @@ function cardFor(o, logo = null) {
   const facts = [];
   const exp = expText(o);
   if (exp) facts.push({ label: 'Experience', value: exp });
-  const pay = payFact(o);
-  if (pay) facts.push(pay);
+  facts.push(payFact(o) || { label: o.level === 'internship' || o.type === 'internship' ? 'Stipend' : 'CTC', value: 'Not disclosed' });
   const names = placeList(o);
   if (names.length) facts.push({ label: 'Location', value: names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0] });
   if (o.closes_at) facts.push({ label: 'Apply by', value: dateText(o.closes_at, false) });
@@ -438,7 +521,9 @@ function captionFor(o, c = {}) {
   const exp = expText(o);
   if (exp) facts.push(`<b>Experience:</b> ${esc(exp)}`);
   const pay = payFact(o);
+  // The employer's figure when it gives one; never a guess (§5.8).
   if (pay) facts.push(`<b>${pay.label}:</b> ${esc(pay.value)}`);
+  else facts.push(`<b>${o.level === 'internship' || o.type === 'internship' ? 'Stipend' : 'CTC'}:</b> Not disclosed by the company`);
   if (TYPE[o.type]) facts.push(`<b>Type:</b> ${esc(TYPE[o.type])}`);
   if (o.closes_at) facts.push(`<b>Apply by:</b> ${esc(dateText(o.closes_at))}`);
   const skills = parse(o.skills, []).map((x) => x?.name).filter(Boolean).slice(0, 6);
@@ -449,7 +534,7 @@ function captionFor(o, c = {}) {
     ...facts,
     ...(withSkills && skills.length ? [`<b>Skills:</b> ${esc(skills.join(', '))}`] : []),
     '',
-    `<a href="${esc(jobUrl(o))}">Details and apply on NexoraGuru</a>`,
+    `<a href="${esc(jobUrl(o))}">Full details on NexoraGuru</a>`,
     ...(tags.length ? ['', tags.join(' ')] : []),
   ].join('\n');
   let text = build(true);
@@ -459,12 +544,20 @@ function captionFor(o, c = {}) {
   return text;
 }
 
+function applyLink(o) {
+  const u = String(o.apply_url || o.url || '').trim();
+  return /^https:\/\/[^\s<>"]+$/i.test(u) && u.length < 1500 ? u : null;
+}
+
 function buttonsFor(o) {
   const url = jobUrl(o);
+  const apply = applyLink(o);
   const share = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`${o.title} at ${o.company}`)}`;
+  // Apply opens the company's own application page; the details page on
+  // NexoraGuru opens without signing in. Nothing asks for an account.
   return {
     inline_keyboard: [
-      [{ text: 'Apply on NexoraGuru', url }],
+      apply ? [{ text: 'Apply now', url: apply }, { text: 'Full details', url }] : [{ text: 'Details and apply', url }],
       [{ text: 'Share', url: share }, { text: 'More jobs', url: `${siteBase()}/jobs` }],
     ],
   };
@@ -539,8 +632,15 @@ async function sendOne(c, token, o, { kind = 'post', by = null, again = false, o
       fd.append('caption', captionFor(o, c));
       fd.append('parse_mode', 'HTML');
       fd.append('reply_markup', JSON.stringify(buttonsFor(o)));
-      m = await call(token, 'sendPhoto', fd, { ...opts, timeoutMs: 30000 });
-      mode = 'photo';
+      try {
+        m = await call(token, 'sendPhoto', fd, { ...opts, timeoutMs: 30000 });
+        mode = 'photo';
+      } catch (e) {
+        // A picture Telegram will not take (its size, a caption it cannot read): the job
+        // still goes out, as text. Limits, a removed bot or a network blip are not retried here.
+        if (e.code !== 400) throw e;
+        console.warn('[jobs] telegram picture refused, sending text:', e.message);
+      }
     }
   }
   if (!m) m = await call(token, 'sendMessage', { chat_id: c.chat, ...postFor(o, c) }, opts);
@@ -590,8 +690,14 @@ async function step({ force = false, now = Date.now(), fetchImpl, gapMs = GAP_MS
     const out = { posted: 0, digest: 0, skipped: 0, errors: 0, closed: 0 };
     // Posts of jobs that closed since: say so in the channel.
     if (c.markClosed !== false) out.closed = await markClosed(c, token, { now, opts }).catch(() => 0);
-    if (!c.enabled && !force) return { ...out, skipped: 'off' };
-    const rows = await candidates(c, now);
+    const at0 = new Date(now).toISOString();
+    if (!c.enabled && !force) {
+      if (out.closed) await logRun({ at: at0, trigger: 'auto', closed: out.closed, note: 'Automatic posting is off.' });
+      return { ...out, skipped: 'off' };
+    }
+    const { rows, all: found } = await candidates(c, now, { withAll: true });
+    out.found = found;
+    out.matched = rows.length;
     // One post per role: the same title at the same company in several cities is one opening to a reader.
     const seen = new Set();
     const list = [];
@@ -620,7 +726,10 @@ async function step({ force = false, now = Date.now(), fetchImpl, gapMs = GAP_MS
         // A post Telegram cannot read is set aside so it never blocks the rest;
         // anything else (rate limit, bot removed, channel gone) waits for the next tick.
         if (e.code === 400 && /parse|entities|caption/i.test(e.message)) await mark([o.id], 'failed', null, at);
-        else return out;
+        else {
+          await logRun({ at: at0, trigger: force ? 'now' : 'auto', found, matched: rows.length, posted: out.posted, closed: out.closed, note: String(e.message).slice(0, 300) });
+          return out;
+        }
       }
       if (gapMs) await sleep(gapMs);
     }
@@ -641,6 +750,16 @@ async function step({ force = false, now = Date.now(), fetchImpl, gapMs = GAP_MS
       }
     }
     if (!out.errors) await clearError(c);
+    let note = null;
+    if (out.errors) note = (await readRaw()).lastError || 'Telegram refused a post.';
+    else if (!out.posted && !out.digest) {
+      if (!found) note = 'No new jobs since the last run.';
+      else if (!rows.length) note = `${found} new ${found === 1 ? 'job' : 'jobs'}, none matching your filters.`;
+      else if (!room) note = `Today's limit of ${c.perDay} posts is reached; the rest wait for the round-up or tomorrow.`;
+      else note = 'Waiting for the next round-up.';
+    }
+    await logRun({ at: at0, trigger: force ? 'now' : 'auto', found, matched: rows.length, posted: out.posted, digest: out.digest, closed: out.closed, note });
+    await setSetting('tg_last_auto', now);
     // Keep the sent list short: openings older than the fresh window can never come back.
     await run('DELETE FROM jobs_telegram_sent WHERE at < ?', [new Date(now - 45 * 24 * 3600e3).toISOString()]);
     return out;
@@ -876,7 +995,14 @@ async function preview(id) {
   const o = (await openingsById([id])).get(Number(id));
   if (!o) throw fail('Not found', 404);
   const c = await readRaw();
-  return { id: o.id, style: c.style === 'text' ? 'text' : 'card', caption: captionFor(o, c), buttons: buttonsFor(o).inline_keyboard, visible: visible(o) };
+  await ensureTables();
+  const sent = await get("SELECT at, kind, deleted_at FROM jobs_telegram_sent WHERE opening_id = ? AND kind IN ('post','manual','digest')", [o.id]);
+  const queued = await get("SELECT send_at FROM jobs_telegram_queue WHERE opening_id = ? AND state = 'waiting' ORDER BY send_at LIMIT 1", [o.id]);
+  return {
+    id: o.id, title: o.title, company: o.company, style: c.style === 'text' ? 'text' : 'card', caption: captionFor(o, c), buttons: buttonsFor(o).inline_keyboard,
+    visible: visible(o), connected: !!(c.token && c.chat), channel: c.chatTitle || c.chat || null,
+    posted: sent && !sent.deleted_at ? sent.at : null, queued: queued?.send_at || null,
+  };
 }
 
 async function previewPng(id) {
@@ -909,10 +1035,20 @@ async function status() {
   );
   const day = indiaDay();
   const today = (await setting('tg_day')) === day ? Number(await setting('tg_day_count')) || 0 : 0;
-  const waiting = c.token && c.chat ? (await candidates(c)).length : 0;
+  const cand = c.token && c.chat ? await candidates(c, Date.now(), { withAll: true }) : { rows: [], all: 0 };
+  const waiting = cand.rows.length;
   const digestAt = Number(await setting('tg_digest_at')) || null;
+  const runs = await all('SELECT * FROM jobs_telegram_runs ORDER BY id DESC LIMIT 30');
+  const lastAuto = Number(await setting('tg_last_auto')) || null;
+  // What the next run will post first (newest first in the list; posted oldest first).
+  const next = cand.rows.slice(0, 8).map((o) => ({ id: o.id, title: o.title, company: o.company, exp: expText(o), pay: payFact(o) ? `${payFact(o).label} ${payFact(o).value}` : null, place: placeText(o) }));
   const channel = c.chat && c.chat.startsWith('@') ? `https://t.me/${c.chat.slice(1)}` : null;
-  return { ...publicView(c), channel, today, waiting, digestAt: digestAt ? new Date(digestAt).toISOString() : null, recent, queue };
+  return {
+    ...publicView(c), channel, today, waiting, newAll: cand.all, digestAt: digestAt ? new Date(digestAt).toISOString() : null, recent, queue, runs, next,
+    lastAutoAt: lastAuto ? new Date(lastAuto).toISOString() : null,
+    // Housekeeping runs every 10 minutes (src/jobs/run.js).
+    nextAutoAt: lastAuto ? new Date(lastAuto + 10 * 60e3).toISOString() : null,
+  };
 }
 
 /** Admin → Send a test post. */
@@ -926,5 +1062,5 @@ async function testPost(opts = {}) {
 
 module.exports = {
   settings, save, step, status, testPost, postFor, captionFor, cardFor, buttonsFor, hashtags, digestFor, candidates, setFloor, indiaDay, LEVELS,
-  enqueue, drain, cancelQueued, deletePost, startQueue, pickList, preview, previewPng, markClosed, visible, payFact, expText,
+  passesFilters, enqueue, drain, cancelQueued, deletePost, startQueue, pickList, preview, previewPng, markClosed, visible, payFact, expText,
 };
