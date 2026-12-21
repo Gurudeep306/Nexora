@@ -1233,3 +1233,51 @@ Tata Advanced Systems | tataadvancedsystems.com
 Bharat Electronics | bel-india.in
 Centre for Development of Advanced Computing | cdac.in
 National Informatics Centre | nic.in
+
+# Added 2026-12-21: more product companies, AI labs and Indian startups (a company joins only when its own job board confirms it).
+SoFi | sofi.com
+Lazada | lazada.com
+Skyscanner | skyscanner.net
+HelloFresh | hellofresh.com
+N26 | n26.com
+Personio | personio.com
+Celonis | celonis.com
+Contentsquare | contentsquare.com
+Doctolib | doctolib.fr
+Mirakl | mirakl.com
+Synthesia | synthesia.io
+xAI | x.ai | xai
+Magic | magic.dev | magicdev
+Poolside | poolside.ai
+Chroma | trychroma.com | chroma
+TigerGraph | tigergraph.com
+Apollo GraphQL | apollographql.com | apollo
+Appsmith | appsmith.com
+ToolJet | tooljet.com
+Plane | plane.so | makeplane
+Chatwoot | chatwoot.com
+Rocket.Chat | rocket.chat | rocketchat
+Frappe | frappe.io
+Lentra | lentra.ai
+Mintoak | mintoak.com
+Fibe | fibe.in | earlysalary
+Stashfin | stashfin.com
+Zoko | zoko.io
+Interakt | interakt.shop
+Unicommerce | unicommerce.com
+Increff | increff.com
+FarEye | getfareye.com | fareye
+LogiNext | loginextsolutions.com | loginext
+Locus | locus.sh
+HomeLane | homelane.com
+Magicbricks | magicbricks.com
+99acres | 99acres.com | infoedge
+HackerEarth | hackerearth.com
+Unstop | unstop.com
+Coding Ninjas | codingninjas.com
+GeeksforGeeks | geeksforgeeks.org
+Newton School | newtonschool.co
+AlmaBetter | almabetter.com
+Doubtnut | doubtnut.com
+Embibe | embibe.com
+Tricog | tricog.com

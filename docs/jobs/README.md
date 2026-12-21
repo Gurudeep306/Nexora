@@ -1325,7 +1325,7 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   `jobs_tracker` for the tracker.
 - **Company list**: `scripts/jobs/probe-ats.mjs` checked 583 candidates live;
   `scripts/jobs/build-companies.mjs` + `content/jobs/companies-overrides.json`
-  (hand drops, adds, merges) → 157 companies, 164 feeds. A test fill gave
+  (hand drops, adds, merges) → 157 companies, 164 feeds (356 companies, 366 feeds after the 2026-12-21 check below). A test fill gave
   about 5,000+ CSE openings (Amazon alone 551 in India).
 - **API** (`src/routes/jobs.js`, registered in `src/server.js`): feed with every
   filter and disjunctive counts (`src/jobs/feed.js`, in-memory index), opening,
@@ -1403,6 +1403,25 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   overview as a lead paragraph, check marks on duty and requirement lists,
   the hiring process as a numbered timeline, facts tables as one solid card
   (stacked on phones) and "As posted" as one calm card.
+- **356 companies** (2026-12-21): with the job systems' hosts allowed in the
+  build container, every unchecked name in `candidates.txt` (now 1,274, 46
+  added) was checked against Greenhouse, Lever, Ashby, SmartRecruiters and
+  Workable. 222 boards confirmed themselves; each doubtful one (a short or
+  shared name, a single test posting, postings that never name the
+  company's domain) was opened and checked by hand, and 29 were refused with
+  the reason in `companies-overrides.json` `drop`. The registry went from 157
+  to 356 companies (366 feeds). A real run through the pipeline (CloudSEK,
+  Hevo Data, Zenoti, 100ms, Truecaller, Sophos, Swiggy) stored real openings
+  with places, type, experience and trust; Swiggy's board had no CSE role that
+  day, and the reader correctly kept none.
+- **Companies, company page and tracker, premium pass** (2026-12-21): the
+  companies page has three numbers (hiring now, openings in India, new this
+  week), pills by kind of company with counts, full names on two lines, and
+  on each card a thin bar of how much of its hiring is in India and "N new
+  this week" (`week` in `GET /api/jobs/companies`). The company page has a
+  quiet Careers site card and its open roles in one card with a count. The
+  tracker has a pipeline strip (Saved → Applied → Online test → Interviewing
+  → Offer, counts, a tap filters).
 - **Tracker board drag and drop** (2026-12-20): cards move between stage
   columns by dragging (the browser's own drag events; no library, since a new
   package would change the lockfile); the stage menu on each card stays the

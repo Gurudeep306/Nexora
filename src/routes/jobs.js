@@ -195,15 +195,18 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const f = feed.parseFilters({ where: req.query.where || 'india' });
       const counts = new Map();
       const indiaCounts = new Map();
+      const weekCounts = new Map(); // openings Nexora first saw in the last 7 days
+      const weekAgo = Date.now() - 7 * 86400e3;
       for (const r of rows) {
         counts.set(r.company_id, (counts.get(r.company_id) || 0) + 1);
+        if (r.seen >= weekAgo) weekCounts.set(r.company_id, (weekCounts.get(r.company_id) || 0) + 1);
         if (feed.matches(r, f)) indiaCounts.set(r.company_id, (indiaCounts.get(r.company_id) || 0) + 1);
       }
       const q = String(req.query.q || '').trim().toLowerCase().slice(0, 80);
       const list = await all("SELECT id, name, domain, kind, ats_kind, state, last_ok FROM jobs_companies WHERE state IN ('live','broken') ORDER BY name");
       const items = list
         .filter((c) => !q || c.name.toLowerCase().includes(q) || String(c.domain || '').includes(q))
-        .map((c) => ({ id: c.id, name: c.name, domain: c.domain, kind: c.kind, open: counts.get(c.id) || 0, here: indiaCounts.get(c.id) || 0, checkedAt: c.last_ok }));
+        .map((c) => ({ id: c.id, name: c.name, domain: c.domain, kind: c.kind, open: counts.get(c.id) || 0, here: indiaCounts.get(c.id) || 0, week: weekCounts.get(c.id) || 0, checkedAt: c.last_ok }));
       res.json({ items, total: items.length });
     } catch (e) { next(e); }
   });

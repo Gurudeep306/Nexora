@@ -150,6 +150,8 @@ export interface CompanyRow {
   kind: string | null
   open: number
   here: number
+  /** Openings Nexora first saw in the last 7 days. */
+  week?: number
   checkedAt: string | null
 }
 

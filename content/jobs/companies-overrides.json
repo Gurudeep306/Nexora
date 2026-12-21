@@ -1,51 +1,431 @@
 {
-  "_about": "Hand checks on top of scripts/jobs/probe-result.json (docs/jobs/README.md §7.2). drop: boards whose match was too weak (short or common names matched by a word in the text, or a board of another company). add: boards confirmed by hand. merge: candidate names that are the same company. extra: companies read from their own careers site or Workday; entries with verify:true go live only after their first successful fetch.",
-  "drop": [
-    { "name": "ElasticRun", "system": "greenhouse", "slug": "elastic", "why": "That board is Elastic's, not ElasticRun's" },
-    { "name": "Remote", "system": "greenhouse", "slug": "remote", "why": "Board is General Assembly's" },
-    { "name": "Wise", "system": "greenhouse", "slug": "wise", "why": "Board is another company (Wise Worksite Field Sales)" },
-    { "name": "Ramp", "system": "greenhouse", "slug": "ramp", "why": "Old board with one job; Ramp's live board is on Ashby" },
-    { "name": "Fi", "system": "lever", "slug": "fi", "why": "Two-letter name matched by text alone" },
-    { "name": "Slice", "system": "greenhouse", "slug": "slice", "why": "No Indian openings; may be another Slice" },
-    { "name": "Navi", "system": "ashby", "slug": "navi", "why": "No Indian openings; may be another Navi" },
-    { "name": "Scaler", "system": "ashby", "slug": "scaler", "why": "No Indian openings; may be another Scaler" },
-    { "name": "Neon", "system": "lever", "slug": "neon", "why": "Common word; not confirmed" },
-    { "name": "Neon", "system": "ashby", "slug": "neon", "why": "Common word; not confirmed" },
-    { "name": "Bounce", "system": "ashby", "slug": "bounce", "why": "No Indian openings; may be another Bounce" },
-    { "name": "Kite", "system": "ashby", "slug": "kite", "why": "Not Zerodha's Kite" },
-    { "name": "Dune", "system": "ashby", "slug": "dune", "why": "Common word; not confirmed" },
-    { "name": "Circle", "system": "ashby", "slug": "circle", "why": "Common word; not confirmed" },
-    { "name": "Porter", "system": "greenhouse", "slug": "porter", "why": "Board is Porter Works, not Porter India" },
-    { "name": "Porter", "system": "lever", "slug": "porter", "why": "Common word; not confirmed" },
-    { "name": "Oyster", "system": "ashby", "slug": "oyster", "why": "Common word; not confirmed" }
-  ],
-  "add": [
-    { "name": "Freshworks", "system": "smartrecruiters", "slug": "freshworks", "why": "Freshdesk is Freshworks; the board names Freshworks" },
-    { "name": "Eternal (Zomato)", "domain": "eternal.com", "system": "lever", "slug": "eternal", "why": "Zomato's parent company was renamed Eternal Ltd in 2025" },
-    { "name": "Block", "domain": "block.xyz", "system": "greenhouse", "slug": "block", "why": "Greenhouse names the board Block (Square, Cash App)" }
-  ],
-  "merge": {
-    "Swiggy Instamart": "Swiggy",
-    "Swiggy Tech": "Swiggy",
-    "Freshworks US": "Freshworks",
-    "Freshworks Chennai": "Freshworks",
-    "Freshdesk": "Freshworks",
-    "Zeta Suite": "Zeta",
-    "Mindtickle India": "MindTickle",
-    "Rubrik India": "Rubrik",
-    "Thoughtworks India": "Thoughtworks",
-    "Paytm Payments": "Paytm",
-    "Square": "Block",
-    "Cash App": "Block"
+ "_about": "Hand checks on top of scripts/jobs/probe-result.json (docs/jobs/README.md §7.2). drop: boards whose match was too weak (short or common names matched by a word in the text, or a board of another company). add: boards confirmed by hand. merge: candidate names that are the same company. extra: companies read from their own careers site or Workday; entries with verify:true go live only after their first successful fetch.",
+ "drop": [
+  {
+   "name": "ElasticRun",
+   "system": "greenhouse",
+   "slug": "elastic",
+   "why": "That board is Elastic's, not ElasticRun's"
   },
-  "extra": [
-    { "name": "Amazon", "domain": "amazon.jobs", "kind": "big-tech", "ats": [{ "kind": "amazon", "countries": ["IND"] }], "why": "amazon.jobs search, India and CSE categories" },
-    { "name": "Salesforce", "domain": "salesforce.com", "kind": "big-tech", "ats": [{ "kind": "workday", "host": "salesforce.wd12.myworkdayjobs.com", "tenant": "salesforce", "site": "External_Career_Site" }], "why": "Checked 2026-12-20: answers with Salesforce's jobs" },
-    { "name": "Adobe", "domain": "adobe.com", "kind": "big-tech", "ats": [{ "kind": "workday", "host": "adobe.wd5.myworkdayjobs.com", "tenant": "adobe", "site": "external_experienced" }], "why": "Checked 2026-12-20: answers with Adobe's jobs" },
-    { "name": "NVIDIA", "domain": "nvidia.com", "kind": "big-tech", "verify": true, "ats": [{ "kind": "workday", "host": "nvidia.wd5.myworkdayjobs.com", "tenant": "nvidia", "site": "NVIDIAExternalCareerSite" }] },
-    { "name": "Intel", "domain": "intel.com", "kind": "big-tech", "verify": true, "ats": [{ "kind": "workday", "host": "intel.wd1.myworkdayjobs.com", "tenant": "intel", "site": "External" }] },
-    { "name": "Mastercard", "domain": "mastercard.com", "kind": "fintech", "verify": true, "ats": [{ "kind": "workday", "host": "mastercard.wd1.myworkdayjobs.com", "tenant": "mastercard", "site": "CorporateCareers" }] },
-    { "name": "PayPal", "domain": "paypal.com", "kind": "fintech", "verify": true, "ats": [{ "kind": "workday", "host": "paypal.wd1.myworkdayjobs.com", "tenant": "paypal", "site": "jobs" }] },
-    { "name": "Walmart Global Tech", "domain": "walmart.com", "kind": "big-tech", "verify": true, "ats": [{ "kind": "workday", "host": "walmart.wd5.myworkdayjobs.com", "tenant": "walmart", "site": "WalmartExternal" }] }
-  ]
+  {
+   "name": "Remote",
+   "system": "greenhouse",
+   "slug": "remote",
+   "why": "Board is General Assembly's"
+  },
+  {
+   "name": "Wise",
+   "system": "greenhouse",
+   "slug": "wise",
+   "why": "Board is another company (Wise Worksite Field Sales)"
+  },
+  {
+   "name": "Ramp",
+   "system": "greenhouse",
+   "slug": "ramp",
+   "why": "Old board with one job; Ramp's live board is on Ashby"
+  },
+  {
+   "name": "Fi",
+   "system": "lever",
+   "slug": "fi",
+   "why": "Two-letter name matched by text alone"
+  },
+  {
+   "name": "Slice",
+   "system": "greenhouse",
+   "slug": "slice",
+   "why": "No Indian openings; may be another Slice"
+  },
+  {
+   "name": "Navi",
+   "system": "ashby",
+   "slug": "navi",
+   "why": "No Indian openings; may be another Navi"
+  },
+  {
+   "name": "Scaler",
+   "system": "ashby",
+   "slug": "scaler",
+   "why": "No Indian openings; may be another Scaler"
+  },
+  {
+   "name": "Neon",
+   "system": "lever",
+   "slug": "neon",
+   "why": "Common word; not confirmed"
+  },
+  {
+   "name": "Neon",
+   "system": "ashby",
+   "slug": "neon",
+   "why": "Common word; not confirmed"
+  },
+  {
+   "name": "Bounce",
+   "system": "ashby",
+   "slug": "bounce",
+   "why": "No Indian openings; may be another Bounce"
+  },
+  {
+   "name": "Kite",
+   "system": "ashby",
+   "slug": "kite",
+   "why": "Not Zerodha's Kite"
+  },
+  {
+   "name": "Dune",
+   "system": "ashby",
+   "slug": "dune",
+   "why": "Common word; not confirmed"
+  },
+  {
+   "name": "Circle",
+   "system": "ashby",
+   "slug": "circle",
+   "why": "Common word; not confirmed"
+  },
+  {
+   "name": "Porter",
+   "system": "greenhouse",
+   "slug": "porter",
+   "why": "Board is Porter Works, not Porter India"
+  },
+  {
+   "name": "Porter",
+   "system": "lever",
+   "slug": "porter",
+   "why": "Common word; not confirmed"
+  },
+  {
+   "name": "Oyster",
+   "system": "ashby",
+   "slug": "oyster",
+   "why": "Common word; not confirmed"
+  },
+  {
+   "name": "Link",
+   "system": "greenhouse",
+   "slug": "link",
+   "why": "Board belongs to a design firm, not Chainlink"
+  },
+  {
+   "name": "Warp",
+   "system": "ashby",
+   "slug": "warp",
+   "why": "A different Warp; warp.dev is on Greenhouse"
+  },
+  {
+   "name": "Axiom",
+   "system": "greenhouse",
+   "slug": "axiom",
+   "why": "Accounting and talent roles of another Axiom, not axiom.co"
+  },
+  {
+   "name": "Glide",
+   "system": "greenhouse",
+   "slug": "glide",
+   "why": "Test posting only"
+  },
+  {
+   "name": "Glide",
+   "system": "lever",
+   "slug": "glide",
+   "why": "Board of a health-care Glide, not glideapps.com"
+  },
+  {
+   "name": "Glide",
+   "system": "ashby",
+   "slug": "glide",
+   "why": "Postings never name glideapps.com; identity not confirmed"
+  },
+  {
+   "name": "Socket",
+   "system": "greenhouse",
+   "slug": "socket",
+   "why": "Test posting only; socket.dev is on Ashby"
+  },
+  {
+   "name": "Shield AI",
+   "system": "greenhouse",
+   "slug": "shield",
+   "why": "Test posting only; Shield AI is on Ashby"
+  },
+  {
+   "name": "Volta",
+   "system": "ashby",
+   "slug": "volta",
+   "why": "Postings never name volta.net; identity not confirmed"
+  },
+  {
+   "name": "Flock",
+   "system": "ashby",
+   "slug": "flock",
+   "why": "Postings never name flock.com; identity not confirmed"
+  },
+  {
+   "name": "Magic",
+   "system": "ashby",
+   "slug": "magic",
+   "why": "Postings never name magic.dev; identity not confirmed"
+  },
+  {
+   "name": "Interfere",
+   "system": "ashby",
+   "slug": "interfere",
+   "why": "Postings never name the domain; identity not confirmed"
+  },
+  {
+   "name": "Tembo",
+   "system": "smartrecruiters",
+   "slug": "tembo",
+   "why": "A UK savings company called Tembo, not tembo.io"
+  },
+  {
+   "name": "Innov8",
+   "system": "smartrecruiters",
+   "slug": "innov8",
+   "why": "Single test posting"
+  },
+  {
+   "name": "Depot",
+   "system": "ashby",
+   "slug": "depot",
+   "why": "Postings never name depot.dev; identity not confirmed"
+  },
+  {
+   "name": "Plane",
+   "system": "ashby",
+   "slug": "plane",
+   "why": "Postings never name plane.so; identity not confirmed"
+  },
+  {
+   "name": "Wayfair",
+   "system": "smartrecruiters",
+   "slug": "wayfair",
+   "why": "Single unrelated posting"
+  },
+  {
+   "name": "Glean",
+   "system": "smartrecruiters",
+   "slug": "glean",
+   "why": "Single posting on a board Glean does not use"
+  },
+  {
+   "name": "Fiverr",
+   "system": "smartrecruiters",
+   "slug": "fiverr",
+   "why": "Junk postings, not Fiverr"
+  },
+  {
+   "name": "Thales",
+   "system": "smartrecruiters",
+   "slug": "thales",
+   "why": "Old 2019 programmes only"
+  },
+  {
+   "name": "ByteDance",
+   "system": "smartrecruiters",
+   "slug": "bytedance",
+   "why": "Not ByteDance careers"
+  },
+  {
+   "name": "LottieFiles",
+   "system": "smartrecruiters",
+   "slug": "lottiefiles",
+   "why": "Single posting on an unused board"
+  },
+  {
+   "name": "Newton School",
+   "system": "smartrecruiters",
+   "slug": "newtonschool",
+   "why": "Single posting on an unused board"
+  },
+  {
+   "name": "LogiNext",
+   "system": "smartrecruiters",
+   "slug": "loginext",
+   "why": "Single posting on an unused board"
+  },
+  {
+   "name": "Instahyre",
+   "system": "smartrecruiters",
+   "slug": "instahyre",
+   "why": "Test postings"
+  },
+  {
+   "name": "Gong",
+   "system": "smartrecruiters",
+   "slug": "gong",
+   "why": "Internship spam, not Gong"
+  },
+  {
+   "name": "Motive",
+   "system": "greenhouse",
+   "slug": "motive",
+   "why": "Account roles of another Motive, not gomotive.com"
+  },
+  {
+   "name": "Galileo",
+   "system": "greenhouse",
+   "slug": "galileo",
+   "why": "The name is shared by several companies; identity not confirmed"
+  },
+  {
+   "name": "Lovable",
+   "system": "greenhouse",
+   "slug": "lovable",
+   "why": "Lovable posts on Ashby; this board is not confirmed as theirs"
+  }
+ ],
+ "add": [
+  {
+   "name": "Freshworks",
+   "system": "smartrecruiters",
+   "slug": "freshworks",
+   "why": "Freshdesk is Freshworks; the board names Freshworks"
+  },
+  {
+   "name": "Eternal (Zomato)",
+   "domain": "eternal.com",
+   "system": "lever",
+   "slug": "eternal",
+   "why": "Zomato's parent company was renamed Eternal Ltd in 2025"
+  },
+  {
+   "name": "Block",
+   "domain": "block.xyz",
+   "system": "greenhouse",
+   "slug": "block",
+   "why": "Greenhouse names the board Block (Square, Cash App)"
+  }
+ ],
+ "merge": {
+  "Swiggy Instamart": "Swiggy",
+  "Swiggy Tech": "Swiggy",
+  "Freshworks US": "Freshworks",
+  "Freshworks Chennai": "Freshworks",
+  "Freshdesk": "Freshworks",
+  "Zeta Suite": "Zeta",
+  "Mindtickle India": "MindTickle",
+  "Rubrik India": "Rubrik",
+  "Thoughtworks India": "Thoughtworks",
+  "Paytm Payments": "Paytm",
+  "Square": "Block",
+  "Cash App": "Block"
+ },
+ "extra": [
+  {
+   "name": "Amazon",
+   "domain": "amazon.jobs",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "amazon",
+     "countries": [
+      "IND"
+     ]
+    }
+   ],
+   "why": "amazon.jobs search, India and CSE categories"
+  },
+  {
+   "name": "Salesforce",
+   "domain": "salesforce.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "salesforce.wd12.myworkdayjobs.com",
+     "tenant": "salesforce",
+     "site": "External_Career_Site"
+    }
+   ],
+   "why": "Checked 2026-12-20: answers with Salesforce's jobs"
+  },
+  {
+   "name": "Adobe",
+   "domain": "adobe.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "adobe.wd5.myworkdayjobs.com",
+     "tenant": "adobe",
+     "site": "external_experienced"
+    }
+   ],
+   "why": "Checked 2026-12-20: answers with Adobe's jobs"
+  },
+  {
+   "name": "NVIDIA",
+   "domain": "nvidia.com",
+   "kind": "big-tech",
+   "verify": true,
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "nvidia.wd5.myworkdayjobs.com",
+     "tenant": "nvidia",
+     "site": "NVIDIAExternalCareerSite"
+    }
+   ]
+  },
+  {
+   "name": "Intel",
+   "domain": "intel.com",
+   "kind": "big-tech",
+   "verify": true,
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "intel.wd1.myworkdayjobs.com",
+     "tenant": "intel",
+     "site": "External"
+    }
+   ]
+  },
+  {
+   "name": "Mastercard",
+   "domain": "mastercard.com",
+   "kind": "fintech",
+   "verify": true,
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "mastercard.wd1.myworkdayjobs.com",
+     "tenant": "mastercard",
+     "site": "CorporateCareers"
+    }
+   ]
+  },
+  {
+   "name": "PayPal",
+   "domain": "paypal.com",
+   "kind": "fintech",
+   "verify": true,
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "paypal.wd1.myworkdayjobs.com",
+     "tenant": "paypal",
+     "site": "jobs"
+    }
+   ]
+  },
+  {
+   "name": "Walmart Global Tech",
+   "domain": "walmart.com",
+   "kind": "big-tech",
+   "verify": true,
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "walmart.wd5.myworkdayjobs.com",
+     "tenant": "walmart",
+     "site": "WalmartExternal"
+    }
+   ]
+  }
+ ]
 }

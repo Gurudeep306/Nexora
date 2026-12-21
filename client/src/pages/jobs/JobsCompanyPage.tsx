@@ -104,10 +104,11 @@ export default function JobsCompanyPage() {
           </p>
         </div>
         {site && (
-          <a className="jb-apply" data-size="md" href={site} target="_blank" rel="noopener noreferrer">
-            <span>Careers site</span>
-            <ArrowUpRight aria-hidden="true" />
-            <span className="jb-apply-host">{hostOf(site)}</span>
+          <a className="jco-site" href={site} target="_blank" rel="noopener noreferrer">
+            <span className="jco-site-main">
+              Careers site <ArrowUpRight aria-hidden="true" />
+            </span>
+            <span className="jco-site-host">{hostOf(site)}</span>
           </a>
         )}
       </header>
@@ -140,10 +141,10 @@ export default function JobsCompanyPage() {
 
       <section className="jb-block" aria-labelledby="jco-open">
         <h2 id="jco-open" className="jb-block-title">
-          Open roles
+          Open roles <span className="jco-count">{fmtCount(d.data.openings.length)}</span>
         </h2>
         {d.data.openings.length ? (
-          <div className="jb-rows is-card">
+          <div className="jb-items">
             {d.data.openings.map((j) => (
               <JobRow key={j.id} job={j} saved={!!tracker.states[j.id]} hideCompany />
             ))}

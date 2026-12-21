@@ -1145,6 +1145,10 @@
    "title": "Chargebee",
    "source": "svg-logos"
   },
+  "trychroma.com": {
+   "title": "Chroma",
+   "source": "svg-logos"
+  },
   "circleci.com": {
    "title": "CircleCI",
    "source": "svg-logos"
@@ -1377,6 +1381,10 @@
    "title": "Retool",
    "source": "svg-logos"
   },
+  "rocket.chat": {
+   "title": "RocketChat",
+   "source": "svg-logos"
+  },
   "samsung.com": {
    "title": "Samsung",
    "source": "svg-logos"
@@ -1445,6 +1453,10 @@
    "title": "Tidal",
    "source": "svg-logos"
   },
+  "tigergraph.com": {
+   "title": "TigerGraph",
+   "source": "svg-logos"
+  },
   "ubuntu.com": {
    "title": "ubuntu",
    "source": "svg-logos"
@@ -1475,6 +1487,10 @@
   },
   "wix.com": {
    "title": "Wix",
+   "source": "svg-logos"
+  },
+  "x.ai": {
+   "title": "xAI",
    "source": "svg-logos"
   },
   "yugabyte.com": {

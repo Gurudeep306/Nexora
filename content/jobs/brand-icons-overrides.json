@@ -1,6 +1,7 @@
 {
-  "_about": "Hand checks for scripts/jobs/build-logos.mjs. map: company id → a Simple Icons slug to use, or false to use none. Every match whose Simple Icons source is not the company's own site was checked by hand on 2026-12-20; glance.com (InMobi) is not the open-source Glance dashboard of the same name.",
-  "map": {
-    "glance": false
-  }
+ "_about": "Hand checks for scripts/jobs/build-logos.mjs. map: company id → a Simple Icons slug to use, or false to use none. Every match whose Simple Icons source is not the company's own site was checked by hand on 2026-12-20; glance.com (InMobi) is not the open-source Glance dashboard of the same name.",
+ "map": {
+  "glance": false,
+  "magic.dev": false
+ }
 }

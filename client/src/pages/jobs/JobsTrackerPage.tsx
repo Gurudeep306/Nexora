@@ -23,6 +23,14 @@ import { TRACK_LABEL, TRACK_STATES, jobHref, type TrackState, type TrackerItem }
 import './jobs.css'
 
 const TONE: Partial<Record<TrackState, 'ok' | 'warn' | 'err' | 'area'>> = { applied: 'area', assessment: 'warn', interview: 'warn', offer: 'ok', joined: 'ok', rejected: 'err' }
+// The pipeline strip above the list: each step and the stages it counts.
+const PIPE: { id: string; label: string; states: TrackState[] }[] = [
+  { id: 'saved', label: 'Saved', states: ['saved'] },
+  { id: 'applied', label: 'Applied', states: ['applied'] },
+  { id: 'assessment', label: 'Online test', states: ['assessment'] },
+  { id: 'interview', label: 'Interviewing', states: ['interview'] },
+  { id: 'offer', label: 'Offer', states: ['offer', 'joined'] },
+]
 const BOARD: TrackState[] = ['saved', 'applied', 'assessment', 'interview', 'offer', 'rejected']
 
 function StageMenu({ item, onChange }: { item: TrackerItem; onChange: (s: TrackState) => void }) {
@@ -147,6 +155,21 @@ export default function JobsTrackerPage() {
   return (
     <div className="jbx">
       <PageHeader title="Jobs" fact={list.data ? `${items.length} tracked · ${applied} applied` : undefined} tabs={JOBS_TABS('tracker')} />
+      {items.length > 0 && (
+        <ol className="jk-pipe" aria-label="Where your applications stand">
+          {PIPE.map((p) => {
+            const n = p.states.reduce((sum, st) => sum + (counts.get(st) ?? 0), 0)
+            return (
+              <li key={p.id}>
+                <button type="button" aria-pressed={stage === p.states[0]} data-empty={n === 0 || undefined} onClick={() => set('stage', stage === p.states[0] || n === 0 ? null : p.states[0])}>
+                  <span className="jk-pipe-n">{n}</span>
+                  <span className="jk-pipe-l">{p.label}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      )}
       {items.length > 0 && <div className="jb-toolbar">
         <div className="jk-stages" role="group" aria-label="Show stage">
           <button type="button" aria-pressed={!stage} onClick={() => set('stage', null)}>
