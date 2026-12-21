@@ -4,10 +4,15 @@
   words (no outlined chips, no mono), dates in tabular figures. On a phone
   the table becomes an entity list: avatar, name, one meta line.
 */
-:root[data-ui='ink'] .usr { display: grid; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .usr { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; }
 :root[data-ui='ink'] .usr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
 :root[data-ui='ink'] .usr-search { flex: 1 1 260px; min-inline-size: 0; max-inline-size: 420px; }
 :root[data-ui='ink'] .usr-count { margin-inline-start: auto; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .usr-search { flex-basis: 100%; max-inline-size: none; }
+  :root[data-ui='ink'] .usr-bar { gap: var(--s1); }
+}
 
 :root[data-ui='ink'] .usr-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] .usr-chip {

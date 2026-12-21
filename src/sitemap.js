@@ -165,7 +165,7 @@ PARTS.push(...subjectParts());
    (hidden). ──────────────────────────────────────────────────────────── */
 const ADMIN_FILES = {
   overview: ["client/src/components/admin/console/ink/DashboardInk.tsx"],
-  users: ["client/src/components/admin/console/ink/UsersInk.tsx", "client/src/components/admin/UserDrawer.tsx"],
+  users: ["client/src/components/admin/console/ink/UsersInk.tsx", "client/src/components/admin/console/ink/MemberSheet.tsx"],
   staff: ["client/src/components/admin/console/ink/StaffInk.tsx", "src/authz/sections.js"],
   moderation: ["client/src/components/admin/console/ink/ModerationInk.tsx", "src/authz/content.js"],
   site: ["client/src/components/admin/console/ink/SettingsInk.tsx", "src/authz/site-settings.js"],
@@ -179,6 +179,7 @@ const ADMIN_FILES = {
   live: ["client/src/components/admin/console/ink/LiveInk.tsx", "src/live/config.js"],
   voice: ["client/src/components/admin/console/ink/VoiceInk.tsx", "src/voice/stt.js"],
   system: ["client/src/components/admin/console/ink/SystemInk.tsx"],
+  errors: ["client/src/components/admin/console/ink/ErrorsInk.tsx", "src/device-errors.js", "src/client-errors.js"],
 };
 // The names the console shows (client/src/pages/AdminPage.tsx), where they differ from src/authz/sections.js.
 const ADMIN_LABEL = { overview: "Dashboard", site: "Settings", authored: "Authored problems" };
@@ -186,6 +187,7 @@ const ADMIN_NOTE = {
   overview: "The status board: what needs you first, the key numbers and the last 30 days.",
   live: "How study rooms and calls connect, and the monthly video limit.",
   voice: "Speech-to-text services for Indian speech, used in turn within their free limits.",
+  errors: "Pages that broke on members' devices: find one reference, then mark each failure fixed or ignored.",
   system: "The server and database right now; signing everyone out is the owner's alone.",
 };
 // /admin/<section> ("site" is /admin/settings); the Dashboard is /admin itself.
@@ -199,6 +201,7 @@ const ADMIN_SLUG = (id) => (id === "overview" ? "/?(\\?(?![^#]*section=)|$)" : `
     // Sections the console has that src/authz/sections.js does not list (their routes need site.settings, ai.manage or analytics.view).
     { id: "live", label: "Live", paths: [/^\/api\/admin\/live(\/|$)/] },
     { id: "voice", label: "Voice recognition", paths: [/^\/api\/admin\/voice-(stt|tts)(\/|$)/] },
+    { id: "errors", label: "Device errors", paths: [/^\/api\/admin\/client-errors(\/|$)/] },
     { id: "system", label: "Server health", paths: [/^\/api\/admin\/system(\/|$)/] },
   ];
   for (const sec of list) {

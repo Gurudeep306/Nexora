@@ -118,75 +118,77 @@ export function StaffInk() {
         </div>
       ) : null}
 
-      <table className="sti-table">
-        <thead>
-          <tr>
-            <th scope="col">Member</th>
-            <th scope="col" className="sti-c-role">
-              Role
-            </th>
-            <th scope="col" className="sti-c-access">
-              Access
-            </th>
-            <th scope="col" className="sti-c-last sti-wide">
-              Last admin action
-            </th>
-            <th scope="col" className="sti-c-more">
-              <span className="sr-only">More</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {people.map((p) => {
-            const self = p.username.toLowerCase() === me
-            const l = last[p.username]
-            const name = p.display_name || p.username
-            return (
-              <tr key={p.username}>
-                <td>
-                  <span className="sti-member">
-                    <PersonAvatar name={name} src={personPicture(p)} size="sm" decorative />
-                    <span className="sti-member-text">
-                      <span className="sti-name">
-                        {name}
-                        {self && <span className="sti-you"> · You</span>}
+      <div className="aci-card aci-tablecard">
+        <table className="sti-table">
+          <thead>
+            <tr>
+              <th scope="col">Member</th>
+              <th scope="col" className="sti-c-role">
+                Role
+              </th>
+              <th scope="col" className="sti-c-access">
+                Access
+              </th>
+              <th scope="col" className="sti-c-last sti-wide">
+                Last admin action
+              </th>
+              <th scope="col" className="sti-c-more">
+                <span className="sr-only">More</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {people.map((p) => {
+              const self = p.username.toLowerCase() === me
+              const l = last[p.username]
+              const name = p.display_name || p.username
+              return (
+                <tr key={p.username}>
+                  <td>
+                    <span className="sti-member">
+                      <PersonAvatar name={name} src={personPicture(p)} size="sm" decorative />
+                      <span className="sti-member-text">
+                        <span className="sti-name">
+                          {name}
+                          {self && <span className="sti-you"> · You</span>}
+                        </span>
+                        <span className="sti-meta">@{p.username}</span>
+                        {p.title && <span className="sti-meta sti-title">{p.title}</span>}
                       </span>
-                      <span className="sti-meta">@{p.username}</span>
-                      {p.title && <span className="sti-meta sti-title">{p.title}</span>}
                     </span>
-                  </span>
-                </td>
-                <td className="sti-c-role">
-                  {ROLE_WORD[p.role] ?? p.role}
-                  {p.managesStaff && p.role !== 'owner' && <span className="sti-meta sti-block">Manages staff</span>}
-                </td>
-                <td className="sti-c-access">{accessSummary(p, data.sections)}</td>
-                <td className="sti-c-last sti-wide">{l ? `${auditLabel(l.action)}, ${when(l.created_at)}` : '–'}</td>
-                <td className="sti-c-more">
-                  {self ? null : (
-                    <DropdownMenu>
-                      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`More for @${p.username}`} />}>
-                        <Icon icon={Ellipsis} size={16} />
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => setEditing(p.username)}>{p.editable || p.titleEditable ? 'Edit access…' : 'View access…'}</DropdownMenuItem>
-                        {p.editable && p.role !== 'owner' && (
-                          <>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem variant="destructive" onClick={() => setRemoving(p)}>
-                              Remove from staff…
-                            </DropdownMenuItem>
-                          </>
-                        )}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+                  </td>
+                  <td className="sti-c-role">
+                    {ROLE_WORD[p.role] ?? p.role}
+                    {p.managesStaff && p.role !== 'owner' && <span className="sti-meta sti-block">Manages staff</span>}
+                  </td>
+                  <td className="sti-c-access">{accessSummary(p, data.sections)}</td>
+                  <td className="sti-c-last sti-wide">{l ? `${auditLabel(l.action)}, ${when(l.created_at)}` : '–'}</td>
+                  <td className="sti-c-more">
+                    {self ? null : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`More for @${p.username}`} />}>
+                          <Icon icon={Ellipsis} size={16} />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem onClick={() => setEditing(p.username)}>{p.editable || p.titleEditable ? 'Edit access…' : 'View access…'}</DropdownMenuItem>
+                          {p.editable && p.role !== 'owner' && (
+                            <>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem variant="destructive" onClick={() => setRemoving(p)}>
+                                Remove from staff…
+                              </DropdownMenuItem>
+                            </>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
 
       <AddDialog
         open={adding}

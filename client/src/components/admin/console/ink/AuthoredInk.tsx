@@ -73,58 +73,60 @@ export function AuthoredInk() {
       ) : !data ? (
         <p className="aup-quiet">Loading authored problems…</p>
       ) : list.length === 0 ? (
-        <div className="aup-empty">
+        <div className="aup-empty aci-card">
           <Icon icon={Code} size={20} />
           <p>No authored problems yet.</p>
           <p className="aup-quiet">Write a statement, tests and solutions in five languages; it goes live only when every solution passes every test.</p>
         </div>
       ) : (
-        <table className="aup-table">
-          <thead>
-            <tr>
-              <th scope="col">Problem</th>
-              <th scope="col" className="aup-c-status">
-                Status
-              </th>
-              <th scope="col" className="aup-c-tests aup-wide">
-                Tests
-              </th>
-              <th scope="col" className="aup-c-pass">
-                Solutions
-              </th>
-              <th scope="col" className="aup-c-edit aup-wide">
-                Last edit
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.map((p) => {
-              const st = statusOf(p)
-              const pass = passText(p)
-              return (
-                <tr key={p.id}>
-                  <th scope="row">
-                    <button type="button" className="aup-open" onClick={() => navigate(`/admin/problems/${p.id}`)}>
-                      {p.title}
-                    </button>
-                    <span className="aup-meta aup-block">#{p.id}</span>
-                  </th>
-                  <td className="aup-c-status">
-                    <Dot tone={st.tone}>{st.text}</Dot>
-                  </td>
-                  <td className="aup-c-tests aup-wide tnum">{testsText(p.tests)}</td>
-                  <td className="aup-c-pass">
-                    <Dot tone={pass.tone}>{pass.text}</Dot>
-                  </td>
-                  <td className="aup-c-edit aup-wide">
-                    {day(p.updatedAt)}
-                    <span className="aup-meta aup-block">@{p.updatedBy}</span>
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
+        <div className="aci-card aci-tablecard">
+          <table className="aup-table">
+            <thead>
+              <tr>
+                <th scope="col">Problem</th>
+                <th scope="col" className="aup-c-status">
+                  Status
+                </th>
+                <th scope="col" className="aup-c-tests aup-wide">
+                  Tests
+                </th>
+                <th scope="col" className="aup-c-pass">
+                  Solutions
+                </th>
+                <th scope="col" className="aup-c-edit aup-wide">
+                  Last edit
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((p) => {
+                const st = statusOf(p)
+                const pass = passText(p)
+                return (
+                  <tr key={p.id}>
+                    <th scope="row">
+                      <button type="button" className="aup-open" onClick={() => navigate(`/admin/problems/${p.id}`)}>
+                        {p.title}
+                      </button>
+                      <span className="aup-meta aup-block">#{p.id}</span>
+                    </th>
+                    <td className="aup-c-status">
+                      <Dot tone={st.tone}>{st.text}</Dot>
+                    </td>
+                    <td className="aup-c-tests aup-wide tnum">{testsText(p.tests)}</td>
+                    <td className="aup-c-pass">
+                      <Dot tone={pass.tone}>{pass.text}</Dot>
+                    </td>
+                    <td className="aup-c-edit aup-wide">
+                      {day(p.updatedAt)}
+                      <span className="aup-meta aup-block">@{p.updatedBy}</span>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   )

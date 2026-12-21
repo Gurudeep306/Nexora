@@ -215,8 +215,8 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
         )}
       </div>
 
-      <div className="mod-split">
-        <section className="mod-list" aria-label="Reports">
+      <div className="mod-split aci-card">
+        <section className="mod-list" aria-label="Report queue">
           {error ? (
             <div className="mod-msg">
               <p>Couldn&rsquo;t load reports. {error}</p>
@@ -311,14 +311,14 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
                     Keep content (dismiss report)
                   </Button>
                   {current.target_user && (
-                    <>
+                    <span className="mod-actions-who">
                       <Button variant="ghost" size="sm" onClick={() => setWarning(true)}>
                         Warn author…
                       </Button>
                       <Button variant="ghost" size="sm" onClick={() => setSuspending(true)}>
                         Suspend author…
                       </Button>
-                    </>
+                    </span>
                   )}
                 </div>
               ) : (

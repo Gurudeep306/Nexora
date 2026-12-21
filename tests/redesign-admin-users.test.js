@@ -11,7 +11,7 @@ const u = await import(path.join(root, 'client/src/components/admin/console/ink/
 
 test('filters come from the address; unknown values are dropped', () => {
   const f = u.filtersFrom(new URLSearchParams('role=admin&status=nope&joined=7&sort=evil&q=asha'))
-  assert.deepEqual(f, { q: 'asha', role: 'admin', status: '', joined: '7', seen: '', sort: 'joined' })
+  assert.deepEqual(f, { q: 'asha', role: 'admin', status: '', joined: '7', seen: '', away: '', sort: 'joined' })
   assert.deepEqual(u.toQuery(f), { q: 'asha', role: 'admin', joined: '7' })
   assert.equal(u.queryString(u.toQuery({ ...f, sort: 'name' }, { page: 2 })), 'q=asha&role=admin&joined=7&sort=name&page=2')
 })
@@ -23,6 +23,16 @@ test('chips read as plain sentences', () => {
   assert.equal(u.chipLabel('role', 'wizard'), '')
   const f = u.filtersFrom(new URLSearchParams('status=banned&seen=30'))
   assert.deepEqual(u.activeFilters(f).map((c) => c.label), ['Status is Suspended or banned', 'Last seen in the last 30 days'])
+})
+
+test('views are named filters: the current one is found by its filters, saved ones are cleaned when read', () => {
+  for (const v of u.VIEWS) assert.equal(u.viewQuery(u.filtersFrom(new URLSearchParams(v.query))), v.query, `${v.name} survives the address`)
+  assert.equal(u.viewQuery(u.filtersFrom(new URLSearchParams('away=30&sort=name'))), 'away=30', 'the order is not part of a view')
+  assert.equal(u.chipLabel('away', '30'), 'Not seen for 30 days or more')
+  const saved = JSON.stringify([{ name: ' Teachers ', query: 'role=teacher&evil=1' }, { name: '', query: 'role=admin' }, { name: 'Broken', query: 'role=wizard' }, 7])
+  assert.deepEqual(u.readViews(saved), [{ name: 'Teachers', query: 'role=teacher' }])
+  assert.deepEqual(u.readViews('{nope'), [])
+  assert.deepEqual(u.readViews(null), [])
 })
 
 test('one status per member, banned first', () => {

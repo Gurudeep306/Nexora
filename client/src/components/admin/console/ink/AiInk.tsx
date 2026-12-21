@@ -115,7 +115,7 @@ export function AiInk() {
       )}
 
       {data.today && (
-        <dl className="aik-today" aria-label="Today">
+        <dl className="aik-today aci-card aci-strip" aria-label="Today">
           <div>
             <dt>Tokens today</dt>
             <dd className="tnum">{formatTokens(data.today.tokens)}</dd>
