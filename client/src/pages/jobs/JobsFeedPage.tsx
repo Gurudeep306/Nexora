@@ -22,9 +22,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useViewport } from '@/components/shell/useViewport'
 import { getShell } from '@/components/shell/shellStore'
 import { isTyping } from '@/components/shell/keys/keymap'
-import { useApi } from '@/hooks/useApi'
+import { prefetchApi, useApi } from '@/hooks/useApi'
 import { FilterBar } from './FilterBar'
-import { FilterRail } from './FilterRail'
+import { FilterRail, hoverIntent } from './FilterRail'
 import { JobRow } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
@@ -120,7 +120,18 @@ export default function JobsFeedPage() {
   const searchRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
 
-  const apply = useCallback((next: JobFilters) => setParams(toParams(next, params), { replace: true }), [params, setParams])
+  const apply = useCallback(
+    (next: JobFilters) => {
+      // A pointer resting on a filter option: load its answer now, apply nothing.
+      if (hoverIntent.active) {
+        const key = toParams(next).toString()
+        prefetchApi(`jobs:feed:${key}`, () => jobsApi.feed(next, 0, PAGE))
+        return
+      }
+      setParams(toParams(next, params), { replace: true })
+    },
+    [params, setParams],
+  )
 
   // Typing waits for a short pause before asking again.
   useEffect(() => setQuery(f.q), [f.q])
@@ -273,10 +284,10 @@ export default function JobsFeedPage() {
         <FilterBar f={f} facets={feed.facets} onChange={apply} onClearAll={clearAll} active={applied.length} />
       )}
 
-      <div className="jb-list" ref={listRef}>
+      <div className="jb-list" ref={listRef} data-updating={(feed.loading && !!feed.data) || undefined} aria-busy={feed.loading || undefined}>
         <div className="jb-list-head">
           <span className="jb-list-count" aria-live="polite">
-            {feed.loading && !feed.data ? 'Finding openings…' : `${fmtCount(feed.total)} ${feed.total === 1 ? 'opening' : 'openings'}`}
+            {feed.loading && !feed.data ? 'Finding openings…' : feed.loading ? 'Updating…' : `${fmtCount(feed.total)} ${feed.total === 1 ? 'opening' : 'openings'}`}
           </span>
           {!phone && sortSelect}
         </div>

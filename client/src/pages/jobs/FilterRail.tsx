@@ -8,7 +8,7 @@
   pattern of shadcn/ui's data table (MIT) and TanStack Table's faceting
   counts, drawn as a rail like Linear's filters.
 */
-import { useId, useMemo, useState, type ReactNode } from 'react'
+import { useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Check, ChevronDown } from '@/components/icon/lucide'
 import type { Facets, FacetValue, JobFilters } from './jobsData'
 import { fmtCount } from './jobsData'
@@ -34,8 +34,24 @@ export function Group({ title, count, children, open: openAtFirst = true }: { ti
   )
 }
 
+/**
+ * Hover intent: while set, a filter change is only a preview, so the page
+ * loads that answer in the background instead of applying it. A pointer that
+ * rests on an option for 120 ms asks once; the click then answers at once.
+ */
+export const hoverIntent = { active: false }
+
 export function Option({ label, count, on, onToggle, radio }: { label: string; count: number; on: boolean; onToggle: () => void; radio?: boolean }) {
   const off = count === 0 && !on
+  const timer = useRef<number | undefined>(undefined)
+  const preview = () => {
+    hoverIntent.active = true
+    try {
+      onToggle()
+    } finally {
+      hoverIntent.active = false
+    }
+  }
   return (
     <button
       type="button"
@@ -45,6 +61,12 @@ export function Option({ label, count, on, onToggle, radio }: { label: string; c
       className="jf-opt"
       data-radio={radio || undefined}
       onClick={() => !off && onToggle()}
+      onPointerEnter={() => {
+        if (off) return
+        window.clearTimeout(timer.current)
+        timer.current = window.setTimeout(preview, 120)
+      }}
+      onPointerLeave={() => window.clearTimeout(timer.current)}
     >
       <span className="jf-box" aria-hidden="true">
         {on && <Check />}

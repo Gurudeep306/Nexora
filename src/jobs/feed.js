@@ -19,10 +19,13 @@ let loading = null;
 
 const LEVEL_LABELS = { internship: 'Internship', entry: 'Entry level / fresher', junior: 'Junior', mid: 'Mid level', senior: 'Senior', lead: 'Lead / staff / principal', manager: 'Manager', director: 'Director and above' };
 const TYPE_LABELS = { fulltime: 'Full time', internship: 'Internship', contract: 'Contract', parttime: 'Part time', apprentice: 'Apprenticeship' };
-const KIND_LABELS = { psu: 'PSU', govt: 'Government', startup: 'Startup', product: 'Product company', enterprise: 'Enterprise', service: 'IT services', studio: 'Studio', trading: 'Trading firm' };
+const KIND_LABELS = { psu: 'PSU', govt: 'Government', 'big-tech': 'Big tech', startup: 'Startup', product: 'Product company', enterprise: 'Enterprise', fintech: 'Fintech', service: 'IT services', services: 'IT services and consulting', studio: 'Studio', trading: 'Trading firm' };
 const WORKPLACE_LABELS = { onsite: 'On-site', hybrid: 'Hybrid', remote: 'Remote' };
 
 const splitCsv = (s) => String(s || '').split(',').filter(Boolean);
+const cityKey = (c) => String(c || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** The city keys a row offers in the chosen view. */
+const citiesFor = (r, f) => (f.where === 'india' ? r.citiesIn : f.where === 'abroad' ? r.citiesOut : r.cities.filter((c) => c !== 'remote'));
 
 async function load() {
   await ensureJobsSchema();
@@ -51,6 +54,10 @@ async function load() {
       places,
       countries: splitCsv(r.countries),
       cities: splitCsv(r.city_keys),
+      // City keys by country, so the India view lists only Indian cities (a job in
+      // Mexico City and Bengaluru counts under Bengaluru only).
+      citiesIn: [...new Set(places.filter((p) => p.city && p.country === 'IN').map((p) => cityKey(p.city)))],
+      citiesOut: [...new Set(places.filter((p) => p.city && p.country !== 'IN').map((p) => cityKey(p.city)))],
       company: { id: c.id, name: c.name, domain: c.domain, kind: c.kind },
       when: Date.parse(r.posted_at || r.first_seen) || 0,
       seen: Date.parse(r.first_seen) || 0,
@@ -116,6 +123,9 @@ function parseFilters(q = {}) {
   return f;
 }
 
+/** Is a minimum of `min` years in the band from..to? The first band includes its start; later ones start just above it. */
+const inBand = (min, from, to) => (from <= 0 ? min <= to : min > from && min <= to);
+
 // One test per filter, so a facet can be counted with every filter except its own.
 const TESTS = {
   where: (r, f) => {
@@ -124,7 +134,7 @@ const TESTS = {
     return f.where === 'india' ? india : !r.countries.includes('IN') && r.countries.length > 0;
   },
   q: (r, f) => !f.q || f.q.split(/\s+/).every((w) => r.search.includes(w)),
-  city: (r, f) => !f.city.length || f.city.some((c) => (c === 'remote' ? r.remote === 1 : r.cities.includes(c))),
+  city: (r, f) => !f.city.length || f.city.some((c) => (c === 'remote' ? r.remote === 1 : citiesFor(r, f).includes(c))),
   country: (r, f) => !f.country.length || f.country.some((c) => r.countries.includes(c)),
   workplace: (r, f) => !f.workplace.length || f.workplace.includes(r.workplace || (r.remote ? 'remote' : '')),
   type: (r, f) => !f.type.length || f.type.includes(r.type || ''),
@@ -134,14 +144,12 @@ const TESTS = {
   company: (r, f) => !f.company.length || f.company.includes(r.company_id),
   kind: (r, f) => !f.kind.length || f.kind.includes(String(r.company.kind || '')),
   skills: (r, f) => !f.skills.length || f.skills.every((s) => r.skills.some((x) => x.id === s)),
+  // Experience bands sort each opening by the least experience it asks for, so
+  // every opening sits in one band and "Fresher" means "asks for a year or
+  // less". Choosing a band shows only openings that state experience.
   exp: (r, f) => {
     if (f.expFrom == null && f.expTo == null) return !f.expStated || r.exp_min != null;
-    if (r.exp_min == null) return !f.expStated;
-    const lo = r.exp_min;
-    const hi = r.exp_max ?? 99;
-    const a = f.expFrom ?? 0;
-    const b = f.expTo ?? 99;
-    return lo <= b && hi >= a; // the asked range overlaps the posting's range
+    return r.exp_min != null && inBand(r.exp_min, f.expFrom ?? 0, f.expTo ?? 99);
   },
   pay: (r, f) => {
     if (f.ctcMin == null && f.ctcMax == null) return !f.payStated || r.pay_min != null || r.pay_max != null;
@@ -228,8 +236,8 @@ function facets(rows, f, companies, split = sortByFailure(rows, f)) {
   const out = {};
   const byCount = (m, label, top = 40) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, top).map(([value, count]) => ({ value, label: label(value), count }));
   const cityName = new Map();
-  for (const r of rows) for (const p of r.places) if (p.city) cityName.set(p.city.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), p.city);
-  out.city = byCount(tally(sub('city'), (r) => [...r.cities.filter((c) => c !== 'remote'), r.remote ? 'remote' : null]), (v) => (v === 'remote' ? 'Remote' : cityName.get(v) || v), 60);
+  for (const r of rows) for (const p of r.places) if (p.city) cityName.set(cityKey(p.city), p.city);
+  out.city = byCount(tally(sub('city'), (r) => [...citiesFor(r, f), r.remote ? 'remote' : null]), (v) => (v === 'remote' ? 'Remote' : cityName.get(v) || v), 60);
   out.workplace = byCount(tally(sub('workplace'), (r) => r.workplace || (r.remote ? 'remote' : null)), (v) => WORKPLACE_LABELS[v] || v);
   out.type = byCount(tally(sub('type'), (r) => r.type), (v) => TYPE_LABELS[v] || v);
   out.level = Object.keys(LEVEL_LABELS).map((v) => ({ value: v, label: LEVEL_LABELS[v], count: 0 }));
@@ -248,14 +256,14 @@ function facets(rows, f, companies, split = sortByFailure(rows, f)) {
   const expRows = sub('exp');
   out.exp = [
     { value: '0-1', label: 'Fresher (0–1 years)', from: 0, to: 1 },
-    { value: '1-3', label: '1–3 years', from: 1, to: 3 },
-    { value: '3-5', label: '3–5 years', from: 3, to: 5 },
-    { value: '5-8', label: '5–8 years', from: 5, to: 8 },
-    { value: '8-99', label: '8+ years', from: 8, to: 99 },
-  ].map((b) => ({ ...b, count: expRows.filter((r) => r.exp_min != null && r.exp_min <= b.to && (r.exp_max ?? 99) >= b.from).length }));
+    { value: '1-3', label: '2–3 years', from: 1, to: 3 },
+    { value: '3-5', label: '4–5 years', from: 3, to: 5 },
+    { value: '5-8', label: '6–8 years', from: 5, to: 8 },
+    { value: '8-99', label: '9+ years', from: 8, to: 99 },
+  ].map((b) => ({ ...b, count: expRows.filter((r) => r.exp_min != null && inBand(r.exp_min, b.from, b.to)).length }));
   out.expStated = expRows.filter((r) => r.exp_min != null).length;
   const payRows = sub('pay');
-  out.payStated = payRows.filter((r) => r.pay_inr_min != null || r.pay_inr_max != null).length;
+  out.payStated = payRows.filter((r) => r.pay_min != null || r.pay_max != null).length;
   out.ctc = [3, 6, 10, 15, 20, 30, 50].map((l) => ({ value: l, label: `${l}+ LPA`, count: payRows.filter((r) => (r.pay_inr_max ?? r.pay_inr_min ?? -1) >= l * 1e5).length }));
   const postedRows = sub('posted');
   out.posted = [1, 3, 7, 14, 30].map((d) => ({ value: d, label: d === 1 ? 'Last 24 hours' : `Last ${d} days`, count: postedRows.filter((r) => r.when >= Date.now() - d * 86400e3).length }));

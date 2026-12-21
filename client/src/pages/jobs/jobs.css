@@ -583,3 +583,8 @@
   :root[data-ui='ink'] .jk-pipe button { padding: var(--s2) var(--s3); }
 }
 @media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] :is(.jk-pipe button, .jco-site) { transition: none; } }
+
+/* While a new filter loads, the old rows stay (no jump) but read as being updated. */
+:root[data-ui='ink'] .jb-list[data-updating] .jb-items { opacity: 0.55; transition: opacity 120ms ease 80ms; pointer-events: none; }
+:root[data-ui='ink'] .jb-list .jb-items { transition: opacity 120ms ease; }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jb-list .jb-items { transition: none; } }

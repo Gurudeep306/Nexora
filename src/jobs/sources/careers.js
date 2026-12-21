@@ -5,7 +5,7 @@
 // between pages) and only where the company has no better source.
 'use strict';
 
-const { getJson } = require('../net');
+const { getJson, postJson, getText, robotsAllows } = require('../net');
 
 const iso = (v) => {
   const d = new Date(String(v || ''));
@@ -72,4 +72,266 @@ const amazon = {
   },
 };
 
-module.exports = { amazon, AMAZON_CATEGORIES };
+
+/* ── Phenom careers sites (Cisco, and others built on Phenom) ───────────── */
+// The search page loads its jobs from POST /widgets ("refineSearch"); each job
+// page carries the whole posting in phApp.ddo.jobDetail. Config in
+// companies.json: { kind: 'phenom', host, lang: 'en_global', site: 'global',
+// path: '/global/en', countries: ['India'] }.
+
+/** The JSON object assigned to `phApp.ddo` in a Phenom page, or null. */
+function phenomDdo(html) {
+  const i = html.indexOf('phApp.ddo = ');
+  if (i < 0) return null;
+  const s = html.slice(i + 'phApp.ddo = '.length);
+  // Find the end of the object by counting braces outside strings.
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  for (let k = 0; k < s.length; k++) {
+    const c = s[k];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (c === '\\') esc = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}') {
+      depth--;
+      if (depth === 0) {
+        try { return JSON.parse(s.slice(0, k + 1)); } catch { return null; }
+      }
+    }
+  }
+  return null;
+}
+
+function phenomPlaces(j) {
+  const out = [];
+  let multi = j.multi_location;
+  if (typeof multi === 'string') {
+    try { multi = JSON.parse(multi.replace(/'/g, '"')); } catch { multi = null; }
+  }
+  if (Array.isArray(multi)) for (const m of multi) out.push(typeof m === 'string' ? m : [m.cityState || m.city, m.country].filter(Boolean).join(', '));
+  if (!out.length) out.push([j.city, j.state, j.country].filter(Boolean).join(', '));
+  return [...new Set(out.filter(Boolean))];
+}
+
+const phenom = {
+  kind: 'phenom',
+  label: 'Careers site (Phenom)',
+  hostOf: (c) => c.ats.host,
+  async probe() { return null; },
+  async list(company) {
+    const { host, lang = 'en_global', site = 'global', path = '/global/en', countries = ['India'] } = company.ats;
+    const out = [];
+    for (let from = 0; from < 3000; from += 50) {
+      const body = {
+        lang, deviceType: 'desktop', country: site, pageName: 'search-results', ddoKey: 'refineSearch', sortBy: '', subsearch: '',
+        from, jobs: true, counts: false, all_fields: ['country'], size: 50, clearAll: false, jdsource: 'facets', isSliderEnable: false,
+        keywords: '', global: true, selected_fields: { country: countries }, locationData: {},
+      };
+      const { data } = await postJson(`https://${host}/widgets`, body);
+      const r = data.refineSearch || {};
+      const list = r.data?.jobs || [];
+      for (const j of list) {
+        if (countries.length && !countries.includes(j.country) && !phenomPlaces(j).some((p) => countries.some((c) => p.includes(c)))) continue;
+        const slug = String(j.title || '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        out.push({
+          externalId: String(j.jobId || j.reqId),
+          title: j.title,
+          url: `https://${host}${path}/job/${encodeURIComponent(j.jobId)}/${slug}`,
+          applyUrl: j.applyUrl || `https://${host}${path}/job/${encodeURIComponent(j.jobId)}/${slug}`,
+          locations: phenomPlaces(j),
+          countryCodes: [],
+          workplace: /remote/i.test(`${j.RemoteType || ''} ${j.remote || ''}`) ? 'remote' : null,
+          department: j.category || '',
+          typeText: j.type || '',
+          postedAt: iso(j.postedDate),
+          updatedAt: iso(j.jobUpdatedDate || j.postedDate),
+          reqId: String(j.reqId || j.jobId || ''),
+          descriptionHtml: '',
+          needsDetail: true,
+          salary: null,
+          companyName: company.name,
+        });
+      }
+      if (list.length < 50 || from + 50 >= (r.totalHits || 0)) break;
+      await new Promise((res) => setTimeout(res, 400));
+    }
+    return { postings: out };
+  },
+  async detail(company, p) {
+    const page = await getText(p.url, { timeoutMs: 20000, maxBytes: 4 * 1024 * 1024 });
+    const ddo = phenomDdo(page.text);
+    const job = ddo?.jobDetail?.data?.job;
+    if (!job?.description) return { ...p, keepStored: true };
+    return { ...p, descriptionHtml: job.description, applyUrl: job.applyUrl || p.applyUrl, needsDetail: false };
+  },
+};
+
+/* ── Any careers page with schema.org JobPosting (Accenture, Vanguard…) ─── */
+// For companies whose careers site has no list we may read, staff (or the
+// owner's checked list) name the exact posting pages in companies.json:
+// { kind: 'pages', urls: [...] }. Each page is read for its JobPosting data,
+// the structured data careers sites publish for search engines, every run;
+// a page that no longer has an open posting counts as missing, and after two
+// misses the opening closes (pipeline rule).
+
+/** The JobPosting objects in a page's JSON-LD. */
+function jobPostingsIn(html) {
+  const out = [];
+  for (const m of String(html).matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let d;
+    try { d = JSON.parse(m[1].trim()); } catch { continue; }
+    const items = Array.isArray(d) ? d : d['@graph'] ? d['@graph'] : [d];
+    for (const it of items) if (it && (it['@type'] === 'JobPosting' || (Array.isArray(it['@type']) && it['@type'].includes('JobPosting')))) out.push(it);
+  }
+  return out;
+}
+
+function placesOf(jp) {
+  const list = [].concat(jp.jobLocation || []);
+  const out = [];
+  for (const l of list) {
+    const a = l?.address || {};
+    const parts = [a.addressLocality, a.addressRegion, a.addressCountry?.name || a.addressCountry].filter((x) => x && x !== 'unavailable');
+    if (parts.length) out.push(parts.join(', '));
+  }
+  if (/TELECOMMUTE/i.test(String(jp.jobLocationType || ''))) out.push('Remote');
+  return [...new Set(out)];
+}
+
+function postingFromPage(url, jp) {
+  const salary = jp.baseSalary?.value;
+  return {
+    externalId: String(jp.identifier?.value || jp.identifier || url).slice(0, 200),
+    title: jp.title,
+    url,
+    applyUrl: jp.url && /^https:\/\//.test(jp.url) ? jp.url : url,
+    locations: placesOf(jp),
+    countryCodes: [],
+    workplace: /TELECOMMUTE/i.test(String(jp.jobLocationType || '')) ? 'remote' : null,
+    department: '',
+    typeText: [].concat(jp.employmentType || []).join(' '),
+    postedAt: iso(jp.datePosted),
+    closesAt: jp.validThrough && Date.parse(jp.validThrough) - Date.now() < 120 * 86400e3 ? iso(jp.validThrough) : null,
+    updatedAt: null,
+    reqId: jp.identifier?.value ? String(jp.identifier.value) : null,
+    descriptionHtml: String(jp.description || ''),
+    salary: salary && (salary.minValue || salary.maxValue) && jp.baseSalary.currency
+      ? { min: salary.minValue ?? null, max: salary.maxValue ?? null, currency: jp.baseSalary.currency, period: /MONTH/i.test(salary.unitText || '') ? 'month' : /HOUR/i.test(salary.unitText || '') ? 'hour' : 'year' }
+      : null,
+  };
+}
+
+/** Read one posting page: its JobPosting (or, for Phenom pages, the job in phApp.ddo). Null when closed or unreadable. */
+async function readJobPage(url) {
+  if (!(await robotsAllows(url))) throw new Error(`robots.txt does not allow ${url}`);
+  const page = await getText(url, { timeoutMs: 20000, maxBytes: 4 * 1024 * 1024 });
+  const jp = jobPostingsIn(page.text)[0];
+  if (jp?.title && jp.description) {
+    if (jp.validThrough && Date.parse(jp.validThrough) < Date.now()) return null;
+    return postingFromPage(page.url || url, jp);
+  }
+  const job = phenomDdo(page.text)?.jobDetail?.data?.job;
+  if (job?.title && job.description) {
+    return {
+      externalId: String(job.jobId || job.reqId || url), title: job.title, url, applyUrl: job.applyUrl || url,
+      locations: phenomPlaces(job), countryCodes: [], workplace: null, department: job.category || '', typeText: job.type || '',
+      postedAt: iso(job.postedDate), updatedAt: null, reqId: job.reqId ? String(job.reqId) : null, descriptionHtml: job.description, salary: null,
+    };
+  }
+  return null;
+}
+
+const pages = {
+  kind: 'pages',
+  label: 'Careers site',
+  async probe() { return null; },
+  async list(company) {
+    const out = [];
+    for (const url of company.ats.urls || []) {
+      try {
+        const p = await readJobPage(url);
+        if (p) out.push({ ...p, companyName: company.name });
+      } catch (e) {
+        // One unreadable page must not close the others: count the run as failed.
+        if (!/robots/.test(e.message)) throw e;
+      }
+      await new Promise((r) => setTimeout(r, 600));
+    }
+    return { postings: out };
+  },
+};
+
+/* ── Google (google.com/about/careers) ───────────────────────────────────── */
+// Google's results page carries its jobs in AF_initDataCallback 'ds:1'. Its
+// robots.txt lets crawlers read a results page but not further pages
+// ("?page=" is disallowed), so only the first page of each search is read.
+// Searches: India with each early-career level, and India software roles.
+const GOOGLE_SEARCHES = [
+  'location=India&target_level=EARLY',
+  'location=India&target_level=INTERN_AND_APPRENTICE',
+  'location=India&q=software%20engineer',
+  'location=India&q=data',
+  'location=India&q=security',
+  'location=India&q=engineer',
+  'location=India&q=developer',
+  'location=India&q=solutions%20engineer',
+  'location=India&q=analyst',
+  'location=India&q=machine%20learning',
+];
+
+function googleJobs(html) {
+  const m = /AF_initDataCallback\(\{key: 'ds:1'[\s\S]*?data:(\[[\s\S]*?\]), sideChannel/.exec(html);
+  if (!m) return [];
+  let d;
+  try { d = JSON.parse(m[1]); } catch { return []; }
+  return (d[0] || []).filter(Array.isArray);
+}
+
+const google = {
+  kind: 'google',
+  label: 'Google Careers',
+  host: 'www.google.com',
+  async probe() { return null; },
+  async list(company) {
+    const searches = company.ats.searches || GOOGLE_SEARCHES;
+    const out = new Map();
+    for (const q of searches) {
+      const url = `https://www.google.com/about/careers/applications/jobs/results?${q}`;
+      if (!(await robotsAllows(url))) continue;
+      const page = await getText(url, { timeoutMs: 25000, maxBytes: 6 * 1024 * 1024 });
+      for (const j of googleJobs(page.text)) {
+        const [id, title, , resp, quals, , , , , locs, about] = j;
+        if (!id || !title || out.has(String(id))) continue;
+        const slug = String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const html = [about?.[1] ? `<h3>About the job</h3>${about[1]}` : '', quals?.[1] || '', resp?.[1] ? `<h3>Responsibilities</h3>${resp[1]}` : ''].join('');
+        out.set(String(id), {
+          externalId: String(id),
+          title,
+          url: `https://www.google.com/about/careers/applications/jobs/results/${id}-${slug}`,
+          applyUrl: `https://www.google.com/about/careers/applications/jobs/results/${id}-${slug}`,
+          locations: (locs || []).map((l) => l?.[0]).filter(Boolean),
+          countryCodes: [],
+          workplace: null,
+          department: '',
+          typeText: /INTERN/.test(q) ? 'Internship' : '',
+          postedAt: null,
+          updatedAt: null,
+          reqId: null,
+          descriptionHtml: html,
+          salary: null,
+          companyName: 'Google',
+        });
+      }
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    return { postings: [...out.values()] };
+  },
+};
+
+module.exports = { amazon, AMAZON_CATEGORIES, phenom, phenomDdo, pages, readJobPage, jobPostingsIn, postingFromPage, google, googleJobs };
