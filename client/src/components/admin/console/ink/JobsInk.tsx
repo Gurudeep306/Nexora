@@ -23,17 +23,19 @@ import { ago } from '../../format'
 import { jobHref, companyHref } from '@/pages/jobs/jobsData'
 import { AddOpeningTab } from './JobsAddInk'
 import { EditOpeningTab } from './JobsEditInk'
+import { FetchTab } from './JobsFetchInk'
+import { CheckTab } from './JobsCheckInk'
 import { CompanyLogoControl } from './JobsLogoInk'
 import './jobs-admin-ink.css'
 
-const TABS = ['overview', 'companies', 'add', 'edit', 'review', 'notices', 'pending', 'reports'] as const
+const TABS = ['overview', 'fetch', 'check', 'companies', 'add', 'edit', 'review', 'notices', 'pending', 'reports'] as const
 type Tab = (typeof TABS)[number]
-const TAB_NAME: Record<Tab, string> = { overview: 'Overview', companies: 'Companies', add: 'Add opening', edit: 'Edit opening', review: 'Review', notices: 'PSU notices', pending: 'Board companies', reports: 'Reports' }
+const TAB_NAME: Record<Tab, string> = { overview: 'Overview', fetch: 'Fetching', check: 'Check', companies: 'Companies', add: 'Add opening', edit: 'Edit opening', review: 'Review', notices: 'PSU notices', pending: 'Board companies', reports: 'Reports' }
 
 interface Source { id: string; label: string; tier: number; enabled: number; last_run: string | null; last_ok: string | null; last_count: number | null; last_error: string | null; terms_note: string | null }
 interface Company { id: string; name: string; domain: string | null; ats_kind: string; state: string; last_run: string | null; last_ok: string | null; last_error: string | null; error_streak: number; open_count: number; india_count: number; logo_source?: string | null; has_logo?: number }
 interface RunRow { id: number; at: string; source_id: string; company_id: string | null; ok: number; seen: number | null; added: number | null; closed: number | null; ms: number | null; error: string | null }
-interface Overview { sources: Source[]; companies: Company[]; runs: RunRow[]; queue: { cse: number | null; trust: number | null } | null; pending: number; reports: number; totals: { open: number; india: number | null } | null }
+interface Overview { sources: Source[]; companies: Company[]; runs: RunRow[]; queue: { cse: number | null; trust: number | null } | null; pending: number; reports: number; check?: number; totals: { open: number; india: number | null } | null }
 interface Held { id: number; title: string; company_id: string; company: string | null; review_state: string; cse_reason: string | null; trust: number; trust_reasons: { text: string; points: number }[]; department: string | null; apply_url: string; first_seen: string }
 interface Pending { source_id: string; name: string; seen: number; first_seen: string; sample_title: string | null; sample_url: string | null; domain_hint?: string | null }
 interface Notice { id: string; body_id: string; title: string; url: string; pdf_url: string | null; found_at: string; extracted: { advert?: string; lastDate?: string; gate?: { year: number; paper: string | null }; posts?: string[]; cse?: boolean; scanned?: boolean; error?: string; quotes?: Record<string, string> } }
@@ -140,6 +142,7 @@ function OverviewTab({ d, refetch }: { d: Overview; refetch: () => void }) {
         <div><dt>Feeds failing</dt><dd data-warn={broken > 0 || undefined}>{nf.format(broken)}</dd></div>
         <div><dt>Waiting for review</dt><dd>{nf.format((d.queue?.cse ?? 0) + (d.queue?.trust ?? 0))}</dd></div>
         <div><dt>Open reports</dt><dd>{nf.format(d.reports)}</dd></div>
+        <div><dt>To check (suspicious)</dt><dd data-warn={(d.check ?? 0) > 0 || undefined}>{nf.format(d.check ?? 0)}</dd></div>
       </dl>
       <Part title="Sources" line="Where openings come from. Tier 1 is the company's own job feed; job boards are read only where their terms allow it, with their credit shown.">
         {error && <p className="jbk-error" role="alert">{error}</p>}
@@ -470,7 +473,7 @@ export function JobsInk() {
   const tab: Tab = (TABS as readonly string[]).includes(params.get('tab') ?? '') ? (params.get('tab') as Tab) : 'overview'
   const d = useApi(() => api.get<Overview>('/api/jobs/admin/overview'), [], { cacheKey: 'admin:jobs:overview' })
   const count: Partial<Record<Tab, number>> = d.data
-    ? { review: (d.data.queue?.cse ?? 0) + (d.data.queue?.trust ?? 0), pending: d.data.pending, reports: d.data.reports, companies: d.data.companies.filter((c) => c.error_streak > 0).length }
+    ? { review: (d.data.queue?.cse ?? 0) + (d.data.queue?.trust ?? 0), check: d.data.check ?? 0, pending: d.data.pending, reports: d.data.reports, companies: d.data.companies.filter((c) => c.error_streak > 0).length }
     : {}
   return (
     <div className="jbk">
@@ -497,6 +500,10 @@ export function JobsInk() {
         <CompaniesTab d={d.data} refetch={d.refetch} />
       ) : tab === 'add' ? (
         <AddOpeningTab onChange={d.refetch} />
+      ) : tab === 'fetch' ? (
+        <FetchTab onChange={d.refetch} />
+      ) : tab === 'check' ? (
+        <CheckTab onChange={d.refetch} />
       ) : tab === 'edit' ? (
         <EditOpeningTab onChange={d.refetch} />
       ) : tab === 'review' ? (

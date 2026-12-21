@@ -11,6 +11,7 @@
 const { all } = require('../db');
 const { ensureJobsSchema } = require('./schema');
 const { FIELD_LABELS } = require('./cse');
+const { FAMILY_LABELS, TECH_FAMILIES } = require('./families');
 
 const REFRESH_MS = 120e3;
 let cache = null; // { at, rows, companies }
@@ -26,10 +27,12 @@ const splitCsv = (s) => String(s || '').split(',').filter(Boolean);
 async function load() {
   await ensureJobsSchema();
   const rows = await all(
-    `SELECT id, company_id, title, field, level, type, workplace, places, countries, in_india, remote, city_keys,
+    `SELECT id, company_id, title, field, family, tech, level, type, workplace, places, countries, in_india, remote, city_keys,
             pay_min, pay_max, pay_currency, pay_period, pay_inr_min, pay_inr_max, exp_min, exp_max,
             posted_at, first_seen, last_checked, closes_at, version, source_id, tier, trust, skills, search_text
-       FROM jobs_openings WHERE status = 'open' AND review_state IN ('none','approved')`,
+       FROM jobs_openings WHERE status = 'open' AND review_state IN ('none','approved') AND (closes_at IS NULL OR closes_at >= ?)`,
+    // Past its last date: never shown, even before the sweep closes it (src/jobs/upkeep.js).
+    [new Date().toISOString()],
   );
   const companies = new Map(
     (await all("SELECT id, name, domain, kind, logo_url, state FROM jobs_companies WHERE state <> 'hidden'")).map((c) => [c.id, c]),
@@ -40,7 +43,7 @@ async function load() {
     if (!c) continue;
     let skills = [];
     let places = [];
-    try { skills = JSON.parse(r.skills || '[]').map((s) => ({ id: s.id, name: s.name })); } catch { /* stored by us; empty on damage */ }
+    try { skills = JSON.parse(r.skills || '[]').slice(0, 12).map((s) => ({ id: s.id, name: s.name })); } catch { /* stored by us; empty on damage */ }
     try { places = JSON.parse(r.places || '[]'); } catch { /* ditto */ }
     out.push({
       ...r,
@@ -51,10 +54,15 @@ async function load() {
       company: { id: c.id, name: c.name, domain: c.domain, kind: c.kind },
       when: Date.parse(r.posted_at || r.first_seen) || 0,
       seen: Date.parse(r.first_seen) || 0,
-      search: `${r.search_text || ''} ${c.name.toLowerCase()}`,
+      // Kept small: with every role there are tens of thousands of rows in a
+      // 1 GB server's memory (docs/jobs/research/fetching.md §3).
+      search: `${String(r.search_text || '').slice(0, 360)} ${c.name.toLowerCase()}`,
+      search_text: undefined,
+      family: r.family || 'other',
     });
   }
   cache = { at: Date.now(), rows: out, companies };
+  answers.clear();
   return cache;
 }
 
@@ -89,6 +97,8 @@ function parseFilters(q = {}) {
     type: list(q.type).filter((v) => TYPE_LABELS[v]),
     level: list(q.level).filter((v) => LEVEL_LABELS[v]),
     field: list(q.field).filter((v) => FIELD_LABELS[v]),
+    // Job families (every role); "tech" stands for the four tech families.
+    family: [...new Set(list(q.family).flatMap((v) => (v === 'tech' ? TECH_FAMILIES : FAMILY_LABELS[v] ? [v] : [])))],
     company: list(q.company),
     kind: list(q.kind),
     skills: list(q.skills),
@@ -120,6 +130,7 @@ const TESTS = {
   type: (r, f) => !f.type.length || f.type.includes(r.type || ''),
   level: (r, f) => !f.level.length || f.level.includes(r.level || ''),
   field: (r, f) => !f.field.length || f.field.includes(r.field || ''),
+  family: (r, f) => !f.family.length || f.family.includes(r.family),
   company: (r, f) => !f.company.length || f.company.includes(r.company_id),
   kind: (r, f) => !f.kind.length || f.kind.includes(String(r.company.kind || '')),
   skills: (r, f) => !f.skills.length || f.skills.every((s) => r.skills.some((x) => x.id === s)),
@@ -180,8 +191,40 @@ const tally = (rows, keyFn) => {
   return m;
 };
 
-function facets(rows, f, companies) {
-  const sub = (except) => rows.filter((r) => matches(r, f, except));
+/**
+ * Which filters reject each row, in one pass: a row that fails none counts
+ * everywhere; one that fails exactly one filter still counts in that filter's
+ * own options (disjunctive counts); the rest count nowhere. Replaces one full
+ * scan per filter (about 14) with one.
+ */
+function sortByFailure(rows, f) {
+  const pass = [];
+  const onlyFails = new Map(); // filter → rows failing only it
+  const keys = Object.keys(TESTS);
+  for (const r of rows) {
+    let failed = null;
+    let two = false;
+    for (const k of keys) {
+      if (!TESTS[k](r, f)) {
+        if (failed) { two = true; break; }
+        failed = k;
+      }
+    }
+    if (two) continue;
+    if (!failed) pass.push(r);
+    else {
+      if (!onlyFails.has(failed)) onlyFails.set(failed, []);
+      onlyFails.get(failed).push(r);
+    }
+  }
+  return { pass, onlyFails };
+}
+
+function facets(rows, f, companies, split = sortByFailure(rows, f)) {
+  const sub = (except) => {
+    const extra = split.onlyFails.get(except);
+    return extra ? split.pass.concat(extra) : split.pass;
+  };
   const out = {};
   const byCount = (m, label, top = 40) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, top).map(([value, count]) => ({ value, label: label(value), count }));
   const cityName = new Map();
@@ -193,6 +236,9 @@ function facets(rows, f, companies) {
   const lv = tally(sub('level'), (r) => r.level);
   for (const x of out.level) x.count = lv.get(x.value) || 0;
   out.field = byCount(tally(sub('field'), (r) => r.field), (v) => FIELD_LABELS[v] || v);
+  const famRows = sub('family');
+  out.family = byCount(tally(famRows, (r) => r.family), (v) => FAMILY_LABELS[v] || v);
+  out.tech = famRows.filter((r) => r.tech === 1).length;
   out.kind = byCount(tally(sub('kind'), (r) => r.company.kind), (v) => KIND_LABELS[v] || v);
   out.company = byCount(tally(sub('company'), (r) => r.company_id), (v) => companies.get(v)?.name || v, 400);
   const skillName = new Map();
@@ -248,6 +294,8 @@ function card(r) {
     level: r.level,
     field: r.field,
     fieldLabel: FIELD_LABELS[r.field] || null,
+    family: r.family,
+    familyLabel: FAMILY_LABELS[r.family] || null,
     exp: r.exp_min != null ? { min: r.exp_min, max: r.exp_max } : null,
     pay: payText(r),
     postedAt: r.posted_at,
@@ -262,20 +310,32 @@ function card(r) {
   };
 }
 
+// Recent answers, for the same index only (many visitors open the same first page).
+const answers = new Map();
+const ANSWERS_MAX = 200;
+
 async function search(query = {}, { limit = 30, offset = 0, withFacets = true } = {}) {
-  const { rows, companies } = await index();
+  const idx = await index();
+  const { rows, companies } = idx;
   const f = parseFilters(query);
-  let hits = rows.filter((r) => matches(r, f));
+  const key = JSON.stringify([f, limit, offset, withFacets]);
+  const hit = answers.get(key);
+  if (hit && hit.idx === idx && Date.now() - hit.at < 60e3) return hit.value;
+  const split = sortByFailure(rows, f);
+  let hits = split.pass.slice();
   if (f.sort === 'relevance') hits = hits.map((r) => [relevance(r, f), r]).sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).map((x) => x[1]);
   else hits.sort(SORTS[f.sort]);
   const lim = Math.max(1, Math.min(100, Number(limit) || 30));
   const off = Math.max(0, Number(offset) || 0);
-  return {
+  const value = {
     total: hits.length,
     items: hits.slice(off, off + lim).map(card),
-    facets: withFacets ? facets(rows, f, companies) : undefined,
+    facets: withFacets ? facets(rows, f, companies, split) : undefined,
     filters: f,
   };
+  if (answers.size >= ANSWERS_MAX) answers.delete(answers.keys().next().value);
+  answers.set(key, { idx, at: Date.now(), value });
+  return value;
 }
 
 /** Rebuild the index now and wait for it (tests, and right after staff publish). */

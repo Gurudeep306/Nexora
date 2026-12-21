@@ -40,9 +40,10 @@ const DB_PATH =
 
 // The data is split into stores (src/db-stores.js). Each store with a
 // TURSO_<STORE>_URL of its own gets its own client; the rest share core.
-const { storeOfSql, storeUrls } = require("./db-stores");
+const { storeOfSql, storeUrls, localStores } = require("./db-stores");
 const clients = {}; // store -> @libsql/client (cloud mode)
 const targets = {}; // store -> URL, for dbInfo
+const localClients = new Set(); // clients on a local file only (never synced with Turso)
 
 if (DRIVER === "libsql") {
   // eslint-disable-next-line global-require
@@ -68,6 +69,14 @@ if (DRIVER === "libsql") {
   libsql = open("core", REMOTE_URL, process.env.TURSO_AUTH_TOKEN || undefined);
   clients.core = libsql;
   for (const [store, { url, authToken }] of Object.entries(storeUrls())) clients[store] = open(store, url, authToken);
+  // Stores that live in a local file on this server (src/db-stores.js localStores).
+  for (const [store, file] of Object.entries(localStores())) {
+    if (clients[store]) continue;
+    require("fs").mkdirSync(path.dirname(file), { recursive: true });
+    clients[store] = createClient({ url: `file:${file}`, intMode: "number" });
+    localClients.add(clients[store]);
+    targets[store] = `file:${file}`;
+  }
 } else {
   // NOTE: `sqlite3` is a native addon and may fail to load in some environments
   // (e.g. mismatched architecture / prebuilt binaries). We fall back to Node's
@@ -144,6 +153,24 @@ function plainRow(row, columns) {
   for (const c of columns) o[c] = row[c];
   return o;
 }
+/**
+ * Read from one store's own database, whatever tables the statement names
+ * (moving data between stores, src/jobs/local-migrate.js). With one database
+ * (local development, tests) this is all().
+ */
+async function allFrom(store, sql, params = []) {
+  if (!libsql) return all(sql, params);
+  const c = clients[store] || libsql;
+  await beforeQuery(sql);
+  const rs = await c.execute({ sql, args: toLibsqlArgs(params) });
+  return rs.rows.map((r) => plainRow(r, rs.columns));
+}
+
+/** Is this store a local file on this server (src/db-stores.js localStores)? */
+function storeIsLocal(store) {
+  return !!clients[store] && localClients.has(clients[store]);
+}
+
 /** The client for a statement: its store's own database, else core. */
 function clientFor(sql) {
   return clients[storeOfSql(sql)] || libsql;
@@ -373,7 +400,7 @@ async function allEach(sql, params = []) {
 async function syncReplicas({ strict = false } = {}) {
   if (!libsql || !(process.env.TURSO_REPLICA_DIR || "").trim()) return;
   await Promise.all(
-    [...new Set(Object.values(clients))].map((c) =>
+    [...new Set(Object.values(clients))].filter((c) => !localClients.has(c)).map((c) =>
       c.sync().catch((e) => {
         if (strict) throw new Error(`[db] first sync of a local replica failed (${e.message}); unset TURSO_REPLICA_DIR to read from Turso directly`);
         console.warn("[db] sync:", e.message);
@@ -2078,4 +2105,4 @@ async function migratePerUser() {
   }
 }
 
-module.exports = { run, get, all, allEach, syncReplicas, runMany, runBatch, initDb, initAdminTables, initSocialTables, dbInfo, migratePerUser, LEGACY_OWNER, onWrite };
+module.exports = { run, get, all, allFrom, storeIsLocal, allEach, syncReplicas, runMany, runBatch, initDb, initAdminTables, initSocialTables, dbInfo, migratePerUser, LEGACY_OWNER, onWrite };

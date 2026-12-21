@@ -3,7 +3,7 @@
 // (src/db-stores.js), and no statement touches two stores.
 'use strict';
 
-const { run } = require('../db');
+const { run, all } = require('../db');
 
 let ready = null;
 
@@ -223,6 +223,24 @@ function ensureJobsSchema() {
       'CREATE INDEX IF NOT EXISTS idx_jobs_runs_at ON jobs_runs(at)',
     ];
     for (const s of stmts) await run(s);
+    // Every role (2026-12-21): the job family and whether it is a tech role.
+    const cols = new Set((await all('PRAGMA table_info(jobs_openings)')).map((c) => c.name));
+    if (!cols.has('family')) await run('ALTER TABLE jobs_openings ADD COLUMN family TEXT');
+    if (!cols.has('tech')) await run('ALTER TABLE jobs_openings ADD COLUMN tech INTEGER');
+    // Upkeep (src/jobs/upkeep.js): suspicious-opening flags, staff's check, why it closed.
+    if (!cols.has('flags')) await run('ALTER TABLE jobs_openings ADD COLUMN flags TEXT');
+    if (!cols.has('flag_review')) await run('ALTER TABLE jobs_openings ADD COLUMN flag_review TEXT');
+    if (!cols.has('close_reason')) await run('ALTER TABLE jobs_openings ADD COLUMN close_reason TEXT');
+    await run('CREATE INDEX IF NOT EXISTS idx_jobs_openings_family ON jobs_openings(status, family)');
+    // The queue (src/jobs/run.js): staff priority and quiet runs per company, and its settings.
+    const ccols = new Set((await all('PRAGMA table_info(jobs_companies)')).map((c) => c.name));
+    if (!ccols.has('priority')) await run('ALTER TABLE jobs_companies ADD COLUMN priority INTEGER NOT NULL DEFAULT 0');
+    if (!ccols.has('quiet_runs')) await run('ALTER TABLE jobs_companies ADD COLUMN quiet_runs INTEGER NOT NULL DEFAULT 0');
+    await run('CREATE INDEX IF NOT EXISTS idx_jobs_companies_due ON jobs_companies(priority, due_at)');
+    await run('CREATE TABLE IF NOT EXISTS jobs_settings (key TEXT PRIMARY KEY, value TEXT)');
+    // The source's own "updated" time per posting: details are read again only when it changes.
+    const scols = new Set((await all('PRAGMA table_info(jobs_opening_sources)')).map((c) => c.name));
+    if (!scols.has('src_updated')) await run('ALTER TABLE jobs_opening_sources ADD COLUMN src_updated TEXT');
   })().catch((e) => {
     ready = null;
     throw e;
