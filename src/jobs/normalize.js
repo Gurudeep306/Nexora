@@ -172,27 +172,35 @@ const LEVELS = ['internship', 'entry', 'junior', 'mid', 'senior', 'lead', 'manag
  */
 function level(title, exp, type) {
   // "Member of Technical Staff" is a title at every level, not "staff engineer".
-  const t = ` ${String(title || '').toLowerCase().replace(/member of (the )?technical staff/g, ' ')} `;
+  // "L2/L3" in a networking title names network layers, never a job level
+  // (Cisco's "L2/L3 Protocols, 8 to 12 years" read as entry, 2026-12-21), so
+  // a level number counts only written as "level 3" or a known ladder (SDE/SWE).
+  const t = ` ${String(title || '').toLowerCase().replace(/member of (the )?technical staff/g, ' ').replace(/\bl\d\s*\/\s*l\d\b/g, ' ')} `;
   if (type === 'internship' || /\bintern(ship)?\b/.test(t)) return 'internship';
   // A title that names new graduates is an entry role, whatever else it says.
   if (/\b(new grads?|early career|university grad(uate)?s?|campus hires?)\b/.test(t)) return 'entry';
   if (/\b(vp|vice president|head of|director|chief|cto|cio)\b/.test(t)) return 'director';
   if (/\b(engineering manager|manager|em\b)/.test(t) && !/\bproduct manager\b/.test(t)) return 'manager';
-  if (/\b(principal|staff|distinguished|architect|lead|sde[- ]?iv|l7|l8)\b/.test(t)) return 'lead';
-  if (/\b(senior|sr\.?|sde[- ]?iii|sde[- ]?3|swe[- ]?iii|l6|level 3)\b/.test(t)) return 'senior';
-  if (/\b(new grad|graduate|fresher|entry[- ]level|campus|trainee|associate software|university|early career|sde[- ]?i\b|sde[- ]?1|swe[- ]?i\b|l3|level 1|junior|jr\.?)\b/.test(t)) {
-    return /\b(junior|jr\.?)\b/.test(t) ? 'junior' : 'entry';
-  }
-  if (/\b(sde[- ]?ii|sde[- ]?2|swe[- ]?ii|l4|l5|level 2|mid)\b/.test(t)) return 'mid';
-  if (exp && exp.min != null) {
+  if (/\b(principal|staff|distinguished|architect|lead|leader|sde[- ]?iv)\b/.test(t)) return 'lead';
+  if (/\b(senior|sr\.?|sde[- ]?iii|sde[- ]?3|swe[- ]?iii|level 3)\b/.test(t)) return 'senior';
+  const byYears = () => {
+    if (!exp || exp.min == null) return null;
     // "1–5 years" asks for more than a fresher: junior.
     if (exp.min <= 1) return exp.max != null && exp.max >= 4 ? 'junior' : 'entry';
     if (exp.min <= 2) return 'junior';
     if (exp.min <= 5) return 'mid';
     if (exp.min <= 8) return 'senior';
     return 'lead';
+  };
+  // A beginner word in the title never beats the years the job asks for:
+  // "Software Engineer (Graduate) – 4+ years" is not a fresher role.
+  const asks = exp && exp.min != null ? exp.min : null;
+  if (/\b(new grad|graduate|fresher|entry[- ]level|campus|trainee|associate software|university|early career|sde[- ]?i\b|sde[- ]?1|swe[- ]?i\b|level 1|junior|jr\.?)\b/.test(t)) {
+    if (asks != null && asks >= 3) return byYears();
+    return /\b(junior|jr\.?)\b/.test(t) ? 'junior' : 'entry';
   }
-  return null;
+  if (/\b(sde[- ]?ii|sde[- ]?2|swe[- ]?ii|level 2|mid)\b/.test(t)) return 'mid';
+  return byYears();
 }
 
 /* ── Experience ─────────────────────────────────────────────────────────── */

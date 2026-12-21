@@ -335,7 +335,13 @@ const workday = {
     const { host, tenant, site } = company.ats;
     const base = `https://${host}/wday/cxs/${enc(tenant)}/${enc(site)}`;
     const out = [];
-    const facets = company.ats.facets || {};
+    // India only, by Workday's own country filter. A search returns at most
+    // 2,000 jobs, so a big employer's India roles were cut off behind its US
+    // ones, and every job read is one more call (2026-12-21: Walmart lists
+    // 2,000+ jobs, 197 of them in India). The first page names the filter.
+    let facets = company.ats.facets || null;
+    if (!facets && company.ats.everywhere !== true) facets = await indiaFacet(base, company.ats.search || '');
+    facets = facets || {};
     let total = null; // Workday sends the total on the first page only
     for (let offset = 0; offset < 2000; offset += 20) {
       const { data } = await postJson(`${base}/jobs`, { appliedFacets: facets, limit: 20, offset, searchText: company.ats.search || '' });
@@ -389,6 +395,27 @@ const workday = {
 };
 
 // "Posted 3 Days Ago" / "Posted Today" / "Posted 30+ Days Ago" → an ISO date (approximate by days, never in the future).
+/**
+ * The country filter Workday offers for India on this careers site
+ * ({ locationCountry: [id] } on most), or null when the site has none: then
+ * every job is read as before.
+ */
+async function indiaFacet(base, searchText) {
+  const { data } = await postJson(`${base}/jobs`, { appliedFacets: {}, limit: 1, offset: 0, searchText });
+  const walk = (values, param) => {
+    for (const v of values || []) {
+      if (v.values) { const hit = walk(v.values, v.facetParameter || param); if (hit) return hit; continue; }
+      if (/country/i.test(param || '') && /^india$/i.test(String(v.descriptor || '').trim()) && v.id) return { [param]: [v.id] };
+    }
+    return null;
+  };
+  for (const f of data.facets || []) {
+    const hit = walk(f.values, f.facetParameter);
+    if (hit) return hit;
+  }
+  return null;
+}
+
 function workdayPosted(s) {
   const t = String(s || '').toLowerCase();
   const day = 86400e3;

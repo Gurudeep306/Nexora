@@ -160,7 +160,8 @@ function parseFilters(q = {}) {
 }
 
 /** Is a minimum of `min` years in the band from..to? The first band includes its start; later ones start just above it. */
-const inBand = (min, from, to) => (from <= 0 ? min <= to : min > from && min <= to);
+// The fresher band also needs the range to end soon: "1–4 years" is not 0–1.
+const inBand = (min, from, to, max = null) => (from <= 0 ? min <= to && (max == null || max <= to + 2) : min > from && min <= to);
 
 // One test per filter, so a facet can be counted with every filter except its own.
 const TESTS = {
@@ -185,7 +186,7 @@ const TESTS = {
   // less". Choosing a band shows only openings that state experience.
   exp: (r, f) => {
     if (f.expFrom == null && f.expTo == null) return !f.expStated || r.exp_min != null;
-    return r.exp_min != null && inBand(r.exp_min, f.expFrom ?? 0, f.expTo ?? 99);
+    return r.exp_min != null && inBand(r.exp_min, f.expFrom ?? 0, f.expTo ?? 99, r.exp_max);
   },
   pay: (r, f) => {
     if (f.ctcMin == null && f.ctcMax == null) return !f.payStated || r.pay_min != null || r.pay_max != null;
@@ -254,8 +255,16 @@ const tally = (rows, keyFn) => {
  * scan per filter (about 14) with one.
  */
 /** An early-career opening: what freshers and students can apply to. */
+// Early career: internships and apprenticeships, and roles a fresher can
+// apply to. Years stated by the employer decide (at most 1 to start, and a
+// range that ends by 3); a senior, lead or manager title never counts, even
+// when its stated years are low ("Senior AI Engineer, 1–2 years").
+const SENIOR_LEVELS = new Set(['senior', 'lead', 'manager', 'director']);
 function isEarly(r) {
-  return r.type === 'internship' || r.type === 'apprentice' || r.level === 'internship' || r.level === 'entry' || (r.exp_min != null && r.exp_min <= 1);
+  if (r.type === 'internship' || r.type === 'apprentice' || r.level === 'internship') return true;
+  if (SENIOR_LEVELS.has(r.level)) return false;
+  if (r.exp_min != null) return r.exp_min <= 1 && (r.exp_max == null || r.exp_max <= 3);
+  return r.level === 'entry' || r.level === 'junior';
 }
 
 function sortByFailure(rows, f) {
@@ -313,7 +322,7 @@ function facets(rows, f, companies, split = sortByFailure(rows, f)) {
     { value: '3-5', label: '4–5 years', from: 3, to: 5 },
     { value: '5-8', label: '6–8 years', from: 5, to: 8 },
     { value: '8-99', label: '9+ years', from: 8, to: 99 },
-  ].map((b) => ({ ...b, count: expRows.filter((r) => r.exp_min != null && inBand(r.exp_min, b.from, b.to)).length }));
+  ].map((b) => ({ ...b, count: expRows.filter((r) => r.exp_min != null && inBand(r.exp_min, b.from, b.to, r.exp_max)).length }));
   out.expStated = expRows.filter((r) => r.exp_min != null).length;
   const payRows = sub('pay');
   out.payStated = payRows.filter((r) => r.pay_min != null || r.pay_max != null).length;

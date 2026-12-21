@@ -1653,6 +1653,21 @@
    }
   },
   {
+   "id": "experian",
+   "name": "Experian",
+   "domain": "experian.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "experian"
+    }
+   ],
+   "seen": {
+    "jobs": 389,
+    "india": 3
+   }
+  },
+  {
    "id": "faire",
    "name": "Faire",
    "domain": "faire.com",
@@ -3345,6 +3360,21 @@
    "seen": {
     "jobs": 27,
     "india": 0
+   }
+  },
+  {
+   "id": "nielsen",
+   "name": "Nielsen",
+   "domain": "nielsen.com",
+   "ats": [
+    {
+     "kind": "smartrecruiters",
+     "slug": "nielseniq"
+    }
+   ],
+   "seen": {
+    "jobs": 426,
+    "india": 12
    }
   },
   {

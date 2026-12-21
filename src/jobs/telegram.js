@@ -388,8 +388,10 @@ function passesFilters(o, c) {
       const [from, to] = EXP_BANDS[b] || [];
       if (from == null) return false;
       if (o.exp_min == null) return b === '0-1' && fresherByLevel;
-      // As the site's filter: an opening sits in the band of the least experience it asks.
-      return from <= 0 ? o.exp_min <= to : o.exp_min > from && o.exp_min <= to;
+      // As the site's filter: an opening sits in the band of the least experience it asks;
+      // the fresher band also needs the range to end soon, and never a senior title.
+      if (from <= 0) return o.exp_min <= to && (o.exp_max == null || o.exp_max <= to + 2) && !['senior', 'lead', 'manager', 'director'].includes(o.level);
+      return o.exp_min > from && o.exp_min <= to;
     });
     if (!ok) return false;
   }

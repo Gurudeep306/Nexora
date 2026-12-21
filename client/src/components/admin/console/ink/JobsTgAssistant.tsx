@@ -32,6 +32,8 @@ interface AgentSettings {
   limits: { requests: string | null; requestsLimit: string | null; tokens: string | null; tokensLimit: string | null; at: string } | null
   lastEval: { pass: number; total: number; percent: number; at: string } | null
   providers: { id: string; name: string; model: string; keyUrl: string; free: string }[]
+  backups?: { provider: string; name: string; model: string; keyLast4: string; resting: string | null }[]
+  using?: string | null
 }
 type Msg =
   | { id: string | number; at: string; role: 'user' | 'assistant'; by?: string; text: string }
@@ -170,6 +172,7 @@ function AssistantSettings({ open, onOpenChange, s, onSaved }: { open: boolean; 
             </div>
             <small className="jbk-sub">Use a model that can call tools. Test key lists what your key can use.</small>
           </div>
+          <Backups s={s} busy={!!busy} save={save} />
           <SwitchField
             label="Ask before posting"
             description="Every post, delete or settings change waits for your Confirm. Recommended."
@@ -216,6 +219,61 @@ function AssistantSettings({ open, onOpenChange, s, onSaved }: { open: boolean; 
         </SheetBody>
       </SheetContent>
     </Sheet>
+  )
+}
+
+/**
+ * Free backup services: when the main one's daily limit is used up, the
+ * assistant asks the next. Each key is the owner's own account at that service.
+ */
+function Backups({ s, busy, save }: { s: AgentSettings; busy: boolean; save: (k: string, body: object, done?: string) => Promise<boolean> }) {
+  const free = s.providers.filter((x) => x.id !== 'custom' && x.id !== s.provider && !(s.backups ?? []).some((b) => b.provider === x.id))
+  const [prov, setProv] = useState(free[0]?.id ?? '')
+  const [key, setKey] = useState('')
+  const pick = free.find((x) => x.id === prov) ?? free[0]
+  return (
+    <div className="jbf-field jta-backups">
+      <span>Backups when the free limit runs out</span>
+      <small className="jbk-sub">
+        Tried in this order. Use your own free account at each service (one per service).
+        {s.using ? ` Last answer came from ${s.using}.` : ''}
+      </small>
+      {(s.backups ?? []).length > 0 && (
+        <ul className="jta-backup-list">
+          {(s.backups ?? []).map((b, i) => (
+            <li key={b.provider}>
+              <span>
+                {i + 1}. {b.name} · {b.model} · key ends in {b.keyLast4}
+                {b.resting ? ' · resting (limit used up)' : ''}
+              </span>
+              <Button size="sm" variant="ghost" disabled={busy} onClick={() => void save('backup', { removeBackup: b.provider }, `${b.name} removed.`)}>
+                Remove
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {pick && (
+        <div className="jbt-words">
+          <Dropdown value={pick.id} onChange={(e) => setProv(e.target.value)} aria-label="Backup service">
+            {free.map((x) => (
+              <option key={x.id} value={x.id}>{x.name}</option>
+            ))}
+          </Dropdown>
+          <Input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={`${pick.name} key`} aria-label={`${pick.name} key`} />
+          <Button size="sm" disabled={!key.trim() || busy} onClick={() => void save('backup', { addBackup: { provider: pick.id, apiKey: key } }, `${pick.name} added as a backup.`).then((ok) => ok && setKey(''))}>
+            Add
+          </Button>
+        </div>
+      )}
+      {pick?.keyUrl && (
+        <small className="jbk-sub">
+          <a href={pick.keyUrl} target="_blank" rel="noreferrer">
+            Get a free {pick.name} key <ExternalLink aria-hidden="true" className="jta-ext" />
+          </a>
+        </small>
+      )}
+    </div>
   )
 }
 

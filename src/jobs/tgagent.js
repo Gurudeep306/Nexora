@@ -32,7 +32,7 @@ const PROVIDERS = {
   custom: { name: 'Other (OpenAI-compatible)', baseUrl: '', model: '', keyUrl: '', free: '' },
 };
 const MAX_ROUNDS = 6;
-const HISTORY = 16; // messages sent back to the model each turn
+const HISTORY = 10; // messages sent back to the model each turn (fewer tokens: free daily limits last longer)
 const fail = (msg, status = 400) => Object.assign(new Error(msg), { status });
 
 /* ── Settings (core: site_settings) ─────────────────────────────────────── */
@@ -69,6 +69,8 @@ function publicView(c) {
     ready: !!(c.key && (c.model || p.model) && (c.provider !== 'custom' || c.baseUrl)),
     confirm: c.confirm !== false,
     limits: c.limits || null,
+    backups: (c.backups || []).map((b) => ({ provider: b.provider, name: PROVIDERS[b.provider]?.name || b.provider, model: b.model || PROVIDERS[b.provider]?.model || '', keyLast4: b.keyLast4 || '', resting: restingUntil(b.provider) })),
+    using: lastUsed,
     lastEval: c.lastEval || null,
     providers: Object.entries(PROVIDERS).map(([id, x]) => ({ id, name: x.name, model: x.model, keyUrl: x.keyUrl, free: x.free })),
   };
@@ -102,6 +104,20 @@ async function save(body = {}, by = null) {
     c.keyLast4 = '';
   }
   if (body.confirm != null) c.confirm = !!body.confirm;
+  // Backup services, tried in turn when the main one's free limit is used up.
+  // Each must be the owner's own account at a different service (one free
+  // account per person per service: providers' terms).
+  if (body.addBackup) {
+    const b = body.addBackup;
+    if (!PROVIDERS[b.provider] || b.provider === 'custom') throw fail('Choose Groq, Google Gemini or Cerebras for a backup.');
+    const k = String(b.apiKey || '').trim();
+    if (k.length < 16 || /\s/.test(k)) throw fail("That doesn't look like an API key.");
+    c.backups = (c.backups || []).filter((x) => x.provider !== b.provider);
+    if (b.provider === c.provider) throw fail('That service is already the main one. Pick another for a backup.');
+    if (c.backups.length >= 4) throw fail('Four backups at most.');
+    c.backups.push({ provider: b.provider, model: String(b.model || '').trim().slice(0, 120), key: seal(k), keyLast4: last4(k) });
+  }
+  if (body.removeBackup != null) c.backups = (c.backups || []).filter((x) => x.provider !== body.removeBackup);
   await writeRaw(c, by);
   return publicView(c);
 }
@@ -430,7 +446,42 @@ async function doAction(name, a, by) {
 
 /* ── Talking to the model ───────────────────────────────────────────────── */
 
-async function complete(c, messages, { fetchImpl = globalThis.fetch } = {}) {
+// A service that said its free limit is used up rests until it may be asked
+// again (its retry-after, else 10 minutes; a daily limit: until it answers).
+const resting = new Map(); // provider → time it may be tried again
+const restingUntil = (p) => { const t = resting.get(p); return t && t > Date.now() ? new Date(t).toISOString() : null; };
+let lastUsed = null;
+
+/**
+ * Ask the main service, then each backup in turn when one is resting or
+ * answers that its free limit is used up (429), is down (5xx) or too slow.
+ * A refused key or a bad request stops the chain: that needs staff.
+ */
+async function complete(c, messages, opts = {}) {
+  const chain = [{ ...c, backups: undefined }, ...(c.backups || []).map((b) => ({ ...c, provider: b.provider, model: b.model, key: b.key, baseUrl: '' }))];
+  const open1 = chain.filter((x) => !restingUntil(x.provider));
+  const order = open1.length ? open1 : chain; // all resting: try them anyway
+  let last = null;
+  for (const one of order) {
+    try {
+      const msg = await completeOne(one, messages, opts);
+      lastUsed = PROVIDERS[one.provider]?.name || one.provider;
+      resting.delete(one.provider);
+      return msg;
+    } catch (e) {
+      last = e;
+      if (e.status === 429 || e.status === 502) {
+        resting.set(one.provider, Date.now() + (e.retryAfter ? e.retryAfter * 1000 : 10 * 60e3));
+        continue;
+      }
+      throw e;
+    }
+  }
+  if (chain.length > 1 && last?.status === 429) throw fail('Every AI service has used its free limit for now. Automatic posting and the buttons still work; the chat is back when a limit resets.', 429);
+  throw last;
+}
+
+async function completeOne(c, messages, { fetchImpl = globalThis.fetch } = {}) {
   const t = target(c);
   if (!t.key) throw fail('Add an API key for the assistant first (Assistant settings).');
   if (!t.baseUrl || !t.model) throw fail('Choose a provider and a model first.');
@@ -461,9 +512,13 @@ async function complete(c, messages, { fetchImpl = globalThis.fetch } = {}) {
     await writeRaw(fresh, null).catch(() => {});
   }
   const j = await r.json().catch(() => ({}));
-  if (r.status === 429) throw fail(`The free limit is used up for now${r.headers?.get?.('retry-after') ? ` (try again in ${r.headers.get('retry-after')} s)` : ''}. Manual tools below still work.`, 429);
+  if (r.status === 429) {
+    const ra = Number(r.headers?.get?.('retry-after')) || null;
+    throw Object.assign(fail(`The free limit is used up for now${ra ? ` (try again in ${ra} s)` : ''}. Manual tools below still work.`, 429), { retryAfter: ra });
+  }
   if (r.status === 401 || r.status === 403) throw fail('The provider refused the key. Paste it again in Assistant settings.', 400);
-  if (!r.ok) throw fail(`The AI provider said: ${String(j.error?.message || r.status).slice(0, 200)}`, 502);
+  if (r.status >= 500) throw fail(`The AI provider is having trouble (${r.status}). Try again in a minute.`, 502);
+  if (!r.ok) throw fail(`The AI provider said: ${String(j.error?.message || r.status).slice(0, 200)}`, 400);
   const msg = j.choices?.[0]?.message;
   if (!msg) throw fail('The AI model gave no answer. Try again.', 502);
   return msg;
@@ -472,8 +527,11 @@ async function complete(c, messages, { fetchImpl = globalThis.fetch } = {}) {
 /** The last messages in the shape the model expects (tool results trimmed). */
 async function context() {
   const rows = (await all("SELECT * FROM jobs_tg_chat WHERE role IN ('user','assistant','tool') ORDER BY id DESC LIMIT ?", [HISTORY * 3])).reverse();
-  let msgs = rows.map((r) => {
-    if (r.role === 'tool') return { role: 'tool', tool_call_id: r.tool_call_id, content: String(r.content || '').slice(0, 4000) };
+  // Tool results from earlier turns are cut short: they cost most of the
+  // tokens and the model needs only the latest ones in full.
+  const lastUser = rows.reduce((at, r, i) => (r.role === 'user' ? i : at), -1);
+  let msgs = rows.map((r, i) => {
+    if (r.role === 'tool') return { role: 'tool', tool_call_id: r.tool_call_id, content: String(r.content || '').slice(0, i > lastUser ? 4000 : 400) };
     if (r.role === 'assistant') return { role: 'assistant', content: r.content || '', ...(r.tool_calls ? { tool_calls: JSON.parse(r.tool_calls) } : {}) };
     return { role: 'user', content: r.content || '' };
   });

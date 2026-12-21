@@ -10172,5 +10172,58 @@
    }
   ],
   "at": "2026-12-21T15:35:39.190Z"
+ },
+ "Infogain": {
+  "domain": "infogain.com",
+  "found": [],
+  "at": "2026-12-21T18:39:56.952Z"
+ },
+ "Experian": {
+  "domain": "experian.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "experian",
+    "jobs": 389,
+    "india": 3,
+    "confirmed": true,
+    "seenName": "Experian"
+   }
+  ],
+  "at": "2026-12-21T18:39:57.013Z"
+ },
+ "NXP": {
+  "domain": "nxp.com",
+  "found": [],
+  "at": "2026-12-21T18:39:57.253Z"
+ },
+ "Nielsen": {
+  "domain": "nielsen.com",
+  "found": [
+   {
+    "system": "smartrecruiters",
+    "slug": "nielseniq",
+    "jobs": 426,
+    "india": 12,
+    "confirmed": true,
+    "seenName": "NielsenIQ"
+   }
+  ],
+  "at": "2026-12-21T18:39:57.388Z"
+ },
+ "Ciena": {
+  "domain": "ciena.com",
+  "found": [],
+  "at": "2026-12-21T18:39:57.504Z"
+ },
+ "Amdocs": {
+  "domain": "amdocs.com",
+  "found": [],
+  "at": "2026-12-21T18:39:57.656Z"
+ },
+ "Optum": {
+  "domain": "optum.com",
+  "found": [],
+  "at": "2026-12-21T18:39:58.245Z"
  }
 }

@@ -122,6 +122,30 @@ test('a tool it does not have does nothing, and the free limit is said plainly',
   await assert.rejects(A.chat('hi', 'owner', { fetchImpl: limited }), /free limit is used up for now \(try again in 30 s\)/);
 });
 
+test('when the main free limit is used up, a backup service answers; with all used up it says so', async () => {
+  await A.save({ addBackup: { provider: 'gemini', apiKey: 'AIza_backup_key_0123456789abcdef' } }, 'owner');
+  const v = await A.settings();
+  assert.equal(v.backups.length, 1);
+  assert.equal(v.backups[0].keyLast4, 'cdef');
+  assert.ok(!JSON.stringify(v).includes('AIza_backup'), 'the backup key is never shown');
+  await assert.rejects(A.save({ addBackup: { provider: 'groq', apiKey: 'gsk_another_key_0123456789abcd' } }, 'owner'), /already the main one/);
+  const urls = [];
+  const groqOut = async (url, init) => {
+    urls.push(url);
+    if (url.includes('groq')) return { ok: false, status: 429, headers: { get: () => null }, json: async () => ({}) };
+    assert.match(init.headers.authorization, /AIza_backup_key/);
+    return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ choices: [{ message: { role: 'assistant', content: 'Backup here.' } }] }) };
+  };
+  const r = await A.chat('hello', 'owner', { fetchImpl: groqOut });
+  assert.equal(r.messages.at(-1).text, 'Backup here.');
+  assert.ok(urls.some((u) => u.includes('generativelanguage.googleapis.com')));
+  assert.equal((await A.settings()).using, 'Google Gemini');
+  const allOut = async () => ({ ok: false, status: 429, headers: { get: () => null }, json: async () => ({}) });
+  await assert.rejects(A.chat('hello again', 'owner', { fetchImpl: allOut }), /Every AI service has used its free limit/);
+  await A.save({ removeBackup: 'gemini' }, 'owner');
+  assert.equal((await A.settings()).backups.length, 0);
+});
+
 test('the system prompt keeps it to real data and Telegram only', () => {
   const p = A.systemPrompt(new Date('2026-12-21T06:30:00Z'));
   assert.match(p, /never invent job ids/);
