@@ -90,6 +90,67 @@ function useAct(after: () => void) {
   return { busy, error, act }
 }
 
+interface BoardKeyView { fields: string[]; saved: Record<string, string>; ready: boolean; getUrl: string; note: string }
+const FIELD_LABEL: Record<string, string> = { appId: 'Application ID', appKey: 'Application key', key: 'API key' }
+
+/** The free key a job board needs (Adzuna, Jooble): pasted here, stored sealed, last four shown. */
+function BoardKeys({ board, onSaved }: { board: 'adzuna' | 'jooble'; onSaved: () => void }) {
+  const v = useApi(() => api.get<{ boards: Record<string, BoardKeyView> }>('/api/jobs/admin/boardkeys'), [], { cacheKey: 'admin:jobs:boardkeys' })
+  const [vals, setVals] = useState<Record<string, string>>({})
+  const [done, setDone] = useState<string | null>(null)
+  const { busy, error, act } = useAct(() => {
+    v.refetch()
+    onSaved()
+  })
+  const b = v.data?.boards[board]
+  if (!b) return null
+  const filled = b.fields.some((f) => (vals[f] ?? '').trim())
+  return (
+    <div className="jbk-boardkeys">
+      <small className="jbk-sub">
+        {b.ready ? 'Key saved. ' : ''}
+        {b.note}{' '}
+        <a className="jbk-link" href={b.getUrl} target="_blank" rel="noopener noreferrer">
+          Get a free key <ExternalLink aria-hidden="true" />
+        </a>
+      </small>
+      <div className="jbk-boardkeys-row">
+        {b.fields.map((f) => (
+          <Input
+            key={f}
+            type="password"
+            autoComplete="off"
+            value={vals[f] ?? ''}
+            onChange={(e) => setVals((m) => ({ ...m, [f]: e.target.value }))}
+            placeholder={b.saved[f] === 'server' ? `${FIELD_LABEL[f]}: set on the server` : b.saved[f] ? `${FIELD_LABEL[f]}, ends in ${b.saved[f]}` : FIELD_LABEL[f]}
+            aria-label={`${board === 'adzuna' ? 'Adzuna' : 'Jooble'} ${FIELD_LABEL[f]}`}
+          />
+        ))}
+        <Button
+          size="sm"
+          disabled={!filled || !!busy}
+          onClick={() =>
+            void act('save', async () => {
+              await api.post('/api/jobs/admin/boardkeys', { board, values: vals })
+              setVals({})
+              setDone('Saved. It is switched on and read within a few minutes.')
+            })
+          }
+        >
+          Save
+        </Button>
+        {b.ready && b.saved[b.fields[0]] !== 'server' && (
+          <Button size="sm" variant="ghost" disabled={!!busy} onClick={() => void act('remove', () => api.post('/api/jobs/admin/boardkeys', { board, remove: true }))}>
+            Remove
+          </Button>
+        )}
+      </div>
+      {done && <p className="jbt-note" role="status">{done}</p>}
+      {error && <p className="jbk-error" role="alert">{error}</p>}
+    </div>
+  )
+}
+
 interface LogoCoverage { total: number; repo: number; site: number; wiki: number; mark: number; none: number; waiting: number; stored: number; missing: string[] }
 
 /** How many companies show a logo, and a button to fetch the missing ones now. */
@@ -173,6 +234,7 @@ function OverviewTab({ d, refetch }: { d: Overview; refetch: () => void }) {
                 disabled={busy === s.id}
                 onCheckedChange={(on) => void act(s.id, () => api.post(`/api/jobs/admin/sources/${encodeURIComponent(s.id)}`, { enabled: on }))}
               />
+              {(s.id === 'adzuna' || s.id === 'jooble') && <BoardKeys board={s.id} onSaved={refetch} />}
             </li>
           ))}
         </ul>
@@ -327,9 +389,33 @@ function PendingTab({ onChange }: { onChange: () => void }) {
   })
   const items = list.data?.items ?? []
   const key = (p: Pending) => `${p.source_id}:${p.name}`
+  const [bulkNote, setBulkNote] = useState<string | null>(null)
+  const bySource = items.reduce<Record<string, number>>((m, p) => ({ ...m, [p.source_id]: (m[p.source_id] ?? 0) + 1 }), {})
   return (
     <Part title="Board companies" line="Job boards name companies we don't read yet. Confirm one with its own website and its listings join the feed; reject it and they never show.">
       {error && <p className="jbk-error" role="alert">{error}</p>}
+      {Object.keys(bySource).length > 0 && (
+        <div className="jbk-bulk">
+          {Object.entries(bySource).map(([src, n]) => (
+            <Button
+              key={src}
+              size="sm"
+              variant="outline"
+              disabled={!!busy}
+              onClick={() =>
+                void act(`bulk:${src}`, async () => {
+                  const r = await api.post<{ approved: number; left: number }>('/api/jobs/admin/pending/bulk', { source: src })
+                  setBulkNote(`${nf.format(r.approved)} confirmed from ${src}.${r.left ? ` ${nf.format(r.left)} look like recruitment agencies: check them below.` : ''} Their jobs appear after the next read.`)
+                })
+              }
+            >
+              Confirm all {nf.format(n)} from {src}
+            </Button>
+          ))}
+          <small className="jbk-sub">Names that read like recruitment agencies are left for you to check.</small>
+        </div>
+      )}
+      {bulkNote && <p className="jbt-note" role="status">{bulkNote}</p>}
       {list.error ? <p className="jbk-error">Couldn't load them: {list.error}</p> : !list.data ? <div className="jbk-skel" /> : items.length === 0 ? <p className="jbk-muted">None waiting.</p> : (
         <ul className="jbk-cards">
           {items.map((p) => (

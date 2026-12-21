@@ -64,6 +64,10 @@ const parseJson = (s, d) => {
   try { return JSON.parse(s); } catch { return d; }
 };
 
+// Names that read like recruitment agencies or consultancies posting for an
+// unnamed client: kept out of "Confirm all" (a person checks them).
+const AGENCY = /\b(placements?|staffing|manpower|recruit(ment|ers?|ing)|consultants|hr (solutions|services|consultancy)|talent (solutions|acquisition)|hiring for|jobs? (consultancy|hub|portal))\b/i;
+
 function limiter(max, windowMs, keyOf) {
   const hits = new Map();
   return (req, res, next) => {
@@ -410,6 +414,25 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
     } catch (e) { next(e); }
   });
 
+  // Keys for the boards that need one (Adzuna, Jooble): sealed, last four only.
+  router.get('/api/jobs/admin/boardkeys', staff, async (req, res, next) => {
+    try { res.json({ boards: await require('../jobs/boardkeys').view() }); } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/boardkeys', staff, writeLimit, express.json({ limit: '4kb' }), async (req, res, next) => {
+    try {
+      const boards = await require('../jobs/boardkeys').save(req.body || {}, getSessionUser(req).username);
+      // A board with its keys saved is switched on and read at the next tick.
+      if (!req.body?.remove && boards[req.body.board]?.ready) {
+        await run('UPDATE jobs_sources SET enabled = 1, last_run = NULL, updated_by = ?, updated_at = ? WHERE id = ?', [getSessionUser(req).username, new Date().toISOString(), req.body.board]);
+      }
+      await audit(req, 'jobs.boardkeys', String(req.body?.board || ''), { removed: !!req.body?.remove });
+      res.json({ boards });
+    } catch (e) {
+      if (e.status) return res.status(e.status).json({ error: e.message });
+      next(e);
+    }
+  });
+
   router.post('/api/jobs/admin/companies/:id', staff, express.json({ limit: '4kb' }), async (req, res, next) => {
     try {
       if (!companyIdOk(req.params.id)) return res.status(404).json({ error: 'Not found' });
@@ -518,6 +541,32 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
   router.get('/api/jobs/admin/pending', staff, async (req, res, next) => {
     try {
       res.json({ items: await all('SELECT * FROM jobs_pending_companies WHERE decided IS NULL ORDER BY seen DESC LIMIT 300') });
+    } catch (e) { next(e); }
+  });
+
+  // Confirm every waiting company one board named, at once (staff still
+  // decide: §5.8 rule 5). Names that read like recruitment agencies are left
+  // for a person to look at; companies get no website, so they show initials.
+  router.post('/api/jobs/admin/pending/bulk', staff, writeLimit, express.json({ limit: '4kb' }), async (req, res, next) => {
+    try {
+      const source = String(req.body?.source || '');
+      const rows = await all('SELECT * FROM jobs_pending_companies WHERE source_id = ? AND decided IS NULL', [source]);
+      const at = new Date().toISOString();
+      let approved = 0;
+      let left = 0;
+      for (const row of rows) {
+        if (AGENCY.test(row.name) || !row.name.trim()) { left++; continue; }
+        const base = row.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || `c-${Date.now()}`;
+        // Never join another company that happens to share the id.
+        const same = await get('SELECT id, name FROM jobs_companies WHERE id = ?', [base]);
+        const companyId = !same || require('../jobs/run').normName(same.name) === require('../jobs/run').normName(row.name) ? base : `${base}-${source}`.slice(0, 70);
+        await run("INSERT OR IGNORE INTO jobs_companies (id, name, domain, ats_kind, ats, state, created_at, updated_at) VALUES (?,?,NULL,'','[]','live',?,?)", [companyId, row.name, at, at]);
+        await run("UPDATE jobs_pending_companies SET decided = 'approved', company_id = ? WHERE source_id = ? AND name = ?", [companyId, row.source_id, row.name]);
+        approved++;
+      }
+      if (approved) await run('UPDATE jobs_sources SET last_run = NULL WHERE id = ?', [source]);
+      await audit(req, 'jobs.pending.bulk', source, { approved, left });
+      res.json({ approved, left });
     } catch (e) { next(e); }
   });
 

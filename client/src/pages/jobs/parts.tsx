@@ -95,6 +95,12 @@ export interface RowProps {
  * page, stretched over the row), the company and place, then quiet facts.
  * Save sits above the stretched link, so the row is one link and one button.
  */
+/** Aggregators whose terms ask for their credit on every listing shown (Adzuna: at least 116 × 23 px, linked to its Indian site). */
+export const BOARD_CREDIT: Record<string, { text: string; url: string }> = {
+  adzuna: { text: 'Jobs by Adzuna', url: 'https://www.adzuna.in' },
+  jooble: { text: 'Jobs by Jooble', url: 'https://in.jooble.org' },
+}
+
 export const JobRow = memo(function JobRow({ job, saved, onSave, index, hideCompany }: RowProps) {
   const fresh = isNew(job)
   const closing = closingSoon(job.closesAt)
@@ -120,6 +126,11 @@ export const JobRow = memo(function JobRow({ job, saved, onSave, index, hideComp
             <MapPin aria-hidden="true" />
             {placeWords(job)}
           </span>
+          {BOARD_CREDIT[job.source] && (
+            <a className="jb-item-credit" href={BOARD_CREDIT[job.source].url} target="_blank" rel="noopener noreferrer nofollow">
+              {BOARD_CREDIT[job.source].text}
+            </a>
+          )}
         </p>
         {hl.length > 0 && (
           <ul className="jb-hl" aria-label="Highlights">

@@ -86,3 +86,69 @@ test('careers sites: Phenom page data, JobPosting pages and Google results are r
   assert.equal(jobs[0][1], 'Software Engineer, Early Career');
   assert.equal(jobs[0][9][0][0], 'Bengaluru, Karnataka, India');
 });
+
+test('Workday asks for India by its own country filter, found on the first page', async () => {
+  const bodies = [];
+  const before = net.postJson;
+  net.postJson = async (url, body) => {
+    bodies.push(body);
+    if (body.limit === 1) return { data: { total: 3000, facets: [{ facetParameter: 'locationMainGroup', values: [{ facetParameter: 'locationCountry', values: [{ descriptor: 'United States of America', id: 'us1', count: 2800 }, { descriptor: 'India', id: 'in1', count: 200 }] }] }] } };
+    return { data: { total: 1, jobPostings: [{ title: 'Software Engineer', externalPath: '/job/Bengaluru/SE_R1', locationsText: 'Bengaluru', postedOn: 'Posted Today', bulletFields: ['R1'] }] } };
+  };
+  try {
+    delete require.cache[require.resolve('../src/jobs/sources/ats')];
+    const wd = require('../src/jobs/sources/ats').workday;
+    const { postings } = await wd.list({ ats: { kind: 'workday', host: 'acme.wd1.myworkdayjobs.com', tenant: 'acme', site: 'Careers' } });
+    assert.equal(postings.length, 1);
+    assert.deepEqual(bodies[1].appliedFacets, { locationCountry: ['in1'] });
+  } finally {
+    net.postJson = before;
+    delete require.cache[require.resolve('../src/jobs/sources/ats')];
+  }
+});
+
+test('Adzuna and Jooble: India searches within the free budget, credit and no predicted pay', async () => {
+  const urls = [];
+  const before = { get: net.getJson, post: net.postJson };
+  net.getJson = async (url) => {
+    urls.push(url);
+    const page = Number(url.match(/search\/(\d+)/)[1]);
+    if (page > 1) return { data: { results: [] } };
+    return { data: { results: [
+      { id: 'a1', title: 'Graduate Engineer Trainee', redirect_url: 'http://www.adzuna.in/land/ad/a1', location: { display_name: 'Pune' }, created: '2026-12-20T10:00:00Z', description: 'Freshers welcome…', company: { display_name: 'Kestrel Pay' }, salary_min: 400000, salary_max: 600000, salary_is_predicted: '1' },
+      { id: 'a2', title: 'Software Intern', redirect_url: 'https://www.adzuna.in/land/ad/a2', location: { display_name: 'Bengaluru' }, created: '2026-12-20T10:00:00Z', description: 'Stipend 20,000 a month', company: { display_name: 'Kestrel Pay' }, salary_min: 240000, salary_max: 240000, salary_is_predicted: 0 },
+    ] } };
+  };
+  const jooble = [];
+  net.postJson = async (url, body) => {
+    jooble.push({ url, body });
+    return { data: { totalCount: 2, jobs: [
+      { id: 7, title: 'Trainee Developer', location: 'Hyderabad', snippet: 'For 2026 graduates', type: 'Full-time', link: 'https://in.jooble.org/jdp/7', company: 'Kestrel Pay', updated: '2026-12-20T09:00:00.0000000' },
+      { id: 8, title: 'No company listed', location: 'Delhi', snippet: '', link: 'https://in.jooble.org/jdp/8', company: '' },
+    ] } };
+  };
+  try {
+    delete require.cache[require.resolve('../src/jobs/sources/boards')];
+    const boards = require('../src/jobs/sources/boards');
+    assert.deepEqual(await boards.adzuna.list(null, {}), { postings: [] }, 'no keys, no calls');
+    const a = await boards.adzuna.list(null, { keys: { appId: 'id123', appKey: 'key12345' } });
+    assert.ok(urls.length <= 24, 'within the per-run budget');
+    assert.ok(urls.every((u) => u.includes('/jobs/in/search/')), 'India only');
+    assert.ok(urls.some((u) => /what_or=fresher/.test(u)), 'searches for early-career roles');
+    assert.equal(a.postings.length, 2, 'the same ad from two searches counts once');
+    assert.equal(a.postings[0].url, 'https://www.adzuna.in/land/ad/a1');
+    assert.equal(a.postings[0].salary, null, "Adzuna's predicted salary is never shown");
+    assert.equal(a.postings[1].salary.min, 240000);
+    assert.equal(boards.adzuna.credit.text, 'Jobs by Adzuna');
+    const j = await boards.jooble.list(null, { keys: { key: 'jkey123456' } });
+    assert.ok(jooble.length <= 12, 'within 100 requests a day at 8 runs');
+    assert.equal(jooble[0].body.location, 'India');
+    assert.equal(j.postings.length, 1, 'a listing without a company is skipped');
+    assert.equal(j.postings[0].companyName, 'Kestrel Pay');
+    assert.equal(boards.jooble.credit.text, 'Jobs by Jooble');
+  } finally {
+    net.getJson = before.get;
+    net.postJson = before.post;
+    delete require.cache[require.resolve('../src/jobs/sources/boards')];
+  }
+});

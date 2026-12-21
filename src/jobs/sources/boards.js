@@ -10,7 +10,7 @@
 //   Adzuna     free key; commercial use needs their agreement: off until the owner has it
 'use strict';
 
-const { getJson } = require('../net');
+const { getJson, postJson } = require('../net');
 
 const iso = (v) => {
   if (v == null || v === '') return null;
@@ -158,40 +158,115 @@ const arbeitnow = {
   },
 };
 
+// Searches aimed at India's early-career roles (owner, 2026-12-21: "freshers
+// first, 500+ every time"), after the whole IT category. Kept within each
+// board's free limit: Adzuna 24 calls a run, Jooble 12 (100 a day, runs every 3 h).
+const EARLY_WORDS = ['fresher', 'freshers', 'intern', 'internship', 'trainee', 'graduate', 'apprentice', 'apprenticeship', 'entry level'];
+const httpsUrl = (u) => String(u || '').replace(/^http:\/\//i, 'https://');
+
 const adzuna = {
   kind: 'adzuna',
   label: 'Adzuna',
   board: true,
   host: 'api.adzuna.com',
+  // Their terms: every listing shown carries "Adzuna" linked to the local site;
+  // only the short description they send is used; closed jobs are removed.
   credit: { text: 'Jobs by Adzuna', url: 'https://www.adzuna.in', badge: true },
-  offByDefault: 'Needs an app id and key from Adzuna and their agreement for commercial use.',
-  async list(_c, { keys } = {}) {
+  offByDefault: 'Needs a free Adzuna app id and key (Admin → Jobs → Sources). Free to show on a public site with no login or charge, with the Adzuna credit on each listing (terms read 2026-12-21).',
+  async list(_c, { keys, budget = 24 } = {}) {
     if (!keys?.appId || !keys?.appKey) return { postings: [] };
+    const seen = new Set();
     const out = [];
-    for (let page = 1; page <= 10; page++) {
-      const { data } = await getJson(`https://api.adzuna.com/v1/api/jobs/in/search/${page}?app_id=${encodeURIComponent(keys.appId)}&app_key=${encodeURIComponent(keys.appKey)}&results_per_page=50&category=it-jobs&content-type=application/json`);
-      for (const j of data.results || []) {
-        out.push({
-          externalId: String(j.id),
-          title: j.title,
-          url: j.redirect_url,
-          applyUrl: j.redirect_url,
-          locations: [j.location?.display_name].filter(Boolean),
-          countryCodes: ['IN'],
-          workplace: null,
-          department: j.category?.label || '',
-          typeText: [j.contract_time, j.contract_type].filter(Boolean).join(' '),
-          postedAt: iso(j.created),
-          updatedAt: iso(j.created),
-          descriptionHtml: j.description || '',
-          salary: j.salary_is_predicted === '1' ? null : j.salary_min ? { min: Number(j.salary_min), max: Number(j.salary_max) || null, currency: 'INR', period: 'year' } : null,
-          companyName: j.company?.display_name,
-        });
+    let calls = 0;
+    const base = (page) => `https://api.adzuna.com/v1/api/jobs/in/search/${page}?app_id=${encodeURIComponent(keys.appId)}&app_key=${encodeURIComponent(keys.appKey)}&results_per_page=50&max_days_old=30&sort_by=date&content-type=application/json`;
+    const searches = [
+      { q: `&what_or=${encodeURIComponent(EARLY_WORDS.join(' '))}&category=it-jobs`, pages: 8 },
+      { q: `&what_or=${encodeURIComponent(EARLY_WORDS.join(' '))}&category=engineering-jobs`, pages: 4 },
+      { q: '&category=it-jobs', pages: 12 },
+    ];
+    for (const s of searches) {
+      for (let page = 1; page <= s.pages && calls < budget; page++) {
+        calls++;
+        const { data } = await getJson(base(page) + s.q, { timeoutMs: 30000 });
+        const list = data.results || [];
+        for (const j of list) {
+          if (seen.has(String(j.id))) continue;
+          seen.add(String(j.id));
+          out.push({
+            externalId: String(j.id),
+            title: j.title,
+            url: httpsUrl(j.redirect_url),
+            applyUrl: httpsUrl(j.redirect_url),
+            locations: [j.location?.display_name].filter(Boolean),
+            countryCodes: ['IN'],
+            workplace: null,
+            department: j.category?.label || '',
+            typeText: [j.contract_time, j.contract_type].filter(Boolean).join(' '),
+            postedAt: iso(j.created),
+            updatedAt: iso(j.created),
+            descriptionHtml: j.description || '',
+            // A predicted salary is Adzuna's estimate, never the employer's: not shown.
+            salary: String(j.salary_is_predicted) === '1' || !j.salary_min ? null : { min: Number(j.salary_min), max: Number(j.salary_max) || null, currency: 'INR', period: 'year' },
+            companyName: j.company?.display_name,
+          });
+        }
+        if (list.length < 50) break;
+        await new Promise((r) => setTimeout(r, 300));
       }
-      if ((data.results || []).length < 50) break;
     }
     return { postings: out };
   },
 };
 
-module.exports = { remoteok, jobicy, himalayas, arbeitnow, adzuna, OPEN_TO_INDIA };
+const jooble = {
+  kind: 'jooble',
+  label: 'Jooble',
+  board: true,
+  host: 'jooble.org',
+  credit: { text: 'Jobs by Jooble', url: 'https://in.jooble.org', badge: true },
+  offByDefault: 'Needs a free Jooble India key (Admin → Jobs → Sources); 100 requests a day. Each listing links to Jooble with its credit.',
+  async list(_c, { keys, budget = 12 } = {}) {
+    if (!keys?.key) return { postings: [] };
+    const words = ['fresher software engineer', 'graduate engineer trainee', 'software developer intern', 'internship computer science', 'apprentice engineering', 'associate software engineer', 'junior developer', 'data analyst fresher', 'trainee developer', 'entry level IT', 'QA fresher', 'campus hiring engineer'];
+    const seen = new Set();
+    const out = [];
+    let host = 'jooble.org';
+    for (const keywords of words.slice(0, budget)) {
+      let data;
+      try {
+        ({ data } = await postJson(`https://${host}/api/${encodeURIComponent(keys.key)}`, { keywords, location: 'India', page: 1, ResultOnPage: 50 }, { timeoutMs: 30000 }));
+      } catch (e) {
+        // A key made on in.jooble.org may answer only there.
+        if (host === 'jooble.org' && /40[34]/.test(String(e.message))) {
+          host = 'in.jooble.org';
+          ({ data } = await postJson(`https://${host}/api/${encodeURIComponent(keys.key)}`, { keywords, location: 'India', page: 1, ResultOnPage: 50 }, { timeoutMs: 30000 }));
+        } else throw e;
+      }
+      for (const j of data.jobs || []) {
+        const id = String(j.id || j.link || '');
+        if (!id || seen.has(id) || !j.company) continue;
+        seen.add(id);
+        out.push({
+          externalId: id,
+          title: j.title,
+          url: httpsUrl(j.link),
+          applyUrl: httpsUrl(j.link),
+          locations: [j.location].filter(Boolean),
+          countryCodes: ['IN'],
+          workplace: /remote|work from home/i.test(`${j.location} ${j.title}`) ? 'remote' : null,
+          department: '',
+          typeText: j.type || '',
+          postedAt: iso(j.updated),
+          updatedAt: iso(j.updated),
+          descriptionHtml: j.snippet || '',
+          salary: null, // a formatted string ("{min} - {max} {currency}"); the pay reader reads it from the words instead
+          companyName: j.company,
+        });
+      }
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    return { postings: out };
+  },
+};
+
+module.exports = { remoteok, jobicy, himalayas, arbeitnow, adzuna, jooble, EARLY_WORDS, OPEN_TO_INDIA };

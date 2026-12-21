@@ -1303,6 +1303,23 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
   switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
   (Telegram faked).
+- **Adzuna and Jooble for Indian fresher jobs (2026-12-21, owner's ask: "500+
+  fresher jobs, free sources in India")**: staff paste each board's free key in
+  Admin → Jobs → Overview → Sources (`src/jobs/boardkeys.js`, sealed in core
+  `site_settings`, last four shown; `ADZUNA_APP_ID`/`ADZUNA_APP_KEY`/`JOOBLE_KEY`
+  still work); saving switches the board on. Adzuna searches India for
+  early-career words (fresher, intern, trainee, graduate, apprentice…) in IT
+  and engineering, then all IT jobs, at most 24 calls a run (every 3 h);
+  Jooble runs 12 fresher searches a run (its free plan: 100 a day per country
+  key). Terms read 2026-12-21: Adzuna allows showing its listings on a public
+  site with no login or charge, with "Adzuna" (at least 116 × 23 px, linked to
+  adzuna.in) on each listing; only its short description is used, predicted
+  salaries never shown. Each such row carries "Jobs by Adzuna/Jooble"; their
+  listings never post to Telegram automatically (the credit size can't be
+  promised there). Unknown companies still wait in Board companies; "Confirm
+  all from …" confirms a board's list at once, leaving names that read like
+  recruitment agencies for a person. Tests: `tests/jobs-boardkeys.test.js`,
+  `tests/jobs-readers.test.js`.
 - **Fresher filters, Workday, logos and assistant backups (2026-12-21, owner's
   asks)**: Early career now needs at most 1 year to start and a range ending
   by 3, and never a senior, lead or manager title; "L2/L3" in a networking
