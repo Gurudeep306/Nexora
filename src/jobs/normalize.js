@@ -171,8 +171,11 @@ const LEVELS = ['internship', 'entry', 'junior', 'mid', 'senior', 'lead', 'manag
  * lead (staff, principal, architect), manager, director. null when neither says.
  */
 function level(title, exp, type) {
-  const t = ` ${String(title || '').toLowerCase()} `;
+  // "Member of Technical Staff" is a title at every level, not "staff engineer".
+  const t = ` ${String(title || '').toLowerCase().replace(/member of (the )?technical staff/g, ' ')} `;
   if (type === 'internship' || /\bintern(ship)?\b/.test(t)) return 'internship';
+  // A title that names new graduates is an entry role, whatever else it says.
+  if (/\b(new grads?|early career|university grad(uate)?s?|campus hires?)\b/.test(t)) return 'entry';
   if (/\b(vp|vice president|head of|director|chief|cto|cio)\b/.test(t)) return 'director';
   if (/\b(engineering manager|manager|em\b)/.test(t) && !/\bproduct manager\b/.test(t)) return 'manager';
   if (/\b(principal|staff|distinguished|architect|lead|sde[- ]?iv|l7|l8)\b/.test(t)) return 'lead';
@@ -182,7 +185,8 @@ function level(title, exp, type) {
   }
   if (/\b(sde[- ]?ii|sde[- ]?2|swe[- ]?ii|l4|l5|level 2|mid)\b/.test(t)) return 'mid';
   if (exp && exp.min != null) {
-    if (exp.min <= 1) return 'entry';
+    // "1–5 years" asks for more than a fresher: junior.
+    if (exp.min <= 1) return exp.max != null && exp.max >= 4 ? 'junior' : 'entry';
     if (exp.min <= 2) return 'junior';
     if (exp.min <= 5) return 'mid';
     if (exp.min <= 8) return 'senior';
@@ -203,19 +207,29 @@ const num = (s) => (s in WORDNUM ? WORDNUM[s] : Number(s));
  */
 function experience(text) {
   const t = plainText(text).replace(/\s+/g, ' ');
-  const N = '(\\d{1,2}(?:\\.\\d)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen)';
+  // A number of years, never part of a longer number ("2027" is not "20").
+  const N = '(?<![\\d.,])(\\d{1,2}(?:\\.\\d)?(?!\\d)|zero|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen)';
   const pats = [
     [new RegExp(`${N}\\s*(?:-|–|—|to)\\s*${N}\\s*\\+?\\s*(?:years|yrs|year)(?:'s)?\\b[^.]{0,40}?(?:experience|exp\\b)`, 'i'), (m) => ({ min: num(m[1].toLowerCase()), max: num(m[2].toLowerCase()) })],
     [new RegExp(`(?:experience|exp)\\s*(?:of|:)?\\s*${N}\\s*(?:-|–|—|to)\\s*${N}\\s*(?:years|yrs)`, 'i'), (m) => ({ min: num(m[1].toLowerCase()), max: num(m[2].toLowerCase()) })],
-    [new RegExp(`(?:at least|minimum(?: of)?|min\\.?|over|more than)\\s*${N}\\s*\\+?\\s*(?:years|yrs|year)`, 'i'), (m) => ({ min: num(m[1].toLowerCase()), max: null })],
-    [new RegExp(`${N}\\s*\\+\\s*(?:years|yrs|year)`, 'i'), (m) => ({ min: num(m[1].toLowerCase()), max: null })],
+    [new RegExp(`(?:at least|minimum(?: of)?|min\\.?|over|more than)\\s*${N}\\s*\\+?\\s*(?:years|yrs|year)`, 'i'), (m) => ({ min: num(m[1].toLowerCase()), max: null }), true],
+    [new RegExp(`${N}\\s*\\+\\s*(?:years|yrs|year)`, 'i'), (m) => ({ min: num(m[1].toLowerCase()), max: null }), true],
     [new RegExp(`${N}\\s*(?:years|yrs|year)(?:'s)?\\s*(?:of\\s+)?(?:\\w+\\s+){0,4}?(?:experience|exp\\b)`, 'i'), (m) => ({ min: num(m[1].toLowerCase()), max: null })],
   ];
-  for (const [re, f] of pats) {
-    const m = re.exec(t);
-    if (m) {
+  for (const [re, f, needsContext] of pats) {
+    // Look at every match, not only the first: "for over 30 years, we… 3+ years of experience".
+    const g = new RegExp(re.source, 'gi');
+    for (const m of t.matchAll(g)) {
       const r = f(m);
-      if (Number.isFinite(r.min) && r.min <= 30 && (r.max == null || (r.max >= r.min && r.max <= 40))) return { ...r, quote: m[0].trim() };
+      if (!Number.isFinite(r.min) || r.min > 20 || !(r.max == null || (r.max >= r.min && r.max <= 25))) continue;
+      if (needsContext) {
+        const before = t.slice(Math.max(0, m.index - 60), m.index).toLowerCase();
+        const after = t.slice(m.index + m[0].length, m.index + m[0].length + 70).toLowerCase();
+        // The company's own history ("for over 30 years", "founded…", "a 25+ year track record") is not a requirement.
+        if (/(company|history|founded|in business|serving|track record|legacy|heritage|since|we have|we've|our|for over|for more than)\W*$/.test(before) && !/experience/.test(after.slice(0, 30))) continue;
+        if (!/(experience|exp\b|working|work in|industry|professional|hands-on|developing|building|programming|coding)/.test(`${before.slice(-30)} ${after}`)) continue;
+      }
+      return { ...r, quote: m[0].trim() };
     }
   }
   const fresher = /\b(freshers?|no (prior )?experience (is )?required|0\s*years|recent graduates?|new grads?|graduating in 20\d\d|20\d\d (batch|graduates|pass-?outs?))\b/i.exec(t);
@@ -252,10 +266,20 @@ function pay(text) {
   if (m) {
     const cur = CUR[m[1].toLowerCase()] || null;
     const val = (n, k) => Number(String(n).replace(/,/g, '')) * (k ? (k.toLowerCase() === 'k' ? 1e3 : 1e6) : 1);
-    const per = (m[7] || '').toLowerCase();
-    const period = /mo/.test(per) ? 'month' : /h/.test(per) ? 'hour' : 'year';
+    let per = (m[7] || '').toLowerCase();
     const min = val(m[2], m[3]);
     const max = val(m[5], m[6]);
+    if (!per) {
+      // No unit right after the range: read the next few words ("…$9,500 a month", "hourly").
+      const after = t.slice(m.index + m[0].length, m.index + m[0].length + 60).toLowerCase();
+      if (/^\W{0,3}(?:usd|inr|gbp|eur)?\s*(?:\/|per|a|each)\s*(month|mo\b)|^\W{0,3}monthly/.test(after)) per = 'month';
+      else if (/^\W{0,3}(?:usd|inr|gbp|eur)?\s*(?:\/|per|an?|each)\s*(hour|hr\b)|^\W{0,3}hourly/.test(after)) per = 'hour';
+      else if (/^\W{0,3}(?:usd|inr|gbp|eur)?\s*(?:\/|per|a|each)\s*(year|annum|yr\b)|^\W{0,3}(annually|yearly)/.test(after)) per = 'year';
+    }
+    const period = /mo/.test(per) ? 'month' : /h/.test(per) ? 'hour' : 'year';
+    // Unit not stated and a yearly reading makes no sense (under 15,000 a year in a
+    // foreign currency): keep only the employer's words, never a guessed period.
+    if (!per && cur && cur !== 'INR' && max < 15000) return { min: null, max: null, currency: null, period: null, quote: m[0] };
     // A yearly rupee "salary" under ₹10,000 with no lakh or thousand unit is
     // not pay at all (a count, a range of years): never shown as pay.
     const implausible = cur === 'INR' && period === 'year' && max < 1e4;
@@ -269,6 +293,25 @@ function pay(text) {
     return { min: v, max: null, currency: cur, period: /month/i.test(m[4]) ? 'month' : 'year', quote: m[0] };
   }
   return null;
+}
+
+/**
+ * Facts that contradict each other are settled by the clearer one
+ * (2026-12-21 audit): a title that names new graduates or interns wins over
+ * "3+ years" read elsewhere in the text; a yearly figure under 2,000 in a
+ * foreign currency (a board's bare "230 – 350", thousands or hourly unsaid)
+ * keeps only the employer's words, never a guessed unit.
+ */
+function reconcile(title, type, exp, pay) {
+  let e = exp;
+  const byTitle = level(title, null, type);
+  if (e && e.min >= 3 && (byTitle === 'entry' || byTitle === 'internship')) e = null;
+  let p = pay;
+  if (p && p.min == null && p.max == null && !p.quote) p = null;
+  const top = p ? p.max ?? p.min : null;
+  if (p && top != null && p.period === 'year' && p.currency && p.currency !== 'INR' && top < 2000) p = { min: null, max: null, currency: null, period: null, quote: p.quote || null };
+  if (p && p.min == null && p.max == null && !p.quote) p = null;
+  return { exp: e, pay: p };
 }
 
 /** A yearly figure in rupees for filtering by CTC (only for INR pay; others stay null). */
@@ -297,4 +340,5 @@ function titleKey(s) {
     .replace(/\s+/g, ' ').trim();
 }
 
-module.exports = { parsePlace, parsePlaces, workMode, jobType, level, LEVELS, experience, pay, yearlyInr, cleanTitle, titleKey, IN_CITIES };
+module.exports = {
+  reconcile, parsePlace, parsePlaces, workMode, jobType, level, LEVELS, experience, pay, yearlyInr, cleanTitle, titleKey, IN_CITIES };

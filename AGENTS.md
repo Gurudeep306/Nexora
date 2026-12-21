@@ -759,7 +759,12 @@ the model farm.
   job and send it now or on a schedule (also from a job's own page), and
   closed jobs' posts say Closed. A chat assistant on its own free key
   (`src/jobs/tgagent.js`, Telegram tools only, Confirm cards) is the core of
-  Admin → Jobs → Telegram and a round button on every Jobs page for staff.
+  Admin → Jobs → Telegram and a round button on every Jobs page for staff;
+  it can also fetch, find a company's board and import links. Admin → Jobs →
+  Import links reads links from CSV, Excel, PDF, Word or text
+  (`src/jobs/importer.js`; companies' own job pages only). Experience, level
+  and pay readers were checked on 10,611 live openings
+  (`tests/jobs-accuracy.test.js`); never guess a unit or a number.
   Jobs pages are open to visitors without an
   account, even in private mode (`client/src/pages/jobs/guest.ts`, the same
   list in `src/authz/access.js`, `tests/jobs-guest.test.js`).

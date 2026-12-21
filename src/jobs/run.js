@@ -495,6 +495,7 @@ async function housekeeping() {
     await require('./telegram').step().catch((e) => console.warn('[jobs] telegram failed:', e.message));
     // Stored descriptions read again by today's cleaner, a batch a run, after it improves (src/jobs/repair.js).
     await require('./repair').recleanAll().catch((e) => console.warn('[jobs] description re-clean failed:', e.message));
+    await require('./repair').rereadFacts().then((r) => r.changed && require('./feed').invalidate()).catch((e) => console.warn('[jobs] facts re-read failed:', e.message));
     // Openings staff added by hand: closed at their Apply by or check-by date (src/jobs/manual.js).
     await require('./manual').closeExpired().catch((e) => console.warn('[jobs] manual sweep failed:', e.message));
     // Logos fetched ahead of time and kept in the database (src/jobs/logo.js).
@@ -536,6 +537,8 @@ function startJobsFetcher() {
     await require('./repair').repairDescriptions().then((r) => r.fixed && console.log(`[jobs] re-read ${r.fixed} descriptions that showed raw tags`)).catch(() => {});
     await require('./families').backfillFamilies().catch((e) => console.warn('[jobs] family backfill failed:', e.message));
     await require('./manual').restoreMissing().catch((e) => console.warn('[jobs] manual restore failed:', e.message));
+    // Companies staff imported from links come back after the jobs file is rebuilt (src/jobs/importer.js).
+    await require('./importer').restoreImported().catch((e) => console.warn('[jobs] import restore failed:', e.message));
   })()
     .then(() => {
       loopTimer = setInterval(() => fillSlots().catch((e) => console.warn('[jobs] queue failed:', e.message)), SLOT_MS);

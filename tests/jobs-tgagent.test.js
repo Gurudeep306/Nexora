@@ -76,7 +76,7 @@ test('it finds real jobs with a tool, and a post waits for staff to confirm', as
   const r = await A.chat('send the fresher jobs', 'owner', { fetchImpl: m.fetchImpl });
   // The model got only the Telegram tools, the key as a bearer token, and the search result.
   assert.match(m.calls[0].url, /^https:\/\/api\.groq\.com\/openai\/v1\/chat\/completions$/);
-  assert.deepEqual(m.calls[0].body.tools.map((t) => t.function.name).sort(), ['cancel_queued', 'channel_status', 'delete_post', 'job_details', 'search_jobs', 'send_jobs', 'send_message', 'send_roundup', 'set_automatic']);
+  assert.deepEqual(m.calls[0].body.tools.map((t) => t.function.name).sort(), ['cancel_queued', 'channel_status', 'delete_post', 'fetch_jobs', 'find_company', 'import_links', 'job_details', 'search_jobs', 'send_jobs', 'send_message', 'send_roundup', 'set_automatic']);
   const toolResult = m.calls[1].body.messages.find((x) => x.role === 'tool');
   assert.match(toolResult.content, /Software Engineer, New Grad/);
   // Nothing sent yet: a card waits.
@@ -130,4 +130,16 @@ test('the system prompt keeps it to real data and Telegram only', () => {
   assert.deepEqual(A.feedQuery({ level: ['entry', 'bogus'], not_posted: true }), { where: 'india', level: 'entry', sort: 'early', unsent: '1' });
 });
 
+
+test('Check accuracy scores the model on fixed instructions without running any tool', async () => {
+  // A model that always answers channel_status: right only for the two status questions.
+  const always = { role: 'assistant', content: null, tool_calls: [{ id: 'e', type: 'function', function: { name: 'channel_status', arguments: '{}' } }] };
+  const m = fakeModel(Array.from({ length: 30 }, () => always));
+  const before = (await all('SELECT COUNT(*) AS n FROM jobs_telegram_queue'))[0].n;
+  const r = await A.evaluate({ fetchImpl: m.fetchImpl, gapMs: 0 });
+  assert.equal(r.total, A.EVAL_CASES.length);
+  assert.equal(r.pass, A.EVAL_CASES.filter((k) => k.tool === 'channel_status').length);
+  assert.equal((await A.settings()).lastEval.percent, r.percent);
+  assert.equal((await all('SELECT COUNT(*) AS n FROM jobs_telegram_queue'))[0].n, before, 'nothing was sent');
+});
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));

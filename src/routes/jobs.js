@@ -692,6 +692,20 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
     }
   });
 
+  // Importing links (src/jobs/importer.js): pasted, or read in the browser from a CSV, Excel, PDF or text file.
+  router.post('/api/jobs/admin/import', staff, express.json({ limit: '256kb' }), async (req, res, next) => {
+    try {
+      const I = require('../jobs/importer');
+      const b = req.body || {};
+      const urls = Array.isArray(b.urls) ? b.urls.map(String) : I.linksIn(String(b.text || ''));
+      if (!urls.length) return res.status(400).json({ error: 'No links found. Paste links that start with https://' });
+      if (urls.length > I.MAX_LINKS) return res.status(400).json({ error: `Import at most ${I.MAX_LINKS} links at a time.` });
+      const out = await I.importLinks(urls, { by: who(req) });
+      await audit(req, 'jobs.import', `${urls.length} links`, { added: out.results.filter((r) => r.status === 'added').length });
+      res.json(out);
+    } catch (e) { next(e); }
+  });
+
   // The Telegram assistant (src/jobs/tgagent.js): chat, confirm cards, its own key.
   router.get('/api/jobs/admin/telegram/assistant', staff, async (req, res, next) => {
     try {
@@ -714,6 +728,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
         out = { settings: await A.save(b, who(req)) };
         await audit(req, 'jobs.telegram.assistant.settings', 'assistant', { provider: b.provider, model: b.model, confirm: b.confirm, key: b.apiKey ? 'changed' : undefined });
       } else if (action === 'models') out = await A.models();
+      else if (action === 'evaluate') out = { evaluation: await A.evaluate() };
       else if (action === 'clear') out = { ...(await A.clear()), messages: [] };
       else return res.status(400).json({ error: 'Unknown action.' });
       res.json({ ok: true, ...out, settings: await A.settings() });

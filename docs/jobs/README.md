@@ -1303,6 +1303,40 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
   switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
   (Telegram faked).
+- **Import links, fetch from the assistant, and the accuracy pass
+  (2026-12-21, owner's asks)**: Admin → Jobs → **Import links** takes a CSV,
+  Excel (.xlsx), PDF, Word (.docx) or text file, or pasted links; the links
+  are read out in the browser (`importFiles.ts`: a small zip reader on the
+  browser's DecompressionStream for xlsx/docx, pdf.js for PDF text and link
+  annotations). `src/jobs/importer.js` works out each link: a job system's
+  board or job (Greenhouse, Lever, Ashby, SmartRecruiters, Workable,
+  Recruitee, Workday; the board is checked to exist first and its company
+  name read from it), a job page with schema.org JobPosting (robots.txt
+  respected; the page joins its company as a careers-site source), or a
+  careers page linking to a job system. New companies join the fetcher and
+  are read at once; they are also kept in core (`jobs_imported`) and come
+  back if the jobs file is rebuilt. A website (for the logo) only from
+  evidence (the company's own job links, or the page's hiringOrganization);
+  otherwise the result says to upload the logo. A network failure is never
+  reported as "no board". The assistant gains `fetch_jobs`, `find_company`
+  (its official board by name, with whether the board confirms the company)
+  and `import_links` (confirmed like every write). LinkedIn, Naukri and
+  Indeed are never read (their terms). **Accuracy**, on 10,611 live
+  openings: company history ("for over 30 years") was read as experience
+  (49 openings), a year ("2027") as 20 years, "New Grad" titles and "Member
+  of Technical Staff" as lead, and pay ranges without a unit as yearly (113
+  US internships); `normalize.js` now needs experience words near a bare
+  "N+ years", skips company-history phrases, caps a requirement at 20 years,
+  reads the unit after a range, keeps only the employer's words when no unit
+  is stated, and `reconcile()` lets a new-grad title win over "3+ years" and
+  keeps a board's bare "230 – 350" as words. Stored openings are read again
+  in batches (`repair.js` `rereadFacts`, `FACTS_VERSION`). After: 0 openings
+  with impossible experience, pay or reversed ranges; 13 of 10,611 (0.1%)
+  with an honestly ambiguous title. `tests/jobs-accuracy.test.js`,
+  `tests/jobs-import.test.js`. The assistant's own accuracy: 24 fixed
+  instructions (`EVAL_CASES` in `tgagent.js`), run with **Check accuracy**
+  in its Settings or `node scripts/jobs/tgagent-eval.mjs` on the server; the
+  bar is 90%.
 - **Telegram assistant (2026-12-21, owner's ask)**: the core of Admin →
   Jobs → Telegram is a chat (`src/jobs/tgagent.js`,
   `JobsTgAssistant.tsx`); the manual tools sit behind one "Manual tools"

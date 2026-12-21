@@ -30,6 +30,7 @@ interface AgentSettings {
   ready: boolean
   confirm: boolean
   limits: { requests: string | null; requestsLimit: string | null; tokens: string | null; tokensLimit: string | null; at: string } | null
+  lastEval: { pass: number; total: number; percent: number; at: string } | null
   providers: { id: string; name: string; model: string; keyUrl: string; free: string }[]
 }
 type Msg =
@@ -40,6 +41,8 @@ type Msg =
 const SUGGESTIONS = [
   "Send today's 5 best fresher jobs",
   'Post a round-up of remote internships',
+  "Find Postman's job board and add it",
+  'Fetch all jobs again now',
   'What went to the channel today?',
   'Only post fresher and junior jobs automatically',
 ]
@@ -53,6 +56,9 @@ const TOOL_LINE: Record<string, string> = {
   cancel_queued: 'Prepared a cancel',
   delete_post: 'Prepared a delete',
   set_automatic: 'Prepared a settings change',
+  fetch_jobs: 'Started reading job boards',
+  find_company: 'Looked for the job board',
+  import_links: 'Prepared an import',
 }
 const STATE_LABEL = { waiting: 'Waiting for you', done: 'Done', cancelled: 'Cancelled', failed: "Didn't go through" } as const
 
@@ -90,6 +96,21 @@ function AssistantSettings({ open, onOpenChange, s, onSaved }: { open: boolean; 
       setNote(`The key works. ${r.models.length} models available.`)
     } catch (e) {
       setError((e as Error).message || 'Could not check the key.')
+    } finally {
+      setBusy(null)
+    }
+  }
+  const [evalRes, setEvalRes] = useState<{ pass: number; total: number; percent: number; cases: { say: string; want: string | null; got: string | null; ok: boolean; error: string | null }[] } | null>(null)
+  const evaluate = async () => {
+    setBusy('eval')
+    setError(null)
+    setNote(null)
+    try {
+      const r = await api.post<{ evaluation: NonNullable<typeof evalRes>; settings: AgentSettings }>('/api/jobs/admin/telegram/assistant', { action: 'evaluate' })
+      setEvalRes(r.evaluation)
+      onSaved(r.settings)
+    } catch (e) {
+      setError((e as Error).message || 'Could not run the check.')
     } finally {
       setBusy(null)
     }
@@ -156,6 +177,33 @@ function AssistantSettings({ open, onOpenChange, s, onSaved }: { open: boolean; 
             disabled={!!busy}
             onCheckedChange={(v: boolean) => void save('confirm', { confirm: v })}
           />
+          <div className="jta-eval">
+            <div className="jta-eval-head">
+              <div>
+                <strong>Accuracy</strong>
+                <small className="jbk-sub">24 fixed instructions; the bar is 90%. Uses about 24 requests; nothing is posted.</small>
+              </div>
+              <Button size="sm" variant="outline" disabled={!s.ready || !!busy} onClick={() => void evaluate()}>
+                {busy === 'eval' ? 'Checking… (about a minute)' : 'Check accuracy'}
+              </Button>
+            </div>
+            {(evalRes || s.lastEval) && (
+              <p className="jta-eval-score" data-ok={((evalRes ?? s.lastEval)!.percent >= 90) || undefined}>
+                {(evalRes ?? s.lastEval)!.pass} of {(evalRes ?? s.lastEval)!.total} right · {(evalRes ?? s.lastEval)!.percent}%
+                {!evalRes && s.lastEval ? ` · ${when(s.lastEval.at)}` : ''}
+                {(evalRes ?? s.lastEval)!.percent < 90 ? ' · try another model' : ''}
+              </p>
+            )}
+            {evalRes && evalRes.cases.some((x) => !x.ok) && (
+              <ul className="jta-eval-miss">
+                {evalRes.cases.filter((x) => !x.ok).map((x) => (
+                  <li key={x.say}>
+                    “{x.say}” → {x.error ? x.error : `${x.got ?? 'no tool'} (wanted ${x.want ?? 'no tool'})`}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           {s.limits && (s.limits.requests || s.limits.tokens) && (
             <dl className="jta-limits">
               {s.limits.requests && <div><dt>Requests left</dt><dd>{s.limits.requests}{s.limits.requestsLimit ? ` of ${s.limits.requestsLimit}` : ''}</dd></div>}
