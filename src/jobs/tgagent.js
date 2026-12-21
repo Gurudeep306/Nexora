@@ -263,7 +263,7 @@ const TOOLS = [
   {
     name: 'fetch_jobs',
     description: "Read job boards again now: every company, one job system, or one company (by its name or id). New jobs appear on the site within minutes; then search_jobs finds them.",
-    parameters: { type: 'object', properties: { scope: { type: 'string', enum: ['all', 'system', 'company'] }, system: { type: 'string', enum: ['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workable', 'workday'] }, company: { type: 'string', description: 'Company name or id.' } }, required: ['scope'] },
+    parameters: { type: 'object', properties: { scope: { type: 'string', enum: ['all', 'system', 'company'] }, system: { type: 'string', enum: ['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workable', 'workday', 'oracle'] }, company: { type: 'string', description: 'Company name or id.' } }, required: ['scope'] },
   },
   {
     name: 'find_company',
