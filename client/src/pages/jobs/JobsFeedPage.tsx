@@ -63,8 +63,33 @@ function dayGroups<T extends { postedAt: string | null; firstSeen: string }>(ite
   return kept.length === 1 ? [{ label: '', items: kept[0].items }] : kept
 }
 
+/**
+ * Early career first reads best in steps, the same steps the server sorts by
+ * (feed.js earlyStep): Internships, Fresher roles, Junior, Experience not
+ * stated, Experienced. Steps follow the list's order, so paging keeps them.
+ */
+const STEP_LABEL = ['Internships and apprenticeships', 'Fresher roles', 'Junior roles', 'Experience not stated', 'Experienced roles']
+function earlyStep(j: Pick<JobCard, 'type' | 'level' | 'exp'>): number {
+  if (j.type === 'internship' || j.type === 'apprentice') return 0
+  const lv: Record<string, number> = { internship: 0, entry: 1, junior: 2, mid: 4, senior: 4, lead: 4, manager: 4, director: 4 }
+  if (j.level && lv[j.level] != null) return lv[j.level]
+  if (j.exp) return j.exp.min <= 1 ? 1 : j.exp.min <= 3 ? 2 : 4
+  return 3
+}
+function stepGroups<T extends JobCard>(items: T[]): { label: string; items: { job: T; i: number }[] }[] {
+  const out: { label: string; items: { job: T; i: number }[] }[] = []
+  items.forEach((job, i) => {
+    const label = STEP_LABEL[earlyStep(job)]
+    const last = out[out.length - 1]
+    if (last && last.label === label) last.items.push({ job, i })
+    else out.push({ label, items: [{ job, i }] })
+  })
+  return out.length === 1 ? [{ label: '', items: out[0].items }] : out
+}
+
 const SORTS: { value: Sort | ''; label: string }[] = [
-  { value: '', label: 'Newest' },
+  { value: '', label: 'Early career first' },
+  { value: 'new', label: 'Newest' },
   { value: 'relevance', label: 'Best match' },
   { value: 'closing', label: 'Last date' },
   { value: 'pay', label: 'Highest pay' },
@@ -209,7 +234,7 @@ export default function JobsFeedPage() {
       <span aria-hidden="true">Sort</span>
       <Select value={f.sort} onValueChange={(v) => apply({ ...f, sort: (v as Sort | '') ?? '' })}>
         <SelectTrigger className="jb-select is-bare" aria-label="Sort openings">
-          <SelectValue>{SORTS.find((s) => s.value === f.sort)?.label ?? 'Newest'}</SelectValue>
+          <SelectValue>{SORTS.find((s) => s.value === f.sort)?.label ?? 'Early career first'}</SelectValue>
         </SelectTrigger>
         <SelectContent align="end">
           {SORTS.map((s) => (
@@ -314,10 +339,10 @@ export default function JobsFeedPage() {
             text={applied.length ? 'Remove a filter, or look Everywhere instead of only in India.' : f.q ? 'Try a shorter search, or a skill such as React.' : 'Openings are checked about once an hour.'}
           />
         ) : (
-          dayGroups(feed.items, !f.sort).map((g) => (
-            <section key={g.label || 'all'} className="jb-day" aria-label={g.label || undefined}>
+          (f.sort ? dayGroups(feed.items, f.sort === 'new') : stepGroups(feed.items)).map((g) => (
+            <section key={`${g.label}-${g.items[0]?.i ?? 0}`} className="jb-day" aria-label={g.label || undefined}>
               {g.label && <h2 className="jb-day-head">{g.label}</h2>}
-              <div className="jb-items" role="list" aria-label={g.label ? `Openings posted ${g.label.toLowerCase()}` : 'Openings'}>
+              <div className="jb-items" role="list" aria-label={g.label ? (f.sort === 'new' ? `Openings posted ${g.label.toLowerCase()}` : g.label) : 'Openings'}>
                 {g.items.map(({ job, i }) => (
                   <div role="listitem" key={job.id}>
                     <JobRow job={job} index={i} saved={!!tracker.states[job.id]} onSave={save} />

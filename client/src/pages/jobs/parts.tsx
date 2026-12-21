@@ -103,7 +103,7 @@ export const JobRow = memo(function JobRow({ job, saved, onSave, index, hideComp
   if (job.pay) hl.push({ key: 'pay', icon: Wallet, text: job.pay, strong: true })
   const exp = expText(job.exp)
   if (exp) hl.push({ key: 'exp', icon: BriefcaseBusiness, text: exp })
-  else if (job.level) hl.push({ key: 'lvl', icon: BriefcaseBusiness, text: LEVEL_LABEL[job.level] ?? job.level })
+  else if (job.level && job.type !== 'internship' && job.level !== 'internship') hl.push({ key: 'lvl', icon: BriefcaseBusiness, text: LEVEL_LABEL[job.level] ?? job.level })
   if (job.type && job.type !== 'fulltime') hl.push({ key: 'type', icon: GraduationCap, text: TYPE_LABEL[job.type] ?? job.type })
   if (job.workplace && job.workplace !== 'onsite') hl.push({ key: 'mode', icon: Laptop, text: WORKPLACE_LABEL[job.workplace] })
   if (job.closesAt) hl.push({ key: 'by', icon: CalendarClock, text: `Apply by ${fmtDate(job.closesAt)}` })
