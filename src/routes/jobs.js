@@ -692,6 +692,37 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
     }
   });
 
+  // The Telegram assistant (src/jobs/tgagent.js): chat, confirm cards, its own key.
+  router.get('/api/jobs/admin/telegram/assistant', staff, async (req, res, next) => {
+    try {
+      const A = require('../jobs/tgagent');
+      res.set('Cache-Control', 'no-store');
+      res.json({ settings: await A.settings(), messages: await A.history() });
+    } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/telegram/assistant', staff, express.json({ limit: '16kb' }), async (req, res, next) => {
+    try {
+      const A = require('../jobs/tgagent');
+      const b = req.body || {};
+      const action = String(b.action || '');
+      let out;
+      if (action === 'chat') out = await A.chat(b.text, who(req));
+      else if (action === 'decide') {
+        out = await A.decide(b.id, !!b.yes, who(req));
+        await audit(req, `jobs.telegram.assistant.${b.yes ? 'confirm' : 'cancel'}`, String(b.id), { state: out.state });
+      } else if (action === 'save') {
+        out = { settings: await A.save(b, who(req)) };
+        await audit(req, 'jobs.telegram.assistant.settings', 'assistant', { provider: b.provider, model: b.model, confirm: b.confirm, key: b.apiKey ? 'changed' : undefined });
+      } else if (action === 'models') out = await A.models();
+      else if (action === 'clear') out = { ...(await A.clear()), messages: [] };
+      else return res.status(400).json({ error: 'Unknown action.' });
+      res.json({ ok: true, ...out, settings: await A.settings() });
+    } catch (e) {
+      if (e.status) return res.status(e.status).json({ error: e.message });
+      next(e);
+    }
+  });
+
   // Jobs to send by hand (the site's own filters), and what a post will look like.
   router.get('/api/jobs/admin/telegram/jobs', staff, async (req, res, next) => {
     try { res.set('Cache-Control', 'no-store'); res.json(await require('../jobs/telegram').pickList(req.query)); } catch (e) { next(e); }

@@ -29,6 +29,7 @@ import { JobRow } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
 import { agoWords, clearFilters, fmtCount, fromParams, jobHref, tokens, toParams, type FeedResponse, type JobCard, type JobFilters, type Sort, type Where } from './jobsData'
+import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
 const PAGE = 30
@@ -263,6 +264,7 @@ export default function JobsFeedPage() {
 
   return (
     <div className="jbx jb-feed">
+      <StaffAssistant />
       <PageHeader title="Jobs" fact={fact} tabs={JOBS_TABS(psu ? 'psu' : 'feed')} />
 
       <div className="jb-find">

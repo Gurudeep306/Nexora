@@ -1060,7 +1060,41 @@ async function testPost(opts = {}) {
   return { ok: true };
 }
 
+/* ── For the assistant (src/jobs/tgagent.js): a message and a round-up ─── */
+
+/** Posts staff's own words to the channel (plain text; Telegram makes links clickable). */
+async function sendText({ text, pin = false } = {}, opts = {}) {
+  const c = await readRaw();
+  if (!c.token || !c.chat) throw fail('Connect a bot and a channel first.');
+  const body = String(text || '').trim();
+  if (!body) throw fail('The message is empty.');
+  if (body.length > 3500) throw fail('Keep a message under 3,500 characters.');
+  const token = open(c.token);
+  const m = await call(token, 'sendMessage', { chat_id: c.chat, text: body, link_preview_options: { is_disabled: false } }, opts);
+  if (pin && m?.message_id) await call(token, 'pinChatMessage', { chat_id: c.chat, message_id: m.message_id, disable_notification: true }, opts).catch(() => null);
+  return { ok: true, messageId: m?.message_id || null, pinned: !!pin };
+}
+
+/** One message listing chosen openings under staff's own heading ("10 fresher jobs this week"). */
+async function sendRoundup({ title, ids = [] } = {}, opts = {}) {
+  const c = await readRaw();
+  if (!c.token || !c.chat) throw fail('Connect a bot and a channel first.');
+  const found = await openingsById(ids.slice(0, 30));
+  const list = ids.map((id) => found.get(Number(id))).filter((o) => visible(o));
+  if (!list.length) throw fail('None of those jobs is open on the site.');
+  const lines = [`<b>${esc(String(title || 'New tech jobs').slice(0, 120))}</b>`, ''];
+  for (const o of list) {
+    const exp = expText(o);
+    const pay = payFact(o);
+    lines.push(`• <a href="${esc(jobUrl(o))}">${esc(o.title)}</a> · ${esc(o.company)}${exp ? ` · ${esc(exp)}` : ''}${pay ? ` · ${esc(pay.value)}` : ''}`);
+  }
+  lines.push('', `<a href="${esc(siteBase())}/jobs">All jobs on NexoraGuru</a>`);
+  const m = await call(open(c.token), 'sendMessage', { chat_id: c.chat, text: lines.join('\n'), parse_mode: 'HTML', link_preview_options: { is_disabled: true } }, opts);
+  return { ok: true, messageId: m?.message_id || null, count: list.length };
+}
+
 module.exports = {
+  sendText, sendRoundup, openingsById,
   settings, save, step, status, testPost, postFor, captionFor, cardFor, buttonsFor, hashtags, digestFor, candidates, setFloor, indiaDay, LEVELS,
   passesFilters, enqueue, drain, cancelQueued, deletePost, startQueue, pickList, preview, previewPng, markClosed, visible, payFact, expText,
 };

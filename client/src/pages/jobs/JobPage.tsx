@@ -23,6 +23,7 @@ import { JobRow } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
 import { companyHref, jobHref, type JobDetail } from './jobsData'
+import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
 // Staff only: loaded when staff open it, so the page stays light for everyone else.
@@ -129,6 +130,7 @@ export default function JobPage() {
   return (
     <div className="jbx jo" data-vp={vp} data-docked={docked || undefined} data-closed={o.status === 'closed' || undefined}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(d.data) }} />
+      <StaffAssistant context={{ id: o.id, title: o.title, company: d.data.company?.name ?? '' }} />
       <Hero data={d.data} />
       <Highlights data={d.data} />
       <div className="jo-grid">

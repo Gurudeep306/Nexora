@@ -17,6 +17,7 @@ import { CompanyLogo, Facts, JobRow, fmtDate } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
 import { agoWords, fmtCount, hostOf, type CompanyDetail } from './jobsData'
+import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -92,6 +93,7 @@ export default function JobsCompanyPage() {
   const site = c.careers_url || (c.domain ? `https://${c.domain}` : null)
   return (
     <div className="jbx jb-page jco">
+      <StaffAssistant />
       <header className="jco-head">
         <CompanyLogo id={c.id} name={c.name} size="lg" />
         <div className="jco-text">

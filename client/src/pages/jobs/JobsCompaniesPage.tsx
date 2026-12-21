@@ -20,6 +20,7 @@ import { CompanyLogo } from './parts'
 import { JOBS_TABS } from './JobsFeedPage'
 import { jobsApi } from './jobsApi'
 import { agoWords, companyHref, fmtCount, type CompanyRow } from './jobsData'
+import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
 const KIND: Record<string, string> = { startup: 'Startup', product: 'Product company', enterprise: 'Enterprise', studio: 'Studio', trading: 'Trading firm', psu: 'PSU', govt: 'Government', service: 'IT services' }
@@ -66,6 +67,7 @@ export default function JobsCompaniesPage() {
 
   return (
     <div className="jbx">
+      <StaffAssistant />
       <PageHeader title="Jobs" fact={list.data ? `${fmtCount(list.data.total)} companies · ${fmtCount(hiring)} hiring now · checked ${agoWords(lastChecked)}` : undefined} tabs={JOBS_TABS('companies')} />
       <div className="jb-toolbar">
         <SearchInput

@@ -113,7 +113,7 @@ test('reports need a reason; Admin → Jobs is closed to members', async () => {
   assert.equal((await call('POST', `/api/jobs/openings/${anyId}/report`, null, { reason: 'closed' })).status, 401);
   assert.equal((await call('POST', `/api/jobs/openings/${anyId}/report`, jar, { reason: 'because' })).status, 400);
   assert.equal((await call('POST', `/api/jobs/openings/${anyId}/report`, jar, { reason: 'closed' })).status, 200);
-  for (const p of ['/api/jobs/admin/overview', '/api/jobs/admin/review', '/api/jobs/admin/reports', '/api/jobs/admin/manual', '/api/jobs/admin/manual/companies?q=a', '/api/jobs/admin/logos', '/api/jobs/admin/edits', '/api/jobs/admin/openings/1/edit', '/api/jobs/admin/check', '/api/jobs/admin/fetch', '/api/jobs/admin/telegram', '/api/jobs/admin/telegram/jobs', '/api/jobs/admin/telegram/preview/1', '/api/jobs/admin/telegram/card/1']) assert.equal((await call('GET', p, jar)).status, 404, p);
+  for (const p of ['/api/jobs/admin/overview', '/api/jobs/admin/review', '/api/jobs/admin/reports', '/api/jobs/admin/manual', '/api/jobs/admin/manual/companies?q=a', '/api/jobs/admin/logos', '/api/jobs/admin/edits', '/api/jobs/admin/openings/1/edit', '/api/jobs/admin/check', '/api/jobs/admin/fetch', '/api/jobs/admin/telegram', '/api/jobs/admin/telegram/assistant', '/api/jobs/admin/telegram/jobs', '/api/jobs/admin/telegram/preview/1', '/api/jobs/admin/telegram/card/1']) assert.equal((await call('GET', p, jar)).status, 404, p);
   assert.equal((await call('POST', '/api/jobs/admin/sources/greenhouse', jar, { enabled: false })).status, 404);
   assert.equal((await call('POST', '/api/jobs/admin/manual', jar, { companyId: 'x' })).status, 404);
   assert.equal((await call('POST', '/api/jobs/admin/logos/prefetch', jar)).status, 404);

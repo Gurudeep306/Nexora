@@ -20,6 +20,7 @@ import { JOBS_TABS } from './JobsFeedPage'
 import { jobsApi } from './jobsApi'
 import { primeTracker, useTracker } from './useTracker'
 import { TRACK_LABEL, TRACK_STATES, jobHref, type TrackState, type TrackerItem } from './jobsData'
+import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
 const TONE: Partial<Record<TrackState, 'ok' | 'warn' | 'err' | 'area'>> = { applied: 'area', assessment: 'warn', interview: 'warn', offer: 'ok', joined: 'ok', rejected: 'err' }
@@ -154,6 +155,7 @@ export default function JobsTrackerPage() {
 
   return (
     <div className="jbx">
+      <StaffAssistant />
       <PageHeader title="Jobs" fact={list.data ? `${items.length} tracked · ${applied} applied` : undefined} tabs={JOBS_TABS('tracker')} />
       {items.length > 0 && (
         <ol className="jk-pipe" aria-label="Where your applications stand">

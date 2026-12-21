@@ -1303,6 +1303,22 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
   switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
   (Telegram faked).
+- **Telegram assistant (2026-12-21, owner's ask)**: the core of Admin →
+  Jobs → Telegram is a chat (`src/jobs/tgagent.js`,
+  `JobsTgAssistant.tsx`); the manual tools sit behind one "Manual tools"
+  button. Staff say what they want; an AI model with its own key (sealed,
+  separate from Admin → AI models; Groq by default, Gemini, Cerebras or any
+  OpenAI-compatible server) answers with nine tools only: search jobs, one
+  job, the channel's state, send jobs (now or scheduled), a round-up, a
+  message (optionally pinned), cancel, delete, and the automatic posting's
+  switch and filters. With "Ask before posting" on (default) every change
+  waits as a card with Confirm and Cancel. The conversation is kept on the
+  server (`jobs_tg_chat`, jobs store), so the same chat opens from a round
+  button on every Jobs page for staff (`pages/jobs/StaffAssistant.tsx`,
+  loaded only for them), with "Post this job now" on a job's page. The
+  provider's remaining requests and tokens (its rate-limit headers) show in
+  the assistant's Settings. Tests: `tests/jobs-tgagent.test.js` (model and
+  Telegram faked).
 - **Jobs audit and Telegram v3 (2026-12-21, owner's asks)**: on 10,611 live
   descriptions the cleaner (`src/jobs/text.js`) now reads an escaped block
   inside real HTML (Thoughtworks' AI note showed as code), text and links
