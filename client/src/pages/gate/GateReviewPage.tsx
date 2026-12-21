@@ -1,3 +1,4 @@
+import { indiaToday } from '@/gate/examSchedule'
 import { useInk } from '@/lib/ink'
 import GateReviewInk from './ink/GateReviewInk'
 import { useEffect, useMemo, useState } from 'react'
@@ -208,7 +209,7 @@ function GateReviewOld() {
 function ReviewStack({ ids, questions, results }: { ids: string[]; questions: GateQuestion[]; results: Record<string, AttemptEvent> }) {
   const byId = new Map(questions.map((x) => [x.id, x]))
   const store = getProgress()
-  const [today] = useState(() => new Date().toISOString().slice(0, 10))
+  const [today] = useState(() => indiaToday())
   return (
     <section aria-labelledby="review-stack" className="pt-4">
       <h2 id="review-stack" className="ed-label ed-muted m-0">

@@ -5,7 +5,8 @@ const { me } = require("../context");
 const { requireAuthenticatedUser } = require("../middleware/auth");
 const { loadGateBank } = require("./gate");
 const { gradeQuestion, isAnswered, questionMarks } = require("../gate/grade");
-const { recordAttempts, reviewState, isoDay, addDays, DAY_MS } = require("../gate/attempts");
+const { recordAttempts, reviewState } = require("../gate/attempts");
+const { DAY_MS, IST_SQL, addDays, dayOf: isoDay, dayStart: startOfDay } = require("../day");
 const { sharedCache } = require("../shared-cache");
 const { rankBoard, LEADERBOARD_MIN_ANSWERS, CONSISTENT_DAYS, BOARDS, SCOPES, PERIODS } = require("../gate/leaderboard");
 const { questionCommunity, membersMedians } = require("../gate/community");
@@ -24,7 +25,7 @@ const gateBoardCache = sharedCache({ name: "gate-leaderboard", ttlMs: 10 * 60 * 
  * question stats / similar, daily, leaderboard, trends.
  *
  * Accuracy values are percentages 0–100 (one decimal), as in /evaluate.
- * Dates (activity, review due) are UTC YYYY-MM-DD, like daily_activity.
+ * Dates (activity, review due) are India's YYYY-MM-DD, like daily_activity (src/day.js).
  */
 
 const OUTCOMES_ANSWERED = "('correct','wrong','partial')";
@@ -251,7 +252,7 @@ function trendsFor(exam) {
   return trends;
 }
 
-/* ── Streaks from activity days (UTC, newest first) ── */
+/* ── Streaks from activity days (newest first) ── */
 function streakFromDays(days, today) {
   const sorted = [...days].sort().reverse();
   const yesterday = addDays(today, -1);
@@ -632,7 +633,7 @@ function createGateMeRouter() {
     const u = user(req);
     const now = Date.now();
     const today = isoDay(now);
-    const since = Date.parse(`${addDays(today, -400)}T00:00:00Z`);
+    const since = startOfDay(addDays(today, -400));
     const [groups, days, recent, qs, notes] = await Promise.all([
       all(
         `SELECT subject, topic, type, year, COUNT(*) AS n, SUM(outcome='correct') AS c, SUM(time_ms) AS t,
@@ -642,7 +643,7 @@ function createGateMeRouter() {
         [u],
       ),
       all(
-        `SELECT date(created_at / 1000, 'unixepoch') AS d, COUNT(*) AS n FROM gate_attempts
+        `SELECT date(created_at / 1000, 'unixepoch', ${IST_SQL}) AS d, COUNT(*) AS n FROM gate_attempts
          WHERE username=? AND created_at >= ? GROUP BY d`,
         [u, since],
       ),
@@ -1051,7 +1052,7 @@ function createGateMeRouter() {
   router.get("/api/gate/me/review", auth, wrap(async (req, res) => {
     const u = user(req);
     const today = isoDay();
-    const dayStart = Date.parse(`${today}T00:00:00Z`);
+    const dayStart = startOfDay(today);
     const countOnly = req.query.countOnly === "1" || req.query.countOnly === "true";
     const [settings, doneToday] = await Promise.all([
       readReviewSettings(u),
@@ -1073,7 +1074,7 @@ function createGateMeRouter() {
     }
     const limit = Math.min(100, Math.max(1, Math.round(Number(req.query.limit)) || 20));
     const horizon = addDays(today, 14);
-    const since30 = Date.parse(`${addDays(today, -30)}T00:00:00Z`);
+    const since30 = startOfDay(addDays(today, -30));
     const [rows, ret, suspended] = await Promise.all([
       all(
         `SELECT question_id, due FROM gate_qstate WHERE username=? AND suspended=0 AND due IS NOT NULL AND due <= ?
@@ -1176,7 +1177,7 @@ function createGateMeRouter() {
     res.json({ ok: true, ids: similarIds(q) });
   });
 
-  /* Daily challenge (public): the same question for everyone on a UTC date. */
+  /* Daily challenge (public): the same question for everyone on a day in India. */
   router.get("/api/gate/daily", wrap(async (req, res) => {
     const date = isoDay();
     const questionId = dailyQuestionId(date);
@@ -1191,7 +1192,7 @@ function createGateMeRouter() {
     if (yStats) out.yesterday = { date: yDate, questionId: yId, members: yStats.members, rightShare: yStats.rightShare };
     const u = me();
     if (u) {
-      const start = Date.parse(`${date}T00:00:00Z`);
+      const start = startOfDay(date);
       const r = await get(
         `SELECT 1 AS hit FROM gate_attempts WHERE username=? AND question_id=? AND created_at >= ? AND created_at < ?
            AND outcome IN ${OUTCOMES_ANSWERED} LIMIT 1`,
@@ -1369,7 +1370,7 @@ function createGateMeRouter() {
         `WITH agg AS (
            SELECT username, COUNT(*) AS attempted, SUM(outcome='correct') AS correct,
                   SUM(CASE WHEN marks > 0 THEN marks ELSE 0 END) AS score,
-                  COUNT(DISTINCT date(created_at / 1000, 'unixepoch')) AS days
+                  COUNT(DISTINCT date(created_at / 1000, 'unixepoch', ${IST_SQL})) AS days
            FROM gate_attempts WHERE created_at >= ? AND outcome IN ${OUTCOMES_ANSWERED}
            GROUP BY username
          )

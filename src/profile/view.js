@@ -6,6 +6,8 @@
 //     only; you and staff still see everything; a block reads as private;
 //   - the Record panel's numbers and the share card's data.
 
+const { dayOf } = require("../day");
+
 const MAX_PINS = 6;
 const PIN_TYPES = Object.freeze(["problem", "set", "workshop", "video"]);
 const PIN_ID = /^[A-Za-z0-9_-]{1,64}$/;
@@ -57,7 +59,7 @@ function access({ viewer, owner, isStaff = false, isPrivate = false, blocked = f
 }
 
 const DAY = 24 * 60 * 60 * 1000;
-const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
+const isoDay = (t) => new Date(t).toISOString().slice(0, 10); // for days already written YYYY-MM-DD
 
 /**
  * The activity calendar: every day of the last 53 weeks that had judged work,
@@ -65,7 +67,7 @@ const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
  * rows: [{ date, problems_solved, problems_attempted }]
  */
 function calendar(rows, today = Date.now()) {
-  const end = isoDay(today);
+  const end = dayOf(today);
   const start = isoDay(new Date(`${end}T00:00:00Z`).getTime() - 53 * 7 * DAY + DAY);
   const year = end.slice(0, 4);
   const days = [];
@@ -119,7 +121,7 @@ function cardData({ username, displayName, isPrivate, solved, level, levels, day
   const name = displayName || username;
   const base = { username, name, private: !!isPrivate, width: 1200, height: 630 };
   if (isPrivate) return { ...base, alt: `NexoraGuru profile card for @${username}` };
-  const end = new Date(`${isoDay(today)}T00:00:00Z`);
+  const end = new Date(`${dayOf(today)}T00:00:00Z`);
   const back = (end.getUTCDay() + 6) % 7; // weeks start on Monday
   const lastMonday = end.getTime() - back * DAY;
   const weeks = [];

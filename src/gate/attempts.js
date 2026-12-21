@@ -11,12 +11,10 @@
 const { all, runBatch } = require("../db");
 const { invalidateNexusUser } = require("../nexus/user-cache");
 const { readReviewSettings } = require("./review-settings");
+const { DAY_MS, addDays, dayOf: isoDay } = require("../day");
 
-const DAY_MS = 86400000;
 const MAX_RESPONSE_CHARS = 2000;
 
-const isoDay = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
-const addDays = (day, n) => isoDay(Date.parse(`${day}T00:00:00Z`) + Math.round(n) * DAY_MS);
 
 const EASE_MIN = 1.3;
 const EASE_MAX = 3.0;

@@ -123,7 +123,7 @@ function GateDailyInk() {
           <QuestionView key={q.id} q={q} mode="daily" keyboard reportToAssistant insights position="Question of the day" onAttempt={onAttempt} />
         )}
         {done && <DailyFacts date={date} today={today ?? (solvedEarlier ? { outcome: 'correct', timeMs: 0 } : undefined)} stats={res.data?.stats} log={log} run={dailyRecord(log)} />}
-        <p className="gdi-next">A new question comes every day at 5:30 am, India time.</p>
+        <p className="gdi-next">A new question comes every day at midnight, India time.</p>
       </div>
     </GateShell>
   )

@@ -1,4 +1,5 @@
 // The profile's numbers, worked out from the showcase (kept apart from the components).
+import { indiaToday } from '@/gate/examSchedule'
 import type { Showcase } from '@/components/social/feed/types'
 
 const DAY = 86_400_000
@@ -15,7 +16,7 @@ export interface YearFacts {
 /** 365 days ending today, every day present (the library needs them all), levels 0–4 against the year's busiest day. */
 export function yearDays(heat: NonNullable<Showcase['heatmap']>, now = Date.now()) {
   const by = new Map(heat.map((h) => [h.date, h.count]))
-  const end = Date.parse(`${iso(now)}T00:00:00Z`)
+  const end = Date.parse(`${indiaToday(now)}T00:00:00Z`)
   const days: { date: string; count: number; level: number }[] = []
   for (let t = end - 364 * DAY; t <= end; t += DAY) {
     const d = iso(t)

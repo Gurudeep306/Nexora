@@ -237,6 +237,12 @@ from a range, since test files run in parallel and a clash fails the run.
   out by its own width (`@container`, `ResizeObserver`), not the window's: a docked Inbox or
   Ask panel leaves ~520 px in a 1280 px window. Check both with the panel open
   (`tests/quiet-buttons.test.js`).
+- **A day is India's (2026-12-21).** Every YYYY-MM-DD the site stores or compares
+  (activity, streaks, review due, the daily question, leaderboard weeks) runs from midnight
+  to midnight IST. Use `src/day.js` on the server (`dayOf`, `addDays`, `dayStart`, and
+  `IST_SQL` inside SQL's `date()`) and `indiaToday()` (`gate/examSchedule.ts`) in the
+  browser, never `new Date().toISOString().slice(0, 10)`: that is the UTC day, which turns
+  at 5:30 am in India (`tests/india-day.test.js`).
 - Grids that hold one column on phones need `grid-template-columns:
   minmax(0, 1fr)`; an auto column grows to its widest child and makes the
   page scroll sideways.

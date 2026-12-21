@@ -13,6 +13,7 @@
   work, too early to tell). Numbers come from the question bank (counts) and
   the student's own summary and progress; nothing is guessed.
 */
+import { indiaToday } from '@/gate/examSchedule'
 import { SubjectArt } from '@/components/ink/SubjectArt'
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -76,7 +77,7 @@ function Shortcuts() {
     let saved = 0
     let due = 0
     let tried = 0
-    const today = new Date().toISOString().slice(0, 10)
+    const today = indiaToday()
     for (const [id, p] of Object.entries(progress)) {
       if (!paperOf(id, paperIds)) continue
       if (p.attempts) tried++
@@ -344,7 +345,7 @@ function InkViews({ total }: { total: number | undefined }) {
   const progress = useGateProgress()
   const [exam] = useGateExam()
   const meta = useGateMeta()
-  const [today] = useState(() => new Date().toISOString().slice(0, 10))
+  const [today] = useState(() => indiaToday())
   const c = useMemo(() => {
     const exams = bankExams(exam)
     const paperIds = (meta.data?.papers ?? []).filter((p) => exams.includes(p.exam)).map((p) => p.id)

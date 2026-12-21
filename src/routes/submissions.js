@@ -11,6 +11,7 @@
 // Submissions and problems both live in the core store (docs/ops/DATA_SPLIT.md).
 const express = require("express");
 const { all, get, run } = require("../db");
+const { IST_SQL, dayOf, addDays, dayStart } = require("../day");
 
 const MAX_LIMIT = 100;
 const NOTE_MAX = 4000;
@@ -39,11 +40,11 @@ function buildFilter(username, q = {}) {
   }
   if (DAY_RE.test(String(q.from || ""))) {
     where.push("s.submitted_at >= ?");
-    args.push(`${q.from}T00:00:00`);
+    args.push(new Date(dayStart(q.from)).toISOString());
   }
   if (DAY_RE.test(String(q.to || ""))) {
-    where.push("s.submitted_at <= ?");
-    args.push(`${q.to}T23:59:59.999Z`);
+    where.push("s.submitted_at < ?");
+    args.push(new Date(dayStart(addDays(q.to, 1))).toISOString());
   }
   const text = String(q.q || "").trim().slice(0, 80);
   if (text) {
@@ -154,15 +155,16 @@ function createSubmissionsRouter() {
         ),
         // At a glance (lane P-B): verdicts of the runs shown, and every run of the last 14 days.
         all(`SELECT s.verdict, COUNT(*) AS n ${FROM} WHERE ${where} GROUP BY s.verdict ORDER BY n DESC`, args),
-        all("SELECT substr(submitted_at, 1, 10) AS d, COUNT(*) AS n FROM submissions WHERE username = ? AND submitted_at >= ? GROUP BY d", [
+        all(`SELECT date(submitted_at, ${IST_SQL}) AS d, COUNT(*) AS n FROM submissions WHERE username = ? AND submitted_at >= ? GROUP BY d`, [
           u,
-          new Date(Date.now() - 13 * 86400000).toISOString().slice(0, 10),
+          addDays(dayOf(), -14), // a day early: the times are UTC; only the last 14 days in India are read below
         ]),
       ]);
       const total = count?.n || 0;
       const byDay = new Map(days.map((r) => [r.d, r.n]));
+      const today = dayOf();
       const last14 = Array.from({ length: 14 }, (_, i) => {
-        const d = new Date(Date.now() - (13 - i) * 86400000).toISOString().slice(0, 10);
+        const d = addDays(today, i - 13);
         return { day: d, runs: byDay.get(d) || 0 };
       });
       res.json({

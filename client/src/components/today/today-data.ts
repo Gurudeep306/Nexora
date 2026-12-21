@@ -2,6 +2,7 @@
  * Home ("Today"): the facts the page is built from, worked out from real data
  * only. Every sentence on the page comes from one of these.
  */
+import { indiaToday } from '@/gate/examSchedule'
 import type { StatsResponse } from '@/components/hub/types'
 import type { WebCluster, WebNode } from '@/components/nexus/types'
 import { progressOf } from '@/components/nexus/SubjectsHub'
@@ -177,9 +178,9 @@ export function nextSteps(o: { cont: Continue | null; stats: StatsResponse | nul
   return out
 }
 
-/** Time until the next UTC midnight, when the daily challenge and question change. */
+/** Time until the next midnight in India, when the daily challenge and question change. */
 export function resetsIn(now = Date.now()): string {
-  const next = Math.ceil(now / DAY) * DAY
+  const next = Date.parse(`${indiaToday(now)}T00:00:00+05:30`) + DAY
   const m = Math.max(0, Math.round((next - now) / 60000))
   const h = Math.floor(m / 60)
   return h ? `${h} h ${String(m % 60).padStart(2, '0')} m` : `${m} m`

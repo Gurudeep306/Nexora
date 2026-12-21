@@ -7,6 +7,7 @@
   rightShare). Each dot strip puts you (dot) against the members' median
   (tick) when 30 or more members answered that subject.
 */
+import { indiaToday } from '@/gate/examSchedule'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, XAxis, YAxis } from 'recharts'
@@ -389,7 +390,7 @@ function Charts({ s, subjects }: { s: NonNullable<ReturnType<typeof useGateSumma
 
   // Answers per week, the last 12 weeks.
   const weeks = useMemo(() => {
-    const end = Date.parse(`${iso(today)}T00:00:00Z`)
+    const end = Date.parse(`${indiaToday(today)}T00:00:00Z`)
     const monday = end - ((new Date(end).getUTCDay() + 6) % 7) * 86_400_000
     return Array.from({ length: 12 }, (_, k) => {
       const from = monday - (11 - k) * 7 * 86_400_000

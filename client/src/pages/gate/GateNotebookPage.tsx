@@ -5,6 +5,7 @@
     Notes       searchable, rendered markdown, linked to the question
     Mistakes    last attempt wrong, newest first, by subject → retest
 */
+import { indiaToday } from '@/gate/examSchedule'
 import { useInk } from '@/lib/ink'
 import GateNotebookInk from './ink/GateNotebookInk'
 import { useMemo, useState } from 'react'
@@ -513,7 +514,7 @@ function Mistakes({ rows, loading }: { rows: [string, QuestionProgress][]; loadi
                 meta={
                   <span className="tabular-nums">
                     {p.correct}/{p.attempts} correct · last tried {timeAgo(p.lastAt)}
-                    {p.review?.due && <> · review {p.review.due <= new Date().toISOString().slice(0, 10) ? 'due now' : `on ${p.review.due}`}</>}
+                    {p.review?.due && <> · review {p.review.due <= indiaToday() ? 'due now' : `on ${p.review.due}`}</>}
                   </span>
                 }
               />
