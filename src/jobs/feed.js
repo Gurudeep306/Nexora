@@ -367,8 +367,9 @@ function payText(r) {
   };
   const a = fmt(r.pay_min);
   const b = fmt(r.pay_max);
-  // Only one end stated: say which, so "up to 10 LPA" never reads as a fixed pay.
-  return `${a && b ? (a === b ? a : `${a}–${b}`) : b ? `Up to ${b}` : `From ${a}`}${per}`;
+  // Only a top figure: say so, so "up to 10 LPA" never reads as a fixed pay. A
+  // single stated figure is stored as pay_min alone, so it is shown as it is.
+  return `${a && b ? (a === b ? a : `${a}–${b}`) : b ? `Up to ${b}` : a}${per}`;
 }
 
 /** The light form of an opening sent to the feed. */

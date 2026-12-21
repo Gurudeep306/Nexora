@@ -126,10 +126,10 @@ test('"Learn on Nexora" names real skills and published places only', () => {
   }
 });
 
-test('pay with only one end says which end it is', () => {
+test('pay with only a top figure says so; one stated figure stays as stated', () => {
   const pay = (min, max) => feed.payText({ pay_min: min, pay_max: max, pay_currency: 'INR', pay_period: 'year' });
   assert.equal(pay(null, 1e6), 'Up to ₹10L a year');
-  assert.equal(pay(8e5, null), 'From ₹8L a year');
+  assert.equal(pay(8e5, null), '₹8L a year');
   assert.equal(pay(8e5, 1e6), '₹8L–₹10L a year');
   assert.equal(pay(1e6, 1e6), '₹10L a year');
 });

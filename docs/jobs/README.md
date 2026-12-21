@@ -1706,7 +1706,7 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   what was hidden (with Undo) and the list an opening was opened from, so the
   next one is one key or tap away (`j`, `k`). Pages already loaded are kept for
   the tab, so Back returns to the same row.
-- **Words**: pay with one end says "Up to" or "From"; a last date is counted in
+- **Words**: pay with only a top figure says "Up to"; a last date is counted in
   calendar days; more than four places are folded as "Pune, Chennai, Noida +9".
 - Tests: `tests/jobs-member.test.js`.
 
