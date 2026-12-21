@@ -281,3 +281,9 @@
 :root[data-ui='ink'] .jta-backup-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] .jta-backup-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-inline-size: 0; padding: 6px var(--s2); border-radius: var(--r-sm, 8px); background-color: var(--surface-2); font: var(--w-ui) var(--t-sm) / 1.4 var(--font-ui); }
 :root[data-ui='ink'] .jta-backup-list li > span { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* Job board keys (Adzuna, Jooble) under their source switch; Confirm all. */
+:root[data-ui='ink'] .jbk-boardkeys { display: grid; gap: var(--s2); margin-block-start: var(--s2); padding: var(--s3); border-radius: var(--r-sm, 8px); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jbk-boardkeys-row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+:root[data-ui='ink'] .jbk-boardkeys-row > input, :root[data-ui='ink'] .jbk-boardkeys-row > [data-slot='input'] { flex: 1 1 180px; min-inline-size: 0; }
+:root[data-ui='ink'] .jbk-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-block-end: var(--s3); }

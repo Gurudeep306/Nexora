@@ -38,7 +38,7 @@ const SOURCES = [
   { id: 'google', kind: 'google', tier: 2, label: 'Google Careers', reader: careers.google, enabled: 1, terms_note: 'Google\'s careers results page, first page of each search only, as its robots.txt allows.' },
   { id: 'pages', kind: 'pages', tier: 2, label: 'Careers site', reader: careers.pages, enabled: 1, terms_note: 'Named posting pages on the company\'s own careers site, read for their schema.org JobPosting data; robots.txt respected.' },
   { id: 'amazon', kind: 'amazon', tier: 2, label: 'amazon.jobs', reader: careers.amazon, enabled: 1, terms_note: 'The JSON amazon.jobs search loads; read gently.' },
-  ...['remoteok', 'jobicy', 'himalayas', 'arbeitnow', 'adzuna'].map((k) => ({
+  ...['remoteok', 'jobicy', 'himalayas', 'arbeitnow', 'adzuna', 'jooble'].map((k) => ({
     id: k, kind: k, tier: 4, label: boards[k].label, reader: boards[k], board: true,
     enabled: boards[k].offByDefault ? 0 : 1,
     credit_text: boards[k].credit?.text || null, credit_url: boards[k].credit?.url || null,
@@ -261,7 +261,7 @@ async function runBoard(source) {
     if (c) byName.set(normName(p.name), c);
   }
   try {
-    const keys = source.id === 'adzuna' ? { appId: process.env.ADZUNA_APP_ID, appKey: process.env.ADZUNA_APP_KEY } : undefined;
+    const keys = source.id === 'adzuna' || source.id === 'jooble' ? await require('./boardkeys').keysFor(source.id) : undefined;
     const res = await source.reader.list(null, { keys });
     const groups = new Map();
     let pending = 0;

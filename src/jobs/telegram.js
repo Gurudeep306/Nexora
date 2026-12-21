@@ -357,6 +357,9 @@ async function candidates(c, now = Date.now(), { withAll = false } = {}) {
     'o.first_seen >= ?',
     's.opening_id IS NULL',
     "c.state <> 'hidden'",
+    // Aggregator listings (Adzuna, Jooble) need their credit shown at a set
+    // size, which a Telegram post cannot promise: never posted on their own.
+    "o.source_id NOT IN ('adzuna', 'jooble')",
   ];
   const args = [Number(floor) || 0, new Date(now).toISOString(), new Date(now - FRESH_MS).toISOString()];
   if (c.india) where.push('o.in_india = 1');
@@ -517,6 +520,8 @@ function cardFor(o, logo = null) {
 }
 
 /** The post's text: a photo caption (Telegram allows 1,024 characters) or a message. */
+const BOARD_CREDIT = { adzuna: { text: 'Jobs by Adzuna', url: 'https://www.adzuna.in' }, jooble: { text: 'Jobs by Jooble', url: 'https://in.jooble.org' } };
+
 function captionFor(o, c = {}) {
   const head = [`<b>${esc(o.title)}</b>`, esc([o.company, placeText(o)].filter(Boolean).join(' · '))];
   const facts = [];
@@ -537,6 +542,7 @@ function captionFor(o, c = {}) {
     ...(withSkills && skills.length ? [`<b>Skills:</b> ${esc(skills.join(', '))}`] : []),
     '',
     `<a href="${esc(jobUrl(o))}">Full details on NexoraGuru</a>`,
+    ...(BOARD_CREDIT[o.source_id] ? [`<a href="${BOARD_CREDIT[o.source_id].url}">${BOARD_CREDIT[o.source_id].text}</a>`] : []),
     ...(tags.length ? ['', tags.join(' ')] : []),
   ].join('\n');
   let text = build(true);
