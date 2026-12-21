@@ -237,3 +237,13 @@ test('one title opened many times under its own requisition numbers is not flagg
   await U.scanFlags();
   assert.equal((await U.listFlagged()).filter((x) => x.flags.some((f) => f.id === 'repeat')).length, 0);
 });
+
+test('pay stored by an older reader is corrected from the opening\'s own words', async () => {
+  await store([posting('F1', { title: 'Android Engineer', descriptionHtml: `${BODY}<p>Stipend: ₹50,000 per month</p>` })]);
+  const { id } = await row('F1');
+  await run('UPDATE jobs_openings SET pay_max = NULL, pay_inr_max = NULL, reader_v = NULL WHERE id = ?', [id]);
+  const { rereadFacts } = require('../src/jobs/repair');
+  assert.equal((await rereadFacts()).done, true);
+  const r = await row('F1');
+  assert.deepEqual([r.pay_min, r.pay_max, r.pay_inr_max], [50000, 50000, 600000]);
+});
