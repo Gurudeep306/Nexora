@@ -1303,6 +1303,25 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
   switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
   (Telegram faked).
+- **Fresher filters, Workday, logos and assistant backups (2026-12-21, owner's
+  asks)**: Early career now needs at most 1 year to start and a range ending
+  by 3, and never a senior, lead or manager title; "L2/L3" in a networking
+  title is no longer read as a beginner level (Cisco's 8–12 year roles showed
+  as entry), and a beginner word never beats 3+ stated years (facts v3). On
+  every live India opening, 0 experienced roles remain under Early career.
+  Workday asks for India only with Workday's own country filter (a search
+  stops at 2,000 jobs). Logos: the usual icon addresses when a home page
+  refuses readers, a 48–95 px icon as a last resort, and a re-check at once
+  (logo rules v2). The assistant tries backup services (Groq, Gemini,
+  Cerebras; the owner's own free account at each) when a free limit runs out,
+  and sends fewer tokens. **What blocks more fresher jobs**: the big Indian
+  fresher hirers refuse automated readers from cloud servers or forbid it:
+  Infosys and Cognizant (403), TCS (no answer), Capgemini's feed (403),
+  Accenture (`robots.txt` disallows its job search), Microsoft and Qualcomm
+  on Eightfold (robots allow the API, but it answers "try again later" to
+  the build container; untested from the live server), and NVIDIA,
+  Mastercard and Red Hat on Workday (a Cloudflare bot check, never to be
+  bypassed). Their jobs can be added through Import links or by hand.
 - **Freshers first, the Company filter and less lag (2026-12-21, owner's
   ask)**: the feed has an **Early career · N** switch under the search
   (`early=1`: internships, apprenticeships, entry roles and 0–1 years;
