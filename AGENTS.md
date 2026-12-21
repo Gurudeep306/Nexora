@@ -777,6 +777,9 @@ the model farm.
   for seconds). Jobs pages are open to visitors without an
   account, even in private mode (`client/src/pages/jobs/guest.ts`, the same
   list in `src/authz/access.js`, `tests/jobs-guest.test.js`).
+  What a member keeps (saved searches and followed companies with alerts, the
+  skills they know, next steps and reminders) is `src/jobs/member.js`; seen and
+  hidden openings stay on the device (`pages/jobs/device.ts`).
   A statement may not join a jobs table with a core one (trackers, reports,
   hand-added rows live in core): match rows with `src/jobs/keys.js`.
   Progress and what is left: `docs/jobs/README.md` §19. Its

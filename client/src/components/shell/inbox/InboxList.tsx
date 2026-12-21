@@ -26,6 +26,7 @@ const GLYPH: Partial<Record<NotificationGroup['type'], LineIconName>> = {
   invite_solve: 'practice',
   invite_solved: 'practice',
   reminder: 'planner',
+  job_alert: 'jobs',
 }
 
 function ago(t: number, now = Date.now()): string {
@@ -50,6 +51,8 @@ function dayLabel(t: number, now = new Date()): string {
 }
 
 export function sentence(g: NotificationGroup): { who: string; rest: string } {
+  // An alert from Jobs is not from a person: its own words are the line.
+  if (g.type === 'job_alert') return { who: 'Jobs', rest: plainSnippet(g.snippet || 'New openings') }
   const meta = NOTIF_META[g.type] ?? NOTIF_META.like
   return { who: g.actors.length ? actorsText(g.actors, g.actor_count) : 'Someone', rest: meta.verb(g.actor_count > 1) }
 }
@@ -57,7 +60,7 @@ export function sentence(g: NotificationGroup): { who: string; rest: string } {
 function Row({ g, view, active, onTriage, onOpen, dense, selected, onSelect }: { g: NotificationGroup; view: InboxView; active: boolean; onTriage: (a: Triage, until?: number) => void; onOpen: () => void; dense: boolean; selected?: boolean; onSelect?: (on: boolean) => void }) {
   const { who, rest } = sentence(g)
   const glyph = GLYPH[g.type]
-  const quote = g.snippet ? plainSnippet(g.snippet) : ''
+  const quote = g.snippet && g.type !== 'job_alert' ? plainSnippet(g.snippet) : ''
   const actor = g.actors[0]
   const name = actor?.display_name || actor?.username || ''
   const snoozedOrDone = view === 'snoozed' || view === 'cleared'

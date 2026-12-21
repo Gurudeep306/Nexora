@@ -22,8 +22,14 @@
 
   Signed in:
     GET    /api/jobs/me/tracker           → { items }
-    PUT    /api/jobs/me/tracker/:id       { state, note? } → { item }
+    PUT    /api/jobs/me/tracker/:id       { state, note?, next? } → { item }
     DELETE /api/jobs/me/tracker/:id       → { ok }
+    GET    /api/jobs/me                   → { searches, skills } (src/jobs/member.js)
+    POST   /api/jobs/me/searches          { name, query, alert? } → { search }
+    PATCH  /api/jobs/me/searches/:id      { name?, alert?, seen? } → { ok }
+    DELETE /api/jobs/me/searches/:id      → { ok }
+    PUT    /api/jobs/me/skills            { skills: [id] } → { skills }
+    GET    /api/jobs/me/skill-list        → { groups, skills } for the picker
     POST   /api/jobs/openings/:id/report  { reason, note? } → { ok }
 
   Staff with jobs.manage (Admin → Jobs):
@@ -84,6 +90,29 @@ function limiter(max, windowMs, keyOf) {
   };
 }
 
+/**
+ * Up to four more at the same company and up to five like it elsewhere (same
+ * field, closest level, most skills in common), so a big employer never
+ * crowds out the rest.
+ */
+function similarTo(rows, o) {
+  const skills = new Set(parseJson(o.skills, []).map((s) => s.id));
+  const same = [];
+  const like = [];
+  for (const r of rows) {
+    if (r.id === o.id) continue;
+    const shared = r.skills.reduce((n, s) => n + (skills.has(s.id) ? 1 : 0), 0);
+    const score = shared + (r.level === o.level ? 3 : 0) + (r.type === o.type ? 1 : 0);
+    if (r.company_id === o.company_id) same.push([score, r]);
+    else if (r.field === o.field && r.in_india === o.in_india && (r.level === o.level || shared >= 2)) like.push([score, r]);
+  }
+  const top = (list, n) => list.sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).slice(0, n).map((x) => feed.card(x[1]));
+  // One per company among the ones like it.
+  const seen = new Set();
+  const spread = like.sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).filter(([, r]) => !seen.has(r.company_id) && seen.add(r.company_id));
+  return [...top(same, 4), ...top(spread, 5)];
+}
+
 function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCompany(...a) } = {}) {
   const router = express.Router();
   const ready = (req, res, next) => ensureJobsSchema().then(() => next(), next);
@@ -138,11 +167,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const versions = await all('SELECT version, changed_at, fields FROM jobs_opening_versions WHERE opening_id = ? ORDER BY version DESC LIMIT 20', [id]);
       // Similar: same company first, then same field and level in the feed.
       const { rows } = await feed.index();
-      const similar = rows
-        .filter((r) => r.id !== id && (r.company_id === o.company_id || (r.field === o.field && r.level === o.level && r.in_india === o.in_india)))
-        .sort((a, b) => (b.company_id === o.company_id) - (a.company_id === o.company_id) || b.when - a.when)
-        .slice(0, 6)
-        .map(feed.card);
+      const similar = similarTo(rows, o);
       let tracker = null;
       let applied = null;
       if (me) tracker = await get('SELECT state, note, applied_at, updated_at FROM jobs_tracker WHERE username = ? AND opening_id = ?', [me, id]);
@@ -184,7 +209,8 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
           sections: parseJson(o.sections, []),
           sectionOrder: SECTIONS.map(([sid, title]) => ({ id: sid, title })),
           html: o.description_html,
-          skills: parseJson(o.skills, []),
+          // Where Nexora teaches it, when it does (content/jobs/skill-learn.json).
+          skills: parseJson(o.skills, []).map((x) => ({ ...x, learn: require('../jobs/member').learnFor(x.id) })),
           version: o.version,
           appliedCount: applied,
         },
@@ -228,7 +254,8 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (!c) return res.status(404).json({ error: 'Not found' });
       const { rows } = await feed.index();
       const mine = rows.filter((r) => r.company_id === c.id).sort((a, b) => b.when - a.when);
-      const openings = mine.map(feed.card);
+      // The page reads its list from /openings?company=…; the first ones come along so it draws at once.
+      const openings = mine.slice(0, 30).map(feed.card);
       const inIndia = feed.parseFilters({});
       // Hiring timeline (§13.6): openings we first saw, by month, from our own records only.
       const timeline = await all(
@@ -237,13 +264,13 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
         [c.id],
       );
       const closedRecent = await get("SELECT COUNT(*) AS n FROM jobs_openings WHERE company_id = ? AND status = 'closed' AND closed_at >= ?", [c.id, new Date(Date.now() - 30 * 86400e3).toISOString()]);
-      const ages = openings.map((o) => (Date.now() - Date.parse(o.postedAt || o.firstSeen)) / 86400e3).filter(Number.isFinite).sort((a, b) => a - b);
+      const ages = mine.map((r) => (Date.now() - r.when) / 86400e3).filter(Number.isFinite).sort((a, b) => a - b);
       res.json({
         company: { ...c, checkedAt: c.last_ok },
         openings,
         timeline,
         facts: {
-          open: openings.length,
+          open: mine.length,
           india: mine.filter((r) => feed.matches(r, inIndia)).length,
           closedLast30: closedRecent?.n || 0,
           medianAgeDays: ages.length ? Math.round(ages[Math.floor(ages.length / 2)]) : null,
@@ -282,7 +309,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const K = require('../jobs/keys');
       await K.ensureTrackerColumns();
       const saved = await all(
-        `SELECT opening_id, state, note, applied_at, created_at, updated_at, history, opening_key, title_snap, company_snap
+        `SELECT opening_id, state, note, applied_at, created_at, updated_at, history, opening_key, title_snap, company_snap, next_at, next_what
            FROM jobs_tracker WHERE username = ? ORDER BY updated_at DESC`,
         [req.sessionUser.username],
       );
@@ -316,6 +343,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
           createdAt: r.created_at,
           updatedAt: r.updated_at,
           history: parseJson(r.history, []),
+          next: r.next_at || r.next_what ? { at: r.next_at, what: r.next_what } : null,
           title: r.title,
           company: companies.get(r.company_id) || { id: r.company_id || '', name: r.company_id || 'Unknown company' },
           status: r.status,
@@ -341,6 +369,13 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const key = await K.keyOf(id);
       const me = req.sessionUser.username;
       const at = new Date().toISOString();
+      // The next step ("Online test", a day): kept unless sent; null clears it.
+      let next;
+      if (req.body?.next !== undefined) {
+        const n = req.body.next || {};
+        if (n.at && !/^\d{4}-\d\d-\d\d$/.test(String(n.at))) return res.status(400).json({ error: 'Choose a valid day.' });
+        next = { at: n.at ? String(n.at) : null, what: n.what ? String(n.what).trim().slice(0, 120) || null : null };
+      }
       const prev = await get('SELECT state, history, applied_at FROM jobs_tracker WHERE username = ? AND opening_id = ?', [me, id]);
       const history = parseJson(prev?.history, []);
       if (!prev || prev.state !== state) history.push({ state, at });
@@ -351,6 +386,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
            opening_key = COALESCE(excluded.opening_key, jobs_tracker.opening_key), title_snap = excluded.title_snap, company_snap = excluded.company_snap`,
         [me, id, state, note, appliedAt, at, at, JSON.stringify(history.slice(-30)), key, String(o.title || '').slice(0, 200), o.company_id],
       );
+      if (next) await run('UPDATE jobs_tracker SET next_at = ?, next_what = ? WHERE username = ? AND opening_id = ?', [next.at, next.what, me, id]);
       res.json({ item: { id, state, note, appliedAt, updatedAt: at, history } });
     } catch (e) { next(e); }
   });
@@ -363,6 +399,27 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       res.json({ ok: true });
     } catch (e) { next(e); }
   });
+
+  /* ── Saved searches and skills (src/jobs/member.js) ───────────────────── */
+
+  const M = () => require('../jobs/member');
+  const mine = (fn) => async (req, res, next) => {
+    try {
+      const out = await fn(req.sessionUser.username, req);
+      res.set('Cache-Control', 'no-store');
+      res.json(out || { ok: true });
+    } catch (e) {
+      if (e.status) return res.status(e.status).json({ error: e.message });
+      next(e);
+    }
+  };
+  const small = express.json({ limit: '8kb' });
+  router.get('/api/jobs/me', auth, readLimit, mine(async (me) => ({ searches: await M().searches(me), skills: await M().skillsOf(me) })));
+  router.get('/api/jobs/me/skill-list', auth, readLimit, mine(async () => M().skillList()));
+  router.put('/api/jobs/me/skills', auth, writeLimit, small, mine(async (me, req) => ({ skills: await M().setSkills(me, req.body?.skills) })));
+  router.post('/api/jobs/me/searches', auth, writeLimit, small, mine(async (me, req) => ({ search: await M().addSearch(me, req.body) })));
+  router.patch('/api/jobs/me/searches/:id', auth, writeLimit, small, mine((me, req) => M().changeSearch(me, Number(req.params.id) || 0, req.body)));
+  router.delete('/api/jobs/me/searches/:id', auth, writeLimit, mine((me, req) => M().removeSearch(me, Number(req.params.id) || 0)));
 
   router.post('/api/jobs/openings/:id/report', auth, writeLimit, express.json({ limit: '8kb' }), async (req, res, next) => {
     try {

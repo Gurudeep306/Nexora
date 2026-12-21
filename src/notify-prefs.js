@@ -1,14 +1,14 @@
 // What reaches a member, and when (docs/redesign/06 E4, Settings →
 // Notifications). Choices are stored as personal /api/settings keys:
-//   notify_<type>_push   "1" or "0"  (types below; calls and messages default on)
+//   notify_<type>_push   "1" or "0"  (types below; calls, messages and job alerts default on)
 //   quiet_on             "1" turns quiet hours on (off until the member chooses)
 //   quiet_from, quiet_to "22:00", "07:00" (the defaults)
 //   quiet_tz             the device's time zone, e.g. "Asia/Kolkata"
 // During quiet hours nothing is pushed, except a call from a friend.
 const { all, get } = require("./db");
 
-const TYPES = ["message", "mention", "call", "lecture", "gate_daily", "review", "announcement", "friend_request"];
-const PUSH_DEFAULT_ON = new Set(["message", "call"]);
+const TYPES = ["message", "mention", "call", "lecture", "gate_daily", "review", "announcement", "friend_request", "job_alert"];
+const PUSH_DEFAULT_ON = new Set(["message", "call", "job_alert"]);
 const HHMM = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 /** Minutes past midnight of a time in a zone (the server's own zone if the name is bad). */

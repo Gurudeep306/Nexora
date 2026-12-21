@@ -1687,6 +1687,30 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   `scripts/jobs/fill-logos.cjs` should be run from the server or another
   network to keep more of them in the repository.
 
+### The member's side and the premium pass (2026-12-22)
+
+- **Saved searches and following** (`src/jobs/member.js`, tables
+  `jobs_searches` and `jobs_skills` in core): any set of filters under a name,
+  at most 25, stored as a clean ordered address so one search is saved once.
+  Following a company is a saved search for that company. With alerts on, new
+  openings that match reach the Inbox (type `job_alert`, its own row in
+  Settings → Notifications) and the member's devices by push: at most one per
+  search in 12 hours, never the same opening twice.
+- **Skills the member knows**, chosen from the reader's own list, never
+  guessed: "2 of your skills" on rows, "You know 2 of 3" on an opening, and the
+  Best match order (`sort=match&have=…`). "Learn on Nexora" links only to
+  published lessons (`content/jobs/skill-learn.json`, checked by a test).
+- **Tracker**: notes, a next step with its day, the history, and a CSV file.
+  A saved opening closing within two days and a next step whose day has come
+  are each reminded once. After Apply, "Did you apply?" is asked once.
+- **On the device only** (`client/src/pages/jobs/device.ts`): what was opened,
+  what was hidden (with Undo) and the list an opening was opened from, so the
+  next one is one key or tap away (`j`, `k`). Pages already loaded are kept for
+  the tab, so Back returns to the same row.
+- **Words**: pay with only a top figure says "Up to"; a last date is counted in
+  calendar days; more than four places are folded as "Pune, Chennai, Noida +9".
+- Tests: `tests/jobs-member.test.js`.
+
 ### Pass of 2026-12-22: more openings, read more exactly
 
 - **Registry**: 372 → 591 companies (617 feeds). The new ones are employers
@@ -1723,7 +1747,7 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
    build container, so a reader could not be checked against the real page
    (§5.8 forbids guessing its shape). A portal whose terms forbid automated
    reading is skipped and listed here with the reason.
-2. Resumes, eligibility and match (phase 2 in §16), alerts and saved searches.
+2. Resumes and eligibility (phase 2 in §16). Matching by the member's own skills, saved searches and alerts are built (above).
 3. Owner review of the feed and the opening page (J4) before more pages.
 
 ### Blockers and notes

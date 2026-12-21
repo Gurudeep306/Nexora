@@ -35,6 +35,28 @@ opening's own page. The list should show highlights (CTC, experience…) and not
 - **Structured data:** schema.org `JobPosting` (Google's job posting guidance),
   with the official apply link.
 
+## The premium pass (2026-12-22)
+
+- **Saved searches and alerts.** Stack Overflow's job search study found people
+  want alerts easy to find and their criteria easy to change; Simplify saves
+  searches and lets people hide jobs. Hence Save search beside the field, the
+  list of searches beside the results with new counts, and Hide with Undo.
+  - https://medium.com/swlh/case-study-job-search-at-stack-overflow-ba63f417be1d
+  - https://help.simplify.jobs/articles/8339467-searching-and-filtering-jobs-on-simplify
+- **Tracker.** Huntr and Teal both keep stages, notes and reminders per job.
+  - https://huntr.co/blog/huntr-vs-teal
+- **Fast, plain filters.** HiringCafe is praised for granular filters and a
+  clean, quick page; job board guides ask for few fields and clear facts.
+  - https://jobright.ai/blog/hiringcafe-review-2026-features-pros-cons-and-alternatives/
+  - https://niceboard.co/learn/marketing/job-seeker-ux-best-practices-job-board
+- **Components:** all from the kit already here (shadcn/ui on Base UI, MIT):
+  `Dialog`, `Switch`, `Input`, `Select`, `Popover`, `Drawer`, `Segmented`.
+
+What changed from the table below: every Jobs tab is 1120 px wide; from 1240 px
+the feed has a column with your searches, quick picks, your skills and recently
+viewed (one row of chips on phones); rows carry the skills asked for; the
+opening's page steps through the list it came from.
+
 ## What was built
 
 | Part | Choice |

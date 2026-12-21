@@ -1,17 +1,18 @@
 /*
   /jobs — the feed (docs/jobs/README.md §13.2; research:
-  docs/redesign/polish/research/jobs.md). One calm reading column, the way
-  the best job boards for engineers lay it out: a search, a row of filter
-  pills, and the openings as clean rows, each with the highlights a student
-  scans for (pay when stated, experience, type, work mode, last date). The
+  docs/redesign/polish/research/jobs.md). A search, one row of filter pills and
+  the openings as clean rows, each with the facts a student scans for. Beside
+  it on wide screens: your saved searches, quick picks, your skills and what
+  you opened lately (SideRail); phones get those as one row of chips. The
   description and Apply live on each opening's own page. Everything is in the
-  address (?type=internship&city=pune), so any view can be shared. Keys: j/k
-  move, o or Enter opens, s saves, / finds (single keys follow Settings →
-  Keyboard). Phones: filters in a bottom sheet whose button shows the count.
+  address (?type=internship&city=pune), so any view can be shared or saved.
+  Keys: j/k move, o or Enter opens, s saves, x hides, / finds (single keys
+  follow Settings → Keyboard). The pages already loaded are kept for the tab,
+  so Back returns to the same row.
 */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { SlidersHorizontal, X } from '@/components/icon/lucide'
+import { Bell, BellRing, SlidersHorizontal, X } from '@/components/icon/lucide'
 import { PageHeader, type PageTab } from '@/components/page/PageHeader'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { Illustrated } from '@/components/page/Illustrated'
@@ -19,6 +20,7 @@ import { SearchInput } from '@/components/ui'
 import { Skeleton } from '@/components/sc/skeleton'
 import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from '@/components/sc/drawer'
 import { Segmented } from '@/components/sc/segmented'
+import { toast } from '@/components/shell/feedback/toast'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/sc/select'
 import { useViewport } from '@/components/shell/useViewport'
 import { getShell } from '@/components/shell/shellStore'
@@ -29,13 +31,21 @@ import { FilterRail, hoverIntent } from './FilterRail'
 import { JobRow } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
-import { agoWords, clearFilters, fmtCount, fromParams, jobHref, tokens, toParams, type FeedResponse, type JobCard, type JobFilters, type Sort, type Where } from './jobsData'
+import { PAGE, useFeed } from './useFeed'
+import { useJobsMe } from './useJobsMe'
+import { hide, rememberCard, setTrail, unhide, useDevice } from './device'
+import { QuickRow, SideRail, sameSearch } from './SideRail'
+import { AppliedPrompt } from './AppliedPrompt'
+import { EMPTY, agoWords, clearFilters, fmtCount, fromParams, jobHref, known, searchName, tokens, toParams, type JobCard, type JobFilters, type Sort, type Where } from './jobsData'
 import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
-const PAGE = 30
+const SaveSearchDialog = lazy(() => import('./JobsDialogs').then((m) => ({ default: m.SaveSearchDialog })))
+const SkillsDialog = lazy(() => import('./JobsDialogs').then((m) => ({ default: m.SkillsDialog })))
+
 
 export const PSU_PARAMS = 'kind=psu,govt'
+const PSU_QUERY = toParams(fromParams(new URLSearchParams(PSU_PARAMS))).toString()
 export const JOBS_TABS = (here: 'feed' | 'psu' | 'companies' | 'tracker'): PageTab[] => [
   { label: 'Openings', to: '/jobs', current: here === 'feed' },
   { label: 'PSU and government', to: `/jobs?${PSU_PARAMS}`, current: here === 'psu' },
@@ -92,20 +102,11 @@ function stepGroups<T extends JobCard>(items: T[]): { label: string; items: { jo
 const SORTS: { value: Sort | ''; label: string }[] = [
   { value: '', label: 'Early career first' },
   { value: 'new', label: 'Newest' },
-  { value: 'relevance', label: 'Best match' },
+  { value: 'relevance', label: 'Closest to your search' },
+  { value: 'match', label: 'Best match for your skills' },
   { value: 'closing', label: 'Last date' },
   { value: 'pay', label: 'Highest pay' },
   { value: 'exp', label: 'Least experience' },
-]
-/** The searches students make most, one tap each. */
-const PICKS: { label: string; set: Partial<JobFilters> }[] = [
-  { label: 'Internships', set: { type: ['internship'] } },
-  { label: 'Apprenticeships', set: { type: ['apprentice'] } },
-  { label: 'Freshers', set: { exp: '0-1' } },
-  { label: 'Remote', set: { workplace: ['remote'] } },
-  { label: 'Pay stated', set: { payStated: true } },
-  { label: 'Closing this week', set: { closing: 7 } },
-  { label: 'Posted today', set: { posted: 1 } },
 ]
 const WHERE: { value: Where; label: string }[] = [
   { value: 'india', label: 'In India' },
@@ -119,41 +120,24 @@ const WHERE: { value: Where; label: string }[] = [
 if (typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') === '/jobs') {
   const f0 = fromParams(new URLSearchParams(window.location.search))
   const k0 = toParams(f0).toString()
-  prefetchApi(`jobs:feed:${k0}`, () => jobsApi.feed(f0, 0, PAGE))
+  if (f0.sort !== 'match') prefetchApi(`jobs:feed:${k0}`, () => jobsApi.feed(f0, 0, PAGE))
   prefetchApi('jobs:stats', () => jobsApi.stats())
-}
-
-/** The feed's data: the first page with counts, then more pages as you scroll. */
-function useFeed(f: JobFilters) {
-  const key = toParams(f).toString()
-  const first = useApi(() => jobsApi.feed(f, 0, PAGE), [key], { cacheKey: `jobs:feed:${key}` })
-  const [more, setMore] = useState<{ key: string; items: JobCard[] }>({ key, items: [] })
-  const [loadingMore, setLoadingMore] = useState(false)
-  const items = useMemo(() => [...(first.data?.items ?? []), ...(more.key === key ? more.items : [])], [first.data, more, key])
-  const total = first.data?.total ?? 0
-  const loadMore = useCallback(async () => {
-    if (loadingMore || items.length >= total) return
-    setLoadingMore(true)
-    try {
-      const r: FeedResponse = await jobsApi.feed(f, items.length, PAGE, false)
-      setMore((m) => ({ key, items: [...(m.key === key ? m.items : []), ...r.items] }))
-    } finally {
-      setLoadingMore(false)
-    }
-  }, [f, items.length, key, loadingMore, total])
-  return { ...first, items, total, facets: first.data?.facets, loadMore, loadingMore }
 }
 
 export default function JobsFeedPage() {
   const [params, setParams] = useSearchParams()
   const f = useMemo(() => fromParams(params), [params])
-  const feed = useFeed(f)
+  const me = useJobsMe()
+  const have = useMemo(() => me.skills.map((s) => s.id), [me.skills])
+  const feed = useFeed(f, have)
   const stats = useApi(() => jobsApi.stats(), [], { cacheKey: 'jobs:stats' })
   const vp = useViewport()
   const phone = vp === 'phone'
   const navigate = useNavigate()
   const tracker = useTracker()
+  const device = useDevice()
   const [sheet, setSheet] = useState(false)
+  const [dialog, setDialog] = useState<'save' | 'skills' | null>(null)
   const [query, setQuery] = useState(f.q)
   const searchRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -163,7 +147,7 @@ export default function JobsFeedPage() {
       // A pointer resting on a filter option: load its answer now, apply nothing.
       if (hoverIntent.active) {
         const key = toParams(next).toString()
-        prefetchApi(`jobs:feed:${key}`, () => jobsApi.feed(next, 0, PAGE))
+        if (next.sort !== 'match') prefetchApi(`jobs:feed:${key}`, () => jobsApi.feed(next, 0, PAGE))
         return
       }
       setParams(toParams(next, params), { replace: true })
@@ -182,13 +166,31 @@ export default function JobsFeedPage() {
   const save = useCallback(
     (job: JobCard) => {
       if (!tracker.signedIn) {
-        navigate(`/login?next=${encodeURIComponent(jobHref(job.id, job.title))}`)
+        navigate(`/auth?next=${encodeURIComponent(jobHref(job.id, job.title))}`)
         return
       }
       void tracker.set(job.id, tracker.states[job.id] ? null : 'saved').catch(() => {})
     },
     [navigate, tracker],
   )
+
+  // Hidden openings leave the list on this device; Undo brings one back.
+  const hidden = useMemo(() => new Set(device.hidden), [device.hidden])
+  const seen = useMemo(() => new Set(device.seen.map((x) => x.id)), [device.seen])
+  const shown = useMemo(() => feed.items.filter((j) => !hidden.has(j.id)), [feed.items, hidden])
+  const hiddenHere = useMemo(() => feed.items.filter((j) => hidden.has(j.id)).map((j) => j.id), [feed.items, hidden])
+  const onHide = useCallback((job: JobCard) => {
+    hide(job.id)
+    toast.undo(`Hid “${job.title}”`, { undo: () => unhide([job.id]) })
+  }, [])
+  const ask = (what: 'save' | 'skills') => (me.signedIn ? setDialog(what) : navigate(`/auth?next=${encodeURIComponent(`/jobs?${params}`)}`))
+
+  // An opening's page can step to the next one in this list.
+  useEffect(() => {
+    if (!shown.length) return
+    shown.forEach(rememberCard)
+    setTrail({ to: `/jobs${params.size ? `?${params}` : ''}`, total: feed.total - hiddenHere.length, items: shown })
+  }, [shown, params, feed.total, hiddenHere.length])
 
   // Keys move focus between rows (single keys follow Settings → Keyboard, never while typing).
   useEffect(() => {
@@ -220,7 +222,11 @@ export default function JobsFeedPage() {
         here.querySelector<HTMLAnchorElement>('.jb-item-link')?.click()
       } else if (here && e.key === 's') {
         e.preventDefault()
-        here.querySelector<HTMLButtonElement>('.jb-item-save')?.click()
+        here.querySelector<HTMLButtonElement>('.jb-item-save:not(.jb-item-hide)')?.click()
+      } else if (here && e.key === 'x') {
+        e.preventDefault()
+        focusRow(rows[i + 1] ?? rows[i - 1])
+        here.querySelector<HTMLButtonElement>('.jb-item-hide')?.click()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -239,13 +245,26 @@ export default function JobsFeedPage() {
   }, [loadMore, feed.items.length])
 
   const psu = f.kind.length > 0 && f.kind.every((k) => k === 'psu' || k === 'govt')
-  const applied = tokens(f, feed.facets)
+  // On the PSU and government tab the kind is the tab itself, not a filter to remove.
+  const tabKinds = psu && toParams({ ...EMPTY, kind: f.kind }).toString() === PSU_QUERY
+  const applied = tokens(f, feed.facets).filter((t) => !tabKinds || !t.key.startsWith('kind:'))
   const fact = stats.data ? `${fmtCount(stats.data.india)} openings in India from ${fmtCount(stats.data.companies)} companies · checked ${agoWords(stats.data.lastRun)}` : undefined
-  const clearAll = () => apply(clearFilters(f))
+  const cleared = tabKinds ? { ...clearFilters(f), kind: f.kind } : clearFilters(f)
+  const clearAll = () => apply(cleared)
+  const kept = me.searches.find((s) => sameSearch(s.query, f))
+  const canSave = applied.length > 0 || tabKinds || !!f.q.trim() || f.early || f.where !== 'india'
+  const saveButton = (
+    <button type="button" className="jb-keep" data-on={kept ? true : undefined} onClick={() => ask('save')} title={kept ? `Saved as “${kept.name}”` : 'Save these filters and hear about new openings'}>
+      {kept ? <BellRing aria-hidden="true" /> : <Bell aria-hidden="true" />}
+      <span>{kept ? 'Saved search' : 'Save search'}</span>
+    </button>
+  )
+  // Best match needs skills: choosing it first asks for them.
+  const setSort = (v: string) => (v === 'match' && !me.skills.length ? ask('skills') : apply({ ...f, sort: v as Sort | '' }))
   const sortSelect = (
     <div className="jb-sort">
       <span aria-hidden="true">Sort</span>
-      <Select value={f.sort} onValueChange={(v) => apply({ ...f, sort: (v as Sort | '') ?? '' })}>
+      <Select value={f.sort} onValueChange={(v) => setSort(String(v ?? ''))}>
         <SelectTrigger className="jb-select is-bare" aria-label="Sort openings">
           <SelectValue>{SORTS.find((s) => s.value === f.sort)?.label ?? 'Early career first'}</SelectValue>
         </SelectTrigger>
@@ -260,7 +279,7 @@ export default function JobsFeedPage() {
     </div>
   )
   const whereSelect = (
-        <Select value={f.where} onValueChange={(v) => apply({ ...f, where: (v as Where) ?? 'india', city: [], country: [] })}>
+    <Select value={f.where} onValueChange={(v) => apply({ ...f, where: (v as Where) ?? 'india', city: [], country: [] })}>
       <SelectTrigger className="jb-select" aria-label="Where">
         <SelectValue>{WHERE.find((w) => w.value === f.where)?.label}</SelectValue>
       </SelectTrigger>
@@ -274,116 +293,155 @@ export default function JobsFeedPage() {
     </Select>
   )
 
+  const list = shown.length ? (f.sort || f.q ? dayGroups(shown, f.sort === 'new') : stepGroups(shown)) : []
+
   return (
     <div className="jbx jb-feed">
       <StaffAssistant />
       <PageHeader title="Jobs" fact={fact} tabs={JOBS_TABS(psu ? 'psu' : 'feed')} />
 
-      <div className="jb-find">
-        <SearchInput
-          ref={searchRef}
-          containerClassName="jb-search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onClear={() => setQuery('')}
-          placeholder="Search roles, companies or skills"
-          aria-label="Search openings"
-          shortcut="/"
-        />
-        {!phone && whereSelect}
-      </div>
-
-      <div className="jb-mode">
-        <Segmented
-          size="sm"
-          label="Who the openings are for"
-          value={f.early ? 'early' : 'all'}
-          onValueChange={(v) => apply({ ...f, early: v === 'early' })}
-          options={[
-            { value: 'early', label: `Early career${feed.facets?.early != null ? ` · ${fmtCount(feed.facets.early)}` : ''}` },
-            { value: 'all', label: 'All levels' },
-          ]}
-        />
-        <span className="jb-mode-note">{f.early ? 'Internships, apprenticeships, fresher roles and 0–1 years' : 'Early career roles come first'}</span>
-      </div>
-
-      {applied.length === 0 && !f.q && (
-        <nav className="jb-picks" aria-label="Quick picks">
-          <span>Quick picks</span>
-          {PICKS.map((p) => (
-            <button key={p.label} type="button" onClick={() => apply({ ...f, ...p.set })}>
-              {p.label}
-            </button>
-          ))}
-        </nav>
-      )}
-
-      {phone ? (
-        <div className="jb-phone-tools">
-          <button type="button" className="jp-pill" data-on={applied.length > 0 || undefined} onClick={() => setSheet(true)}>
-            <SlidersHorizontal aria-hidden="true" />
-            <span>Filters{applied.length ? ` · ${applied.length}` : ''}</span>
-          </button>
-          {whereSelect}
-          {sortSelect}
-          {applied.map((t) => (
-            <button key={t.key} type="button" className="jb-token" onClick={() => apply(t.clear(f))} aria-label={`Remove filter ${t.label}`}>
-              {t.label}
-              <X aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-      ) : (
-        <FilterBar f={f} facets={feed.facets} onChange={apply} onClearAll={clearAll} active={applied.length} />
-      )}
-
-      <div className="jb-list" ref={listRef} data-updating={(feed.loading && !!feed.data) || undefined} aria-busy={feed.loading || undefined}>
-        <div className="jb-list-head">
-          <span className="jb-list-count" aria-live="polite">
-            {feed.loading && !feed.data ? 'Finding openings…' : feed.loading ? 'Updating…' : `${fmtCount(feed.total)} ${feed.total === 1 ? 'opening' : 'openings'}`}
-          </span>
-          {!phone && sortSelect}
-        </div>
-
-        {feed.error && !feed.data ? (
-          <ErrorRow message="Couldn't load openings." onRetry={feed.refetch} />
-        ) : feed.loading && !feed.data ? (
-          <div className="jb-items" aria-hidden="true">
-            {Array.from({ length: 7 }, (_, i) => (
-              <div key={i} className="jb-item is-skeleton">
-                <Skeleton data-shape="box" className="jb-logo" />
-                <div className="jb-item-main">
-                  <Skeleton data-shape="line" className="h-4" style={{ inlineSize: `${62 - (i % 3) * 10}%` }} />
-                  <Skeleton data-shape="line" className="h-3" style={{ inlineSize: '34%' }} />
-                  <Skeleton data-shape="line" className="h-3" style={{ inlineSize: `${48 - (i % 2) * 8}%` }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : feed.items.length === 0 ? (
-          <Illustrated
-            scene="saved"
-            title="No openings match all of these"
-            text={applied.length ? 'Remove a filter, or look Everywhere instead of only in India.' : f.q ? 'Try a shorter search, or a skill such as React.' : 'Openings are checked about once an hour.'}
+      <div className="jb-top">
+        <div className="jb-find">
+          <SearchInput
+            ref={searchRef}
+            containerClassName="jb-search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onClear={() => setQuery('')}
+            placeholder="Search roles, companies or skills"
+            aria-label="Search openings"
+            shortcut={phone ? undefined : '/'}
           />
-        ) : (
-          // A search with no order chosen is sorted by best match on the server: one list, no level steps.
-          (f.sort || f.q ? dayGroups(feed.items, f.sort === 'new') : stepGroups(feed.items)).map((g) => (
-            <section key={`${g.label}-${g.items[0]?.i ?? 0}`} className="jb-day" aria-label={g.label || undefined}>
-              {g.label && <h2 className="jb-day-head">{g.label}</h2>}
-              <div className="jb-items" role="list" aria-label={g.label ? (f.sort === 'new' ? `Openings posted ${g.label.toLowerCase()}` : g.label) : 'Openings'}>
-                {g.items.map(({ job, i }) => (
-                  <div role="listitem" key={job.id}>
-                    <JobRow job={job} index={i} saved={!!tracker.states[job.id]} onSave={save} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))
-        )}
-        <div ref={endRef} className="jb-end">
-          {feed.loadingMore ? 'Loading more…' : feed.items.length && feed.items.length >= feed.total && feed.total > 8 ? `That's all ${fmtCount(feed.total)}.` : ''}
+          {!phone && whereSelect}
+          {!phone && saveButton}
         </div>
+
+        <div className="jb-bar">
+          <Segmented
+            size="sm"
+            label="Who the openings are for"
+            value={f.early ? 'early' : 'all'}
+            onValueChange={(v) => apply({ ...f, early: v === 'early' })}
+            options={[
+              { value: 'all', label: 'All levels' },
+              { value: 'early', label: `Early career${!phone && feed.facets?.early != null ? ` · ${fmtCount(feed.facets.early)}` : ''}` },
+            ]}
+          />
+          {phone ? (
+            <>
+              {whereSelect}
+              <button type="button" className="jp-pill is-icon" data-on={applied.length > 0 || undefined} onClick={() => setSheet(true)} aria-label={applied.length ? `Filters, ${applied.length} applied` : 'Filters'}>
+                <SlidersHorizontal aria-hidden="true" />
+                {applied.length > 0 && <span aria-hidden="true">{applied.length}</span>}
+              </button>
+            </>
+          ) : (
+            <FilterBar f={f} facets={feed.facets} onChange={apply} hideKind={tabKinds} />
+          )}
+        </div>
+        <QuickRow f={f} facets={feed.facets} onChange={apply} onSave={phone && canSave && !kept ? () => ask('save') : undefined} />
+      </div>
+
+      <div className="jb-cols">
+        <div className="jb-list" ref={listRef} data-updating={(feed.loading && !!feed.data) || undefined} aria-busy={feed.loading || undefined}>
+          <div className="jb-list-head">
+            <span className="jb-list-count" aria-live="polite">
+              {feed.loading && !feed.data ? 'Finding openings…' : feed.error && !feed.data ? '' : `${fmtCount(feed.total)} ${feed.total === 1 ? 'opening' : 'openings'}`}
+            </span>
+            {applied.length > 0 && (
+              <div className="jb-tokens">
+                {applied.map((t) => (
+                  <button key={t.key} type="button" className="jb-token" onClick={() => apply(t.clear(f))} aria-label={`Remove filter ${t.label}`}>
+                    {t.label}
+                    <X aria-hidden="true" />
+                  </button>
+                ))}
+                {applied.length > 1 && (
+                  <button type="button" className="jb-clear" onClick={clearAll}>
+                    Clear all
+                  </button>
+                )}
+              </div>
+            )}
+            {sortSelect}
+          </div>
+
+          {feed.error && !feed.data ? (
+            <ErrorRow message="Couldn't load openings." onRetry={feed.refetch} />
+          ) : feed.loading && !feed.data ? (
+            <div className="jb-items" aria-hidden="true">
+              {Array.from({ length: 7 }, (_, i) => (
+                <div key={i} className="jb-item is-skeleton">
+                  <Skeleton data-shape="box" className="jb-logo" />
+                  <div className="jb-item-main">
+                    <Skeleton data-shape="line" className="h-4" style={{ inlineSize: `${62 - (i % 3) * 10}%` }} />
+                    <Skeleton data-shape="line" className="h-3" style={{ inlineSize: '34%' }} />
+                    <Skeleton data-shape="line" className="h-3" style={{ inlineSize: `${48 - (i % 2) * 8}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : feed.total === 0 ? (
+            <Illustrated
+              scene="saved"
+              title={tabKinds && !applied.length && !f.q && !f.early ? 'No PSU or government openings right now' : 'No openings match all of these'}
+              text={tabKinds && !applied.length && !f.q && !f.early ? 'Staff publish each official notice here after checking it. Ask to be told when the next one appears.' : applied.length ? 'Remove a filter, or look Everywhere instead of only in India.' : f.q ? 'Try a shorter search, or a skill such as React.' : 'Openings are checked about once an hour.'}
+            >
+              <div className="jb-none">
+                {(applied.length > 0 || f.early) && (
+                  <button type="button" className="jr-btn" onClick={() => apply({ ...cleared, early: false })}>
+                    Clear the filters
+                  </button>
+                )}
+                {f.where !== 'world' && (
+                  <button type="button" className="jr-btn" onClick={() => apply({ ...f, where: 'world' })}>
+                    Look everywhere
+                  </button>
+                )}
+                {canSave && !kept && (
+                  <button type="button" className="jr-btn" onClick={() => ask('save')}>
+                    <Bell aria-hidden="true" /> Tell me when one appears
+                  </button>
+                )}
+              </div>
+            </Illustrated>
+          ) : (
+            // A search with no order chosen is sorted by best match on the server: one list, no level steps.
+            list.map((g) => (
+              <section key={`${g.label}-${g.items[0]?.i ?? 0}`} className="jb-day" aria-label={g.label || undefined}>
+                {g.label && <h2 className="jb-day-head">{g.label}</h2>}
+                <div className="jb-items" role="list" aria-label={g.label ? (f.sort === 'new' ? `Openings posted ${g.label.toLowerCase()}` : g.label) : 'Openings'}>
+                  {g.items.map(({ job, i }) => (
+                    <div role="listitem" className="jb-li" key={job.id}>
+                      <JobRow job={job} index={i} track={tracker.states[job.id]} seen={seen.has(job.id)} match={known(job.skills, me.mine)} onSave={save} onHide={onHide} />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))
+          )}
+          <div ref={endRef} className="jb-end">
+            {feed.moreState === 'loading' ? (
+              'Loading more…'
+            ) : feed.moreState === 'error' && feed.more ? (
+              <button type="button" className="jb-clear" onClick={() => void feed.loadMore()}>
+                Load more openings
+              </button>
+            ) : (
+              feed.items.length > 8 && !feed.more && `That's all ${fmtCount(feed.total)}.`
+            )}
+            {hiddenHere.length > 0 && (
+              <span>
+                {' '}
+                {fmtCount(hiddenHere.length)} hidden by you.{' '}
+                <button type="button" className="jb-clear" onClick={() => unhide(hiddenHere)}>
+                  Show {hiddenHere.length === 1 ? 'it' : 'them'}
+                </button>
+              </span>
+            )}
+          </div>
+        </div>
+        <SideRail f={f} facets={feed.facets} onChange={(n) => (n.sort === 'match' && f.sort !== 'match' ? setSort('match') : apply(n))} onSave={() => ask('save')} onSkills={() => ask('skills')} />
       </div>
 
       {phone && (
@@ -408,6 +466,11 @@ export default function JobsFeedPage() {
           </DrawerContent>
         </Drawer>
       )}
+      <Suspense fallback={null}>
+        {dialog === 'save' && <SaveSearchDialog open onOpenChange={(v) => !v && setDialog(null)} suggested={searchName(f, feed.facets)} query={toParams({ ...f, sort: '' }).toString() || 'where=india'} had={kept} />}
+        {dialog === 'skills' && <SkillsDialog open onOpenChange={(v) => !v && setDialog(null)} />}
+      </Suspense>
+      <AppliedPrompt />
     </div>
   )
 }

@@ -21,6 +21,7 @@ const TYPES: { id: string; label: string; on: boolean }[] = [
   { id: 'lecture', label: 'Live lectures you follow', on: false },
   { id: 'gate_daily', label: 'GATE daily question', on: false },
   { id: 'review', label: 'Review due', on: false },
+  { id: 'job_alert', label: 'Job alerts and last dates', on: true },
   { id: 'announcement', label: 'Announcements', on: false },
   { id: 'friend_request', label: 'Friend requests', on: false },
 ]

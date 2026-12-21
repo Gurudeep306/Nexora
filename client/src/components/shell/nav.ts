@@ -203,6 +203,12 @@ export const AREA_PAGES: Partial<Record<AreaId, readonly SubPage[]>> = {
     { id: 'rooms', label: 'Rooms', to: '/social?tab=rooms', paths: ['/social'], query: ['tab', 'rooms'] },
     { id: 'leaderboard', label: 'Leaderboard', to: '/social?tab=leaderboard', paths: ['/social'], query: ['tab', 'leaderboard'] },
   ],
+  // The tabs of the Jobs pages, one tap away from anywhere.
+  career: [
+    { id: 'psu', label: 'PSU and government', to: '/jobs?kind=psu,govt', paths: ['/jobs'], query: ['kind', 'psu,govt'], exact: true },
+    { id: 'companies', label: 'Companies', to: '/jobs/companies', paths: ['/jobs/companies'] },
+    { id: 'tracker', label: 'My tracker', to: '/jobs/tracker', paths: ['/jobs/tracker'] },
+  ],
   progress: [
     { id: 'achievements', label: 'Achievements', to: '/achievements', paths: ['/achievements', '/milestones'] },
     { id: 'ranks', label: 'Ranks', to: '/courses?view=ranks', paths: ['/courses'], query: ['view', 'ranks'], exact: true },
