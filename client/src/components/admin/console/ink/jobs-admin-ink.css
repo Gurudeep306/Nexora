@@ -199,3 +199,81 @@
 :root[data-ui='ink'] .jbt-post-opts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
 @media (max-width: 480px) { :root[data-ui='ink'] .jbt-runs > li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 :root[data-ui='ink'] .jbt-post-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+/* The Telegram assistant (JobsTgAssistant.tsx): the page's core, calm and solid. */
+:root[data-ui='ink'] .jbt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
+:root[data-ui='ink'] .jbt-top h2 { margin: 0; color: var(--text); font: var(--w-title) var(--t-h3, 1.125rem) / 1.3 var(--font-ui); }
+:root[data-ui='ink'] .jbt-top-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbt-manual { display: grid; gap: var(--s6); }
+:root[data-ui='ink'] .jta { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; min-block-size: min(640px, 72vh); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); overflow: hidden; }
+:root[data-ui='ink'] .jta[data-compact] { min-block-size: 100%; block-size: 100%; border-radius: 0; box-shadow: none; background-color: transparent; }
+:root[data-ui='ink'] .jta-skel { min-block-size: 420px; }
+:root[data-ui='ink'] .jta-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); padding: var(--s4) var(--card-pad); box-shadow: inset 0 calc(-1 * var(--hair-w)) 0 var(--hair); }
+:root[data-ui='ink'] .jta-title { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .jta-title h2 { margin: 0; color: var(--text); font: var(--w-title) var(--t-ui) / 1.3 var(--font-ui); }
+:root[data-ui='ink'] .jta-title p { margin: 2px 0 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jta-mark { display: inline-grid; place-items: center; inline-size: 36px; block-size: 36px; flex: none; border-radius: var(--r-sm, 8px); background-color: var(--surface-2); color: var(--text-2); }
+:root[data-ui='ink'] .jta-mark svg { inline-size: 18px; block-size: 18px; }
+:root[data-ui='ink'] .jta-head-acts { display: flex; gap: var(--s1); }
+:root[data-ui='ink'] .jta-log { min-block-size: 0; }
+:root[data-ui='ink'] .jta-msgs { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4) var(--card-pad); }
+:root[data-ui='ink'] .jta-msg { display: flex; }
+:root[data-ui='ink'] .jta-msg p { margin: 0; max-inline-size: min(560px, 85%); padding: 10px 14px; border-radius: var(--r-md); font: var(--w-ui) var(--t-ui) / 1.5 var(--font-ui); white-space: pre-wrap; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .jta-msg[data-role='user'] { justify-content: flex-end; }
+:root[data-ui='ink'] .jta-msg[data-role='user'] p { border-end-end-radius: var(--r-xs); background-color: var(--surface-3, var(--surface-2)); color: var(--text); }
+:root[data-ui='ink'] .jta-msg[data-role='assistant'] p { padding-inline: 0; color: var(--text); }
+:root[data-ui='ink'] .jta-tool { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); font: var(--w-ui) var(--t-cap) / 1.4 var(--font-ui); }
+:root[data-ui='ink'] .jta-tool svg { inline-size: 12px; block-size: 12px; }
+:root[data-ui='ink'] .jta-card { display: grid; gap: var(--s2); max-inline-size: 560px; padding: var(--s3) var(--s4); border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jta-card[data-state='waiting'] { box-shadow: inset 3px 0 0 var(--area-solid, var(--link)); }
+:root[data-ui='ink'] .jta-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2); color: var(--text); font: var(--w-ui) var(--t-sm) / 1.4 var(--font-ui); }
+:root[data-ui='ink'] .jta-card-state { color: var(--text-3); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); }
+:root[data-ui='ink'] .jta-card[data-state='done'] .jta-card-state { color: var(--ok); }
+:root[data-ui='ink'] .jta-card[data-state='failed'] .jta-card-state { color: var(--err); }
+:root[data-ui='ink'] .jta-card-text { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1.5 var(--font-ui); white-space: pre-wrap; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .jta-card-items { display: grid; gap: 2px; margin: 0; padding-inline-start: 1.1em; color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1.45 var(--font-ui); }
+:root[data-ui='ink'] .jta-card-acts { display: flex; gap: var(--s2); }
+:root[data-ui='ink'] .jta-empty { display: grid; gap: var(--s3); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jta-empty p { margin: 0; }
+:root[data-ui='ink'] .jta-sugs { display: flex; flex-wrap: wrap; gap: var(--s2); }
+:root[data-ui='ink'] .jta-sug { padding: 8px 12px; border: 0; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text); cursor: pointer; font: var(--w-ui) var(--t-sm) / 1.3 var(--font-ui); text-align: start; }
+:root[data-ui='ink'] .jta-sug:hover { background-color: var(--surface-3, var(--surface-2)); }
+:root[data-ui='ink'] .jta-sug:disabled { opacity: .6; cursor: default; }
+:root[data-ui='ink'] .jta-thinking { display: inline-flex; align-items: center; gap: 4px; color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .jta-thinking span { inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: currentColor; animation: jta-dot 1.2s ease-in-out infinite; }
+:root[data-ui='ink'] .jta-thinking span:nth-child(2) { animation-delay: .15s; }
+:root[data-ui='ink'] .jta-thinking span:nth-child(3) { animation-delay: .3s; margin-inline-end: 4px; }
+@keyframes jta-dot { 50% { opacity: .25; } }
+:root[data-ui='ink'] .jta-error { margin: 0 var(--card-pad); }
+:root[data-ui='ink'] .jta-input { margin: var(--s2) var(--card-pad) var(--card-pad); }
+:root[data-ui='ink'] .jta-input-acts { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+:root[data-ui='ink'] .jta-limits { display: grid; gap: var(--s1); margin: 0; padding: var(--s3); border-radius: var(--r-sm, 8px); background-color: var(--surface-2); font: var(--w-ui) var(--t-sm) / 1.4 var(--font-ui); }
+:root[data-ui='ink'] .jta-limits > div { display: flex; justify-content: space-between; gap: var(--s2); }
+:root[data-ui='ink'] .jta-limits dt { color: var(--text-3); }
+:root[data-ui='ink'] .jta-limits dd { margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .jta-sheet-body { display: grid; align-content: start; gap: var(--s5); }
+:root[data-ui='ink'] .jta-ext { inline-size: 12px; block-size: 12px; }
+:root[data-ui='ink'] .jta-sheet-chat { padding: 0; }
+:root[data-ui='ink'] .jta-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+/* The launcher on the Jobs pages (staff only). */
+:root[data-ui='ink'] .jta-fab { position: fixed; inset-inline-end: var(--s5); inset-block-end: calc(var(--s5) + env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: var(--r-full); background-color: var(--surface-1); color: var(--text); box-shadow: var(--ui-elev-2, var(--shadow-2)); cursor: pointer; font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .jta-fab:hover { background-color: var(--surface-2); }
+:root[data-ui='ink'] .jta-fab svg { inline-size: 16px; block-size: 16px; }
+@media (max-width: 1023px) { :root[data-ui='ink'] .jta-fab { inset-block-end: calc(84px + env(safe-area-inset-bottom)); } :root[data-ui='ink'] .jta-fab span { display: none; } :root[data-ui='ink'] .jta-fab { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jta-thinking span { animation: none; } }
+:root[data-ui='ink'] .jta-sugs-foot { padding: var(--s2) var(--card-pad) 0; }
+/* Import links (JobsImportInk.tsx) */
+:root[data-ui='ink'] .jbi-drop { display: grid; justify-items: center; gap: var(--s2); padding: var(--s6) var(--s4); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); color: var(--text-2); text-align: center; transition: background-color 120ms ease; }
+:root[data-ui='ink'] .jbi-drop[data-drag] { background-color: color-mix(in oklab, var(--link) 10%, var(--surface-1)); }
+:root[data-ui='ink'] .jbi-drop > svg { inline-size: 28px; block-size: 28px; color: var(--text-3); }
+:root[data-ui='ink'] .jbi-drop p { margin: 0; font: var(--w-ui) var(--t-ui) / 1.4 var(--font-ui); }
+:root[data-ui='ink'] .jbi-pick { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; font: inherit; text-decoration: underline; }
+:root[data-ui='ink'] .jbi-links { max-block-size: 320px; overflow-y: auto; }
+:root[data-ui='ink'] .jbi-links > li { justify-content: space-between; }
+:root[data-ui='ink'] .jbi-url { min-inline-size: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1.4 var(--font-ui); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jbi-drop { transition: none; } }
+:root[data-ui='ink'] .jta-eval { display: grid; gap: var(--s2); padding: var(--s3); border-radius: var(--r-sm, 8px); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jta-eval-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); color: var(--text); font: var(--w-ui) var(--t-sm) / 1.4 var(--font-ui); }
+:root[data-ui='ink'] .jta-eval-head > div { display: grid; gap: 2px; }
+:root[data-ui='ink'] .jta-eval-score { margin: 0; color: var(--warn); font: var(--w-title) var(--t-sm) / 1.4 var(--font-ui); }
+:root[data-ui='ink'] .jta-eval-score[data-ok] { color: var(--ok); }
+:root[data-ui='ink'] .jta-eval-miss { display: grid; gap: 4px; margin: 0; padding-inline-start: 1.1em; color: var(--text-2); font: var(--w-ui) var(--t-cap) / 1.45 var(--font-ui); }

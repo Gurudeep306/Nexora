@@ -18,6 +18,7 @@ import { Illustrated } from '@/components/page/Illustrated'
 import { SearchInput } from '@/components/ui'
 import { Skeleton } from '@/components/sc/skeleton'
 import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from '@/components/sc/drawer'
+import { Segmented } from '@/components/sc/segmented'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/sc/select'
 import { useViewport } from '@/components/shell/useViewport'
 import { getShell } from '@/components/shell/shellStore'
@@ -29,6 +30,7 @@ import { JobRow } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
 import { agoWords, clearFilters, fmtCount, fromParams, jobHref, tokens, toParams, type FeedResponse, type JobCard, type JobFilters, type Sort, type Where } from './jobsData'
+import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
 const PAGE = 30
@@ -98,6 +100,7 @@ const SORTS: { value: Sort | ''; label: string }[] = [
 /** The searches students make most, one tap each. */
 const PICKS: { label: string; set: Partial<JobFilters> }[] = [
   { label: 'Internships', set: { type: ['internship'] } },
+  { label: 'Apprenticeships', set: { type: ['apprentice'] } },
   { label: 'Freshers', set: { exp: '0-1' } },
   { label: 'Remote', set: { workplace: ['remote'] } },
   { label: 'Pay stated', set: { payStated: true } },
@@ -109,6 +112,16 @@ const WHERE: { value: Where; label: string }[] = [
   { value: 'abroad', label: 'Abroad' },
   { value: 'world', label: 'Everywhere' },
 ]
+
+// Ask for the first page the moment this page's code arrives, not after its
+// first draw (about 0.2 s sooner; 2026-12-21 lag audit). useFeed then finds it
+// in the cache under the same key.
+if (typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') === '/jobs') {
+  const f0 = fromParams(new URLSearchParams(window.location.search))
+  const k0 = toParams(f0).toString()
+  prefetchApi(`jobs:feed:${k0}`, () => jobsApi.feed(f0, 0, PAGE))
+  prefetchApi('jobs:stats', () => jobsApi.stats())
+}
 
 /** The feed's data: the first page with counts, then more pages as you scroll. */
 function useFeed(f: JobFilters) {
@@ -263,6 +276,7 @@ export default function JobsFeedPage() {
 
   return (
     <div className="jbx jb-feed">
+      <StaffAssistant />
       <PageHeader title="Jobs" fact={fact} tabs={JOBS_TABS(psu ? 'psu' : 'feed')} />
 
       <div className="jb-find">
@@ -277,6 +291,20 @@ export default function JobsFeedPage() {
           shortcut="/"
         />
         {!phone && whereSelect}
+      </div>
+
+      <div className="jb-mode">
+        <Segmented
+          size="sm"
+          label="Who the openings are for"
+          value={f.early ? 'early' : 'all'}
+          onValueChange={(v) => apply({ ...f, early: v === 'early' })}
+          options={[
+            { value: 'early', label: `Early career${feed.facets?.early != null ? ` · ${fmtCount(feed.facets.early)}` : ''}` },
+            { value: 'all', label: 'All levels' },
+          ]}
+        />
+        <span className="jb-mode-note">{f.early ? 'Internships, apprenticeships, fresher roles and 0–1 years' : 'Early career roles come first'}</span>
       </div>
 
       {applied.length === 0 && !f.q && (

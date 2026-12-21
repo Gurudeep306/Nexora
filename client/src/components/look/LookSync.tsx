@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
+import { getSettingsOnce } from '@/lib/settingsOnce'
 import { useAuth } from '@/context/AuthContext'
 import { useTheme, type Appearance } from '@/context/ThemeContext'
 import { inkLookFromAccount, lookAccountValue as stored, LOOK_V7_KEY, sanitizeLook } from '@/theme/look'
@@ -38,8 +39,7 @@ export function LookSync() {
   useEffect(() => {
     if (!username) return
     let cancelled = false
-    api
-      .get<{ settings?: Record<string, string> }>('/api/settings')
+    getSettingsOnce()
       .then((r) => {
         if (cancelled) return
         const raw = r.settings?.[KEY]

@@ -27,20 +27,43 @@ const cityKey = (c) => String(c || '').toLowerCase().normalize('NFKD').replace(/
 /** The city keys a row offers in the chosen view. */
 const citiesFor = (r, f) => (f.where === 'india' ? r.citiesIn : f.where === 'abroad' ? r.citiesOut : r.cities.filter((c) => c !== 'remote'));
 
+// Built in slices of SLICE rows with a turn for the event loop between them,
+// so a rebuild never holds up the visitors it serves (2026-12-21: the whole
+// list in one go blocked every request for seconds on the 2-vCPU server).
+const SLICE = 800;
+const tick = () => new Promise((r) => setImmediate(r));
+
 async function load() {
   await ensureJobsSchema();
-  const rows = await all(
-    `SELECT id, company_id, title, field, family, tech, level, type, workplace, places, countries, in_india, remote, city_keys,
-            pay_min, pay_max, pay_currency, pay_period, pay_inr_min, pay_inr_max, exp_min, exp_max,
-            posted_at, first_seen, last_checked, closes_at, version, source_id, tier, trust, skills, search_text
-       FROM jobs_openings WHERE status = 'open' AND review_state IN ('none','approved') AND (closes_at IS NULL OR closes_at >= ?)`,
-    // Past its last date: never shown, even before the sweep closes it (src/jobs/upkeep.js).
-    [new Date().toISOString()],
-  );
+  const now = new Date().toISOString();
   const companies = new Map(
     (await all("SELECT id, name, domain, kind, logo_url, state FROM jobs_companies WHERE state <> 'hidden'")).map((c) => [c.id, c]),
   );
   const out = [];
+  let after = 0;
+  for (;;) {
+    const rows = await all(
+      `SELECT id, company_id, title, field, family, tech, level, type, workplace, places, countries, in_india, remote, city_keys,
+              pay_min, pay_max, pay_currency, pay_period, pay_inr_min, pay_inr_max, exp_min, exp_max,
+              posted_at, first_seen, last_checked, closes_at, version, source_id, tier, trust, skills, substr(search_text, 1, 360) AS search_text
+         FROM jobs_openings WHERE id > ? AND status = 'open' AND review_state IN ('none','approved') AND (closes_at IS NULL OR closes_at >= ?)
+        ORDER BY id LIMIT ?`,
+      // Past its last date: never shown, even before the sweep closes it (src/jobs/upkeep.js).
+      [after, now, SLICE],
+    );
+    if (!rows.length) break;
+    after = rows[rows.length - 1].id;
+    addRows(rows, companies, out);
+    if (rows.length < SLICE) break;
+    await tick();
+  }
+  cache = { at: Date.now(), rows: out, companies };
+  dirty = false;
+  answers.clear();
+  return cache;
+}
+
+function addRows(rows, companies, out) {
   for (const r of rows) {
     const c = companies.get(r.company_id);
     if (!c) continue;
@@ -68,20 +91,30 @@ async function load() {
       family: r.family || 'other',
     });
   }
-  cache = { at: Date.now(), rows: out, companies };
-  answers.clear();
-  return cache;
 }
 
+// When to rebuild: changes mark the list dirty; it is rebuilt at most every
+// MIN_GAP (the fetcher changes something every few seconds), and at least
+// every REFRESH_MS. Staff's own edits ask for it at once. Visitors are always
+// served the list in hand while a new one is built.
+const MIN_GAP = 90e3;
+let dirty = false;
+let urgent = false;
+
 async function index() {
-  if (cache && Date.now() - cache.at < REFRESH_MS) return cache;
-  if (!loading) loading = load().finally(() => { loading = null; });
-  // Serve the old index while the new one loads.
+  const age = cache ? Date.now() - cache.at : Infinity;
+  const due = !cache || age > REFRESH_MS * 5 || (dirty && (urgent || age > MIN_GAP));
+  if (due && !loading) {
+    urgent = false;
+    loading = load().finally(() => { loading = null; });
+  }
   if (cache) return cache;
   return loading;
 }
-function invalidate() {
-  if (cache) cache.at = 0;
+/** The openings changed. `now`: staff's own change, shown on the next request. */
+function invalidate(now = false) {
+  dirty = true;
+  if (now) urgent = true;
 }
 
 /* ── Filters ────────────────────────────────────────────────────────────── */
@@ -118,6 +151,9 @@ function parseFilters(q = {}) {
     posted: numOr(q.posted), // days
     closing: numOr(q.closing), // days
     source: q.source === 'own' ? 'own' : 'all',
+    // Early career only (owner, 2026-12-21: freshers first): internships,
+    // apprenticeships, entry roles and anything asking a year or less.
+    early: q.early === '1',
     sort: ['early', 'new', 'pay', 'closing', 'relevance', 'exp'].includes(q.sort) ? q.sort : q.q ? 'relevance' : 'early',
   };
   return f;
@@ -167,6 +203,7 @@ const TESTS = {
     return Number.isFinite(c) && c >= Date.now() && c <= Date.now() + f.closing * 86400e3;
   },
   source: (r, f) => f.source === 'all' || r.tier <= 2,
+  early: (r, f) => !f.early || isEarly(r),
 };
 
 function matches(r, f, except = null) {
@@ -216,6 +253,11 @@ const tally = (rows, keyFn) => {
  * own options (disjunctive counts); the rest count nowhere. Replaces one full
  * scan per filter (about 14) with one.
  */
+/** An early-career opening: what freshers and students can apply to. */
+function isEarly(r) {
+  return r.type === 'internship' || r.type === 'apprentice' || r.level === 'internship' || r.level === 'entry' || (r.exp_min != null && r.exp_min <= 1);
+}
+
 function sortByFailure(rows, f) {
   const pass = [];
   const onlyFails = new Map(); // filter → rows failing only it
@@ -281,6 +323,7 @@ function facets(rows, f, companies, split = sortByFailure(rows, f)) {
   const closingRows = sub('closing');
   out.closing = [3, 7, 14, 30].map((d) => ({ value: d, label: `Closing in ${d} days`, count: closingRows.filter((r) => { const c = Date.parse(r.closes_at || ''); return Number.isFinite(c) && c >= Date.now() && c <= Date.now() + d * 86400e3; }).length }));
   const srcRows = sub('source');
+  out.early = sub('early').filter(isEarly).length;
   out.source = [{ value: 'all', label: 'All sources', count: srcRows.length }, { value: 'own', label: "Company's own site only", count: srcRows.filter((r) => r.tier <= 2).length }];
   return out;
 }
@@ -360,4 +403,4 @@ async function search(query = {}, { limit = 30, offset = 0, withFacets = true } 
 /** Rebuild the index now and wait for it (tests, and right after staff publish). */
 const reload = () => load();
 
-module.exports = { index, invalidate, reload, search, parseFilters, matches, card, payText, LEVEL_LABELS, TYPE_LABELS, WORKPLACE_LABELS };
+module.exports = { isEarly, index, invalidate, reload, search, parseFilters, matches, card, payText, LEVEL_LABELS, TYPE_LABELS, WORKPLACE_LABELS };

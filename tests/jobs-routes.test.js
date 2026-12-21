@@ -67,6 +67,16 @@ test('the feed answers with openings, counts and filters', async () => {
   anyId = r.body.items[0].id;
   const intern = await call('GET', '/api/jobs/openings?where=world&type=internship', jar);
   assert.ok(intern.body.items.every((j) => j.type === 'internship'));
+  // Early career only: its count is exactly what the switch then shows, and
+  // every row is an internship, apprenticeship, entry role or 0–1 years.
+  const all = await call('GET', '/api/jobs/openings?where=world&limit=5', jar);
+  const early = await call('GET', '/api/jobs/openings?where=world&early=1&limit=200', jar);
+  assert.ok(all.body.facets.early > 0 && all.body.facets.early < all.body.total);
+  assert.equal(early.body.total, all.body.facets.early);
+  for (const j of early.body.items) {
+    const ok = j.type === 'internship' || j.type === 'apprentice' || j.level === 'internship' || j.level === 'entry' || (j.exp && j.exp.min <= 1);
+    assert.ok(ok, `${j.title} is early career`);
+  }
 });
 
 test('an opening has its structured description, sources and no staff fields', async () => {
@@ -113,7 +123,7 @@ test('reports need a reason; Admin → Jobs is closed to members', async () => {
   assert.equal((await call('POST', `/api/jobs/openings/${anyId}/report`, null, { reason: 'closed' })).status, 401);
   assert.equal((await call('POST', `/api/jobs/openings/${anyId}/report`, jar, { reason: 'because' })).status, 400);
   assert.equal((await call('POST', `/api/jobs/openings/${anyId}/report`, jar, { reason: 'closed' })).status, 200);
-  for (const p of ['/api/jobs/admin/overview', '/api/jobs/admin/review', '/api/jobs/admin/reports', '/api/jobs/admin/manual', '/api/jobs/admin/manual/companies?q=a', '/api/jobs/admin/logos', '/api/jobs/admin/edits', '/api/jobs/admin/openings/1/edit', '/api/jobs/admin/check', '/api/jobs/admin/fetch', '/api/jobs/admin/telegram', '/api/jobs/admin/telegram/jobs', '/api/jobs/admin/telegram/preview/1', '/api/jobs/admin/telegram/card/1']) assert.equal((await call('GET', p, jar)).status, 404, p);
+  for (const p of ['/api/jobs/admin/overview', '/api/jobs/admin/review', '/api/jobs/admin/reports', '/api/jobs/admin/manual', '/api/jobs/admin/manual/companies?q=a', '/api/jobs/admin/logos', '/api/jobs/admin/edits', '/api/jobs/admin/openings/1/edit', '/api/jobs/admin/check', '/api/jobs/admin/fetch', '/api/jobs/admin/telegram', '/api/jobs/admin/telegram/assistant', '/api/jobs/admin/import', '/api/jobs/admin/telegram/jobs', '/api/jobs/admin/telegram/preview/1', '/api/jobs/admin/telegram/card/1']) assert.equal((await call('GET', p, jar)).status, 404, p);
   assert.equal((await call('POST', '/api/jobs/admin/sources/greenhouse', jar, { enabled: false })).status, 404);
   assert.equal((await call('POST', '/api/jobs/admin/manual', jar, { companyId: 'x' })).status, 404);
   assert.equal((await call('POST', '/api/jobs/admin/logos/prefetch', jar)).status, 404);

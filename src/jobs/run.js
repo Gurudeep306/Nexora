@@ -200,6 +200,10 @@ async function runCompany(row) {
           continue;
         }
         shaped.push({ posting: p, result: shape(c, source, p) });
+        // Cleaning a description is CPU work in the process that answers
+        // visitors: give the event loop a turn every few postings, so a big
+        // board never holds a click up (2026-12-21: 8–13 s waits on live).
+        if (shaped.length % 8 === 0) await new Promise((r) => setImmediate(r));
       }
       const counts = await storeRun(company, source, shaped, { at, keep: shaped.filter((s) => s.keepId).map((s) => s.keepId) });
       for (const k of Object.keys(total)) total[k] += counts[k] || 0;
@@ -286,7 +290,11 @@ async function runBoard(source) {
     }
     const total = { seen: (res.postings || []).length, kept: 0, added: 0, updated: 0, closed: 0, held: 0 };
     for (const { company, list } of groups.values()) {
-      const shaped = list.map((p) => ({ posting: p, result: shape(company, source, p) }));
+      const shaped = [];
+      for (const p of list) {
+        shaped.push({ posting: p, result: shape(company, source, p) });
+        if (shaped.length % 8 === 0) await new Promise((r) => setImmediate(r));
+      }
       const counts = await storeRun(company, source, shaped, { at });
       for (const k of ['kept', 'added', 'updated', 'closed', 'held']) total[k] += counts[k] || 0;
     }
@@ -495,6 +503,7 @@ async function housekeeping() {
     await require('./telegram').step().catch((e) => console.warn('[jobs] telegram failed:', e.message));
     // Stored descriptions read again by today's cleaner, a batch a run, after it improves (src/jobs/repair.js).
     await require('./repair').recleanAll().catch((e) => console.warn('[jobs] description re-clean failed:', e.message));
+    await require('./repair').rereadFacts().then((r) => r.changed && require('./feed').invalidate()).catch((e) => console.warn('[jobs] facts re-read failed:', e.message));
     // Openings staff added by hand: closed at their Apply by or check-by date (src/jobs/manual.js).
     await require('./manual').closeExpired().catch((e) => console.warn('[jobs] manual sweep failed:', e.message));
     // Logos fetched ahead of time and kept in the database (src/jobs/logo.js).
@@ -536,6 +545,8 @@ function startJobsFetcher() {
     await require('./repair').repairDescriptions().then((r) => r.fixed && console.log(`[jobs] re-read ${r.fixed} descriptions that showed raw tags`)).catch(() => {});
     await require('./families').backfillFamilies().catch((e) => console.warn('[jobs] family backfill failed:', e.message));
     await require('./manual').restoreMissing().catch((e) => console.warn('[jobs] manual restore failed:', e.message));
+    // Companies staff imported from links come back after the jobs file is rebuilt (src/jobs/importer.js).
+    await require('./importer').restoreImported().catch((e) => console.warn('[jobs] import restore failed:', e.message));
   })()
     .then(() => {
       loopTimer = setInterval(() => fillSlots().catch((e) => console.warn('[jobs] queue failed:', e.message)), SLOT_MS);

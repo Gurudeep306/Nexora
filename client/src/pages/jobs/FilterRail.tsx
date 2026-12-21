@@ -158,7 +158,7 @@ export function FilterRail({ f, facets, onChange }: FilterRailProps) {
         </div>
       </Group>
       <ListGroup title="Employer type" values={facets.kind ?? []} chosen={f.kind} onToggle={toggle('kind')} open={false} />
-      <ListGroup title="Company" values={facets.company} chosen={f.company} onToggle={toggle('company')} find="Find a company" open={false} />
+      <ListGroup title="Company" values={facets.company} chosen={f.company} onToggle={toggle('company')} find="Find a company" top={8} />
       <ListGroup title="Skills" values={facets.skills} chosen={f.skills} onToggle={toggle('skills')} find="Find a skill" open={false} top={10} />
       <Group title="Source" count={f.source === 'own' ? 1 : 0} open={false}>
         <div role="radiogroup" aria-label="Source">

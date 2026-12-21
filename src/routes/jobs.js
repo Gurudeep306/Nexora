@@ -417,7 +417,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (!c) return res.status(404).json({ error: 'Not found' });
       if (req.body?.run) {
         const result = await runCompany(c);
-        feed.invalidate();
+        feed.invalidate(true);
         await audit(req, 'jobs.company.run', c.id, { seen: result.seen, added: result.added });
         return res.json({ ok: true, result });
       }
@@ -426,7 +426,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       await run('UPDATE jobs_companies SET state = ?, updated_at = ? WHERE id = ?', [state, new Date().toISOString(), c.id]);
       // Also kept in core, so a rebuilt local jobs file keeps staff's choice (src/jobs/run.js syncRegistry).
       await require('../jobs/run').rememberCompanyState(c.id, state, who(req));
-      feed.invalidate();
+      feed.invalidate(true);
       await audit(req, 'jobs.company.state', c.id, { state });
       res.json({ ok: true });
     } catch (e) { next(e); }
@@ -509,7 +509,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const d = req.body?.decision;
       if (!id || !['approve', 'reject'].includes(d)) return res.status(400).json({ error: 'Choose approve or reject.' });
       await run('UPDATE jobs_openings SET review_state = ? WHERE id = ?', [d === 'approve' ? 'approved' : 'rejected', id]);
-      feed.invalidate();
+      feed.invalidate(true);
       await audit(req, `jobs.review.${d}`, id);
       res.json({ ok: true });
     } catch (e) { next(e); }
@@ -568,7 +568,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const at = new Date().toISOString();
       if (req.body?.action === 'close-opening' && r.opening_id) {
         await run("UPDATE jobs_openings SET review_state = 'rejected' WHERE id = ?", [r.opening_id]);
-        feed.invalidate();
+        feed.invalidate(true);
       }
       await run('UPDATE jobs_reports SET resolved_at = ?, resolved_by = ? WHERE opening_id = ?', [at, getSessionUser(req).username, r.opening_id]);
       await audit(req, `jobs.report.${req.body?.action === 'close-opening' ? 'close' : 'resolve'}`, r.opening_id);
@@ -692,6 +692,52 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
     }
   });
 
+  // Importing links (src/jobs/importer.js): pasted, or read in the browser from a CSV, Excel, PDF or text file.
+  router.post('/api/jobs/admin/import', staff, express.json({ limit: '256kb' }), async (req, res, next) => {
+    try {
+      const I = require('../jobs/importer');
+      const b = req.body || {};
+      const urls = Array.isArray(b.urls) ? b.urls.map(String) : I.linksIn(String(b.text || ''));
+      if (!urls.length) return res.status(400).json({ error: 'No links found. Paste links that start with https://' });
+      if (urls.length > I.MAX_LINKS) return res.status(400).json({ error: `Import at most ${I.MAX_LINKS} links at a time.` });
+      const out = await I.importLinks(urls, { by: who(req) });
+      await audit(req, 'jobs.import', `${urls.length} links`, { added: out.results.filter((r) => r.status === 'added').length });
+      res.json(out);
+    } catch (e) { next(e); }
+  });
+
+  // The Telegram assistant (src/jobs/tgagent.js): chat, confirm cards, its own key.
+  router.get('/api/jobs/admin/telegram/assistant', staff, async (req, res, next) => {
+    try {
+      const A = require('../jobs/tgagent');
+      res.set('Cache-Control', 'no-store');
+      res.json({ settings: await A.settings(), messages: await A.history() });
+    } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/telegram/assistant', staff, express.json({ limit: '16kb' }), async (req, res, next) => {
+    try {
+      const A = require('../jobs/tgagent');
+      const b = req.body || {};
+      const action = String(b.action || '');
+      let out;
+      if (action === 'chat') out = await A.chat(b.text, who(req));
+      else if (action === 'decide') {
+        out = await A.decide(b.id, !!b.yes, who(req));
+        await audit(req, `jobs.telegram.assistant.${b.yes ? 'confirm' : 'cancel'}`, String(b.id), { state: out.state });
+      } else if (action === 'save') {
+        out = { settings: await A.save(b, who(req)) };
+        await audit(req, 'jobs.telegram.assistant.settings', 'assistant', { provider: b.provider, model: b.model, confirm: b.confirm, key: b.apiKey ? 'changed' : undefined });
+      } else if (action === 'models') out = await A.models();
+      else if (action === 'evaluate') out = { evaluation: await A.evaluate() };
+      else if (action === 'clear') out = { ...(await A.clear()), messages: [] };
+      else return res.status(400).json({ error: 'Unknown action.' });
+      res.json({ ok: true, ...out, settings: await A.settings() });
+    } catch (e) {
+      if (e.status) return res.status(e.status).json({ error: e.message });
+      next(e);
+    }
+  });
+
   // Jobs to send by hand (the site's own filters), and what a post will look like.
   router.get('/api/jobs/admin/telegram/jobs', staff, async (req, res, next) => {
     try { res.set('Cache-Control', 'no-store'); res.json(await require('../jobs/telegram').pickList(req.query)); } catch (e) { next(e); }
@@ -753,7 +799,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const closesAt = req.body.closesAt ? String(req.body.closesAt) : null;
       if (closesAt && !Number.isFinite(Date.parse(closesAt))) return res.status(400).json({ error: 'The last date is not a date.' });
       const openingId = await require('../jobs/notices').publishNotice(id, { title: req.body.title ? String(req.body.title) : null, closesAt }, who);
-      feed.invalidate();
+      feed.invalidate(true);
       await audit(req, 'jobs.notice.publish', id, { openingId });
       res.json({ ok: true, openingId });
     } catch (e) {

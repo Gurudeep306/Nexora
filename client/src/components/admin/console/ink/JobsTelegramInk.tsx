@@ -19,7 +19,7 @@
 */
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { CalendarClock, ExternalLink, Eye, RefreshCw, Send, Trash2, X } from '@/components/icon/lucide'
+import { CalendarClock, ExternalLink, Eye, RefreshCw, Send, SlidersHorizontal, Trash2, X } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
 import { Checkbox } from '@/components/sc/checkbox'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
@@ -35,6 +35,7 @@ import { ago } from '../../format'
 import { jobHref } from '@/pages/jobs/jobsData'
 import { LogoThumb } from './JobsLogoInk'
 import { PostPreview, soon, when } from './TelegramPost'
+import { AssistantPanel } from './JobsTgAssistant'
 
 interface TgStatus {
   enabled: boolean
@@ -798,120 +799,151 @@ export function TelegramTab() {
         const n = new URLSearchParams(p)
         if (v === 'send') n.delete('tg')
         else n.set('tg', v)
+        n.set('manual', '1')
         return n
       },
       { replace: true },
     )
   const waiting = s.queue.filter((x) => x.state === 'waiting').length
+  // The manual tools open when asked (or when a link names one of them).
+  const manual = !s.connected || params.get('manual') === '1' || !!raw
+  const setManual = (on: boolean) =>
+    setParams(
+      (p) => {
+        const n = new URLSearchParams(p)
+        if (on) n.set('manual', '1')
+        else {
+          n.delete('manual')
+          n.delete('tg')
+        }
+        return n
+      },
+      { replace: true },
+    )
+  const fetchAll = async () => {
+    setBusy('fetch')
+    setError(null)
+    try {
+      await api.post('/api/jobs/admin/fetch', { action: 'all' })
+      setNote('Fetching every company now. New jobs show up within a few minutes; see the progress in Fetching.')
+    } catch (e) {
+      setError((e as Error).message || 'Could not start fetching.')
+    } finally {
+      setBusy(null)
+    }
+  }
 
   return (
     <>
-      <section className="jbk-part" aria-labelledby="jbt-now">
-        <div className="jbk-part-head">
-          <div>
-            <h2 id="jbt-now">Telegram channel</h2>
-            <p>
-              {s.connected
-                ? `${s.botName || 'Your bot'} posts to ${s.chatTitle || s.chat}. ${s.enabled ? 'New jobs go out by themselves every 10 minutes.' : 'Automatic posting is off; send jobs by hand below.'}`
-                : 'Post jobs to your own Telegram channel, by hand or by themselves. Connect a bot and a channel below; it takes about two minutes.'}
+      <section className="jbt-top" aria-labelledby="jbt-now">
+        <div className="jbt-top-main">
+          <h2 id="jbt-now">Telegram channel</h2>
+          {s.connected ? (
+            <p className="jbt-top-line">
+              <span className="jbk-dot" aria-hidden="true" data-live={s.enabled || undefined} />
+              {s.chatTitle || s.chat} · {s.enabled ? 'automatic posting on' : 'automatic posting off'} · {nf.format(s.today)} posted today{waiting ? ` · ${nf.format(waiting)} waiting to send` : ''}
             </p>
-          </div>
-          {s.connected && (
-            <div className="jbk-acts">
-              {s.channel && (
-                <Button size="sm" variant="ghost" render={<a href={s.channel} target="_blank" rel="noreferrer" />}>
-                  Open channel <ExternalLink aria-hidden="true" />
-                </Button>
-              )}
-              <Button
-                size="sm"
-                variant="ghost"
-                disabled={!!busy}
-                onClick={async () => {
-                  setBusy('fetch')
-                  setError(null)
-                  try {
-                    await api.post('/api/jobs/admin/fetch', { action: 'all' })
-                    setNote('Fetching every company now. New jobs show up within a few minutes; see the progress in Fetching.')
-                  } catch (e) {
-                    setError((e as Error).message || 'Could not start fetching.')
-                  } finally {
-                    setBusy(null)
-                  }
-                }}
-              >
-                <RefreshCw aria-hidden="true" /> {busy === 'fetch' ? 'Starting…' : 'Fetch all jobs now'}
-              </Button>
-              <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void act('test', { action: 'test' }, 'Test post sent. Check the channel.')}>
-                {busy === 'test' ? 'Sending…' : 'Send a test post'}
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={!!busy}
-                onClick={() =>
-                  void act('post', { action: 'post' }, (r) => {
-                    const p = r.result?.posted ?? 0
-                    const d = r.result?.digest ?? 0
-                    if (p + d > 0) return `Posted ${p} new ${p === 1 ? 'job' : 'jobs'}${d ? ` and a round-up of ${d}` : ''}.`
-                    return 'No new jobs since automatic posting started. To post jobs that were already on the site, choose them in Send jobs.'
-                  })
-                }
-              >
-                <Send aria-hidden="true" /> {busy === 'post' ? 'Posting…' : 'Post new jobs now'}
-              </Button>
-            </div>
+          ) : (
+            <p className="jbt-top-line">Connect your bot and channel to start. It takes about two minutes.</p>
           )}
         </div>
-        {error && <p className="jbk-error" role="alert">{error}</p>}
-        {note && <p className="jbt-note" role="status">{note}</p>}
         {s.connected && (
-          <dl className="jbk-stats">
-            <div><dt>Posted today</dt><dd>{nf.format(s.today)}</dd></div>
-            <div><dt>Waiting to send</dt><dd>{nf.format(waiting)}</dd></div>
-            <div><dt>New, for automatic</dt><dd>{nf.format(s.waiting)}</dd></div>
-            <div><dt>Automatic</dt><dd className="jbf-small">{s.enabled ? (s.lastAutoAt ? `On · checked ${ago(s.lastAutoAt)}` : 'On · first check soon') : 'Off'}</dd></div>
-          </dl>
-        )}
-        {s.lastError && (
-          <p className="jbk-error" role="alert">
-            Telegram refused a post {s.lastErrorAt ? ago(s.lastErrorAt) : ''}: {s.lastError}
-            {!s.enabled && /bot|token|Unauthorized|Forbidden/i.test(s.lastError) && ' Fix the bot or channel in Bot and channel, then try again.'}
-          </p>
+          <div className="jbk-acts">
+            {s.channel && (
+              <Button size="sm" variant="ghost" render={<a href={s.channel} target="_blank" rel="noreferrer" />}>
+                Open channel <ExternalLink aria-hidden="true" />
+              </Button>
+            )}
+            <Button size="sm" variant={manual ? 'secondary' : 'outline'} aria-expanded={manual} aria-controls="jbt-manual" onClick={() => setManual(!manual)}>
+              <SlidersHorizontal aria-hidden="true" /> {manual ? 'Hide manual tools' : 'Manual tools'}
+            </Button>
+          </div>
         )}
       </section>
-
-      {s.connected && (
-        <div className="jbt-views">
-          <Segmented
-            label="Telegram"
-            value={view}
-            onValueChange={setView}
-            options={[
-              { value: 'send', label: 'Send jobs' },
-              { value: 'queue', label: waiting ? `Queue and posted (${waiting})` : 'Queue and posted' },
-              { value: 'auto', label: 'Automatic' },
-              { value: 'bot', label: 'Bot and channel' },
-            ]}
-          />
-        </div>
+      {s.lastError && (
+        <p className="jbk-error" role="alert">
+          Telegram refused a post {s.lastErrorAt ? ago(s.lastErrorAt) : ''}: {s.lastError}
+          {!s.enabled && /bot|token|Unauthorized|Forbidden/i.test(s.lastError) && ' Fix the bot or channel in Manual tools → Bot and channel, then try again.'}
+        </p>
       )}
 
-      {view === 'send' ? (
-        <SendView
-          s={s}
-          onSent={(next, n) => {
-            st.setData(next)
-            setError(null)
-            setNote(n)
-          }}
-        />
-      ) : view === 'queue' ? (
-        <QueueView s={s} act={act} busy={busy} />
-      ) : view === 'auto' ? (
-        <AutoView s={s} save={save} busy={busy} />
-      ) : (
-        <BotView s={s} save={save} busy={busy} setNote={setNote} />
+      {s.connected && <AssistantPanel onChanged={() => st.refetch()} />}
+
+      {manual && (
+        <div id="jbt-manual" className="jbt-manual">
+          {s.connected && (
+            <section className="jbk-part" aria-labelledby="jbt-man-h">
+              <div className="jbk-part-head">
+                <div>
+                  <h2 id="jbt-man-h">Manual tools</h2>
+                  <p>Everything the assistant does, by hand.</p>
+                </div>
+                <div className="jbk-acts">
+                  <Button size="sm" variant="ghost" disabled={!!busy} onClick={() => void fetchAll()}>
+                    <RefreshCw aria-hidden="true" /> {busy === 'fetch' ? 'Starting…' : 'Fetch all jobs now'}
+                  </Button>
+                  <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void act('test', { action: 'test' }, 'Test post sent. Check the channel.')}>
+                    {busy === 'test' ? 'Sending…' : 'Send a test post'}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={!!busy}
+                    onClick={() =>
+                      void act('post', { action: 'post' }, (r) => {
+                        const p = r.result?.posted ?? 0
+                        const d = r.result?.digest ?? 0
+                        if (p + d > 0) return `Posted ${p} new ${p === 1 ? 'job' : 'jobs'}${d ? ` and a round-up of ${d}` : ''}.`
+                        return 'No new jobs since automatic posting started. To post jobs that were already on the site, choose them in Send jobs.'
+                      })
+                    }
+                  >
+                    <Send aria-hidden="true" /> {busy === 'post' ? 'Posting…' : 'Post new jobs now'}
+                  </Button>
+                </div>
+              </div>
+              {error && <p className="jbk-error" role="alert">{error}</p>}
+              {note && <p className="jbt-note" role="status">{note}</p>}
+              <dl className="jbk-stats">
+                <div><dt>Posted today</dt><dd>{nf.format(s.today)}</dd></div>
+                <div><dt>Waiting to send</dt><dd>{nf.format(waiting)}</dd></div>
+                <div><dt>New, for automatic</dt><dd>{nf.format(s.waiting)}</dd></div>
+                <div><dt>Automatic</dt><dd className="jbf-small">{s.enabled ? (s.lastAutoAt ? `On · checked ${ago(s.lastAutoAt)}` : 'On · first check soon') : 'Off'}</dd></div>
+              </dl>
+              <div className="jbt-views">
+                <Segmented
+                  label="Manual tools"
+                  value={view}
+                  onValueChange={setView}
+                  options={[
+                    { value: 'send', label: 'Send jobs' },
+                    { value: 'queue', label: waiting ? `Queue and posted (${waiting})` : 'Queue and posted' },
+                    { value: 'auto', label: 'Automatic' },
+                    { value: 'bot', label: 'Bot and channel' },
+                  ]}
+                />
+              </div>
+            </section>
+          )}
+          {!s.connected && error && <p className="jbk-error" role="alert">{error}</p>}
+          {!s.connected && note && <p className="jbt-note" role="status">{note}</p>}
+          {view === 'send' ? (
+            <SendView
+              s={s}
+              onSent={(next, n) => {
+                st.setData(next)
+                setError(null)
+                setNote(n)
+              }}
+            />
+          ) : view === 'queue' ? (
+            <QueueView s={s} act={act} busy={busy} />
+          ) : view === 'auto' ? (
+            <AutoView s={s} save={save} busy={busy} />
+          ) : (
+            <BotView s={s} save={save} busy={busy} setNote={setNote} />
+          )}
+        </div>
       )}
     </>
   )

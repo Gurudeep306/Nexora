@@ -71,7 +71,7 @@ function shape(company, source, p, now = Date.now()) {
   const workplace = N.workMode(p.workplace, places, text);
   const remote = workplace === 'remote' || places.some((x) => x.remote);
   const type = N.jobType(p.typeText, title) || N.jobType('', text.slice(0, 600)) || null;
-  const exp = N.experience(text);
+  let exp = N.experience(text);
   // Pay: the source's own structured figure first, else the posting's words.
   let pay = null;
   if (p.salary && (p.salary.min || p.salary.max) && p.salary.currency) {
@@ -79,6 +79,8 @@ function shape(company, source, p, now = Date.now()) {
   } else {
     pay = N.pay(`${p.payText || ''}\n${text}`);
   }
+  // Contradictions settled by the clearer fact (src/jobs/normalize.js reconcile).
+  ({ exp, pay } = N.reconcile(title, type, exp, pay));
   const inr = N.yearlyInr(pay);
   const level = N.level(title, exp, type);
   const sections = structure(html);

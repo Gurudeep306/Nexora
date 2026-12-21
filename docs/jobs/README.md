@@ -1303,6 +1303,73 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
   switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
   (Telegram faked).
+- **Freshers first, the Company filter and less lag (2026-12-21, owner's
+  ask)**: the feed has an **Early career · N** switch under the search
+  (`early=1`: internships, apprenticeships, entry roles and 0–1 years;
+  `isEarly` in `src/jobs/feed.js`, its count is the facet `early` and always
+  equals the results, `tests/jobs-routes.test.js`), "Early career first" stays
+  the default order, and Quick picks gained Apprenticeships. Company is its
+  own filter pill (and open in the side rail). Lag: the live feed index was
+  rebuilt in one go after every company run and blocked the server for 1–2 s
+  on the VM; it now reads in slices of 800 rows and yields between them
+  (longest block 392 ms → about 80 ms locally), rebuilds at most every 90 s
+  (staff edits still show at once), and the fetcher yields while shaping
+  postings. The client starts the feed request with the page's code and asks
+  `/api/settings` once for all four settings readers (`lib/settingsOnce.ts`).
+  Glean and HackerRank (Indian fresher hiring, boards confirmed by
+  `probe-ats.mjs`) joined `companies.json`. Many Indian fresher employers use
+  Keka, Darwinbox, Zoho Recruit or their own sites; those can't be read yet
+  and are added by hand or through Import links.
+- **Import links, fetch from the assistant, and the accuracy pass
+  (2026-12-21, owner's asks)**: Admin → Jobs → **Import links** takes a CSV,
+  Excel (.xlsx), PDF, Word (.docx) or text file, or pasted links; the links
+  are read out in the browser (`importFiles.ts`: a small zip reader on the
+  browser's DecompressionStream for xlsx/docx, pdf.js for PDF text and link
+  annotations). `src/jobs/importer.js` works out each link: a job system's
+  board or job (Greenhouse, Lever, Ashby, SmartRecruiters, Workable,
+  Recruitee, Workday; the board is checked to exist first and its company
+  name read from it), a job page with schema.org JobPosting (robots.txt
+  respected; the page joins its company as a careers-site source), or a
+  careers page linking to a job system. New companies join the fetcher and
+  are read at once; they are also kept in core (`jobs_imported`) and come
+  back if the jobs file is rebuilt. A website (for the logo) only from
+  evidence (the company's own job links, or the page's hiringOrganization);
+  otherwise the result says to upload the logo. A network failure is never
+  reported as "no board". The assistant gains `fetch_jobs`, `find_company`
+  (its official board by name, with whether the board confirms the company)
+  and `import_links` (confirmed like every write). LinkedIn, Naukri and
+  Indeed are never read (their terms). **Accuracy**, on 10,611 live
+  openings: company history ("for over 30 years") was read as experience
+  (49 openings), a year ("2027") as 20 years, "New Grad" titles and "Member
+  of Technical Staff" as lead, and pay ranges without a unit as yearly (113
+  US internships); `normalize.js` now needs experience words near a bare
+  "N+ years", skips company-history phrases, caps a requirement at 20 years,
+  reads the unit after a range, keeps only the employer's words when no unit
+  is stated, and `reconcile()` lets a new-grad title win over "3+ years" and
+  keeps a board's bare "230 – 350" as words. Stored openings are read again
+  in batches (`repair.js` `rereadFacts`, `FACTS_VERSION`). After: 0 openings
+  with impossible experience, pay or reversed ranges; 13 of 10,611 (0.1%)
+  with an honestly ambiguous title. `tests/jobs-accuracy.test.js`,
+  `tests/jobs-import.test.js`. The assistant's own accuracy: 24 fixed
+  instructions (`EVAL_CASES` in `tgagent.js`), run with **Check accuracy**
+  in its Settings or `node scripts/jobs/tgagent-eval.mjs` on the server; the
+  bar is 90%.
+- **Telegram assistant (2026-12-21, owner's ask)**: the core of Admin →
+  Jobs → Telegram is a chat (`src/jobs/tgagent.js`,
+  `JobsTgAssistant.tsx`); the manual tools sit behind one "Manual tools"
+  button. Staff say what they want; an AI model with its own key (sealed,
+  separate from Admin → AI models; Groq by default, Gemini, Cerebras or any
+  OpenAI-compatible server) answers with nine tools only: search jobs, one
+  job, the channel's state, send jobs (now or scheduled), a round-up, a
+  message (optionally pinned), cancel, delete, and the automatic posting's
+  switch and filters. With "Ask before posting" on (default) every change
+  waits as a card with Confirm and Cancel. The conversation is kept on the
+  server (`jobs_tg_chat`, jobs store), so the same chat opens from a round
+  button on every Jobs page for staff (`pages/jobs/StaffAssistant.tsx`,
+  loaded only for them), with "Post this job now" on a job's page. The
+  provider's remaining requests and tokens (its rate-limit headers) show in
+  the assistant's Settings. Tests: `tests/jobs-tgagent.test.js` (model and
+  Telegram faked).
 - **Jobs audit and Telegram v3 (2026-12-21, owner's asks)**: on 10,611 live
   descriptions the cleaner (`src/jobs/text.js`) now reads an escaped block
   inside real HTML (Thoughtworks' AI note showed as code), text and links

@@ -245,7 +245,7 @@ async function save(id, body, user, now = Date.now()) {
        original = CASE WHEN jobs_staff_edits.stale_at IS NULL THEN jobs_staff_edits.original ELSE excluded.original END`,
     [id, full.content_hash, original, JSON.stringify(r.changed), r.note, user, at],
   );
-  require('./feed').invalidate();
+  require('./feed').invalidate(true);
   return { ok: true, id, changed: r.changed, held: r.held };
 }
 
@@ -267,7 +267,7 @@ async function restore(id, user, now = Date.now()) {
     await run(`UPDATE jobs_openings SET ${sets.map((c) => `${c} = ?`).join(', ')}, version = version + 1, updated_at = ? WHERE id = ?`, [...sets.map((c) => orig[c]), at, id]);
   }
   await run('DELETE FROM jobs_staff_edits WHERE opening_id = ?', [id]);
-  require('./feed').invalidate();
+  require('./feed').invalidate(true);
   return { ok: true };
 }
 
