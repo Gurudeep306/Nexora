@@ -216,7 +216,7 @@ function IssueSheet({ issue, onClose, onMark }: { issue: Issue | null; onClose: 
     if (!issue) return
     try {
       await navigator.clipboard.writeText(reportText(issue, data, when))
-      toast.success('Report copied')
+      toast.done('Report copied')
     } catch {
       toast.error('Could not copy', 'Your browser blocked it. Select the text instead.')
     }

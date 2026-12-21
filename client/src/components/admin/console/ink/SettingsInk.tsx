@@ -88,7 +88,7 @@ function useAct(refetch: () => void) {
     setBusy(id)
     try {
       await fn()
-      toast.success(done)
+      toast.done(done)
       refetch()
       return true
     } catch (e) {
@@ -436,7 +436,7 @@ function EmailForm({ s, refetch }: { s: EmailSettings; refetch: () => void }) {
     setBusy('save')
     try {
       await api.put('/api/admin/site/email', { provider: provider || null, fromEmail, fromName, apiKey: apiKey || undefined })
-      toast.success(provider ? 'Email saved' : 'Email turned off')
+      toast.done(provider ? 'Email saved' : 'Email turned off')
       refetch()
     } catch (err) {
       toast.error('Could not save that', errText(err))
@@ -448,7 +448,7 @@ function EmailForm({ s, refetch }: { s: EmailSettings; refetch: () => void }) {
     setBusy('test')
     try {
       await api.post('/api/admin/site/email/test', { to: testTo })
-      toast.success('Test sent', `Check ${testTo}.`)
+      toast.done('Test sent', `Check ${testTo}.`)
     } catch (err) {
       toast.error('The test didn’t send', errText(err))
     } finally {
@@ -553,7 +553,6 @@ function AppearanceTab() {
       // The older look's other defaults go back unchanged; only the mode changes.
       await api.put('/api/admin/site/theme-config', { ...cfg, mode: m })
       setAppearance(m)
-      toast.success(m === 'dark' ? 'New visitors start in dark' : 'New visitors start in light')
       void refresh()
     } catch (e) {
       toast.error('Could not save that', errText(e))

@@ -42,7 +42,6 @@ export function SourceBackfill() {
     setBusy(true)
     try {
       await api.post('/api/problem-sources/backfill', { action })
-      toast.success(action === 'start' ? 'Fetching statements ahead' : 'Paused', action === 'pause' ? 'It stays paused until you resume it here.' : undefined)
       await refetch()
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : 'Could not change it')
