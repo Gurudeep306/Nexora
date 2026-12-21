@@ -142,15 +142,18 @@ const freePort = () =>
 async function startServer(env) {
   for (let tries = 1; ; tries++) {
     const port = await freePort()
-    const child = spawn(process.execPath, ['src/server.js'], { cwd: ROOT, env: { ...env, PORT: String(port) }, stdio: ['ignore', 'ignore', 'pipe'] })
+    const child = spawn(process.execPath, ['src/server.js'], { cwd: ROOT, env: { ...env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] })
     let log = ''
+    // Its own word that it listens: a health answer alone may come from another server on that port.
+    let listening = false
+    child.stdout.on('data', (d) => (listening ||= /running on/.test(String(d))))
     child.stderr.on('data', (d) => (log = (log + d).slice(-4000)))
     const base = `http://127.0.0.1:${port}`
     const clash = () => /EADDRINUSE/.test(log)
     let up = false
     for (let i = 0; i <= 120 && child.exitCode === null && !clash(); i++) {
       try {
-        if ((await fetch(`${base}/api/health`)).ok && !clash()) {
+        if (listening && (await fetch(`${base}/api/health`)).ok) {
           up = true
           break
         }
