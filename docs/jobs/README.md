@@ -1303,6 +1303,26 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
   switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
   (Telegram faked).
+- **Telegram v2 (2026-12-21, owner's ask)**: every post is a **picture
+  card** (`src/jobs/tgcard.js`, 1200×630 drawn with satori and resvg like the
+  site's Open Graph card: the company's logo on a white tile, the role, up to
+  four facts — experience, CTC in LPA or a monthly stipend, location, apply
+  by — skill tags and the brand line) with the details as its caption (bold
+  labels, skills, link, hashtags such as #Fresher #Bengaluru #Software
+  #Company) and three buttons (Apply on NexoraGuru, Share, More jobs); the
+  plain-text style stays as a choice. **Send by hand**: Admin → Jobs →
+  Telegram → Send jobs lists every job the site shows with the feed's own
+  search and filters (India or everywhere, level, not posted yet, order),
+  marks posted and waiting ones, previews any post exactly as the channel
+  will show it, and sends the chosen ones now or from a time, spread one
+  every 5 minutes to 2 hours (`jobs_telegram_queue`, jobs store, sent about
+  20 a minute by a 10-second timer; already posted ones only with "Send
+  again"). **Post new jobs now** works while automatic posting is off and
+  says plainly when nothing new arrived since it was switched on. Posts of
+  jobs that close are **edited to say Closed** and lose their Apply button
+  (from the stored title and company, so it works after the opening is
+  deleted); any post can be **deleted from the channel**. Tests:
+  `tests/jobs-telegram.test.js`.
 - **Fetching v2 (2026-12-21, research `docs/jobs/research/fetching.md`)**:
   job data lives in a **local file on the server** (store `jobs`,
   `JOBS_DB_FILE`, default `data/jobs.db`; `src/db-stores.js` `localStores`),

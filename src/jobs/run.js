@@ -538,6 +538,8 @@ function startJobsFetcher() {
     .then(() => {
       loopTimer = setInterval(() => fillSlots().catch((e) => console.warn('[jobs] queue failed:', e.message)), SLOT_MS);
       loopTimer.unref?.();
+      // Jobs staff send to Telegram by hand go out from this queue (src/jobs/telegram.js).
+      require('./telegram').startQueue();
       houseTimer = setInterval(() => housekeeping().catch((e) => console.warn('[jobs] housekeeping failed:', e.message)), HOUSEKEEPING_MS);
       houseTimer.unref?.();
       setTimeout(() => fillSlots().catch(() => {}), 15e3).unref?.();

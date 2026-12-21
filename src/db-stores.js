@@ -36,7 +36,7 @@ const LOGS = new Set(['audit_log', 'code_replays', 'eng_errors', 'eng_health', '
 const JOBS = new Set([
   'jobs_openings', 'jobs_opening_sources', 'jobs_opening_versions', 'jobs_companies', 'jobs_sources',
   'jobs_runs', 'jobs_fetch_cache', 'jobs_pending_companies', 'jobs_discover', 'jobs_settings',
-  'jobs_openings_fts', 'jobs_telegram_sent',
+  'jobs_openings_fts', 'jobs_telegram_sent', 'jobs_telegram_queue',
 ]);
 
 /** The store a table belongs to. */
