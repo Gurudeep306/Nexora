@@ -70,7 +70,9 @@ async function recleanAll({ batch = 400 } = {}) {
 // read as experience; "New Grad" titles and "Member of Technical Staff";
 // pay ranges with no unit). A figure the job system gave as data (no quote
 // of our own reading) is kept as it is.
-const FACTS_VERSION = 2;
+// 3 (2026-12-21): "L2/L3" in networking titles is not a job level; a
+// beginner word in a title no longer beats 3+ stated years.
+const FACTS_VERSION = 3;
 
 async function rereadFacts({ batch = 400 } = {}) {
   await ensureJobsSchema();
