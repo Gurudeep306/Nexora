@@ -1,0 +1,90 @@
+/* Admin → Jobs under Nexora Ink (JobsInk.tsx); the same vocabulary as Admin → Live (lvk-ink.css). */
+:root[data-ui='ink'] .jbk { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); min-inline-size: 0; }
+:root[data-ui='ink'] .jbk-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .jbk-top > nav { flex: 1 1 auto; min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
+:root[data-ui='ink'] .jbk-top > nav::-webkit-scrollbar { display: none; }
+:root[data-ui='ink'] .jbk-top > button { flex: none; }
+:root[data-ui='ink'] .jbk-skel { block-size: 220px; border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jbk-muted { margin: 0; color: var(--text-3); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-error { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-sub { display: block; color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .jbk-why { display: block; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-link { display: inline-flex; align-items: center; gap: 4px; color: var(--link); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .jbk-link svg { inline-size: 14px; block-size: 14px; }
+
+:root[data-ui='ink'] .jbk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s3); margin: 0; }
+:root[data-ui='ink'] .jbk-stats > div { display: grid; gap: 4px; padding: var(--s4); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .jbk-stats dt { color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .jbk-stats dd small { color: var(--text-3); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .jbk-stats dd { margin: 0; color: var(--text); font: var(--w-title) var(--t-num) / 1.1 var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .jbk-stats dd[data-warn] { color: var(--err); }
+
+:root[data-ui='ink'] .jbk-part { display: grid; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .jbk-part-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); padding-block-end: var(--s2); border-block-end: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .jbk-part-head h2 { margin: 0; color: var(--text); font: var(--w-h) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .jbk-part-head p { margin: 0; max-inline-size: 70ch; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-find { inline-size: min(260px, 100%); }
+
+:root[data-ui='ink'] .jbk-sources { display: grid; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .jbk-sources > li { padding-block: var(--s3); }
+:root[data-ui='ink'] .jbk-sources > li + li { border-block-start: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .jbk-src-name { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .jbk-tier { padding: 1px 6px; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-cap) / 1.4 var(--font-ui); }
+
+:root[data-ui='ink'] .jbk-status { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .jbk-status[data-tone='ok'] .jbk-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .jbk-status[data-tone='err'] .jbk-dot { background-color: var(--err); }
+
+:root[data-ui='ink'] .jbk-tablewrap { position: relative; min-inline-size: 0; overflow-x: auto; }
+:root[data-ui='ink'] .jbk-tablewrap:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .jbk-table { inline-size: 100%; min-inline-size: 720px; border-collapse: collapse; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-table thead th { padding: 0 var(--s3) var(--s2) 0; color: var(--text-3); text-align: start; font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .jbk-table tbody :is(th, td) { padding: var(--s3) var(--s3) var(--s3) 0; border-block-start: var(--hair-w) solid var(--hair); color: var(--text); text-align: start; vertical-align: top; font-weight: var(--w-ui); }
+:root[data-ui='ink'] .jbk-table tbody th a { color: var(--text); font-weight: var(--w-label); text-decoration: none; }
+:root[data-ui='ink'] .jbk-table tbody th a:hover { color: var(--link); }
+:root[data-ui='ink'] .jbk-table tr[data-hidden] :is(th, td) { background-color: color-mix(in oklab, var(--surface-2) 60%, transparent); }
+:root[data-ui='ink'] .jbk-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s2); }
+
+:root[data-ui='ink'] .jbk-cards { display: grid; margin: 0; padding: 0; list-style: none; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .jbk-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s4) var(--s5); }
+:root[data-ui='ink'] .jbk-card + .jbk-card { border-block-start: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .jbk-card-main { display: grid; flex: 1 1 320px; gap: 2px; min-inline-size: 0; }
+:root[data-ui='ink'] .jbk-card-title { color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] a.jbk-card-title:hover { color: var(--link); }
+:root[data-ui='ink'] .jbk-domain { inline-size: 180px; }
+
+:root[data-ui='ink'] .jbk-notice { align-items: flex-start; }
+:root[data-ui='ink'] .jbk-notice .jbk-card-main { gap: var(--s2); }
+:root[data-ui='ink'] .jbk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s2) var(--s4); margin: 0; }
+:root[data-ui='ink'] .jbk-facts dt { color: var(--text-3); font: var(--w-ui) var(--t-cap) / var(--lh-cap) var(--font-ui); }
+:root[data-ui='ink'] .jbk-facts dd { margin: 0; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-table tbody th > a { color: var(--text); font-weight: var(--w-label); text-decoration: none; }
+
+/* Add opening (JobsAddInk.tsx): a calm form on one solid surface. */
+:root[data-ui='ink'] .jbk-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .jbk-form-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+@media (min-width: 720px) { :root[data-ui='ink'] .jbk-form-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:root[data-ui='ink'] .jbk-form-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding-block-start: var(--s2); }
+:root[data-ui='ink'] .jbk-search { position: relative; }
+:root[data-ui='ink'] .jbk-search > svg { position: absolute; inset-block-start: 50%; inset-inline-start: var(--s3); inline-size: 16px; block-size: 16px; color: var(--text-3); transform: translateY(-50%); pointer-events: none; }
+:root[data-ui='ink'] .jbk-search input { padding-inline-start: calc(var(--s3) + 24px); }
+:root[data-ui='ink'] .jbk-results { display: grid; margin: 0; padding: var(--s1); list-style: none; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-float); }
+:root[data-ui='ink'] .jbk-result { display: grid; gap: 2px; padding: var(--s2) var(--s3); border-radius: var(--r-sm); cursor: pointer; }
+:root[data-ui='ink'] .jbk-result[data-active] { background-color: var(--hover); }
+:root[data-ui='ink'] .jbk-picked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .jbk-picked .jbk-sub { flex: 1 1 auto; }
+:root[data-ui='ink'] .jbk-preview { display: grid; gap: var(--s3); padding: var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .jbk-preview h3 { margin: 0; color: var(--text); font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); text-wrap: balance; }
+:root[data-ui='ink'] .jbk-ok { margin: 0; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-warn { margin: 0; color: color-mix(in oklab, var(--warn) 72%, var(--text)); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-link svg { display: inline; inline-size: 12px; block-size: 12px; vertical-align: -1px; }
+
+/* Logos staff upload (JobsLogoInk.tsx) and the opening editor (JobsEditInk.tsx). */
+:root[data-ui='ink'] .jbk-logoctl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .jbk-logo { display: inline-grid; place-items: center; inline-size: 36px; block-size: 36px; flex: none; overflow: hidden; border-radius: var(--r-sm, 8px); background-color: #fff; box-shadow: var(--shadow-1); color: #111; font: var(--w-title) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .jbk-logo img { max-inline-size: 28px; max-block-size: 28px; object-fit: contain; }
+:root[data-ui='ink'] .jbk-file { max-inline-size: 100%; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbk-find-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .jbk-find-row > input { flex: 1 1 200px; min-inline-size: 0; }
+:root[data-ui='ink'] .jbk-subhead { margin: var(--s4) 0 var(--s2); color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }

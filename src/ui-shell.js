@@ -20,7 +20,7 @@ const PIN_TO_MAX = 300;
 const PIN_TITLE_MAX = 80;
 
 // The sidebar's areas a person may hide, in order (client nav.ts HIDEABLE_AREAS).
-const HIDEABLE_AREAS = ["courses", "gate", "practice", "community", "live", "progress", "saved"];
+const HIDEABLE_AREAS = ["courses", "gate", "practice", "community", "live", "career", "progress", "saved"];
 
 const obj = (raw) => (raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {});
 const bool = (v, d) => (typeof v === "boolean" ? v : d);
