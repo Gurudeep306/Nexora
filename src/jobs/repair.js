@@ -12,6 +12,10 @@ const { ensureJobsSchema } = require('./schema');
 
 const LOOKS_ESCAPED = /&(?:amp;)*lt;\/?(?:p|div|span|br|ul|ol|li|b|strong|h[1-6]|table|tr|td)\b/i;
 
+// Let the server answer requests between rows: reading a description is
+// cheerio work on the one thread, and 400 in a row blocked the live site.
+const breathe = (i) => (i % 4 === 3 ? new Promise((r) => setImmediate(r)) : null);
+
 /** Re-read descriptions that still show escaped tags. → { checked, fixed } */
 async function repairDescriptions({ limit = 5000 } = {}) {
   await ensureJobsSchema();
@@ -20,7 +24,8 @@ async function repairDescriptions({ limit = 5000 } = {}) {
     [limit],
   );
   let fixed = 0;
-  for (const r of rows) {
+  for (const [i, r] of rows.entries()) {
+    await breathe(i);
     if (!LOOKS_ESCAPED.test(r.description_html || '')) continue;
     const html = sanitize(r.description_html);
     if (html === r.description_html) continue;
@@ -44,7 +49,8 @@ async function recleanAll({ batch = 400 } = {}) {
   const after = Number(await get1('desc_clean_cursor')) || 0;
   const rows = await all('SELECT id, description_html FROM jobs_openings WHERE id > ? AND description_html IS NOT NULL ORDER BY id LIMIT ?', [after, batch]);
   let fixed = 0;
-  for (const r of rows) {
+  for (const [i, r] of rows.entries()) {
+    await breathe(i);
     const html = sanitize(r.description_html);
     if (html === r.description_html) continue;
     await run('UPDATE jobs_openings SET description_html = ?, sections = ? WHERE id = ?', [html, JSON.stringify(structure(html)), r.id]);
@@ -76,7 +82,8 @@ async function rereadFacts({ batch = 400 } = {}) {
   const after = Number(await get1('facts_cursor')) || 0;
   const rows = await all('SELECT id, title, type, level, exp_min, exp_max, exp_quote, pay_min, pay_max, pay_currency, pay_period, pay_quote, description_html FROM jobs_openings WHERE id > ? ORDER BY id LIMIT ?', [after, batch]);
   let changed = 0;
-  for (const r of rows) {
+  for (const [i, r] of rows.entries()) {
+    await breathe(i);
     const text = plainText(r.description_html || '');
     // Pay that came from our reading of the words (its quote is in the text) is read again; a board's own figure is kept.
     const fromWords = r.pay_quote && text.includes(String(r.pay_quote).trim().slice(0, 40));
