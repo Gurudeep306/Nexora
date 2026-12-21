@@ -231,6 +231,9 @@ function ensureJobsSchema() {
     if (!cols.has('flags')) await run('ALTER TABLE jobs_openings ADD COLUMN flags TEXT');
     if (!cols.has('flag_review')) await run('ALTER TABLE jobs_openings ADD COLUMN flag_review TEXT');
     if (!cols.has('close_reason')) await run('ALTER TABLE jobs_openings ADD COLUMN close_reason TEXT');
+    // What the company published (src_hash) and which reader read it (reader_v): src/jobs/pipeline.js.
+    if (!cols.has('src_hash')) await run('ALTER TABLE jobs_openings ADD COLUMN src_hash TEXT');
+    if (!cols.has('reader_v')) await run('ALTER TABLE jobs_openings ADD COLUMN reader_v INTEGER');
     await run('CREATE INDEX IF NOT EXISTS idx_jobs_openings_family ON jobs_openings(status, family)');
     // The queue (src/jobs/run.js): staff priority and quiet runs per company, and its settings.
     const ccols = new Set((await all('PRAGMA table_info(jobs_companies)')).map((c) => c.name));

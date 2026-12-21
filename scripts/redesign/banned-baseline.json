@@ -113,15 +113,6 @@
   "gradient": 5,
   "radius": 11
  },
- "client/src/components/effects/FeatureFx.tsx": {
-  "effects": 12
- },
- "client/src/components/effects/Specks.tsx": {
-  "effects": 5
- },
- "client/src/components/effects/Sprinkles.tsx": {
-  "effects": 9
- },
  "client/src/components/hand/hand-panel.css": {
   "dashed": 2,
   "radius": 1,
@@ -415,12 +406,6 @@
  "client/src/components/sc/toggle.tsx": {
   "motion": 1
  },
- "client/src/components/share/ShareSheet.tsx": {
-  "icons": 1
- },
- "client/src/components/share/share.css": {
-  "texture": 10
- },
  "client/src/components/shared/UserBadges.tsx": {
   "radius": 1
  },
@@ -609,13 +594,6 @@
   "icons": 1,
   "radius": 2
  },
- "client/src/components/today/Discover.tsx": {
-  "icons": 1
- },
- "client/src/components/today/today.css": {
-  "radius": 4,
-  "texture": 25
- },
  "client/src/components/topics/TopicChips.tsx": {
   "icons": 1
  },
@@ -743,26 +721,13 @@
   "radius": 1,
   "texture": 10
  },
- "client/src/gate/insights/TestLine.tsx": {
-  "radius": 1
- },
- "client/src/gate/insights/charts.tsx": {
-  "radius": 1
- },
  "client/src/gate/insights/exam-hall.css": {
   "gradient": 3,
   "radius": 1,
   "texture": 15
  },
- "client/src/gate/insights/gate-home.css": {
-  "radius": 5,
-  "texture": 20
- },
  "client/src/gate/insights/pyqs.css": {
   "radius": 6
- },
- "client/src/gate/insights/report.css": {
-  "radius": 4
  },
  "client/src/gate/insights/ui.tsx": {
   "radius": 1
@@ -1001,46 +966,6 @@
  },
  "client/src/pages/explain/ExplainPadPage.tsx": {
   "icons": 1
- },
- "client/src/pages/gate/GateAnalyticsPage.tsx": {
-  "radius": 4
- },
- "client/src/pages/gate/GateDailyPage.tsx": {
-  "dashed": 1,
-  "radius": 2
- },
- "client/src/pages/gate/GateHomePage.tsx": {
-  "effects": 3
- },
- "client/src/pages/gate/GateLeaderboardPage.tsx": {
-  "radius": 2
- },
- "client/src/pages/gate/GateLessonsPage.tsx": {
-  "icons": 1,
-  "radius": 1
- },
- "client/src/pages/gate/GateNotebookPage.tsx": {
-  "gradient": 1,
-  "radius": 1
- },
- "client/src/pages/gate/GatePlannerPage.tsx": {
-  "radius": 2
- },
- "client/src/pages/gate/GatePyqsPage.tsx": {
-  "icons": 1
- },
- "client/src/pages/gate/GateReviewPage.tsx": {
-  "radius": 1
- },
- "client/src/pages/gate/GateSyllabusPage.tsx": {
-  "radius": 4
- },
- "client/src/pages/gate/GateTestsPage.tsx": {
-  "icons": 1,
-  "radius": 2
- },
- "client/src/pages/gate/gate-lessons.css": {
-  "radius": 4
  },
  "client/src/pages/hand/hand.css": {
   "dashed": 2,

@@ -105,6 +105,27 @@
 :root[data-ui='ink'] [data-slot='empty-state'][data-kind='error'] [data-slot='empty-state-glyph'] { background-color: color-mix(in oklab, var(--err) 14%, transparent); color: var(--err); }
 :root[data-ui='ink'] [data-slot='empty-state-title'] { font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); }
 :root[data-ui='ink'] [data-slot='empty-state-description'] { max-inline-size: 480px; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+/* One look for every empty page (owner, 2026-12-21: empty pages looked different from each other):
+   like the drawn empty states (components/page/Illustrated.tsx), centred and open, with no box
+   around it; the glyph sits in a larger tile ringed by a soft halo of the area's colour. */
+:root[data-ui='ink'] [data-slot='empty-state'],
+:root[data-ui='ink'] [data-slot='empty-state'][data-align='start'] {
+  align-items: center;
+  justify-items: center;
+  padding: var(--s8) var(--s5);
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+:root[data-ui='ink'] [data-slot='empty-state'] [data-slot='empty-state-glyph'] {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--r-lg, 16px);
+  box-shadow: 0 0 0 8px color-mix(in oklab, var(--area-tint) 45%, transparent);
+  margin-block-end: var(--s4);
+}
+:root[data-ui='ink'] [data-slot='empty-state'] [data-slot='empty-state-description'] { margin-inline: auto; text-wrap: balance; }
+:root[data-ui='ink'] [data-slot='empty-state'] [data-slot='empty-state-action'] { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
 /* A panel or sheet already has its ground: no second panel there. */
 :root[data-ui='ink'] :is([role='dialog'], [data-slot='sheet-popup'], [data-slot='popover'], [data-slot='card'], .rp) [data-slot='empty-state'] { background: none; box-shadow: none; padding: var(--s6) var(--s4); }
 @media (max-width: 639.98px) {

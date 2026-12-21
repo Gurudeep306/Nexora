@@ -184,7 +184,10 @@ test('a post is plain, escaped text built from the employer\'s facts', () => {
   assert.match(p.text, /^<b>C\+\+ &lt;Engineer&gt; &amp; &quot;Lead&quot;<\/b>\nAcme &amp; Co · Pune, Remote · Hybrid\n\n<b>Experience:<\/b> 0–2 years\n<b>Pay:<\/b> ₹12–18 LPA\n<b>Apply by:<\/b> 15 Jan 2027/);
   // CTC in lakhs a year when the employer gives a rupee figure; a stipend a month for an internship.
   assert.deepEqual(T.payFact({ pay_min: 1200000, pay_max: 1850000, pay_currency: 'INR', pay_period: 'year' }), { label: 'CTC', value: '₹12–18.5 LPA' });
-  assert.deepEqual(T.payFact({ pay_min: 40000, pay_currency: 'INR', pay_period: 'month', level: 'internship' }), { label: 'Stipend', value: '₹40,000 a month' });
+  assert.deepEqual(T.payFact({ pay_min: 40000, pay_max: 40000, pay_currency: 'INR', pay_period: 'month', level: 'internship' }), { label: 'Stipend', value: '₹40,000 a month' });
+  // One end only: a floor or a top, and said so.
+  assert.equal(T.payFact({ pay_min: 800000, pay_currency: 'INR', pay_period: 'year' }).value, 'From ₹8 LPA');
+  assert.equal(T.payFact({ pay_max: 1000000, pay_currency: 'INR', pay_period: 'year' }).value, 'Up to ₹10 LPA');
   assert.equal(T.payFact({}), null, 'no pay given: none shown, never guessed');
   assert.deepEqual(T.hashtags({ level: 'entry', company: 'Tata Consultancy Services', places: JSON.stringify([{ city: 'Navi Mumbai' }]), family: 'data' }), ['#Fresher', '#NaviMumbai', '#DataAI', '#TataConsultancyServices']);
   assert.equal(p.parse_mode, 'HTML');
