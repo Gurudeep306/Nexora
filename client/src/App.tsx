@@ -23,8 +23,9 @@ import { useInk } from '@/lib/ink'
 import { RouteFocus } from '@/components/shell/RouteFocus'
 import { PageTitle } from '@/components/shell/PageTitle'
 import { bindUndoNavigation } from '@/lib/undo'
-import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
+import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, LabRoute } from '@/components/admin/AdminRoute'
 import { useSite } from '@/context/SiteContext'
+import { AiLabPage, EngineeringDesignPage, EngineeringStudioPage, KitPage } from '@/config/labs'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -99,10 +100,7 @@ const InboxPage = lazy(pageLoaders.InboxPage)
 const ProfilePage = lazy(pageLoaders.ProfilePage)
 const ThemeCentrePage = lazy(pageLoaders.ThemeCentrePage)
 const TeacherStudio = lazy(pageLoaders.TeacherStudio)
-const AiLabPage = lazy(pageLoaders.AiLabPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
-// Nexora Ink kit gallery (docs/redesign/01 §14.5): staff only, always in Ink.
-const KitPage = lazy(pageLoaders.KitPage)
 // The call bar and the quick chat load only once there is a call or the chat is opened.
 const OngoingCall = lazy(() => import('@/components/live/OngoingCall').then((m) => ({ default: m.OngoingCall })))
 const QuickChat = lazy(() => import('@/components/social/chat/QuickChat').then((m) => ({ default: m.QuickChat })))
@@ -360,7 +358,7 @@ const router = createBrowserRouter(
       <Route path="/download" element={<DownloadRoute />} />
       {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
       <Route path="/motion-lab" element={<MotionLabRoute />} />
-      <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
+      {KitPage && <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />}
       <Route element={<AppOrGuest />}>
         <Route path="/hub" element={<HubPage />} />
         <Route path="/problems" element={<ProblemsPage />} />
@@ -459,7 +457,7 @@ const router = createBrowserRouter(
         <Route path="/theme" element={<ThemeRoute />} />
         {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
         <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
-        <Route path="/ai-lab" element={<AiLabPage />} />
+        {AiLabPage && <Route path="/ai-lab" element={<AiLabPage />} />}
         <Route path="/admin" element={<AdminRoute />} />
         <Route path="/admin/:section" element={<AdminRoute />} />
         <Route path="/admin/:section/:record" element={<AdminRoute />} />
@@ -467,9 +465,9 @@ const router = createBrowserRouter(
         <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
         <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />
         <Route path="/engineering-preview" element={<EngineeringPreviewRoute />} />
-        <Route path="/engineering-studio" element={<EngineeringStudioRoute />} />
-        <Route path="/engineering-design" element={<EngineeringDesignRoute />} />
-        <Route path="/engineering-studio/:source/:lesson" element={<EngineeringStudioRoute />} />
+        {EngineeringStudioPage && <Route path="/engineering-studio" element={<LabRoute><EngineeringStudioPage /></LabRoute>} />}
+        {EngineeringDesignPage && <Route path="/engineering-design" element={<LabRoute><EngineeringDesignPage /></LabRoute>} />}
+        {EngineeringStudioPage && <Route path="/engineering-studio/:source/:lesson" element={<LabRoute><EngineeringStudioPage /></LabRoute>} />}
         {/* Nexora Engineering (BLUEPRINT.md §5): one set of addresses under /engineering; Courses' address only redirects. */}
         <Route path="/engineering" element={<EngineeringPage />} />
         <Route path="/engineering/:slug" element={<EngineeringPage />} />

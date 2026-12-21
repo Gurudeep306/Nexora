@@ -260,17 +260,18 @@ export interface StaffItem {
   label: string
   to: string
   staffOnly: true
-  /** Only in development builds (the route exists only there). */
+  /** Listed only in development builds, never on the live site. */
   devOnly?: boolean
   owns: (path: string) => boolean
 }
 
 export const STAFF_ITEMS: readonly StaffItem[] = [
   { id: 'admin', label: 'Admin', to: '/admin', staffOnly: true, owns: (p) => under(p, '/admin') },
-  { id: 'engineering-studio', label: 'Engineering studio', to: '/engineering-studio', staffOnly: true, owns: (p) => under(p, '/engineering-studio') },
-  { id: 'engineering-design', label: 'Engineering design', to: '/engineering-design', staffOnly: true, owns: (p) => under(p, '/engineering-design') },
-  { id: 'ai-lab', label: 'AI lab', to: '/ai-lab', staffOnly: true, owns: (p) => under(p, '/ai-lab') },
-  { id: 'kit', label: 'Kit gallery', to: '/kit', staffOnly: true, owns: (p) => under(p, '/kit') },
+  // Off the live site since 2026-12-21 (owner's choice; config/labs.ts).
+  { id: 'engineering-studio', label: 'Engineering studio', to: '/engineering-studio', staffOnly: true, devOnly: true, owns: (p) => under(p, '/engineering-studio') },
+  { id: 'engineering-design', label: 'Engineering design', to: '/engineering-design', staffOnly: true, devOnly: true, owns: (p) => under(p, '/engineering-design') },
+  { id: 'ai-lab', label: 'AI lab', to: '/ai-lab', staffOnly: true, devOnly: true, owns: (p) => under(p, '/ai-lab') },
+  { id: 'kit', label: 'Kit gallery', to: '/kit', staffOnly: true, devOnly: true, owns: (p) => under(p, '/kit') },
   // Motion lab goes to staff on the live site (OWNER-REVIEW 42) once its route ships there (phase 7).
   { id: 'motion-lab', label: 'Motion lab', to: '/motion-lab', staffOnly: true, devOnly: true, owns: (p) => under(p, '/motion-lab') },
   { id: 'viz-lab', label: 'Viz lab', to: '/viz-lab', staffOnly: true, devOnly: true, owns: (p) => under(p, '/viz-lab') },
@@ -448,7 +449,7 @@ const OUTSIDE: [RegExp, (m: RegExpExecArray) => Crumb[]][] = [
   [/^\/admin\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Admin', to: '/admin' }, { label: ADMIN_TITLES[m[1]] ?? humanize(m[1]), to: m[2] ? `/admin/${m[1]}` : undefined }, ...(m[2] ? [{ label: decodeURIComponent(m[2]) }] : [])]],
   [/^\/kit\/?$/, () => [{ label: 'Kit gallery' }]],
   [/^\/ai-lab\/?$/, () => [{ label: 'AI lab' }]],
-  [/^\/engineering-studio(?:\/([^/]+)\/([^/]+))?/, (m) => [{ label: 'Engineering studio', to: m[1] ? '/engineering-studio' : undefined }, ...(m[2] ? [{ label: humanize(m[2]) }] : [])]],
+  [/^\/engineering-studio(?:\/([^/]+)\/([^/]+))?/, (m) => [{ label: 'Engineering studio' }, ...(m[2] ? [{ label: humanize(m[2]) }] : [])]],
   [/^\/engineering-design\/?$/, () => [{ label: 'Engineering design' }]],
   [/^\/engineering-preview\/?$/, () => [{ label: 'Engineering preview' }]],
   [/^\/engineering-prototype\/?$/, () => [{ label: 'Engineering prototype' }]],

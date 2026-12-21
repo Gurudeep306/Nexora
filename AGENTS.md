@@ -137,6 +137,13 @@ from a range, since test files run in parallel and a clash fails the run.
   new style under `:root[data-ui='ink']`. The rules below about the Dock,
   box materials, `FeatureFx`, the Field Journal kit and the old landing
   files describe the old look still in the code; don't build on them.
+- **The builders' pages are off the website (owner, 2026-12-21).** The AI lab
+  (`/ai-lab`), the kit gallery (`/kit`), the Engineering studio
+  (`/engineering-studio`) and Engineering design (`/engineering-design`) have
+  no menu item, search result or address on the live site, for staff too.
+  Their code stays: `LABS_OPEN` in `client/src/config/labs.ts` opens them in
+  `npm run client:dev` and in a build made with `VITE_LABS=1` (the browser
+  checks in CI). Never link to them from a page (`tests/labs-off-site.test.js`).
 - **The premium polish (owner's brief, 2026-12-18: rich and premium, not
   plain).** Plan, audit and the three lanes' prompts:
   `docs/redesign/polish/PROMPTS.md`; research notes per page in

@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { lazy, type ReactNode } from 'react'
 import { LoadingBlock } from '@/components/ui'
 import { useSite } from '@/context/SiteContext'
 import { pageLoaders } from '@/routes'
@@ -8,8 +8,6 @@ const AuthorProblemPage = lazy(pageLoaders.AuthorProblemPage)
 const EngineeringPrototypePage = lazy(pageLoaders.EngineeringPrototypePage)
 const EngineeringGalleryPage = lazy(pageLoaders.EngineeringGalleryPage)
 const EngineeringPreviewPage = lazy(pageLoaders.EngineeringPreviewPage)
-const EngineeringStudioPage = lazy(pageLoaders.EngineeringStudioPage)
-const EngineeringDesignPage = lazy(pageLoaders.EngineeringDesignPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
 
 /**
@@ -92,8 +90,8 @@ export function EngineeringPreviewRoute() {
   return <EngineeringPreviewPage />
 }
 
-/** /engineering-studio: the lesson studio (P10): every lesson, its checks, key events and text, and the health job. Staff only. */
-export function EngineeringStudioRoute() {
+/** The Engineering studio and Engineering design (App.tsx, only where config/labs.ts opens them): staff only, else the 404 page. */
+export function LabRoute({ children }: { children: ReactNode }) {
   const { status, loading, isStaff } = useSite()
   if (loading && !status) {
     return (
@@ -103,19 +101,5 @@ export function EngineeringStudioRoute() {
     )
   }
   if (!isStaff) return <NotFoundPage />
-  return <EngineeringStudioPage />
-}
-
-/** /engineering-design: the Design Studio (P43). Staff only until the course is presented (P30). */
-export function EngineeringDesignRoute() {
-  const { status, loading, isStaff } = useSite()
-  if (loading && !status) {
-    return (
-      <div className="py-8" aria-busy="true">
-        <LoadingBlock rows={6} />
-      </div>
-    )
-  }
-  if (!isStaff) return <NotFoundPage />
-  return <EngineeringDesignPage />
+  return children
 }

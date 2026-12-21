@@ -69,17 +69,13 @@ export const pageLoaders = {
   WelcomePage: () => import('@/pages/WelcomePage'),
   ThemeCentrePage: () => import('@/pages/ThemeCentrePage'),
   TeacherStudio: () => import('@/voice/teacher/TeacherStudio'),
-  AiLabPage: () => import('@/pages/AiLabPage'),
   NotFoundPage: () => import('@/pages/NotFoundPage'),
   AdminPage: () => import('@/pages/AdminPage'),
   EngineeringPrototypePage: () => import('@/pages/engineering/prototype/EngineeringPrototypePage'),
   EngineeringGalleryPage: () => import('@/pages/engineering/gallery/EngineeringGalleryPage'),
   EngineeringPreviewPage: () => import('@/pages/engineering/preview/EngineeringPreviewPage'),
-  EngineeringStudioPage: () => import('@/pages/engineering/Studio'),
-  EngineeringDesignPage: () => import('@/pages/engineering/design/DesignStudioPage'),
   EngineeringPage: () => import('@/pages/engineering/EngineeringPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
-  KitPage: () => import('@/pages/kit/KitPage'),
 } satisfies Record<string, Loader>
 
 /** First path segment → the chunk(s) that route renders. */
