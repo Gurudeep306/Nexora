@@ -488,6 +488,8 @@ async function housekeeping() {
     }
     // Expired openings closed, old ones deleted, suspicious ones flagged for staff (src/jobs/upkeep.js).
     await require('./upkeep').sweep().catch((e) => console.warn('[jobs] upkeep failed:', e.message));
+    // New openings posted to the Telegram channel, when staff connected one (src/jobs/telegram.js).
+    await require('./telegram').step().catch((e) => console.warn('[jobs] telegram failed:', e.message));
     // Openings staff added by hand: closed at their Apply by or check-by date (src/jobs/manual.js).
     await require('./manual').closeExpired().catch((e) => console.warn('[jobs] manual sweep failed:', e.message));
     // Logos fetched ahead of time and kept in the database (src/jobs/logo.js).

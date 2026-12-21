@@ -25,12 +25,13 @@ import { AddOpeningTab } from './JobsAddInk'
 import { EditOpeningTab } from './JobsEditInk'
 import { FetchTab } from './JobsFetchInk'
 import { CheckTab } from './JobsCheckInk'
+import { TelegramTab } from './JobsTelegramInk'
 import { CompanyLogoControl } from './JobsLogoInk'
 import './jobs-admin-ink.css'
 
-const TABS = ['overview', 'fetch', 'check', 'companies', 'add', 'edit', 'review', 'notices', 'pending', 'reports'] as const
+const TABS = ['overview', 'fetch', 'check', 'telegram', 'companies', 'add', 'edit', 'review', 'notices', 'pending', 'reports'] as const
 type Tab = (typeof TABS)[number]
-const TAB_NAME: Record<Tab, string> = { overview: 'Overview', fetch: 'Fetching', check: 'Check', companies: 'Companies', add: 'Add opening', edit: 'Edit opening', review: 'Review', notices: 'PSU notices', pending: 'Board companies', reports: 'Reports' }
+const TAB_NAME: Record<Tab, string> = { overview: 'Overview', fetch: 'Fetching', check: 'Check', telegram: 'Telegram', companies: 'Companies', add: 'Add opening', edit: 'Edit opening', review: 'Review', notices: 'PSU notices', pending: 'Board companies', reports: 'Reports' }
 
 interface Source { id: string; label: string; tier: number; enabled: number; last_run: string | null; last_ok: string | null; last_count: number | null; last_error: string | null; terms_note: string | null }
 interface Company { id: string; name: string; domain: string | null; ats_kind: string; state: string; last_run: string | null; last_ok: string | null; last_error: string | null; error_streak: number; open_count: number; india_count: number; logo_source?: string | null; has_logo?: number }
@@ -504,6 +505,8 @@ export function JobsInk() {
         <FetchTab onChange={d.refetch} />
       ) : tab === 'check' ? (
         <CheckTab onChange={d.refetch} />
+      ) : tab === 'telegram' ? (
+        <TelegramTab />
       ) : tab === 'edit' ? (
         <EditOpeningTab onChange={d.refetch} />
       ) : tab === 'review' ? (

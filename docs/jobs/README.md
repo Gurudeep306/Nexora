@@ -1285,6 +1285,24 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
 
 ### Done (server)
 
+- **Telegram channel (2026-12-21, owner's ask; `src/jobs/telegram.js`,
+  Admin → Jobs → Telegram)**: new openings are posted to the owner's own
+  channel by the owner's own bot through Telegram's free Bot API, every 10
+  minutes on the housekeeping tick. Staff connect it once (the token is
+  sealed with `src/vault.js` in core `site_settings` key `jobs_telegram`;
+  only its last four characters come back; a new token or channel is checked
+  with `getMe`, `getChat` and `getChatMember` before it is saved). Only what
+  the site shows is posted (open, past review, not past its last date, not
+  waiting on Check, company not hidden), filtered by India, job family and
+  level; never an old backlog (switching on or a new channel starts from the
+  newest id, `tg_floor` in `jobs_settings`; nothing older than 3 days); never
+  twice (`jobs_telegram_sent`, jobs store; one post per company and title);
+  at most `perRun` a tick and `perDay` a day (India's day), the rest in one
+  round-up every few hours. Each post is the employer's facts (title,
+  company, places, experience, pay as quoted, last date) and a link to the
+  opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
+  switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
+  (Telegram faked).
 - **Fetching v2 (2026-12-21, research `docs/jobs/research/fetching.md`)**:
   job data lives in a **local file on the server** (store `jobs`,
   `JOBS_DB_FILE`, default `data/jobs.db`; `src/db-stores.js` `localStores`),
