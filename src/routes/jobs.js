@@ -674,6 +674,12 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (action === 'save') out = await T.save(b, who(req));
       else if (action === 'test') out = await T.testPost();
       else if (action === 'post') out = await T.step({ force: true });
+      else if (action === 'send') {
+        // Jobs chosen by hand: now, or from a time, `every` minutes apart.
+        const ids = Array.isArray(b.ids) ? b.ids.slice(0, 100) : [];
+        out = await T.enqueue(ids, { at: b.at || null, every: b.every, again: !!b.again, by: who(req) });
+      } else if (action === 'cancel') out = await T.cancelQueued(b.id);
+      else if (action === 'delete') out = await T.deletePost(b.openingId);
       else return res.status(400).json({ error: 'Unknown action.' });
       // Never write the token to the audit log.
       const { token, ...logged } = b;
@@ -684,6 +690,27 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (/^Telegram/.test(e.message || '')) return res.status(502).json({ error: e.message });
       next(e);
     }
+  });
+
+  // Jobs to send by hand (the site's own filters), and what a post will look like.
+  router.get('/api/jobs/admin/telegram/jobs', staff, async (req, res, next) => {
+    try { res.set('Cache-Control', 'no-store'); res.json(await require('../jobs/telegram').pickList(req.query)); } catch (e) { next(e); }
+  });
+  router.get('/api/jobs/admin/telegram/preview/:id', staff, async (req, res, next) => {
+    try {
+      const id = idParam(req.params.id);
+      if (!id) return res.status(404).json({ error: 'Not found' });
+      res.json(await require('../jobs/telegram').preview(id));
+    } catch (e) { if (e.status) return res.status(e.status).json({ error: e.message }); next(e); }
+  });
+  router.get('/api/jobs/admin/telegram/card/:id', staff, async (req, res, next) => {
+    try {
+      const id = idParam(String(req.params.id).replace(/\.png$/, ''));
+      if (!id) return res.status(404).end();
+      const png = await require('../jobs/telegram').previewPng(id);
+      res.set({ 'Content-Type': 'image/png', 'Cache-Control': 'private, max-age=300', 'X-Content-Type-Options': 'nosniff' });
+      res.end(png);
+    } catch (e) { if (e.status) return res.status(e.status).end(); next(e); }
   });
 
   // Logos: how many companies have one, and fetch the missing ones now (src/jobs/logo.js).

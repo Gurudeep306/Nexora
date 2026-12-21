@@ -754,7 +754,9 @@ the model farm.
   (expired closed, old deleted, suspicious flagged for Admin → Jobs → Check).
   New openings can post themselves to the owner's Telegram channel
   (`src/jobs/telegram.js`, Admin → Jobs → Telegram; token sealed, filters,
-  per-tick and per-day limits, never twice, never an old backlog).
+  per-tick and per-day limits, never twice, never an old backlog), each as a
+  picture card (`src/jobs/tgcard.js`) with its details; staff also pick any
+  job and send it now or on a schedule, and closed jobs' posts say Closed.
   A statement may not join a jobs table with a core one (trackers, reports,
   hand-added rows live in core): match rows with `src/jobs/keys.js`.
   Progress and what is left: `docs/jobs/README.md` §19. Its

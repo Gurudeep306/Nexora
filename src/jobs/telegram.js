@@ -47,6 +47,12 @@ const DEFAULTS = {
   perRun: 6,
   perDay: 40,
   digestHours: 3,
+  // How each job looks: 'card' (a picture with the logo and the facts, and the
+  // details as its caption) or 'text' (the details alone).
+  style: 'card',
+  hashtags: true,
+  // Edit a post to say "Closed" once its opening closes.
+  markClosed: true,
 };
 
 let busy = false;
@@ -89,6 +95,9 @@ function publicView(c) {
     perRun: c.perRun,
     perDay: c.perDay,
     digestHours: c.digestHours,
+    style: c.style === 'text' ? 'text' : 'card',
+    hashtags: c.hashtags !== false,
+    markClosed: c.markClosed !== false,
     lastError: c.lastError || null,
     lastErrorAt: c.lastErrorAt || null,
     options: {
@@ -104,14 +113,16 @@ async function settings() {
 
 /* ── The Bot API ────────────────────────────────────────────────────────── */
 
-async function call(token, method, body, { fetchImpl = globalThis.fetch } = {}) {
+async function call(token, method, body, { fetchImpl = globalThis.fetch, timeoutMs = 15000 } = {}) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 15000);
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  const form = typeof FormData !== 'undefined' && body instanceof FormData;
   try {
     const r = await fetchImpl(`${API}/bot${token}/${method}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body || {}),
+      // A picture goes as multipart form data (fetch sets its boundary); everything else as JSON.
+      headers: form ? undefined : { 'content-type': 'application/json' },
+      body: form ? body : JSON.stringify(body || {}),
       signal: ctrl.signal,
     });
     const j = await r.json().catch(() => ({}));
@@ -123,7 +134,7 @@ async function call(token, method, body, { fetchImpl = globalThis.fetch } = {}) 
     }
     return j.result;
   } catch (e) {
-    if (e.name === 'AbortError') throw new Error('Telegram did not answer in 15 seconds. Try again in a minute.');
+    if (e.name === 'AbortError') throw new Error(`Telegram did not answer in ${Math.round(timeoutMs / 1000)} seconds. Try again in a minute.`);
     // No answer at all (network down, host refused): say so plainly.
     if (!e.code) throw new Error('Telegram could not be reached from the server. Try again in a minute.');
     // Never let the token reach a log or the admin page.
@@ -192,6 +203,9 @@ async function save(body = {}, by = null, opts = {}) {
   if (body.perRun != null) next.perRun = clampInt(body.perRun, 1, 15, DEFAULTS.perRun);
   if (body.perDay != null) next.perDay = clampInt(body.perDay, 1, 200, DEFAULTS.perDay);
   if (body.digestHours != null) next.digestHours = clampInt(body.digestHours, 0, 24, DEFAULTS.digestHours);
+  if (body.style != null) next.style = body.style === 'text' ? 'text' : 'card';
+  if (body.hashtags != null) next.hashtags = !!body.hashtags;
+  if (body.markClosed != null) next.markClosed = !!body.markClosed;
   if (body.enabled != null) next.enabled = !!body.enabled;
   if (next.enabled && !(next.token && next.chat)) throw fail('Connect a bot and a channel first.');
   // Start from now when switched on or pointed at a new channel.
@@ -212,6 +226,25 @@ async function ensureTables() {
     message_id INTEGER
   )`);
   await run('CREATE INDEX IF NOT EXISTS idx_jobs_telegram_sent_at ON jobs_telegram_sent(at)');
+  // v2: what the post showed (so a closed job's post can still be edited after
+  // the opening is gone), how it was sent, and when it was marked closed or deleted.
+  const cols = new Set((await all('PRAGMA table_info(jobs_telegram_sent)')).map((c) => c.name));
+  for (const [name, type] of [['title_snap', 'TEXT'], ['company_snap', 'TEXT'], ['mode', 'TEXT'], ['closed_at', 'TEXT'], ['deleted_at', 'TEXT'], ['by_user', 'TEXT']]) {
+    if (!cols.has(name)) await run(`ALTER TABLE jobs_telegram_sent ADD COLUMN ${name} ${type}`);
+  }
+  // Jobs staff chose to send: now, or at a time they set.
+  await run(`CREATE TABLE IF NOT EXISTS jobs_telegram_queue (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    opening_id INTEGER NOT NULL,
+    send_at TEXT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'waiting',
+    again INTEGER NOT NULL DEFAULT 0,
+    added_by TEXT,
+    added_at TEXT NOT NULL,
+    sent_at TEXT,
+    error TEXT
+  )`);
+  await run('CREATE INDEX IF NOT EXISTS idx_jobs_telegram_queue_due ON jobs_telegram_queue(state, send_at)');
 }
 
 async function setting(key) {
@@ -232,7 +265,33 @@ async function setFloor() {
 /** India's date, so "a day" matches the owner's. */
 const indiaDay = (ms = Date.now()) => new Date(ms + 5.5 * 3600e3).toISOString().slice(0, 10);
 
-/* ── Choosing what to post ──────────────────────────────────────────────── */
+/* ── Reading an opening ─────────────────────────────────────────────────── */
+
+const OPENING_COLS = `o.id, o.title, o.title_key, o.company_id, c.name AS company, c.kind AS company_kind, o.places, o.in_india, o.remote,
+  o.workplace, o.level, o.type, o.family, o.pay_min, o.pay_max, o.pay_currency, o.pay_period, o.pay_quote, o.exp_min, o.exp_max,
+  o.closes_at, o.first_seen, o.posted_at, o.source_id, o.skills, o.status, o.review_state, o.flags, o.flag_review, c.state AS company_state, c.domain AS company_domain`;
+
+/** Openings by id, with their company (one jobs-store statement). */
+async function openingsById(ids) {
+  const list = [...new Set(ids.map(Number).filter((n) => Number.isInteger(n) && n > 0))];
+  const out = new Map();
+  for (let i = 0; i < list.length; i += 200) {
+    const part = list.slice(i, i + 200);
+    const rows = await all(`SELECT ${OPENING_COLS} FROM jobs_openings o JOIN jobs_companies c ON c.id = o.company_id WHERE o.id IN (${part.map(() => '?').join(',')})`, part);
+    for (const r of rows) out.set(Number(r.id), r);
+  }
+  return out;
+}
+
+/** Shown on the site right now (the same rule as the feed): only those are ever posted. */
+function visible(o, now = Date.now()) {
+  if (!o || o.status !== 'open' || !['none', 'approved'].includes(o.review_state) || o.company_state === 'hidden') return false;
+  if (o.closes_at && Date.parse(o.closes_at) < now) return false;
+  const flagged = o.flags && o.flags !== '[]' && o.flag_review !== 'kept';
+  return !flagged;
+}
+
+/* ── Choosing what to post automatically ────────────────────────────────── */
 
 async function candidates(c, now = Date.now()) {
   await ensureTables();
@@ -260,8 +319,7 @@ async function candidates(c, now = Date.now()) {
     args.push(...c.levels);
   }
   return all(
-    `SELECT o.id, o.title, o.title_key, o.company_id, c.name AS company, o.places, o.in_india, o.remote, o.workplace, o.level, o.type,
-            o.pay_quote, o.exp_min, o.exp_max, o.closes_at, o.first_seen, o.source_id
+    `SELECT ${OPENING_COLS}
        FROM jobs_openings o
        JOIN jobs_companies c ON c.id = o.company_id
        LEFT JOIN jobs_telegram_sent s ON s.opening_id = o.id
@@ -271,68 +329,190 @@ async function candidates(c, now = Date.now()) {
   );
 }
 
-/* ── Writing the posts ──────────────────────────────────────────────────── */
+/* ── What a post says ───────────────────────────────────────────────────── */
+
+const KIND = { psu: 'PSU', govt: 'Government', startup: 'Startup', product: 'Product company', enterprise: 'Enterprise', service: 'IT services', studio: 'Studio', trading: 'Trading firm' };
+const FAMILY_SHORT = { software: 'Software', data: 'Data and AI', it: 'IT and cloud', hardware: 'Hardware' };
+const FAMILY_TAG = { software: 'Software', data: 'DataAI', it: 'Cloud', hardware: 'Hardware' };
+const TYPE = { fulltime: 'Full time', internship: 'Internship', contract: 'Contract', parttime: 'Part time', apprentice: 'Apprenticeship' };
+const LEVEL_TAG = { internship: 'Internship', entry: 'Fresher', junior: 'Junior', mid: 'MidLevel', senior: 'Senior', lead: 'Lead', manager: 'Manager', director: 'Director' };
+
+function parse(json, d) {
+  try { return JSON.parse(json || '') ?? d; } catch { return d; }
+}
+
+function placeList(o) {
+  const places = parse(o.places, []);
+  return [...new Set(places.map((p) => (p.remote ? 'Remote' : p.city || p.text)).filter(Boolean))];
+}
 
 function placeText(o) {
-  let places = [];
-  try { places = JSON.parse(o.places || '[]'); } catch { /* stored by us */ }
-  const names = [...new Set(places.map((p) => (p.remote ? 'Remote' : p.city || p.text)).filter(Boolean))];
+  const names = placeList(o);
   const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3} more` : '');
   const mode = o.workplace === 'remote' ? 'Remote' : o.workplace === 'hybrid' ? 'Hybrid' : '';
   return [shown, mode && !shown.includes(mode) ? mode : ''].filter(Boolean).join(' · ');
 }
 
 function expText(o) {
-  if (o.level === 'internship' || o.type === 'internship') return 'Internship';
-  if (o.exp_min == null && o.exp_max == null) return o.level === 'entry' ? 'Freshers' : '';
+  if (o.exp_min == null && o.exp_max == null) {
+    if (o.level === 'internship' || o.type === 'internship') return 'Internship';
+    return o.level === 'entry' ? 'Freshers' : '';
+  }
   const n = (x) => String(Math.round(x * 10) / 10);
   if (o.exp_min != null && o.exp_max != null && o.exp_max !== o.exp_min) return `${n(o.exp_min)}–${n(o.exp_max)} years`;
   const v = o.exp_min ?? o.exp_max;
   return v === 0 ? 'Freshers' : `${n(v)}+ years`;
 }
 
-const dateText = (iso) => {
+/** Pay as a fact: CTC in lakhs a year, a monthly stipend, or the employer's own figure. */
+function payFact(o) {
+  const intern = o.level === 'internship' || o.type === 'internship';
+  const lo = o.pay_min;
+  const hi = o.pay_max;
+  if (lo != null || hi != null) {
+    const range = (f) => {
+      const a = lo != null ? f(lo) : null;
+      const b = hi != null ? f(hi) : null;
+      return a && b && a !== b ? `${a}–${b}` : a || b;
+    };
+    if (o.pay_currency === 'INR' && o.pay_period === 'year') {
+      const lakh = (n) => String(+(n / 1e5).toFixed(n % 1e5 ? 1 : 0));
+      return { label: 'CTC', value: `₹${range(lakh)} LPA` };
+    }
+    if (o.pay_currency === 'INR' && o.pay_period === 'month') {
+      return { label: intern ? 'Stipend' : 'Pay', value: `₹${range((n) => Math.round(n).toLocaleString('en-IN'))} a month` };
+    }
+    const sym = { USD: '$', GBP: '£', EUR: '€', SGD: 'S$', CAD: 'C$', AUD: 'A$', INR: '₹' }[o.pay_currency] || `${o.pay_currency || ''} `;
+    const per = o.pay_period === 'month' ? ' a month' : o.pay_period === 'hour' ? ' an hour' : ' a year';
+    return { label: 'Pay', value: `${sym}${range((n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n)))}${per}` };
+  }
+  if (o.pay_quote) return { label: intern ? 'Stipend' : 'Pay', value: String(o.pay_quote).replace(/\s+/g, ' ').trim().slice(0, 60) };
+  return null;
+}
+
+const dateText = (iso, year = true) => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'Asia/Kolkata' });
 };
 
 const jobUrl = (o) => `${siteBase()}/jobs/${o.id}`;
+const tagWord = (s) => String(s || '').normalize('NFKD').replace(/[^A-Za-z0-9]+(.)?/g, (_m, ch) => (ch ? ch.toUpperCase() : '')).replace(/^[^A-Za-z]+/, '').slice(0, 28);
 
-/** One opening as a Telegram post (HTML parse mode). */
-function postFor(o) {
-  const lines = [`<b>${esc(o.title)}</b>`, esc(o.company)];
-  const place = placeText(o);
-  if (place) lines.push(esc(place));
+/** The hashtags readers search the channel by. */
+function hashtags(o) {
+  const tags = [];
+  if (LEVEL_TAG[o.level]) tags.push(LEVEL_TAG[o.level]);
+  else if (o.type === 'internship') tags.push('Internship');
+  if (o.workplace === 'remote' || o.remote) tags.push('Remote');
+  const city = placeList(o).find((p) => p !== 'Remote');
+  if (city) tags.push(tagWord(city));
+  if (FAMILY_TAG[o.family]) tags.push(FAMILY_TAG[o.family]);
+  if (o.company) tags.push(tagWord(o.company));
+  return [...new Set(tags.filter((t) => t && t.length > 1))].slice(0, 6).map((t) => `#${t}`);
+}
+
+/** The picture's content. */
+function cardFor(o, logo = null) {
   const facts = [];
   const exp = expText(o);
-  if (exp) facts.push(`Experience: ${esc(exp)}`);
-  if (o.pay_quote) facts.push(`Pay: ${esc(String(o.pay_quote).replace(/\s+/g, ' ').slice(0, 90))}`);
-  if (o.closes_at) facts.push(`Apply by: ${esc(dateText(o.closes_at))}`);
-  if (facts.length) lines.push('', ...facts);
-  lines.push('', `<a href="${esc(jobUrl(o))}">View and apply on NexoraGuru</a>`);
+  if (exp) facts.push({ label: 'Experience', value: exp });
+  const pay = payFact(o);
+  if (pay) facts.push(pay);
+  const names = placeList(o);
+  if (names.length) facts.push({ label: 'Location', value: names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0] });
+  if (o.closes_at) facts.push({ label: 'Apply by', value: dateText(o.closes_at, false) });
+  if (facts.length < 4 && TYPE[o.type] && !(o.type === 'internship' && exp === 'Internship')) facts.push({ label: 'Type', value: TYPE[o.type] });
+  if (facts.length < 4 && (o.workplace === 'hybrid' || o.workplace === 'remote')) facts.push({ label: 'Work mode', value: o.workplace === 'hybrid' ? 'Hybrid' : 'Remote' });
+  const skills = parse(o.skills, []).map((x) => x?.name).filter(Boolean);
+  const tags = [FAMILY_SHORT[o.family], ...skills.slice(0, 3)].filter(Boolean);
+  const fresh = Date.now() - Date.parse(o.first_seen || '') < 2 * 86400e3;
+  const badge = o.level === 'internship' || o.type === 'internship' ? 'Internship' : o.level === 'entry' ? 'Entry level' : fresh ? 'New' : null;
+  const sub = [KIND[o.company_kind], names[0]].filter(Boolean).join(' · ');
+  return { title: o.title, company: o.company, sub, facts, tags, badge, logo };
+}
+
+/** The post's text: a photo caption (Telegram allows 1,024 characters) or a message. */
+function captionFor(o, c = {}) {
+  const head = [`<b>${esc(o.title)}</b>`, esc([o.company, placeText(o)].filter(Boolean).join(' · '))];
+  const facts = [];
+  const exp = expText(o);
+  if (exp) facts.push(`<b>Experience:</b> ${esc(exp)}`);
+  const pay = payFact(o);
+  if (pay) facts.push(`<b>${pay.label}:</b> ${esc(pay.value)}`);
+  if (TYPE[o.type]) facts.push(`<b>Type:</b> ${esc(TYPE[o.type])}`);
+  if (o.closes_at) facts.push(`<b>Apply by:</b> ${esc(dateText(o.closes_at))}`);
+  const skills = parse(o.skills, []).map((x) => x?.name).filter(Boolean).slice(0, 6);
+  const tags = c.hashtags === false ? [] : hashtags(o);
+  const build = (withSkills) => [
+    ...head,
+    '',
+    ...facts,
+    ...(withSkills && skills.length ? [`<b>Skills:</b> ${esc(skills.join(', '))}`] : []),
+    '',
+    `<a href="${esc(jobUrl(o))}">Details and apply on NexoraGuru</a>`,
+    ...(tags.length ? ['', tags.join(' ')] : []),
+  ].join('\n');
+  let text = build(true);
+  // Telegram counts the text without the tags.
+  const plain = (t) => t.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot);/g, ' ');
+  if (plain(text).length > 1000) text = build(false);
+  return text;
+}
+
+function buttonsFor(o) {
+  const url = jobUrl(o);
+  const share = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`${o.title} at ${o.company}`)}`;
   return {
-    text: lines.join('\n'),
-    parse_mode: 'HTML',
-    link_preview_options: { is_disabled: true },
-    reply_markup: { inline_keyboard: [[{ text: 'View job', url: jobUrl(o) }]] },
+    inline_keyboard: [
+      [{ text: 'Apply on NexoraGuru', url }],
+      [{ text: 'Share', url: share }, { text: 'More jobs', url: `${siteBase()}/jobs` }],
+    ],
   };
+}
+
+/** One opening as a text post (also the fallback when a picture cannot be drawn). */
+function postFor(o, c = {}) {
+  return { text: captionFor(o, c), parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: buttonsFor(o) };
 }
 
 /** The round-up of openings that did not get their own post. */
 function digestFor(list, extra, c) {
   const show = list.slice(0, 20);
-  const lines = [`<b>${list.length + extra} more new tech ${list.length + extra === 1 ? 'job' : 'jobs'}${c.india ? ' in India' : ''}</b>`, ''];
-  for (const o of show) lines.push(`• <a href="${esc(jobUrl(o))}">${esc(o.title)}</a> · ${esc(o.company)}`);
-  const rest = list.length + extra - show.length;
+  const n = list.length + extra;
+  const lines = [`<b>${n} more new tech ${n === 1 ? 'job' : 'jobs'}${c.india ? ' in India' : ''}</b>`, ''];
+  for (const o of show) {
+    const exp = expText(o);
+    lines.push(`• <a href="${esc(jobUrl(o))}">${esc(o.title)}</a> · ${esc(o.company)}${exp ? ` · ${esc(exp)}` : ''}`);
+  }
+  const rest = n - show.length;
   // The jobs page shows India by default; ?where=world shows every country.
   const page = `${siteBase()}/jobs${c.india ? '' : '?where=world'}`;
   lines.push('', rest > 0 ? `<a href="${esc(page)}">${rest} more on NexoraGuru</a>` : `<a href="${esc(page)}">All jobs on NexoraGuru</a>`);
   return { text: lines.join('\n'), parse_mode: 'HTML', link_preview_options: { is_disabled: true } };
 }
 
-/* ── One step (from housekeeping, or "Post now") ────────────────────────── */
+/* ── Drawing the picture ────────────────────────────────────────────────── */
 
-async function mark(ids, kind, messageId, at) {
+const cards = new Map(); // `${id}:${version}` → PNG, the last 40
+async function cardPng(o) {
+  const key = `${o.id}:${o.title}:${o.pay_min}:${o.pay_max}:${o.exp_min}:${o.closes_at}`;
+  if (cards.has(key)) return cards.get(key);
+  const T = require('./tgcard');
+  let logo = null;
+  try {
+    const L = require('./logo');
+    const got = await Promise.race([L.logoFor({ id: o.company_id, domain: o.company_domain || null }), sleep(4000).then(() => null)]);
+    logo = T.logoData(got);
+  } catch { /* initials instead */ }
+  const png = await T.renderJobCard(cardFor(o, logo));
+  if (cards.size >= 40) cards.delete(cards.keys().next().value);
+  cards.set(key, png);
+  return png;
+}
+
+/* ── Sending one job ────────────────────────────────────────────────────── */
+
+async function mark(ids, kind, messageId, at, extra = {}) {
   for (let i = 0; i < ids.length; i += 200) {
     const part = ids.slice(i, i + 200);
     await run(
@@ -340,6 +520,33 @@ async function mark(ids, kind, messageId, at) {
       part.flatMap((id) => [id, at, kind, messageId ?? null]),
     );
   }
+  if (extra.again && ids.length === 1) {
+    await run('UPDATE jobs_telegram_sent SET at = ?, kind = ?, message_id = ?, closed_at = NULL, deleted_at = NULL WHERE opening_id = ?', [at, kind, messageId ?? null, ids[0]]);
+  }
+}
+
+/** Posts one opening as a picture with its caption (or as text), and records it. */
+async function sendOne(c, token, o, { kind = 'post', by = null, again = false, opts = {}, at = new Date().toISOString() } = {}) {
+  let m = null;
+  let mode = 'text';
+  if (c.style !== 'text') {
+    let png = null;
+    try { png = await cardPng(o); } catch (e) { console.warn('[jobs] telegram card failed:', e.message); }
+    if (png) {
+      const fd = new FormData();
+      fd.append('chat_id', String(c.chat));
+      fd.append('photo', new Blob([png], { type: 'image/png' }), `job-${o.id}.png`);
+      fd.append('caption', captionFor(o, c));
+      fd.append('parse_mode', 'HTML');
+      fd.append('reply_markup', JSON.stringify(buttonsFor(o)));
+      m = await call(token, 'sendPhoto', fd, { ...opts, timeoutMs: 30000 });
+      mode = 'photo';
+    }
+  }
+  if (!m) m = await call(token, 'sendMessage', { chat_id: c.chat, ...postFor(o, c) }, opts);
+  await mark([o.id], kind, m?.message_id, at, { again });
+  await run('UPDATE jobs_telegram_sent SET title_snap = ?, company_snap = ?, mode = ?, by_user = ? WHERE opening_id = ?', [String(o.title).slice(0, 200), String(o.company).slice(0, 120), mode, by, o.id]);
+  return { messageId: m?.message_id, mode };
 }
 
 async function noteError(c, e) {
@@ -351,18 +558,39 @@ async function noteError(c, e) {
   await writeRaw(fresh, null).catch(() => {});
 }
 
+async function clearError(c) {
+  if (!c.lastError) return;
+  const fresh = await readRaw();
+  fresh.lastError = null;
+  await writeRaw(fresh, null);
+}
+
+async function countToday(day, n) {
+  let today = (await setting('tg_day')) === day ? Number(await setting('tg_day_count')) || 0 : 0;
+  today += n;
+  await setSetting('tg_day', day);
+  await setSetting('tg_day_count', today);
+  return today;
+}
+
+/* ── Automatic posting (from housekeeping, or "Post now") ───────────────── */
+
 /**
- * Posts what is due. `force` (Post now) ignores the round-up wait but keeps
- * every other rule. Returns what it did.
+ * Posts what is due. `force` (Post now) runs even while automatic posting is
+ * off and sends the round-up at once, but keeps every other rule.
  */
 async function step({ force = false, now = Date.now(), fetchImpl, gapMs = GAP_MS } = {}) {
   if (busy) return { skipped: 'busy' };
   busy = true;
   try {
     const c = await readRaw();
-    if (!c.enabled || !c.token || !c.chat) return { skipped: 'off' };
-    const token = open(c.token);
+    if (!c.token || !c.chat) return { skipped: 'off' };
     const opts = fetchImpl ? { fetchImpl } : {};
+    const token = open(c.token);
+    const out = { posted: 0, digest: 0, skipped: 0, errors: 0, closed: 0 };
+    // Posts of jobs that closed since: say so in the channel.
+    if (c.markClosed !== false) out.closed = await markClosed(c, token, { now, opts }).catch(() => 0);
+    if (!c.enabled && !force) return { ...out, skipped: 'off' };
     const rows = await candidates(c, now);
     // One post per role: the same title at the same company in several cities is one opening to a reader.
     const seen = new Set();
@@ -374,27 +602,24 @@ async function step({ force = false, now = Date.now(), fetchImpl, gapMs = GAP_MS
       else { seen.add(k); list.push(o); }
     }
     const day = indiaDay(now);
-    let today = (await setting('tg_day')) === day ? Number(await setting('tg_day_count')) || 0 : 0;
+    const today = (await setting('tg_day')) === day ? Number(await setting('tg_day_count')) || 0 : 0;
     const room = Math.max(0, Math.min(c.perRun, c.perDay - today));
     // Oldest first, so the channel reads in the order openings appeared.
     const singles = list.slice(0, room).reverse();
     const at = new Date(now).toISOString();
-    const out = { posted: 0, digest: 0, skipped: dupes.length, errors: 0 };
+    out.skipped = dupes.length;
     if (dupes.length) await mark(dupes, 'same-role', null, at);
     for (const o of singles) {
       try {
-        const m = await call(token, 'sendMessage', { chat_id: c.chat, ...postFor(o) }, opts);
-        await mark([o.id], 'post', m?.message_id, at);
+        await sendOne(c, token, o, { kind: 'post', opts, at });
         out.posted++;
-        today++;
-        await setSetting('tg_day', day);
-        await setSetting('tg_day_count', today);
+        await countToday(day, 1);
       } catch (e) {
         out.errors++;
         await noteError(c, e);
         // A post Telegram cannot read is set aside so it never blocks the rest;
         // anything else (rate limit, bot removed, channel gone) waits for the next tick.
-        if (e.code === 400 && /parse|entities/i.test(e.message)) await mark([o.id], 'failed', null, at);
+        if (e.code === 400 && /parse|entities|caption/i.test(e.message)) await mark([o.id], 'failed', null, at);
         else return out;
       }
       if (gapMs) await sleep(gapMs);
@@ -415,17 +640,249 @@ async function step({ force = false, now = Date.now(), fetchImpl, gapMs = GAP_MS
         }
       }
     }
-    if (!out.errors && c.lastError) {
-      const fresh = await readRaw();
-      fresh.lastError = null;
-      await writeRaw(fresh, null);
-    }
+    if (!out.errors) await clearError(c);
     // Keep the sent list short: openings older than the fresh window can never come back.
-    await run('DELETE FROM jobs_telegram_sent WHERE at < ?', [new Date(now - 30 * 24 * 3600e3).toISOString()]);
+    await run('DELETE FROM jobs_telegram_sent WHERE at < ?', [new Date(now - 45 * 24 * 3600e3).toISOString()]);
     return out;
   } finally {
     busy = false;
   }
+}
+
+/* ── Closed jobs: the post says so ──────────────────────────────────────── */
+
+function closedText(s, c) {
+  const page = `${siteBase()}/jobs${c.india === false ? '?where=world' : ''}`;
+  return [
+    '<b>Closed</b> · this job no longer takes applications.',
+    '',
+    `<s>${esc(s.title_snap || 'This job')}</s>`,
+    esc(s.company_snap || ''),
+    '',
+    `<a href="${esc(page)}">See open jobs on NexoraGuru</a>`,
+  ].join('\n');
+}
+
+/** Edits the posts of openings that closed (at most 10 a run). */
+async function markClosed(c, token, { now = Date.now(), opts = {} } = {}) {
+  await ensureTables();
+  const sent = await all(
+    `SELECT s.opening_id, s.message_id, s.mode, s.title_snap, s.company_snap, o.status, o.closes_at
+       FROM jobs_telegram_sent s LEFT JOIN jobs_openings o ON o.id = s.opening_id
+      WHERE s.kind IN ('post','manual') AND s.message_id IS NOT NULL AND s.closed_at IS NULL AND s.deleted_at IS NULL
+        AND (o.id IS NULL OR o.status <> 'open' OR (o.closes_at IS NOT NULL AND o.closes_at < ?))
+      ORDER BY s.at LIMIT 10`,
+    [new Date(now).toISOString()],
+  );
+  let n = 0;
+  for (const s of sent) {
+    const text = closedText(s, c);
+    try {
+      if (s.mode === 'photo') await call(token, 'editMessageCaption', { chat_id: c.chat, message_id: s.message_id, caption: text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [] } }, opts);
+      else await call(token, 'editMessageText', { chat_id: c.chat, message_id: s.message_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: [] } }, opts);
+      n++;
+    } catch (e) {
+      if (e.retryAfter || e.code === 401 || e.code === 403 || !e.code) break;
+      // Gone from the channel, or too old to edit: nothing more to do for it.
+    }
+    await run('UPDATE jobs_telegram_sent SET closed_at = ? WHERE opening_id = ?', [new Date(now).toISOString(), s.opening_id]);
+  }
+  return n;
+}
+
+/* ── Sending by hand: now, or at a time staff choose ────────────────────── */
+
+let draining = false;
+
+/**
+ * Adds openings to the send queue. `at` (ISO) sends them from then, `every`
+ * minutes apart; without it they go now, a few seconds apart. Openings
+ * already posted are skipped unless `again`.
+ */
+async function enqueue(ids, { at = null, every = 0, again = false, by = null, now = Date.now(), kick = true } = {}) {
+  await ensureTables();
+  const want = [...new Set((ids || []).map(Number).filter((n) => Number.isInteger(n) && n > 0))].slice(0, 100);
+  if (!want.length) throw fail('Choose at least one job.');
+  const c = await readRaw();
+  if (!c.token || !c.chat) throw fail('Connect a bot and a channel first.');
+  let start = now;
+  if (at) {
+    start = Date.parse(at);
+    if (!Number.isFinite(start)) throw fail('Choose a valid time.');
+    if (start < now - 60e3) throw fail('That time has passed. Choose a later one.');
+    if (start > now + 30 * 86400e3) throw fail('Schedule at most 30 days ahead.');
+  }
+  const gap = Math.max(0, Math.min(24 * 60, Number(every) || 0)) * 60e3;
+  const found = await openingsById(want);
+  const posted = new Set((await all(`SELECT opening_id FROM jobs_telegram_sent WHERE kind IN ('post','manual') AND deleted_at IS NULL AND opening_id IN (${want.map(() => '?').join(',')})`, want)).map((r) => Number(r.opening_id)));
+  const queued = new Set((await all(`SELECT opening_id FROM jobs_telegram_queue WHERE state = 'waiting' AND opening_id IN (${want.map(() => '?').join(',')})`, want)).map((r) => Number(r.opening_id)));
+  const out = { added: 0, skipped: [] };
+  let i = 0;
+  for (const id of want) {
+    const o = found.get(id);
+    if (!visible(o, now)) { out.skipped.push({ id, why: 'not open on the site' }); continue; }
+    if (queued.has(id)) { out.skipped.push({ id, why: 'already waiting to send' }); continue; }
+    if (posted.has(id) && !again) { out.skipped.push({ id, why: 'already posted' }); continue; }
+    const when = new Date(start + i * gap).toISOString();
+    await run('INSERT INTO jobs_telegram_queue (opening_id, send_at, again, added_by, added_at) VALUES (?,?,?,?,?)', [id, when, again ? 1 : 0, by, new Date(now).toISOString()]);
+    out.added++;
+    i++;
+  }
+  if (out.added && !at && kick) setImmediate(() => drain().catch((e) => console.warn('[jobs] telegram send failed:', e.message)));
+  return out;
+}
+
+/** Sends what is due in the queue: a few a run, about 20 a minute at most (Telegram's limit for a channel). */
+async function drain({ now = Date.now(), fetchImpl, gapMs = 3000, max = 3 } = {}) {
+  if (draining) return { skipped: 'busy' };
+  draining = true;
+  try {
+    await ensureTables();
+    const due = await all("SELECT * FROM jobs_telegram_queue WHERE state = 'waiting' AND send_at <= ? ORDER BY send_at, id LIMIT ?", [new Date(now).toISOString(), max]);
+    if (!due.length) return { sent: 0 };
+    const c = await readRaw();
+    if (!c.token || !c.chat) return { sent: 0, skipped: 'off' };
+    const token = open(c.token);
+    const opts = fetchImpl ? { fetchImpl } : {};
+    const found = await openingsById(due.map((q) => q.opening_id));
+    const out = { sent: 0, failed: 0 };
+    for (const q of due) {
+      const o = found.get(Number(q.opening_id));
+      const at = new Date().toISOString();
+      if (!visible(o)) {
+        await run("UPDATE jobs_telegram_queue SET state = 'failed', error = ? WHERE id = ?", ['Closed or hidden before it was sent.', q.id]);
+        out.failed++;
+        continue;
+      }
+      try {
+        await sendOne(c, token, o, { kind: 'manual', by: q.added_by, again: !!q.again, opts, at });
+        await run("UPDATE jobs_telegram_queue SET state = 'sent', sent_at = ? WHERE id = ?", [at, q.id]);
+        await countToday(indiaDay(), 1);
+        out.sent++;
+      } catch (e) {
+        await noteError(c, e);
+        // Rate limit or a network blip: try again later. A refused post: give up on it.
+        if (e.retryAfter || !e.code || e.code >= 500) {
+          await run('UPDATE jobs_telegram_queue SET send_at = ? WHERE id = ?', [new Date(Date.now() + Math.max(30, e.retryAfter || 60) * 1000).toISOString(), q.id]);
+          break;
+        }
+        await run("UPDATE jobs_telegram_queue SET state = 'failed', error = ? WHERE id = ?", [String(e.message).slice(0, 300), q.id]);
+        out.failed++;
+        if (e.code === 401 || e.code === 403) break;
+      }
+      if (gapMs) await sleep(gapMs);
+    }
+    if (out.sent && !out.failed) await clearError(c);
+    // Keep the queue's history to a month.
+    await run("DELETE FROM jobs_telegram_queue WHERE state <> 'waiting' AND added_at < ?", [new Date(now - 30 * 86400e3).toISOString()]);
+    return out;
+  } finally {
+    draining = false;
+  }
+}
+
+async function cancelQueued(id) {
+  await ensureTables();
+  const r = await run("UPDATE jobs_telegram_queue SET state = 'cancelled' WHERE id = ? AND state = 'waiting'", [Number(id)]);
+  return { ok: (r?.rowsAffected ?? r?.changes ?? 1) > 0 };
+}
+
+/** Takes a post out of the channel (and lets the job be posted again). */
+async function deletePost(openingId, opts = {}) {
+  await ensureTables();
+  const c = await readRaw();
+  if (!c.token || !c.chat) throw fail('Connect a bot and a channel first.');
+  const s = await get('SELECT * FROM jobs_telegram_sent WHERE opening_id = ?', [Number(openingId)]);
+  if (!s?.message_id) throw fail('That post is not in the channel.', 404);
+  try {
+    await call(open(c.token), 'deleteMessage', { chat_id: c.chat, message_id: s.message_id }, opts);
+  } catch (e) {
+    if (e.code === 400) throw fail('Telegram could not delete it. Make sure the bot has "Delete messages" in the channel, or delete it in Telegram.');
+    throw e;
+  }
+  await run('UPDATE jobs_telegram_sent SET deleted_at = ? WHERE opening_id = ?', [new Date().toISOString(), Number(openingId)]);
+  return { ok: true };
+}
+
+let queueTimer = null;
+/** Sends the queue every 10 seconds (called from src/jobs/run.js on the server). */
+function startQueue() {
+  if (queueTimer) return;
+  queueTimer = setInterval(() => drain().catch((e) => console.warn('[jobs] telegram queue failed:', e.message)), 10e3);
+  queueTimer.unref?.();
+}
+
+/* ── Admin → Jobs → Telegram ────────────────────────────────────────────── */
+
+/** Jobs to choose from: the site's own feed and filters, each marked posted or waiting. */
+async function pickList(query = {}, { limit = 24 } = {}) {
+  await ensureTables();
+  const feed = require('./feed');
+  const offset = Math.max(0, Number(query.offset) || 0);
+  const unsent = query.unsent === '1';
+  let items = [];
+  let total = 0;
+  let scanned = offset;
+  const batch = unsent ? 100 : limit;
+  // "Not posted yet": read the feed in pages until enough are found (at most 600 looked at).
+  for (let round = 0; round < (unsent ? 6 : 1); round++) {
+    const r = await feed.search(query, { limit: batch, offset: scanned, withFacets: false });
+    total = r.total;
+    const ids = r.items.map((x) => x.id);
+    scanned += r.items.length;
+    const marks = ids.map(() => '?').join(',');
+    const sent = ids.length ? await all(`SELECT opening_id FROM jobs_telegram_sent WHERE kind IN ('post','manual','digest') AND deleted_at IS NULL AND opening_id IN (${marks})`, ids) : [];
+    // Waiting in the queue counts as taken care of too.
+    const queuedNow = ids.length ? await all(`SELECT opening_id FROM jobs_telegram_queue WHERE state = 'waiting' AND opening_id IN (${marks})`, ids) : [];
+    const posted = new Set([...sent, ...queuedNow].map((x) => Number(x.opening_id)));
+    items.push(...(unsent ? r.items.filter((x) => !posted.has(x.id)) : r.items));
+    if (!unsent || items.length >= limit || scanned >= total) break;
+  }
+  items = items.slice(0, limit);
+  const ids = items.map((x) => x.id);
+  const state = new Map();
+  if (ids.length) {
+    const marks = ids.map(() => '?').join(',');
+    for (const s of await all(`SELECT opening_id, at, kind, closed_at, deleted_at FROM jobs_telegram_sent WHERE opening_id IN (${marks})`, ids)) state.set(Number(s.opening_id), { posted: s.deleted_at ? null : s.at, kind: s.kind });
+    for (const q of await all(`SELECT opening_id, send_at FROM jobs_telegram_queue WHERE state = 'waiting' AND opening_id IN (${marks})`, ids)) state.set(Number(q.opening_id), { ...(state.get(Number(q.opening_id)) || {}), queued: q.send_at });
+  }
+  const detail = await openingsById(ids);
+  return {
+    total,
+    next: unsent ? (scanned < total ? scanned : null) : offset + limit < total ? offset + limit : null,
+    items: items.map((x) => {
+      const o = detail.get(x.id);
+      const pay = o ? payFact(o) : null;
+      return {
+        id: x.id,
+        title: x.title,
+        company: x.company?.name || o?.company || '',
+        companyId: x.company?.id || o?.company_id || '',
+        exp: o ? expText(o) : '',
+        pay: pay ? `${pay.label} ${pay.value}` : null,
+        place: o ? placeText(o) : '',
+        level: x.level,
+        firstSeen: x.firstSeen,
+        closesAt: x.closesAt,
+        posted: state.get(x.id)?.kind === 'same-role' || state.get(x.id)?.kind === 'failed' ? null : state.get(x.id)?.posted || null,
+        queued: state.get(x.id)?.queued || null,
+      };
+    }),
+  };
+}
+
+/** What a job's post will look like (Admin's preview). */
+async function preview(id) {
+  const o = (await openingsById([id])).get(Number(id));
+  if (!o) throw fail('Not found', 404);
+  const c = await readRaw();
+  return { id: o.id, style: c.style === 'text' ? 'text' : 'card', caption: captionFor(o, c), buttons: buttonsFor(o).inline_keyboard, visible: visible(o) };
+}
+
+async function previewPng(id) {
+  const o = (await openingsById([id])).get(Number(id));
+  if (!o) throw fail('Not found', 404);
+  return cardPng(o);
 }
 
 /** Admin → Jobs → Telegram: what was posted lately and what waits. */
@@ -433,27 +890,41 @@ async function status() {
   const c = await readRaw();
   await ensureTables();
   const recent = await all(
-    `SELECT s.opening_id, s.at, s.kind, o.title, c.name AS company
+    `SELECT s.opening_id, s.at, s.kind, s.mode, s.closed_at, s.deleted_at, s.message_id, s.by_user,
+            COALESCE(o.title, s.title_snap) AS title, COALESCE(c.name, s.company_snap) AS company
        FROM jobs_telegram_sent s
        LEFT JOIN jobs_openings o ON o.id = s.opening_id
        LEFT JOIN jobs_companies c ON c.id = o.company_id
-      WHERE s.kind IN ('post','digest')
-      ORDER BY s.at DESC, s.opening_id DESC LIMIT 30`,
+      WHERE s.kind IN ('post','manual','digest')
+      ORDER BY s.at DESC, s.opening_id DESC LIMIT 40`,
+  );
+  const queue = await all(
+    `SELECT q.id, q.opening_id, q.send_at, q.state, q.error, q.added_by, o.title, c.name AS company
+       FROM jobs_telegram_queue q
+       LEFT JOIN jobs_openings o ON o.id = q.opening_id
+       LEFT JOIN jobs_companies c ON c.id = o.company_id
+      WHERE q.state = 'waiting' OR (q.state = 'failed' AND q.added_at >= ?)
+      ORDER BY q.state = 'failed', q.send_at, q.id LIMIT 100`,
+    [new Date(Date.now() - 2 * 86400e3).toISOString()],
   );
   const day = indiaDay();
   const today = (await setting('tg_day')) === day ? Number(await setting('tg_day_count')) || 0 : 0;
   const waiting = c.token && c.chat ? (await candidates(c)).length : 0;
   const digestAt = Number(await setting('tg_digest_at')) || null;
-  return { ...publicView(c), today, waiting, digestAt: digestAt ? new Date(digestAt).toISOString() : null, recent };
+  const channel = c.chat && c.chat.startsWith('@') ? `https://t.me/${c.chat.slice(1)}` : null;
+  return { ...publicView(c), channel, today, waiting, digestAt: digestAt ? new Date(digestAt).toISOString() : null, recent, queue };
 }
 
 /** Admin → Send a test post. */
 async function testPost(opts = {}) {
   const c = await readRaw();
   if (!c.token || !c.chat) throw fail('Connect a bot and a channel first.');
-  const text = `<b>NexoraGuru jobs</b>\nThis channel is connected. New tech jobs will appear here.\n\n<a href="${esc(siteBase())}/jobs">Browse jobs on NexoraGuru</a>`;
+  const text = `<b>NexoraGuru Jobs</b>\nThis channel is connected. New tech jobs and internships will appear here.\n\n<a href="${esc(siteBase())}/jobs">Browse jobs on NexoraGuru</a>`;
   await call(open(c.token), 'sendMessage', { chat_id: c.chat, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }, opts);
   return { ok: true };
 }
 
-module.exports = { settings, save, step, status, testPost, postFor, digestFor, candidates, setFloor, indiaDay, LEVELS };
+module.exports = {
+  settings, save, step, status, testPost, postFor, captionFor, cardFor, buttonsFor, hashtags, digestFor, candidates, setFloor, indiaDay, LEVELS,
+  enqueue, drain, cancelQueued, deletePost, startQueue, pickList, preview, previewPng, markClosed, visible, payFact, expText,
+};
