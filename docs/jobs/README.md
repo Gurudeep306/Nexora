@@ -1499,6 +1499,48 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   from `scripts/jobs/dev-seed.cjs`, which loads made-up `.example` companies
   through the real pipeline.
 
+### Owner's list, filters, speed and descriptions (2026-12-21)
+
+- **Big recruiters**: the owner's list of 158 open India CS roles (23
+  companies) gave each company's real job system. New readers in
+  `src/jobs/sources/careers.js`: **Phenom** careers sites (Cisco: 206 India
+  openings with full descriptions), **Google Careers** (the first page of each
+  India search, as Google's robots.txt allows; 49 openings), and **named
+  posting pages** read for their schema.org JobPosting data (Accenture,
+  Microsoft, Vanguard, and a backup for each Workday company in the list, so
+  the listed roles show even if a full search refuses us). Added to the
+  registry: Qualys, HP, NCR Voyix, Nationwide, Red Hat (Workday, live after the
+  first read on the server: Workday answers 429 to the build container),
+  Cisco, Google, Microsoft, Accenture, Vanguard, Enterpret, Wayground, Merkle
+  Science; Walmart's Workday host is now wd504; Amazon's domain is amazon.com
+  for its logo. Every row of the list has a source; a real run stored all of
+  Accenture, Amazon, CloudSEK, Enterpret, Microsoft and Merkle Science's rows
+  (Hevo's intern had closed).
+- **Descriptions**: HTML escaped once, twice or inside real HTML is unwrapped
+  (`text.js` `decodeIfEscaped`), and descriptions already stored with raw tags
+  are repaired when the fetcher starts (`src/jobs/repair.js`).
+- **Filters made exact**: experience bands sort each opening by the least
+  experience it asks for (one band each; choosing a band shows only openings
+  that state experience); in India only Indian cities are listed; "pay stated"
+  counts any currency; every company kind has a label. A test checks that
+  every count equals what choosing it gives (377 values on real data, none
+  wrong).
+- **Speed**: answers cached on the server while the index is unchanged (a new
+  filter in about 3 ms); the page preloads a filter while the pointer rests on
+  it (a click updates in about 0.1 s) and shows "Updating…" meanwhile.
+- **Order**: "Early career first" is the default (internships, fresher roles,
+  junior, experience not stated, experienced), with stage headings; Newest
+  keeps day headings.
+- **Role filter**: applied sciences, data science, QAE, testing, system
+  administration, data centre and app development roles are kept; two
+  different postings from one feed are never merged unless they share a
+  requisition id.
+- **Logos**: 178 of the 368 registry companies have a logo kept in the
+  repository; the server fetches the rest (company sites, Wikidata) every
+  five minutes, 40 at a time. Wikidata refuses the build container (429), so
+  `scripts/jobs/fill-logos.cjs` should be run from the server or another
+  network to keep more of them in the repository.
+
 ### Left
 
 1. Indian companies with their own portals (TCS, Infosys, Wipro, Flipkart,

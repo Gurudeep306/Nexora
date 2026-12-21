@@ -232,7 +232,11 @@ async function storeRun(company, source, shaped, { at = nowIso(), keep = [] } = 
     if (!row) {
       // Openings already seen in this run count too: one feed often lists a job
       // twice (once per city, or a repost with the same requisition id).
-      const dup = findDuplicate(o, open);
+      // A different posting from the same feed is never joined unless the
+      // company gave both the same requisition id: companies often post the
+      // same title many times (one per team or skill), each its own job.
+      const candidates = open.filter((x) => x.source_id !== source.id || (o.req_id && x.req_id === o.req_id));
+      const dup = findDuplicate(o, candidates);
       if (dup) {
         id = dup.row.id;
         counts.joined++;

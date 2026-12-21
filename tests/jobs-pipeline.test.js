@@ -148,3 +148,46 @@ test('feed filters and their counts', async () => {
   const q = await feed.search({ where: 'world', q: 'kotlin' });
   assert.ok(q.items.length && q.items.every((j) => /android/i.test(j.title) || j.skills.some((s) => /kotlin/i.test(s))));
 });
+
+test('descriptions escaped once, twice or inside real HTML show as clean HTML, and stored ones are repaired', async () => {
+  const cases = [
+    ['&amp;lt;p&amp;gt;Hello &amp;lt;b&amp;gt;world&amp;lt;/b&amp;gt;&amp;lt;/p&amp;gt;', '<p>Hello <strong>world</strong></p>'],
+    ['<div>&lt;p&gt;Build&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Go&lt;/li&gt;&lt;/ul&gt;</div>', '<p>Build</p><ul><li>Go</li></ul>'],
+    ['&lt;p&gt;Hi&lt;/p&gt;', '<p>Hi</p>'],
+  ];
+  for (const [src, want] of cases) assert.ok(text.sanitize(src).startsWith(want), src);
+  // A sentence that only mentions a tag keeps it as text.
+  assert.match(text.sanitize('<p>Write HTML like &lt;div&gt; and CSS.</p><ul><li>React</li></ul>'), /like &lt;div&gt; and CSS/);
+  const { repairDescriptions } = require('../src/jobs/repair');
+  const row = await get('SELECT id FROM jobs_openings LIMIT 1');
+  await run('UPDATE jobs_openings SET description_html = ? WHERE id = ?', ['&lt;p&gt;Old &lt;b&gt;stored&lt;/b&gt; text&lt;/p&gt;&lt;ul&gt;&lt;li&gt;one&lt;/li&gt;&lt;/ul&gt;', row.id]);
+  const r = await repairDescriptions();
+  assert.ok(r.fixed >= 1);
+  const fixed = await get('SELECT description_html, sections FROM jobs_openings WHERE id = ?', [row.id]);
+  assert.equal(fixed.description_html, '<p>Old <strong>stored</strong> text</p><ul><li>one</li></ul>');
+  assert.ok(JSON.parse(fixed.sections).length >= 1);
+});
+
+test('every filter count equals the results that filter gives (India, abroad and everywhere)', async () => {
+  await feed.reload();
+  for (const where of ['india', 'abroad', 'world']) {
+    const base = await feed.search({ where }, { limit: 1 });
+    const lists = ['city', 'country', 'workplace', 'type', 'level', 'field', 'kind', 'company', 'skills'];
+    for (const k of lists) {
+      for (const v of base.facets[k] || []) {
+        if (!v.count) continue;
+        const r = await feed.search({ where, [k]: v.value }, { limit: 1, withFacets: false });
+        assert.equal(r.total, v.count, `${where} · ${k}=${v.label}: shows ${v.count}, gives ${r.total}`);
+      }
+    }
+    for (const b of base.facets.exp) if (b.count) assert.equal((await feed.search({ where, exp_from: b.from, exp_to: b.to }, { withFacets: false })).total, b.count, `${where} · exp ${b.label}`);
+    for (const b of base.facets.posted) assert.equal((await feed.search({ where, posted: b.value }, { withFacets: false })).total, b.count, `${where} · posted ${b.label}`);
+    for (const b of base.facets.closing) assert.equal((await feed.search({ where, closing: b.value }, { withFacets: false })).total, b.count, `${where} · closing ${b.label}`);
+    for (const b of base.facets.ctc) assert.equal((await feed.search({ where, ctc_min: b.value }, { withFacets: false })).total, b.count, `${where} · ${b.label}`);
+    assert.equal((await feed.search({ where, pay: 'stated' }, { withFacets: false })).total, base.facets.payStated, `${where} · pay stated`);
+    // In India, only Indian cities are offered.
+    if (where === 'india') for (const c of base.facets.city) assert.ok(c.value === 'remote' || !/seattle|london|singapore|berlin/.test(c.value), `India lists ${c.label}`);
+    // Every label is words, never a raw id.
+    for (const k of ['kind', 'type', 'level', 'workplace', 'field']) for (const v of base.facets[k] || []) assert.doesNotMatch(v.label, /^[a-z]+(-[a-z]+)+$/, `${k} label ${v.label}`);
+  }
+});

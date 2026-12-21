@@ -136,8 +136,23 @@ function typedBullets($) {
 }
 
 // Greenhouse's `content` is HTML escaped once: "&lt;p&gt;".
+// Some job systems send the description escaped twice ("&amp;lt;p&amp;gt;"), or
+// real HTML around escaped HTML ("<div>&lt;p&gt;…"). Unwrap until the tags are
+// real, at most three times; a page that merely mentions "&lt;div&gt;" in a
+// sentence keeps it, because then real tags already outnumber escaped ones.
+const ESCAPED_TAG = /&(?:amp;)*lt;\/?(?:p|div|span|br|ul|ol|li|b|strong|i|em|u|h[1-6]|table|tr|td|th|a|section|font)\b[^&]{0,200}?&(?:amp;)*gt;/gi;
+const REAL_TAG = /<\/?(?:p|div|span|br|ul|ol|li|b|strong|i|em|u|h[1-6]|table|tr|td|th|a|section|font)\b[^>]*>/gi;
 function decodeIfEscaped(s) {
-  return /&lt;\/?[a-z]/i.test(s) && !/<[a-z]/i.test(s) ? decodeEntities(s) : s;
+  let out = s;
+  for (let i = 0; i < 3; i++) {
+    const escaped = (out.match(ESCAPED_TAG) || []).length;
+    if (!escaped) break;
+    const real = (out.match(REAL_TAG) || []).length;
+    // Mostly escaped: decode the whole text once more and look again.
+    if (escaped >= 2 && escaped >= real / 2) out = decodeEntities(out.replace(/&amp;(?=(?:amp;)*(?:lt|gt|quot|#\d+|#x[0-9a-f]+|[a-z]+);)/gi, '&'));
+    else break;
+  }
+  return out;
 }
 
 /* ── Structure: standard sections ───────────────────────────────────────── */

@@ -66,3 +66,23 @@ test('the network guard refuses private and odd addresses', () => {
 });
 
 test.after(() => Object.assign(net, real));
+
+test('careers sites: Phenom page data, JobPosting pages and Google results are read offline', () => {
+  const careers = require('../src/jobs/sources/careers');
+  // Phenom: the job sits in phApp.ddo, with braces and quotes inside strings.
+  const page = `<script>phApp.ddo = {"jobDetail":{"status":200,"data":{"job":{"title":"Cloud Engineer","jobId":"2033846","description":"<p>Build {fast} \\"things\\"</p>","multi_location":["Bangalore, India","Pune, India"]}}}};\nphApp.x = 1;</script>`;
+  const ddo = careers.phenomDdo(page);
+  assert.equal(ddo.jobDetail.data.job.title, 'Cloud Engineer');
+  assert.match(ddo.jobDetail.data.job.description, /Build \{fast\} "things"/);
+  // schema.org JobPosting, as Accenture and Vanguard publish it.
+  const ld = `<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage"},{"@type":"JobPosting","title":"Associate Engineer","description":"<p>Test web apps.</p>","datePosted":"2026-12-02","employmentType":"FULL_TIME","identifier":{"@type":"PropertyValue","value":"R00357314"},"jobLocation":[{"@type":"Place","address":{"addressLocality":"Kochi","addressRegion":"unavailable","addressCountry":"India"}}]}]}</script>`;
+  const [jp] = careers.jobPostingsIn(ld);
+  const p = careers.postingFromPage('https://www.accenture.com/in-en/careers/jobdetails?id=R00357314_en', jp);
+  assert.deepEqual([p.title, p.reqId, p.locations, p.typeText], ['Associate Engineer', 'R00357314', ['Kochi, India'], 'FULL_TIME']);
+  // Google: the jobs in AF_initDataCallback 'ds:1'.
+  const g = `<script>AF_initDataCallback({key: 'ds:1', hash: '2', data:[[["123","Software Engineer, Early Career","x",[null,"<ul><li>Write code</li></ul>"],[null,"<h3>Minimum qualifications:</h3><ul><li>BTech</li></ul>"],null,null,"Google","en-US",[["Bengaluru, Karnataka, India"]],[null,"About it"]]],null,1], sideChannel: {}});</script>`;
+  const jobs = careers.googleJobs(g);
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0][1], 'Software Engineer, Early Career');
+  assert.equal(jobs[0][9][0][0], 'Bengaluru, Karnataka, India');
+});

@@ -34,6 +34,9 @@ const SOURCES = [
   })),
   { id: 'workday', kind: 'workday', tier: 2, label: 'Workday careers site', reader: ats.workday, enabled: 1, terms_note: 'The JSON the company\'s own careers page loads; read gently, one request at a time.' },
   { id: 'notice', kind: 'notice', tier: 3, label: 'Official notice', reader: null, enabled: 1, terms_note: 'Recruitment notices from PSU and government bodies’ own sites (content/jobs/notice-bodies.json); each is checked by staff before it shows.' },
+  { id: 'phenom', kind: 'phenom', tier: 2, label: 'Careers site', reader: careers.phenom, enabled: 1, terms_note: 'The JSON the company\'s own Phenom careers page loads, and each job page; read gently.' },
+  { id: 'google', kind: 'google', tier: 2, label: 'Google Careers', reader: careers.google, enabled: 1, terms_note: 'Google\'s careers results page, first page of each search only, as its robots.txt allows.' },
+  { id: 'pages', kind: 'pages', tier: 2, label: 'Careers site', reader: careers.pages, enabled: 1, terms_note: 'Named posting pages on the company\'s own careers site, read for their schema.org JobPosting data; robots.txt respected.' },
   { id: 'amazon', kind: 'amazon', tier: 2, label: 'amazon.jobs', reader: careers.amazon, enabled: 1, terms_note: 'The JSON amazon.jobs search loads; read gently.' },
   ...['remoteok', 'jobicy', 'himalayas', 'arbeitnow', 'adzuna'].map((k) => ({
     id: k, kind: k, tier: 4, label: boards[k].label, reader: boards[k], board: true,
@@ -311,7 +314,7 @@ async function runBoard(source) {
 const SLOT_MS = 20e3;
 const HOUSEKEEPING_MS = 10 * 60e3;
 // Requests at once per job system (one company = one slot of its system).
-const HOST_LIMIT = { greenhouse: 2, lever: 2, ashby: 2, smartrecruiters: 2, workable: 2, recruitee: 2, personio: 2, workday: 1, amazon: 1 };
+const HOST_LIMIT = { greenhouse: 2, lever: 2, ashby: 2, smartrecruiters: 2, workable: 2, recruitee: 2, personio: 2, workday: 1, amazon: 1, phenom: 1, google: 1, pages: 1 };
 const DEFAULTS = { paused: '0', base_minutes: '60', concurrency: '8' };
 
 const running = new Map(); // company id → { id, name, kind, since }
@@ -527,6 +530,8 @@ function startJobsFetcher() {
     // First start with the local jobs file: copy what Turso held (src/jobs/local-migrate.js).
     await require('./local-migrate').migrate().catch((e) => console.warn('[jobs] local copy failed:', e.message));
     await syncRegistry();
+    // Descriptions stored with escaped tags showing as text are read again (src/jobs/repair.js).
+    await require('./repair').repairDescriptions().then((r) => r.fixed && console.log(`[jobs] re-read ${r.fixed} descriptions that showed raw tags`)).catch(() => {});
     await require('./families').backfillFamilies().catch((e) => console.warn('[jobs] family backfill failed:', e.message));
     await require('./manual').restoreMissing().catch((e) => console.warn('[jobs] manual restore failed:', e.message));
   })()
