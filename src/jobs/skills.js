@@ -19,7 +19,12 @@ function load() {
       const esc = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
       // Word edges that also work for C++, C#, .NET, Node.js.
       const re = new RegExp(`(?<![\\p{L}\\p{N}_+#.-])${esc}(?![\\p{L}\\p{N}_+#-]|\\.[\\p{L}])`, s.caseSensitive ? 'gu' : 'giu');
-      entries.push({ id: s.id, name: s.name, group: s.group, re, ambiguous: !!s.ambiguous });
+      // A cheap first test: the alias's letters must appear in the sentence
+      // (lower case, spaces folded) before the full pattern runs. Running every
+      // pattern on every sentence took most of a second per board and froze
+      // the server (2026-12-21).
+      const needle = alias.toLowerCase().replace(/\s+/g, ' ');
+      entries.push({ id: s.id, name: s.name, group: s.group, re, needle, ambiguous: !!s.ambiguous });
     }
   }
   dict = { entries, byId: new Map(raw.skills.map((s) => [s.id, s])), groups: raw.groups || {} };
@@ -42,7 +47,9 @@ function skillsIn(text) {
   const found = new Map();
   for (const sent of sentences) {
     const hits = [];
+    const low = sent.toLowerCase().replace(/\s+/g, ' ');
     for (const e of entries) {
+      if (!low.includes(e.needle)) continue;
       e.re.lastIndex = 0;
       const m = e.re.exec(sent);
       if (m) hits.push({ e, at: m.index });
