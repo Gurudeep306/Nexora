@@ -1,6 +1,6 @@
 /*
-  The AI lab, the kit gallery, the Engineering studio and Engineering design
-  are off the website (owner's choice, 2026-12-21; client/src/config/labs.ts):
+  The builders' own pages (AI lab, kit gallery, Motion lab, the Engineering
+  studio, design, preview, gallery and prototype) are off the website (owner's choice, 2026-12-21; client/src/config/labs.ts):
   every way in goes through LABS_OPEN, and the live deploy never sets it.
 */
 const test = require('node:test');
@@ -10,7 +10,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const LABS = { '/ai-lab': 'AiLabPage', '/kit': 'KitPage', '/engineering-studio': 'EngineeringStudioPage', '/engineering-studio/:source/:lesson': 'EngineeringStudioPage', '/engineering-design': 'EngineeringDesignPage' };
+const LABS = { '/ai-lab': 'AiLabPage', '/kit': 'KitPage', '/engineering-studio': 'EngineeringStudioPage', '/engineering-studio/:source/:lesson': 'EngineeringStudioPage', '/engineering-design': 'EngineeringDesignPage', '/engineering-preview': 'EngineeringPreviewPage', '/engineering-gallery': 'EngineeringGalleryPage', '/engineering-prototype': 'EngineeringPrototypePage', '/motion-lab': 'MotionLab' };
 
 test('each lab has an address only where LABS_OPEN is true', () => {
   const app = read('client/src/App.tsx');
@@ -31,10 +31,5 @@ test('only the browser checks build with the labs, never the deploy', () => {
 
 test('the site map offers no closed address', () => {
   const { PARTS } = require('../src/sitemap');
-  for (const p of PARTS) {
-    for (const a of ['/ai-lab', '/kit', '/engineering-studio', '/engineering-design']) {
-      assert.notEqual(p.href, a, p.id);
-      if (p.pages && p.id === 'staff_pages') assert.doesNotMatch(a, new RegExp(p.pages));
-    }
-  }
+  for (const p of PARTS) for (const a of Object.keys(LABS)) assert.ok(p.href !== a && !(p.pages && new RegExp(p.pages).test(a)), `${p.id} ${a}`);
 });

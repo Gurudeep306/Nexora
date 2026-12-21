@@ -71,9 +71,6 @@ export const pageLoaders = {
   TeacherStudio: () => import('@/voice/teacher/TeacherStudio'),
   NotFoundPage: () => import('@/pages/NotFoundPage'),
   AdminPage: () => import('@/pages/AdminPage'),
-  EngineeringPrototypePage: () => import('@/pages/engineering/prototype/EngineeringPrototypePage'),
-  EngineeringGalleryPage: () => import('@/pages/engineering/gallery/EngineeringGalleryPage'),
-  EngineeringPreviewPage: () => import('@/pages/engineering/preview/EngineeringPreviewPage'),
   EngineeringPage: () => import('@/pages/engineering/EngineeringPage'),
   AuthorProblemPage: () => import('@/pages/AuthorProblemPage'),
 } satisfies Record<string, Loader>

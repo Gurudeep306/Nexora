@@ -272,7 +272,6 @@ export const STAFF_ITEMS: readonly StaffItem[] = [
   { id: 'engineering-design', label: 'Engineering design', to: '/engineering-design', staffOnly: true, devOnly: true, owns: (p) => under(p, '/engineering-design') },
   { id: 'ai-lab', label: 'AI lab', to: '/ai-lab', staffOnly: true, devOnly: true, owns: (p) => under(p, '/ai-lab') },
   { id: 'kit', label: 'Kit gallery', to: '/kit', staffOnly: true, devOnly: true, owns: (p) => under(p, '/kit') },
-  // Motion lab goes to staff on the live site (OWNER-REVIEW 42) once its route ships there (phase 7).
   { id: 'motion-lab', label: 'Motion lab', to: '/motion-lab', staffOnly: true, devOnly: true, owns: (p) => under(p, '/motion-lab') },
   { id: 'viz-lab', label: 'Viz lab', to: '/viz-lab', staffOnly: true, devOnly: true, owns: (p) => under(p, '/viz-lab') },
 ]

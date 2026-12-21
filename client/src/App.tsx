@@ -23,9 +23,8 @@ import { useInk } from '@/lib/ink'
 import { RouteFocus } from '@/components/shell/RouteFocus'
 import { PageTitle } from '@/components/shell/PageTitle'
 import { bindUndoNavigation } from '@/lib/undo'
-import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, LabRoute } from '@/components/admin/AdminRoute'
-import { useSite } from '@/context/SiteContext'
-import { AiLabPage, EngineeringDesignPage, EngineeringStudioPage, KitPage } from '@/config/labs'
+import { AdminRoute, AuthorRoute, LabRoute } from '@/components/admin/AdminRoute'
+import { AiLabPage, EngineeringDesignPage, EngineeringGalleryPage, EngineeringPreviewPage, EngineeringPrototypePage, EngineeringStudioPage, KitPage, MotionLab } from '@/config/labs'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
@@ -136,27 +135,6 @@ function QuickChatGate() {
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
-const MotionLab = lazy(() => import('@/pages/motion/MotionLab'))
-
-/**
- * /motion-lab: the Nexora Motion gallery. Open in development; on the live
- * site for staff only (owner, 2026-12-17, OWNER-REVIEW #42), so the owner can
- * review figures on a phone. Everyone else is told plainly, and the chunk is
- * never downloaded.
- */
-function MotionLabRoute() {
-  const { status, loading, isStaff } = useSite()
-  if (import.meta.env.DEV) return <MotionLab />
-  if (loading && !status) return null
-  if (!isStaff)
-    return (
-      <main className="grid min-h-screen place-items-center p-6 text-center">
-        <p>This page is for staff.</p>
-      </main>
-    )
-  return <MotionLab />
-}
-
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
   const { subject = '', node } = useParams()
@@ -357,7 +335,7 @@ const router = createBrowserRouter(
       <Route path="/" element={<LandingPage />} />
       <Route path="/download" element={<DownloadRoute />} />
       {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
-      <Route path="/motion-lab" element={<MotionLabRoute />} />
+      {MotionLab && <Route path="/motion-lab" element={import.meta.env.DEV ? <MotionLab /> : <LabRoute><MotionLab /></LabRoute>} />}
       {KitPage && <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />}
       <Route element={<AppOrGuest />}>
         <Route path="/hub" element={<HubPage />} />
@@ -462,9 +440,9 @@ const router = createBrowserRouter(
         <Route path="/admin/:section" element={<AdminRoute />} />
         <Route path="/admin/:section/:record" element={<AdminRoute />} />
         <Route path="/admin/problems/:id" element={<AuthorRoute />} />
-        <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
-        <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />
-        <Route path="/engineering-preview" element={<EngineeringPreviewRoute />} />
+        {EngineeringPrototypePage && <Route path="/engineering-prototype" element={<LabRoute><EngineeringPrototypePage /></LabRoute>} />}
+        {EngineeringGalleryPage && <Route path="/engineering-gallery" element={<LabRoute><EngineeringGalleryPage /></LabRoute>} />}
+        {EngineeringPreviewPage && <Route path="/engineering-preview" element={<LabRoute><EngineeringPreviewPage /></LabRoute>} />}
         {EngineeringStudioPage && <Route path="/engineering-studio" element={<LabRoute><EngineeringStudioPage /></LabRoute>} />}
         {EngineeringDesignPage && <Route path="/engineering-design" element={<LabRoute><EngineeringDesignPage /></LabRoute>} />}
         {EngineeringStudioPage && <Route path="/engineering-studio/:source/:lesson" element={<LabRoute><EngineeringStudioPage /></LabRoute>} />}

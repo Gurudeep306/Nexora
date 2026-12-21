@@ -1,7 +1,7 @@
 /*
   The builders' own pages: the AI lab (/ai-lab), the kit gallery (/kit), the
-  Engineering studio (/engineering-studio) and Engineering design
-  (/engineering-design).
+  Engineering studio, design, preview, gallery and prototype
+  (/engineering-<name>), and the Motion lab (/motion-lab).
 
   Off the website (owner's choice, 2026-12-21): the live site has no menu
   item, search result, address or download for them, for staff too; their
@@ -18,3 +18,7 @@ export const AiLabPage = LABS_OPEN ? lazy(() => import('@/pages/AiLabPage')) : n
 export const KitPage = LABS_OPEN ? lazy(() => import('@/pages/kit/KitPage')) : null
 export const EngineeringStudioPage = LABS_OPEN ? lazy(() => import('@/pages/engineering/Studio')) : null
 export const EngineeringDesignPage = LABS_OPEN ? lazy(() => import('@/pages/engineering/design/DesignStudioPage')) : null
+export const EngineeringPrototypePage = LABS_OPEN ? lazy(() => import('@/pages/engineering/prototype/EngineeringPrototypePage')) : null
+export const EngineeringGalleryPage = LABS_OPEN ? lazy(() => import('@/pages/engineering/gallery/EngineeringGalleryPage')) : null
+export const EngineeringPreviewPage = LABS_OPEN ? lazy(() => import('@/pages/engineering/preview/EngineeringPreviewPage')) : null
+export const MotionLab = LABS_OPEN ? lazy(() => import('@/pages/motion/MotionLab')) : null
