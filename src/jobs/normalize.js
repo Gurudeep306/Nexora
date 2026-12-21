@@ -426,6 +426,16 @@ const NOT_PAY_BEFORE = /\b(revenue|arr|budgets?|funding|raised|raise|valuation|v
 const NOT_PAY_AFTER = /^[^.;]{0,25}\b(customers?|users?|merchants?|sellers?|people|families|farmers|students|learners|orders|transactions|downloads|businesses|stores|patients|vehicles|devices|revenue|arr|budget|funding|gmv|aum|deal|deals|valuation|in sales|referral|signing|sign-?on|learning|wellness|insurance|coverage)\b/i;
 const PAY_WORDS = /\b(salary|ctc|pay|compensation|package|stipend|remuneration|lpa|per annum|p\.?a\.?|annual|annually|offer(?:ed)?|fixed|in[- ]hand)\b/i;
 
+// One figure on its own is exact (stored as both ends) unless the posting says
+// it is a floor ("from", "12+ LPA", "onwards") or a top ("up to").
+const FLOOR_BEFORE = /\b(from|starts?(?: at| from)?|starting(?: at| from| salary| pay| ctc)?|min(?:imum)?\.?(?: of| salary| ctc| pay)?|at ?least|above|over|more than|not less than)\s*:?\s*$/i;
+const FLOOR_AFTER = /^\s*(?:\/-)?\s*(\+|plus\b|onwards?\b|and (?:above|up|more)\b|or (?:above|more)\b|minimum\b)/i;
+const TOP_BEFORE = /\b(up ?to|max(?:imum)?\.?(?: of)?)\s*:?\s*$/i;
+function ends(v, before, after, plus = false) {
+  if (TOP_BEFORE.test(before)) return { min: null, max: v };
+  return { min: v, max: plus || FLOOR_BEFORE.test(before) || FLOOR_AFTER.test(after) ? null : v };
+}
+
 function pay(text) {
   const t = plainText(text).replace(/\s+/g, ' ');
   const around = (m) => ({ before: t.slice(Math.max(0, m.index - 60), m.index), after: t.slice(m.index + m[0].length, m.index + m[0].length + 50) });
@@ -439,7 +449,7 @@ function pay(text) {
   const L = '(lpa|l\\.p\\.a\\.?|lakhs?(?:\\s*(?:per annum|p\\.?a\\.?|a year))?|lacs?(?:\\s*(?:per annum|p\\.?a\\.?))?|l)';
   const LAKH = [
     [new RegExp(`${RS}(\\d{1,3}(?:\\.\\d{1,2})?)\\s*${L}?\\s*(?:-|–|—|to)\\s*(?:(?:₹|rs\\.?|inr)\\s*)?(\\d{1,3}(?:\\.\\d{1,2})?)\\s*${L}(?![a-z])`, 'gi'), (m) => ({ min: +m[2], max: +m[4], unit: m[5], rs: m[1] })],
-    [new RegExp(`${RS}(\\d{1,3}(?:\\.\\d{1,2})?)\\s*(lpa|l\\.p\\.a\\.?|lakhs?\\s*(?:per annum|p\\.?a\\.?|a year)|lacs?\\s*(?:per annum|p\\.?a\\.?))(?![a-z])`, 'gi'), (m) => ({ min: +m[2], max: null, unit: m[3], rs: m[1] })],
+    [new RegExp(`${RS}(\\d{1,3}(?:\\.\\d{1,2})?)\\s*(\\+)?\\s*(lpa|l\\.p\\.a\\.?|lakhs?\\s*(?:per annum|p\\.?a\\.?|a year)|lacs?\\s*(?:per annum|p\\.?a\\.?))(?![a-z])`, 'gi'), (m) => ({ min: +m[2], max: null, plus: !!m[3], unit: m[4], rs: m[1] })],
   ];
   for (const [re, f] of LAKH) {
     for (const m of t.matchAll(re)) {
@@ -449,8 +459,8 @@ function pay(text) {
       if (/^l$/i.test(r.unit) && !r.rs) continue; // "10-15 L" with no rupee sign: litres, sizes
       if (!sure && !r.rs && !PAY_WORDS.test(`${before.slice(-40)} ${after.slice(0, 20)}`)) continue;
       if (!isPay(m) || (r.max != null && r.max < r.min) || (r.max ?? r.min) > 300) continue;
-      const upTo = r.max == null && /\b(up ?to|max(?:imum)?(?: of)?)\s*$/i.test(before);
-      return { min: upTo ? null : r.min * 1e5, max: upTo ? r.min * 1e5 : r.max == null ? null : r.max * 1e5, currency: 'INR', period: 'year', quote: m[0].trim() };
+      const e = r.max == null ? ends(r.min * 1e5, before, after, r.plus) : { min: r.min * 1e5, max: r.max * 1e5 };
+      return { ...e, currency: 'INR', period: 'year', quote: m[0].trim() };
     }
   }
   // Crores (senior roles), only beside a rupee sign or a word for pay.
@@ -494,12 +504,13 @@ function pay(text) {
     return { min, max, currency: cur, period, quote: m[0] };
   }
   // A single stipend / salary: "Stipend: ₹40,000 per month", "Stipend: 25K per month".
-  const one = /(stipend|salary|ctc|compensation)\s*(?:of|:|-|is)?\s*(?:up ?to\s*)?(₹|rs\.?|inr|\$|usd)?\s*(\d{1,3}(?:[,\d]{0,12}))\s*(k)?\s*(?:\/-)?\s*(?:\/|per|a)\s*(month|annum|year)/i.exec(t);
-  if (one && (one[2] || one[4])) {
-    const v = Number(one[3].replace(/,/g, '')) * (one[4] ? 1e3 : 1);
+  const one = /(stipend|salary|ctc|compensation)\s*(?:of|:|-|is)?\s*(up ?to|from|starting(?: at| from)?|min(?:imum)?(?: of)?|at least)?\s*(₹|rs\.?|inr|\$|usd)?\s*(\d{1,3}(?:[,\d]{0,12}))\s*(k)?\s*(?:\/-)?\s*(?:\/|per|a)\s*(month|annum|year)/i.exec(t);
+  if (one && (one[3] || one[5])) {
+    const v = Number(one[4].replace(/,/g, '')) * (one[5] ? 1e3 : 1);
     // "25K per month" without a currency: the employer's words, no currency guessed.
-    if (!one[2]) return { min: null, max: null, currency: null, period: null, quote: one[0] };
-    return { min: v, max: null, currency: CUR[one[2].toLowerCase()], period: /month/i.test(one[5]) ? 'month' : 'year', quote: one[0] };
+    if (!one[3]) return { min: null, max: null, currency: null, period: null, quote: one[0] };
+    const before = one[2] || t.slice(Math.max(0, one.index - 30), one.index);
+    return { ...ends(v, before, t.slice(one.index + one[0].length, one.index + one[0].length + 20)), currency: CUR[one[3].toLowerCase()], period: /month/i.test(one[6]) ? 'month' : 'year', quote: one[0] };
   }
   return null;
 }

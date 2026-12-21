@@ -81,6 +81,18 @@ test("a company's own money and user counts are never shown as pay", () => {
   assert.deepEqual(p('We raised $20M-$30M. Pay range $100k - $150k'), [100000, 150000, 'USD', 'year']);
 });
 
+test('one exact figure has both ends; a floor or a top has only its own', () => {
+  const p = (t) => { const x = N.pay(t); return [x.min, x.max, x.period]; };
+  assert.deepEqual(p('Stipend: ₹50,000 per month'), [50000, 50000, 'month']);
+  assert.deepEqual(p('CTC: 12 LPA'), [1200000, 1200000, 'year']);
+  assert.deepEqual(p('Salary from 8 LPA'), [800000, null, 'year']);
+  assert.deepEqual(p('CTC: 12+ LPA'), [1200000, null, 'year']);
+  assert.deepEqual(p('CTC 8 LPA onwards'), [800000, null, 'year']);
+  assert.deepEqual(p('Stipend: from ₹20,000 per month'), [20000, null, 'month']);
+  assert.deepEqual(p('Stipend: up to ₹50,000 per month'), [null, 50000, 'month']);
+  assert.deepEqual(p('CTC: 6 LPA - 8 LPA'), [600000, 800000, 'year']);
+});
+
 test('ages, contract lengths and "no freshers" are not experience', () => {
   for (const t of ['You must be at least 18 years old and working', '1-year contract', 'over the next 5 years working', 'freshers need not apply']) assert.equal(N.experience(t), null, t);
   const y = (t) => { const x = N.experience(t); return [x.min, x.max]; };
