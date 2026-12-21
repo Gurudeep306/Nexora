@@ -102,6 +102,9 @@ const BY_SEGMENT: Record<string, Loader[]> = {
   saved: [pageLoaders.SavedPage],
   profile: [pageLoaders.ProfilePage],
   u: [pageLoaders.ProfilePage],
+  jobs: [pageLoaders.JobsFeedPage, pageLoaders.JobPage],
+  live: [() => import('@/pages/live/LiveLobbyPage')],
+  explore: [pageLoaders.ExplorePage],
   settings: [pageLoaders.SettingsPage],
   theme: [pageLoaders.ThemeCentrePage],
   auth: [pageLoaders.AuthPage],
@@ -122,8 +125,44 @@ export function prefetchRoute(to: string): void {
   }
 }
 
-/** Pages most people open first — fetched in the background once idle. */
-const COMMON_ROUTES = ['/hub', '/problems', '/courses', '/gate', '/analytics', '/profile', '/achievements']
+/**
+ * Pages most people open first — fetched in the background once idle. Pages
+ * opened less often (analytics brings 100 kB of charts) start when a link to
+ * them is touched or rested on (lib/prefetchIntent.ts).
+ */
+const COMMON_ROUTES = ['/hub', '/jobs', '/courses', '/gate', '/problems']
+/** How long the network must be quiet before background downloads begin, and the longest they wait. */
+const QUIET_MS = 1500
+const LATEST_MS = 12_000
+
+/**
+ * Runs `cb` once this page has finished arriving: no file or API call has
+ * started or ended for QUIET_MS. Started on a fixed timer, the downloads used
+ * to take the connection from the page being opened.
+ */
+function whenPageSettled(cb: () => void): void {
+  if (typeof PerformanceObserver === 'undefined') {
+    window.setTimeout(cb, 4000)
+    return
+  }
+  const began = performance.now()
+  let last = began
+  const seen = new PerformanceObserver(() => {
+    last = performance.now()
+  })
+  try {
+    seen.observe({ type: 'resource', buffered: true })
+  } catch {
+    /* no resource timing: the first quiet check below decides */
+  }
+  const check = window.setInterval(() => {
+    const now = performance.now()
+    if (now - last < QUIET_MS && now - began < LATEST_MS) return
+    window.clearInterval(check)
+    seen.disconnect()
+    cb()
+  }, 250)
+}
 
 let idleScheduled = false
 
@@ -148,7 +187,7 @@ export function idlePrefetchCommonRoutes(): void {
     if (to === '/nexus') DATA_BY_SEGMENT.nexus?.()
     idle(next)
   }
-  window.setTimeout(() => idle(next), 1200)
+  whenPageSettled(() => idle(next))
 }
 
 /** Pages whose API data is also worth fetching on link intent (hover/focus). */

@@ -86,6 +86,8 @@ jobs:
         run: |
           npm ci --prefix client --include=dev --no-audit --no-fund
           (cd client && npx vite build)
+          # Every file compressed once here, so the server never does it per visitor.
+          node scripts/site/precompress.mjs client/dist
           tar -C client -czf dist.tgz dist
           ls -lh dist.tgz
 

@@ -8,6 +8,7 @@ import { PALETTES } from './src/theme/palettes.ts'
 import { oklchToHex } from './src/theme/color.ts'
 import { buildThemeCss } from './src/theme/themeCss.ts'
 import { INK } from './src/theme/ink.ts'
+import { routePreload } from './route-preload.ts'
 import { pagesHeaders, pagesRedirects } from './pages-files.ts'
 import { execFileSync } from 'node:child_process'
 
@@ -81,7 +82,7 @@ function pagesFiles(apiUrl: string | undefined): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), themeLayer(), pagesFiles(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL), versionFile()],
+  plugins: [react(), tailwindcss(), themeLayer(), pagesFiles(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL), versionFile(), routePreload()],
   define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
   resolve: {
     alias: [

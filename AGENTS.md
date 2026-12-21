@@ -208,6 +208,12 @@ from a range, since test files run in parallel and a clash fails the run.
   panel, voice teacher, mic, quick chat, call bar) load as their own chunks
   (`lib/idle.ts`, `layout/palette.ts`); import `openCommandPalette` from
   `layout/palette`, never the palette itself.
+- **No unnecessary waiting (owner, 2026-12-20; `docs/ops/SPEED.md`).** Load a
+  page with `pageLazy()` (`lib/pageLazy.ts`), never `React.lazy`; list it in
+  `PAGE_MODULES` (`client/route-preload.ts`) so its files download together;
+  add its address-only first call to `DATA` (`src/route-preload.js`), written
+  exactly as the page asks for it. The Jobs list sorts once per index: any new
+  search option must be part of its cache key.
 - **Research first, use real published code (owner's strict rule).** Never
   design a part from your own taste or memory. For every part, look up the
   best current sources on the web (shadcn/ui blocks, prompt-kit, coss ui,

@@ -7,7 +7,8 @@
   past questions and the earned finish. Study state lives in
   src/gate/notes/progress.ts.
 */
-import { Suspense, lazy } from 'react'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { Link, useParams } from 'react-router-dom'
 import { useLesson, useSubjectTree } from '@/gate/notes/api'
 import { useNotesLang } from '@/gate/notes/lang'
@@ -16,7 +17,7 @@ import { Button } from '@/components/sc/button'
 import { PageSkeleton } from '@/components/page/Skeletons'
 import '@/learn/ui/learn-ink.css'
 
-const InkNotesReader = lazy(() => import('./InkNotesReader'))
+const InkNotesReader = pageLazy(() => import('./InkNotesReader'), { withParent: true })
 
 export default function NotesLessonPage() {
   const { subject = '', lesson = '' } = useParams()

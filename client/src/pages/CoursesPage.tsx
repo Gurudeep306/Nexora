@@ -3,10 +3,11 @@
   pages/courses/InkCourses.tsx (docs/redesign/03-learn.md §C; premium polish in
   docs/redesign/polish/research/courses-index.md), loaded as its own chunk.
 */
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { IndexTemplate } from '@/components/page/templates'
 
-const InkCourses = lazy(() => import('./courses/InkCourses'))
+const InkCourses = pageLazy(() => import('./courses/InkCourses'), { withParent: true })
 
 export default function CoursesPage() {
   return (

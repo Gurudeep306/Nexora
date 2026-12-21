@@ -16,7 +16,7 @@ import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { InkWave } from './listen/InkWave'
 import { useActionList } from './actions/useVoiceAction'
-import { expand, matchCommand, normalize, type Match } from './actions/match'
+import { expand, matchCommand, normalize, type Match, type Variant } from './actions/match'
 import type { VoiceAction } from './actions/types'
 import { listenOnce, useVoiceSupport, type Heard, type ListenHandle, type SpeechError } from './speech'
 import { useVoicePrefs, type VoicePrefs } from './prefs'
@@ -140,7 +140,19 @@ export function VoiceButton({ layer }: { layer?: 'top' } = {}) {
   })
 
   // Expanded phrases, rebuilt only when the action list changes.
-  const index = useMemo(() => new Map(actions.map((a) => [a.id, expand(a)])), [actions])
+  // Every way to say each action, worked out when something is first heard: a page
+  // has hundreds, and preparing them while it opens held it back.
+  const index = useMemo(() => {
+    const byId = new Map(actions.map((a) => [a.id, a]))
+    const made = new Map<string, Variant[]>()
+    return {
+      get(id: string): Variant[] | undefined {
+        const spec = byId.get(id)
+        if (spec && !made.has(id)) made.set(id, expand(spec))
+        return made.get(id)
+      },
+    }
+  }, [actions])
 
   const clearHide = () => {
     if (hideTimer.current) window.clearTimeout(hideTimer.current)

@@ -8,6 +8,7 @@
   3.11 puts the call capsule in the centre.
 */
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { useIdleReady } from '@/lib/idle'
 import { Link } from 'react-router-dom'
 import { BreadcrumbTrail } from '@/components/sc/breadcrumb'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/sc/tooltip'
@@ -36,11 +37,17 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
   const timerOn = useFocus().phase !== 'idle'
   // A hairline under the bar once the page has scrolled (no tween).
   const [scrolled, setScrolled] = useState(false)
+  // The mic and everything it can do come a moment after the page itself.
+  const [micReady] = useIdleReady(1200)
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 4)
-    on()
+    // Read with the next frame: asking for the scroll here would lay the whole new page out twice.
+    const frame = requestAnimationFrame(on)
     window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', on)
+    }
   }, [])
   const trail = usePageCrumbs({ username: user?.username ?? null })
   const items = trail.map((c) => ({ label: c.label, href: c.to }))
@@ -92,7 +99,7 @@ export function TopBar({ sidebarHidden, onShowSidebar }: { sidebarHidden: boolea
           </button>
         )}
         <Suspense fallback={<span className="tb-slot" aria-hidden="true" />}>
-          <VoiceButton />
+          {micReady ? <VoiceButton /> : <span className="tb-slot" aria-hidden="true" />}
         </Suspense>
         {/* Admin is named, not just an icon: the owner could not find it as a bare key (2026-12-19). */}
         {isStaff && (

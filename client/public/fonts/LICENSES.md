@@ -11,5 +11,8 @@ SIL Open Font License 1.1 (https://openfontlicense.org). Copyright notices:
 | Tiro Devanagari Hindi | `@fontsource/tiro-devanagari-hindi` 5.3.1 | Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo) |
 | IBM Plex Sans Devanagari | `@fontsource/ibm-plex-sans-devanagari` 5.3.1 | Copyright 2019 IBM Corp. All rights reserved. |
 
+`src/assets/fonts/inter-rupee.woff2` is the rupee sign cut from Inter's own file
+(`src/styles/ink-rupee.css` has the command), under the same licence.
+
 The fallback metrics in `src/theme/inkFallbacks.json` are computed with
 fontaine (MIT, https://github.com/unjs/fontaine) by `scripts/theme/ink-fallbacks.mjs`.

@@ -1,8 +1,9 @@
 /** Problems: one look (Nexora Ink, lane P-B): src/pages/problems/ProblemsInk.tsx. */
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { IndexTemplate } from '@/components/page/templates'
 
-const ProblemsInk = lazy(() => import('./problems/ProblemsInk'))
+const ProblemsInk = pageLazy(() => import('./problems/ProblemsInk'), { withParent: true })
 
 export default function ProblemsPage() {
   return (

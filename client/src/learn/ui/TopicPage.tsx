@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAgentPageContext } from '@/context/AgentContext'
 import { topicBase } from '../content/courses'
@@ -9,7 +10,7 @@ import { PageSkeleton } from '@/components/page/Skeletons'
 import './learn-ink.css'
 
 // The lesson through the one reader frame (03-learn §E), in its own chunk.
-const InkTopicReader = lazy(() => import('./InkTopicReader'))
+const InkTopicReader = pageLazy(() => import('./InkTopicReader'), { withParent: true })
 
 /**
  * A topic, read page by page, in the one reader frame: the lesson list, the
