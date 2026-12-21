@@ -46,6 +46,10 @@ function ensureTable() {
         closed_by TEXT,
         closed_at TEXT
       )`);
+      // The posting as staff entered it, so it can be put back if the local
+      // jobs file is ever rebuilt (restoreMissing).
+      const cols = new Set((await all('PRAGMA table_info(jobs_manual)')).map((c) => c.name));
+      if (!cols.has('posting')) await run('ALTER TABLE jobs_manual ADD COLUMN posting TEXT');
       await run(
         `INSERT INTO jobs_sources (id, kind, tier, label, enabled, terms_note, terms_checked_at, updated_at)
          VALUES (?,?,?,?,1,?,?,?) ON CONFLICT(id) DO NOTHING`,
@@ -229,10 +233,10 @@ async function add(body, user, now = Date.now()) {
     );
   }
   await run(
-    `INSERT INTO jobs_manual (opening_id, company_id, page_url, added_by, added_at, checked_by, checked_at, check_by)
-     VALUES (?,?,?,?,?,?,?,?)
-     ON CONFLICT(opening_id) DO UPDATE SET page_url = excluded.page_url, checked_by = excluded.checked_by, checked_at = excluded.checked_at, check_by = excluded.check_by, closed_by = NULL, closed_at = NULL`,
-    [id, r.company.id, r.posting.url, user, at, user, at, r.checkBy],
+    `INSERT INTO jobs_manual (opening_id, company_id, page_url, added_by, added_at, checked_by, checked_at, check_by, posting)
+     VALUES (?,?,?,?,?,?,?,?,?)
+     ON CONFLICT(opening_id) DO UPDATE SET page_url = excluded.page_url, checked_by = excluded.checked_by, checked_at = excluded.checked_at, check_by = excluded.check_by, closed_by = NULL, closed_at = NULL, posting = excluded.posting`,
+    [id, r.company.id, r.posting.url, user, at, user, at, r.checkBy, JSON.stringify(r.posting)],
   );
   require('./feed').invalidate();
   return { ok: true, id, held: !!r.result.hold, updated: !!link };
@@ -241,8 +245,8 @@ async function add(body, user, now = Date.now()) {
 /** Staff opened the page again and it is still there: move the check-by date. */
 async function confirm(id, checkByDay, user, now = Date.now()) {
   await ensureTable();
-  const row = await get('SELECT m.opening_id FROM jobs_manual m JOIN jobs_openings o ON o.id = m.opening_id WHERE m.opening_id = ?', [id]);
-  if (!row) return { ok: false, error: 'Not found' };
+  const row = await get('SELECT opening_id FROM jobs_manual WHERE opening_id = ?', [id]);
+  if (!row || !(await get('SELECT id FROM jobs_openings WHERE id = ?', [id]))) return { ok: false, error: 'Not found' };
   const t = dayOk(checkByDay) ? Date.parse(`${checkByDay}T23:59:59Z`) : NaN;
   if (!Number.isFinite(t) || t < now || t > now + MAX_CHECK_DAYS * DAY) return { ok: false, error: `Pick a day within the next ${MAX_CHECK_DAYS} days.` };
   const at = new Date(now).toISOString();
@@ -267,25 +271,69 @@ async function close(id, user, now = Date.now()) {
 async function closeExpired(now = Date.now()) {
   await ensureTable();
   const at = new Date(now).toISOString();
-  const due = await all(
-    `SELECT m.opening_id FROM jobs_manual m JOIN jobs_openings o ON o.id = m.opening_id
-     WHERE o.status = 'open' AND (m.check_by < ? OR (o.closes_at IS NOT NULL AND o.closes_at < ?))`,
-    [at, at],
-  );
+  // Two stores: the hand-added rows (core) and their openings (jobs), matched here.
+  const manual = await all('SELECT opening_id, check_by FROM jobs_manual WHERE closed_at IS NULL');
+  const openings = await require('./keys').openingsByIds(manual.map((m) => m.opening_id), 'id, status, closes_at');
+  const due = manual.filter((m) => {
+    const o = openings.get(Number(m.opening_id));
+    return o && o.status === 'open' && (m.check_by < at || (o.closes_at && o.closes_at < at));
+  });
   for (const d of due) await run("UPDATE jobs_openings SET status = 'closed', closed_at = ?, last_checked = ? WHERE id = ? AND status = 'open'", [at, at, d.opening_id]);
   if (due.length) require('./feed').invalidate();
   return due.length;
 }
 
+/**
+ * After the local jobs file was rebuilt: put back every hand-added opening
+ * that is still open (not closed by staff) and missing, with its old id, from
+ * the posting kept in core. → how many were put back.
+ */
+async function restoreMissing(now = Date.now()) {
+  await ensureTable();
+  const manual = await all('SELECT opening_id, company_id, posting, check_by FROM jobs_manual WHERE closed_at IS NULL AND posting IS NOT NULL');
+  if (!manual.length) return 0;
+  const have = await require('./keys').openingsByIds(manual.map((m) => m.opening_id));
+  const at = new Date(now).toISOString();
+  const { COLS_FOR_MANUAL } = module.exports;
+  let n = 0;
+  for (const m of manual) {
+    if (have.has(Number(m.opening_id))) continue;
+    const company = await get('SELECT id, name, domain, state FROM jobs_companies WHERE id = ?', [m.company_id]);
+    let posting;
+    try { posting = JSON.parse(m.posting); } catch { continue; }
+    if (!company || !posting) continue;
+    const r = shape(company, SOURCE, posting, now);
+    if (r.drop) continue;
+    const o = r.opening;
+    if (r.hold) o.review_state = 'cse';
+    const cols = ['id', ...COLS_FOR_MANUAL, 'first_seen', 'last_seen', 'last_checked', 'status', 'version', 'updated_at'];
+    await run(`INSERT OR IGNORE INTO jobs_openings (${cols.join(',')}) VALUES (${cols.map(() => '?').join(',')})`, [m.opening_id, ...COLS_FOR_MANUAL.map((c) => o[c] ?? null), at, at, at, 'open', 1, at]);
+    await run(
+      'INSERT OR IGNORE INTO jobs_opening_sources (opening_id, source_id, company_id, external_id, url, first_seen, last_seen) VALUES (?,?,?,?,?,?,?)',
+      [m.opening_id, SOURCE.id, company.id, posting.externalId, posting.url, at, at],
+    );
+    n++;
+  }
+  if (n) require('./feed').invalidate();
+  return n;
+}
+
 /** For Admin: every hand-added opening, newest first, with who checked it and when. */
 async function list() {
   await ensureTable();
-  return all(
-    `SELECT m.opening_id AS id, m.company_id AS companyId, c.name AS company, o.title, o.status, o.closes_at AS closesAt, o.review_state AS reviewState,
-            m.page_url AS pageUrl, m.added_by AS addedBy, m.added_at AS addedAt, m.checked_by AS checkedBy, m.checked_at AS checkedAt, m.check_by AS checkBy
-       FROM jobs_manual m JOIN jobs_openings o ON o.id = m.opening_id LEFT JOIN jobs_companies c ON c.id = m.company_id
-      ORDER BY m.added_at DESC LIMIT 200`,
+  const rows = await all(
+    `SELECT opening_id AS id, company_id AS companyId, page_url AS pageUrl, added_by AS addedBy, added_at AS addedAt,
+            checked_by AS checkedBy, checked_at AS checkedAt, check_by AS checkBy
+       FROM jobs_manual ORDER BY added_at DESC LIMIT 200`,
   );
+  const openings = await require('./keys').openingsByIds(rows.map((r) => r.id), 'id, title, status, closes_at, review_state');
+  const companies = new Map((await all('SELECT id, name FROM jobs_companies')).map((c) => [c.id, c.name]));
+  return rows
+    .filter((r) => openings.has(Number(r.id)))
+    .map((r) => {
+      const o = openings.get(Number(r.id));
+      return { ...r, company: companies.get(r.companyId) ?? null, title: o.title, status: o.status, closesAt: o.closes_at, reviewState: o.review_state };
+    });
 }
 
 /** Registry companies for the form's search box. */
@@ -303,5 +351,5 @@ async function searchCompanies(q) {
 
 module.exports = {
   SOURCE, TYPES, WORKPLACES, MAX_CHECK_DAYS, COLS_FOR_MANUAL: require('./pipeline').COLS,
-  ensureTable, ownLink, textToHtml, readForm, preview, add, confirm, close, closeExpired, list, searchCompanies,
+  ensureTable, ownLink, textToHtml, readForm, preview, add, confirm, close, closeExpired, restoreMissing, list, searchCompanies,
 };

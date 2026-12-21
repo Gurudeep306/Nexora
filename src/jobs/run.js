@@ -76,35 +76,78 @@ async function syncRegistry() {
       [c.id, c.name, c.domain || null, c.kind || null, c.ats.map((a) => a.kind).join(','), JSON.stringify(c.ats), (c.seen?.india || 0) > 0 ? 1 : 0, c.verify ? 'checking' : 'live', due, at, at],
     );
   }
+  // Staff decisions (hidden companies) live in core and win over the file.
+  for (const d of await staffStates()) {
+    await run('UPDATE jobs_companies SET state = ? WHERE id = ? AND state <> ?', [d.state, d.company_id, d.state]);
+  }
   return { sources: SOURCES.length, companies: list.length };
+}
+
+let staffReady = null;
+function ensureStaffTable() {
+  if (!staffReady) {
+    staffReady = run('CREATE TABLE IF NOT EXISTS jobs_company_staff (company_id TEXT PRIMARY KEY, state TEXT NOT NULL, by TEXT, at TEXT NOT NULL)').catch((e) => {
+      staffReady = null;
+      throw e;
+    });
+  }
+  return staffReady;
+}
+async function staffStates() {
+  await ensureStaffTable();
+  return all("SELECT company_id, state FROM jobs_company_staff WHERE state = 'hidden'");
+}
+/** Keep staff's Hide or Show of a company in core. */
+async function rememberCompanyState(companyId, state, by) {
+  await ensureStaffTable();
+  await run(
+    'INSERT INTO jobs_company_staff (company_id, state, by, at) VALUES (?,?,?,?) ON CONFLICT(company_id) DO UPDATE SET state = excluded.state, by = excluded.by, at = excluded.at',
+    [companyId, state, String(by || '').slice(0, 60), new Date().toISOString()],
+  );
 }
 
 /* ── One company ────────────────────────────────────────────────────────── */
 
+// Detail requests per company per run, by job system: Greenhouse answers
+// fast; SmartRecruiters and Workday are read more gently. A big board's first
+// full read is spread over a few runs.
+const DETAIL_LIMITS = { greenhouse: 500, smartrecruiters: 150, workday: 120 };
+const DETAIL_PAUSE = { greenhouse: 50 };
+
+/**
+ * Read the detail (the description) of postings that need one: new postings,
+ * and known ones whose own "updated" time changed. Known postings without an
+ * updated time get a detail read now and then (one in 24, by the hour) so an
+ * edit is noticed within a day. The rest keep what is stored.
+ */
 async function fetchDetails(reader, company, postings) {
+  const limit = DETAIL_LIMITS[reader.kind] ?? DETAIL_LIMIT;
+  const pause = DETAIL_PAUSE[reader.kind] ?? 150;
   let used = 0;
-  const known = new Set(
-    (await all('SELECT external_id FROM jobs_opening_sources WHERE company_id = ? AND source_id = ?', [company.id, company._sourceId])).map((r) => r.external_id),
+  const known = new Map(
+    (await all('SELECT external_id, src_updated FROM jobs_opening_sources WHERE company_id = ? AND source_id = ?', [company.id, company._sourceId])).map((r) => [r.external_id, r.src_updated]),
   );
   const out = [];
   for (const p of postings) {
     if (!p.needsDetail) { out.push(p); continue; }
-    // Title check first: no request for a job that is not a CSE role.
+    // Title first: no request for a role that is surely not technical.
     const q = quickCheck(p);
     if (!q.keep && q.sure) { out.push(p); continue; }
-    if (known.has(String(p.externalId)) && used >= DETAIL_LIMIT / 2) {
-      // Known jobs keep their stored description; only new ones need the detail.
-      out.push({ ...p, keepStored: true });
-      continue;
+    const ext = String(p.externalId);
+    if (known.has(ext)) {
+      const prev = known.get(ext);
+      const unchanged = p.updatedAt ? prev === p.updatedAt : idHash(`${ext}:${Math.floor(Date.now() / 3600e3)}`) % 24 !== 0;
+      if (unchanged || used >= limit) { out.push({ ...p, keepStored: true }); continue; }
+    } else if (used >= limit) {
+      continue; // a new posting past this run's limit is read in a later run
     }
-    if (used >= DETAIL_LIMIT) { out.push({ ...p, keepStored: true }); continue; }
     used++;
     try {
       out.push(await reader.detail(company, p));
     } catch {
       out.push({ ...p, keepStored: true });
     }
-    await new Promise((r) => setTimeout(r, 150));
+    await new Promise((r) => setTimeout(r, pause));
   }
   return out;
 }
@@ -175,14 +218,17 @@ async function runCompany(row) {
     [company.id],
   );
   const streak = ok ? 0 : (row.error_streak || 0) + 1;
-  // Next run: an hour (spread by id); after failures, back off up to a day.
-  const wait = ok ? HOUR : Math.min(24 * HOUR, HOUR * 2 ** Math.min(streak, 5));
-  const due = new Date(Date.now() + wait + (idHash(company.id) % 600) * 1e3).toISOString();
+  const changed = total.added + total.updated + total.closed > 0;
+  const quietRuns = ok ? (changed ? 0 : (row.quiet_runs || 0) + 1) : row.quiet_runs || 0;
+  const { baseMinutes } = await settings();
+  const wait = nextDelay({ ok, changed, quietRuns, streak, baseMinutes });
+  // Spread by id (up to 5 minutes) so companies due together do not stay together.
+  const due = new Date(Date.now() + wait + (idHash(company.id) % 300) * 1e3).toISOString();
   const state = row.state === 'checking' ? (ok && total.seen > 0 ? 'live' : streak >= 3 ? 'broken' : 'checking') : row.state === 'broken' && ok ? 'live' : row.state;
   await run(
     `UPDATE jobs_companies SET last_run = ?, last_ok = CASE WHEN ? THEN ? ELSE last_ok END, last_error = ?, error_streak = ?, due_at = ?,
-       open_count = ?, india_count = ?, india = CASE WHEN ? > 0 THEN 1 ELSE india END, state = ? WHERE id = ?`,
-    [at, ok ? 1 : 0, at, lastError, streak, due, counts?.n || 0, counts?.india || 0, counts?.india || 0, state, company.id],
+       open_count = ?, india_count = ?, india = CASE WHEN ? > 0 THEN 1 ELSE india END, state = ?, quiet_runs = ?, priority = 0 WHERE id = ?`,
+    [at, ok ? 1 : 0, at, lastError, streak, due, counts?.n || 0, counts?.india || 0, counts?.india || 0, state, quietRuns, company.id],
   );
   return { ...total, ok, error: lastError };
 }
@@ -251,57 +297,246 @@ async function runBoard(source) {
   }
 }
 
-/* ── The loop ───────────────────────────────────────────────────────────── */
+/* ── The queue (docs/jobs/research/fetching.md §4.3) ───────────────────── */
+//
+// Companies are read by a queue that never stops: every 20 seconds free slots
+// are filled with the companies whose time has come, most overdue first, the
+// ones staff asked for ("Fetch everything", one source) before the rest. Each
+// job system has its own limit on requests at once, so no host sees a burst.
+// A company is read about once an hour; one whose openings changed lately
+// every 30 minutes, one quiet for a day every 2 hours; failures back off.
+// Boards, discovery, notices, logos and the hand-added sweep run on their own
+// 10-minute housekeeping tick.
 
-let busy = false;
+const SLOT_MS = 20e3;
+const HOUSEKEEPING_MS = 10 * 60e3;
+// Requests at once per job system (one company = one slot of its system).
+const HOST_LIMIT = { greenhouse: 2, lever: 2, ashby: 2, smartrecruiters: 2, workable: 2, recruitee: 2, personio: 2, workday: 1, amazon: 1 };
+const DEFAULTS = { paused: '0', base_minutes: '60', concurrency: '8' };
 
-/** One tick: the companies that are due (a few at a time) and any board that is due. */
-async function tick({ maxCompanies = 12 } = {}) {
-  if (busy) return { skipped: true };
-  busy = true;
+const running = new Map(); // company id → { id, name, kind, since }
+let pass = null; // { id, startedAt, ids:Set, total, done, failed, label }
+let loopTimer = null;
+let houseTimer = null;
+let houseBusy = false;
+
+async function settings() {
+  await ensureJobsSchema();
+  const rows = await all('SELECT key, value FROM jobs_settings');
+  const out = { ...DEFAULTS };
+  for (const r of rows) out[r.key] = r.value;
+  return {
+    paused: out.paused === '1',
+    baseMinutes: Math.max(15, Math.min(24 * 60, Number(out.base_minutes) || 60)),
+    concurrency: Math.max(1, Math.min(16, Number(out.concurrency) || 8)),
+  };
+}
+
+async function setSetting(key, value) {
+  if (!Object.prototype.hasOwnProperty.call(DEFAULTS, key)) throw new Error('Unknown setting');
+  await ensureJobsSchema();
+  await run('INSERT INTO jobs_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', [key, String(value)]);
+  return settings();
+}
+
+/** The next read: steady, a little sooner after changes, later when quiet, backing off after failures. */
+function nextDelay({ ok, changed, quietRuns, streak, baseMinutes }) {
+  const base = baseMinutes * 60e3;
+  // A first failure is often a blip (a timeout, a reset): try again in ten
+  // minutes; after that back off, doubling, up to a day.
+  if (!ok) return streak <= 1 ? 10 * 60e3 : Math.min(24 * HOUR, base * 2 ** Math.min(streak - 1, 5));
+  if (changed) return base / 2;
+  if (quietRuns >= 24) return base * 2;
+  return base;
+}
+
+const kindOf = (row) => String(row.ats_kind || '').split(',')[0] || 'other';
+
+async function runOne(row) {
+  const kind = kindOf(row);
+  running.set(row.id, { id: row.id, name: row.name, kind, since: new Date().toISOString() });
+  let result;
+  try {
+    result = await runCompany(row);
+  } catch (e) {
+    result = { ok: false, error: e.message };
+  } finally {
+    running.delete(row.id);
+  }
+  if (pass && pass.ids.has(row.id)) {
+    pass.ids.delete(row.id);
+    pass.done++;
+    if (!result.ok) pass.failed++;
+    if (!pass.ids.size) pass.finishedAt = new Date().toISOString();
+  }
+  require('./feed').invalidate();
+  return result;
+}
+
+/** Fill free slots with due companies. → how many were started. */
+async function fillSlots({ force = false } = {}) {
+  const cfg = await settings();
+  if (cfg.paused && !force) return 0;
+  const free = cfg.concurrency - running.size;
+  if (free <= 0) return 0;
+  const now = new Date().toISOString();
+  const due = await all(
+    `SELECT * FROM jobs_companies WHERE state IN ('live','checking','broken') AND (due_at IS NULL OR due_at <= ? OR priority > 0)
+      ORDER BY priority DESC, due_at LIMIT ?`,
+    [now, free * 6 + running.size],
+  );
+  const perKind = new Map();
+  for (const r of running.values()) perKind.set(r.kind, (perKind.get(r.kind) || 0) + 1);
+  let started = 0;
+  for (const row of due) {
+    if (started >= free) break;
+    if (running.has(row.id)) continue;
+    const kind = kindOf(row);
+    const limit = HOST_LIMIT[kind] ?? 2;
+    if ((perKind.get(kind) || 0) >= limit) continue;
+    perKind.set(kind, (perKind.get(kind) || 0) + 1);
+    started++;
+    runOne(row).catch((e) => console.warn('[jobs] run failed:', row.id, e.message));
+  }
+  return started;
+}
+
+/**
+ * Put companies at the front of the queue: every company, one job system's,
+ * or one company. A live pass counts them as they finish (Admin → Jobs).
+ */
+async function requestFetch({ all: everything = false, kind = null, companyId = null } = {}) {
+  await ensureJobsSchema();
+  let rows;
+  if (companyId) rows = await all("SELECT id FROM jobs_companies WHERE id = ? AND state <> 'hidden'", [companyId]);
+  else if (kind) rows = await all("SELECT id FROM jobs_companies WHERE state IN ('live','checking','broken') AND (',' || ats_kind || ',') LIKE ?", [`%,${kind},%`]);
+  else if (everything) rows = await all("SELECT id FROM jobs_companies WHERE state IN ('live','checking','broken')");
+  else rows = [];
+  const ids = rows.map((r) => r.id);
+  for (let i = 0; i < ids.length; i += 400) {
+    const part = ids.slice(i, i + 400);
+    await run(`UPDATE jobs_companies SET priority = 1 WHERE id IN (${part.map(() => '?').join(',')})`, part);
+  }
+  if (ids.length) {
+    const label = companyId ? `Company ${companyId}` : kind ? `Every ${kind} company` : 'Every company';
+    if (pass && pass.ids.size && !pass.finishedAt) {
+      for (const id of ids) if (!pass.ids.has(id)) { pass.ids.add(id); pass.total++; }
+    } else {
+      pass = { id: Date.now(), label, startedAt: new Date().toISOString(), ids: new Set(ids), total: ids.length, done: 0, failed: 0, finishedAt: null };
+    }
+  }
+  setImmediate(() => fillSlots({ force: true }).catch(() => {}));
+  return { queued: ids.length };
+}
+
+/** Everything Admin → Jobs → Fetching shows. */
+async function status() {
+  await ensureJobsSchema();
+  const cfg = await settings();
+  const now = new Date().toISOString();
+  const q = await get(
+    `SELECT SUM(state IN ('live','checking','broken')) AS active, SUM(state IN ('live','checking','broken') AND (due_at IS NULL OR due_at <= ? OR priority > 0)) AS due,
+            SUM(priority > 0) AS asked, SUM(state = 'broken') AS broken, SUM(error_streak > 0) AS failing
+       FROM jobs_companies`,
+    [now],
+  );
+  const hourAgo = new Date(Date.now() - 3600e3).toISOString();
+  const lastHour = await get('SELECT COUNT(*) AS runs, SUM(ok) AS ok, SUM(seen) AS seen, SUM(added) AS added, SUM(updated) AS updated, SUM(closed) AS closed FROM jobs_runs WHERE at >= ?', [hourAgo]);
+  const open = await get("SELECT COUNT(*) AS n, SUM(tech) AS tech, SUM(in_india) AS india FROM jobs_openings WHERE status = 'open' AND review_state IN ('none','approved')");
+  let passOut = null;
+  if (pass) {
+    const elapsed = Date.now() - Date.parse(pass.startedAt);
+    const left = pass.total - pass.done;
+    passOut = {
+      label: pass.label,
+      startedAt: pass.startedAt,
+      finishedAt: pass.finishedAt,
+      total: pass.total,
+      done: pass.done,
+      failed: pass.failed,
+      etaSeconds: pass.done && left ? Math.round((elapsed / pass.done) * left / 1000) : null,
+    };
+  }
+  return {
+    ...cfg,
+    running: [...running.values()],
+    queue: { active: q?.active || 0, due: q?.due || 0, asked: q?.asked || 0, broken: q?.broken || 0, failing: q?.failing || 0 },
+    lastHour: lastHour || {},
+    open: open || {},
+    pass: passOut,
+    hostLimits: HOST_LIMIT,
+  };
+}
+
+/** Boards, discovery, the hand-added sweep, logos and notices (every 10 minutes). */
+async function housekeeping() {
+  if (houseBusy) return { skipped: true };
+  houseBusy = true;
   try {
     await ensureJobsSchema();
-    const now = new Date().toISOString();
-    const due = await all(
-      "SELECT * FROM jobs_companies WHERE state IN ('live','checking','broken') AND (due_at IS NULL OR due_at <= ?) ORDER BY due_at LIMIT ?",
-      [now, maxCompanies],
-    );
+    const cfg = await settings();
     const results = [];
-    for (let i = 0; i < due.length; i += CONCURRENCY) {
-      results.push(...(await Promise.all(due.slice(i, i + CONCURRENCY).map((c) => runCompany(c).catch((e) => ({ ok: false, error: e.message }))))));
+    if (!cfg.paused) {
+      for (const s of SOURCES.filter((x) => x.board)) {
+        const row = await get('SELECT enabled, last_run FROM jobs_sources WHERE id = ?', [s.id]);
+        if (!row?.enabled) continue;
+        if (row.last_run && Date.now() - Date.parse(row.last_run) < BOARD_EVERY) continue;
+        results.push(await runBoard(s));
+      }
+      // More companies: a few candidates' job feeds checked (src/jobs/discover.js).
+      await require('./discover').maybeStep().catch((e) => console.warn('[jobs] discovery failed:', e.message));
     }
-    for (const s of SOURCES.filter((x) => x.board)) {
-      const row = await get('SELECT enabled, last_run FROM jobs_sources WHERE id = ?', [s.id]);
-      if (!row?.enabled) continue;
-      if (row.last_run && Date.now() - Date.parse(row.last_run) < BOARD_EVERY) continue;
-      results.push(await runBoard(s));
-    }
-    // More companies: a few candidates' job feeds checked, about 24 an hour (src/jobs/discover.js).
-    await require('./discover').maybeStep().catch((e) => console.warn('[jobs] discovery failed:', e.message));
+    // Expired openings closed, old ones deleted, suspicious ones flagged for staff (src/jobs/upkeep.js).
+    await require('./upkeep').sweep().catch((e) => console.warn('[jobs] upkeep failed:', e.message));
     // Openings staff added by hand: closed at their Apply by or check-by date (src/jobs/manual.js).
     await require('./manual').closeExpired().catch((e) => console.warn('[jobs] manual sweep failed:', e.message));
     // Logos fetched ahead of time and kept in the database (src/jobs/logo.js).
-    if (process.env.JOBS_LOGO_PREFETCH !== '0') await require('./logo').prefetch({ limit: 40 }).catch((e) => console.warn('[jobs] logo prefetch failed:', e.message));
+    if (process.env.JOBS_LOGO_PREFETCH !== '0') await require('./logo').prefetch({ limit: 20 }).catch((e) => console.warn('[jobs] logo prefetch failed:', e.message));
     // PSU and government notices: every body's notices page, about once an hour.
     await require('./notices').watchAll().catch((e) => console.warn('[jobs] notices failed:', e.message));
     if (results.length) require('./feed').invalidate();
-    return { companies: due.length, results };
+    return { results };
   } finally {
-    busy = false;
+    houseBusy = false;
   }
 }
 
-let timer = null;
-/** Start the hourly fetcher (called from src/server.js outside tests). */
-function startJobsFetcher({ everyMs = 5 * 60e3 } = {}) {
-  if (timer) return;
-  syncRegistry()
-    .then(() => {
-      timer = setInterval(() => tick().catch((e) => console.warn('[jobs] tick failed:', e.message)), everyMs);
-      timer.unref?.();
-      setTimeout(() => tick().catch(() => {}), 30e3).unref?.();
-    })
-    .catch((e) => console.warn('[jobs] registry sync failed:', e.message));
+/**
+ * The old one-shot tick, kept for scripts and tests: reads up to
+ * `maxCompanies` due companies now, then housekeeping.
+ */
+async function tick({ maxCompanies = 12 } = {}) {
+  await ensureJobsSchema();
+  const now = new Date().toISOString();
+  const due = await all(
+    "SELECT * FROM jobs_companies WHERE state IN ('live','checking','broken') AND (due_at IS NULL OR due_at <= ? OR priority > 0) ORDER BY priority DESC, due_at LIMIT ?",
+    [now, maxCompanies],
+  );
+  const results = [];
+  for (let i = 0; i < due.length; i += CONCURRENCY) results.push(...(await Promise.all(due.slice(i, i + CONCURRENCY).map((c) => runOne(c)))));
+  await housekeeping();
+  return { companies: due.length, results };
 }
 
-module.exports = { SOURCES, SOURCE_BY_ID, syncRegistry, runCompany, runBoard, tick, startJobsFetcher, normName, loadCompanyFile };
+/** Start the fetcher (called from src/server.js outside tests). */
+function startJobsFetcher() {
+  if (loopTimer) return;
+  (async () => {
+    // First start with the local jobs file: copy what Turso held (src/jobs/local-migrate.js).
+    await require('./local-migrate').migrate().catch((e) => console.warn('[jobs] local copy failed:', e.message));
+    await syncRegistry();
+    await require('./families').backfillFamilies().catch((e) => console.warn('[jobs] family backfill failed:', e.message));
+    await require('./manual').restoreMissing().catch((e) => console.warn('[jobs] manual restore failed:', e.message));
+  })()
+    .then(() => {
+      loopTimer = setInterval(() => fillSlots().catch((e) => console.warn('[jobs] queue failed:', e.message)), SLOT_MS);
+      loopTimer.unref?.();
+      houseTimer = setInterval(() => housekeeping().catch((e) => console.warn('[jobs] housekeeping failed:', e.message)), HOUSEKEEPING_MS);
+      houseTimer.unref?.();
+      setTimeout(() => fillSlots().catch(() => {}), 15e3).unref?.();
+      setTimeout(() => housekeeping().catch(() => {}), 60e3).unref?.();
+    })
+    .catch((e) => console.warn('[jobs] start failed:', e.message));
+}
+
+module.exports = { SOURCES, SOURCE_BY_ID, syncRegistry, rememberCompanyState, runCompany, runBoard, tick, startJobsFetcher, normName, loadCompanyFile, fillSlots, requestFetch, status, settings, setSetting, nextDelay, housekeeping, HOST_LIMIT };

@@ -88,3 +88,21 @@
 :root[data-ui='ink'] .jbk-find-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-inline-size: 0; }
 :root[data-ui='ink'] .jbk-find-row > input { flex: 1 1 200px; min-inline-size: 0; }
 :root[data-ui='ink'] .jbk-subhead { margin: var(--s4) 0 var(--s2); color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* Fetching (JobsFetchInk.tsx) and Check (JobsCheckInk.tsx). */
+:root[data-ui='ink'] .jbf-pass { display: grid; gap: var(--s2); padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .jbf-pass-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbf-pass-head strong { color: var(--text); font-weight: var(--w-title); }
+:root[data-ui='ink'] .jbf-bar { display: block; block-size: 6px; border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
+:root[data-ui='ink'] .jbf-bar > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--area-solid, var(--ok)); transition: inline-size 400ms ease; }
+:root[data-ui='ink'] .jbf-small { font-size: var(--t-ui) !important; }
+:root[data-ui='ink'] .jbf-running { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: 0; padding: 0; list-style: none; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbf-running li { display: inline-flex; align-items: center; gap: 6px; }
+:root[data-ui='ink'] .jbk-dot[data-live] { background-color: var(--ok); animation: jbf-pulse 1.4s ease-in-out infinite; }
+@keyframes jbf-pulse { 50% { opacity: .35; } }
+:root[data-ui='ink'] .jbf-sources { display: flex; flex-wrap: wrap; gap: var(--s2); }
+:root[data-ui='ink'] .jbf-field { display: grid; gap: 6px; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .jbc-flags { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s1) 0 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .jbc-flags li { padding: 3px 9px; border-radius: var(--r-full); background-color: color-mix(in oklab, var(--warn) 14%, var(--surface-1)); color: color-mix(in oklab, var(--warn) 72%, var(--text)); font: var(--w-label) var(--t-cap) / 1.3 var(--font-ui); }
+:root[data-ui='ink'] .jbc-flags li:is([data-kind='fee'], [data-kind='contact'], [data-kind='money']) { background-color: color-mix(in oklab, var(--err) 14%, var(--surface-1)); color: color-mix(in oklab, var(--err) 72%, var(--text)); }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .jbk-dot[data-live] { animation: none; } :root[data-ui='ink'] .jbf-bar > span { transition: none; } }

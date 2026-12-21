@@ -1285,6 +1285,39 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
 
 ### Done (server)
 
+- **Fetching v2 (2026-12-21, research `docs/jobs/research/fetching.md`)**:
+  job data lives in a **local file on the server** (store `jobs`,
+  `JOBS_DB_FILE`, default `data/jobs.db`; `src/db-stores.js` `localStores`),
+  never Turso, so it costs no writes or sync; what people make (trackers with
+  each opening's lasting key and a snapshot, reports, hand-added postings,
+  corrections, staff logos, staff Hide, Check decisions) stays in core. The
+  first start copies existing rows across with the same ids
+  (`src/jobs/local-migrate.js`). **Technical roles only** (owner's decision):
+  every opening gets a job family (`src/jobs/families.js`, 23 families, 4
+  technical: software, data and AI, IT and security, hardware), checked on
+  6,763 real titles; a title that surely names another family costs no
+  detail request. The fetcher is a **queue that never stops**
+  (`src/jobs/run.js`): due companies fill free slots every 20 s, staff's
+  asks first, per-system limits (Greenhouse, Lever, Ashby, SmartRecruiters 2
+  at once; Workday, amazon.jobs 1), about hourly per company, every 30 min
+  after changes, every 2 h when quiet, one quick retry after a blip, then
+  doubling back-off. Unchanged postings are marked seen a few hundred per
+  statement; details are read only for new postings and ones whose own
+  `updated_at` changed (`jobs_opening_sources.src_updated`); Greenhouse
+  boards over 300 jobs are read incrementally. Measured on the 356 companies
+  (production mode): first full read 8.9 min, a second 2.7 min, peak memory
+  482 MB in a separate process; 11,065 technical openings; feed index 38 MB,
+  searches 14–59 ms (one-pass facet counts and an answer cache in
+  `feed.js`). **Admin → Jobs → Fetching**: live progress with time left,
+  Fetch everything, fetch one job system, Pause/Resume, how often and how
+  many at once. **Upkeep** (`src/jobs/upkeep.js`, every 10 min): past the last
+  date never shown and closed; closed for 60 days or not technical deleted;
+  signs of a scam or a broken posting flagged for **Admin → Jobs → Check**
+  (Keep or Remove; a removal survives later reads). The pay reader no longer
+  reads "yrs 1–7" as rupees (46 live openings had that). Tests:
+  `jobs-families`, `jobs-queue`, `jobs-upkeep` (+ updated pipeline,
+  routes, families).
+
 - **Openings added by hand** (`src/jobs/manual.js`, Admin → Jobs → Add
   opening, staff only, 2026-12-20): for a role on a company's own site that no
   feed carries. Staff search the registry for the company (only registry
