@@ -47,6 +47,7 @@ const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ defa
 import { prefetchNow } from '@/lib/prefetchIntent'
 import { capRows, promote, rank, type Candidate, type Ranked, type Source } from './rank'
 import { matchCommand } from '@/voice/actions/match'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 const MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 // Actions GlobalActions registers on every page: not "On this page". The old theme picker and
@@ -123,7 +124,7 @@ interface Person { username: string; display_name?: string | null }
 const EXTRA_PLACES: { label: string; to: string; icon: LineIconName }[] = [
   { label: 'Past GATE questions', to: '/gate/pyqs', icon: 'gate' },
   { label: 'Review queue', to: '/gate/review', icon: 'review' },
-  { label: 'How Software Works', to: '/engineering', icon: 'courses' },
+  ...(HUB_OPEN ? [{ label: 'How Software Works', to: '/engineering', icon: 'courses' as const }] : []),
   { label: 'Contests', to: '/contests', icon: 'practice' },
 ]
 

@@ -5,6 +5,7 @@
   Numbers come from lib/siteCounts, never typed in.
 */
 import { gateQuestions, SITE_COUNTS } from '@/lib/siteCounts'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 const allGate = SITE_COUNTS.gate.all
 
@@ -37,7 +38,7 @@ export interface FeatureGroup {
   items: Feature[]
 }
 
-export const FEATURE_GROUPS: FeatureGroup[] = [
+const ALL_GROUPS: FeatureGroup[] = [
   {
     id: 'learn',
     title: 'Learn',
@@ -163,3 +164,6 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
 ]
+
+/** Every group, without How Software Works while that course is hidden (pages/engineering/release.ts). */
+export const FEATURE_GROUPS: FeatureGroup[] = HUB_OPEN ? ALL_GROUPS : ALL_GROUPS.map((g) => ({ ...g, items: g.items.filter((f) => !f.id.startsWith('engineering')) }))

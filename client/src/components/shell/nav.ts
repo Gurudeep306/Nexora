@@ -10,6 +10,7 @@
   has a breadcrumb.
 */
 import type { LineIconName } from '@/icons/line/data'
+import { HUB_OPEN } from '../../pages/engineering/release.ts'
 
 export type AreaId = 'home' | 'courses' | 'gate' | 'practice' | 'community' | 'live' | 'career' | 'progress' | 'saved'
 export type NavGroup = 'none' | 'Learn' | 'People' | 'You'
@@ -173,7 +174,8 @@ export interface SubPage {
 export const AREA_PAGES: Partial<Record<AreaId, readonly SubPage[]>> = {
   courses: [
     { id: 'dsa', label: 'DSA', to: '/courses/dsa', paths: ['/courses/dsa'] },
-    { id: 'engineering', label: 'How Software Works', to: '/engineering', paths: ['/engineering'] },
+    // Hidden while the course is closed (pages/engineering/release.ts).
+    ...(HUB_OPEN ? [{ id: 'engineering', label: 'How Software Works', to: '/engineering', paths: ['/engineering'] }] : []),
     { id: 'languages', label: 'Languages', to: '/learn/languages', paths: ['/learn/languages'] },
     { id: 'ai', label: 'AI courses', to: '/learn/ai-courses', paths: ['/learn/ai-courses'] },
   ],
